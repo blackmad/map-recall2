@@ -1,0 +1,32 @@
+{
+ "id": "kuipers-vlietstraat",
+ "name": "Vlietstraat housing (Kuipers & Ingwersen, 1914)",
+ "heightMetres": 18,
+ "bagYear": 1914,
+ "galleryView": {
+  "theta": 0.1,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 15 BAG panden (CC0) of ordekaart object 9986 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, T. Kuipers & A.U. Ingwersen 1914), gemeentelijk monument 222106 (register text verbatim in scripts/landmarks/kuipers-vlietstraat-brief.md), the Vlietstraat front and the southern halves of the Veerstraat and Baarsstraat ends, merged by block-complex-prepare.ts --complex into scripts/landmarks/kuipers-vlietstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-07-30_12-07-02_00907, _00884, _00895, _00903, _00918, TMX7316010203-002220_pano_0005_000093 (2021) (scripts/landmarks/kuipers-vlietstraat-brief.md). Per wall in scripts/landmarks/kuipers-vlietstraat-inventory.json.",
+ "materialOverrides": {
+  "brick": "#7d5a4c",
+  "greyBrick": "#74503f",
+  "stone": "#e2ddd0",
+  "frame": "#ebe9e2",
+  "dark": "#26302c",
+  "red": "#9a4b36",
+  "pink": "#e8e2d8",
+  "blue": "#3b5a78",
+  "slate": "#4f4d4b",
+  "glass": "#3e474c",
+  "green": "#2c3a32"
+ },
+ "attribution": {
+  "title": "Vlietstraat housing (Kuipers & Ingwersen, 1914), Amsterdam: the Vlietstraat front and the southern halves of the Veerstraat and Baarsstraat ends",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of rose-brown brick with three-storey stretches, a white cordon over the ground storey and a white eaves, round-arched portieken with blue reveals, white imposts and an oval stair light under a white hood, dark-framed windows with red-and-white hourglass shutters, red pantile saddle roofs with white dormers, stepped bell gables on the dakhuizen. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
