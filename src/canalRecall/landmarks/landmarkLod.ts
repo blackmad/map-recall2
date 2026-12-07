@@ -146,6 +146,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
+  // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
+  'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 700,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

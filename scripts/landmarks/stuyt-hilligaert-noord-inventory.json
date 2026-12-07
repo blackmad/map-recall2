@@ -1,0 +1,317 @@
+{
+ "schemaVersion": 1,
+ "id": "stuyt-hilligaert-noord",
+ "pand": "0363100012069080",
+ "brief": "scripts/landmarks/stuyt-hilligaert-noord-brief.md",
+ "signature": [
+  "portiek",
+  "oval-lights",
+  "canted-bays",
+  "living-column",
+  "header-band",
+  "corner-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 11.4,
+   "centre": [
+    4.8894595,
+    52.3495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_01025",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 10,
+   "centre": [
+    4.8900794,
+    52.3494305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_01011",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 9.4,
+   "centre": [
+    4.8899154,
+    52.3494766
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_01019",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek",
+     "kind": "canopy",
+     "where": "portieken: two pairs of dark doors with transom lights in a grey concrete surround ending in two low gables",
+     "approxSizeM": [
+      5.0,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "two 1.9 m door holes with 22 cm reveals, dark leaves, white frames; concrete piers 8 cm proud and the M-shaped head"
+    },
+    {
+     "id": "oval-lights",
+     "kind": "window-shape",
+     "where": "columns of upright oval stair lights over each door pair under brick rowlock arches",
+     "approxSizeM": [
+      0.68,
+      0.92
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "roundLight() masks in 0.68 x 0.92 holes with a white ring, a darker brick rowlock arch band 3 cm proud"
+    },
+    {
+     "id": "living-column",
+     "kind": "window-shape",
+     "where": "the wide three-light white window column on every storey of each house",
+     "approxSizeM": [
+      2.6,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "pandModules(): one column per house at the end away from its portiek, 16 cm reveals, two mullions and a transom"
+    },
+    {
+     "id": "canted-bays",
+     "kind": "window-shape",
+     "where": "three-sided canted bays in pairs at the house seams with a balcony and white rail on top",
+     "approxSizeM": [
+      3.1,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "the 3DBAG bay prisms cut down to 9.65 m (shell-prisms replaceWithPrisms), windows in front and cheeks, concrete edge and white bar rail"
+    },
+    {
+     "id": "header-band",
+     "kind": "other",
+     "where": "the yellow header zigzag band under the eaves",
+     "approxSizeM": [
+      9.0,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "a flush ochre band at the average tone; the zigzag itself is not drawn"
+    },
+    {
+     "id": "eaves",
+     "kind": "other",
+     "where": "the white eaves box with rafter ends and the red pantile roof with small white dormers",
+     "approxSizeM": [
+      9.0,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "a white box 0.55 m proud along the wall tops, dormer() boxes with tiled caps over the window columns; rafter ends not drawn"
+    },
+    {
+     "id": "dark-courses",
+     "kind": "other",
+     "where": "two dark brick courses over the ground storey",
+     "approxSizeM": [
+      9.0,
+      0.13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_01019",
+     "how": "two dark strips 4 cm proud"
+    }
+   ]
+  },
+  {
+   "tag": "w04-3",
+   "bearing": 3,
+   "lengthM": 8.9,
+   "centre": [
+    4.8893115,
+    52.3495125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_01027",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-185",
+   "bearing": 185,
+   "lengthM": 8.2,
+   "centre": [
+    4.889489,
+    52.349415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00916",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-279",
+   "bearing": 279,
+   "lengthM": 8.1,
+   "centre": [
+    4.8891695,
+    52.349442
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00838",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-tower",
+     "kind": "tower",
+     "where": "the chamfered corner pavilion: a narrow tower face with the house door and pairs of narrow lights, rising to a hipped tiled cap",
+     "approxSizeM": [
+      3.1,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00838",
+     "how": "the chamfer wall drawn as a tower: door with transom, two 0.5 m lights per storey, the 3DBAG roof for the cap"
+    }
+   ]
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 8.1,
+   "centre": [
+    4.889878,
+    52.349395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 8.1,
+   "centre": [
+    4.889684,
+    52.349405
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-5",
+   "bearing": 5,
+   "lengthM": 5.7,
+   "centre": [
+    4.8896949,
+    52.349488
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_01022",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-185",
+   "bearing": 185,
+   "lengthM": 5.2,
+   "centre": [
+    4.889585,
+    52.3494
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-185",
+   "bearing": 185,
+   "lengthM": 5.2,
+   "centre": [
+    4.889779,
+    52.34939
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-185",
+   "bearing": 185,
+   "lengthM": 5.2,
+   "centre": [
+    4.889973,
+    52.34938
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-275",
+   "bearing": 275,
+   "lengthM": 5.1,
+   "centre": [
+    4.889371,
+    52.349444
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00921",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-185",
+   "bearing": 185,
+   "lengthM": 4,
+   "centre": [
+    4.8900425,
+    52.3493875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

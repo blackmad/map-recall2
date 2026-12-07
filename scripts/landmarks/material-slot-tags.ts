@@ -55,6 +55,22 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
 };
 
+/** Lane blocks-stuyt-israels-20261206: J. Stuyt's Jozef Israëlskade blocks (1923), one palette for the four fronts. The 2025
+ * recording crops are desaturated with a cyan cast (brick #858378-#8f8b82 neutral, white eaves #aae5e1): the brick is drawn as
+ * the red-brown at their lightness, warmed by the grey concrete's cast (R x 1.14). */
+const STUYT_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#957a70', why: 'the red-brown brick (w05-185 crop #a9a196 neutral; cast-corrected #9d8680), drawn a shade darker on the camera-matched sheet'},
+  greyBrick: {slot: 'brick', measured: '#6e4c40', why: 'the darker rowlock arches over the oval lights and the gate'},
+  blue: {slot: 'brick', measured: '#4a4544', why: 'the two dark courses over the ground storey (crop #5d6261 in shade)'},
+  concrete: {slot: 'stone', measured: '#a7a59d', why: 'the grey concrete portiek surrounds, balcony slabs and corbels, bay edges (crop #92aaa6 cyan cast)'},
+  frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window and door frames'},
+  dark: {slot: 'door', measured: '#2a3538', why: 'the dark blue-green doors (crop #5a7075 in shade)'},
+  stone: {slot: 'stucco', measured: '#e4e2da', why: 'the white eaves box and the dormer fronts'},
+  ochre: {slot: 'brick', measured: '#a48c68', why: 'the yellow header zigzag under the eaves, drawn as its average with the red brick'},
+  red: {slot: 'roofTile', measured: '#8e4a3a', why: 'the red pantile roofs and dormer caps'},
+  pink: {slot: 'paint', measured: '#e6e4dd', why: 'palette name only: the white painted balcony rails'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 // Lane blocks-gratama-olympia-20261206: Gratama's H.A.G.A. complex (gemeentelijk monument 222149), five parts, one palette.
 const GRATAMA_HAGA: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#776a64', why: 'the red-grey brick (register 222149 "rood/grauwe baksteen"): sunlit Simsonstraat crop w02-213 light grey-brown, shaded Olympiakade crops #5c5e5c-#616766 cold; a dull grey-brown between them, checked on the sun=camera sheets (wall 216 / 305 / 126)'},
@@ -645,6 +661,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'van-hallstraat-zuid': VAN_HALLSTRAAT,
   'van-hallstraat-oost': VAN_HALLSTRAAT,
   'van-hallstraat-noord': VAN_HALLSTRAAT,
+  'stuyt-israelskade': STUYT_TAGS,
+  'stuyt-israelskade-noord': STUYT_TAGS,
+  'stuyt-hilligaert-zuid': STUYT_TAGS,
+  'stuyt-hilligaert-noord': STUYT_TAGS,
   'sportstraat-gratama-west': GRATAMA_HAGA,
   'sportstraat-gratama-noord': GRATAMA_HAGA,
   'sportstraat-gratama-oost': GRATAMA_HAGA,

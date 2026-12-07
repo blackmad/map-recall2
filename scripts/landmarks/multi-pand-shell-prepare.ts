@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
-type Surf = {type: string; rings: number[][][]};
+export type Surf = {type: string; rings: number[][][]};
 type Src = {bagId: string; anchorRD: number[]; anchor: number[]; groundNAP: number; attributes: Record<string, number | null>; sources: Record<string, string>; nativeRing: number[][]; facadeRing: number[][]; surfaces: Surf[]};
 
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
@@ -41,9 +41,38 @@ function inRing(ring: number[][], x: number, z: number): boolean {
 }
 
 /**
+ * The stretches (metres along the wall from `fa` to `fb`) the neighbours' walls `others` leave unbacked, ignoring 0.1 m at either
+ * end and gaps under 0.05 m between them. Where two pands' back walls step 0.4 m at their seam, the side wall of the deeper one
+ * is backed by its neighbour except for the jog between the two backs (stuyt-israelskade, 2026-12-07: a 0.4 x 15.3 m slot).
+ */
+export function unbacked(fa: number[], fb: number[], others: Surf[]): [number, number][] {
+  const fl = Math.hypot(fb[0] - fa[0], fb[2] - fa[2]);
+  if (fl < 0.3) return [];
+  const ux = (fb[0] - fa[0]) / fl, uz = (fb[2] - fa[2]) / fl;
+  const spans = others.map(o => {
+    const t = o.rings[0].map(p => (p[0] - fa[0]) * ux + (p[2] - fa[2]) * uz);
+    return [Math.min(...t), Math.max(...t)];
+  }).sort((x, y) => x[0] - y[0]);
+  const gaps: [number, number][] = [];
+  let reach = 0;
+  for (const [a, b] of spans) { if (a > reach + 0.05) gaps.push([reach, a]); reach = Math.max(reach, b); }
+  if (reach < fl) gaps.push([reach, fl]);
+  return gaps.filter(([a, b]) => b - a > 0.1 && b > 0.1 && a < fl - 0.1).map(([a, b]) => [Math.max(0, a), Math.min(fl, b)]);
+}
+
+/** A four-corner vertical wall cut to the stretch [t0, t1] along fa->fb, its corners slid along the wall (winding kept). */
+export function clipWall(s: Surf, fa: number[], fb: number[], t0: number, t1: number): Surf {
+  const fl = Math.hypot(fb[0] - fa[0], fb[2] - fa[2]), ux = (fb[0] - fa[0]) / fl, uz = (fb[2] - fa[2]) / fl;
+  return {...s, rings: [s.rings[0].map(p => {
+    const t = Math.min(t1, Math.max(t0, (p[0] - fa[0]) * ux + (p[2] - fa[2]) * uz));
+    return [fa[0] + ux * t, p[1], fa[2] + uz * t];
+  })]};
+}
+
+/**
  * The surfaces of every pand with party walls dropped. `rings[k]` is pand k's BAG ring, `surfaces[k]` its shell, both in one
  * frame. A wall of pand k on pand j's outline, with pand j behind it, is dropped when j has a wall on the same line (every vertex within 0.3 m of
- * pand k's outline, overlapping in plan) whose top reaches within 0.2 m of this wall's top.
+ * pand k's outline, overlapping in plan) whose top reaches within 0.2 m of this wall's top, and only the stretch those walls leave unbacked is kept.
  */
 export function dropPartyWalls(rings: number[][][], surfaces: Surf[][]): {surfaces: Surf[]; pandOf: number[]; dropped: number} {
   // 0.15 m: BAG neighbours share their edges to the centimetre; at 0.3 m a wall across a 0.22 m wedge between two outlines
@@ -65,25 +94,23 @@ export function dropPartyWalls(rings: number[][][], surfaces: Surf[][]): {surfac
       // and pand j's matching wall must stand on this wall's own line, not on another edge of k's outline whose box overlaps
       // (harmoniehof-staal, 2026-12-06: a 9.8 m party wall dropped against a set-back upper wall, open from 0 to 12.8 m)
       const onLine = (o: Surf) => !fl || o.rings[0].every(p => Math.abs((p[0] - fa[0]) * nx + (p[2] - fa[2]) * nz) < 0.15);
-      // and pand j's matching walls must cover this one along its line (to 0.3 m): 3DBAG simplifies an outline, so a neighbour's
-      // wall can stop 1.3 m short of the shared BAG corner and the uncovered end, dropped, opened a 16.8 m slot to the sky
-      // (diamantbuurt-smaragdstraat, 2026-12-06, panden 105798 / 130964)
-      const along = (p: number[]) => fl ? ((p[0] - fa[0]) * (fb[0] - fa[0]) + (p[2] - fa[2]) * (fb[2] - fa[2])) / fl : 0;
-      const inside = rings.some((ring, j) => {
-        if (j === k || !onRing(s, ring) || !behind(ring)) return false;
-        const spans = surfaces[j].filter(o => {
-          if (!onRing(o, rings[k]) || !onLine(o)) return false;
-          const ox = o.rings[0].map(p => p[0]), oz = o.rings[0].map(p => p[2]);
-          const overlap = Math.min(Math.max(...xs), Math.max(...ox)) - Math.max(Math.min(...xs), Math.min(...ox)) > -0.05
-            && Math.min(Math.max(...zs), Math.max(...oz)) - Math.max(Math.min(...zs), Math.min(...oz)) > -0.05;
-          return overlap && Math.max(...o.rings[0].map(p => p[1])) >= top - 0.2;
-        }).map(o => { const t = o.rings[0].map(along); return [Math.max(0, Math.min(...t)), Math.min(fl, Math.max(...t))]; }).sort((a, b) => a[0] - b[0]);
-        if (!spans.length) return false;
-        let at = 0, gap = 0;
-        for (const [a, b] of spans) { if (a > at) gap += a - at; at = Math.max(at, b); }
-        return gap + Math.max(0, fl - at) <= 0.3;
-      });
-      if (inside) { dropped++; return; }
+      const matching = rings.flatMap((ring, j) => (j !== k && onRing(s, ring) && behind(ring) ? surfaces[j].filter(o => {
+        if (!onRing(o, rings[k]) || !onLine(o)) return false;
+        const ox = o.rings[0].map(p => p[0]), oz = o.rings[0].map(p => p[2]);
+        const overlap = Math.min(Math.max(...xs), Math.max(...ox)) - Math.max(Math.min(...xs), Math.min(...ox)) > -0.05
+          && Math.min(Math.max(...zs), Math.max(...oz)) - Math.max(Math.min(...zs), Math.min(...oz)) > -0.05;
+        return overlap && Math.max(...o.rings[0].map(p => p[1])) >= top - 0.2;
+      }) : []));
+      if (matching.length) {
+        // covered to within 0.3 m in all, the wall goes (diamantbuurt-smaragdstraat); a longer uncovered stretch is kept
+        // (a 1.3 m end opened a 16.8 m slot to the sky; Stuyt's stepped back-wall jog a 0.4 m slit)
+        const open = unbacked(fa, fb, matching), gaps = open.reduce((n, [a, b]) => n + b - a, 0) <= 0.3 ? [] : open;
+        dropped++;
+        // a four-corner wall keeps only its unbacked stretches; any other outline is kept whole when part of it shows
+        if (gaps.length && r0.length === 4) for (const [t0, t1] of gaps) { out.push(clipWall(s, fa, fb, t0, t1)); pandOf.push(k); }
+        else if (gaps.length) { dropped--; out.push(s); pandOf.push(k); }
+        return;
+      }
     }
     out.push(s); pandOf.push(k);
   }));

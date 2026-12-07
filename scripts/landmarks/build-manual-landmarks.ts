@@ -409,6 +409,7 @@ import {buildCooperatiehof} from './cooperatiehof-builder';
 import {buildCooperatiehofNoord, buildCooperatiehofOost, buildCooperatiehofWest} from './cooperatiehof-outer-builder';
 import {buildSumatrakade1101} from './sumatrakade-1101-builder';
 import {buildKlapmutsenveem30} from './klapmutsenveem-30-builder';
+import {buildStuytHilligaertNoord, buildStuytHilligaertZuid, buildStuytIsraelskade, buildStuytIsraelskadeNoord} from './stuyt-israels-builder';
 import {buildWesterdok4} from './westerdok-4-builder';
 import {buildTweedeHugoDeGrootstraat43} from './tweede-hugo-de-grootstraat-43-builder';
 import {buildPanamalaan10} from './panamalaan-10-builder';
@@ -750,7 +751,7 @@ function snapPartOpenings(id:string){
 const NORMAL8_IDS=new Set(['stadhuis']);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
-const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-west','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade']);
+const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-west','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
 for(const g of ['sportstraat-gratama-west','sportstraat-gratama-noord','sportstraat-gratama-oost','theseusstraat-gratama-noord','theseusstraat-gratama-zuid'])THIN_SLIVER_IDS.add(g);
 function dropNeedles(id:string){
  if(!THIN_SLIVER_IDS.has(id))return;
@@ -827,7 +828,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   await quantizeOrdinaryMesh(doc,mesh,ordinaryNode);
   await doc.transform(quantize({pattern:/^(?!POSITION$).+/,patternTargets:/^(?!POSITION$).+/}));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
- }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost'].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
+ }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord'].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
  await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}).write(dest,doc);
  const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
  for(let i=0;i<all.length;i++){const axis=i%3;bounds.min[axis]=Math.min(bounds.min[axis],all[i]);bounds.max[axis]=Math.max(bounds.max[axis],all[i]);}
@@ -1433,6 +1434,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='cooperatiehof-oost')buildCooperatiehofOost(w,d,helpers);
     else if(id==='sumatrakade-1101')buildSumatrakade1101(w,d,helpers);
     else if(id==='klapmutsenveem-30')buildKlapmutsenveem30(w,d,helpers);
+    else if(id==='stuyt-israelskade')buildStuytIsraelskade(w,d,helpers);
+    else if(id==='stuyt-israelskade-noord')buildStuytIsraelskadeNoord(w,d,helpers);
+    else if(id==='stuyt-hilligaert-zuid')buildStuytHilligaertZuid(w,d,helpers);
+    else if(id==='stuyt-hilligaert-noord')buildStuytHilligaertNoord(w,d,helpers);
     else if(id==='westerdok-4')buildWesterdok4(w,d,helpers);
     else if(id==='tweede-hugo-de-grootstraat-43')buildTweedeHugoDeGrootstraat43(w,d,helpers);
     else if(id==='panamalaan-10')buildPanamalaan10(w,d,helpers);

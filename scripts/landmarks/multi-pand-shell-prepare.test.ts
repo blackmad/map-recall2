@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dropPartyWalls, toRing} from './multi-pand-shell-prepare.ts';
+import {clipWall, dropPartyWalls, toRing, unbacked} from './multi-pand-shell-prepare.ts';
 import {bays} from './harmoniehof-builder.ts';
 import {nudgeColumns, roofAt, towerColumns, towerTop} from './harmoniehof-flats-builder.ts';
 import {moduleKinds} from './cooperatiehof-builder.ts';
 import {fitOn, kindOf, lowModules, pandSpans, stairAxes} from './cooperatiehof-outer-builder.ts';
+import {cantedBays, fitOn as stuytFitOn, flatLayout, looksIntoCourt, pandModules, squareStubs} from './stuyt-israels-builder.ts';
 
 const wall = (x0: number, z0: number, x1: number, z1: number, top: number) => ({type: 'WallSurface', rings: [[[x0, top, z0], [x0, 0, z0], [x1, 0, z1], [x1, top, z1]]]});
 const A = [[0, 0], [10, 0], [10, 8], [0, 8]], B = [[10, 0], [20, 0], [20, 8], [10, 8]];
@@ -24,8 +25,10 @@ test('a shared wall of equal height is dropped from both panden; outer walls sta
 test('a party wall the neighbour covers only in part stays (3DBAG stopped the neighbour 1.3 m short of the shared corner)', () => {
   // pand B's 3DBAG party wall runs only z 0..6.7 of the shared 8 m line: A's full wall keeps the uncovered end closed
   const r = dropPartyWalls([A, B], [[wall(10, 0, 10, 8, 9)], [wall(10, 6.7, 10, 0, 9)]]);
-  assert.equal(r.dropped, 1);
+  // B's covered wall goes; A's keeps only the uncovered 1.3 m end (unbacked / clipWall)
   assert.deepEqual(r.pandOf, [0]);
+  const zs = r.surfaces[0].rings[0].map(p => p[2]);
+  assert.ok(Math.abs(Math.min(...zs) - 6.7) < 1e-6 && Math.abs(Math.max(...zs) - 8) < 1e-6, zs.join());
   // covered to within 0.3 m it still goes
   assert.equal(dropPartyWalls([A, B], [[wall(10, 0, 10, 8, 9)], [wall(10, 7.8, 10, 0, 9)]]).dropped, 2);
 });
@@ -187,4 +190,73 @@ test('splitSteppedWalls: a shop annex step becomes two rectangles; rectangles an
   assert.equal(k.length, 1);
   assert.equal(k[0].rings[0].length, 4);
   assert.deepEqual(span(k[0]), [0, 9, 13]);
+});
+
+test('stuyt cantedBays finds a bay whose cheeks run out, not the recess between two bays', () => {
+  const run = (a: [number, number], b: [number, number], n: [number, number]) => ({a, b, n, len: Math.hypot(b[0] - a[0], b[1] - a[1])});
+  const bay = [run([-3, 0], [0, 0], [0, 1]), run([0, 0], [0.5, 0.6], [-0.77, 0.64]), run([0.5, 0.6], [2, 0.6], [0, 1]), run([2, 0.6], [2.5, 0], [0.77, 0.64]), run([2.5, 0], [5, 0], [0, 1])];
+  const found = cantedBays(bay);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].front, 2);
+  assert.deepEqual(found[0].cheeks, [1, 3]);
+  const recess = [run([0, 0], [0.5, -0.6], [0.77, 0.64]), run([0.5, -0.6], [2, -0.6], [0, 1]), run([2, -0.6], [2.5, 0], [-0.77, 0.64])];
+  assert.equal(cantedBays(recess).length, 0);
+});
+
+test('stuyt flatLayout puts the portiek at the end of the longest piece and a column in the rest', () => {
+  assert.deepEqual(flatLayout(6, [[0, 6]]), {porch: 3, cols: []});
+  const l = flatLayout(10, [[0, 4], [4, 10]]);
+  assert.equal(l.porch, 7.25);
+  assert.deepEqual(l.cols, [2.375]);
+  assert.deepEqual(flatLayout(2, [[0, 2]]), {porch: null, cols: []});
+});
+
+test('stuyt pandModules: bay houses put the portiek away from the bay, a house without one backs onto its neighbour', () => {
+  const m = pandModules([{p: 0, q: 8, bay: 7}, {p: 8, q: 16, bay: 9}, {p: 16, q: 24, bay: null}]);
+  assert.deepEqual(m.porches, [2.75, 13.25, 18.75]);
+  assert.deepEqual(m.cols, [22.4]);
+});
+
+test('stuyt fitOn slides an opening off a piece seam, or gives up past max', () => {
+  const pieces = [{p: 0, q: 3}, {p: 3, q: 6}];
+  assert.equal(stuytFitOn(pieces, 1.5, 1), 1.5);
+  assert.equal(stuytFitOn(pieces, 3, 1), null);
+  assert.ok(Math.abs((stuytFitOn(pieces, 3, 1, 0.7) ?? 0) - 2.35) < 1e-9);
+});
+
+test('stuyt looksIntoCourt tests the point 1.5 m out against the court rectangle', () => {
+  const c = {rd: [110, 210] as [number, number], theta: 0, hu: 5, hv: 3};
+  assert.equal(looksIntoCourt(c, [100, 200], [1, 0], 4, -10), true);
+  assert.equal(looksIntoCourt(c, [100, 200], [-1, 0], 4, -10), false);
+  assert.equal(looksIntoCourt(c, [100, 200], [0, -1], 10, -6), true);
+  assert.equal(looksIntoCourt(c, [100, 200], [0, 1], 10, 1), false);
+});
+
+test('unbacked/clipWall: a party wall keeps only the stretch its neighbour does not back', () => {
+  const wall = (z0: number, z1: number) => ({type: 'WallSurface', rings: [[[0, 0, z0], [0, 0, z1], [0, 10, z1], [0, 10, z0]]]});
+  assert.deepEqual(unbacked([0, 0, 0], [0, 0, 4], [wall(0, 4)]), []);
+  assert.deepEqual(unbacked([0, 0, 0], [0, 0, 4], [wall(0, 2), wall(2.03, 4)]), []);
+  // the jog: the neighbour backs 0-3.6 m of the wall, 3.6-4 m stays open to the court
+  const gaps = unbacked([0, 0, 0], [0, 0, 4], [wall(0, 3.6)]);
+  assert.equal(gaps.length, 1);
+  assert.ok(Math.abs(gaps[0][0] - 3.6) < 1e-9 && gaps[0][1] === 4);
+  const cut = clipWall(wall(0, 4), [0, 0, 0], [0, 0, 4], 3.6, 4);
+  assert.deepEqual(cut.rings[0].map(p => p.map(v => Math.round(v * 100) / 100)), [[0, 0, 3.6], [0, 0, 4], [0, 10, 4], [0, 10, 3.6]]);
+});
+
+test('stuyt squareStubs turns a short wall a degree off the street onto it, its shared corners following', () => {
+  const wall = (a: number[], b: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], 10, b[1]], [a[0], 10, a[1]]]]});
+  // a 10 m wall along x, a 0.16 m stub 1.2 degrees off it, a roof corner on the stub's end
+  const stubEnd = [10.16, 0.0034];
+  const src = {surfaces: [wall([0, 0], [10, 0]), wall([10, 0], stubEnd), {type: 'RoofSurface', rings: [[[stubEnd[0], 10, stubEnd[1]], [0, 10, 0], [0, 10, 5]]]}]};
+  const out = squareStubs(src as never);
+  const stub = out.surfaces[1].rings[0];
+  // the stub now runs along x: its two ends at one z
+  assert.ok(Math.abs(stub[0][2] - stub[1][2]) < 1e-9);
+  // its free end moved 3.4 mm (pivoting on the long wall's corner) and the roof corner on it moved with it
+  assert.ok(Math.hypot(stub[1][0] - stubEnd[0], stub[1][2] - stubEnd[1]) < 0.004);
+  assert.deepEqual(out.surfaces[2].rings[0][0], stub[2].length ? [stub[1][0], 10, stub[1][2]] : null);
+  // the long wall is untouched; a stub square to it is left alone
+  assert.deepEqual(out.surfaces[0], src.surfaces[0]);
+  assert.equal(squareStubs({surfaces: [wall([0, 0], [10, 0]), wall([10, 0], [10, 0.3])]} as never).surfaces[1].rings[0][1][2], 0.3);
 });
