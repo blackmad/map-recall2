@@ -231780,6 +231780,1210 @@
         "bytes": 14512,
         "triangles": 516
       }
+    },
+    "peters-amstelveenseweg": {
+      "id": "peters-amstelveenseweg",
+      "name": "Peters complex, Amstelveenseweg",
+      "modelUrl": "./models/peters-amstelveenseweg.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012082954",
+        "NL.IMBAG.Pand.0363100012154695",
+        "NL.IMBAG.Pand.0363100012125477",
+        "NL.IMBAG.Pand.0363100012072095"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85671625,
+          52.3457306
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 90.2,
+        "widthMetres": 29.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.85671625,
+          52.3457306
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of 4 BAG panden (CC0) of ordekaart object 10203 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, L. Peters 1928), the Amstelveenseweg front with the Eosstraat and Laan der Hesperiden corners, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the complex's 17 blocks of flats into scripts/landmarks/peters-amstelveenseweg-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/peters-amstelveenseweg-brief.md and scripts/landmarks/peters-amstelveenseweg-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 1.6,
+        "phi": 1.15
+      },
+      "bagYear": 1928,
+      "materialOverrides": {
+        "brick": "#5f4a44",
+        "greyBrick": "#4a3c38",
+        "frame": "#e2dcc0",
+        "stone": "#e2dcc0",
+        "slate": "#4f4d4b",
+        "concrete": "#b9b6ad",
+        "dark": "#26292b",
+        "glass": "#3b4448",
+        "red": "#7a2e2a"
+      },
+      "attribution": {
+        "title": "Stadionbuurt housing (L. Peters, 1928): the Amstelveenseweg front with the Eosstraat and Laan der Hesperiden corners",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of purple-brown brick under a flat roof, a cantilevered band of cream-framed windows on the third floor, a set-back attic storey with a row of small square windows, recessed portieken with open stairs, cream casements set in. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8572937,
+                52.3461367
+              ],
+              [
+                4.8572236,
+                52.3461355
+              ],
+              [
+                4.857145,
+                52.3461248
+              ],
+              [
+                4.8571269,
+                52.3461111
+              ],
+              [
+                4.8571478,
+                52.3460957
+              ],
+              [
+                4.857133,
+                52.3460889
+              ],
+              [
+                4.8571345,
+                52.3460571
+              ],
+              [
+                4.8571174,
+                52.3460568
+              ],
+              [
+                4.8571193,
+                52.3460177
+              ],
+              [
+                4.8571364,
+                52.346018
+              ],
+              [
+                4.8571379,
+                52.345987
+              ],
+              [
+                4.8573007,
+                52.34599
+              ],
+              [
+                4.8572937,
+                52.3461367
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8573007,
+                52.34599
+              ],
+              [
+                4.8571379,
+                52.345987
+              ],
+              [
+                4.8571394,
+                52.3459561
+              ],
+              [
+                4.8571223,
+                52.3459557
+              ],
+              [
+                4.8571241,
+                52.3459167
+              ],
+              [
+                4.857126,
+                52.3458776
+              ],
+              [
+                4.8571431,
+                52.3458779
+              ],
+              [
+                4.8571446,
+                52.3458469
+              ],
+              [
+                4.8571459,
+                52.3458201
+              ],
+              [
+                4.8571138,
+                52.3458195
+              ],
+              [
+                4.8571159,
+                52.3457762
+              ],
+              [
+                4.8571198,
+                52.3456948
+              ],
+              [
+                4.8572169,
+                52.3457079
+              ],
+              [
+                4.8573142,
+                52.3457097
+              ],
+              [
+                4.8573007,
+                52.34599
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8573142,
+                52.3457097
+              ],
+              [
+                4.8572169,
+                52.3457079
+              ],
+              [
+                4.8571198,
+                52.3456948
+              ],
+              [
+                4.8570288,
+                52.3456826
+              ],
+              [
+                4.8570666,
+                52.3455774
+              ],
+              [
+                4.8570841,
+                52.3455705
+              ],
+              [
+                4.8571012,
+                52.3455728
+              ],
+              [
+                4.8571128,
+                52.3455405
+              ],
+              [
+                4.8570581,
+                52.3455331
+              ],
+              [
+                4.8569992,
+                52.3455251
+              ],
+              [
+                4.8570039,
+                52.3455119
+              ],
+              [
+                4.8569537,
+                52.3455051
+              ],
+              [
+                4.8569884,
+                52.345409
+              ],
+              [
+                4.8570743,
+                52.3454205
+              ],
+              [
+                4.8570717,
+                52.3454278
+              ],
+              [
+                4.8573299,
+                52.3454628
+              ],
+              [
+                4.857314,
+                52.345507
+              ],
+              [
+                4.8573204,
+                52.3455078
+              ],
+              [
+                4.8572744,
+                52.3456359
+              ],
+              [
+                4.8573175,
+                52.3456418
+              ],
+              [
+                4.8573142,
+                52.3457097
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8568908,
+                52.346168
+              ],
+              [
+                4.8569296,
+                52.3460605
+              ],
+              [
+                4.8570405,
+                52.3460755
+              ],
+              [
+                4.8570614,
+                52.3460783
+              ],
+              [
+                4.8570858,
+                52.3461018
+              ],
+              [
+                4.857105,
+                52.3461044
+              ],
+              [
+                4.8571095,
+                52.3461087
+              ],
+              [
+                4.8571269,
+                52.3461111
+              ],
+              [
+                4.857145,
+                52.3461248
+              ],
+              [
+                4.8572236,
+                52.3461355
+              ],
+              [
+                4.8572937,
+                52.3461367
+              ],
+              [
+                4.8572897,
+                52.3462184
+              ],
+              [
+                4.8572877,
+                52.3462205
+              ],
+              [
+                4.8572838,
+                52.3462212
+              ],
+              [
+                4.8568908,
+                52.346168
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          12.16576099395752,
+          -0.09600000083446503,
+          -54.56153869628906
+        ],
+        "max": [
+          41.70951843261719,
+          17.464000701904297,
+          36.02227783203125
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85671625,
+          52.3457306
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 90.58381652832031,
+        "heightMetres": 17.560000702738762,
+        "depthMetres": 29.543757438659668,
+        "depthCoverage": 1.008319366507156
+      },
+      "triangles": 17059,
+      "bytes": 218156,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "peters-eosstraat": {
+      "id": "peters-eosstraat",
+      "name": "Peters complex, Eosstraat",
+      "modelUrl": "./models/peters-eosstraat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012078267",
+        "NL.IMBAG.Pand.0363100012102026",
+        "NL.IMBAG.Pand.0363100012101242",
+        "NL.IMBAG.Pand.0363100012074841",
+        "NL.IMBAG.Pand.0363100012129718"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85671625,
+          52.3457306
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 61.1,
+        "widthMetres": 25.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.85671625,
+          52.3457306
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of 5 BAG panden (CC0) of ordekaart object 10203 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, L. Peters 1928), the Eosstraat front and the Hestiastraat north leg, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the complex's 17 blocks of flats into scripts/landmarks/peters-eosstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/peters-amstelveenseweg-brief.md and scripts/landmarks/peters-eosstraat-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 3.4,
+        "phi": 1.15
+      },
+      "bagYear": 1928,
+      "materialOverrides": {
+        "brick": "#5f4a44",
+        "greyBrick": "#4a3c38",
+        "frame": "#e2dcc0",
+        "stone": "#e2dcc0",
+        "slate": "#4f4d4b",
+        "concrete": "#b9b6ad",
+        "dark": "#26292b",
+        "glass": "#3b4448",
+        "red": "#7a2e2a"
+      },
+      "attribution": {
+        "title": "Stadionbuurt housing (L. Peters, 1928): the Eosstraat front and the Hestiastraat north leg",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of purple-brown brick under a flat roof, a cantilevered band of cream-framed windows on the third floor, a set-back attic storey with a row of small square windows, recessed portieken with open stairs, cream casements set in. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8568908,
+                52.346168
+              ],
+              [
+                4.8566709,
+                52.3461382
+              ],
+              [
+                4.8566886,
+                52.3460893
+              ],
+              [
+                4.8566777,
+                52.3460878
+              ],
+              [
+                4.8567013,
+                52.3460224
+              ],
+              [
+                4.8567401,
+                52.3460277
+              ],
+              [
+                4.8567614,
+                52.3460482
+              ],
+              [
+                4.8567813,
+                52.3460404
+              ],
+              [
+                4.8568186,
+                52.3460455
+              ],
+              [
+                4.8569296,
+                52.3460605
+              ],
+              [
+                4.8568908,
+                52.346168
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8565631,
+                52.3460817
+              ],
+              [
+                4.8565505,
+                52.3460771
+              ],
+              [
+                4.8565763,
+                52.3460055
+              ],
+              [
+                4.8565899,
+                52.3460073
+              ],
+              [
+                4.8567013,
+                52.3460224
+              ],
+              [
+                4.8566777,
+                52.3460878
+              ],
+              [
+                4.8566886,
+                52.3460893
+              ],
+              [
+                4.8566709,
+                52.3461382
+              ],
+              [
+                4.8565486,
+                52.3461217
+              ],
+              [
+                4.8565631,
+                52.3460817
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8565899,
+                52.3460073
+              ],
+              [
+                4.8565763,
+                52.3460055
+              ],
+              [
+                4.8566014,
+                52.3459362
+              ],
+              [
+                4.856615,
+                52.345938
+              ],
+              [
+                4.8567766,
+                52.3459599
+              ],
+              [
+                4.85676,
+                52.3460059
+              ],
+              [
+                4.8567485,
+                52.3460043
+              ],
+              [
+                4.8567401,
+                52.3460277
+              ],
+              [
+                4.8567013,
+                52.3460224
+              ],
+              [
+                4.8565899,
+                52.3460073
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.856852,
+                52.3458974
+              ],
+              [
+                4.8568162,
+                52.3458925
+              ],
+              [
+                4.8568025,
+                52.3459304
+              ],
+              [
+                4.856788,
+                52.3459284
+              ],
+              [
+                4.8567766,
+                52.3459599
+              ],
+              [
+                4.856615,
+                52.345938
+              ],
+              [
+                4.8566651,
+                52.3457993
+              ],
+              [
+                4.8568267,
+                52.3458213
+              ],
+              [
+                4.8568626,
+                52.3458261
+              ],
+              [
+                4.8568512,
+                52.3458576
+              ],
+              [
+                4.8568657,
+                52.3458596
+              ],
+              [
+                4.856852,
+                52.3458974
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8568267,
+                52.3458213
+              ],
+              [
+                4.8566651,
+                52.3457993
+              ],
+              [
+                4.8566515,
+                52.3457975
+              ],
+              [
+                4.8566645,
+                52.3457615
+              ],
+              [
+                4.8566457,
+                52.345759
+              ],
+              [
+                4.8566498,
+                52.3457475
+              ],
+              [
+                4.8565905,
+                52.3457395
+              ],
+              [
+                4.8565935,
+                52.3457312
+              ],
+              [
+                4.8566264,
+                52.3456394
+              ],
+              [
+                4.8566343,
+                52.3456174
+              ],
+              [
+                4.856747,
+                52.3456326
+              ],
+              [
+                4.8568121,
+                52.3456967
+              ],
+              [
+                4.856781,
+                52.3457086
+              ],
+              [
+                4.8568448,
+                52.3457714
+              ],
+              [
+                4.8568267,
+                52.3458213
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.338380813598633,
+          -0.08399999886751175,
+          -48.70405960083008
+        ],
+        "max": [
+          14.879240036010742,
+          19.440000534057617,
+          12.541000366210938
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85671625,
+          52.3457306
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 61.245059967041016,
+        "heightMetres": 19.52400053292513,
+        "depthMetres": 26.217620849609375,
+        "depthCoverage": 1.0122633532667713
+      },
+      "triangles": 8825,
+      "bytes": 125092,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "peters-hesperiden": {
+      "id": "peters-hesperiden",
+      "name": "Peters complex, Laan der Hesperiden",
+      "modelUrl": "./models/peters-hesperiden.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012097633",
+        "NL.IMBAG.Pand.0363100012091319",
+        "NL.IMBAG.Pand.0363100012103456",
+        "NL.IMBAG.Pand.0363100012128051",
+        "NL.IMBAG.Pand.0363100012141710",
+        "NL.IMBAG.Pand.0363100012136264",
+        "NL.IMBAG.Pand.0363100012122894",
+        "NL.IMBAG.Pand.0363100012130190"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85671625,
+          52.3457306
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.8,
+        "widthMetres": 49.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.85671625,
+          52.3457306
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of 8 BAG panden (CC0) of ordekaart object 10203 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, L. Peters 1928), the Laan der Hesperiden front and the Hestiastraat south leg, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the complex's 17 blocks of flats into scripts/landmarks/peters-hesperiden-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/peters-amstelveenseweg-brief.md and scripts/landmarks/peters-hesperiden-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 0.2,
+        "phi": 1.15
+      },
+      "bagYear": 1928,
+      "materialOverrides": {
+        "brick": "#5f4a44",
+        "greyBrick": "#4a3c38",
+        "frame": "#e2dcc0",
+        "stone": "#e2dcc0",
+        "slate": "#4f4d4b",
+        "concrete": "#b9b6ad",
+        "dark": "#26292b",
+        "glass": "#3b4448",
+        "red": "#7a2e2a"
+      },
+      "attribution": {
+        "title": "Stadionbuurt housing (L. Peters, 1928): the Laan der Hesperiden front and the Hestiastraat south leg",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of purple-brown brick under a flat roof, a cantilevered band of cream-framed windows on the third floor, a set-back attic storey with a row of small square windows, recessed portieken with open stairs, cream casements set in. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8569537,
+                52.3455051
+              ],
+              [
+                4.856909,
+                52.3454991
+              ],
+              [
+                4.8569055,
+                52.3455087
+              ],
+              [
+                4.8568482,
+                52.3455009
+              ],
+              [
+                4.8567909,
+                52.3454932
+              ],
+              [
+                4.8567944,
+                52.3454835
+              ],
+              [
+                4.8567496,
+                52.3454775
+              ],
+              [
+                4.8567843,
+                52.3453814
+              ],
+              [
+                4.8569884,
+                52.345409
+              ],
+              [
+                4.8569537,
+                52.3455051
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8567496,
+                52.3454775
+              ],
+              [
+                4.8567049,
+                52.3454714
+              ],
+              [
+                4.8567014,
+                52.345481
+              ],
+              [
+                4.8566441,
+                52.3454733
+              ],
+              [
+                4.8565868,
+                52.3454655
+              ],
+              [
+                4.8565903,
+                52.3454559
+              ],
+              [
+                4.8565522,
+                52.3454507
+              ],
+              [
+                4.856547,
+                52.3454458
+              ],
+              [
+                4.8565497,
+                52.3454384
+              ],
+              [
+                4.8565803,
+                52.3453537
+              ],
+              [
+                4.8567843,
+                52.3453814
+              ],
+              [
+                4.8567496,
+                52.3454775
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8565497,
+                52.3454384
+              ],
+              [
+                4.8565069,
+                52.3454326
+              ],
+              [
+                4.8564785,
+                52.345438
+              ],
+              [
+                4.856471,
+                52.345459
+              ],
+              [
+                4.8564381,
+                52.3454546
+              ],
+              [
+                4.8564489,
+                52.3454247
+              ],
+              [
+                4.8564408,
+                52.3454236
+              ],
+              [
+                4.8564688,
+                52.3453461
+              ],
+              [
+                4.8564918,
+                52.3453492
+              ],
+              [
+                4.8564944,
+                52.3453422
+              ],
+              [
+                4.8565803,
+                52.3453537
+              ],
+              [
+                4.8565497,
+                52.3454384
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8563771,
+                52.3453477
+              ],
+              [
+                4.8563624,
+                52.3453456
+              ],
+              [
+                4.8563689,
+                52.3453274
+              ],
+              [
+                4.856384,
+                52.3453268
+              ],
+              [
+                4.8563978,
+                52.3453312
+              ],
+              [
+                4.856396,
+                52.3453362
+              ],
+              [
+                4.8564688,
+                52.3453461
+              ],
+              [
+                4.8564408,
+                52.3454236
+              ],
+              [
+                4.8564489,
+                52.3454247
+              ],
+              [
+                4.8564381,
+                52.3454546
+              ],
+              [
+                4.8563431,
+                52.3454417
+              ],
+              [
+                4.856348,
+                52.3454282
+              ],
+              [
+                4.8563691,
+                52.3453698
+              ],
+              [
+                4.8563771,
+                52.3453477
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8564655,
+                52.3455299
+              ],
+              [
+                4.8563185,
+                52.34551
+              ],
+              [
+                4.8563431,
+                52.3454417
+              ],
+              [
+                4.8564381,
+                52.3454546
+              ],
+              [
+                4.856471,
+                52.345459
+              ],
+              [
+                4.8564772,
+                52.3454599
+              ],
+              [
+                4.8564877,
+                52.3454684
+              ],
+              [
+                4.8564655,
+                52.3455299
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8564587,
+                52.3455911
+              ],
+              [
+                4.85644,
+                52.3456018
+              ],
+              [
+                4.8563912,
+                52.3455952
+              ],
+              [
+                4.8562925,
+                52.3455819
+              ],
+              [
+                4.8563185,
+                52.34551
+              ],
+              [
+                4.8564655,
+                52.3455299
+              ],
+              [
+                4.8564801,
+                52.3455319
+              ],
+              [
+                4.8564587,
+                52.3455911
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8563693,
+                52.345701
+              ],
+              [
+                4.8563663,
+                52.3457093
+              ],
+              [
+                4.8563072,
+                52.3457014
+              ],
+              [
+                4.8563057,
+                52.3456924
+              ],
+              [
+                4.8562713,
+                52.3456878
+              ],
+              [
+                4.856255,
+                52.3456856
+              ],
+              [
+                4.8562925,
+                52.3455819
+              ],
+              [
+                4.8563912,
+                52.3455952
+              ],
+              [
+                4.8563687,
+                52.3456578
+              ],
+              [
+                4.856384,
+                52.3456598
+              ],
+              [
+                4.8563693,
+                52.345701
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8565935,
+                52.3457312
+              ],
+              [
+                4.8565905,
+                52.3457395
+              ],
+              [
+                4.856436,
+                52.3457187
+              ],
+              [
+                4.8563663,
+                52.3457093
+              ],
+              [
+                4.8563693,
+                52.345701
+              ],
+              [
+                4.856384,
+                52.3456598
+              ],
+              [
+                4.8563687,
+                52.3456578
+              ],
+              [
+                4.8563912,
+                52.3455952
+              ],
+              [
+                4.85644,
+                52.3456018
+              ],
+              [
+                4.8564499,
+                52.3456156
+              ],
+              [
+                4.8565109,
+                52.3456238
+              ],
+              [
+                4.8565152,
+                52.3456119
+              ],
+              [
+                4.8565806,
+                52.3456207
+              ],
+              [
+                4.8565763,
+                52.3456326
+              ],
+              [
+                4.8566264,
+                52.3456394
+              ],
+              [
+                4.8565935,
+                52.3457312
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -31.546035766601562,
+          -0.05700000002980232,
+          -1.0931988954544067
+        ],
+        "max": [
+          18.27899932861328,
+          17.89699935913086,
+          44.880611419677734
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.85671625,
+          52.3457306
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 49.825035095214844,
+        "heightMetres": 17.95399935916066,
+        "depthMetres": 45.97381031513214,
+        "depthCoverage": 0.9250263644895802
+      },
+      "triangles": 9459,
+      "bytes": 134756,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

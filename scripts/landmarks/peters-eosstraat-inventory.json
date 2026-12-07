@@ -1,0 +1,172 @@
+{
+ "schemaVersion": 1,
+ "id": "peters-eosstraat",
+ "pand": "0363100012078267",
+ "brief": "scripts/landmarks/peters-amstelveenseweg-brief.md",
+ "signature": [
+  "pe-groups",
+  "pe-tower",
+  "pe-grille",
+  "pe-attic",
+  "pe-portiek"
+ ],
+ "walls": [
+  {
+   "tag": "w02-348",
+   "bearing": 348,
+   "lengthM": 51.4,
+   "centre": [
+    4.856919,
+    52.3461735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00118",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pe-groups",
+     "kind": "window-shape",
+     "where": "groups of four narrow windows on three storeys with cream blocks at the head and sill of each jamb",
+     "approxSizeM": [
+      5,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00118",
+     "how": "set-in 0.86 m windows on a 1.3 m pitch at the measured positions, cream blocks 0.1 m proud at each jamb"
+    },
+    {
+     "id": "pe-grille",
+     "kind": "window-shape",
+     "where": "white grilled stair lights over the two portieken, 3.4-5.9 m",
+     "approxSizeM": [
+      1,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_05-50-45_00118",
+     "how": "a set-in light of three by six panes in cream frames"
+    },
+    {
+     "id": "pe-portiek",
+     "kind": "other",
+     "where": "recessed portieken with open stairs up to the first landing",
+     "approxSizeM": [
+      1.5,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_05-50-45_00118",
+     "how": "a 0.9 m deep dark recess 0.15-3.3 m"
+    },
+    {
+     "id": "pe-attic",
+     "kind": "window-shape",
+     "where": "the attic's row of small square windows, 13.2-13.9 m, 1.3 m apart",
+     "approxSizeM": [
+      25,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00118",
+     "how": "set-in 0.6 m squares on a 1.3 m pitch"
+    },
+    {
+     "id": "pe-oriel",
+     "kind": "other",
+     "where": "a white box oriel on the first floor at the west end",
+     "approxSizeM": [
+      2.4,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_05-50-45_00118",
+     "how": "a cream box 0.5 m out round a three-light window: apron, cap and cheeks"
+    }
+   ]
+  },
+  {
+   "tag": "w05-168",
+   "bearing": 168,
+   "lengthM": 19.5,
+   "centre": [
+    4.8569239,
+    52.346062
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-168",
+   "bearing": 168,
+   "lengthM": 11.4,
+   "centre": [
+    4.856661,
+    52.346019
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241105_0934_Track12_Sphere_00072",
+   "capturedAt": "2024-11-05",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-258",
+   "bearing": 258,
+   "lengthM": 8.1,
+   "centre": [
+    4.856566,
+    52.3460435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00096",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pe-reddoors",
+     "kind": "other",
+     "where": "red storage doors under a white concrete ledge, an open stair",
+     "approxSizeM": [
+      8,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00096",
+     "how": "set-in red doors, a 0.35 m cream ledge at 3.2-3.45 m, a dark recess"
+    }
+   ]
+  },
+  {
+   "tag": "w21-257",
+   "bearing": 257,
+   "lengthM": 4.6,
+   "centre": [
+    4.8565584,
+    52.346104
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00097",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pe-tower",
+     "kind": "tower",
+     "where": "the brick corner tower on the Hestiastraat to 18.4 m: one column of windows over a round-arched red gate",
+     "approxSizeM": [
+      4.6,
+      18.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00097",
+     "how": "3DBAG tower kept; one window column, the red gate with a red half-disc head and a brick arch ring"
+    }
+   ]
+  }
+ ]
+}
