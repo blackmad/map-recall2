@@ -9023,40 +9023,40 @@
   }
  },
  "walenkamp-meeuwenlaan": {
-  "sourceHash": "8fe7fecfe6062726",
+  "sourceHash": "bebb7649f92ffc29",
   "buildVersion": 2,
-  "bytes": 72716,
-  "triangles": 4105,
+  "bytes": 74608,
+  "triangles": 4239,
   "lod2": {
-   "sourceHash": "8fe7fecfe6062726",
+   "sourceHash": "bebb7649f92ffc29",
    "buildVersion": 6,
-   "bytes": 15908,
-   "triangles": 599,
+   "bytes": 15348,
+   "triangles": 596,
    "cap": 600
   }
  },
  "walenkamp-mezenstraat": {
-  "sourceHash": "2ef70f377a943539",
+  "sourceHash": "fe463efe029aafc5",
   "buildVersion": 2,
-  "bytes": 64500,
-  "triangles": 3554,
+  "bytes": 64592,
+  "triangles": 3584,
   "lod2": {
-   "sourceHash": "2ef70f377a943539",
+   "sourceHash": "fe463efe029aafc5",
    "buildVersion": 6,
-   "bytes": 14212,
+   "bytes": 14812,
    "triangles": 600,
    "cap": 600
   }
  },
  "walenkamp-ganzenweg": {
-  "sourceHash": "2155a9f14478661e",
+  "sourceHash": "aacfa00c3f3792d6",
   "buildVersion": 2,
-  "bytes": 33740,
-  "triangles": 1354,
+  "bytes": 33952,
+  "triangles": 1362,
   "lod2": {
-   "sourceHash": "2155a9f14478661e",
+   "sourceHash": "aacfa00c3f3792d6",
    "buildVersion": 6,
-   "bytes": 14512,
+   "bytes": 14572,
    "triangles": 516
   }
  },
