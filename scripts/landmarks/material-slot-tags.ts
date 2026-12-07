@@ -204,6 +204,19 @@ const GULDEN_AURIKEL: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'window glass'},
 };
 
+// Lane blocks-gulden-nigelle-20261207: the two 1925 rings north of the Nigellestraat (ordekaart 14008, 14079), GULDEN_AURIKEL
+// re-measured. The 2025 crops are glare-washed (mid-tone medians: fresia w03-167 upper brick #d3b29d sunlit, #a78f87 in the 2024
+// overcast alt; ground storey #606068 overcast, #3b3332 shaded on w17-14; sunlit pantile aurikel w06-141 #b39b89, overcast
+// #867e79), all the same hue family as the Aurikelstraat rows. The first rows' brick #9c6a5a read orange and their tile #8a6a5c
+// brown in game: the brick is drawn cooler and pinker (the overcast crop's hue), the pantile a saturated red-brown (as
+// KUIPERS_VEER's #9a4b36).
+const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
+  ...GULDEN_AURIKEL,
+  brick: {slot: 'brick', measured: '#8e5f56', why: 'the salmon-red brick of the upper storey (fresia w03-167 #d3b29d sunlit, #a78f87 overcast; drawn at the overcast hue, darker)'},
+  greyBrick: {slot: 'brick', measured: '#574a4c', why: 'the dark purple-brown brick of the ground storey (w03-167 alt #606068, w17-14 #3b3332 shaded)'},
+  red: {slot: 'roofTile', measured: '#96503c', why: 'the red-brown pantile saddle and hip roofs (aurikel w06-141 #b39b89 sunlit, washed by glare; drawn red-brown)'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -809,6 +822,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'gulden-aurikel-noord': GULDEN_AURIKEL,
   'gulden-aurikel-zuid': GULDEN_AURIKEL,
   'gulden-nigellestraat': GULDEN_AURIKEL,
+  'gulden-nigelle-aurikel': GULDEN_NIGELLE,
+  'gulden-nigelle-fresia': GULDEN_NIGELLE,
   'sportstraat-gratama-west': GRATAMA_HAGA,
   'sportstraat-gratama-noord': GRATAMA_HAGA,
   'sportstraat-gratama-oost': GRATAMA_HAGA,

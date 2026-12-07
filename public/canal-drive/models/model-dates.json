@@ -2567,8 +2567,8 @@
       "dateSource": "asset-update"
     },
     "epen-bertelmanplein-west": {
-      "updatedAt": "2026-12-07T04:40:01.155Z",
-      "version": "009ec0617ab959fe",
+      "updatedAt": "2026-12-07T07:08:24.874Z",
+      "version": "1a9ce257a417999a",
       "dateSource": "asset-update"
     },
     "epen-bertelmanplein-west.lod1": {
@@ -2612,8 +2612,8 @@
       "dateSource": "asset-update"
     },
     "epen-des-presstraat": {
-      "updatedAt": "2026-12-07T04:40:01.120Z",
-      "version": "ef5bc2f7c6d5a377",
+      "updatedAt": "2026-12-07T07:08:24.840Z",
+      "version": "19589746a74997ae",
       "dateSource": "asset-update"
     },
     "epen-des-presstraat.lod1": {
@@ -2642,8 +2642,8 @@
       "dateSource": "asset-update"
     },
     "epen-lastmankade": {
-      "updatedAt": "2026-12-07T04:40:01.086Z",
-      "version": "958d09656949e921",
+      "updatedAt": "2026-12-07T07:08:24.818Z",
+      "version": "ec77e934c9a32989",
       "dateSource": "asset-update"
     },
     "epen-lastmankade.lod1": {
@@ -3289,6 +3289,36 @@
     "gulden-mesdag-zuid.lod2": {
       "updatedAt": "2026-12-07T01:45:51.092Z",
       "version": "7a343f31504933a8",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-aurikel": {
+      "updatedAt": "2026-12-07T06:28:16.672Z",
+      "version": "b3a39d156d6fa73e",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-aurikel.lod1": {
+      "updatedAt": "2026-12-07T07:07:04.857Z",
+      "version": "65a91c001e91b548",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-aurikel.lod2": {
+      "updatedAt": "2026-12-07T07:07:04.857Z",
+      "version": "89d7faa509e7e636",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-fresia": {
+      "updatedAt": "2026-12-07T06:28:16.838Z",
+      "version": "62cc4047cc5fba1a",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-fresia.lod1": {
+      "updatedAt": "2026-12-07T07:07:04.860Z",
+      "version": "4d4200b1d39c3b25",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-fresia.lod2": {
+      "updatedAt": "2026-12-07T07:07:04.860Z",
+      "version": "f66985a04ee60ca9",
       "dateSource": "asset-update"
     },
     "gulden-nigellestraat": {
@@ -5406,9 +5436,29 @@
       "version": "398402cfa9c1c769",
       "dateSource": "asset-update"
     },
+    "lippits-hilligaert.lod1": {
+      "updatedAt": "2026-12-07T05:41:50.759Z",
+      "version": "264d5775226c05ea",
+      "dateSource": "asset-update"
+    },
+    "lippits-hilligaert.lod2": {
+      "updatedAt": "2026-12-07T05:41:50.759Z",
+      "version": "e856284331923df7",
+      "dateSource": "asset-update"
+    },
     "lippits-israelskade": {
       "updatedAt": "2026-12-07T05:10:13.933Z",
       "version": "e1fe945dae0080f8",
+      "dateSource": "asset-update"
+    },
+    "lippits-israelskade.lod1": {
+      "updatedAt": "2026-12-07T05:41:50.761Z",
+      "version": "96be3197b0fc7f8f",
+      "dateSource": "asset-update"
+    },
+    "lippits-israelskade.lod2": {
+      "updatedAt": "2026-12-07T05:41:50.761Z",
+      "version": "58c25e20404abb25",
       "dateSource": "asset-update"
     },
     "lippits-ruysdaelkade": {
@@ -5416,14 +5466,44 @@
       "version": "ff6ab80d443082a5",
       "dateSource": "asset-update"
     },
+    "lippits-ruysdaelkade.lod1": {
+      "updatedAt": "2026-12-07T05:41:50.762Z",
+      "version": "a300d6df2edecc42",
+      "dateSource": "asset-update"
+    },
+    "lippits-ruysdaelkade.lod2": {
+      "updatedAt": "2026-12-07T05:41:50.762Z",
+      "version": "dc56359db3c8c970",
+      "dateSource": "asset-update"
+    },
     "lippits-vangogh-noord": {
       "updatedAt": "2026-12-07T05:25:24.099Z",
       "version": "e3cf0a9b2cb8cbb2",
       "dateSource": "asset-update"
     },
+    "lippits-vangogh-noord.lod1": {
+      "updatedAt": "2026-12-07T05:41:50.763Z",
+      "version": "32e5074969370f74",
+      "dateSource": "asset-update"
+    },
+    "lippits-vangogh-noord.lod2": {
+      "updatedAt": "2026-12-07T05:41:50.763Z",
+      "version": "a937570bce99441a",
+      "dateSource": "asset-update"
+    },
     "lippits-vangogh-zuid": {
       "updatedAt": "2026-12-07T05:25:24.191Z",
       "version": "0e0f857a8dc978b1",
+      "dateSource": "asset-update"
+    },
+    "lippits-vangogh-zuid.lod1": {
+      "updatedAt": "2026-12-07T05:41:50.765Z",
+      "version": "971974652b28b58d",
+      "dateSource": "asset-update"
+    },
+    "lippits-vangogh-zuid.lod2": {
+      "updatedAt": "2026-12-07T05:41:50.765Z",
+      "version": "c61e7fa52c5b825f",
       "dateSource": "asset-update"
     },
     "ljg-synagoge": {

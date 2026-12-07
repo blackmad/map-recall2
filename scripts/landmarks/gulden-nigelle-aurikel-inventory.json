@@ -1,0 +1,271 @@
+{
+ "schemaVersion": 1,
+ "id": "gulden-nigelle-aurikel",
+ "pand": "0363100012061317",
+ "brief": "scripts/landmarks/gulden-nigelle-aurikel-brief.md",
+ "signature": [
+  "dormer-strips",
+  "two-tone-brick",
+  "door-pairs",
+  "white-eaves",
+  "two-light-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-199",
+   "bearing": 199,
+   "lengthM": 84.2,
+   "centre": [
+    4.916484,
+    52.3962065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01838",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "dormer-strips",
+     "kind": "window-shape",
+     "where": "on the street slope of every house, almost the whole house width, a white boarded front with a row of dark-framed lights",
+     "approxSizeM": [
+      7.4,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "stripDormer (hand-block-kit): one boarded box per house 1.6 m behind the wall (0.9 m on the one-storey houses), 0.55 m in from each party line, its back buried in the 3DBAG slope, two or three set-in three-pane lights with dark grey-green frames, a dark flat cap; the individual dormer widths and the gaps between neighbours' dormers are drawn alike"
+    },
+    {
+     "id": "two-tone-brick",
+     "kind": "other",
+     "where": "the whole front: the ground storey in dark purple-brown brick up to the door heads, salmon-red brick above",
+     "approxSizeM": [
+      8.5,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "two colour bands on every street front (greyBrick to 2.25 m, brick above) The one-storey end houses keep the dark ground band under the upper brick here (w03-167 left), drawn so (lowTwoTone)."
+    },
+    {
+     "id": "door-pairs",
+     "kind": "window-shape",
+     "where": "ground storey: a pair of dark doors in white frames on every party line, a single door mid-house",
+     "approxSizeM": [
+      1.9,
+      2.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "houseModule: three set-in doors per 8.5 m house, white frames with a top-light bar, mirrored house by house"
+    },
+    {
+     "id": "two-light-windows",
+     "kind": "window-shape",
+     "where": "a wide two-light window and a narrow one in the ground storey, two wide two-light windows with top lights upstairs",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "set-in white-framed openings 16 cm deep with mullion and transom, on the module positions read off zuid w01-77"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "along the eaves of every front",
+     "approxSizeM": [
+      8.5,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "a white boxed eaves board 0.32 m proud along each wall piece's top"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "on the ridge, one per house",
+     "approxSizeM": [
+      0.6,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "one brick stack with a dark cap at the middle of each pand's ridge"
+    },
+    {
+     "id": "house-numbers",
+     "kind": "lettering",
+     "where": "small enamel numbers over the doors",
+     "approxSizeM": [
+      0.15,
+      0.1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "skip": {
+      "reason": "too-small",
+      "note": "10-15 cm plates over the doors"
+     }
+    },
+    {
+     "id": "hipped-end-houses",
+     "kind": "other",
+     "where": "the lower end houses at the ring corners: one storey and a tall hipped pantile roof with a small dormer (fresia w17-14, w27-46, w29-77; aurikel w06-141, w08-109)",
+     "approxSizeM": [
+      8.0,
+      7.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_01838",
+     "how": "the 3DBAG hip roofs kept; the dormer drawn by stripDormer where the slope buries it (a strip, not their pitched-cheek small dormer)"
+    }
+   ]
+  },
+  {
+   "tag": "w02-347",
+   "bearing": 347,
+   "lengthM": 51.8,
+   "centre": [
+    4.9161895,
+    52.3965855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02013",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w03-77",
+   "bearing": 77,
+   "lengthM": 51.3,
+   "centre": [
+    4.9172105,
+    52.3964345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01884",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w04-347",
+   "bearing": 347,
+   "lengthM": 38,
+   "centre": [
+    4.916853,
+    52.39662
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02022",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w05-257",
+   "bearing": 257,
+   "lengthM": 23.4,
+   "centre": [
+    4.9158585,
+    52.3964305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01824",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w06-141",
+   "bearing": 141,
+   "lengthM": 9,
+   "centre": [
+    4.917204,
+    52.396137
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01874",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w07-78",
+   "bearing": 78,
+   "lengthM": 6.5,
+   "centre": [
+    4.9165705,
+    52.3966095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02023",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w08-109",
+   "bearing": 109,
+   "lengthM": 4.5,
+   "centre": [
+    4.9170804,
+    52.3961043
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01874",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w09-199",
+   "bearing": 199,
+   "lengthM": 4.5,
+   "centre": [
+    4.9171219,
+    52.3961173
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01846",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  },
+  {
+   "tag": "w10-77",
+   "bearing": 77,
+   "lengthM": 4.5,
+   "centre": [
+    4.9172477,
+    52.3961825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01878",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w01-199; items listed there"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

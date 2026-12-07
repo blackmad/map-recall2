@@ -10,6 +10,8 @@ import {fitOn, pandSpans, partRuns, type Src} from './gratama-haga-builder';
 import noord from './gulden-aurikel-noord-footprints.json';
 import zuid from './gulden-aurikel-zuid-footprints.json';
 import nigelle from './gulden-nigellestraat-footprints.json';
+import nigAurikel from './gulden-nigelle-aurikel-footprints.json';
+import nigFresia from './gulden-nigelle-fresia-footprints.json';
 
 /**
  * Z.D.J.W. Gulden and M. Geldmaker's low-rise housing round the Aurikelstraat, Amsterdam-Noord (1925-27; ordekaart orde 2,
@@ -42,8 +44,10 @@ const UP_SILL = 2.35, UP_HEAD = 0.85;
 const MOD = {pairDoor: 0.55, wide: 2.7, single: 4.9, narrow: 6.4, up2: 5.95, ref: 8.5};
 const WIDE = 2.3, NARROW = 1.0, DOOR_W = 0.78;
 
-/** The openings of one house front on [p, q] (mirrored when `flip`), eaves at `top`. Pure: positions along the run. */
-export function houseModule(p: number, q: number, top: number, flip: boolean): Win[] {
+/** The openings of one house front on [p, q] (mirrored when `flip`), eaves at `top`. Pure: positions along the run.
+ *  `upPair` (lane blocks-gulden-nigelle-20261207): each wide upstairs window is a pair of 1.1 m single lights 1.6 m apart, as on
+ *  the north fronts of the 1925 rings (gulden-nigelle-aurikel w02-347, gulden-nigelle-fresia w01-315). Absent: unchanged. */
+export function houseModule(p: number, q: number, top: number, flip: boolean, upPair = false): Win[] {
   const L = q - p, k = L / MOD.ref, at = (x: number) => (flip ? q - x : p + x), out: Win[] = [];
   const up: [number, number] = [top - UP_SILL, top - UP_HEAD], hasUp = up[0] > DARK_TOP + 0.6;
   const door = (s: number) => out.push({s, w: DOOR_W, y: DOOR, o: {depth: 0.22, frame: C.frame, edge: 0.1, back: C.door, bars: [DOOR[1] - 0.45]}});
@@ -59,11 +63,26 @@ export function houseModule(p: number, q: number, top: number, flip: boolean): W
   door(at(MOD.single * k));
   out.push({s: at(MOD.wide * k), w: WIDE, y: GROUND, o: WIN({bars: [1.05]})});
   out.push({s: at(MOD.narrow * k), w: NARROW, y: GROUND, o: WIN({cols: 1, bars: [1.05]})});
-  if (hasUp) for (const s of [MOD.wide * k, MOD.up2 * k]) out.push({s: at(s), w: WIDE, y: up, o: WIN({bars: [up[1] - up[0] - 0.42]})});
+  if (hasUp && upPair) for (const s of [MOD.wide * k, MOD.up2 * k]) for (const d of [-0.8, 0.8]) out.push({s: at(s) + d, w: 1.1, y: up, o: WIN({cols: 1, bars: [up[1] - up[0] - 0.42]})});
+  else if (hasUp) for (const s of [MOD.wide * k, MOD.up2 * k]) out.push({s: at(s), w: WIDE, y: up, o: WIN({bars: [up[1] - up[0] - 0.42]})});
   return out;
 }
 
-function front(i: number, e: Run, rings: number[][][]): {F: Front; spans: [number, number, number][]; top: number} {
+/**
+ * Per-model variant (lane blocks-gulden-nigelle-20261207, ordekaart 14008 / 14079). Absent: the three 2026-12-07 models,
+ * byte-identical.
+ *  - `lowTwoTone`: a house piece lower than 5 m keeps the dark ground storey to DARK_TOP under the upper brick, as the
+ *    Fresiastraat / Nigellestraat end houses show (gulden-nigelle-fresia w03-167), instead of dark brick to the eaves.
+ *  - `mirror`: per front (run index), one character per house along the run: '0' the wide window at the run's start side, '1'
+ *    mirrored, '.' the default parity (odd houses mirrored). Read off the photos; the mirroring does not strictly alternate:
+ *    gulden-nigelle-aurikel w01-199 reads n D W D | D W d n | D W d n | D n d W (houses 0-3 of run 2). Fronts read and found on
+ *    the default parity: aurikel runs 1 (w03-77), 3 (w02-347); fresia runs 3 (w03-167), 4 (w05-77).
+ *  - `upPair`: run indices whose upstairs windows are narrow pairs (houseModule `upPair`).
+ *  - `dormerFit`: dormers fitted to the roof they stand on: lower under a higher-eaved house, shortened under a hipped end.
+ */
+export type AurikelOpts = {lowTwoTone?: boolean; mirror?: Readonly<Record<number, string>>; upPair?: readonly number[]; dormerFit?: boolean};
+
+function front(i: number, e: Run, rings: number[][][], o: AurikelOpts = {}): {F: Front; spans: [number, number, number][]; top: number} {
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   const pieces = (e.pieces ?? []).map(([p, q, h]) => {
     const [s0, s1] = [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y);
@@ -75,7 +94,8 @@ function front(i: number, e: Run, rings: number[][][]): {F: Front; spans: [numbe
   spans.forEach(([p, q], k) => {
     const top = hAt((p + q) / 2);
     if (top < 2.8) return;
-    for (const w of houseModule(p, q, top, k % 2 === 1)) {
+    const m = o.mirror?.[i]?.[k];
+    for (const w of houseModule(p, q, top, m === '1' || (m !== '0' && k % 2 === 1), o.upPair?.includes(i))) {
       // (pieces under 3 m are the corner returns and gable stubs, some with a sloped top the kit leaves unholed)
       const f = fitOn(pieces.map(pc => (pc.q - pc.p < 3 ? {...pc, q: pc.p} : pc)), w.s, w.w, 0.3);
       if (!f || w.y[1] > pieces[f.k].h - 0.3) continue;
@@ -90,7 +110,7 @@ function front(i: number, e: Run, rings: number[][][]): {F: Front; spans: [numbe
       tag: `g${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true,
       // per wall piece: a one-storey corner house is dark brick to the eaves (zuid w05-199)
       segs: pieces.map((pc, k) => ({s: [k ? pc.p : 0, k === pieces.length - 1 ? e.len : pieces[k + 1].p] as [number, number],
-        bands: pc.h < 5 ? [[99, C.dark]] as [number, Col][] : [[DARK_TOP, C.dark], [99, C.brick]] as [number, Col][], wins})),
+        bands: pc.h < 5 && !(o.lowTwoTone && pc.h > DARK_TOP + 1.2) ? [[99, C.dark]] as [number, Col][] : [[DARK_TOP, C.dark], [99, C.brick]] as [number, Col][], wins})),
       // the white eaves board with its gutter, along each piece's own top
       extra: (b: BuildingTools, F: FR) => { for (const pc of pieces) longBand(b, F, pc.p + 0.02, pc.q - 0.02, pc.h - 0.18, pc.h + 0.06, 0.32, C.white); },
     },
@@ -98,23 +118,41 @@ function front(i: number, e: Run, rings: number[][][]): {F: Front; spans: [numbe
 }
 
 /** A long boarded dormer per house on the street slope (zuid w01-77): its front 0.9 m behind the wall, 1.5 m of lights. */
-function dormers(b: BuildingTools, src: Shell, F: Front, spans: [number, number, number][]) {
+function dormers(b: BuildingTools, src: Shell, F: Front, spans: [number, number, number][], o: AurikelOpts = {}) {
   const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
   const FR: FR = {f: {origin: F.a, tangent: u, n: F.n}, len: L};
   const roofAt = (s: number, o: number) => roofHeightAt(src.surfaces as never, F.a[0] + u[0] * s + F.n[0] * o, F.a[1] + u[1] * s + F.n[1] * o);
   for (const [p, q, top] of spans) {
     if (q - p < 4) continue;
     // (a strip of tiles shows under the dormers: their fronts stand 1.6 m behind the wall, zuid w01-77)
-    const e = q - p < 6.2 ? 0.4 : 0.55, t0 = p + e, t1 = q - e, low = top < 5, out = low ? -0.9 : -1.6, depth = low ? 1.8 : 2.4, mid = (p + q) / 2, tall = low ? 1.15 : 1.9;
+    const e = q - p < 6.2 ? 0.4 : 0.55, low = top < 5, out = low ? -0.9 : -1.6, depth = low ? 1.8 : 2.4, mid = (p + q) / 2;
+    let t0 = p + e, t1 = q - e, tall = low ? 1.15 : 1.9;
     const yF = roofAt(mid, out), yB = roofAt(mid, out - depth);
+    // `dormerFit`: a house whose eaves stand higher than its neighbours' under the same ridge gets a lower dormer, down to 1.3 m
+    if (o.dormerFit && yF !== null && yB !== null && yB < yF + tall + 0.2) tall = Math.max(low ? 1.15 : 1.3, yB - yF - 0.2);
     // only on a slope that rises from these eaves and buries the dormer's back
     if (yF === null || yB === null || yF < top - 0.2 || yF > top + 2.6 || yB < yF + tall + 0.2) continue;
     const y0 = yF - 0.12, y1 = yF + tall;
     // the slope must run under the whole front and bury the back at both cheeks (a hipped end or a step between houses
     // would leave the dormer standing proud of the roof or a light cut into it); the small 3DBAG flats at 8.6 m near the
     // party lines (chimney pads) stand inside the dormer
-    const okAt = (s: number) => { const f = roofAt(s, out), k = roofAt(s, out - depth); return f !== null && k !== null && f > yF - 0.12 && f < y1 - 0.3 && k > y1 + 0.2; };
-    if (![t0 + 0.1, (t0 + mid) / 2, (mid + t1) / 2, t1 - 0.1].every(okAt)) continue;
+    // (fitted: the slope at the front stays under the lights' sills, so no light is cut by a rising hip)
+    const fMax = o.dormerFit ? y0 + (low ? 0.35 : 0.45) - 0.05 : y1 - 0.3;
+    const okAt = (s: number) => { const f = roofAt(s, out), k = roofAt(s, out - depth); return f !== null && k !== null && f > yF - 0.12 && f < fMax && k > y1 + 0.2; };
+    // `dormerFit`: an end house under a hipped end keeps its dormer, shortened 0.5 m at a time from the failing side (down to 2.6 m)
+    // until the hip buries it (gulden-nigelle-aurikel w02-347: the dormers run up to the corner houses)
+    // (fitted, the slope is probed every 0.25 m, not at four points: a hip between two probes put a light through the roof)
+    const probes = (a: number, c: number, m: number) => o.dormerFit
+      ? Array.from({length: Math.floor((c - a - 0.2) / 0.25) + 1}, (_, j) => a + 0.1 + j * 0.25).concat(c - 0.1)
+      : [a + 0.1, (a + m) / 2, (m + c) / 2, c - 0.1];
+    if (o.dormerFit) {
+      for (let bad = probes(t0, t1, 0).map(v => !okAt(v)); bad.some(Boolean) && t1 - t0 > 3.1; bad = probes(t0, t1, 0).map(v => !okAt(v))) {
+        const h = bad.length / 2;
+        if (bad.slice(0, Math.ceil(h)).some(Boolean)) t0 += 0.5;
+        if (bad.slice(Math.floor(h)).some(Boolean)) t1 -= 0.5;
+      }
+    }
+    if (!probes(t0, t1, mid).every(okAt)) continue;
     const n = (t1 - t0) > 9.5 ? 3 : (t1 - t0) > 5 ? 2 : 1, w = Math.min(3.2, (t1 - t0) / n - 0.35);
     const lights = Array.from({length: n}, (_, k) => ({s: t0 + (t1 - t0) * (k + 0.5) / n, w, y: [y0 + (low ? 0.35 : 0.45), y1 - 0.3] as [number, number],
       o: {depth: 0.1, edge: 0.07, frame: C.dormerFrame, cols: 3, bar: 0.06} as OpenOpts}));
@@ -137,13 +175,13 @@ function chimneys(b: BuildingTools, src: Shell) {
   });
 }
 
-function build(b: BuildingTools, raw: Src) {
+function build(b: BuildingTools, raw: Src, o: AurikelOpts = {}) {
   const feet = raw.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const split = feet.map(f => splitSteppedWalls([f])), pandOf = split.flatMap((l, i) => l.map(() => raw.surfacePand[i]));
   const src: Shell = {...raw, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
   const runs = partRuns({...raw, surfaces: split.flat()} as Src, {inner: [], gates: [], shops: 0}).runs.filter(e => e.len >= 2.5);
-  const made = runs.map((e, i) => front(i, e, raw.nativeRings));
-  if (process.env.AURIKEL_DEBUG) runs.forEach((e, i) => console.log('run', i, e.len.toFixed(1), made[i].top.toFixed(2), made[i].spans.length));
+  const made = runs.map((e, i) => front(i, e, raw.nativeRings, o));
+  if (process.env.AURIKEL_DEBUG) runs.forEach((e, i) => console.log('run', i, e.len.toFixed(1), made[i].top.toFixed(2), made[i].spans.length, 'bearing', Math.round((Math.atan2(e.n[0], -e.n[1]) * 180 / Math.PI + 360) % 360), 'from', e.a.map(v => v.toFixed(1)).join(','), 'to', e.b.map(v => v.toFixed(1)).join(','), made[i].spans.map(([p, q, h]) => `${p.toFixed(1)}-${q.toFixed(1)}@${h.toFixed(1)}`).join(' ')));
   buildHandBlock(b, {
     src, fronts: made.map(m => m.F), wall: C.brick, roof: C.tile, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
     gridDefaults: {depth: 0.16, edge: 0.07, frame: C.frame},
@@ -153,7 +191,7 @@ function build(b: BuildingTools, raw: Src) {
     storey: 3.0, firstSill: 3.5, gridWin: 1.4,
   });
   resetFaces();
-  made.forEach(m => dormers(b, src, m.F, m.spans));
+  made.forEach(m => dormers(b, src, m.F, m.spans, o));
   flushFaces(b);
   chimneys(b, src);
 }
@@ -162,5 +200,12 @@ export const GULDEN_AURIKEL: Record<string, Src> = {
   'gulden-aurikel-noord': noord as unknown as Src,
   'gulden-aurikel-zuid': zuid as unknown as Src,
   'gulden-nigellestraat': nigelle as unknown as Src,
+  'gulden-nigelle-aurikel': nigAurikel as unknown as Src,
+  'gulden-nigelle-fresia': nigFresia as unknown as Src,
 };
-export const buildGuldenAurikel = (id: string, b: BuildingTools) => build(b, GULDEN_AURIKEL[id]);
+/** The two 1925 rings north of the Nigellestraat (lane blocks-gulden-nigelle-20261207); the first three ids take no options. */
+export const GULDEN_AURIKEL_OPTS: Readonly<Record<string, AurikelOpts>> = {
+  'gulden-nigelle-aurikel': {lowTwoTone: true, dormerFit: true, mirror: {2: '1001'}, upPair: [3]},
+  'gulden-nigelle-fresia': {lowTwoTone: true, dormerFit: true, upPair: [0]},
+};
+export const buildGuldenAurikel = (id: string, b: BuildingTools) => build(b, GULDEN_AURIKEL[id], GULDEN_AURIKEL_OPTS[id]);

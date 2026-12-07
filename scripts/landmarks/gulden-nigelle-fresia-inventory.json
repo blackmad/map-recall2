@@ -1,0 +1,556 @@
+{
+ "schemaVersion": 1,
+ "id": "gulden-nigelle-fresia",
+ "pand": "0363100012064660",
+ "brief": "scripts/landmarks/gulden-nigelle-fresia-brief.md",
+ "signature": [
+  "dormer-strips",
+  "two-tone-brick",
+  "door-pairs",
+  "white-eaves",
+  "two-light-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-315",
+   "bearing": 315,
+   "lengthM": 84.2,
+   "centre": [
+    4.916139,
+    52.39711
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01962",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w02-135",
+   "bearing": 135,
+   "lengthM": 76.7,
+   "centre": [
+    4.916273,
+    52.3970735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "no panorama: the court or garden side, inferred; plain two-light windows in the kit grid"
+  },
+  {
+   "tag": "w03-167",
+   "bearing": 167,
+   "lengthM": 51.8,
+   "centre": [
+    4.9161484,
+    52.3966905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02013",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "dormer-strips",
+     "kind": "window-shape",
+     "where": "on the street slope of every house, almost the whole house width, a white boarded front with a row of dark-framed lights",
+     "approxSizeM": [
+      7.4,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "stripDormer (hand-block-kit): one boarded box per house 1.6 m behind the wall (0.9 m on the one-storey houses), 0.55 m in from each party line, its back buried in the 3DBAG slope, two or three set-in three-pane lights with dark grey-green frames, a dark flat cap; the individual dormer widths and the gaps between neighbours' dormers are drawn alike"
+    },
+    {
+     "id": "two-tone-brick",
+     "kind": "other",
+     "where": "the whole front: the ground storey in dark purple-brown brick up to the door heads, salmon-red brick above",
+     "approxSizeM": [
+      8.5,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "two colour bands on every street front (greyBrick to 2.25 m, brick above) The one-storey end houses keep the dark ground band under the upper brick here (w03-167 left), drawn so (lowTwoTone)."
+    },
+    {
+     "id": "door-pairs",
+     "kind": "window-shape",
+     "where": "ground storey: a pair of dark doors in white frames on every party line, a single door mid-house",
+     "approxSizeM": [
+      1.9,
+      2.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "houseModule: three set-in doors per 8.5 m house, white frames with a top-light bar, mirrored house by house"
+    },
+    {
+     "id": "two-light-windows",
+     "kind": "window-shape",
+     "where": "a wide two-light window and a narrow one in the ground storey, two wide two-light windows with top lights upstairs",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "set-in white-framed openings 16 cm deep with mullion and transom, on the module positions read off zuid w01-77"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "along the eaves of every front",
+     "approxSizeM": [
+      8.5,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "a white boxed eaves board 0.32 m proud along each wall piece's top"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "on the ridge, one per house",
+     "approxSizeM": [
+      0.6,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "one brick stack with a dark cap at the middle of each pand's ridge"
+    },
+    {
+     "id": "house-numbers",
+     "kind": "lettering",
+     "where": "small enamel numbers over the doors",
+     "approxSizeM": [
+      0.15,
+      0.1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "skip": {
+      "reason": "too-small",
+      "note": "10-15 cm plates over the doors"
+     }
+    },
+    {
+     "id": "hipped-end-houses",
+     "kind": "other",
+     "where": "the lower end houses at the ring corners: one storey and a tall hipped pantile roof with a small dormer (fresia w17-14, w27-46, w29-77; aurikel w06-141, w08-109)",
+     "approxSizeM": [
+      8.0,
+      7.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_02013",
+     "how": "the 3DBAG hip roofs kept; the dormer drawn by stripDormer where the slope buries it (a strip, not their pitched-cheek small dormer)"
+    }
+   ]
+  },
+  {
+   "tag": "w04-167",
+   "bearing": 167,
+   "lengthM": 38.1,
+   "centre": [
+    4.9167685,
+    52.3968385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02022",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w05-77",
+   "bearing": 77,
+   "lengthM": 25.6,
+   "centre": [
+    4.9169125,
+    52.397214
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01922",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w06-347",
+   "bearing": 347,
+   "lengthM": 25.6,
+   "centre": [
+    4.916232,
+    52.396788
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "no panorama: the court or garden side, inferred; plain two-light windows in the kit grid"
+  },
+  {
+   "tag": "w07-257",
+   "bearing": 257,
+   "lengthM": 23.4,
+   "centre": [
+    4.9157395,
+    52.3967405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01816",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w08-77",
+   "bearing": 77,
+   "lengthM": 17.2,
+   "centre": [
+    4.9170125,
+    52.3969525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01916",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w09-347",
+   "bearing": 347,
+   "lengthM": 17.2,
+   "centre": [
+    4.916587,
+    52.3968985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "no panorama: the court or garden side, inferred; plain two-light windows in the kit grid"
+  },
+  {
+   "tag": "w10-257",
+   "bearing": 257,
+   "lengthM": 16.9,
+   "centre": [
+    4.9167657,
+    52.397231
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01968",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w11-257",
+   "bearing": 257,
+   "lengthM": 12.7,
+   "centre": [
+    4.9168719,
+    52.3969534
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02019",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w12-77",
+   "bearing": 77,
+   "lengthM": 12.6,
+   "centre": [
+    4.9158759,
+    52.3967516
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02015",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w13-347",
+   "bearing": 347,
+   "lengthM": 11.8,
+   "centre": [
+    4.9159814,
+    52.3967081
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01997",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w14-347",
+   "bearing": 347,
+   "lengthM": 11.6,
+   "centre": [
+    4.9168094,
+    52.3968859
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01920",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w15-167",
+   "bearing": 167,
+   "lengthM": 11.3,
+   "centre": [
+    4.9168745,
+    52.3970905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01915",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w16-347",
+   "bearing": 347,
+   "lengthM": 9.3,
+   "centre": [
+    4.9169175,
+    52.3970185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01921",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w17-14",
+   "bearing": 14,
+   "lengthM": 9,
+   "centre": [
+    4.9167345,
+    52.3973665
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01929",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w18-257",
+   "bearing": 257,
+   "lengthM": 8.5,
+   "centre": [
+    4.9167794,
+    52.397116
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "no panorama: the court or garden side, inferred; plain two-light windows in the kit grid"
+  },
+  {
+   "tag": "w19-77",
+   "bearing": 77,
+   "lengthM": 6.5,
+   "centre": [
+    4.916508,
+    52.3967715
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02022",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w20-348",
+   "bearing": 348,
+   "lengthM": 5.2,
+   "centre": [
+    4.916444,
+    52.396835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "no panorama: the court or garden side, inferred; plain two-light windows in the kit grid"
+  },
+  {
+   "tag": "w21-136",
+   "bearing": 136,
+   "lengthM": 4.9,
+   "centre": [
+    4.9157986,
+    52.3968455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02013",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w22-349",
+   "bearing": 349,
+   "lengthM": 4.9,
+   "centre": [
+    4.9158201,
+    52.3968025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01998",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w23-226",
+   "bearing": 226,
+   "lengthM": 4.8,
+   "centre": [
+    4.9158491,
+    52.3968454
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01810",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w24-77",
+   "bearing": 77,
+   "lengthM": 4.8,
+   "centre": [
+    4.916718,
+    52.396895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01915",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w25-257",
+   "bearing": 257,
+   "lengthM": 4.8,
+   "centre": [
+    4.916057,
+    52.396741
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02008",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w26-258",
+   "bearing": 258,
+   "lengthM": 4.7,
+   "centre": [
+    4.9164715,
+    52.3968605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_02013",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w27-46",
+   "bearing": 46,
+   "lengthM": 4.5,
+   "centre": [
+    4.9166005,
+    52.3973625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01928",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w28-315",
+   "bearing": 315,
+   "lengthM": 4.5,
+   "centre": [
+    4.9166465,
+    52.3973615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01973",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  },
+  {
+   "tag": "w29-77",
+   "bearing": 77,
+   "lengthM": 4.5,
+   "centre": [
+    4.9168067,
+    52.3973375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01925",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house language as w03-167; items listed there"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

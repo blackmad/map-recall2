@@ -508,3 +508,20 @@ test('mergeGableHalves joins two gable halves at their apex into one pentagon an
   assert.equal(none.merged, 0);
   assert.equal(none.pands, undefined);
 });
+
+// ---- Aurikelstraat house module variants (lane blocks-gulden-nigelle-20261207) -----------------------------------------
+import {houseModule} from './gulden-aurikel-builder';
+
+test('houseModule upPair: each wide upstairs light becomes two 1.1 m single lights 1.6 m apart; absent unchanged', () => {
+  const plain = houseModule(10, 18.5, 6.4, false), off = houseModule(10, 18.5, 6.4, false, false), pair = houseModule(10, 18.5, 6.4, true, true);
+  assert.deepEqual(off, plain);
+  const upper = (ws: typeof plain) => ws.filter(w => w.y[0] > 3);
+  assert.equal(upper(plain).length, 2);
+  assert.ok(upper(plain).every(w => w.w === 2.3));
+  const up = upper(pair).sort((a, b) => a.s - b.s);
+  assert.equal(up.length, 4);
+  assert.ok(up.every(w => w.w === 1.1 && w.o?.cols === 1));
+  assert.ok(Math.abs(up[1].s - up[0].s - 1.6) < 1e-9 && Math.abs(up[3].s - up[2].s - 1.6) < 1e-9);
+  // the ground storey is the mirrored module either way
+  assert.deepEqual(pair.filter(w => w.y[0] <= 3).map(w => w.s), houseModule(10, 18.5, 6.4, true).filter(w => w.y[0] <= 3).map(w => w.s));
+});
