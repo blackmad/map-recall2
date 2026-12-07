@@ -1,0 +1,36 @@
+{
+ "about": "Round 25: H.J.M. Walenkamp 1921 garden-village rows, Meeuwenlaan / Mezenstraat / Ganzenweg (Vogelbuurt, Noord), the Mezenstraat front seen from the Mezenstraat looking south over the block.",
+ "pairs": [
+  {
+   "name": "walenkamp-meeuwenlaan",
+   "centre": [
+    4.91957992,
+    52.3861231
+   ],
+   "standDeg": 25.96,
+   "standM": 33.5,
+   "before": {
+    "ref": "9f32ce6c94"
+   },
+   "after": {
+    "ref": "2434ee5a48"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 200,
+   "camZoom": 0.7
+  }
+ ]
+}
