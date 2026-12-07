@@ -1,0 +1,36 @@
+{
+ "about": "Round 23: Noorlander Bellamystraat/Hasebroekstraat block, Bellamy kade front seen across the Kostverlorenvaart from the Baarsjesweg.",
+ "pairs": [
+  {
+   "name": "noorlander-hasebroek",
+   "centre": [
+    4.86205,
+    52.36577
+   ],
+   "standDeg": 291.39,
+   "standM": 81.1,
+   "before": {
+    "ref": "eae01777f9"
+   },
+   "after": {
+    "ref": "a350197583"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 100,
+   "camZoom": 0.9
+  }
+ ]
+}
