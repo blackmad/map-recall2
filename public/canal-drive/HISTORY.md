@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Round 18: Walenkamp's Tasmanstraat complex (2026-12-07)
+
+- **walenkamp-{tasmanstraat,bontekoestraat,nova-zemblastraat}** (H.J.M. Walenkamp 1913–16, ordekaart 14373, gemeentelijk monument 223020, 46 pands), prepared with `--foot-to-ground`:
+  - white rendered top storey with paired steep gables, each with an oculus in a dotted ring;
+  - the larger middle gable with twin canted oriels;
+  - ochre brick squares;
+  - round-arched portal pairs.
+- **Kit:** new `mergeGableHalves` joins the two halves that 3DBAG cuts at each gable apex, so the window under the apex is one opening.
+- The camera-matched `--chords` sheets registered on the first pass, the first block lane to need no send-back since the `--chords` rule went into the brief.
+
 ## Round 17: Lippits & Scholte's Jozef Israëlskade complex (2026-12-07)
 
 - **lippits-{israelskade,ruysdaelkade,hilligaert,vangogh-noord,vangogh-zuid}** (ordekaart 10727, 1922, 76 houses; 52 court sheds stay with the tiles)
