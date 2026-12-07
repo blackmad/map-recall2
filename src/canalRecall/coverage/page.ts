@@ -17,13 +17,51 @@ import { CONTENT_KINDS, TIERS, parseClusterKey, type BuurtContent, type BuurtCov
 import type { ContentItems, Link, LookThumb, Thumb } from './contents';
 import { LOOK_LEGEND, lookBin, noLook, rideHref, type OwnLook } from './ownLook';
 import { DESCRIBED_FIELDS, DESCRIBED_LABEL, DESCRIBED_LEGEND, describedBin, describedShown, type BuurtDescribed } from './described';
+import {
+  EXPERIMENTAL_MODES, RENDER_MODES, RENDER_MODE_BY_CODE, RENDER_MODE_BY_ID,
+  shortPandId, summarizeRenderModes, tilesInLngLatBox, unmerc,
+  type PandTileModes, type RenderModeCounts, type RenderModeId,
+} from './footprints';
 
 type Props = BuurtCoverage & { content: BuurtContent; look: OwnLook; described?: BuurtDescribed };
 type Feature = { properties: Props; geometry: { type: 'Polygon' | 'MultiPolygon'; coordinates: number[][][] | number[][][][] }; polys: [number, number][][][] };
-type Extract = { features: Feature[]; generatedAt: string; method: string };
+type OverviewMeta = { bbox: [number, number, number, number]; width: number; height: number };
+type Extract = {
+  features: Feature[];
+  generatedAt: string;
+  method: string;
+  totals?: {
+    pands: number;
+    majorPands?: number;
+    renderModes?: RenderModeCounts;
+    renderModesMajor?: RenderModeCounts;
+  };
+  footprintsOverview?: OverviewMeta;
+};
+type VectorPand = {
+  id: string;
+  shortId: string;
+  mode: RenderModeId;
+  source?: string;
+  year?: number;
+  height?: number;
+  centroid: [number, number];
+  ring: [number, number][];
+  bbox: [number, number, number, number];
+};
 
 const DATA = '../data/extracts/amsterdam/coverage-v1/';
-const state = { ready: false, errors: [] as string[], selected: null as string | null, select: (code: string) => { void code; }, ownList: (): string[] => [] };
+const BAG_TILES = '../data/extracts/amsterdam/bag-tiles/14/';
+const state = {
+  ready: false,
+  errors: [] as string[],
+  selected: null as string | null,
+  select: (code: string) => { void code; },
+  ownList: (): string[] => [],
+  footprints: false,
+  setFootprints: (on: boolean) => { void on; },
+  selectedPand: null as string | null,
+};
 (window as unknown as { coveragePage: typeof state }).coveragePage = state;
 
 type Kid = Node | string | null | undefined | false;
@@ -105,6 +143,98 @@ async function main() {
   // ---- canvas ----
   const canvas = $<HTMLCanvasElement>('map'), ctx = canvas.getContext('2d')!;
   const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const isDark = () => {
+    const theme = document.documentElement.getAttribute('data-theme');
+    return theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  };
+  const modeColor = (id: RenderModeId) => (isDark() ? RENDER_MODE_BY_ID[id].colorDark : RENDER_MODE_BY_ID[id].colorLight);
+
+  // ---- footprints state & tile streaming ----
+  let fpOn = params.get('footprints') === '1';
+  let fpFilter: RenderModeId | null = null;
+  let scopeMajor = true;
+  let hoveredPand: VectorPand | null = null;
+  let selectedPand: VectorPand | null = null;
+  const FP_VECTOR_ZOOM = 4.5;
+  const fpStatus = $('fp-status');
+  const fpToggle = $<HTMLButtonElement>('fp-toggle');
+  const overviewImgs: Partial<Record<'light' | 'dark', HTMLImageElement>> = {};
+  const loadOverview = (theme: 'light' | 'dark') => {
+    if (overviewImgs[theme] || !data.footprintsOverview) return;
+    const im = new Image();
+    im.onload = () => { if (fpOn) draw(); };
+    im.src = `${DATA}${theme === 'dark' ? 'footprints-overview-dark.png' : 'footprints-overview.png'}`;
+    overviewImgs[theme] = im;
+  };
+
+  async function readGzJson(url: string): Promise<unknown | null> {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b && typeof DecompressionStream !== 'undefined') {
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return JSON.parse(await new Response(stream).text());
+    }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  const tileCache = new Map<string, VectorPand[] | 'loading' | null>();
+  let visibleTileKeys: string[] = [];
+
+  async function loadPandTile(x: number, y: number): Promise<void> {
+    const key = `${x}/${y}`;
+    if (tileCache.has(key)) return;
+    tileCache.set(key, 'loading');
+    try {
+      const [bagRaw, modesRaw] = await Promise.all([
+        readGzJson(`${BAG_TILES}${x}/${y}.geojson.gz`),
+        readGzJson(`${DATA}pands/14/${x}/${y}.json.gz`),
+      ]);
+      const features = (bagRaw as { features?: Array<{ properties?: Record<string, unknown>; geometry?: { type?: string; coordinates?: unknown } }> } | null)?.features;
+      if (!features?.length) { tileCache.set(key, null); return; }
+      const modes = modesRaw as PandTileModes | null;
+      const out: VectorPand[] = [];
+      for (const f of features) {
+        const id = String(f.properties?.id ?? '');
+        if (!id.startsWith('NL.IMBAG.Pand.')) continue;
+        const g = f.geometry;
+        const rawRing = g?.type === 'Polygon'
+          ? (g.coordinates as [number, number][][])?.[0]
+          : g?.type === 'MultiPolygon'
+            ? (g.coordinates as [number, number][][][])?.[0]?.[0]
+            : undefined;
+        if (!rawRing || rawRing.length < 3) continue;
+        const ring = rawRing.map(merc);
+        let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+        let cx = 0, cy = 0;
+        for (const [mx, my] of ring) {
+          if (mx < bx0) bx0 = mx; if (mx > bx1) bx1 = mx;
+          if (my < by0) by0 = my; if (my > by1) by1 = my;
+          cx += mx; cy += my;
+        }
+        const shortId = shortPandId(id);
+        const code = modes?.t?.[shortId];
+        const mode: RenderModeId = code !== undefined && RENDER_MODE_BY_CODE[code] ? RENDER_MODE_BY_CODE[code].id : 'generic';
+        const source = modes?.s?.[shortId];
+        out.push({
+          id,
+          shortId,
+          mode,
+          source,
+          year: Number(f.properties?.year) || undefined,
+          height: Number(f.properties?.height) || undefined,
+          centroid: [cx / ring.length, cy / ring.length],
+          ring,
+          bbox: [bx0, by0, bx1, by1],
+        });
+      }
+      tileCache.set(key, out);
+    } catch {
+      tileCache.set(key, null);
+    }
+    if (fpOn) draw();
+  }
+
   let base = { s: 1, ox: 0, oy: 0 }, zoom = 1, panX = 0, panY = 0, hovered: Feature | null = null, selected: Feature | null = null;
   const view = () => ({ s: base.s * zoom, ox: base.ox * zoom + panX - (zoom - 1) * canvas.clientWidth / 2, oy: base.oy * zoom + panY - (zoom - 1) * canvas.clientHeight / 2 });
   function fit() {
@@ -116,9 +246,123 @@ async function main() {
   }
   const toPx = ([x, y]: [number, number], v = view()) => [v.ox + (x - minX) * v.s, v.oy + (maxY - y) * v.s];
   function trace(f: Feature, v = view()) { ctx.beginPath(); for (const poly of f.polys) for (const ring of poly) ring.forEach((pt, i) => { const [x, y] = toPx(pt, v); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); }
+
+  function updateFootprintStatus(loadedTiles: number, loadingTiles: number, pandCount: number) {
+    if (!fpOn) { fpStatus.hidden = true; return; }
+    fpStatus.hidden = false;
+    const filterNote = fpFilter ? ` · filter: ${RENDER_MODE_BY_ID[fpFilter].shortLabel}` : '';
+    if (zoom < FP_VECTOR_ZOOM) {
+      fpStatus.textContent = `City footprint overview · zoom in for individual BAG pands${filterNote}`;
+    } else if (loadingTiles > 0) {
+      fpStatus.textContent = `Loading BAG footprints (${loadedTiles}/${loadedTiles + loadingTiles} tiles)…${filterNote}`;
+    } else {
+      fpStatus.textContent = `BAG footprints · ${fmt(pandCount)} pands in view${filterNote}`;
+    }
+  }
+
+  function drawFootprints(v: { s: number; ox: number; oy: number }) {
+    // Faint buurt boundaries for geographic orientation.
+    ctx.save();
+    ctx.strokeStyle = isDark() ? 'rgba(255,255,255,0.14)' : 'rgba(43,38,34,0.14)';
+    ctx.lineWidth = 0.75;
+    for (const f of feats) { trace(f, v); ctx.stroke(); }
+    ctx.restore();
+
+    if (zoom < FP_VECTOR_ZOOM) {
+      visibleTileKeys = [];
+      const theme = isDark() ? 'dark' : 'light';
+      loadOverview(theme);
+      const im = overviewImgs[theme];
+      const meta = data.footprintsOverview;
+      if (im && im.complete && im.naturalWidth > 0 && meta) {
+        const [ox0, oy0, ox1, oy1] = meta.bbox;
+        const [px0, py0] = toPx([ox0, oy1], v);
+        const [px1, py1] = toPx([ox1, oy0], v);
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(im, px0, py0, px1 - px0, py1 - py0);
+        ctx.restore();
+      }
+      updateFootprintStatus(0, 0, 0);
+    } else {
+      // Stream visible z14 BAG tiles + pand render-mode lookups.
+      const wx0 = minX + (0 - v.ox) / v.s;
+      const wx1 = minX + (canvas.clientWidth - v.ox) / v.s;
+      const wy1 = maxY - (0 - v.oy) / v.s;
+      const wy0 = maxY - (canvas.clientHeight - v.oy) / v.s;
+      const [west, south] = unmerc([wx0, wy0]);
+      const [east, north] = unmerc([wx1, wy1]);
+      const tiles = tilesInLngLatBox(west, south, east, north, 14, 36);
+      visibleTileKeys = tiles.map(([x, y]) => `${x}/${y}`);
+      let loaded = 0, loading = 0, pandCount = 0;
+      const byMode = new Map<RenderModeId, VectorPand[]>();
+      for (const [x, y] of tiles) {
+        const key = `${x}/${y}`;
+        const entry = tileCache.get(key);
+        if (entry === undefined) { loading++; void loadPandTile(x, y); continue; }
+        if (entry === 'loading') { loading++; continue; }
+        loaded++;
+        if (!entry) continue;
+        for (const p of entry) {
+          if (p.bbox[2] < wx0 || p.bbox[0] > wx1 || p.bbox[3] < wy0 || p.bbox[1] > wy1) continue;
+          pandCount++;
+          const list = byMode.get(p.mode);
+          if (list) list.push(p); else byMode.set(p.mode, [p]);
+        }
+      }
+      // Draw generic first, covered tiers on top.
+      const order = [...RENDER_MODES].reverse();
+      for (const m of order) {
+        const list = byMode.get(m.id);
+        if (!list?.length) continue;
+        ctx.save();
+        ctx.fillStyle = modeColor(m.id);
+        if (fpFilter && fpFilter !== m.id) ctx.globalAlpha = 0.12;
+        ctx.beginPath();
+        for (const p of list) {
+          for (let i = 0; i < p.ring.length; i++) {
+            const [px, py] = toPx(p.ring[i], v);
+            if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+          }
+          ctx.closePath();
+        }
+        ctx.fill();
+        if (zoom >= 10 && (!fpFilter || fpFilter === m.id)) {
+          ctx.strokeStyle = isDark() ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      for (const [p, w] of [[hoveredPand, 2], [selectedPand, 2.75]] as const) {
+        if (!p) continue;
+        ctx.save();
+        ctx.beginPath();
+        p.ring.forEach((pt, i) => { const [px, py] = toPx(pt, v); if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+        ctx.closePath();
+        ctx.strokeStyle = css('--hi');
+        ctx.lineWidth = w;
+        ctx.stroke();
+        ctx.restore();
+      }
+      updateFootprintStatus(loaded, loading, pandCount);
+    }
+    for (const [f, w] of [[hovered, 1.5], [selected, 2.25]] as const) {
+      if (!f) continue;
+      ctx.save();
+      trace(f, v);
+      ctx.strokeStyle = css('--hi');
+      ctx.lineWidth = w;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   function draw() {
     const v = view();
     ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+    if (fpOn) { drawFootprints(v); return; }
+    fpStatus.hidden = true;
     const m = METRICS[metric.value], fills = [0, 1, 2, 3, 4, 5, 6].map(i => css(`--${m.palette ?? 's'}${i}`)), empty = css('--empty'), stroke = css('--stroke');
     for (const f of feats) {
       trace(f, v);
@@ -158,6 +402,12 @@ async function main() {
     for (const [f, w] of [[hovered, 2], [selected, 3]] as const) if (f) { trace(f, v); ctx.strokeStyle = css('--hi'); ctx.lineWidth = w; ctx.stroke(); }
   }
   function legend() {
+    if (fpOn) {
+      $('legend').replaceChildren(
+        ...RENDER_MODES.map(m => h('span', {}, h('span', { class: 'sw', style: `background:${modeColor(m.id)}` }), m.shortLabel, m.defaultOn ? '' : ' (flag)')),
+      );
+      return;
+    }
     const m = METRICS[metric.value], b = m.bins;
     const lab = (i: number) => m.legend ? m.legend[i] : i === 0 ? (m.unit ? '0' : 'none') : i === 6 ? `≥ ${m.unit ? b[5] : pct(b[5])}` : `${m.unit ? b[i - 1] : pct(b[i - 1])}–${m.unit ? b[i] : pct(b[i])}`;
     const n = m.legend ? m.legend.length : 7;
@@ -177,7 +427,32 @@ async function main() {
     for (const f of feats) for (const poly of f.polys) { let c = false; for (const ring of poly) if (inRing(x, y, ring)) c = !c; if (c) return f; }
     return null;
   }
+  function hitPand(cx: number, cy: number): VectorPand | null {
+    if (!fpOn || zoom < FP_VECTOR_ZOOM) return null;
+    const v = view(), x = minX + (cx - v.ox) / v.s, y = maxY - (cy - v.oy) / v.s;
+    for (const key of visibleTileKeys) {
+      const entry = tileCache.get(key);
+      if (!entry || entry === 'loading') continue;
+      for (const p of entry) {
+        if (x < p.bbox[0] || x > p.bbox[2] || y < p.bbox[1] || y > p.bbox[3]) continue;
+        if (inRing(x, y, p.ring)) return p;
+      }
+    }
+    return null;
+  }
   const tip = $('tip');
+  function showPandTip(p: VectorPand, cx: number, cy: number) {
+    const m = RENDER_MODE_BY_ID[p.mode];
+    const meta = [p.year ? String(p.year) : '', p.height ? `${p.height.toFixed(1)} m` : ''].filter(Boolean).join(' · ');
+    tip.replaceChildren(
+      h('b', {}, m.label),
+      ...(p.source ? [h('span', {}, ` · ${p.source}`)] : []),
+      h('span', { class: 'mut' }, ` · pand …${p.shortId.slice(-6)}${meta ? ` (${meta})` : ''}`),
+    );
+    tip.hidden = false;
+    tip.style.left = `${Math.min(canvas.clientWidth - tip.offsetWidth - 6, cx + 12)}px`;
+    tip.style.top = `${Math.max(6, cy - tip.offsetHeight - 8)}px`;
+  }
   function showTip(f: Feature | null, cx = 0, cy = 0) {
     if (!f) { tip.hidden = true; return; }
     const p = f.properties, k = kinds(p);
@@ -223,6 +498,13 @@ async function main() {
       return;
     }
     if (e.pointerType === 'touch') return;
+    const p = hitPand(e.offsetX, e.offsetY);
+    if (p) {
+      if (p !== hoveredPand || hovered !== null) { hoveredPand = p; hovered = null; draw(); }
+      showPandTip(p, e.offsetX, e.offsetY);
+      return;
+    }
+    if (hoveredPand) { hoveredPand = null; draw(); }
     const f = hit(e.offsetX, e.offsetY);
     if (f !== hovered) { hovered = f; draw(); }
     showTip(f, e.offsetX, e.offsetY);
@@ -230,19 +512,149 @@ async function main() {
   const end = (e: PointerEvent) => {
     const wasClick = drag && !drag.moved && pointers.size === 1;
     pointers.delete(e.pointerId);
-    if (wasClick && e.type === 'pointerup') { const f = hit(e.offsetX, e.offsetY); if (f) select(f.properties.code, true); }
+    if (wasClick && e.type === 'pointerup') {
+      const p = hitPand(e.offsetX, e.offsetY);
+      if (p) {
+        selectedPand = p;
+        state.selectedPand = p.id;
+        const f = hit(e.offsetX, e.offsetY);
+        if (f && f !== selected) void select(f.properties.code, true);
+        else { draw(); mountPandCard(); }
+      } else {
+        const f = hit(e.offsetX, e.offsetY);
+        if (f) void select(f.properties.code, true);
+      }
+    }
     if (!pointers.size) drag = null;
   };
   canvas.addEventListener('pointerup', end);
   canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('pointerleave', () => { if (hovered) { hovered = null; draw(); } showTip(null); });
+  canvas.addEventListener('pointerleave', () => { if (hovered || hoveredPand) { hovered = null; hoveredPand = null; draw(); } showTip(null); });
   $('zin').addEventListener('click', () => zoomAt(zoom * 1.6, canvas.clientWidth / 2, canvas.clientHeight / 2));
   $('zout').addEventListener('click', () => zoomAt(zoom / 1.6, canvas.clientWidth / 2, canvas.clientHeight / 2));
   $('zreset').addEventListener('click', () => { zoom = 1; panX = panY = 0; draw(); });
 
+  function zoomToFeature(f: Feature) {
+    let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+    for (const poly of f.polys) for (const [x, y] of poly[0]) {
+      if (x < bx0) bx0 = x; if (x > bx1) bx1 = x;
+      if (y < by0) by0 = y; if (y > by1) by1 = y;
+    }
+    if (!Number.isFinite(bx0)) return;
+    const w = canvas.clientWidth, hgt = canvas.clientHeight;
+    const pad = 28;
+    const targetS = Math.min((w - 2 * pad) / Math.max(1e-6, bx1 - bx0), (hgt - 2 * pad) / Math.max(1e-6, by1 - by0));
+    zoom = clampZoom(Math.max(FP_VECTOR_ZOOM + 1, targetS / base.s));
+    const cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
+    panX = 0; panY = 0;
+    const v = view();
+    const [px, py] = toPx([cx, cy], v);
+    panX = w / 2 - px;
+    panY = hgt / 2 - py;
+    draw();
+  }
+
+  function setFootprints(on: boolean, updateUrl = true) {
+    fpOn = on;
+    state.footprints = on;
+    fpToggle.classList.toggle('on', on);
+    fpToggle.setAttribute('aria-pressed', String(on));
+    if (!on) { hoveredPand = null; fpFilter = null; }
+    if (updateUrl) setParam('footprints', on ? '1' : null);
+    renderScoreboard();
+    legend();
+    draw();
+  }
+  state.setFootprints = on => setFootprints(on);
+  fpToggle.addEventListener('click', () => setFootprints(!fpOn));
+
+  // ---- scoreboard & "how buildings are drawn" explainer ----
+  function renderScoreboard() {
+    const box = $('scoreboard');
+    const counts = scopeMajor ? data.totals?.renderModesMajor : data.totals?.renderModes;
+    if (!counts) { box.hidden = true; return; }
+    box.hidden = false;
+    const sb = summarizeRenderModes(counts);
+    const scopeBtn = (label: string, major: boolean) => {
+      const b = h('button', { type: 'button', class: scopeMajor === major ? 'on' : '' }, label);
+      b.addEventListener('click', () => { scopeMajor = major; renderScoreboard(); });
+      return b;
+    };
+    const pills = RENDER_MODES.map(m => {
+      const n = sb.counts[m.id] ?? 0;
+      const share = n / Math.max(1, sb.total);
+      const b = h('button', {
+        type: 'button',
+        class: `mode-pill${fpFilter === m.id ? ' active' : ''}${m.defaultOn ? '' : ' off'}`,
+        title: `${m.label}: ${fmt(n)} pands (${pct(share)}). Click to highlight on footprint map.`,
+      }, h('span', { class: 'sw', style: `background:${modeColor(m.id)}` }), m.shortLabel, h('span', { class: 'mut' }, ` ${fmt(n)} (${pct(share)})`));
+      b.addEventListener('click', () => {
+        if (!fpOn) { fpFilter = m.id; setFootprints(true); }
+        else { fpFilter = fpFilter === m.id ? null : m.id; renderScoreboard(); draw(); }
+      });
+      return b;
+    });
+    const howOpen = box.querySelector('details.how-drawn')?.hasAttribute('open') ?? false;
+    const how = h('details', { class: 'how-drawn', ...(howOpen ? { open: '' } : {}) },
+      h('summary', {}, 'How buildings are drawn at gametime (9 tiers in precedence order + 4 flag-gated)'),
+      h('p', { class: 'note', style: 'margin-top:6px' }, 'Every BAG pand is drawn by the first tier below that claims it. Placed 3D GLB models suppress the streamed BAG extrusion underneath; everything else goes through the streamed extrusion mesher (optionally upgraded by landmark kits, HouseSpecs, or the Rijksmonumenten register).'),
+      h('div', { class: 'how-grid' }, ...RENDER_MODES.map((m, idx) => {
+        const n = sb.counts[m.id] ?? 0;
+        return h('div', { class: 'how-row' },
+          h('span', { class: 'sw', style: `background:${modeColor(m.id)}` }),
+          h('div', {}, h('b', {}, `${idx + 1}. ${m.label}`), m.defaultOn ? null : h('span', { class: 'mut small' }, ' (off by default)'), h('p', {}, m.summary)),
+          h('div', { class: 'cnt' }, h('b', {}, fmt(n)), h('div', { class: 'mut small' }, pct(n / Math.max(1, sb.total)))));
+      })),
+      h('p', { class: 'how-exp' }, h('b', {}, 'Flag-gated / experimental (off by default): '),
+        ...EXPERIMENTAL_MODES.map((e, i) => [i ? ' · ' : '', h('code', {}, e.flag), ` ${e.label} — ${e.note}`]).flat()));
+    box.replaceChildren(
+      h('div', { class: 'sb-top' },
+        h('div', { class: 'sb-kpis' },
+          h('div', { class: 'sb-kpi primary' }, h('b', {}, pct(sb.coveredShare)), h('span', {}, `Covered (${fmt(sb.covered)} / ${fmt(sb.total)})`)),
+          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.modelledShare)), h('span', {}, `3D modelled (${fmt(sb.modelled)})`)),
+          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.describedShare)), h('span', {}, `Described / register (${fmt(sb.described)})`)),
+          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.genericShare)), h('span', {}, `Generic extrusion (${fmt(sb.generic)})`))),
+        h('div', { class: 'sb-scope', role: 'group', 'aria-label': 'Coverage denominator' },
+          scopeBtn('Non-minor buildings', true),
+          scopeBtn('All BAG pands', false))),
+      h('div', { class: 'sb-bar', 'aria-hidden': 'true' }, ...RENDER_MODES.map(m => {
+        const w = (100 * (sb.counts[m.id] ?? 0)) / Math.max(1, sb.total);
+        return w > 0 ? h('i', { style: `width:${w.toFixed(3)}%;background:${modeColor(m.id)}`, title: `${m.label}: ${fmt(sb.counts[m.id] ?? 0)}` }) : null;
+      })),
+      h('div', { class: 'sb-modes' }, ...pills),
+      how);
+  }
+
+  // ---- selected pand inspector ----
+  function pandCardEl(p: VectorPand): HTMLElement {
+    const m = RENDER_MODE_BY_ID[p.mode];
+    const [lng, lat] = unmerc(p.centroid);
+    const ride = rideHref([lat - 0.00018, lng - 0.00035, lat + 0.00018, lng + 0.00035, lat, lng]);
+    const close = h('button', { type: 'button', class: 'close-btn' }, '×');
+    close.addEventListener('click', () => { selectedPand = null; state.selectedPand = null; panel.querySelector('#pand-card')?.remove(); draw(); });
+    return h('section', { class: 'pand-card', id: 'pand-card', style: `border-left-color:${modeColor(p.mode)}` },
+      h('header', {}, h('h3', {}, m.label), close),
+      h('dl', {},
+        h('dt', {}, 'BAG pand'), h('dd', {}, p.shortId),
+        p.source ? h('dt', {}, 'Source') : null, p.source ? h('dd', {}, p.source) : null,
+        p.year ? h('dt', {}, 'Build year') : null, p.year ? h('dd', {}, String(p.year)) : null,
+        p.height ? h('dt', {}, '3DBAG height') : null, p.height ? h('dd', {}, `${p.height.toFixed(1)} m`) : null),
+      h('p', { class: 'links' }, h('a', { href: ride }, 'Ride here in game')));
+  }
+  function mountPandCard() {
+    panel.querySelector('#pand-card')?.remove();
+    if (selectedPand) panel.prepend(pandCardEl(selectedPand));
+  }
+
   // ---- selection ----
   const panel = $('panel');
   let token = 0;
+  const onInspectBuurt = (code: string) => {
+    const f = feats.find(x => x.properties.code === code);
+    if (!f) return;
+    if (!fpOn) setFootprints(true);
+    zoomToFeature(f);
+  };
   async function select(code: string, fromMap = false) {
     const f = feats.find(x => x.properties.code === code);
     if (!f) return;
@@ -250,11 +662,13 @@ async function main() {
     search.value = `${f.properties.name} (${code})`;
     const url = new URL(location.href); url.searchParams.set('buurt', code); history.replaceState(null, '', url);
     const mine = ++token;
-    panel.replaceChildren(head(f.properties), h('p', { class: 'mut' }, 'Loading the catalogue…'));
+    panel.replaceChildren(head(f.properties, onInspectBuurt), h('p', { class: 'mut' }, 'Loading the catalogue…'));
+    mountPandCard();
     let items: ContentItems;
     try { items = await loadContents(); } catch (err) { state.errors.push(String(err)); panel.append(h('p', { class: 'err' }, `Could not load contents.json: ${err}`)); return; }
     if (mine !== token) return;
-    panel.replaceChildren(...render(f.properties, items));
+    panel.replaceChildren(...render(f.properties, items, onInspectBuurt));
+    mountPandCard();
     panel.scrollTop = 0;
     if (fromMap && matchMedia('(max-width: 899px)').matches) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -263,7 +677,7 @@ async function main() {
     const m = /\(([A-Z0-9]+)\)\s*$/.exec(search.value) ?? [null, feats.find(f => f.properties.name.toLowerCase() === search.value.trim().toLowerCase())?.properties.code];
     if (m[1]) void select(m[1]);
   });
-  metric.addEventListener('input', () => { legend(); draw(); const u = new URL(location.href); u.searchParams.set('colour', metric.value); history.replaceState(null, '', u); });
+  metric.addEventListener('input', () => { if (fpOn) setFootprints(false); else { legend(); draw(); } const u = new URL(location.href); u.searchParams.set('colour', metric.value); history.replaceState(null, '', u); });
   const setParam = (k: string, v: string | null) => { const u = new URL(location.href); if (v === null) u.searchParams.delete(k); else u.searchParams.set(k, v); history.replaceState(null, '', u); };
   ownOnly.addEventListener('change', () => { draw(); setParam('own', ownOnly.checked ? '1' : null); });
   ownMark.addEventListener('change', () => { legend(); draw(); setParam('mark', ownMark.checked ? null : '0'); });
@@ -289,9 +703,12 @@ async function main() {
     h('p', { class: 'note' }, 'Drawn from kit made for that district (measured house types and block faces, Nieuw-West building types) instead of the city-wide generic extrusion. Pands drawn by that kit / all pands.'),
     h('div', { class: 'own-rows' }, ...drawn.map(ownItem)),
     ...(authoredOnly.length ? [h('details', {}, h('summary', {}, `${plural(authoredOnly.length, 'buurt')} with type libraries or faces authored but nothing drawn yet`), h('div', { class: 'own-rows' }, ...authoredOnly.map(ownItem)))] : []));
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderScoreboard(); legend(); draw(); });
   new ResizeObserver(() => { fit(); draw(); }).observe(canvas);
-  fit(); legend(); draw();
+  fpToggle.classList.toggle('on', fpOn);
+  fpToggle.setAttribute('aria-pressed', String(fpOn));
+  state.footprints = fpOn;
+  fit(); renderScoreboard(); legend(); draw();
   const initial = params.get('buurt');
   if (initial && feats.some(f => f.properties.code === initial)) await select(initial);
   else panel.replaceChildren(h('p', { class: 'hint' }, 'Click a buurt on the map, or search for one by name, to see the type libraries, block faces, building-type designs, models and kits we have for it.'));
@@ -376,9 +793,11 @@ function ownLook(p: Props, items: ContentItems): HTMLElement {
     cards.length > SHOWN_LOOK ? h('details', { class: 'more' }, h('summary', {}, `${plural(cards.length - SHOWN_LOOK, 'more example')}`), h('div', { class: 'look-cards' }, ...cards.slice(SHOWN_LOOK))) : null);
 }
 
-function head(p: Props): HTMLElement {
+function head(p: Props, onInspect?: (code: string) => void): HTMLElement {
+  const btn = onInspect && p.pands ? h('button', { type: 'button', class: 'inspect-fp' }, 'Inspect footprints') : null;
+  if (btn && onInspect) btn.addEventListener('click', () => onInspect(p.code));
   return h('header', { class: 'phead' },
-    h('h2', {}, p.name),
+    h('div', { class: 'phead-row' }, h('h2', {}, p.name), btn),
     h('p', { class: 'mut' }, [p.code, p.wijk, p.gebied, p.stadsdeel].filter(Boolean).join(' · ')));
 }
 
@@ -392,9 +811,9 @@ const section = (id: string, title: string, count: number | string, ...kids: Kid
 const chip = (text: string, cls = 'chip') => h('span', { class: cls }, text);
 const STATUS_TEXT: Record<string, string> = { installed: 'Installed', held: 'Held', staged: 'Staged', authored: 'Authored', discovery: 'Discovery only' };
 
-function render(p: Props, items: ContentItems): HTMLElement[] {
+function render(p: Props, items: ContentItems, onInspect?: (code: string) => void): HTMLElement[] {
   const c = p.content;
-  const out: HTMLElement[] = [head(p)];
+  const out: HTMLElement[] = [head(p, onInspect)];
   // numbers
   const max = Math.max(1, ...TIERS.map(t => p.tiers[t.id]));
   out.push(h('div', { class: 'nums' },

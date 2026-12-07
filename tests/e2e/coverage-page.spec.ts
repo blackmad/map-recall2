@@ -48,21 +48,21 @@ test('coverage map: buurt panels list faces, types, designs, or say there is not
   if (SHOTS) await shots(page, info.project.name, 'osdorp-zuidoost');
 
   // A buurt with nothing says so and names the next generator candidate; search by name reaches it.
-  await page.locator('#search').fill('Terrasdorp (NC03)');
+  await page.locator('#search').fill('Paramariboplein e.o. (ER02)');
   await page.locator('#search').dispatchEvent('change');
-  await expect(panel.locator('h2')).toHaveText('Terrasdorp');
+  await expect(panel.locator('h2')).toHaveText('Paramariboplein e.o.');
   await expect(panel.locator('.empty')).toContainText('Nothing yet');
   await expect(panel.locator('.empty .cand')).toContainText(/Next generator candidate: \d+–\d+ m wide × \d+–\d+ m high, built \d{4}–\d{4}: \d+ pands/);
   expect(await overflow(page)).toBeLessThanOrEqual(0);
-  if (SHOTS) await shots(page, info.project.name, 'terrasdorp');
+  if (SHOTS) await shots(page, info.project.name, 'paramariboplein');
 
-  // Clicking (or tapping, on the phone) the map selects the buurt under the pointer: the city centre, not Terrasdorp.
+  // Clicking (or tapping, on the phone) the map selects the buurt under the pointer: the city centre, not Paramariboplein e.o.
   const map = page.locator('#map');
   await map.scrollIntoViewIfNeeded();
   const box = (await map.boundingBox())!;
   const at = { x: box.width / 2, y: box.height / 2 };
   if (info.project.name === 'iphone') await map.tap({ position: at }); else await map.click({ position: at });
-  await expect.poll(() => page.evaluate(() => (window as any).coveragePage.selected)).not.toBe('NC03');
+  await expect.poll(() => page.evaluate(() => (window as any).coveragePage.selected)).not.toBe('ER02');
 });
 
 // User 2026-10-16: "are there any buurts that have their own look/style? could we highlight those and see some examples
@@ -107,13 +107,13 @@ test('own look: map scheme, list, filter, and examples with kit render, photo, 3
   await page.locator('#own-only').check();
   await expect(page).toHaveURL(/[?&]own=1/);
 
-  // KD02 has no own look and says where to find buurten that do.
-  await page.evaluate(() => (window as any).coveragePage.select('KD02'));
-  await expect(panel.locator('h2')).toHaveText('Cornelis Schuytbuurt');
+  // AB02 has no own look and says where to find buurten that do.
+  await page.evaluate(() => (window as any).coveragePage.select('AB02'));
+  await expect(panel.locator('h2')).toHaveText('Driehoekbuurt');
   await expect(panel.locator('#sec-look .badge.own.none')).toHaveText('No own look');
   await expect(panel.locator('#sec-look a[href="#own-list"]')).toBeVisible();
   expect(await overflow(page)).toBeLessThanOrEqual(0);
-  if (SHOTS) await shots(page, info.project.name, 'own-look-kd02');
+  if (SHOTS) await shots(page, info.project.name, 'own-look-ab02');
 });
 
 test('own look: a missing thumbnail becomes a placeholder, not a gap', async ({ page }) => {
@@ -124,6 +124,29 @@ test('own look: a missing thumbnail becomes a placeholder, not a gap', async ({ 
   await card.scrollIntoViewIfNeeded();
   await expect(card.locator('.ph.look')).toHaveText('Image unavailable');
   await expect(card.locator('img.look')).toHaveCount(1);
+});
+
+test('scoreboard, gametime summary, and interactive BAG footprints mode', async ({ page }) => {
+  await page.goto('/canal-drive/coverage.html?buurt=EQ01');
+  await ready(page);
+  expect(await page.evaluate(() => (window as any).coveragePage.errors)).toEqual([]);
+
+  // Scoreboard shows headline coverage numbers, denominator toggle, and collapsible gametime explainer.
+  const sb = page.locator('#scoreboard');
+  await expect(sb).toBeVisible();
+  await expect(sb.locator('.sb-kpi.primary b')).toContainText('%');
+  await sb.getByRole('button', { name: 'All BAG pands' }).click();
+  await expect(sb.locator('.sb-kpi.primary span')).toContainText('192,736');
+  await sb.getByRole('button', { name: 'Non-minor buildings' }).click();
+  await sb.locator('details.how-drawn summary').click();
+  await expect(sb.locator('.how-row')).toHaveCount(9);
+
+  // Clicking "Inspect footprints" zooms into EQ01 and streams live z14 BAG footprint tiles.
+  await page.locator('#panel button.inspect-fp').click();
+  await expect(page).toHaveURL(/[?&]footprints=1/);
+  await expect(page.locator('#fp-status')).toContainText(/BAG footprints · [\d,]+ pands in view/, { timeout: 15_000 });
+  expect(await page.evaluate(() => (window as any).coveragePage.errors)).toEqual([]);
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
 async function shots(page: Page, project: string, slug: string) {

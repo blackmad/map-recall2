@@ -99,10 +99,10 @@ test('extract own look regressions: Nieuw-West and Bellamy buurten have their ow
   assert.ok(bellamy.length >= 1, 'a buurt drawn by Bellamy house types');
   const kd02 = by('KD02');
   assert.equal(kd02.name, 'Cornelis Schuytbuurt');
-  // KD02 gained one museum-quarter house type (4 of 743 pands, 2026-11); it is drawn but a sliver.
+  // KD02 gained a museum-quarter house type + schuyt-18-34 chunk types (2026-11/12); drawn, still a small share.
   assert.equal(kd02.look!.status, 'drawn');
-  assert.deepEqual(kd02.look!.types.map(([id]) => id), ['museum-cs-1900-gable-balcony']);
-  assert.ok(kd02.look!.share < 0.01, 'a sliver, not a look');
+  assert.ok(kd02.look!.types.map(([id]) => id).includes('museum-cs-1900-gable-balcony'));
+  assert.ok(kd02.look!.share < 0.05, 'a sliver, not a full look');
   const ab02 = by('AB02');
   assert.equal(ab02.name, 'Driehoekbuurt');
   assert.equal(ab02.look!.status, 'none');

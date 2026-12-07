@@ -43,10 +43,15 @@ import { fullPandId } from '../../src/canalRecall/bagTiles';
 import { KITS, kitIds } from '../../src/canalRecall/landmarkKits';
 import { lookBin, lookPublishPlan, noLook } from '../../src/canalRecall/coverage/ownLook';
 import { DESCRIBED_FIELDS, describeBuurt, sumDescribed, type BuurtDescribed, type ViewLike } from '../../src/canalRecall/coverage/described';
+import {
+  RENDER_MODE_BY_ID, emptyRenderModeCounts, resolveRenderMode, shortPandId,
+  type PandTileModes, type RenderModeId,
+} from '../../src/canalRecall/coverage/footprints';
+import { buildFootprintOverviews } from './footprintOverview';
 import { specView } from '../../src/canalRecall/houseSpec/view';
 import { validateSpec } from '../../src/canalRecall/houseSpec/spec';
 import {
-  TIERS, TIER_IDS, aggregate, emptyContent, hasContent, CONTENT_KINDS, bboxOf, buurtLocator, claim, polygonsOf, rankForGenerators, simplifyRing,
+  TIERS, TIER_IDS, aggregate, emptyContent, hasContent, CONTENT_KINDS, bboxOf, buurtLocator, claim, isMinor, polygonsOf, rankForGenerators, simplifyRing,
   type Buurt, type BuurtMeta, type PandRecord, type Ring, type TierId,
 } from '../../src/canalRecall/coverage/coverage';
 
@@ -72,37 +77,69 @@ const RAW_FILES: Record<string, string> = {
   'stadsdelen.json': `${API}/stadsdelen/?_format=json&_pageSize=200&eindGeldigheid[isnull]=true&_fields=identificatie,naam,code`,
 };
 fs.mkdirSync(RAW, { recursive: true });
-for (const [file, url] of Object.entries(RAW_FILES)) {
-  const out = path.join(RAW, file);
-  if (fs.existsSync(out) && !arg('refresh')) continue;
-  const response = await fetch(url);
-  if (!response.ok) throw Error(`${url}: ${response.status}`);
-  fs.writeFileSync(out, await response.text());
-  console.log(`downloaded ${file}`);
+const hasAllRaw = Object.keys(RAW_FILES).every(f => fs.existsSync(path.join(RAW, f)));
+const publishedBuurtenPath = path.join(PUBLISH, 'buurten.json');
+let usePublishedBuurten = !hasAllRaw && !arg('refresh') && fs.existsSync(publishedBuurtenPath);
+if (!usePublishedBuurten) {
+  for (const [file, url] of Object.entries(RAW_FILES)) {
+    const out = path.join(RAW, file);
+    if (fs.existsSync(out) && !arg('refresh')) continue;
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw Error(`${url}: ${response.status}`);
+      fs.writeFileSync(out, await response.text());
+      console.log(`downloaded ${file}`);
+    } catch (err) {
+      if (fs.existsSync(publishedBuurtenPath)) {
+        console.warn(`WARNING: could not fetch ${file} (${(err as Error).message}); falling back to published buurten.json geometry/meta`);
+        usePublishedBuurten = true;
+        break;
+      }
+      throw err;
+    }
+  }
 }
-type Named = { identificatie: string; naam: string; code: string; ligtInStadsdeelId?: string };
-const embedded = (file: string, key: string): Named[] => readJson(path.join(RAW, file))._embedded[key];
-const wijken = new Map(embedded('wijken.json', 'wijken').map(w => [w.identificatie, w]));
-const gebieden = new Map(embedded('ggwgebieden.json', 'ggwgebieden').map(g => [g.identificatie, g]));
-const stadsdelen = new Map(embedded('stadsdelen.json', 'stadsdelen').map(s => [s.identificatie, s]));
-type BuurtFeature = { geometry: { type: string; coordinates: unknown }; properties: { identificatie: string; naam: string; code: string; cbsCode?: string; ligtInWijkId?: string; ligtInGgwgebiedId?: string } };
-const buurtFeatures = (readJson(path.join(RAW, 'buurten.geojson')).features as BuurtFeature[]).filter(f => f.geometry);
-const buurten: Buurt[] = buurtFeatures.map(f => { const polygons = polygonsOf(f.geometry); return { code: f.properties.code, name: f.properties.naam, polygons, bbox: bboxOf(polygons) }; });
-const meta: BuurtMeta[] = buurtFeatures.map(f => {
-  const p = f.properties, w = p.ligtInWijkId ? wijken.get(p.ligtInWijkId) : undefined;
-  const g = p.ligtInGgwgebiedId ? gebieden.get(p.ligtInGgwgebiedId) : undefined;
-  const sd = w?.ligtInStadsdeelId ? stadsdelen.get(w.ligtInStadsdeelId) : undefined;
-  return { code: p.code, name: p.naam, wijk: w?.naam, wijkCode: w?.code, gebied: g?.naam, stadsdeel: sd?.naam, cbsCode: p.cbsCode };
-});
+let buurten: Buurt[];
+let meta: BuurtMeta[];
+let buurtenSourceNote: string;
+if (usePublishedBuurten) {
+  type PublishedFeature = { geometry: { type: string; coordinates: unknown }; properties: BuurtMeta };
+  const prev = readJson(publishedBuurtenPath) as { features: PublishedFeature[]; sources?: { buurten?: string } };
+  const feats = prev.features.filter(f => f.geometry);
+  buurten = feats.map(f => { const polygons = polygonsOf(f.geometry); return { code: f.properties.code, name: f.properties.name, polygons, bbox: bboxOf(polygons) }; });
+  meta = feats.map(f => ({ code: f.properties.code, name: f.properties.name, wijk: f.properties.wijk, wijkCode: f.properties.wijkCode, gebied: f.properties.gebied, stadsdeel: f.properties.stadsdeel, cbsCode: f.properties.cbsCode }));
+  buurtenSourceNote = prev.sources?.buurten ?? `${API}/buurten (CC0), reused from published buurten.json`;
+} else {
+  type Named = { identificatie: string; naam: string; code: string; ligtInStadsdeelId?: string };
+  const embedded = (file: string, key: string): Named[] => readJson(path.join(RAW, file))._embedded[key];
+  const wijken = new Map(embedded('wijken.json', 'wijken').map(w => [w.identificatie, w]));
+  const gebieden = new Map(embedded('ggwgebieden.json', 'ggwgebieden').map(g => [g.identificatie, g]));
+  const stadsdelen = new Map(embedded('stadsdelen.json', 'stadsdelen').map(s => [s.identificatie, s]));
+  type BuurtFeature = { geometry: { type: string; coordinates: unknown }; properties: { identificatie: string; naam: string; code: string; cbsCode?: string; ligtInWijkId?: string; ligtInGgwgebiedId?: string } };
+  const buurtFeatures = (readJson(path.join(RAW, 'buurten.geojson')).features as BuurtFeature[]).filter(f => f.geometry);
+  buurten = buurtFeatures.map(f => { const polygons = polygonsOf(f.geometry); return { code: f.properties.code, name: f.properties.naam, polygons, bbox: bboxOf(polygons) }; });
+  meta = buurtFeatures.map(f => {
+    const p = f.properties, w = p.ligtInWijkId ? wijken.get(p.ligtInWijkId) : undefined;
+    const g = p.ligtInGgwgebiedId ? gebieden.get(p.ligtInGgwgebiedId) : undefined;
+    const sd = w?.ligtInStadsdeelId ? stadsdelen.get(w.ligtInStadsdeelId) : undefined;
+    return { code: p.code, name: p.naam, wijk: w?.naam, wijkCode: w?.code, gebied: g?.naam, stadsdeel: sd?.naam, cbsCode: p.cbsCode };
+  });
+  buurtenSourceNote = `${API}/buurten (CC0), cached ${new Date(fs.statSync(path.join(RAW, 'buurten.geojson')).mtime).toISOString().slice(0, 10)}`;
+}
 console.log(`buurten: ${buurten.length}`);
 
 // --- BAG pands ------------------------------------------------------------------
 const index = emptyIndex();
 const pands = new Map<string, PandRecord>();
+/** z14 tile key (`x/y`) -> BAG pand ids present in that tile (for per-tile footprint mode lookups). */
+const tilePands = new Map<string, Set<string>>();
 /** OSM-only outlines (tier 2 building:part where a landmark's parts replace its pand; tier 4 sheds/kiosks BAG lacks): centroid + tier. */
 const osmOnly = new Map<string, { centroid: [number, number]; tier: number }>();
 for (const x of fs.readdirSync(TILES).filter(n => /^\d+$/.test(n))) {
   for (const file of fs.readdirSync(path.join(TILES, x)).filter(n => n.endsWith('.geojson.gz'))) {
+    const y = file.slice(0, -'.geojson.gz'.length);
+    const tileKey = `${x}/${y}`;
+    let tileSet = tilePands.get(tileKey);
     const features = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(TILES, x, file))).toString('utf8')).features;
     addFeatures(index, features);
     for (const f of features) {
@@ -112,6 +149,8 @@ for (const x of fs.readdirSync(TILES).filter(n => /^\d+$/.test(n))) {
         if (ring?.length && !osmOnly.has(id)) osmOnly.set(id, { centroid: ringMean(ring), tier: Number(f.properties?.tier) });
         continue;
       }
+      if (!tileSet) { tileSet = new Set(); tilePands.set(tileKey, tileSet); }
+      tileSet.add(id);
       if (pands.has(id)) continue;
       const indexed = index.pands.get(id);
       if (!indexed) continue;
@@ -161,14 +200,21 @@ let synthetic = 0;
 /** Per placed model and landmark kit, the units (pands or synthetic model units) it draws: the buurt panel's lists. */
 const modelUnits = new Map<string, { tier: TierId; name: string; units: string[] }>();
 const kitUnits = new Map<string, string[]>();
-const take = (pand: string, tier: TierId) => { if (pands.has(pand)) claim(tierOf, pand, tier); else missingPand.add(pand); };
+/** Winning human-readable source label per pand (model id/name, chunk id, building-type design, or landmark kit). */
+const sourceOf = new Map<string, string>();
+const take = (pand: string, tier: TierId, source?: string) => {
+  if (pands.has(pand)) {
+    if (claim(tierOf, pand, tier) && source) sourceOf.set(pand, source);
+  } else missingPand.add(pand);
+};
 for (const spec of specs) {
   const tier = specTier(spec);
   perTierModels[tier] = (perTierModels[tier] ?? 0) + 1;
   const entry = covers.models[spec.id];
   const covered = entry?.p.map(fullPandId) ?? [];
   const resolved = resolveSuppressed(index, spec.suppressOsmIds.map(String));
-  for (const pand of new Set([...covered, ...resolved.pands])) take(pand, tier);
+  const label = spec.name && spec.name !== spec.id ? `${spec.name} (${spec.id})` : spec.id;
+  for (const pand of new Set([...covered, ...resolved.pands])) take(pand, tier, label);
   modelUnits.set(spec.id, { tier, name: spec.name, units: [...new Set([...covered, ...resolved.pands])] });
   if (covered.length || resolved.pands.length) continue;
   // No pand: at landmarks the base tiles draw OSM building:parts instead of the BAG pand, so the model stands on OSM-only outlines.
@@ -177,14 +223,14 @@ for (const spec of specs) {
 }
 const staleCovers = Object.keys(covers.models).filter(id => !specIds.has(id));
 const instances = readJson(path.join(ROOT, 'public/canal-drive/building-types/instances.json')) as { pand: string; unit: string }[];
-for (const i of instances) take(fullPandId(i.pand), 'buildingType');
+for (const i of instances) take(fullPandId(i.pand), 'buildingType', i.unit);
 perTierModels.buildingType = instances.length;
 let kitParts = 0;
 for (const kit of KITS) {
   const ids = kitIds(kit);
   kitParts += ids.length;
   const resolved = resolveSuppressed(index, ids);
-  for (const pand of resolved.pands) take(pand, 'landmarkKit');
+  for (const pand of resolved.pands) take(pand, 'landmarkKit', kit.name);
   // A kit on a landmark a model already draws adds no unit; the model wins (bespoke precedes landmarkKit).
   kitUnits.set(kit.name, [...resolved.pands]);
   if (!resolved.pands.length) { if (synthesiseUnit(`kit:${kit.name}`, resolved.osmOnly.filter(o => !claimedOsm.has(o)), 'landmarkKit')) kitUnits.get(kit.name)!.push(`kit:${kit.name}`); }
@@ -282,11 +328,84 @@ const hasSpecs = liveViews.size > 0 || stagedViews.size > 0;
 const described = new Map<string, BuurtDescribed>();
 if (hasSpecs) for (const [code, list] of byBuurt) described.set(code, describeBuurt({ pands: list.map(p => p.id), tierOf, live: liveViews, ...(stagedDirs.length ? { staged: stagedViews } : {}) }));
 
+// --- monument register + unified per-pand render mode ---------------------------------
+const EXTRACT_ROOT = path.join(ROOT, 'public/data/extracts/amsterdam');
+const monumentFactsPath = path.join(EXTRACT_ROOT, 'monument-facts.json');
+const monumentGablesPath = path.join(EXTRACT_ROOT, 'monument-gables.json');
+const monumentFacts = fs.existsSync(monumentFactsPath)
+  ? new Set(Object.keys((readJson(monumentFactsPath) as { buildings?: Record<string, unknown> }).buildings ?? {}))
+  : new Set<string>();
+const monumentGables = fs.existsSync(monumentGablesPath)
+  ? (readJson(monumentGablesPath) as { buildings?: Record<string, string> }).buildings ?? {}
+  : {};
+const isPhotoView = (v: ViewLike | undefined): boolean => !!v?.s && Object.values(v.s).some(s => s && !s.startsWith('register') && !s.startsWith('bag'));
+const modeOf = (id: string): RenderModeId => resolveRenderMode(tierOf.get(id), {
+  hasHouseSpec: liveViews.has(id),
+  hasMonumentRegister: monumentFacts.has(id) || id in monumentGables,
+});
+const sourceLabelOf = (id: string, mode: RenderModeId): string | undefined => {
+  if (mode === 'generic') return undefined;
+  const src = sourceOf.get(id);
+  if (src) return src;
+  if (mode === 'described') {
+    const v = liveViews.get(id);
+    if (v) return isPhotoView(v) ? 'HouseSpec (photo)' : 'HouseSpec (register)';
+    const g = monumentGables[id];
+    if (monumentFacts.has(id) && g) return `Monument register (${g} gable)`;
+    if (monumentFacts.has(id)) return 'Monument register';
+    if (g) return `Monument gable (${g})`;
+  }
+  return undefined;
+};
+
+const renderModesAll = emptyRenderModeCounts();
+const renderModesMajor = emptyRenderModeCounts();
+let majorPands = 0;
+const cityPands: PandRecord[] = [];
+for (const list of byBuurt.values()) {
+  for (const p of list) {
+    cityPands.push(p);
+    const m = modeOf(p.id);
+    renderModesAll[m]++;
+    if (!isMinor(p)) {
+      majorPands++;
+      renderModesMajor[m]++;
+    }
+  }
+}
+
+const overview = buildFootprintOverviews(buurten.flatMap(b => b.polygons), cityPands, modeOf);
+const pandTilesOut = new Map<string, Buffer>();
+let pandTileNonGeneric = 0;
+for (const [tileKey, ids] of tilePands) {
+  const t: Record<string, number> = {};
+  const s: Record<string, string> = {};
+  let hasSource = false;
+  for (const id of ids) {
+    const mode = modeOf(id);
+    if (mode === 'generic') continue;
+    const short = shortPandId(id);
+    t[short] = RENDER_MODE_BY_ID[mode].code;
+    pandTileNonGeneric++;
+    const label = sourceLabelOf(id, mode);
+    if (label) { s[short] = label; hasSource = true; }
+  }
+  const payload: PandTileModes = hasSource ? { v: 1, t, s } : { v: 1, t };
+  pandTilesOut.set(tileKey, zlib.gzipSync(JSON.stringify(payload), { level: 9 }));
+}
+
 const contents = buildContents({ ROOT, pands, unitBuurt, modelUnits, kitUnits, instances, survey });
 const lookSources = readOwnLookSources(ROOT);
 const looks = buildOwnLook({ sources: lookSources, rows, tierOf, unitBuurt, pands, instances, content: contents.byBuurt });
 const look = lookItems(STAGING, '../data/extracts/amsterdam/coverage-v1/look/', new Set(lookSources.chunks.map(c => c.id)));
-contents.items.look = look.items;
+const publishedContentsPath = path.join(PUBLISH, 'contents.json');
+if (!fs.existsSync(path.join(STAGING, 'look.json')) && fs.existsSync(publishedContentsPath)) {
+  const prevContents = readJson(publishedContentsPath) as { items?: { look?: typeof look.items } };
+  if (prevContents.items?.look) contents.items.look = prevContents.items.look;
+  else contents.items.look = look.items;
+} else {
+  contents.items.look = look.items;
+}
 
 // --- output ----------------------------------------------------------------------
 const geometryOf = new Map(buurten.map(b => [b.code, b.polygons]));
@@ -304,7 +423,7 @@ const file = {
   version: 1,
   generatedAt: new Date().toISOString(),
   sources: {
-    buurten: `${API}/buurten (CC0), cached ${new Date(fs.statSync(path.join(RAW, 'buurten.geojson')).mtime).toISOString().slice(0, 10)}`,
+    buurten: buurtenSourceNote,
     pands: 'public/data/extracts/amsterdam/bag-tiles/14 (BAG pand id, 3DBAG height, BAG year)',
     tiers: 'allSpecs() + models/covers.json, ordinary-buildings-data/catalogue.json + chunks.json, building-types/instances.json, landmarkKits.ts KITS',
     flags: 'scripts/street-surveys/streets, scripts/block-face/types/<district>, scripts/block-face/faces/*/pands',
@@ -315,7 +434,15 @@ const file = {
   method: 'pand → buurt by footprint centroid; a pand two tiers claim counts under the earlier tier; repetition = share of non-minor pands (≥3.5 m, ≥20 m²) in the top 3 width(1 m)×height(3 m)×year(5 y) clusters; priority = repetition × (1 − modelled share)',
   tiers: TIERS,
   gameDefaults: 'default game since 2026-10-16: block-face street chunks, building-type instances and the BGT road surface are on; per-house recipe GLBs are retired (?streetChunks=0 brings them back)',
-  totals: { pands: rows.reduce((a, r) => a + r.pands, 0), tiers: totals, outsideBuurten: { pands: outside.length, tiers: outsideTiers } },
+  totals: {
+    pands: rows.reduce((a, r) => a + r.pands, 0),
+    majorPands,
+    tiers: totals,
+    renderModes: renderModesAll,
+    renderModesMajor,
+    outsideBuurten: { pands: outside.length, tiers: outsideTiers },
+  },
+  footprintsOverview: overview.meta,
   models: perTierModels,
   typeLibraries: typeCounts,
   features,
@@ -339,6 +466,16 @@ const write = (dir: string) => {
   fs.writeFileSync(path.join(dir, 'buurten.json.gz'), zlib.gzipSync(json, { level: 9 }));
   fs.writeFileSync(path.join(dir, 'contents.json'), contentsJson);
   fs.writeFileSync(path.join(dir, 'contents.json.gz'), zlib.gzipSync(contentsJson, { level: 9 }));
+  fs.writeFileSync(path.join(dir, 'footprints-overview.png'), overview.light);
+  fs.writeFileSync(path.join(dir, 'footprints-overview-dark.png'), overview.dark);
+  const pandsRoot = path.join(dir, 'pands', '14');
+  fs.rmSync(pandsRoot, { recursive: true, force: true });
+  for (const [tileKey, gz] of pandTilesOut) {
+    const [x, y] = tileKey.split('/');
+    const outDir = path.join(pandsRoot, x);
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, `${y}.json.gz`), gz);
+  }
 };
 write(STAGING);
 if (arg('publish')) write(PUBLISH);
