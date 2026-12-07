@@ -3,6 +3,26 @@
   "notes": [
     {
       "date": "2026-12-07",
+      "title": "Two more garden-village rings by the Nigellestraat",
+      "text": "North of the Nigellestraat in Noord, Gulden & Geldmaker's two 1925 triangular rings are now whole blocks: two-storey houses round green courts, red-brown brick over a dark purple-brown ground storey, white-framed windows, red-brown pantile roofs and long white strip dormers. The door rhythm along each front was read house by house from the street panoramas.",
+      "where": [
+        4.9164,
+        52.397
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-gulden-nigelle.jpg",
+          "alt": "The Nigellestraat rings before and after",
+          "caption": "Before | after: from the Nigellestraat.",
+          "guard": {
+            "panels": 2,
+            "reason": "before | after; the dark gutter is not detected against the dark roofs"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "title": "Walenkamp's gables on the Tasmanstraat",
       "text": "In the Spaarndammerbuurt, H.J.M. Walenkamp's 1913–16 housing on the Tasmanstraat, Bontekoestraat and Nova Zemblastraat now stands as one complex: three storeys of red-brown brick under a white top storey with pairs of steep white gables, each with a round light in a dotted stone ring. On the Tasmanstraat a larger middle gable rises over twin canted oriels, above pairs of round-arched doorways and a band of ochre brick squares.",
       "where": [

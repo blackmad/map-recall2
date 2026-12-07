@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Round 19: Gulden & Geldmaker's Nigellestraat rings (2026-12-07)
+
+- **gulden-nigelle-{aurikel,fresia}** (ordekaart 14008 / 14079, 1925, 54 houses): two closed triangular rings, extended from `gulden-aurikel-builder`.
+- **New options**, off for the three older models, which rebuild byte-identical:
+  - `mirror`: the module's door order is read house by house from the photos and does not strictly alternate.
+  - `upPair`: north fronts have narrow upstairs pairs instead of one wide window.
+  - `lowTwoTone`: carries the two-tone brick onto the one-storey ends.
+  - `dormerFit`: samples the roof slope every 0.25 m, so dormers no longer cut through hips.
+- **Colour:** pantile #96503c and brick #8e5f56, replacing the earlier brown roof and orange brick. Applied only to the new models; the Aurikelstraat rows keep the old tints until they are rebuilt.
+- **Gate:** look-e2e failed on a dev-server start timeout and passed on rerun.
+
 ## Round 18: Walenkamp's Tasmanstraat complex (2026-12-07)
 
 - **walenkamp-{tasmanstraat,bontekoestraat,nova-zemblastraat}** (H.J.M. Walenkamp 1913–16, ordekaart 14373, gemeentelijk monument 223020, 46 pands), prepared with `--foot-to-ground`:
