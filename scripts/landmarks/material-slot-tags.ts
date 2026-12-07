@@ -2,13 +2,13 @@
  * crops are overcast with a cool cast (w04-191 brick piers #70645a-#827467, w01-33 sunlit #8a5a4c); the frames a pale cream-yellow
  * (w04-191 #b7b48f in shade, #e0e4c8 lit), the dormer cheeks and gable boarding mint (w04-191 #b1e1be lit). */
 const LELIMAN_KOEKOEK_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#6f5049', why: 'the purple-brown brick (w04-191 #70645a-#827467 overcast with a cool cast, w01-33 #8a5a4c sunlit); drawn as the Tugelaweg block\'s brick, a little darker'},
-  greyBrick: {slot: 'brick', measured: '#4e3a36', why: 'the darker soldier course over the ground-floor openings (w04-191)'},
+  brick: {slot: 'brick', measured: '#6a524b', why: 'the purple-brown brick (w04-191 #70645a-#827467 overcast with a cool cast, w01-33 #8a5a4c sunlit); #6f5049 read #865d50 in the ?engine=own oblique, redder than the panoramas, so less red'},
+  stone: {slot: 'stucco', measured: '#ddd2a2', why: 'the cream boarded dormer fronts and caps and the corner oriel bodies (w04-191, w07-101), the frames\' paint on boards'},
   ochre: {slot: 'frame', measured: '#d6c995', why: 'the cream-yellow window, door and oriel frames, the eaves boarding, dormer fronts and shelves (w04-191 #b7b48f shade, #e0e4c8 lit)'},
   frame: {slot: 'frame', measured: '#ece9dd', why: 'the white sashes and glazing bars'},
   green: {slot: 'door', measured: '#2f4a40', why: 'the dark green doors (w04-191 #354d46)'},
   blue: {slot: 'paint', measured: '#9fc7a6', why: 'palette name only: the mint-green boarded dormer cheeks and gable tops (w04-191 #b1e1be lit)'},
-  red: {slot: 'roofTile', measured: '#9a5040', why: 'the red-brown pantile roofs (w03-192, w04-191)'},
+  red: {slot: 'roofTile', measured: '#8c5446', why: 'the red-brown pantile roofs (w03-192 #917970 under the cast, w04-191); #9a5040 read #a3513d in game, more orange than the photos'},
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat decks behind the street slopes'},
   glass: {slot: 'glass', why: 'window glass'},
 };

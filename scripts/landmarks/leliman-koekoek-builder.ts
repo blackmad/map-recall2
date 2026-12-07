@@ -7,6 +7,7 @@ import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cantedBayOn} from './canted-bay-kit';
+import {timberWindow} from './wallen-more-kit';
 import {mansardShell} from './mansard-roof';
 import source from './leliman-koekoeksplein-footprints.json';
 
@@ -22,7 +23,7 @@ import source from './leliman-koekoeksplein-footprints.json';
  *    overhang; the court side rises to 9.3 m (3DBAG);
  *  - cream-ochre framed windows with white sashes set in: two-light and single-light, ground [1.05, 2.95] and first floor
  *    [4.15, 6.05], a short two-light first-floor window [5.15, 6.05] over each door pair; dark green doors with top lights,
- *    single or in pairs; a darker soldier course over the ground-floor openings;
+ *    single or in pairs;
  *  - cream flat-topped dormers of two lights between mint-green boarded cheeks, and at intervals a wide gabled dormer of three
  *    lights under a mint-green boarded pediment with cream bargeboards;
  *  - the Koekoeksplein corners: a cream box oriel on the first floor turning the corner, on a cream shelf;
@@ -30,9 +31,9 @@ import source from './leliman-koekoeksplein-footprints.json';
  *    canted oriels through the two upper storeys, a deeper eaves at 9.8 m and a gabled dormer (3DBAG draws its gable wall).
  * Fronts no crop was read for (the Wielewaalstraat and its return, behind scaffolding or too close in the 2025 and 2022 crops)
  * take the same elements at the 3DBAG piece spacing; the court walls a plain three-storey grid.
- * Not modelled: the small panes of the upper sashes (a meeting rail only), downpipes, the iron street lamps, house numbers.
+ * Not modelled: the small panes of the upper sashes (a meeting rail only), the darker soldier course over the ground floor, downpipes, the iron street lamps, house numbers.
  */
-const C = {brick: 'brick', lintel: 'greyBrick', cream: 'ochre', sash: 'frame', door: 'green', mint: 'blue', tile: 'red',
+const C = {brick: 'brick', board: 'stone', cream: 'ochre', sash: 'frame', door: 'green', mint: 'blue', tile: 'red',
   flat: 'slate', glass: 'glass'} as const satisfies Record<string, Col>;
 
 type Src = Shell & {bagId: string; extraBagIds: string[]};
@@ -51,7 +52,8 @@ const door = (s: number): Win => ({s, w: 0.8, y: DOOR, o: {depth: 0.22, edge: 0.
  * W2 / W1: two- / single-light windows on both storeys; P2: a door pair under a short two-light window; P1: a door pair under
  * a single light; D1: a single door under a single light; g2 / g1: ground only; u2 / u1 / s2: first floor only; K: a canted
  * ground bay under a cream shelf and a canted oriel through two upper storeys (three-storey corner houses); T1: a single light
- * on each of three storeys; Ca / Cb: the corner box oriel from s to the front's start / end; d2: a cream dormer of two lights
+ * on each of three storeys; Ca / Cb: the corner box oriel from s to 0.5 m past the front's start / end (turning the corner),
+ * Cn: from s to the start, meeting the other front's Cb; d2: a cream dormer of two lights
  * between mint cheeks; G3: the gabled three-light dormer; c: a cream shelf over the door pair at s.
  */
 type Layout = {tag: string; a: P2; b: P2; els: string};
@@ -68,7 +70,7 @@ const LAYOUTS: Layout[] = [
   {tag: 'w04', a: [-33.79, 28.52], b: [-0.88, 35.08], els: 'g1:0.9 Ca:2.0 W2:4.66 D1:7.1 W2:9.5 P2:12.5 W1:14.85 D1:16.55 W1:18.2 P2:20.4 W2:23.5 D1:25.75 W2:28.15 g1:31.9 Cb:30.6 ' +
     'd2:5.15 d2:9.9 G3:16.6 d2:23.35 d2:27.9'},
   /** w07-101 (_01853): the east side of the square, the corner oriel to the north row. */
-  {tag: 'w07', a: [-0.88, 35.08], b: [2.28, 18.96], els: 'g1:1.65 Ca:2.9 g1:5.15 D1:5.85 W2:9.05 W2:12.2 P2:14.65 d2:5.65 d2:11.8'},
+  {tag: 'w07', a: [-0.88, 35.08], b: [2.28, 18.96], els: 'g1:1.65 Cn:2.9 g1:5.15 D1:5.85 W2:9.05 W2:12.2 P2:14.65 d2:5.65 d2:11.8'},
   /** w03-192 (_01852): the Koekoeksplein north row, west to east; 18-31 m behind the tree (dormers from the module). */
   {tag: 'w03', a: [5.36, 16.98], b: [38.61, 23.76], els: 'P2:0.76 c:0.76 W2:3.4 W2:7.3 P2:10.1 W1:12.4 D1:14.1 W1:15.7 P2:18.0 W2:20.9 W2:24.3 W2:27.8 P2:32.4 c:32.4 ' +
     'd2:7.1 G3:13.9 d2:22.6 d2:27.8'},
@@ -102,7 +104,7 @@ function makeFront(L: Layout): Made {
     else if (k === 'D1') { wins.push(door(s), w1(s, FIRST)); }
     else if (k === 'T1') for (const y of K_ROWS) wins.push(w1(s, y));
     else if (k === 'K' || k === 'K2') { m.bays.push({s, tall: k === 'K'}); wins.push({s, w: 2.5, y: k === 'K' ? K_ROWS[0] : GROUND, o: SASH(2.0, {colsAt: [0.42, 0.97, 1.53, 2.08], bars: [1.45]})}); }
-    else if (k === 'Ca') { m.corner.push({s0: -0.5, s1: s}); }
+    else if (k === 'Ca' || k === 'Cn') { m.corner.push({s0: k === 'Ca' ? -0.5 : 0, s1: s}); }
     else if (k === 'Cb') { m.corner.push({s0: s, s1: len + 0.5}); }
     else if (k === 'c') m.shelves.push([s - 1.05, s + 1.05]);
     else if (k === 'd2' || k === 'G3') m.dormers.push({s, gable: k === 'G3'});
@@ -178,8 +180,8 @@ function dormer(b: BuildingTools, src: Shell, FF: FR, s: number, gable: boolean,
   if (yF === null || yB === null || yF < eavesY - 0.3 || yF > eavesY + 1.8 || yB < yF + 1.0) return;
   const y0 = yF - 0.1, y1 = Math.max(yF + 1.45, eavesY + 1.95);
   const lights: Win[] = [{s, w: w - 0.4, y: [y0 + 0.22, y1 - 0.14], o: {depth: 0.1, edge: 0.07, frame: C.cream, barCol: C.sash, cols: gable ? 3 : 2, bars: [(y1 - y0 - 0.36) * 0.55]}}];
-  if (!gable) { stripDormer(b, {f: FF.f, len: FF.len}, {t0, t1, y0, y1, out, depth, wall: C.cream, cap: C.cream, cheek: C.mint, lights}); return; }
-  stripDormer(b, {f: FF.f, len: FF.len}, {t0, t1, y0, y1, out, depth, wall: C.cream, cap: C.mint, cheek: C.mint, lights});
+  if (!gable) { stripDormer(b, {f: FF.f, len: FF.len}, {t0, t1, y0, y1, out, depth, wall: C.board, cap: C.board, cheek: C.mint, lights}); return; }
+  stripDormer(b, {f: FF.f, len: FF.len}, {t0, t1, y0, y1, out, depth, wall: C.board, cap: C.mint, cheek: C.mint, lights});
   // the pediment: a mint-boarded triangle over the front, cream bargeboards, a pantile saddle back into the roof
   const h = 1.35, half = w / 2 + 0.15, oF = out + 0.02, oB = out - depth;
   poly(b, FF.f, s, y1 + 0.12, [[-half + 0.1, 0], [half - 0.1, 0], [0, h - 0.08]], depth, C.mint, oB);
@@ -209,13 +211,17 @@ function bayStack(b: BuildingTools, FF: FR, s: number, tall: boolean) {
     colours});
 }
 
-/** The corner box oriel on the first floor (Koekoeksplein corners): cream lights on its front and ends, on a cream shelf. */
-function cornerOriel(b: BuildingTools, FF: FR, s0: number, s1: number) {
+/** The corner box oriel on the first floor (Koekoeksplein corners): cream boarded, on a cream shelf; its lights only over the
+ * front's own length (the part turning the corner stays boarded: lights there stand past the wall, audit:glb opening-outside). */
+function cornerOriel(b: BuildingTools, FF: FR, len: number, s0: number, s1: number) {
   const w = s1 - s0, f: Frame = {origin: [FF.f.origin[0] + FF.f.tangent[0] * (s0 + w / 2), FF.f.origin[1] + FF.f.tangent[1] * (s0 + w / 2)], tangent: FF.f.tangent, n: FF.f.n};
   cantedBayOn(b, f, {plan: {t: 0, base: w, front: w, out: 0.5}, body: [3.5, 6.45],
-    windows: [{y0: 4.15, y1: 6.25, cols: Math.max(2, Math.round(w / 1.1)), rows: 1, margin: 0.1, sideCols: 1, out: 0.02}],
     bands: [{y: 3.15, h: 0.35, d: 0.12, colour: C.cream}, {y: 6.45, h: 0.12, d: 0.06, colour: C.cream}],
-    colours: {wall: C.cream, trim: C.cream, glass: C.glass, frame: C.cream}});
+    colours: {wall: C.board, trim: C.board, glass: C.glass, frame: C.cream}});
+  const g0 = Math.max(s0, 0) + 0.15, g1 = Math.min(s1, len) - 0.15, gw = g1 - g0;
+  if (gw < 0.8) return;
+  const fr: Frame = {origin: [FF.f.origin[0] + FF.f.n[0] * 0.5, FF.f.origin[1] + FF.f.n[1] * 0.5], tangent: FF.f.tangent, n: FF.f.n};
+  timberWindow(b, fr, (g0 + g1) / 2, 4.15, gw, 2.1, {cols: Math.max(2, Math.round(gw / 1.0)), rows: 1, frame: C.cream, glass: C.glass, sill: null, out: 0.02});
 }
 
 /**
@@ -319,12 +325,11 @@ function build(b: BuildingTools, raw0: Src) {
     M.F.extra = (bb, FF) => {
       prev?.(bb, FF);
       // the darker soldier course over each ground-floor opening
-      for (const w of M.F.segs[0].wins) if (w.y[0] < 2 && Math.abs(w.y[1] - GROUND[1]) < 0.01) slab(bb, FF.f, w.s, GROUND[1] + 0.02, w.w + 0.2, 0.26, 0.03, C.lintel);
-      for (const [t0, t1] of M.shelves) slab(bb, FF.f, (t0 + t1) / 2, 3.1, t1 - t0, 0.3, 0.45, C.cream);
+      for (const [p0, p1] of M.shelves) { const t0 = Math.max(p0, 0.05), t1 = Math.min(p1, M.len - 0.05); slab(bb, FF.f, (t0 + t1) / 2, 3.1, t1 - t0, 0.3, 0.45, C.cream); }
       eaves(bb, FF, M, top);
       for (const d of M.dormers) dormer(bb, src, FF, d.s, d.gable, top(d.s));
       for (const k of M.bays) bayStack(bb, FF, k.s, k.tall);
-      for (const c of M.corner) cornerOriel(bb, FF, c.s0, c.s1);
+      for (const c of M.corner) cornerOriel(bb, FF, M.len, c.s0, c.s1);
       gableDress(bb, FF, src, M);
     };
   }

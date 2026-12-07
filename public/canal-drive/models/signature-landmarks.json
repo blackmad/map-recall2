@@ -231831,15 +231831,15 @@
       },
       "bagYear": 1921,
       "materialOverrides": {
-        "brick": "#6f5049",
-        "greyBrick": "#4e3a36",
+        "brick": "#6a524b",
         "ochre": "#d6c995",
         "frame": "#ece9dd",
         "green": "#2f4a40",
         "blue": "#9fc7a6",
-        "red": "#9a5040",
+        "red": "#8c5446",
         "slate": "#4f4d4b",
-        "glass": "#3b4448"
+        "glass": "#3b4448",
+        "stone": "#ddd2a2"
       },
       "attribution": {
         "title": "Vogelbuurt housing (J.H.W. Leliman, 1920): Koekoeksplein, Fazantenweg, Kievitstraat and Wielewaalstraat",
@@ -232623,8 +232623,8 @@
         "depthMetres": 77.1916618347168,
         "depthCoverage": 0.9156780763311602
       },
-      "triangles": 21029,
-      "bytes": 296500,
+      "triangles": 19687,
+      "bytes": 277508,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }

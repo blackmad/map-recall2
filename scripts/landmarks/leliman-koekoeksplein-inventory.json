@@ -36,7 +36,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-09-04_07-46-10_01124",
-     "how": "set-in openings 0.2 m deep with a cream frame and white bars (barCol), a meeting rail at 58 %; the small upper panes drawn as the rail only; greyBrick soldier course slabs 0.26 m over the ground openings"
+     "how": "set-in openings 0.2 m deep with a cream frame and white bars (barCol), a meeting rail at 58 %; the small upper panes drawn as the rail only, the darker soldier course over the ground floor left off (a flush course 2-3 cm proud of 3DBAG walls that stand a few cm off the line z-fights)"
     },
     {
      "id": "lk-doors",
@@ -84,7 +84,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-04_07-46-10_01124",
-     "how": "cantedBayOn stacks: a ground bay with three lights under a cream 0.35 m shelf, a brick oriel 3.5-9.45 m with cream-framed lights on both storeys"
+     "how": "flat three-light ground windows between side lights set in, a cream shelf 0.6 m out over each, then cantedBayOn brick oriels 3.5-9.45 m with cream-framed lights on both upper storeys"
     },
     {
      "id": "lk-lamp",
@@ -366,7 +366,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-04_07-46-10_01118",
-     "how": "two bayStack (cantedBayOn) stacks; the dormer gable is the 3DBAG gable wall"
+     "how": "two bay stacks (flat ground window, cream shelf, cantedBayOn oriel through two storeys); the gabled dormer drawn by hand on the hipped roof (mansardShell replaces 3DBAG's dormer and oriel-top shards)"
     }
    ]
   }
