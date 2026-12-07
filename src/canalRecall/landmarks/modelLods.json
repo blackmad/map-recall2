@@ -8765,15 +8765,15 @@
   }
  },
  "walenkamp-tasmanstraat": {
-  "sourceHash": "697ad9122efaa5c8",
+  "sourceHash": "bfce8b97feeabb2f",
   "buildVersion": 2,
-  "bytes": 129984,
-  "triangles": 8184,
+  "bytes": 130824,
+  "triangles": 8258,
   "lod2": {
-   "sourceHash": "697ad9122efaa5c8",
+   "sourceHash": "bfce8b97feeabb2f",
    "buildVersion": 6,
-   "bytes": 14848,
-   "triangles": 594,
+   "bytes": 14920,
+   "triangles": 598,
    "cap": 600
   }
  },
@@ -8804,28 +8804,28 @@
   }
  },
  "gulden-nigelle-aurikel": {
-  "sourceHash": "b3a39d156d6fa73e",
+  "sourceHash": "496f2da3eb48a943",
   "buildVersion": 2,
-  "bytes": 113204,
-  "triangles": 7321,
+  "bytes": 114196,
+  "triangles": 7391,
   "lod2": {
-   "sourceHash": "b3a39d156d6fa73e",
+   "sourceHash": "496f2da3eb48a943",
    "buildVersion": 6,
-   "bytes": 17372,
-   "triangles": 594,
+   "bytes": 17428,
+   "triangles": 596,
    "cap": 600
   }
  },
  "gulden-nigelle-fresia": {
-  "sourceHash": "62cc4047cc5fba1a",
+  "sourceHash": "d0431d13302889ef",
   "buildVersion": 2,
-  "bytes": 117660,
-  "triangles": 7557,
+  "bytes": 118744,
+  "triangles": 7639,
   "lod2": {
-   "sourceHash": "62cc4047cc5fba1a",
+   "sourceHash": "d0431d13302889ef",
    "buildVersion": 6,
-   "bytes": 74720,
-   "triangles": 4026,
+   "bytes": 18088,
+   "triangles": 593,
    "cap": 600
   }
  },
@@ -9023,40 +9023,40 @@
   }
  },
  "walenkamp-meeuwenlaan": {
-  "sourceHash": "8fe7fecfe6062726",
+  "sourceHash": "bebb7649f92ffc29",
   "buildVersion": 2,
-  "bytes": 72716,
-  "triangles": 4105,
+  "bytes": 74608,
+  "triangles": 4239,
   "lod2": {
-   "sourceHash": "8fe7fecfe6062726",
+   "sourceHash": "bebb7649f92ffc29",
    "buildVersion": 6,
-   "bytes": 15908,
-   "triangles": 599,
+   "bytes": 15348,
+   "triangles": 596,
    "cap": 600
   }
  },
  "walenkamp-mezenstraat": {
-  "sourceHash": "2ef70f377a943539",
+  "sourceHash": "fe463efe029aafc5",
   "buildVersion": 2,
-  "bytes": 64500,
-  "triangles": 3554,
+  "bytes": 64592,
+  "triangles": 3584,
   "lod2": {
-   "sourceHash": "2ef70f377a943539",
+   "sourceHash": "fe463efe029aafc5",
    "buildVersion": 6,
-   "bytes": 14212,
+   "bytes": 14812,
    "triangles": 600,
    "cap": 600
   }
  },
  "walenkamp-ganzenweg": {
-  "sourceHash": "2155a9f14478661e",
+  "sourceHash": "aacfa00c3f3792d6",
   "buildVersion": 2,
-  "bytes": 33740,
-  "triangles": 1354,
+  "bytes": 33952,
+  "triangles": 1362,
   "lod2": {
-   "sourceHash": "2155a9f14478661e",
+   "sourceHash": "aacfa00c3f3792d6",
    "buildVersion": 6,
-   "bytes": 14512,
+   "bytes": 14572,
    "triangles": 516
   }
  },
@@ -9100,15 +9100,15 @@
   }
  },
  "leliman-koekoeksplein": {
-  "sourceHash": "27aed2c9e2d76d31",
+  "sourceHash": "ddd94f06538ca7a4",
   "buildVersion": 2,
-  "bytes": 112000,
-  "triangles": 7172,
+  "bytes": 115048,
+  "triangles": 7231,
   "lod2": {
-   "sourceHash": "27aed2c9e2d76d31",
+   "sourceHash": "ddd94f06538ca7a4",
    "buildVersion": 6,
-   "bytes": 15088,
-   "triangles": 593,
+   "bytes": 15904,
+   "triangles": 600,
    "cap": 600
   }
  },

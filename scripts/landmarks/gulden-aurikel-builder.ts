@@ -79,8 +79,12 @@ export function houseModule(p: number, q: number, top: number, flip: boolean, up
  *    the default parity: aurikel runs 1 (w03-77), 3 (w02-347); fresia runs 3 (w03-167), 4 (w05-77).
  *  - `upPair`: run indices whose upstairs windows are narrow pairs (houseModule `upPair`).
  *  - `dormerFit`: dormers fitted to the roof they stand on: lower under a higher-eaved house, shortened under a hipped end.
+ *  - `dormerFill` (lane gap-vogelbuurt-20261207; with `dormerFit`): the near-continuous dormer strips of aurikel w02-347 and
+ *   fresia w03-167. A house under 5.6 m eaves takes the low dormer (the 5.5 m Aurikel N middle houses, whose ridge stands
+ *   3.5 m back); and a dormer whose back misses the roof by up to 0.25 m is lowered by that much (the 7.1 m eaves houses).
+ *   (The small flat 3DBAG decks in the slopes were tried as dormers and dropped: none is a dormer's width with a front.)
  */
-export type AurikelOpts = {lowTwoTone?: boolean; mirror?: Readonly<Record<number, string>>; upPair?: readonly number[]; dormerFit?: boolean};
+export type AurikelOpts = {lowTwoTone?: boolean; mirror?: Readonly<Record<number, string>>; upPair?: readonly number[]; dormerFit?: boolean; dormerFill?: boolean};
 
 function front(i: number, e: Run, rings: number[][][], o: AurikelOpts = {}): {F: Front; spans: [number, number, number][]; top: number} {
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
@@ -125,14 +129,15 @@ function dormers(b: BuildingTools, src: Shell, F: Front, spans: [number, number,
   for (const [p, q, top] of spans) {
     if (q - p < 4) continue;
     // (a strip of tiles shows under the dormers: their fronts stand 1.6 m behind the wall, zuid w01-77)
-    const e = q - p < 6.2 ? 0.4 : 0.55, low = top < 5, out = low ? -0.9 : -1.6, depth = low ? 1.8 : 2.4, mid = (p + q) / 2;
+    const e = q - p < 6.2 ? 0.4 : 0.55, low = top < (o.dormerFill ? 5.6 : 5), out = low ? -0.9 : -1.6, depth = low ? 1.8 : 2.4, mid = (p + q) / 2;
     let t0 = p + e, t1 = q - e, tall = low ? 1.15 : 1.9;
     const yF = roofAt(mid, out), yB = roofAt(mid, out - depth);
     // `dormerFit`: a house whose eaves stand higher than its neighbours' under the same ridge gets a lower dormer, down to 1.3 m
     if (o.dormerFit && yF !== null && yB !== null && yB < yF + tall + 0.2) tall = Math.max(low ? 1.15 : 1.3, yB - yF - 0.2);
     // only on a slope that rises from these eaves and buries the dormer's back
     if (yF === null || yB === null || yF < top - 0.2 || yF > top + 2.6 || yB < yF + tall + 0.2) continue;
-    const y0 = yF - 0.12, y1 = yF + tall;
+    const y0 = yF - 0.12;
+    let y1 = yF + tall;
     // the slope must run under the whole front and bury the back at both cheeks (a hipped end or a step between houses
     // would leave the dormer standing proud of the roof or a light cut into it); the small 3DBAG flats at 8.6 m near the
     // party lines (chimney pads) stand inside the dormer
@@ -145,6 +150,12 @@ function dormers(b: BuildingTools, src: Shell, F: Front, spans: [number, number,
     const probes = (a: number, c: number, m: number) => o.dormerFit
       ? Array.from({length: Math.floor((c - a - 0.2) / 0.25) + 1}, (_, j) => a + 0.1 + j * 0.25).concat(c - 0.1)
       : [a + 0.1, (a + m) / 2, (m + c) / 2, c - 0.1];
+    if (o.dormerFill) {
+      // a back that misses the roof by a little: the dormer lowered by the deficit (down to 1.3 m)
+      const ks = probes(t0, t1, 0).map(v => roofAt(v, out - depth)).filter((k): k is number => k !== null);
+      const deficit = Math.max(0, ...ks.map(k => y1 + 0.2 - k));
+      if (deficit > 0 && deficit <= 0.25 && tall - deficit - 0.02 >= 1.3) { tall -= deficit + 0.02; y1 = yF + tall; }
+    }
     if (o.dormerFit) {
       for (let bad = probes(t0, t1, 0).map(v => !okAt(v)); bad.some(Boolean) && t1 - t0 > 3.1; bad = probes(t0, t1, 0).map(v => !okAt(v))) {
         const h = bad.length / 2;
@@ -205,7 +216,7 @@ export const GULDEN_AURIKEL: Record<string, Src> = {
 };
 /** The two 1925 rings north of the Nigellestraat (lane blocks-gulden-nigelle-20261207); the first three ids take no options. */
 export const GULDEN_AURIKEL_OPTS: Readonly<Record<string, AurikelOpts>> = {
-  'gulden-nigelle-aurikel': {lowTwoTone: true, dormerFit: true, mirror: {2: '1001'}, upPair: [3]},
-  'gulden-nigelle-fresia': {lowTwoTone: true, dormerFit: true, upPair: [0]},
+  'gulden-nigelle-aurikel': {lowTwoTone: true, dormerFit: true, dormerFill: true, mirror: {2: '1001'}, upPair: [3]},
+  'gulden-nigelle-fresia': {lowTwoTone: true, dormerFit: true, dormerFill: true, upPair: [0]},
 };
 export const buildGuldenAurikel = (id: string, b: BuildingTools) => build(b, GULDEN_AURIKEL[id], GULDEN_AURIKEL_OPTS[id]);
