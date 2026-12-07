@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T14:59:21.120Z",
+ "generatedAt": "2026-12-07T18:58:21.852Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 845,
+ "headline": 849,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 701,
-   "counts": 687,
+   "models": 705,
+   "counts": 691,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 773,
+  "legacy-gallery": 777,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11577,6 +11577,92 @@
     "0363100012116220",
     "0363100012078048",
     "0363100012078047"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leliman-koekoeksplein",
+   "name": "Leliman complex, Koekoeksplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012121033",
+    "0363100012107116",
+    "0363100012109819",
+    "0363100012071052",
+    "0363100012137017",
+    "0363100012093044",
+    "0363100012114058",
+    "0363100012092763",
+    "0363100012104611",
+    "0363100012109864",
+    "0363100012119382",
+    "0363100012136751",
+    "0363100012129991",
+    "0363100012063688",
+    "0363100012135699",
+    "0363100012150388",
+    "0363100012083582"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:peters-amstelveenseweg",
+   "name": "Peters complex, Amstelveenseweg",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012082954",
+    "0363100012154695",
+    "0363100012125477",
+    "0363100012072095"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:peters-eosstraat",
+   "name": "Peters complex, Eosstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012078267",
+    "0363100012102026",
+    "0363100012101242",
+    "0363100012074841",
+    "0363100012129718"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:peters-hesperiden",
+   "name": "Peters complex, Laan der Hesperiden",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012097633",
+    "0363100012091319",
+    "0363100012103456",
+    "0363100012128051",
+    "0363100012141710",
+    "0363100012136264",
+    "0363100012122894",
+    "0363100012130190"
    ],
    "namedPoi": true,
    "rideVisible": false,
