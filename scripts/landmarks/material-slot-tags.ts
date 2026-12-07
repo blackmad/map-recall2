@@ -128,7 +128,7 @@ const WALENKAMP_TAGS: Readonly<Record<string, SlotTag>> = {
  * two parts. The 2025-06-20 crops are sunlit and warm (brick #6f5047-#8a6a5e in shade on west w01-334 and oost w01-63,
  * lighter in sun); the frames a deep ochre, the sashes white. */
 const LELIMAN_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#6e5048', why: 'the purple-brown brick (west w01-334 shaded wall #6f5047-#7d5d52; oost w01-63 #7a5b50)'},
+  brick: {slot: 'brick', measured: '#7f5c4f', why: 'the purple-brown brick (west w01-334 shaded wall #6f5047-#7d5d52; oost w01-63 #7a5b50); first tint #6e5048 read darker than the sunlit w02-154 photo on the sun=camera sheet, lifted'},
   greyBrick: {slot: 'brick', measured: '#4f3d3a', why: 'the darker header lattice of the frieze under the eaves and its corbel course (w02-154 #4a3b39-#5a4744)'},
   ochre: {slot: 'frame', measured: '#b98a2e', why: 'the ochre outer window frames, door frames and oriel frames (w02-154 #b48a34-#c99a3d sunlit)'},
   pink: {slot: 'paint', measured: '#b98a2e', why: 'palette name only: the ochre eaves fascia, dormer caps and canopies, the same paint as the frames (leliman-tmp-bend w06-149 canopy #c39432)'},

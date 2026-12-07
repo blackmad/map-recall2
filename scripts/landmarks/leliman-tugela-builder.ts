@@ -375,16 +375,28 @@ function build(b: BuildingTools, raw0: Src, part: 'west' | 'oost') {
     oriel(b, {origin: [L.a[0] + L.n[0] * d, L.a[1] + L.n[1] * d], tangent: L.u, n: L.n}, o.s, o.w, scaleOf(L.top));
   }
   flushFaces(b);
-  // the monogram stone in the gable top (w04-152): a light stone lozenge 1.0 m under the 3DBAG apex
+  // the forecourt gable (w04-152): 3DBAG draws it as a narrow tower between two roof slopes, so it is drawn by hand on the
+  // wall plane 0.35 m proud (clear of the 3DBAG tower): a brick gable over the line's eaves, 8.4 m wide at the base, apex at the 3DBAG apex (at least
+  // 4.2 m up), a set-in two-light window in its rectangular middle, stone coping on the rakes, the monogram lozenge high up
+  resetFaces();
   for (const m of made) for (const s of m.crests) {
-    const p: P2 = [m.line.a[0] + m.line.u[0] * s, m.line.a[1] + m.line.u[1] * s];
+    const L = m.line, p: P2 = [L.a[0] + L.u[0] * s, L.a[1] + L.u[1] * s], top = L.top;
     const apex = Math.max(...src.surfaces.filter(f => f.type === 'WallSurface').flatMap(f => f.rings[0])
-      .filter(v => Math.hypot(v[0] - p[0], v[2] - p[1]) < 0.8).map(v => v[1]), 0);
-    if (apex < m.tops(s) + 2.5) continue;
-    const F = {origin: m.line.a, tangent: m.line.u, n: m.line.n};
-    poly(b, F, s, apex - 1.05, [[0, -0.65], [0.7, 0], [0, 0.65], [-0.7, 0]], 0.1, C.surround, -0.02);
-    slab(b, F, s, apex - 1.75, 1.6, 0.12, 0.12, C.surround, -0.02);
+      .filter(v => Math.hypot(v[0] - p[0], v[2] - p[1]) < 1.2).map(v => v[1]), 0);
+    const A = Math.max(4.2, apex - top), H = 4.2, R = 1.6, yR = A * (1 - R / H), o = 0.35;
+    const F: Frame = {origin: [L.a[0] + L.n[0] * o, L.a[1] + L.n[1] * o], tangent: L.u, n: L.n};
+    const mid = face({f: {origin: [F.origin[0] + L.u[0] * (s - R), F.origin[1] + L.u[1] * (s - R)], tangent: L.u, n: L.n}, len: 2 * R}, top - 0.1, top + yR, C.brick);
+    opening(b, mid, R, top + 0.45, 1.8, Math.min(1.6, yR - 0.75), WIN({bars: [0.68 * Math.min(1.6, yR - 0.75)]}));
+    poly(b, F, s, top - 0.1, [[-H, 0], [-R, 0], [-R, yR + 0.1]], 0.75, C.brick);
+    poly(b, F, s, top - 0.1, [[R, 0], [H, 0], [R, yR + 0.1]], 0.75, C.brick);
+    poly(b, F, s, top + yR, [[-R, 0], [R, 0], [0, A - yR]], 0.75, C.brick);
+    for (const sg of [-1, 1]) {
+      const pts: [number, number][] = [[sg * (H + 0.15), -0.1], [0, A + 0.05], [0, A + 0.32], [sg * (H + 0.15), 0.17]];
+      poly(b, F, s, top - 0.1, sg < 0 ? pts : pts.slice().reverse(), 0.5, C.surround, 0.04);
+    }
+    poly(b, F, s, top + A - 1.05, [[0, -0.65], [0.7, 0], [0, 0.65], [-0.7, 0]], 0.1, C.surround, 0.02);
   }
+  flushFaces(b);
 }
 
 export const LELIMAN_TUGELA_IDS = ['leliman-tugela-west', 'leliman-tugela-oost'] as const;
