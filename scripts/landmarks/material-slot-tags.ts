@@ -12,6 +12,23 @@ const LELIMAN_KOEKOEK_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat decks behind the street slopes'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-baanders-roosevelt-20261207: H.A.J. and J. Baanders' 1933-34 Rooseveltlaan complex (ordekaart 10884, gemeentelijk
+ * monument 222206), one palette for the four parts. The 2025-07-14 crops are overcast with a cyan cast (the white frames read
+ * #7f9e9b on w05-330, the brick #676661 shaded, the stone base #89968c); brick and stone corrected by taking the frames as white. */
+const BAANDERS_ROOSEVELT_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5246', why: 'the brown brick of the fronts (w05-330 #676661 / #6f695e under the cast, frames as white)'},
+  greyBrick: {slot: 'accent', measured: '#7a5f4c', why: 'the lighter soldier-course panels over the windows (w05-330)'},
+  stone: {slot: 'stone', measured: '#c9c4b6', why: 'the natural-stone base, sill band, rusticated blocks, stoops and sills (w05-330 #89968c under the cast)'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white sash windows and the broad white boarded eaves (register: all woodwork white)'},
+  concrete: {slot: 'stone', measured: '#b9b6ad', why: 'the balcony slabs over the portieken (w05-330)'},
+  slate: {slot: 'bitumen', measured: '#4c4846', why: 'the flat roofs behind the sloped fronts'},
+  red: {slot: 'roofTile', measured: '#4d4846', why: 'the smoked (gesmoorde) Hollandse pantiles of the sloped roof fronts and the Maasstraat roofs (register)'},
+  dark: {slot: 'door', measured: '#2a2b2c', why: 'the open stairs, the dark stair grilles and the black balcony and stoop rails'},
+  ochre: {slot: 'door', measured: '#8a5230', why: 'the stained wooden house doors in the stone base (w05-330)'},
+  bronze: {slot: 'door', measured: '#2a2c2d', why: 'palette name only: the black bar rails of the balconies and stoops (w05-330)'},
+  pink: {slot: 'paint', measured: '#e9e8e0', why: 'palette name only: the broad white boarded eaves (w05-330; register: wide wooden overhang); not a frame, so the openings audit does not judge the eaves boxes as windows'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-peters-amstelveenseweg-20261207: L. Peters' 1928 Stadionbuurt complex (ordekaart 10203), one palette for the three
  * parts. The 2025 crops carry a strong cyan cast (brick reads neutral: w01-89 shaded piers #414547/#3f403b, w03-168 sunlit
  * #87867d, w02-348 #616c67); drawn as the dark purple-brown the panoramas show once the cream frames are taken as neutral. */
@@ -906,6 +923,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,
   'peters-amstelveenseweg': PETERS_TAGS,
+  'baanders-roosevelt-oost': BAANDERS_ROOSEVELT_TAGS,
+  'baanders-roosevelt-midden': BAANDERS_ROOSEVELT_TAGS,
+  'baanders-roosevelt-west': BAANDERS_ROOSEVELT_TAGS,
+  'baanders-roosevelt-maasstraat': BAANDERS_ROOSEVELT_TAGS,
   'peters-eosstraat': PETERS_TAGS,
   'peters-hesperiden': PETERS_TAGS,
   'noorlander-bellamystraat': NOORLANDER_TAGS,

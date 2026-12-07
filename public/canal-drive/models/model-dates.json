@@ -626,6 +626,26 @@
       "version": "4d0a2f8841086599",
       "dateSource": "asset-update"
     },
+    "baanders-roosevelt-maasstraat": {
+      "updatedAt": "2026-12-07T20:19:21.104Z",
+      "version": "5410bcdf0df4d3c4",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-midden": {
+      "updatedAt": "2026-12-07T20:19:05.640Z",
+      "version": "b825c905d07f4727",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-oost": {
+      "updatedAt": "2026-12-07T20:18:58.069Z",
+      "version": "5dd9485d1691f41b",
+      "dateSource": "asset-update"
+    },
+    "baanders-roosevelt-west": {
+      "updatedAt": "2026-12-07T20:19:13.238Z",
+      "version": "42ce0289c4ceacf8",
+      "dateSource": "asset-update"
+    },
     "badhuistheater": {
       "updatedAt": "2026-10-13T19:10:06.186Z",
       "version": "357b69f104d17af6",
