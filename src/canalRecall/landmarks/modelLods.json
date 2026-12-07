@@ -8573,5 +8573,44 @@
    "triangles": 799,
    "cap": 800
   }
+ },
+ "gulden-aurikel-zuid": {
+  "sourceHash": "c162afb1e613e021",
+  "buildVersion": 2,
+  "bytes": 138944,
+  "triangles": 9413,
+  "lod2": {
+   "sourceHash": "c162afb1e613e021",
+   "buildVersion": 6,
+   "bytes": 20096,
+   "triangles": 771,
+   "cap": 800
+  }
+ },
+ "gulden-aurikel-noord": {
+  "sourceHash": "06d6dc6dd06199c8",
+  "buildVersion": 2,
+  "bytes": 147300,
+  "triangles": 9849,
+  "lod2": {
+   "sourceHash": "06d6dc6dd06199c8",
+   "buildVersion": 6,
+   "bytes": 20712,
+   "triangles": 790,
+   "cap": 800
+  }
+ },
+ "gulden-nigellestraat": {
+  "sourceHash": "10441c2a1d4b3b24",
+  "buildVersion": 2,
+  "bytes": 109904,
+  "triangles": 7071,
+  "lod2": {
+   "sourceHash": "10441c2a1d4b3b24",
+   "buildVersion": 6,
+   "bytes": 18356,
+   "triangles": 794,
+   "cap": 800
+  }
  }
 }

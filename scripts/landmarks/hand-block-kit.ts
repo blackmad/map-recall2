@@ -199,6 +199,32 @@ export function chevronOutline(W: number, H: number, c: number): [number, number
   return [[0, -h], [w, -h + c], [w, h - c], [0, h], [-w, h - c], [-w, -h + c]];
 }
 
+/**
+ * A long flat-roofed dormer on a pitched roof (lane blocks-gulden-aurikel-20261207, the boarded dormer strips of Gulden &
+ * Geldmaker's Aurikelstraat houses): a front from t0 to t1 and y0 to y1 standing `out` m (negative: behind the wall plane) in
+ * frame F, `lights` cut into it as set-in openings (`opening`: reveals, frames and bars inside), two cheeks running `depth` m
+ * back into the roof, and a flat cap 12 cm thick overhanging the front by 12 cm and the cheeks by 8 cm. The front is a `face`:
+ * the caller runs it between `resetFaces` and `flushFaces`. y0 should lie a little under the roof at the front and the roof at
+ * `out - depth` above y1, so the open bottom and back are buried. `lights[].s` (centres) run along F like t0 / t1.
+ */
+export type StripDormer = {t0: number; t1: number; y0: number; y1: number; out: number; depth: number; wall: Col; cap: Col; lights: Win[]};
+export function stripDormer(b: BuildingTools, F: FR, d: StripDormer) {
+  const {t0, t1, y0, y1, out, depth} = d, oB = out - depth, oFr = out + 0.12, yt = y1 + 0.12, c0 = t0 - 0.08, c1 = t1 + 0.08;
+  const fc = face(sub(F, t0, t1 - t0, out), y0, y1, d.wall);
+  for (const w of d.lights) opening(b, fc, w.s - t0, w.y[0], w.w, w.y[1] - w.y[0], {sill: false, ...w.o});
+  addPolys(b, F.f, [
+    {pts: [[t0, y0, oB], [t0, y0, out], [t0, y1, out], [t0, y1, oB]]},
+    {pts: [[t1, y0, out], [t1, y0, oB], [t1, y1, oB], [t1, y1, out]]},
+  ], d.wall);
+  addPolys(b, F.f, [
+    {pts: [[c0, yt, oFr], [c1, yt, oFr], [c1, yt, oB], [c0, yt, oB]]},
+    {pts: [[c0, y1, oFr], [c1, y1, oFr], [c1, yt, oFr], [c0, yt, oFr]]},
+    {pts: [[c0, y1, out], [c1, y1, out], [c1, y1, oFr], [c0, y1, oFr]]},
+    {pts: [[c0, y1, oB], [c0, y1, oFr], [c0, yt, oFr], [c0, yt, oB]]},
+    {pts: [[c1, y1, oFr], [c1, y1, oB], [c1, yt, oB], [c1, yt, oFr]]},
+  ], d.cap);
+}
+
 /** `band` closed at the back too (a box), so it leaves no open boundary loop for the GLB audit. */
 export function boxBand(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, proj: number, c: Col) {
   band(b, F, t0, t1, y0, y1, proj, c);

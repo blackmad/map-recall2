@@ -419,3 +419,28 @@ test('flats builder isCourt: absent, the runs are those of the default court tes
   assert.equal(outerRuns(src as never, undefined).length, 1);
   assert.equal(outerRuns(src as never, () => true).length, 0);
 });
+
+// ---- strip dormer (lane blocks-gulden-aurikel-20261207) -------------------------------------------------------------
+import {stripDormer} from './hand-block-kit';
+import {flushFaces as flushStripFaces, resetFaces as resetStripFaces} from './modern-front-kit';
+
+test('stripDormer: a boarded front behind the wall with set-in lights, cheeks back into the roof, a cap over all', () => {
+  const {b, log} = recorder();
+  const F = {f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 10};
+  resetStripFaces();
+  stripDormer(b, F, {t0: 1, t1: 9, y0: 6.5, y1: 8.4, out: -1.6, depth: 2.4, wall: 'concrete', cap: 'slate',
+    lights: [{s: 3, w: 2.5, y: [7.0, 8.1], o: {cols: 3}}, {s: 7, w: 2.5, y: [7.0, 8.1], o: {cols: 3}}]});
+  flushStripFaces(b);
+  const pts = (c: string) => log.filter(l => l.split(':')[1] === c).flatMap(l => l.split(':')[2].split(',').filter(Boolean).map(Number));
+  const xyz = (a: number[]) => Array.from({length: a.length / 3}, (_, k) => [a[3 * k], a[3 * k + 1], a[3 * k + 2]]);
+  const wall = xyz(pts('concrete')), cap = xyz(pts('slate')), glass = xyz(pts('glass'));
+  // the boarded front and cheeks: between t0 and t1, y0 to y1, from the front plane back `depth` into the roof
+  assert.ok(wall.every(([x, y, z]) => x >= 1 - 1e-6 && x <= 9 + 1e-6 && y >= 6.5 - 1e-6 && y <= 8.4 + 1e-6 && z <= -1.6 + 1e-6 && z >= -4.0 - 1e-6));
+  assert.ok(wall.some(([, , z]) => Math.abs(z + 4.0) < 1e-6), 'cheeks reach the back');
+  // the cap overhangs the front by 12 cm and the cheeks by 8 cm, 12 cm thick
+  assert.equal(Math.max(...cap.map(p => p[2])).toFixed(3), '-1.480');
+  assert.equal(Math.min(...cap.map(p => p[0])).toFixed(3), '0.920');
+  assert.equal(Math.max(...cap.map(p => p[1])).toFixed(3), '8.520');
+  // the lights are set in behind the front, inside their openings
+  assert.ok(glass.length > 0 && glass.every(([x, y, z]) => z < -1.6 - 0.05 && y >= 7.0 - 1e-6 && y <= 8.1 + 1e-6 && ((x >= 1.75 && x <= 4.25) || (x >= 5.75 && x <= 8.25))));
+});

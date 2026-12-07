@@ -1,0 +1,31 @@
+{
+ "id": "gulden-aurikel-noord",
+ "name": "Aurikelstraat garden-village housing, north block: Aurikelstraat 84-178 (Gulden & Geldmaker)",
+ "heightMetres": 11,
+ "bagYear": 1927,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 0.95
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 47 BAG panden (CC0) of ordekaart object 14080 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 2, Z.D.J.W. Gulden and M. Geldmaker 1927), the ring of two-storey houses on Aurikelstraat 84-178, Wingerdweg 281-387, Sneeuwbalstraat 64-84 and Heliotroopstraat 2-8, merged by block-complex-prepare.ts --surface-pand --party=shell (garden sheds as --complex rings) into scripts/landmarks/gulden-aurikel-noord-footprints.json; read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-30_08-45-16_01307, recording_2025-06-30_08-45-16_01317, recording_2025-06-30_06-27-54_01505, recording_2025-06-30_08-45-16_01322 (scripts/landmarks/gulden-aurikel-noord-brief.md) and gulden-aurikel-zuid w01-77 / w04-289 for the house module. Per wall in scripts/landmarks/gulden-aurikel-noord-inventory.json.",
+ "materialOverrides": {
+  "brick": "#9c6a5a",
+  "greyBrick": "#5e5052",
+  "stone": "#e6e8e4",
+  "concrete": "#eceeea",
+  "frame": "#eceee9",
+  "dark": "#26302f",
+  "green": "#46605f",
+  "red": "#8a6a5c",
+  "slate": "#4a5458",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Housing by Z. Gulden and M. Geldmaker, Amsterdam-Noord (1927): Aurikelstraat 84-178, Wingerdweg 281-387, Sneeuwbalstraat 64-84 and Heliotroopstraat 2-8",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): salmon-red brick over a dark purple-brown ground storey, white-framed two-light windows set in reveals, paired and single front doors in white frames, a white eaves board, red pantiled saddle roofs with long white boarded dormers and brick chimneys. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
