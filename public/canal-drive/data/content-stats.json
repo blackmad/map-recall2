@@ -4,7 +4,7 @@
   "generator": "scripts/landing/content-stats.ts",
   "display": {
     "buildingsModelled": "1,000+",
-    "landmarkModels": "640+",
+    "landmarkModels": "650",
     "kitBuildings": "13,000+",
     "buildings3d": "350,000+",
     "placesToVisit": "430+",
@@ -21,15 +21,15 @@
   },
   "stats": {
     "buildingsModelled": {
-      "count": 1030,
-      "note": "Buildings with their own individually modelled 3D model in the ride: 647 landmark models plus 383 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
+      "count": 1033,
+      "note": "Buildings with their own individually modelled 3D model in the ride: 650 landmark models plus 383 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json",
         "public/canal-drive/ordinary-buildings-data/catalogue.json"
       ]
     },
     "landmarkModels": {
-      "count": 647,
+      "count": 650,
       "note": "Of the individually modelled buildings, the ones in the landmark category (museums, churches, stations, monuments…).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json"
