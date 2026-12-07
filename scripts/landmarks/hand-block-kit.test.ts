@@ -602,3 +602,17 @@ test('flats build: runWins [], bandsFor undefined, riserZone null and setbackAbo
   build(z.b, src, {...FLATS_STYLES.west, riserZone: g => (g.yt - g.yb > 6 ? {bands: [[99, 'brick']], rows: [{y: [g.yb + 1, g.yb + 1.4], pitch: 1.0, w: 0.4}]} : null)});
   assert.notDeepEqual(z.log, a.log);
 });
+
+import {stripDormer} from './hand-block-kit';
+import {flushFaces, resetFaces} from './modern-front-kit';
+test('stripDormer cheek: absent draws as before; set, only the two cheeks change colour', () => {
+  const F = {f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 10};
+  const d = {t0: 2, t1: 4, y0: 7, y1: 8.5, out: -0.9, depth: 1.8, wall: 'stone' as const, cap: 'stone' as const, lights: [{s: 3, w: 1.2, y: [7.3, 8.3] as [number, number]}]};
+  const run = (cheek?: 'green') => { const r = recorder(); resetFaces(); stripDormer(r.b, F, cheek ? {...d, cheek} : d); flushFaces(r.b); return r; };
+  const a = run(), u = run(), g = run('green');
+  assert.deepEqual(u.log, a.log);
+  assert.equal(g.log.length, a.log.length);
+  const diff = g.log.filter((l, i) => l !== a.log[i]);
+  assert.equal(diff.length, 1, 'one draw call holds both cheeks');
+  assert.ok(diff[0].includes(':green:'));
+});

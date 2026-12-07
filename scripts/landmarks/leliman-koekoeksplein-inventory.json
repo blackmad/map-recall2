@@ -1,0 +1,386 @@
+{
+ "schemaVersion": 1,
+ "id": "leliman-koekoeksplein",
+ "pand": "0363100012121033",
+ "brief": "scripts/landmarks/leliman-koekoeksplein-brief.md",
+ "signature": [
+  "lk-gabledormer",
+  "lk-dormers",
+  "lk-eaves",
+  "lk-bays",
+  "lk-cornerorial",
+  "lk-windows",
+  "lk-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-33",
+   "bearing": 33,
+   "lengthM": 56.2,
+   "centre": [
+    4.921456,
+    52.387403
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01124",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-windows",
+     "kind": "window-shape",
+     "where": "cream-ochre framed windows with white sashes, two-light and single, small panes in the upper sash, ground 1.05-2.95 m and first floor 4.15-6.05 m, a darker soldier course over the ground floor",
+     "approxSizeM": [
+      1.6,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "how": "set-in openings 0.2 m deep with a cream frame and white bars (barCol), a meeting rail at 58 %; the small upper panes drawn as the rail only, the darker soldier course over the ground floor left off (a flush course 2-3 cm proud of 3DBAG walls that stand a few cm off the line z-fights)"
+    },
+    {
+     "id": "lk-doors",
+     "kind": "other",
+     "where": "dark green doors with top lights in cream frames, in pairs under a single light or a short two-light window",
+     "approxSizeM": [
+      1.7,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "how": "door openings 0.8 x 2.8 m with a cream frame and transom, green back; the window over each pair"
+    },
+    {
+     "id": "lk-eaves",
+     "kind": "other",
+     "where": "a deep cream boarded eaves overhang at 6.7 m along every street front (1 m on the three-storey corner houses at 9.8 m)",
+     "approxSizeM": [
+      56,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "how": "a cream box 0.3 m high 0.8-1.0 m out along each 3DBAG eaves run"
+    },
+    {
+     "id": "lk-dormers",
+     "kind": "other",
+     "where": "flat-topped dormers of two lights with cream fronts and caps between mint-green boarded cheeks, six on this front",
+     "approxSizeM": [
+      2.0,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "how": "stripDormer with the new cheek colour: cream front and cap, mint cheeks, two set-in lights"
+    },
+    {
+     "id": "lk-bays",
+     "kind": "other",
+     "where": "the three-storey Kievitstraat corner house: canted ground bays under cream shelves, canted oriels through both upper storeys, deeper eaves",
+     "approxSizeM": [
+      2.5,
+      9.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "how": "flat three-light ground windows between side lights set in, a cream shelf 0.6 m out over each, then cantedBayOn brick oriels 3.5-9.45 m with cream-framed lights on both upper storeys"
+    },
+    {
+     "id": "lk-lamp",
+     "kind": "lamp",
+     "where": "cast-iron street lamp on the pavement",
+     "approxSizeM": [
+      0.4,
+      4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "skip": {
+      "reason": "not-visible",
+      "note": "street furniture on the pavement, not part of the building"
+     }
+    },
+    {
+     "id": "lk-chimneys",
+     "kind": "other",
+     "where": "brick chimney stacks on the ridges",
+     "approxSizeM": [
+      0.6,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_01124",
+     "skip": {
+      "reason": "too-small",
+      "note": "3DBAG has none; small at riding distance"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-303",
+   "bearing": 303,
+   "lengthM": 49.2,
+   "centre": [
+    4.920914,
+    52.387351
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01618",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-gabledormer",
+     "kind": "other",
+     "where": "wide gabled dormers of three lights under a mint-green boarded pediment with cream bargeboards and mint cheeks",
+     "approxSizeM": [
+      3.0,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01618",
+     "how": "stripDormer (cream front, mint cheeks) under a mint triangular pediment prism, cream bargeboard polys and a pantile saddle running back into the roof"
+    },
+    {
+     "id": "lk-w02-corner",
+     "kind": "other",
+     "where": "the Fazantenweg corner house, three storeys of single lights and a cream shelf over the ground floor",
+     "approxSizeM": [
+      6.4,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01618",
+     "how": "single lights on three storeys; the ground-floor shelf left off (the ground floor is behind hedges in the crop)"
+    }
+   ]
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 33.9,
+   "centre": [
+    4.9215065,
+    52.3869955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01852",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w03-front",
+     "kind": "other",
+     "where": "the north row of the square: door pairs under cream shelves at both ends, a gabled dormer at 13.9 m",
+     "approxSizeM": [
+      33.9,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01852",
+     "how": "explicit layout read off the rectified crop (LAYOUTS)"
+    },
+    {
+     "id": "lk-shelf",
+     "kind": "canopy",
+     "where": "cream shelves over the door pairs at the corners",
+     "approxSizeM": [
+      2.1,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01852",
+     "how": "cream slab 0.45 m out at 3.1 m"
+    }
+   ]
+  },
+  {
+   "tag": "w04-191",
+   "bearing": 191,
+   "lengthM": 33.6,
+   "centre": [
+    4.92093,
+    52.3868905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01848",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w04-front",
+     "kind": "other",
+     "where": "the south row of the square: corner box oriels at both ends, a gabled dormer at 16.6 m",
+     "approxSizeM": [
+      33.6,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01848",
+     "how": "explicit layout read off the rectified crop (LAYOUTS)"
+    },
+    {
+     "id": "lk-cornerorial",
+     "kind": "other",
+     "where": "cream box oriels on the first floor turning the corners of the square, glazed on front and ends, on a cream shelf",
+     "approxSizeM": [
+      2.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01848",
+     "how": "cantedBayOn with a square plan 0.5 m out, cream body 3.5-6.45 m, cream shelf band 3.15-3.5 m, lights on front and ends"
+    }
+   ]
+  },
+  {
+   "tag": "w05-281",
+   "bearing": 281,
+   "lengthM": 25.9,
+   "centre": [
+    4.920724,
+    52.3870335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01626",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w05-front",
+     "kind": "other",
+     "where": "the Kievitstraat south of the step: a gabled dormer at 4.3 m",
+     "approxSizeM": [
+      25.9,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01626",
+     "how": "explicit layout read off the rectified crop (LAYOUTS)"
+    }
+   ]
+  },
+  {
+   "tag": "w06-123",
+   "bearing": 123,
+   "lengthM": 16.4,
+   "centre": [
+    4.9218585,
+    52.3871615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01111",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w06-front",
+     "kind": "other",
+     "where": "scaffolded (2025) or too close (2022, 2024): canted bays under cream shelves and door pairs read off the thumbnails only",
+     "approxSizeM": [
+      16.4,
+      6.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01111",
+     "how": "the elements of the other fronts at the 3DBAG piece spacing"
+    }
+   ]
+  },
+  {
+   "tag": "w07-101",
+   "bearing": 101,
+   "lengthM": 16.4,
+   "centre": [
+    4.9211945,
+    52.3869345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01853",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w07-front",
+     "kind": "other",
+     "where": "the east side of the square: the corner box oriel on a cream shelf, door with sidelight",
+     "approxSizeM": [
+      16.4,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01853",
+     "how": "explicit layout read off the rectified crop (LAYOUTS)"
+    }
+   ]
+  },
+  {
+   "tag": "w08-102",
+   "bearing": 102,
+   "lengthM": 15.1,
+   "centre": [
+    4.9217725,
+    52.3870325
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002572_pano_0000_002176",
+   "capturedAt": "2022-05-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w08-front",
+     "kind": "other",
+     "where": "scaffolded (2025) or too close (2022, 2024): canted bays under cream shelves and door pairs read off the thumbnails only",
+     "approxSizeM": [
+      15.1,
+      6.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002572_pano_0000_002176",
+     "how": "the elements of the other fronts at the 3DBAG piece spacing"
+    }
+   ]
+  },
+  {
+   "tag": "w09-33",
+   "bearing": 33,
+   "lengthM": 9.3,
+   "centre": [
+    4.921865,
+    52.3872465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01118",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-w09-bays",
+     "kind": "other",
+     "where": "the Wielewaalstraat corner house front: two stacks of canted bays, cream ground shelves, a gabled dormer",
+     "approxSizeM": [
+      9.3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01118",
+     "how": "two bay stacks (flat ground window, cream shelf, cantedBayOn oriel through two storeys); the gabled dormer drawn by hand on the hipped roof (mansardShell replaces 3DBAG's dormer and oriel-top shards)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Municipal monument register 200718",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/61783b49-bf7a-49e6-83e8-38ce61592f86?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}
