@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T14:00:07.508Z",
+ "generatedAt": "2026-12-07T14:59:21.120Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 842,
+ "headline": 845,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 698,
-   "counts": 684,
+   "models": 701,
+   "counts": 687,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 770,
+  "legacy-gallery": 773,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11405,6 +11405,89 @@
     "0363100012106506",
     "0363100012070257",
     "0363100012109332"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:walenkamp-meeuwenlaan",
+   "name": "Walenkamp complex, Meeuwenlaan",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012061704",
+    "0363100012082305",
+    "0363100012083594",
+    "0363100012085934",
+    "0363100012089252",
+    "0363100012093188",
+    "0363100012095521",
+    "0363100012096627",
+    "0363100012120304",
+    "0363100012135936",
+    "0363100012141398",
+    "0363100012150794",
+    "0363100012151342",
+    "0363100012154024",
+    "0363100012062619",
+    "0363100012078689",
+    "0363100012096240",
+    "0363100012105183",
+    "0363100012118403",
+    "0363100012129813",
+    "0363100012154591"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:walenkamp-mezenstraat",
+   "name": "Walenkamp complex, Mezenstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012063995",
+    "0363100012080191",
+    "0363100012082162",
+    "0363100012082658",
+    "0363100012084894",
+    "0363100012097444",
+    "0363100012100180",
+    "0363100012100184",
+    "0363100012102287",
+    "0363100012124400",
+    "0363100012132066",
+    "0363100012137718",
+    "0363100012145998",
+    "0363100012151545",
+    "0363100012102448",
+    "0363100012108829",
+    "0363100012113539",
+    "0363100012113689",
+    "0363100012138361"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:walenkamp-ganzenweg",
+   "name": "Walenkamp complex, Ganzenweg",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012065494",
+    "0363100012077878",
+    "0363100012088410",
+    "0363100012122237"
    ],
    "namedPoi": true,
    "rideVisible": false,
