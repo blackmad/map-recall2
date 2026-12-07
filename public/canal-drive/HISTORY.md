@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Round 12: Gulden & Geldmaker's De Pijp blocks (2026-12-07)
+
+- **gulden-{helst,mesdag}-{noord,zuid}** (Z.D.J.W. Gulden and M. Geldmaker, 1922, gemeentelijk monument 222012, 57 pands): each block is split into two L-shaped parts.
+  - Modelled: the pointed portieken under chevron-ended hexagonal stair lights, the dark blue-green clapboard piers, the oriel facets with a white canopy band, and the pantiled mansards with white dormers.
+  - The 66 court sheds stay with the building tiles.
+- **Kit**
+  - `chevronOutline` (hexOutline turns a narrow light into a diamond).
+  - `block-complex-prepare --party=shell`: drops party walls within a part, but keeps a taller corner house's wall above its neighbour's roof.
+- The look e2e test failed again on a 120 s dev-server start under load, and passed on a rerun.
+
 ## Round 11: hand mansard roofs for the Diamantbuurt (2026-12-07)
 
 - `mansard-roof.ts` (`mansardShell`): drops a block's upper 3DBAG roof pieces, stops its walls at one eaves height, and draws one roof over the union of the dropped roofs: a slope from every outline edge up to a deck.
