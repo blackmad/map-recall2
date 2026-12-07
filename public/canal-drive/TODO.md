@@ -409,6 +409,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
+  - Cadence (user, 2026-12-07): two new-complex rounds, then a gap-fix round on the follow-ups below and the older block entries. The first gap-fix round is round 28, after Churchill-laan and Rooseveltlaan (round 27).
   - Peters 10203 follow-ups: the cantilevered band and canted corners are flat; the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247 follow-ups: the soldier course over the ground floor (left off); flat ground bays; w06/w08 layouts inferred.
   - Next, by ranked list: Van den Nieuwen Amstel Churchill-laan 10821, Baanders Rooseveltlaan 10884, Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
