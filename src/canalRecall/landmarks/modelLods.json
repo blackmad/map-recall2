@@ -9059,5 +9059,18 @@
    "bytes": 14512,
    "triangles": 516
   }
+ },
+ "leliman-koekoeksplein": {
+  "sourceHash": "27aed2c9e2d76d31",
+  "buildVersion": 2,
+  "bytes": 112000,
+  "triangles": 7172,
+  "lod2": {
+   "sourceHash": "27aed2c9e2d76d31",
+   "buildVersion": 6,
+   "bytes": 15088,
+   "triangles": 593,
+   "cap": 600
+  }
  }
 }

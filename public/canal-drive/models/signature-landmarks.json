@@ -232625,7 +232625,20 @@
       },
       "triangles": 19687,
       "bytes": 277508,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "27aed2c9e2d76d31",
+        "buildVersion": 2,
+        "bytes": 112000,
+        "triangles": 7172
+      },
+      "lod2": {
+        "sourceHash": "27aed2c9e2d76d31",
+        "buildVersion": 6,
+        "bytes": 15088,
+        "triangles": 593,
+        "cap": 600
+      }
     }
   }
 }

@@ -10660,6 +10660,16 @@
       "updatedAt": "2026-12-07T17:31:37.590Z",
       "version": "27aed2c9e2d76d31",
       "dateSource": "asset-update"
+    },
+    "leliman-koekoeksplein.lod1": {
+      "updatedAt": "2026-12-07T17:49:20.608Z",
+      "version": "adb1142b7878b424",
+      "dateSource": "asset-update"
+    },
+    "leliman-koekoeksplein.lod2": {
+      "updatedAt": "2026-12-07T17:49:25.470Z",
+      "version": "f071d9322e99c62b",
+      "dateSource": "asset-update"
     }
   }
 }
