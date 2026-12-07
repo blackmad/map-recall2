@@ -1,0 +1,36 @@
+{
+ "about": "Round 24: P. Vorkink 1937 complex, Anna van Burenstraat / Karel Doormanstraat (Bos en Lommer), seen from the Karel Doormanstraat over the east U and its gallery court.",
+ "pairs": [
+  {
+   "name": "vorkink-burenstraat",
+   "centre": [
+    4.85941921,
+    52.38014204
+   ],
+   "standDeg": 111.93,
+   "standM": 98.7,
+   "before": {
+    "ref": "c70d87b6eb"
+   },
+   "after": {
+    "ref": "9f32ce6c94"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 330,
+   "camZoom": 0.8
+  }
+ ]
+}

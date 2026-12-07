@@ -1,3 +1,31 @@
+/** Lane blocks-leliman-koekoeksplein-20261207: J.H.W. Leliman's Koekoeksplein complex (ordekaart 14247, 1920-21). The 2025-09-04
+ * crops are overcast with a cool cast (w04-191 brick piers #70645a-#827467, w01-33 sunlit #8a5a4c); the frames a pale cream-yellow
+ * (w04-191 #b7b48f in shade, #e0e4c8 lit), the dormer cheeks and gable boarding mint (w04-191 #b1e1be lit). */
+const LELIMAN_KOEKOEK_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a524b', why: 'the purple-brown brick (w04-191 #70645a-#827467 overcast with a cool cast, w01-33 #8a5a4c sunlit); #6f5049 read #865d50 in the ?engine=own oblique, redder than the panoramas, so less red'},
+  stone: {slot: 'stucco', measured: '#ddd2a2', why: 'the cream boarded dormer fronts and caps and the corner oriel bodies (w04-191, w07-101), the frames\' paint on boards'},
+  ochre: {slot: 'frame', measured: '#d6c995', why: 'the cream-yellow window, door and oriel frames, the eaves boarding, dormer fronts and shelves (w04-191 #b7b48f shade, #e0e4c8 lit)'},
+  frame: {slot: 'frame', measured: '#ece9dd', why: 'the white sashes and glazing bars'},
+  green: {slot: 'door', measured: '#2f4a40', why: 'the dark green doors (w04-191 #354d46)'},
+  blue: {slot: 'paint', measured: '#9fc7a6', why: 'palette name only: the mint-green boarded dormer cheeks and gable tops (w04-191 #b1e1be lit)'},
+  red: {slot: 'roofTile', measured: '#8c5446', why: 'the red-brown pantile roofs (w03-192 #917970 under the cast, w04-191); #9a5040 read #a3513d in game, more orange than the photos'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat decks behind the street slopes'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-peters-amstelveenseweg-20261207: L. Peters' 1928 Stadionbuurt complex (ordekaart 10203), one palette for the three
+ * parts. The 2025 crops carry a strong cyan cast (brick reads neutral: w01-89 shaded piers #414547/#3f403b, w03-168 sunlit
+ * #87867d, w02-348 #616c67); drawn as the dark purple-brown the panoramas show once the cream frames are taken as neutral. */
+const PETERS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#5d4a46', why: 'the purple-brown brick (w01-89 #414547 shaded, w03-168 #87867d sunlit, w02-348 #616c67; cast-corrected warm; #5f4a44 read a shade red in the in-game frame, so cooled)'},
+  greyBrick: {slot: 'brick', measured: '#4a3c38', why: 'the darker plinth and brick arch round the tower gate'},
+  frame: {slot: 'frame', measured: '#e2dcc0', why: 'the cream window frames, the glazed bands, ledges, oriel boxes and stair-light grilles (w03-168 sunlit cream)'},
+  stone: {slot: 'frame', measured: '#e2dcc0', why: 'palette name only: the cream door frames'},
+  concrete: {slot: 'stone', measured: '#b9b6ad', why: 'the grey concrete ledge over the Amstelveenseweg shops and the canopies over the portieken (w01-89, w03-168)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'the flat bitumen roofs'},
+  dark: {slot: 'door', measured: '#26292b', why: 'the recessed portieken, dark doors and the black railing on the Amstelveenseweg band (w01-89)'},
+  red: {slot: 'door', measured: '#7a2e2a', why: 'the red storage doors and the tower gate on the Hestiastraat (w12-258, w21-257)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-walenkamp-meeuwenlaan-20261207: H.J.M. Walenkamp's Vogelbuurt complex (ordekaart 14002, 1921), one palette for
  * the three parts. The 2025 crops carry a strong cyan cast (the cream oriels read #b7cbba on w01-243); brick measured there
  * and corrected by the cream, against the 2018 overcast crop (w03-77) and the 2020 sunlit one (w05-77). */
@@ -873,9 +901,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'leliman-koekoeksplein': LELIMAN_KOEKOEK_TAGS,
   'walenkamp-meeuwenlaan': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,
+  'peters-amstelveenseweg': PETERS_TAGS,
+  'peters-eosstraat': PETERS_TAGS,
+  'peters-hesperiden': PETERS_TAGS,
   'noorlander-bellamystraat': NOORLANDER_TAGS,
   'noorlander-hasebroekstraat': NOORLANDER_TAGS,
   'vorkink-burenstraat': VORKINK_TAGS,

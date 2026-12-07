@@ -409,8 +409,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - Walenkamp Meeuwenlaan 14002 (lane blocks-walenkamp-meeuwenlaan-20261207, port 4427) and Vorkink Anna van Burenstraat 14866 (lane blocks-vorkink-burenstraat-20261207, port 4428).
-  - Next, by ranked list: Peters Amstelveenseweg 10203, Van den Nieuwen Amstel Churchill-laan 10821, Baanders Rooseveltlaan 10884, Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078, Leliman Koekoeksplein 14247.
+  - Cadence (user, 2026-12-07): two new-complex rounds, then a gap-fix round on the follow-ups below and the older block entries. The first gap-fix round is round 28, after Churchill-laan and Rooseveltlaan (round 27).
+  - Peters 10203 follow-ups: the cantilevered band and canted corners are flat; the Hestiastraat side is partly the generic grid.
+  - Leliman Koekoeksplein 14247 follow-ups: the soldier course over the ground floor (left off); flat ground bays; w06/w08 layouts inferred.
+  - Next, by ranked list: Van den Nieuwen Amstel Churchill-laan 10821, Baanders Rooseveltlaan 10884, Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
@@ -446,6 +448,16 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The kade corner follows 3DBAG's chamfer, not the rounded corner.
   - Gable windows stand 4–10 cm proud.
   - The neighbouring block faces `hasebroek-90-98` / `effen-2-12` read beige under bright orange roofs and clash with the block; recolour or retire them.
+- **walenkamp-meeuwenlaan/-mezenstraat/-ganzenweg:**
+  - One oriel and some ground-floor windows are dropped at each curved gable pair.
+  - Door panels, top lights and small sash panes are not drawn.
+  - The Kievitstraat north wall shows four doors in the photo but is drawn as the plain court grid.
+- **vorkink-*:**
+  - Storage doors and the gateway are drawn square, not round-headed.
+  - Railings are solid panels, not open bars.
+  - Galleries project instead of sitting recessed under the eaves.
+  - One unphotographed 13.6 m diagonal wall at the oost head is plain.
+- **Landmark lod2 budget:** 13.86 of 14 KB average after round 25. Decide between fewer far material slots and smooth far normals before the cap blocks a round.
 - **check:glb-openings:** lanes report 28 stale allow-list entries (oba-oosterdok, delamar, scheepvaarthuis…). Lower them with `--write` in an integration round.
 - **gulden-*:** a row of white trim floats along the court-side mansard of gulden-helst (dormer or gutter not seated). The oriels stand down to the ground as 3DBAG shells, and the portiek reveals are square where the register says canted.
 - **diamantbuurt:** in game the walls read light tan, but the photos show brown brick; retint from the riding camera. The flat decks read as broad bright-grey slabs from above. The roofs have no dormers, and the corner pavilions sit on the common roof line.

@@ -582,3 +582,37 @@ test('hartLayout: Roelof Hartstraat stairs at the measured x, the older house, a
   assert.equal(court(-40, -15), true);
   assert.equal(court(-40, 30), false);
 });
+
+// ---- the flats builder's runWins / bandsFor / riserZone / setbackAbove (lane blocks-peters-amstelveenseweg-20261207) ----
+test('flats build: runWins [], bandsFor undefined, riserZone null and setbackAbove 99 draw exactly as absent; set, they change the draw', async () => {
+  const {build, FLATS_STYLES} = await import('./harmoniehof-flats-builder');
+  const src = (await import('./harmoniehof-west-footprints.json', {with: {type: 'json'}})).default as never;
+  const a = recorder(), u = recorder();
+  build(a.b, src, FLATS_STYLES.west);
+  build(u.b, src, {...FLATS_STYLES.west, runWins: () => [], bandsFor: () => undefined, riserZone: () => null, setbackAbove: 99});
+  assert.ok(a.log.length > 100);
+  assert.deepEqual(u.log, a.log);
+  // an extra light per run and a cream band from 10 to 12 m: more glass, cream walls
+  const w = recorder();
+  build(w.b, src, {...FLATS_STYLES.west, runWins: e => [{s: e.len / 2, w: 0.5, y: [3.0, 3.6]}], bandsFor: () => [[0.1, 'greyBrick'], [10, 'brick'], [12, 'stone'], [99, 'brick']]});
+  assert.notDeepEqual(w.log, a.log);
+  assert.ok((w.perColour.get('stone') ?? 0) > (a.perColour.get('stone') ?? 0), 'the band colours the walls between 10 and 12 m');
+  // a riser zone on every tall wall takes over the court grid: its rows draw instead of the garden's
+  const z = recorder();
+  build(z.b, src, {...FLATS_STYLES.west, riserZone: g => (g.yt - g.yb > 6 ? {bands: [[99, 'brick']], rows: [{y: [g.yb + 1, g.yb + 1.4], pitch: 1.0, w: 0.4}]} : null)});
+  assert.notDeepEqual(z.log, a.log);
+});
+
+import {stripDormer} from './hand-block-kit';
+import {flushFaces, resetFaces} from './modern-front-kit';
+test('stripDormer cheek: absent draws as before; set, only the two cheeks change colour', () => {
+  const F = {f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 10};
+  const d = {t0: 2, t1: 4, y0: 7, y1: 8.5, out: -0.9, depth: 1.8, wall: 'stone' as const, cap: 'stone' as const, lights: [{s: 3, w: 1.2, y: [7.3, 8.3] as [number, number]}]};
+  const run = (cheek?: 'green') => { const r = recorder(); resetFaces(); stripDormer(r.b, F, cheek ? {...d, cheek} : d); flushFaces(r.b); return r; };
+  const a = run(), u = run(), g = run('green');
+  assert.deepEqual(u.log, a.log);
+  assert.equal(g.log.length, a.log.length);
+  const diff = g.log.filter((l, i) => l !== a.log[i]);
+  assert.equal(diff.length, 1, 'one draw call holds both cheeks');
+  assert.ok(diff[0].includes(':green:'));
+});

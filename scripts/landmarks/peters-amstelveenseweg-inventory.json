@@ -1,0 +1,299 @@
+{
+ "schemaVersion": 1,
+ "id": "peters-amstelveenseweg",
+ "pand": "0363100012082954",
+ "brief": "scripts/landmarks/peters-amstelveenseweg-brief.md",
+ "signature": [
+  "pa-band",
+  "pa-attic",
+  "pa-railing",
+  "pa-shops",
+  "pa-masses",
+  "pa-chains"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 64.2,
+   "centre": [
+    4.8573059,
+    52.3459325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00796",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "pa-band",
+     "kind": "window-shape",
+     "where": "the third storey one continuous band of tall cream-framed lights, 10.5-12.8 m, from 2.6 to 62.2 m",
+     "approxSizeM": [
+      59.6,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "how": "set-in lights 0.84 m on a 1.0 m pitch in the run front, cream piers (bandsFor), a cream sill ledge and a 0.55 m cap"
+    },
+    {
+     "id": "pa-railing",
+     "kind": "balcony-ironwork",
+     "where": "a black railing on the band's cap in front of the attic, 13.1-13.7 m",
+     "approxSizeM": [
+      59,
+      0.85
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "how": "a dark top rail on the cap edge and a bar every metre"
+    },
+    {
+     "id": "pa-attic",
+     "kind": "window-shape",
+     "where": "the attic's long row of small square windows, 14.6-15.2 m, about 1.06 m apart, and seven taller windows behind the railing",
+     "approxSizeM": [
+      51,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "how": "set-in 0.36 m squares on a 1.06 m pitch from 6.8 to 58 m; 0.8 m windows 13.05-14.05 m at the seven measured positions"
+    },
+    {
+     "id": "pa-shops",
+     "kind": "other",
+     "where": "the shop storey under a grey concrete ledge at 3.85-4.15 m: shop windows with white transom grids, open stairs in recessed portieken",
+     "approxSizeM": [
+      64,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "how": "shop windows with a set-in transom grid at the measured positions, two deep dark recesses for the portieken, a 0.3 m grey ledge"
+    },
+    {
+     "id": "pa-chains",
+     "kind": "other",
+     "where": "toothed brick pilaster strips between every second pair of bays, 3.3-10.4 m",
+     "approxSizeM": [
+      0.3,
+      7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "how": "brick blocks 0.24 m wide, 0.12 m proud, every 0.5 m from 4.3 to 10.3 m at the five measured positions"
+    },
+    {
+     "id": "pa-masses",
+     "kind": "tower",
+     "where": "the brick masses at both ends rising to 17.5 m",
+     "approxSizeM": [
+      4.3,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "how": "the 3DBAG shell pieces kept"
+    },
+    {
+     "id": "pa-struts",
+     "kind": "other",
+     "where": "black steel struts angled over the railing",
+     "approxSizeM": [
+      0.15,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-29_13-17-11_00796",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin dark struts under 0.15 m against the sky"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-348",
+   "bearing": 348,
+   "lengthM": 51.4,
+   "centre": [
+    4.856919,
+    52.3461735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00118",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pa-cafe",
+     "kind": "other",
+     "where": "the lower corner block over the café on the Eosstraat: two-light windows on three storeys",
+     "approxSizeM": [
+      12,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_05-50-45_00118",
+     "how": "shop windows and two-light casements at the measured positions"
+    }
+   ]
+  },
+  {
+   "tag": "w04-79",
+   "bearing": 79,
+   "lengthM": 19.6,
+   "centre": [
+    4.857305,
+    52.3455515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00141",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-168",
+   "bearing": 168,
+   "lengthM": 18.1,
+   "centre": [
+    4.8572035,
+    52.3454475
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00147",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-269",
+   "bearing": 269,
+   "lengthM": 13.9,
+   "centre": [
+    4.857119,
+    52.3457595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-258",
+   "bearing": 258,
+   "lengthM": 12,
+   "centre": [
+    4.85705,
+    52.3456325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-269",
+   "bearing": 269,
+   "lengthM": 8.7,
+   "centre": [
+    4.857127,
+    52.345919
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-347",
+   "bearing": 347,
+   "lengthM": 7.9,
+   "centre": [
+    4.8570585,
+    52.345535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-269",
+   "bearing": 269,
+   "lengthM": 6.9,
+   "centre": [
+    4.8571405,
+    52.345989
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00117",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-348",
+   "bearing": 348,
+   "lengthM": 6.6,
+   "centre": [
+    4.8569595,
+    52.3455075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-269",
+   "bearing": 269,
+   "lengthM": 6.5,
+   "centre": [
+    4.8571475,
+    52.345851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-348",
+   "bearing": 348,
+   "lengthM": 6.3,
+   "centre": [
+    4.8570764,
+    52.345691
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00133",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w22-269",
+   "bearing": 269,
+   "lengthM": 4.3,
+   "centre": [
+    4.857121,
+    52.3460395
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002460_pano_0003_000428",
+   "capturedAt": "2022-03-21",
+   "checked": true,
+   "items": []
+  }
+ ]
+}

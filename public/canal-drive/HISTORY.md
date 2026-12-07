@@ -1,5 +1,43 @@
 # Canal Recall — what is built
 
+## Round 26: Peters' Amstelveenseweg complex and Leliman's Koekoeksplein (2026-12-07)
+
+- **peters-{amstelveenseweg,eosstraat,hesperiden}** (ordekaart 10203, 1928, Stadionbuurt; 17 blocks of flats):
+  - Fronts laid out from rectified panorama crops: the glazed third-storey band, attic squares, the shop storey, narrow window groups and the corner tower gate.
+  - South of the jog: three-light windows, a canted oriel stack on the stair tower, and black glazed shop and pavilion fronts.
+  - Flats builder gains `runWins` / `bandsFor` / `riserZone` / `setbackAbove`; absent, the 25 flats GLBs rebuild byte-identical.
+  - Brick #5d4a46 after the in-game frame read a shade red.
+  - peters-amstelveenseweg and peters-eosstraat have under 6 pands, so the automatic block cap missed them (~28 KB lod2 each at 1,500 triangles). Both are capped at 600 in `LOD2_MAX_TRIANGLES_BY_ID`.
+  - Not yet drawn: the cantilevered band is flat, the canted corners are flat, and the Hestiastraat side is partly the generic grid.
+- **leliman-koekoeksplein** (J.H.W. Leliman 1920, ordekaart 14247, Vogelbuurt, gemeentelijk monument 200718; 17 house pands, the 14 court sheds stay with the tiles):
+  - Cream-framed windows set in, green door pairs, deep cream eaves, cream strip dormers between mint cheeks and gabled three-light dormers under mint pediments.
+  - Cream corner oriels on the square; the two three-storey corner houses with canted oriels through both upper storeys under one hipped roof.
+  - 3DBAG's dormer lumps are clamped onto the rows' measured roof profile (45° to 10.2 m, deck at 9.4 m).
+  - Kit: `StripDormer.cheek` (absent = wall colour; the 12 strip-dormer models rebuild byte-identical).
+  - Brick #6a524b and roof #8c5446 after the in-game frame read redder than the panoramas.
+  - Not yet drawn: the soldier course over the ground floor (left off), the ground bays are flat, and two window layouts (w06, w08) are inferred from their neighbours.
+- **Rebuild check:** the full rebuild changed only herengracht-475 and straat-museum, the same known drift as rounds 24–25 (not committed).
+- **Gate:** 158 + 7 + 77, all passed first time.
+
+## Round 25: Walenkamp's Meeuwenlaan rows (2026-12-07)
+
+- **walenkamp-{meeuwenlaan,mezenstraat,ganzenweg}** (H.J.M. Walenkamp 1921, ordekaart 14002, Vogelbuurt):
+  - The 44 houses of the 77 pands; the 33 unaddressed 2.6 m court sheds stay with the tiles.
+  - Paired gables with white bargeboards, kicked feet and an apex post, over cream canted oriels on curved brackets.
+  - White boxed eaves cut around each gable; four-door groups under a cream lintel; orange brick courses.
+  - 3DBAG draws the Meeuwenlaan bends as small facets; they are flattened onto the straight front so the gable pairs carry their trim.
+  - Brick dulled from #8a5d4c to #7c5c4e after the in-game frame read redder and lighter than the panorama.
+- **Gate:** look-e2e and baked-fabric hit dev-server start timeouts at load ~210 (another session's ground-cell check plus Spotlight). Both passed on rerun.
+- **lod2 bytes measured:** a 600-triangle block lod2 is ~1,600 vertices (shared position/normal streams), about 9 KB meshopt-compressed, plus ~4.9 KB of JSON for its 6–8 material slots. Further cuts mean fewer far slots or smooth far normals, both visible choices.
+
+## Round 24: Vorkink's Anna van Burenstraat complex (2026-12-07)
+
+- **vorkink-{burenstraat,bourbonstraat,doormanstraat,burenstraat-oost}** (P. Vorkink 1937, ordekaart 14866, Bos en Lommer, 37 pands):
+  - Fronts laid out bay by bay: portiek stair towers with two-light stair glazing, and 3.7 m three-light windows with a balcony slab and rail on every storey.
+  - 45 m two-storey link blocks; dark-brick (#363636) head bays.
+  - Three-deck court galleries; the rendered shop pavilion with a red fascia.
+  - The eaves z-fought the 3DBAG roof until the box moved up 13 cm and back 12 cm. 3DBAG `passage:` features are suppressed through `extraSuppressOsmIds`.
+
 ## Round 23: Noorlander's Hasebroekstraat block; CI repair (2026-12-07)
 
 - **noorlander-{bellamystraat,hasebroekstraat}** (W. Noorlander 1915, ordekaart 15511, gemeentelijk monument 224012):

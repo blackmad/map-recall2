@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T14:00:07.508Z",
+ "generatedAt": "2026-12-07T18:58:21.852Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 842,
+ "headline": 849,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 698,
-   "counts": 684,
+   "models": 705,
+   "counts": 691,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 770,
+  "legacy-gallery": 777,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11414,6 +11414,89 @@
    "countsStrict": false
   },
   {
+   "key": "model:walenkamp-meeuwenlaan",
+   "name": "Walenkamp complex, Meeuwenlaan",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012061704",
+    "0363100012082305",
+    "0363100012083594",
+    "0363100012085934",
+    "0363100012089252",
+    "0363100012093188",
+    "0363100012095521",
+    "0363100012096627",
+    "0363100012120304",
+    "0363100012135936",
+    "0363100012141398",
+    "0363100012150794",
+    "0363100012151342",
+    "0363100012154024",
+    "0363100012062619",
+    "0363100012078689",
+    "0363100012096240",
+    "0363100012105183",
+    "0363100012118403",
+    "0363100012129813",
+    "0363100012154591"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:walenkamp-mezenstraat",
+   "name": "Walenkamp complex, Mezenstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012063995",
+    "0363100012080191",
+    "0363100012082162",
+    "0363100012082658",
+    "0363100012084894",
+    "0363100012097444",
+    "0363100012100180",
+    "0363100012100184",
+    "0363100012102287",
+    "0363100012124400",
+    "0363100012132066",
+    "0363100012137718",
+    "0363100012145998",
+    "0363100012151545",
+    "0363100012102448",
+    "0363100012108829",
+    "0363100012113539",
+    "0363100012113689",
+    "0363100012138361"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:walenkamp-ganzenweg",
+   "name": "Walenkamp complex, Ganzenweg",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012065494",
+    "0363100012077878",
+    "0363100012088410",
+    "0363100012122237"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
    "key": "model:vorkink-burenstraat",
    "name": "Vorkink housing, Anna van Burenstraat",
    "tier": "bespoke",
@@ -11494,6 +11577,92 @@
     "0363100012116220",
     "0363100012078048",
     "0363100012078047"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leliman-koekoeksplein",
+   "name": "Leliman complex, Koekoeksplein",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012121033",
+    "0363100012107116",
+    "0363100012109819",
+    "0363100012071052",
+    "0363100012137017",
+    "0363100012093044",
+    "0363100012114058",
+    "0363100012092763",
+    "0363100012104611",
+    "0363100012109864",
+    "0363100012119382",
+    "0363100012136751",
+    "0363100012129991",
+    "0363100012063688",
+    "0363100012135699",
+    "0363100012150388",
+    "0363100012083582"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:peters-amstelveenseweg",
+   "name": "Peters complex, Amstelveenseweg",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012082954",
+    "0363100012154695",
+    "0363100012125477",
+    "0363100012072095"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:peters-eosstraat",
+   "name": "Peters complex, Eosstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012078267",
+    "0363100012102026",
+    "0363100012101242",
+    "0363100012074841",
+    "0363100012129718"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:peters-hesperiden",
+   "name": "Peters complex, Laan der Hesperiden",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012097633",
+    "0363100012091319",
+    "0363100012103456",
+    "0363100012128051",
+    "0363100012141710",
+    "0363100012136264",
+    "0363100012122894",
+    "0363100012130190"
    ],
    "namedPoi": true,
    "rideVisible": false,
