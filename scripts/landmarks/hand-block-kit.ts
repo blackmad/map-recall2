@@ -367,3 +367,63 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
     F.extra(b, {f: {origin: [F.a[0] + F.n[0] * off, F.a[1] + F.n[1] * off], tangent: u, n: F.n}, len: L});
   }
 }
+
+/**
+ * The two halves 3DBAG cuts a street gable into at its apex, joined into one wall (lane blocks-walenkamp-tasman-20261207):
+ * two coplanar wall quads sharing a vertical edge that is the higher edge of both (the apex), standing on one foot line on
+ * opposite sides of it. Walenkamp's Tasmanstraat fronts carry one wide three-light window per storey under every gable,
+ * centred on the apex: drawn on the halves, each window was cut in two with a thick bar down the middle. The pentagon is a
+ * stepped wall to `wallInfo` (the rectangle to the eaves is rebuilt, the gable triangle stays shell). `pandOf` (one member
+ * index per surface) loses the second half's entry. Surfaces that are not such a pair pass through unchanged.
+ */
+export function mergeGableHalves(surfs: Surface[], pandOf?: number[]): {surfaces: Surface[]; pands?: number[]; merged: number} {
+  type E = {lo: number[]; hi: number[]};
+  const vEdges = (r: number[][]): E[] | null => {
+    if (r.length !== 4) return null;
+    const out: E[] = [];
+    for (let a = 0; a < 4; a++) for (let c = a + 1; c < 4; c++) {
+      if (Math.hypot(r[a][0] - r[c][0], r[a][2] - r[c][2]) > 0.01) continue;
+      out.push(r[a][1] < r[c][1] ? {lo: r[a], hi: r[c]} : {lo: r[c], hi: r[a]});
+    }
+    return out.length === 2 ? out : null;
+  };
+  const newell = (r: number[][]) => {
+    let nx = 0, nz = 0;
+    for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
+    return [nx, nz];
+  };
+  const list = surfs.slice(), pands = pandOf?.slice();
+  let merged = 0, again = true;
+  while (again) {
+    again = false;
+    outer: for (let p = 0; p < list.length; p++) {
+      if (list[p].type !== 'WallSurface') continue;
+      const eA = vEdges(list[p].rings[0]);
+      if (!eA) continue;
+      for (let q = p + 1; q < list.length; q++) {
+        if (list[q].type !== 'WallSurface') continue;
+        const eB = vEdges(list[q].rings[0]);
+        if (!eB) continue;
+        for (const [ka, ea] of eA.entries()) for (const [kb, eb] of eB.entries()) {
+          if (Math.hypot(ea.lo[0] - eb.lo[0], ea.lo[2] - eb.lo[2]) > 0.03 || Math.abs(ea.lo[1] - eb.lo[1]) > 0.25 || Math.abs(ea.hi[1] - eb.hi[1]) > 0.05) continue;
+          const fa = eA[1 - ka], fb = eB[1 - kb];
+          if (ea.hi[1] < fa.hi[1] + 0.5 || eb.hi[1] < fb.hi[1] + 0.5) continue;
+          const L = Math.hypot(fb.lo[0] - fa.lo[0], fb.lo[2] - fa.lo[2]);
+          if (L < 0.5) continue;
+          const u = ((ea.lo[0] - fa.lo[0]) * (fb.lo[0] - fa.lo[0]) + (ea.lo[2] - fa.lo[2]) * (fb.lo[2] - fa.lo[2])) / (L * L);
+          const off = Math.abs((ea.lo[0] - fa.lo[0]) * (fb.lo[2] - fa.lo[2]) - (ea.lo[2] - fa.lo[2]) * (fb.lo[0] - fa.lo[0])) / L;
+          if (u <= 0.05 || u >= 0.95 || off > 0.03) continue;
+          let ring = [fa.lo, fa.hi, ea.hi, fb.hi, fb.lo].map(v => v.slice());
+          const [ax, az] = newell(list[p].rings[0]), [rx, rz] = newell(ring);
+          if (ax * rx + az * rz < 0) ring = ring.reverse();
+          list[p] = {type: 'WallSurface', rings: [ring]} as Surface;
+          list.splice(q, 1);
+          pands?.splice(q, 1);
+          merged++; again = true;
+          break outer;
+        }
+      }
+    }
+  }
+  return {surfaces: list, ...(pands ? {pands} : {}), merged};
+}

@@ -9556,6 +9556,51 @@
       "version": "a71c5991d93a582f",
       "dateSource": "asset-update"
     },
+    "walenkamp-bontekoestraat": {
+      "updatedAt": "2026-12-07T06:28:09.639Z",
+      "version": "426b34f9a4e57d6e",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-bontekoestraat.lod1": {
+      "updatedAt": "2026-12-07T06:26:21.215Z",
+      "version": "44cfc67bda81391b",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-bontekoestraat.lod2": {
+      "updatedAt": "2026-12-07T06:26:23.243Z",
+      "version": "a63c7d06ac82f415",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-nova-zemblastraat": {
+      "updatedAt": "2026-12-07T06:28:09.801Z",
+      "version": "71385877b7d00982",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-nova-zemblastraat.lod1": {
+      "updatedAt": "2026-12-07T06:26:21.251Z",
+      "version": "7302eeea63807ccd",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-nova-zemblastraat.lod2": {
+      "updatedAt": "2026-12-07T06:26:24.702Z",
+      "version": "cc705176287fb93a",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-tasmanstraat": {
+      "updatedAt": "2026-12-07T06:28:09.559Z",
+      "version": "697ad9122efaa5c8",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-tasmanstraat.lod1": {
+      "updatedAt": "2026-12-07T06:26:21.186Z",
+      "version": "cc5ea21a9dc9b394",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-tasmanstraat.lod2": {
+      "updatedAt": "2026-12-07T06:26:22.720Z",
+      "version": "fdd0bcc9b29ba30b",
+      "dateSource": "asset-update"
+    },
     "walloon-church": {
       "updatedAt": "2026-10-20T10:13:04.908Z",
       "version": "990963ba8d8f3d92",

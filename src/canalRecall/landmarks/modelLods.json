@@ -8754,5 +8754,44 @@
    "triangles": 799,
    "cap": 800
   }
+ },
+ "walenkamp-tasmanstraat": {
+  "sourceHash": "697ad9122efaa5c8",
+  "buildVersion": 2,
+  "bytes": 129984,
+  "triangles": 8184,
+  "lod2": {
+   "sourceHash": "697ad9122efaa5c8",
+   "buildVersion": 6,
+   "bytes": 18092,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "walenkamp-bontekoestraat": {
+  "sourceHash": "426b34f9a4e57d6e",
+  "buildVersion": 2,
+  "bytes": 68844,
+  "triangles": 3701,
+  "lod2": {
+   "sourceHash": "426b34f9a4e57d6e",
+   "buildVersion": 6,
+   "bytes": 19296,
+   "triangles": 798,
+   "cap": 800
+  }
+ },
+ "walenkamp-nova-zemblastraat": {
+  "sourceHash": "71385877b7d00982",
+  "buildVersion": 2,
+  "bytes": 114872,
+  "triangles": 7548,
+  "lod2": {
+   "sourceHash": "71385877b7d00982",
+   "buildVersion": 6,
+   "bytes": 17852,
+   "triangles": 800,
+   "cap": 800
+  }
  }
 }

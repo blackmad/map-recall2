@@ -1,0 +1,32 @@
+{
+ "id": "walenkamp-tasmanstraat",
+ "name": "Walenkamp block, Tasmanstraat",
+ "heightMetres": 21,
+ "bagYear": 1914,
+ "galleryView": {
+  "theta": 3.3,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 17 BAG panden (CC0) of ordekaart object 14373 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, H.J.M. Walenkamp 1913-16, gemeentelijk monument 223020), the Tasmanstraat front (17-51), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the whole complex's frame into scripts/landmarks/walenkamp-tasmanstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): w02-13, w04-12, w06-284, w10-13 (2025_09_29_07_20_07) of scripts/landmarks/walenkamp-tasmanstraat-brief.md, and the municipal monument register text 223020 (api.data.amsterdam.nl monumenten, CC0). Per wall in scripts/landmarks/walenkamp-tasmanstraat-inventory.json.",
+ "materialOverrides": {
+  "brick": "#82604f",
+  "stone": "#ebe9e2",
+  "red": "#b5634a",
+  "pink": "#a8503a",
+  "ochre": "#c9a45c",
+  "frame": "#ebe9e2",
+  "dark": "#2e3b33",
+  "slate": "#7a6f75",
+  "concrete": "#a9a7a0",
+  "glass": "#3e474c",
+  "blue": "#4a4c4e"
+ },
+ "attribution": {
+  "title": "Het Westen housing, Spaarndammerbuurt (H.J.M. Walenkamp, 1913-16): the Tasmanstraat front (17-51)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): three storeys of red-brown brick under a white rendered third storey, steep white gables paired round stair bays with round lights in rings of dots and deep bargeboards, the larger middle gable, wide three-light windows under the gables and narrow windows between, set in; a row of yellow brick squares and orange-red brick courses, round-arched portals with dark green doors, white canted glazed oriels, the orange pantile roof. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

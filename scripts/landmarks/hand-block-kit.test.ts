@@ -481,3 +481,30 @@ test('halfRing: a closed half-annulus on its diameter, within its outer radius',
   assert.ok(Math.abs(bb.max.x - 1.15) < 1e-6 && Math.abs(bb.min.x + 1.15) < 1e-6);
   assert.ok(Math.abs(bb.max.z - 0.04) < 1e-6);
 });
+
+test('mergeGableHalves joins two gable halves at their apex into one pentagon and leaves other walls alone', async () => {
+  const {mergeGableHalves} = await import('./hand-block-kit');
+  // a gable 4.4 m wide on the line z = 0, facing +z: halves rising from 13.5 m at the sides to 16.5 m at x = 2.2
+  const left = {type: 'WallSurface', rings: [[[0, 0, 0], [2.2, 0, 0], [2.2, 16.5, 0], [0, 13.5, 0]]]};
+  const right = {type: 'WallSurface', rings: [[[2.2, 0, 0], [4.4, 0, 0], [4.4, 13.5, 0], [2.2, 16.5, 0]]]};
+  const flat = {type: 'WallSurface', rings: [[[4.4, 0, 0], [6.4, 0, 0], [6.4, 13, 0], [4.4, 13, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 13.5, 0], [4.4, 13.5, 0], [4.4, 13.5, -5], [0, 13.5, -5]]]};
+  const r = mergeGableHalves([left, right, flat, roof] as never, [0, 0, 1, 0]);
+  assert.equal(r.merged, 1);
+  assert.equal(r.surfaces.length, 3);
+  assert.deepEqual(r.pands, [0, 1, 0]);
+  const ring = (r.surfaces[0] as {rings: number[][][]}).rings[0];
+  assert.equal(ring.length, 5);
+  assert.deepEqual(ring.map(p => p[1]).sort((a, b) => a - b), [0, 0, 13.5, 13.5, 16.5]);
+  // the joined wall keeps the left half's winding (outward normal +z)
+  let nz = 0;
+  for (let k = 0; k < ring.length; k++) { const a = ring[k], c = ring[(k + 1) % ring.length]; nz += (a[0] - c[0]) * (a[1] + c[1]); }
+  let nz0 = 0;
+  const l0 = left.rings[0];
+  for (let k = 0; k < 4; k++) { const a = l0[k], c = l0[(k + 1) % 4]; nz0 += (a[0] - c[0]) * (a[1] + c[1]); }
+  assert.ok(nz * nz0 > 0);
+  // two flat-topped walls side by side are not a gable: unchanged
+  const none = mergeGableHalves([flat, {type: 'WallSurface', rings: [[[6.4, 0, 0], [8.4, 0, 0], [8.4, 13, 0], [6.4, 13, 0]]]}] as never);
+  assert.equal(none.merged, 0);
+  assert.equal(none.pands, undefined);
+});
