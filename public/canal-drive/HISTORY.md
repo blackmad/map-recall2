@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Round 20: Hamers' Jozef Israëlskade / Granaatstraat block (2026-12-07)
+
+- **hamers-{israelskade,granaatstraat,jan-lievensstraat,diamantstraat}** (Ph.J. Hamers 1925, ordekaart 10772, 33 pands):
+  - Every opening is laid out per front from `--chords` crops: stacked round-arched loggias 1.1 m deep, a band of diamond-glazed attic lights, brick piers 1.7 m over the eaves, pointed shop windows on the corners, and a recessed double portiek on the Granaatstraat.
+  - Hand prisms replace 3DBAG's low link tops and shards.
+  - The builder drops walls that 3DBAG drew twice in the same plane, which z-fought.
+- **Gate:** baked-fabric and look-e2e hit dev-server start timeouts while a lane was capturing frames; both passed on rerun.
+
 ## Round 19: Gulden & Geldmaker's Nigellestraat rings (2026-12-07)
 
 - **gulden-nigelle-{aurikel,fresia}** (ordekaart 14008 / 14079, 1925, 54 houses): two closed triangular rings, extended from `gulden-aurikel-builder`.

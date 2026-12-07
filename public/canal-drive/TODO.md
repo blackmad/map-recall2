@@ -409,7 +409,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - Hamers Granaatstraat 10772 (lane blocks-hamers-granaat-20261207), Leliman Tugelaweg 12971 (blocks-leliman-tugela-20261207). Next: Hamers 10772, Walenkamp Meeuwenlaan 14002, Vorkink 14866.
+  - Leliman Tugelaweg 12971 (lane blocks-leliman-tugela-20261207). Next: Hamers 10772, Walenkamp Meeuwenlaan 14002, Vorkink 14866.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
@@ -422,6 +422,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The E/W middles and three of the corners use the generic grid.
 - **gulden-nigelle-*:** dormers are missing on several houses (the photos show near-continuous strips on aurikel N and fresia S). The court side reads as three storeys under 3DBAG's flush rear dormers.
 - **gulden-aurikel-*:** recolour them with the gulden-nigelle tints (pantile #96503c, brick #8e5f56) for a consistent village; in game the roofs read brown rather than red-brown pantile, and the brick a little orange. The rear dormers are 3DBAG's flush storey. The module phase is guessed (on Nigellestraat the door order is shifted).
+- **hamers-*:** in game the brick reads lighter and greyer than the photos' dark brown (HAMERS_TAGS #7f675c, measured through a cyan cast). The eave pantile band is drawn flat, the end-link terrace railings are not drawn, and the Granaatstraat recess terrace is flush.
 - **walenkamp-*:** the Tasman set-back bays have a mansard drawn as a vertical 3DBAG wall. The attic dormers and the Bontekoe plaque are not drawn.
 - **lippits-*:** the oriels and hex lights sit about 1.2 m nearer each portiek's centre than in the photos (shared portiek model). The corner gable fronts split one wide window into two, JI 9 is about 1.4 m taller in the photo, and the Pienemanstraat gable fronts with pointed attic windows are drawn as hips.
 - **epen-1926:** on the Bernard Kochstraat side of 0157, the photo has a door and one window where the model has two windows. The Willaertstraat court gate is not drawn.
