@@ -31,14 +31,27 @@
  * builder can close the seams between members (multi-pand-shell-prepare's snapAcrossPands). The surfaces are already on the
  * complex's common ground: the builder must not level them again. Absent: unchanged.
  * (Lane blocks-gratama-olympia-20261206 uses the same `surfacePand`, prepared with --surface-pand.)
+ *
+ * --party-tol=<m> (lane blocks-gulden-pijp-20261207): the distance within which every vertex of a wall must lie on another
+ * member's outline for the wall to count as a party wall and be dropped. At the default 0.3 m both walls of a 0.1-0.25 m wedge
+ * between two BAG outlines were dropped, which opened a full-height slot (gulden-helst-noord, Lutmastraat x 4, 7 m long);
+ * 0.15 m is multi-pand-shell-prepare's tolerance. Absent: 0.3 m, unchanged.
+ *
+ * --party=shell (same lane): drop the party walls between the part's own members with multi-pand-shell-prepare's
+ * dropPartyWalls instead (0.15 m, pand behind, matching wall on the same line reaching this wall's top; unbacked stretches
+ * kept). A taller corner house's wall above its lower neighbour's roof is then kept: the plain rule dropped it and left a
+ * 9.6 x 6 m opening to the sky (gulden-helst-noord, Tweede Van der Helststraat corner). Overrides --party-tol. Absent: unchanged.
  */
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {rdToLngLat} from '../../src/canalRecall/rdCoordinates.ts';
 import {mergeCoplanar} from '../pand-reference/union-footprint.ts';
+import {dropPartyWalls} from './multi-pand-shell-prepare.ts';
 
 const ID = process.argv[2], PANDS = (process.argv[3] ?? '').split(',').filter(Boolean);
 const MERGE = process.argv.includes('--merge-coplanar'), FOOT = process.argv.includes('--foot-to-ground'), PAND_OF = process.argv.includes('--surface-pand');
+const PARTY_TOL = Number(process.argv.find(a => a.startsWith('--party-tol='))?.slice(12) ?? 0.3);
+const SHELL_PARTY = process.argv.includes('--party=shell');
 const COMPLEX = (process.argv.find(a => a.startsWith('--complex='))?.slice(10) ?? '').split(',').filter(Boolean);
 const ALL = [...PANDS, ...COMPLEX.filter(p => !PANDS.includes(p))];
 if (!ID || !PANDS.length) { console.error('usage: block-complex-prepare.ts <id> <pand>,<pand>,...'); process.exit(2); }
@@ -70,9 +83,11 @@ const toRing = (ring: number[][], x: number, z: number) => Math.min(...ring.map(
 const moved = movedAll.slice(0, PANDS.length);
 let dropped = 0;
 const surfacePand: number[] = [];
-const surfaces = moved.flatMap((s, k) => s.surfaces.filter(f => {
+const shellParty = SHELL_PARTY ? dropPartyWalls(moved.map(s => s.nativeRing), moved.map(s => s.surfaces)) : null;
+if (shellParty) { dropped = shellParty.dropped; surfacePand.push(...shellParty.pandOf); }
+const surfaces = shellParty ? shellParty.surfaces : moved.flatMap((s, k) => s.surfaces.filter(f => {
   if (f.type !== 'WallSurface') { surfacePand.push(k); return true; }
-  const party = moved.some((o, j) => j !== k && f.rings[0].every(p => toRing(o.nativeRing, p[0], p[2]) < 0.3));
+  const party = moved.some((o, j) => j !== k && f.rings[0].every(p => toRing(o.nativeRing, p[0], p[2]) < PARTY_TOL));
   if (party) dropped++;
   else surfacePand.push(k);
   return !party;

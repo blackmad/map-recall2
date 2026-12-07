@@ -1,0 +1,321 @@
+{
+ "schemaVersion": 1,
+ "id": "gulden-helst-noord",
+ "pand": "0363100012143313",
+ "brief": "scripts/landmarks/gulden-helst-noord-brief.md",
+ "signature": [
+  "pointed-portiek",
+  "hexagon-stair-lights",
+  "clapboard-piers",
+  "oriel-stacks",
+  "mansard-dormers",
+  "white-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-258",
+   "bearing": 258,
+   "lengthM": 63.7,
+   "centre": [
+    4.8948995,
+    52.34991
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00019",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-portiek",
+     "kind": "window-shape",
+     "where": "portieken inside a pointed surround of dark-red ornamental brick, a deep door opening in it (register: canted reveals)",
+     "approxSizeM": [
+      4.2,
+      5.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "a 4.2 m dark-red brick plate 12 cm proud, vertical sides to 0.19 of the wall top and a point at 0.34, notched round a 1.2 m door hole 0.24 m deep; the canted reveals are drawn square"
+    },
+    {
+     "id": "hexagon-stair-lights",
+     "kind": "window-shape",
+     "where": "pairs of stair windows with chevron heads and sills over the pointed portieken, three storeys",
+     "approxSizeM": [
+      0.62,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "white hexagon frames (hexOutline 0.62 x 1.3 m) round a dark pane with a glazing bar, 1.1 m apart"
+    },
+    {
+     "id": "square-stair-lights",
+     "kind": "window-shape",
+     "where": "pairs of small square stair windows over door pairs",
+     "approxSizeM": [
+      0.48,
+      0.48
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "0.48 m set-in lights either side of the stair axis on each upper storey, two doors with transoms below"
+    },
+    {
+     "id": "oriel-stacks",
+     "kind": "tower",
+     "where": "three-sided oriels from the first floor to the eaves at the corners and bays, under prow-like gables",
+     "approxSizeM": [
+      2.5,
+      12.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "the oriel and gable volumes come from the 3DBAG shell (BAG top-view outline), so they stand to the ground; each facet gets a window per storey and a white canopy band over the ground storey"
+    },
+    {
+     "id": "mansard-dormers",
+     "kind": "other",
+     "where": "red-pantiled mansard roofs with white wooden dormers on the lower slope",
+     "approxSizeM": [
+      1.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "tile-red roof faces steeper than 4 degrees (both mansard slopes), flat tops dark; dormer() every 6.4 m along the street fronts"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "a white eaves board along the whole roof line",
+     "approxSizeM": [
+      1.0,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "longBand 0.34 m tall, 0.3 m proud at every wall top"
+    },
+    {
+     "id": "dark-plinth",
+     "kind": "other",
+     "where": "plinth of upright dark red brick",
+     "approxSizeM": [
+      1.0,
+      0.55
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "a dark-red strip 0.55 m tall, 3.5 cm proud, broken at the doors; the upright bond is not drawn"
+    },
+    {
+     "id": "clapboard-piers",
+     "kind": "other",
+     "where": "dark blue-green clapboarded piers between the windows on the Tweede Van der Helststraat",
+     "approxSizeM": [
+      0.9,
+      2.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_06-46-33_00019",
+     "how": "5 cm proud dark panels between neighbouring windows of a group on the upper storeys; the lap boards are not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w02-348",
+   "bearing": 348,
+   "lengthM": 10.6,
+   "centre": [
+    4.894872,
+    52.3501995
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00038",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-167",
+   "bearing": 167,
+   "lengthM": 10.3,
+   "centre": [
+    4.8950813,
+    52.3496424
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00676",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-348",
+   "bearing": 348,
+   "lengthM": 9.2,
+   "centre": [
+    4.8950738,
+    52.3496408
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00018",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-258",
+   "bearing": 258,
+   "lengthM": 8.7,
+   "centre": [
+    4.8950209,
+    52.349539
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-29-19_00493",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-78",
+   "bearing": 78,
+   "lengthM": 7.3,
+   "centre": [
+    4.8951515,
+    52.349618
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-77",
+   "bearing": 77,
+   "lengthM": 6.3,
+   "centre": [
+    4.8950755,
+    52.3498665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-77",
+   "bearing": 77,
+   "lengthM": 6.3,
+   "centre": [
+    4.8951216,
+    52.3497425
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-78",
+   "bearing": 78,
+   "lengthM": 6.3,
+   "centre": [
+    4.8949809,
+    52.3501205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-78",
+   "bearing": 78,
+   "lengthM": 6.3,
+   "centre": [
+    4.8950269,
+    52.3499965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-77",
+   "bearing": 77,
+   "lengthM": 5.5,
+   "centre": [
+    4.8950509,
+    52.349931
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-79",
+   "bearing": 79,
+   "lengthM": 4.7,
+   "centre": [
+    4.895179,
+    52.3495425
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001045_pano_0000_003084",
+   "capturedAt": "2019-01-09",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-78",
+   "bearing": 78,
+   "lengthM": 4.3,
+   "centre": [
+    4.894955,
+    52.350191
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-78",
+   "bearing": 78,
+   "lengthM": 4.3,
+   "centre": [
+    4.895148,
+    52.349672
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeentelijk monument 222012 (register text)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/9a4bf59e-6687-48f4-8e9e-159200c4d0c1?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}

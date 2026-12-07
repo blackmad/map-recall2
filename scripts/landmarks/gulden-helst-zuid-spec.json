@@ -1,0 +1,34 @@
+{
+ "id": "gulden-helst-zuid",
+ "name": "Tweede Van der Helststraat housing, south block: west front and Pastelstraat (Gulden & Geldmaker)",
+ "heightMetres": 20,
+ "bagYear": 1922,
+ "galleryView": {
+  "theta": 0.1,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 16 BAG panden (CC0) of ordekaart object 10751 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, Z.D.J.W. Gulden and M. Geldmaker 1922; gemeentelijk monument 222012), the Tweede Van der Helststraat front and the Pastelstraat end of the south block, merged by block-complex-prepare.ts --complex --surface-pand into scripts/landmarks/gulden-helst-zuid-footprints.json; read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) recording_2024-09-04_05-35-54_04109, recording_2024-09-04_05-35-54_04112, recording_2024-09-04_05-35-54_04119, recording_2024-09-04_05-35-54_04126, recording_2024-09-04_05-35-54_04129, recording_2024-09-04_09-37-25_01335, recording_2024-09-04_09-37-25_01341, recording_2024-09-04_09-37-25_01344, recording_2024-09-04_09-37-25_01348, recording_2024-09-04_09-37-25_01365, recording_2024-09-04_09-37-25_01367, recording_2025-09-29_06-29-19_00465 (scripts/landmarks/gulden-helst-zuid-brief.md) and the register text of monument 222012 (https://api.data.amsterdam.nl/v1/monumenten/monumenten/9a4bf59e-6687-48f4-8e9e-159200c4d0c1?_format=json). Per wall in scripts/landmarks/gulden-helst-zuid-inventory.json.",
+ "materialOverrides": {
+  "brick": "#8a6656",
+  "greyBrick": "#5a3a33",
+  "pink": "#6b3a30",
+  "stone": "#e9e7df",
+  "frame": "#ecebe4",
+  "dark": "#232a28",
+  "green": "#2f5a3e",
+  "blue": "#2d3b3a",
+  "red": "#a8573d",
+  "slate": "#5a4d48",
+  "bronze": "#6a2b23",
+  "concrete": "#e9e7df",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Housing by Z. Gulden and M. Geldmaker, Amsterdam (1921-23): the Tweede Van der Helststraat front and the Pastelstraat end of the south block",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): red-brown brick over a dark red plinth, white-framed windows set in reveals, pointed dark-red brick portiek surrounds under pairs of hexagonal stair lights, door pairs under square stair lights, oriel stacks under white canopies, white eaves, red-tiled mansard roofs with white dormers. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

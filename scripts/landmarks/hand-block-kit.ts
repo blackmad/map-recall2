@@ -188,6 +188,17 @@ export function hexOutline(W: number, H: number): [number, number][] {
   const t = Math.min(H / 2, W / 2), hw = W / 2, hh = H / 2;
   return [[-hw, 0], [-hw + t, -hh], [hw - t, -hh], [hw, 0], [hw - t, hh], [-hw + t, hh]];
 }
+/**
+ * An upright hexagon W wide and H tall with chevron ends `c` deep (lane blocks-gulden-pijp-20261207, Gulden & Geldmaker's
+ * stair lights, the register's "kepervormige onder- en bovenzijde"; crop
+ * w01-258: 0.6 x 1.25 m, chevrons ~0.3 m): six (x, y) points counter-clockwise from the bottom point. hexOutline tapers over
+ * H/2 and turns a narrow light into a diamond.
+ */
+export function chevronOutline(W: number, H: number, c: number): [number, number][] {
+  const w = W / 2, h = H / 2;
+  return [[0, -h], [w, -h + c], [w, h - c], [0, h], [-w, h - c], [-w, -h + c]];
+}
+
 /** `band` closed at the back too (a box), so it leaves no open boundary loop for the GLB audit. */
 export function boxBand(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, proj: number, c: Col) {
   band(b, F, t0, t1, y0, y1, proj, c);
