@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Round 17: Lippits & Scholte's Jozef Israëlskade complex (2026-12-07)
+
+- **lippits-{israelskade,ruysdaelkade,hilligaert,vangogh-noord,vangogh-zuid}** (ordekaart 10727, 1922, 76 houses; 52 court sheds stay with the tiles)
+  - **Outer ring:** a portiek at each 3DBAG V, with double brick stairs to a 2.75 m platform; paired canted oriels on corbels; white chevron-hexagon stair lights; a deep white eaves box; `mansardShell` anthracite roofs.
+  - **Inner street:** 3DBAG pantiles with the white eaves box only on runs of 3 m or more.
+- **Sent back twice.** The 3DBAG notches do not describe every front: the Israëlskade west end (JI 6–10) and six Ruysdaelkade fronts were drawn blank or with generic windows where the photos show stacks of narrow sashes, risalits and hex lights.
+  - Both are now explicit layouts read off rectified crops, with explicit portiek axes where 3DBAG has no V.
+  - `review-sheet --ring` was ignored, so the Ruysdaelkade fault only showed once that front was rendered with `--chords`. Brief block lanes to render every street front with `--chords`.
+
 ## Round 16: Van Epen's Bertelmanplein neighbours; the explorer index under its cap (2026-12-07)
 
 - **epen-{amstelveenseweg,willaertstraat,bernard-kochstraat}** (1921, ordekaart 10182): the Bertelmanplein ring's language, plus `hexLantern` over each portiek.
