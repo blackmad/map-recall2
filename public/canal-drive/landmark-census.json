@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T09:17:33.896Z",
+ "generatedAt": "2026-12-07T10:10:00.383Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 833,
+ "headline": 836,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 689,
-   "counts": 675,
+   "models": 692,
+   "counts": 678,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 761,
+  "legacy-gallery": 764,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11293,6 +11293,68 @@
     "0363100012097139",
     "0363100012132982",
     "0363100012147743"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:epen-roelof-hartstraat",
+   "name": "Van Epen block, Roelof Hartstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012076662",
+    "0363100012113108",
+    "0363100012077153",
+    "0363100012148377",
+    "0363100012136861",
+    "0363100012095170"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:epen-hobbemakade",
+   "name": "Van Epen block, Hobbemakade",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012138651",
+    "0363100012140844",
+    "0363100012078923",
+    "0363100012118871",
+    "0363100012150915",
+    "0363100012105207"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:epen-gerard-terborgstraat",
+   "name": "Van Epen block, Gerard Terborgstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012140466",
+    "0363100012070169",
+    "0363100012096292",
+    "0363100012095133",
+    "0363100012071939",
+    "0363100012085225",
+    "0363100012124348",
+    "0363100012109459",
+    "0363100012106506",
+    "0363100012070257",
+    "0363100012109332"
    ],
    "namedPoi": true,
    "rideVisible": false,
