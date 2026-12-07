@@ -3,6 +3,54 @@
   "notes": [
     {
       "date": "2026-12-07",
+      "title": "Van Epen & Lippits' Roelof Hartstraat block",
+      "text": "The 1921 block between the Roelof Hartstraat, Hobbemakade and Gerard Terborgstraat is now modelled front by front from the street panoramas: narrow stair strips with small hexagon lights over red doors, brick piers corbelled out on either side, a dark shop band on the Roelof Hartstraat and a round-arched garden gate on the Hobbemakade.",
+      "where": [
+        4.884515,
+        52.351931
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-epen-roelof-hartstraat.jpg",
+          "alt": "Before and after: grey-roofed mixed houses along the Gerard Terborgstraat become one dark red-brown brick block with flat roofs and narrow vertical stair strips",
+          "caption": "Gerard Terborgstraat, looking east along the new block"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Coverage map is current again, with a footprint view",
+      "text": "The coverage page had been showing figures from 10 November; it now refreshes with every release. A new footprints view draws every BAG building on the map, coloured by how the game draws it, so the whole-block complexes show up as solid red rings among the grey generic houses.",
+      "where": [
+        4.882208,
+        52.351821
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-coverage-footprints.jpg",
+          "alt": "Coverage page with the BAG footprints map of the Harmoniehofbuurt: modelled block complexes in red among grey generic footprints, beside the buurt's statistics panel",
+          "caption": "Coverage page, footprints view: Harmoniehofbuurt"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Leliman's Tugelaweg block",
+      "text": "J.H.W. Leliman's 1919 block on the Tugelaweg in the Transvaalbuurt now stands as built: red pantile roofs with dormers, a deep white eaves board over an ochre fascia, ochre-framed windows, and the forecourt on the Smitstraat with its brick gable over three canted oriels.",
+      "where": [
+        4.921262,
+        52.355542
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-leliman-tugela.jpg",
+          "alt": "Before and after: a grey stepped block and mixed houses around a forecourt become Leliman's brick block with red pantile roofs, white eaves and dormers",
+          "caption": "Smitstraat, looking into the forecourt"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "title": "Hamers' block on the Jozef Israëlskade and Granaatstraat",
       "text": "Ph.J. Hamers' 1925 block between the Jozef Israëlskade and the Granaatstraat is now one closed brick block on the Amstelkanaal. Every portiek has a stack of round-arched loggias over white double doors under a thin canopy. A band of small square attic lights runs under the eaves, and brick piers rise above the roofline on stepped corbels.",
       "where": [

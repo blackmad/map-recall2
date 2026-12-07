@@ -1,5 +1,34 @@
 # Canal Recall — what is built
 
+## Round 22: Van Epen & Lippits' Roelof Hartstraat block; smaller block lod2s; coverage page republished (2026-12-07)
+
+- **epen-{roelof-hartstraat,hobbemakade,gerard-terborgstraat}** (J.C. van Epen with Lippits, ordekaart 10111, rijksmonument 527823, 23 pands):
+  - Fronts are laid out from rectified crops.
+  - Five stair strips with hexagon lights over red doors, flanked by brick piers corbelled out in three steps.
+  - The 3-2-2-3 window rhythm and a dark shop band on the Roelof Hartstraat.
+  - The round-arched garden gate and outside stairs on the Hobbemakade.
+  - Canted oriels on consoles on the Gerard Terborgstraat.
+- **Kit:** new `harmoniehof-flats-builder` options `column`, `doorAt` and `copingTop`. They are off by default; the 30 existing GLBs on that builder rebuild byte-identical.
+- **Block lod2 cap 800 → 600 triangles:** 80 models re-baked.
+  - The landmark lod2 set was 13.88 KB on average against its 14 KB budget, and the 77 block models averaged 17.2 KB.
+  - The cut saved only ~40 KB (10.07 → 10.03 MB, 13.83 KB average): triangles are a small part of a block's lod2 bytes.
+  - The lod builder does not treat a cap change as stale, so the first build skipped them; a re-bake needs `--lod2-only --force --only=…`.
+- **Coverage page:**
+  - The live data was from 2026-11-10: `build:coverage` writes staging only unless given `--publish`, and the integrator chain never passed it. The chain now publishes each round.
+  - Merged the per-pand BAG footprint layer and overview images, left uncommitted in the main checkout on 2026-12-06.
+  - The footprint e2e checks the shape of the pand count instead of a fixed 192,736.
+- **Gate:** baked-fabric hit a dev-server start timeout at load 21 and passed on rerun.
+
+## Round 21: Leliman's Tugelaweg block (2026-12-07)
+
+- **leliman-tugela-{west,oost}** (J.H.W. Leliman 1919, ordekaart 12971, Transvaalbuurt):
+  - Red pantile roofs with ochre-cheeked dormers.
+  - A deep white eaves board with an ochre fascia, and ochre-framed windows.
+  - The Smitstraat forecourt with a brick gable over three canted oriels.
+- **Kit:** new `opening.barCol` in `modern-front-kit`, off by default.
+- **Drift:** a full rebuild showed `herengracht-475` and `straat-museum` differing. They also differ when rebuilt with the old kit, so this is pre-existing drift, not Leliman's change. Their committed GLBs and hashes were kept.
+- **Gate:** look-e2e hit a dev-server start timeout and passed on rerun.
+
 ## Round 20: Hamers' Jozef Israëlskade / Granaatstraat block (2026-12-07)
 
 - **hamers-{israelskade,granaatstraat,jan-lievensstraat,diamantstraat}** (Ph.J. Hamers 1925, ordekaart 10772, 33 pands):
