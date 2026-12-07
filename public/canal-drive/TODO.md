@@ -409,7 +409,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - Peters Amstelveenseweg 10203 (built, round 26; cap peters-amstelveenseweg/-eosstraat lod2 at 600) and Leliman Koekoeksplein 14247 (lane blocks-leliman-koekoeksplein-20261207, port 4430).
+  - Peters 10203 follow-ups: the cantilevered band and canted corners are flat; the Hestiastraat side is partly the generic grid.
+  - Leliman Koekoeksplein 14247 follow-ups: the soldier course over the ground floor (left off); flat ground bays; w06/w08 layouts inferred.
   - Next, by ranked list: Van den Nieuwen Amstel Churchill-laan 10821, Baanders Rooseveltlaan 10884, Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
