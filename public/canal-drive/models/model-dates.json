@@ -10290,6 +10290,36 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "gulden-nigelle-aurikel": {
+      "updatedAt": "2026-12-07T06:28:16.672Z",
+      "version": "b3a39d156d6fa73e",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-aurikel.lod1": {
+      "updatedAt": "2026-12-07T06:14:52.411Z",
+      "version": "2608f8caefc1c92f",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-aurikel.lod2": {
+      "updatedAt": "2026-12-07T06:14:53.128Z",
+      "version": "e62cef10d6a9b123",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-fresia": {
+      "updatedAt": "2026-12-07T06:28:16.838Z",
+      "version": "62cc4047cc5fba1a",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-fresia.lod1": {
+      "updatedAt": "2026-12-07T06:14:52.444Z",
+      "version": "5277f562fc55fb0a",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigelle-fresia.lod2": {
+      "updatedAt": "2026-12-07T06:14:53.707Z",
+      "version": "06f36fb6466c6186",
+      "dateSource": "asset-update"
     }
   }
 }

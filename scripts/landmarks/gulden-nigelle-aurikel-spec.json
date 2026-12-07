@@ -1,0 +1,31 @@
+{
+ "id": "gulden-nigelle-aurikel",
+ "name": "Aurikelstraat garden-village housing, Aurikelstraat and Nigellestraat ring (Gulden & Geldmaker, 1925)",
+ "heightMetres": 11,
+ "bagYear": 1925,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 0.95
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 28 BAG panden (CC0) of ordekaart object 14008 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 2, Z.D.J.W. Gulden and M. Geldmaker 1925), the ring of two-storey houses on the Aurikelstraat and Nigellestraat, merged by block-complex-prepare.ts --surface-pand --party=shell (the 4 garden sheds as --complex rings; they stay with the building tiles) into scripts/landmarks/gulden-nigelle-aurikel-footprints.json; read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-30_08-45-16_01824, recording_2025-06-30_08-45-16_01838, recording_2025-06-30_08-45-16_01846, recording_2025-06-30_08-45-16_01874, recording_2025-06-30_08-45-16_01878, recording_2025-06-30_08-45-16_01884, recording_2025-06-30_08-45-16_02013, recording_2025-06-30_08-45-16_02022, recording_2025-06-30_08-45-16_02023 (scripts/landmarks/gulden-nigelle-aurikel-brief.md). Per wall in scripts/landmarks/gulden-nigelle-aurikel-inventory.json.",
+ "materialOverrides": {
+  "brick": "#8e5f56",
+  "greyBrick": "#574a4c",
+  "stone": "#e6e8e4",
+  "concrete": "#eceeea",
+  "frame": "#eceee9",
+  "dark": "#26302f",
+  "green": "#46605f",
+  "red": "#96503c",
+  "slate": "#4a5458",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Housing by Z. Gulden and M. Geldmaker, Amsterdam-Noord (1925): the Aurikelstraat and Nigellestraat ring",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): salmon-red brick over a dark purple-brown ground storey, white-framed two-light windows set in reveals, paired and single front doors in white frames, a white eaves board, red pantiled saddle roofs with long white boarded dormers and brick chimneys. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

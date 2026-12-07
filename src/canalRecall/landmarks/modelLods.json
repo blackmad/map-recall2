@@ -8754,5 +8754,31 @@
    "triangles": 799,
    "cap": 800
   }
+ },
+ "gulden-nigelle-aurikel": {
+  "sourceHash": "b3a39d156d6fa73e",
+  "buildVersion": 2,
+  "bytes": 113204,
+  "triangles": 7321,
+  "lod2": {
+   "sourceHash": "b3a39d156d6fa73e",
+   "buildVersion": 6,
+   "bytes": 20700,
+   "triangles": 780,
+   "cap": 800
+  }
+ },
+ "gulden-nigelle-fresia": {
+  "sourceHash": "62cc4047cc5fba1a",
+  "buildVersion": 2,
+  "bytes": 117660,
+  "triangles": 7557,
+  "lod2": {
+   "sourceHash": "62cc4047cc5fba1a",
+   "buildVersion": 6,
+   "bytes": 20920,
+   "triangles": 796,
+   "cap": 800
+  }
  }
 }
