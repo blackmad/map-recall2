@@ -10415,6 +10415,66 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "hamers-diamantstraat": {
+      "updatedAt": "2026-12-07T07:56:18.627Z",
+      "version": "aecc3d9ca7705166",
+      "dateSource": "asset-update"
+    },
+    "hamers-diamantstraat.lod1": {
+      "updatedAt": "2026-12-07T07:47:26.823Z",
+      "version": "6577f787c5f0b5ad",
+      "dateSource": "asset-update"
+    },
+    "hamers-diamantstraat.lod2": {
+      "updatedAt": "2026-12-07T07:47:29.369Z",
+      "version": "ad6c4585bbf10fcf",
+      "dateSource": "asset-update"
+    },
+    "hamers-granaatstraat": {
+      "updatedAt": "2026-12-07T07:56:00.222Z",
+      "version": "cd83b6171e0fd693",
+      "dateSource": "asset-update"
+    },
+    "hamers-granaatstraat.lod1": {
+      "updatedAt": "2026-12-07T07:47:26.766Z",
+      "version": "4a0b57a215d95ed9",
+      "dateSource": "asset-update"
+    },
+    "hamers-granaatstraat.lod2": {
+      "updatedAt": "2026-12-07T07:47:28.949Z",
+      "version": "34c77a87af3e17bd",
+      "dateSource": "asset-update"
+    },
+    "hamers-israelskade": {
+      "updatedAt": "2026-12-07T07:56:00.127Z",
+      "version": "95ce7ba968291ca5",
+      "dateSource": "asset-update"
+    },
+    "hamers-israelskade.lod1": {
+      "updatedAt": "2026-12-07T07:47:26.732Z",
+      "version": "a5c9b6fb116a403a",
+      "dateSource": "asset-update"
+    },
+    "hamers-israelskade.lod2": {
+      "updatedAt": "2026-12-07T07:47:27.927Z",
+      "version": "135042e0b6918fd2",
+      "dateSource": "asset-update"
+    },
+    "hamers-jan-lievensstraat": {
+      "updatedAt": "2026-12-07T07:56:00.244Z",
+      "version": "da5e173939ef412e",
+      "dateSource": "asset-update"
+    },
+    "hamers-jan-lievensstraat.lod1": {
+      "updatedAt": "2026-12-07T07:47:26.799Z",
+      "version": "f4f38646c95abc8b",
+      "dateSource": "asset-update"
+    },
+    "hamers-jan-lievensstraat.lod2": {
+      "updatedAt": "2026-12-07T07:47:29.156Z",
+      "version": "a90770df79e62559",
+      "dateSource": "asset-update"
     }
   }
 }

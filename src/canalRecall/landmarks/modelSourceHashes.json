@@ -1,5 +1,5 @@
 {
-  "toolchain": "f58fd955a40c18fb1306b3cbb068513659991ca91141f4ae253dc8125b39c91f",
+  "toolchain": "306189c8c3c261d19755efdfd83bb9cd761d020cc1286875bef581c3e125aca1",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -236,6 +236,10 @@
     "haarlemmerpoort": "fdf2370e4bb5cf0a51082f30f4d500736b36acf073f77e53a9772bb8c29a8c78",
     "haarlemmerweg-333": "20ab8f1fc3112749cd976b07b3a840204756031cd22ec6aa8b3b775a695135da",
     "hajenius-rokin": "793e81e0ae2123fbf3b699eaac4c5e928ecd50877ac48a37fe31aaef9a017815",
+    "hamers-diamantstraat": "5817cb2189f4c11c1b9338ca2eba48d5b397cd92f79e8c4a40652c2118e0380d",
+    "hamers-granaatstraat": "487fd5d607c6964c0f925e44e1fa2e0d85ee77b2e8f7f09f498996bfede6199b",
+    "hamers-israelskade": "5e74b900fdd04856bcc660de98a6de8bcb4eb83a51ebf95e9713bdfa8502ab1d",
+    "hamers-jan-lievensstraat": "d46b2d42c6888a3edbfd979cb0d7ee50bd99e060064c650326f8c115707efe9b",
     "handelsbank-singel-250": "81f8dcc2e264ef879d4542a465c7a8794bc9cbca12e7bc0ecc4694c831437233",
     "hannekes-boom": "d5e28593b14767a4e7c2554cdf48a0993f9ab808de48f64b171417364058464d",
     "hans-en-grietje-spiegelgracht": "b44656c1189bd23e4ca4705b21dee4bfbd0d39d27d42b12f1fb0fb18b11359d2",

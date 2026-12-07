@@ -8819,5 +8819,55 @@
    "triangles": 796,
    "cap": 800
   }
+ },
+ "hamers-israelskade": {
+  "sourceHash": "95ce7ba968291ca5",
+  "buildVersion": 2,
+  "bytes": 79240,
+  "triangles": 4892,
+  "lod2": {
+   "sourceHash": "95ce7ba968291ca5",
+   "buildVersion": 6,
+   "bytes": 16228,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "hamers-granaatstraat": {
+  "sourceHash": "cd83b6171e0fd693",
+  "buildVersion": 2,
+  "bytes": 75408,
+  "triangles": 4751,
+  "lod2": {
+   "sourceHash": "cd83b6171e0fd693",
+   "buildVersion": 6,
+   "bytes": 15808,
+   "triangles": 798,
+   "cap": 800
+  }
+ },
+ "hamers-jan-lievensstraat": {
+  "sourceHash": "da5e173939ef412e",
+  "buildVersion": 2,
+  "bytes": 32412,
+  "triangles": 1493,
+  "lod2": {
+   "sourceHash": "da5e173939ef412e",
+   "buildVersion": 6,
+   "bytes": 14900,
+   "triangles": 665
+  }
+ },
+ "hamers-diamantstraat": {
+  "sourceHash": "aecc3d9ca7705166",
+  "buildVersion": 2,
+  "bytes": 32520,
+  "triangles": 1470,
+  "lod2": {
+   "sourceHash": "aecc3d9ca7705166",
+   "buildVersion": 6,
+   "bytes": 14976,
+   "triangles": 646
+  }
  }
 }

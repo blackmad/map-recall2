@@ -1,0 +1,391 @@
+{
+ "schemaVersion": 1,
+ "id": "hamers-israelskade",
+ "pand": "0363100012062316",
+ "brief": "scripts/landmarks/hamers-israelskade-brief.md",
+ "signature": [
+  "isr-loggias",
+  "isr-attic",
+  "isr-piers",
+  "isr-portieken",
+  "isr-links",
+  "isr-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-168",
+   "bearing": 168,
+   "lengthM": 112.6,
+   "centre": [
+    4.9059444,
+    52.3495915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01399",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "isr-loggias",
+     "kind": "window-shape",
+     "where": "a stack of round-arched loggias over every portiek, one per upper storey, light plaster inside, a brick parapet and brick lesenes either side",
+     "approxSizeM": [
+      1.7,
+      1.9
+     ],
+     "plan": "modelled",
+     "how": "loggia(): an opening 1.45 m wide and 1.1 m deep with plaster back and reveals, brick spandrels to a semicircular head, lesenes 5 cm proud, a dark course under the parapet",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-portieken",
+     "kind": "canopy",
+     "where": "white double doors under a thin white canopy at every portiek, a brick balcony box over the canopy up to the first-floor loggia",
+     "approxSizeM": [
+      2.7,
+      4.0
+     ],
+     "plan": "modelled",
+     "how": "door pair 1.7 m set in 0.3 m, canopy slab 2.7 x 0.65 m, brick box 2.5 m wide 0.5 m proud with a dark coping",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-attic",
+     "kind": "window-shape",
+     "where": "the attic band: a small square light over every window column, white diamond glazing in a set-in frame, a brick sill",
+     "approxSizeM": [
+      0.65,
+      0.65
+     ],
+     "plan": "modelled",
+     "how": "atticLight(): set in 0.2 m, a white diamond of four bars 5 cm proud of the glass, brick sill 8 cm proud",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-piers",
+     "kind": "other",
+     "where": "two brick piers rising 1.7 m over the eaves round the middle of the front, each on a stepped corbel under the top storey",
+     "approxSizeM": [
+      1.05,
+      5.5
+     ],
+     "plan": "modelled",
+     "how": "a brick slab 1.05 m wide 0.45 m proud from under the top storey's window heads to 1.7 m over the eaves, three stepped corbel blocks below, a tile cap",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-windows",
+     "kind": "window-shape",
+     "where": "wide three-light windows with a transom and narrow two-light windows, white frames, set in",
+     "approxSizeM": [
+      2.2,
+      1.45
+     ],
+     "plan": "modelled",
+     "how": "WIN openings 17 cm deep, three or two lights, transom at 74 %",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-eaves",
+     "kind": "other",
+     "where": "the grey-red pantile edge showing over the eaves along the whole front",
+     "approxSizeM": [
+      30,
+      0.25
+     ],
+     "plan": "simplified",
+     "how": "a tile-coloured band 0.24 m tall standing 0.28 m proud at the eaves; the pantile profile left out",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-courses",
+     "kind": "other",
+     "where": "thin dark header courses a little over every storey's window heads",
+     "approxSizeM": [
+      30,
+      0.08
+     ],
+     "plan": "modelled",
+     "how": "longBand 8 cm tall, 4 cm proud",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-arches",
+     "kind": "window-shape",
+     "where": "pointed-arch corner shop windows at the ground floor of the corner houses, a brick rowlock round the head",
+     "approxSizeM": [
+      2.6,
+      1.8
+     ],
+     "plan": "modelled",
+     "how": "pointedHead(): sloped brick spandrels to a short flat crown over a straight glazed opening, a dark rowlock 6 cm proud",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    },
+    {
+     "id": "isr-links",
+     "kind": "other",
+     "where": "the lower three-storey links of the kade front, eaves at 12.1 m with their own attic band, the fourth storey set back behind them",
+     "approxSizeM": [
+      7.3,
+      12.1
+     ],
+     "plan": "simplified",
+     "how": "hand prisms (shell-prisms replaceWithPrisms): a 2.2 m deep strip at 12.1 m on the line and the body behind at 14.7 m; the set-back wall left plain",
+     "seenIn": "recording_2025-07-14_08-27-06_01406"
+    }
+   ]
+  },
+  {
+   "tag": "w02-347",
+   "bearing": 347,
+   "lengthM": 9.5,
+   "centre": [
+    4.906084,
+    52.3496905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w03-348",
+   "bearing": 348,
+   "lengthM": 9.5,
+   "centre": [
+    4.9063121,
+    52.3497225
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w04-348",
+   "bearing": 348,
+   "lengthM": 9.5,
+   "centre": [
+    4.905749,
+    52.3496435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w05-348",
+   "bearing": 348,
+   "lengthM": 9.5,
+   "centre": [
+    4.90552,
+    52.3496115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w06-78",
+   "bearing": 78,
+   "lengthM": 7.1,
+   "centre": [
+    4.9067495,
+    52.349745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01371",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "the east side of the kade's corner house (chord pane _01370): a narrow window column and the corner shop arch, part of the same items as the kade front"
+  },
+  {
+   "tag": "w07-257",
+   "bearing": 257,
+   "lengthM": 7,
+   "centre": [
+    4.9051105,
+    52.3495165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01415",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "the west side of the kade's corner house (chord pane _01415, mostly behind a tree): a narrow window column and the corner shop arch, as on the east side"
+  },
+  {
+   "tag": "w08-348",
+   "bearing": 348,
+   "lengthM": 6.5,
+   "centre": [
+    4.9064225,
+    52.3497485
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002469_pano_0000_004246",
+   "capturedAt": "2022-03-23",
+   "checked": true,
+   "items": [],
+   "note": "court side or short step wall, seen only obliquely from 23-35 m over the court or between the blocks: plain brick with plain windows, nothing notable"
+  },
+  {
+   "tag": "w09-348",
+   "bearing": 348,
+   "lengthM": 6.5,
+   "centre": [
+    4.9056305,
+    52.3496385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w10-347",
+   "bearing": 347,
+   "lengthM": 6.4,
+   "centre": [
+    4.905402,
+    52.3496065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002112_pano_0001_002953",
+   "capturedAt": "2021-04-21",
+   "checked": true,
+   "items": [],
+   "note": "court side or short step wall, seen only obliquely from 23-35 m over the court or between the blocks: plain brick with plain windows, nothing notable"
+  },
+  {
+   "tag": "w11-347",
+   "bearing": 347,
+   "lengthM": 6.4,
+   "centre": [
+    4.905859,
+    52.3496705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w12-347",
+   "bearing": 347,
+   "lengthM": 6.4,
+   "centre": [
+    4.906194,
+    52.3497165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  },
+  {
+   "tag": "w13-348",
+   "bearing": 348,
+   "lengthM": 5.2,
+   "centre": [
+    4.90526,
+    52.349567
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01535",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "court side or short step wall, seen only obliquely from 23-35 m over the court or between the blocks: plain brick with plain windows, nothing notable"
+  },
+  {
+   "tag": "w14-348",
+   "bearing": 348,
+   "lengthM": 5.2,
+   "centre": [
+    4.906578,
+    52.349751
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01360",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "court side or short step wall, seen only obliquely from 23-35 m over the court or between the blocks: plain brick with plain windows, nothing notable"
+  },
+  {
+   "tag": "w15-348",
+   "bearing": 348,
+   "lengthM": 4.6,
+   "centre": [
+    4.905327,
+    52.3495845
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001792_pano_0000_003892",
+   "capturedAt": "2020-07-07",
+   "checked": true,
+   "items": [],
+   "note": "court side or short step wall, seen only obliquely from 23-35 m over the court or between the blocks: plain brick with plain windows, nothing notable"
+  },
+  {
+   "tag": "w16-348",
+   "bearing": 348,
+   "lengthM": 4.5,
+   "centre": [
+    4.9065055,
+    52.3497495
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002469_pano_0000_004247",
+   "capturedAt": "2022-03-23",
+   "checked": true,
+   "items": [],
+   "note": "court side or short step wall, seen only obliquely from 23-35 m over the court or between the blocks: plain brick with plain windows, nothing notable"
+  },
+  {
+   "tag": "w17-348",
+   "bearing": 348,
+   "lengthM": 4.2,
+   "centre": [
+    4.9059395,
+    52.34967
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no public view: plain brick with a plain window grid"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam, ordekaart (object 10772, Ph.J. Hamers 1925)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
