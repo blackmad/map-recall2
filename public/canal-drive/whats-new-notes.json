@@ -3,6 +3,38 @@
   "notes": [
     {
       "date": "2026-12-07",
+      "title": "Gulden & Geldmaker's garden village round the Aurikelstraat",
+      "text": "In Noord, the 1925–27 rows by Z.D.J.W. Gulden and M. Geldmaker round the Aurikelstraat, Nigellestraat and Wingerdweg are now whole blocks of two-storey houses round green courts. Each house has a dark purple-brown ground storey under salmon brick, white-framed windows and a long white strip dormer in its tiled roof.",
+      "where": [
+        4.9177,
+        52.3961
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-gulden-aurikel.jpg",
+          "alt": "The Aurikelstraat rows before and after",
+          "caption": "Before | after: from the Wingerdweg."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Van Epen's ring on the Bertelmanplein",
+      "text": "J.C. van Epen's 1921 block on the Bertelmanplein and Cornelis Krusemanstraat is now one closed ring of five-storey red-brown flats round a green court. It has paired portiek doors under tall stair lights, cream three-light windows and flat roofs with a chimney for every house.",
+      "where": [
+        4.8592,
+        52.3499
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-epen-bertelmanplein.jpg",
+          "alt": "The Bertelmanplein block before and after",
+          "caption": "Before | after: over the Bertelmanplein playground."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "title": "Kuipers & Ingwersen's block on the Talmastraat",
       "text": "T. Kuipers and A.U. Ingwersen's 1922 block on the Talmastraat and Lutmastraat in De Pijp is now one long block: three storeys of brown brick under a slate mansard storey, with raised corner blocks carrying paired canted oriels over wide portieken.",
       "where": [

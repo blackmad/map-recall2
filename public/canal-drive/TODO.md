@@ -409,7 +409,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - (none in flight; next candidates: `_integrator-tools/block-complexes-ranked-20261206.json`)
+  - Van Epen Bertelmanplein neighbours 10182/10179 (lane blocks-epen-bertelman2-20261207), Lippits & Scholte Jozef Israëlskade 10727 (blocks-lippits-israels-20261207). Next: Gulden 14008/14079 (extend gulden-aurikel-builder), Walenkamp 14373, Hamers 10772.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
@@ -420,6 +420,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **van-hallstraat:**
   - The diaper pattern on the stair gables is missing.
   - The E/W middles and three of the corners use the generic grid.
+- **gulden-aurikel-*:** in game the roofs read brown rather than red-brown pantile, and the brick a little orange. The rear dormers are 3DBAG's flush storey. The module phase is guessed (on Nigellestraat the door order is shifted).
+- **epen-bertelman*:** doors follow pand seams, but some photo fronts recess them beside canopies. The chimneys sit at pand centroids.
 - **kuipers-*:**
   - Talmastraat: from above, the slate mansard band reads as a plain slab along most of the front, with attic lights only at the far end. The mansard slope itself is not drawn (3DBAG gives a vertical wall).
   - Veer: the bell gables are drawn stepped and the corner oriel is flat.

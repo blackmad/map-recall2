@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Rounds 14–15: Van Epen's Bertelmanplein ring and Gulden & Geldmaker's Aurikelstraat rows (2026-12-07)
+
+- **epen-{krusemanstraat,bertelmanstraat,bertelmanplein}** (J.C. van Epen 1921, ordekaart 10180, 32 portiek pands): a closed five-storey ring drawn through `harmoniehof-flats-builder`.
+  - New `Style.isCourt`, plus `courtOf()` (union holes). The old 80 m `enclosed()` rays missed a court about 100 m across and drew its walls as street fronts.
+  - `portiekLayout`: a pair of doors straddling each seam.
+  - The 33 court sheds and the octagonal court building stay with the tiles.
+- **gulden-aurikel-{noord,zuid}, gulden-nigellestraat** (Gulden & Geldmaker 1925–27, ordekaart 14080/14010/14009, 119 houses): an 8.5 m mirrored module with three doors, two-tone brick, a white boxed eaves board and white strip dormers (new `stripDormer` kit export).
+  - The 3DBAG saddle and hip roofs were kept because they read clean.
+  - 79 garden sheds stay with the tiles.
+- **Gate:** round 14 hit one dev-server start timeout (baked-fabric), which passed on rerun. Round 15 was clean, 242/242.
+
 ## Round 13: Kuipers & Ingwersen's Veerstraat and Talmastraat blocks (2026-12-07)
 
 - **kuipers-{vaartstraat,vlietstraat}** (1914, municipal register 222106, 30 pands): round-arched portieken with oval stair lights, red-and-white shutters on alternate houses, white dormer rows, and stepped gables on the roof houses.
