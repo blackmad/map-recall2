@@ -1,5 +1,5 @@
 {
-  "toolchain": "4c6d3012ff6333ee96dcc0670a2547d35f987c6501aa053a2a835db45ab44ad0",
+  "toolchain": "0326936281a51e70873d7aa409c91a19e3ce82b8be972c3a05ee8c6bd6faef1f",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -213,10 +213,13 @@
     "grasweg-116": "2a09ad936dcfce98b615577c4d06a26fc04118da736fa57ddc0893012cc1f13f",
     "groot-melkhuis": "207228b45667d7a686ea9f833ccfa54d5172ab1ec639333772a7382be285f54c",
     "groote-museum": "40f46a1f96c267961c8cc337767d411ed01f5be457e20ca97b9bf2df73f6d5b2",
+    "gulden-aurikel-noord": "aeb86243ecb887a32a02a532033a31934bc0c1aa460874db6a0de859136a4b35",
+    "gulden-aurikel-zuid": "dd1923bf3b47593b555460bc3018a72b66b2467907bbcd4ab01eabfe0ae0021c",
     "gulden-helst-noord": "6f2ebe4e2161cfeb454f0014f06b82a03549a56eb2c4728bf9aaf7351e8b33a2",
     "gulden-helst-zuid": "b0a66a0b453fc769c1d45b8e30f76dad724ea66637b8f366ee7d3f1278868341",
     "gulden-mesdag-noord": "77e94aafc2d6498ee0e6dbc30dfa73e031399d1669e6080e187f81a73e2e4f9f",
     "gulden-mesdag-zuid": "3700e5d7e8a4503962e5fa3a4ba31c9cbb20f7cf6132fc57bc8bbb35514444dc",
+    "gulden-nigellestraat": "6c4f9cc72b5847faa2d2d6c07e528a40c5e2e6a2c09e9294e8cafddf876539fb",
     "haarlemmerhof-molenwerf": "4d93f298d147f5908deff4b45d2baa747bc7deff740dd4932c50cebcc1245bcb",
     "haarlemmermeerstation": "d3756b1d9d996e5a17543738cfc701413207dc87dda7b51165c2e8b443a9efb5",
     "haarlemmerpoort": "fdf2370e4bb5cf0a51082f30f4d500736b36acf073f77e53a9772bb8c29a8c78",

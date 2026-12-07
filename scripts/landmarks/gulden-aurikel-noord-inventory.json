@@ -1,0 +1,211 @@
+{
+ "schemaVersion": 1,
+ "id": "gulden-aurikel-noord",
+ "pand": "0363100012061394",
+ "brief": "scripts/landmarks/gulden-aurikel-noord-brief.md",
+ "signature": [
+  "dormer-strips",
+  "two-tone-brick",
+  "door-pairs",
+  "white-eaves",
+  "two-light-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-59",
+   "bearing": 59,
+   "lengthM": 70.8,
+   "centre": [
+    4.917287,
+    52.3979465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01307",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "dormer-strips",
+     "kind": "window-shape",
+     "where": "on the street slope of every house, almost the whole house width, a white boarded front with a row of dark-framed lights",
+     "approxSizeM": [
+      7.4,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "how": "stripDormer (hand-block-kit): one boarded box per house 0.9 m behind the wall, 0.55 m in from each party line, its back buried in the 3DBAG slope, two or three set-in three-pane lights with dark grey-green frames, a dark flat cap; the individual dormer widths and the gaps between neighbours' dormers are drawn alike"
+    },
+    {
+     "id": "two-tone-brick",
+     "kind": "other",
+     "where": "the whole front: the ground storey in dark purple-brown brick up to the door heads, salmon-red brick above",
+     "approxSizeM": [
+      8.5,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "how": "two colour bands on every street front (greyBrick to 2.25 m, brick above)"
+    },
+    {
+     "id": "door-pairs",
+     "kind": "window-shape",
+     "where": "ground storey: a pair of dark doors in white frames on every party line, a single door mid-house",
+     "approxSizeM": [
+      1.9,
+      2.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "how": "houseModule: three set-in doors per 8.5 m house, white frames with a top-light bar, mirrored house by house"
+    },
+    {
+     "id": "two-light-windows",
+     "kind": "window-shape",
+     "where": "a wide two-light window and a narrow one in the ground storey, two wide two-light windows with top lights upstairs",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "how": "set-in white-framed openings 16 cm deep with mullion and transom, on the module positions read off zuid w01-77"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "along the eaves of every front",
+     "approxSizeM": [
+      8.5,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "how": "a white boxed eaves board 0.32 m proud along each wall piece's top"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "on the ridge, one per house",
+     "approxSizeM": [
+      0.6,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "how": "one brick stack with a dark cap at the middle of each pand's ridge"
+    },
+    {
+     "id": "house-numbers",
+     "kind": "lettering",
+     "where": "small enamel numbers over the doors",
+     "approxSizeM": [
+      0.15,
+      0.1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-30_08-45-16_01307",
+     "skip": {
+      "reason": "too-small",
+      "note": "10-15 cm plates over the doors"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-239",
+   "bearing": 239,
+   "lengthM": 64.5,
+   "centre": [
+    4.9171495,
+    52.397929
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-77",
+   "bearing": 77,
+   "lengthM": 12.2,
+   "centre": [
+    4.9175765,
+    52.3976205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01317",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house front as w01-59; items listed there"
+  },
+  {
+   "tag": "w04-258",
+   "bearing": 258,
+   "lengthM": 9.6,
+   "centre": [
+    4.9174715,
+    52.397593
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-329",
+   "bearing": 329,
+   "lengthM": 9,
+   "centre": [
+    4.9169615,
+    52.398198
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_01505",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house front as w01-59; items listed there"
+  },
+  {
+   "tag": "w06-167",
+   "bearing": 167,
+   "lengthM": 7.7,
+   "centre": [
+    4.917542,
+    52.397559
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_08-45-16_01322",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [],
+   "note": "the same house front as w01-59; items listed there"
+  },
+  {
+   "tag": "w07-239",
+   "bearing": 239,
+   "lengthM": 6.4,
+   "centre": [
+    4.9174309,
+    52.3976615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

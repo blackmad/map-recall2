@@ -132,6 +132,22 @@ const GULDEN_PIJP: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'window glass'},
 };
 
+// Lane blocks-gulden-aurikel-20261207: Gulden & Geldmaker's Aurikelstraat rings in Amsterdam-Noord (ordekaart 14080, 14010, 14009), one palette.
+// Measured on gulden-aurikel-zuid w01-77 (Wingerdweg, sunlit: brick #c9a58f, ground storey #888480) and w04-289 (Aurikelstraat, against
+// the light: #473c3a, #27262c), set between the two.
+const GULDEN_AURIKEL: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#9c6a5a', why: 'the salmon-red brick of the upper storey (w01-77 sunlit, w04-289 shaded; toned down after the first in-game frame read orange)'},
+  greyBrick: {slot: 'brick', measured: '#5e5052', why: 'the dark purple-brown brick of the ground storey up to the door heads'},
+  stone: {slot: 'stucco', measured: '#e6e8e4', why: 'the white eaves boards'},
+  concrete: {slot: 'stucco', measured: '#eceeea', why: 'the white boarded fronts and cheeks of the dormer strips'},
+  frame: {slot: 'frame', measured: '#eceee9', why: 'the white window and door frames'},
+  dark: {slot: 'door', measured: '#26302f', why: 'the near-black green front doors'},
+  green: {slot: 'frame', measured: '#46605f', why: 'the dark grey-green frames of the dormer lights'},
+  red: {slot: 'roofTile', measured: '#8a6a5c', why: 'the weathered red pantiles of the saddle roofs'},
+  slate: {slot: 'bitumen', measured: '#4a5458', why: 'the dormer caps and the flat tops of the rear dormers'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -717,6 +733,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'gulden-mesdag-noord': GULDEN_PIJP,
   'gulden-helst-zuid': GULDEN_PIJP,
   'gulden-mesdag-zuid': GULDEN_PIJP,
+  'gulden-aurikel-noord': GULDEN_AURIKEL,
+  'gulden-aurikel-zuid': GULDEN_AURIKEL,
+  'gulden-nigellestraat': GULDEN_AURIKEL,
   'sportstraat-gratama-west': GRATAMA_HAGA,
   'sportstraat-gratama-noord': GRATAMA_HAGA,
   'sportstraat-gratama-oost': GRATAMA_HAGA,

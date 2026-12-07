@@ -3066,6 +3066,16 @@
       "version": "344d8660b596c5ec",
       "dateSource": "asset-update"
     },
+    "gulden-aurikel-noord": {
+      "updatedAt": "2026-12-07T03:28:16.220Z",
+      "version": "06d6dc6dd06199c8",
+      "dateSource": "asset-update"
+    },
+    "gulden-aurikel-zuid": {
+      "updatedAt": "2026-12-07T03:28:20.164Z",
+      "version": "c162afb1e613e021",
+      "dateSource": "asset-update"
+    },
     "gulden-helst-noord": {
       "updatedAt": "2026-12-07T01:05:30.233Z",
       "version": "6b4645edf2dd522e",
@@ -3124,6 +3134,11 @@
     "gulden-mesdag-zuid.lod2": {
       "updatedAt": "2026-12-07T01:45:51.092Z",
       "version": "7a343f31504933a8",
+      "dateSource": "asset-update"
+    },
+    "gulden-nigellestraat": {
+      "updatedAt": "2026-12-07T03:28:23.606Z",
+      "version": "10441c2a1d4b3b24",
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf": {
