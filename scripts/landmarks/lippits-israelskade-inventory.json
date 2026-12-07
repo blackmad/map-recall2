@@ -1,0 +1,404 @@
+{
+ "schemaVersion": 1,
+ "id": "lippits-israelskade",
+ "pand": "0363100012064284",
+ "brief": "scripts/landmarks/lippits-israelskade-brief.md",
+ "signature": [
+  "israel-portiek",
+  "israel-oriels",
+  "israel-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-95",
+   "bearing": 95,
+   "lengthM": 12.3,
+   "centre": [
+    4.8885695,
+    52.348682
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00895",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-portiek",
+     "kind": "other",
+     "where": "the portiek every second pand seam: a double brick stair rising from both sides to a platform at 2.75 m behind a brick parapet, two dark green doors under the platform and one on it",
+     "approxSizeM": [
+      6.5,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00895",
+     "how": "a brick platform on piers with its parapet, two solid brick flights under sloping parapets, the two ground doors set in on the V of the front, the upper door as a framed dark panel"
+    },
+    {
+     "id": "israel-oriels",
+     "kind": "tower",
+     "where": "a pair of canted oriels side by side over each portiek, on brick corbels from 5.8 m to the eaves, one light per facet on the top two storeys",
+     "approxSizeM": [
+      3.4,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00895",
+     "how": "canted-bay-kit prisms (base 1.6, front 0.9, out 0.45 m) on tapered corbels with a concrete sill band, set-in windows on every facet"
+    },
+    {
+     "id": "israel-hexlights",
+     "kind": "window-shape",
+     "where": "an upright hexagonal stair light in a white frame under each oriel",
+     "approxSizeM": [
+      0.6,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00895",
+     "how": "a set-in pane in a white hexagon frame 6 cm proud"
+    },
+    {
+     "id": "israel-windows",
+     "kind": "window-shape",
+     "where": "white three-light windows 2.6 m wide, two per house front, on four storeys, the upper lights with a transom",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00895",
+     "how": "set-in three-light openings on a 3.5 m pitch centred between the portieken, 16 cm reveals"
+    },
+    {
+     "id": "israel-eaves",
+     "kind": "other",
+     "where": "a deep white eaves box over a band of darker patterned brick",
+     "approxSizeM": [
+      30,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00895",
+     "how": "a white box 0.7 m proud along every front, the dentil band as a flat dark brick band"
+    },
+    {
+     "id": "israel-roofboxes",
+     "kind": "other",
+     "where": "flat white roof boxes over the window pairs on the anthracite pantile roof",
+     "approxSizeM": [
+      2.5,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00895",
+     "how": "one white box with a set-in glazed front per window axis, on the hand-drawn roof"
+    }
+   ]
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 11.4,
+   "centre": [
+    4.888057,
+    52.3486615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00739",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w1",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00739",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 11.4,
+   "centre": [
+    4.887852,
+    52.348672
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00742",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w2",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00742",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 11.4,
+   "centre": [
+    4.888262,
+    52.348651
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00736",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w3",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00736",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w05-275",
+   "bearing": 275,
+   "lengthM": 10.4,
+   "centre": [
+    4.8877555,
+    52.3487205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00746",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w4",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00746",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 9.5,
+   "centre": [
+    4.8885075,
+    52.3487405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00889",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w5",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00889",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w07-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.8881715,
+    52.348746
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.8883765,
+    52.348735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.8879665,
+    52.348756
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-183",
+   "bearing": 183,
+   "lengthM": 6.3,
+   "centre": [
+    4.888516,
+    52.3486285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00731",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w6",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00731",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w11-6",
+   "bearing": 6,
+   "lengthM": 5.9,
+   "centre": [
+    4.888071,
+    52.3487625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-5",
+   "bearing": 5,
+   "lengthM": 5.9,
+   "centre": [
+    4.888276,
+    52.348752
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-5",
+   "bearing": 5,
+   "lengthM": 5.9,
+   "centre": [
+    4.887866,
+    52.348773
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-186",
+   "bearing": 186,
+   "lengthM": 5.5,
+   "centre": [
+    4.888424,
+    52.3486425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00733",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "israel-w7",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-95",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00733",
+     "how": "the same front rules as w01-95"
+    }
+   ]
+  },
+  {
+   "tag": "w15-5",
+   "bearing": 5,
+   "lengthM": 4,
+   "centre": [
+    4.8877915,
+    52.3487655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10727)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

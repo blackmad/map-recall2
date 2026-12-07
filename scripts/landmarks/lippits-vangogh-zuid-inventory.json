@@ -1,0 +1,406 @@
+{
+ "schemaVersion": 1,
+ "id": "lippits-vangogh-zuid",
+ "pand": "0363100012068764",
+ "brief": "scripts/landmarks/lippits-vangogh-zuid-brief.md",
+ "signature": [
+  "vgzuid-risalits",
+  "vgzuid-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 20.6,
+   "centre": [
+    4.8874475,
+    52.3490445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00865",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-windows",
+     "kind": "window-shape",
+     "where": "white three-light (2.65 m) and two-light (1.2 m) windows alternating on three storeys",
+     "approxSizeM": [
+      2.65,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00865",
+     "how": "set-in openings, wide and narrow alternating on a 2.6 m half pitch"
+    },
+    {
+     "id": "vgzuid-risalits",
+     "kind": "tower",
+     "where": "the stair risalits rising a storey over the eaves with hexagonal lights at the half landings",
+     "approxSizeM": [
+      3,
+      12.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00865",
+     "how": "the 3DBAG risalit shells, windows on their faces"
+    },
+    {
+     "id": "vgzuid-eaves",
+     "kind": "other",
+     "where": "a white eaves box over a darker brick band, a pitched anthracite pantile roof with white dormers",
+     "approxSizeM": [
+      30,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00865",
+     "how": "a white box 0.7 m proud along every front; the 3DBAG roofs in pantile grey, white roof boxes over the wide windows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-95",
+   "bearing": 95,
+   "lengthM": 10.5,
+   "centre": [
+    4.8875915,
+    52.34899
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00857",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w1",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00857",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w03-275",
+   "bearing": 275,
+   "lengthM": 8,
+   "centre": [
+    4.88722,
+    52.349286
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-04_05-35-54_03878",
+   "capturedAt": "2024-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w2",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2024-09-04_05-35-54_03878",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 7.2,
+   "centre": [
+    4.8874975,
+    52.348958
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-275",
+   "bearing": 275,
+   "lengthM": 7.1,
+   "centre": [
+    4.887248,
+    52.348999
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-185",
+   "bearing": 185,
+   "lengthM": 7,
+   "centre": [
+    4.8872005,
+    52.3490335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-275",
+   "bearing": 275,
+   "lengthM": 7,
+   "centre": [
+    4.887204,
+    52.3491695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00766",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w3",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00766",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 7,
+   "centre": [
+    4.887295,
+    52.3489645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-185",
+   "bearing": 185,
+   "lengthM": 6.7,
+   "centre": [
+    4.887391,
+    52.3489295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00748",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w4",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00748",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w10-275",
+   "bearing": 275,
+   "lengthM": 6.1,
+   "centre": [
+    4.8871526,
+    52.3490635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00764",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w5",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00764",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w11-275",
+   "bearing": 275,
+   "lengthM": 5.5,
+   "centre": [
+    4.8871915,
+    52.3492265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00768",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w6",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00768",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w12-95",
+   "bearing": 95,
+   "lengthM": 5.2,
+   "centre": [
+    4.887326,
+    52.3492655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00863",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w7",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00863",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w13-95",
+   "bearing": 95,
+   "lengthM": 5.2,
+   "centre": [
+    4.887298,
+    52.3490625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00863",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w8",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00863",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w14-95",
+   "bearing": 95,
+   "lengthM": 4.2,
+   "centre": [
+    4.8873195,
+    52.349112
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00862",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w9",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00862",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  },
+  {
+   "tag": "w15-95",
+   "bearing": 95,
+   "lengthM": 4.2,
+   "centre": [
+    4.8873335,
+    52.349215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00863",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "vgzuid-w10",
+     "kind": "window-shape",
+     "where": "the same front: white set-in windows in red-brown brick, as on w01-5",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00863",
+     "how": "the same front rules as w01-5"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10727)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

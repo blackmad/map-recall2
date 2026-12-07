@@ -1,5 +1,5 @@
 {
-  "toolchain": "8224293cc871f5da3c15b21f9238eaca2f2289ea90c87907050bbb8e2808c357",
+  "toolchain": "ea0257bf33394a72f208a37a6ead589a34253ab2689dfb4495053b8a1e7677b8",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -363,6 +363,11 @@
     "leonardo-rembrandtpark": "584ea71d97e0c7953607479cb3b463cd46d7d852ab1083ed96a17a7b6b061d10",
     "levend-paardenmuseum": "a244129d0cd77d6a5274d619cff3d09420a413f916e677a2876cd9537abf58a8",
     "lieverdje": "e6d8b44dbafd7ec193ce2eb4cf88c831e67c99c80a7151d5682d69055b46543f",
+    "lippits-hilligaert": "5443c9c0d762d8fee81ba8db9bd3b3481c912b323c6726e619440956c8abeadf",
+    "lippits-israelskade": "3a43b947bbcacc200669a2b6ece973e84960773e5f67848d02f7bfa86457173f",
+    "lippits-ruysdaelkade": "0df0929bdc237d82b0d2a1680bc57564e42c1909eea4ad21ac2ab437f1666e88",
+    "lippits-vangogh-noord": "e5f5602ec72e379d7869b68a8532a7f5e6349a7af2d083336818e46fa1403c6b",
+    "lippits-vangogh-zuid": "4bfde688938a26c25f733f4aa38ae943b3a8a73760c541707b05345bc2a4cb64",
     "ljg-synagoge": "521c31968fc2cdc56efdab93fdf690fdfe4ac6bab96eab067b7e4315e142771e",
     "lloyd-hotel": "9fec5dbae04cd5a96b971c8b70adcb5b7b8b3086ed6df92a61368b88e402fa8d",
     "lloyd-prins-hendrikkade-33": "52d501faa5f0b4ca6cc0c2e4cafe6803c14ddcc73f07fdde6d85a30f4a815e26",

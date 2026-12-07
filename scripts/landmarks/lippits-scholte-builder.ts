@@ -1,0 +1,276 @@
+import * as T from 'three';
+import type {BuildingTools} from './cultural-builders';
+import {poly, put, roofHeightAt, slab, type Frame} from './nearbar-kit';
+import {addPolys, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {buildHandBlock, chevronOutline, longBand, roofSlope, type Front, type P2, type Seg, type Win, type Zone} from './hand-block-kit';
+import {outerRuns, type Run, type Shell} from './harmoniehof-builder';
+import {weldTJunctions} from './canal-front-kit';
+import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
+import {fitOn} from './gratama-haga-builder';
+import {cantedBayOn} from './canted-bay-kit';
+import {mansardShell} from './mansard-roof';
+import {courtOf} from './epen-bertelman-builder';
+import israelsSource from './lippits-israelskade-footprints.json';
+import ruysdaelSource from './lippits-ruysdaelkade-footprints.json';
+import hilligaertSource from './lippits-hilligaert-footprints.json';
+import goghNoordSource from './lippits-vangogh-noord-footprints.json';
+import goghZuidSource from './lippits-vangogh-zuid-footprints.json';
+
+/**
+ * M.J.E. Lippits and N.H.W. Scholte's housing complex between the Jozef Israëlskade (Amstelkanaal), the Ruysdaelkade, the Van
+ * Hilligaertstraat and the Pienemanstraat, Amsterdam-Zuid (1922; ordekaart object 10727, orde 1, 128 BAG panden in
+ * artifacts/blocks/candidates.json). An outer ring of four-storey portiek houses round one court, and inside it a C of
+ * three-storey houses round the dead-end Vincent van Goghstraat, which opens onto the Pienemanstraat. Split per front on the
+ * whole complex's frame (block-complex-prepare --complex --surface-pand --party=shell), the 52 court sheds left with the tiles:
+ *  - lippits-israelskade: the kade front, Jozef Israëlskade 6-20, and the Pienemanstraat 68-86 corner (15 panden);
+ *  - lippits-ruysdaelkade: Ruysdaelkade 255-271 and the chamfered Jozef Israëlskade 1-5 corner (14);
+ *  - lippits-hilligaert: Van Hilligaertstraat 4-42 and Pienemanstraat 2-12 (21);
+ *  - lippits-vangogh-noord / -zuid: the Vincent van Goghstraat's odd (11) and even (15) sides with their Pienemanstraat corners.
+ * J. Stuyt's blocks east of the Pienemanstraat (stuyt-israels-builder.ts) are not touched.
+ *
+ * Read off the rectified Gemeente Amsterdam panoramas (CC BY 4.0, 50 px/m) recording_2025-07-15_12-19-22 (brief crops
+ * lippits-israelskade w02-185 _00739, w03-185 _00742, w10-183 _00731; lippits-ruysdaelkade w06-275, w12-275; lippits-hilligaert
+ * w02-95; lippits-vangogh-noord w14-185), heights scaled to the 3DBAG eaves:
+ *  - outer ring: red-brown brick, four storeys of white three-light windows 2.6 m wide (ground 1.0-2.7, then 3.95-5.65,
+ *    7.0-8.7, 9.9-11.65 m), a band of darker patterned brick under a deep white eaves box at 12.6 m, an anthracite pantile roof
+ *    with flat white roof boxes over the window pairs;
+ *  - the portiek, every second pand seam (the houses mirrored in pairs; 3DBAG draws it as a shallow V on the front): a double
+ *    brick stair rising from both sides to a platform at 2.75 m with a brick parapet, two dark green doors under the platform, a pair of canted oriels side by side on corbels from 5.8 m to the eaves over it, an upright hexagonal
+ *    stair light under each oriel;
+ *  - inner street: three storeys (ground 1.15-2.75, 4.1-5.7, 7.05-8.75 m) under the white eaves at 9.6 m and a pitched pantile
+ *    roof with white dormers; the stair risalits rise a storey higher, hexagonal lights at the half landings.
+ * Not modelled: the upper door on the platform (it stands in the apex of 3DBAG's V, where no one wall can host it), the dentil pattern (a flat dark band), the iron hoist rods of the roof boxes, the parapet's square holes,
+ * downpipes, house numbers, letterboxes, ivy, the court sides (no public view: a plain grid).
+ */
+const C = {brick: 'brick', band: 'greyBrick', concrete: 'concrete', frame: 'frame', door: 'dark', eaves: 'stone', roof: 'slate', flat: 'blue', glass: 'glass'} as const satisfies Record<string, Col>;
+const WIN = (o: Partial<OpenOpts>): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.06, frame: C.frame, ...o});
+
+type Style = {name: 'outer' | 'inner'; ground: [number, number]; rows: [number, number][]; eaves: number};
+const OUTER: Style = {name: 'outer', ground: [1.0, 2.7], rows: [[3.95, 5.65], [7.0, 8.7], [9.9, 11.65]], eaves: 12.6};
+const INNER: Style = {name: 'inner', ground: [1.15, 2.75], rows: [[4.1, 5.7], [7.05, 8.75]], eaves: 9.6};
+/** The portiek group about its axis: platform, door heights, oriels. */
+const PORCH = {platform: 2.75, parapet: 0.85, platW: 3.0, platD: 1.3, flight: [1.5, 3.9] as [number, number], oriel: {at: 0.85, base: 1.6, front: 0.9, out: 0.45, y0: 5.8}};
+const WIDE = 2.6;
+
+type Extra = (b: BuildingTools, F: FR) => void;
+const unit = (r: Run): P2 => [(r.b[0] - r.a[0]) / r.len, (r.b[1] - r.a[1]) / r.len];
+const dot = (a: P2, b: P2) => a[0] * b[0] + a[1] * b[1];
+
+/**
+ * The portiek axes: the apex of every shallow V on the front (two runs of 0.9-1.9 m meeting at a point, each turned 4-25 degrees
+ * off the runs either side of the V, which are parallel), with the front's normal and tangent there.
+ */
+export function porchAxes(runs: Run[]): {p: P2; n: P2; t: P2}[] {
+  const out: {p: P2; n: P2; t: P2}[] = [];
+  const short = (r: Run) => r.len >= 0.9 && r.len <= 1.9;
+  const near = (p: P2, q: P2) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.12;
+  for (const L of runs) {
+    if (!short(L)) continue;
+    const R = runs.find(r => r !== L && short(r) && near(L.b, r.a));
+    if (!R) continue;
+    const before = runs.find(r => r !== L && r.len >= 2 && near(r.b, L.a)), after = runs.find(r => r !== R && r.len >= 2 && near(R.b, r.a));
+    if (!before || !after || dot(before.n, after.n) < 0.995) continue;
+    const dl = dot(L.n, before.n), dr = dot(R.n, before.n);
+    if (dl > 0.9976 || dr > 0.9976 || dl < 0.9 || dr < 0.9) continue;
+    out.push({p: L.b, n: before.n, t: unit(before)});
+  }
+  return out;
+}
+
+/**
+ * Window axes along a flat run of `len` m: wide windows on a 3.5 m pitch centred in what is left once `clear0`/`clear1` m are
+ * kept at the ends (a portiek's stair flight and oriel stand there); one centred window when only one fits; none under 2.9 m.
+ */
+export function slabAxes(len: number, clear0: number, clear1: number, pitch = 3.5, w = WIDE): number[] {
+  const room = len - clear0 - clear1;
+  if (room < w + 0.3) return [];
+  const n = Math.max(1, Math.floor((room - w) / pitch) + 1), c = clear0 + room / 2;
+  return Array.from({length: n}, (_, k) => c + (k - (n - 1) / 2) * pitch);
+}
+
+/** The upright hexagonal stair light: a set-in pane in a white hexagon frame 6 cm proud. */
+function hexLight(wins: Win[], extras: Extra[], s: number, yc: number, W = 0.6, H = 0.8) {
+  wins.push({s, w: 0.34, y: [yc - 0.24, yc + 0.24], o: {depth: 0.18, frame: C.frame, edge: 0, back: C.glass}});
+  extras.push((b, F) => {
+    const sh = new T.Shape(chevronOutline(W, H, 0.2).map(([x, y]) => new T.Vector2(x, y)));
+    sh.holes.push(new T.Path([[-0.17, -0.24], [0.17, -0.24], [0.17, 0.24], [-0.17, 0.24]].map(([x, y]) => new T.Vector2(x, y)).reverse()));
+    put(b, F.f, new T.ExtrudeGeometry(sh, {depth: 0.06, bevelEnabled: false}), s, yc, 0, C.frame);
+  });
+}
+
+/** A flat white roof box (dakopbouw) over a window pair: front `out` behind the wall plane, cheeks and a flat cap back into the roof. */
+function roofBox(b: BuildingTools, F: FR, src: Shell, t: number, w: number) {
+  const o0 = -1.2, o1 = -3.4, at = (o: number) => [F.f.origin[0] + F.f.tangent[0] * t + F.f.n[0] * o, F.f.origin[1] + F.f.tangent[1] * t + F.f.n[1] * o];
+  const yF = roofHeightAt(src.surfaces as never, at(o0)[0], at(o0)[1]), yB = roofHeightAt(src.surfaces as never, at(o1)[0], at(o1)[1]);
+  if (yF === null || yB === null || yB - yF < 1.95) return;
+  // only where the roof is one plane across the box's width (not over a hip, where its front ran through the next roof face)
+  const hAt = (dt: number, o: number) => roofHeightAt(src.surfaces as never, F.f.origin[0] + F.f.tangent[0] * (t + dt) + F.f.n[0] * o, F.f.origin[1] + F.f.tangent[1] * (t + dt) + F.f.n[1] * o);
+  for (const [o, y] of [[o0, yF], [o1, yB]] as const) for (const dt of [-w / 2 - 0.1, w / 2 + 0.1]) { const h = hAt(dt, o); if (h === null || Math.abs(h - y) > 0.2) return; }
+  const y0 = yF - 0.2, y1 = yF + 1.6, t0 = t - w / 2, t1 = t + w / 2, g0 = t0 + 0.2, g1 = t1 - 0.2, gy0 = y0 + 0.4, gy1 = y1 - 0.2, oG = o0 - 0.08;
+  addPolys(b, F.f, [
+    {pts: [[t0, y0, o0], [t1, y0, o0], [t1, gy0, o0], [t0, gy0, o0]]},
+    {pts: [[t0, gy0, o0], [g0, gy0, o0], [g0, gy1, o0], [t0, gy1, o0]]},
+    {pts: [[g1, gy0, o0], [t1, gy0, o0], [t1, gy1, o0], [g1, gy1, o0]]},
+    {pts: [[t0, gy1, o0], [t1, gy1, o0], [t1, y1, o0], [t0, y1, o0]]},
+    {pts: [[t0, y0, o1], [t0, y0, o0], [t0, y1, o0], [t0, y1, o1]]},
+    {pts: [[t1, y0, o0], [t1, y0, o1], [t1, y1, o1], [t1, y1, o0]]},
+    {pts: [[t0 - 0.06, y1, o0 + 0.1], [t1 + 0.06, y1, o0 + 0.1], [t1 + 0.06, y1, o1], [t0 - 0.06, y1, o1]].map(p => [p[0], p[1] + 0.12, p[2]]) as [number, number, number][]},
+    {pts: [[t0 - 0.06, y1, o0 + 0.1], [t1 + 0.06, y1, o0 + 0.1], [t1 + 0.06, y1 + 0.12, o0 + 0.1], [t0 - 0.06, y1 + 0.12, o0 + 0.1]]},
+    {pts: [[g0, gy0, oG], [g0, gy0, o0], [g0, gy1, o0], [g0, gy1, oG]]},
+    {pts: [[g1, gy0, o0], [g1, gy0, oG], [g1, gy1, oG], [g1, gy1, o0]]},
+    {pts: [[g0, gy0, o0], [g0, gy0, oG], [g1, gy0, oG], [g1, gy0, o0]]},
+    {pts: [[g0, gy1, oG], [g0, gy1, o0], [g1, gy1, o0], [g1, gy1, oG]]},
+  ], C.eaves);
+  addPolys(b, F.f, [{pts: [[g0, gy0, oG], [g1, gy0, oG], [g1, gy1, oG], [g0, gy1, oG]]}], C.glass);
+  for (const x of [t - w / 6, t + w / 6]) slab(b, F.f, x, gy0, 0.06, gy1 - gy0, 0.05, C.eaves, oG - 0.0);
+}
+
+/** The portiek group drawn in the front frame at its axis (t = 0): platform, parapet, stair flights, oriels on corbels. */
+function porchGroup(b: BuildingTools, f: Frame, st: Style) {
+  const P = PORCH, top = P.platform;
+  slab(b, f, 0, top - 0.3, P.platW, 0.3, P.platD, C.concrete);
+  slab(b, f, 0, top, P.platW, P.parapet, 0.25, C.brick, P.platD - 0.25);
+  for (const sg of [-1, 1]) {
+    // the flight: a brick mass under its sloping parapet, from the pavement at the outer end to the platform
+    const [a, c] = P.flight;
+    poly(b, f, 0, 0, (sg > 0 ? [[a, 0], [c, 0], [c, P.parapet], [a, top + P.parapet]] : [[-c, 0], [-a, 0], [-a, top + P.parapet], [-c, P.parapet]]) as [number, number][], 1.35, C.brick, -0.25);
+    slab(b, f, sg * (P.platW / 2 - 0.15), 0, 0.3, top - 0.3, P.platD, C.brick);
+    // the light concrete coping along the flight's sloping parapet
+    poly(b, f, 0, 0, (sg > 0 ? [[a, top + P.parapet], [c, P.parapet], [c, P.parapet + 0.1], [a, top + P.parapet + 0.1]] : [[-c, P.parapet], [-a, top + P.parapet], [-a, top + P.parapet + 0.1], [-c, P.parapet + 0.1]]) as [number, number][], 0.34, C.concrete, 0.8);
+  }
+  for (const sg of [-1, 1]) cantedBayOn(b, f, {plan: {t: sg * P.oriel.at, base: P.oriel.base, front: P.oriel.front, out: P.oriel.out}, body: [P.oriel.y0, st.eaves - 0.35],
+    windows: st.rows.slice(1).map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, margin: 0.14, out: 0.02})),
+    bands: [{y: P.oriel.y0 - 0.12, h: 0.14, d: 0.06, colour: C.concrete}],
+    corbel: {y0: P.oriel.y0 - 0.35, foot: 0.3, colour: C.brick}, colours: {wall: C.brick, trim: C.concrete, glass: C.glass, frame: C.frame}});
+}
+
+type Made = {F: Front; boxes: number[]};
+function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boolean]): Made {
+  const u = unit(e);
+  const pieces = (e.pieces ?? []).map(([p, q, h]) => {
+    const [s0, s1] = [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y);
+    return {p: s0, q: s1, h};
+  }).filter(pc => pc.q - pc.p >= 0.3).sort((x, y) => x.p - y.p);
+  const wins: Win[] = [], extras: Extra[] = [], boxes: number[] = [];
+  const L = e.len, top = pieces.length ? Math.min(...pieces.map(pc => pc.h)) : st.eaves;
+  const putWin = (s: number, w: number, y: [number, number], o: OpenOpts, slide = 0.4) => {
+    const f = fitOn(pieces, s, w, slide);
+    if (!f || y[1] > pieces[f.k].h - 0.3) return null;
+    if (wins.some(o2 => Math.abs(o2.s - f.s) < (o2.w + w) / 2 + 0.05 && o2.y[0] < y[1] && o2.y[1] > y[0])) return null;
+    wins.push({s: f.s, w, y, o});
+    return f.s;
+  };
+  if (L < 1.9 && axes.length) {
+    // a half of a portiek's V: a ground door under the platform
+    putWin(axes[0], 0.9, [0.05, 2.2], {depth: 0.25, edge: 0.07, frame: C.frame, back: C.door, bars: [1.75]}, 0.2);
+    const hw: Win[] = [], he: Extra[] = [];
+    hexLight(hw, he, axes[0], 4.95);
+    if (putWin(hw[0].s, hw[0].w, hw[0].y, hw[0].o!, 0.15) !== null) extras.push(...he.map((x): Extra => (b, F) => x(b, F)));
+  } else if (st.name === 'outer' && L >= 3) {
+    const c0 = ends[0] ? PORCH.flight[1] - 1.3 : 0.5, c1 = ends[1] ? PORCH.flight[1] - 1.3 : 0.5;
+    for (const s of slabAxes(L, c0, c1)) {
+      const at = putWin(s, WIDE, st.ground, WIN({cols: 3}));
+      for (const y of st.rows) putWin(s, WIDE, y, WIN({cols: 3, bars: [0.7 * (y[1] - y[0])]}));
+      if (at !== null) boxes.push(at);
+    }
+  } else if (st.name === 'inner' && L >= 2.2) {
+    // wide and narrow windows alternating on a 2.6 m half pitch (w14-185: 2.65 and 1.2 m)
+    const n = Math.max(1, Math.round((L - 0.6) / 2.6));
+    for (let k = 0; k < n; k++) {
+      const s = (k + 0.5) * L / n, w = k % 2 === 0 && L / n >= 2.9 ? WIDE : 1.2;
+      putWin(s, w, st.ground, WIN({cols: w > 2 ? 3 : 2}));
+      for (const y of st.rows) putWin(s, w, y, WIN({cols: w > 2 ? 3 : 2, bars: [0.7 * (y[1] - y[0])]}));
+      if (k % 2 === 0 && L >= 4 && s > 2.5 && s < L - 2.5 && top < 10.5) boxes.push(s);
+    }
+  } else if (L >= 1.4) {
+    const s = L / 2;
+    for (const y of [st.ground, ...st.rows]) putWin(s, Math.min(1.0, L - 0.4), y, WIN({cols: 1}));
+  }
+  extras.push((b, F) => {
+    longBand(b, F, 0.02, L - 0.02, top - 0.75, top - 0.4, 0.05, C.band);  // the patterned brick band under the eaves
+    longBand(b, F, 0.02, L - 0.02, top - 0.4, top + 0.04, 0.7, C.eaves);  // the deep white eaves box
+  });
+  const segs: Seg[] = [{s: [0, L], bands: [[99, C.brick]], wins}];
+  return {F: {tag: `l${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true, segs, extra: (b, F) => extras.forEach(x => x(b, F))}, boxes};
+}
+
+/** Court sides (gardens and sheds, no public view): a plain grid on the style's storeys. */
+const court = (st: Style, yt: number): Zone => ({
+  bands: [[99, C.brick]],
+  rows: [st.ground, ...st.rows].filter(y => y[1] < yt - 0.4).map(y => ({y, pitch: 3.0, w: 1.4, o: {depth: 0.16, frame: C.frame, edge: 0.06, cols: 2}})),
+});
+
+type Src = Shell & {complexRings: number[][][]; complexBagIds: string[]; bagId: string; extraBagIds: string[]};
+function inRing(ring: number[][], x: number, z: number): boolean {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i], [xj, zj] = ring[j];
+    if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c;
+  }
+  return c;
+}
+function segDist(x: number, z: number, a: number[], b: number[]) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2));
+  return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz);
+}
+
+/** The outer ring's roof drawn whole (mansard-roof.ts): one eaves line, an anthracite slope 3.2 m deep up to a deck at 16.2 m (smoothed 2.5 m, so the court-side jogs do not raise hips). */
+const OUTER_ROOF = {eaves: 12.6, top: 16.2, depth: 3.2, smooth: 2.5};
+
+function prepare(raw: Src, st: Style): Shell {
+  const feet = raw.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
+  const split = feet.map(f => splitSteppedWalls([f] as never)), pandOf = split.flatMap((l, i) => l.map(() => raw.surfacePand[i]));
+  let surfaces = snapAcrossPands(split.flat() as never, pandOf) as Shell['surfaces'], pands = pandOf;
+  if (st.name === 'outer') {
+    const own = new Set([raw.bagId, ...raw.extraBagIds]);
+    const segs = raw.complexRings.filter((_, k) => !own.has(raw.complexBagIds[k])).flatMap(r => r.map((p, i) => [p, r[(i + 1) % r.length]]));
+    const isSeam = (a: number[], b: number[]) => segs.some(([p, q]) => segDist(a[0], a[2], p, q) < 0.3 && segDist(b[0], b[2], p, q) < 0.3);
+    const r = mansardShell(surfaces as never, pands, {...OUTER_ROOF, isSeam});
+    surfaces = r.surfaces as never; pands = r.pands;
+  }
+  return {...raw, surfacePand: pands, surfaces: weldTJunctions(surfaces as never) as never, groundsNAP: undefined};
+}
+
+/**
+ * Walls left plain (a native x, z point within 0.8 m of the wall, by the part's first pand): on lippits-vangogh-noord the west
+ * end behind Vincent van Goghstraat 3, where two 3DBAG faces stand a few centimetres apart on two planes and the openings
+ * gate reads the upper windows' frames as behind the wall. It faces the court garden (w01-185), not the street.
+ */
+const PLAIN_HOLDOUTS: Record<string, [number, number][]> = {[String((goghNoordSource as {bagId: string}).bagId)]: [[-7.8, -9.5], [-7.42, -7.07]]};
+
+function build(b: BuildingTools, raw: Src, st: Style) {
+  const holds = PLAIN_HOLDOUTS[raw.bagId] ?? [];
+  const src = prepare(raw, st);
+  const all = raw.complexRings, ownIds = new Set([raw.bagId, ...raw.extraBagIds]);
+  const isCourt = courtOf(all);
+  const inOther = (x: number, z: number) => all.some((r, k) => !ownIds.has(raw.complexBagIds[k]) && inRing(r, x, z));
+  const runs = outerRuns({...src, nativeRings: all} as never, isCourt).filter(e => e.len >= 0.8 && !inOther((e.a[0] + e.b[0]) / 2 + e.n[0] * 0.3, (e.a[1] + e.b[1]) / 2 + e.n[1] * 0.3) && !holds.some(([hx, hz]) => segDist(hx, hz, e.a, e.b) < 0.8));
+  const axes = st.name === 'outer' ? porchAxes(runs) : [];
+  const near = (p: P2) => axes.some(a => Math.hypot(a.p[0] - p[0], a.p[1] - p[1]) < 1.6);
+  const made = runs.map((e, i) => {
+    const u = unit(e), local = axes.filter(a => Math.hypot(a.p[0] - e.a[0], a.p[1] - e.a[1]) < 0.15 || Math.hypot(a.p[0] - e.b[0], a.p[1] - e.b[1]) < 0.15)
+      .map(a => { const s = (a.p[0] - e.a[0]) * u[0] + (a.p[1] - e.a[1]) * u[1]; return s < e.len / 2 ? Math.max(0.6, s + 0.7) : Math.min(e.len - 0.6, s - 0.7); });
+    return front(st, i, e, local, [near(e.a), near(e.b)]);
+  });
+  buildHandBlock(b, {
+    src, fronts: made.map(m => m.F), wall: C.brick, roof: C.roof, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
+    gridDefaults: {depth: 0.16, edge: 0.06, frame: C.frame},
+    roofFor: s => (roofSlope(s) < 0.1 ? C.flat : C.roof),
+    // every wall no front owns (court sides, risalit cheeks, ends) takes the style's own storeys, never the kit's inferred grid
+    zoned: w => (w.yt - w.yb > 5 && w.len > 3.0 && w.yb < 1 ? court(st, w.yt) : null),
+    plain: w => w.yt - w.yb < 2.5 || w.len < 2.2 || holds.some(([hx, hz]) => segDist(hx, hz, [w.cx + w.n[1] * w.len / 2, w.cz - w.n[0] * w.len / 2], [w.cx - w.n[1] * w.len / 2, w.cz + w.n[0] * w.len / 2]) < 0.8) || inOther(w.cx + w.n[0] * 0.3, w.cz + w.n[1] * 0.3),
+  });
+  for (const a of axes) porchGroup(b, {origin: a.p, tangent: a.t, n: a.n}, st);
+  made.forEach(({F, boxes}) => {
+    const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
+    const FR: FR = {f: {origin: F.a, tangent: u, n: F.n}, len: L};
+    for (const s of boxes) roofBox(b, FR, src, s, st.name === 'outer' ? 2.5 : 1.4);
+  });
+}
+
+const part = (s: unknown) => s as Src;
+export const buildLippitsIsraelskade = (_w: number, _d: number, b: BuildingTools) => build(b, part(israelsSource), OUTER);
+export const buildLippitsRuysdaelkade = (_w: number, _d: number, b: BuildingTools) => build(b, part(ruysdaelSource), OUTER);
+export const buildLippitsHilligaert = (_w: number, _d: number, b: BuildingTools) => build(b, part(hilligaertSource), OUTER);
+export const buildLippitsVangoghNoord = (_w: number, _d: number, b: BuildingTools) => build(b, part(goghNoordSource), INNER);
+export const buildLippitsVangoghZuid = (_w: number, _d: number, b: BuildingTools) => build(b, part(goghZuidSource), INNER);
