@@ -1,0 +1,388 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-lastmankade",
+ "pand": "0363100012120157",
+ "brief": "scripts/landmarks/epen-lastmankade-brief.md",
+ "signature": [
+  "last-roof",
+  "last-doors",
+  "last-corners",
+  "last-ground"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 46,
+   "centre": [
+    4.8604485,
+    52.3495005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01440",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-125",
+   "bearing": 125,
+   "lengthM": 21.8,
+   "centre": [
+    4.8601265,
+    52.3492185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01447",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "last-doors",
+     "kind": "window-shape",
+     "where": "dark green glazed doors grouped two or three at each party line in a dark-brick surround, under a narrow two-light window on each storey",
+     "approxSizeM": [
+      1.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "layout1926: one 1.85 m two-leaf door opening at every interior pand seam, a 1.15 m two-light window over it on each storey, a dark-brick surround (jambs and head, 3 cm proud)",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-windows",
+     "kind": "window-shape",
+     "where": "cream windows, a wide one with ladder-divided side lights at each house middle on every storey",
+     "approxSizeM": [
+      1.95,
+      1.55
+     ],
+     "plan": "simplified",
+     "how": "one 1.95 m three-light opening per house middle per storey; the ladder side lights read as the outer lights",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-ground",
+     "kind": "other",
+     "where": "the ground storey in darker brick",
+     "approxSizeM": [
+      30,
+      2.45
+     ],
+     "plan": "modelled",
+     "how": "groundBand 2.45 m in the dark plinth brick",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-roof",
+     "kind": "other",
+     "where": "saddle roofs of red pantiles behind a thin eaves gutter, three storeys of wall",
+     "approxSizeM": [
+      30,
+      3.5
+     ],
+     "plan": "modelled",
+     "how": "3DBAG roof planes in the measured tile colour, the kit eaves band at the wall head",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-corners",
+     "kind": "other",
+     "where": "bowed corners carrying the eaves round",
+     "approxSizeM": [
+      6,
+      8.4
+     ],
+     "plan": "modelled",
+     "how": "from the 3DBAG outline: each facet a run with one window per storey",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-chimneys",
+     "kind": "other",
+     "where": "brick chimneys at regular intervals on the street slope near the eaves",
+     "approxSizeM": [
+      0.6,
+      1.6
+     ],
+     "plan": "simplified",
+     "how": "chimneys1926: one 0.6 x 0.5 m stack per house 1.4 m in from its longest street edge, capped",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-lintels",
+     "kind": "other",
+     "where": "brick soldier lintels over the windows and dark brick sills",
+     "approxSizeM": [
+      1.9,
+      0.2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a brick course; the reveal shadow carries the opening"
+     },
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    },
+    {
+     "id": "last-arch",
+     "kind": "window-shape",
+     "where": "round-arched portiek heads over the door groups on the short sides",
+     "approxSizeM": [
+      2.3,
+      1.2
+     ],
+     "plan": "simplified",
+     "how": "decor1926: a dark-brick half-ring over the door surround on fronts facing 20-50 and 200-230 degrees",
+     "seenIn": "recording_2025-07-30_07-40-42_01447"
+    }
+   ]
+  },
+  {
+   "tag": "w03-127",
+   "bearing": 127,
+   "lengthM": 18.1,
+   "centre": [
+    4.8599579,
+    52.3490675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01451",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-305",
+   "bearing": 305,
+   "lengthM": 10,
+   "centre": [
+    4.8598939,
+    52.3491419
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01097",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-35",
+   "bearing": 35,
+   "lengthM": 8.9,
+   "centre": [
+    4.8605885,
+    52.349693
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01431",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-215",
+   "bearing": 215,
+   "lengthM": 8.6,
+   "centre": [
+    4.8598275,
+    52.349024
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01091",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-305",
+   "bearing": 305,
+   "lengthM": 8.4,
+   "centre": [
+    4.8604245,
+    52.349619
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000138",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-305",
+   "bearing": 305,
+   "lengthM": 8.4,
+   "centre": [
+    4.860314,
+    52.349522
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000135",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-305",
+   "bearing": 305,
+   "lengthM": 8.4,
+   "centre": [
+    4.860203,
+    52.349425
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000132",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-306",
+   "bearing": 306,
+   "lengthM": 8.3,
+   "centre": [
+    4.8600925,
+    52.3493285
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000130",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-305",
+   "bearing": 305,
+   "lengthM": 4.9,
+   "centre": [
+    4.8602465,
+    52.349479
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000134",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-305",
+   "bearing": 305,
+   "lengthM": 4.8,
+   "centre": [
+    4.860136,
+    52.349382
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000131",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-305",
+   "bearing": 305,
+   "lengthM": 4.8,
+   "centre": [
+    4.860357,
+    52.3495755
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000136",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-305",
+   "bearing": 305,
+   "lengthM": 4.8,
+   "centre": [
+    4.85997,
+    52.3492365
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000127",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-305",
+   "bearing": 305,
+   "lengthM": 4.7,
+   "centre": [
+    4.860468,
+    52.3496725
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000139",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-306",
+   "bearing": 306,
+   "lengthM": 4.2,
+   "centre": [
+    4.859944,
+    52.3491985
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000127",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-305",
+   "bearing": 305,
+   "lengthM": 4.2,
+   "centre": [
+    4.8605175,
+    52.3497005
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000140",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-305",
+   "bearing": 305,
+   "lengthM": 4.2,
+   "centre": [
+    4.8600194,
+    52.3492645
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_000128",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10179)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 504924",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/504924",
+   "licence": "CC0"
+  }
+ ]
+}

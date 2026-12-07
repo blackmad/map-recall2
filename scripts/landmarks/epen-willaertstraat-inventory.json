@@ -1,0 +1,288 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-willaertstraat",
+ "pand": "0363100012076438",
+ "brief": "scripts/landmarks/epen-willaertstraat-brief.md",
+ "signature": [
+  "will-portiek",
+  "will-bays",
+  "will-lanterns",
+  "will-coping"
+ ],
+ "walls": [
+  {
+   "tag": "w01-35",
+   "bearing": 35,
+   "lengthM": 9.7,
+   "centre": [
+    4.8585675,
+    52.34877
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00866",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 9.3,
+   "centre": [
+    4.858039,
+    52.3485565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00658",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 9.1,
+   "centre": [
+    4.858217,
+    52.34856
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00901",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-359",
+   "bearing": 359,
+   "lengthM": 8,
+   "centre": [
+    4.858213,
+    52.348646
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-305",
+   "bearing": 305,
+   "lengthM": 7.9,
+   "centre": [
+    4.8583852,
+    52.3486723
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-125",
+   "bearing": 125,
+   "lengthM": 7.3,
+   "centre": [
+    4.8584495,
+    52.34859
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00897",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-305",
+   "bearing": 305,
+   "lengthM": 6.9,
+   "centre": [
+    4.858458,
+    52.3487505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-358",
+   "bearing": 358,
+   "lengthM": 6.3,
+   "centre": [
+    4.8581079,
+    52.348638
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00669",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-179",
+   "bearing": 179,
+   "lengthM": 6.3,
+   "centre": [
+    4.858373,
+    52.3485625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00900",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-358",
+   "bearing": 358,
+   "lengthM": 5.5,
+   "centre": [
+    4.858312,
+    52.348642
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-125",
+   "bearing": 125,
+   "lengthM": 5,
+   "centre": [
+    4.858525,
+    52.3486565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00895",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "will-portiek",
+     "kind": "window-shape",
+     "where": "the portieken: paired dark doors at each party line in a recess between canted bays, narrow stair lights half a storey between the window rows above them",
+     "approxSizeM": [
+      3.4,
+      13.5
+     ],
+     "plan": "modelled",
+     "how": "portiekLayout (as the Bertelmanplein block): a door pair 2.3 m apart astride every interior pand seam, each under stairLights 0.62 x 1.5 m",
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-casements",
+     "kind": "window-shape",
+     "where": "cream casements set in on five rows, the top row shorter",
+     "approxSizeM": [
+      1.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "how": "set-in three-light openings on a centred 2.4 m grid with 16 cm reveals; canted bay facets take one window each",
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-bays",
+     "kind": "other",
+     "where": "canted bays rising from the ground through all five storeys",
+     "approxSizeM": [
+      3,
+      15
+     ],
+     "plan": "modelled",
+     "how": "from the 3DBAG outline: each facet a run with one window per storey",
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-lanterns",
+     "kind": "lamp",
+     "where": "six-sided dark iron lanterns, elongated with pointed ends, flat on the wall over each portiek door",
+     "approxSizeM": [
+      0.36,
+      0.8
+     ],
+     "plan": "modelled",
+     "how": "hexLantern: a six-sided prism with cone ends, 0.36 x 0.8 m, centred 3.75 m up over each kept door",
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-coping",
+     "kind": "other",
+     "where": "the parapet under a red tiled coping, flat roof behind",
+     "approxSizeM": [
+      30,
+      0.5
+     ],
+     "plan": "modelled",
+     "how": "the flats kit soldier band and coping in the tile colour; 3DBAG flat decks",
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-chimneys",
+     "kind": "other",
+     "where": "brick chimney stacks over the parapet",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "how": "one stack per pand at its centroid (positions not surveyed)",
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-vents",
+     "kind": "other",
+     "where": "small dark square vents (about 0.3 m) on the canted bays beside the windows",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m dark squares; drawn they would be flat stickers"
+     },
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    },
+    {
+     "id": "will-gate",
+     "kind": "window-shape",
+     "where": "round-arched gateway to the court at ground level",
+     "approxSizeM": [
+      2.5,
+      3.2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "seen only through trees in w03-179 and w09-179; the 3DBAG wall is unbroken there, the opening position not measurable"
+     },
+     "seenIn": "recording_2025-07-30_07-40-42_00895"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10182)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

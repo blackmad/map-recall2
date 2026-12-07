@@ -9,6 +9,12 @@ import {type Run, type Shell} from './harmoniehof-builder';
 import krusemanSource from './epen-krusemanstraat-footprints.json';
 import bertelmanstraatSource from './epen-bertelmanstraat-footprints.json';
 import bertelmanpleinSource from './epen-bertelmanplein-footprints.json';
+import amstelveenSource from './epen-amstelveenseweg-footprints.json';
+import kochSource from './epen-bernard-kochstraat-footprints.json';
+import willaertSource from './epen-willaertstraat-footprints.json';
+import lastmanSource from './epen-lastmankade-footprints.json';
+import desPresSource from './epen-des-presstraat-footprints.json';
+import pleinWestSource from './epen-bertelmanplein-west-footprints.json';
 
 /**
  * J.C. van Epen's housing block round the Bertelmanplein (Amsterdam-Zuid, Hoofddorppleinbuurt/Bertelmanpleinbuurt; ordekaart
@@ -112,14 +118,15 @@ const seams = (src: unknown): number[][][] => {
   return (s.complexRings ?? []).filter(r => !own.has(JSON.stringify(r)));
 };
 
-const style = (tag: string, src: unknown, canopy: boolean): Style => {
+type Decor = NonNullable<Style['decor']>;
+const style = (tag: string, src: unknown, canopy: boolean, dec?: Decor, extra?: Partial<Style>): Style => {
   const court = courtOf((src as {complexRings: number[][][]}).complexRings);
   return {
     tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'concrete',
     pitch: 2.4, winW: 1.6, cols: 3, groundW: 1.6, rows: ROWS, towers: [], lean: true, winDepth: 0.16, winEdge: 0.08, facetMin: 1.3,
     stairBay: stairLights('frame'), door: {w: 1.0, cols: 1, back: 'dark', y: [0.15, 2.3]}, straddle: true,
-    layout: (e: Run, s: number[]) => portiekLayout(e, s), decor: decor(canopy), roofFor: () => 'concrete',
-    seam: seams(src), isCourt: court,
+    layout: (e: Run, s: number[]) => portiekLayout(e, s), decor: dec ?? decor(canopy), roofFor: () => 'concrete',
+    seam: seams(src), isCourt: court, ...extra,
   };
 };
 
@@ -147,3 +154,174 @@ const make = (tag: string, raw: unknown, canopy: boolean) => (_w: number, _d: nu
 export const buildEpenKrusemanstraat = make('k', krusemanSource, true);
 export const buildEpenBertelmanstraat = make('s', bertelmanstraatSource, true);
 export const buildEpenBertelmanplein = make('p', bertelmanpleinSource, false);
+
+/* ---------------------------------------------------------------------------------------------------------------------------
+ * Lane blocks-epen-bertelman2-20261207: the two Van Epen complexes beside the Bertelmanplein block. Everything below is new;
+ * the three 1921 models above draw unchanged (their decor is the default of `style`).
+ * ------------------------------------------------------------------------------------------------------------------------- */
+
+/** The compass bearing (degrees from north, clockwise) of a front's outward normal. */
+const bearingOf = (F: FR) => (Math.atan2(F.f.n[0], -F.f.n[1]) * 180 / Math.PI + 360) % 360;
+
+/**
+ * Van Epen's six-sided iron lantern hung flat on the wall over each portiek door of ordekaart 10182 (Amstelveenseweg w16-269,
+ * w19-268: a pair over the paired doors, standing on the canopy; Bertelmanstraat w11-125: over the doors, no canopy): a dark
+ * elongated hexagonal lamp 0.36 m wide and 0.8 m tall, its pointed ends tapering over 0.18 m, centred 3.75 m up, 12 cm off
+ * the wall on a short bracket.
+ */
+export function hexLantern(b: BuildingTools, F: FR, s: number, yc: number) {
+  const W = 0.36, H = 0.8, t = 0.18;
+  put(b, F.f, new T.CylinderGeometry(W / 2, W / 2, H - 2 * t, 6).translate(0, -(H - 2 * t) / 2, 0), s, yc + (H - 2 * t) / 2, 0.14, 'dark');
+  put(b, F.f, new T.ConeGeometry(W / 2, t, 6).translate(0, t / 2, 0), s, yc + H / 2 - t, 0.14, 'dark');
+  put(b, F.f, new T.ConeGeometry(W / 2, t, 6).rotateX(Math.PI).translate(0, -t / 2, 0), s, yc - H / 2 + t, 0.14, 'dark');
+  slab(b, F.f, s, yc + H / 2 - 0.05, 0.05, 0.05, 0.16, 'dark');
+}
+
+/**
+ * The 1921 complex 10182's door parts: the hexagonal lantern over every kept door, and on the Amstelveenseweg front (facing
+ * west, 255-285 degrees; w14-269 to w21-270) the thin flat canopy over each door pair, as on the Bertelmanplein block's
+ * south-east fronts (3.6 m wide, 0.6 m deep, its top at 2.7 m). The Bertelmanstraat and Willaertstraat doors have none
+ * (w11-125, w06-125).
+ */
+const decor1921 = (b: BuildingTools, F: FR, at: {len: number; doors: number[]; kept: Set<number>}) => {
+  const br = bearingOf(F), canopied = br > 255 && br < 285;
+  for (const d of at.doors) {
+    const right = at.doors.find(o => Math.abs(o - d - PAIR) < 0.05);
+    if (canopied && right !== undefined && at.kept.has(Math.round(d * 100)) && at.kept.has(Math.round(right * 100))) slab(b, F.f, d + PAIR / 2, 2.55, 3.6, 0.15, 0.6, 'stone');
+    if (at.kept.has(Math.round(d * 100)) && d > 0.4 && d < at.len - 0.4) hexLantern(b, F, d, 3.75);
+  }
+};
+
+const make1921 = (tag: string, raw: unknown, extra?: Partial<Style>) => (_w: number, _d: number, b: BuildingTools) => {
+  const src = part(raw);
+  build(b, src, style(tag, raw, false, decor1921, extra));
+  chimneys(b, src);
+};
+/** Ordekaart 10182 (1921): the Amstelveenseweg front 173-197 with the Bernard Kochstraat corner (13 panden). */
+export const buildEpenAmstelveenseweg = make1921('a', amstelveenSource);
+/** Ordekaart 10182: the Bernard Kochstraat front 2-38 (5 panden). */
+export const buildEpenBernardKochstraat = make1921('b', kochSource, {
+  // the diagonal court wall (11.7, -26.6)-(17.4, -34.7) of Bernard Kochstraat 26-30 (3DBAG piece 53), where 34-38's lower 13.3 m
+  // roof piece leans on it: its top window pierced that roof
+  plainAt: (x, z) => Math.hypot(x - 14.55, z + 30.65) < 0.5,
+});
+/** Ordekaart 10182: Bertelmanplein 100-136, Bertelmanstraat 76-104 and the Willaertstraat front (9 panden). */
+export const buildEpenWillaertstraat = make1921('w', willaertSource, {
+  // the 1.6 m jog between Bertelmanplein 132 and 124 (two 3DBAG pieces 0.5 m out of line): its window stack stood past the wall
+  holdOn: [[[21.4, 6.8], [22.9, 7.8]]],
+});
+
+/**
+ * Ordekaart 10179 (J.C. van Epen, 1926; rijksmonument 504924): the closed block between Bertelmanstraat, Des Presstraat,
+ * Pieter Lastmankade, Bernard Kochstraat and Bertelmanplein. The register: three storeys under saddle roofs of red pantiles with
+ * brick chimneys at regular intervals, a darker brick ground storey, round-arched portieken at some entrances on the short
+ * sides, windows set regularly, some with ladder-divided side lights. A different language from the 1921 blocks beside it:
+ * not five storeys under a flat roof but three under a pitched roof, eaves at 8.4 m (rectified crop w01-305 of
+ * epen-des-presstraat, 50 px/m), bowed corners, no stair lights.
+ * Rows over the pavement (w01-305, Lastmankade-brief w09-305 and w10-306 of the Bertelmanstraat front): the ground openings to
+ * 2.25 m, the first-storey windows 3.6-5.15 m, the second 6.35-7.6 m: fractions of the 8.4 m eaves, so the shorter top row keeps
+ * its 0.8 m of brick under the eaves (on the camera-matched sheet a 2.75 m storey pitch put it against the eaves band).
+ */
+export const ROWS_1926: Row[] = [[0.5, 2.25], [3.6, 5.15], [6.35, 7.6]].map(([a, c]): Row => [a / 8.4, c / 8.4]);
+
+/**
+ * Columns of a 1926 front run (w01-305, w09-305, w10-306): the mirrored houses put their doors together at each party line, a
+ * group of two (or three) dark doors in one dark-brick surround, under a narrow two-light window on each storey (drawn just
+ * right of the line, DOOR_OFF); between two
+ * party lines one wide window per storey at the house's middle (1.95 m, side lights either side of a casement pair). A run with
+ * no interior seam takes windows on a 2.9 m grid (the 8.6 m Bernard Kochstraat end of Lastmankade 70, crop 0157 w215: three
+ * a storey); a short facet (a bowed corner) one window.
+ */
+/** How far right of the party line a 1926 door group stands: its 1.85 m opening clears the seam by 0.18 m. */
+export const DOOR_OFF = 1.1;
+export function layout1926(e: {len: number}, seams: number[]): {cols: number[]; doors: number[]} {
+  // the group stands just right of the party line (DOOR_OFF): an opening across two 3DBAG pieces cut both, and their reveals
+  // overlapped (audit:glb coplanar overlap 3.5 m2 on Lastmankade)
+  const doors = seams.map(v => v + DOOR_OFF).filter(v => v - 0.95 >= 0.5 && v + 0.95 <= e.len - 0.5);
+  if (!seams.length) return {cols: columns(e.len, 2.9, 1.95, 1.3), doors: []};
+  const cuts = [0, ...seams, e.len], mids: number[] = [];
+  for (let k = 0; k + 1 < cuts.length; k++) {
+    const m = (cuts[k] + cuts[k + 1]) / 2;
+    if (cuts[k + 1] - cuts[k] >= 2.6 && doors.every(d => Math.abs(m - d) >= 1.95)) mids.push(m);
+  }
+  return {cols: [...mids, ...doors].sort((x, y) => x - y), doors};
+}
+
+/** The narrow two-light window over a 1926 door group, one per storey (w01-305: 1.15 m). */
+const overDoor = (c: number, _top: number, rows: Row[]): Win[] => rows.slice(1).map(y => ({s: c, w: 1.15, y, o: WIN({frame: 'frame', cols: 2})}));
+
+/**
+ * The 1926 door parts: the dark-brick surround of each door group (jambs and a head 0.25 m wide, w01-305), and on
+ * the short sides (Des Presstraat, facing 20-50 degrees, and Bernard Kochstraat, 200-230) the round-arched portiek head over the
+ * group: a dark-brick half-ring over the surround (Lastmankade-brief w03-127).
+ */
+/** A closed half-annulus (radii r0-r1, `depth` thick out of the wall) standing on its diameter at y = 0. */
+export function halfRing(r0: number, r1: number, depth: number, n = 12): T.BufferGeometry {
+  const sh = new T.Shape();
+  sh.moveTo(r1, 0);
+  for (let k = 1; k <= n; k++) sh.lineTo(r1 * Math.cos(Math.PI * k / n), r1 * Math.sin(Math.PI * k / n));
+  for (let k = n; k >= 0; k--) sh.lineTo(r0 * Math.cos(Math.PI * k / n), r0 * Math.sin(Math.PI * k / n));
+  return new T.ExtrudeGeometry(sh, {depth, bevelEnabled: false, curveSegments: 1});
+}
+
+const decor1926 = (b: BuildingTools, F: FR, at: {len: number; doors: number[]; kept: Set<number>}) => {
+  const br = bearingOf(F), short = (br > 20 && br < 50) || (br > 200 && br < 230);
+  for (const d of at.doors) {
+    if (!at.kept.has(Math.round(d * 100))) continue;
+    // jambs up to the head (or the arch's springing), so no two surround pieces share a face (audit:glb coplanar overlap)
+    const hw = 1.85 / 2 + 0.125, spring = short ? 2.4 : 2.25;
+    // 10 cm proud: at 3 cm the surround lay within 2-3 cm of 3DBAG pieces standing a few cm off the run line (audit:glb z-fight)
+    for (const sg of [-1, 1]) slab(b, F.f, d + sg * hw, 0.1, 0.25, spring - 0.1, 0.1, 'greyBrick');
+    if (short) put(b, F.f, halfRing(hw - 0.125, hw + 0.125, 0.1), d, spring, 0, 'greyBrick');
+    else slab(b, F.f, d, spring, 2 * hw + 0.25, 0.3, 0.1, 'greyBrick');
+  }
+};
+
+const style1926 = (tag: string, src: unknown, extra?: Partial<Style>): Style => ({
+  tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
+  pitch: 3.3, winW: 1.95, cols: 3, groundW: 1.95, rows: ROWS_1926, towers: [], lean: true, winDepth: 0.16, winEdge: 0.08,
+  facetMin: 1.3, groundBand: 2.45, stairBay: overDoor, door: {w: 1.85, cols: 2, back: 'dark', y: [0.15, 2.25]}, straddle: true,
+  layout: (e: Run, s: number[]) => layout1926(e, s), decor: decor1926, roofFor: () => 'slate',
+  seam: seams(src), isCourt: courtOf((src as {complexRings: number[][][]}).complexRings), ...extra,
+});
+
+/**
+ * The 1926 chimneys: one brick stack per house on the street slope, 1.4 m in from the front (w01-305, w02-37: 0.6 x 0.5 m,
+ * their caps about 1.2 m over the eaves line from the pavement), at the middle of the house's longest street edge.
+ */
+function chimneys1926(b: BuildingTools, src: Shell, court: (x: number, z: number) => boolean, members: number[][][]) {
+  for (const r of src.nativeRings) {
+    const cx = r.reduce((a, p) => a + p[0], 0) / r.length, cz = r.reduce((a, p) => a + p[1], 0) / r.length;
+    let best: {x: number; z: number; len: number} | null = null;
+    for (let i = 0; i < r.length; i++) {
+      const p = r[i], q = r[(i + 1) % r.length], len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 3) continue;
+      const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2, ix = (cx - mx), iz = (cz - mz), il = Math.hypot(ix, iz) || 1;
+      // a street edge: outside it neither court nor any member of the complex (a party wall's far side is the neighbour)
+      const ox = mx - ix / il * 1.5, oz = mz - iz / il * 1.5;
+      if (court(ox, oz) || members.some(m => inside(m, ox, oz))) continue;
+      if (!best || len > best.len) best = {x: mx + ix / il * 1.4, z: mz + iz / il * 1.4, len};
+    }
+    if (!best) continue;
+    const y = roofAt(src, best.x, best.z);
+    if (!Number.isFinite(y) || y < 6) continue;
+    b.add(new T.BoxGeometry(0.6, 1.6, 0.5).translate(best.x, y + 0.6, best.z), 'brick');
+    b.add(new T.BoxGeometry(0.7, 0.1, 0.6).translate(best.x, y + 1.45, best.z), 'dark');
+  }
+}
+
+const make1926 = (tag: string, raw: unknown, extra?: Partial<Style>) => (_w: number, _d: number, b: BuildingTools) => {
+  const src = part(raw), st = style1926(tag, raw, extra);
+  build(b, src, st);
+  chimneys1926(b, src, st.isCourt!, (raw as {complexRings: number[][][]}).complexRings);
+};
+/** Ordekaart 10179 (1926): the Pieter Lastmankade front 43-70 with both corners (17 panden). */
+export const buildEpenLastmankade = make1926('l', lastmanSource, {
+  // Lastmankade 69's front (3DBAG piece 15, its foot brought down 0.8 m to the complex ground): the door group at the seam with
+  // 70 stood a third behind the wall (openings gate: poke)
+  holdOn: [[[-10.56, 46.79], [-11.26, 47.77]]],
+});
+/** Ordekaart 10179: Des Presstraat 20-30 and Bertelmanstraat 1-17 (9 panden). */
+export const buildEpenDesPresstraat = make1926('d', desPresSource);
+/** Ordekaart 10179: Bertelmanstraat 19-33, Bertelmanplein 1-13 and Bernard Kochstraat 15-21 (14 panden). */
+export const buildEpenBertelmanpleinWest = make1926('e', pleinWestSource);

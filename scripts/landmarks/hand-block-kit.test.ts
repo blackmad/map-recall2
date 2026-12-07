@@ -444,3 +444,27 @@ test('stripDormer: a boarded front behind the wall with set-in lights, cheeks ba
   // the lights are set in behind the front, inside their openings
   assert.ok(glass.length > 0 && glass.every(([x, y, z]) => z < -1.6 - 0.05 && y >= 7.0 - 1e-6 && y <= 8.1 + 1e-6 && ((x >= 1.75 && x <= 4.25) || (x >= 5.75 && x <= 8.25))));
 });
+
+// lane blocks-epen-bertelman2-20261207: Van Epen's 1926 Bertelmanplein block (door groups at the party lines) and the arch head
+test('layout1926: a door group at each interior seam, one wide window at each house middle, a seamless run on the 2.9 m grid', async () => {
+  const {layout1926, DOOR_OFF} = await import('./epen-bertelman-builder');
+  const a = layout1926({len: 20}, [6.6, 13.3]);
+  assert.deepEqual(a.doors, [6.6 + DOOR_OFF, 13.3 + DOOR_OFF]);
+  for (const d of a.doors) assert.ok(d - 1.85 / 2 > [6.6, 13.3].find(v => Math.abs(d - v) < 2)! + 0.1);   // clear of the seam
+  assert.deepEqual(a.cols.filter(c => !a.doors.includes(c)).map(v => +v.toFixed(2)), [3.3, 9.95, 16.65]);
+  for (const c of a.cols) if (!a.doors.includes(c)) assert.ok(a.doors.every(d => Math.abs(c - d) >= 1.95));
+  assert.deepEqual(layout1926({len: 4}, [2.0]).doors, []);           // a group that does not fit the run stays out
+  assert.equal(layout1926({len: 2.2}, []).cols.length, 1);           // a bowed-corner facet takes one window
+  assert.equal(layout1926({len: 10}, []).doors.length, 0);
+  assert.equal(layout1926({len: 8.6}, []).cols.length, 3);
+});
+
+test('halfRing: a closed half-annulus on its diameter, within its outer radius', async () => {
+  const {halfRing} = await import('./epen-bertelman-builder');
+  const g = halfRing(0.9, 1.15, 0.04);
+  g.computeBoundingBox();
+  const bb = g.boundingBox!;
+  assert.ok(Math.abs(bb.min.y) < 1e-6 && Math.abs(bb.max.y - 1.15) < 1e-6);
+  assert.ok(Math.abs(bb.max.x - 1.15) < 1e-6 && Math.abs(bb.min.x + 1.15) < 1e-6);
+  assert.ok(Math.abs(bb.max.z - 0.04) < 1e-6);
+});

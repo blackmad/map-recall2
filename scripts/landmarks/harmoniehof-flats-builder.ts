@@ -113,6 +113,9 @@ export type Style = {
    * the part's own rings (enclosed), unchanged. */
   isCourt?: (x: number, z: number) => boolean;
   decor?: (b: BuildingTools, F: FR, at: {len: number; top: number; rows: Row[]; doors: number[]; cols: number[]; kept: Set<number>}) => void;
+  /** Lane blocks-epen-bertelman2-20261207: a shell wall whose centre (plan x, z) passes is drawn plain, no court windows (Van Epen's
+   * 1921 Bernard Kochstraat corner: a lower roof piece leans on a court wall and its top window pierced it). Absent: unchanged. */
+  plainAt?: (x: number, z: number) => boolean;
 };
 
 /**
@@ -459,7 +462,7 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
     // 16 cm reveals: at 12 cm the frame face stands 3 cm behind the brick, in the audit's tight z-fight band
     gridDefaults: {depth: 0.16, edge: 0.05, frame: st.frame},
     zoned: w => (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),
-    plain: w => w.yt - w.yb < 6 || w.len < 2.0 || (!!st.seam && seamAt(w.cx, w.cz)),
+    plain: w => w.yt - w.yb < 6 || w.len < 2.0 || (!!st.seam && seamAt(w.cx, w.cz)) || !!st.plainAt?.(w.cx, w.cz),
   });
   const rows = st.rows;
   for (const t of placed) {
