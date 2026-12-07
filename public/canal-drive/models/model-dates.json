@@ -3897,18 +3897,18 @@
       "dateSource": "asset-update"
     },
     "herengracht-475": {
-      "updatedAt": "2026-12-01T20:24:12.988Z",
-      "version": "b52fe7ef78dc7970",
+      "updatedAt": "2026-12-07T18:48:27.000Z",
+      "version": "c9064b9df16bad0f",
       "dateSource": "asset-update"
     },
     "herengracht-475.lod1": {
-      "updatedAt": "2026-12-01T20:24:12.988Z",
-      "version": "229e3548788c91fc",
+      "updatedAt": "2026-12-07T18:58:23.000Z",
+      "version": "6f7b06c5f72ebd35",
       "dateSource": "asset-update"
     },
     "herengracht-475.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.988Z",
-      "version": "ade60cfce85c824a",
+      "updatedAt": "2026-12-07T18:58:23.000Z",
+      "version": "2260a5ed72848fd5",
       "dateSource": "asset-update"
     },
     "herengracht-476": {
@@ -8627,13 +8627,13 @@
       "dateSource": "asset-update"
     },
     "straat-museum": {
-      "updatedAt": "2026-10-30T18:19:38.986Z",
-      "version": "6b165e582965dd13",
+      "updatedAt": "2026-12-07T18:48:27.000Z",
+      "version": "b02a55431ed946bc",
       "dateSource": "asset-update"
     },
     "straat-museum.lod1": {
-      "updatedAt": "2026-10-30T18:18:10.590Z",
-      "version": "0145f60d4850078a",
+      "updatedAt": "2026-12-07T18:58:23.000Z",
+      "version": "e850d641b4585189",
       "dateSource": "asset-update"
     },
     "straat-museum.lod2": {
