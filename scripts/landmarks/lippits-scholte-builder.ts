@@ -140,8 +140,7 @@ function porchGroup(b: BuildingTools, f: Frame, st: Style) {
   }
   for (const sg of [-1, 1]) cantedBayOn(b, f, {plan: {t: sg * P.oriel.at, base: P.oriel.base, front: P.oriel.front, out: P.oriel.out}, body: [P.oriel.y0, st.eaves - 0.35],
     windows: st.rows.slice(1).map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, margin: 0.14, out: 0.02})),
-    bands: [{y: P.oriel.y0 - 0.12, h: 0.14, d: 0.06, colour: C.concrete}],
-    corbel: {y0: P.oriel.y0 - 0.35, foot: 0.3, colour: C.brick}, colours: {wall: C.brick, trim: C.concrete, glass: C.glass, frame: C.frame}});
+    corbel: {y0: P.oriel.y0 - 0.45, foot: 0.3, colour: C.concrete}, colours: {wall: C.brick, trim: C.concrete, glass: C.glass, frame: C.frame}});
 }
 
 type Made = {F: Front; boxes: number[]};
@@ -187,7 +186,7 @@ function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boo
     for (const y of [st.ground, ...st.rows]) putWin(s, Math.min(1.0, L - 0.4), y, WIN({cols: 1}));
   }
   extras.push((b, F) => {
-    longBand(b, F, 0.02, L - 0.02, top - 0.75, top - 0.4, 0.05, C.band);  // the patterned brick band under the eaves
+    longBand(b, F, 0.02, L - 0.02, top - 0.75, top - 0.4, 0.1, C.band);  // the patterned brick band under the eaves (10 cm proud: at 5 cm it lay in the plane of a duplicate 3DBAG wall 5 cm ahead, Van Hilligaertstraat 4)
     longBand(b, F, 0.02, L - 0.02, top - 0.4, top + 0.04, 0.7, C.eaves);  // the deep white eaves box
   });
   const segs: Seg[] = [{s: [0, L], bands: [[99, C.brick]], wins}];
@@ -217,10 +216,24 @@ function segDist(x: number, z: number, a: number[], b: number[]) {
 /** The outer ring's roof drawn whole (mansard-roof.ts): one eaves line, an anthracite slope 3.2 m deep up to a deck at 16.2 m (smoothed 2.5 m, so the court-side jogs do not raise hips). */
 const OUTER_ROOF = {eaves: 12.6, top: 16.2, depth: 3.2, smooth: 2.5};
 
-function prepare(raw: Src, st: Style): Shell {
+/**
+ * Walls 3DBAG leaves out (shell frame x, y, z rings, by the part's first pand, with the member index): on lippits-vangogh-zuid
+ * the 5.9 m side of Vincent van Goghstraat 12-14 (pand 0363100012073888) between its two corner columns, which the party drop
+ * took for the wall against no. 16 though no. 16's outline stops short of it: a full-height open slit, 30.8 m round
+ * (audit:glb holes). Closed with the wall the two columns bound.
+ */
+const MISSING_WALLS: Record<string, {pand: string; ring: number[][]}[]> = {
+  [String((goghZuidSource as {bagId: string}).bagId)]: [{pand: '0363100012073888', ring: [[-15.56, -0.1, 20.78], [-15.04, -0.1, 14.9], [-15.04, 12.5, 14.9], [-15.56, 12.4, 20.78]]}],
+};
+
+function prepare(raw0: Src, st: Style): Shell {
+  const ids = [raw0.bagId, ...raw0.extraBagIds], add = MISSING_WALLS[raw0.bagId] ?? [];
+  const raw: Src = add.length ? {...raw0, surfaces: [...raw0.surfaces, ...add.map(w => ({type: 'WallSurface', rings: [w.ring]}))] as never, surfacePand: [...raw0.surfacePand, ...add.map(w => ids.indexOf(w.pand))]} : raw0;
   const feet = raw.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const split = feet.map(f => splitSteppedWalls([f] as never)), pandOf = split.flatMap((l, i) => l.map(() => raw.surfacePand[i]));
-  let surfaces = snapAcrossPands(split.flat() as never, pandOf) as Shell['surfaces'], pands = pandOf;
+  // Vincent van Goghstraat even side: 3DBAG leaves slits between panden up to 0.2 m wide (a 30.8 m open loop at 0.08 m), as on
+  // kuipers-vlietstraat
+  let surfaces = snapAcrossPands(split.flat() as never, pandOf, raw === (goghZuidSource as unknown) ? 0.22 : 0.08) as Shell['surfaces'], pands = pandOf;
   if (st.name === 'outer') {
     const own = new Set([raw.bagId, ...raw.extraBagIds]);
     const segs = raw.complexRings.filter((_, k) => !own.has(raw.complexBagIds[k])).flatMap(r => r.map((p, i) => [p, r[(i + 1) % r.length]]));
