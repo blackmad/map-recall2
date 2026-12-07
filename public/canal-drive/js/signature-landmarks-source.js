@@ -14,11 +14,7 @@
 import { createRecipeLook, RECIPE_LOOK_SHARED } from '../../../src/canalRecall/buildingRecipe/recipeLook.ts';
 import { plainBounds, withinView } from '../../../src/canalRecall/engine/worldStreamer.ts';
 import { normaliseLandmarkMaterials } from '../../../src/canalRecall/landmarks/landmarkShading.ts';
-import { attachRetailFit, installRetailApertures } from '../../../src/canalRecall/retailFit/three.ts';
-import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.ts';
-import { SHOP_ROOM_LAYERS } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
-import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
-import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
+import { attachRetailFit } from '../../../src/canalRecall/retailFit/three.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
@@ -249,10 +245,6 @@ export class SignatureLandmarks {
    * `buildingTypes: false` under `?recipeTiles=1`, whose tiles carry the types.
    */
   _loadBuildingTypes() {
-    if (!this._aperturesRequested && typeof window !== 'undefined' && typeof fetch === 'function') {
-      this._aperturesRequested = true;
-      fetch(new URL('./retail-apertures.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertures(d); }).catch(() => {});
-    }
     if (this.streetChunks !== true || !this.buildingTypes) return;
     const script = document.createElement('script');
     script.src = new URL('./js/building-types.bundle.js', window.location.href).href;
@@ -367,7 +359,6 @@ export class SignatureLandmarks {
     this._levelFades?.flush();
     for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._batch?.dispose(); this._batch = null;
-    this._apertureBatch = null;
     this._entries = [];
     this.shown.clear();
     this._loader = null;
@@ -1425,11 +1416,9 @@ export class SignatureLandmarks {
       enuFromWorld = new THREE.Matrix3().setFromMatrix4(transform);
       enuFromWorld.premultiply(new THREE.Matrix3().set(1, 0, 0, 0, -1, 0, 0, 0, 1)).multiplyScalar(1 / units);
     }
-    // Storefronts 2.0 (`?retailFit=1`): zero-scan custom-window parallax interiors via shared ApertureBatch (<= 2 draws).
     if (level === 'full') {
       group.updateMatrix();
-      const apBatch = this._ensureApertureBatch(transform);
-      attachRetailFit(THREE, spec, imported, new THREE.Matrix4().copy(transform).multiply(group.matrix), (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0), apBatch);
+      attachRetailFit(THREE, spec, imported, new THREE.Matrix4().copy(transform).multiply(group.matrix), (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0));
     }
     holder.matrix.copy(transform);
     holder.matrixWorldNeedsUpdate = true;
@@ -1760,23 +1749,6 @@ export class SignatureLandmarks {
     return isDepthFadeOptOut(material) ? 'noFade' : 'fade';
   }
 
-  _ensureApertureBatch(transform) {
-    if (this._apertureBatch) return this._apertureBatch;
-    if (!this._sharedRoot || !this.cityLook) return null;
-    const t = transform.elements;
-    const lo = retailLogoLayer() + shopRoomBase();
-    this._apertureBatch = new ApertureBatch(THREE, {
-      parent: this._sharedRoot,
-      origin: [t[12], t[13], t[14]],
-      material: () => {
-        const mat = this.cityLook.material({ lit: this._lit, kind: 'chunk', side: THREE.FrontSide });
-        if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + SHOP_ROOM_LAYERS];
-        return mat;
-      },
-    });
-    return this._apertureBatch;
-  }
-
   _landmarkBatch(entry) {
     if (this._batch) return this._batch;
     const t = entry.transform.elements, api = lodApi();
@@ -1839,8 +1811,6 @@ export class SignatureLandmarks {
   _unbatch(entry) {
     for (const mesh of entry.batched || []) mesh.visible = true;
     for (const id of entry.batchIds || []) this._batch?.remove(id);
-    if (entry.level !== 'full') this._apertureBatch?.setVisible(entry.spec.id, false);
-    else this._apertureBatch?.setVisible(entry.spec.id, true);
     entry.batched = null; entry.batchIds = null;
   }
 
