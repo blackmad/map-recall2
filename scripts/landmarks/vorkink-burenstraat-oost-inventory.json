@@ -1,0 +1,320 @@
+{
+ "schemaVersion": 1,
+ "id": "vorkink-burenstraat-oost",
+ "pand": "0363100012080664",
+ "brief": "scripts/landmarks/vorkink-burenstraat-oost-brief.md",
+ "signature": [
+  "vo-stairs",
+  "vo-heads",
+  "vo-link",
+  "vo-eaves",
+  "vo-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-258",
+   "bearing": 258,
+   "lengthM": 58.3,
+   "centre": [
+    4.860156,
+    52.3801225
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00056",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "vo-stairs",
+     "kind": "window-shape",
+     "where": "each portiek on the Anna van Burenstraat front: a pair of teal doors under a tall stair window from the landing, and a second stair window rising through the top storeys",
+     "approxSizeM": [
+      1.3,
+      11
+     ],
+     "plan": "modelled",
+     "how": "S elements in LAYOUTS: door pair 1.5 x 2.15 m set 0.3 m in, stair windows 1.3 m wide at 2.45-5.8 and 6.85-13.3 m, two columns of small panes",
+     "seenIn": "2025_09_26_07_41_39_00056"
+    },
+    {
+     "id": "vo-triples",
+     "kind": "window-shape",
+     "where": "the Anna van Burenstraat front: three-light windows with a French door in the middle, white frames with top lights, in pairs between the portieken",
+     "approxSizeM": [
+      3.7,
+      2
+     ],
+     "plan": "modelled",
+     "how": "T elements: one 3.7 m opening per storey, set 0.2 m in, mullions either side of the 1.35 m door, a transom 0.45 m under the head",
+     "seenIn": "2025_09_26_07_41_39_00056"
+    },
+    {
+     "id": "vo-balconies",
+     "kind": "balcony-ironwork",
+     "where": "the Anna van Burenstraat front: a small projecting balcony with a grey-green railing under the middle door of every three-light window, on every storey",
+     "approxSizeM": [
+      1.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "how": "a concrete slab 0.6 m deep and a solid rail panel round three sides in the measured grey-green; the bars are not drawn",
+     "seenIn": "2025_09_26_07_41_39_00056"
+    },
+    {
+     "id": "vo-eaves",
+     "kind": "other",
+     "where": "the roof edge: a deep overhanging eaves with a pale boarded soffit over a flat roof",
+     "approxSizeM": [
+      60,
+      0.3
+     ],
+     "plan": "modelled",
+     "how": "a pale box 0.32 m tall from 0.3 m inside the wall to 0.95 m out along every four-storey wall piece",
+     "seenIn": "2025_09_26_07_41_39_00056"
+    },
+    {
+     "id": "vo-storage",
+     "kind": "other",
+     "where": "the Anna van Burenstraat front: small green storage doors at street level under the single windows next to the portieken",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "how": "rectangular door 0.9 x 1.7 m set in (the round heads are drawn square)",
+     "seenIn": "2025_09_26_07_41_39_00056"
+    }
+   ]
+  },
+  {
+   "tag": "w02-78",
+   "bearing": 78,
+   "lengthM": 45.9,
+   "centre": [
+    4.8602985,
+    52.38015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "court side, galleries"
+  },
+  {
+   "tag": "w03-168",
+   "bearing": 168,
+   "lengthM": 45,
+   "centre": [
+    4.8605725,
+    52.3799115
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00034",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "vo-heads",
+     "kind": "other",
+     "where": "the two wing heads on the Karel Doormanstraat, rendered charcoal over a brick plinth, with single windows and French balcony rails",
+     "approxSizeM": [
+      10.5,
+      14
+     ],
+     "plan": "modelled",
+     "how": "dark segments in LAYOUTS (charcoal over a 1.45 m brick plinth), b elements with rail panels",
+     "seenIn": "2025_09_26_07_41_39_00034"
+    },
+    {
+     "id": "vo-link",
+     "kind": "other",
+     "where": "the one-storey link between the heads under a red pantile hipped roof: wide windows, two doors and a round-arched gateway with a fanlight gate in the middle",
+     "approxSizeM": [
+      24,
+      6
+     ],
+     "plan": "simplified",
+     "how": "3DBAG hipped roof in pantile red; W/n/D/G elements; the gate drawn as a square-headed opening 1.7 x 2.7 m with bars, the arch and fanlight not drawn",
+     "seenIn": "2025_09_26_07_41_39_00034"
+    }
+   ]
+  },
+  {
+   "tag": "w04-78",
+   "bearing": 78,
+   "lengthM": 31.9,
+   "centre": [
+    4.8608435,
+    52.380096
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01799",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-314",
+   "bearing": 314,
+   "lengthM": 22.6,
+   "centre": [
+    4.8601755,
+    52.380452
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00067",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-347",
+   "bearing": 347,
+   "lengthM": 22.2,
+   "centre": [
+    4.860532,
+    52.3799715
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001040_pano_0005_001668",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-258",
+   "bearing": 258,
+   "lengthM": 20.1,
+   "centre": [
+    4.860694,
+    52.380086
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "court side, galleries"
+  },
+  {
+   "tag": "w08-44",
+   "bearing": 44,
+   "lengthM": 17.4,
+   "centre": [
+    4.860382,
+    52.3804725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_01795",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "vo-end",
+     "kind": "other",
+     "where": "the charcoal north-east end of the head behind the one-storey shop pavilion",
+     "approxSizeM": [
+      10,
+      14
+     ],
+     "plan": "modelled",
+     "how": "dark segment over a 1.45 m brick plinth with the read openings",
+     "seenIn": "recording_2025-06-17_11-17-15_01795"
+    }
+   ]
+  },
+  {
+   "tag": "w09-134",
+   "bearing": 134,
+   "lengthM": 12.6,
+   "centre": [
+    4.8602876,
+    52.380392
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01791",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-256",
+   "bearing": 256,
+   "lengthM": 9.9,
+   "centre": [
+    4.8606435,
+    52.380217
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "court return"
+  },
+  {
+   "tag": "w11-224",
+   "bearing": 224,
+   "lengthM": 7.2,
+   "centre": [
+    4.8603896,
+    52.3804104
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00059",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-348",
+   "bearing": 348,
+   "lengthM": 7,
+   "centre": [
+    4.860675,
+    52.380267
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01789",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-78",
+   "bearing": 78,
+   "lengthM": 5.1,
+   "centre": [
+    4.8607329,
+    52.3802515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01795",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-133",
+   "bearing": 133,
+   "lengthM": 4.7,
+   "centre": [
+    4.8604515,
+    52.3804035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_01794",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

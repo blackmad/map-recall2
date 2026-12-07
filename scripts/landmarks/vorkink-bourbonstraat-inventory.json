@@ -1,0 +1,235 @@
+{
+ "schemaVersion": 1,
+ "id": "vorkink-bourbonstraat",
+ "pand": "0363100012101399",
+ "brief": "scripts/landmarks/vorkink-bourbonstraat-brief.md",
+ "signature": [
+  "bb-stairs",
+  "bb-heads",
+  "bb-link",
+  "bb-eaves",
+  "bb-balconies",
+  "bb-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 65,
+   "centre": [
+    4.8587845,
+    52.379962
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00005",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bb-stairs",
+     "kind": "window-shape",
+     "where": "each portiek on the Karel Doormanstraat branch: a pair of teal doors under a tall stair window from the landing, and a second stair window rising through the top storeys",
+     "approxSizeM": [
+      1.3,
+      11
+     ],
+     "plan": "modelled",
+     "how": "S elements in LAYOUTS: door pair 1.5 x 2.15 m set 0.3 m in, stair windows 1.3 m wide at 2.45-5.8 and 6.85-13.3 m, two columns of small panes",
+     "seenIn": "2025_09_26_07_41_39_00005"
+    },
+    {
+     "id": "bb-triples",
+     "kind": "window-shape",
+     "where": "the Karel Doormanstraat branch: three-light windows with a French door in the middle, white frames with top lights, in pairs between the portieken",
+     "approxSizeM": [
+      3.7,
+      2
+     ],
+     "plan": "modelled",
+     "how": "T elements: one 3.7 m opening per storey, set 0.2 m in, mullions either side of the 1.35 m door, a transom 0.45 m under the head",
+     "seenIn": "2025_09_26_07_41_39_00005"
+    },
+    {
+     "id": "bb-balconies",
+     "kind": "balcony-ironwork",
+     "where": "the Karel Doormanstraat branch: a small projecting balcony with a grey-green railing under the middle door of every three-light window, on every storey",
+     "approxSizeM": [
+      1.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "how": "a concrete slab 0.6 m deep and a solid rail panel round three sides in the measured grey-green; the bars are not drawn",
+     "seenIn": "2025_09_26_07_41_39_00005"
+    },
+    {
+     "id": "bb-eaves",
+     "kind": "other",
+     "where": "the roof edge: a deep overhanging eaves with a pale boarded soffit over a flat roof",
+     "approxSizeM": [
+      60,
+      0.3
+     ],
+     "plan": "modelled",
+     "how": "a pale box 0.32 m tall from 0.3 m inside the wall to 0.95 m out along every four-storey wall piece",
+     "seenIn": "2025_09_26_07_41_39_00005"
+    },
+    {
+     "id": "bb-storage",
+     "kind": "other",
+     "where": "the Karel Doormanstraat branch: small green storage doors at street level under the single windows next to the portieken",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "how": "rectangular door 0.9 x 1.7 m set in (the round heads are drawn square)",
+     "seenIn": "2025_09_26_07_41_39_00005"
+    },
+    {
+     "id": "bb-tower",
+     "kind": "tower",
+     "where": "the north end of the branch front: a glazed stair tower in the corner where the wing meets the Burenstraat wing",
+     "approxSizeM": [
+      3.4,
+      11.5
+     ],
+     "plan": "simplified",
+     "how": "Gt element: one opening 3.4 m wide from 2 to 13.5 m with a 3 x 12 grid of white frames; the tower is drawn in the wall plane, its projection is not modelled",
+     "seenIn": "terdam_21112024_Track18_Sphere_00135"
+    }
+   ]
+  },
+  {
+   "tag": "w02-258",
+   "bearing": 258,
+   "lengthM": 58.9,
+   "centre": [
+    4.8586255,
+    52.379978
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "court side, galleries (seen past the heads on w04-168)"
+  },
+  {
+   "tag": "w03-258",
+   "bearing": 258,
+   "lengthM": 48.7,
+   "centre": [
+    4.8581655,
+    52.3798015
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00110",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-168",
+   "bearing": 168,
+   "lengthM": 45,
+   "centre": [
+    4.8585675,
+    52.3796325
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_01_39_00995",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bb-heads",
+     "kind": "other",
+     "where": "the two wing heads on the Karel Doormanstraat, rendered charcoal over a brick plinth, with single windows and French balcony rails",
+     "approxSizeM": [
+      10.5,
+      14
+     ],
+     "plan": "modelled",
+     "how": "dark segments in LAYOUTS (charcoal over a 1.45 m brick plinth), b elements with rail panels",
+     "seenIn": "2025_09_26_07_01_39_00995"
+    },
+    {
+     "id": "bb-link",
+     "kind": "other",
+     "where": "the one-storey link between the heads under a red pantile hipped roof: wide windows, two doors and a round-arched gateway with a fanlight gate in the middle",
+     "approxSizeM": [
+      24,
+      6
+     ],
+     "plan": "simplified",
+     "how": "3DBAG hipped roof in pantile red; W/n/D/G elements; the gate drawn as a square-headed opening 1.7 x 2.7 m with bars, the arch and fanlight not drawn",
+     "seenIn": "2025_09_26_07_01_39_00995"
+    }
+   ]
+  },
+  {
+   "tag": "w05-78",
+   "bearing": 78,
+   "lengthM": 41.6,
+   "centre": [
+    4.8582995,
+    52.3798525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "court side, galleries (seen past the heads on w04-168)"
+  },
+  {
+   "tag": "w06-347",
+   "bearing": 347,
+   "lengthM": 24.7,
+   "centre": [
+    4.858544,
+    52.379695
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": [],
+   "note": "the link court side: one storey of windows"
+  },
+  {
+   "tag": "w07-348",
+   "bearing": 348,
+   "lengthM": 10.2,
+   "centre": [
+    4.858159,
+    52.380025
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00101",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bb-end",
+     "kind": "other",
+     "where": "the charcoal north end of the west wing with a portiek in the middle",
+     "approxSizeM": [
+      10,
+      14
+     ],
+     "plan": "modelled",
+     "how": "dark segment over a 1.45 m brick plinth with the read openings",
+     "seenIn": "2025_09_26_07_41_39_00101"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

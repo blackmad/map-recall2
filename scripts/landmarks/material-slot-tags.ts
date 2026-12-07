@@ -1,3 +1,20 @@
+/** Lane blocks-vorkink-burenstraat-20261207: P. Vorkink's 1937 Bos en Lommer housing (ordekaart 14866), one palette for the
+ * four parts. Brick read off the brief crops: overcast 2025 #6d6258 (vorkink-burenstraat w01-314) and #746a5a (doorman w01-78),
+ * the sunlit 2025 east front lighter (#99a191, oost w04-78); drawn as the overcast grey-brown. */
+const VORKINK_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#75685b', why: 'the grey-brown brick (w01-314 #6d6258, doorman w01-78 #746a5a overcast; oost w04-78 #99a191 sunlit)'},
+  dark: {slot: 'stucco', measured: '#363636', why: 'the charcoal render of the wing heads and ends (doorman w03-168 #373737)'},
+  frame: {slot: 'frame', measured: '#e9e7e0', why: 'the white window and door frames'},
+  green: {slot: 'door', measured: '#3f514d', why: 'the teal portiek doors and storage doors (w01-314 #404e49)'},
+  concrete: {slot: 'paint', measured: '#bdb8b0', why: 'the pale boarded eaves soffit (w01-314 #76706b from below, overcast) and the balcony and gallery slabs'},
+  blue: {slot: 'paint', measured: '#6b7878', why: 'the grey-green balcony railings (w01-314 #727d7e)'},
+  stone: {slot: 'paint', measured: '#dedcd5', why: 'the pale gallery balustrades on the court sides (doorman w08-135)'},
+  red: {slot: 'roofTile', measured: '#8a5a48', why: 'the red pantile hipped roofs of the links (doorman w03-168 #54463e overcast, in shade)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'palette name only: the flat roofs'},
+  sandstone: {slot: 'stucco', measured: '#e6e3dc', why: 'the white-rendered shop pavilion at the north-east corner (oost w08-44)'},
+  pink: {slot: 'paint', measured: '#a8392f', why: 'the red fascia band over the pavilion shop windows (oost w08-44)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-noorlander-hasebroek-20261207: W. Noorlander's Kinkerbuurt block (ordekaart 15511, 1915), one palette for
  * both parts. Brick read off the brief crops: the 2025 overcast crops read cool (#5c6467, w02-298), the 2024 leaf-off alt warm
  * (#6f5c42, w02-159.alt) and the sunlit 2018 crop lighter (#846e64, tmp-sw w01-159); drawn as the dark purple-brown between. */
@@ -844,6 +861,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'noorlander-bellamystraat': NOORLANDER_TAGS,
   'noorlander-hasebroekstraat': NOORLANDER_TAGS,
+  'vorkink-burenstraat': VORKINK_TAGS,
+  'vorkink-bourbonstraat': VORKINK_TAGS,
+  'vorkink-doormanstraat': VORKINK_TAGS,
+  'vorkink-burenstraat-oost': VORKINK_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,

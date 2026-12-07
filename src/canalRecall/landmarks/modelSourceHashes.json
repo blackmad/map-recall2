@@ -1,5 +1,5 @@
 {
-  "toolchain": "84abbbf5649392afed14f4c75140e438091f36aa03f2effaf48cbcbb5dafa27c",
+  "toolchain": "7d1ac3269cca48b571d185cc2298b80117b2a1061c64b4d994de06f5a218a58f",
   "models": {
     "abn-amro-hoofdkantoor": "349e429b887ae9fdb2f9baef904a8aa2f588e6668c3bed652fda93dca23c573a",
     "academie-theater-dans": "aaaea8dccb62c4e3122eb5a89407bbc419a270d91e7f71f79028b56bf9f784e2",
@@ -662,6 +662,10 @@
     "vondelstraat-39": "edab9ae1bc99c7487aa787fd2455262493b85f30aa8f9fd2d3f259f716fff3e7",
     "vondeltuin": "71b73136829b4066397a18313ee99c01048a8cccb4331f37a95055f53e4c41cd",
     "voormalige-schouwburgpoort": "1aaf3659180905b20f25873bb01063d9f7db29b77df1b0e08282d946cb4cb42b",
+    "vorkink-bourbonstraat": "22d8c70b77db543bd0843f7a80054dff6dc49411723416d730040c1179518bf8",
+    "vorkink-burenstraat": "e9ea799f52ff08972dfc738ae53738b331c39dc549308615956af256c22d298e",
+    "vorkink-burenstraat-oost": "a5f3e7383835688ba4e83dce1f78e29ae85cecd5f13d574175f0b6861a6e20c1",
+    "vorkink-doormanstraat": "a6ee93660cb2d642ab496b12b1f53f7e6cfbbef5f65c4e141ee320fe20cdd868",
     "vredeskerk": "969a93efd39358b3eab2946f91ca7e28f05da3179886e051cd2755b78c8ecc75",
     "vriesseveem-9": "3d0d8545e1469cb40407d814a9ae376b730bc06250a1f168d1690a792fd4904c",
     "vrijburg": "fccf72c8bccbb437f8762ffc5201e031354367f0e621923733d11407fde7be6e",
