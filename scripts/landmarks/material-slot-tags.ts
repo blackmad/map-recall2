@@ -19,7 +19,7 @@ const LELIMAN_TAGS: Readonly<Record<string, SlotTag>> = {
  * both parts. Brick read off the brief crops: the 2025 overcast crops read cool (#5c6467, w02-298), the 2024 leaf-off alt warm
  * (#6f5c42, w02-159.alt) and the sunlit 2018 crop lighter (#846e64, tmp-sw w01-159); drawn as the dark purple-brown between. */
 const NOORLANDER_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#5c4b45', why: 'the dark purple-brown brick (w02-298 #5c6467 overcast, w02-159.alt #6f5c42, tmp-sw w01-159 #846e64 sunlit)'},
+  brick: {slot: 'brick', measured: '#584b46', why: 'the dark purple-brown brick (w02-298 #5c6467 overcast, w02-159.alt #6f5c42, tmp-sw w01-159 #846e64 sunlit); #6e5a50 read light and red on the sun=camera sheet, #5c4b45 still red-purple in the ?engine=own oblique, so less red'},
   greyBrick: {slot: 'brick', measured: '#3f3532', why: 'the darker string course over the ground floor and the gable-window sills (w02-298)'},
   stone: {slot: 'stucco', measured: '#ece9df', why: 'the white boxed eaves, its brackets and the dormers (w02-298, w05-336)'},
   frame: {slot: 'frame', measured: '#ebe6d6', why: 'the cream-white sash windows and door frames (w02-159 #b5b2a5 in shade)'},

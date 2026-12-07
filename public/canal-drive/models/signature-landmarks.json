@@ -225070,7 +225070,7 @@
       },
       "bagYear": 1915,
       "materialOverrides": {
-        "brick": "#5c4b45",
+        "brick": "#584b46",
         "greyBrick": "#3f3532",
         "stone": "#ece9df",
         "frame": "#ebe6d6",
@@ -225506,9 +225506,22 @@
         "depthMetres": 62.08173942565918,
         "depthCoverage": 0.7014885810808947
       },
-      "triangles": 19510,
-      "bytes": 263860,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 19624,
+      "bytes": 265360,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a42a83736069ed67",
+        "buildVersion": 2,
+        "bytes": 91944,
+        "triangles": 5898
+      },
+      "lod2": {
+        "sourceHash": "a42a83736069ed67",
+        "buildVersion": 6,
+        "bytes": 17016,
+        "triangles": 799,
+        "cap": 800
+      }
     },
     "noorlander-hasebroekstraat": {
       "id": "noorlander-hasebroekstraat",
@@ -225554,7 +225567,7 @@
       },
       "bagYear": 1915,
       "materialOverrides": {
-        "brick": "#5c4b45",
+        "brick": "#584b46",
         "greyBrick": "#3f3532",
         "stone": "#ece9df",
         "frame": "#ebe6d6",
@@ -226018,9 +226031,22 @@
         "depthMetres": 41.961266040802,
         "depthCoverage": 0.4158698319207334
       },
-      "triangles": 15360,
-      "bytes": 209060,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 15192,
+      "bytes": 207096,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "920e07e2cc74f8dc",
+        "buildVersion": 2,
+        "bytes": 74192,
+        "triangles": 4662
+      },
+      "lod2": {
+        "sourceHash": "920e07e2cc74f8dc",
+        "buildVersion": 6,
+        "bytes": 16880,
+        "triangles": 800,
+        "cap": 800
+      }
     }
   }
 }

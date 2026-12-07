@@ -9,7 +9,7 @@
  },
  "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 13 BAG panden (CC0) of ordekaart object 15511 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, W. Noorlander 1915; gemeentelijk monument 224012), the Bellamystraat row, the Tweede Kostverlorenkade leg and the Van Effenstraat corner, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the 24 modelled panden into scripts/landmarks/noorlander-bellamystraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/noorlander-bellamystraat-brief.md and scripts/landmarks/noorlander-bellamystraat-inventory.json.",
  "materialOverrides": {
-  "brick": "#5c4b45",
+  "brick": "#584b46",
   "greyBrick": "#3f3532",
   "stone": "#ece9df",
   "frame": "#ebe6d6",

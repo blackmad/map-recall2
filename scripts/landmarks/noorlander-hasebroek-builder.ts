@@ -131,6 +131,10 @@ const LAYOUTS: Record<'bellamy' | 'hasebroek', Layout[]> = {
       doors: [4.45, 12.7], single: [6.6, 18.6], dormers: [5.1, 6.8, 12.7]},
     /** w07-66 (_01413): the Van Effenstraat end, Van Effenstraat 2: a door pair, then two windows a storey. */
     {a: [29.23, -25.29], b: [25.15, -34.55], big: [4.0, 6.9], small: [1.3], doors: [1.3], dormers: [5.4]},
+    /** The Van Effenstraat front, south to north (no brief crop: read off the review sheet's camera-matched 2025 panorama
+     * recording_2025-07-31_10-03-10 at 7 m, 9 deg oblique, so to about 0.5 m): window pairs either side of a stair bay with a
+     * door pair, the pair under the 3DBAG gable at 12.4 m, a stair bay and a pair at the Bellamystraat corner. */
+    {a: [46.97, -19.82], b: [38.99, -40.27], big: [1.9, 3.7, 11.5, 13.3, 17.9, 19.7, 21.3], small: [5.6, 8.6, 15.6], doors: [5.6, 15.6], gwin: [8.6]},
   ],
   hasebroek: [
     /** w02-159 (recording_2025-07-31_10-03-10_01393; 2024 alt b_20241211_0838_Track49_Sphere_00016, leaf-off): the
@@ -198,8 +202,9 @@ function generic(spans: [number, number][], free: (s: number) => boolean, fits: 
 
 /** The street gables 3DBAG draws on a line: wall pieces within 1.3 m of its plane rising over GABLE_TOP to one apex (not a
  * flat-topped raised bay), as their span along the line and the apex. Pieces of one gable (3DBAG cuts it at the apex) join. */
-function gablesOn(L: Line, surfaces: {type: string; rings: number[][][]}[]): {s0: number; s1: number; apex: number; y: number; flat: boolean}[] {
-  const out: {s0: number; s1: number; apex: number; y: number; flat: boolean}[] = [];
+type Tall = {s0: number; s1: number; apex: number; y: number; flat: boolean; off: number};
+function gablesOn(L: Line, surfaces: {type: string; rings: number[][][]}[]): Tall[] {
+  const out: Tall[] = [];
   for (const sf of surfaces) {
     if (sf.type !== 'WallSurface') continue;
     const r = sf.rings[0], off = r.map(p => (p[0] - L.a[0]) * L.n[0] + (p[2] - L.a[1]) * L.n[1]);
@@ -212,8 +217,9 @@ function gablesOn(L: Line, surfaces: {type: string; rings: number[][][]}[]): {s0
     const flat = Math.max(...hi) - Math.min(...hi) > 0.6;
     const g = out.find(o => s0 < o.s1 + 0.1 && s1 > o.s0 - 0.1);
     const apex = hi.reduce((a, v) => a + v, 0) / hi.length;
-    if (g) { g.s0 = Math.min(g.s0, s0); g.s1 = Math.max(g.s1, s1); if (top > g.y) { g.y = top; g.apex = apex; } g.flat = g.flat && flat; }
-    else out.push({s0, s1, apex, y: top, flat});
+    const o = off.reduce((a, v) => a + v, 0) / off.length;
+    if (g) { g.s0 = Math.min(g.s0, s0); g.s1 = Math.max(g.s1, s1); if (top > g.y) { g.y = top; g.apex = apex; g.off = o; } g.flat = g.flat && flat; }
+    else out.push({s0, s1, apex, y: top, flat, off: o});
   }
   return out.sort((a, b) => a.s0 - b.s0);
 }
@@ -237,7 +243,12 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][], surf
   const fits = (s: number, w: number) => pcs.some(p => s - w / 2 > p.s0 + 0.1 && s + w / 2 < p.s1 - 0.1);
   const tiles = TILES.slice();
   const wins = [...parts.flatMap(p => p.wins), ...generic(spans, free, fits, tiles)];
-  const tall = gablesOn(L, surfaces), gables = tall.filter(g => !g.flat && g.y - 13.1 > 2.0).map(g => g.apex);
+  // a gable window only where the triangle holds it: 0.6 m either side of the window head inside the rakes
+  const tall = gablesOn(L, surfaces), gables = tall.filter(g => {
+    if (g.flat || g.y - 13.1 < 2.0) return false;
+    const half = Math.min(g.apex - g.s0, g.s1 - g.apex), at = half * (g.y - GABLE_WIN[1]) / (g.y - 13.1);
+    return half > 1.3 && at > 0.6;
+  });
   const F: Front = {tag: `n${i}`, a: L.a, b: L.b, n: L.n, ownEdge: true, segs: [{s: [0, L.len], bands: [[99, C.brick]], wins}], extra: (b, FF) => {
     // the brick string course over the ground floor
     longBand(b, FF, 0.02, L.len - 0.02, 3.78, 3.92, 0.05, C.dark);
@@ -261,12 +272,13 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][], surf
     }
     // the gables' own windows, on the gable triangle the shell keeps (3DBAG draws the gable; the kit rebuilds its
     // rectangle up to the eaves only): white frame and sash bars over dark glass, 4 cm proud
-    for (const g of gables) {
-      const [y0, y1] = GABLE_WIN, w = 0.95;
-      slab(b, FF.f, g, y0, w - 0.1, y1 - y0, 0.02, C.glass, 0);
-      for (const d of [-1, 1]) slab(b, FF.f, g + d * (w / 2 - 0.04), y0, 0.08, y1 - y0, 0.06, C.sash, 0);
-      for (const y of [y0, (y0 + y1) / 2, y1 - 0.08]) slab(b, FF.f, g, y, w, 0.08, 0.06, C.sash, 0);
-      slab(b, FF.f, g, y0 - 0.1, w + 0.12, 0.1, 0.12, C.dark, 0);
+    for (const G of gables) {
+      // on the gable's own plane (3DBAG sets some gables up to 0.3 m off the line), glass 4-6 cm and the frame 4-10 cm proud
+      const [y0, y1] = GABLE_WIN, w = 0.95, g = G.apex, o = G.off - ((FF.f.origin[0] - L.a[0]) * L.n[0] + (FF.f.origin[1] - L.a[1]) * L.n[1]);
+      slab(b, FF.f, g, y0, w - 0.1, y1 - y0, 0.02, C.glass, o + 0.04);
+      for (const d of [-1, 1]) slab(b, FF.f, g + d * (w / 2 - 0.04), y0, 0.08, y1 - y0, 0.06, C.sash, o + 0.04);
+      for (const y of [y0, (y0 + y1) / 2, y1 - 0.08]) slab(b, FF.f, g, y, w, 0.08, 0.06, C.sash, o + 0.04);
+      slab(b, FF.f, g, y0 - 0.1, w + 0.12, 0.1, 0.12, C.dark, o);
     }
   }};
   return {F, line: L, dormers: parts.flatMap(p => p.dormers), gables, tops: hAt};
