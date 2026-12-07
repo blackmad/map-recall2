@@ -9163,5 +9163,57 @@
    "triangles": 598,
    "cap": 600
   }
+ },
+ "nieuwen-amstel-churchill-oost": {
+  "sourceHash": "aa4bd984ad597784",
+  "buildVersion": 2,
+  "bytes": 84308,
+  "triangles": 5649,
+  "lod2": {
+   "sourceHash": "aa4bd984ad597784",
+   "buildVersion": 6,
+   "bytes": 13928,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "nieuwen-amstel-churchill-west": {
+  "sourceHash": "3c033a6a2a26a5f3",
+  "buildVersion": 2,
+  "bytes": 67820,
+  "triangles": 4370,
+  "lod2": {
+   "sourceHash": "3c033a6a2a26a5f3",
+   "buildVersion": 6,
+   "bytes": 14040,
+   "triangles": 594,
+   "cap": 600
+  }
+ },
+ "nieuwen-amstel-maasstraat": {
+  "sourceHash": "b70559f96bede9e9",
+  "buildVersion": 2,
+  "bytes": 74084,
+  "triangles": 4741,
+  "lod2": {
+   "sourceHash": "b70559f96bede9e9",
+   "buildVersion": 6,
+   "bytes": 13900,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "nieuwen-amstel-waalstraat": {
+  "sourceHash": "1a4672f9edad58f0",
+  "buildVersion": 2,
+  "bytes": 76648,
+  "triangles": 4856,
+  "lod2": {
+   "sourceHash": "1a4672f9edad58f0",
+   "buildVersion": 6,
+   "bytes": 13976,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }

@@ -1,0 +1,30 @@
+{
+ "id": "nieuwen-amstel-maasstraat",
+ "name": "Van den Nieuwen Amstel complex, Churchill-laan 99-113 and Maasstraat 27-31",
+ "heightMetres": 18,
+ "bagYear": 1927,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of Churchill-laan 99-113 and Maasstraat 27-31, part of ordekaart object 10821 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 2, B. van den Nieuwen Amstel jr. 1927, 42 panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell on the frame of the whole complex into scripts/landmarks/nieuwen-amstel-maasstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/nieuwen-amstel-maasstraat-brief.md and scripts/landmarks/nieuwen-amstel-maasstraat-inventory.json.",
+ "materialOverrides": {
+  "brick": "#765f56",
+  "greyBrick": "#4e413c",
+  "frame": "#ebe8de",
+  "stone": "#e4dfcc",
+  "concrete": "#e2e0d8",
+  "red": "#8f6253",
+  "dark": "#6b3326",
+  "glass": "#3b4448",
+  "slate": "#55524f"
+ },
+ "attribution": {
+  "title": "Rivierenbuurt housing (B. van den Nieuwen Amstel jr., 1927): Churchill-laan 99-113 with the Maasstraat corner",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of purple-brown brick under red pantile roofs on a deep cream boarded eaves, white-framed windows set in, stair towers standing forward with twin slender strips of small lights between toothed brick, four red-brown doors under a white canopy and a steep brick gable over the eaves, small white dormers. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

@@ -10775,6 +10775,66 @@
       "updatedAt": "2026-12-07T17:49:25.470Z",
       "version": "f071d9322e99c62b",
       "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-oost": {
+      "updatedAt": "2026-12-07T20:54:40.057Z",
+      "version": "aa4bd984ad597784",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-oost.lod1": {
+      "updatedAt": "2026-12-07T20:34:32.982Z",
+      "version": "fd9b76874af42e53",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-oost.lod2": {
+      "updatedAt": "2026-12-07T20:34:36.167Z",
+      "version": "ad0b6decc391a613",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-west": {
+      "updatedAt": "2026-12-07T20:57:13.984Z",
+      "version": "3c033a6a2a26a5f3",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-maasstraat": {
+      "updatedAt": "2026-12-07T20:54:58.531Z",
+      "version": "b70559f96bede9e9",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-west.lod1": {
+      "updatedAt": "2026-12-07T20:34:33.016Z",
+      "version": "7ddd24b586d49162",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-churchill-west.lod2": {
+      "updatedAt": "2026-12-07T20:34:36.573Z",
+      "version": "f33c681a1b881b5d",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-maasstraat.lod1": {
+      "updatedAt": "2026-12-07T20:34:33.051Z",
+      "version": "f7d4557149ed1e84",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-maasstraat.lod2": {
+      "updatedAt": "2026-12-07T20:34:37.039Z",
+      "version": "9cd4cc8fb853d26d",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-waalstraat": {
+      "updatedAt": "2026-12-07T20:54:30.328Z",
+      "version": "1a4672f9edad58f0",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-waalstraat.lod1": {
+      "updatedAt": "2026-12-07T20:39:23.434Z",
+      "version": "516e026e2aadc1df",
+      "dateSource": "asset-update"
+    },
+    "nieuwen-amstel-waalstraat.lod2": {
+      "updatedAt": "2026-12-07T20:39:25.285Z",
+      "version": "6448a26f66b4815b",
+      "dateSource": "asset-update"
     }
   }
 }
