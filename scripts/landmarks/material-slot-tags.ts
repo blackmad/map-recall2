@@ -343,14 +343,14 @@ const GULDEN_PIJP: Readonly<Record<string, SlotTag>> = {
 // Measured on gulden-aurikel-zuid w01-77 (Wingerdweg, sunlit: brick #c9a58f, ground storey #888480) and w04-289 (Aurikelstraat, against
 // the light: #473c3a, #27262c), set between the two.
 const GULDEN_AURIKEL: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#9c6a5a', why: 'the salmon-red brick of the upper storey (w01-77 sunlit, w04-289 shaded; toned down after the first in-game frame read orange)'},
+  brick: {slot: 'brick', measured: '#8e5f56', why: 'the salmon-red brick of the upper storey (w01-77 sunlit, w04-289 shaded); #9c6a5a read a little orange in the ?engine=own frame (lane gap-colours-20261207), so the Nigellestraat rings\' overcast-hue tint'},
   greyBrick: {slot: 'brick', measured: '#5e5052', why: 'the dark purple-brown brick of the ground storey up to the door heads'},
   stone: {slot: 'stucco', measured: '#e6e8e4', why: 'the white eaves boards'},
   concrete: {slot: 'stucco', measured: '#eceeea', why: 'the white boarded fronts and cheeks of the dormer strips'},
   frame: {slot: 'frame', measured: '#eceee9', why: 'the white window and door frames'},
   dark: {slot: 'door', measured: '#26302f', why: 'the near-black green front doors'},
   green: {slot: 'frame', measured: '#46605f', why: 'the dark grey-green frames of the dormer lights'},
-  red: {slot: 'roofTile', measured: '#8a6a5c', why: 'the weathered red pantiles of the saddle roofs'},
+  red: {slot: 'roofTile', measured: '#96503c', why: 'the red-brown pantiles of the saddle roofs; #8a6a5c read brown in the ?engine=own frame, so the Nigellestraat rings\' pantile (aurikel w06-141, lane gap-colours-20261207)'},
   slate: {slot: 'bitumen', measured: '#4a5458', why: 'the dormer caps and the flat tops of the rear dormers'},
   glass: {slot: 'glass', why: 'window glass'},
 };
