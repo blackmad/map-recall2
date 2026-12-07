@@ -148,7 +148,7 @@ const style = (tag: string, k: Kind, o: Partial<Style>): Style => ({
   tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'frame', roof: 'red',
   pitch: 4.6, winW: 1.9, cols: 3, groundW: 1.9, rows: [], towers: [], doorEvery: 3, lean: true, winDepth: 0.15, winEdge: 0.08,
   stairBay: k.stair === 'twin' ? twinLights('frame') : hexLights('frame'), door: k.stair === 'twin' ? {w: 2.0, cols: 2, back: 'green', y: [0.18, 2.35]} : {w: 1.1, cols: 1, back: 'green', y: [0.18, 2.3]},
-  decor: decor(k), straddle: true, ...o,
+  decor: decor(k), straddle: true, roofFor: roofByTilt, shellWallFor: roofStep, ...o,
 });
 
 // Amsteldijk crop w01-258 (recording_2025-07-14, 34.6 px/m): rows 0.9-2.3, 3.8-5.3, 6.8-8.4, 9.8-11.4 m, eaves 12.8 m
@@ -182,6 +182,22 @@ const AMSTELDIJK = style('a', TALL, {layout: flipped([4]), variant: quiet([73, 1
 const SMARAGD = style('m', TALL, {holdOn: [[[-76.3, -22.43], [-75.7, -22.57]], [[-62.8, -25.33], [-62.2, -25.47]], [[-72.0, -23.43], [-71.4, -23.57]]], layout: flipped([4, 9]), variant: quiet([78, 168], 20), absRows: {ground: [0.9, 2.3], first: [3.8, 5.3], pitch: 3.0, clear: 1.2}});
 // Israelskade crop w03-257 (50 px/m): rows 1.1-2.8, 4.2-5.8, 7.3-9.0 m, eaves 10.7 m; Granaatstraat w07-257 alike
 const LOWROWS = {absRows: {ground: [1.1, 2.75] as Row, first: [4.2, 5.8] as Row, pitch: 3.1, clear: 1.2}, layout: (e: {a: [number, number]; b: [number, number]; len: number}) => middleDoor(e), pitch: 2.9, winW: 1.55, groundW: 1.55, doorEvery: 4, plinthBand: 1.0};
+
+/**
+ * A 3DBAG step wall up in the roof (every corner above 9 m, under 2 m tall) between two roof shards: drawn in the deck grey,
+ * so the roof reads as one roof from above and not as a crazing of brick strips; gables and dormer fronts are taller.
+ */
+function roofStep(s: {rings: number[][][]}): Col | undefined {
+  const ys = s.rings[0].map(p => p[1]);
+  return Math.min(...ys) > 9 && Math.max(...ys) - Math.min(...ys) < 2 ? 'slate' : undefined;
+}
+/** Tiled slopes red, the flat decks bitumen grey (by the roof plane's tilt). */
+function roofByTilt(s: {rings: number[][][]}): Col {
+  const r = s.rings[0];
+  let nx = 0, ny = 0, nz = 0;
+  for (let i = 0; i < r.length; i++) { const a = r[i], c = r[(i + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); ny += (a[2] - c[2]) * (a[0] + c[0]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
+  return Math.abs(ny) / (Math.hypot(nx, ny, nz) || 1) > 0.97 ? 'slate' : 'red';
+};
 
 /** A complex part's shell: already on the complex's common ground (block-complex-prepare), so not levelled again. */
 const part = (src: unknown): Shell => ({...(src as Shell), groundsNAP: undefined});

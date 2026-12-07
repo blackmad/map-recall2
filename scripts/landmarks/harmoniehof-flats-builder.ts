@@ -4,6 +4,7 @@ import {ledgeStrip, put, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {toRing} from './multi-pand-shell-prepare';
+import type {Surface} from './worship-shell';
 import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import westSource from './harmoniehof-west-footprints.json';
 import coenenSource from './harmoniehof-coenen-footprints.json';
@@ -80,6 +81,10 @@ export type Style = {
   /** a second design on some fronts (by the run's facing and length): fields that replace the style's on that run; null: the
    * style as it is */
   variant?: (e: Run) => Partial<Style> | null;
+  /** roof colour per 3DBAG roof surface (absent: `roof` on every roof) */
+  roofFor?: (s: Surface) => Col;
+  /** colour of a 3DBAG wall left in the shell (hand-block-kit shellWallFor); absent: as before */
+  shellWallFor?: (s: Surface) => Col | undefined;
   layout?: (e: Run, seams: number[], i: number) => {cols: number[]; doors: number[]} | null;
   decor?: (b: BuildingTools, F: FR, at: {len: number; top: number; rows: Row[]; doors: number[]; cols: number[]; kept: Set<number>}) => void;
 };
@@ -391,7 +396,7 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
     return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : []);
   });
   buildHandBlock(b, {
-    src, fronts, wall: st.brick, roof: st.roof, ledge: st.brick, setbackAbove: 99, setbackColour: st.brick,
+    src, fronts, wall: st.brick, roof: st.roof, ...(st.roofFor ? {roofFor: st.roofFor} : {}), ...(st.shellWallFor ? {shellWallFor: st.shellWallFor} : {}), ledge: st.brick, setbackAbove: 99, setbackColour: st.brick,
     // 16 cm reveals: at 12 cm the frame face stands 3 cm behind the brick, in the audit's tight z-fight band
     gridDefaults: {depth: 0.16, edge: 0.05, frame: st.frame},
     zoned: w => (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),

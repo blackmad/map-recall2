@@ -174139,18 +174139,18 @@
         "depthCoverage": 1.006111673789449
       },
       "triangles": 25198,
-      "bytes": 337148,
+      "bytes": 338540,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "70014814a235ad8b",
+        "sourceHash": "30c14b8f6c7d78e5",
         "buildVersion": 2,
-        "bytes": 121060,
-        "triangles": 8112
+        "bytes": 119424,
+        "triangles": 8054
       },
       "lod2": {
-        "sourceHash": "70014814a235ad8b",
+        "sourceHash": "30c14b8f6c7d78e5",
         "buildVersion": 6,
-        "bytes": 28248,
+        "bytes": 29020,
         "triangles": 1499
       }
     },
@@ -175534,18 +175534,18 @@
         "depthCoverage": 0.9989283491561484
       },
       "triangles": 21110,
-      "bytes": 286812,
+      "bytes": 287520,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a1433ddea1539e36",
+        "sourceHash": "98c3124fee5bbeb0",
         "buildVersion": 2,
-        "bytes": 103456,
-        "triangles": 6779
+        "bytes": 102764,
+        "triangles": 6756
       },
       "lod2": {
-        "sourceHash": "a1433ddea1539e36",
+        "sourceHash": "98c3124fee5bbeb0",
         "buildVersion": 6,
-        "bytes": 27236,
+        "bytes": 27972,
         "triangles": 1500
       }
     },
@@ -178504,19 +178504,19 @@
         "depthCoverage": 1.0020823396010206
       },
       "triangles": 34581,
-      "bytes": 448204,
+      "bytes": 448836,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "44a2c3d9bd62fd8b",
+        "sourceHash": "e6660efabb759927",
         "buildVersion": 2,
-        "bytes": 170160,
-        "triangles": 12290
+        "bytes": 168832,
+        "triangles": 12214
       },
       "lod2": {
-        "sourceHash": "44a2c3d9bd62fd8b",
+        "sourceHash": "e6660efabb759927",
         "buildVersion": 6,
-        "bytes": 26848,
-        "triangles": 1493
+        "bytes": 27264,
+        "triangles": 1492
       }
     },
     "diamantbuurt-smaragdstraat": {
@@ -181893,18 +181893,18 @@
         "depthCoverage": 0.5500897777994371
       },
       "triangles": 25958,
-      "bytes": 335440,
+      "bytes": 336104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7ad47154b608c020",
+        "sourceHash": "38c156544f91e04c",
         "buildVersion": 2,
-        "bytes": 133580,
-        "triangles": 9057
+        "bytes": 132556,
+        "triangles": 8964
       },
       "lod2": {
-        "sourceHash": "7ad47154b608c020",
+        "sourceHash": "38c156544f91e04c",
         "buildVersion": 6,
-        "bytes": 27464,
+        "bytes": 28264,
         "triangles": 1498
       }
     }
