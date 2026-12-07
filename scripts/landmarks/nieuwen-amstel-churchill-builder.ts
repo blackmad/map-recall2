@@ -53,6 +53,7 @@ const WIN = (h: number, cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({
  *             the brick course under the top storey (default soffit only);
  *  g:s[:w] ground window; w:s[:w] window on both middle storeys; u:s[:w] top-storey window;
  *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window; d:s:w a dormer;
+ *  Y:s:w:y0:y1 a loggia: an opening 1.1 m deep with its glazed back;
  *  M:s0:s1:y0:y1 a pantile panel 5 cm proud of the wall (the mansard storey of a corner block where the 3DBAG wall runs up);
  *  A:s:w an attic window in the mansard storey (10.4-11.7 m) with a broad white surround.
  */
@@ -60,6 +61,21 @@ const WIN = (h: number, cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({
 type Layout = {tag: string; a: P2; b: P2; els: string; bands?: [number, string][]};
 /** Elements read off a second crop of the same front line, moved by `ds` (its start on the first crop's line). */
 const shift = (ds: number, els: string) => els.split(/\s+/).filter(Boolean).map(t => { const [k, ...v] = t.split(':'); return [k, ...v.map((x, i) => (i === 0 || (k === 'Z' || k === 'K' || k === 'R' || k === 'E') && i === 1 ? String(+(Number(x) + ds).toFixed(3)) : x))].join(':'); }).join(' ');
+/** Waalstraat w01-95, read at 48.3 px/m and mapped onto the 3DBAG piece ends (the gable 6.29-11.0 m, the block's end 33.63 m). */
+const WAAL = (() => {
+  const m = (x: number) => +(6.29 + (x - 7.25) * 1.0247).toFixed(2);
+  const t: string[] = [];
+  for (const [c, w] of [[9.45, 2.45]]) for (const y of ['10.1:11.5', '7.1:8.5', '4.2:5.5', '1.1:2.5']) t.push(`x:${m(c)}:${w}:${y}:4`);
+  t.push(`x:${m(9.4)}:0.5:13.8:15.0:1`);
+  for (const [c, w] of [[13.4, 2.1], [16.4, 2.4], [19.0, 1.45], [21.2, 1.55], [23.3, 1.45], [25.4, 1.45], [28.2, 2.6], [31.2, 2.6]]) t.push(`x:${m(c)}:${w}:9.9:11.5`);
+  for (const [c, w] of [[13.7, 1.45], [15.8, 1.45], [20.0, 2.6], [24.2, 2.5], [28.4, 1.5], [30.5, 1.45]]) t.push(`x:${m(c)}:${w}:4.45:5.5 x:${m(c)}:${w}:7.0:8.5`);
+  for (const c of [12.3, 13.0, 16.4, 17.2, 26.85, 27.6]) t.push(`D:${m(c)}:0.65`);
+  t.push(`D:${m(31.0)}:0.5`, `x:${m(20.1)}:2.5:1.0:2.5:4`, `x:${m(24.2)}:2.5:1.0:2.5:4`);
+  t.push(`K:${m(10.9)}:33.6:3.15:0.6:0.15`, `R:${m(10.9)}:33.6:4.45`, `E:${m(11.6)}:33.6:12.4`);
+  // the three dormers at 24.4-30.6 m stand on the 3DBAG hip toward the corner and poke out of it: left off
+  for (const [c, w] of [[14.0, 1.0], [15.8, 1.0]]) t.push(`d:${m(c)}:${w}`);
+  return t.join(' ');
+})();
 const LAYOUTS: Record<string, Layout[]> = {
   'nieuwen-amstel-churchill-oost': [
     /** w03-5 (recording_2025-07-14_12-49-24_01482), w02-5 (_01486), w04-5 (_01490): the three whole bays. */
@@ -143,6 +159,28 @@ const LAYOUTS: Record<string, Layout[]> = {
       + ' E:0:22.2:9.6:0 x:12.7:1.6:10.8:12.3 x:17.7:2.5:10.8:12.3:4 M:0:22.2:9.95:10.7 M:0:22.2:12.4:13.95 M:0:11.85:10.7:12.4 M:13.55:16.45:10.7:12.4 M:19.05:22.2:10.7:12.4'
       + ' x:24.8:1.2:10.5:11.8 x:24.8:1.2:13.5:14.8'},
   ],
+  'nieuwen-amstel-waalstraat': [
+    /** w07-6 (recording_2025-07-14_12-49-24_01495): Churchill-laan 45, the end bay over a projecting ground storey (ledge 4.3 m), as
+     * oost w05-8 drawn from its own crop. */
+    {tag: 'w07', a: [119.94, 0.36], b: [111.29, -0.48], els: 'D:0.85:0.65 D:1.55:0.65 x:3.35:1.7:1.1:2.6:3 x:6.65:2.5:1.1:2.6:4 R:0:8.69:4.3 '
+      + 'x:2.2:2.2:4.3:5.3:4 x:5.75:2.1:4.3:5.3:4 x:2.2:2.2:6.6:7.8:4 x:5.75:2.1:6.6:7.8:4 '
+      + [[1.25, 1.35], [3.06, 1.4], [4.88, 1.36], [6.7, 1.4]].map(([c, w]) => `x:${c}:${w}:9.2:10.5`).join(' ') + ' E:0:8.69:11.6 d:2.15:0.9 d:5.7:1.6'},
+    /** w08-2 (_01496): Churchill-laan 43, the corner block's front: two loggias over each other under white slabs, a white canopy over
+     * the ground windows, a door pair. */
+    {tag: 'w08', a: [128.45, 0.64], b: [119.94, 0.36], els: 'x:2.0:2.5:4.2:5.6:4 x:2.0:2.5:7.2:8.6:4 x:2.0:2.5:10.2:11.7:4 x:7.1:2.6:10.0:11.5:4 '
+      + 'Y:6.3:3.4:4.2:5.5 Y:6.3:3.4:7.1:8.4 K:4.4:8.4:8.6:0.15:0.12 K:4.4:8.4:5.7:0.15:0.12 K:0.1:4.4:3.2:0.4 '
+      + 'x:1.0:0.45:1.1:2.5 x:2.3:1.4:1.1:2.5 x:3.95:0.5:1.1:2.5 x:5.4:1.65:1.1:2.5 D:7.1:0.65 D:7.8:0.65 E:0:8.51:13.0 d:1.9:1.0'},
+    /** w06-5 (_01498): Churchill-laan 41, four window columns, the top storey under the boarded eaves at 13 m. */
+    {tag: 'w06', a: [139, 2.05], b: [128.31, 1.08], els: [[2.25, 1.5], [4.5, 1.6], [7.2, 1.6], [9.7, 1.4]].map(([c, w]) => `x:${c}:${w}:10.1:11.5 x:${c}:${w}:7.1:8.5 x:${c}:${w}:4.1:5.5`).join(' ')
+      + ' x:3.85:2.5:1.1:2.5:4 x:7.15:1.1:1.1:2.5 D:9.2:0.7 E:0:10.73:13.0'},
+    /** w05-95 (recording_2025-07-15_08-32-06_02145): Waalstraat 40, the corner block's Waalstraat return: the shop front under a white
+     * canopy, three storeys of windows, the hipped roof with a wide dormer. */
+    {tag: 'w05', a: [143.22, 13.65], b: [144.25, 2.53], els: 'S:6.9:5.6:0.8:3.0 K:3.9:10.1:3.2:0.3 x:5.3:1.45:10.2:11.6 x:8.3:1.0:10.2:11.6 '
+      + 'x:5.3:1.45:6.9:8.2 x:8.3:1.0:6.9:8.2 x:5.3:1.5:4.2:5.4 x:7.0:0.5:4.2:5.4 x:8.6:1.5:4.2:5.4 E:3.4:11.17:12.9'},
+    /** w01-95 (recording_2025-07-15_08-32-06_02140): Waalstraat 42-46, the stair-tower gable (apex 17.2 m) and the long block under the
+     * boarded eaves at 12.4 m over a projecting ground storey (brick parapet, white canopy) with door pairs. */
+    {tag: 'w01', a: [139.25, 47.33], b: [142.27, 13.53], els: WAAL},
+  ],
 };
 /** The 12.6 m bay module (oost w03-5), positions from the bay's left end. */
 const BAY = {ground: [1.62, 3.55, 5.48, 7.42, 9.35, 11.26], mid: [[1.45, 1.4], [4.81, 2.5], [8.07, 2.5], [11.39, 1.4]], top: [1.3, 3.36, 5.41, 7.46, 9.49, 11.55],
@@ -191,6 +229,7 @@ function makeFront(L: Layout): Made {
     else if (k === 'x') x(s, q[1], [q[2], q[3]], q[4] ?? (q[1] < 1 ? 1 : q[1] < 2 ? 2 : q[1] < 2.4 ? 3 : 4));
     else if (k === 'D') wins.push({s, w: q[1], y: [0.2, 2.75], o: {depth: 0.25, edge: 0.08, bar: 0.08, frame: C.frame, back: C.door, cols: 1, bars: [2.2]}});
     else if (k === 'S') wins.push({s, w: q[1], y: [q[2] ?? 0.5, q[3] ?? 3.0], o: {depth: 0.2, edge: 0.1, bar: 0.08, frame: C.frame, cols: Math.max(1, Math.round(q[1] / 1.3))}});
+    else if (k === 'Y') wins.push({s, w: q[1], y: [q[2], q[3]], o: {depth: 1.1, edge: 0.05, bar: 0.06, frame: C.frame, back: C.glass, cols: 4, bars: [(q[3] - q[2]) * 0.72]}});
     else if (k === 'M') dress.push((b, FF) => slab(b, FF.f, (s + q[1]) / 2, q[2], q[1] - s, q[3] - q[2], 0.05, C.tile));
     else if (k === 'A') wins.push({s, w: q[1], y: [10.4, 11.7], o: {...WIN(1.3, q[1] > 2 ? 4 : 2), edge: 0.18}});
     else if (k === 'd') dormers.push([s, q[1] || 1.2]);
@@ -277,12 +316,23 @@ export function flattenFront<S extends Surf>(surfs: S[], pands: number[], a: P2,
   return {surfaces: out, pands: po};
 }
 
+/**
+ * Free-standing low court pieces 3DBAG hangs on an addressed pand, left off (they read as nothing from the street and stand
+ * 2-5 m clear of the block, so the GLB audit counts them far outside the main body): [minX, minZ, maxX, maxZ] native.
+ * West: the 2.3 x 3.4 m, 2.5 m shed in the court behind Churchill-laan 95-97 (pand 0363100012127182).
+ */
+const COURT_SHEDS: Record<string, [number, number, number, number][]> = {'nieuwen-amstel-churchill-west': [[-82.6, -1.3, -79.9, 2.5]]};
+
 function build(b: BuildingTools, id: string, raw0: Src) {
-  let flat = {surfaces: raw0.surfaces as Surf[], pands: raw0.surfacePand};
+  const sheds = COURT_SHEDS[id] ?? [], inShed = (sf: Surf) => sheds.some(([x0, z0, x1, z1]) => sf.rings[0].every(p => p[0] > x0 && p[0] < x1 && p[2] > z0 && p[2] < z1 && p[1] < 3));
+  const keep = raw0.surfaces.map(sf => !inShed(sf as Surf));
+  let flat = {surfaces: (raw0.surfaces as Surf[]).filter((_, i) => keep[i]), pands: raw0.surfacePand.filter((_, i) => keep[i])};
   for (const L of LAYOUTS[id] ?? []) if (/(^|\s)[TP]:/.test(L.els)) flat = flattenFront(flat.surfaces, flat.pands, L.a, L.b);
   // coplanar wall pieces that meet at a party line become one wall, so a window over the line is one opening (bays: the 4th ground
   // window; towers: the door recess); a merged wall keeps the member index of a piece it shares a corner with
-  const mc = mergeCoplanar(flat.surfaces), key = (p: number[]) => p.map(v => v.toFixed(3)).join(',');
+  // the Waalstraat part has no stair-tower front to join and merging its walls opens the Jekerstraat roof seam (78 m of open edge)
+  const towersHere = (LAYOUTS[id] ?? []).some(L => /(^|\s)[TP]:/.test(L.els));
+  const mc = {surfaces: towersHere ? mergeCoplanar(flat.surfaces).surfaces : flat.surfaces}, key = (p: number[]) => p.map(v => v.toFixed(3)).join(',');
   const pandAt = new Map<string, number>();
   flat.surfaces.forEach((sf, i) => { if (sf.type === 'WallSurface') for (const p of sf.rings[0]) pandAt.set(key(p), flat.pands[i]); });
   const idx = new Map(flat.surfaces.map((sf, i) => [sf, i]));

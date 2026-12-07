@@ -3,7 +3,14 @@
  "id": "nieuwen-amstel-waalstraat",
  "pand": "0363100012072417",
  "brief": "scripts/landmarks/nieuwen-amstel-waalstraat-brief.md",
- "signature": [],
+ "signature": [
+  "na-waal-gable",
+  "na-windows",
+  "na-eaves",
+  "na-dormers",
+  "na-loggias",
+  "na-parapet"
+ ],
  "walls": [
   {
    "tag": "w01-95",
@@ -16,8 +23,85 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-15_08-32-06_02140",
    "capturedAt": "2025-07-15",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-waal-gable",
+     "kind": "other",
+     "where": "the stair-tower gable on the Waalstraat (apex 17.2 m), one window column and a light in its apex",
+     "approxSizeM": [
+      4.7,
+      17.2
+     ],
+     "plan": "modelled",
+     "how": "the 3DBAG gable prism kept, the openings from the crop",
+     "seenIn": "recording_2025-07-15_08-32-06_02140"
+    },
+    {
+     "id": "na-windows",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-15_08-32-06_02140"
+    },
+    {
+     "id": "na-eaves",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-15_08-32-06_02140"
+    },
+    {
+     "id": "na-dormers",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-15_08-32-06_02140"
+    },
+    {
+     "id": "na-parapet",
+     "kind": "canopy",
+     "where": "the projecting ground storey of the Waalstraat block: a brick parapet and the white canopy over the doors",
+     "approxSizeM": [
+      23.0,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "a brick ledge 0.3 m out at 4.45 m and a white canopy slab at 3.15 m",
+     "seenIn": "recording_2025-07-15_08-32-06_02140"
+    },
+    {
+     "id": "na-flagboxes",
+     "kind": "other",
+     "where": "small dark square flag-holder blocks between the windows at each floor",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m blocks; they do not read from the riding camera"
+     },
+     "seenIn": "recording_2025-07-15_08-32-06_02140"
+    }
+   ],
+   "note": "Waalstraat 42-46; the corner block at its Jekerstraat end stands off this line and takes the plain grid"
   },
   {
    "tag": "w02-185",
@@ -30,8 +114,22 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-15_08-32-06_02206",
    "capturedAt": "2025-07-15",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-side-windows",
+     "kind": "window-shape",
+     "where": "white-framed windows on the side return of the projecting shop block",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "the zoned window grid of the plain walls",
+     "seenIn": "recording_2025-07-15_08-32-06_02206"
+    }
+   ],
+   "note": "Jekerstraat 4-8: a tree hides the front in the only panorama; the storey rows drawn on the plain grid"
   },
   {
    "tag": "w03-185",
@@ -58,8 +156,22 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-15_08-32-06_02214",
    "capturedAt": "2025-07-15",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-side-windows-w04",
+     "kind": "window-shape",
+     "where": "white-framed windows on the side return of the projecting shop block",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "the zoned window grid of the plain walls",
+     "seenIn": "recording_2025-07-15_08-32-06_02214"
+    }
+   ],
+   "note": "the Jekerstraat end return"
   },
   {
    "tag": "w05-95",
@@ -72,8 +184,58 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-15_08-32-06_02145",
    "capturedAt": "2025-07-15",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-shops",
+     "kind": "window-shape",
+     "where": "white-framed shop windows and doors at Churchill-laan 73-75 under a white canopy, the upper storeys set back over a pantile pent",
+     "approxSizeM": [
+      9.0,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "set-in shop openings with white frames and red-brown doors; a white canopy slab; the pent left to the 3DBAG roof",
+     "seenIn": "recording_2025-07-15_08-32-06_02145"
+    },
+    {
+     "id": "na-windows-w05",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-15_08-32-06_02145"
+    },
+    {
+     "id": "na-eaves-w05",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-15_08-32-06_02145"
+    },
+    {
+     "id": "na-dormers-w05",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-15_08-32-06_02145"
+    }
+   ],
+   "note": "Waalstraat 40, the corner block"
   },
   {
    "tag": "w06-5",
@@ -86,8 +248,49 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01498",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-windows-w06",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-14_12-49-24_01498"
+    },
+    {
+     "id": "na-eaves-w06",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-14_12-49-24_01498"
+    },
+    {
+     "id": "na-flagboxes-w06",
+     "kind": "other",
+     "where": "small dark square flag-holder blocks between the windows at each floor",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m blocks; they do not read from the riding camera"
+     },
+     "seenIn": "recording_2025-07-14_12-49-24_01498"
+    }
+   ],
+   "note": "Churchill-laan 41"
   },
   {
    "tag": "w07-6",
@@ -100,8 +303,61 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01495",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-windows-w07",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-14_12-49-24_01495"
+    },
+    {
+     "id": "na-eaves-w07",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-14_12-49-24_01495"
+    },
+    {
+     "id": "na-dormers-w07",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-14_12-49-24_01495"
+    },
+    {
+     "id": "na-flagboxes-w07",
+     "kind": "other",
+     "where": "small dark square flag-holder blocks between the windows at each floor",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m blocks; they do not read from the riding camera"
+     },
+     "seenIn": "recording_2025-07-14_12-49-24_01495"
+    }
+   ],
+   "note": "Churchill-laan 45, the end bay"
   },
   {
    "tag": "w08-2",
@@ -114,8 +370,58 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01496",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-loggias",
+     "kind": "balcony-ironwork",
+     "where": "two loggias over each other in the corner block on the Churchill-laan under white concrete slabs",
+     "approxSizeM": [
+      3.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "openings 1.1 m deep with a glazed back and four lights; the slabs white boxes 0.15 m out",
+     "seenIn": "recording_2025-07-14_12-49-24_01496"
+    },
+    {
+     "id": "na-windows-w08",
+     "kind": "window-shape",
+     "where": "white-framed windows set in: six ground windows, two storeys of a two-light, two four-light and a two-light window, six two-light windows in the top storey under the eaves",
+     "approxSizeM": [
+      2.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "set-in openings 0.18 m deep with white frames, mullions and a transom at 72 %; the small panes of the top lights left off",
+     "seenIn": "recording_2025-07-14_12-49-24_01496"
+    },
+    {
+     "id": "na-eaves-w08",
+     "kind": "other",
+     "where": "the deep cream boarded eaves over every bay: soffit from the 12.2 m wall top, fascia 12.75-13.1 m about 0.85 m out",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "a cream soffit slab and fascia box per bay",
+     "seenIn": "recording_2025-07-14_12-49-24_01496"
+    },
+    {
+     "id": "na-dormers-w08",
+     "kind": "other",
+     "where": "small white dormers on the red pantile slope over the window columns, single and paired",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "stripDormer boxes with white front, cheeks and cap, two or four lights",
+     "seenIn": "recording_2025-07-14_12-49-24_01496"
+    }
+   ],
+   "note": "Churchill-laan 43"
   },
   {
    "tag": "w09-274",
@@ -128,8 +434,22 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-15_08-32-06_02210",
    "capturedAt": "2025-07-15",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-side-windows-w09",
+     "kind": "window-shape",
+     "where": "white-framed windows on the side return of the projecting shop block",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "the zoned window grid of the plain walls",
+     "seenIn": "recording_2025-07-15_08-32-06_02210"
+    }
+   ],
+   "note": "a court-side wall seen across the Jekerstraat"
   },
   {
    "tag": "w10-274",
@@ -142,8 +462,22 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-14_12-49-24_01493",
    "capturedAt": "2025-07-14",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "na-side-windows-w10",
+     "kind": "window-shape",
+     "where": "white-framed windows on the side return of the projecting shop block",
+     "approxSizeM": [
+      1.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "the zoned window grid of the plain walls",
+     "seenIn": "recording_2025-07-14_12-49-24_01493"
+    }
+   ],
+   "note": "a court-side wall"
   },
   {
    "tag": "w11-275",
