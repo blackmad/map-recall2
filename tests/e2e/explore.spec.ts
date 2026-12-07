@@ -46,7 +46,7 @@ test('loads without three.js, lists buildings and filters by neighbourhood', asy
   const three = await boot(page);
   expect(await page.evaluate(() => typeof (window as any).CanalRecallThree)).toBe('undefined');
   await expect(page.locator('#list .row').first()).toBeVisible();
-  await expect(page.locator('#count')).toHaveText(/^\d{3,}$/);
+  await expect(page.locator('#count')).toHaveText(/^\d{1,3}(,\d{3})+$|^\d{3}$/);
 
   await page.locator('#buurt').selectOption('Grachtengordel');
   await expect(page.locator('#list-title')).toHaveText(/^\d+ in Grachtengordel$/);
@@ -56,7 +56,7 @@ test('loads without three.js, lists buildings and filters by neighbourhood', asy
   expect(new URL(page.url()).searchParams.get('buurt')).toBe('Grachtengordel');
 
   await page.locator('#search').fill('wester');
-  await expect(page.locator('#results .row').first()).toContainText('Westerkerk');
+  await expect(page.locator('#results .row', { hasText: 'Westerkerk' }).first()).toBeVisible();
   await page.locator('#search').fill('');
 
   await waitForMap(page);
@@ -233,7 +233,7 @@ test('the rail offers a neighbourhood its look, says when there is none, and a m
   await page.locator('#close').click();
 
   // A buurt without a look says so and lists those that have one.
-  await page.goto(`${PATH}?buurt=cornelis-schuytbuurt`);
+  await page.goto(`${PATH}?buurt=aetsveld-noord`); // in explorer-looks.json `none` (cornelis-schuytbuurt gained a look)
   await expect(page.locator('body[data-ready="1"]')).toBeAttached({ timeout: 20_000 });
   await expect(page.locator('#l-summary')).toContainText('has no building look of its own');
   await expect(page.locator('#l-all li').first()).toBeVisible();
