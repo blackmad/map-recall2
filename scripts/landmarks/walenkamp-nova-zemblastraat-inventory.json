@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "walenkamp-nova-zemblastraat",
+ "pand": "0363100012094200",
+ "brief": "scripts/landmarks/walenkamp-nova-zemblastraat-brief.md",
+ "signature": [
+  "nzs-gables",
+  "nzs-white-storey",
+  "nzs-oculi"
+ ],
+ "walls": [
+  {
+   "tag": "w01-192",
+   "bearing": 192,
+   "lengthM": 74.9,
+   "centre": [
+    4.883314,
+    52.3902935
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00350",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "nzs-gables",
+     "kind": "other",
+     "where": "a steep white gable over every forward bay, paired two by two round a narrow stair bay, deep white bargeboards on small brackets",
+     "approxSizeM": [
+      4.4,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "the 3DBAG gable triangles (halves joined by mergeGableHalves) in white render, a plain white bargeboard slab along each rake and a white ledge across the gable base; the brackets left out"
+    },
+    {
+     "id": "nzs-oculi",
+     "kind": "window-shape",
+     "where": "a round light high in every gable, framed white, ringed by twelve small sunken dots",
+     "approxSizeM": [
+      1.3,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "oculus(): dark glass disc in a white ring 12 cm proud with a cross bar, twelve grey stone dots round it"
+    },
+    {
+     "id": "nzs-white-storey",
+     "kind": "other",
+     "where": "the third storey rendered white over three storeys of red-brown brick",
+     "approxSizeM": [
+      40,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "wall bands: brick to 10.0 m (scaled), render above"
+    },
+    {
+     "id": "nzs-squares",
+     "kind": "other",
+     "where": "a row of yellow brick squares under the first-floor sills, orange-red brick courses at the storey lines",
+     "approxSizeM": [
+      40,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "ochre squares 0.24 m on a 0.62 m pitch and four orange-red courses, 5-6 cm proud, on every bay at its own plane"
+    },
+    {
+     "id": "nzs-portals",
+     "kind": "window-shape",
+     "where": "pairs of round-arched brick portals in the set-back bays with dark green doors",
+     "approxSizeM": [
+      1.45,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "set-in openings 0.36 m deep with brick spandrels closing the corners to a round head and an orange-red rowlock arch"
+    },
+    {
+     "id": "nzs-windows",
+     "kind": "window-shape",
+     "where": "one wide three-light window per storey under each gable, narrow upright windows in the set-back and stair bays, white frames with transoms",
+     "approxSizeM": [
+      2.6,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "set-in openings with white frames, transom bars and stone sills"
+    },
+    {
+     "id": "nzs-oriels",
+     "kind": "tower",
+     "where": "white-framed canted glazed oriels from the first floor to the gable base, dark spandrel panels, on a pointed white corbel",
+     "approxSizeM": [
+      2.7,
+      9.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "cantedBayOn: slate body, a two-pane light per facet per storey, white corbel and cap"
+    },
+    {
+     "id": "nzs-mansard",
+     "kind": "other",
+     "where": "the set-back bays carry their third storey in the orange pantile roof slope over a white cornice, a two-light window in it",
+     "approxSizeM": [
+      4.2,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "how": "the 3DBAG wall above the cornice coloured as tile with the window set in; no slope"
+    },
+    {
+     "id": "nzs-dormers",
+     "kind": "other",
+     "where": "small white dormers in the pantile roof between the gables",
+     "approxSizeM": [
+      1.5,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_29_07_20_07_00350",
+     "skip": {
+      "reason": "too-small",
+      "note": "attic dormers in the 3DBAG roof; the roof is kept as 3DBAG draws it"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-12",
+   "bearing": 12,
+   "lengthM": 74.9,
+   "centre": [
+    4.88337,
+    52.3904565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-12",
+   "bearing": 12,
+   "lengthM": 7.2,
+   "centre": [
+    4.883824,
+    52.3903005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-192",
+   "bearing": 192,
+   "lengthM": 7.2,
+   "centre": [
+    4.8838319,
+    52.3903255
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00344",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam, monumenten 223020 (redengevende omschrijving)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/84fcfc1c-984f-4ffe-a522-3b7b426d7c3a?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}

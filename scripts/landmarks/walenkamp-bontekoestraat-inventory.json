@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "id": "walenkamp-bontekoestraat",
+ "pand": "0363100012070713",
+ "brief": "scripts/landmarks/walenkamp-bontekoestraat-brief.md",
+ "signature": [
+  "bon-gables",
+  "bon-white-storey",
+  "bon-oculi",
+  "bon-oriels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-282",
+   "bearing": 282,
+   "lengthM": 54.2,
+   "centre": [
+    4.881579,
+    52.3907665
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_09_32_34_00146",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "bon-gables",
+     "kind": "other",
+     "where": "a steep white gable over every forward bay, paired two by two round a narrow stair bay, deep white bargeboards on small brackets",
+     "approxSizeM": [
+      4.4,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "the 3DBAG gable triangles (halves joined by mergeGableHalves) in white render, a plain white bargeboard slab along each rake and a white ledge across the gable base; the brackets left out"
+    },
+    {
+     "id": "bon-oculi",
+     "kind": "window-shape",
+     "where": "a round light high in every gable, framed white, ringed by twelve small sunken dots",
+     "approxSizeM": [
+      1.3,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "oculus(): dark glass disc in a white ring 12 cm proud with a cross bar, twelve grey stone dots round it"
+    },
+    {
+     "id": "bon-white-storey",
+     "kind": "other",
+     "where": "the third storey rendered white over three storeys of red-brown brick",
+     "approxSizeM": [
+      40,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "wall bands: brick to 10.0 m (scaled), render above"
+    },
+    {
+     "id": "bon-squares",
+     "kind": "other",
+     "where": "a row of yellow brick squares under the first-floor sills, orange-red brick courses at the storey lines",
+     "approxSizeM": [
+      40,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "ochre squares 0.24 m on a 0.62 m pitch and four orange-red courses, 5-6 cm proud, on every bay at its own plane"
+    },
+    {
+     "id": "bon-portals",
+     "kind": "window-shape",
+     "where": "pairs of round-arched brick portals in the set-back bays with dark green doors",
+     "approxSizeM": [
+      1.45,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "set-in openings 0.36 m deep with brick spandrels closing the corners to a round head and an orange-red rowlock arch"
+    },
+    {
+     "id": "bon-windows",
+     "kind": "window-shape",
+     "where": "one wide three-light window per storey under each gable, narrow upright windows in the set-back and stair bays, white frames with transoms",
+     "approxSizeM": [
+      2.6,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "set-in openings with white frames, transom bars and stone sills"
+    },
+    {
+     "id": "bon-oriels",
+     "kind": "tower",
+     "where": "white-framed canted glazed oriels from the first floor to the gable base, dark spandrel panels, on a pointed white corbel",
+     "approxSizeM": [
+      2.7,
+      9.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "cantedBayOn: slate body, a two-pane light per facet per storey, white corbel and cap"
+    },
+    {
+     "id": "bon-middle-gable",
+     "kind": "other",
+     "where": "a larger, higher gable in the middle of the front",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "how": "the 3DBAG middle gable with its own bargeboards, light and oriels"
+    },
+    {
+     "id": "bon-dormers",
+     "kind": "other",
+     "where": "small white dormers in the pantile roof between the gables",
+     "approxSizeM": [
+      1.5,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "skip": {
+      "reason": "too-small",
+      "note": "attic dormers in the 3DBAG roof; the roof is kept as 3DBAG draws it"
+     }
+    },
+    {
+     "id": "bon-plaque",
+     "kind": "gable-stone",
+     "where": "beside Bontekoestraat 1: a plaque with the portrait of Bontekoe, \"Wilhelm IJsbr. Bontekoe Holl Zeevaarder van 1618 tot 1625\" (register 223020)",
+     "approxSizeM": [
+      0.5,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_10_02_09_32_34_00146",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 0.5 m plaque at the first floor; the portrait cannot be read at riding distance"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-192",
+   "bearing": 192,
+   "lengthM": 22,
+   "centre": [
+    4.8816561,
+    52.390508
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00374",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-102",
+   "bearing": 102,
+   "lengthM": 15.3,
+   "centre": [
+    4.881669,
+    52.3906855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-102",
+   "bearing": 102,
+   "lengthM": 15.3,
+   "centre": [
+    4.8817396,
+    52.3908888
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00448",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-11",
+   "bearing": 11,
+   "lengthM": 14.9,
+   "centre": [
+    4.881731,
+    52.390573
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002052_pano_0000_000948",
+   "capturedAt": "2021-03-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 7.9,
+   "centre": [
+    4.8817175,
+    52.3907855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam, monumenten 223020 (redengevende omschrijving)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/84fcfc1c-984f-4ffe-a522-3b7b426d7c3a?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}

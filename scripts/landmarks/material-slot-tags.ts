@@ -108,6 +108,22 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
 };
 
+/** Lane blocks-walenkamp-tasman-20261207: H.J.M. Walenkamp's Het Westen complex (ordekaart 14373, 1913-16), one palette for the
+ * three fronts. The sunlit 2025 Tasmanstraat crops carry a strong cyan cast (white render #8bebf2); measured on the overcast
+ * Bontekoestraat crop 2025_10_02_09_32_34_00146 (render #eff0e9): brick #7a6053-#886f65. */
+const WALENKAMP_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#82604f', why: 'the red-brown hand-moulded brick (walenkamp-bontekoestraat w01-282 piers #7a6053-#886f65; register 223020 "roodbruine handvormsteen")'},
+  stone: {slot: 'stucco', measured: '#ebe9e2', why: 'the white rendered third storey, gables, bargeboards and cornices (w01-282 #eff0e9)'},
+  red: {slot: 'roofTile', measured: '#b5634a', why: 'the orange pantile roofs and the tiled third storey of the set-back bays (register: "oranje dakpannen")'},
+  pink: {slot: 'accent', measured: '#a8503a', why: 'the orange-red brick courses and portal arches'},
+  ochre: {slot: 'accent', measured: '#c9a45c', why: 'the row of yellow brick squares under the first-floor sills (register: "in geel baksteen gemetseld vierkant motief")'},
+  frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window and oriel frames'},
+  dark: {slot: 'door', measured: '#2e3b33', why: 'the dark green doors (register: "donkergroene deuren")'},
+  slate: {slot: 'slate', measured: '#7a6f75', why: 'the grey-mauve spandrel panels of the oriels (w04-12); #5a4e55 read near black in the in-game frame'},
+  concrete: {slot: 'stone', measured: '#a9a7a0', why: 'the natural-stone sills and the sunken dots round the gable lights'},
+  blue: {slot: 'bitumen', measured: '#4a4c4e', why: 'palette name only: the flat roof decks'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-lippits-israels-20261207: M.J.E. Lippits & N.H.W. Scholte's complex (ordekaart 10727, 1922), one palette for the
  * five fronts. The 2025 crops share Stuyt's cyan cast next door (white frames #aec9cc): brick #958f86-#a0948a neutral (mortar
  * excluded), drawn red-brown at that lightness a shade under Stuyt's. */
@@ -779,6 +795,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'lippits-hilligaert': LIPPITS_TAGS,
   'lippits-vangogh-noord': LIPPITS_TAGS,
   'lippits-vangogh-zuid': LIPPITS_TAGS,
+  'walenkamp-tasmanstraat': WALENKAMP_TAGS,
+  'walenkamp-bontekoestraat': WALENKAMP_TAGS,
+  'walenkamp-nova-zemblastraat': WALENKAMP_TAGS,
   'stuyt-israelskade': STUYT_TAGS,
   'stuyt-israelskade-noord': STUYT_TAGS,
   'stuyt-hilligaert-zuid': STUYT_TAGS,
