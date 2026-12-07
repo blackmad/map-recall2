@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T10:10:00.383Z",
+ "generatedAt": "2026-12-07T12:10:45.377Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 836,
+ "headline": 838,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 692,
-   "counts": 678,
+   "models": 694,
+   "counts": 680,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 764,
+  "legacy-gallery": 766,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11293,6 +11293,56 @@
     "0363100012097139",
     "0363100012132982",
     "0363100012147743"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:noorlander-bellamystraat",
+   "name": "Noorlander block, Bellamystraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012081532",
+    "0363100012069039",
+    "0363100012131145",
+    "0363100012099202",
+    "0363100012075066",
+    "0363100012134227",
+    "0363100012108097",
+    "0363100012081452",
+    "0363100012138549",
+    "0363100012073389",
+    "0363100012094981",
+    "0363100012143257",
+    "0363100012067939"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:noorlander-hasebroekstraat",
+   "name": "Noorlander block, Hasebroekstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012149447",
+    "0363100012144553",
+    "0363100012080765",
+    "0363100012236316",
+    "0363100012233446",
+    "0363100012130888",
+    "0363100012088526",
+    "0363100012236798",
+    "0363100012117742",
+    "0363100012117879",
+    "0363100012148395"
    ],
    "namedPoi": true,
    "rideVisible": false,
