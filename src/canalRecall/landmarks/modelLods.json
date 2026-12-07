@@ -8272,51 +8272,55 @@
   }
  },
  "diamantbuurt-granaatstraat": {
-  "sourceHash": "30c14b8f6c7d78e5",
+  "sourceHash": "9de279763ad6e86c",
   "buildVersion": 2,
-  "bytes": 119424,
-  "triangles": 8054,
+  "bytes": 91332,
+  "triangles": 5841,
   "lod2": {
-   "sourceHash": "30c14b8f6c7d78e5",
+   "sourceHash": "9de279763ad6e86c",
    "buildVersion": 6,
-   "bytes": 29020,
-   "triangles": 1499
+   "bytes": 17288,
+   "triangles": 798,
+   "cap": 800
   }
  },
  "diamantbuurt-israelskade": {
-  "sourceHash": "98c3124fee5bbeb0",
+  "sourceHash": "619db4a01baf0eaa",
   "buildVersion": 2,
-  "bytes": 102764,
-  "triangles": 6756,
+  "bytes": 81164,
+  "triangles": 5079,
   "lod2": {
-   "sourceHash": "98c3124fee5bbeb0",
+   "sourceHash": "619db4a01baf0eaa",
    "buildVersion": 6,
-   "bytes": 27972,
-   "triangles": 1500
+   "bytes": 17488,
+   "triangles": 799,
+   "cap": 800
   }
  },
  "diamantbuurt-amsteldijk": {
-  "sourceHash": "e6660efabb759927",
+  "sourceHash": "8117c0cad7e7f100",
   "buildVersion": 2,
-  "bytes": 168832,
-  "triangles": 12214,
+  "bytes": 160636,
+  "triangles": 11743,
   "lod2": {
-   "sourceHash": "e6660efabb759927",
+   "sourceHash": "8117c0cad7e7f100",
    "buildVersion": 6,
-   "bytes": 27264,
-   "triangles": 1492
+   "bytes": 18800,
+   "triangles": 799,
+   "cap": 800
   }
  },
  "diamantbuurt-smaragdstraat": {
-  "sourceHash": "38c156544f91e04c",
+  "sourceHash": "e3f7a2f231766437",
   "buildVersion": 2,
-  "bytes": 132556,
-  "triangles": 8964,
+  "bytes": 109228,
+  "triangles": 7483,
   "lod2": {
-   "sourceHash": "38c156544f91e04c",
+   "sourceHash": "e3f7a2f231766437",
    "buildVersion": 6,
-   "bytes": 28264,
-   "triangles": 1498
+   "bytes": 18484,
+   "triangles": 800,
+   "cap": 800
   }
  },
  "sportstraat-gratama-noord": {

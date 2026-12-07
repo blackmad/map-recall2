@@ -177335,7 +177335,7 @@
         ],
         "max": [
           33.013999938964844,
-          15.383999824523926,
+          14,
           69.16539001464844
         ]
       },
@@ -177351,24 +177351,25 @@
       },
       "extent": {
         "widthMetres": 122.78647994995117,
-        "heightMetres": 15.490999825298786,
+        "heightMetres": 14.10700000077486,
         "depthMetres": 91.45555114746094,
         "depthCoverage": 1.006111673789449
       },
-      "triangles": 25198,
-      "bytes": 338540,
+      "triangles": 21588,
+      "bytes": 273532,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "30c14b8f6c7d78e5",
+        "sourceHash": "9de279763ad6e86c",
         "buildVersion": 2,
-        "bytes": 119424,
-        "triangles": 8054
+        "bytes": 91332,
+        "triangles": 5841
       },
       "lod2": {
-        "sourceHash": "30c14b8f6c7d78e5",
+        "sourceHash": "9de279763ad6e86c",
         "buildVersion": 6,
-        "bytes": 29020,
-        "triangles": 1499
+        "bytes": 17288,
+        "triangles": 798,
+        "cap": 800
       }
     },
     "diamantbuurt-israelskade": {
@@ -178730,7 +178731,7 @@
         ],
         "max": [
           59.19334030151367,
-          15.680999755859375,
+          14,
           55.465049743652344
         ]
       },
@@ -178746,24 +178747,25 @@
       },
       "extent": {
         "widthMetres": 121.42802429199219,
-        "heightMetres": 15.782999753952026,
+        "heightMetres": 14.101999998092651,
         "depthMetres": 63.83152151107788,
         "depthCoverage": 0.9989283491561484
       },
-      "triangles": 21110,
-      "bytes": 287520,
+      "triangles": 18653,
+      "bytes": 238996,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "98c3124fee5bbeb0",
+        "sourceHash": "619db4a01baf0eaa",
         "buildVersion": 2,
-        "bytes": 102764,
-        "triangles": 6756
+        "bytes": 81164,
+        "triangles": 5079
       },
       "lod2": {
-        "sourceHash": "98c3124fee5bbeb0",
+        "sourceHash": "619db4a01baf0eaa",
         "buildVersion": 6,
-        "bytes": 27972,
-        "triangles": 1500
+        "bytes": 17488,
+        "triangles": 799,
+        "cap": 800
       }
     },
     "diamantbuurt-amsteldijk": {
@@ -181700,8 +181702,8 @@
         ],
         "max": [
           67.07137298583984,
-          19.826000213623047,
-          53.89509582519531
+          16.217500686645508,
+          53.89512634277344
         ]
       },
       "placement": {
@@ -181715,25 +181717,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 119.255126953125,
-        "heightMetres": 19.826000214368104,
+        "widthMetres": 119.25515747070312,
+        "heightMetres": 16.217500687390565,
         "depthMetres": 86.68012237548828,
         "depthCoverage": 1.0020823396010206
       },
-      "triangles": 34581,
-      "bytes": 448836,
+      "triangles": 36004,
+      "bytes": 434844,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e6660efabb759927",
+        "sourceHash": "8117c0cad7e7f100",
         "buildVersion": 2,
-        "bytes": 168832,
-        "triangles": 12214
+        "bytes": 160636,
+        "triangles": 11743
       },
       "lod2": {
-        "sourceHash": "e6660efabb759927",
+        "sourceHash": "8117c0cad7e7f100",
         "buildVersion": 6,
-        "bytes": 27264,
-        "triangles": 1492
+        "bytes": 18800,
+        "triangles": 799,
+        "cap": 800
       }
     },
     "diamantbuurt-smaragdstraat": {
@@ -185089,7 +185092,7 @@
         ],
         "max": [
           20.453208923339844,
-          17.450000762939453,
+          16.017499923706055,
           22.20970344543457
         ]
       },
@@ -185105,24 +185108,25 @@
       },
       "extent": {
         "widthMetres": 116.29500579833984,
-        "heightMetres": 17.45000076368451,
+        "heightMetres": 16.017499924451112,
         "depthMetres": 63.86542320251465,
         "depthCoverage": 0.5500897777994371
       },
-      "triangles": 25958,
-      "bytes": 336104,
+      "triangles": 24550,
+      "bytes": 289072,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "38c156544f91e04c",
+        "sourceHash": "e3f7a2f231766437",
         "buildVersion": 2,
-        "bytes": 132556,
-        "triangles": 8964
+        "bytes": 109228,
+        "triangles": 7483
       },
       "lod2": {
-        "sourceHash": "38c156544f91e04c",
+        "sourceHash": "e3f7a2f231766437",
         "buildVersion": 6,
-        "bytes": 28264,
-        "triangles": 1498
+        "bytes": 18484,
+        "triangles": 800,
+        "cap": 800
       }
     },
     "sportstraat-gratama-noord": {

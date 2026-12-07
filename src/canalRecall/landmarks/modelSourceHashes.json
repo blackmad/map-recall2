@@ -1,5 +1,5 @@
 {
-  "toolchain": "63fde53094ce116d5cefcd66c4b9f9a2c72e561b4355db45a23a86083e0238c0",
+  "toolchain": "7b924e5bca916967bcd8113dd189a0f7fe5574825cfa44194a4d110ea8a1ee23",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "8121cc83e57480be189e275668638d3868062eac6a63ff743d3507e54bba3358",
@@ -157,10 +157,10 @@
     "delamar": "021838f514be487045219c6b5aca7f35b0d576ea05e547d8cc7216b253be73d4",
     "depot-scheepvaartmuseum": "76f6dfbac2f39e07c71eb5a7b0cb5bcb6c5d6557b195b948d657105d8648a2b5",
     "diamant-museum": "2b1112f0e4cf8d891f8e858bc0fc81043d2ffdab129bd2e6e1cba4e079345423",
-    "diamantbuurt-amsteldijk": "f1b6285c1e0efe68a7868ec8e3186c7e0f0ca564d63b50a9b7b61df6313f6283",
-    "diamantbuurt-granaatstraat": "baed7bcc6d0b975f23de6a23da32b30d6bdc98eb62f5d9f75bce67fa3434e946",
-    "diamantbuurt-israelskade": "43f931a6a72fc5acc5f62356b29e82ad1bd9972043155467e6668927cb582074",
-    "diamantbuurt-smaragdstraat": "13eba1d38238eb003d3b49585244be9471573044bcdd172569f5f1517f32c043",
+    "diamantbuurt-amsteldijk": "3e742be91657d2464e4fdb31f14946eb986cf37873c136c5b04144654e81f7e5",
+    "diamantbuurt-granaatstraat": "1ba52f81d996e82d4accf178d256d949395969a2a578dad0a83db29ebff7eef1",
+    "diamantbuurt-israelskade": "d26208b759f48f55df9d7c8d1482055cd9d73f60e9c61ad23e5d69944a70aaf8",
+    "diamantbuurt-smaragdstraat": "95b4214b473aa7eba56ed3f044aaafffcfc3554eae4cabd6318c78ce88e99df8",
     "dikker-thijs-leidsestraat": "7669d936f4ca481fc5fc5c4a0b6d3e89568579cd93c57171d920b57509f18760",
     "doelen-hotel": "d5c7c85339858dca752a6530baa9e5fae86908da882f4e5757534c718cfac5bb",
     "dominicus-savius-school": "1d08d5ffbbe01ca8f0546dd30b334efdfaf479235911e5dcf85537ae0113b37a",

@@ -3,6 +3,8 @@ import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, put, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {hexOutline, type Win} from './hand-block-kit';
+import {mansardShell, type MansardOpts} from './mansard-roof';
+import {levelToCommonGround, snapAcrossPands} from './multi-pand-shell-prepare';
 import {build, columns, type Row, type Style} from './harmoniehof-flats-builder';
 import type {Shell} from './harmoniehof-builder';
 import amsteldijkSource from './diamantbuurt-amsteldijk-footprints.json';
@@ -148,7 +150,7 @@ const style = (tag: string, k: Kind, o: Partial<Style>): Style => ({
   tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'frame', roof: 'red',
   pitch: 4.6, winW: 1.9, cols: 3, groundW: 1.9, rows: [], towers: [], doorEvery: 3, lean: true, winDepth: 0.15, winEdge: 0.08,
   stairBay: k.stair === 'twin' ? twinLights('frame') : hexLights('frame'), door: k.stair === 'twin' ? {w: 2.0, cols: 2, back: 'green', y: [0.18, 2.35]} : {w: 1.1, cols: 1, back: 'green', y: [0.18, 2.3]},
-  decor: decor(k), straddle: true, roofFor: roofByTilt, shellWallFor: roofStep, ...o,
+  decor: decor(k), straddle: true, roofFor: roofByTilt, ...o,
 });
 
 // Amsteldijk crop w01-258 (recording_2025-07-14, 34.6 px/m): rows 0.9-2.3, 3.8-5.3, 6.8-8.4, 9.8-11.4 m, eaves 12.8 m
@@ -183,14 +185,6 @@ const SMARAGD = style('m', TALL, {holdOn: [[[-76.3, -22.43], [-75.7, -22.57]], [
 // Israelskade crop w03-257 (50 px/m): rows 1.1-2.8, 4.2-5.8, 7.3-9.0 m, eaves 10.7 m; Granaatstraat w07-257 alike
 const LOWROWS = {absRows: {ground: [1.1, 2.75] as Row, first: [4.2, 5.8] as Row, pitch: 3.1, clear: 1.2}, layout: (e: {a: [number, number]; b: [number, number]; len: number}) => middleDoor(e), pitch: 2.9, winW: 1.55, groundW: 1.55, doorEvery: 4, plinthBand: 1.0};
 
-/**
- * A 3DBAG step wall up in the roof (every corner above 9 m, under 2 m tall) between two roof shards: drawn in the deck grey,
- * so the roof reads as one roof from above and not as a crazing of brick strips; gables and dormer fronts are taller.
- */
-function roofStep(s: {rings: number[][][]}): Col | undefined {
-  const ys = s.rings[0].map(p => p[1]);
-  return Math.min(...ys) > 9 && Math.max(...ys) - Math.min(...ys) < 2 ? 'slate' : undefined;
-}
 /** Tiled slopes red, the flat decks bitumen grey (by the roof plane's tilt). */
 function roofByTilt(s: {rings: number[][][]}): Col {
   const r = s.rings[0];
@@ -207,7 +201,31 @@ const seams = (src: unknown): number[][][] => {
   return (s.complexRings ?? []).filter(r => !own.has(JSON.stringify(r)));
 };
 
-export const buildDiamantbuurtAmsteldijk = (_w: number, _d: number, b: BuildingTools) => build(b, amsteldijkSource as unknown as Shell, AMSTELDIJK);
-export const buildDiamantbuurtSmaragdstraat = (_w: number, _d: number, b: BuildingTools) => build(b, smaragdSource as unknown as Shell, SMARAGD);
-export const buildDiamantbuurtGranaatstraat = (_w: number, _d: number, b: BuildingTools) => build(b, part(granaatSource), style('g', LOW, {...LOWROWS, seam: seams(granaatSource)}));
-export const buildDiamantbuurtIsraelskade = (_w: number, _d: number, b: BuildingTools) => build(b, part(israelsSource), style('i', LOW, {...LOWROWS, seam: seams(israelsSource)}));
+/**
+ * The roofs, drawn whole (mansard-roof.ts) in place of the 3DBAG shards, which read from above as notched grey slabs (the
+ * 2026-12-07 What's New capture). Heights from the 3DBAG roofs per pand (median eaves and deck of the ordinary panden; the
+ * corner panden's taller shards go): the tall blocks a red-tiled mansard from 12.3-12.5 m to a flat deck at 15.2-15.4 m
+ * (2.2 m run, about 53 degrees); the low blocks a pitched tiled roof behind the parapet from 9.2 m rising 4.8 m (3DBAG
+ * crests 14.0-14.2 m) over a 3.6 m run, the crest a narrow tiled strip. The deck is closed by 1.6 m, so the court-side stair jogs widen the slope instead of
+ * notching the deck. Granaat- and Israelskade share one roof line, and
+ * their shared wall takes no slope (a gable instead).
+ */
+const TALL_ROOF = {depth: 2.2, smooth: 1.6}, LOW_ROOF = {eaves: 9.2, top: 14.0, depth: 3.6, smooth: 1.6};
+function roofed(src: Shell, o: Omit<MansardOpts, 'isSeam'>, seamRings: number[][][] = []): Shell {
+  const pands = src.surfacePand ?? src.surfaces.map(() => 0);
+  const lev = src.groundsNAP ? levelToCommonGround(src.surfaces, pands, src.groundsNAP) : src.surfaces;
+  const snapped = snapAcrossPands(lev as never, pands) as Shell['surfaces'];
+  const segs = seamRings.flatMap(r => r.map((p, i) => [p, r[(i + 1) % r.length]]));
+  const near = (x: number, z: number, a: number[], b: number[]) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2));
+    return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz);
+  };
+  const isSeam = (a: number[], b: number[]) => segs.some(([p, q]) => near(a[0], a[2], p, q) < 0.3 && near(b[0], b[2], p, q) < 0.3);
+  const r = mansardShell(snapped as never, pands, {...o, isSeam});
+  return {...src, surfaces: r.surfaces as never, surfacePand: r.pands, groundsNAP: undefined};
+}
+
+export const buildDiamantbuurtAmsteldijk = (_w: number, _d: number, b: BuildingTools) => build(b, roofed(amsteldijkSource as unknown as Shell, {eaves: 12.5, top: 15.4, ...TALL_ROOF}), AMSTELDIJK);
+export const buildDiamantbuurtSmaragdstraat = (_w: number, _d: number, b: BuildingTools) => build(b, roofed(smaragdSource as unknown as Shell, {eaves: 12.3, top: 15.2, ...TALL_ROOF}), SMARAGD);
+export const buildDiamantbuurtGranaatstraat = (_w: number, _d: number, b: BuildingTools) => build(b, roofed(part(granaatSource), LOW_ROOF, seams(granaatSource)), style('g', LOW, {...LOWROWS, seam: seams(granaatSource), roofFor: () => 'red'}));
+export const buildDiamantbuurtIsraelskade = (_w: number, _d: number, b: BuildingTools) => build(b, roofed(part(israelsSource), LOW_ROOF, seams(israelsSource)), style('i', LOW, {...LOWROWS, seam: seams(israelsSource), roofFor: () => 'red'}));
