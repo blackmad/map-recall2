@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Round 16: Van Epen's Bertelmanplein neighbours; the explorer index under its cap (2026-12-07)
+
+- **epen-{amstelveenseweg,willaertstraat,bernard-kochstraat}** (1921, ordekaart 10182): the Bertelmanplein ring's language, plus `hexLantern` over each portiek.
+- **epen-{lastmankade,des-presstraat,bertelmanplein-west}** (1926, ordekaart 10179, rijksmonument 504924): three storeys under pantile saddle roofs, eaves at 8.4 m, `layout1926`, rows in metres, and `--foot-to-ground` for members that 3DBAG lifts 0.8–1.1 m.
+  - **Sent back once.** The first sheet had matched a court wall to a panorama of the opposite row, so the overlay looked wrong while the casements really were too lean. The sheets are now rendered with `--chords` on the street fronts.
+  - **New flats-builder Style options**, byte-identical when absent: `gardenRow`, `plainAt`, `sill`, `stepW`.
+- **Explorer index.** It hit the 384 KB cap again (the rest gate failed test:explorer).
+  - The stored file now leaves out the default `models/<id>.glb` URL and writes `lod: 1` for the default `.lod1.glb`. `expandIndex` restores both for explore.html and build-looks. This took it from 383 to 335 KB.
+  - Three stale explore.spec checks, which are not in the gate, now pass: the count gained a thousands separator; cornelis-schuytbuurt gained a look, so the no-look case uses aetsveld-noord; and a search for "wester" now lists Westerdok first.
+
 ## Rounds 14–15: Van Epen's Bertelmanplein ring and Gulden & Geldmaker's Aurikelstraat rows (2026-12-07)
 
 - **epen-{krusemanstraat,bertelmanstraat,bertelmanplein}** (J.C. van Epen 1921, ordekaart 10180, 32 portiek pands): a closed five-storey ring drawn through `harmoniehof-flats-builder`.
