@@ -2,7 +2,7 @@
  * parts. The 2025 crops carry a strong cyan cast (brick reads neutral: w01-89 shaded piers #414547/#3f403b, w03-168 sunlit
  * #87867d, w02-348 #616c67); drawn as the dark purple-brown the panoramas show once the cream frames are taken as neutral. */
 const PETERS_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#5f4a44', why: 'the purple-brown brick (w01-89 #414547 shaded, w03-168 #87867d sunlit, w02-348 #616c67; cast-corrected warm)'},
+  brick: {slot: 'brick', measured: '#5d4a46', why: 'the purple-brown brick (w01-89 #414547 shaded, w03-168 #87867d sunlit, w02-348 #616c67; cast-corrected warm; #5f4a44 read a shade red in the in-game frame, so cooled)'},
   greyBrick: {slot: 'brick', measured: '#4a3c38', why: 'the darker plinth and brick arch round the tower gate'},
   frame: {slot: 'frame', measured: '#e2dcc0', why: 'the cream window frames, the glazed bands, ledges, oriel boxes and stair-light grilles (w03-168 sunlit cream)'},
   stone: {slot: 'frame', measured: '#e2dcc0', why: 'palette name only: the cream door frames'},

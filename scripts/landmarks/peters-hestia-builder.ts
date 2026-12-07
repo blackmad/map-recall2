@@ -3,6 +3,7 @@ import * as T from 'three';
 import {put, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {longBand, type Win, type Zone} from './hand-block-kit';
+import {cantedBayOn} from './canted-bay-kit';
 import {build, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
 import {courtOf, grounded, partyWall} from './epen-bertelman-builder';
@@ -57,6 +58,13 @@ const LAYOUTS: Layout[] = [
       + 'S:9.2:3.8 G:12.8:1.8 S:17.7:2.0 S:20.9:3.8 S:24.9:3.8 G:28.45:1.9 P:30.85:1.2 G:33.1:1.8 S:35.95:2.7 D:37.65:0.7 D:39.05:0.7 S:41.05:2.9 G:43.95:1.9 '
       + 'P:46.05:1.1 G:48.15:1.7 G:51.65:2.5 D:54.25:0.9 S:58.0:3.6 S:62.0:3.6 S:3.5:4.6 '
       + 'B:2.6:62.2 Q:6.8:58.0 A:15.2 A:17.3 A:29.9 A:32.0 A:44.6 A:46.7 C:15.1 C:22.9 C:30.8 C:38.6 C:46.5'},
+  /** peters-amstelveenseweg run 5, the Amstelveenseweg south of the jog (w04-79, recording_2025-07-30_05-50-45_00141, 50 px/m,
+   * south end at the left; run 5 from crop 5.0 m): three-light windows on three storeys over a black glazed shop front. */
+  {x: 39.5, z: 17.95, off: 5.0, rows: [[5.3, 7.1], [8.3, 10.1], [11.2, 12.9]], ground: [1.5, 4.2], els: 'W:9.7:2.4 W:13.1:2.4 W:16.5:2.4 X:13.1:9.2 V:6.1:2.0'},
+  /** peters-amstelveenseweg run 1, the Laan der Hesperiden corner (w06-168, recording_2025-07-30_05-50-45_00147, 50 px/m, west end
+   * at the left): two window columns on three storeys and a tall stair light over black-glazed ground windows, the one-storey
+   * black glass pavilion on the corner. */
+  {x: 32.8, z: 32.0, rows: [[4.6, 6.6], [7.7, 9.6], [10.8, 12.8]], ground: [0.7, 2.6], els: 'W:3.25:1.7 W:6.35:1.9 X:3.25:1.8 X:6.35:1.9 L:1.0:1.0 D:9.55:0.9 X:13.95:7.8:3.9'},
   /** peters-amstelveenseweg run 7, the Eosstraat's lower east block over the café (w02-348, recording_2025-07-30_05-50-45_00118,
    * 44.1 px/m, east end at the left). */
   {x: 25.65, z: -51.45, rows: [[4.4, 5.9], [7.0, 8.7], [9.7, 11.4]], ground: [0.4, 2.9],
@@ -89,7 +97,7 @@ const LAYOUTS: Layout[] = [
 /** The openings of a run from its layout (s on the run: crop s - off). */
 function layoutWins(L: Layout) {
   const wins: Win[] = [], chains: number[] = [], bands: [number, number][] = [], oriels: [number, number][] = [], canopies: [number, number][] = [];
-  const ledges: [number, number][] = [], arches: [number, number][] = [];
+  const ledges: [number, number][] = [], arches: [number, number][] = [], bays: [number, number][] = [];
   const off = L.off ?? 0;
   for (const tok of L.els.split(/\s+/).filter(Boolean)) {
     const [k, a, c, d] = tok.split(':'), s = Number(a) - off, w = c === undefined ? NaN : Number(c);
@@ -110,10 +118,12 @@ function layoutWins(L: Layout) {
     else if (k === 'L') wins.push({s, w, y: [3.45, 6.3], o: WIN({frame: 'frame', cols: Math.max(1, Math.round(w / 0.33)), rows: 6, depth: 0.14, edge: 0.06})});
     else if (k === 'O') { wins.push({s, w, y: L.rows[0], o: CASE(L.rows[0][1] - L.rows[0][0], 3)}); oriels.push([s, w]); }
     else if (k === 'K') canopies.push([s, Number(c) - off]);
+    else if (k === 'X') wins.push({s, w, y: [L.ground[0], d ? Number(d) : L.ground[1]], o: WIN({frame: 'dark', back: 'dark', cols: Math.max(1, Math.round(w / 1.2)), rows: w > 4 ? 2 : 1, depth: 0.18})});
+    else if (k === 'V') bays.push([s, w]);
     else if (k === 'E') ledges.push([s, Number(c) - off]);
     else if (k === 'R') { wins.push({s, w, y: [0.12, L.ground[1]], o: {depth: 0.22, edge: 0.08, frame: 'frame', back: 'red', cols: w > 1.2 ? 2 : 1, bar: 0.08}}); if (w >= 1.9) arches.push([s, w]); }
   }
-  return {wins, chains, bands, oriels, canopies, ledges, arches};
+  return {wins, chains, bands, oriels, canopies, ledges, arches, bays};
 }
 
 const part = (src: unknown): Shell => ({...(src as Shell), groundsNAP: undefined});
@@ -157,7 +167,7 @@ const style = (tag: string, raw: unknown): Style => {
 
 /** Ledges, caps, railing and toothed pilaster strips of an explicit front. */
 function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
-  const {chains, bands, oriels, canopies, ledges, arches} = layoutWins(L);
+  const {chains, bands, oriels, canopies, ledges, arches, bays} = layoutWins(L);
   const on = (s: number) => s > 0.05 && s < F.len - 0.05;
   // the grey concrete ledge over the shop storey (w01-89: 3.85-4.15 m, 0.3 m out)
   if (L.els.includes('S:')) longBand(b, F, 0.2, F.len - 0.2, 3.85, 4.15, 0.3, 'concrete');
@@ -195,6 +205,13 @@ function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
     put(b, F.f, halfDisc(w / 2, 0.06), s, L.ground[1], 0.005, 'red');
     put(b, F.f, halfRing(w / 2, w / 2 + 0.25, 0.08), s, L.ground[1], 0, 'greyBrick');
   }
+  // the stack of canted oriels on the stair tower beside the Amstelveenseweg jog (w04-79: brick body 4.4-13.0 m, cream-framed
+  // lights on three storeys, 0.6 m out)
+  for (const [s, w] of bays) if (on(s - w / 2) && on(s + w / 2)) cantedBayOn(b, F.f, {
+    plan: {t: s, base: w, front: w - 0.8, out: 0.6}, body: [4.4, 13.0],
+    windows: L.rows.map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, sideCols: 1, margin: 0.12, out: 0.02})),
+    bands: [{y: 13.0, h: 0.15, d: 0.06, colour: 'frame'}], colours: {wall: 'brick', trim: 'frame', glass: 'glass', frame: 'frame'},
+  });
   // toothed pilaster strips: brick blocks 0.24 m proud every 0.5 m from 3.3 to 10.4 m (w01-89)
   for (const s of chains) for (let y = 4.3; y < 10.3; y += 0.5) slab(b, F.f, s, y, 0.24, 0.25, 0.12, 'brick');
 }

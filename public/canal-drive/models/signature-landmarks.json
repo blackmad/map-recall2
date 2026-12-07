@@ -231818,7 +231818,7 @@
       },
       "bagYear": 1928,
       "materialOverrides": {
-        "brick": "#5f4a44",
+        "brick": "#5d4a46",
         "greyBrick": "#4a3c38",
         "frame": "#e2dcc0",
         "stone": "#e2dcc0",
@@ -232142,9 +232142,21 @@
         "depthMetres": 29.543757438659668,
         "depthCoverage": 1.008319366507156
       },
-      "triangles": 17059,
-      "bytes": 218156,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 17163,
+      "bytes": 219876,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7afbe899223c92ca",
+        "buildVersion": 2,
+        "bytes": 77388,
+        "triangles": 4873
+      },
+      "lod2": {
+        "sourceHash": "7afbe899223c92ca",
+        "buildVersion": 6,
+        "bytes": 28516,
+        "triangles": 1499
+      }
     },
     "peters-eosstraat": {
       "id": "peters-eosstraat",
@@ -232184,7 +232196,7 @@
       },
       "bagYear": 1928,
       "materialOverrides": {
-        "brick": "#5f4a44",
+        "brick": "#5d4a46",
         "greyBrick": "#4a3c38",
         "frame": "#e2dcc0",
         "stone": "#e2dcc0",
@@ -232490,7 +232502,19 @@
       },
       "triangles": 8825,
       "bytes": 125092,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "dba70d0807d5ab32",
+        "buildVersion": 2,
+        "bytes": 53820,
+        "triangles": 3068
+      },
+      "lod2": {
+        "sourceHash": "dba70d0807d5ab32",
+        "buildVersion": 6,
+        "bytes": 27396,
+        "triangles": 1320
+      }
     },
     "peters-hesperiden": {
       "id": "peters-hesperiden",
@@ -232533,7 +232557,7 @@
       },
       "bagYear": 1928,
       "materialOverrides": {
-        "brick": "#5f4a44",
+        "brick": "#5d4a46",
         "greyBrick": "#4a3c38",
         "frame": "#e2dcc0",
         "stone": "#e2dcc0",
@@ -232983,7 +233007,20 @@
       },
       "triangles": 9459,
       "bytes": 134756,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "236da0255b8201b9",
+        "buildVersion": 2,
+        "bytes": 60628,
+        "triangles": 3504
+      },
+      "lod2": {
+        "sourceHash": "236da0255b8201b9",
+        "buildVersion": 6,
+        "bytes": 14272,
+        "triangles": 600,
+        "cap": 600
+      }
     }
   }
 }
