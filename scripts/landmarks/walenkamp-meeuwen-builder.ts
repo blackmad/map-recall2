@@ -124,7 +124,8 @@ function streetLines(runs: Run[]): Line[] {
       }
     }
     group.forEach(r => used.add(r));
-    const o = Math.max(...group.map(off));
+    // the plane of most of the front's length (the seed's), not the most proud: 3DBAG stands the gable bays forward
+    const main = group.filter(r => Math.abs(off(r) - o0) < 0.25), o = main.reduce((t, r) => t + off(r) * r.len, 0) / main.reduce((t, r) => t + r.len, 0);
     const at = (s: number): P2 => [u[0] * s + n[0] * o, u[1] * s + n[1] * o];
     out.push({a: at(lo), b: at(hi), n, u, len: hi - lo, runs: group});
   }
@@ -165,25 +166,42 @@ function bendLines(runs: Run[], used: Set<Run>): Line[] {
 /**
  * The facets of a bend (every run of a bend line) and the short facets a straight line took in (under 1.2 m) are moved onto
  * the line's plane, with every vertex of the shell standing on their feet (the roof's eaves corners), so the rebuilt walls are
- * one plane that carries windows and oriels; the bends move by 0.3 m at most.
+ * one plane that carries windows and oriels (the bends move by up to 1 m: 3DBAG facets the gable pairs there into canted bays
+ * the panoramas do not show).
  */
 function flattenFacets(surfaces: {type: string; rings: number[][][]}[], lines: Line[], nStraight: number) {
   const move = new Map<string, P2>(), key = (x: number, z: number) => `${Math.round(x * 20)},${Math.round(z * 20)}`;
   lines.forEach((L, i) => {
     const off = L.a[0] * L.n[0] + L.a[1] * L.n[1];
     for (const r of L.runs) {
-      if (i < nStraight && r.len >= 1.2) continue;
-      for (const p of [r.a, r.b]) {
+      const dm = ((r.a[0] + r.b[0]) / 2) * L.n[0] + ((r.a[1] + r.b[1]) / 2) * L.n[1] - off;
+      // on a straight line: short facets, and the fronts of the bays 3DBAG stands 0.25-1.2 m proud of it
+      if (i < nStraight && r.len >= 1.2 && !(Math.abs(dm) > 0.25 && r.len < 5)) continue;
+      for (const p of [r.a, r.b, ...(r.pieces ?? []).flatMap(q => [q[0], q[1]])]) {
         const d = p[0] * L.n[0] + p[1] * L.n[1] - off;
-        if (Math.abs(d) > 0.45) continue;
+        if (Math.abs(d) > 1.2) continue;
         move.set(key(p[0], p[1]), [p[0] - L.n[0] * d, p[1] - L.n[1] * d]);
       }
     }
   });
-  for (const sf of surfaces) for (const ring of sf.rings) for (const v of ring) {
-    const m = move.get(key(v[0], v[2]));
-    if (m) { v[0] = m[0]; v[2] = m[1]; }
+  let moved = 0;
+  const lineOf = new Map<string, Line>();
+  lines.forEach(L => { const off = L.a[0] * L.n[0] + L.a[1] * L.n[1]; for (const r of L.runs) for (const p of [r.a, r.b]) if (Math.abs(p[0] * L.n[0] + p[1] * L.n[1] - off) <= 1.2) lineOf.set(key(p[0], p[1]), L); });
+  for (const sf of surfaces) {
+    let L: Line | undefined;
+    for (const ring of sf.rings) for (const v of ring) {
+      const k = key(v[0], v[2]), m = move.get(k);
+      if (m) { L ??= lineOf.get(k); v[0] = m[0]; v[2] = m[1]; moved++; }
+    }
+    // a wall whose foot moved: its other vertices off the plane (the bay's apex, a welded midpoint) follow it
+    if (sf.type !== 'WallSurface' || !L) continue;
+    const off = L.a[0] * L.n[0] + L.a[1] * L.n[1];
+    for (const ring of sf.rings) for (const v of ring) {
+      const d = v[0] * L.n[0] + v[2] * L.n[1] - off;
+      if (Math.abs(d) > 1e-4 && Math.abs(d) <= 1.2) { v[0] -= L.n[0] * d; v[2] -= L.n[1] * d; moved++; }
+    }
   }
+  if (process.env.WALENKAMP_DEBUG) console.log('flatten', move.size, 'keys', moved, 'vertices', [...move.keys()].slice(0, 12).join(' '));
 }
 
 /** The street gables 3DBAG draws on a line: wall pieces within 1.3 m of its plane rising over GABLE_TOP to one apex. */
@@ -378,9 +396,22 @@ function build(b: BuildingTools, raw0: Src, part: 'meeuwen' | 'mezen' | 'ganzen'
     .filter(e => e.len >= 0.25 && !inOther((e.a[0] + e.b[0]) / 2 + e.n[0] * 0.3, (e.a[1] + e.b[1]) / 2 + e.n[1] * 0.3));
   const isStreet = (e: Run) => facesStreet(all, [(e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2], e.n);
   const street = runs.filter(isStreet);
-  const straight = streetLines(street.filter(e => e.len >= 0.8));
+  const straight = streetLines(street.filter(e => e.len >= 1.2));
   const lines = [...straight, ...bendLines(street, new Set(straight.flatMap(L => L.runs)))];
+  // the canted facets of the gable bays at the bends: adopted by the straight line they stand within 1.2 m of, then flattened onto it
+  const taken = new Set(lines.flatMap(L => L.runs));
+  for (const r of street) if (!taken.has(r)) {
+    const m: P2 = [(r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2];
+    const L = straight.find(L => {
+      const t = (m[0] - L.a[0]) * L.u[0] + (m[1] - L.a[1]) * L.u[1], d = (m[0] - L.a[0]) * L.n[0] + (m[1] - L.a[1]) * L.n[1];
+      return t > 0 && t < L.len && Math.abs(d) < 1.2 && r.n[0] * L.n[0] + r.n[1] * L.n[1] > 0.6;
+    });
+    if (L) { L.runs.push(r); taken.add(r); }
+  }
   flattenFacets(src.surfaces as never, lines, straight.length);
+  if (process.env.WALENKAMP_BOX) { const [x0, x1, z0, z1] = process.env.WALENKAMP_BOX.split(',').map(Number);
+    for (const r of street) { const m = [(r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2]; if (m[0] > x0 && m[0] < x1 && m[1] > z0 && m[1] < z1) console.log('run', r.a.map(v => v.toFixed(2)).join(','), r.b.map(v => v.toFixed(2)).join(','), r.len.toFixed(2), 'line', lines.findIndex(L => L.runs.includes(r))); }
+    for (const sf of src.surfaces) if (sf.type === 'WallSurface') { const f = sf.rings[0].filter(p => p[1] < 0.3); if (f.length && f.every(p => p[0] > x0 && p[0] < x1 && p[2] > z0 && p[2] < z1)) console.log('wall', f.map(p => `${p[0].toFixed(2)},${p[2].toFixed(2)}`).join(' ')); } }
   const made = lines.map((L, i) => makeFront(L, LAYOUTS[part], i, raw0.nativeRings, src.surfaces as never, true));
   if (process.env.WALENKAMP_DEBUG) made.forEach(m => console.log(part, m.F.tag, m.line.len.toFixed(1), 'a', m.line.a.map(v => v.toFixed(2)).join(','), 'b', m.line.b.map(v => v.toFixed(2)).join(','), 'gables', m.gables.map(g => `${g.s0.toFixed(1)}-${g.s1.toFixed(1)}@${g.apex.toFixed(1)}/${g.y.toFixed(1)}`).join(' ')));
   // court sides: a plain grid on the module's pitch, two storeys

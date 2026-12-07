@@ -228961,14 +228961,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -53.4625129699707,
+          -53.40436935424805,
           0,
           -13.67023754119873
         ],
         "max": [
-          62.94150924682617,
-          12.779586791992188,
-          33.93547439575195
+          62.85963439941406,
+          12.714286804199219,
+          33.88606643676758
         ]
       },
       "placement": {
@@ -228982,13 +228982,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 116.40402221679688,
-        "heightMetres": 12.779586791992188,
-        "depthMetres": 47.605711936950684,
-        "depthCoverage": 0.41288561957459397
+        "widthMetres": 116.26400375366211,
+        "heightMetres": 12.714286804199219,
+        "depthMetres": 47.55630397796631,
+        "depthCoverage": 0.41245710301792116
       },
-      "triangles": 14868,
-      "bytes": 210152,
+      "triangles": 15727,
+      "bytes": 221628,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "walenkamp-mezenstraat": {
@@ -229769,14 +229769,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -54.31288528442383,
+          -54.2426872253418,
           0,
-          -31.182090759277344
+          -31.135303497314453
         ],
         "max": [
-          59.01998519897461,
-          12.629618644714355,
-          -0.6929290294647217
+          58.95294189453125,
+          12.594146728515625,
+          -0.7051182985305786
         ]
       },
       "placement": {
@@ -229790,13 +229790,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 113.33287048339844,
-        "heightMetres": 12.629618644714355,
-        "depthMetres": 30.489161729812622,
-        "depthCoverage": 0.2724679332422933
+        "widthMetres": 113.19562911987305,
+        "heightMetres": 12.594146728515625,
+        "depthMetres": 30.430185198783875,
+        "depthCoverage": 0.2719408864949408
       },
-      "triangles": 14237,
-      "bytes": 199620,
+      "triangles": 14238,
+      "bytes": 199700,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "walenkamp-ganzenweg": {
@@ -230042,14 +230042,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -61.73274230957031,
+          -61.697940826416016,
           0,
           -2.8624870777130127
         ],
         "max": [
           -43.95810317993164,
-          12.66027545928955,
-          23.094457626342773
+          12.629470825195312,
+          23.076066970825195
         ]
       },
       "placement": {
@@ -230063,13 +230063,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 25.956944704055786,
-        "heightMetres": 12.66027545928955,
-        "depthMetres": 17.774639129638672,
-        "depthCoverage": 1.0772508563417378
+        "widthMetres": 25.938554048538208,
+        "heightMetres": 12.629470825195312,
+        "depthMetres": 17.739837646484375,
+        "depthCoverage": 1.0751416755445076
       },
       "triangles": 4410,
-      "bytes": 79208,
+      "bytes": 79228,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
