@@ -9068,8 +9068,9 @@
   "lod2": {
    "sourceHash": "7afbe899223c92ca",
    "buildVersion": 6,
-   "bytes": 28516,
-   "triangles": 1499
+   "bytes": 13608,
+   "triangles": 598,
+   "cap": 600
   }
  },
  "peters-eosstraat": {
@@ -9080,8 +9081,9 @@
   "lod2": {
    "sourceHash": "dba70d0807d5ab32",
    "buildVersion": 6,
-   "bytes": 27396,
-   "triangles": 1320
+   "bytes": 14260,
+   "triangles": 600,
+   "cap": 600
   }
  },
  "peters-hesperiden": {

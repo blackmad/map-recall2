@@ -3142,13 +3142,13 @@
       "triangles": 2812,
       "bytes": 35220,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true,
       "lod2": {
         "sourceHash": "1f524a90878f8b55",
         "buildVersion": 6,
         "bytes": 6108,
         "triangles": 160
-      }
+      },
+      "held": true
     },
     "the-movies": {
       "id": "the-movies",
@@ -7835,13 +7835,13 @@
         "bytes": 82488,
         "triangles": 5223
       },
-      "held": true,
       "lod2": {
         "sourceHash": "43ee6f41800cb7a6",
         "buildVersion": 6,
         "bytes": 23040,
         "triangles": 1486
-      }
+      },
+      "held": true
     },
     "dutch-resistance-museum": {
       "id": "dutch-resistance-museum",
@@ -17155,8 +17155,8 @@
         "depthMetres": 118.03890609741211,
         "depthCoverage": 0.9164511342966778
       },
-      "triangles": 8660,
-      "bytes": 146444,
+      "triangles": 8768,
+      "bytes": 148264,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "6b165e582965dd13",
@@ -24331,13 +24331,13 @@
       "triangles": 1246,
       "bytes": 30540,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true,
       "lod2": {
         "sourceHash": "d9e7ab3c0233e393",
         "buildVersion": 6,
         "bytes": 7284,
         "triangles": 177
-      }
+      },
+      "held": true
     },
     "oudemanhuispoort": {
       "id": "oudemanhuispoort",
@@ -25822,13 +25822,13 @@
         "bytes": 27872,
         "triangles": 1047
       },
-      "held": true,
       "lod2": {
         "sourceHash": "3cdfd6239660fdd5",
         "buildVersion": 6,
         "bytes": 4640,
         "triangles": 97
-      }
+      },
+      "held": true
     },
     "nassaukerk": {
       "id": "nassaukerk",
@@ -26411,13 +26411,13 @@
         "bytes": 48864,
         "triangles": 2202
       },
-      "held": true,
       "lod2": {
         "sourceHash": "02ec4851b9ce300a",
         "buildVersion": 6,
         "bytes": 9564,
         "triangles": 270
-      }
+      },
+      "held": true
     },
     "west-india-house": {
       "id": "west-india-house",
@@ -42190,13 +42190,13 @@
         "bytes": 66740,
         "triangles": 3690
       },
-      "held": true,
       "lod2": {
         "sourceHash": "074ee3c4b36d1559",
         "buildVersion": 6,
         "bytes": 32576,
         "triangles": 1579
-      }
+      },
+      "held": true
     },
     "shell-technology-centre": {
       "id": "shell-technology-centre",
@@ -55596,12 +55596,12 @@
         "greyBrick": "#4f504f"
       },
       "attribution": {
-        "title": "Johnny Jordaanplein group - original low-poly reconstruction",
-        "author": "Map Recall; after the bronzes by Kees Verkade (Tante Leen, Johnny Jordaan) and Rob Cerneus (Johnny Meijer) on the plein of 1990",
-        "sourceUrl": "https://www.openstreetmap.org/node/1704741755",
-        "modifications": "Original texture-free low-poly figures, busts, plinths and bench built from Commons photographs: Statues in Johnny Jordaanplein 01-03 (HJ Mitchell, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Statues_in_Johnny_Jordaanplein_03.jpg) and 2024 Johnny Jordaanplein ... (Ceescamel, CC0). No pixels or third-party meshes imported.",
+        "title": "Johnny Jordaanplein groep (Johnny Jordaan, Tante Leen, Johnny Meijer) - reconstruction from photographs",
+        "author": "Map Recall; sculpture by Kees Verkade (Johnny Jordaan, Tante Leen); others per the plaques (Manke Nelis, Johnny Meijer, Mien and Jan Froger, signed 'Dominic 2010') (1991); figure reconstructed from photographs by Ceescamel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Manke_Nelis_(A).jpg",
         "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Figures reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"2024 Johnny Jordaanplein, Asd-Manke Nelis (A).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Manke_Nelis_(A).jpg); \"2024 Johnny Jordaanplein, Asd-Manke Nelis (C).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Manke_Nelis_(C).jpg); \"2024 Johnny Jordaanplein, Asd-Manke Nelis (E).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Manke_Nelis_(E).jpg); \"2024 Johnny Jordaanplein, Asd-Tante leen (A).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Tante_leen_(A).jpg); \"2024 Johnny Jordaanplein, Asd-Tante leen (B).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Tante_leen_(B).jpg); \"2024 Johnny Jordaanplein, Asd-Tante leen (C).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Tante_leen_(C).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Jordaan (A).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Jordaan_(A).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Jordaan (B).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Jordaan_(B).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Jordaan (E).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Jordaan_(E).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Meijer (A).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Meijer_(A).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Meijer (C).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Meijer_(C).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Meijer (D).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Meijer_(D).jpg); \"2024 Johnny Jordaanplein, Asd-Johnny Meijer (F).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Johnny_Meijer_(F).jpg); \"2024 Johnny Jordaanplein, Asd-Mien en Jan Froger (A).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Mien_en_Jan_Froger_(A).jpg); \"2024 Johnny Jordaanplein, Asd-Mien en Jan Froger (C).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Mien_en_Jan_Froger_(C).jpg); \"2024 Johnny Jordaanplein, Asd-Mien en Jan Froger (D).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2024_Johnny_Jordaanplein,_Asd-Mien_en_Jan_Froger_(D).jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/johnny-jordaan-groep.json."
       },
       "buildingCategory": "landmark",
       "bounds": {
@@ -55681,12 +55681,12 @@
         "concrete": "#7f8283"
       },
       "attribution": {
-        "title": "Theo Thijssen monument - original low-poly reconstruction",
-        "author": "Map Recall; after the 1960 monument by Hans Bayens",
-        "sourceUrl": "https://www.openstreetmap.org/node/250624675",
-        "modifications": "Original texture-free low-poly man, boy, desk and block built from Commons photographs: Lindengracht, Theo Thijssen beeld foto 1 (Alf van Beem, public domain, https://commons.wikimedia.org/wiki/File:Lindengracht,_Theo_Thijssen_beeld_foto_1.jpg) and 2023 Theo Thijssen door Bayens (Ceescamel, CC0). No pixels or third-party meshes imported.",
+        "title": "Theo Thijssen monument (Lindengracht) - reconstruction from photographs",
+        "author": "Map Recall; sculpture by Hans Bayens (1960); figure reconstructed from photographs by Alf van Beem, Ceescamel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lindengracht,_Theo_Thijssen_beeld_foto_1.jpg",
         "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Lindengracht, Theo Thijssen beeld foto 1.jpg\" by Alf van Beem (Public domain, https://commons.wikimedia.org/wiki/File:Lindengracht,_Theo_Thijssen_beeld_foto_1.jpg); \"Lindengracht, Theo Thijssen beeld foto 2.jpg\" by Alf van Beem (Public domain, https://commons.wikimedia.org/wiki/File:Lindengracht,_Theo_Thijssen_beeld_foto_2.jpg); \"2023 Theo Thijssen door Bayens, Asd (3).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2023_Theo_Thijssen_door_Bayens,_Asd_(3).jpg); \"2023 Theo Thijssen door Bayens, Asd (2).jpg\" by Ceescamel (CC0, https://commons.wikimedia.org/wiki/File:2023_Theo_Thijssen_door_Bayens,_Asd_(2).jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/theo-thijssen-standbeeld.json."
       },
       "buildingCategory": "landmark",
       "bounds": {
@@ -55766,12 +55766,12 @@
         "greyBrick": "#4b4c4c"
       },
       "attribution": {
-        "title": "Simon Carmiggelt bust - original low-poly reconstruction",
-        "author": "Map Recall; after the 1988 bust by Kees Verkade",
-        "sourceUrl": "https://www.openstreetmap.org/node/440673918",
-        "modifications": "Original texture-free low-poly bust and pillar built from Anefo photographs (Rob Croes / Anefo, CC0, https://commons.wikimedia.org/wiki/File:Borstbeeld_Simon_Carmiggelt_(Kronkel)_onthuld_in_Amsterdam,_Bestanddeelnr_934-3464.jpg). No pixels or third-party meshes imported.",
-        "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+        "title": "Simon Carmiggelt bust (Weteringplantsoen) - reconstruction from photographs",
+        "author": "Map Recall; sculpture by Kees Verkade (1988); figure reconstructed from photographs by Ceescamel, Rob Croes / Anefo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simon_Carmiggeltbeeld.jpg",
+        "licence": "CC BY-SA 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Simon Carmiggeltbeeld.jpg\" by Ceescamel (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Simon_Carmiggeltbeeld.jpg); \"Borstbeeld Simon Carmiggelt (Kronkel) onthuld in Amsterdamweduwe Tiny Carmigge…, Bestanddeelnr 934-3460.jpg\" by Rob Croes / Anefo (CC0, https://commons.wikimedia.org/wiki/File:Borstbeeld_Simon_Carmiggelt_(Kronkel)_onthuld_in_Amsterdamweduwe_Tiny_Carmigge%E2%80%A6,_Bestanddeelnr_934-3460.jpg); \"Borstbeeld Simon Carmiggelt (Kronkel) onthuld in Amsterdam Ton van Duinhoven en, Bestanddeelnr 934-3461.jpg\" by Rob Croes / Anefo (CC0, https://commons.wikimedia.org/wiki/File:Borstbeeld_Simon_Carmiggelt_(Kronkel)_onthuld_in_Amsterdam_Ton_van_Duinhoven_en,_Bestanddeelnr_934-3461.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/carmiggelt-borstbeeld.json."
       },
       "buildingCategory": "landmark",
       "bounds": {
@@ -102625,6 +102625,8 @@
     "theater-bellevue": {
       "id": "theater-bellevue",
       "name": "Theater Bellevue, Leidsekade 90",
+      "status": "held",
+      "heldReason": "Superseded by delamar on the same pand (0363100012169852; delamar-builder.ts draws the Bellevue drum, cream block, Leidsekade house and fly tower). Compared 2026-11-14 at the rule-10 panorama poses (lane bellevue-delamar-20261114, screenshots landmarks/2026-11-14-bellevue-delamar/): delamar keeps the glazed yellow brick round to the oculus as the photo does, where this model turns it into a tan block with a square-framed oculus; the canal house, sign and fly tower read the same in both. The venues-r3 GLB stays in git.",
       "landmarkId": "extract_landmarks_374802612",
       "modelUrl": "./models/theater-bellevue.glb",
       "suppressOsmIds": [
@@ -108143,7 +108145,7 @@
     "port-van-cleve": {
       "id": "port-van-cleve",
       "status": "held",
-      "heldReason": "Blind review 2026-11-15: fail, then fix after one fix round (frieze, sign, measured brick/stone tints). The front still reads cream stone: the city look lifts the measured #7a705f sandstone to about #cdbb98 lit, and the stone surrounds cover most of the brick. Also: no carved pediments over the bays, a stubby central aedicule, and the neon sign hidden behind the gable.",
+      "heldReason": "Blind reviews 2026-11-15/16: fail, fix, then fix x2 in the second pass (stone area cut from 83 % to 36 % of the first floor, carved fan pediments, cast-iron balconettes, stacked finial to 23 m, neon sign clear of the dormers, slate mansard face, oculus, dark Spuistraat brick, measured dark glass). Still: the main front reads beige stone at gallery size (measure brick 36 % vs about 49 % in nzv-0; the stone tone read cream at #958a78/#7a705f/#776b5e and cool grey at #6b6560); the central crown is not dominant; the oriel is one flat stack; the Spuistraat shopfront is a blank band.",
       "name": "Hotel Die Port van Cleve, Nieuwezijds Voorburgwal 176-180",
       "modelUrl": "./models/port-van-cleve.glb",
       "suppressOsmIds": [
@@ -108442,7 +108444,6 @@
       "triangles": 16154,
       "bytes": 211148,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true,
       "lod1": {
         "sourceHash": "c1a5018c241c1cc9",
         "buildVersion": 2,
@@ -108454,12 +108455,13 @@
         "buildVersion": 6,
         "bytes": 11784,
         "triangles": 318
-      }
+      },
+      "held": true
     },
     "mauritskade-61": {
       "id": "mauritskade-61",
       "status": "held",
-      "heldReason": "Blind review 2026-11-15: fix, then fix after one fix round (NW bays given windows, plinth, thinner eave, no stone piers, measured brick). Still: quoined surrounds on every window where the photo has plain lintels with ears and sills, no continuous sill/lintel string courses, windows too narrow and evenly spaced against the photo's 2-3 light groups, and the eave reads cream stone. Frame colour is unsettled: the two reviewers read the frames as dark (2024 NW) and white (2019/2022 front); check a current panorama before the next pass.",
+      "heldReason": "Blind reviews 2026-11-15/16: fix x4 (second pass: plain lintels with ears, sills, impost blocks and string courses replacing the quoined surrounds; measured widths from w01-59; side walls at the w08-329 pitch; pale reveals round dark frames, confirmed current by the 2024/2025 crops; darker brick and grey stone). Still: the brick reads red, not dull purple-brown (#5a4038 measured draws about #7a3328 lit); the game ground sits about 1.2 m above the 3DBAG base (groundNAP -0.61), burying the plinth so the ground-floor windows read as doors; the gables do not read in the street pairs or the chase view; the flat 3DBAG front has no projecting risalits; windows read narrow (the reveal and frame eat 0.28 m of each light).",
       "name": "Former laboratory, Mauritskade 61",
       "modelUrl": "./models/mauritskade-61.glb",
       "suppressOsmIds": [
@@ -109013,7 +109015,6 @@
       "triangles": 20185,
       "bytes": 297164,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true,
       "lod1": {
         "sourceHash": "0a28c8c3db29a13f",
         "buildVersion": 2,
@@ -109025,7 +109026,8 @@
         "buildVersion": 6,
         "bytes": 12184,
         "triangles": 399
-      }
+      },
+      "held": true
     },
     "de-mirandabad": {
       "id": "de-mirandabad",
@@ -110278,6 +110280,8 @@
           ]
         ]
       },
+      "status": "held",
+      "heldReason": "New in pools round 2 and not blind-reviewed yet (audit:glb passes); held until a review pair is judged.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -110310,13 +110314,13 @@
       "triangles": 404,
       "bytes": 10088,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "held": true,
       "lod2": {
         "sourceHash": "82231dff5ed6ebaa",
         "buildVersion": 6,
         "bytes": 5564,
         "triangles": 168
-      }
+      },
+      "held": true
     },
     "noorderparkbad": {
       "id": "noorderparkbad",
@@ -144574,7 +144578,7 @@
         "depthCoverage": 0.884191295406124
       },
       "triangles": 14482,
-      "bytes": 183824,
+      "bytes": 183820,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "b52fe7ef78dc7970",
@@ -146804,7 +146808,13 @@
       "name": "Leonardo Hotel Amsterdam Rembrandtpark",
       "modelUrl": "./models/leonardo-rembrandtpark.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012148630"
+        "NL.IMBAG.Pand.0363100012148630",
+        "tower:NL.IMBAG.Pand.0363100012148630",
+        "part:NL.IMBAG.Pand.0363100012148630:1",
+        "part:NL.IMBAG.Pand.0363100012148630:3",
+        "part:NL.IMBAG.Pand.0363100012148630:4",
+        "part:NL.IMBAG.Pand.0363100012148630:5",
+        "part:NL.IMBAG.Pand.0363100012148630:7"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -232154,8 +232164,9 @@
       "lod2": {
         "sourceHash": "7afbe899223c92ca",
         "buildVersion": 6,
-        "bytes": 28516,
-        "triangles": 1499
+        "bytes": 13608,
+        "triangles": 598,
+        "cap": 600
       }
     },
     "peters-eosstraat": {
@@ -232512,8 +232523,9 @@
       "lod2": {
         "sourceHash": "dba70d0807d5ab32",
         "buildVersion": 6,
-        "bytes": 27396,
-        "triangles": 1320
+        "bytes": 14260,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "peters-hesperiden": {
