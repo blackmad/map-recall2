@@ -1,3 +1,16 @@
+/** Lane blocks-epen-bertelman-20261207: J.C. van Epen's Bertelmanplein block (ordekaart 10180, 1921). Brick read off the
+ * 2025 rectified crops (medians #6b6c69-#877b70 in shade and overcast, the sunlit 2022 crop much lighter), drawn warm as the
+ * contact sheet reads it; without tags the city look re-dresses the palette. */
+const EPEN_BERTELMAN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7c6256', why: 'the red-brown brick (2025 crops w01-215, w10-171, w07-337; drawn warmer than the shaded medians)'},
+  greyBrick: {slot: 'brick', measured: '#5a4a44', why: 'palette name only: the darker brick plinth band'},
+  frame: {slot: 'frame', measured: '#e4dcc4', why: 'the cream window and stair-light frames'},
+  stone: {slot: 'frame', measured: '#e4dcc4', why: 'palette name only: the cream door frames'},
+  slate: {slot: 'roofTile', measured: '#7d4a3c', why: 'palette name only: the red tiled parapet coping (w05-67, w07-337)'},
+  concrete: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: the flat bitumen roofs'},
+  dark: {slot: 'door', measured: '#262d31', why: 'the dark front doors, lanterns and chimney caps (w01-215 door median #303b3e)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-kuipers-rivieren-20261207: T. Kuipers & A.U. Ingwersen's Schinkelbuurt complex (1914, monument 222106). The
  * 2025-07-30 recording crops are desaturated with a cyan cast (brick #5b5b59-#868076 neutral); the register calls the brick
  * rose-brown ("rosebruine baksteen"), drawn as that at their lightness. */
@@ -696,6 +709,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'epen-krusemanstraat': EPEN_BERTELMAN_TAGS,
+  'epen-bertelmanstraat': EPEN_BERTELMAN_TAGS,
+  'epen-bertelmanplein': EPEN_BERTELMAN_TAGS,
   'kuipers-vaartstraat': KUIPERS_VEER_TAGS,
   'kuipers-vlietstraat': KUIPERS_VEER_TAGS,
   'kuipers-lutmastraat': KUIPERS_TALMA_TAGS,

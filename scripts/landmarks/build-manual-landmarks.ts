@@ -405,6 +405,7 @@ import {buildSportstraatGratamaNoord, buildSportstraatGratamaOost, buildSportstr
 import {buildHarmoniehofNoord, buildHarmoniehofZuid} from './harmoniehof-builder';
 import {buildHarmoniehofCoenen, buildHarmoniehofStaal, buildHarmoniehofWest} from './harmoniehof-flats-builder';
 import {buildKuipers} from './kuipers-ingwersen-builder';
+import {buildEpenBertelmanplein, buildEpenBertelmanstraat, buildEpenKrusemanstraat} from './epen-bertelman-builder';
 import {buildDiamantbuurtAmsteldijk, buildDiamantbuurtGranaatstraat, buildDiamantbuurtIsraelskade, buildDiamantbuurtSmaragdstraat} from './diamantbuurt-epen-builder';
 import {buildCooperatiehof} from './cooperatiehof-builder';
 import {buildCooperatiehofNoord, buildCooperatiehofOost, buildCooperatiehofWest} from './cooperatiehof-outer-builder';
@@ -1429,6 +1430,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='harmoniehof-coenen')buildHarmoniehofCoenen(w,d,helpers);
     else if(id==='harmoniehof-staal')buildHarmoniehofStaal(w,d,helpers);
     else if(['kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat'].includes(id))buildKuipers(id)(w,d,helpers);
+    else if(id==='epen-krusemanstraat')buildEpenKrusemanstraat(w,d,helpers);
+    else if(id==='epen-bertelmanstraat')buildEpenBertelmanstraat(w,d,helpers);
+    else if(id==='epen-bertelmanplein')buildEpenBertelmanplein(w,d,helpers);
     else if(id==='diamantbuurt-amsteldijk')buildDiamantbuurtAmsteldijk(w,d,helpers);
     else if(id==='diamantbuurt-smaragdstraat')buildDiamantbuurtSmaragdstraat(w,d,helpers);
     else if(id==='diamantbuurt-granaatstraat')buildDiamantbuurtGranaatstraat(w,d,helpers);

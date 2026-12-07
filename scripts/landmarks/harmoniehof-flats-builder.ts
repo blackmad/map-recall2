@@ -108,6 +108,10 @@ export type Style = {
   /** colour of a 3DBAG wall left in the shell (hand-block-kit shellWallFor); absent: as before */
   shellWallFor?: (s: Surface) => Col | undefined;
   layout?: (e: Run, seams: number[], i: number) => {cols: number[]; doors: number[]} | null;
+  /** Lane blocks-epen-bertelman-20261207: the court test for the walls (outerRuns' isCourt). A part of a ring block split per
+   * front has no court of its own; with the whole complex's rings its court side reads as court, not as a street front. Absent:
+   * the part's own rings (enclosed), unchanged. */
+  isCourt?: (x: number, z: number) => boolean;
   decor?: (b: BuildingTools, F: FR, at: {len: number; top: number; rows: Row[]; doors: number[]; cols: number[]; kept: Set<number>}) => void;
 };
 
@@ -437,7 +441,7 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
   const pts = st.towers.map(t => ({...towerPoint(src.nativeRings, t.pand, t.bearing, t.frac, t.len)!, kind: t.kind})).filter(t => t.p);
   const placed: {F: Frame; s: number; top: number; kind: Tower['kind']}[] = [];
   const seamAt = (x: number, z: number) => !!st.seam?.some(r => toRing(r, x, z) < 0.3);
-  const runs = st.seam ? outerRuns(src).filter(e => !seamAt((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)) : outerRuns(src), owners = pts.map(t => runOf(runs, t));
+  const runs = st.seam ? outerRuns(src, st.isCourt).filter(e => !seamAt((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)) : outerRuns(src, st.isCourt), owners = pts.map(t => runOf(runs, t));
   const fronts = runs.map((e, i) => {
     const top = runTop(e) ?? eaves(src, e), on = pts.flatMap((t, k) => (owners[k]?.i === i ? [{s: owners[k]!.s, kind: t.kind}] : []));
     const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];

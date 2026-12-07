@@ -384,3 +384,38 @@ test('cantedBayOn: a window row\'s `out` moves only the facet windows; absent it
   assert.ok(m.some((l, i) => l !== a[i]));
   assert.deepEqual(m.filter(l => l.includes(':brick:')), a.filter(l => l.includes(':brick:')));
 });
+
+// lane blocks-epen-bertelman-20261207: the flats builder's isCourt, the union-hole court test and the portiek layout
+test('courtOf: a point in the hole of a ring block is court; a point outside, or in a notch of the outer edge, is not', async () => {
+  const {courtOf} = await import('./epen-bertelman-builder');
+  // four 10 m deep wings round a 100 m court (wider than enclosed's 80 m rays)
+  const box = (x0: number, z0: number, x1: number, z1: number) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+  const rings = [box(0, 0, 120, 10), box(0, 110, 120, 120), box(0, 10, 10, 110), box(110, 10, 120, 110)];
+  const court = courtOf(rings);
+  assert.equal(court(105, 60), true);
+  assert.equal(court(60, 60), true);
+  assert.equal(court(125, 60), false);
+  assert.equal(court(60, -2), false);
+  assert.equal(court(5, 60), false);   // inside a member
+  const {enclosed} = await import('./harmoniehof-builder');
+  assert.equal(enclosed(rings, 105, 60), false);   // why: the westward ray stops 80 m short of the far wing
+});
+
+test('portiekLayout: a door pair astride each interior seam, one middle door on a short seamless run, windows clear of the doors', async () => {
+  const {portiekLayout, PAIR} = await import('./epen-bertelman-builder');
+  const a = portiekLayout({len: 12.4}, [3.1]);
+  assert.deepEqual(a.doors.map(v => +v.toFixed(2)), [3.1 - PAIR / 2, 3.1 + PAIR / 2].map(v => +v.toFixed(2)));
+  for (const c of a.cols) if (!a.doors.includes(c)) assert.ok(a.doors.every(d => Math.abs(c - d) >= 1.6));
+  assert.deepEqual(portiekLayout({len: 6.6}, []).doors, [3.3]);
+  assert.deepEqual(portiekLayout({len: 9}, []).doors, []);
+  assert.deepEqual(portiekLayout({len: 4.5}, [1.6]).doors, []);   // a pair that does not fit stays out
+  assert.equal(portiekLayout({len: 1.6}, []).cols.length, 1);      // a bay facet takes one window
+});
+
+test('flats builder isCourt: absent, the runs are those of the default court test', async () => {
+  const {outerRuns} = await import('./harmoniehof-builder');
+  const src = {nativeRings: [[[0, 0], [10, 0], [10, 8], [0, 8]]], surfaces: [{type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 12, 0], [0, 12, 0]]]}]};
+  assert.equal(outerRuns(src as never).length, 1);
+  assert.equal(outerRuns(src as never, undefined).length, 1);
+  assert.equal(outerRuns(src as never, () => true).length, 0);
+});

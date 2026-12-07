@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-bertelmanstraat",
+ "pand": "0363100012112761",
+ "brief": "scripts/landmarks/epen-bertelmanstraat-brief.md",
+ "signature": [
+  "bert-portiek",
+  "bert-casements",
+  "bert-coping",
+  "bert-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-306",
+   "bearing": 306,
+   "lengthM": 25,
+   "centre": [
+    4.859685,
+    52.3498325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-67",
+   "bearing": 67,
+   "lengthM": 8.9,
+   "centre": [
+    4.860086,
+    52.3500855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00988",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "bert-casements",
+     "kind": "window-shape",
+     "where": "cream three-light casements set in, 1.6 m wide, on five rows (the top row shorter), with brick soldier lintels",
+     "approxSizeM": [
+      1.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_07-40-42_00988",
+     "how": "set-in three-light openings on a centred 2.4 m grid, 16 cm reveals and 8 cm cream frames; the soldier lintels are carried by the reveal shadow, not drawn"
+    },
+    {
+     "id": "bert-coping",
+     "kind": "other",
+     "where": "the parapet over the fifth storey under a red tiled coping, the roof behind flat",
+     "approxSizeM": [
+      30,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_07-40-42_00988",
+     "how": "the flats kit soldier band and coping along every front, the coping in the red tile colour; the 3DBAG flat decks in bitumen grey"
+    },
+    {
+     "id": "bert-bays",
+     "kind": "tower",
+     "where": "canted full-height bays and bowed corners breaking the fronts",
+     "approxSizeM": [
+      4,
+      15.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_07-40-42_00988",
+     "how": "the 3DBAG outline carries the facets; each facet takes one window column (facetMin 1.3 m), the bow drawn faceted"
+    },
+    {
+     "id": "bert-chimneys",
+     "kind": "other",
+     "where": "brick chimney stacks rising about 1.2 m over the parapet",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_07-40-42_00988",
+     "how": "one 0.9 x 0.6 m stack with a dark cap per pand, at the pand outline centroid (positions not surveyed)"
+    }
+   ]
+  },
+  {
+   "tag": "w03-246",
+   "bearing": 246,
+   "lengthM": 7.7,
+   "centre": [
+    4.859851,
+    52.3502245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01035",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "bert-portiek",
+     "kind": "window-shape",
+     "where": "the portieken: a single or paired dark door with a narrow stair light half a storey between each pair of window rows above it (three lights, 0.6 m wide)",
+     "approxSizeM": [
+      3.4,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01035",
+     "how": "portiekLayout: a pair of doors 2.3 m apart astride every interior pand seam of a front run (one single door in the middle of a 6-7.5 m run without one), each under stairLights 0.62 x 1.5 m between rows 1-2, 2-3, 3-4"
+    },
+    {
+     "id": "bert-canopy",
+     "kind": "canopy",
+     "where": "a thin flat canopy over the paired portiek doors",
+     "approxSizeM": [
+      3.6,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01035",
+     "how": "a 3.6 x 0.6 m cream slab at 2.55-2.7 m over each pair of doors on this part's south-east and west-south-west fronts"
+    },
+    {
+     "id": "bert-lanterns",
+     "kind": "lamp",
+     "where": "octagonal iron lanterns on brackets beside the portiek doors, about 3 m up",
+     "approxSizeM": [
+      0.3,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01035",
+     "how": "an eight-sided dark lamp on a bracket 0.9 m beside each door at 3.05-3.55 m, on the outer side of a pair"
+    }
+   ]
+  },
+  {
+   "tag": "w04-125",
+   "bearing": 125,
+   "lengthM": 5.8,
+   "centre": [
+    4.859745,
+    52.3497265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00975",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "bert-hooks",
+     "kind": "balcony-ironwork",
+     "where": "small iron hoist hooks over the top stair lights",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_07-40-42_00975",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m iron hooks, a few pixels at riding distance"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-125",
+   "bearing": 125,
+   "lengthM": 5.8,
+   "centre": [
+    4.859995,
+    52.3499465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00981",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-126",
+   "bearing": 126,
+   "lengthM": 5.6,
+   "centre": [
+    4.8598705,
+    52.3498365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_00978",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-247",
+   "bearing": 247,
+   "lengthM": 5.5,
+   "centre": [
+    4.859953,
+    52.3500865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-246",
+   "bearing": 246,
+   "lengthM": 5.4,
+   "centre": [
+    4.859895,
+    52.350124
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-305",
+   "bearing": 305,
+   "lengthM": 5.1,
+   "centre": [
+    4.8597986,
+    52.34995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-307",
+   "bearing": 307,
+   "lengthM": 5.1,
+   "centre": [
+    4.859545,
+    52.3497275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeente Amsterdam ordekaart (object 10180)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
