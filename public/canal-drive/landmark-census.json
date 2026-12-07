@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T08:09:08.827Z",
+ "generatedAt": "2026-12-07T09:17:33.896Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 831,
+ "headline": 833,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 687,
-   "counts": 673,
+   "models": 689,
+   "counts": 675,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 759,
+  "legacy-gallery": 761,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11162,6 +11162,52 @@
     "0363100012138655",
     "0363100012111550",
     "0363100012146704"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leliman-tugela-west",
+   "name": "Leliman block, Tugelaweg west",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012142961",
+    "0363100012116585",
+    "0363100012126785",
+    "0363100012107351",
+    "0363100012151291",
+    "0363100012141884",
+    "0363100012082879",
+    "0363100012137027",
+    "0363100012096769",
+    "0363100012085212"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:leliman-tugela-oost",
+   "name": "Leliman block, Magersfonteinstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012236876",
+    "0363100012070004",
+    "0363100012066390",
+    "0363100012066681",
+    "0363100012063111",
+    "0363100012075910",
+    "0363100012084324",
+    "0363100012086971",
+    "0363100012093743",
+    "0363100012066147"
    ],
    "namedPoi": true,
    "rideVisible": false,
