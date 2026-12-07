@@ -31,7 +31,12 @@
      "brick": "#604d38",
      "evidence": "strip 2024-12-11 span 469-703: trim-normalised wall (buildingRecipe/measureFacade.ts)"
     },
-    "crown": "point-gable"
+    "crown": "point-gable",
+    "paletteOverrides": {
+     "brick": "#584b46",
+     "wallTint": "measured",
+     "roofTint": "#9c6a50"
+    }
    },
    "groundFloor": {
     "use": "residential",
@@ -44,11 +49,6 @@
    },
    "rhythm": {
     "citation": "auto-place: bellamy-1915-green-tile scored 1 on eaves 1, storeys 1, roof 1, stucco 1, bay 1, columns 1; strip 2024-12-11 span 469-703"
-   },
-   "paletteOverrides": {
-    "brick": "#584b46",
-    "wallTint": "measured",
-    "roofTint": "#9c6a50"
    }
   },
   {
@@ -62,7 +62,12 @@
      "evidence": "strip 2024-12-11 span 703-937: trim-normalised wall (buildingRecipe/measureFacade.ts)"
     },
     "crown": "point-gable",
-    "mirror": true
+    "mirror": true,
+    "paletteOverrides": {
+     "brick": "#584b46",
+     "wallTint": "measured",
+     "roofTint": "#9c6a50"
+    }
    },
    "groundFloor": {
     "use": "residential",
@@ -75,11 +80,6 @@
    },
    "rhythm": {
     "citation": "auto-place: bellamy-1915-green-tile scored 1 on eaves 1, storeys 1, roof 1, stucco 1, bay 1, columns 1; strip 2024-12-11 span 703-937"
-   },
-   "paletteOverrides": {
-    "brick": "#584b46",
-    "wallTint": "measured",
-    "roofTint": "#9c6a50"
    }
   },
   {
@@ -92,7 +92,12 @@
      "brick": "#a08267",
      "evidence": "strip 2024-12-11 span 937-1201: trim-normalised wall (buildingRecipe/measureFacade.ts)"
     },
-    "crown": "point-gable"
+    "crown": "point-gable",
+    "paletteOverrides": {
+     "brick": "#584b46",
+     "wallTint": "measured",
+     "roofTint": "#9c6a50"
+    }
    },
    "groundFloor": {
     "use": "residential",
@@ -105,11 +110,6 @@
    },
    "rhythm": {
     "citation": "auto-place: bellamy-1915-green-tile scored 0.91 on eaves 1, storeys 1, roof 1, stucco 1, bay 1, columns 0.4; strip 2024-12-11 span 937-1201"
-   },
-   "paletteOverrides": {
-    "brick": "#584b46",
-    "wallTint": "measured",
-    "roofTint": "#9c6a50"
    }
   }
  ],
