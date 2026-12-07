@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "id": "oudezijds-voorburgwal-92-160",
+ "pand": "0363100012179013",
+ "brief": "scripts/landmarks/oudezijds-voorburgwal-92-160-brief.md",
+ "signature": [
+  "ozv-bell-gable-sandstone-volutes",
+  "ozv-white-shopfront-fascias",
+  "ozv-green-carriage-doors",
+  "ozv-smith-sign-fascia"
+ ],
+ "walls": [
+  {
+   "tag": "w01-129",
+   "bearing": 129,
+   "lengthM": 27.7,
+   "centre": [
+    4.8972101,
+    52.373255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01739",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-bell-gable-sandstone-volutes",
+     "kind": "window-shape",
+     "plan": "simplified",
+     "how": "charcoal neck gable topped by stepped white sandstone scroll flanks and curved crest poly",
+     "where": "Black painted brick bell/klok gable canal house with sandstone coping scrolls opposite Oude Kerk",
+     "approxSizeM": [
+      5.6,
+      16.1
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_01739"
+    },
+    {
+     "id": "ozv-white-shopfront-fascias",
+     "kind": "colonnade",
+     "plan": "modelled",
+     "where": "Continuous painted white timber shopfront pilasters & horizontal fascias under brown/red brick upper canal facades",
+     "approxSizeM": [
+      18.0,
+      3.6
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_01739",
+     "how": "Continuous painted white timber shopfront pilasters & horizontal fascias under brown/red brick upper canal facades"
+    }
+   ]
+  },
+  {
+   "tag": "w02-207",
+   "bearing": 207,
+   "lengthM": 20.4,
+   "centre": [
+    4.8969475,
+    52.3731985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02090",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-green-carriage-doors",
+     "kind": "window-shape",
+     "plan": "modelled",
+     "where": "Wide dark green paneled double carriage doors below 4-light fanlight band and white timber lintel beam",
+     "approxSizeM": [
+      4.2,
+      3.4
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_02090",
+     "how": "Wide dark green paneled double carriage doors below 4-light fanlight band and white timber lintel beam"
+    }
+   ]
+  },
+  {
+   "tag": "w03-26",
+   "bearing": 26,
+   "lengthM": 16,
+   "centre": [
+    4.8972321,
+    52.3733835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02075",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-smith-sign-fascia",
+     "kind": "sign",
+     "plan": "simplified",
+     "how": "dark signboard slab framed in white timber shopfront fascia trim",
+     "where": "Black fascia signboard framed in white shopfront mullions on NE side alley (Grof- & Kunstsmederij)",
+     "approxSizeM": [
+      4.8,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_02075"
+    }
+   ]
+  },
+  {
+   "tag": "w04-297",
+   "bearing": 297,
+   "lengthM": 10.7,
+   "centre": [
+    4.8967796,
+    52.373396
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-27",
+   "bearing": 27,
+   "lengthM": 9.3,
+   "centre": [
+    4.897022,
+    52.3733786
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000227_pano_0000_000387",
+   "capturedAt": "2017-03-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-alley-door-28",
+     "kind": "other",
+     "plan": "modelled",
+     "where": "Dark panelled door and multi-pane fanlight in brown brick alley elevation",
+     "approxSizeM": [
+      1.5,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-000227_pano_0000_000387",
+     "how": "Dark panelled door and multi-pane fanlight in brown brick alley elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w06-26",
+   "bearing": 26,
+   "lengthM": 8.1,
+   "centre": [
+    4.8968685,
+    52.3734235
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000227_pano_0000_000392",
+   "capturedAt": "2017-03-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-alley-sash-frames",
+     "kind": "window-shape",
+     "plan": "modelled",
+     "where": "Tall dark-painted wooden multi-pane casement bays",
+     "approxSizeM": [
+      1.8,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-000227_pano_0000_000392",
+     "how": "Tall dark-painted wooden multi-pane casement bays"
+    }
+   ]
+  },
+  {
+   "tag": "w07-296",
+   "bearing": 296,
+   "lengthM": 6.8,
+   "centre": [
+    4.8971045,
+    52.3733876
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000227_pano_0000_000385",
+   "capturedAt": "2017-03-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-alley-lintel-22",
+     "kind": "other",
+     "plan": "modelled",
+     "where": "Brown brick bay with cream cornice lintel over dark double doors (#22)",
+     "approxSizeM": [
+      4.0,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-000227_pano_0000_000385",
+     "how": "Brown brick bay with cream cornice lintel over dark double doors (#22)"
+    }
+   ]
+  },
+  {
+   "tag": "w08-117",
+   "bearing": 117,
+   "lengthM": 6.6,
+   "centre": [
+    4.8969,
+    52.3733815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02082",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-white-ground-bay",
+     "kind": "colonnade",
+     "plan": "modelled",
+     "where": "White painted timber shopfront framing under grey-brown brick upper floor",
+     "approxSizeM": [
+      6.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_02082",
+     "how": "White painted timber shopfront framing under grey-brown brick upper floor"
+    }
+   ]
+  },
+  {
+   "tag": "w09-26",
+   "bearing": 26,
+   "lengthM": 6.4,
+   "centre": [
+    4.8969199,
+    52.3733425
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-205",
+   "bearing": 205,
+   "lengthM": 4.5,
+   "centre": [
+    4.896963,
+    52.3733525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02088",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ozv-sw-white-base",
+     "kind": "other",
+     "plan": "modelled",
+     "where": "White stucco ground base beneath brown brick 3-bay facade with dark sashes",
+     "approxSizeM": [
+      4.5,
+      7.2
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_02088",
+     "how": "White stucco ground base beneath brown brick 3-bay facade with dark sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w11-296",
+   "bearing": 296,
+   "lengthM": 4.4,
+   "centre": [
+    4.896947,
+    52.373379
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

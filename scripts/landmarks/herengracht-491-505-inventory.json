@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-491-505",
+ "pand": "0363100012168481",
+ "brief": "scripts/landmarks/herengracht-491-505-brief.md",
+ "signature": [
+  "hg491_white_stucco_center_palace",
+  "hg491_louis_xv_sandstone_front",
+  "hg491_brown_baroque_cornice",
+  "hg491_stoep_parapet"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 37.1,
+   "centre": [
+    4.891907,
+    52.365511
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00469",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg491_white_stucco_center_palace",
+     "kind": "colonnade",
+     "where": "Crisp white plastered 3-bay townhouse center of row over dark stone ground base with full-height white sashes",
+     "approxSizeM": [
+      8.1,
+      18.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00469",
+     "how": "stone ground-to-cornice white elevation with concrete souterrain plinth and 4 tall window tiers"
+    },
+    {
+     "id": "hg491_stoep_parapet",
+     "kind": "relief",
+     "where": "Sandstone curved forecourt parapet wall & raised portal entry on center white mansion",
+     "approxSizeM": [
+      7.5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00469",
+     "how": "sandstone forecourt dwarf wall slab and stone door frame before souterrain bays"
+    },
+    {
+     "id": "hg491_louis_xv_sandstone_front",
+     "kind": "relief",
+     "where": "Grey sculpted sandstone Louis-XV facade flanking white center house with carved door & arched window surrounds",
+     "approxSizeM": [
+      6.8,
+      20.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00469",
+     "how": "concrete grey stone ashlar elevation with cream/stone trim bands and 4 storeys of tall sashes"
+    },
+    {
+     "id": "hg491_brown_baroque_cornice",
+     "kind": "relief",
+     "where": "Monumental 5-bay dark-brown brick facade (#491) crowned by white console cornice & balustrade and center portal",
+     "approxSizeM": [
+      14.7,
+      16.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00469",
+     "how": "deep projecting white cornice band along eaves + central sandstone portal frame"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 13.2,
+   "centre": [
+    4.8920406,
+    52.3657545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 12.9,
+   "centre": [
+    4.8918904,
+    52.3657295
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00155",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg491_west_ashlar_wing",
+     "kind": "other",
+     "where": "West brick elevation over grey sandstone ground storey with iron grilles and wall lantern",
+     "approxSizeM": [
+      12.9,
+      14.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00155",
+     "how": "grey concrete ground course beneath warm brown brick wing and white-framed sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 7.3,
+   "centre": [
+    4.8922114,
+    52.3657319
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-12",
+   "bearing": 12,
+   "lengthM": 5.3,
+   "centre": [
+    4.891797,
+    52.365709
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 5,
+   "centre": [
+    4.8921669,
+    52.365761
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-283",
+   "bearing": 283,
+   "lengthM": 5,
+   "centre": [
+    4.892143,
+    52.365764
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

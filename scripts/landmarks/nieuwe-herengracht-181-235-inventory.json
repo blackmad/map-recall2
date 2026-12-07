@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-herengracht-181-235",
+ "pand": "0363100012170616",
+ "brief": "scripts/landmarks/nieuwe-herengracht-181-235-brief.md",
+ "signature": [
+  "nh181_four_sandstone_neck_gables",
+  "nh181_pale_console_cornice_house",
+  "nh181_flanking_white_timber_erkers",
+  "nh181_raised_stoeps_and_iron_rails"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 37.8,
+   "centre": [
+    4.9099072,
+    52.3695444
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01464",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh181_four_sandstone_neck_gables",
+     "kind": "relief",
+     "where": "upper canal facade crowns of houses #1, #2, #3 and #5 (s -12.37..12.77)",
+     "approxSizeM": [24, 4.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01464",
+     "how": "white sandstone volute scroll cheeks and stepped crest pediments proud of the four brick neck gables with hoist beams"
+    },
+    {
+     "id": "nh181_pale_console_cornice_house",
+     "kind": "relief",
+     "where": "house #4 center bays (s 3.28..8.00) with crowned cornice",
+     "approxSizeM": [4.7, 14.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01464",
+     "how": "three-bay tan brick facade topped by deep white stone bracketed console cornice and dentil frieze"
+    },
+    {
+     "id": "nh181_flanking_white_timber_erkers",
+     "kind": "other",
+     "where": "far-left (s -18.7..-12.4) and far-right (s 16.1..19.3) 3-storey bay wings",
+     "approxSizeM": [6.3, 12],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01464",
+     "how": "multi-tier white timber projecting box erker bays with tall wrap glass and crisp floor transom bands"
+    },
+    {
+     "id": "nh181_raised_stoeps_and_iron_rails",
+     "kind": "balcony-ironwork",
+     "where": "canal entrances along s -12.37..16.08",
+     "approxSizeM": [28, 1.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_01464",
+     "how": "stone entry landing platforms and stepped stoeps with slim charcoal iron balustrade rails"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 13.3,
+   "centre": [
+    4.9095674,
+    52.3695475
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002926_pano_0018_000065",
+   "capturedAt": "2023-01-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh181_ne_courtyard_plaster_wing",
+     "kind": "other",
+     "where": "NE side wing facing inner court",
+     "approxSizeM": [12.3, 12.2],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002926_pano_0018_000065",
+     "how": "warm brown/grey brick courtyard elevation with punched dark-mullion casements kept tidy behind neighbour walls"
+    }
+   ]
+  },
+  {
+   "tag": "w03-225",
+   "bearing": 225,
+   "lengthM": 12.4,
+   "centre": [
+    4.9095105,
+    52.3695025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01094",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh181_sw_modern_brown_wing",
+     "kind": "other",
+     "where": "SW rear wing along Weesperstraat side alley",
+     "approxSizeM": [9.6, 14.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01094",
+     "how": "brown brick facade with continuous crisp white concrete lintel band at y=3.1m and stacked asymmetric casement windows"
+    }
+   ]
+  },
+  {
+   "tag": "w04-224",
+   "bearing": 224,
+   "lengthM": 10.4,
+   "centre": [
+    4.9096625,
+    52.369452
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01132",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh181_sw_glazed_door_bay",
+     "kind": "other",
+     "where": "SW wing ground doorway and window stack",
+     "approxSizeM": [10.3, 12.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_01132",
+     "how": "brown brick facade with white concrete string band, single vertical column of 2-pane windows and glazed entry door"
+    }
+   ]
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 8.1,
+   "centre": [
+    4.9096305,
+    52.3695725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01094",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-43",
+   "bearing": 43,
+   "lengthM": 8,
+   "centre": [
+    4.909686,
+    52.3696115
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241210_1246_Track16_Sphere_00028",
+   "capturedAt": "2024-12-10",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-313",
+   "bearing": 313,
+   "lengthM": 7.7,
+   "centre": [
+    4.9097673,
+    52.3696126
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01393",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh181_white_plaster_rear_gable",
+     "kind": "other",
+     "where": "NW rear courtyard gable wall",
+     "approxSizeM": [7.8, 15.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_06-21-49_01393",
+     "how": "smooth cream plaster courtyard rear facade with dark-framed multi-pane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w08-313",
+   "bearing": 313,
+   "lengthM": 6.3,
+   "centre": [
+    4.909918,
+    52.3697317
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-312",
+   "bearing": 312,
+   "lengthM": 5.8,
+   "centre": [
+    4.909615,
+    52.3696165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01393",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh181_nw_charcoal_band_wall",
+     "kind": "other",
+     "where": "NW rear elevation",
+     "approxSizeM": [5.8, 10.5],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_06-21-49_01393",
+     "how": "charcoal lower panelling separated by crisp cream cornice moulding from brown brick upper level with sash window"
+    }
+   ]
+  },
+  {
+   "tag": "w10-314",
+   "bearing": 314,
+   "lengthM": 5.1,
+   "centre": [
+    4.9094705,
+    52.3695715
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01099",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-43",
+   "bearing": 43,
+   "lengthM": 4.8,
+   "centre": [
+    4.9098119,
+    52.3696675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01458",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-223",
+   "bearing": 223,
+   "lengthM": 4.7,
+   "centre": [
+    4.9098545,
+    52.3696955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01393",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-222",
+   "bearing": 222,
+   "lengthM": 4.3,
+   "centre": [
+    4.9097823,
+    52.3696511
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01392",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-313",
+   "bearing": 313,
+   "lengthM": 4.2,
+   "centre": [
+    4.9098589,
+    52.369667
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_01393",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

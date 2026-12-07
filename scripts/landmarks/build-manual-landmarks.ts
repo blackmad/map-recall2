@@ -35,6 +35,13 @@ import {buildBloemgracht121129} from './bloemgracht-121-129-builder';
 import {buildBloemgracht2036} from './bloemgracht-20-36-builder';
 import {buildKloveniersburgwal2939} from './kloveniersburgwal-29-39-builder';
 import {buildBloemgracht6387} from './bloemgracht-63-87-builder';
+import {buildGroenburgwal4573} from './groenburgwal-45-73-builder';
+import {buildOudezijdsVoorburgwal92160} from './oudezijds-voorburgwal-92-160-builder';
+import {buildHerengracht411435} from './herengracht-411-435-builder';
+import {buildHerengracht491505} from './herengracht-491-505-builder';
+import {buildNieuweHerengracht93143} from './nieuwe-herengracht-93-143-builder';
+import {buildNieuweHerengracht181235} from './nieuwe-herengracht-181-235-builder';
+import {buildKloveniersburgwal117143} from './kloveniersburgwal-117-143-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1596,6 +1603,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='bloemgracht-20-36')buildBloemgracht2036(w,d,helpers);
     else if(id==='kloveniersburgwal-29-39')buildKloveniersburgwal2939(w,d,helpers);
     else if(id==='bloemgracht-63-87')buildBloemgracht6387(w,d,helpers);
+    else if(id==='groenburgwal-45-73')buildGroenburgwal4573(w,d,helpers);
+    else if(id==='oudezijds-voorburgwal-92-160')buildOudezijdsVoorburgwal92160(w,d,helpers);
+    else if(id==='herengracht-411-435')buildHerengracht411435(w,d,helpers);
+    else if(id==='herengracht-491-505')buildHerengracht491505(w,d,helpers);
+    else if(id==='nieuwe-herengracht-93-143')buildNieuweHerengracht93143(w,d,helpers);
+    else if(id==='nieuwe-herengracht-181-235')buildNieuweHerengracht181235(w,d,helpers);
+    else if(id==='kloveniersburgwal-117-143')buildKloveniersburgwal117143(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

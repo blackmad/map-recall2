@@ -966,6 +966,16 @@
       "version": "ab23cfc7619b970b",
       "dateSource": "asset-update"
     },
+    "bloemgracht-63-87.lod1": {
+      "updatedAt": "2026-12-07T20:29:29.736Z",
+      "version": "7c4ed3bc3c512c7f",
+      "dateSource": "asset-update"
+    },
+    "bloemgracht-63-87.lod2": {
+      "updatedAt": "2026-12-07T20:29:30.082Z",
+      "version": "be36394fd9e67cd4",
+      "dateSource": "asset-update"
+    },
     "blok0-ij4you": {
       "updatedAt": "2026-11-14T03:45:48.553Z",
       "version": "21f09645ab843ca1",
@@ -3256,6 +3266,21 @@
       "version": "1990c484aaa3f6ac",
       "dateSource": "asset-update"
     },
+    "groenburgwal-45-73": {
+      "updatedAt": "2026-12-07T21:14:15.202Z",
+      "version": "ccc464e6fc4f99f3",
+      "dateSource": "asset-update"
+    },
+    "groenburgwal-45-73.lod1": {
+      "updatedAt": "2026-12-07T21:14:26.644Z",
+      "version": "339637f38905a3d5",
+      "dateSource": "asset-update"
+    },
+    "groenburgwal-45-73.lod2": {
+      "updatedAt": "2026-12-07T21:12:40.285Z",
+      "version": "e4c3540823c4baed",
+      "dateSource": "asset-update"
+    },
     "groot-melkhuis": {
       "updatedAt": "2026-10-20T10:14:46.843Z",
       "version": "4fa0cb401d2478c6",
@@ -3976,6 +4001,21 @@
       "version": "4144c80c0210ace3",
       "dateSource": "asset-update"
     },
+    "herengracht-411-435": {
+      "updatedAt": "2026-12-07T21:12:37.808Z",
+      "version": "040f4787c7f6be04",
+      "dateSource": "asset-update"
+    },
+    "herengracht-411-435.lod1": {
+      "updatedAt": "2026-12-07T21:12:40.020Z",
+      "version": "cd68f46fbee61fad",
+      "dateSource": "asset-update"
+    },
+    "herengracht-411-435.lod2": {
+      "updatedAt": "2026-12-07T21:11:07.949Z",
+      "version": "d6699bfc8e88069c",
+      "dateSource": "asset-update"
+    },
     "herengracht-475": {
       "updatedAt": "2026-12-07T19:34:54.460Z",
       "version": "c9064b9df16bad0f",
@@ -4004,6 +4044,21 @@
     "herengracht-476.lod2": {
       "updatedAt": "2026-12-01T12:23:43.119Z",
       "version": "f2c689154abef88a",
+      "dateSource": "asset-update"
+    },
+    "herengracht-491-505": {
+      "updatedAt": "2026-12-07T21:12:37.878Z",
+      "version": "ecee3b4d4da2e4f8",
+      "dateSource": "asset-update"
+    },
+    "herengracht-491-505.lod1": {
+      "updatedAt": "2026-12-07T21:12:40.048Z",
+      "version": "b0b60694c3007750",
+      "dateSource": "asset-update"
+    },
+    "herengracht-491-505.lod2": {
+      "updatedAt": "2026-12-07T21:12:41.264Z",
+      "version": "c2704c7623615d0a",
       "dateSource": "asset-update"
     },
     "herepoort-bergpoort": {
@@ -5184,6 +5239,21 @@
     "klimmuur-centraal.lod2": {
       "updatedAt": "2026-11-07T14:08:58.165Z",
       "version": "ef8b08f0a03fd7bc",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-117-143": {
+      "updatedAt": "2026-12-07T21:25:27.898Z",
+      "version": "002a35a990581604",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-117-143.lod1": {
+      "updatedAt": "2026-12-07T21:24:13.083Z",
+      "version": "cd378f46d2a2fe3a",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-117-143.lod2": {
+      "updatedAt": "2026-12-07T21:24:15.397Z",
+      "version": "739e86257cbf9cf8",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-29-39": {
@@ -6586,6 +6656,36 @@
       "version": "c038071235e3be4e",
       "dateSource": "asset-update"
     },
+    "nieuwe-herengracht-181-235": {
+      "updatedAt": "2026-12-07T21:25:27.485Z",
+      "version": "adb6411e60f064b7",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-181-235.lod1": {
+      "updatedAt": "2026-12-07T21:24:12.866Z",
+      "version": "55656f6e7d7c8f85",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-181-235.lod2": {
+      "updatedAt": "2026-12-07T21:24:14.331Z",
+      "version": "ab00b33154b8b30e",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-93-143": {
+      "updatedAt": "2026-12-07T21:15:20.124Z",
+      "version": "a1d45e4fc061446f",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-93-143.lod1": {
+      "updatedAt": "2026-12-07T21:15:33.103Z",
+      "version": "e68017dae3d06daf",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-93-143.lod2": {
+      "updatedAt": "2026-12-07T21:15:33.926Z",
+      "version": "52ce49ea54b782f3",
+      "dateSource": "asset-update"
+    },
     "nieuwe-kerk": {
       "updatedAt": "2026-12-01T23:50:05.192Z",
       "version": "050b70ce3bc6fcce",
@@ -7149,6 +7249,21 @@
     "oudemanhuispoort.lod2": {
       "updatedAt": "2026-11-07T14:08:58.177Z",
       "version": "89f78454b79ba271",
+      "dateSource": "asset-update"
+    },
+    "oudezijds-voorburgwal-92-160": {
+      "updatedAt": "2026-12-07T21:12:37.755Z",
+      "version": "885c0134c74a9ae6",
+      "dateSource": "asset-update"
+    },
+    "oudezijds-voorburgwal-92-160.lod1": {
+      "updatedAt": "2026-12-07T21:12:39.992Z",
+      "version": "05dd05278b36a5f0",
+      "dateSource": "asset-update"
+    },
+    "oudezijds-voorburgwal-92-160.lod2": {
+      "updatedAt": "2026-12-07T21:12:40.497Z",
+      "version": "210df5063e7c6489",
       "dateSource": "asset-update"
     },
     "overtoom-197": {

@@ -1,0 +1,217 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-117-143",
+ "pand": "0363100012171159",
+ "brief": "scripts/landmarks/kloveniersburgwal-117-143-brief.md",
+ "signature": [
+  "klo_black_brick_canal_cornices",
+  "klo_cafe_de_doelen_corner",
+  "klo_staalstraat_twin_bell_gables",
+  "klo_staalstraat_charcoal_console"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 11.3,
+   "centre": [
+    4.8967525,
+    52.3684635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03499",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_black_brick_canal_cornices",
+     "kind": "relief",
+     "where": "Kloveniersburgwal quay three black-brick townhouses (f ~13.4m, s -10.4..5.9)",
+     "approxSizeM": [16.3, 16.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03499",
+     "how": "charcoal greyBrick facades with projecting white timber dentil and carved console cornices, loft shutter dormer, and white arched stoep portals"
+    }
+   ]
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 9.7,
+   "centre": [
+    4.897033,
+    52.3683175
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002973_pano_0000_000251",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_staalstraat_twin_bell_gables",
+     "kind": "relief",
+     "where": "Staalstraat south frontage (s 3.3..12.9)",
+     "approxSizeM": [9.6, 10.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000251",
+     "how": "twin black-brick bell gables crowned with scrolled white sandstone volutes and curved pediments above shopfront and Mario Smartshop red fascia"
+    }
+   ]
+  },
+  {
+   "tag": "w03-299",
+   "bearing": 299,
+   "lengthM": 8,
+   "centre": [
+    4.8966819,
+    52.3683865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03481",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_cafe_de_doelen_corner",
+     "kind": "canopy",
+     "where": "Kloveniersburgwal SW corner house Cafe de Doelen (s 6.6..13.7)",
+     "approxSizeM": [7.1, 18.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03481",
+     "how": "red-brown brick upper storeys with sandstone keystones and bracketed white cornice over grey concrete stone pub shopfront and burgundy Cafe de Doelen awning"
+    }
+   ]
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 7.5,
+   "centre": [
+    4.8968716,
+    52.368328
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002973_pano_0000_000248",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_staalstraat_charcoal_console",
+     "kind": "relief",
+     "where": "Staalstraat townhouse at (-3.9, 8.9)",
+     "approxSizeM": [7.5, 13.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000248",
+     "how": "charcoal greyBrick facade with arched white door pediment, carved white console cornice and arched dormer with projecting hoist beam"
+    }
+   ]
+  },
+  {
+   "tag": "w05-187",
+   "bearing": 187,
+   "lengthM": 7,
+   "centre": [
+    4.896724,
+    52.3683375
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002973_pano_0000_000246",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_staalkade_blind_diamond_bays",
+     "kind": "relief",
+     "where": "SW corner cafe return facing Staalstraat",
+     "approxSizeM": [7.0, 18.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000246",
+     "how": "red-brown brick with grey stone pub bays, blind brick diamond lozenge panels, burgundy awning strip and white bracketed cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w06-118",
+   "bearing": 118,
+   "lengthM": 5.6,
+   "centre": [
+    4.8970421,
+    52.3684618
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003017_pano_0000_000136",
+   "capturedAt": "2023-04-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_courtyard_plaster_wing",
+     "kind": "other",
+     "where": "SE inner courtyard rear wing",
+     "approxSizeM": [5.6, 11.9],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003017_pano_0000_000136",
+     "how": "smooth cream plaster upper wall over low charcoal base with tidy square window"
+    }
+   ]
+  },
+  {
+   "tag": "w07-300",
+   "bearing": 300,
+   "lengthM": 4.6,
+   "centre": [
+    4.8971985,
+    52.368468
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03502",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klo_ne_low_brick_wing",
+     "kind": "other",
+     "where": "low NW pavilion extension (s -17.0..-12.3)",
+     "approxSizeM": [4.6, 4.1],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_03-29-47_03502",
+     "how": "charcoal lower plinth under white fascia band and warm brick upper strip with sash window"
+    }
+   ]
+  },
+  {
+   "tag": "w08-26",
+   "bearing": 26,
+   "lengthM": 4.1,
+   "centre": [
+    4.8970605,
+    52.368443
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03505",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-298",
+   "bearing": 298,
+   "lengthM": 4.1,
+   "centre": [
+    4.8971019,
+    52.3684515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03501",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

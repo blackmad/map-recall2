@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "groenburgwal-45-73",
+ "pand": "0363100012169335",
+ "brief": "scripts/landmarks/groenburgwal-45-73-brief.md",
+ "signature": [
+  "gw49-black-clock-gable",
+  "gw49-sandstone-crest-volutes",
+  "gw51-scroll-dormer",
+  "gw-corner-white-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 19,
+   "centre": [
+    4.898091,
+    52.3684535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03574",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gw49-black-clock-gable",
+     "kind": "window-shape",
+     "plan": "modelled",
+     "where": "Black-brick clock/neck gable of Groenburgwal 49 (1938 rebuild with white-framed 6-pane sashes, twin doors above stoep, souterrain door, hoist beam)",
+     "approxSizeM": [
+      5.9,
+      13.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03574",
+     "how": "Black-brick clock/neck gable of Groenburgwal 49 (1938 rebuild with white-framed 6-pane sashes, twin doors above stoep, souterrain door, hoist beam)"
+    },
+    {
+     "id": "gw49-sandstone-crest-volutes",
+     "kind": "relief",
+     "plan": "simplified",
+     "how": "white sandstone wing & crest poly coping slabs flanking the black-brick gable top",
+     "where": "Original 18th-century white sandstone volute scrolls and crest crowning Groenburgwal 49 top",
+     "approxSizeM": [
+      3.0,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03574"
+    },
+    {
+     "id": "gw51-scroll-dormer",
+     "kind": "relief",
+     "plan": "modelled",
+     "where": "Groenburgwal 51 red-brown brick townhouse with crimson double door, white fascia cornice and grey scroll dormer",
+     "approxSizeM": [
+      5.2,
+      11.0
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03574",
+     "how": "Groenburgwal 51 red-brown brick townhouse with crimson double door, white fascia cornice and grey scroll dormer"
+    },
+    {
+     "id": "gw53-plinth-step-gable",
+     "kind": "other",
+     "plan": "modelled",
+     "where": "Groenburgwal 53 brown brick house over smooth grey stone base with tall 6-pane windows and stepped brick top",
+     "approxSizeM": [
+      5.8,
+      17.5
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03574",
+     "how": "Groenburgwal 53 brown brick house over smooth grey stone base with tall 6-pane windows and stepped brick top"
+    }
+   ]
+  },
+  {
+   "tag": "w02-300",
+   "bearing": 300,
+   "lengthM": 11,
+   "centre": [
+    4.898212,
+    52.368585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03571",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gw-north-brick-warehouse",
+     "kind": "window-shape",
+     "plan": "modelled",
+     "where": "Warm brown brick north Groenburgwal facade with white carriage/entry trim and paired square 6-pane windows",
+     "approxSizeM": [
+      10.0,
+      18.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03571",
+     "how": "Warm brown brick north Groenburgwal facade with white carriage/entry trim and paired square 6-pane windows"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 9.5,
+   "centre": [
+    4.8983155,
+    52.368436
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03763",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gw-corner-white-shopfront",
+     "kind": "colonnade",
+     "plan": "modelled",
+     "where": "White classical shopfront pilasters, entablature fascia and deep display openings turning into Staalstraat/alley",
+     "approxSizeM": [
+      9.5,
+      4.0
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03763",
+     "how": "White classical shopfront pilasters, entablature fascia and deep display openings turning into Staalstraat/alley"
+    }
+   ]
+  },
+  {
+   "tag": "w04-121",
+   "bearing": 121,
+   "lengthM": 8.4,
+   "centre": [
+    4.898223,
+    52.3684245
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002546_pano_0001_000080",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "gw-se-slate-ribbon-shop",
+     "kind": "window-shape",
+     "plan": "modelled",
+     "where": "Dark grey/slate upper band with horizontal 3-light ribbon window over glazed ground storefront",
+     "approxSizeM": [
+      8.4,
+      9.0
+     ],
+     "seenIn": "TMX7316010203-002546_pano_0001_000080",
+     "how": "Dark grey/slate upper band with horizontal 3-light ribbon window over glazed ground storefront"
+    }
+   ]
+  },
+  {
+   "tag": "w05-299",
+   "bearing": 299,
+   "lengthM": 6.6,
+   "centre": [
+    4.8979915,
+    52.368344
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03577",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gw-sw-canal-pair",
+     "kind": "window-shape",
+     "plan": "modelled",
+     "where": "South Groenburgwal canal house over white ground shopfront columns and cream sash windows",
+     "approxSizeM": [
+      6.6,
+      17.3
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03577",
+     "how": "South Groenburgwal canal house over white ground shopfront columns and cream sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w06-31",
+   "bearing": 31,
+   "lengthM": 6.2,
+   "centre": [
+    4.8981887,
+    52.3683652
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00005",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gw-ne-brick-side",
+     "kind": "other",
+     "plan": "modelled",
+     "where": "Warm brown brick side return with white-sashed 6-pane windows",
+     "approxSizeM": [
+      6.2,
+      12.3
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00005",
+     "how": "Warm brown brick side return with white-sashed 6-pane windows"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Municipal register 200162 (Groenburgwal 49)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/b8106f73-bd99-4802-8bf6-29626e5d23a6?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-411-435",
+ "pand": "0363100012171743",
+ "brief": "scripts/landmarks/herengracht-411-435-brief.md",
+ "signature": [
+  "hg411_johannes_green_canopy",
+  "hg411_renaissance_stone_arches",
+  "hg411_souterrain_plinths",
+  "hg411_stepped_gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 22.4,
+   "centre": [
+    4.8873705,
+    52.367571
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00548",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg411_johannes_green_canopy",
+     "kind": "canopy",
+     "where": "Deep forest-green projecting cafe awning above Herengracht ground floor left of stone gable house",
+     "approxSizeM": [
+      5.8,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00548",
+     "how": "dark green projecting box awning slab along SW canal segment"
+    },
+    {
+     "id": "hg411_renaissance_stone_arches",
+     "kind": "relief",
+     "where": "Carved sandstone pilasters, triple arched souterrain bays and stone relieving arch bands across center 1898 house",
+     "approxSizeM": [
+      6.4,
+      15.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00548",
+     "how": "stone plinth base and projecting sandstone stringcourses across center brick bays"
+    },
+    {
+     "id": "hg411_souterrain_plinths",
+     "kind": "other",
+     "where": "Pale grey sandstone souterrain plinth beneath right canal house with white multi-pane sashes",
+     "approxSizeM": [
+      6.3,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00548",
+     "how": "concrete stone base band below warm brown brick storeys"
+    },
+    {
+     "id": "hg411_stepped_gable",
+     "kind": "window-shape",
+     "where": "Stepped Dutch-Renaissance gable with attic triple light over center house",
+     "approxSizeM": [
+      6.4,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00548",
+     "how": "3DBAG stepped crown silhouette reinforced with sandstone coping ledges"
+    }
+   ]
+  },
+  {
+   "tag": "w02-322",
+   "bearing": 322,
+   "lengthM": 10.2,
+   "centre": [
+    4.8876735,
+    52.3677705
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00002",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg411_side_pilaster_portal",
+     "kind": "colonnade",
+     "where": "White timber Classical door surround (#17A) set in dark charcoal brick side elevation",
+     "approxSizeM": [
+      2.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track18_Sphere_00002",
+     "how": "white stone base fascia and recessed dark green door in charcoal brick"
+    }
+   ]
+  },
+  {
+   "tag": "w03-139",
+   "bearing": 139,
+   "lengthM": 8.7,
+   "centre": [
+    4.887837,
+    52.3678025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-143",
+   "bearing": 143,
+   "lengthM": 6.2,
+   "centre": [
+    4.887689,
+    52.367732
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-306",
+   "bearing": 306,
+   "lengthM": 5.9,
+   "centre": [
+    4.887386,
+    52.3677575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00559",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg411_nw_alley",
+     "kind": "other",
+     "where": "Northwest side lane brick facade behind Herengracht corner",
+     "approxSizeM": [
+      5.9,
+      10.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00559",
+     "how": "brown brick facade with cream sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w06-322",
+   "bearing": 322,
+   "lengthM": 5,
+   "centre": [
+    4.8875935,
+    52.367722
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00001",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg411_portal_19",
+     "kind": "other",
+     "where": "White framed #19 entrance beside dark 6-pane ground window",
+     "approxSizeM": [
+      5.0,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track18_Sphere_00001",
+     "how": "charcoal brick front with white door trim and tall windows"
+    }
+   ]
+  },
+  {
+   "tag": "w07-41",
+   "bearing": 41,
+   "lengthM": 4.9,
+   "centre": [
+    4.8874852,
+    52.3677197
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00004",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg411_ne_lane_41",
+     "kind": "colonnade",
+     "where": "White timber shop fascia and dark paneled entrances along side street",
+     "approxSizeM": [
+      4.9,
+      10.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track18_Sphere_00004",
+     "how": "white shopfront frieze under dark painted brick"
+    }
+   ]
+  },
+  {
+   "tag": "w08-51",
+   "bearing": 51,
+   "lengthM": 4.5,
+   "centre": [
+    4.887864,
+    52.3678435
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0000_001151",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg411_ne_stoep_51",
+     "kind": "other",
+     "where": "Dark painted brick facade with cream multi-pane staircase window over grey base",
+     "approxSizeM": [
+      4.5,
+      11.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001151",
+     "how": "charcoal brick wall with cream multi-pane sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w09-44",
+   "bearing": 44,
+   "lengthM": 4.4,
+   "centre": [
+    4.8876565,
+    52.3676855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

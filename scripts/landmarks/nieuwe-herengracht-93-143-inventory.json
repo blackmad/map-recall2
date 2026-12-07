@@ -1,0 +1,214 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-herengracht-93-143",
+ "pand": "0363100012170554",
+ "brief": "scripts/landmarks/nieuwe-herengracht-93-143-brief.md",
+ "signature": [
+  "nh_beaux_arts_stone_portal",
+  "nh_black_brown_cornice_pair",
+  "nh_speklagen_narrow_gable",
+  "nh_white_cant_erker"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 39.4,
+   "centre": [
+    4.9076315,
+    52.36805
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002541_pano_0000_000984",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh_beaux_arts_stone_portal",
+     "kind": "relief",
+     "where": "Sculpted grey sandstone Beaux-Arts mansion with central carved double walnut door, stoep staircase, wrought-iron railings and console cornice",
+     "approxSizeM": [
+      10.1,
+      19.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002541_pano_0000_000984",
+     "how": "grey concrete ashlar front with brown carved double door, stone stoep slab and deep bracketed roof cornice"
+    },
+    {
+     "id": "nh_speklagen_narrow_gable",
+     "kind": "relief",
+     "where": "Narrow red-brown brick house banded with white sandstone speklagen courses beside grey stone mansion",
+     "approxSizeM": [
+      7.4,
+      14.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002541_pano_0000_000984",
+     "how": "red-brown brick with crisp white sandstone speklagen horizontal relief strips"
+    },
+    {
+     "id": "nh_white_cant_erker",
+     "kind": "relief",
+     "where": "White timber projecting box bay (erker) on brick house toward northeast",
+     "approxSizeM": [
+      4.5,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002541_pano_0000_000984",
+     "how": "projecting white timber box bay slab above ground plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 32.5,
+   "centre": [
+    4.9073595,
+    52.368246
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-224",
+   "bearing": 224,
+   "lengthM": 29,
+   "centre": [
+    4.906996,
+    52.3678215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_06-21-49_00702",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh_sw_modern_shop_balcony",
+     "kind": "other",
+     "where": "White ground storefront fascia and upper brown brick facade with projecting balcony",
+     "approxSizeM": [
+      8.3,
+      13.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_06-21-49_00702",
+     "how": "white stucco ground shop base under brown brick upper storeys"
+    }
+   ]
+  },
+  {
+   "tag": "w04-314",
+   "bearing": 314,
+   "lengthM": 28.4,
+   "centre": [
+    4.9069835,
+    52.368004
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-133",
+   "bearing": 133,
+   "lengthM": 23.1,
+   "centre": [
+    4.9072665,
+    52.367808
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02040",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh_black_brown_cornice_pair",
+     "kind": "relief",
+     "where": "Charcoal brick townhouse paired with wide brown brick 5-bay house over smooth pale stone plinth & white console cornice",
+     "approxSizeM": [
+      23.1,
+      17.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_02040",
+     "how": "charcoal greyBrick and warm brick over stone plinth + continuous white console cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w06-224",
+   "bearing": 224,
+   "lengthM": 8.8,
+   "centre": [
+    4.907244,
+    52.368112
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-43",
+   "bearing": 43,
+   "lengthM": 4.3,
+   "centre": [
+    4.907162,
+    52.368085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-43",
+   "bearing": 43,
+   "lengthM": 4.3,
+   "centre": [
+    4.907228,
+    52.368072
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02032",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh_portal_closeup",
+     "kind": "sculpture",
+     "where": "Carved stone portal with fanlight grille, wrought-iron rails and bronze bracket lantern",
+     "approxSizeM": [
+      2.2,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_02032",
+     "how": "stone portal surround + bronze carved double doors + dark iron rail bar"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonument 1936",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/1936",
+   "licence": "CC0"
+  }
+ ]
+}
