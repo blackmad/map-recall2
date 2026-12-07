@@ -1,0 +1,28 @@
+{
+ "id": "kuipers-lutmastraat",
+ "name": "Lutmastraat housing (Kuipers & Ingwersen, 1922)",
+ "heightMetres": 16,
+ "bagYear": 1922,
+ "galleryView": {
+  "theta": 0.1,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 20 BAG panden (CC0) of ordekaart object 10762 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 2, T. Kuipers & A.U. Ingwersen 1922), the Lutmastraat front and the northern halves of the Burgemeester Tellegenstraat and Mauvestraat ends, merged by block-complex-prepare.ts --complex into scripts/landmarks/kuipers-lutmastraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): recording_2025-09-29_06-46-33_00520, _00503, _00537, _00715, recording_2024-09-04_05-35-54_07765 (scripts/landmarks/kuipers-lutmastraat-brief.md). Per wall in scripts/landmarks/kuipers-lutmastraat-inventory.json.",
+ "materialOverrides": {
+  "brick": "#84695a",
+  "slate": "#505457",
+  "stone": "#e6e3da",
+  "frame": "#ebe9e2",
+  "dark": "#2c2f30",
+  "concrete": "#a9a69d",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "Lutmastraat housing (Kuipers & Ingwersen, 1922), Amsterdam: the Lutmastraat front and the northern halves of the Burgemeester Tellegenstraat and Mauvestraat ends",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): three storeys of brown brick under a slate mansard with small square lights, raised five-storey blocks with a pair of white canted oriels over a wide portiek, a sawtooth course under a slate-hung coping, wide four-light white windows, portieken with paired dark doors under concrete lintels. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

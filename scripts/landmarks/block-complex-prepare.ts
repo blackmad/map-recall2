@@ -91,7 +91,9 @@ const surfaces = shellParty ? shellParty.surfaces : moved.flatMap((s, k) => s.su
   if (party) dropped++;
   else surfacePand.push(k);
   return !party;
-}).map(f => { surfacePand.push(k); return f; }));
+}));
+// (the filter above records each kept surface's member once; the merge of two lanes' versions had pushed it a second time
+// here, so surfacePand ran twice the surfaces' length and snapAcrossPands read the wrong members: fixed 2026-12-07)
 const mergedWalls = MERGE ? mergeCoplanar(surfaces) : null;
 const out = {
   id: ID, bagId: PANDS[0], extraBagIds: PANDS.slice(1),

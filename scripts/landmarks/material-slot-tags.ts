@@ -1,3 +1,30 @@
+/** Lane blocks-kuipers-rivieren-20261207: T. Kuipers & A.U. Ingwersen's Schinkelbuurt complex (1914, monument 222106). The
+ * 2025-07-30 recording crops are desaturated with a cyan cast (brick #5b5b59-#868076 neutral); the register calls the brick
+ * rose-brown ("rosebruine baksteen"), drawn as that at their lightness. */
+const KUIPERS_VEER_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7d5a4c', why: 'the rose-brown brick: w01-335 / w03-282 crops #5b5b59-#676362 in shade, #868076-#928b83 sunlit (vlietstraat w01-158), warmed to the register\'s rose-brown'},
+  greyBrick: {slot: 'brick', measured: '#74503f', why: 'the rowlock arches over the portieken, a shade darker than the wall'},
+  stone: {slot: 'stucco', measured: '#e2ddd0', why: 'the white cordon, eaves, oval hoods, imposts and dormer fronts (crop #a7bfc5 cyan cast in sun)'},
+  frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white sashes'},
+  dark: {slot: 'frame', measured: '#26302c', why: 'the dark green outer window frames and shutter frames (crop #332826-#2f1d1d in the portiek shade)'},
+  red: {slot: 'roofTile', measured: '#9a4b36', why: 'the red pantile saddle roofs (register: "met rode pannen gedekte dakschilden")'},
+  pink: {slot: 'paint', measured: '#e8e2d8', why: 'the white fields of the hourglass shutters'},
+  green: {slot: 'paint', measured: '#2c3a32', why: 'the dark green shutter frames'},
+  blue: {slot: 'accent', measured: '#3b5a78', why: 'the blue glazed brick reveals of the portieken (register: "in blauwgeglazuurde steen gemetselde dagkanten")'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'the flat roof decks between the saddle roofs (3DBAG pieces under 15 degrees)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** The same architects' De Pijp complex (1922): brown brick under slate mansards. The 2025-09-29 crops are overexposed; the
+ * 2024-09-04 view of the Talmastraat (w01-168 alt) is the tone source. */
+const KUIPERS_TALMA_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#84695a', why: 'the brown brick: w01-168 alt crop #93a179/#708167 under the tree cast, #808682 on lutmastraat w01-348 alt; drawn brown at that lightness'},
+  slate: {slot: 'slate', measured: '#505457', why: 'the slate mansards and the slate-hung copings of the raised blocks (crop #4e5458 in shade)'},
+  stone: {slot: 'stucco', measured: '#e6e3da', why: 'the white oriel canopies and bands'},
+  frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames'},
+  dark: {slot: 'door', measured: '#2c2f30', why: 'the black portiek doors and the porch recesses'},
+  concrete: {slot: 'stone', measured: '#a9a69d', why: 'the grey concrete lintels over the portieken'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /**
  * Explicit material slots for bespoke landmark builders (lane #138, re-tag of inferred slots).
  *
@@ -669,6 +696,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'kuipers-vaartstraat': KUIPERS_VEER_TAGS,
+  'kuipers-vlietstraat': KUIPERS_VEER_TAGS,
+  'kuipers-lutmastraat': KUIPERS_TALMA_TAGS,
+  'kuipers-talmastraat': KUIPERS_TALMA_TAGS,
   'zaandammerplein-blok-a-zuid': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-a-west': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-a-oost': ZAANDAMMERPLEIN_A,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {chevronOutline, hexOutline, risesAtBothEnds} from './hand-block-kit';
+import {chevronOutline, hexOutline, risesAtBothEnds, type P2} from './hand-block-kit';
 
 test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end does not', () => {
   // Valkenburgerstraat-style step: flat foot 0..10 m, tops at 6 m (left) and 9 m (right)
@@ -314,4 +314,73 @@ test('a chevron-ended light keeps its upright sides however narrow (hexOutline t
   const area = pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
   assert.ok(area > 0);
   assert.ok(Math.abs(area - (0.62 * 0.65 + 0.62 * 0.3)) < 1e-9);
+});
+
+// lane blocks-kuipers-rivieren-20261207: the Kuipers & Ingwersen blocks' court test, piece groups and house modules
+import {inCourt, pieceGroups, squareUpperFeet, talmaAxes, veerModule} from './kuipers-ingwersen-builder';
+
+test('inCourt: a point in a 140 m court ringed by houses is in it; past the ring and inside a house it is not', () => {
+  const box = (x0: number, z0: number, x1: number, z1: number) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+  // a 150 x 30 m ring of four bars round a 140 x 20 m court (the De Pijp courts outran harmoniehof's 80 m rays)
+  const ring = [box(0, 0, 150, 5), box(0, 25, 150, 30), box(0, 5, 5, 25), box(145, 5, 150, 25)];
+  assert.equal(inCourt(ring, 75, 15), true);
+  assert.equal(inCourt(ring, 10, 15), true);
+  assert.equal(inCourt(ring, 75, -3), false);
+  assert.equal(inCourt(ring, 75, 2), false);
+  // an open side: no court
+  assert.equal(inCourt(ring.slice(0, 3), 75, 15), false);
+});
+
+test('pieceGroups merges touching pieces of one kind and keeps the order', () => {
+  assert.deepEqual(pieceGroups([{p: 8, q: 16, k: 'raised'}, {p: 0, q: 8, k: 'raised'}, {p: 16.1, q: 24, k: 'three'}, {p: 24, q: 30, k: 'three'}, {p: 31, q: 35, k: 'three'}]),
+    [{p: 0, q: 16, k: 'raised'}, {p: 16.1, q: 30, k: 'three'}, {p: 31, q: 35, k: 'three'}]);
+  assert.deepEqual(pieceGroups([]), []);
+});
+
+test('veerModule: a 12 m house is wide / narrow / portiek / narrow / wide; a short wall takes wide lights only', () => {
+  const m = veerModule(10, 22);
+  assert.equal(m.porch, 16);
+  assert.deepEqual(m.narrow, [14.25, 17.75]);
+  assert.deepEqual(m.wide, [12, 20]);
+  const s = veerModule(0, 5);
+  assert.equal(s.porch, null);
+  assert.equal(s.narrow.length, 0);
+  assert.equal(s.wide.length, 2);
+  assert.deepEqual(veerModule(0, 2), {porch: null, narrow: [], wide: []});
+});
+
+test('talmaAxes centres a 3.8 m pitch on the span, 1.6 m clear of its ends', () => {
+  assert.deepEqual(talmaAxes(0, 12).map(v => +v.toFixed(6)), [2.2, 6, 9.8]);
+  assert.deepEqual(talmaAxes(0, 3), []);
+  const a = talmaAxes(0, 4);
+  assert.equal(a.length, 1);
+  assert.equal(a[0], 2);
+});
+
+test('squareUpperFeet squares a mansard wall\'s sloped foot and leaves ground walls and roofs alone', () => {
+  const mansard = {type: 'WallSurface', rings: [[[44.66, 15.41, 10.66], [44.66, 9.15, 10.66], [52.12, 9.47, 9.65], [52.12, 15.46, 9.65]]]};
+  const ground = {type: 'WallSurface', rings: [[[0, 0.2, 0], [0, 9, 0], [5, 9, 0], [5, 0, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 9.2, 0], [5, 9.6, 0], [5, 9.6, 3]]]};
+  const [m, g, r] = squareUpperFeet([mansard, ground, roof]);
+  assert.deepEqual(m.rings[0].map(p => p[1]), [15.41, 9.15, 9.15, 15.46]);
+  assert.equal(g, ground);
+  assert.equal(r, roof);
+  // already square: the same object back
+  const sq = {type: 'WallSurface', rings: [[[0, 9.1, 0], [0, 15, 0], [5, 15, 0], [5, 9.1, 0]]]};
+  assert.equal(squareUpperFeet([sq])[0], sq);
+});
+
+test('cantedBayOn: a window row\'s `out` moves only the facet windows; absent it draws as before', async () => {
+  const {cantedBayOn} = await import('./canted-bay-kit');
+  const F = {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, -1] as P2};
+  const draw = (out?: number) => {
+    const r = recorder();
+    cantedBayOn(r.b, F as never, {plan: {t: 5, base: 2.6, front: 1.8, out: 0.5}, body: [3, 9], windows: [{y0: 4, y1: 5.5, cols: 3, rows: 1, margin: 0.2, ...(out !== undefined ? {out} : {})}], colours: {wall: 'brick', trim: 'white', glass: 'glass', frame: 'frame'}});
+    return r.log;
+  };
+  const a = draw(), z = draw(0), m = draw(0.02);
+  assert.deepEqual(z, a);
+  assert.equal(m.length, a.length);
+  assert.ok(m.some((l, i) => l !== a[i]));
+  assert.deepEqual(m.filter(l => l.includes(':brick:')), a.filter(l => l.includes(':brick:')));
 });

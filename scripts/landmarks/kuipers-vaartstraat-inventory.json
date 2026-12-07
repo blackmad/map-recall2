@@ -1,0 +1,340 @@
+{
+ "schemaVersion": 1,
+ "id": "kuipers-vaartstraat",
+ "pand": "0363100012063698",
+ "brief": "scripts/landmarks/kuipers-vaartstraat-brief.md",
+ "signature": [
+  "portiek",
+  "oval-lights",
+  "shutters",
+  "cordon",
+  "dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-335",
+   "bearing": 335,
+   "lengthM": 36.6,
+   "centre": [
+    4.8525521,
+    52.3495859
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00742",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek",
+     "kind": "window-shape",
+     "where": "round-arched portieken on the Vaartstraat, one per house: the open stair hall, white imposts and keystone, blue glazed reveals (register)",
+     "approxSizeM": [
+      2.3,
+      2.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "a 2.3 x 2.7 m opening 0.9 m deep with blue reveals and a dark back, brick steps rounding its head, a darker rowlock arch, white impost blocks and keystone"
+    },
+    {
+     "id": "oval-lights",
+     "kind": "window-shape",
+     "where": "the upright oval stair light over each portiek under a white hood, a white block under it",
+     "approxSizeM": [
+      0.78,
+      1.02
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "roundLight 12-segment oval in a 0.78 x 1.02 m hole, dark ring, white arch hood and sill block"
+    },
+    {
+     "id": "shutters",
+     "kind": "other",
+     "where": "red-and-white hourglass shutters either side of the narrow upper lights, on alternate houses",
+     "approxSizeM": [
+      0.5,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "dark shutter frames, white fields, two red triangles meeting at mid-height, on the second and third storeys"
+    },
+    {
+     "id": "cordon",
+     "kind": "other",
+     "where": "the white profiled cordon closing the ground storey (register: geprofileerde cordonlijst)",
+     "approxSizeM": [
+      100,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "a 0.3 m white band 10 cm proud at 3.05-3.35 m"
+    },
+    {
+     "id": "eaves",
+     "kind": "other",
+     "where": "white eaves gutter with a white frieze line under it",
+     "approxSizeM": [
+      100,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "a 0.5 m white box 45 cm proud at the wall top and a 10 cm line under it"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "rows of white dormers with little saddle roofs, in pairs (register)",
+     "approxSizeM": [
+      1.2,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "de-bazel-block-kit dormers over the narrow lights (and the inner wide ones on wide houses), white fronts and caps"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "dark-green outer frames with white sashes and small-paned upper lights; wide three-light and narrow single lights",
+     "approxSizeM": [
+      1.75,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "set-in openings with dark frames, a transom bar; the small panes of the upper lights are not drawn"
+    },
+    {
+     "id": "step-gables",
+     "kind": "tower",
+     "where": "stepped bell gables over the corner dakhuizen with white copings and a round light",
+     "approxSizeM": [
+      5,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "three brick steps a side with white copings, a finial pier and a white ring light on each dakhuis piece standing 1.2 m over its neighbours; the bell curves are drawn as steps"
+    },
+    {
+     "id": "corner-oriel",
+     "kind": "window-shape",
+     "where": "the canted corner oriel over three storeys on a white corbel under the stepped gable (w03-282)",
+     "approxSizeM": [
+      1.8,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "its lights are drawn in the wall plane on the corner piece; the oriel's projection and corbel are not drawn"
+    },
+    {
+     "id": "dakhuis-dormers",
+     "kind": "other",
+     "where": "the larger dormers with shoulder-arched (bell) heads over the three-storey stretches",
+     "approxSizeM": [
+      2.5,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "how": "drawn as the standard white dormers with pitched caps"
+    },
+    {
+     "id": "turret",
+     "kind": "tower",
+     "where": "the Vaartstraat/Baarsstraat corner's roof turret and text band (register text); scaffolded in every 2025 view",
+     "approxSizeM": [
+      3,
+      4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_12-07-02_00742",
+     "skip": {
+      "reason": "temporary",
+      "note": "the corner stood in scaffolding in the 2025 recording and in tree shade in 2024; to be drawn from a clear view"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-335",
+   "bearing": 335,
+   "lengthM": 24.5,
+   "centre": [
+    4.852965,
+    52.349703
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00736",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 20.7,
+   "centre": [
+    4.852279,
+    52.349425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00929",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-158",
+   "bearing": 158,
+   "lengthM": 10.5,
+   "centre": [
+    4.852493,
+    52.349472
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-65",
+   "bearing": 65,
+   "lengthM": 9.7,
+   "centre": [
+    4.853158,
+    52.3497105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00729",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-156",
+   "bearing": 156,
+   "lengthM": 7.1,
+   "centre": [
+    4.8530185,
+    52.3496225
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-155",
+   "bearing": 155,
+   "lengthM": 7.1,
+   "centre": [
+    4.852859,
+    52.3495775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-155",
+   "bearing": 155,
+   "lengthM": 6.5,
+   "centre": [
+    4.852628,
+    52.3494755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-102",
+   "bearing": 102,
+   "lengthM": 6.4,
+   "centre": [
+    4.8524605,
+    52.349366
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00911",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-155",
+   "bearing": 155,
+   "lengthM": 6.3,
+   "centre": [
+    4.8527915,
+    52.349525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-155",
+   "bearing": 155,
+   "lengthM": 6,
+   "centre": [
+    4.8526899,
+    52.3495275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-155",
+   "bearing": 155,
+   "lengthM": 5.5,
+   "centre": [
+    4.8531166,
+    52.3496285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-155",
+   "bearing": 155,
+   "lengthM": 4.7,
+   "centre": [
+    4.8529525,
+    52.349583
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
