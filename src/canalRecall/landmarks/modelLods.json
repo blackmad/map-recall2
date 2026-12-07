@@ -8430,5 +8430,57 @@
    "bytes": 16144,
    "triangles": 699
   }
+ },
+ "gulden-helst-noord": {
+  "sourceHash": "6b4645edf2dd522e",
+  "buildVersion": 2,
+  "bytes": 84868,
+  "triangles": 5513,
+  "lod2": {
+   "sourceHash": "6b4645edf2dd522e",
+   "buildVersion": 6,
+   "bytes": 16956,
+   "triangles": 798,
+   "cap": 800
+  }
+ },
+ "gulden-mesdag-noord": {
+  "sourceHash": "6fa4931f41843fd0",
+  "buildVersion": 2,
+  "bytes": 83384,
+  "triangles": 5655,
+  "lod2": {
+   "sourceHash": "6fa4931f41843fd0",
+   "buildVersion": 6,
+   "bytes": 14044,
+   "triangles": 630,
+   "cap": 800
+  }
+ },
+ "gulden-helst-zuid": {
+  "sourceHash": "81e291826ef967cc",
+  "buildVersion": 2,
+  "bytes": 79648,
+  "triangles": 5209,
+  "lod2": {
+   "sourceHash": "81e291826ef967cc",
+   "buildVersion": 6,
+   "bytes": 16696,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "gulden-mesdag-zuid": {
+  "sourceHash": "81e2386e769f3ee6",
+  "buildVersion": 2,
+  "bytes": 79788,
+  "triangles": 5424,
+  "lod2": {
+   "sourceHash": "81e2386e769f3ee6",
+   "buildVersion": 6,
+   "bytes": 16508,
+   "triangles": 798,
+   "cap": 800
+  }
  }
 }

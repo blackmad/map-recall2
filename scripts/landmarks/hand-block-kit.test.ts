@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {hexOutline, risesAtBothEnds} from './hand-block-kit';
+import {chevronOutline, hexOutline, risesAtBothEnds} from './hand-block-kit';
 
 test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end does not', () => {
   // Valkenburgerstraat-style step: flat foot 0..10 m, tops at 6 m (left) and 9 m (right)
@@ -301,4 +301,17 @@ test('mansardShell: one roof at one eaves over the upper shards, low roofs kept,
   const planArea = upper.reduce((a, s) => { const [p, q, t] = s.rings[0]; return a + Math.abs((q[0] - p[0]) * (t[2] - p[2]) - (t[0] - p[0]) * (q[2] - p[2])) / 2; }, 0);
   assert.ok(Math.abs(planArea - 72) < 0.01, `plan ${planArea}`);
   assert.equal(r.pands.length, r.surfaces.length);
+});
+
+test('a chevron-ended light keeps its upright sides however narrow (hexOutline turns it into a diamond)', () => {
+  const pts = chevronOutline(0.62, 1.25, 0.3);
+  assert.equal(pts.length, 6);
+  assert.deepEqual(pts[0], [0, -0.625]);
+  assert.deepEqual(pts[3], [0, 0.625]);
+  // the side lengths: H - 2c on both sides
+  assert.ok(Math.abs((pts[2][1] - pts[1][1]) - 0.65) < 1e-9 && Math.abs((pts[4][1] - pts[5][1]) - 0.65) < 1e-9);
+  // counter-clockwise (positive shoelace area): an extruded shape faces out
+  const area = pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+  assert.ok(area > 0);
+  assert.ok(Math.abs(area - (0.62 * 0.65 + 0.62 * 0.3)) < 1e-9);
 });

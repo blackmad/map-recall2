@@ -88,6 +88,23 @@ const GRATAMA_HAGA: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'window glass'},
 };
 
+// Lane blocks-gulden-pijp-20261207: Gulden & Geldmaker's two Nieuwe Pijp blocks (gemeentelijk monument 222012), four parts, one palette.
+const GULDEN_PIJP: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#8a6656', why: 'the red-brown brick in cross bond (register 222012 "roodbruine baksteen"), sunlit Tweede Van der Helststraat crop w05-258 of gulden-helst-noord'},
+  greyBrick: {slot: 'brick', measured: '#5a3a33', why: 'the plinth of upright dark red brick (register 222012)'},
+  pink: {slot: 'brick', measured: '#6b3a30', why: 'the dark-red ornamental brickwork round the pointed portieken (w01-258, w04-257)'},
+  stone: {slot: 'stucco', measured: '#e9e7df', why: 'the white eaves boards, the canopies over the oriels\' ground storey'},
+  concrete: {slot: 'stucco', measured: '#e9e7df', why: 'palette name only (dormer trim)'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white window frames and the hexagonal stair-light frames'},
+  dark: {slot: 'door', measured: '#232a28', why: 'the near-black green doors of the north block (w01-258, w05-258)'},
+  green: {slot: 'door', measured: '#2f5a3e', why: 'the green doors of the south block (gulden-helst-zuid w01-258, w04-257)'},
+  blue: {slot: 'paint', measured: '#2d3b3a', why: 'the dark blue-green clapboard piers between the windows on the Tweede Van der Helststraat (w01-258)'},
+  red: {slot: 'roofTile', measured: '#a8573d', why: 'the red pantiles (muldenpannen) of the mansard roofs'},
+  slate: {slot: 'bitumen', measured: '#5a4d48', why: 'the flat tops of the mansards'},
+  bronze: {slot: 'door', measured: '#6a2b23', why: 'palette name only (dormer rail)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -665,6 +682,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'stuyt-israelskade-noord': STUYT_TAGS,
   'stuyt-hilligaert-zuid': STUYT_TAGS,
   'stuyt-hilligaert-noord': STUYT_TAGS,
+  'gulden-helst-noord': GULDEN_PIJP,
+  'gulden-mesdag-noord': GULDEN_PIJP,
+  'gulden-helst-zuid': GULDEN_PIJP,
+  'gulden-mesdag-zuid': GULDEN_PIJP,
   'sportstraat-gratama-west': GRATAMA_HAGA,
   'sportstraat-gratama-noord': GRATAMA_HAGA,
   'sportstraat-gratama-oost': GRATAMA_HAGA,

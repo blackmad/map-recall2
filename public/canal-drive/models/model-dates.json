@@ -3066,6 +3066,66 @@
       "version": "344d8660b596c5ec",
       "dateSource": "asset-update"
     },
+    "gulden-helst-noord": {
+      "updatedAt": "2026-12-07T01:05:30.233Z",
+      "version": "6b4645edf2dd522e",
+      "dateSource": "asset-update"
+    },
+    "gulden-helst-noord.lod1": {
+      "updatedAt": "2026-12-07T01:07:33.097Z",
+      "version": "eb8d5546d041ed2d",
+      "dateSource": "asset-update"
+    },
+    "gulden-helst-noord.lod2": {
+      "updatedAt": "2026-12-07T01:07:33.924Z",
+      "version": "f87f1d34ea867e53",
+      "dateSource": "asset-update"
+    },
+    "gulden-helst-zuid": {
+      "updatedAt": "2026-12-07T01:05:36.509Z",
+      "version": "81e291826ef967cc",
+      "dateSource": "asset-update"
+    },
+    "gulden-helst-zuid.lod1": {
+      "updatedAt": "2026-12-07T01:07:33.154Z",
+      "version": "3822b0b398ca3b86",
+      "dateSource": "asset-update"
+    },
+    "gulden-helst-zuid.lod2": {
+      "updatedAt": "2026-12-07T01:07:37.478Z",
+      "version": "326af122e80d9904",
+      "dateSource": "asset-update"
+    },
+    "gulden-mesdag-noord": {
+      "updatedAt": "2026-12-07T01:06:39.492Z",
+      "version": "6fa4931f41843fd0",
+      "dateSource": "asset-update"
+    },
+    "gulden-mesdag-noord.lod1": {
+      "updatedAt": "2026-12-07T01:07:33.127Z",
+      "version": "a8538a2ff314da1c",
+      "dateSource": "asset-update"
+    },
+    "gulden-mesdag-noord.lod2": {
+      "updatedAt": "2026-12-07T01:07:34.529Z",
+      "version": "9ee39f299ed610de",
+      "dateSource": "asset-update"
+    },
+    "gulden-mesdag-zuid": {
+      "updatedAt": "2026-12-07T01:45:15.411Z",
+      "version": "81e2386e769f3ee6",
+      "dateSource": "asset-update"
+    },
+    "gulden-mesdag-zuid.lod1": {
+      "updatedAt": "2026-12-07T01:45:50.068Z",
+      "version": "798d28a051d7cb50",
+      "dateSource": "asset-update"
+    },
+    "gulden-mesdag-zuid.lod2": {
+      "updatedAt": "2026-12-07T01:45:51.092Z",
+      "version": "7a343f31504933a8",
+      "dateSource": "asset-update"
+    },
     "haarlemmerhof-molenwerf": {
       "updatedAt": "2026-12-06T19:49:55.053Z",
       "version": "ebb5b15a4b76da69",

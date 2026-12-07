@@ -1,0 +1,309 @@
+{
+ "schemaVersion": 1,
+ "id": "gulden-mesdag-noord",
+ "pand": "0363100012121258",
+ "brief": "scripts/landmarks/gulden-mesdag-noord-brief.md",
+ "signature": [
+  "square-stair-lights",
+  "oriel-stacks",
+  "mansard-dormers",
+  "white-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 97.4,
+   "centre": [
+    4.8955375,
+    52.349972
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00655",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-portiek",
+     "kind": "window-shape",
+     "where": "one pointed portiek in dark-red brick in the middle of the Mesdagstraat front (w01-78); the other entrances are door pairs",
+     "approxSizeM": [
+      4.2,
+      5.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00655",
+     "how": "drawn as a door pair under square stair lights like its neighbours; the pointed surround is not drawn on this front"
+    },
+    {
+     "id": "square-stair-lights",
+     "kind": "window-shape",
+     "where": "pairs of small square stair windows over door pairs",
+     "approxSizeM": [
+      0.48,
+      0.48
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00655",
+     "how": "0.48 m set-in lights either side of the stair axis on each upper storey, two doors with transoms below"
+    },
+    {
+     "id": "oriel-stacks",
+     "kind": "tower",
+     "where": "three-sided oriels from the first floor to the eaves at the corners and bays, under prow-like gables",
+     "approxSizeM": [
+      2.5,
+      12.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00655",
+     "how": "the oriel and gable volumes come from the 3DBAG shell (BAG top-view outline), so they stand to the ground; each facet gets a window per storey and a white canopy band over the ground storey"
+    },
+    {
+     "id": "mansard-dormers",
+     "kind": "other",
+     "where": "red-pantiled mansard roofs with white wooden dormers on the lower slope",
+     "approxSizeM": [
+      1.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00655",
+     "how": "tile-red roof faces steeper than 4 degrees (both mansard slopes), flat tops dark; dormer() every 6.4 m along the street fronts"
+    },
+    {
+     "id": "white-eaves",
+     "kind": "other",
+     "where": "a white eaves board along the whole roof line",
+     "approxSizeM": [
+      1.0,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_07-24-00_00655",
+     "how": "longBand 0.34 m tall, 0.3 m proud at every wall top"
+    },
+    {
+     "id": "dark-plinth",
+     "kind": "other",
+     "where": "plinth of upright dark red brick",
+     "approxSizeM": [
+      1.0,
+      0.55
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_07-24-00_00655",
+     "how": "a dark-red strip 0.55 m tall, 3.5 cm proud, broken at the doors; the upright bond is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w02-168",
+   "bearing": 168,
+   "lengthM": 24.6,
+   "centre": [
+    4.8954041,
+    52.349421
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00687",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-258",
+   "bearing": 258,
+   "lengthM": 14.6,
+   "centre": [
+    4.8955095,
+    52.349617
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00674",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-167",
+   "bearing": 167,
+   "lengthM": 6.8,
+   "centre": [
+    4.8951294,
+    52.349383
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00684",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-167",
+   "bearing": 167,
+   "lengthM": 6.4,
+   "centre": [
+    4.8956805,
+    52.3494595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00691",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-347",
+   "bearing": 347,
+   "lengthM": 6.3,
+   "centre": [
+    4.895456,
+    52.3495185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00660",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-348",
+   "bearing": 348,
+   "lengthM": 6.3,
+   "centre": [
+    4.895287,
+    52.349495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-258",
+   "bearing": 258,
+   "lengthM": 6.3,
+   "centre": [
+    4.8950709,
+    52.3494035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-29-19_00490",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-258",
+   "bearing": 258,
+   "lengthM": 5.8,
+   "centre": [
+    4.8952595,
+    52.3502885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-257",
+   "bearing": 257,
+   "lengthM": 5.8,
+   "centre": [
+    4.8953025,
+    52.3501735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-78",
+   "bearing": 78,
+   "lengthM": 5.6,
+   "centre": [
+    4.895717,
+    52.3494905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_07-24-00_00666",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-258",
+   "bearing": 258,
+   "lengthM": 5.6,
+   "centre": [
+    4.8950439,
+    52.3494765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-29-19_00492",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-258",
+   "bearing": 258,
+   "lengthM": 5.3,
+   "centre": [
+    4.8954545,
+    52.349763
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-258",
+   "bearing": 258,
+   "lengthM": 5.3,
+   "centre": [
+    4.8954155,
+    52.349868
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-348",
+   "bearing": 348,
+   "lengthM": 4.1,
+   "centre": [
+    4.895367,
+    52.349519
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeentelijk monument 222012 (register text)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/9a4bf59e-6687-48f4-8e9e-159200c4d0c1?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}
