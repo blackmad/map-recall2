@@ -1,0 +1,88 @@
+{
+ "id": "sportstraat-gratama-west",
+ "name": "H.A.G.A. complex, Olympiakade and Sportstraat west (J. Gratama)",
+ "heightMetres": 19,
+ "bagYear": 1925,
+ "galleryView": {
+  "theta": 3.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 17 BAG panden (CC0) of ordekaart object 10196 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/): the Olympiakade front, the Sportstraat west row, the Turnerstraat gate over the Sportstraat and the Olympiakade gate over the Simsonstraat, merged in the whole complex's frame by block-complex-prepare.ts --complex into scripts/landmarks/sportstraat-gratama-west-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0): w01-305 (recording_2025-07-29_13-17-11_00469), w03-215 (_00454); the register description of gemeentelijk monument 222149 (https://api.data.amsterdam.nl/v1/monumenten/monumenten/525b450b-97a6-4a6b-b808-63bf1e5278cc?_format=json). Per wall in scripts/landmarks/sportstraat-gratama-west-inventory.json.",
+ "materialOverrides": {
+  "brick": "#776a64",
+  "greyBrick": "#2e2a29",
+  "pink": "#5a4f55",
+  "ochre": "#b39a62",
+  "stone": "#e9e6dc",
+  "frame": "#ecebe4",
+  "bronze": "#6a2b23",
+  "gold": "#8c3a2c",
+  "red": "#9c4e3a",
+  "slate": "#5f6062",
+  "concrete": "#8b8780",
+  "dark": "#1f2324",
+  "glass": "#3e474c"
+ },
+ "attribution": {
+  "title": "H.A.G.A. complex, Olympiakade and Sportstraat west (J. Gratama), Amsterdam (1925)",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/525b450b-97a6-4a6b-b808-63bf1e5278cc?_format=json",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): red-grey brick over a dark painted ground storey under a continuous white lintel, white two-light windows set into the brick, stair towers with red-framed stair lights on white square corbels, the attic's white hatches, the inner streets' purple top storey with yellow bands under white eaves and red pantile roofs, the gates with keystone, bollards and canted oriels. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "extraSuppressOsmIds": [
+  "passage:NL.IMBAG.Pand.0363100012123308:0",
+  "passage:NL.IMBAG.Pand.0363100012123308:1",
+  "passage:NL.IMBAG.Pand.0363100012123308:2",
+  "passage:NL.IMBAG.Pand.0363100012119156:0",
+  "passage:NL.IMBAG.Pand.0363100012119156:1",
+  "passage:NL.IMBAG.Pand.0363100012119156:2"
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 36.2,
+   "corridor": [
+    [
+     -50.71,
+     63.58
+    ],
+    [
+     -44.13,
+     54.58
+    ],
+    [
+     -40.58,
+     57.18
+    ],
+    [
+     -47.15,
+     66.17
+    ]
+   ],
+   "evidence": "Turnerstraat gate (pand 0363100012123308), Sportstraat through to Turnerstraat: the public street runs under the gate building (BAG passage pieces of the pand; streets-routing.json centreline through it); daylight through the arch in the data.amsterdam.nl 2025 panoramas on the review sheet (CC BY 4.0); gemeentelijk monument 222149 register text (poortgebouwen met elliptische boog)."
+  },
+  {
+   "axisBearing": 123.5,
+   "corridor": [
+    [
+     -24.53,
+     -49
+    ],
+    [
+     -16.86,
+     -43.93
+    ],
+    [
+     -19.29,
+     -40.26
+    ],
+    [
+     -26.96,
+     -45.33
+    ]
+   ],
+   "evidence": "Olympiakade gate (pand 0363100012119156), Simsonstraat through to Olympiakade: the public street runs under the gate building (BAG passage pieces of the pand; streets-routing.json centreline through it); daylight through the arch in the data.amsterdam.nl 2025 panoramas on the review sheet (CC BY 4.0); gemeentelijk monument 222149 register text (poortgebouwen met elliptische boog)."
+  }
+ ]
+}

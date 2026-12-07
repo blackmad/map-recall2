@@ -30,6 +30,7 @@
  * --surface-pand (lane blocks-epen-diamant-20261206): also write `surfacePand`, the member index of every surface, so a
  * builder can close the seams between members (multi-pand-shell-prepare's snapAcrossPands). The surfaces are already on the
  * complex's common ground: the builder must not level them again. Absent: unchanged.
+ * (Lane blocks-gratama-olympia-20261206 uses the same `surfacePand`, prepared with --surface-pand.)
  */
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -70,9 +71,10 @@ const moved = movedAll.slice(0, PANDS.length);
 let dropped = 0;
 const surfacePand: number[] = [];
 const surfaces = moved.flatMap((s, k) => s.surfaces.filter(f => {
-  if (f.type !== 'WallSurface') return true;
+  if (f.type !== 'WallSurface') { surfacePand.push(k); return true; }
   const party = moved.some((o, j) => j !== k && f.rings[0].every(p => toRing(o.nativeRing, p[0], p[2]) < 0.3));
   if (party) dropped++;
+  else surfacePand.push(k);
   return !party;
 }).map(f => { surfacePand.push(k); return f; }));
 const mergedWalls = MERGE ? mergeCoplanar(surfaces) : null;

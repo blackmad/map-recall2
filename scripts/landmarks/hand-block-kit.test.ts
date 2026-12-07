@@ -247,3 +247,28 @@ test('hexOutline: an elongated hexagon with H/2 tapers, counter-clockwise; a nar
   const d = hexOutline(0.4, 0.6);
   assert.deepEqual([d[1][0], d[2][0]], [0, 0]);
 });
+
+// ---- roof colour by surface (lane blocks-gratama-olympia-20261206) ---------------------------------------------------
+import {roofSlope} from './hand-block-kit';
+
+test('roofSlope: a flat roof is 0 degrees, a 45-degree plane 45, either winding', () => {
+  const flat = {type: 'RoofSurface', rings: [[[0, 8, 0], [0, 8, 6], [12, 8, 6], [12, 8, 0]]]};
+  const pitched = {type: 'RoofSurface', rings: [[[0, 8, 0], [12, 8, 0], [12, 11, 3], [0, 11, 3]]]};
+  assert.ok(Math.abs(roofSlope(flat)) < 1e-9);
+  assert.ok(Math.abs(roofSlope(pitched) - 45) < 1e-9);
+  assert.ok(Math.abs(roofSlope({...pitched, rings: [[...pitched.rings[0]].reverse()]}) - 45) < 1e-9);
+});
+
+test('roofFor absent draws as before; present colours each roof surface', () => {
+  const a = recorder(), c = recorder();
+  buildHandBlock(a.b, base());
+  buildHandBlock(c.b, {...base(), roofFor: () => 'slate'});
+  assert.deepEqual(c.log, a.log);
+  const r = recorder();
+  buildHandBlock(r.b, {...base(), roofFor: s => (roofSlope(s) > 20 ? 'red' : 'slate')});
+  assert.equal(r.perColour.get('red') ?? 0, 0);
+  const t = recorder();
+  buildHandBlock(t.b, {...base(), roofFor: () => 'red'});
+  assert.ok((t.perColour.get('red') ?? 0) > 0);
+  assert.equal(t.log.length, a.log.length);
+});

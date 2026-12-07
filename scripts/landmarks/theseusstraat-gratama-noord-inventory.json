@@ -1,0 +1,317 @@
+{
+ "schemaVersion": 1,
+ "id": "theseusstraat-gratama-noord",
+ "pand": "0363100012087621",
+ "brief": "scripts/landmarks/theseusstraat-gratama-noord-brief.md",
+ "signature": [
+  "gate",
+  "stair-towers",
+  "dark-ground-lintel",
+  "inner-purple",
+  "inner-eaves",
+  "attic-hatches",
+  "shops",
+  "window-grid",
+  "inner-entrances"
+ ],
+ "walls": [
+  {
+   "tag": "w01-123",
+   "bearing": 123,
+   "lengthM": 50.3,
+   "centre": [
+    4.8625245,
+    52.348851
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-09-56_00022",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "dark-ground-lintel",
+     "kind": "other",
+     "where": "the ground storey painted dark, closed by a continuous white lintel (register 222149)",
+     "approxSizeM": [
+      80,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-09-56_00022",
+     "how": "the ground storey band in the dark paint colour to 0.17 of the wall top, a white band 7 cm proud over it"
+    },
+    {
+     "id": "window-grid",
+     "kind": "window-shape",
+     "where": "white two-light windows on a 2 m pitch either side of each stair, three upper storeys",
+     "approxSizeM": [
+      1.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-09-56_00022",
+     "how": "windowAxes(): 1.3 m two-light windows set 18 cm into the brick with a transom"
+    },
+    {
+     "id": "stair-towers",
+     "kind": "window-shape",
+     "where": "the slightly projecting stair panels on white square corbels, narrow stair lights in red frames between the storeys and a horizontal top light (register 222149)",
+     "approxSizeM": [
+      3.8,
+      11.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-09-56_00022",
+     "how": "brick side strips 12 cm proud, white 0.3 m corbel cubes at each floor, 0.55 m stair lights and a 1.6 m four-light top light set in with red frames, a door in a white frame at the foot"
+    },
+    {
+     "id": "attic-hatches",
+     "kind": "window-shape",
+     "where": "the near-blind attic with pairs of small white hatches with diamond lights under hoist beams",
+     "approxSizeM": [
+      0.7,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-09-56_00022",
+     "how": "pairs of 0.7 m white hatches set 10 cm into the brick at 0.89-0.95 of the wall top; diamond lights and hoist beams not drawn"
+    },
+    {
+     "id": "parapet-studs",
+     "kind": "other",
+     "where": "the tiled coping of the flat roof edge with a row of small studs",
+     "approxSizeM": [
+      80,
+      0.25
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-09-56_00022",
+     "how": "a grey coping band 10 cm proud and 14 cm studs on a 1.05 m pitch"
+    },
+    {
+     "id": "end-erkers",
+     "kind": "window-shape",
+     "where": "canted oriels with chamfered corners over three storeys at the ends of the long fronts",
+     "approxSizeM": [
+      2.4,
+      8.0
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-29_13-09-56_00022",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the oriels at the far ends of the long fronts lie beyond the 3DBAG wall runs drawn here; the window grid continues instead"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-213",
+   "bearing": 213,
+   "lengthM": 48.2,
+   "centre": [
+    4.861875,
+    52.3487955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00022",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "inner-purple",
+     "kind": "other",
+     "where": "the inner streets' top storey over a drip course in purple brick with narrow yellow bands (register 222149)",
+     "approxSizeM": [
+      70,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-17-11_00022",
+     "how": "purple wall band above a white drip course at 6.85 m, two yellow strips 3 cm proud"
+    },
+    {
+     "id": "inner-eaves",
+     "kind": "canopy",
+     "where": "the white overhanging eaves and red pantile broken saddle roof",
+     "approxSizeM": [
+      70,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-17-11_00022",
+     "how": "a white band 0.55 m proud at the eaves; pitched 3DBAG roof planes in red pantile colour (roofFor)"
+    },
+    {
+     "id": "inner-entrances",
+     "kind": "canopy",
+     "where": "entrances with a white canopy, a narrow stair light above, the stair crowned by a white dormer over the eaves",
+     "approxSizeM": [
+      2.0,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-17-11_00022",
+     "how": "a door in a white frame, a white canopy slab 0.65 m deep, red-framed stair lights, a white box dormer over the eaves"
+    },
+    {
+     "id": "inner-windows",
+     "kind": "window-shape",
+     "where": "composite three-light windows on the ground and first floors, two-light in the top storey",
+     "approxSizeM": [
+      1.9,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_13-17-11_00022",
+     "how": "1.9 / 1.7 / 1.3 m windows either side of each entrance, set in 18 cm"
+    }
+   ]
+  },
+  {
+   "tag": "w03-33",
+   "bearing": 33,
+   "lengthM": 31.4,
+   "centre": [
+    4.8619225,
+    52.3488655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-303",
+   "bearing": 303,
+   "lengthM": 25.5,
+   "centre": [
+    4.8623309,
+    52.3488113
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00022",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "the gate building over the inner street: depressed elliptical arch with a carved sandstone keystone and two granite bollards, a projecting brick pier over the keystone between canted oriels over three storeys",
+     "approxSizeM": [
+      5.0,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_13-17-11_00022",
+     "how": "a square-headed 5 m x 4.5 m passage through the gate pand along the street line, a white keystone and lintel, granite bollards, a brick pier 0.3 m proud and two canted oriels (canted-bay-kit) with white two-light windows"
+    }
+   ]
+  },
+  {
+   "tag": "w05-33",
+   "bearing": 33,
+   "lengthM": 21.6,
+   "centre": [
+    4.8625875,
+    52.3491065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02911",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "shops",
+     "kind": "other",
+     "where": "shop fronts between the house doors under a white fascia (Marathonweg, Turnerstraat, Speerstraat corners)",
+     "approxSizeM": [
+      2.6,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_12-06-07_02911",
+     "how": "2.6 m white-framed shop windows on a 3.4 m pitch under a white fascia 12 cm proud; awnings and signs not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w06-213",
+   "bearing": 213,
+   "lengthM": 13.9,
+   "centre": [
+    4.86246,
+    52.349065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002119_pano_0000_000048",
+   "capturedAt": "2021-04-28",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-304",
+   "bearing": 304,
+   "lengthM": 11.4,
+   "centre": [
+    4.862448,
+    52.348963
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002460_pano_0003_001045",
+   "capturedAt": "2022-03-21",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-303",
+   "bearing": 303,
+   "lengthM": 10.8,
+   "centre": [
+    4.861621,
+    52.348954
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-17-11_00013",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-33",
+   "bearing": 33,
+   "lengthM": 10,
+   "centre": [
+    4.8621475,
+    52.3487365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_13-09-56_00023",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-34",
+   "bearing": 34,
+   "lengthM": 6.9,
+   "centre": [
+    4.8617065,
+    52.348978
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

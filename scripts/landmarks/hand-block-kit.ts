@@ -50,6 +50,9 @@ export type BlockOpts = {
    * buildings whose unmeasured walls (courtyard, party lines) each take their building's brick. Rebuilt front walls keep their
    * segments' bands; set-back walls keep `setbackColour`. Absent: as before. */
   wallFor?: (w: WallGeom) => Col;
+  /** Shell colour by roof surface, in place of `roof` (lane blocks-gratama-olympia-20261206: the red pantiles of a broken
+   * saddle roof beside the grey flat roofs of one block; `roofSlope` gives a roof polygon's pitch). Absent: as before. */
+  roofFor?: (s: Surface) => Col;
   /** walls left plain (no inferred grid): party walls against a neighbour, blank ends. `n` the outward normal (x, z). */
   plain?: (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) => boolean;
   /** A storey style by height for walls without a measured front, in place of the inferred grid (absent or null: the grid).
@@ -138,6 +141,18 @@ export function frontOf(fronts: Front[], w: WallInfo): {F: Front; s0: number} | 
   return null;
 }
 /** Native point at s along front F's frame, `o` out of it, height y. */
+/** Pitch of a roof polygon in degrees (0 flat, 90 vertical), from its outer ring's Newell normal. */
+export function roofSlope(s: Surface): number {
+  const r = s.rings[0];
+  let nx = 0, ny = 0, nz = 0;
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i], c = r[(i + 1) % r.length];
+    nx += (a[1] - c[1]) * (a[2] + c[2]); ny += (a[2] - c[2]) * (a[0] + c[0]); nz += (a[0] - c[0]) * (a[1] + c[1]);
+  }
+  const L = Math.hypot(nx, ny, nz);
+  return L ? Math.acos(Math.min(1, Math.abs(ny) / L)) * 180 / Math.PI : 0;
+}
+
 export const at = (F: FR, s: number, o: number, y: number): [number, number, number] =>
   [F.f.origin[0] + F.f.tangent[0] * s + F.f.n[0] * o, y, F.f.origin[1] + F.f.tangent[1] * s + F.f.n[1] * o];
 
@@ -274,6 +289,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   addShell(b, src as never, {
     wall: o.wall as string, roof: o.roof as string,
     skip: (_s, i) => drawnInShell(i),
+    ...(o.roofFor ? {roofFor: (s: Surface) => o.roofFor!(s) as string} : {}),
     wallFor: (_s, i) => {
       const w = infos[i];
       if (o.wallFor && w) return o.wallFor({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) as string;

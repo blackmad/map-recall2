@@ -37,8 +37,8 @@ import catalogue from '../../public/canal-drive/ordinary-buildings-data/catalogu
 import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryModels';
 import {
   ORDINARY_LOD1_BUILD_VERSION, ORDINARY_LOD1_MAX_TEXTURE_SIZE, ORDINARY_LOD1_MIN_ATLAS_PX, ORDINARY_LOD2_BUILD_VERSION, ORDINARY_LOD2_MAX_COLOURS,
-  CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
-  lod1IsCurrent, lod1SimplifyOptions, lod1Url, lod2IsCurrent, lod2SimplifyOptions, lod2Url, LOD2_GUARD_SKIP_IDS, lod2CapFor, LOD2_MAX_TRIANGLES,
+  CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MAX_TRIANGLES_BY_ID, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
+  lod1IsCurrent, lod1SimplifyOptions, lod1Url, lod2IsCurrent, lod2SimplifyOptions, lod2Url, LOD2_GUARD_SKIP_IDS, lod2CapFor,
   type LandmarkLodEntry, type LandmarkLodRecord,
 } from '../../src/canalRecall/landmarks/landmarkLod';
 
@@ -499,7 +499,7 @@ async function buildLod2(io: Io, manifest: Manifest, force: boolean, only: strin
     if (!fs.existsSync(source) || (only && !only.includes(id))) continue;
     const output = path.join(stage ?? MODELS, path.basename(lod2Url(`${id}.glb`)));
     const hash = sha(source), srcHash = lod1SourceHash(id);
-    const idCap = cap ?? blockCaps.get(id) ?? LOD2_MAX_TRIANGLES;
+    const idCap = cap ?? LOD2_MAX_TRIANGLES_BY_ID[id] ?? blockCaps.get(id) ?? LOD2_MAX_TRIANGLES;
     if (!stage && !force && fs.existsSync(output) && lod2IsCurrent(entry.lod2, hash, srcHash) && (entry.lod2?.cap ?? LOD2_MAX_TRIANGLES) === idCap) {
       skipped++; bytes.push(entry.lod2.bytes); continue;
     }

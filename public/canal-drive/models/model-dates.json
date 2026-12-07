@@ -8026,6 +8026,51 @@
       "version": "907b35773402dc33",
       "dateSource": "asset-update"
     },
+    "sportstraat-gratama-noord": {
+      "updatedAt": "2026-12-06T23:51:53.068Z",
+      "version": "d38dc0e4157de67b",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-noord.lod1": {
+      "updatedAt": "2026-12-06T23:59:33.619Z",
+      "version": "63803dbba9e3082c",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-noord.lod2": {
+      "updatedAt": "2026-12-06T23:59:33.619Z",
+      "version": "83ee45b0131cd830",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-oost": {
+      "updatedAt": "2026-12-06T23:51:33.991Z",
+      "version": "c344f5d09ab4bd15",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-oost.lod1": {
+      "updatedAt": "2026-12-06T23:59:33.620Z",
+      "version": "beba739204c2122d",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-oost.lod2": {
+      "updatedAt": "2026-12-06T23:24:56.218Z",
+      "version": "2fbd3fadf9785af0",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-west": {
+      "updatedAt": "2026-12-06T23:51:52.854Z",
+      "version": "1c61afbdffadd6fa",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-west.lod1": {
+      "updatedAt": "2026-12-06T23:59:33.621Z",
+      "version": "d50c8bd14acdc2ec",
+      "dateSource": "asset-update"
+    },
+    "sportstraat-gratama-west.lod2": {
+      "updatedAt": "2026-12-06T23:59:33.622Z",
+      "version": "42bd7aba54b3a472",
+      "dateSource": "asset-update"
+    },
     "spuistraat-172": {
       "updatedAt": "2026-11-29T01:58:40.706Z",
       "version": "2b4568f951ef113f",
@@ -8394,6 +8439,36 @@
     "theo-thijssen-standbeeld.lod2": {
       "updatedAt": "2026-11-07T14:08:58.191Z",
       "version": "65b3986083cc0f97",
+      "dateSource": "asset-update"
+    },
+    "theseusstraat-gratama-noord": {
+      "updatedAt": "2026-12-06T23:51:34.268Z",
+      "version": "ccd8d3b42df1acbb",
+      "dateSource": "asset-update"
+    },
+    "theseusstraat-gratama-noord.lod1": {
+      "updatedAt": "2026-12-06T23:59:33.623Z",
+      "version": "72c5f69ac550091c",
+      "dateSource": "asset-update"
+    },
+    "theseusstraat-gratama-noord.lod2": {
+      "updatedAt": "2026-12-06T23:59:33.623Z",
+      "version": "d0f0f5aea931f063",
+      "dateSource": "asset-update"
+    },
+    "theseusstraat-gratama-zuid": {
+      "updatedAt": "2026-12-06T23:51:34.584Z",
+      "version": "4d8f020dbc46c185",
+      "dateSource": "asset-update"
+    },
+    "theseusstraat-gratama-zuid.lod1": {
+      "updatedAt": "2026-12-06T23:59:33.624Z",
+      "version": "0e6034a14730bb37",
+      "dateSource": "asset-update"
+    },
+    "theseusstraat-gratama-zuid.lod2": {
+      "updatedAt": "2026-12-06T23:24:58.606Z",
+      "version": "c436e60436be0922",
       "dateSource": "asset-update"
     },
     "this-is-holland": {
