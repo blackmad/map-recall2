@@ -9087,14 +9087,14 @@
   }
  },
  "peters-hesperiden": {
-  "sourceHash": "236da0255b8201b9",
+  "sourceHash": "23e250f0ee5ba839",
   "buildVersion": 2,
-  "bytes": 60628,
-  "triangles": 3504,
+  "bytes": 58004,
+  "triangles": 3386,
   "lod2": {
-   "sourceHash": "236da0255b8201b9",
+   "sourceHash": "23e250f0ee5ba839",
    "buildVersion": 6,
-   "bytes": 14272,
+   "bytes": 14248,
    "triangles": 600,
    "cap": 600
   }
