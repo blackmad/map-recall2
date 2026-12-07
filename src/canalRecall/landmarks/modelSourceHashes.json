@@ -1,5 +1,5 @@
 {
-  "toolchain": "7d1ac3269cca48b571d185cc2298b80117b2a1061c64b4d994de06f5a218a58f",
+  "toolchain": "1f75cfeda6a3d4dd5fb26d8754159a29a86654537ecbd8740aba40e16dd98c45",
   "models": {
     "abn-amro-hoofdkantoor": "349e429b887ae9fdb2f9baef904a8aa2f588e6668c3bed652fda93dca23c573a",
     "academie-theater-dans": "aaaea8dccb62c4e3122eb5a89407bbc419a270d91e7f71f79028b56bf9f784e2",
@@ -674,6 +674,9 @@
     "waag": "e1310eeefb832f8c7c3fc839945fe6c6ffe64eeb09a8f6213f07ed0dd867ce0e",
     "waldorf-astoria-herengracht": "52695ca70051729e94f1c53752578fea4559681a9f39b93bfb709bdd73e3e199",
     "walenkamp-bontekoestraat": "bc97f32093c683db631cbf642e8652a51d2e65aa023332c4d1ceda2620f1fc45",
+    "walenkamp-ganzenweg": "45206287b82cf5907356ccfc90ec1c1f80746b942cba2659ad80aafd83aab7af",
+    "walenkamp-meeuwenlaan": "5e3164af9cd61e7aa70afdea7969088b5c97ad73591d2f4f69c646326dc187b7",
+    "walenkamp-mezenstraat": "d28a2e29b1d5ef697e7f6c4c889b18da6c9a3949814d8fa021b74fa9d96fe76b",
     "walenkamp-nova-zemblastraat": "54cc7df371e20ef00e9e45bb7871acb82e8052b08277ce02ec3bcb49677efdef",
     "walenkamp-tasmanstraat": "417cc5f65e4c7b6b6ffae7bfaff2ebef6873810645221bd857106422b9e0c041",
     "walloon-church": "51271a253dcd6382b7e91f43f2481b6bae53ff8b6ea12d6b60b6e52d2367ca38",

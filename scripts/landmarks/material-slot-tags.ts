@@ -1,3 +1,17 @@
+/** Lane blocks-walenkamp-meeuwenlaan-20261207: H.J.M. Walenkamp's Vogelbuurt complex (ordekaart 14002, 1921), one palette for
+ * the three parts. The 2025 crops carry a strong cyan cast (the cream oriels read #b7cbba on w01-243); brick measured there
+ * and corrected by the cream, against the 2018 overcast crop (w03-77) and the 2020 sunlit one (w05-77). */
+const WALENKAMP_MEEUWEN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7c5c4e', why: 'the red-brown brick (in game #8a5d4c read #9d664f, redder and lighter than the panorama brick #866a59-#8a796d, so dulled): w01-243 piers #867b72 (cast; #ac8b83 corrected by the cream oriel), w03-77 2018 overcast #584741, w05-77 2020 sunlit #cf9f7e'},
+  stone: {slot: 'stucco', measured: '#ebe6d6', why: 'the white eaves box and brackets, bargeboards, boarded gable tops, dormers and cream oriels (w01-243 oriel #b7cbba under the cast)'},
+  frame: {slot: 'frame', measured: '#ebe6d6', why: 'the cream-white window and door frames'},
+  green: {slot: 'door', measured: '#34503f', why: 'the dark green doors (w01-243 #5b7578 under the cast)'},
+  red: {slot: 'roofTile', measured: '#57524f', why: 'the dark grey pantile roofs (w01-243 #6f797a, w08-243 #6d7777 under the cast; w03-77 2018 #645d66)'},
+  pink: {slot: 'accent', measured: '#b0573c', why: 'the orange-red brick courses (w05-77, w01-243)'},
+  concrete: {slot: 'stucco', measured: '#e3d9bf', why: 'the cream lintel over each door group (w01-243, w03-77)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: flat roof decks behind the slopes'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-vorkink-burenstraat-20261207: P. Vorkink's 1937 Bos en Lommer housing (ordekaart 14866), one palette for the
  * four parts. Brick read off the brief crops: overcast 2025 #6d6258 (vorkink-burenstraat w01-314) and #746a5a (doorman w01-78),
  * the sunlit 2025 east front lighter (#99a191, oost w04-78); drawn as the overcast grey-brown. */
@@ -859,6 +873,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'walenkamp-meeuwenlaan': WALENKAMP_MEEUWEN_TAGS,
+  'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
+  'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,
   'noorlander-bellamystraat': NOORLANDER_TAGS,
   'noorlander-hasebroekstraat': NOORLANDER_TAGS,
   'vorkink-burenstraat': VORKINK_TAGS,

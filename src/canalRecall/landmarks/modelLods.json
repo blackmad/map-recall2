@@ -9021,5 +9021,43 @@
    "triangles": 592,
    "cap": 600
   }
+ },
+ "walenkamp-meeuwenlaan": {
+  "sourceHash": "8fe7fecfe6062726",
+  "buildVersion": 2,
+  "bytes": 72716,
+  "triangles": 4105,
+  "lod2": {
+   "sourceHash": "8fe7fecfe6062726",
+   "buildVersion": 6,
+   "bytes": 15908,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "walenkamp-mezenstraat": {
+  "sourceHash": "2ef70f377a943539",
+  "buildVersion": 2,
+  "bytes": 64500,
+  "triangles": 3554,
+  "lod2": {
+   "sourceHash": "2ef70f377a943539",
+   "buildVersion": 6,
+   "bytes": 14212,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "walenkamp-ganzenweg": {
+  "sourceHash": "2155a9f14478661e",
+  "buildVersion": 2,
+  "bytes": 33740,
+  "triangles": 1354,
+  "lod2": {
+   "sourceHash": "2155a9f14478661e",
+   "buildVersion": 6,
+   "bytes": 14512,
+   "triangles": 516
+  }
  }
 }
