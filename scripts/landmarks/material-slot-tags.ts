@@ -1,3 +1,17 @@
+/** Lane blocks-peters-amstelveenseweg-20261207: L. Peters' 1928 Stadionbuurt complex (ordekaart 10203), one palette for the three
+ * parts. The 2025 crops carry a strong cyan cast (brick reads neutral: w01-89 shaded piers #414547/#3f403b, w03-168 sunlit
+ * #87867d, w02-348 #616c67); drawn as the dark purple-brown the panoramas show once the cream frames are taken as neutral. */
+const PETERS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#5d4a46', why: 'the purple-brown brick (w01-89 #414547 shaded, w03-168 #87867d sunlit, w02-348 #616c67; cast-corrected warm; #5f4a44 read a shade red in the in-game frame, so cooled)'},
+  greyBrick: {slot: 'brick', measured: '#4a3c38', why: 'the darker plinth and brick arch round the tower gate'},
+  frame: {slot: 'frame', measured: '#e2dcc0', why: 'the cream window frames, the glazed bands, ledges, oriel boxes and stair-light grilles (w03-168 sunlit cream)'},
+  stone: {slot: 'frame', measured: '#e2dcc0', why: 'palette name only: the cream door frames'},
+  concrete: {slot: 'stone', measured: '#b9b6ad', why: 'the grey concrete ledge over the Amstelveenseweg shops and the canopies over the portieken (w01-89, w03-168)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'the flat bitumen roofs'},
+  dark: {slot: 'door', measured: '#26292b', why: 'the recessed portieken, dark doors and the black railing on the Amstelveenseweg band (w01-89)'},
+  red: {slot: 'door', measured: '#7a2e2a', why: 'the red storage doors and the tower gate on the Hestiastraat (w12-258, w21-257)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-walenkamp-meeuwenlaan-20261207: H.J.M. Walenkamp's Vogelbuurt complex (ordekaart 14002, 1921), one palette for
  * the three parts. The 2025 crops carry a strong cyan cast (the cream oriels read #b7cbba on w01-243); brick measured there
  * and corrected by the cream, against the 2018 overcast crop (w03-77) and the 2020 sunlit one (w05-77). */
@@ -876,6 +890,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'walenkamp-meeuwenlaan': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,
+  'peters-amstelveenseweg': PETERS_TAGS,
+  'peters-eosstraat': PETERS_TAGS,
+  'peters-hesperiden': PETERS_TAGS,
   'noorlander-bellamystraat': NOORLANDER_TAGS,
   'noorlander-hasebroekstraat': NOORLANDER_TAGS,
   'vorkink-burenstraat': VORKINK_TAGS,

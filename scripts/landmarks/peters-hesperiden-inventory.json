@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "id": "peters-hesperiden",
+ "pand": "0363100012097633",
+ "brief": "scripts/landmarks/peters-amstelveenseweg-brief.md",
+ "signature": [
+  "ph-bands",
+  "ph-attic",
+  "ph-stair",
+  "ph-canopies"
+ ],
+ "walls": [
+  {
+   "tag": "w03-168",
+   "bearing": 168,
+   "lengthM": 34.5,
+   "centre": [
+    4.85683,
+    52.3453895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00152",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "ph-bands",
+     "kind": "window-shape",
+     "where": "three cantilevered stretches of cream-framed glazed band on the third storey, 10.9-12.8 m, under a zinc cap",
+     "approxSizeM": [
+      11.5,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_05-50-45_00152",
+     "how": "set-in band lights in the run front with cream piers, a 0.22 m sill ledge, a 0.55 m cap and cream cheeks 0.55 m out at each end"
+    },
+    {
+     "id": "ph-attic",
+     "kind": "window-shape",
+     "where": "the attic's row of small square windows on the set-back wall, 13.75-14.2 m, 0.9 m apart",
+     "approxSizeM": [
+      34,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00152",
+     "how": "riserZone: set-in 0.4 m squares on a 0.95 m pitch on every set-back wall 12.4-13.3 m up"
+    },
+    {
+     "id": "ph-stair",
+     "kind": "window-shape",
+     "where": "tall cream stair lights beside the portieken, 3.4-6.3 m",
+     "approxSizeM": [
+      1,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00152",
+     "how": "set-in lights of six rows in cream frames"
+    },
+    {
+     "id": "ph-canted",
+     "kind": "window-shape",
+     "where": "canted corner windows on the first and second floors",
+     "approxSizeM": [
+      2.4,
+      5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_05-50-45_00152",
+     "how": "drawn as wide flat casements on the front plane"
+    },
+    {
+     "id": "ph-canopies",
+     "kind": "canopy",
+     "where": "concrete canopies over the portieken and ground bays at 3.7 m",
+     "approxSizeM": [
+      3.6,
+      0.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_05-50-45_00152",
+     "how": "0.15 m slabs 0.8 m out at the measured spans"
+    },
+    {
+     "id": "ph-struts",
+     "kind": "other",
+     "where": "concrete struts from the attic to the band caps",
+     "approxSizeM": [
+      0.2,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-30_05-50-45_00152",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin struts against the set-back wall"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w10-258",
+   "bearing": 258,
+   "lengthM": 10.5,
+   "centre": [
+    4.8565665,
+    52.345402
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_05-50-45_00308",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-348",
+   "bearing": 348,
+   "lengthM": 8,
+   "centre": [
+    4.8566465,
+    52.3454755
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002460_pano_0003_000405",
+   "capturedAt": "2022-03-21",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-347",
+   "bearing": 347,
+   "lengthM": 8,
+   "centre": [
+    4.856851,
+    52.345503
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002460_pano_0003_000404",
+   "capturedAt": "2022-03-21",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-348",
+   "bearing": 348,
+   "lengthM": 6.2,
+   "centre": [
+    4.8567525,
+    52.34548
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002460_pano_0003_000404",
+   "capturedAt": "2022-03-21",
+   "checked": true,
+   "items": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "peters-amstelveenseweg",
+ "name": "Peters complex, Amstelveenseweg",
+ "heightMetres": 16,
+ "bagYear": 1928,
+ "galleryView": {
+  "theta": 1.6,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 4 BAG panden (CC0) of ordekaart object 10203 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, L. Peters 1928), the Amstelveenseweg front with the Eosstraat and Laan der Hesperiden corners, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the complex's 17 blocks of flats into scripts/landmarks/peters-amstelveenseweg-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/peters-amstelveenseweg-brief.md and scripts/landmarks/peters-amstelveenseweg-inventory.json.",
+ "materialOverrides": {
+  "brick": "#5d4a46",
+  "greyBrick": "#4a3c38",
+  "frame": "#e2dcc0",
+  "stone": "#e2dcc0",
+  "slate": "#4f4d4b",
+  "concrete": "#b9b6ad",
+  "dark": "#26292b",
+  "glass": "#3b4448",
+  "red": "#7a2e2a"
+ },
+ "attribution": {
+  "title": "Stadionbuurt housing (L. Peters, 1928): the Amstelveenseweg front with the Eosstraat and Laan der Hesperiden corners",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of purple-brown brick under a flat roof, a cantilevered band of cream-framed windows on the third floor, a set-back attic storey with a row of small square windows, recessed portieken with open stairs, cream casements set in. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

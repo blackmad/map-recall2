@@ -10655,6 +10655,51 @@
       "updatedAt": "2026-12-07T13:48:59.440Z",
       "version": "f5d84c41e997f19c",
       "dateSource": "asset-update"
+    },
+    "peters-amstelveenseweg": {
+      "updatedAt": "2026-12-07T17:30:15.530Z",
+      "version": "7afbe899223c92ca",
+      "dateSource": "asset-update"
+    },
+    "peters-eosstraat": {
+      "updatedAt": "2026-12-07T15:37:26.280Z",
+      "version": "dba70d0807d5ab32",
+      "dateSource": "asset-update"
+    },
+    "peters-hesperiden": {
+      "updatedAt": "2026-12-07T15:37:26.396Z",
+      "version": "236da0255b8201b9",
+      "dateSource": "asset-update"
+    },
+    "peters-amstelveenseweg.lod1": {
+      "updatedAt": "2026-12-07T15:37:30.291Z",
+      "version": "32e115737eb46e56",
+      "dateSource": "asset-update"
+    },
+    "peters-amstelveenseweg.lod2": {
+      "updatedAt": "2026-12-07T15:37:34.338Z",
+      "version": "978afe51db901a97",
+      "dateSource": "asset-update"
+    },
+    "peters-eosstraat.lod1": {
+      "updatedAt": "2026-12-07T15:37:30.342Z",
+      "version": "b08ed63b7c44df0e",
+      "dateSource": "asset-update"
+    },
+    "peters-eosstraat.lod2": {
+      "updatedAt": "2026-12-07T15:37:36.770Z",
+      "version": "9a4f1028ea0d325f",
+      "dateSource": "asset-update"
+    },
+    "peters-hesperiden.lod1": {
+      "updatedAt": "2026-12-07T15:37:30.385Z",
+      "version": "6298d2632325ade8",
+      "dateSource": "asset-update"
+    },
+    "peters-hesperiden.lod2": {
+      "updatedAt": "2026-12-07T15:37:37.324Z",
+      "version": "9c8b3cfa38745dc2",
+      "dateSource": "asset-update"
     }
   }
 }

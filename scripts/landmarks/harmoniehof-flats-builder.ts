@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, put, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, type Front, type P2, type WallGeom, type Win, type Zone} from './hand-block-kit';
 import {toRing} from './multi-pand-shell-prepare';
 import type {Surface} from './worship-shell';
 import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
@@ -133,6 +133,19 @@ export type Style = {
   /** Same lane: the coping's top over the run's eaves (absent: 0.02 m). At 2 cm it lay in the plane of a 3DBAG roof piece 2 cm over
    * the run's median top (epen-roelof-hartstraat, coplanar overlap). */
   copingTop?: number;
+  /** Lane blocks-peters-amstelveenseweg-20261207: openings of a run laid out explicitly from a rectified crop (heights in metres),
+   * added to the column grid's and filtered by the same fits (L. Peters' Stadionbuurt fronts: storey windows that follow no one
+   * pitch, the glazed band, the attic's small squares). Absent: none. */
+  runWins?: (e: Run, top: number) => Win[];
+  /** Same lane: the run's colour bands (y tops, bottom up) in place of the plinth and brick (the cream glazed band's piers, a
+   * dark shop storey). Absent or undefined: as before. */
+  bandsFor?: (e: Run, top: number) => [number, Col][] | undefined;
+  /** Same lane: openings on a shell wall that no run owns (a set-back attic storey over a terrace): its zone, the wall then not
+   * drawn plain. Absent or null: as before. */
+  riserZone?: (w: WallGeom) => Zone | null;
+  /** Same lane: walls whose foot stands over this height (m) belong to no run's front (hand-block-kit setbackAbove), so a set-back
+   * attic within 1.2 m of the front plane takes `riserZone` instead of the run's openings. Absent: 99, as before. */
+  setbackAbove?: number;
 };
 
 /**
@@ -378,11 +391,12 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       wins.push({s, w: gg.w, y: rows[0], o: WIN({frame: gg.frame, cols: 1, bars: [0.7 * (rows[0][1] - rows[0][0])]})});
     }
   }
+  if (st.runWins) wins.push(...st.runWins(e, top));
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
     tag: `${st.tag}${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true,
-    segs: [{s: [0, e.len], bands: st.groundBand ? [[st.groundBand, st.plinth], [99, st.brick]] : [[0.1, st.plinth], [99, st.brick]], wins}],
+    segs: [{s: [0, e.len], bands: st.bandsFor?.(e, top) ?? (st.groundBand ? [[st.groundBand, st.plinth], [99, st.brick]] : [[0.1, st.plinth], [99, st.brick]]), wins}],
     extra: (b: BuildingTools, F: FR) => {
       if (!st.groundBand && e.len >= 5) {   // the low dark plinth, 8 cm proud, broken at the doors (not on short facets and returns)
         // ends 10 cm short of the run's ends: a band end in a neighbouring front's plane z-fights it at an inside corner
@@ -477,11 +491,11 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
     return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : []);
   });
   buildHandBlock(b, {
-    src, fronts, wall: st.brick, roof: st.roof, ...(st.roofFor ? {roofFor: st.roofFor} : {}), ...(st.shellWallFor ? {shellWallFor: st.shellWallFor} : {}), ledge: st.brick, setbackAbove: 99, setbackColour: st.brick,
+    src, fronts, wall: st.brick, roof: st.roof, ...(st.roofFor ? {roofFor: st.roofFor} : {}), ...(st.shellWallFor ? {shellWallFor: st.shellWallFor} : {}), ledge: st.brick, setbackAbove: st.setbackAbove ?? 99, setbackColour: st.brick,
     // 16 cm reveals: at 12 cm the frame face stands 3 cm behind the brick, in the audit's tight z-fight band
     gridDefaults: {depth: 0.16, edge: 0.05, frame: st.frame},
-    zoned: w => (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),
-    plain: w => w.yt - w.yb < 6 || w.len < 2.0 || (!!st.seam && seamAt(w.cx, w.cz)) || !!st.plainAt?.(w.cx, w.cz),
+    zoned: w => st.riserZone?.(w) ?? (w.yt - w.yb > 6 && w.len > 2.0 ? garden(st, w.yt) : null),
+    plain: w => !st.riserZone?.(w) && (w.yt - w.yb < 6 || w.len < 2.0 || (!!st.seam && seamAt(w.cx, w.cz)) || !!st.plainAt?.(w.cx, w.cz)),
   });
   const rows = st.rows;
   for (const t of placed) {
