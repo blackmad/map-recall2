@@ -1,0 +1,89 @@
+{
+ "about": "Round 10 (2026-12-07): Diamantbuurt (van Epen) from the Saffierstraat, Gratama H.A.G.A. along the Olympiakade, Stuyt Jozef Israelskade front across the Amstelkanaal. Before = 83e4bcc9ba.",
+ "pairs": [
+  {
+   "name": "diamantbuurt",
+   "centre": [
+    4.907007,
+    52.351248
+   ],
+   "standDeg": 32.12,
+   "standM": 45.5,
+   "before": {
+    "ref": "83e4bcc9ba"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 240,
+   "camZoom": 1.25
+  },
+  {
+   "name": "gratama-haga",
+   "centre": [
+    4.860885,
+    52.348062
+   ],
+   "standDeg": 241.59,
+   "standM": 124.7,
+   "before": {
+    "ref": "83e4bcc9ba"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 40,
+   "camZoom": 0.7
+  },
+  {
+   "name": "stuyt-israelskade",
+   "centre": [
+    4.8901,
+    52.348617
+   ],
+   "standDeg": 177.9,
+   "standM": 63.1,
+   "before": {
+    "ref": "83e4bcc9ba"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 355,
+   "camZoom": 0.7
+  }
+ ]
+}
