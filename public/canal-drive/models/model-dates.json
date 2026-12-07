@@ -10475,6 +10475,36 @@
       "updatedAt": "2026-12-07T07:47:29.156Z",
       "version": "a90770df79e62559",
       "dateSource": "asset-update"
+    },
+    "leliman-tugela-oost": {
+      "updatedAt": "2026-12-07T08:44:29.964Z",
+      "version": "afd8994284e89fe7",
+      "dateSource": "asset-update"
+    },
+    "leliman-tugela-oost.lod1": {
+      "updatedAt": "2026-12-07T08:02:31.188Z",
+      "version": "2a841882fd3c9dc6",
+      "dateSource": "asset-update"
+    },
+    "leliman-tugela-oost.lod2": {
+      "updatedAt": "2026-12-07T08:02:31.608Z",
+      "version": "9892e30f59bb56bc",
+      "dateSource": "asset-update"
+    },
+    "leliman-tugela-west": {
+      "updatedAt": "2026-12-07T08:44:29.876Z",
+      "version": "c04c95b10ccc55d7",
+      "dateSource": "asset-update"
+    },
+    "leliman-tugela-west.lod1": {
+      "updatedAt": "2026-12-07T07:59:18.177Z",
+      "version": "d65cd98c42bd1c49",
+      "dateSource": "asset-update"
+    },
+    "leliman-tugela-west.lod2": {
+      "updatedAt": "2026-12-07T07:59:18.591Z",
+      "version": "c9012c0e133b7a59",
+      "dateSource": "asset-update"
     }
   }
 }

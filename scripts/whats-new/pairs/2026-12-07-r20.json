@@ -1,0 +1,36 @@
+{
+ "about": "Round 20 (2026-12-07): Hamers Granaatstraat block, Jozef Israelskade front from the Amstelkade across the Amstelkanaal. Before = fc56259481, after = d89e784e8c (Round 20 build).",
+ "pairs": [
+  {
+   "name": "hamers-granaat",
+   "centre": [
+    4.905927,
+    52.349625
+   ],
+   "standDeg": 171.59,
+   "standM": 57.7,
+   "before": {
+    "ref": "fc56259481"
+   },
+   "after": {
+    "ref": "d89e784e8c"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 350,
+   "camZoom": 0.8
+  }
+ ]
+}

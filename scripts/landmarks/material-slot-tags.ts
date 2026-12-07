@@ -1,3 +1,20 @@
+/** Lane blocks-leliman-tugela-20261207: J.H.W. Leliman's Transvaalbuurt block (ordekaart 12971, 1919-21), one palette for the
+ * two parts. The 2025-06-20 crops are sunlit and warm (brick #6f5047-#8a6a5e in shade on west w01-334 and oost w01-63,
+ * lighter in sun); the frames a deep ochre, the sashes white. */
+const LELIMAN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7f5c4f', why: 'the purple-brown brick (west w01-334 shaded wall #6f5047-#7d5d52; oost w01-63 #7a5b50); first tint #6e5048 read darker than the sunlit w02-154 photo on the sun=camera sheet, lifted'},
+  greyBrick: {slot: 'brick', measured: '#4f3d3a', why: 'the darker header lattice of the frieze under the eaves and its corbel course (w02-154 #4a3b39-#5a4744)'},
+  ochre: {slot: 'frame', measured: '#b98a2e', why: 'the ochre outer window frames, door frames and oriel frames (w02-154 #b48a34-#c99a3d sunlit)'},
+  pink: {slot: 'paint', measured: '#b98a2e', why: 'palette name only: the ochre eaves fascia, dormer caps and canopies, the same paint as the frames (leliman-tmp-bend w06-149 canopy #c39432)'},
+  stone: {slot: 'stucco', measured: '#ebe8df', why: 'the white boarded eaves soffit and the dormer fronts (w01-63 soffit #e6e4da)'},
+  frame: {slot: 'frame', measured: '#ebe8df', why: 'the white sashes and glazing bars'},
+  green: {slot: 'door', measured: '#2f5a48', why: 'the green doors and the panelled double door (w02-154 doors #2f4a33; w01-63 gate #2f6d5c)'},
+  concrete: {slot: 'stone', measured: '#c9c5bb', why: 'the light natural-stone door surrounds and oriel corbels (w01-63 #c2c3bd)'},
+  red: {slot: 'roofTile', measured: '#b0583d', why: 'the red-orange pantile roofs (w10-155, w13-243 thumbs)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat roof decks behind the slopes'},
+  blue: {slot: 'slate', measured: '#8c9396', why: 'the zinc caps of the corner oriels (w13-243)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-epen-bertelman-20261207: J.C. van Epen's Bertelmanplein block (ordekaart 10180, 1921). Brick read off the
  * 2025 rectified crops (medians #6b6c69-#877b70 in shade and overcast, the sunlit 2022 crop much lighter), drawn warm as the
  * contact sheet reads it; without tags the city look re-dresses the palette. */
@@ -795,6 +812,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'leliman-tugela-west': LELIMAN_TAGS,
+  'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-krusemanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanplein': EPEN_BERTELMAN_TAGS,
