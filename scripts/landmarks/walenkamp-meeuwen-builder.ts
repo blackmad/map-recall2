@@ -184,6 +184,8 @@ function flattenFacets(surfaces: {type: string; rings: number[][][]}[], lines: L
       }
     }
   });
+  // the runs follow their walls, so what is placed by a run's offset (oriels) stands on the flattened wall
+  for (const L of lines) for (const r of L.runs) { r.a = move.get(key(r.a[0], r.a[1])) ?? r.a; r.b = move.get(key(r.b[0], r.b[1])) ?? r.b; }
   let moved = 0;
   const lineOf = new Map<string, Line>();
   lines.forEach(L => { const off = L.a[0] * L.n[0] + L.a[1] * L.n[1]; for (const r of L.runs) for (const p of [r.a, r.b]) if (Math.abs(p[0] * L.n[0] + p[1] * L.n[1] - off) <= 1.2) lineOf.set(key(p[0], p[1]), L); });
@@ -284,11 +286,25 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][], surf
   const joined: number[][] = [];
   for (const [p, q] of spans.sort((x, y) => x[0] - y[0])) { const t = joined[joined.length - 1]; if (t && p < t[1] + 0.7) t[1] = Math.max(t[1], q); else joined.push([p, q]); }
   for (let j = wins.length - 1; j >= 0; j--) { const x = wins[j]; if (!joined.some(([p, q]) => x.s - x.w / 2 > p + 0.1 && x.s + x.w / 2 < q - 0.1)) wins.splice(j, 1); }
+  // an opening straddling a run that stands forward of the one it is cut in is buried by it: dropped
+  const runOff = L.runs.map(r => ({s: [r.a, r.b].map(v => (v[0] - L.a[0]) * L.u[0] + (v[1] - L.a[1]) * L.u[1]).sort((x, y) => x - y), o: ((r.a[0] + r.b[0]) / 2 - L.a[0]) * L.n[0] + ((r.a[1] + r.b[1]) / 2 - L.a[1]) * L.n[1]}));
+  for (let j = wins.length - 1; j >= 0; j--) {
+    const x = wins[j], over = runOff.filter(r => x.s + x.w / 2 > r.s[0] + 0.02 && x.s - x.w / 2 < r.s[1] - 0.02);
+    if (over.length > 1 && Math.max(...over.map(r => r.o)) - Math.min(...over.map(r => r.o)) > 0.04) wins.splice(j, 1);
+  }
+  made.oriels = made.oriels.filter(x => { const over = runOff.filter(r => x + 1.15 > r.s[0] + 0.02 && x - 1.15 < r.s[1] - 0.02); return over.length < 2 || Math.max(...over.map(r => r.o)) - Math.min(...over.map(r => r.o)) <= 0.04; });
   made.oriels = made.oriels.filter(x => joined.some(([p, q]) => x - 1.15 > p - 0.05 && x + 1.15 < q + 0.05));
   const F: Front = {tag: `m${i}`, a: L.a, b: L.b, n: L.n, ownEdge: true, segs: [{s: [0, L.len], bands: [[99, C.brick]], wins}], extra: (b, FF) => {
     if (!street) return;
-    for (const y of COURSES) longBand(b, FF, 0.02, L.len - 0.02, y, y + 0.07, 0.02, C.course);
-    for (const [t0, t1] of made.lintels) slab(b, FF.f, (t0 + t1) / 2, DOOR[1] + 0.03, t1 - t0, 0.3, 0.06, C.lintel);
+    // the courses follow each wall run on its own plane (3DBAG stands runs a few cm off the line: one band on the line
+    // would sink into some and hover off others)
+    for (const r of L.runs) {
+      if (r.len < 0.3) continue;
+      const t: P2 = [r.n[1], -r.n[0]], sa = r.a[0] * t[0] + r.a[1] * t[1], sb = r.b[0] * t[0] + r.b[1] * t[1];
+      const o: P2 = sa <= sb ? r.a : r.b, RF: FR = {f: {origin: o, tangent: t, n: r.n}, len: Math.abs(sb - sa)};
+      for (const y of COURSES) longBand(b, RF, 0.01, RF.len - 0.01, y, y + 0.07, 0.05, C.course);
+    }
+    for (const [t0, t1] of made.lintels) slab(b, FF.f, (t0 + t1) / 2, DOOR[1] + 0.03, t1 - t0, 0.3, 0.16, C.lintel);
   }};
   if (process.env.WALENKAMP_DEBUG) console.log(`m${i}`, wins.map(w => `${w.s.toFixed(1)}/${w.w}/${w.y[0]}`).sort().join(' '));
   return {F, line: L, gables, ...made};
@@ -433,9 +449,10 @@ function build(b: BuildingTools, raw0: Src, part: 'meeuwen' | 'mezen' | 'ganzen'
       return {s0, s1, h};
     }).filter(pc => pc.s1 - pc.s0 > 0.3);
     const top = (s: number) => Math.min(pcs.find(p => s >= p.s0 - 0.05 && s <= p.s1 + 0.05 && p.h < GABLE_TOP)?.h ?? EAVES, EAVES + 0.4);
+    // an oriel stands on the most forward run under its 2.3 m base, so no wall piece buries its windows
     const offAt = (s: number) => {
-      const r = L.runs.find(q => { const [p0, p1] = [q.a, q.b].map(v => (v[0] - L.a[0]) * L.u[0] + (v[1] - L.a[1]) * L.u[1]).sort((x, y) => x - y); return s >= p0 - 0.05 && s <= p1 + 0.05; });
-      return r ? ((r.a[0] + r.b[0]) / 2 - L.a[0]) * L.n[0] + ((r.a[1] + r.b[1]) / 2 - L.a[1]) * L.n[1] : 0;
+      const rs = L.runs.filter(q => { const [p0, p1] = [q.a, q.b].map(v => (v[0] - L.a[0]) * L.u[0] + (v[1] - L.a[1]) * L.u[1]).sort((x, y) => x - y); return s + 1.15 >= p0 + 0.05 && s - 1.15 <= p1 - 0.05; });
+      return rs.length ? Math.max(...rs.map(r => ((r.a[0] + r.b[0]) / 2 - L.a[0]) * L.n[0] + ((r.a[1] + r.b[1]) / 2 - L.a[1]) * L.n[1])) : 0;
     };
     eaves(b, L, m.gables, top);
     for (const G of m.gables) gableDress(b, L, G, top(G.s0 - 0.4) > 0 ? Math.min(top(G.s0 - 0.4), top(G.s1 + 0.4)) : EAVES, m.gwins.some(s => Math.abs(s - G.apex) < 1.0));
