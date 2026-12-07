@@ -10505,6 +10505,16 @@
       "updatedAt": "2026-12-07T07:59:18.591Z",
       "version": "c9012c0e133b7a59",
       "dateSource": "asset-update"
+    },
+    "noorlander-bellamystraat": {
+      "updatedAt": "2026-12-07T09:09:54.342Z",
+      "version": "f8412f9f7e6727f5",
+      "dateSource": "asset-update"
+    },
+    "noorlander-hasebroekstraat": {
+      "updatedAt": "2026-12-07T09:09:54.434Z",
+      "version": "8351db9682c75bec",
+      "dateSource": "asset-update"
     }
   }
 }

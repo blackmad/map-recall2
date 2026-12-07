@@ -1,0 +1,30 @@
+{
+ "id": "noorlander-hasebroekstraat",
+ "name": "Noorlander block, Hasebroekstraat",
+ "heightMetres": 17,
+ "bagYear": 1915,
+ "galleryView": {
+  "theta": 0.3,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of 11 BAG panden (CC0) of ordekaart object 15511 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, W. Noorlander 1915; gemeentelijk monument 224012), the Hasebroekstraat row from the Tweede Kostverlorenkade corner to the square, and Hasebroekstraat 90, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the 24 modelled panden into scripts/landmarks/noorlander-hasebroekstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/noorlander-hasebroekstraat-brief.md and scripts/landmarks/noorlander-hasebroekstraat-inventory.json.",
+ "materialOverrides": {
+  "brick": "#5c4b45",
+  "greyBrick": "#3f3532",
+  "stone": "#ece9df",
+  "frame": "#ebe6d6",
+  "green": "#33463f",
+  "red": "#9c6a50",
+  "slate": "#4f4d4b",
+  "glass": "#3b4448",
+  "blue": "#6f9aa0"
+ },
+ "attribution": {
+  "title": "Kinkerbuurt housing (W. Noorlander, 1915): the Hasebroekstraat row from the Tweede Kostverlorenkade corner to the square, and Hasebroekstraat 90",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of dark purple-brown brick, steep brick street gables with a window each, white sash windows set in, stair bays with small lights over rows of green glazed tiles, dark green door pairs under top lights, a white boxed eaves on brackets, white dormers on red pantile roofs. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

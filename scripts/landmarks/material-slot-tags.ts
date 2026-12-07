@@ -15,6 +15,20 @@ const LELIMAN_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'slate', measured: '#8c9396', why: 'the zinc caps of the corner oriels (w13-243)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-noorlander-hasebroek-20261207: W. Noorlander's Kinkerbuurt block (ordekaart 15511, 1915), one palette for
+ * both parts. Brick read off the brief crops: the 2025 overcast crops read cool (#5c6467, w02-298), the 2024 leaf-off alt warm
+ * (#6f5c42, w02-159.alt) and the sunlit 2018 crop lighter (#846e64, tmp-sw w01-159); drawn as the dark purple-brown between. */
+const NOORLANDER_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#5c4b45', why: 'the dark purple-brown brick (w02-298 #5c6467 overcast, w02-159.alt #6f5c42, tmp-sw w01-159 #846e64 sunlit)'},
+  greyBrick: {slot: 'brick', measured: '#3f3532', why: 'the darker string course over the ground floor and the gable-window sills (w02-298)'},
+  stone: {slot: 'stucco', measured: '#ece9df', why: 'the white boxed eaves, its brackets and the dormers (w02-298, w05-336)'},
+  frame: {slot: 'frame', measured: '#ebe6d6', why: 'the cream-white sash windows and door frames (w02-159 #b5b2a5 in shade)'},
+  green: {slot: 'door', measured: '#33463f', why: 'the dark green door pairs (w02-298 #39494b)'},
+  red: {slot: 'roofTile', measured: '#9c6a50', why: 'the red pantile saddle roofs (w02-159.alt #a27759)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat roof decks behind the slopes'},
+  blue: {slot: 'accent', measured: '#6f9aa0', why: 'the green glazed tiles under the stair lights (w05-336 #84a1a6)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-epen-bertelman-20261207: J.C. van Epen's Bertelmanplein block (ordekaart 10180, 1921). Brick read off the
  * 2025 rectified crops (medians #6b6c69-#877b70 in shade and overcast, the sunlit 2022 crop much lighter), drawn warm as the
  * contact sheet reads it; without tags the city look re-dresses the palette. */
@@ -814,6 +828,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
+  'noorlander-bellamystraat': NOORLANDER_TAGS,
+  'noorlander-hasebroekstraat': NOORLANDER_TAGS,
   'epen-krusemanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanstraat': EPEN_BERTELMAN_TAGS,
   'epen-bertelmanplein': EPEN_BERTELMAN_TAGS,

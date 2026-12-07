@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "noorlander-hasebroekstraat",
+ "pand": "0363100012149447",
+ "brief": "scripts/landmarks/noorlander-hasebroekstraat-brief.md",
+ "signature": [
+  "nh-risalit",
+  "nh-eaves",
+  "nh-tiles",
+  "nh-sashes",
+  "nh-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-339",
+   "bearing": 339,
+   "lengthM": 26.7,
+   "centre": [
+    4.862108,
+    52.365711
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-159",
+   "bearing": 159,
+   "lengthM": 26.4,
+   "centre": [
+    4.8621602,
+    52.3656299
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01393",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh-eaves",
+     "kind": "other",
+     "where": "a deep white boxed eaves between the gables, about 0.65 m out, on closely spaced white brackets",
+     "approxSizeM": [
+      30,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "per wall piece under the gable height: a white box 0.36 m tall from 0.3 m inside the wall to 0.65 m out, white brackets 0.34 m tall every 0.9 m under it, carried 0.6 m past the line ends"
+    },
+    {
+     "id": "nh-sashes",
+     "kind": "window-shape",
+     "where": "white sash windows 1.1 m wide in pairs and singles, small-paned upper sashes, set deep in the brick; ground-floor windows with a top light",
+     "approxSizeM": [
+      1.1,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "set in 0.22 m with white frames; the meeting rail and one upper glazing bar drawn, the upper sash's vertical bars left out (too fine at riding distance)"
+    },
+    {
+     "id": "nh-stair",
+     "kind": "window-shape",
+     "where": "narrow stair bays: a small square window at the top of each upper storey",
+     "approxSizeM": [
+      0.9,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "0.9 x 0.95 m lights set in, heads on the storey head line"
+    },
+    {
+     "id": "nh-tiles",
+     "kind": "other",
+     "where": "a row of green glazed tiles under each stair light, a larger middle tile and two small ones either side",
+     "approxSizeM": [
+      1.0,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "five glazed slabs 3 cm proud, 1.95 m under each small light's head"
+    },
+    {
+     "id": "nh-doors",
+     "kind": "other",
+     "where": "pairs of dark green panelled doors under small-paned top lights in white frames, under the stair bays",
+     "approxSizeM": [
+      1.85,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "door pairs set in 0.25 m, a white mullion and a transom at 2.55 m; panels and top-light bars not drawn"
+    },
+    {
+     "id": "nh-course",
+     "kind": "other",
+     "where": "a brick string course over the ground floor",
+     "approxSizeM": [
+      30,
+      0.14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "a darker brick band 3.78-3.92 m, 5 cm proud"
+    },
+    {
+     "id": "nh-dormers",
+     "kind": "other",
+     "where": "white dormers with flat caps on the pantile slopes between the gables",
+     "approxSizeM": [
+      1.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "stripDormer: white front and cheeks, a sash light; placed where the roof slope fits"
+    },
+    {
+     "id": "nh-guards",
+     "kind": "balcony-ironwork",
+     "where": "low iron guard bars across the lower sashes of the upper windows",
+     "approxSizeM": [
+      1.1,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "skip": {
+      "reason": "too-small",
+      "note": "two 2 cm bars, under a pixel at riding distance"
+     }
+    },
+    {
+     "id": "nh-lintels",
+     "kind": "other",
+     "where": "segmental brick arches of headers over every window",
+     "approxSizeM": [
+      1.3,
+      0.25
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "skip": {
+      "reason": "too-small",
+      "note": "flush header courses in the same brick, visible only as texture"
+     }
+    },
+    {
+     "id": "nh-risalit",
+     "kind": "tower",
+     "where": "the middle bay of the square front raised a storey under its own hipped pantile roof and a chimney, one window column with a fifth-storey window",
+     "approxSizeM": [
+      3.4,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01393",
+     "how": "the 3DBAG wall and hipped roof of the raised bay, the column of sash windows and the fifth-storey window set in"
+    }
+   ]
+  },
+  {
+   "tag": "w03-249",
+   "bearing": 249,
+   "lengthM": 9.7,
+   "centre": [
+    4.861875,
+    52.3655975
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000789_pano_0000_000452",
+   "capturedAt": "2018-06-13",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-159; the items there cover this wall"
+  },
+  {
+   "tag": "w04-158",
+   "bearing": 158,
+   "lengthM": 6.2,
+   "centre": [
+    4.861943,
+    52.3655675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01391",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-159; the items there cover this wall"
+  },
+  {
+   "tag": "w05-339",
+   "bearing": 339,
+   "lengthM": 6.1,
+   "centre": [
+    4.861891,
+    52.365648
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0012_000113",
+   "capturedAt": "2023-01-10",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-159; the items there cover this wall"
+  },
+  {
+   "tag": "w06-159",
+   "bearing": 159,
+   "lengthM": 6,
+   "centre": [
+    4.862387,
+    52.365675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01396",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-159; the items there cover this wall"
+  },
+  {
+   "tag": "w07-338",
+   "bearing": 338,
+   "lengthM": 5.9,
+   "centre": [
+    4.8623335,
+    52.365758
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

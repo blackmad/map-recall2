@@ -1,0 +1,293 @@
+{
+ "schemaVersion": 1,
+ "id": "noorlander-bellamystraat",
+ "pand": "0363100012081532",
+ "brief": "scripts/landmarks/noorlander-bellamystraat-brief.md",
+ "signature": [
+  "nb-gables",
+  "nb-eaves",
+  "nb-tiles",
+  "nb-sashes",
+  "nb-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-336",
+   "bearing": 336,
+   "lengthM": 39.9,
+   "centre": [
+    4.8618475,
+    52.3659235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01301",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-298; the items there cover this wall"
+  },
+  {
+   "tag": "w02-298",
+   "bearing": 298,
+   "lengthM": 27.7,
+   "centre": [
+    4.8614845,
+    52.36574
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01312",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "nb-gables",
+     "kind": "other",
+     "where": "steep brick street gables over each pair of window columns, rising 2.9 m over the eaves, a sash window in each, an iron anchor rod on the apex",
+     "approxSizeM": [
+      3.6,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "the gables are the 3DBAG LoD2.2 gable walls (mergeGableHalves joins the halves cut at the apex); the kit rebuilds each to the eaves with its windows, the gable window drawn by hand on the kept triangle: white frame and bars over dark glass on a dark brick sill"
+    },
+    {
+     "id": "nb-eaves",
+     "kind": "other",
+     "where": "a deep white boxed eaves between the gables, about 0.65 m out, on closely spaced white brackets",
+     "approxSizeM": [
+      30,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "per wall piece under the gable height: a white box 0.36 m tall from 0.3 m inside the wall to 0.65 m out, white brackets 0.34 m tall every 0.9 m under it, carried 0.6 m past the line ends"
+    },
+    {
+     "id": "nb-sashes",
+     "kind": "window-shape",
+     "where": "white sash windows 1.1 m wide in pairs and singles, small-paned upper sashes, set deep in the brick; ground-floor windows with a top light",
+     "approxSizeM": [
+      1.1,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "set in 0.22 m with white frames; the meeting rail and one upper glazing bar drawn, the upper sash's vertical bars left out (too fine at riding distance)"
+    },
+    {
+     "id": "nb-stair",
+     "kind": "window-shape",
+     "where": "narrow stair bays: a small square window at the top of each upper storey",
+     "approxSizeM": [
+      0.9,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "0.9 x 0.95 m lights set in, heads on the storey head line"
+    },
+    {
+     "id": "nb-tiles",
+     "kind": "other",
+     "where": "a row of green glazed tiles under each stair light, a larger middle tile and two small ones either side",
+     "approxSizeM": [
+      1.0,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "five glazed slabs 3 cm proud, 1.95 m under each small light's head"
+    },
+    {
+     "id": "nb-doors",
+     "kind": "other",
+     "where": "pairs of dark green panelled doors under small-paned top lights in white frames, under the stair bays",
+     "approxSizeM": [
+      1.85,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "door pairs set in 0.25 m, a white mullion and a transom at 2.55 m; panels and top-light bars not drawn"
+    },
+    {
+     "id": "nb-course",
+     "kind": "other",
+     "where": "a brick string course over the ground floor",
+     "approxSizeM": [
+      30,
+      0.14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "a darker brick band 3.78-3.92 m, 5 cm proud"
+    },
+    {
+     "id": "nb-dormers",
+     "kind": "other",
+     "where": "white dormers with flat caps on the pantile slopes between the gables",
+     "approxSizeM": [
+      1.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "how": "stripDormer: white front and cheeks, a sash light; placed where the roof slope fits"
+    },
+    {
+     "id": "nb-guards",
+     "kind": "balcony-ironwork",
+     "where": "low iron guard bars across the lower sashes of the upper windows",
+     "approxSizeM": [
+      1.1,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "skip": {
+      "reason": "too-small",
+      "note": "two 2 cm bars, under a pixel at riding distance"
+     }
+    },
+    {
+     "id": "nb-lintels",
+     "kind": "other",
+     "where": "segmental brick arches of headers over every window",
+     "approxSizeM": [
+      1.3,
+      0.25
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-03-10_01312",
+     "skip": {
+      "reason": "too-small",
+      "note": "flush header courses in the same brick, visible only as texture"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-156",
+   "bearing": 156,
+   "lengthM": 27.5,
+   "centre": [
+    4.8619915,
+    52.365866
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-119",
+   "bearing": 119,
+   "lengthM": 24.9,
+   "centre": [
+    4.861592,
+    52.3656945
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000789_pano_0000_000458",
+   "capturedAt": "2018-06-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "nb-court",
+     "kind": "other",
+     "where": "the court side: the same sash windows, stair lights and glazed tiles, on a lighter salmon brick in the 2018 sun",
+     "approxSizeM": [
+      24.9,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000789_pano_0000_000458",
+     "how": "a 2.9 m grid of set-in sash windows on four storeys; the stair lights and tiles of the court are not read per house (the court is closed to riders)"
+    }
+   ],
+   "note": "court side, seen over the garden fence"
+  },
+  {
+   "tag": "w05-336",
+   "bearing": 336,
+   "lengthM": 19.4,
+   "centre": [
+    4.86223,
+    52.366054
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01292",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-298; the items there cover this wall"
+  },
+  {
+   "tag": "w06-156",
+   "bearing": 156,
+   "lengthM": 13.8,
+   "centre": [
+    4.8622491,
+    52.3659669
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-66",
+   "bearing": 66,
+   "lengthM": 10.1,
+   "centre": [
+    4.8623905,
+    52.3660485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01413",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-298; the items there cover this wall"
+  },
+  {
+   "tag": "w08-156",
+   "bearing": 156,
+   "lengthM": 9.1,
+   "centre": [
+    4.8617387,
+    52.3658099
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-156",
+   "bearing": 156,
+   "lengthM": 5.6,
+   "centre": [
+    4.8623835,
+    52.3659965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_01407",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [],
+   "note": "same design as w02-298; the items there cover this wall"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

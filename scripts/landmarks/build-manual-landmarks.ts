@@ -408,6 +408,7 @@ import {buildKuipers} from './kuipers-ingwersen-builder';
 import {buildWalenkampBontekoestraat, buildWalenkampNovaZemblastraat, buildWalenkampTasmanstraat} from './walenkamp-tasman-builder';
 import {buildHamersDiamantstraat, buildHamersGranaatstraat, buildHamersIsraelskade, buildHamersJanLievensstraat} from './hamers-granaat-builder';
 import {buildLelimanTugela, LELIMAN_TUGELA_IDS} from './leliman-tugela-builder';
+import {buildNoorlander, NOORLANDER_IDS} from './noorlander-hasebroek-builder';
 import {buildLippitsHilligaert, buildLippitsIsraelskade, buildLippitsRuysdaelkade, buildLippitsVangoghNoord, buildLippitsVangoghZuid} from './lippits-scholte-builder';
 import {buildEpenBertelmanplein, buildEpenBertelmanstraat, buildEpenKrusemanstraat} from './epen-bertelman-builder';
 import {buildEpenAmstelveenseweg, buildEpenBernardKochstraat, buildEpenBertelmanpleinWest, buildEpenDesPresstraat, buildEpenLastmankade, buildEpenWillaertstraat} from './epen-bertelman-builder';
@@ -767,6 +768,7 @@ for(const g of ['lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert
 for(const g of ['walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat'])THIN_SLIVER_IDS.add(g);
 for(const g of ['hamers-israelskade','hamers-granaatstraat','hamers-jan-lievensstraat','hamers-diamantstraat'])THIN_SLIVER_IDS.add(g);
 for(const g of LELIMAN_TUGELA_IDS)THIN_SLIVER_IDS.add(g);
+for(const g of NOORLANDER_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of ['kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat'])THIN_SLIVER_IDS.add(g);
 for(const g of ['sportstraat-gratama-west','sportstraat-gratama-noord','sportstraat-gratama-oost','theseusstraat-gratama-noord','theseusstraat-gratama-zuid'])THIN_SLIVER_IDS.add(g);
 function dropNeedles(id:string){
@@ -844,7 +846,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   await quantizeOrdinaryMesh(doc,mesh,ordinaryNode);
   await doc.transform(quantize({pattern:/^(?!POSITION$).+/,patternTargets:/^(?!POSITION$).+/}));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
- }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost'].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
+ }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','noorlander-bellamystraat','noorlander-hasebroekstraat'].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
  await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}).write(dest,doc);
  const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
  for(let i=0;i<all.length;i++){const axis=i%3;bounds.min[axis]=Math.min(bounds.min[axis],all[i]);bounds.max[axis]=Math.max(bounds.max[axis],all[i]);}
@@ -1442,6 +1444,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='harmoniehof-staal')buildHarmoniehofStaal(w,d,helpers);
     else if(['kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat'].includes(id))buildKuipers(id)(w,d,helpers);
     else if((LELIMAN_TUGELA_IDS as readonly string[]).includes(id))buildLelimanTugela(id)(w,d,helpers);
+    else if((NOORLANDER_IDS as readonly string[]).includes(id))buildNoorlander(id)(w,d,helpers);
     else if(id==='walenkamp-tasmanstraat')buildWalenkampTasmanstraat(w,d,helpers);
     else if(id==='walenkamp-bontekoestraat')buildWalenkampBontekoestraat(w,d,helpers);
     else if(id==='walenkamp-nova-zemblastraat')buildWalenkampNovaZemblastraat(w,d,helpers);
