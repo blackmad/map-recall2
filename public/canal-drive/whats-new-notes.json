@@ -3,6 +3,22 @@
   "notes": [
     {
       "date": "2026-12-07",
+      "title": "Noorlander's Hasebroekstraat block",
+      "text": "W. Noorlander's 1915 block on the Hasebroekstraat, Bellamystraat and Tweede Kostverlorenkade now stands as built: dark brown brick under a run of steep brick street gables, each with its own window, white sash windows, a deep white eaves cut at every gable, and white dormers on red pantile roofs. On the square the middle bay rises a storey under its own hipped roof.",
+      "where": [
+        4.861995,
+        52.365778
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-07-noorlander-hasebroek.jpg",
+          "alt": "Before and after from across the Kostverlorenvaart: a mixed row of grey, red and orange houses becomes one dark brick block with steep gables, white eaves and red pantile roofs",
+          "caption": "Tweede Kostverlorenkade, seen from the Baarsjesweg"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
       "title": "Van Epen & Lippits' Roelof Hartstraat block",
       "text": "The 1921 block between the Roelof Hartstraat, Hobbemakade and Gerard Terborgstraat is now modelled front by front from the street panoramas: narrow stair strips with small hexagon lights over red doors, brick piers corbelled out on either side, a dark shop band on the Roelof Hartstraat and a round-arched garden gate on the Hobbemakade.",
       "where": [

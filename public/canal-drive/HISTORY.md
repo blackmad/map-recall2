@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Round 23: Noorlander's Hasebroekstraat block; CI repair (2026-12-07)
+
+- **noorlander-{bellamystraat,hasebroekstraat}** (W. Noorlander 1915, ordekaart 15511, gemeentelijk monument 224012):
+  - 24 of 29 pands. The other five are drawn by the block faces `hasebroek-90-98` and `effen-2-12`.
+  - Fronts are laid out from rectified crops: steep brick street gables, each with its own window; set-in white sashes; stair bays with green glazed tile rows; a deep white boxed eaves cut at every gable.
+  - On the square, the raised middle bay sits under its own hipped roof.
+  - Brick #584b46, lowered twice after the in-game frame read red-purple.
+- **CI repair:** main CI failed on the round 21–22 push (eae01777f9), on `build:explorer-looks -- --check` and `test:street-appearance`.
+  - The forced block lod2 re-bake (which changes signature-landmarks.json) and the coverage republish both came after the chain had baked frontages and looks.
+  - This round's chain regenerates both. The chain now publishes coverage before building explorer-looks.
+  - Rule: any build step after the chain means re-running the chain before pushing.
+- **Gate:** look-e2e hit a dev-server start timeout and passed on rerun.
+
 ## Round 22: Van Epen & Lippits' Roelof Hartstraat block; smaller block lod2s; coverage page republished (2026-12-07)
 
 - **epen-{roelof-hartstraat,hobbemakade,gerard-terborgstraat}** (J.C. van Epen with Lippits, ordekaart 10111, rijksmonument 527823, 23 pands):
