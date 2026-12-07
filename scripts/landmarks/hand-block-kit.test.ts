@@ -284,3 +284,21 @@ test('roofFor absent draws as before; present colours each roof surface', () => 
   assert.ok((t.perColour.get('red') ?? 0) > 0);
   assert.equal(t.log.length, a.log.length);
 });
+
+import {mansardShell} from './mansard-roof';
+test('mansardShell: one roof at one eaves over the upper shards, low roofs kept, plan covered once', () => {
+  const box = boxSrc().surfaces as unknown as {type: string; rings: number[][][]}[];
+  // a second upper shard at 9.1 m and a low annex roof at 3 m
+  const shards = [...box, {type: 'RoofSurface', rings: [[[0, 9.1, 0], [0, 9.1, 3], [6, 9.1, 3], [6, 9.1, 0]]]}, {type: 'RoofSurface', rings: [[[12, 3, 0], [12, 3, 6], [15, 3, 6], [15, 3, 0]]]}];
+  const r = mansardShell(shards, shards.map(() => 0), {eaves: 8.5, top: 10, depth: 1.5});
+  const walls = r.surfaces.filter(s => s.type === 'WallSurface'), roofs = r.surfaces.filter(s => s.type === 'RoofSurface');
+  assert.equal(Math.max(...walls.flatMap(w => w.rings[0].map(p => p[1]))), 8.5);
+  assert.ok(roofs.some(s => s.rings[0].every(p => p[1] === 3)), 'the low annex roof stays');
+  const upper = roofs.filter(s => s.rings[0].some(p => p[1] > 3));
+  const ys = upper.flatMap(s => s.rings[0].map(p => p[1]));
+  assert.equal(Math.min(...ys), 8.5);
+  assert.equal(Math.max(...ys), 10);
+  const planArea = upper.reduce((a, s) => { const [p, q, t] = s.rings[0]; return a + Math.abs((q[0] - p[0]) * (t[2] - p[2]) - (t[0] - p[0]) * (q[2] - p[2])) / 2; }, 0);
+  assert.ok(Math.abs(planArea - 72) < 0.01, `plan ${planArea}`);
+  assert.equal(r.pands.length, r.surfaces.length);
+});
