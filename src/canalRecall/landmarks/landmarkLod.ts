@@ -187,9 +187,11 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long
  * boxes under tiled roofs: their lod2 keeps the block at 800 triangles, where the 1,500 cap left ~27 KB each and the
- * whole-block lanes of 2026-12-06 pushed the set average over its 14 KB budget.
+ * whole-block lanes of 2026-12-06 pushed the set average over its 14 KB budget. 600 since 2026-12-07: at 800 the
+ * 77 block models averaged 17.2 KB and took the set to 13.88 KB with each new block raising it; at 600 a block sits
+ * near the average, so more of them no longer push it toward the budget.
  */
-export const LOD2_BLOCK_MAX_TRIANGLES = 800;
+export const LOD2_BLOCK_MAX_TRIANGLES = 600;
 export const LOD2_BLOCK_MIN_PANDS = 6;
 const BAG_PAND = /^(NL\.IMBAG\.Pand\.)?\d{16}$/;
 /** The lod2 triangle cap for a model with these suppressOsmIds. */
