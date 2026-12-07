@@ -8534,5 +8534,44 @@
    "triangles": 800,
    "cap": 800
   }
+ },
+ "epen-krusemanstraat": {
+  "sourceHash": "e24354916abbd9e3",
+  "buildVersion": 2,
+  "bytes": 92056,
+  "triangles": 5970,
+  "lod2": {
+   "sourceHash": "e24354916abbd9e3",
+   "buildVersion": 6,
+   "bytes": 16228,
+   "triangles": 797,
+   "cap": 800
+  }
+ },
+ "epen-bertelmanstraat": {
+  "sourceHash": "91a16f1f9854817a",
+  "buildVersion": 2,
+  "bytes": 73232,
+  "triangles": 4511,
+  "lod2": {
+   "sourceHash": "91a16f1f9854817a",
+   "buildVersion": 6,
+   "bytes": 15672,
+   "triangles": 798,
+   "cap": 800
+  }
+ },
+ "epen-bertelmanplein": {
+  "sourceHash": "d1f6325265f56570",
+  "buildVersion": 2,
+  "bytes": 95380,
+  "triangles": 6208,
+  "lod2": {
+   "sourceHash": "d1f6325265f56570",
+   "buildVersion": 6,
+   "bytes": 16600,
+   "triangles": 799,
+   "cap": 800
+  }
  }
 }
