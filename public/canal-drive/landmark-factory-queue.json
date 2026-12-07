@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T04:07:30.236Z",
+ "generatedAt": "2026-12-07T05:09:53.716Z",
  "method": "factory-queue.ts: landmark-backlog pending building|review (by queueRank), then dominant-building-backlog by rideVisibility.score; pands drawn by covers.json, the ordinary catalogue, manualCatalogue suppress ids or building-type instances left out; authored recipes keep their house",
  "items": [
   {
