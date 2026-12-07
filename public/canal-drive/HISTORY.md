@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Round 10: Van Epen's Diamantbuurt, Gratama's H.A.G.A. complex, Stuyt's Jozef Israëlskade (2026-12-07)
+
+- **diamantbuurt-{amsteldijk,smaragdstraat,granaatstraat,israelskade}** (J.C. van Epen, 1922–25, 90 pands)
+  - Modelled: the corbelled twin-drum stair crowns, the twin stair lights and the hexagon landing lights.
+  - The first in-game capture showed grey-beige walls and salmon roof shards, so the release was held. The cause was missing material-slot-tags entries: the city look pulled the palette into its own range. With the tags added, the brick is brown and the roofs are coloured by tilt.
+  - No What's New note yet: the roofs are still 3DBAG pieces and read as notched grey slabs. A hand roof per wing is next.
+- **sportstraat-gratama-* and theseusstraat-gratama-*** (J. Gratama, H.A.G.A., gemeentelijk monument 222149, 86 pands): the outer ring, the inner streets with pantile roofs, and the gate buildings with oriels. Sheds and passages are suppressed.
+- **stuyt-israelskade, -noord; stuyt-hilligaert-noord, -zuid** (J. Stuyt, 1923, 58 pands)
+  - Modelled: canted bays, portieken, oval stair lights, the balcony stack over the gate, and the corner towers.
+  - On the Van Gogh fronts, two walls are drawn plain. The openings gate's `clusterWalls` seeds a plane from a 3DBAG stub about a degree off true (`PLAIN_HOLDOUTS`).
+- **Kit**
+  - Party walls: the uncovered stretch is kept (Stuyt's `unbacked`/`clipWall`) unless the gaps total 0.3 m or less (the Diamantbuurt rule).
+  - `LOD2_MAX_TRIANGLES_BY_ID` (700) sits beside `lod2CapFor`.
+  - `roofFor`/`shellWallFor` in hand-block-kit.
+  - All 36 block models rebuild byte-identical after the three merges.
+- **Integrator tool**: `slot-union.py` dropped top-level palettes and one-line `'id': PALETTE,` entries. It lost STUYT_TAGS until fixed.
+
 ## Round 9: the Coöperatiehof outer block; smaller lod2 stand-ins for housing blocks (2026-12-06)
 
 - **cooperatiehof-{noord,west,oost}** (P.L. Kramer, 1925–28, rijksmonument 527804, 39 pands)

@@ -409,7 +409,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - Gratama Olympiakade/Sportstraat (lane blocks-gratama-olympia-20261206), Van Epen Diamantbuurt (blocks-epen-diamant-20261206, done, merging), Stuyt Jozef Israëlskade (blocks-stuyt-israels-20261206).
+  - Diamantbuurt hand roofs (next): one clean roof per wing in place of the 3DBAG pieces. The What's New note waits for it.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
@@ -420,6 +420,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **van-hallstraat:**
   - The diaper pattern on the stair gables is missing.
   - The E/W middles and three of the corners use the generic grid.
+- **stuyt-*:** two plain walls (PLAIN_HOLDOUTS); the zigzag header band is flat; the doors on zuid's narrow risalits are missing.
+- **Openings gate:** `clusterWalls` seeds a plane from its first triangle without a distance check, so a tilted 3DBAG stub splits a wall (Stuyt, 2026-12-07).
 - **De Bazel blocks (blok-c, van-hallstraat):** in game light the brick reads pink-salmon; the photos show darker brown brick. Retint it and check from the riding camera, not only the sheet.
 - **cooperatiehof:** in game the roofs read bright red; the photo shows dark brown-red tiles.
 - **Explorer index:** 362 of 384 KB after shortening ordinary names (2026-12-06). The next ~100 models fill it, so drop `glbUrl`/`lodUrl` when they are `models/<id>.glb` before that.
