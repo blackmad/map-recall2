@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-07T07:15:48.310Z",
+ "generatedAt": "2026-12-07T08:09:08.827Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 827,
+ "headline": 831,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 683,
-   "counts": 669,
+   "models": 687,
+   "counts": 673,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 755,
+  "legacy-gallery": 759,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11162,6 +11162,91 @@
     "0363100012138655",
     "0363100012111550",
     "0363100012146704"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hamers-israelskade",
+   "name": "Hamers block, Jozef Israëlskade",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012062316",
+    "0363100012070355",
+    "0363100012077594",
+    "0363100012080354",
+    "0363100012080811",
+    "0363100012083134",
+    "0363100012087734",
+    "0363100012091392",
+    "0363100012095792",
+    "0363100012107628",
+    "0363100012137130",
+    "0363100012148597",
+    "0363100012155157"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hamers-granaatstraat",
+   "name": "Hamers block, Granaatstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012109009",
+    "0363100012151054",
+    "0363100012070920",
+    "0363100012068711",
+    "0363100012064995",
+    "0363100012128387",
+    "0363100012119438",
+    "0363100012098036",
+    "0363100012090310",
+    "0363100012061638",
+    "0363100012063366",
+    "0363100012115881"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hamers-jan-lievensstraat",
+   "name": "Hamers block, Jan Lievensstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012073881",
+    "0363100012077366",
+    "0363100012082163",
+    "0363100012114655"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:hamers-diamantstraat",
+   "name": "Hamers block, Diamantstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012133267",
+    "0363100012097139",
+    "0363100012132982",
+    "0363100012147743"
    ],
    "namedPoi": true,
    "rideVisible": false,
