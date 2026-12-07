@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Round 13: Kuipers & Ingwersen's Veerstraat and Talmastraat blocks (2026-12-07)
+
+- **kuipers-{vaartstraat,vlietstraat}** (1914, municipal register 222106, 30 pands): round-arched portieken with oval stair lights, red-and-white shutters on alternate houses, white dormer rows, and stepped gables on the roof houses.
+- **kuipers-{lutmastraat,talmastraat}** (1922, 40 pands): raised corner blocks with paired canted oriels on corbels over wide portieken, sawtooth crests, and a slate mansard storey with attic lights.
+- **Kit**
+  - `canted-bay-kit` `BayWindowRow.out`.
+  - A merge had left `block-complex-prepare` pushing `surfacePand` twice per surface; fixed.
+- **Merge**: `keepboth.sh` duplicated the `quantizePosition:16` line, and the two id lists were unioned by hand. All block GLBs rebuild byte-identical.
+
 ## Round 12: Gulden & Geldmaker's De Pijp blocks (2026-12-07)
 
 - **gulden-{helst,mesdag}-{noord,zuid}** (Z.D.J.W. Gulden and M. Geldmaker, 1922, gemeentelijk monument 222012, 57 pands): each block is split into two L-shaped parts.

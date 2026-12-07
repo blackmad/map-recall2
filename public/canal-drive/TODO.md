@@ -409,7 +409,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The tall west front starts about 6 m further north than in the photo; the crop and the sheet camera disagree.
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
-  - Kuipers & Ingwersen Veerstraat and Talmastraat (lane blocks-kuipers-rivieren-20261207).
+  - (none in flight; next candidates: `_integrator-tools/block-complexes-ranked-20261206.json`)
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
@@ -420,6 +420,11 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **van-hallstraat:**
   - The diaper pattern on the stair gables is missing.
   - The E/W middles and three of the corners use the generic grid.
+- **kuipers-*:**
+  - Talmastraat: from above, the slate mansard band reads as a plain slab along most of the front, with attic lights only at the far end. The mansard slope itself is not drawn (3DBAG gives a vertical wall).
+  - Veer: the bell gables are drawn stepped and the corner oriel is flat.
+  - Lutmastraat has five openings left out at a 10 cm run seam (`GATE_HOLDOUTS`).
+- **check:glb-openings:** lanes report 28 stale allow-list entries (oba-oosterdok, delamar, scheepvaarthuis…). Lower them with `--write` in an integration round.
 - **gulden-*:** a row of white trim floats along the court-side mansard of gulden-helst (dormer or gutter not seated). The oriels stand down to the ground as 3DBAG shells, and the portiek reveals are square where the register says canted.
 - **diamantbuurt:** in game the walls read light tan, but the photos show brown brick; retint from the riding camera. The flat decks read as broad bright-grey slabs from above. The roofs have no dormers, and the corner pavilions sit on the common roof line.
 - **stuyt-*:** two plain walls (PLAIN_HOLDOUTS); the zigzag header band is flat; the doors on zuid's narrow risalits are missing.
