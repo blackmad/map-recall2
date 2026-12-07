@@ -1260,6 +1260,14 @@ export interface PaletteIntent {
    * frame keeps `frame`. Absent = the bars take the frame colour, byte-identical.
    */
   sash?: string;
+  /**
+   * Measured pitched-roof colour, `#rrggbb` (Hasebroekstraat 90-98, lane gap-colours-20261207: the kit's red-tile classes
+   * drew unmeasured, and the look lifts an unmeasured pantile to L 0.38-0.50, a bright orange beside the measured roofs
+   * of the neighbouring landmark block). The tiled roof meshes (the steep and low classes, not the flat class) take this
+   * colour and export `tintSource: measured`, so the look draws it as given (oudWest.ts `markRoofTint`). Absent = the
+   * kit's roof classes, byte-identical.
+   */
+  roofTint?: string;
   /** Large tier only: the glazing colour (default the kit's dark glass `#2a3a42`); measured from the photo by `measure.ts`. */
   glass?: string;
   /** Glass-block band colour measured on the strip (`awning.glassBlocks`): the band is exported as its own measured glass material. */
@@ -2407,7 +2415,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
   if (intent?.roof?.evidence !== undefined && typeof intent.roof.evidence !== 'string') problems.push('roof.evidence: a string (what on the photo shows the roof form)');
   if (intent?.roof && Object.keys(intent.roof).some(k => !['material', 'source', 'form', 'pitchDeg', 'rise', 'rearPitchDeg', 'crossGables', 'hip', 'rakeClear', 'squareSaddle', 'stepWeld', 'dormerFloor', 'evidence'].includes(k))) problems.push(`roof: unknown field ${Object.keys(intent.roof).filter(k => !['material', 'source', 'form', 'pitchDeg', 'rise', 'rearPitchDeg', 'crossGables', 'hip', 'rakeClear', 'squareSaddle', 'stepWeld', 'dormerFloor', 'evidence'].includes(k)).join(', ')}`);
   for (const k of ['brick', 'frame', 'door'] as const) colour(intent?.palette?.[k], `palette.${k}`);
-  for (const k of ['shutters', 'stone', 'band', 'cornice', 'glassBlock', 'sash'] as const) if (intent?.palette?.[k] !== undefined) colour(intent.palette[k], `palette.${k}`);
+  for (const k of ['shutters', 'stone', 'band', 'cornice', 'glassBlock', 'sash', 'roofTint'] as const) if (intent?.palette?.[k] !== undefined) colour(intent.palette[k], `palette.${k}`);
   if (intent?.palette?.wallMaterial !== undefined) oneOf(intent.palette.wallMaterial, WALL_MATERIALS, 'palette.wallMaterial');
   if (intent?.palette?.corniceAs !== undefined) oneOf(intent.palette.corniceAs, ['stone'], 'palette.corniceAs');
   if (intent?.palette?.stoneMaterial !== undefined) oneOf(intent.palette.stoneMaterial, ['painted'], 'palette.stoneMaterial');

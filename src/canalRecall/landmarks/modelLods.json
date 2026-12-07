@@ -8080,12 +8080,12 @@
   }
  },
  "zaandammerplein-blok-c-dijk": {
-  "sourceHash": "a63b40dee2de600c",
+  "sourceHash": "0ec33a51295198a3",
   "buildVersion": 2,
   "bytes": 101668,
   "triangles": 6465,
   "lod2": {
-   "sourceHash": "a63b40dee2de600c",
+   "sourceHash": "0ec33a51295198a3",
    "buildVersion": 6,
    "bytes": 15168,
    "triangles": 549,
@@ -8093,12 +8093,12 @@
   }
  },
  "zaandammerplein-blok-c-houtrijk": {
-  "sourceHash": "656637cb1419df25",
+  "sourceHash": "1a28f19f4d54f7f5",
   "buildVersion": 2,
   "bytes": 106568,
   "triangles": 6640,
   "lod2": {
-   "sourceHash": "656637cb1419df25",
+   "sourceHash": "1a28f19f4d54f7f5",
    "buildVersion": 6,
    "bytes": 15180,
    "triangles": 536,
@@ -8106,12 +8106,12 @@
   }
  },
  "van-hallstraat-west": {
-  "sourceHash": "6445d3ba314c58df",
+  "sourceHash": "5b42882356fb17a8",
   "buildVersion": 2,
   "bytes": 59284,
   "triangles": 3788,
   "lod2": {
-   "sourceHash": "6445d3ba314c58df",
+   "sourceHash": "5b42882356fb17a8",
    "buildVersion": 6,
    "bytes": 14272,
    "triangles": 599,
@@ -8119,36 +8119,36 @@
   }
  },
  "van-hallstraat-zuid": {
-  "sourceHash": "58728c6d0b5d5305",
+  "sourceHash": "b7181604e57f4177",
   "buildVersion": 2,
   "bytes": 68256,
   "triangles": 4342,
   "lod2": {
-   "sourceHash": "58728c6d0b5d5305",
+   "sourceHash": "b7181604e57f4177",
    "buildVersion": 6,
    "bytes": 30884,
    "triangles": 1500
   }
  },
  "van-hallstraat-oost": {
-  "sourceHash": "54cb9eaa97a75254",
+  "sourceHash": "b89a28f07a22d2be",
   "buildVersion": 2,
   "bytes": 42372,
   "triangles": 2406,
   "lod2": {
-   "sourceHash": "54cb9eaa97a75254",
+   "sourceHash": "b89a28f07a22d2be",
    "buildVersion": 6,
    "bytes": 24128,
    "triangles": 1125
   }
  },
  "van-hallstraat-noord": {
-  "sourceHash": "bff3a90fe5bec336",
+  "sourceHash": "d9a53131be6c945b",
   "buildVersion": 2,
   "bytes": 49180,
   "triangles": 2946,
   "lod2": {
-   "sourceHash": "bff3a90fe5bec336",
+   "sourceHash": "d9a53131be6c945b",
    "buildVersion": 6,
    "bytes": 28720,
    "triangles": 1461
@@ -8220,12 +8220,12 @@
   }
  },
  "cooperatiehof": {
-  "sourceHash": "cb77626dd4d48408",
+  "sourceHash": "018f53e17ac65a2d",
   "buildVersion": 2,
   "bytes": 56448,
   "triangles": 3479,
   "lod2": {
-   "sourceHash": "cb77626dd4d48408",
+   "sourceHash": "018f53e17ac65a2d",
    "buildVersion": 6,
    "bytes": 14920,
    "triangles": 599,
@@ -8272,12 +8272,12 @@
   }
  },
  "diamantbuurt-granaatstraat": {
-  "sourceHash": "9de279763ad6e86c",
+  "sourceHash": "6031027161b581bf",
   "buildVersion": 2,
   "bytes": 91332,
   "triangles": 5841,
   "lod2": {
-   "sourceHash": "9de279763ad6e86c",
+   "sourceHash": "6031027161b581bf",
    "buildVersion": 6,
    "bytes": 15884,
    "triangles": 570,
@@ -8285,12 +8285,12 @@
   }
  },
  "diamantbuurt-israelskade": {
-  "sourceHash": "619db4a01baf0eaa",
+  "sourceHash": "331c8da50ea8cf8e",
   "buildVersion": 2,
   "bytes": 81164,
   "triangles": 5079,
   "lod2": {
-   "sourceHash": "619db4a01baf0eaa",
+   "sourceHash": "331c8da50ea8cf8e",
    "buildVersion": 6,
    "bytes": 13920,
    "triangles": 600,
@@ -8298,12 +8298,12 @@
   }
  },
  "diamantbuurt-amsteldijk": {
-  "sourceHash": "8117c0cad7e7f100",
+  "sourceHash": "ae32e91f18081131",
   "buildVersion": 2,
   "bytes": 160636,
   "triangles": 11743,
   "lod2": {
-   "sourceHash": "8117c0cad7e7f100",
+   "sourceHash": "ae32e91f18081131",
    "buildVersion": 6,
    "bytes": 18036,
    "triangles": 729,
@@ -8311,12 +8311,12 @@
   }
  },
  "diamantbuurt-smaragdstraat": {
-  "sourceHash": "e3f7a2f231766437",
+  "sourceHash": "b5d34c6b35f9a48c",
   "buildVersion": 2,
   "bytes": 109228,
   "triangles": 7483,
   "lod2": {
-   "sourceHash": "e3f7a2f231766437",
+   "sourceHash": "b5d34c6b35f9a48c",
    "buildVersion": 6,
    "bytes": 16628,
    "triangles": 659,
@@ -8584,12 +8584,12 @@
   }
  },
  "gulden-aurikel-zuid": {
-  "sourceHash": "c162afb1e613e021",
+  "sourceHash": "52842e9914e64509",
   "buildVersion": 2,
   "bytes": 138944,
   "triangles": 9413,
   "lod2": {
-   "sourceHash": "c162afb1e613e021",
+   "sourceHash": "52842e9914e64509",
    "buildVersion": 6,
    "bytes": 18020,
    "triangles": 647,
@@ -8597,12 +8597,12 @@
   }
  },
  "gulden-aurikel-noord": {
-  "sourceHash": "06d6dc6dd06199c8",
+  "sourceHash": "d912e3c0ec018cff",
   "buildVersion": 2,
   "bytes": 147300,
   "triangles": 9849,
   "lod2": {
-   "sourceHash": "06d6dc6dd06199c8",
+   "sourceHash": "d912e3c0ec018cff",
    "buildVersion": 6,
    "bytes": 18804,
    "triangles": 690,
@@ -8610,12 +8610,12 @@
   }
  },
  "gulden-nigellestraat": {
-  "sourceHash": "10441c2a1d4b3b24",
+  "sourceHash": "58b4a0b884865c01",
   "buildVersion": 2,
   "bytes": 109904,
   "triangles": 7071,
   "lod2": {
-   "sourceHash": "10441c2a1d4b3b24",
+   "sourceHash": "58b4a0b884865c01",
    "buildVersion": 6,
    "bytes": 73780,
    "triangles": 3992,
@@ -8830,12 +8830,12 @@
   }
  },
  "hamers-israelskade": {
-  "sourceHash": "95ce7ba968291ca5",
+  "sourceHash": "491b2dfbd50f1457",
   "buildVersion": 2,
   "bytes": 79240,
   "triangles": 4892,
   "lod2": {
-   "sourceHash": "95ce7ba968291ca5",
+   "sourceHash": "491b2dfbd50f1457",
    "buildVersion": 6,
    "bytes": 14568,
    "triangles": 589,
@@ -8843,12 +8843,12 @@
   }
  },
  "hamers-granaatstraat": {
-  "sourceHash": "cd83b6171e0fd693",
+  "sourceHash": "4f7d06a2dd3738cb",
   "buildVersion": 2,
   "bytes": 75408,
   "triangles": 4751,
   "lod2": {
-   "sourceHash": "cd83b6171e0fd693",
+   "sourceHash": "4f7d06a2dd3738cb",
    "buildVersion": 6,
    "bytes": 12976,
    "triangles": 595,
@@ -8856,36 +8856,36 @@
   }
  },
  "hamers-jan-lievensstraat": {
-  "sourceHash": "da5e173939ef412e",
+  "sourceHash": "17518109807a7773",
   "buildVersion": 2,
   "bytes": 32412,
   "triangles": 1493,
   "lod2": {
-   "sourceHash": "da5e173939ef412e",
+   "sourceHash": "17518109807a7773",
    "buildVersion": 6,
    "bytes": 14900,
    "triangles": 665
   }
  },
  "hamers-diamantstraat": {
-  "sourceHash": "aecc3d9ca7705166",
+  "sourceHash": "e80c029d863cb96f",
   "buildVersion": 2,
   "bytes": 32520,
   "triangles": 1470,
   "lod2": {
-   "sourceHash": "aecc3d9ca7705166",
+   "sourceHash": "e80c029d863cb96f",
    "buildVersion": 6,
    "bytes": 14976,
    "triangles": 646
   }
  },
  "leliman-tugela-west": {
-  "sourceHash": "c04c95b10ccc55d7",
+  "sourceHash": "f81a966b53569c0b",
   "buildVersion": 2,
   "bytes": 75908,
   "triangles": 4571,
   "lod2": {
-   "sourceHash": "c04c95b10ccc55d7",
+   "sourceHash": "f81a966b53569c0b",
    "buildVersion": 6,
    "bytes": 15612,
    "triangles": 600,
@@ -8893,12 +8893,12 @@
   }
  },
  "leliman-tugela-oost": {
-  "sourceHash": "afd8994284e89fe7",
+  "sourceHash": "7628a840392dbac7",
   "buildVersion": 2,
   "bytes": 92032,
   "triangles": 5631,
   "lod2": {
-   "sourceHash": "afd8994284e89fe7",
+   "sourceHash": "7628a840392dbac7",
    "buildVersion": 6,
    "bytes": 15384,
    "triangles": 599,
@@ -8906,12 +8906,12 @@
   }
  },
  "epen-roelof-hartstraat": {
-  "sourceHash": "de84f944425eada4",
+  "sourceHash": "7207a1b02416e249",
   "buildVersion": 2,
   "bytes": 65920,
   "triangles": 4419,
   "lod2": {
-   "sourceHash": "de84f944425eada4",
+   "sourceHash": "7207a1b02416e249",
    "buildVersion": 6,
    "bytes": 12308,
    "triangles": 600,
@@ -8919,12 +8919,12 @@
   }
  },
  "epen-hobbemakade": {
-  "sourceHash": "c05179d83d78166b",
+  "sourceHash": "5d675528d17bf6c7",
   "buildVersion": 2,
   "bytes": 74748,
   "triangles": 4868,
   "lod2": {
-   "sourceHash": "c05179d83d78166b",
+   "sourceHash": "5d675528d17bf6c7",
    "buildVersion": 6,
    "bytes": 12368,
    "triangles": 599,
@@ -8932,12 +8932,12 @@
   }
  },
  "epen-gerard-terborgstraat": {
-  "sourceHash": "302a768ce9284304",
+  "sourceHash": "e18a2879319465c5",
   "buildVersion": 2,
   "bytes": 79632,
   "triangles": 5135,
   "lod2": {
-   "sourceHash": "302a768ce9284304",
+   "sourceHash": "e18a2879319465c5",
    "buildVersion": 6,
    "bytes": 12772,
    "triangles": 585,
