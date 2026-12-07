@@ -1,3 +1,17 @@
+/** Lane blocks-walenkamp-meeuwenlaan-20261207: H.J.M. Walenkamp's Vogelbuurt complex (ordekaart 14002, 1921), one palette for
+ * the three parts. The 2025 crops carry a strong cyan cast (the cream oriels read #b7cbba on w01-243); brick measured there
+ * and corrected by the cream, against the 2018 overcast crop (w03-77) and the 2020 sunlit one (w05-77). */
+const WALENKAMP_MEEUWEN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#8a5d4c', why: 'the red-brown brick: w01-243 piers #867b72 (cast; #ac8b83 corrected by the cream oriel), w03-77 2018 overcast #584741, w05-77 2020 sunlit #cf9f7e'},
+  stone: {slot: 'stucco', measured: '#ebe6d6', why: 'the white eaves box and brackets, bargeboards, boarded gable tops, dormers and cream oriels (w01-243 oriel #b7cbba under the cast)'},
+  frame: {slot: 'frame', measured: '#ebe6d6', why: 'the cream-white window and door frames'},
+  green: {slot: 'door', measured: '#34503f', why: 'the dark green doors (w01-243 #5b7578 under the cast)'},
+  red: {slot: 'roofTile', measured: '#57524f', why: 'the dark grey pantile roofs (w01-243 #6f797a, w08-243 #6d7777 under the cast; w03-77 2018 #645d66)'},
+  pink: {slot: 'accent', measured: '#b0573c', why: 'the orange-red brick courses (w05-77, w01-243)'},
+  concrete: {slot: 'stucco', measured: '#e3d9bf', why: 'the cream lintel over each door group (w01-243, w03-77)'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: flat roof decks behind the slopes'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-noorlander-hasebroek-20261207: W. Noorlander's Kinkerbuurt block (ordekaart 15511, 1915), one palette for
  * both parts. Brick read off the brief crops: the 2025 overcast crops read cool (#5c6467, w02-298), the 2024 leaf-off alt warm
  * (#6f5c42, w02-159.alt) and the sunlit 2018 crop lighter (#846e64, tmp-sw w01-159); drawn as the dark purple-brown between. */
@@ -844,6 +858,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'noorlander-bellamystraat': NOORLANDER_TAGS,
   'noorlander-hasebroekstraat': NOORLANDER_TAGS,
+  'walenkamp-meeuwenlaan': WALENKAMP_MEEUWEN_TAGS,
+  'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
+  'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,

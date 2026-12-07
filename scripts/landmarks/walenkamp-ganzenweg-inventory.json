@@ -1,0 +1,235 @@
+{
+ "schemaVersion": 1,
+ "id": "walenkamp-ganzenweg",
+ "pand": "0363100012065494",
+ "brief": "scripts/landmarks/walenkamp-ganzenweg-brief.md",
+ "signature": [
+  "wm-gables",
+  "wm-oriels",
+  "wm-eaves",
+  "wm-doors",
+  "wm-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-243",
+   "bearing": 243,
+   "lengthM": 17.2,
+   "centre": [
+    4.918746,
+    52.3859895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01481",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "wm-gables",
+     "kind": "other",
+     "where": "steep wall gables in pairs rising through the eaves: deep white bargeboards with a kicked foot, the top boarded white, a short white post at the apex",
+     "approxSizeM": [
+      3.8,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "3DBAG gable triangles kept; per gable two 0.3 m white bargeboards from a kicked foot 0.35 m past the wall to the apex, a white boarded triangle over the gable window, a white post 1.25 m at the apex"
+    },
+    {
+     "id": "wm-gablewin",
+     "kind": "window-shape",
+     "where": "a two-light window in the brick of each gable under the boarding",
+     "approxSizeM": [
+      1.3,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "glass, frame and mullion slabs on the gable plane 7.75-8.75 m, where the triangle holds them"
+    },
+    {
+     "id": "wm-oriels",
+     "kind": "other",
+     "where": "cream canted wooden oriels on the first floor under the gables, panelled below the glass, on two curved brackets, a zinc-capped cornice",
+     "approxSizeM": [
+      2.3,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "cantedBayOn 2.3 m base, 1.4 m front, 0.6 m out, body 3.15-6.15 m, two lights in front and one per side, a white cornice band, two quarter-curved white brackets square to the wall"
+    },
+    {
+     "id": "wm-eaves",
+     "kind": "other",
+     "where": "a white boxed eaves on close white brackets at 7.55 m, cut by the gables",
+     "approxSizeM": [
+      70,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "a white box 0.32 m deep 0.55 m out on every street piece, brackets every 0.55 m, cut 0.25 m clear of each gable"
+    },
+    {
+     "id": "wm-doors",
+     "kind": "other",
+     "where": "groups of four dark green doors with top lights under one cream lintel (two flats per house), a narrow window over each pair",
+     "approxSizeM": [
+      3.8,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "four 0.78 m openings set in 0.22 m with a dark green back and a transom bar, a cream lintel 0.3 m tall across the group; the door panels and glazing not drawn"
+    },
+    {
+     "id": "wm-windows",
+     "kind": "window-shape",
+     "where": "white three-light windows ground and first floor with small-paned top lights, narrow single windows over the doors",
+     "approxSizeM": [
+      2.1,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "openings set in 0.2 m with white frames, two mullions and a transom bar 0.55 m under the head; the small panes of the top lights not drawn"
+    },
+    {
+     "id": "wm-dormers",
+     "kind": "other",
+     "where": "white dormers on the pantile slopes, two lights over each door group, four over the window pairs, one on the Kievitstraat",
+     "approxSizeM": [
+      2.0,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "stripDormer: white front, cheeks and flat cap, 0.62 m lights, placed where the roof slope holds them"
+    },
+    {
+     "id": "wm-courses",
+     "kind": "other",
+     "where": "orange-red brick courses at 3.35, 4.2, 6.45 and 6.95 m",
+     "approxSizeM": [
+      70,
+      0.07
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "orange bands 7 cm tall, 2 cm proud along every street line"
+    },
+    {
+     "id": "wm-chimneys",
+     "kind": "other",
+     "where": "pairs of brick chimney stacks on the ridge",
+     "approxSizeM": [
+      0.6,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "how": "a brick stack with a white cap on the ridge over each door group"
+    },
+    {
+     "id": "wm-lamps",
+     "kind": "lamp",
+     "where": "iron wall brackets for the street lamps between the houses",
+     "approxSizeM": [
+      1.6,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin iron rods, under a pixel at riding distance"
+     }
+    },
+    {
+     "id": "wm-pipes",
+     "kind": "other",
+     "where": "grey downpipes from the eaves at the gables",
+     "approxSizeM": [
+      0.1,
+      7.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_01481",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm pipes against the brick"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-63",
+   "bearing": 63,
+   "lengthM": 11.4,
+   "centre": [
+    4.9188773,
+    52.3860006
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002578_pano_0001_001762",
+   "capturedAt": "2022-05-12",
+   "checked": true,
+   "items": [],
+   "note": "the same module as w01-243 (gables, oriels, eaves, door groups, dormers); positions read into the builder LAYOUTS where the crop is legible"
+  },
+  {
+   "tag": "w03-332",
+   "bearing": 332,
+   "lengthM": 7.2,
+   "centre": [
+    4.9187335,
+    52.3860735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01499",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [],
+   "note": "the same module as w01-243 (gables, oriels, eaves, door groups, dormers); positions read into the builder LAYOUTS where the crop is legible"
+  },
+  {
+   "tag": "w04-80",
+   "bearing": 80,
+   "lengthM": 5.3,
+   "centre": [
+    4.918921,
+    52.3861195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01674",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [],
+   "note": "the same module as w01-243 (gables, oriels, eaves, door groups, dormers); positions read into the builder LAYOUTS where the crop is legible"
+  },
+  {
+   "tag": "w05-152",
+   "bearing": 152,
+   "lengthM": 4.7,
+   "centre": [
+    4.9188688,
+    52.3860561
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000500_pano_0000_000284",
+   "capturedAt": "2020-09-16",
+   "checked": true,
+   "items": [],
+   "note": "the same module as w01-243 (gables, oriels, eaves, door groups, dormers); positions read into the builder LAYOUTS where the crop is legible"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

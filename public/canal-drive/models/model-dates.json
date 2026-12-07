@@ -10550,6 +10550,21 @@
       "updatedAt": "2026-12-07T09:16:21.625Z",
       "version": "a730d2fb627f2ef8",
       "dateSource": "asset-update"
+    },
+    "walenkamp-ganzenweg": {
+      "updatedAt": "2026-12-07T13:29:03.317Z",
+      "version": "814ed17637fa81b6",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-meeuwenlaan": {
+      "updatedAt": "2026-12-07T13:29:03.126Z",
+      "version": "e19200286c18096a",
+      "dateSource": "asset-update"
+    },
+    "walenkamp-mezenstraat": {
+      "updatedAt": "2026-12-07T13:29:03.263Z",
+      "version": "ab3fc0d5ab16404d",
+      "dateSource": "asset-update"
     }
   }
 }
