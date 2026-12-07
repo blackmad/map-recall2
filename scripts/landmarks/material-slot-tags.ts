@@ -99,7 +99,7 @@ const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
  * five fronts. The 2025 crops share Stuyt's cyan cast next door (white frames #aec9cc): brick #958f86-#a0948a neutral (mortar
  * excluded), drawn red-brown at that lightness a shade under Stuyt's. */
 const LIPPITS_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#8e7368', why: 'the red-brown brick (lippits-israelskade w02-185/w03-185, lippits-ruysdaelkade w06-275: #958f86-#a0948a neutral, cast-corrected warm)'},
+  brick: {slot: 'brick', measured: '#846659', why: 'the red-brown brick (lippits-israelskade w02-185/w03-185, lippits-ruysdaelkade w06-275: #958f86-#a0948a neutral, cast-corrected warm); first tint #8e7368 read pink-salmon in the ?engine=own frame beside the photos, darkened'},
   greyBrick: {slot: 'brick', measured: '#5e4a42', why: 'the darker patterned brick band under the eaves'},
   concrete: {slot: 'stone', measured: '#a7a59d', why: 'the concrete portiek platform and oriel sill bands'},
   frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window, door and stair-light frames'},

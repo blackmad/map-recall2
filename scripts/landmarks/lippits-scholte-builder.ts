@@ -185,7 +185,11 @@ function front(st: Style, i: number, e: Run, axes: number[], ends: [boolean, boo
     const s = L / 2;
     for (const y of [st.ground, ...st.rows]) putWin(s, Math.min(1.0, L - 0.4), y, WIN({cols: 1}));
   }
-  extras.push((b, F) => {
+  // inner street: the 3DBAG walls stop at many heights (stair risalits, dormer cheeks, steps of 0.5-1.5 m between runs); a box on
+  // each run's own top read as white crenellations in game (2026-12-07 frame). The eaves box goes on the main eaves line
+  // (9.2-10.1 m) and the four-storey corners (12.2 m and up) only.
+  const eavesHere = st.name === 'outer' || (top >= 9.2 && top <= 10.1) || top >= 12.2;
+  if (eavesHere) extras.push((b, F) => {
     longBand(b, F, 0.02, L - 0.02, top - 0.75, top - 0.4, 0.1, C.band);  // the patterned brick band under the eaves (10 cm proud: at 5 cm it lay in the plane of a duplicate 3DBAG wall 5 cm ahead, Van Hilligaertstraat 4)
     longBand(b, F, 0.02, L - 0.02, top - 0.4, top + 0.04, 0.7, C.eaves);  // the deep white eaves box
   });

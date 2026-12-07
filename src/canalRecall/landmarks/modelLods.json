@@ -8614,12 +8614,12 @@
   }
  },
  "lippits-israelskade": {
-  "sourceHash": "20ee02aba4b5d136",
+  "sourceHash": "fbcd20245d98952a",
   "buildVersion": 2,
-  "bytes": 80636,
+  "bytes": 80640,
   "triangles": 5401,
   "lod2": {
-   "sourceHash": "20ee02aba4b5d136",
+   "sourceHash": "fbcd20245d98952a",
    "buildVersion": 6,
    "bytes": 15612,
    "triangles": 799,
@@ -8627,12 +8627,12 @@
   }
  },
  "lippits-ruysdaelkade": {
-  "sourceHash": "d4781089028ef7a2",
+  "sourceHash": "c23bab501714857e",
   "buildVersion": 2,
-  "bytes": 79628,
+  "bytes": 79632,
   "triangles": 5141,
   "lod2": {
-   "sourceHash": "d4781089028ef7a2",
+   "sourceHash": "c23bab501714857e",
    "buildVersion": 6,
    "bytes": 16344,
    "triangles": 800,
@@ -8640,12 +8640,12 @@
   }
  },
  "lippits-hilligaert": {
-  "sourceHash": "bae62f7b67880f8d",
+  "sourceHash": "398402cfa9c1c769",
   "buildVersion": 2,
-  "bytes": 101756,
+  "bytes": 101760,
   "triangles": 7114,
   "lod2": {
-   "sourceHash": "bae62f7b67880f8d",
+   "sourceHash": "398402cfa9c1c769",
    "buildVersion": 6,
    "bytes": 15256,
    "triangles": 798,
@@ -8653,12 +8653,12 @@
   }
  },
  "lippits-vangogh-noord": {
-  "sourceHash": "e8d59ce00766e551",
+  "sourceHash": "037730a6b76d987b",
   "buildVersion": 2,
-  "bytes": 65352,
-  "triangles": 4146,
+  "bytes": 64536,
+  "triangles": 4102,
   "lod2": {
-   "sourceHash": "e8d59ce00766e551",
+   "sourceHash": "037730a6b76d987b",
    "buildVersion": 6,
    "bytes": 15780,
    "triangles": 797,
@@ -8666,14 +8666,14 @@
   }
  },
  "lippits-vangogh-zuid": {
-  "sourceHash": "1c0ebfcbfe20d5f6",
+  "sourceHash": "1eb9956013219bb4",
   "buildVersion": 2,
-  "bytes": 83796,
-  "triangles": 5671,
+  "bytes": 83000,
+  "triangles": 5627,
   "lod2": {
-   "sourceHash": "1c0ebfcbfe20d5f6",
+   "sourceHash": "1eb9956013219bb4",
    "buildVersion": 6,
-   "bytes": 17372,
+   "bytes": 17360,
    "triangles": 798,
    "cap": 800
   }
