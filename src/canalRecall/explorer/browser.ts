@@ -17,7 +17,7 @@ import {
   asksForLook, cellLabel, findLook, groupKitKeys, lookPath, useMatchesRef, kitKeyLabel, lookReportOptions, looksIn, lookSummary, nearestLook, slugify,
   type ExplorerLooks, type ExplorerRecipePands, type LookBuurt, type LookRecipe, type LookUse, type Swatch,
 } from './looks';
-import { ELSEWHERE, type ExplorerIndex, type ExplorerKind, type ExplorerModel, type LngLat } from './types';
+import { ELSEWHERE, expandIndex, type ExplorerIndex, type ExplorerKind, type ExplorerModel, type LngLat } from './types';
 import type { ModelViewer } from './viewer';
 import { LiveRecipeTiles, liveCamera, liveRideHref } from './liveTiles';
 import { guardMapRender } from '../mapGuard';
@@ -94,7 +94,7 @@ class Explorer {
     this.links();
     const res = await fetch(`${EXTRACT}/explorer-index.json`);
     if (!res.ok) throw new Error(`explorer-index.json: ${res.status}`);
-    this.index = await res.json();
+    this.index = expandIndex(await res.json());
     for (const m of this.index.models) this.byId.set(m.id, m);
     this.byPand = pandIndex(this.index.models);
     $('#count').textContent = this.index.models.length.toLocaleString('en-GB');

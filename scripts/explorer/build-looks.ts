@@ -23,7 +23,7 @@ import {
   inGeometry, paletteSwatch, slugify, typeRun, useMatchesRef,
   type ExplorerLooks, type LookBuurt, type LookRecipe, type LookUse, type Swatch,
 } from '../../src/canalRecall/explorer/looks';
-import type { ExplorerIndex, LngLat } from '../../src/canalRecall/explorer/types';
+import { expandIndex, type ExplorerIndex, type LngLat } from '../../src/canalRecall/explorer/types';
 import { readOwnLookSources } from '../coverage/ownLook';
 import { authoringRefs, readRecipePands } from './recipe-pands';
 
@@ -46,7 +46,7 @@ type Feature = {
 };
 const features = json<{ features: Feature[] }>(path.join(extract, 'coverage-v1/buurten.json')).features;
 const items = json<{ items: ContentItems }>(path.join(extract, 'coverage-v1/contents.json')).items;
-const index = json<ExplorerIndex>(path.join(extract, 'explorer-index.json'));
+const index: ExplorerIndex = expandIndex(json(path.join(extract, 'explorer-index.json')));
 const explorerIds = new Set(index.models.map(m => m.id));
 const explorerNames = new Set(index.buurten.map(b => b.name));
 const osm = prepareBoundaries(json<Boundary[]>(path.join(extract, 'boundaries.json')).filter(b => b.kind !== 'municipality'));

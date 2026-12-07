@@ -8,7 +8,7 @@ import {
 } from './panel';
 import { footprintAt } from './pandLookup';
 import { clampOrbit, orbitPosition } from './viewer';
-import { ELSEWHERE, type ExplorerIndex, type ExplorerModel } from './types';
+import { compactIndex, ELSEWHERE, expandIndex, type ExplorerIndex, type ExplorerModel } from './types';
 
 // Two nested squares in [lat, lng], as boundaries.json stores them: a quarter and a smaller neighbourhood inside it.
 const square = (lat0: number, lng0: number, size: number) => [[[[lat0, lng0], [lat0, lng0 + size], [lat0 + size, lng0 + size], [lat0 + size, lng0], [lat0, lng0]]]];
@@ -130,7 +130,7 @@ test('orbit stays above the ground and inside a sane zoom', () => {
 });
 
 test('the published index is well formed and every GLB it names exists', { skip: !existsSync('public/data/extracts/amsterdam/explorer-index.json') }, () => {
-  const index = JSON.parse(readFileSync('public/data/extracts/amsterdam/explorer-index.json', 'utf8')) as ExplorerIndex;
+  const index: ExplorerIndex = expandIndex(JSON.parse(readFileSync('public/data/extracts/amsterdam/explorer-index.json', 'utf8')));
   assert.equal(index.version, 1);
   assert.ok(index.models.length > 400, `${index.models.length} models`);
   const ids = new Set(index.models.map(m => m.id));
@@ -144,4 +144,16 @@ test('the published index is well formed and every GLB it names exists', { skip:
   // 384 KB since 2026-11-20: the index had not been rebuilt since the explorer shipped; rebuilt, it lists 1000 models
   // (311 KB). Only explore.html loads it, never the game.
   assert.ok(readFileSync('public/data/extracts/amsterdam/explorer-index.json').length < 384 * 1024, 'index stays under 384 KB');
+});
+
+test('compactIndex drops default model URLs and expandIndex restores them exactly', () => {
+  const index: ExplorerIndex = { version: 1, generatedAt: 'x', buurten: [], models: [
+    { id: 'a', kind: 'landmark', name: 'A', lngLat: [4.9, 52.37], buurt: ELSEWHERE, glbUrl: 'models/a.glb', lodUrl: 'models/a.lod1.glb', bytes: 1, pandIds: [] },
+    { id: 'b', kind: 'block', name: 'B', lngLat: [4.9, 52.37], buurt: ELSEWHERE, glbUrl: 'models/chunks/b.glb', bytes: 2, pandIds: ['1'] },
+    { id: 'c', kind: 'ordinary', name: 'C', lngLat: [4.9, 52.37], buurt: ELSEWHERE, glbUrl: 'models/c.glb', lodUrl: 'models/other/c.lod1.glb', bytes: 3, pandIds: [] },
+  ] };
+  const stored = compactIndex(index);
+  assert.equal(JSON.stringify(stored).includes('models/a.glb'), false);
+  assert.deepEqual(stored.models[0], { id: 'a', kind: 'landmark', name: 'A', lngLat: [4.9, 52.37], buurt: ELSEWHERE, bytes: 1, pandIds: [], lod: 1 });
+  assert.deepEqual(expandIndex(JSON.parse(JSON.stringify(stored))).models.map(m => [m.glbUrl, m.lodUrl]), index.models.map(m => [m.glbUrl, m.lodUrl]));
 });

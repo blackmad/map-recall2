@@ -20,7 +20,7 @@ import { PLACED_MODELS } from '../../src/canalRecall/landmarks/placedModels';
 import { DEFAULT_HELD_CHUNKS } from '../../src/canalRecall/landmarks/ordinaryChunks';
 import type { ChunkManifest } from '../../src/canalRecall/streetChunks/manifest';
 import { blockName, buurtBboxes, buurtList, modelRow, prepareBoundaries, type Boundary, type RowInput } from '../../src/canalRecall/explorer/indexBuilder';
-import type { ExplorerIndex, ExplorerKind } from '../../src/canalRecall/explorer/types';
+import { compactIndex, type ExplorerIndex, type ExplorerKind } from '../../src/canalRecall/explorer/types';
 
 // An ordinary model's name is its address followed by a description ("Hoofdweg 578-720, De Baarsjes: 2008 perimeter
 // block in…"). The explorer lists the address; the description is in the model's catalogue entry, not the index.
@@ -88,7 +88,7 @@ for (const c of chunks) {
 
 const models = inputs.map(input => modelRow(input, boundaries)).sort((a, b) => a.id.localeCompare(b.id));
 const index: ExplorerIndex = { version: 1, generatedAt: new Date().toISOString(), buurten: buurtList(models, buurtBboxes(boundaries)), models };
-const text = `${JSON.stringify(index)}\n`;
+const text = `${JSON.stringify(compactIndex(index))}\n`;
 
 const byKind = Object.entries(models.reduce<Record<string, number>>((acc, m) => ({ ...acc, [m.kind]: (acc[m.kind] ?? 0) + 1 }), {}));
 const elsewhere = models.filter(m => m.buurt === 'Elsewhere in Amsterdam').length;

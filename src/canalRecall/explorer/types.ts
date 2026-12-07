@@ -51,3 +51,29 @@ export interface ExplorerIndex {
 
 /** Buildings outside every quiz neighbourhood. */
 export const ELSEWHERE = 'Elsewhere in Amsterdam';
+
+/**
+ * The published file leaves out a model's `glbUrl` when it is `models/<id>.glb`, and writes `lod: 1` for a
+ * `lodUrl` of `models/<id>.lod1.glb` (2026-12-07: the two URLs were a fifth of the 384 KB budget). Readers call
+ * `expandIndex` on the parsed JSON; `compactIndex` is its inverse, used only by the build.
+ */
+type StoredModel = Omit<ExplorerModel, 'glbUrl'> & { glbUrl?: string; lod?: 1 };
+export interface StoredExplorerIndex extends Omit<ExplorerIndex, 'models'> { models: StoredModel[] }
+
+const defaultGlb = (id: string): string => `models/${id}.glb`;
+const defaultLod = (id: string): string => `models/${id}.lod1.glb`;
+
+export function compactIndex(index: ExplorerIndex): StoredExplorerIndex {
+  return { ...index, models: index.models.map(({ glbUrl, lodUrl, ...m }) => ({
+    ...m,
+    ...(glbUrl === defaultGlb(m.id) ? {} : { glbUrl }),
+    ...(lodUrl === undefined ? {} : lodUrl === defaultLod(m.id) ? { lod: 1 as const } : { lodUrl }),
+  })) };
+}
+
+export function expandIndex(stored: StoredExplorerIndex | ExplorerIndex): ExplorerIndex {
+  return { ...stored, models: stored.models.map(m => {
+    const { lod, glbUrl, lodUrl, ...rest } = m as StoredModel;
+    return { ...rest, glbUrl: glbUrl ?? defaultGlb(m.id), ...(lodUrl ? { lodUrl } : lod ? { lodUrl: defaultLod(m.id) } : {}) } as ExplorerModel;
+  }) };
+}
