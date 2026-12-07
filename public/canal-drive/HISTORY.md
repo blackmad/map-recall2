@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Round 25: Walenkamp's Meeuwenlaan rows (2026-12-07)
+
+- **walenkamp-{meeuwenlaan,mezenstraat,ganzenweg}** (H.J.M. Walenkamp 1921, ordekaart 14002, Vogelbuurt):
+  - The 44 houses of the 77 pands; the 33 unaddressed 2.6 m court sheds stay with the tiles.
+  - Paired gables with white bargeboards, kicked feet and an apex post, over cream canted oriels on curved brackets.
+  - White boxed eaves cut around each gable; four-door groups under a cream lintel; orange brick courses.
+  - 3DBAG draws the Meeuwenlaan bends as small facets; they are flattened onto the straight front so the gable pairs carry their trim.
+  - Brick dulled from #8a5d4c to #7c5c4e after the in-game frame read redder and lighter than the panorama.
+- **Gate:** look-e2e and baked-fabric hit dev-server start timeouts at load ~210 (another session's ground-cell check plus Spotlight). Both passed on rerun.
+- **lod2 bytes measured:** a 600-triangle block lod2 is ~1,600 vertices (shared position/normal streams), about 9 KB meshopt-compressed, plus ~4.9 KB of JSON for its 6–8 material slots. Further cuts mean fewer far slots or smooth far normals, both visible choices.
+
+## Round 24: Vorkink's Anna van Burenstraat complex (2026-12-07)
+
+- **vorkink-{burenstraat,bourbonstraat,doormanstraat,burenstraat-oost}** (P. Vorkink 1937, ordekaart 14866, Bos en Lommer, 37 pands):
+  - Fronts laid out bay by bay: portiek stair towers with two-light stair glazing, and 3.7 m three-light windows with a balcony slab and rail on every storey.
+  - 45 m two-storey link blocks; dark-brick (#363636) head bays.
+  - Three-deck court galleries; the rendered shop pavilion with a red fascia.
+  - The eaves z-fought the 3DBAG roof until the box moved up 13 cm and back 12 cm. 3DBAG `passage:` features are suppressed through `extraSuppressOsmIds`.
+
 ## Round 23: Noorlander's Hasebroekstraat block; CI repair (2026-12-07)
 
 - **noorlander-{bellamystraat,hasebroekstraat}** (W. Noorlander 1915, ordekaart 15511, gemeentelijk monument 224012):
