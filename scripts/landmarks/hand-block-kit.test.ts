@@ -616,3 +616,27 @@ test('stripDormer cheek: absent draws as before; set, only the two cheeks change
   assert.equal(diff.length, 1, 'one draw call holds both cheeks');
   assert.ok(diff[0].includes(':green:'));
 });
+
+import {orielFacetBands, orielFacetLedges, orielFacetWins, type OrielFacetStack} from './hand-block-kit';
+test('orielFacetStack: stone zones round each storey window over a stone base, spandrels between, ledges at head and foot', () => {
+  const st: OrielFacetStack = {wins: [[1.0, 2.6], [3.95, 5.72], [6.9, 8.7]], pad: [0.12, 0.12], zone: 'stone', field: 'brick', base: [[2.7, 'stone']], pier: 0.2, ledge: {h: 0.1, d: 0.05}};
+  const bands = orielFacetBands(st);
+  // the ground window's zone starts inside the stone base and extends it to its own head (2.72 m)
+  assert.deepEqual(bands.map(([y, c]) => [Math.round(y * 100) / 100, c]), [[2.72, 'stone'], [3.83, 'brick'], [5.84, 'stone'], [6.78, 'brick'], [8.82, 'stone'], [99, 'brick']]);
+  for (let k = 1; k < bands.length; k++) assert.ok(bands[k][0] > bands[k - 1][0], 'bands rise');
+  // every window lies inside a zone band, clear of its edges
+  const zoneOf = (y: number) => bands.find(([top]) => top > y)![1];
+  for (const [y0, y1] of st.wins) { assert.equal(zoneOf(y0 + 0.01), 'stone'); assert.equal(zoneOf(y1 - 0.01), 'stone'); }
+  // the window fills the facet but for the piers; a cheek too narrow for a 25 cm light gets none
+  const front = orielFacetWins(1.9, st, () => ({cols: 1}));
+  assert.equal(front.length, 3);
+  assert.ok(Math.abs(front[0].w - 1.5) < 1e-9 && Math.abs(front[0].s - 0.95) < 1e-9);
+  assert.equal(orielFacetWins(0.6, st, () => ({})).length, 0);
+  // ledges: no foot ledge under the zone inside the base; head and foot for the others (5 boxes, 5 + 1 polys each)
+  const F = {f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 1.9};
+  const r = recorder(); orielFacetLedges(r.b, F, st);
+  const none = recorder(); orielFacetLedges(none.b, F, {...st, ledge: undefined});
+  assert.equal(none.log.length, 0);
+  assert.equal(r.log.length, 2 * 5);
+  assert.ok(r.log.every(l => l.includes(':stone:')));
+});
