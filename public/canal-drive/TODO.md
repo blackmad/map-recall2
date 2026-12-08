@@ -410,11 +410,12 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
   - Cadence (user, 2026-12-07): two new-complex rounds, then a gap-fix round on the follow-ups below and the older block entries. The first gap-fix round is round 28, after Churchill-laan and Rooseveltlaan (round 27).
-  - Peters 10203 follow-ups: the cantilevered band and canted corners are flat; the Hestiastraat side is partly the generic grid.
-  - Leliman Koekoeksplein 14247 follow-ups: the soldier course over the ground floor (left off); flat ground bays; w06/w08 layouts inferred.
-  - Round 28 (gap fixes, lanes gap-colours / gap-oriels / gap-vogelbuurt / gap-drift): in-game retints; canted oriels on baanders/peters/epen/kuipers; Koekoeksplein, Walenkamp and Gulden Nigelle details; the herengracht-475/straat-museum rebuild drift.
+  - Peters 10203 follow-ups: the canted corners beside the Hesperiden portieken (front, chamfer and return glazed; 3DBAG has the front flat) and the two-storey canted bay over the east portiek canopy; the Hestiastraat side is partly the generic grid.
+  - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
+  - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
   - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.
-  - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat roof dormers; café lettering.
+  - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat roof dormers and Maasstraat-side oriels; café lettering.
+  - effen-2-12 (block face beside noorlander-*): recompiling it under today's kit fails the audit (a gable attic-light frame pierces the roof). Fix that, then apply the saved recolour `_pruned-sheets/gap-colours-20261207/effen-2-12-recolour-intent.json` (brick #584b46, roofTint #9c6a50, wallExposure palette).
   - Next, by ranked list: Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
@@ -426,35 +427,32 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **van-hallstraat:**
   - The diaper pattern on the stair gables is missing.
   - The E/W middles and three of the corners use the generic grid.
-- **gulden-nigelle-*:** dormers are missing on several houses (the photos show near-continuous strips on aurikel N and fresia S). The court side reads as three storeys under 3DBAG's flush rear dormers.
-- **gulden-aurikel-*:** recolour them with the gulden-nigelle tints (pantile #96503c, brick #8e5f56) for a consistent village; in game the roofs read brown rather than red-brown pantile, and the brick a little orange. The rear dormers are 3DBAG's flush storey. The module phase is guessed (on Nigellestraat the door order is shifted).
-- **hamers-*:** in game the brick reads lighter and greyer than the photos' dark brown (HAMERS_TAGS #7f675c, measured through a cyan cast). The eave pantile band is drawn flat, the end-link terrace railings are not drawn, and the Granaatstraat recess terrace is flush.
-- **walenkamp-*:** the Tasman set-back bays have a mansard drawn as a vertical 3DBAG wall. The attic dormers and the Bontekoe plaque are not drawn.
+- **gulden-nigelle-*:** Fresia S dormers are still sparse where the 3DBAG slopes fail the bury test. The court side reads as three storeys under 3DBAG's flush rear dormers.
+- **gulden-aurikel-*:** the rear dormers are 3DBAG's flush storey. The module phase is guessed (on Nigellestraat the door order is shifted).
+- **hamers-*:** the eave pantile band is drawn flat, the end-link terrace railings are not drawn, and the Granaatstraat recess terrace is flush.
+- **walenkamp-*:** attic dormers on the Bontekoestraat and Nova Zemblastraat, the corner erker wrap and the Bontekoe plaque are not drawn.
 - **lippits-*:** the oriels and hex lights sit about 1.2 m nearer each portiek's centre than in the photos (shared portiek model). The corner gable fronts split one wide window into two, JI 9 is about 1.4 m taller in the photo, and the Pienemanstraat gable fronts with pointed attic windows are drawn as hips.
 - **epen-1926:** on the Bernard Kochstraat side of 0157, the photo has a door and one window where the model has two windows. The Willaertstraat court gate is not drawn.
 - **epen-bertelman*:** doors follow pand seams, but some photo fronts recess them beside canopies. The chimneys sit at pand centroids.
 - **kuipers-*:**
   - Talmastraat: from above, the slate mansard band reads as a plain slab along most of the front, with attic lights only at the far end. The mansard slope itself is not drawn (3DBAG gives a vertical wall).
-  - Veer: the bell gables are drawn stepped and the corner oriel is flat.
+  - Veer: the bell gables are drawn stepped and the corner oriel is flat (gap round 28 did not reach it).
   - Lutmastraat has five openings left out at a 10 cm run seam (`GATE_HOLDOUTS`).
-- **leliman-tugela-*:** in game the brick reads darker and redder than the photos.
 - **epen-roelof-hartstraat / -hobbemakade / -gerard-terborgstraat:**
   - Pier corbelling is drawn square, not at 45°, and the outside stairs are one sloped prism.
   - The NE tower is the 3DBAG mass only: no veranda or octagonal roof.
-  - Two Roelof Hartstraat oriels and the Terborgstraat 080–082 oriel are drawn flat.
-  - The in-game brick is slightly cooler and more purple than the photos.
-- **herengracht-475, straat-museum:** both rebuild differently from their committed GLBs even with the old kit (found in round 21). Find what drifted before their next rebuild.
+  - Two Roelof Hartstraat oriels are drawn flat (a gap lane could not find them in the w01-7 crop: locate them first).
+  - The Terborgstraat 080–082 oriel is flat: enabling the neighbours' canted oriel fails the openings gate (its lights read hidden behind a wall in the shell there).
 - **Block lod2 bytes:** at 600 triangles the 80 block lod2s still total 1.33 MB (p50 15 KB). Measure what makes up the rest (primitives/materials) before cutting the cap again.
 - **noorlander-*:**
   - Upper sashes are drawn with one bar instead of small panes.
   - No window guards, header arches or anchor rods.
   - The kade corner follows 3DBAG's chamfer, not the rounded corner.
   - Gable windows stand 4–10 cm proud.
-  - The neighbouring block faces `hasebroek-90-98` / `effen-2-12` read beige under bright orange roofs and clash with the block; recolour or retire them.
+  - The neighbouring block face `effen-2-12` still reads beige under bright orange roofs (see Block complexes in progress).
 - **walenkamp-meeuwenlaan/-mezenstraat/-ganzenweg:**
-  - One oriel and some ground-floor windows are dropped at each curved gable pair.
+  - The ground window under the bend pair's second oriel (the 3DBAG facet stands 0.39 m proud).
   - Door panels, top lights and small sash panes are not drawn.
-  - The Kievitstraat north wall shows four doors in the photo but is drawn as the plain court grid.
 - **vorkink-*:**
   - Storage doors and the gateway are drawn square, not round-headed.
   - Railings are solid panels, not open bars.
@@ -463,11 +461,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Landmark lod2 budget:** 13.86 of 14 KB average after round 25. Decide between fewer far material slots and smooth far normals before the cap blocks a round.
 - **check:glb-openings:** lanes report 28 stale allow-list entries (oba-oosterdok, delamar, scheepvaarthuis…). Lower them with `--write` in an integration round.
 - **gulden-*:** a row of white trim floats along the court-side mansard of gulden-helst (dormer or gutter not seated). The oriels stand down to the ground as 3DBAG shells, and the portiek reveals are square where the register says canted.
-- **diamantbuurt:** in game the walls read light tan, but the photos show brown brick; retint from the riding camera. The flat decks read as broad bright-grey slabs from above. The roofs have no dormers, and the corner pavilions sit on the common roof line.
+- **diamantbuurt:** the roofs have no dormers, and the corner pavilions sit on the common roof line.
 - **stuyt-*:** two plain walls (PLAIN_HOLDOUTS); the zigzag header band is flat; the doors on zuid's narrow risalits are missing.
 - **Openings gate:** `clusterWalls` seeds a plane from its first triangle without a distance check, so a tilted 3DBAG stub splits a wall (Stuyt, 2026-12-07).
-- **De Bazel blocks (blok-c, van-hallstraat):** in game light the brick reads pink-salmon; the photos show darker brown brick. Retint it and check from the riding camera, not only the sheet.
-- **cooperatiehof:** in game the roofs read bright red; the photo shows dark brown-red tiles.
 - **Explorer index:** 362 of 384 KB after shortening ordinary names (2026-12-06). The next ~100 models fill it, so drop `glbUrl`/`lodUrl` when they are `models/<id>.glb` before that.
 - **zaandammerplein-blok-c:** the dike wing stands on a grey base, where the real one sits on the dike; the canted bays' cheeks are brick where the real ones are glazed.
 - **ijdock-wonen:**

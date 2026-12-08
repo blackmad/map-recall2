@@ -1,5 +1,29 @@
 # Canal Recall — what is built
 
+## Round 28: first gap-fix round (2026-12-08)
+
+The user asked for periodic gap-fix rounds (2026-12-07): two new-complex rounds, then one round on the board's follow-ups. Four lanes.
+
+- **Rebuild "drift" (herengracht-475, straat-museum): not drift.** The build is deterministic; a full build reproduces every committed GLB.
+  - herengracht-475's glass override (#5a6066, 6213258b70) had been applied by re-tagging the old GLB, so its base colour stayed #1e2022. straat-museum's GLB dated from a 2026-10-13 export whose snap pass dropped the nine glazing bars on one roof light; the builder draws all four.
+  - Round 26's f0add1db56 committed both rebuilt GLBs (its message said byte-identical), but their source hashes stayed old, so every full build rebuilt them. Their hashes are now current. Visible: the third straat-museum roof light has its bars along its whole length.
+- **Source hashes:** a full build after the merges rebuilt all 740 models byte-identical, so the 740 refreshed per-model hashes are committed; the next full build skips unchanged models. model-dates.json was restored (its timestamps would mark every model as updated).
+- **In-game colours** (judged on `?engine=own` frames; review sheets draw the GLB base colour, not the measured tint, so a tag-only retint is invisible on them):
+  - leliman-tugela brick #7f5c4f → #876d63 (it read darker and redder than the photos); hamers #7f675c → #634a3f (measured through a cyan cast, it read light grey-brown).
+  - De Bazel: zaandammerplein-blok-c #9c8170 → #7e6452, van-hallstraat #a88a80 → #7a6359 (read pink-salmon).
+  - cooperatiehof pantile #96483a → #765046; diamantbuurt brick #887b72 → #7b5d4e and decks #5f605e → #424241.
+  - gulden-aurikel (and gulden-nigellestraat, which shares its palette) take the gulden-nigelle tints; epen-* brick #7a5f55 → #7c6251.
+  - Block face hasebroek-90-98 takes Noorlander's palette (brick #584b46, pantile #9c6a50, wall exposure from the palette): it read beige under bright orange roofs beside the dark block. Its recompile also picked up today's kit (5,179 → 5,542 triangles).
+  - Kit: `palette.roofTint` on the house palette and placement `paletteOverrides` (absent byte-identical). Trap: `paletteOverrides` at house level of a block-face intent is silently ignored; it belongs under `houses[].type`.
+- **Canted oriels:**
+  - baanders-roosevelt-*: each oriel facet is now a window filling the facet with granite piers at the canted corners, a granite zone and 5 cm ledges (hand-block-kit `OrielFacetStack`). Before, a small window on brick between dark strips read as flat.
+  - peters-hesperiden: the third-storey glazed band is a box 0.5 m out with 45° canted ends, cream posts, fascia and zinc cap.
+- **Garden-village details:**
+  - leliman-koekoeksplein: the darker soldier course (#563f39) over the ground floor; the corner ground bays are canted three-light bays.
+  - walenkamp-meeuwenlaan/-mezenstraat/-ganzenweg: runs within 0.15 m of their line are flattened onto it, restoring ten windows lost at small pand steps; the bend pair's second oriel is drawn; a gable seen by two lines is dressed once. The "Kievitstraat four doors" item was a sheet that matched the wrong wall.
+  - walenkamp-tasmanstraat: the set-back bays' third storey is a pantile mansard with a dormer per bay, and 17 white attic dormers stand in the upper roof.
+  - gulden-nigelle-aurikel/-fresia: `dormerFill` gives the low middle houses their dormer strip; fresia's lod2 dropped from 4,026 to 593 triangles when its rebuild met the block cap.
+
 ## Round 27: Van den Nieuwen Amstel's Churchill-laan complex and Baanders' Rooseveltlaan complex (2026-12-07)
 
 - **nieuwen-amstel-{waalstraat,churchill-oost,churchill-west,maasstraat}** (B. van den Nieuwen Amstel jr. 1927, ordekaart 10821, Rivierenbuurt; 42 pands, 8–13 per piece):
@@ -35,7 +59,7 @@
   - Kit: `StripDormer.cheek` (absent = wall colour; the 12 strip-dormer models rebuild byte-identical).
   - Brick #6a524b and roof #8c5446 after the in-game frame read redder than the panoramas.
   - Not yet drawn: the soldier course over the ground floor (left off), the ground bays are flat, and two window layouts (w06, w08) are inferred from their neighbours.
-- **Rebuild check:** the full rebuild changed only herengracht-475 and straat-museum, the same known drift as rounds 24–25 (not committed).
+- **Rebuild check:** the full rebuild changed only herengracht-475 and straat-museum. (Corrected in round 28: f0add1db56 did commit both rebuilt GLBs; they are the correct ones.)
 - **Gate:** 158 + 7 + 77, all passed first time.
 
 ## Round 25: Walenkamp's Meeuwenlaan rows (2026-12-07)

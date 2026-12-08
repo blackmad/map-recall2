@@ -2,6 +2,86 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-08",
+      "title": "Walenkamp's Tasmanstraat: mansards and attic dormers",
+      "text": "Walenkamp's Tasmanstraat block now has the pantile mansard storey on its set-back bays and the white attic dormers in its upper roof, where it had a plain vertical wall and a bare slope. In the Vogelbuurt, Leliman's Koekoeksplein houses gain their darker brick course over the ground floor and canted corner bays, Walenkamp's Meeuwenlaan rows get back windows and an oriel lost at the bends, and the low Gulden Nigellestraat houses get their dormer strips.",
+      "where": [
+        4.88265,
+        52.39087
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-08-walenkamp-tasman.jpg",
+          "alt": "Before and after over the Tasmanstraat: the same white gable row, now with white attic dormers standing on the tile roof behind it",
+          "caption": "Tasmanstraat, looking along the gable row",
+          "guard": {
+            "target": [
+              0.3,
+              0.35,
+              0.7,
+              0.6
+            ],
+            "reason": "the change is the attic dormers and mansard along the gable row"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Hasebroekstraat houses match Noorlander's block",
+      "text": "The three houses at Hasebroekstraat 90–98 read beige under bright orange roofs beside Noorlander's dark brick block. They now take its measured dark brick and muted pantile roofs, as the street photos show.",
+      "where": [
+        4.86255,
+        52.36571
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-08-hasebroek-recolour.jpg",
+          "alt": "Before and after on the Hasebroekstraat: a beige gable house under a bright orange roof becomes dark brick under a muted tile roof, matching the dark block behind it",
+          "caption": "Hasebroekstraat, looking west",
+          "guard": {
+            "target": [
+              0.3,
+              0.5,
+              0.2,
+              0.45
+            ],
+            "reason": "the change is the recoloured Hasebroekstraat 90-98 houses"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Block colours checked from the riding camera",
+      "text": "Several blocks whose colour read wrong in the game, though right on their review sheets, are retinted against their photos: De Bazel's Van Hallstraat and Zaandammerplein blocks lose their pink-salmon brick for brown, Hamers' blocks are darker, Leliman's Tugelaweg brick is less red, Coöperatiehof's roofs are dark brown-red instead of bright red, the Diamantbuurt is brown brick with darker roof decks, and Gulden Aurikel takes the red-brown pantile of its neighbours.",
+      "where": [
+        4.87,
+        52.38195
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-08-van-hallstraat-retint.jpg",
+          "alt": "Before and after over De Bazel's Van Hallstraat block: the long front's pink-salmon brick becomes brown under the same orange roofs",
+          "caption": "Van Hallstraat, De Bazel's block",
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              0.55,
+              0.45
+            ],
+            "reason": "the change is the brick tint of the Van Hallstraat front"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Canted bays on the Rooseveltlaan and Hesperiden",
+      "text": "Baanders' Rooseveltlaan flats now draw their canted oriels as glazed bays framed in granite with ledges at head and foot, where they read as flat windows between dark strips, and Peters' Laan der Hesperiden front has its third-storey glazed band standing out as a box with canted ends, cream posts and a zinc cap."
+    },
+    {
       "date": "2026-12-07",
       "title": "Van den Nieuwen Amstel's Churchill-laan complex",
       "text": "B. van den Nieuwen Amstel jr.'s 1927 flats on the Churchill-laan in the Rivierenbuurt, from the Waalstraat to the Maasstraat, now stand as built: red-brown brick under red tile roofs with white dormers and a deep cream eaves, stair towers rising into steep brick gables with slender strips of lights over four-door entrances, and the tall centrepiece tower over the shops.",
