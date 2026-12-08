@@ -12836,6 +12836,40 @@
         return null;
       }
     }
+    /** Interpolate visual pose by StepClock alpha for smooth 60/120 Hz rendering; returns prior pose to restore after render. */
+    _applyRenderPose(riding) {
+      if (this._frameAlpha == null || !this._prevPose || !riding || !this.player) return null;
+      const a = this._frameAlpha, p = this.player, prev = this._prevPose;
+      const dx = p.x - prev.x, dy = p.y - prev.y;
+      if (dx * dx + dy * dy >= 6400) return null;
+      const saved = { x: p.x, y: p.y, angle: p.angle };
+      const da = Math.atan2(Math.sin(p.angle - prev.angle), Math.cos(p.angle - prev.angle));
+      p.x = prev.x + dx * a;
+      p.y = prev.y + dy * a;
+      p.angle = prev.angle + da * a;
+      return saved;
+    }
+    /** Emit tyre smoke, exhaust, and dirt particles for ambient traffic cars. */
+    _emitCarParticles() {
+      for (const car of this.cars || []) {
+        const cos = Math.cos(car.angle), sin = Math.sin(car.angle);
+        if (car.isDrifting) {
+          const rx = -sin, ry = cos;
+          for (const s of [-1, 1]) {
+            const wx = car.x - cos * car.length * 0.35 + rx * s * car.width * 0.4;
+            const wy = car.y - sin * car.length * 0.35 + ry * s * car.width * 0.4;
+            this.particles.emit(wx, wy, (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20 - 10, "smoke");
+            this.particles.addSkidMark(wx, wy, 0.6);
+          }
+        }
+        if (car.throttle > 0.5 && Math.abs(car.speed) > 50) {
+          this.particles.emit(car.x - cos * car.length * 0.5, car.y - sin * car.length * 0.5, -cos * 15 + (Math.random() - 0.5) * 5, -sin * 15 + (Math.random() - 0.5) * 5, "exhaust");
+        }
+        if (car.surfaceType === "grass" && Math.abs(car.speed) > 30) {
+          this.particles.emit(car.x, car.y, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, "dirt");
+        }
+      }
+    }
     /** What this route added, for the finish card. */
     _explorationGain(before, after) {
       return explorationGain(before, after);

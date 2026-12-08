@@ -997,12 +997,15 @@ vec2 cityUv = vSlot.y > 0.5 ? clamp(vFacUv, 0.0, 1.0) : vFacUv;
 vec3 cityP = vec3(cityUv, vLayer);
 vec3 cityC; vec2 cityM;
 float shopRoomEmissive = 0.0;
+float cityG = 1.0;
 if (isShopRoomLayer(vLayer)) {
   shopInteriorSample(vFacUv, vLayer, vTint, vAccent, cityC, shopRoomEmissive);
   cityM = vec2(0.0, 0.0);
+  cityG = cityGrain(cityC);
 } else if (isShopGoodsLayer(vLayer)) {
   shopGoodsParallaxSample(vFacUv, vLayer, cityC, shopRoomEmissive);
   cityM = vec2(0.0, 0.0);
+  cityG = cityGrain(cityC);
 } else {
 #ifdef CITY_SLOT
 vec4 cityCC = texture(cells, cityP); vec2 cityMM = texture(masks, cityP).rg;
@@ -1015,9 +1018,9 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${pe(U*
 #endif
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
+cityG = cityGrain(cityC);
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
-}
-float cityG = cityGrain(cityC);`,qo=`
+}`,qo=`
 uniform mat3 enuFromWorld;
 ${Hs}
 varying float vShade;

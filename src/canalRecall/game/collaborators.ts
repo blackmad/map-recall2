@@ -182,6 +182,8 @@ export interface Track {
 
 export interface ParticleSystem {
   update(dt: number): void;
+  emit(x: number, y: number, vx: number, vy: number, kind?: string): void;
+  addSkidMark(x: number, y: number, alpha?: number): void;
 }
 
 export interface LoadingScreen {

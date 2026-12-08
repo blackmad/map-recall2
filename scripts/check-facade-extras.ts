@@ -95,9 +95,10 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
     }
     // Palette v4: the painted door cell, and the extras still follow the painter.
     resetWallPaletteFlag(true);
+    const paintedFeature = { ...feature, properties: { ...feature.properties, id: 'painted-door-regression-9' } };
     const contexts: ExtraContext[] = [];
     extraUsage.record = c => { if (c.layout.doorBays.length) contexts.push(c); };
-    buildFeatureChunk([feature], 'photo', 'extras', new Float32Array([-20, -4, 20, -4]));
+    buildFeatureChunk([paintedFeature], 'photo', 'extras', new Float32Array([-20, -4, 20, -4]));
     const cell = BAY_ENTRIES[paintedLayers('c19')!.groundDoor];
     const paintedDoor = bayVariantOpenings({ ...bayVariant(cell), kind: 'upper' }, 'photo').door;
     assert.ok(contexts.length, 'v4: entrance context reached the extras builder');

@@ -387,28 +387,12 @@ class Game {
     let savedPose = null;
     try {
       this._update(dt);
-      // Interpolate visual pose by StepClock alpha for smooth 60/120 Hz rendering, restoring authoritative pose after render.
-      if (this._frameAlpha !== null && this._prevPose && this.state === GameState.RACING && this.player && !this._intro && !this._quizFreezesRide()) {
-        const a = this._frameAlpha, p = this.player, prev = this._prevPose;
-        const dx = p.x - prev.x, dy = p.y - prev.y;
-        // Skip interpolation across teleports (> 80 px in one 1/120 s step).
-        if (dx * dx + dy * dy < 6400) {
-          savedPose = { x: p.x, y: p.y, angle: p.angle };
-          const da = Math.atan2(Math.sin(p.angle - prev.angle), Math.cos(p.angle - prev.angle));
-          p.x = prev.x + dx * a;
-          p.y = prev.y + dy * a;
-          p.angle = prev.angle + da * a;
-        }
-      }
+      savedPose = this._applyRenderPose(this.state === GameState.RACING && !this._intro && !this._quizFreezesRide());
       this._render();
     } catch (error) {
       this._reportFrameError(error);
     } finally {
-      if (savedPose && this.player) {
-        this.player.x = savedPose.x;
-        this.player.y = savedPose.y;
-        this.player.angle = savedPose.angle;
-      }
+      if (savedPose && this.player) Object.assign(this.player, savedPose);
       this._fixedStepped = false;
       this.input.clear();
     }
@@ -771,31 +755,6 @@ class Game {
       nearestCentreline: (x, y) => this.track.getNearestRoad(x, y),
     });
   }
-
-  _emitCarParticles() {
-    for (const car of this.cars) {
-      const cos = Math.cos(car.angle), sin = Math.sin(car.angle);
-      if (car.isDrifting) {
-        const rx = -sin, ry = cos;
-        for (const s of [-1, 1]) {
-          const wx = car.x - cos * car.length * 0.35 + rx * s * car.width * 0.4;
-          const wy = car.y - sin * car.length * 0.35 + ry * s * car.width * 0.4;
-          this.particles.emit(wx, wy, (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20 - 10, 'smoke');
-          this.particles.addSkidMark(wx, wy, 0.6);
-        }
-      }
-      if (car.throttle > 0.5 && Math.abs(car.speed) > 50) {
-        const ex = car.x - cos * car.length * 0.5;
-        const ey = car.y - sin * car.length * 0.5;
-        this.particles.emit(ex, ey, -cos * 15 + (Math.random() - 0.5) * 5, -sin * 15 + (Math.random() - 0.5) * 5, 'exhaust');
-      }
-      if (car.surfaceType === 'grass' && Math.abs(car.speed) > 30) {
-        this.particles.emit(car.x, car.y, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, 'dirt');
-      }
-    }
-  }
-
-
 }
 
 // Runtime subsystems are authored in separate files and retain the Game instance

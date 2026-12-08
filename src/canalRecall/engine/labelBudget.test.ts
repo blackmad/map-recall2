@@ -58,7 +58,7 @@ const frame = { viewport: { width: 800, height: 600 }, distance: 500 } as unknow
 const view: [number, number, number, number] = [-400, -300, 400, 300];
 const policy = { isLabelled: () => true, hiddenName: '', spoilerIndex: null, quizQuiet: false, revision: 'r' } as unknown as LabelContext;
 const layer = (budget: number | null, cadence: number | null = null) => {
-  const l = new LabelLayer(fakeContainer(), () => policy, { lazyPolicy: true });
+  const l = new LabelLayer(fakeContainer(), () => policy, { lazyPolicy: true, schedule: step => step() });
   l.setOverview(overview());
   l.placeBudgetMs = budget; l.movingCadenceMs = cadence;
   return l;

@@ -134,9 +134,9 @@ export const LIP_MIN_EDGE_M = 2.5;
  * the wall carried up 0.3 m (`outerFace` adds it: 6 triangles an edge; `innerFace: false` leaves the inner face out, 2 an edge: roofs/roofEdge.ts's band). `exposed(a, b)` drops an edge (a party wall against a roof as high); consecutive kept edges that
  * turn less than LIP_MERGE_DEG are merged first. Rings closed or open, either winding.
  */
-export function parapetLipTris(rings: ReadonlyArray<ReadonlyArray<readonly [number, number]>>, z: number, hex: string, opts: { outerCount?: number; h?: number; w?: number; exposed?: (a: V2, b: V2) => boolean; outerFace?: boolean; innerFace?: boolean; mergeDeg?: number; minEdgeM?: number } = {}): SurfaceTri[] {
+export function parapetLipTris(rings: ReadonlyArray<ReadonlyArray<readonly [number, number]>>, z: number, hex: string, opts: { outerCount?: number; h?: number; w?: number; exposed?: (a: V2, b: V2) => boolean; outerFace?: boolean; innerFace?: boolean; mergeDeg?: number; minEdgeM?: number; copings?: V2[][] } = {}): SurfaceTri[] {
   const { outerCount = 1, h = LIP_H_M, w = LIP_W_M, exposed, outerFace = false, innerFace = true, mergeDeg = LIP_MERGE_DEG, minEdgeM = LIP_MIN_EDGE_M } = opts;
-  const out: SurfaceTri[] = [], cosMerge = Math.cos(mergeDeg * Math.PI / 180), copings: V2[][] = [];
+  const out: SurfaceTri[] = [], cosMerge = Math.cos(mergeDeg * Math.PI / 180), copings: V2[][] = opts.copings ?? [];
   rings.forEach((raw, ri) => {
     let r = raw.map(p => [p[0], p[1]] as V2);
     if (r.length > 1 && r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1]) r = r.slice(0, -1);

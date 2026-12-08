@@ -548,6 +548,9 @@ export interface PresentationHost extends GameCoreHost {
   _playerZoomPending: boolean;
   /** The window's starting zoom, which the chase bike's size is tuned at. */
   _defaultZoom?: number;
+  _prevPose?: { x: number; y: number; angle: number } | null;
+  _frameAlpha?: number | null;
+  cars?: Array<{ x: number; y: number; angle: number; width: number; length: number; isDrifting: boolean; throttle: number; speed: number; surfaceType: string }>;
 
   /** Canvas hit targets, recomputed as they are drawn. */
   _alanLinkBounds: LinkBounds | null;

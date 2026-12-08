@@ -916,6 +916,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput }> = [];
   type SurfaceCandidate = { entry: number; areaM2: number; coarse: boolean; furniture: SignTri[]; lip: StreetCrownTri[]; box: StreetCrownTri[]; boxAt: [number, number, number] | null };
   const surfaceCandidates: SurfaceCandidate[] = [];
+  const copingsByZ = new Map<number, [number, number][][]>();
   let lipWalls: { grid: SegmentGrid; segs: number[]; owners: number[]; bs: MeshBuilding[] } | null = null;
   const surfaceStats = { furniture: 0, lip: 0, box: 0, furnitureDropped: 0, lipDropped: 0, boxDropped: 0 };
   let signTotal = 0, extrasTotal = 0, gardenTotal = 0;
@@ -1419,7 +1420,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       // `?roofEdge=1` (roofs/roofEdge.ts, feedback 8022e3): a dark coping, a little taller and wider; off, the wall-coloured lip.
       const lip = lipStyle(b.wallHex);
-      if (b.flatRoof.lip && !b.roof) for (const poly of local) candidate.lip.push(...parapetLipTris(poly, b.heightM, lip.hex, { exposed, ...lip.opts }));
+      if (b.flatRoof.lip && !b.roof) {
+        const zLip = b.heightM + (lip.opts.h ?? LIP_H_M);
+        let copings = copingsByZ.get(Math.round(zLip / 0.002));
+        if (!copings) { copings = []; copingsByZ.set(Math.round(zLip / 0.002), copings); }
+        for (const poly of local) candidate.lip.push(...parapetLipTris(poly, b.heightM, lip.hex, { exposed, copings, ...lip.opts }));
+      }
       // The box's rect has no vertex cap (fitRect's 40 left most large BAG footprints without one).
       const boxRect = b.flatRoof.box && !b.measuredRoof?.furniture.length ? rect ?? fitRect(outer, Infinity) : null;
       if (boxRect) {
@@ -1495,6 +1501,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     for(let x=Math.floor(box[0]/25);x<=Math.floor(box[2]/25);x++) for(let y=Math.floor(box[1]/25);y<=Math.floor(box[3]/25);y++) keys.push(`${x},${y}`);
     return keys;
   };
+  // Coping tops (e.g. roofEdge h = 0.15 m) can sit flush with an adjacent roof lid at heightM + h; cut those lids cleanly.
+  for (const x of quadsByBuilding) for (const t of x.roof) {
+    if (t.n[2] <= 0.5) continue;
+    const z = t.p[0][2], tri = t.p.map(p => [p[0], p[1]] as Point2);
+    const box = [Math.min(tri[0][0], tri[1][0], tri[2][0]), Math.min(tri[0][1], tri[1][1], tri[2][1]), Math.max(tri[0][0], tri[1][0], tri[2][0]), Math.max(tri[0][1], tri[1][1], tri[2][1])];
+    const record = { z, tri, box };
+    for (const cell of lidCells(box)) { const key = `${Math.floor(z / .002)}:${cell}`; const bucket = prior.get(key) ?? []; bucket.push(record); prior.set(key, bucket); }
+  }
   lidVerts = 0; lidIndices = 0;
   for (const item of lids) {
     const original = item.lid!, xy: number[] = [], index: number[] = [];
