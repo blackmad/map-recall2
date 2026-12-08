@@ -2,7 +2,8 @@
  * coverage.html: the buurt coverage map inside the app. Click a buurt to see what we have for it: block-face type
  * libraries, block faces, building-type designs, placed models, landmark kits and street surveys, with thumbnails and
  * links to the existing viewers; a buurt with nothing says so and names its top uncovered repeat cluster.
- * Data: ../data/extracts/amsterdam/coverage-v1/buurten.json (map + per-buurt id lists) and contents.json (catalogue,
+ * Data: ../data/extracts/amsterdam/coverage-v1/a10/buurten.json (the buurten inside the A10 ring: map + per-buurt id
+ * lists) and the shared contents.json (catalogue,
  * loaded on first selection), both from scripts/coverage/build-coverage.ts.
  * Bundle: npm run build:coverage-page → js/coverage.bundle.js.
  * Own look: buurten the game draws from kit made for their district (house types, measured faces, Nieuw-West
@@ -51,6 +52,8 @@ type VectorPand = {
 };
 
 const DATA = '../data/extracts/amsterdam/coverage-v1/';
+/** The page's view: the buurten inside the A10 ring (build-coverage.ts writes it beside the whole-city file). */
+const VIEW = `${DATA}a10/`;
 const BAG_TILES = '../data/extracts/amsterdam/bag-tiles/14/';
 const state = {
   ready: false,
@@ -100,7 +103,7 @@ function binOf(v: number, bins: number[], exact: boolean): number {
 }
 
 async function main() {
-  const res = await fetch(`${DATA}buurten.json`);
+  const res = await fetch(`${VIEW}buurten.json`);
   if (!res.ok) throw new Error(`buurten.json: ${res.status}`);
   const data = await res.json() as Extract;
   const feats = data.features;
@@ -163,7 +166,7 @@ async function main() {
     if (overviewImgs[theme] || !data.footprintsOverview) return;
     const im = new Image();
     im.onload = () => { if (fpOn) draw(); };
-    im.src = `${DATA}${theme === 'dark' ? 'footprints-overview-dark.png' : 'footprints-overview.png'}`;
+    im.src = `${VIEW}${theme === 'dark' ? 'footprints-overview-dark.png' : 'footprints-overview.png'}`;
     overviewImgs[theme] = im;
   };
 

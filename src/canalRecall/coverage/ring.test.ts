@@ -35,3 +35,16 @@ test('the A10 ring holds the centre, the Pijp, Oud-West, Oost and Noord south of
 test('the A10 ring leaves out Nieuw-West, Zuidoost, Buitenveldert, Noord past Ringweg-Noord and IJburg', () => {
   for (const [name, lng, lat] of [['Osdorp', 4.8000, 52.3600], ['Bijlmer', 4.9600, 52.3150], ['Buitenveldert', 4.8750, 52.3290], ['Kadoelen, past Ringweg-Noord', 4.8850, 52.4330], ['IJburg', 5.0000, 52.3550], ['Slotervaart west', 4.8250, 52.3500]] as const) assert.ok(!at(lng, lat), name);
 });
+
+// The published views: the page's a10/ file holds the ring's buurten only; the whole-city file every other reader uses
+// keeps them all (explorer looks, the designs page and the house-line scripts read it).
+const EXTRACT = path.resolve(import.meta.dirname, '../../../public/data/extracts/amsterdam/coverage-v1');
+const codes = (file: string) => new Set((JSON.parse(fs.readFileSync(path.join(EXTRACT, file), 'utf8')) as { features: { properties: { code: string } }[] }).features.map(f => f.properties.code));
+test('the coverage page view is the ring; the whole-city file is untouched', { skip: !fs.existsSync(path.join(EXTRACT, 'a10/buurten.json')) && 'no a10 view' }, () => {
+  const city = codes('buurten.json'), ring = codes('a10/buurten.json');
+  assert.ok(city.size > 500, `whole city ${city.size}`);
+  assert.ok(ring.size > 300 && ring.size < city.size, `ring ${ring.size}`);
+  for (const c of ring) assert.ok(city.has(c), c);
+  for (const c of ['AA01', 'EQ01', 'MM06', 'NC03']) assert.ok(ring.has(c), `${c} inside`);
+  for (const c of ['FK05']) assert.ok(!ring.has(c) && city.has(c), `${c} outside the ring, still in the city file`);
+});
