@@ -1,0 +1,43 @@
+{
+ "schemaVersion": 1,
+ "id": "koningsplein-10-12",
+ "pand": "0363100012165084",
+ "brief": "scripts/landmarks/koningsplein-10-12-brief.md",
+ "signature": [
+  "kp12-winkelhuis-hebermann",
+  "kp10-stacked-white-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-153",
+   "bearing": 153,
+   "lengthM": 10.9,
+   "centre": [4.888817, 52.3670635],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00644",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kp12-winkelhuis-hebermann",
+     "kind": "relief",
+     "where": "Koningsplein 12 (Winkelhuis Hebermann)",
+     "plan": "modelled",
+     "how": "Monumental five-storey Jugendstil commercial building with warm timber shopfront framed in cream sandstone, three vertical brick pilaster bays with multipane sashes and sculpted cream stone top frieze",
+     "approxSizeM": [7.8, 19.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00644"
+    },
+    {
+     "id": "kp10-stacked-white-oriel",
+     "kind": "other",
+     "where": "Koningsplein 10",
+     "plan": "modelled",
+     "how": "Two-storey projecting white timber stacked bay window oriel over dark timber entrance shopfront and arched top dormer gable",
+     "approxSizeM": [3.1, 11.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00644"
+    }
+   ]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

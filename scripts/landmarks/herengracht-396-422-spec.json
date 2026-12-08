@@ -1,0 +1,27 @@
+{
+ "id": "herengracht-396-422",
+ "name": "Herengracht 396-422",
+ "heightMetres": 23.0,
+ "bagYear": 1665,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7f4334",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#a87e52",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012176526, 0363100012176463, 0363100012176471, 0363100012176472, 0363100012176524, 0363100012176523, 0363100012169708, 0363100012171597, 0363100012171669, 0363100012171665, 0363100012171668, 0363100012177598; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/herengracht-396-422-brief.md & herengracht-396-422-inventory.json.",
+ "attribution": {
+  "title": "Herengracht 396-422",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

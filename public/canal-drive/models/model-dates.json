@@ -13980,6 +13980,221 @@
       "updatedAt": "2026-12-08T22:49:51.123Z",
       "version": "391a673f0183f0b3",
       "dateSource": "asset-update"
+    },
+    "beulingstraat-13-27-herengracht-403-409": {
+      "updatedAt": "2026-12-08T23:08:17.650Z",
+      "version": "89c2bb2202a75f6d",
+      "dateSource": "asset-update"
+    },
+    "beulingstraat-13-27-herengracht-403-409.lod1": {
+      "updatedAt": "2026-12-08T23:08:30.232Z",
+      "version": "a68bd052bd692021",
+      "dateSource": "asset-update"
+    },
+    "beulingstraat-13-27-herengracht-403-409.lod2": {
+      "updatedAt": "2026-12-08T23:08:30.913Z",
+      "version": "6d01b891f204449f",
+      "dateSource": "asset-update"
+    },
+    "beulingstraat-2-14-herengracht-397-401": {
+      "updatedAt": "2026-12-08T22:52:08.605Z",
+      "version": "96cdcc195b50c25d",
+      "dateSource": "asset-update"
+    },
+    "beulingstraat-2-14-herengracht-397-401.lod1": {
+      "updatedAt": "2026-12-08T22:52:14.410Z",
+      "version": "e0a1f4633dd34b00",
+      "dateSource": "asset-update"
+    },
+    "beulingstraat-2-14-herengracht-397-401.lod2": {
+      "updatedAt": "2026-12-08T22:52:15.474Z",
+      "version": "44a1058dacadc62c",
+      "dateSource": "asset-update"
+    },
+    "herengracht-396-422": {
+      "updatedAt": "2026-12-08T23:02:10.493Z",
+      "version": "6c90881eb833920e",
+      "dateSource": "asset-update"
+    },
+    "herengracht-396-422.lod1": {
+      "updatedAt": "2026-12-08T23:02:15.157Z",
+      "version": "92182053f0c8c10b",
+      "dateSource": "asset-update"
+    },
+    "herengracht-396-422.lod2": {
+      "updatedAt": "2026-12-08T23:02:18.663Z",
+      "version": "1634da34c4521f00",
+      "dateSource": "asset-update"
+    },
+    "herengracht-419-429": {
+      "updatedAt": "2026-12-08T22:48:20.859Z",
+      "version": "2d17db7f55f3f059",
+      "dateSource": "asset-update"
+    },
+    "herengracht-419-429.lod1": {
+      "updatedAt": "2026-12-08T22:52:14.614Z",
+      "version": "9741ed3c72fa35e8",
+      "dateSource": "asset-update"
+    },
+    "herengracht-419-429.lod2": {
+      "updatedAt": "2026-12-08T22:52:15.844Z",
+      "version": "02de73d9380e7d9b",
+      "dateSource": "asset-update"
+    },
+    "herengracht-433-437-singel-462-464": {
+      "updatedAt": "2026-12-08T22:49:57.664Z",
+      "version": "b57dd0c3133f4c78",
+      "dateSource": "asset-update"
+    },
+    "herengracht-433-437-singel-462-464.lod1": {
+      "updatedAt": "2026-12-08T22:52:14.834Z",
+      "version": "8188e1613ede1353",
+      "dateSource": "asset-update"
+    },
+    "herengracht-433-437-singel-462-464.lod2": {
+      "updatedAt": "2026-12-08T23:02:15.715Z",
+      "version": "b2bd79f10c3d1c1f",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-421-437": {
+      "updatedAt": "2026-12-08T22:56:21.578Z",
+      "version": "55271547605ae160",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-421-437.lod1": {
+      "updatedAt": "2026-12-08T23:02:14.999Z",
+      "version": "c8e5606604ef7097",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-421-437.lod2": {
+      "updatedAt": "2026-12-08T23:02:16.663Z",
+      "version": "469d8831e6aaa3c5",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-439-453": {
+      "updatedAt": "2026-12-08T23:10:27.150Z",
+      "version": "95664cd68b8fbec8",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-439-453.lod1": {
+      "updatedAt": "2026-12-08T23:08:30.174Z",
+      "version": "b01c2e1c70ca62b4",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-439-453.lod2": {
+      "updatedAt": "2026-12-08T23:08:30.615Z",
+      "version": "4fafeb708ae8fba5",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-10-12": {
+      "updatedAt": "2026-12-08T22:51:33.564Z",
+      "version": "fda6789d756fa652",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-10-12.lod2": {
+      "updatedAt": "2026-12-08T22:52:20.109Z",
+      "version": "59fd3a3812b45b98",
+      "dateSource": "asset-update"
+    },
+    "leidsegracht-1-15": {
+      "updatedAt": "2026-12-08T22:55:45.440Z",
+      "version": "abf7307a7416a24f",
+      "dateSource": "asset-update"
+    },
+    "leidsegracht-1-15.lod1": {
+      "updatedAt": "2026-12-08T23:02:14.922Z",
+      "version": "3a78cfd12d95a62d",
+      "dateSource": "asset-update"
+    },
+    "leidsegracht-1-15.lod2": {
+      "updatedAt": "2026-12-08T23:02:15.982Z",
+      "version": "31653a5389808051",
+      "dateSource": "asset-update"
+    },
+    "leidsegracht-17-27": {
+      "updatedAt": "2026-12-08T22:54:44.884Z",
+      "version": "3be24d45dfc5cebe",
+      "dateSource": "asset-update"
+    },
+    "leidsegracht-17-27.lod1": {
+      "updatedAt": "2026-12-08T23:02:14.960Z",
+      "version": "e6e865ab19bbccf3",
+      "dateSource": "asset-update"
+    },
+    "leidsegracht-17-27.lod2": {
+      "updatedAt": "2026-12-08T23:02:16.332Z",
+      "version": "70e1c0b55d786d38",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-18-34": {
+      "updatedAt": "2026-12-08T23:08:17.567Z",
+      "version": "b78a2fcd211921a0",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-18-34.lod1": {
+      "updatedAt": "2026-12-08T23:02:15.081Z",
+      "version": "b41307c436765220",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-18-34.lod2": {
+      "updatedAt": "2026-12-08T23:08:30.754Z",
+      "version": "7260b5ab9623052c",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-2-16": {
+      "updatedAt": "2026-12-08T22:54:45.691Z",
+      "version": "09a2b752cf04df05",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-2-16.lod1": {
+      "updatedAt": "2026-12-08T23:02:15.116Z",
+      "version": "dd36098255ab17b1",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-2-16.lod2": {
+      "updatedAt": "2026-12-08T23:02:17.847Z",
+      "version": "fe898d2624d6e757",
+      "dateSource": "asset-update"
+    },
+    "singel-436-440-beulingstraat-5-9": {
+      "updatedAt": "2026-12-08T22:49:57.303Z",
+      "version": "151b74871b584f8c",
+      "dateSource": "asset-update"
+    },
+    "singel-436-440-beulingstraat-5-9.lod1": {
+      "updatedAt": "2026-12-08T22:52:14.711Z",
+      "version": "5920fee0128cb4c3",
+      "dateSource": "asset-update"
+    },
+    "singel-436-440-beulingstraat-5-9.lod2": {
+      "updatedAt": "2026-12-08T23:02:15.376Z",
+      "version": "4ab42bd56eb2be61",
+      "dateSource": "asset-update"
+    },
+    "singel-448-450": {
+      "updatedAt": "2026-12-08T22:47:26.483Z",
+      "version": "7432b209057087fb",
+      "dateSource": "asset-update"
+    },
+    "singel-448-450.lod2": {
+      "updatedAt": "2026-12-08T22:52:19.785Z",
+      "version": "aad3783ff8034566",
+      "dateSource": "asset-update"
+    },
+    "singel-454-458": {
+      "updatedAt": "2026-12-08T23:08:17.671Z",
+      "version": "3b849dbc55aa8206",
+      "dateSource": "asset-update"
+    },
+    "singel-454-458.lod1": {
+      "updatedAt": "2026-12-08T23:08:30.136Z",
+      "version": "29a4090e237febda",
+      "dateSource": "asset-update"
+    },
+    "singel-454-458.lod2": {
+      "updatedAt": "2026-12-08T23:08:59.791Z",
+      "version": "41406a1fc4fac81b",
+      "dateSource": "asset-update"
     }
   }
 }

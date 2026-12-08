@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-419-429",
+ "pand": "0363100012171737",
+ "brief": "scripts/landmarks/herengracht-419-429-brief.md",
+ "signature": [
+  "hg421-coach-house",
+  "hg425-429-tall-mansions",
+  "hg419-alley-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-124",
+   "bearing": 124,
+   "lengthM": 18.8,
+   "centre": [4.887718, 52.3674865],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00538",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg425-429-tall-mansions",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 425-429 and #429 alley flank",
+     "plan": "modelled",
+     "how": "Tall four-storey brown brick canal mansions (#425-#429) over grey stone souterrains with raised stoops, iron railings and white cornices",
+     "approxSizeM": [20.2, 19.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00538"
+    }
+   ]
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 14.1,
+   "centre": [4.887567, 52.3674595],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00225",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg421-coach-house",
+     "kind": "window-shape",
+     "where": "Herengracht 419-423 north stretch",
+     "plan": "modelled",
+     "how": "Former coach house (#421) with wide white-framed double carriage doors, multipane transom lights and side entrance beside #419 and #423 brick canal houses",
+     "approxSizeM": [12.6, 16.3],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00225"
+    }
+   ]
+  },
+  {
+   "tag": "w03-36",
+   "bearing": 36,
+   "lengthM": 5.3,
+   "centre": [4.8877627, 52.3675709],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "hg419-alley-flank",
+     "kind": "other",
+     "where": "Herengracht 419-423 rear alley walls",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [5.3, 14.0],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-35",
+   "bearing": 35,
+   "lengthM": 4.3,
+   "centre": [4.887718, 52.367608],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "hg419-courtyard-rear",
+     "kind": "other",
+     "where": "Herengracht 419 rear wall",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [4.3, 14.0],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

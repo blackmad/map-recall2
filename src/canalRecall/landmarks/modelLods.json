@@ -11900,5 +11900,190 @@
       "triangles": 3140,
       "cap": 420
     }
+  },
+  "beulingstraat-2-14-herengracht-397-401": {
+    "sourceHash": "96cdcc195b50c25d",
+    "buildVersion": 2,
+    "bytes": 70712,
+    "triangles": 4214,
+    "lod2": {
+      "sourceHash": "96cdcc195b50c25d",
+      "buildVersion": 6,
+      "bytes": 13036,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "herengracht-419-429": {
+    "sourceHash": "2d17db7f55f3f059",
+    "buildVersion": 2,
+    "bytes": 48800,
+    "triangles": 2451,
+    "lod2": {
+      "sourceHash": "2d17db7f55f3f059",
+      "buildVersion": 6,
+      "bytes": 13304,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "singel-436-440-beulingstraat-5-9": {
+    "sourceHash": "151b74871b584f8c",
+    "buildVersion": 2,
+    "bytes": 51532,
+    "triangles": 2612,
+    "lod2": {
+      "sourceHash": "151b74871b584f8c",
+      "buildVersion": 6,
+      "bytes": 13712,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "herengracht-433-437-singel-462-464": {
+    "sourceHash": "b57dd0c3133f4c78",
+    "buildVersion": 2,
+    "bytes": 67820,
+    "triangles": 4074,
+    "lod2": {
+      "sourceHash": "b57dd0c3133f4c78",
+      "buildVersion": 6,
+      "bytes": 12684,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "singel-454-458": {
+    "sourceHash": "3b849dbc55aa8206",
+    "buildVersion": 2,
+    "bytes": 33804,
+    "triangles": 1364,
+    "lod2": {
+      "sourceHash": "3b849dbc55aa8206",
+      "buildVersion": 6,
+      "bytes": 13920,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "singel-448-450": {
+    "lod2": {
+      "sourceHash": "7432b209057087fb",
+      "buildVersion": 6,
+      "bytes": 14640,
+      "triangles": 507
+    }
+  },
+  "koningsplein-10-12": {
+    "lod2": {
+      "sourceHash": "fda6789d756fa652",
+      "buildVersion": 6,
+      "bytes": 13660,
+      "triangles": 461
+    }
+  },
+  "leidsegracht-1-15": {
+    "sourceHash": "abf7307a7416a24f",
+    "buildVersion": 2,
+    "bytes": 59404,
+    "triangles": 3293,
+    "lod2": {
+      "sourceHash": "abf7307a7416a24f",
+      "buildVersion": 6,
+      "bytes": 13428,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "leidsegracht-17-27": {
+    "sourceHash": "3be24d45dfc5cebe",
+    "buildVersion": 2,
+    "bytes": 43312,
+    "triangles": 2165,
+    "lod2": {
+      "sourceHash": "3be24d45dfc5cebe",
+      "buildVersion": 6,
+      "bytes": 13208,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "keizersgracht-421-437": {
+    "sourceHash": "55271547605ae160",
+    "buildVersion": 2,
+    "bytes": 54236,
+    "triangles": 2857,
+    "lod2": {
+      "sourceHash": "55271547605ae160",
+      "buildVersion": 6,
+      "bytes": 13284,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "keizersgracht-439-453": {
+    "sourceHash": "95664cd68b8fbec8",
+    "buildVersion": 2,
+    "bytes": 73848,
+    "triangles": 4468,
+    "lod2": {
+      "sourceHash": "95664cd68b8fbec8",
+      "buildVersion": 6,
+      "bytes": 12688,
+      "triangles": 417,
+      "cap": 420
+    }
+  },
+  "leidsestraat-18-34": {
+    "sourceHash": "b78a2fcd211921a0",
+    "buildVersion": 2,
+    "bytes": 51212,
+    "triangles": 2720,
+    "lod2": {
+      "sourceHash": "b78a2fcd211921a0",
+      "buildVersion": 6,
+      "bytes": 13488,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "leidsestraat-2-16": {
+    "sourceHash": "09a2b752cf04df05",
+    "buildVersion": 2,
+    "bytes": 43480,
+    "triangles": 2067,
+    "lod2": {
+      "sourceHash": "09a2b752cf04df05",
+      "buildVersion": 6,
+      "bytes": 13264,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "herengracht-396-422": {
+    "sourceHash": "6c90881eb833920e",
+    "buildVersion": 2,
+    "bytes": 83684,
+    "triangles": 5073,
+    "lod2": {
+      "sourceHash": "6c90881eb833920e",
+      "buildVersion": 6,
+      "bytes": 14792,
+      "triangles": 446,
+      "cap": 420
+    }
+  },
+  "beulingstraat-13-27-herengracht-403-409": {
+    "sourceHash": "89c2bb2202a75f6d",
+    "buildVersion": 2,
+    "bytes": 50648,
+    "triangles": 2683,
+    "lod2": {
+      "sourceHash": "89c2bb2202a75f6d",
+      "buildVersion": 6,
+      "bytes": 13528,
+      "triangles": 420,
+      "cap": 420
+    }
   }
 }

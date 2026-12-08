@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-436-440-beulingstraat-5-9",
+ "pand": "0363100012176839",
+ "brief": "scripts/landmarks/singel-436-440-beulingstraat-5-9-brief.md",
+ "signature": [
+  "singel436-charcoal-curved-corner",
+  "beul5-9-brick-and-charcoal",
+  "singel438-440-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-330",
+   "bearing": 330,
+   "lengthM": 31.5,
+   "centre": [4.8878625, 52.368073],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00016",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "beul5-9-brick-and-charcoal",
+     "kind": "gable-stone",
+     "where": "Beulingstraat 5-9 and Singel 436 corner flank",
+     "plan": "modelled",
+     "how": "Concrete/stone modernist bay & dark charcoal #436 flank beside #5-#7 brown brick and #9 dark charcoal shopfront house",
+     "approxSizeM": [31.6, 16.7],
+     "seenIn": "b_20250120_0926_Track18_Sphere_00016"
+    }
+   ]
+  },
+  {
+   "tag": "w02-50",
+   "bearing": 50,
+   "lengthM": 21.6,
+   "centre": [4.8881645, 52.368071],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00028",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel436-charcoal-curved-corner",
+     "kind": "balcony-ironwork",
+     "where": "Singel 436",
+     "plan": "modelled",
+     "how": "Curved dark charcoal corner mansion over grey stone souterrain with right stoop, white door portal and bell gable",
+     "approxSizeM": [13.7, 18.1],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00028"
+    },
+    {
+     "id": "singel438-440-gables",
+     "kind": "gable-stone",
+     "where": "Singel 438-440",
+     "plan": "modelled",
+     "how": "Brick and white-plastered canal houses with neck/bell gables over stone souterrains",
+     "approxSizeM": [7.9, 15.8],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00028"
+    }
+   ]
+  },
+  {
+   "tag": "w03-144",
+   "bearing": 144,
+   "lengthM": 10.1,
+   "centre": [4.8878585, 52.36789],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "s436-rear-144", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [10.1, 11.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w04-144",
+   "bearing": 144,
+   "lengthM": 6.8,
+   "centre": [4.887927, 52.367965],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00023",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [{"id": "s440-church-alley", "kind": "other", "where": "Singel 440 south passage wall", "plan": "simplified", "how": "Brick flank facing Singelkerk passage dressed with zoned sash bays", "approxSizeM": [6.8, 10.8], "seenIn": "b_20250120_0926_Track17_Sphere_00023"}]
+  },
+  {
+   "tag": "w05-231",
+   "bearing": 231,
+   "lengthM": 5.3,
+   "centre": [4.888018, 52.3679455],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00003",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [{"id": "beul9-west-flank", "kind": "other", "where": "Beulingstraat 9 west Oude Spiegelstraat flank", "plan": "modelled", "how": "Dark charcoal and red-brick alley flank over white shopfront fascia", "approxSizeM": [17.3, 11.3], "seenIn": "b_20250120_0926_Track18_Sphere_00003"}]
+  },
+  {
+   "tag": "w06-316",
+   "bearing": 316,
+   "lengthM": 4.6,
+   "centre": [4.8880185, 52.3679125],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00007",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [{"id": "beul9-circular-transom", "kind": "window-shape", "where": "Beulingstraat 9 entrance bay", "plan": "modelled", "how": "White-framed shopfront with circular-patterned transom over dark panelled door", "approxSizeM": [4.6, 12.2], "seenIn": "b_20250120_0926_Track18_Sphere_00007"}]
+  },
+  {
+   "tag": "w07-228",
+   "bearing": 228,
+   "lengthM": 4.2,
+   "centre": [4.8880146, 52.367884],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "beul9-rear-228", "kind": "other", "where": "Beulingstraat 9 rear flank", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [4.2, 11.0], "seenIn": "inferred"}]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

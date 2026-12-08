@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "id": "beulingstraat-2-14-herengracht-397-401",
+ "pand": "0363100012171679",
+ "brief": "scripts/landmarks/beulingstraat-2-14-herengracht-397-401-brief.md",
+ "signature": [
+  "singel428-modern-concrete-frame",
+  "beul8-14-stone-shop-frames",
+  "hg397-401-charcoal-stoops",
+  "singel426-yellow-brick"
+ ],
+ "walls": [
+  {
+   "tag": "w01-150",
+   "bearing": 150,
+   "lengthM": 64.2,
+   "centre": [4.8875895, 52.368046],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0000_001146",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "beul8-14-stone-shop-frames",
+     "kind": "colonnade",
+     "where": "Beulingstraat 2-14 south front",
+     "plan": "modelled",
+     "how": "Brown brick commercial/warehouse facades (#8-#14) with tall white-framed ground portals, Juliet balcony rails and curved cornices beside #2-#6 brick/charcoal houses",
+     "approxSizeM": [76.2, 18.8],
+     "seenIn": "TMX7316010203-002310_pano_0000_001146"
+    }
+   ]
+  },
+  {
+   "tag": "w02-329",
+   "bearing": 329,
+   "lengthM": 39.4,
+   "centre": [4.887288, 52.368201],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00568",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "beulingsloot-north-flanks",
+     "kind": "other",
+     "where": "Beulingsloot north-west flank",
+     "plan": "modelled",
+     "how": "Warm brown brick and charcoal canal flanks over grey stone plinths with stoops and white cornices",
+     "approxSizeM": [39.4, 16.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00568"
+    }
+   ]
+  },
+  {
+   "tag": "w03-272",
+   "bearing": 272,
+   "lengthM": 27.8,
+   "centre": [4.887034, 52.367984],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00561",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg397-401-charcoal-stoops",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 397-401 west front",
+     "plan": "modelled",
+     "how": "Dark charcoal canal mansions over grey stone souterrains with high sandstone stoops, iron railings and white portals",
+     "approxSizeM": [27.9, 20.0],
+     "seenIn": "recording_2025-06-16_06-42-40_00561"
+    }
+   ]
+  },
+  {
+   "tag": "w04-50",
+   "bearing": 50,
+   "lengthM": 24.9,
+   "centre": [4.8878781, 52.3682775],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00015",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel428-modern-concrete-frame",
+     "kind": "colonnade",
+     "where": "Singel 428 modern grachtenpand",
+     "plan": "modelled",
+     "how": "1970 modern canal house with curved concrete/stone pier frame, double-height ground arcade and floor-to-ceiling dark glazed ribbon bays",
+     "approxSizeM": [6.1, 19.6],
+     "seenIn": "b_20250120_0926_Track18_Sphere_00015"
+    }
+   ]
+  },
+  {
+   "tag": "w05-334",
+   "bearing": 334,
+   "lengthM": 16.8,
+   "centre": [4.8876455, 52.368327],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00021",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel426-yellow-brick",
+     "kind": "other",
+     "where": "Singel 426 north Beulingsloot flank",
+     "plan": "modelled",
+     "how": "Pale ochre/cream plastered side elevation over dark ground doorway beside Singel 428",
+     "approxSizeM": [16.9, 15.4],
+     "seenIn": "b_20250120_0926_Track18_Sphere_00021"
+    }
+   ]
+  },
+  {
+   "tag": "w06-149",
+   "bearing": 149,
+   "lengthM": 6.2,
+   "centre": [4.8870765, 52.3678525],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00552",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg401-corner-return",
+     "kind": "other",
+     "where": "Herengracht 401 Beulingstraat corner",
+     "plan": "modelled",
+     "how": "Charcoal brick corner return with stoop and white cornice",
+     "approxSizeM": [6.2, 17.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00552"
+    }
+   ]
+  },
+  {
+   "tag": "w07-151",
+   "bearing": 151,
+   "lengthM": 5.9,
+   "centre": [4.8871454, 52.367887],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00553",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg401-souterrain-return",
+     "kind": "other",
+     "where": "Herengracht 401 Beulingstraat south return",
+     "plan": "modelled",
+     "how": "Stone souterrain and charcoal brick upper corner",
+     "approxSizeM": [5.9, 17.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00553"
+    }
+   ]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

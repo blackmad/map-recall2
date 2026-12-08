@@ -1,0 +1,174 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-421-437",
+ "pand": "0363100012172276",
+ "brief": "scripts/landmarks/keizersgracht-421-437-brief.md",
+ "signature": [
+  "kg431-charcoal-lunettes",
+  "kg427-mullion-grid",
+  "kg435-437-stone-and-stoops",
+  "kg421-nw-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 25.8,
+   "centre": [
+    4.88594,
+    52.3667135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00451",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg435-437-stone-and-stoops",
+     "kind": "relief",
+     "where": "Keizersgracht 433-437 south stretch",
+     "plan": "modelled",
+     "how": "Brown brick #433, cream rusticated stone lower two storeys on #435, and #437 brown brick with grey souterrain, stoop, ornate door portal & neck gable",
+     "approxSizeM": [19.8, 17.8],
+     "seenIn": "recording_2025-06-16_06-21-55_00451"
+    }
+   ]
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 20.2,
+   "centre": [
+    4.885704,
+    52.36669
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00176",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg427-mullion-grid",
+     "kind": "window-shape",
+     "where": "Keizersgracht 427 facade",
+     "plan": "modelled",
+     "how": "1976 infill with white vertical pier mullions across lower two storeys, brown brick upper bays, cornice and stone attic",
+     "approxSizeM": [7.4, 14.0],
+     "seenIn": "TMX7316010203-002970_pano_0003_000270"
+    },
+    {
+     "id": "kg431-charcoal-lunettes",
+     "kind": "other",
+     "where": "Keizersgracht 431 central mansion",
+     "plan": "modelled",
+     "how": "Dark charcoal 1665 facade over sandstone souterrain with right stoop, white stringcourse, white arched top-floor lunette hood moldings and gable",
+     "approxSizeM": [7.4, 20.8],
+     "seenIn": "TMX7316010203-002970_pano_0003_000270"
+    }
+   ]
+  },
+  {
+   "tag": "w03-314",
+   "bearing": 314,
+   "lengthM": 9.2,
+   "centre": [
+    4.8856424,
+    52.366782
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00182",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg421-nw-oriel",
+     "kind": "other",
+     "where": "Keizersgracht 421 NW flank",
+     "plan": "modelled",
+     "how": "Brown brick flank with projecting white first-floor box bay oriel",
+     "approxSizeM": [9.2, 13.8],
+     "seenIn": "b_20241203_0939_Track03_Sphere_00182"
+    }
+   ]
+  },
+  {
+   "tag": "w04-47",
+   "bearing": 47,
+   "lengthM": 6.3,
+   "centre": [
+    4.885989,
+    52.3668555
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003025_pano_0024_000086",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg435-courtyard-wing",
+     "kind": "other",
+     "where": "courtyard rear wing",
+     "plan": "simplified",
+     "how": "Brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [6.3, 13.0],
+     "seenIn": "TMX7316010203-003025_pano_0024_000086"
+    }
+   ]
+  },
+  {
+   "tag": "w05-43",
+   "bearing": 43,
+   "lengthM": 5.4,
+   "centre": [
+    4.88577,
+    52.3668065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002970_pano_0003_000270",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg425-courtyard-rear",
+     "kind": "other",
+     "where": "Keizersgracht 425 rear",
+     "plan": "simplified",
+     "how": "Brick courtyard elevation with zoned sash bays",
+     "approxSizeM": [5.4, 13.0],
+     "seenIn": "TMX7316010203-002970_pano_0003_000270"
+    }
+   ]
+  },
+  {
+   "tag": "w06-42",
+   "bearing": 42,
+   "lengthM": 5.1,
+   "centre": [
+    4.8860404,
+    52.3668143
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kg437-courtyard-rear",
+     "kind": "other",
+     "where": "Keizersgracht 437 rear wall",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [5.1, 13.0],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

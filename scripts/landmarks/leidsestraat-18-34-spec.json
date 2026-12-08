@@ -1,0 +1,27 @@
+{
+ "id": "leidsestraat-18-34",
+ "name": "Leidsestraat 18-34",
+ "heightMetres": 21.6,
+ "bagYear": 1715,
+ "galleryView": {
+  "yawDeg": 143,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7f4334",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#a87e52",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012176396, 0363100012176397, 0363100012176398, 0363100012176399, 0363100012171593, 0363100012171591, 0363100012171603; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/leidsestraat-18-34-brief.md & leidsestraat-18-34-inventory.json.",
+ "attribution": {
+  "title": "Leidsestraat 18-34",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

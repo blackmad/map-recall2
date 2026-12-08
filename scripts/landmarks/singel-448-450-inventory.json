@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-448-450",
+ "pand": "0363100012176302",
+ "brief": "scripts/landmarks/singel-448-450-brief.md",
+ "signature": [
+  "singel448-curved-dark-stone-pilasters",
+  "singel450-alley-stoop-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-50",
+   "bearing": 50,
+   "lengthM": 12.5,
+   "centre": [4.8884865, 52.367839],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00020",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel448-curved-dark-stone-pilasters",
+     "kind": "colonnade",
+     "where": "Singel 448 curved canal facade",
+     "plan": "modelled",
+     "how": "Curved dark charcoal facade over rusticated dark stone ground floor with paired walnut doors, arched upper windows, sandstone pilaster strips and white cornice",
+     "approxSizeM": [12.5, 15.2],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00020"
+    }
+   ]
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 11.3,
+   "centre": [4.8884835, 52.367763],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00023",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel448-north-passage",
+     "kind": "other",
+     "where": "Singel 448 north passage flank",
+     "plan": "modelled",
+     "how": "Dark charcoal and rusticated stone return along the church passage",
+     "approxSizeM": [13.5, 15.6],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00023"
+    }
+   ]
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 11.3,
+   "centre": [4.888483, 52.367763],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00015",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel450-alley-stoop-flank",
+     "kind": "other",
+     "where": "Singel 450 south alley flank",
+     "plan": "modelled",
+     "how": "Brown brick alley elevation with raised stoop, white portal and multipane sash bays",
+     "approxSizeM": [21.1, 14.1],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00015"
+    }
+   ]
+  },
+  {
+   "tag": "w04-229",
+   "bearing": 229,
+   "lengthM": 5.2,
+   "centre": [4.8882969, 52.3677835],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "s448-rear-229", "kind": "other", "where": "rear elevation", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [5.2, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w05-48",
+   "bearing": 48,
+   "lengthM": 4.8,
+   "centre": [4.8885705, 52.36778],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003027_pano_0020_000069",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [{"id": "singel450-canal-front", "kind": "gable-stone", "where": "Singel 450 canal front", "plan": "modelled", "how": "Brown brick canal house with white shop/ground bays and gable", "approxSizeM": [4.8, 16.3], "seenIn": "TMX7316010203-003027_pano_0020_000069"}]
+  },
+  {
+   "tag": "w06-320",
+   "bearing": 320,
+   "lengthM": 4.5,
+   "centre": [4.888297, 52.367753],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00026",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [{"id": "s448-west-flank", "kind": "other", "where": "Singel 448 west flank", "plan": "simplified", "how": "Dark brick flank dressed with zoned sash bays", "approxSizeM": [4.5, 12.7], "seenIn": "b_20250120_0926_Track17_Sphere_00026"}]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

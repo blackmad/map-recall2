@@ -1,0 +1,65 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-454-458",
+ "pand": "0363100012171749",
+ "brief": "scripts/landmarks/singel-454-458-brief.md",
+ "signature": [
+  "singel456-1607-stepped-gable",
+  "singel454-neck-gable-stoop",
+  "singel458-haussmann-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 21,
+   "centre": [4.8886611, 52.3675695],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00008",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel458-haussmann-flank",
+     "kind": "relief",
+     "where": "Singel 458 Haussmann alley flank",
+     "plan": "modelled",
+     "how": "Cream plastered flank with carved portal pediment, raised stoop and dark retail entrance",
+     "approxSizeM": [15.5, 16.5],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00008"
+    }
+   ]
+  },
+  {
+   "tag": "w02-50",
+   "bearing": 50,
+   "lengthM": 9.7,
+   "centre": [4.888732, 52.367664],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00016",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel456-1607-stepped-gable",
+     "kind": "gable-stone",
+     "where": "Singel 456 canal front",
+     "plan": "modelled",
+     "how": "1607 brown brick stepped gable with sandstone speklagen courses, dark shop fascia sign band and tall white-framed ground shop window",
+     "approxSizeM": [4.8, 13.2],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00016"
+    },
+    {
+     "id": "singel454-neck-gable-stoop",
+     "kind": "window-shape",
+     "where": "Singel 454 canal front",
+     "plan": "modelled",
+     "how": "Brown brick house over grey stone souterrain with right stoop, diamond-lattice transom over entrance door and neck gable",
+     "approxSizeM": [4.9, 17.2],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00016"
+    }
+   ]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

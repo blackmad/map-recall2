@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "beulingstraat-13-27-herengracht-403-409",
+ "pand": "0363100012171676",
+ "brief": "scripts/landmarks/beulingstraat-13-27-herengracht-403-409-brief.md",
+ "signature": [
+  "hg403-409-stoops-and-rustication",
+  "beul13-27-canal-street-row",
+  "hg403-curved-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-330",
+   "bearing": 330,
+   "lengthM": 18.4,
+   "centre": [4.88714, 52.3678135],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00560",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "beul13-27-canal-street-row",
+     "kind": "gable-stone",
+     "where": "Beulingstraat 13-27 north front",
+     "plan": "modelled",
+     "how": "Brick and charcoal narrow street houses (#13-#21, #23 1963 infill, #25-#27 neck gables) with raised stone stoops, white window frames and gables",
+     "approxSizeM": [45.2, 16.9],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00225"
+    }
+   ]
+  },
+  {
+   "tag": "w02-39",
+   "bearing": 39,
+   "lengthM": 9,
+   "centre": [4.8873085, 52.3678295],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00003",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "beul13-19-east-row",
+     "kind": "other",
+     "where": "Beulingstraat 13-19 east end",
+     "plan": "modelled",
+     "how": "Brick upper facades with white-framed sash bays and cornices over ground doors and shopfronts",
+     "approxSizeM": [9.0, 14.0],
+     "seenIn": "b_20250120_0926_Track18_Sphere_00003"
+    }
+   ]
+  },
+  {
+   "tag": "w03-224",
+   "bearing": 224,
+   "lengthM": 8.9,
+   "centre": [4.887165, 52.3676875],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00553",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg403-409-stoops-and-rustication",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 403-409 canal front",
+     "plan": "modelled",
+     "how": "Dark charcoal and brown brick canal houses over grey stone souterrains with raised double stoops, iron balustrades, white portals and cornices",
+     "approxSizeM": [21.2, 16.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00553"
+    }
+   ]
+  },
+  {
+   "tag": "w04-121",
+   "bearing": 121,
+   "lengthM": 8,
+   "centre": [4.8873305, 52.367773],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00547",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg409-stone-ground",
+     "kind": "relief",
+     "where": "Herengracht 409 south alley flank",
+     "plan": "modelled",
+     "how": "Rusticated stone ground storey with three arched/framed bays and brown brick upper facade with arched sashes",
+     "approxSizeM": [8.0, 11.4],
+     "seenIn": "recording_2025-06-16_06-42-40_00547"
+    }
+   ]
+  },
+  {
+   "tag": "w05-214",
+   "bearing": 214,
+   "lengthM": 6.4,
+   "centre": [4.8870625, 52.367755],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00554",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg403-curved-corner",
+     "kind": "other",
+     "where": "Herengracht 403 / Beulingstraat 27 curved corner",
+     "plan": "modelled",
+     "how": "Curved dark brick canal-corner house with white cornice bands, multipane sashes and red-brick upper panel",
+     "approxSizeM": [6.4, 12.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00554"
+    }
+   ]
+  },
+  {
+   "tag": "w06-123",
+   "bearing": 123,
+   "lengthM": 4.5,
+   "centre": [4.887341, 52.367743],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00225",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg407-alley-return",
+     "kind": "other",
+     "where": "Herengracht 407-409 alley return",
+     "plan": "simplified",
+     "how": "Brown brick alley wall dressed with zoned sash bays",
+     "approxSizeM": [4.5, 9.5],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00225"
+    }
+   ]
+  },
+  {
+   "tag": "w07-304",
+   "bearing": 304,
+   "lengthM": 4,
+   "centre": [4.8873175, 52.367757],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00556",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "beul13-alley-return",
+     "kind": "other",
+     "where": "Beulingstraat 13 east alley flank",
+     "plan": "modelled",
+     "how": "Brick flank with white timber shop/parlor framing and oval-transom portal",
+     "approxSizeM": [4.3, 9.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00556"
+    }
+   ]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

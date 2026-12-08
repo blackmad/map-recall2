@@ -1,0 +1,211 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-396-422",
+ "pand": "0363100012176526",
+ "brief": "scripts/landmarks/herengracht-396-422-brief.md",
+ "signature": [
+  "hg412-sandstone-mansion",
+  "hg404-408-stoops-and-canopy",
+  "hg414-422-canal-mansions",
+  "hg396-402-north-mansions"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 59.5,
+   "centre": [4.887102, 52.367155],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0011_000083",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg396-402-north-mansions",
+     "kind": "gable-stone",
+     "where": "Herengracht 396-402 north stretch",
+     "plan": "modelled",
+     "how": "Warm brown and red-brown brick canal mansions over sandstone souterrains with raised stoops, neck gable (#396) and cornices",
+     "approxSizeM": [25.8, 17.4],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00851"
+    }
+   ]
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 28.9,
+   "centre": [4.887277, 52.3668785],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00862",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg414-422-canal-mansions",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 414-422 south stretch",
+     "plan": "modelled",
+     "how": "Charcoal (#422) and brown brick (#414-#420) canal houses over stone souterrains with stoops, dark iron railings and deep cornices",
+     "approxSizeM": [38.1, 20.3],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00862"
+    }
+   ]
+  },
+  {
+   "tag": "w03-224",
+   "bearing": 224,
+   "lengthM": 17.5,
+   "centre": [4.8866504, 52.3670615],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-03", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [17.5, 16.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 14.6,
+   "centre": [4.886617, 52.367155],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00850",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [{"id": "hg416-stoop-portal", "kind": "other", "where": "Herengracht 416 stoop", "plan": "modelled", "how": "Stone stoop with black iron railings and red/dark paired entrance doors", "approxSizeM": [7.5, 19.7], "seenIn": "b_20241203_0939_Track01_Sphere_00850"}]
+  },
+  {
+   "tag": "w05-313",
+   "bearing": 313,
+   "lengthM": 13.2,
+   "centre": [4.886624, 52.3671595],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track19_Sphere_00046",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [{"id": "hg414-brick-facade", "kind": "other", "where": "Herengracht 414 parlor bays", "plan": "modelled", "how": "Brown brick canal house with multipane white sash windows and left stoop", "approxSizeM": [7.7, 20.1], "seenIn": "b_20250120_0926_Track19_Sphere_00046"}]
+  },
+  {
+   "tag": "w06-133",
+   "bearing": 133,
+   "lengthM": 12.7,
+   "centre": [4.8868765, 52.3670095],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00855",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [{"id": "hg412-sandstone-mansion", "kind": "relief", "where": "Herengracht 412 double mansion", "plan": "modelled", "how": "Monumental 1664 sandstone ashlar double mansion with rusticated base, pilaster bays, double stoop, central portal balcony and cornice", "approxSizeM": [22.0, 18.0], "seenIn": "b_20241203_0939_Track01_Sphere_00855"}]
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 10.4,
+   "centre": [4.8870765, 52.366816],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-07", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [10.4, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w08-223",
+   "bearing": 223,
+   "lengthM": 9.1,
+   "centre": [4.8870219, 52.3669115],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-08", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [9.1, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w09-313",
+   "bearing": 313,
+   "lengthM": 7.8,
+   "centre": [4.886856, 52.3669955],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003014_pano_0003_000237",
+   "capturedAt": "2023-03-27",
+   "checked": true,
+   "items": [{"id": "hg404-408-stoops-and-canopy", "kind": "canopy", "where": "Herengracht 404-408", "plan": "modelled", "how": "Charcoal (#404), cream stone (#406) and brown brick (#408) mansions with high stone stoops, projecting door canopy hood (#406) and iron railings", "approxSizeM": [18.1, 17.3], "seenIn": "TMX7316010203-003014_pano_0003_000237"}]
+  },
+  {
+   "tag": "w10-223",
+   "bearing": 223,
+   "lengthM": 7.1,
+   "centre": [4.8868555, 52.3669485],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-10", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [7.1, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w11-314",
+   "bearing": 314,
+   "lengthM": 5.7,
+   "centre": [4.886969, 52.3670135],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0004_000267",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [{"id": "hg406-canopy-stoop", "kind": "canopy", "where": "Herengracht 406 portal", "plan": "modelled", "how": "Curved stone entrance canopy hood over black panelled door and curved sandstone stoop with wrought-iron balustrade", "approxSizeM": [5.7, 17.3], "seenIn": "TMX7316010203-002542_pano_0004_000267"}]
+  },
+  {
+   "tag": "w12-133",
+   "bearing": 133,
+   "lengthM": 5.3,
+   "centre": [4.8869465, 52.3669215],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-12", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [5.3, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w13-311",
+   "bearing": 311,
+   "lengthM": 5.3,
+   "centre": [4.887046, 52.366866],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-13", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [5.3, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w14-224",
+   "bearing": 224,
+   "lengthM": 4.4,
+   "centre": [4.8869746, 52.3670455],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-14", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [4.4, 15.0], "seenIn": "inferred"}]
+  },
+  {
+   "tag": "w15-44",
+   "bearing": 44,
+   "lengthM": 4.2,
+   "centre": [4.8869175, 52.367008],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00851",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [{"id": "hg400-stone-base", "kind": "other", "where": "Herengracht 400 sandstone lower storey", "plan": "modelled", "how": "Rusticated sandstone ground floor under warm red-brown brick upper bays", "approxSizeM": [4.2, 17.0], "seenIn": "b_20241203_0939_Track01_Sphere_00851"}]
+  },
+  {
+   "tag": "w16-222",
+   "bearing": 222,
+   "lengthM": 4.2,
+   "centre": [4.88679, 52.3669805],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [{"id": "hg-rear-16", "kind": "other", "where": "courtyard rear", "plan": "simplified", "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked", "approxSizeM": [4.2, 15.0], "seenIn": "inferred"}]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

@@ -1,0 +1,92 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-2-16",
+ "pand": "0363100012177447",
+ "brief": "scripts/landmarks/leidsestraat-2-16-brief.md",
+ "signature": [
+  "ls2-h424-stone-corner",
+  "ls4-6-curved-red-brick",
+  "ls8-16-retail-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-233",
+   "bearing": 233,
+   "lengthM": 20.4,
+   "centre": [
+    4.887436,
+    52.3666075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00669",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls8-16-retail-row",
+     "kind": "other",
+     "where": "Leidsestraat 8-16 retail fronts and #16 flank",
+     "plan": "modelled",
+     "how": "Dark charcoal and brown brick upper facades over continuous ground retail shopfronts with white projecting box bay oriel on #12 and #16 west brick flank",
+     "approxSizeM": [25.2, 13.0],
+     "seenIn": "recording_2025-06-16_06-42-40_00669"
+    }
+   ]
+  },
+  {
+   "tag": "w02-52",
+   "bearing": 52,
+   "lengthM": 20,
+   "centre": [
+    4.8876295,
+    52.366701
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00656",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls2-h424-stone-corner",
+     "kind": "colonnade",
+     "where": "Leidsestraat 2 / Herengracht 424 corner building",
+     "plan": "modelled",
+     "how": "Cream stone corner building over dark charcoal ground shopfront fascia, with three-light ribbon/sash windows, stone pilasters and top cornice",
+     "approxSizeM": [11.4, 19.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00656"
+    }
+   ]
+  },
+  {
+   "tag": "w03-141",
+   "bearing": 141,
+   "lengthM": 16.8,
+   "centre": [
+    4.887624,
+    52.3665825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00664",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls4-6-curved-red-brick",
+     "kind": "window-shape",
+     "where": "Leidsestraat 4-6 curved front",
+     "plan": "modelled",
+     "how": "Curved red-brown brick (#4) and charcoal (#6) upper facades with wide three-part white-framed windows over dark retail shopfront",
+     "approxSizeM": [10.5, 17.8],
+     "seenIn": "recording_2025-06-16_06-42-40_00664"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
