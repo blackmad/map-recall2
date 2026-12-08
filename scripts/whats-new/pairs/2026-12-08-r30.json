@@ -1,0 +1,67 @@
+{
+ "about": "Round 30: Staal Pythagorasstraat/Copernicusstraat rows (from the Copernicusstraat, looking SW down the Pythagorasstraat) and Berlage/Van Epen Spreeuwenpark housing (from across the Spreeuwenpark, looking NE).",
+ "pairs": [
+  {
+   "name": "staal-linnaeus",
+   "centre": [
+    4.935599,
+    52.35373844
+   ],
+   "standDeg": 25.73,
+   "standM": 35.7,
+   "before": {
+    "ref": "c34cfa1eff"
+   },
+   "after": {
+    "ref": "8eddb1a775"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 230,
+   "camZoom": 0.75
+  },
+  {
+   "name": "berlage-spreeuwenpark",
+   "centre": [
+    4.91489008,
+    52.38463041
+   ],
+   "standDeg": 225,
+   "standM": 60,
+   "before": {
+    "ref": "c34cfa1eff"
+   },
+   "after": {
+    "ref": "8eddb1a775"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 40,
+   "camZoom": 0.75
+  }
+ ]
+}
