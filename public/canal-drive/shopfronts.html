@@ -596,6 +596,50 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     return tex;
   }
 
+  /** Procedural grocery package label texture (brand stripe, white label band, graphic emblem). */
+  function makeProductPackTex(THREE, style = 0) {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d');
+    const pals = [
+      ['#d03828', '#f6f2e8', '#f2c428'],
+      ['#1f6bb0', '#f4f8fc', '#e85a28'],
+      ['#3f8c46', '#f4f6ee', '#eab224'],
+      ['#eab224', '#26221e', '#d03828'],
+      ['#8a4898', '#f6f2f8', '#48b8a8'],
+      ['#e67222', '#fff8ee', '#2c6296']
+    ];
+    const [bg, label, accent] = pals[((style | 0) % pals.length + pals.length) % pals.length];
+    g.fillStyle = bg; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = label; g.fillRect(6, 16, 52, 32);
+    g.fillStyle = accent; g.fillRect(6, 16, 52, 8);
+    g.fillStyle = bg; g.fillRect(14, 30, 36, 5); g.fillRect(18, 38, 28, 4);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  /** Procedural artisan sourdough crust texture with flour dusting and score marks. */
+  function makeBreadCrustTex(THREE) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = '#c48238'; g.fillRect(0, 0, 128, 128);
+    g.fillStyle = '#9e5c24';
+    for (let i = 0; i < 18; i++) {
+      g.beginPath();
+      g.arc((i * 37) % 128, (i * 53) % 128, 10 + (i % 4) * 4, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.strokeStyle = '#e8c488'; g.lineWidth = 4;
+    for (let s = 24; s <= 104; s += 26) {
+      g.beginPath(); g.moveTo(s - 12, 24); g.quadraticCurveTo(s, 64, s + 12, 104); g.stroke();
+    }
+    g.fillStyle = 'rgba(248, 238, 218, 0.35)';
+    for (let d = 0; d < 28; d++) g.fillRect((d * 43) % 120, (d * 29) % 120, 4, 3);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
   /** Procedural Dutch gallery artwork (canal houses, tulip still life, De Stijl, terracotta arch) — zero flat RGB placeholders! */
   function makePaintingTex(THREE, style = 0) {
     const c = document.createElement('canvas'); c.width = 256; c.height = 320;
@@ -1767,7 +1811,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     } else if (tpl === 'cheese' || tpl === 'henriWillig') {
       // AMSTERDAM CHEESE SHOP (Henri Willig, Zuivelhoeve, Old Amsterdam): oak shelves, stacked wax wheels, golden cut Gouda wedges & 'PROEVERIJ' chalkboard!
       addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe08c, 0xffbe48, tpl === 'henriWillig' ? 0x1e3858 : 0x3b2818);
-      const oak = M(0x6b4728), wax = [M(0xf2c230), M(0xe0a21c), M(0xc8262d), M(0x282828), M(0x5f8c3a)];
+      const oak = M(0x6b4728, 0, 0, 0.56, 0.05), wax = [0xf2c230, 0xe0a21c, 0xc8262d, 0x282828, 0x5f8c3a].map((h) => M(h, 0, 0, 0.28, 0.05));
       const boardTitle = tpl === 'zuivelhoeve' ? 'ZUIVELHOEVE • KAAS & NOTEN' : tpl === 'henriWillig' ? 'HENRI WILLIG • GOUDA' : 'KAAS PROEVERIJ';
       addBoard(hw * 1.02, 0.36, 0, z1 - 0.36, -1.68, boardTitle, [['OUDE GOUDA • TRUFFEL', 'PROEF!']], tpl === 'henriWillig' ? '#182c48' : '#2b2016', '#f6e8c8', '#e6b228');
       for (let r = 0; r < 3; r++) {
@@ -1795,7 +1839,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       // Wide-open walk-in tiled alcove, warm blonde-wood lower curved counter/wainscot wrapping left & back
       // under gleaming stainless steel automatiek cubbies, recessed warm ceiling spotlights, & stainless trash bin at entrance!
       addPendants([-hw * 0.56, 0, hw * 0.56], 0xffe8b4, 0xffd078, 0x262422);
-      const oak = M(0xd8bc90), steel = M(0xd8dde2), snackMat = [M(0xc47a2c), M(0xa85e24), M(0xd89634), M(0xb86c28)];
+      const oak = M(0xd8bc90, 0, 0, 0.48, 0.04), steel = M(0xd8dde2, 0, 0, 0.2, 0.9), snackMat = [M(0xc47a2c), M(0xa85e24), M(0xd89634), M(0xb86c28)];
       // Blonde-wood lower wainscot wrapping left & back walls
       box(hw * 1.96, 0.72, 0.34, 0, z0 + 0.36, -1.56, oak);
       box(0.36, 0.72, 1.38, -hw * 0.84, z0 + 0.36, -0.96, oak);
@@ -2645,7 +2689,9 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     } else if (tpl === 'bakery' || tpl === 'bbrood' || tpl === 'vlaamschBrood' || tpl === 'turkishBakery') {
       // WARM AMSTERDAM BAKERY: oak counter, chalkboard 'VERS BROOD', crusty loaves, wicker baguette basket & glass pastry case!
       addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe098, 0xffbe58, 0x5c3c24);
-      const wood = M(0x7c5230), crust = [M(0xc48238), M(0x9e5c24), M(0xdca04e)], pastry = [M(0xf2d8b8), M(0xe890aa), M(0x6e3a20), M(0xf6e690)];
+      const wood = M(0x7c5230, 0, 0, 0.52, 0.05), breadTex = makeBreadCrustTex(THREE);
+      const crust = [0xd89c52, 0xb87634, 0xebb464].map((h) => new THREE.MeshStandardMaterial({ color: h, map: breadTex, roughness: 0.78, metalness: 0.02 }));
+      const pastry = [M(0xf2d8b8), M(0xe890aa), M(0x6e3a20), M(0xf6e690)];
       const isCenterDoor = tpl === 'bakery' && active?.kind !== 'chain' && vi === 1;
       const cw = isCenterDoor ? hw * 0.78 : hw * 1.48;
       const cx = isCenterDoor ? -hw * 0.52 : -hw * 0.14;
@@ -2660,7 +2706,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       }
       box(cw, 0.58, 0.58, cx, z0 + 0.29, cz, M(0x6e4a2c));
       box(cw + 0.04, 0.05, 0.62, cx, z0 + 0.6, cz, M(0xeae0cc));
-      const glassCase = new THREE.Mesh(new THREE.BoxGeometry(cw * 0.86, 0.42, 0.5), new THREE.MeshLambertMaterial({ color: 0xd8ecf6, transparent: true, opacity: 0.34 }));
+      const glassCase = new THREE.Mesh(new THREE.BoxGeometry(cw * 0.86, 0.42, 0.5), new THREE.MeshStandardMaterial({ color: 0xd8ecf6, transparent: true, opacity: 0.28, roughness: 0.12, metalness: 0.16 }));
       glassCase.position.set(cx, z0 + 0.82, cz); g.add(glassCase);
       for (let i = 0, x = cx - cw * 0.36; x <= cx + cw * 0.36; x += 0.24, i++) cyl(0.1, 0.1, 0.12, x, z0 + 0.68, cz + 0.02, pastry[i % pastry.length]);
       cyl(0.2, 0.16, 0.44, hw * 0.68, z0 + 0.22, -0.62, M(0xa67c44), 10);
@@ -3243,8 +3289,8 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       const layout = ((h >>> 0) + vi) % 4; // Guarantees Variants 1, 2, 3, 4 ALWAYS hit all 4 distinct layouts!
 
       addPendants([-hw * 0.5, 0, hw * 0.5], 0xffecc8, 0xffd28c, pal.rail === 0xc8a248 ? 0x262422 : pal.rail);
-      const railMat = M(pal.rail), plinth = M(pal.wall), oak = M(pal.wood);
-      const cloth = pal.cloth.map(c => M(c));
+      const railMat = M(pal.rail, 0, 0, 0.22, 0.86), plinth = M(pal.wall, 0, 0, 0.55, 0.04), oak = M(pal.wood, 0, 0, 0.54, 0.05);
+      const cloth = pal.cloth.map(c => M(c, 0, 0, 0.86, 0.0));
       box(hw * 1.45, 0.02, 1.05, -hw * 0.1, z0 + 0.015, -0.78, M(pal.rug));
 
       const addMannequin = (mx, my, mz, dressMat, s = 1) => {
@@ -3625,12 +3671,12 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     } else {
       // Supermarkets / drugstores (AH, Ekoplaza, Lidl, Vomar, Jumbo, Dirk, SPAR, Kruidvat, Etos, Chemist):
       // Full-width refrigerated back wall + bright ceiling LED strips + stocked aisles + front fresh-produce crates!
-      const shelfMat = M(0xebe7df), frameDark = M(0x2c3036), coolerBack = M(0xd8e8f2, 0xc4ddf0, 0.25);
+      const shelfMat = M(0xebe7df, 0, 0, 0.48, 0.1), frameDark = M(0x2c3036, 0, 0, 0.32, 0.6), coolerBack = M(0xd8e8f2, 0xc4ddf0, 0.25, 0.24, 0.2);
       const ledStrip = M(0xf8fcff, 0xe8f4ff, 0.95);
       const id = (active?.id || tpl || '').toLowerCase();
       const accentHex = tpl === 'ah' ? 0x00ade6 : tpl === 'jumbo' ? 0xf5b800 : (tpl === 'dirk' || tpl === 'kruidvat' || id.includes('vomar')) ? 0xc8262d : (id.includes('lidl') || id.includes('aldi')) ? 0x1652a0 : 0x3b7a57;
       const accent = M(accentHex), priceStrip = M(0xf4c830);
-      const packs = [M(0xd03828), M(0x1f6bb0), M(0x3f8c46), M(0xeab224), M(0xf0ece2), M(0x8a4898), M(0xe67222), M(0x2aa0a8)];
+      const packs = [0, 1, 2, 3, 4, 5].map((pi) => new THREE.MeshStandardMaterial({ map: makeProductPackTex(THREE, pi), roughness: 0.46, metalness: 0.06 }));
       const produce = [M(0xc82e24), M(0x469436), M(0xf08c1e), M(0xf2cf24), M(0x78b038), M(0xb83858)];
 
       for (const lz of [-0.65, -1.25]) box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, lz, ledStrip);
