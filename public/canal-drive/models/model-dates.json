@@ -12750,6 +12750,171 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "herengracht-459": {
+      "updatedAt": "2026-12-08T21:58:48.801Z",
+      "version": "02341275d71b36dc",
+      "dateSource": "asset-update"
+    },
+    "herengracht-459.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.283Z",
+      "version": "27a0b2f9dfe31afe",
+      "dateSource": "asset-update"
+    },
+    "herengracht-459.lod2": {
+      "updatedAt": "2026-12-08T21:59:21.707Z",
+      "version": "046bdb24cd0f4f90",
+      "dateSource": "asset-update"
+    },
+    "herengracht-477-495": {
+      "updatedAt": "2026-12-08T21:58:49.123Z",
+      "version": "860e4bebb1d8b3f3",
+      "dateSource": "asset-update"
+    },
+    "herengracht-477-495.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.373Z",
+      "version": "a4add29d191316f4",
+      "dateSource": "asset-update"
+    },
+    "herengracht-477-495.lod2": {
+      "updatedAt": "2026-12-08T21:59:22.908Z",
+      "version": "5e3394d616240f64",
+      "dateSource": "asset-update"
+    },
+    "herengracht-515": {
+      "updatedAt": "2026-12-08T22:03:02.497Z",
+      "version": "6d60d6015401a980",
+      "dateSource": "asset-update"
+    },
+    "herengracht-515.lod1": {
+      "updatedAt": "2026-12-08T22:03:04.964Z",
+      "version": "0758b25a9f223ed5",
+      "dateSource": "asset-update"
+    },
+    "herengracht-515.lod2": {
+      "updatedAt": "2026-12-08T22:03:05.210Z",
+      "version": "33d887ca667f46a7",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-11-15-herengracht-445-457": {
+      "updatedAt": "2026-12-08T22:07:56.376Z",
+      "version": "1ccbdd5e2b282d46",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-11-15-herengracht-445-457.lod1": {
+      "updatedAt": "2026-12-08T22:03:04.998Z",
+      "version": "b7df8e6c6ac9375d",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-11-15-herengracht-445-457.lod2": {
+      "updatedAt": "2026-12-08T22:03:05.364Z",
+      "version": "992df4473b57cdbf",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-3-5-singel-480-496": {
+      "updatedAt": "2026-12-08T21:59:14.526Z",
+      "version": "e2c605049ee2ed25",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-3-5-singel-480-496.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.550Z",
+      "version": "de6f0ae2b7ab5976",
+      "dateSource": "asset-update"
+    },
+    "koningsplein-3-5-singel-480-496.lod2": {
+      "updatedAt": "2026-12-08T21:59:24.001Z",
+      "version": "e99748b6f5017c5f",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-24-44": {
+      "updatedAt": "2026-12-08T22:03:02.732Z",
+      "version": "8f198ca2dcb3d724",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-24-44.lod1": {
+      "updatedAt": "2026-12-08T22:03:05.027Z",
+      "version": "2a6fadff33a1ac64",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-24-44.lod2": {
+      "updatedAt": "2026-12-08T22:03:05.725Z",
+      "version": "d5c9e364484fbbb5",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-33-49": {
+      "updatedAt": "2026-12-08T22:03:02.767Z",
+      "version": "a148544152ddd6f5",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-33-49.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.452Z",
+      "version": "06601bbbebdaf226",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-33-49.lod2": {
+      "updatedAt": "2026-12-08T22:03:05.871Z",
+      "version": "a33284f82cc323c0",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-50": {
+      "updatedAt": "2026-12-08T21:58:48.854Z",
+      "version": "988013938289c260",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-50.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.312Z",
+      "version": "3c3e0e08ea353edd",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-50.lod2": {
+      "updatedAt": "2026-12-08T21:59:31.382Z",
+      "version": "5afa86ecd2103158",
+      "dateSource": "asset-update"
+    },
+    "singel-498-504-reguliersdwarsstraat-23-31": {
+      "updatedAt": "2026-12-08T21:58:49.409Z",
+      "version": "7ecf6673f970c7a5",
+      "dateSource": "asset-update"
+    },
+    "singel-498-504-reguliersdwarsstraat-23-31.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.524Z",
+      "version": "feaec3c8cad4228e",
+      "dateSource": "asset-update"
+    },
+    "singel-498-504-reguliersdwarsstraat-23-31.lod2": {
+      "updatedAt": "2026-12-08T21:59:23.838Z",
+      "version": "88f0467529beed52",
+      "dateSource": "asset-update"
+    },
+    "singel-506-520": {
+      "updatedAt": "2026-12-08T22:06:30.188Z",
+      "version": "0da502cb70900c84",
+      "dateSource": "asset-update"
+    },
+    "singel-506-520.lod1": {
+      "updatedAt": "2026-12-08T22:06:31.756Z",
+      "version": "80f8f3b0126b0c0e",
+      "dateSource": "asset-update"
+    },
+    "singel-506-520.lod2": {
+      "updatedAt": "2026-12-08T22:05:28.767Z",
+      "version": "0bc97ba354c5a534",
+      "dateSource": "asset-update"
+    },
+    "singel-522-528-reguliersdwarsstraat-51-53": {
+      "updatedAt": "2026-12-08T21:58:49.325Z",
+      "version": "ed251e7c1209994f",
+      "dateSource": "asset-update"
+    },
+    "singel-522-528-reguliersdwarsstraat-51-53.lod1": {
+      "updatedAt": "2026-12-08T21:59:21.474Z",
+      "version": "89b97a3807e56954",
+      "dateSource": "asset-update"
+    },
+    "singel-522-528-reguliersdwarsstraat-51-53.lod2": {
+      "updatedAt": "2026-12-08T21:59:23.625Z",
+      "version": "f0c93e7571b9f4eb",
+      "dateSource": "asset-update"
     }
   }
 }

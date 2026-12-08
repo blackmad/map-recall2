@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "id": "koningsplein-3-5-singel-480-496",
+ "pand": "0363100012176254",
+ "brief": "scripts/landmarks/koningsplein-3-5-singel-480-496-brief.md",
+ "signature": [
+  "sg490_496_renaissance_gables_cornices",
+  "kp3_5_shopfronts_balconies",
+  "rd7_21_street_shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-296",
+   "bearing": 296,
+   "lengthM": 30.4,
+   "centre": [4.889587, 52.366919],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00640",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kp3_5_shopfronts_balconies",
+     "kind": "colonnade",
+     "where": "Koningsplein 3-5 NW plaza facade (w01-296 s 0..19.6)",
+     "approxSizeM": [19.6, 16.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00640",
+     "how": "red-brick and stone-banded #3 beside brown-brick #5 over grey stone and dark double-height shopfronts with 1st-floor balcony"
+    }
+   ]
+  },
+  {
+   "tag": "w02-213",
+   "bearing": 213,
+   "lengthM": 23.5,
+   "centre": [4.8896365, 52.366738],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track29_Sphere_00005",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd7_21_street_shopfronts",
+     "kind": "canopy",
+     "where": "Reguliersdwarsstraat 7-21 west street front (w02-213 / w07-213)",
+     "approxSizeM": [57.0, 15.8],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track29_Sphere_00005",
+     "how": "continuous row of brown-brick and dark charcoal 18th-c houses with dark restaurant canopies, shopfronts and stepped gables"
+    }
+   ]
+  },
+  {"tag": "w03-116", "bearing": 116, "lengthM": 20.6, "centre": [4.8898477, 52.3667645], "evidence": "photo", "panoId": "TMX7316010203-002542_pano_0002_000060", "capturedAt": "2022-04-25", "checked": true, "items": []},
+  {
+   "tag": "w04-16",
+   "bearing": 16,
+   "lengthM": 18.3,
+   "centre": [4.890109, 52.3669105],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01526",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg490_496_renaissance_gables_cornices",
+     "kind": "crest",
+     "where": "Singel 480-496 canal front (w04-16 s 0..41.1)",
+     "approxSizeM": [41.1, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01526",
+     "how": "Singel 496H neck gable, #494 red-brick and stone-banded Renaissance cornice with hoist dormer, #492A dark charcoal arched dormer and #490 1882 shell-pedimented stepped gable"
+    }
+   ]
+  },
+  {"tag": "w05-32", "bearing": 32, "lengthM": 12.1, "centre": [4.88976, 52.3670135], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01539", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w06-117", "bearing": 117, "lengthM": 11.6, "centre": [4.890038, 52.3666435], "evidence": "photo", "panoId": "TMX7316010203-002932_pano_0002_000020", "capturedAt": "2023-01-13", "checked": true, "items": []},
+  {"tag": "w07-213", "bearing": 213, "lengthM": 11.4, "centre": [4.889868, 52.3666475], "evidence": "photo", "panoId": "b_20250120_0926_Track29_Sphere_00001", "capturedAt": "2025-01-20", "checked": true, "items": []},
+  {"tag": "w08-297", "bearing": 297, "lengthM": 11.3, "centre": [4.889834, 52.3667205], "evidence": "photo", "panoId": "b_20250120_0926_Track29_Sphere_00007", "capturedAt": "2025-01-20", "checked": true, "items": []},
+  {"tag": "w09-31", "bearing": 31, "lengthM": 11.2, "centre": [4.8899095, 52.3669585], "evidence": "photo", "panoId": "TMX7316010203-001975_pano_0000_001365", "capturedAt": "2021-01-22", "checked": true, "items": []},
+  {"tag": "w10-194", "bearing": 194, "lengthM": 9.3, "centre": [4.8900155, 52.366795], "evidence": "photo", "panoId": "b_20250120_0926_Track29_Sphere_00001", "capturedAt": "2025-01-20", "checked": true, "items": []},
+  {"tag": "w11-297", "bearing": 297, "lengthM": 6.8, "centre": [4.8899695, 52.3667705], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01531", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w12-14", "bearing": 14, "lengthM": 6.3, "centre": [4.890037, 52.3667915], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01526", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w13-27", "bearing": 27, "lengthM": 5.8, "centre": [4.889909, 52.3667545], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01526", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w14-214", "bearing": 214, "lengthM": 4.6, "centre": [4.8899715, 52.3666085], "evidence": "photo", "panoId": "TMX7316010203-002932_pano_0002_000012", "capturedAt": "2023-01-13", "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

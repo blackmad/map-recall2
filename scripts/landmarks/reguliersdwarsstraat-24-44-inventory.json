@@ -1,0 +1,74 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersdwarsstraat-24-44",
+ "pand": "0363100012254543",
+ "brief": "scripts/landmarks/reguliersdwarsstraat-24-44-brief.md",
+ "signature": [
+  "rd36_soho_bell_gable_oculus",
+  "rd32_34_renaissance_stone_bands",
+  "rd30_coachhouse_pilaster_pui",
+  "rd38_44_charcoal_commercial_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 37,
+   "centre": [4.8909775, 52.366328],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0002_000047",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd36_soho_bell_gable_oculus",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 36 SoHo pub (w01-13 s 49.4..59.3)",
+     "approxSizeM": [9.9, 11.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000047",
+     "how": "5-bay dark charcoal facade with ground-floor arched shopfront, projecting black fascia canopy, twin wall lanterns, and curved bell gable with round oculus"
+    },
+    {
+     "id": "rd32_34_renaissance_stone_bands",
+     "kind": "relief",
+     "where": "Reguliersdwarsstraat 32-34 twin Neo-Renaissance houses (w01-13 s 59.6..73.6)",
+     "approxSizeM": [14.0, 13.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000047",
+     "how": "twin 1886 red-brown brick facades with cream stone horizontal bands, sandstone pilasters, curved 1st-floor window pediments, deep white cornice and twin hoist dormers"
+    },
+    {
+     "id": "rd30_coachhouse_pilaster_pui",
+     "kind": "colonnade",
+     "where": "Reguliersdwarsstraat 24-30 former coachhouses (w01-13 s 74.0..100.5)",
+     "approxSizeM": [26.5, 8.9],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000055",
+     "how": "long 2-storey dark charcoal and brown-brick coachhouse row with white pilastered ground shopfronts, continuous canopy/cornice and attic dormers"
+    },
+    {
+     "id": "rd38_44_charcoal_commercial_row",
+     "kind": "canopy",
+     "where": "Reguliersdwarsstraat 38-44 east stretch (w01-13 s 0..48.8)",
+     "approxSizeM": [48.8, 12.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000047",
+     "how": "red-brick #38, brown-brick #40, dark charcoal #42 and 2001 #44 commercial corner with glazed shopfronts, projecting canopies and cornices"
+    }
+   ]
+  },
+  {"tag": "w02-103", "bearing": 103, "lengthM": 18.4, "centre": [4.8912145, 52.366212], "evidence": "photo", "panoId": "b_20250120_0926_Track28_Sphere_00001", "capturedAt": "2025-01-20", "checked": true, "items": []},
+  {"tag": "w03-287", "bearing": 287, "lengthM": 15.1, "centre": [4.8906795, 52.366298], "evidence": "photo", "panoId": "TMX7316010203-002542_pano_0002_000055", "capturedAt": "2022-04-25", "checked": true, "items": []},
+  {"tag": "w04-199", "bearing": 199, "lengthM": 15.1, "centre": [4.890752, 52.3662115], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w05-193", "bearing": 193, "lengthM": 11, "centre": [4.8909329, 52.3661755], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w06-297", "bearing": 297, "lengthM": 4.1, "centre": [4.8908675, 52.3662025], "evidence": "photo", "panoId": "TMX7316010203-002542_pano_0002_000053", "capturedAt": "2022-04-25", "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

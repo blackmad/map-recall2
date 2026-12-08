@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-477-495",
+ "pand": "0363100012168394",
+ "brief": "scripts/landmarks/herengracht-477-495-brief.md",
+ "signature": [
+  "hg483_sandstone_palace_stoop",
+  "hg485_portico_balcony",
+  "hg479_481_juliet_balconies",
+  "hg487_495_canal_row_stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 51.7,
+   "centre": [4.891056, 52.365624],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00161",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg483_sandstone_palace_stoop",
+     "kind": "relief",
+     "where": "Herengracht 483 central mansion (w01-193-w s 29.6..48.1)",
+     "approxSizeM": [18.5, 17.2],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "5-bay white sandstone Golden Bend canal palace with double curved stone stoop, wrought-iron handrails, fluted pilasters, carved central portal hood and deep bracketed cornice"
+    },
+    {
+     "id": "hg485_portico_balcony",
+     "kind": "colonnade",
+     "where": "Herengracht 485 (w01-193-w s 48.1..57.1)",
+     "approxSizeM": [9.0, 17.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "cream sandstone mansion with projecting twin-column ground portico, balustraded 1st-floor balcony and stone cornice"
+    },
+    {
+     "id": "hg479_481_juliet_balconies",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 479-481 (w01-193-w s 14.8..29.6)",
+     "approxSizeM": [14.8, 16.7],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "cream-stone 4-bay mansion with grey stone souterrain, elevated stone stoop and wrought-iron Juliet balcony rails on 1st and 2nd floors"
+    },
+    {
+     "id": "hg487_495_canal_row_stoops",
+     "kind": "relief",
+     "where": "Herengracht 487-495 east row (w01-193-e s 0..47.3)",
+     "approxSizeM": [47.3, 20.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00491",
+     "how": "row of five Golden Bend mansions (#487-#495) in brown brick, red-brown brick and dark charcoal masonry over rusticated grey stone souterrains with elevated stoops, portal surrounds and deep white cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 28.5,
+   "centre": [4.890727, 52.365797],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00491",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {"tag": "w03-12", "bearing": 12, "lengthM": 21, "centre": [4.8909235, 52.3659025], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w04-13", "bearing": 13, "lengthM": 13.2, "centre": [4.8914, 52.3658395], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w05-103", "bearing": 103, "lengthM": 8, "centre": [4.8910851, 52.365858], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w06-283", "bearing": 283, "lengthM": 6.5, "centre": [4.8912947, 52.3658236], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w07-103", "bearing": 103, "lengthM": 4.9, "centre": [4.89123, 52.3658255], "evidence": "photo", "panoId": "TMX7316010203-003014_pano_0003_000449", "capturedAt": "2023-03-27", "checked": true, "items": []},
+  {"tag": "w08-283", "bearing": 283, "lengthM": 4.9, "centre": [4.8911379, 52.3658375], "evidence": "photo", "panoId": "TMX7316010203-001900_pano_0005_000875", "capturedAt": "2020-08-31", "checked": true, "items": []},
+  {"tag": "w09-14", "bearing": 14, "lengthM": 4.4, "centre": [4.8912532, 52.3657996], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w10-11", "bearing": 11, "lengthM": 4, "centre": [4.8911011, 52.3658195], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

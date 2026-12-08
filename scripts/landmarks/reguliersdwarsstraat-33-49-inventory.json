@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersdwarsstraat-33-49",
+ "pand": "0363100012175563",
+ "brief": "scripts/landmarks/reguliersdwarsstraat-33-49-brief.md",
+ "signature": [
+  "rd39_43_stepped_bell_gables",
+  "rd45_crenellated_red_parapet",
+  "rd47_49_dark_bell_gables",
+  "rd37_cornice_shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 52.3,
+   "centre": [4.890821, 52.366452],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0002_000050",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd39_43_stepped_bell_gables",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 39-43 central trio (w01-193 s 19.5..35.1)",
+     "approxSizeM": [15.6, 15.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000050",
+     "how": "trio of 4-storey narrow canal houses (#39 red-brick stepped gable, #41 Bar Blend dark-brown curved bell gable with green canopy, #43 brown brick gable)"
+    },
+    {
+     "id": "rd45_crenellated_red_parapet",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 45 (w01-193 s 35.1..40.7)",
+     "approxSizeM": [5.6, 9.4],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000050",
+     "how": "2-storey red-brown brick 1905 house with stone-banded arched windows, iron balcony rail and stepped brick parapet crenellation"
+    },
+    {
+     "id": "rd47_49_dark_bell_gables",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 47-49 east pair (w01-193 s 41.1..52.3)",
+     "approxSizeM": [11.2, 12.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000050",
+     "how": "paired 1752 dark charcoal (#47) and brown brick (#49) bell gables with white sash frames, sandstone scroll trim, hoist beams and black shopfront canopy"
+    },
+    {
+     "id": "rd37_cornice_shopfront",
+     "kind": "canopy",
+     "where": "Reguliersdwarsstraat 33-37 west houses (w01-193 s 0..19.5)",
+     "approxSizeM": [19.5, 13.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000050",
+     "how": "4-bay brown-brick #37 under deep bracketed white cornice beside #35 spout gable and #33 corner house"
+    }
+   ]
+  },
+  {"tag": "w02-13", "bearing": 13, "lengthM": 41.2, "centre": [4.8909335, 52.3665455], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01513", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w03-287", "bearing": 287, "lengthM": 14.3, "centre": [4.890476, 52.3665645], "evidence": "photo", "panoId": "TMX7316010203-002542_pano_0002_000059", "capturedAt": "2022-04-25", "checked": true, "items": []},
+  {"tag": "w04-101", "bearing": 101, "lengthM": 11.9, "centre": [4.8912125, 52.3664535], "evidence": "photo", "panoId": "TMX7316010203-002542_pano_0002_000041", "capturedAt": "2022-04-25", "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-506-520",
+ "pand": "0363100012175812",
+ "brief": "scripts/landmarks/singel-506-520-brief.md",
+ "signature": [
+  "sg512_gosschalk_warehouse_crest",
+  "sg514_518_dark_narrow_arched_arcade",
+  "rd51_512r_banded_arches_balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 33.8,
+   "centre": [4.8909965, 52.366561],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0002_000048",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd51_512r_banded_arches_balconies",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersdwarsstraat / Sint Jorisstraat 51 rear block (w01-193 s 0..34.1)",
+     "approxSizeM": [34.1, 15.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000048",
+     "how": "red-brown brick rear facade with ochre stone arch keystones, wrought-iron Juliet balcony rails and projecting dark cafe canopy"
+    }
+   ]
+  },
+  {
+   "tag": "w02-12",
+   "bearing": 12,
+   "lengthM": 33.4,
+   "centre": [4.891071, 52.366761],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001358",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg512_gosschalk_warehouse_crest",
+     "kind": "relief",
+     "where": "Singel 512 Gosschalk former warehouse (w02-12 s 22.6..33.4)",
+     "approxSizeM": [10.8, 16.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001358",
+     "how": "monumental brown-brick facade with twin shuttered central hoist bays, flanking arched lights, stone lion gable crest and stepped sandstone trim"
+    },
+    {
+     "id": "sg514_518_dark_narrow_arched_arcade",
+     "kind": "colonnade",
+     "where": "Singel 514-520 east canal houses (w02-12 s 0..22.6)",
+     "approxSizeM": [22.6, 20.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001358",
+     "how": "tall narrow dark-charcoal #514 house beside red-brick #518A with continuous arched upper colonnade gallery and #520H brick facade"
+    }
+   ]
+  },
+  {"tag": "w03-103", "bearing": 103, "lengthM": 23.1, "centre": [4.891275, 52.3666295], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01503", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w04-284", "bearing": 284, "lengthM": 10.5, "centre": [4.890813, 52.366745], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01519", "capturedAt": "2025-06-19", "checked": true, "items": []},
+  {"tag": "w05-284", "bearing": 284, "lengthM": 6, "centre": [4.8907635, 52.36662], "evidence": "photo", "panoId": "TMX7316010203-000714_pano_0001_001199", "capturedAt": "2018-05-11", "checked": true, "items": []},
+  {"tag": "w06-283", "bearing": 283, "lengthM": 4.2, "centre": [4.8908385, 52.3666725], "evidence": "photo", "panoId": "recording_2025-06-19_03-28-47_01520", "capturedAt": "2025-06-19", "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

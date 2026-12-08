@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersdwarsstraat-50",
+ "pand": "0363100012175172",
+ "brief": "scripts/landmarks/reguliersdwarsstraat-50-brief.md",
+ "signature": [
+  "rd50_open_gallery_deck",
+  "rd50_white_ribbon_bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-14",
+   "bearing": 14,
+   "lengthM": 59.4,
+   "centre": [4.8921945, 52.366152],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01835",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd50_open_gallery_deck",
+     "kind": "colonnade",
+     "where": "Reguliersdwarsstraat 50 1st-floor open deck (s 0..59.4, y 4.2..7.2)",
+     "approxSizeM": [59.4, 3.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01835",
+     "how": "continuous recessed horizontal deck opening behind dark steel structural columns and parapet rail over ground shopfronts"
+    },
+    {
+     "id": "rd50_white_ribbon_bands",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 50 full street elevation (s 0..59.4, y 0..15.9)",
+     "approxSizeM": [59.4, 15.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01835",
+     "how": "four crisp projecting white horizontal floor bands framing dark-mullioned upper ribbon windows and glazed ground shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w02-194",
+   "bearing": 194,
+   "lengthM": 45.7,
+   "centre": [4.8920385, 52.36602],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

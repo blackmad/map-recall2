@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "id": "koningsplein-11-15-herengracht-445-457",
+ "pand": "0363100012176248",
+ "brief": "scripts/landmarks/koningsplein-11-15-herengracht-445-457-brief.md",
+ "signature": [
+  "kp15_corinthian_shopfront_erker",
+  "hg445_457_canal_row_cornices",
+  "rd4_6_bust_pilaster_shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-33",
+   "bearing": 33,
+   "lengthM": 30.1,
+   "centre": [4.8893735, 52.3667585],
+   "evidence": "photo",
+   "panoId": "b_20250109_1300_Track05_Sphere_00320",
+   "capturedAt": "2025-01-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd4_6_bust_pilaster_shopfront",
+     "kind": "colonnade",
+     "where": "Reguliersdwarsstraat 4-6 and Koningsplein 11 (w01-33 s 20.9..39.8)",
+     "approxSizeM": [18.9, 16.4],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track05_Sphere_00320",
+     "how": "dark charcoal 18th-c houses (#4, #6) with black pilastered shopfront over grey stone plinth beside Koningsplein 11 brick shopfront with stone fascia"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 29.4,
+   "centre": [4.889103, 52.366579],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00197",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg445_457_canal_row_cornices",
+     "kind": "relief",
+     "where": "Herengracht 445-457 canal row (w02-223 s 5.9..47.4)",
+     "approxSizeM": [41.5, 20.9],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00197",
+     "how": "alternating brown-brick (#445, #451, #455) and cream-white stucco/stone (#449, #453) and dark charcoal (#457) canal houses over grey stone souterrains with stoops, hoist beams and bracketed cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 21.1,
+   "centre": [4.889049, 52.366739],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00523",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kp15_corinthian_shopfront_erker",
+     "kind": "colonnade",
+     "where": "Koningsplein 15 corner building (w03-313 s 0..9.4)",
+     "approxSizeM": [9.4, 21.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00523",
+     "how": "5-storey corner house with dark Corinthian-pilaster double-height shopfront, brick upper facade with stone sill bands, rectangular 3rd-storey erker projection and stone cornice"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

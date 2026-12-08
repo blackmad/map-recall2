@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-522-528-reguliersdwarsstraat-51-53",
+ "pand": "0363100012168476",
+ "brief": "scripts/landmarks/singel-522-528-reguliersdwarsstraat-51-53-brief.md",
+ "signature": [
+  "sg522_qq_modernist_shopfront",
+  "sg524_528_canal_neck_gable",
+  "rd51_53_geelvinckssteeg_bell_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 17.7,
+   "centre": [4.8914415, 52.3666195],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01506",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg522_qq_modernist_shopfront",
+     "kind": "colonnade",
+     "where": "Singel 522A (w01-13 s 11.4..15.8)",
+     "approxSizeM": [4.4, 15.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01506",
+     "how": "white concrete-clad shopfront fascia and 3-pane 1st-floor window ribbon between stone piers under white plastered upper facade"
+    },
+    {
+     "id": "sg524_528_canal_neck_gable",
+     "kind": "crest",
+     "where": "Singel 524-528 (w01-13 s 0..11.4)",
+     "approxSizeM": [11.4, 17.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01506",
+     "how": "brown-brick #524 neck gable with sandstone scroll cheeks, dark charcoal #526 with stone shopfront and #528 white corner house"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 14,
+   "centre": [4.891546, 52.3665405],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001646_pano_0001_000072",
+   "capturedAt": "2020-02-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 12.9,
+   "centre": [4.891295, 52.3665805],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01513",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-194",
+   "bearing": 194,
+   "lengthM": 10.9,
+   "centre": [4.8913525, 52.3665125],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0002_000043",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd51_53_geelvinckssteeg_bell_gables",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 51-53 and Geelvinckssteeg 30 (w04-194 s 0..15.1)",
+     "approxSizeM": [15.1, 12.4],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000043",
+     "how": "paired brown brick #51 and dark charcoal #53 bell-gable houses with white shopfronts and sandstone scroll gables beside 1988 Geelvinckssteeg 30 brick wing"
+    }
+   ]
+  },
+  {
+   "tag": "w05-195",
+   "bearing": 195,
+   "lengthM": 6.8,
+   "centre": [4.8914755, 52.3664865],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0002_000041",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
