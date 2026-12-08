@@ -8552,13 +8552,13 @@
       "dateSource": "asset-update"
     },
     "roodenburgh-legmeerstraat-oost": {
-      "updatedAt": "2026-12-08T18:42:09.013Z",
-      "version": "5295347534561382",
+      "updatedAt": "2026-12-08T20:00:41.483Z",
+      "version": "be2d3c8dd4020db2",
       "dateSource": "asset-update"
     },
     "roodenburgh-legmeerstraat-oost.lod1": {
-      "updatedAt": "2026-12-08T18:40:39.437Z",
-      "version": "aaac4e75ed41390c",
+      "updatedAt": "2026-12-08T19:24:06.294Z",
+      "version": "5bf616f433b6a0ce",
       "dateSource": "asset-update"
     },
     "roodenburgh-legmeerstraat-oost.lod2": {
@@ -8567,18 +8567,18 @@
       "dateSource": "asset-update"
     },
     "roodenburgh-legmeerstraat-west": {
-      "updatedAt": "2026-12-08T18:42:08.452Z",
-      "version": "6d8a3dc57a8388b0",
+      "updatedAt": "2026-12-08T20:00:41.128Z",
+      "version": "bec6b960596c1373",
       "dateSource": "asset-update"
     },
     "roodenburgh-legmeerstraat-west.lod1": {
-      "updatedAt": "2026-12-08T18:40:39.304Z",
-      "version": "e9851383da4dda4a",
+      "updatedAt": "2026-12-08T19:24:06.296Z",
+      "version": "beb9da62e3f8aca8",
       "dateSource": "asset-update"
     },
     "roodenburgh-legmeerstraat-west.lod2": {
-      "updatedAt": "2026-12-08T18:40:44.116Z",
-      "version": "cad7e1dbda1d838e",
+      "updatedAt": "2026-12-08T19:24:06.296Z",
+      "version": "401aab6a0bcbbda9",
       "dateSource": "asset-update"
     },
     "room-mate-aitana": {

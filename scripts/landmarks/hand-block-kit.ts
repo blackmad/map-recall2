@@ -13,7 +13,16 @@ import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/pla
  * shell (roofs, non-rectangular walls) is drawn as it is.
  */
 export type P2 = [number, number];
-export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts};
+export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
+  /** A pointed head: the opening is cut to its apex y[1] and closed down to the arch from `spring` (lane gap-fronts3-20261208,
+   * Roodenburgh's portieken). Absent: the rectangular opening as before. Dropped when a wall edge clips the opening. */
+  head?: PointedHead};
+/** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
+ * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
+export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col};
+  /** Set by the kit when a wall piece's end splits the opening: the whole opening's centre (in the piece's t) and width; the
+   * head is drawn for the whole opening and clipped to this piece's part. */
+  whole?: {t: number; w: number}};
 export type Seg = {s: [number, number]; bands: [number, Col][]; wins: Win[]};
 export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: BuildingTools, F: FR) => void;
   /** The front draws its own roof edge in `extra`: the kit's coping is left off its walls (a second band on a wall piece standing
@@ -173,11 +182,72 @@ function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): 
   return yy => faces.find(f => yy >= f.y0 - 1e-6 && yy < f.y1 - 1e-6) ?? faces[faces.length - 1];
 }
 function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts) {
-  const F = faceAt(win.y[0] + 0.01), w = win.w;
-  if (win.y[0] < F.y0 + 0.05 - 1e-6 || win.y[1] > F.y1 - 0.05 + 1e-6 || t - w / 2 < 0.05 || t + w / 2 > F.len - 0.05) return;
+  const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head ? -1e-6 : 0.05;
+  if (win.y[0] < F.y0 + 0.05 - 1e-6 || win.y[1] > F.y1 - 0.05 + 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
   // the first opening listed wins where two would touch
   if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
-  opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o});
+  const o: OpenOpts = {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o};
+  opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], o);
+  if (win.head) {
+    const whole = win.head.whole ?? {t, w};
+    pointedHead(b, F, whole.t, whole.w, win.head.spring, win.y[1], o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head, [t - w / 2, t + w / 2]);
+  }
+}
+/**
+ * The two arcs of a pointed arch `w` wide springing at y = `spring` with its apex at `apex`, centred on t = 0, each centred on
+ * the spring line (t = -c for the right arc, +c for the left); `grow` widens both radii (a ring's extrados). Returns the left
+ * arc from its foot to the apex and the right arc from the apex to its foot, `seg` segments each. A rise under w/2 gives a
+ * drop arch (centres inside the opposite half) and still meets in a point.
+ */
+export function pointedArc(w: number, spring: number, apex: number, seg = 6, grow = 0): {left: P2[]; right: P2[]} {
+  const hw = w / 2, h = apex - spring, c = (h * h - hw * hw) / (2 * hw), R = hw + c + grow;
+  const a0 = Math.acos(Math.max(-1, Math.min(1, -c / R)));
+  const left: P2[] = Array.from({length: seg + 1}, (_, k) => { const a = Math.PI + (a0 - Math.PI) * k / seg; return [c + R * Math.cos(a), spring + R * Math.sin(a)]; });
+  left[seg][0] = 0;
+  return {left, right: left.map(([x, y]) => [-x, y] as P2).reverse()};
+}
+/** Clips a convex polygon in frame coordinates (t, y, o) to t0 <= t <= t1 (Sutherland-Hodgman on t). */
+export function clipToT(pts: [number, number, number][], t0: number, t1: number): [number, number, number][] {
+  let out = pts;
+  for (const [lim, keep] of [[t0, (t: number) => t >= t0 - 1e-9], [t1, (t: number) => t <= t1 + 1e-9]] as [number, (t: number) => boolean][]) {
+    const next: [number, number, number][] = [];
+    for (let i = 0; i < out.length; i++) {
+      const a = out[i], c = out[(i + 1) % out.length], ia = keep(a[0]), ic = keep(c[0]);
+      if (ia) next.push(a);
+      if (ia !== ic) { const k = (lim - a[0]) / (c[0] - a[0]); next.push([lim, a[1] + (c[1] - a[1]) * k, a[2] + (c[2] - a[2]) * k]); }
+    }
+    out = next;
+  }
+  return out;
+}
+const addClipped = (b: BuildingTools, f: FR['f'], ps: {pts: [number, number, number][]}[], c: Col, clip?: [number, number]) =>
+  addPolys(b, f, clip ? ps.map(p => ({pts: clipToT(p.pts, clip[0], clip[1])})).filter(p => p.pts.length >= 3) : ps, c);
+/**
+ * Closes a rectangular opening's top down to a pointed arch: wall-coloured spandrels in the wall plane, the arch's soffit
+ * `depth` deep in the reveal colour, and an optional proud ring (`head.ring`) with its edges. The opening must already be cut
+ * from `spring` to `apex`, `w` wide, centred at t. `clip`: draw only the part over t0..t1 (a piece of a split opening).
+ */
+export function pointedHead(b: BuildingTools, F: FR, t: number, w: number, spring: number, apex: number, depth: number, wall: Col, reveal: Col, head: PointedHead,
+  clip?: [number, number]) {
+  const seg = head.seg ?? 6, hw = w / 2, {left, right} = pointedArc(w, spring, apex, seg);
+  const addPolys = (bb: BuildingTools, f: FR['f'], ps: {pts: [number, number, number][]}[], c: Col) => addClipped(bb, f, ps, c, clip);
+  const P = (q: P2, o: number): [number, number, number] => [t + q[0], q[1], o];
+  const tris: {pts: [number, number, number][]}[] = [];
+  for (const [arc, corner] of [[left, [-hw, apex]], [right, [hw, apex]]] as [P2[], P2][]) for (let i = 0; i < seg; i++) tris.push({pts: [P(corner, 0.002), P(arc[i], 0.002), P(arc[i + 1], 0.002)]});
+  addPolys(b, F.f, tris, wall);
+  const arch = [...left, ...right.slice(1)];
+  /** the strip between o0 > o1 along `pts` (left to right), facing away from the arch's centres (`out`) or into them */
+  const strip = (pts: P2[], o0: number, o1: number, out: boolean) => pts.slice(1).map((q, i) => {
+    const a = pts[i], quad = [P(a, o0), P(q, o0), P(q, o1), P(a, o1)];
+    return {pts: out ? quad : quad.reverse()};
+  });
+  addPolys(b, F.f, strip(arch, 0.002, -depth, false), reveal);
+  if (head.ring) {
+    const {th, out, c} = head.ring, ext = pointedArc(w, spring, apex, seg, th), extA = [...ext.left, ...ext.right.slice(1)], fr: {pts: [number, number, number][]}[] = [];
+    for (let i = 0; i + 1 < arch.length; i++) fr.push({pts: [P(arch[i], out), P(arch[i + 1], out), P(extA[i + 1], out), P(extA[i], out)]});
+    const footL: P2[] = [extA[0], arch[0]], footR: P2[] = [arch[arch.length - 1], extA[extA.length - 1]];
+    addPolys(b, F.f, [...fr, ...strip(extA, out, 0, true), ...strip(arch, out, 0.002, false), ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);
+  }
 }
 /**
  * An elongated hexagon W wide and H tall, centred, its pointed ends tapering over H/2 (Van Epen's landing lights in the
@@ -301,10 +371,13 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
     const faceAt = bandFaces(w, p0, p1, seg.bands);
     const lo = s0 + p0 + 0.08, hi = s0 + p1 - 0.08;
     for (const win of seg.wins) {
-      const a = Math.max(lo, win.s - win.w / 2), c = Math.min(hi, win.s + win.w / 2);
-      if (c - a < Math.min(0.45, win.w * 0.6)) continue;
+      // a pointed opening runs on across a wall piece's end (a portiek on a party line), its head split with it
+      const m = win.head ? 0.08 : 0;
+      const a = Math.max(lo - m, win.s - win.w / 2), c = Math.min(hi + m, win.s + win.w / 2);
+      if (c - a < Math.min(win.head ? 0.05 : 0.45, win.w * 0.6)) continue;
       const share = (c - a) / win.w, cols = win.o?.cols ? Math.max(1, Math.round(win.o.cols * share)) : undefined;
-      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}}, o.defaults ?? {});
+      const head = win.head && c - a < win.w - 1e-6 ? {head: {...win.head, whole: {t: win.s - s0 - p0, w: win.w}}} : {};
+      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head}, o.defaults ?? {});
     }
   }
   const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]);
