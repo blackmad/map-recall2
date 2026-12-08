@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsegracht-1-15",
+ "pand": "0363100012176464",
+ "brief": "scripts/landmarks/leidsegracht-1-15-brief.md",
+ "signature": [
+  "lg1-3-eaves-dormers",
+  "lg5-7-neck-gables",
+  "lg9-15-cornice-portico"
+ ],
+ "walls": [
+  {
+   "tag": "w01-330",
+   "bearing": 330,
+   "lengthM": 44.4,
+   "centre": [
+    4.88634,
+    52.367253
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01764",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg1-3-eaves-dormers",
+     "kind": "other",
+     "where": "Leidsegracht 1-3 east end",
+     "plan": "modelled",
+     "how": "Charcoal (#1) and warm brown (#3) two-storey brick canal houses over grey stone souterrain with stoops, white eaves cornices, and pitched roof dormers",
+     "approxSizeM": [18.8, 10.6],
+     "seenIn": "recording_2025-06-16_04-42-37_01764"
+    },
+    {
+     "id": "lg5-7-neck-gables",
+     "kind": "gable-stone",
+     "where": "Leidsegracht 5-7 middle",
+     "plan": "modelled",
+     "how": "Tall four-storey (#5) and three-storey (#7) brown brick neck gables with sandstone cheek scrolls, arched crest pediments, loft shutters, and hoist beams",
+     "approxSizeM": [12.7, 18.4],
+     "seenIn": "recording_2025-06-16_04-42-37_01764"
+    },
+    {
+     "id": "lg9-15-cornice-portico",
+     "kind": "balcony-ironwork",
+     "where": "Leidsegracht 9-15 west stretch",
+     "plan": "modelled",
+     "how": "Brown brick mansions over stone souterrains with stoops, classical portal (#9), neck gable (#11), and bracketed cornices (#9, #13-15)",
+     "approxSizeM": [30.8, 17.4],
+     "seenIn": "recording_2025-06-16_04-42-37_01764"
+    }
+   ]
+  },
+  {
+   "tag": "w02-240",
+   "bearing": 240,
+   "lengthM": 12.6,
+   "centre": [
+    4.8861045,
+    52.367104
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track19_Sphere_00037",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg15-portico-flank",
+     "kind": "colonnade",
+     "where": "Leidsegracht 15 west wing & front portico",
+     "plan": "modelled",
+     "how": "Brick flank and front sandstone two-column portico balcony on Leidsegracht 15",
+     "approxSizeM": [12.6, 15.3],
+     "seenIn": "b_20250120_0926_Track19_Sphere_00037"
+    }
+   ]
+  },
+  {
+   "tag": "w03-150",
+   "bearing": 150,
+   "lengthM": 10.2,
+   "centre": [
+    4.886326,
+    52.367116
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "lg-courtyard-rear-150",
+     "kind": "other",
+     "where": "courtyard rear walls",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [10.2, 13.0],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-240",
+   "bearing": 240,
+   "lengthM": 5.4,
+   "centre": [
+    4.8864359,
+    52.367148
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track19_Sphere_00040",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg7-stoop-souterrain",
+     "kind": "other",
+     "where": "Leidsegracht 7-9 stone souterrain and stoop",
+     "plan": "modelled",
+     "how": "Grey stone souterrain plinth and raised sandstone stoop with dark railings",
+     "approxSizeM": [5.4, 12.0],
+     "seenIn": "b_20250120_0926_Track19_Sphere_00040"
+    }
+   ]
+  },
+  {
+   "tag": "w05-151",
+   "bearing": 151,
+   "lengthM": 4.1,
+   "centre": [
+    4.8861775,
+    52.367064
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "lg-courtyard-rear-151",
+     "kind": "other",
+     "where": "courtyard rear wing",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard wall dressed with zoned sash bays where unblocked",
+     "approxSizeM": [4.1, 12.0],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

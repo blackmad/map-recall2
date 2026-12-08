@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-439-453",
+ "pand": "0363100012169293",
+ "brief": "scripts/landmarks/keizersgracht-439-453-brief.md",
+ "signature": [
+  "kg453-morlang-charcoal-awning",
+  "kg451-stone-shop-and-rails",
+  "kg447-oriel-bay",
+  "kg439-449-stoops-and-cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 28.6,
+   "centre": [
+    4.886457,
+    52.3664345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00453",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg439-449-stoops-and-cornices",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 439-449 north stretch",
+     "plan": "modelled",
+     "how": "Warm brown brick canal houses over grey stone souterrains with raised sandstone stoops, dark iron railings, framed portals and white bracketed cornices",
+     "approxSizeM": [32.4, 20.0],
+     "seenIn": "recording_2025-06-16_06-21-55_00453"
+    },
+    {
+     "id": "kg447-oriel-bay",
+     "kind": "other",
+     "where": "Keizersgracht 447 first-floor right bay",
+     "plan": "modelled",
+     "how": "Projecting white painted timber box bay oriel above stone ground plinth",
+     "approxSizeM": [1.8, 3.0],
+     "seenIn": "recording_2025-06-16_06-21-55_00453"
+    }
+   ]
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 17.9,
+   "centre": [
+    4.8866945,
+    52.3664735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kg439-453-courtyard-rear",
+     "kind": "other",
+     "where": "courtyard rear facades",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [17.9, 14.0],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 15,
+   "centre": [
+    4.886396,
+    52.366294
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00446",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg451-stone-shop-and-rails",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 451",
+     "plan": "modelled",
+     "how": "Grey stone ground shopfront, three arched bel-etage openings, dark iron Juliet balcony rails on first floor, and shuttered loft neck gable",
+     "approxSizeM": [7.4, 18.5],
+     "seenIn": "recording_2025-06-16_06-21-55_00446"
+    },
+    {
+     "id": "kg453-morlang-charcoal-awning",
+     "kind": "canopy",
+     "where": "Keizersgracht 453",
+     "plan": "modelled",
+     "how": "Dark charcoal canal house over grey stone souterrain with left stoop, wide canopy awning across first-floor sill, three upper sash bays and console cornice",
+     "approxSizeM": [7.4, 20.7],
+     "seenIn": "recording_2025-06-16_06-21-55_00446"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

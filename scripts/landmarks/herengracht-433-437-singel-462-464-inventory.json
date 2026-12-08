@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-433-437-singel-462-464",
+ "pand": "0363100012177602",
+ "brief": "scripts/landmarks/herengracht-433-437-singel-462-464-brief.md",
+ "signature": [
+  "hg435-437-stone-arcade-balcony",
+  "hg433-sandstone-portal",
+  "singel462-464-supperhotel-stone",
+  "heisteeg-passage-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 18,
+   "centre": [4.8881285, 52.3671375],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00535",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg433-sandstone-portal",
+     "kind": "relief",
+     "where": "Herengracht 433 canal front",
+     "plan": "modelled",
+     "how": "Brown brick 1720 canal house over grey stone souterrain with raised double stoop and ornate arched sandstone entrance portal",
+     "approxSizeM": [16.5, 15.9],
+     "seenIn": "recording_2025-06-16_06-42-40_00535"
+    }
+   ]
+  },
+  {
+   "tag": "w02-306",
+   "bearing": 306,
+   "lengthM": 13.8,
+   "centre": [4.8880914, 52.367243],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00540",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "heisteeg-passage-flank",
+     "kind": "other",
+     "where": "Herengracht 433 north Heisteeg flank",
+     "plan": "modelled",
+     "how": "Tall brown brick Heisteeg elevation with diamond-transom stoop door and cream wing",
+     "approxSizeM": [32.8, 22.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00540"
+    }
+   ]
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 13.2,
+   "centre": [4.8888974, 52.3674515],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00006",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "koningsplein-south-flank",
+     "kind": "other",
+     "where": "Herengracht 435-437 Koningsplein flank",
+     "plan": "modelled",
+     "how": "Cream stone upper elevation over dark timber carriage doors",
+     "approxSizeM": [14.1, 22.9],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00006"
+    }
+   ]
+  },
+  {
+   "tag": "w04-320",
+   "bearing": 320,
+   "lengthM": 13.1,
+   "centre": [4.8888969, 52.367451],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track17_Sphere_00014",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel464-heisteeg-corner",
+     "kind": "other",
+     "where": "Singel 464 Heisteeg corner",
+     "plan": "modelled",
+     "how": "Sandstone-trimmed brick and stone elevation over high portal",
+     "approxSizeM": [13.1, 18.0],
+     "seenIn": "b_20250120_0926_Track17_Sphere_00014"
+    }
+   ]
+  },
+  {
+   "tag": "w05-224",
+   "bearing": 224,
+   "lengthM": 11,
+   "centre": [4.888287, 52.367049],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00531",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg435-437-stone-arcade-balcony",
+     "kind": "colonnade",
+     "where": "Herengracht 435-437 canal front",
+     "plan": "modelled",
+     "how": "Curved brown brick facade over rusticated stone ground arcade with arched shop bays, central projecting sandstone portico balcony and stone pilasters",
+     "approxSizeM": [13.0, 20.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00531"
+    }
+   ]
+  },
+  {
+   "tag": "w06-50",
+   "bearing": 50,
+   "lengthM": 6.5,
+   "centre": [4.88894, 52.3675125],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003013_pano_0015_000051",
+   "capturedAt": "2023-03-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel462-464-supperhotel-stone",
+     "kind": "canopy",
+     "where": "Singel 462-464 canal front",
+     "plan": "modelled",
+     "how": "Cream stone curved facades over black retail/hotel ground fascia (#462) and framed entrance (#464)",
+     "approxSizeM": [12.9, 18.3],
+     "seenIn": "TMX7316010203-003013_pano_0015_000051"
+    }
+   ]
+  },
+  {
+   "tag": "w07-50",
+   "bearing": 50,
+   "lengthM": 6.3,
+   "centre": [4.889, 52.3674675],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003046_pano_0001_000043",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "singel464-gable",
+     "kind": "gable-stone",
+     "where": "Singel 464 upper front",
+     "plan": "modelled",
+     "how": "Cream stone upper bays with sandstone gable coping",
+     "approxSizeM": [6.4, 18.0],
+     "seenIn": "TMX7316010203-003046_pano_0001_000043"
+    }
+   ]
+  },
+  {
+   "tag": "w08-311",
+   "bearing": 311,
+   "lengthM": 4.1,
+   "centre": [4.8881704, 52.367307],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00542",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg433-bokkengang-door",
+     "kind": "other",
+     "where": "Herengracht 433 Oude Bokkengang doorway",
+     "plan": "modelled",
+     "how": "White-framed side doorway beside stone stoop on Heisteeg corner",
+     "approxSizeM": [4.1, 16.0],
+     "seenIn": "recording_2025-06-16_06-42-40_00542"
+    }
+   ]
+  }
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

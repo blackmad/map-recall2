@@ -155,6 +155,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'bloemgracht-20-36': 420, 'herengracht-491-505': 420, 'nieuwezijds-voorburgwal-159-177': 420,
   'herengracht-411-435': 420,
   'herengracht-515': 420, 'reguliersdwarsstraat-50': 420,
+  'singel-436-440-beulingstraat-5-9': 420,
+  'herengracht-433-437-singel-462-464': 420,
+  'singel-454-458': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsegracht-17-27",
+ "pand": "0363100012169436",
+ "brief": "scripts/landmarks/leidsegracht-17-27-brief.md",
+ "signature": [
+  "lg19-21-brick-and-charcoal",
+  "lg27-carriage-doors",
+  "lg17-tall-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-240",
+   "bearing": 240,
+   "lengthM": 24.6,
+   "centre": [
+    4.885753,
+    52.366916
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00180",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg27-carriage-doors",
+     "kind": "window-shape",
+     "where": "Leidsegracht 27 Keizersgracht-side coach portal",
+     "plan": "modelled",
+     "how": "White timber-framed double carriage doors and diamond-lattice transom over side entrance below brick upper windows",
+     "approxSizeM": [8.2, 8.9],
+     "seenIn": "b_20241203_0939_Track03_Sphere_00180"
+    }
+   ]
+  },
+  {
+   "tag": "w02-330",
+   "bearing": 330,
+   "lengthM": 12.6,
+   "centre": [
+    4.885741,
+    52.3670395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01774",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg17-tall-house",
+     "kind": "other",
+     "where": "Leidsegracht 17 east end",
+     "plan": "modelled",
+     "how": "Tall five-storey brown brick canal house with stone souterrain, portal and cornice",
+     "approxSizeM": [6.2, 19.6],
+     "seenIn": "recording_2025-06-16_04-42-37_01774"
+    },
+    {
+     "id": "lg19-21-brick-and-charcoal",
+     "kind": "balcony-ironwork",
+     "where": "Leidsegracht 19-21",
+     "plan": "modelled",
+     "how": "Brown brick #19 with left stoop, white portal, cornice & twin roof dormers beside dark charcoal #21 with grey souterrain, right stoop, Juliet window rails & console cornice",
+     "approxSizeM": [12.8, 15.4],
+     "seenIn": "recording_2025-06-16_04-42-37_01774"
+    },
+    {
+     "id": "lg23-27-west",
+     "kind": "gable-stone",
+     "where": "Leidsegracht 23-27 west row",
+     "plan": "modelled",
+     "how": "Brown brick canal houses (#23 neck gable, #25 low wing, #27 corner house) over stone plinths with stoops and sandstone gable trim",
+     "approxSizeM": [20.0, 15.9],
+     "seenIn": "recording_2025-06-16_04-42-37_01774"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

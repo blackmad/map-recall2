@@ -819,6 +819,21 @@ import {buildKerkstraat196202} from './kerkstraat-196-202-builder';
 import {buildKerkstraat201227} from './kerkstraat-201-227-builder';
 import {buildKerkstraat245255} from './kerkstraat-245-255-builder';
 import {buildKerkstraat309317Reguliersgracht6268} from './kerkstraat-309-317-reguliersgracht-62-68-builder';
+import {buildLeidsegracht115} from './leidsegracht-1-15-builder';
+import {buildLeidsegracht1727} from './leidsegracht-17-27-builder';
+import {buildKeizersgracht421437} from './keizersgracht-421-437-builder';
+import {buildKeizersgracht439453} from './keizersgracht-439-453-builder';
+import {buildLeidsestraat1834} from './leidsestraat-18-34-builder';
+import {buildLeidsestraat216} from './leidsestraat-2-16-builder';
+import {buildHerengracht396422} from './herengracht-396-422-builder';
+import {buildBeulingstraat1327Herengracht403409} from './beulingstraat-13-27-herengracht-403-409-builder';
+import {buildBeulingstraat214Herengracht397401} from './beulingstraat-2-14-herengracht-397-401-builder';
+import {buildHerengracht419429} from './herengracht-419-429-builder';
+import {buildSingel436440Beulingstraat59} from './singel-436-440-beulingstraat-5-9-builder';
+import {buildHerengracht433437Singel462464} from './herengracht-433-437-singel-462-464-builder';
+import {buildSingel454458} from './singel-454-458-builder';
+import {buildSingel448450} from './singel-448-450-builder';
+import {buildKoningsplein1012} from './koningsplein-10-12-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1910,6 +1925,21 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kerkstraat-201-227')buildKerkstraat201227(w,d,helpers);
     else if(id==='kerkstraat-245-255')buildKerkstraat245255(w,d,helpers);
     else if(id==='kerkstraat-309-317-reguliersgracht-62-68')buildKerkstraat309317Reguliersgracht6268(w,d,helpers);
+    else if(id==='leidsegracht-1-15')buildLeidsegracht115(w,d,helpers);
+    else if(id==='leidsegracht-17-27')buildLeidsegracht1727(w,d,helpers);
+    else if(id==='keizersgracht-421-437')buildKeizersgracht421437(w,d,helpers);
+    else if(id==='keizersgracht-439-453')buildKeizersgracht439453(w,d,helpers);
+    else if(id==='leidsestraat-18-34')buildLeidsestraat1834(w,d,helpers);
+    else if(id==='leidsestraat-2-16')buildLeidsestraat216(w,d,helpers);
+    else if(id==='herengracht-396-422')buildHerengracht396422(w,d,helpers);
+    else if(id==='beulingstraat-13-27-herengracht-403-409')buildBeulingstraat1327Herengracht403409(w,d,helpers);
+    else if(id==='beulingstraat-2-14-herengracht-397-401')buildBeulingstraat214Herengracht397401(w,d,helpers);
+    else if(id==='herengracht-419-429')buildHerengracht419429(w,d,helpers);
+    else if(id==='singel-436-440-beulingstraat-5-9')buildSingel436440Beulingstraat59(w,d,helpers);
+    else if(id==='herengracht-433-437-singel-462-464')buildHerengracht433437Singel462464(w,d,helpers);
+    else if(id==='singel-454-458')buildSingel454458(w,d,helpers);
+    else if(id==='singel-448-450')buildSingel448450(w,d,helpers);
+    else if(id==='koningsplein-10-12')buildKoningsplein1012(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

@@ -1,0 +1,135 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-18-34",
+ "pand": "0363100012176396",
+ "brief": "scripts/landmarks/leidsestraat-18-34-brief.md",
+ "signature": [
+  "ls24-art-nouveau-oriel",
+  "ls34-keizersgracht-corner",
+  "ls26-neck-gable",
+  "ls18-30-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-143",
+   "bearing": 143,
+   "lengthM": 27.4,
+   "centre": [
+    4.887221,
+    52.366394
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00671",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls24-art-nouveau-oriel",
+     "kind": "other",
+     "where": "Leidsestraat 24",
+     "plan": "modelled",
+     "how": "Art Nouveau facade with projecting curved bronze/timber first-floor bay oriel over dark retail shopfront, cream stone upper piers, bracketed cornice and wide arched roof dormer",
+     "approxSizeM": [6.3, 15.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00671"
+    },
+    {
+     "id": "ls26-neck-gable",
+     "kind": "gable-stone",
+     "where": "Leidsestraat 26",
+     "plan": "modelled",
+     "how": "Brown brick facade with sandstone cheek scrolls, semicircular neck-gable crest, loft window and recessed ground shopfront",
+     "approxSizeM": [3.2, 12.1],
+     "seenIn": "recording_2025-06-16_06-42-40_00671"
+    },
+    {
+     "id": "ls18-30-shopfronts",
+     "kind": "canopy",
+     "where": "Leidsestraat 18-30",
+     "plan": "modelled",
+     "how": "Continuous commercial ground shopfronts under #30 cream stone cornice facade, #28 dark charcoal cornice facade, and #18-#20 brick/stone upper elevations",
+     "approxSizeM": [25.0, 15.8],
+     "seenIn": "recording_2025-06-16_06-42-40_00671"
+    }
+   ]
+  },
+  {
+   "tag": "w02-321",
+   "bearing": 321,
+   "lengthM": 25.3,
+   "centre": [
+    4.887025,
+    52.3665325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ls18-34-rear-321",
+     "kind": "other",
+     "where": "courtyard rear facades",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [25.3, 15.0],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w03-233",
+   "bearing": 233,
+   "lengthM": 20,
+   "centre": [
+    4.886971,
+    52.36639
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00677",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls34-keizersgracht-corner",
+     "kind": "other",
+     "where": "Leidsestraat 34 Keizersgracht flank",
+     "plan": "modelled",
+     "how": "Five-storey red-brown brick corner building with horizontal sandstone speklagen bands, deep charcoal retail shopfront fascia, and white cornice",
+     "approxSizeM": [20.0, 21.6],
+     "seenIn": "recording_2025-06-16_06-42-40_00677"
+    }
+   ]
+  },
+  {
+   "tag": "w04-52",
+   "bearing": 52,
+   "lengthM": 19.6,
+   "centre": [
+    4.8872915,
+    52.366538
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00664",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls18-east-flank",
+     "kind": "other",
+     "where": "Leidsestraat 18 east flank",
+     "plan": "simplified",
+     "how": "Brick flank dressed with zoned sash bays where unblocked",
+     "approxSizeM": [15.8, 14.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00664"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
