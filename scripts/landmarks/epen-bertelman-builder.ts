@@ -6,7 +6,6 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import type {Win} from './hand-block-kit';
 import {build, columns, roofAt, runSeams, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
-import {cantedBayOn} from './canted-bay-kit';
 import krusemanSource from './epen-krusemanstraat-footprints.json';
 import bertelmanstraatSource from './epen-bertelmanstraat-footprints.json';
 import bertelmanpleinSource from './epen-bertelmanplein-footprints.json';
@@ -476,19 +475,30 @@ export function hartLayout(e: RunLike, seams: number[]): HartLayout {
     const fits = (d: number) => d - DOOR2 / 2 >= 0.4 && d + DOOR2 / 2 <= e.len - 0.4;
     if (fits(v - PAIR_H) && fits(v + PAIR_H)) { door(v - PAIR_H, {kind: 'pair'}); door(v + PAIR_H, {kind: 'pair'}); }
   }
-  // Terborgstraat runs 5-6.2 m long between the projecting fronts: a canted oriel over the ground storey (w16-197 .. w19-196),
-  // two ground windows under it
-  // (not on the 5.6 m front of Gerard Terborgstraat 080-082 at x = -60.8: the openings gate reads its oriel lights as behind
-  // the plane of the projecting fronts either side, which stand 0.78 m out there; drawn with plain windows instead)
-  const bay = face === 'terborg' && e.len >= 5 && e.len <= 6.2 && !doors.length && Math.hypot(mx + 60.75, mz - 3.5) > 1.5;
+  // Terborgstraat 5-6.2 m runs without a door: the front of a full-height canted bay (3DBAG draws it, 0.77 m out, with 1.07 m
+  // canted cheeks either side). Gerard Terborgstraat 080-082 (w19-196, 50 px/m) and its three twins (w16-197 .. w18-196): on
+  // every storey, the ground included, a two-light window, a single, a gap, a single and a two-light window, mirrored
+  // (window edges 0.2-1.44, 1.74-2.36 m from each end); white flower-box ledges under the first-storey pairs; no attic lights.
+  // Lane gap-bays2-20261208: before, a 0.6 m oriel box from 3.6 m stood on this front (doubling the projection) and
+  // 080-082 had two plain three-light windows; the cheeks were blank.
+  if (face === 'terborg' && e.len >= 5 && e.len <= 6.2 && !doors.length) {
+    for (const [o, w, n] of [[0.82, 1.24, 2], [2.05, 0.62, 1]] as const) for (const c of [o, e.len - o]) { cols.push(c); info.set(key(c), {w, cols: n, attic: 'none'}); }
+    return {...done(), bay: true};
+  }
+  // a canted cheek of such a bay (1.07 m, about 56 degrees off the front): one narrow light on every storey (w19-196 thumb)
+  const off = Math.abs(((Math.atan2(e.n[0], -e.n[1]) * 180 / Math.PI + 360) % 360) - 197);
+  if (e.len >= 0.9 && e.len <= 1.25 && off >= 40 && off <= 72 && Math.hypot(mx + 30, mz - 6) < 80) {
+    cols.push(e.len / 2); info.set(key(e.len / 2), {w: 0.45, cols: 1, attic: 'none'});
+    return done();
+  }
   doors.sort((x, y) => x - y);
   const free: [number, number][] = [];
   let lo = 0.4;
   for (const d of doors) { const half = kinds.get(key(d))!.kind === 'single' ? 0.5 : DOOR2 / 2; const l = d - half - 1.25; if (l > lo) free.push([lo, l]); lo = Math.max(lo, d + half + 1.25); }
   if (e.len - 0.4 > lo) free.push([lo, e.len - 0.4]);
-  for (const [a, b] of free) for (const c of fillCols(a, b, W3, 2.6)) add(c, W3, 3, bay ? 'none' : 'squares', !bay);
+  for (const [a, b] of free) for (const c of fillCols(a, b, W3, 2.6)) add(c, W3, 3, 'squares');
   if (!cols.length && !doors.length && e.len >= 1.3) add(e.len / 2, Math.min(W3, e.len - 0.8), e.len - 0.8 >= 1.5 ? 3 : 2, 'none');
-  return {...done(), ...(bay ? {bay: true} : {})};
+  return done();
 }
 
 /** A pointed end of a stair strip: a white diamond `w` across, its centre `y`, standing 4 cm proud. */
@@ -596,15 +606,10 @@ const hartStyle = (tag: string, raw: unknown): Style => {
         put(b, F.f, polyRingHex(0.42, 0.09, 0.05), c, 14.25, 0, 'frame');
         slab(b, F.f, c, at.top - 0.62, 0.16, 0.18, 0.6, 'dark');
       }
-      // the canted oriel over the ground storey (register: "driezijdige erkers ... rustende op betonnen afgeschuinde consoles";
-      // w16-197 .. w19-196: 4.0 m at the wall, a 2.8 m front 0.6 m out, storeys 1-4, three lights on the front)
-      if (L?.bay) {
-        cantedBayOn(b, F.f, {
-          plan: {t: F.len / 2, base: 4.0, front: 2.8, out: 0.6}, body: [3.6, 12.6],
-          windows: ROWS_HART.slice(1).map(([y0, y1]) => ({y0, y1, cols: 3, rows: 2, sideCols: 1, margin: 0.15, out: 0.02})),
-          bands: [{y: 12.6, h: 0.15, d: 0.06, colour: 'greyBrick'}], corbel: {y0: 3.0, foot: 0.4, colour: 'sandstone'},
-          colours: {wall: 'brick', trim: 'greyBrick', glass: 'glass', frame: 'frame'},
-        });
+      // the bay front's white flower-box ledges under the first-storey window pairs (w19-196: 0.1 m proud of the sills' line,
+      // 0.25 m out; the small brackets under them left off: audit:glb reads a loose white block as an opening off its wall)
+      if (L?.bay) for (const [p, q] of [[0.25, 2.42], [F.len - 2.42, F.len - 0.25]]) {
+        slab(b, F.f, (p + q) / 2, ROWS_HART[1][0] - 0.22, q - p, 0.12, 0.25, 'frame');
       }
     },
     roofFor: () => 'concrete', seam: seams(raw), isCourt: hartCourt((raw as {complexRings: number[][][]}).complexRings),
