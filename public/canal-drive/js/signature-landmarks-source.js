@@ -14,7 +14,7 @@
 import { createRecipeLook, RECIPE_LOOK_SHARED } from '../../../src/canalRecall/buildingRecipe/recipeLook.ts';
 import { plainBounds, withinView } from '../../../src/canalRecall/engine/worldStreamer.ts';
 import { normaliseLandmarkMaterials } from '../../../src/canalRecall/landmarks/landmarkShading.ts';
-import { attachRetailFit, installRetailApertures } from '../../../src/canalRecall/retailFit/three.ts';
+import { attachRetailFit, installRetailApertures, installRetailApertureTemplates } from '../../../src/canalRecall/retailFit/three.ts';
 import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.ts';
 import { SHOP_ROOM_LAYERS } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
 import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
@@ -252,6 +252,7 @@ export class SignatureLandmarks {
     if (!this._aperturesRequested && typeof window !== 'undefined' && typeof fetch === 'function') {
       this._aperturesRequested = true;
       fetch(new URL('./retail-apertures.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertures(d); }).catch(() => {});
+      fetch(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertureTemplates(d); }).catch(() => {});
     }
     if (this.streetChunks !== true || !this.buildingTypes) return;
     const script = document.createElement('script');
@@ -1769,7 +1770,7 @@ export class SignatureLandmarks {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
       material: () => {
-        const mat = this.cityLook.material({ lit: this._lit, kind: 'chunk', side: THREE.FrontSide });
+        const mat = this.cityLook.material({ lit: this._lit, kind: 'slot', side: THREE.FrontSide });
         if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + SHOP_ROOM_LAYERS];
         return mat;
       },

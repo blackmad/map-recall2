@@ -15,6 +15,7 @@ import { CHAIN_LOGO_PAGES } from './retailChainLogos.js';
 import { FILLER_LAYERS } from './retailPaneFillers.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { retailIndie2On } from './retailIndie2.js';
+import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
 
 export const RETAIL_REAL_DEFAULT = true;
 export function retailRealEnabled(search?: string | null, env?: string | null): boolean {
@@ -40,9 +41,11 @@ export const VARIETY_BASE = CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES;
 /** Lane retail-r2-20261129: the second goods block (retailGoods.ts GOODS_KINDS_2) after the pane fillers, so every layer
  *  before it keeps its index; with `?retailIndie2=0` it is not allocated. */
 export function goods2Base(variety = shopVarietyOn()): number { return VARIETY_BASE + (variety ? FILLER_LAYERS : 0); }
+/** Storefronts 2.0: the 3 architectural ShopRoomAtlas layers for parallax interior mapping, right after goods2. */
+export function shopRoomBase(variety = shopVarietyOn(), indie2 = retailIndie2On()): number { return goods2Base(variety) + (indie2 ? GOODS2_LAYERS : 0); }
 /** Layers the retail look takes from the first logo layer: 2 without retailReal. */
 export function retailPageCount(real = retailRealOn(), variety = shopVarietyOn(), indie2 = retailIndie2On()): number {
-  return real ? goods2Base(variety) + (indie2 ? GOODS2_LAYERS : 0) : 2;
+  return real ? shopRoomBase(variety, indie2) + SHOP_ROOM_LAYERS : 2;
 }
 
 let cachedBrand: boolean | undefined;

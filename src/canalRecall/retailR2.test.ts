@@ -77,10 +77,11 @@ test('looks: eatery and salon re-looked only with retailIndie2 on (no board, nam
   assert.equal(rects.size, GOODS_KINDS_2.length);
 });
 
-test('pages: the second block sits after the fillers (every earlier layer keeps its index), under 256, and only with the switch', () => {
+test('pages: the second block sits after the fillers (every earlier layer keeps its index), under 256, and only with the switch', async () => {
+  const { SHOP_ROOM_LAYERS } = await import('./look/shopRoomAtlas.js');
   const first = retailLogoLayer()!;
-  assert.equal(retailPageCount(true, true, false), goods2Base(true));
-  assert.equal(retailPageCount(true, true, true), goods2Base(true) + 1);
+  assert.equal(retailPageCount(true, true, false), goods2Base(true) + SHOP_ROOM_LAYERS);
+  assert.equal(retailPageCount(true, true, true), goods2Base(true) + 1 + SHOP_ROOM_LAYERS);
   assert.equal(retailPageCount(false, true, true), 2);
   assert.ok(first + retailPageCount(true, true, true) - 1 < 256, `last layer ${first + retailPageCount(true, true, true) - 1}`);
 });

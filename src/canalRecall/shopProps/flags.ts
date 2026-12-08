@@ -20,6 +20,8 @@ export const shopInteriorsOn = flag('__canalRecallShopInteriors', /[?&]shopInter
 /** `?shopInteriors=all` (SHOP_INTERIORS_ALL=1): rooms on every INTERIOR_TEMPLATES type, for review; `=1` salons only
  *  (coordinator 2026-11-19: rooms stay on salons until they win a blind elsewhere). */
 export const shopInteriorsAllOn = flag('__canalRecallShopInteriorsAll', /[?&]shopInteriors=all\b/, 'SHOP_INTERIORS_ALL');
+/** `?shop3dInteriors=1` (SHOP_3D_INTERIORS=1): opt-in gate for Storefronts 2.0 3D interior prop models (off by default in production until signed off). */
+export const shop3dInteriorsOn = flag('__canalRecallShop3dInteriors', /[?&]shop3dInteriors=1\b/, 'SHOP_3D_INTERIORS');
 
 /** Feedback 91f17bb1 / 586ae05c (lane r23-a 2026-11-29, Ferdinand Bolstraat's barber from the air: "texture fighting in
  *  barber shop window", "mirrors acting weird?"): the barber station's mirror frame is four bars round its glass, as the

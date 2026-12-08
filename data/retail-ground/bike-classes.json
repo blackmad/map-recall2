@@ -1,14 +1,14 @@
 {
  "rule": "src/canalRecall/retailBikes.ts BIKE_RULE (header comment), first match wins",
  "classes": {
-  "used": 200,
+  "used": 196,
   "rental": 49,
   "premium": 11
  },
  "steps": {
   "4 used: repair shop": 28,
   "4 used: workshop name": 30,
-  "4 used: unbranded local shop (default)": 105,
+  "4 used: unbranded local shop (default)": 101,
   "1 rental: amenity=bicycle_rental": 21,
   "2 used: second-hand tag": 23,
   "4 used: fietsenmaker-type name": 14,
@@ -24,7 +24,7 @@
   "1 rental: Starbikes (black)": 1
  },
  "ringByClass": {
-  "used": 107,
+  "used": 103,
   "rental": 43,
   "premium": 6
  },

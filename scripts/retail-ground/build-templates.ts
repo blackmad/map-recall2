@@ -215,7 +215,13 @@ for (const n of allNodes) {
   if (!hit) { unhosted[t] = (unhosted[t] ?? 0) + 1; continue; }
   // A chain outranks a type on one pand (an AH with a bar upstairs mapped at street level stays the AH).
   const held = placed.get(hit.id);
-  if (held && (isFsq(n) || isBroad(n) || r4Only(tags) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) continue;
+  if (held && (isFsq(n) || isBroad(n) || r4Only(tags) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) {
+    // Storefronts 2.0: enrich an unnamed OSM shopfront from a matching Foursquare / second-source record on the same pand.
+    if (held && !held.name && !held.chain && tags.name) {
+      placed.set(hit.id, { ...held, name: tags.name, tags: `${held.tags} name=${tags.name} source=${isFsq(n) ? 'fsq-name' : 'second-name'}` });
+    }
+    continue;
+  }
   const ring = Math.hypot((n.lon - DAM[0]) * KX, (n.lat - DAM[1]) * KY) / 1000 <= RING_KM;
   // Round 8: on a corner pand, the front goes on the wall facing the node's addr:street (retailAddress.ts atOnStreetWall).
   let at: [number, number] = [n.lon, n.lat];
@@ -265,9 +271,17 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
   for (const [id, p] of [...placed]) {
     const r = reads[bagKey(id)]; if (!r || r.node !== p.node) continue;
     if (p.t === 'redLight' && audited.has(bagKey(id))) { readCount.audited = (readCount.audited ?? 0) + 1; continue; }
-    const c = correctionFor(r, templateForTags, Number(arg('read-floor') ?? READ_PUBLISH_FLOOR));
+    const floor = Number(arg('read-floor') ?? READ_PUBLISH_FLOOR);
+    const c = correctionFor(r, templateForTags, floor);
     readCount[c.action] = (readCount[c.action] ?? 0) + 1;
-    if (c.action === 'keep') continue;
+    if (c.action === 'keep') {
+      // Storefronts 2.0: keep a verified sign-read name on an unnamed OSM shopfront rather than discarding r.name.
+      if (!p.name && !p.chain && r.name && (r.conf ?? 0) >= floor) {
+        placed.set(id, { ...p, name: r.name, tags: `${p.tags} name=${r.name} source=sign-read` });
+        readCount.namedFromRead = (readCount.namedFromRead ?? 0) + 1;
+      }
+      continue;
+    }
     if (c.action === 'template') {
       // Same template: keep the row, but a read that names a different business renames it (r25-i 2026-11-29: Al
       // Basha -> Jammou, Seafood Bistro -> Noodlebar; the old OSM name otherwise stayed lettered on the front).
@@ -406,6 +420,19 @@ if (unitIdx && process.env.SHOP_FILL_BUILD !== '0') {
   }
   console.log(`shop fill (shopSpan.ts fillTemplate): ${fill.length} fronts ${JSON.stringify(fillCount)}`);
 }
+// Storefronts 2.0: skip non-chain shopfront rows that expect a real business name (`word === 'name'`) and still lack
+// one after OSM + Foursquare + Mapillary/panorama sign-read enrichment (demote to neutral; zero invented signage).
+let skippedUnnamed = 0;
+const fillSet = new Set(fill);
+for (const [id, p] of [...placed]) {
+  if (p.chain || p.t === 'redLight' || p.t === 'vacant' || fillSet.has(id)) continue;
+  if (TEMPLATE_LOOKS[p.t].word === 'name' && !signWord(p.name)) {
+    placed.delete(id);
+    neutral.push(id);
+    skippedUnnamed++;
+  }
+}
+if (skippedUnnamed) console.log(`unnamed shops skipped (demoted to neutral, no verified name): ${skippedUnnamed}`);
 const out = { version: 1, source: '© OpenStreetMap contributors (ODbL), Overpass ' + new Date(fs.statSync(CACHE).mtime).toISOString().slice(0, 10), templates: [...RETAIL_TEMPLATES], buildings: Object.fromEntries([...placed].sort().map(([id, p]) => [id, [RETAIL_TEMPLATES.indexOf(p.t), p.at[0], p.at[1], ...(p.chain ? [`@${p.chain}`] : TEMPLATE_LOOKS[p.t].word === 'name' && signWord(p.name) ? [signWord(p.name)] : p.front === 'nearest' ? [''] : []), ...(p.front === 'nearest' ? [1] : [])]])) };
 if (neutral.length) Object.assign(out, { neutral: neutral.sort() });
 if (Object.keys(spans).length) Object.assign(out, { spans: Object.fromEntries(Object.entries(spans).sort((a, b) => a[0] < b[0] ? -1 : 1)), spanAdded: spanAdded.sort() });

@@ -57,6 +57,7 @@ import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, type CellDebug
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, glassReflectEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
+import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 
 // ---------------------------------------------------------------------------
 // Flag
@@ -548,7 +549,8 @@ uniform float cityForce;
 uniform float cityBoxUv;
 #endif
 ${SWAP_VERTEX_DECLS}
-${HIGHLIGHT_GLSL}`;
+${HIGHLIGHT_GLSL}
+${SHOP_INTERIOR_VERTEX_DECLS}`;
 
 /**
  * Shared vertex body: layer, UVs, tint, highlight. Box projection works in the
@@ -570,6 +572,13 @@ vHighlight = 2.0;
 #endif
 vGrid = 0.0;
 #ifdef CITY_SLOT
+  if (layer >= 128.0) {
+    // Storefronts 2.0: direct atlas layer (ShopRoomAtlas / lettering) inside the shared slot program (0 extra programs).
+    vGrid = 0.0;
+    vSlot = vec4(1.0, 0.0, 1.0, 0.0);
+    vLayer = layer;
+    vFacUv = uv;
+  } else {
   // WINDOW_GRID_LAYER_FLAG on the slot ordinal: a blank wall painted with the shader window grid (cityWindowGrid).
   vGrid = step(${WINDOW_GRID_LAYER_FLAG - 0.5}, layer);
   int cityS = int(clamp(layer - ${WINDOW_GRID_LAYER_FLAG}.0 * vGrid + 0.5, 0.0, float(CITY_SLOT_COUNT - 1)));
@@ -580,8 +589,6 @@ vGrid = 0.0;
     vec3 cityN = abs(normal);
     vec3 cityQ = position * length(modelMatrix[0].xyz);
     vec2 cityUv = cityN.y > max(cityN.x, cityN.z) ? cityQ.xz : (cityN.x > cityN.z ? cityQ.zy : cityQ.xy);
-    // A pane cell (glass: 0..1 per pane) has no pane to span on box-projected UVs: one flat mid-pane sample, not a
-    // gradient repeating every metre inside each modelled window (BOX_PANE_UV).
     vFacUv = vSlot.y > 0.5 ? BOX_PANE_UV : cityUv * vSlot.x;
     vSlot.y = 0.0;
   } else {
@@ -591,18 +598,18 @@ vGrid = 0.0;
     vec3 cityN = abs(normal);
     vec3 cityQ = position * length(modelMatrix[0].xyz);
     vec2 cityUv = cityN.y > max(cityN.x, cityN.z) ? cityQ.xz : (cityN.x > cityN.z ? cityQ.zy : cityQ.xy);
-    // A pane cell (glass: 0..1 per pane) has no pane to span on box-projected UVs: one flat mid-pane sample, not a
-    // gradient repeating every metre inside each modelled window (BOX_PANE_UV).
     vFacUv = vSlot.y > 0.5 ? BOX_PANE_UV : cityUv * vSlot.x;
     vSlot.y = 0.0;
   #else
     vFacUv = vSlot.y > 0.5 ? uv : uv * vSlot.x;
   #endif
+  }
 #else
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-#endif`;
+#endif
+${SHOP_INTERIOR_VERTEX_BODY}`;
 
 /** Suppressed vertex (hidden = 1: a landmark replaces this facade) leaves the clip volume. */
 const VERTEX_HIDE = /* glsl */ `
@@ -632,7 +639,8 @@ varying float vFacDist;
 flat varying float vCityUnder;
 #endif
 ${HIGHLIGHT_GRAIN_GLSL}
-${HIGHLIGHT_GLSL}`;
+${HIGHLIGHT_GLSL}
+${SHOP_INTERIOR_FRAGMENT_DECLS}`;
 
 const FRAGMENT_FADE = /* glsl */ `
 if (HL_GHOST(vHighlight)) discard;
@@ -650,6 +658,14 @@ const FRAGMENT_CELL = /* glsl */ `
 vec2 cityUv = vSlot.y > 0.5 ? clamp(vFacUv, 0.0, 1.0) : vFacUv;
 vec3 cityP = vec3(cityUv, vLayer);
 vec3 cityC; vec2 cityM;
+float shopRoomEmissive = 0.0;
+if (isShopRoomLayer(vLayer)) {
+  shopInteriorSample(vFacUv, vLayer, vTint, vAccent, cityC, shopRoomEmissive);
+  cityM = vec2(0.0, 0.0);
+} else if (isShopGoodsLayer(vLayer)) {
+  shopGoodsParallaxSample(vFacUv, vLayer, cityC, shopRoomEmissive);
+  cityM = vec2(0.0, 0.0);
+} else {
 #ifdef CITY_SLOT
 vec4 cityCC = texture(cells, cityP); vec2 cityMM = texture(masks, cityP).rg;
 cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl('cityMM', 'cityCC')});
@@ -661,8 +677,9 @@ windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslF
 #endif
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
-float cityG = cityGrain(cityC);
-cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);`;
+cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+}
+float cityG = cityGrain(cityC);`;
 
 const UNLIT_VERTEX = /* glsl */ `
 uniform mat3 enuFromWorld;
@@ -701,7 +718,7 @@ ${FRAGMENT_CELL}
     return;
   }
   cityC = hlDesat(cityC, vHighlight);
-  gl_FragColor = vec4(cityC * vShade, 1.0);
+  gl_FragColor = vec4(cityC * vShade + cityC * shopRoomEmissive * 0.45, 1.0);
 #ifdef CELL_DEBUG_RHO
   gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
 #endif
@@ -741,6 +758,7 @@ ${HIGHLIGHT_GRAIN_GLSL}
 ${HIGHLIGHT_GLSL}`;
 const RECORD_FRAGMENT_CELL = /* glsl */ `
 vec3 cityC; vec2 cityM;
+float shopRoomEmissive = 0.0;
 cityC = facadeRecordColour(cityM);
 float cityG = cityGrain(cityC);`;
 /** The record variant's own uniforms: the shared record texture, this mesh's first row, the S6 knobs, the wall unit. */
@@ -783,6 +801,10 @@ export type CityLookUniforms = {
   cellTaps: { value: number[] };
   /** CELL_TAPS: the analytic windows' edge filter widening where the taps are on. */
   cellTapsSdf: { value: number };
+  /** Storefronts 2.0: `[lo, hi)` layers of the ShopRoomAtlas parallax interior layers; `[-1, -1]` = off. */
+  shopRoomRange: { value: number[] };
+  /** Storefronts 2.0: `[goodsLo, goodsHi, varietyLo, goods2Hi]` layers wrapped in 3D parallax room + Fresnel glass. */
+  shopGoodsRanges: { value: number[] };
 };
 
 export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> = {}): CityLookUniforms {
@@ -806,6 +828,8 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     cellAnisoRule: init.cellAnisoRule ?? { value: facadeTierAnisoUniform(HIGH_ANISOTROPY).cellAnisoRule },
     cellTaps: init.cellTaps ?? { value: cellTapsUniform().cellTaps },
     cellTapsSdf: init.cellTapsSdf ?? { value: cellTapsUniform().cellTapsSdf },
+    shopRoomRange: init.shopRoomRange ?? { value: [-1, -1] },
+    shopGoodsRanges: init.shopGoodsRanges ?? { value: [-1, -1, -1, -1] },
     ...windowSdfBandUniforms(),
     ...(init.windowSdfBand ? { windowSdfBand: init.windowSdfBand } : {}),
     ...(init.windowSdfShape ? { windowSdfShape: init.windowSdfShape } : {}),
@@ -867,7 +891,8 @@ if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslF
 #ifdef CITY_SLOT
 ${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} * vSlot.w;`}
 #else
-// Bay glazing (dark, untinted texels): the same constant sky tint as landmark glass, never a hotspot.
+// Storefronts 2.0 parallax room emissive lamps + bay glazing constant sky tint.
+else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
 else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r);
 #endif`);
     };
