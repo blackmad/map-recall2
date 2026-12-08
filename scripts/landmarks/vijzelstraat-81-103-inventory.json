@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-81-103",
+ "pand": "0363100012180258",
+ "brief": "scripts/landmarks/vijzelstraat-81-103-brief.md",
+ "signature": [
+  "vz81_amsterdam_school_corner",
+  "vz85_89_curved_bay_gables",
+  "vz93_99_cornices_overhang"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 41.4,
+   "centre": [
+    4.8923725,
+    52.363439
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00344",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz81_amsterdam_school_corner",
+     "kind": "tower",
+     "where": "Vijzelstraat 81 & Keizersgracht 660 corner (s=0..6.3)",
+     "approxSizeM": [
+      6.3,
+      18.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15_Sphere_00199",
+     "how": "1927 Amsterdam School brown-brick corner tower with continuous horizontal white ribbon bands and recessed corner bay"
+    },
+    {
+     "id": "vz85_89_curved_bay_gables",
+     "kind": "window-shape",
+     "where": "Vijzelstraat 83-91 (s=6.3..29.1)",
+     "approxSizeM": [
+      22.8,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15_Sphere_00196",
+     "how": "white projecting rounded/arched oriel bay (#85), brown-brick canted bay (#83), and twin sandstone neck/bell gables (#89-#91)"
+    },
+    {
+     "id": "vz93_99_cornices_overhang",
+     "kind": "relief",
+     "where": "Vijzelstraat 93-103 (s=29.1..55.8)",
+     "approxSizeM": [
+      26.7,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15_Sphere_00192",
+     "how": "charcoal bracketed cornices (#93-#95), 1926 overhanging roof eaves & concrete balcony (#97), and shopfront fascias"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 19.6,
+   "centre": [
+    4.8924485,
+    52.3632385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01590",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz103_south_flank",
+     "kind": "other",
+     "where": "south corner flank",
+     "approxSizeM": [
+      19.6,
+      13.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01590",
+     "how": "brick side flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 10.9,
+   "centre": [
+    4.8925149,
+    52.36361
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00352",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz81_keizersgracht_front",
+     "kind": "window-shape",
+     "where": "Keizersgracht 660 north return (s=0..10.9)",
+     "approxSizeM": [
+      10.9,
+      18.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00352",
+     "how": "1927 Amsterdam School horizontal ribbon glazing and corner tower return"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 6.2,
+   "centre": [
+    4.8925555,
+    52.3633
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002956_pano_0002_000060",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz_north_step",
+     "kind": "other",
+     "where": "north step wall",
+     "approxSizeM": [
+      6.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002956_pano_0002_000060",
+     "how": "brick step wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 4.6,
+   "centre": [
+    4.892509,
+    52.3633265
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track15_Sphere_00190",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz_south_step",
+     "kind": "other",
+     "where": "south step wall",
+     "approxSizeM": [
+      4.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_1333_Track15_Sphere_00190",
+     "how": "brick step wall"
+    }
+   ]
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 4.4,
+   "centre": [
+    4.892469,
+    52.3633115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-103",
+   "bearing": 103,
+   "lengthM": 4.1,
+   "centre": [
+    4.8925955,
+    52.363238
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-103",
+   "bearing": 103,
+   "lengthM": 4.1,
+   "centre": [
+    4.8925935,
+    52.363276
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

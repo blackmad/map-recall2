@@ -10138,5 +10138,148 @@
    "triangles": 419,
    "cap": 420
   }
+ },
+ "keizersgracht-678-692": {
+  "sourceHash": "0edc481d40d461aa",
+  "buildVersion": 2,
+  "bytes": 81600,
+  "triangles": 4938,
+  "lod2": {
+   "sourceHash": "0edc481d40d461aa",
+   "buildVersion": 6,
+   "bytes": 13708,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "keizersgracht-694-710": {
+  "sourceHash": "eb46128bd33608cd",
+  "buildVersion": 2,
+  "bytes": 79576,
+  "triangles": 4947,
+  "lod2": {
+   "sourceHash": "eb46128bd33608cd",
+   "buildVersion": 6,
+   "bytes": 13232,
+   "triangles": 408,
+   "cap": 420
+  }
+ },
+ "reguliersgracht-40-60": {
+  "sourceHash": "d95760ca5d544998",
+  "buildVersion": 2,
+  "bytes": 46628,
+  "triangles": 2439,
+  "lod2": {
+   "sourceHash": "d95760ca5d544998",
+   "buildVersion": 6,
+   "bytes": 12784,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "vijzelstraat-81-103": {
+  "sourceHash": "e45cb8441bbc478f",
+  "buildVersion": 2,
+  "bytes": 51300,
+  "triangles": 2648,
+  "lod2": {
+   "sourceHash": "e45cb8441bbc478f",
+   "buildVersion": 6,
+   "bytes": 13232,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "kerkstraat-257-279": {
+  "sourceHash": "436e9d5392eb4976",
+  "buildVersion": 2,
+  "bytes": 56980,
+  "triangles": 3320,
+  "lod2": {
+   "sourceHash": "436e9d5392eb4976",
+   "buildVersion": 6,
+   "bytes": 12796,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "kerkstraat-281-307": {
+  "sourceHash": "4063150638d36f59",
+  "buildVersion": 2,
+  "bytes": 55764,
+  "triangles": 3073,
+  "lod2": {
+   "sourceHash": "4063150638d36f59",
+   "buildVersion": 6,
+   "bytes": 13280,
+   "triangles": 418,
+   "cap": 420
+  }
+ },
+ "nieuwe-spiegelstraat-47-67": {
+  "sourceHash": "f4c79870234cdc93",
+  "buildVersion": 2,
+  "bytes": 46260,
+  "triangles": 2289,
+  "lod2": {
+   "sourceHash": "f4c79870234cdc93",
+   "buildVersion": 6,
+   "bytes": 13356,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "kerkstraat-148-168": {
+  "sourceHash": "41c919576c86e133",
+  "buildVersion": 2,
+  "bytes": 46624,
+  "triangles": 2347,
+  "lod2": {
+   "sourceHash": "41c919576c86e133",
+   "buildVersion": 6,
+   "bytes": 13376,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "kerkstraat-172-194": {
+  "sourceHash": "253d97d454c3c37c",
+  "buildVersion": 2,
+  "bytes": 42596,
+  "triangles": 2031,
+  "lod2": {
+   "sourceHash": "253d97d454c3c37c",
+   "buildVersion": 6,
+   "bytes": 13260,
+   "triangles": 418,
+   "cap": 420
+  }
+ },
+ "prinsengracht-821-843": {
+  "sourceHash": "296dfaf4326a3dbb",
+  "buildVersion": 2,
+  "bytes": 48244,
+  "triangles": 2512,
+  "lod2": {
+   "sourceHash": "296dfaf4326a3dbb",
+   "buildVersion": 6,
+   "bytes": 13196,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "prinsengracht-853-915": {
+  "sourceHash": "6db5605fd97c4f3a",
+  "buildVersion": 2,
+  "bytes": 57180,
+  "triangles": 3228,
+  "lod2": {
+   "sourceHash": "6db5605fd97c4f3a",
+   "buildVersion": 6,
+   "bytes": 12988,
+   "triangles": 417,
+   "cap": 420
+  }
  }
 }

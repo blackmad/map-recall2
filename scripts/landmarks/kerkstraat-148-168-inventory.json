@@ -1,0 +1,207 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-148-168",
+ "pand": "0363100012167618",
+ "brief": "scripts/landmarks/kerkstraat-148-168-brief.md",
+ "signature": [
+  "ks152_156_curved_brick",
+  "ks158_160_charcoal_yellow_balcony",
+  "ks164_168_white_base_arched"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 25.2,
+   "centre": [
+    4.8890469,
+    52.363299
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00355",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks152_156_curved_brick",
+     "kind": "window-shape",
+     "where": "Kerkstraat 148-156 (s=31.7..56.8)",
+     "approxSizeM": [
+      25.1,
+      14.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17_Sphere_00071",
+     "how": "curved wide 1909 brown-brick #152-156 with arched ground openings and deep cornice beside #148-#150 brick"
+    },
+    {
+     "id": "ks158_160_charcoal_yellow_balcony",
+     "kind": "balcony-ironwork",
+     "where": "Kerkstraat 158-162 (s=14.7..31.7)",
+     "approxSizeM": [
+      17,
+      15.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track18_Sphere_00042",
+     "how": "dark charcoal #158 beside yellow-brick #160 with iron balconies and sandstone-trimmed brick #162 gable"
+    },
+    {
+     "id": "ks164_168_white_base_arched",
+     "kind": "window-shape",
+     "where": "Kerkstraat 164-168 (s=0..14.7)",
+     "approxSizeM": [
+      14.7,
+      12.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track18_Sphere_00038",
+     "how": "white-plastered ground plinth with stone stoop (#166) and 3-bay brick arched warehouse windows (#164)"
+    }
+   ]
+  },
+  {
+   "tag": "w02-102",
+   "bearing": 102,
+   "lengthM": 18.9,
+   "centre": [
+    4.889199,
+    52.363192
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00349",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks168_east_flank",
+     "kind": "other",
+     "where": "east passage flank (Spiegelpoort)",
+     "approxSizeM": [
+      18.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00349",
+     "how": "brick passage flank with window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 11.3,
+   "centre": [
+    4.8889013,
+    52.3631535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00242",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks148_west_flank_1",
+     "kind": "other",
+     "where": "west courtyard flank",
+     "approxSizeM": [
+      11.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00242",
+     "how": "brick courtyard flank"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 9.6,
+   "centre": [
+    4.888851,
+    52.363281
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00239",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks148_west_flank_2",
+     "kind": "other",
+     "where": "west courtyard flank",
+     "approxSizeM": [
+      9.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00239",
+     "how": "brick courtyard flank"
+    }
+   ]
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 6.4,
+   "centre": [
+    4.8891243,
+    52.363115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 4.7,
+   "centre": [
+    4.8890713,
+    52.3631005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00350",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks_east_step",
+     "kind": "other",
+     "where": "east step wall",
+     "approxSizeM": [
+      4.7,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00350",
+     "how": "brick step wall"
+    }
+   ]
+  },
+  {
+   "tag": "w07-191",
+   "bearing": 191,
+   "lengthM": 4,
+   "centre": [
+    4.888865,
+    52.3632355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

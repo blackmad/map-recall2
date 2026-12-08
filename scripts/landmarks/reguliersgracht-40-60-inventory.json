@@ -1,0 +1,262 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-40-60",
+ "pand": "0363100012171024",
+ "brief": "scripts/landmarks/reguliersgracht-40-60-brief.md",
+ "signature": [
+  "rg50_warehouse_shutters",
+  "rg52_54_shop_bay_gable",
+  "kg712_714_corner_cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-88",
+   "bearing": 88,
+   "lengthM": 42.3,
+   "centre": [
+    4.8957524,
+    52.362985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02027",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg50_warehouse_shutters",
+     "kind": "window-shape",
+     "where": "Reguliersgracht 50 canal front (s=19..25.5)",
+     "approxSizeM": [
+      6.5,
+      17.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track07_Sphere_00088",
+     "how": "tall dark charcoal warehouse with white double loading shutters, pointed spout gable and hoist beam"
+    },
+    {
+     "id": "rg52_54_shop_bay_gable",
+     "kind": "relief",
+     "where": "Reguliersgracht 40-60 canal row (s=0..57.5)",
+     "approxSizeM": [
+      42,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02027",
+     "how": "white 4-bay shopframe (#52), projecting 3-storey bay (#54), stone stoops (#56-#60) and brick cornices/gables"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 15.5,
+   "centre": [
+    4.8956046,
+    52.363121
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00830",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg40_west_courtyard",
+     "kind": "other",
+     "where": "west rear wall",
+     "approxSizeM": [
+      15.5,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00830",
+     "how": "brick courtyard wall with regular sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-269",
+   "bearing": 269,
+   "lengthM": 12.7,
+   "centre": [
+    4.8955285,
+    52.362881
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-178",
+   "bearing": 178,
+   "lengthM": 11.7,
+   "centre": [
+    4.8956784,
+    52.362793
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01202",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg60_south_flank",
+     "kind": "other",
+     "where": "south party return",
+     "approxSizeM": [
+      11.7,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01202",
+     "how": "brick return wall with window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 10.3,
+   "centre": [
+    4.8955556,
+    52.3629837
+   ],
+   "evidence": "photo",
+   "panoId": "20241203_0939_Track10-1_Sphere_00074",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg50_west_rear",
+     "kind": "other",
+     "where": "west rear wing",
+     "approxSizeM": [
+      10.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00074",
+     "how": "brick rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w06-12",
+   "bearing": 12,
+   "lengthM": 7.8,
+   "centre": [
+    4.895685,
+    52.363182
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000055",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg712_714_corner_cornice",
+     "kind": "relief",
+     "where": "Keizersgracht 712-714 north corner return (s=0..7.6)",
+     "approxSizeM": [
+      7.6,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000055",
+     "how": "paired 5-bay brown brick corner facade with white double doorway surround and dentil cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w07-268",
+   "bearing": 268,
+   "lengthM": 5.1,
+   "centre": [
+    4.8956365,
+    52.363054
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00830",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg_courtyard_w",
+     "kind": "other",
+     "where": "west courtyard step",
+     "approxSizeM": [
+      5.1,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00830",
+     "how": "brick courtyard step"
+    }
+   ]
+  },
+  {
+   "tag": "w08-357",
+   "bearing": 357,
+   "lengthM": 4.5,
+   "centre": [
+    4.895605,
+    52.36303
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00834",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg_north_step",
+     "kind": "other",
+     "where": "north corner step",
+     "approxSizeM": [
+      4.5,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00834",
+     "how": "brick corner step"
+    }
+   ]
+  },
+  {
+   "tag": "w09-178",
+   "bearing": 178,
+   "lengthM": 4,
+   "centre": [
+    4.8955606,
+    52.3628248
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01203",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg_south_step",
+     "kind": "other",
+     "where": "south return step",
+     "approxSizeM": [
+      4,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01203",
+     "how": "brick return step"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

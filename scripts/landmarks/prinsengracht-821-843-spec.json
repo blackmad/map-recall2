@@ -1,0 +1,26 @@
+{
+ "name": "Prinsengracht 821-843",
+ "heightMetres": 14.2,
+ "galleryView": {
+  "yawDeg": 193,
+  "pitchDeg": 14
+ },
+ "bagYear": 1660,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#674d42",
+  "red": "#94382f",
+  "greyBrick": "#2e3135",
+  "stone": "#e5e2d8",
+  "concrete": "#8e9296",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Prinsengracht 821-843",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 4413-4424"
+ }
+}

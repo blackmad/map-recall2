@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-172-194",
+ "pand": "0363100012167558",
+ "brief": "scripts/landmarks/kerkstraat-172-194-brief.md",
+ "signature": [
+  "ks174_kindertheater_white",
+  "ks176_180_twin_bell_gables",
+  "ks182_194_charcoal_bay_oculus"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 17.2,
+   "centre": [
+    4.8898345,
+    52.3631125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00338",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks182_194_charcoal_bay_oculus",
+     "kind": "crest",
+     "where": "Kerkstraat 186-194 (s=0..23.1)",
+     "approxSizeM": [
+      23.1,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track18_Sphere_00026",
+     "how": "brown brick bell gable #188 with round oculus, paired 1650 spout gables #190, red shopfront bay #192 and #194"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 16.8,
+   "centre": [
+    4.8897404,
+    52.3632045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00346",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks174_kindertheater_white",
+     "kind": "colonnade",
+     "where": "Kerkstraat 172-174 (s=46.2..56.7)",
+     "approxSizeM": [
+      10.5,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track18_Sphere_00034",
+     "how": "white-plastered Kindertheater #174 classical pilastered facade with green double theatre doors beside dark charcoal #172 spout gable"
+    },
+    {
+     "id": "ks176_180_twin_bell_gables",
+     "kind": "crest",
+     "where": "Kerkstraat 176-184 (s=23.1..46.2)",
+     "approxSizeM": [
+      23.1,
+      15.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00343",
+     "how": "charcoal 3-bay #178 cornice beside white-stuccoed #180 and twin brick bell gables #182-#184 with hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w03-284",
+   "bearing": 284,
+   "lengthM": 9.2,
+   "centre": [
+    4.8896039,
+    52.363181
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00352",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks172_west_flank",
+     "kind": "other",
+     "where": "west Spiegelpoort flank",
+     "approxSizeM": [
+      9.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00352",
+     "how": "brick passage flank"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
