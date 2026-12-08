@@ -194,7 +194,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 118,
+  "buildings": 120,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -292,7 +292,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 33,
+  "buildings": 36,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -468,7 +468,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 81,
+  "buildings": 86,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -804,7 +804,7 @@
  },
  {
   "slug": "valkenburg",
-  "buildings": 7,
+  "buildings": 9,
   "kits": 0,
   "facts": 8,
   "origins": 12,
@@ -883,7 +883,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 27,
+  "buildings": 28,
   "kits": 0,
   "facts": 63,
   "origins": 42,

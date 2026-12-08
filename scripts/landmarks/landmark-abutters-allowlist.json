@@ -543,5 +543,33 @@
       "reason": "Narrow block-interior pand between the Eden Hotel's yard and the Amstelstraat houses; partly inside the model's hull with 3DBAG flat roofs. No street front reaches a panorama (pano1 shows the Amstelstraat 27 corner, not this pand), so it is not known whether it belongs to the hotel. The model keeps the plain shell at ring edge 25, its yard wall.",
       "evidence": "ortho artifacts/landmark-abutters/crops/eden-hotel__NL_IMBAG_Pand_0363100012171571__ortho.jpg; pano artifacts/landmark-abutters/crops/eden-hotel__NL_IMBAG_Pand_0363100012171571__pano1.jpg; lane r22-d hand-back (edge 25 held, no evidence)"
     }
+  },
+  "bloemgracht-121-129": {
+    "NL.IMBAG.Pand.0363100012174086": {
+      "verdict": "fine",
+      "reason": "Separate red-brick carriage-door house in the unmodelled gap between the modelled parts of bloemgracht-121-129; sits inside the L-shaped convex hull notch and stays drawn by the city tiles.",
+      "evidence": "ortho artifacts/landmark-abutters/crops/bloemgracht-121-129__NL_IMBAG_Pand_0363100012174086__ortho.jpg; pano recording_2025-07-03_08-35-58_00582 (2025, 13 m, heading 335) artifacts/landmark-abutters/crops/bloemgracht-121-129__NL_IMBAG_Pand_0363100012174086__pano1.jpg"
+    }
+  },
+  "bloemgracht-63-87": {
+    "NL.IMBAG.Pand.0363100012174018": {
+      "verdict": "fine",
+      "reason": "Separate brick canal house in the unmodelled gap inside the bloemgracht-63-87 row; not suppressed by bloemgracht-63-87 and stays drawn as its own building.",
+      "evidence": "ortho artifacts/landmark-abutters/crops/bloemgracht-63-87__NL_IMBAG_Pand_0363100012174018__ortho.jpg; pano recording_2025-07-03_08-35-58_01166 (2025, 13 m, heading 330) artifacts/landmark-abutters/crops/bloemgracht-63-87__NL_IMBAG_Pand_0363100012174018__pano1.jpg"
+    }
+  },
+  "geldersekade-2-16": {
+    "NL.IMBAG.Pand.0363100012171914": {
+      "verdict": "fine",
+      "reason": "Separate curved-brick neighbouring house (no. 72 on the east/Prins Hendrikkade side of the triangular tip block) abutting the rear of geldersekade-2-16 inside its wedge convex hull; stays drawn by the city tiles.",
+      "evidence": "ortho artifacts/landmark-abutters/crops/geldersekade-2-16__NL_IMBAG_Pand_0363100012171914__ortho.jpg; pano b_20250108_1349_Track19_Sphere_00454 (2024, 9 m, heading 297) artifacts/landmark-abutters/crops/geldersekade-2-16__NL_IMBAG_Pand_0363100012171914__pano1.jpg"
+    }
+  },
+  "nieuwe-herengracht-93-143": {
+    "NL.IMBAG.Pand.0363100012182642": {
+      "verdict": "fine",
+      "reason": "Separate white-painted canal house (no. 97) in the unmodelled gap between the west and east monument sub-groups of nieuwe-herengracht-93-143; sits inside the convex hull and stays drawn by the city tiles.",
+      "evidence": "ortho artifacts/landmark-abutters/crops/nieuwe-herengracht-93-143__NL_IMBAG_Pand_0363100012182642__ortho.jpg; pano recording_2025-06-19_04-38-42_02037 (2025, 16 m, heading 305) artifacts/landmark-abutters/crops/nieuwe-herengracht-93-143__NL_IMBAG_Pand_0363100012182642__pano1.jpg"
+    }
   }
 }
