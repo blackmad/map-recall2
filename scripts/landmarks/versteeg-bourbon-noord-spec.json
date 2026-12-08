@@ -33,5 +33,29 @@
   "passage:NL.IMBAG.Pand.0363100012076198:0",
   "passage:NL.IMBAG.Pand.0363100012076198:1",
   "passage:NL.IMBAG.Pand.0363100012076198:2"
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 133.9,
+   "corridor": [
+    [
+     82.41,
+     -61.86
+    ],
+    [
+     88.86,
+     -68.57
+    ],
+    [
+     79.48,
+     -77.58
+    ],
+    [
+     73.04,
+     -70.87
+    ]
+   ],
+   "evidence": "the gateway under the head on the Willem de Zwijgerlaan runs open through to the court (2025_09_26_07_41_39_00186, Gemeente Amsterdam panorama, CC BY 4.0: columns down the passage, the court beyond); lane gap-hoofdweg-20261208"
+  }
  ]
 }
