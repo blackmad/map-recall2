@@ -9667,14 +9667,14 @@
   }
  },
  "kuipers-zaanhof-zaanstraat-zuid": {
-  "sourceHash": "c7736d0e94c5e14c",
+  "sourceHash": "4b94e3cb05986cfd",
   "buildVersion": 2,
-  "bytes": 60616,
-  "triangles": 3476,
+  "bytes": 60644,
+  "triangles": 3480,
   "lod2": {
-   "sourceHash": "c7736d0e94c5e14c",
+   "sourceHash": "4b94e3cb05986cfd",
    "buildVersion": 6,
-   "bytes": 14192,
+   "bytes": 14164,
    "triangles": 599,
    "cap": 600
   }
@@ -9693,14 +9693,14 @@
   }
  },
  "kuipers-zaanhof-zaanstraat-noord": {
-  "sourceHash": "c7aee30e0bae15f4",
+  "sourceHash": "c6788ac8097f1962",
   "buildVersion": 2,
-  "bytes": 59472,
-  "triangles": 3473,
+  "bytes": 59672,
+  "triangles": 3490,
   "lod2": {
-   "sourceHash": "c7aee30e0bae15f4",
+   "sourceHash": "c6788ac8097f1962",
    "buildVersion": 6,
-   "bytes": 13512,
+   "bytes": 13480,
    "triangles": 600,
    "cap": 600
   }

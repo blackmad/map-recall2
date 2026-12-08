@@ -48,13 +48,18 @@ const WIN = (cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.17
 
 /** Per pand (by BAG id): the outer-quarter window either side of the axis (left, right looking at the front) and the pand kind. */
 type Outer = 'pair' | 'three';
-type PandStyle = {outer: [Outer, Outer]; gate?: boolean};
+type PandStyle = {outer: [Outer, Outer]; gate?: boolean;
+  /** the gateway arch's span (m; default 5.6, the Zaanstraat crops): the Spaarndammerdijk gate's joined wall is 5.46 m (3DBAG
+   * gives the east tower's piece from 2.44 m off the axis; 5.2 m no longer fits it), so its arch stays 5.0 m */
+  gateW?: number;
+  /** false: no finial (the Spaarndammerdijk gate: its axis rises into the lantern tower, no small gable) */
+  finial?: boolean};
 const DEFAULT: PandStyle = {outer: ['pair', 'pair']};
 const PAND: Record<string, PandStyle> = {
   // the gateway panden: Zaanstraat 355-365, 326-336, and the Spaarndammerdijk gate under the lantern tower
   '0363100012066120': {outer: ['pair', 'pair'], gate: true},
   '0363100012101802': {outer: ['pair', 'pair'], gate: true},
-  '0363100012090405': {outer: ['pair', 'pair'], gate: true},
+  '0363100012090405': {outer: ['pair', 'pair'], gate: true, gateW: 5.0, finial: false},
 };
 
 /**
@@ -141,7 +146,7 @@ export function joinGateFront(surfs: Surf[], pandOf: number[], k: number, axis: 
 type Item = {g: number; w: number; y: [number, number]; o: OpenOpts; slide?: number; draw?: (b: BuildingTools, F: FR, t: number) => void} | {g: number; draw: (b: BuildingTools, F: FR, t: number) => void; w?: undefined};
 
 /** The house and gate modules of one pand on its street span [p, q], `lift` m over the Zaanstraat storeys. */
-function pandItems(p: number, q: number, st: PandStyle, lift: number, depth: number | null): Item[] {
+function pandItems(p: number, q: number, st: PandStyle, lift: number, depth: number | null, apex: number | null = null): Item[] {
   const it: Item[] = [], Ly = (y: [number, number]): [number, number] => [y[0] + lift, y[1] + lift];
   const rowY = (row: number) => Ly(row === 0 ? Y.ground : Y.rows[row - 1]);
   const win = (g: number, w: number, row: number, cols: number) => { const y = rowY(row); it.push({g, w, y, o: WIN(cols, {bars: [y[1] - y[0] - 0.45]})}); };
@@ -154,7 +159,9 @@ function pandItems(p: number, q: number, st: PandStyle, lift: number, depth: num
   }
   const m = zaanModule(p, q, st.outer), c = m.c;
   if (st.gate) {
-    const w = 5.0, crown = 4.6 + lift, spring = 3.4 + lift;
+    // 5.6 m in the crops (lane gap-fronts3-20261208; 5.0 m before, when the joined gate wall was thought too narrow: on the
+    // Zaanstraat it is 5.98-6.0 m between the towers)
+    const w = st.gateW ?? 5.6, crown = 4.6 + lift, spring = 3.4 + lift;
     const R = ((w / 2) ** 2 + (crown - spring) ** 2) / (2 * (crown - spring)), yc = crown - R;
     const curve = (n: number, grow = 0) => Array.from({length: n + 1}, (_, k) => { const x = -w / 2 + w * k / n; return [x * (1 + grow / (w / 2)), yc + (R + grow) * Math.sqrt(Math.max(0, 1 - (x / (w / 2)) ** 2 * ((w / 2) ** 2) / (R * R)))] as [number, number]; });
     const dp = depth ?? 1.6;
@@ -176,6 +183,10 @@ function pandItems(p: number, q: number, st: PandStyle, lift: number, depth: num
     // the loggia on the top storey under a cream lintel
     for (const d of [-1.5, 0, 1.5]) it.push({g: c + d, w: 1.3, y: Ly([9.6, 11.6]), o: {depth: 1.0, edge: 0, back: C.dark}});
     it.push({g: c, draw: (b, F, t) => slab(b, F.f, t, 11.65 + lift, 4.9, 0.28, 0.1, C.cream)});
+    // the small gable over the loggia: one two-light window, a wrought-iron finial on its apex (zuid w254-18m pano: a dark
+    // curl about 0.6 m tall, like the iron hooks along the eaves)
+    it.push({g: c, w: 0.9, y: Ly([12.95, 13.9]), o: WIN(2, {bars: [0.55]})});
+    if (st.finial !== false && apex !== null && apex > 13.5 + lift) it.push({g: c, draw: (b, F, t) => finial(b, F, t, apex)});
     return it;
   }
   it.push({g: c, w: Y.porchW, y: [0.05 + lift, Y.porchTop + lift], o: {depth: 1.1, edge: 0, back: C.dark}, slide: 0, draw: (b, F, t) => {
@@ -199,6 +210,16 @@ function pandItems(p: number, q: number, st: PandStyle, lift: number, depth: num
   return it;
 }
 
+/** A wrought-iron finial standing on a gable's apex: a 0.06 m stem with a curl (two short bent arms) and a small knob, in the slate grey (dark is an opening colour to the gates). */
+function finial(b: BuildingTools, F: FR, t: number, apex: number) {
+  slab(b, F.f, t, apex - 0.15, 0.06, 0.8, 0.06, C.roof, -0.03);
+  for (const sg of [-1, 1]) {
+    slab(b, F.f, t + sg * 0.12, apex + 0.3, 0.2, 0.05, 0.05, C.roof, -0.025);
+    slab(b, F.f, t + sg * 0.2, apex + 0.3, 0.05, 0.2, 0.05, C.roof, -0.025);
+  }
+  slab(b, F.f, t, apex + 0.65, 0.14, 0.14, 0.1, C.roof, -0.05);
+}
+
 type Group = {runs: Run[]; a: P2; n: P2; u: P2; len: number; kind: Kind};
 /** Street runs on one line (normals within 3 degrees, planes within 0.45 m) as one group; court runs each alone. */
 function groupRuns(runs: Run[]): Group[] {
@@ -212,7 +233,8 @@ function groupRuns(runs: Run[]): Group[] {
   return gs;
 }
 
-function fronts(raw: Src, runs: Run[], streetN: P2, liftOf: (id: string) => number, gateDepth: (id: string) => number | null, mouths: P2[]): {F: Front; dormers: [number, number][]}[] {
+function fronts(raw: Src, runs: Run[], streetN: P2, liftOf: (id: string) => number, gateDepth: (id: string) => number | null, mouths: P2[],
+  apexOf: (id: string) => number | null = () => null): {F: Front; dormers: [number, number][]}[] {
   const own = raw.nativeRings, ownIds = [raw.bagId, ...raw.extraBagIds], out: {F: Front; dormers: [number, number][]}[] = [];
   for (const G of groupRuns(runs)) {
     const proj = (p: number[]) => (p[0] - G.a[0]) * G.u[0] + (p[1] - G.a[1]) * G.u[1];
@@ -226,7 +248,7 @@ function fronts(raw: Src, runs: Run[], streetN: P2, liftOf: (id: string) => numb
         const p = Math.max(lo, Math.min(...ss)), q = Math.min(hi, Math.max(...ss));
         if (q - p < 2.5) return;
         const id = ownIds[k], onStreet = G.n[0] * streetN[0] + G.n[1] * streetN[1] > 0.97, st0 = PAND[id] ?? DEFAULT, st = onStreet ? st0 : {...st0, gate: false}, lift = liftOf(id);
-        items.push(...pandItems(p, q, st, lift, st.gate ? gateDepth(id) : null));
+        items.push(...pandItems(p, q, st, lift, st.gate ? gateDepth(id) : null, st.gate ? apexOf(id) : null));
         if (!st.gate && q - p >= 8) for (const sg of [-1, 1]) if ((q - p) / 2 - 4.25 > 1.2) dormers.push({g: (p + q) / 2 + sg * (3.9 + ((q - p) / 2 - 4.25) / 2), h: Y.gutter[0] + lift});
         void gRun;
       });
@@ -329,7 +351,14 @@ function build(b: BuildingTools, raw: Src, part: 'dijk' | 'zaan') {
   const other = raw.complexRings.filter((_, k) => !ownIds.includes(raw.complexBagIds[k]));
   const outward = runs.filter(e => !other.some(r => inRing2(r, (e.a[0] + e.b[0]) / 2 + e.n[0] * 0.5, (e.a[1] + e.b[1]) / 2 + e.n[1] * 0.5)));
   const mouths = [...axes.entries()].flatMap(([id, ax]) => { const d = gateDepth(id); return d ? [[ax[0] - n[0] * d, ax[1] - n[1] * d] as P2] : []; });
-  const made = fronts(raw, outward, n, liftOf, gateDepth, mouths);
+  // a gate pand's gable apex: the highest street-wall point within 0.4 m of its axis
+  const apexOf = (id: string) => {
+    const ax = axes.get(id), k = ownIds.indexOf(id), u: P2 = [-n[1], n[0]]; if (!ax) return null;
+    const ys = raw.surfaces.flatMap((sf, i) => (raw.surfacePand[i] !== k || sf.type !== 'WallSurface' ? [] : sf.rings[0]
+      .filter(p => Math.abs((p[0] - ax[0]) * u[0] + (p[2] - ax[1]) * u[1]) < 0.4 && Math.abs((p[0] - ax[0]) * n[0] + (p[2] - ax[1]) * n[1]) < 0.6).map(p => p[1])));
+    return ys.length ? Math.max(...ys) : null;
+  };
+  const made = fronts(raw, outward, n, liftOf, gateDepth, mouths, apexOf);
   buildHandBlock(b, {
     src, fronts: made.map(m => m.F), wall: C.brick, roof: C.roof, ledge: C.brick, setbackAbove: 99,
     gridDefaults: {depth: 0.16, edge: 0.06, frame: C.sash},
