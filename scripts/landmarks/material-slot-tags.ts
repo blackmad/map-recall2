@@ -14,6 +14,22 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-berlage-spreeuwenpark-20261208: H.P. Berlage and J.C. van Epen's 1915 Vogelbuurt complex (ordekaart 14222,
+ * gemeentelijk monument 200719), one palette for both parts. The 2025-09-04 crops are overcast with a strong cool cast (the white
+ * eaves read #cbe5e7 on s w06-221, the brick #717572-#888889); brick and door corrected by taking the eaves as white
+ * (brick #8e827e-#8f8383, door #35413f) and drawn a shade browner and darker, as the register's brown brick and the round 25-28
+ * Vogelbuurt lanes found the in-game frame reads lighter than the panoramas. */
+const BERLAGE_SPREEUWEN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6b564e', why: 'the brown brick in cross bond (register; s w06-221 #727677 / #888889, s w01-221 #717572 under the cast, #8e827e with the eaves as white)'},
+  greyBrick: {slot: 'brick', measured: '#5d4842', why: 'the corbelled segmental brick hoods over the entrances and the toothed courses under the eaves of the entrance bays, a step darker'},
+  ochre: {slot: 'frame', measured: '#ddd6c0', why: 'the cream outer window and door frames (s w06-221, n w02-278)'},
+  red: {slot: 'frame', measured: '#6e2a25', why: 'the red-brown sashes, glazing bars and dormer lights (s w06-221, s w02-131)'},
+  stone: {slot: 'paint', measured: '#ebeae3', why: 'the white boxed eaves and rafter feet, the white canted oriels and the white dormers (s w06-221 #cbe5e7 under the cast)'},
+  green: {slot: 'door', measured: '#2f403a', why: 'the dark green doors (s w06-221 #2a3a39 under the cast)'},
+  copper: {slot: 'roofTile', measured: '#93533f', why: 'palette name only: the red pantile slopes (register: renewed red kruispannen; s w06-221, n w02-278)'},
+  slate: {slot: 'bitumen', measured: '#5a5654', why: 'palette name only: the flat decks behind the street slopes'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-leliman-koekoeksplein-20261207: J.H.W. Leliman's Koekoeksplein complex (ordekaart 14247, 1920-21). The 2025-09-04
  * crops are overcast with a cool cast (w04-191 brick piers #70645a-#827467, w01-33 sunlit #8a5a4c); the frames a pale cream-yellow
  * (w04-191 #b7b48f in shade, #e0e4c8 lit), the dormer cheeks and gable boarding mint (w04-191 #b1e1be lit). */
@@ -1032,6 +1048,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'dunnebier-zwijgerlaan-zuid': DUNNEBIER_TAGS,
   'dunnebier-geuzenkade': DUNNEBIER_TAGS,
   'dunnebier-geuzenstraat': DUNNEBIER_TAGS,
+  'berlage-nachtegaalstraat': BERLAGE_SPREEUWEN_TAGS,
+  'berlage-spreeuwenpark': BERLAGE_SPREEUWEN_TAGS,
   'hamers-jan-lievensstraat': HAMERS_TAGS,
   'hamers-diamantstraat': HAMERS_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,

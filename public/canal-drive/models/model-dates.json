@@ -10985,6 +10985,16 @@
       "updatedAt": "2026-12-08T02:24:22.527Z",
       "version": "59b2885546e32247",
       "dateSource": "asset-update"
+    },
+    "berlage-nachtegaalstraat": {
+      "updatedAt": "2026-12-08T03:16:18.790Z",
+      "version": "62537edd0a930348",
+      "dateSource": "asset-update"
+    },
+    "berlage-spreeuwenpark": {
+      "updatedAt": "2026-12-08T03:16:48.167Z",
+      "version": "ca2dc30247ca44e4",
+      "dateSource": "asset-update"
     }
   }
 }
