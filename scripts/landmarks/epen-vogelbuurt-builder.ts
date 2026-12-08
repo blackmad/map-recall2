@@ -239,13 +239,16 @@ function build(b: BuildingTools, raw0: Src) {
   }
   /** The oriels' cheeks and the court walls: a narrow light per storey on a cheek, a two-storey grid on the court. */
   const cheek = (): Zone => ({bands: [[99, C.brick]], rows: [GROUND, UPPER].map(y => ({y, pitch: 1.0, w: 0.5, o: SASH(y[1] - y[0], 1)}))});
+  /** The gate's polygonal towers (w04-134 thumbnail, w07-41 2017): a light on each of three storeys on every face. */
+  const tower = (): Zone => ({bands: [[99, C.brick]], rows: [GROUND, UPPER, [7.4, 8.6] as [number, number]].map(y => ({y, pitch: 1.2, w: 0.6, o: SASH(y[1] - y[0], 1)}))});
   const court = (): Zone => ({bands: [[99, C.brick]], rows: [GROUND, UPPER].map(y => ({y, pitch: 2.8, w: 1.32, o: SASH(y[1] - y[0], 2)}))});
   buildHandBlock(b, {
     src, fronts: made.map(m => m.F), wall: C.brick, roof: C.tile, ledge: C.brick, setbackAbove: 99, setbackColour: C.brick,
     gridDefaults: {depth: 0.18, edge: 0.09, frame: C.frame, barCol: C.sash},
     roofFor: s => (roofSlope(s) > 12 ? C.tile : C.flat),
     shellWallFor: s => (Math.min(...s.rings[0].map(p => p[1])) > 5.0 ? C.brick : undefined),
-    zoned: w => (w.yb > 1 ? null : w.len >= 0.85 && w.len <= 1.3 && w.yt < 7.8 ? cheek() : w.len > 2.4 && w.yt - w.yb > 5 ? court() : null),
+    zoned: w => (w.yb > 1 ? null : inGate(w.cx, w.cz) && w.yt > 8.6 && w.len >= 0.9 && w.len < 3.2 ? tower()
+      : w.len >= 0.85 && w.len <= 1.3 && w.yt < 7.8 ? cheek() : w.len > 2.4 && w.yt - w.yb > 5 ? court() : null),
     runGrid: {endClear: 0.22},
     plain: w => w.yt - w.yb < 2.6 || w.len < 0.85,
   });

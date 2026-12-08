@@ -2687,8 +2687,18 @@
       "dateSource": "asset-update"
     },
     "epen-havikslaan": {
-      "updatedAt": "2026-12-08T09:13:57.320Z",
-      "version": "bd4ca375e5191f09",
+      "updatedAt": "2026-12-08T09:26:51.126Z",
+      "version": "77590b8c8af73ccf",
+      "dateSource": "asset-update"
+    },
+    "epen-havikslaan.lod1": {
+      "updatedAt": "2026-12-08T09:23:05.684Z",
+      "version": "ff70912876635fd9",
+      "dateSource": "asset-update"
+    },
+    "epen-havikslaan.lod2": {
+      "updatedAt": "2026-12-08T09:23:07.033Z",
+      "version": "af8fe1c8caf61ead",
       "dateSource": "asset-update"
     },
     "epen-krusemanstraat": {
@@ -2737,8 +2747,18 @@
       "dateSource": "asset-update"
     },
     "epen-zwaluwstraat": {
-      "updatedAt": "2026-12-08T09:13:57.433Z",
-      "version": "a82377a85ae990d7",
+      "updatedAt": "2026-12-08T09:23:01.327Z",
+      "version": "b24ab1abc408efc5",
+      "dateSource": "asset-update"
+    },
+    "epen-zwaluwstraat.lod1": {
+      "updatedAt": "2026-12-08T09:23:05.780Z",
+      "version": "57e1ecaf0500d286",
+      "dateSource": "asset-update"
+    },
+    "epen-zwaluwstraat.lod2": {
+      "updatedAt": "2026-12-08T09:23:08.169Z",
+      "version": "036b0d3d9a202eaa",
       "dateSource": "asset-update"
     },
     "erotic-museum": {

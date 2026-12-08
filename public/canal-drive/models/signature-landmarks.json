@@ -247237,19 +247237,19 @@
         "depthMetres": 68.78919792175293,
         "depthCoverage": 0.8277881819705527
       },
-      "triangles": 10423,
-      "bytes": 151372,
+      "triangles": 11023,
+      "bytes": 158744,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bd4ca375e5191f09",
+        "sourceHash": "77590b8c8af73ccf",
         "buildVersion": 2,
-        "bytes": 65716,
-        "triangles": 3690
+        "bytes": 68596,
+        "triangles": 3848
       },
       "lod2": {
-        "sourceHash": "bd4ca375e5191f09",
+        "sourceHash": "77590b8c8af73ccf",
         "buildVersion": 6,
-        "bytes": 16472,
+        "bytes": 16544,
         "triangles": 595,
         "cap": 600
       }
@@ -248104,13 +248104,13 @@
       "bytes": 148128,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a82377a85ae990d7",
+        "sourceHash": "b24ab1abc408efc5",
         "buildVersion": 2,
         "bytes": 64304,
         "triangles": 3666
       },
       "lod2": {
-        "sourceHash": "a82377a85ae990d7",
+        "sourceHash": "b24ab1abc408efc5",
         "buildVersion": 6,
         "bytes": 15432,
         "triangles": 587,
