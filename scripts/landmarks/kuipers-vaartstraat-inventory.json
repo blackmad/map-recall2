@@ -111,14 +111,14 @@
     {
      "id": "step-gables",
      "kind": "tower",
-     "where": "stepped bell gables over the corner dakhuizen with white copings and a round light",
+     "where": "toothed bell gables over the corner dakhuizen with white copings and a round light (w03-282: the outline sweeps up from flat feet in a bell curve cut into small teeth)",
      "approxSizeM": [
       5,
       3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-30_12-07-02_00742",
-     "how": "three brick steps a side with white copings, a finial pier and a white ring light on each dakhuis piece standing 1.2 m over its neighbours; the bell curves are drawn as steps"
+     "how": "bellOutline: six brick teeth a side on a (1 - cos)/2 bell to a 0.8 m neck, a white coping on each tread, a white cap, a finial pier and a white ring light, on each dakhuis piece standing 1.2 m over its neighbours and over the Veerstraat corner oriel"
     },
     {
      "id": "corner-oriel",
@@ -128,9 +128,9 @@
       1.8,
       9
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-30_12-07-02_00742",
-     "how": "its lights are drawn in the wall plane on the corner piece; the oriel's projection and corbel are not drawn"
+     "how": "cantedBayOn on the Veerstraat run 0.25-3.25 m from the corner: 3.0 m at the wall, a 1.6 m front 0.7 m out, one tall light with a top light on each facet per storey, a white corbel over the cordon and a white band under the eaves; the wall lights behind it held out"
     },
     {
      "id": "dakhuis-dormers",
