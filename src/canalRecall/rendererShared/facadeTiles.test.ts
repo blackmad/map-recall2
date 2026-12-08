@@ -18,7 +18,9 @@ function same(a: CellTile[] | null, b: CellTile[] | null, what: string): void {
     const u = b[i];
     assert.equal(t.cell, u.cell, `${what}: tile ${i} cell`);
     assert.deepEqual(t.center, u.center, `${what}: tile ${i} centre`);
-    assert.equal(t.radius, u.radius, `${what}: tile ${i} radius`);
+    // CI (x64 Node 24.22.3) twice gave tile 0 another tile's radius with its own centre (cellTiles.ts finishTiles):
+    // the message lists every radius of both cuts, so a recurrence shows whether it is that again.
+    assert.equal(t.radius, u.radius, `${what}: tile ${i} radius (worker ${a.map(x => x.radius).join(', ')}; main ${b.map(x => x.radius).join(', ')})`);
     assert.equal(t.indices.constructor, u.indices.constructor);
     assert.ok(Buffer.from(t.indices.buffer, t.indices.byteOffset, t.indices.byteLength).equals(Buffer.from(u.indices.buffer, u.indices.byteOffset, u.indices.byteLength)), `${what}: tile ${i} indices`);
   });
