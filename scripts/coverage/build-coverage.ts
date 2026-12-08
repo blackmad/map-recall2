@@ -30,7 +30,10 @@
  * Writes staging artifacts/coverage/out/buurten.json(.gz) and contents.json(.gz); `--publish` also writes them and the
  * look/ thumbnails to public/data/extracts/amsterdam/coverage-v1/.
  *
- *   node --import tsx scripts/coverage/build-coverage.ts [--publish] [--refresh] [--staged <dir>[,<dir>]]
+ * Only the buurten inside the A10 ring are kept (src/canalRecall/coverage/ring.ts, the ring polygon in
+ * coverage-v1/a10-ring.json); `--whole-city` keeps every buurt. A published file records which in `area`.
+ *
+ *   node --import tsx scripts/coverage/build-coverage.ts [--publish] [--refresh] [--whole-city] [--staged <dir>[,<dir>]]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +51,7 @@ import {
   type PandTileModes, type RenderModeId,
 } from '../../src/canalRecall/coverage/footprints';
 import { buildFootprintOverviews } from './footprintOverview';
+import { insideArea } from '../../src/canalRecall/coverage/ring';
 import { specView } from '../../src/canalRecall/houseSpec/view';
 import { validateSpec } from '../../src/canalRecall/houseSpec/spec';
 import {
@@ -125,6 +129,15 @@ if (usePublishedBuurten) {
     return { code: p.code, name: p.naam, wijk: w?.naam, wijkCode: w?.code, gebied: g?.naam, stadsdeel: sd?.naam, cbsCode: p.cbsCode };
   });
   buurtenSourceNote = `${API}/buurten (CC0), cached ${new Date(fs.statSync(path.join(RAW, 'buurten.geojson')).mtime).toISOString().slice(0, 10)}`;
+}
+const RING_PATH = path.join(PUBLISH, 'a10-ring.json');
+const wholeCity = arg('whole-city');
+if (!wholeCity) {
+  const area = (readJson(RING_PATH) as { geometry: { coordinates: Ring[] } }).geometry.coordinates;
+  const keep = new Set(buurten.filter(b => insideArea(b.polygons, area)).map(b => b.code));
+  console.log(`A10 ring: ${keep.size} of ${buurten.length} buurten inside`);
+  buurten = buurten.filter(b => keep.has(b.code));
+  meta = meta.filter(m => keep.has(m.code));
 }
 console.log(`buurten: ${buurten.length}`);
 
@@ -429,6 +442,7 @@ const file = {
     flags: 'scripts/street-surveys/streets, scripts/block-face/types/<district>, scripts/block-face/faces/*/pands',
     look: 'chunks.json + scripts/block-face/faces/<face>/intent.json houses[].type, building-types/instances.json; thumbnails artifacts/coverage/out/look.json (scripts/coverage/build-look-thumbs.ts)',
   },
+  area: wholeCity ? 'whole city' : 'inside the A10 ring (buurt whose largest part has its centroid inside coverage-v1/a10-ring.json)',
   lookMethod: 'own look = pands the game draws from kit made for that district: block-face chunks (house types or measured one-off houses) plus building-type design instances, counted under the tier precedence; status drawn (> 0 pands), authored (type libraries, faces or designs reach the buurt but draw nothing), none',
   ...(hasSpecs ? { describedMethod: 'described = a generic-tier pand (no model, chunk, type or kit) whose published HouseSpec view states at least one field the generic route draws: storeys (>= 2), bays, crown (gable or cornice), wall colour, ground storey (height, shop or stoop); staged = the same for staged specs not yet published (separate count, never added to live)' } : {}),
   method: 'pand → buurt by footprint centroid; a pand two tiers claim counts under the earlier tier; repetition = share of non-minor pands (≥3.5 m, ≥20 m²) in the top 3 width(1 m)×height(3 m)×year(5 y) clusters; priority = repetition × (1 − modelled share)',

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buurt coverage</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Canal Recall: per Amsterdam buurt, what is modelled and which kits, block faces, building types, models and landmark kits reach it.">
+<meta name="description" content="Canal Recall: per buurt inside the A10 ring, what is modelled and which kits, block faces, building types, models and landmark kits reach it.">
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4;--accent:#9a4a2e;--link:#2f5d8a;
   --ok:#2f6b46;--ok-bg:#dcebdf;--held:#8a5a12;--held-bg:#f3e4c4;--staged:#5d5a73;--staged-bg:#e3e1ec;--bad:#9a3a2a;
@@ -165,9 +165,9 @@ button.inspect-fp:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.row .cnt{text-align:left;order:-1}h1{font-size:22px}.bar input{width:100%}.bar label{width:100%}.bar label select,.bar label input{flex:1}.how-row{grid-template-columns:14px minmax(0,1fr)}.how-row .cnt{grid-column:2;text-align:left}}
 </style></head><body>
 <header class="top"><h1>Buurt &amp; building coverage</h1>
-<p>Every Amsterdam buurt and BAG pand footprint, coloured by how Canal Recall draws it at gametime. Toggle <b>Footprints</b> (or zoom into any buurt) to inspect individual buildings, or click a buurt to see its kits, block faces, building types, models and described houses. Not linked from the game.</p>
+<p>Every buurt inside the A10 ring and its BAG pand footprints, coloured by how Canal Recall draws it at gametime. Toggle <b>Footprints</b> (or zoom into any buurt) to inspect individual buildings, or click a buurt to see its kits, block faces, building types, models and described houses. Not linked from the game.</p>
 <nav><a href="street-surveys.html">Street surveys</a><a href="street-chunks.html">Street chunks</a><a href="landmark-gallery.html">Landmark kits</a><a href="building-gallery.html">Building assets</a><a href="manual-ordinary-buildings.html">Ordinary models</a></nav>
-<section id="scoreboard" class="scoreboard" aria-label="City-wide building coverage" hidden></section>
+<section id="scoreboard" class="scoreboard" aria-label="Building coverage inside the A10 ring" hidden></section>
 <div class="bar">
   <button id="fp-toggle" type="button" class="fp-btn" aria-pressed="false">Footprints</button>
   <label>Buurt <input id="search" type="search" list="names" placeholder="Search a buurt by name" autocomplete="off" aria-label="Search a buurt by name"></label>
@@ -183,7 +183,7 @@ button.inspect-fp:hover{border-color:var(--accent);color:var(--accent)}
 <main class="layout">
   <div class="mapbox">
     <div class="mapwrap">
-      <canvas id="map" aria-label="Map of Amsterdam buurten and BAG footprints; click one to open its panel"></canvas>
+      <canvas id="map" aria-label="Map of the buurten inside the A10 ring and their BAG footprints; click one to open its panel"></canvas>
       <div id="fp-status" hidden></div>
       <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zreset" type="button" aria-label="Reset view">⟲</button></div>
       <div id="tip" hidden></div>

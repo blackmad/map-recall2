@@ -9,7 +9,7 @@ const ready = (page: Page) => page.waitForFunction(() => (window as any).coverag
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const SHOTS = process.env.COVERAGE_SHOTS;
 
-// Regression buurten: EQ01 Da Costabuurt-Noord (lots), FK05 Osdorp-Zuidoost (building types), NC03 Terrasdorp (nothing).
+// Regression buurten: EQ01 Da Costabuurt-Noord (lots), MM06 Tuindorp Amstelstation (building types; FK05 Osdorp left with the A10-ring limit, 2026-12-08), NC03 Terrasdorp (nothing).
 
 test('coverage map: buurt panels list faces, types, designs, or say there is nothing', async ({ page }, info) => {
   await page.goto('/canal-drive/coverage.html?buurt=EQ01');
@@ -36,16 +36,16 @@ test('coverage map: buurt panels list faces, types, designs, or say there is not
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   if (SHOTS) await shots(page, info.project.name, 'da-costabuurt-noord');
 
-  // Nieuw-West: building-type designs with counts and a 3D preview.
-  await page.evaluate(() => (window as any).coveragePage.select('FK05'));
-  await expect(panel.locator('h2')).toHaveText('Osdorp-Zuidoost');
+  // Building-type designs with counts and a 3D preview.
+  await page.evaluate(() => (window as any).coveragePage.select('MM06'));
+  await expect(panel.locator('h2')).toHaveText('Tuindorp Amstelstation');
   const rows = panel.locator('#sec-designs article.row');
   expect(await rows.count()).toBeGreaterThanOrEqual(3);
   await expect(rows.first().locator('a[href^="model-compare.html?"]')).toBeVisible();
   await rows.first().locator('button.prev').click();
   await expect(rows.first().locator('iframe')).toHaveAttribute('src', /building-types%2F.+\.glb/);
   await rows.first().locator('button.prev').click();
-  if (SHOTS) await shots(page, info.project.name, 'osdorp-zuidoost');
+  if (SHOTS) await shots(page, info.project.name, 'tuindorp-amstelstation');
 
   // A buurt with nothing says so and names the next generator candidate; search by name reaches it.
   await page.locator('#search').fill('Paramariboplein e.o. (ER02)');
@@ -67,7 +67,7 @@ test('coverage map: buurt panels list faces, types, designs, or say there is not
 
 // User 2026-10-16: "are there any buurts that have their own look/style? could we highlight those and see some examples
 // in coverage.html?buurt=KD02?" Own look = drawn from kit made for that district (house types, measured faces,
-// Nieuw-West building types). EP02 Bellamybuurt-Zuid (house types), FK05 Osdorp-Zuidoost (designs), KD02 (none).
+// Nieuw-West building types). EP02 Bellamybuurt-Zuid (house types), MM06 Tuindorp Amstelstation (designs), KD02 (none).
 test('own look: map scheme, list, filter, and examples with kit render, photo, 3D view and ride', async ({ page }, info) => {
   await page.goto('/canal-drive/coverage.html?buurt=EP02&colour=look');
   await ready(page);
@@ -92,16 +92,16 @@ test('own look: map scheme, list, filter, and examples with kit render, photo, 3
   const list = page.locator('#own-list');
   const drawn = await page.evaluate(() => (window as any).coveragePage.ownList() as string[]);
   expect(drawn.length).toBeGreaterThanOrEqual(20);
-  expect(drawn).toContain('FK05');
+  expect(drawn).toContain('MM06');
   await expect(list.locator('.own-rows').first().locator('button.own-row')).toHaveCount(drawn.length);
-  await list.locator('button.own-row[data-code="FK05"]').click();
-  await expect(panel.locator('h2')).toHaveText('Osdorp-Zuidoost');
+  await list.locator('button.own-row[data-code="MM06"]').click();
+  await expect(panel.locator('h2')).toHaveText('Tuindorp Amstelstation');
   const design = panel.locator('#sec-look .look-card').first();
-  await expect(design.locator('h4')).toHaveText(/^nw-/);
+  await expect(design.locator('h4')).toHaveText(/^oo-ta-/);
   await expect(design.locator('a[href^="model-compare.html?"]')).toBeVisible();
   await expect(design.locator('a', { hasText: 'Ride past it' })).toBeVisible();
   for (const img of await design.locator('img.look').all()) await img.scrollIntoViewIfNeeded(), await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(100);
-  if (SHOTS) await shots(page, info.project.name, 'own-look-osdorp-zuidoost');
+  if (SHOTS) await shots(page, info.project.name, 'own-look-tuindorp-amstelstation');
 
   // The filter keeps only own-look buurten coloured and is kept in the URL.
   await page.locator('#own-only').check();
@@ -117,8 +117,9 @@ test('own look: map scheme, list, filter, and examples with kit render, photo, 3
 });
 
 test('own look: a missing thumbnail becomes a placeholder, not a gap', async ({ page }) => {
-  await page.route('**/coverage-v1/look/family-*', route => route.abort());
-  await page.goto('/canal-drive/coverage.html?buurt=FK05');
+  // EP02's first card is a Bellamy house type (kit render + photo); the photos fail.
+  await page.route('**/coverage-v1/look/*-photo.jpg', route => route.abort());
+  await page.goto('/canal-drive/coverage.html?buurt=EP02');
   await ready(page);
   const card = page.locator('#sec-look .look-card').first();
   await card.scrollIntoViewIfNeeded();
@@ -136,7 +137,7 @@ test('scoreboard, gametime summary, and interactive BAG footprints mode', async 
   await expect(sb).toBeVisible();
   await expect(sb.locator('.sb-kpi.primary b')).toContainText('%');
   await sb.getByRole('button', { name: 'All BAG pands' }).click();
-  await expect(sb.locator('.sb-kpi.primary span')).toHaveText(/^Covered \([\d,]+ \/ 19\d,\d{3}\)$/);
+  await expect(sb.locator('.sb-kpi.primary span')).toHaveText(/^Covered \([\d,]+ \/ 1\d\d,\d{3}\)$/);
   await sb.getByRole('button', { name: 'Non-minor buildings' }).click();
   await sb.locator('details.how-drawn summary').click();
   await expect(sb.locator('.how-row')).toHaveCount(9);
