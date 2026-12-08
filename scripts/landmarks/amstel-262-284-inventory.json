@@ -1,0 +1,223 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-262-284",
+ "pand": "0363100012182619",
+ "brief": "scripts/landmarks/amstel-262-284-brief.md",
+ "signature": [
+  "am262_amstel_quay_row",
+  "am284_charcoal_corner_oeil_de_boeuf",
+  "am264_268_halsgevels_and_shutters",
+  "am280_voussoir_arches_and_dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 43.3,
+   "centre": [
+    4.9017705,
+    52.363039
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01269",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am262_amstel_quay_row",
+     "kind": "other",
+     "where": "Amstel 262-284 East quay frontage (s 0..61.4)",
+     "approxSizeM": [61.4, 16.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01269",
+     "how": "11-house Amstel quay row alternating charcoal brick (#284, #276, #262), red brick (#280, #274), warm brown brick (#282, #278, #272, #268, #264-266) and white stucco (#270) with timber puien, stone plinths and deep bracketed cornices"
+    },
+    {
+     "id": "am280_voussoir_arches_and_dormer",
+     "kind": "relief",
+     "where": "Amstel 280 upper window bays & roof (s 9.9..15.7)",
+     "approxSizeM": [5.8, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01269",
+     "how": "cream sandstone voussoir arches & keystones over red-brick windows, bracketed white cornice and central pedimented hoist dormer with hoist beam"
+    },
+    {
+     "id": "am264_268_halsgevels_and_shutters",
+     "kind": "relief",
+     "where": "Amstel 264-268 north quay gables (s 44.7..57.9)",
+     "approxSizeM": [13.2, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01262",
+     "how": "white-scrolled sandstone halsgevels on #268 and #264 with stone stoops and loft windows beside #266 with slate-blue loft shutters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 15,
+   "centre": [
+    4.901571,
+    52.3632045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 11,
+   "centre": [
+    4.901519,
+    52.362933
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 10.9,
+   "centre": [
+    4.9017885,
+    52.3628385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01430",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "am284_charcoal_corner_oeil_de_boeuf",
+     "kind": "window-shape",
+     "where": "Amstel 284 Prinsengracht South flank (s 0..10.5)",
+     "approxSizeM": [10.5, 12.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01430",
+     "how": "charcoal-brick corner house (RM 252) with stone stoop, doorway with oval transom, two stacked white-scrolled oval oeil-de-boeuf windows, two bays of multipane sashes, deep white cornice and dark slate hipped roof"
+    }
+   ]
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 7.6,
+   "centre": [
+    4.9015805,
+    52.3630065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 7.3,
+   "centre": [
+    4.9017214,
+    52.3629188
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-163",
+   "bearing": 163,
+   "lengthM": 6.4,
+   "centre": [
+    4.901521,
+    52.3630265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-253",
+   "bearing": 253,
+   "lengthM": 6.3,
+   "centre": [
+    4.9014794,
+    52.363157
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-254",
+   "bearing": 254,
+   "lengthM": 6,
+   "centre": [
+    4.9014215,
+    52.363089
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-344",
+   "bearing": 344,
+   "lengthM": 6,
+   "centre": [
+    4.901451,
+    52.3631225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01295",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am262_kerkstraat_flank",
+     "kind": "other",
+     "where": "Amstel 262 Kerkstraat North corner flank (s 0..8.7)",
+     "approxSizeM": [8.7, 8.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01295",
+     "how": "charcoal-brick side facade with grey plinth, horizontal souterrain lights and white-framed multipane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w11-253",
+   "bearing": 253,
+   "lengthM": 5.6,
+   "centre": [
+    4.9014637,
+    52.3630421
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

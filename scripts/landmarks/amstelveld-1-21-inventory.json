@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "id": "amstelveld-1-21",
+ "pand": "0363100012178607",
+ "brief": "scripts/landmarks/amstelveld-1-21-brief.md",
+ "signature": [
+  "amv1_3_neorenaissance_corner_palace",
+  "amv9_flemish_stepped_gable",
+  "amv19_21_cafe_marcella_awnings",
+  "amv7_17_canal_square_brick_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 59.7,
+   "centre": [
+    4.898075,
+    52.3625755
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track09_Sphere_00080",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "amv1_3_neorenaissance_corner_palace",
+     "kind": "relief",
+     "where": "Amstelveld 1-3 cream Neo-Renaissance corner block (s 0.6..11.3)",
+     "approxSizeM": [10.8, 16.7],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track09_Sphere_00080",
+     "how": "cream stuccoed upper facade over grey plinth and red-and-cream horizontally rusticated ground floor with projecting first-floor balustrade gallery and bracketed eaves cornice"
+    },
+    {
+     "id": "amv9_flemish_stepped_gable",
+     "kind": "relief",
+     "where": "Amstelveld 9 Flemish Neo-Renaissance house (s 17.5..23.8)",
+     "approxSizeM": [6.3, 17.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track09_Sphere_00080",
+     "how": "red-brick facade (GM 202002) over grey sandstone ground floor with cream sandstone stringcourses and stepped gable crest"
+    },
+    {
+     "id": "amv7_17_canal_square_brick_row",
+     "kind": "other",
+     "where": "Amstelveld 7 and 11-17 brick houses (s 11.2..17.9 and s 23.8..47.6)",
+     "approxSizeM": [30.4, 14.4],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track09_Sphere_00080",
+     "how": "brown and dark charcoal brick houses (RM 270, 271; GM 202003) with dark or white ground puien, first-floor balcony at #13, white cornices and hoist beams"
+    },
+    {
+     "id": "amv19_21_cafe_marcella_awnings",
+     "kind": "canopy",
+     "where": "Amstelveld 19-21 corner cafe facade (s 47.6..59.6)",
+     "approxSizeM": [12.0, 12.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01483",
+     "how": "charcoal-brick corner buildings (RM 272, 273) wrapped by projecting red-and-white striped cafe awning over ground shopfront windows and corner door"
+    }
+   ]
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 8.1,
+   "centre": [
+    4.8982335,
+    52.362464
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01483",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "amv21_prinsengracht_1047a_return",
+     "kind": "canopy",
+     "where": "Prinsengracht 1047A / Amstelveld 21 south return (s 0..8.1)",
+     "approxSizeM": [8.1, 12.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01483",
+     "how": "charcoal-brick Prinsengracht flank with red-and-white striped cafe awning, brown entrance door 1047A and white cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-343",
+   "bearing": 343,
+   "lengthM": 11.7,
+   "centre": [
+    4.898104,
+    52.3627295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02293",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amv1_kerkstraat_330_flank",
+     "kind": "relief",
+     "where": "Kerkstraat 330 / Amstelveld 1 north return (s 0..11.7)",
+     "approxSizeM": [11.7, 16.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02293",
+     "how": "cream stucco Neo-Renaissance flank over grey plinth and red-banded ground storey with projecting stringcourses and bracketed eaves cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w04-75",
+   "bearing": 75,
+   "lengthM": 4.3,
+   "centre": [
+    4.8983445,
+    52.3625755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

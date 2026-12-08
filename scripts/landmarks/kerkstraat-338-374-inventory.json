@@ -1,0 +1,97 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-338-374",
+ "pand": "0363100012178612",
+ "brief": "scripts/landmarks/kerkstraat-338-374-brief.md",
+ "signature": [
+  "kk348_360_curved_glass_stairwells",
+  "kk342_344_neorenaissance_erkers_and_oculus",
+  "kk366_neorenaissance_mansard",
+  "kk338_340_stepped_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-344",
+   "bearing": 344,
+   "lengthM": 56.4,
+   "centre": [4.8996855, 52.3630245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01319",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk348_360_curved_glass_stairwells",
+     "kind": "window-shape",
+     "where": "Kerkstraat 348-360 modern apartment blocks (s 27.3..56.5)",
+     "approxSizeM": [29.3, 11.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01319",
+     "how": "cream-stuccoed 3-storey blocks over slate-charcoal plinths with projecting curved glass stairwell bays, Juliet balconies and exposed roof pergola beams"
+    },
+    {
+     "id": "kk342_344_neorenaissance_erkers_and_oculus",
+     "kind": "relief",
+     "where": "Kerkstraat 342-344 Neo-Renaissance mansion (s 60.9..73.5)",
+     "approxSizeM": [12.6, 15.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01330",
+     "how": "red-brown brick mansion (GM 200553) with canted 2-storey bay windows, arched upper lights, circular oculus window, horizontal stone bands and stepped gable"
+    },
+    {
+     "id": "kk366_neorenaissance_mansard",
+     "kind": "relief",
+     "where": "Kerkstraat 366 Neo-Renaissance house (s 13.9..17.9)",
+     "approxSizeM": [4.0, 13.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01319",
+     "how": "tall red-brown brick house with horizontal cream sandstone bands, deep console cornice and 2-bay mansard roof dormer"
+    },
+    {
+     "id": "kk338_340_stepped_gables",
+     "kind": "other",
+     "where": "Kerkstraat 338-340 historic corner duo (s 73.5..82.4)",
+     "approxSizeM": [8.9, 11.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01312",
+     "how": "dark brown-brick 2-storey houses (RM 2942, GM 211012) with white timber puien, steep tiled gables and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w02-252",
+   "bearing": 252,
+   "lengthM": 12.9,
+   "centre": [4.8993179, 52.362896],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01330",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk338_west_corner_return",
+     "kind": "other",
+     "where": "Kerkstraat 338 West corner return (s 0..6.0)",
+     "approxSizeM": [6.0, 7.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01330",
+     "how": "brown-brick side corner return with white timber shopfront and upper sash windows"
+    }
+   ]
+  },
+  {"tag": "w03-254", "bearing": 254, "lengthM": 9.2, "centre": [4.8998505, 52.3629195], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w04-167", "bearing": 167, "lengthM": 8.5, "centre": [4.899973, 52.362969], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w05-164", "bearing": 164, "lengthM": 8.4, "centre": [4.8996975, 52.362904], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w06-75", "bearing": 75, "lengthM": 7.6, "centre": [4.899927, 52.362927], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w07-163", "bearing": 163, "lengthM": 5.1, "centre": [4.899906, 52.362887], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w08-163", "bearing": 163, "lengthM": 4.2, "centre": [4.8994904, 52.3628675], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w09-163", "bearing": 163, "lengthM": 4, "centre": [4.900058, 52.3629915], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

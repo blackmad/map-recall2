@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-93-117",
+ "pand": "0363100012178783",
+ "brief": "scripts/landmarks/utrechtsestraat-93-117-brief.md",
+ "signature": [
+  "utr99_chalet_timber_gable",
+  "utr101_curved_balcony_block",
+  "utr111_113_neck_and_bell_gables",
+  "utr93_97_corner_shopfronts",
+  "utr117_chamfered_stone_corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-257",
+   "bearing": 257,
+   "lengthM": 60.2,
+   "centre": [
+    4.8988585,
+    52.362614
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00366",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr93_97_corner_shopfronts",
+     "kind": "other",
+     "where": "Utrechtsestraat 93-97 corner row (s 0..14.7)",
+     "approxSizeM": [14.7, 14.6],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track01_Sphere_00366",
+     "how": "charcoal and dark-brown brick houses (RM 5826, 5827) over white timber shopfronts with scrolled bell gable on #97"
+    },
+    {
+     "id": "utr99_chalet_timber_gable",
+     "kind": "relief",
+     "where": "Utrechtsestraat 99 chalet-gabled house (s 14.7..20.4)",
+     "approxSizeM": [5.7, 14.6],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track01_Sphere_00366",
+     "how": "red-brown brick 3-bay house over dark shopfront crowned by deep projecting timber chalet gable overhang and verge"
+    },
+    {
+     "id": "utr101_curved_balcony_block",
+     "kind": "other",
+     "where": "Utrechtsestraat 101-103 apartment block (s 21.0..31.4)",
+     "approxSizeM": [10.4, 10.6],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track01_Sphere_00366",
+     "how": "brown-brick 1980s block over charcoal steel shopfront with four projecting half-round cream concrete and charcoal balconies across first and second floors"
+    },
+    {
+     "id": "utr111_113_neck_and_bell_gables",
+     "kind": "relief",
+     "where": "Utrechtsestraat 105-115 historic gable row (s 31.9..56.0)",
+     "approxSizeM": [24.1, 14.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01172",
+     "how": "stuccoed #105 with iron balcony, brick #107-109, neck-gabled #111 (RM 5829) with paired white medallions and red loft shutter, white klokgevel #113 (RM 5830) and pediment dormer #115"
+    },
+    {
+     "id": "utr117_chamfered_stone_corner",
+     "kind": "relief",
+     "where": "Utrechtsestraat 117 / Prinsengracht 1055B corner (s 55.9..59.8)",
+     "approxSizeM": [3.9, 14.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01172",
+     "how": "warm brown-brick corner building with white shopfront and 3-storey pale cream sandstone corner pier"
+    }
+   ]
+  },
+  {
+   "tag": "w02-347",
+   "bearing": 347,
+   "lengthM": 11.5,
+   "centre": [
+    4.898962,
+    52.362745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01330",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr93_kerkstraat_336_flank",
+     "kind": "other",
+     "where": "Kerkstraat 336 / Utrechtsestraat 93 north return (s 0..11.5)",
+     "approxSizeM": [11.5, 14.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01330",
+     "how": "charcoal-brick flank over white timber corner shopfront, upper sash windows and projecting hoist beam"
+    }
+   ]
+  },
+  {
+   "tag": "w03-166",
+   "bearing": 166,
+   "lengthM": 10.3,
+   "centre": [
+    4.898977,
+    52.362515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01172",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr117_prinsengracht_1055b_flank",
+     "kind": "other",
+     "where": "Prinsengracht 1055B / Utrechtsestraat 117 south return (s 0..10.3)",
+     "approxSizeM": [10.3, 14.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01172",
+     "how": "brown-brick canal-corner flank with white ground shopfront, cream stone window lintel bands and white eaves cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w04-166",
+   "bearing": 166,
+   "lengthM": 6.6,
+   "centre": [
+    4.899092,
+    52.3625505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-165",
+   "bearing": 165,
+   "lengthM": 4.2,
+   "centre": [
+    4.899214,
+    52.362581
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

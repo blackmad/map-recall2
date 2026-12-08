@@ -1,0 +1,27 @@
+{
+ "id": "kerkstraat-386-412",
+ "name": "Kerkstraat 386-412",
+ "heightMetres": 18.0,
+ "bagYear": 1742,
+ "galleryView": {
+  "yawDeg": 343,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674e44",
+  "red": "#7c473b",
+  "greyBrick": "#2d2f31",
+  "stone": "#e3e0d6",
+  "concrete": "#8e8d88",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012172019..0363100012182807 (Kerkstraat 386-412, 9 panden); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-386-412-brief.md & kerkstraat-386-412-inventory.json.",
+ "attribution": {
+  "title": "Kerkstraat 386-412",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 2948, 2949, 2950"
+ }
+}

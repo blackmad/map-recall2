@@ -1,0 +1,204 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1079-1101",
+ "pand": "0363100012182939",
+ "brief": "scripts/landmarks/prinsengracht-1079-1101-brief.md",
+ "signature": [
+  "pg1079_quartet_halsgevels_festoons",
+  "pg1097_neorenaissance_banded_brick",
+  "pg1099_white_bell_gable",
+  "pg1079_1101_canal_stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 50.2,
+   "centre": [
+    4.9002805,
+    52.362563
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01456",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg1079_quartet_halsgevels_festoons",
+     "kind": "relief",
+     "where": "Prinsengracht 1083-1091 quartet of halsgevels (s 13.6..35.4)",
+     "approxSizeM": [21.8, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01456",
+     "how": "four matching brown-brick 3-bay houses (RM 4476, 4478, 4479, 4481 Schwartze-huis) with paired white sculpted sandstone festoon medallions flanking loft windows, arched pediments and hoist beams"
+    },
+    {
+     "id": "pg1097_neorenaissance_banded_brick",
+     "kind": "relief",
+     "where": "Prinsengracht 1097 Neo-Renaissance house (s 44.8..51.1)",
+     "approxSizeM": [6.3, 17.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01456",
+     "how": "tall red-brown brick 3-bay facade with horizontal cream sandstone courses, window keystone bands, rusticated grey stone souterrain and deep white bracketed cornice"
+    },
+    {
+     "id": "pg1099_white_bell_gable",
+     "kind": "relief",
+     "where": "Prinsengracht 1099 white-plastered bell gable (s 51.1..57.4)",
+     "approxSizeM": [6.3, 17.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01456",
+     "how": "white stuccoed 3-bay house (RM 4484) with dark sashes, red door, stone stoop and scrolled bell-gable crest"
+    },
+    {
+     "id": "pg1079_1101_canal_stoops",
+     "kind": "other",
+     "where": "Prinsengracht 1079-1101 canal stoops & doorways (s 0..63.7)",
+     "approxSizeM": [63.7, 4.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01456",
+     "how": "sequence of raised grey-stone canal stoops, souterrain windows and white-pilastered doorway surrounds across all 11 houses"
+    }
+   ]
+  },
+  {
+   "tag": "w02-255",
+   "bearing": 255,
+   "lengthM": 21,
+   "centre": [4.8998865, 52.362589],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 10.4,
+   "centre": [4.900454, 52.362769],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 9.6,
+   "centre": [4.900203, 52.3627015],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-74",
+   "bearing": 74,
+   "lengthM": 7.7,
+   "centre": [4.900285, 52.362707],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-344",
+   "bearing": 344,
+   "lengthM": 7,
+   "centre": [4.8999715, 52.362702],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-75",
+   "bearing": 75,
+   "lengthM": 6.5,
+   "centre": [4.9000897, 52.362718],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-256",
+   "bearing": 256,
+   "lengthM": 6.3,
+   "centre": [4.9003475, 52.3627525],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-344",
+   "bearing": 344,
+   "lengthM": 6.1,
+   "centre": [4.900501, 52.3627175],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-255",
+   "bearing": 255,
+   "lengthM": 6,
+   "centre": [4.900532, 52.362751],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-74",
+   "bearing": 74,
+   "lengthM": 5.4,
+   "centre": [4.900155, 52.3626735],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-345",
+   "bearing": 345,
+   "lengthM": 5.1,
+   "centre": [4.900397, 52.362808],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-345",
+   "bearing": 345,
+   "lengthM": 4.7,
+   "centre": [4.9000435, 52.3627405],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

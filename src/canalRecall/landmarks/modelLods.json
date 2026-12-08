@@ -9936,5 +9936,96 @@
       "triangles": 597,
       "cap": 600
     }
+  },
+  "amstel-262-284": {
+    "sourceHash": "2131c039d5ecc463",
+    "buildVersion": 2,
+    "bytes": 58472,
+    "triangles": 3211,
+    "lod2": {
+      "sourceHash": "2131c039d5ecc463",
+      "buildVersion": 6,
+      "bytes": 16504,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "prinsengracht-1079-1101": {
+    "sourceHash": "4f397265a6c274af",
+    "buildVersion": 2,
+    "bytes": 54100,
+    "triangles": 2724,
+    "lod2": {
+      "sourceHash": "4f397265a6c274af",
+      "buildVersion": 6,
+      "bytes": 16676,
+      "triangles": 598,
+      "cap": 600
+    }
+  },
+  "prinsengracht-1103-1131": {
+    "sourceHash": "c1515e619f55d3ae",
+    "buildVersion": 2,
+    "bytes": 60060,
+    "triangles": 3016,
+    "lod2": {
+      "sourceHash": "c1515e619f55d3ae",
+      "buildVersion": 6,
+      "bytes": 17116,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "kerkstraat-386-412": {
+    "sourceHash": "d311272275bf53cb",
+    "buildVersion": 2,
+    "bytes": 42076,
+    "triangles": 1944,
+    "lod2": {
+      "sourceHash": "d311272275bf53cb",
+      "buildVersion": 6,
+      "bytes": 16336,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "kerkstraat-338-374": {
+    "sourceHash": "401965e978f366cd",
+    "buildVersion": 2,
+    "bytes": 45940,
+    "triangles": 2294,
+    "lod2": {
+      "sourceHash": "401965e978f366cd",
+      "buildVersion": 6,
+      "bytes": 16548,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "amstelveld-1-21": {
+    "sourceHash": "90dbb04912b0e26e",
+    "buildVersion": 2,
+    "bytes": 47048,
+    "triangles": 2354,
+    "lod2": {
+      "sourceHash": "90dbb04912b0e26e",
+      "buildVersion": 6,
+      "bytes": 16984,
+      "triangles": 599,
+      "cap": 600
+    }
+  },
+  "utrechtsestraat-93-117": {
+    "sourceHash": "9c460c97cf433df1",
+    "buildVersion": 2,
+    "bytes": 46936,
+    "triangles": 2263,
+    "lod2": {
+      "sourceHash": "9c460c97cf433df1",
+      "buildVersion": 6,
+      "bytes": 16768,
+      "triangles": 600,
+      "cap": 600
+    }
   }
 }

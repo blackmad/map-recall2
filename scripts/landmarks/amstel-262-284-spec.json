@@ -1,0 +1,27 @@
+{
+ "id": "amstel-262-284",
+ "name": "Amstel 262-284",
+ "heightMetres": 17.3,
+ "bagYear": 1750,
+ "galleryView": {
+  "yawDeg": 73,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674e44",
+  "red": "#7c473b",
+  "greyBrick": "#2d2f31",
+  "stone": "#e3e0d6",
+  "concrete": "#8e8d88",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182619..0363100012182459 (Amstel 262-284, 11 panden); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/amstel-262-284-brief.md & amstel-262-284-inventory.json.",
+ "attribution": {
+  "title": "Amstel 262-284",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 248, 249, 250, 251, 252; Gemeentelijke monumenten 205004, 205005"
+ }
+}

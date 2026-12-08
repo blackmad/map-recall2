@@ -708,6 +708,13 @@ import {buildKeizersgracht752764} from './keizersgracht-752-764-builder';
 import {buildReguliersgracht4159} from './reguliersgracht-41-59-builder';
 import {buildReguliersgracht6167Kerkstraat321331} from './reguliersgracht-61-67-kerkstraat-321-331-builder';
 import {buildKerkstraat353373} from './kerkstraat-353-373-builder';
+import {buildAmstel262284} from './amstel-262-284-builder';
+import {buildPrinsengracht10791101} from './prinsengracht-1079-1101-builder';
+import {buildPrinsengracht11031131} from './prinsengracht-1103-1131-builder';
+import {buildKerkstraat386412} from './kerkstraat-386-412-builder';
+import {buildKerkstraat338374} from './kerkstraat-338-374-builder';
+import {buildAmstelveld121} from './amstelveld-1-21-builder';
+import {buildUtrechtsestraat93117} from './utrechtsestraat-93-117-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1688,6 +1695,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='reguliersgracht-41-59')buildReguliersgracht4159(w,d,helpers);
     else if(id==='reguliersgracht-61-67-kerkstraat-321-331')buildReguliersgracht6167Kerkstraat321331(w,d,helpers);
     else if(id==='kerkstraat-353-373')buildKerkstraat353373(w,d,helpers);
+    else if(id==='amstel-262-284')buildAmstel262284(w,d,helpers);
+    else if(id==='prinsengracht-1079-1101')buildPrinsengracht10791101(w,d,helpers);
+    else if(id==='prinsengracht-1103-1131')buildPrinsengracht11031131(w,d,helpers);
+    else if(id==='kerkstraat-386-412')buildKerkstraat386412(w,d,helpers);
+    else if(id==='kerkstraat-338-374')buildKerkstraat338374(w,d,helpers);
+    else if(id==='amstelveld-1-21')buildAmstelveld121(w,d,helpers);
+    else if(id==='utrechtsestraat-93-117')buildUtrechtsestraat93117(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
