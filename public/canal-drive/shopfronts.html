@@ -798,7 +798,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (/^(spar-express|shell-select|cafe-bonjour)/.test(k) || tpl === 'minimarket') return 'minimarket';
     if (['eatery', 'restaurant', 'famHoreca'].includes(tpl)) return 'bistro';
     if (['chemist', 'drugstore', 'etos', 'kruidvat'].includes(tpl)) return 'drugstore';
-    if (['fastFood', 'snackbar', 'frites', 'takeaway', 'mcdonalds'].includes(tpl)) return 'fastCasual';
+    if (['fastFood', 'snackbar', 'takeaway', 'mcdonalds'].includes(tpl)) return 'fastCasual';
     if (['sportsShop'].includes(tpl)) return 'sports';
     return tpl;
   }
@@ -815,7 +815,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       ];
       return bs[vi];
     }
-    if (['cafe', 'coffeeBar', 'pancake', 'waffle'].includes(arch)) {
+    if (['cafe', 'coffeeBar', 'pancake'].includes(arch)) {
       const cs = [
         { wall: 0x6b4e38, wainscot: 0x3b2618, floor: 0x523926, floorStyle: 'wood', light: 0xffc87a, intensity: 2.9, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'], blade: { hex: 0x22201e, glyph: 'koffie' } },
         { wall: 0xf0e8dc, wainscot: 0xa68460, floor: 0xb69874, floorStyle: 'wood', light: 0xffecc4, intensity: 2.9, frame: 0x382c24, awning: ['#c86838', '#f6f0e4'], blade: { hex: 0x382c24, glyph: 'koffie' } },
@@ -955,6 +955,8 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'cocktailBar') return { wall: 0x261e2c, wainscot: 0x14101a, floor: 0x2c2224, floorStyle: 'checker', light: 0xff9850, intensity: 3.1, frame: 0x181822 };
     if (arch === 'dentalClinic') return { wall: 0xeef5f4, wainscot: 0xc4dcd8, floor: 0xc8d0d2, floorStyle: 'tile', light: 0xf4fcff, intensity: 3.0, frame: 0x2a585c, blade: { hex: 0x2a585c, glyph: 'cross' } };
     if (arch === 'veterinary') return { wall: 0xedf4f0, wainscot: 0x2c4e42, floor: 0xc4ccc8, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.9, frame: 0x2c4e42, blade: { hex: 0x2c4e42, glyph: 'cross' } };
+    if (arch === 'frites') return { wall: 0xf6efe0, wainscot: 0xd62428, floor: 0x4a4642, floorStyle: 'checker', light: 0xffe8a8, intensity: 3.0, frame: 0x1e1e20, awning: ['#d62428', '#f6c818'] };
+    if (arch === 'waffle') return { wall: 0xf8eae6, wainscot: 0xd85880, floor: 0x9c7c58, floorStyle: 'herringbone', light: 0xffe0b0, intensity: 3.0, frame: 0x3a242c, awning: ['#e85888', '#fff4e8'] };
     if (['bedroom'].includes(arch)) return { wall: 0xebe4da, wainscot: 0x9c8c78, floor: 0x8a6c4e, floorStyle: 'wood', light: 0xffe8c4, intensity: 2.9, frame: 0x1a3868 };
     if (['drugstore'].includes(arch)) return { wall: 0xf2f0ec, wainscot: 0xdcd8d2, floor: 0xd0cec8, floorStyle: 'tile', light: 0xf8fcff, intensity: 2.8, frame: 0x222428 };
     if (['fastCasual'].includes(arch)) return { wall: 0xf2eee6, wainscot: 0xc82428, floor: 0x9c9892, floorStyle: 'tile', light: 0xfff6e4, intensity: 2.9, frame: 0x1e1e20 };
@@ -1405,7 +1407,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       }
       cyl(0.06, 0.08, 0.14, -hw * 0.26, z0 + 0.82, -0.58, M(0xd87a48), 10); // teapot
       addPlant(hw * 0.74, z0, -0.6, 1.0);
-    } else if (tpl === 'cafe' || tpl === 'coffeeBar' || tpl === 'starbucks' || tpl === 'pancake' || tpl === 'waffle') {
+    } else if (tpl === 'cafe' || tpl === 'coffeeBar' || tpl === 'starbucks' || tpl === 'pancake') {
       // COSY SPECIALTY COFFEE BAR (4 distinct generative layouts for generic cafés; Starbucks keeps Layout 0!)
       const cLayout = tpl === 'starbucks' ? 0 : vi;
       addPendants([-hw * 0.58, 0, hw * 0.58], 0xffd284, 0xffaa44, [0x2c221a, 0x3a483c, 0xc8a248, 0x1e2228][cLayout]);
@@ -3842,6 +3844,42 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       box(hw * 0.88, 0.05, 0.52, -hw * 0.46, z0 + 0.84, -0.72, white);
       box(0.92, 0.06, 0.54, hw * 0.38, z0 + 0.78, -0.98, steel);
       for (const lx of [-0.38, 0.38]) cyl(0.025, 0.025, 0.76, hw * 0.38 + lx, z0 + 0.38, -0.98, steel, 8);
+    } else if (tpl === 'frites') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe498, 0xffc048, 0xc82428);
+      const steel = M(0xc8ced4, 0, 0, 0.2, 0.9), red = M(0xd62428), yel = M(0xf4c418), fries = M(0xf0b828);
+      addBoard(hw * 1.15, 0.42, 0, z1 - 0.38, -1.68, 'VERSE VLAAMSE FRITES', [['PATAT • MAYO • JOPPIE', '€3.80'], ['KROKET • FRIKANDEL', '€2.80']], '#f4c418', '#c82428', '#1c1c1e');
+      box(hw * 1.68, 0.82, 0.44, 0, z0 + 0.41, -1.38, steel);
+      for (const fx of [-hw * 0.48, 0, hw * 0.48]) {
+        box(0.38, 0.22, 0.34, fx, z0 + 0.92, -1.36, steel);
+        box(0.28, 0.08, 0.24, fx, z0 + 1.05, -1.36, fries);
+      }
+      box(hw * 1.46, 0.72, 0.52, -hw * 0.1, z0 + 0.36, -0.62, red);
+      box(hw * 1.5, 0.05, 0.56, -hw * 0.1, z0 + 0.74, -0.62, steel);
+      for (const cx of [-hw * 0.46, -hw * 0.22]) {
+        cyl(0.08, 0.02, 0.24, cx, z0 + 0.88, -0.6, M(0xf6f2e8), 10);
+        sph(0.065, cx, z0 + 1.0, -0.6, fries);
+      }
+      for (const [si, sx] of [hw * 0.12, hw * 0.32].entries()) {
+        cyl(0.05, 0.05, 0.22, sx, z0 + 0.87, -0.6, si === 0 ? yel : red, 10);
+        cyl(0.015, 0.015, 0.06, sx, z0 + 1.01, -0.6, steel, 8);
+      }
+    } else if (tpl === 'waffle') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe4b4, 0xffbe68, 0xe85888);
+      const cream = M(0xf6efe4, 0, 0, 0.46, 0.05), pink = M(0xe85888), caramel = M(0xb86824, 0, 0, 0.35, 0.08), steel = M(0xc8ced4, 0, 0, 0.2, 0.9);
+      const tins = [M(0xd63868), M(0x1e5ca8), M(0xe2b244), M(0xf4eee0)];
+      addBoard(hw * 1.15, 0.4, 0, z1 - 0.36, -1.68, 'VERSE STROOPWAFELS', [['KARAMEL • CHOCOLA', '€3.50'], ['BLIK 8 STUKS', '€9.50']], '#e85888', '#ffffff', '#f4c848');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.38;
+        box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, cream);
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.28, i++) cyl(0.09, 0.09, 0.22, x, sy + 0.13, -1.5, tins[(i + r) % tins.length], 12);
+      }
+      box(hw * 1.48, 0.66, 0.54, -hw * 0.1, z0 + 0.33, -0.62, pink);
+      box(hw * 1.52, 0.05, 0.58, -hw * 0.1, z0 + 0.68, -0.62, cream);
+      for (const ix of [-hw * 0.52, -hw * 0.18]) {
+        cyl(0.14, 0.15, 0.08, ix, z0 + 0.74, -0.62, steel, 12);
+        cyl(0.12, 0.12, 0.03, ix, z0 + 0.79, -0.62, caramel, 12);
+      }
+      for (let s = 0; s < 4; s++) cyl(0.11, 0.11, 0.028, hw * 0.28, z0 + 0.72 + s * 0.032, -0.6, caramel, 12);
     } else {
       // Supermarkets / drugstores (AH, Ekoplaza, Lidl, Vomar, Jumbo, Dirk, SPAR, Kruidvat, Etos, Chemist):
       // Full-width refrigerated back wall + bright ceiling LED strips + stocked aisles + front fresh-produce crates!
