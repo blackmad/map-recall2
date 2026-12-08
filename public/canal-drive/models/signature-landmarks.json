@@ -243830,11 +243830,11 @@
         "min": [
           -120.99253845214844,
           0,
-          -141.9181365966797
+          -142.51437377929688
         ],
         "max": [
           -5.742000102996826,
-          13.867706298828125,
+          13.866249084472656,
           -9.119958877563477
         ]
       },
@@ -243849,14 +243849,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 132.7981777191162,
-        "heightMetres": 13.867706298828125,
+        "widthMetres": 133.3944149017334,
+        "heightMetres": 13.866249084472656,
         "depthMetres": 115.25053834915161,
         "depthCoverage": 0.999571017772347
       },
-      "triangles": 17968,
-      "bytes": 239456,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 18374,
+      "bytes": 245020,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "620e21904f390000",
+        "buildVersion": 2,
+        "bytes": 84924,
+        "triangles": 5597
+      },
+      "lod2": {
+        "sourceHash": "620e21904f390000",
+        "buildVersion": 6,
+        "bytes": 13048,
+        "triangles": 600,
+        "cap": 600
+      }
     },
     "staal-pythagoras-zuid": {
       "id": "staal-pythagoras-zuid",
@@ -244569,9 +244582,9 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          15.808947563171387,
+          15.751059532165527,
           0,
-          1.174704909324646
+          1.1723895072937012
         ],
         "max": [
           101.40924835205078,
@@ -244590,14 +244603,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 120.78929197788239,
+        "widthMetres": 120.79160737991333,
         "heightMetres": 14.050000190734863,
-        "depthMetres": 85.6003007888794,
-        "depthCoverage": 1.002345442492733
+        "depthMetres": 85.65818881988525,
+        "depthCoverage": 1.0030232882890544
       },
-      "triangles": 18642,
-      "bytes": 250420,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 18980,
+      "bytes": 254964,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "69357af5126c1110",
+        "buildVersion": 2,
+        "bytes": 88376,
+        "triangles": 5591
+      },
+      "lod2": {
+        "sourceHash": "69357af5126c1110",
+        "buildVersion": 6,
+        "bytes": 53760,
+        "triangles": 2989,
+        "cap": 600
+      }
     },
     "staal-copernicus": {
       "id": "staal-copernicus",
@@ -245124,9 +245150,22 @@
         "depthMetres": 51.4022331237793,
         "depthCoverage": 1.011854982751561
       },
-      "triangles": 9868,
-      "bytes": 143248,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 10009,
+      "bytes": 145200,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3c888f6e5242252a",
+        "buildVersion": 2,
+        "bytes": 59792,
+        "triangles": 3477
+      },
+      "lod2": {
+        "sourceHash": "3c888f6e5242252a",
+        "buildVersion": 6,
+        "bytes": 15052,
+        "triangles": 600,
+        "cap": 600
+      }
     }
   }
 }

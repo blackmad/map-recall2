@@ -9319,5 +9319,44 @@
    "triangles": 589,
    "cap": 600
   }
+ },
+ "staal-pythagoras-noord": {
+  "sourceHash": "620e21904f390000",
+  "buildVersion": 2,
+  "bytes": 84924,
+  "triangles": 5597,
+  "lod2": {
+   "sourceHash": "620e21904f390000",
+   "buildVersion": 6,
+   "bytes": 13048,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "staal-pythagoras-zuid": {
+  "sourceHash": "69357af5126c1110",
+  "buildVersion": 2,
+  "bytes": 88376,
+  "triangles": 5591,
+  "lod2": {
+   "sourceHash": "69357af5126c1110",
+   "buildVersion": 6,
+   "bytes": 53760,
+   "triangles": 2989,
+   "cap": 600
+  }
+ },
+ "staal-copernicus": {
+  "sourceHash": "3c888f6e5242252a",
+  "buildVersion": 2,
+  "bytes": 59792,
+  "triangles": 3477,
+  "lod2": {
+   "sourceHash": "3c888f6e5242252a",
+   "buildVersion": 6,
+   "bytes": 15052,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

@@ -45,6 +45,8 @@ type Src = Shell & {bagId: string; extraBagIds: string[]};
 const GROUND: [number, number] = [1.0, 2.4], WIDE: [number, number] = [0.85, 2.45], FIRST: [number, number] = [4.0, 5.35];
 const DOOR: [number, number] = [0.15, 2.35];
 const ZONE: [number, number] = [0.9, 2.55], BOARD: [number, number] = [3.6, 5.5];
+/** first-floor windows in the weatherboarded band, under its walls' 5.2-5.8 m tops (3DBAG) */
+const BOARDED: [number, number] = [3.8, 5.05];
 const SASH = (h: number, cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.2, edge: 0.08, bar: 0.05, frame: C.sash, cols, bars: [h * 0.7], ...o});
 const win = (s: number, w: number, y: [number, number], cols: number): Win => ({s, w, y, o: SASH(y[1] - y[0], cols)});
 const door = (s: number): Win => ({s, w: 0.78, y: DOOR, o: {depth: 0.22, edge: 0.1, bar: 0.06, frame: C.sash, bars: [DOOR[1] - DOOR[0] - 0.45], back: C.door}});
@@ -163,6 +165,93 @@ function raise<S extends {type: string; rings: number[][][]}>(surfs: S[], id: st
   }); return sf.type === 'WallSurface' ? level(ring) : ring; })}));
 }
 
+/**
+ * --merge-coplanar gives one wall to a whole row (132 m on the noord Pythagorasstraat), and the kit redraws it as one quad under
+ * the 3DBAG roof's per-pand eaves vertices: its top edge and the roof's edges then chain into one open boundary loop twice the
+ * row long (audit:glb holes, 147 m against 30 m). A level-topped wall over 20 m long is cut at the roof corners standing on its
+ * top edge (the pand seams), at those at least 4 m apart and clear (8 cm) of every opening laid out on the fronts (`clear`).
+ * The roof surfaces are copied first: their eaves corners are levelled in place.
+ */
+function splitLongWalls<S extends {type: string; rings: number[][][]}>(surfs0: S[], pands: number[], clear: (x: number, z: number) => boolean): {surfaces: S[]; pands: number[]} {
+  const surfs = surfs0.map(sf => ({...sf, rings: sf.rings.map(r => r.map(p => [...p]))}));
+  const roofPts = surfs.filter(s => s.type === 'RoofSurface').flatMap(s => s.rings.flat());
+  const out: S[] = [], po: number[] = [];
+  surfs.forEach((sf, i) => {
+    const keep = () => { out.push(sf); po.push(pands[i]); };
+    const r = sf.rings[0];
+    if (sf.type !== 'WallSurface' || sf.rings.length !== 1) return keep();
+    // the foot's two far ends, the run between them, and every other corner either on the foot or on an end edge
+    const foot = r.filter(p => p[1] < 0.05);
+    if (foot.length < 2) return keep();
+    let a = foot[0], b = foot[1], best = -1;
+    for (const p of foot) for (const q of foot) { const d = Math.hypot(q[0] - p[0], q[2] - p[2]); if (d > best) { best = d; a = p; b = q; } }
+    const L = best;
+    if (L < 20) return keep();
+    const u = [(b[0] - a[0]) / L, (b[2] - a[2]) / L], t = (p: number[]) => (p[0] - a[0]) * u[0] + (p[2] - a[2]) * u[1];
+    if (r.some(p => p[1] >= 0.05 && t(p) > 0.05 && t(p) < L - 0.05)) return keep();
+    const yA = Math.max(...r.filter(p => t(p) < 0.05).map(p => p[1])), yB = Math.max(...r.filter(p => t(p) > L - 0.05).map(p => p[1]));
+    if (Math.abs(yA - yB) > 0.15 || yA < 2) return keep();
+    // the top runs up to 7 cm over a row (7.90-7.97 m): the kit redraws a wall as a rectangle to one height, which leaves the
+    // roof's eaves edge over it (an open seam); the top and the eaves corners on it are levelled to the mean
+    const y = (yA + yB) / 2;
+    for (const p of roofPts) if (Math.abs(p[1] - y) < 0.12 && Math.abs((p[0] - a[0]) * -u[1] + (p[2] - a[2]) * u[0]) < 0.06) p[1] = y;
+    const ts = [...roofPts.filter(p => Math.abs(p[1] - y) < 0.01 && Math.abs((p[0] - a[0]) * -u[1] + (p[2] - a[2]) * u[0]) < 0.06), ...foot].map(t)
+      .filter(v => v > 2 && v < L - 2).sort((p, q) => p - q);
+    const cuts: number[] = [];
+    for (const v of ts) if ((!cuts.length || v - cuts[cuts.length - 1] >= 4) && L - v >= 2 && clear(a[0] + u[0] * v, a[2] + u[1] * v)) cuts.push(v);
+    const at = (v: number, yy: number) => [a[0] + u[0] * v, yy, a[2] + u[1] * v];
+    // keep the winding: the ring's normal (Newell) against the quad a -> b -> up
+    let nx = 0, nz = 0;
+    for (let k = 0; k < r.length; k++) { const p = r[k], q = r[(k + 1) % r.length]; nx += (p[1] - q[1]) * (p[2] + q[2]); nz += (p[0] - q[0]) * (p[1] + q[1]); }
+    const forward = nx * -u[1] + nz * u[0] < 0;
+    const edges = [0, ...cuts, L];
+    for (let k = 0; k + 1 < edges.length; k++) {
+      const [p0, p1] = [edges[k], edges[k + 1]];
+      const q = [at(p0, 0), at(p1, 0), at(p1, y), at(p0, y)];
+      out.push({...sf, rings: [forward ? q : q.reverse()]}); po.push(pands[i]);
+    }
+  });
+  return {surfaces: out, pands: po};
+}
+
+/**
+ * 3DBAG gives neighbouring pands' ridges ends up to 0.3 m apart where the roofs turn a corner (copernicus at the Pythagorasstraat
+ * corner: 2.43/12.45/4.73 against 2.60/12.35/4.91), which leaves a slot open to the sky between the two roofs (audit:glb holes,
+ * 33 m). Ridge corners (over 11 m) within 0.35 m in plan and 0.15 m in height are welded to their mean, in place.
+ */
+export function weldRidges(surfs: {type: string; rings: number[][][]}[]): void {
+  const pts = surfs.filter(s => s.type === 'RoofSurface' || s.type === 'WallSurface').flatMap(s => s.rings.flat()).filter(p => p[1] > 11);
+  const seen = new Set<number[]>();
+  for (const p of pts) {
+    if (seen.has(p)) continue;
+    const near = pts.filter(q => !seen.has(q) && Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.35 && Math.abs(q[1] - p[1]) < 0.15);
+    if (near.length < 2) continue;
+    const m = [0, 1, 2].map(k => near.reduce((a, q) => a + q[k], 0) / near.length);
+    for (const q of near) { q[0] = m[0]; q[1] = m[1]; q[2] = m[2]; seen.add(q); }
+  }
+}
+
+/**
+ * Where a hipped corner meets a pand's roof, 3DBAG can stand a party wall's corner at the other pand's ridge height with no roof
+ * over it (copernicus, Pythagorasstraat corner: 12.45 m where the hip runs at about 8.5 m), a brick spike over the tiles. A wall
+ * corner over 9 m that stands more than 0.25 m over every roof within 0.3 m of it in plan is lowered to the highest of them.
+ */
+export function clampWallSpikes(surfs: {type: string; rings: number[][][]}[]): number {
+  let n = 0;
+  for (const sf of surfs) {
+    if (sf.type !== 'WallSurface') continue;
+    for (const p of sf.rings[0]) {
+      if (p[1] <= 9) continue;
+      const hs = [[0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3], [0.21, 0.21], [-0.21, 0.21], [0.21, -0.21], [-0.21, -0.21]]
+        .map(([dx, dz]) => roofHeightAt(surfs as never, p[0] + dx, p[2] + dz)).filter((h): h is number => h !== null);
+      if (!hs.length) continue;
+      const h = Math.max(...hs);
+      if (p[1] > h + 0.25) { p[1] = h; n++; }
+    }
+  }
+  return n;
+}
+
 type El = {k: string; s: number; w?: number};
 type Made = {F: Front; L: Layout; len: number; u: P2; els: El[]; wins: Win[]};
 
@@ -174,6 +263,7 @@ function makeFront(L: Layout): Made {
   const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len];
   const n: P2 = [-u[1], u[0]];
   const els = parse(L);
+  const inBoard = (s: number) => els.some(e => e.k === 'B' && s >= e.s && s <= e.w!);
   const wins: {s: number; win: Win}[] = [];
   const add = (w: Win) => { if (w.s - w.w / 2 > -0.05 && w.s + w.w / 2 < len + 0.05) wins.push({s: w.s, win: w}); };
   for (const {k, s, w} of els) {
@@ -182,8 +272,8 @@ function makeFront(L: Layout): Made {
     else if (k === 'd') add(door(s));
     else if (k === 'g') add(win(s, w ?? 1.15, GROUND, 2));
     else if (k === 'G') add(win(s, w ?? 2.0, WIDE, 3));
-    else if (k === 'f') add(win(s, w ?? 1.95, FIRST, (w ?? 1.95) > 1.5 ? 3 : 2));
-    else if (k === 'h') add(win(s, w ?? 1.3, FIRST, (w ?? 1.3) > 1.0 ? 2 : 1));
+    else if (k === 'f') add(win(s, w ?? 1.95, inBoard(s) ? BOARDED : FIRST, (w ?? 1.95) > 1.5 ? 3 : 2));
+    else if (k === 'h') add(win(s, w ?? 1.3, inBoard(s) ? BOARDED : FIRST, (w ?? 1.3) > 1.0 ? 2 : 1));
     else if (k === 'Y') add({s, w: w ?? 2.2, y: [7.6, 8.7], o: {depth: 0.9, edge: 0.08, frame: C.sash, back: C.brick, reveal: C.board}});
     else if (k === 'q') add({s, w: w ?? 1.0, y: [8.0, 8.45], o: SASH(0.45, 2, {bars: []})});
     else if (k === 'x') add({s, w: w ?? 1.0, y: [4.9, 5.3], o: SASH(0.4, 2, {bars: []})});
@@ -218,6 +308,8 @@ function piecesOf(src: Shell, M: Made): Piece[] {
  * floor (B, 3.6-5.5 m), as boards 3 cm proud of each wall piece in the gaps between the openings (bands of the wall itself would
  * cut the front into segments, and an opening across a segment edge is dropped).
  */
+/** the boarding stands 9 cm proud of the brick: nearer, its face z-fights the wall behind at distance (audit:glb zfight-near) */
+const BOARD_PROUD = 0.09;
 function boards(b: BuildingTools, FF: FR, M: Made, pcs: Piece[]) {
   const at = (FF.f.origin[0] - M.L.a[0]) * FF.f.n[0] + (FF.f.origin[1] - M.L.a[1]) * FF.f.n[1];
   const run = (s0: number, s1: number, y0: number, y1: number) => {
@@ -227,7 +319,7 @@ function boards(b: BuildingTools, FF: FR, M: Made, pcs: Piece[]) {
       if (top < y0 + 0.5) continue;
       let c = Math.max(s0, p.s0 + 0.02);
       const end = Math.min(s1, p.s1 - 0.02), o = p.o - at;
-      const put = (a: number, z: number, ya: number, yz: number) => { if (z - a > 0.05 && yz - ya > 0.05) slab(b, FF.f, (a + z) / 2, ya, z - a, yz - ya, 0.03, C.board, o); };
+      const put = (a: number, z: number, ya: number, yz: number) => { if (z - a > 0.05 && yz - ya > 0.05) slab(b, FF.f, (a + z) / 2, ya, z - a, yz - ya, BOARD_PROUD, C.board, o); };
       for (const w of wins) {
         const h0 = w.s - w.w / 2, h1 = w.s + w.w / 2;
         if (h1 <= c || h0 >= end) continue;
@@ -261,7 +353,7 @@ function eaves(b: BuildingTools, FF: FR, M: Made, pcs: Piece[]) {
       const c1 = Math.min(t1, c + 12);
       addPolys(b, FF.f, [{pts: [[c, y - 0.7, o + 0.75], [c1, y - 0.7, o + 0.75], [c1, y + 0.02, o - 0.02], [c, y + 0.02, o - 0.02]]}], C.tile);
       slab(b, FF.f, (c + c1) / 2, y - 0.82, c1 - c, 0.14, 0.14, C.flat, o + 0.65);
-      if (y > 7.2) slab(b, FF.f, (c + c1) / 2, 5.95, c1 - c, 0.12, 0.06, C.course, o);
+      if (y > 7.2) slab(b, FF.f, (c + c1) / 2, 5.95, c1 - c, 0.12, 0.1, C.course, o);
     }
   }
 }
@@ -328,7 +420,17 @@ function build(b: BuildingTools, id: string, raw0: Src) {
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const mg = mergeGableHalves(feet as never, dd.pands);
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never])), pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
-  const src: Shell = {...raw0, surfacePand: pandOf, surfaces: raise(weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never, id) as never};
+  const raised = raise(weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never, id) as {type: string; rings: number[][][]}[];
+  // the openings laid out on the fronts, in plan, for the wall cuts to stay clear of
+  const spans = LAYOUTS[id].flatMap(L => { const M = makeFront(L); return M.wins.map(w => ({M, t0: w.s - w.w / 2 - 0.08, t1: w.s + w.w / 2 + 0.08})); });
+  const clear = (x: number, z: number) => !spans.some(({M, t0, t1}) => {
+    const t = (x - M.L.a[0]) * M.u[0] + (z - M.L.a[1]) * M.u[1], o = (x - M.L.a[0]) * M.F.n[0] + (z - M.L.a[1]) * M.F.n[1];
+    return Math.abs(o) < 1.3 && t > t0 && t < t1;
+  });
+  weldRidges(raised);
+  clampWallSpikes(raised);
+  const cut = splitLongWalls(raised, pandOf.length === raised.length ? pandOf : raised.map(() => 0), clear);
+  const src: Shell = {...raw0, surfacePand: cut.pands, surfaces: cut.surfaces as never};
   // the kit gives a wall to the first front on its line that it overlaps by 0.3 m: collinear fronts meet end to end at the
   // corners (copernicus w04-316 / w03-316), so the shorter fronts go first and keep the walls at their ends
   const flen = (L: Layout) => Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]);

@@ -10987,18 +10987,48 @@
       "dateSource": "asset-update"
     },
     "staal-pythagoras-noord": {
-      "updatedAt": "2026-12-08T03:17:03.535Z",
-      "version": "15057c43f11df1fc",
+      "updatedAt": "2026-12-08T03:49:16.721Z",
+      "version": "620e21904f390000",
       "dateSource": "asset-update"
     },
     "staal-pythagoras-zuid": {
-      "updatedAt": "2026-12-08T03:17:03.688Z",
-      "version": "73a71baf9b5873ac",
+      "updatedAt": "2026-12-08T03:49:16.944Z",
+      "version": "69357af5126c1110",
       "dateSource": "asset-update"
     },
     "staal-copernicus": {
-      "updatedAt": "2026-12-08T03:17:03.752Z",
-      "version": "b6e1e1dd7abc5952",
+      "updatedAt": "2026-12-08T03:49:17.041Z",
+      "version": "3c888f6e5242252a",
+      "dateSource": "asset-update"
+    },
+    "staal-pythagoras-zuid.lod1": {
+      "updatedAt": "2026-12-08T03:50:34.311Z",
+      "version": "41cabe12085f1f45",
+      "dateSource": "asset-update"
+    },
+    "staal-pythagoras-zuid.lod2": {
+      "updatedAt": "2026-12-08T03:50:40.860Z",
+      "version": "f84cdd458ca17639",
+      "dateSource": "asset-update"
+    },
+    "staal-pythagoras-noord.lod1": {
+      "updatedAt": "2026-12-08T03:50:34.264Z",
+      "version": "b9a8606099ead572",
+      "dateSource": "asset-update"
+    },
+    "staal-pythagoras-noord.lod2": {
+      "updatedAt": "2026-12-08T03:50:35.697Z",
+      "version": "012a421c869c3ea2",
+      "dateSource": "asset-update"
+    },
+    "staal-copernicus.lod1": {
+      "updatedAt": "2026-12-08T03:50:34.344Z",
+      "version": "077c3cf38229bedd",
+      "dateSource": "asset-update"
+    },
+    "staal-copernicus.lod2": {
+      "updatedAt": "2026-12-08T03:50:41.305Z",
+      "version": "342e0f01e8c28065",
       "dateSource": "asset-update"
     }
   }
