@@ -1,0 +1,437 @@
+{
+ "schemaVersion": 1,
+ "id": "staal-copernicus",
+ "pand": "0363100012129602",
+ "brief": "scripts/landmarks/staal-copernicus-brief.md",
+ "signature": [
+  "sl-doors",
+  "sl-band",
+  "sl-tallchimney",
+  "sl-gable",
+  "sl-boarded",
+  "sl-ledge",
+  "sl-dormers",
+  "sl-cornerdormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-136",
+   "bearing": 136,
+   "lengthM": 34.5,
+   "centre": [
+    4.935614,
+    52.35363
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama: an inferred grid of three rows (ground, first floor, the rear attic storey under the 9 m eaves)"
+  },
+  {
+   "tag": "w02-46",
+   "bearing": 46,
+   "lengthM": 32.1,
+   "centre": [
+    4.9355058,
+    52.3534078
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama: an inferred grid of three rows (ground, first floor, the rear attic storey under the 9 m eaves)"
+  },
+  {
+   "tag": "w03-316",
+   "bearing": 316,
+   "lengthM": 29.5,
+   "centre": [
+    4.9353455,
+    52.353585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_07-01-07_03344",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "sl-doors",
+     "kind": "other",
+     "where": "groups of three black doors in white frames with a top light, one per 10.8 m module",
+     "approxSizeM": [
+      3.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03344"
+    },
+    {
+     "id": "sl-band",
+     "kind": "window-shape",
+     "where": "the ground floor band: two-light windows with transoms set in white boarding (0.9-2.55 m) between the door groups, ended by a brick pier",
+     "approxSizeM": [
+      7.3,
+      1.65
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03344",
+     "how": "the white boarding as a white wall band behind set-in two-light windows (0.2 m reveals, white frames and transom bar); board joints not drawn"
+    },
+    {
+     "id": "sl-ledge",
+     "kind": "canopy",
+     "where": "thin white ledge over the ground floor along the corner fronts",
+     "approxSizeM": [
+      20.0,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03344"
+    },
+    {
+     "id": "sl-wide",
+     "kind": "window-shape",
+     "where": "wide three-light ground windows under the white ledge on the corner houses",
+     "approxSizeM": [
+      2.1,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03344"
+    },
+    {
+     "id": "sl-cornerdormer",
+     "kind": "window-shape",
+     "where": "rounded white corner dormer of curved glazing",
+     "approxSizeM": [
+      2.2,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03344",
+     "how": "a square white dormer without zinc cheeks; the half-round end not drawn"
+    },
+    {
+     "id": "sl-tallchimney",
+     "kind": "tower",
+     "where": "tall square brick chimney stack at the Linnaeusparkweg corner rising above the ridge",
+     "approxSizeM": [
+      2.4,
+      8.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03344",
+     "how": "a brick shaft 2.4 x 1.5 m to 14 m with a darker cap"
+    },
+    {
+     "id": "sl-dormers",
+     "kind": "other",
+     "where": "white dormers of four lights between grey zinc cheeks, one per module",
+     "approxSizeM": [
+      3.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03344"
+    },
+    {
+     "id": "sl-first",
+     "kind": "window-shape",
+     "where": "three-light first-floor windows with a transom in white frames",
+     "approxSizeM": [
+      1.95,
+      1.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03344"
+    }
+   ]
+  },
+  {
+   "tag": "w04-316",
+   "bearing": 316,
+   "lengthM": 23.9,
+   "centre": [
+    4.9356169,
+    52.3537575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_07-01-07_03338",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "sl-gable",
+     "kind": "other",
+     "where": "steep brick street gable with a recessed loggia high in it and small windows",
+     "approxSizeM": [
+      8.0,
+      12.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03338",
+     "how": "3DBAG gable wall; the loggia an opening 0.9 m deep with white reveals; two small windows"
+    },
+    {
+     "id": "sl-boarded",
+     "kind": "other",
+     "where": "white weatherboarded first floor under the lower roof, with three-light windows set in it",
+     "approxSizeM": [
+      12.0,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03338",
+     "how": "a white wall band 3.6-5.5 m behind set-in windows; the board laps not drawn"
+    },
+    {
+     "id": "sl-ledge-w04",
+     "kind": "canopy",
+     "where": "thin white ledge over the ground floor along the corner fronts",
+     "approxSizeM": [
+      20.0,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03338"
+    },
+    {
+     "id": "sl-doors-w04",
+     "kind": "other",
+     "where": "groups of three black doors in white frames with a top light, one per 10.8 m module",
+     "approxSizeM": [
+      3.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03338"
+    },
+    {
+     "id": "sl-band-w04",
+     "kind": "window-shape",
+     "where": "the ground floor band: two-light windows with transoms set in white boarding (0.9-2.55 m) between the door groups, ended by a brick pier",
+     "approxSizeM": [
+      7.3,
+      1.65
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03338",
+     "how": "the white boarding as a white wall band behind set-in two-light windows (0.2 m reveals, white frames and transom bar); board joints not drawn"
+    },
+    {
+     "id": "sl-dormers-w04",
+     "kind": "other",
+     "where": "white dormers of four lights between grey zinc cheeks, one per module",
+     "approxSizeM": [
+      3.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03338"
+    }
+   ]
+  },
+  {
+   "tag": "w05-226",
+   "bearing": 226,
+   "lengthM": 23.7,
+   "centre": [
+    4.9353105,
+    52.3534045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_07-01-07_03055",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "sl-gable-w05",
+     "kind": "other",
+     "where": "steep brick street gable with a recessed loggia high in it and small windows",
+     "approxSizeM": [
+      8.0,
+      12.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03055",
+     "how": "3DBAG gable wall; the loggia an opening 0.9 m deep with white reveals; two small windows"
+    },
+    {
+     "id": "sl-boarded-w05",
+     "kind": "other",
+     "where": "white weatherboarded first floor under the lower roof, with three-light windows set in it",
+     "approxSizeM": [
+      12.0,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03055",
+     "how": "a white wall band 3.6-5.5 m behind set-in windows; the board laps not drawn"
+    },
+    {
+     "id": "sl-ledge-w05",
+     "kind": "canopy",
+     "where": "thin white ledge over the ground floor along the corner fronts",
+     "approxSizeM": [
+      20.0,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03055"
+    },
+    {
+     "id": "sl-doors-w05",
+     "kind": "other",
+     "where": "groups of three black doors in white frames with a top light, one per 10.8 m module",
+     "approxSizeM": [
+      3.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03055"
+    },
+    {
+     "id": "sl-band-w05",
+     "kind": "window-shape",
+     "where": "the ground floor band: two-light windows with transoms set in white boarding (0.9-2.55 m) between the door groups, ended by a brick pier",
+     "approxSizeM": [
+      7.3,
+      1.65
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03055",
+     "how": "the white boarding as a white wall band behind set-in two-light windows (0.2 m reveals, white frames and transom bar); board joints not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w06-47",
+   "bearing": 47,
+   "lengthM": 16.3,
+   "centre": [
+    4.935847,
+    52.353779
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_07-01-07_03331",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "sl-ledge-w06",
+     "kind": "canopy",
+     "where": "thin white ledge over the ground floor along the corner fronts",
+     "approxSizeM": [
+      20.0,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03331"
+    },
+    {
+     "id": "sl-wide-w06",
+     "kind": "window-shape",
+     "where": "wide three-light ground windows under the white ledge on the corner houses",
+     "approxSizeM": [
+      2.1,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03331"
+    },
+    {
+     "id": "sl-first-w06",
+     "kind": "window-shape",
+     "where": "three-light first-floor windows with a transom in white frames",
+     "approxSizeM": [
+      1.95,
+      1.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03331"
+    },
+    {
+     "id": "sl-dormers-w06",
+     "kind": "other",
+     "where": "white dormers of four lights between grey zinc cheeks, one per module",
+     "approxSizeM": [
+      3.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03331"
+    }
+   ]
+  },
+  {
+   "tag": "w07-227",
+   "bearing": 227,
+   "lengthM": 13.2,
+   "centre": [
+    4.9355079,
+    52.353291
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_07-01-07_03052",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "sl-doors-w07",
+     "kind": "other",
+     "where": "groups of three black doors in white frames with a top light, one per 10.8 m module",
+     "approxSizeM": [
+      3.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03052"
+    },
+    {
+     "id": "sl-band-w07",
+     "kind": "window-shape",
+     "where": "the ground floor band: two-light windows with transoms set in white boarding (0.9-2.55 m) between the door groups, ended by a brick pier",
+     "approxSizeM": [
+      7.3,
+      1.65
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_07-01-07_03052",
+     "how": "the white boarding as a white wall band behind set-in two-light windows (0.2 m reveals, white frames and transom bar); board joints not drawn"
+    },
+    {
+     "id": "sl-first-w07",
+     "kind": "window-shape",
+     "where": "three-light first-floor windows with a transom in white frames",
+     "approxSizeM": [
+      1.95,
+      1.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03052"
+    },
+    {
+     "id": "sl-dormers-w07",
+     "kind": "other",
+     "where": "white dormers of four lights between grey zinc cheeks, one per module",
+     "approxSizeM": [
+      3.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_07-01-07_03052"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

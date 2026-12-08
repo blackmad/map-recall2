@@ -29,6 +29,20 @@ const LELIMAN_KOEKOEK_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat decks behind the street slopes'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-staal-linnaeus-20261208: J.F. Staal's 1925-26 Pythagorasstraat / Copernicusstraat / Galileiplantsoen complex
+ * (ordekaart 13078), one palette for the three parts. The 2025-06-20 crops are sunlit and hazy (zuid w02-46 brick #9d9b90 lit),
+ * the 2024-09-17 noord crop in shade (#43413d); the brick taken as a purple-brown between them, the frames as white. */
+const STAAL_LINNAEUS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5249', why: 'the purple-brown brick (zuid w02-46 #9d9b90 sunlit through haze, noord w02-46 #43413d in shade)'},
+  stone: {slot: 'stucco', measured: '#e6e3d8', why: 'the white boarded ground band, the weatherboarded first floors, the ledge and the dormer fronts'},
+  frame: {slot: 'frame', measured: '#ece9dd', why: 'the white window and door frames and glazing bars'},
+  green: {slot: 'door', measured: '#2a302e', why: 'the black-green doors (zuid w02-46 #353f3b)'},
+  greyBrick: {slot: 'brick', measured: '#4f3d37', why: 'the darker brick course at 6.0 m and the chimney caps'},
+  blue: {slot: 'slate', measured: '#6d6f70', why: 'palette name only: the grey zinc dormer cheeks'},
+  red: {slot: 'roofTile', measured: '#8f5a48', why: 'the red pantile roofs and the kicked eaves (zuid w04-136, w05-226 sunlit)'},
+  slate: {slot: 'bitumen', measured: '#3d3b3a', why: 'palette name only: the gutters and flat decks'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-baanders-roosevelt-20261207: H.A.J. and J. Baanders' 1933-34 Rooseveltlaan complex (ordekaart 10884, gemeentelijk
  * monument 222206), one palette for the four parts. The 2025-07-14 crops are overcast with a cyan cast (the white frames read
  * #7f9e9b on w05-330, the brick #676661 shaded, the stone base #89968c); brick and stone corrected by taking the frames as white. */
@@ -969,6 +983,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
   'leliman-koekoeksplein': LELIMAN_KOEKOEK_TAGS,
+  'staal-pythagoras-noord': STAAL_LINNAEUS_TAGS,
+  'staal-pythagoras-zuid': STAAL_LINNAEUS_TAGS,
+  'staal-copernicus': STAAL_LINNAEUS_TAGS,
   'walenkamp-meeuwenlaan': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,

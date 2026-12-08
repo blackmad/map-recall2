@@ -1,5 +1,5 @@
 {
-  "toolchain": "31e1ab249c07b4cc99e8b0dd3c1414da7b521f3b0fd3563710929178cc98ae72",
+  "toolchain": "20c4553e103371f0e94a9f51ed3e3e72859d562d60e68934afea20db2acc8567",
   "models": {
     "abn-amro-hoofdkantoor": "448dc4a504e13678904b0a3dec9bc21dbcabd5b8ae63e2726c2f64fe5e2028db",
     "academie-theater-dans": "8ed6434e199c14204afa8c35ead85ecc077c654489dbba5bdbfe368e79554747",
@@ -606,6 +606,9 @@
     "sportstraat-gratama-oost": "0bbc9c2f9588cccfc4807a1c46d4a512f0b76d02a9f122e98c8b38dc304c5aab",
     "sportstraat-gratama-west": "c860464ef3eac12d9108ed081ad0d7a9b3a88e6289e49be5cd13ad2345b85b29",
     "spuistraat-172": "3708b7cf33b2fe8712a2dcae69789fc6708e6f33e8418f98ccf66fffeb7bbdc3",
+    "staal-copernicus": "38efdc02039525aba335d704c0dea12b3c3566726e23c0caa3924540d6cc91a2",
+    "staal-pythagoras-noord": "69513f3f201942e082863fe7bba770ae482a8d831bcf33534539edea80c97fea",
+    "staal-pythagoras-zuid": "9dc09c6c100443fd0001657a534fba8a97e342488276dafa9175cb7b610804a1",
     "stadhouderskade-105-114": "3d149284dbe14966e49f9a683cf6a5386daf1820e92adb97be1629d2fdcfdd40",
     "stadhuis": "de5e3899bbd2bd42e0cac209d4b1670d4c564aab031cec5beb36d1d279b700aa",
     "stadsschouwburg": "3dcb700845aad61f2e544408a15f3acd282c5f6ea24bbdf08c9fe0498c6fc13e",
