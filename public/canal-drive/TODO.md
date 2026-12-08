@@ -413,7 +413,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Peters 10203 follow-ups: the canted corners beside the Hesperiden portieken (front, chamfer and return glazed; 3DBAG has the front flat) and the two-storey canted bay over the east portiek canopy; the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
-  - Round 30 lanes: Staal Linnaeusparkweg 13078 (blocks-staal-linnaeus-20261208), Berlage & Van Epen Spreeuwenpark 14222 (blocks-berlage-spreeuwenpark-20261208).
+  - Round 31 (gap fixes): lanes gap-bays2 (Epen oriels, Kuipers Veer, Peters corners), gap-roofs2 (effen-2-12, staal noord roof, nieuwen-amstel corner dormers, baanders Maasstraat dormers), gap-hoofdweg (Kramer, Wijdeveld, Harmoniehof doors, Versteeg gateways).
+  - staal-* follow-ups: rounded corner dormer drawn square; curved corner walls are 3DBAG facets; weatherboard laps.
+  - berlage-* follow-ups: top-light panes; toothed eaves course; arched top lights in the hoods; shop awnings; the Sperwerlaan canted shop entrance.
   - versteeg-* follow-ups: white court-side stair shafts at the heads; the head gateway as an open passage; the pavilion's striped awning.
   - dunnebier-* follow-ups: eaves stepping round each chimney; gate scrollwork; three-pane top lights; court balconies; court elevations inferred.
   - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.

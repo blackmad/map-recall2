@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Round 30: Staal's Linnaeusparkweg rows and Berlage and Van Epen's Spreeuwenpark (2026-12-08)
+
+- **staal-{pythagoras-noord,pythagoras-zuid,copernicus}** (J.F. Staal 1925, ordekaart 13078, Watergraafsmeer; 40 pands, 8–16 per piece):
+  - The 10.8 m street module per pand from rectified crops: three black doors in white frames, two-light windows in a white boarded ground band, three-light first-floor windows, a white dormer between zinc cheeks, two chimneys.
+  - White weatherboarded first floors at the gable corners, wide windows under a white ledge at the far corners, kicked pantile eaves with a darker course at 6 m; a 14 m corner chimney stack.
+  - Shell fixes: a 147 m open seam along the noord row (long merged walls cut at pand seams, wall tops levelled to the eaves), ridge gaps under 0.35 m welded.
+  - lod2: the silhouette guard read the zuid row as a tower and re-baked it uncapped (2,989 triangles, 54 KB). It is in `LOD2_GUARD_SKIP_IDS` and re-baked under the block cap (12.6 KB).
+  - Not drawn: the rounded corner dormer is square and the curved corner walls are 3DBAG facets; the weatherboard laps; a small ragged V in the noord roof at the gable-corner end (gap round 31).
+- **berlage-{nachtegaalstraat,spreeuwenpark}** (H.P. Berlage and J.C. van Epen 1915, ordekaart 14222, gemeentelijk monument 200719, Tuindorp Oostzaan; 16 addressed pands, 16 court sheds left with the tiles):
+  - White canted oriels on stepped brick corbels, brick street gables at the row ends, coupled entrances under corbelled segmental brick hoods, white boxed eaves (open rafter feet on Sperwerlaan and Leeuwerikstraat), white dormers, cream frames with red-brown sashes, green doors.
+  - One hand mansard (6.0 m eaves to a 9.35 m deck) replaces 3DBAG's dormer lumps on the long rows; the hipped side rows keep 3DBAG's roof with the lumps clamped to the 45° slope.
+  - Measured through a strong cool cast (corrected on the white eaves): brick #6b564e, pantile #93533f.
+  - Not drawn: top-light panes; the toothed course under the eaves; the arched top lights in the hoods; shop awnings; the canted corner shop entrance on Sperwerlaan is flat.
+- **Gate:** 158 + 7 + 77; look-e2e hit a dev-server start timeout and passed on rerun.
+- **CI:** main CI failed on the round 29 push (c34cfa1eff) in test:look, `facadeTiles.test.ts` (worker-planned tile radius 564.40 vs main-thread 563.19 on 8414/5383); round 29 changed neither that code nor its data, and it passes locally.
+
 ## Round 29: Versteeg's Bourbonstraat complex and Dunnebier's Geuzenhof (2026-12-08)
 
 - **versteeg-{bourbon-noord,bourbon-zuid,coligny-noord,coligny-zuid}** (G. Versteeg 1937, ordekaart 14865, Bos en Lommer, beside Vorkink's round 24 complex; 33 pands, 6–11 per piece; the ordekaart's 38 counts pand parts):

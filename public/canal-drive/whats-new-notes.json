@@ -3,6 +3,42 @@
   "notes": [
     {
       "date": "2026-12-08",
+      "title": "Staal's Linnaeusparkweg rows",
+      "text": "J.F. Staal's 1925 housing on the Pythagorasstraat, Copernicusstraat and Linnaeusparkweg in Watergraafsmeer now stands as built: two-storey dark red-brown rows under steep pantile roofs with white dormers between zinc cheeks, white boarded ground floors with three doors to each house, white weatherboarded corners and tall chimney stacks.",
+      "where": [
+        4.9356,
+        52.3537
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-08-staal-linnaeus.jpg",
+          "alt": "Before and after down the Pythagorasstraat: flat-roofed brick blocks and slate-roofed houses become two-storey brick rows under steep red tile roofs with white dormers and chimneys",
+          "caption": "Pythagorasstraat from the Copernicusstraat"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Berlage and Van Epen's Spreeuwenpark",
+      "text": "H.P. Berlage and J.C. van Epen's 1915 housing round the Spreeuwenpark and Nachtegaalstraat in Tuindorp Oostzaan now stands as built: brown brick rows under red pantile mansards with a white cornice and white dormers, white canted oriels on stepped brick corbels, coupled doors under corbelled brick hoods and brick street gables at the row ends.",
+      "where": [
+        4.9149,
+        52.3846
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-08-berlage-spreeuwenpark.jpg",
+          "alt": "Before and after across the Spreeuwenpark: a corner of brick, painted and flat-roofed houses becomes brown brick rows with red tile mansard roofs, white dormers and white canted oriels",
+          "caption": "Spreeuwenpark, looking north-east",
+          "guard": {
+            "panels": 2,
+            "reason": "before | after; the dark gutter is not detected against the dark roofs"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
       "title": "Versteeg's Bourbonstraat complex",
       "text": "G. Versteeg's 1937 flats on the Charlotte de Bourbonstraat and Louise de Colignystraat in Bos en Lommer, beside Vorkink's complex, now stand as built: long grey-brown brick fronts with full-height glazed stair bays over red doors, wide four-light windows, deep flat eaves, access galleries on the court side, and the two head blocks on the Willem de Zwijgerlaan with their gateway and shop wings.",
       "where": [
