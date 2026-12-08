@@ -27,7 +27,12 @@
    "address": "Van Effenstraat 10",
    "type": {
     "type": "bellamy-1915-green-tile",
-    "crown": "point-gable"
+    "crown": "point-gable",
+    "paletteOverrides": {
+     "brick": "#584b46",
+     "wallTint": "measured",
+     "roofTint": "#9c6a50"
+    }
    },
    "groundFloor": {
     "use": "residential",
@@ -52,7 +57,12 @@
      "brick": "#918375",
      "evidence": "strip 2024-12-11 span 610-888: trim-normalised wall (buildingRecipe/measureFacade.ts)"
     },
-    "mirror": true
+    "mirror": true,
+    "paletteOverrides": {
+     "brick": "#584b46",
+     "wallTint": "measured",
+     "roofTint": "#9c6a50"
+    }
    },
    "groundFloor": {
     "use": "residential",
@@ -77,6 +87,10 @@
    "source": "recipe",
    "pitchDeg": 30,
    "evidence": "auto-place: low attic behind the cornice; the strips show sky over the cornices of the type rows"
+  },
+  "wallExposure": {
+   "reference": "palette",
+   "evidence": "lane gap-colours-20261207: these pands belong to W. Noorlander's 1915 block (ordekaart 15511, gemeentelijk monument 224012) and are drawn in its palette as read on the noorlander-* crops (2025 overcast w02-298 #5c6467, 2024 leaf-off w02-159.alt #6f5c42, 2018 sunlit tmp-sw w01-159 #846e64; NOORLANDER_TAGS brick #584b46, pantile #9c6a50). The 2024-12-11 strip reads the walls light and warm (#918375-#a08267 trim-normalised), as the Van Baerlestraat strips of that day did, and drew them beige beside the landmark's dark brick"
   }
  }
 }
