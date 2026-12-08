@@ -8041,41 +8041,41 @@
   }
  },
  "hoofdweg-kramer": {
-  "sourceHash": "0b1b69bbc830b6ad",
+  "sourceHash": "34825f123261f6f7",
   "buildVersion": 2,
-  "bytes": 172904,
-  "triangles": 13473,
+  "bytes": 173424,
+  "triangles": 13495,
   "lod2": {
-   "sourceHash": "0b1b69bbc830b6ad",
+   "sourceHash": "34825f123261f6f7",
    "buildVersion": 6,
-   "bytes": 14976,
+   "bytes": 14992,
    "triangles": 600,
    "cap": 600
   }
  },
  "hoofdweg-wijdeveld-west": {
-  "sourceHash": "ebe273fc065021a0",
+  "sourceHash": "aee2790a9bf6a2bb",
   "buildVersion": 2,
-  "bytes": 169424,
-  "triangles": 12660,
+  "bytes": 172268,
+  "triangles": 12863,
   "lod2": {
-   "sourceHash": "ebe273fc065021a0",
+   "sourceHash": "aee2790a9bf6a2bb",
    "buildVersion": 6,
-   "bytes": 18520,
-   "triangles": 734,
+   "bytes": 18644,
+   "triangles": 736,
    "cap": 600
   }
  },
  "hoofdweg-wijdeveld-oost": {
-  "sourceHash": "e55ecd038a4aca86",
+  "sourceHash": "c1209aef71f43b97",
   "buildVersion": 2,
-  "bytes": 152444,
-  "triangles": 10987,
+  "bytes": 152856,
+  "triangles": 11033,
   "lod2": {
-   "sourceHash": "e55ecd038a4aca86",
+   "sourceHash": "c1209aef71f43b97",
    "buildVersion": 6,
-   "bytes": 16540,
-   "triangles": 632,
+   "bytes": 16520,
+   "triangles": 633,
    "cap": 600
   }
  },
@@ -8207,15 +8207,15 @@
   }
  },
  "harmoniehof-staal": {
-  "sourceHash": "6504ddddb43bf013",
+  "sourceHash": "99cc48b34551ec2b",
   "buildVersion": 2,
-  "bytes": 192232,
-  "triangles": 14169,
+  "bytes": 194944,
+  "triangles": 14280,
   "lod2": {
-   "sourceHash": "6504ddddb43bf013",
+   "sourceHash": "99cc48b34551ec2b",
    "buildVersion": 6,
-   "bytes": 17856,
-   "triangles": 701,
+   "bytes": 18508,
+   "triangles": 713,
    "cap": 600
   }
  },
@@ -9217,14 +9217,14 @@
   }
  },
  "versteeg-bourbon-noord": {
-  "sourceHash": "935e919f09037790",
+  "sourceHash": "5b976e60a52f5e3b",
   "buildVersion": 2,
-  "bytes": 79552,
-  "triangles": 4574,
+  "bytes": 78104,
+  "triangles": 4485,
   "lod2": {
-   "sourceHash": "935e919f09037790",
+   "sourceHash": "5b976e60a52f5e3b",
    "buildVersion": 6,
-   "bytes": 16184,
+   "bytes": 15908,
    "triangles": 600,
    "cap": 600
   }
@@ -9243,14 +9243,14 @@
   }
  },
  "versteeg-coligny-noord": {
-  "sourceHash": "b2ff3216c1239bf5",
+  "sourceHash": "809551935fe7fdcb",
   "buildVersion": 2,
-  "bytes": 84492,
-  "triangles": 4967,
+  "bytes": 83160,
+  "triangles": 4871,
   "lod2": {
-   "sourceHash": "b2ff3216c1239bf5",
+   "sourceHash": "809551935fe7fdcb",
    "buildVersion": 6,
-   "bytes": 15064,
+   "bytes": 14556,
    "triangles": 600,
    "cap": 600
   }

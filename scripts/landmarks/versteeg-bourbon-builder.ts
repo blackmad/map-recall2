@@ -124,7 +124,7 @@ function onLine(a: P2, b: P2, n: P2, cx: number, cz: number, wn: P2): boolean {
 type El = {k: string; s: number};
 const parse = (els: string): El[] => els.split(/\s+/).filter(Boolean).map(t => { const m = /^([A-Za-z]+)([\d.]+)$/.exec(t)!; return {k: m[1], s: Number(m[2])}; });
 
-function openings(lay: Layout, len: number, tall: (s: number) => boolean): Win[] {
+function openings(lay: Layout, len: number, tall: (s: number) => boolean, through: (s: number) => number | null = () => null): Win[] {
   const wins: Win[] = [];
   for (const {k, s} of parse(lay.els)) {
     if (s < -0.5 || s > len + 0.5) continue;
@@ -139,8 +139,9 @@ function openings(lay: Layout, len: number, tall: (s: number) => boolean): Win[]
       case 'w': if (high) ROWS.forEach(y => wins.push({s, w: 1.05, y, o: WIN()})); break;
       case 'q': for (const y of [6.6, 9.7]) wins.push({s, w: 0.4, y: [y, y + 0.4], o: {depth: 0.15, edge: 0.05, frame: C.sash}}); break;
       case 'U': if (high) ROWS.slice(1).forEach(y => wins.push({s, w: 2.9, y, o: WIN({cols: 4})})); break;
-      // the gateway into the court: a dark recess 9.3 m wide to 3.3 m (canopy and column drawn by the front's extra)
-      case 'G': wins.push({s, w: 9.3, y: [0.08, 3.3], o: {depth: 0.45, edge: 0, frame: C.sash, back: C.soffit}}); break;
+      // the gateway into the court, 9.3 m wide to 3.3 m (canopy and columns drawn by the front's extra): an open passage through
+      // the head to its court wall (lane gap-hoofdweg-20261208), else a dark recess
+      case 'G': { const d = through(s); wins.push({s, w: 9.3, y: [0.08, 3.3], o: d ? {depth: d, edge: 0, back: null, reveal: C.brick} : {depth: 0.45, edge: 0, frame: C.sash, back: C.soffit}}); break; }
       // the pavilion's glazed shop front, where the wall is the one-storey pavilion's
       case 'F': if (!high) wins.push({s, w: 3.6, y: [0.45, 3.2], o: WIN({cols: 4, bars: [2.4], sill: false})}); break;
       case 'H': wins.push({s, w: 2.1, y: [0.7, 2.4], o: WIN({cols: 3, bars: [1.25]})}); break;
@@ -224,16 +225,37 @@ function portiek(b: BuildingTools, F: FR, s: number) {
   }
 }
 
-function makeFront(lay: Layout, surfaces: Surf[]): Front {
+/** A gateway's passage: where a court line `c` runs parallel behind front `a`-`b` across the gate at `s`, the depth to it and
+ * the gate's centre along `c`. */
+export function passageTo(a: P2, b: P2, s: number, court: [P2, P2][]): {depth: number; at: number; line: [P2, P2]} | null {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], n = normalOf(a, b);
+  const P: P2 = [a[0] + u[0] * s, a[1] + u[1] * s];
+  for (const [c0, c1] of court) {
+    const cl = Math.hypot(c1[0] - c0[0], c1[1] - c0[1]), uc: P2 = [(c1[0] - c0[0]) / cl, (c1[1] - c0[1]) / cl];
+    if (Math.abs(uc[0] * u[0] + uc[1] * u[1]) < 0.97) continue;
+    const at = (P[0] - c0[0]) * uc[0] + (P[1] - c0[1]) * uc[1], depth = -((c0[0] - a[0]) * n[0] + (c0[1] - a[1]) * n[1]);
+    if (at > 4.65 && at < cl - 4.65 && depth > 2 && depth < 20) return {depth, at, line: [c0, c1]};
+  }
+  return null;
+}
+
+function makeFront(lay: Layout, surfaces: Surf[], court: [P2, P2][] = []): Front {
   const a = lay.a, b = lay.b, n = normalOf(a, b), len = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
   const pcs = piecesOn(a, n, u, surfaces), top = topOf(pcs), off = offOf(pcs), tall = (s: number) => top(s) > TALL;
-  const wins = openings(lay, len, tall);
+  // the passage stops 3 cm short of the court wall, whose own opening (courtHeadFront) is cut 5 cm deep
+  const through = (s: number) => { const p = passageTo(a, b, s, court); return p ? p.depth + off(s) - 0.03 : null; };
+  const wins = openings(lay, len, tall, through);
   const segs: Seg[] = [{s: [0, len], bands: [[99, C.brick]], wins}];
   const stairs = parse(lay.els).filter(e => e.k === 'S' && tall(e.s)).map(e => e.s), gates = parse(lay.els).filter(e => e.k === 'G').map(e => e.s);
   return {tag: lay.tag, a, b, n, ownEdge: true, segs, extra: (bb, F) => {
     for (const s of stairs) portiek(bb, shifted(F, off(s)), s);
     // the gateway's canopy, 0.8 m out over its whole width, and its round-shafted middle column (a square post here)
-    for (const g of gates) { const G = shifted(F, off(g)); slab(bb, G.f, g, 3.3, 10.0, 0.16, 0.92, C.concrete, -0.12); slab(bb, G.f, g, 0, 0.35, 3.3, 0.35, C.concrete, -0.4); }
+    for (const g of gates) {
+      const G = shifted(F, off(g)), d = through(g);
+      slab(bb, G.f, g, 3.3, 10.0, 0.16, 0.92, C.concrete, -0.12);
+      // the round-shafted columns down the passage's middle (2025_09_26_07_41_39_00186: four in a row), square posts here
+      for (const k of d ? [0, 1, 2, 3] : [0]) slab(bb, G.f, g, 0, 0.35, 3.3, 0.35, C.concrete, -0.4 - k * (d! - 0.8) / 3);
+    }
     // a downpipe in the middle of every bay between two stair bays
     for (let k = 0; k + 1 < stairs.length; k++) {
       let m = (stairs[k] + stairs[k + 1]) / 2;
@@ -247,26 +269,60 @@ function makeFront(lay: Layout, surfaces: Surf[]): Front {
   }};
 }
 
+/** The gallery storeys of a court wall: decks 1.4 m out with a grey balustrade on the three upper storeys, the eaves. */
+function galleryDecks(bb: BuildingTools, F: FR, yt: number, s0 = 0, s1 = F.len) {
+  const m = (s0 + s1) / 2, w = s1 - s0;
+  for (let r = 1; r < ROWS.length; r++) {
+    const y = ROWS[r][0] - 0.9;
+    slab(bb, F.f, m, y - 0.16, w, 0.16, 1.4, C.concrete);
+    slab(bb, F.f, m, y, w, 1.0, 0.05, C.rail, 1.35);
+  }
+  eaves(bb, F, s0, s1, yt);
+}
+// (the gallery doors' sills 6 cm over the deck: at the deck's level their reveal floor lay in its top)
+const GALLERY_ROWS = ROWS.map((y, r) => ({y: (r === 0 ? y : [y[0] - 0.84, y[1]]) as [number, number], w: r === 0 ? 1.6 : 2.4,
+  o: WIN(r === 0 ? {} : {colsAt: [0.9, 0.95], bars: [2.45], sill: false})}));
+
+/**
+ * A head's court wall with the gateway's court mouth cut through it (lane gap-hoofdweg-20261208): the gallery zone's windows
+ * on its 3.6 m pitch (none on the ground storey across the mouth), the decks, and the mouth itself, 9.3 m by 3.3 m, open.
+ */
+function courtHeadFront(line: [P2, P2], at: number, surfaces: Surf[], tag: string): Front {
+  const [a, b] = line, n = normalOf(a, b), len = Math.hypot(b[0] - a[0], b[1] - a[1]), u: P2 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  // the decks and eaves along the tall pieces only (a low piece's roof at the line's end lies at the first deck's level)
+  const pcs = piecesOn(a, n, u, surfaces), tall = pcs.filter(p => p.top > TALL), top = Math.max(0, ...tall.map(p => p.top));
+  const t0 = Math.max(0, Math.min(...tall.map(p => p.s0))), t1 = Math.min(len, Math.max(...tall.map(p => p.s1)));
+  const k = Math.floor((len - 0.6) / 3.6), s0 = (len - k * 3.6) / 2, wins: Win[] = [];
+  for (let j = 0; j < k; j++) {
+    const c = s0 + (j + 0.5) * 3.6;
+    GALLERY_ROWS.forEach((g, r) => { if (!(r === 0 && Math.abs(c - at) < 4.65 + 0.3 + g.w / 2)) wins.push({s: c, w: g.w, y: g.y, o: g.o}); });
+  }
+  wins.push({s: at, w: 9.3, y: [0.08, 3.3], o: {depth: 0.05, edge: 0, back: null, reveal: C.brick}});
+  return {tag, a, b, n, ownEdge: true, segs: [{s: [0, len], bands: [[99, C.brick]], wins}], extra: (bb, F) => {
+    galleryDecks(bb, F, top, t0, t1);
+    // (from the wall plane: sunk 12 cm like the street canopy, its soffit would lie in the mouth's ceiling)
+    slab(bb, F.f, at, 3.3, 10.0, 0.16, 0.8, C.concrete, 0.02);
+  }};
+}
+
 function build(b: BuildingTools, raw0: Src, part: Part) {
   const dd = dropDoubledWalls(raw0.surfaces as Surf[], raw0.surfacePand);
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const split = feet.map(f => splitSteppedWalls([f as never])), pandOf = split.flatMap((l, i) => l.map(() => dd.pands[i]));
   const src: Shell = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
-  const fronts = LAYOUTS[part].map(lay => makeFront(lay, src.surfaces as Surf[]));
+  const fronts = LAYOUTS[part].map(lay => makeFront(lay, src.surfaces as Surf[], COURT[part]));
+  // the gateways' court mouths
+  for (const lay of LAYOUTS[part]) for (const g of parse(lay.els).filter(e => e.k === 'G')) {
+    const p = passageTo(lay.a, lay.b, g.s, COURT[part]);
+    if (p) fronts.push(courtHeadFront(p.line, p.at, src.surfaces as Surf[], `${lay.tag}-court`));
+  }
   const lines = (ls: [P2, P2][]) => ls.map(([a, c]) => ({a, c, n: normalOf(a, c)}));
   const court = lines(COURT[part]), grid = lines(GRID[part]);
   const on = (ls: ReturnType<typeof lines>, w: {n: P2; cx: number; cz: number}) => ls.some(e => onLine(e.a, e.c, e.n, w.cx, w.cz, w.n));
   const gallery = (): Zone => ({bands: [[99, C.brick]], rows: ROWS.map((y, r) => ({y: r === 0 ? y : [y[0] - 0.9, y[1]] as [number, number], pitch: 3.6, w: r === 0 ? 1.6 : 2.4,
       o: WIN(r === 0 ? {} : {colsAt: [0.9, 0.95], bars: [2.45], sill: false})})),
-    extra: (bb, F, w) => {
-      // the access galleries on the three upper storeys: a concrete deck 1.4 m out with a grey balustrade
-      for (let r = 1; r < ROWS.length; r++) {
-        const y = ROWS[r][0] - 0.9;
-        slab(bb, F.f, F.len / 2, y - 0.16, F.len, 0.16, 1.4, C.concrete);
-        slab(bb, F.f, F.len / 2, y, F.len, 1.0, 0.05, C.rail, 1.35);
-      }
-      eaves(bb, F, 0, F.len, w.yt);
-    }});
+    // the access galleries on the three upper storeys: a concrete deck 1.4 m out with a grey balustrade
+    extra: (bb, F, w) => galleryDecks(bb, F, w.yt)});
   const plainGrid = (h: number): Zone => ({bands: [[99, C.brick]], rows: h > TALL ? ROWS.map(y => ({y, pitch: 3.2, w: 1.05, o: WIN()}))
     : [{y: [0.7, 2.4], pitch: 3.4, w: 1.6, o: WIN({cols: 2})}], extra: (bb, F, w) => { if (w.yt > TALL) eaves(bb, F, 0, F.len, w.yt); }});
   // the one-storey shop pavilions at the two heads on the Willem de Zwijgerlaan (pand 32, pand 33): glazed on every side

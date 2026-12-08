@@ -3717,8 +3717,8 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-staal": {
-      "updatedAt": "2026-12-06T21:31:56.198Z",
-      "version": "6504ddddb43bf013",
+      "updatedAt": "2026-12-08T05:49:45.780Z",
+      "version": "99cc48b34551ec2b",
       "dateSource": "asset-update"
     },
     "harmoniehof-staal.lod1": {
@@ -4157,8 +4157,8 @@
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer": {
-      "updatedAt": "2026-12-06T20:29:47.417Z",
-      "version": "0b1b69bbc830b6ad",
+      "updatedAt": "2026-12-08T05:27:09.431Z",
+      "version": "34825f123261f6f7",
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer.lod1": {
@@ -4172,8 +4172,8 @@
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-oost": {
-      "updatedAt": "2026-12-06T21:19:37.867Z",
-      "version": "e55ecd038a4aca86",
+      "updatedAt": "2026-12-08T05:30:33.930Z",
+      "version": "c1209aef71f43b97",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-oost.lod1": {
@@ -4187,8 +4187,8 @@
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-west": {
-      "updatedAt": "2026-12-06T21:19:37.772Z",
-      "version": "ebe273fc065021a0",
+      "updatedAt": "2026-12-08T05:30:33.729Z",
+      "version": "aee2790a9bf6a2bb",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-west.lod1": {
@@ -10867,8 +10867,8 @@
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-noord": {
-      "updatedAt": "2026-12-08T01:42:15.744Z",
-      "version": "935e919f09037790",
+      "updatedAt": "2026-12-08T05:45:10.422Z",
+      "version": "5b976e60a52f5e3b",
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-zuid": {
@@ -10877,8 +10877,8 @@
       "dateSource": "asset-update"
     },
     "versteeg-coligny-noord": {
-      "updatedAt": "2026-12-08T01:42:15.912Z",
-      "version": "b2ff3216c1239bf5",
+      "updatedAt": "2026-12-08T05:45:10.532Z",
+      "version": "809551935fe7fdcb",
       "dateSource": "asset-update"
     },
     "versteeg-coligny-zuid": {
