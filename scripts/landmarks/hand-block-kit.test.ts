@@ -640,3 +640,18 @@ test('orielFacetStack: stone zones round each storey window over a stone base, s
   assert.equal(r.log.length, 2 * 5);
   assert.ok(r.log.every(l => l.includes(':stone:')));
 });
+
+// harmoniehof-flats-builder's Style.frontClear (Dunnebier Geuzenhof, 2026-12-08): a shell wall 5 cm proud of its run blocks the
+// run's windows at the default 3 cm and not at a 10 cm clearance; absent keeps the default.
+import {inFront} from './harmoniehof-flats-builder';
+test('inFront: a wall 5 cm proud blocks at the default clearance only', () => {
+  const wall = (d: number) => ({type: 'WallSurface', rings: [[[d, 15, 0], [d, 0, 0], [d, 0, 10], [d, 15, 10]]]});
+  const src = {surfaces: [wall(0.05)], nativeRings: [], facadeRings: [], surfacePand: [0]} as unknown as Parameters<typeof inFront>[0];
+  const e = {a: [0, 10], b: [0, 0], n: [1, 0], len: 10} as unknown as Parameters<typeof inFront>[1];
+  const w = {s: 5, w: 1.2, y: [5, 7]} as unknown as Parameters<typeof inFront>[2];
+  assert.equal(inFront(src, e, w), true);
+  assert.equal(inFront(src, e, w, undefined), true);
+  assert.equal(inFront(src, e, w, 0.1), false);
+  const flush = {...src, surfaces: [wall(0.01)]} as typeof src;
+  assert.equal(inFront(flush, e, w), false);
+});

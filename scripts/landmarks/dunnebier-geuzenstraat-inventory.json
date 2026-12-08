@@ -1,0 +1,337 @@
+{
+ "schemaVersion": 1,
+ "id": "dunnebier-geuzenstraat",
+ "pand": "0363100012151655",
+ "brief": "scripts/landmarks/dunnebier-geuzenstraat-brief.md",
+ "signature": [
+  "ss01-chimney",
+  "ss01-portiek",
+  "ss01-oriel",
+  "ss03-passage-oriel",
+  "ss03-gate",
+  "ss01-eaves",
+  "ss01-plinth",
+  "ss03-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-87",
+   "bearing": 87,
+   "lengthM": 85.4,
+   "centre": [
+    4.864482,
+    52.372943
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00697",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ss01-chimney",
+     "kind": "other",
+     "where": "chimneys set corner-on between the traveeen, half out of the wall, from the head of the first storey through the eaves",
+     "approxSizeM": [
+      1.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "a brick half-square prism 0.6 m out on a tapered stone console at 3.0-3.3 m, up 1.25 m over the roof under a stone cap; the eaves broken round it"
+    },
+    {
+     "id": "ss01-portiek",
+     "kind": "other",
+     "where": "the portiek in each travee: an open recess with a natural-stone stair up to a landing and two stained doors",
+     "approxSizeM": [
+      1.85,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "a 1.6 m deep recess cut from the ground to 4.0 m, blue-grey brick sides, seven stone steps to 2.0 m, two dark-brown doors at its back"
+    },
+    {
+     "id": "ss01-oriel",
+     "kind": "window-shape",
+     "where": "the small canted oriel right of each portiek over the first storey",
+     "approxSizeM": [
+      2.2,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "three facets (1.28 m front, 0.45 m out) with a three-light window and a light on each cheek set in, blue-grey foot, brick body"
+    },
+    {
+     "id": "ss01-canopy",
+     "kind": "canopy",
+     "where": "the flat artificial-stone plate over portiek and oriel",
+     "approxSizeM": [
+      4.8,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "a stone slab 4.75 m long, 0.78 m out, at 4.06 m"
+    },
+    {
+     "id": "ss01-wide",
+     "kind": "window-shape",
+     "where": "the broad three-part windows with narrow side lights and a transom, storeys two to four",
+     "approxSizeM": [
+      2.2,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "set-in white frames, side lights 0.45 m, transom at 0.7, stone sills"
+    },
+    {
+     "id": "ss01-narrow",
+     "kind": "window-shape",
+     "where": "the narrow two-light windows over portiek and oriel",
+     "approxSizeM": [
+      1.24,
+      1.66
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "set-in white two-light windows with a transom"
+    },
+    {
+     "id": "ss01-top",
+     "kind": "window-shape",
+     "where": "six small windows per travee in the top storey with three-pane top lights and artificial-stone sills",
+     "approxSizeM": [
+      1.06,
+      1.56
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "set-in white windows with one top light bar and a stone sill; the top light's three panes are drawn as one"
+    },
+    {
+     "id": "ss01-store",
+     "kind": "window-shape",
+     "where": "small concrete six-pane storage windows lying just over the plinth",
+     "approxSizeM": [
+      0.62,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "set-in concrete-framed three-by-two panes at 1.12-1.46 m"
+    },
+    {
+     "id": "ss01-plinth",
+     "kind": "other",
+     "where": "the heavy blue-grey brick plinth",
+     "approxSizeM": [
+      85.4,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "a blue-grey brick band to 1.05 m, 6 cm proud, broken at the portieken and the oriels"
+    },
+    {
+     "id": "ss01-eaves",
+     "kind": "canopy",
+     "where": "the broad white timber eaves on the flat roof, stepping back at every chimney",
+     "approxSizeM": [
+      85.4,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00697",
+     "how": "a white fascia box 0.95 m out over a soffit rising from the wall; broken round each chimney instead of the boards stepping back round it"
+    }
+   ]
+  },
+  {
+   "tag": "w02-267",
+   "bearing": 267,
+   "lengthM": 79.4,
+   "centre": [
+    4.864318,
+    52.372964
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ss02-court",
+     "kind": "window-shape",
+     "where": "the court side (no panorama reaches the enclosed garden)",
+     "approxSizeM": [
+      79.4,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "register 200722 (court side, no panorama)",
+     "how": "inferred from the register: two-light windows on a 2.9 m pitch on every storey, a concrete gallery slab over the storage storey; the 1991 steel-framed balconies are not drawn"
+    }
+   ],
+   "note": "court side (Mien Ruys' garden), inferred"
+  },
+  {
+   "tag": "w03-177",
+   "bearing": 177,
+   "lengthM": 31,
+   "centre": [
+    4.8642785,
+    52.3725405
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00605",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ss03-gate",
+     "kind": "balcony-ironwork",
+     "where": "the gated passages to the court under the end fronts, closed by wrought-iron gates",
+     "approxSizeM": [
+      2.0,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "a 2 m opening 0.6 m deep, dark behind twelve bronze-coloured bars and a rail; the gate's scrollwork is not drawn"
+    },
+    {
+     "id": "ss03-passage-oriel",
+     "kind": "window-shape",
+     "where": "the canted oriel over each passage through three storeys",
+     "approxSizeM": [
+      2.64,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "three facets (1.9 m front, 0.5 m out) from 2.32 to 11.15 m with three-light windows set in on each storey, stone cap and soffit"
+    },
+    {
+     "id": "ss03-gate-doors",
+     "kind": "other",
+     "where": "a red-brown door either side of each passage, blue mailboxes beside the gate",
+     "approxSizeM": [
+      0.95,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "red-brown doors set in at 2.6 m from the gate axis, the mailboxes as blue boxes"
+    },
+    {
+     "id": "ss03-lintel",
+     "kind": "canopy",
+     "where": "the stone lintel over gate and doors",
+     "approxSizeM": [
+      6.5,
+      0.22
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "a stone slab 6.5 m long at 2.1 m"
+    },
+    {
+     "id": "ss03-squares",
+     "kind": "window-shape",
+     "where": "small square lights either side of the passage oriels",
+     "approxSizeM": [
+      0.72,
+      0.78
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "set-in white single lights at 2.1 m from the gate axis on three storeys"
+    },
+    {
+     "id": "ss03-end-windows",
+     "kind": "window-shape",
+     "where": "the end fronts' narrow two-light windows in three columns either side and the top-storey row",
+     "approxSizeM": [
+      1.24,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "set-in at 4.26, 6.06 and 7.9 m from each gate axis"
+    },
+    {
+     "id": "ss03-corner",
+     "kind": "other",
+     "where": "the narrow chamfered corner bays with four horizontal artificial-stone bands in the blind zone either side of the top-storey corner windows",
+     "approxSizeM": [
+      1.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "a window column on the chamfer and one 1 m from it on each face, four 12 cm stone bands 3 cm proud at 12.15-13.4 m; the top band's run along the piers is not drawn"
+    },
+    {
+     "id": "ss03-shop",
+     "kind": "other",
+     "where": "the corner shop on the Adriaan van Bergenstraat: the shop window box standing slightly out of the wall with stone bands, the entrance in the chamfer",
+     "approxSizeM": [
+      4.0,
+      2.7
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00605",
+     "how": "a glass box 0.32 m out, 3.9 m along the face, dark posts, stone plinth and fascia; three small square lights over it; the shop door glazed in the chamfer; signs and awnings not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 21.1,
+   "centre": [
+    4.864199,
+    52.3726025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ss04-court",
+     "kind": "window-shape",
+     "where": "the court side (no panorama reaches the enclosed garden)",
+     "approxSizeM": [
+      21.1,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "register 200722 (court side, no panorama)",
+     "how": "inferred from the register: two-light windows on a 2.9 m pitch on every storey, a concrete gallery slab over the storage storey; the 1991 steel-framed balconies are not drawn"
+    }
+   ],
+   "note": "court side (Mien Ruys' garden), inferred"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeentelijk monument 200722 'Geuzenhof' (Amsterdam monumenten register)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/4c8db1fa-ecb4-4405-8e91-e2624afa04ee?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG verblijfsobjecten per pand (addresses), api.data.amsterdam.nl",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  }
+ ]
+}
