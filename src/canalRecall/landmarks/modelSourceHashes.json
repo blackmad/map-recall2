@@ -1,5 +1,5 @@
 {
-  "toolchain": "ac70cee201280381c5ec38d9766e381b4d26aa4f8950ff6d5a1f06e01ea688a2",
+  "toolchain": "1aabd402ab8154c259ffb303dc1354093a9441ff45ff52d45de64e7d8b626019",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -476,10 +476,10 @@
     "nieuwe-herengracht-181-235": "e54d1a389b71744331fb51c2add60a7ecfe08ce201f0f2c1e90853dd324c130d",
     "nieuwe-herengracht-93-143": "06208e08682c4a6b2a011fdec18956861d76fdc75c785c15c29ad4f73f3463da",
     "nieuwe-kerk": "b8c1b9d6db82526c665d2d55d8fab155f65155c44d786e116c0b3d8e250532a4",
-    "nieuwen-amstel-churchill-oost": "3579501bad6f7ecc2e78794d6a1b6fc62f063c9d09df05f53c53e75ca4b100b1",
+    "nieuwen-amstel-churchill-oost": "920e7202bcf97963495d45692bcc5908ccb3aa58b8445195d31b4a3eebceaedc",
     "nieuwen-amstel-churchill-west": "83b58da38ccb17305acf907bdcac6b0e12574a85417f829bd47be8aeff6306a4",
-    "nieuwen-amstel-maasstraat": "9f30739b0992542306e95cf1abb4936679988211d202b3f8db44408e2ec4cd79",
-    "nieuwen-amstel-waalstraat": "5080de1a6cbc08a0467c846400b3b711439ccdb5fb6508815d1ab96be0b1bf12",
+    "nieuwen-amstel-maasstraat": "1b1702a9949202e86a82cf9c22942e770587a38a6b9f683350deadcffb4fe184",
+    "nieuwen-amstel-waalstraat": "a40c2f4b1d632c9b8dd1dcd645db1f78a54bd2f592b4b7eabc7f4208b2e7ec45",
     "nieuwendammerkerk": "ac42a7a872fc7a884dfc467e74463d418b5a22e56d7c47ce936a2a98e3b9f3da",
     "nieuwezijds-voorburgwal-159-177": "9f14f467bec6144fc565a09c48e03144443b1b564ed45f3a624669c56bcd6eb9",
     "nikolaas-myrakerk": "467f06d30c9f0e2542ebe63ce0e148a9ebed0645df926a5fe4d2412b26af60c9",
