@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-663-677",
+ "pand": "0363100012178670",
+ "brief": "scripts/landmarks/keizersgracht-663-677-brief.md",
+ "signature": [
+  "kg663_speklagen_pediment_house_669",
+  "kg663_shared_stoops_and_cornices",
+  "kg663_reguliersgracht_33_bay_and_35_red_door",
+  "kg663_neck_and_bell_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 40.2,
+   "centre": [
+    4.8964781,
+    52.3636955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01033",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg663_speklagen_pediment_house_669",
+     "kind": "relief",
+     "where": "Keizersgracht 669 facade (s 19.8..25.0)",
+     "approxSizeM": [5.2, 16.8],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0000_000062",
+     "how": "red-brown brick 2-bay facade with white sandstone corner quoins and speklagen bands, arched and triangular window pediments, deep console cornice and stepped dormer"
+    },
+    {
+     "id": "kg663_shared_stoops_and_cornices",
+     "kind": "relief",
+     "where": "Keizersgracht 663-677 canal front (s 6.8..40.0)",
+     "approxSizeM": [33.2, 14.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0000_000062",
+     "how": "alternating dark charcoal and brown-brick canal houses (#663, #665, #667, #671, #673, #675, #677) with stone souterrain plinths, raised stone stoops with black iron rails and deep white console cornices"
+    },
+    {
+     "id": "kg663_neck_and_bell_gables",
+     "kind": "relief",
+     "where": "Keizersgracht 663 & 671 upper gables (s 6.8..10.1, 25.0..28.8)",
+     "approxSizeM": [7.1, 4.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0000_000062",
+     "how": "curved white bell-cornice on #663 and sandstone-scrolled neck gable on #671"
+    }
+   ]
+  },
+  {
+   "tag": "w02-268",
+   "bearing": 268,
+   "lengthM": 25.2,
+   "centre": [
+    4.89619,
+    52.363754
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01171",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg663_reguliersgracht_33_bay_and_35_red_door",
+     "kind": "relief",
+     "where": "Reguliersgracht 31-39 canal front (s 0..25.2)",
+     "approxSizeM": [25.2, 14.2],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00033",
+     "how": "dark corner house #31 under red-tiled roof, #33 with projecting white wooden 1st-floor bay/balcony, #35 dark charcoal facade with white surround and red door, #37-#39 neck/spout gables"
+    }
+   ]
+  },
+  {
+   "tag": "w03-355",
+   "bearing": 355,
+   "lengthM": 9.4,
+   "centre": [
+    4.8964105,
+    52.363847
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02051",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg663_courtyard_north",
+     "kind": "other",
+     "where": "north rear/courtyard wall (s 0..9.4)",
+     "approxSizeM": [9.4, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_02051",
+     "how": "brick rear elevation with regular multipane sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 5.1,
+   "centre": [
+    4.896643,
+    52.363867
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01036",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-345",
+   "bearing": 345,
+   "lengthM": 4.5,
+   "centre": [
+    4.8965884,
+    52.3638565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-72",
+   "bearing": 72,
+   "lengthM": 4.2,
+   "centre": [
+    4.8966295,
+    52.363844
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01025",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-343",
+   "bearing": 343,
+   "lengthM": 4.1,
+   "centre": [
+    4.896555,
+    52.3638105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02048",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

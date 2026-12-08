@@ -1,0 +1,186 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-534-reguliersgracht-13",
+ "pand": "0363100012178770",
+ "brief": "scripts/landmarks/herengracht-534-reguliersgracht-13-brief.md",
+ "signature": [
+  "hr534_de_zon_de_maan_warehouses",
+  "hr534_herengracht_538_bay_and_536_dormer",
+  "hr534_reguliersgracht_5_9_gables_and_ponte_arcari"
+ ],
+ "walls": [
+  {
+   "tag": "w01-268",
+   "bearing": 268,
+   "lengthM": 22.7,
+   "centre": [
+    4.896141,
+    52.364422
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01156",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hr534_reguliersgracht_5_9_gables_and_ponte_arcari",
+     "kind": "relief",
+     "where": "Reguliersgracht 1-9 canal front (s -2.4..23.0)",
+     "approxSizeM": [25.4, 15.4],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00018",
+     "how": "white timber corner shopfront (#1), #5 sandstone bell gable, #5b wide tripartite windows & pointed gable, #7 deep white cornice & dormer, #9 grey stone souterrain & white doorway surround"
+    }
+   ]
+  },
+  {
+   "tag": "w02-268",
+   "bearing": 268,
+   "lengthM": 12.6,
+   "centre": [
+    4.8961545,
+    52.3642635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01159",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hr534_de_zon_de_maan_warehouses",
+     "kind": "relief",
+     "where": "Reguliersgracht 11-13 twin warehouses (s 0.2..12.8)",
+     "approxSizeM": [12.6, 16.4],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00022",
+     "how": "twin 1685 brick warehouses De Zon & De Maan with grey stone arched portals, 4 tiers of red arched loft shutters, flanking square openings, hoist beams and twin white-capped spout gables"
+    }
+   ]
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 10.1,
+   "centre": [
+    4.8962005,
+    52.364569
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02061",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "hr534_herengracht_534_corner",
+     "kind": "relief",
+     "where": "Herengracht 534 west side (s 0..10.1)",
+     "approxSizeM": [10.1, 15.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02061",
+     "how": "brown-brick corner return with cream ground pui and wide 3-light windows with Juliet bars"
+    }
+   ]
+  },
+  {
+   "tag": "w04-85",
+   "bearing": 85,
+   "lengthM": 9.8,
+   "centre": [
+    4.8963284,
+    52.364426
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-358",
+   "bearing": 358,
+   "lengthM": 9.6,
+   "centre": [
+    4.8962035,
+    52.3645255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02065",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-344",
+   "bearing": 344,
+   "lengthM": 9.3,
+   "centre": [
+    4.8962425,
+    52.364624
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02200",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "hr534_herengracht_538_bay_and_536_dormer",
+     "kind": "relief",
+     "where": "Herengracht 536-538 north front (s 0..9.3)",
+     "approxSizeM": [9.3, 15.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02200",
+     "how": "brown-brick #538 with projecting white wooden 1st-floor bay window and white cornice beside dark charcoal #536 with console cornice and ornate scrolled white dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w07-358",
+   "bearing": 358,
+   "lengthM": 7.1,
+   "centre": [
+    4.89635,
+    52.3643525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02063",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-86",
+   "bearing": 86,
+   "lengthM": 6,
+   "centre": [
+    4.896453,
+    52.364241
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-86",
+   "bearing": 86,
+   "lengthM": 5.2,
+   "centre": [
+    4.896446,
+    52.3643042
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

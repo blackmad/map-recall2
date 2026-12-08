@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-752-764",
+ "pand": "0363100012178869",
+ "brief": "scripts/landmarks/keizersgracht-752-764-brief.md",
+ "signature": [
+  "kg752_carved_mansion_756_and_neck_gable_752",
+  "kg752_oriel_760_and_stoop_row_754_764"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 12.6,
+   "centre": [
+    4.8978355,
+    52.363425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00869",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 10.3,
+   "centre": [
+    4.8978345,
+    52.3632715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-343",
+   "bearing": 343,
+   "lengthM": 9.9,
+   "centre": [
+    4.8977385,
+    52.3634655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00863",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg752_carved_mansion_756_and_neck_gable_752",
+     "kind": "relief",
+     "where": "Keizersgracht 752-756 canal front (s 21.7..39.0)",
+     "approxSizeM": [17.3, 19.4],
+     "plan": "modelled",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00110",
+     "how": "tall 5-storey brown-brick #756 with carved sandstone portal, double stoop and carved console cornice beside dark charcoal #754 and sandstone-scrolled neck gable #752"
+    },
+    {
+     "id": "kg752_oriel_760_and_stoop_row_754_764",
+     "kind": "relief",
+     "where": "Keizersgracht 758-764 canal front (s 1.8..21.7)",
+     "approxSizeM": [19.9, 14.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00869",
+     "how": "brick houses #758 & #764, dark charcoal #762 and red-brown #760 with projecting dark wooden 1st-floor bay window on white scroll brackets and stone stoops"
+    }
+   ]
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 6.6,
+   "centre": [
+    4.8978925,
+    52.3633135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00869",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

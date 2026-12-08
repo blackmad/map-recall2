@@ -51,6 +51,16 @@ import {buildKeizersgracht557565} from './keizersgracht-557-565-builder';
 import {buildKeizersgracht208216} from './keizersgracht-208-216-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
 import {buildSingel2034} from './singel-20-34-builder';
+import {buildHerengracht534Reguliersgracht13} from './herengracht-534-reguliersgracht-13-builder';
+import {buildReguliersgracht1529} from './reguliersgracht-15-29-builder';
+import {buildKeizersgracht663677} from './keizersgracht-663-677-builder';
+import {buildKeizersgracht691709} from './keizersgracht-691-709-builder';
+import {buildKeizersgracht716738} from './keizersgracht-716-738-builder';
+import {buildKeizersgracht740750} from './keizersgracht-740-750-builder';
+import {buildKeizersgracht752764} from './keizersgracht-752-764-builder';
+import {buildReguliersgracht4159} from './reguliersgracht-41-59-builder';
+import {buildReguliersgracht6167Kerkstraat321331} from './reguliersgracht-61-67-kerkstraat-321-331-builder';
+import {buildKerkstraat353373} from './kerkstraat-353-373-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1652,6 +1662,16 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='keizersgracht-208-216')buildKeizersgracht208216(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
+    else if(id==='herengracht-534-reguliersgracht-13')buildHerengracht534Reguliersgracht13(w,d,helpers);
+    else if(id==='reguliersgracht-15-29')buildReguliersgracht1529(w,d,helpers);
+    else if(id==='keizersgracht-663-677')buildKeizersgracht663677(w,d,helpers);
+    else if(id==='keizersgracht-691-709')buildKeizersgracht691709(w,d,helpers);
+    else if(id==='keizersgracht-716-738')buildKeizersgracht716738(w,d,helpers);
+    else if(id==='keizersgracht-740-750')buildKeizersgracht740750(w,d,helpers);
+    else if(id==='keizersgracht-752-764')buildKeizersgracht752764(w,d,helpers);
+    else if(id==='reguliersgracht-41-59')buildReguliersgracht4159(w,d,helpers);
+    else if(id==='reguliersgracht-61-67-kerkstraat-321-331')buildReguliersgracht6167Kerkstraat321331(w,d,helpers);
+    else if(id==='kerkstraat-353-373')buildKerkstraat353373(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

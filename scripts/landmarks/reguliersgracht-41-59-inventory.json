@@ -1,0 +1,132 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-41-59",
+ "pand": "0363100012178589",
+ "brief": "scripts/landmarks/reguliersgracht-41-59-brief.md",
+ "signature": [
+  "rg41_tall_stepped_49_with_balcony_bay",
+  "rg41_shopfronts_and_bell_gable_41_47",
+  "rg41_stepped_gables_51_59"
+ ],
+ "walls": [
+  {
+   "tag": "w01-268",
+   "bearing": 268,
+   "lengthM": 31,
+   "centre": [
+    4.896247,
+    52.362973
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01195",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg41_tall_stepped_49_with_balcony_bay",
+     "kind": "relief",
+     "where": "Reguliersgracht 49 facade (s 18.6..24.9)",
+     "approxSizeM": [6.3, 21.2],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00051",
+     "how": "tall 5-storey red-brown brick Neo-Renaissance house with projecting white 1st-floor wooden bay/balcony, ground dark timber doorway and tall stepped gable"
+    },
+    {
+     "id": "rg41_shopfronts_and_bell_gable_41_47",
+     "kind": "relief",
+     "where": "Reguliersgracht 41-47 canal front (s 0.2..18.6)",
+     "approxSizeM": [18.4, 17.3],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00051",
+     "how": "dark charcoal #41 with white timber shopfront & bell gable, dark charcoal #43 with console cornice & dormer, brown-brick #45 puntgevel, dark charcoal #47 with shopfront"
+    },
+    {
+     "id": "rg41_stepped_gables_51_59",
+     "kind": "relief",
+     "where": "Reguliersgracht 51-59 canal front (s 25.0..50.0)",
+     "approxSizeM": [25.0, 16.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00051",
+     "how": "row of brown-brick canal houses (#51-#59) with stone stoops, diamond-transom doorway surrounds and deep white cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 12.5,
+   "centre": [
+    4.8963495,
+    52.362836
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02020",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 12.4,
+   "centre": [
+    4.896357,
+    52.3628916
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02021",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-359",
+   "bearing": 359,
+   "lengthM": 8.4,
+   "centre": [
+    4.8963275,
+    52.3628911
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02029",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-89",
+   "bearing": 89,
+   "lengthM": 6.2,
+   "centre": [
+    4.896447,
+    52.3629209
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-179",
+   "bearing": 179,
+   "lengthM": 4,
+   "centre": [
+    4.8963905,
+    52.3630325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02024",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

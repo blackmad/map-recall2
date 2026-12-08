@@ -4286,6 +4286,21 @@
       "version": "c2704c7623615d0a",
       "dateSource": "asset-update"
     },
+    "herengracht-534-reguliersgracht-13": {
+      "updatedAt": "2026-12-08T19:19:40.107Z",
+      "version": "340d9badd2fc03c3",
+      "dateSource": "asset-update"
+    },
+    "herengracht-534-reguliersgracht-13.lod1": {
+      "updatedAt": "2026-12-08T19:19:41.665Z",
+      "version": "e89ffb373bd0cbec",
+      "dateSource": "asset-update"
+    },
+    "herengracht-534-reguliersgracht-13.lod2": {
+      "updatedAt": "2026-12-08T19:18:56.336Z",
+      "version": "7654fca409251739",
+      "dateSource": "asset-update"
+    },
     "herepoort-bergpoort": {
       "updatedAt": "2026-10-20T10:12:58.145Z",
       "version": "04ba05c7a02dbb7d",
@@ -5206,6 +5221,81 @@
       "version": "07ef1d67a4aa5092",
       "dateSource": "asset-update"
     },
+    "keizersgracht-663-677": {
+      "updatedAt": "2026-12-08T19:18:53.494Z",
+      "version": "17827a578f243659",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-663-677.lod1": {
+      "updatedAt": "2026-12-08T19:18:56.033Z",
+      "version": "4f5ad2a3a1eb4ebc",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-663-677.lod2": {
+      "updatedAt": "2026-12-08T19:18:56.501Z",
+      "version": "16407d30da686042",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-691-709": {
+      "updatedAt": "2026-12-08T19:18:53.568Z",
+      "version": "4e5045f1b9894d86",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-691-709.lod1": {
+      "updatedAt": "2026-12-08T19:18:56.064Z",
+      "version": "4ef4f00071472bf5",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-691-709.lod2": {
+      "updatedAt": "2026-12-08T19:18:56.700Z",
+      "version": "f4f2144a888d99ab",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-716-738": {
+      "updatedAt": "2026-12-08T19:15:23.460Z",
+      "version": "6a09bc4995c66051",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-716-738.lod1": {
+      "updatedAt": "2026-12-08T19:16:49.032Z",
+      "version": "20d14af5ea200390",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-716-738.lod2": {
+      "updatedAt": "2026-12-08T19:16:50.318Z",
+      "version": "c19ac9d74da93f4a",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-740-750": {
+      "updatedAt": "2026-12-08T19:15:23.503Z",
+      "version": "015b21ac29e71a34",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-740-750.lod1": {
+      "updatedAt": "2026-12-08T19:16:49.064Z",
+      "version": "ad5607b9c869b55e",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-740-750.lod2": {
+      "updatedAt": "2026-12-08T19:16:50.476Z",
+      "version": "b3e8c19924968eea",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-752-764": {
+      "updatedAt": "2026-12-08T19:19:40.165Z",
+      "version": "c709837b64ecacba",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-752-764.lod1": {
+      "updatedAt": "2026-12-08T19:19:41.693Z",
+      "version": "df656b38a3f17390",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-752-764.lod2": {
+      "updatedAt": "2026-12-08T19:18:56.854Z",
+      "version": "97edfa65fb18171f",
+      "dateSource": "asset-update"
+    },
     "keizersgrachtkerk": {
       "updatedAt": "2026-12-01T21:06:58.173Z",
       "version": "096f85959e2ed030",
@@ -5219,6 +5309,21 @@
     "keizersgrachtkerk.lod2": {
       "updatedAt": "2026-12-01T21:06:58.173Z",
       "version": "67828edd912ee248",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-353-373": {
+      "updatedAt": "2026-12-08T19:09:14.381Z",
+      "version": "cc7daae79c095dbb",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-353-373.lod1": {
+      "updatedAt": "2026-12-08T19:16:49.186Z",
+      "version": "eac5c3aa19301234",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-353-373.lod2": {
+      "updatedAt": "2026-12-08T19:16:51.240Z",
+      "version": "716f7a9d0c0acc43",
       "dateSource": "asset-update"
     },
     "kesbeke-shop": {
@@ -7617,13 +7722,13 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod1": {
-      "updatedAt": "2026-12-08T17:25:04.725Z",
-      "version": "0d8856ea172b6d73",
+      "updatedAt": "2026-12-08T17:54:19.912Z",
+      "version": "d88bb1db8e3857ca",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod2": {
-      "updatedAt": "2026-12-08T17:25:04.952Z",
-      "version": "674a15532b9e4c28",
+      "updatedAt": "2026-12-08T17:54:19.912Z",
+      "version": "1da369eab7bacca4",
       "dateSource": "asset-update"
     },
     "oudezijds-voorburgwal-92-160": {
@@ -8329,6 +8434,51 @@
     "red-light-secrets.lod2": {
       "updatedAt": "2026-11-22T15:06:27.871Z",
       "version": "439ed85e569893c0",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-15-29": {
+      "updatedAt": "2026-12-08T19:15:23.218Z",
+      "version": "cc5b21aea1ca8a41",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-15-29.lod1": {
+      "updatedAt": "2026-12-08T19:16:48.935Z",
+      "version": "0123f334a0857af3",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-15-29.lod2": {
+      "updatedAt": "2026-12-08T19:16:49.613Z",
+      "version": "63543ef8b46662ce",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-41-59": {
+      "updatedAt": "2026-12-08T19:21:31.119Z",
+      "version": "e10d501698460d0c",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-41-59.lod1": {
+      "updatedAt": "2026-12-08T19:19:41.716Z",
+      "version": "c445d94163f7a379",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-41-59.lod2": {
+      "updatedAt": "2026-12-08T19:18:57.061Z",
+      "version": "3f53381a2200ee36",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-61-67-kerkstraat-321-331": {
+      "updatedAt": "2026-12-08T19:15:23.602Z",
+      "version": "82990a444886d9ae",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-61-67-kerkstraat-321-331.lod1": {
+      "updatedAt": "2026-12-08T19:16:49.153Z",
+      "version": "5e0e1adcd0f8e6ca",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-61-67-kerkstraat-321-331.lod2": {
+      "updatedAt": "2026-12-08T19:16:51.001Z",
+      "version": "15ccbceb746e417b",
       "dateSource": "asset-update"
     },
     "reinwardt-academie": {

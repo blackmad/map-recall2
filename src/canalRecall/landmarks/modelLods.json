@@ -9702,5 +9702,135 @@
    "triangles": 596,
    "cap": 600
   }
+ },
+ "herengracht-534-reguliersgracht-13": {
+  "sourceHash": "340d9badd2fc03c3",
+  "buildVersion": 2,
+  "bytes": 57196,
+  "triangles": 2946,
+  "lod2": {
+   "sourceHash": "340d9badd2fc03c3",
+   "buildVersion": 6,
+   "bytes": 14536,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "reguliersgracht-15-29": {
+  "sourceHash": "cc5b21aea1ca8a41",
+  "buildVersion": 2,
+  "bytes": 48536,
+  "triangles": 2713,
+  "lod2": {
+   "sourceHash": "cc5b21aea1ca8a41",
+   "buildVersion": 6,
+   "bytes": 15676,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-663-677": {
+  "sourceHash": "17827a578f243659",
+  "buildVersion": 2,
+  "bytes": 53172,
+  "triangles": 2644,
+  "lod2": {
+   "sourceHash": "17827a578f243659",
+   "buildVersion": 6,
+   "bytes": 15708,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-691-709": {
+  "sourceHash": "4e5045f1b9894d86",
+  "buildVersion": 2,
+  "bytes": 61152,
+  "triangles": 3088,
+  "lod2": {
+   "sourceHash": "4e5045f1b9894d86",
+   "buildVersion": 6,
+   "bytes": 17104,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-716-738": {
+  "sourceHash": "6a09bc4995c66051",
+  "buildVersion": 2,
+  "bytes": 78000,
+  "triangles": 4657,
+  "lod2": {
+   "sourceHash": "6a09bc4995c66051",
+   "buildVersion": 6,
+   "bytes": 16564,
+   "triangles": 596,
+   "cap": 600
+  }
+ },
+ "keizersgracht-740-750": {
+  "sourceHash": "015b21ac29e71a34",
+  "buildVersion": 2,
+  "bytes": 59812,
+  "triangles": 3417,
+  "lod2": {
+   "sourceHash": "015b21ac29e71a34",
+   "buildVersion": 6,
+   "bytes": 16124,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-752-764": {
+  "sourceHash": "c709837b64ecacba",
+  "buildVersion": 2,
+  "bytes": 58312,
+  "triangles": 2983,
+  "lod2": {
+   "sourceHash": "c709837b64ecacba",
+   "buildVersion": 6,
+   "bytes": 14068,
+   "triangles": 596,
+   "cap": 600
+  }
+ },
+ "reguliersgracht-41-59": {
+  "sourceHash": "e10d501698460d0c",
+  "buildVersion": 2,
+  "bytes": 46552,
+  "triangles": 2301,
+  "lod2": {
+   "sourceHash": "e10d501698460d0c",
+   "buildVersion": 6,
+   "bytes": 14052,
+   "triangles": 565,
+   "cap": 600
+  }
+ },
+ "reguliersgracht-61-67-kerkstraat-321-331": {
+  "sourceHash": "82990a444886d9ae",
+  "buildVersion": 2,
+  "bytes": 42868,
+  "triangles": 1872,
+  "lod2": {
+   "sourceHash": "82990a444886d9ae",
+   "buildVersion": 6,
+   "bytes": 17248,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "kerkstraat-353-373": {
+  "sourceHash": "cc7daae79c095dbb",
+  "buildVersion": 2,
+  "bytes": 65784,
+  "triangles": 3934,
+  "lod2": {
+   "sourceHash": "cc7daae79c095dbb",
+   "buildVersion": 6,
+   "bytes": 14508,
+   "triangles": 597,
+   "cap": 600
+  }
  }
 }

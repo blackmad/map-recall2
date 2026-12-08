@@ -1,0 +1,272 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-353-373",
+ "pand": "0363100012178574",
+ "brief": "scripts/landmarks/kerkstraat-353-373-brief.md",
+ "signature": [
+  "ks353_plastered_row_and_stepped_363",
+  "ks353_dark_puntgevel_367",
+  "ks353_corner_shopfront_371_373"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 50,
+   "centre": [
+    4.897784,
+    52.362776
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02289",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks353_plastered_row_and_stepped_363",
+     "kind": "relief",
+     "where": "Kerkstraat 353-365 street front (s 2.1..45.0)",
+     "approxSizeM": [42.9, 17.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00072",
+     "how": "plastered cream-white facades (#353-#363) with wide timber carriage/shopfronts and stepped gables beside light brick #365"
+    },
+    {
+     "id": "ks353_dark_puntgevel_367",
+     "kind": "relief",
+     "where": "Kerkstraat 367 facade (s 46.7..50.3)",
+     "approxSizeM": [3.6, 16.3],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00072",
+     "how": "1938 monumental dark charcoal brick 3-bay house under sharp puntgevel with dark timber shopfront"
+    },
+    {
+     "id": "ks353_corner_shopfront_371_373",
+     "kind": "relief",
+     "where": "Kerkstraat 369-373 street front (s 50.3..61.6)",
+     "approxSizeM": [11.2, 15.3],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00072",
+     "how": "brown-brick neck-gable #369 beside #371-#373 with white sandstone window lintels and red pantile roof"
+    }
+   ]
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 11.2,
+   "centre": [
+    4.8975828,
+    52.3628978
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02283",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-345",
+   "bearing": 345,
+   "lengthM": 10.6,
+   "centre": [
+    4.897508,
+    52.362884
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 9.5,
+   "centre": [
+    4.8973665,
+    52.3626975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02283",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-344",
+   "bearing": 344,
+   "lengthM": 8,
+   "centre": [
+    4.8976982,
+    52.3629495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 7.4,
+   "centre": [
+    4.897993,
+    52.363006
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-340",
+   "bearing": 340,
+   "lengthM": 7,
+   "centre": [
+    4.8973835,
+    52.362774
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-254",
+   "bearing": 254,
+   "lengthM": 6,
+   "centre": [
+    4.8979425,
+    52.362927
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02287",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-342",
+   "bearing": 342,
+   "lengthM": 5.9,
+   "centre": [
+    4.897789,
+    52.3629805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 5.5,
+   "centre": [
+    4.8975948,
+    52.3628733
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02293",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-253",
+   "bearing": 253,
+   "lengthM": 5.3,
+   "centre": [
+    4.8974444,
+    52.3628485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02280",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-344",
+   "bearing": 344,
+   "lengthM": 5.2,
+   "centre": [
+    4.8975955,
+    52.3629525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-252",
+   "bearing": 252,
+   "lengthM": 4.7,
+   "centre": [
+    4.8974235,
+    52.3627289
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02280",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-73",
+   "bearing": 73,
+   "lengthM": 4.5,
+   "centre": [
+    4.897423,
+    52.3627294
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02288",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-72",
+   "bearing": 72,
+   "lengthM": 4.5,
+   "centre": [
+    4.8973245,
+    52.362782
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02289",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-254",
+   "bearing": 254,
+   "lengthM": 4.4,
+   "centre": [
+    4.8979499,
+    52.362977
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02288",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

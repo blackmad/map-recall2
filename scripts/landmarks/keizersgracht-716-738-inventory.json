@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-716-738",
+ "pand": "0363100012171050",
+ "brief": "scripts/landmarks/keizersgracht-716-738-brief.md",
+ "signature": [
+  "kg716_patrician_palace_730_734",
+  "kg716_plastered_736_and_modillion_cornice_738",
+  "kg716_corner_shop_and_red_shutters_716",
+  "kg716_console_cornices_718_728"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 31.3,
+   "centre": [
+    4.896805,
+    52.3632861
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00851",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg716_patrician_palace_730_734",
+     "kind": "relief",
+     "where": "Keizersgracht 730-734 double mansion (s 11.2..29.8)",
+     "approxSizeM": [18.6, 16.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000195",
+     "how": "grand grey sandstone patrician facade with central double stone stoop, circular fanlight in pedimented portal, tall multipane windows and deep modillion cornice"
+    },
+    {
+     "id": "kg716_plastered_736_and_modillion_cornice_738",
+     "kind": "relief",
+     "where": "Keizersgracht 736-738 canal front (s 0.0..11.2)",
+     "approxSizeM": [11.2, 17.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000195",
+     "how": "cream-white plastered 2-bay house #736 beside brown-brick 3-bay #738 with grey stone souterrains and deep modillion cornices"
+    },
+    {
+     "id": "kg716_console_cornices_718_728",
+     "kind": "relief",
+     "where": "Keizersgracht 718-728 canal front (s 29.8..64.5)",
+     "approxSizeM": [34.7, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01183",
+     "how": "alternating dark charcoal (#728, #722) and warm/red-brown (#726, #724, #720, #718) 3-bay canal houses with stone plinths, stoops and deep console cornices"
+    },
+    {
+     "id": "kg716_corner_shop_and_red_shutters_716",
+     "kind": "relief",
+     "where": "Keizersgracht 716 corner house (s 64.5..68.7)",
+     "approxSizeM": [4.2, 13.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01183",
+     "how": "dark charcoal 3-bay corner facade with broad white multipane timber shopfront, sandstone halsgevel and red loft shutters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 28,
+   "centre": [
+    4.896644,
+    52.3631245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02028",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg716_side_alley_726",
+     "kind": "other",
+     "where": "west alley return of #726 (s 0..28.0)",
+     "approxSizeM": [28.0, 17.0],
+     "plan": "simplified",
+     "seenIn": "b_20241203_1333_Track07_Sphere_00091",
+     "how": "brick alley return wall with regular sash bays above ground floor"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 25.5,
+   "centre": [
+    4.896968,
+    52.3630464
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 11.9,
+   "centre": [
+    4.8970505,
+    52.363276
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00858",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-74",
+   "bearing": 74,
+   "lengthM": 10.4,
+   "centre": [
+    4.8971249,
+    52.3631246
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002925_pano_0002_000067",
+   "capturedAt": "2023-01-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 6.3,
+   "centre": [
+    4.8970192,
+    52.3631844
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00858",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-164",
+   "bearing": 164,
+   "lengthM": 5,
+   "centre": [
+    4.8970407,
+    52.3632182
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-344",
+   "bearing": 344,
+   "lengthM": 5,
+   "centre": [
+    4.897068,
+    52.3631632
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00853",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 4.4,
+   "centre": [
+    4.8967436,
+    52.363036
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

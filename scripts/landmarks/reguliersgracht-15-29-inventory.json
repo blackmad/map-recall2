@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-15-29",
+ "pand": "0363100012178756",
+ "brief": "scripts/landmarks/reguliersgracht-15-29-brief.md",
+ "signature": [
+  "rg15_white_corner_29_and_arched_27",
+  "rg15_wide_shopfront_25",
+  "rg15_stepped_and_neck_gables_15_21"
+ ],
+ "walls": [
+  {
+   "tag": "w01-268",
+   "bearing": 268,
+   "lengthM": 27.7,
+   "centre": [
+    4.8961735,
+    52.3639915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01165",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg15_white_corner_29_and_arched_27",
+     "kind": "relief",
+     "where": "Reguliersgracht 27-29 canal front (s 29.3..37.8)",
+     "approxSizeM": [8.5, 15.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00028",
+     "how": "cream-white plastered 2-bay corner house #29 beside red-brown brick #27 with twin stone-keyed arched portals and arched 1st/2nd-floor windows"
+    },
+    {
+     "id": "rg15_wide_shopfront_25",
+     "kind": "window-shape",
+     "where": "Reguliersgracht 25 canal front (s 20.3..29.3)",
+     "approxSizeM": [9.0, 14.2],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00028",
+     "how": "5-bay brown-brick facade with wide multipane white timber shopfront, right entrance door with diamond transom, deep white cornice and twin dormers"
+    },
+    {
+     "id": "rg15_stepped_and_neck_gables_15_21",
+     "kind": "relief",
+     "where": "Reguliersgracht 15-21 canal front (s 0.0..20.3)",
+     "approxSizeM": [20.3, 16.7],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00028",
+     "how": "row of 3-bay brick houses (#15-#21) with stone souterrain stoops, white window frames and neck/stepped gables"
+    }
+   ]
+  },
+  {
+   "tag": "w02-358",
+   "bearing": 358,
+   "lengthM": 22.5,
+   "centre": [
+    4.8963291,
+    52.3641205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02058",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg15_north_party_alley",
+     "kind": "other",
+     "where": "north alley return beside #13 De Maan (s 0..22.5)",
+     "approxSizeM": [22.5, 12.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_02058",
+     "how": "brick alley wall with stone plinth and regular multipane sash bays"
+    }
+   ]
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 11.4,
+   "centre": [
+    4.896568,
+    52.3639565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01031",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 9.4,
+   "centre": [
+    4.896543,
+    52.3640376
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-88",
+   "bearing": 88,
+   "lengthM": 6.8,
+   "centre": [
+    4.896375,
+    52.3640805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-175",
+   "bearing": 175,
+   "lengthM": 5.1,
+   "centre": [
+    4.8964105,
+    52.363911
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01034",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-178",
+   "bearing": 178,
+   "lengthM": 4.8,
+   "centre": [
+    4.896461,
+    52.364103
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02047",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-72",
+   "bearing": 72,
+   "lengthM": 4.3,
+   "centre": [
+    4.896438,
+    52.3639315
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0005_000222",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
