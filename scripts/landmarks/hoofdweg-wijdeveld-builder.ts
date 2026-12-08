@@ -33,7 +33,7 @@ type Side = 'west' | 'oost';
 type Shell = Src & {anchorRD: number[]; bagId: string; extraBagIds: string[]; nativeRings: number[][][]};
 
 const BRICK: Col = 'brick', TILE: Col = 'bronze', WHITE: Col = 'sandstone', FRAME: Col = 'frame', GREY: Col = 'concrete';
-const DOOR: Col = 'green', DARK: Col = 'dark', ZINC: Col = 'stone';
+const DOOR: Col = 'green', DARK: Col = 'dark', ZINC: Col = 'stone', GLASS: Col = 'glass';
 
 /** The street wall in RD (EPSG:28992), from the viewer's left. */
 const RD: Record<Side, [P2, P2]> = {
@@ -82,6 +82,18 @@ function vent(b: BuildingTools, R: FR, s: number, y0: number, y1: number) {
   const p = at(R, s, 0.07, y1 + 0.27);
   g.translate(p[0], p[1], p[2]);
   b.add(g, ZINC as never);
+}
+
+/** A small glazed bay (2024-12-06 strip, Hoofdweg 397-399): white sill and head boards, glass on the front and the sides,
+ * white corner posts, four mullions and a transom on the front (lane gap-hoofdweg-20261208; before, a plain white box). */
+function glazedBay(b: BuildingTools, R: FR, s: number, y: number, w: number, h: number, d: number) {
+  const t = 0.17, g0 = y + t, gh = h - 2 * t;
+  slab(b, R.f, s, y, w, t, d, WHITE);
+  slab(b, R.f, s, y + h - t, w, t, d, WHITE);
+  slab(b, R.f, s, g0, w - 0.1, gh, d - 0.06, GLASS);
+  for (const e of [-1, 1]) slab(b, R.f, s + e * (w / 2 - 0.05), g0, 0.1, gh, d, WHITE);
+  for (let k = 1; k < 5; k++) slab(b, R.f, s - w / 2 + (k * w) / 5, g0, 0.05, gh, 0.06, WHITE, d - 0.07);
+  slab(b, R.f, s, g0 + 0.62 * gh, w - 0.1, 0.05, 0.06, WHITE, d - 0.07);
 }
 
 function streetFront(side: Side, src: Shell): Front {
@@ -143,8 +155,8 @@ function streetFront(side: Side, src: Shell): Front {
         // the projecting window band's head and sill, the parapet's vents
         for (const [y0, y1] of [[4.7, 4.85], [6.75, 6.9]] as [number, number][]) longBand(b, R, corner[0] + 2.05, F.L, y0, y1, 0.55, WHITE);
         for (const t of [240.1, 246.2, 252.4]) vent(b, R, t, 15.6, 16.9);
-        // the small white bay over Hoofdweg 397-399, the half on the corner block's wall
-        slab(b, R.f, corner[0] + 1.05, 8.0, 1.9, 1.55, 0.8, WHITE);
+        // the small glazed bay over Hoofdweg 397-399, the half on the corner block's wall
+        glazedBay(b, R, corner[0] + 1.05, 8.0, 1.9, 1.55, 0.8);
       }
     },
   };
@@ -173,11 +185,12 @@ function build(b: BuildingTools, side: Side, src: Shell) {
   const F = frontOf(RD[side][0], RD[side][1], src), u: P2 = [(F.b[0] - F.a[0]) / F.L, (F.b[1] - F.a[1]) / F.L];
   const fronts = [streetFront(side, src), ...(side === 'west' ? jvgFronts(src) : [])];
   const roofLevel = (w: WallGeom) => w.yb > 12 && w.yt < 16.2;
-  // the rounded row ends above the low links: the attic band and the roof face run round, brick below (the band's colour
-  // only: the ends are 3DBAG facets of the curve, too short for the lights' frames)
+  // the rounded row ends above the low links: the attic band and the roof face run round, brick below; the band's narrow
+  // lights run round too, on a 0.75 m pitch that fits the 1.3-5.4 m 3DBAG facets of the curve (lane gap-hoofdweg-20261208;
+  // before, the band's colour only)
   const o = (w: WallGeom) => (w.cx - F.a[0]) * F.n[0] + (w.cz - F.a[1]) * F.n[1];
   const rowEnd = (w: WallGeom): Zone | null => (Math.abs(w.n[0] * u[0] + w.n[1] * u[1]) > 0.9 && w.yt > 13 && w.yt < 16.2 && w.yb < 12 && o(w) > -7
-    ? {bands: ROW_BANDS, rows: []} : null);
+    ? {bands: ROW_BANDS, rows: [{y: ATTIC, pitch: 0.75, w: 0.55, o: {...ATTIC_WIN, edge: 0.04}}]} : null);
   buildHandBlock(b, {
     src, fronts, wall: BRICK, roof: 'slate', ledge: BRICK, setbackAbove: 99,
     storey: 3.05, firstSill: 4.0, gridWin: 1.2, gridDefaults: {depth: 0.15, edge: 0, frame: FRAME},
