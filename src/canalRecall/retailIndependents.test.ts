@@ -4,7 +4,7 @@
 //   node --import tsx --test src/canalRecall/retailIndependents.test.ts
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { INDIE_ACCEPTED, INDIE_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags, retailIndieEnabled } from './retailIndependents.js';
+import { INDIE_ACCEPTED, INDIE_BREAKOUT_TEMPLATES, INDIE_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags, retailIndieEnabled } from './retailIndependents.js';
 import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, templateForTags } from './retailTemplates.js';
 import { GOODS_KINDS, GOODS_KINDS_2 } from './retailGoods.js';
 import { ORIGIN, meshBuildingFor, type Feature } from './threeBuildingFeatures.js';
@@ -56,11 +56,11 @@ test('templates: appended after every earlier one (indices unchanged), real-only
   const at = RETAIL_TEMPLATES.indexOf('snackbar');
   // Lane r25-d appended 'vacant' (the OSM-vacant front, shopSpan.ts fill) after them.
   assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1, at + 1 + INDIE_TEMPLATES.length), [...INDIE_TEMPLATES]);
-  assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1 + INDIE_TEMPLATES.length), ['vacant']);
-  for (const t of INDIE_TEMPLATES) {
+  assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1 + INDIE_TEMPLATES.length), ['vacant', ...INDIE_BREAKOUT_TEMPLATES]);
+  for (const t of [...INDIE_TEMPLATES, ...INDIE_BREAKOUT_TEMPLATES]) {
     assert.ok(REAL_ONLY_TEMPLATES.includes(t), t);
-    // Lane r25-c: the services and health families show the pand's own shop glass (no goods cell), as the panoramas do.
-    if (t === 'famServices' || t === 'famHealth') assert.equal(INDIE_LOOKS[t].goods, undefined, t);
+    // Lane r25-c: the services and health families (and service/health breakouts) show the pand's own shop glass (no goods cell).
+    if (t === 'famServices' || t === 'famHealth' || t === 'tailor' || t === 'fitness' || t === 'dentalClinic' || t === 'veterinary') assert.equal(INDIE_LOOKS[t].goods, undefined, t);
     else assert.ok([...GOODS_KINDS, ...GOODS_KINDS_2].includes(INDIE_LOOKS[t].goods as never), `${t}: goods ${INDIE_LOOKS[t].goods}`);
     assert.equal(TEMPLATE_LOOKS[t].word, 'name');
   }

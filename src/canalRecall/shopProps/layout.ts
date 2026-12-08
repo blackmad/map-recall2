@@ -152,6 +152,18 @@ export const SHOP_PROPS_3D: Readonly<Record<string, ShopPropsSpec>> = {
       [{ prop: 'shelfUnit', count: [1, 1], depth: [1.5, 1.8], widthM: 1.4 }, { prop: 'garmentRack', count: [1, 1], depth: [0.75, 1.05], widthM: 1.4 }],
     ],
   },
+  chocolatier: { inside: [{ prop: 'bakeryVitrine', count: [1, 1], depth: [0.75, 1.05], widthM: 1.6 }, { prop: 'shelfUnit', count: [1, 1], depth: [1.4, 1.7], widthM: 1.4 }] },
+  deli: { inside: [{ prop: 'cheeseRack', count: [1, 1], depth: [1.3, 1.6], widthM: 1.7 }, { prop: 'counter', count: [1, 1], depth: [0.65, 0.95], widthM: 1.3 }] },
+  recordShop: { inside: [{ prop: 'bookcase', count: [1, 1], depth: [1.3, 1.6], widthM: 1.7 }, { prop: 'counter', count: [1, 1], depth: [0.65, 0.95], widthM: 1.3 }] },
+  toyShop: { inside: [{ prop: 'shelfUnit', count: [1, 1], depth: [1.3, 1.6], widthM: 1.6 }, { prop: 'duckDisplay', count: [1, 1], depth: [0.65, 0.95], widthM: 1.4 }] },
+  petShop: { inside: [{ prop: 'shelfUnit', count: [1, 1], depth: [1.3, 1.6], widthM: 1.6 }, { prop: 'counter', count: [1, 1], depth: [0.65, 0.95], widthM: 1.2 }] },
+  stationery: { inside: [{ prop: 'bookcase', count: [1, 1], depth: [1.3, 1.6], widthM: 1.7 }, { prop: 'counter', count: [1, 1], depth: [0.65, 0.95], widthM: 1.2 }] },
+  tailor: { inside: [{ prop: 'garmentRack', count: [1, 1], depth: [1.2, 1.5], widthM: 1.5 }, { prop: 'counter', count: [1, 1], depth: [0.6, 0.9], widthM: 1.1 }] },
+  fitness: { inside: [{ prop: 'stylingStation', count: [2, 3], depth: [1.2, 1.5] }] },
+  hotel: { inside: [{ prop: 'counter', count: [1, 1], depth: [1.1, 1.4], widthM: 1.5 }, { prop: 'plant', count: [1, 2], depth: [0.55, 0.85], k: 1.1 }] },
+  cocktailBar: { inside: [{ prop: 'bistroBooth', count: [1, 1], depth: [0.9, 1.3], widthM: 1.7 }, { prop: 'counter', count: [1, 1], depth: [1.4, 1.7], widthM: 1.5 }] },
+  dentalClinic: { inside: [{ prop: 'pharmacyCross', count: [1, 1], depth: [1.3, 1.6], widthM: 1.6 }, { prop: 'counter', count: [1, 1], depth: [0.6, 0.9], widthM: 1.2 }] },
+  veterinary: { inside: [{ prop: 'pharmacyCross', count: [1, 1], depth: [1.3, 1.6], widthM: 1.6 }, { prop: 'counter', count: [1, 1], depth: [0.6, 0.9], widthM: 1.2 }] },
 };
 
 /** Lane retail-pass (`?shopPass=1`): round 1's templates where they differ from SHOP_PROPS. A salon draws two or three

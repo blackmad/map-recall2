@@ -85,17 +85,17 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
   if (goods === 'bikes') return 'bikeWorkshop';
 
   switch (template) {
-    case 'bakery': case 'turkishBakery': case 'cheese': case 'waffle': case 'gelato': case 'nuts': case 'stach':
+    case 'bakery': case 'turkishBakery': case 'cheese': case 'waffle': case 'gelato': case 'nuts': case 'stach': case 'chocolatier': case 'deli':
       return 'warmBakery';
-    case 'ah': case 'jumbo': case 'dirk': case 'action': case 'supermarket': case 'variety': case 'minimarket':
+    case 'ah': case 'jumbo': case 'dirk': case 'action': case 'supermarket': case 'variety': case 'minimarket': case 'petShop': case 'hardware':
       return 'supermarketAisle';
-    case 'brownBar': case 'coffeeshop': case 'smartshop': case 'gallgall': case 'liquor': case 'tattoo':
+    case 'brownBar': case 'coffeeshop': case 'smartshop': case 'gallgall': case 'liquor': case 'tattoo': case 'cocktailBar': case 'hotel':
       return 'brownCafeAmber';
-    case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema':
+    case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema': case 'tailor': case 'toyShop':
       return 'boutiqueMinimal';
-    case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops':
+    case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops': case 'recordShop': case 'stationery':
       return 'bookshopWood';
-    case 'apotheek': case 'etos': case 'kruidvat': case 'chemist': case 'cosmetics': case 'phone': case 'telecom': case 'exchange': case 'moneyTransfer': case 'laundry': case 'famHealth': case 'famServices':
+    case 'apotheek': case 'etos': case 'kruidvat': case 'chemist': case 'cosmetics': case 'phone': case 'telecom': case 'exchange': case 'moneyTransfer': case 'laundry': case 'famHealth': case 'famServices': case 'dentalClinic': case 'veterinary': case 'fitness':
       return 'pharmacyClean';
     case 'florist': case 'greengrocer': case 'sla':
       return 'floristBotanical';

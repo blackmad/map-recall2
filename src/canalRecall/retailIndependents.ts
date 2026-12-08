@@ -31,7 +31,12 @@ import { retailIndie3On } from './retailIndie3.js';
 export const INDIE_TEMPLATES = ['eatery', 'takeaway', 'boutique', 'beautySalon', 'minimarket', 'coffeeBar', 'jeweller', 'furnishing', 'laundry', 'fishmonger',
   // Lane r25-c-shop-looks-20261129 (INDIE_R4, `?retailIndie3=0` off): the census's next trades, then five trade families.
   'sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand'] as const;
-export type IndieTemplate = (typeof INDIE_TEMPLATES)[number];
+/** Lane storefronts-3d-20261208: high-signal subcategories broken out of famFood/famGoods/famServices/famHoreca/famHealth, appended after 'vacant' in RETAIL_TEMPLATES so existing indices stay unchanged. */
+export const INDIE_BREAKOUT_TEMPLATES = [
+  'chocolatier', 'deli', 'recordShop', 'toyShop', 'petShop', 'hardware', 'stationery',
+  'tailor', 'fitness', 'hotel', 'cocktailBar', 'dentalClinic', 'veterinary',
+] as const;
+export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
 export const RETAIL_INDIE_DEFAULT = true;
 export function retailIndieEnabled(search?: string | null, env?: string | null): boolean {
@@ -59,7 +64,8 @@ export const INDIE_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>
 export const INDIE_R2: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
 /** Round 2's that won their blind A/B (INDIE_R2_VERDICTS); drawn only with `retailIndie2` on. */
 export const INDIE_R2_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
-export const isIndieTemplate = (t: string): t is IndieTemplate => (INDIE_TEMPLATES as readonly string[]).includes(t);
+export const isIndieTemplate = (t: string): t is IndieTemplate =>
+  (INDIE_TEMPLATES as readonly string[]).includes(t) || (INDIE_BREAKOUT_TEMPLATES as readonly string[]).includes(t);
 /** An indie template draws: the flag is on and it won its A/B (round 2's: with `retailIndie2` on, round 1's: not re-looked). */
 export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIndieOn()
   && (INDIE_R4.has(t) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t)
@@ -67,7 +73,10 @@ export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIn
     : t === 'beautySalon' && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED
     : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
 /** Lane r25-c-shop-looks-20261129: round 4's templates (`?retailIndie3=0` off: not classified, not drawn). */
-export const INDIE_R4: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand']);
+export const INDIE_R4: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>([
+  'sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand',
+  ...INDIE_BREAKOUT_TEMPLATES,
+]);
 /** Round 4's that won or tied their blind A/B (fresh opus judge, 32 sheets photo | A | B, sides shuffled, seed 29;
  *  docs/reports/retail-r4-20261129.md). with : today : same
  *    sportsShop 2:0:0, secondHand 2:0:0, famGoods 2:0:1, homeShop 1:0:1, opticien 1:0:1, famHoreca 1:0:0   won
@@ -76,7 +85,10 @@ export const INDIE_R4: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['spo
  *    drugstore 3:2:2 (dark board; the green one lost 1:2:0; Body & Beauty and Pink Gellac now win)
  *    wineShop 4:0:3 (no board, the name on a dark head band; the board lost 0:1:2)
  *    gallery 3:1:2 (round 4's only sheet was blocked), famHealth 2:0:1 (healthcare=* nodes from the broad cache)  won */
-export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'opticien', 'electronics', 'famFood', 'famGoods', 'famServices', 'famHoreca', 'homeShop', 'secondHand', 'drugstore', 'wineShop', 'gallery', 'famHealth']);
+export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>([
+  'sportsShop', 'opticien', 'electronics', 'famFood', 'famGoods', 'famServices', 'famHoreca', 'homeShop', 'secondHand', 'drugstore', 'wineShop', 'gallery', 'famHealth',
+  ...INDIE_BREAKOUT_TEMPLATES,
+]);
 /** Lane r25-c: the salon's fourth look (INDIE_R4_LOOKS) won its blind A/B, 3:2:2 (wins Change laserclinic, Vief, Juni
  *  nails; losses JDz and &Brows, white-framed fronts with no board); drawn only with `retailIndie3` on. */
 export const SALON4_ACCEPTED: boolean = true;
@@ -134,6 +146,20 @@ export function indieR4ForTags(tags: Record<string, string>): IndieTemplate | nu
   // shops as a boutique (racks of clothes). Their own names, so `?retailIndie3=0` leaves those rows undrawn.
   if (shop === 'houseware' || shop === 'kitchen' || shop === 'curtain' || shop === 'flooring' || shop === 'carpet' || shop === 'interior' || shop === 'bathroom_furnishing' || shop === 'antiques') return 'homeShop';
   if (shop === 'second_hand' || shop === 'charity' || shop === 'wigs') return 'secondHand';
+  // Breakout subcategories from famFood / famGoods / famServices / famHoreca / famHealth (storefronts-3d-20261208):
+  if (shop === 'chocolate' || (shop === 'confectionery' && /chocolat|bonbon|praline|cacao/i.test(tags.name ?? ''))) return 'chocolatier';
+  if (shop && /^(deli|pasta|spices|farm|health_food|dairy|organic|patisserie|tea|coffee)$/.test(shop)) return 'deli';
+  if (shop === 'music' || shop === 'musical_instrument') return 'recordShop';
+  if (shop === 'toys' || shop === 'games') return 'toyShop';
+  if (shop === 'pet' || shop === 'pet_grooming') return 'petShop';
+  if (shop === 'hardware' || shop === 'doityourself' || shop === 'paint' || shop === 'tool_hire') return 'hardware';
+  if (shop === 'stationery' || shop === 'gift' || shop === 'craft') return 'stationery';
+  if (shop === 'tailor' || shop === 'shoe_repair' || shop === 'dry_cleaning' || craft === 'tailor') return 'tailor';
+  if (leisure === 'fitness_centre' || leisure === 'sports_centre' || leisure === 'dance') return 'fitness';
+  if (tourism === 'hotel' || tourism === 'hostel' || tourism === 'guest_house' || tourism === 'apartment') return 'hotel';
+  if (amenity === 'bar' || amenity === 'nightclub' || amenity === 'music_venue' || amenity === 'karaoke_box') return 'cocktailBar';
+  if (amenity === 'veterinary' || healthcare === 'veterinary') return 'veterinary';
+  if (amenity === 'dentist' || amenity === 'doctors' || amenity === 'clinic' || amenity === 'hospital' || healthcare === 'dentist' || healthcare === 'doctor') return 'dentalClinic';
   if (shop && R4_FOOD.test(shop)) return 'famFood';
   if (amenity && R4_HEALTH.test(amenity) || healthcare || shop === 'medical_supply' || shop === 'massage_chair') return 'famHealth';
   if (amenity && R4_HORECA.test(amenity) || leisure && R4_HORECA.test(leisure) || tourism && R4_HORECA.test(tourism)) return 'famHoreca';
@@ -188,6 +214,19 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   famHoreca: { fascia: '#2b2724', letters: '#e9d9b0', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif' },
   homeShop: { fascia: '#2a2724', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif' },
   secondHand: { fascia: '#e9e6e0', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'clothing', face: 'serif' },
+  chocolatier: { fascia: '#2a1812', letters: '#e8c268', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
+  deli: { fascia: '#2e3b2e', letters: '#f4ede0', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
+  recordShop: { fascia: '#241c20', letters: '#f4ede0', word: 'name', content: 'shelves', lit: true, goods: 'books', face: 'condensed' },
+  toyShop: { fascia: '#c8382c', letters: '#fff8ec', word: 'name', content: 'shelves', lit: true, goods: 'ducks', face: 'script' },
+  petShop: { fascia: '#264844', letters: '#f4f0e8', word: 'name', content: 'shelves', lit: true, goods: 'goodsMixed', face: 'condensed' },
+  hardware: { fascia: '#262b30', letters: '#f4c828', word: 'name', content: 'shelves', lit: true, goods: 'goodsMixed', face: 'condensed' },
+  stationery: { fascia: '#223048', letters: '#e8c468', word: 'name', content: 'shelves', lit: true, goods: 'books', face: 'serif' },
+  tailor: { fascia: '#202834', letters: '#f2ece0', word: 'name', content: 'shelves', lit: false, face: 'serif' },
+  fitness: { fascia: '#1c1e22', letters: '#ffffff', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
+  hotel: { fascia: '#22201e', letters: '#e6c268', word: 'name', content: 'counter', lit: true, goods: 'dining', face: 'serif' },
+  cocktailBar: { fascia: '#181822', letters: '#ff9838', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif' },
+  dentalClinic: { fascia: '#eef3f2', letters: '#2a585c', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
+  veterinary: { fascia: '#2c4e42', letters: '#f4f2ec', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
 };
 
 /**

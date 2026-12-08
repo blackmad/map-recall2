@@ -943,8 +943,18 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (['hairdresser', 'beautySalon', 'tattoo'].includes(arch)) return { wall: 0x443e3a, wainscot: 0x262220, floor: 0x3a3634, floorStyle: 'wood', light: 0xffe4bc, intensity: 2.6, frame: 0x222020 };
     if (['florist', 'greengrocer', 'sla'].includes(arch)) return { wall: 0xcfd6c6, wainscot: 0x6c543c, floor: 0x7c766c, floorStyle: 'tile', light: 0xfff4dc, intensity: 2.8, frame: 0x1f3d2b, awning: ['#2f6840', '#f4efe2'] };
     if (['hardware'].includes(arch)) return { wall: 0xdcdad4, wainscot: 0x4a4c50, floor: 0x8e8c86, floorStyle: 'tile', light: 0xf4f8ff, intensity: 2.7, frame: 0x222428, blade: { hex: 0xf4c818, glyph: 'praxis' } };
-    if (['toys'].includes(arch)) return { wall: 0xf6eed8, wainscot: 0x2878c8, floor: 0xc8b496, floorStyle: 'wood', light: 0xfff4d8, intensity: 2.9, frame: 0x1652a8 };
-    if (['petshop'].includes(arch)) return { wall: 0xf6f4f0, wainscot: 0xd62026, floor: 0xc8b496, floorStyle: 'wood', light: 0xfff8ec, intensity: 3.0, frame: 0x222428, awning: ['#d62026', '#ffffff'] };
+    if (arch === 'chocolatier') return { wall: 0x5c3a28, wainscot: 0x2e1810, floor: 0x7c5a3e, floorStyle: 'checker', light: 0xffd284, intensity: 3.0, frame: 0x2a1812, awning: ['#3c2216', '#f2e4cc'] };
+    if (arch === 'deli') return { wall: 0xefe7d6, wainscot: 0x3e523a, floor: 0x8c6c4a, floorStyle: 'herringbone', light: 0xffe4a8, intensity: 2.9, frame: 0x2a3828, awning: ['#3e523a', '#f4ece0'] };
+    if (arch === 'recordShop') return { wall: 0x423438, wainscot: 0x241c20, floor: 0x6c4c34, floorStyle: 'wood', light: 0xffc878, intensity: 2.9, frame: 0x221a1e };
+    if (arch === 'toyShop' || arch === 'toys') return { wall: 0xf6eed8, wainscot: 0xc8382c, floor: 0xc8b496, floorStyle: 'wood', light: 0xfff4d8, intensity: 3.0, frame: 0x1652a8, awning: ['#c8382c', '#fff4d8'] };
+    if (arch === 'petShop' || arch === 'petshop') return { wall: 0xebf2ee, wainscot: 0x264844, floor: 0xb8a286, floorStyle: 'wood', light: 0xf4fcff, intensity: 2.9, frame: 0x264844 };
+    if (arch === 'stationery') return { wall: 0xf2ece0, wainscot: 0x223048, floor: 0x9c7c58, floorStyle: 'herringbone', light: 0xffecc4, intensity: 2.9, frame: 0x223048 };
+    if (arch === 'tailor') return { wall: 0xe6dfd2, wainscot: 0x202834, floor: 0x6e523a, floorStyle: 'herringbone', light: 0xffe2a8, intensity: 2.8, frame: 0x202834 };
+    if (arch === 'fitness') return { wall: 0xe6e8ec, wainscot: 0x1c1e22, floor: 0x34363a, floorStyle: 'tile', light: 0xf4f8ff, intensity: 3.0, frame: 0x1c1e22 };
+    if (arch === 'hotel') return { wall: 0xeae0d0, wainscot: 0x38281c, floor: 0x7c583a, floorStyle: 'herringbone', light: 0xffd688, intensity: 2.9, frame: 0x22201e };
+    if (arch === 'cocktailBar') return { wall: 0x261e2c, wainscot: 0x14101a, floor: 0x2c2224, floorStyle: 'checker', light: 0xff9850, intensity: 3.1, frame: 0x181822 };
+    if (arch === 'dentalClinic') return { wall: 0xeef5f4, wainscot: 0xc4dcd8, floor: 0xc8d0d2, floorStyle: 'tile', light: 0xf4fcff, intensity: 3.0, frame: 0x2a585c, blade: { hex: 0x2a585c, glyph: 'cross' } };
+    if (arch === 'veterinary') return { wall: 0xedf4f0, wainscot: 0x2c4e42, floor: 0xc4ccc8, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.9, frame: 0x2c4e42, blade: { hex: 0x2c4e42, glyph: 'cross' } };
     if (['bedroom'].includes(arch)) return { wall: 0xebe4da, wainscot: 0x9c8c78, floor: 0x8a6c4e, floorStyle: 'wood', light: 0xffe8c4, intensity: 2.9, frame: 0x1a3868 };
     if (['drugstore'].includes(arch)) return { wall: 0xf2f0ec, wainscot: 0xdcd8d2, floor: 0xd0cec8, floorStyle: 'tile', light: 0xf8fcff, intensity: 2.8, frame: 0x222428 };
     if (['fastCasual'].includes(arch)) return { wall: 0xf2eee6, wainscot: 0xc82428, floor: 0x9c9892, floorStyle: 'tile', light: 0xfff6e4, intensity: 2.9, frame: 0x1e1e20 };
@@ -3668,6 +3678,170 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         box(0.14, 0.14, 0.12, mx + 0.22, z0 + 0.92, -0.52, otc[mx < 0 ? 0 : 2]);
       }
       addPlant(hw * 0.72, z0, -0.58, 0.95);
+    } else if (tpl === 'chocolatier') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffd898, 0xffb84c, 0x2a1812);
+      const cocoa = M(0x3a2016, 0, 0, 0.48, 0.06), gold = M(0xe6c058, 0, 0, 0.24, 0.85), marble = M(0xf4eee4, 0, 0, 0.28, 0.06);
+      const boxes = [M(0x7c2428), M(0xc89a38), M(0x4c2a1a), M(0x284a38), M(0xf2e4cc)];
+      addBoard(hw * 1.1, 0.36, 0, z1 - 0.36, -1.68, 'BONBONS • CHOCOLADE', [['PRALINES • TRUFFELS', 'AMBACHTELIJK']], '#2a1812', '#f4e4c4', '#e2b848');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.36;
+        box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, cocoa);
+        for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.28, i++) {
+          box(0.2, 0.1, 0.18, x, sy + 0.07, -1.5, boxes[(i + r) % boxes.length]);
+          box(0.21, 0.025, 0.19, x, sy + 0.07, -1.5, gold);
+        }
+      }
+      box(hw * 1.48, 0.62, 0.56, -hw * 0.12, z0 + 0.31, -0.62, cocoa);
+      box(hw * 1.52, 0.05, 0.6, -hw * 0.12, z0 + 0.64, -0.62, marble);
+      const vit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.38, 0.36, 0.48), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.26, roughness: 0.12, metalness: 0.16 }));
+      vit.position.set(-hw * 0.12, z0 + 0.84, -0.62); g.add(vit);
+      for (let i = 0, x = -hw * 0.68; x <= hw * 0.44; x += 0.2, i++) sph(0.055, x, z0 + 0.71, -0.6, boxes[i % 3]).scale.set(1.2, 0.6, 1.0);
+    } else if (tpl === 'deli') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe29c, 0xffbe54, 0x2c3c28);
+      const oak = M(0x7c5432, 0, 0, 0.52, 0.05), olive = M(0x3e523a, 0, 0, 0.56, 0.04), marble = M(0xf2ece0, 0, 0, 0.3, 0.05);
+      const jars = [M(0xc84828), M(0x527a34), M(0xe2a828), M(0x8c2824), M(0xd8b868)];
+      addBoard(hw * 1.08, 0.38, 0, z1 - 0.36, -1.68, 'DELICATESSEN', [['OLIJVEN • TAPAS • KAAS', 'VERS']], '#243422', '#f4ece0', '#c89438');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.36;
+        box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, oak);
+        for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.24, i++) cyl(0.065, 0.065, 0.18, x, sy + 0.11, -1.5, jars[(i + r) % jars.length], 10);
+      }
+      box(hw * 1.48, 0.64, 0.58, -hw * 0.12, z0 + 0.32, -0.62, olive);
+      box(hw * 1.52, 0.05, 0.62, -hw * 0.12, z0 + 0.66, -0.62, marble);
+      for (let i = 0, x = -hw * 0.66; x <= hw * 0.42; x += 0.26, i++) cyl(0.11, 0.11, 0.08, x, z0 + 0.72, -0.6, jars[i % jars.length], 12);
+    } else if (tpl === 'recordShop') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffd280, 0xffaa44, 0x221a1e);
+      const wal = M(0x4a2e1c, 0, 0, 0.56, 0.04), steel = M(0xb8c0c8, 0, 0, 0.24, 0.85);
+      const sleeves = [M(0xd83c28), M(0x285ca8), M(0xf0b828), M(0x3a8452), M(0x8a3878), M(0xe87a24)];
+      addBoard(hw * 1.0, 0.32, 0, z1 - 0.34, -1.68, 'VINYL • PLATEN', [['LP • SINGLE • CD', '2E HANDS']], '#1c181a', '#f6efe0', '#e86828');
+      for (let r = 0; r < 2; r++) {
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.38, i++) {
+          box(0.3, 0.3, 0.03, x, z0 + 0.92 + r * 0.38, -1.62, sleeves[(i + r * 3) % sleeves.length]);
+          cyl(0.1, 0.1, 0.015, x + 0.06, z0 + 0.92 + r * 0.38, -1.6, M(0x161618), 12).rotation.x = Math.PI / 2;
+        }
+      }
+      box(hw * 1.56, 0.72, 0.56, -hw * 0.08, z0 + 0.36, -0.72, wal);
+      for (let i = 0, x = -hw * 0.72; x <= hw * 0.52; x += 0.24, i++) {
+        const lp = box(0.2, 0.26, 0.04, x, z0 + 0.82, -0.72, sleeves[i % sleeves.length]);
+        lp.rotation.x = -0.25;
+      }
+      box(0.38, 0.06, 0.32, hw * 0.62, z0 + 0.76, -0.68, steel);
+      cyl(0.11, 0.11, 0.02, hw * 0.62, z0 + 0.8, -0.68, M(0x161618), 14);
+    } else if (tpl === 'toyShop') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xfff4d0, 0xffe098, 0x1652a8);
+      const birch = M(0xd8bc90), cols = [M(0xd83228), M(0x1c68c0), M(0xf4c418), M(0x3a9644), M(0xe86c28)];
+      addBoard(hw * 1.08, 0.34, 0, z1 - 0.34, -1.68, 'SPEELGOED • GAMES', [['HOUT • PUZZELS • LEGO', '']], '#c8382c', '#fff8ec', '#f4c418');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.38;
+        box(hw * 1.84, 0.04, 0.32, 0, sy, -1.52, birch);
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.32, i++) {
+          box(0.22, 0.2, 0.18, x, sy + 0.12, -1.5, cols[(i + r) % cols.length]);
+        }
+      }
+      box(hw * 1.12, 0.44, 0.56, -hw * 0.2, z0 + 0.22, -0.62, birch);
+      for (let i = 0; i < 4; i++) box(0.16, 0.16, 0.16, -hw * 0.58 + i * 0.24, z0 + 0.52, -0.6, cols[i]);
+      sph(0.14, hw * 0.56, z0 + 0.14, -0.58, cols[2]);
+      sph(0.1, hw * 0.56, z0 + 0.32, -0.58, cols[2]);
+    } else if (tpl === 'petShop') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xf0faff, 0xd4f0ff, 0x264844);
+      const oak = M(0x8a643c), sacks = [M(0xc8382c), M(0x2868a8), M(0x3c8a48), M(0xe2a828)];
+      addBoard(hw * 1.14, 0.34, 0, z1 - 0.34, -1.68, 'DIERENSPECIAALZAAK', [['VOER • AQUARIA • TOYS', '']], '#264844', '#f4f0e8', '#48b8a0');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.38;
+        box(hw * 1.84, 0.04, 0.32, 0, sy, -1.52, oak);
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.3, i++) box(0.2, 0.24, 0.16, x, sy + 0.14, -1.5, sacks[(i + r) % sacks.length]);
+      }
+      box(hw * 0.96, 0.62, 0.52, -hw * 0.24, z0 + 0.31, -0.62, oak);
+      box(hw * 0.84, 0.42, 0.4, -hw * 0.24, z0 + 0.84, -0.62, M(0x3898d0, 0x58c8f8, 0.65));
+      for (let s = 0; s < 3; s++) cyl(0.12, 0.14, 0.34, hw * 0.44 + s * 0.18, z0 + 0.17, -0.6, sacks[s], 10);
+    } else if (tpl === 'hardware') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xf4f8ff, 0xd8ecff, 0x222428);
+      const peg = M(0x34383e), steel = M(0xc8ced4, 0, 0, 0.22, 0.88), cans = [M(0xd83428), M(0x1c64b0), M(0xf4c418), M(0x3a8848)];
+      addBoard(hw * 1.1, 0.34, 0, z1 - 0.34, -1.68, 'IJZERWAREN • VERF', [['GEREEDSCHAP • SLOTEN', '']], '#222428', '#f4c818', '#d83428');
+      box(hw * 1.84, 1.32, 0.06, 0, z0 + 0.96, -1.64, peg);
+      for (let r = 0; r < 2; r++) {
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.24, i++) box(0.05, 0.34, 0.04, x, z0 + 0.72 + r * 0.46, -1.58, i % 3 === 0 ? M(0xd83428) : steel);
+      }
+      box(hw * 1.24, 0.52, 0.5, -hw * 0.18, z0 + 0.26, -0.62, M(0x52565c));
+      for (let i = 0, x = -hw * 0.66; x <= hw * 0.3; x += 0.26, i++) cyl(0.09, 0.09, 0.22, x, z0 + 0.63, -0.6, cans[i % cans.length], 10);
+    } else if (tpl === 'stationery') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffecc4, 0xffd088, 0x223048);
+      const oak = M(0x8a643c), cols = [M(0x223868), M(0xb82e28), M(0x3a7a4a), M(0xe2b244), M(0xd87088)];
+      addBoard(hw * 1.1, 0.34, 0, z1 - 0.34, -1.68, 'PAPIER • KAARTEN', [['PENNEN • BOEKEN • CADEAU', '']], '#223048', '#f4ece0', '#e2b244');
+      for (let r = 0; r < 4; r++) {
+        const sy = z0 + 0.28 + r * 0.32;
+        box(hw * 1.84, 0.035, 0.26, 0, sy, -1.54, oak);
+        for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.22, i++) box(0.16, 0.22, 0.03, x, sy + 0.12, -1.5, cols[(i + r) % cols.length]);
+      }
+      box(hw * 1.2, 0.68, 0.52, -hw * 0.14, z0 + 0.34, -0.62, oak);
+      for (let i = 0; i < 5; i++) cyl(0.035, 0.035, 0.66, hw * 0.52 + (i - 2) * 0.08, z0 + 0.33, -0.62, cols[i], 8);
+    } else if (tpl === 'tailor') {
+      addPendants([-hw * 0.48, hw * 0.48], 0xffe4a8, 0xffc060, 0x202834);
+      const wal = M(0x4a3222), fabrics = [M(0x24344c), M(0x5c2428), M(0x4a5248), M(0x8a745c), M(0x2c2e34)];
+      addBoard(hw * 1.12, 0.34, 0, z1 - 0.34, -1.68, 'MAATWERK • REPARATIE', [['KOSTUUMS • VERSTELLEN', '']], '#202834', '#f4ece0', '#c8a248');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.36;
+        box(hw * 1.76, 0.04, 0.3, 0, sy, -1.52, wal);
+        for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.34, i++) cyl(0.075, 0.075, 0.28, x, sy + 0.09, -1.5, fabrics[(i + r) % fabrics.length], 10).rotation.z = Math.PI / 2;
+      }
+      box(hw * 0.98, 0.68, 0.52, -hw * 0.28, z0 + 0.34, -0.64, wal);
+      box(0.28, 0.2, 0.14, -hw * 0.28, z0 + 0.78, -0.64, M(0x181a1c, 0, 0, 0.3, 0.7));
+      cyl(0.025, 0.025, 0.8, hw * 0.52, z0 + 0.4, -0.64, M(0xc8a248, 0, 0, 0.22, 0.85), 8);
+      cyl(0.14, 0.18, 0.68, hw * 0.52, z0 + 1.06, -0.64, fabrics[0], 10);
+    } else if (tpl === 'fitness') {
+      box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
+      const mir = new THREE.Mesh(new THREE.PlaneGeometry(hw * 1.82, 1.38), new THREE.MeshStandardMaterial({ map: makeMirrorTex(THREE), roughness: 0.1, metalness: 0.85 }));
+      mir.position.set(0, z0 + 0.86, -1.66); g.add(mir);
+      const steel = M(0x282a2e, 0, 0, 0.3, 0.8), chrome = M(0xd0d4da, 0, 0, 0.18, 0.9);
+      box(hw * 1.4, 0.62, 0.34, -hw * 0.16, z0 + 0.31, -1.24, steel);
+      for (let i = 0, x = -hw * 0.74; x <= hw * 0.42; x += 0.24, i++) cyl(0.075, 0.075, 0.22, x, z0 + 0.66, -1.24, chrome, 10).rotation.x = Math.PI / 2;
+      cyl(0.16, 0.16, 0.92, hw * 0.58, z0 + 0.98, -0.68, M(0xc82828), 12);
+      cyl(0.015, 0.015, 0.48, hw * 0.58, z0 + 1.68, -0.68, chrome, 8);
+    } else if (tpl === 'hotel') {
+      addPendants([-hw * 0.48, hw * 0.48], 0xffd888, 0xffb24c, 0xc8a248);
+      const wal = M(0x4a2c1a, 0, 0, 0.48, 0.06), brass = M(0xe2b248, 0, 0, 0.2, 0.88), leather = M(0x6e3622);
+      addBoard(hw * 1.0, 0.32, 0, z1 - 0.34, -1.68, 'RECEPTIE • LOBBY', [['WELCOME • CHECK-IN 24H', '']], '#22201e', '#f4ece0', '#e2b248');
+      box(hw * 1.36, 1.04, 0.18, 0, z0 + 0.84, -1.6, wal);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) box(0.16, 0.2, 0.04, -hw * 0.5 + c * hw * 0.2, z0 + 0.56 + r * 0.28, -1.5, M(0x201c1a));
+      box(hw * 1.18, 0.82, 0.5, -hw * 0.22, z0 + 0.41, -0.68, wal);
+      cyl(0.05, 0.06, 0.05, -hw * 0.22, z0 + 0.85, -0.64, brass, 10);
+      box(0.56, 0.38, 0.54, hw * 0.56, z0 + 0.19, -0.64, leather);
+      box(0.56, 0.44, 0.14, hw * 0.56, z0 + 0.58, -0.84, leather);
+    } else if (tpl === 'cocktailBar') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xff9850, 0xff6828, 0x181822);
+      cyl(0.02, 0.02, hw * 1.3, 0, z1 - 0.18, -1.66, M(0xff4898, 0xff2880, 0.95), 8).rotation.z = Math.PI / 2;
+      const bar = M(0x201c28, 0, 0, 0.4, 0.1), marble = M(0xeae6e0, 0, 0, 0.24, 0.08), brass = M(0xe2b248, 0, 0, 0.2, 0.88);
+      const cols = [M(0x289888, 0, 0, 0.18, 0.2), M(0xd84868, 0, 0, 0.18, 0.2), M(0xe8a828, 0, 0, 0.18, 0.2), M(0x3868c8, 0, 0, 0.18, 0.2)];
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.52 + r * 0.34;
+        box(hw * 1.72, 0.04, 0.28, 0, sy, -1.56, bar);
+        for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.22, i++) cyl(0.036, 0.036, 0.22, x, sy + 0.13, -1.54, cols[(i + r) % cols.length], 8);
+      }
+      box(hw * 1.54, 0.86, 0.48, -hw * 0.08, z0 + 0.43, -0.78, bar);
+      box(hw * 1.58, 0.05, 0.54, -hw * 0.08, z0 + 0.88, -0.78, marble);
+      for (const sx of [-hw * 0.52, -hw * 0.08, hw * 0.36]) {
+        cyl(0.14, 0.14, 0.05, sx, z0 + 0.64, -0.46, M(0x7c2448), 10);
+        cyl(0.02, 0.02, 0.62, sx, z0 + 0.31, -0.46, brass, 8);
+      }
+      cyl(0.035, 0.045, 0.18, 0, z0 + 0.99, -0.76, brass, 10);
+    } else if (tpl === 'dentalClinic') {
+      box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
+      const white = M(0xf4f8f8), teal = M(0x2a7882), chrome = M(0xc8ced4, 0, 0, 0.18, 0.9);
+      box(hw * 0.82, 0.86, 0.48, -hw * 0.48, z0 + 0.43, -0.78, white);
+      box(0.32, 0.24, 0.04, -hw * 0.48, z0 + 0.98, -0.78, M(0x1e2836, 0x60c8e8, 0.55));
+      box(0.56, 0.28, 0.96, hw * 0.38, z0 + 0.32, -1.04, teal);
+      const back = box(0.54, 0.58, 0.16, hw * 0.38, z0 + 0.62, -1.44, teal); back.rotation.x = -0.35;
+      cyl(0.14, 0.18, 0.22, hw * 0.38, z0 + 0.11, -1.04, chrome, 10);
+      box(0.24, 0.08, 0.18, hw * 0.38, z0 + 1.44, -0.96, M(0xf8fcff, 0xe0f8ff, 0.8));
+    } else if (tpl === 'veterinary') {
+      box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
+      const sage = M(0x2c5a48), white = M(0xf4f6f4), steel = M(0xc8ced4, 0, 0, 0.2, 0.9);
+      box(0.4, 0.13, 0.06, -hw * 0.48, z0 + 1.42, -1.62, M(0x20a858, 0x38d878, 0.88));
+      box(0.13, 0.4, 0.06, -hw * 0.48, z0 + 1.42, -1.62, M(0x20a858, 0x38d878, 0.88));
+      box(hw * 0.84, 0.82, 0.48, -hw * 0.46, z0 + 0.41, -0.72, sage);
+      box(hw * 0.88, 0.05, 0.52, -hw * 0.46, z0 + 0.84, -0.72, white);
+      box(0.92, 0.06, 0.54, hw * 0.38, z0 + 0.78, -0.98, steel);
+      for (const lx of [-0.38, 0.38]) cyl(0.025, 0.025, 0.76, hw * 0.38 + lx, z0 + 0.38, -0.98, steel, 8);
     } else {
       // Supermarkets / drugstores (AH, Ekoplaza, Lidl, Vomar, Jumbo, Dirk, SPAR, Kruidvat, Etos, Chemist):
       // Full-width refrigerated back wall + bright ceiling LED strips + stocked aisles + front fresh-produce crates!

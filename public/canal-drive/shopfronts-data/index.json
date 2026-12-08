@@ -4001,6 +4001,149 @@
    "logoSource": "https://commons.wikimedia.org/wiki/File:Victoria%27s_Secret_logo.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-victoria-s-secret.webp",
    "drawn": true
+  },
+  {
+   "id": "chocolatier",
+   "kind": "template",
+   "name": "Chocolatier",
+   "template": "chocolatier",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "deli",
+   "kind": "template",
+   "name": "Deli",
+   "template": "deli",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "recordShop",
+   "kind": "template",
+   "name": "Record shop",
+   "template": "recordShop",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "toyShop",
+   "kind": "template",
+   "name": "Toy shop",
+   "template": "toyShop",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "petShop",
+   "kind": "template",
+   "name": "Pet shop",
+   "template": "petShop",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "hardware",
+   "kind": "template",
+   "name": "Hardware",
+   "template": "hardware",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "stationery",
+   "kind": "template",
+   "name": "Stationery",
+   "template": "stationery",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "tailor",
+   "kind": "template",
+   "name": "Tailor",
+   "template": "tailor",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "fitness",
+   "kind": "template",
+   "name": "Fitness",
+   "template": "fitness",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "hotel",
+   "kind": "template",
+   "name": "Hotel",
+   "template": "hotel",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "cocktailBar",
+   "kind": "template",
+   "name": "Cocktail bar",
+   "template": "cocktailBar",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "dentalClinic",
+   "kind": "template",
+   "name": "Dental clinic",
+   "template": "dentalClinic",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
+   "id": "veterinary",
+   "kind": "template",
+   "name": "Veterinary",
+   "template": "veterinary",
+   "pands": 12,
+   "example": null,
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "drawn": true
   }
  ]
 }
