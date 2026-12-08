@@ -699,3 +699,34 @@ test('STAIR_EDGE: the console sits under the edge foot and the rounding fits the
   assert.ok(STAIR_EDGE.foot - STAIR_EDGE.curl > 3.3, 'console clear of the portiek canopy (3.3 m)');
   assert.ok(2 * STAIR_EDGE.r < STAIR_EDGE.w && STAIR_EDGE.r < STAIR_EDGE.d);
 });
+
+import {clipAbove as zaanClip, inZaanhofCourt, joinGateFront, zaanModule} from './kuipers-zaanhof-builder';
+test('zaanModule: a 14.6 m Zaanstraat house mirrors its openings on the portiek axis; a narrow house drops the outer quarter', () => {
+  const m = zaanModule(0, 14.6, ['pair', 'three']);
+  assert.equal(m.c, 7.3);
+  const off = (row: number) => m.wins.filter(w => w.row === row && !w.door).map(w => +(w.s - m.c).toFixed(2)).sort((a, b) => a - b);
+  // ground: a light either side of the portiek at 1.95 m, the left quarter a pair, the right one three-light window
+  assert.deepEqual(off(0).filter(x => Math.abs(x) < 2), [-1.95, 1.95]);
+  assert.equal(m.wins.filter(w => w.row === 0 && w.cols === 3).length, 1);
+  assert.equal(m.wins.filter(w => w.door).length, 2);
+  for (const w of m.wins) assert.ok(w.s - w.w / 2 > 0.3 && w.s + w.w / 2 < 14.3, 'every opening clear of the house ends');
+  assert.equal(zaanModule(0, 9, ['pair', 'pair']).wins.filter(w => Math.abs(w.s - 4.5) > 3.6).length, 0);
+});
+test('joinGateFront: five gate pieces a few cm apart become one rectangle to their lowest top, the parts above kept', () => {
+  const q = (x0: number, x1: number, z: number, top: number) => ({type: 'WallSurface', rings: [[[x0, 0, z], [x1, 0, z], [x1, top, z], [x0, top, z]]]});
+  const surfs = [q(-3, -1.8, 0, 14.4), q(-1.8, -0.5, 0.02, 14.4), q(-0.5, 1.2, -0.01, 10.8), q(1.2, 2.3, 0.03, 14.4), q(2.3, 3, 0, 14.8), q(3.5, 9, 0, 12.2)];
+  const r = joinGateFront(surfs, [0, 0, 0, 0, 0, 0], 0, [0, 0], [0, -1]);
+  const low = r.surfaces.filter(s => Math.min(...s.rings[0].map(p => p[1])) === 0);
+  assert.equal(low.length, 2, 'the joined rectangle and the untouched wall past the gate');
+  const j = low.find(s => s.rings[0].some(p => p[0] === -3))!;
+  assert.equal(Math.max(...j.rings[0].map(p => p[1])), 10.8);
+  assert.deepEqual([Math.min(...j.rings[0].map(p => p[0])), Math.max(...j.rings[0].map(p => p[0]))], [-3, 3]);
+  assert.equal(r.surfaces.length, 1 + 1 + 4, 'four pieces stand on above 10.8 m');
+  assert.deepEqual(zaanClip([[0, 0, 0], [2, 0, 0], [2, 4, 0], [0, 4, 0]], 1).map(p => p[1]).sort(), [1, 1, 4, 4]);
+});
+test('inZaanhofCourt: the gardens are court; the Zaanstraat and the Spaarndammerdijk are not', () => {
+  assert.equal(inZaanhofCourt(0, 0), true);
+  assert.equal(inZaanhofCourt(-45, 0), false);
+  assert.equal(inZaanhofCourt(20, -75), false);
+  assert.equal(inZaanhofCourt(80, -50), false);
+});

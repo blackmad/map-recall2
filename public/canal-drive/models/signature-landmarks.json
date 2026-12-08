@@ -256665,6 +256665,1351 @@
         "triangles": 599,
         "cap": 600
       }
+    },
+    "kuipers-zaanhof-zaanstraat-zuid": {
+      "id": "kuipers-zaanhof-zaanstraat-zuid",
+      "name": "Kuipers & Ingwersen flats, Zaanstraat south (Zaanhof)",
+      "modelUrl": "./models/kuipers-zaanhof-zaanstraat-zuid.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012101802",
+        "NL.IMBAG.Pand.0363100012140463",
+        "NL.IMBAG.Pand.0363100012079827",
+        "NL.IMBAG.Pand.0363100012109403",
+        "NL.IMBAG.Pand.0363100012110854",
+        "NL.IMBAG.Pand.0363100012066030",
+        "passage:NL.IMBAG.Pand.0363100012101802:0",
+        "passage:NL.IMBAG.Pand.0363100012101802:1",
+        "passage:NL.IMBAG.Pand.0363100012101802:2"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8714863,
+          52.39217777
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 74.9,
+        "widthMetres": 40.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.8714863,
+          52.39217777
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of the 6 BAG panden (CC0) of Zaanstraat 291-336 with the gateway at 326-336, part of ordekaart object 14344 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, T. Kuipers & A.U. Ingwersen 1918; rijksmonument 526730), merged by block-complex-prepare.ts --complex --surface-pand --party=shell into scripts/landmarks/kuipers-zaanhof-zaanstraat-zuid-footprints.json (native east/south metres, the whole complex's frame); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/kuipers-zaanhof-zaanstraat-zuid-brief.md, scripts/landmarks/kuipers-zaanhof-zaanstraat-zuid-inventory.json and scripts/landmarks/kuipers-zaanhof-builder.ts."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": 4.4,
+        "phi": 1.15
+      },
+      "bagYear": 1918,
+      "materialOverrides": {
+        "brick": "#6b5045",
+        "greyBrick": "#563c34",
+        "stone": "#cdb98f",
+        "frame": "#ecebe4",
+        "red": "#6b2c26",
+        "bronze": "#7a2e27",
+        "dark": "#2b2523",
+        "slate": "#4d5156",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "Zaanhof flats (T. Kuipers & A.U. Ingwersen, 1918): Zaanstraat 291-336 with the gateway at 326-336",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown-red brick with round-arched portieken, upright oval stair lights, steep street gables, red-brown frames with white sashes, cream lintels and gutter, a slate mansard with cream dormers and gateways through to the court. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8711915,
+                52.3916835
+              ],
+              [
+                4.87119,
+                52.3916833
+              ],
+              [
+                4.8712152,
+                52.3916288
+              ],
+              [
+                4.8713494,
+                52.391652
+              ],
+              [
+                4.8713577,
+                52.3916532
+              ],
+              [
+                4.8713432,
+                52.3916841
+              ],
+              [
+                4.871354,
+                52.3916858
+              ],
+              [
+                4.871343,
+                52.3917094
+              ],
+              [
+                4.8713426,
+                52.3917103
+              ],
+              [
+                4.8713378,
+                52.3917208
+              ],
+              [
+                4.8713195,
+                52.3917605
+              ],
+              [
+                4.8713192,
+                52.3917613
+              ],
+              [
+                4.8713177,
+                52.3917643
+              ],
+              [
+                4.8713081,
+                52.3917839
+              ],
+              [
+                4.8712975,
+                52.3917819
+              ],
+              [
+                4.871282,
+                52.3918113
+              ],
+              [
+                4.8712749,
+                52.39181
+              ],
+              [
+                4.8711427,
+                52.391785
+              ],
+              [
+                4.8711658,
+                52.391735
+              ],
+              [
+                4.8711672,
+                52.3917353
+              ],
+              [
+                4.8711915,
+                52.3916835
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8713928,
+                52.3915899
+              ],
+              [
+                4.8713783,
+                52.3916223
+              ],
+              [
+                4.8713635,
+                52.3916198
+              ],
+              [
+                4.8713494,
+                52.391652
+              ],
+              [
+                4.8712152,
+                52.3916288
+              ],
+              [
+                4.8712746,
+                52.3915
+              ],
+              [
+                4.8714068,
+                52.3915227
+              ],
+              [
+                4.8713926,
+                52.3915557
+              ],
+              [
+                4.8714071,
+                52.391558
+              ],
+              [
+                4.8713928,
+                52.3915899
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8714532,
+                52.3914607
+              ],
+              [
+                4.8714385,
+                52.3914925
+              ],
+              [
+                4.871421,
+                52.3914894
+              ],
+              [
+                4.8714068,
+                52.3915227
+              ],
+              [
+                4.8712746,
+                52.3915
+              ],
+              [
+                4.8713341,
+                52.3913707
+              ],
+              [
+                4.8714676,
+                52.391393
+              ],
+              [
+                4.8714518,
+                52.3914277
+              ],
+              [
+                4.8714672,
+                52.3914303
+              ],
+              [
+                4.8714532,
+                52.3914607
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8715115,
+                52.3913312
+              ],
+              [
+                4.8714974,
+                52.391363
+              ],
+              [
+                4.8714823,
+                52.3913607
+              ],
+              [
+                4.8714676,
+                52.391393
+              ],
+              [
+                4.8713341,
+                52.3913707
+              ],
+              [
+                4.8713943,
+                52.3912403
+              ],
+              [
+                4.8715271,
+                52.3912634
+              ],
+              [
+                4.8715105,
+                52.3912973
+              ],
+              [
+                4.8715253,
+                52.3912997
+              ],
+              [
+                4.8715115,
+                52.3913312
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8715458,
+                52.391225
+              ],
+              [
+                4.8715271,
+                52.3912634
+              ],
+              [
+                4.8713943,
+                52.3912403
+              ],
+              [
+                4.8714411,
+                52.3911387
+              ],
+              [
+                4.8715424,
+                52.391156
+              ],
+              [
+                4.871513,
+                52.3912189
+              ],
+              [
+                4.8715458,
+                52.391225
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8715458,
+                52.391225
+              ],
+              [
+                4.871513,
+                52.3912189
+              ],
+              [
+                4.8715424,
+                52.391156
+              ],
+              [
+                4.871597,
+                52.3911653
+              ],
+              [
+                4.8716058,
+                52.3911524
+              ],
+              [
+                4.8717459,
+                52.3911884
+              ],
+              [
+                4.8716964,
+                52.3912616
+              ],
+              [
+                4.8715657,
+                52.3912289
+              ],
+              [
+                4.8715458,
+                52.391225
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -24.006284713745117,
+          0,
+          40.64797592163086
+        ],
+        "max": [
+          16.83099937438965,
+          21.219999313354492,
+          115.8870620727539
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8714863,
+          52.39217777
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 75.23908615112305,
+        "heightMetres": 21.219999313354492,
+        "depthMetres": 40.837284088134766,
+        "depthCoverage": 1.005844435668344
+      },
+      "triangles": 9783,
+      "bytes": 136928,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c7736d0e94c5e14c",
+        "buildVersion": 2,
+        "bytes": 60616,
+        "triangles": 3476
+      },
+      "lod2": {
+        "sourceHash": "c7736d0e94c5e14c",
+        "buildVersion": 6,
+        "bytes": 14192,
+        "triangles": 599,
+        "cap": 600
+      }
+    },
+    "kuipers-zaanhof-spaarndammerdijk": {
+      "id": "kuipers-zaanhof-spaarndammerdijk",
+      "name": "Kuipers & Ingwersen flats, Spaarndammerdijk (Zaanhof)",
+      "modelUrl": "./models/kuipers-zaanhof-spaarndammerdijk.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012094482",
+        "NL.IMBAG.Pand.0363100012102396",
+        "NL.IMBAG.Pand.0363100012086895",
+        "NL.IMBAG.Pand.0363100012090405",
+        "NL.IMBAG.Pand.0363100012123704",
+        "NL.IMBAG.Pand.0363100012136579",
+        "NL.IMBAG.Pand.0363100012142927",
+        "NL.IMBAG.Pand.0363100012063407"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8714863,
+          52.39217777
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 28.3,
+        "widthMetres": 112.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.8714863,
+          52.39217777
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of the 8 BAG panden (CC0) of Spaarndammerdijk 240-299, Zaanstraat 390-391 and Oostzaanstraat 303-319, part of ordekaart object 14344 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, T. Kuipers & A.U. Ingwersen 1918; rijksmonument 526730), merged by block-complex-prepare.ts --complex --surface-pand --party=shell into scripts/landmarks/kuipers-zaanhof-spaarndammerdijk-footprints.json (native east/south metres, the whole complex's frame); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/kuipers-zaanhof-spaarndammerdijk-brief.md, scripts/landmarks/kuipers-zaanhof-spaarndammerdijk-inventory.json and scripts/landmarks/kuipers-zaanhof-builder.ts."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": 3.3,
+        "phi": 1.15
+      },
+      "bagYear": 1918,
+      "materialOverrides": {
+        "brick": "#6b5045",
+        "greyBrick": "#563c34",
+        "stone": "#cdb98f",
+        "frame": "#ecebe4",
+        "red": "#6b2c26",
+        "bronze": "#7a2e27",
+        "dark": "#2b2523",
+        "slate": "#4d5156",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "Zaanhof flats (T. Kuipers & A.U. Ingwersen, 1918): Spaarndammerdijk 240-299, Zaanstraat 390-391 and Oostzaanstraat 303-319",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown-red brick with round-arched portieken, upright oval stair lights, steep street gables, red-brown frames with white sashes, cream lintels and gutter, a slate mansard with cream dormers and gateways through to the court. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8712208,
+                52.3928082
+              ],
+              [
+                4.8709996,
+                52.3928118
+              ],
+              [
+                4.8709508,
+                52.3926853
+              ],
+              [
+                4.8710833,
+                52.3926653
+              ],
+              [
+                4.8710893,
+                52.3926644
+              ],
+              [
+                4.8711077,
+                52.3927137
+              ],
+              [
+                4.8711612,
+                52.392715
+              ],
+              [
+                4.8711624,
+                52.3927224
+              ],
+              [
+                4.8712162,
+                52.3927222
+              ],
+              [
+                4.8712208,
+                52.3928082
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8714395,
+                52.3928046
+              ],
+              [
+                4.8712208,
+                52.3928082
+              ],
+              [
+                4.8712162,
+                52.3927222
+              ],
+              [
+                4.8712788,
+                52.3927219
+              ],
+              [
+                4.8712787,
+                52.3927085
+              ],
+              [
+                4.8713248,
+                52.3927077
+              ],
+              [
+                4.8713782,
+                52.3927067
+              ],
+              [
+                4.8713788,
+                52.3927191
+              ],
+              [
+                4.8714358,
+                52.3927186
+              ],
+              [
+                4.8714395,
+                52.3928046
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8716631,
+                52.3928009
+              ],
+              [
+                4.8714395,
+                52.3928046
+              ],
+              [
+                4.8714358,
+                52.3927186
+              ],
+              [
+                4.8715008,
+                52.3927181
+              ],
+              [
+                4.8715001,
+                52.3927046
+              ],
+              [
+                4.8715454,
+                52.3927037
+              ],
+              [
+                4.8715971,
+                52.3927028
+              ],
+              [
+                4.8715978,
+                52.3927158
+              ],
+              [
+                4.8716594,
+                52.392716
+              ],
+              [
+                4.8716631,
+                52.3928009
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8718363,
+                52.3927013
+              ],
+              [
+                4.8718435,
+                52.3927013
+              ],
+              [
+                4.8718726,
+                52.3927014
+              ],
+              [
+                4.8718744,
+                52.3927109
+              ],
+              [
+                4.8719314,
+                52.3927091
+              ],
+              [
+                4.8719314,
+                52.3927123
+              ],
+              [
+                4.8719335,
+                52.3927969
+              ],
+              [
+                4.8718423,
+                52.3927983
+              ],
+              [
+                4.871754,
+                52.3927994
+              ],
+              [
+                4.8716631,
+                52.3928009
+              ],
+              [
+                4.8716594,
+                52.392716
+              ],
+              [
+                4.8716593,
+                52.3927143
+              ],
+              [
+                4.8717108,
+                52.3927136
+              ],
+              [
+                4.8717118,
+                52.3927036
+              ],
+              [
+                4.8717437,
+                52.3927028
+              ],
+              [
+                4.8717514,
+                52.3927026
+              ],
+              [
+                4.8718363,
+                52.3927013
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8721526,
+                52.3927937
+              ],
+              [
+                4.8719335,
+                52.3927969
+              ],
+              [
+                4.8719314,
+                52.3927123
+              ],
+              [
+                4.8719885,
+                52.3927108
+              ],
+              [
+                4.8719885,
+                52.3926968
+              ],
+              [
+                4.8720336,
+                52.3926961
+              ],
+              [
+                4.8720914,
+                52.3926952
+              ],
+              [
+                4.8720931,
+                52.3927093
+              ],
+              [
+                4.8721493,
+                52.3927086
+              ],
+              [
+                4.8721526,
+                52.3927937
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8723742,
+                52.3927904
+              ],
+              [
+                4.8721526,
+                52.3927937
+              ],
+              [
+                4.8721493,
+                52.3927086
+              ],
+              [
+                4.8722091,
+                52.3927079
+              ],
+              [
+                4.8722108,
+                52.3926933
+              ],
+              [
+                4.8722602,
+                52.3926925
+              ],
+              [
+                4.8723132,
+                52.3926917
+              ],
+              [
+                4.872313,
+                52.3927054
+              ],
+              [
+                4.8723707,
+                52.3927053
+              ],
+              [
+                4.8723742,
+                52.3927904
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8725968,
+                52.3927871
+              ],
+              [
+                4.8723742,
+                52.3927904
+              ],
+              [
+                4.8723707,
+                52.3927053
+              ],
+              [
+                4.8724595,
+                52.392705
+              ],
+              [
+                4.8724591,
+                52.3926974
+              ],
+              [
+                4.8724988,
+                52.3926979
+              ],
+              [
+                4.8725009,
+                52.3926878
+              ],
+              [
+                4.8725924,
+                52.3926858
+              ],
+              [
+                4.8725968,
+                52.3927871
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8725924,
+                52.3926858
+              ],
+              [
+                4.8725009,
+                52.3926878
+              ],
+              [
+                4.8724988,
+                52.3926979
+              ],
+              [
+                4.8724591,
+                52.3926974
+              ],
+              [
+                4.8724574,
+                52.3926652
+              ],
+              [
+                4.8724468,
+                52.3926643
+              ],
+              [
+                4.8724458,
+                52.3926395
+              ],
+              [
+                4.8724442,
+                52.392599
+              ],
+              [
+                4.872455,
+                52.3925991
+              ],
+              [
+                4.8724528,
+                52.392566
+              ],
+              [
+                4.872587,
+                52.3925643
+              ],
+              [
+                4.8725924,
+                52.3926858
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -36.36145782470703,
+          0,
+          -71.00962829589844
+        ],
+        "max": [
+          76.4059829711914,
+          24.018999099731445,
+          -42.14926528930664
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8714863,
+          52.39217777
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 112.76744079589844,
+        "heightMetres": 24.018999099731445,
+        "depthMetres": 28.860363006591797,
+        "depthCoverage": 0.25745194475104194
+      },
+      "triangles": 15557,
+      "bytes": 197168,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "913a16a3b474d484",
+        "buildVersion": 2,
+        "bytes": 79820,
+        "triangles": 5248
+      },
+      "lod2": {
+        "sourceHash": "913a16a3b474d484",
+        "buildVersion": 6,
+        "bytes": 13516,
+        "triangles": 544,
+        "cap": 600
+      }
+    },
+    "kuipers-zaanhof-zaanstraat-noord": {
+      "id": "kuipers-zaanhof-zaanstraat-noord",
+      "name": "Kuipers & Ingwersen flats, Zaanstraat north (Zaanhof)",
+      "modelUrl": "./models/kuipers-zaanhof-zaanstraat-noord.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012117091",
+        "NL.IMBAG.Pand.0363100012125506",
+        "NL.IMBAG.Pand.0363100012150468",
+        "NL.IMBAG.Pand.0363100012066120",
+        "NL.IMBAG.Pand.0363100012071072",
+        "NL.IMBAG.Pand.0363100012228886",
+        "NL.IMBAG.Pand.0363100012117862",
+        "passage:NL.IMBAG.Pand.0363100012066120:0",
+        "passage:NL.IMBAG.Pand.0363100012066120:1",
+        "passage:NL.IMBAG.Pand.0363100012066120:2"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8714863,
+          52.39217777
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 100.3,
+        "widthMetres": 28.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.8714863,
+          52.39217777
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of the 7 BAG panden (CC0) of Zaanstraat 337-389 with the gateway at 355-365, part of ordekaart object 14344 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, T. Kuipers & A.U. Ingwersen 1918; rijksmonument 526730), merged by block-complex-prepare.ts --complex --surface-pand --party=shell into scripts/landmarks/kuipers-zaanhof-zaanstraat-noord-footprints.json (native east/south metres, the whole complex's frame); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/kuipers-zaanhof-zaanstraat-noord-brief.md, scripts/landmarks/kuipers-zaanhof-zaanstraat-noord-inventory.json and scripts/landmarks/kuipers-zaanhof-builder.ts."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": 4.4,
+        "phi": 1.15
+      },
+      "bagYear": 1918,
+      "materialOverrides": {
+        "brick": "#6b5045",
+        "greyBrick": "#563c34",
+        "stone": "#cdb98f",
+        "frame": "#ecebe4",
+        "red": "#6b2c26",
+        "bronze": "#7a2e27",
+        "dark": "#2b2523",
+        "slate": "#4d5156",
+        "glass": "#3b4448"
+      },
+      "attribution": {
+        "title": "Zaanhof flats (T. Kuipers & A.U. Ingwersen, 1918): Zaanstraat 337-389 with the gateway at 355-365",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown-red brick with round-arched portieken, upright oval stair lights, steep street gables, red-brown frames with white sashes, cream lintels and gutter, a slate mansard with cream dormers and gateways through to the court. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8710833,
+                52.3926653
+              ],
+              [
+                4.8709508,
+                52.3926853
+              ],
+              [
+                4.8709002,
+                52.392554
+              ],
+              [
+                4.8710327,
+                52.392534
+              ],
+              [
+                4.8710455,
+                52.3925672
+              ],
+              [
+                4.8710604,
+                52.3925651
+              ],
+              [
+                4.8710716,
+                52.3925965
+              ],
+              [
+                4.8710837,
+                52.3926305
+              ],
+              [
+                4.8710706,
+                52.3926324
+              ],
+              [
+                4.8710833,
+                52.3926653
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8710232,
+                52.3924672
+              ],
+              [
+                4.8710338,
+                52.3924981
+              ],
+              [
+                4.8710196,
+                52.3925001
+              ],
+              [
+                4.8710327,
+                52.392534
+              ],
+              [
+                4.8709002,
+                52.392554
+              ],
+              [
+                4.870848,
+                52.3924187
+              ],
+              [
+                4.8708602,
+                52.3923927
+              ],
+              [
+                4.8709886,
+                52.3924152
+              ],
+              [
+                4.8709966,
+                52.392435
+              ],
+              [
+                4.8710112,
+                52.3924325
+              ],
+              [
+                4.8710141,
+                52.3924407
+              ],
+              [
+                4.8710232,
+                52.3924672
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8710392,
+                52.3923542
+              ],
+              [
+                4.8710251,
+                52.3923831
+              ],
+              [
+                4.8710091,
+                52.3923802
+              ],
+              [
+                4.8709923,
+                52.3924159
+              ],
+              [
+                4.8709886,
+                52.3924152
+              ],
+              [
+                4.8708602,
+                52.3923927
+              ],
+              [
+                4.8709209,
+                52.3922635
+              ],
+              [
+                4.8710532,
+                52.3922863
+              ],
+              [
+                4.8710379,
+                52.3923188
+              ],
+              [
+                4.871055,
+                52.3923218
+              ],
+              [
+                4.8710392,
+                52.3923542
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8709717,
+                52.3921577
+              ],
+              [
+                4.8709703,
+                52.3921575
+              ],
+              [
+                4.8709963,
+                52.3921013
+              ],
+              [
+                4.8711282,
+                52.3921251
+              ],
+              [
+                4.8711366,
+                52.3921266
+              ],
+              [
+                4.8711209,
+                52.3921586
+              ],
+              [
+                4.8711347,
+                52.3921609
+              ],
+              [
+                4.8711226,
+                52.3921847
+              ],
+              [
+                4.8710995,
+                52.3922346
+              ],
+              [
+                4.871099,
+                52.3922356
+              ],
+              [
+                4.8710893,
+                52.3922579
+              ],
+              [
+                4.8710749,
+                52.3922556
+              ],
+              [
+                4.8710613,
+                52.3922875
+              ],
+              [
+                4.8710612,
+                52.3922878
+              ],
+              [
+                4.8710532,
+                52.3922863
+              ],
+              [
+                4.8709209,
+                52.3922635
+              ],
+              [
+                4.8709464,
+                52.3922092
+              ],
+              [
+                4.8709478,
+                52.3922095
+              ],
+              [
+                4.8709717,
+                52.3921577
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.871172,
+                52.3920657
+              ],
+              [
+                4.8711575,
+                52.3920935
+              ],
+              [
+                4.871144,
+                52.3920915
+              ],
+              [
+                4.8711282,
+                52.3921251
+              ],
+              [
+                4.8709963,
+                52.3921013
+              ],
+              [
+                4.8710557,
+                52.3919729
+              ],
+              [
+                4.8711891,
+                52.3919961
+              ],
+              [
+                4.8711738,
+                52.392029
+              ],
+              [
+                4.8711896,
+                52.392032
+              ],
+              [
+                4.871172,
+                52.3920657
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8711891,
+                52.3919961
+              ],
+              [
+                4.8710557,
+                52.3919729
+              ],
+              [
+                4.8710814,
+                52.3919174
+              ],
+              [
+                4.8712148,
+                52.3919407
+              ],
+              [
+                4.8711891,
+                52.3919961
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8712536,
+                52.3918883
+              ],
+              [
+                4.8712433,
+                52.3919101
+              ],
+              [
+                4.8712297,
+                52.3919086
+              ],
+              [
+                4.8712148,
+                52.3919407
+              ],
+              [
+                4.8710814,
+                52.3919174
+              ],
+              [
+                4.8711427,
+                52.391785
+              ],
+              [
+                4.8712749,
+                52.39181
+              ],
+              [
+                4.8712606,
+                52.3918443
+              ],
+              [
+                4.8712732,
+                52.3918463
+              ],
+              [
+                4.8712536,
+                52.3918883
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -43.56626892089844,
+          0,
+          -56.7529182434082
+        ],
+        "max": [
+          -14.600362777709961,
+          20.493000030517578,
+          43.5690803527832
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8714863,
+          52.39217777
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 100.3219985961914,
+        "heightMetres": 20.493000030517578,
+        "depthMetres": 28.965906143188477,
+        "depthCoverage": 1.0127939210905061
+      },
+      "triangles": 8763,
+      "bytes": 124232,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0998067a0caabe2f",
+        "buildVersion": 2,
+        "bytes": 54108,
+        "triangles": 3077
+      },
+      "lod2": {
+        "sourceHash": "0998067a0caabe2f",
+        "buildVersion": 6,
+        "bytes": 13696,
+        "triangles": 598,
+        "cap": 600
+      }
     }
   }
 }

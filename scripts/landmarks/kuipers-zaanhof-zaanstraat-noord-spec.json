@@ -1,0 +1,59 @@
+{
+ "id": "kuipers-zaanhof-zaanstraat-noord",
+ "name": "Kuipers & Ingwersen flats, Zaanstraat north (Zaanhof)",
+ "heightMetres": 17,
+ "bagYear": 1918,
+ "galleryView": {
+  "theta": 4.4,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the 7 BAG panden (CC0) of Zaanstraat 337-389 with the gateway at 355-365, part of ordekaart object 14344 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, T. Kuipers & A.U. Ingwersen 1918; rijksmonument 526730), merged by block-complex-prepare.ts --complex --surface-pand --party=shell into scripts/landmarks/kuipers-zaanhof-zaanstraat-noord-footprints.json (native east/south metres, the whole complex's frame); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/kuipers-zaanhof-zaanstraat-noord-brief.md, scripts/landmarks/kuipers-zaanhof-zaanstraat-noord-inventory.json and scripts/landmarks/kuipers-zaanhof-builder.ts.",
+ "materialOverrides": {
+  "brick": "#6b5045",
+  "greyBrick": "#563c34",
+  "stone": "#cdb98f",
+  "frame": "#ecebe4",
+  "red": "#6b2c26",
+  "bronze": "#7a2e27",
+  "dark": "#2b2523",
+  "slate": "#4d5156",
+  "glass": "#3b4448"
+ },
+ "attribution": {
+  "title": "Zaanhof flats (T. Kuipers & A.U. Ingwersen, 1918): Zaanstraat 337-389 with the gateway at 355-365",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown-red brick with round-arched portieken, upright oval stair lights, steep street gables, red-brown frames with white sashes, cream lintels and gutter, a slate mansard with cream dormers and gateways through to the court. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "extraSuppressOsmIds": [
+  "passage:NL.IMBAG.Pand.0363100012066120:0",
+  "passage:NL.IMBAG.Pand.0363100012066120:1",
+  "passage:NL.IMBAG.Pand.0363100012066120:2"
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 75.0,
+   "corridor": [
+    [
+     -35.81,
+     1.89
+    ],
+    [
+     -37.15,
+     -3.13
+    ],
+    [
+     -25.71,
+     -6.2
+    ],
+    [
+     -24.36,
+     -1.18
+    ]
+   ],
+   "evidence": "the gateway at Zaanstraat 355-365 runs open through to the court (2025_10_02_08_47_34_00365, Gemeente Amsterdam panoramas, CC BY 4.0: the court and its lamp seen through the arch)"
+  }
+ ]
+}

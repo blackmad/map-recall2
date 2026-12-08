@@ -11360,6 +11360,51 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-spaarndammerdijk": {
+      "updatedAt": "2026-12-08T18:45:07.566Z",
+      "version": "913a16a3b474d484",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-spaarndammerdijk.lod1": {
+      "updatedAt": "2026-12-08T18:45:28.659Z",
+      "version": "bb2bb6134ccd7a76",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-spaarndammerdijk.lod2": {
+      "updatedAt": "2026-12-08T18:45:30.227Z",
+      "version": "6766253c8ad3156b",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-zaanstraat-noord": {
+      "updatedAt": "2026-12-08T18:45:07.666Z",
+      "version": "0998067a0caabe2f",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-zaanstraat-noord.lod1": {
+      "updatedAt": "2026-12-08T18:45:28.701Z",
+      "version": "30c2fcf82f4c07d7",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-zaanstraat-noord.lod2": {
+      "updatedAt": "2026-12-08T18:45:30.809Z",
+      "version": "81752b3f70afcc19",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-zaanstraat-zuid": {
+      "updatedAt": "2026-12-08T18:45:07.740Z",
+      "version": "c7736d0e94c5e14c",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-zaanstraat-zuid.lod1": {
+      "updatedAt": "2026-12-08T18:45:28.594Z",
+      "version": "dd0af331d1c0cede",
+      "dateSource": "asset-update"
+    },
+    "kuipers-zaanhof-zaanstraat-zuid.lod2": {
+      "updatedAt": "2026-12-08T18:45:29.288Z",
+      "version": "7f344c00a241d4bd",
+      "dateSource": "asset-update"
     }
   }
 }

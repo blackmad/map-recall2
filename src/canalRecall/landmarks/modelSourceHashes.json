@@ -1,5 +1,5 @@
 {
-  "toolchain": "a96700a51e44c0bb4533a1b788e0952b709e038d26714a75548029e230ee330c",
+  "toolchain": "7b433adb8930d9c52910d3714910939ebdb68d5323d75f1a362a8790118f1322",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -390,6 +390,9 @@
     "kuipers-talmastraat": "5482c5803ee5bbf0756cf35b00f8841d99d32741338e04d4e84727632d95880f",
     "kuipers-vaartstraat": "bb38dc2adccdbee5449be7a44910640f4c76744b605d65239554ccc3d8c4ad24",
     "kuipers-vlietstraat": "78a534ebd884011c9e7aab1a88879c8d09c45b0515b7ce3b479412c5ec57aada",
+    "kuipers-zaanhof-spaarndammerdijk": "c9eb92895d59583a60b35971a2ce690977f7dd0dd7310499d9dc59700f786157",
+    "kuipers-zaanhof-zaanstraat-noord": "efbdef40c1a6355da6ef387af00bd83dffec86e16efecc5b2814d46efe4b71b2",
+    "kuipers-zaanhof-zaanstraat-zuid": "3bf2b99f7ec2f90a7a547ca5cf4496501983b644d353f3e1160f37d4b6260633",
     "kweekschool-machinisten": "6481da1c0d30a00512aa1fd1608b4e3f2e5d8ff03b8529e22260ca3942b95d55",
     "kweekschool-zeevaart": "17a6beb289c10d1513c7627a68399b0f422944ac19da6af2dc9fae02ecb6a18c",
     "lab111": "3797448953d29a3918a1616e532be7af18abd0b594e1af6dcbb3f2aed64e1a4d",
