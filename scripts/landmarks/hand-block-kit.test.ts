@@ -732,3 +732,66 @@ test('inZaanhofCourt: the gardens are court; the Zaanstraat and the Spaarndammer
   assert.equal(inZaanhofCourt(-20, -50), true);
   assert.equal(inZaanhofCourt(80, -50), false);
 });
+
+// ---- pointed-arch heads (lane gap-fronts3-20261208, Roodenburgh's portieken) ----------------------------------------
+import {pointedArc, pointedHead} from './hand-block-kit';
+
+test('pointedArc: two arcs from the springs meeting at the apex on the axis, symmetric, rising monotonically', () => {
+  const {left, right} = pointedArc(2.5, 1.1, 2.75, 6);
+  assert.equal(left.length, 7);
+  assert.deepEqual(left[0].map(v => +v.toFixed(6)), [-1.25, 1.1]);
+  assert.deepEqual(right[6].map(v => +v.toFixed(6)), [1.25, 1.1]);
+  assert.deepEqual(left[6].map(v => +v.toFixed(6)), [0, 2.75]);
+  for (let i = 1; i < left.length; i++) assert.ok(left[i][1] > left[i - 1][1] && left[i][0] > left[i - 1][0]);
+  for (const [k, p] of left.entries()) assert.ok(Math.abs(p[0] + right[6 - k][0]) < 1e-9 && Math.abs(p[1] - right[6 - k][1]) < 1e-9);
+  // the arc bulges out of the chord from foot to apex (a pointed arch, not a gable)
+  const mid = left[3], chordY = 1.1 + (mid[0] + 1.25) / 1.25 * 1.65;
+  assert.ok(mid[1] > chordY + 0.05);
+  // a drop arch (rise under w/2) still meets on the axis; an extrados (grow) springs outside the opening
+  assert.ok(Math.abs(pointedArc(3, 0, 1.2).left[6][0]) < 1e-9);
+  const ext = pointedArc(2.5, 1.1, 2.75, 6, 0.25);
+  assert.ok(Math.abs(ext.left[0][0] + 1.5) < 1e-9 && ext.left[6][1] > 2.75 + 0.25);
+});
+
+test('pointedHead: spandrels face out, the soffit faces down into the opening, the ring stands proud', () => {
+  const adds: {c: string; p: number[]}[] = [];
+  const b = {add: (g: {getAttribute: (n: string) => {array: ArrayLike<number>}}, c: string) => adds.push({c, p: Array.from(g.getAttribute('position').array)})} as unknown as BuildingTools;
+  // frame: t along +x, y up, wall normal +z
+  const F = {f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 10};
+  pointedHead(b, F, 5, 2.5, 1.1, 2.75, 1.1, 'brick', 'stone', {spring: 1.1, ring: {th: 0.25, out: 0.06, c: 'ochre'}});
+  const normals = (p: number[]) => { const out: number[][] = []; for (let i = 0; i < p.length; i += 9) {
+    const u = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]], v = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]];
+    out.push([u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]); } return out; };
+  const [spandrel, soffit, ring] = adds;
+  assert.deepEqual(adds.map(a => a.c), ['brick', 'stone', 'ochre']);
+  assert.ok(normals(spandrel.p).every(n => n[2] > 0), 'spandrels face out of the wall');
+  // the spandrels fill between the arch and the opening's top corners only: nothing below the spring
+  for (let i = 1; i < spandrel.p.length; i += 3) assert.ok(spandrel.p[i] >= 1.1 - 1e-5 && spandrel.p[i] <= 2.75 + 1e-5);
+  assert.ok(normals(soffit.p).every(n => n[1] < 1e-9), 'the soffit faces down');
+  for (let i = 2; i < soffit.p.length; i += 3) assert.ok(soffit.p[i] <= 0.002 + 1e-5 && soffit.p[i] >= -1.1 - 1e-5);
+  assert.ok(ring.p.some((v, i) => i % 3 === 2 && Math.abs(v - 0.06) < 1e-5));
+});
+
+test('Win.across: an opening on a wall-piece seam runs to the seam on both pieces (no pier left between them)', () => {
+  const h = 8, wall = (a: number[], b: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], h, b[1]], [a[0], h, a[1]]]]});
+  const src = {nativeRing: [[0, 0], [12, 0], [12, 6], [0, 6]], surfaces: [
+    wall([0, 0], [6, 0]), wall([6, 0], [12, 0]), wall([12, 0], [12, 6]), wall([12, 6], [0, 6]), wall([0, 6], [0, 0]),
+    {type: 'RoofSurface', rings: [[[0, h, 0], [0, h, 6], [12, h, 6], [12, h, 0]]]},
+  ]} as unknown as Src;
+  /** brick area in the front plane z = 0 */
+  const frontBrick = (across: boolean) => {
+    const adds: {c: string; p: number[]}[] = [];
+    const b = new Proxy({}, {get: () => (g: {getAttribute?: (n: string) => {array: ArrayLike<number>}}, c: string) => { const p = g?.getAttribute?.('position')?.array; if (p) adds.push({c, p: Array.from(p)}); }}) as unknown as BuildingTools;
+    buildHandBlock(b, {src, wall: 'brick', roof: 'slate', ledge: 'concrete', setbackAbove: 99, plain: () => true,
+      fronts: [{tag: 'f', a: [12, 0], b: [0, 0], n: [0, -1], segs: [{s: [0, 12], bands: [[99, 'brick']], wins: [{s: 6, w: 2, y: [0.5, 2.5], o: {depth: 0.3, back: 'dark', edge: 0}, across}]}]}]});
+    let area = 0;
+    for (const {c, p} of adds) if (c === 'brick') for (let i = 0; i < p.length; i += 9) {
+      if ([p[i + 2], p[i + 5], p[i + 8]].some(z => Math.abs(z) > 1e-4)) continue;
+      area += Math.abs((p[i + 3] - p[i]) * (p[i + 7] - p[i + 1]) - (p[i + 6] - p[i]) * (p[i + 4] - p[i + 1])) / 2;
+    }
+    return area;
+  };
+  // without: two 0.92 m halves (8 cm off each piece end); with: the whole 2 m opening
+  assert.ok(Math.abs(frontBrick(false) - (96 - 2 * 2 * 0.92)) < 1e-3, `${frontBrick(false)}`);
+  assert.ok(Math.abs(frontBrick(true) - (96 - 2 * 2)) < 1e-3, `${frontBrick(true)}`);
+});

@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab} from './nearbar-kit';
 import {addPolys, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {boxBand, buildHandBlock, chevronOutline, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {boxBand, buildHandBlock, chevronOutline, pointedArc, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import type {Shell} from './harmoniehof-builder';
 import {roofAt} from './harmoniehof-flats-builder';
 import {weldTJunctions} from './canal-front-kit';
@@ -155,8 +155,9 @@ function travWins(z: Zone): Win[] {
       if (french) out.push({s, w: 1.25, y: Y.g, o: CASE(Y.g[1] - Y.g[0])});
     }
   }
-  // the portieken: a deep opening onto the wooden doors (the pointed head is closed by brick shoulders in extra)
-  for (const p of at) out.push({s: p, w: 2.5, y: [0.12, 2.75], o: {depth: 1.1, edge: 0, back: C.dark, reveal: C.brick}});
+  // the portieken: a deep pointed-arch opening onto the wooden doors under a rowlock ring
+  for (const p of at) out.push({s: p, w: PORTIEK.w, y: PORTIEK.y, o: {depth: 1.1, edge: 0, back: C.dark, reveal: C.brick},
+    head: {spring: PORTIEK.spring, ring: {th: PORTIEK.ring, out: 0.06, c: C.brick}}});
   return out;
 }
 function zoneWins(z: Zone, top: number): Win[] {
@@ -228,16 +229,22 @@ function stoneBands(b: BuildingTools, F: FR, s0: number, s1: number, holes: [num
   // each run on the plane of the wall piece under its middle (3DBAG's pieces stand a few cm apart along a line)
   for (const [a, c] of runs) for (const y of ys) ledgeStrip(b, (off ? shifted(F, off((a + c) / 2)) : F).f, (a + c) / 2, y, c - a, h, 0.05, C.stone, 0);
 }
-/** The pointed portiek head: brick shoulders closing the rectangular opening's top corners, a proud brick ring along them,
- * stone blocks at the jamb feet (the register's portieken met geknikte dagkanten). */
+/** The portiek's pointed arch (the register's portieken met geknikte dagkanten; crop w01-269 of the oost brief: 2.5 m wide,
+ * springing ~1.0 m over the step, apex ~2.6 m): the kit's pointed head with a rowlock ring, cut 1.1 m deep onto the doors. */
+const PORTIEK = {w: 2.5, y: [0.12, 2.75] as [number, number], spring: 1.1, ring: 0.24};
+/** The portiek's trim on the wall: the grey stone dashes radiating from the ring (one over the apex, one on each haunch),
+ * striped stone blocks at the jamb feet, the wooden doors at the back. */
 function portiek(b: BuildingTools, F: FR, p: number) {
-  const hw = 1.25, spring = 1.75, apex = 2.75, d = 0.08;
-  addPolys(b, F.f, [{pts: [[p - hw, spring, 0.002], [p, apex, 0.002], [p - hw, apex, 0.002]]}, {pts: [[p + hw, apex, 0.002], [p, apex, 0.002], [p + hw, spring, 0.002]]}], C.brick);
+  const hw = PORTIEK.w / 2, {left} = pointedArc(PORTIEK.w, PORTIEK.spring, PORTIEK.y[1], 6, PORTIEK.ring);
+  const h = PORTIEK.y[1] - PORTIEK.spring, c = (h * h - hw * hw) / (2 * hw);
+  const dash = (x: number, y: number, ux: number, uy: number, len = 0.55, hwd = 0.05, d = 0.05) => {
+    const nx = -uy * hwd, ny = ux * hwd, q: V3[] = [[x - nx, y - ny, d], [x + ux * len - nx, y + uy * len - ny, d], [x + ux * len + nx, y + uy * len + ny, d], [x + nx, y + ny, d]];
+    both(b, F, q, C.stone);
+  };
+  dash(p, left[6][1], 0, 1, 0.55, 0.05, 0.15);
   for (const e of [-1, 1]) {
-    const A: [number, number][] = [[p + e * (hw + 0.3), spring - 0.12], [p, apex + 0.36], [p, apex], [p + e * hw, spring]];
-    both(b, F, A.map(([x, y]) => [x, y, d]) as V3[], C.brick);
-    both(b, F, [[A[0][0], A[0][1], 0], [A[1][0], A[1][1], 0], [A[1][0], A[1][1], d], [A[0][0], A[0][1], d]], C.brick);
-    both(b, F, [[A[3][0], A[3][1], d], [A[2][0], A[2][1], d], [A[2][0], A[2][1], 0], [A[3][0], A[3][1], 0]], C.brick);
+    const [x, y] = left[3], L = Math.hypot(x - c, y - PORTIEK.spring);
+    dash(p + e * x, y, e * (x - c) / L, (y - PORTIEK.spring) / L);
     slab(b, F.f, p + e * (hw + 0.22), 0, 0.45, 0.42, 0.3, C.stone, 0);
     slab(b, F.f, p + e * (hw + 0.22), 0.42, 0.38, 0.14, 0.18, C.stone, 0);
   }

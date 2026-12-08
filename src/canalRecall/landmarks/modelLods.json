@@ -9087,15 +9087,15 @@
   }
  },
  "peters-hesperiden": {
-  "sourceHash": "8464bd6e3d297d10",
+  "sourceHash": "4fea85aeb369c037",
   "buildVersion": 2,
-  "bytes": 58044,
-  "triangles": 3379,
+  "bytes": 58916,
+  "triangles": 3440,
   "lod2": {
-   "sourceHash": "8464bd6e3d297d10",
+   "sourceHash": "4fea85aeb369c037",
    "buildVersion": 6,
-   "bytes": 14136,
-   "triangles": 599,
+   "bytes": 14016,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -9641,40 +9641,40 @@
   }
  },
  "roodenburgh-legmeerstraat-west": {
-  "sourceHash": "6d8a3dc57a8388b0",
+  "sourceHash": "bec6b960596c1373",
   "buildVersion": 2,
-  "bytes": 126540,
-  "triangles": 9286,
+  "bytes": 126480,
+  "triangles": 9262,
   "lod2": {
-   "sourceHash": "6d8a3dc57a8388b0",
+   "sourceHash": "bec6b960596c1373",
    "buildVersion": 6,
-   "bytes": 15388,
-   "triangles": 571,
+   "bytes": 16624,
+   "triangles": 592,
    "cap": 600
   }
  },
  "roodenburgh-legmeerstraat-oost": {
-  "sourceHash": "5295347534561382",
+  "sourceHash": "be2d3c8dd4020db2",
   "buildVersion": 2,
-  "bytes": 131120,
-  "triangles": 9568,
+  "bytes": 131060,
+  "triangles": 9550,
   "lod2": {
-   "sourceHash": "5295347534561382",
+   "sourceHash": "be2d3c8dd4020db2",
    "buildVersion": 6,
-   "bytes": 14840,
-   "triangles": 562,
+   "bytes": 14540,
+   "triangles": 572,
    "cap": 600
   }
  },
  "kuipers-zaanhof-zaanstraat-zuid": {
-  "sourceHash": "c7736d0e94c5e14c",
+  "sourceHash": "4b94e3cb05986cfd",
   "buildVersion": 2,
-  "bytes": 60616,
-  "triangles": 3476,
+  "bytes": 60644,
+  "triangles": 3480,
   "lod2": {
-   "sourceHash": "c7736d0e94c5e14c",
+   "sourceHash": "4b94e3cb05986cfd",
    "buildVersion": 6,
-   "bytes": 14192,
+   "bytes": 14164,
    "triangles": 599,
    "cap": 600
   }
@@ -9693,14 +9693,14 @@
   }
  },
  "kuipers-zaanhof-zaanstraat-noord": {
-  "sourceHash": "c7aee30e0bae15f4",
+  "sourceHash": "c6788ac8097f1962",
   "buildVersion": 2,
-  "bytes": 59472,
-  "triangles": 3473,
+  "bytes": 59672,
+  "triangles": 3490,
   "lod2": {
-   "sourceHash": "c7aee30e0bae15f4",
+   "sourceHash": "c6788ac8097f1962",
    "buildVersion": 6,
-   "bytes": 13512,
+   "bytes": 13480,
    "triangles": 600,
    "cap": 600
   }
