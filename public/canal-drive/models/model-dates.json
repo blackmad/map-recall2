@@ -10985,6 +10985,21 @@
       "updatedAt": "2026-12-08T02:24:22.527Z",
       "version": "59b2885546e32247",
       "dateSource": "asset-update"
+    },
+    "staal-pythagoras-noord": {
+      "updatedAt": "2026-12-08T03:17:03.535Z",
+      "version": "15057c43f11df1fc",
+      "dateSource": "asset-update"
+    },
+    "staal-pythagoras-zuid": {
+      "updatedAt": "2026-12-08T03:17:03.688Z",
+      "version": "73a71baf9b5873ac",
+      "dateSource": "asset-update"
+    },
+    "staal-copernicus": {
+      "updatedAt": "2026-12-08T03:17:03.752Z",
+      "version": "b6e1e1dd7abc5952",
+      "dateSource": "asset-update"
     }
   }
 }
