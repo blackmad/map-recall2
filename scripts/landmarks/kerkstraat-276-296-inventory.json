@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-276-296",
+ "pand": "0363100012179299",
+ "brief": "scripts/landmarks/kerkstraat-276-296-brief.md",
+ "signature": [
+  "ks290_296_klok_spout_gables",
+  "ks284_288_grey_quoin_cornices",
+  "ks276_280_twin_klok_oculi_gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 45.9,
+   "centre": [
+    4.8938785,
+    52.3626435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01234",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks290_296_klok_spout_gables",
+     "kind": "crest",
+     "where": "Kerkstraat 290-296 (s 0..16.94)",
+     "approxSizeM": [
+      16.9,
+      13.7
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/kerkstraat-276-296/spans/N_0_s0-15.jpg",
+     "how": "scrolled brown-brick klokgevels #296 and #292 alternating with charcoal cornice house #294 and spout gable #290"
+    },
+    {
+     "id": "ks284_288_grey_quoin_cornices",
+     "kind": "relief",
+     "where": "Kerkstraat 282-288 (s 16.94..32.10)",
+     "approxSizeM": [
+      15.2,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/kerkstraat-276-296/spans/N_1_s15-31.jpg",
+     "how": "silver-grey painted pedimented spout gable #288 beside quoin-banded #286, dormer cornice house #284 and charcoal #282"
+    },
+    {
+     "id": "ks276_280_twin_klok_oculi_gable",
+     "kind": "crest",
+     "where": "Kerkstraat 276-280 (s 32.10..45.94)",
+     "approxSizeM": [
+      13.8,
+      12.6
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/kerkstraat-276-296/spans/N_2_s31-46.jpg",
+     "how": "paired twin brown-brick klokgevels #278-#280 beside wide charcoal 3-bay spout gable #276 with twin round oculi and cream shopfront"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 6.4,
+   "centre": [
+    4.893787,
+    52.362542
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01239",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_276_296_w02_283_view",
+     "kind": "other",
+     "where": "Side or return view (w02-283, bearing 283deg)",
+     "approxSizeM": [
+      6.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01239",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w03-104",
+   "bearing": 104,
+   "lengthM": 6.3,
+   "centre": [
+    4.8938415,
+    52.3625345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01228",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_276_296_w03_104_view",
+     "kind": "other",
+     "where": "Side or return view (w03-104, bearing 104deg)",
+     "approxSizeM": [
+      6.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01228",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 6.2,
+   "centre": [
+    4.8935385,
+    52.362529
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 5.5,
+   "centre": [
+    4.8939385,
+    52.3625505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-194",
+   "bearing": 194,
+   "lengthM": 4.9,
+   "centre": [
+    4.894117,
+    52.362495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-193",
+   "bearing": 193,
+   "lengthM": 4.5,
+   "centre": [
+    4.8940605,
+    52.3625335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-103",
+   "bearing": 103,
+   "lengthM": 4.3,
+   "centre": [
+    4.89359,
+    52.362542
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01231",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_276_296_w08_103_view",
+     "kind": "other",
+     "where": "Side or return view (w08-103, bearing 103deg)",
+     "approxSizeM": [
+      4.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01231",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

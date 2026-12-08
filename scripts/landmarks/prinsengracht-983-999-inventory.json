@@ -1,0 +1,303 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-983-999",
+ "pand": "0363100012167481",
+ "brief": "scripts/landmarks/prinsengracht-983-999-brief.md",
+ "signature": [
+  "pg983_985_charcoal_pilastered_portals",
+  "pg991_995_klok_spout_gables_stoops",
+  "pg999_warehouse_stacked_shutters"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 26,
+   "centre": [
+    4.893687,
+    52.362236
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01544",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_983_999_w01_103_view",
+     "kind": "other",
+     "where": "Side or return view (w01-103, bearing 103deg)",
+     "approxSizeM": [
+      26,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01544",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 22.9,
+   "centre": [
+    4.8935417,
+    52.3622488
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01546",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_983_999_w02_103_view",
+     "kind": "other",
+     "where": "Side or return view (w02-103, bearing 103deg)",
+     "approxSizeM": [
+      22.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01546",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 22.7,
+   "centre": [
+    4.8933405,
+    52.362164
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000799",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg983_985_charcoal_pilastered_portals",
+     "kind": "relief",
+     "where": "Prinsengracht 983-2 & 985 (s 0..12.56)",
+     "approxSizeM": [
+      12.6,
+      11.7
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-983-999/spans/S_0_s0-14.jpg",
+     "how": "dark charcoal & slate-grey brick 3-bay houses with white pilastered entrances, oval wheel fanlights and bracketed console cornices"
+    },
+    {
+     "id": "pg991_995_klok_spout_gables_stoops",
+     "kind": "crest",
+     "where": "Prinsengracht 991-997 (s 22.65..44.10)",
+     "approxSizeM": [
+      21.5,
+      14.7
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-983-999/spans/S_2_s28-41.jpg",
+     "how": "klokgevels #991 and #993 with sandstone scrolls, wide spout gable #995B, dark charcoal #997 and projecting 3DBAG stoops"
+    },
+    {
+     "id": "pg999_warehouse_stacked_shutters",
+     "kind": "window-shape",
+     "where": "Prinsengracht 999 & 999A (s 44.10..55.25)",
+     "approxSizeM": [
+      11.2,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-983-999/spans/S_3_s41-55.jpg",
+     "how": "pointed brick warehouse gable with 4 tiers of stacked arched loading shutters (opened reddish-brown lower leaves), hoist beam and right klokgevel #999A"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 17.2,
+   "centre": [
+    4.8935326,
+    52.3622237
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01555",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_983_999_w04_283_view",
+     "kind": "other",
+     "where": "Side or return view (w04-283, bearing 283deg)",
+     "approxSizeM": [
+      17.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01555",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 12,
+   "centre": [
+    4.893522,
+    52.3623015
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002925_pano_0007_000115",
+   "capturedAt": "2023-01-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_983_999_w05_283_view",
+     "kind": "other",
+     "where": "Side or return view (w05-283, bearing 283deg)",
+     "approxSizeM": [
+      12,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002925_pano_0007_000115",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 10.8,
+   "centre": [
+    4.8936405,
+    52.3623125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01555",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_983_999_w06_283_view",
+     "kind": "other",
+     "where": "Side or return view (w06-283, bearing 283deg)",
+     "approxSizeM": [
+      10.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01555",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w07-12",
+   "bearing": 12,
+   "lengthM": 8,
+   "centre": [
+    4.8932965,
+    52.3623475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-17",
+   "bearing": 17,
+   "lengthM": 7.2,
+   "centre": [
+    4.8933925,
+    52.3622975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-194",
+   "bearing": 194,
+   "lengthM": 6.9,
+   "centre": [
+    4.893574,
+    52.362132
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01550",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_983_999_w09_194_view",
+     "kind": "other",
+     "where": "Side or return view (w09-194, bearing 194deg)",
+     "approxSizeM": [
+      6.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01550",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w10-12",
+   "bearing": 12,
+   "lengthM": 6.5,
+   "centre": [
+    4.8936155,
+    52.362232
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-12",
+   "bearing": 12,
+   "lengthM": 4.9,
+   "centre": [
+    4.8934674,
+    52.3622535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-14",
+   "bearing": 14,
+   "lengthM": 4.9,
+   "centre": [
+    4.8936931,
+    52.362355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

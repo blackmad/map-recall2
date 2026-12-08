@@ -1,0 +1,207 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1021-1047",
+ "pand": "0363100012179697",
+ "brief": "scripts/landmarks/prinsengracht-1021-1047-brief.md",
+ "signature": [
+  "pg1023_1025_shared_stoop_halsgevel",
+  "pg1029_vergulde_silvere_arend_warehouses",
+  "pg1037_1047_hals_klokgevel_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 30.6,
+   "centre": [
+    4.895449,
+    52.362017
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01993",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_1021_1047_w01_103_view",
+     "kind": "other",
+     "where": "Side or return view (w01-103, bearing 103deg)",
+     "approxSizeM": [
+      30.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_01993",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 27.6,
+   "centre": [
+    4.8952025,
+    52.36191
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000827",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg1023_1025_shared_stoop_halsgevel",
+     "kind": "crest",
+     "where": "Prinsengracht 1021-1025 (s 0..14.25)",
+     "approxSizeM": [
+      14.3,
+      17.1
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-1021-1047/spans/S_0_s0-16.jpg",
+     "how": "brown-brick cornice houses #1021-#1023 sharing classical double white door portal & stoop with floral-scrolled halsgevel #1025"
+    },
+    {
+     "id": "pg1029_vergulde_silvere_arend_warehouses",
+     "kind": "window-shape",
+     "where": "Prinsengracht 1029A (s 15.01..37.51)",
+     "approxSizeM": [
+      22.5,
+      18.3
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-1021-1047/spans/S_1_s16-32.jpg",
+     "how": "De Vergulde & De Silvere Arend warehouses with stacked open terracotta and white wooden shutters, flanked by residential brick bays and hoist dormers"
+    },
+    {
+     "id": "pg1037_1047_hals_klokgevel_row",
+     "kind": "crest",
+     "where": "Prinsengracht 1037-1047 (s 37.51..64.11)",
+     "approxSizeM": [
+      26.6,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-1021-1047/spans/S_3_s48-64.jpg",
+     "how": "charcoal halsgevels #1037-#1039, brick halsgevels #1041 & #1045, deep bracketed cornice house #1043 and corner klokgevel #1047"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 24.1,
+   "centre": [
+    4.8950445,
+    52.3620425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01536",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_1021_1047_w03_283_view",
+     "kind": "other",
+     "where": "Side or return view (w03-283, bearing 283deg)",
+     "approxSizeM": [
+      24.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01536",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 16.8,
+   "centre": [
+    4.895204,
+    52.3621315
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 8.9,
+   "centre": [
+    4.8953385,
+    52.362154
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-13",
+   "bearing": 13,
+   "lengthM": 6.3,
+   "centre": [
+    4.895398,
+    52.362187
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01211",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_1021_1047_w06_13_view",
+     "kind": "other",
+     "where": "Side or return view (w06-13, bearing 13deg)",
+     "approxSizeM": [
+      6.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01211",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w07-14",
+   "bearing": 14,
+   "lengthM": 4.4,
+   "centre": [
+    4.8954667,
+    52.3621555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01984",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_1021_1047_w07_14_view",
+     "kind": "other",
+     "where": "Side or return view (w07-14, bearing 14deg)",
+     "approxSizeM": [
+      4.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_01984",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

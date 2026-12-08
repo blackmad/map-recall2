@@ -1,0 +1,27 @@
+{
+ "id": "kerkstraat-298-326",
+ "name": "Kerkstraat 298-326",
+ "heightMetres": 18.9,
+ "bagYear": 1750,
+ "galleryView": {
+  "yawDeg": 13,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6a4f43",
+  "red": "#87483b",
+  "greyBrick": "#2d3033",
+  "stone": "#e4dfd2",
+  "concrete": "#736e64",
+  "frame": "#efeee8",
+  "dark": "#202426",
+  "bronze": "#473326",
+  "ochre": "#7b7468",
+  "slate": "#43464a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179252..0363100012179946 (Kerkstraat 298-326, 11 panden); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-298-326-brief.md & kerkstraat-298-326-inventory.json.",
+ "attribution": {
+  "title": "Kerkstraat 298-326",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten Kerkstraat 298-326"
+ }
+}

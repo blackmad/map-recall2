@@ -1,0 +1,27 @@
+{
+ "id": "prinsengracht-1021-1047",
+ "name": "Prinsengracht 1021-1047",
+ "heightMetres": 19.4,
+ "bagYear": 1750,
+ "galleryView": {
+  "yawDeg": 193,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674b3f",
+  "red": "#8d4939",
+  "greyBrick": "#303337",
+  "stone": "#e6e1d3",
+  "concrete": "#8e908c",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473326",
+  "ochre": "#8a4837",
+  "slate": "#45484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179697..0363100012180115 (Prinsengracht 1021-1047, 10 panden including De Vergulde & De Silvere Arend); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/prinsengracht-1021-1047-brief.md & prinsengracht-1021-1047-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 1021-1047",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten De Vergulde & De Silvere Arend (Prinsengracht 1029-1035)"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-115-137",
+ "pand": "0363100012180191",
+ "brief": "scripts/landmarks/vijzelstraat-115-137-brief.md",
+ "signature": [
+  "vz115_modern_ribbon_brick",
+  "vz121_row_klok_step_gables_erker",
+  "vz137_charcoal_corner_keystones_cornice",
+  "pg959_twin_halsgevels_pediments"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 24.8,
+   "centre": [4.892078, 52.362608],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00307",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz115_modern_ribbon_brick",
+     "kind": "window-shape",
+     "where": "Vijzelstraat 115-1 (s 5.85..18.03)",
+     "approxSizeM": [12.2, 17.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00286",
+     "how": "5-storey brown-grey brick modern block over cream stone ground piers with 4 continuous horizontal ribbon window bands and broad white overhanging eaves"
+    },
+    {
+     "id": "vz121_row_klok_step_gables_erker",
+     "kind": "crest",
+     "where": "Vijzelstraat 121A-131 (s 18.03..47.37)",
+     "approxSizeM": [29.3, 16.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00307",
+     "how": "five historic houses merged into #121A: yellow-brick pierced parapet, brown stepped gable with hoist beam, dormer townhouse, keystoned 3-bay brick house with plaque, tall twin-loft cornice house and canted 2-storey bay house"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 23.1,
+   "centre": [4.8923724, 52.3625755],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 20.4,
+   "centre": [4.892263, 52.362697],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01255",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks240_charcoal_row_white_house",
+     "kind": "other",
+     "where": "Kerkstraat 240-244 N front (s 0..29.89)",
+     "approxSizeM": [29.9, 12.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01252",
+     "how": "white-plastered 3-bay #244 with bracketed cornice beside dark charcoal brick Kerkstraat 240-H row with continuous white cornice and right walnut shopfront"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 17.7,
+   "centre": [4.89213, 52.362327],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00162",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz137_charcoal_corner_keystones_cornice",
+     "kind": "relief",
+     "where": "Vijzelstraat 137 SW corner (W s 54.2..60.2 & S s 0..18.3)",
+     "approxSizeM": [24.3, 14.0],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15_Sphere_00167",
+     "how": "dark charcoal brick corner building with cream shopfront, white keystones over sashes, deep white dentil cornice and slate mansard dormers"
+    }
+   ]
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 13.5,
+   "centre": [4.8920095, 52.362417],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00295",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz133_neck_gable_shopfront",
+     "kind": "crest",
+     "where": "Vijzelstraat 133 (s 47.37..54.20)",
+     "approxSizeM": [6.8, 13.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00295",
+     "how": "brown-brick 5-bay house over dark charcoal shopfront with left sandstone-trimmed neck gable and hoist beam"
+    }
+   ]
+  },
+  {
+   "tag": "w06-193",
+   "bearing": 193,
+   "lengthM": 12.5,
+   "centre": [4.8923653, 52.362296],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000785",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg959_twin_halsgevels_pediments",
+     "kind": "crest",
+     "where": "Prinsengracht 959A (#959-961, S s 18.29..30.82)",
+     "approxSizeM": [12.5, 13.8],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001180",
+     "how": "twin 3-bay brown-brick halsgevels with sandstone scroll cheeks, arched pediments, hoist beams, central gable stone and raised outer stoops"
+    }
+   ]
+  },
+  {
+   "tag": "w07-103",
+   "bearing": 103,
+   "lengthM": 6.4,
+   "centre": [4.8923785, 52.362439],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01563",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-12",
+   "bearing": 12,
+   "lengthM": 6,
+   "centre": [4.8924001, 52.3623915],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000775",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-282",
+   "bearing": 282,
+   "lengthM": 5.9,
+   "centre": [4.892424, 52.362435],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00304",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-13",
+   "bearing": 13,
+   "lengthM": 5.7,
+   "centre": [4.892474, 52.3624555],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000774",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

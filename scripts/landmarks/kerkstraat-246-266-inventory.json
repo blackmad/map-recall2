@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-246-266",
+ "pand": "0363100012180090",
+ "brief": "scripts/landmarks/kerkstraat-246-266-brief.md",
+ "signature": [
+  "ks266_wide_depot_shopfront",
+  "ks252_stepped_gable_arches",
+  "ks246_250_charcoal_keystones"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 23.1,
+   "centre": [
+    4.8933835,
+    52.36271
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01239",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks266_wide_depot_shopfront",
+     "kind": "window-shape",
+     "where": "Kerkstraat 260-266 (s 0..26.57)",
+     "approxSizeM": [
+      26.6,
+      14.1
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/kerkstraat-246-266/spans/N_0_s0-16.jpg",
+     "how": "wide 6-bay brown-brick depot #266 over grey stone garage piers beside #264 and white-plastered #260"
+    },
+    {
+     "id": "ks252_stepped_gable_arches",
+     "kind": "crest",
+     "where": "Kerkstraat 252-256 (s 27.28..42.36)",
+     "approxSizeM": [
+      15.1,
+      16.2
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/kerkstraat-246-266/spans/N_2_s33-49.jpg",
+     "how": "5-bay cornice house #256 beside red-brown brick stepped gable (trapgevel) #252 with arched corbel frieze"
+    },
+    {
+     "id": "ks246_250_charcoal_keystones",
+     "kind": "relief",
+     "where": "Kerkstraat 246-250 (s 42.36..65.72)",
+     "approxSizeM": [
+      23.4,
+      15.2
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/kerkstraat-246-266/spans/N_3_s49-66.jpg",
+     "how": "dark charcoal 3-bay houses #246B-#250 with crisp white keystones, stringcourses, pedimented hoist dormer and west #246-H"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 20.1,
+   "centre": [
+    4.893316,
+    52.36257
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001666_pano_0000_001639",
+   "capturedAt": "2020-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_246_266_w02_283_view",
+     "kind": "other",
+     "where": "Side or return view (w02-283, bearing 283deg)",
+     "approxSizeM": [
+      20.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001666_pano_0000_001639",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 13.1,
+   "centre": [
+    4.893197,
+    52.3626755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01246",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_246_266_w03_283_view",
+     "kind": "other",
+     "where": "Side or return view (w03-283, bearing 283deg)",
+     "approxSizeM": [
+      13.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01246",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 5.1,
+   "centre": [
+    4.8933144,
+    52.3626385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01235",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_246_266_w04_103_view",
+     "kind": "other",
+     "where": "Side or return view (w04-103, bearing 103deg)",
+     "approxSizeM": [
+      5.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01235",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 4.5,
+   "centre": [
+    4.8932735,
+    52.3626205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-192",
+   "bearing": 192,
+   "lengthM": 4.3,
+   "centre": [
+    4.8933145,
+    52.362478
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-192",
+   "bearing": 192,
+   "lengthM": 4.3,
+   "centre": [
+    4.8934344,
+    52.362462
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-103",
+   "bearing": 103,
+   "lengthM": 4.2,
+   "centre": [
+    4.8932155,
+    52.3626315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01236",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_246_266_w08_103_view",
+     "kind": "other",
+     "where": "Side or return view (w08-103, bearing 103deg)",
+     "approxSizeM": [
+      4.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01236",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w09-193",
+   "bearing": 193,
+   "lengthM": 4.1,
+   "centre": [
+    4.8933635,
+    52.362439
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01555",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kerkstraat_246_266_w09_193_view",
+     "kind": "other",
+     "where": "Side or return view (w09-193, bearing 193deg)",
+     "approxSizeM": [
+      4.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01555",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

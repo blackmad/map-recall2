@@ -1,0 +1,27 @@
+{
+ "id": "prinsengracht-983-999",
+ "name": "Prinsengracht 983-999",
+ "heightMetres": 18.1,
+ "bagYear": 1790,
+ "galleryView": {
+  "yawDeg": 193,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6b4d40",
+  "red": "#88473b",
+  "greyBrick": "#2d3034",
+  "stone": "#e4dfd1",
+  "concrete": "#8c8e8a",
+  "frame": "#efeee8",
+  "dark": "#1f2224",
+  "bronze": "#463225",
+  "ochre": "#8b4938",
+  "slate": "#45484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012167481..0363100012168453 (Prinsengracht 983-999, 9 panden); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/prinsengracht-983-999-brief.md & prinsengracht-983-999-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 983-999",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten Prinsengracht 983-999"
+ }
+}
