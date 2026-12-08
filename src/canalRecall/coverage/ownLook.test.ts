@@ -88,13 +88,14 @@ test('extract own look: counts agree with the tiers; every thumbnail ships with 
   for (const t of Object.values(look.types)) for (const l of t.links) assert.ok(fs.existsSync(path.join(PAGE, l.href.split(/[?#]/)[0])), l.href);
 });
 
-test('extract own look regressions: Nieuw-West and Bellamy buurten have their own look, Cornelis Schuytbuurt (KD02) barely does, Driehoekbuurt (AB02) does not', { skip: !hasLook && 'extract predates the own-look tier' }, () => {
+test('extract own look regressions: Tuindorp Amstelstation and Bellamy buurten have their own look, Cornelis Schuytbuurt (KD02) barely does, Driehoekbuurt (AB02) does not', { skip: !hasLook && 'extract predates the own-look tier' }, () => {
   const { feats, items } = load();
   const by = (code: string) => feats.find(f => f.code === code)!;
-  const osdorp = by('FK05').look!;
-  assert.equal(osdorp.status, 'drawn');
-  assert.ok(osdorp.designs.length >= 2 && osdorp.share > 0.3, 'Osdorp-Zuidoost is mostly building types');
-  assert.ok(osdorp.designs.every(([f]) => Object.keys(items.look!.designs).some(k => k.startsWith(`${f}__`))), 'every family has a render');
+  // Inside the A10 ring only since 2026-12-08: Osdorp-Zuidoost (FK05) left, Tuindorp Amstelstation (MM06) stands in.
+  const tas = by('MM06').look!;
+  assert.equal(tas.status, 'drawn');
+  assert.ok(tas.designs.length >= 2 && tas.share > 0.3, 'Tuindorp Amstelstation is mostly building types');
+  assert.ok(tas.designs.every(([f]) => Object.keys(items.look!.designs).some(k => k.startsWith(`${f}__`))), 'every family has a render');
   const bellamy = feats.filter(f => f.look?.types.some(([id]) => id.startsWith('bellamy-')));
   assert.ok(bellamy.length >= 1, 'a buurt drawn by Bellamy house types');
   const kd02 = by('KD02');

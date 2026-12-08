@@ -252,7 +252,7 @@ async function main() {
     fpStatus.hidden = false;
     const filterNote = fpFilter ? ` · filter: ${RENDER_MODE_BY_ID[fpFilter].shortLabel}` : '';
     if (zoom < FP_VECTOR_ZOOM) {
-      fpStatus.textContent = `City footprint overview · zoom in for individual BAG pands${filterNote}`;
+      fpStatus.textContent = `Footprint overview · zoom in for individual BAG pands${filterNote}`;
     } else if (loadingTiles > 0) {
       fpStatus.textContent = `Loading BAG footprints (${loadedTiles}/${loadedTiles + loadingTiles} tiles)…${filterNote}`;
     } else {
