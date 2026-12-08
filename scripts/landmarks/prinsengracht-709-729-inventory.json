@@ -1,0 +1,218 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-709-729",
+ "pand": "0363100012169041",
+ "brief": "scripts/landmarks/prinsengracht-709-729-brief.md",
+ "signature": [
+  "p725-charcoal-stoops",
+  "p709-tall-mansion",
+  "p729-cornice-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-138",
+   "bearing": 138,
+   "lengthM": 25.2,
+   "centre": [4.8858271, 52.3647629],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p721-court-rear",
+     "kind": "other",
+     "where": "courtyard rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation with zoned sash grid",
+     "approxSizeM": [25.2, 14.0],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w02-228",
+   "bearing": 228,
+   "lengthM": 25.2,
+   "centre": [4.8856136, 52.364565],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02671",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p725-charcoal-stoops",
+     "kind": "other",
+     "where": "centre-south #723-#727",
+     "plan": "modelled",
+     "how": "Dark charcoal and brown brick canal houses over grey stone souterrains with paired stone stoops, iron railings, cornices, and roof dormers",
+     "approxSizeM": [18.9, 14.6],
+     "seenIn": "recording_2025-06-16_04-42-37_02671"
+    },
+    {
+     "id": "p709-tall-mansion",
+     "kind": "other",
+     "where": "north #709-#715",
+     "plan": "modelled",
+     "how": "Tall 1923 red-brown brick canal block #709-#711 and #715 over stone souterrain with central portal and cornice",
+     "approxSizeM": [24.0, 23.2],
+     "seenIn": "recording_2025-06-16_04-42-37_02671"
+    },
+    {
+     "id": "p729-cornice-row",
+     "kind": "crest",
+     "where": "south #729",
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house with stone souterrain, classical portal, and heavy white cornice",
+     "approxSizeM": [4.1, 14.9],
+     "seenIn": "recording_2025-06-16_04-42-37_02671"
+    }
+   ]
+  },
+  {
+   "tag": "w03-318",
+   "bearing": 318,
+   "lengthM": 16.7,
+   "centre": [4.88581, 52.36483],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track17_Sphere_00013",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "p721-side-wing",
+     "kind": "other",
+     "where": "rear wing of #721",
+     "plan": "simplified",
+     "how": "Brick garden wing with zoned sash windows",
+     "approxSizeM": [16.7, 14.7],
+     "seenIn": "b_20241211_0954_Track17_Sphere_00013"
+    }
+   ]
+  },
+  {
+   "tag": "w04-318",
+   "bearing": 318,
+   "lengthM": 13,
+   "centre": [4.8855585, 52.3646875],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02678",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p717-19-plinth",
+     "kind": "other",
+     "where": "centre-north #717-#719",
+     "plan": "modelled",
+     "how": "Dark brick canal houses with stone souterrain and raised stoops",
+     "approxSizeM": [13.0, 13.2],
+     "seenIn": "recording_2025-06-16_04-42-37_02678"
+    }
+   ]
+  },
+  {
+   "tag": "w05-318",
+   "bearing": 318,
+   "lengthM": 6.6,
+   "centre": [4.88584, 52.364645],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002537_pano_0002_000457",
+   "capturedAt": "2022-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "p725-side-brick",
+     "kind": "other",
+     "where": "side step at #725",
+     "plan": "simplified",
+     "how": "Brick return wall left plain where abutting adjacent wing",
+     "approxSizeM": [6.6, 11.4],
+     "seenIn": "TMX7316010203-002537_pano_0002_000457"
+    }
+   ]
+  },
+  {
+   "tag": "w06-48",
+   "bearing": 48,
+   "lengthM": 6.2,
+   "centre": [4.885973, 52.3646525],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00192",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p729-courtyard-gable",
+     "kind": "other",
+     "where": "rear courtyard of #729",
+     "plan": "simplified",
+     "how": "Brick courtyard wall with zoned sash bays",
+     "approxSizeM": [6.2, 14.9],
+     "seenIn": "recording_2025-06-16_06-42-40_00192"
+    }
+   ]
+  },
+  {
+   "tag": "w07-227",
+   "bearing": 227,
+   "lengthM": 5.4,
+   "centre": [4.885747, 52.3647615],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02674",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p721-recess",
+     "kind": "other",
+     "where": "recessed bay at #721",
+     "plan": "modelled",
+     "how": "Included in main Prinsengracht front",
+     "approxSizeM": [5.4, 15.5],
+     "seenIn": "recording_2025-06-16_04-42-37_02674"
+    }
+   ]
+  },
+  {
+   "tag": "w08-48",
+   "bearing": 48,
+   "lengthM": 5.3,
+   "centre": [4.8857775, 52.3646425],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-47",
+   "bearing": 47,
+   "lengthM": 4.9,
+   "centre": [4.8857156, 52.3646699],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-138",
+   "bearing": 138,
+   "lengthM": 4.3,
+   "centre": [4.885856, 52.364587],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02664",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-731-757",
+ "pand": "0363100012169038",
+ "brief": "scripts/landmarks/prinsengracht-731-757-brief.md",
+ "signature": [
+  "p749-neck-gables",
+  "p743-stoop-mansions",
+  "p739-tall-warehouse"
+ ],
+ "walls": [
+  {
+   "tag": "w01-227",
+   "bearing": 227,
+   "lengthM": 44.9,
+   "centre": [4.8863315, 52.3640905],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000545",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "p749-neck-gables",
+     "kind": "crest",
+     "where": "south half #749-#755",
+     "plan": "modelled",
+     "how": "Red-brown brick 1701 canal houses over stone souterrains with high sandstone neck-gable trims, shutters, and hoist beams",
+     "approxSizeM": [22.6, 15.8],
+     "seenIn": "TMX7316010203-002952_pano_0003_000545"
+    },
+    {
+     "id": "p743-stoop-mansions",
+     "kind": "other",
+     "where": "centre #743-#745 & #733-#735",
+     "plan": "modelled",
+     "how": "Warm brown and charcoal brick canal houses with grey souterrains, high stone flight stoops with iron rails, and sandstone gable crests",
+     "approxSizeM": [25.0, 18.6],
+     "seenIn": "TMX7316010203-002952_pano_0003_000545"
+    },
+    {
+     "id": "p739-tall-warehouse",
+     "kind": "other",
+     "where": "centre-north #739-#741",
+     "plan": "modelled",
+     "how": "Tall 1880 brown brick 5-storey canal block with plain spout gable crest and white sashes",
+     "approxSizeM": [7.3, 19.7],
+     "seenIn": "TMX7316010203-002952_pano_0003_000545"
+    }
+   ]
+  },
+  {
+   "tag": "w02-318",
+   "bearing": 318,
+   "lengthM": 19.6,
+   "centre": [4.8862125, 52.364298],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02668",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p739-north-side",
+     "kind": "other",
+     "where": "north side of #739",
+     "plan": "simplified",
+     "how": "Brick return wall left plain where abutting #737",
+     "approxSizeM": [19.6, 20.0],
+     "seenIn": "recording_2025-06-16_04-42-37_02668"
+    }
+   ]
+  },
+  {
+   "tag": "w03-47",
+   "bearing": 47,
+   "lengthM": 18.3,
+   "centre": [4.8865225, 52.364197],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-47",
+   "bearing": 47,
+   "lengthM": 13.4,
+   "centre": [4.8863855, 52.364314],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-317",
+   "bearing": 317,
+   "lengthM": 6.5,
+   "centre": [4.886633, 52.364101],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02660",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-47",
+   "bearing": 47,
+   "lengthM": 6.1,
+   "centre": [4.886744, 52.364088],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-137",
+   "bearing": 137,
+   "lengthM": 5,
+   "centre": [4.886587, 52.3641215],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02650",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

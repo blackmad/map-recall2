@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-2-22",
+ "pand": "0363100012176162",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-2-22-brief.md",
+ "signature": [
+  "ns22-neo-renaissance-corner",
+  "ns8-18-antique-shopfronts",
+  "ns6-tall-step-gable",
+  "ns2-h464-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 38.1,
+   "centre": [
+    4.8899085,
+    52.3648835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00406",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns8-18-antique-shopfronts",
+     "kind": "other",
+     "where": "centre #8-#18",
+     "plan": "modelled",
+     "how": "18th-century dark and brown brick antique-district facades with white timber display shopfronts, classical entrance pediment, and white cornices",
+     "approxSizeM": [
+      32.0,
+      11.3
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00406"
+    },
+    {
+     "id": "ns6-tall-step-gable",
+     "kind": "crest",
+     "where": "north-centre #4-#6",
+     "plan": "modelled",
+     "how": "Tall 1903 red-brick mansion #6 with stone ground portals, speklagen bands, and stepped gable alongside #4 modern stone/slate infill",
+     "approxSizeM": [
+      18.5,
+      20.9
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00406"
+    }
+   ]
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 36.9,
+   "centre": [
+    4.889625,
+    52.36499
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ns-courtyard-rear",
+     "kind": "other",
+     "where": "courtyard rear elevations",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevations dressed with zoned sash windows where unblocked",
+     "approxSizeM": [
+      36.9,
+      15.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w03-209",
+   "bearing": 209,
+   "lengthM": 19.7,
+   "centre": [
+    4.889648,
+    52.3647755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00398",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns22-neo-renaissance-corner",
+     "kind": "relief",
+     "where": "south corner Keizersgracht 539-543 / #20-#22",
+     "plan": "modelled",
+     "how": "1905 red brick Neo-Renaissance corner block with sandstone speklagen, ground arcade, and bracketed upper turret alongside 1992 #20 cream facade with canopy and 2F balcony",
+     "approxSizeM": [
+      22.5,
+      17.6
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00398"
+    }
+   ]
+  },
+  {
+   "tag": "w04-29",
+   "bearing": 29,
+   "lengthM": 18.1,
+   "centre": [
+    4.8899255,
+    52.365073
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00415",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns2-h464-corner",
+     "kind": "other",
+     "where": "north end #2 & Herengracht 464",
+     "plan": "modelled",
+     "how": "Low 1735 antique gallery #2 with continuous white timber shopfront and cornice adjoining 1905 Herengracht 464 corner flank with horizontal white shopfront lintel",
+     "approxSizeM": [
+      31.4,
+      15.5
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00415"
+    }
+   ]
+  },
+  {
+   "tag": "w05-208",
+   "bearing": 208,
+   "lengthM": 8.7,
+   "centre": [
+    4.889498,
+    52.36485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00391",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns-h464-canal-return",
+     "kind": "crest",
+     "where": "Herengracht 464 north canal front & inner wing",
+     "plan": "modelled",
+     "how": "Brown brick Herengracht 464 canal corner dressed with stone plinth, tall sash windows, and cornice",
+     "approxSizeM": [
+      8.0,
+      15.6
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00391"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

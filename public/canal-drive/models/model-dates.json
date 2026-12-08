@@ -12915,6 +12915,216 @@
       "updatedAt": "2026-12-08T21:59:23.625Z",
       "version": "f0c93e7571b9f4eb",
       "dateSource": "asset-update"
+    },
+    "herengracht-444-446": {
+      "updatedAt": "2026-12-08T22:05:14.798Z",
+      "version": "097679a51c3aa2fe",
+      "dateSource": "asset-update"
+    },
+    "herengracht-444-446.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.560Z",
+      "version": "9d7a2b6ff586462f",
+      "dateSource": "asset-update"
+    },
+    "herengracht-444-446.lod2": {
+      "updatedAt": "2026-12-08T22:05:45.819Z",
+      "version": "e74ade19778f3c74",
+      "dateSource": "asset-update"
+    },
+    "herengracht-448-460": {
+      "updatedAt": "2026-12-08T22:05:14.776Z",
+      "version": "605ae1c7f2f22d1c",
+      "dateSource": "asset-update"
+    },
+    "herengracht-448-460.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.226Z",
+      "version": "4300dfff30afb51f",
+      "dateSource": "asset-update"
+    },
+    "herengracht-448-460.lod2": {
+      "updatedAt": "2026-12-08T22:05:45.590Z",
+      "version": "b4890a8531c5b1b2",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-461-481": {
+      "updatedAt": "2026-12-08T22:05:15.352Z",
+      "version": "5c68dc50eb302164",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-461-481.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.381Z",
+      "version": "6c45a87c54676783",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-461-481.lod2": {
+      "updatedAt": "2026-12-08T22:05:36.045Z",
+      "version": "de137c8724cd3546",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-487-505": {
+      "updatedAt": "2026-12-08T22:11:07.607Z",
+      "version": "9c4f79980769af84",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-487-505.lod1": {
+      "updatedAt": "2026-12-08T22:11:10.852Z",
+      "version": "105a3f9a0eb16603",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-487-505.lod2": {
+      "updatedAt": "2026-12-08T22:11:11.248Z",
+      "version": "d9395ad29d88f7b9",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-515-537": {
+      "updatedAt": "2026-12-08T22:14:45.761Z",
+      "version": "076aef24c88050a2",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-515-537.lod1": {
+      "updatedAt": "2026-12-08T22:14:07.975Z",
+      "version": "0cb399e8eae9a737",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-515-537.lod2": {
+      "updatedAt": "2026-12-08T22:14:08.213Z",
+      "version": "0695af8e770cf2f5",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-128-134": {
+      "updatedAt": "2026-12-08T22:05:14.687Z",
+      "version": "9518f3d1db6242a2",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-128-134.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.536Z",
+      "version": "0becd7e75204ca68",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-128-134.lod2": {
+      "updatedAt": "2026-12-08T22:05:45.703Z",
+      "version": "758fdbcd88b1e9c5",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-54-72": {
+      "updatedAt": "2026-12-08T22:05:14.380Z",
+      "version": "53ddd942b18eb42d",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-54-72.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.407Z",
+      "version": "4c6f7d39c91bf244",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-54-72.lod2": {
+      "updatedAt": "2026-12-08T22:05:36.176Z",
+      "version": "205b894b55bf5b91",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-74-94": {
+      "updatedAt": "2026-12-08T22:05:14.430Z",
+      "version": "0e0894eff107d41d",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-74-94.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.432Z",
+      "version": "988ece303188c236",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-74-94.lod2": {
+      "updatedAt": "2026-12-08T22:05:36.330Z",
+      "version": "28ae4e2c53039b2b",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-96-122": {
+      "updatedAt": "2026-12-08T22:05:26.870Z",
+      "version": "f7ecf46c6ab7470f",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-96-122.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.457Z",
+      "version": "1ad690fcc9972ac7",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-96-122.lod2": {
+      "updatedAt": "2026-12-08T22:05:36.443Z",
+      "version": "0c085c97883fbafd",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-5-21": {
+      "updatedAt": "2026-12-08T22:05:15.201Z",
+      "version": "c43f5e4a2cef1506",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-5-21.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.353Z",
+      "version": "4671b2244bc9c2ad",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-5-21.lod2": {
+      "updatedAt": "2026-12-08T22:05:35.882Z",
+      "version": "942e29a3fbb80df5",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-61-79": {
+      "updatedAt": "2026-12-08T22:05:14.285Z",
+      "version": "06d8adff45361008",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-61-79.lod1": {
+      "updatedAt": "2026-12-08T22:05:33.188Z",
+      "version": "4df3b5b4b7bcb24e",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-61-79.lod2": {
+      "updatedAt": "2026-12-08T22:05:33.709Z",
+      "version": "ff825c8c320a6430",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-22": {
+      "updatedAt": "2026-12-08T22:13:20.350Z",
+      "version": "cce4d2fe406d1d33",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-22.lod1": {
+      "updatedAt": "2026-12-08T22:11:10.916Z",
+      "version": "b2e6e08f2ffbb134",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-22.lod2": {
+      "updatedAt": "2026-12-08T22:11:11.818Z",
+      "version": "29120708ffe549b7",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-709-729": {
+      "updatedAt": "2026-12-08T22:11:07.364Z",
+      "version": "31e3b20f15500339",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-709-729.lod1": {
+      "updatedAt": "2026-12-08T22:11:10.946Z",
+      "version": "6175a1a1568eb906",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-709-729.lod2": {
+      "updatedAt": "2026-12-08T22:11:12.025Z",
+      "version": "f4ffe19682181297",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-731-757": {
+      "updatedAt": "2026-12-08T22:13:40.376Z",
+      "version": "59873be5da0c0c39",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-731-757.lod1": {
+      "updatedAt": "2026-12-08T22:13:42.352Z",
+      "version": "8bf9c550c0b513c5",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-731-757.lod2": {
+      "updatedAt": "2026-12-08T22:13:42.931Z",
+      "version": "28529b59c29bb061",
+      "dateSource": "asset-update"
     }
   }
 }

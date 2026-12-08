@@ -1,0 +1,27 @@
+{
+ "id": "keizersgracht-461-481",
+ "name": "Keizersgracht 461-481 & Leidsestraat 23-31",
+ "heightMetres": 22.0,
+ "bagYear": 1675,
+ "galleryView": {
+  "yawDeg": 224,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7d4434",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#a87e52",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171595, 0363100012176456, 0363100012176457, 0363100012176394, 0363100012176400, 0363100012176401, 0363100012171596, 0363100012171660, 0363100012171663, 0363100012171662; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/keizersgracht-461-481-brief.md & keizersgracht-461-481-inventory.json.",
+ "attribution": {
+  "title": "Keizersgracht 461-481 & Leidsestraat 23-31",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "kerkstraat-74-94",
+ "name": "Kerkstraat 74-94",
+ "heightMetres": 17.3,
+ "bagYear": 1767,
+ "galleryView": {
+  "yawDeg": 46,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6c4b3d",
+  "red": "#7a4435",
+  "greyBrick": "#44474c",
+  "stone": "#ded7c7",
+  "concrete": "#a8a9a6",
+  "frame": "#efeae0",
+  "dark": "#212428",
+  "bronze": "#3c2e26",
+  "ochre": "#a86646",
+  "slate": "#42454a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012177147, 0363100012177146, 0363100012177391, 0363100012177639, 0363100012177392, 0363100012177390, 0363100012177389, 0363100012177404; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-74-94-brief.md & kerkstraat-74-94-inventory.json.",
+ "attribution": {
+  "title": "Kerkstraat 74-94",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

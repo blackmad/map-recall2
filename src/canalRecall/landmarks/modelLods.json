@@ -10983,5 +10983,187 @@
       "triangles": 420,
       "cap": 420
     }
+  },
+  "leidsestraat-61-79": {
+    "sourceHash": "06d8adff45361008",
+    "buildVersion": 2,
+    "bytes": 54920,
+    "triangles": 2801,
+    "lod2": {
+      "sourceHash": "06d8adff45361008",
+      "buildVersion": 6,
+      "bytes": 13012,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "herengracht-448-460": {
+    "sourceHash": "605ae1c7f2f22d1c",
+    "buildVersion": 2,
+    "bytes": 80764,
+    "triangles": 5166,
+    "lod2": {
+      "sourceHash": "605ae1c7f2f22d1c",
+      "buildVersion": 6,
+      "bytes": 12544,
+      "triangles": 414,
+      "cap": 420
+    }
+  },
+  "keizersgracht-487-505": {
+    "sourceHash": "9c4f79980769af84",
+    "buildVersion": 2,
+    "bytes": 87724,
+    "triangles": 5389,
+    "lod2": {
+      "sourceHash": "9c4f79980769af84",
+      "buildVersion": 6,
+      "bytes": 13936,
+      "triangles": 411,
+      "cap": 420
+    }
+  },
+  "keizersgracht-515-537": {
+    "sourceHash": "076aef24c88050a2",
+    "buildVersion": 2,
+    "bytes": 74940,
+    "triangles": 4536,
+    "lod2": {
+      "sourceHash": "076aef24c88050a2",
+      "buildVersion": 6,
+      "bytes": 13856,
+      "triangles": 409,
+      "cap": 420
+    }
+  },
+  "nieuwe-spiegelstraat-2-22": {
+    "sourceHash": "cce4d2fe406d1d33",
+    "buildVersion": 2,
+    "bytes": 73036,
+    "triangles": 4492,
+    "lod2": {
+      "sourceHash": "cce4d2fe406d1d33",
+      "buildVersion": 6,
+      "bytes": 13296,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "leidsestraat-5-21": {
+    "sourceHash": "c43f5e4a2cef1506",
+    "buildVersion": 2,
+    "bytes": 94192,
+    "triangles": 6180,
+    "lod2": {
+      "sourceHash": "c43f5e4a2cef1506",
+      "buildVersion": 6,
+      "bytes": 15116,
+      "triangles": 483,
+      "cap": 420
+    }
+  },
+  "keizersgracht-461-481": {
+    "sourceHash": "5c68dc50eb302164",
+    "buildVersion": 2,
+    "bytes": 77256,
+    "triangles": 4550,
+    "lod2": {
+      "sourceHash": "5c68dc50eb302164",
+      "buildVersion": 6,
+      "bytes": 13740,
+      "triangles": 417,
+      "cap": 420
+    }
+  },
+  "kerkstraat-54-72": {
+    "sourceHash": "53ddd942b18eb42d",
+    "buildVersion": 2,
+    "bytes": 59044,
+    "triangles": 3165,
+    "lod2": {
+      "sourceHash": "53ddd942b18eb42d",
+      "buildVersion": 6,
+      "bytes": 12356,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "kerkstraat-74-94": {
+    "sourceHash": "0e0894eff107d41d",
+    "buildVersion": 2,
+    "bytes": 55240,
+    "triangles": 3001,
+    "lod2": {
+      "sourceHash": "0e0894eff107d41d",
+      "buildVersion": 6,
+      "bytes": 13156,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "kerkstraat-96-122": {
+    "sourceHash": "f7ecf46c6ab7470f",
+    "buildVersion": 2,
+    "bytes": 51504,
+    "triangles": 2593,
+    "lod2": {
+      "sourceHash": "f7ecf46c6ab7470f",
+      "buildVersion": 6,
+      "bytes": 12780,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "prinsengracht-709-729": {
+    "sourceHash": "31e3b20f15500339",
+    "buildVersion": 2,
+    "bytes": 87896,
+    "triangles": 5378,
+    "lod2": {
+      "sourceHash": "31e3b20f15500339",
+      "buildVersion": 6,
+      "bytes": 13632,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "prinsengracht-731-757": {
+    "sourceHash": "59873be5da0c0c39",
+    "buildVersion": 2,
+    "bytes": 72008,
+    "triangles": 4328,
+    "lod2": {
+      "sourceHash": "59873be5da0c0c39",
+      "buildVersion": 6,
+      "bytes": 12936,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "kerkstraat-128-134": {
+    "sourceHash": "9518f3d1db6242a2",
+    "buildVersion": 2,
+    "bytes": 36164,
+    "triangles": 1733,
+    "lod2": {
+      "sourceHash": "9518f3d1db6242a2",
+      "buildVersion": 6,
+      "bytes": 13584,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "herengracht-444-446": {
+    "sourceHash": "097679a51c3aa2fe",
+    "buildVersion": 2,
+    "bytes": 41672,
+    "triangles": 2361,
+    "lod2": {
+      "sourceHash": "097679a51c3aa2fe",
+      "buildVersion": 6,
+      "bytes": 11768,
+      "triangles": 420,
+      "cap": 420
+    }
   }
 }

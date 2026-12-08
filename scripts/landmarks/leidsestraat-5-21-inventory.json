@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-5-21",
+ "pand": "0363100012171661",
+ "brief": "scripts/landmarks/leidsestraat-5-21-brief.md",
+ "signature": [
+  "h434-442-golden-bend",
+  "l5-7-charcoal-glazed-corner",
+  "l9-13-stepped-gables",
+  "l15-21-retail-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 58.1,
+   "centre": [
+    4.8882075,
+    52.366176
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "h434-courtyard-rear",
+     "kind": "other",
+     "where": "garden rear facade",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      58.1,
+      17.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 54.1,
+   "centre": [
+    4.8885145,
+    52.3663505
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00878",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h434-442-golden-bend",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 434-442 canal front",
+     "plan": "modelled",
+     "how": "Monumental 1668 curved Golden Bend brown brick mansion row over sandstone souterrain with double stoops, projecting balcony porticos, and white cornices",
+     "approxSizeM": [
+      53.7,
+      18.3
+     ],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00878"
+    }
+   ]
+  },
+  {
+   "tag": "w03-233",
+   "bearing": 233,
+   "lengthM": 20.6,
+   "centre": [
+    4.8876375,
+    52.366348
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00672",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "l15-21-retail-row",
+     "kind": "other",
+     "where": "west end #15-#21",
+     "plan": "modelled",
+     "how": "Dark charcoal and brown brick gables and cornice facades over ground retail shopfronts",
+     "approxSizeM": [
+      20.5,
+      16.6
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00672"
+    }
+   ]
+  },
+  {
+   "tag": "w04-323",
+   "bearing": 323,
+   "lengthM": 19.2,
+   "centre": [
+    4.8876565,
+    52.366474
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00665",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "l5-7-charcoal-glazed-corner",
+     "kind": "other",
+     "where": "east end #5-#7",
+     "plan": "modelled",
+     "how": "Charcoal #5 shopfront and #7 double-height glazed stone-framed storefront under brown brick upper storeys",
+     "approxSizeM": [
+      13.0,
+      15.3
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00665"
+    },
+    {
+     "id": "l9-13-stepped-gables",
+     "kind": "crest",
+     "where": "centre #9-#13",
+     "plan": "modelled",
+     "how": "Brown brick stepped and spout gables over white-framed Leidsestraat retail shopfronts",
+     "approxSizeM": [
+      18.6,
+      16.5
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00665"
+    }
+   ]
+  },
+  {
+   "tag": "w05-142",
+   "bearing": 142,
+   "lengthM": 14.3,
+   "centre": [
+    4.8878125,
+    52.3663145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "l5-21-courtyard-wing",
+     "kind": "other",
+     "where": "courtyard rear wing",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard flank with zoned openings",
+     "approxSizeM": [
+      14.3,
+      14.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-54-72",
+ "pand": "0363100012172452",
+ "brief": "scripts/landmarks/kerkstraat-54-72-brief.md",
+ "signature": [
+  "k70-arched-arcade",
+  "k68-oriel-balcony",
+  "k66-neck-oriel",
+  "k54-60-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-46",
+   "bearing": 46,
+   "lengthM": 24,
+   "centre": [4.8857775, 52.3651295],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00182",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k70-arched-arcade",
+     "kind": "colonnade",
+     "where": "east section #70",
+     "plan": "modelled",
+     "how": "Brick garage and arched ground colonnade under recessed upper window bays and crenellated brick parapet with hoist beam",
+     "approxSizeM": [11.7, 14.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00182"
+    },
+    {
+     "id": "k68-oriel-balcony",
+     "kind": "balcony-ironwork",
+     "where": "centre-east #68",
+     "plan": "modelled",
+     "how": "Projecting stone/cream oriel on 2F, wrought-iron 1F balcony rail over white shopfront, and hoist beam",
+     "approxSizeM": [6.3, 13.0],
+     "seenIn": "recording_2025-06-16_06-42-40_00182"
+    },
+    {
+     "id": "k66-neck-oriel",
+     "kind": "crest",
+     "where": "centre #66",
+     "plan": "modelled",
+     "how": "1980/historicist brown brick facade with projecting canted oriel, iron balcony rail, and sandstone neck-gable crest",
+     "approxSizeM": [4.7, 13.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00182"
+    },
+    {
+     "id": "k54-60-shopfronts",
+     "kind": "other",
+     "where": "west half #54-#64",
+     "plan": "modelled",
+     "how": "Alternating charcoal and brown brick townhouses with white/dark ground shopfronts, awnings, and stone cornices",
+     "approxSizeM": [31.6, 13.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00182"
+    }
+   ]
+  },
+  {
+   "tag": "w02-137",
+   "bearing": 137,
+   "lengthM": 15.8,
+   "centre": [4.885815, 52.3650035],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00191",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k58-side-return",
+     "kind": "other",
+     "where": "east return behind #58-60",
+     "plan": "simplified",
+     "how": "Brick side return with zoned sash windows where unblocked",
+     "approxSizeM": [15.8, 12.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00191"
+    }
+   ]
+  },
+  {
+   "tag": "w03-226",
+   "bearing": 226,
+   "lengthM": 6.7,
+   "centre": [4.8855314, 52.3650915],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k68-court-wall",
+     "kind": "other",
+     "where": "rear courtyard wall",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard elevation with zoned sashes where clear of neighbours",
+     "approxSizeM": [6.7, 12.0],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-318",
+   "bearing": 318,
+   "lengthM": 6.3,
+   "centre": [4.8855318, 52.365051],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00177",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k54-west-flank",
+     "kind": "other",
+     "where": "west end return at #54",
+     "plan": "simplified",
+     "how": "Brown brick flank wall with zoned upper sashes",
+     "approxSizeM": [6.3, 13.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00177"
+    }
+   ]
+  },
+  {
+   "tag": "w05-228",
+   "bearing": 228,
+   "lengthM": 5.7,
+   "centre": [4.8856365, 52.364922],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02677",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k58-rear-wing",
+     "kind": "other",
+     "where": "rear garden wing",
+     "plan": "simplified",
+     "how": "Brick garden wing with zoned sash openings",
+     "approxSizeM": [5.7, 12.0],
+     "seenIn": "recording_2025-06-16_04-42-37_02677"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

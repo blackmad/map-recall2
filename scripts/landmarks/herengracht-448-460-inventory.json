@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-448-460",
+ "pand": "0363100012165047",
+ "brief": "scripts/landmarks/herengracht-448-460-brief.md",
+ "signature": [
+  "h450-palace-portico",
+  "h460-quoined-portal",
+  "h458-oak-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 89.1,
+   "centre": [4.8895785, 52.365745],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002937_pano_0009_000053",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h460-quoined-portal",
+     "kind": "crest",
+     "where": "east end #460",
+     "plan": "modelled",
+     "how": "1905 dark charcoal brick mansion with rusticated white corner quoins, triangular pedimented portal, stone stoop, and cornice",
+     "approxSizeM": [14.8, 16.1],
+     "seenIn": "TMX7316010203-002937_pano_0009_000053"
+    },
+    {
+     "id": "h458-oak-portal",
+     "kind": "other",
+     "where": "east-centre #458",
+     "plan": "modelled",
+     "how": "Sandstone ashlar & brown brick 5-bay mansion over stone souterrain with carved double oak portal door and fanlight",
+     "approxSizeM": [14.9, 17.4],
+     "seenIn": "TMX7316010203-002542_pano_0000_002578"
+    },
+    {
+     "id": "h450-palace-portico",
+     "kind": "colonnade",
+     "where": "centre-west #448-#456",
+     "plan": "modelled",
+     "how": "Grand 59m Golden Bend canal complex in brown brick and sandstone ashlar over rusticated stone souterrain, with projecting balcony portico, double-flight stoop, and dentil cornices",
+     "approxSizeM": [59.4, 22.4],
+     "seenIn": "TMX7316010203-002937_pano_0009_000053"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 29.8,
+   "centre": [4.888974, 52.365739],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 14.9,
+   "centre": [4.8895329, 52.3654205],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 11,
+   "centre": [4.889189, 52.365684],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003014_pano_0003_000288",
+   "capturedAt": "2023-03-27",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 10.7,
+   "centre": [4.8897825, 52.3653875],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-223",
+   "bearing": 223,
+   "lengthM": 8.5,
+   "centre": [4.88942, 52.36554],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-313",
+   "bearing": 313,
+   "lengthM": 8.3,
+   "centre": [4.8893275, 52.3656035],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00893",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-313",
+   "bearing": 313,
+   "lengthM": 7,
+   "centre": [4.8894879, 52.3654891],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-224",
+   "bearing": 224,
+   "lengthM": 6.4,
+   "centre": [4.889335, 52.3656505],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-133",
+   "bearing": 133,
+   "lengthM": 5.9,
+   "centre": [4.8896961, 52.3654005],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_002578",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-133",
+   "bearing": 133,
+   "lengthM": 5.6,
+   "centre": [4.8892735, 52.3656515],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00900",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-314",
+   "bearing": 314,
+   "lengthM": 5.5,
+   "centre": [4.8898125, 52.365337],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00902",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-133",
+   "bearing": 133,
+   "lengthM": 5.5,
+   "centre": [4.8893505, 52.365577],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-223",
+   "bearing": 223,
+   "lengthM": 5.1,
+   "centre": [4.8891915, 52.3656155],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-313",
+   "bearing": 313,
+   "lengthM": 4.5,
+   "centre": [4.8892385, 52.365665],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00891",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-223",
+   "bearing": 223,
+   "lengthM": 4.4,
+   "centre": [4.889268, 52.3657065],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
