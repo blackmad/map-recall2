@@ -319,7 +319,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       febo: '#d62026', intertoys: '#1652a8', 'intertoys-xl': '#1652a8',
       gollem: '#1b3526', 'the-doner-company': '#b83220', 'het-zwarte-fietsenplan': '#1a1a1c',
       'bagels-and-beans': '#2e2a26', 'albert-heijn': '#1c2026', ah: '#1c2026',
-      kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#f5b800', dirk: '#e30613',
+      kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613',
       stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', 'gall-and-gall': '#1c1c1e',
       mcdonalds: '#4a3422', wakuli: '#f4d218', keurslager: '#142c64', duck: '#f6c915',
       'beter-bed': '#163d7a',
@@ -329,7 +329,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       benu: '#f4f6f4', 'new-york-pizza': '#1e5c38', 'domino-s': '#1e2226',
       'de-pizzabakkers': '#3a3e42', 'coffee-company': '#262422',
       // Batch 3 (calibrated against 2025 Amsterdam street panoramas)
-      cafecito: '#e4e0cc', 'holland-and-barrett': '#1d5e3a', subway: '#222426',
+      cafecito: '#e4e0cc', 'holland-and-barrett': '#1d5e3a', subway: '#1d4d2e',
       'service-apotheek': '#f4f6f8', bbrood: '#2a3a2c', sla: '#f4f4f0',
       ekoplaza: '#f2f0ec', praxis: '#3a3e42', 'spar-city': '#007a3d',
       blokker: '#f06418', aldi: '#003c7e', 'pizza-beppe': '#262422',
@@ -343,7 +343,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       'burger-king': '#f5ebdc', kinki: '#e02878', kwantum: '#e86418',
       zuivelhoeve: '#222224', 'henri-willig': '#1a241e', 'wok-to-walk': '#e82c78',
       'simon-levelt': '#3a2418', 'vlaamsch-broodhuis': '#6e1e26', 'amsterdam-cheese-company': '#f2ece0',
-    }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
+    }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
     const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'jumbo', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'new-york-pizza', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'blokker', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'salsa-shop', 'simon-meijssen', 'grapedistrict', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'anne-and-max', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'wok-to-walk', 'simon-levelt', 'vlaamsch-broodhuis', 'amsterdam-cheese-company']);
 
     const genFascias = ['#1e3828', '#222836', '#5e2028', '#f2ece0', '#3a2c24', '#8c3c24', '#263848', '#2a2a2c'];
@@ -430,7 +430,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         fctx.fillStyle = '#f8d020'; fctx.fillText(label, cw / 2, ch / 2 + 1);
         return;
       }
-      fctx.fillStyle = overrideInk || (id === 'wakuli' ? '#1254c8' : (id === 'ah' || id === 'albert-heijn' || id === 'febo' || active.template === 'febo') ? '#ffffff' : id === 'zeeman' ? '#1246a8' : id === 'new-york-pizza' ? '#ffffff' : id === 'ijscuypje' ? '#1c4ea0' : id === 'dirk' ? '#ffffff' : id === 'mcdonalds' ? '#ffffff' : id === 'beter-bed' ? '#ff8c1a' : id === 'burger-king' ? '#d62300' : id === 'cafecito' || id === 'amsterdam-cheese-company' ? '#241e1a' : id === 'bbrood' || id === 'rituals' || id === 'simon-meijssen' || id === 'grapedistrict' || id === 'henri-willig' || id === 'simon-levelt' ? '#e8b848' : id === 'service-apotheek' ? '#16529c' : id === 'praxis' ? '#f4c818' : id === 'vanharen' ? '#f06418' : id === 'joe-and-the-juice' ? '#f4a8be' : id === 'blokker' || id === 'spar-city' || id === 'leen-bakker' || id === 'jysk' || id === 'odido' || id === 'loetje' || id === 'starbucks' || id === 'salsa-shop' || id === 'kinki' || id === 'kwantum' || id === 'zuivelhoeve' || id === 'wok-to-walk' || id === 'anne-and-max' || id === 'episode' || id === 'vlaamsch-broodhuis' ? '#ffffff' : id === 'aldi' ? '#ff9418' : ink);
+      fctx.fillStyle = overrideInk || (id === 'wakuli' ? '#1254c8' : id === 'action' ? '#0a58a8' : id === 'etos' ? '#0b4f9c' : (id === 'ah' || id === 'albert-heijn' || id === 'febo' || active.template === 'febo' || id === 'subway') ? '#ffffff' : id === 'zeeman' ? '#1246a8' : id === 'new-york-pizza' ? '#ffffff' : id === 'ijscuypje' ? '#1c4ea0' : id === 'dirk' ? '#ffffff' : id === 'mcdonalds' ? '#ffffff' : id === 'beter-bed' ? '#ff8c1a' : id === 'burger-king' ? '#d62300' : id === 'cafecito' || id === 'amsterdam-cheese-company' ? '#241e1a' : id === 'bbrood' || id === 'rituals' || id === 'simon-meijssen' || id === 'grapedistrict' || id === 'henri-willig' || id === 'simon-levelt' ? '#e8b848' : id === 'service-apotheek' ? '#16529c' : id === 'praxis' ? '#f4c818' : id === 'vanharen' ? '#f06418' : id === 'joe-and-the-juice' ? '#f4a8be' : id === 'blokker' || id === 'spar-city' || id === 'leen-bakker' || id === 'jysk' || id === 'odido' || id === 'loetje' || id === 'starbucks' || id === 'salsa-shop' || id === 'kinki' || id === 'kwantum' || id === 'zuivelhoeve' || id === 'wok-to-walk' || id === 'anne-and-max' || id === 'episode' || id === 'vlaamsch-broodhuis' ? '#ffffff' : id === 'aldi' ? '#ff9418' : ink);
       fctx.fillText(label, cw / 2, ch / 2 + 1);
     };
 
