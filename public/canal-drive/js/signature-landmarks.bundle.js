@@ -454,21 +454,38 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
     }
     float glass = pane * (1.0 - bars);
+    // Physical inner recess depth: masonry/lintel head shadow across top of pane, subtle side jamb reveal, and sash overlap.
+    float pr = 0.5 * wp, pcy = py1 - pr, pdx = clamp(p.x - xm, -pr, pr);
+    float ps = clamp((p.x - px0) / wp, 0.0, 1.0);
+    float paneTop = shape > 1.5 ? (p.y > pcy ? pcy + sqrt(max(pr * pr - pdx * pdx, 0.0)) : py1) : (shape > 0.5 ? py1 - paneRise + 4.0 * paneRise * ps * (1.0 - ps) : py1);
+    float dHead = max(paneTop - p.y, 0.0);
+    float recessH = clamp(0.20 * hp, 12.0, 28.0);
+    float headShade = 1.0 - 0.30 * exp(-dHead / max(0.42 * recessH, fpx.y));
+    float dSide = min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0));
+    float jambShade = muntin < 4.5 ? 1.0 - 0.14 * exp(-dSide / max(6.0, fpx.x)) : 1.0;
+    float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : top - 0.5 * h - 3.0;
+    float dBarDrop = max(barDropY - p.y, 0.0);
+    float barVis = (band && muntin > 3.5) ? wsBarFade(3.0, fpx.y) : bh;
+    float barShade = (muntin > 0.5 && muntin < 4.5) ? 1.0 - 0.14 * barVis * step(p.y, barDropY) * exp(-dBarDrop / max(3.5, fpx.y)) : 1.0;
     // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
     float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
     vec3 gc = g < 0.55 ? mix(${Un(ye[0])}, ${Un(ye[1])}, g / 0.55) : mix(${Un(ye[1])}, ${Un(ye[2])}, (g - 0.55) / 0.45);
     float lum = (gc.r + gc.g + gc.b) / 3.0;
     if (lum < ${(90/255).toFixed(5)}) gc += (vec3(${(150/255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90/255).toFixed(5)});
-    gc = min(gc * glassGain, vec3(1.0));
+    gc = min(gc * glassGain, vec3(1.0)) * headShade * jambShade * barShade;
+    // Subtle frame depth bevel: recessed top rail in head shadow, bottom sill rail catching sky light.
+    float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
+    float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
+    vec3 fc = min(frame.rgb * (mix(0.86, 1.0, fTop) + 0.04 * fBot), vec3(1.0));
     if (band) {
       // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
-      vec3 gm = mix(gc, frame.rgb, clamp(barMean, 0.0, 1.0));
+      vec3 gm = mix(gc, fc, clamp(barMean, 0.0, 1.0));
       float mf = frame.a * clamp(barMean, 0.0, 1.0);
-      c = mix(c, mix(gm, frame.rgb, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);
-      c = mix(c, mix(gm, frame.rgb, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);
+      c = mix(c, mix(gm, fc, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);
+      c = mix(c, mix(gm, fc, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);
       continue;
     }
-    c = mix(c, frame.rgb, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);
+    c = mix(c, fc, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);
     c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);
   }
 }
