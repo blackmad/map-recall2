@@ -9639,5 +9639,31 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "roodenburgh-legmeerstraat-west": {
+  "sourceHash": "6d8a3dc57a8388b0",
+  "buildVersion": 2,
+  "bytes": 126540,
+  "triangles": 9286,
+  "lod2": {
+   "sourceHash": "6d8a3dc57a8388b0",
+   "buildVersion": 6,
+   "bytes": 15388,
+   "triangles": 571,
+   "cap": 600
+  }
+ },
+ "roodenburgh-legmeerstraat-oost": {
+  "sourceHash": "5295347534561382",
+  "buildVersion": 2,
+  "bytes": 131120,
+  "triangles": 9568,
+  "lod2": {
+   "sourceHash": "5295347534561382",
+   "buildVersion": 6,
+   "bytes": 14840,
+   "triangles": 562,
+   "cap": 600
+  }
  }
 }

@@ -14,6 +14,24 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-roodenburgh-bock-20261208: J.R. Roodenburgh's 1931 Legmeerstraat housing (ordekaart 10024, monument 222006), one
+ * palette for both halves. Brick read off the 2025 crops between the windows: oost-tdb (north face, shade) #6d4c46, w01-269
+ * #9b7c77 (above the windows, haze) and #6b6263 (pier), oost-n1 #b97b71 (low sun); the register's red quasi-handvorm brick
+ * drawn as the red-brown between the shaded readings. */
+const ROODENBURGH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7a5045', why: 'the red-brown brick (oost-tdb #6d4c46 in shade, w01-269 #6b6263 pier, oost-n1 #b97b71 sunlit)'},
+  frame: {slot: 'frame', measured: '#e8e6dc', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#d0cfc8', why: 'the white balcony slabs, parapet copings, loggia canopies and dormer fronts (oost-s1)'},
+  stone: {slot: 'stone', measured: '#9a9893', why: 'the grey stone bands (speklagen) of the ground storey and the portiek jamb blocks (oost-n1 #a6a49f)'},
+  green: {slot: 'door', measured: '#7a4a2c', why: 'palette name only: the varnished wooden (blankhouten) portiek doors'},
+  bronze: {slot: 'paint', measured: '#23262a', why: 'palette name only: the black steel balcony rails'},
+  pink: {slot: 'paint', measured: '#ecebe4', why: 'palette name only: the white cornice and the broad boxed eaves (oost-n1 #f2f8f1)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'palette name only: the flat roof decks'},
+  ochre: {slot: 'roofTile', measured: '#474b50', why: 'palette name only: the smoked (gesmoorde) dark grey pantiles of the mansards and saddle roofs'},
+  blue: {slot: 'frame', measured: '#6e4a33', why: 'palette name only: the dark wooden shop-window frames on the Legmeerplein and Weissenbruchstraat'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -1058,6 +1076,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'versteeg-coligny-zuid': VERSTEEG_TAGS,
   'merkelbach-coligny': MERKELBACH_TAGS,
   'merkelbach-stolberg': MERKELBACH_TAGS,
+  'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
+  'roodenburgh-legmeerstraat-oost': ROODENBURGH_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,
