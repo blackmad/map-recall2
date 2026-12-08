@@ -42,5 +42,11 @@ export const CHAINS_OWN_FRONT: ReadonlySet<string> = new Set(['benu',
   // Turkish bakery) has not won, so the board drew no logo or nothing at all.
   'praxis', 'praxis-city', 'burger-king', 'kfc', 'pets-place', 'taco-mundo', 'beter-horen', 'dille-and-kamille',
   'flying-tiger-copenhagen', 'pipoos', 'specsavers', 'wagamama', 'beter-bed', 'dunkin', 'mediamarkt', 'halal-fried-chicken',
-  'intertoys', 'papa-john-s', 'vodafone', 'xenos', 'gwk-travelex', 'bakkerij-kara-firin']);
+  'intertoys', 'papa-john-s', 'vodafone', 'xenos', 'gwk-travelex', 'bakkerij-kara-firin',
+  // Storefronts 2.0: complete 209/209 chain coverage on shopfronts.html and in-game.
+  'pizza-beppe', 'the-breakfast-club', 'eye-wish', 'jysk', 'kpn', 'leen-bakker', 'loetje', 'rataplan', 'salsa-shop',
+  'ace-and-tate', 'bouwmaat', 'kwantum', 'pontmeyer', 'technische-unie', 'wok-to-walk', 'hans-anders', 'karwei', 'makker',
+  'wok-to-go', 'johnny-s-burger-company', 'kwalitaria', 'toolstation', 'keuken-kampioen', 'keukenconcurrent', 'kvik',
+  'maxi-zoo', 'sanistunter', 'schoonenberg', 'smullers', 'tk-maxx', 'used-products', 'dirck-iii', 'eazie', 'grandoptical',
+  'intertoys-xl', 'julia-s']);
 export const chainOwnFront = (key: string): boolean => CHAINS_OWN_FRONT.has(key);

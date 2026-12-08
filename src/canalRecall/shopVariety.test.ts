@@ -9,6 +9,7 @@ import { PANE_SETS, planPanes, shopVarietyEnabled, signatureTile, type PlanTile 
 import { CHAIN_LOGO_BASE, VARIETY_BASE, retailPageCount } from './retailPages.js';
 import { CHAIN_LOGO_PAGES } from './retailChainLogos.js';
 import { retailLogoLayer } from './retailLogos.js';
+import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
 import { retailFrontTris } from './retailFront.js';
 import { RETAIL_TEMPLATES, TEMPLATE_LOOKS } from './retailTemplates.js';
 
@@ -39,8 +40,8 @@ test('pane sets: every goods kind has one but the exempt automatiek and redWindo
 test('layers: the fillers come after the chain logos, only with the flag, and the last stays under 256', () => {
   assert.equal(VARIETY_BASE, CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES);
   // Lane retail-r2: the second goods block comes after the fillers (retailR2.test.ts); without it, as before.
-  assert.equal(retailPageCount(true, false, false), VARIETY_BASE);
-  assert.equal(retailPageCount(true, true, false), VARIETY_BASE + FILLER_LAYERS);
+  assert.equal(retailPageCount(true, false, false), VARIETY_BASE + SHOP_ROOM_LAYERS);
+  assert.equal(retailPageCount(true, true, false), VARIETY_BASE + FILLER_LAYERS + SHOP_ROOM_LAYERS);
   assert.equal(retailPageCount(false, true), 2);
   const first = retailLogoLayer()!;
   assert.ok(first + retailPageCount(true, true) - 1 < 256, `last layer ${first + retailPageCount(true, true) - 1}`);

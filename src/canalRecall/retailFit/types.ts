@@ -9,8 +9,8 @@
 /** A model-space point in the GLB's own frame: x east-ish, y up, z south-ish (glTF axes), metres. */
 export type V3 = [number, number, number];
 
-/** An opening's head: flat lintel, segmental, or a round (semicircular or elliptical) arch. */
-export type FitHead = 'flat' | 'segmental' | 'round';
+/** An opening's head: flat lintel, segmental, round (semicircular/elliptical), pointed arch, or custom 2D polygon. */
+export type FitHead = 'flat' | 'segmental' | 'round' | 'pointed' | 'polygon';
 
 /**
  * One opening of the host's ground storey, found on (or stated for) the host's own glass: its front plane, the reader's
@@ -37,7 +37,21 @@ export interface HostOpening {
   bearing: number;
   /** Glass area found (m2), a confidence hint. */
   areaM2: number;
+  /** Optional pand index (for street chunks) or BAG pand id. */
+  pand?: number;
+  pandId?: string;
+  /** Optional world [lng, lat] of the opening's centre. */
+  worldLngLat?: [number, number];
+  /** Optional custom 2D outline in opening-local (u in [-width/2, width/2], v in [0, crown-sill]) metres for polygon heads. */
+  outline2D?: readonly [number, number][];
+  /** Recess depth of host glass behind the facade face (m). */
+  glassRecessM?: number;
+  /** Whether host geometry already models 3D mullions/glazing bars in front of the glass plane. */
+  hasHostMullions?: boolean;
 }
+
+/** Universal Storefronts 2.0 custom-window aperture contract (aliases extended HostOpening). */
+export type ShopAperture = HostOpening;
 
 /**
  * The in-opening vocabulary (docs/reports/retail-fit-20261120.md). Every layer stays inside its opening's outline;

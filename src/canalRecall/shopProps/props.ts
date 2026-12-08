@@ -318,6 +318,297 @@ const spinFaces = (turn: number) => [0, 1, 2, 3, 4, 5, 6, 7].filter(k => Math.co
 /** Most the spinner costs (a turn that shows five faces); one showing four costs 32 less. */
 export const POSTCARD_SPINNER_TRIS = 24 + 5 * 32;
 
+/** Duck store 3D display: 2-tier shelving + front plinth with chunky low-poly 3D rubber ducks (bodies, heads, orange beaks). */
+export function duckDisplay(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`), cols = ['#f6c915', '#f6c915', '#2a6fb0', '#e85a8c', '#222222'];
+  const duck = (x: number, y: number, z: number, s: number, hex: string) => {
+    m.box(x - 0.1 * s, x + 0.1 * s, y - 0.08 * s, y + 0.08 * s, z, z + 0.12 * s, hex, { ends: false });
+    m.box(x - 0.06 * s, x + 0.06 * s, y - 0.05 * s, y + 0.06 * s, z + 0.12 * s, z + 0.21 * s, shade(hex, 1.06), { ends: false });
+    m.quad([x + 0.06 * s, y - 0.025 * s, z + 0.14 * s], [x + 0.12 * s, y - 0.025 * s, z + 0.16 * s], [x + 0.12 * s, y + 0.025 * s, z + 0.16 * s], [x + 0.06 * s, y + 0.025 * s, z + 0.14 * s], '#e86a1c', [0, 1, 0]);
+  };
+  const n = Math.max(2, Math.floor(w / 0.42));
+  for (let s = 0; s < 2; s++) {
+    const z = 0.55 + s * 0.48;
+    m.box(-w / 2, w / 2, -0.18, 0.16, z - 0.03, z, '#efe8dc', { ends: false });
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + (i + 0.5) * (w / n);
+      duck(x, 0.02, z, 0.85, cols[Math.floor(r(`d${s}:${i}`) * cols.length)]);
+    }
+  }
+  // Hero front plinth duck
+  m.box(-w * 0.34, w * 0.34, 0.18, 0.46, 0, 0.28, '#d8ccb8', { ends: false });
+  duck(0, 0.32, 0.28, 1.35, '#f6c915');
+  return m.tris;
+}
+
+/** Cheese shop 3D oak rack stacked with golden/red/black wax Gouda & Edam wheels. */
+export function cheeseRack(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`), wax = ['#f2c230', '#e0a21c', '#c8262d', '#5f8c3a', '#2c2a28'];
+  const n = Math.max(2, Math.floor(w / 0.42));
+  for (let s = 0; s < 3; s++) {
+    const z = 0.36 + s * 0.45;
+    m.box(-w / 2, w / 2, -0.2, 0.2, z - 0.04, z, '#6b4728', { ends: false });
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + (i + 0.5) * (w / n), c = wax[Math.floor(r(`w${s}:${i}`) * wax.length)];
+      m.box(x - 0.15, x + 0.15, -0.14, 0.14, z, z + 0.14, c, { ends: false });
+    }
+  }
+  return m.tris;
+}
+
+/** Doner / snackbar 3D vertical grill + roasted meat spit + stainless bain-marie counter with colourful trays. */
+export function donerSpit(): PropTri[] {
+  const m = new Mesh();
+  // Stainless counter + 3 colourful salad/sauce trays
+  m.box(-0.62, 0.62, 0.02, 0.42, 0, 0.72, '#8a8f94', { ends: false });
+  m.box(-0.64, 0.64, 0, 0.44, 0.72, 0.76, '#bcc2c6', { ends: false });
+  const trays = ['#c83e28', '#4c8a38', '#e8a832'];
+  for (let i = 0; i < 3; i++) m.box(-0.48 + i * 0.36, -0.22 + i * 0.36, 0.08, 0.36, 0.76, 0.84, trays[i], { ends: false });
+  // Vertical grill housing + roasted meat cone on chrome spit
+  m.box(-0.46, -0.02, -0.34, -0.04, 0.64, 1.56, '#2c2e30', { ends: false });
+  m.box(-0.36, -0.12, -0.18, 0.04, 0.82, 1.44, '#8e4c24', { ends: false });
+  m.strip([-0.24, 0.06, 0.76], [-0.24, 0.06, 1.54], 0.025, '#c8ced2', [0, 1, 0]);
+  // Lit menu board beside grill
+  m.quad([0.08, -0.3, 1.05], [0.58, -0.3, 1.05], [0.58, -0.3, 1.48], [0.08, -0.3, 1.48], '#ffe6a8', [0, 1, 0], true);
+  return m.tris;
+}
+
+/** Bakery / gelato 3D vitrine counter with 3D loaves & colourful pastry/gelato tubs (varied counter & pastry moods per pand). */
+export function bakeryVitrine(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`), crust = ['#c48238', '#9e5c24', '#dca04e'];
+  const bases = ['#e6dcc8', '#6e4a2c', '#243a2a', '#6e1e26'] as const;
+  const shelves = ['#7c5230', '#5a381e', '#c8a46c', '#3a2c24'] as const;
+  const tubs = ['#f2d8b8', '#e890aa', '#6e3a20', '#f6e690', '#8cc870', '#e87848'];
+  const mi = Math.floor(r('mood') * bases.length);
+  // Back loaf shelf
+  m.box(-w / 2, w / 2, -0.22, 0.06, 1.08, 1.12, shelves[mi], { ends: false });
+  const n = Math.max(2, Math.floor(w / 0.36));
+  for (let i = 0; i < n; i++) {
+    const x = -w / 2 + (i + 0.5) * (w / n);
+    m.bump(x - 0.12, x + 0.12, -0.16, 0.04, 1.12, 0.12 + r(`lh${i}`) * 0.05, crust[Math.floor(r(`l${i}`) * crust.length)], '#dca04e');
+  }
+  // Front vitrine counter with pastries/gelato
+  m.box(-w / 2, w / 2, 0.08, 0.44, 0, 0.62, bases[mi], { ends: false });
+  for (let i = 0; i < n; i++) {
+    const x = -w / 2 + (i + 0.5) * (w / n), c = tubs[Math.floor(r(`p${i}`) * tubs.length)];
+    m.box(x - 0.11, x + 0.11, 0.14, 0.38, 0.62, 0.72 + r(`ph${i}`) * 0.05, c, { ends: false });
+  }
+  return m.tris;
+}
+
+/** Bookshop 3D bookcase packed with varied-height colourful book blocks (varied wood/painted shelf finish & spine moods per pand). */
+export function bookcase(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`);
+  const frames = ['#5a3c22', '#3a2014', '#1f3828', '#263c58', '#8a643c'] as const;
+  const palettes = [
+    ['#8a2a24', '#284a6e', '#c8a23c', '#3a6a44', '#6e3a68', '#d8ceb8'],
+    ['#d84838', '#f2be28', '#2c78b8', '#4ca058', '#f2ece0', '#323842'],
+    ['#5c3c24', '#8c5838', '#c8a878', '#3c5244', '#7c2c24', '#e6dcc8'],
+  ] as const;
+  const frameHex = frames[Math.floor(r('frame') * frames.length)];
+  const spines = palettes[Math.floor(r('pal') * palettes.length)];
+  const n = Math.max(3, Math.floor(w / 0.24));
+  for (let s = 0; s < 3; s++) {
+    const z = 0.36 + s * 0.44;
+    m.box(-w / 2, w / 2, -0.18, 0.14, z - 0.03, z, frameHex, { ends: false });
+    for (let i = 0; i < n; i++) {
+      if (r(`gap${s}:${i}`) < 0.1) continue;
+      const x = -w / 2 + (i + 0.5) * (w / n), h = 0.19 + r(`bh${s}:${i}`) * 0.12;
+      m.box(x - 0.09, x + 0.09, -0.12, 0.12, z, z + h, spines[Math.floor(r(`bc${s}:${i}`) * spines.length)], { ends: false });
+    }
+  }
+  return m.tris;
+}
+
+/** Supermarket / drugstore 3D stocked grocery gondola with brand-coloured header valance, yellow price strips, and colourful packs. */
+export function gondolaAisle(w: number, accentHex: string, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`), packs = ['#d03828', '#1f6bb0', '#3f8c46', '#eab224', '#f0ece2', '#8a4898', '#e67222'];
+  // Brand-coloured header valance
+  m.box(-w / 2, w / 2, -0.2, 0.18, 1.56, 1.74, accentHex, { ends: false });
+  const n = Math.max(3, Math.floor(w / 0.28));
+  for (let s = 0; s < 3; s++) {
+    const z = 0.36 + s * 0.38;
+    m.box(-w / 2, w / 2, -0.2, 0.18, z - 0.03, z, '#ebe7df', { ends: false });
+    m.quad([-w / 2, 0.185, z - 0.03], [w / 2, 0.185, z - 0.03], [w / 2, 0.185, z], [-w / 2, 0.185, z], '#f4c830', [0, 1, 0]);
+    for (let i = 0; i < n; i++) {
+      const x = -w / 2 + (i + 0.5) * (w / n), h = 0.18 + r(`gh${s}:${i}`) * 0.08;
+      m.box(x - 0.1, x + 0.1, -0.14, 0.14, z, z + h, packs[Math.floor(r(`gc${s}:${i}`) * packs.length)], { ends: false });
+    }
+  }
+  return m.tris;
+}
+
+/** Café / bar 3D bistro table with glowing table lamp + two side chairs (deterministically varied wood/marble/chair tones per pand). */
+export function cafeTable(seed = 'ct'): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`);
+  const moods = [
+    { top: '#6e4a2c', chair: '#3a2416', lamp: '#ffd480' }, // Classic Dutch brown café
+    { top: '#f2eee6', chair: '#c8a46c', lamp: '#ffe4b0' }, // Parisian marble & rattan
+    { top: '#d8bc90', chair: '#3a5a44', lamp: '#fff0c8' }, // Nordic birch & sage
+    { top: '#4a2e1c', chair: '#7a2824', lamp: '#ffc468' }, // Warm bistro walnut & burgundy
+  ] as const;
+  const md = moods[Math.floor(r('mood') * moods.length)];
+  m.box(-0.34, 0.34, -0.34, 0.34, 0.72, 0.76, md.top, { ends: false });
+  m.box(-0.04, 0.04, -0.04, 0.04, 0, 0.72, '#1e1c1a', { ends: false });
+  m.box(-0.07, 0.07, -0.07, 0.07, 0.76, 0.94, md.lamp, { ends: false });
+  m.quad([-0.07, 0.071, 0.76], [0.07, 0.071, 0.76], [0.07, 0.071, 0.94], [-0.07, 0.071, 0.94], md.lamp, [0, 1, 0], true);
+  for (const sx of [-0.52, 0.52]) {
+    m.box(sx - 0.16, sx + 0.16, -0.16, 0.16, 0.42, 0.47, md.chair, { ends: false });
+    m.box(sx - 0.16, sx + 0.16, sx < 0 ? -0.16 : 0.12, sx < 0 ? -0.12 : 0.16, 0.47, 0.84, md.chair, { ends: false });
+  }
+  return m.tris;
+}
+
+/** Boutique / clothing 3D garment rail with hanging colourful coats & dresses (5 curated Amsterdam fashion moods + varied rail finishes & hem lengths). */
+export function garmentRack(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`);
+  const moods = [
+    { rail: '#c8a248', cloth: ['#2c3442', '#9a3c36', '#c8b496', '#3a5244', '#524842', '#c88a48'] }, // Warm Linen & Terracotta
+    { rail: '#202024', cloth: ['#1c1e22', '#e8e4dc', '#7c7872', '#2c323c', '#c8b8a0', '#424448'] }, // Minimalist Monochrome
+    { rail: '#282a2e', cloth: ['#244674', '#3a6498', '#1c2c46', '#b8864c', '#d8cdb8', '#7a3a2c'] }, // Raw Indigo Denim & Tan
+    { rail: '#d4ae52', cloth: ['#d46a88', '#7c2a44', '#f0dcd8', '#3a2834', '#c89a68', '#a84862'] }, // Blush & Velvet
+    { rail: '#3a4a3e', cloth: ['#d89828', '#2e6e5c', '#b84428', '#4a3868', '#c8b278', '#3a5c3a'] }, // Eclectic Vintage
+  ] as const;
+  const md = moods[Math.floor(r('mood') * moods.length)];
+  m.strip([-w / 2, 0, 1.48], [w / 2, 0, 1.48], 0.035, md.rail, [0, 1, 0]);
+  for (const x of [-w / 2, w / 2]) m.strip([x, 0, 0], [x, 0, 1.48], 0.035, md.rail, [0, 1, 0]);
+  const n = Math.max(2, Math.floor((w - 0.2) / 0.26));
+  for (let i = 0; i < n; i++) {
+    const x = -w / 2 + 0.1 + (i + 0.5) * ((w - 0.2) / n);
+    const zBot = 0.52 + r(`hl${i}`) * 0.3;
+    m.box(x - 0.09, x + 0.09, -0.08, 0.08, zBot, 1.44, md.cloth[Math.floor(r(`cl${i}`) * md.cloth.length)], { ends: false });
+  }
+  return m.tris;
+}
+
+/** HEMA Bakkerij 3D vitrine with red brand trim and iconic pink-glazed Tompouce pastries. */
+export function hemaVitrine(w: number): PropTri[] {
+  const m = new Mesh();
+  m.box(-w / 2, w / 2, -0.18, 0.22, 0, 0.64, '#f6f4f0', { ends: false });
+  m.box(-w / 2, w / 2, -0.2, 0.24, 0.64, 0.72, '#e01e26', { ends: false });
+  const n = Math.max(2, Math.floor(w / 0.36));
+  for (let i = 0; i < n; i++) {
+    const x = -w / 2 + (i + 0.5) * (w / n);
+    m.box(x - 0.1, x + 0.1, -0.06, 0.14, 0.72, 0.81, '#f4e4b4', { ends: false });
+    m.box(x - 0.1, x + 0.1, -0.06, 0.14, 0.81, 0.84, '#f498b4', { ends: false });
+  }
+  return m.tris;
+}
+
+/** FEBO 3D glowing automatiek snack wall above blonde-oak lower counter. */
+export function feboAutomatiek(w: number): PropTri[] {
+  const m = new Mesh();
+  m.box(-w / 2, w / 2, -0.24, 0.14, 0, 0.72, '#d8bc90', { ends: false });
+  m.box(-w / 2, w / 2, -0.26, -0.04, 0.72, 1.76, '#c8ced4', { ends: false });
+  const cols = Math.max(3, Math.floor(w / 0.36));
+  for (let r = 0; r < 3; r++) {
+    const z = 0.82 + r * 0.3;
+    for (let i = 0; i < cols; i++) {
+      const x = -w / 2 + (i + 0.5) * (w / cols);
+      m.quad([x - 0.12, -0.03, z], [x + 0.12, -0.03, z], [x + 0.12, -0.03, z + 0.2], [x - 0.12, -0.03, z + 0.2], '#ffe498', [0, 1, 0], true);
+      m.box(x - 0.08, x + 0.08, -0.02, 0.05, z + 0.03, z + 0.11, i % 2 === 0 ? '#c47a2c' : '#a85e24', { ends: false });
+    }
+  }
+  return m.tris;
+}
+
+/** Wok to Walk 3D electric magenta & black wok counter with glowing flames & takeaway noodle boxes. */
+export function wokBar(w: number): PropTri[] {
+  const m = new Mesh();
+  m.box(-w / 2, w / 2, -0.22, 0.24, 0, 0.72, '#1c1a1e', { ends: false });
+  m.box(-w / 2, w / 2, -0.23, 0.25, 0.1, 0.24, '#e01868', { ends: false });
+  m.box(-w / 2, w / 2, -0.24, 0.26, 0.72, 0.77, '#c8ced4', { ends: false });
+  for (const wx of [-w * 0.24, w * 0.04]) {
+    m.box(wx - 0.16, wx + 0.16, -0.1, 0.14, 0.77, 0.86, '#1c1a1e', { ends: false });
+    m.box(wx - 0.08, wx + 0.08, -0.04, 0.08, 0.86, 0.96, '#ff6818', { ends: false });
+    m.quad([wx - 0.08, 0.081, 0.86], [wx + 0.08, 0.081, 0.86], [wx + 0.08, 0.081, 0.96], [wx - 0.08, 0.081, 0.96], '#ff6818', [0, 1, 0], true);
+  }
+  for (let b = 0; b < 2; b++) {
+    m.box(w * 0.28, w * 0.42, -0.06, 0.1, 0.77 + b * 0.16, 0.91 + b * 0.16, '#f6f4f0', { ends: false });
+    m.box(w * 0.28, w * 0.42, -0.06, 0.1, 0.81 + b * 0.16, 0.86 + b * 0.16, '#e01868', { ends: false });
+  }
+  return m.tris;
+}
+
+/** Rituals / Luxury Cosmetics 3D amber-backlit flacon shelves & dark slate water-island sink. */
+export function ritualsSanctuary(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`), cols = ['#d8a848', '#a8384c', '#2e5842', '#e8d8bc', '#9c6028'];
+  m.quad([-w / 2, -0.22, 0.35], [w / 2, -0.22, 0.35], [w / 2, -0.22, 1.65], [-w / 2, -0.22, 1.65], '#8a5a24', [0, 1, 0], true);
+  const n = Math.max(3, Math.floor(w / 0.28));
+  for (let s = 0; s < 3; s++) {
+    const z = 0.4 + s * 0.4;
+    m.box(-w / 2, w / 2, -0.2, 0.08, z - 0.03, z, '#201c1a', { ends: false });
+    for (let i = 0; i < n; i++) m.box(-w / 2 + (i + 0.3) * (w / n), -w / 2 + (i + 0.7) * (w / n), -0.1, 0.05, z, z + 0.18, cols[Math.floor(r(`f${s}:${i}`) * cols.length)], { ends: false });
+  }
+  m.box(-w * 0.38, w * 0.28, 0.14, 0.46, 0, 0.68, '#343230', { ends: false });
+  m.box(-w * 0.16, w * 0.06, 0.2, 0.4, 0.68, 0.8, '#22201e', { ends: false });
+  return m.tris;
+}
+
+/** Pizzeria 3D domed oven with glowing fire + stacked pizza boxes. */
+export function pizzaOven(w: number, accentHex: string): PropTri[] {
+  const m = new Mesh();
+  m.box(-w * 0.46, w * 0.06, -0.22, 0.26, 0, 0.72, '#6e3624', { ends: false });
+  m.box(-w * 0.42, w * 0.02, -0.18, 0.2, 0.72, 1.24, '#a64e34', { ends: false });
+  m.quad([-w * 0.3, 0.21, 0.78], [-w * 0.1, 0.21, 0.78], [-w * 0.1, 0.21, 1.02], [-w * 0.3, 0.21, 1.02], '#ff7218', [0, 1, 0], true);
+  for (let i = 0; i < 5; i++) m.box(w * 0.14, w * 0.44, -0.06, 0.24, 0.74 + i * 0.055, 0.79 + i * 0.055, i % 2 === 0 ? '#f4f0e8' : accentHex, { ends: false });
+  return m.tris;
+}
+
+/** Fast-food / Telecom 3D counter + glowing menu/promo screen & standing self-order kiosk. */
+export function fastFoodKiosks(w: number, accentHex: string): PropTri[] {
+  const m = new Mesh();
+  m.box(-w / 2, w / 2, -0.2, 0.18, 0, 0.74, '#222428', { ends: false });
+  m.box(-w / 2, w / 2, -0.21, 0.19, 0.1, 0.24, accentHex, { ends: false });
+  m.quad([-w * 0.42, -0.18, 1.15], [w * 0.42, -0.18, 1.15], [w * 0.42, -0.18, 1.68], [-w * 0.42, -0.18, 1.68], '#ffe4a8', [0, 1, 0], true);
+  for (const kx of [-w * 0.28, w * 0.28]) {
+    m.box(kx - 0.16, kx + 0.16, 0.22, 0.36, 0, 1.24, '#1c2026', { ends: false });
+    m.quad([kx - 0.12, 0.37, 0.64], [kx + 0.12, 0.37, 0.64], [kx + 0.12, 0.37, 1.12], [kx - 0.12, 0.37, 1.12], '#78c8f8', [0, 1, 0], true);
+  }
+  return m.tris;
+}
+
+/** Pharmacy 3D glowing green/blue cross + OTC shelves & oak consultation counter. */
+export function pharmacyCross(w: number, accentHex: string): PropTri[] {
+  const m = new Mesh();
+  m.box(-w / 2, w / 2, -0.22, 0.06, 0.36, 1.48, '#f2f4f2', { ends: false });
+  m.quad([-0.18, 0.07, 1.16], [0.18, 0.07, 1.16], [0.18, 0.07, 1.28], [-0.18, 0.07, 1.28], accentHex, [0, 1, 0], true);
+  m.quad([-0.06, 0.07, 1.04], [0.06, 0.07, 1.04], [0.06, 0.07, 1.4], [-0.06, 0.07, 1.4], accentHex, [0, 1, 0], true);
+  m.box(-w * 0.42, w * 0.42, 0.12, 0.44, 0, 0.78, '#9c7c56', { ends: false });
+  return m.tris;
+}
+
+/** Hardware / Bouwmarkt 3D vertical lumber planks + stacked white 10L paint buckets. */
+export function hardwareRack(w: number): PropTri[] {
+  const m = new Mesh();
+  m.box(-w / 2, w / 2, -0.2, 0.16, 1.54, 1.72, '#1e4c8a', { ends: false });
+  for (let i = 0; i < 4; i++) {
+    const x = -w * 0.42 + i * 0.14;
+    m.box(x, x + 0.08, -0.1, 0.06, 0, 1.48, i % 2 === 0 ? '#d2ae78' : '#be945c', { ends: false });
+  }
+  for (let i = 0; i < 3; i++) {
+    const x = w * 0.06 + i * 0.24;
+    m.box(x - 0.09, x + 0.09, -0.06, 0.14, 0, 0.48, '#f4f2ee', { ends: false });
+    m.box(x - 0.095, x + 0.095, -0.065, 0.145, 0.2, 0.34, i % 2 === 0 ? '#e86418' : '#1e4c8a', { ends: false });
+  }
+  return m.tris;
+}
+
+/** Bistro / Bruin Café 3D banquette or panelled mahogany bar with brass footrail & lit candles. */
+export function bistroBooth(w: number, seed: string): PropTri[] {
+  const m = new Mesh(), r = (k: string) => hash01(`${seed}:${k}`);
+  const bench = ['#8c3830', '#3a5a44', '#b87a24', '#2c3c58'][Math.floor(r('b') * 4)];
+  m.box(-w / 2, w / 2, -0.24, 0.12, 0, 0.44, bench, { ends: false });
+  m.box(-w / 2, w / 2, -0.24, -0.08, 0.44, 0.88, bench, { ends: false });
+  for (const tx of [-w * 0.26, w * 0.26]) {
+    m.box(tx - 0.24, tx + 0.24, 0.14, 0.46, 0.68, 0.74, '#f6f2ea', { ends: false });
+    m.box(tx - 0.04, tx + 0.04, 0.26, 0.34, 0, 0.68, '#22201e', { ends: false });
+    m.box(tx - 0.04, tx + 0.04, 0.26, 0.34, 0.74, 0.88, '#ffd480', { ends: false });
+    m.quad([tx - 0.04, 0.341, 0.74], [tx + 0.04, 0.341, 0.74], [tx + 0.04, 0.341, 0.88], [tx - 0.04, 0.341, 0.88], '#ffd480', [0, 1, 0], true);
+  }
+  return m.tris;
+}
+
 /** Cost of each fixed-size prop (tested against its builder). */
 export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32 } as const;
 /** A bucket tier's cost for `w`. */

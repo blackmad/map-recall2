@@ -74,6 +74,12 @@ import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
 import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled } from './coarseSplit.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
+import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
+import { GOODS_BASE, VARIETY_BASE, goods2Base, shopRoomBase, retailRealOn } from './retailPages.js';
+import { GOODS_LAYERS, GOODS2_LAYERS } from './retailGoods.js';
+import { LOGO_ATLAS_2_PATH, LOGO_ATLAS_PATH, logoFor, retailLogoLayer } from './retailLogos.js';
+import { CHAIN_LOGO_PACK } from './retailChainLogos.gen.js';
+import { chainLogoPath, TEMPLATE_CHAIN_LOGO, TEMPLATE_WORDMARK } from './retailChainLogos.js';
 import { SLOT_LAYER_COUNT, cityLookEnabled, createCityLookMaterial, createCityUniforms, getCityLook, loadCityBrick, paintSlotLayers } from './look/cityLook.js';
 import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
 import { shaderFacadesEnabled } from './look/facadeShader.js';
@@ -249,6 +255,33 @@ const tileKeyAt = (polygons: number[][][][], zoom: number): string => {
 
 /** Landmarks keep their own form; kit-modelled parts and bodies pass through, the rest get a period fallback (roofMesh.ts). */
 const exceptLandmarks = <T extends { properties: Record<string, unknown>; type: 'Feature'; geometry: unknown }>(decorate: (f: T) => T, ids: ReadonlySet<string>, listed?: ReadonlySet<string>) => exceptLandmarksOf(decorate, ids, KIT_MODELLED_IDS, listed);
+export function lookupRetailLogo(id: string, template?: string): { url: string; nx: number; ny: number; nw: number; nh: number; aspect: number } | null {
+  const candidates = [
+    template ? TEMPLATE_WORDMARK[template] : undefined,
+    id ? TEMPLATE_WORDMARK[id] : undefined,
+    template ? TEMPLATE_CHAIN_LOGO[template] : undefined,
+    id,
+    template,
+  ];
+  for (const k of candidates) {
+    if (!k) continue;
+    const hit = CHAIN_LOGO_PACK.logos[k];
+    if (hit) {
+      const [page, x, y, w, h] = hit, P = CHAIN_LOGO_PACK.size;
+      return { url: chainLogoPath(page), nx: x / P, ny: y / P, nw: w / P, nh: h / P, aspect: w / h };
+    }
+  }
+  for (const k of [template, id]) {
+    if (!k) continue;
+    const hit = logoFor(k as any);
+    if (hit) {
+      const [u0, v0, u1, v1] = hit.rect;
+      return { url: hit.page ? LOGO_ATLAS_2_PATH : LOGO_ATLAS_PATH, nx: u0, ny: 1 - v1, nw: u1 - u0, nh: v1 - v0, aspect: hit.aspect };
+    }
+  }
+  return null;
+}
+
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
@@ -2839,6 +2872,8 @@ export class ThreeBuildings {
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
+        shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + SHOP_ROOM_LAYERS] : [-1, -1] },
+        shopGoodsRanges: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + GOODS_BASE, retailLogoLayer() + GOODS_BASE + GOODS_LAYERS, retailLogoLayer() + VARIETY_BASE, retailLogoLayer() + goods2Base() + GOODS2_LAYERS] : [-1, -1, -1, -1] },
       }));
     }
     if (this.lit) {

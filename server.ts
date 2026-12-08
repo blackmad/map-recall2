@@ -242,6 +242,9 @@ async function startServer() {
     // Vite's SPA fallback otherwise rewrites this directory URL to the React
     // root index. Serve the standalone vanilla-JS prototype first.
     const canalDrivePath = path.join(process.cwd(), 'public', 'canal-drive');
+    app.use('/canal-drive/local-shopfronts-thumbs', express.static(path.join(process.cwd(), 'artifacts', 'shopfronts', 'thumbs'), {
+      setHeaders: (response) => response.setHeader('Cache-Control', 'no-cache'),
+    }));
     app.use('/canal-drive', express.static(canalDrivePath, {
       index: 'index.html',
       // Canal Recall still uses unversioned browser bundles. Require

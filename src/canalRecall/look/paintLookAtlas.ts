@@ -10,7 +10,8 @@ import { SHOP_KINDS, bayTextures, releaseBayTextures, type Look } from '../bayTe
 import { retailGroundOn } from '../retailTemplates.js';
 import { glyphCellBox, LOGO_ATLAS_PATH, LOGO_ATLAS_2_PATH, retailLogoLayer } from '../retailLogos.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './palette.js';
-import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailPageCount, retailRealOn } from '../retailPages.js';
+import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailPageCount, retailRealOn, shopRoomBase } from '../retailPages.js';
+import { SHOP_ROOM_LAYERS, paintShopRoomLayer } from './shopRoomAtlas.js';
 import { retailIndie2On } from '../retailIndie2.js';
 import { FILLER_LAYERS, paintFillerLayer } from '../retailPaneFillers.js';
 import { shopVarietyOn } from '../shopVariety.js';
@@ -157,6 +158,9 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
     if (shopVarietyOn()) for (let k = 0; k < FILLER_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + VARIETY_BASE + k, size, k, paintFillerLayer); await yieldBudget(); }
     // Lane retail-r2-20261129 (`?retailIndie2=0` off): the second goods block after the fillers (retailPages.ts goods2Base).
     if (retailIndie2On()) for (let k = 0; k < GOODS2_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + goods2Base() + k, size, k, paintGoods2Layer); await yieldBudget(); }
+    // Storefronts 2.0: 3 architectural ShopRoomAtlas layers (12 room families) for parallax interior mapping.
+    const roomBase = shopRoomBase();
+    for (let k = 0; k < SHOP_ROOM_LAYERS; k++) { paintShopRoomPage(colour, mask, logoLayer + roomBase + k, size, k); await yieldBudget(); }
   }
   let brick: CanvasImageSource = document.createElement('canvas');
   if (look === 'photo') {
@@ -209,6 +213,23 @@ function paintGoodsPage(colour: Uint8Array, mask: Uint8Array, layer: number, siz
     const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
     colour[at * 4] = pixels[from]; colour[at * 4 + 1] = pixels[from + 1]; colour[at * 4 + 2] = pixels[from + 2]; colour[at * 4 + 3] = 255;
     mask[at * 2] = 0; mask[at * 2 + 1] = 0;
+  }
+}
+
+/** Storefronts 2.0: paint one ShopRoomAtlas layer (colour RGBA + emissive warmth in mask.g). */
+function paintShopRoomPage(colour: Uint8Array, mask: Uint8Array, layer: number, size: number, page: number): void {
+  const px = size * size;
+  const colCanvas = document.createElement('canvas'); colCanvas.width = colCanvas.height = size;
+  const emCanvas = document.createElement('canvas'); emCanvas.width = emCanvas.height = size;
+  const colCtx = colCanvas.getContext('2d', { willReadFrequently: true })!;
+  const emCtx = emCanvas.getContext('2d', { willReadFrequently: true })!;
+  paintShopRoomLayer(colCtx as unknown as Ctx2D, emCtx as unknown as Ctx2D, page, size);
+  const colPx = colCtx.getImageData(0, 0, size, size).data;
+  const emPx = emCtx.getImageData(0, 0, size, size).data;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
+    colour[at * 4] = colPx[from]; colour[at * 4 + 1] = colPx[from + 1]; colour[at * 4 + 2] = colPx[from + 2]; colour[at * 4 + 3] = 255;
+    mask[at * 2] = 0; mask[at * 2 + 1] = emPx[from + 1];
   }
 }
 

@@ -14,7 +14,11 @@
 import { createRecipeLook, RECIPE_LOOK_SHARED } from '../../../src/canalRecall/buildingRecipe/recipeLook.ts';
 import { plainBounds, withinView } from '../../../src/canalRecall/engine/worldStreamer.ts';
 import { normaliseLandmarkMaterials } from '../../../src/canalRecall/landmarks/landmarkShading.ts';
-import { attachRetailFit } from '../../../src/canalRecall/retailFit/three.ts';
+import { attachRetailFit, installRetailApertures, installRetailApertureTemplates } from '../../../src/canalRecall/retailFit/three.ts';
+import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.ts';
+import { SHOP_ROOM_LAYERS } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
+import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
+import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
@@ -245,6 +249,11 @@ export class SignatureLandmarks {
    * `buildingTypes: false` under `?recipeTiles=1`, whose tiles carry the types.
    */
   _loadBuildingTypes() {
+    if (!this._aperturesRequested && typeof window !== 'undefined' && typeof fetch === 'function') {
+      this._aperturesRequested = true;
+      fetch(new URL('./retail-apertures.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertures(d); }).catch(() => {});
+      fetch(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertureTemplates(d); }).catch(() => {});
+    }
     if (this.streetChunks !== true || !this.buildingTypes) return;
     const script = document.createElement('script');
     script.src = new URL('./js/building-types.bundle.js', window.location.href).href;
@@ -1747,6 +1756,23 @@ export class SignatureLandmarks {
     }
     if (!material.vertexColors || material.type !== 'MeshLambertMaterial' || material.map) return null;
     return isDepthFadeOptOut(material) ? 'noFade' : 'fade';
+  }
+
+  _ensureApertureBatch(transform) {
+    if (this._apertureBatch) return this._apertureBatch;
+    if (!this._sharedRoot || !this.cityLook) return null;
+    const t = transform.elements;
+    const lo = retailLogoLayer() + shopRoomBase();
+    this._apertureBatch = new ApertureBatch(THREE, {
+      parent: this._sharedRoot,
+      origin: [t[12], t[13], t[14]],
+      material: () => {
+        const mat = this.cityLook.material({ lit: this._lit, kind: 'slot', side: THREE.FrontSide });
+        if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + SHOP_ROOM_LAYERS];
+        return mat;
+      },
+    });
+    return this._apertureBatch;
   }
 
   _landmarkBatch(entry) {

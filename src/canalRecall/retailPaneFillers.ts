@@ -48,27 +48,8 @@ export function fillerCellPx(family: RoomFamily, kind: FillerKind, size: number)
 
 const W = GOODS_W, H = GOODS_H;
 const { rect, round, oval, poly, glow, room, shelves, packets, pick, PRODUCT } = G;
-const SKIN = ['#e8c8a8', '#c89a74', '#8a5a3a', '#f0d4bc', '#6a4028'];
-const HAIR = ['#2a1e16', '#4a3020', '#8a6a3a', '#1a1a1a', '#c8a070', '#6a6a6a'];
-const TOPS = ['#2f4a6a', '#a83a2a', '#e8e2d2', '#3a6a3a', '#d8a030', '#1e1e22', '#7a4a8a', '#c86a8a'];
 
-/** A person from the waist up (seated at a table or the counter), seat line at y. */
-function person(p: P, x: number, y: number, s: number): void {
-  const top = pick(p.r, TOPS);
-  round(p, x - 11 * s, y - 34 * s, 22 * s, 36 * s, 7 * s, top);
-  rect(p, x - 2.5 * s, y - 40 * s, 5 * s, 6 * s, pick(p.r, SKIN));
-  oval(p, x, y - 47 * s, 7 * s, 8.5 * s, pick(p.r, SKIN));
-  oval(p, x, y - 51 * s, 7.4 * s, 5.5 * s, pick(p.r, HAIR));
-}
-/** A standing person (shopkeeper behind a counter, a customer), feet at y. */
-function standing(p: P, x: number, y: number, s: number): void {
-  const top = pick(p.r, TOPS);
-  rect(p, x - 7 * s, y - 50 * s, 6 * s, 50 * s, '#2a2a30'); rect(p, x + 1 * s, y - 50 * s, 6 * s, 50 * s, '#2a2a30');
-  round(p, x - 11 * s, y - 92 * s, 22 * s, 44 * s, 6 * s, top);
-  oval(p, x, y - 100 * s, 7 * s, 8.5 * s, pick(p.r, SKIN));
-  oval(p, x, y - 104 * s, 7.4 * s, 5.5 * s, pick(p.r, HAIR));
-}
-/** A small table with two chairs, top at y. */
+/** A small table with two chairs, top at y (zero human figures — Storefronts 2.0). */
 function table(p: P, x: number, y: number, top: string, leg: string, chair: string): void {
   round(p, x - 34, y - 26, 9, 46, 2, chair); round(p, x + 25, y - 26, 9, 46, 2, chair);
   oval(p, x, y, 24, 5, top); rect(p, x - 2, y, 4, 34, leg); rect(p, x - 10, y + 32, 20, 3, leg);
@@ -98,35 +79,33 @@ const DRESS: Readonly<Record<RoomFamily, Dress>> = {
 
 const PAINTERS: Record<FillerKind, (p: P, fam: RoomFamily) => void> = {
   tablesBright(p, fam) {
-    // The takeaway's or ijssalon's seating: formica tables, two diners, a shelf of drinks on the family wall.
+    // Architectural cafe/takeaway seating: clean tables and shelves, zero human figures.
     const d = DRESS[fam];
     room(p, '', '');
-    shelves(p, [104], d.shelf, 0, W); for (let x = 8; x < W - 8; x += 12) round(p, x, 88, 7, 16, 1.5, pick(p.r, ['#d8452f', '#f2e8d0', '#3f8f4a', '#f2b92e']));
-    person(p, 30, 186, 1); person(p, 118, 186, 0.92);
+    shelves(p, [104], d.shelf, 0, W); for (let x = 8; x < W - 8; x += 14) round(p, x, 88, 7, 16, 1.5, pick(p.r, ['#b55a44', '#e8dfd0', '#4f7a52', '#c9a048']));
     table(p, 40, 190, d.table, d.leg, d.chair); table(p, 116, 196, d.table, d.leg, d.chair);
-    for (const x of [34, 46, 112]) round(p, x, 180, 5, 10, 1, pick(p.r, ['#d8452f', '#f2e8d0', '#3f8f4a']));
+    for (const x of [34, 46, 112]) round(p, x, 180, 5, 10, 1, pick(p.r, ['#c8b8a0', '#f2e8d0', '#5a7a52']));
     decals(p, p.r() < 0.5);
   },
   tablesWarm(p, fam) {
-    // A sit-down room: framed pictures on the family wall, pendant lamps, wooden tables with diners.
+    // A sit-down room: framed architectural prints, warm pendant lamps, wooden tables with candlelight.
     const d = DRESS[fam];
     room(p, '', '');
     for (const [x, w] of [[14, 30], [60, 22], [98, 34]] as const) { rect(p, x - 2, 74, w + 4, 30, '#3a2a1a'); rect(p, x, 76, w, 26, pick(p.r, ['#8aa0b0', '#c8b080', '#a8604a', '#6a8a6a'])); }
     for (const x of [38, 112]) { rect(p, x, 0, 1, 64, '#222'); poly(p, [[x - 10, 72], [x + 10, 72], [x + 5, 60], [x - 5, 60]], '#e8c070'); glow(p, x, 78, 36, '255,190,110', 0.6); }
-    person(p, 22, 182, 1); person(p, 58, 184, 0.95); person(p, 126, 182, 1);
     table(p, 40, 188, d.table, d.leg, d.chair); table(p, 116, 190, d.table, d.leg, d.chair);
-    for (const x of [32, 48, 110, 122]) { oval(p, x, 184, 4, 2, '#ffffff'); }
+    for (const x of [32, 48, 110, 122]) { oval(p, x, 184, 4, 2, '#f0ece2'); }
     rect(p, 112, 176, 2, 8, '#e8e0c0'); glow(p, 113, 176, 6, '255,220,150', 0.8);
     if (p.r() < 0.6) decals(p, true);
   },
   windowBar(p, fam) {
-    // A ledge along the glass with stools, two people at it looking out; a shelf of jars on the family wall behind.
+    // A timber ledge along the glass with stools and pendant lights; warm shelf of jars behind.
     const d = DRESS[fam];
     room(p, '', '');
-    shelves(p, [104], d.shelf, 0, W); for (let x = 6; x < W - 10; x += 16) round(p, x, 80, 12, 24, 2, pick(p.r, ['#c8782f', '#e8e2d2', '#5a8a4a', '#a8422a']));
-    person(p, 40, 174, 1.1); person(p, 108, 174, 1.05);
+    shelves(p, [104], d.shelf, 0, W); for (let x = 6; x < W - 10; x += 16) round(p, x, 80, 12, 24, 2, pick(p.r, ['#b8783a', '#e8e2d2', '#5a7a4a', '#984a32']));
+    for (const x of [42, 108]) { rect(p, x, 0, 1, 52, '#222'); oval(p, x, 56, 7, 5, '#e8c070'); glow(p, x, 60, 28, '255,196,120', 0.45); }
     rect(p, 0, 168, W, 7, d.counterTop); rect(p, 0, 175, W, 3, 'rgba(0,0,0,0.3)');
-    for (const x of [28, 40, 100, 112]) oval(p, x, 165, 4, 3, pick(p.r, ['#ffffff', '#c8782f', '#e8e0c0']));
+    for (const x of [28, 40, 100, 112]) oval(p, x, 165, 4, 3, pick(p.r, ['#f4f0e8', '#c8782f', '#e8e0c0']));
     for (const x of [40, 108]) { rect(p, x - 2, 178, 4, 46, '#3a3a3a'); oval(p, x, 178, 10, 3, '#2a2a2a'); rect(p, x - 9, 220, 18, 2, '#3a3a3a'); }
     decals(p, p.r() < 0.5);
   },
@@ -146,8 +125,8 @@ const PAINTERS: Record<FillerKind, (p: P, fam: RoomFamily) => void> = {
     }
     rect(p, x0 + w / 2 - 1, 50, 2, 170, 'rgba(120,130,140,0.8)'); rect(p, x0 + w - 6, 110, 2, 40, '#888');
     rect(p, x0 + 2, 52, 5, 166, 'rgba(255,255,255,0.4)');
-    if (fam === 'shop') { shelves(p, [110], DRESS[fam].shelf, 90, W); packets(p, 90, W, 110, 14, 24, PRODUCT, 5, 10); standing(p, 118, 226, 0.95); }
-    else { person(p, 118, 188, 0.9); table(p, 118, 194, DRESS[fam].table, DRESS[fam].leg, DRESS[fam].chair); }
+    if (fam === 'shop') { shelves(p, [110, 152], DRESS[fam].shelf, 90, W); packets(p, 90, W, 110, 14, 24, PRODUCT, 5, 10); packets(p, 90, W, 152, 14, 24, PRODUCT, 5, 10); }
+    else { table(p, 118, 194, DRESS[fam].table, DRESS[fam].leg, DRESS[fam].chair); }
     decals(p, true);
   },
   menuPoster(p, fam) {
@@ -170,22 +149,21 @@ const PAINTERS: Record<FillerKind, (p: P, fam: RoomFamily) => void> = {
     for (const [x, len] of [[30, 70], [78, 56], [124, 76]] as const) { rect(p, x, 0, 1, len, '#1a1a1a'); oval(p, x, len + 6, 9, 7, '#f6d090'); glow(p, x, len + 6, 44, '255,196,120', 0.7); }
     rect(p, 6, 110, 10, 14, '#e8c070'); glow(p, 11, 116, 26, '255,200,130', 0.6);
     for (const x of [44, 110]) { oval(p, x, 186, 26, 5, d.table); rect(p, x - 2, 186, 4, 36, d.leg); }
-    person(p, 98, 182, 0.95);
     rect(p, 128, 160, 14, 62, '#4a3020'); for (let k = 0; k < 8; k++) oval(p, 128 + 14 * p.r(), 130 + 34 * p.r(), 9, 4, pick(p.r, ['#3a6a2a', '#2a5a22', '#4a7a32']));
     rect(p, 64, 196, 10, 12, '#f0e0c0'); glow(p, 69, 198, 10, '255,220,150', 0.8);
     if (p.r() < 0.7) decals(p, false);
   },
   promoPoster(p, fam) {
-    // A campaign poster inside the glass (a figure on a colour field, a stripe of offer), stocked shelves round it.
+    // A graphic typographic campaign poster inside the glass (geometric color block, zero cartoon faces).
     const d = DRESS[fam];
     room(p, '', '');
     shelves(p, [96, 140], d.shelf); for (const y of [96, 140]) packets(p, 0, W, y, 16, 26, PRODUCT, 5, 10);
-    const field = pick(p.r, ['#e8457a', '#2f6fb0', '#f2b92e', '#3f8f4a', '#d8452f', '#1e1e22', '#c9b8e8']);
-    rect(p, 22, 34, W - 44, 170, '#f8f6f0'); rect(p, 25, 37, W - 50, 164, field);
-    const skin = pick(p.r, SKIN), x = W / 2 + (p.r() - 0.5) * 20;
-    oval(p, x, 84, 16, 20, skin); oval(p, x, 72, 18, 12, pick(p.r, HAIR));
-    poly(p, [[x - 30, 150], [x + 30, 150], [x + 22, 106], [x - 22, 106]], pick(p.r, ['#f4f1ea', '#1e1e22', '#e8c070', '#a83a2a']));
-    rect(p, 25, 156, W - 50, 22, '#f8f6f0'); rect(p, 32, 162, 50, 10, field); rect(p, 90, 162, 26, 10, '#1e1e22');
+    const field = pick(p.r, ['#b84866', '#2e5c8a', '#c99c38', '#3c6e44', '#b04836', '#26282c', '#7c7098']);
+    rect(p, 22, 34, W - 44, 170, '#ece8de'); rect(p, 25, 37, W - 50, 164, field);
+    rect(p, 34, 56, W - 68, 72, 'rgba(255,252,246,0.16)');
+    rect(p, 42, 74, W - 84, 12, '#f2eee4');
+    rect(p, 42, 94, (W - 84) * 0.72, 8, 'rgba(242,238,228,0.75)');
+    rect(p, 25, 156, W - 50, 22, '#ece8de'); rect(p, 32, 162, 50, 10, field); rect(p, 90, 162, 26, 10, '#1e1e22');
     for (let k = 0; k < 3; k++) rect(p, 32, 184 + k * 5, 60 - k * 12, 2, 'rgba(255,255,255,0.85)');
   },
   plinthDisplay(p, fam) {
@@ -207,7 +185,6 @@ const PAINTERS: Record<FillerKind, (p: P, fam: RoomFamily) => void> = {
     const d = DRESS[fam];
     room(p, '', '');
     shelves(p, [70, 104, 138], d.shelf); for (const y of [70, 104, 138]) packets(p, 0, W, y, 14, 26, d.stock, 5, 12);
-    standing(p, 92, 210, 0.95);
     rect(p, 0, 160, W, 66, d.counter); rect(p, 0, 160, W, 6, d.counterTop); rect(p, 0, 166, W, 3, 'rgba(0,0,0,0.3)');
     for (let x = 6; x < W; x += 30) rect(p, x, 174, 24, 46, 'rgba(255,255,255,0.08)');
     rect(p, 30, 140, 30, 20, '#2a2a2e'); rect(p, 34, 143, 22, 10, '#8ab0c8'); rect(p, 34, 156, 22, 4, '#4a4a4e');
@@ -229,10 +206,9 @@ const PAINTERS: Record<FillerKind, (p: P, fam: RoomFamily) => void> = {
     if (p.r() < 0.6) decals(p, p.r() < 0.5);
   },
   plantGlass(p, fam) {
-    // The window as glass first: the street's reflection, a big plant on the sill, a guest further in.
+    // The window as glass first: subtle street reflection and a botanical plant on the sill.
     void fam;
     room(p, '', '');
-    person(p, 104, 170, 0.75);
     rect(p, 22, 196, 34, 30, pick(p.r, ['#c8784a', '#e8e2d2', '#3a3a3a']));
     for (let k = 0; k < 18; k++) { const a = p.r() * Math.PI, rr = 30 + 40 * p.r(); oval(p, 39 + Math.cos(a) * rr * 0.7, 196 - Math.sin(a) * rr, 12, 5, pick(p.r, ['#3a6a2a', '#2a5a22', '#4a7a32', '#5a8a3a'])); }
     poly(p, [[0, 0], [W * 0.5, 0], [W * 0.1, H], [0, H]], 'rgba(170,184,194,0.22)');
@@ -249,17 +225,15 @@ const PAINTERS: Record<FillerKind, (p: P, fam: RoomFamily) => void> = {
     rect(p, 20, 70, 30, 40, '#5a4a3a'); rect(p, 23, 73, 24, 34, pick(p.r, ['#3a6a4a', '#6a3a6a', '#8a5a2a']));
     rect(p, 116, 0, 1, 58, '#111'); oval(p, 116, 64, 9, 6, '#f2c070');
     round(p, 6, 170, 80, 40, 8, pick(p.r, ['#5a2a22', '#2a3a2a', '#3a2a4a'])); round(p, 6, 158, 80, 18, 6, 'rgba(255,255,255,0.08)');
-    person(p, 46, 176, 0.9);
     oval(p, 110, 196, 22, 5, '#2a1a10'); rect(p, 108, 196, 4, 26, '#1a120a');
     rect(p, 104, 186, 6, 10, '#e8e0c0'); glow(p, 107, 186, 10, '255,210,140', 0.8);
     rect(p, 132, 150, 12, 72, '#2a2018'); for (let k = 0; k < 8; k++) oval(p, 132 + 12 * p.r(), 120 + 34 * p.r(), 9, 4, pick(p.r, ['#2a5a22', '#3a6a2a']));
     if (p.r() < 0.8) decals(p, p.r() < 0.5);
   },
   blind: (p, fam) => {
-    // A half-drawn roller blind over the upper glass, the shop under it: a shelf of stock and a customer.
+    // A half-drawn roller blind over the upper glass, the shop under it: a shelf of stock.
     room(p, '', '');
     shelves(p, [150], DRESS[fam].shelf); packets(p, 0, W, 150, 14, 24, PRODUCT, 6, 12);
-    standing(p, 56, 226, 0.9);
     // Neutral cloths only (2026-11-20): a red or green blind read as another shop's colours beside the signature.
     const cloth = pick(p.r, ['#efe6d2', '#d8c8a0', '#e6dcc4', '#f4f1ea']);
     rect(p, 0, 0, W, 112, cloth);
