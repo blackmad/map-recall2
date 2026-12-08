@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T03:16:48.639Z",
+ "generatedAt": "2026-12-08T04:40:46.068Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 865,
+ "headline": 870,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 721,
-   "counts": 707,
+   "models": 726,
+   "counts": 712,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 793,
+  "legacy-gallery": 798,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -12030,6 +12030,127 @@
     "0363100012072406",
     "0363100012119960",
     "0363100012063129"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:berlage-nachtegaalstraat",
+   "name": "Berlage & Van Epen complex, Nachtegaalstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012149431",
+    "0363100012146763",
+    "0363100012141452",
+    "0363100012127018",
+    "0363100012146041",
+    "0363100012140271",
+    "0363100012088722"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:berlage-spreeuwenpark",
+   "name": "Berlage & Van Epen complex, Spreeuwenpark",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012086994",
+    "0363100012064772",
+    "0363100012109094",
+    "0363100012087725",
+    "0363100012122438",
+    "0363100012123528",
+    "0363100012109174",
+    "0363100012071569",
+    "0363100012083380"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:staal-pythagoras-noord",
+   "name": "Staal complex, Pythagorasstraat noord",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012086503",
+    "0363100012132856",
+    "0363100012105085",
+    "0363100012116167",
+    "0363100012104523",
+    "0363100012074174",
+    "0363100012099161",
+    "0363100012138137",
+    "0363100012067128",
+    "0363100012155296",
+    "0363100012148560",
+    "0363100012087745",
+    "0363100012130754",
+    "0363100012074452",
+    "0363100012087181",
+    "0363100012106340"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:staal-pythagoras-zuid",
+   "name": "Staal complex, Pythagorasstraat zuid",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012100429",
+    "0363100012139140",
+    "0363100012143650",
+    "0363100012071284",
+    "0363100012080026",
+    "0363100012102842",
+    "0363100012062822",
+    "0363100012097482",
+    "0363100012076511",
+    "0363100012143542",
+    "0363100012075925",
+    "0363100012138357",
+    "0363100012118642",
+    "0363100012131923",
+    "0363100012075015",
+    "0363100012074832"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:staal-copernicus",
+   "name": "Staal complex, Copernicusstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012129602",
+    "0363100012145796",
+    "0363100012148820",
+    "0363100012076898",
+    "0363100012077442",
+    "0363100012151462",
+    "0363100012111588",
+    "0363100012067587"
    ],
    "namedPoi": true,
    "rideVisible": false,
