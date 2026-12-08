@@ -1,0 +1,27 @@
+{
+ "id": "prinsengracht-1103-1131",
+ "name": "Prinsengracht 1103-1131",
+ "heightMetres": 17.9,
+ "bagYear": 1695,
+ "galleryView": {
+  "yawDeg": 164,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674e44",
+  "red": "#7c473b",
+  "greyBrick": "#2d2f31",
+  "stone": "#e3e0d6",
+  "concrete": "#8e8d88",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182456..0363100012182458 (Prinsengracht 1103-1131, 11 panden); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/prinsengracht-1103-1131-brief.md & prinsengracht-1103-1131-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 1103-1131",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 4486-4492; Gemeentelijk monument 207047"
+ }
+}

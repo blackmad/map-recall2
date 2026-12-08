@@ -1,0 +1,269 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1103-1131",
+ "pand": "0363100012182456",
+ "brief": "scripts/landmarks/prinsengracht-1103-1131-brief.md",
+ "signature": [
+  "pg1109_white_coachhouse_gallery",
+  "pg1117_1125_projecting_box_erkers",
+  "pg1123_oval_transom_and_bay_towers",
+  "pg1131_charcoal_corner_mansion"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 28,
+   "centre": [4.9012235, 52.3628665],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 26.8,
+   "centre": [4.901167, 52.3628505],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 26.7,
+   "centre": [4.901385, 52.36289],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 17.8,
+   "centre": [4.900847, 52.3629765],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-254",
+   "bearing": 254,
+   "lengthM": 17.1,
+   "centre": [4.900951, 52.3627655],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-164",
+   "bearing": 164,
+   "lengthM": 16.8,
+   "centre": [4.9011055, 52.3627135],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_003041",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg1123_oval_transom_and_bay_towers",
+     "kind": "relief",
+     "where": "Prinsengracht 1123 house & modernist wing (s 46.2..57.5)",
+     "approxSizeM": [11.4, 17.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003002_pano_0005_000008",
+     "how": "3-bay brown-brick townhouse with grey stone stoop and ornate white doorway surround with four oval transom rings beside vertical white-panelled modernist bay towers"
+    },
+    {
+     "id": "pg1131_charcoal_corner_mansion",
+     "kind": "other",
+     "where": "Prinsengracht 1129-1131 corner row (s 67.8..76.7)",
+     "approxSizeM": [10.0, 14.3],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_003041",
+     "how": "charcoal-brick corner mansion (RM 4491) with grey stone souterrain, right stone stoop, white window frames and white crowning cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w07-252",
+   "bearing": 252,
+   "lengthM": 13.7,
+   "centre": [4.9011065, 52.3629015],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-165",
+   "bearing": 165,
+   "lengthM": 12.9,
+   "centre": [4.9010725, 52.3629715],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01443",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg1117_1125_projecting_box_erkers",
+     "kind": "relief",
+     "where": "Prinsengracht 1117 & 1125 projecting white timber box erkers (s 42..46.2, 57.5..67.8)",
+     "approxSizeM": [14.5, 14.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003002_pano_0005_000008",
+     "how": "projecting white timber box bay erkers on #1117 (1st-floor erker + timber pui) and #1125 (2-storey white timber box erker)"
+    }
+   ]
+  },
+  {
+   "tag": "w09-344",
+   "bearing": 344,
+   "lengthM": 12.9,
+   "centre": [4.9008995, 52.3630695],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-164",
+   "bearing": 164,
+   "lengthM": 11.3,
+   "centre": [4.9013625, 52.3627605],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0007_000049",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-74",
+   "bearing": 74,
+   "lengthM": 8,
+   "centre": [4.9010926, 52.3628725],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-73",
+   "bearing": 73,
+   "lengthM": 7.1,
+   "centre": [4.9009965, 52.3629255],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-254",
+   "bearing": 254,
+   "lengthM": 7.1,
+   "centre": [4.9009895, 52.3628855],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-73",
+   "bearing": 73,
+   "lengthM": 6.5,
+   "centre": [4.901149, 52.363088],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-164",
+   "bearing": 164,
+   "lengthM": 6.4,
+   "centre": [4.90093, 52.362908],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01445",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg1109_white_coachhouse_gallery",
+     "kind": "other",
+     "where": "Prinsengracht 1109 white plastered coachhouse & adjacent #1105-#1113 (s 6.3..37.7)",
+     "approxSizeM": [31.4, 16.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002966_pano_0000_000017",
+     "how": "low 2-storey white stuccoed coachhouse with wide black steel-framed carriage window, flanking timber doors, 4 frieze lights and deep white cornice between charcoal #1105 (triangular attic lights), #1107 bell gable and #1111 neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w16-344",
+   "bearing": 344,
+   "lengthM": 6.3,
+   "centre": [4.9009595, 52.362847],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w17-343",
+   "bearing": 343,
+   "lengthM": 5.3,
+   "centre": [4.901291, 52.362998],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-343",
+   "bearing": 343,
+   "lengthM": 4.6,
+   "centre": [4.901044, 52.362901],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-74",
+   "bearing": 74,
+   "lengthM": 4.1,
+   "centre": [4.9012455, 52.3630085],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

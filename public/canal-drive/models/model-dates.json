@@ -216,6 +216,21 @@
       "version": "4b496af566554d9d",
       "dateSource": "asset-update"
     },
+    "amstel-262-284": {
+      "updatedAt": "2026-12-08T19:03:23.783Z",
+      "version": "2131c039d5ecc463",
+      "dateSource": "asset-update"
+    },
+    "amstel-262-284.lod1": {
+      "updatedAt": "2026-12-08T19:03:25.529Z",
+      "version": "6360d619d27f0caa",
+      "dateSource": "asset-update"
+    },
+    "amstel-262-284.lod2": {
+      "updatedAt": "2026-12-08T19:03:25.832Z",
+      "version": "0c7578d296df5c43",
+      "dateSource": "asset-update"
+    },
     "amstel-hotel": {
       "updatedAt": "2026-10-13T20:17:51.781Z",
       "version": "e41dd9b73159c0b8",
@@ -259,6 +274,21 @@
     "amstelstation.lod2": {
       "updatedAt": "2026-11-07T14:08:58.130Z",
       "version": "5ca60fee146dc225",
+      "dateSource": "asset-update"
+    },
+    "amstelveld-1-21": {
+      "updatedAt": "2026-12-08T19:25:41.116Z",
+      "version": "90dbb04912b0e26e",
+      "dateSource": "asset-update"
+    },
+    "amstelveld-1-21.lod1": {
+      "updatedAt": "2026-12-08T19:25:25.857Z",
+      "version": "1d20a21ab857e1fa",
+      "dateSource": "asset-update"
+    },
+    "amstelveld-1-21.lod2": {
+      "updatedAt": "2026-12-08T19:25:26.109Z",
+      "version": "e14b3038ea08f9a6",
       "dateSource": "asset-update"
     },
     "amsterdam-dungeon": {
@@ -5221,6 +5251,36 @@
       "version": "67828edd912ee248",
       "dateSource": "asset-update"
     },
+    "kerkstraat-338-374": {
+      "updatedAt": "2026-12-08T19:18:10.138Z",
+      "version": "401965e978f366cd",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-338-374.lod1": {
+      "updatedAt": "2026-12-08T19:18:12.050Z",
+      "version": "d54289b5cb20b64a",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-338-374.lod2": {
+      "updatedAt": "2026-12-08T19:18:12.717Z",
+      "version": "6439efe51e35ef89",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-386-412": {
+      "updatedAt": "2026-12-08T19:18:10.051Z",
+      "version": "d311272275bf53cb",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-386-412.lod1": {
+      "updatedAt": "2026-12-08T19:18:12.014Z",
+      "version": "84cc18956b8059c8",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-386-412.lod2": {
+      "updatedAt": "2026-12-08T19:18:12.361Z",
+      "version": "fe138dc495d724b8",
+      "dateSource": "asset-update"
+    },
     "kesbeke-shop": {
       "updatedAt": "2026-10-20T10:14:47.000Z",
       "version": "2229c9abcaa2505c",
@@ -7617,13 +7677,13 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod1": {
-      "updatedAt": "2026-12-08T17:25:04.725Z",
-      "version": "0d8856ea172b6d73",
+      "updatedAt": "2026-12-08T17:54:19.912Z",
+      "version": "d88bb1db8e3857ca",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod2": {
-      "updatedAt": "2026-12-08T17:25:04.952Z",
-      "version": "674a15532b9e4c28",
+      "updatedAt": "2026-12-08T17:54:19.912Z",
+      "version": "1da369eab7bacca4",
       "dateSource": "asset-update"
     },
     "oudezijds-voorburgwal-92-160": {
@@ -8149,6 +8209,36 @@
     "posthoornkerk.lod2": {
       "updatedAt": "2026-11-07T14:08:58.179Z",
       "version": "6ba2660e8ff824af",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-1079-1101": {
+      "updatedAt": "2026-12-08T19:09:33.365Z",
+      "version": "4f397265a6c274af",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-1079-1101.lod1": {
+      "updatedAt": "2026-12-08T19:09:52.560Z",
+      "version": "c7bda37206f2132b",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-1079-1101.lod2": {
+      "updatedAt": "2026-12-08T19:09:52.809Z",
+      "version": "dafc32a4f3015f1c",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-1103-1131": {
+      "updatedAt": "2026-12-08T19:10:18.821Z",
+      "version": "c1515e619f55d3ae",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-1103-1131.lod1": {
+      "updatedAt": "2026-12-08T19:10:20.841Z",
+      "version": "8a0ea8215900125c",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-1103-1131.lod2": {
+      "updatedAt": "2026-12-08T19:10:21.156Z",
+      "version": "f672e1cef09cec34",
       "dateSource": "asset-update"
     },
     "prinsengracht-808": {
@@ -10064,6 +10154,21 @@
     "utrechtsestraat-9-17.lod2": {
       "updatedAt": "2026-11-21T13:52:36.877Z",
       "version": "623fc49c98c09c1d",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-93-117": {
+      "updatedAt": "2026-12-08T19:23:11.702Z",
+      "version": "9c460c97cf433df1",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-93-117.lod1": {
+      "updatedAt": "2026-12-08T19:23:13.277Z",
+      "version": "6e9e64f882d3cdf4",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-93-117.lod2": {
+      "updatedAt": "2026-12-08T19:23:13.497Z",
+      "version": "0e75962a1d700610",
       "dateSource": "asset-update"
     },
     "uva-binnengasthuisstraat-9": {

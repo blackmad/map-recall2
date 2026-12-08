@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-386-412",
+ "pand": "0363100012172019",
+ "brief": "scripts/landmarks/kerkstraat-386-412-brief.md",
+ "signature": [
+  "kk386_cream_modern_erker_block",
+  "kk402_412_bell_and_spout_gables",
+  "kk404_tall_timber_pui",
+  "kk412_neorenaissance_stepped_gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 61.1,
+   "centre": [4.900747, 52.363225],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01304",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk386_cream_modern_erker_block",
+     "kind": "other",
+     "where": "Kerkstraat 386-400 modernist cream apartment block (s 36.1..65.2)",
+     "approxSizeM": [29.0, 11.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01304",
+     "how": "pale cream plastered 3-storey facade over dark charcoal brick ground plinth with horizontal ribbon windows, projecting box bay erkers and set-back penthouse storey"
+    },
+    {
+     "id": "kk402_412_bell_and_spout_gables",
+     "kind": "relief",
+     "where": "Kerkstraat 402-410 historic gable row (s 4.1..36.1)",
+     "approxSizeM": [32.0, 18.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_002250",
+     "how": "row of brown and charcoal brick houses (RM 2948, 2949, 2950) with sandstone-scrolled bell gables (#408, #410), spout gables (#404, #406) and hoist beams"
+    },
+    {
+     "id": "kk404_tall_timber_pui",
+     "kind": "other",
+     "where": "Kerkstraat 404 two-storey timber pui (s 18.0..23.2)",
+     "approxSizeM": [5.2, 14.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_002250",
+     "how": "tall white-framed timber pui rising across ground and first floor under dark brown-brick spout gable"
+    },
+    {
+     "id": "kk412_neorenaissance_stepped_gable",
+     "kind": "relief",
+     "where": "Kerkstraat 412 Neo-Renaissance end house (s 0..4.1)",
+     "approxSizeM": [4.1, 14.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_002250",
+     "how": "red-brown brick facade with horizontal cream sandstone bands and stepped gable crest"
+    }
+   ]
+  },
+  {"tag": "w02-163", "bearing": 163, "lengthM": 26.4, "centre": [4.9005565, 52.363075], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w03-73", "bearing": 73, "lengthM": 19.2, "centre": [4.9012164, 52.3632245], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w04-165", "bearing": 165, "lengthM": 12.9, "centre": [4.9008644, 52.3631415], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w05-74", "bearing": 74, "lengthM": 8.5, "centre": [4.900791, 52.3630895], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w06-254", "bearing": 254, "lengthM": 8.2, "centre": [4.9009728, 52.3631215], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w07-73", "bearing": 73, "lengthM": 7.7, "centre": [4.9011625, 52.363159], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w08-254", "bearing": 254, "lengthM": 7.7, "centre": [4.901204, 52.363167], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w09-254", "bearing": 254, "lengthM": 7.4, "centre": [4.9007575, 52.363078], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
