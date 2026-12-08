@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-498-506-leidsestraat-42-50",
+ "pand": "0363100012172152",
+ "brief": "scripts/landmarks/keizersgracht-498-506-leidsestraat-42-50-brief.md",
+ "signature": [
+  "kg500-cream-stucco-facade",
+  "ls44-46-gables",
+  "kg498-506-canal-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 28.5,
+   "centre": [4.8858775, 52.3659765],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0003_000059",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg500-cream-stucco-facade",
+     "kind": "relief",
+     "where": "Keizersgracht 500 canal facade",
+     "approxSizeM": [8.1, 14.8],
+     "plan": "modelled",
+     "how": "Wide 3-bay cream stucco facade with wide multi-pane shopfront, Juliet balcony guards, console cornice and hip dormer",
+     "seenIn": "TMX7316010203-001975_pano_0000_000130"
+    },
+    {
+     "id": "kg498-506-canal-row",
+     "kind": "relief",
+     "where": "Keizersgracht 498, 502, 504, 506 canal facades",
+     "approxSizeM": [20.5, 15.2],
+     "plan": "modelled",
+     "how": "Brown and charcoal brick canal houses with shopfronts, #502 stepped gable, #504 & #506 bell gables and #498 studio window",
+     "seenIn": "TMX7316010203-001975_pano_0000_000130"
+    }
+   ]
+  },
+  {
+   "tag": "w02-143",
+   "bearing": 143,
+   "lengthM": 24.4,
+   "centre": [4.8858405, 52.36574],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00026",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls44-46-gables",
+     "kind": "relief",
+     "where": "Leidsestraat 42-50 shopping street row",
+     "approxSizeM": [24.4, 14.2],
+     "plan": "modelled",
+     "how": "#50 red brick with console cornice & awning, #48 charcoal brick with dark shopfront & spout gable, #46 charcoal brick with two-tier wooden pui & ornate sandstone bell gable, #42-44 brown brick with 5-bay 1st-floor window band",
+     "seenIn": "recording_2025-06-16_06-42-40_00026"
+    }
+   ]
+  },
+  {
+   "tag": "w03-322",
+   "bearing": 322,
+   "lengthM": 7.9,
+   "centre": [4.8855637, 52.365838],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-225",
+   "bearing": 225,
+   "lengthM": 6,
+   "centre": [4.8855715, 52.365876],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

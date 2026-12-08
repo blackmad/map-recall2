@@ -1,0 +1,149 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsegracht-47-63-prinsengracht-669-671",
+ "pand": "0363100012174581",
+ "brief": "scripts/landmarks/leidsegracht-47-63-prinsengracht-669-671-brief.md",
+ "signature": [
+  "pg669-671-coach-and-neck-gable",
+  "lg55-59-canal-gables",
+  "lg47-63-canal-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-227",
+   "bearing": 227,
+   "lengthM": 24.1,
+   "centre": [4.8834207, 52.3660372],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02716",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg669-671-coach-and-neck-gable",
+     "kind": "relief",
+     "where": "Prinsengracht 669-671 & Leidsegracht 63 corner",
+     "approxSizeM": [24.1, 17.7],
+     "plan": "modelled",
+     "how": "Brown brick corner wing (#63), #669 arched carriage entrance with console cornice & dormer, and #671 with stone stoop, oculi and ornate sandstone neck gable (RM 4368)",
+     "seenIn": "recording_2025-06-16_04-42-37_02716"
+    }
+   ]
+  },
+  {
+   "tag": "w02-60",
+   "bearing": 60,
+   "lengthM": 15.4,
+   "centre": [4.8836773, 52.3661717],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-240",
+   "bearing": 240,
+   "lengthM": 14.8,
+   "centre": [4.8835664, 52.3661515],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-330",
+   "bearing": 330,
+   "lengthM": 13.9,
+   "centre": [4.8833726, 52.366155],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02724",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg47-63-canal-row",
+     "kind": "relief",
+     "where": "Leidsegracht 47-63 canal facades",
+     "approxSizeM": [46.7, 17.6],
+     "plan": "modelled",
+     "how": "Nine monumental canal houses alternating charcoal and red-brown brick with stone plinths, stoops, neck and bell gables (RM 3333-3342)",
+     "seenIn": "recording_2025-06-16_04-42-37_02724"
+    }
+   ]
+  },
+  {
+   "tag": "w05-330",
+   "bearing": 330,
+   "lengthM": 10.5,
+   "centre": [4.8835933, 52.3662135],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02138",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg55-59-canal-gables",
+     "kind": "relief",
+     "where": "Leidsegracht 55-59 canal facades",
+     "approxSizeM": [15.0, 17.6],
+     "plan": "modelled",
+     "how": "#55 charcoal brick with white lower pui, stoop & bell gable with shutters; #57 tall brown brick with stepped gable & carved festoons; #59 red brick Louis XIV bell gable",
+     "seenIn": "recording_2025-06-16_04-42-37_02138"
+    }
+   ]
+  },
+  {
+   "tag": "w06-60",
+   "bearing": 60,
+   "lengthM": 9.9,
+   "centre": [4.8837863, 52.3662272],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-151",
+   "bearing": 151,
+   "lengthM": 5.7,
+   "centre": [4.883804, 52.3662875],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-317",
+   "bearing": 317,
+   "lengthM": 4.6,
+   "centre": [4.8836391, 52.3660602],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-60",
+   "bearing": 60,
+   "lengthM": 4,
+   "centre": [4.8837607, 52.3662709],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

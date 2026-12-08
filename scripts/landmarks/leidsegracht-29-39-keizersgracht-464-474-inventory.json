@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsegracht-29-39-keizersgracht-464-474",
+ "pand": "0363100012172218",
+ "brief": "scripts/landmarks/leidsegracht-29-39-keizersgracht-464-474-brief.md",
+ "signature": [
+  "lg29-39-canal-row",
+  "lg37-neck-gable",
+  "kg472-474-twin-stoops",
+  "kg464-corner-bell-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-330",
+   "bearing": 330,
+   "lengthM": 37,
+   "centre": [4.884434, 52.366575],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02124",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg29-39-canal-row",
+     "kind": "relief",
+     "where": "Leidsegracht 29-39 canal facade",
+     "approxSizeM": [37.0, 18.0],
+     "plan": "modelled",
+     "how": "Six canal houses: #29 red brick with white shopfront, #31 brown brick with stone lintels, #33 red brick over dark banded rusticated plinth, #35 tall 4-storey charcoal brick with cornice, #37 charcoal brick with white pui & stoop, #39 charcoal brick with stoop & spout gable",
+     "seenIn": "recording_2025-06-16_04-42-37_02124",
+     "note": "Viewed in winter alt b_20241203_0939_Track05_Sphere_00211 without foliage"
+    },
+    {
+     "id": "lg37-neck-gable",
+     "kind": "relief",
+     "where": "Leidsegracht 37 upper gable",
+     "approxSizeM": [3.5, 4.5],
+     "plan": "modelled",
+     "how": "Sandstone scroll cheeks, pediment crown and hoist beam on neck gable (RM 3329)",
+     "seenIn": "recording_2025-06-16_04-42-37_02124"
+    }
+   ]
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 34.9,
+   "centre": [4.8848756, 52.366551],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00145",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg472-474-twin-stoops",
+     "kind": "relief",
+     "where": "Keizersgracht 470-474 canal facades",
+     "approxSizeM": [22.0, 18.3],
+     "plan": "modelled",
+     "how": "Grand charcoal canal mansions #474 (De Zwaan) & #472 with raised grey souterrain plinths, stone stoops with iron rails, white-framed portals and deep console cornices, plus #470 brown brick with white cornice & hoist beam",
+     "seenIn": "recording_2025-06-16_06-21-55_00145"
+    },
+    {
+     "id": "kg464-corner-bell-gable",
+     "kind": "relief",
+     "where": "Keizersgracht 464-468 corner facades",
+     "approxSizeM": [12.5, 17.0],
+     "plan": "modelled",
+     "how": "#466-468 charcoal brick with stoop & cornice, #464 red-brown corner house with white ground shopfront and bell gable trim + hoist beam",
+     "seenIn": "recording_2025-06-16_06-21-55_00145"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 8.7,
+   "centre": [4.8847094, 52.3664075],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-225",
+   "bearing": 225,
+   "lengthM": 7.4,
+   "centre": [4.8847048, 52.3663556],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-222",
+   "bearing": 222,
+   "lengthM": 7.2,
+   "centre": [4.8847435, 52.3662845],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-61",
+   "bearing": 61,
+   "lengthM": 6.8,
+   "centre": [4.8843922, 52.3663996],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-241",
+   "bearing": 241,
+   "lengthM": 6.8,
+   "centre": [4.8843625, 52.3663895],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-134",
+   "bearing": 134,
+   "lengthM": 5.1,
+   "centre": [4.8845385, 52.3663945],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-223",
+   "bearing": 223,
+   "lengthM": 4.8,
+   "centre": [4.8846394, 52.3663355],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-133",
+   "bearing": 133,
+   "lengthM": 4.4,
+   "centre": [4.8845916, 52.3663398],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-241",
+   "bearing": 241,
+   "lengthM": 4.3,
+   "centre": [4.8842908, 52.3663305],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-150",
+   "bearing": 150,
+   "lengthM": 4.1,
+   "centre": [4.8843767, 52.3663161],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

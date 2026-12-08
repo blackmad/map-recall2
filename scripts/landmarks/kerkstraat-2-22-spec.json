@@ -1,0 +1,26 @@
+{
+ "name": "Kerkstraat 2-22",
+ "heightMetres": 15.8,
+ "galleryView": {
+  "yawDeg": 46,
+  "pitchDeg": 14
+ },
+ "bagYear": 1900,
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012242471, 0363100012174663, 0363100012174664, 0363100012174665, 0363100012174576, 0363100012174577, 0363100012169050, 0363100012169245; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-2-22-brief.md & kerkstraat-2-22-inventory.json.",
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7c463a",
+  "greyBrick": "#3a3735",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Kerkstraat 2-22",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

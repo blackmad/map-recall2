@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-2-22",
+ "pand": "0363100012242471",
+ "brief": "scripts/landmarks/kerkstraat-2-22-brief.md",
+ "signature": [
+  "ks4-18-coach-workshop-row",
+  "ks20-22-modern-infill"
+ ],
+ "walls": [
+  {
+   "tag": "w01-46",
+   "bearing": 46,
+   "lengthM": 66,
+   "centre": [4.8841608, 52.3660646],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00318",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks4-18-coach-workshop-row",
+     "kind": "relief",
+     "where": "Kerkstraat 4-18 terrace",
+     "approxSizeM": [44.0, 15.8],
+     "plan": "modelled",
+     "how": "1900-1904 brown brick carriage-house and workshop row with white stone ground door surrounds, black carriage doors, upper multi-pane studio windows, Juliet balcony rails and bracketed eaves cornices",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00318"
+    },
+    {
+     "id": "ks20-22-modern-infill",
+     "kind": "relief",
+     "where": "Kerkstraat 20-22 & #2",
+     "approxSizeM": [25.0, 13.3],
+     "plan": "modelled",
+     "how": "1976 brick apartment facade (#20-22) with ribbon bays and 2014 corner infill (#2) with dark upper storeys",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00318"
+    }
+   ]
+  },
+  {
+   "tag": "w02-225",
+   "bearing": 225,
+   "lengthM": 32,
+   "centre": [4.884245, 52.365884],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-136",
+   "bearing": 136,
+   "lengthM": 15.2,
+   "centre": [4.8841226, 52.3660755],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-226",
+   "bearing": 226,
+   "lengthM": 12.7,
+   "centre": [4.883961, 52.3661515],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-316",
+   "bearing": 316,
+   "lengthM": 8,
+   "centre": [4.8838574, 52.3662535],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001666_pano_0000_001816",
+   "capturedAt": "2020-04-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-226",
+   "bearing": 226,
+   "lengthM": 6.2,
+   "centre": [4.884258, 52.3659865],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-227",
+   "bearing": 227,
+   "lengthM": 5.8,
+   "centre": [4.8839005, 52.366141],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-240",
+   "bearing": 240,
+   "lengthM": 4.8,
+   "centre": [4.8838823, 52.3662272],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-316",
+   "bearing": 316,
+   "lengthM": 4.3,
+   "centre": [4.8839765, 52.3661345],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
