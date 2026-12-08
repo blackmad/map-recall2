@@ -14,6 +14,23 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
+ * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
+ * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
+const MERKELBACH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#635547', why: 'the brown brick (mk-h-sto w01-314 #766b5e, mk-h-col w01-134 #615547, overcast; in-game frame read #6b5f53 at #6f6152 against the photo #5d5247, so one step darker)'},
+  frame: {slot: 'frame', measured: '#d6d8d0', why: 'the pale grey window frames'},
+  concrete: {slot: 'paint', measured: '#c2c4bc', why: 'the pale concrete surrounds and panels of the wide-window bays, door surrounds, balcony decks (mk-h-sto w01-314 #bbc9c9 under a cool cast)'},
+  stone: {slot: 'paint', measured: '#9a9d98', why: 'the grey grille rails over the window feet and the row gate (mk-h-sto w01-314)'},
+  green: {slot: 'door', measured: '#c9cbc4', why: 'palette name only: the pale grey portiek and row-house doors (mk-h-sto w01-314 #7c817a in shade)'},
+  bronze: {slot: 'paint', measured: '#5a4e46', why: 'the dark boarded eaves soffit seen from below (mk-h-sto w01-314 #5a524e)'},
+  pink: {slot: 'paint', measured: '#d4d6ce', why: 'palette name only: the pale eaves fascia and gutter boards (mk-h-sto w01-314 #d1d8d0)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'palette name only: the flat roofs'},
+  ochre: {slot: 'roofTile', measured: '#5f5852', why: 'the dark grey-brown pantiles of the one-storey row and the pavilions (cz w02-224)'},
+  blue: {slot: 'paint', measured: '#8c918f', why: 'the grey slatted balcony balustrades on the court sides (cz w02-224)'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the row gate'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-berlage-spreeuwenpark-20261208: H.P. Berlage and J.C. van Epen's 1915 Vogelbuurt complex (ordekaart 14222,
  * gemeentelijk monument 200719), one palette for both parts. The 2025-09-04 crops are overcast with a strong cool cast (the white
  * eaves read #cbe5e7 on s w06-221, the brick #717572-#888889); brick and door corrected by taking the eaves as white
@@ -1039,6 +1056,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'versteeg-bourbon-zuid': VERSTEEG_TAGS,
   'versteeg-coligny-noord': VERSTEEG_TAGS,
   'versteeg-coligny-zuid': VERSTEEG_TAGS,
+  'merkelbach-coligny': MERKELBACH_TAGS,
+  'merkelbach-stolberg': MERKELBACH_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,

@@ -1,0 +1,446 @@
+{
+ "schemaVersion": 1,
+ "id": "merkelbach-coligny",
+ "pand": "0363100012076322",
+ "brief": "scripts/landmarks/merkelbach-coligny-brief.md",
+ "signature": [
+  "col-bays",
+  "col-portiek",
+  "col-gateway",
+  "col-eaves",
+  "col-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-134",
+   "bearing": 134,
+   "lengthM": 130.7,
+   "centre": [
+    4.8574585,
+    52.3808515
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00160",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "col-bays",
+     "kind": "window-shape",
+     "where": "every party line and the middle of every pand on the Louise de Colignystraat: a pair of 3.0 m four-light windows, each in a pale concrete surround running as one bay from the raised ground floor to under the eaves, a pale panel under each window",
+     "approxSizeM": [
+      3.0,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00160",
+     "how": "B elements (MODULE, 26.1 m per pand): four-light windows set 16 cm in with a transom, the panels as 4 cm pale recesses, pale jambs and a head strip 5 cm proud"
+    },
+    {
+     "id": "col-grilles",
+     "kind": "balcony-ironwork",
+     "where": "over the foot of every wide window on the Louise de Colignystraat: a grey grille box (French-balcony rail) 1.6 m wide",
+     "approxSizeM": [
+      1.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00160",
+     "how": "a grey box 6 cm thick 10 cm proud, the lattice not drawn"
+    },
+    {
+     "id": "col-portiek",
+     "kind": "window-shape",
+     "where": "every portiek on the Louise de Colignystraat: a pale door pair with a fanlight in a pale surround, two-light stair landing lights on the half storeys and a single on the top floor, set to the side",
+     "approxSizeM": [
+      2.2,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00160",
+     "how": "L/R elements: door, fanlight, landing lights at 5.6 and 8.56 m, the top single 0.55 m to the side; pale surround strips"
+    },
+    {
+     "id": "col-eaves",
+     "kind": "other",
+     "where": "the whole Louise de Colignystraat front: a deep flat eaves, a dark boarded soffit under a thin pale fascia",
+     "approxSizeM": [
+      1.0,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00160",
+     "how": "eavesRun: soffit box 0.8 m out under a pale fascia board along every tall run"
+    }
+   ]
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 35,
+   "centre": [
+    4.856507,
+    52.380529
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00283",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "col-row",
+     "kind": "window-shape",
+     "where": "the one-storey row Bestevaerstraat 232-238: wide three-light windows, singles and pale doors under a pale gutter board and a pantile hip",
+     "approxSizeM": [
+      35.0,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00283",
+     "how": "ROW elements h/H/m/E, the gutter board on the shell's eaves"
+    },
+    {
+     "id": "col-rowgate",
+     "kind": "balcony-ironwork",
+     "where": "the middle of the row: the gated path into the court",
+     "approxSizeM": [
+      1.6,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00283",
+     "how": "X element: a dark opening 0.6 m deep behind nine grey bars"
+    },
+    {
+     "id": "col-rowchimneys",
+     "kind": "other",
+     "where": "two square brick chimneys on the row's ridge",
+     "approxSizeM": [
+      0.7,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00283",
+     "how": "row front extra: two brick boxes on the ridge"
+    },
+    {
+     "id": "col-gables",
+     "kind": "window-shape",
+     "where": "the wings' end gables over the row: a wide-window bay at the street corner and small kitchen lights",
+     "approxSizeM": [
+      3.0,
+      9.0
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00283",
+     "how": "GABLES col-sw/sto-sw mirrored from the Willem de Zwijgerlaan gables (positions inferred: the gables stand 4.9 m behind the row)"
+    },
+    {
+     "id": "col-courtbalconies",
+     "kind": "balcony-ironwork",
+     "where": "the court sides of both wings, seen across the row: cantilevered balconies with grey slatted balustrades flanking brick stacks with small lights",
+     "approxSizeM": [
+      4.6,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00283",
+     "how": "courtFronts: per pand a stack 1.5 m proud with small lights, balconies 4.6 m either side on the upper storeys, solid grey balustrades"
+    }
+   ]
+  },
+  {
+   "tag": "w03-314",
+   "bearing": 314,
+   "lengthM": 22.3,
+   "centre": [
+    4.8574796,
+    52.381002
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-314",
+   "bearing": 314,
+   "lengthM": 22.3,
+   "centre": [
+    4.8572165,
+    52.380831
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-314",
+   "bearing": 314,
+   "lengthM": 22.3,
+   "centre": [
+    4.8577425,
+    52.381173
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-314",
+   "bearing": 314,
+   "lengthM": 22.3,
+   "centre": [
+    4.8569535,
+    52.380661
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-42",
+   "bearing": 42,
+   "lengthM": 12.3,
+   "centre": [
+    4.856439,
+    52.380634
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00251",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-314",
+   "bearing": 314,
+   "lengthM": 11.4,
+   "centre": [
+    4.8567455,
+    52.3805255
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00280",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-314",
+   "bearing": 314,
+   "lengthM": 11.1,
+   "centre": [
+    4.857949,
+    52.3813065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-44",
+   "bearing": 44,
+   "lengthM": 10.4,
+   "centre": [
+    4.8565705,
+    52.38057
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-44",
+   "bearing": 44,
+   "lengthM": 6.8,
+   "centre": [
+    4.8566545,
+    52.380511
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-314",
+   "bearing": 314,
+   "lengthM": 5.2,
+   "centre": [
+    4.856346,
+    52.380654
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00256",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-134",
+   "bearing": 134,
+   "lengthM": 5.2,
+   "centre": [
+    4.85672,
+    52.380438
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00146",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-224",
+   "bearing": 224,
+   "lengthM": 5,
+   "centre": [
+    4.856773,
+    52.3804395
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00287",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "h-w01-134",
+   "bearing": 134,
+   "lengthM": 36.1,
+   "centre": [
+    4.8582963,
+    52.3813947
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "col-gateway",
+     "kind": "colonnade",
+     "where": "the head on the Louise de Colignystraat, 21.9-31.2 m along: a 9 m gateway through to the court under a concrete beam, a row of round columns down its middle",
+     "approxSizeM": [
+      9.0,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00176",
+     "how": "G element: an open passage through the head (throughPassages), a pale beam, four square posts for the round columns"
+    }
+   ],
+   "panoId": "2025_09_26_07_41_39_00176",
+   "capturedAt": "2025-09-26"
+  },
+  {
+   "tag": "h-w02-44",
+   "bearing": 44,
+   "lengthM": 17.8,
+   "centre": [
+    4.8585061,
+    52.3815515
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "col-gable",
+     "kind": "window-shape",
+     "where": "the end gable on the Willem de Zwijgerlaan: one wide-window bay 2.1 m from the street corner, a column of small kitchen lights",
+     "approxSizeM": [
+      3.0,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01830",
+     "how": "GABLES col-ne: B2.06 k5.8"
+    },
+    {
+     "id": "col-pavilion",
+     "kind": "other",
+     "where": "the one-storey glazed pavilion (a barber's) on the street side of the gable, under a pantile hip",
+     "approxSizeM": [
+      4.4,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_11-17-15_01830",
+     "how": "3DBAG's shell with a glazed zone (tall lights with a transom over a brick plinth) and a pale gutter board"
+    },
+    {
+     "id": "col-shopsign",
+     "kind": "sign",
+     "where": "the barber's lettering and pole on the pavilion glass",
+     "approxSizeM": [
+      2.0,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_11-17-15_01830",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant lettering on the glass"
+     }
+    }
+   ],
+   "panoId": "recording_2025-06-17_11-17-15_01830",
+   "capturedAt": "2025-06-17"
+  },
+  {
+   "tag": "h-w03-314",
+   "bearing": 314,
+   "lengthM": 16.5,
+   "centre": [
+    4.8582823,
+    52.3815225
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "col-courtmouth",
+     "kind": "balcony-ironwork",
+     "where": "the court side of the head: the gateway's mouth under a run of balconies with grey slatted balustrades on the three upper storeys",
+     "approxSizeM": [
+      9.4,
+      10.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00200",
+     "how": "courtFronts: open mouth, concrete decks 1.4 m out, a solid grey balustrade (slats not drawn)"
+    }
+   ],
+   "panoId": "2025_09_26_07_41_39_00200",
+   "capturedAt": "2025-09-26"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (addresses, construction year)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, B. Merkelbach and J.F. Karsten 1937, object 14864)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

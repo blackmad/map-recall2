@@ -1,0 +1,298 @@
+{
+ "schemaVersion": 1,
+ "id": "merkelbach-stolberg",
+ "pand": "0363100012134030",
+ "brief": "scripts/landmarks/merkelbach-stolberg-brief.md",
+ "signature": [
+  "sto-bays",
+  "sto-portiek",
+  "sto-gateway",
+  "sto-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-314",
+   "bearing": 314,
+   "lengthM": 130.6,
+   "centre": [
+    4.8569775,
+    52.381129
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00244",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "sto-bays",
+     "kind": "window-shape",
+     "where": "every party line and the middle of every pand on the Juliana van Stolbergstraat: a pair of 3.0 m four-light windows, each in a pale concrete surround running as one bay from the raised ground floor to under the eaves, a pale panel under each window",
+     "approxSizeM": [
+      3.0,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00244",
+     "how": "B elements (MODULE, 26.1 m per pand): four-light windows set 16 cm in with a transom, the panels as 4 cm pale recesses, pale jambs and a head strip 5 cm proud"
+    },
+    {
+     "id": "sto-grilles",
+     "kind": "balcony-ironwork",
+     "where": "over the foot of every wide window on the Juliana van Stolbergstraat: a grey grille box (French-balcony rail) 1.6 m wide",
+     "approxSizeM": [
+      1.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00244",
+     "how": "a grey box 6 cm thick 10 cm proud, the lattice not drawn"
+    },
+    {
+     "id": "sto-portiek",
+     "kind": "window-shape",
+     "where": "every portiek on the Juliana van Stolbergstraat: a pale door pair with a fanlight in a pale surround, two-light stair landing lights on the half storeys and a single on the top floor, set to the side",
+     "approxSizeM": [
+      2.2,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00244",
+     "how": "L/R elements: door, fanlight, landing lights at 5.6 and 8.56 m, the top single 0.55 m to the side; pale surround strips"
+    },
+    {
+     "id": "sto-eaves",
+     "kind": "other",
+     "where": "the whole Juliana van Stolbergstraat front: a deep flat eaves, a dark boarded soffit under a thin pale fascia",
+     "approxSizeM": [
+      1.0,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00244",
+     "how": "eavesRun: soffit box 0.8 m out under a pale fascia board along every tall run"
+    }
+   ]
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 22.3,
+   "centre": [
+    4.8572215,
+    52.381151
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-134",
+   "bearing": 134,
+   "lengthM": 22.3,
+   "centre": [
+    4.8574846,
+    52.381321
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-134",
+   "bearing": 134,
+   "lengthM": 22.3,
+   "centre": [
+    4.8569585,
+    52.38098
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-134",
+   "bearing": 134,
+   "lengthM": 22.3,
+   "centre": [
+    4.8566955,
+    52.3808095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-134",
+   "bearing": 134,
+   "lengthM": 11.4,
+   "centre": [
+    4.8564875,
+    52.3806745
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002058_pano_0000_002060",
+   "capturedAt": "2021-03-24",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-134",
+   "bearing": 134,
+   "lengthM": 11.2,
+   "centre": [
+    4.8576915,
+    52.3814555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "h-w01-314",
+   "bearing": 314,
+   "lengthM": 31.4,
+   "centre": [
+    4.8577919,
+    52.3816569
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "sto-gateway",
+     "kind": "colonnade",
+     "where": "the head on the Juliana van Stolbergstraat, 0.4-9.4 m along the crop: a 9 m gateway through to the court under a concrete beam, round columns down its middle",
+     "approxSizeM": [
+      9.0,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00209",
+     "how": "G element: an open passage through the head (throughPassages), a pale beam, four square posts for the round columns"
+    }
+   ],
+   "panoId": "2025_09_26_07_41_39_00209",
+   "capturedAt": "2025-09-26"
+  },
+  {
+   "tag": "h-w05-314",
+   "bearing": 314,
+   "lengthM": 9.1,
+   "centre": [
+    4.8579963,
+    52.3817895
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "sto-endbay",
+     "kind": "window-shape",
+     "where": "the 9.1 m end of the street front at the Willem de Zwijgerlaan: two singles and a portiek",
+     "approxSizeM": [
+      9.1,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00206",
+     "how": "w3.15 w5.1 R7.55 in STO_ST"
+    }
+   ],
+   "panoId": "2025_09_26_07_41_39_00206",
+   "capturedAt": "2025-09-26"
+  },
+  {
+   "tag": "h-w03-44",
+   "bearing": 44,
+   "lengthM": 17.7,
+   "centre": [
+    4.8581369,
+    52.3817647
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "sto-gable",
+     "kind": "window-shape",
+     "where": "the end gable on the Willem de Zwijgerlaan: one wide-window bay by the street corner, a column of small kitchen lights",
+     "approxSizeM": [
+      3.0,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01837",
+     "how": "GABLES sto-ne: B8.41 k4.67 (mirror of the Coligny head, mk-h-col w02-44)"
+    },
+    {
+     "id": "sto-pavilion",
+     "kind": "other",
+     "where": "the one-storey glazed pavilion on the court side of the gable, under a pantile hip",
+     "approxSizeM": [
+      4.4,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_11-17-15_01837",
+     "how": "3DBAG's shell with a glazed zone and a pale gutter board"
+    }
+   ],
+   "panoId": "recording_2025-06-17_11-17-15_01837",
+   "capturedAt": "2025-06-17"
+  },
+  {
+   "tag": "h-w02-134",
+   "bearing": 134,
+   "lengthM": 21.2,
+   "centre": [
+    4.8580055,
+    52.3816536
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "sto-courtmouth",
+     "kind": "balcony-ironwork",
+     "where": "the court side of the head: the gateway's mouth under a run of balconies with grey slatted balustrades",
+     "approxSizeM": [
+      9.4,
+      10.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00197",
+     "how": "courtFronts: open mouth, concrete decks, a solid grey balustrade (slats not drawn)"
+    }
+   ],
+   "panoId": "2025_09_26_07_41_39_00197",
+   "capturedAt": "2025-09-26"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (addresses, construction year)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, B. Merkelbach and J.F. Karsten 1937, object 14864)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

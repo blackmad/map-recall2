@@ -11090,6 +11090,36 @@
       "updatedAt": "2026-12-08T03:29:47.653Z",
       "version": "b32b86ee6af5d4d3",
       "dateSource": "asset-update"
+    },
+    "merkelbach-coligny": {
+      "updatedAt": "2026-12-08T09:35:29.792Z",
+      "version": "71d009683b88d798",
+      "dateSource": "asset-update"
+    },
+    "merkelbach-coligny.lod1": {
+      "updatedAt": "2026-12-08T09:28:32.151Z",
+      "version": "f259bc683851dafd",
+      "dateSource": "asset-update"
+    },
+    "merkelbach-coligny.lod2": {
+      "updatedAt": "2026-12-08T09:28:34.467Z",
+      "version": "5f822cd74ce177d8",
+      "dateSource": "asset-update"
+    },
+    "merkelbach-stolberg": {
+      "updatedAt": "2026-12-08T09:35:29.893Z",
+      "version": "d7a1d01123a0c280",
+      "dateSource": "asset-update"
+    },
+    "merkelbach-stolberg.lod1": {
+      "updatedAt": "2026-12-08T09:28:32.195Z",
+      "version": "acada5e446aaf6ee",
+      "dateSource": "asset-update"
+    },
+    "merkelbach-stolberg.lod2": {
+      "updatedAt": "2026-12-08T09:28:36.261Z",
+      "version": "bedff77b3c992db4",
+      "dateSource": "asset-update"
     }
   }
 }
