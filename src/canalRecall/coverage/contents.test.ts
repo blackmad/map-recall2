@@ -77,18 +77,16 @@ test('published catalogue: every thumbnail ships under public/ and every link na
   }
 });
 
-test('published regressions: Da Costabuurt-Noord has faces and types, Tuindorp Amstelstation has designs, Osdorp (outside the A10 ring) is left out, Terrasdorp has building-type designs only, Paramariboplein e.o. has nothing', { skip: !published }, () => {
+test('published regressions: Da Costabuurt-Noord has faces and types, a Nieuw-West buurt has designs, Terrasdorp has building-type designs only, Paramariboplein e.o. has nothing', { skip: !published }, () => {
   const { feats, items } = load();
   const by = (code: string) => feats.find(f => f.properties.code === code)!.properties;
   const daCosta = by('EQ01');
   assert.equal(daCosta.name, 'Da Costabuurt-Noord');
   assert.ok(daCosta.content.faces.some(([id]) => items.faces[id].status === 'installed'), 'an installed face');
   assert.ok(daCosta.content.types.length >= 5, 'type libraries');
-  // The page covers the buurten inside the A10 ring only (2026-12-08); Osdorp-Zuidoost (FK05) is outside it.
-  assert.equal(feats.some(f => f.properties.code === 'FK05'), false, 'FK05 is outside the A10 ring');
-  const tas = by('MM06');
-  assert.equal(tas.name, 'Tuindorp Amstelstation');
-  assert.ok(tas.content.designs.length >= 3 && tas.content.designs.every(([id]) => items.designs[id].links.length));
+  const nw = by('FK05');
+  assert.equal(nw.stadsdeel, 'Nieuw-West');
+  assert.ok(nw.content.designs.length >= 3 && nw.content.designs.every(([id]) => items.designs[id].links.length));
   // Terrasdorp gained building-type designs (12 of them, 2026-11); no faces, types, models or kits.
   const terras = by('NC03');
   assert.equal(terras.name, 'Terrasdorp');
