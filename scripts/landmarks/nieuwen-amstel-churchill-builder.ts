@@ -52,7 +52,8 @@ const WIN = (h: number, cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({
  *  E:s0:s1[:soffit[:0]] the cream boarded eaves (default soffit 12.2 m; the pantile skirt up to the 3DBAG wall top unless 0) with
  *             the brick course under the top storey (default soffit only);
  *  g:s[:w] ground window; w:s[:w] window on both middle storeys; u:s[:w] top-storey window;
- *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window; d:s:w a dormer;
+ *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window; d:s:w[:out[:sill]]
+ *             a dormer (its front `out` behind the wall line, default 0.35 m; its lights `sill` over its foot, default 0.15 m);
  *  Y:s:w:y0:y1 a loggia: an opening 1.1 m deep with its glazed back;
  *  M:s0:s1:y0:y1 a pantile panel 5 cm proud of the wall (the mansard storey of a corner block where the 3DBAG wall runs up);
  *  A:s:w an attic window in the mansard storey (10.4-11.7 m) with a broad white surround.
@@ -72,8 +73,9 @@ const WAAL = (() => {
   for (const c of [12.3, 13.0, 16.4, 17.2, 26.85, 27.6]) t.push(`D:${m(c)}:0.65`);
   t.push(`D:${m(31.0)}:0.5`, `x:${m(20.1)}:2.5:1.0:2.5:4`, `x:${m(24.2)}:2.5:1.0:2.5:4`);
   t.push(`K:${m(10.9)}:33.6:3.15:0.6:0.15`, `R:${m(10.9)}:33.6:4.45`, `E:${m(11.6)}:33.6:12.4`);
-  // the three dormers at 24.4-30.6 m stand on the 3DBAG hip toward the corner and poke out of it: left off
-  for (const [c, w] of [[14.0, 1.0], [15.8, 1.0]]) t.push(`d:${m(c)}:${w}`);
+  // the dormers (px / 48.3 on the crop, less the 0.5 m its windows read off): the one behind the tree at 19.9 m, the double at 24.8 m
+  // and the two toward the corner (3DBAG's front slope runs straight on to the hip there, so they stand on it unchanged)
+  for (const [c, w, o] of [[14.0, 1.0], [15.8, 1.0], [19.9, 1.0], [24.8, 2.2, 0.05], [29.1, 1.0], [31.3, 1.0]]) t.push(`d:${m(c)}:${w}${o ? `:${o}` : ''}`);
   return t.join(' ');
 })();
 const LAYOUTS: Record<string, Layout[]> = {
@@ -90,7 +92,7 @@ const LAYOUTS: Record<string, Layout[]> = {
      * it lands on the crop's plane (the bay stands back of the tower: 0.88 of its size), and the narrower stair tower (4.4 m). */
     {tag: 'w05', a: [111.29, -0.48], b: [99.85, -2], els: 'x:1.7:2.5:1.24:2.7:3 x:5.08:1.44:1.24:2.7 x:2.22:2.16:4.44:5.36:3 x:4.73:1.26:4.44:5.36 '
       + 'x:2.22:2.16:6.64:7.9:3 x:4.73:1.26:6.64:7.9 x:1.23:1.46:9.16:10.5 x:3.06:1.4:9.16:10.5 x:5.1:1.8:9.16:10.5 R:0:6.85:4.3 E:0:6.4:10.9 '
-      + 'd:4.8:1.2 P:8.85:3.1 L:8.9 L:9.73 Z:8.5:10.15 K:7.0:11.4:3.3'},
+      + 'd:1.8:1.4 d:4.8:1.2 P:8.85:3.1 L:8.9 L:9.73 Z:8.5:10.15 K:7.0:11.4:3.3'},
     /** w07-5 (_01479) and oost-b w03-5 (recording_2025-07-14_12-49-24_01477), one straight front: the narrow end bay at Churchill-laan
      * 61 running on into Churchill-laan 63-65, eight top windows over four four-light windows a storey and two door pairs (oost-b from
      * 6.94 m). */
@@ -157,7 +159,7 @@ const LAYOUTS: Record<string, Layout[]> = {
     {tag: 'm02', a: [-164.39, -25.15], b: [-167.04, 4.1], els: 'S:3.3:4.9:0.6:3.3 S:9.0:5.0:0.6:3.3 D:16.5:0.7 D:17.6:0.7 S:20.5:4.2:0.6:3.3 D:27.3:0.7 D:28.4:0.7 K:0:29.37:3.75:0.5:0.25 '
       + [[1.3, 1.4], [3.4, 1.4], [5.6, 1.4], [9.6, 2.4], [13.0, 1.5], [16.8, 1.4], [19.9, 2.4], [24.2, 1.4], [27.7, 1.4]].map(([c, w]) => `x:${c}:${w}:4.5:6.0 x:${c}:${w}:7.6:8.9`).join(' ')
       + ' E:0:22.2:9.6:0 x:12.7:1.6:10.8:12.3 x:17.7:2.5:10.8:12.3:4 M:0:22.2:9.95:10.7 M:0:22.2:12.4:13.95 M:0:11.85:10.7:12.4 M:13.55:16.45:10.7:12.4 M:19.05:22.2:10.7:12.4'
-      + ' x:24.8:1.2:10.5:11.8 x:24.8:1.2:13.5:14.8'},
+      + ' x:24.8:1.2:10.5:11.8 x:24.8:1.2:13.5:14.8 d:15.1:2.0:0.05'},
   ],
   'nieuwen-amstel-waalstraat': [
     /** w07-6 (recording_2025-07-14_12-49-24_01495): Churchill-laan 45, the end bay over a projecting ground storey (ledge 4.3 m), as
@@ -186,13 +188,13 @@ const LAYOUTS: Record<string, Layout[]> = {
 const BAY = {ground: [1.62, 3.55, 5.48, 7.42, 9.35, 11.26], mid: [[1.45, 1.4], [4.81, 2.5], [8.07, 2.5], [11.39, 1.4]], top: [1.3, 3.36, 5.41, 7.46, 9.49, 11.55],
   dormers: [[1.45, 1.2], [4.81, 2.0], [8.07, 2.0], [11.39, 1.2]]};
 
-type Made = {F: Front; L: Layout; len: number; u: P2; dormers: [number, number][]; towers: number; eaves: [number, number, number, boolean][];
+type Made = {F: Front; L: Layout; len: number; u: P2; dormers: [number, number, number?, number?][]; towers: number; eaves: [number, number, number, boolean][];
   dress: ((b: BuildingTools, FF: FR) => void)[]};
 
 function makeFront(L: Layout): Made {
   const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len];
   const n: P2 = [-u[1], u[0]];
-  const wins: Win[] = [], dormers: [number, number][] = [], eaves: [number, number, number, boolean][] = [], dress: Made['dress'] = [];
+  const wins: Win[] = [], dormers: [number, number, number?, number?][] = [], eaves: [number, number, number, boolean][] = [], dress: Made['dress'] = [];
   let towers = 0;
   const x = (s: number, w: number, y: Row, cols: number) => wins.push({s, w, y, o: WIN(y[1] - y[0], cols)});
   const mid = (s: number, w: number) => { for (const y of [S1, S2]) x(s, w, y, w < 2 ? 2 : 4); };
@@ -232,7 +234,7 @@ function makeFront(L: Layout): Made {
     else if (k === 'Y') wins.push({s, w: q[1], y: [q[2], q[3]], o: {depth: 1.1, edge: 0.05, bar: 0.06, frame: C.frame, back: C.glass, cols: 4, bars: [(q[3] - q[2]) * 0.72]}});
     else if (k === 'M') dress.push((b, FF) => slab(b, FF.f, (s + q[1]) / 2, q[2], q[1] - s, q[3] - q[2], 0.05, C.tile));
     else if (k === 'A') wins.push({s, w: q[1], y: [10.4, 11.7], o: {...WIN(1.3, q[1] > 2 ? 4 : 2), edge: 0.18}});
-    else if (k === 'd') dormers.push([s, q[1] || 1.2]);
+    else if (k === 'd') dormers.push(q[2] ? [s, q[1] || 1.2, -q[2], q[3] || undefined] : [s, q[1] || 1.2]);
   }
   const F: Front = {tag: L.tag, a: L.a, b: L.b, n, ownEdge: true, segs: [{s: [0, len], bands: L.bands ?? (/(^|\s)[TPDS]:/.test(L.els) ? [[0.1, C.plinth], [99, C.brick]] : [[0.55, C.plinth], [99, C.brick]]), wins}]};
   return {F, L, len, u, dormers, towers, eaves, dress};
@@ -254,12 +256,12 @@ function eaves(b: BuildingTools, FF: FR, s0: number, s1: number, wallTop: number
 }
 
 /** A small white dormer on the street slope (two lights; the wide ones paired): white front and cheeks, a flat cap. */
-function dormer(b: BuildingTools, src: Shell, FF: FR, s: number, w: number) {
+function dormer(b: BuildingTools, src: Shell, FF: FR, s: number, w: number, out = -0.35, sill = 0.15) {
   const roofAt = (t: number, o: number) => roofHeightAt(src.surfaces as never, FF.f.origin[0] + FF.f.tangent[0] * t + FF.f.n[0] * o, FF.f.origin[1] + FF.f.tangent[1] * t + FF.f.n[1] * o);
-  const out = -0.35, depth = 1.3, yF = roofAt(s, out);
+  const depth = 1.3, yF = roofAt(s, out);
   if (yF === null || yF < 10.8 || yF > 16.5) return;
   const y0 = yF - 0.05, y1 = yF + 1.05;
-  const lights: Win[] = [{s, w: w - 0.3, y: [y0 + 0.15, y1 - 0.12], o: {depth: 0.08, edge: 0.06, frame: C.frame, cols: w > 1.6 ? 4 : 2}}];
+  const lights: Win[] = [{s, w: w - 0.3, y: [y0 + sill, y1 - 0.12], o: {depth: 0.08, edge: 0.06, frame: C.frame, cols: w > 1.6 ? 4 : 2}}];
   stripDormer(b, FF, {t0: s - w / 2, t1: s + w / 2, y0, y1, out, depth, wall: C.frame, cap: C.frame, cheek: C.frame, lights});
 }
 
@@ -361,7 +363,7 @@ function build(b: BuildingTools, id: string, raw0: Src) {
         eaves(bb, FF, a0, a1, topOf(M, (a0 + a1) / 2), soffit, skirt);
         if (soffit === SOFFIT) longBand(bb, FF, a0 + 0.1, a1 - 0.1, COURSE - 0.08, COURSE + 0.08, 0.05, C.brick);
       }
-      for (const [s, w] of M.dormers) dormer(bb, src, FF, s, w);
+      for (const [s, w, out, sill] of M.dormers) dormer(bb, src, FF, s, w, out, sill);
       for (const d of M.dress) d(bb, FF);
     };
   }

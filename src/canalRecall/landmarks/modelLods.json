@@ -9152,27 +9152,27 @@
   }
  },
  "baanders-roosevelt-maasstraat": {
-  "sourceHash": "bfd6fe7f253c66fa",
+  "sourceHash": "db8e361ded2d23f1",
   "buildVersion": 2,
-  "bytes": 105348,
+  "bytes": 105268,
   "triangles": 6441,
   "lod2": {
-   "sourceHash": "bfd6fe7f253c66fa",
+   "sourceHash": "db8e361ded2d23f1",
    "buildVersion": 6,
-   "bytes": 14764,
-   "triangles": 594,
+   "bytes": 14696,
+   "triangles": 595,
    "cap": 600
   }
  },
  "nieuwen-amstel-churchill-oost": {
-  "sourceHash": "aa4bd984ad597784",
+  "sourceHash": "14a0bbe2f1311c94",
   "buildVersion": 2,
-  "bytes": 84308,
-  "triangles": 5649,
+  "bytes": 84572,
+  "triangles": 5657,
   "lod2": {
-   "sourceHash": "aa4bd984ad597784",
+   "sourceHash": "14a0bbe2f1311c94",
    "buildVersion": 6,
-   "bytes": 13928,
+   "bytes": 13992,
    "triangles": 600,
    "cap": 600
   }
@@ -9191,28 +9191,28 @@
   }
  },
  "nieuwen-amstel-maasstraat": {
-  "sourceHash": "b70559f96bede9e9",
+  "sourceHash": "c86fd670fa30a602",
   "buildVersion": 2,
-  "bytes": 74084,
-  "triangles": 4741,
+  "bytes": 74224,
+  "triangles": 4749,
   "lod2": {
-   "sourceHash": "b70559f96bede9e9",
+   "sourceHash": "c86fd670fa30a602",
    "buildVersion": 6,
-   "bytes": 13900,
-   "triangles": 600,
+   "bytes": 13904,
+   "triangles": 599,
    "cap": 600
   }
  },
  "nieuwen-amstel-waalstraat": {
-  "sourceHash": "1a4672f9edad58f0",
+  "sourceHash": "15c3767cb1006850",
   "buildVersion": 2,
-  "bytes": 76648,
-  "triangles": 4856,
+  "bytes": 77492,
+  "triangles": 4896,
   "lod2": {
-   "sourceHash": "1a4672f9edad58f0",
+   "sourceHash": "15c3767cb1006850",
    "buildVersion": 6,
-   "bytes": 13976,
-   "triangles": 599,
+   "bytes": 14020,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -9321,14 +9321,14 @@
   }
  },
  "staal-pythagoras-noord": {
-  "sourceHash": "620e21904f390000",
+  "sourceHash": "76ccad22033fa2ef",
   "buildVersion": 2,
-  "bytes": 84924,
-  "triangles": 5597,
+  "bytes": 84964,
+  "triangles": 5610,
   "lod2": {
-   "sourceHash": "620e21904f390000",
+   "sourceHash": "76ccad22033fa2ef",
    "buildVersion": 6,
-   "bytes": 13048,
+   "bytes": 13072,
    "triangles": 600,
    "cap": 600
   }
