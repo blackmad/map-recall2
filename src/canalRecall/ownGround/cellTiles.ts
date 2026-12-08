@@ -93,13 +93,30 @@ export function planTiles(positions: ArrayLike<number>, indices: Uint16Array | U
 
 /** The planned tiles' bounding spheres over `positions` as they are now (the heights read here, the x/y box kept). */
 export function finishTiles(positions: ArrayLike<number>, plan: readonly PlannedTile[], stride = 3): CellTile[] {
-  return plan.map(({ indices: idx, cell, box: [bx0, by0, bx1, by1] }) => {
-    let bz0 = Infinity, bz1 = -Infinity;
-    for (let i = 0; i < idx.length; i++) { const z = positions[idx[i] * stride + 2]; if (z < bz0) bz0 = z; if (z > bz1) bz1 = z; }
-    const center: [number, number, number] = [(bx0 + bx1) / 2, (by0 + by1) / 2, (bz0 + bz1) / 2];
+  // The z ranges first, in a hot loop that builds no objects, then the tile objects in a cold loop (≤ 36 tiles).
+  // Engine hardening (2026-12-08): with the z scan and the object literal in one `plan.map` callback, CI's x64
+  // Node 24.22.3 twice returned a tile whose centre was its own but whose radius was exactly another tile's
+  // (8414/5383/5028/2 tile 0: 564.40 and 553.06, the radii of tiles 1 and 2, for 563.19; facadeTiles.test.ts). The
+  // radius is the tile's one boxed double field (the centre is an unboxed double array, the cell a small integer),
+  // so a heap-number box shared by optimised code is the likely fault. It never reproduced on this Mac (arm64, or
+  // x64 under Rosetta without AVX, under any tiering/GC stress flag); the arithmetic and the values are unchanged.
+  const z = new Float64Array(plan.length * 2);
+  for (let k = 0; k < plan.length; k++) zRange(positions, plan[k].indices, stride, z, 2 * k);
+  const out: CellTile[] = [];
+  for (let k = 0; k < plan.length; k++) {
+    const t = plan[k], b = t.box, bz0 = z[2 * k], bz1 = z[2 * k + 1];
+    const center: [number, number, number] = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (bz0 + bz1) / 2];
     // The box's half-diagonal: a sphere round every vertex the tile uses (looser than the tightest, never smaller).
-    return { indices: idx, center, radius: Math.hypot(bx1 - bx0, by1 - by0, bz1 - bz0) / 2, cell };
-  });
+    out.push({ indices: t.indices, center, radius: Math.hypot(b[2] - b[0], b[3] - b[1], bz1 - bz0) / 2, cell: t.cell });
+  }
+  return out;
+}
+
+/** The lowest and highest z of the vertices `idx` uses, into `out[at]` and `out[at + 1]` (±Infinity when none). */
+function zRange(positions: ArrayLike<number>, idx: Uint16Array | Uint32Array, stride: number, out: Float64Array, at: number): void {
+  let bz0 = Infinity, bz1 = -Infinity;
+  for (let i = 0; i < idx.length; i++) { const z = positions[idx[i] * stride + 2]; if (z < bz0) bz0 = z; if (z > bz1) bz1 = z; }
+  out[at] = bz0; out[at + 1] = bz1;
 }
 
 /** The planned tiles' index buffers, to transfer. */
