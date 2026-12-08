@@ -771,3 +771,27 @@ test('pointedHead: spandrels face out, the soffit faces down into the opening, t
   for (let i = 2; i < soffit.p.length; i += 3) assert.ok(soffit.p[i] <= 0.002 + 1e-5 && soffit.p[i] >= -1.1 - 1e-5);
   assert.ok(ring.p.some((v, i) => i % 3 === 2 && Math.abs(v - 0.06) < 1e-5));
 });
+
+test('Win.across: an opening on a wall-piece seam runs to the seam on both pieces (no pier left between them)', () => {
+  const h = 8, wall = (a: number[], b: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], h, b[1]], [a[0], h, a[1]]]]});
+  const src = {nativeRing: [[0, 0], [12, 0], [12, 6], [0, 6]], surfaces: [
+    wall([0, 0], [6, 0]), wall([6, 0], [12, 0]), wall([12, 0], [12, 6]), wall([12, 6], [0, 6]), wall([0, 6], [0, 0]),
+    {type: 'RoofSurface', rings: [[[0, h, 0], [0, h, 6], [12, h, 6], [12, h, 0]]]},
+  ]} as unknown as Src;
+  /** brick area in the front plane z = 0 */
+  const frontBrick = (across: boolean) => {
+    const adds: {c: string; p: number[]}[] = [];
+    const b = new Proxy({}, {get: () => (g: {getAttribute?: (n: string) => {array: ArrayLike<number>}}, c: string) => { const p = g?.getAttribute?.('position')?.array; if (p) adds.push({c, p: Array.from(p)}); }}) as unknown as BuildingTools;
+    buildHandBlock(b, {src, wall: 'brick', roof: 'slate', ledge: 'concrete', setbackAbove: 99, plain: () => true,
+      fronts: [{tag: 'f', a: [12, 0], b: [0, 0], n: [0, -1], segs: [{s: [0, 12], bands: [[99, 'brick']], wins: [{s: 6, w: 2, y: [0.5, 2.5], o: {depth: 0.3, back: 'dark', edge: 0}, across}]}]}]});
+    let area = 0;
+    for (const {c, p} of adds) if (c === 'brick') for (let i = 0; i < p.length; i += 9) {
+      if ([p[i + 2], p[i + 5], p[i + 8]].some(z => Math.abs(z) > 1e-4)) continue;
+      area += Math.abs((p[i + 3] - p[i]) * (p[i + 7] - p[i + 1]) - (p[i + 6] - p[i]) * (p[i + 4] - p[i + 1])) / 2;
+    }
+    return area;
+  };
+  // without: two 0.92 m halves (8 cm off each piece end); with: the whole 2 m opening
+  assert.ok(Math.abs(frontBrick(false) - (96 - 2 * 2 * 0.92)) < 1e-3, `${frontBrick(false)}`);
+  assert.ok(Math.abs(frontBrick(true) - (96 - 2 * 2)) < 1e-3, `${frontBrick(true)}`);
+});

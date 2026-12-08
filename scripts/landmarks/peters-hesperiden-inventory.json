@@ -67,9 +67,9 @@
       2.4,
       5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-30_05-50-45_00152",
-     "how": "the two-storey canted bay over the east portiek canopy (crop 22.0-24.6) is a cantedBayOn 2.5 m at the wall, 0.5 m out, a light on each facet per storey (lane gap-bays2-20261208); the glazed corners beside the portieken, where the front steps forward (front, 45-degree chamfer and return), are still wide flat casements on the flat 3DBAG front"
+     "how": "the two-storey canted bay over the east portiek canopy (crop 22.0-24.6) is a cantedBayOn 2.5 m at the wall, 0.5 m out, a light on each facet per storey (lane gap-bays2-20261208); the portiek bay at crop 19.1-22.0 stands 1.1 m back from the front (layout token Z, lane gap-fronts3-20261208, pano of wall 168 at 9 m): the front west of it ends in a corner canted 0.6 m at 45 degrees with a light on the front, the chamfer and the return on storeys one and two (the chamfer also on the ground storey), the open portiek and tall stair light on the back wall"
     },
     {
      "id": "ph-canopies",

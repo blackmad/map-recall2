@@ -16,7 +16,10 @@ export type P2 = [number, number];
 export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
   /** A pointed head: the opening is cut to its apex y[1] and closed down to the arch from `spring` (lane gap-fronts3-20261208,
    * Roodenburgh's portieken). Absent: the rectangular opening as before. Dropped when a wall edge clips the opening. */
-  head?: PointedHead};
+  head?: PointedHead;
+  /** The opening runs on across a wall piece's end (a recess or portiek on a party line, lane gap-fronts3-20261208): no 8 cm
+   * margin at the piece ends, each piece cuts its part to the end. A pointed `head` implies it. Absent: as before. */
+  across?: boolean};
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
  * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
 export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col};
@@ -182,7 +185,7 @@ function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): 
   return yy => faces.find(f => yy >= f.y0 - 1e-6 && yy < f.y1 - 1e-6) ?? faces[faces.length - 1];
 }
 function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts) {
-  const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head ? -1e-6 : 0.05;
+  const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
   if (win.y[0] < F.y0 + 0.05 - 1e-6 || win.y[1] > F.y1 - 0.05 + 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
   // the first opening listed wins where two would touch
   if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
@@ -372,9 +375,9 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
     const lo = s0 + p0 + 0.08, hi = s0 + p1 - 0.08;
     for (const win of seg.wins) {
       // a pointed opening runs on across a wall piece's end (a portiek on a party line), its head split with it
-      const m = win.head ? 0.08 : 0;
+      const runOn = !!(win.head || win.across), m = runOn ? 0.08 : 0;
       const a = Math.max(lo - m, win.s - win.w / 2), c = Math.min(hi + m, win.s + win.w / 2);
-      if (c - a < Math.min(win.head ? 0.05 : 0.45, win.w * 0.6)) continue;
+      if (c - a < Math.min(runOn ? 0.05 : 0.45, win.w * 0.6)) continue;
       const share = (c - a) / win.w, cols = win.o?.cols ? Math.max(1, Math.round(win.o.cols * share)) : undefined;
       const head = win.head && c - a < win.w - 1e-6 ? {head: {...win.head, whole: {t: win.s - s0 - p0, w: win.w}}} : {};
       cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head}, o.defaults ?? {});

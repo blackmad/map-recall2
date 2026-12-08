@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import * as T from 'three';
 import {put, slab} from './nearbar-kit';
-import {type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {face, flushFaces, opening, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {longBand, type Win, type Zone} from './hand-block-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import {build, runTop, type Row, type Style} from './harmoniehof-flats-builder';
@@ -47,7 +47,8 @@ const near = (e: Run, x: number, z: number, tol = 1.5) => Math.hypot((e.a[0] + e
  * An explicit front: the run whose middle is (x, z), and its openings in crop metres (crop s = run s + `off`).
  * Kinds: W storey casement pair (storeys at `rows`), G ground window, S shop window with a white transom grid, P recessed
  * portiek with open stairs, D door, L tall stair light, Q attic squares from..to on a pitch, A attic window, B glazed band
- * from..to (lights `pane` wide), Y a two-storey canted bay over a portiek canopy (at s, `w` at the wall).
+ * from..to (lights `pane` wide), Y a two-storey canted bay over a portiek canopy (at s, `w` at the wall), Z a recessed portiek
+ * bay from..to, `d` deep, its left corner canted `c` at 45 degrees and glazed (Z:from:to:c:d; it draws its own door and stair light).
  */
 type Layout = {x: number; z: number; off?: number; teeth?: boolean; rows: Row[]; ground: Row; band?: Row; attic?: Row; els: string;
   /** The glazed band cantilevers this far out of the wall as a box with canted ends (absent: the band is drawn in the wall). */
@@ -82,9 +83,9 @@ const LAYOUTS: Layout[] = [
   /** peters-hesperiden run 1 and run 0 (w03-168, recording_2025-07-30_05-50-45_00152, 50 px/m, west end at the left; run 0 from
    * crop 9.5 m). */
   ...[[-11.4, 42.25, 0], [6.05, 38.5, 9.5]].map(([x, z, off]): Layout => ({x, z, off, rows: [[4.64, 6.5], [7.66, 9.6]], ground: [1.6, 3.44], band: [10.9, 12.3], cantilever: 0.5,
-    els: 'W:1.16 W:4.65:2.4 W:9.1:0.55 W:11.7 W:16.0 W:18.95:1.6 W:26.4 W:30.8 W:33.3:0.55 '
-      + 'G:1.16:1.9 G:4.65:2.6 G:8.7:1.4 G:11.7:1.9 G:16.0:1.9 P:20.7:1.3 G:23.3:2.0 G:26.4:1.9 G:30.8:1.9 G:33.6:1.5 '
-      + 'L:7.35:1.0 L:20.95:0.7 K:2.7:6.3 K:7.0:9.7 K:22.0:24.6 B:0.1:5.9 B:8.5:19.4 B:22.6:32.9 Y:23.3:2.5'})),
+    els: 'W:1.16 W:4.65:2.4 W:9.1:0.55 W:11.7 W:16.0 W:18.6:0.7 W:26.4 W:30.8 W:33.3:0.55 '
+      + 'G:1.16:1.9 G:4.65:2.6 G:8.7:1.4 G:11.7:1.9 G:16.0:1.9 G:23.3:2.0 G:26.4:1.9 G:30.8:1.9 G:33.6:1.5 '
+      + 'L:7.35:1.0 K:2.7:6.3 K:7.0:9.7 K:22.0:24.6 B:0.1:5.9 B:8.5:19.4 B:22.6:32.9 Y:23.3:2.5 Z:19.1:22.0:0.6:1.1'})),
   /** peters-eosstraat run 3, the corner tower on the Hestiastraat (w21-257, recording_2025-07-30_05-50-45_00097): one column of
    * windows over a round-arched red gate, to 18.4 m. */
   {x: -10.65, z: -41.35, rows: [[4.6, 6.3], [7.7, 9.4], [10.8, 12.5], [13.9, 15.3]], ground: [0.1, 3.0], els: 'W:2.3:1.0 R:2.3:2.0'},
@@ -100,9 +101,17 @@ const LAYOUTS: Layout[] = [
 function layoutWins(L: Layout) {
   const wins: Win[] = [], chains: number[] = [], bands: [number, number][] = [], oriels: [number, number][] = [], canopies: [number, number][] = [];
   const ledges: [number, number][] = [], arches: [number, number][] = [], bays: [number, number][] = [], canopyBays: [number, number][] = [];
+  const recesses: Recess[] = [];
   const off = L.off ?? 0;
   for (const tok of L.els.split(/\s+/).filter(Boolean)) {
-    const [k, a, c, d] = tok.split(':'), s = Number(a) - off, w = c === undefined ? NaN : Number(c);
+    const [k, a, c, d, e] = tok.split(':'), s = Number(a) - off, w = c === undefined ? NaN : Number(c);
+    if (k === 'Z') {
+      // first in the list: the recess's opening wins over the windows it would touch
+      const z = {s0: s, s1: Number(c) - off, c: Number(d), d: Number(e)};
+      recesses.push(z);
+      wins.unshift({s: (z.s0 + z.s1) / 2, w: z.s1 - z.s0, y: RECESS_Y, o: {depth: z.d, edge: 0, back: null, reveal: 'brick', cols: 1}, across: true});
+      continue;
+    }
     if (k === 'W') for (const y of L.rows) wins.push({s, w: Number.isNaN(w) ? 1.9 : w, y, o: CASE(y[1] - y[0])});
     else if (k === 'G') wins.push({s, w, y: [Math.max(L.ground[0], 0.9), L.ground[1]], o: CASE(L.ground[1] - Math.max(L.ground[0], 0.9), w > 2.2 ? 3 : 2)});
     else if (k === 'S') {
@@ -127,7 +136,41 @@ function layoutWins(L: Layout) {
     else if (k === 'E') ledges.push([s, Number(c) - off]);
     else if (k === 'R') { wins.push({s, w, y: [0.12, L.ground[1]], o: {depth: 0.22, edge: 0.08, frame: 'frame', back: 'red', cols: w > 1.2 ? 2 : 1, bar: 0.08}}); if (w >= 1.9) arches.push([s, w]); }
   }
-  return {wins, chains, bands, oriels, canopies, ledges, arches, bays, canopyBays};
+  return {wins, chains, bands, oriels, canopies, ledges, arches, bays, canopyBays, recesses};
+}
+
+type Recess = {s0: number; s1: number; c: number; d: number};
+/** The recess's height: from the portiek floor to just under the cantilevered band's body (band 10.9 m, body from 10.6 m). */
+const RECESS_Y: Row = [0.15, 10.5];
+/**
+ * The recessed portiek bay of the Laan der Hesperiden (lane gap-fronts3-20261208; the 2025 pano of wall 168 at 9 m, sheet
+ * gap-bays2-20261208/peters-hesperiden): the open stair and its tall stair light stand ~1.1 m back from the front; the front west
+ * of them ends in a corner canted at 45 degrees, glazed on the front, the chamfer and the return on storeys one and two (the
+ * ground storey's light on the chamfer). BAG and 3DBAG draw the front flat here. The front wall carries a `d`-deep opening from
+ * s0 to s1 (layoutWins); this draws the corner's chamfer and return walls with their lights and the back wall with the portiek
+ * and the stair light.
+ */
+function recessOn(b: BuildingTools, F: FR, z: Recess, L: Layout) {
+  const {origin: O, tangent: t, n} = F.f, pt = (s: number, o: number): [number, number] => [O[0] + t[0] * s + n[0] * o, O[1] + t[1] * s + n[1] * o];
+  const frame = (p: [number, number], q: [number, number]): FR => {
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]), u: [number, number] = [(q[0] - p[0]) / len, (q[1] - p[1]) / len];
+    return {f: {origin: p, tangent: u, n: [-u[1], u[0]]}, len};
+  };
+  const [y0, y1] = RECESS_Y, a = z.s0 + z.c, lit = WIN({frame: 'frame', cols: 1, bars: [0.72 * (L.rows[0][1] - L.rows[0][0])], depth: 0.12, edge: 0.05});
+  // the chamfer and the return, each a wall with its lights set in
+  const cham = face(frame(pt(z.s0, 0), pt(a, -z.c)), y0, y1, 'brick'), ret = face(frame(pt(a, -z.c), pt(a, -z.d)), y0, y1, 'brick');
+  for (const [y, yy] of L.rows.slice(0, 2)) {
+    opening(b, cham, cham.len / 2, y, cham.len - 0.24, yy - y, lit);
+    if (ret.len > 0.4) opening(b, ret, ret.len / 2, y, ret.len - 0.16, yy - y, lit);
+  }
+  opening(b, cham, cham.len / 2, Math.max(L.ground[0], 0.9), cham.len - 0.24, L.ground[1] - Math.max(L.ground[0], 0.9), lit);
+  // the back wall: the open portiek (dark, onto the stair) and the tall grilled stair light over it
+  const back = face(frame(pt(a, -z.d), pt(z.s1, -z.d)), y0, y1, 'brick'), m = back.len * 0.45;
+  // (a dark panel on the back wall: cut as an opening, its back fails the openings gate's silhouette test on this inner wall)
+  slab(b, back.f, m, 0.15, Math.min(1.3, back.len - 0.6), 3.15, 0.08, 'dark', 0);
+  opening(b, back, m + 0.1, 3.45, 0.7, 6.3 - 3.45, WIN({frame: 'frame', cols: 2, rows: 6, depth: 0.14, edge: 0.06}));
+  // fronts' extras run after the kit's flush: draw these walls now
+  flushFaces(b);
 }
 
 const part = (src: unknown): Shell => ({...(src as Shell), groundsNAP: undefined});
@@ -171,8 +214,9 @@ const style = (tag: string, raw: unknown): Style => {
 
 /** Ledges, caps, railing and toothed pilaster strips of an explicit front. */
 function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
-  const {chains, bands, oriels, canopies, ledges, arches, bays, canopyBays} = layoutWins(L);
+  const {chains, bands, oriels, canopies, ledges, arches, bays, canopyBays, recesses} = layoutWins(L);
   const on = (s: number) => s > 0.05 && s < F.len - 0.05;
+  for (const z of recesses) if (on(z.s0) && on(z.s1)) recessOn(b, F, z, L);
   // the grey concrete ledge over the shop storey (w01-89: 3.85-4.15 m, 0.3 m out)
   if (L.els.includes('S:')) longBand(b, F, 0.2, F.len - 0.2, 3.85, 4.15, 0.3, 'concrete');
   for (const [s0, s1] of bands) {
