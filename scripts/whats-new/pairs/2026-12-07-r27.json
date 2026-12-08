@@ -1,0 +1,67 @@
+{
+ "about": "Round 27: Van den Nieuwen Amstel Churchill-laan complex (oblique from the Churchill-laan east, looking WSW along the stair-tower front) and Baanders Rooseveltlaan complex (oblique from across the Rooseveltlaan, looking ESE).",
+ "pairs": [
+  {
+   "name": "nieuwen-amstel-churchill",
+   "centre": [
+    4.89767892,
+    52.34644599
+   ],
+   "standDeg": 68.38,
+   "standM": 44.5,
+   "before": {
+    "ref": "f0d9dc2c39"
+   },
+   "after": {
+    "ref": "7660b94023"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 235,
+   "camZoom": 0.75
+  },
+  {
+   "name": "baanders-roosevelt",
+   "centre": [
+    4.89865379,
+    52.34333196
+   ],
+   "standDeg": 292.49,
+   "standM": 49.7,
+   "before": {
+    "ref": "f0d9dc2c39"
+   },
+   "after": {
+    "ref": "7660b94023"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 115,
+   "camZoom": 0.8
+  }
+ ]
+}

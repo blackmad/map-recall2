@@ -1,0 +1,34 @@
+{
+ "id": "dunnebier-geuzenstraat",
+ "name": "Geuzenhof, Geuzenstraat 61-87 and Adriaan van Bergenstraat 2-6",
+ "heightMetres": 15,
+ "bagYear": 1934,
+ "galleryView": {
+  "theta": 1.3,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the BAG panden (CC0) of ordekaart object 15016 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, J. Dunnebier 1933-35 for H. van Saane; gemeentelijk monument 200722 'Geuzenhof') plus Geuzenkade 82-83 (pand 0363100012077850, re-registered 2023), the Geuzenstraat front from no. 61 to 87 and the Adriaan van Bergenstraat end (nos. 2-6), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of the complex's 47 panden into scripts/landmarks/dunnebier-geuzenstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0, 2025-09-26) listed in scripts/landmarks/dunnebier-geuzenstraat-brief.md and scripts/landmarks/dunnebier-geuzenstraat-inventory.json, and the municipal monument register text (200722, CC0).",
+ "materialOverrides": {
+  "brick": "#8a6e55",
+  "greyBrick": "#4f4d4a",
+  "stone": "#c4bfb2",
+  "frame": "#ecebe4",
+  "concrete": "#b9b6ad",
+  "slate": "#4c4846",
+  "dark": "#262728",
+  "ochre": "#5a3a28",
+  "red": "#6e2a22",
+  "blue": "#2f86a8",
+  "bronze": "#5b4a2c",
+  "glass": "#3b4448",
+  "pink": "#e9e8e0"
+ },
+ "attribution": {
+  "title": "Geuzenhof (J. Dunnebier for H. van Saane, 1933-35): the Geuzenstraat front from no. 61 to 87 and the Adriaan van Bergenstraat end (nos. 2-6)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): five storeys of yellow-brown brick over a blue-grey brick plinth under a broad white boarded eaves; traveeen of one portiek with a stone stair and a small canted oriel under a flat stone canopy, parted by chimneys set corner-on on stone consoles; three-part and two-light white windows set in, small windows with stone sills in the top storey; at the ends gated passages under canted oriels through three storeys. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

@@ -1,5 +1,6 @@
+import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {slab} from './nearbar-kit';
+import {put, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {boxBand, buildHandBlock, longBand, type Front, type P2, type Seg, type Src, type Win} from './hand-block-kit';
 import source from './hoofdweg-kramer-footprints.json';
@@ -56,6 +57,25 @@ const CORNER_BANDS: [number, number][] = [[3.9, 5.7], [6.85, 8.85], [9.97, 11.85
 const WIN: OpenOpts = {depth: 0.16, frame: FRAME, edge: 0.06, cols: 2};
 /** A band window: two lights under a transom (the "hoge bovenlichten"). */
 const bandWin = (s: number, w: number, y: [number, number]): Win => ({s, w, y: [y[0] + 0.08, y[1] - 0.08], o: {...WIN, bars: [(y[1] - y[0] - 0.16) * 0.66]}});
+
+/** The stair strip's proud brick edge (lane gap-hoofdweg-20261208, from the 2024-12-06 Track57 panorama at Hoofdweg 181-183):
+ * it starts at the first-floor sills on a console that curls out of the wall (a quarter-ellipse, 0.45 m tall), and runs to the
+ * strip's top with its outer corners rounded. Below the console the wall is flush, round the canopy. */
+export const STAIR_EDGE = {w: 0.4, d: 0.22, curl: 0.45, foot: 4.5, r: 0.1};
+function stairEdge(b: BuildingTools, f: Frame, s: number, top: number) {
+  const {w, d, curl, foot, r} = STAIR_EDGE, n = 4;
+  // the console: profile in (out, up), extruded along the front; (X, Y, Z) -> (-Z, Y, X) keeps the winding (det +1)
+  const prof = new T.Shape([new T.Vector2(0, 0), ...Array.from({length: n + 1}, (_, k) => { const t = (k / n) * Math.PI / 2; return new T.Vector2(d * Math.sin(t), curl * (1 - Math.cos(t))); }), new T.Vector2(0, curl)]);
+  const con = new T.ExtrudeGeometry(prof, {depth: w, bevelEnabled: false, curveSegments: 1}).applyMatrix4(new T.Matrix4().set(0, 0, -1, w / 2, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1));
+  put(b, f, con, s, foot - curl, 0, 'brick');
+  // the edge itself: its plan (along, out) with the two outer corners rounded, extruded up; (X, Y, Z) -> (X, Z, -Y)
+  const plan = new T.Shape();
+  plan.moveTo(-w / 2, 0); plan.lineTo(w / 2, 0); plan.lineTo(w / 2, -(d - r));
+  plan.absarc(w / 2 - r, -(d - r), r, 0, -Math.PI / 2, true); plan.lineTo(-w / 2 + r, -d);
+  plan.absarc(-w / 2 + r, -(d - r), r, -Math.PI / 2, -Math.PI, true); plan.lineTo(-w / 2, 0);
+  const edge = new T.ExtrudeGeometry(plan, {depth: top - foot, bevelEnabled: false, curveSegments: 3}).applyMatrix4(new T.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1));
+  put(b, f, edge, s, foot, 0, 'brick');
+}
 
 export function frontOf(a: P2, b: P2, src: Shell): {a: P2; b: P2; n: P2; L: number} {
   const toN = (p: P2): P2 => [p[0] - src.anchorRD[0], -(p[1] - src.anchorRD[1])];
@@ -166,9 +186,11 @@ export function streetFront(part: Part, src: Shell): Front & {span: Map<number, 
       for (const z of zones) {
         if (z.kind === 'stair') {
           // proud brick edges, the strip's top over the parapet, the portiek canopy
-          for (const e of [z.s0 + 0.2, z.s1 - 0.2]) slab(b, f, e, 0, 0.4, PARAPET + 0.45, 0.22, BRICK);
+          for (const e of [z.s0 + 0.2, z.s1 - 0.2]) stairEdge(b, f, e, PARAPET + 0.45);
           boxBand(b, R, z.s0, z.s1, PARAPET - 0.3, PARAPET + 0.45, 0.12, BRICK);
           slab(b, f, z.B, 2.68, 3.3, 0.22, 0.65, WHITE);
+          // the canopy's ends turn up (the "opkrullende" luifel)
+          for (const sg of [-1, 1]) slab(b, f, z.B + sg * 1.58, 2.9, 0.14, 0.24, 0.65, WHITE);
         } else {
           // the luifel between brick piers
           // the canopy runs 0.75 m past the door strip each side, onto the brick piers that carry it
@@ -189,7 +211,8 @@ export function streetFront(part: Part, src: Shell): Front & {span: Map<number, 
           boxBand(b, R, c49[0] + 1.8, c49[0] + 6.8, y, y + 0.55, 0.9, WHITE);
           boxBand(b, R, c49[0] + 1.8, c49[0] + 6.8, y + 1.45, y + 1.75, 0.9, WHITE);
         }
-        slab(b, f, c49[1] + 0.3, PARAPET, 1.2, 2.75, 0.45, BRICK);
+        // (a drum, 1.25 m across in the strip, standing 0.45 m out of the wall)
+        put(b, f, new T.CylinderGeometry(0.6, 0.6, 2.75, 14).translate(0, 1.375, -0.15), c49[1] + 0.3, PARAPET, 0, BRICK);
         // the shops' thin canopy
         longBand(b, R, cn0, c49[1], 2.62, 2.74, 0.6, BACK);
       }

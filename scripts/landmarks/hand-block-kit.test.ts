@@ -303,6 +303,27 @@ test('mansardShell: one roof at one eaves over the upper shards, low roofs kept,
   assert.equal(r.pands.length, r.surfaces.length);
 });
 
+test('mansardShell keep: kept surfaces stay as drawn and out of the plan; absent keep is the old roof', () => {
+  const box = boxSrc().surfaces as unknown as {type: string; rings: number[][][]}[];
+  // a lower wing beside the block under its own pitched roof (eaves 7.2, ridge 9.9): walls and roof kept
+  const wing = [
+    {type: 'WallSurface', rings: [[[12, 0, 0], [16, 0, 0], [16, 7.2, 0], [12, 7.2, 0]]]},
+    {type: 'RoofSurface', rings: [[[12, 7.2, 0], [16, 7.2, 0], [16, 9.9, 3], [12, 9.9, 3]]]},
+    {type: 'RoofSurface', rings: [[[12, 9.9, 3], [16, 9.9, 3], [16, 7.2, 6], [12, 7.2, 6]]]},
+  ];
+  const all = [...box, ...wing], n = box.length;
+  const plain = mansardShell(all, all.map(() => 0), {eaves: 8.5, top: 10, depth: 1.5});
+  const same = mansardShell(all, all.map(() => 0), {eaves: 8.5, top: 10, depth: 1.5, keep: () => false});
+  assert.deepEqual(same, plain);
+  const k = mansardShell(all, all.map((_, i) => i), {eaves: 8.5, top: 10, depth: 1.5, keep: i => i >= n});
+  for (const w of wing) assert.ok(k.surfaces.some(s => JSON.stringify(s) === JSON.stringify(w)), 'a kept surface is passed through unchanged');
+  assert.deepEqual(k.pands.filter(p => p >= n), [n, n + 1, n + 2]);
+  // the mansard covers the block's 72 m2 only (the wing's 24 m2 stay out of the plan)
+  const upper = k.surfaces.filter((s, i) => s.type === 'RoofSurface' && k.pands[i] === -1);
+  const planArea = upper.reduce((a, s) => { const [p, q, t] = s.rings[0]; return a + Math.abs((q[0] - p[0]) * (t[2] - p[2]) - (t[0] - p[0]) * (q[2] - p[2])) / 2; }, 0);
+  assert.ok(Math.abs(planArea - 72) < 0.01, `plan ${planArea}`);
+});
+
 test('a chevron-ended light keeps its upright sides however narrow (hexOutline turns it into a diamond)', () => {
   const pts = chevronOutline(0.62, 1.25, 0.3);
   assert.equal(pts.length, 6);
@@ -615,4 +636,66 @@ test('stripDormer cheek: absent draws as before; set, only the two cheeks change
   const diff = g.log.filter((l, i) => l !== a.log[i]);
   assert.equal(diff.length, 1, 'one draw call holds both cheeks');
   assert.ok(diff[0].includes(':green:'));
+});
+
+import {orielFacetBands, orielFacetLedges, orielFacetWins, type OrielFacetStack} from './hand-block-kit';
+test('orielFacetStack: stone zones round each storey window over a stone base, spandrels between, ledges at head and foot', () => {
+  const st: OrielFacetStack = {wins: [[1.0, 2.6], [3.95, 5.72], [6.9, 8.7]], pad: [0.12, 0.12], zone: 'stone', field: 'brick', base: [[2.7, 'stone']], pier: 0.2, ledge: {h: 0.1, d: 0.05}};
+  const bands = orielFacetBands(st);
+  // the ground window's zone starts inside the stone base and extends it to its own head (2.72 m)
+  assert.deepEqual(bands.map(([y, c]) => [Math.round(y * 100) / 100, c]), [[2.72, 'stone'], [3.83, 'brick'], [5.84, 'stone'], [6.78, 'brick'], [8.82, 'stone'], [99, 'brick']]);
+  for (let k = 1; k < bands.length; k++) assert.ok(bands[k][0] > bands[k - 1][0], 'bands rise');
+  // every window lies inside a zone band, clear of its edges
+  const zoneOf = (y: number) => bands.find(([top]) => top > y)![1];
+  for (const [y0, y1] of st.wins) { assert.equal(zoneOf(y0 + 0.01), 'stone'); assert.equal(zoneOf(y1 - 0.01), 'stone'); }
+  // the window fills the facet but for the piers; a cheek too narrow for a 25 cm light gets none
+  const front = orielFacetWins(1.9, st, () => ({cols: 1}));
+  assert.equal(front.length, 3);
+  assert.ok(Math.abs(front[0].w - 1.5) < 1e-9 && Math.abs(front[0].s - 0.95) < 1e-9);
+  assert.equal(orielFacetWins(0.6, st, () => ({})).length, 0);
+  // ledges: no foot ledge under the zone inside the base; head and foot for the others (5 boxes, 5 + 1 polys each)
+  const F = {f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 1.9};
+  const r = recorder(); orielFacetLedges(r.b, F, st);
+  const none = recorder(); orielFacetLedges(none.b, F, {...st, ledge: undefined});
+  assert.equal(none.log.length, 0);
+  assert.equal(r.log.length, 2 * 5);
+  assert.ok(r.log.every(l => l.includes(':stone:')));
+});
+
+// harmoniehof-flats-builder's Style.frontClear (Dunnebier Geuzenhof, 2026-12-08): a shell wall 5 cm proud of its run blocks the
+// run's windows at the default 3 cm and not at a 10 cm clearance; absent keeps the default.
+import {inFront} from './harmoniehof-flats-builder';
+test('inFront: a wall 5 cm proud blocks at the default clearance only', () => {
+  const wall = (d: number) => ({type: 'WallSurface', rings: [[[d, 15, 0], [d, 0, 0], [d, 0, 10], [d, 15, 10]]]});
+  const src = {surfaces: [wall(0.05)], nativeRings: [], facadeRings: [], surfacePand: [0]} as unknown as Parameters<typeof inFront>[0];
+  const e = {a: [0, 10], b: [0, 0], n: [1, 0], len: 10} as unknown as Parameters<typeof inFront>[1];
+  const w = {s: 5, w: 1.2, y: [5, 7]} as unknown as Parameters<typeof inFront>[2];
+  assert.equal(inFront(src, e, w), true);
+  assert.equal(inFront(src, e, w, undefined), true);
+  assert.equal(inFront(src, e, w, 0.1), false);
+  const flush = {...src, surfaces: [wall(0.01)]} as typeof src;
+  assert.equal(inFront(flush, e, w), false);
+});
+
+// Lane gap-hoofdweg-20261208: Versteeg's head gateways as open passages. passageTo finds the parallel court line behind a front
+// across the gate, the depth to it and the gate's centre along it; a line too short for the 9.3 m mouth, or not parallel, is no
+// passage (the gate stays a recess).
+import {passageTo} from './versteeg-bourbon-builder';
+test('passageTo: the court wall behind a gateway, its depth and the mouth centre; none when it cannot hold the mouth', () => {
+  // a front along +x (normalOf points it to +z, so behind is -z); a court line 10 m behind, running the other way
+  const a: [number, number] = [0, 0], b: [number, number] = [30, 0];
+  const p = passageTo(a, b, 12, [[[30, -10], [0, -10]]]);
+  assert.ok(p);
+  assert.equal(+p!.depth.toFixed(6), 10);
+  assert.equal(+p!.at.toFixed(6), 18);
+  assert.equal(passageTo(a, b, 12, [[[20, -10], [10, -10]]]), null);      // 10 m line: the 9.3 m mouth does not fit round the gate
+  assert.equal(passageTo(a, b, 12, [[[12, -2], [12, -25]]]), null);       // a crossing line
+  assert.equal(passageTo(a, b, 12, []), null);
+});
+
+// Same lane: the Kramer stair strip's proud edge rises from a console curling out of the wall at the first-floor sills.
+import {STAIR_EDGE} from './hoofdweg-kramer-builder';
+test('STAIR_EDGE: the console sits under the edge foot and the rounding fits the edge', () => {
+  assert.ok(STAIR_EDGE.foot - STAIR_EDGE.curl > 3.3, 'console clear of the portiek canopy (3.3 m)');
+  assert.ok(2 * STAIR_EDGE.r < STAIR_EDGE.w && STAIR_EDGE.r < STAIR_EDGE.d);
 });

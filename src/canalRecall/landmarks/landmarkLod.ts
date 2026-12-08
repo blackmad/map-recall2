@@ -182,9 +182,10 @@ export const LOD2_MIN_ALPHA = 0.5;
 /**
  * Flat blocks the lod2 silhouette guard misreads as towers: parapets and roof decks read as "lost surface" at the
  * capped bound, and the guard re-bakes them uncapped (molenwerf-2-10: 8,922 triangles, 111 KB, after its roof decks of
- * 2026-12-06; capped it is ~1,500). They keep the capped bake.
+ * 2026-12-06; capped it is ~1,500). They keep the capped bake. staal-pythagoras-zuid (2026-12-08): 2,989 triangles,
+ * 54 KB uncapped, a low tiled housing row the guard read as a tower.
  */
-export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10']);
+export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long

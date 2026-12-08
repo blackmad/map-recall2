@@ -63,13 +63,16 @@ export type Style = {
   towerGrid?: {pitch: number; w: number; first: number; cols: number};
   /** shortest run (a facet of a curved front) that takes one window, of its length less 0.6 m (absent: 1.9 m) */
   facetMin?: number;
+  /** how far (m) a shell wall may stand proud of its run before it counts as something in front of the run's windows (default
+   * 0.03); Dunnebier's Geuzenhof: 3DBAG's straight fronts stand 4-7 cm off the BAG outline across a 23 m run. */
+  frontClear?: number;
   /** the ground windows on their own pitch along the run, clear of the doors and towers, `w` wide with frames in `frame` and a
    * transom (Coenen hc0: a row of tall dark sashes); absent: one ground window under each storey column */
   groundGrid?: {pitch: number; w: number; frame: Col};
   /** the tower door's width and how far it may slide onto a 3DBAG wall piece, in a stone surround (jambs and lintel, 0.25 m,
    * 0.1 m proud; Coenen hc0: the white stone doorway with a dark door); its foot at 0.2 m, clear of the 0.1 m plinth band (a
    * door from 0.1 m crosses the band edge and the openings kit drops it); absent: the 1.5 m paired door, unmoved, no surround */
-  towerDoor?: {w: number; nudge: number};
+  towerDoor?: {w: number; nudge: number; back?: Col};
   /** the canted tower's brick (absent: greyBrick) */
   towerBrick?: Col;
   /** the storey windows' transom (fraction of the window height) and mullion width (absent: 0.72 and 7 cm; West hw2: the
@@ -379,7 +382,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
   }
   const dw = st.door?.w ?? 1.5;
   const towerDoors = new Set(doors.slice(doors.length - towers.filter(t => t.kind !== 'box').length));
-  for (const d of doors) wins.push(st.towerDoor && towerDoors.has(d) ? {s: d, w: st.towerDoor.w, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.08, back: 'dark', cols: 1, bar: 0.12, bars: [1.75]}}
+  for (const d of doors) wins.push(st.towerDoor && towerDoors.has(d) ? {s: d, w: st.towerDoor.w, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.08, back: st.towerDoor.back ?? 'dark', cols: 1, bar: 0.12, bars: [1.75]}}
     : st.doorNudge !== undefined ? {s: d, w: 1.5, y: [0.2, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.12, back: 'dark', cols: 2, bar: 0.14}}
       : ((dd = st.doorAt?.(d, e)) => ({s: d, w: dd?.w ?? dw, y: dd?.y ?? st.door?.y ?? [0.1, 2.3], o: {depth: 0.25, frame: 'stone', edge: 0.1, back: dd?.back ?? st.door?.back ?? 'dark', cols: dd?.cols ?? st.door?.cols ?? 2, bar: 0.12}}))());
   // the ground row on its own pitch (groundGrid), clear of the doors and the towers
@@ -442,13 +445,13 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
  * True when another shell wall stands 3 cm to 1.2 m in front of run `e` across the opening (a lower porch or shop piece the run
  * passes behind): an opening cut there would hide behind it (openings gate: poke).
  */
-function inFront(src: Shell, e: Run, w: Win): boolean {
+export function inFront(src: Shell, e: Run, w: Win, clear = 0.03): boolean {
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   return src.surfaces.some(sf => {
     if (sf.type !== 'WallSurface') return false;
     const r = sf.rings[0], ds = r.map(p => (p[0] - e.a[0]) * e.n[0] + (p[2] - e.a[1]) * e.n[1]), ss = r.map(p => (p[0] - e.a[0]) * u[0] + (p[2] - e.a[1]) * u[1]);
     const d = ds.reduce((a, v) => a + v, 0) / ds.length, ys = r.map(p => p[1]);
-    return d > 0.03 && d < 1.2 && Math.max(...ds) - Math.min(...ds) < 1.3 && Math.min(...ss) < w.s + w.w / 2 && Math.max(...ss) > w.s - w.w / 2
+    return d > clear && d < 1.2 && Math.max(...ds) - Math.min(...ds) < 1.3 && Math.min(...ss) < w.s + w.w / 2 && Math.max(...ss) > w.s - w.w / 2
       && Math.min(...ys) < w.y[1] && Math.max(...ys) > w.y[0];
   });
 }
@@ -488,7 +491,7 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
     });
     // a column within reach of a tower standing on a neighbouring run goes too (its cylinder or prism would bury it)
     const nearTower = (w: Win) => pts.some((t, k) => owners[k] && owners[k]!.i !== i && Math.hypot(e.a[0] + u[0] * w.s - t.p[0], e.a[1] + u[1] * w.s - t.p[1]) < (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + w.w / 2);
-    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : []);
+    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w, st.frontClear)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : []);
   });
   buildHandBlock(b, {
     src, fronts, wall: st.brick, roof: st.roof, ...(st.roofFor ? {roofFor: st.roofFor} : {}), ...(st.shellWallFor ? {shellWallFor: st.shellWallFor} : {}), ledge: st.brick, setbackAbove: st.setbackAbove ?? 99, setbackColour: st.brick,
@@ -526,7 +529,17 @@ const COENEN: Style = {
 };
 const STAAL: Style = {
   tag: 's', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
-  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, plinthBand: 0.95, lean: true, nudge: 0.7, winDepth: 0.13, winEdge: 0.1, canopy: [6.5, 2.95], holdOn: [[[84.1, -19.19], [84.26, -19.29]], [[27.03, -25.35], [24.44, -23.59]]],
+  pitch: 1.6, winW: 1.0, cols: 2, groundW: 1.0, plinthBand: 0.95, lean: true, nudge: 0.7, winDepth: 0.13, winEdge: 0.1, canopy: [6.5, 2.95],
+  // the tower doors from 0.2 m (lane gap-hoofdweg-20261208): from 0.1 m their foot met the plinth band's edge and the openings
+  // kit dropped both. One wide red-brown door (2024-11-06 panorama b_20241106_1111_Track24_Sphere_00208)
+  // (hs2, pand 112467: its tower's door is held. At the tower's foot 3DBAG draws the 3.1 m return twice, 20 cm apart, and the
+  // door cut in one stands wholly outside the other's silhouette: openings gate)
+  door: {w: 1.25, cols: 1, back: 'red', y: [0.2, 2.3]}, holdOn: [[[84.1, -19.19], [84.26, -19.29]], [[39.4, -33.45], [40.3, -34.05]]],
+  // the 3.1 m piece 20 cm proud of its row (14.8 m to its 13.0 m neighbours): two columns of the row's 1.6 m grid on the row's
+  // storey heights, 0.4 m strips between (one centred column left 1.07 m strips, and the gate hosted it on the row plane
+  // behind; at 0.77 / 2.36 the first column still read as outside)
+  variant: e => (Math.hypot(e.a[0] - 27.03, e.a[1] + 25.35) < 0.3 && Math.hypot(e.b[0] - 24.44, e.b[1] + 23.59) < 0.3
+    ? {absRows: {ground: [1.02, 2.61], first: [4.13, 5.72], pitch: 3.08, clear: 1.0}, layout: () => ({cols: [0.9, 2.25], doors: []})} : null),
   rows: [[0.078, 0.2], [0.317, 0.439], [0.545, 0.675], [0.789, 0.92]],
   // hs0 / hs2: the round towers over the entrances of panden 065812 and 112467 (NW, 0.53 of 17.3 m); hs1: the stair light of
   // pand 134792's court front (SE, 0.6 of 19.5 m)

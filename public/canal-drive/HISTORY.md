@@ -1,5 +1,106 @@
 # Canal Recall — what is built
 
+## Round 32: Merkelbach & Karsten's Bos en Lommer wings, Van Epen's Havikslaan block; coverage view fix (2026-12-08)
+
+- **merkelbach-coligny** (9 pands: Louise de Colignystraat even 2–54 with its Willem de Zwijgerlaan head, and the one-storey row Bestevâerstraat 232–238) and **merkelbach-stolberg** (6 pands: Juliana van Stolbergstraat 1–51 and Willem de Zwijgerlaan 331), ordekaart 14864, 1937. One 26.1 m module per pand from rectified crops: paired four-light windows in pale concrete surround bays with grey grille rails, portieken with pale doors and stair lights, deep flat eaves with a dark soffit, 9 m gateways open through each head (`throughPassages`), glazed pavilions, court-side stacks and balconies (inferred). Brick #635547 after the in-game frame read it light. Beside `versteeg-*` across the Louise de Colignystraat; no pand overlap.
+- **epen-havikslaan** (12 pands) and **epen-zwaluwstraat** (16 pands), ordekaart 14228, 1920: the southern block of gemeentelijk monument 200715 on the Havikslaan, Zwaluwstraat, Eksterstraat and Leeuwerikstraat in Noord, about 150 m from Berlage's Spreeuwenpark block (no overlap; my brief placed it at the Meeuwenlaan). Two-storey oriels with front and cheek lights, the broad white boxed overhang, white-framed windows with red-brown sashes, dark green doors, white dormers, corner shop in the Eksterstraat chamfer, roofs flattened from 3DBAG's dormer lumps onto the measured 45° roof. Brick #6a5047, roof #7f4e40 after the in-game frame read them too red and orange.
+- **Coverage view fix:** round 31's coverage change trimmed `coverage-v1/buurten.json` itself, which shrank explorer-looks.json, designs.html and the explorer recipe pands and failed main CI (2ddbbf87b6: build:explorer-looks --check, check:designs-page). `buurten.json` is whole-city again (518 buurten, rebuilt from freshly fetched gebieden API files); the page reads `coverage-v1/a10/` (buurten.json and the footprint overviews, totals over the ring's 331 buurten) and shares contents.json, look/ and pands/. Explorer looks, recipe pands, designs page, content stats and buurt pages regenerated from it.
+- **Gate:** the user chose the fast path before a pause: rebuild check (757 built, GLBs byte-identical), chain, test:coverage, ring tests, explorer-looks and designs-page checks, check:manual-landmarks, check:landmark-lods, test:landmark-kits, the coverage page e2e and test:canal-game-structure all pass. The full gate was stopped by PID and not run; the integrating pass that merges this with 3988d2b260 and the Centrum lane runs it.
+- **Branch state at the pause:** this branch is not on main. GitHub main is 2ddbbf87b6 (round 31 with the trimmed coverage; CI red there); the engine-polish commit 3988d2b260 is only on the local main in ~/Code/map-recall2.
+
+## Round 31: second gap-fix round; facade-tile radius hardening (2026-12-08)
+
+- **Bays and gables:**
+  - epen-gerard-terborgstraat 080–082: the board's "flat oriel" premise was wrong. The photos show full-height canted bays, which 3DBAG already draws; round 22's code had added a second oriel box from 3.6 m. The box is gone, the four fronts are laid out from the w19 crop (two-light, single, single, two-light on every storey), each cheek has a light per storey, and white flower-box ledges sit under the first-storey pairs. The same cheek rule also fires on epen-hobbemakade's Terborgstraat-end bays (not checked against a photo).
+  - kuipers-vaartstraat/-vlietstraat: the dakhuis gables are toothed bell gables (`bellOutline`: six teeth a side on a (1−cos)/2 curve, white coping); vaartstraat gains the canted corner oriel on a white corbel at the Vaartstraat/Veerstraat corner, under a 4.4 m bell gable.
+  - peters-hesperiden: the two-storey canted bay over the east portiek canopy (layout token `Y`).
+- **Roofs and dormers:**
+  - effen-2-12-r1 recompiles again and takes Noorlander's palette (brick #584b46, roofTint #9c6a50). The audit failure was two plain dormers on Van Effenstraat 8 whose ridges stood 0.19 m above the 1.91 m mansard's flat top; `dormerRiseUnderMansardTop` (fit.ts, plain dormers only) keeps such a ridge 2 cm under the top. Seven other faces recompile byte-identical.
+  - baanders-roosevelt-maasstraat: the 15.6 m mansard had swallowed the four Maasstraat houses, standing their walls ~3 m above the photos. They keep 3DBAG's pitched roof with the broad white eaves and a broad four-light white dormer each (`MansardOpts.keep`; the twelve other mansardShell models rebuild byte-identical).
+- **Hoofdweg, Harmoniehof, Versteeg:**
+  - versteeg-bourbon-noord/-coligny-noord: the Willem de Zwijgerlaan gate is an open 9.3 × 3.3 m passage to the court with its row of columns (`throughPassages` declared).
+  - hoofdweg-kramer: the stair-strip edges start at 4.5 m on quarter-round consoles curling out of the wall, with rounded plans; the porch canopy ends turn up; a round drum at the north corner.
+  - hoofdweg-wijdeveld: the box over no. 397 is a glazed bay (2×5 panes); the curved row ends carry a row of attic lights. The vents were already small zinc finials (f0e6346f83).
+  - harmoniehof-staal: the 3.1 m proud piece has two window columns; one tower door is drawn (red-brown, #7e4630).
+- **Coverage page inside the A10 ring** (David, 2026-12-08): build-coverage keeps only the buurten whose largest part has its area centroid inside `coverage-v1/a10-ring.json` (331 of 518). The ring is the median radius per 1° bearing of the OSM Ringweg-Noord/-Oost/-Zuid/-West motorway ways and the Coentunnel in the cached own-ground-osm-v1 cells (Overpass was at capacity); the 285–304° stretch by the Amstel has no cached ring points and is interpolated (≈4.8 km both sides). Ringweg-Noord runs further north than expected, so Tuindorp Oostzaan, Banne Buiksloot and the Waterlandplein part of Waterland are inside. `--whole-city` keeps every buurt. Regressions moved from Osdorp-Zuidoost (FK05, now outside) to Tuindorp Amstelstation (MM06) and Bellamybuurt-Zuid (EP02).
+- **What's New:** two pairs (effen-2-12-r1, baanders Maasstraat). The Versteeg gateway, Kuipers corner and Terborgstraat bays were dropped as pairs (0–1.5 % from every rider pose; hidden by buildings and trees or too small) and go in a text note.
+- **Gate:** test:own-ground (bridge-houses --check hit its 600 s timeout while the coverage build and e2e shared the machine) and baked-fabric (dev-server start timeout) passed on rerun.
+- **Facade-tile radius (CI):** main CI failed twice (c34cfa1eff, 70bc6a3b49) in facadeTiles.test.ts, each time passing on rerun. In both failures the wrong radius was exactly another tile's radius (564.399 = tile 1, 553.057 = tile 2; correct 563.188), with identical inputs, so not geometry. Suspected V8 sharing a heap-number box between tile objects in code optimised mid-run (OSR) in `finishTiles`. Not reproduced locally (Node 24 and 26, arm64 and x64 under Rosetta). `finishTiles` now scans all z ranges first, then builds the objects in a plain loop; the values are identical and the test stays exact, now printing every radius on a mismatch. The game uses the same path (a tile's bounding sphere ~10 m too small could be culled while on screen).
+
+## Round 30: Staal's Linnaeusparkweg rows and Berlage and Van Epen's Spreeuwenpark (2026-12-08)
+
+- **staal-{pythagoras-noord,pythagoras-zuid,copernicus}** (J.F. Staal 1925, ordekaart 13078, Watergraafsmeer; 40 pands, 8–16 per piece):
+  - The 10.8 m street module per pand from rectified crops: three black doors in white frames, two-light windows in a white boarded ground band, three-light first-floor windows, a white dormer between zinc cheeks, two chimneys.
+  - White weatherboarded first floors at the gable corners, wide windows under a white ledge at the far corners, kicked pantile eaves with a darker course at 6 m; a 14 m corner chimney stack.
+  - Shell fixes: a 147 m open seam along the noord row (long merged walls cut at pand seams, wall tops levelled to the eaves), ridge gaps under 0.35 m welded.
+  - lod2: the silhouette guard read the zuid row as a tower and re-baked it uncapped (2,989 triangles, 54 KB). It is in `LOD2_GUARD_SKIP_IDS` and re-baked under the block cap (12.6 KB).
+  - Not drawn: the rounded corner dormer is square and the curved corner walls are 3DBAG facets; the weatherboard laps; a small ragged V in the noord roof at the gable-corner end (gap round 31).
+- **berlage-{nachtegaalstraat,spreeuwenpark}** (H.P. Berlage and J.C. van Epen 1915, ordekaart 14222, gemeentelijk monument 200719, Tuindorp Oostzaan; 16 addressed pands, 16 court sheds left with the tiles):
+  - White canted oriels on stepped brick corbels, brick street gables at the row ends, coupled entrances under corbelled segmental brick hoods, white boxed eaves (open rafter feet on Sperwerlaan and Leeuwerikstraat), white dormers, cream frames with red-brown sashes, green doors.
+  - One hand mansard (6.0 m eaves to a 9.35 m deck) replaces 3DBAG's dormer lumps on the long rows; the hipped side rows keep 3DBAG's roof with the lumps clamped to the 45° slope.
+  - Measured through a strong cool cast (corrected on the white eaves): brick #6b564e, pantile #93533f.
+  - Not drawn: top-light panes; the toothed course under the eaves; the arched top lights in the hoods; shop awnings; the canted corner shop entrance on Sperwerlaan is flat.
+- **Gate:** 158 + 7 + 77; look-e2e hit a dev-server start timeout and passed on rerun.
+- **CI:** main CI failed on the round 29 push (c34cfa1eff) in test:look, `facadeTiles.test.ts` (worker-planned tile radius 564.40 vs main-thread 563.19 on 8414/5383); round 29 changed neither that code nor its data, and it passes locally.
+
+## Round 29: Versteeg's Bourbonstraat complex and Dunnebier's Geuzenhof (2026-12-08)
+
+- **versteeg-{bourbon-noord,bourbon-zuid,coligny-noord,coligny-zuid}** (G. Versteeg 1937, ordekaart 14865, Bos en Lommer, beside Vorkink's round 24 complex; 33 pands, 6–11 per piece; the ordekaart's 38 counts pand parts):
+  - Grey-brown brick (#6c5d52) with set-in four-light windows and singles; full-height glazed portiek stair bays with drawn mullions over a concrete canopy and a red door between grey panels.
+  - Deep flat eaves (pale fascia over a dark soffit); rainwater pipes on the wall plane; court access galleries with grey balustrades.
+  - The two heads on the Willem de Zwijgerlaan: a 9.3 m gateway under a concrete canopy, glazed shop zones on the low wings; the one-storey Bestevâerstraat row under pantile.
+  - Not drawn: the white stair shafts on the heads' court side; the gateway is a 0.45 m recess, not an open passage; the pavilion's striped awning.
+- **dunnebier-{zwijgerlaan-noord,zwijgerlaan-zuid,geuzenkade,geuzenstraat}** (J. Dunnebier 1933–35, ordekaart 15016, gemeentelijk monument 200722; 47 pands: Geuzenkade 82–83, re-registered in 2023, is missing from the ordekaart list):
+  - The travee rhythm on both long fronts: open portieken 1.6 m deep with blue-grey brick cheeks and seven stone steps, small canted oriels, flat stone canopies, three-part windows with side lights, six small top-storey windows, concrete storage windows over a blue-grey plinth.
+  - Chimneys set corner-on as half-prisms on tapered stone consoles, rising through a broad white boarded eaves; gated passages with bronze bars under canted oriels; chamfered corners with stone bands; the GEUZENHOF heating stack with its bronze letters.
+  - Kit: `Style.frontClear` in harmoniehof-flats-builder (3DBAG fronts standing 4–7 cm off the BAG outline had erased 11 m of court windows); its 37 other users rebuild byte-identical.
+  - Not drawn: the eaves stepping back round each chimney; the gates' scrollwork; three-pane top lights; shop signs; the 1991 court balconies; the court elevations are inferred (no photo reaches the garden).
+- **Rebuild check:** the full build (748 models; the kit change moved the toolchain hash, so none were skipped) left every committed GLB byte-identical.
+- **Gate:** 158 + 7 + 77, all first time.
+
+## Round 28: first gap-fix round (2026-12-08)
+
+The user asked for periodic gap-fix rounds (2026-12-07): two new-complex rounds, then one round on the board's follow-ups. Four lanes.
+
+- **Rebuild "drift" (herengracht-475, straat-museum): not drift.** The build is deterministic; a full build reproduces every committed GLB.
+  - herengracht-475's glass override (#5a6066, 6213258b70) had been applied by re-tagging the old GLB, so its base colour stayed #1e2022. straat-museum's GLB dated from a 2026-10-13 export whose snap pass dropped the nine glazing bars on one roof light; the builder draws all four.
+  - Round 26's f0add1db56 committed both rebuilt GLBs (its message said byte-identical), but their source hashes stayed old, so every full build rebuilt them. Their hashes are now current. Visible: the third straat-museum roof light has its bars along its whole length.
+- **Source hashes:** a full build after the merges rebuilt all 740 models byte-identical, so the 740 refreshed per-model hashes are committed; the next full build skips unchanged models. model-dates.json was restored (its timestamps would mark every model as updated).
+- **In-game colours** (judged on `?engine=own` frames; review sheets draw the GLB base colour, not the measured tint, so a tag-only retint is invisible on them):
+  - leliman-tugela brick #7f5c4f → #876d63 (it read darker and redder than the photos); hamers #7f675c → #634a3f (measured through a cyan cast, it read light grey-brown).
+  - De Bazel: zaandammerplein-blok-c #9c8170 → #7e6452, van-hallstraat #a88a80 → #7a6359 (read pink-salmon).
+  - cooperatiehof pantile #96483a → #765046; diamantbuurt brick #887b72 → #7b5d4e and decks #5f605e → #424241.
+  - gulden-aurikel (and gulden-nigellestraat, which shares its palette) take the gulden-nigelle tints; epen-* brick #7a5f55 → #7c6251.
+  - Block face hasebroek-90-98 takes Noorlander's palette (brick #584b46, pantile #9c6a50, wall exposure from the palette): it read beige under bright orange roofs beside the dark block. Its recompile also picked up today's kit (5,179 → 5,542 triangles).
+  - Kit: `palette.roofTint` on the house palette and placement `paletteOverrides` (absent byte-identical). Trap: `paletteOverrides` at house level of a block-face intent is silently ignored; it belongs under `houses[].type`.
+- **Canted oriels:**
+  - baanders-roosevelt-*: each oriel facet is now a window filling the facet with granite piers at the canted corners, a granite zone and 5 cm ledges (hand-block-kit `OrielFacetStack`). Before, a small window on brick between dark strips read as flat.
+  - peters-hesperiden: the third-storey glazed band is a box 0.5 m out with 45° canted ends, cream posts, fascia and zinc cap.
+- **Garden-village details:**
+  - leliman-koekoeksplein: the darker soldier course (#563f39) over the ground floor; the corner ground bays are canted three-light bays.
+  - walenkamp-meeuwenlaan/-mezenstraat/-ganzenweg: runs within 0.15 m of their line are flattened onto it, restoring ten windows lost at small pand steps; the bend pair's second oriel is drawn; a gable seen by two lines is dressed once. The "Kievitstraat four doors" item was a sheet that matched the wrong wall.
+  - walenkamp-tasmanstraat: the set-back bays' third storey is a pantile mansard with a dormer per bay, and 17 white attic dormers stand in the upper roof.
+  - gulden-nigelle-aurikel/-fresia: `dormerFill` gives the low middle houses their dormer strip; fresia's lod2 dropped from 4,026 to 593 triangles when its rebuild met the block cap.
+
+## Round 27: Van den Nieuwen Amstel's Churchill-laan complex and Baanders' Rooseveltlaan complex (2026-12-07)
+
+- **nieuwen-amstel-{waalstraat,churchill-oost,churchill-west,maasstraat}** (B. van den Nieuwen Amstel jr. 1927, ordekaart 10821, Rivierenbuurt; 42 pands, 8–13 per piece):
+  - Three-bay fronts with four- and two-light windows under a deep cream boarded eaves, a pantile skirt and white dormers.
+  - Stair towers rising into steep brick gables: a four-door recess under a white canopy, two slender strips of lights with toothed brick.
+  - The centrepiece: steep gables with white corner slabs and a square tower to 21.8 m over the shops at Churchill-laan 73–75; the mansard block over the gate at 77–85.
+  - Corner blocks with stacked loggias, a pantile mansard storey and shop fronts on the Waalstraat and Maasstraat.
+  - Brick #765f56, pantile #8f6253; in game the brick measures a dark red-brown close to the photo.
+  - Not drawn: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the café awning; mansard storeys where 3DBAG's wall runs up are panels 5 cm proud. The centrepiece tower was scaffolded in the photo, so its windows are approximate; Jekerstraat 4–8 is the plain grid (hidden by a tree).
+- **baanders-roosevelt-{oost,midden,west,maasstraat}** (H.A.J. and J. Baanders 1933, ordekaart 10884, gemeentelijk monument 222206; 37 pands):
+  - Portiek units laid out from the rectified crop: a stone base to 2.7 m with a three-step stoop into the open stair, a dark grille light between rusticated blocks, a second-floor balcony with a black rail, six sashes per storey, the mezzanine row and the broad white eaves.
+  - One hand roof (mansardShell, eaves 15.6 m, deck 18.4 m) replaces 3DBAG's shards; the corner tower keeps its 3DBAG mass.
+  - Maasstraat: shops in a stone storey to 3.6 m. The candidate list's OSM way w277307550 is pand 123521, the corner tower.
+  - Brick #6a5246, stone #c9c4b6, eaves #e9e8e0, smoked pantile #4d4846.
+  - Not drawn: the canted oriels are flat windows between dark strips (gap round 28); the tower's half-round balcony and arched door; the Maasstraat roof dormers; the café lettering; the garden side is inferred.
+- **Rebuild check:** the eight new models only (no shared kit changed); nothing else changed. A lane reported the noorlander lod2 records stale against its base, but `check:landmark-lods` passes on the integration branch.
+- **Gate:** 158 + 7 + 77, all first time.
+- **CI:** the round 26 push (f0d9dc2c39) started no Canal CI run, and its Firebase deploy ended in `startup_failure` though neither workflow changed; githubstatus showed Actions operational.
+
 ## Round 26: Peters' Amstelveenseweg complex and Leliman's Koekoeksplein (2026-12-07)
 
 - **peters-{amstelveenseweg,eosstraat,hesperiden}** (ordekaart 10203, 1928, Stadionbuurt; 17 blocks of flats):
@@ -16,7 +117,7 @@
   - Kit: `StripDormer.cheek` (absent = wall colour; the 12 strip-dormer models rebuild byte-identical).
   - Brick #6a524b and roof #8c5446 after the in-game frame read redder than the panoramas.
   - Not yet drawn: the soldier course over the ground floor (left off), the ground bays are flat, and two window layouts (w06, w08) are inferred from their neighbours.
-- **Rebuild check:** the full rebuild changed only herengracht-475 and straat-museum, the same known drift as rounds 24–25 (not committed).
+- **Rebuild check:** the full rebuild changed only herengracht-475 and straat-museum. (Corrected in round 28: f0add1db56 did commit both rebuilt GLBs; they are the correct ones.)
 - **Gate:** 158 + 7 + 77, all passed first time.
 
 ## Round 25: Walenkamp's Meeuwenlaan rows (2026-12-07)

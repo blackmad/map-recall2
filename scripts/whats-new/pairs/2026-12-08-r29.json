@@ -1,0 +1,67 @@
+{
+ "about": "Round 29: Versteeg Charlotte de Bourbonstraat complex (from the Bourbonstraat, looking WNW over the street front and stair bays) and Dunnebier Geuzenhof (from the Geuzenkade path, looking SW at the Geuzenkade front).",
+ "pairs": [
+  {
+   "name": "versteeg-bourbon",
+   "centre": [
+    4.85789855,
+    52.38041974
+   ],
+   "standDeg": 102.42,
+   "standM": 36.9,
+   "before": {
+    "ref": "14d42820af"
+   },
+   "after": {
+    "ref": "98dd95dfd4"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 295,
+   "camZoom": 0.75
+  },
+  {
+   "name": "dunnebier-geuzenhof",
+   "centre": [
+    4.86401371,
+    52.37361993
+   ],
+   "standDeg": 70.09,
+   "standM": 79.5,
+   "before": {
+    "ref": "14d42820af"
+   },
+   "after": {
+    "ref": "98dd95dfd4"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 230,
+   "camZoom": 0.75
+  }
+ ]
+}

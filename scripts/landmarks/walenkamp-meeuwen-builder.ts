@@ -175,8 +175,10 @@ function flattenFacets(surfaces: {type: string; rings: number[][][]}[], lines: L
     const off = L.a[0] * L.n[0] + L.a[1] * L.n[1];
     for (const r of L.runs) {
       const dm = ((r.a[0] + r.b[0]) / 2) * L.n[0] + ((r.a[1] + r.b[1]) / 2) * L.n[1] - off;
-      // on a straight line: short facets, and the fronts of the bays 3DBAG stands 0.25-1.2 m proud of it
-      if (i < nStraight && r.len >= 1.2 && !(Math.abs(dm) > 0.25 && r.len < 5)) continue;
+      // on a straight line: short facets, the fronts of the bays 3DBAG stands 0.25-1.2 m proud of it, and (lane
+      // gap-vogelbuurt-20261207) the runs it stands within 0.15 m of: 3DBAG alternates the pands 4-12 cm either side of the
+      // line, and an opening or oriel across such a step was dropped (Mezenstraat 24, 54.6, 81 m; Meeuwenlaan 8.2 m)
+      if (i < nStraight && r.len >= 1.2 && !(Math.abs(dm) > 0.25 && r.len < 5) && Math.abs(dm) > 0.15) continue;
       for (const p of [r.a, r.b, ...(r.pieces ?? []).flatMap(q => [q[0], q[1]])]) {
         const d = p[0] * L.n[0] + p[1] * L.n[1] - off;
         if (Math.abs(d) > 1.2) continue;
@@ -292,8 +294,13 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][], surf
     const x = wins[j], over = runOff.filter(r => x.s + x.w / 2 > r.s[0] + 0.02 && x.s - x.w / 2 < r.s[1] - 0.02);
     if (over.length > 1 && Math.max(...over.map(r => r.o)) - Math.min(...over.map(r => r.o)) > 0.04) wins.splice(j, 1);
   }
-  made.oriels = made.oriels.filter(x => { const over = runOff.filter(r => x + 1.15 > r.s[0] + 0.02 && x - 1.15 < r.s[1] - 0.02); return over.length < 2 || Math.max(...over.map(r => r.o)) - Math.min(...over.map(r => r.o)) <= 0.04; });
-  made.oriels = made.oriels.filter(x => joined.some(([p, q]) => x - 1.15 > p - 0.05 && x + 1.15 < q + 0.05));
+  const ends = joined.length ? [Math.min(...joined.map(j => j[0])), Math.max(...joined.map(j => j[1]))] : [0, L.len];
+  const overhangs = (x: number) => x - 1.15 < ends[0] - 0.05 || x + 1.15 > ends[1] + 0.05;
+  // (an oriel overhanging the line's end stands on the line's plane, its overhanging facet buried in the bend's corner)
+  made.oriels = made.oriels.filter(x => { if (overhangs(x)) return true; const over = runOff.filter(r => x + 1.15 > r.s[0] + 0.02 && x - 1.15 < r.s[1] - 0.02); return over.length < 2 || Math.max(...over.map(r => r.o)) - Math.min(...over.map(r => r.o)) <= 0.04; });
+  // (lane gap-vogelbuurt-20261207) an oriel may overhang the line's end by up to half a metre: the second gable of the
+  // Meeuwenlaan bend pair stands at the start of the straight line after the bend, its oriel's left facet over the bend's corner
+  made.oriels = made.oriels.filter(x => joined.some(([p, q]) => x - 1.15 > p - 0.5 && x + 1.15 < q + 0.5));
   const F: Front = {tag: `m${i}`, a: L.a, b: L.b, n: L.n, ownEdge: true, segs: [{s: [0, L.len], bands: [[99, C.brick]], wins}], extra: (b, FF) => {
     if (!street) return;
     // the courses follow each wall run on its own plane (3DBAG stands runs a few cm off the line: one band on the line
@@ -302,7 +309,8 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][], surf
       if (r.len < 0.3) continue;
       const t: P2 = [r.n[1], -r.n[0]], sa = r.a[0] * t[0] + r.a[1] * t[1], sb = r.b[0] * t[0] + r.b[1] * t[1];
       const o: P2 = sa <= sb ? r.a : r.b, RF: FR = {f: {origin: o, tangent: t, n: r.n}, len: Math.abs(sb - sa)};
-      for (const y of COURSES) longBand(b, RF, 0.01, RF.len - 0.01, y, y + 0.07, 0.05, C.course);
+      // (7 cm proud: a run whose end vertex the flattening moved leans up to 2 cm off its old plane, lane gap-vogelbuurt-20261207)
+      for (const y of COURSES) longBand(b, RF, 0.01, RF.len - 0.01, y, y + 0.07, 0.07, C.course);
     }
     for (const [t0, t1] of made.lintels) slab(b, FF.f, (t0 + t1) / 2, DOOR[1] + 0.03, t1 - t0, 0.3, 0.16, C.lintel);
   }};
@@ -342,7 +350,8 @@ function gableDress(b: BuildingTools, L: Line, G: Gable, base: number, win: bool
   }
   // the boarded top: a white triangle from 0.2 m over the window head to the apex
   const yb = Math.max(GABLE_WIN[1] + 0.2, base + 0.9), r = (G.y - yb) / h;
-  if (r > 0.1) poly(b, f, G.apex, yb, [[-hl * r, 0], [hr * r, 0], [0, G.y - yb]], 0.04, C.white, 0.0);
+  // (4 cm off the gable's mean plane: the flattened fronts leave some gable pieces 2 cm proud of it, lane gap-vogelbuurt-20261207)
+  if (r > 0.1) poly(b, f, G.apex, yb, [[-hl * r, 0], [hr * r, 0], [0, G.y - yb]], 0.04, C.white, 0.04);
   // the post at the apex
   slab(b, f, G.apex, G.y - 0.6, 0.12, 1.25, 0.14, C.white, 0.3);
   // a faceted gable's true triangle is unknown below its top facets: no window drawn on it
@@ -429,6 +438,10 @@ function build(b: BuildingTools, raw0: Src, part: 'meeuwen' | 'mezen' | 'ganzen'
     for (const r of street) { const m = [(r.a[0] + r.b[0]) / 2, (r.a[1] + r.b[1]) / 2]; if (m[0] > x0 && m[0] < x1 && m[1] > z0 && m[1] < z1) console.log('run', r.a.map(v => v.toFixed(2)).join(','), r.b.map(v => v.toFixed(2)).join(','), r.len.toFixed(2), 'line', lines.findIndex(L => L.runs.includes(r))); }
     for (const sf of src.surfaces) if (sf.type === 'WallSurface') { const f = sf.rings[0].filter(p => p[1] < 0.3); if (f.length && f.every(p => p[0] > x0 && p[0] < x1 && p[2] > z0 && p[2] < z1)) console.log('wall', f.map(p => `${p[0].toFixed(2)},${p[2].toFixed(2)}`).join(' ')); } }
   const made = lines.map((L, i) => makeFront(L, LAYOUTS[part], i, raw0.nativeRings, src.surfaces as never, true));
+  // a gable two lines both see (the bend pair's second gable, past the bend line's end and at the start of the next line) is
+  // dressed once, by the line it stands within (lane gap-vogelbuurt-20261207: it was dressed twice, 0.8 m apart)
+  const apexAt = (m: Made, G: Gable): P2 => [m.line.a[0] + m.line.u[0] * G.apex + m.line.n[0] * G.off, m.line.a[1] + m.line.u[1] * G.apex + m.line.n[1] * G.off];
+  for (const m of made) m.gables = m.gables.filter(G => G.apex >= 0 && G.apex <= m.line.len || !made.some(o => o !== m && o.gables.some(H => H.apex >= 0 && H.apex <= o.line.len && Math.hypot(apexAt(o, H)[0] - apexAt(m, G)[0], apexAt(o, H)[1] - apexAt(m, G)[1]) < 1.2)));
   if (process.env.WALENKAMP_DEBUG) made.forEach(m => console.log(part, m.F.tag, m.line.len.toFixed(1), 'a', m.line.a.map(v => v.toFixed(2)).join(','), 'b', m.line.b.map(v => v.toFixed(2)).join(','), 'gables', m.gables.map(g => `${g.s0.toFixed(1)}-${g.s1.toFixed(1)}@${g.apex.toFixed(1)}/${g.y.toFixed(1)}`).join(' ')));
   // court sides: a plain grid on the module's pitch, two storeys
   const court = () => ({bands: [[99, C.brick]] as [number, Col][], rows: [GROUND, FIRST].map(y => ({y, pitch: 2.6, w: 1.3, o: SASH(y[1] - y[0], {cols: 2})}))});
@@ -456,7 +469,7 @@ function build(b: BuildingTools, raw0: Src, part: 'meeuwen' | 'mezen' | 'ganzen'
     };
     eaves(b, L, m.gables, top);
     for (const G of m.gables) gableDress(b, L, G, top(G.s0 - 0.4) > 0 ? Math.min(top(G.s0 - 0.4), top(G.s1 + 0.4)) : EAVES, m.gwins.some(s => Math.abs(s - G.apex) < 1.0));
-    for (const s of m.oriels) oriel(b, L, s, offAt(s));
+    for (const s of m.oriels) oriel(b, L, s, s - 1.15 < -0.05 || s + 1.15 > L.len + 0.05 ? 0 : offAt(s));
     for (const d of m.dormers) dormer(b, src, L, d.s, d.n, top(d.s));
     for (const [t0, t1] of m.lintels) chimney(b, src, L, (t0 + t1) / 2);
   }

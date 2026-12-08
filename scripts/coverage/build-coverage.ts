@@ -30,6 +30,11 @@
  * Writes staging artifacts/coverage/out/buurten.json(.gz) and contents.json(.gz); `--publish` also writes them and the
  * look/ thumbnails to public/data/extracts/amsterdam/coverage-v1/.
  *
+ * buurten.json stays whole-city (explorer looks, the designs page and many scripts read it). The coverage page reads
+ * the a10/ view: a10/buurten.json(.gz) and a10/footprints-overview(-dark).png hold only the buurten inside the A10 ring
+ * (src/canalRecall/coverage/ring.ts, ring polygon coverage-v1/a10-ring.json) with totals over those buurten; it shares
+ * contents.json, look/ and pands/ with the whole-city file.
+ *
  *   node --import tsx scripts/coverage/build-coverage.ts [--publish] [--refresh] [--staged <dir>[,<dir>]]
  */
 import fs from 'node:fs';
@@ -48,6 +53,7 @@ import {
   type PandTileModes, type RenderModeId,
 } from '../../src/canalRecall/coverage/footprints';
 import { buildFootprintOverviews } from './footprintOverview';
+import { insideArea } from '../../src/canalRecall/coverage/ring';
 import { specView } from '../../src/canalRecall/houseSpec/view';
 import { validateSpec } from '../../src/canalRecall/houseSpec/spec';
 import {
@@ -126,6 +132,10 @@ if (usePublishedBuurten) {
   });
   buurtenSourceNote = `${API}/buurten (CC0), cached ${new Date(fs.statSync(path.join(RAW, 'buurten.geojson')).mtime).toISOString().slice(0, 10)}`;
 }
+// The coverage page shows the buurten inside the A10 ring (a10/ view below); every other reader keeps the whole city.
+const ringArea = (readJson(path.join(PUBLISH, 'a10-ring.json')) as { geometry: { coordinates: Ring[] } }).geometry.coordinates;
+const ringCodes = new Set(buurten.filter(b => insideArea(b.polygons, ringArea)).map(b => b.code));
+console.log(`A10 ring: ${ringCodes.size} of ${buurten.length} buurten inside`);
 console.log(`buurten: ${buurten.length}`);
 
 // --- BAG pands ------------------------------------------------------------------
@@ -429,6 +439,7 @@ const file = {
     flags: 'scripts/street-surveys/streets, scripts/block-face/types/<district>, scripts/block-face/faces/*/pands',
     look: 'chunks.json + scripts/block-face/faces/<face>/intent.json houses[].type, building-types/instances.json; thumbnails artifacts/coverage/out/look.json (scripts/coverage/build-look-thumbs.ts)',
   },
+  area: 'whole city',
   lookMethod: 'own look = pands the game draws from kit made for that district: block-face chunks (house types or measured one-off houses) plus building-type design instances, counted under the tier precedence; status drawn (> 0 pands), authored (type libraries, faces or designs reach the buurt but draw nothing), none',
   ...(hasSpecs ? { describedMethod: 'described = a generic-tier pand (no model, chunk, type or kit) whose published HouseSpec view states at least one field the generic route draws: storeys (>= 2), bays, crown (gable or cornice), wall colour, ground storey (height, shop or stoop); staged = the same for staged specs not yet published (separate count, never added to live)' } : {}),
   method: 'pand → buurt by footprint centroid; a pand two tiers claim counts under the earlier tier; repetition = share of non-minor pands (≥3.5 m, ≥20 m²) in the top 3 width(1 m)×height(3 m)×year(5 y) clusters; priority = repetition × (1 − modelled share)',
@@ -448,6 +459,32 @@ const file = {
   features,
 };
 const json = JSON.stringify(file);
+
+// --- the coverage page's A10-ring view ------------------------------------------------
+const ringRows = rows.filter(r => ringCodes.has(r.code));
+const ringTotals = Object.fromEntries(TIER_IDS.map(t => [t, 0])) as Record<TierId, number>;
+for (const r of ringRows) for (const t of TIER_IDS) ringTotals[t] += r.tiers[t];
+const ringModesAll = emptyRenderModeCounts(), ringModesMajor = emptyRenderModeCounts();
+let ringMajor = 0;
+const ringPands: PandRecord[] = [];
+for (const [code, list] of byBuurt) {
+  if (!ringCodes.has(code)) continue;
+  for (const p of list) {
+    ringPands.push(p);
+    const m = modeOf(p.id);
+    ringModesAll[m]++;
+    if (!isMinor(p)) { ringMajor++; ringModesMajor[m]++; }
+  }
+}
+const ringOverview = buildFootprintOverviews(buurten.filter(b => ringCodes.has(b.code)).flatMap(b => b.polygons), ringPands, modeOf);
+const ringFile = {
+  ...file,
+  area: 'inside the A10 ring: a buurt whose largest part has its area centroid inside coverage-v1/a10-ring.json (median radius per 1° bearing of the OSM Ringweg ways); pands outside these buurten are not counted',
+  totals: { pands: ringRows.reduce((a, r) => a + r.pands, 0), majorPands: ringMajor, tiers: ringTotals, renderModes: ringModesAll, renderModesMajor: ringModesMajor, outsideBuurten: file.totals.outsideBuurten },
+  footprintsOverview: ringOverview.meta,
+  features: features.filter(f => ringCodes.has(f.properties.code)),
+};
+const ringJson = JSON.stringify(ringFile);
 const contentsJson = JSON.stringify({ version: 1, generatedAt: file.generatedAt, note: contents.note, items: contents.items });
 const write = (dir: string) => {
   fs.mkdirSync(dir, { recursive: true });
@@ -468,6 +505,12 @@ const write = (dir: string) => {
   fs.writeFileSync(path.join(dir, 'contents.json.gz'), zlib.gzipSync(contentsJson, { level: 9 }));
   fs.writeFileSync(path.join(dir, 'footprints-overview.png'), overview.light);
   fs.writeFileSync(path.join(dir, 'footprints-overview-dark.png'), overview.dark);
+  const a10 = path.join(dir, 'a10');
+  fs.mkdirSync(a10, { recursive: true });
+  fs.writeFileSync(path.join(a10, 'buurten.json'), ringJson);
+  fs.writeFileSync(path.join(a10, 'buurten.json.gz'), zlib.gzipSync(ringJson, { level: 9 }));
+  fs.writeFileSync(path.join(a10, 'footprints-overview.png'), ringOverview.light);
+  fs.writeFileSync(path.join(a10, 'footprints-overview-dark.png'), ringOverview.dark);
   const pandsRoot = path.join(dir, 'pands', '14');
   fs.rmSync(pandsRoot, { recursive: true, force: true });
   for (const [tileKey, gz] of pandTilesOut) {
@@ -482,7 +525,7 @@ if (arg('publish')) write(PUBLISH);
 
 // --- report -------------------------------------------------------------------------
 const pct = (n: number, d: number) => `${(100 * n / Math.max(1, d)).toFixed(2)}%`;
-console.log(`pands in a buurt: ${file.totals.pands}; outside every buurt: ${outside.length}`);
+console.log(`pands in a buurt: ${file.totals.pands}; outside every buurt: ${outside.length}; A10-ring view: ${ringFile.features.length} buurten, ${ringFile.totals.pands} pands (${ringMajor} non-minor)`);
 console.log('city-wide pands per tier (default-on marked *):');
 for (const t of TIERS) console.log(`  ${t.defaultOn ? '*' : ' '} ${t.id.padEnd(13)} ${String(totals[t.id]).padStart(7)}  ${pct(totals[t.id], file.totals.pands)}  (${perTierModels[t.id] ?? '-'} models)`);
 console.log(`models: ${specs.length} specs, ${unattributed.length} with no resolvable pand${unattributed.length ? `: ${unattributed.slice(0, 12).join(', ')}${unattributed.length > 12 ? ', …' : ''}` : ''}`);

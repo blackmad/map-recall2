@@ -1,0 +1,1140 @@
+{
+ "schemaVersion": 1,
+ "id": "epen-zwaluwstraat",
+ "pand": "0363100012088451",
+ "brief": "scripts/landmarks/epen-zwaluwstraat-brief.md",
+ "signature": [
+  "ez-oriels",
+  "ez-eaves",
+  "ez-windows",
+  "ez-doors",
+  "ez-dormers",
+  "ez-gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-41",
+   "bearing": 41,
+   "lengthM": 13.9,
+   "centre": [
+    4.916958,
+    52.3855805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01454",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    },
+    {
+     "id": "ez-gate",
+     "kind": "other",
+     "where": "the gateway to the court at the Leeuwerikstraat: a round-arched opening flanked by polygonal towers with flat roofs and tall chimneys (register)",
+     "approxSizeM": [
+      3,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "how": "the towers and the tall chimneys keep their 3DBAG mass with windows per storey; the arch itself is not drawn (no 2025 crop shows it, behind a bush)"
+    },
+    {
+     "id": "ez-shop",
+     "kind": "other",
+     "where": "the small corner shop at the Eksterstraat and Havikslaan with its entrance in the chamfered corner, its sign board",
+     "approxSizeM": [
+      2.3,
+      2.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the shop is in the other part (epen-havikslaan)"
+     }
+    },
+    {
+     "id": "ez-lamps",
+     "kind": "lamp",
+     "where": "cast-iron street lamps on the pavement",
+     "approxSizeM": [
+      0.5,
+      4.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_01454",
+     "skip": {
+      "reason": "temporary",
+      "note": "street furniture, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-41",
+   "bearing": 41,
+   "lengthM": 13.7,
+   "centre": [
+    4.9161625,
+    52.385993
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01441",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w02-41",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w02-41",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w02-41",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w02-41",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w02-41",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w02-41",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w02-41",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01441",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w03-220",
+   "bearing": 220,
+   "lengthM": 13.7,
+   "centre": [
+    4.916359,
+    52.3857875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-221",
+   "bearing": 221,
+   "lengthM": 13.4,
+   "centre": [
+    4.9165895,
+    52.385668
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-131",
+   "bearing": 131,
+   "lengthM": 10.4,
+   "centre": [
+    4.9160165,
+    52.3858685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01445",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w05-131",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w05-131",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w05-131",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w05-131",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w05-131",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w05-131",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w05-131",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01445",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w06-221",
+   "bearing": 221,
+   "lengthM": 10.3,
+   "centre": [
+    4.9168215,
+    52.385557
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01406",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w06-221",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w06-221",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w06-221",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w06-221",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w06-221",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w06-221",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w06-221",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01406",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w07-311",
+   "bearing": 311,
+   "lengthM": 9.6,
+   "centre": [
+    4.9160189,
+    52.385998
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01332",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w07-311",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w07-311",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w07-311",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w07-311",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w07-311",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w07-311",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w07-311",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01332",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w08-134",
+   "bearing": 134,
+   "lengthM": 9.4,
+   "centre": [
+    4.9169895,
+    52.3854965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01401",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w08-134",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w08-134",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w08-134",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w08-134",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w08-134",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w08-134",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w08-134",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01401",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w09-220",
+   "bearing": 220,
+   "lengthM": 9,
+   "centre": [
+    4.9161435,
+    52.385909
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01326",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w09-220",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w09-220",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w09-220",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w09-220",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w09-220",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w09-220",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w09-220",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01326",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w10-41",
+   "bearing": 41,
+   "lengthM": 7.2,
+   "centre": [
+    4.9165595,
+    52.385787
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01447",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w10-41",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w10-41",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w10-41",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w10-41",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w10-41",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w10-41",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w10-41",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01447",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w11-221",
+   "bearing": 221,
+   "lengthM": 7,
+   "centre": [
+    4.9164655,
+    52.3857205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-40",
+   "bearing": 40,
+   "lengthM": 4.9,
+   "centre": [
+    4.9167735,
+    52.385676
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01452",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w12-40",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w12-40",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w12-40",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w12-40",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w12-40",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w12-40",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w12-40",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01452",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w13-220",
+   "bearing": 220,
+   "lengthM": 4.9,
+   "centre": [
+    4.9166825,
+    52.385608
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-41",
+   "bearing": 41,
+   "lengthM": 4.8,
+   "centre": [
+    4.9163455,
+    52.385898
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_01443",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "ez-windows-w14-41",
+     "kind": "window-shape",
+     "where": "windows set in: white outer frames, red-brown sashes with a transom; two-light windows on both storeys, single lights beside the doors",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "set-in openings 0.18 m deep, white frame, red-brown sash bars (barCol), a transom at 72 %; the small panes left out"
+    },
+    {
+     "id": "ez-doors-w14-41",
+     "kind": "other",
+     "where": "dark green doors in white frames, single, paired and in fours",
+     "approxSizeM": [
+      0.82,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "door openings 0.82 x 2.6 m, green back, white frame and transom; the lozenge lights and wrought-iron hinges left out"
+    },
+    {
+     "id": "ez-oriels-w14-41",
+     "kind": "other",
+     "where": "three-sided oriels through both storeys up to the overhang, in pairs between the door groups",
+     "approxSizeM": [
+      3.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "3DBAG draws the three facets; a large light with a top light on the front facet and a narrow light on each cheek, per storey"
+    },
+    {
+     "id": "ez-eaves-w14-41",
+     "kind": "other",
+     "where": "the broad white boxed overhang with a grey gutter round the hipped roofs",
+     "approxSizeM": [
+      80,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "a white box 1.1 m out, the tile edge over it and a grey gutter strip, along every street front and chamfer"
+    },
+    {
+     "id": "ez-dormers-w14-41",
+     "kind": "other",
+     "where": "white flat-roofed dormers of two to four lights (non-original, register)",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "stripDormer, white front, cheeks and cap, red-brown sash bars, at the measured positions"
+    },
+    {
+     "id": "ez-chimneys-w14-41",
+     "kind": "other",
+     "where": "brick chimneys on the ridges (register: ochre paint; the 2025 crops read brown brick)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "brick boxes 0.55 x 0.85 m standing 1.4 m over the ridge with a darker cap, at the measured positions"
+    },
+    {
+     "id": "ez-corbel-w14-41",
+     "kind": "other",
+     "where": "the upper storey corbelled slightly over the ground floor and the plinth with a header course",
+     "approxSizeM": [
+      80,
+      0.15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_07-46-10_01443",
+     "how": "two brick bands 4 cm proud at 3.3 m and 0.55 m"
+    }
+   ]
+  },
+  {
+   "tag": "w15-220",
+   "bearing": 220,
+   "lengthM": 4.3,
+   "centre": [
+    4.9162475,
+    52.3858335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Municipal monument register 200715",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/b21f01bd-54fd-4ee6-a4d5-f24b69f233b9?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "BAG (addresses per pand)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 14228)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

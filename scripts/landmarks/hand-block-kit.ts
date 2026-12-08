@@ -237,6 +237,53 @@ export function longBand(b: BuildingTools, F: FR, t0: number, t1: number, y0: nu
   const n = Math.max(1, Math.ceil((t1 - t0) / 12)), step = (t1 - t0) / n;
   for (let k = 0; k < n; k++) boxBand(b, F, t0 + k * step, t0 + (k + 1) * step, y0, y1, proj, c);
 }
+/**
+ * A canted oriel stack on the facet runs 3DBAG already gives it (its front and two cheeks are walls of their own): per storey a
+ * stone zone round the window, the window nearly filling the facet so the zone reads as the corner piers, sill and lintel, and
+ * field-coloured spandrels between the storeys; a proud ledge at each zone's head and foot carries the canted form round the
+ * oriel. Lane gap-oriels-20261207 (Baanders' Rooseveltlaan oriels read as narrow windows between dark brick strips).
+ */
+export type OrielFacetStack = {
+  /** The storeys' window heights, bottom up. */
+  wins: [number, number][];
+  /** Zone below and above each window (m). */
+  pad: [number, number];
+  /** The zone's colour (piers, sills, lintels) and the spandrels' colour. */
+  zone: Col; field: Col;
+  /** Bands under the first zone (e.g. a stone base to 2.75 m): a zone that starts inside the base extends it. */
+  base?: [number, Col][];
+  /** The zone left either side of a window: the corner piers (m). */
+  pier: number;
+  /** Ledges at each zone's head and foot: height, projection; a zone starting at a base band of its own colour has no foot ledge. */
+  ledge?: {h: number; d: number};
+};
+/** The facet run's bands, bottom up, in the flats kit's [top, colour] form. */
+export function orielFacetBands(st: OrielFacetStack): [number, Col][] {
+  const out: [number, Col][] = (st.base ?? []).map(([y, c]) => [y, c]);
+  for (const [y0, y1] of st.wins) {
+    const z0 = y0 - st.pad[0], z1 = y1 + st.pad[1], last = out.at(-1);
+    if (last && z0 <= last[0] + 1e-6) { if (last[1] === st.zone) last[0] = Math.max(last[0], z1); else out.push([z1, st.zone]); continue; }
+    out.push([z0, st.field], [z1, st.zone]);
+  }
+  out.push([99, st.field]);
+  return out;
+}
+/** The facet's windows: centred, `pier` short of each end, one per storey (`o(h)` gives each its sash). */
+export function orielFacetWins(len: number, st: OrielFacetStack, o: (h: number) => OpenOpts): Win[] {
+  const w = len - 2 * st.pier;
+  if (w < 0.25) return [];
+  return st.wins.map((y): Win => ({s: len / 2, w, y, o: o(y[1] - y[0])}));
+}
+/** The ledges round the facet at each zone's head and foot (none at a zone's foot inside the base). */
+export function orielFacetLedges(b: BuildingTools, F: FR, st: OrielFacetStack) {
+  if (!st.ledge) return;
+  const {h, d} = st.ledge, baseTop = st.base?.at(-1)?.[0] ?? -1;
+  for (const [y0, y1] of st.wins) {
+    const z0 = y0 - st.pad[0], z1 = Math.max(y1 + st.pad[1], z0 <= baseTop ? baseTop : -1);
+    if (z0 > baseTop + 1e-6) longBand(b, F, 0, F.len, z0 - h, z0, d, st.zone);
+    longBand(b, F, 0, F.len, z1, z1 + h, d, st.zone);
+  }
+}
 /** Proud-panel edges: side and top/bottom returns `proj` out in the panel colour, so a flush colour field reads as a panel. */
 export function panelEdges(b: BuildingTools, F: FR, s0: number, s1: number, y0: number, y1: number, c: Col, proj = 0.3) {
   boxBand(b, F, s0, s0 + 0.18, y0 + 0.12, y1 - 0.12, proj, c);

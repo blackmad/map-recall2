@@ -63,7 +63,7 @@
  },
  {
   "slug": "chassebuurt",
-  "buildings": 6,
+  "buildings": 10,
   "kits": 0,
   "facts": 29,
   "origins": 40,
@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 23,
+  "buildings": 27,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -364,7 +364,7 @@
  },
  {
   "slug": "landlust",
-  "buildings": 35,
+  "buildings": 41,
   "kits": 0,
   "facts": 17,
   "origins": 56,
@@ -642,7 +642,7 @@
  },
  {
   "slug": "rivierenbuurt",
-  "buildings": 14,
+  "buildings": 22,
   "kits": 0,
   "facts": 17,
   "origins": 93,
@@ -655,7 +655,7 @@
  },
  {
   "slug": "scheldebuurt",
-  "buildings": 6,
+  "buildings": 14,
   "kits": 0,
   "facts": 13,
   "origins": 60,

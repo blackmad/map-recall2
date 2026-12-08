@@ -1,0 +1,412 @@
+{
+ "schemaVersion": 1,
+ "id": "dunnebier-geuzenkade",
+ "pand": "0363100012078117",
+ "brief": "scripts/landmarks/dunnebier-geuzenkade-brief.md",
+ "signature": [
+  "kk01-chimney",
+  "kk01-portiek",
+  "kk01-oriel",
+  "kk01-eaves",
+  "kk01-plinth"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 137.5,
+   "centre": [
+    4.8643335,
+    52.3741465
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00497",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk01-chimney",
+     "kind": "other",
+     "where": "chimneys set corner-on between the traveeen, half out of the wall, from the head of the first storey through the eaves",
+     "approxSizeM": [
+      1.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "a brick half-square prism 0.6 m out on a tapered stone console at 3.0-3.3 m, up 1.25 m over the roof under a stone cap; the eaves broken round it"
+    },
+    {
+     "id": "kk01-portiek",
+     "kind": "other",
+     "where": "the portiek in each travee: an open recess with a natural-stone stair up to a landing and two stained doors",
+     "approxSizeM": [
+      1.85,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "a 1.6 m deep recess cut from the ground to 4.0 m, blue-grey brick sides, seven stone steps to 2.0 m, two dark-brown doors at its back"
+    },
+    {
+     "id": "kk01-oriel",
+     "kind": "window-shape",
+     "where": "the small canted oriel right of each portiek over the first storey",
+     "approxSizeM": [
+      2.2,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "three facets (1.28 m front, 0.45 m out) with a three-light window and a light on each cheek set in, blue-grey foot, brick body"
+    },
+    {
+     "id": "kk01-canopy",
+     "kind": "canopy",
+     "where": "the flat artificial-stone plate over portiek and oriel",
+     "approxSizeM": [
+      4.8,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "a stone slab 4.75 m long, 0.78 m out, at 4.06 m"
+    },
+    {
+     "id": "kk01-wide",
+     "kind": "window-shape",
+     "where": "the broad three-part windows with narrow side lights and a transom, storeys two to four",
+     "approxSizeM": [
+      2.2,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "set-in white frames, side lights 0.45 m, transom at 0.7, stone sills"
+    },
+    {
+     "id": "kk01-narrow",
+     "kind": "window-shape",
+     "where": "the narrow two-light windows over portiek and oriel",
+     "approxSizeM": [
+      1.24,
+      1.66
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "set-in white two-light windows with a transom"
+    },
+    {
+     "id": "kk01-top",
+     "kind": "window-shape",
+     "where": "six small windows per travee in the top storey with three-pane top lights and artificial-stone sills",
+     "approxSizeM": [
+      1.06,
+      1.56
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "set-in white windows with one top light bar and a stone sill; the top light's three panes are drawn as one"
+    },
+    {
+     "id": "kk01-store",
+     "kind": "window-shape",
+     "where": "small concrete six-pane storage windows lying just over the plinth",
+     "approxSizeM": [
+      0.62,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "set-in concrete-framed three-by-two panes at 1.12-1.46 m"
+    },
+    {
+     "id": "kk01-plinth",
+     "kind": "other",
+     "where": "the heavy blue-grey brick plinth",
+     "approxSizeM": [
+      137.5,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "a blue-grey brick band to 1.05 m, 6 cm proud, broken at the portieken and the oriels"
+    },
+    {
+     "id": "kk01-eaves",
+     "kind": "canopy",
+     "where": "the broad white timber eaves on the flat roof, stepping back at every chimney",
+     "approxSizeM": [
+      137.5,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00497",
+     "how": "a white fascia box 0.95 m out over a soffit rising from the wall; broken round each chimney instead of the boards stepping back round it"
+    }
+   ]
+  },
+  {
+   "tag": "w02-258",
+   "bearing": 258,
+   "lengthM": 135.4,
+   "centre": [
+    4.8641724,
+    52.3741336
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kk02-court",
+     "kind": "window-shape",
+     "where": "the court side (no panorama reaches the enclosed garden)",
+     "approxSizeM": [
+      135.4,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "register 200722 (court side, no panorama)",
+     "how": "inferred from the register: two-light windows on a 2.9 m pitch on every storey, a concrete gallery slab over the storage storey; the 1991 steel-framed balconies are not drawn"
+    }
+   ],
+   "note": "court side (Mien Ruys' garden), inferred"
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 23.1,
+   "centre": [
+    4.864272,
+    52.3734235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kk03-court",
+     "kind": "window-shape",
+     "where": "the court side (no panorama reaches the enclosed garden)",
+     "approxSizeM": [
+      23.1,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "register 200722 (court side, no panorama)",
+     "how": "inferred from the register: two-light windows on a 2.9 m pitch on every storey, a concrete gallery slab over the storage storey; the 1991 steel-framed balconies are not drawn"
+    }
+   ],
+   "note": "court side (Mien Ruys' garden), inferred"
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 20.7,
+   "centre": [
+    4.8644345,
+    52.373419
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00479",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk04-chimney",
+     "kind": "other",
+     "where": "chimneys set corner-on between the traveeen, half out of the wall, from the head of the first storey through the eaves",
+     "approxSizeM": [
+      1.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "a brick half-square prism 0.6 m out on a tapered stone console at 3.0-3.3 m, up 1.25 m over the roof under a stone cap; the eaves broken round it"
+    },
+    {
+     "id": "kk04-portiek",
+     "kind": "other",
+     "where": "the portiek in each travee: an open recess with a natural-stone stair up to a landing and two stained doors",
+     "approxSizeM": [
+      1.85,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "a 1.6 m deep recess cut from the ground to 4.0 m, blue-grey brick sides, seven stone steps to 2.0 m, two dark-brown doors at its back"
+    },
+    {
+     "id": "kk04-oriel",
+     "kind": "window-shape",
+     "where": "the small canted oriel right of each portiek over the first storey",
+     "approxSizeM": [
+      2.2,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "three facets (1.28 m front, 0.45 m out) with a three-light window and a light on each cheek set in, blue-grey foot, brick body"
+    },
+    {
+     "id": "kk04-canopy",
+     "kind": "canopy",
+     "where": "the flat artificial-stone plate over portiek and oriel",
+     "approxSizeM": [
+      4.8,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "a stone slab 4.75 m long, 0.78 m out, at 4.06 m"
+    },
+    {
+     "id": "kk04-wide",
+     "kind": "window-shape",
+     "where": "the broad three-part windows with narrow side lights and a transom, storeys two to four",
+     "approxSizeM": [
+      2.2,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "set-in white frames, side lights 0.45 m, transom at 0.7, stone sills"
+    },
+    {
+     "id": "kk04-narrow",
+     "kind": "window-shape",
+     "where": "the narrow two-light windows over portiek and oriel",
+     "approxSizeM": [
+      1.24,
+      1.66
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "set-in white two-light windows with a transom"
+    },
+    {
+     "id": "kk04-top",
+     "kind": "window-shape",
+     "where": "six small windows per travee in the top storey with three-pane top lights and artificial-stone sills",
+     "approxSizeM": [
+      1.06,
+      1.56
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "set-in white windows with one top light bar and a stone sill; the top light's three panes are drawn as one"
+    },
+    {
+     "id": "kk04-store",
+     "kind": "window-shape",
+     "where": "small concrete six-pane storage windows lying just over the plinth",
+     "approxSizeM": [
+      0.62,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "set-in concrete-framed three-by-two panes at 1.12-1.46 m"
+    },
+    {
+     "id": "kk04-plinth",
+     "kind": "other",
+     "where": "the heavy blue-grey brick plinth",
+     "approxSizeM": [
+      20.7,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "a blue-grey brick band to 1.05 m, 6 cm proud, broken at the portieken and the oriels"
+    },
+    {
+     "id": "kk04-eaves",
+     "kind": "canopy",
+     "where": "the broad white timber eaves on the flat roof, stepping back at every chimney",
+     "approxSizeM": [
+      20.7,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00479",
+     "how": "a white fascia box 0.95 m out over a soffit rising from the wall; broken round each chimney instead of the boards stepping back round it"
+    }
+   ]
+  },
+  {
+   "tag": "w05-165",
+   "bearing": 165,
+   "lengthM": 8.6,
+   "centre": [
+    4.8644855,
+    52.3735225
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00689",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk05-grid",
+     "kind": "window-shape",
+     "where": "a short return or the swing-out face at the Geuzenstraat",
+     "approxSizeM": [
+      8.6,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00689",
+     "how": "narrow two-light windows on a 1.9 m pitch on every storey with the top row"
+    }
+   ]
+  },
+  {
+   "tag": "w06-348",
+   "bearing": 348,
+   "lengthM": 5.2,
+   "centre": [
+    4.8643559,
+    52.373535
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00488",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk06-grid",
+     "kind": "window-shape",
+     "where": "a short return or the swing-out face at the Geuzenstraat",
+     "approxSizeM": [
+      5.2,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_08_31_34_00488",
+     "how": "narrow two-light windows on a 1.9 m pitch on every storey with the top row"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeentelijk monument 200722 'Geuzenhof' (Amsterdam monumenten register)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/4c8db1fa-ecb4-4405-8e91-e2624afa04ee?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG verblijfsobjecten per pand (addresses), api.data.amsterdam.nl",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  }
+ ]
+}

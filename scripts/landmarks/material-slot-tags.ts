@@ -1,3 +1,67 @@
+/** Lane blocks-versteeg-bourbon-20261208: G. Versteeg's 1937 Bos en Lommer housing (ordekaart 14865), one palette for the
+ * four parts. Brick read off the overcast 2025 brief crops: bn w01-134 #7a7168 / #716a5b, bz w02-78 #6a5a4b, cn w02-314 #6a625a,
+ * cz w02-314 #726459 (between the windows); drawn as the grey-brown between, matching Vorkink's #75685b across the street. */
+const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6c5d52', why: 'the grey-brown brick (bn w01-134 #716a5b, bz w02-78 #6a5a4b, cz w02-314 #726459, overcast)'},
+  frame: {slot: 'frame', measured: '#d6d6ce', why: 'the pale grey window and door frames'},
+  red: {slot: 'door', measured: '#8a2f2b', why: 'the red portiek doors and the row-house doors (bn w01-134)'},
+  stone: {slot: 'paint', measured: '#9a9c98', why: 'the grey metal stair-bay mullions, door side panels and downpipes'},
+  concrete: {slot: 'paint', measured: '#c4c0b6', why: 'the door canopies, window sills and gallery decks'},
+  pink: {slot: 'paint', measured: '#d9dad2', why: 'palette name only: the pale eaves fascia and the gutter board of the row (bn w01-134)'},
+  bronze: {slot: 'paint', measured: '#4f4139', why: 'the dark boarded eaves soffit seen from below (bn w01-134 #5b4c44)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'palette name only: the flat roofs'},
+  ochre: {slot: 'roofTile', measured: '#6f6560', why: 'the grey-brown pantile hipped roof of the one-storey row (cz w03-224)'},
+  blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
+ * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
+ * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
+const MERKELBACH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#635547', why: 'the brown brick (mk-h-sto w01-314 #766b5e, mk-h-col w01-134 #615547, overcast; in-game frame read #6b5f53 at #6f6152 against the photo #5d5247, so one step darker)'},
+  frame: {slot: 'frame', measured: '#d6d8d0', why: 'the pale grey window frames'},
+  concrete: {slot: 'paint', measured: '#c2c4bc', why: 'the pale concrete surrounds and panels of the wide-window bays, door surrounds, balcony decks (mk-h-sto w01-314 #bbc9c9 under a cool cast)'},
+  stone: {slot: 'paint', measured: '#9a9d98', why: 'the grey grille rails over the window feet and the row gate (mk-h-sto w01-314)'},
+  green: {slot: 'door', measured: '#c9cbc4', why: 'palette name only: the pale grey portiek and row-house doors (mk-h-sto w01-314 #7c817a in shade)'},
+  bronze: {slot: 'paint', measured: '#5a4e46', why: 'the dark boarded eaves soffit seen from below (mk-h-sto w01-314 #5a524e)'},
+  pink: {slot: 'paint', measured: '#d4d6ce', why: 'palette name only: the pale eaves fascia and gutter boards (mk-h-sto w01-314 #d1d8d0)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'palette name only: the flat roofs'},
+  ochre: {slot: 'roofTile', measured: '#5f5852', why: 'the dark grey-brown pantiles of the one-storey row and the pavilions (cz w02-224)'},
+  blue: {slot: 'paint', measured: '#8c918f', why: 'the grey slatted balcony balustrades on the court sides (cz w02-224)'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the row gate'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-berlage-spreeuwenpark-20261208: H.P. Berlage and J.C. van Epen's 1915 Vogelbuurt complex (ordekaart 14222,
+ * gemeentelijk monument 200719), one palette for both parts. The 2025-09-04 crops are overcast with a strong cool cast (the white
+ * eaves read #cbe5e7 on s w06-221, the brick #717572-#888889); brick and door corrected by taking the eaves as white
+ * (brick #8e827e-#8f8383, door #35413f) and drawn a shade browner and darker, as the register's brown brick and the round 25-28
+ * Vogelbuurt lanes found the in-game frame reads lighter than the panoramas. */
+const BERLAGE_SPREEUWEN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6b564e', why: 'the brown brick in cross bond (register; s w06-221 #727677 / #888889, s w01-221 #717572 under the cast, #8e827e with the eaves as white)'},
+  greyBrick: {slot: 'brick', measured: '#5d4842', why: 'the corbelled segmental brick hoods over the entrances and the toothed courses under the eaves of the entrance bays, a step darker'},
+  ochre: {slot: 'frame', measured: '#ddd6c0', why: 'the cream outer window and door frames (s w06-221, n w02-278)'},
+  red: {slot: 'frame', measured: '#6e2a25', why: 'the red-brown sashes, glazing bars and dormer lights (s w06-221, s w02-131)'},
+  stone: {slot: 'paint', measured: '#ebeae3', why: 'the white boxed eaves and rafter feet, the white canted oriels and the white dormers (s w06-221 #cbe5e7 under the cast)'},
+  green: {slot: 'door', measured: '#2f403a', why: 'the dark green doors (s w06-221 #2a3a39 under the cast)'},
+  copper: {slot: 'roofTile', measured: '#93533f', why: 'palette name only: the red pantile slopes (register: renewed red kruispannen; s w06-221, n w02-278)'},
+  slate: {slot: 'bitumen', measured: '#5a5654', why: 'palette name only: the flat decks behind the street slopes'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-epen-noord-20261208: J.C. van Epen's 1920 Havikslaan / Zwaluwstraat block (ordekaart 14228, gemeentelijk monument
+ * 200715), one palette for both parts. The 2025-09-04 crops are overcast with a cool cast (brick #685e59-#82786d, soffit #424240
+ * in shade); the brick taken as a warm brown beside Berlage and Van Epen's Spreeuwenpark (#6b564e), the frames white. */
+const EPEN_VOGELBUURT_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5047', why: 'the brown brick in Flemish bond (hav-00 #726854, zw-00 #80796a under the overcast cast; warmer in the aimed thumbnails); #6f5045 read a shade red in the ?engine=own oblique'},
+  greyBrick: {slot: 'brick', measured: '#4f3a33', why: 'the header course over the plinth and the chimney caps, a step darker than the wall'},
+  stone: {slot: 'paint', measured: '#ebeae3', why: 'the white boxed overhang and the white dormers (hav-00, zw-00)'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white outer window and door frames'},
+  red: {slot: 'frame', measured: '#6e2a25', why: 'the red-brown sashes and dormer lights (hav-00, zw-00)'},
+  green: {slot: 'door', measured: '#2f403a', why: 'the dark green doors (hav-00, zw-00)'},
+  copper: {slot: 'roofTile', measured: '#7f4e40', why: 'palette name only: the renewed red pantiles (register 200715; hav-00 sunlit); #93533f read bright orange in the ?engine=own oblique against the brown-red photos'},
+  slate: {slot: 'bitumen', measured: '#4a4a4a', why: 'palette name only: the grey gutters and the flat decks'},
+  blue: {slot: 'paint', measured: '#6f8fa6', why: 'palette name only: the painted board in the old shop window on the Eksterstraat (w08-311)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-leliman-koekoeksplein-20261207: J.H.W. Leliman's Koekoeksplein complex (ordekaart 14247, 1920-21). The 2025-09-04
  * crops are overcast with a cool cast (w04-191 brick piers #70645a-#827467, w01-33 sunlit #8a5a4c); the frames a pale cream-yellow
  * (w04-191 #b7b48f in shade, #e0e4c8 lit), the dormer cheeks and gable boarding mint (w04-191 #b1e1be lit). */
@@ -7,9 +71,41 @@ const LELIMAN_KOEKOEK_TAGS: Readonly<Record<string, SlotTag>> = {
   ochre: {slot: 'frame', measured: '#d6c995', why: 'the cream-yellow window, door and oriel frames, the eaves boarding, dormer fronts and shelves (w04-191 #b7b48f shade, #e0e4c8 lit)'},
   frame: {slot: 'frame', measured: '#ece9dd', why: 'the white sashes and glazing bars'},
   green: {slot: 'door', measured: '#2f4a40', why: 'the dark green doors (w04-191 #354d46)'},
+  greyBrick: {slot: 'brick', measured: '#563f39', why: 'the darker soldier course of upright bricks over the ground floor (w01-33, lane gap-vogelbuurt-20261207): drawn a step darker than the wall brick #6a524b'},
   blue: {slot: 'paint', measured: '#9fc7a6', why: 'palette name only: the mint-green boarded dormer cheeks and gable tops (w04-191 #b1e1be lit)'},
   red: {slot: 'roofTile', measured: '#8c5446', why: 'the red-brown pantile roofs (w03-192 #917970 under the cast, w04-191); #9a5040 read #a3513d in game, more orange than the photos'},
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat decks behind the street slopes'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-staal-linnaeus-20261208: J.F. Staal's 1925-26 Pythagorasstraat / Copernicusstraat / Galileiplantsoen complex
+ * (ordekaart 13078), one palette for the three parts. The 2025-06-20 crops are sunlit and hazy (zuid w02-46 brick #9d9b90 lit),
+ * the 2024-09-17 noord crop in shade (#43413d); the brick taken as a purple-brown between them, the frames as white. */
+const STAAL_LINNAEUS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5249', why: 'the purple-brown brick (zuid w02-46 #9d9b90 sunlit through haze, noord w02-46 #43413d in shade)'},
+  stone: {slot: 'stucco', measured: '#e6e3d8', why: 'the white boarded ground band, the weatherboarded first floors, the ledge and the dormer fronts'},
+  frame: {slot: 'frame', measured: '#ece9dd', why: 'the white window and door frames and glazing bars'},
+  green: {slot: 'door', measured: '#2a302e', why: 'the black-green doors (zuid w02-46 #353f3b)'},
+  greyBrick: {slot: 'brick', measured: '#4f3d37', why: 'the darker brick course at 6.0 m and the chimney caps'},
+  blue: {slot: 'slate', measured: '#6d6f70', why: 'palette name only: the grey zinc dormer cheeks'},
+  red: {slot: 'roofTile', measured: '#8f5a48', why: 'the red pantile roofs and the kicked eaves (zuid w04-136, w05-226 sunlit)'},
+  slate: {slot: 'bitumen', measured: '#3d3b3a', why: 'palette name only: the gutters and flat decks'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-baanders-roosevelt-20261207: H.A.J. and J. Baanders' 1933-34 Rooseveltlaan complex (ordekaart 10884, gemeentelijk
+ * monument 222206), one palette for the four parts. The 2025-07-14 crops are overcast with a cyan cast (the white frames read
+ * #7f9e9b on w05-330, the brick #676661 shaded, the stone base #89968c); brick and stone corrected by taking the frames as white. */
+const BAANDERS_ROOSEVELT_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5246', why: 'the brown brick of the fronts (w05-330 #676661 / #6f695e under the cast, frames as white)'},
+  greyBrick: {slot: 'accent', measured: '#7a5f4c', why: 'the lighter soldier-course panels over the windows (w05-330)'},
+  stone: {slot: 'stone', measured: '#c9c4b6', why: 'the natural-stone base, sill band, rusticated blocks, stoops and sills (w05-330 #89968c under the cast)'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white sash windows and the broad white boarded eaves (register: all woodwork white)'},
+  concrete: {slot: 'stone', measured: '#b9b6ad', why: 'the balcony slabs over the portieken (w05-330)'},
+  slate: {slot: 'bitumen', measured: '#4c4846', why: 'the flat roofs behind the sloped fronts'},
+  red: {slot: 'roofTile', measured: '#4d4846', why: 'the smoked (gesmoorde) Hollandse pantiles of the sloped roof fronts and the Maasstraat roofs (register)'},
+  dark: {slot: 'door', measured: '#2a2b2c', why: 'the open stairs, the dark stair grilles and the black balcony and stoop rails'},
+  ochre: {slot: 'door', measured: '#8a5230', why: 'the stained wooden house doors in the stone base (w05-330)'},
+  bronze: {slot: 'paint', measured: '#2a2c2d', why: 'palette name only: the black bar rails of the balconies and stoops (w05-330); railings, not openings'},
+  pink: {slot: 'paint', measured: '#e9e8e0', why: 'palette name only: the broad white boarded eaves (w05-330; register: wide wooden overhang); not a frame, so the openings audit does not judge the eaves boxes as windows'},
   glass: {slot: 'glass', why: 'window glass'},
 };
 /** Lane blocks-peters-amstelveenseweg-20261207: L. Peters' 1928 Stadionbuurt complex (ordekaart 10203), one palette for the three
@@ -75,7 +171,7 @@ const NOORLANDER_TAGS: Readonly<Record<string, SlotTag>> = {
  * two parts. The 2025-06-20 crops are sunlit and warm (brick #6f5047-#8a6a5e in shade on west w01-334 and oost w01-63,
  * lighter in sun); the frames a deep ochre, the sashes white. */
 const LELIMAN_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#7f5c4f', why: 'the purple-brown brick (west w01-334 shaded wall #6f5047-#7d5d52; oost w01-63 #7a5b50); first tint #6e5048 read darker than the sunlit w02-154 photo on the sun=camera sheet, lifted'},
+  brick: {slot: 'brick', measured: '#876d63', why: 'the purple-brown brick (west w01-334 shaded wall #6f5047-#7d5d52; oost w01-63 #7a5b50, wall-63 tile #6d6869-#6f675c sunlit); #6e5048 read darker than the sunlit w02-154 photo on the sun=camera sheet, #7f5c4f darker and redder (#705448) than the photos in the ?engine=own oblique, so lighter and less red (lane gap-colours-20261207)'},
   greyBrick: {slot: 'brick', measured: '#4f3d3a', why: 'the darker header lattice of the frieze under the eaves and its corbel course (w02-154 #4a3b39-#5a4744)'},
   ochre: {slot: 'frame', measured: '#b98a2e', why: 'the ochre outer window frames, door frames and oriel frames (w02-154 #b48a34-#c99a3d sunlit)'},
   pink: {slot: 'paint', measured: '#b98a2e', why: 'palette name only: the ochre eaves fascia, dormer caps and canopies, the same paint as the frames (leliman-tmp-bend w06-149 canopy #c39432)'},
@@ -119,7 +215,7 @@ const EPEN_BERTELMAN_TAGS: Readonly<Record<string, SlotTag>> = {
  * #847a70 neutral on the sunlit Terborgstraat w01-197, #787a79 on the Roelof Hartstraat w01-7); the register's "rood/grauw
  * kruisverband" is drawn red-brown at that lightness, a shade under Lippits & Scholte's #846659. */
 const EPEN_HART_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#7a5f55', why: 'the red/grey cross-bond brick (epen-gerard-terborgstraat w01-197 #847a70, epen-roelof-hartstraat w01-7 #787a79 neutral; cast-corrected warm)'},
+  brick: {slot: 'brick', measured: '#7c6251', why: 'the red/grey cross-bond brick (epen-gerard-terborgstraat w01-197 #847a70, epen-roelof-hartstraat w01-7 #787a79 neutral; cast-corrected warm); #7a5f55 read a shade cool and purple (#6c564d) in the ?engine=own oblique beside the photos\' warm grey-brown, so less blue (lane gap-colours-20261207)'},
   greyBrick: {slot: 'brick', measured: '#5a4642', why: 'the darker purple-brown brick of the shop storey and plinth (w01-7 #4e4f52-#535b5b neutral; register: "rood paarse baksteen")'},
   frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window, door and stair-strip frames'},
   stone: {slot: 'frame', measured: '#ebe9e2', why: 'the white door frames'},
@@ -203,7 +299,7 @@ const ZAANDAMMERPLEIN_A: Readonly<Record<string, SlotTag>> = {
  * #77644e-#ac8d77 (median #8a7766) against #6d5a4c rendered from blok A's #7d6558, scaled per channel. */
 const ZAANDAMMERPLEIN_C: Readonly<Record<string, SlotTag>> = {
   ...ZAANDAMMERPLEIN_A,
-  brick: {slot: 'brick', measured: '#9c8170', why: 'the brown brick above the plinth: w02-182/w01-142/w04-244 photo tiles of the sun=camera sheet #77644e-#ac8d77 (median #8a7766), model #6d5a4c from #7d6558, scaled by 1.27/1.32/1.34'},
+  brick: {slot: 'brick', measured: '#7e6452', why: 'the brown brick above the plinth: w02-182/w01-142/w04-244 photo tiles of the sun=camera sheet #77644e-#ac8d77 (median #8a7766, the low sun warms them); #9c8170 read pink-salmon (#8a7568) in the ?engine=own oblique against the darker brown of the overcast crops (van-hallstraat _00707 #7f6b5d-#887265), so darkened (lane gap-colours-20261207)'},
   greyBrick: {slot: 'brick', measured: '#8f857a', why: 'the banded grey plinth read as a whole (grey brick with dark courses): photo #8a7b6b against model #5e5e59 on w02-182'},
 };
 
@@ -211,14 +307,47 @@ const ZAANDAMMERPLEIN_C: Readonly<Record<string, SlotTag>> = {
  * little cooler than woonblok C's, on the 2025 crops (_00707 overcast #7f665a-#8e7465), the rest as blok A. */
 const VAN_HALLSTRAAT: Readonly<Record<string, SlotTag>> = {
   ...ZAANDAMMERPLEIN_A,
-  brick: {slot: 'brick', measured: '#a8887a', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e); first tint #8f7466 rendered visibly darker than the photo on the sun=camera sheet (w258, w164 rows), lifted by the same ratio as woonblok C'},
+  brick: {slot: 'brick', measured: '#7a6359', why: 'the purple-brown brick: 2025_10_02_08_06_04_00707 overcast crop #816e61-#a58b7b (mean #937c6e, wall-258 tile #7f6b5d-#887265); #a88a80 read pink-salmon (#bd9583 sunlit) in the ?engine=own oblique, so a darker brown a shade cooler than woonblok C (lane gap-colours-20261207)'},
 };
 
+/** Lane blocks-nieuwen-amstel-churchill-20261207: B. van den Nieuwen Amstel jr.'s Churchill-laan complex (ordekaart 10821, 1927), one
+ * palette for the four parts. The 2025-07-14 recording_12-49-24 crops are desaturated (brick medians #757271-#7c7877 on the sunlit
+ * bays, #54514d on the shaded tower cheeks); the brick drawn the dark purple-brown it reads as at that lightness. */
+const NIEUWEN_AMSTEL_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#765f56', why: 'the dark purple-brown brick (oost w02-5/w03-5 medians #757271-#7c7877 with the cast removed)'},
+  greyBrick: {slot: 'brick', measured: '#4e413c', why: 'the dark brick plinth and the tower feet'},
+  stone: {slot: 'stucco', measured: '#e4dfcc', why: 'the cream boarded eaves soffits and fascias'},
+  concrete: {slot: 'stucco', measured: '#e2e0d8', why: 'the white concrete canopies over the tower doors and the slabs on the centrepiece'},
+  frame: {slot: 'frame', measured: '#ebe8de', why: 'the white window frames and dormers'},
+  red: {slot: 'roofTile', measured: '#8f6253', why: 'the red-brown pantile roofs and the eaves skirts'},
+  dark: {slot: 'door', measured: '#6b3326', why: 'the red-brown doors in the tower recesses (w08-359)'},
+  slate: {slot: 'bitumen', measured: '#55524f', why: 'palette name only: the flat roof decks behind the ridge (3DBAG pieces under 12 degrees)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
+/** Lane blocks-dunnebier-geuzenkade-20261208: J. Dunnebier's Geuzenhof (ordekaart 15016, 1933-35, gemeentelijk monument 200722),
+ * one palette for the four parts. The 2025-09-26 recording 08_31_34 crops are overcast with a slight warm cast (the white frames
+ * read #b0aba3 in shade on t1, Willem de Zwijgerlaan 132-134); brick medians #84694d-#886f55 (t1), #7c6448 (stack bay), #95806b
+ * (east1, Geuzenkade 70-71, lit); the plinth #57534b-#5d5b58. */
+const DUNNEBIER_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#8a6e55', why: 'the yellow-brown brick in stretcher bond (register: gele baksteen; t1 #84694d-#886f55, east1 #95806b lit)'},
+  greyBrick: {slot: 'brick', measured: '#4f4d4a', why: 'the heavy blue-grey brick plinth and the portiek sides (t1 #57534b, east1 #5d5b58)'},
+  stone: {slot: 'stone', measured: '#c4bfb2', why: 'the artificial-stone canopies, chimney consoles, sills, gate lintels and corner bands (register: kunststeen)'},
+  concrete: {slot: 'stone', measured: '#b9b6ad', why: 'the concrete storage-window frames over the plinth and the court gallery slabs'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white window frames (register: woodwork painted white)'},
+  pink: {slot: 'paint', measured: '#e9e8e0', why: 'palette name only: the broad white boarded eaves (register: flinke houten overstekken); not a frame, so the openings audit does not judge the eaves as windows'},
+  slate: {slot: 'bitumen', measured: '#4c4846', why: 'the flat roofs (register: platte daken)'},
+  dark: {slot: 'door', measured: '#262728', why: 'the open portieken and the gated passages behind their bars'},
+  ochre: {slot: 'door', measured: '#5a3a28', why: 'the stained wooden house doors on the portiek landings (register: gebeitst)'},
+  red: {slot: 'door', measured: '#6e2a22', why: 'palette name only: the red-brown doors beside the gated passages at the ends (south-w, north crops)'},
+  blue: {slot: 'paint', measured: '#2f86a8', why: 'palette name only: the blue GEUZENHOF double door and the blue mailboxes at the gates (stack, north crops)'},
+  bronze: {slot: 'paint', measured: '#5b4a2c', why: 'the bronze GEUZENHOF letters (register: bronzen letters) and the wrought-iron gate bars'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-hamers-granaat-20261207: Ph.J. Hamers' Jozef Israëlskade / Granaatstraat block (ordekaart 10772, 1925), one
  * palette for the four fronts. The 2025-07-14 recording crops are desaturated with a cyan cast (brick medians #8d928c-#939290
  * sunlit, #746b63 in shade; door #a6c7cf); the brick drawn dark red-brown at that lightness, as the contact sheet reads it. */
 const HAMERS_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#7f675c', why: 'the dark red-brown brick (S chords _01406/_01400 #8d928c-#90887e sunlit with a cyan cast, w06-347 #746b63 in shade), warmed to the red-brown the contact sheet reads'},
+  brick: {slot: 'brick', measured: '#634a3f', why: 'the dark brown brick (S chords _01406/_01400 #8d928c-#90887e sunlit with a cyan cast, w06-347 #746b63 in shade); #7f675c (measured through the cast) read #907061 in the ?engine=own oblique, lighter and greyer than the dark brown of the photos, so darkened to read ~#6e5244 (lane gap-colours-20261207)'},
   greyBrick: {slot: 'brick', measured: '#574842', why: 'palette name only: the dark header courses, the rowlocks over the corner arches, the links\' parapet coping'},
   stone: {slot: 'stucco', measured: '#c8c2b6', why: 'the light plaster inside the loggias (shaded in every crop)'},
   frame: {slot: 'frame', measured: '#ece8de', why: 'the white window frames and the attic lights\' diamond glazing'},
@@ -312,14 +441,14 @@ const GULDEN_PIJP: Readonly<Record<string, SlotTag>> = {
 // Measured on gulden-aurikel-zuid w01-77 (Wingerdweg, sunlit: brick #c9a58f, ground storey #888480) and w04-289 (Aurikelstraat, against
 // the light: #473c3a, #27262c), set between the two.
 const GULDEN_AURIKEL: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#9c6a5a', why: 'the salmon-red brick of the upper storey (w01-77 sunlit, w04-289 shaded; toned down after the first in-game frame read orange)'},
+  brick: {slot: 'brick', measured: '#8e5f56', why: 'the salmon-red brick of the upper storey (w01-77 sunlit, w04-289 shaded); #9c6a5a read a little orange in the ?engine=own frame (lane gap-colours-20261207), so the Nigellestraat rings\' overcast-hue tint'},
   greyBrick: {slot: 'brick', measured: '#5e5052', why: 'the dark purple-brown brick of the ground storey up to the door heads'},
   stone: {slot: 'stucco', measured: '#e6e8e4', why: 'the white eaves boards'},
   concrete: {slot: 'stucco', measured: '#eceeea', why: 'the white boarded fronts and cheeks of the dormer strips'},
   frame: {slot: 'frame', measured: '#eceee9', why: 'the white window and door frames'},
   dark: {slot: 'door', measured: '#26302f', why: 'the near-black green front doors'},
   green: {slot: 'frame', measured: '#46605f', why: 'the dark grey-green frames of the dormer lights'},
-  red: {slot: 'roofTile', measured: '#8a6a5c', why: 'the weathered red pantiles of the saddle roofs'},
+  red: {slot: 'roofTile', measured: '#96503c', why: 'the red-brown pantiles of the saddle roofs; #8a6a5c read brown in the ?engine=own frame, so the Nigellestraat rings\' pantile (aurikel w06-141, lane gap-colours-20261207)'},
   slate: {slot: 'bitumen', measured: '#4a5458', why: 'the dormer caps and the flat tops of the rear dormers'},
   glass: {slot: 'glass', why: 'window glass'},
 };
@@ -352,6 +481,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     green: {slot: 'door', measured: '#2f625d', why: 'the teal double front doors of the row (2024-12-06 strip)'},
     stone: {slot: 'paint', measured: '#9aa0a2', why: 'zinc caps of the roof vents'},
     dark: {slot: 'door', why: 'palette name only: vent flues, shop frames'},
+    glass: {slot: 'glass', why: 'window glass of the small glazed bay over Hoofdweg 397-399 (lane gap-hoofdweg-20261208)'},
     frame: {slot: 'frame', why: 'white window frames'},
   },
   'hoofdweg-wijdeveld-oost': {
@@ -363,6 +493,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     green: {slot: 'door', measured: '#2f625d', why: 'the teal double front doors of the row (2024-12-06 strip)'},
     stone: {slot: 'paint', measured: '#9aa0a2', why: 'zinc caps of the roof vents'},
     dark: {slot: 'door', why: 'palette name only: vent flues, shop frames'},
+    glass: {slot: 'glass', why: 'window glass of the small glazed bay over Hoofdweg 397-399 (lane gap-hoofdweg-20261208)'},
     frame: {slot: 'frame', why: 'white window frames'},
   },
   'hoofdweg-kramer': {
@@ -902,10 +1033,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
   'leliman-koekoeksplein': LELIMAN_KOEKOEK_TAGS,
+  'staal-pythagoras-noord': STAAL_LINNAEUS_TAGS,
+  'staal-pythagoras-zuid': STAAL_LINNAEUS_TAGS,
+  'staal-copernicus': STAAL_LINNAEUS_TAGS,
   'walenkamp-meeuwenlaan': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-mezenstraat': WALENKAMP_MEEUWEN_TAGS,
   'walenkamp-ganzenweg': WALENKAMP_MEEUWEN_TAGS,
   'peters-amstelveenseweg': PETERS_TAGS,
+  'baanders-roosevelt-oost': BAANDERS_ROOSEVELT_TAGS,
+  'baanders-roosevelt-midden': BAANDERS_ROOSEVELT_TAGS,
+  'baanders-roosevelt-west': BAANDERS_ROOSEVELT_TAGS,
+  'baanders-roosevelt-maasstraat': BAANDERS_ROOSEVELT_TAGS,
   'peters-eosstraat': PETERS_TAGS,
   'peters-hesperiden': PETERS_TAGS,
   'noorlander-bellamystraat': NOORLANDER_TAGS,
@@ -914,6 +1052,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'vorkink-bourbonstraat': VORKINK_TAGS,
   'vorkink-doormanstraat': VORKINK_TAGS,
   'vorkink-burenstraat-oost': VORKINK_TAGS,
+  'versteeg-bourbon-noord': VERSTEEG_TAGS,
+  'versteeg-bourbon-zuid': VERSTEEG_TAGS,
+  'versteeg-coligny-noord': VERSTEEG_TAGS,
+  'versteeg-coligny-zuid': VERSTEEG_TAGS,
+  'merkelbach-coligny': MERKELBACH_TAGS,
+  'merkelbach-stolberg': MERKELBACH_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,
@@ -949,6 +1093,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'walenkamp-tasmanstraat': WALENKAMP_TAGS,
   'hamers-israelskade': HAMERS_TAGS,
   'hamers-granaatstraat': HAMERS_TAGS,
+  'nieuwen-amstel-waalstraat': NIEUWEN_AMSTEL_TAGS,
+  'nieuwen-amstel-churchill-oost': NIEUWEN_AMSTEL_TAGS,
+  'nieuwen-amstel-churchill-west': NIEUWEN_AMSTEL_TAGS,
+  'nieuwen-amstel-maasstraat': NIEUWEN_AMSTEL_TAGS,
+  'dunnebier-zwijgerlaan-noord': DUNNEBIER_TAGS,
+  'dunnebier-zwijgerlaan-zuid': DUNNEBIER_TAGS,
+  'dunnebier-geuzenkade': DUNNEBIER_TAGS,
+  'dunnebier-geuzenstraat': DUNNEBIER_TAGS,
+  'berlage-nachtegaalstraat': BERLAGE_SPREEUWEN_TAGS,
+  'berlage-spreeuwenpark': BERLAGE_SPREEUWEN_TAGS,
+  'epen-havikslaan': EPEN_VOGELBUURT_TAGS,
+  'epen-zwaluwstraat': EPEN_VOGELBUURT_TAGS,
   'hamers-jan-lievensstraat': HAMERS_TAGS,
   'hamers-diamantstraat': HAMERS_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,
@@ -1832,48 +1988,48 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Lane blocks-epen-diamant-20261206: Van Epen's Diamantbuurt blocks. Without tags the city look mapped the palette brick
   // into its own range and the walls read grey-beige in game.
   'diamantbuurt-amsteldijk': {
-    brick: {slot: 'brick', measured: '#887b72', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light, drawn a little warmer; the camera-matched sheet)'},
+    brick: {slot: 'brick', measured: '#7b5d4e', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light with a cyan cast); #887b72 read light tan (#787069) in the ?engine=own oblique, so browner and darker (lane gap-colours-20261207)'},
     greyBrick: {slot: 'brick', measured: '#5a4740', why: 'palette name only: the dark-brick porches, plinth and corner piers'},
     stone: {slot: 'stucco', measured: '#e2d6b0', why: 'palette name only: the cream stair-light feet and door heads (solids)'},
     frame: {slot: 'frame', measured: '#e2d6b0', why: 'the cream window frames, hexagon surrounds and stair-light frames'},
     red: {slot: 'roofTile', measured: '#8a4a3a', why: 'palette name only: the red-brown pantiled mansard slopes (2025 crops, in shade)'},
-    slate: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping'},
+    slate: {slot: 'bitumen', measured: '#424241', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping; #5f605e read as broad bright-grey slabs from above in game, so darkened (lane gap-colours-20261207)'},
     green: {slot: 'door', measured: '#2b4a45', why: 'the dark green front doors'},
     copper: {slot: 'paint', measured: '#7a3a2c', why: 'palette name only: the rust-red hoist beams'},
     dark: {slot: 'paint', why: 'palette name only: the dark infill of the hexagon lights and the drum lights'},
     glass: {slot: 'glass', why: 'window glass'},
   },
   'diamantbuurt-smaragdstraat': {
-    brick: {slot: 'brick', measured: '#887b72', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light, drawn a little warmer; the camera-matched sheet)'},
+    brick: {slot: 'brick', measured: '#7b5d4e', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light with a cyan cast); #887b72 read light tan (#787069) in the ?engine=own oblique, so browner and darker (lane gap-colours-20261207)'},
     greyBrick: {slot: 'brick', measured: '#5a4740', why: 'palette name only: the dark-brick porches, plinth and corner piers'},
     stone: {slot: 'stucco', measured: '#e2d6b0', why: 'palette name only: the cream stair-light feet and door heads (solids)'},
     frame: {slot: 'frame', measured: '#e2d6b0', why: 'the cream window frames, hexagon surrounds and stair-light frames'},
     red: {slot: 'roofTile', measured: '#8a4a3a', why: 'palette name only: the red-brown pantiled mansard slopes (2025 crops, in shade)'},
-    slate: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping'},
+    slate: {slot: 'bitumen', measured: '#424241', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping; #5f605e read as broad bright-grey slabs from above in game, so darkened (lane gap-colours-20261207)'},
     green: {slot: 'door', measured: '#2b4a45', why: 'the dark green front doors'},
     copper: {slot: 'paint', measured: '#7a3a2c', why: 'palette name only: the rust-red hoist beams'},
     dark: {slot: 'paint', why: 'palette name only: the dark infill of the hexagon lights and the drum lights'},
     glass: {slot: 'glass', why: 'window glass'},
   },
   'diamantbuurt-granaatstraat': {
-    brick: {slot: 'brick', measured: '#887b72', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light, drawn a little warmer; the camera-matched sheet)'},
+    brick: {slot: 'brick', measured: '#7b5d4e', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light with a cyan cast); #887b72 read light tan (#787069) in the ?engine=own oblique, so browner and darker (lane gap-colours-20261207)'},
     greyBrick: {slot: 'brick', measured: '#5a4740', why: 'palette name only: the dark-brick porches, plinth and corner piers'},
     stone: {slot: 'stucco', measured: '#e2d6b0', why: 'palette name only: the cream stair-light feet and door heads (solids)'},
     frame: {slot: 'frame', measured: '#e2d6b0', why: 'the cream window frames, hexagon surrounds and stair-light frames'},
     red: {slot: 'roofTile', measured: '#8a4a3a', why: 'palette name only: the red-brown pantiled mansard slopes (2025 crops, in shade)'},
-    slate: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping'},
+    slate: {slot: 'bitumen', measured: '#424241', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping; #5f605e read as broad bright-grey slabs from above in game, so darkened (lane gap-colours-20261207)'},
     green: {slot: 'door', measured: '#2b4a45', why: 'the dark green front doors'},
     copper: {slot: 'paint', measured: '#7a3a2c', why: 'palette name only: the rust-red hoist beams'},
     dark: {slot: 'paint', why: 'palette name only: the dark infill of the hexagon lights and the drum lights'},
     glass: {slot: 'glass', why: 'window glass'},
   },
   'diamantbuurt-israelskade': {
-    brick: {slot: 'brick', measured: '#887b72', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light, drawn a little warmer; the camera-matched sheet)'},
+    brick: {slot: 'brick', measured: '#7b5d4e', why: 'the brown brick (2025-07-14 crops: medians #736e67-#81827e in overcast light with a cyan cast); #887b72 read light tan (#787069) in the ?engine=own oblique, so browner and darker (lane gap-colours-20261207)'},
     greyBrick: {slot: 'brick', measured: '#5a4740', why: 'palette name only: the dark-brick porches, plinth and corner piers'},
     stone: {slot: 'stucco', measured: '#e2d6b0', why: 'palette name only: the cream stair-light feet and door heads (solids)'},
     frame: {slot: 'frame', measured: '#e2d6b0', why: 'the cream window frames, hexagon surrounds and stair-light frames'},
     red: {slot: 'roofTile', measured: '#8a4a3a', why: 'palette name only: the red-brown pantiled mansard slopes (2025 crops, in shade)'},
-    slate: {slot: 'bitumen', measured: '#5f605e', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping'},
+    slate: {slot: 'bitumen', measured: '#424241', why: 'palette name only: the flat bitumen decks behind the slopes and the zinc coping; #5f605e read as broad bright-grey slabs from above in game, so darkened (lane gap-colours-20261207)'},
     green: {slot: 'door', measured: '#2b4a45', why: 'the dark green front doors'},
     copper: {slot: 'paint', measured: '#7a3a2c', why: 'palette name only: the rust-red hoist beams'},
     dark: {slot: 'paint', why: 'palette name only: the dark infill of the hexagon lights and the drum lights'},
@@ -1905,6 +2061,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
     slate: {slot: 'paint', measured: '#6f7376', why: 'palette name only: the grey roof coping, sills, hoist beams and the flat roofs'},
     dark: {slot: 'paint', why: 'palette name only: the black doors and basement window frames'},
+    red: {slot: 'door', measured: '#7e4630', why: 'the red-brown tower doors (2024-11-06 panorama b_20241106_1111_Track24_Sphere_00208, lane gap-hoofdweg-20261208)'},
     glass: {slot: 'glass', why: 'window glass'},
   },
   // Lane blocks-coop-outer-20261206: the block round the Coöperatiehof (Kramer, 527804), split by front.
@@ -1945,7 +2102,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     greyBrick: {slot: 'brick', measured: '#5a4c47', why: 'palette name only: the low dark brick plinth'},
     stone: {slot: 'stucco', measured: '#e8e5dc', why: 'palette name only: the white plastered eaves band, boarded gutter, door surrounds and chimney caps (solids, not openings)'},
     frame: {slot: 'frame', measured: '#ebe9e2', why: 'the white window frames and mullions'},
-    red: {slot: 'roofTile', measured: '#96483a', why: 'palette name only: the red tiled saddle roofs (register 527805: helrode pannen; co19 w02/w03 roofs read red-brown in shade; #a04a36 read too orange on the camera-matched sheet)'},
+    red: {slot: 'roofTile', measured: '#765046', why: 'palette name only: the red tiled saddle roofs (register 527805: helrode pannen; co19 w02/w03 roofs read dark red-brown in shade, w03-348 #595857 under the cast; #a04a36 read too orange on the camera-matched sheet, #96483a bright red in the ?engine=own frame, so a darker brown-red, lane gap-colours-20261207)'},
     slate: {slot: 'paint', measured: '#6f7376', why: 'palette name only: grey zinc'},
     dark: {slot: 'paint', measured: '#1f2a28', why: 'the dark green-black doors (co19 w04-w13)'},
     glass: {slot: 'glass', why: 'window glass'},
