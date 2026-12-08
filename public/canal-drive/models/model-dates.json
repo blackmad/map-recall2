@@ -2686,6 +2686,11 @@
       "version": "74d2901c1ee05048",
       "dateSource": "asset-update"
     },
+    "epen-havikslaan": {
+      "updatedAt": "2026-12-08T09:13:57.320Z",
+      "version": "bd4ca375e5191f09",
+      "dateSource": "asset-update"
+    },
     "epen-krusemanstraat": {
       "updatedAt": "2026-12-07T03:25:04.188Z",
       "version": "e24354916abbd9e3",
@@ -2729,6 +2734,11 @@
     "epen-willaertstraat.lod2": {
       "updatedAt": "2026-12-07T04:34:39.561Z",
       "version": "89621f01e966790b",
+      "dateSource": "asset-update"
+    },
+    "epen-zwaluwstraat": {
+      "updatedAt": "2026-12-08T09:13:57.433Z",
+      "version": "a82377a85ae990d7",
       "dateSource": "asset-update"
     },
     "erotic-museum": {

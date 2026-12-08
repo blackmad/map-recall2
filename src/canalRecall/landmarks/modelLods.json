@@ -9384,5 +9384,31 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "epen-havikslaan": {
+  "sourceHash": "bd4ca375e5191f09",
+  "buildVersion": 2,
+  "bytes": 65716,
+  "triangles": 3690,
+  "lod2": {
+   "sourceHash": "bd4ca375e5191f09",
+   "buildVersion": 6,
+   "bytes": 16472,
+   "triangles": 595,
+   "cap": 600
+  }
+ },
+ "epen-zwaluwstraat": {
+  "sourceHash": "a82377a85ae990d7",
+  "buildVersion": 2,
+  "bytes": 64304,
+  "triangles": 3666,
+  "lod2": {
+   "sourceHash": "a82377a85ae990d7",
+   "buildVersion": 6,
+   "bytes": 15432,
+   "triangles": 587,
+   "cap": 600
+  }
  }
 }
