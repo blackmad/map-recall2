@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Round 31: second gap-fix round; facade-tile radius hardening (2026-12-08)
+
+- **Bays and gables:**
+  - epen-gerard-terborgstraat 080–082: the board's "flat oriel" premise was wrong. The photos show full-height canted bays, which 3DBAG already draws; round 22's code had added a second oriel box from 3.6 m. The box is gone, the four fronts are laid out from the w19 crop (two-light, single, single, two-light on every storey), each cheek has a light per storey, and white flower-box ledges sit under the first-storey pairs. The same cheek rule also fires on epen-hobbemakade's Terborgstraat-end bays (not checked against a photo).
+  - kuipers-vaartstraat/-vlietstraat: the dakhuis gables are toothed bell gables (`bellOutline`: six teeth a side on a (1−cos)/2 curve, white coping); vaartstraat gains the canted corner oriel on a white corbel at the Vaartstraat/Veerstraat corner, under a 4.4 m bell gable.
+  - peters-hesperiden: the two-storey canted bay over the east portiek canopy (layout token `Y`).
+- **Roofs and dormers:**
+  - effen-2-12-r1 recompiles again and takes Noorlander's palette (brick #584b46, roofTint #9c6a50). The audit failure was two plain dormers on Van Effenstraat 8 whose ridges stood 0.19 m above the 1.91 m mansard's flat top; `dormerRiseUnderMansardTop` (fit.ts, plain dormers only) keeps such a ridge 2 cm under the top. Seven other faces recompile byte-identical.
+  - baanders-roosevelt-maasstraat: the 15.6 m mansard had swallowed the four Maasstraat houses, standing their walls ~3 m above the photos. They keep 3DBAG's pitched roof with the broad white eaves and a broad four-light white dormer each (`MansardOpts.keep`; the twelve other mansardShell models rebuild byte-identical).
+- **Hoofdweg, Harmoniehof, Versteeg:**
+  - versteeg-bourbon-noord/-coligny-noord: the Willem de Zwijgerlaan gate is an open 9.3 × 3.3 m passage to the court with its row of columns (`throughPassages` declared).
+  - hoofdweg-kramer: the stair-strip edges start at 4.5 m on quarter-round consoles curling out of the wall, with rounded plans; the porch canopy ends turn up; a round drum at the north corner.
+  - hoofdweg-wijdeveld: the box over no. 397 is a glazed bay (2×5 panes); the curved row ends carry a row of attic lights. The vents were already small zinc finials (f0e6346f83).
+  - harmoniehof-staal: the 3.1 m proud piece has two window columns; one tower door is drawn (red-brown, #7e4630).
+- **Facade-tile radius (CI):** main CI failed twice (c34cfa1eff, 70bc6a3b49) in facadeTiles.test.ts, each time passing on rerun. In both failures the wrong radius was exactly another tile's radius (564.399 = tile 1, 553.057 = tile 2; correct 563.188), with identical inputs, so not geometry. Suspected V8 sharing a heap-number box between tile objects in code optimised mid-run (OSR) in `finishTiles`. Not reproduced locally (Node 24 and 26, arm64 and x64 under Rosetta). `finishTiles` now scans all z ranges first, then builds the objects in a plain loop; the values are identical and the test stays exact, now printing every radius on a mismatch. The game uses the same path (a tile's bounding sphere ~10 m too small could be culled while on screen).
+
 ## Round 30: Staal's Linnaeusparkweg rows and Berlage and Van Epen's Spreeuwenpark (2026-12-08)
 
 - **staal-{pythagoras-noord,pythagoras-zuid,copernicus}** (J.F. Staal 1925, ordekaart 13078, Watergraafsmeer; 40 pands, 8–16 per piece):

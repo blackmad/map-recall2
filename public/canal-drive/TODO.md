@@ -410,24 +410,31 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The pergola is drawn with square members, where the real one has curled tubes.
 - **Block complexes in progress:**
   - Cadence (user, 2026-12-07): two new-complex rounds, then a gap-fix round on the follow-ups below and the older block entries. The first gap-fix round is round 28, after Churchill-laan and Rooseveltlaan (round 27).
-  - Peters 10203 follow-ups: the canted corners beside the Hesperiden portieken (front, chamfer and return glazed; 3DBAG has the front flat) and the two-storey canted bay over the east portiek canopy; the Hestiastraat side is partly the generic grid.
+  - Peters 10203 follow-ups: the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
-  - Round 31 (gap fixes): lanes gap-bays2 (Epen oriels, Kuipers Veer, Peters corners), gap-roofs2 (effen-2-12, staal noord roof, nieuwen-amstel corner dormers, baanders Maasstraat dormers), gap-hoofdweg (Kramer, Wijdeveld, Harmoniehof doors, Versteeg gateways).
+  - Next gap-fix round: round 34, after two new-complex rounds (32, 33).
+  - Facade-tile radius: watch `check:canal (rest)` for facadeTiles.test.ts after round 31's `finishTiles` change; a recurrence means the V8 box-sharing guess is wrong (the message now prints every radius).
+  - staal-pythagoras-noord: sky shows through a gap where the long row's roof meets the Copernicusstraat leg (w03 lower weatherboarded roof, GLB around x −16, z −36); needs a hand roof there.
+  - nieuwen-amstel-*: six dormers left off at 3DBAG's hipped corners. The Waalstraat three (crop 24.4–30.6 m, builder `WAAL`) need a hand roof at that corner; the Maasstraat, oost w05-8 and Churchill-laan 99 positions still have to be read off the crops.
+  - baanders-roosevelt-maasstraat: the Maas dormers' grey-blue cheek panel is drawn white; the largest open boundary loop grew to 29.9 m (check for a slit where the kept Maas roof meets the mansard walls); the court annex is filled to 15.6 m behind the lower Maas roofs.
+  - effen-2-12-r1: the photo shows No. 8's dormers lower (top ~14.3 m, model ~15.0 m) under a shallow slope, not the type's 1.9 m mansard.
+  - peters-hesperiden: the glazed canted corners beside each portiek (front, 45° chamfer, return); the front right of each portiek steps forward but 3DBAG has it flat.
+  - epen-roelof-hartstraat: the two oriels "towards the corner" are still not located (tree or scaffolding in every crop); a bowed bay at the west end beside the older house (w02-13, x ≈ −12.8 to −10.0) is drawn flat. epen-hobbemakade's new cheek lights are not checked against a photo.
+  - kuipers-vlietstraat: no photo of a Veerstraat corner oriel; the bell gables read close to stepped at gallery size.
+  - hoofdweg-kramer: the round parapets on the corner top storeys need a cut in the 3DBAG shell corner. harmoniehof-staal: the second tower door (pand 112467) is held (3DBAG doubles that 3.1 m return 20 cm apart); the drawn door is ~0.7 m left of the photo's. versteeg-*-noord: the court stair shafts need a court-side photo (pano 00186 shows brick).
   - staal-* follow-ups: rounded corner dormer drawn square; curved corner walls are 3DBAG facets; weatherboard laps.
   - berlage-* follow-ups: top-light panes; toothed eaves course; arched top lights in the hoods; shop awnings; the Sperwerlaan canted shop entrance.
-  - versteeg-* follow-ups: white court-side stair shafts at the heads; the head gateway as an open passage; the pavilion's striped awning.
+  - versteeg-* follow-ups: the pavilion's striped awning.
   - dunnebier-* follow-ups: eaves stepping round each chimney; gate scrollwork; three-pane top lights; court balconies; court elevations inferred.
   - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.
-  - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat roof dormers and Maasstraat-side oriels; café lettering.
-  - effen-2-12 (block face beside noorlander-*): recompiling it under today's kit fails the audit (a gable attic-light frame pierces the roof). Fix that, then apply the saved recolour `_pruned-sheets/gap-colours-20261207/effen-2-12-recolour-intent.json` (brick #584b46, roofTint #9c6a50, wallExposure palette).
+  - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat-side oriels; café lettering.
   - Next, by ranked list (unmodelled, checked 2026-12-08): Merkelbach & Karsten 14864, Roodenburgh Theophile de Bockstraat 10024, Van Epen Havikslaan 14228, Gratama Apollolaan 10365, Kuipers Zaanhof 14344, Van der Mey Orteliusstraat 14927, Staal-Kropholler Hoofdweg 14935/14936; large: Boeyinga Vogeldorp 14000 (266 pands), Kramer Haarlemmerweg 14861/14862.
   - More come from the ranked ordekaart list.
-- **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
-- **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.
+- **hoofdweg-kramer:** the shop lettering is missing.
+- **hoofdweg-wijdeveld:** better in-game frames of the no. 397 bay and the row ends are still owed (round 31 drew them; its poses missed).
 - **harmoniehof:**
-  - Staal's tower doors are still not drawn: the fix put a door past the wall outline.
-  - On Staal the windows have no transoms (budget) and one 3.1 m piece has no windows.
+  - On Staal the windows have no transoms (budget).
   - The back gardens are inferred.
 - **van-hallstraat:**
   - The diaper pattern on the stair gables is missing.
@@ -441,20 +448,16 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **epen-bertelman*:** doors follow pand seams, but some photo fronts recess them beside canopies. The chimneys sit at pand centroids.
 - **kuipers-*:**
   - Talmastraat: from above, the slate mansard band reads as a plain slab along most of the front, with attic lights only at the far end. The mansard slope itself is not drawn (3DBAG gives a vertical wall).
-  - Veer: the bell gables are drawn stepped and the corner oriel is flat (gap round 28 did not reach it).
   - Lutmastraat has five openings left out at a 10 cm run seam (`GATE_HOLDOUTS`).
 - **epen-roelof-hartstraat / -hobbemakade / -gerard-terborgstraat:**
   - Pier corbelling is drawn square, not at 45°, and the outside stairs are one sloped prism.
   - The NE tower is the 3DBAG mass only: no veranda or octagonal roof.
-  - Two Roelof Hartstraat oriels are drawn flat (a gap lane could not find them in the w01-7 crop: locate them first).
-  - The Terborgstraat 080–082 oriel is flat: enabling the neighbours' canted oriel fails the openings gate (its lights read hidden behind a wall in the shell there).
 - **Block lod2 bytes:** at 600 triangles the 80 block lod2s still total 1.33 MB (p50 15 KB). Measure what makes up the rest (primitives/materials) before cutting the cap again.
 - **noorlander-*:**
   - Upper sashes are drawn with one bar instead of small panes.
   - No window guards, header arches or anchor rods.
   - The kade corner follows 3DBAG's chamfer, not the rounded corner.
   - Gable windows stand 4–10 cm proud.
-  - The neighbouring block face `effen-2-12` still reads beige under bright orange roofs (see Block complexes in progress).
 - **walenkamp-meeuwenlaan/-mezenstraat/-ganzenweg:**
   - The ground window under the bend pair's second oriel (the 3DBAG facet stands 0.39 m proud).
   - Door panels, top lights and small sash panes are not drawn.
