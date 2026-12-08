@@ -2,6 +2,52 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+        "date": "2026-12-08",
+        "title": "Effen pair beside Noorlander's block",
+        "text": "The two houses at Van Effenstraat 8–10, beside Noorlander's Hasebroekstraat block, now take the block's dark brown brick and muted pantiles instead of red and beige walls under bright orange tiles, and their dormers no longer poke through the roof.",
+        "where": [
+            4.8627,
+            52.3659
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-08-effen-2-12-r1.jpg",
+                "alt": "Before and after at the Van Effenstraat corner: a red and beige pair of houses under bright orange tiles becomes dark brown brick under muted tiles, matching the block",
+                "caption": "Van Effenstraat 8–10, before and after",
+                "guard": {
+                    "target": [
+                        0.4,
+                        0.26,
+                        0.16,
+                        0.44
+                    ],
+                    "reason": "the change is the recoloured pair of houses"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "title": "Baanders' Maasstraat roofs",
+        "text": "On Baanders' Rooseveltlaan block the Maasstraat houses no longer stand under the block's tall mansard: they have their own pitched roof with the broad white eaves and a white four-light dormer each, as in the photos.",
+        "where": [
+            4.8987,
+            52.3433
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-08-baanders-roosevelt-maasstraat.jpg",
+                "alt": "Before and after over the Maasstraat end of the block: a jumble of dark roof blocks becomes one pitched roof with a white eaves line and white dormers",
+                "caption": "Maasstraat, before and after"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-08",
+        "title": "Gateways, bell gables and bays",
+        "text": "Smaller fixes on recent blocks: Versteeg's Willem de Zwijgerlaan gateway is now an open passage through to the court; Kuipers' Vaartstraat block has toothed bell gables and a canted corner oriel on a white corbel; Van Epen's Gerard Terborgstraat fronts have their full-height canted bays laid out from the photos with side lights and white flower-box ledges; Peters' Hesperiden block gains its two-storey bay over the east porch; Kramer's Hoofdweg stair strips now curl out on consoles and Wijdeveld's no. 397 has its glazed bay."
+    },
+    {
       "date": "2026-12-08",
       "title": "Staal's Linnaeusparkweg rows",
       "text": "J.F. Staal's 1925 housing on the Pythagorasstraat, Copernicusstraat and Linnaeusparkweg in Watergraafsmeer now stands as built: two-storey dark red-brown rows under steep pantile roofs with white dormers between zinc cheeks, white boarded ground floors with three doors to each house, white weatherboarded corners and tall chimney stacks.",
