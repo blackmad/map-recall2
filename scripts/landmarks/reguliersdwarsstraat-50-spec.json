@@ -1,0 +1,23 @@
+{
+ "name": "Reguliersdwarsstraat 50",
+ "heightMetres": 19.4,
+ "galleryView": {"yawDeg": 14, "pitchDeg": 14},
+ "bagYear": 1969,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#33363a",
+  "stone": "#e8e6de",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#4a4035",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Reguliersdwarsstraat 50 (Municipal Monument 200736)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Gemeentelijk monument 200736"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-459",
+ "pand": "0363100012570566",
+ "brief": "scripts/landmarks/herengracht-459-brief.md",
+ "signature": [
+  "hg459_double_stoop_portal",
+  "hg459_striped_awnings_cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 13.8,
+   "centre": [4.8897325, 52.3662205],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00504",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg459_double_stoop_portal",
+     "kind": "relief",
+     "where": "Herengracht 459 central bay (s 5.0..8.8)",
+     "approxSizeM": [4.1, 10.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00504",
+     "how": "5-bay brown-brick canal house over grey stone souterrain with twin-stair double stone stoop, wrought-iron handrails and white classical sandstone entrance portal with oval fanlight transom"
+    },
+    {
+     "id": "hg459_striped_awnings_cornice",
+     "kind": "canopy",
+     "where": "Herengracht 459 window heads and roofline (s 0..13.8)",
+     "approxSizeM": [13.8, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00504",
+     "how": "ochre-and-cream sun-awning hoods over the 5-bay multipane sashes and deep bracketed white crowning cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 13.7,
+   "centre": [4.8899095, 52.366337],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002932_pano_0002_000016",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

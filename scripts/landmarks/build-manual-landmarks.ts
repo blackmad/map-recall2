@@ -59,6 +59,17 @@ import {buildKeizersgracht725743} from './keizersgracht-725-743-builder';
 import {buildKeizersgracht711723} from './keizersgracht-711-723-builder';
 import {buildUtrechtsestraat2137} from './utrechtsestraat-21-37-builder';
 import {buildUtrechtsestraat3957} from './utrechtsestraat-39-57-builder';
+import {buildHerengracht459} from './herengracht-459-builder';
+import {buildReguliersdwarsstraat50} from './reguliersdwarsstraat-50-builder';
+import {buildHerengracht515} from './herengracht-515-builder';
+import {buildHerengracht477495} from './herengracht-477-495-builder';
+import {buildKoningsplein1115Herengracht445457} from './koningsplein-11-15-herengracht-445-457-builder';
+import {buildReguliersdwarsstraat2444} from './reguliersdwarsstraat-24-44-builder';
+import {buildReguliersdwarsstraat3349} from './reguliersdwarsstraat-33-49-builder';
+import {buildSingel522528Reguliersdwarsstraat5153} from './singel-522-528-reguliersdwarsstraat-51-53-builder';
+import {buildSingel506520} from './singel-506-520-builder';
+import {buildSingel498504Reguliersdwarsstraat2331} from './singel-498-504-reguliersdwarsstraat-23-31-builder';
+import {buildKoningsplein35Singel480496} from './koningsplein-3-5-singel-480-496-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1810,6 +1821,17 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='keizersgracht-616-630')buildKeizersgracht616630(w,d,helpers);
     else if(id==='keizersgracht-632-648')buildKeizersgracht632648(w,d,helpers);
     else if(id==='kerkstraat-177-199')buildKerkstraat177199(w,d,helpers);
+    else if(id==='herengracht-459')buildHerengracht459(w,d,helpers);
+    else if(id==='reguliersdwarsstraat-50')buildReguliersdwarsstraat50(w,d,helpers);
+    else if(id==='herengracht-515')buildHerengracht515(w,d,helpers);
+    else if(id==='herengracht-477-495')buildHerengracht477495(w,d,helpers);
+    else if(id==='koningsplein-11-15-herengracht-445-457')buildKoningsplein1115Herengracht445457(w,d,helpers);
+    else if(id==='reguliersdwarsstraat-24-44')buildReguliersdwarsstraat2444(w,d,helpers);
+    else if(id==='reguliersdwarsstraat-33-49')buildReguliersdwarsstraat3349(w,d,helpers);
+    else if(id==='singel-522-528-reguliersdwarsstraat-51-53')buildSingel522528Reguliersdwarsstraat5153(w,d,helpers);
+    else if(id==='singel-506-520')buildSingel506520(w,d,helpers);
+    else if(id==='singel-498-504-reguliersdwarsstraat-23-31')buildSingel498504Reguliersdwarsstraat2331(w,d,helpers);
+    else if(id==='koningsplein-3-5-singel-480-496')buildKoningsplein35Singel480496(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

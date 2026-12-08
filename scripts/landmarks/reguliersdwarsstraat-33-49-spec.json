@@ -1,0 +1,23 @@
+{
+ "name": "Reguliersdwarsstraat 33-49 & Sint Jorisstraat 7",
+ "heightMetres": 15.1,
+ "galleryView": {"yawDeg": 193, "pitchDeg": 14},
+ "bagYear": 1700,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#303337",
+  "stone": "#e6e2d6",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Reguliersdwarsstraat 33-49 & Sint Jorisstraat 7",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 4843-4848, 5455"
+ }
+}

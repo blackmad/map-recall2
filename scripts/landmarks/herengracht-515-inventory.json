@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-515",
+ "pand": "0363100012175168",
+ "brief": "scripts/landmarks/herengracht-515-brief.md",
+ "signature": [
+  "hg515_vijzelstraat_balconies_ribbon",
+  "hg507_sandstone_pilaster_pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 29.4,
+   "centre": [4.892763, 52.3655355],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01871",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg515_vijzelstraat_balconies_ribbon",
+     "kind": "colonnade",
+     "where": "Vijzelstraat 24 east frontage (s 0..28.1)",
+     "approxSizeM": [28.1, 21.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01871",
+     "how": "1928 brick-and-stone building with white ground-and-first-floor continuous window band, recessed upper red-brick bays with projecting half-octagonal white-soffit balconies, vertical stair-glass slots and continuous stone parapet"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 15.4,
+   "centre": [4.892283, 52.3654595],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00464",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg507_sandstone_pilaster_pediment",
+     "kind": "relief",
+     "where": "Herengracht 507 classical west wing (s 0..13.4)",
+     "approxSizeM": [15.4, 18.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00464",
+     "how": "5-bay sandstone palace facade with double curved stone stoop and iron handrails, giant Corinthian sandstone pilasters, central arched portal and heavy dentilled cornice pediment"
+    }
+   ]
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 13.3,
+   "centre": [4.8926215, 52.3654155],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00459",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-106",
+   "bearing": 106,
+   "lengthM": 10.6,
+   "centre": [4.8922915, 52.365665],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00461",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 10.6,
+   "centre": [4.892355, 52.3656565],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00468",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-194",
+   "bearing": 194,
+   "lengthM": 9.2,
+   "centre": [4.8924635, 52.3654465],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00461",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-13",
+   "bearing": 13,
+   "lengthM": 4.7,
+   "centre": [4.892406, 52.3656985],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-13",
+   "bearing": 13,
+   "lengthM": 4.7,
+   "centre": [4.8923045, 52.3656145],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-498-504-reguliersdwarsstraat-23-31",
+ "pand": "0363100012168334",
+ "brief": "scripts/landmarks/singel-498-504-reguliersdwarsstraat-23-31-brief.md",
+ "signature": [
+  "sg498_504_canal_gables_cornice",
+  "rd23_31_stepped_bell_gables",
+  "st_joris_108_shopfront_alley"
+ ],
+ "walls": [
+  {
+   "tag": "w01-108",
+   "bearing": 108,
+   "lengthM": 29.6,
+   "centre": [4.890436, 52.366707],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track02_Sphere_00235",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "st_joris_108_shopfront_alley",
+     "kind": "canopy",
+     "where": "Sint Jorisstraat 4-30 and Singel 504 east flank (w01-108 s 0..25.8)",
+     "approxSizeM": [25.8, 18.2],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track02_Sphere_00235",
+     "how": "Sint Jorisstraat shopfronts with stone fascia (#504 corner) and red shop awning beside brick alley houses"
+    }
+   ]
+  },
+  {
+   "tag": "w02-16",
+   "bearing": 16,
+   "lengthM": 17.8,
+   "centre": [4.890364, 52.366867],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001362",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg498_504_canal_gables_cornice",
+     "kind": "crest",
+     "where": "Singel 498-504 canal front (w02-16 s 0..17.5)",
+     "approxSizeM": [17.5, 18.4],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001362",
+     "how": "Singel 504 tall 1916 brick corner, #502A dark charcoal scrolled neck gable, #500A brown-brick sandstone bell gable and #498H cornice"
+    }
+   ]
+  },
+  {"tag": "w03-296", "bearing": 296, "lengthM": 13.4, "centre": [4.8900561, 52.366646], "evidence": "photo", "panoId": "b_20250120_0926_Track29_Sphere_00003", "capturedAt": "2025-01-20", "checked": true, "items": []},
+  {
+   "tag": "w04-196",
+   "bearing": 196,
+   "lengthM": 9.5,
+   "centre": [4.8903048, 52.3665915],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0002_000058",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd23_31_stepped_bell_gables",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 23-31 street row (w04-196 / w08-216)",
+     "approxSizeM": [22.0, 14.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0002_000058",
+     "how": "row of 17th-18th c gable houses (#23 bell gable, #25 dark 1718 cornice, #27 spout gable, #29 dark Easy Times with Juliet rails, #31 1640 stepped gable with white lunchroom shopfront)"
+    }
+   ]
+  },
+  {"tag": "w05-108", "bearing": 108, "lengthM": 7.8, "centre": [4.8902203, 52.3665695], "evidence": "photo", "panoId": "TMX7316010203-002542_pano_0002_000055", "capturedAt": "2022-04-25", "checked": true, "items": []},
+  {"tag": "w06-196", "bearing": 196, "lengthM": 5.7, "centre": [4.8901625, 52.366543], "evidence": "photo", "panoId": "TMX7316010203-002932_pano_0002_000016", "capturedAt": "2023-01-13", "checked": true, "items": []},
+  {"tag": "w07-209", "bearing": 209, "lengthM": 4.4, "centre": [4.8900935, 52.3665595], "evidence": "photo", "panoId": "TMX7316010203-002932_pano_0002_000014", "capturedAt": "2023-01-13", "checked": true, "items": []},
+  {"tag": "w08-216", "bearing": 216, "lengthM": 4.4, "centre": [4.890039, 52.3665805], "evidence": "photo", "panoId": "TMX7316010203-002932_pano_0002_000013", "capturedAt": "2023-01-13", "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
