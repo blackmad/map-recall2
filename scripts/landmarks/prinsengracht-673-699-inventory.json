@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-673-699",
+ "pand": "0363100012174573",
+ "brief": "scripts/landmarks/prinsengracht-673-699-brief.md",
+ "signature": [
+  "pg681-693-seven-provinces-row",
+  "pg697-699-stone-ground-mansions",
+  "pg673-679-canal-houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-316",
+   "bearing": 316,
+   "lengthM": 30.4,
+   "centre": [4.8842733, 52.3657025],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02706",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg681-693-seven-provinces-row",
+     "kind": "relief",
+     "where": "Prinsengracht 681-693 canal facades",
+     "approxSizeM": [38.3, 18.9],
+     "plan": "modelled",
+     "how": "Monumental 1715 Zeven Provincien ensemble alternating charcoal and brown brick with raised stone plinths, stoops, carved Louis XIV door surrounds, neck gables and hoist beams (RM 4372-4377)",
+     "seenIn": "recording_2025-06-16_04-42-37_02706"
+    },
+    {
+     "id": "pg673-679-canal-houses",
+     "kind": "relief",
+     "where": "Prinsengracht 673-679 canal facades",
+     "approxSizeM": [30.4, 19.2],
+     "plan": "modelled",
+     "how": "Tall 1860 mansion #673-675 and 18th-century houses #677-679 with stone plinths, stoops, cornices and gables (RM 4370-4371)",
+     "seenIn": "recording_2025-06-16_04-42-37_02706"
+    }
+   ]
+  },
+  {
+   "tag": "w02-227",
+   "bearing": 227,
+   "lengthM": 19.3,
+   "centre": [4.8844397, 52.3655213],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02699",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg697-699-stone-ground-mansions",
+     "kind": "relief",
+     "where": "Prinsengracht 697-699 canal facades",
+     "approxSizeM": [19.4, 17.1],
+     "plan": "modelled",
+     "how": "Twin 3-bay houses over cream rusticated stone ground storeys with charcoal and brown brick upper facades, window pediments and deep console cornices",
+     "seenIn": "recording_2025-06-16_04-42-37_02699"
+    }
+   ]
+  },
+  {
+   "tag": "w03-47",
+   "bearing": 47,
+   "lengthM": 12.4,
+   "centre": [4.8845232, 52.3655712],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-135",
+   "bearing": 135,
+   "lengthM": 6.9,
+   "centre": [4.8845926, 52.3655312],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

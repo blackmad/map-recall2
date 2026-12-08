@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-28-40",
+ "pand": "0363100012169101",
+ "brief": "scripts/landmarks/kerkstraat-28-40-brief.md",
+ "signature": [
+  "ks34-38-neck-and-bell-gables",
+  "ks32-stepped-gable",
+  "ks28-30-carriage-and-40-stucco"
+ ],
+ "walls": [
+  {
+   "tag": "w01-46",
+   "bearing": 46,
+   "lengthM": 24.5,
+   "centre": [4.8847338, 52.3656649],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00165",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks34-38-neck-and-bell-gables",
+     "kind": "relief",
+     "where": "Kerkstraat 34-38 facades",
+     "approxSizeM": [12.4, 12.8],
+     "plan": "modelled",
+     "how": "Trio of 17th/18th-century 2-bay charcoal houses with white wooden lower fronts, stone stoops, blue shutters on #34, sandstone neck gables (#34, #36) and bell gable (#38) (RM 2883-2885)",
+     "seenIn": "recording_2025-06-16_06-42-40_00165"
+    },
+    {
+     "id": "ks32-stepped-gable",
+     "kind": "relief",
+     "where": "Kerkstraat 32 facade",
+     "approxSizeM": [6.5, 17.7],
+     "plan": "modelled",
+     "how": "Tall 1892 red-brown brick Neo-Renaissance house with stone portal, arched heads and stepped gable (GM 213041)",
+     "seenIn": "recording_2025-06-16_06-42-40_00165"
+    },
+    {
+     "id": "ks28-30-carriage-and-40-stucco",
+     "kind": "relief",
+     "where": "Kerkstraat 28-30 & 40A facades",
+     "approxSizeM": [18.2, 12.3],
+     "plan": "modelled",
+     "how": "#40A pale blue-grey stucco 2-bay house under straight cornice and #28-30 brown brick houses (GM 213040)",
+     "seenIn": "recording_2025-06-16_06-42-40_00165"
+    }
+   ]
+  },
+  {
+   "tag": "w02-316",
+   "bearing": 316,
+   "lengthM": 20.7,
+   "centre": [4.8845985, 52.365799],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-136",
+   "bearing": 136,
+   "lengthM": 8.2,
+   "centre": [4.884775, 52.365609],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-226",
+   "bearing": 226,
+   "lengthM": 8.1,
+   "centre": [4.8845529, 52.3657262],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-227",
+   "bearing": 227,
+   "lengthM": 6.4,
+   "centre": [4.8845779, 52.3656456],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

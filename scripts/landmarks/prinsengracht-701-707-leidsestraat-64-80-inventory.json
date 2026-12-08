@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-701-707-leidsestraat-64-80",
+ "pand": "0363100012169107",
+ "brief": "scripts/landmarks/prinsengracht-701-707-leidsestraat-64-80-brief.md",
+ "signature": [
+  "pg703-705-mederij-magazijnen",
+  "ls64-curved-corner-and-ks42-44",
+  "ls68-80-shopping-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-143",
+   "bearing": 143,
+   "lengthM": 47,
+   "centre": [4.8849257, 52.3653783],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00040",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls68-80-shopping-row",
+     "kind": "relief",
+     "where": "Leidsestraat 64-80 shopping street row",
+     "approxSizeM": [47.1, 19.2],
+     "plan": "modelled",
+     "how": "Mixed 18th- and 20th-century commercial facades: #78 red brick with stone bays, #76 concrete cantilevered shopfront, #70-72 5-bay brown brick over dark shopfront, #68 tall 3-bay brick and #64 white modernist curved corner",
+     "seenIn": "recording_2025-06-16_06-42-40_00040"
+    }
+   ]
+  },
+  {
+   "tag": "w02-227",
+   "bearing": 227,
+   "lengthM": 30.7,
+   "centre": [4.8846477, 52.3653197],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02694",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg703-705-mederij-magazijnen",
+     "kind": "relief",
+     "where": "Prinsengracht 701-707 canal facades",
+     "approxSizeM": [30.6, 18.0],
+     "plan": "modelled",
+     "how": "1905 Mederij Magazijnen brick warehouse (#703-705) with stone frieze, 2nd-floor wrought-iron balcony, recessed top arcade & white dentil eaves, flanked by #701, #705A bell gable (RM 4384) and #707 corner gable (GM 209055)",
+     "seenIn": "recording_2025-06-16_04-42-37_02694"
+    }
+   ]
+  },
+  {
+   "tag": "w03-46",
+   "bearing": 46,
+   "lengthM": 24.4,
+   "centre": [4.8851395, 52.365525],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00169",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls64-curved-corner-and-ks42-44",
+     "kind": "relief",
+     "where": "Kerkstraat 42-44 / Leidsestraat 64 corner",
+     "approxSizeM": [21.8, 17.9],
+     "plan": "modelled",
+     "how": "White gridded modernist corner bay (#64/Kerkstraat 44) with stepped turret, paired with #42 charcoal brick facade and white hotel entrance",
+     "seenIn": "recording_2025-06-16_06-42-40_00169"
+    }
+   ]
+  },
+  {
+   "tag": "w04-318",
+   "bearing": 318,
+   "lengthM": 12.4,
+   "centre": [4.8846394, 52.3654935],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-316",
+   "bearing": 316,
+   "lengthM": 5.1,
+   "centre": [4.8847521, 52.365583],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

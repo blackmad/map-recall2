@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-52-62-kerkstraat-21-39",
+ "pand": "0363100012169104",
+ "brief": "scripts/landmarks/leidsestraat-52-62-kerkstraat-21-39-brief.md",
+ "signature": [
+  "ks23-coach-house",
+  "ks25-charcoal-loft-house",
+  "ks27-39-kerkstraat-row",
+  "ls52-62-shopping-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-226",
+   "bearing": 226,
+   "lengthM": 39.5,
+   "centre": [4.8849894, 52.3658996],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00162",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks23-coach-house",
+     "kind": "relief",
+     "where": "Kerkstraat 23A-23B facade",
+     "approxSizeM": [14.9, 6.7],
+     "plan": "modelled",
+     "how": "Wide 2-storey brown brick coach house with 5 carriage-door bays in white painted surround, cornice and roof dormer (RM 2823)",
+     "seenIn": "recording_2025-06-16_06-42-40_00162"
+    },
+    {
+     "id": "ks25-charcoal-loft-house",
+     "kind": "relief",
+     "where": "Kerkstraat 25 facade",
+     "approxSizeM": [6.2, 13.7],
+     "plan": "modelled",
+     "how": "Tall 4-storey charcoal brick house with ground door canopy, arched 2nd-floor windows, white central loft shutter and hoist beam",
+     "seenIn": "recording_2025-06-16_06-42-40_00162"
+    },
+    {
+     "id": "ks27-39-kerkstraat-row",
+     "kind": "relief",
+     "where": "Kerkstraat 21 & 27-39 facades",
+     "approxSizeM": [45.0, 15.8],
+     "plan": "modelled",
+     "how": "Mixed red-brown and charcoal brick townhouses with shopfronts, #21 gable, #27 console cornice and #35-37 corner bay",
+     "seenIn": "recording_2025-06-16_06-42-40_00162"
+    }
+   ]
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 12.4,
+   "centre": [4.8855795, 52.365694],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00169",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls52-62-shopping-row",
+     "kind": "relief",
+     "where": "Leidsestraat 52-62 shopping row",
+     "approxSizeM": [26.2, 15.8],
+     "plan": "modelled",
+     "how": "Commercial ground shopfronts under variegated red and brown brick upper storeys with white sash windows and cornices (RM 3427, 3430)",
+     "seenIn": "recording_2025-06-16_06-42-40_00169"
+    }
+   ]
+  },
+  {
+   "tag": "w03-135",
+   "bearing": 135,
+   "lengthM": 7.2,
+   "centre": [4.8853555, 52.365611],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00334",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-44",
+   "bearing": 44,
+   "lengthM": 6.3,
+   "centre": [4.8849959, 52.3658362],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

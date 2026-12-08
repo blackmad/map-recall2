@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-476-496",
+ "pand": "0363100012172209",
+ "brief": "scripts/landmarks/keizersgracht-476-496-brief.md",
+ "signature": [
+  "kg486-490-neck-gables",
+  "kg484-496-canal-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 29.8,
+   "centre": [4.8854605, 52.3662155],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track26_Sphere_00014",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg486-490-neck-gables",
+     "kind": "relief",
+     "where": "Keizersgracht 486-490 canal facades",
+     "approxSizeM": [16.5, 16.5],
+     "plan": "modelled",
+     "how": "Dark charcoal canal houses #486, #488 and #490 with stone stoops, iron railings, arched fanlights, sandstone scroll-cheek neck gables and hoist beams (RM 2623-2625)",
+     "seenIn": "b_20250120_0926_Track26_Sphere_00014"
+    },
+    {
+     "id": "kg484-496-canal-row",
+     "kind": "relief",
+     "where": "Keizersgracht 476-484 & 492-496 canal facades",
+     "approxSizeM": [45.0, 18.8],
+     "plan": "modelled",
+     "how": "Variegated charcoal and brown/red brick canal row with stone plinths, stoops, console cornices and gables (RM 2619-2622, GM 208010)",
+     "seenIn": "b_20250120_0926_Track26_Sphere_00014"
+    }
+   ]
+  },
+  {
+   "tag": "w02-314",
+   "bearing": 314,
+   "lengthM": 26.4,
+   "centre": [4.885168, 52.3662205],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-134",
+   "bearing": 134,
+   "lengthM": 22.4,
+   "centre": [4.8855055, 52.3660515],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-224",
+   "bearing": 224,
+   "lengthM": 9.5,
+   "centre": [4.8852818, 52.3660606],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 6.9,
+   "centre": [4.885354, 52.366],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-223",
+   "bearing": 223,
+   "lengthM": 6,
+   "centre": [4.8851055, 52.3661205],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 4.2,
+   "centre": [4.8851918, 52.3661098],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

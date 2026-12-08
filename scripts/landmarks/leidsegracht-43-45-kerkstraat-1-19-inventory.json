@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsegracht-43-45-kerkstraat-1-19",
+ "pand": "0363100012174667",
+ "brief": "scripts/landmarks/leidsegracht-43-45-kerkstraat-1-19-brief.md",
+ "signature": [
+  "ks11-13-carriage-and-oriel",
+  "ks1-white-stucco-porch",
+  "ks7-19-bell-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-226",
+   "bearing": 226,
+   "lengthM": 22.1,
+   "centre": [4.8844634, 52.3661975],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00154",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks11-13-carriage-and-oriel",
+     "kind": "relief",
+     "where": "Kerkstraat 11-13 facade",
+     "approxSizeM": [14.5, 16.3],
+     "plan": "modelled",
+     "how": "Red brick 4-storey house with projecting 1st-floor oriel & heavy white console cornice paired with brown brick carriage house with white door surround, black carriage doors, blue shutters and neck gable",
+     "seenIn": "recording_2025-06-16_06-42-40_00154"
+    },
+    {
+     "id": "ks7-19-bell-gables",
+     "kind": "relief",
+     "where": "Kerkstraat 7-9 & 15-19 facades",
+     "approxSizeM": [22.0, 12.1],
+     "plan": "modelled",
+     "how": "Warm red-brown and charcoal brick 2- and 3-bay townhouses with white wooden lower fronts, stoops and sandstone bell/neck gables (RM 2820-2822)",
+     "seenIn": "recording_2025-06-16_06-42-40_00154"
+    }
+   ]
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 13.4,
+   "centre": [4.8846421, 52.3661276],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-314",
+   "bearing": 314,
+   "lengthM": 8.8,
+   "centre": [4.8842748, 52.3662482],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00147",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks1-white-stucco-porch",
+     "kind": "relief",
+     "where": "Kerkstraat 1-5 & Leidsegracht 43-45 corner",
+     "approxSizeM": [29.6, 13.6],
+     "plan": "modelled",
+     "how": "Leidsegracht 43-45 charcoal corner houses, Kerkstraat 1 bright white stucco facade with projecting stoop porch, and #3-#5 dark charcoal houses under white cornices (RM 2814-2816, 3332, GM 210026)",
+     "seenIn": "recording_2025-06-16_06-42-40_00147"
+    }
+   ]
+  },
+  {
+   "tag": "w04-40",
+   "bearing": 40,
+   "lengthM": 7.5,
+   "centre": [4.8842555, 52.3662705],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-43",
+   "bearing": 43,
+   "lengthM": 7.1,
+   "centre": [4.884359, 52.366289],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-314",
+   "bearing": 314,
+   "lengthM": 6.8,
+   "centre": [4.8842143, 52.3662796],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
