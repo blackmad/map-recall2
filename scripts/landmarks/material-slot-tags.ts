@@ -30,6 +30,21 @@ const BERLAGE_SPREEUWEN_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#5a5654', why: 'palette name only: the flat decks behind the street slopes'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-epen-noord-20261208: J.C. van Epen's 1920 Havikslaan / Zwaluwstraat block (ordekaart 14228, gemeentelijk monument
+ * 200715), one palette for both parts. The 2025-09-04 crops are overcast with a cool cast (brick #685e59-#82786d, soffit #424240
+ * in shade); the brick taken as a warm brown beside Berlage and Van Epen's Spreeuwenpark (#6b564e), the frames white. */
+const EPEN_VOGELBUURT_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5047', why: 'the brown brick in Flemish bond (hav-00 #726854, zw-00 #80796a under the overcast cast; warmer in the aimed thumbnails); #6f5045 read a shade red in the ?engine=own oblique'},
+  greyBrick: {slot: 'brick', measured: '#4f3a33', why: 'the header course over the plinth and the chimney caps, a step darker than the wall'},
+  stone: {slot: 'paint', measured: '#ebeae3', why: 'the white boxed overhang and the white dormers (hav-00, zw-00)'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white outer window and door frames'},
+  red: {slot: 'frame', measured: '#6e2a25', why: 'the red-brown sashes and dormer lights (hav-00, zw-00)'},
+  green: {slot: 'door', measured: '#2f403a', why: 'the dark green doors (hav-00, zw-00)'},
+  copper: {slot: 'roofTile', measured: '#7f4e40', why: 'palette name only: the renewed red pantiles (register 200715; hav-00 sunlit); #93533f read bright orange in the ?engine=own oblique against the brown-red photos'},
+  slate: {slot: 'bitumen', measured: '#4a4a4a', why: 'palette name only: the grey gutters and the flat decks'},
+  blue: {slot: 'paint', measured: '#6f8fa6', why: 'palette name only: the painted board in the old shop window on the Eksterstraat (w08-311)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-leliman-koekoeksplein-20261207: J.H.W. Leliman's Koekoeksplein complex (ordekaart 14247, 1920-21). The 2025-09-04
  * crops are overcast with a cool cast (w04-191 brick piers #70645a-#827467, w01-33 sunlit #8a5a4c); the frames a pale cream-yellow
  * (w04-191 #b7b48f in shade, #e0e4c8 lit), the dormer cheeks and gable boarding mint (w04-191 #b1e1be lit). */
@@ -1069,6 +1084,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'dunnebier-geuzenstraat': DUNNEBIER_TAGS,
   'berlage-nachtegaalstraat': BERLAGE_SPREEUWEN_TAGS,
   'berlage-spreeuwenpark': BERLAGE_SPREEUWEN_TAGS,
+  'epen-havikslaan': EPEN_VOGELBUURT_TAGS,
+  'epen-zwaluwstraat': EPEN_VOGELBUURT_TAGS,
   'hamers-jan-lievensstraat': HAMERS_TAGS,
   'hamers-diamantstraat': HAMERS_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,
