@@ -28,7 +28,6 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-hasebroek-2-46-r1': {white: [230, 234, 235], stripOverDrawn: 0.791},
   'face-bellamydwars-4-12': {white: [166, 168, 154], stripOverDrawn: 0.526},
   'face-bellamyplein-18-38-r1': {white: [196, 207, 197], stripOverDrawn: 0.44},
-  'face-effen-2-12-r1': {white: [179, 171, 163], stripOverDrawn: 0.995},
   'face-heije-41-53-r1': {white: [195, 190, 170], stripOverDrawn: 0.844},
   'face-kate-5-21-r1': {white: [170, 171, 164], stripOverDrawn: 0.62},
   'face-evertsen-91-135': {white: [172, 171, 145], stripOverDrawn: 1},
@@ -229,4 +228,5 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-schuyt-18-34': {white: [185, 175, 151], stripOverDrawn: 1.658},
   'face-helmers-2-10': {white: [200, 204, 202], stripOverDrawn: 1.383},
   'face-lennepkade-1-17': {white: [187, 179, 153], stripOverDrawn: 1.701},
+  'face-effen-2-12-r1': {white: [179, 171, 163], stripOverDrawn: 1},
 };
