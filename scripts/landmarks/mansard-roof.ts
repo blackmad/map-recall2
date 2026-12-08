@@ -34,6 +34,12 @@ export type MansardOpts = {
   minHole?: number;
   /** an outline edge shared with a neighbouring model drawn with the same roof: no slope there */
   isSeam?: (a: number[], b: number[]) => boolean;
+  /**
+   * Surfaces (by index into `mansardShell`'s list) that stay as 3DBAG drew them: not raised, not cut, not in the roof plan (a
+   * lower wing under its own pitched roof beside the block, baanders-roosevelt-maasstraat's Maasstraat houses: eaves 12.7 m,
+   * ridge 18.6 m under the block's 15.6 m mansard). The mansard slopes up from the outline it leaves. Absent: every surface.
+   */
+  keep?: (i: number) => boolean;
 };
 
 type P2 = [number, number];
@@ -147,10 +153,11 @@ export function mansardRoof(plan: MultiPolygon, o: MansardOpts): Surf[] {
  */
 export function mansardShell(surfaces: Surf[], pandOf: number[], o: MansardOpts): {surfaces: Surf[]; pands: number[]} {
   const cut = o.eaves - (o.keepBelow ?? 1.5);
-  const isUpper = (s: Surf) => s.type === 'RoofSurface' && s.rings[0].some(p => p[1] >= cut);
+  const isUpper = (s: Surf, i: number) => s.type === 'RoofSurface' && !o.keep?.(i) && s.rings[0].some(p => p[1] >= cut);
   const out: Surf[] = [], pands: number[] = [];
   surfaces.forEach((s, i) => {
-    if (isUpper(s)) return;
+    if (isUpper(s, i)) return;
+    if (o.keep?.(i)) { out.push(s); pands.push(pandOf[i]); return; }
     if (s.type === 'WallSurface') {
       const r: number[][] = [];
       for (const p of s.rings[0]) {
@@ -164,6 +171,6 @@ export function mansardShell(surfaces: Surf[], pandOf: number[], o: MansardOpts)
     } else out.push(s);
     pands.push(pandOf[i]);
   });
-  const roof = mansardRoof(roofPlan(surfaces.filter(isUpper), o.minHole), o);
+  const roof = mansardRoof(roofPlan(surfaces.filter((s, i) => isUpper(s, i)), o.minHole), o);
   return {surfaces: [...out, ...roof], pands: [...pands, ...roof.map(() => -1)]};
 }

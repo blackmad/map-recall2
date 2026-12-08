@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
-import {slab} from './nearbar-kit';
+import {roofHeightAt, slab} from './nearbar-kit';
 import {band, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {longBand, orielFacetBands, orielFacetLedges, orielFacetWins, roofSlope, type OrielFacetStack, type Win} from './hand-block-kit';
+import {longBand, orielFacetBands, orielFacetLedges, orielFacetWins, roofSlope, stripDormer, type OrielFacetStack, type Win} from './hand-block-kit';
 import {build, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
 import {grounded, partyWall} from './epen-bertelman-builder';
@@ -332,7 +332,7 @@ const seams = (src: unknown): number[][][] => {
  * caps to 12.75 m) stay aside; the corner tower (surfaces over 19.3 m) stays as 3DBAG drew it and its walls are seams too. The
  * Uiterwaardenstraat wing's 12.4-12.9 m walls rise to the common eaves.
  */
-function roofed(src: Shell, seamRings: number[][][]): Shell {
+function roofed(src: Shell, seamRings: number[][][], keepPands?: Set<number>): Shell {
   // The court annex behind Maasstraat (3DBAG: a 8.2-10.3 m roof with ramped walls up to the eaves, which left open seams in the
   // shell, audit holes 34-42 m) is filled to the eaves: it is out of sight from every street and the roof then closes over it.
   const annex = (x: number, z: number) => x > -87 && x < -71.5 && z > 72 && z < 84.2;
@@ -393,7 +393,8 @@ function roofed(src: Shell, seamRings: number[][][]): Shell {
   };
   const isSeam = (a: number[], c: number[]) => segs.some(([p, q]) => near(a[0], a[2], p, q) < 0.3 && near(c[0], c[2], p, q) < 0.3);
   const keep = src.surfaces.map((_, i) => i).filter(i => !tall[i]);
-  const r = mansardShell(keep.map(i => src.surfaces[i]) as never, keep.map(i => pands[i]), {eaves: 15.6, top: 18.4, depth: 2.0, keepBelow: 3.3, isSeam});
+  const r = mansardShell(keep.map(i => src.surfaces[i]) as never, keep.map(i => pands[i]), {eaves: 15.6, top: 18.4, depth: 2.0, keepBelow: 3.3, isSeam,
+    ...(keepPands ? {keep: (j: number) => keepPands.has(pands[keep[j]]) || maasSideOfTower(src.surfaces[keep[j]], pands[keep[j]])} : {})});
   const surfaces = [...r.surfaces as unknown as Shell['surfaces'], ...src.surfaces.filter((_, i) => tall[i])];
   const surfacePand = [...r.pands.map(p => (p < 0 ? pands[keep[0]] : p)), ...pands.filter((_, i) => tall[i])];
   return {...src, surfaces, surfacePand};
@@ -478,13 +479,55 @@ function decorRun(b: BuildingTools, F: FR, e: Run, top: number, oriels: Oriel[])
   const eaves = (t0: number, t1: number) => { const n = Math.max(1, Math.ceil((t1 - t0) / 12)), st = (t1 - t0) / n; for (let i = 0; i < n; i++) band(b, F, t0 + i * st, t0 + (i + 1) * st, H.eaves, top - 0.05, 0.9, 'pink'); };
   if (k === 'unit' && top > 13.5) eaves(-end(0), F.len + end(F.len));
   if (k === 'corner' && top > 13.5) eaves(0.05, F.len - 0.05);
+  // the Maasstraat houses under their own pitched roof: the broad white eaves just over the third-storey windows, a dormer
+  if (k === 'maas' && maasShell && top < 13.5) {
+    for (let t = 0.05; t < F.len - 0.1; t += 12) band(b, F, t, Math.min(F.len - 0.05, t + 12), top - 0.6, top - 0.05, 0.9, 'pink');
+    maasDormer(b, F, maasShell);
+  }
   void runTop;
 }
 
+/**
+ * The Maasstraat houses (Maasstraat 135-151 beside the corner tower) keep 3DBAG's pitched roof (eaves 12.4-12.7 m, ridge
+ * 18.6 m): the 240-deg crops (recording_2025-07-14_11-54-16_01988, _01991) show their white eaves just over the third-storey
+ * windows and a pantile slope with a broad dormer per house, where the block's 15.6 m mansard had stood their walls 3 m too
+ * tall. Their shell is kept for the dormers (`maasShell`).
+ */
+/** The corner tower's pand (index 6) runs on into the first Maasstraat house, whose slope (3DBAG eaves 12.7 m) and front stand
+ * west of x -107 and south of z 58.5 on the complex frame; the tower's own Rooseveltlaan side stays in the mansard. */
+const maasSideOfTower = (sf: {rings: number[][][]}, pand: number) => {
+  if (pand !== 6) return false;
+  const r = sf.rings[0], x = r.reduce((a, p) => a + p[0], 0) / r.length, z = r.reduce((a, p) => a + p[2], 0) / r.length;
+  return x < -107 && z > 58.5;
+};
+const MAAS_HOUSES = new Set(['0363100012101808', '0363100012125360', '0363100012114223', '0363100012088708']);
+let maasShell: Shell | undefined;
 const make = (tag: string, raw: unknown) => (_w: number, _d: number, b: BuildingTools) => {
   const src = grounded(part(raw));
-  build(b, roofed(cutOriels(src, findOriels(src.nativeRings), ORIEL_TOP), seams(raw)), style(tag, raw));
+  const ids = tag === 'q' ? (raw as {complexBagIds: string[]}).complexBagIds : [];
+  const keepPands = ids.length ? new Set(ids.map((id, i) => (MAAS_HOUSES.has(id) ? i : -1)).filter(i => i >= 0)) : undefined;
+  const shell = roofed(cutOriels(src, findOriels(src.nativeRings), ORIEL_TOP), seams(raw), keepPands);
+  maasShell = keepPands ? shell : undefined;
+  build(b, shell, style(tag, raw));
 };
+
+/**
+ * A broad timber dormer on a Maasstraat house's pantile slope (wall 240-8m crop): four white-framed lights in a white front,
+ * cap and cheeks (the photo's grey-blue cheek panel is not drawn: a stone or paint body read its lights as floating frames), centred on the house, standing 0.5 m behind the wall line with its back in the roof.
+ */
+function maasDormer(b: BuildingTools, F: FR, shell: Shell) {
+  const w = Math.min(3.4, F.len - 1.6);
+  if (w < 1.5) return;
+  const s = F.len / 2, out = -0.5;
+  const roofAt = (t: number, o: number) => roofHeightAt(shell.surfaces as never, F.f.origin[0] + F.f.tangent[0] * t + F.f.n[0] * o, F.f.origin[1] + F.f.tangent[1] * t + F.f.n[1] * o);
+  const feet = [s - w / 2, s, s + w / 2].map(t => roofAt(t, out));
+  if (feet.some(y => y === null)) return;
+  const y0 = Math.min(...(feet as number[])) - 0.05, y1 = y0 + 1.55;
+  let depth = 0.6;
+  while (depth < 4 && [s - w / 2, s + w / 2].some(t => (roofAt(t, out - depth) ?? 0) < y1 + 0.2)) depth += 0.1;
+  const lights: Win[] = [{s, w: w - 0.3, y: [y0 + 0.3, y1 - 0.12], o: {depth: 0.1, edge: 0.07, frame: 'frame', cols: 4, bars: [(y1 - y0 - 0.42) * 0.72]}}];
+  stripDormer(b, F, {t0: s - w / 2, t1: s + w / 2, y0, y1, out, depth: +depth.toFixed(2), wall: 'frame', cap: 'frame', cheek: 'frame', lights});
+}
 
 export const BAANDERS_ROOSEVELT_IDS = ['baanders-roosevelt-oost', 'baanders-roosevelt-midden', 'baanders-roosevelt-west', 'baanders-roosevelt-maasstraat'] as const;
 export const buildBaandersRoosevelt = (id: string) => (id === 'baanders-roosevelt-oost' ? make('o', oostSource) : id === 'baanders-roosevelt-midden' ? make('m', middenSource)

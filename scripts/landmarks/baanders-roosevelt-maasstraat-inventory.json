@@ -206,9 +206,9 @@
       3,
       1.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002914_pano_0001_000092",
-     "how": "the pantile slope of the hand roof only; the dormer volumes are not drawn (kit gap: mansardShell takes no dormer on its slope)"
+     "how": "the Maasstraat houses keep 3DBAG's pitched roof (mansardShell keep: eaves 12.7 m under the broad white eaves, not the block's 15.6 m mansard); one broad white dormer of four lights per house on that slope (maasDormer; recording_2025-07-14_11-54-16_01988). Its grey-blue cheek panel is drawn white"
     }
    ]
   },

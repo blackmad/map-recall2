@@ -303,6 +303,27 @@ test('mansardShell: one roof at one eaves over the upper shards, low roofs kept,
   assert.equal(r.pands.length, r.surfaces.length);
 });
 
+test('mansardShell keep: kept surfaces stay as drawn and out of the plan; absent keep is the old roof', () => {
+  const box = boxSrc().surfaces as unknown as {type: string; rings: number[][][]}[];
+  // a lower wing beside the block under its own pitched roof (eaves 7.2, ridge 9.9): walls and roof kept
+  const wing = [
+    {type: 'WallSurface', rings: [[[12, 0, 0], [16, 0, 0], [16, 7.2, 0], [12, 7.2, 0]]]},
+    {type: 'RoofSurface', rings: [[[12, 7.2, 0], [16, 7.2, 0], [16, 9.9, 3], [12, 9.9, 3]]]},
+    {type: 'RoofSurface', rings: [[[12, 9.9, 3], [16, 9.9, 3], [16, 7.2, 6], [12, 7.2, 6]]]},
+  ];
+  const all = [...box, ...wing], n = box.length;
+  const plain = mansardShell(all, all.map(() => 0), {eaves: 8.5, top: 10, depth: 1.5});
+  const same = mansardShell(all, all.map(() => 0), {eaves: 8.5, top: 10, depth: 1.5, keep: () => false});
+  assert.deepEqual(same, plain);
+  const k = mansardShell(all, all.map((_, i) => i), {eaves: 8.5, top: 10, depth: 1.5, keep: i => i >= n});
+  for (const w of wing) assert.ok(k.surfaces.some(s => JSON.stringify(s) === JSON.stringify(w)), 'a kept surface is passed through unchanged');
+  assert.deepEqual(k.pands.filter(p => p >= n), [n, n + 1, n + 2]);
+  // the mansard covers the block's 72 m2 only (the wing's 24 m2 stay out of the plan)
+  const upper = k.surfaces.filter((s, i) => s.type === 'RoofSurface' && k.pands[i] === -1);
+  const planArea = upper.reduce((a, s) => { const [p, q, t] = s.rings[0]; return a + Math.abs((q[0] - p[0]) * (t[2] - p[2]) - (t[0] - p[0]) * (q[2] - p[2])) / 2; }, 0);
+  assert.ok(Math.abs(planArea - 72) < 0.01, `plan ${planArea}`);
+});
+
 test('a chevron-ended light keeps its upright sides however narrow (hexOutline turns it into a diamond)', () => {
   const pts = chevronOutline(0.62, 1.25, 0.3);
   assert.equal(pts.length, 6);
