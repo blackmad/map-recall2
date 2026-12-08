@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-662-670",
+ "pand": "0363100012175159",
+ "brief": "scripts/landmarks/keizersgracht-662-670-brief.md",
+ "signature": [
+  "k662-double-stoop-balcony",
+  "k670-curved-pediment-hoist",
+  "k662-souterrain"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 33,
+   "centre": [
+    4.8928289,
+    52.3635665
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002976_pano_0002_000326",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "k662-double-stoop-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 662-664 central doorway and balcony",
+     "approxSizeM": [
+      7,
+      8.5
+     ],
+     "plan": "modelled",
+     "how": "Double-flight stone stoop with iron balustrade, sandstone portal, overhanging balcony on consoles, and deep console cornice",
+     "seenIn": "TMX7316010203-002976_pano_0002_000326",
+     "note": "RM 2692-2693 6-bay dark charcoal mansion"
+    },
+    {
+     "id": "k662-souterrain",
+     "kind": "other",
+     "where": "Keizersgracht 662-664 grey stone souterrain",
+     "approxSizeM": [
+      22,
+      3.2
+     ],
+     "plan": "modelled",
+     "how": "Grey stone souterrain band with basement windows and iron rail guards",
+     "seenIn": "TMX7316010203-002976_pano_0002_000326",
+     "note": "Stone souterrain"
+    },
+    {
+     "id": "k670-curved-pediment-hoist",
+     "kind": "crest",
+     "where": "Keizersgracht 670 roofline and stoop",
+     "approxSizeM": [
+      6.5,
+      18.5
+     ],
+     "plan": "modelled",
+     "how": "Dark-brown brick 3-bay house with stone stoop, arched portal, carved white semicircular pediment crest, and hoist beam",
+     "seenIn": "TMX7316010203-002976_pano_0002_000326",
+     "note": "RM 2694"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 27.9,
+   "centre": [
+    4.893022,
+    52.3634115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00804",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 24.7,
+   "centre": [
+    4.8928005,
+    52.3633125
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000764",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-282",
+   "bearing": 282,
+   "lengthM": 5.6,
+   "centre": [
+    4.8926315,
+    52.3633605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00343",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

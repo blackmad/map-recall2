@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-196-202",
+ "pand": "0363100012167564",
+ "brief": "scripts/landmarks/kerkstraat-196-202-brief.md",
+ "signature": [
+  "k200-corrugated-wedge",
+  "k196-198-twin-neck-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 12.7,
+   "centre": [
+    4.890523,
+    52.3630975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00334",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k196-198-twin-neck-gables",
+     "kind": "gable-stone",
+     "where": "Kerkstraat 196-198 north street fronts",
+     "approxSizeM": [
+      8,
+      13
+     ],
+     "plan": "modelled",
+     "how": "Twin brown brick 2-bay houses with shared stone stoop, twin doors, and scrolled brick neck gables with hoist beams",
+     "seenIn": "recording_2025-06-16_06-21-55_00334",
+     "note": "RM 2914-2915"
+    }
+   ]
+  },
+  {
+   "tag": "w02-102",
+   "bearing": 102,
+   "lengthM": 10.8,
+   "centre": [
+    4.8905976,
+    52.3630375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00329",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k200-corrugated-wedge",
+     "kind": "relief",
+     "where": "Kerkstraat 200-202 street front",
+     "approxSizeM": [
+      6.5,
+      10.6
+     ],
+     "plan": "modelled",
+     "how": "Pale blue-grey ribbed metal cladding with cantilevered diagonal wedge, deep square punched openings, and dark garage shutter",
+     "seenIn": "recording_2025-06-16_06-21-55_00329",
+     "note": "RM 2916-2917 modern infill"
+    }
+   ]
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 8.4,
+   "centre": [
+    4.8904575,
+    52.363002
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

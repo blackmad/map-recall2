@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-309-317-reguliersgracht-62-68",
+ "pand": "0363100012179942",
+ "brief": "scripts/landmarks/kerkstraat-309-317-reguliersgracht-62-68-brief.md",
+ "signature": [
+  "rg68-curved-corner",
+  "rg64-stone-portal",
+  "k315-317-cornice",
+  "k309-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-87",
+   "bearing": 87,
+   "lengthM": 18.8,
+   "centre": [
+    4.8957815,
+    52.3625745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02018",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg64-stone-portal",
+     "kind": "colonnade",
+     "where": "Reguliersgracht 62-66 canal front",
+     "approxSizeM": [
+      14,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "Red-brown brick facades with grey stone plinths, stone window bands, white keystones, and curved gable trims",
+     "seenIn": "recording_2025-06-19_03-28-47_02018",
+     "note": "Canal-facing 17th-18th c. townhouses"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 15.5,
+   "centre": [
+    4.895665,
+    52.3625005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01209",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg68-curved-corner",
+     "kind": "other",
+     "where": "Reguliersgracht 68 curved corner to Kerkstraat 317",
+     "approxSizeM": [
+      15.5,
+      13.7
+     ],
+     "plan": "modelled",
+     "how": "Faceted curved dark charcoal brick corner over souterrain with continuous white cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_01209",
+     "note": "RM 4934 curved corner building"
+    },
+    {
+     "id": "k315-317-cornice",
+     "kind": "balcony-ironwork",
+     "where": "Kerkstraat 315-317 upper bays",
+     "approxSizeM": [
+      7.5,
+      11.5
+     ],
+     "plan": "modelled",
+     "how": "Dark brick facade with wrought-iron window guards, stoop, and white eaves cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_01209",
+     "note": "Kerkstraat 315-317"
+    }
+   ]
+  },
+  {
+   "tag": "w03-358",
+   "bearing": 358,
+   "lengthM": 7.4,
+   "centre": [
+    4.8955745,
+    52.3625755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01198",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 5.8,
+   "centre": [
+    4.895511,
+    52.3625485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01215",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-178",
+   "bearing": 178,
+   "lengthM": 4.6,
+   "centre": [
+    4.895618,
+    52.362592
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01209",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-282",
+   "bearing": 282,
+   "lengthM": 4.2,
+   "centre": [
+    4.8955605,
+    52.3625345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01214",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k309-shopfront",
+     "kind": "other",
+     "where": "Kerkstraat 309-311 ground floor",
+     "approxSizeM": [
+      11,
+      3.8
+     ],
+     "plan": "modelled",
+     "how": "Cream-white timber multi-pane shopfront beneath brown brick upper bays and cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_01214",
+     "note": "Kerkstraat 309-311 shopfront"
+    }
+   ]
+  },
+  {
+   "tag": "w07-179",
+   "bearing": 179,
+   "lengthM": 4.2,
+   "centre": [
+    4.8955995,
+    52.3626335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01209",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-103",
+   "bearing": 103,
+   "lengthM": 4.1,
+   "centre": [
+    4.8955605,
+    52.362535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01205",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

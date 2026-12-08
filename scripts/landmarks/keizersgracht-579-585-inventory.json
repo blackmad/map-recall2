@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-579-585",
+ "pand": "0363100012176758",
+ "brief": "scripts/landmarks/keizersgracht-579-585-brief.md",
+ "signature": [
+  "k579-expressionist-mullions",
+  "k579-wrought-grilles",
+  "k583-585-canal-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 47.5,
+   "centre": [
+    4.8915052,
+    52.364201
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00077",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k579-expressionist-mullions",
+     "kind": "window-shape",
+     "where": "Keizersgracht 579 curved expressionist brick front",
+     "approxSizeM": [
+      25,
+      18.2
+     ],
+     "plan": "modelled",
+     "how": "Curved red-brown brick facade with buff sandstone plinth, monumental stone window mullions/transoms, and attic ribbon frieze",
+     "seenIn": "b_20241203_0939_Track03_Sphere_00077",
+     "note": "RM 2386 1919 expressionist office"
+    },
+    {
+     "id": "k579-wrought-grilles",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 579 ground-floor window bays",
+     "approxSizeM": [
+      15,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "Dark wrought-iron window bars across ground-floor sandstone window openings",
+     "seenIn": "b_20241203_0939_Track03_Sphere_00077",
+     "note": "Ground security grilles"
+    },
+    {
+     "id": "k583-585-canal-front",
+     "kind": "other",
+     "where": "Keizersgracht 583-585 east canal front",
+     "approxSizeM": [
+      17.5,
+      16
+     ],
+     "plan": "modelled",
+     "how": "Classic brown-brick canal facade with stone plinth, white sash grid, stoop, and crowning cornice",
+     "seenIn": "b_20241203_0939_Track03_Sphere_00077",
+     "note": "Keizersgracht 583-585"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 35.2,
+   "centre": [
+    4.8915091,
+    52.364467
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 12.6,
+   "centre": [
+    4.8918776,
+    52.3643597
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00361",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 4.7,
+   "centre": [
+    4.891864,
+    52.3644195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

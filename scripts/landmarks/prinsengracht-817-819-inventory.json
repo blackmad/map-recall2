@@ -1,0 +1,130 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-817-819",
+ "pand": "0363100012247679",
+ "brief": "scripts/landmarks/prinsengracht-817-819-brief.md",
+ "signature": [
+  "p817-charcoal-canal-front",
+  "p817-white-plinth"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 16.9,
+   "centre": [
+    4.8888205,
+    52.363112
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00358",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 10.6,
+   "centre": [
+    4.8887515,
+    52.3630345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 7.2,
+   "centre": [
+    4.8888195,
+    52.3630745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 5.7,
+   "centre": [
+    4.8886946,
+    52.3629935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02613",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p817-charcoal-canal-front",
+     "kind": "other",
+     "where": "Prinsengracht 817-819 south canal front",
+     "approxSizeM": [
+      5.7,
+      8.7
+     ],
+     "plan": "modelled",
+     "how": "Dark charcoal 2-bay facade with white multi-pane sashes and cornice",
+     "seenIn": "recording_2025-06-16_04-42-37_02613",
+     "note": "1747 tucked canal house"
+    },
+    {
+     "id": "p817-white-plinth",
+     "kind": "other",
+     "where": "Prinsengracht 817-819 ground floor",
+     "approxSizeM": [
+      5.7,
+      2.4
+     ],
+     "plan": "modelled",
+     "how": "White painted basement/ground-floor band with low multi-pane windows",
+     "seenIn": "recording_2025-06-16_04-42-37_02613",
+     "note": "Ground band"
+    }
+   ]
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 5.1,
+   "centre": [
+    4.888934,
+    52.3630735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-192",
+   "bearing": 192,
+   "lengthM": 4,
+   "centre": [
+    4.888897,
+    52.3630545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

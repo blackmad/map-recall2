@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-478-480",
+ "pand": "0363100012167959",
+ "brief": "scripts/landmarks/herengracht-478-480-brief.md",
+ "signature": [
+  "h480-curved-stoop-balcony",
+  "h478-central-risalit-attic",
+  "h480-console-frieze"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 27.9,
+   "centre": [
+    4.8918755,
+    52.3649685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00433",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-12",
+   "bearing": 12,
+   "lengthM": 14.9,
+   "centre": [
+    4.892027,
+    52.365077
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00441",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h480-curved-stoop-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 480 central bay",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "modelled",
+     "how": "Curved double-flight stone stoop with iron railings, white classical portal, arched fanlight, and 2nd-floor balcony window with volute cheeks and crest",
+     "seenIn": "recording_2025-06-16_06-42-40_00441",
+     "note": "RM 1868"
+    },
+    {
+     "id": "h480-console-frieze",
+     "kind": "relief",
+     "where": "Herengracht 480 upper entablature",
+     "approxSizeM": [
+      14.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "Attic frieze windows flanked by six deep carved white console brackets and crowning cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_00441",
+     "note": "RM 1868 attic cornice"
+    },
+    {
+     "id": "h478-central-risalit-attic",
+     "kind": "relief",
+     "where": "Herengracht 478 canal front",
+     "approxSizeM": [
+      14.9,
+      18.8
+     ],
+     "plan": "modelled",
+     "how": "Dark brown brick 5-bay facade with corner pilasters, rusticated stone plinth, central stoop, ornate arched portal, and attic parapet",
+     "seenIn": "recording_2025-06-16_06-42-40_00441",
+     "note": "RM 1867"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 9.8,
+   "centre": [
+    4.891868,
+    52.364886
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00937",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 6.4,
+   "centre": [
+    4.892007,
+    52.364851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

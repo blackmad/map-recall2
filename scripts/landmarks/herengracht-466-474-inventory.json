@@ -1,0 +1,159 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-466-474",
+ "pand": "0363100012176763",
+ "brief": "scripts/landmarks/herengracht-466-474-brief.md",
+ "signature": [
+  "h466-sandstone-pediment",
+  "h468-white-portico",
+  "h472-festoon-stoop",
+  "h474-ornate-crest",
+  "h466-spiegelstraat-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 34.8,
+   "centre": [
+    4.8907039,
+    52.3652533
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00422",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h466-sandstone-pediment",
+     "kind": "relief",
+     "where": "Herengracht 466 canal front",
+     "approxSizeM": [
+      18.5,
+      19.3
+     ],
+     "plan": "modelled",
+     "how": "Buff sandstone 6-bay facade with rusticated plinth, wrought-iron grilles, 4-bay central risalit, and grand triangular pediment",
+     "seenIn": "recording_2025-06-16_06-42-40_00422",
+     "note": "RM 1861 Gouden Bocht corner palace"
+    },
+    {
+     "id": "h468-white-portico",
+     "kind": "colonnade",
+     "where": "Herengracht 468 canal front",
+     "approxSizeM": [
+      14.6,
+      18.8
+     ],
+     "plan": "modelled",
+     "how": "White stucco 5-bay facade over grey rusticated plinth with central pilastered doorway, segmental pediments, and 6-console cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_00422",
+     "note": "RM 1862"
+    },
+    {
+     "id": "h472-festoon-stoop",
+     "kind": "relief",
+     "where": "Herengracht 470-472 canal front",
+     "approxSizeM": [
+      22.6,
+      18.5
+     ],
+     "plan": "modelled",
+     "how": "Dark brown brick 5-bay mansion (#472) with double stone stoop, Ionic doorway, carved stone festoons, and 3-bay #470 beside it",
+     "seenIn": "recording_2025-06-16_06-42-40_00422",
+     "note": "RM 1863-1864"
+    },
+    {
+     "id": "h474-ornate-crest",
+     "kind": "crest",
+     "where": "Herengracht 474 canal front",
+     "approxSizeM": [
+      7.5,
+      19.6
+     ],
+     "plan": "modelled",
+     "how": "Dark brown brick 3-bay house with white sandstone central doorway, pedimented window surround, and rooftop crest",
+     "seenIn": "recording_2025-06-16_06-42-40_00422",
+     "note": "RM 1865"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 27,
+   "centre": [
+    4.8909098,
+    52.3651002
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00431",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-299",
+   "bearing": 299,
+   "lengthM": 17.4,
+   "centre": [
+    4.890354,
+    52.3652085
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00907",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h466-spiegelstraat-wing",
+     "kind": "colonnade",
+     "where": "Nieuwe Spiegelstraat 1 west flank of #466",
+     "approxSizeM": [
+      17.4,
+      16.5
+     ],
+     "plan": "modelled",
+     "how": "Sandstone corner pavilion and red-brown brick street wing over sandstone ground colonnade",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00907",
+     "note": "Nieuwe Spiegelstraat corner"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 14.9,
+   "centre": [
+    4.8905596,
+    52.3650496
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-108",
+   "bearing": 108,
+   "lengthM": 5.3,
+   "centre": [
+    4.8906942,
+    52.3650293
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

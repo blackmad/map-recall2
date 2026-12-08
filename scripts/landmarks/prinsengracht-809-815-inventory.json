@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-809-815",
+ "pand": "0363100012177625",
+ "brief": "scripts/landmarks/prinsengracht-809-815-brief.md",
+ "signature": [
+  "p811-pilaster-bay",
+  "p809-white-shopfront",
+  "p813-815-canal-stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 9.8,
+   "centre": [
+    4.888684,
+    52.362842
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02609",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 9.3,
+   "centre": [
+    4.8884275,
+    52.3628315
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00194",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "p809-white-shopfront",
+     "kind": "other",
+     "where": "Prinsengracht 809 canal front",
+     "approxSizeM": [
+      4,
+      13.1
+     ],
+     "plan": "modelled",
+     "how": "Brown brick 2-bay house over white multi-pane shopfront with oval fanlight, lantern, and roof dormer",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00194",
+     "note": "RM 4410"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 8.9,
+   "centre": [
+    4.8885081,
+    52.3628612
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02611",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-282",
+   "bearing": 282,
+   "lengthM": 8.9,
+   "centre": [
+    4.8885086,
+    52.3628612
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00250",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 6.4,
+   "centre": [
+    4.8885408,
+    52.3628161
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02614",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p811-pilaster-bay",
+     "kind": "colonnade",
+     "where": "Prinsengracht 811 canal front",
+     "approxSizeM": [
+      4.9,
+      11.8
+     ],
+     "plan": "modelled",
+     "how": "Red-brown brick 3-bay facade divided by brick pilaster strips over pale stone shopfront with arched dormer",
+     "seenIn": "recording_2025-06-16_04-42-37_02614",
+     "note": "3-bay pilaster house"
+    },
+    {
+     "id": "p813-815-canal-stoops",
+     "kind": "other",
+     "where": "Prinsengracht 813-815 canal front",
+     "approxSizeM": [
+      8.8,
+      12.1
+     ],
+     "plan": "modelled",
+     "how": "Dark charcoal 2-bay canal houses with stone stoops, white surrounds, and cornices",
+     "seenIn": "recording_2025-06-16_04-42-37_02614",
+     "note": "RM 4411-4412"
+    }
+   ]
+  },
+  {
+   "tag": "w06-102",
+   "bearing": 102,
+   "lengthM": 6.1,
+   "centre": [
+    4.8886665,
+    52.362917
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02608",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
