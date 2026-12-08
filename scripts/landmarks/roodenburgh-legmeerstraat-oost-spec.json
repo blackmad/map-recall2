@@ -1,0 +1,33 @@
+{
+ "id": "roodenburgh-legmeerstraat-oost",
+ "name": "Roodenburgh housing, Legmeerstraat 1-37 (odd) with the heads Theophile de Bockstraat 5-9 and Legmeerplein 1-5",
+ "heightMetres": 17,
+ "bagYear": 1931,
+ "galleryView": {
+  "theta": 2.5,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 10024 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, J.R. Roodenburgh 1931; gemeentelijk monument 222006), the eastern C: Legmeerstraat 1-37 with Theophile de Bockstraat 5-9 and Legmeerplein 1-5 (25 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 50 panden of the complex into scripts/landmarks/roodenburgh-legmeerstraat-oost-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/roodenburgh-legmeerstraat-oost-brief.md and scripts/landmarks/roodenburgh-legmeerstraat-oost-inventory.json, and the municipal monument register text (222006).",
+ "materialOverrides": {
+  "brick": "#7a5045",
+  "frame": "#e8e6dc",
+  "concrete": "#d0cfc8",
+  "stone": "#9a9893",
+  "green": "#7a4a2c",
+  "bronze": "#23262a",
+  "pink": "#ecebe4",
+  "slate": "#4b4a48",
+  "ochre": "#474b50",
+  "blue": "#6e4a33",
+  "glass": "#3b4448",
+  "dark": "#2a2826"
+ },
+ "attribution": {
+  "title": "Legmeerstraat housing (J.R. Roodenburgh, 1931-32, gemeentelijk monument 222006): the eastern C: Legmeerstraat 1-37 with Theophile de Bockstraat 5-9 and Legmeerplein 1-5 (25 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): red-brown brick in three storeys under a pantile mansard along the Legmeerstraat and four under broad white eaves on the corner wings, portieken under pointed brick arches, full-height pilaster strips, French balconies flanked by brick-parapet balconies, stone bands in the ground storey, risalit gables. Read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "toolchain": "a96700a51e44c0bb4533a1b788e0952b709e038d26714a75548029e230ee330c",
+  "toolchain": "1180dbf13df036bb57784af3483bbe330ad58b2fcd4a3d8ff77dee4ef3bbe100",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -582,6 +582,8 @@
     "ronde-lutherse-kerk": "7fa0851b4e0c22485a00dda599288fe1bd03355910d7561635d1cb85a0fe836a",
     "roode-bioscoop": "4751a93cbd632f3b814a0caf33514eb47cea75f6bb9e2a1431e77df154ec1c6f",
     "roode-leeuw-damrak": "e093f2728df5dd99f726bc7db92988ba4e408e7d94bf0b180cdf6d46989d7e6b",
+    "roodenburgh-legmeerstraat-oost": "31ff950ed79c441e3d3dbf841849308d431b935b93a0c1fac695ea340639f5c4",
+    "roodenburgh-legmeerstraat-west": "06d007448663c74ec46d5a86cb823b15f73ebd643f2438548e091744aed6dc16",
     "room-mate-aitana": "74a3230354712b7091582371e5a6ad0e6e153ff981b23b12d6a55df207eefc5b",
     "royal-theater-carre": "3a246904062eb11f75274a85fd441e9c27f798ae8bbeb990385bbe0bb83ab478",
     "sameplace": "1a72980fbb7d7fac75abf09d97625ec7469302e1eb32e7518af1846840fb61be",
