@@ -160,3 +160,10 @@ test('band twin: the tent is a partition of unity at the pixel pitch (a thin bar
   }
   assert.equal(coverTent(0, -100, 100, 1), 1);
 });
+
+test('recess depth: windowSdf shades inner overhang, jambs, sash bar drop and frame rail bevel without reserved words', () => {
+  for (const sym of ['headShade', 'jambShade', 'barShade', 'fTop', 'fBot']) assert.ok(WINDOW_SDF_GLSL.includes(sym), `missing ${sym}`);
+  for (const kw of ['half', 'input', 'output', 'filter', 'sample', 'active']) {
+    assert.ok(!new RegExp(`\\b${kw}\\b`).test(WINDOW_SDF_GLSL), `GLSL reserved word ${kw}`);
+  }
+});

@@ -119,14 +119,59 @@ export function isDrawable(source: CanvasImageSource): boolean {
   return true;
 }
 
-function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth'): void {
+const SMOOTH_TILE_PX = 104;
+let smoothTile: HTMLCanvasElement | null = null;
+function smoothGrainTile(): HTMLCanvasElement | null {
+  if (smoothTile && smoothTile.width > 0) return smoothTile;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas'); c.width = c.height = SMOOTH_TILE_PX;
+  const g = c.getContext?.('2d');
+  if (!g || typeof g.createImageData !== 'function' || typeof g.putImageData !== 'function') return null;
+  const img = g.createImageData(SMOOTH_TILE_PX, SMOOTH_TILE_PX);
+  if (!img?.data) return null;
+  const d = img.data;
+  for (let y = 0; y < SMOOTH_TILE_PX; y++) {
+    for (let x = 0; x < SMOOTH_TILE_PX; x++) {
+      // Multi-scale deterministic plaster/precast mineral variation centered around ~244 (R >= G >= B).
+      const fx = Math.floor(x / 2), fy = Math.floor(y / 2);
+      const h1 = Math.imul(fx * 374761393 + fy * 668265263, 1274126177) >>> 24;
+      const h2 = Math.imul(x * 1597334677 + y * 3812015801, 2246822519) >>> 24;
+      const wave = Math.round(Math.sin(x * Math.PI * 2 / SMOOTH_TILE_PX) * 2 + Math.cos(y * Math.PI * 4 / SMOOTH_TILE_PX) * 2);
+      const v = Math.max(216, Math.min(255, 244 + ((h1 - 128) >> 4) + ((h2 - 128) >> 5) + wave));
+      const o = (y * SMOOTH_TILE_PX + x) * 4;
+      d[o] = v; d[o + 1] = Math.max(214, v - 1); d[o + 2] = Math.max(210, v - 4); d[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  smoothTile = c;
+  return c;
+}
+
+function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth', bare = false): void {
   const { ctx } = p;
   if (p.pass === 'mask') { p.fill('wall', ''); ctx.fillRect(0, 0, w, h); return; }
   const smooth = material === 'smooth' || archetype === 'modern' && material !== 'brick';
   if (smooth || !isDrawable(brick)) {
+    if (smooth) {
+      const tile = smoothGrainTile();
+      if (tile) { for (let y = 0; y < h; y += SMOOTH_TILE_PX) for (let x = 0; x < w; x += SMOOTH_TILE_PX) ctx.drawImage(tile, x, y); }
+      else { ctx.fillStyle = '#f4f3ef'; ctx.fillRect(0, 0, w, h); }
+      ctx.lineWidth = 2;
+      for (let x = 130; x < w; x += 130) {
+        ctx.strokeStyle = 'rgba(0,0,0,0.09)'; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 1.5, 0); ctx.lineTo(x + 1.5, h); ctx.stroke();
+        ctx.lineWidth = 2;
+      }
+      if (archetype === 'modern' && !bare) {
+        ctx.fillStyle = 'rgba(0,0,0,0.10)'; ctx.fillRect(0, 0, w, 2);
+        const sg = ctx.createLinearGradient(0, 2, 0, 14);
+        sg.addColorStop(0, 'rgba(0,0,0,0.06)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sg; ctx.fillRect(0, 2, w, 12);
+      }
+      return;
+    }
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = smooth ? 'rgba(0,0,0,0.05)' : 'rgba(60,30,20,0.16)'; ctx.lineWidth = 2;
-    if (smooth) { for (let x = 130; x < w; x += 130) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); } return; }
+    ctx.strokeStyle = 'rgba(60,30,20,0.16)'; ctx.lineWidth = 2;
     for (let row = 0, y = 6; y < h; y += 14, row++) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       for (let x = (row % 2) * 24; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 14); ctx.stroke(); }
@@ -172,7 +217,24 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (v.lintel === 'arch' || (v.lintel === undefined && shape === 'arch')) { ctx.beginPath(); ctx.ellipse(x + w / 2, y + 2, w / 2 + (restrained ? 5 : 12), restrained ? 12 : 30, 0, Math.PI, 0); ctx.fill(); }
     else { p.rr(x - (restrained ? 4 : 12), y - (restrained ? 12 : 32), w + (restrained ? 8 : 24), restrained ? 8 : 26, 1); ctx.fill();
       p.shade(() => { if (!restrained) { ctx.strokeStyle = 'rgba(80,58,44,0.7)'; ctx.lineWidth = 2; for (let bx = x - 10; bx < x + w + 12; bx += 10) { ctx.beginPath(); ctx.moveTo(bx, y - 32); ctx.lineTo(bx, y - 6); ctx.stroke(); } } }); }
-    p.fill('ink', stone); p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, 1); ctx.fill();
+    const sx = x - (restrained ? 4 : 10), sy = y + h + 2, sw = w + (restrained ? 8 : 20), sh = restrained ? 5 : 12;
+    p.fill('ink', stone); p.rr(sx, sy, sw, sh, 1); ctx.fill();
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(255,252,244,0.32)'; ctx.fillRect(sx + 1, sy, sw - 2, 1.5);
+      const drop = restrained ? 7 : 11;
+      const sg = ctx.createLinearGradient(0, sy + sh, 0, sy + sh + drop);
+      sg.addColorStop(0, 'rgba(18,14,12,0.36)'); sg.addColorStop(1, 'rgba(18,14,12,0)');
+      ctx.fillStyle = sg; ctx.fillRect(sx + 1, sy + sh, sw - 2, drop);
+    });
+  } else if (v.family !== 'ribbon' && v.family !== 'curtain' && v.facadeAssembly !== 'french-balcony' && v.facadeAssembly !== 'balcony-band' && !v.groundAssembly) {
+    const sx = x - 3, sy = y + h + 1, sw = w + 6, sh = 4;
+    p.fill('ink', '#c4bfb5'); p.rr(sx, sy, sw, sh, 1); ctx.fill();
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(255,252,246,0.30)'; ctx.fillRect(sx + 1, sy, sw - 2, 1);
+      const sg = ctx.createLinearGradient(0, sy + sh, 0, sy + sh + 8);
+      sg.addColorStop(0, 'rgba(18,14,12,0.32)'); sg.addColorStop(1, 'rgba(18,14,12,0)');
+      ctx.fillStyle = sg; ctx.fillRect(sx + 1, sy + sh, sw - 2, 8);
+    });
   }
   // Alternating pale masonry blocks sit outside the rectangular glazing, not in it.
   if (v.paleAccents && !v.entranceAssembly) {
@@ -195,12 +257,28 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   ctx.fill();
   const m = restrained ? 5 : v.paleAccents ? 13 : 9;
   p.shade(() => {
+    ctx.save();
     const g = ctx.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, GLASS_STOPS[0]); g.addColorStop(0.55, GLASS_STOPS[1]); g.addColorStop(1, GLASS_STOPS[2]);
     ctx.fillStyle = g;
-    if (shape === 'segmental') { segmentalPath(ctx,x+m,y+m,w-2*m,h-2*m,headRise); ctx.fill(); }
-    else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x + m, y + h - m); ctx.lineTo(x + m, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2 - m, Math.PI, 0); ctx.lineTo(x + w - m, y + h - m); ctx.closePath(); ctx.fill(); }
-    else { p.rr(x + m, y + m, w - 2 * m, h - 2 * m, 5); ctx.fill(); }
+    if (shape === 'segmental') segmentalPath(ctx,x+m,y+m,w-2*m,h-2*m,headRise);
+    else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x + m, y + h - m); ctx.lineTo(x + m, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2 - m, Math.PI, 0); ctx.lineTo(x + w - m, y + h - m); ctx.closePath(); }
+    else p.rr(x + m, y + m, w - 2 * m, h - 2 * m, 5);
+    ctx.fill();
+    ctx.clip();
+    const headH = Math.min(28, (h - 2 * m) * 0.24);
+    const hg = ctx.createLinearGradient(0, y + m, 0, y + m + headH);
+    hg.addColorStop(0, 'rgba(0,0,0,0.28)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = hg; ctx.fillRect(x + m, y + m, w - 2 * m, headH);
+    if (v.family !== 'ribbon' && v.family !== 'curtain') {
+      const lg = ctx.createLinearGradient(x + m, 0, x + m + 7, 0);
+      lg.addColorStop(0, 'rgba(0,0,0,0.12)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = lg; ctx.fillRect(x + m, y + m, 7, h - 2 * m);
+      const rg = ctx.createLinearGradient(x + w - m - 7, 0, x + w - m, 0);
+      rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.12)');
+      ctx.fillStyle = rg; ctx.fillRect(x + w - m - 7, y + m, 7, h - 2 * m);
+    }
+    ctx.restore();
   });
   if (p.pass === 'mask') { ctx.fillStyle = '#000'; if (shape === 'segmental') { segmentalPath(ctx,x+m,y+m,w-2*m,h-2*m,headRise);ctx.fill(); } else ctx.fillRect(x + m, y + m, w - 2 * m, h - 2 * m); }
   // Muntins: six-over-six sashes, a cross in a punched opening.
@@ -632,7 +710,7 @@ export const isBareBay = (kind: BayKind): boolean => kind === 'plain';
 
 function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImageSource): void {
   const { ctx } = p;
-  wall(p, w, h, brick, v.archetype, v.wallMaterial);
+  wall(p, w, h, brick, v.archetype, v.wallMaterial, isBareBay(v.kind));
   if(v.facadeAssembly==='stacked-open-balcony'&&(v.kind==='ground'||v.kind==='groundDoor')){
     p.shade(()=>{ctx.strokeStyle='rgba(0,0,0,.19)';ctx.lineWidth=2;for(let row=0,y=12;y<h;y+=38,row++){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();for(let x=(row%2)*65;x<w;x+=130){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+38);ctx.stroke();}}});
   }
@@ -709,8 +787,25 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       for (let bx = w * 0.1; bx < w * 0.9; bx += 18) ctx.fillRect(bx, y + wh - 40, 4, 38);
     }
   }
-  // A dark plinth under a house's ground floor; a shop's paint runs to the pavement instead.
-  if (ground && !isShop && v.entranceAssembly !== 'raised-plain') { p.shade(() => { ctx.fillStyle = 'rgba(40,36,34,0.78)'; ctx.fillRect(0, h - 24, w, 24); }); }
+  // A stone/mineral plinth and pavement contact shadow ground residential bays; shopfronts take a crisp pavement contact shadow.
+  if (ground && !isShop && v.entranceAssembly !== 'raised-plain') {
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(34,31,29,0.72)'; ctx.fillRect(0, h - 24, w, 24);
+      ctx.fillStyle = 'rgba(255,250,242,0.16)'; ctx.fillRect(0, h - 24, w, 1.5);
+      ctx.fillStyle = 'rgba(18,16,14,0.28)'; ctx.fillRect(0, h - 22.5, w, 1.5);
+      ctx.strokeStyle = 'rgba(18,16,14,0.20)'; ctx.lineWidth = 1.5;
+      for (let sx = 130; sx < w; sx += 130) { ctx.beginPath(); ctx.moveTo(sx, h - 22); ctx.lineTo(sx, h); ctx.stroke(); }
+      const pg = ctx.createLinearGradient(0, h - 9, 0, h);
+      pg.addColorStop(0, 'rgba(12,10,9,0)'); pg.addColorStop(1, 'rgba(12,10,9,0.34)');
+      ctx.fillStyle = pg; ctx.fillRect(0, h - 9, w, 9);
+    });
+  } else if (ground && isShop) {
+    p.shade(() => {
+      const pg = ctx.createLinearGradient(0, h - 8, 0, h);
+      pg.addColorStop(0, 'rgba(14,12,10,0)'); pg.addColorStop(1, 'rgba(14,12,10,0.26)');
+      ctx.fillStyle = pg; ctx.fillRect(0, h - 8, w, 8);
+    });
+  }
 }
 
 /** One tileable bay in colour plus its tint mask, drawn once per variant and cached. */

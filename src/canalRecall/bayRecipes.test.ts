@@ -1,9 +1,10 @@
 import './testing/newbuildFamilyOff.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createCanvas } from '@napi-rs/canvas';
 import { BAY_LAYER_COUNT, bayLookFor, bayVariant, BAY_ENTRIES } from './bayLook.js';
 import { bayVariantOpenings, recipeBayOpenings, bayLookOpenings } from './facadeOpenings.js';
-import { archetypeFor, bayTextures, variantKey, type BayVariant } from './bayTextures.js';
+import { archetypeFor, bayTextures, bayWindowGeometry, releaseBayTextures, variantKey, type BayVariant } from './bayTextures.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 
 const recipe = (over: Partial<ArchitecturalRecipe> = {}): ArchitecturalRecipe => ({ family: 'masonry', period: 'c19', confidence: .8, ...over });
@@ -200,4 +201,38 @@ test('segmental glazing, casing and mask share shallow curves, while flat heads 
   calls.length=0;bayTextures({...v,shape:'rect'},{} as CanvasImageSource,'photo');
   assert.ok(!calls.some(c=>c.method==='quadraticCurveTo'),'flat head remains an independent choice');
  } finally {globalThis.document=previous;}
+});
+
+test('smooth mineral wall grain preserves bright neutral mean while modern punched windows draw sills and under-sill shadows', () => {
+  const previous = globalThis.document;
+  globalThis.document = { createElement: () => createCanvas(1, 1) } as unknown as Document;
+  try {
+    const smoothPlain: BayVariant = { archetype: 'modern', kind: 'plain', windows: 1, shape: 'rect', shutters: false, paintedFrames: false, family: 'punched', wallMaterial: 'smooth' };
+    const plain = bayTextures(smoothPlain, createCanvas(1, 1) as never, 'photo').colour;
+    const pd = (plain as unknown as { getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }).getContext('2d').getImageData(0, 0, plain.width, plain.height).data;
+    let minL = 255, maxL = 0, sumL = 0, n = pd.length / 4;
+    for (let i = 0; i < pd.length; i += 4) {
+      const l = (pd[i] + pd[i + 1] + pd[i + 2]) / 3;
+      if (l < minL) minL = l;
+      if (l > maxL) maxL = l;
+      sumL += l;
+      assert.ok(pd[i] >= pd[i + 2], 'smooth wall stays neutral/warm without blue shift');
+    }
+    const meanL = sumL / n;
+    assert.ok(maxL - minL >= 8 && meanL > 235 && meanL < 252, `smooth grain range ${minL.toFixed(1)}..${maxL.toFixed(1)}, mean ${meanL.toFixed(1)}`);
+
+    const modernUpper: BayVariant = { ...smoothPlain, kind: 'upper', windows: 2 };
+    const g = bayWindowGeometry(modernUpper, 62, 188, 'photo');
+    const upper = bayTextures(modernUpper, createCanvas(1, 1) as never, 'photo').colour;
+    const uctx = (upper as unknown as { getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }).getContext('2d');
+    const cx = Math.round(upper.width * 0.25);
+    const sillRow = uctx.getImageData(cx, Math.round(g.y + g.height + 3), 1, 1).data;
+    const wallRow = uctx.getImageData(cx, Math.round(g.y + g.height + 18), 1, 1).data;
+    const sillLum = (sillRow[0] + sillRow[1] + sillRow[2]) / 3;
+    const wallLum = (wallRow[0] + wallRow[1] + wallRow[2]) / 3;
+    assert.ok(sillLum < wallLum - 25, `restrained sill (${sillLum.toFixed(1)}) contrasts against wall (${wallLum.toFixed(1)})`);
+  } finally {
+    releaseBayTextures();
+    globalThis.document = previous;
+  }
 });
