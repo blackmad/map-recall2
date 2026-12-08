@@ -9321,14 +9321,14 @@
   }
  },
  "staal-pythagoras-noord": {
-  "sourceHash": "620e21904f390000",
+  "sourceHash": "76ccad22033fa2ef",
   "buildVersion": 2,
-  "bytes": 84924,
-  "triangles": 5597,
+  "bytes": 84964,
+  "triangles": 5610,
   "lod2": {
-   "sourceHash": "620e21904f390000",
+   "sourceHash": "76ccad22033fa2ef",
    "buildVersion": 6,
-   "bytes": 13048,
+   "bytes": 13072,
    "triangles": 600,
    "cap": 600
   }

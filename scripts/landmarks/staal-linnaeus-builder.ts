@@ -134,6 +134,79 @@ const LAYOUTS: Record<string, Layout[]> = {
 };
 
 /**
+ * The lower roof over a weatherboarded first floor as one hand-drawn slope (noord w03-47: in the photo one even pantile slope from
+ * the eaves over the boarding at ~5.5 m up to the ridge, two dormers on it). 3DBAG draws it as four pieces on two pands: a steep
+ * 57-61 deg skirt to 8.5-10.9 m under a 43 deg slope, a 0.5 m step between them on the second pand (its riser open from behind),
+ * step walls round the gable corner's slope and the first dormer, and party walls standing through it (sky through the slits).
+ * On the front `tag` from the gable corner's slope (kept; its inner vertices on the front half move onto the plane) to s1 (the
+ * next pand's end wall): the roof pieces and step walls go, the party walls under the slope go, the front walls' tops move onto
+ * the plane through (eavesO, eavesY) and (ridgeO, ridgeY), one roof ring replaces the pieces (the ridge and the end wall's
+ * vertices kept as they are) and a wall closes the end at s1 under the next pand's higher roof.
+ */
+export type HandRoof = {tag: string; s1: number; eavesO: number; eavesY: number; ridgeO: number; ridgeY: number};
+const HAND_ROOFS: Record<string, HandRoof[]> = {
+  'staal-pythagoras-noord': [{tag: 'w03', s1: 21.6, eavesO: -0.3, eavesY: 5.5, ridgeO: -6.0, ridgeY: 12.29}],
+};
+export function handRoof<S extends {type: string; rings: number[][][]}>(surfs: S[], L: {a: P2; b: P2}, H: HandRoof): S[] {
+  const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len], n: P2 = [-u[1], u[0]];
+  const sOf = (p: number[]) => (p[0] - L.a[0]) * u[0] + (p[2] - L.a[1]) * u[1], oOf = (p: number[]) => (p[0] - L.a[0]) * n[0] + (p[2] - L.a[1]) * n[1];
+  const k = (H.ridgeY - H.eavesY) / (H.eavesO - H.ridgeO), plane = (o: number) => H.ridgeY - k * (o - H.ridgeO);
+  const at = (s: number, o: number, y: number) => [L.a[0] + u[0] * s + n[0] * o, y, L.a[1] + u[1] * s + n[1] * o];
+  const inBox = (p: number[]) => sOf(p) > -0.15 && sOf(p) < H.s1 + 0.1 && oOf(p) > H.ridgeO - 0.2 && oOf(p) < 0.15;
+  const onFront = (p: number[]) => sOf(p) < 0.1 && oOf(p) > -0.5;
+  // the vertices that move onto the plane: off the gable end (s > 3) and on the front half of the slope
+  const moves = (p: number[]) => sOf(p) > 3 && oOf(p) > (H.eavesO + H.ridgeO) / 2;
+  const gable = surfs.find(sf => sf.type === 'RoofSurface' && sf.rings[0].every(inBox) && sf.rings[0].some(onFront));
+  if (!gable) throw new Error(`handRoof ${H.tag}: no gable-corner roof at s 0`);
+  const dedupe = (ring: number[][]) => ring.filter((p, i) => i === 0 || Math.hypot(p[0] - ring[i - 1][0], p[1] - ring[i - 1][1], p[2] - ring[i - 1][2]) > 1e-3);
+  const out: S[] = [];
+  let party = 0, gone = 0;
+  for (const sf of surfs) {
+    const r = sf.rings[0];
+    if (sf === gable) { out.push({...sf, rings: [r.map(p => (moves(p) ? [p[0], plane(oOf(p)), p[2]] : p))]}); continue; }
+    if (!r.every(inBox)) { out.push(sf); continue; }
+    if (sf.type === 'RoofSurface') { gone++; continue; }
+    if (sf.type !== 'WallSurface') { out.push(sf); continue; }
+    const ss = r.map(sOf), os = r.map(oOf), ys = r.map(p => p[1]);
+    // the step walls on the old pieces, and the party walls under the slope (one s, from the ground)
+    if (Math.min(...ys) > 3 && Math.min(...ss) > 3) { gone++; continue; }
+    if (Math.max(...ss) - Math.min(...ss) < 0.05 && Math.min(...ss) > 3 && Math.max(...ss) < H.s1 - 0.5 && Math.min(...os) < -1.5) { party++; continue; }
+    // the front walls (and the gable front's foot of its slope): their tops onto the plane
+    if (Math.max(...ss) > 3 && Math.min(...os) > -1.5) { out.push({...sf, rings: [dedupe(r.map(p => (p[1] > 2 && moves(p) ? [p[0], plane(oOf(p)), p[2]] : p)))]}); continue; }
+    out.push(sf);
+  }
+  if (gone < 3 || !party) throw new Error(`handRoof ${H.tag}: expected the old pieces (${gone}) and the party walls (${party})`);
+  // the roof ring: the front walls' feet left to right on the plane, the ridge right to left, the gable slope's inner edge back to front
+  const front: number[][] = [];
+  const feet = out.filter(sf => sf.type === 'WallSurface' && sf.rings[0].every(p => oOf(p) > -1.5 && oOf(p) < 0.15 && sOf(p) < H.s1 + 0.1))
+    .flatMap(sf => sf.rings[0].filter(p => p[1] < 0.05 && sOf(p) > 3));
+  for (const p of feet.sort((p, q) => sOf(p) - sOf(q))) if (!front.some(q => Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.05)) front.push(p);
+  // at a step in the front (two feet at one s) the foot on the line coming in goes first
+  for (let i = 1; i + 1 < front.length; i++) {
+    const [p, q] = [front[i], front[i + 1]];
+    if (Math.abs(sOf(q) - sOf(p)) < 0.1 && Math.abs(oOf(q) - oOf(front[i - 1])) < Math.abs(oOf(p) - oOf(front[i - 1]))) [front[i], front[i + 1]] = [q, p];
+  }
+  const ridge: number[][] = [];
+  for (const p of surfs.flatMap(sf => (sf.type === 'RoofSurface' && sf.rings[0].every(inBox) ? sf.rings[0] : [])).filter(p => sOf(p) > -0.15 && sOf(p) < H.s1 + 0.15 && Math.abs(oOf(p) - H.ridgeO) < 0.2 && Math.abs(p[1] - H.ridgeY) < 0.1)
+    .sort((p, q) => sOf(q) - sOf(p))) if (!ridge.some(q => Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.05)) ridge.push(p);
+  const inner = gable.rings[0].filter(p => !onFront(p) && oOf(p) > H.ridgeO + 0.3 && !front.some(q => Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.05))
+    .sort((p, q) => oOf(p) - oOf(q)).map(p => (moves(p) ? [p[0], plane(oOf(p)), p[2]] : p));
+  if (front.length < 2 || ridge.length < 2) throw new Error(`handRoof ${H.tag}: front ${front.length}, ridge ${ridge.length}`);
+  let ring = [...front.map(p => [p[0], plane(oOf(p)), p[2]]), ...ridge, ...inner];
+  // up-facing (Newell normal y > 0)
+  let ny = 0;
+  for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; ny += (p[2] - q[2]) * (p[0] + q[0]); }
+  if (ny < 0) ring = ring.reverse();
+  // the end at s1, under the next pand's roof: the plane at the front's last foot up to that pand's wall top there, to the ridge
+  const e = front[front.length - 1], eo = oOf(e);
+  const nextTop = surfs.flatMap(sf => (sf.type === 'WallSurface' && !sf.rings[0].every(inBox) ? sf.rings[0] : []))
+    .filter(p => Math.abs(sOf(p) - H.s1) < 0.1 && Math.abs(oOf(p) - eo) < 0.1 && p[1] > plane(eo) + 0.2);
+  // wound as 3DBAG's end wall there (facing back along the front, toward s 0)
+  const end = nextTop.length ? [{type: 'WallSurface', rings: [[ridge[0], at(H.s1, eo, plane(eo)), at(H.s1, eo, Math.min(...nextTop.map(p => p[1])))]]} as unknown as S] : [];
+  return [...out, {type: 'RoofSurface', rings: [ring]} as unknown as S, ...end];
+}
+
+/**
  * Fronts whose 3DBAG wall stops ~1 m under the eaves the photo shows (the gable corners' far wing: copernicus w04-316 3.7-4.7 m,
  * w05-226 4.6-5.6 m, zuid w06-136 3.9 m, against a 5.4 m eaves over the white weatherboarded band in the crops): the wall corners
  * on the front between s0 and s1 and the roof corners up to 3 m behind it are lifted to `y`.
@@ -410,7 +483,12 @@ function ledge(b: BuildingTools, FF: FR, s0: number, s1: number) {
   for (let c = s0; c < s1 - 0.01; c += 12) { const c1 = Math.min(s1, c + 12); slab(b, FF.f, (c + c1) / 2, 2.62, c1 - c, 0.12, 0.3, C.board); }
 }
 
-function build(b: BuildingTools, id: string, raw0: Src) {
+function build(b: BuildingTools, id: string, src0: Src) {
+  let raw0 = src0;
+  for (const H of HAND_ROOFS[id] ?? []) {
+    if (raw0.surfacePand) throw new Error(`${id}: handRoof drops surfaces; it needs a source without surfacePand`);
+    raw0 = {...raw0, surfaces: handRoof(raw0.surfaces as {type: string; rings: number[][][]}[], LAYOUTS[id].find(l => l.tag === H.tag)!, H) as never};
+  }
   // --merge-coplanar writes no surfacePand: each surface takes the member whose outline is nearest its centre
   const rings = (raw0 as unknown as {nativeRings: number[][][]}).nativeRings;
   const near = (r: number[][]) => { const x = r.reduce((t, p) => t + p[0], 0) / r.length, z = r.reduce((t, p) => t + p[2], 0) / r.length;
