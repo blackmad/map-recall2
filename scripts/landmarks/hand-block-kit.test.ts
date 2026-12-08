@@ -655,3 +655,26 @@ test('inFront: a wall 5 cm proud blocks at the default clearance only', () => {
   const flush = {...src, surfaces: [wall(0.01)]} as typeof src;
   assert.equal(inFront(flush, e, w), false);
 });
+
+// Lane gap-hoofdweg-20261208: Versteeg's head gateways as open passages. passageTo finds the parallel court line behind a front
+// across the gate, the depth to it and the gate's centre along it; a line too short for the 9.3 m mouth, or not parallel, is no
+// passage (the gate stays a recess).
+import {passageTo} from './versteeg-bourbon-builder';
+test('passageTo: the court wall behind a gateway, its depth and the mouth centre; none when it cannot hold the mouth', () => {
+  // a front along +x (normalOf points it to +z, so behind is -z); a court line 10 m behind, running the other way
+  const a: [number, number] = [0, 0], b: [number, number] = [30, 0];
+  const p = passageTo(a, b, 12, [[[30, -10], [0, -10]]]);
+  assert.ok(p);
+  assert.equal(+p!.depth.toFixed(6), 10);
+  assert.equal(+p!.at.toFixed(6), 18);
+  assert.equal(passageTo(a, b, 12, [[[20, -10], [10, -10]]]), null);      // 10 m line: the 9.3 m mouth does not fit round the gate
+  assert.equal(passageTo(a, b, 12, [[[12, -2], [12, -25]]]), null);       // a crossing line
+  assert.equal(passageTo(a, b, 12, []), null);
+});
+
+// Same lane: the Kramer stair strip's proud edge rises from a console curling out of the wall at the first-floor sills.
+import {STAIR_EDGE} from './hoofdweg-kramer-builder';
+test('STAIR_EDGE: the console sits under the edge foot and the rounding fits the edge', () => {
+  assert.ok(STAIR_EDGE.foot - STAIR_EDGE.curl > 3.3, 'console clear of the portiek canopy (3.3 m)');
+  assert.ok(2 * STAIR_EDGE.r < STAIR_EDGE.w && STAIR_EDGE.r < STAIR_EDGE.d);
+});

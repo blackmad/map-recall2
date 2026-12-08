@@ -3717,18 +3717,18 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-staal": {
-      "updatedAt": "2026-12-06T21:31:56.198Z",
-      "version": "6504ddddb43bf013",
+      "updatedAt": "2026-12-08T05:49:45.780Z",
+      "version": "99cc48b34551ec2b",
       "dateSource": "asset-update"
     },
     "harmoniehof-staal.lod1": {
-      "updatedAt": "2026-12-06T20:38:51.493Z",
-      "version": "7ac501b6b9cd59c0",
+      "updatedAt": "2026-12-08T05:38:43.009Z",
+      "version": "00b35c3de8e6e20f",
       "dateSource": "asset-update"
     },
     "harmoniehof-staal.lod2": {
-      "updatedAt": "2026-12-07T00:39:15.841Z",
-      "version": "e0fc6deeaab9e3f2",
+      "updatedAt": "2026-12-08T05:38:55.300Z",
+      "version": "9b024e87c0f4a513",
       "dateSource": "asset-update"
     },
     "harmoniehof-west": {
@@ -4157,48 +4157,48 @@
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer": {
-      "updatedAt": "2026-12-06T20:29:47.417Z",
-      "version": "0b1b69bbc830b6ad",
+      "updatedAt": "2026-12-08T05:27:09.431Z",
+      "version": "34825f123261f6f7",
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer.lod1": {
-      "updatedAt": "2026-12-06T21:45:16.605Z",
-      "version": "05ce60c314922dcd",
+      "updatedAt": "2026-12-08T05:38:42.875Z",
+      "version": "1ef7a99395bcaa3b",
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer.lod2": {
-      "updatedAt": "2026-12-06T23:19:07.401Z",
-      "version": "de9b1b85c7260eee",
+      "updatedAt": "2026-12-08T05:38:46.794Z",
+      "version": "1c4aeb9573316105",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-oost": {
-      "updatedAt": "2026-12-06T21:19:37.867Z",
-      "version": "e55ecd038a4aca86",
+      "updatedAt": "2026-12-08T05:30:33.930Z",
+      "version": "c1209aef71f43b97",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-oost.lod1": {
-      "updatedAt": "2026-12-06T21:45:16.609Z",
-      "version": "f54c5ca88a1c40e5",
+      "updatedAt": "2026-12-08T05:38:42.962Z",
+      "version": "99865f33d0e5f1c7",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-oost.lod2": {
-      "updatedAt": "2026-12-06T23:19:14.452Z",
-      "version": "575f45a52eb2f3ad",
+      "updatedAt": "2026-12-08T05:38:53.851Z",
+      "version": "2b509c3f2152fabc",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-west": {
-      "updatedAt": "2026-12-06T21:19:37.772Z",
-      "version": "ebe273fc065021a0",
+      "updatedAt": "2026-12-08T05:30:33.729Z",
+      "version": "aee2790a9bf6a2bb",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-west.lod1": {
-      "updatedAt": "2026-12-06T21:45:16.611Z",
-      "version": "bc4d24b565159509",
+      "updatedAt": "2026-12-08T05:38:42.921Z",
+      "version": "b2c87c94f69a9118",
       "dateSource": "asset-update"
     },
     "hoofdweg-wijdeveld-west.lod2": {
-      "updatedAt": "2026-12-06T23:19:11.574Z",
-      "version": "5778656740615bc0",
+      "updatedAt": "2026-12-08T05:38:51.182Z",
+      "version": "ac337fdccb4768dd",
       "dateSource": "asset-update"
     },
     "hortus-greenhouses": {
@@ -10867,8 +10867,8 @@
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-noord": {
-      "updatedAt": "2026-12-08T01:42:15.744Z",
-      "version": "935e919f09037790",
+      "updatedAt": "2026-12-08T05:45:10.422Z",
+      "version": "5b976e60a52f5e3b",
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-zuid": {
@@ -10877,8 +10877,8 @@
       "dateSource": "asset-update"
     },
     "versteeg-coligny-noord": {
-      "updatedAt": "2026-12-08T01:42:15.912Z",
-      "version": "b2ff3216c1239bf5",
+      "updatedAt": "2026-12-08T05:45:10.532Z",
+      "version": "809551935fe7fdcb",
       "dateSource": "asset-update"
     },
     "versteeg-coligny-zuid": {
@@ -10887,13 +10887,13 @@
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-noord.lod1": {
-      "updatedAt": "2026-12-08T01:34:59.610Z",
-      "version": "834ba1722128ebd4",
+      "updatedAt": "2026-12-08T05:38:43.038Z",
+      "version": "ca43046118f73941",
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-noord.lod2": {
-      "updatedAt": "2026-12-08T01:35:00.502Z",
-      "version": "3076d35d8e9d3c80",
+      "updatedAt": "2026-12-08T05:38:56.031Z",
+      "version": "19ac33bf16564eb3",
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-zuid.lod1": {
@@ -10907,13 +10907,13 @@
       "dateSource": "asset-update"
     },
     "versteeg-coligny-noord.lod1": {
-      "updatedAt": "2026-12-08T01:34:59.737Z",
-      "version": "213faaeea639cfc2",
+      "updatedAt": "2026-12-08T05:38:43.065Z",
+      "version": "898412838d0ca782",
       "dateSource": "asset-update"
     },
     "versteeg-coligny-noord.lod2": {
-      "updatedAt": "2026-12-08T01:35:02.519Z",
-      "version": "f20ce62695b90d0d",
+      "updatedAt": "2026-12-08T05:38:56.935Z",
+      "version": "20be2092a825b2a8",
       "dateSource": "asset-update"
     },
     "versteeg-coligny-zuid.lod1": {
