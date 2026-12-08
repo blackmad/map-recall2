@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-691-709",
+ "pand": "0363100012178677",
+ "brief": "scripts/landmarks/keizersgracht-691-709-brief.md",
+ "signature": [
+  "kg691_double_mansion_695_697",
+  "kg691_neck_gable_with_bullseyes_699",
+  "kg691_plastered_oculus_corner_705_709",
+  "kg691_stoop_row_691_703"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 28.9,
+   "centre": [
+    4.897427,
+    52.364014
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01025",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg691_west_alley_691",
+     "kind": "other",
+     "where": "west return of #691 (s 0..28.9)",
+     "approxSizeM": [28.9, 16.9],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01025",
+     "how": "brown-brick side wall with regular sash bays"
+    }
+   ]
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 28.4,
+   "centre": [
+    4.8977244,
+    52.364068
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02330",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-72",
+   "bearing": 72,
+   "lengthM": 14.9,
+   "centre": [
+    4.897651,
+    52.3639895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01013",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-252",
+   "bearing": 252,
+   "lengthM": 14.8,
+   "centre": [
+    4.897651,
+    52.36399
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01020",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 14.8,
+   "centre": [
+    4.8974675,
+    52.364158
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-164",
+   "bearing": 164,
+   "lengthM": 13.9,
+   "centre": [
+    4.897588,
+    52.363908
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00054",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg691_double_mansion_695_697",
+     "kind": "relief",
+     "where": "Keizersgracht 695-697 canal front (s 17.8..31.5)",
+     "approxSizeM": [13.7, 21.2],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track02_Sphere_00054",
+     "how": "double-width brown-brick patrician mansion with grey stone souterrain, double stoop with iron rail, circular-transom portal and deep console cornice"
+    },
+    {
+     "id": "kg691_stoop_row_691_703",
+     "kind": "relief",
+     "where": "Keizersgracht 691-693 & 701-703 canal front (s 2.7..17.8, 38.5..49.3)",
+     "approxSizeM": [25.9, 17.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track02_Sphere_00054",
+     "how": "row of brick canal houses (#691, #693, #701) and dark charcoal #703 with grey stone souterrains, stone stoops and white cornices"
+    },
+    {
+     "id": "kg691_plastered_oculus_corner_705_709",
+     "kind": "relief",
+     "where": "Keizersgracht 705-709 canal front (s 49.3..64.8)",
+     "approxSizeM": [15.5, 19.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01361",
+     "how": "cream-white plastered corner complex with horizontal bands, arched ground shopfronts and curved oculus gable"
+    }
+   ]
+  },
+  {
+   "tag": "w07-163",
+   "bearing": 163,
+   "lengthM": 6.8,
+   "centre": [
+    4.8977335,
+    52.363936
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00053",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg691_neck_gable_with_bullseyes_699",
+     "kind": "relief",
+     "where": "Keizersgracht 699 canal front (s 31.7..38.5)",
+     "approxSizeM": [6.8, 17.6],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track02_Sphere_00053",
+     "how": "3-bay brown-brick house with stone stoop, sandstone neck gable, flanking oval bullseye reliefs and hoist beam"
+    }
+   ]
+  },
+  {
+   "tag": "w08-342",
+   "bearing": 342,
+   "lengthM": 6.8,
+   "centre": [
+    4.8976208,
+    52.3641815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

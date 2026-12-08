@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-740-750",
+ "pand": "0363100012178684",
+ "brief": "scripts/landmarks/keizersgracht-740-750-brief.md",
+ "signature": [
+  "kg740_carved_portal_744_and_charcoal_746",
+  "kg740_ashlar_plinth_750_and_stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-74",
+   "bearing": 74,
+   "lengthM": 28.5,
+   "centre": [
+    4.8975673,
+    52.3632964
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00866",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg740_east_return_750",
+     "kind": "other",
+     "where": "east alley wall of #750 (s 0..28.5)",
+     "approxSizeM": [28.5, 16.4],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00866",
+     "how": "dark brick return wall with regular sash bays"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 14.4,
+   "centre": [
+    4.8973675,
+    52.363326
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00854",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 12.3,
+   "centre": [
+    4.8974224,
+    52.3634037
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00860",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg740_carved_portal_744_and_charcoal_746",
+     "kind": "relief",
+     "where": "Keizersgracht 744-746 canal front (s 18.0..30.5)",
+     "approxSizeM": [12.5, 20.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00859",
+     "how": "tall dark charcoal #746 with carved grey ashlar plinth and window surrounds beside brown-brick #744 with double stoop, sandstone portal and carved console cornice"
+    },
+    {
+     "id": "kg740_ashlar_plinth_750_and_stoops",
+     "kind": "relief",
+     "where": "Keizersgracht 740-742 & 748-750 canal front (s 6.7..18.0, 30.5..41.2)",
+     "approxSizeM": [22.1, 18.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00860",
+     "how": "alternating dark charcoal (#750, #742) and brown/red brick (#748, #740) 3-bay canal houses with carved stone souterrains, stone stoops and deep cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 9.4,
+   "centre": [
+    4.89751,
+    52.3631962
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00855",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-254",
+   "bearing": 254,
+   "lengthM": 4.5,
+   "centre": [
+    4.8974405,
+    52.3632495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00853",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

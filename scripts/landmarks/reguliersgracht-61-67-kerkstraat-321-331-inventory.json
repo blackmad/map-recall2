@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-61-67-kerkstraat-321-331",
+ "pand": "0363100012178580",
+ "brief": "scripts/landmarks/reguliersgracht-61-67-kerkstraat-321-331-brief.md",
+ "signature": [
+  "rg61_neo_renaissance_63_loggia_and_gable",
+  "rg61_corner_65_67_and_kerkstraat_321_331_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-268",
+   "bearing": 268,
+   "lengthM": 19.7,
+   "centre": [
+    4.8962745,
+    52.3625765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01203",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg61_neo_renaissance_63_loggia_and_gable",
+     "kind": "relief",
+     "where": "Reguliersgracht 63 facade (s 4.9..9.5)",
+     "approxSizeM": [4.6, 17.5],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00059",
+     "how": "1882 Neo-Renaissance red-brick facade with white sandstone speklagen bands, carved timber 2nd-floor balcony/loggia and stepped gable"
+    },
+    {
+     "id": "rg61_corner_65_67_and_kerkstraat_321_331_row",
+     "kind": "relief",
+     "where": "Reguliersgracht 61, 65-67 & Kerkstraat 321-331 (w01 & Kerkstraat corner)",
+     "approxSizeM": [35.5, 13.3],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00059",
+     "how": "brown-brick #61 with white cornice, 1905 corner #65-67/321 with white ground pui, dark charcoal #323 with white shopfront, and #325-#331 diamond-transom doors & white cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w02-72",
+   "bearing": 72,
+   "lengthM": 15.6,
+   "centre": [
+    4.896477,
+    52.3626025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02275",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-162",
+   "bearing": 162,
+   "lengthM": 7.5,
+   "centre": [
+    4.896461,
+    52.3625255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02271",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 7.1,
+   "centre": [
+    4.896364,
+    52.3624945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02010",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
