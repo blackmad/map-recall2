@@ -1,0 +1,260 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-75-97",
+ "pand": "0363100012169628",
+ "brief": "scripts/landmarks/kerkstraat-75-97-brief.md",
+ "signature": [
+  "ks75_85_stoop_row",
+  "ks77_79_charcoal_bays",
+  "ks87_97_cornice_cottages"
+ ],
+ "walls": [
+  {
+   "tag": "w01-225",
+   "bearing": 225,
+   "lengthM": 38.6,
+   "centre": [
+    4.886892,
+    52.3645815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00202",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks75_85_stoop_row",
+     "kind": "relief",
+     "where": "Kerkstraat 75, 81-85 (SW s 0..7.6, 16.5..30.0)",
+     "approxSizeM": [
+      21.1,
+      12.1
+     ],
+     "plan": "modelled",
+     "how": "3-storey brown and red-brick townhouses over stone souterrains with stoops and bracketed cornices",
+     "seenIn": "recording_2025-06-16_06-42-40_00202"
+    },
+    {
+     "id": "ks77_79_charcoal_bays",
+     "kind": "relief",
+     "where": "Kerkstraat 77-79 (SW s 7.6..16.5)",
+     "approxSizeM": [
+      9,
+      12.1
+     ],
+     "plan": "modelled",
+     "how": "charcoal 4-bay infill facade with projecting stone stringcourse and console cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_00202"
+    },
+    {
+     "id": "ks87_97_cornice_cottages",
+     "kind": "relief",
+     "where": "Kerkstraat 87-97 (SW s 30.0..59.7)",
+     "approxSizeM": [
+      29.7,
+      10.5
+     ],
+     "plan": "modelled",
+     "how": "2-storey historic street houses with painted cornices and #97 raised stoop",
+     "seenIn": "recording_2025-06-16_06-42-40_00202"
+    }
+   ]
+  },
+  {
+   "tag": "w02-46",
+   "bearing": 46,
+   "lengthM": 9.4,
+   "centre": [
+    4.8869374,
+    52.364647
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000678",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_46_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w02-46)",
+     "approxSizeM": [
+      9.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000678",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w03-45",
+   "bearing": 45,
+   "lengthM": 9,
+   "centre": [
+    4.8868235,
+    52.3647285
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000675",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_45_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w03-45)",
+     "approxSizeM": [
+      9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000675",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w04-315",
+   "bearing": 315,
+   "lengthM": 8.3,
+   "centre": [
+    4.886734,
+    52.3647305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00194",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_315_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w04-315)",
+     "approxSizeM": [
+      8.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00194",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w05-319",
+   "bearing": 319,
+   "lengthM": 7.2,
+   "centre": [
+    4.8871955,
+    52.3645935
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002937_pano_0007_000087",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_319_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w05-319)",
+     "approxSizeM": [
+      7.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002937_pano_0007_000087",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w06-46",
+   "bearing": 46,
+   "lengthM": 5.1,
+   "centre": [
+    4.8870514,
+    52.3646556
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000679",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_46_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w06-46)",
+     "approxSizeM": [
+      5.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000679",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w07-46",
+   "bearing": 46,
+   "lengthM": 4.8,
+   "centre": [
+    4.8871235,
+    52.3646365
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000680",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_46_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w07-46)",
+     "approxSizeM": [
+      4.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000680",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w08-46",
+   "bearing": 46,
+   "lengthM": 4.1,
+   "centre": [
+    4.8871348,
+    52.3645853
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000681",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w08_46_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w08-46)",
+     "approxSizeM": [
+      4.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000681",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

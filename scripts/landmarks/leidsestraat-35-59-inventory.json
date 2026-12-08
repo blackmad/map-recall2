@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-35-59",
+ "pand": "0363100012169249",
+ "brief": "scripts/landmarks/leidsestraat-35-59-brief.md",
+ "signature": [
+  "ls39_walnut_shopfront_dormer",
+  "ls43_45_neo_renaissance_speklagen",
+  "ls37_55_brick_spout_gables",
+  "kg508_510_classical_canal_wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-322",
+   "bearing": 322,
+   "lengthM": 32.6,
+   "centre": [4.8860045, 52.365694],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00024",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls39_walnut_shopfront_dormer",
+     "kind": "relief",
+     "where": "Leidsestraat 39 (NW s 7.4..13.6)",
+     "approxSizeM": [6.2, 17.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00024",
+     "how": "cream stone classical facade over tall walnut timber shopfront with bracketed cornice, curved dormer pediment and hoist beam"
+    },
+    {
+     "id": "ls43_45_neo_renaissance_speklagen",
+     "kind": "relief",
+     "where": "Leidsestraat 43-45 (NW s 18.9..28.5)",
+     "approxSizeM": [9.6, 16.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00024",
+     "how": "red-brick Neo-Renaissance facades with horizontal white sandstone speklagen bands, console cornices and hoist beams"
+    },
+    {
+     "id": "ls37_55_brick_spout_gables",
+     "kind": "crest",
+     "where": "Leidsestraat 37 & 55 (NW s 2.8..7.4, 45.5..51.4)",
+     "approxSizeM": [10.5, 17.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00024",
+     "how": "brown-brick spout gables with sandstone trim, loft shutters and hoist beams over shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w02-232",
+   "bearing": 232,
+   "lengthM": 20.2,
+   "centre": [4.885907, 52.3655325],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00177",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ls59_kerkstraat_corner_flank",
+     "kind": "other",
+     "where": "Leidsestraat 59 Kerkstraat return (SW s 0..11.3)",
+     "approxSizeM": [11.3, 18.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00177",
+     "how": "charcoal corner return over shopfront fascia with multipane upper sashes and white cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-44",
+   "bearing": 44,
+   "lengthM": 19.2,
+   "centre": [4.8863245, 52.365724],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00686",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg508_510_classical_canal_wing",
+     "kind": "relief",
+     "where": "Keizersgracht 508-510 & Leidsestraat 35 corner (NE s 0..19.1)",
+     "approxSizeM": [19.1, 18.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00686",
+     "how": "white-stuccoed classical canal house wing beside dark charcoal corner facade with white stringcourse and bracketed cornice"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

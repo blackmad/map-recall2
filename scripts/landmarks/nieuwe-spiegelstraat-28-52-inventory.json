@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-28-52",
+ "pand": "0363100012171582",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-28-52-brief.md",
+ "signature": [
+  "ns52_ks153_keystone_corner",
+  "ns34_40_neck_gable_row",
+  "ns32_42_antique_shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 62.6,
+   "centre": [
+    4.8888915,
+    52.363741
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00368",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns34_40_neck_gable_row",
+     "kind": "crest",
+     "where": "Nieuwe Spiegelstraat 34-40 (SE s 22.6..43.0)",
+     "approxSizeM": [
+      20.4,
+      16.5
+     ],
+     "plan": "modelled",
+     "how": "brick and charcoal gallery row with sandstone neck gable, console cornice and dark shop fascias",
+     "seenIn": "recording_2025-06-16_06-21-55_00368"
+    },
+    {
+     "id": "ns32_42_antique_shopfronts",
+     "kind": "canopy",
+     "where": "Nieuwe Spiegelstraat 28-50 (SE s 3.1..22.6, 43.0..62.7)",
+     "approxSizeM": [
+      39,
+      13.5
+     ],
+     "plan": "modelled",
+     "how": "antique and art gallery ground-floor shopfronts in cream stone, walnut timber and dark charcoal with canopies",
+     "seenIn": "recording_2025-06-16_06-21-55_00368"
+    }
+   ]
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 24.8,
+   "centre": [
+    4.8886345,
+    52.363808
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000703",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_313_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w02-313)",
+     "approxSizeM": [
+      24.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000703",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 12.2,
+   "centre": [
+    4.8888435,
+    52.3639465
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000705",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_313_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w03-313)",
+     "approxSizeM": [
+      12.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000705",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w04-226",
+   "bearing": 226,
+   "lengthM": 12.2,
+   "centre": [
+    4.8885815,
+    52.363532
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00235",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns52_ks153_keystone_corner",
+     "kind": "relief",
+     "where": "Nieuwe Spiegelstraat 52 / Kerkstraat 153 (SW s 0..12.2)",
+     "approxSizeM": [
+      12.2,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "dark charcoal corner house with white horizontal keystone bands, shop canopy and central dormer beside brown-brick spout gable",
+     "seenIn": "recording_2025-06-16_06-42-40_00235"
+    }
+   ]
+  },
+  {
+   "tag": "w05-44",
+   "bearing": 44,
+   "lengthM": 5.6,
+   "centre": [
+    4.888788,
+    52.3638725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00373",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_44_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w05-44)",
+     "approxSizeM": [
+      5.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00373",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w06-223",
+   "bearing": 223,
+   "lengthM": 4.9,
+   "centre": [
+    4.8888095,
+    52.363891
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00365",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_223_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w06-223)",
+     "approxSizeM": [
+      4.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00365",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w07-119",
+   "bearing": 119,
+   "lengthM": 4.4,
+   "centre": [
+    4.8886405,
+    52.3637085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00366",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_119_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w07-119)",
+     "approxSizeM": [
+      4.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00366",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w08-207",
+   "bearing": 207,
+   "lengthM": 4.3,
+   "centre": [
+    4.8886839,
+    52.3637173
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00363",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w08_207_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w08-207)",
+     "approxSizeM": [
+      4.3,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00363",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-540-564",
+ "pand": "0363100012171365",
+ "brief": "scripts/landmarks/keizersgracht-540-564-brief.md",
+ "signature": [
+  "kg560_562_double_stoop_mansion",
+  "kg546_554_556_564_bell_gables",
+  "kg540_558_console_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 41.1,
+   "centre": [
+    4.887546,
+    52.365024
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002990_pano_0004_000164",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg560_562_double_stoop_mansion",
+     "kind": "relief",
+     "where": "Keizersgracht 560-562 (NE s 7.5..22.4)",
+     "approxSizeM": [
+      14.9,
+      20.1
+     ],
+     "plan": "modelled",
+     "how": "wide 5-bay brown-brick canal palace over stone souterrain with central double stoop and 7-console cornice",
+     "seenIn": "TMX7316010203-002990_pano_0004_000164"
+    },
+    {
+     "id": "kg546_554_556_564_bell_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 546, 554, 556, 564 (NE canal front)",
+     "approxSizeM": [
+      22,
+      17.9
+     ],
+     "plan": "modelled",
+     "how": "scrolled sandstone bell gables with loft shutters and hoist beams",
+     "seenIn": "TMX7316010203-002990_pano_0004_000164"
+    },
+    {
+     "id": "kg540_558_console_cornices",
+     "kind": "relief",
+     "where": "Keizersgracht 540-558 (NE canal front)",
+     "approxSizeM": [
+      40,
+      18.2
+     ],
+     "plan": "modelled",
+     "how": "brown, red and charcoal canal houses over stone souterrains with stoops and bracketed cornices",
+     "seenIn": "TMX7316010203-002990_pano_0004_000164"
+    }
+   ]
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 25.5,
+   "centre": [
+    4.8876395,
+    52.364814
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00204",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_133_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w02-133)",
+     "approxSizeM": [
+      25.5,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00204",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 19.4,
+   "centre": [
+    4.887435,
+    52.3648749
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000675",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_313_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w03-313)",
+     "approxSizeM": [
+      19.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000675",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w04-224",
+   "bearing": 224,
+   "lengthM": 17.8,
+   "centre": [
+    4.8872861,
+    52.3648946
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000678",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_224_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w04-224)",
+     "approxSizeM": [
+      17.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000678",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w05-133",
+   "bearing": 133,
+   "lengthM": 15.1,
+   "centre": [
+    4.887456,
+    52.3648891
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00200",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_133_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w05-133)",
+     "approxSizeM": [
+      15.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00200",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w06-313",
+   "bearing": 313,
+   "lengthM": 12.7,
+   "centre": [
+    4.8872615,
+    52.365108
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00186",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_313_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w06-313)",
+     "approxSizeM": [
+      12.7,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00186",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w07-314",
+   "bearing": 314,
+   "lengthM": 10.7,
+   "centre": [
+    4.887124,
+    52.365018
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000669",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_314_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w07-314)",
+     "approxSizeM": [
+      10.7,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000669",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w08-224",
+   "bearing": 224,
+   "lengthM": 8.6,
+   "centre": [
+    4.887116,
+    52.3649565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-313",
+   "bearing": 313,
+   "lengthM": 6,
+   "centre": [
+    4.8874591,
+    52.3647608
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000676",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w09_313_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w09-313)",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000676",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w10-133",
+   "bearing": 133,
+   "lengthM": 5.8,
+   "centre": [
+    4.8874029,
+    52.364757
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000685",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w10_133_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w10-133)",
+     "approxSizeM": [
+      5.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000685",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w11-314",
+   "bearing": 314,
+   "lengthM": 5.1,
+   "centre": [
+    4.8872086,
+    52.3650295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00185",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w11_314_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w11-314)",
+     "approxSizeM": [
+      5.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00185",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w12-224",
+   "bearing": 224,
+   "lengthM": 4.9,
+   "centre": [
+    4.887364,
+    52.364796
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-313",
+   "bearing": 313,
+   "lengthM": 4.2,
+   "centre": [
+    4.88737,
+    52.364767
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000675",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w13_313_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w13-313)",
+     "approxSizeM": [
+      4.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000675",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

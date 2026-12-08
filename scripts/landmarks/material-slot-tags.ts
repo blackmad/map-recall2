@@ -14,6 +14,21 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+
+/** AG04 Spiegelbuurt South canal & Kerkstraat ensembles: shared Amsterdam Grachtengordel palette. */
+const AG04_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#5f493e', why: 'dark brown Grachtengordel and Kerkstraat brickwork'},
+  red: {slot: 'brick', measured: '#7b463a', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#3b3835', why: 'dark charcoal painted canal and shopfront masonry'},
+  stone: {slot: 'stucco', measured: '#e6e3d9', why: 'sandstone gables, cornices, classical pilasters and stuccoed fronts'},
+  concrete: {slot: 'stucco', measured: '#929490', why: 'stone souterrains, plinths and concrete lintel bands'},
+  frame: {slot: 'frame', measured: '#efeee8', why: 'white multipane canal sashes and shopfront frames'},
+  dark: {slot: 'frame', measured: '#1f2225', why: 'dark panel doors, carriage doors and stoop ironwork'},
+  bronze: {slot: 'paint', measured: '#473225', why: 'walnut timber shopfronts and hoist beams'},
+  ochre: {slot: 'roofTile', measured: '#8a4737', why: 'terracotta pantile roof slopes'},
+  slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -3525,6 +3540,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
     glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
   },
+  'leidsestraat-35-59': AG04_SOUTH_TAGS,
+  'keizersgracht-514-538': AG04_SOUTH_TAGS,
+  'keizersgracht-540-564': AG04_SOUTH_TAGS,
+  'keizersgracht-568-594': AG04_SOUTH_TAGS,
+  'nieuwe-spiegelstraat-28-52': AG04_SOUTH_TAGS,
+  'kerkstraat-41-69': AG04_SOUTH_TAGS,
+  'kerkstraat-75-97': AG04_SOUTH_TAGS,
+  'kerkstraat-99-131': AG04_SOUTH_TAGS,
+  'kerkstraat-133-151': AG04_SOUTH_TAGS,
+  'prinsengracht-771-807': AG04_SOUTH_TAGS,
+  'nieuwe-spiegelstraat-54-74': AG04_SOUTH_TAGS,
 };
 
 /**

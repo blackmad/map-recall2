@@ -769,6 +769,17 @@ import {buildKeizersgracht596614} from './keizersgracht-596-614-builder';
 import {buildKeizersgracht616630} from './keizersgracht-616-630-builder';
 import {buildKeizersgracht632648} from './keizersgracht-632-648-builder';
 import {buildKerkstraat177199} from './kerkstraat-177-199-builder';
+import {buildLeidsestraat3559} from './leidsestraat-35-59-builder';
+import {buildKeizersgracht514538} from './keizersgracht-514-538-builder';
+import {buildKeizersgracht540564} from './keizersgracht-540-564-builder';
+import {buildKeizersgracht568594} from './keizersgracht-568-594-builder';
+import {buildNieuweSpiegelstraat2852} from './nieuwe-spiegelstraat-28-52-builder';
+import {buildKerkstraat4169} from './kerkstraat-41-69-builder';
+import {buildKerkstraat7597} from './kerkstraat-75-97-builder';
+import {buildKerkstraat99131} from './kerkstraat-99-131-builder';
+import {buildKerkstraat133151} from './kerkstraat-133-151-builder';
+import {buildPrinsengracht771807} from './prinsengracht-771-807-builder';
+import {buildNieuweSpiegelstraat5474} from './nieuwe-spiegelstraat-54-74-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1810,6 +1821,17 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='keizersgracht-616-630')buildKeizersgracht616630(w,d,helpers);
     else if(id==='keizersgracht-632-648')buildKeizersgracht632648(w,d,helpers);
     else if(id==='kerkstraat-177-199')buildKerkstraat177199(w,d,helpers);
+    else if(id==='leidsestraat-35-59')buildLeidsestraat3559(w,d,helpers);
+    else if(id==='keizersgracht-514-538')buildKeizersgracht514538(w,d,helpers);
+    else if(id==='keizersgracht-540-564')buildKeizersgracht540564(w,d,helpers);
+    else if(id==='keizersgracht-568-594')buildKeizersgracht568594(w,d,helpers);
+    else if(id==='nieuwe-spiegelstraat-28-52')buildNieuweSpiegelstraat2852(w,d,helpers);
+    else if(id==='kerkstraat-41-69')buildKerkstraat4169(w,d,helpers);
+    else if(id==='kerkstraat-75-97')buildKerkstraat7597(w,d,helpers);
+    else if(id==='kerkstraat-99-131')buildKerkstraat99131(w,d,helpers);
+    else if(id==='kerkstraat-133-151')buildKerkstraat133151(w,d,helpers);
+    else if(id==='prinsengracht-771-807')buildPrinsengracht771807(w,d,helpers);
+    else if(id==='nieuwe-spiegelstraat-54-74')buildNieuweSpiegelstraat5474(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

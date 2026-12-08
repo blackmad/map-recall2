@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-54-74",
+ "pand": "0363100012177103",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-54-74-brief.md",
+ "signature": [
+  "ns60_68_gable_sequence",
+  "ns54_58_antique_shopfronts",
+  "ks144_corner_shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-46",
+   "bearing": 46,
+   "lengthM": 18.7,
+   "centre": [
+    4.8884795,
+    52.3634575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00364",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks144_corner_shopfront",
+     "kind": "relief",
+     "where": "Kerkstraat 144 & corner (NE s 0..18.6)",
+     "approxSizeM": [
+      18.6,
+      13.8
+     ],
+     "plan": "modelled",
+     "how": "brown-brick corner return over walnut-framed gallery shopfront with console cornice",
+     "seenIn": "recording_2025-06-16_06-21-55_00364"
+    }
+   ]
+  },
+  {
+   "tag": "w02-119",
+   "bearing": 119,
+   "lengthM": 17.4,
+   "centre": [
+    4.888517,
+    52.3633195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00356",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns60_68_gable_sequence",
+     "kind": "crest",
+     "where": "Nieuwe Spiegelstraat 60-68 (SE s 12.6..33.1)",
+     "approxSizeM": [
+      20.5,
+      14.7
+     ],
+     "plan": "modelled",
+     "how": "continuous row of five gabled antique-shop houses (#60, #64, #66, #68 bell/neck gables and #62 pointed gable)",
+     "seenIn": "recording_2025-06-16_06-21-55_00356"
+    },
+    {
+     "id": "ns54_58_antique_shopfronts",
+     "kind": "canopy",
+     "where": "Nieuwe Spiegelstraat 54-58 & 70-74 (SE s 0..12.6, 33.1..46.7)",
+     "approxSizeM": [
+      26.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "how": "stone, walnut and charcoal antique shopfronts with fascias, awning and console cornices",
+     "seenIn": "recording_2025-06-16_06-21-55_00356"
+    }
+   ]
+  },
+  {
+   "tag": "w03-207",
+   "bearing": 207,
+   "lengthM": 12.8,
+   "centre": [
+    4.888372,
+    52.363277
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00246",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_207_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w03-207)",
+     "approxSizeM": [
+      12.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00246",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w04-45",
+   "bearing": 45,
+   "lengthM": 12.4,
+   "centre": [
+    4.8882725,
+    52.3633695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00234",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_45_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w04-45)",
+     "approxSizeM": [
+      12.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00234",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w05-225",
+   "bearing": 225,
+   "lengthM": 12.2,
+   "centre": [
+    4.8882245,
+    52.3633415
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-225",
+   "bearing": 225,
+   "lengthM": 12,
+   "centre": [
+    4.888275,
+    52.363368
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00246",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_225_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w06-225)",
+     "approxSizeM": [
+      12,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00246",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w07-315",
+   "bearing": 315,
+   "lengthM": 4.5,
+   "centre": [
+    4.8881845,
+    52.3633945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00229",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_315_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w07-315)",
+     "approxSizeM": [
+      4.5,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00229",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

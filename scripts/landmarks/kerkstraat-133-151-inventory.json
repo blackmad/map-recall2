@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-133-151",
+ "pand": "0363100012171429",
+ "brief": "scripts/landmarks/kerkstraat-133-151-brief.md",
+ "signature": [
+  "ks141_145_neck_bell_gables",
+  "ks149_curved_carriage_facade",
+  "ks133_139_rusticated_pui"
+ ],
+ "walls": [
+  {
+   "tag": "w01-226",
+   "bearing": 226,
+   "lengthM": 18.6,
+   "centre": [
+    4.8881715,
+    52.363789
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00227",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks141_145_neck_bell_gables",
+     "kind": "crest",
+     "where": "Kerkstraat 141 & 145 (SW s 20.9..24.9, 29.2..33.5)",
+     "approxSizeM": [
+      8.3,
+      13.1
+     ],
+     "plan": "modelled",
+     "how": "brown-brick 2-bay houses with stone stoops and sandstone neck (#141) and bell (#145) gables",
+     "seenIn": "recording_2025-06-16_06-42-40_00227"
+    },
+    {
+     "id": "ks149_curved_carriage_facade",
+     "kind": "relief",
+     "where": "Kerkstraat 149 (SW s 37.5..44.8)",
+     "approxSizeM": [
+      7.3,
+      17.5
+     ],
+     "plan": "modelled",
+     "how": "tall charcoal curved facade over cream-stone shop/carriage ground floor with console cornice",
+     "seenIn": "recording_2025-06-16_06-42-40_00227"
+    },
+    {
+     "id": "ks133_139_rusticated_pui",
+     "kind": "relief",
+     "where": "Kerkstraat 133-139, 143, 147, 151 (SW street front)",
+     "approxSizeM": [
+      33,
+      12.8
+     ],
+     "plan": "modelled",
+     "how": "2- to 3-storey street houses over rusticated sandstone and charcoal shopfronts with console cornices",
+     "seenIn": "recording_2025-06-16_06-42-40_00227"
+    }
+   ]
+  },
+  {
+   "tag": "w02-314",
+   "bearing": 314,
+   "lengthM": 15.5,
+   "centre": [
+    4.888154,
+    52.3639
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00221",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_314_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w02-314)",
+     "approxSizeM": [
+      15.5,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00221",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w03-133",
+   "bearing": 133,
+   "lengthM": 14.2,
+   "centre": [
+    4.888338,
+    52.3637755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00232",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_133_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w03-133)",
+     "approxSizeM": [
+      14.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00232",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w04-46",
+   "bearing": 46,
+   "lengthM": 9.9,
+   "centre": [
+    4.888353,
+    52.3638845
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000704",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_46_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w04-46)",
+     "approxSizeM": [
+      9.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000704",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  },
+  {
+   "tag": "w05-44",
+   "bearing": 44,
+   "lengthM": 6.1,
+   "centre": [
+    4.8882648,
+    52.3639321
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000702",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_44_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w05-44)",
+     "approxSizeM": [
+      6.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000702",
+     "how": "courtyard or rear brickwork with zoned multipane sash windows where unblocked"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
