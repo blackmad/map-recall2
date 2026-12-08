@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-747-763",
+ "pand": "0363100012182817",
+ "brief": "scripts/landmarks/keizersgracht-747-763-brief.md",
+ "signature": [
+  "kg757_five_bay_patrician_canopy",
+  "kg755_sandstone_coachhouse_arch",
+  "kg751_white_bay_balcony",
+  "kg759_763_neck_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 26.7,
+   "centre": [
+    4.900271,
+    52.3645455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00973",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 20.8,
+   "centre": [
+    4.9001846,
+    52.364403
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0005_000153",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg751_white_bay_balcony",
+     "kind": "window-shape",
+     "where": "Keizersgracht 751 white bay house (s 8.8..13.2)",
+     "approxSizeM": [
+      4.4,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001467",
+     "how": "crisp white-plastered 2-bay house with projecting 2-storey bay window and 3rd-floor wrought-iron roof balcony railing"
+    },
+    {
+     "id": "kg755_sandstone_coachhouse_arch",
+     "kind": "window-shape",
+     "where": "Keizersgracht 755 sandstone carriage house (s 18.4..24.8)",
+     "approxSizeM": [
+      6.4,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001467",
+     "how": "cream sandstone 3-bay coachhouse with central arched dark-timber carriage doors, flanking red doors and central attic dormer"
+    },
+    {
+     "id": "kg757_five_bay_patrician_canopy",
+     "kind": "relief",
+     "where": "Keizersgracht 757 5-bay mansion (s 25.4..39.8)",
+     "approxSizeM": [
+      14.3,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00973",
+     "how": "5-bay brown-brick facade over pale limestone ground floor with central flat canopy porch, deep modillion cornice and central roof pediment"
+    },
+    {
+     "id": "kg759_763_neck_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 759-763 & 753 neck gables (s 13.2..17.7, 40.0..52.5)",
+     "approxSizeM": [
+      17,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00973",
+     "how": "3-bay red-brown brick #753 and triplet of 2-bay brick canal houses (#759-763) with stone stoops and sandstone-scrolled neck gables"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 19.8,
+   "centre": [
+    4.8999956,
+    52.36446
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00989",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 10.6,
+   "centre": [
+    4.9001075,
+    52.3645545
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002983_pano_0005_000151",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-344",
+   "bearing": 344,
+   "lengthM": 6.6,
+   "centre": [
+    4.8999985,
+    52.3645535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-74",
+   "bearing": 74,
+   "lengthM": 6,
+   "centre": [
+    4.9000575,
+    52.364536
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003002_pano_0003_000162",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-342",
+   "bearing": 342,
+   "lengthM": 5.4,
+   "centre": [
+    4.9001215,
+    52.3646075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-342",
+   "bearing": 342,
+   "lengthM": 5,
+   "centre": [
+    4.9001775,
+    52.364653
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

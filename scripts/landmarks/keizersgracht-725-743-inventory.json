@@ -1,0 +1,266 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-725-743",
+ "pand": "0363100012178164",
+ "brief": "scripts/landmarks/keizersgracht-725-743-brief.md",
+ "signature": [
+  "kg743_patrician_balustrade_stoop",
+  "kg737_741_neck_gable_trio",
+  "kg725_727_twin_neck_gables",
+  "kg729_735_cornice_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 28.4,
+   "centre": [
+    4.899642,
+    52.3644335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00982",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 26.8,
+   "centre": [
+    4.8995175,
+    52.3642755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00990",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg725_727_twin_neck_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 725-727 west pair (s 0..10.0)",
+     "approxSizeM": [
+      10,
+      16.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00996",
+     "how": "paired brown (#725) and charcoal (#727) 3-bay houses over grey stone plinths with sandstone-scrolled neck gables"
+    },
+    {
+     "id": "kg729_735_cornice_row",
+     "kind": "relief",
+     "where": "Keizersgracht 729-735 middle row (s 10.0..32.3)",
+     "approxSizeM": [
+      22.3,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00990",
+     "how": "alternating brown and charcoal brick 3-bay houses over continuous grey stone plinths with white lintels and deep white cornices"
+    },
+    {
+     "id": "kg737_741_neck_gable_trio",
+     "kind": "crest",
+     "where": "Keizersgracht 737-741 neck gable trio (s 32.3..47.2)",
+     "approxSizeM": [
+      14.9,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001464",
+     "how": "trio of 3-bay brown and charcoal brick houses topped by sandstone-scrolled neck gables and hoist beams"
+    },
+    {
+     "id": "kg743_patrician_balustrade_stoop",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 743 5-bay patrician mansion (s 47.2..62.1)",
+     "approxSizeM": [
+      14.9,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001464",
+     "how": "red-brown brick mansion with double stone stoop and iron rails, carved white doorway pediment, deep modillion cornice and white roof balustrade"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 23.6,
+   "centre": [
+    4.8992775,
+    52.36434
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00999",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 17.1,
+   "centre": [
+    4.8993955,
+    52.3644625
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00024",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 10.2,
+   "centre": [
+    4.89953,
+    52.364498
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00030",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-342",
+   "bearing": 342,
+   "lengthM": 7.6,
+   "centre": [
+    4.899305,
+    52.3645255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-253",
+   "bearing": 253,
+   "lengthM": 7.2,
+   "centre": [
+    4.899268,
+    52.364484
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-253",
+   "bearing": 253,
+   "lengthM": 7,
+   "centre": [
+    4.8994475,
+    52.364425
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002988_pano_0013_000028",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-71",
+   "bearing": 71,
+   "lengthM": 6.9,
+   "centre": [
+    4.8995265,
+    52.3644405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00984",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-343",
+   "bearing": 343,
+   "lengthM": 5.6,
+   "centre": [
+    4.899471,
+    52.3644625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-344",
+   "bearing": 344,
+   "lengthM": 5.1,
+   "centre": [
+    4.8995435,
+    52.3645485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-252",
+   "bearing": 252,
+   "lengthM": 4.5,
+   "centre": [
+    4.8995906,
+    52.364441
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00031",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-342",
+   "bearing": 342,
+   "lengthM": 4.2,
+   "centre": [
+    4.8992545,
+    52.364447
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-343",
+   "bearing": 343,
+   "lengthM": 4.1,
+   "centre": [
+    4.899572,
+    52.3644165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

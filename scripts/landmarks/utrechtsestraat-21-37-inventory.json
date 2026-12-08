@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-21-37",
+ "pand": "0363100012178961",
+ "brief": "scripts/landmarks/utrechtsestraat-21-37-brief.md",
+ "signature": [
+  "utr25_charcoal_keystone_mezzanine",
+  "utr27_alfonsos_dark_shopfront",
+  "utr23_blue_brick_red_sign",
+  "utr33_37_timber_shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-257",
+   "bearing": 257,
+   "lengthM": 41.9,
+   "centre": [
+    4.8980515,
+    52.364692
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02343",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr23_blue_brick_red_sign",
+     "kind": "sign",
+     "where": "Utrechtsestraat 21-23 north pair (s 0..8.2)",
+     "approxSizeM": [
+      8.2,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02343",
+     "how": "brown-brick #21 over dark shopfront beside blue-grey painted brick #23 over white shopfront with bold red tobacco signboard"
+    },
+    {
+     "id": "utr25_charcoal_keystone_mezzanine",
+     "kind": "relief",
+     "where": "Utrechtsestraat 25 tall keystone house (s 8.2..12.0)",
+     "approxSizeM": [
+      3.8,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02343",
+     "how": "tall charcoal-brick upper with white stone window keystones, horizontal string bands and dentil cornice over crisp white 2-storey mezzanine shopfront"
+    },
+    {
+     "id": "utr27_alfonsos_dark_shopfront",
+     "kind": "sign",
+     "where": "Utrechtsestraat 27-31 middle trio (s 13.3..27.0)",
+     "approxSizeM": [
+      13.7,
+      18.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02343",
+     "how": "dark slate-grey 2-storey shopfront (#27-29) beside white mezzanine shopfront (#31) under brown-brick uppers with arched lintels and dentil cornices"
+    },
+    {
+     "id": "utr33_37_timber_shopfronts",
+     "kind": "sign",
+     "where": "Utrechtsestraat 33-37 south trio (s 27.3..41.8)",
+     "approxSizeM": [
+      14.5,
+      15.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02343",
+     "how": "dark charcoal timber shopfronts (#33, #35) and white/red shopfront (#37) under alternating brown and charcoal 3-storey uppers with deep white cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w02-346",
+   "bearing": 346,
+   "lengthM": 8,
+   "centre": [
+    4.898302,
+    52.364673
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02346",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-76",
+   "bearing": 76,
+   "lengthM": 6.1,
+   "centre": [
+    4.89837,
+    52.3646555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-345",
+   "bearing": 345,
+   "lengthM": 5.6,
+   "centre": [
+    4.8983625,
+    52.3645655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02344",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-76",
+   "bearing": 76,
+   "lengthM": 5.2,
+   "centre": [
+    4.8982845,
+    52.3647175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-74",
+   "bearing": 74,
+   "lengthM": 5,
+   "centre": [
+    4.8981979,
+    52.3647735
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000010",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-165",
+   "bearing": 165,
+   "lengthM": 4.2,
+   "centre": [
+    4.898264,
+    52.36469
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02336",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

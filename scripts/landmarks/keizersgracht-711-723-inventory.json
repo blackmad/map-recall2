@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-711-723",
+ "pand": "0363100012178879",
+ "brief": "scripts/landmarks/keizersgracht-711-723-brief.md",
+ "signature": [
+  "kg713_falcks_huis_twin_gables",
+  "kg721_scrolled_bell_gable",
+  "kg711_corner_cafe_red_roof",
+  "kg719_white_console_frieze"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 36.8,
+   "centre": [
+    4.8986289,
+    52.364105
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0005_000175",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg711_corner_cafe_red_roof",
+     "kind": "sign",
+     "where": "Keizersgracht 711 corner house (s 0..4.6)",
+     "approxSizeM": [
+      4.6,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02328",
+     "how": "2-bay red-brick upper under steep red pantile roof with white cornice dormer over dark-grey/white corner cafe shopfront"
+    },
+    {
+     "id": "kg713_falcks_huis_twin_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 713-715 Het Falcks Huis (s 4.8..25.5)",
+     "approxSizeM": [
+      20.7,
+      19.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003026_pano_0005_000175",
+     "how": "6-bay 17th-century red-brown brick complex with horizontal sandstone bands, dark entrance canopy, twin brick neck gables and roof dormers"
+    },
+    {
+     "id": "kg719_white_console_frieze",
+     "kind": "relief",
+     "where": "Keizersgracht 717-719 & 723 dark brick houses (s 25.7..41.6, 47.9..52.8)",
+     "approxSizeM": [
+      20.8,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01001",
+     "how": "dark charcoal brick houses with white doorway surround (#717) and bold white console-bracketed attic cornice (#719)"
+    },
+    {
+     "id": "kg721_scrolled_bell_gable",
+     "kind": "crest",
+     "where": "Keizersgracht 721 bell gable house (s 41.6..47.9)",
+     "approxSizeM": [
+      6.3,
+      17.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00998",
+     "how": "3-bay warm brown-brick facade with stone stoop, iron handrail and sandstone-scrolled bell gable with arched attic window"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 17.9,
+   "centre": [
+    4.8986135,
+    52.3643715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 17.6,
+   "centre": [
+    4.8988484,
+    52.3642295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00996",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-258",
+   "bearing": 258,
+   "lengthM": 11.6,
+   "centre": [
+    4.898507,
+    52.364296
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02332",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-73",
+   "bearing": 73,
+   "lengthM": 11,
+   "centre": [
+    4.8987635,
+    52.364349
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002988_pano_0013_000028",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-258",
+   "bearing": 258,
+   "lengthM": 7.2,
+   "centre": [
+    4.8983565,
+    52.3640875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02328",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg711_curved_cafe_corner",
+     "kind": "window-shape",
+     "where": "Keizersgracht 711 Utrechtsestraat curved corner (s 0..7.7)",
+     "approxSizeM": [
+      7.7,
+      10.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02328",
+     "how": "pale stone-blue upper facade over white curved corner cafe shopfront with dark window frames"
+    }
+   ]
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 5.1,
+   "centre": [
+    4.898572,
+    52.3642175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02334",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-165",
+   "bearing": 165,
+   "lengthM": 4.7,
+   "centre": [
+    4.898559,
+    52.3642505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01003",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

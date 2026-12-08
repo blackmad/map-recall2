@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-220-232",
+ "pand": "0363100012171506",
+ "brief": "scripts/landmarks/amstel-220-232-brief.md",
+ "signature": [
+  "am220_louis_xiv_sandstone",
+  "am228_patrician_double_stoop",
+  "am224_attic_loggia_charcoal",
+  "am230_232_neck_bell_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 22.7,
+   "centre": [
+    4.90081,
+    52.3649005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00930",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "am220_louis_xiv_sandstone",
+     "kind": "crest",
+     "where": "Amstel 220 Louis XIV sandstone facade (s 46.3..51.8)",
+     "approxSizeM": [
+      5.5,
+      14.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00930",
+     "how": "white-sandstone 3-bay facade with central wrought-iron balcony, carved parapet pediment and blue oval crest medallion"
+    },
+    {
+     "id": "am224_attic_loggia_charcoal",
+     "kind": "balcony-ironwork",
+     "where": "Amstel 222-226 riverfront houses (s 22.4..45.8)",
+     "approxSizeM": [
+      23.4,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00930",
+     "how": "5-bay cream-plastered #222 with stone stoop beside charcoal-brick #224 with recessed 4th-floor attic loggia balcony and #226 with white ground floor and twin mansard dormers"
+    },
+    {
+     "id": "am228_patrician_double_stoop",
+     "kind": "relief",
+     "where": "Amstel 228 5-bay mansion (s 10.4..22.0)",
+     "approxSizeM": [
+      11.6,
+      22.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00927",
+     "how": "tall 5-bay brown-brick facade with symmetrical double stone stoop, central white doorway surround, deep white cornice and twin roof chimneys"
+    },
+    {
+     "id": "am230_232_neck_bell_gables",
+     "kind": "crest",
+     "where": "Amstel 230-232 south corner houses (s 0..10.4)",
+     "approxSizeM": [
+      10.4,
+      16.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00924",
+     "how": "charcoal-brick #230 neck gable with stone stoop beside brown-brick #232 corner bell gable with bold red left-bay entrance door"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 22.6,
+   "centre": [
+    4.900702,
+    52.364772
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00972",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg765_767_keizersgracht_return",
+     "kind": "crest",
+     "where": "Keizersgracht 765-767 south canal front (s 0..19.6)",
+     "approxSizeM": [
+      19.6,
+      13.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00972",
+     "how": "warm brown-brick corner return (#767) and 3-bay house (#765) with grey stone plinth, stone stoop and white doorway trim"
+    }
+   ]
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 14.9,
+   "centre": [
+    4.9003925,
+    52.3648545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 8.9,
+   "centre": [
+    4.90058,
+    52.3648
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00934",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-252",
+   "bearing": 252,
+   "lengthM": 5.5,
+   "centre": [
+    4.900531,
+    52.3647645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 5.2,
+   "centre": [
+    4.9004675,
+    52.364799
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-163",
+   "bearing": 163,
+   "lengthM": 4.9,
+   "centre": [
+    4.9005175,
+    52.3648545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00927",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-73",
+   "bearing": 73,
+   "lengthM": 4.9,
+   "centre": [
+    4.9004935,
+    52.364827
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00931",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-252",
+   "bearing": 252,
+   "lengthM": 4.8,
+   "centre": [
+    4.900563,
+    52.3648405
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-162",
+   "bearing": 162,
+   "lengthM": 4.1,
+   "centre": [
+    4.9006026,
+    52.3648258
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00925",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-341",
+   "bearing": 341,
+   "lengthM": 4,
+   "centre": [
+    4.900564,
+    52.364926
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00937",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

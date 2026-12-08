@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-574-598",
+ "pand": "0363100012171414",
+ "brief": "scripts/landmarks/herengracht-574-598-brief.md",
+ "signature": [
+  "hg580_patrician_stoop_console_cornice",
+  "hg574_white_neoclassical_wing",
+  "hg590_598_canal_row",
+  "am216_sandstone_patrician"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 59.8,
+   "centre": [
+    4.8992475,
+    52.3651955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02108",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg590_598_canal_row",
+     "kind": "relief",
+     "where": "Herengracht 586-598 east houses (s 0..62.0)",
+     "approxSizeM": [
+      62,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02108",
+     "how": "row of brown-brick and cream-plastered (#590) patrician canal houses with stone souterrain plinths, stoops, carved doorway surrounds and deep white cornices"
+    },
+    {
+     "id": "hg580_patrician_stoop_console_cornice",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 580 5-bay mansion (s 77.2..90.7)",
+     "approxSizeM": [
+      13.5,
+      18.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0001_000153",
+     "how": "grand 5-bay brown-brick facade with symmetrical double stone stoop, dark wrought-iron stair railings, sculptured carved doorway surround with flanking 1st-floor console scrolls and deep modillion cornice"
+    },
+    {
+     "id": "hg574_white_neoclassical_wing",
+     "kind": "relief",
+     "where": "Herengracht 574-576 white plastered wing (s 98.3..115.8)",
+     "approxSizeM": [
+      17.5,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0001_000153",
+     "how": "5-bay cream-white neoclassical facade over rusticated grey ashlar souterrain plinth with projecting window sill brackets and dentil cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 25.1,
+   "centre": [
+    4.8997225,
+    52.3651675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02120",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "am216_sandstone_patrician",
+     "kind": "relief",
+     "where": "Amstel 216 & Herengracht 598 east Amstel return (s 0..36.7)",
+     "approxSizeM": [
+      36.7,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02120",
+     "how": "monumental 3-bay sandstone-faced Amstel 216 patrician facade beside 5-bay brown-brick Herengracht 598 corner return over continuous grey stone plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 14.9,
+   "centre": [
+    4.8991705,
+    52.364898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 11.6,
+   "centre": [
+    4.899582,
+    52.3650455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 7.6,
+   "centre": [
+    4.89974,
+    52.3650885
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000024",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-256",
+   "bearing": 256,
+   "lengthM": 7.6,
+   "centre": [
+    4.8994005,
+    52.365029
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000019",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-162",
+   "bearing": 162,
+   "lengthM": 7.5,
+   "centre": [
+    4.8993015,
+    52.3649785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-163",
+   "bearing": 163,
+   "lengthM": 7.5,
+   "centre": [
+    4.8990075,
+    52.36488
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-72",
+   "bearing": 72,
+   "lengthM": 7,
+   "centre": [
+    4.899338,
+    52.365019
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000027",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-163",
+   "bearing": 163,
+   "lengthM": 5.9,
+   "centre": [
+    4.899682,
+    52.365113
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-73",
+   "bearing": 73,
+   "lengthM": 5.8,
+   "centre": [
+    4.899262,
+    52.364943
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000025",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-73",
+   "bearing": 73,
+   "lengthM": 5.1,
+   "centre": [
+    4.899652,
+    52.365083
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000032",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-162",
+   "bearing": 162,
+   "lengthM": 4.7,
+   "centre": [
+    4.8993545,
+    52.3650555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

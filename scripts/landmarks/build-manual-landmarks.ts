@@ -51,6 +51,14 @@ import {buildKeizersgracht557565} from './keizersgracht-557-565-builder';
 import {buildKeizersgracht208216} from './keizersgracht-208-216-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
 import {buildSingel2034} from './singel-20-34-builder';
+import {buildHerengracht560572} from './herengracht-560-572-builder';
+import {buildHerengracht574598} from './herengracht-574-598-builder';
+import {buildAmstel220232} from './amstel-220-232-builder';
+import {buildKeizersgracht747763} from './keizersgracht-747-763-builder';
+import {buildKeizersgracht725743} from './keizersgracht-725-743-builder';
+import {buildKeizersgracht711723} from './keizersgracht-711-723-builder';
+import {buildUtrechtsestraat2137} from './utrechtsestraat-21-37-builder';
+import {buildUtrechtsestraat3957} from './utrechtsestraat-39-57-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1652,6 +1660,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='keizersgracht-208-216')buildKeizersgracht208216(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
+    else if(id==='herengracht-560-572')buildHerengracht560572(w,d,helpers);
+    else if(id==='herengracht-574-598')buildHerengracht574598(w,d,helpers);
+    else if(id==='amstel-220-232')buildAmstel220232(w,d,helpers);
+    else if(id==='keizersgracht-747-763')buildKeizersgracht747763(w,d,helpers);
+    else if(id==='keizersgracht-725-743')buildKeizersgracht725743(w,d,helpers);
+    else if(id==='keizersgracht-711-723')buildKeizersgracht711723(w,d,helpers);
+    else if(id==='utrechtsestraat-21-37')buildUtrechtsestraat2137(w,d,helpers);
+    else if(id==='utrechtsestraat-39-57')buildUtrechtsestraat3957(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

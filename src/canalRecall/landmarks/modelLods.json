@@ -9702,5 +9702,109 @@
    "triangles": 596,
    "cap": 600
   }
+ },
+ "herengracht-560-572": {
+  "sourceHash": "f608408de10b1d30",
+  "buildVersion": 2,
+  "bytes": 62948,
+  "triangles": 3624,
+  "lod2": {
+   "sourceHash": "f608408de10b1d30",
+   "buildVersion": 6,
+   "bytes": 15928,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "herengracht-574-598": {
+  "sourceHash": "61ad90470146c0b0",
+  "buildVersion": 2,
+  "bytes": 73252,
+  "triangles": 4607,
+  "lod2": {
+   "sourceHash": "61ad90470146c0b0",
+   "buildVersion": 6,
+   "bytes": 16120,
+   "triangles": 576,
+   "cap": 600
+  }
+ },
+ "amstel-220-232": {
+  "sourceHash": "635f98c42082b4a0",
+  "buildVersion": 2,
+  "bytes": 55620,
+  "triangles": 2991,
+  "lod2": {
+   "sourceHash": "635f98c42082b4a0",
+   "buildVersion": 6,
+   "bytes": 16044,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-747-763": {
+  "sourceHash": "a5f07b197f1cb022",
+  "buildVersion": 2,
+  "bytes": 48884,
+  "triangles": 2320,
+  "lod2": {
+   "sourceHash": "a5f07b197f1cb022",
+   "buildVersion": 6,
+   "bytes": 17172,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-725-743": {
+  "sourceHash": "f9b5bff0f2012eaf",
+  "buildVersion": 2,
+  "bytes": 62856,
+  "triangles": 3405,
+  "lod2": {
+   "sourceHash": "f9b5bff0f2012eaf",
+   "buildVersion": 6,
+   "bytes": 16888,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-711-723": {
+  "sourceHash": "d011da188ea64a05",
+  "buildVersion": 2,
+  "bytes": 55592,
+  "triangles": 2915,
+  "lod2": {
+   "sourceHash": "d011da188ea64a05",
+   "buildVersion": 6,
+   "bytes": 16724,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "utrechtsestraat-21-37": {
+  "sourceHash": "64caf4b6f64b6c94",
+  "buildVersion": 2,
+  "bytes": 37316,
+  "triangles": 1676,
+  "lod2": {
+   "sourceHash": "64caf4b6f64b6c94",
+   "buildVersion": 6,
+   "bytes": 16436,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "utrechtsestraat-39-57": {
+  "sourceHash": "f464a5027738c5c4",
+  "buildVersion": 2,
+  "bytes": 42268,
+  "triangles": 2002,
+  "lod2": {
+   "sourceHash": "f464a5027738c5c4",
+   "buildVersion": 6,
+   "bytes": 16756,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }

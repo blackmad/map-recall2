@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-39-57",
+ "pand": "0363100012178880",
+ "brief": "scripts/landmarks/utrechtsestraat-39-57-brief.md",
+ "signature": [
+  "utr45_1897_balcony_gable",
+  "utr51_curved_iron_balcony",
+  "utr49_55_red_awnings",
+  "utr41_47_white_arched_shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-167",
+   "bearing": 167,
+   "lengthM": 19.7,
+   "centre": [
+    4.8983574,
+    52.3642885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02329",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr49_55_red_awnings",
+     "kind": "canopy",
+     "where": "Utrechtsestraat 49, 53, 55, 57 south row (s 23.9..45.5)",
+     "approxSizeM": [
+      21.6,
+      15.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02329",
+     "how": "bold red cafe awnings at #49 and #55, low charcoal bell-gable #53 and tall black-brick #57 with wrought-iron Juliet balconies"
+    },
+    {
+     "id": "utr51_curved_iron_balcony",
+     "kind": "balcony-ironwork",
+     "where": "Utrechtsestraat 51 gabled house (s 27.5..32.8)",
+     "approxSizeM": [
+      5.3,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02329",
+     "how": "brown-brick gabled facade over carved walnut timber shopfront with protruding semi-circular wrought-iron balcony at 2nd floor"
+    }
+   ]
+  },
+  {
+   "tag": "w02-257",
+   "bearing": 257,
+   "lengthM": 13.4,
+   "centre": [
+    4.8981945,
+    52.3643265
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_01031",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr41_47_white_arched_shopfronts",
+     "kind": "window-shape",
+     "where": "Utrechtsestraat 39-43 & 47 (s 0..14.1, 20.0..23.9)",
+     "approxSizeM": [
+      18,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_01031",
+     "how": "carved walnut timber shopfront (#39), wide 4-bay arched white shopfront (#41-43) and cream-plastered arched-window #47"
+    },
+    {
+     "id": "utr45_1897_balcony_gable",
+     "kind": "balcony-ironwork",
+     "where": "Utrechtsestraat 45 tall 1897 house (s 14.1..20.0)",
+     "approxSizeM": [
+      6,
+      17.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_01031",
+     "how": "tall red-brick facade with white stone lintel bands, 3 tiers of wrought-iron Juliet balconies and stepped parapet gable"
+    }
+   ]
+  },
+  {
+   "tag": "w03-347",
+   "bearing": 347,
+   "lengthM": 12,
+   "centre": [
+    4.8982575,
+    52.3643975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02339",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-78",
+   "bearing": 78,
+   "lengthM": 5.9,
+   "centre": [
+    4.8984675,
+    52.364401
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-346",
+   "bearing": 346,
+   "lengthM": 5,
+   "centre": [
+    4.8984225,
+    52.3644215
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track30_Sphere_00314",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

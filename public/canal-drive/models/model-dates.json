@@ -216,6 +216,21 @@
       "version": "4b496af566554d9d",
       "dateSource": "asset-update"
     },
+    "amstel-220-232": {
+      "updatedAt": "2026-12-08T19:15:57.395Z",
+      "version": "635f98c42082b4a0",
+      "dateSource": "asset-update"
+    },
+    "amstel-220-232.lod1": {
+      "updatedAt": "2026-12-08T19:16:00.314Z",
+      "version": "bd9e937195003de6",
+      "dateSource": "asset-update"
+    },
+    "amstel-220-232.lod2": {
+      "updatedAt": "2026-12-08T19:16:01.569Z",
+      "version": "61b31901ba18ca5b",
+      "dateSource": "asset-update"
+    },
     "amstel-hotel": {
       "updatedAt": "2026-10-13T20:17:51.781Z",
       "version": "e41dd9b73159c0b8",
@@ -4286,6 +4301,36 @@
       "version": "c2704c7623615d0a",
       "dateSource": "asset-update"
     },
+    "herengracht-560-572": {
+      "updatedAt": "2026-12-08T19:16:58.788Z",
+      "version": "f608408de10b1d30",
+      "dateSource": "asset-update"
+    },
+    "herengracht-560-572.lod1": {
+      "updatedAt": "2026-12-08T19:16:00.243Z",
+      "version": "1ffed126e9b5261b",
+      "dateSource": "asset-update"
+    },
+    "herengracht-560-572.lod2": {
+      "updatedAt": "2026-12-08T19:16:00.720Z",
+      "version": "c5a789b1981e12c1",
+      "dateSource": "asset-update"
+    },
+    "herengracht-574-598": {
+      "updatedAt": "2026-12-08T19:15:57.322Z",
+      "version": "61ad90470146c0b0",
+      "dateSource": "asset-update"
+    },
+    "herengracht-574-598.lod1": {
+      "updatedAt": "2026-12-08T19:14:40.983Z",
+      "version": "d97e78a81502fd1a",
+      "dateSource": "asset-update"
+    },
+    "herengracht-574-598.lod2": {
+      "updatedAt": "2026-12-08T19:14:42.265Z",
+      "version": "7284f854beb7d98f",
+      "dateSource": "asset-update"
+    },
     "herepoort-bergpoort": {
       "updatedAt": "2026-10-20T10:12:58.145Z",
       "version": "04ba05c7a02dbb7d",
@@ -5204,6 +5249,51 @@
     "keizersgracht-557-565.lod2": {
       "updatedAt": "2026-12-08T17:21:31.854Z",
       "version": "07ef1d67a4aa5092",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-711-723": {
+      "updatedAt": "2026-12-08T19:15:57.553Z",
+      "version": "d011da188ea64a05",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-711-723.lod1": {
+      "updatedAt": "2026-12-08T19:16:00.403Z",
+      "version": "63f6fc1d4288330a",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-711-723.lod2": {
+      "updatedAt": "2026-12-08T19:14:43.179Z",
+      "version": "f2a878b9495df274",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-725-743": {
+      "updatedAt": "2026-12-08T19:15:57.510Z",
+      "version": "f9b5bff0f2012eaf",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-725-743.lod1": {
+      "updatedAt": "2026-12-08T19:16:00.373Z",
+      "version": "893b3d2b07e9070d",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-725-743.lod2": {
+      "updatedAt": "2026-12-08T19:16:02.124Z",
+      "version": "e01c48bab3674d9d",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-747-763": {
+      "updatedAt": "2026-12-08T19:15:57.450Z",
+      "version": "a5f07b197f1cb022",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-747-763.lod1": {
+      "updatedAt": "2026-12-08T19:16:00.342Z",
+      "version": "f80bc19fdf3d1e67",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-747-763.lod2": {
+      "updatedAt": "2026-12-08T19:16:01.839Z",
+      "version": "d80be6503781f92a",
       "dateSource": "asset-update"
     },
     "keizersgrachtkerk": {
@@ -7617,13 +7707,13 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod1": {
-      "updatedAt": "2026-12-08T17:25:04.725Z",
-      "version": "0d8856ea172b6d73",
+      "updatedAt": "2026-12-08T17:54:19.912Z",
+      "version": "d88bb1db8e3857ca",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod2": {
-      "updatedAt": "2026-12-08T17:25:04.952Z",
-      "version": "674a15532b9e4c28",
+      "updatedAt": "2026-12-08T17:54:19.912Z",
+      "version": "1da369eab7bacca4",
       "dateSource": "asset-update"
     },
     "oudezijds-voorburgwal-92-160": {
@@ -10049,6 +10139,36 @@
     "universiteitstheater.lod2": {
       "updatedAt": "2026-11-14T15:15:05.545Z",
       "version": "0e663c9a6b5039fa",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-21-37": {
+      "updatedAt": "2026-12-08T19:14:30.046Z",
+      "version": "64caf4b6f64b6c94",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-21-37.lod1": {
+      "updatedAt": "2026-12-08T19:14:41.174Z",
+      "version": "86d2defb2daf330e",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-21-37.lod2": {
+      "updatedAt": "2026-12-08T19:14:43.343Z",
+      "version": "3ae8d80af6fb1c33",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-39-57": {
+      "updatedAt": "2026-12-08T19:15:57.614Z",
+      "version": "f464a5027738c5c4",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-39-57.lod1": {
+      "updatedAt": "2026-12-08T19:16:00.429Z",
+      "version": "55507e4eb7213d51",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-39-57.lod2": {
+      "updatedAt": "2026-12-08T19:14:43.500Z",
+      "version": "d4bf56b97bf294c9",
       "dateSource": "asset-update"
     },
     "utrechtsestraat-9-17": {

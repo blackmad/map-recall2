@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-560-572",
+ "pand": "0363100012171094",
+ "brief": "scripts/landmarks/herengracht-560-572-brief.md",
+ "signature": [
+  "hg560_curved_oriel_corner",
+  "hg564_sandstone_gable_564",
+  "hg566_patrician_stoop_dormer",
+  "hg568_572_neck_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 56.6,
+   "centre": [
+    4.8984315,
+    52.36504
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000005",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg568_572_neck_gables",
+     "kind": "crest",
+     "where": "Herengracht 568-572 east canal houses (s 0..21.5)",
+     "approxSizeM": [
+      21.5,
+      19.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002865_pano_0005_000005",
+     "how": "charcoal (#572) and brown-brick (#570, #568) 3-bay canal houses with stone stoops, white doorway surrounds and sandstone-scrolled neck gables"
+    },
+    {
+     "id": "hg566_patrician_stoop_dormer",
+     "kind": "relief",
+     "where": "Herengracht 566 5-bay patrician house (s 22.1..37.0)",
+     "approxSizeM": [
+      14.9,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000625",
+     "how": "5-bay brown-brick facade with symmetrical double stone stoop, carved white doorway surround with oval fanlight, deep console cornice and wide 6-light attic dormer"
+    },
+    {
+     "id": "hg564_sandstone_gable_564",
+     "kind": "crest",
+     "where": "Herengracht 564 sandstone-clad 3-bay house (s 37.0..42.8)",
+     "approxSizeM": [
+      5.9,
+      20.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000625",
+     "how": "full cream sandstone-plastered 3-bay facade with sculpted neck gable, red diamond loft shutters and oval fanlight doorway"
+    },
+    {
+     "id": "hg560_curved_oriel_corner",
+     "kind": "window-shape",
+     "where": "Herengracht 560 / Utrechtsestraat 19 corner (s 56.6..62.0)",
+     "approxSizeM": [
+      5.5,
+      15.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02347",
+     "how": "white two-storey curved bay-window cafe shopfront with coloured stained-glass clerestory transom and overhanging white corner oriel under dark brick uppers"
+    }
+   ]
+  },
+  {
+   "tag": "w02-165",
+   "bearing": 165,
+   "lengthM": 14.5,
+   "centre": [
+    4.898852,
+    52.364853
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-162",
+   "bearing": 162,
+   "lengthM": 13.9,
+   "centre": [
+    4.8984975,
+    52.364893
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 11.3,
+   "centre": [
+    4.8986185,
+    52.3648645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02094",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-252",
+   "bearing": 252,
+   "lengthM": 10.3,
+   "centre": [
+    4.8987255,
+    52.36488
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000008",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-76",
+   "bearing": 76,
+   "lengthM": 8.8,
+   "centre": [
+    4.8980495,
+    52.3649265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02095",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-257",
+   "bearing": 257,
+   "lengthM": 8.7,
+   "centre": [
+    4.89805,
+    52.364926
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02347",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg560_utrecht_19_bay",
+     "kind": "window-shape",
+     "where": "Utrechtsestraat 19 west corner shopfront (s 0..7.2)",
+     "approxSizeM": [
+      7.2,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02347",
+     "how": "white two-storey shopfront and projecting curved upper oriel with red/white stained-glass clerestory band and dark charcoal upper floors"
+    }
+   ]
+  },
+  {
+   "tag": "w08-73",
+   "bearing": 73,
+   "lengthM": 8.1,
+   "centre": [
+    4.8986705,
+    52.36486
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0005_000018",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-164",
+   "bearing": 164,
+   "lengthM": 8.1,
+   "centre": [
+    4.898353,
+    52.3648455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-256",
+   "bearing": 256,
+   "lengthM": 7.2,
+   "centre": [
+    4.8979655,
+    52.3649065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02086",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-343",
+   "bearing": 343,
+   "lengthM": 5.4,
+   "centre": [
+    4.897996,
+    52.3649575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02353",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-162",
+   "bearing": 162,
+   "lengthM": 4.7,
+   "centre": [
+    4.898669,
+    52.3649175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
