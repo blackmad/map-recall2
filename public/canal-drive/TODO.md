@@ -413,10 +413,13 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Peters 10203 follow-ups: the canted corners beside the Hesperiden portieken (front, chamfer and return glazed; 3DBAG has the front flat) and the two-storey canted bay over the east portiek canopy; the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
+  - Round 30 lanes: Staal Linnaeusparkweg 13078 (blocks-staal-linnaeus-20261208), Berlage & Van Epen Spreeuwenpark 14222 (blocks-berlage-spreeuwenpark-20261208).
+  - versteeg-* follow-ups: white court-side stair shafts at the heads; the head gateway as an open passage; the pavilion's striped awning.
+  - dunnebier-* follow-ups: eaves stepping round each chimney; gate scrollwork; three-pane top lights; court balconies; court elevations inferred.
   - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.
   - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat roof dormers and Maasstraat-side oriels; café lettering.
   - effen-2-12 (block face beside noorlander-*): recompiling it under today's kit fails the audit (a gable attic-light frame pierces the roof). Fix that, then apply the saved recolour `_pruned-sheets/gap-colours-20261207/effen-2-12-recolour-intent.json` (brick #584b46, roofTint #9c6a50, wallExposure palette).
-  - Next, by ranked list: Versteeg 14865, Dunnebier Geuzenkade 15016, Staal Linnaeusparkweg 13078.
+  - Next, by ranked list (unmodelled, checked 2026-12-08): Merkelbach & Karsten 14864, Roodenburgh Theophile de Bockstraat 10024, Van Epen Havikslaan 14228, Gratama Apollolaan 10365, Kuipers Zaanhof 14344, Van der Mey Orteliusstraat 14927, Staal-Kropholler Hoofdweg 14935/14936; large: Boeyinga Vogeldorp 14000 (266 pands), Kramer Haarlemmerweg 14861/14862.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the stair edges curl in the photo but are drawn as square piers; the round parapets and the shop lettering are missing.
 - **hoofdweg-wijdeveld:** the roof vents read big and black from the riding camera; the real ones are small zinc finials (fix in progress). Also, the curved row ends are bare 3DBAG facets with the band colour only, and the small glazed bay over no. 397 is a plain box.

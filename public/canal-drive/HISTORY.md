@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Round 29: Versteeg's Bourbonstraat complex and Dunnebier's Geuzenhof (2026-12-08)
+
+- **versteeg-{bourbon-noord,bourbon-zuid,coligny-noord,coligny-zuid}** (G. Versteeg 1937, ordekaart 14865, Bos en Lommer, beside Vorkink's round 24 complex; 33 pands, 6–11 per piece; the ordekaart's 38 counts pand parts):
+  - Grey-brown brick (#6c5d52) with set-in four-light windows and singles; full-height glazed portiek stair bays with drawn mullions over a concrete canopy and a red door between grey panels.
+  - Deep flat eaves (pale fascia over a dark soffit); rainwater pipes on the wall plane; court access galleries with grey balustrades.
+  - The two heads on the Willem de Zwijgerlaan: a 9.3 m gateway under a concrete canopy, glazed shop zones on the low wings; the one-storey Bestevâerstraat row under pantile.
+  - Not drawn: the white stair shafts on the heads' court side; the gateway is a 0.45 m recess, not an open passage; the pavilion's striped awning.
+- **dunnebier-{zwijgerlaan-noord,zwijgerlaan-zuid,geuzenkade,geuzenstraat}** (J. Dunnebier 1933–35, ordekaart 15016, gemeentelijk monument 200722; 47 pands: Geuzenkade 82–83, re-registered in 2023, is missing from the ordekaart list):
+  - The travee rhythm on both long fronts: open portieken 1.6 m deep with blue-grey brick cheeks and seven stone steps, small canted oriels, flat stone canopies, three-part windows with side lights, six small top-storey windows, concrete storage windows over a blue-grey plinth.
+  - Chimneys set corner-on as half-prisms on tapered stone consoles, rising through a broad white boarded eaves; gated passages with bronze bars under canted oriels; chamfered corners with stone bands; the GEUZENHOF heating stack with its bronze letters.
+  - Kit: `Style.frontClear` in harmoniehof-flats-builder (3DBAG fronts standing 4–7 cm off the BAG outline had erased 11 m of court windows); its 37 other users rebuild byte-identical.
+  - Not drawn: the eaves stepping back round each chimney; the gates' scrollwork; three-pane top lights; shop signs; the 1991 court balconies; the court elevations are inferred (no photo reaches the garden).
+- **Rebuild check:** the full build (748 models; the kit change moved the toolchain hash, so none were skipped) left every committed GLB byte-identical.
+- **Gate:** 158 + 7 + 77, all first time.
+
 ## Round 28: first gap-fix round (2026-12-08)
 
 The user asked for periodic gap-fix rounds (2026-12-07): two new-complex rounds, then one round on the board's follow-ups. Four lanes.
