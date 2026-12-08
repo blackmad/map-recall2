@@ -163,10 +163,20 @@ function portiek(wins: Win[], extras: Extra[], s: number) {
   });
 }
 
+/**
+ * The Vaartstraat/Veerstraat corner (kuipers-vaartstraat, native x, z of the corner): a canted oriel over storeys one to three
+ * on a white corbel over the cordon, its front facet on the Veerstraat 0.25-3.25 m from the corner, under a bell gable
+ * (w03-282, recording_2025-07-30_12-07-02_00929; thumb at about 43 px/m: front facet 1.6 m, 45-degree side facets, about 0.7 m
+ * out, the gable 4.4 m wide over the oriel and the drainpipe beside it). Lane gap-bays2-20261208: before, its lights stood in
+ * the wall plane and no gable stood on the corner. The Vlietstraat end of the Veerstraat has no usable photo of a corner oriel.
+ */
+const VEER_CORNERS: [number, number][] = [[-70.79, 6.61]];
+const CORNER_BAY = {from: 1.75, base: 3.0, front: 1.6, out: 0.7, gable: 4.4, gableFrom: 2.2};
+
 type Kind = 'four' | 'three' | 'raised' | 'end' | 'low';
 const kindOf = (st: Style, h: number): Kind => (st === 'veer' ? (h >= 12.9 ? 'four' : h >= 10.5 ? 'three' : 'low') : h >= 14 ? 'raised' : h >= 12 ? 'end' : h >= 8.5 ? 'three' : 'low');
 
-function front(st: Style, i: number, e: Run, own: number[][][], gable: boolean[], holds: [number, number, number][] = []): {F: Front; dormers: [number, number][]; bays: number[]} {
+function front(st: Style, i: number, e: Run, own: number[][][], gable: boolean[], holds: [number, number, number][] = []): {F: Front; dormers: [number, number][]; bays: number[]; corner?: {t: number; h: number}} {
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   const pieces = (e.pieces ?? []).map(([p, q, h]) => {
     const [s0, s1] = [p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y);
@@ -174,7 +184,11 @@ function front(st: Style, i: number, e: Run, own: number[][][], gable: boolean[]
   }).filter(pc => pc.q - pc.p >= 0.5).sort((x, y) => x.p - y.p);
   const wins: Win[][] = pieces.map(() => []), extras: Extra[] = [], dormers: [number, number][] = [], bays: number[] = [];
   const hAt = (s: number) => (pieces.find(pc => s >= pc.p - 0.01 && s <= pc.q + 0.01) ?? pieces[0])?.h ?? 0;
-  const held = (s: number, y: [number, number]) => holds.some(([x, z, yy]) => Math.hypot(e.a[0] + u[0] * s - x, e.a[1] + u[1] * s - z) < 0.8 && yy > y[0] && yy < y[1]);
+  // the corner oriel: on the Veerstraat run (facing 250-310 degrees) that ends at a VEER_CORNERS corner
+  const brg = (Math.atan2(e.n[0], -e.n[1]) * 180 / Math.PI + 360) % 360;
+  const cEnd = st === 'veer' && brg > 250 && brg < 310 ? VEER_CORNERS.map(([x, z]) => Math.hypot(e.a[0] - x, e.a[1] - z) < 0.6 ? 0 : Math.hypot(e.b[0] - x, e.b[1] - z) < 0.6 ? e.len : null).find(v => v !== null) ?? null : null;
+  const cAt = (d: number) => (cEnd === 0 ? d : e.len - d), cornerT = cEnd === null ? null : cAt(CORNER_BAY.from);
+  const held = (s: number, y: [number, number]) => (cornerT !== null && y[0] > 3 && Math.abs(s - cornerT) < CORNER_BAY.base / 2 + 0.6) || holds.some(([x, z, yy]) => Math.hypot(e.a[0] + u[0] * s - x, e.a[1] + u[1] * s - z) < 0.8 && yy > y[0] && yy < y[1]);
   const putWin = (s: number, w: number, y: [number, number], o: OpenOpts, slide = 0.4) => {
     const f = fitOn(pieces, s, w, slide);
     if (f && held(f.s, y)) return null;
@@ -261,28 +275,30 @@ function front(st: Style, i: number, e: Run, own: number[][][], gable: boolean[]
     return {s: [p, q], bands: [[99, C.brick]], wins: wins[k]};
   });
   if (!segs.length) segs.push({s: [0, e.len], bands: [[99, C.brick]], wins: []});
-  return {F: {tag: `k${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true, segs, extra: (b, F) => extras.forEach(x => x(b, F))}, dormers, bays};
+  const corner = cornerT === null ? undefined : {t: cornerT, h: hAt(cornerT)};
+  if (corner) { const gt = cAt(CORNER_BAY.gableFrom); extras.push((b, F) => stepGable(b, F, gt, CORNER_BAY.gable, hAt(gt))); }
+  return {F: {tag: `k${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true, segs, extra: (b, F) => extras.forEach(x => x(b, F))}, dormers, bays, ...(corner ? {corner} : {})};
 }
 
-/** A stepped bell gable over a dakhuis front `w` wide at t: brick steps with white copings, a round light, a finial pier. */
+/**
+ * A toothed bell gable over a dakhuis front `w` wide at t (w03-282, the Veerstraat corner): the outline sweeps up from flat feet
+ * to a 0.8 m neck in a bell curve ((1 - cos)/2 over the rise), cut into small brick teeth, each tread under a white coping; a
+ * white cap and a brick finial pier on the neck, an oval light. Lane gap-bays2-20261208: before, three large steps (a stepped
+ * gable, not the photo's bell).
+ */
+export function bellOutline(hw: number, rise: number, teeth = 6, neck = 0.4): {pts: [number, number][]; treads: [number, number, number][]} {
+  const xs = Array.from({length: teeth + 1}, (_, k) => hw - (hw - neck) * k / teeth), ys = xs.map((_, k) => rise * (1 - Math.cos(Math.PI * k / teeth)) / 2);
+  const right: [number, number][] = [[hw, 0]], treads: [number, number, number][] = [];
+  for (let k = 1; k <= teeth; k++) { right.push([xs[k - 1], ys[k]], [xs[k], ys[k]]); treads.push([xs[k], xs[k - 1], ys[k]]); }
+  const left = right.slice().reverse().map(([x, y]): [number, number] => [-x, y]);
+  return {pts: [[-hw, 0], ...right, ...left.slice(0, -1)], treads};
+}
+
 function stepGable(b: BuildingTools, F: FR, t: number, w: number, h: number) {
-  const hw = Math.min(w / 2 - 0.1, 2.6), steps = 3, rise = 3.0;
-  const pts: [number, number][] = [[-hw, 0], [hw, 0]];
-  for (let k = 0; k < steps; k++) {
-    const x = hw - (k + 1) * hw * 0.8 / steps;
-    pts.push([hw - k * hw * 0.8 / steps, (k + 1) * rise / (steps + 1)], [x, (k + 1) * rise / (steps + 1)]);
-  }
-  pts.push([0.35, rise], [-0.35, rise]);
-  for (let k = steps - 1; k >= 0; k--) {
-    const x = hw - (k + 1) * hw * 0.8 / steps;
-    pts.push([-x, (k + 1) * rise / (steps + 1)], [-(hw - k * hw * 0.8 / steps), (k + 1) * rise / (steps + 1)]);
-  }
+  const hw = Math.min(w / 2 - 0.1, 2.6), rise = 3.0, {pts, treads} = bellOutline(hw, rise);
   poly(b, F.f, t, h, pts, 0.4, C.brick, -0.4);
-  for (let k = 0; k < steps; k++) for (const sg of [-1, 1]) {
-    const x0 = hw - k * hw * 0.8 / steps, x1 = hw - (k + 1) * hw * 0.8 / steps, y = h + (k + 1) * rise / (steps + 1);
-    slab(b, F.f, t + sg * (x0 + x1) / 2, y, x0 - x1 + 0.1, 0.1, 0.48, C.white, -0.42);
-  }
-  slab(b, F.f, t, h + rise, 0.8, 0.12, 0.48, C.white, -0.42);
+  for (const [x0, x1, y] of treads.slice(0, -1)) for (const sg of [-1, 1]) slab(b, F.f, t + sg * (x0 + x1) / 2, h + y, x1 - x0 + 0.06, 0.08, 0.46, C.white, -0.42);
+  slab(b, F.f, t, h + rise, 0.9, 0.12, 0.48, C.white, -0.42);
   slab(b, F.f, t, h + rise + 0.12, 0.3, 0.5, 0.3, C.brick, -0.3);
   archBand(b, F.f, t, h + rise * 0.45, 0.6, 0.6, 0.08, 0.03, C.white, 0, 8);
 }
@@ -361,7 +377,7 @@ function build(b: BuildingTools, raw: Src, st: Style) {
     zoned: w => (st === 'talma' && w.yb > 8.5 && w.yt - w.yb > 2 ? mansard() : w.yt - w.yb > 5 && w.len > 3.0 && isCourt(w.cx + w.n[0] * 1.5, w.cz + w.n[1] * 1.5) ? court(st, w.yt) : null),
     plain: w => w.yt - w.yb < 2.5 || w.len < 2.2 || inOther(w.cx + w.n[0] * 0.3, w.cz + w.n[1] * 0.3) || PLAIN_HOLDOUTS.some(([x, z]) => raw === (vlietSource as unknown) && Math.hypot(w.cx - x, w.cz - z) < 1.6),
   });
-  made.forEach(({F, dormers, bays}) => {
+  made.forEach(({F, dormers, bays, corner}) => {
     const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
     const FR: FR = {f: {origin: F.a, tangent: u, n: F.n}, len: L};
     // a dormer only where the roof behind it is one plane across its width (not over a hip or a dakhuis's cheek, where its pane
@@ -373,6 +389,10 @@ function build(b: BuildingTools, raw: Src, st: Style) {
       windows: TALMA.rows.map(([y0, y1]) => ({y0, y1, cols: 3, rows: 1, margin: 0.2, out: 0.02})),
       bands: [{y: 11.55, h: 0.3, d: 0.15, colour: C.white}, ...TALMA.rows.map(([y0]) => ({y: y0 - 0.12, h: 0.12, d: 0.05, colour: C.white}))],
       corbel: {y0: 2.75, foot: 0.3, colour: C.brick}, colours: {wall: C.brick, trim: C.white, glass: C.glass, frame: C.frame}});
+    if (corner) cantedBayOn(b, FR.f, {plan: {t: corner.t, base: CORNER_BAY.base, front: CORNER_BAY.front, out: CORNER_BAY.out}, body: [VEER.cordon[1] + 0.05, corner.h - 0.5],
+      windows: VEER.rows.filter(([, y1]) => y1 < corner.h - 0.7).map(([y0, y1]) => ({y0, y1, cols: 1, rows: 2, rowWeights: [0.25, 0.75], sideCols: 1, margin: 0.25, out: 0.02})),
+      bands: [{y: corner.h - 0.5, h: 0.2, d: 0.08, colour: C.white}], corbel: {y0: 2.6, foot: 0.3, colour: C.white},
+      colours: {wall: C.brick, trim: C.white, glass: C.glass, frame: C.frame}});
   });
 }
 

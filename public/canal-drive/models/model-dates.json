@@ -5317,8 +5317,8 @@
       "dateSource": "asset-update"
     },
     "kuipers-vaartstraat": {
-      "updatedAt": "2026-12-07T02:17:09.544Z",
-      "version": "ebc423a75b62d91b",
+      "updatedAt": "2026-12-08T05:45:46.666Z",
+      "version": "755be2a3c552a53a",
       "dateSource": "asset-update"
     },
     "kuipers-vaartstraat.lod1": {
@@ -5332,8 +5332,8 @@
       "dateSource": "asset-update"
     },
     "kuipers-vlietstraat": {
-      "updatedAt": "2026-12-07T02:16:31.753Z",
-      "version": "ce97513963746d00",
+      "updatedAt": "2026-12-08T05:45:47.091Z",
+      "version": "17bc570ff82ec965",
       "dateSource": "asset-update"
     },
     "kuipers-vlietstraat.lod1": {
@@ -10572,13 +10572,13 @@
       "dateSource": "asset-update"
     },
     "epen-hobbemakade": {
-      "updatedAt": "2026-12-07T22:15:04.109Z",
-      "version": "5d675528d17bf6c7",
+      "updatedAt": "2026-12-08T05:39:24.049Z",
+      "version": "b8061e9570a89f62",
       "dateSource": "asset-update"
     },
     "epen-gerard-terborgstraat": {
-      "updatedAt": "2026-12-07T22:15:04.300Z",
-      "version": "e18a2879319465c5",
+      "updatedAt": "2026-12-08T05:39:24.166Z",
+      "version": "79435f7f293cdb9c",
       "dateSource": "asset-update"
     },
     "noorlander-bellamystraat": {
@@ -10727,8 +10727,8 @@
       "dateSource": "asset-update"
     },
     "peters-hesperiden": {
-      "updatedAt": "2026-12-07T22:11:11.358Z",
-      "version": "23e250f0ee5ba839",
+      "updatedAt": "2026-12-08T05:54:38.424Z",
+      "version": "8464bd6e3d297d10",
       "dateSource": "asset-update"
     },
     "peters-amstelveenseweg.lod1": {
