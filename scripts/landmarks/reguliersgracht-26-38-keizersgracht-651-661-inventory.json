@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-26-38-keizersgracht-651-661",
+ "pand": "0363100012169156",
+ "brief": "scripts/landmarks/reguliersgracht-26-38-keizersgracht-651-661-brief.md",
+ "signature": [
+  "kg657_white_timber_erker",
+  "rg32_34_scrolled_neck_gables",
+  "kg659_gothic_stoop_garland_gable",
+  "kg655_red_window_awnings",
+  "kg651_653_french_juliet_cornices",
+  "kg661_corner_stoop_dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-88",
+   "bearing": 88,
+   "lengthM": 43.7,
+   "centre": [4.895693, 52.363828],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02046",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg32_34_scrolled_neck_gables",
+     "kind": "crest",
+     "where": "Reguliersgracht 32-34 (E-South s 12.1..24.6)",
+     "approxSizeM": [12.4, 18.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02046",
+     "how": "brown-brick 3-bay #32 with scrolled sandstone neck gable and oval stucco oculus beside dark charcoal 3-bay #34 with twin stoops and scrolled white neck gable"
+    },
+    {
+     "id": "rg26_30_cornices_stoops",
+     "kind": "relief",
+     "where": "Reguliersgracht 26-30 (E-North s 0..18.85)",
+     "approxSizeM": [18.8, 13.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02046",
+     "how": "charcoal #26 over stone ground floor with louvered shutters, brown-brick 3-bay #28 with cornice, and charcoal #30 with stoop and arched dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 29.5,
+   "centre": [4.8954965, 52.363661],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003004_pano_0001_000001",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg657_white_timber_erker",
+     "kind": "other",
+     "where": "Keizersgracht 657 (S s 10.9..14.6)",
+     "approxSizeM": [3.8, 13.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0001_000001",
+     "how": "red-brown brick townhouse with glazed frieze over souterrain, projecting two-storey white timber bay window (erker) on dark timber brackets, and stepped parapet crest"
+    },
+    {
+     "id": "kg659_gothic_stoop_garland_gable",
+     "kind": "crest",
+     "where": "Keizersgracht 659 (S s 14.6..20.8)",
+     "approxSizeM": [6.1, 13.5],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0001_000001",
+     "how": "dark charcoal 3-bay canal house with stone souterrain, raised stoop with gothic-tracery fanlight, and white garlanded neck gable with hoist beam"
+    },
+    {
+     "id": "kg655_red_window_awnings",
+     "kind": "canopy",
+     "where": "Keizersgracht 655 (S s 7.1..10.9)",
+     "approxSizeM": [3.8, 12.9],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0001_000001",
+     "how": "charcoal 2-bay house over grey stone ground floor fitted with terracotta-red projecting fabric sunblinds across all upper window tiers and dormer"
+    },
+    {
+     "id": "kg651_653_french_juliet_cornices",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 651-653 (S s 0..7.1)",
+     "approxSizeM": [7.1, 15.3],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0001_000001",
+     "how": "narrow brown-brick #651 with double portal doors, iron Juliet balconies and dentil cornice beside 2-bay #653 with attic balcony and console cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 18.2,
+   "centre": [4.8953135, 52.363771],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01047",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg661_corner_stoop_dormers",
+     "kind": "relief",
+     "where": "Keizersgracht 661 & Reguliersgracht 36-38 corner (E-South s 0..12.1 & S s 20.8..32.4)",
+     "approxSizeM": [12.1, 14.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01047",
+     "how": "corner ensemble combining brown-brick #661 with raised stone stoop and scrolled dormers, white-stuccoed #36 with canopy and cornice, and Reguliersgracht 38 flank"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 11.8,
+   "centre": [4.8953035, 52.363742],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01055",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg651_rear_wall_flank",
+     "kind": "other",
+     "where": "West party/courtyard flank",
+     "approxSizeM": [11.8, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01055",
+     "how": "courtyard-facing west flank rendered with zoned brickwork and regular multipane sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 11,
+   "centre": [4.895383, 52.3639677],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -56,16 +56,18 @@ const cat = 'src/canalRecall/landmarks/manualCatalogue.json';
 // Textual union: the file carries Python-style floats (`8.0`) a JSON round trip would rewrite, so replace or append only this entry.
 let text = fs.readFileSync(cat, 'utf8');
 const list = JSON.parse(text) as {id: string}[];
-const body = JSON.stringify(entry, null, 1).split('\n').map(l => ' ' + l).join('\n');
+const indent = /\n {2}\{/.test(text) ? 2 : 1;
+const pad = ' '.repeat(indent);
+const body = JSON.stringify(entry, null, indent).split('\n').map(l => pad + l).join('\n');
 const at = list.findIndex(e => e.id === id);
 if (at >= 0) {
-  // entries are top-level objects opened by ' {' and closed by ' }' at indent 1; find this one by its id line
-  const start = text.lastIndexOf('\n {\n', text.indexOf(`\n  "id": ${JSON.stringify(id)},`));
-  const end = text.indexOf('\n }', start + 3) + 3;
+  // entries are top-level objects opened by '<pad>{' and closed by '<pad>}'; find this one by its id line
+  const start = text.lastIndexOf(`\n${pad}{\n`, text.indexOf(`\n${pad.repeat(2)}"id": ${JSON.stringify(id)},`));
+  const end = text.indexOf(`\n${pad}}`, start + indent + 2) + indent + 2;
   text = text.slice(0, start + 1) + body + text.slice(end);
 } else {
-  const close = text.lastIndexOf('\n }');
-  text = text.slice(0, close + 3) + ',\n' + body + text.slice(close + 3);
+  const close = text.lastIndexOf(`\n${pad}}`);
+  text = text.slice(0, close + indent + 2) + ',\n' + body + text.slice(close + indent + 2);
 }
 JSON.parse(text);
 fs.writeFileSync(cat, text);

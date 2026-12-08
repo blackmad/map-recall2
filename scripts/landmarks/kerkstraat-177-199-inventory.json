@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-177-199",
+ "pand": "0363100012176083",
+ "brief": "scripts/landmarks/kerkstraat-177-199-brief.md",
+ "signature": [
+  "kk177_181_shopfront_trio",
+  "kk187_carriage_portal_dormer",
+  "kk189_193_gable_stoop_trio",
+  "kk199_reguliersgracht_corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 22.6,
+   "centre": [4.889865, 52.36339],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00351",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk183_west_courtyard",
+     "kind": "other",
+     "where": "Interior courtyard west wall",
+     "approxSizeM": [22.6, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00351",
+     "how": "brick courtyard wing rendered via zoned brickwork and sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 22.6,
+   "centre": [4.89008, 52.363361],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00337",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk199_reguliersgracht_corner",
+     "kind": "relief",
+     "where": "Kerkstraat 199 / Reguliersgracht east elevation (s 0..15.7)",
+     "approxSizeM": [15.7, 14.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00337",
+     "how": "dark charcoal 4-bay Reguliersgracht corner mansion over white-framed ground shop fascia and classical cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 15.0,
+   "centre": [4.8899365, 52.3632765],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00343",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk177_181_shopfront_trio",
+     "kind": "relief",
+     "where": "Kerkstraat 177-185 (S s 0..29.8)",
+     "approxSizeM": [29.8, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00343",
+     "how": "trio of dark-brown brick 4-storey houses (#177-181) with double-height white-framed leaded shopfronts, striped awnings and cornices beside lower red-brown #183-185 shopfronts"
+    },
+    {
+     "id": "kk187_carriage_portal_dormer",
+     "kind": "crest",
+     "where": "Kerkstraat 187 (S s 29.8..37.3)",
+     "approxSizeM": [7.5, 12.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00343",
+     "how": "dark charcoal carriage warehouse over rusticated white central portal flanked by black double garage doors and projecting arched hoist dormer"
+    },
+    {
+     "id": "kk189_193_gable_stoop_trio",
+     "kind": "crest",
+     "where": "Kerkstraat 189-199 (S s 37.3..67.0)",
+     "approxSizeM": [29.7, 14.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00343",
+     "how": "scrolled sandstone neck gable #189, classical cornice #191-193, red-brick 2-storey #195-197 and charcoal #199 corner house with double black carriage doors"
+    }
+   ]
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 7.5,
+   "centre": [4.8899545, 52.363482],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000726",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk187_north_carriage_rear",
+     "kind": "other",
+     "where": "Kerkstraat 187 north wing",
+     "approxSizeM": [7.5, 9.2],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000726",
+     "how": "zoned brick rear elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w05-13",
+   "bearing": 13,
+   "lengthM": 5.0,
+   "centre": [4.8900805, 52.363465],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000728",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk197_north_wing",
+     "kind": "other",
+     "where": "Kerkstraat 197 north rear wing",
+     "approxSizeM": [5.0, 9.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000728",
+     "how": "zoned brick north elevation"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-67-79",
+ "pand": "0363100012167974",
+ "brief": "scripts/landmarks/vijzelstraat-67-79-brief.md",
+ "signature": [
+  "vz67_herengracht_498_500_portals",
+  "vz67_69_cream_shopfronts",
+  "vz71_walnut_bistro_shopfront",
+  "vz73_red_brick_keystone_facade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-282",
+   "bearing": 282,
+   "lengthM": 64.1,
+   "centre": [
+    4.8928055,
+    52.364678
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01890",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz67_heren_flank_crest",
+     "kind": "crest",
+     "where": "Vijzelstraat corner flank of Herengracht 498-500 (s 0..16.7)",
+     "approxSizeM": [16.7, 16.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01890",
+     "how": "5-bay charcoal-brick corner facade with rusticated white corner quoins, tall crowning cornice and sculpted central attic crest"
+    },
+    {
+     "id": "vz67_69_cream_shopfronts",
+     "kind": "colonnade",
+     "where": "Vijzelstraat 67-69 (s 16.7..31.6)",
+     "approxSizeM": [15.0, 11.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01890",
+     "how": "unified 6-bay cream-white scored stone facade with pilastered classical shopfronts, arched entrance pediments and twin scrolled roof dormers"
+    },
+    {
+     "id": "vz71_walnut_bistro_shopfront",
+     "kind": "colonnade",
+     "where": "Vijzelstraat 71 (s 31.6..38.8)",
+     "approxSizeM": [7.2, 14.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01890",
+     "how": "4-bay dark brown brick house over a warm dark walnut timber bistro shopfront with 4 glazed bays, crowning cornice and twin dormers"
+    },
+    {
+     "id": "vz73_red_brick_keystone_facade",
+     "kind": "relief",
+     "where": "Vijzelstraat 73 (s 38.8..46.2)",
+     "approxSizeM": [7.4, 13.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01890",
+     "how": "3-bay red-brown brick house with white stone horizontal bands, corner quoins, arched white ground shopfront and central roof dormer"
+    },
+    {
+     "id": "vz75_79_brick_shopfronts",
+     "kind": "other",
+     "where": "Vijzelstraat 75A-79 (s 46.2..63.8)",
+     "approxSizeM": [17.6, 15.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01890",
+     "how": "3-bay #75A and 6-bay #77-79 brown-brick facades over broad white stone-framed shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 29.5,
+   "centre": [
+    4.893113,
+    52.364931
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01116",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vz67_herengracht_498_500_portals",
+     "kind": "relief",
+     "where": "Herengracht 498-500 canal front (s 0..29.5)",
+     "approxSizeM": [29.5, 18.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01116",
+     "how": "twin dark charcoal patrician mansions with rusticated white quoins, projecting classical white central portals with curved hoods, stone stoop and sculpted roofline crest"
+    }
+   ]
+  },
+  {
+   "tag": "w03-102",
+   "bearing": 102,
+   "lengthM": 16.9,
+   "centre": [4.8928684, 52.3646633],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-102",
+   "bearing": 102,
+   "lengthM": 12.7,
+   "centre": [4.8929475, 52.3645151],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 10.1,
+   "centre": [4.893032, 52.3643985],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 9.8,
+   "centre": [4.89313, 52.364706],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000998_pano_0004_000749",
+   "capturedAt": "2018-11-21",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-283",
+   "bearing": 283,
+   "lengthM": 8.8,
+   "centre": [4.8930315, 52.3647155],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01106",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-282",
+   "bearing": 282,
+   "lengthM": 7.6,
+   "centre": [4.8932229, 52.3647245],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001543_pano_0000_002297",
+   "capturedAt": "2020-01-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-102",
+   "bearing": 102,
+   "lengthM": 7.5,
+   "centre": [4.892963, 52.364761],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01119",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-281",
+   "bearing": 281,
+   "lengthM": 7.5,
+   "centre": [4.8930061, 52.364755],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01888",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-194",
+   "bearing": 194,
+   "lengthM": 6.8,
+   "centre": [4.8930655, 52.36467],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01101",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-193",
+   "bearing": 193,
+   "lengthM": 5.2,
+   "centre": [4.893219, 52.364771],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-102",
+   "bearing": 102,
+   "lengthM": 4.2,
+   "centre": [4.8930265, 52.3647375],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01119",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-191",
+   "bearing": 191,
+   "lengthM": 4.1,
+   "centre": [4.8929225, 52.3647315],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01102",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

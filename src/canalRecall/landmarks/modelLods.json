@@ -10138,5 +10138,148 @@
    "triangles": 419,
    "cap": 420
   }
+ },
+ "vijzelstraat-67-79": {
+  "sourceHash": "2c3be1259cd818ac",
+  "buildVersion": 2,
+  "bytes": 65816,
+  "triangles": 3804,
+  "lod2": {
+   "sourceHash": "2c3be1259cd818ac",
+   "buildVersion": 6,
+   "bytes": 13560,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "herengracht-502-516": {
+  "sourceHash": "56d1dbc16fa17b42",
+  "buildVersion": 2,
+  "bytes": 70772,
+  "triangles": 4229,
+  "lod2": {
+   "sourceHash": "56d1dbc16fa17b42",
+   "buildVersion": 6,
+   "bytes": 13456,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "herengracht-518-532": {
+  "sourceHash": "397d257cb12b0ea0",
+  "buildVersion": 2,
+  "bytes": 65468,
+  "triangles": 3690,
+  "lod2": {
+   "sourceHash": "397d257cb12b0ea0",
+   "buildVersion": 6,
+   "bytes": 13760,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "reguliersgracht-4-24": {
+  "sourceHash": "a1024bf750c575fe",
+  "buildVersion": 2,
+  "bytes": 47940,
+  "triangles": 2421,
+  "lod2": {
+   "sourceHash": "a1024bf750c575fe",
+   "buildVersion": 6,
+   "bytes": 13372,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "reguliersgracht-26-38-keizersgracht-651-661": {
+  "sourceHash": "3a3083b372777905",
+  "buildVersion": 2,
+  "bytes": 59452,
+  "triangles": 3164,
+  "lod2": {
+   "sourceHash": "3a3083b372777905",
+   "buildVersion": 6,
+   "bytes": 13664,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "keizersgracht-615-649": {
+  "sourceHash": "2e8a439d83d04b21",
+  "buildVersion": 2,
+  "bytes": 87332,
+  "triangles": 5491,
+  "lod2": {
+   "sourceHash": "2e8a439d83d04b21",
+   "buildVersion": 6,
+   "bytes": 15568,
+   "triangles": 479,
+   "cap": 420
+  }
+ },
+ "nieuwe-spiegelstraat-23-41": {
+  "sourceHash": "b3806c5cdd854948",
+  "buildVersion": 2,
+  "bytes": 59216,
+  "triangles": 3117,
+  "lod2": {
+   "sourceHash": "b3806c5cdd854948",
+   "buildVersion": 6,
+   "bytes": 14244,
+   "triangles": 417,
+   "cap": 420
+  }
+ },
+ "keizersgracht-596-614": {
+  "sourceHash": "0d444917573b2366",
+  "buildVersion": 2,
+  "bytes": 73056,
+  "triangles": 4402,
+  "lod2": {
+   "sourceHash": "0d444917573b2366",
+   "buildVersion": 6,
+   "bytes": 13576,
+   "triangles": 413,
+   "cap": 420
+  }
+ },
+ "keizersgracht-616-630": {
+  "sourceHash": "5fd26fafa36cc8a4",
+  "buildVersion": 2,
+  "bytes": 51252,
+  "triangles": 2603,
+  "lod2": {
+   "sourceHash": "5fd26fafa36cc8a4",
+   "buildVersion": 6,
+   "bytes": 13632,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "keizersgracht-632-648": {
+  "sourceHash": "687944a3660d508d",
+  "buildVersion": 2,
+  "bytes": 59692,
+  "triangles": 3381,
+  "lod2": {
+   "sourceHash": "687944a3660d508d",
+   "buildVersion": 6,
+   "bytes": 12780,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "kerkstraat-177-199": {
+  "sourceHash": "9ab4411d98307cec",
+  "buildVersion": 2,
+  "bytes": 47992,
+  "triangles": 2424,
+  "lod2": {
+   "sourceHash": "9ab4411d98307cec",
+   "buildVersion": 6,
+   "bytes": 13376,
+   "triangles": 420,
+   "cap": 420
+  }
  }
 }

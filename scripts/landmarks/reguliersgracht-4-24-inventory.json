@@ -1,0 +1,213 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-4-24",
+ "pand": "0363100012180312",
+ "brief": "scripts/landmarks/reguliersgracht-4-24-brief.md",
+ "signature": [
+  "rg14_16_carriage_neck_gable",
+  "rg12_cartouche_loft_shutter",
+  "rg18_20_rusticated_stone_bases",
+  "rg04_10_pediment_cornices",
+  "rg22_24_spout_gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-88",
+   "bearing": 88,
+   "lengthM": 27.9,
+   "centre": [
+    4.8956507,
+    52.3644083
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02059",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg04_10_pediment_cornices",
+     "kind": "relief",
+     "where": "Reguliersgracht 4-10 north corner canal front (s 32.97..56.88)",
+     "approxSizeM": [24.0, 13.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02059",
+     "how": "charcoal #4 with left door, 2nd-floor iron Juliet railings and scrolled pediment dormer with hoist beam; red-brick 3-bay #6 with pilastered doorway; white/sandstone 2-bay #8 with pilastered doorway; charcoal 3-bay #10 with souterrain, attic frieze slits and central dormer"
+    },
+    {
+     "id": "rg12_cartouche_loft_shutter",
+     "kind": "relief",
+     "where": "Reguliersgracht 12 (s 28.81..32.97)",
+     "approxSizeM": [4.2, 13.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02059",
+     "how": "2-bay light-brick townhouse with stone plinth, carved stone cartouche plaque above ground storey, white loft shutter flanked by narrow sashes under white cornice and hoist beam"
+    }
+   ]
+  },
+  {
+   "tag": "w02-178",
+   "bearing": 178,
+   "lengthM": 11.5,
+   "centre": [
+    4.8955755,
+    52.3642805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01163",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg18_20_rusticated_stone_bases",
+     "kind": "relief",
+     "where": "Reguliersgracht 18-20 (s 6.52..18.86)",
+     "approxSizeM": [12.3, 11.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01163",
+     "how": "charcoal 3-bay #18 and brown-brick 3-bay #20 over rusticated ashlar grey sandstone ground storeys with grooved stone architrave blocks, white multipane sashes and 4-console cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 9.4,
+   "centre": [
+    4.8953455,
+    52.3643135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 8.5,
+   "centre": [
+    4.895422,
+    52.364357
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01147",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg_north_garden_side_1",
+     "kind": "other",
+     "where": "North garden-facing side wall",
+     "approxSizeM": [8.5, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01147",
+     "how": "brick garden side wall modelled via zoned facade with regular multipane sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w05-357",
+   "bearing": 357,
+   "lengthM": 8.3,
+   "centre": [
+    4.895443,
+    52.3644133
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01147",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg_north_garden_side_2",
+     "kind": "other",
+     "where": "North garden-facing side wall behind Herengracht 530-532",
+     "approxSizeM": [8.3, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01147",
+     "how": "brick garden side wall modelled via zoned facade with regular multipane sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w06-179",
+   "bearing": 179,
+   "lengthM": 7.4,
+   "centre": [
+    4.8954269,
+    52.36439
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01161",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg14_16_carriage_neck_gable",
+     "kind": "crest",
+     "where": "Reguliersgracht 14-16 (s 18.86..28.81)",
+     "approxSizeM": [10.0, 16.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01161",
+     "how": "broad brown-brick coachhouse #16 with dark double carriage doors and classical white surround beside red-brick #14 with stoop, spoked fanlight and scrolled sandstone neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w07-177",
+   "bearing": 177,
+   "lengthM": 5.3,
+   "centre": [
+    4.8954625,
+    52.3644475
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01160",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg14_stoop_wheel_fanlight",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersgracht 14 stoop (s 25.45)",
+     "approxSizeM": [4.3, 14.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01160",
+     "how": "raised stone stoop with iron railing and spoked circular transom light over entrance door"
+    }
+   ]
+  },
+  {
+   "tag": "w08-178",
+   "bearing": 178,
+   "lengthM": 4.6,
+   "centre": [
+    4.895405,
+    52.364301
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track16_Sphere_00026",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg22_24_spout_gable",
+     "kind": "crest",
+     "where": "Reguliersgracht 22-24 (s 0..6.52)",
+     "approxSizeM": [6.5, 12.5],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track16_Sphere_00026",
+     "how": "narrow 2-bay brick #22 with sandstone-trimmed stepped/spout gable, white loft shutter and hoist beam beside #24 charcoal 2-bay house"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "name": "Herengracht 518-532 & Reguliersgracht 2",
+ "heightMetres": 20.6,
+ "galleryView": {"yawDeg": 13, "pitchDeg": 14},
+ "bagYear": 1687,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#634b3f",
+  "red": "#7b4539",
+  "greyBrick": "#303337",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Herengracht 518-532 & Reguliersgracht 2 (Geelvinck Hinlopen Huis)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 1879-1883, 4875"
+ }
+}

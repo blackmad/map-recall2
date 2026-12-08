@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-596-614",
+ "pand": "0363100012165045",
+ "brief": "scripts/landmarks/keizersgracht-596-614-brief.md",
+ "signature": [
+  "kg596_white_pilaster_portico",
+  "kg604_double_stoop_triglyph_cornice",
+  "kg606_610_scrolled_neck_gables",
+  "kg600_602_projecting_hoist_dormer",
+  "kg612_614_console_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 42.5,
+   "centre": [4.889976, 52.3639525],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00236",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg596_white_pilaster_portico",
+     "kind": "relief",
+     "where": "Keizersgracht 596-598 (N s 62.5..81.8)",
+     "approxSizeM": [19.3, 13.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00236",
+     "how": "monumental dark charcoal #596 mansion with curved stoop, projecting white sandstone central entrance pilasters, carved filigree transom, arched 1st-floor pediment and deep classical cornice beside 2-bay #598"
+    },
+    {
+     "id": "kg600_602_projecting_hoist_dormer",
+     "kind": "crest",
+     "where": "Keizersgracht 600-602 (N s 52.1..62.5)",
+     "approxSizeM": [10.4, 16.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00236",
+     "how": "5-storey charcoal #602 with classical portal and garlanded 4-console cornice beside #600 with tall central projecting hoist dormer flanked by square attic side windows"
+    },
+    {
+     "id": "kg604_double_stoop_triglyph_cornice",
+     "kind": "relief",
+     "where": "Keizersgracht 604 (N s 37.2..52.1)",
+     "approxSizeM": [14.9, 16.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00236",
+     "how": "wide 3-bay brick palace with double-flight curved stone stoop, white-pilastered portal and upper pediment bay, sandstone corner pilasters and triglyph cornice with twin hoist beams"
+    },
+    {
+     "id": "kg606_610_scrolled_neck_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 606-610 (N s 15.1..37.2)",
+     "approxSizeM": [22.1, 21.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00236",
+     "how": "trio of 3-bay brown-brick houses (#606, #608, #610) with raised stone stoops, white-pilastered doorways, wall lanterns and scrolled sandstone neck gables (#610 with twin stucco oval cartouches)"
+    },
+    {
+     "id": "kg612_614_console_cornices",
+     "kind": "relief",
+     "where": "Keizersgracht 612-614 (N s 0..14.7)",
+     "approxSizeM": [14.7, 18.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00236",
+     "how": "charcoal 4-bay #612 with stoop and 8-console triglyph cornice beside brown-brick 2-bay #614 over white stone souterrain with 5-console cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 24.6,
+   "centre": [4.8896325, 52.363887],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00374",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg596_spiegelstraat_west_flank",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat west flank (#596 side)",
+     "approxSizeM": [24.6, 14.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00374",
+     "how": "Nieuwe Spiegelstraat brick side elevation rendered via zoned brickwork and sash rows"
+    }
+   ]
+  },
+  {"tag": "w03-103", "bearing": 103, "lengthM": 14, "centre": [4.8902575, 52.3638485], "evidence": "photo", "panoId": "recording_2025-06-16_06-21-55_00243", "capturedAt": "2025-06-16", "checked": true, "items": [{"id": "kg614_east_courtyard", "kind": "other", "where": "East side wall", "approxSizeM": [14.0, 14.0], "plan": "simplified", "seenIn": "recording_2025-06-16_06-21-55_00243", "how": "zoned brick courtyard wall"}]},
+  {"tag": "w04-103", "bearing": 103, "lengthM": 13.3, "centre": [4.8902019, 52.3636955], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000734", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "kg614_rear_wing", "kind": "other", "where": "East rear wing", "approxSizeM": [13.3, 12.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000734", "how": "zoned brick rear elevation"}]},
+  {"tag": "w05-193", "bearing": 193, "lengthM": 11.7, "centre": [4.8900805, 52.3636715], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000727", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "kerkstraat_rear_193_a", "kind": "other", "where": "South Kerkstraat elevation", "approxSizeM": [11.7, 10.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000727", "how": "zoned brick rear facade facing Kerkstraat"}]},
+  {"tag": "w06-283", "bearing": 283, "lengthM": 7, "centre": [4.889866, 52.3637725], "evidence": "photo", "panoId": "recording_2025-06-16_06-21-55_00230", "capturedAt": "2025-06-16", "checked": true, "items": [{"id": "courtyard_west_283", "kind": "other", "where": "West courtyard bay", "approxSizeM": [7.0, 12.0], "plan": "simplified", "seenIn": "recording_2025-06-16_06-21-55_00230", "how": "zoned brick facade"}]},
+  {"tag": "w07-103", "bearing": 103, "lengthM": 6.9, "centre": [4.889703, 52.3637955], "evidence": "photo", "panoId": "recording_2025-06-16_06-21-55_00237", "capturedAt": "2025-06-16", "checked": true, "items": [{"id": "courtyard_east_103", "kind": "other", "where": "East courtyard bay", "approxSizeM": [6.9, 12.0], "plan": "simplified", "seenIn": "recording_2025-06-16_06-21-55_00237", "how": "zoned brick facade"}]},
+  {"tag": "w08-193", "bearing": 193, "lengthM": 6.9, "centre": [4.8896425, 52.363772], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000721", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "kerkstraat_rear_193_b", "kind": "other", "where": "South Kerkstraat carriage facade", "approxSizeM": [6.9, 10.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000721", "how": "zoned brick facade"}]},
+  {"tag": "w09-194", "bearing": 194, "lengthM": 5.8, "centre": [4.8899075, 52.363695], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000725", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "kerkstraat_rear_194_a", "kind": "other", "where": "South Kerkstraat narrow house", "approxSizeM": [5.8, 10.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000725", "how": "zoned brick facade"}]},
+  {"tag": "w10-194", "bearing": 194, "lengthM": 5.4, "centre": [4.8897905, 52.3637995], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000723", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "kerkstraat_rear_194_b", "kind": "other", "where": "South Kerkstraat painted house", "approxSizeM": [5.4, 10.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000723", "how": "zoned brick facade"}]},
+  {"tag": "w11-283", "bearing": 283, "lengthM": 4.2, "centre": [4.8898728, 52.3637195], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000719", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "courtyard_west_short", "kind": "other", "where": "West courtyard return", "approxSizeM": [4.2, 10.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000719", "how": "zoned brick facade"}]}
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

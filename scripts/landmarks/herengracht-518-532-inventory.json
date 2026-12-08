@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-518-532",
+ "pand": "0363100012167981",
+ "brief": "scripts/landmarks/herengracht-518-532-brief.md",
+ "signature": [
+  "hg518_geelvinck_portal_crest",
+  "hg520_double_stoop_consoles",
+  "hg524_528_neck_gables_cornice",
+  "hg530_532_reguliers2_corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 25.4,
+   "centre": [4.8948865, 52.3645745],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01146",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg532_reguliers2_flank",
+     "kind": "other",
+     "where": "Reguliersgracht 2 east canal flank (s 0..6.2)",
+     "approxSizeM": [6.2, 14.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01146",
+     "how": "dark charcoal-brick return facade with stone souterrain and white multipane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 14.3,
+   "centre": [4.8948245, 52.3646995],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01140",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg518_geelvinck_portal_crest",
+     "kind": "crest",
+     "where": "Herengracht 518 Geelvinck Hinlopen Huis (s 64.6..79.4)",
+     "approxSizeM": [14.8, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01140",
+     "how": "5-bay brown-brick patrician mansion with curved baroque stone stoop, three-storey sandstone central portal bay, carved window aprons, bracketed cornice and sculpted rooftop crest"
+    },
+    {
+     "id": "hg524_528_neck_gables_cornice",
+     "kind": "crest",
+     "where": "Herengracht 522-528 (s 20.0..49.7)",
+     "approxSizeM": [29.7, 21.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01140",
+     "how": "row of four 3-bay canal houses with stone stoops, scrolled sandstone neck gables (#524, #526 with oculus), bracketed cornices (#522, #528) and hoist beams"
+    },
+    {
+     "id": "hg530_532_reguliers2_corner",
+     "kind": "relief",
+     "where": "Herengracht 530-532 & Reguliersgracht 2 corner (s 0..20.0)",
+     "approxSizeM": [20.0, 19.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01140",
+     "how": "3-bay #530 with stone stoop and 8-console cornice beside 2-bay dark charcoal #532 and Reguliersgracht 2 corner house with dormers"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 14,
+   "centre": [4.8946015, 52.364729],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002970_pano_0009_000100",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg520_double_stoop_consoles",
+     "kind": "relief",
+     "where": "Herengracht 520 (s 49.7..64.6)",
+     "approxSizeM": [14.9, 17.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0009_000100",
+     "how": "5-bay red-brown brick mansion with symmetrical double stone stoop, classical white doorway surround with spoked fanlight, carved console brackets and deep white cornice"
+    }
+   ]
+  },
+  {"tag": "w04-283", "bearing": 283, "lengthM": 13.3, "centre": [4.894641, 52.3645214], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01134", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w05-103", "bearing": 103, "lengthM": 10.8, "centre": [4.894645, 52.3645324], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01142", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w06-284", "bearing": 284, "lengthM": 9.5, "centre": [4.894617, 52.3645295], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01133", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w07-103", "bearing": 103, "lengthM": 5.7, "centre": [4.8946675, 52.364482], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w08-284", "bearing": 284, "lengthM": 5, "centre": [4.8948165, 52.36449], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01136", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w09-193", "bearing": 193, "lengthM": 4.6, "centre": [4.894555, 52.3645665], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w10-193", "bearing": 193, "lengthM": 4.5, "centre": [4.894741, 52.3645025], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
