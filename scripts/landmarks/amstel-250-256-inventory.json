@@ -1,0 +1,201 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-250-256",
+ "pand": "0363100012182811",
+ "brief": "scripts/landmarks/amstel-250-256-brief.md",
+ "signature": [
+  "am250_252_254_klokgevels_red_shutters",
+  "am250_256_balustrade_dark_shutters",
+  "am250_kerkstraat_bay_corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 22.2,
+   "centre": [
+    4.9014265,
+    52.363707
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01252",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am250_252_254_klokgevels_red_shutters",
+     "kind": "relief",
+     "where": "Amstel 250-254 quay front (s 23.0..37.8)",
+     "approxSizeM": [14.8, 16.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01252",
+     "how": "white-plastered 2-bay #250 with bracketed cornice beside twin brown and charcoal klokgevels (#252, #254) with red-painted loft shutters, stone stoops and sandstone crests"
+    },
+    {
+     "id": "am250_256_balustrade_dark_shutters",
+     "kind": "balcony-ironwork",
+     "where": "Amstel 256 & corner quay front (s 0..23.0)",
+     "approxSizeM": [23.0, 14.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01253",
+     "how": "dark charcoal 4-bay mansion #256 with full-height dark louvered window shutters, white classical doorway surround, white cornice and turned stone roof balustrade beside brown corner house"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 10.6,
+   "centre": [
+    4.901402,
+    52.3635975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01293",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am250_kerkstraat_bay_corner",
+     "kind": "window-shape",
+     "where": "Kerkstraat SE corner front (s 0..10.6)",
+     "approxSizeM": [10.6, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01293",
+     "how": "brown-brick 1939-43 corner wing with projecting white timber oriel bay over stone lintel and red-brick pointed gable"
+    }
+   ]
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 6.5,
+   "centre": [
+    4.901197,
+    52.3637035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01295",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am250_kerkstraat_west_step",
+     "kind": "window-shape",
+     "where": "Kerkstraat S front (s 0..6.5)",
+     "approxSizeM": [6.5, 16.5],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01295",
+     "how": "brown brick corner facade with white bay window"
+    }
+   ]
+  },
+  {
+   "tag": "w04-252",
+   "bearing": 252,
+   "lengthM": 5.7,
+   "centre": [
+    4.901138,
+    52.3637195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 5.1,
+   "centre": [
+    4.9012545,
+    52.36369
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 4.9,
+   "centre": [
+    4.901275,
+    52.3636155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01294",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am250_kerkstraat_door_459",
+     "kind": "window-shape",
+     "where": "Kerkstraat 459 doorway step",
+     "approxSizeM": [4.9, 14.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01294",
+     "how": "brown-brick doorway in tall white frame beside garage doors"
+    }
+   ]
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 4.7,
+   "centre": [
+    4.901214,
+    52.363667
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01248",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am250_north_alley_step",
+     "kind": "other",
+     "where": "north courtyard step",
+     "approxSizeM": [4.7, 15.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01248",
+     "how": "brick flank"
+    }
+   ]
+  },
+  {
+   "tag": "w08-254",
+   "bearing": 254,
+   "lengthM": 4.5,
+   "centre": [
+    4.9013185,
+    52.3636025
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track09_Sphere_00014",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "am250_west_party_step",
+     "kind": "other",
+     "where": "west rear wall",
+     "approxSizeM": [4.5, 13.0],
+     "plan": "simplified",
+     "seenIn": "b_20241203_1333_Track09_Sphere_00014",
+     "how": "brick rear wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

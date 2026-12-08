@@ -51,6 +51,14 @@ import {buildKeizersgracht557565} from './keizersgracht-557-565-builder';
 import {buildKeizersgracht208216} from './keizersgracht-208-216-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
 import {buildSingel2034} from './singel-20-34-builder';
+import {buildKeizersgracht768784} from './keizersgracht-768-784-builder';
+import {buildKeizersgracht786804} from './keizersgracht-786-804-builder';
+import {buildKeizersgracht808824} from './keizersgracht-808-824-builder';
+import {buildAmstel236248} from './amstel-236-248-builder';
+import {buildAmstel250256} from './amstel-250-256-builder';
+import {buildUtrechtsestraat6175} from './utrechtsestraat-61-75-builder';
+import {buildUtrechtsestraat7791} from './utrechtsestraat-77-91-builder';
+import {buildKerkstraat425451} from './kerkstraat-425-451-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1652,6 +1660,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='keizersgracht-208-216')buildKeizersgracht208216(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
+    else if(id==='keizersgracht-768-784')buildKeizersgracht768784(w,d,helpers);
+    else if(id==='keizersgracht-786-804')buildKeizersgracht786804(w,d,helpers);
+    else if(id==='keizersgracht-808-824')buildKeizersgracht808824(w,d,helpers);
+    else if(id==='amstel-236-248')buildAmstel236248(w,d,helpers);
+    else if(id==='amstel-250-256')buildAmstel250256(w,d,helpers);
+    else if(id==='utrechtsestraat-61-75')buildUtrechtsestraat6175(w,d,helpers);
+    else if(id==='utrechtsestraat-77-91')buildUtrechtsestraat7791(w,d,helpers);
+    else if(id==='kerkstraat-425-451')buildKerkstraat425451(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

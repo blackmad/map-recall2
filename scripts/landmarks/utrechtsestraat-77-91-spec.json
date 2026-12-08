@@ -1,0 +1,21 @@
+{
+  "id": "utrechtsestraat-77-91",
+  "name": "Utrechtsestraat 77-91",
+  "pand": "0363100012178867",
+  "extraPands": [
+    "0363100012178787",
+    "0363100012178786",
+    "0363100012171944",
+    "0363100012178616",
+    "0363100012178614",
+    "0363100012178613",
+    "0363100012178782",
+    "0363100012178615"
+  ],
+  "kind": "commercial",
+  "architect": "Diverse 18e-19e-eeuwse winkelgevels (o.a. H.P. Berlage-kring / Loft-hoek Kerkstraat)",
+  "style": "18th- and late 19th-century shopping street & Kerkstraat corner wing",
+  "priority": 100,
+  "tags": ["street-front", "amstelveldbuurt", "utrechtsestraat", "kerkstraat", "shops"],
+  "note": "Continuous Utrechtsestraat east shopping row #77-#91 wrapping the Kerkstraat SW corner (#91 Loft)."
+}

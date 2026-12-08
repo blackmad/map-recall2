@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-236-248",
+ "pand": "0363100012182812",
+ "brief": "scripts/landmarks/amstel-236-248-brief.md",
+ "signature": [
+  "am236_238_pediment_oculus_240_balconies",
+  "am236_246_248_twin_white_klokgevels",
+  "am236_kg826_corner_klokgevel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 34.2,
+   "centre": [
+    4.9010699,
+    52.363886
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00910",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_kg826_corner_klokgevel",
+     "kind": "window-shape",
+     "where": "Keizersgracht 826 N canal front (s 0..4.3)",
+     "approxSizeM": [4.3, 13.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00910",
+     "how": "dark charcoal brick corner house with white souterrain plinth and large multi-pane studio ground window"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 15.1,
+   "centre": [
+    4.9013435,
+    52.3638665
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01249",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_238_pediment_oculus_240_balconies",
+     "kind": "relief",
+     "where": "Amstel 236-240 quay front (s 19.8..33.6)",
+     "approxSizeM": [13.8, 14.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01249",
+     "how": "charcoal #236 with white plinth and wrought-iron Juliet rails beside white-plastered #238 with rusticated ashlar ground floor, double door & curved oculus pediment, and white #240"
+    },
+    {
+     "id": "am236_246_248_twin_white_klokgevels",
+     "kind": "relief",
+     "where": "Amstel 242-248 quay front (s 0..19.8)",
+     "approxSizeM": [19.8, 15.2],
+     "plan": "modelled",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00162",
+     "how": "twin white-plastered klokgevels (#246-#248) with oval oculi and scrolled gables beside charcoal #244 with 4-console cornice and brown-brick #242"
+    }
+   ]
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 8.6,
+   "centre": [
+    4.9010755,
+    52.363841
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01253",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_south_courtyard_8m",
+     "kind": "other",
+     "where": "south courtyard flank",
+     "approxSizeM": [8.6, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01253",
+     "how": "brick flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 6.1,
+   "centre": [
+    4.900959,
+    52.363845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 5.3,
+   "centre": [
+    4.9008895,
+    52.363806
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-168",
+   "bearing": 168,
+   "lengthM": 5.1,
+   "centre": [
+    4.9011034,
+    52.363778
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003002_pano_0002_000052",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_south_return_5m",
+     "kind": "other",
+     "where": "south rear return",
+     "approxSizeM": [5.1, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003002_pano_0002_000052",
+     "how": "brick return wall"
+    }
+   ]
+  },
+  {
+   "tag": "w07-253",
+   "bearing": 253,
+   "lengthM": 4.9,
+   "centre": [
+    4.900841,
+    52.36382
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0005_000064",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_west_rear_5m",
+     "kind": "other",
+     "where": "west rear wall",
+     "approxSizeM": [4.9, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003026_pano_0005_000064",
+     "how": "brick rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 4.8,
+   "centre": [
+    4.901156,
+    52.3638555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00911",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_kg_return_4m",
+     "kind": "other",
+     "where": "Keizersgracht 826 N side",
+     "approxSizeM": [4.8, 12.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00911",
+     "how": "charcoal corner return"
+    }
+   ]
+  },
+  {
+   "tag": "w09-342",
+   "bearing": 342,
+   "lengthM": 4.3,
+   "centre": [
+    4.901103,
+    52.363824
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00910",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_kg826_north_front",
+     "kind": "window-shape",
+     "where": "Keizersgracht 826 N facade",
+     "approxSizeM": [4.3, 12.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00910",
+     "how": "dark charcoal corner facade with white souterrain plinth and multi-pane studio window"
+    }
+   ]
+  },
+  {
+   "tag": "w10-163",
+   "bearing": 163,
+   "lengthM": 4.1,
+   "centre": [
+    4.90117,
+    52.3637925
+   ],
+   "evidence": "photo",
+   "panoId": "20241203_0939_Track10-1_Sphere_00171",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "am236_south_return_4m",
+     "kind": "other",
+     "where": "south courtyard step",
+     "approxSizeM": [4.1, 12.0],
+     "plan": "simplified",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00171",
+     "how": "plain brick return"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
