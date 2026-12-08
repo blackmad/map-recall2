@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "9adba351e5866d5fd6c4ff54b31259d1ad19e49c05109a53f6178df5452a8bf2"
+      "sha256": "50b7882849a55c9cc1eaab2a8eabe526d8938ab62c13fad108b7acbfa618f554"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
