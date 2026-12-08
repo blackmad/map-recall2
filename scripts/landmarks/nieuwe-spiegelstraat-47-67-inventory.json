@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-47-67",
+ "pand": "0363100012177263",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-47-67-brief.md",
+ "signature": [
+  "ns47_51_corner_neck_gable",
+  "ns53_55_bruens_banded_brick",
+  "ns63_67_royal_delft_shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 16.2,
+   "centre": [
+    4.888509,
+    52.363141
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00243",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns47_51_corner_neck_gable",
+     "kind": "crest",
+     "where": "Kerkstraat 146 & Nieuwe Spiegelstraat 47-51 (s=0..22.5)",
+     "approxSizeM": [
+      22.5,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track18_Sphere_00052",
+     "how": "dark charcoal corner Kerkstraat 146 with stoop beside yellow-brick #47 dentil cornice and #49-#51 neck gables"
+    },
+    {
+     "id": "ns53_55_bruens_banded_brick",
+     "kind": "relief",
+     "where": "Nieuwe Spiegelstraat 53-59 (s=22.5..41.2)",
+     "approxSizeM": [
+      18.7,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track18_Sphere_00057",
+     "how": "red-brick Bruens #53 with stone bands and red shop fascia beside wide #55 spout gable and #57-#59 white shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w02-209",
+   "bearing": 209,
+   "lengthM": 15.9,
+   "centre": [
+    4.8885545,
+    52.363043
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00249",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns63_67_royal_delft_shopfront",
+     "kind": "sign",
+     "where": "Nieuwe Spiegelstraat 61-67 (s=41.2..61.1)",
+     "approxSizeM": [
+      19.9,
+      14.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_02623",
+     "how": "Royal Delft corner shopfront (#67) with dark timber frieze and striped awning beside #61-#65 white shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w03-28",
+   "bearing": 28,
+   "lengthM": 11.1,
+   "centre": [
+    4.888638,
+    52.3631815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00359",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns_kerkstraat_return",
+     "kind": "window-shape",
+     "where": "Kerkstraat 146 north return (s=0..5.3)",
+     "approxSizeM": [
+      5.3,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00359",
+     "how": "dark charcoal brick corner return with white shopframe and sashes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

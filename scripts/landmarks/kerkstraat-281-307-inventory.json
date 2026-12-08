@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-281-307",
+ "pand": "0363100012179262",
+ "brief": "scripts/landmarks/kerkstraat-281-307-brief.md",
+ "signature": [
+  "ks281_banded_brick_dormers",
+  "ks293_295_sandstone_gable_doors",
+  "ks297_307_portico_carriage_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 29.8,
+   "centre": [
+    4.8947539,
+    52.3626245
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250115_1329_Track11_Sphere_00018",
+   "capturedAt": "2025-01-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks281_banded_brick_dormers",
+     "kind": "relief",
+     "where": "Kerkstraat 281-283 (s=0..14.4)",
+     "approxSizeM": [
+      14.4,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002364_pano_0002_000313",
+     "how": "tall 4-storey red-brown brick #281 with white stone horizontal bands and twin dormers beside #283 carriage facade"
+    },
+    {
+     "id": "ks293_295_sandstone_gable_doors",
+     "kind": "crest",
+     "where": "Kerkstraat 285-295 (s=14.8..39.0)",
+     "approxSizeM": [
+      24.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002865_pano_0011_000059",
+     "how": "white-plastered 1990 infill (#285-289) beside #293 sandstone scrolled bell gable and #295 spout gable"
+    },
+    {
+     "id": "ks297_307_portico_carriage_row",
+     "kind": "relief",
+     "where": "Kerkstraat 297-307 (s=39.0..80.1)",
+     "approxSizeM": [
+      41.1,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002364_pano_0002_000300",
+     "how": "red-brown #297-301 with classical doorway portico and red garage doors beside #303-305 twin carriage portals and #307 charcoal brick"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 21.8,
+   "centre": [
+    4.895002,
+    52.3626915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01213",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks307_east_flank",
+     "kind": "other",
+     "where": "east wing flank",
+     "approxSizeM": [
+      21.8,
+      13.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01213",
+     "how": "brick side flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 20.5,
+   "centre": [
+    4.894572,
+    52.362743
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01228",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks281_west_flank",
+     "kind": "other",
+     "where": "west wing flank",
+     "approxSizeM": [
+      20.5,
+      13.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01228",
+     "how": "brick side flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 9.3,
+   "centre": [
+    4.8946708,
+    52.3628245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-12",
+   "bearing": 12,
+   "lengthM": 7.5,
+   "centre": [
+    4.894881,
+    52.362824
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-12",
+   "bearing": 12,
+   "lengthM": 7.4,
+   "centre": [
+    4.8949826,
+    52.362794
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-13",
+   "bearing": 13,
+   "lengthM": 5.7,
+   "centre": [
+    4.8947846,
+    52.3628285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

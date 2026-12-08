@@ -1,0 +1,26 @@
+{
+ "name": "Kerkstraat 257-279",
+ "heightMetres": 15.8,
+ "galleryView": {
+  "yawDeg": 193,
+  "pitchDeg": 14
+ },
+ "bagYear": 1671,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#6b4c40",
+  "red": "#9d312c",
+  "greyBrick": "#2e3135",
+  "stone": "#e4e0d5",
+  "concrete": "#8e8f8b",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8b4736",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Kerkstraat 257-279",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 2855-2865"
+ }
+}

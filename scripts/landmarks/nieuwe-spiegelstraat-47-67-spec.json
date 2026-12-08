@@ -1,0 +1,26 @@
+{
+ "name": "Nieuwe Spiegelstraat 47-67",
+ "heightMetres": 14.7,
+ "galleryView": {
+  "yawDeg": 299,
+  "pitchDeg": 14
+ },
+ "bagYear": 1726,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#6b4b3e",
+  "red": "#8e3f32",
+  "greyBrick": "#2e3135",
+  "stone": "#e5e2d8",
+  "concrete": "#8d8f8b",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#422e22",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 47-67",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 2902, 5520-5524"
+ }
+}

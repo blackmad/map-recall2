@@ -1,0 +1,207 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-694-710",
+ "pand": "0363100012167486",
+ "brief": "scripts/landmarks/keizersgracht-694-710-brief.md",
+ "signature": [
+  "kg694_700_cornice_balustrade",
+  "kg702_706_neck_gables",
+  "kg708_710_twin_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 35.2,
+   "centre": [
+    4.8949471,
+    52.3632799
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003046_pano_0009_000077",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg694_700_cornice_balustrade",
+     "kind": "relief",
+     "where": "Keizersgracht 694-700 & 706 eaves (s=13..67)",
+     "approxSizeM": [
+      32,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000058",
+     "how": "white bracketed cornices, balustraded attic gallery (#706) and grey stone souterrain plinths"
+    },
+    {
+     "id": "kg702_706_neck_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 702-704 sandstone neck gables (s=28..42.8)",
+     "approxSizeM": [
+      14.8,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0002_000356",
+     "how": "twin 3-bay brown brick neck gables with sandstone scrolls, stoops and hoist beams"
+    },
+    {
+     "id": "kg708_710_twin_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 708-710 east canal pair (s=0..13.1)",
+     "approxSizeM": [
+      13.1,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00833",
+     "how": "charcoal neck gable #708 with sandstone scrolls beside narrow brown spout gable #710 with oval oculi and cream ashlar base"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 28.1,
+   "centre": [
+    4.895155,
+    52.3631213
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00834",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg710_east_flank",
+     "kind": "other",
+     "where": "east rear wing",
+     "approxSizeM": [
+      28.1,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00834",
+     "how": "brick rear wing with regular sash window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 14.4,
+   "centre": [
+    4.8946719,
+    52.363252
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00817",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg694_west_flank",
+     "kind": "other",
+     "where": "west rear wing",
+     "approxSizeM": [
+      14.4,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00817",
+     "how": "brick rear wing with sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 13.3,
+   "centre": [
+    4.8947035,
+    52.3631035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00818",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg694_courtyard_w",
+     "kind": "other",
+     "where": "courtyard west flank",
+     "approxSizeM": [
+      13.3,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00818",
+     "how": "brick courtyard flank with sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 13.1,
+   "centre": [
+    4.894776,
+    52.3630325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 7.7,
+   "centre": [
+    4.894674,
+    52.363134
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00826",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg710_courtyard_e",
+     "kind": "other",
+     "where": "courtyard east flank",
+     "approxSizeM": [
+      7.7,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00826",
+     "how": "brick courtyard flank"
+    }
+   ]
+  },
+  {
+   "tag": "w07-193",
+   "bearing": 193,
+   "lengthM": 5.5,
+   "centre": [
+    4.8950712,
+    52.3630031
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

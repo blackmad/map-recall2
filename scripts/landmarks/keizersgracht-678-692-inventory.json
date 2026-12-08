@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-678-692",
+ "pand": "0363100012179307",
+ "brief": "scripts/landmarks/keizersgracht-678-692-brief.md",
+ "signature": [
+  "kg678_680_sandstone_gables",
+  "kg678_682_console_cornice",
+  "kg690_692_cornice_pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 28.4,
+   "centre": [
+    4.8941345,
+    52.3632615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00809",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg678_west_flank",
+     "kind": "other",
+     "where": "west rear garden wing",
+     "approxSizeM": [
+      28.4,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00809",
+     "how": "brick rear wing with regular sash window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 28,
+   "centre": [
+    4.8945151,
+    52.3632084
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00825",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg692_east_flank",
+     "kind": "other",
+     "where": "east rear garden wing",
+     "approxSizeM": [
+      28,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00825",
+     "how": "brick rear wing with regular sash window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-14",
+   "bearing": 14,
+   "lengthM": 26.6,
+   "centre": [
+    4.8943689,
+    52.3633588
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002976_pano_0002_000347",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg678_680_sandstone_gables",
+     "kind": "crest",
+     "where": "Keizersgracht 678-680 canal gables (s=38..50)",
+     "approxSizeM": [
+      11.9,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000067",
+     "how": "sandstone scrolled bell/neck gables, classical doorway frame (#678) and stone stoops"
+    },
+    {
+     "id": "kg678_682_console_cornice",
+     "kind": "relief",
+     "where": "Keizersgracht 682-690 canal cornices (s=5.7..38.4)",
+     "approxSizeM": [
+      24,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000063",
+     "how": "deep white bracketed console cornices and arched attic dormers above charcoal and brown brick"
+    },
+    {
+     "id": "kg690_692_cornice_pediment",
+     "kind": "crest",
+     "where": "Keizersgracht 684 & 692 neck gables (s=0..24)",
+     "approxSizeM": [
+      12.4,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000063",
+     "how": "triangular-pedimented #692 neck gable, #684 scrolled bell gable, and projecting stone stoops"
+    }
+   ]
+  },
+  {
+   "tag": "w04-192",
+   "bearing": 192,
+   "lengthM": 7,
+   "centre": [
+    4.8942934,
+    52.3631095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 6.6,
+   "centre": [
+    4.8941375,
+    52.3631305
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-193",
+   "bearing": 193,
+   "lengthM": 5.8,
+   "centre": [
+    4.89443,
+    52.3630909
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-193",
+   "bearing": 193,
+   "lengthM": 4,
+   "centre": [
+    4.894207,
+    52.363101
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

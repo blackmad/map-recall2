@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-853-915",
+ "pand": "0363100012176065",
+ "brief": "scripts/landmarks/prinsengracht-853-915-brief.md",
+ "signature": [
+  "pg857_deutzenhofje_portico",
+  "pg901_905_triple_neck_gables",
+  "pg911_915_arched_brick_dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 12.5,
+   "centre": [
+    4.890503,
+    52.362609
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02584",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg915_east_flank",
+     "kind": "other",
+     "where": "east wing flank",
+     "approxSizeM": [
+      12.5,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02584",
+     "how": "brick side flank"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 11,
+   "centre": [
+    4.8902419,
+    52.362638
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 5.7,
+   "centre": [
+    4.890403,
+    52.3626795
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 5.7,
+   "centre": [
+    4.890154,
+    52.362624
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02596",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg853_west_flank",
+     "kind": "other",
+     "where": "west wing flank",
+     "approxSizeM": [
+      5.7,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02596",
+     "how": "brick side flank"
+    }
+   ]
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 5.4,
+   "centre": [
+    4.890365,
+    52.362569
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02589",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg857_deutzenhofje_portico",
+     "kind": "sculpture",
+     "where": "Prinsengracht 853-899 (s=0..37.8)",
+     "approxSizeM": [
+      37.8,
+      11.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001164",
+     "how": "Deutzenhofje monumental carved sandstone entrance portico with putti, cartouche and spoked fanlight flanked by 5-bay #855 and #899 classical doorways and #853 dark-shuttered front"
+    }
+   ]
+  },
+  {
+   "tag": "w06-194",
+   "bearing": 194,
+   "lengthM": 4.9,
+   "centre": [
+    4.8902679,
+    52.362582
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02590",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg901_905_triple_neck_gables",
+     "kind": "crest",
+     "where": "Prinsengracht 901-905 (s=37.8..50.4)",
+     "approxSizeM": [
+      12.6,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00168",
+     "how": "matching trio of 1705 brown-brick neck gables with carved sandstone scrolls, stone stoops and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w07-96",
+   "bearing": 96,
+   "lengthM": 4.5,
+   "centre": [
+    4.890486,
+    52.362689
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02583",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg_east_step",
+     "kind": "other",
+     "where": "east step",
+     "approxSizeM": [
+      4.5,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02583",
+     "how": "brick step"
+    }
+   ]
+  },
+  {
+   "tag": "w08-194",
+   "bearing": 194,
+   "lengthM": 4.4,
+   "centre": [
+    4.8901765,
+    52.3625945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02592",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg911_915_arched_brick_dormers",
+     "kind": "window-shape",
+     "where": "Prinsengracht 907-915 (s=51.4..71.2)",
+     "approxSizeM": [
+      19.8,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001168",
+     "how": "charcoal #909 with white double arched ground arcade and iron balcony beside wide red-brown brick #911-915 with arched windows, corbelled brick frieze and 4 arched dormers"
+    }
+   ]
+  },
+  {
+   "tag": "w09-290",
+   "bearing": 290,
+   "lengthM": 4.1,
+   "centre": [
+    4.890454,
+    52.3626915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02594",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg857_portico_wing",
+     "kind": "sculpture",
+     "where": "Deutzenhofje portico step",
+     "approxSizeM": [
+      4.1,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02594",
+     "how": "stone portico wing"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

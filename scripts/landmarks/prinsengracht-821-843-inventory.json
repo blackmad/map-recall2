@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-821-843",
+ "pand": "0363100012171286",
+ "brief": "scripts/landmarks/prinsengracht-821-843-brief.md",
+ "signature": [
+  "pg823_839_sandstone_gables",
+  "pg829_837_gable_row",
+  "pg841_843_grey_plinth_shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 15.8,
+   "centre": [
+    4.8893804,
+    52.3629115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02608",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg821_west_flank",
+     "kind": "other",
+     "where": "west rear wing",
+     "approxSizeM": [
+      15.8,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02608",
+     "how": "brick rear wing"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 14,
+   "centre": [
+    4.889088,
+    52.3627965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02611",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg821_courtyard_w",
+     "kind": "other",
+     "where": "west courtyard wing",
+     "approxSizeM": [
+      14,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02611",
+     "how": "brick rear wing"
+    }
+   ]
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 10.1,
+   "centre": [
+    4.889382,
+    52.362703
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02602",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg823_839_sandstone_gables",
+     "kind": "crest",
+     "where": "Prinsengracht 821-827 (s=0..18.2)",
+     "approxSizeM": [
+      18.2,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000500",
+     "how": "brown brick #821 neck gable beside charcoal #823 cornice, #825 sandstone scrolled neck gable and #827 classical doorway"
+    },
+    {
+     "id": "pg829_837_gable_row",
+     "kind": "crest",
+     "where": "Prinsengracht 829-837 (s=18.2..39.1)",
+     "approxSizeM": [
+      20.9,
+      13.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001157",
+     "how": "row of 1660 brown and charcoal brick neck gables with sandstone caps, hoist beams and red entrance door (#833)"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 6.8,
+   "centre": [
+    4.8892385,
+    52.3627225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02605",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg841_843_grey_plinth_shop",
+     "kind": "relief",
+     "where": "Prinsengracht 839-843 (s=39.1..53.4)",
+     "approxSizeM": [
+      14.3,
+      14.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000493",
+     "how": "grey stone #839 sandstone-scrolled gable beside dark charcoal #841 with continuous grey-blue ground plinth and #843 stone shopfront"
+    }
+   ]
+  },
+  {
+   "tag": "w05-13",
+   "bearing": 13,
+   "lengthM": 5.8,
+   "centre": [
+    4.8891625,
+    52.3628285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-13",
+   "bearing": 13,
+   "lengthM": 5.7,
+   "centre": [
+    4.8892805,
+    52.3628125
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-192",
+   "bearing": 192,
+   "lengthM": 5.4,
+   "centre": [
+    4.88913,
+    52.362737
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02606",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg835_south_step",
+     "kind": "other",
+     "where": "south frontage step",
+     "approxSizeM": [
+      5.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02606",
+     "how": "brick front step"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

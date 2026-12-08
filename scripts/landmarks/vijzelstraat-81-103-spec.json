@@ -1,0 +1,26 @@
+{
+ "name": "Vijzelstraat 81-103 & Keizersgracht 660",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 283,
+  "pitchDeg": 14
+ },
+ "bagYear": 1927,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#65483d",
+  "red": "#7e4638",
+  "greyBrick": "#2d3034",
+  "stone": "#e4e1d7",
+  "concrete": "#8c8e8b",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#422e23",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Vijzelstraat 81-103 & Keizersgracht 660",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 6195-6197"
+ }
+}
