@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-1-5",
+ "pand": "0363100012179385",
+ "brief": "scripts/landmarks/vijzelstraat-1-5-brief.md",
+ "signature": [
+  "v3-walnut-oriel-dormer",
+  "v1-brown-brick-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-188",
+   "bearing": 188,
+   "lengthM": 16.6,
+   "centre": [
+    4.8935145,
+    52.3665795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01665",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "v5-concrete-pathe-wing",
+     "kind": "other",
+     "where": "Vijzelstraat 5 south alley wall",
+     "plan": "simplified",
+     "how": "Modern grey concrete flank beside Pathé de Munt entrance",
+     "approxSizeM": [
+      16.5,
+      12
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01665"
+    }
+   ]
+  },
+  {
+   "tag": "w02-279",
+   "bearing": 279,
+   "lengthM": 9.8,
+   "centre": [
+    4.893405,
+    52.3666325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01671",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "v3-walnut-oriel-dormer",
+     "kind": "other",
+     "where": "Vijzelstraat 3 upper bays",
+     "plan": "modelled",
+     "how": "2-storey projecting carved walnut oriel bay (erker) with roof dormer above dark timber shopfront",
+     "approxSizeM": [
+      4.8,
+      13.7
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01671"
+    },
+    {
+     "id": "v1-brown-brick-cornice",
+     "kind": "other",
+     "where": "Vijzelstraat 1 facade",
+     "plan": "modelled",
+     "how": "Warm brown brick front with white ground shopfront, attic ribbon and dentil cornice",
+     "approxSizeM": [
+      4.7,
+      13.8
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01671"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

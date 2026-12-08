@@ -1,0 +1,317 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-28-36-reguliersbreestraat-31-39",
+ "pand": "0363100012168257",
+ "brief": "scripts/landmarks/amstel-28-36-reguliersbreestraat-31-39-brief.md",
+ "signature": [
+  "cineac-marquee-tower",
+  "a28-36-canal-gables",
+  "r35-39-retail-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-285",
+   "bearing": 285,
+   "lengthM": 32.9,
+   "centre": [
+    4.8949645,
+    52.366776
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002537_pano_0000_000580",
+   "capturedAt": "2022-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "cineac-steeg-wing",
+     "kind": "canopy",
+     "where": "Regulierssteeg flank",
+     "plan": "modelled",
+     "how": "Modernist cinema flank and dark charcoal Amstel 28 corner wing",
+     "approxSizeM": [
+      32.9,
+      14.1
+     ],
+     "seenIn": "TMX7316010203-002537_pano_0000_000580"
+    }
+   ]
+  },
+  {
+   "tag": "w02-1",
+   "bearing": 1,
+   "lengthM": 22.5,
+   "centre": [
+    4.8951914,
+    52.366919
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01192",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a28-36-canal-gables",
+     "kind": "crest",
+     "where": "Amstel 28-36",
+     "plan": "modelled",
+     "how": "Tall red-brick and charcoal canal houses with sandstone speklagen, bell gables and cornices",
+     "approxSizeM": [
+      22.5,
+      18.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01192"
+    }
+   ]
+  },
+  {
+   "tag": "w03-88",
+   "bearing": 88,
+   "lengthM": 20.7,
+   "centre": [
+    4.895363,
+    52.366825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03444",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03-88-inferred",
+     "kind": "other",
+     "where": "side/rear w03-88",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      20.7,
+      15
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03444"
+    }
+   ]
+  },
+  {
+   "tag": "w04-115",
+   "bearing": 115,
+   "lengthM": 19.3,
+   "centre": [
+    4.8953535,
+    52.3665755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03437",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04-115-inferred",
+     "kind": "other",
+     "where": "side/rear w04-115",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      19.3,
+      15
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03437"
+    }
+   ]
+  },
+  {
+   "tag": "w05-206",
+   "bearing": 206,
+   "lengthM": 16.6,
+   "centre": [
+    4.8951845,
+    52.3665295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01617",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r35-39-retail-row",
+     "kind": "crest",
+     "where": "Reguliersbreestraat 35-39",
+     "plan": "modelled",
+     "how": "Charcoal and brown-brick retail houses with wide shopfronts, white cornice and gable crest",
+     "approxSizeM": [
+      16.5,
+      15.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01617"
+    }
+   ]
+  },
+  {
+   "tag": "w06-295",
+   "bearing": 295,
+   "lengthM": 10.9,
+   "centre": [
+    4.895109,
+    52.3666065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01612",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06-295-inferred",
+     "kind": "other",
+     "where": "side/rear w06-295",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      10.9,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01612"
+    }
+   ]
+  },
+  {
+   "tag": "w07-115",
+   "bearing": 115,
+   "lengthM": 10,
+   "centre": [
+    4.895098,
+    52.3666055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01619",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07-115-inferred",
+     "kind": "other",
+     "where": "side/rear w07-115",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      10,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01619"
+    }
+   ]
+  },
+  {
+   "tag": "w08-209",
+   "bearing": 209,
+   "lengthM": 5.8,
+   "centre": [
+    4.8950301,
+    52.3665775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01614",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "cineac-east-canopy",
+     "kind": "canopy",
+     "where": "Cineac Reguliersbreestraat front",
+     "plan": "modelled",
+     "how": "Cantilevered modernist cinema canopy and double-height glazed ribbon facade",
+     "approxSizeM": [
+      5.7,
+      13.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01614"
+    }
+   ]
+  },
+  {
+   "tag": "w09-88",
+   "bearing": 88,
+   "lengthM": 5.3,
+   "centre": [
+    4.8953325,
+    52.366708
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03441",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w09-88-inferred",
+     "kind": "other",
+     "where": "side/rear w09-88",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      5.3,
+      15
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03441"
+    }
+   ]
+  },
+  {
+   "tag": "w10-207",
+   "bearing": 207,
+   "lengthM": 4.8,
+   "centre": [
+    4.8949525,
+    52.3666015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01613",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "cineac-marquee-tower",
+     "kind": "tower",
+     "where": "Cineac corner",
+     "plan": "modelled",
+     "how": "Duiker 1934 modernist curved marquee canopy, glazed foyer ribbons and vertical neon fin tower",
+     "approxSizeM": [
+      4.8,
+      27.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01613"
+    }
+   ]
+  },
+  {
+   "tag": "w11-87",
+   "bearing": 87,
+   "lengthM": 4.1,
+   "centre": [
+    4.895402,
+    52.3666765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03441",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w11-87-inferred",
+     "kind": "other",
+     "where": "side/rear w11-87",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      4.1,
+      15
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03441"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

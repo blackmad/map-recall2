@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersbreestraat-30-36",
+ "pand": "0363100012168194",
+ "brief": "scripts/landmarks/reguliersbreestraat-30-36-brief.md",
+ "signature": [
+  "r36-arched-portal-balcony",
+  "r30-32-charcoal-balcony",
+  "rd117-terracotta-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-117",
+   "bearing": 117,
+   "lengthM": 54,
+   "centre": [
+    4.8949464,
+    52.366193
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002932_pano_0006_000006",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "schapensteeg-flank",
+     "kind": "other",
+     "where": "Schapensteeg east side",
+     "plan": "simplified",
+     "how": "Cream and brick commercial alley wings with regular sash bays",
+     "approxSizeM": [
+      54,
+      13.8
+     ],
+     "seenIn": "TMX7316010203-002932_pano_0006_000006"
+    }
+   ]
+  },
+  {
+   "tag": "w02-296",
+   "bearing": 296,
+   "lengthM": 31.9,
+   "centre": [
+    4.894862,
+    52.366328
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002623_pano_0003_000276",
+   "capturedAt": "2022-06-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "schapensteeg-west-court",
+     "kind": "other",
+     "where": "west courtyard wing",
+     "plan": "simplified",
+     "how": "Inferred brick rear wing dressed with zoned sash bays",
+     "approxSizeM": [
+      31.9,
+      12.8
+     ],
+     "seenIn": "TMX7316010203-002623_pano_0003_000276"
+    }
+   ]
+  },
+  {
+   "tag": "w03-26",
+   "bearing": 26,
+   "lengthM": 12.1,
+   "centre": [
+    4.895044,
+    52.3664335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01616",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r36-arched-portal-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersbreestraat 36",
+     "plan": "modelled",
+     "how": "Cream stuccoed Art Nouveau double-height arched glazed portal with stone pilasters, balcony and cornice",
+     "approxSizeM": [
+      5.8,
+      17.5
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01616"
+    },
+    {
+     "id": "r30-32-charcoal-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersbreestraat 30-32",
+     "plan": "modelled",
+     "how": "Dark charcoal 4-storey house with dark ground shopfront, projecting balcony and cornice",
+     "approxSizeM": [
+      6,
+      12.9
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01616"
+    }
+   ]
+  },
+  {
+   "tag": "w04-167",
+   "bearing": 167,
+   "lengthM": 7.3,
+   "centre": [
+    4.894717,
+    52.3659685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01693",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd117-terracotta-corner",
+     "kind": "canopy",
+     "where": "Reguliersdwarsstraat 117",
+     "plan": "modelled",
+     "how": "Warm red-brick corner house with dark shopfront canopy and white cornice",
+     "approxSizeM": [
+      7.3,
+      13.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01693"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

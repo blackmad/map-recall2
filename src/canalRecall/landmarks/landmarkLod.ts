@@ -155,6 +155,14 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'bloemgracht-20-36': 420, 'herengracht-491-505': 420, 'nieuwezijds-voorburgwal-159-177': 420,
   'herengracht-411-435': 420,
   'herengracht-515': 420, 'reguliersdwarsstraat-50': 420,
+  // AG03 North <6-pand ensembles exceeding 16 KB at default cap
+  'muntplein-5-7-reguliersbreestraat-2-4': 420,
+  'reguliersbreestraat-18-22': 420,
+  'reguliersbreestraat-30-36': 420,
+  'rembrandtplein-19': 420,
+  'amstelstraat-21-27-wagenstraat-4-14': 420,
+  'amstelstraat-8-12-herengracht-603': 420,
+  'paardenstraat-7-15': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

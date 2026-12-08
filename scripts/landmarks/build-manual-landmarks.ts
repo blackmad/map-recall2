@@ -819,6 +819,28 @@ import {buildKerkstraat196202} from './kerkstraat-196-202-builder';
 import {buildKerkstraat201227} from './kerkstraat-201-227-builder';
 import {buildKerkstraat245255} from './kerkstraat-245-255-builder';
 import {buildKerkstraat309317Reguliersgracht6268} from './kerkstraat-309-317-reguliersgracht-62-68-builder';
+import {buildVijzelstraat15} from './vijzelstraat-1-5-builder';
+import {buildMuntplein57Reguliersbreestraat24} from './muntplein-5-7-reguliersbreestraat-2-4-builder';
+import {buildAmstel414Reguliersbreestraat115} from './amstel-4-14-reguliersbreestraat-1-15-builder';
+import {buildAmstel1626Reguliersbreestraat1927} from './amstel-16-26-reguliersbreestraat-19-27-builder';
+import {buildReguliersbreestraat1822} from './reguliersbreestraat-18-22-builder';
+import {buildAmstel2836Reguliersbreestraat3139} from './amstel-28-36-reguliersbreestraat-31-39-builder';
+import {buildReguliersbreestraat3036} from './reguliersbreestraat-30-36-builder';
+import {buildReguliersbreestraat4151Rembrandtplein1} from './reguliersbreestraat-41-51-rembrandtplein-1-builder';
+import {buildAmstel5054Halvemaansteeg414} from './amstel-50-54-halvemaansteeg-4-14-builder';
+import {buildRembrandtplein39Halvemaansteeg921} from './rembrandtplein-3-9-halvemaansteeg-9-21-builder';
+import {buildRembrandtplein19} from './rembrandtplein-19-builder';
+import {buildAmstel8494} from './amstel-84-94-builder';
+import {buildAmstel98112} from './amstel-98-112-builder';
+import {buildAmstel130136Rembrandtplein27} from './amstel-130-136-rembrandtplein-27-builder';
+import {buildAmstel138140Paardenstraat1} from './amstel-138-140-paardenstraat-1-builder';
+import {buildPaardenstraat715} from './paardenstraat-7-15-builder';
+import {buildAmstel172178} from './amstel-172-178-builder';
+import {buildAmstel180192Wagenstraat37} from './amstel-180-192-wagenstraat-3-7-builder';
+import {buildAmstelstraat2127Wagenstraat414} from './amstelstraat-21-27-wagenstraat-4-14-builder';
+import {buildAmstelstraat3143} from './amstelstraat-31-43-builder';
+import {buildAmstel194200Amstelstraat4549} from './amstel-194-200-amstelstraat-45-49-builder';
+import {buildAmstelstraat812Herengracht603} from './amstelstraat-8-12-herengracht-603-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1910,6 +1932,28 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kerkstraat-201-227')buildKerkstraat201227(w,d,helpers);
     else if(id==='kerkstraat-245-255')buildKerkstraat245255(w,d,helpers);
     else if(id==='kerkstraat-309-317-reguliersgracht-62-68')buildKerkstraat309317Reguliersgracht6268(w,d,helpers);
+    else if(id==='vijzelstraat-1-5')buildVijzelstraat15(w,d,helpers);
+    else if(id==='muntplein-5-7-reguliersbreestraat-2-4')buildMuntplein57Reguliersbreestraat24(w,d,helpers);
+    else if(id==='amstel-4-14-reguliersbreestraat-1-15')buildAmstel414Reguliersbreestraat115(w,d,helpers);
+    else if(id==='amstel-16-26-reguliersbreestraat-19-27')buildAmstel1626Reguliersbreestraat1927(w,d,helpers);
+    else if(id==='reguliersbreestraat-18-22')buildReguliersbreestraat1822(w,d,helpers);
+    else if(id==='amstel-28-36-reguliersbreestraat-31-39')buildAmstel2836Reguliersbreestraat3139(w,d,helpers);
+    else if(id==='reguliersbreestraat-30-36')buildReguliersbreestraat3036(w,d,helpers);
+    else if(id==='reguliersbreestraat-41-51-rembrandtplein-1')buildReguliersbreestraat4151Rembrandtplein1(w,d,helpers);
+    else if(id==='amstel-50-54-halvemaansteeg-4-14')buildAmstel5054Halvemaansteeg414(w,d,helpers);
+    else if(id==='rembrandtplein-3-9-halvemaansteeg-9-21')buildRembrandtplein39Halvemaansteeg921(w,d,helpers);
+    else if(id==='rembrandtplein-19')buildRembrandtplein19(w,d,helpers);
+    else if(id==='amstel-84-94')buildAmstel8494(w,d,helpers);
+    else if(id==='amstel-98-112')buildAmstel98112(w,d,helpers);
+    else if(id==='amstel-130-136-rembrandtplein-27')buildAmstel130136Rembrandtplein27(w,d,helpers);
+    else if(id==='amstel-138-140-paardenstraat-1')buildAmstel138140Paardenstraat1(w,d,helpers);
+    else if(id==='paardenstraat-7-15')buildPaardenstraat715(w,d,helpers);
+    else if(id==='amstel-172-178')buildAmstel172178(w,d,helpers);
+    else if(id==='amstel-180-192-wagenstraat-3-7')buildAmstel180192Wagenstraat37(w,d,helpers);
+    else if(id==='amstelstraat-21-27-wagenstraat-4-14')buildAmstelstraat2127Wagenstraat414(w,d,helpers);
+    else if(id==='amstelstraat-31-43')buildAmstelstraat3143(w,d,helpers);
+    else if(id==='amstel-194-200-amstelstraat-45-49')buildAmstel194200Amstelstraat4549(w,d,helpers);
+    else if(id==='amstelstraat-8-12-herengracht-603')buildAmstelstraat812Herengracht603(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

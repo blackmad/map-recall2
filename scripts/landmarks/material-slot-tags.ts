@@ -29,6 +29,23 @@ const AG04_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
+
+/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
+const AG03_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
+  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
+  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
+  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -4043,6 +4060,28 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#46484b', why: 'flat roof deck'},
     glass: {slot: 'glass', why: 'multipane sashes and shopfronts'},
   },
+  'vijzelstraat-1-5': AG03_NORTH_TAGS,
+  'muntplein-5-7-reguliersbreestraat-2-4': AG03_NORTH_TAGS,
+  'amstel-4-14-reguliersbreestraat-1-15': AG03_NORTH_TAGS,
+  'amstel-16-26-reguliersbreestraat-19-27': AG03_NORTH_TAGS,
+  'reguliersbreestraat-18-22': AG03_NORTH_TAGS,
+  'amstel-28-36-reguliersbreestraat-31-39': AG03_NORTH_TAGS,
+  'reguliersbreestraat-30-36': AG03_NORTH_TAGS,
+  'reguliersbreestraat-41-51-rembrandtplein-1': AG03_NORTH_TAGS,
+  'amstel-50-54-halvemaansteeg-4-14': AG03_NORTH_TAGS,
+  'rembrandtplein-3-9-halvemaansteeg-9-21': AG03_NORTH_TAGS,
+  'rembrandtplein-19': AG03_NORTH_TAGS,
+  'amstel-84-94': AG03_NORTH_TAGS,
+  'amstel-98-112': AG03_NORTH_TAGS,
+  'amstel-130-136-rembrandtplein-27': AG03_NORTH_TAGS,
+  'amstel-138-140-paardenstraat-1': AG03_NORTH_TAGS,
+  'paardenstraat-7-15': AG03_NORTH_TAGS,
+  'amstel-172-178': AG03_NORTH_TAGS,
+  'amstel-180-192-wagenstraat-3-7': AG03_NORTH_TAGS,
+  'amstelstraat-21-27-wagenstraat-4-14': AG03_NORTH_TAGS,
+  'amstelstraat-31-43': AG03_NORTH_TAGS,
+  'amstel-194-200-amstelstraat-45-49': AG03_NORTH_TAGS,
+  'amstelstraat-8-12-herengracht-603': AG03_NORTH_TAGS,
 };
 
 /**

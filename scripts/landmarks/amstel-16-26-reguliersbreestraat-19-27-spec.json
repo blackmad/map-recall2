@@ -1,0 +1,29 @@
+{
+ "id": "amstel-16-26-reguliersbreestraat-19-27",
+ "name": "Amstel 16-26 & Reguliersbreestraat 19-27",
+ "heightMetres": 22.6,
+ "bagYear": 1725,
+ "galleryView": {
+  "yawDeg": 8,
+  "pitchDeg": 13
+ },
+ "materialOverrides": {
+  "brick": "#674437",
+  "red": "#7d4434",
+  "greyBrick": "#34373c",
+  "stone": "#dfd8c7",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#423026",
+  "ochre": "#9e6244",
+  "slate": "#3d4045",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179468, 0363100012179470, 0363100012168192, 0363100012168191, 0363100012180341, 0363100012168110, 0363100012180405, 0363100012168256, 0363100012180408, 0363100012180407, 0363100012180409; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/amstel-16-26-reguliersbreestraat-19-27-brief.md & amstel-16-26-reguliersbreestraat-19-27-inventory.json.",
+ "attribution": {
+  "title": "Amstel 16-26 & Reguliersbreestraat 19-27",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "rembrandtplein-3-9-halvemaansteeg-9-21",
+ "pand": "0363100012171098",
+ "brief": "scripts/landmarks/rembrandtplein-3-9-halvemaansteeg-9-21-brief.md",
+ "signature": [
+  "rembrandtplein-cafe-row",
+  "halvemaansteeg-corner-gables",
+  "rembrandtplein-west-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-264",
+   "bearing": 264,
+   "lengthM": 21.9,
+   "centre": [
+    4.8960765,
+    52.366489
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03436",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "rembrandtplein-west-flank",
+     "kind": "canopy",
+     "where": "Rembrandtplein 5-7 flank",
+     "plan": "modelled",
+     "how": "Brick flank with ground shopfront windows",
+     "approxSizeM": [
+      21.9,
+      13.4
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03436"
+    }
+   ]
+  },
+  {
+   "tag": "w02-182",
+   "bearing": 182,
+   "lengthM": 13.1,
+   "centre": [
+    4.896191,
+    52.366389
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01632",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rembrandtplein-cafe-row",
+     "kind": "canopy",
+     "where": "Rembrandtplein 7-9",
+     "plan": "modelled",
+     "how": "Cafe terrace canopy, white cornices, mansard dormers and De Telegraaf stone crest",
+     "approxSizeM": [
+      13.1,
+      13.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01632"
+    }
+   ]
+  },
+  {
+   "tag": "w03-355",
+   "bearing": 355,
+   "lengthM": 6.8,
+   "centre": [
+    4.896108,
+    52.36659
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03444",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "halvemaansteeg-corner-gables",
+     "kind": "crest",
+     "where": "Halvemaansteeg 17-21",
+     "plan": "modelled",
+     "how": "Cream-stuccoed gable facade over ground shopfront",
+     "approxSizeM": [
+      6.8,
+      13.4
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03444"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

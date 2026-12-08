@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-194-200-amstelstraat-45-49",
+ "pand": "0363100012182497",
+ "brief": "scripts/landmarks/amstel-194-200-amstelstraat-45-49-brief.md",
+ "signature": [
+  "amstelstraat-45-49-gables",
+  "amstel-194-loodpletterij-balconies",
+  "amstel-200-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 20.5,
+   "centre": [
+    4.8999475,
+    52.3662555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02410",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-45-49-gables",
+     "kind": "crest",
+     "where": "Amstelstraat 45-49",
+     "plan": "modelled",
+     "how": "Brick and charcoal gable facades over white shopfronts",
+     "approxSizeM": [
+      20.5,
+      12.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02410"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 19,
+   "centre": [
+    4.9000275,
+    52.3664315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01121",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-194-loodpletterij-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Amstel 194-198",
+     "plan": "modelled",
+     "how": "Kon. Ned. Loodpletterij red-brick facade with twin portals, cantilevered balconies and glazed wing",
+     "approxSizeM": [
+      19,
+      12.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01121"
+    }
+   ]
+  },
+  {
+   "tag": "w03-72",
+   "bearing": 72,
+   "lengthM": 5.9,
+   "centre": [
+    4.9000875,
+    52.366317
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01118",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-200-corner",
+     "kind": "canopy",
+     "where": "Amstel 200",
+     "plan": "modelled",
+     "how": "Cream-stuccoed corner shopfront elevation",
+     "approxSizeM": [
+      5.9,
+      12.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01118"
+    }
+   ]
+  },
+  {
+   "tag": "w04-137",
+   "bearing": 137,
+   "lengthM": 4.9,
+   "centre": [
+    4.899735,
+    52.366319
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02409",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-194-200-a-w04-137",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w04-137",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      4.9,
+      12.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02409"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

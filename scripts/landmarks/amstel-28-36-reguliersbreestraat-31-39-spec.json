@@ -1,0 +1,29 @@
+{
+ "id": "amstel-28-36-reguliersbreestraat-31-39",
+ "name": "Amstel 28-36 & Reguliersbreestraat 31-39 (Cineac)",
+ "heightMetres": 27.5,
+ "bagYear": 1934,
+ "galleryView": {
+  "yawDeg": 207,
+  "pitchDeg": 13
+ },
+ "materialOverrides": {
+  "brick": "#674437",
+  "red": "#7d4434",
+  "greyBrick": "#34373c",
+  "stone": "#dfd8c7",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#423026",
+  "ochre": "#9e6244",
+  "slate": "#3d4045",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012168257, 0363100012180334, 0363100012180335, 0363100012169281, 0363100012180165, 0363100012179886, 0363100012179885, 0363100012179805; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/amstel-28-36-reguliersbreestraat-31-39-brief.md & amstel-28-36-reguliersbreestraat-31-39-inventory.json.",
+ "attribution": {
+  "title": "Amstel 28-36 & Reguliersbreestraat 31-39 (Cineac)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

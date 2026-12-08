@@ -1,0 +1,29 @@
+{
+ "id": "amstel-4-14-reguliersbreestraat-1-15",
+ "name": "Amstel 4-14 & Reguliersbreestraat 1-15",
+ "heightMetres": 20.5,
+ "bagYear": 1661,
+ "galleryView": {
+  "yawDeg": 7,
+  "pitchDeg": 13
+ },
+ "materialOverrides": {
+  "brick": "#674437",
+  "red": "#7d4434",
+  "greyBrick": "#34373c",
+  "stone": "#dfd8c7",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#423026",
+  "ochre": "#9e6244",
+  "slate": "#3d4045",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179460, 0363100012179459, 0363100012179462, 0363100012179457, 0363100012179463, 0363100012179464, 0363100012179465, 0363100012179466, 0363100012179469, 0363100012179467; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/amstel-4-14-reguliersbreestraat-1-15-brief.md & amstel-4-14-reguliersbreestraat-1-15-inventory.json.",
+ "attribution": {
+  "title": "Amstel 4-14 & Reguliersbreestraat 1-15",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

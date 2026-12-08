@@ -1,0 +1,371 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-98-112",
+ "pand": "0363100012171132",
+ "brief": "scripts/landmarks/amstel-98-112-brief.md",
+ "signature": [
+  "amstel-108-112-bell-gables",
+  "amstel-104-106-charcoal",
+  "bakkersstraat-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-93",
+   "bearing": 93,
+   "lengthM": 25.6,
+   "centre": [
+    4.8972595,
+    52.366869
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01158",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "bakkersstraat-flank",
+     "kind": "canopy",
+     "where": "Bakkersstraat 10-12",
+     "plan": "modelled",
+     "how": "Brown-brick alley flank with white cornice and shopfronts",
+     "approxSizeM": [
+      25.6,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01158"
+    }
+   ]
+  },
+  {
+   "tag": "w02-86",
+   "bearing": 86,
+   "lengthM": 17.5,
+   "centre": [
+    4.8969851,
+    52.3668215
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000227",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w02-86",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w02-86",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      17.5,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-002865_pano_0002_000227"
+    }
+   ]
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 15.9,
+   "centre": [
+    4.897153,
+    52.3669915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01165",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-108-112-bell-gables",
+     "kind": "crest",
+     "where": "Amstel 108-112",
+     "plan": "modelled",
+     "how": "Tall brick bell-gabled canal houses with classical stone stoops and ground shopfront",
+     "approxSizeM": [
+      15.9,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01165"
+    }
+   ]
+  },
+  {
+   "tag": "w04-265",
+   "bearing": 265,
+   "lengthM": 15.6,
+   "centre": [
+    4.8969125,
+    52.366809
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000238",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w04-265",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w04-265",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      15.6,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-002865_pano_0002_000238"
+    }
+   ]
+  },
+  {
+   "tag": "w05-357",
+   "bearing": 357,
+   "lengthM": 10.2,
+   "centre": [
+    4.896962,
+    52.3669965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01169",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-104-106-charcoal",
+     "kind": "crest",
+     "where": "Amstel 104-106",
+     "plan": "modelled",
+     "how": "Dark charcoal 18th-century gable facades with corner pub shopfront",
+     "approxSizeM": [
+      10.2,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01169"
+    }
+   ]
+  },
+  {
+   "tag": "w06-177",
+   "bearing": 177,
+   "lengthM": 9.6,
+   "centre": [
+    4.89718,
+    52.3667515
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000716_pano_0001_000241",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w06-177",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w06-177",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      9.6,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-000716_pano_0001_000241"
+    }
+   ]
+  },
+  {
+   "tag": "w07-264",
+   "bearing": 264,
+   "lengthM": 9.2,
+   "centre": [
+    4.8968185,
+    52.36695
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01174",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w07-264",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w07-264",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      9.2,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01174"
+    }
+   ]
+  },
+  {
+   "tag": "w08-175",
+   "bearing": 175,
+   "lengthM": 8.2,
+   "centre": [
+    4.8970489,
+    52.3668025
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000716_pano_0001_000242",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w08-175",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w08-175",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      8.2,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-000716_pano_0001_000242"
+    }
+   ]
+  },
+  {
+   "tag": "w09-267",
+   "bearing": 267,
+   "lengthM": 8,
+   "centre": [
+    4.8969855,
+    52.366835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01173",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w09-267",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w09-267",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      8,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01173"
+    }
+   ]
+  },
+  {
+   "tag": "w10-270",
+   "bearing": 270,
+   "lengthM": 6.3,
+   "centre": [
+    4.8971094,
+    52.3667775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w10-270",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w10-270",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      6.3,
+      14.3
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  },
+  {
+   "tag": "w11-265",
+   "bearing": 265,
+   "lengthM": 5.7,
+   "centre": [
+    4.896844,
+    52.3668765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01175",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w11-265",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w11-265",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      5.7,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01175"
+    }
+   ]
+  },
+  {
+   "tag": "w12-355",
+   "bearing": 355,
+   "lengthM": 5.1,
+   "centre": [
+    4.896848,
+    52.366993
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01170",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-102-gable",
+     "kind": "crest",
+     "where": "Amstel 102",
+     "plan": "modelled",
+     "how": "Warm brick bell gable with stoop and sandstone portal",
+     "approxSizeM": [
+      5.1,
+      14.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01170"
+    }
+   ]
+  },
+  {
+   "tag": "w13-176",
+   "bearing": 176,
+   "lengthM": 4.8,
+   "centre": [
+    4.8969586,
+    52.3667405
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000716_pano_0001_000245",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-98-112-w13-176",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w13-176",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      4.8,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-000716_pano_0001_000245"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-16-26-reguliersbreestraat-19-27",
+ "pand": "0363100012179468",
+ "brief": "scripts/landmarks/amstel-16-26-reguliersbreestraat-19-27-brief.md",
+ "signature": [
+  "a20-22-twin-balconies",
+  "a18-speklagen-gable",
+  "r21-27-curved-retail"
+ ],
+ "walls": [
+  {
+   "tag": "w01-206",
+   "bearing": 206,
+   "lengthM": 35.4,
+   "centre": [
+    4.894615,
+    52.366696
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01608",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r21-27-curved-retail",
+     "kind": "canopy",
+     "where": "Reguliersbreestraat 19-27",
+     "plan": "modelled",
+     "how": "Curved pale cream and charcoal commercial facades with full-width retail shopfronts and fascia canopy",
+     "approxSizeM": [
+      35.4,
+      17.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01608"
+    }
+   ]
+  },
+  {
+   "tag": "w02-8",
+   "bearing": 8,
+   "lengthM": 20.2,
+   "centre": [
+    4.894635,
+    52.366947
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01200",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a20-22-twin-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Amstel 20-22 canal facade",
+     "plan": "modelled",
+     "how": "Grand cream stuccoed mansion with pilasters, twin projecting stone balconies and dentil cornice",
+     "approxSizeM": [
+      10,
+      21.2
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01200"
+    },
+    {
+     "id": "a18-speklagen-gable",
+     "kind": "crest",
+     "where": "Amstel 18",
+     "plan": "modelled",
+     "how": "Red-brown brick house with sandstone speklagen, white pui and curved gable crest",
+     "approxSizeM": [
+      4.8,
+      16.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01200"
+    }
+   ]
+  },
+  {
+   "tag": "w03-105",
+   "bearing": 105,
+   "lengthM": 18,
+   "centre": [
+    4.8949425,
+    52.366844
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01190",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regulierssteeg-north",
+     "kind": "other",
+     "where": "Regulierssteeg north",
+     "plan": "simplified",
+     "how": "Charcoal and brick alley facades with shopfronts and sash rows",
+     "approxSizeM": [
+      18,
+      13.9
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01190"
+    }
+   ]
+  },
+  {
+   "tag": "w04-105",
+   "bearing": 105,
+   "lengthM": 15.8,
+   "centre": [
+    4.894879,
+    52.3666965
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002858_pano_0000_000007",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "regulierssteeg-south",
+     "kind": "other",
+     "where": "Regulierssteeg south",
+     "plan": "simplified",
+     "how": "Dark charcoal corner return with retail bays",
+     "approxSizeM": [
+      15.8,
+      16.8
+     ],
+     "seenIn": "TMX7316010203-002858_pano_0000_000007"
+    }
+   ]
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 12.5,
+   "centre": [
+    4.8948845,
+    52.3669295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01196",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a24-26-canal-front",
+     "kind": "crest",
+     "where": "Amstel 24-26",
+     "plan": "modelled",
+     "how": "Low dark charcoal #26 bell gable paired with tall brown-brick #24 cornice facade",
+     "approxSizeM": [
+      12.5,
+      15.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01196"
+    }
+   ]
+  },
+  {
+   "tag": "w06-281",
+   "bearing": 281,
+   "lengthM": 10.6,
+   "centre": [
+    4.894779,
+    52.366888
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01201",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06-281-inferred",
+     "kind": "other",
+     "where": "side/rear w06-281",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      10.6,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01201"
+    }
+   ]
+  },
+  {
+   "tag": "w07-100",
+   "bearing": 100,
+   "lengthM": 9.6,
+   "centre": [
+    4.8947705,
+    52.3668925
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01192",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07-100-inferred",
+     "kind": "other",
+     "where": "side/rear w07-100",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      9.6,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01192"
+    }
+   ]
+  },
+  {
+   "tag": "w08-190",
+   "bearing": 190,
+   "lengthM": 5.4,
+   "centre": [
+    4.8946905,
+    52.366835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01608",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w08-190-inferred",
+     "kind": "other",
+     "where": "side/rear w08-190",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      5.4,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01608"
+    }
+   ]
+  },
+  {
+   "tag": "w09-8",
+   "bearing": 8,
+   "lengthM": 4.3,
+   "centre": [
+    4.894686,
+    52.3668265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01199",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w09-8-inferred",
+     "kind": "other",
+     "where": "side/rear w09-8",
+     "plan": "simplified",
+     "how": "Inferred Amsterdam Centrum brick/plaster elevation dressed with zoned sash bays where unblocked",
+     "approxSizeM": [
+      4.3,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01199"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
