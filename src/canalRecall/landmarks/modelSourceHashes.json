@@ -1,5 +1,5 @@
 {
-  "toolchain": "fa05a03e6826d464e7bffaf72d5ffa61508b526a40f982b68bbfc0d63639005a",
+  "toolchain": "0aca513a6fdbeaebaf7fefd40962e6ceb5d3afb3c5a179af5e537ea81ed992f5",
   "models": {
     "abn-amro-hoofdkantoor": "5ea6a68b13aabb4088f8a064271b79bbb7a9c8f27db33e3011677370a4c57e29",
     "academie-theater-dans": "f912d55fd32c13cac23465043e96a1e97c08632d1e449f099429efc3d63aaef5",
@@ -172,6 +172,10 @@
     "dorus-theus-brug": "05a55dc76610311882a7cab43475a898937eb76a1b7511a465747675f1181a67",
     "doubletree-centraal": "10c838926421c051dc150a44ff942aef02a20c24af4638cf108758114126cb8b",
     "droogbak": "215c67df90c9633c8ee7052d3bfaa3d5ac4545df351ae4614f45cb1742f6e0ae",
+    "dunnebier-geuzenkade": "ee129aece201298928fcd58c13ec53081e05de6d967bacd81bfee92232b4aefb",
+    "dunnebier-geuzenstraat": "be1fb550f7c32f60be6fd153140a0962907e1b772e57ec917b46b6182690b194",
+    "dunnebier-zwijgerlaan-noord": "23c0832041d42c284a906dda31c502f81255472ccf359a2d31947d3078b16da3",
+    "dunnebier-zwijgerlaan-zuid": "9f097764796d2c9090b934e2e8a2a943bc9390b40fa0ab442e6ac86215d95d39",
     "dutch-resistance-museum": "9d1cd4528f8a09199e31d6ace1bd4b72bd7068e33772af1893d285cc86884ea1",
     "eden-hotel": "688976b3e16fa7516314abb2123b859058f805c5be6b46ddcd620ad433760445",
     "eerste-openluchtschool": "9ccc76f14f52f60c38b3cce5e55df33fa62225f7150e143b0db32742f7018801",

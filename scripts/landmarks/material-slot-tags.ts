@@ -246,6 +246,25 @@ const NIEUWEN_AMSTEL_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#55524f', why: 'palette name only: the flat roof decks behind the ridge (3DBAG pieces under 12 degrees)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-dunnebier-geuzenkade-20261208: J. Dunnebier's Geuzenhof (ordekaart 15016, 1933-35, gemeentelijk monument 200722),
+ * one palette for the four parts. The 2025-09-26 recording 08_31_34 crops are overcast with a slight warm cast (the white frames
+ * read #b0aba3 in shade on t1, Willem de Zwijgerlaan 132-134); brick medians #84694d-#886f55 (t1), #7c6448 (stack bay), #95806b
+ * (east1, Geuzenkade 70-71, lit); the plinth #57534b-#5d5b58. */
+const DUNNEBIER_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#8a6e55', why: 'the yellow-brown brick in stretcher bond (register: gele baksteen; t1 #84694d-#886f55, east1 #95806b lit)'},
+  greyBrick: {slot: 'brick', measured: '#4f4d4a', why: 'the heavy blue-grey brick plinth and the portiek sides (t1 #57534b, east1 #5d5b58)'},
+  stone: {slot: 'stone', measured: '#c4bfb2', why: 'the artificial-stone canopies, chimney consoles, sills, gate lintels and corner bands (register: kunststeen)'},
+  concrete: {slot: 'stone', measured: '#b9b6ad', why: 'the concrete storage-window frames over the plinth and the court gallery slabs'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white window frames (register: woodwork painted white)'},
+  pink: {slot: 'paint', measured: '#e9e8e0', why: 'palette name only: the broad white boarded eaves (register: flinke houten overstekken); not a frame, so the openings audit does not judge the eaves as windows'},
+  slate: {slot: 'bitumen', measured: '#4c4846', why: 'the flat roofs (register: platte daken)'},
+  dark: {slot: 'door', measured: '#262728', why: 'the open portieken and the gated passages behind their bars'},
+  ochre: {slot: 'door', measured: '#5a3a28', why: 'the stained wooden house doors on the portiek landings (register: gebeitst)'},
+  red: {slot: 'door', measured: '#6e2a22', why: 'palette name only: the red-brown doors beside the gated passages at the ends (south-w, north crops)'},
+  blue: {slot: 'paint', measured: '#2f86a8', why: 'palette name only: the blue GEUZENHOF double door and the blue mailboxes at the gates (stack, north crops)'},
+  bronze: {slot: 'paint', measured: '#5b4a2c', why: 'the bronze GEUZENHOF letters (register: bronzen letters) and the wrought-iron gate bars'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-hamers-granaat-20261207: Ph.J. Hamers' Jozef Israëlskade / Granaatstraat block (ordekaart 10772, 1925), one
  * palette for the four fronts. The 2025-07-14 recording crops are desaturated with a cyan cast (brick medians #8d928c-#939290
  * sunlit, #746b63 in shade; door #a6c7cf); the brick drawn dark red-brown at that lightness, as the contact sheet reads it. */
@@ -989,6 +1008,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'nieuwen-amstel-churchill-oost': NIEUWEN_AMSTEL_TAGS,
   'nieuwen-amstel-churchill-west': NIEUWEN_AMSTEL_TAGS,
   'nieuwen-amstel-maasstraat': NIEUWEN_AMSTEL_TAGS,
+  'dunnebier-zwijgerlaan-noord': DUNNEBIER_TAGS,
+  'dunnebier-zwijgerlaan-zuid': DUNNEBIER_TAGS,
+  'dunnebier-geuzenkade': DUNNEBIER_TAGS,
+  'dunnebier-geuzenstraat': DUNNEBIER_TAGS,
   'hamers-jan-lievensstraat': HAMERS_TAGS,
   'hamers-diamantstraat': HAMERS_TAGS,
   'walenkamp-bontekoestraat': WALENKAMP_TAGS,

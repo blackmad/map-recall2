@@ -10865,6 +10865,26 @@
       "updatedAt": "2026-12-07T21:36:41.054Z",
       "version": "613ba55b3e1039fd",
       "dateSource": "asset-update"
+    },
+    "dunnebier-geuzenkade": {
+      "updatedAt": "2026-12-08T01:49:00.464Z",
+      "version": "1b4872d48fe4570a",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-geuzenstraat": {
+      "updatedAt": "2026-12-08T01:49:08.218Z",
+      "version": "2a7888602573fe34",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-zwijgerlaan-noord": {
+      "updatedAt": "2026-12-08T01:49:20.130Z",
+      "version": "dcae8e34bfa53c46",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-zwijgerlaan-zuid": {
+      "updatedAt": "2026-12-08T01:50:13.679Z",
+      "version": "0fb94cacba0567ea",
+      "dateSource": "asset-update"
     }
   }
 }
