@@ -18,7 +18,7 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
 const MERKELBACH_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#6f6152', why: 'the brown brick (mk-h-sto w01-314 #766b5e, mk-h-col w01-134 #615547, overcast)'},
+  brick: {slot: 'brick', measured: '#635547', why: 'the brown brick (mk-h-sto w01-314 #766b5e, mk-h-col w01-134 #615547, overcast; in-game frame read #6b5f53 at #6f6152 against the photo #5d5247, so one step darker)'},
   frame: {slot: 'frame', measured: '#d6d8d0', why: 'the pale grey window frames'},
   concrete: {slot: 'paint', measured: '#c2c4bc', why: 'the pale concrete surrounds and panels of the wide-window bays, door surrounds, balcony decks (mk-h-sto w01-314 #bbc9c9 under a cool cast)'},
   stone: {slot: 'paint', measured: '#9a9d98', why: 'the grey grille rails over the window feet and the row gate (mk-h-sto w01-314)'},
