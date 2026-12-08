@@ -29,6 +29,20 @@ const AG04_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
+/** AG03 Rembrandtplein South canal, Thorbeckeplein, Utrechtsestraat & Vijzelstraat ensembles. */
+const AG03_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#5f493e', why: 'dark brown Grachtengordel and Utrechtsestraat brickwork'},
+  red: {slot: 'brick', measured: '#7b463a', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#3b3835', why: 'dark charcoal painted masonry and shopfront piers'},
+  stone: {slot: 'stucco', measured: '#e6e3d9', why: 'sandstone gables, cornices, pilasters and stuccoed fronts'},
+  concrete: {slot: 'stucco', measured: '#929490', why: 'stone souterrains, plinths and lintel bands'},
+  frame: {slot: 'frame', measured: '#efeee8', why: 'white multipane canal sashes and shopfront frames'},
+  dark: {slot: 'frame', measured: '#1f2225', why: 'dark panel doors, shop doors and stoop ironwork'},
+  bronze: {slot: 'paint', measured: '#473225', why: 'walnut timber shopfronts and hoist beams'},
+  ochre: {slot: 'roofTile', measured: '#8a4737', why: 'terracotta pantile roof slopes'},
+  slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -4043,6 +4057,19 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#46484b', why: 'flat roof deck'},
     glass: {slot: 'glass', why: 'multipane sashes and shopfronts'},
   },
+  'vijzelstraat-39-49-reguliersdwarsstraat-70-90': AG03_SOUTH_TAGS,
+  'vijzelstraat-51-59-herengracht-527-551': AG03_SOUTH_TAGS,
+  'reguliersdwarsstraat-98-116-thorbeckeplein-4-16': AG03_SOUTH_TAGS,
+  'herengracht-553-561-thorbeckeplein-18-28': AG03_SOUTH_TAGS,
+  'rembrandtplein-16-24-thorbeckeplein-3-5': AG03_SOUTH_TAGS,
+  'thorbeckeplein-7-15-herengracht-563-569': AG03_SOUTH_TAGS,
+  'herengracht-571-587-utrechtsestraat-14-18a': AG03_SOUTH_TAGS,
+  'rembrandtplein-38-44-utrechtsestraat-4-12': AG03_SOUTH_TAGS,
+  'herengracht-607-621': AG03_SOUTH_TAGS,
+  'herengracht-623-627-amstel-202-212': AG03_SOUTH_TAGS,
+  'reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14': AG03_SOUTH_TAGS,
+  'vijzelstraat-31-37-reguliersdwarsstraat-87-107': AG03_SOUTH_TAGS,
+  'rembrandtplein-4-14-reguliersdwarsstraat-121-133': AG03_SOUTH_TAGS,
 };
 
 /**

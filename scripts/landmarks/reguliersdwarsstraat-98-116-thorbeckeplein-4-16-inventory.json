@@ -1,0 +1,216 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersdwarsstraat-98-116-thorbeckeplein-4-16",
+ "pand": "0363100012253315",
+ "brief": "scripts/landmarks/reguliersdwarsstraat-98-116-thorbeckeplein-4-16-brief.md",
+ "signature": [
+  "rd106-garage-pui",
+  "rd108-114-warehouse-arches",
+  "th4-16-thorbeckeplein-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 51.9,
+   "centre": [4.895037, 52.365779],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01689",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd106-garage-pui",
+     "kind": "colonnade",
+     "where": "Reguliersdwarsstraat 106",
+     "plan": "modelled",
+     "how": "White-plastered classical garage front with three dark carriage doors, flanking portals, brown brick upper floor, cornice and twin box dormers",
+     "approxSizeM": [14.9, 12.9],
+     "seenIn": "recording_2025-06-19_03-28-47_01689",
+     "note": "Classical white GARAGE front #106"
+    },
+    {
+     "id": "rd108-114-warehouse-arches",
+     "kind": "window-shape",
+     "where": "Reguliersdwarsstraat 108-116",
+     "plan": "modelled",
+     "how": "Red-brown brick warehouse front with three ground arches, two tiers of shuttered wide bays with pale concrete lintels, stair tower at #108 and corner #116",
+     "approxSizeM": [31.8, 16.5],
+     "seenIn": "recording_2025-06-19_03-28-47_01689",
+     "note": "Brick warehouse #108-116"
+    },
+    {
+     "id": "rd98-100-infill",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersdwarsstraat 98-100",
+     "plan": "modelled",
+     "how": "Low 2-storey shuttered #100 and 4-storey dark brick 2022 infill #98 with stone plinth and tall French windows with Juliet rails",
+     "approxSizeM": [27.7, 13.2],
+     "seenIn": "recording_2025-06-19_03-28-47_01689",
+     "note": "Shuttered #100 and modern #98"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 18.2,
+   "centre": [4.8953805, 52.365648],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01749",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th4-16-thorbeckeplein-front",
+     "kind": "crest",
+     "where": "Thorbeckeplein 4-16",
+     "plan": "modelled",
+     "how": "Charcoal gable house #10-12 with dark cafe pui, banded brown brick #8/#14, corner #4 with projecting canted bay and brown brick #16",
+     "approxSizeM": [37.1, 17.5],
+     "seenIn": "recording_2025-06-19_03-28-47_01749",
+     "note": "Thorbeckeplein 4-16 west terrace front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 14.9,
+   "centre": [4.8949259, 52.365624],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd106-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 106 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevation with sash grid",
+     "approxSizeM": [14.9, 13],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall #106"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 14.9,
+   "centre": [4.8951275, 52.365562],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd108-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 108-114 rear",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard elevation with regular windows",
+     "approxSizeM": [14.9, 16],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall #108-114"
+    }
+   ]
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 14.9,
+     "centre": [4.8947272, 52.3656931],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd98-100-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 98-100 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall with sash grid",
+     "approxSizeM": [14.9, 10],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall #98-100"
+    }
+   ]
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 13.9,
+   "centre": [4.894643, 52.365769],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01698",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd98-alley-west",
+     "kind": "other",
+     "where": "Geelvinckssteeg west flank (#98)",
+     "plan": "modelled",
+     "how": "Dark brown brick apartment flank with stone plinth and tall windows",
+     "approxSizeM": [18.4, 13.2],
+     "seenIn": "recording_2025-06-19_03-28-47_01698",
+     "note": "Reguliersdwarsstraat 98 west alley elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w07-193",
+   "bearing": 193,
+   "lengthM": 7.3,
+   "centre": [4.8952994, 52.365575],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "th12-court-wall",
+     "kind": "other",
+     "where": "Thorbeckeplein rear court",
+     "plan": "simplified",
+     "how": "Inferred brick court wall",
+     "approxSizeM": [7.3, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred court wall"
+    }
+   ]
+  },
+  {
+   "tag": "w08-283",
+   "bearing": 283,
+   "lengthM": 4.6,
+   "centre": [4.8948262, 52.3656581],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01696",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd98-100-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 98-100 step",
+     "plan": "simplified",
+     "how": "Brick flank step beside alley",
+     "approxSizeM": [4.6, 13],
+     "seenIn": "recording_2025-06-19_03-28-47_01696",
+     "note": "Side flank step"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

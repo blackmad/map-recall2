@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "rembrandtplein-4-14-reguliersdwarsstraat-121-133",
+ "pand": "0363100012180162",
+ "brief": "scripts/landmarks/rembrandtplein-4-14-reguliersdwarsstraat-121-133-brief.md",
+ "signature": [
+  "rem8-14-atlanta-curved-charcoal",
+  "rem4-6-gable-cornice",
+  "regdw121-133-terrace"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 36.9,
+   "centre": [4.8952904, 52.3658463],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01686",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw121-133-terrace",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 121-133",
+     "plan": "modelled",
+     "how": "Brown brick corner #121, brick #125, low dark brick spout-gable #129, curved charcoal #131, brown brick #133 and #14 corner",
+     "approxSizeM": [45.2, 14.8],
+     "seenIn": "recording_2025-06-19_03-28-47_01686",
+     "note": "Reguliersdwarsstraat 121-133 south frontage"
+    }
+   ]
+  },
+  {
+   "tag": "w02-88",
+   "bearing": 88,
+   "lengthM": 35,
+   "centre": [4.895544, 52.365967],
+   "evidence": "photo",
+   "panoId": "b_20250131_0919_Track02_Sphere_00008",
+   "capturedAt": "2025-01-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem8-14-atlanta-curved-charcoal",
+     "kind": "other",
+     "where": "Rembrandtplein 8-14 (Hotel Atlanta)",
+     "plan": "modelled",
+     "how": "Curved 4-storey dark charcoal facade with white-framed sash rows, dark pub ground front and roof dormers",
+     "approxSizeM": [21.6, 15.6],
+     "seenIn": "b_20250131_0919_Track02_Sphere_00008",
+     "note": "Hotel Atlanta / St. James's Gate"
+    },
+    {
+     "id": "rem4-6-gable-cornice",
+     "kind": "other",
+     "where": "Rembrandtplein 4-6",
+     "plan": "modelled",
+     "how": "Charcoal 3-bay #6 and brown brick #4 with white shopfront and deep cornice",
+     "approxSizeM": [11.7, 16.7],
+     "seenIn": "b_20250131_0919_Track02_Sphere_00008",
+     "note": "Rembrandtplein 4-6"
+    }
+   ]
+  },
+  {
+   "tag": "w03-337",
+   "bearing": 337,
+   "lengthM": 21.1,
+   "centre": [4.895255, 52.366049],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw-east-inferred",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 1-5",
+     "plan": "modelled",
+     "how": "Brick and charcoal fronts along Korte Reguliersdwarsstraat",
+     "approxSizeM": [21.1, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Korte Reguliersdwarsstraat flank"
+    }
+   ]
+  },
+  {
+   "tag": "w04-337",
+   "bearing": 337,
+   "lengthM": 17.5,
+   "centre": [4.894994, 52.365979],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw-west-inferred",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 7-9",
+     "plan": "simplified",
+     "how": "Inferred brick street front with sash grid",
+     "approxSizeM": [17.5, 11],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Korte Reguliersdwarsstraat west"
+    }
+   ]
+  },
+  {
+   "tag": "w05-336",
+   "bearing": 336,
+   "lengthM": 10.3,
+   "centre": [4.895461, 52.3661135],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01620",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw1-white-pui",
+     "kind": "balcony-ironwork",
+     "where": "Korte Reguliersdwarsstraat 1 / Rembrandtplein 4",
+     "plan": "modelled",
+     "how": "White-plastered ground shopfront with iron balcony rail and brown brick upper bays",
+     "approxSizeM": [10.3, 12.6],
+     "seenIn": "recording_2025-06-19_03-28-47_01620",
+     "note": "Korte Reguliersdwarsstraat 1"
+    }
+   ]
+  },
+  {
+   "tag": "w06-248",
+   "bearing": 248,
+   "lengthM": 5.8,
+   "centre": [4.894892, 52.365924],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01694",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw121-west-corner",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 121 west",
+     "plan": "modelled",
+     "how": "Low 2-storey brown brick corner with white shopfront",
+     "approxSizeM": [7.4, 6.6],
+     "seenIn": "recording_2025-06-19_03-28-47_01694",
+     "note": "Reguliersdwarsstraat 121 Coffee Tales"
+    }
+   ]
+  },
+  {
+   "tag": "w07-194",
+   "bearing": 194,
+   "lengthM": 5.4,
+   "centre": [4.8949845, 52.3658785],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01690",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw125-south-front",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 125",
+     "plan": "modelled",
+     "how": "Brick front with white sashes and dark plinth",
+     "approxSizeM": [6.6, 10],
+     "seenIn": "recording_2025-06-19_03-28-47_01690",
+     "note": "Reguliersdwarsstraat 125"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

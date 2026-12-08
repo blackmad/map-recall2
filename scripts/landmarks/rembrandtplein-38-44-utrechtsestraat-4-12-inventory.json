@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "rembrandtplein-38-44-utrechtsestraat-4-12",
+ "pand": "0363100012178855",
+ "brief": "scripts/landmarks/rembrandtplein-38-44-utrechtsestraat-4-12-brief.md",
+ "signature": [
+  "rem44-rain-hotel-curve",
+  "utr4-12-gables-shopfronts",
+  "rem38-42-indrapura-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-348",
+   "bearing": 348,
+   "lengthM": 25.7,
+   "centre": [4.8970916, 52.365778],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01661",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem44-rain-hotel-curve",
+     "kind": "balcony-ironwork",
+     "where": "Rembrandtplein 44",
+     "plan": "modelled",
+     "how": "Red-brown 5-storey corner building with curved front, pale stone 1st-floor fascia balcony and projecting bay window",
+     "approxSizeM": [13.4, 19.8],
+     "seenIn": "recording_2025-06-19_03-28-47_01661",
+     "note": "Rembrandtplein 44 Rain corner"
+    },
+    {
+     "id": "rem38-42-indrapura-front",
+     "kind": "canopy",
+     "where": "Rembrandtplein 38-42",
+     "plan": "modelled",
+     "how": "Warm brown brick 4-bay Indrapura front with dark glazed cafe ground front and #38 brown brick house",
+     "approxSizeM": [12.4, 14.4],
+     "seenIn": "recording_2025-06-19_03-28-47_01661",
+     "note": "Rembrandtplein 38-42"
+    }
+   ]
+  },
+  {
+   "tag": "w02-77",
+   "bearing": 77,
+   "lengthM": 22.9,
+   "centre": [4.8975235, 52.365608],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02364",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr4-12-gables-shopfronts",
+     "kind": "crest",
+     "where": "Utrechtsestraat 4-12",
+     "plan": "modelled",
+     "how": "Charcoal #4, red-banded #6, charcoal #8, grey-brown #10 and bell-gable #12 with contrasting shopfronts and cornices",
+     "approxSizeM": [22.9, 15.3],
+     "seenIn": "recording_2025-06-19_03-28-47_02364",
+     "note": "Utrechtsestraat 4-12 east terrace"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 19.7,
+   "centre": [4.8973065, 52.3655585],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "utr4-12-west-court",
+     "kind": "other",
+     "where": "Utrechtsestraat 4-12 rear west",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard rear wall",
+     "approxSizeM": [19.7, 15],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 9.8,
+   "centre": [4.8970425, 52.365635],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rem42-south-court",
+     "kind": "other",
+     "where": "Rembrandtplein 42 south court",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall",
+     "approxSizeM": [9.8, 13.9],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred court wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-159",
+   "bearing": 159,
+   "lengthM": 7.6,
+   "centre": [4.897212, 52.3656305],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00300",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr12-south-seam",
+     "kind": "other",
+     "where": "Utrechtsestraat 12 south seam",
+     "plan": "simplified",
+     "how": "Plain party wall against Utrechtsestraat 14",
+     "approxSizeM": [7.6, 12],
+     "seenIn": "b_20241203_1333_Track01_Sphere_00300",
+     "note": "South party wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

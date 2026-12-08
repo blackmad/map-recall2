@@ -1,0 +1,218 @@
+{
+ "schemaVersion": 1,
+ "id": "rembrandtplein-16-24-thorbeckeplein-3-5",
+ "pand": "0363100012171124",
+ "brief": "scripts/landmarks/rembrandtplein-16-24-thorbeckeplein-3-5-brief.md",
+ "signature": [
+  "rem22-prime-neck-gable",
+  "th5-heeren-van-aemstel-canopies",
+  "rem16-18-curved-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 21.5,
+   "centre": [4.8963795, 52.3655855],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01666",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem24-east-flank",
+     "kind": "other",
+     "where": "Rembrandtplein 24 east flank",
+     "plan": "simplified",
+     "how": "Dark charcoal and brick side elevation facing narrow passage",
+     "approxSizeM": [18, 17.5],
+     "seenIn": "recording_2025-06-19_03-28-47_01666",
+     "note": "East passage elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w02-266",
+   "bearing": 266,
+   "lengthM": 18.9,
+   "centre": [4.8960511, 52.3654445],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01752",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th5-heeren-van-aemstel-canopies",
+     "kind": "canopy",
+     "where": "Thorbeckeplein 5",
+     "plan": "modelled",
+     "how": "Dark charcoal 3-bay house and wide 5-bay brown brick front with dark fascia, red arched awnings and white-framed multipane sashes",
+     "approxSizeM": [18.9, 15.8],
+     "seenIn": "recording_2025-06-19_03-28-47_01752",
+     "note": "The Bolster & De Heeren van Aemstel"
+    }
+   ]
+  },
+  {
+   "tag": "w03-348",
+   "bearing": 348,
+   "lengthM": 14.2,
+   "centre": [4.8961235, 52.3656495],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01674",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem16-18-curved-corner",
+     "kind": "canopy",
+     "where": "Rembrandtplein 16-18",
+     "plan": "modelled",
+     "how": "Brown and charcoal brick facades with curved upper cornice, dark cafe ground front and white corner ground terrace",
+     "approxSizeM": [14.2, 14.1],
+     "seenIn": "recording_2025-06-19_03-28-47_01674",
+     "note": "Smokey / Rembrandtplein 16-18"
+    }
+   ]
+  },
+  {
+   "tag": "w04-84",
+   "bearing": 84,
+   "lengthM": 12.5,
+   "centre": [4.896321, 52.3654308],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "th5-east-court",
+     "kind": "other",
+     "where": "Thorbeckeplein 5 rear east wall",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall with sash grid",
+     "approxSizeM": [12.5, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-265",
+   "bearing": 265,
+   "lengthM": 12,
+   "centre": [4.8960305, 52.3655825],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01749",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th3-curved-brick",
+     "kind": "other",
+     "where": "Thorbeckeplein 3 / Rembrandtplein 16 west",
+     "plan": "modelled",
+     "how": "Dark red-brown brick curved facade with white-plastered ground storey and stone cornice",
+     "approxSizeM": [12, 15.4],
+     "seenIn": "recording_2025-06-19_03-28-47_01749",
+     "note": "Thorbeckeplein 3 corner"
+    }
+   ]
+  },
+  {
+   "tag": "w06-175",
+   "bearing": 175,
+   "lengthM": 8.9,
+   "centre": [4.896104, 52.3655325],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01756",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th5-south-return",
+     "kind": "other",
+     "where": "Thorbeckeplein 5 south seam",
+     "plan": "simplified",
+     "how": "Plain party wall against Thorbeckeplein 7",
+     "approxSizeM": [8.9, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01756",
+     "note": "South party wall"
+    }
+   ]
+  },
+  {
+   "tag": "w07-355",
+   "bearing": 355,
+   "lengthM": 8.8,
+   "centre": [4.8961046, 52.3655325],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01674",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem16-north-return",
+     "kind": "other",
+     "where": "Rembrandtplein 16 north return",
+     "plan": "simplified",
+     "how": "Brick corner return",
+     "approxSizeM": [8.8, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01674",
+     "note": "Corner return"
+    }
+   ]
+  },
+  {
+   "tag": "w08-163",
+   "bearing": 163,
+   "lengthM": 7.3,
+   "centre": [4.896375, 52.365483],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rem24-south-rear",
+     "kind": "other",
+     "where": "Rembrandtplein 24 south rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall with sash grid",
+     "approxSizeM": [7.3, 14],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w09-348",
+   "bearing": 348,
+   "lengthM": 7.3,
+   "centre": [4.89628, 52.365671],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01672",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem22-prime-neck-gable",
+     "kind": "crest",
+     "where": "Rembrandtplein 22-24",
+     "plan": "modelled",
+     "how": "Brown brick 3-bay neck gable #22 with dark curved club canopy and charcoal 3-bay #24 with white sash frames",
+     "approxSizeM": [14.6, 19],
+     "seenIn": "recording_2025-06-19_03-28-47_01672",
+     "note": "Prime neck gable #22 and #24"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "schemaVersion": 1,
+ "id": "thorbeckeplein-7-15-herengracht-563-569",
+ "pand": "0363100012169161",
+ "brief": "scripts/landmarks/thorbeckeplein-7-15-herengracht-563-569-brief.md",
+ "signature": [
+  "her563-567-charcoal-stoops",
+  "th11-13-twin-white-gables",
+  "her569-sandstone-rusticated"
+ ],
+ "walls": [
+  {
+   "tag": "w01-266",
+   "bearing": 266,
+   "lengthM": 37.3,
+   "centre": [4.8960835, 52.365193],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01758",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th11-13-twin-white-gables",
+     "kind": "crest",
+     "where": "Thorbeckeplein 7-15",
+     "plan": "modelled",
+     "how": "Dark brick cafe front #7-9, cream-plastered twin gable houses #11-13 with red cafe frontage, and brown brick corner #15",
+     "approxSizeM": [36.9, 14.8],
+     "seenIn": "recording_2025-06-19_03-28-47_01758",
+     "note": "Thorbeckeplein 7-15 east terrace"
+    }
+   ]
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 21,
+   "centre": [4.8962527, 52.3650528],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00089",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "her563-567-charcoal-stoops",
+     "kind": "other",
+     "where": "Herengracht 563-567",
+     "plan": "modelled",
+     "how": "Dark charcoal canal houses with stone stoops, white doorway surrounds with oval/round fanlights, double stoop on #565 and blue-grey souterrain on #567",
+     "approxSizeM": [22.4, 15.8],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00089",
+     "note": "Herengracht 563-567 charcoal canal terrace"
+    }
+   ]
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 20.9,
+   "centre": [4.8963579, 52.3651698],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02187",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her567-stoop-souterrain",
+     "kind": "other",
+     "where": "Herengracht 567",
+     "plan": "modelled",
+     "how": "Charcoal brick with blue-grey souterrain, stone stoop and white fanlight doorway",
+     "approxSizeM": [7.5, 14.8],
+     "seenIn": "recording_2025-06-19_03-28-47_02187",
+     "note": "Herengracht 567 stoop and doorway"
+    }
+   ]
+  },
+  {
+   "tag": "w04-254",
+   "bearing": 254,
+   "lengthM": 17,
+   "centre": [4.8963685, 52.3651545],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02194",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her567-west-step",
+     "kind": "other",
+     "where": "Herengracht 567 court step",
+     "plan": "simplified",
+     "how": "Brick courtyard flank wall",
+     "approxSizeM": [17, 14.5],
+     "seenIn": "recording_2025-06-19_03-28-47_02194",
+     "note": "Courtyard step wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-175",
+   "bearing": 175,
+   "lengthM": 15.1,
+   "centre": [4.8962277, 52.3652563],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02193",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her567-detail",
+     "kind": "other",
+     "where": "Herengracht 567 stoop detail",
+     "plan": "simplified",
+     "how": "Stoop and white doorway surround",
+     "approxSizeM": [7.5, 14],
+     "seenIn": "recording_2025-06-19_03-28-47_02193",
+     "note": "Stoop and portal detail"
+    }
+   ]
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 15,
+   "centre": [4.8965075, 52.3651015],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002975_pano_0001_000204",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "her565-double-stoop",
+     "kind": "other",
+     "where": "Herengracht 565",
+     "plan": "modelled",
+     "how": "Double stone stoop with twin dark doors and white pilasters",
+     "approxSizeM": [7.4, 15.7],
+     "seenIn": "TMX7316010203-002975_pano_0001_000204",
+     "note": "Herengracht 565 double stoop"
+    }
+   ]
+  },
+  {
+   "tag": "w07-355",
+   "bearing": 355,
+   "lengthM": 13.5,
+   "centre": [4.8962164, 52.3652549],
+   "evidence": "photo",
+   "panoId": "b_20250131_0919_Track03_Sphere_00010",
+   "capturedAt": "2025-01-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "th7-north-rear",
+     "kind": "other",
+     "where": "Thorbeckeplein 7-9 north seam",
+     "plan": "simplified",
+     "how": "Plain party wall against Thorbeckeplein 5",
+     "approxSizeM": [13.5, 14],
+     "seenIn": "b_20250131_0919_Track03_Sphere_00010",
+     "note": "North party wall"
+    }
+   ]
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 8.9,
+   "centre": [4.8963686, 52.365346],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000099",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "th7-court-north",
+     "kind": "other",
+     "where": "Thorbeckeplein 7-9 court wall",
+     "plan": "simplified",
+     "how": "Brick courtyard wall",
+     "approxSizeM": [8.9, 13],
+     "seenIn": "TMX7316010203-002865_pano_0002_000099",
+     "note": "Courtyard north face"
+    }
+   ]
+  },
+  {
+   "tag": "w09-75",
+   "bearing": 75,
+   "lengthM": 7.9,
+   "centre": [4.8964465, 52.365324],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0005_000391",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "her569-sandstone-rusticated",
+     "kind": "other",
+     "where": "Herengracht 569",
+     "plan": "modelled",
+     "how": "Warm brown brick 3-bay house with rusticated cream sandstone ground storey and cornice",
+     "approxSizeM": [7.5, 16.7],
+     "seenIn": "TMX7316010203-001900_pano_0005_000391",
+     "note": "Herengracht 569 sandstone ground floor"
+    }
+   ]
+  },
+  {
+   "tag": "w10-341",
+   "bearing": 341,
+   "lengthM": 5.1,
+   "centre": [4.8963695, 52.3652355],
+   "evidence": "photo",
+   "panoId": "b_20250131_0919_Track03_Sphere_00010",
+   "capturedAt": "2025-01-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "th9-court-step",
+     "kind": "other",
+     "where": "Thorbeckeplein 9 court step",
+     "plan": "simplified",
+     "how": "Brick courtyard step",
+     "approxSizeM": [5.1, 12],
+     "seenIn": "b_20250131_0919_Track03_Sphere_00010",
+     "note": "Courtyard step"
+    }
+   ]
+  },
+  {
+   "tag": "w11-343",
+   "bearing": 343,
+   "lengthM": 4.9,
+   "centre": [4.8964975, 52.3652745],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her569-rear-step",
+     "kind": "other",
+     "where": "Herengracht 569 rear step",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall",
+     "approxSizeM": [4.9, 14],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear step"
+    }
+   ]
+  },
+  {
+   "tag": "w12-81",
+   "bearing": 81,
+   "lengthM": 4.4,
+   "centre": [4.8963006, 52.3653535],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her565-court-east",
+     "kind": "other",
+     "where": "Herengracht 565 court wing",
+     "plan": "simplified",
+     "how": "Inferred brick court wing wall",
+     "approxSizeM": [4.4, 14],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred court wing"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14",
+ "pand": "0363100012179883",
+ "brief": "scripts/landmarks/reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14-brief.md",
+ "signature": [
+  "regbr42-abraham-stone-arch",
+  "rem2-febo-curved-corner",
+  "kregdw4-14-terrace-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-157",
+   "bearing": 157,
+   "lengthM": 32.8,
+   "centre": [4.895424, 52.366145],
+   "evidence": "photo",
+   "panoId": "b_20250131_0919_Track02_Sphere_00008",
+   "capturedAt": "2025-01-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem2-febo-curved-corner",
+     "kind": "other",
+     "where": "Rembrandtplein 2 / Korte Reguliersdwarsstraat 4",
+     "plan": "modelled",
+     "how": "Curved dark charcoal corner building with red fascia, dark shopfront and white-framed multipane sashes",
+     "approxSizeM": [32.8, 14.6],
+     "seenIn": "b_20250131_0919_Track02_Sphere_00008",
+     "note": "Rembrandtplein 2 corner"
+    }
+   ]
+  },
+  {
+   "tag": "w02-297",
+   "bearing": 297,
+   "lengthM": 25.8,
+   "centre": [4.8949715, 52.3661525],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "schapensteeg-west-court",
+     "kind": "other",
+     "where": "Schapensteeg inner alley",
+     "plan": "simplified",
+     "how": "Inferred brick alley wall with sash grid",
+     "approxSizeM": [25.8, 11],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred alley wall"
+    }
+   ]
+  },
+  {
+   "tag": "w03-157",
+   "bearing": 157,
+   "lengthM": 21.2,
+   "centre": [4.8949864, 52.366029],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01688",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw4-14-terrace-row",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 4-14",
+     "plan": "modelled",
+     "how": "Brown brick commercial fronts with red/white shopfront fascias, low souterrains and white-framed sashes",
+     "approxSizeM": [59.4, 12.4],
+     "seenIn": "recording_2025-06-19_03-28-47_01688",
+     "note": "Korte Reguliersdwarsstraat 4-14"
+    }
+   ]
+  },
+  {
+   "tag": "w04-298",
+   "bearing": 298,
+   "lengthM": 20.8,
+   "centre": [4.8953374, 52.366245],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01618",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "schapensteeg-east-wall",
+     "kind": "other",
+     "where": "Schapensteeg west-facing flank",
+     "plan": "modelled",
+     "how": "Brick and dark charcoal flank walls with shopfront shutters",
+     "approxSizeM": [49.5, 13],
+     "seenIn": "recording_2025-06-19_03-28-47_01618",
+     "note": "Schapensteeg frontage"
+    }
+   ]
+  },
+  {
+   "tag": "w05-25",
+   "bearing": 25,
+   "lengthM": 18.2,
+   "centre": [4.8955279, 52.3662935],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03437",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "regbr44-46-shopfronts",
+     "kind": "other",
+     "where": "Reguliersbreestraat 44-46",
+     "plan": "modelled",
+     "how": "Warm brown and cream-painted 3-bay houses with dark commercial shopfronts and white cornices",
+     "approxSizeM": [10.5, 14.1],
+     "seenIn": "recording_2025-07-03_03-29-47_03437",
+     "note": "Reguliersbreestraat 44-46"
+    }
+   ]
+  },
+  {
+   "tag": "w06-296",
+   "bearing": 296,
+   "lengthM": 17.4,
+   "centre": [4.895111, 52.3663275],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01614",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regbr42-abraham-stone-arch",
+     "kind": "window-shape",
+     "where": "Reguliersbreestraat 42",
+     "plan": "modelled",
+     "how": "Tall 5-storey pale stone and brick facade with grand double-height arched shop portal, iron balcony and wide upper windows",
+     "approxSizeM": [5.8, 18.6],
+     "seenIn": "recording_2025-06-19_03-28-47_01614",
+     "note": "Reguliersbreestraat 42 Abraham"
+    }
+   ]
+  },
+  {
+   "tag": "w07-117",
+   "bearing": 117,
+   "lengthM": 12.9,
+   "centre": [4.895351, 52.3662815],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01625",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regbr40-tattoo-front",
+     "kind": "other",
+     "where": "Reguliersbreestraat 40",
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house with dark ground shopfront and cornice",
+     "approxSizeM": [5.4, 13.2],
+     "seenIn": "recording_2025-06-19_03-28-47_01625",
+     "note": "Reguliersbreestraat 40"
+    }
+   ]
+  },
+  {
+   "tag": "w08-300",
+   "bearing": 300,
+   "lengthM": 6.8,
+   "centre": [4.894862, 52.3660225],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01698",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw14-west-flank",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 14 west",
+     "plan": "simplified",
+     "how": "Brick flank with orange timber garage doors",
+     "approxSizeM": [6.8, 12.2],
+     "seenIn": "recording_2025-06-19_03-28-47_01698",
+     "note": "West alley flank"
+    }
+   ]
+  },
+  {
+   "tag": "w09-25",
+   "bearing": 25,
+   "lengthM": 5.8,
+   "centre": [4.895355, 52.366344],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track19_Sphere_00084",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "regbr38-spout-gable",
+     "kind": "crest",
+     "where": "Reguliersbreestraat 38",
+     "plan": "modelled",
+     "how": "Cream-plastered spout-gable corner house with green awning and white sashes",
+     "approxSizeM": [5, 11.1],
+     "seenIn": "b_20241211_0954_Track19_Sphere_00084",
+     "note": "Reguliersbreestraat 38 Bazar 1999"
+    }
+   ]
+  },
+  {
+   "tag": "w10-205",
+   "bearing": 205,
+   "lengthM": 5.7,
+   "centre": [4.895165, 52.3660975],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01690",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw10-front",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 10",
+     "plan": "modelled",
+     "how": "Brown brick 2-bay house with white sashes and low stone plinth",
+     "approxSizeM": [5.9, 8.7],
+     "seenIn": "recording_2025-06-19_03-28-47_01690",
+     "note": "Korte Reguliersdwarsstraat 10"
+    }
+   ]
+  },
+  {
+   "tag": "w11-206",
+   "bearing": 206,
+   "lengthM": 5.6,
+   "centre": [4.8950919, 52.3662461],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "schapensteeg-step",
+     "kind": "other",
+     "where": "Schapensteeg court step",
+     "plan": "simplified",
+     "how": "Inferred brick court step",
+     "approxSizeM": [5.6, 10],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred court step"
+    }
+   ]
+  },
+  {
+   "tag": "w12-26",
+   "bearing": 26,
+   "lengthM": 5.5,
+   "centre": [4.8950923, 52.3662456],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01618",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rem2-febo-passage",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 4 alley corner",
+     "plan": "modelled",
+     "how": "Dark charcoal front with red FEBO fascia",
+     "approxSizeM": [5.5, 14.6],
+     "seenIn": "recording_2025-06-19_03-28-47_01618",
+     "note": "FEBO corner"
+    }
+   ]
+  },
+  {
+   "tag": "w13-25",
+   "bearing": 25,
+   "lengthM": 5.4,
+   "centre": [4.895203, 52.366388],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01618",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regbr46-febo-curve",
+     "kind": "other",
+     "where": "Reguliersbreestraat 46 / Rembrandtplein 2",
+     "plan": "modelled",
+     "how": "Curved dark charcoal facade with white 6-pane sashes",
+     "approxSizeM": [5.4, 14.6],
+     "seenIn": "recording_2025-06-19_03-28-47_01618",
+     "note": "Curved corner"
+    }
+   ]
+  },
+  {
+   "tag": "w14-26",
+   "bearing": 26,
+   "lengthM": 5.4,
+   "centre": [4.8952774, 52.3663665],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01620",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regbr44-upper",
+     "kind": "other",
+     "where": "Reguliersbreestraat 44",
+     "plan": "modelled",
+     "how": "Warm brown brick 3-bay house with white sashes",
+     "approxSizeM": [5.4, 14.1],
+     "seenIn": "recording_2025-06-19_03-28-47_01620",
+     "note": "Reguliersbreestraat 44"
+    }
+   ]
+  },
+  {
+   "tag": "w15-113",
+   "bearing": 113,
+   "lengthM": 5.3,
+   "centre": [4.8951099, 52.3661014],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002932_pano_0006_000007",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw12-east-step",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 12 step",
+     "plan": "simplified",
+     "how": "Cream and stone ground wall",
+     "approxSizeM": [5.3, 12],
+     "seenIn": "TMX7316010203-002932_pano_0006_000007",
+     "note": "Alley step"
+    }
+   ]
+  },
+  {
+   "tag": "w16-113",
+   "bearing": 113,
+   "lengthM": 5.3,
+   "centre": [4.8952641, 52.3661882],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002932_pano_0006_000004",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "kregdw8-east-step",
+     "kind": "other",
+     "where": "Korte Reguliersdwarsstraat 8 step",
+     "plan": "simplified",
+     "how": "Cream shopfront and brick upper step",
+     "approxSizeM": [5.3, 12],
+     "seenIn": "TMX7316010203-002932_pano_0006_000004",
+     "note": "Alley step"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-607-621",
+ "pand": "0363100012182432",
+ "brief": "scripts/landmarks/herengracht-607-621-brief.md",
+ "signature": [
+  "her615-cream-double-stoop",
+  "her607-613-canal-stoops",
+  "her617-621-souterrain-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 23.2,
+   "centre": [4.899709, 52.3658155],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02148",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her617-621-souterrain-row",
+     "kind": "other",
+     "where": "Herengracht 617-621",
+     "plan": "modelled",
+     "how": "Warm brown and dark brick canal houses with blue-grey stone souterrains, double stoop on #619 and barred ground windows on #621",
+     "approxSizeM": [24.5, 17.4],
+     "seenIn": "recording_2025-06-19_03-28-47_02148",
+     "note": "Herengracht 617-621"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 23.2,
+   "centre": [4.8997085, 52.3658155],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02137",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her615-cream-double-stoop",
+     "kind": "other",
+     "where": "Herengracht 615",
+     "plan": "modelled",
+     "how": "Cream-plastered 4-bay patrician house with double stone stoop, dark handrail and cornice",
+     "approxSizeM": [10.6, 18.6],
+     "seenIn": "recording_2025-06-19_03-28-47_02137",
+     "note": "Cream patrician house #615"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 20.9,
+   "centre": [4.8996136, 52.365688],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02145",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her607-613-canal-stoops",
+     "kind": "other",
+     "where": "Herengracht 607-613",
+     "plan": "modelled",
+     "how": "Brown and dark brick canal mansions with pale sandstone souterrains, stone stoops, white doorway surrounds and cornices",
+     "approxSizeM": [29.2, 18.5],
+     "seenIn": "recording_2025-06-19_03-28-47_02145",
+     "note": "Herengracht 607-613"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 20.1,
+   "centre": [4.899902, 52.365743],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02141",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her619-621-stoops",
+     "kind": "other",
+     "where": "Herengracht 619-621",
+     "plan": "modelled",
+     "how": "Double stoop with black ironwork and white portal on #619",
+     "approxSizeM": [20.1, 15.8],
+     "seenIn": "recording_2025-06-19_03-28-47_02141",
+     "note": "Herengracht 619-621"
+    }
+   ]
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 18.7,
+   "centre": [4.8994255, 52.36574],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02151",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her609-611-stoop",
+     "kind": "other",
+     "where": "Herengracht 609-611",
+     "plan": "modelled",
+     "how": "Brick facade with white doorway surround and stone stoop",
+     "approxSizeM": [18.7, 16.3],
+     "seenIn": "recording_2025-06-19_03-28-47_02151",
+     "note": "Herengracht 609-611"
+    }
+   ]
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 9.5,
+   "centre": [4.8997176, 52.365964],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02404",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her607-utr-shopfront",
+     "kind": "other",
+     "where": "Utrechtsestraat 11 / Herengracht 607",
+     "plan": "modelled",
+     "how": "White-framed commercial shopfronts along Utrechtsestraat flank",
+     "approxSizeM": [24.2, 12.2],
+     "seenIn": "recording_2025-06-19_03-28-47_02404",
+     "note": "Utrechtsestraat corner shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w07-300",
+   "bearing": 300,
+   "lengthM": 7.3,
+   "centre": [4.899624, 52.3659225],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02401",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr11-basicfit-front",
+     "kind": "other",
+     "where": "Utrechtsestraat 11",
+     "plan": "modelled",
+     "how": "White-framed shopfront bay",
+     "approxSizeM": [7.3, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_02401",
+     "note": "Shopfront bay"
+    }
+   ]
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 7.2,
+   "centre": [4.8995475, 52.3658375],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000020_pano_0004_000212",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr11-north-bay",
+     "kind": "other",
+     "where": "Utrechtsestraat 11 north bay",
+     "plan": "simplified",
+     "how": "Brick and white shopfront bay",
+     "approxSizeM": [7.2, 12],
+     "seenIn": "TMX7316060226-000020_pano_0004_000212",
+     "note": "Shopfront return"
+    }
+   ]
+  },
+  {
+   "tag": "w09-344",
+   "bearing": 344,
+   "lengthM": 6.1,
+   "centre": [4.8994269, 52.3658275],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her611-rear-court",
+     "kind": "other",
+     "where": "Herengracht 611 rear court",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall with sash grid",
+     "approxSizeM": [6.1, 15],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 4.4,
+   "centre": [4.8999315, 52.365899],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003022_pano_0001_000159",
+   "capturedAt": "2023-04-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "her621-east-seam",
+     "kind": "other",
+     "where": "Herengracht 621 east seam",
+     "plan": "simplified",
+     "how": "Plain party wall against Herengracht 623",
+     "approxSizeM": [4.4, 15.8],
+     "seenIn": "TMX7316010203-003022_pano_0001_000159",
+     "note": "East party wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-623-627-amstel-202-212",
+ "pand": "0363100012171569",
+ "brief": "scripts/landmarks/herengracht-623-627-amstel-202-212-brief.md",
+ "signature": [
+  "her623-627-white-oriels",
+  "am206-212-riverfront-gables",
+  "amst24-34-langereis-curve"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 29.9,
+   "centre": [4.9002715, 52.3659535],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003022_pano_0001_000159",
+   "capturedAt": "2023-04-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "am206-212-riverfront-gables",
+     "kind": "crest",
+     "where": "Amstel 202-212",
+     "plan": "modelled",
+     "how": "Brown brick #212 with projecting white corner oriel and canopy, twin cream-plastered clapboard fronts #208-#210 with stoops, brown brick #206 with stone pediment dormer and #202-#204",
+     "approxSizeM": [35.9, 17.2],
+     "seenIn": "TMX7316010203-003022_pano_0001_000159",
+     "note": "Amstel 202-212 riverfront"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 21.4,
+   "centre": [4.900057, 52.3660535],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02410",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amst24-34-langereis-curve",
+     "kind": "other",
+     "where": "Amstelstraat 24-34",
+     "plan": "modelled",
+     "how": "Curved cream-plastered upper facade over dark olive/slate ground cafe shopfronts and modern white-framed #24-28",
+     "approxSizeM": [50.8, 15.5],
+     "seenIn": "recording_2025-06-19_03-28-47_02410",
+     "note": "Amstelstraat 24-34 Cafe Langereis"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 20.9,
+   "centre": [4.9001895, 52.3657975],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02137",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her623-627-white-oriels",
+     "kind": "window-shape",
+     "where": "Herengracht 623-627",
+     "plan": "modelled",
+     "how": "Brown brick canal houses with white stone souterrains and twin projecting white-painted 2nd-floor box oriels",
+     "approxSizeM": [20.8, 17.9],
+     "seenIn": "recording_2025-06-19_03-28-47_02137",
+     "note": "Herengracht 623-627 cantilevered box oriels"
+    }
+   ]
+  },
+  {
+   "tag": "w04-252",
+   "bearing": 252,
+   "lengthM": 7.4,
+   "centre": [4.8999245, 52.3659935],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02403",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amst24-west-shopfront",
+     "kind": "other",
+     "where": "Amstelstraat 24 west flank",
+     "plan": "modelled",
+     "how": "White-framed 2-storey commercial shopfront and brick upper",
+     "approxSizeM": [16.5, 13.3],
+     "seenIn": "recording_2025-06-19_03-28-47_02403",
+     "note": "Amstelstraat 24 west return"
+    }
+   ]
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 4.4,
+   "centre": [4.899978, 52.365908],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02144",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her623-west-court",
+     "kind": "other",
+     "where": "Herengracht 623 west step",
+     "plan": "simplified",
+     "how": "Brick courtyard step wall",
+     "approxSizeM": [4.4, 13],
+     "seenIn": "recording_2025-06-19_03-28-47_02144",
+     "note": "Courtyard step"
+    }
+   ]
+  },
+  {
+   "tag": "w06-254",
+   "bearing": 254,
+   "lengthM": 4.3,
+   "centre": [4.900006, 52.3659535],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02142",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her623-north-court",
+     "kind": "other",
+     "where": "Herengracht 623 court wing",
+     "plan": "simplified",
+     "how": "Brick courtyard wing wall",
+     "approxSizeM": [4.3, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_02142",
+     "note": "Courtyard wing"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

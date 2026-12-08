@@ -1,0 +1,424 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-39-49-reguliersdwarsstraat-70-90",
+ "pand": "0363100012179397",
+ "brief": "scripts/landmarks/vijzelstraat-39-49-reguliersdwarsstraat-70-90-brief.md",
+ "signature": [
+  "v49-albus-mansard-portal",
+  "v43-oriel-stepped-gable",
+  "rd90-carriage-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 51.6,
+   "centre": [4.893658, 52.3659685],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01708",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd70-74-gables",
+     "kind": "crest",
+     "where": "Reguliersdwarsstraat 70-74",
+     "plan": "modelled",
+     "how": "Dark brown stepped gable #70, red-brown bell gable #72 with stone coping and hoist, warm brown #74 cornice with twin dormers",
+     "approxSizeM": [15.5, 13],
+     "seenIn": "recording_2025-06-19_03-28-47_01708",
+     "note": "Shiva corner & neck/bell gables at Reguliersdwarsstraat 70-74"
+    },
+    {
+     "id": "rd76-88-shopfronts",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 76-88",
+     "plan": "modelled",
+     "how": "Dark charcoal and red-brown brick fronts with ground shopfronts, cornices and curved #88 corner",
+     "approxSizeM": [41.5, 14],
+     "seenIn": "recording_2025-06-19_03-28-47_01708",
+     "note": "Low 2-storey #76-78, tall #80-84 steakhouse, #86-88"
+    }
+   ]
+  },
+  {
+   "tag": "w02-282",
+   "bearing": 282,
+   "lengthM": 30.3,
+   "centre": [4.8932205, 52.365877],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01655",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "v39-spout-gable",
+     "kind": "crest",
+     "where": "Vijzelstraat 39-41",
+     "plan": "modelled",
+     "how": "Cream plastered spout gable #39 with dark shopfront and #41 red brick banded upper bays with stone coping",
+     "approxSizeM": [7.1, 13],
+     "seenIn": "recording_2025-06-16_06-42-40_01655",
+     "note": "Corner house #39 and banded #41"
+    },
+    {
+     "id": "v43-oriel-stepped-gable",
+     "kind": "relief",
+     "where": "Vijzelstraat 43-45",
+     "plan": "modelled",
+     "how": "Red-brown #43 with projecting central bay, balcony rail and stepped gable; tall charcoal #45 with wide 3-part white bay windows and pedimented dormer",
+     "approxSizeM": [8.7, 16.2],
+     "seenIn": "recording_2025-06-16_06-42-40_01655",
+     "note": "1904 stepped gable #43 and charcoal #45"
+    },
+    {
+     "id": "v49-albus-mansard-portal",
+     "kind": "canopy",
+     "where": "Vijzelstraat 49 (The Albus)",
+     "plan": "modelled",
+     "how": "Five-storey grey-brown brick hotel front with glazed double-height entrance portal, paired sashes, stone cornice and arched roof crest",
+     "approxSizeM": [11, 22.3],
+     "seenIn": "recording_2025-06-16_06-42-40_01655",
+     "note": "The Albus Hotel Vijzelstraat front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 22.8,
+   "centre": [4.8944165, 52.365758],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01691",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "geelvinckssteeg-east-return",
+     "kind": "other",
+     "where": "Geelvinckssteeg east flank (#90/#88)",
+     "plan": "modelled",
+     "how": "Red-brown brick alley return with sash windows, dark ground shutters and stone cornice",
+     "approxSizeM": [22.8, 17.5],
+     "seenIn": "recording_2025-06-19_03-28-47_01691",
+     "note": "Brick alley elevation along Geelvinckssteeg"
+    }
+   ]
+  },
+  {
+   "tag": "w04-195",
+   "bearing": 195,
+   "lengthM": 22.3,
+   "centre": [4.8936866, 52.365744],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "south-rear-albus",
+     "kind": "other",
+     "where": "south courtyard & rear walls",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevations with regular sash grid, keeping neighbor party wall plain",
+     "approxSizeM": [22.3, 18],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred south rear walls of Albus & inner block"
+    }
+   ]
+  },
+  {
+   "tag": "w05-12",
+   "bearing": 12,
+   "lengthM": 15,
+   "centre": [4.8941355, 52.365904],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01701",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd86-88-corner",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 86-88",
+     "plan": "modelled",
+     "how": "Red-brown #88 with curved ground shopfront and cornice; dark #86 with white ground shopfront",
+     "approxSizeM": [15, 12.4],
+     "seenIn": "recording_2025-06-19_03-28-47_01701",
+     "note": "Maya corner #86-88"
+    }
+   ]
+  },
+  {
+   "tag": "w06-14",
+   "bearing": 14,
+   "lengthM": 14.4,
+   "centre": [4.894346, 52.365874],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01698",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd90-carriage-portal",
+     "kind": "colonnade",
+     "where": "Reguliersdwarsstraat 90",
+     "plan": "modelled",
+     "how": "Red-brown brick garage/office front with pale stone ground piers, arched central carriage portal, flanking timber doors and multipane sashes",
+     "approxSizeM": [14.4, 15.9],
+     "seenIn": "recording_2025-06-19_03-28-47_01698",
+     "note": "Stone-pier carriage portal at Reguliersdwarsstraat 90"
+    }
+   ]
+  },
+  {
+   "tag": "w07-103",
+   "bearing": 103,
+   "lengthM": 13.2,
+   "centre": [4.8942224, 52.3658322],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01696",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd90-west-return",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 90 west return",
+     "plan": "simplified",
+     "how": "Red-brown brick flank return with stone ground plinth and regular window grid",
+     "approxSizeM": [13.2, 15.9],
+     "seenIn": "recording_2025-06-19_03-28-47_01696",
+     "note": "Side flank return beside passage"
+    }
+   ]
+  },
+  {
+   "tag": "w08-283",
+   "bearing": 283,
+   "lengthM": 13,
+   "centre": [4.8942224, 52.3658317],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01704",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd88-west-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 88-86 step",
+     "plan": "simplified",
+     "how": "Brick courtyard flank along passage",
+     "approxSizeM": [13, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01704",
+     "note": "Passage side wall"
+    }
+   ]
+  },
+  {
+   "tag": "w09-103",
+   "bearing": 103,
+   "lengthM": 10,
+   "centre": [4.8940123, 52.3658749],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01699",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd80-east-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 80-84 east step",
+     "plan": "simplified",
+     "how": "Charcoal/brick flank wall with regular windows",
+     "approxSizeM": [10, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01699",
+     "note": "Passage flank"
+    }
+   ]
+  },
+  {
+   "tag": "w10-283",
+   "bearing": 283,
+   "lengthM": 9.9,
+   "centre": [4.8940123, 52.3658744],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01707",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd84-west-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 80-84 west step",
+     "plan": "simplified",
+     "how": "Brick flank wall along inner court",
+     "approxSizeM": [9.9, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01707",
+     "note": "Inner flank"
+    }
+   ]
+  },
+  {
+   "tag": "w11-194",
+   "bearing": 194,
+   "lengthM": 8.5,
+   "centre": [4.8942446, 52.365716],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd88-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 88 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall with sash windows",
+     "approxSizeM": [8.5, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard rear"
+    }
+   ]
+  },
+  {
+   "tag": "w12-103",
+   "bearing": 103,
+   "lengthM": 8.2,
+   "centre": [4.8935151, 52.365733],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "albus-east-court",
+     "kind": "other",
+     "where": "Albus east courtyard wall",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard elevation with regular sash bays",
+     "approxSizeM": [8.2, 16],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard east wall"
+    }
+   ]
+  },
+  {
+   "tag": "w13-194",
+   "bearing": 194,
+   "lengthM": 7.5,
+   "centre": [4.8941135, 52.365685],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd86-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 86 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall",
+     "approxSizeM": [7.5, 9],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard rear"
+    }
+   ]
+  },
+  {
+   "tag": "w14-193",
+   "bearing": 193,
+   "lengthM": 7.5,
+   "centre": [4.894015, 52.3657245],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd84-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 80-84 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall",
+     "approxSizeM": [7.5, 11],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard rear"
+    }
+   ]
+  },
+  {
+   "tag": "w15-194",
+   "bearing": 194,
+   "lengthM": 7.4,
+   "centre": [4.8939, 52.365716],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rd78-south-rear",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 76-78 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall",
+     "approxSizeM": [7.4, 8],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard rear"
+    }
+   ]
+  },
+  {
+   "tag": "w16-103",
+   "bearing": 103,
+   "lengthM": 5.5,
+   "centre": [4.8941756, 52.365701],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001641_pano_0003_000036",
+   "capturedAt": "2020-02-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd88-south-wing",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 88 rear wing",
+     "plan": "simplified",
+     "how": "Plain brick rear wing return wall",
+     "approxSizeM": [5.5, 10],
+     "seenIn": "TMX7316010203-001641_pano_0003_000036",
+     "note": "Rear courtyard brick wing"
+    }
+   ]
+  },
+  {
+   "tag": "w17-283",
+   "bearing": 283,
+   "lengthM": 4.1,
+   "centre": [4.8942985, 52.365689],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01702",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd90-rear-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 90 rear step",
+     "plan": "simplified",
+     "how": "Brick rear step wall",
+     "approxSizeM": [4.1, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01702",
+     "note": "Rear flank step"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

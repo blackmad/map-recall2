@@ -1,0 +1,27 @@
+{
+ "id": "rembrandtplein-38-44-utrechtsestraat-4-12",
+ "name": "Rembrandtplein 38-44 / Utrechtsestraat 4-12",
+ "heightMetres": 21.6,
+ "bagYear": 1741,
+ "galleryView": {
+  "yawDeg": 45,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178855, 0363100012178846, 0363100012178851, 0363100012178844, 0363100012178942, 0363100012178845, 0363100012178849, 0363100012178850; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/rembrandtplein-38-44-utrechtsestraat-4-12-brief.md & rembrandtplein-38-44-utrechtsestraat-4-12-inventory.json.",
+ "attribution": {
+  "title": "Rembrandtplein 38-44 / Utrechtsestraat 4-12",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

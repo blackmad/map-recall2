@@ -1,0 +1,27 @@
+{
+ "id": "vijzelstraat-31-37-reguliersdwarsstraat-87-107",
+ "name": "Vijzelstraat 31-37 / Reguliersdwarsstraat 87-107",
+ "heightMetres": 16.2,
+ "bagYear": 1650,
+ "galleryView": {
+  "yawDeg": 235,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179395, 0363100012179398, 0363100012179399, 0363100012179393, 0363100012179386, 0363100012179402, 0363100012179394, 0363100012179390, 0363100012179388, 0363100012179389, 0363100012179391, 0363100012179392, 0363100012179400; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/vijzelstraat-31-37-reguliersdwarsstraat-87-107-brief.md & vijzelstraat-31-37-reguliersdwarsstraat-87-107-inventory.json.",
+ "attribution": {
+  "title": "Vijzelstraat 31-37 / Reguliersdwarsstraat 87-107",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

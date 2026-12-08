@@ -1,0 +1,27 @@
+{
+ "id": "reguliersdwarsstraat-98-116-thorbeckeplein-4-16",
+ "name": "Reguliersdwarsstraat 98-116 / Thorbeckeplein 4-16",
+ "heightMetres": 17.8,
+ "bagYear": 1750,
+ "galleryView": {
+  "yawDeg": 48,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012253315, 0363100012168193, 0363100012185849, 0363100012185850, 0363100012179626, 0363100012179625, 0363100012179623, 0363100012179622, 0363100012179109; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/reguliersdwarsstraat-98-116-thorbeckeplein-4-16-brief.md & reguliersdwarsstraat-98-116-thorbeckeplein-4-16-inventory.json.",
+ "attribution": {
+  "title": "Reguliersdwarsstraat 98-116 / Thorbeckeplein 4-16",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "vijzelstraat-51-59-herengracht-527-551",
+ "name": "Vijzelstraat 51-59 / Herengracht 527-551",
+ "heightMetres": 24.4,
+ "bagYear": 1728,
+ "galleryView": {
+  "yawDeg": 205,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012168180, 0363100012168179, 0363100012168181, 0363100012179345, 0363100012185847, 0363100012179346, 0363100012169154, 0363100012179627, 0363100012179628, 0363100012179629; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/vijzelstraat-51-59-herengracht-527-551-brief.md & vijzelstraat-51-59-herengracht-527-551-inventory.json.",
+ "attribution": {
+  "title": "Vijzelstraat 51-59 / Herengracht 527-551",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

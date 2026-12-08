@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-51-59-herengracht-527-551",
+ "pand": "0363100012168180",
+ "brief": "scripts/landmarks/vijzelstraat-51-59-herengracht-527-551-brief.md",
+ "signature": [
+  "her545-551-jugendstil-portal",
+  "her529-543-sandstone-palaces",
+  "vijz51-59-gables-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 66.7,
+   "centre": [4.8944005, 52.3652925],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00119",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "her545-551-jugendstil-portal",
+     "kind": "canopy",
+     "where": "Herengracht 545-551",
+     "plan": "modelled",
+     "how": "Red brick and sandstone-banded Jugendstil facade with arched sandstone canopy portal, carved frieze, stone souterrain and undulating cornice pediment",
+     "approxSizeM": [22.3, 20.5],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00119",
+     "note": "Herengracht 545-551 Jugendstil facade"
+    },
+    {
+     "id": "her529-543-sandstone-palaces",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 527-543",
+     "plan": "modelled",
+     "how": "Alternating patrician brown brick houses (#527, #537, #541) and rusticated/pilastered grey sandstone mansions (#529, #539, #543) with stone stoops, wrought-iron balconies and deep cornices",
+     "approxSizeM": [104, 17.5],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00119",
+     "note": "Herengracht 527-543 canal frontage"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 43.8,
+   "centre": [4.894225, 52.3655295],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001641_pano_0003_000037",
+   "capturedAt": "2020-02-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "her537-541-rear-brick",
+     "kind": "other",
+     "where": "north courtyard walls #537-#541",
+     "plan": "simplified",
+     "how": "Brick courtyard elevations with rhythmic grid windows",
+     "approxSizeM": [43.8, 17],
+     "seenIn": "TMX7316010203-001641_pano_0003_000037",
+     "note": "Rear courtyard fronts"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 28.7,
+   "centre": [4.893787, 52.3654485],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01800",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijz51-59-gables-shopfronts",
+     "kind": "crest",
+     "where": "Vijzelstraat 51-59 & #527 Vijzelstraat return",
+     "plan": "modelled",
+     "how": "Red-brown #51, dark charcoal #55A, brown bell-gable #55B with white 2-storey shopfront, red-brown #57-59 and #527 brick side return",
+     "approxSizeM": [23.1, 15.8],
+     "seenIn": "recording_2025-06-16_06-42-40_01649",
+     "note": "Vijzelstraat 51-59 street front and Herengracht 527 corner return"
+    }
+   ]
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 28.5,
+   "centre": [4.894964, 52.365225],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01776",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her545-east-step",
+     "kind": "other",
+     "where": "Herengracht 545-551 east step",
+     "plan": "simplified",
+     "how": "Red-brown brick return wall with stone plinth",
+     "approxSizeM": [28.5, 20],
+     "seenIn": "recording_2025-06-19_03-28-47_01776",
+     "note": "East courtyard step wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-13",
+   "bearing": 13,
+   "lengthM": 20.9,
+   "centre": [4.8943825, 52.3655585],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her537-543-inner-court",
+     "kind": "other",
+     "where": "inner courtyard north walls",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard walls with sash grid",
+     "approxSizeM": [20.9, 16],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred inner court walls"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
