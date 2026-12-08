@@ -53,7 +53,7 @@ const store: OpenOpts = {depth: 0.12, edge: 0.05, bar: 0.05, frame: 'concrete', 
 
 /** Offsets (m) of a travee from its chimney axis along the viewer's right (t1, stack crop, east1 crop). */
 const M = {
-  wideL: 1.76, wideR: 9.94, wideW: 2.2, portiek: [3.95, 5.8] as Row, erker: [5.8, 8.0] as Row, erkerFront: 0.46, erkerOut: 0.45,
+  wideL: 1.76, wideR: 9.94, wideW: 2.2, portiek: [3.9, 5.7] as Row, erker: [5.8, 8.0] as Row, erkerFront: 0.46, erkerOut: 0.45,
   overPortiek: 4.85, overErker: 6.9, narrowW: 1.24, tops: [1.2, 2.88, 4.76, 6.66, 8.54, 10.18], topW: 1.06, pitch: 11.55,
   stores: [0.7, 1.72, 2.74, 8.98, 10.0, 11.0], canopy: [3.7, 8.45] as Row,
 };
@@ -232,6 +232,11 @@ function opsOf(pl: Plan): Op[] {
     for (const y of [...(c.shop ? [] : [H.end[0]]), ...H.end.slice(1), H.top]) at(ch, 0, 0.75, y, WIN({cols: 1, sill: 'stone', bars: y === H.top ? [0.55 * (y[1] - y[0])] : []}));
     if (c.shop) at(ch, 0, 0.95, [0.1, 2.7], {depth: 0.22, edge: 0.08, frame: 'dark', back: 'glass', cols: 1, bars: [2.1]});
   }
+  // the GEUZENHOF bay's blue double door, set in under its stone lintel (stack crop)
+  if (pl.stack) {
+    const [a, c] = pl.stack, t0 = unit(sub2(c, a)), n: P2 = t0[1] > 0 ? [-t0[1], t0[0]] : [t0[1], -t0[0]];
+    at({p: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], u: rightOf(n), n}, 0, 1.4, [0.05, 1.96], {depth: 0.14, edge: 0.06, frame: 'blue', back: 'blue', cols: 2});
+  }
   return ops;
 }
 
@@ -278,7 +283,6 @@ function runWins(pl: Plan, e: Run, court: boolean): Win[] {
       for (const y of [...H.end, H.top]) out.push({s, w: Math.min(M.narrowW, e.len - 0.6), y, o: y === H.top ? topWin(y) : narrow(y)});
     }
   }
-  if (process.env.DUN_DEBUG) console.log('run', e.a.map(v => v.toFixed(1)).join(','), e.len.toFixed(2), e.n.map(v => v.toFixed(2)).join(','), out.map(w => `${w.s.toFixed(1)}/${w.w}/${w.y[0]}`).join(' '));
   return out;
 }
 /** The court side (no panorama reaches it: inferred from the register): windows on a 2.9 m pitch on every storey. */
@@ -368,6 +372,43 @@ export function flattenNotches(src: Shell, notches: P2[][]): Shell {
   return {...src, surfaces, surfacePand: pandOf, nativeRings: flat(src.nativeRings)!, ...(o.complexRings ? {complexRings: flat(o.complexRings)} : {})} as Shell;
 }
 
+/**
+ * 3DBAG draws a straight front as one wall per pand with a few centimetres of kink at each joint; the kit's runs average the
+ * normal, and a piece standing 3 cm proud of the run reads as a wall in front of its windows (a blind 11 m of the court side).
+ * Every vertex within 6 cm of the line through its neighbours (both edges over 1 m) moves onto that line, in the footprint
+ * rings and in every surface that has it.
+ */
+export function straightenKinks(src: Shell): Shell {
+  const o = src as Shell & {complexRings?: number[][][]};
+  const key = (x: number, z: number) => `${Math.round(x * 100)},${Math.round(z * 100)}`;
+  const move = new Map<string, P2>();
+  for (let pass = 0; pass < 2; pass++) {
+    const at = (q: number[]): P2 => move.get(key(q[0], q[1])) ?? [q[0], q[1]];
+    for (const r of o.complexRings ?? src.nativeRings) {
+      const N = r.length;
+      for (let i = 0; i < N; i++) {
+        const p = at(r[(i + N - 1) % N]), q = at(r[i]), nx = at(r[(i + 1) % N]);
+        const L1 = len2(sub2(q, p)), L2 = len2(sub2(nx, q)), L = len2(sub2(nx, p));
+        if (L1 < 1 || L2 < 1 || L < 0.1) continue;
+        const u = unit(sub2(nx, p)), off = (q[0] - p[0]) * u[1] - (q[1] - p[1]) * u[0];
+        if (Math.abs(off) < 1e-4 || Math.abs(off) > 0.06 || dot(sub2(q, p), u) <= 0 || dot(sub2(q, p), u) >= L) continue;
+        move.set(key(r[i][0], r[i][1]), add2(p, u, dot(sub2(q, p), u)));
+      }
+    }
+  }
+  if (!move.size) return src;
+  // the shell's vertices sit a few millimetres off the footprint's: match within 2 cm, not by key
+  const olds = [...move.entries()].map(([k, to]) => ({at: k.split(',').map(v => Number(v) / 100), to}));
+  const find = (x: number, z: number) => olds.find(m => Math.hypot(m.at[0] - x, m.at[1] - z) < 0.02)?.to;
+  const mv2 = (q: number[]) => { const m = find(q[0], q[1]); return m ? [m[0], m[1]] : q; };
+  const mv3 = (q: number[]) => { const m = find(q[0], q[2]); return m ? [m[0], q[1], m[1]] : q; };
+  return {
+    ...src, nativeRings: src.nativeRings.map(r => r.map(mv2)),
+    ...(o.complexRings ? {complexRings: o.complexRings.map(r => r.map(mv2))} : {}),
+    surfaces: src.surfaces.map(sf => ({...sf, rings: sf.rings.map(r => r.map(mv3))})),
+  } as Shell;
+}
+
 const seams = (src: unknown): number[][][] => {
   const s = src as {complexRings?: number[][][]; nativeRings: number[][][]};
   const own = new Set(s.nativeRings.map(r => JSON.stringify(r)));
@@ -377,16 +418,20 @@ const part = (src: unknown): Shell => ({...(src as Shell), groundsNAP: undefined
 
 const style = (tag: string, raw: unknown, pl: Plan): Style => {
   const rings = (raw as {complexRings: number[][][]}).complexRings;
+  // a wall whose centre falls on the joint of two panden is no party wall when the complex's outside is within 0.5 m of it
+  // (a court front 3DBAG draws as one piece across the joint)
+  const party = partyWall(rings);
+  const open = (x: number, z: number) => Array.from({length: 8}, (_, k) => k * Math.PI / 4).some(t => !rings.some(r => inRing(r, x + 0.5 * Math.cos(t), z + 0.5 * Math.sin(t))));
   const court = (e: Run) => facesWing(rings, [(e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2], e.n);
   return {
     tag, brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
     pitch: 3, winW: 1.2, cols: 2, groundW: 1.2, rows: [[0.1, 0.2], [0.3, 0.4]], towers: [], winDepth: 0.16, winEdge: 0.07,
-    facetMin: 0.6, straddle: true, copingTop: 0.07, groundBand: 0.01, sill: 'stone',
+    facetMin: 0.6, frontClear: 0.1, straddle: true, copingTop: 0.07, groundBand: 0.01, sill: 'stone',
     layout: () => ({cols: [], doors: []}),
     runWins: (e: Run) => runWins(pl, e, court(e)),
     bandsFor: () => [[99, 'brick']],
     decor: (b, F, at) => decorRun(b, F, at.top, court({a: F.f.origin, b: add2(F.f.origin, F.f.tangent, F.len), n: F.f.n, len: F.len} as Run), pl),
-    roofFor: () => 'slate', seam: seams(raw), isCourt: () => false, plainAt: partyWall(rings),
+    roofFor: () => 'slate', seam: seams(raw), isCourt: () => false, plainAt: (x, z) => party(x, z) && !open(x, z),
   };
 };
 
@@ -407,13 +452,15 @@ function decorRun(b: BuildingTools, F: FR, top: number, court: boolean, pl: Plan
     return out;
   };
   for (const [a, c] of spans(0.1, F.len - 0.1, gaps)) longBand(b, F, a, c, 0, plinthTop, 0.06, 'greyBrick');
-  if (court) longBand(b, F, 0.1, F.len - 0.1, 2.55, 2.75, 1.6, 'concrete');
+  // 1.2 m out and 1.3 m short of each end, clear of the slab on the next court run at an inside corner
+  if (court && F.len > 5) longBand(b, F, 1.3, F.len - 1.3, 2.55, 2.75, 1.2, 'concrete');
   // the eaves: a white boarded soffit rising from the wall 0.85 m under the roof edge to a fascia 0.95 m out
   if (top > 16.5) return;
   const chim: Row[] = pl.chimneys.filter(c => onLine(c.p, c.n)).map(c => [sOf(c.p) - 0.62, sOf(c.p) + 0.62]);
   for (const [a, c] of spans(-0.05, F.len + 0.05, chim)) {
-    band(b, F, a, c, top - 0.45, top + 0.06, 0.95, 'pink');
-    addPolys(b, F.f, [{pts: [[a, top - 0.85, 0], [c, top - 0.85, 0], [c, top - 0.45, 0.95], [a, top - 0.45, 0.95]]}], 'pink');
+    // its top 4 cm under the roof edge: level with it, 3DBAG's roof skin reads as a z-fight with the fascia's top
+    band(b, F, a, c, top - 0.5, top - 0.04, 0.95, 'pink');
+    addPolys(b, F.f, [{pts: [[a, top - 0.9, 0], [c, top - 0.9, 0], [c, top - 0.5, 0.95], [a, top - 0.5, 0.95]]}], 'pink');
   }
 }
 
@@ -459,8 +506,8 @@ function decorPlan(b: BuildingTools, pl: Plan, own: number[][][], roofY: number)
     if (!mine(add2(m.c, m.u, (m.mirror ? -1 : 1) * 5))) continue;
     const k = m.mirror ? -1 : 1, F = frame(m.c, m.u, m.n), s = (v: number) => k * v;
     // the portiek's natural-stone stair: seven steps up to the landing at 2.0 m (the stained doors are the recess's back)
-    const pc = s((M.portiek[0] + M.portiek[1]) / 2), pw = M.portiek[1] - M.portiek[0] - 0.04;
-    for (let i = 0; i < 7; i++) slab(b, F, pc, 0, pw, 0.29 * (i + 1), 1.6 - 0.2 * i - 0.02, 'stone', -1.6 + 0.01);
+    const pc = s((M.portiek[0] + M.portiek[1]) / 2), pw = M.portiek[1] - M.portiek[0] - 0.1;   // 5 cm clear of the reveals
+    for (let i = 0; i < 7; i++) slab(b, F, pc, 0, pw, 0.29 * (i + 1), 1.6 - 0.2 * i - 0.05, 'stone', -1.6 + 0.01);
     // the flat stone canopy over portiek and oriel
     const cn = m.corner ? CM.canopy : M.canopy;
     slab(b, F, s((cn[0] + cn[1]) / 2), H.erkerTop, cn[1] - cn[0], H.canopy, m.corner ? 0.7 : 0.78, 'stone');
@@ -488,27 +535,38 @@ function decorPlan(b: BuildingTools, pl: Plan, own: number[][][], roofY: number)
   }
   // the corners: four stone bands in the blind zone either side of the top-storey corner windows; the AvB shop window boxes
   for (const c of pl.chamfers) {
-    if (!mine(c.a) && !mine(c.b)) continue;
+    if (!mine([(c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2])) continue;
     const cu = unit(sub2(c.b, c.a));
-    for (const [q, dir] of [[c.a, -1], [c.b, 1]] as [P2, number][]) {
-      // the adjacent face's tangent: the chamfer's turned 45 deg back towards the face
-      const fu = unit(add2(cu, rightOf(c.n), dir > 0 ? 1 : -1)), fn = unit(sub2(c.n, [fu[0] * dot(c.n, fu), fu[1] * dot(c.n, fu)]));
-      const F = frame(q, dir > 0 ? fu : [-fu[0], -fu[1]], fn);
-      for (let i = 0; i < 4; i++) longBand(b, {f: F, len: 2.2}, 0.05, 2.15, 12.15 + i * 0.36, 12.27 + i * 0.36, 0.03, 'stone');
+    for (const q of [c.a, c.b]) {
+      // the adjacent face: the outline edge leaving q that is not the chamfer; F runs along it with its outward normal
+      const other = len2(sub2(q, c.a)) < 1e-6 ? c.b : c.a;
+      let fu: P2 | null = null;
+      for (const r of own) for (let i = 0; i < r.length; i++) {
+        if (Math.hypot(r[i][0] - q[0], r[i][1] - q[1]) > 0.05) continue;
+        for (const j of [(i + 1) % r.length, (i + r.length - 1) % r.length]) {
+          const t: P2 = [r[j][0], r[j][1]];
+          if (len2(sub2(t, other)) > 0.05) fu = unit(sub2(t, q));
+        }
+      }
+      if (!fu) continue;
+      let fn: P2 = [fu[1], -fu[0]];
+      if (dot(fn, c.n) < 0) fn = [-fn[0], -fn[1]];
+      const F = frame(q, rightOf(fn), fn), k = dot(fu, rightOf(fn)) > 0 ? 1 : -1, s = (v: number) => k * v;
+      const [b0, b1] = k > 0 ? [0.05, 2.15] : [-2.15, -0.05];
+      for (let i = 0; i < 4; i++) longBand(b, {f: F, len: 2.2}, b0, b1, 12.15 + i * 0.36, 12.27 + i * 0.36, 0.05, 'stone');
       if (c.shop) {
         // the shop window box: 0.35 m out, 3.8 m along the face from the corner, dark frames under a stone fascia
-        slab(b, F, 2.1, 0.1, 3.9, 0.45, 0.4, 'stone');
-        slab(b, F, 2.1, 0.55, 3.9, 2.2, 0.32, 'glass');
-        for (const t of [0.2, 1.4, 2.7, 4.0]) slab(b, F, t, 0.55, 0.08, 2.2, 0.36, 'dark');
-        slab(b, F, 2.1, 2.75, 4.0, 0.3, 0.45, 'stone');
+        slab(b, F, s(2.1), 0.1, 3.9, 0.45, 0.4, 'stone');
+        slab(b, F, s(2.1), 0.58, 3.7, 2.14, 0.32, 'glass');   // between the end posts
+        for (const t of [0.2, 1.4, 2.7, 4.0]) slab(b, F, s(t), 0.56, 0.08, 2.18, 0.36, 'dark');
+        slab(b, F, s(2.1), 2.75, 4.0, 0.3, 0.45, 'stone');
       }
     }
   }
   // the GEUZENHOF bay: the blue double door under a projecting stone lintel and the bronze letters
-  if (pl.stack && mine(pl.stack[0])) {
+  if (pl.stack && mine([(pl.stack[0][0] + pl.stack[1][0]) / 2, (pl.stack[0][1] + pl.stack[1][1]) / 2])) {
     const [a, c] = pl.stack, t0 = unit(sub2(c, a)), n: P2 = t0[1] > 0 ? [-t0[1], t0[0]] : [t0[1], -t0[0]], u = rightOf(n), o = dot(sub2(a, c), u) < 0 ? a : c, L = len2(sub2(c, a));
     const F = frame(o, u, n);
-    slab(b, F, L / 2, 0.02, 1.4, 1.95, 0.06, 'blue', -0.04);
     slab(b, F, L / 2, 2.0, 2.0, 0.14, 0.22, 'stone');
     letters(b, F, 'GEUZENHOF', L / 2, 2.12, 0, 0.05, 0.03, 'bronze', 0.05);
   }
@@ -520,7 +578,7 @@ const make = (tag: string, raw: unknown) => (_w: number, _d: number, b: Building
   const rings = (raw as {complexRings: number[][][]}).complexRings;
   const pl = planOf(rings);
   pl.ops = opsOf(pl);
-  const src = flattenNotches(grounded(part(raw)), pl.notches);
+  const src = (straightenKinks(flattenNotches(grounded(part(raw)), pl.notches)));
   build(b, src, style(tag, raw, pl));
   const roofs = src.surfaces.filter(s => s.type === 'RoofSurface').map(s => Math.max(...s.rings[0].map(p => p[1]))).sort((x, y) => x - y);
   decorPlan(b, pl, (raw as Shell).nativeRings, roofs[roofs.length >> 1] ?? 15);

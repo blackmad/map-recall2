@@ -10867,23 +10867,63 @@
       "dateSource": "asset-update"
     },
     "dunnebier-geuzenkade": {
-      "updatedAt": "2026-12-08T01:49:00.464Z",
-      "version": "1b4872d48fe4570a",
+      "updatedAt": "2026-12-08T02:38:05.637Z",
+      "version": "23ad832548263a21",
       "dateSource": "asset-update"
     },
     "dunnebier-geuzenstraat": {
-      "updatedAt": "2026-12-08T01:49:08.218Z",
-      "version": "2a7888602573fe34",
+      "updatedAt": "2026-12-08T02:38:15.913Z",
+      "version": "23d68ef02c78752a",
       "dateSource": "asset-update"
     },
     "dunnebier-zwijgerlaan-noord": {
-      "updatedAt": "2026-12-08T01:49:20.130Z",
-      "version": "dcae8e34bfa53c46",
+      "updatedAt": "2026-12-08T02:37:32.585Z",
+      "version": "f6c7949b2f58e813",
       "dateSource": "asset-update"
     },
     "dunnebier-zwijgerlaan-zuid": {
-      "updatedAt": "2026-12-08T01:50:13.679Z",
-      "version": "0fb94cacba0567ea",
+      "updatedAt": "2026-12-08T02:37:55.853Z",
+      "version": "75b0a49177e3ac69",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-geuzenkade.lod1": {
+      "updatedAt": "2026-12-08T02:12:23.211Z",
+      "version": "32c91f8d124167ae",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-geuzenkade.lod2": {
+      "updatedAt": "2026-12-08T02:12:28.023Z",
+      "version": "981e6b0662f824eb",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-geuzenstraat.lod1": {
+      "updatedAt": "2026-12-08T02:12:23.248Z",
+      "version": "8f5e7561c38b482d",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-geuzenstraat.lod2": {
+      "updatedAt": "2026-12-08T02:12:28.874Z",
+      "version": "33babb60a11eb887",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-zwijgerlaan-noord.lod1": {
+      "updatedAt": "2026-12-08T02:24:21.333Z",
+      "version": "f7b7d701e7a7c287",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-zwijgerlaan-noord.lod2": {
+      "updatedAt": "2026-12-08T02:24:24.274Z",
+      "version": "12e41c33216e8314",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-zwijgerlaan-zuid.lod1": {
+      "updatedAt": "2026-12-08T02:24:21.286Z",
+      "version": "a2a60aea7a1eb2fe",
+      "dateSource": "asset-update"
+    },
+    "dunnebier-zwijgerlaan-zuid.lod2": {
+      "updatedAt": "2026-12-08T02:24:22.527Z",
+      "version": "59b2885546e32247",
       "dateSource": "asset-update"
     }
   }

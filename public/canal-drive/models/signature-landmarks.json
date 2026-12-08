@@ -239477,14 +239477,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -21.78440284729004,
+          -21.784313201904297,
           -0.04699999839067459,
           8.126680374145508
         ],
         "max": [
           1.5752747058868408,
           21.024999618530273,
-          124.99966430664062
+          122.84931182861328
         ]
       },
       "placement": {
@@ -239498,14 +239498,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 116.87298393249512,
+        "widthMetres": 114.72263145446777,
         "heightMetres": 21.071999616920948,
-        "depthMetres": 23.35967755317688,
-        "depthCoverage": 1.0428427479096822
+        "depthMetres": 23.359587907791138,
+        "depthCoverage": 1.042838745883533
       },
-      "triangles": 20280,
-      "bytes": 266940,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 23706,
+      "bytes": 309000,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "75b0a49177e3ac69",
+        "buildVersion": 2,
+        "bytes": 111300,
+        "triangles": 7361
+      },
+      "lod2": {
+        "sourceHash": "75b0a49177e3ac69",
+        "buildVersion": 6,
+        "bytes": 14088,
+        "triangles": 597,
+        "cap": 600
+      }
     },
     "dunnebier-zwijgerlaan-noord": {
       "id": "dunnebier-zwijgerlaan-noord",
@@ -240303,14 +240316,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -42.1767578125,
+          -41.929534912109375,
           -0.09799999743700027,
-          -130.13436889648438
+          -129.87149047851562
         ],
         "max": [
           8.203451156616211,
           16.341833114624023,
-          12.79995346069336
+          10.910648345947266
         ]
       },
       "placement": {
@@ -240324,14 +240337,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 142.93432235717773,
+        "widthMetres": 140.7821388244629,
         "heightMetres": 16.439833112061024,
-        "depthMetres": 50.38020896911621,
-        "depthCoverage": 1.0452325512264773
+        "depthMetres": 50.132986068725586,
+        "depthCoverage": 1.0401034454092444
       },
-      "triangles": 31602,
-      "bytes": 407820,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 34381,
+      "bytes": 448464,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f6c7949b2f58e813",
+        "buildVersion": 2,
+        "bytes": 152216,
+        "triangles": 10550
+      },
+      "lod2": {
+        "sourceHash": "f6c7949b2f58e813",
+        "buildVersion": 6,
+        "bytes": 15784,
+        "triangles": 596,
+        "cap": 600
+      }
     },
     "dunnebier-geuzenkade": {
       "id": "dunnebier-geuzenkade",
@@ -240930,12 +240956,12 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -5.027129650115967,
+          -4.4245195388793945,
           -0.06400000303983688,
           -125.60154724121094
         ],
         "max": [
-          37.94124984741211,
+          37.7247314453125,
           16.31399917602539,
           33.86119842529297
         ]
@@ -240953,12 +240979,25 @@
       "extent": {
         "widthMetres": 159.4627456665039,
         "heightMetres": 16.377999179065228,
-        "depthMetres": 42.968379497528076,
-        "depthCoverage": 1.0662128907575206
+        "depthMetres": 42.149250984191895,
+        "depthCoverage": 1.0458871211958287
       },
-      "triangles": 31229,
-      "bytes": 403576,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 31201,
+      "bytes": 402368,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "23ad832548263a21",
+        "buildVersion": 2,
+        "bytes": 132940,
+        "triangles": 9740
+      },
+      "lod2": {
+        "sourceHash": "23ad832548263a21",
+        "buildVersion": 6,
+        "bytes": 13332,
+        "triangles": 558,
+        "cap": 600
+      }
     },
     "dunnebier-geuzenstraat": {
       "id": "dunnebier-geuzenstraat",
@@ -241401,9 +241440,9 @@
           33.08711624145508
         ],
         "max": [
-          36.52711486816406,
+          34.41219711303711,
           16.290000915527344,
-          122.23390197753906
+          122.23486328125
         ]
       },
       "placement": {
@@ -241417,14 +241456,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 89.14678573608398,
+        "widthMetres": 89.14774703979492,
         "heightMetres": 16.356000915169716,
-        "depthMetres": 37.25172847509384,
-        "depthCoverage": 1.149744706021415
+        "depthMetres": 35.13681071996689,
+        "depthCoverage": 1.0844694666656447
       },
-      "triangles": 22041,
-      "bytes": 288880,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 22441,
+      "bytes": 294312,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "23d68ef02c78752a",
+        "buildVersion": 2,
+        "bytes": 110036,
+        "triangles": 7303
+      },
+      "lod2": {
+        "sourceHash": "23d68ef02c78752a",
+        "buildVersion": 6,
+        "bytes": 14180,
+        "triangles": 589,
+        "cap": 600
+      }
     }
   }
 }

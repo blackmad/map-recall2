@@ -9215,5 +9215,57 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "dunnebier-zwijgerlaan-zuid": {
+  "sourceHash": "75b0a49177e3ac69",
+  "buildVersion": 2,
+  "bytes": 111300,
+  "triangles": 7361,
+  "lod2": {
+   "sourceHash": "75b0a49177e3ac69",
+   "buildVersion": 6,
+   "bytes": 14088,
+   "triangles": 597,
+   "cap": 600
+  }
+ },
+ "dunnebier-zwijgerlaan-noord": {
+  "sourceHash": "f6c7949b2f58e813",
+  "buildVersion": 2,
+  "bytes": 152216,
+  "triangles": 10550,
+  "lod2": {
+   "sourceHash": "f6c7949b2f58e813",
+   "buildVersion": 6,
+   "bytes": 15784,
+   "triangles": 596,
+   "cap": 600
+  }
+ },
+ "dunnebier-geuzenkade": {
+  "sourceHash": "23ad832548263a21",
+  "buildVersion": 2,
+  "bytes": 132940,
+  "triangles": 9740,
+  "lod2": {
+   "sourceHash": "23ad832548263a21",
+   "buildVersion": 6,
+   "bytes": 13332,
+   "triangles": 558,
+   "cap": 600
+  }
+ },
+ "dunnebier-geuzenstraat": {
+  "sourceHash": "23d68ef02c78752a",
+  "buildVersion": 2,
+  "bytes": 110036,
+  "triangles": 7303,
+  "lod2": {
+   "sourceHash": "23d68ef02c78752a",
+   "buildVersion": 6,
+   "bytes": 14180,
+   "triangles": 589,
+   "cap": 600
+  }
  }
 }
