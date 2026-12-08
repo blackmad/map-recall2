@@ -1,0 +1,30 @@
+{
+ "id": "berlage-spreeuwenpark",
+ "name": "Berlage & Van Epen complex, Spreeuwenpark",
+ "heightMetres": 11,
+ "bagYear": 1915,
+ "galleryView": {
+  "theta": 3.8,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of the 9 house panden (BAG, CC0) of ordekaart object 14222 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, H.P. Berlage and J.C. van Epen 1915; gemeentelijk monument 200719), Spreeuwenpark 85-113, Leeuwerikstraat 1-11 and Nachtegaalstraat 156-162, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground into scripts/landmarks/berlage-spreeuwenpark-footprints.json (native east/south metres, the frame of the whole complex); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/berlage-spreeuwenpark-brief.md and scripts/landmarks/berlage-spreeuwenpark-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6b564e",
+  "greyBrick": "#5d4842",
+  "ochre": "#ddd6c0",
+  "red": "#6e2a25",
+  "stone": "#ebeae3",
+  "green": "#2f403a",
+  "copper": "#93533f",
+  "slate": "#5a5654",
+  "glass": "#3b4448"
+ },
+ "attribution": {
+  "title": "Vogelbuurt housing (H.P. Berlage and J.C. van Epen, 1915): Spreeuwenpark, Leeuwerikstraat and Nachtegaalstraat",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): two storeys of brown brick under red pantile roofs with white dormers and boxed eaves, red-brown window frames in cream outer frames set in, dark green doors under segmental brick hoods, white canted oriels on stepped brick corbels and brick street gables at the corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "schemaVersion": 1,
+ "id": "berlage-nachtegaalstraat",
+ "pand": "0363100012141452",
+ "brief": "scripts/landmarks/berlage-nachtegaalstraat-brief.md",
+ "signature": [
+  "bn-oriels",
+  "bn-gables",
+  "bn-hoods",
+  "bn-eaves",
+  "bn-dormers",
+  "bn-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-41",
+   "bearing": 41,
+   "lengthM": 42.2,
+   "centre": [
+    4.9150835,
+    52.384779
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-22_09-10-27_00991",
+   "capturedAt": "2024-10-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "bnn-windows",
+     "kind": "window-shape",
+     "where": "windows set in: cream outer frames, red-brown sashes with a transom and small-paned top lights, single and coupled, ground and first floor",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2024-10-22_09-10-27_00991",
+     "how": "set-in openings 0.2 m deep, cream frame, red-brown transom bar (barCol) at 70 %; the small panes of the top lights drawn as the transom only"
+    },
+    {
+     "id": "bnn-doors",
+     "kind": "other",
+     "where": "dark green doors in cream frames with top lights, single and in coupled pairs",
+     "approxSizeM": [
+      1.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_00991",
+     "how": "door openings 0.85-0.9 x 2.75 m, green back, cream frame and transom"
+    },
+    {
+     "id": "bnn-eaves",
+     "kind": "other",
+     "where": "the white boxed eaves along the street front",
+     "approxSizeM": [
+      30,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_00991",
+     "how": "a white box 0.26 m high, 0.5 m out along each 3DBAG eaves run"
+    },
+    {
+     "id": "bn-dormers",
+     "kind": "other",
+     "where": "white flat-topped dormers of two (wide ones three) lights with white cheeks, 10 on this front",
+     "approxSizeM": [
+      1.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_00991",
+     "how": "stripDormer: white front, cheeks and cap, red-brown sashes, on the hand roof slope"
+    },
+    {
+     "id": "bn-oriels",
+     "kind": "other",
+     "where": "white (renewed in plastic) three-sided oriels through the first floor to the roof foot on stepped brick corbels, six (one narrow) on this front",
+     "approxSizeM": [
+      2.8,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_00991",
+     "how": "cantedBayOn 2.8 (2.1) m base, 1.6 m front, 0.6 m out, white body, red-brown framed lights on every facet; three stepped brick corbel courses under each end"
+    },
+    {
+     "id": "bn-mansard",
+     "kind": "other",
+     "where": "the steep red pantile slope from the 6 m eaves to the flat deck at 9.3 m",
+     "approxSizeM": [
+      42,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_00991",
+     "how": "one hand mansard (mansard-roof.ts) over the row in place of 3DBAG's dormer lumps: slope 2 m deep from the street eaves, deck to the court walls"
+    }
+   ]
+  },
+  {
+   "tag": "w02-278",
+   "bearing": 278,
+   "lengthM": 33.2,
+   "centre": [
+    4.914429,
+    52.38485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02210",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "bn-windows",
+     "kind": "window-shape",
+     "where": "windows set in: cream outer frames, red-brown sashes with a transom and small-paned top lights, single and coupled, ground and first floor",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "set-in openings 0.2 m deep, cream frame, red-brown transom bar (barCol) at 70 %; the small panes of the top lights drawn as the transom only"
+    },
+    {
+     "id": "bns-doors",
+     "kind": "other",
+     "where": "dark green doors in cream frames with top lights, single and in coupled pairs",
+     "approxSizeM": [
+      1.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "door openings 0.85-0.9 x 2.75 m, green back, cream frame and transom"
+    },
+    {
+     "id": "bn-eaves",
+     "kind": "other",
+     "where": "the white boxed eaves along the street front over exposed rafter feet",
+     "approxSizeM": [
+      30,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "a white box 0.26 m high, 0.75 m out with rafter feet every 0.6 m along each 3DBAG eaves run"
+    },
+    {
+     "id": "bns-dormers",
+     "kind": "other",
+     "where": "white flat-topped dormers of two (wide ones three) lights with white cheeks, 8 on this front",
+     "approxSizeM": [
+      1.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "stripDormer: white front, cheeks and cap, red-brown sashes, on the hand roof slope"
+    },
+    {
+     "id": "bn-hoods",
+     "kind": "other",
+     "where": "coupled entrances under corbelled segmental brick hoods (getoogde heads) with arched top lights",
+     "approxSizeM": [
+      2.5,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "an arched band of darker header brick 0.32 m deep, 0.1 m proud, with three corbelled steps at each foot over the door pair; the arched top light drawn as the door pair's transom"
+    },
+    {
+     "id": "bn-bays",
+     "kind": "other",
+     "where": "the entrance bays standing 0.16 m proud to the eaves, with a toothed course under the eaves",
+     "approxSizeM": [
+      2.7,
+      6.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "3DBAG draws the bays proud; the toothed course a darker band 0.2 m high, 0.1 m proud, the teeth not cut"
+    },
+    {
+     "id": "bn-gables",
+     "kind": "other",
+     "where": "brick street gables at both ends of the Sperwerlaan, three storeys with a light in the gable; the north corner house with a shop window under a segmental hood",
+     "approxSizeM": [
+      5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "3DBAG's gable walls kept (mergeGableHalves), the front laid out on them, the top light set in where the gable rectangle reaches it"
+    },
+    {
+     "id": "bn-shop",
+     "kind": "window-shape",
+     "where": "the corner shop window with an awning, a small arched window and the door under one segmental hood",
+     "approxSizeM": [
+      4,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "a shop opening 1.9 m wide and a window under a hood; the awning and lettering left off"
+    },
+    {
+     "id": "bn-hip",
+     "kind": "other",
+     "where": "the hipped red pantile roof of the Sperwerlaan row, 45 deg to a ridge at 10.7-11.1 m",
+     "approxSizeM": [
+      25,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02210",
+     "how": "3DBAG roof kept, its dormer lumps brought down onto the 45 deg street slope; dormers by hand"
+    }
+   ]
+  },
+  {
+   "tag": "w03-98",
+   "bearing": 98,
+   "lengthM": 26,
+   "centre": [
+    4.9145415,
+    52.384821
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02326",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the facing street front (a camera on the street cannot see the closed court of garden sheds); the court wall is drawn as a plain three-storey grid, as 3DBAG raises it to 8.1-9.4 m"
+  },
+  {
+   "tag": "w04-8",
+   "bearing": 8,
+   "lengthM": 13.8,
+   "centre": [
+    4.9145755,
+    52.384997
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_01952",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "bn-cornershop",
+     "kind": "window-shape",
+     "where": "the north corner house: dark shop windows on the ground floor, a canted corner shop entrance at the Sperwerlaan, the one-storey link with a roof terrace",
+     "approxSizeM": [
+      13.8,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_01952",
+     "how": "shop openings 1.1-1.9 m in cream frames; the canted corner entrance drawn as a flat shop window; the terrace railing left off"
+    },
+    {
+     "id": "bne-doors",
+     "kind": "other",
+     "where": "dark green doors in cream frames with top lights, single and in coupled pairs",
+     "approxSizeM": [
+      1.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_01952",
+     "how": "door openings 0.85-0.9 x 2.75 m, green back, cream frame and transom"
+    }
+   ]
+  },
+  {
+   "tag": "w05-39",
+   "bearing": 39,
+   "lengthM": 11.1,
+   "centre": [
+    4.9147395,
+    52.3849575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02321",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "bnw-windows",
+     "kind": "window-shape",
+     "where": "windows set in: cream outer frames, red-brown sashes with a transom and small-paned top lights, single and coupled, ground and first floor",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02321",
+     "how": "set-in openings 0.2 m deep, cream frame, red-brown transom bar (barCol) at 70 %; the small panes of the top lights drawn as the transom only"
+    },
+    {
+     "id": "bn-oriel5",
+     "kind": "other",
+     "where": "one white oriel over the entrance pair past the kink",
+     "approxSizeM": [
+      2.1,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02321",
+     "how": "the narrow oriel (2.1 m); the crop is 53 deg oblique, position approximate"
+    },
+    {
+     "id": "bnw-dormers",
+     "kind": "other",
+     "where": "white flat-topped dormers of two (wide ones three) lights with white cheeks, 2 on this front",
+     "approxSizeM": [
+      1.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_06-44-53_02321",
+     "how": "stripDormer: white front, cheeks and cap, red-brown sashes, on the hand roof slope"
+    }
+   ]
+  },
+  {
+   "tag": "w06-221",
+   "bearing": 221,
+   "lengthM": 9.4,
+   "centre": [
+    4.9148565,
+    52.3848095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court wall (no panorama): the plain three-storey grid"
+  },
+  {
+   "tag": "w07-221",
+   "bearing": 221,
+   "lengthM": 9.4,
+   "centre": [
+    4.9150135,
+    52.3847275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court wall (no panorama): the plain three-storey grid"
+  },
+  {
+   "tag": "w08-221",
+   "bearing": 221,
+   "lengthM": 9.4,
+   "centre": [
+    4.9151695,
+    52.3846455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court wall (no panorama): the plain three-storey grid"
+  },
+  {
+   "tag": "w09-221",
+   "bearing": 221,
+   "lengthM": 8.8,
+   "centre": [
+    4.914741,
+    52.384853
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02211",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the facing street front (a camera on the street cannot see the closed court of garden sheds); the court wall is drawn as a plain three-storey grid, as 3DBAG raises it to 8.1-9.4 m"
+  },
+  {
+   "tag": "w10-220",
+   "bearing": 220,
+   "lengthM": 8,
+   "centre": [
+    4.9146595,
+    52.384911
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02309",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the facing street front (a camera on the street cannot see the closed court of garden sheds); the court wall is drawn as a plain three-storey grid, as 3DBAG raises it to 8.1-9.4 m"
+  },
+  {
+   "tag": "w11-221",
+   "bearing": 221,
+   "lengthM": 7.4,
+   "centre": [
+    4.9144395,
+    52.3846805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02307",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "bnp-windows",
+     "kind": "window-shape",
+     "where": "windows set in: cream outer frames, red-brown sashes with a transom and small-paned top lights, single and coupled, ground and first floor",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02307",
+     "how": "set-in openings 0.2 m deep, cream frame, red-brown transom bar (barCol) at 70 %; the small panes of the top lights drawn as the transom only"
+    }
+   ],
+   "note": "Sperwerlaan 12's end on the court passage, behind a tree: windows and a door from the visible parts"
+  },
+  {
+   "tag": "w12-221",
+   "bearing": 221,
+   "lengthM": 4.6,
+   "centre": [
+    4.915078,
+    52.3846775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court wall (no panorama): the plain three-storey grid"
+  },
+  {
+   "tag": "w13-221",
+   "bearing": 221,
+   "lengthM": 4.6,
+   "centre": [
+    4.9149215,
+    52.3847585
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court wall (no panorama): the plain three-storey grid"
+  },
+  {
+   "tag": "w14-131",
+   "bearing": 131,
+   "lengthM": 4.1,
+   "centre": [
+    4.9145005,
+    52.384673
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_06-44-53_02302",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "bnr-windows",
+     "kind": "window-shape",
+     "where": "windows set in: cream outer frames, red-brown sashes with a transom and small-paned top lights, single and coupled, ground and first floor",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-04_06-44-53_02302",
+     "how": "set-in openings 0.2 m deep, cream frame, red-brown transom bar (barCol) at 70 %; the small panes of the top lights drawn as the transom only"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Municipal monument register 200719",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/fe2eef1b-8fce-4c0e-ba58-abdb610d242a?_format=json",
+   "licence": "CC0"
+  },
+  {
+   "name": "BAG (addresses per pand)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  }
+ ]
+}

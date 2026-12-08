@@ -1,5 +1,5 @@
 {
-  "toolchain": "20c4553e103371f0e94a9f51ed3e3e72859d562d60e68934afea20db2acc8567",
+  "toolchain": "6263a08c98b507c0e8e46bf43f3f667ec0cc6d963f9cec133f7200523fabff2d",
   "models": {
     "abn-amro-hoofdkantoor": "448dc4a504e13678904b0a3dec9bc21dbcabd5b8ae63e2726c2f64fe5e2028db",
     "academie-theater-dans": "8ed6434e199c14204afa8c35ead85ecc077c654489dbba5bdbfe368e79554747",
@@ -62,6 +62,8 @@
     "belastingdienst-amsterdam": "372099f4b5fe7b90a94286f1f0e9d595b9912f5e50e16d18c293e0ef83b5a05c",
     "belle": "b6e5260c209b4d383e9e549244b627c0d6551a869e50f7373c31b3225d31a3ba",
     "bercylaan-801-855": "ea5cddc56609a0df301295a4ad72e4be743c8ad2faadfa4380cf51711737f05c",
+    "berlage-nachtegaalstraat": "e4a09ef9edd14a5d72abdd5b67510d6e88df770b6d800e9b0388c073477708c7",
+    "berlage-spreeuwenpark": "f780198d02edcaffba953f5f8e2f9d0c4c057fc1ed9c25233b8e845ac4516dab",
     "beta-boulders": "ea5fe4dc82f7edcd07cd6cd70dfad31d4fed52efbe83df78c2f39ef1524bbcbd",
     "betonnen-silo-silodam": "8efdf071f153ab701cd50736942d414762e0fc759a74886ea286630ebba65cee",
     "binnengasthuis-kloveniersburgwal": "d74a9abf966111432b540635fb6c546cc08747a240daa423f2f571a94cb3f5cf",
