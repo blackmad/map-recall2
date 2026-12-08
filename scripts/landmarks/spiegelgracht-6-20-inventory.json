@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "id": "spiegelgracht-6-20",
+ "pand": "0363100012170880",
+ "brief": "scripts/landmarks/spiegelgracht-6-20-brief.md",
+ "signature": [
+  "sg_tribal_black_corner_gable",
+  "sg_dols_shopfront_fascia",
+  "sg_artelier_glazed_shop",
+  "sg_bouwcon_alley_portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-120",
+   "bearing": 120,
+   "lengthM": 17,
+   "centre": [
+    4.88736,
+    52.3625155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00390",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_tribal_black_corner_gable",
+     "kind": "relief",
+     "where": "Spiegelgracht #6 black brick stepped corner gable (s 20.1..37.1)",
+     "approxSizeM": [17, 18.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00390",
+     "how": "charcoal black-brick stepped corner gable with projecting canted bay glazing, white gable coping steps and dark shopfront flanked by warm brown and white townhouses"
+    }
+   ]
+  },
+  {
+   "tag": "w02-120",
+   "bearing": 120,
+   "lengthM": 12.6,
+   "centre": [
+    4.8872541,
+    52.362399
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00387",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_dols_shopfront_fascia",
+     "kind": "sign",
+     "where": "Spiegelgracht #12-16 center shops (s 7.5..20.1)",
+     "approxSizeM": [12.6, 15.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00387",
+     "how": "Dols & Co Interiors dark fascia canopy over crisp white shopfront pilasters beneath warm brown brick upper storeys"
+    }
+   ]
+  },
+  {
+   "tag": "w03-120",
+   "bearing": 120,
+   "lengthM": 7.3,
+   "centre": [
+    4.887179,
+    52.3623205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00385",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_artelier_glazed_shop",
+     "kind": "other",
+     "where": "Spiegelgracht #18-20 south end (s 0..7.3)",
+     "approxSizeM": [7.3, 14.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00385",
+     "how": "white-framed 3-bay glazed Art-Elier ground shopfront below warm brick residential levels"
+    }
+   ]
+  },
+  {
+   "tag": "w04-208",
+   "bearing": 208,
+   "lengthM": 5.5,
+   "centre": [
+    4.8872535,
+    52.3626135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01295",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-225",
+   "bearing": 225,
+   "lengthM": 5.2,
+   "centre": [
+    4.88709,
+    52.3623175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00418",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-29",
+   "bearing": 29,
+   "lengthM": 5.1,
+   "centre": [
+    4.8872427,
+    52.3625973
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02501",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_bouwcon_alley_portal",
+     "kind": "canopy",
+     "where": "NE side alley entrance porch (w06-29)",
+     "approxSizeM": [5.1, 7.4],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_02501",
+     "how": "dark projecting entry portal frame under warm brown and charcoal brick side wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

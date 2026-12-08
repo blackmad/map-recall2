@@ -9263,5 +9263,56 @@
    "triangles": 598,
    "cap": 600
   }
+ },
+ "geldersekade-2-16": {
+  "sourceHash": "aa5d39c5b6f86efc",
+  "buildVersion": 2,
+  "bytes": 65332,
+  "triangles": 3544,
+  "lod2": {
+   "sourceHash": "aa5d39c5b6f86efc",
+   "buildVersion": 6,
+   "bytes": 16528,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "spiegelgracht-6-20": {
+  "sourceHash": "dee75bec0a9b4bc9",
+  "buildVersion": 2,
+  "bytes": 35616,
+  "triangles": 1697,
+  "lod2": {
+   "sourceHash": "dee75bec0a9b4bc9",
+   "buildVersion": 6,
+   "bytes": 16456,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "nieuwezijds-voorburgwal-159-177": {
+  "sourceHash": "3cde4606a748cbab",
+  "buildVersion": 2,
+  "bytes": 49532,
+  "triangles": 2369,
+  "lod2": {
+   "sourceHash": "3cde4606a748cbab",
+   "buildVersion": 6,
+   "bytes": 26840,
+   "triangles": 1106
+  }
+ },
+ "amstel-127-135": {
+  "sourceHash": "4540ef754d706d6f",
+  "buildVersion": 2,
+  "bytes": 48524,
+  "triangles": 2490,
+  "lod2": {
+   "sourceHash": "4540ef754d706d6f",
+   "buildVersion": 6,
+   "bytes": 15420,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }

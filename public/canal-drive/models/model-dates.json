@@ -186,6 +186,21 @@
       "version": "ec409db2e7501ac2",
       "dateSource": "asset-update"
     },
+    "amstel-127-135": {
+      "updatedAt": "2026-12-08T08:35:20.332Z",
+      "version": "4540ef754d706d6f",
+      "dateSource": "asset-update"
+    },
+    "amstel-127-135.lod1": {
+      "updatedAt": "2026-12-08T08:33:41.188Z",
+      "version": "da2707d365d5345c",
+      "dateSource": "asset-update"
+    },
+    "amstel-127-135.lod2": {
+      "updatedAt": "2026-12-08T08:33:42.749Z",
+      "version": "65416aea1c6010fb",
+      "dateSource": "asset-update"
+    },
     "amstel-179": {
       "updatedAt": "2026-11-28T23:18:30.471Z",
       "version": "cf80a625ffe92a04",
@@ -3176,6 +3191,21 @@
       "version": "4d0c7ed065578794",
       "dateSource": "asset-update"
     },
+    "geldersekade-2-16": {
+      "updatedAt": "2026-12-08T08:34:36.359Z",
+      "version": "aa5d39c5b6f86efc",
+      "dateSource": "asset-update"
+    },
+    "geldersekade-2-16.lod1": {
+      "updatedAt": "2026-12-08T08:31:24.214Z",
+      "version": "7090c39cc22dc8dc",
+      "dateSource": "asset-update"
+    },
+    "geldersekade-2-16.lod2": {
+      "updatedAt": "2026-12-08T08:31:24.765Z",
+      "version": "925e2db8cb7afb7a",
+      "dateSource": "asset-update"
+    },
     "generator-mauritskade": {
       "updatedAt": "2026-11-22T15:03:17.793Z",
       "version": "0830a3bd758c1723",
@@ -5247,13 +5277,13 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143.lod1": {
-      "updatedAt": "2026-12-07T21:24:13.083Z",
-      "version": "cd378f46d2a2fe3a",
+      "updatedAt": "2026-12-07T21:25:34.759Z",
+      "version": "ea65e3b1c2f206b4",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143.lod2": {
-      "updatedAt": "2026-12-07T21:24:15.397Z",
-      "version": "739e86257cbf9cf8",
+      "updatedAt": "2026-12-07T21:25:36.661Z",
+      "version": "95efa64e6e674d26",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-29-39": {
@@ -6662,13 +6692,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-181-235.lod1": {
-      "updatedAt": "2026-12-07T21:24:12.866Z",
-      "version": "55656f6e7d7c8f85",
+      "updatedAt": "2026-12-07T21:25:34.617Z",
+      "version": "3b21cf245d09233f",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-181-235.lod2": {
-      "updatedAt": "2026-12-07T21:24:14.331Z",
-      "version": "ab00b33154b8b30e",
+      "updatedAt": "2026-12-07T21:25:35.940Z",
+      "version": "011de063304f858c",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143": {
@@ -6714,6 +6744,21 @@
     "nieuwendammerkerk.lod2": {
       "updatedAt": "2026-11-07T14:08:58.174Z",
       "version": "caa370bef2f1a5a9",
+      "dateSource": "asset-update"
+    },
+    "nieuwezijds-voorburgwal-159-177": {
+      "updatedAt": "2026-12-08T08:33:14.161Z",
+      "version": "3cde4606a748cbab",
+      "dateSource": "asset-update"
+    },
+    "nieuwezijds-voorburgwal-159-177.lod1": {
+      "updatedAt": "2026-12-08T08:33:41.105Z",
+      "version": "9e7684b2e5aadf56",
+      "dateSource": "asset-update"
+    },
+    "nieuwezijds-voorburgwal-159-177.lod2": {
+      "updatedAt": "2026-12-08T08:33:42.228Z",
+      "version": "d039f26877d32afc",
       "dateSource": "asset-update"
     },
     "nikolaas-myrakerk": {
@@ -8749,6 +8794,21 @@
     "sphinx-hotel.lod2": {
       "updatedAt": "2026-11-23T04:02:49.806Z",
       "version": "1aaeda66de2e8497",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-6-20": {
+      "updatedAt": "2026-12-08T08:29:58.435Z",
+      "version": "dee75bec0a9b4bc9",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-6-20.lod1": {
+      "updatedAt": "2026-12-08T08:31:24.270Z",
+      "version": "d576a9dc29d7c917",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-6-20.lod2": {
+      "updatedAt": "2026-12-08T08:31:25.095Z",
+      "version": "cb06cc54c377c122",
       "dateSource": "asset-update"
     },
     "spiegelhof": {

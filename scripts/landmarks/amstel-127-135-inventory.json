@@ -1,0 +1,219 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-127-135",
+ "pand": "0363100012182166",
+ "brief": "scripts/landmarks/amstel-127-135-brief.md",
+ "signature": [
+  "ams_intercodam_corbel_and_turret",
+  "ams_white_cantilever_balcony_wing",
+  "ams_charcoal_pediment_townhouses",
+  "ams_rear_arched_carriage_lane"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 53.9,
+   "centre": [
+    4.904058,
+    52.3619455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00286",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ams_charcoal_pediment_townhouses",
+     "kind": "relief",
+     "where": "north Amstel charcoal townhouses (s 0..19.7)",
+     "approxSizeM": [19.7, 15.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00286",
+     "how": "charcoal greyBrick canal houses with white arched doorway pediments, crisp window sills, deep white cornices and loft hoist beams"
+    },
+    {
+     "id": "ams_intercodam_corbel_and_turret",
+     "kind": "tower",
+     "where": "center Amstel Intercodam showroom (s 19.7..34.2)",
+     "approxSizeM": [14.6, 15.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00286",
+     "how": "black-brick showroom with crisp horizontal white corbel-table frieze, white string course, keystone door frame and right attic loggia gable turret"
+    },
+    {
+     "id": "ams_white_cantilever_balcony_wing",
+     "kind": "balcony-ironwork",
+     "where": "south Amstel modernist white wing (s 34.2..53.6)",
+     "approxSizeM": [19.3, 15.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_00286",
+     "how": "smooth cream stucco apartment facade with three stacked tiers of crisp white projecting concrete balcony trays above glazed ground showroom"
+    }
+   ]
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 39.9,
+   "centre": [
+    4.9046065,
+    52.361983
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002291",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ams_rear_arched_carriage_lane",
+     "kind": "relief",
+     "where": "east rear lane elevation w02-74",
+     "approxSizeM": [39.9, 15.4],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002544_pano_0000_002291",
+     "how": "charcoal brick coach-house rear elevation with wide white-trimmed arched ground bays and regular upper sashes under continuous white eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 36.7,
+   "centre": [
+    4.9044325,
+    52.3617625
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002269",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ams_south_curved_showroom_corner",
+     "kind": "other",
+     "where": "south cross-street modern elevation w03-163",
+     "approxSizeM": [21.5, 15.4],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_002269",
+     "how": "cream concrete modernist base and upper horizontal balcony bands wrapping south side street"
+    }
+   ]
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 9.9,
+   "centre": [
+    4.9040105,
+    52.36219
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00277",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-342",
+   "bearing": 342,
+   "lengthM": 9,
+   "centre": [
+    4.90419,
+    52.3621455
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002159",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-344",
+   "bearing": 344,
+   "lengthM": 8.5,
+   "centre": [
+    4.904299,
+    52.362112
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002046_pano_0000_001016",
+   "capturedAt": "2021-03-18",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-164",
+   "bearing": 164,
+   "lengthM": 8.2,
+   "centre": [
+    4.90421,
+    52.3621165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00288",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-163",
+   "bearing": 163,
+   "lengthM": 6.2,
+   "centre": [
+    4.9041625,
+    52.3621575
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track06_Sphere_00051",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-343",
+   "bearing": 343,
+   "lengthM": 5.5,
+   "centre": [
+    4.9042105,
+    52.3620765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00279",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-71",
+   "bearing": 71,
+   "lengthM": 4.1,
+   "centre": [
+    4.904179,
+    52.3622115
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002287",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ams_alley_red_doors",
+     "kind": "other",
+     "where": "north alley charcoal side wall w10-71",
+     "approxSizeM": [10.6, 11.8],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_002287",
+     "how": "charcoal greyBrick side wall with red service doors and crisp white glazed sashes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

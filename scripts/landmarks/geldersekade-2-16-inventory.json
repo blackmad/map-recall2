@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "id": "geldersekade-2-16",
+ "pand": "0363100012170907",
+ "brief": "scripts/landmarks/geldersekade-2-16-brief.md",
+ "signature": [
+  "gk_pakhuis_red_shutters",
+  "gk_oculus_bell_gable",
+  "gk_chandlers_warehouse_frieze",
+  "gk_corner_pancakes_and_sandstone_portals"
+ ],
+ "walls": [
+  {
+   "tag": "w01-321",
+   "bearing": 321,
+   "lengthM": 23.3,
+   "centre": [
+    4.9015929,
+    52.376202
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000124",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gk_pakhuis_red_shutters",
+     "kind": "relief",
+     "where": "Prins Hendrikkade west pakhuis warehouse gable (s 39..46.7)",
+     "approxSizeM": [7.6, 14.9],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000124",
+     "how": "brown brick triangular warehouse gable with central stacked loft doors flanked by 3 tiers of bold red shutters over white street lintel and hoist beam"
+    }
+   ]
+  },
+  {
+   "tag": "w02-322",
+   "bearing": 322,
+   "lengthM": 23.1,
+   "centre": [
+    4.9018615,
+    52.3763335
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000398",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gk_oculus_bell_gable",
+     "kind": "relief",
+     "where": "Prins Hendrikkade east center 3-bay house (s 9.0..14.8)",
+     "approxSizeM": [5.8, 17.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000398",
+     "how": "brown brick bell gable with central loft frame flanked by twin round white bullseye oculus trims and sandstone volute scrolls"
+    }
+   ]
+  },
+  {
+   "tag": "w03-108",
+   "bearing": 108,
+   "lengthM": 18.6,
+   "centre": [
+    4.9020295,
+    52.3762855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_01306",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gk_corner_pancakes_and_sandstone_portals",
+     "kind": "relief",
+     "where": "Geldersekade north corner facades (w03-108 & w05-108)",
+     "approxSizeM": [18.6, 17.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_01306",
+     "how": "white stucco corner house beside dark-and-brown brick townhouses with white rooftop balustrade and crisp ground shopfront trim"
+    }
+   ]
+  },
+  {
+   "tag": "w04-109",
+   "bearing": 109,
+   "lengthM": 16.4,
+   "centre": [
+    4.9019485,
+    52.376134
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000480",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gk_chandlers_warehouse_frieze",
+     "kind": "relief",
+     "where": "Geldersekade #8 Ship Chandlers Warehouse",
+     "approxSizeM": [16.4, 19.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000480",
+     "how": "white sandstone ground pilaster order and cornice frieze beside charcoal brick townhouse with white console cornice and tall multipane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w05-108",
+   "bearing": 108,
+   "lengthM": 16,
+   "centre": [
+    4.9018434,
+    52.3759443
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000478",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gk_geldersekade_south_pair",
+     "kind": "relief",
+     "where": "Geldersekade south pair (s -33.7..-17.6)",
+     "approxSizeM": [16, 15.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000478",
+     "how": "tall charcoal brick townhouse with carved white sandstone doorway surround and console cornice paired with warmer brick neighbor"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

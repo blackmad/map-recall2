@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwezijds-voorburgwal-159-177",
+ "pand": "0363100012167521",
+ "brief": "scripts/landmarks/nieuwezijds-voorburgwal-159-177-brief.md",
+ "signature": [
+  "nzv_tabak_x_shutter_neck_gable",
+  "nzv_miu_granite_and_cornice_trio",
+  "nzv_charcoal_canopy_townhouse",
+  "nzv_south_canted_timber_erker"
+ ],
+ "walls": [
+  {
+   "tag": "w01-267",
+   "bearing": 267,
+   "lengthM": 22.9,
+   "centre": [
+    4.890913,
+    52.3722355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00834",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "nzv_tabak_x_shutter_neck_gable",
+     "kind": "relief",
+     "where": "north Nieuwezijds Voorburgwal #159 neck-gable house (s 0..10.2)",
+     "approxSizeM": [10.2, 13.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00834",
+     "how": "white stucco Tabak ground shopfront beneath brown brick upper floors and scrolled neck gable with loft hoist beam and painted shutters"
+    },
+    {
+     "id": "nzv_miu_granite_and_cornice_trio",
+     "kind": "relief",
+     "where": "Nieuwezijds Voorburgwal #161-171 MIU granite base and brick upper houses (s 10.8..28.8)",
+     "approxSizeM": [18, 17.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00834",
+     "how": "dark charcoal MIU stone shopfront plinth under tall warm brick townhouses with white bracketed and oval-medallion frieze cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w02-72",
+   "bearing": 72,
+   "lengthM": 14.6,
+   "centre": [
+    4.891401,
+    52.372415
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0006_000309",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "nzv_spuistraat_ashlar_portal",
+     "kind": "relief",
+     "where": "Spuistraat east classical stone facade (w02-72)",
+     "approxSizeM": [14.6, 12.3],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001900_pano_0006_000309",
+     "how": "rusticated sand sandstone ground wall with arched portal trim and regular upper sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w03-342",
+   "bearing": 342,
+   "lengthM": 13.3,
+   "centre": [
+    4.891274,
+    52.3724585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02367",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "nzv_north_lane_shops",
+     "kind": "sign",
+     "where": "north cross-lane elevation (w03-342)",
+     "approxSizeM": [13.3, 12.3],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02367",
+     "how": "brown and white shopfront fasciae under dark charcoal upper brick floors"
+    }
+   ]
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 11.6,
+   "centre": [
+    4.8909255,
+    52.372079
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00830",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "nzv_charcoal_canopy_townhouse",
+     "kind": "canopy",
+     "where": "south Nieuwezijds Voorburgwal charcoal townhouse (s 29.5..40.0)",
+     "approxSizeM": [10.5, 14.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00830",
+     "how": "charcoal greyBrick facade with curved dark projecting entry canopy, souterrain and bold white cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w05-72",
+   "bearing": 72,
+   "lengthM": 11,
+   "centre": [
+    4.8912955,
+    52.372272
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-159",
+   "bearing": 159,
+   "lengthM": 9.6,
+   "centre": [
+    4.8913305,
+    52.3720645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-163",
+   "bearing": 163,
+   "lengthM": 8.6,
+   "centre": [
+    4.8909959,
+    52.3719895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00822",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "nzv_south_canted_timber_erker",
+     "kind": "other",
+     "where": "south side-lane elevation w07-163",
+     "approxSizeM": [8.6, 10.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00822",
+     "how": "white stucco shopfront beneath warm brown brick and projecting walnut-timber first-floor bay window with balcony railing"
+    }
+   ]
+  },
+  {
+   "tag": "w08-70",
+   "bearing": 70,
+   "lengthM": 5.5,
+   "centre": [
+    4.89122,
+    52.37212
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
