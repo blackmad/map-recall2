@@ -1,0 +1,209 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-758-772-utrechtsedwarsstraat-13-23",
+ "pand": "0363100012178566",
+ "brief": "scripts/landmarks/prinsengracht-758-772-utrechtsedwarsstraat-13-23-brief.md",
+ "signature": [
+  "pr762-stucco-erker-and-764-768-bell-gables",
+  "pr758-charcoal-duif-corner-stoop",
+  "utrdw13-23-brick-houses-and-17-neck-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 45.9,
+   "centre": [4.8971805, 52.3613705],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track08_Sphere_00201",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr758-charcoal-duif-corner-stoop",
+     "kind": "other",
+     "where": "Prinsengracht 758 west flank beside De Duif",
+     "plan": "modelled",
+     "how": "Dark charcoal brick side facade over grey stone souterrain with raised stoop, white door frame and multi-pane sashes",
+     "approxSizeM": [10.9, 12.8],
+     "seenIn": "b_20241203_0939_Track08_Sphere_00201"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 30,
+   "centre": [4.8972945, 52.361607],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000857",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr762-stucco-erker-and-764-768-bell-gables",
+     "kind": "gable-stone",
+     "where": "Prinsengracht 758-772 canal front",
+     "plan": "modelled",
+     "how": "Red brick #770-772 with stone horizontal bands, sandstone bell gables at #768 and #764, charcoal #766 with circular oculus attic lights, stuccoed #762 with projecting 1st-floor white timber erker, and #760-#758",
+     "approxSizeM": [47.7, 19.7],
+     "seenIn": "TMX7316010203-002952_pano_0003_000857"
+    }
+   ]
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 14.7,
+   "centre": [4.8974226, 52.3612705],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01435",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw17-east-flank",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 17 east courtyard flank",
+     "plan": "simplified",
+     "how": "Brick courtyard side wall glazed uniformly via zoned bays where unobstructed",
+     "approxSizeM": [14.7, 16.3],
+     "seenIn": "recording_2025-07-14_06-43-08_01435"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 12.5,
+   "centre": [4.8973655, 52.36119],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01440",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw13-23-brick-houses-and-17-neck-gable",
+     "kind": "gable-stone",
+     "where": "Utrechtsedwarsstraat 13-23 south street front",
+     "plan": "modelled",
+     "how": "Brick residential row (#13 bow-windowed ground shopfront, #15 arched carriage portal, #17 spout/neck gable with hoist beam, #21 arched door, #23 dark brick infill)",
+     "approxSizeM": [42.3, 14.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01440"
+    }
+   ]
+  },
+  {
+   "tag": "w05-164",
+   "bearing": 164,
+   "lengthM": 8.6,
+   "centre": [4.8975126, 52.361483],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01436",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr768-courtyard-annex",
+     "kind": "other",
+     "where": "Prinsengracht 768 rear courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall glazed uniformly by zoned/plain rules",
+     "approxSizeM": [8.6, 16.3],
+     "seenIn": "recording_2025-07-14_06-43-08_01436"
+    }
+   ]
+  },
+  {
+   "tag": "w06-74",
+   "bearing": 74,
+   "lengthM": 8.3,
+   "centre": [4.8972755, 52.3613735],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01436",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr764-courtyard-wing",
+     "kind": "other",
+     "where": "Prinsengracht 764 east courtyard wing",
+     "plan": "simplified",
+     "how": "Brick courtyard wing with zoned sash bays",
+     "approxSizeM": [8.3, 13.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01436"
+    }
+   ]
+  },
+  {
+   "tag": "w07-164",
+   "bearing": 164,
+   "lengthM": 5,
+   "centre": [4.8973795, 52.3614895],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pr768-rear-inferred",
+     "kind": "other",
+     "where": "Prinsengracht 768 rear bay",
+     "plan": "simplified",
+     "how": "Interior courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [5.0, 16.3],
+     "seenIn": "3DBAG loft + street context (rear courtyard wall)"
+    }
+   ]
+  },
+  {
+   "tag": "w08-170",
+   "bearing": 170,
+   "lengthM": 4.8,
+   "centre": [4.89732, 52.361457],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01439",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr766-rear-annex",
+     "kind": "other",
+     "where": "Prinsengracht 766 rear annex",
+     "plan": "simplified",
+     "how": "Low courtyard annex wall handled via zoned/plain rules",
+     "approxSizeM": [4.8, 4.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01439"
+    }
+   ]
+  },
+  {
+   "tag": "w09-74",
+   "bearing": 74,
+   "lengthM": 4.1,
+   "centre": [4.8972935, 52.3614355],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002958_pano_0000_000017",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr766-east-court-wall",
+     "kind": "other",
+     "where": "Prinsengracht 766 east courtyard return",
+     "plan": "simplified",
+     "how": "Brick courtyard wall glazed via zoned bays where clear",
+     "approxSizeM": [4.1, 7.8],
+     "seenIn": "TMX7316010203-002958_pano_0000_000017"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

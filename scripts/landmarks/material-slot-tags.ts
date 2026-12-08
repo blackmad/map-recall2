@@ -495,6 +495,23 @@ const AG03_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
+const AG03_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
+  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
+  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
+  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4200,21 +4217,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14': AG03_SOUTH_TAGS,
   'vijzelstraat-31-37-reguliersdwarsstraat-87-107': AG03_SOUTH_TAGS,
   'rembrandtplein-4-14-reguliersdwarsstraat-121-133': AG03_SOUTH_TAGS,
-
-/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
-  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
-  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
-  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
-  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
-  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
-  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
-  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
-  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
-  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
-  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
-  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
-  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
-  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
   ...Object.fromEntries([
     'leidsegracht-1-15',
     'leidsegracht-17-27',
@@ -4244,7 +4246,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen' as const, measured: '#3d4045', why: 'dark slate and flat roof decks'},
     glass: {slot: 'glass' as const, why: 'multipane sashes and glazed shopfronts'},
   }])),
-};
   'vijzelstraat-1-5': AG03_NORTH_TAGS,
   'muntplein-5-7-reguliersbreestraat-2-4': AG03_NORTH_TAGS,
   'amstel-4-14-reguliersbreestraat-1-15': AG03_NORTH_TAGS,
@@ -4267,6 +4268,32 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'amstelstraat-31-43': AG03_NORTH_TAGS,
   'amstel-194-200-amstelstraat-45-49': AG03_NORTH_TAGS,
   'amstelstraat-8-12-herengracht-603': AG03_NORTH_TAGS,
+  ...Object.fromEntries([
+    'reguliersgracht-69-85-prinsengracht-750-754',
+    'prinsengracht-758-772-utrechtsedwarsstraat-13-23',
+    'prinsengracht-774-798',
+    'prinsengracht-800-806-utrechtsestraat-104-112',
+    'utrechtsestraat-114-122-utrechtsedwarsstraat-63-67',
+    'utrechtsedwarsstraat-27-61',
+    'reguliersgracht-87-105-utrechtsedwarsstraat-4-6',
+    'falckstraat-1-15',
+    'falckstraat-37-53-utrechtsedwarsstraat-10-28',
+    'utrechtsedwarsstraat-32-68',
+    'frederiksplein-10-32',
+    'frederiksplein-2-8-utrechtsestraat-124-140',
+  ].map(id => [id, {
+    brick: {slot: 'brick' as const, measured: '#674337', why: 'brown canal and street brickwork'},
+    red: {slot: 'brick' as const, measured: '#7f4334', why: 'warm red-brown brickwork'},
+    greyBrick: {slot: 'brick' as const, measured: '#33363b', why: 'dark charcoal brick and painted masonry'},
+    stone: {slot: 'stucco' as const, measured: '#ded5c4', why: 'sandstone gables, stoops, portals and cornices'},
+    concrete: {slot: 'stucco' as const, measured: '#9aa0a6', why: 'grey stone souterrains and plinths'},
+    frame: {slot: 'frame' as const, measured: '#efeae0', why: 'white shopfront frames, sashes and cornices'},
+    dark: {slot: 'frame' as const, measured: '#1f2226', why: 'dark entrance doors, railings and dark retail framing'},
+    bronze: {slot: 'paint' as const, measured: '#3a2d25', why: 'bronze and dark timber accents'},
+    ochre: {slot: 'roofTile' as const, measured: '#9e6244', why: 'terracotta pantile roof slopes'},
+    slate: {slot: 'bitumen' as const, measured: '#3d4045', why: 'dark slate and flat roof decks'},
+    glass: {slot: 'glass' as const, why: 'multipane sashes and glazed shopfronts'},
+  }])),
 };
 
 /**

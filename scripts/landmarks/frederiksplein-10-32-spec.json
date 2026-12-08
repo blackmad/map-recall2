@@ -1,0 +1,27 @@
+{
+ "id": "frederiksplein-10-32",
+ "name": "Frederiksplein 10-32",
+ "heightMetres": 17.9,
+ "bagYear": 1820,
+ "galleryView": {
+  "yawDeg": 162,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7f4334",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#9e6244",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178442, 0363100012178440, 0363100012253805, 0363100012178441, 0363100012178436, 0363100012178438, 0363100012178430, 0363100012178431, 0363100012178432, 0363100012178433, 0363100012178439; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/frederiksplein-10-32-brief.md & frederiksplein-10-32-inventory.json.",
+ "attribution": {
+  "title": "Frederiksplein 10-32",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

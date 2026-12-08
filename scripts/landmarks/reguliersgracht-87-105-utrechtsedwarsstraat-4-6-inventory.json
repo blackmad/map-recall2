@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-87-105-utrechtsedwarsstraat-4-6",
+ "pand": "0363100012177813",
+ "brief": "scripts/landmarks/reguliersgracht-87-105-utrechtsedwarsstraat-4-6-brief.md",
+ "signature": [
+  "reg87-105-canal-row-and-corner-shopfront",
+  "utrdw4-6-charcoal-corner-and-brick-infill",
+  "reg93-bell-gable-and-stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-268",
+   "bearing": 268,
+   "lengthM": 40.4,
+   "centre": [4.8964395, 52.360769],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00765",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg87-105-canal-row-and-corner-shopfront",
+     "kind": "other",
+     "where": "Reguliersgracht 87-105 canal front",
+     "plan": "modelled",
+     "how": "Curved corner #87-#89 with white-framed double shopfront, dark charcoal #91 and #97, brick #93-#95 and #99-#105 with stoops, white cornices and balconies",
+     "approxSizeM": [40.4, 14.2],
+     "seenIn": "recording_2025-07-14_05-25-22_00765"
+    },
+    {
+     "id": "reg93-bell-gable-and-stoops",
+     "kind": "gable-stone",
+     "where": "Reguliersgracht 93",
+     "plan": "modelled",
+     "how": "Brick canal house with sandstone bell gable crest and raised stone stoop",
+     "approxSizeM": [4.3, 13.7],
+     "seenIn": "recording_2025-07-14_05-25-22_00765"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 17.6,
+   "centre": [4.8965575, 52.360916],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01451",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw4-6-charcoal-corner-and-brick-infill",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 4-6 & Reguliersgracht 87 north front",
+     "plan": "modelled",
+     "how": "Red brick #87 flank with arched doorway, dark charcoal #4 with white cornice, and 1940 brick #6",
+     "approxSizeM": [17.6, 16.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01451"
+    }
+   ]
+  },
+  {
+   "tag": "w03-89",
+   "bearing": 89,
+   "lengthM": 5.6,
+   "centre": [4.896663, 52.3608195],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00729",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg93-east-court-wall",
+     "kind": "other",
+     "where": "Reguliersgracht 93 east courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard rear wall glazed via zoned bays where unobstructed",
+     "approxSizeM": [5.6, 6.9],
+     "seenIn": "recording_2025-07-14_05-25-22_00729"
+    }
+   ]
+  },
+  {
+   "tag": "w04-179",
+   "bearing": 179,
+   "lengthM": 4.9,
+   "centre": [4.896669, 52.3607685],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01456",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg93-south-court-wall",
+     "kind": "other",
+     "where": "Reguliersgracht 93 south courtyard annex",
+     "plan": "simplified",
+     "how": "Low courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [4.9, 8.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01456"
+    }
+   ]
+  },
+  {
+   "tag": "w05-165",
+   "bearing": 165,
+   "lengthM": 4.2,
+   "centre": [4.8966145, 52.3607395],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01455",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg97-south-court-wall",
+     "kind": "other",
+     "where": "Reguliersgracht 97 south courtyard annex",
+     "plan": "simplified",
+     "how": "Low courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [4.2, 3.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01455"
+    }
+   ]
+  },
+  {
+   "tag": "w06-179",
+   "bearing": 179,
+   "lengthM": 4.1,
+   "centre": [4.8966925, 52.3608455],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01456",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg91-south-court-wall",
+     "kind": "other",
+     "where": "Reguliersgracht 91 south courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [4.1, 8.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01456"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

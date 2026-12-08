@@ -12085,5 +12085,161 @@
    "triangles": 420,
    "cap": 420
   }
+ },
+ "reguliersgracht-69-85-prinsengracht-750-754": {
+  "sourceHash": "101cb82d5f4d6579",
+  "buildVersion": 2,
+  "bytes": 60396,
+  "triangles": 3270,
+  "lod2": {
+   "sourceHash": "101cb82d5f4d6579",
+   "buildVersion": 6,
+   "bytes": 13588,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "prinsengracht-758-772-utrechtsedwarsstraat-13-23": {
+  "sourceHash": "976780c3c625fafa",
+  "buildVersion": 2,
+  "bytes": 68640,
+  "triangles": 3800,
+  "lod2": {
+   "sourceHash": "976780c3c625fafa",
+   "buildVersion": 6,
+   "bytes": 14332,
+   "triangles": 410,
+   "cap": 420
+  }
+ },
+ "prinsengracht-774-798": {
+  "sourceHash": "9e67778142b23b35",
+  "buildVersion": 2,
+  "bytes": 53816,
+  "triangles": 2970,
+  "lod2": {
+   "sourceHash": "9e67778142b23b35",
+   "buildVersion": 6,
+   "bytes": 13492,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "prinsengracht-800-806-utrechtsestraat-104-112": {
+  "sourceHash": "de40c0d7fbc17835",
+  "buildVersion": 2,
+  "bytes": 40108,
+  "triangles": 1915,
+  "lod2": {
+   "sourceHash": "de40c0d7fbc17835",
+   "buildVersion": 6,
+   "bytes": 13676,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "utrechtsestraat-114-122-utrechtsedwarsstraat-63-67": {
+  "sourceHash": "5ac889621befd629",
+  "buildVersion": 2,
+  "bytes": 36564,
+  "triangles": 1554,
+  "lod2": {
+   "sourceHash": "5ac889621befd629",
+   "buildVersion": 6,
+   "bytes": 13468,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "utrechtsedwarsstraat-27-61": {
+  "sourceHash": "ca0050afa828b60d",
+  "buildVersion": 2,
+  "bytes": 49432,
+  "triangles": 2470,
+  "lod2": {
+   "sourceHash": "ca0050afa828b60d",
+   "buildVersion": 6,
+   "bytes": 13292,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "reguliersgracht-87-105-utrechtsedwarsstraat-4-6": {
+  "sourceHash": "3efe69ce2354a2f4",
+  "buildVersion": 2,
+  "bytes": 44520,
+  "triangles": 2047,
+  "lod2": {
+   "sourceHash": "3efe69ce2354a2f4",
+   "buildVersion": 6,
+   "bytes": 13956,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "falckstraat-1-15": {
+  "sourceHash": "7df8c9e3a5933dfd",
+  "buildVersion": 2,
+  "bytes": 42920,
+  "triangles": 1946,
+  "lod2": {
+   "sourceHash": "7df8c9e3a5933dfd",
+   "buildVersion": 6,
+   "bytes": 14128,
+   "triangles": 420,
+   "cap": 420
+  }
+ },
+ "falckstraat-37-53-utrechtsedwarsstraat-10-28": {
+  "sourceHash": "f650c7704f8e6479",
+  "buildVersion": 2,
+  "bytes": 82860,
+  "triangles": 4903,
+  "lod2": {
+   "sourceHash": "f650c7704f8e6479",
+   "buildVersion": 6,
+   "bytes": 14928,
+   "triangles": 414,
+   "cap": 420
+  }
+ },
+ "utrechtsedwarsstraat-32-68": {
+  "sourceHash": "5a13e02c6d3f6451",
+  "buildVersion": 2,
+  "bytes": 62204,
+  "triangles": 3724,
+  "lod2": {
+   "sourceHash": "5a13e02c6d3f6451",
+   "buildVersion": 6,
+   "bytes": 13048,
+   "triangles": 417,
+   "cap": 420
+  }
+ },
+ "frederiksplein-10-32": {
+  "sourceHash": "338dbf047e66e79e",
+  "buildVersion": 2,
+  "bytes": 58676,
+  "triangles": 3197,
+  "lod2": {
+   "sourceHash": "338dbf047e66e79e",
+   "buildVersion": 6,
+   "bytes": 13728,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "frederiksplein-2-8-utrechtsestraat-124-140": {
+  "sourceHash": "9a37b73f07277999",
+  "buildVersion": 2,
+  "bytes": 55256,
+  "triangles": 2829,
+  "lod2": {
+   "sourceHash": "9a37b73f07277999",
+   "buildVersion": 6,
+   "bytes": 13112,
+   "triangles": 420,
+   "cap": 420
+  }
  }
 }

@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-114-122-utrechtsedwarsstraat-63-67",
+ "pand": "0363100012178604",
+ "brief": "scripts/landmarks/utrechtsestraat-114-122-utrechtsedwarsstraat-63-67-brief.md",
+ "signature": [
+  "utr122-curved-corner-shopfront",
+  "utr114-120-shopping-row-and-awkward-awnings",
+  "utrdw63-67-residential-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 30.5,
+   "centre": [4.8988565, 52.3615095],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01427",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw63-67-residential-row",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 63-67 & Utrechtsestraat 122 south front",
+     "plan": "modelled",
+     "how": "Brick and cream-stone #63-#67 street houses wrapping into #122 curved stone/ochre corner building with white commercial shopfront",
+     "approxSizeM": [30.5, 13.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01427"
+    }
+   ]
+  },
+  {
+   "tag": "w02-77",
+   "bearing": 77,
+   "lengthM": 16.3,
+   "centre": [4.8989375, 52.3616345],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01157",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr114-120-shopping-row-and-awkward-awnings",
+     "kind": "canopy",
+     "where": "Utrechtsestraat 114-120 east shopping front",
+     "plan": "modelled",
+     "how": "Brick and dark charcoal facades (#114 with dark canopy awning, #116-#118 brick/charcoal with cornices, #120 white-trimmed shopfront)",
+     "approxSizeM": [16.3, 14.2],
+     "seenIn": "recording_2025-07-14_06-43-08_01157"
+    }
+   ]
+  },
+  {
+   "tag": "w03-76",
+   "bearing": 76,
+   "lengthM": 6.8,
+   "centre": [4.899031, 52.3615305],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01155",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr122-curved-corner-shopfront",
+     "kind": "other",
+     "where": "Utrechtsestraat 122 east corner front",
+     "plan": "modelled",
+     "how": "Stucco/stone corner bays with white commercial ground shopfront and cornice",
+     "approxSizeM": [6.8, 13.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01155"
+    }
+   ]
+  },
+  {
+   "tag": "w04-77",
+   "bearing": 77,
+   "lengthM": 6.6,
+   "centre": [4.898727, 52.3615575],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01158",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw65-rear-annex-east",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 65 rear courtyard annex",
+     "plan": "simplified",
+     "how": "Low courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [6.6, 3.2],
+     "seenIn": "recording_2025-07-14_06-43-08_01158"
+    }
+   ]
+  },
+  {
+   "tag": "w05-252",
+   "bearing": 252,
+   "lengthM": 6.3,
+   "centre": [4.8986485, 52.36155],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002824_pano_0021_000039",
+   "capturedAt": "2022-10-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw65-rear-annex-west",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 65 west courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall glazed via zoned bays where unobstructed",
+     "approxSizeM": [6.3, 11.8],
+     "seenIn": "TMX7316010203-002824_pano_0021_000039"
+    }
+   ]
+  },
+  {
+   "tag": "w06-348",
+   "bearing": 348,
+   "lengthM": 6.1,
+   "centre": [4.8987805, 52.3615365],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01417",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr120-rear-wing",
+     "kind": "other",
+     "where": "Utrechtsestraat 120 rear courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard rear wall treated via zoned/plain rules",
+     "approxSizeM": [6.1, 7.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01417"
+    }
+   ]
+  },
+  {
+   "tag": "w07-348",
+   "bearing": 348,
+   "lengthM": 5.7,
+   "centre": [4.8986745, 52.361583],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01421",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw65-rear-north",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 65 north courtyard annex",
+     "plan": "simplified",
+     "how": "Low courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [5.7, 3.1],
+     "seenIn": "recording_2025-07-14_06-43-08_01421"
+    }
+   ]
+  },
+  {
+   "tag": "w08-167",
+   "bearing": 167,
+   "lengthM": 5.5,
+   "centre": [4.8988135, 52.3615915],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01420",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr116-rear-annex",
+     "kind": "other",
+     "where": "Utrechtsestraat 116 courtyard wing",
+     "plan": "simplified",
+     "how": "Courtyard wing treated via zoned/plain rules",
+     "approxSizeM": [5.5, 5.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01420"
+    }
+   ]
+  },
+  {
+   "tag": "w09-344",
+   "bearing": 344,
+   "lengthM": 5.4,
+   "centre": [4.898623, 52.361517],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002824_pano_0021_000037",
+   "capturedAt": "2022-10-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw63-rear-court",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 63 north courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard rear wall glazed via zoned bays where unobstructed",
+     "approxSizeM": [5.4, 12.3],
+     "seenIn": "TMX7316010203-002824_pano_0021_000037"
+    }
+   ]
+  },
+  {
+   "tag": "w10-347",
+   "bearing": 347,
+   "lengthM": 4.5,
+   "centre": [4.8988245, 52.36158],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01419",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr118-rear-court",
+     "kind": "other",
+     "where": "Utrechtsestraat 118 rear courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [4.5, 8.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01419"
+    }
+   ]
+  },
+  {
+   "tag": "w11-167",
+   "bearing": 167,
+   "lengthM": 4.4,
+   "centre": [4.898833, 52.3615575],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01420",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr118-south-court",
+     "kind": "other",
+     "where": "Utrechtsestraat 118 south courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [4.4, 8.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01420"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
