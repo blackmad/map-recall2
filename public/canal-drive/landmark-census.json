@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T00:17:16.230Z",
+ "generatedAt": "2026-12-08T03:16:48.639Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 857,
+ "headline": 865,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 713,
-   "counts": 699,
+   "models": 721,
+   "counts": 707,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 785,
+  "legacy-gallery": 793,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -11846,6 +11846,190 @@
     "0363100012088708",
     "0363100012148277",
     "0363100012072751"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:dunnebier-zwijgerlaan-noord",
+   "name": "Geuzenhof, Willem de Zwijgerlaan 108-150 and Geuzenkade 82-85",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012110893",
+    "0363100012149656",
+    "0363100012088049",
+    "0363100012147232",
+    "0363100012101077",
+    "0363100012124221",
+    "0363100012106164",
+    "0363100012078501",
+    "0363100012063550",
+    "0363100012100638",
+    "0363100012138695",
+    "0363100012062742",
+    "0363100012077850"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:dunnebier-zwijgerlaan-zuid",
+   "name": "Geuzenhof, Willem de Zwijgerlaan 70-106",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012206981",
+    "0363100012111557",
+    "0363100012082572",
+    "0363100012065760",
+    "0363100012063058",
+    "0363100012108938",
+    "0363100012138292",
+    "0363100012127191",
+    "0363100012104370",
+    "0363100012096238",
+    "0363100012114316"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:dunnebier-geuzenkade",
+   "name": "Geuzenhof, Geuzenkade 54-81",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012078117",
+    "0363100012106542",
+    "0363100012108334",
+    "0363100012108933",
+    "0363100012110652",
+    "0363100012061590",
+    "0363100012071698",
+    "0363100012098573",
+    "0363100012121373",
+    "0363100012065941",
+    "0363100012070791",
+    "0363100012066378",
+    "0363100012145575",
+    "0363100012129548"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:dunnebier-geuzenstraat",
+   "name": "Geuzenhof, Geuzenstraat 61-87 and Adriaan van Bergenstraat 2-6",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012151655",
+    "0363100012117277",
+    "0363100012114982",
+    "0363100012149293",
+    "0363100012117683",
+    "0363100012071855",
+    "0363100012142878",
+    "0363100012095019",
+    "0363100012120892"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:versteeg-bourbon-noord",
+   "name": "Versteeg housing, Charlotte de Bourbonstraat north",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012076198",
+    "0363100012084366",
+    "0363100012117110",
+    "0363100012138349",
+    "0363100012082858",
+    "0363100012144818"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:versteeg-bourbon-zuid",
+   "name": "Versteeg housing, Charlotte de Bourbonstraat south",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012066788",
+    "0363100012078466",
+    "0363100012096205",
+    "0363100012137321",
+    "0363100012070980",
+    "0363100012078080",
+    "0363100012073401",
+    "0363100012094178",
+    "0363100012142819",
+    "0363100012067284"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:versteeg-coligny-noord",
+   "name": "Versteeg housing, Louise de Colignystraat north",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012112601",
+    "0363100012147721",
+    "0363100012139066",
+    "0363100012117104",
+    "0363100012089295",
+    "0363100012096887"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:versteeg-coligny-zuid",
+   "name": "Versteeg housing, Louise de Colignystraat south",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012091228",
+    "0363100012093401",
+    "0363100012081650",
+    "0363100012106200",
+    "0363100012113381",
+    "0363100012122410",
+    "0363100012118261",
+    "0363100012142366",
+    "0363100012072406",
+    "0363100012119960",
+    "0363100012063129"
    ],
    "namedPoi": true,
    "rideVisible": false,

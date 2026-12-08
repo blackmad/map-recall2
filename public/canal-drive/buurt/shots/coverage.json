@@ -63,7 +63,7 @@
  },
  {
   "slug": "chassebuurt",
-  "buildings": 6,
+  "buildings": 10,
   "kits": 0,
   "facts": 29,
   "origins": 40,
@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 23,
+  "buildings": 27,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -364,7 +364,7 @@
  },
  {
   "slug": "landlust",
-  "buildings": 35,
+  "buildings": 39,
   "kits": 0,
   "facts": 17,
   "origins": 56,
