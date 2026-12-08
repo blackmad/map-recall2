@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-515-537",
+ "pand": "0363100012171587",
+ "brief": "scripts/landmarks/keizersgracht-515-537-brief.md",
+ "signature": [
+  "k515-ochre-complex",
+  "k525-balcony-facade",
+  "k527-white-portal",
+  "k535-537-neck-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 29.8,
+   "centre": [
+    4.888704,
+    52.3649775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00402",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k515-ochre-complex",
+     "kind": "crest",
+     "where": "west half #515-#517",
+     "plan": "modelled",
+     "how": "1909 ochre-tan brick institutional block over rusticated stone souterrain, arched entrance portal, overhanging timber eave brackets, and central neck-gable crest",
+     "approxSizeM": [
+      29.8,
+      16.6
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00402"
+    }
+   ]
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 29,
+   "centre": [
+    4.8890084,
+    52.3649815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00395",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k525-balcony-facade",
+     "kind": "balcony-ironwork",
+     "where": "east canal front #519-#533",
+     "plan": "modelled",
+     "how": "Canal houses #519-#525 including charcoal/speklagen #523 and brown brick #525 over stone ground with 2F balcony",
+     "approxSizeM": [
+      24.0,
+      17.2
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00395"
+    },
+    {
+     "id": "k527-white-portal",
+     "kind": "other",
+     "where": "#527-#533 canal front",
+     "plan": "modelled",
+     "how": "Charcoal brick #527 with classical white timber entrance portal and #529-#533 brick canal facades with stoops and cornices",
+     "approxSizeM": [
+      20.5,
+      14.4
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00395"
+    },
+    {
+     "id": "k535-537-neck-gables",
+     "kind": "crest",
+     "where": "east end #535-#537",
+     "plan": "modelled",
+     "how": "Paired 1690 dark charcoal brick canal houses with stoops and twin sandstone neck gables",
+     "approxSizeM": [
+      7.5,
+      14.1
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00395"
+    }
+   ]
+  },
+  {
+   "tag": "w03-44",
+   "bearing": 44,
+   "lengthM": 14.9,
+   "centre": [
+    4.889073,
+    52.365123
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k529-rear",
+     "kind": "other",
+     "where": "east rear elevation",
+     "plan": "simplified",
+     "how": "Inferred brick rear facade with zoned sash bays",
+     "approxSizeM": [
+      14.9,
+      14.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-43",
+   "bearing": 43,
+   "lengthM": 14.8,
+   "centre": [
+    4.8889065,
+    52.3652105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k515-rear",
+     "kind": "other",
+     "where": "west rear elevation",
+     "plan": "simplified",
+     "how": "Inferred brick rear facade with zoned sash bays",
+     "approxSizeM": [
+      14.8,
+      16.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

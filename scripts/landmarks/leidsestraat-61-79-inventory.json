@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-61-79",
+ "pand": "0363100012172455",
+ "brief": "scripts/landmarks/leidsestraat-61-79-brief.md",
+ "signature": [
+  "l67-tower-ribbon",
+  "l79-oriel-eaves",
+  "k46-twin-gables",
+  "l61-candy-pirates"
+ ],
+ "walls": [
+  {
+   "tag": "w01-323",
+   "bearing": 323,
+   "lengthM": 46.9,
+   "centre": [4.8850755, 52.365253],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00040",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "l61-candy-pirates",
+     "kind": "other",
+     "where": "east end #61-#65",
+     "plan": "modelled",
+     "how": "Charcoal and brown brick 3-storey facades over white and grey retail shopfronts, cornices, and dormer",
+     "approxSizeM": [13.0, 14.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00040"
+    },
+    {
+     "id": "l67-tower-ribbon",
+     "kind": "tower",
+     "where": "centre #67-#71 ICI Paris XL",
+     "plan": "modelled",
+     "how": "1966 brown-grey brick horizontal ribbon windows and 5-storey vertical stair tower",
+     "approxSizeM": [13.5, 23.0],
+     "seenIn": "recording_2025-06-16_06-42-40_00040"
+    },
+    {
+     "id": "l79-oriel-eaves",
+     "kind": "window-shape",
+     "where": "west corner #79 / Prinsengracht 707",
+     "plan": "modelled",
+     "how": "1917 Expressionist tan brick facade with projecting canted wood oriel and deep overhanging roof eaves",
+     "approxSizeM": [4.5, 16.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00040"
+    }
+   ]
+  },
+  {
+   "tag": "w02-46",
+   "bearing": 46,
+   "lengthM": 27,
+   "centre": [4.8855165, 52.365294],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00177",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k46-twin-gables",
+     "kind": "crest",
+     "where": "Kerkstraat 46-52 side",
+     "plan": "modelled",
+     "how": "Twin sandstone-trimmed neck gables, stepped gable #48, continuous white timber shopfront, and #50-#52 charcoal corner",
+     "approxSizeM": [24.7, 14.1],
+     "seenIn": "recording_2025-06-16_06-42-40_00177"
+    }
+   ]
+  },
+  {
+   "tag": "w03-228",
+   "bearing": 228,
+   "lengthM": 18.3,
+   "centre": [4.8848916, 52.3650405],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01756",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p707-canal-flank",
+     "kind": "other",
+     "where": "Prinsengracht 707 west flank",
+     "plan": "modelled",
+     "how": "Dark charcoal painted brick 3-bay elevation over dark glazed MAC shopfronts and white cornice",
+     "approxSizeM": [17.5, 16.5],
+     "seenIn": "recording_2025-07-14_05-25-22_01756"
+    }
+   ]
+  },
+  {
+   "tag": "w04-226",
+   "bearing": 226,
+   "lengthM": 5.6,
+   "centre": [4.8854555, 52.365123],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k46-court-rear",
+     "kind": "other",
+     "where": "interior courtyard wall",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard elevation via zoned sash openings where unblocked",
+     "approxSizeM": [5.6, 12.0],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

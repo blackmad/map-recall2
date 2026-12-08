@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-128-134",
+ "pand": "0363100012177162",
+ "brief": "scripts/landmarks/kerkstraat-128-134-brief.md",
+ "signature": [
+  "k130-bell-gable",
+  "k132-painted-cornice",
+  "k128-slothouwer-brick"
+ ],
+ "walls": [
+  {
+   "tag": "w01-316",
+   "bearing": 316,
+   "lengthM": 21.8,
+   "centre": [4.887682, 52.3638075],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00216",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k128-west-return",
+     "kind": "other",
+     "where": "west flank of #128",
+     "plan": "simplified",
+     "how": "Brick flank with zoned upper sashes where unblocked",
+     "approxSizeM": [16.2, 17.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00216"
+    }
+   ]
+  },
+  {
+   "tag": "w02-136",
+   "bearing": 136,
+   "lengthM": 17.2,
+   "centre": [4.887828, 52.363748],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00228",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k134-east-return",
+     "kind": "other",
+     "where": "east flank",
+     "plan": "simplified",
+     "how": "Brick flank left plain where abutting #136",
+     "approxSizeM": [14.8, 14.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00228"
+    }
+   ]
+  },
+  {
+   "tag": "w03-45",
+   "bearing": 45,
+   "lengthM": 11.7,
+   "centre": [4.887857, 52.363839],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00223",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k132-painted-cornice",
+     "kind": "crest",
+     "where": "centre-east #132 & #134",
+     "plan": "modelled",
+     "how": "Charcoal-grey painted brick 3-bay house #132 with crisp white console cornice, dormer, and ground souterrain windows",
+     "approxSizeM": [9.6, 13.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00223"
+    },
+    {
+     "id": "k130-bell-gable",
+     "kind": "crest",
+     "where": "centre-west #130",
+     "plan": "modelled",
+     "how": "1685 charcoal painted brick 2-bay house with white timber pui, loft hatch, hoist beam, and curved bell gable",
+     "approxSizeM": [6.3, 9.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00223"
+    },
+    {
+     "id": "k128-slothouwer-brick",
+     "kind": "other",
+     "where": "west #128",
+     "plan": "modelled",
+     "how": "1919 D.F. Slothouwer dark brick office-residence with crisp white sash fenestration and cornice",
+     "approxSizeM": [6.2, 13.6],
+     "seenIn": "recording_2025-06-16_06-42-40_00223"
+    }
+   ]
+  },
+  {
+   "tag": "w04-227",
+   "bearing": 227,
+   "lengthM": 6.1,
+   "centre": [4.8875985, 52.363719],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-226",
+   "bearing": 226,
+   "lengthM": 5.6,
+   "centre": [4.887709, 52.363712],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-136",
+   "bearing": 136,
+   "lengthM": 4.9,
+   "centre": [4.8876545, 52.3637145],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00227",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

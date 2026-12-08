@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-444-446",
+ "pand": "0363100012171670",
+ "brief": "scripts/landmarks/herengracht-444-446-brief.md",
+ "signature": [
+  "h446-portico-balcony",
+  "h446-double-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 16.3,
+   "centre": [4.8890115, 52.366067],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00886",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h446-portico-balcony",
+     "kind": "balcony-ironwork",
+     "where": "centre #446",
+     "plan": "modelled",
+     "how": "Dark charcoal brick double mansion over rusticated stone souterrain with projecting sandstone columned entrance portico, balustraded balcony, and deep console cornice",
+     "approxSizeM": [15.9, 16.3],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00886"
+    },
+    {
+     "id": "h446-double-stoop",
+     "kind": "balcony-ironwork",
+     "where": "ground centre #446 & #444",
+     "plan": "modelled",
+     "how": "Double-flight stone stoop with dark wrought-iron balustrade and wall-mounted lanterns",
+     "approxSizeM": [6.5, 2.8],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00886"
+    }
+   ]
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 11.2,
+   "centre": [4.88858, 52.3659635],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 11.1,
+   "centre": [4.8888645, 52.366151],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003047_pano_0011_000120",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 11.1,
+   "centre": [4.888695, 52.3659655],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00889",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-130",
+   "bearing": 130,
+   "lengthM": 7.3,
+   "centre": [4.888834, 52.3659095],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00892",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-318",
+   "bearing": 318,
+   "lengthM": 7.2,
+   "centre": [4.888768, 52.365947],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00882",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 5.3,
+   "centre": [4.8887785, 52.3659855],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-224",
+   "bearing": 224,
+   "lengthM": 5.3,
+   "centre": [4.888896, 52.3659185],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-223",
+   "bearing": 223,
+   "lengthM": 4.6,
+   "centre": [4.888755, 52.365898],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

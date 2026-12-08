@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-74-94",
+ "pand": "0363100012177147",
+ "brief": "scripts/landmarks/kerkstraat-74-94-brief.md",
+ "signature": [
+  "k88-bell-gable",
+  "k90-94-loggia-block",
+  "k78-stucco-cornice",
+  "k82-bell-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-318",
+   "bearing": 318,
+   "lengthM": 38,
+   "centre": [4.886166, 52.364645],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00189",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k78-rear-balconies",
+     "kind": "balcony-ironwork",
+     "where": "rear courtyard elevation of #78-#94",
+     "plan": "simplified",
+     "how": "Zoned multi-storey brick and dark-clad courtyard elevation with regular ribbon/sash fenestration",
+     "approxSizeM": [38.0, 14.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00189"
+    }
+   ]
+  },
+  {
+   "tag": "w02-46",
+   "bearing": 46,
+   "lengthM": 25.5,
+   "centre": [4.8865015, 52.364679],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00197",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k90-94-loggia-block",
+     "kind": "balcony-ironwork",
+     "where": "east end #90-#94",
+     "plan": "modelled",
+     "how": "1980 tan brick apartment block with stacked central loggia balconies, red ground doors, and concrete lintels",
+     "approxSizeM": [12.6, 14.6],
+     "seenIn": "recording_2025-06-16_06-42-40_00197"
+    },
+    {
+     "id": "k88-bell-gable",
+     "kind": "crest",
+     "where": "centre-east #88",
+     "plan": "modelled",
+     "how": "Historic brick facade with curved bell gable sandstone coping, loft shutter, hoist beam, and classical door portal",
+     "approxSizeM": [5.8, 16.7],
+     "seenIn": "recording_2025-06-16_06-42-40_00197"
+    },
+    {
+     "id": "k82-bell-stoop",
+     "kind": "crest",
+     "where": "centre-west #82",
+     "plan": "modelled",
+     "how": "Brown brick 2-bay house with stone stoop and bell gable crest",
+     "approxSizeM": [3.4, 11.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00197"
+    },
+    {
+     "id": "k78-stucco-cornice",
+     "kind": "colonnade",
+     "where": "west #78",
+     "plan": "modelled",
+     "how": "Cream stuccoed 3-bay facade over white pillared ground shopfront and deep console cornice",
+     "approxSizeM": [6.2, 15.2],
+     "seenIn": "recording_2025-06-16_06-42-40_00197"
+    }
+   ]
+  },
+  {
+   "tag": "w03-138",
+   "bearing": 138,
+   "lengthM": 20.3,
+   "centre": [4.8865225, 52.364535],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00205",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k90-east-return",
+     "kind": "other",
+     "where": "east return wall",
+     "plan": "simplified",
+     "how": "Brick side return wall with zoned sash windows where clear of neighbour",
+     "approxSizeM": [18.1, 14.6],
+     "seenIn": "recording_2025-06-16_06-42-40_00205"
+    }
+   ]
+  },
+  {
+   "tag": "w04-320",
+   "bearing": 320,
+   "lengthM": 11.1,
+   "centre": [4.8863574, 52.3645775],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00192",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k78-west-flank",
+     "kind": "other",
+     "where": "west end return",
+     "plan": "simplified",
+     "how": "Brick flank with zoned sash bays",
+     "approxSizeM": [11.1, 14.5],
+     "seenIn": "recording_2025-06-16_06-42-40_00192"
+    }
+   ]
+  },
+  {
+   "tag": "w05-226",
+   "bearing": 226,
+   "lengthM": 6.3,
+   "centre": [4.8863864, 52.36463],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k82-rear",
+     "kind": "other",
+     "where": "courtyard rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall via zoned sash grid",
+     "approxSizeM": [6.3, 11.0],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

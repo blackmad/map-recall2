@@ -1,0 +1,33 @@
+{
+ "id": "kerkstraat-96-122",
+ "name": "Kerkstraat 96-122",
+ "heightMetres": 16.1,
+ "bagYear": 1766,
+ "galleryView": {
+  "yawDeg": 46,
+  "pitchDeg": 14
+ },
+ "detachedStructures": [
+  {
+   "box": [-2.0, 34.5, 9.5, 44.0],
+   "evidence": "3DBAG LoD2.2 courtyard pavilion belonging to BAG pand 0363100012248028 (Kerkstraat 110-122) standing separate from the main block in the rear garden."
+  }
+ ],
+ "materialOverrides": {
+  "brick": "#634538",
+  "red": "#764334",
+  "greyBrick": "#333539",
+  "stone": "#dcd5c5",
+  "concrete": "#9a9d9f",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#382c24",
+  "ochre": "#a86646",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012177400, 0363100012177395, 0363100012177397, 0363100012177396, 0363100012250234, 0363100012177398, 0363100012248028; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-96-122-brief.md & kerkstraat-96-122-inventory.json.",
+ "attribution": {
+  "title": "Kerkstraat 96-122",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

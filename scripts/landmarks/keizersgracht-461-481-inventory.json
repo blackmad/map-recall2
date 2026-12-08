@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-461-481",
+ "pand": "0363100012171595",
+ "brief": "scripts/landmarks/keizersgracht-461-481-brief.md",
+ "signature": [
+  "k461-bell-gable-corner",
+  "l23-31-retail-front",
+  "k467-goudwinkel-shopfront",
+  "k475-481-binderij-carriage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 34.1,
+   "centre": [
+    4.8871943,
+    52.3658348
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00148",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k461-bell-gable-corner",
+     "kind": "crest",
+     "where": "west corner #461-#465",
+     "plan": "modelled",
+     "how": "Curved brown brick corner #461 with sandstone bell gable crest, dark brick #463, and #465 neck gable with stoop",
+     "approxSizeM": [
+      19.0,
+      20.4
+     ],
+     "seenIn": "b_20241203_0939_Track03_Sphere_00148"
+    }
+   ]
+  },
+  {
+   "tag": "w02-323",
+   "bearing": 323,
+   "lengthM": 28.7,
+   "centre": [
+    4.8871785,
+    52.366019
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00676",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "l23-31-retail-front",
+     "kind": "other",
+     "where": "Leidsestraat 23-31 flank",
+     "plan": "modelled",
+     "how": "Retail street frontage with charcoal #25 over cream stone shopfront, #27 sandstone neck gable, and #31 / Keizersgracht 461 curved bell-gable corner",
+     "approxSizeM": [
+      30.6,
+      20.3
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_00676"
+    }
+   ]
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 27.4,
+   "centre": [
+    4.887494,
+    52.3660151
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k461-courtyard-rear",
+     "kind": "other",
+     "where": "rear garden elevation",
+     "plan": "simplified",
+     "how": "Inferred brick rear facade with zoned sash bays where unblocked",
+     "approxSizeM": [
+      27.4,
+      15.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 21.7,
+   "centre": [
+    4.8874849,
+    52.3658013
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00422",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k475-481-binderij-carriage",
+     "kind": "relief",
+     "where": "east half #475-#477",
+     "plan": "modelled",
+     "how": "1900 brick De Binderij warehouse/garage complex with wide stone carriage portal, speklagen bands, stepped central gable crest, and upper cornice",
+     "approxSizeM": [
+      19.2,
+      22.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00422"
+    }
+   ]
+  },
+  {
+   "tag": "w05-313",
+   "bearing": 313,
+   "lengthM": 21.5,
+   "centre": [
+    4.8874865,
+    52.3658018
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00433",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k467-goudwinkel-shopfront",
+     "kind": "other",
+     "where": "centre #467-#471",
+     "plan": "modelled",
+     "how": "1671 paired brown brick facade #467-#469 over white timber De Goudwinkel shopfront alongside #471 brick/stone ground arcade and cornice",
+     "approxSizeM": [
+      14.9,
+      16.5
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00433"
+    }
+   ]
+  },
+  {
+   "tag": "w06-223",
+   "bearing": 223,
+   "lengthM": 5.4,
+   "centre": [
+    4.887408,
+    52.3657145
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track03_Sphere_00144",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k481-carriage-gable",
+     "kind": "other",
+     "where": "east end #481",
+     "plan": "modelled",
+     "how": "1670 brown brick coach house #481 with wide white-framed double carriage doors and sandstone neck gable",
+     "approxSizeM": [
+      4.6,
+      16.9
+     ],
+     "seenIn": "b_20241203_0939_Track03_Sphere_00144"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

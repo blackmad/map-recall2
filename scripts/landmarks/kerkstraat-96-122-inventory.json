@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-96-122",
+ "pand": "0363100012177400",
+ "brief": "scripts/landmarks/kerkstraat-96-122-brief.md",
+ "signature": [
+  "k110-modern-portal",
+  "k96-deenik-gables",
+  "k96-red-oriel",
+  "k100-neck-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-46",
+   "bearing": 46,
+   "lengthM": 27,
+   "centre": [4.8872855, 52.36419],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_003402",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "k110-modern-portal",
+     "kind": "colonnade",
+     "where": "east half #110-#122",
+     "plan": "modelled",
+     "how": "2019 dark charcoal brick facade with deep white-lined double-height glazed entrance portal, recessed upper window bays, and parapet blocks",
+     "approxSizeM": [25.5, 11.7],
+     "seenIn": "TMX7316010203-002542_pano_0000_003402"
+    },
+    {
+     "id": "k100-neck-gable",
+     "kind": "crest",
+     "where": "centre-west #100-#108",
+     "plan": "modelled",
+     "how": "Historic brown brick houses #100-#108 with stone cornices, stoops, and sandstone neck-gable trim on #100",
+     "approxSizeM": [18.4, 13.9],
+     "seenIn": "recording_2025-06-16_06-42-40_00205"
+    },
+    {
+     "id": "k96-deenik-gables",
+     "kind": "crest",
+     "where": "west #96-#98",
+     "plan": "modelled",
+     "how": "1913 Z. Deenik brown brick 6-bay facade with twin stone-capped top gables, sandstone bands, and hoist beams",
+     "approxSizeM": [12.4, 14.9],
+     "seenIn": "recording_2025-06-16_06-42-40_00205"
+    },
+    {
+     "id": "k96-red-oriel",
+     "kind": "window-shape",
+     "where": "west #96-#98 2F",
+     "plan": "modelled",
+     "how": "Projecting red-framed canted timber oriel window on 2F of Kerkstraat 96-98",
+     "approxSizeM": [1.8, 3.3],
+     "seenIn": "recording_2025-06-16_06-42-40_00205"
+    }
+   ]
+  },
+  {
+   "tag": "w02-318",
+   "bearing": 318,
+   "lengthM": 21,
+   "centre": [4.8868735, 52.364106],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k96-west-flank",
+     "kind": "other",
+     "where": "west flank",
+     "plan": "simplified",
+     "how": "Inferred brick flank left plain where abutting neighbour #94",
+     "approxSizeM": [21.0, 14.8],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w03-138",
+   "bearing": 138,
+   "lengthM": 19.1,
+   "centre": [4.887001, 52.3640095],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k110-east-flank",
+     "kind": "other",
+     "where": "east end flank",
+     "plan": "simplified",
+     "how": "Inferred dark charcoal brick end flank with zoned windows where clear",
+     "approxSizeM": [17.9, 11.5],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-317",
+   "bearing": 317,
+   "lengthM": 15.4,
+   "centre": [4.8870645, 52.3642295],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00205",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k96-street-view",
+     "kind": "other",
+     "where": "west street oblique of #96-#106",
+     "plan": "modelled",
+     "how": "Historic brown brick row #96-#106 covered by main street front fKerk",
+     "approxSizeM": [15.4, 14.9],
+     "seenIn": "recording_2025-06-16_06-42-40_00205"
+    }
+   ]
+  },
+  {
+   "tag": "w05-226",
+   "bearing": 226,
+   "lengthM": 12,
+   "centre": [4.887166, 52.3640295],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k96-rear-courtyard",
+     "kind": "other",
+     "where": "rear courtyard walls",
+     "plan": "simplified",
+     "how": "Inferred courtyard brick elevations with zoned sashes",
+     "approxSizeM": [12.0, 14.5],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

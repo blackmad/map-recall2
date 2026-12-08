@@ -153,7 +153,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // 4-5 pand Centrum canal ensembles: under LOD2_BLOCK_MIN_PANDS (6), so cap explicitly at block budget
   'keizersgracht-208-216': 420, 'keizersgracht-557-565': 420, 'bloemgracht-121-129': 420,
   'bloemgracht-20-36': 420, 'herengracht-491-505': 420, 'nieuwezijds-voorburgwal-159-177': 420,
-  'herengracht-411-435': 420,
+  'herengracht-411-435': 420, 'kerkstraat-128-134': 420, 'herengracht-448-460': 420,
+  'herengracht-444-446': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

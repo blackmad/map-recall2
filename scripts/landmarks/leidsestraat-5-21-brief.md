@@ -1,0 +1,84 @@
+# Brief: leidsestraat-5-21 (BAG 0363100012171661)
+
+Generated 2026-12-08 by `node --import tsx scripts/landmarks/landmark-brief.ts --pand=0363100012171661 --id=leidsestraat-5-21`. Crops are under
+`artifacts/landmark-briefs/leidsestraat-5-21/` (not committed; re-run the command, responses are cached). Panoramas: Gemeente Amsterdam, CC BY 4.0.
+
+**Rules.** Describe the building only from the crops and the cited texts below; nothing from memory. Fill
+`scripts/landmarks/leidsestraat-5-21-inventory.json` wall by wall **before** writing geometry: every relief, sculpture, crest, gable stone,
+lettering, sign, clock, canopy, ironwork, lamp, tower, dome, colonnade or unusual window shape a rider would notice at 1.7 m or on a
+gallery card, with its size, the panorama it was seen in, and its plan (`modelled`, `simplified` + how, or `skipped` + a coded reason).
+"No component" and "the facade systems cannot express it" are not reasons: the bespoke builder exists for exactly those parts.
+Then answer the signature question and budget the hand triangles against the inventory.
+
+## Signature question
+
+Name the features that make this building recognisable, most recognisable first (item ids in the
+inventory's `signature`). Each must end up `modelled` or `simplified`; a signature item can never be skipped.
+
+## Facts
+
+| fact | value | source |
+|---|---|---|
+| BAG pand | 0363100012171661 | BAG, api.data.amsterdam.nl (CC0) |
+| construction year (BAG) | 1668 | BAG |
+| BAG status / storeys | Pand in gebruik / - | BAG |
+| roof max / ridge / 70th pct / ground (m NAP) | 27.2 / 26.5 / 22.5 / 1.0 | 3DBAG (CC BY 4.0) |
+| 3DBAG roof type | slanted | 3DBAG |
+| tile height | 21.54 m | building-tiles extract |
+| roof shape (OSM/aerial) | - | buildings-colored.geojson |
+| exposed walls | 5 (5 >= 4 m in this brief) | footprint vs neighbours |
+
+## Register and encyclopedia text (verbatim, cited)
+
+No municipal or national monument record links this pand (scripts/data/amsterdam-monument-register snapshot). That is not evidence of no ornament: look at the crops.
+
+No Wikipedia article cited by the POI card; pass `--wiki=nl:<Title>` if one exists.
+
+## Walls
+
+Contact sheet: ![all walls](../../artifacts/landmark-briefs/leidsestraat-5-21/contact.jpg)
+
+| tag | facing | length | panorama | captured | camera | obliquity | second view |
+|---|---|---|---|---|---|---|---|
+| w01-223 | SW 223 | 58.1 m | **none: inferred** | - | - | - | - |
+| w02-43 | NE 43 | 54.1 m | b_20241203_0939_Track01_Sphere_00878 | 2024-12-03 | 5 m | 36 deg | TMX7316010203-003047_pano_0011_000112 (2022) |
+| w03-233 | SW 233 | 20.6 m | recording_2025-06-16_06-42-40_00672 | 2025-06-16 | 31 m | 32 deg | TMX7316010203-002860_pano_0000_000044 (2022) |
+| w04-323 | NW 323 | 19.2 m | recording_2025-06-16_06-42-40_00665 | 2025-06-16 | 6 m | 8 deg | TMX7316010203-002542_pano_0000_002533 (2022) |
+| w05-142 | SE 142 | 14.3 m | **none: inferred** | - | - | - | - |
+
+### w01-223: faces SW (223 deg), 58.1 m
+
+No panorama within 35 m (courtyard, water or a private side). Label it **inferred** in the inventory, or find a photo (Beeldbank record with its rights, a user photo) before claiming anything about it.
+
+### w02-43: faces NE (43 deg), 54.1 m
+
+![w02-43 rectified](../../artifacts/landmark-briefs/leidsestraat-5-21/w02-43.jpg)
+![w02-43 aimed](../../artifacts/landmark-briefs/leidsestraat-5-21/w02-43.thumb.jpg)
+
+Panorama b_20241203_0939_Track01_Sphere_00878 (2024-12-03), https://api.data.amsterdam.nl/panorama/panoramas/b_20241203_0939_Track01_Sphere_00878/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w02-43]`.
+
+### w03-233: faces SW (233 deg), 20.6 m
+
+![w03-233 rectified](../../artifacts/landmark-briefs/leidsestraat-5-21/w03-233.jpg)
+![w03-233 2022](../../artifacts/landmark-briefs/leidsestraat-5-21/w03-233.alt.jpg)
+![w03-233 aimed](../../artifacts/landmark-briefs/leidsestraat-5-21/w03-233.thumb.jpg)
+
+Panorama recording_2025-06-16_06-42-40_00672 (2025-06-16), https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-16_06-42-40_00672/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w03-233]`.
+
+### w04-323: faces NW (323 deg), 19.2 m
+
+![w04-323 rectified](../../artifacts/landmark-briefs/leidsestraat-5-21/w04-323.jpg)
+![w04-323 2022](../../artifacts/landmark-briefs/leidsestraat-5-21/w04-323.alt.jpg)
+![w04-323 aimed](../../artifacts/landmark-briefs/leidsestraat-5-21/w04-323.thumb.jpg)
+
+Panorama recording_2025-06-16_06-42-40_00665 (2025-06-16), https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-16_06-42-40_00665/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w04-323]`.
+
+### w05-142: faces SE (142 deg), 14.3 m
+
+No panorama within 35 m (courtyard, water or a private side). Label it **inferred** in the inventory, or find a photo (Beeldbank record with its rights, a user photo) before claiming anything about it.

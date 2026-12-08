@@ -1,0 +1,423 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-487-505",
+ "pand": "0363100012171599",
+ "brief": "scripts/landmarks/keizersgracht-487-505-brief.md",
+ "signature": [
+  "k493-neo-renaissance",
+  "k495-bracketed-cornice",
+  "k503-505-neck-gables",
+  "k487-491-brick-houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 45.6,
+   "centre": [
+    4.888137,
+    52.3652989
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00413",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k487-491-brick-houses",
+     "kind": "other",
+     "where": "west end #487-#491",
+     "plan": "modelled",
+     "how": "Charcoal and brown brick canal houses over stone souterrains with white sash bays and cornices flanking the #491/#493 alley",
+     "approxSizeM": [
+      23.8,
+      18.3
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00413"
+    },
+    {
+     "id": "k493-neo-renaissance",
+     "kind": "relief",
+     "where": "centre-west #493",
+     "plan": "modelled",
+     "how": "Ornate red brick Neo-Renaissance mansion with sandstone speklagen bands, rusticated ground arcade, central stone portal, heavy cornice, and twin stepped dormers",
+     "approxSizeM": [
+      15.2,
+      20.9
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00413"
+    },
+    {
+     "id": "k495-bracketed-cornice",
+     "kind": "crest",
+     "where": "centre-east #495-#501",
+     "plan": "modelled",
+     "how": "1891 brown brick mansion #495 with bracketed white cornice followed by classic #497-#501 brick canal houses with stoops and white cornices",
+     "approxSizeM": [
+      33.4,
+      17.8
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00413"
+    }
+   ]
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 29.6,
+   "centre": [
+    4.8884812,
+    52.3654207
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k487-rear",
+     "kind": "other",
+     "where": "garden rear elevation",
+     "plan": "simplified",
+     "how": "Inferred brick rear facade with zoned sash windows where unblocked",
+     "approxSizeM": [
+      29.6,
+      17.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 28.4,
+   "centre": [
+    4.888035,
+    52.3655325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00423",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k487-nw-flank",
+     "kind": "other",
+     "where": "#487 north-west return flank",
+     "plan": "simplified",
+     "how": "Brick return wall dressed with zoned sash windows along unblocked alley frontage",
+     "approxSizeM": [
+      28.4,
+      17.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00423"
+    }
+   ]
+  },
+  {
+   "tag": "w04-44",
+   "bearing": 44,
+   "lengthM": 16,
+   "centre": [
+    4.8882625,
+    52.365577
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k489-rear",
+     "kind": "other",
+     "where": "#489 rear return",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard facade via zoned sash bays",
+     "approxSizeM": [
+      16.0,
+      16.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 14.9,
+   "centre": [
+    4.888464,
+    52.3651145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00407",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k503-505-neck-gables",
+     "kind": "crest",
+     "where": "east end #503-#505",
+     "plan": "modelled",
+     "how": "Dark charcoal brick canal houses over stone trim with twin sandstone neck gables, hoist beams, and stoop",
+     "approxSizeM": [
+      10.0,
+      18.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00407"
+    }
+   ]
+  },
+  {
+   "tag": "w06-133",
+   "bearing": 133,
+   "lengthM": 11,
+   "centre": [
+    4.8885842,
+    52.3652931
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00404",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k495-alley-se",
+     "kind": "other",
+     "where": "#495 alley return",
+     "plan": "simplified",
+     "how": "Side alley brick wall with unblocked courtyard sash windows",
+     "approxSizeM": [
+      11.0,
+      16.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00404"
+    }
+   ]
+  },
+  {
+   "tag": "w07-133",
+   "bearing": 133,
+   "lengthM": 10.5,
+   "centre": [
+    4.8884333,
+    52.3651934
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00405",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k493-alley-se",
+     "kind": "other",
+     "where": "#493 SE side flank",
+     "plan": "simplified",
+     "how": "Brick return wall dressed with zoned sash windows where unblocked",
+     "approxSizeM": [
+      10.5,
+      19.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00405"
+    }
+   ]
+  },
+  {
+   "tag": "w08-313",
+   "bearing": 313,
+   "lengthM": 10.2,
+   "centre": [
+    4.8884348,
+    52.3651939
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00413",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k493-alley-nw",
+     "kind": "other",
+     "where": "#493 NW alley side",
+     "plan": "simplified",
+     "how": "Brick alley wall facing #491 with zoned openings",
+     "approxSizeM": [
+      10.2,
+      19.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00413"
+    }
+   ]
+  },
+  {
+   "tag": "w09-133",
+   "bearing": 133,
+   "lengthM": 9.5,
+   "centre": [
+    4.8887265,
+    52.3652555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k499-alley-se",
+     "kind": "other",
+     "where": "#499 rear return",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard flank",
+     "approxSizeM": [
+      9.5,
+      14.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w10-313",
+   "bearing": 313,
+   "lengthM": 7.4,
+   "centre": [
+    4.888694,
+    52.3652075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00411",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k503-nw-flank",
+     "kind": "other",
+     "where": "#503 NW lightwell",
+     "plan": "simplified",
+     "how": "Side lightwell brick wall with zoned openings",
+     "approxSizeM": [
+      7.4,
+      14.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00411"
+    }
+   ]
+  },
+  {
+   "tag": "w11-313",
+   "bearing": 313,
+   "lengthM": 7,
+   "centre": [
+    4.888588,
+    52.365266
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00413",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k497-nw-flank",
+     "kind": "other",
+     "where": "#497 lightwell",
+     "plan": "simplified",
+     "how": "Courtyard recess brick wall with zoned sash windows",
+     "approxSizeM": [
+      7.0,
+      13.0
+     ],
+     "seenIn": "recording_2025-06-16_06-21-55_00413"
+    }
+   ]
+  },
+  {
+   "tag": "w12-44",
+   "bearing": 44,
+   "lengthM": 5.7,
+   "centre": [
+    4.8886265,
+    52.3652005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k499-rear-wing",
+     "kind": "other",
+     "where": "#499 rear wing",
+     "plan": "simplified",
+     "how": "Inferred brick rear facade",
+     "approxSizeM": [
+      5.7,
+      15.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w13-314",
+   "bearing": 314,
+   "lengthM": 5.2,
+   "centre": [
+    4.888665,
+    52.365297
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k501-nw-wing",
+     "kind": "other",
+     "where": "#501 rear wing flank",
+     "plan": "simplified",
+     "how": "Inferred brick flank",
+     "approxSizeM": [
+      5.2,
+      13.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w14-43",
+   "bearing": 43,
+   "lengthM": 5,
+   "centre": [
+    4.888747,
+    52.365302
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k503-rear",
+     "kind": "other",
+     "where": "#503 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear facade",
+     "approxSizeM": [
+      5.0,
+      12.0
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
