@@ -10865,6 +10865,26 @@
       "updatedAt": "2026-12-07T21:36:41.054Z",
       "version": "613ba55b3e1039fd",
       "dateSource": "asset-update"
+    },
+    "versteeg-bourbon-noord": {
+      "updatedAt": "2026-12-08T01:33:43.780Z",
+      "version": "a3e65f9ffcb70a85",
+      "dateSource": "asset-update"
+    },
+    "versteeg-bourbon-zuid": {
+      "updatedAt": "2026-12-08T01:27:25.660Z",
+      "version": "35dee6f9c59aafc8",
+      "dateSource": "asset-update"
+    },
+    "versteeg-coligny-noord": {
+      "updatedAt": "2026-12-08T01:33:43.861Z",
+      "version": "874d56a7c60f728e",
+      "dateSource": "asset-update"
+    },
+    "versteeg-coligny-zuid": {
+      "updatedAt": "2026-12-08T01:27:48.745Z",
+      "version": "4881f5e0aad87c8f",
+      "dateSource": "asset-update"
     }
   }
 }

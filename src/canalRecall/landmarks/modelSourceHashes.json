@@ -1,5 +1,5 @@
 {
-  "toolchain": "fa05a03e6826d464e7bffaf72d5ffa61508b526a40f982b68bbfc0d63639005a",
+  "toolchain": "976f45062d59069882717ceef74ae01e6203c436754bdc1e6c36316b2afc28ef",
   "models": {
     "abn-amro-hoofdkantoor": "5ea6a68b13aabb4088f8a064271b79bbb7a9c8f27db33e3011677370a4c57e29",
     "academie-theater-dans": "f912d55fd32c13cac23465043e96a1e97c08632d1e449f099429efc3d63aaef5",
@@ -660,6 +660,10 @@
     "van-hallstraat-oost": "f9db1a4881f6c07b489bf5f627343da8ed4ff1a6699ac76eec908ba95eed4363",
     "van-hallstraat-west": "4baedf3b7eb67a46ce14f0d22c400e6ffbcb9e0c5d4b90e76dbdcac3c59d58b7",
     "van-hallstraat-zuid": "6f23505ce253ff76be5d9efcf57a297ee3e486db47ca807e07fc018a8d7c61a9",
+    "versteeg-bourbon-noord": "4942b984d98ee4f29bb6bbb540e85e60cbdfd19d23599ea01d1ea7924654e47f",
+    "versteeg-bourbon-zuid": "5511491a54de86fcfe82ad66852d01daa623a8a4ed068730fd84e8a3e9fdb4be",
+    "versteeg-coligny-noord": "b1872958621fc388cd6a4dd9db0d44d88cceebe5a3d94a4d5d40f85dd0914ce9",
+    "versteeg-coligny-zuid": "043dc2ffd8489832b6829388f8f8db8f9a77b160d94a7e8625c3e0c6413b99e6",
     "victoria-hotel": "d3e7c5016145fdebe058fd79db554825b231782b27c084bced987a9cb78ef90e",
     "victoriabad": "1f4f0f552c9279fe54c2a18a377f7c5dcdd3fcef3e9e01e14f0c2f8ade800873",
     "vijzelbank": "6df90707ad1d1b2236db7fc9f78a19e59276dba5811ac0afdcebdf71aa27f3a7",

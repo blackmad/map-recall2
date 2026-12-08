@@ -9215,5 +9215,57 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "versteeg-bourbon-noord": {
+  "sourceHash": "a3e65f9ffcb70a85",
+  "buildVersion": 2,
+  "bytes": 77364,
+  "triangles": 4469,
+  "lod2": {
+   "sourceHash": "a3e65f9ffcb70a85",
+   "buildVersion": 6,
+   "bytes": 16144,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "versteeg-bourbon-zuid": {
+  "sourceHash": "35dee6f9c59aafc8",
+  "buildVersion": 2,
+  "bytes": 94056,
+  "triangles": 5927,
+  "lod2": {
+   "sourceHash": "35dee6f9c59aafc8",
+   "buildVersion": 6,
+   "bytes": 14080,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "versteeg-coligny-noord": {
+  "sourceHash": "874d56a7c60f728e",
+  "buildVersion": 2,
+  "bytes": 81748,
+  "triangles": 4860,
+  "lod2": {
+   "sourceHash": "874d56a7c60f728e",
+   "buildVersion": 6,
+   "bytes": 15368,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "versteeg-coligny-zuid": {
+  "sourceHash": "4881f5e0aad87c8f",
+  "buildVersion": 2,
+  "bytes": 70256,
+  "triangles": 4063,
+  "lod2": {
+   "sourceHash": "4881f5e0aad87c8f",
+   "buildVersion": 6,
+   "bytes": 15032,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

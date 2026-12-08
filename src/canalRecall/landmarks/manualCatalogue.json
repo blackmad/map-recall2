@@ -206046,5 +206046,1582 @@
     ]
    ]
   }
+ },
+ {
+  "id": "versteeg-bourbon-noord",
+  "name": "Versteeg housing, Charlotte de Bourbonstraat north",
+  "modelUrl": "./models/versteeg-bourbon-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012076198",
+   "NL.IMBAG.Pand.0363100012084366",
+   "NL.IMBAG.Pand.0363100012117110",
+   "NL.IMBAG.Pand.0363100012138349",
+   "NL.IMBAG.Pand.0363100012082858",
+   "NL.IMBAG.Pand.0363100012144818"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85789855,
+    52.38041974
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 74,
+   "widthMetres": 74.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.85789855,
+    52.38041974
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14865 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, G. Versteeg 1937), Charlotte de Bourbonstraat 2-30 with the head on the Willem de Zwijgerlaan (6 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 33 drawn panden of the complex into scripts/landmarks/versteeg-bourbon-noord-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/versteeg-bourbon-noord-brief.md and scripts/landmarks/versteeg-bourbon-noord-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6c5d52",
+   "frame": "#d6d6ce",
+   "red": "#8a2f2b",
+   "stone": "#9a9c98",
+   "concrete": "#c4c0b6",
+   "slate": "#4b4a48",
+   "ochre": "#6f6560",
+   "blue": "#8c918f",
+   "glass": "#3b4448",
+   "pink": "#d9dad2",
+   "bronze": "#4f4139"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (G. Versteeg, 1937): Charlotte de Bourbonstraat 2-30 with the head on the Willem de Zwijgerlaan (6 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a thin flat-roof overhang with a pale fascia, glazed stair bays with canted glass corners over red doors and concrete canopies, four-light and single windows in alternating short and long bays, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8590708,
+       52.3811126
+      ],
+      [
+       4.8589723,
+       52.3810529
+      ],
+      [
+       4.8589294,
+       52.3810251
+      ],
+      [
+       4.8589194,
+       52.3810309
+      ],
+      [
+       4.8588865,
+       52.3810096
+      ],
+      [
+       4.8588966,
+       52.3810038
+      ],
+      [
+       4.8589192,
+       52.3809907
+      ],
+      [
+       4.8589121,
+       52.3809771
+      ],
+      [
+       4.8589935,
+       52.38093
+      ],
+      [
+       4.85901,
+       52.3809407
+      ],
+      [
+       4.8590545,
+       52.3809696
+      ],
+      [
+       4.8590681,
+       52.3809784
+      ],
+      [
+       4.8590836,
+       52.3809884
+      ],
+      [
+       4.8591788,
+       52.3810501
+      ],
+      [
+       4.8592261,
+       52.3810808
+      ],
+      [
+       4.8593039,
+       52.3810358
+      ],
+      [
+       4.8593489,
+       52.3810649
+      ],
+      [
+       4.8591632,
+       52.3811724
+      ],
+      [
+       4.8590708,
+       52.3811126
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8589935,
+       52.38093
+      ],
+      [
+       4.8589121,
+       52.3809771
+      ],
+      [
+       4.8587806,
+       52.3808918
+      ],
+      [
+       4.858862,
+       52.3808448
+      ],
+      [
+       4.8589049,
+       52.3808726
+      ],
+      [
+       4.8589398,
+       52.3808952
+      ],
+      [
+       4.8589935,
+       52.38093
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.858862,
+       52.3808448
+      ],
+      [
+       4.8587806,
+       52.3808918
+      ],
+      [
+       4.8586493,
+       52.3808067
+      ],
+      [
+       4.8587307,
+       52.3807597
+      ],
+      [
+       4.8587895,
+       52.3807978
+      ],
+      [
+       4.8588282,
+       52.3808229
+      ],
+      [
+       4.858862,
+       52.3808448
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8587307,
+       52.3807597
+      ],
+      [
+       4.8586493,
+       52.3808067
+      ],
+      [
+       4.8585178,
+       52.3807215
+      ],
+      [
+       4.8585991,
+       52.3806744
+      ],
+      [
+       4.8586476,
+       52.3807058
+      ],
+      [
+       4.8587307,
+       52.3807597
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8585778,
+       52.3806607
+      ],
+      [
+       4.8585991,
+       52.3806744
+      ],
+      [
+       4.8585178,
+       52.3807215
+      ],
+      [
+       4.8583862,
+       52.3806362
+      ],
+      [
+       4.8584676,
+       52.3805892
+      ],
+      [
+       4.8584846,
+       52.3806002
+      ],
+      [
+       4.8585778,
+       52.3806607
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8584676,
+       52.3805892
+      ],
+      [
+       4.8583862,
+       52.3806362
+      ],
+      [
+       4.8582546,
+       52.3805509
+      ],
+      [
+       4.858336,
+       52.3805039
+      ],
+      [
+       4.8583755,
+       52.3805295
+      ],
+      [
+       4.8584676,
+       52.3805892
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "versteeg-bourbon-zuid",
+  "name": "Versteeg housing, Charlotte de Bourbonstraat south",
+  "modelUrl": "./models/versteeg-bourbon-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012066788",
+   "NL.IMBAG.Pand.0363100012078466",
+   "NL.IMBAG.Pand.0363100012096205",
+   "NL.IMBAG.Pand.0363100012137321",
+   "NL.IMBAG.Pand.0363100012070980",
+   "NL.IMBAG.Pand.0363100012078080",
+   "NL.IMBAG.Pand.0363100012073401",
+   "NL.IMBAG.Pand.0363100012094178",
+   "NL.IMBAG.Pand.0363100012142819",
+   "NL.IMBAG.Pand.0363100012067284"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85789855,
+    52.38041974
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 114.9,
+   "widthMetres": 53.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.85789855,
+    52.38041974
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14865 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, G. Versteeg 1937), Charlotte de Bourbonstraat 32-70, round the bend to the Bestevâerstraat (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 33 drawn panden of the complex into scripts/landmarks/versteeg-bourbon-zuid-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/versteeg-bourbon-zuid-brief.md and scripts/landmarks/versteeg-bourbon-zuid-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6c5d52",
+   "frame": "#d6d6ce",
+   "red": "#8a2f2b",
+   "stone": "#9a9c98",
+   "concrete": "#c4c0b6",
+   "slate": "#4b4a48",
+   "ochre": "#6f6560",
+   "blue": "#8c918f",
+   "glass": "#3b4448",
+   "pink": "#d9dad2",
+   "bronze": "#4f4139"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (G. Versteeg, 1937): Charlotte de Bourbonstraat 32-70, round the bend to the Bestevâerstraat (10 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a thin flat-roof overhang with a pale fascia, glazed stair bays with canted glass corners over red doors and concrete canopies, four-light and single windows in alternating short and long bays, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.858336,
+       52.3805039
+      ],
+      [
+       4.8582546,
+       52.3805509
+      ],
+      [
+       4.858123,
+       52.3804656
+      ],
+      [
+       4.8582044,
+       52.3804186
+      ],
+      [
+       4.8582625,
+       52.3804563
+      ],
+      [
+       4.8583038,
+       52.3804831
+      ],
+      [
+       4.858336,
+       52.3805039
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8582044,
+       52.3804186
+      ],
+      [
+       4.858123,
+       52.3804656
+      ],
+      [
+       4.8579812,
+       52.3803737
+      ],
+      [
+       4.8580625,
+       52.3803267
+      ],
+      [
+       4.8581133,
+       52.3803596
+      ],
+      [
+       4.8581561,
+       52.3803873
+      ],
+      [
+       4.8582044,
+       52.3804186
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8580321,
+       52.3803069
+      ],
+      [
+       4.8580626,
+       52.3803267
+      ],
+      [
+       4.8579812,
+       52.3803737
+      ],
+      [
+       4.8578595,
+       52.3802948
+      ],
+      [
+       4.8579409,
+       52.3802478
+      ],
+      [
+       4.8579813,
+       52.380274
+      ],
+      [
+       4.8580321,
+       52.3803069
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8579408,
+       52.3802478
+      ],
+      [
+       4.8578595,
+       52.3802948
+      ],
+      [
+       4.857728,
+       52.3802096
+      ],
+      [
+       4.8578094,
+       52.3801626
+      ],
+      [
+       4.8578525,
+       52.3801905
+      ],
+      [
+       4.8578925,
+       52.3802165
+      ],
+      [
+       4.8579408,
+       52.3802478
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8577763,
+       52.3801411
+      ],
+      [
+       4.8578094,
+       52.3801626
+      ],
+      [
+       4.857728,
+       52.3802096
+      ],
+      [
+       4.8575965,
+       52.3801244
+      ],
+      [
+       4.8576709,
+       52.3800814
+      ],
+      [
+       4.8576819,
+       52.3800829
+      ],
+      [
+       4.8576878,
+       52.3800837
+      ],
+      [
+       4.8576932,
+       52.3800873
+      ],
+      [
+       4.8577414,
+       52.3801185
+      ],
+      [
+       4.8577763,
+       52.3801411
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8576872,
+       52.3800687
+      ],
+      [
+       4.8576819,
+       52.3800829
+      ],
+      [
+       4.8576709,
+       52.3800814
+      ],
+      [
+       4.8575965,
+       52.3801244
+      ],
+      [
+       4.8575601,
+       52.3801008
+      ],
+      [
+       4.857605,
+       52.3799802
+      ],
+      [
+       4.8577145,
+       52.3799955
+      ],
+      [
+       4.8576964,
+       52.3800439
+      ],
+      [
+       4.8576872,
+       52.3800687
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8577268,
+       52.3799622
+      ],
+      [
+       4.8577145,
+       52.3799955
+      ],
+      [
+       4.857605,
+       52.3799802
+      ],
+      [
+       4.8576476,
+       52.3798658
+      ],
+      [
+       4.8577571,
+       52.3798811
+      ],
+      [
+       4.8577432,
+       52.3799183
+      ],
+      [
+       4.8577268,
+       52.3799622
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8577728,
+       52.3798389
+      ],
+      [
+       4.8577571,
+       52.3798811
+      ],
+      [
+       4.8576476,
+       52.3798658
+      ],
+      [
+       4.8576902,
+       52.3797516
+      ],
+      [
+       4.8577996,
+       52.3797669
+      ],
+      [
+       4.8577835,
+       52.3798102
+      ],
+      [
+       4.8577728,
+       52.3798389
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.857814,
+       52.3797283
+      ],
+      [
+       4.8577996,
+       52.3797669
+      ],
+      [
+       4.8576902,
+       52.3797516
+      ],
+      [
+       4.8577329,
+       52.3796369
+      ],
+      [
+       4.8578424,
+       52.3796522
+      ],
+      [
+       4.8578273,
+       52.3796926
+      ],
+      [
+       4.857814,
+       52.3797283
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8578587,
+       52.3796084
+      ],
+      [
+       4.8578424,
+       52.3796522
+      ],
+      [
+       4.8577329,
+       52.3796369
+      ],
+      [
+       4.857754,
+       52.3795803
+      ],
+      [
+       4.8577003,
+       52.3795726
+      ],
+      [
+       4.8577128,
+       52.3795385
+      ],
+      [
+       4.8577314,
+       52.3795412
+      ],
+      [
+       4.857741,
+       52.3795155
+      ],
+      [
+       4.8578857,
+       52.379536
+      ],
+      [
+       4.8578686,
+       52.3795819
+      ],
+      [
+       4.8578587,
+       52.3796084
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "versteeg-coligny-noord",
+  "name": "Versteeg housing, Louise de Colignystraat north",
+  "modelUrl": "./models/versteeg-coligny-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012112601",
+   "NL.IMBAG.Pand.0363100012147721",
+   "NL.IMBAG.Pand.0363100012139066",
+   "NL.IMBAG.Pand.0363100012117104",
+   "NL.IMBAG.Pand.0363100012089295",
+   "NL.IMBAG.Pand.0363100012096887"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85789855,
+    52.38041974
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 83.6,
+   "widthMetres": 85.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.85789855,
+    52.38041974
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14865 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, G. Versteeg 1937), Louise de Colignystraat 1-31 with the head on the Willem de Zwijgerlaan (6 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 33 drawn panden of the complex into scripts/landmarks/versteeg-coligny-noord-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/versteeg-coligny-noord-brief.md and scripts/landmarks/versteeg-coligny-noord-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6c5d52",
+   "frame": "#d6d6ce",
+   "red": "#8a2f2b",
+   "stone": "#9a9c98",
+   "concrete": "#c4c0b6",
+   "slate": "#4b4a48",
+   "ochre": "#6f6560",
+   "blue": "#8c918f",
+   "glass": "#3b4448",
+   "pink": "#d9dad2",
+   "bronze": "#4f4139"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (G. Versteeg, 1937): Louise de Colignystraat 1-31 with the head on the Willem de Zwijgerlaan (6 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a thin flat-roof overhang with a pale fascia, glazed stair bays with canted glass corners over red doors and concrete canopies, four-light and single windows in alternating short and long bays, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8586976,
+       52.3813282
+      ],
+      [
+       4.8586124,
+       52.381272
+      ],
+      [
+       4.8586029,
+       52.3812657
+      ],
+      [
+       4.8585824,
+       52.3812524
+      ],
+      [
+       4.8585271,
+       52.3812166
+      ],
+      [
+       4.8585129,
+       52.3812074
+      ],
+      [
+       4.8585935,
+       52.3811598
+      ],
+      [
+       4.858608,
+       52.381169
+      ],
+      [
+       4.8586371,
+       52.3811521
+      ],
+      [
+       4.8586475,
+       52.3811461
+      ],
+      [
+       4.8586803,
+       52.3811672
+      ],
+      [
+       4.8586799,
+       52.3811675
+      ],
+      [
+       4.8586703,
+       52.3811731
+      ],
+      [
+       4.8587128,
+       52.3812003
+      ],
+      [
+       4.8587138,
+       52.381201
+      ],
+      [
+       4.8588098,
+       52.3812633
+      ],
+      [
+       4.858857,
+       52.3812939
+      ],
+      [
+       4.8588942,
+       52.3812724
+      ],
+      [
+       4.8589312,
+       52.3812509
+      ],
+      [
+       4.8589761,
+       52.38128
+      ],
+      [
+       4.8587905,
+       52.3813874
+      ],
+      [
+       4.8587836,
+       52.381383
+      ],
+      [
+       4.8587023,
+       52.3813312
+      ],
+      [
+       4.8586976,
+       52.3813282
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8586371,
+       52.3811521
+      ],
+      [
+       4.858608,
+       52.381169
+      ],
+      [
+       4.8585935,
+       52.3811598
+      ],
+      [
+       4.8585129,
+       52.3812074
+      ],
+      [
+       4.8585129,
+       52.3812074
+      ],
+      [
+       4.8584005,
+       52.3811346
+      ],
+      [
+       4.8583813,
+       52.3811221
+      ],
+      [
+       4.8584907,
+       52.3810575
+      ],
+      [
+       4.8586371,
+       52.3811521
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8584907,
+       52.3810575
+      ],
+      [
+       4.8583813,
+       52.3811221
+      ],
+      [
+       4.8583648,
+       52.3811114
+      ],
+      [
+       4.8582654,
+       52.381047
+      ],
+      [
+       4.8582497,
+       52.3810368
+      ],
+      [
+       4.8583589,
+       52.3809724
+      ],
+      [
+       4.8584907,
+       52.3810575
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8583589,
+       52.3809724
+      ],
+      [
+       4.8582497,
+       52.3810368
+      ],
+      [
+       4.8582323,
+       52.3810256
+      ],
+      [
+       4.858126,
+       52.3809567
+      ],
+      [
+       4.8581006,
+       52.3809402
+      ],
+      [
+       4.8580059,
+       52.3808788
+      ],
+      [
+       4.8579865,
+       52.3808663
+      ],
+      [
+       4.8580953,
+       52.3808021
+      ],
+      [
+       4.8583589,
+       52.3809724
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8580953,
+       52.3808021
+      ],
+      [
+       4.8579865,
+       52.3808663
+      ],
+      [
+       4.8579695,
+       52.3808552
+      ],
+      [
+       4.8578707,
+       52.3807912
+      ],
+      [
+       4.857855,
+       52.380781
+      ],
+      [
+       4.8579635,
+       52.3807169
+      ],
+      [
+       4.8580953,
+       52.3808021
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8579635,
+       52.3807169
+      ],
+      [
+       4.857855,
+       52.380781
+      ],
+      [
+       4.857834,
+       52.3807674
+      ],
+      [
+       4.8577402,
+       52.3807066
+      ],
+      [
+       4.8577234,
+       52.3806957
+      ],
+      [
+       4.8578317,
+       52.3806318
+      ],
+      [
+       4.8579635,
+       52.3807169
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "versteeg-coligny-zuid",
+  "name": "Versteeg housing, Louise de Colignystraat south",
+  "modelUrl": "./models/versteeg-coligny-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012091228",
+   "NL.IMBAG.Pand.0363100012093401",
+   "NL.IMBAG.Pand.0363100012081650",
+   "NL.IMBAG.Pand.0363100012106200",
+   "NL.IMBAG.Pand.0363100012113381",
+   "NL.IMBAG.Pand.0363100012122410",
+   "NL.IMBAG.Pand.0363100012118261",
+   "NL.IMBAG.Pand.0363100012142366",
+   "NL.IMBAG.Pand.0363100012072406",
+   "NL.IMBAG.Pand.0363100012119960",
+   "NL.IMBAG.Pand.0363100012063129"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.85789855,
+    52.38041974
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 88.5,
+   "widthMetres": 58.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.85789855,
+    52.38041974
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14865 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, G. Versteeg 1937), Louise de Colignystraat 33-55 and the one-storey row Bestevâerstraat 222-230 (11 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 33 drawn panden of the complex into scripts/landmarks/versteeg-coligny-zuid-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/versteeg-coligny-zuid-brief.md and scripts/landmarks/versteeg-coligny-zuid-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.1
+  },
+  "bagYear": 1937,
+  "materialOverrides": {
+   "brick": "#6c5d52",
+   "frame": "#d6d6ce",
+   "red": "#8a2f2b",
+   "stone": "#9a9c98",
+   "concrete": "#c4c0b6",
+   "slate": "#4b4a48",
+   "ochre": "#6f6560",
+   "blue": "#8c918f",
+   "glass": "#3b4448",
+   "pink": "#d9dad2",
+   "bronze": "#4f4139"
+  },
+  "attribution": {
+   "title": "Bos en Lommer housing (G. Versteeg, 1937): Louise de Colignystraat 33-55 and the one-storey row Bestevâerstraat 222-230 (11 BAG panden)",
+   "author": "Map Recall",
+   "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a thin flat-roof overhang with a pale fascia, glazed stair bays with canted glass corners over red doors and concrete canopies, four-light and single windows in alternating short and long bays, access galleries on the court sides, a one-storey row under a pantile hipped roof. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8578317,
+       52.3806318
+      ],
+      [
+       4.8577234,
+       52.3806957
+      ],
+      [
+       4.8577072,
+       52.3806852
+      ],
+      [
+       4.8576061,
+       52.3806197
+      ],
+      [
+       4.8575918,
+       52.3806104
+      ],
+      [
+       4.8576998,
+       52.3805466
+      ],
+      [
+       4.8578317,
+       52.3806318
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8576998,
+       52.3805466
+      ],
+      [
+       4.8575918,
+       52.3806104
+      ],
+      [
+       4.8575729,
+       52.3805982
+      ],
+      [
+       4.8574745,
+       52.3805344
+      ],
+      [
+       4.8574602,
+       52.3805251
+      ],
+      [
+       4.857568,
+       52.3804615
+      ],
+      [
+       4.8576998,
+       52.3805466
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.857568,
+       52.3804615
+      ],
+      [
+       4.8574602,
+       52.3805251
+      ],
+      [
+       4.8574446,
+       52.380515
+      ],
+      [
+       4.8573428,
+       52.3804491
+      ],
+      [
+       4.8573286,
+       52.3804398
+      ],
+      [
+       4.8574362,
+       52.3803763
+      ],
+      [
+       4.857568,
+       52.3804615
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8574362,
+       52.3803763
+      ],
+      [
+       4.8573286,
+       52.3804398
+      ],
+      [
+       4.8573085,
+       52.3804268
+      ],
+      [
+       4.8572114,
+       52.3803639
+      ],
+      [
+       4.857197,
+       52.3803546
+      ],
+      [
+       4.8573044,
+       52.3802912
+      ],
+      [
+       4.8574362,
+       52.3803763
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8573044,
+       52.3802912
+      ],
+      [
+       4.857197,
+       52.3803546
+      ],
+      [
+       4.857179,
+       52.3803429
+      ],
+      [
+       4.8570798,
+       52.3802786
+      ],
+      [
+       4.8570655,
+       52.3802693
+      ],
+      [
+       4.8571726,
+       52.380206
+      ],
+      [
+       4.8573044,
+       52.3802912
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8570655,
+       52.3802693
+      ],
+      [
+       4.8570508,
+       52.3802598
+      ],
+      [
+       4.8570119,
+       52.3802345
+      ],
+      [
+       4.8569948,
+       52.3802234
+      ],
+      [
+       4.8570149,
+       52.3802118
+      ],
+      [
+       4.8570003,
+       52.3802024
+      ],
+      [
+       4.8570076,
+       52.3801981
+      ],
+      [
+       4.8570098,
+       52.3801968
+      ],
+      [
+       4.8570334,
+       52.3801832
+      ],
+      [
+       4.8570846,
+       52.3801537
+      ],
+      [
+       4.8570886,
+       52.3801563
+      ],
+      [
+       4.8570924,
+       52.3801542
+      ],
+      [
+       4.8571125,
+       52.3801672
+      ],
+      [
+       4.8571381,
+       52.3801838
+      ],
+      [
+       4.8571726,
+       52.380206
+      ],
+      [
+       4.8570655,
+       52.3802693
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8571157,
+       52.3801535
+      ],
+      [
+       4.8571253,
+       52.3801597
+      ],
+      [
+       4.8571125,
+       52.3801672
+      ],
+      [
+       4.8570924,
+       52.3801542
+      ],
+      [
+       4.8570886,
+       52.3801563
+      ],
+      [
+       4.8570846,
+       52.3801537
+      ],
+      [
+       4.8570334,
+       52.3801832
+      ],
+      [
+       4.856999,
+       52.3801609
+      ],
+      [
+       4.8569813,
+       52.3801494
+      ],
+      [
+       4.8569809,
+       52.3801491
+      ],
+      [
+       4.8569782,
+       52.3801473
+      ],
+      [
+       4.8569853,
+       52.3801433
+      ],
+      [
+       4.85702,
+       52.3801233
+      ],
+      [
+       4.8570303,
+       52.3801173
+      ],
+      [
+       4.8570762,
+       52.3800909
+      ],
+      [
+       4.8571354,
+       52.3801294
+      ],
+      [
+       4.8571053,
+       52.3801468
+      ],
+      [
+       4.8571157,
+       52.3801535
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8571354,
+       52.3801294
+      ],
+      [
+       4.8570762,
+       52.3800909
+      ],
+      [
+       4.8571166,
+       52.3800676
+      ],
+      [
+       4.8571276,
+       52.3800613
+      ],
+      [
+       4.8571666,
+       52.3800389
+      ],
+      [
+       4.8572258,
+       52.3800774
+      ],
+      [
+       4.8571354,
+       52.3801294
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8572258,
+       52.3800774
+      ],
+      [
+       4.8571666,
+       52.3800389
+      ],
+      [
+       4.857206,
+       52.3800162
+      ],
+      [
+       4.857217,
+       52.3800098
+      ],
+      [
+       4.857257,
+       52.3799868
+      ],
+      [
+       4.8573162,
+       52.3800253
+      ],
+      [
+       4.8572258,
+       52.3800774
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8573162,
+       52.3800253
+      ],
+      [
+       4.857257,
+       52.3799868
+      ],
+      [
+       4.8572963,
+       52.3799641
+      ],
+      [
+       4.857307,
+       52.379958
+      ],
+      [
+       4.8573472,
+       52.3799349
+      ],
+      [
+       4.8574064,
+       52.3799734
+      ],
+      [
+       4.8574058,
+       52.3799737
+      ],
+      [
+       4.8573162,
+       52.3800253
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8574064,
+       52.3799734
+      ],
+      [
+       4.8573472,
+       52.3799349
+      ],
+      [
+       4.8573923,
+       52.3799089
+      ],
+      [
+       4.857404,
+       52.3799022
+      ],
+      [
+       4.8574103,
+       52.3798985
+      ],
+      [
+       4.8574157,
+       52.379902
+      ],
+      [
+       4.8574661,
+       52.3799348
+      ],
+      [
+       4.8574695,
+       52.379937
+      ],
+      [
+       4.8574064,
+       52.3799734
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

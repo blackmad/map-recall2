@@ -1,0 +1,32 @@
+{
+ "id": "versteeg-bourbon-zuid",
+ "name": "Versteeg housing, Charlotte de Bourbonstraat south",
+ "heightMetres": 15,
+ "bagYear": 1937,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14865 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, G. Versteeg 1937), Charlotte de Bourbonstraat 32-70, round the bend to the Bestevâerstraat (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 33 drawn panden of the complex into scripts/landmarks/versteeg-bourbon-zuid-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/versteeg-bourbon-zuid-brief.md and scripts/landmarks/versteeg-bourbon-zuid-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6c5d52",
+  "frame": "#d6d6ce",
+  "red": "#8a2f2b",
+  "stone": "#9a9c98",
+  "concrete": "#c4c0b6",
+  "slate": "#4b4a48",
+  "ochre": "#6f6560",
+  "blue": "#8c918f",
+  "glass": "#3b4448",
+  "pink": "#d9dad2",
+  "bronze": "#4f4139"
+ },
+ "attribution": {
+  "title": "Bos en Lommer housing (G. Versteeg, 1937): Charlotte de Bourbonstraat 32-70, round the bend to the Bestevâerstraat (10 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a thin flat-roof overhang with a pale fascia, glazed stair bays with canted glass corners over red doors and concrete canopies, four-light and single windows in alternating short and long bays, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
