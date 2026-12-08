@@ -1,5 +1,5 @@
 {
-  "toolchain": "111e01773dab8c9113bd93a6fa1621562fe16d9b0baf92e4ec238cfdbcb344c6",
+  "toolchain": "99793c22a7d2772072addce6de81b0474573959c61c94485f0c11657d20ce16a",
   "models": {
     "abn-amro-hoofdkantoor": "ca9d78e6e367c430ab2df8b2050523945f373370c7d2a2cc08df00c2d0639762",
     "academie-theater-dans": "2395c3b35265d36e0accec4a0fa8f909730457b256f9346512dc791d346c08dc",
@@ -420,6 +420,8 @@
     "melkweg": "d01e12277f4fc89f0c3f33f6a48af04e8d9a4f2f4c3a5ea5fa43e64d5bd3b677",
     "mercatorplein-noordtoren": "6304402b63e35360eed1373cff17c669097f98db0d88f7eb780064570fc8eff8",
     "mercatorplein-zuidtoren": "c93386885914d80939bb007fefb6aa68cd0dcf366ae3d97137600eeb12e33f8e",
+    "merkelbach-coligny": "f2174190820ca3a21696eec9efe18469777a384a87023775a3a7d1a673dd43d5",
+    "merkelbach-stolberg": "941418125be189dbfe1e05d5d0ff266d9e572ebbc42ecc76ebe5acf4a104e599",
     "metz-keizersgracht-455": "26b5021b46c3ea33b16d26721aabc56aa5f31be2e4aec811cc4ac0f43b09b1c0",
     "micropia-ledenlokalen": "1fa3c06bd979ff8324dfec7279906a3e29528b4c57f55a6a07416d3b648c9a82",
     "midwest": "8b4926d5a4012e3d48ba6c52c0ac61aa39cc558d80ef3bbe5756ce19333a6275",

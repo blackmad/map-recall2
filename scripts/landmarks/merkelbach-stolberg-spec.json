@@ -1,0 +1,62 @@
+{
+ "id": "merkelbach-stolberg",
+ "name": "Merkelbach & Karsten housing, Juliana van Stolbergstraat",
+ "heightMetres": 15,
+ "bagYear": 1937,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14864 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, B. Merkelbach and J.F. Karsten 1937), Juliana van Stolbergstraat 1-51 with the head, Willem de Zwijgerlaan 331 (6 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 15 panden of the complex into scripts/landmarks/merkelbach-stolberg-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/merkelbach-stolberg-brief.md and scripts/landmarks/merkelbach-stolberg-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6f6152",
+  "frame": "#d6d8d0",
+  "concrete": "#c2c4bc",
+  "stone": "#9a9d98",
+  "green": "#c9cbc4",
+  "bronze": "#5a4e46",
+  "pink": "#d4d6ce",
+  "slate": "#4b4a48",
+  "ochre": "#5f5852",
+  "blue": "#8c918f",
+  "glass": "#3b4448",
+  "dark": "#2a2826"
+ },
+ "attribution": {
+  "title": "Bos en Lommer housing (B. Merkelbach and J.F. Karsten, 1937): Juliana van Stolbergstraat 1-51 with the head, Willem de Zwijgerlaan 331 (6 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown brick under a deep flat eaves with a pale fascia, wide four-light windows in pale concrete surrounds with grey grille rails, portieken with pale doors and stair landing lights, balconies on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ },
+ "throughPassages": [
+  {
+   "axisBearing": 313.8,
+   "corridor": [
+    [
+     50.18,
+     -88.05
+    ],
+    [
+     43.95,
+     -81.55
+    ],
+    [
+     54.4,
+     -71.54
+    ],
+    [
+     60.63,
+     -78.04
+    ]
+   ],
+   "evidence": "the gateway under the head on the Juliana van Stolbergstraat runs open through to the court with a row of round columns (mk-h-sto w01-314, 2025_09_26_07_41_39_00209, and w02-134, _00197, Gemeente Amsterdam panoramas, CC BY 4.0)"
+  }
+ ],
+ "extraSuppressOsmIds": [
+  "passage:NL.IMBAG.Pand.0363100012134030:0",
+  "passage:NL.IMBAG.Pand.0363100012134030:1",
+  "passage:NL.IMBAG.Pand.0363100012134030:2"
+ ]
+}

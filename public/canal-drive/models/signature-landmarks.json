@@ -246446,6 +246446,945 @@
         "triangles": 600,
         "cap": 600
       }
+    },
+    "merkelbach-coligny": {
+      "id": "merkelbach-coligny",
+      "name": "Merkelbach & Karsten housing, Louise de Colignystraat",
+      "modelUrl": "./models/merkelbach-coligny.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012076322",
+        "NL.IMBAG.Pand.0363100012106999",
+        "NL.IMBAG.Pand.0363100012082177",
+        "NL.IMBAG.Pand.0363100012062570",
+        "NL.IMBAG.Pand.0363100012104169",
+        "NL.IMBAG.Pand.0363100012132484",
+        "NL.IMBAG.Pand.0363100012146079",
+        "NL.IMBAG.Pand.0363100012105804",
+        "NL.IMBAG.Pand.0363100012102139",
+        "passage:NL.IMBAG.Pand.0363100012076322:0",
+        "passage:NL.IMBAG.Pand.0363100012076322:1",
+        "passage:NL.IMBAG.Pand.0363100012076322:2"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8571968,
+          52.3809743
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 131.3,
+        "widthMetres": 156.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.8571968,
+          52.3809743
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14864 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, B. Merkelbach and J.F. Karsten 1937), Louise de Colignystraat 2-54 with the head on the Willem de Zwijgerlaan and the one-storey row Bestevaerstraat 232-238 (9 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 15 panden of the complex into scripts/landmarks/merkelbach-coligny-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/merkelbach-coligny-brief.md and scripts/landmarks/merkelbach-coligny-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.1
+      },
+      "bagYear": 1937,
+      "materialOverrides": {
+        "brick": "#6f6152",
+        "frame": "#d6d8d0",
+        "concrete": "#c2c4bc",
+        "stone": "#9a9d98",
+        "green": "#c9cbc4",
+        "bronze": "#5a4e46",
+        "pink": "#d4d6ce",
+        "slate": "#4b4a48",
+        "ochre": "#5f5852",
+        "blue": "#8c918f",
+        "glass": "#3b4448",
+        "dark": "#2a2826"
+      },
+      "attribution": {
+        "title": "Bos en Lommer housing (B. Merkelbach and J.F. Karsten, 1937): Louise de Colignystraat 2-54 with the head on the Willem de Zwijgerlaan and the one-storey row Bestevaerstraat 232-238 (9 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown brick under a deep flat eaves with a pale fascia, wide four-light windows in pale concrete surrounds with grey grille rails, portieken with pale doors and stair landing lights, balconies on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8583193,
+                52.3815466
+              ],
+              [
+                4.8582331,
+                52.3814906
+              ],
+              [
+                4.8582238,
+                52.3814846
+              ],
+              [
+                4.8581829,
+                52.3814581
+              ],
+              [
+                4.8581531,
+                52.3814387
+              ],
+              [
+                4.8581371,
+                52.381448
+              ],
+              [
+                4.8580991,
+                52.3814233
+              ],
+              [
+                4.8581151,
+                52.3814141
+              ],
+              [
+                4.8580027,
+                52.3813411
+              ],
+              [
+                4.8581144,
+                52.3812767
+              ],
+              [
+                4.858158,
+                52.381305
+              ],
+              [
+                4.8583355,
+                52.3814201
+              ],
+              [
+                4.858431,
+                52.3814821
+              ],
+              [
+                4.8584782,
+                52.3815127
+              ],
+              [
+                4.8585563,
+                52.3814677
+              ],
+              [
+                4.858601,
+                52.3814967
+              ],
+              [
+                4.8584113,
+                52.3816062
+              ],
+              [
+                4.8584006,
+                52.3815993
+              ],
+              [
+                4.8583476,
+                52.3815649
+              ],
+              [
+                4.8583193,
+                52.3815466
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8581144,
+                52.3812767
+              ],
+              [
+                4.8580027,
+                52.3813411
+              ],
+              [
+                4.8578904,
+                52.3812682
+              ],
+              [
+                4.8578744,
+                52.3812775
+              ],
+              [
+                4.8578361,
+                52.3812526
+              ],
+              [
+                4.8578522,
+                52.3812434
+              ],
+              [
+                4.8577396,
+                52.3811704
+              ],
+              [
+                4.8578513,
+                52.3811059
+              ],
+              [
+                4.8581144,
+                52.3812767
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8578513,
+                52.3811059
+              ],
+              [
+                4.8577396,
+                52.3811704
+              ],
+              [
+                4.8576273,
+                52.3810975
+              ],
+              [
+                4.8576112,
+                52.3811067
+              ],
+              [
+                4.8575732,
+                52.3810821
+              ],
+              [
+                4.8575893,
+                52.3810728
+              ],
+              [
+                4.8574767,
+                52.3809997
+              ],
+              [
+                4.8575884,
+                52.3809353
+              ],
+              [
+                4.8578513,
+                52.3811059
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8575884,
+                52.3809353
+              ],
+              [
+                4.8574767,
+                52.3809997
+              ],
+              [
+                4.8573645,
+                52.3809269
+              ],
+              [
+                4.8573484,
+                52.3809362
+              ],
+              [
+                4.8573102,
+                52.3809113
+              ],
+              [
+                4.8573262,
+                52.3809021
+              ],
+              [
+                4.8572138,
+                52.3808291
+              ],
+              [
+                4.8573255,
+                52.3807647
+              ],
+              [
+                4.8575884,
+                52.3809353
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8573255,
+                52.3807647
+              ],
+              [
+                4.8572138,
+                52.3808291
+              ],
+              [
+                4.8571013,
+                52.3807561
+              ],
+              [
+                4.8570853,
+                52.3807654
+              ],
+              [
+                4.8570474,
+                52.3807408
+              ],
+              [
+                4.8570634,
+                52.3807315
+              ],
+              [
+                4.8569507,
+                52.3806584
+              ],
+              [
+                4.8570624,
+                52.3805939
+              ],
+              [
+                4.8573255,
+                52.3807647
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8570624,
+                52.3805939
+              ],
+              [
+                4.8569507,
+                52.3806584
+              ],
+              [
+                4.8568385,
+                52.3805856
+              ],
+              [
+                4.8568225,
+                52.3805948
+              ],
+              [
+                4.8567842,
+                52.38057
+              ],
+              [
+                4.8568002,
+                52.3805607
+              ],
+              [
+                4.8567132,
+                52.3805042
+              ],
+              [
+                4.856688,
+                52.3804879
+              ],
+              [
+                4.8566852,
+                52.3804861
+              ],
+              [
+                4.8567434,
+                52.3804524
+              ],
+              [
+                4.8567972,
+                52.3804218
+              ],
+              [
+                4.8568439,
+                52.3804521
+              ],
+              [
+                4.8570624,
+                52.3805939
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.856688,
+                52.3804879
+              ],
+              [
+                4.8566522,
+                52.3805086
+              ],
+              [
+                4.8565972,
+                52.3804729
+              ],
+              [
+                4.8566912,
+                52.3804186
+              ],
+              [
+                4.8567434,
+                52.3804524
+              ],
+              [
+                4.8566852,
+                52.3804861
+              ],
+              [
+                4.856688,
+                52.3804879
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8565126,
+                52.3805217
+              ],
+              [
+                4.8565972,
+                52.3804729
+              ],
+              [
+                4.8566522,
+                52.3805086
+              ],
+              [
+                4.8566151,
+                52.38053
+              ],
+              [
+                4.8566237,
+                52.3805355
+              ],
+              [
+                4.8565762,
+                52.3805629
+              ],
+              [
+                4.8565591,
+                52.3805729
+              ],
+              [
+                4.8565118,
+                52.3806001
+              ],
+              [
+                4.8565032,
+                52.3805946
+              ],
+              [
+                4.8564662,
+                52.380616
+              ],
+              [
+                4.8564111,
+                52.3805803
+              ],
+              [
+                4.8564954,
+                52.3805316
+              ],
+              [
+                4.8565126,
+                52.3805217
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.85643,
+                52.3806369
+              ],
+              [
+                4.8564272,
+                52.380635
+              ],
+              [
+                4.8563694,
+                52.3806684
+              ],
+              [
+                4.8563172,
+                52.3806346
+              ],
+              [
+                4.8564111,
+                52.3805803
+              ],
+              [
+                4.8564662,
+                52.380616
+              ],
+              [
+                4.85643,
+                52.3806369
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -60.40597915649414,
+          -9.53674295089968e-9,
+          -70.31698608398438
+        ],
+        "max": [
+          96.09178924560547,
+          14.234999656677246,
+          61.904178619384766
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8571968,
+          52.3809743
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 156.4977684020996,
+        "heightMetres": 14.234999666213989,
+        "depthMetres": 132.22116470336914,
+        "depthCoverage": 0.8464863297270753
+      },
+      "triangles": 25883,
+      "bytes": 351512,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ce1a675b1b820aec",
+        "buildVersion": 2,
+        "bytes": 133472,
+        "triangles": 8600
+      },
+      "lod2": {
+        "sourceHash": "ce1a675b1b820aec",
+        "buildVersion": 6,
+        "bytes": 16444,
+        "triangles": 590,
+        "cap": 600
+      }
+    },
+    "merkelbach-stolberg": {
+      "id": "merkelbach-stolberg",
+      "name": "Merkelbach & Karsten housing, Juliana van Stolbergstraat",
+      "modelUrl": "./models/merkelbach-stolberg.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012134030",
+        "NL.IMBAG.Pand.0363100012071307",
+        "NL.IMBAG.Pand.0363100012112759",
+        "NL.IMBAG.Pand.0363100012116278",
+        "NL.IMBAG.Pand.0363100012148523",
+        "NL.IMBAG.Pand.0363100012130738",
+        "passage:NL.IMBAG.Pand.0363100012134030:0",
+        "passage:NL.IMBAG.Pand.0363100012134030:1",
+        "passage:NL.IMBAG.Pand.0363100012134030:2"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8571968,
+          52.3809743
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 131,
+        "widthMetres": 131.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.8571968,
+          52.3809743
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14864 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, B. Merkelbach and J.F. Karsten 1937), Juliana van Stolbergstraat 1-51 with the head, Willem de Zwijgerlaan 331 (6 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 15 panden of the complex into scripts/landmarks/merkelbach-stolberg-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/merkelbach-stolberg-brief.md and scripts/landmarks/merkelbach-stolberg-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.1
+      },
+      "bagYear": 1937,
+      "materialOverrides": {
+        "brick": "#6f6152",
+        "frame": "#d6d8d0",
+        "concrete": "#c2c4bc",
+        "stone": "#9a9d98",
+        "green": "#c9cbc4",
+        "bronze": "#5a4e46",
+        "pink": "#d4d6ce",
+        "slate": "#4b4a48",
+        "ochre": "#5f5852",
+        "blue": "#8c918f",
+        "glass": "#3b4448",
+        "dark": "#2a2826"
+      },
+      "attribution": {
+        "title": "Bos en Lommer housing (B. Merkelbach and J.F. Karsten, 1937): Juliana van Stolbergstraat 1-51 with the head, Willem de Zwijgerlaan 331 (6 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of brown brick under a deep flat eaves with a pale fascia, wide four-light windows in pale concrete surrounds with grey grille rails, portieken with pale doors and stair landing lights, balconies on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8579503,
+                52.3817596
+              ],
+              [
+                4.8579415,
+                52.3817538
+              ],
+              [
+                4.857855,
+                52.3816979
+              ],
+              [
+                4.8576336,
+                52.3815542
+              ],
+              [
+                4.8577451,
+                52.3814898
+              ],
+              [
+                4.8578575,
+                52.3815627
+              ],
+              [
+                4.8578735,
+                52.3815534
+              ],
+              [
+                4.8579115,
+                52.3815781
+              ],
+              [
+                4.8578955,
+                52.3815873
+              ],
+              [
+                4.8579252,
+                52.3816065
+              ],
+              [
+                4.8579666,
+                52.3816334
+              ],
+              [
+                4.8580618,
+                52.3816951
+              ],
+              [
+                4.8581092,
+                52.3817259
+              ],
+              [
+                4.8581867,
+                52.3816811
+              ],
+              [
+                4.8582314,
+                52.3817101
+              ],
+              [
+                4.8580424,
+                52.3818193
+              ],
+              [
+                4.8579503,
+                52.3817596
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8577451,
+                52.3814898
+              ],
+              [
+                4.8576336,
+                52.3815542
+              ],
+              [
+                4.8573703,
+                52.3813835
+              ],
+              [
+                4.8574819,
+                52.3813191
+              ],
+              [
+                4.8575944,
+                52.3813921
+              ],
+              [
+                4.8576105,
+                52.3813828
+              ],
+              [
+                4.8576488,
+                52.3814077
+              ],
+              [
+                4.8576327,
+                52.3814169
+              ],
+              [
+                4.8577451,
+                52.3814898
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8574819,
+                52.3813191
+              ],
+              [
+                4.8573703,
+                52.3813835
+              ],
+              [
+                4.8573497,
+                52.38137
+              ],
+              [
+                4.8571073,
+                52.3812129
+              ],
+              [
+                4.8572189,
+                52.3811485
+              ],
+              [
+                4.8573315,
+                52.3812215
+              ],
+              [
+                4.8573475,
+                52.3812123
+              ],
+              [
+                4.8573855,
+                52.3812369
+              ],
+              [
+                4.8573695,
+                52.3812462
+              ],
+              [
+                4.8574819,
+                52.3813191
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8572189,
+                52.3811485
+              ],
+              [
+                4.8571073,
+                52.3812129
+              ],
+              [
+                4.8568443,
+                52.3810423
+              ],
+              [
+                4.8569559,
+                52.3809779
+              ],
+              [
+                4.8570683,
+                52.3810508
+              ],
+              [
+                4.8570843,
+                52.3810416
+              ],
+              [
+                4.8571226,
+                52.3810664
+              ],
+              [
+                4.8571066,
+                52.3810757
+              ],
+              [
+                4.8572189,
+                52.3811485
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8569559,
+                52.3809779
+              ],
+              [
+                4.8568443,
+                52.3810423
+              ],
+              [
+                4.8565811,
+                52.3808716
+              ],
+              [
+                4.8566927,
+                52.3808072
+              ],
+              [
+                4.8568054,
+                52.3808804
+              ],
+              [
+                4.8568215,
+                52.3808711
+              ],
+              [
+                4.8568593,
+                52.3808957
+              ],
+              [
+                4.8568433,
+                52.3809049
+              ],
+              [
+                4.8569559,
+                52.3809779
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8566927,
+                52.3808072
+              ],
+              [
+                4.8565811,
+                52.3808716
+              ],
+              [
+                4.8563158,
+                52.3806995
+              ],
+              [
+                4.8563694,
+                52.3806684
+              ],
+              [
+                4.8564272,
+                52.380635
+              ],
+              [
+                4.85643,
+                52.3806369
+              ],
+              [
+                4.8564552,
+                52.3806532
+              ],
+              [
+                4.8565422,
+                52.3807096
+              ],
+              [
+                4.8565582,
+                52.3807004
+              ],
+              [
+                4.8565964,
+                52.3807252
+              ],
+              [
+                4.8565805,
+                52.3807345
+              ],
+              [
+                4.8566927,
+                52.3808072
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -60.82658004760742,
+          -9.53674295089968e-9,
+          -94.21742248535156
+        ],
+        "max": [
+          71.04399871826172,
+          14.20199966430664,
+          37.97844696044922
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8571968,
+          52.3809743
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 132.19586944580078,
+        "heightMetres": 14.201999673843384,
+        "depthMetres": 131.87057876586914,
+        "depthCoverage": 1.0043456113165965
+      },
+      "triangles": 24505,
+      "bytes": 333648,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a511943aaa4d4997",
+        "buildVersion": 2,
+        "bytes": 128340,
+        "triangles": 8305
+      },
+      "lod2": {
+        "sourceHash": "a511943aaa4d4997",
+        "buildVersion": 6,
+        "bytes": 16068,
+        "triangles": 583,
+        "cap": 600
+      }
     }
   }
 }

@@ -9384,5 +9384,31 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "merkelbach-coligny": {
+  "sourceHash": "ce1a675b1b820aec",
+  "buildVersion": 2,
+  "bytes": 133472,
+  "triangles": 8600,
+  "lod2": {
+   "sourceHash": "ce1a675b1b820aec",
+   "buildVersion": 6,
+   "bytes": 16444,
+   "triangles": 590,
+   "cap": 600
+  }
+ },
+ "merkelbach-stolberg": {
+  "sourceHash": "a511943aaa4d4997",
+  "buildVersion": 2,
+  "bytes": 128340,
+  "triangles": 8305,
+  "lod2": {
+   "sourceHash": "a511943aaa4d4997",
+   "buildVersion": 6,
+   "bytes": 16068,
+   "triangles": 583,
+   "cap": 600
+  }
  }
 }
