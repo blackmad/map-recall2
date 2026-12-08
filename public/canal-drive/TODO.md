@@ -413,7 +413,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Peters 10203 follow-ups: the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
-  - PAUSED 2026-12-08 after round 32 at the user's request. integrate/20261206 is not pushed: the integrating session merges it with 3988d2b260 and the Centrum lane, rebuilds, runs the full gate and updates main. Next: round 33 (new complexes), then gap-fix round 34.
+  - Rounds since 2026-12-08 stay on integrate/20261206 for the periodic integration to main (another session integrates). Round 33 done (Roodenburgh, Zaanhof); next: gap-fix round 34, then new complexes.
+  - roodenburgh-legmeerstraat-*: pointed portiek arches drawn square-shouldered; the set-back attic loggia under the corner wings' eaves; the mansard foot is painted on 3DBAG's vertical wall, not sloped; brick a shade light in game; court sides inferred.
+  - kuipers-zaanhof-*: gateway arch 5.0 m against 5.6 m in the crop (3DBAG gate wall too narrow); gable finial and gable lights; two court window columns on zuid held (3DBAG wall on two planes a few cm apart); the dormer over the Oostzaanstraat head held (hip behind); court sides inferred.
   - merkelbach-*: court fronts inferred (no photo), grilles flat slabs, glazed stair walls without mullion depth.
   - epen-havikslaan/-zwaluwstraat: the round-arched Leeuwerikstraat gateway (hidden by a bush in every 2025 crop); door lozenge lights and hinges; the court-side white overhang, back-houses and balconies; the yellow shop sign; chimneys brown in the photos though the register says ochre.
   - Facade-tile radius: watch `check:canal (rest)` for facadeTiles.test.ts after round 31's `finishTiles` change; a recurrence means the V8 box-sharing guess is wrong (the message now prints every radius).
@@ -431,7 +433,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - dunnebier-* follow-ups: eaves stepping round each chimney; gate scrollwork; three-pane top lights; court balconies; court elevations inferred.
   - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.
   - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat-side oriels; café lettering.
-  - Next, by ranked list (unmodelled, checked 2026-12-08): Roodenburgh Theophile de Bockstraat 10024, Gratama Apollolaan 10365, Kuipers Zaanhof 14344, Van der Mey Orteliusstraat 14927, Staal-Kropholler Hoofdweg 14935/14936; large: Boeyinga Vogeldorp 14000 (266 pands), Kramer Haarlemmerweg 14861/14862.
+  - Next, by ranked list (unmodelled, checked 2026-12-08): Gratama Apollolaan 10365, Van der Mey Orteliusstraat 14927, Staal-Kropholler Hoofdweg 14935/14936; large: Boeyinga Vogeldorp 14000 (266 pands), Kramer Haarlemmerweg 14861/14862.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the shop lettering is missing.
 - **hoofdweg-wijdeveld:** better in-game frames of the no. 397 bay and the row ends are still owed (round 31 drew them; its poses missed).
