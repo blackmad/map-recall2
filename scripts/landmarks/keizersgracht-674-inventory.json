@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-674",
+ "pand": "0363100012179308",
+ "brief": "scripts/landmarks/keizersgracht-674-brief.md",
+ "signature": [
+  "k674-sandstone-portico-balcony",
+  "k674-triglyph-attic",
+  "k674-double-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-192",
+   "bearing": 192,
+   "lengthM": 14.9,
+   "centre": [
+    4.893512,
+    52.363213
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 14.2,
+   "centre": [
+    4.8935955,
+    52.36346
+   ],
+   "evidence": "photo",
+   "panoId": "20241203_0939_Track10-1_Sphere_00049",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k674-sandstone-portico-balcony",
+     "kind": "colonnade",
+     "where": "Keizersgracht 674 central bay",
+     "approxSizeM": [
+      4.2,
+      8.5
+     ],
+     "plan": "modelled",
+     "how": "Sandstone pilastered doorway with radial spoked fanlight, deep projecting balcony slab and solid sandstone balustrade",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00049",
+     "note": "RM 2696 Adriaan Dortsman 1671 sandstone facade"
+    },
+    {
+     "id": "k674-triglyph-attic",
+     "kind": "relief",
+     "where": "Keizersgracht 674 entablature and attic",
+     "approxSizeM": [
+      14.2,
+      3
+     ],
+     "plan": "modelled",
+     "how": "Classical triglyph frieze, deep crowning cornice, and sandstone attic balustrade parapet",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00049",
+     "note": "RM 2696 triglyph frieze & attic"
+    },
+    {
+     "id": "k674-double-stoop",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 674 entrance stoop",
+     "approxSizeM": [
+      4.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "how": "Sandstone stoop landing with dark iron railings and flanking wall lanterns",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00049",
+     "note": "Entrance stoop and lanterns"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

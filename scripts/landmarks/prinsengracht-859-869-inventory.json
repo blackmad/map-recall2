@@ -1,0 +1,159 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-859-869",
+ "pand": "0363100012167563",
+ "brief": "scripts/landmarks/prinsengracht-859-869-brief.md",
+ "signature": [
+  "p859-hofje-wings",
+  "p859-twelve-pane-sashes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 35.3,
+   "centre": [
+    4.8903765,
+    52.362782
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02586",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 35.2,
+   "centre": [
+    4.889925,
+    52.3628435
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00179",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 32,
+   "centre": [
+    4.8899925,
+    52.3628195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02591",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 31.9,
+   "centre": [
+    4.8903,
+    52.362777
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02595",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 21.5,
+   "centre": [
+    4.8901966,
+    52.3629385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-13",
+   "bearing": 13,
+   "lengthM": 21.5,
+   "centre": [
+    4.8902115,
+    52.3629815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00339",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p859-hofje-wings",
+     "kind": "other",
+     "where": "Prinsengracht 859-869 courtyard wings and street bays",
+     "approxSizeM": [
+      21.5,
+      7.5
+     ],
+     "plan": "modelled",
+     "how": "Low 2-storey brown-brick hofje wings around central courtyard with paired doors and slate/pantile pitched roofs",
+     "seenIn": "recording_2025-06-16_06-21-55_00339",
+     "note": "RM 4431 1648 courtyard row"
+    }
+   ]
+  },
+  {
+   "tag": "w07-13",
+   "bearing": 13,
+   "lengthM": 5.1,
+   "centre": [
+    4.8900165,
+    52.362993
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00341",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p859-twelve-pane-sashes",
+     "kind": "window-shape",
+     "where": "Prinsengracht 859-869 street and courtyard windows",
+     "approxSizeM": [
+      1.1,
+      2.1
+     ],
+     "plan": "modelled",
+     "how": "White 12-pane sash windows (`SASH(3)`) with basement grilles",
+     "seenIn": "recording_2025-06-16_06-21-55_00341",
+     "note": "Traditional multi-pane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w08-13",
+   "bearing": 13,
+   "lengthM": 5,
+   "centre": [
+    4.890396,
+    52.362942
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00336",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

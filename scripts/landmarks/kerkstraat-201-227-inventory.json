@@ -1,0 +1,242 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-201-227",
+ "pand": "0363100012175649",
+ "brief": "scripts/landmarks/kerkstraat-201-227-brief.md",
+ "signature": [
+  "k211-arcade-eaves",
+  "k207-bay-balconies",
+  "k221-ionic-carriage-portal",
+  "k217-neck-gable",
+  "k201-puntgevel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 41,
+   "centre": [
+    4.890763,
+    52.363163
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_002411",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "k201-puntgevel",
+     "kind": "gable-stone",
+     "where": "Kerkstraat 201 top gable",
+     "approxSizeM": [
+      2.2,
+      3
+     ],
+     "plan": "modelled",
+     "how": "Charcoal brick front with white puntgevel coping and shopfront",
+     "seenIn": "TMX7316010203-002542_pano_0000_002411",
+     "note": "RM 2851 puntgevel"
+    },
+    {
+     "id": "k203-blue-brick",
+     "kind": "other",
+     "where": "Kerkstraat 203 street front",
+     "approxSizeM": [
+      4.6,
+      13
+     ],
+     "plan": "modelled",
+     "how": "Slate-blue brick upper wall over cream ground fascia and cornice",
+     "seenIn": "TMX7316010203-002542_pano_0000_002411",
+     "note": "Two-bay slate-blue facade"
+    },
+    {
+     "id": "k207-bay-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Kerkstraat 207-209 upper storeys",
+     "approxSizeM": [
+      9.9,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "Twin projecting dark-framed glazed bay balconies and roof terrace parapet",
+     "seenIn": "TMX7316010203-002542_pano_0000_002411",
+     "note": "1988 infill facade"
+    },
+    {
+     "id": "k211-arcade-eaves",
+     "kind": "colonnade",
+     "where": "Kerkstraat 211 ground gallery and upper arched bays",
+     "approxSizeM": [
+      11.2,
+      17.5
+     ],
+     "plan": "modelled",
+     "how": "Red-brick recessed arcade bays, corbelled eaves frieze, and arched left entrance",
+     "seenIn": "TMX7316010203-002542_pano_0000_002411",
+     "note": "GM 213044 monumental 1905 facade"
+    },
+    {
+     "id": "k217-neck-gable",
+     "kind": "gable-stone",
+     "where": "Kerkstraat 217 neck gable and loft shutter",
+     "approxSizeM": [
+      5,
+      4
+     ],
+     "plan": "modelled",
+     "how": "Charcoal brick facade with sandstone scroll cheeks, gable stone, red loft shutter and hoist beam",
+     "seenIn": "TMX7316010203-002542_pano_0000_002411",
+     "note": "RM 2853 neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 14.8,
+   "centre": [
+    4.8910805,
+    52.363188
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00324",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k221-ionic-carriage-portal",
+     "kind": "colonnade",
+     "where": "Kerkstraat 221-227 ground portals",
+     "approxSizeM": [
+      10,
+      4.2
+     ],
+     "plan": "modelled",
+     "how": "White Ionic pilastered double carriage portals with multi-pane transoms",
+     "seenIn": "recording_2025-06-16_06-21-55_00324",
+     "note": "Double carriage house portal at #221-227"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 13.4,
+   "centre": [
+    4.890846,
+    52.3633035
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000739",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-285",
+   "bearing": 285,
+   "lengthM": 11.6,
+   "centre": [
+    4.8906753,
+    52.3633195
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track18_Sphere_00028",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-13",
+   "bearing": 13,
+   "lengthM": 9.4,
+   "centre": [
+    4.8910365,
+    52.363262
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000742",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-14",
+   "bearing": 14,
+   "lengthM": 5.3,
+   "centre": [
+    4.890555,
+    52.3633275
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000735",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-12",
+   "bearing": 12,
+   "lengthM": 5.3,
+   "centre": [
+    4.8906155,
+    52.363274
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000736",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-13",
+   "bearing": 13,
+   "lengthM": 5,
+   "centre": [
+    4.890733,
+    52.363365
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000737",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-103",
+   "bearing": 103,
+   "lengthM": 4.9,
+   "centre": [
+    4.8905852,
+    52.3633005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00329",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-103",
+   "bearing": 103,
+   "lengthM": 4.9,
+   "centre": [
+    4.890761,
+    52.3633385
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000742",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

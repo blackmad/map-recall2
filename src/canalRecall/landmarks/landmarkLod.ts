@@ -154,6 +154,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'keizersgracht-208-216': 420, 'keizersgracht-557-565': 420, 'bloemgracht-121-129': 420,
   'bloemgracht-20-36': 420, 'herengracht-491-505': 420, 'nieuwezijds-voorburgwal-159-177': 420,
   'herengracht-411-435': 420,
+  // AG05 Vijzelstraatbuurt <6-pand ensembles > 16 KB at default LOD2 budget
+  'keizersgracht-674': 420, 'herengracht-478-480': 420, 'keizersgracht-662-670': 420,
+  'keizersgracht-579-585': 420, 'prinsengracht-859-869': 420, 'herengracht-466-474': 420,
+  'prinsengracht-917-927': 420, 'kerkstraat-245-255': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

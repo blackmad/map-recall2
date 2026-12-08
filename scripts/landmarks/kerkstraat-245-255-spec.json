@@ -1,0 +1,26 @@
+{
+ "name": "Kerkstraat 245-255",
+ "heightMetres": 15.4,
+ "galleryView": {
+  "yawDeg": 192,
+  "pitchDeg": 14
+ },
+ "bagYear": 1735,
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012165079, 0363100012168390, 0363100012168391, 0363100012180187; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-245-255-brief.md & kerkstraat-245-255-inventory.json.",
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7c463a",
+  "greyBrick": "#3a3735",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Kerkstraat 245-255",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonument 2854"
+ }
+}

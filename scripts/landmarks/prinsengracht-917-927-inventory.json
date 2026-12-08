@@ -1,0 +1,257 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-917-927",
+ "pand": "0363100012175008",
+ "brief": "scripts/landmarks/prinsengracht-917-927-brief.md",
+ "signature": [
+  "p921-neorenaissance-bands",
+  "p917-stone-ground",
+  "p923-neck-gable",
+  "p925-927-canal-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 21.7,
+   "centre": [
+    4.8910585,
+    52.3625755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02586",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-282",
+   "bearing": 282,
+   "lengthM": 16.7,
+   "centre": [
+    4.8913075,
+    52.3627515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 12.4,
+   "centre": [
+    4.8912935,
+    52.3624405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02576",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p917-stone-ground",
+     "kind": "relief",
+     "where": "Prinsengracht 917-919 canal facade",
+     "approxSizeM": [
+      10.8,
+      12.6
+     ],
+     "plan": "modelled",
+     "how": "Dark brown brick 5-bay upper facade over pale sandstone ground floor with twin doors and console cornice",
+     "seenIn": "recording_2025-06-16_04-42-37_02576",
+     "note": "GM 208058 1926 office building"
+    },
+    {
+     "id": "p921-neorenaissance-bands",
+     "kind": "relief",
+     "where": "Prinsengracht 921 canal facade",
+     "approxSizeM": [
+      6.2,
+      16.5
+     ],
+     "plan": "modelled",
+     "how": "Red-brown brick with sandstone horizontal bands, carved cartouche frieze, and pedimented portal",
+     "seenIn": "recording_2025-06-16_04-42-37_02576",
+     "note": "GM 208053 1891 Neo-Renaissance house"
+    }
+   ]
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 11.2,
+   "centre": [
+    4.8912685,
+    52.362665
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000022_pano_0000_000218",
+   "capturedAt": "2016-08-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 8.3,
+   "centre": [
+    4.891373,
+    52.3626075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02580",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-282",
+   "bearing": 282,
+   "lengthM": 7.5,
+   "centre": [
+    4.8911935,
+    52.362692
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-192",
+   "bearing": 192,
+   "lengthM": 6.5,
+   "centre": [
+    4.8913285,
+    52.362672
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02577",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-193",
+   "bearing": 193,
+   "lengthM": 6.3,
+   "centre": [
+    4.89107,
+    52.362474
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02579",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p923-neck-gable",
+     "kind": "gable-stone",
+     "where": "Prinsengracht 923 canal front",
+     "approxSizeM": [
+      6.3,
+      15.9
+     ],
+     "plan": "modelled",
+     "how": "Charcoal 3-bay house with stone stoop, scrolled white neck gable, and hoist beam",
+     "seenIn": "recording_2025-06-16_04-42-37_02579",
+     "note": "RM 4437"
+    },
+    {
+     "id": "p925-927-canal-row",
+     "kind": "other",
+     "where": "Prinsengracht 925-927 canal front",
+     "approxSizeM": [
+      9.5,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "Dark charcoal 2-bay and 3-bay canal houses with stone stoops and white sash frames",
+     "seenIn": "recording_2025-06-16_04-42-37_02579",
+     "note": "RM 4438 and GM 207048"
+    }
+   ]
+  },
+  {
+   "tag": "w09-13",
+   "bearing": 13,
+   "lengthM": 6.3,
+   "centre": [
+    4.891137,
+    52.362665
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000022_pano_0000_000231",
+   "capturedAt": "2016-08-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-13",
+   "bearing": 13,
+   "lengthM": 5.7,
+   "centre": [
+    4.8912456,
+    52.3627195
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_002403",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-103",
+   "bearing": 103,
+   "lengthM": 5.5,
+   "centre": [
+    4.8912065,
+    52.362596
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00151",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-12",
+   "bearing": 12,
+   "lengthM": 4.8,
+   "centre": [
+    4.8913025,
+    52.3625575
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000022_pano_0000_000229",
+   "capturedAt": "2016-08-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-13",
+   "bearing": 13,
+   "lengthM": 4.7,
+   "centre": [
+    4.8914475,
+    52.3627785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00321",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

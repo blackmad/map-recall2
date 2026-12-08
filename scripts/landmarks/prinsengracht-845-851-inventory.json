@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-845-851",
+ "pand": "0363100012175997",
+ "brief": "scripts/landmarks/prinsengracht-845-851-brief.md",
+ "signature": [
+  "p849-neck-gable",
+  "p845-grey-souterrain",
+  "p847-stepped-cornice",
+  "p851-shuttered-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 26.1,
+   "centre": [
+    4.88971,
+    52.3627775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02593",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 11.9,
+   "centre": [
+    4.8895445,
+    52.3627355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02605",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 10.1,
+   "centre": [
+    4.889598,
+    52.362673
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02599",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p845-grey-souterrain",
+     "kind": "other",
+     "where": "Prinsengracht 845 canal front",
+     "approxSizeM": [
+      5,
+      14.2
+     ],
+     "plan": "modelled",
+     "how": "Dark charcoal 3-bay house over pale blue-grey souterrain with white stepped cornice and hoist beam",
+     "seenIn": "recording_2025-06-16_04-42-37_02599",
+     "note": "RM 4425"
+    },
+    {
+     "id": "p847-stepped-cornice",
+     "kind": "other",
+     "where": "Prinsengracht 847 canal front",
+     "approxSizeM": [
+      5,
+      14.4
+     ],
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house with pale grey souterrain, stoop, and stepped white cornice",
+     "seenIn": "recording_2025-06-16_04-42-37_02599",
+     "note": "RM 4426"
+    },
+    {
+     "id": "p849-neck-gable",
+     "kind": "gable-stone",
+     "where": "Prinsengracht 849 canal front",
+     "approxSizeM": [
+      5.1,
+      14.4
+     ],
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house with classical white doorway, arched fanlight, stoop, and sandstone neck gable",
+     "seenIn": "recording_2025-06-16_04-42-37_02599",
+     "note": "RM 4427"
+    },
+    {
+     "id": "p851-shuttered-front",
+     "kind": "other",
+     "where": "Prinsengracht 851-853 canal front",
+     "approxSizeM": [
+      5.2,
+      15.6
+     ],
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house with dark ground shutters, stone stoop, and cornice",
+     "seenIn": "recording_2025-06-16_04-42-37_02599",
+     "note": "RM 4428"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 9.1,
+   "centre": [
+    4.8896638,
+    52.362861
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02604",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-12",
+   "bearing": 12,
+   "lengthM": 5,
+   "centre": [
+    4.889714,
+    52.3628965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
