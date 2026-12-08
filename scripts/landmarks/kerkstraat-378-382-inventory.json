@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-378-382",
+ "pand": "0363100012172017",
+ "brief": "scripts/landmarks/kerkstraat-378-382-brief.md",
+ "signature": [
+  "ks380_382_twin_klokgevels_coach_doors",
+  "ks378_white_stucco_balcony_infill"
+ ],
+ "walls": [
+  {
+   "tag": "w01-252",
+   "bearing": 252,
+   "lengthM": 19.1,
+   "centre": [4.9002425, 52.3630385],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01317",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks378_white_stucco_balcony_infill",
+     "kind": "balcony-ironwork",
+     "where": "Kerkstraat 378 west infill (s=8.7..12.6)",
+     "approxSizeM": [3.9, 8.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01313",
+     "how": "white-plastered 3-storey modern infill over dark charcoal plinth with projecting balcony deck and dark steel rail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 8.6,
+   "centre": [4.9002586, 52.3631315],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01310",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks380_382_twin_klokgevels_coach_doors",
+     "kind": "crest",
+     "where": "Kerkstraat 380-382 north street front (s=0..8.66)",
+     "approxSizeM": [8.7, 16.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01310",
+     "how": "paired historic brown-brick 4-storey warehouse houses with wide white-framed multipane coach doors, triple-light windows, twin sandstone bell-gable crests and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 8.2,
+   "centre": [4.9003446, 52.3629675],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

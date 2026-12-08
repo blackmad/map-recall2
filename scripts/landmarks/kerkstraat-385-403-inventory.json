@@ -1,0 +1,227 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-385-403",
+ "pand": "0363100012171937",
+ "brief": "scripts/landmarks/kerkstraat-385-403-brief.md",
+ "signature": [
+  "k385-klokgevel",
+  "k389-spout-gable",
+  "k399-curved-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 24.2,
+   "centre": [
+    4.8992355,
+    52.3631595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01330",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "k385-side-brick",
+     "kind": "other",
+     "where": "west return behind #385",
+     "plan": "simplified",
+     "how": "Warm brown brick shell return with stone cornice continuation",
+     "approxSizeM": [
+      24.2,
+      11
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01330",
+     "note": "West courtyard return of #385"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 22.1,
+   "centre": [
+    4.8994455,
+    52.363085
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_002268",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "k385-klokgevel",
+     "kind": "crest",
+     "where": "far-left #385 facade",
+     "plan": "modelled",
+     "how": "Gable stone coping trim, shuttered ground openings, white timber pui and sash bays",
+     "approxSizeM": [
+      2.4,
+      11
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002268",
+     "note": "Bell gable and shuttered white pui at Kerkstraat 385"
+    },
+    {
+     "id": "k389-spout-gable",
+     "kind": "window-shape",
+     "where": "#389 center-west bays",
+     "plan": "modelled",
+     "how": "Tall four-storey brick spout gable with coping trim, hoist beam, and 4-pane sash windows",
+     "approxSizeM": [
+      4,
+      15.1
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002268",
+     "note": "Four-storey red-brown spout gable at Kerkstraat 389"
+    },
+    {
+     "id": "k393-plaster-front",
+     "kind": "other",
+     "where": "#387-#393 street row",
+     "plan": "modelled",
+     "how": "Per-pand masonry/plaster wall colours, dark timber shopfronts, and cornices",
+     "approxSizeM": [
+      17,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002268",
+     "note": "Cream plastered #393 and dark shopfronts #387-#391"
+    },
+    {
+     "id": "k399-curved-bay",
+     "kind": "other",
+     "where": "east half #399-#403",
+     "plan": "modelled",
+     "how": "Pale grey-cream brick wall mass, horizontal band reliefs, setback upper storey, and Juliet bars on #403",
+     "approxSizeM": [
+      23.4,
+      15.1
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002268",
+     "note": "1983 pale brick apartments #399-#401 and 2020 #403"
+    }
+   ]
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 16.2,
+   "centre": [
+    4.8994375,
+    52.363188
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k385-rear-walls",
+     "kind": "other",
+     "where": "north interior garden sides",
+     "plan": "simplified",
+     "how": "Inferred brick shell with regular rear sash bays and concrete/bitumen roof decks",
+     "approxSizeM": [
+      16.2,
+      12
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard rear elevations #385-#403"
+    }
+   ]
+  },
+  {
+   "tag": "w04-72",
+   "bearing": 72,
+   "lengthM": 13.1,
+   "centre": [
+    4.899294,
+    52.363223
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0006_000143",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "k385-east-wing",
+     "kind": "other",
+     "where": "courtyard wing",
+     "plan": "simplified",
+     "how": "Brick courtyard wing shell",
+     "approxSizeM": [
+      13.1,
+      11
+     ],
+     "seenIn": "TMX7316010203-002865_pano_0006_000143",
+     "note": "Interior east wing step"
+    }
+   ]
+  },
+  {
+   "tag": "w05-72",
+   "bearing": 72,
+   "lengthM": 11.1,
+   "centre": [
+    4.899576,
+    52.3631615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01315",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "k403-east-step",
+     "kind": "other",
+     "where": "east end #403",
+     "plan": "simplified",
+     "how": "Red-brown brick return wall",
+     "approxSizeM": [
+      11.1,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01315",
+     "note": "East flank step beside #405"
+    }
+   ]
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 5.9,
+   "centre": [
+    4.8992225,
+    52.363271
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k385-north-step",
+     "kind": "other",
+     "where": "north courtyard end",
+     "plan": "simplified",
+     "how": "Inferred brick shell surface",
+     "approxSizeM": [
+      5.9,
+      10
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wing north face"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

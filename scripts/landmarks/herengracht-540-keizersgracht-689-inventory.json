@@ -1,0 +1,384 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-540-keizersgracht-689",
+ "pand": "0363100012171082",
+ "brief": "scripts/landmarks/herengracht-540-keizersgracht-689-brief.md",
+ "signature": [
+  "r-souterrain-stoops",
+  "k689-corner-block",
+  "h540-rusticated-stone"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 103.2,
+   "centre": [
+    4.8965336,
+    52.364193
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02052",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r-souterrain-stoops",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersgracht east frontage",
+     "plan": "modelled",
+     "how": "Grey concrete/stone souterrain plinth along street segments, raised stone entrance stoops, and dark panelled entrance doors",
+     "approxSizeM": [
+      103.2,
+      2.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02052",
+     "note": "Continuous grey sandstone souterrain plinth and stone stoops with iron railings along Reguliersgracht"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 37.1,
+   "centre": [
+    4.897019,
+    52.3638
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track02_Sphere_00063",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k689-corner-block",
+     "kind": "other",
+     "where": "south Keizersgracht canal front",
+     "plan": "modelled",
+     "how": "Warm brown brick canal house elevation with grey souterrain plinth, raised stoop, 4-5 storey cream sash bays, and eaves cornice",
+     "approxSizeM": [
+      37.1,
+      20.2
+     ],
+     "seenIn": "b_20241203_0939_Track02_Sphere_00063",
+     "note": "Keizersgracht 689 brown brick corner block with stone plinth and 5-storey sash rhythm"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 33,
+   "centre": [
+    4.896563,
+    52.3643585
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r-courtyard-e1",
+     "kind": "other",
+     "where": "courtyard west wing east face",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard facade with regular rear sash windows",
+     "approxSizeM": [
+      33,
+      19
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred interior courtyard east facade"
+    }
+   ]
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 23.7,
+   "centre": [
+    4.8968965,
+    52.3641555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r-courtyard-e2",
+     "kind": "other",
+     "where": "east wing garden face",
+     "plan": "simplified",
+     "how": "Inferred brick shell with regular rear windows",
+     "approxSizeM": [
+      23.7,
+      19
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred east wing garden elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 15,
+   "centre": [
+    4.89674,
+    52.364237
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r-courtyard-n1",
+     "kind": "other",
+     "where": "inner court north face",
+     "plan": "simplified",
+     "how": "Inferred brick inner courtyard wall",
+     "approxSizeM": [
+      15,
+      19.5
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred north-facing inner court wing"
+    }
+   ]
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 15,
+   "centre": [
+    4.897053,
+    52.364074
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r-courtyard-n2",
+     "kind": "other",
+     "where": "courtyard north annex",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard annex",
+     "approxSizeM": [
+      15,
+      6.5
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred Keizersgracht rear garden wing"
+    }
+   ]
+  },
+  {
+   "tag": "w07-343",
+   "bearing": 343,
+   "lengthM": 7.5,
+   "centre": [
+    4.8963605,
+    52.364646
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01469",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h540-rusticated-stone",
+     "kind": "relief",
+     "where": "Herengracht north corner facade",
+     "plan": "modelled",
+     "how": "Pale sandstone rusticated lower courses (`concrete`/`stone`) with arched portal and brick upper storeys + white eaves cornice",
+     "approxSizeM": [
+      7.5,
+      16.4
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01469",
+     "note": "Pale rusticated sandstone lower two storeys on Herengracht 540"
+    }
+   ]
+  },
+  {
+   "tag": "w08-346",
+   "bearing": 346,
+   "lengthM": 5.2,
+   "centre": [
+    4.8972581,
+    52.364116
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r-courtyard-n3",
+     "kind": "other",
+     "where": "east courtyard",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard wall",
+     "approxSizeM": [
+      5.2,
+      9
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred low rear step"
+    }
+   ]
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 4.9,
+   "centre": [
+    4.8964426,
+    52.3645225
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "h540-inner-s",
+     "kind": "other",
+     "where": "north lightwell",
+     "plan": "simplified",
+     "how": "Inferred brick lightwell wall",
+     "approxSizeM": [
+      4.9,
+      12
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred inner lightwell wall"
+    }
+   ]
+  },
+  {
+   "tag": "w10-342",
+   "bearing": 342,
+   "lengthM": 4.9,
+   "centre": [
+    4.897313,
+    52.364161
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k689-annex-n",
+     "kind": "other",
+     "where": "east annex",
+     "plan": "simplified",
+     "how": "Inferred courtyard annex",
+     "approxSizeM": [
+      4.9,
+      6.5
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear annex north face"
+    }
+   ]
+  },
+  {
+   "tag": "w11-342",
+   "bearing": 342,
+   "lengthM": 4.8,
+   "centre": [
+    4.8964575,
+    52.364493
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02067",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "h540-stone-ashlar-bay",
+     "kind": "relief",
+     "where": "Herengracht ground portal",
+     "plan": "modelled",
+     "how": "Pale ashlar base block with dark panelled portal and bronze plaque",
+     "approxSizeM": [
+      4.8,
+      6.5
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02067",
+     "note": "Ashlar stone doorway surround with bronze plaque and dark panelled door"
+    }
+   ]
+  },
+  {
+   "tag": "w12-343",
+   "bearing": 343,
+   "lengthM": 4.6,
+   "centre": [
+    4.897172,
+    52.364135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k689-annex-n2",
+     "kind": "other",
+     "where": "east annex",
+     "plan": "simplified",
+     "how": "Inferred courtyard wall",
+     "approxSizeM": [
+      4.6,
+      9
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred annex step"
+    }
+   ]
+  },
+  {
+   "tag": "w13-253",
+   "bearing": 253,
+   "lengthM": 4.1,
+   "centre": [
+    4.897149,
+    52.3641115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k689-annex-w",
+     "kind": "other",
+     "where": "east annex",
+     "plan": "simplified",
+     "how": "Inferred brick annex return",
+     "approxSizeM": [
+      4.1,
+      6.5
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred annex west return"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

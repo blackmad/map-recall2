@@ -10138,5 +10138,162 @@
    "triangles": 419,
    "cap": 420
   }
+ },
+ "utrechtsestraat-20-30": {
+  "sourceHash": "983a6df0edf62ecf",
+  "buildVersion": 2,
+  "bytes": 50992,
+  "triangles": 2808,
+  "lod2": {
+   "sourceHash": "983a6df0edf62ecf",
+   "buildVersion": 6,
+   "bytes": 13032,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "utrechtsestraat-32-46": {
+  "sourceHash": "f1850c2e9be336b2",
+  "buildVersion": 2,
+  "bytes": 44064,
+  "triangles": 2073,
+  "lod2": {
+   "sourceHash": "f1850c2e9be336b2",
+   "buildVersion": 6,
+   "bytes": 13552,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "kerkstraat-375-379": {
+  "lod2": {
+   "sourceHash": "0c63ec300d514829",
+   "buildVersion": 6,
+   "bytes": 14424,
+   "triangles": 503
+  }
+ },
+ "kerkstraat-378-382": {
+  "lod2": {
+   "sourceHash": "3d4e504378b4fcef",
+   "buildVersion": 6,
+   "bytes": 12812,
+   "triangles": 419
+  }
+ },
+ "kerkstraat-414-418": {
+  "lod2": {
+   "sourceHash": "caea529b54552b95",
+   "buildVersion": 6,
+   "bytes": 9356,
+   "triangles": 222
+  }
+ },
+ "kerkstraat-385-403": {
+  "sourceHash": "950dc4861f7bc71f",
+  "buildVersion": 2,
+  "bytes": 49352,
+  "triangles": 2424,
+  "lod2": {
+   "sourceHash": "950dc4861f7bc71f",
+   "buildVersion": 6,
+   "bytes": 12756,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "kerkstraat-405-423": {
+  "sourceHash": "0f1ce6de45c5723f",
+  "buildVersion": 2,
+  "bytes": 47816,
+  "triangles": 2277,
+  "lod2": {
+   "sourceHash": "0f1ce6de45c5723f",
+   "buildVersion": 6,
+   "bytes": 13016,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "kerkstraat-335-345": {
+  "sourceHash": "05536150d38ebf16",
+  "buildVersion": 2,
+  "bytes": 34936,
+  "triangles": 1637,
+  "lod2": {
+   "sourceHash": "05536150d38ebf16",
+   "buildVersion": 6,
+   "bytes": 17680,
+   "triangles": 661
+  }
+ },
+ "prinsengracht-1057-1061": {
+  "lod2": {
+   "sourceHash": "ac399717119d9365",
+   "buildVersion": 6,
+   "bytes": 10216,
+   "triangles": 300
+  }
+ },
+ "prinsengracht-1065-1077": {
+  "sourceHash": "47272952f8dc9658",
+  "buildVersion": 2,
+  "bytes": 40236,
+  "triangles": 1842,
+  "lod2": {
+   "sourceHash": "47272952f8dc9658",
+   "buildVersion": 6,
+   "bytes": 20628,
+   "triangles": 825
+  }
+ },
+ "amstelveld-2-6": {
+  "lod2": {
+   "sourceHash": "caf3938bc3f0a6c9",
+   "buildVersion": 6,
+   "bytes": 9448,
+   "triangles": 243
+  }
+ },
+ "amstelveld-8": {
+  "lod2": {
+   "sourceHash": "2a4cea0e5b285cee",
+   "buildVersion": 6,
+   "bytes": 5724,
+   "triangles": 99
+  }
+ },
+ "prinsengracht-1121": {
+  "lod2": {
+   "sourceHash": "b3f8737e1c3775b1",
+   "buildVersion": 6,
+   "bytes": 7096,
+   "triangles": 171
+  }
+ },
+ "prinsengracht-1049-1055-utrechtsestraat-82-102": {
+  "sourceHash": "0cda8017f5c6771d",
+  "buildVersion": 2,
+  "bytes": 56348,
+  "triangles": 2920,
+  "lod2": {
+   "sourceHash": "0cda8017f5c6771d",
+   "buildVersion": 6,
+   "bytes": 13288,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "herengracht-540-keizersgracht-689": {
+  "sourceHash": "2fab65ca07e03a50",
+  "buildVersion": 2,
+  "bytes": 67228,
+  "triangles": 4317,
+  "lod2": {
+   "sourceHash": "2fab65ca07e03a50",
+   "buildVersion": 6,
+   "bytes": 30620,
+   "triangles": 1500
+  }
  }
 }

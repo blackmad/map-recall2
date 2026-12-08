@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-405-423",
+ "pand": "0363100012170923",
+ "brief": "scripts/landmarks/kerkstraat-405-423-brief.md",
+ "signature": [
+  "k405-cantilever-balconies",
+  "k411-neo-renaissance",
+  "k415-curved-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 26,
+   "centre": [
+    4.900097,
+    52.363207
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_002259",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "k405-cantilever-balconies",
+     "kind": "balcony-ironwork",
+     "where": "far-left #405 1911 facade",
+     "plan": "modelled",
+     "how": "Horizontal stone bands and projecting cantilevered stone balcony slabs with dark iron balustrades",
+     "approxSizeM": [
+      7.6,
+      12.6
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002259",
+     "note": "Cantilevered balconies and stone bands at Kerkstraat 405"
+    },
+    {
+     "id": "k409-garage-front",
+     "kind": "other",
+     "where": "#409 center-left",
+     "plan": "modelled",
+     "how": "Dark brick shell with framed ground garage opening, mezzanine sashes, and gable coping",
+     "approxSizeM": [
+      3.9,
+      13.2
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002259",
+     "note": "Dark charcoal brick #409 with white garage frame"
+    },
+    {
+     "id": "k411-neo-renaissance",
+     "kind": "other",
+     "where": "center #411-#413",
+     "plan": "modelled",
+     "how": "Warm brown and red-brown brick twins with stone sill/string bands, projecting eaves cornice, and hoist beams",
+     "approxSizeM": [
+      7.4,
+      16.9
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002259",
+     "note": "Tall twin 4-storey Neo-Renaissance fronts #411-#413"
+    },
+    {
+     "id": "k415-curved-balconies",
+     "kind": "balcony-ironwork",
+     "where": "east half #415-#423",
+     "plan": "modelled",
+     "how": "Ochre-sandstone stucco walls, projecting balcony decks with dark curved steel rails, and central glass-block stair entrance",
+     "approxSizeM": [
+      18.5,
+      12.1
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_002259",
+     "note": "1990 ochre stucco apartment block #415-#423 with projecting balconies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 15.5,
+   "centre": [
+    4.899882,
+    52.3632385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01319",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "k405-west-flank",
+     "kind": "other",
+     "where": "west return beside #403",
+     "plan": "simplified",
+     "how": "Warm brown brick courtyard side return",
+     "approxSizeM": [
+      15.5,
+      12.5
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01319",
+     "note": "West courtyard flank of #405"
+    }
+   ]
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 8.6,
+   "centre": [
+    4.8999795,
+    52.363329
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k405-rear-1",
+     "kind": "other",
+     "where": "north rear",
+     "plan": "simplified",
+     "how": "Inferred brick/stucco rear wall with regular sash bays",
+     "approxSizeM": [
+      8.6,
+      12
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard north wall"
+    }
+   ]
+  },
+  {
+   "tag": "w04-344",
+   "bearing": 344,
+   "lengthM": 6,
+   "centre": [
+    4.900168,
+    52.3633645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k415-rear-2",
+     "kind": "other",
+     "where": "north-east rear",
+     "plan": "simplified",
+     "how": "Inferred stucco rear wall",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred east courtyard north wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 5.5,
+   "centre": [
+    4.9000645,
+    52.3633805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k411-rear-3",
+     "kind": "other",
+     "where": "north center rear",
+     "plan": "simplified",
+     "how": "Inferred rear brick shell",
+     "approxSizeM": [
+      5.5,
+      14
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred center courtyard north wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

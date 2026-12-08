@@ -1,0 +1,27 @@
+{
+ "id": "amstelveld-2-6",
+ "name": "Amstelveld 2-6",
+ "heightMetres": 11.8,
+ "bagYear": 1730,
+ "galleryView": {
+  "yawDeg": 344,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#49372e",
+  "red": "#633c31",
+  "greyBrick": "#342d29",
+  "stone": "#ece7db",
+  "concrete": "#9f9b92",
+  "frame": "#f2eee5",
+  "dark": "#1f2225",
+  "bronze": "#3a2e26",
+  "ochre": "#a8987d",
+  "slate": "#36383b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178570, 0363100012178505; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/amstelveld-2-6-brief.md & amstelveld-2-6-inventory.json.",
+ "attribution": {
+  "title": "Amstelveld 2-6",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-414-418",
+ "pand": "0363100012182621",
+ "brief": "scripts/landmarks/kerkstraat-414-418-brief.md",
+ "signature": [
+  "ks418_white_stucco_4light_dormer",
+  "ks414_416_charcoal_4bay_pui"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 9.8,
+   "centre": [4.9013205, 52.363295],
+   "evidence": "photo",
+   "panoId": "20241203_0939_Track10-1_Sphere_00181",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 9.7,
+   "centre": [4.9013004, 52.3633305],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01295",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks418_white_stucco_4light_dormer",
+     "kind": "other",
+     "where": "Kerkstraat 418 east house (s=0..6.62, RM 2953)",
+     "approxSizeM": [6.6, 9.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01294",
+     "how": "white-plastered 3-bay 2-storey house with broad white shopfront, paired dark doors, deep white cornice and 4-light box dormer"
+    },
+    {
+     "id": "ks414_416_charcoal_4bay_pui",
+     "kind": "other",
+     "where": "Kerkstraat 414-416 west house (s=6.62..16.35)",
+     "approxSizeM": [9.7, 7.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_01295",
+     "how": "dark charcoal brick 4-bay 2-storey house over grey stone plinth with white timber pui, multipane sashes and central eaves cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-71",
+   "bearing": 71,
+   "lengthM": 4.1,
+   "centre": [4.901379, 52.3633255],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01261",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

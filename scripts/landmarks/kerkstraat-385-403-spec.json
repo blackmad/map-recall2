@@ -1,0 +1,27 @@
+{
+ "id": "kerkstraat-385-403",
+ "name": "Kerkstraat 385-403",
+ "heightMetres": 15.1,
+ "bagYear": 1885,
+ "galleryView": {
+  "yawDeg": 163,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5c3b2e",
+  "red": "#6e3b2e",
+  "greyBrick": "#8d8a81",
+  "stone": "#d8d1c2",
+  "concrete": "#b6b1a6",
+  "frame": "#efeae0",
+  "dark": "#232528",
+  "bronze": "#3a2e27",
+  "ochre": "#cab897",
+  "slate": "#45474a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171937, 0363100012172020, 0363100012172021, 0363100012170915, 0363100012170921, 0363100012170916, 0363100012170920, 0363100012251285; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-385-403-brief.md & kerkstraat-385-403-inventory.json.",
+ "attribution": {
+  "title": "Kerkstraat 385-403",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

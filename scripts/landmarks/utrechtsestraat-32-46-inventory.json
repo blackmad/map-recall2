@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-32-46",
+ "pand": "0363100012178965",
+ "brief": "scripts/landmarks/utrechtsestraat-32-46-brief.md",
+ "signature": [
+  "u36_38_arched_stone_gables",
+  "u32_44_klokgevel_dark_shopfronts",
+  "u40_46_cornices_hoists"
+ ],
+ "walls": [
+  {
+   "tag": "w01-77",
+   "bearing": 77,
+   "lengthM": 38,
+   "centre": [4.898057, 52.364245],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02333",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "u36_38_arched_stone_gables",
+     "kind": "crest",
+     "where": "Utrechtsestraat 34-38 (s=19.0..33.2)",
+     "approxSizeM": [14.2, 15.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02335",
+     "how": "#36 brown-brick facade with arched 1st-floor windows, iron balcony, mint-green shopfront & ornate arched gable crest beside pale cream #34 and yellow-brick #38"
+    },
+    {
+     "id": "u32_44_klokgevel_dark_shopfronts",
+     "kind": "crest",
+     "where": "Utrechtsestraat 32 (s=33.5..37.9, RM 5836) & #44 (s=4.9..9.7)",
+     "approxSizeM": [9.2, 13.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02331",
+     "how": "charcoal #32 spout/neck gable with dark walnut shopfront and red-brick #44 klokgevel with white stone scrolls and shopfront"
+    },
+    {
+     "id": "u40_46_cornices_hoists",
+     "kind": "other",
+     "where": "Utrechtsestraat 40, 42, 46 (s=0..4.9 & 9.7..18.7)",
+     "approxSizeM": [14.0, 17.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02332",
+     "how": "charcoal #40 with mezzanine ribbon, brown-brick #42 (RM 5838) and Keizersgracht corner #46 with dark shopfronts, white cornices and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w02-346",
+   "bearing": 346,
+   "lengthM": 9.2,
+   "centre": [4.8978325, 52.364213],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_01027",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-166",
+   "bearing": 166,
+   "lengthM": 6.6,
+   "centre": [4.897845, 52.3641915],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01013",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "u46_keizersgracht_corner",
+     "kind": "other",
+     "where": "Utrechtsestraat 46 / Keizersgracht S return",
+     "approxSizeM": [5.6, 13.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01013",
+     "how": "brown-brick corner wing with white sash grid and dark ground shopframe"
+    }
+   ]
+  },
+  {
+   "tag": "w04-347",
+   "bearing": 347,
+   "lengthM": 6,
+   "centre": [4.8978589, 52.3641725],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02337",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-255",
+   "bearing": 255,
+   "lengthM": 5.3,
+   "centre": [4.8978255, 52.364257],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-257",
+   "bearing": 257,
+   "lengthM": 5,
+   "centre": [4.8978145, 52.364103],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0005_000212",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-257",
+   "bearing": 257,
+   "lengthM": 4.8,
+   "centre": [4.897775, 52.364182],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0005_000211",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-258",
+   "bearing": 258,
+   "lengthM": 4.8,
+   "centre": [4.8977125, 52.36435],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-256",
+   "bearing": 256,
+   "lengthM": 4.5,
+   "centre": [4.897799, 52.3643185],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-255",
+   "bearing": 255,
+   "lengthM": 4.3,
+   "centre": [4.8978243, 52.3641473],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0005_000212",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 1,
+ "id": "amstelveld-2-6",
+ "pand": "0363100012178570",
+ "brief": "scripts/landmarks/amstelveld-2-6-brief.md",
+ "signature": [
+  "av6-north-curved-front",
+  "av2-brick-gable",
+  "av2-white-clapboard"
+ ],
+ "walls": [
+  {
+   "tag": "w01-344",
+   "bearing": 344,
+   "lengthM": 13.6,
+   "centre": [
+    4.896868,
+    52.362496
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02276",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "av6-north-curved-front",
+     "kind": "window-shape",
+     "where": "north street front facing Kerkstraat corner",
+     "plan": "modelled",
+     "how": "Dark brown-charcoal brick facade with cream sash grid, fanlit entrance door, black shutters, and eaves dormer",
+     "approxSizeM": [
+      13.6,
+      6.7
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02276",
+     "note": "Dark brick curved facade with tall fanlight door and shutters at Amstelveld 6"
+    }
+   ]
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 12.7,
+   "centre": [
+    4.8969315,
+    52.3623295
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000234_pano_0002_000164",
+   "capturedAt": "2017-03-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "av2-brick-gable",
+     "kind": "other",
+     "where": "east elevation overlooking Amstelveld square",
+     "plan": "modelled",
+     "how": "Recessed brick gable core with stone coping and white sash windows behind lower wing",
+     "approxSizeM": [
+      12.7,
+      11.7
+     ],
+     "seenIn": "TMX7316010203-000234_pano_0002_000164",
+     "note": "Tall dark-brick courtyard gable with white timber wing at Amstelveld 2-4"
+    },
+    {
+     "id": "av2-white-clapboard",
+     "kind": "other",
+     "where": "east lower wing & south-east return",
+     "plan": "modelled",
+     "how": "Cream-white timber wing surfaces (`stone`) with dark tiled pitched roof and small 4-pane sashes",
+     "approxSizeM": [
+      8,
+      4
+     ],
+     "seenIn": "TMX7316010203-000234_pano_0002_000164",
+     "note": "White painted timber clapboard wing and garden fence"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 12.4,
+   "centre": [
+    4.8969915,
+    52.36246
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02281",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "av6-east-wing",
+     "kind": "other",
+     "where": "east side of #6 toward Amstelveld",
+     "plan": "simplified",
+     "how": "White painted garden wing wall with paned doors and dark pantile roof slope",
+     "approxSizeM": [
+      12.4,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02281",
+     "note": "Low white garden pavilion wing overlooking Amstelveld"
+    }
+   ]
+  },
+  {
+   "tag": "w04-162",
+   "bearing": 162,
+   "lengthM": 8.2,
+   "centre": [
+    4.896962,
+    52.3623955
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000234_pano_0002_000163",
+   "capturedAt": "2017-03-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "av2-south-hip-eave",
+     "kind": "other",
+     "where": "south elevation of #2-4",
+     "plan": "simplified",
+     "how": "Dark brick low ground eave with cream sashes under dark pantile slope",
+     "approxSizeM": [
+      8.2,
+      3.8
+     ],
+     "seenIn": "TMX7316010203-000234_pano_0002_000163",
+     "note": "Low south eave and tiled roof with dormer facing Amstelveld"
+    }
+   ]
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 5.1,
+   "centre": [
+    4.896932,
+    52.362239
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01501",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "av2-south-clapboard",
+     "kind": "other",
+     "where": "south pavilion corner",
+     "plan": "simplified",
+     "how": "White timber wing wall",
+     "approxSizeM": [
+      5.1,
+      4
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01501",
+     "note": "White timber clapboard south return of #2"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

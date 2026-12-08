@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-20-30",
+ "pand": "0363100012178967",
+ "brief": "scripts/landmarks/utrechtsestraat-20-30-brief.md",
+ "signature": [
+  "u30_bruckmann_walnut_shopfront_crest",
+  "u20_30a_stepped_stone_gables",
+  "u24_28_charcoal_cornice_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-345",
+   "bearing": 345,
+   "lengthM": 20.2,
+   "centre": [4.8977875, 52.3645425],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02346",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "u30_north_flank_shop_return",
+     "kind": "other",
+     "where": "Utrechtsestraat 30 north return flank along Kerkstraat/alley edge",
+     "approxSizeM": [19.3, 16.5],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_02346",
+     "how": "red-brown brick side wall with regular sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-77",
+   "bearing": 77,
+   "lengthM": 18,
+   "centre": [4.8979605, 52.3644885],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02338",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "u30_bruckmann_walnut_shopfront_crest",
+     "kind": "crest",
+     "where": "Utrechtsestraat 30 (s=5.2..12.6, RM 518371)",
+     "approxSizeM": [7.4, 16.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02339",
+     "how": "rich dark-walnut 2-storey Art Nouveau H. Bruckmann shopfront with curved central display glazing, stone pilasters, horizontal sandstone bands and Neo-Renaissance stepped gable crest"
+    },
+    {
+     "id": "u20_30a_stepped_stone_gables",
+     "kind": "crest",
+     "where": "Utrechtsestraat 30A (s=0..5.2) & #20 (s=38.9..47.1)",
+     "approxSizeM": [5.3, 15.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02336",
+     "how": "red-brown brick houses with horizontal cream sandstone bands, stepped/spout gable crests and white/cream shopfronts"
+    },
+    {
+     "id": "u24_28_charcoal_cornice_row",
+     "kind": "balcony-ironwork",
+     "where": "Utrechtsestraat 22-28 & Herengracht 558 (s=12.7..57.1)",
+     "approxSizeM": [24.0, 13.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02340",
+     "how": "charcoal and brown-brick canal houses with dark shopfronts, #26 1st-floor iron balcony, #24 pedimented dormer, deep white cornices and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 4.8,
+   "centre": [4.897641, 52.364448],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_01022",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-248",
+   "bearing": 248,
+   "lengthM": 4.2,
+   "centre": [4.89766, 52.3644935],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

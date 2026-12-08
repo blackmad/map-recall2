@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1121",
+ "pand": "0363100012182618",
+ "brief": "scripts/landmarks/prinsengracht-1121-brief.md",
+ "signature": [
+  "p1121-white-panelling",
+  "p1121-pitched-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 12,
+   "centre": [
+    4.901284,
+    52.3630905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1121-east-courtyard",
+     "kind": "other",
+     "where": "east garden side",
+     "plan": "simplified",
+     "how": "Inferred cream-brick garden pavilion side wall with regular sash bays",
+     "approxSizeM": [
+      12,
+      8.7
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred east courtyard wall of interior pavilion"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 11.8,
+   "centre": [
+    4.9011865,
+    52.3630715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1121-west-courtyard",
+     "kind": "other",
+     "where": "west garden side",
+     "plan": "simplified",
+     "how": "Inferred cream-brick side wall with garden sash openings",
+     "approxSizeM": [
+      11.8,
+      8.7
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred west courtyard wall of interior pavilion"
+    }
+   ]
+  },
+  {
+   "tag": "w03-342",
+   "bearing": 342,
+   "lengthM": 7,
+   "centre": [
+    4.9012095,
+    52.363132
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01299",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1121-north-brick",
+     "kind": "other",
+     "where": "north gable",
+     "plan": "simplified",
+     "how": "Cream-brick garden gable with dark-framed tall window bays",
+     "approxSizeM": [
+      7,
+      13.7
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01299",
+     "note": "North garden gable seen behind Kerkstraat 408"
+    }
+   ]
+  },
+  {
+   "tag": "w04-164",
+   "bearing": 164,
+   "lengthM": 7,
+   "centre": [
+    4.901261,
+    52.36303
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000944",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1121-white-panelling",
+     "kind": "other",
+     "where": "south facade visible above Prinsengracht 1117-1123",
+     "plan": "modelled",
+     "how": "Cream vertical panelled timber bays, moulded horizontal string cornice, and wide glazed openings",
+     "approxSizeM": [
+      7,
+      13.7
+     ],
+     "seenIn": "TMX7316010203-002952_pano_0003_000944",
+     "note": "Cream vertical timber panelling and cornice moulding on Prinsengracht garden house"
+    },
+    {
+     "id": "p1121-pitched-roof",
+     "kind": "other",
+     "where": "upper gable and pantile roof slopes",
+     "plan": "modelled",
+     "how": "Dark slate/pantile roof shell with cream gable trim",
+     "approxSizeM": [
+      7,
+      5
+     ],
+     "seenIn": "TMX7316010203-002952_pano_0003_000944",
+     "note": "Tall 13.7 m pitched gable roof over courtyard pavilion"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

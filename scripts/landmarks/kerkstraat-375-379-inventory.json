@@ -1,0 +1,92 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-375-379",
+ "pand": "0363100012178701",
+ "brief": "scripts/landmarks/kerkstraat-375-379-brief.md",
+ "signature": [
+  "ks375_379_brick_cornice_row",
+  "ks379_yellow_shop_fascia"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 10.8,
+   "centre": [4.8982615, 52.3629165],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02301",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks379_east_flank",
+     "kind": "other",
+     "where": "Kerkstraat 379 east side wall facing Utrechtsestraat lane",
+     "approxSizeM": [10.8, 16.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_02301",
+     "how": "brown-brick flank with regular upper sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 10.6,
+   "centre": [4.8982085, 52.3628565],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02295",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks375_379_brick_cornice_row",
+     "kind": "other",
+     "where": "Kerkstraat 375-379 front (s=0.2..19.4)",
+     "approxSizeM": [19.2, 16.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02295",
+     "how": "3-bay brown-brick #375, 2-bay charcoal #377 with dormer and 3-bay brick #379 with white eaves cornices and hoist beams"
+    },
+    {
+     "id": "ks379_yellow_shop_fascia",
+     "kind": "sign",
+     "where": "Kerkstraat 379 ground shopfront (s=10.9..19.4)",
+     "approxSizeM": [8.5, 3.2],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_02298",
+     "how": "ochre-yellow shopfront fascia band over white/dark glazed storefront"
+    }
+   ]
+  },
+  {
+   "tag": "w03-345",
+   "bearing": 345,
+   "lengthM": 5.5,
+   "centre": [4.8982006, 52.3629565],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001053_pano_0000_000828",
+   "capturedAt": "2019-01-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-344",
+   "bearing": 344,
+   "lengthM": 5.4,
+   "centre": [4.898097, 52.362996],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

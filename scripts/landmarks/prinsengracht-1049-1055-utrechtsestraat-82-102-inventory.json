@@ -1,0 +1,243 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1049-1055-utrechtsestraat-82-102",
+ "pand": "0363100012178778",
+ "brief": "scripts/landmarks/prinsengracht-1049-1055-utrechtsestraat-82-102-brief.md",
+ "signature": [
+  "u82-corner-pilasters",
+  "u90-stepped-gables",
+  "u98-102-cornice",
+  "p1051-canal-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-77",
+   "bearing": 77,
+   "lengthM": 36.2,
+   "centre": [
+    4.8986655,
+    52.3626685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01180",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "u82-corner-pilasters",
+     "kind": "other",
+     "where": "north corner #82-#86 along Utrechtsestraat",
+     "plan": "modelled",
+     "how": "Red-brown brick corner house with dark shopfront fascia, cream sash bays, and eaves cornice",
+     "approxSizeM": [
+      18.9,
+      15
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01180",
+     "note": "Utrechtsestraat 82-86 red brick corner with ground shopfronts"
+    },
+    {
+     "id": "u90-stepped-gables",
+     "kind": "crest",
+     "where": "mid-row Utrechtsestraat #88-#96",
+     "plan": "modelled",
+     "how": "White-plastered #88 bell gable, red-brick #90-#94 with burgundy shop awning, cream #96 stepped gable, and stone copings",
+     "approxSizeM": [
+      20.6,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01180",
+     "note": "White-plastered bell gable #88 and stepped/spout gables #92-#96 with Cafe Bouwman awning"
+    },
+    {
+     "id": "u98-102-cornice",
+     "kind": "other",
+     "where": "south Prinsengracht corner #98-#102",
+     "plan": "modelled",
+     "how": "Red-brown and cream brick 4-storey fronts with dark shopfronts, horizontal bands, and bracketed cornices",
+     "approxSizeM": [
+      10.6,
+      16.3
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01180",
+     "note": "Tall brick corner apartment houses #98-#102 with projecting eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 30,
+   "centre": [
+    4.8983955,
+    52.362786
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02297",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "k332-white-block",
+     "kind": "other",
+     "where": "north Kerkstraat elevation",
+     "plan": "modelled",
+     "how": "Cream-white masonry street front (#178785/#178697) with dark ground fascia, regular 3-storey sashes, and eaves cornice",
+     "approxSizeM": [
+      30,
+      13.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02297",
+     "note": "White-plastered Kerkstraat 332-336 corner block with ground shopfront bays"
+    }
+   ]
+  },
+  {
+   "tag": "w03-166",
+   "bearing": 166,
+   "lengthM": 10.5,
+   "centre": [
+    4.898651,
+    52.3624985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01396",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1055-corner-front",
+     "kind": "other",
+     "where": "east Prinsengracht canal corner",
+     "plan": "modelled",
+     "how": "Warm red-brown brick 4-storey canal front with dark cafe ground fascia, tall cream sash grid, and roof dormer crest",
+     "approxSizeM": [
+      12.1,
+      16.2
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01396",
+     "note": "Prinsengracht 1055 corner facade with stone cornice and dormers"
+    }
+   ]
+  },
+  {
+   "tag": "w04-167",
+   "bearing": 167,
+   "lengthM": 10.4,
+   "centre": [
+    4.898476,
+    52.3625515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01395",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1051-canal-gables",
+     "kind": "crest",
+     "where": "west half of Prinsengracht front",
+     "plan": "modelled",
+     "how": "Brick canal houses (#1049-#1053) with stone gable copings, white pui frames, hoist beams, and 3-bay sashes",
+     "approxSizeM": [
+      12.3,
+      14.4
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01395",
+     "note": "Prinsengracht 1049-1053 brick canal houses with neck and bell gables"
+    }
+   ]
+  },
+  {
+   "tag": "w05-167",
+   "bearing": 167,
+   "lengthM": 6.6,
+   "centre": [
+    4.898524,
+    52.362495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01479",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "u-courtyard-s",
+     "kind": "other",
+     "where": "courtyard south wall",
+     "plan": "simplified",
+     "how": "Brick courtyard wing wall",
+     "approxSizeM": [
+      6.6,
+      9
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01479",
+     "note": "Interior south courtyard wall"
+    }
+   ]
+  },
+  {
+   "tag": "w06-255",
+   "bearing": 255,
+   "lengthM": 5.2,
+   "centre": [
+    4.89823,
+    52.3626595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02289",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1049-west-return",
+     "kind": "other",
+     "where": "west boundary flank",
+     "plan": "simplified",
+     "how": "Brick flank wall",
+     "approxSizeM": [
+      5.2,
+      12.9
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02289",
+     "note": "West courtyard side wall beside Prinsengracht 1047"
+    }
+   ]
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 4,
+   "centre": [
+    4.8985295,
+    52.362539
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02298",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1055-rear-return",
+     "kind": "other",
+     "where": "courtyard north step",
+     "plan": "simplified",
+     "how": "Brick courtyard wall",
+     "approxSizeM": [
+      4,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02298",
+     "note": "Interior courtyard north step"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

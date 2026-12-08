@@ -1,0 +1,368 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1065-1077",
+ "pand": "0363100012182946",
+ "brief": "scripts/landmarks/prinsengracht-1065-1077-brief.md",
+ "signature": [
+  "p1067-stone-bands",
+  "p1075-canted-erker",
+  "p1077-white-panels",
+  "k-rear-ribbed-frieze"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 24.1,
+   "centre": [
+    4.8995675,
+    52.362431
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_003063",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1065-gable-front",
+     "kind": "other",
+     "where": "far-left #1065",
+     "plan": "modelled",
+     "how": "Dark brick 3-bay spout gable with white shopfront base and stone gable coping trim",
+     "approxSizeM": [
+      4.8,
+      15.4
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_003063",
+     "note": "Narrow dark brick #1065 spout gable"
+    },
+    {
+     "id": "p1067-stone-bands",
+     "kind": "other",
+     "where": "#1067-#1073",
+     "plan": "modelled",
+     "how": "Dark charcoal brick with cream horizontal stone string bands, terracotta shopfront fascia, and 5-bay sash grid",
+     "approxSizeM": [
+      7.7,
+      14.2
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_003063",
+     "note": "Charcoal brick #1067-#1073 with cream stone bands"
+    },
+    {
+     "id": "p1075-canted-erker",
+     "kind": "window-shape",
+     "where": "#1075 (RM 4474) first floor",
+     "plan": "modelled",
+     "how": "Projecting cream stone 1st-floor erker bay, dark brick upper gable, heavy cornice, and hoist crest",
+     "approxSizeM": [
+      6.3,
+      17.2
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_003063",
+     "note": "Projecting 1st-floor cream canted bay window at Prinsengracht 1075"
+    },
+    {
+     "id": "p1077-white-panels",
+     "kind": "other",
+     "where": "east end #1077",
+     "plan": "modelled",
+     "how": "Brown brick with full-height cream vertical panelled window piers and dark timber shopfront",
+     "approxSizeM": [
+      5.3,
+      16.2
+     ],
+     "seenIn": "TMX7316010203-002542_pano_0000_003063",
+     "note": "White vertical timber-panelled window piers at Prinsengracht 1077"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 21.3,
+   "centre": [
+    4.8996951,
+    52.3627805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1077-east-wing",
+     "kind": "other",
+     "where": "east wing",
+     "plan": "simplified",
+     "how": "Inferred brick connecting wing",
+     "approxSizeM": [
+      21.3,
+      14
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred east wing connecting to Kerkstraat"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 17.1,
+   "centre": [
+    4.8994635,
+    52.362653
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1077-courtyard-e",
+     "kind": "other",
+     "where": "courtyard wing",
+     "plan": "simplified",
+     "how": "Inferred brick wing shell",
+     "approxSizeM": [
+      17.1,
+      4
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard east wing"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 16.9,
+   "centre": [
+    4.8994265,
+    52.3627285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1077-courtyard-w",
+     "kind": "other",
+     "where": "courtyard wing",
+     "plan": "simplified",
+     "how": "Inferred brick wing shell",
+     "approxSizeM": [
+      16.9,
+      4
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard west wing"
+    }
+   ]
+  },
+  {
+   "tag": "w05-254",
+   "bearing": 254,
+   "lengthM": 12.2,
+   "centre": [
+    4.899348,
+    52.3626545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1067-rear-w",
+     "kind": "other",
+     "where": "courtyard wing",
+     "plan": "simplified",
+     "how": "Inferred rear wing shell",
+     "approxSizeM": [
+      12.2,
+      3.5
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard return of #1067"
+    }
+   ]
+  },
+  {
+   "tag": "w06-254",
+   "bearing": 254,
+   "lengthM": 7.9,
+   "centre": [
+    4.8994065,
+    52.362571
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002925_pano_0009_000192",
+   "capturedAt": "2023-01-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1065-side",
+     "kind": "other",
+     "where": "west flank",
+     "plan": "simplified",
+     "how": "Dark brick side shell",
+     "approxSizeM": [
+      7.9,
+      12
+     ],
+     "seenIn": "TMX7316010203-002925_pano_0009_000192",
+     "note": "West courtyard return of #1065-#1067"
+    }
+   ]
+  },
+  {
+   "tag": "w07-254",
+   "bearing": 254,
+   "lengthM": 7.5,
+   "centre": [
+    4.899517,
+    52.3626305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01469",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1075-side",
+     "kind": "other",
+     "where": "rear return",
+     "plan": "simplified",
+     "how": "Brick rear flank shell",
+     "approxSizeM": [
+      7.5,
+      13.3
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01469",
+     "note": "Rear side flank of #1075"
+    }
+   ]
+  },
+  {
+   "tag": "w08-344",
+   "bearing": 344,
+   "lengthM": 7.3,
+   "centre": [
+    4.8993735,
+    52.3627165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01325",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "k-rear-ribbed-frieze",
+     "kind": "sign",
+     "where": "Kerkstraat north frontage of #1077 wing",
+     "plan": "modelled",
+     "how": "Dark slate/grey ribbed shopfront frieze, framed grille storefront openings, and small louvre vents",
+     "approxSizeM": [
+      12.5,
+      4.1
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01325",
+     "note": "Dark grey ribbed timber frieze and grille storefront on Kerkstraat rear wing"
+    }
+   ]
+  },
+  {
+   "tag": "w09-344",
+   "bearing": 344,
+   "lengthM": 6.7,
+   "centre": [
+    4.899437,
+    52.3628095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01324",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "k-rear-brick-panels",
+     "kind": "other",
+     "where": "Kerkstraat north frontage",
+     "plan": "simplified",
+     "how": "Brick masonry with cream trim bays",
+     "approxSizeM": [
+      6.7,
+      4.7
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01324",
+     "note": "Brick and cream-framed Kerkstraat rear wing facade"
+    }
+   ]
+  },
+  {
+   "tag": "w10-345",
+   "bearing": 345,
+   "lengthM": 5,
+   "centre": [
+    4.8995369,
+    52.3625861
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1077-courtyard-n",
+     "kind": "other",
+     "where": "courtyard north face",
+     "plan": "simplified",
+     "how": "Inferred rear brick shell",
+     "approxSizeM": [
+      5,
+      14.2
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard north face"
+    }
+   ]
+  },
+  {
+   "tag": "w11-343",
+   "bearing": 343,
+   "lengthM": 4.4,
+   "centre": [
+    4.899358,
+    52.362549
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "p1065-courtyard-n",
+     "kind": "other",
+     "where": "north rear",
+     "plan": "simplified",
+     "how": "Inferred rear brick shell",
+     "approxSizeM": [
+      4.4,
+      12.1
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard north wall of #1065"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

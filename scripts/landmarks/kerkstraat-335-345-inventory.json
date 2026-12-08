@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-335-345",
+ "pand": "0363100012178567",
+ "brief": "scripts/landmarks/kerkstraat-335-345-brief.md",
+ "signature": [
+  "k335-green-rails",
+  "k335-dark-plinth",
+  "k345-recessed-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 24.3,
+   "centre": [
+    4.89695,
+    52.362619
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02278",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "k335-dark-plinth",
+     "kind": "other",
+     "where": "ground floor #335-#343",
+     "plan": "modelled",
+     "how": "Dark tiled plinth band and double-height glazed lobby bay",
+     "approxSizeM": [
+      24.3,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02278",
+     "note": "Dark charcoal base and double-height glazed lobby #335-#343"
+    },
+    {
+     "id": "k335-green-rails",
+     "kind": "balcony-ironwork",
+     "where": "#335-#343 upper storeys and setback",
+     "plan": "modelled",
+     "how": "Pale cream-grey masonry upper storeys with horizontal concrete slab bands and green balcony balustrades",
+     "approxSizeM": [
+      24.3,
+      16.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02278",
+     "note": "Pale cream brick upper facade with green-framed balconies #335-#343"
+    },
+    {
+     "id": "k345-recessed-bays",
+     "kind": "other",
+     "where": "east section #345",
+     "plan": "modelled",
+     "how": "Grey-brown brick upper walls with horizontal ribbon glazing and concrete terrace bands",
+     "approxSizeM": [
+      12.8,
+      15.1
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02278",
+     "note": "Modern grey-brown brick block #345 with tall glazed bays"
+    }
+   ]
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 14.1,
+   "centre": [
+    4.8970905,
+    52.3627125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02284",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "k345-east-return",
+     "kind": "other",
+     "where": "east flank facing passage",
+     "plan": "modelled",
+     "how": "Matching grey-brown brick flank with vertical side window bays and recessed balcony strips",
+     "approxSizeM": [
+      14.1,
+      15.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02284",
+     "note": "East alley return of #345 with side fenestration"
+    }
+   ]
+  },
+  {
+   "tag": "w03-329",
+   "bearing": 329,
+   "lengthM": 12.5,
+   "centre": [
+    4.8968086,
+    52.362711
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k335-curved-nw",
+     "kind": "other",
+     "where": "north-west rear",
+     "plan": "simplified",
+     "how": "Inferred faceted cream-brick shell matching street material",
+     "approxSizeM": [
+      12.5,
+      15.3
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred faceted curved north-west courtyard drum"
+    }
+   ]
+  },
+  {
+   "tag": "w04-353",
+   "bearing": 353,
+   "lengthM": 6.2,
+   "centre": [
+    4.896978,
+    52.3627625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "k335-north-wing",
+     "kind": "other",
+     "where": "north-center rear",
+     "plan": "simplified",
+     "how": "Inferred cream-brick shell wall",
+     "approxSizeM": [
+      6.2,
+      16.4
+     ],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred north courtyard flank"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

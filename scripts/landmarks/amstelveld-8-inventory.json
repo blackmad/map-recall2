@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "amstelveld-8",
+ "pand": "0363100012178591",
+ "brief": "scripts/landmarks/amstelveld-8-brief.md",
+ "signature": [
+  "av8-coach-doors",
+  "av8-lantern-plaques",
+  "av8-shuttered-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-252",
+   "bearing": 252,
+   "lengthM": 8.2,
+   "centre": [
+    4.8963545,
+    52.362266
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02010",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "av8-coach-doors",
+     "kind": "window-shape",
+     "where": "center ground floor of west facade",
+     "plan": "modelled",
+     "how": "Centered recessed black carriage portal framed in white trim with segmental arch lintel above",
+     "approxSizeM": [
+      2.1,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02010",
+     "note": "Twin black carriage doors beneath brick segmental relieving arch"
+    },
+    {
+     "id": "av8-lantern-plaques",
+     "kind": "lamp",
+     "where": "above carriage doors on 1st-floor pier",
+     "plan": "modelled",
+     "how": "Dark bracket lantern projection over center lintel flanked by twin ochre wooden plaque reliefs",
+     "approxSizeM": [
+      2.6,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02010",
+     "note": "Bracket lantern and flanking ochre wooden sign plaques"
+    },
+    {
+     "id": "av8-shuttered-windows",
+     "kind": "other",
+     "where": "west street front (RM 269)",
+     "plan": "modelled",
+     "how": "Dark brown brick wall with pale plinth base, flanking shuttered ground windows, 3 upper 6-over-6 sashes, white cornice, and dark pantile roof",
+     "approxSizeM": [
+      8.2,
+      11.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02010",
+     "note": "Three-bay dark brick house with white plinth, black shutters, and hipped roof dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 5.4,
+   "centre": [
+    4.896411,
+    52.362238
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02004",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "av8-south-clapboard-wall",
+     "kind": "other",
+     "where": "south flank facing Prinsengracht alley",
+     "plan": "modelled",
+     "how": "White lower board plinth band (`stone`), brick upper wall with twin small 4-pane sashes, and eaves cornice",
+     "approxSizeM": [
+      5.4,
+      5.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02004",
+     "note": "Brick upper south wall over white timber lower garden fence"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

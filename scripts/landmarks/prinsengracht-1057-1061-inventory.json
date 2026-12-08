@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1057-1061",
+ "pand": "0363100012178082",
+ "brief": "scripts/landmarks/prinsengracht-1057-1061-brief.md",
+ "signature": [
+  "p1057-salon-fascia",
+  "p1059-lunette-arches",
+  "p1061-klokgevel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 14.3,
+   "centre": [
+    4.899231,
+    52.3623685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01471",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1057-salon-fascia",
+     "kind": "sign",
+     "where": "west end #1057 ground floor",
+     "plan": "modelled",
+     "how": "Dark brick front with ground salon fascia sign band, recessed timber entrance, cream sash frames, and eaves cornice",
+     "approxSizeM": [
+      4.8,
+      10
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01471",
+     "note": "Dark brick #1057 with dark-and-orange hair-salon fascia"
+    },
+    {
+     "id": "p1059-lunette-arches",
+     "kind": "window-shape",
+     "where": "middle house #1059",
+     "plan": "modelled",
+     "how": "Dark brown brick 3-bay house with projecting cream arch lintel bands over ground and 1st-floor openings and white cornice",
+     "approxSizeM": [
+      4.8,
+      11.3
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01471",
+     "note": "Cream arched lunette lintels at Prinsengracht 1059"
+    },
+    {
+     "id": "p1061-klokgevel",
+     "kind": "crest",
+     "where": "east house #1061",
+     "plan": "modelled",
+     "how": "Brick klokgevel with white stone bell coping trim, central crest plaque, hoist beam, and 3-bay sash grid",
+     "approxSizeM": [
+      4.8,
+      13
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01471",
+     "note": "Bell gable with white crest plaque at Prinsengracht 1061"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 4.8,
+   "centre": [
+    4.8991665,
+    52.362446
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01180",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1057-rear",
+     "kind": "other",
+     "where": "north garden rear",
+     "plan": "simplified",
+     "how": "Rear brick wall with regular courtyard sash windows",
+     "approxSizeM": [
+      4.8,
+      10
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01180",
+     "note": "North rear of #1057-#1059"
+    }
+   ]
+  },
+  {
+   "tag": "w03-346",
+   "bearing": 346,
+   "lengthM": 4.4,
+   "centre": [
+    4.899225,
+    52.362554
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01181",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1061-rear",
+     "kind": "other",
+     "where": "north rear wing",
+     "plan": "simplified",
+     "how": "Brick rear wing shell",
+     "approxSizeM": [
+      4.4,
+      8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01181",
+     "note": "North rear annex of #1061"
+    }
+   ]
+  },
+  {
+   "tag": "w04-257",
+   "bearing": 257,
+   "lengthM": 4.3,
+   "centre": [
+    4.8991495,
+    52.362482
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01175",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "p1061-side",
+     "kind": "other",
+     "where": "west garden flank",
+     "plan": "simplified",
+     "how": "Brick garden flank wall",
+     "approxSizeM": [
+      4.3,
+      8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01175",
+     "note": "Courtyard west flank of #1061 wing"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
