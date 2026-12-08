@@ -9152,15 +9152,15 @@
   }
  },
  "baanders-roosevelt-maasstraat": {
-  "sourceHash": "bfd6fe7f253c66fa",
+  "sourceHash": "db8e361ded2d23f1",
   "buildVersion": 2,
-  "bytes": 105348,
+  "bytes": 105268,
   "triangles": 6441,
   "lod2": {
-   "sourceHash": "bfd6fe7f253c66fa",
+   "sourceHash": "db8e361ded2d23f1",
    "buildVersion": 6,
-   "bytes": 14764,
-   "triangles": 594,
+   "bytes": 14696,
+   "triangles": 595,
    "cap": 600
   }
  },

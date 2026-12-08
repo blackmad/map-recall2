@@ -500,6 +500,18 @@ const maasSideOfTower = (sf: {rings: number[][][]}, pand: number) => {
   const r = sf.rings[0], x = r.reduce((a, p) => a + p[0], 0) / r.length, z = r.reduce((a, p) => a + p[2], 0) / r.length;
   return x < -107 && z > 58.5;
 };
+/**
+ * The last Maasstraat house (0363100012088708) keeps 3DBAG's pitched roof (its edge 12.9-13.4 m on the party line, 15.8 m by the
+ * ridge) beside the mansard pand to its east, whose walls stop at the 15.6 m mansard eaves: between the two the party wall above the
+ * Maas roof was missing, a slit 9.7 m long and up to 2.7 m tall (audit:glb's largest open loop, 29.9 m) through which the mansard's
+ * empty inside showed. One wall on the party line from the Maas roof's edge up to 15.6 m closes it, facing the Maas house (its
+ * part under the Maas roof's higher middle stays hidden in that roof). Complex-frame points read off the GLB's open edges.
+ */
+const MAAS_PARTY: number[][] = [[-86.65, 15.6, 80.4], [-86.65, 13.31, 80.4], [-81.83, 12.89, 88.77], [-81.82, 15.6, 88.77]];
+function closeMaasParty(shell: Shell, pand: number) {
+  (shell.surfaces as {type: string; rings: number[][][]}[]).push({type: 'WallSurface', rings: [MAAS_PARTY.map(p => [...p])]});
+  shell.surfacePand.push(pand);
+}
 const MAAS_HOUSES = new Set(['0363100012101808', '0363100012125360', '0363100012114223', '0363100012088708']);
 let maasShell: Shell | undefined;
 const make = (tag: string, raw: unknown) => (_w: number, _d: number, b: BuildingTools) => {
@@ -507,13 +519,16 @@ const make = (tag: string, raw: unknown) => (_w: number, _d: number, b: Building
   const ids = tag === 'q' ? (raw as {complexBagIds: string[]}).complexBagIds : [];
   const keepPands = ids.length ? new Set(ids.map((id, i) => (MAAS_HOUSES.has(id) ? i : -1)).filter(i => i >= 0)) : undefined;
   const shell = roofed(cutOriels(src, findOriels(src.nativeRings), ORIEL_TOP), seams(raw), keepPands);
+  if (keepPands) closeMaasParty(shell, ids.indexOf('0363100012088708'));
   maasShell = keepPands ? shell : undefined;
   build(b, shell, style(tag, raw));
 };
 
 /**
  * A broad timber dormer on a Maasstraat house's pantile slope (wall 240-8m crop): four white-framed lights in a white front,
- * cap and cheeks (the photo's grey-blue cheek panel is not drawn: a stone or paint body read its lights as floating frames), centred on the house, standing 0.5 m behind the wall line with its back in the roof.
+ * cap and cheeks (the photo's grey-blue cheek panel, wall 240-8m #728b9a, is not drawn: a stone or paint body read its lights as floating
+ * frames, and grey-blue cheeks leave the white front with no host wall for the openings gate, 2026-12-08), centred on the house,
+ * standing 0.5 m behind the wall line with its back in the roof.
  */
 function maasDormer(b: BuildingTools, F: FR, shell: Shell) {
   const w = Math.min(3.4, F.len - 1.6);
