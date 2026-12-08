@@ -728,5 +728,7 @@ test('inZaanhofCourt: the gardens are court; the Zaanstraat and the Spaarndammer
   assert.equal(inZaanhofCourt(0, 0), true);
   assert.equal(inZaanhofCourt(-45, 0), false);
   assert.equal(inZaanhofCourt(20, -75), false);
+  assert.equal(inZaanhofCourt(-41, -50), false, 'the Zaanstraat in front of Zaanstraat 382-389, at the dike');
+  assert.equal(inZaanhofCourt(-20, -50), true);
   assert.equal(inZaanhofCourt(80, -50), false);
 });

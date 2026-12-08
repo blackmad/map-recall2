@@ -9667,15 +9667,15 @@
   }
  },
  "kuipers-zaanhof-zaanstraat-noord": {
-  "sourceHash": "0998067a0caabe2f",
+  "sourceHash": "c7aee30e0bae15f4",
   "buildVersion": 2,
-  "bytes": 54108,
-  "triangles": 3077,
+  "bytes": 59472,
+  "triangles": 3473,
   "lod2": {
-   "sourceHash": "0998067a0caabe2f",
+   "sourceHash": "c7aee30e0bae15f4",
    "buildVersion": 6,
-   "bytes": 13696,
-   "triangles": 598,
+   "bytes": 13512,
+   "triangles": 600,
    "cap": 600
   }
  }

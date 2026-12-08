@@ -86,7 +86,7 @@ type Kind = 'street' | 'court';
 /** The L's court: south of the Spaarndammerdijk row's middle line, east of the Zaanstraat row's, short of the heads. */
 export function inZaanhofCourt(x: number, z: number): boolean {
   const east = (x - -1.6) * 126.8 - (z - 94.9) * 33 > 0;
-  return z > -61 && z < 104 && x < 66 && (east || z < -45);
+  return z > -61 && z < 104 && x < 66 && (east || (z < -45 && x > -33));
 }
 const sideOf = (e: Run): Kind => inZaanhofCourt((e.a[0] + e.b[0]) / 2 + e.n[0] * 3, (e.a[1] + e.b[1]) / 2 + e.n[1] * 3) ? 'court' : 'street';
 
