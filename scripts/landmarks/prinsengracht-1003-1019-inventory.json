@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-1003-1019",
+ "pand": "0363100012168454",
+ "brief": "scripts/landmarks/prinsengracht-1003-1019-brief.md",
+ "signature": [
+  "pg1005_1009_klok_halsgevels",
+  "pg1011_1017_gm207046_quartet",
+  "pg1019_corinthian_double_portico"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 31.3,
+   "centre": [
+    4.8945765,
+    52.3619975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01537",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg1005_1009_klok_halsgevels",
+     "kind": "crest",
+     "where": "Prinsengracht 1003-1009 (s 0..20.19)",
+     "approxSizeM": [
+      20.2,
+      13.8
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-1003-1019/spans/S_0_s0-14.jpg",
+     "how": "klokgevels #1005-#1007 with projecting 3DBAG stoops and #1009 scrolled halsgevel with crossed wheel fanlight"
+    },
+    {
+     "id": "pg1011_1017_gm207046_quartet",
+     "kind": "relief",
+     "where": "Prinsengracht 1011-1017 (s 20.19..45.23)",
+     "approxSizeM": [
+      25,
+      19.3
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-1003-1019/spans/S_2_s29-43.jpg",
+     "how": "GM 207046 monumental 4-house brown-brick quartet over rusticated grey stone ground floor, central white window architraves, keystones and deep modillion cornice"
+    },
+    {
+     "id": "pg1019_corinthian_double_portico",
+     "kind": "colonnade",
+     "where": "Prinsengracht 1019-1019A (s 45.23..57.28)",
+     "approxSizeM": [
+      12.1,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/prinsengracht-1003-1019/spans/S_3_s43-57.jpg",
+     "how": "twin reddish-brown brick houses united by a shared double-arched Corinthian portico, bracketed cornice, steel balcony and twin arched roof dormers"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 16.6,
+   "centre": [
+    4.894378,
+    52.362101
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01543",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsengracht_1003_1019_w02_283_view",
+     "kind": "other",
+     "where": "Side or return view (w02-283, bearing 283deg)",
+     "approxSizeM": [
+      16.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01543",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 7.5,
+   "centre": [
+    4.8944795,
+    52.3621235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 5.9,
+   "centre": [
+    4.8947595,
+    52.362126
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-70-92",
+ "pand": "0363100012179945",
+ "brief": "scripts/landmarks/reguliersgracht-70-92-brief.md",
+ "signature": [
+  "rg92_corner_klokgevel",
+  "rg82_warehouse_neck_shutters",
+  "rg70_78_shopfronts_gable_mix"
+ ],
+ "walls": [
+  {
+   "tag": "w01-88",
+   "bearing": 88,
+   "lengthM": 22.1,
+   "centre": [
+    4.89583,
+    52.361921
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02003",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg92_corner_klokgevel",
+     "kind": "crest",
+     "where": "Reguliersgracht 88-92 & Prinsengracht 1049 (s 0..13.60)",
+     "approxSizeM": [
+      13.6,
+      13.1
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/reguliersgracht-70-92/spans/E_0_s0-16.jpg",
+     "how": "reddish brick corner klokgevel #92/Prinsengracht 1049 with white ground base beside charcoal #90 and #88"
+    },
+    {
+     "id": "rg82_warehouse_neck_shutters",
+     "kind": "window-shape",
+     "where": "Reguliersgracht 80-86 (s 13.60..34.48)",
+     "approxSizeM": [
+      20.9,
+      13.9
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/reguliersgracht-70-92/spans/E_1_s16-31.jpg",
+     "how": "tall central warehouse-neck gable #82 with stacked dark loading shutters and sidelights between brick 2-bay neighbours"
+    },
+    {
+     "id": "rg70_78_shopfronts_gable_mix",
+     "kind": "relief",
+     "where": "Reguliersgracht 70-78 (s 34.48..62.57)",
+     "approxSizeM": [
+      28.1,
+      15.1
+     ],
+     "plan": "modelled",
+     "seenIn": "artifacts/landmark-briefs/reguliersgracht-70-92/spans/E_2_s31-47.jpg",
+     "how": "wide 4-bay cream-shopfront house #78 with roof dormer, charcoal spout gable #76, halsgevel #74, mansard #72 with keystones and corner #70"
+    }
+   ]
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 10.6,
+   "centre": [
+    4.8957445,
+    52.3620175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01987",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersgracht_70_92_w02_357_view",
+     "kind": "other",
+     "where": "Side or return view (w02-357, bearing 357deg)",
+     "approxSizeM": [
+      10.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_01987",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 7.2,
+   "centre": [
+    4.8957675,
+    52.361822
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000835",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersgracht_70_92_w03_193_view",
+     "kind": "other",
+     "where": "Side or return view (w03-193, bearing 193deg)",
+     "approxSizeM": [
+      7.2,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000835",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 6.1,
+   "centre": [
+    4.895682,
+    52.361928
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01990",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersgracht_70_92_w04_13_view",
+     "kind": "other",
+     "where": "Side or return view (w04-13, bearing 13deg)",
+     "approxSizeM": [
+      6.1,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_01990",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 4.5,
+   "centre": [
+    4.8956755,
+    52.3619455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01522",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersgracht_70_92_w05_193_view",
+     "kind": "other",
+     "where": "Side or return view (w05-193, bearing 193deg)",
+     "approxSizeM": [
+      4.5,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_01522",
+     "how": "Cross-checked return/flank alignment against street pano; upper masonry and cornice continuation modelled on ensemble shell"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

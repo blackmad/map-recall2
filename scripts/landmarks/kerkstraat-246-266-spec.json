@@ -1,0 +1,27 @@
+{
+ "id": "kerkstraat-246-266",
+ "name": "Kerkstraat 246-266",
+ "heightMetres": 19.4,
+ "bagYear": 1885,
+ "galleryView": {
+  "yawDeg": 13,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674c41",
+  "red": "#88473b",
+  "greyBrick": "#2d3034",
+  "stone": "#e6e1d4",
+  "concrete": "#8e908c",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473326",
+  "ochre": "#8a4837",
+  "slate": "#44474b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012180090..0363100012179288 (Kerkstraat 246-266, 9 panden); Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kerkstraat-246-266-brief.md & kerkstraat-246-266-inventory.json.",
+ "attribution": {
+  "title": "Kerkstraat 246-266",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Gemeentelijk & Rijksmonumenten Kerkstraat 252-266"
+ }
+}

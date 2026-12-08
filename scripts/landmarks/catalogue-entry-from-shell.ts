@@ -64,8 +64,8 @@ if (at >= 0) {
   const end = text.indexOf('\n }', start + 3) + 3;
   text = text.slice(0, start + 1) + body + text.slice(end);
 } else {
-  const close = text.lastIndexOf('\n }');
-  text = text.slice(0, close + 3) + ',\n' + body + text.slice(close + 3);
+  const close = text.lastIndexOf('}', text.lastIndexOf(']'));
+  text = text.slice(0, close + 1) + ',\n' + body + text.slice(close + 1);
 }
 JSON.parse(text);
 fs.writeFileSync(cat, text);

@@ -131,3 +131,20 @@ export function isBlockedOrNarrowWall(surfaces: Surface[], w: WallGeom, minLen =
   }
   return false;
 }
+
+/**
+ * Like `isBlockedOrNarrowWall`, also checks left/right flanks along the wall tangent so a wide
+ * courtyard wall partially tucked behind an adjacent rear wing does not place zoned windows behind it.
+ */
+export function isBlockedAlongWall(surfaces: Surface[], w: WallGeom, minLen = 3.2, clearM = 2.8): boolean {
+  if (isBlockedOrNarrowWall(surfaces, w, minLen, clearM)) return true;
+  const tx = w.n[1], tz = -w.n[0];
+  for (const u of [-0.35, 0.35]) {
+    const px = w.cx + tx * (u * w.len), pz = w.cz + tz * (u * w.len);
+    for (const d of [0.4, 1.0, 1.8, clearM]) {
+      const rh = roofHeightAt(surfaces as never, px + w.n[0] * d, pz + w.n[1] * d);
+      if (rh !== null && rh > w.yb + 0.4) return true;
+    }
+  }
+  return false;
+}
