@@ -1,0 +1,498 @@
+{
+ "schemaVersion": 1,
+ "id": "kuipers-zaanhof-zaanstraat-zuid",
+ "pand": "0363100012101802",
+ "brief": "scripts/landmarks/kuipers-zaanhof-zaanstraat-zuid-brief.md",
+ "signature": [
+  "zz-w01-gables",
+  "zz-w01-portiek",
+  "zz-w01-oval",
+  "zz-w01-gateway",
+  "zz-w02-gables",
+  "zz-w02-portiek"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 56.7,
+   "centre": [
+    4.871331,
+    52.391386
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00346",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "zz-w01-gables",
+     "kind": "other",
+     "where": "a steep brick gable over every house axis, 6.4 m wide from the eaves at 12.5 m to an apex at 17.1 m, with a pair of small lights and a dark coping",
+     "approxSizeM": [
+      6.4,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "3DBAG draws the gable mass; the pair of lights is not drawn (gable lights left to the shell)"
+    },
+    {
+     "id": "zz-w01-portiek",
+     "kind": "window-shape",
+     "where": "the round-arched portiek on each house axis with its stone stair in view, under a rowlock arch with a cream keystone",
+     "approxSizeM": [
+      1.4,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "portiek(): an opening 1.1 m deep with a dark back, the head rounded in brick, rowlock archBand, cream keystone"
+    },
+    {
+     "id": "zz-w01-oval",
+     "kind": "window-shape",
+     "where": "the upright oval stair light over each portiek, 4.1-5.4 m",
+     "approxSizeM": [
+      0.8,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "oval(): roundLight set in with a dark ring"
+    },
+    {
+     "id": "zz-w01-lintels",
+     "kind": "other",
+     "where": "a cream stone lintel over each door-and-light pair either side of the portiek, 2.3-2.6 m",
+     "approxSizeM": [
+      2.3,
+      0.32
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "cream slab 7 cm proud"
+    },
+    {
+     "id": "zz-w01-windows",
+     "kind": "window-shape",
+     "where": "red-brown outer frames, white sashes with a top light: pairs or three-light windows on the outer quarters, narrow pairs on the first floor and single two-lights above beside the axis",
+     "approxSizeM": [
+      1.05,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "set-in openings 0.17 m deep, red-brown frame, white bars (barCol) and top light; small panes of the top lights left out"
+    },
+    {
+     "id": "zz-w01-doors",
+     "kind": "other",
+     "where": "red-brown doors with a top light beside the portiek",
+     "approxSizeM": [
+      0.85,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "door openings with a red-brown back; the panels left out"
+    },
+    {
+     "id": "zz-w01-eaves",
+     "kind": "other",
+     "where": "a toothed brick course under a cream gutter at 12.2-12.95 m along the whole front",
+     "approxSizeM": [
+      14,
+      0.75
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "a dark brick band 12 cm proud and a cream gutter box 28 cm proud; the teeth left out"
+    },
+    {
+     "id": "zz-w01-dormers",
+     "kind": "other",
+     "where": "broad cream dormers on the slate mansard over the outer quarters",
+     "approxSizeM": [
+      2.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00346",
+     "how": "dormer() from de-bazel-block-kit in cream, where the roof behind is one plane"
+    },
+    {
+     "id": "zz-w01-gateway",
+     "kind": "other",
+     "where": "the segmental gateway arch at Zaanstraat 326-336, open through to the court, under a three-light loggia",
+     "approxSizeM": [
+      5.0,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00354",
+     "how": "gateway(): an opening open through the pand to the court wall, the arch corners filled in brick, a rowlock band and cream springers; the loggia as three deep dark openings under a cream lintel; the gable finial left out"
+    }
+   ]
+  },
+  {
+   "tag": "w02-339",
+   "bearing": 339,
+   "lengthM": 11.1,
+   "centre": [
+    4.8716235,
+    52.3912455
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00347",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "zz-w02-gables",
+     "kind": "other",
+     "where": "a steep brick gable over every house axis, 6.4 m wide from the eaves at 12.5 m to an apex at 17.1 m, with a pair of small lights and a dark coping",
+     "approxSizeM": [
+      6.4,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "3DBAG draws the gable mass; the pair of lights is not drawn (gable lights left to the shell)"
+    },
+    {
+     "id": "zz-w02-portiek",
+     "kind": "window-shape",
+     "where": "the round-arched portiek on each house axis with its stone stair in view, under a rowlock arch with a cream keystone",
+     "approxSizeM": [
+      1.4,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "portiek(): an opening 1.1 m deep with a dark back, the head rounded in brick, rowlock archBand, cream keystone"
+    },
+    {
+     "id": "zz-w02-oval",
+     "kind": "window-shape",
+     "where": "the upright oval stair light over each portiek, 4.1-5.4 m",
+     "approxSizeM": [
+      0.8,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "oval(): roundLight set in with a dark ring"
+    },
+    {
+     "id": "zz-w02-lintels",
+     "kind": "other",
+     "where": "a cream stone lintel over each door-and-light pair either side of the portiek, 2.3-2.6 m",
+     "approxSizeM": [
+      2.3,
+      0.32
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "cream slab 7 cm proud"
+    },
+    {
+     "id": "zz-w02-windows",
+     "kind": "window-shape",
+     "where": "red-brown outer frames, white sashes with a top light: pairs or three-light windows on the outer quarters, narrow pairs on the first floor and single two-lights above beside the axis",
+     "approxSizeM": [
+      1.05,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "set-in openings 0.17 m deep, red-brown frame, white bars (barCol) and top light; small panes of the top lights left out"
+    },
+    {
+     "id": "zz-w02-doors",
+     "kind": "other",
+     "where": "red-brown doors with a top light beside the portiek",
+     "approxSizeM": [
+      0.85,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "door openings with a red-brown back; the panels left out"
+    },
+    {
+     "id": "zz-w02-eaves",
+     "kind": "other",
+     "where": "a toothed brick course under a cream gutter at 12.2-12.95 m along the whole front",
+     "approxSizeM": [
+      14,
+      0.75
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "a dark brick band 12 cm proud and a cream gutter box 28 cm proud; the teeth left out"
+    },
+    {
+     "id": "zz-w02-dormers",
+     "kind": "other",
+     "where": "broad cream dormers on the slate mansard over the outer quarters",
+     "approxSizeM": [
+      2.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00347",
+     "how": "dormer() from de-bazel-block-kit in cream, where the roof behind is one plane"
+    }
+   ]
+  },
+  {
+   "tag": "w03-165",
+   "bearing": 165,
+   "lengthM": 11,
+   "centre": [
+    4.871522,
+    52.391154
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00336",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "zz-w03-gables",
+     "kind": "other",
+     "where": "a steep brick gable over every house axis, 6.4 m wide from the eaves at 12.5 m to an apex at 17.1 m, with a pair of small lights and a dark coping",
+     "approxSizeM": [
+      6.4,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "3DBAG draws the gable mass; the pair of lights is not drawn (gable lights left to the shell)"
+    },
+    {
+     "id": "zz-w03-portiek",
+     "kind": "window-shape",
+     "where": "the round-arched portiek on each house axis with its stone stair in view, under a rowlock arch with a cream keystone",
+     "approxSizeM": [
+      1.4,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "portiek(): an opening 1.1 m deep with a dark back, the head rounded in brick, rowlock archBand, cream keystone"
+    },
+    {
+     "id": "zz-w03-oval",
+     "kind": "window-shape",
+     "where": "the upright oval stair light over each portiek, 4.1-5.4 m",
+     "approxSizeM": [
+      0.8,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "oval(): roundLight set in with a dark ring"
+    },
+    {
+     "id": "zz-w03-lintels",
+     "kind": "other",
+     "where": "a cream stone lintel over each door-and-light pair either side of the portiek, 2.3-2.6 m",
+     "approxSizeM": [
+      2.3,
+      0.32
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "cream slab 7 cm proud"
+    },
+    {
+     "id": "zz-w03-windows",
+     "kind": "window-shape",
+     "where": "red-brown outer frames, white sashes with a top light: pairs or three-light windows on the outer quarters, narrow pairs on the first floor and single two-lights above beside the axis",
+     "approxSizeM": [
+      1.05,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "set-in openings 0.17 m deep, red-brown frame, white bars (barCol) and top light; small panes of the top lights left out"
+    },
+    {
+     "id": "zz-w03-doors",
+     "kind": "other",
+     "where": "red-brown doors with a top light beside the portiek",
+     "approxSizeM": [
+      0.85,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "door openings with a red-brown back; the panels left out"
+    },
+    {
+     "id": "zz-w03-eaves",
+     "kind": "other",
+     "where": "a toothed brick course under a cream gutter at 12.2-12.95 m along the whole front",
+     "approxSizeM": [
+      14,
+      0.75
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "a dark brick band 12 cm proud and a cream gutter box 28 cm proud; the teeth left out"
+    },
+    {
+     "id": "zz-w03-dormers",
+     "kind": "other",
+     "where": "broad cream dormers on the slate mansard over the outer quarters",
+     "approxSizeM": [
+      2.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_02_08_47_34_00336",
+     "how": "dormer() from de-bazel-block-kit in cream, where the roof behind is one plane"
+    }
+   ]
+  },
+  {
+   "tag": "w04-158",
+   "bearing": 158,
+   "lengthM": 10.3,
+   "centre": [
+    4.871679,
+    52.391173
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00334",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w05-68",
+   "bearing": 68,
+   "lengthM": 8.8,
+   "centre": [
+    4.871724,
+    52.3912275
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00527",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w06-74",
+   "bearing": 74,
+   "lengthM": 8.4,
+   "centre": [
+    4.8715305,
+    52.391263
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00526",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w07-75",
+   "bearing": 75,
+   "lengthM": 7.7,
+   "centre": [
+    4.8714695,
+    52.3913965
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00523",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w08-75",
+   "bearing": 75,
+   "lengthM": 7.6,
+   "centre": [
+    4.8714094,
+    52.391525
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00520",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w09-75",
+   "bearing": 75,
+   "lengthM": 7.4,
+   "centre": [
+    4.8713955,
+    52.391592
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00519",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w10-75",
+   "bearing": 75,
+   "lengthM": 7.3,
+   "centre": [
+    4.8714555,
+    52.3914635
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00522",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  },
+  {
+   "tag": "w11-75",
+   "bearing": 75,
+   "lengthM": 7.3,
+   "centre": [
+    4.871514,
+    52.3913335
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00525",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "the crop shows the low Zaanhof houses (block faces zaanhof-*) standing in front of this court wall; the court sides have no public view and take an inferred grid"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas 2025_10_02_08_47_34_00346,2025_10_02_08_47_34_00357,2025_10_02_08_47_34_00354",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten, nummeraanduidingen)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "ordekaart object 14344",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  }
+ ]
+}

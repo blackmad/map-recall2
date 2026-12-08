@@ -260,6 +260,20 @@ const KUIPERS_VEER_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'the flat roof decks between the saddle roofs (3DBAG pieces under 15 degrees)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-kuipers-zaanhof-20261208: the same architects' Zaanhof flats (1918, ordekaart 14344, rijksmonument 526730). The
+ * 2025-10-02 Zaanstraat crops are overcast (brick #63534a-#72574c, the gate pand p66b #664c40); the 2025-07-03/09-29
+ * Spaarndammerdijk crops carry a cool cast (#515a62-#5b5650). */
+const KUIPERS_ZAANHOF_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6b5045', why: 'the brown-red brick (Zaanstraat c15/c75 #63534a-#72574c overcast, gate p66b #664c40)'},
+  greyBrick: {slot: 'brick', measured: '#563c34', why: 'the rowlock arches round the portieken and gateways and the toothed course under the gutter, a step darker'},
+  stone: {slot: 'stucco', measured: '#cdb98f', why: 'the cream stone lintels over the door pairs (c75 #866c50 in shade), the keystones and springers, the cream gutter and dormers'},
+  frame: {slot: 'frame', measured: '#ecebe4', why: 'the white sashes and top-light bars'},
+  red: {slot: 'frame', measured: '#6b2c26', why: 'the red-brown outer window frames'},
+  bronze: {slot: 'door', measured: '#7a2e27', why: 'the red-brown doors beside the portieken'},
+  dark: {slot: 'frame', measured: '#2b2523', why: 'the oval lights\' dark frames and the stair halls behind the portieken'},
+  slate: {slot: 'slate', measured: '#4d5156', why: 'the blue-grey slate mansards and gables\' copings (c69 roof #515a62 under the cool cast)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** The same architects' De Pijp complex (1922): brown brick under slate mansards. The 2025-09-29 crops are overexposed; the
  * 2024-09-04 view of the Talmastraat (w01-168 alt) is the tone source. */
 const KUIPERS_TALMA_TAGS: Readonly<Record<string, SlotTag>> = {
@@ -1096,6 +1110,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'kuipers-vlietstraat': KUIPERS_VEER_TAGS,
   'kuipers-lutmastraat': KUIPERS_TALMA_TAGS,
   'kuipers-talmastraat': KUIPERS_TALMA_TAGS,
+  'kuipers-zaanhof-spaarndammerdijk': KUIPERS_ZAANHOF_TAGS,
+  'kuipers-zaanhof-zaanstraat-noord': KUIPERS_ZAANHOF_TAGS,
+  'kuipers-zaanhof-zaanstraat-zuid': KUIPERS_ZAANHOF_TAGS,
   'zaandammerplein-blok-a-zuid': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-a-west': ZAANDAMMERPLEIN_A,
   'zaandammerplein-blok-a-oost': ZAANDAMMERPLEIN_A,
