@@ -238817,7 +238817,10 @@
         "NL.IMBAG.Pand.0363100012117110",
         "NL.IMBAG.Pand.0363100012138349",
         "NL.IMBAG.Pand.0363100012082858",
-        "NL.IMBAG.Pand.0363100012144818"
+        "NL.IMBAG.Pand.0363100012144818",
+        "passage:NL.IMBAG.Pand.0363100012076198:0",
+        "passage:NL.IMBAG.Pand.0363100012076198:1",
+        "passage:NL.IMBAG.Pand.0363100012076198:2"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -239113,7 +239116,7 @@
         "max": [
           99.55461883544922,
           17.648000717163086,
-          -8.526373863220215
+          -8.533289909362793
         ]
       },
       "placement": {
@@ -239129,22 +239132,22 @@
       "extent": {
         "widthMetres": 76.21558380126953,
         "heightMetres": 17.648000717163086,
-        "depthMetres": 75.55285739898682,
-        "depthCoverage": 1.0087163871693834
+        "depthMetres": 75.54594135284424,
+        "depthCoverage": 1.0086240501047294
       },
-      "triangles": 15071,
-      "bytes": 217628,
+      "triangles": 15443,
+      "bytes": 222352,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a3e65f9ffcb70a85",
+        "sourceHash": "935e919f09037790",
         "buildVersion": 2,
-        "bytes": 77364,
-        "triangles": 4469
+        "bytes": 79552,
+        "triangles": 4574
       },
       "lod2": {
-        "sourceHash": "a3e65f9ffcb70a85",
+        "sourceHash": "935e919f09037790",
         "buildVersion": 6,
-        "bytes": 16144,
+        "bytes": 16184,
         "triangles": 600,
         "cap": 600
       }
@@ -239581,9 +239584,9 @@
           -15.38564395904541
         ],
         "max": [
-          30.534595489501953,
+          30.506120681762695,
           14.98799991607666,
-          101.55330657958984
+          101.54353332519531
         ]
       },
       "placement": {
@@ -239597,24 +239600,24 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 116.93895053863525,
+        "widthMetres": 116.92917728424072,
         "heightMetres": 14.98799991607666,
-        "depthMetres": 55.20383262634277,
-        "depthCoverage": 1.0376660268109543
+        "depthMetres": 55.175357818603516,
+        "depthCoverage": 1.0371307860639758
       },
-      "triangles": 21225,
-      "bytes": 292316,
+      "triangles": 21633,
+      "bytes": 297640,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "35dee6f9c59aafc8",
+        "sourceHash": "881482074a24efbf",
         "buildVersion": 2,
-        "bytes": 94056,
-        "triangles": 5927
+        "bytes": 96684,
+        "triangles": 6023
       },
       "lod2": {
-        "sourceHash": "35dee6f9c59aafc8",
+        "sourceHash": "881482074a24efbf",
         "buildVersion": 6,
-        "bytes": 14080,
+        "bytes": 14296,
         "triangles": 600,
         "cap": 600
       }
@@ -239629,7 +239632,10 @@
         "NL.IMBAG.Pand.0363100012139066",
         "NL.IMBAG.Pand.0363100012117104",
         "NL.IMBAG.Pand.0363100012089295",
-        "NL.IMBAG.Pand.0363100012096887"
+        "NL.IMBAG.Pand.0363100012096887",
+        "passage:NL.IMBAG.Pand.0363100012112601:0",
+        "passage:NL.IMBAG.Pand.0363100012112601:1",
+        "passage:NL.IMBAG.Pand.0363100012112601:2"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -239962,9 +239968,9 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -12.369258880615234,
+          -12.362049102783203,
           0,
-          -107.86480712890625
+          -107.85787200927734
         ],
         "max": [
           74.29962158203125,
@@ -239983,24 +239989,24 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 86.66888046264648,
+        "widthMetres": 86.66167068481445,
         "heightMetres": 15.583000183105469,
-        "depthMetres": 85.21098518371582,
-        "depthCoverage": 0.9931350254512333
+        "depthMetres": 85.20405006408691,
+        "depthCoverage": 0.9930541965511296
       },
-      "triangles": 16840,
-      "bytes": 241048,
+      "triangles": 17152,
+      "bytes": 243428,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "874d56a7c60f728e",
+        "sourceHash": "b2ff3216c1239bf5",
         "buildVersion": 2,
-        "bytes": 81748,
-        "triangles": 4860
+        "bytes": 84492,
+        "triangles": 4967
       },
       "lod2": {
-        "sourceHash": "874d56a7c60f728e",
+        "sourceHash": "b2ff3216c1239bf5",
         "buildVersion": 6,
-        "bytes": 15368,
+        "bytes": 15064,
         "triangles": 600,
         "cap": 600
       }
@@ -240523,11 +240529,11 @@
         "min": [
           -63.36030578613281,
           0,
-          -31.342531204223633
+          -31.335609436035156
         ],
         "max": [
-          -3.7546911239624023,
-          15.222999572753906,
+          -3.761901617050171,
+          15.27299976348877,
           58.2381591796875
         ]
       },
@@ -240542,24 +240548,24 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 89.58069038391113,
-        "heightMetres": 15.222999572753906,
-        "depthMetres": 59.60561466217041,
-        "depthCoverage": 1.018899395934537
+        "widthMetres": 89.57376861572266,
+        "heightMetres": 15.27299976348877,
+        "depthMetres": 59.59840416908264,
+        "depthCoverage": 1.0187761396424384
       },
-      "triangles": 13700,
-      "bytes": 198480,
+      "triangles": 13976,
+      "bytes": 202268,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4881f5e0aad87c8f",
+        "sourceHash": "e9d220aa42cd1c36",
         "buildVersion": 2,
-        "bytes": 70256,
-        "triangles": 4063
+        "bytes": 72012,
+        "triangles": 4135
       },
       "lod2": {
-        "sourceHash": "4881f5e0aad87c8f",
+        "sourceHash": "e9d220aa42cd1c36",
         "buildVersion": 6,
-        "bytes": 15032,
+        "bytes": 14500,
         "triangles": 600,
         "cap": 600
       }

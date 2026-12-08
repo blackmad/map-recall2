@@ -9217,53 +9217,53 @@
   }
  },
  "versteeg-bourbon-noord": {
-  "sourceHash": "a3e65f9ffcb70a85",
+  "sourceHash": "935e919f09037790",
   "buildVersion": 2,
-  "bytes": 77364,
-  "triangles": 4469,
+  "bytes": 79552,
+  "triangles": 4574,
   "lod2": {
-   "sourceHash": "a3e65f9ffcb70a85",
+   "sourceHash": "935e919f09037790",
    "buildVersion": 6,
-   "bytes": 16144,
+   "bytes": 16184,
    "triangles": 600,
    "cap": 600
   }
  },
  "versteeg-bourbon-zuid": {
-  "sourceHash": "35dee6f9c59aafc8",
+  "sourceHash": "881482074a24efbf",
   "buildVersion": 2,
-  "bytes": 94056,
-  "triangles": 5927,
+  "bytes": 96684,
+  "triangles": 6023,
   "lod2": {
-   "sourceHash": "35dee6f9c59aafc8",
+   "sourceHash": "881482074a24efbf",
    "buildVersion": 6,
-   "bytes": 14080,
+   "bytes": 14296,
    "triangles": 600,
    "cap": 600
   }
  },
  "versteeg-coligny-noord": {
-  "sourceHash": "874d56a7c60f728e",
+  "sourceHash": "b2ff3216c1239bf5",
   "buildVersion": 2,
-  "bytes": 81748,
-  "triangles": 4860,
+  "bytes": 84492,
+  "triangles": 4967,
   "lod2": {
-   "sourceHash": "874d56a7c60f728e",
+   "sourceHash": "b2ff3216c1239bf5",
    "buildVersion": 6,
-   "bytes": 15368,
+   "bytes": 15064,
    "triangles": 600,
    "cap": 600
   }
  },
  "versteeg-coligny-zuid": {
-  "sourceHash": "4881f5e0aad87c8f",
+  "sourceHash": "e9d220aa42cd1c36",
   "buildVersion": 2,
-  "bytes": 70256,
-  "triangles": 4063,
+  "bytes": 72012,
+  "triangles": 4135,
   "lod2": {
-   "sourceHash": "4881f5e0aad87c8f",
+   "sourceHash": "e9d220aa42cd1c36",
    "buildVersion": 6,
-   "bytes": 15032,
+   "bytes": 14500,
    "triangles": 600,
    "cap": 600
   }

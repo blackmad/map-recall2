@@ -109,6 +109,54 @@
       "reason": "too-small",
       "note": "0.25 m grilles at the hedge line, hidden by the front-garden hedges at 1.7 m"
      }
+    },
+    {
+     "id": "bn-head-gateway",
+     "kind": "other",
+     "where": "the head on the Willem de Zwijgerlaan (pand 0363100012076198, cropped from its own single-pand brief): a gateway 9.3 m wide and 3.3 m high through the ground floor into the court, between two portieken, under a flat concrete canopy with a middle column",
+     "approxSizeM": [
+      9.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00077",
+     "how": "G element: a dark recess 0.45 m deep, a concrete canopy 10 x 0.92 m at 3.3 m and a square middle post; three storeys of four-light windows over it (U elements). The passage is a recess, not open to the court"
+    },
+    {
+     "id": "bn-head-pavilion",
+     "kind": "other",
+     "where": "the one-storey glazed shop pavilion at the head end, under a pantile hipped roof",
+     "approxSizeM": [
+      5,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_11-17-15_01816",
+     "how": "the low walls of the head take a glazed shop zone (2-light openings 0.45-3.2 m) and a pale gutter board; the hipped roof is 3DBAG's in the pantile colour"
+    },
+    {
+     "id": "bn-head-end",
+     "kind": "window-shape",
+     "where": "the end wall on the Willem de Zwijgerlaan: one stack of wide windows on four storeys",
+     "approxSizeM": [
+      2.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01816",
+     "how": "T element on the end line"
+    },
+    {
+     "id": "bn-head-court",
+     "kind": "balcony-ironwork",
+     "where": "the head's court side: access galleries on the upper storeys and a white-rendered stair shaft",
+     "approxSizeM": [
+      14,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00186",
+     "how": "the gallery zone (decks 1.4 m out with grey balustrades); the white stair shaft and the gateway's court mouth are not drawn"
     }
    ]
   }

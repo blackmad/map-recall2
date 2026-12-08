@@ -28,5 +28,10 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of grey-brown brick under a thin flat-roof overhang with a pale fascia, glazed stair bays with canted glass corners over red doors and concrete canopies, four-light and single windows in alternating short and long bays, access galleries on the court sides. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
- }
+ },
+ "extraSuppressOsmIds": [
+  "passage:NL.IMBAG.Pand.0363100012076198:0",
+  "passage:NL.IMBAG.Pand.0363100012076198:1",
+  "passage:NL.IMBAG.Pand.0363100012076198:2"
+ ]
 }

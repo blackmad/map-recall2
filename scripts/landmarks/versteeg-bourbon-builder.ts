@@ -1,12 +1,13 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
-import {flushFaces, pipe, resetFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {flushFaces, resetFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, roofSlope, type Front, type P2, type Seg, type Win, type Zone} from './hand-block-kit';
 import type {Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import {cantedBayOn} from './canted-bay-kit';
+import {cantedBayOn, facetFrame} from './canted-bay-kit';
+import {cantedBayFacets} from '../../src/canalRecall/landmarks/cantedBay';
 import bourbonNoordSource from './versteeg-bourbon-noord-footprints.json';
 import bourbonZuidSource from './versteeg-bourbon-zuid-footprints.json';
 import colignyNoordSource from './versteeg-coligny-noord-footprints.json';
@@ -175,37 +176,52 @@ const offOf = (pcs: Piece[]) => (s: number) => {
 /** The frame F moved `o` out along its normal. */
 const shifted = (F: FR, o: number): FR => ({len: F.len, f: {...F.f, origin: [F.f.origin[0] + F.f.n[0] * o, F.f.origin[1] + F.f.n[1] * o]}});
 
-/** The eaves: a dark soffit box 0.85 m out, its back 12 cm inside the wall and its top 13 cm over the roof edge (vorkink's
- * z-fight clearances), with a pale fascia board round its front edge. */
+/** The eaves: a dark soffit box 0.8 m out, its back 12 cm inside the wall and its top 13 cm over the roof edge (8 cm over the kit's
+ * coping on the gallery walls), under a pale fascia board 0.42 m tall round its front; the soffit stops 10 cm short of the
+ * board's ends and 7 cm under its top, so no
+ * two faces of the pair lie in one plane or within 3 cm (audit:glb z-fight bands). */
 function eaves(b: BuildingTools, F: FR, s0: number, s1: number, top: number) {
-  slab(b, F.f, (s0 + s1) / 2, top - 0.17, s1 - s0, 0.3, 0.97, C.soffit, -0.12);
-  slab(b, F.f, (s0 + s1) / 2, top - 0.19, s1 - s0, 0.34, 0.12, C.fascia, 0.75);
+  if (s1 - s0 < 0.3) return;
+  slab(b, F.f, (s0 + s1) / 2, top - 0.1, s1 - s0 - 0.2, 0.23, 0.92, C.soffit, -0.12);
+  slab(b, F.f, (s0 + s1) / 2, top - 0.22, s1 - s0, 0.42, 0.14, C.fascia, 0.72);
 }
 
-/** Eaves along the tall pieces of a line, piece by piece on each piece's own plane (merged where neighbours share top and
- * plane), so no board runs past a wall end or a height step; a pale gutter board along the one-storey row. */
+/** Eaves along the tall stretches of a line on the wall that carries them: at every 0.25 m the tallest piece (the most
+ * forward of equals), runs of one top and plane clipped to their pieces' ends and kept 2 cm off a neighbouring run, so no
+ * board runs past a wall end or doubles a wall 3DBAG drew twice; a pale gutter board along the one-storey row. */
 function eavesRun(b: BuildingTools, F: FR, pcs: Piece[]) {
-  const ps = [...pcs].sort((x, y) => x.s0 - y.s0), groups: Piece[] = [];
-  for (const p of ps) {
-    const g = groups.at(-1);
-    if (g && p.s0 <= g.s1 + 0.05 && Math.abs(p.top - g.top) < 0.05 && Math.abs(p.off - g.off) < 0.05) g.s1 = Math.max(g.s1, p.s1);
-    else if (g && p.s1 <= g.s1 + 0.05 && p.top <= g.top + 0.05) continue;
-    else groups.push({...p});
+  if (!pcs.length) return;
+  const lo = Math.min(...pcs.map(p => p.s0)), hi = Math.max(...pcs.map(p => p.s1)), step = 0.25;
+  type Run = {s0: number; s1: number; top: number; off: number};
+  const runs: Run[] = [];
+  for (let s = lo; s < hi; s += step) {
+    const m = Math.min(hi, s + step / 2), on = pcs.filter(p => m >= p.s0 && m <= p.s1);
+    if (!on.length) continue;
+    const p = on.reduce((x, y) => (y.top > x.top + 0.05 || (Math.abs(y.top - x.top) <= 0.05 && y.off > x.off) ? y : x));
+    const r = runs.at(-1);
+    if (r && Math.abs(r.top - p.top) < 0.05 && Math.abs(r.off - p.off) < 0.05 && s <= r.s1 + 1e-6) r.s1 = Math.min(hi, Math.max(r.s1, Math.min(p.s1, s + step)));
+    else runs.push({s0: Math.max(s, p.s0), s1: Math.min(p.s1, s + step), top: p.top, off: p.off});
   }
-  for (const g of groups) {
-    const G = shifted(F, g.off);
-    if (g.top > TALL) eaves(b, G, g.s0, g.s1, g.top);
-    else if (g.top > 2) slab(b, G.f, (g.s0 + g.s1) / 2, g.top - 0.22, g.s1 - g.s0, 0.22, 0.4, C.fascia, 0);
-  }
+  runs.forEach((r, i) => {
+    const s0 = i > 0 && runs[i - 1].s1 > r.s0 - 0.03 ? r.s0 + 0.02 : r.s0, s1 = i + 1 < runs.length && runs[i + 1].s0 < r.s1 + 0.03 ? r.s1 - 0.02 : r.s1;
+    const G = shifted(F, r.off);
+    if (r.top > TALL) eaves(b, G, s0, s1, r.top);
+    else if (r.top > 2 && s1 - s0 > 0.3) slab(b, G.f, (s0 + s1) / 2, r.top - 0.22, s1 - s0, 0.22, 0.4, C.fascia, 0);
+  });
 }
 
-/** The portiek's canopy and its glazed stair bay: canted glass corners, metal mullions, 13 lights high. */
+/** The portiek's canopy and its glazed stair bay: a glass prism with canted corners, its grey metal mullions and 13 rows of
+ * transoms laid on each facet 4 cm proud (no pane frame panels: on 0.45 m cants they met the front's in one plane). */
 function portiek(b: BuildingTools, F: FR, s: number) {
   slab(b, F.f, s, 2.22, 2.6, 0.14, 0.75, C.concrete);
-  cantedBayOn(b, F.f, {plan: {t: s, base: 1.95, front: 1.35, out: 0.32}, body: BAY,
-    windows: [{y0: BAY[0] + 0.06, y1: BAY[1] - 0.06, cols: 2, rows: 13, sideCols: 1, margin: 0.04, fw: 0.05, out: 0.02}],
-    bands: [{y: BAY[1], h: 0.12, d: 0.03}],
-    colours: {wall: C.metal, trim: C.metal, glass: C.glass, frame: C.metal}});
+  const plan = {t: s, base: 1.95, front: 1.35, out: 0.32};
+  cantedBayOn(b, F.f, {plan, body: BAY, bands: [{y: BAY[1], h: 0.12, d: 0.03}], colours: {wall: C.glass, trim: C.metal, glass: C.glass, frame: C.metal}});
+  const rows = 13, rh = (BAY[1] - BAY[0]) / rows;
+  for (const fc of cantedBayFacets(plan)) {
+    const ff = facetFrame(F.f, fc), w = fc.width;
+    for (let k = 0; k < rows; k++) slab(b, ff, w / 2, BAY[0] + k * rh, w - 0.1, 0.05, 0.04, C.metal);
+    for (const t of fc.index === 1 ? [0.04, w / 2, w - 0.04] : [0.04, w - 0.04]) slab(b, ff, t, BAY[0], 0.05, BAY[1] - BAY[0], 0.04, C.metal);
+  }
 }
 
 function makeFront(lay: Layout, surfaces: Surf[]): Front {
@@ -219,7 +235,14 @@ function makeFront(lay: Layout, surfaces: Surf[]): Front {
     // the gateway's canopy, 0.8 m out over its whole width, and its round-shafted middle column (a square post here)
     for (const g of gates) { const G = shifted(F, off(g)); slab(bb, G.f, g, 3.3, 10.0, 0.16, 0.92, C.concrete, -0.12); slab(bb, G.f, g, 0, 0.35, 3.3, 0.35, C.concrete, -0.4); }
     // a downpipe in the middle of every bay between two stair bays
-    for (let k = 0; k + 1 < stairs.length; k++) { const m = (stairs[k] + stairs[k + 1]) / 2; if (gates.some(g => Math.abs(g - m) < 5)) continue; pipe(bb, shifted(F, off(m)), m, 0.15, top(m) - 0.3, C.metal); }
+    for (let k = 0; k + 1 < stairs.length; k++) {
+      let m = (stairs[k] + stairs[k + 1]) / 2;
+      if (gates.some(g => Math.abs(g - m) < 5)) continue;
+      // the bay middle is the party line, where 3DBAG's walls jog a few cm: the pipe stands just past the jog, clear of its face
+      const e = pcs.flatMap(p => [p.s0, p.s1]).find(v => Math.abs(v - m) < 0.15);
+      if (e !== undefined) m = e + 0.16;
+      slab(bb, shifted(F, off(m)).f, m, 0.15, 0.12, top(m) - 0.45, 0.1, C.metal, 0.02);
+    }
     eavesRun(bb, F, pcs);
   }};
 }

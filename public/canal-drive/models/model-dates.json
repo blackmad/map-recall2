@@ -10867,23 +10867,63 @@
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-noord": {
-      "updatedAt": "2026-12-08T01:33:43.780Z",
-      "version": "a3e65f9ffcb70a85",
+      "updatedAt": "2026-12-08T01:42:15.744Z",
+      "version": "935e919f09037790",
       "dateSource": "asset-update"
     },
     "versteeg-bourbon-zuid": {
-      "updatedAt": "2026-12-08T01:27:25.660Z",
-      "version": "35dee6f9c59aafc8",
+      "updatedAt": "2026-12-08T01:42:15.849Z",
+      "version": "881482074a24efbf",
       "dateSource": "asset-update"
     },
     "versteeg-coligny-noord": {
-      "updatedAt": "2026-12-08T01:33:43.861Z",
-      "version": "874d56a7c60f728e",
+      "updatedAt": "2026-12-08T01:42:15.912Z",
+      "version": "b2ff3216c1239bf5",
       "dateSource": "asset-update"
     },
     "versteeg-coligny-zuid": {
-      "updatedAt": "2026-12-08T01:27:48.745Z",
-      "version": "4881f5e0aad87c8f",
+      "updatedAt": "2026-12-08T01:42:15.963Z",
+      "version": "e9d220aa42cd1c36",
+      "dateSource": "asset-update"
+    },
+    "versteeg-bourbon-noord.lod1": {
+      "updatedAt": "2026-12-08T01:34:59.610Z",
+      "version": "834ba1722128ebd4",
+      "dateSource": "asset-update"
+    },
+    "versteeg-bourbon-noord.lod2": {
+      "updatedAt": "2026-12-08T01:35:00.502Z",
+      "version": "3076d35d8e9d3c80",
+      "dateSource": "asset-update"
+    },
+    "versteeg-bourbon-zuid.lod1": {
+      "updatedAt": "2026-12-08T01:34:59.700Z",
+      "version": "e0b0d2937f61d2b7",
+      "dateSource": "asset-update"
+    },
+    "versteeg-bourbon-zuid.lod2": {
+      "updatedAt": "2026-12-08T01:35:01.697Z",
+      "version": "22436e8f700d13a7",
+      "dateSource": "asset-update"
+    },
+    "versteeg-coligny-noord.lod1": {
+      "updatedAt": "2026-12-08T01:34:59.737Z",
+      "version": "213faaeea639cfc2",
+      "dateSource": "asset-update"
+    },
+    "versteeg-coligny-noord.lod2": {
+      "updatedAt": "2026-12-08T01:35:02.519Z",
+      "version": "f20ce62695b90d0d",
+      "dateSource": "asset-update"
+    },
+    "versteeg-coligny-zuid.lod1": {
+      "updatedAt": "2026-12-08T01:34:59.772Z",
+      "version": "1d9b65532a68c3fc",
+      "dateSource": "asset-update"
+    },
+    "versteeg-coligny-zuid.lod2": {
+      "updatedAt": "2026-12-08T01:35:03.284Z",
+      "version": "ad86693a8ccfa508",
       "dateSource": "asset-update"
     }
   }
