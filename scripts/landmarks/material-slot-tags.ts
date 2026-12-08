@@ -1,3 +1,19 @@
+/** Lane blocks-versteeg-bourbon-20261208: G. Versteeg's 1937 Bos en Lommer housing (ordekaart 14865), one palette for the
+ * four parts. Brick read off the overcast 2025 brief crops: bn w01-134 #7a7168 / #716a5b, bz w02-78 #6a5a4b, cn w02-314 #6a625a,
+ * cz w02-314 #726459 (between the windows); drawn as the grey-brown between, matching Vorkink's #75685b across the street. */
+const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6c5d52', why: 'the grey-brown brick (bn w01-134 #716a5b, bz w02-78 #6a5a4b, cz w02-314 #726459, overcast)'},
+  frame: {slot: 'frame', measured: '#d6d6ce', why: 'the pale grey window and door frames'},
+  red: {slot: 'door', measured: '#8a2f2b', why: 'the red portiek doors and the row-house doors (bn w01-134)'},
+  stone: {slot: 'paint', measured: '#9a9c98', why: 'the grey metal stair-bay mullions, door side panels and downpipes'},
+  concrete: {slot: 'paint', measured: '#c4c0b6', why: 'the door canopies, window sills and gallery decks'},
+  pink: {slot: 'paint', measured: '#d9dad2', why: 'palette name only: the pale eaves fascia and the gutter board of the row (bn w01-134)'},
+  bronze: {slot: 'paint', measured: '#4f4139', why: 'the dark boarded eaves soffit seen from below (bn w01-134 #5b4c44)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'palette name only: the flat roofs'},
+  ochre: {slot: 'roofTile', measured: '#6f6560', why: 'the grey-brown pantile hipped roof of the one-storey row (cz w03-224)'},
+  blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-leliman-koekoeksplein-20261207: J.H.W. Leliman's Koekoeksplein complex (ordekaart 14247, 1920-21). The 2025-09-04
  * crops are overcast with a cool cast (w04-191 brick piers #70645a-#827467, w01-33 sunlit #8a5a4c); the frames a pale cream-yellow
  * (w04-191 #b7b48f in shade, #e0e4c8 lit), the dormer cheeks and gable boarding mint (w04-191 #b1e1be lit). */
@@ -950,6 +966,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'vorkink-bourbonstraat': VORKINK_TAGS,
   'vorkink-doormanstraat': VORKINK_TAGS,
   'vorkink-burenstraat-oost': VORKINK_TAGS,
+  'versteeg-bourbon-noord': VERSTEEG_TAGS,
+  'versteeg-bourbon-zuid': VERSTEEG_TAGS,
+  'versteeg-coligny-noord': VERSTEEG_TAGS,
+  'versteeg-coligny-zuid': VERSTEEG_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,

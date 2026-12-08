@@ -1,0 +1,339 @@
+{
+ "schemaVersion": 1,
+ "id": "versteeg-coligny-zuid",
+ "pand": "0363100012091228",
+ "brief": "scripts/landmarks/versteeg-coligny-zuid-brief.md",
+ "signature": [
+  "czw02-stairs",
+  "czw02-doors",
+  "czw02-fourlight",
+  "czw02-eaves",
+  "cz-row-roof",
+  "cz-row-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-134",
+   "bearing": 134,
+   "lengthM": 73.2,
+   "centre": [
+    4.8574645,
+    52.380395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, access galleries on the upper storeys (inferred; the galleries of both wings are seen behind the one-storey row in versteeg-coligny-zuid w03-224, 2025_09_26_07_41_39_00137)"
+  },
+  {
+   "tag": "w02-314",
+   "bearing": 314,
+   "lengthM": 72.3,
+   "centre": [
+    4.8573615,
+    52.380462
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00152",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "czw02-stairs",
+     "kind": "window-shape",
+     "where": "every portiek on the Louise de Colignystraat: a glazed stair bay 1.9 m wide with canted glass corners, standing proud over the door canopy up to the top-floor window heads, grey metal mullions, about 13 lights high",
+     "approxSizeM": [
+      1.9,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "how": "S elements in LAYOUTS: canted-bay-kit prism (base 1.95, front 1.35, 0.32 out) from 2.45 to 13.12 m, glazing 2 x 13 on the front facet and 1 x 13 on each cant, a cap band"
+    },
+    {
+     "id": "czw02-doors",
+     "kind": "canopy",
+     "where": "each portiek on the Louise de Colignystraat: a red door between two grey side panels, under a thin flat concrete canopy",
+     "approxSizeM": [
+      2.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "how": "three openings set 0.25 m in (red door 1.0 m, grey panels 0.6 m) and a concrete slab 2.6 x 0.75 m at 2.22 m"
+    },
+    {
+     "id": "czw02-fourlight",
+     "kind": "window-shape",
+     "where": "the Louise de Colignystraat: four-light windows 2.9 m wide on every storey including the raised ground floor, in pairs between the stair bays, pale frames with a low transom and concrete sills",
+     "approxSizeM": [
+      2.9,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "how": "T elements: one opening per storey (rows 2.0-3.85, 5.0-6.88, 8.12-10.05, 11.2-13.07 m), set 0.18 m in, 4 lights, a bar 0.55 m over the sill, concrete sill"
+    },
+    {
+     "id": "czw02-singles",
+     "kind": "window-shape",
+     "where": "the Louise de Colignystraat: single narrow windows either side of the four-light pair in every long bay",
+     "approxSizeM": [
+      1.05,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "how": "w elements: 1.05 m openings per storey, set 0.18 m in, same transom and sill"
+    },
+    {
+     "id": "czw02-eaves",
+     "kind": "other",
+     "where": "the roof edge: a thin flat-roof overhang about 0.85 m out, a pale fascia over a dark boarded soffit",
+     "approxSizeM": [
+      60,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "how": "a dark soffit box 0.85 m out with its top 13 cm over the roof edge and a pale fascia board 0.34 m tall round its front"
+    },
+    {
+     "id": "czw02-pipes",
+     "kind": "other",
+     "where": "a grey downpipe in the middle of every bay between two stair bays, eaves to ground",
+     "approxSizeM": [
+      0.12,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "how": "pipe() at each bay middle, 0.15 m to the eaves"
+    },
+    {
+     "id": "czw02-vents",
+     "kind": "other",
+     "where": "small grilled basement vents in the brick plinth under the ground-floor windows",
+     "approxSizeM": [
+      0.25,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_07_41_39_00152",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.25 m grilles at the hedge line, hidden by the front-garden hedges at 1.7 m"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-224",
+   "bearing": 224,
+   "lengthM": 40.3,
+   "centre": [
+    4.857197,
+    52.380025
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00137",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "cz-row-roof",
+     "kind": "other",
+     "where": "the one-storey row Bestevâerstraat 222-230: a grey-brown pantile hipped roof over five houses",
+     "approxSizeM": [
+      40,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00137",
+     "how": "the 3DBAG hipped roof in the pantile colour (roofFor: slope over 12 deg) with a pale gutter board"
+    },
+    {
+     "id": "cz-row-windows",
+     "kind": "window-shape",
+     "where": "the one-storey row: wide three-light windows, two per house, pale frames",
+     "approxSizeM": [
+      2.1,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00137",
+     "how": "H elements: 2.1 x 1.7 m openings at 0.7 m, 3 lights, transom, concrete sill"
+    },
+    {
+     "id": "cz-row-doors",
+     "kind": "window-shape",
+     "where": "the one-storey row: a red front door per house with a small glazed upper panel",
+     "approxSizeM": [
+      0.95,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00137",
+     "how": "E elements: 0.95 m red openings set 0.2 m in, a bar at 1.7 m"
+    },
+    {
+     "id": "cz-row-lamps",
+     "kind": "lamp",
+     "where": "small wall lamps and house-number plates beside the doors",
+     "approxSizeM": [
+      0.2,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_07_41_39_00137",
+     "skip": {
+      "reason": "too-small",
+      "note": "20 cm fittings beside the doors"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-44",
+   "bearing": 44,
+   "lengthM": 34.1,
+   "centre": [
+    4.85729,
+    52.380044
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "the one-storey row's court side: one storey of windows (inferred)"
+  },
+  {
+   "tag": "w05-223",
+   "bearing": 223,
+   "lengthM": 7.8,
+   "centre": [
+    4.8570449,
+    52.38018
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00141",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "czw05-head",
+     "kind": "window-shape",
+     "where": "a blank brick head: two small square lights high up (others hidden by the row roof and trees)",
+     "approxSizeM": [
+      7.8,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00141",
+     "how": "q3.4: two 0.4 m square lights at 6.6 and 9.7 m in the blank brick head"
+    }
+   ]
+  },
+  {
+   "tag": "w06-134",
+   "bearing": 134,
+   "lengthM": 5.8,
+   "centre": [
+    4.8574425,
+    52.37992
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00129",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "czw06-head",
+     "kind": "window-shape",
+     "where": "a blank brick head: short brick return",
+     "approxSizeM": [
+      5.8,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00129",
+     "how": "plain brick (a short return beside the head)"
+    }
+   ]
+  },
+  {
+   "tag": "w07-313",
+   "bearing": 313,
+   "lengthM": 5.5,
+   "centre": [
+    4.8570085,
+    52.380167
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00145",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "czw07-head",
+     "kind": "window-shape",
+     "where": "a blank brick head: short brick return",
+     "approxSizeM": [
+      5.5,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00145",
+     "how": "plain brick (a short return beside the head)"
+    }
+   ]
+  },
+  {
+   "tag": "w08-43",
+   "bearing": 43,
+   "lengthM": 4.7,
+   "centre": [
+    4.8570614,
+    52.3801705
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00149",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "czw08-head",
+     "kind": "window-shape",
+     "where": "a blank brick head: short brick return",
+     "approxSizeM": [
+      4.7,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00149",
+     "how": "plain brick (a short return beside the head)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (addresses, construction year)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, G. Versteeg 1937, object 14865)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

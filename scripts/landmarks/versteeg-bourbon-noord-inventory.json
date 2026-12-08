@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "versteeg-bourbon-noord",
+ "pand": "0363100012076198",
+ "brief": "scripts/landmarks/versteeg-bourbon-noord-brief.md",
+ "signature": [
+  "bnw01-stairs",
+  "bnw01-doors",
+  "bnw01-fourlight",
+  "bnw01-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-134",
+   "bearing": 134,
+   "lengthM": 65.2,
+   "centre": [
+    4.8586675,
+    52.380719
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_07_41_39_00086",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bnw01-stairs",
+     "kind": "window-shape",
+     "where": "every portiek on the Charlotte de Bourbonstraat: a glazed stair bay 1.9 m wide with canted glass corners, standing proud over the door canopy up to the top-floor window heads, grey metal mullions, about 13 lights high",
+     "approxSizeM": [
+      1.9,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "how": "S elements in LAYOUTS: canted-bay-kit prism (base 1.95, front 1.35, 0.32 out) from 2.45 to 13.12 m, glazing 2 x 13 on the front facet and 1 x 13 on each cant, a cap band"
+    },
+    {
+     "id": "bnw01-doors",
+     "kind": "canopy",
+     "where": "each portiek on the Charlotte de Bourbonstraat: a red door between two grey side panels, under a thin flat concrete canopy",
+     "approxSizeM": [
+      2.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "how": "three openings set 0.25 m in (red door 1.0 m, grey panels 0.6 m) and a concrete slab 2.6 x 0.75 m at 2.22 m"
+    },
+    {
+     "id": "bnw01-fourlight",
+     "kind": "window-shape",
+     "where": "the Charlotte de Bourbonstraat: four-light windows 2.9 m wide on every storey including the raised ground floor, in pairs between the stair bays, pale frames with a low transom and concrete sills",
+     "approxSizeM": [
+      2.9,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "how": "T elements: one opening per storey (rows 2.0-3.85, 5.0-6.88, 8.12-10.05, 11.2-13.07 m), set 0.18 m in, 4 lights, a bar 0.55 m over the sill, concrete sill"
+    },
+    {
+     "id": "bnw01-singles",
+     "kind": "window-shape",
+     "where": "the Charlotte de Bourbonstraat: single narrow windows either side of the four-light pair in every long bay",
+     "approxSizeM": [
+      1.05,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "how": "w elements: 1.05 m openings per storey, set 0.18 m in, same transom and sill"
+    },
+    {
+     "id": "bnw01-eaves",
+     "kind": "other",
+     "where": "the roof edge: a thin flat-roof overhang about 0.85 m out, a pale fascia over a dark boarded soffit",
+     "approxSizeM": [
+      60,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "how": "a dark soffit box 0.85 m out with its top 13 cm over the roof edge and a pale fascia board 0.34 m tall round its front"
+    },
+    {
+     "id": "bnw01-pipes",
+     "kind": "other",
+     "where": "a grey downpipe in the middle of every bay between two stair bays, eaves to ground",
+     "approxSizeM": [
+      0.12,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "how": "pipe() at each bay middle, 0.15 m to the eaves"
+    },
+    {
+     "id": "bnw01-vents",
+     "kind": "other",
+     "where": "small grilled basement vents in the brick plinth under the ground-floor windows",
+     "approxSizeM": [
+      0.25,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_07_41_39_00086",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.25 m grilles at the hedge line, hidden by the front-garden hedges at 1.7 m"
+     }
+    },
+    {
+     "id": "bn-head-gateway",
+     "kind": "other",
+     "where": "the head on the Willem de Zwijgerlaan (pand 0363100012076198, cropped from its own single-pand brief): a gateway 9.3 m wide and 3.3 m high through the ground floor into the court, between two portieken, under a flat concrete canopy with a middle column",
+     "approxSizeM": [
+      9.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_07_41_39_00077",
+     "how": "G element: a dark recess 0.45 m deep, a concrete canopy 10 x 0.92 m at 3.3 m and a square middle post; three storeys of four-light windows over it (U elements). The passage is a recess, not open to the court"
+    },
+    {
+     "id": "bn-head-pavilion",
+     "kind": "other",
+     "where": "the one-storey glazed shop pavilion at the head end, under a pantile hipped roof",
+     "approxSizeM": [
+      5,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_11-17-15_01816",
+     "how": "the low walls of the head take a glazed shop zone (2-light openings 0.45-3.2 m) and a pale gutter board; the hipped roof is 3DBAG's in the pantile colour"
+    },
+    {
+     "id": "bn-head-end",
+     "kind": "window-shape",
+     "where": "the end wall on the Willem de Zwijgerlaan: one stack of wide windows on four storeys",
+     "approxSizeM": [
+      2.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01816",
+     "how": "T element on the end line"
+    },
+    {
+     "id": "bn-head-court",
+     "kind": "balcony-ironwork",
+     "where": "the head's court side: access galleries on the upper storeys and a white-rendered stair shaft",
+     "approxSizeM": [
+      14,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_07_41_39_00186",
+     "how": "the gallery zone (decks 1.4 m out with grey balustrades); the white stair shaft and the gateway's court mouth are not drawn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (addresses, construction year)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, G. Versteeg 1937, object 14865)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
