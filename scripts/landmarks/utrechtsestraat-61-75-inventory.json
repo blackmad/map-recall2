@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-61-75",
+ "pand": "0363100012178799",
+ "brief": "scripts/landmarks/utrechtsestraat-61-75-brief.md",
+ "signature": [
+  "ut61_bakkerij_verhagen_1887",
+  "ut63_69_shopfronts_eriel_cornices",
+  "ut71_75_gothic_white_charcoal_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-257",
+   "bearing": 257,
+   "lengthM": 29,
+   "centre": [4.8985599, 52.3633835],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02312",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_bakkerij_verhagen_1887",
+     "kind": "relief",
+     "where": "Utrechtsestraat W front s=0..16 (#61-#65)",
+     "approxSizeM": [16.2, 13.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02312",
+     "how": "1887 red-brown brick Bakkerij Verhagen (#61) with dark walnut double-height shopfront and stepped gable beside #63 Vicino with projecting white bay window and #65 with bracketed cornice"
+    },
+    {
+     "id": "ut63_69_shopfronts_eriel_cornices",
+     "kind": "canopy",
+     "where": "Utrechtsestraat W front s=16..27 (#67-#69)",
+     "approxSizeM": [10.6, 14.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02312",
+     "how": "dark-shopfront 3-bay #67 Gall & Gall with deep bracketed cornice beside 2-storey white-framed glazed shopfront of #69"
+    },
+    {
+     "id": "ut71_75_gothic_white_charcoal_row",
+     "kind": "window-shape",
+     "where": "Utrechtsestraat W front s=27..40 (#71-#75)",
+     "approxSizeM": [13.4, 12.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_02312",
+     "how": "white stone Gothic-arched #71 W. de Graaf beside white-plastered #73 with ochre awning and dark charcoal #75 Screaming Beans"
+    }
+   ]
+  },
+  {
+   "tag": "w02-346",
+   "bearing": 346,
+   "lengthM": 19.8,
+   "centre": [4.8986499, 52.3635315],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00876",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_kg766_stone_balcony_corner",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 766 & #61 corner N front",
+     "approxSizeM": [13.1, 18.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00876",
+     "how": "carved sandstone #766 entrance with first-floor wrought-iron balcony beside dark charcoal #61 corner return with white window surrounds"
+    }
+   ]
+  },
+  {
+   "tag": "w03-165",
+   "bearing": 165,
+   "lengthM": 5.8,
+   "centre": [4.8988086, 52.3634172],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track30_Sphere_00280",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_rear_south_return_5m",
+     "kind": "other",
+     "where": "Rear courtyard south return",
+     "approxSizeM": [5.8, 12.0],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track30_Sphere_00280",
+     "how": "plain brick courtyard return wall"
+    }
+   ]
+  },
+  {
+   "tag": "w04-345",
+   "bearing": 345,
+   "lengthM": 5.6,
+   "centre": [4.8988425, 52.3633365],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track30_Sphere_00289",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_rear_north_return_5m",
+     "kind": "other",
+     "where": "Rear courtyard north return",
+     "approxSizeM": [5.6, 12.0],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track30_Sphere_00289",
+     "how": "brick courtyard wing with sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w05-78",
+   "bearing": 78,
+   "lengthM": 4.8,
+   "centre": [4.898775, 52.3633894],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_east_rear_78",
+     "kind": "other",
+     "where": "East rear wall",
+     "approxSizeM": [4.8, 12.0],
+     "plan": "simplified",
+     "seenIn": "inferred rear courtyard footprint",
+     "how": "brick rear elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w06-77",
+   "bearing": 77,
+   "lengthM": 4.5,
+   "centre": [4.8988895, 52.3633235],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_east_rear_77",
+     "kind": "other",
+     "where": "East rear wing",
+     "approxSizeM": [4.5, 12.0],
+     "plan": "simplified",
+     "seenIn": "inferred rear courtyard footprint",
+     "how": "brick rear elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w07-77",
+   "bearing": 77,
+   "lengthM": 4.1,
+   "centre": [4.898843, 52.363442],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ut61_east_rear_upper",
+     "kind": "other",
+     "where": "East rear upper wing",
+     "approxSizeM": [4.1, 12.0],
+     "plan": "simplified",
+     "seenIn": "inferred rear courtyard footprint",
+     "how": "brick rear elevation"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

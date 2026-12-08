@@ -715,6 +715,14 @@ import {buildKerkstraat386412} from './kerkstraat-386-412-builder';
 import {buildKerkstraat338374} from './kerkstraat-338-374-builder';
 import {buildAmstelveld121} from './amstelveld-1-21-builder';
 import {buildUtrechtsestraat93117} from './utrechtsestraat-93-117-builder';
+import {buildKeizersgracht768784} from './keizersgracht-768-784-builder';
+import {buildKeizersgracht786804} from './keizersgracht-786-804-builder';
+import {buildKeizersgracht808824} from './keizersgracht-808-824-builder';
+import {buildAmstel236248} from './amstel-236-248-builder';
+import {buildAmstel250256} from './amstel-250-256-builder';
+import {buildUtrechtsestraat6175} from './utrechtsestraat-61-75-builder';
+import {buildUtrechtsestraat7791} from './utrechtsestraat-77-91-builder';
+import {buildKerkstraat425451} from './kerkstraat-425-451-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1702,6 +1710,14 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kerkstraat-338-374')buildKerkstraat338374(w,d,helpers);
     else if(id==='amstelveld-1-21')buildAmstelveld121(w,d,helpers);
     else if(id==='utrechtsestraat-93-117')buildUtrechtsestraat93117(w,d,helpers);
+    else if(id==='keizersgracht-768-784')buildKeizersgracht768784(w,d,helpers);
+    else if(id==='keizersgracht-786-804')buildKeizersgracht786804(w,d,helpers);
+    else if(id==='keizersgracht-808-824')buildKeizersgracht808824(w,d,helpers);
+    else if(id==='amstel-236-248')buildAmstel236248(w,d,helpers);
+    else if(id==='amstel-250-256')buildAmstel250256(w,d,helpers);
+    else if(id==='utrechtsestraat-61-75')buildUtrechtsestraat6175(w,d,helpers);
+    else if(id==='utrechtsestraat-77-91')buildUtrechtsestraat7791(w,d,helpers);
+    else if(id==='kerkstraat-425-451')buildKerkstraat425451(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

@@ -1,0 +1,23 @@
+{
+ "name": "Amstel 250-256",
+ "heightMetres": 18.5,
+ "galleryView": {"yawDeg": 73, "pitchDeg": 14},
+ "bagYear": 1721,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0)",
+ "materialOverrides": {
+  "brick": "#674e44",
+  "red": "#9c4842",
+  "greyBrick": "#2e3135",
+  "stone": "#e6e3d9",
+  "concrete": "#8e8f8b",
+  "frame": "#efeee8",
+  "dark": "#202224",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Amstel 250-256",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 244-247"
+ }
+}

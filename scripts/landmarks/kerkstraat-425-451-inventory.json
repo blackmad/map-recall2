@@ -1,0 +1,230 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkstraat-425-451",
+ "pand": "0363100012182630",
+ "brief": "scripts/landmarks/kerkstraat-425-451-brief.md",
+ "signature": [
+  "ks425_garage_quoins_stepped_dormer",
+  "ks431_439_canted_bays_red_doors",
+  "ks441_453_klokgevel_grey_plinths_hoists"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 53.8,
+   "centre": [4.900916, 52.3633615],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001664_pano_0000_002674",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks425_garage_quoins_stepped_dormer",
+     "kind": "relief",
+     "where": "Kerkstraat S front s=0.9..22 (#425-#429)",
+     "approxSizeM": [21.1, 15.7],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001664_pano_0000_002674",
+     "how": "double-fronted #425-427 Garage Kerkstraat with cream ashlar base, white stone quoined pilasters, dentil cornice and central stepped attic tower beside #429 eaves"
+    },
+    {
+     "id": "ks431_439_canted_bays_red_doors",
+     "kind": "window-shape",
+     "where": "Kerkstraat S front s=22..38.8 (#431-#439)",
+     "approxSizeM": [16.8, 15.9],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001664_pano_0000_002674",
+     "how": "1939 brown-brick houses (#431-#439) with 3-storey projecting canted white timber bays over dark and red multi-pane garage doors"
+    },
+    {
+     "id": "ks441_453_klokgevel_grey_plinths_hoists",
+     "kind": "crest",
+     "where": "Kerkstraat S front s=38.8..72.4 (#441-#453)",
+     "approxSizeM": [33.6, 15.9],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001664_pano_0000_002674",
+     "how": "dark charcoal 3-bay klokgevel #441 with oval oculi and white carriage doors beside brick #443, grey-plinth doorway row #445-#451 with eaves hoists, and charcoal #453"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 15.7,
+   "centre": [4.9004945, 52.3633565],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01310",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks425_west_flank_15m",
+     "kind": "other",
+     "where": "West garage side wing",
+     "approxSizeM": [15.7, 15.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01310",
+     "how": "brick west wing with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-343",
+   "bearing": 343,
+   "lengthM": 12.1,
+   "centre": [4.901169, 52.363484],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-342",
+   "bearing": 342,
+   "lengthM": 11.2,
+   "centre": [4.900729, 52.363533],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-252",
+   "bearing": 252,
+   "lengthM": 8.3,
+   "centre": [4.9005755, 52.3634445],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01310",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks425_west_courtyard_8m",
+     "kind": "other",
+     "where": "West courtyard return",
+     "approxSizeM": [8.3, 12.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01310",
+     "how": "brick courtyard wing"
+    }
+   ]
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 7.6,
+   "centre": [4.9010087, 52.3634896],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01293",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks425_east_courtyard_7m",
+     "kind": "other",
+     "where": "East courtyard flank",
+     "approxSizeM": [7.6, 12.2],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01293",
+     "how": "brick courtyard return"
+    }
+   ]
+  },
+  {
+   "tag": "w07-343",
+   "bearing": 343,
+   "lengthM": 6.8,
+   "centre": [4.9006035, 52.363489],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-73",
+   "bearing": 73,
+   "lengthM": 6.8,
+   "centre": [4.9005425, 52.363408],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01300",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks425_east_step_6m",
+     "kind": "other",
+     "where": "East courtyard step",
+     "approxSizeM": [6.8, 12.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01300",
+     "how": "plain brick return"
+    }
+   ]
+  },
+  {
+   "tag": "w09-342",
+   "bearing": 342,
+   "lengthM": 5.8,
+   "centre": [4.9008514, 52.363549],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-72",
+   "bearing": 72,
+   "lengthM": 5.7,
+   "centre": [4.900905, 52.3635325],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01295",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks425_east_wing_5m",
+     "kind": "other",
+     "where": "East rear wing",
+     "approxSizeM": [5.7, 12.6],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01295",
+     "how": "brick rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w11-343",
+   "bearing": 343,
+   "lengthM": 5.3,
+   "centre": [4.900955, 52.363515],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-343",
+   "bearing": 343,
+   "lengthM": 4.8,
+   "centre": [4.900494, 52.3634305],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

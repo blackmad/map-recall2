@@ -1,0 +1,257 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-808-824",
+ "pand": "0363100012178087",
+ "brief": "scripts/landmarks/keizersgracht-808-824-brief.md",
+ "signature": [
+  "kg808_white_palace_console_balcony",
+  "kg808_816_projecting_oriel_stoop",
+  "kg808_810_portico_and_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 46.4,
+   "centre": [
+    4.9007422,
+    52.3640395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00906",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg808_816_projecting_oriel_stoop",
+     "kind": "relief",
+     "where": "Keizersgracht 816 canal front (s 19.2..24.0)",
+     "approxSizeM": [3.8, 3.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00906",
+     "how": "white timber projecting first-floor oriel bay over high stone stoop and bell gable"
+    },
+    {
+     "id": "kg808_810_portico_and_cornices",
+     "kind": "relief",
+     "where": "Keizersgracht 810-814 & 820 canal fronts (s 0..46.0)",
+     "approxSizeM": [46.0, 18.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00906",
+     "how": "6-bay charcoal mansion #810 with classical stone portico & deep bracketed cornice, white-stuccoed #812, charcoal #814, sandstone quoined #820, and scrolled bell/neck gables #818-#824"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 16.5,
+   "centre": [
+    4.9006585,
+    52.3637605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-343",
+   "bearing": 343,
+   "lengthM": 13.9,
+   "centre": [
+    4.9003125,
+    52.3639575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00901",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg808_white_palace_console_balcony",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 808 six-bay white facade (s 46.4..60.8)",
+     "approxSizeM": [14.4, 18.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00901",
+     "how": "white plastered 6-bay mansion with rusticated grey souterrain, projecting central balcony on three carved consoles with wrought-iron balustrade, second-floor console balconies, deep modillion cornice and central attic belvedere"
+    }
+   ]
+  },
+  {
+   "tag": "w04-250",
+   "bearing": 250,
+   "lengthM": 9.4,
+   "centre": [
+    4.9009865,
+    52.3639145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00904",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg808_west_step_250",
+     "kind": "other",
+     "where": "courtyard/west side wall",
+     "approxSizeM": [9.4, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00904",
+     "how": "brick flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w05-73",
+   "bearing": 73,
+   "lengthM": 9.3,
+   "centre": [
+    4.900941,
+    52.363906
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01247",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg808_east_courtyard_9m",
+     "kind": "other",
+     "where": "east courtyard wall",
+     "approxSizeM": [9.3, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_06-43-08_01247",
+     "how": "brick flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w06-257",
+   "bearing": 257,
+   "lengthM": 8.7,
+   "centre": [
+    4.900829,
+    52.363901
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00902",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg808_west_courtyard_8m",
+     "kind": "other",
+     "where": "west courtyard wall",
+     "approxSizeM": [8.7, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00902",
+     "how": "brick flank with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w07-251",
+   "bearing": 251,
+   "lengthM": 8,
+   "centre": [
+    4.9005235,
+    52.363772
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-164",
+   "bearing": 164,
+   "lengthM": 7.7,
+   "centre": [
+    4.900359,
+    52.363753
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 7.4,
+   "centre": [
+    4.9004525,
+    52.363796
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-162",
+   "bearing": 162,
+   "lengthM": 6.3,
+   "centre": [
+    4.900775,
+    52.363946
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-73",
+   "bearing": 73,
+   "lengthM": 5.6,
+   "centre": [
+    4.9007621,
+    52.363807
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-72",
+   "bearing": 72,
+   "lengthM": 4.8,
+   "centre": [
+    4.9007665,
+    52.3638905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00911",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg808_east_courtyard_5m",
+     "kind": "other",
+     "where": "east rear step",
+     "approxSizeM": [4.8, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00911",
+     "how": "plain brick rear wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

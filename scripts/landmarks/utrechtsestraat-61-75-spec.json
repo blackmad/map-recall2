@@ -1,0 +1,21 @@
+{
+  "id": "utrechtsestraat-61-75",
+  "name": "Utrechtsestraat 61-75",
+  "pand": "0363100012178799",
+  "extraPands": [
+    "0363100012178800",
+    "0363100012178797",
+    "0363100012178796",
+    "0363100012178795",
+    "0363100012178794",
+    "0363100012178793",
+    "0363100012178792",
+    "0363100012178866"
+  ],
+  "kind": "commercial",
+  "architect": "Diverse 18e-19e-eeuwse gevels (Keizersgracht 766 / Bakkerij Verhagen 1887)",
+  "style": "18th- and 19th-century Amsterdam shopping street & corner row",
+  "priority": 100,
+  "tags": ["street-front", "amstelveldbuurt", "utrechtsestraat", "shops", "monument-row"],
+  "note": "Continuous Utrechtsestraat east shopping frontage from Keizersgracht 766 corner (#61 Bakkerij Verhagen) through #75 Screaming Beans."
+}

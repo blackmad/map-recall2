@@ -11810,6 +11810,46 @@
       "updatedAt": "2026-12-08T19:23:13.497Z",
       "version": "0e75962a1d700610",
       "dateSource": "asset-update"
+    },
+    "amstel-236-248": {
+      "updatedAt": "2026-12-08T19:32:53.558Z",
+      "version": "16308316295295d9",
+      "dateSource": "asset-update"
+    },
+    "amstel-250-256": {
+      "updatedAt": "2026-12-08T19:19:44.219Z",
+      "version": "efdc2159abfe56d5",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-768-784": {
+      "updatedAt": "2026-12-08T19:15:57.774Z",
+      "version": "ba4d45a7fd19d257",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-786-804": {
+      "updatedAt": "2026-12-08T19:15:57.992Z",
+      "version": "0ecceb276ffa8a17",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-808-824": {
+      "updatedAt": "2026-12-08T19:15:58.088Z",
+      "version": "fa144d45c54a4539",
+      "dateSource": "asset-update"
+    },
+    "kerkstraat-425-451": {
+      "updatedAt": "2026-12-08T19:34:17.575Z",
+      "version": "c3a20f91537d2edc",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-61-75": {
+      "updatedAt": "2026-12-08T19:32:53.627Z",
+      "version": "c4914cacad905c89",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-77-91": {
+      "updatedAt": "2026-12-08T19:32:53.699Z",
+      "version": "5177606a4e9f4a1f",
+      "dateSource": "asset-update"
     }
   }
 }

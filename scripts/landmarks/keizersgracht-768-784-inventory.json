@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-768-784",
+ "pand": "0363100012178798",
+ "brief": "scripts/landmarks/keizersgracht-768-784-brief.md",
+ "signature": [
+  "kg768_780_classical_doorway_stoop",
+  "kg768_778_784_sandstone_gables",
+  "kg768_774_776_console_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 28.1,
+   "centre": [
+    4.899021,
+    52.3635785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00876",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg768_west_courtyard_wing",
+     "kind": "window-shape",
+     "where": "rear garden/courtyard flank of #768-#770",
+     "approxSizeM": [28.1, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00876",
+     "how": "brown-brick rear courtyard extension with regular multipane sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 23.8,
+   "centre": [
+    4.8991265,
+    52.363731
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00884",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg768_780_classical_doorway_stoop",
+     "kind": "relief",
+     "where": "Keizersgracht 780 front (s 11.8..17.8)",
+     "approxSizeM": [2.4, 4.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00884",
+     "how": "projected stone stoop with black iron handrails, white classical pedimented doorway surround, and circular spoked fanlight"
+    },
+    {
+     "id": "kg768_778_784_sandstone_gables",
+     "kind": "relief",
+     "where": "Keizersgracht 778-784 upper canal gables (s 0..23.7)",
+     "approxSizeM": [23.7, 5.2],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000229",
+     "how": "row of brown and charcoal brick neck and bell gables with sandstone scroll shoulders, cornices, central loft windows and hoist beams"
+    },
+    {
+     "id": "kg768_774_776_console_cornices",
+     "kind": "relief",
+     "where": "Keizersgracht 772-776 canal front eaves (s 23.7..35.2)",
+     "approxSizeM": [11.5, 1.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00881",
+     "how": "deep white bracketed console cornices and arched attic dormers above charcoal and brown brick 2-bay facades"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 13.3,
+   "centre": [
+    4.899335,
+    52.363568
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00881",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg768_courtyard_west_step",
+     "kind": "other",
+     "where": "rear wing west face (#782-#784)",
+     "approxSizeM": [13.3, 13.5],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00881",
+     "how": "brick rear wing with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 11.5,
+   "centre": [
+    4.8991015,
+    52.3635155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00886",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg768_courtyard_east_return",
+     "kind": "other",
+     "where": "east rear wing return",
+     "approxSizeM": [11.5, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00886",
+     "how": "brick rear courtyard return with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w05-256",
+   "bearing": 256,
+   "lengthM": 10.4,
+   "centre": [
+    4.899174,
+    52.3635515
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000714_pano_0001_002907",
+   "capturedAt": "2018-05-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg768_west_courtyard_step",
+     "kind": "other",
+     "where": "courtyard side wall",
+     "approxSizeM": [10.4, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000714_pano_0001_002907",
+     "how": "brick rear extension flank"
+    }
+   ]
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 10.3,
+   "centre": [
+    4.8992505,
+    52.363566
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00889",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg768_east_courtyard_step",
+     "kind": "other",
+     "where": "east rear courtyard wall",
+     "approxSizeM": [10.3, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00889",
+     "how": "brick rear extension flank"
+    }
+   ]
+  },
+  {
+   "tag": "w07-163",
+   "bearing": 163,
+   "lengthM": 6.8,
+   "centre": [
+    4.8991075,
+    52.363588
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-162",
+   "bearing": 162,
+   "lengthM": 5.7,
+   "centre": [
+    4.899233,
+    52.363514
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 5.6,
+   "centre": [
+    4.899267,
+    52.3636175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

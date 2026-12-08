@@ -1,0 +1,24 @@
+{
+  "id": "kerkstraat-425-451",
+  "name": "Kerkstraat 425-453",
+  "pand": "0363100012182630",
+  "extraPands": [
+    "0363100012182629",
+    "0363100012182802",
+    "0363100012182730",
+    "0363100012182729",
+    "0363100012182728",
+    "0363100012182727",
+    "0363100012182806",
+    "0363100012182805",
+    "0363100012182804",
+    "0363100012170919",
+    "0363100012170918"
+  ],
+  "kind": "residential",
+  "architect": "Diverse bouwmeesters (o.a. Garage Kerkstraat 1880, 1939 erker-rij en 18e-eeuwse rij RM)",
+  "style": "18th-century canal carriage-house row, 1880 Neo-Renaissance garage & 1939 Amsterdam School bay houses",
+  "priority": 100,
+  "tags": ["street-front", "amstelveldbuurt", "kerkstraat", "koetshuis", "erkers", "monument-row"],
+  "note": "Continuous 12-pand Kerkstraat north side frontage from Garage Kerkstraat (#425) east to #453 beside Amstel 256 corner."
+}

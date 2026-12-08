@@ -1,0 +1,272 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-786-804",
+ "pand": "0363100012178133",
+ "brief": "scripts/landmarks/keizersgracht-786-804-brief.md",
+ "signature": [
+  "kg786_802_plancius_dairy_facade",
+  "kg786_804_double_stair_stoop",
+  "kg786_788_798_oculi_bell_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 25.7,
+   "centre": [
+    4.899641,
+    52.3637085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00896",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_east_rear_wing",
+     "kind": "window-shape",
+     "where": "east courtyard wing of #802-#804",
+     "approxSizeM": [25.7, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00896",
+     "how": "brick rear flank with regular sash grid"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 20.9,
+   "centre": [
+    4.8994394,
+    52.363791
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002951_pano_0018_000233",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_802_plancius_dairy_facade",
+     "kind": "sign",
+     "where": "Keizersgracht 802 Melkinrichting Plancius (s 15.0..25.0)",
+     "approxSizeM": [10.0, 13.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00895",
+     "how": "red-brick 1895 dairy facade with twin dark carriage doors, striped stone-brick arches, dark Plancius frieze band, carved console string course, and overhanging white eaves gallery"
+    },
+    {
+     "id": "kg786_804_double_stair_stoop",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 804 five-bay mansion (s 0..14.9)",
+     "approxSizeM": [14.9, 17.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00898",
+     "how": "symmetrical double stone staircase stoop with ornate iron railings, white classical doorway portico with spoked circular fanlight, and deep white bracketed cornice"
+    },
+    {
+     "id": "kg786_788_798_oculi_bell_gables",
+     "kind": "relief",
+     "where": "Keizersgracht 786-798 canal gables (s 29.8..65.3)",
+     "approxSizeM": [35.5, 6.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0018_000233",
+     "how": "row of brown and charcoal brick bell/neck gables with twin white oval sandstone cartouche oculi (#788, #790, #792, #798), diamond-paneled ashlar plinths, stone stoops and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 14,
+   "centre": [
+    4.8995455,
+    52.36359
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00892",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_courtyard_east_14m",
+     "kind": "other",
+     "where": "rear wing east flank",
+     "approxSizeM": [14.0, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00892",
+     "how": "brick rear extension with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w04-255",
+   "bearing": 255,
+   "lengthM": 11.7,
+   "centre": [
+    4.8996315,
+    52.3636415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00885",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_courtyard_west_12m",
+     "kind": "other",
+     "where": "rear wing west flank",
+     "approxSizeM": [11.7, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00885",
+     "how": "brick rear extension with regular window grid"
+    }
+   ]
+  },
+  {
+   "tag": "w05-73",
+   "bearing": 73,
+   "lengthM": 9.4,
+   "centre": [
+    4.8994165,
+    52.3636035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00891",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_courtyard_east_9m",
+     "kind": "other",
+     "where": "east rear extension",
+     "approxSizeM": [9.4, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00891",
+     "how": "brick rear extension"
+    }
+   ]
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 9.1,
+   "centre": [
+    4.8995975,
+    52.363648
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00894",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_courtyard_east_9b",
+     "kind": "other",
+     "where": "east rear extension",
+     "approxSizeM": [9.1, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00894",
+     "how": "brick rear extension"
+    }
+   ]
+  },
+  {
+   "tag": "w07-252",
+   "bearing": 252,
+   "lengthM": 8.8,
+   "centre": [
+    4.899486,
+    52.3636285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00883",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_courtyard_west_9m",
+     "kind": "other",
+     "where": "west rear extension",
+     "approxSizeM": [8.8, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00883",
+     "how": "brick rear extension"
+    }
+   ]
+  },
+  {
+   "tag": "w08-253",
+   "bearing": 253,
+   "lengthM": 7.9,
+   "centre": [
+    4.8995435,
+    52.36356
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-253",
+   "bearing": 253,
+   "lengthM": 6.4,
+   "centre": [
+    4.899529,
+    52.3636225
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0005_000045",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg786_courtyard_west_6m",
+     "kind": "other",
+     "where": "west rear flank",
+     "approxSizeM": [6.4, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003026_pano_0005_000045",
+     "how": "brick rear extension"
+    }
+   ]
+  },
+  {
+   "tag": "w10-163",
+   "bearing": 163,
+   "lengthM": 5.3,
+   "centre": [
+    4.89958,
+    52.363602
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-73",
+   "bearing": 73,
+   "lengthM": 4.7,
+   "centre": [
+    4.899422,
+    52.363538
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
