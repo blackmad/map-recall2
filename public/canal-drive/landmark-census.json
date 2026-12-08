@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-08T07:42:34.618Z",
+ "generatedAt": "2026-12-08T10:36:27.854Z",
  "definition": "named POI or ride-visible dominant building, model passes audit:glb hard gates, photo-likeness review recorded (user, 2026-10-23)",
  "target": 1000,
- "headline": 870,
+ "headline": 874,
  "strict": 146,
  "byTier": {
   "bespoke": {
-   "models": 726,
-   "counts": 712,
+   "models": 730,
+   "counts": 716,
    "strict": 0,
    "unreviewed": 0
   },
@@ -38,7 +38,7 @@
   }
  },
  "byReview": {
-  "legacy-gallery": 798,
+  "legacy-gallery": 802,
   "none": 396,
   "likeness-gate": 92,
   "strip-review": 109
@@ -12151,6 +12151,101 @@
     "0363100012151462",
     "0363100012111588",
     "0363100012067587"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:merkelbach-coligny",
+   "name": "Merkelbach & Karsten housing, Louise de Colignystraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012076322",
+    "0363100012106999",
+    "0363100012082177",
+    "0363100012062570",
+    "0363100012104169",
+    "0363100012132484",
+    "0363100012146079",
+    "0363100012105804",
+    "0363100012102139"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:merkelbach-stolberg",
+   "name": "Merkelbach & Karsten housing, Juliana van Stolbergstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012134030",
+    "0363100012071307",
+    "0363100012112759",
+    "0363100012116278",
+    "0363100012148523",
+    "0363100012130738"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:epen-havikslaan",
+   "name": "Van Epen complex, Havikslaan",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012062488",
+    "0363100012066811",
+    "0363100012067595",
+    "0363100012086372",
+    "0363100012089716",
+    "0363100012094773",
+    "0363100012106485",
+    "0363100012108109",
+    "0363100012113023",
+    "0363100012113558",
+    "0363100012147170",
+    "0363100012076375"
+   ],
+   "namedPoi": true,
+   "rideVisible": false,
+   "held": false,
+   "review": "legacy-gallery",
+   "counts": true,
+   "countsStrict": false
+  },
+  {
+   "key": "model:epen-zwaluwstraat",
+   "name": "Van Epen complex, Zwaluwstraat",
+   "tier": "bespoke",
+   "pands": [
+    "0363100012064148",
+    "0363100012068952",
+    "0363100012074319",
+    "0363100012075350",
+    "0363100012080813",
+    "0363100012083994",
+    "0363100012088451",
+    "0363100012088961",
+    "0363100012092119",
+    "0363100012095818",
+    "0363100012109345",
+    "0363100012110343",
+    "0363100012116975",
+    "0363100012123398",
+    "0363100012142991",
+    "0363100012155205"
    ],
    "namedPoi": true,
    "rideVisible": false,
