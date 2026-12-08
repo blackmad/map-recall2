@@ -318,7 +318,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     const brandHex = {
       febo: '#d62026', intertoys: '#1652a8', 'intertoys-xl': '#1652a8',
       gollem: '#1b3526', 'the-doner-company': '#b83220', 'het-zwarte-fietsenplan': '#1a1a1c',
-      'bagels-and-beans': '#2e2a26', 'albert-heijn': '#009fe3', ah: '#009fe3',
+      'bagels-and-beans': '#2e2a26', 'albert-heijn': '#1c2026', ah: '#1c2026',
       kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#f5b800', dirk: '#e30613',
       stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', 'gall-and-gall': '#1c1c1e',
       mcdonalds: '#4a3422', wakuli: '#f4d218', keurslager: '#142c64', duck: '#f6c915',
@@ -343,7 +343,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       'burger-king': '#f5ebdc', kinki: '#e02878', kwantum: '#e86418',
       zuivelhoeve: '#222224', 'henri-willig': '#1a241e', 'wok-to-walk': '#e82c78',
       'simon-levelt': '#3a2418', 'vlaamsch-broodhuis': '#6e1e26', 'amsterdam-cheese-company': '#f2ece0',
-    }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#009fe3', kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
+    }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
     const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'jumbo', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'new-york-pizza', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'blokker', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'salsa-shop', 'simon-meijssen', 'grapedistrict', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'anne-and-max', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'wok-to-walk', 'simon-levelt', 'vlaamsch-broodhuis', 'amsterdam-cheese-company']);
 
     const genFascias = ['#1e3828', '#222836', '#5e2028', '#f2ece0', '#3a2c24', '#8c3c24', '#263848', '#2a2a2c'];
@@ -400,6 +400,31 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       }
       fctx.textAlign = 'center';
       fctx.textBaseline = 'middle';
+      if (id === 'ah' || id === 'albert-heijn') {
+        const fs = Math.round(ch * 0.62);
+        fctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        const tw = fctx.measureText('Albert Heijn').width;
+        const badgeS = Math.round(ch * 0.72);
+        const totalW = badgeS + 20 + tw;
+        const bx = (cw - totalW) / 2, by = (ch - badgeS) / 2;
+        fctx.fillStyle = '#009fe3';
+        fctx.beginPath();
+        fctx.moveTo(bx + badgeS * 0.5, by);
+        fctx.lineTo(bx + badgeS, by + badgeS * 0.34);
+        fctx.lineTo(bx + badgeS * 0.9, by + badgeS);
+        fctx.lineTo(bx + badgeS * 0.1, by + badgeS);
+        fctx.lineTo(bx, by + badgeS * 0.34);
+        fctx.closePath();
+        fctx.fill();
+        fctx.fillStyle = '#ffffff';
+        fctx.font = `900 ${Math.round(badgeS * 0.54)}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        fctx.fillText('ah', bx + badgeS * 0.5, by + badgeS * 0.58);
+        fctx.fillStyle = '#009fe3';
+        fctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        fctx.textAlign = 'left';
+        fctx.fillText('Albert Heijn', bx + badgeS + 20, ch / 2 + 2);
+        return;
+      }
       if (id === 'lidl') {
         fctx.strokeStyle = '#d62026'; fctx.lineWidth = 10; fctx.strokeText(label, cw / 2, ch / 2 + 1);
         fctx.fillStyle = '#f8d020'; fctx.fillText(label, cw / 2, ch / 2 + 1);
@@ -1014,7 +1039,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'stach') return { wall: 0xf4f4f0, wainscot: 0x9ec8b0, floor: 0xc2b298, floorStyle: 'wood', light: 0xfff8e8, intensity: 3.0, frame: 0xf2f0ec, blade: { hex: 0x1a1a1c, glyph: 'stach' } };
     if (arch === 'hema') return { wall: 0xf6f4f0, wainscot: 0xd8d2c8, floor: 0xb89a74, floorStyle: 'wood', light: 0xfff6e4, intensity: 3.0, frame: 0x222428, blade: { hex: 0xe01e26, glyph: 'hema' } };
     if (arch === 'mcdonalds') return { wall: 0x3a342e, wainscot: 0x221e1a, floor: 0x5c544c, floorStyle: 'tile', light: 0xffd888, intensity: 3.0, frame: 0x24201c, blade: { hex: 0x1a482c, glyph: 'mcd' } };
-    if (arch === 'ah') return { wall: 0xf2f4f6, wainscot: 0xd8dee4, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xf6faff, intensity: 2.9, frame: 0x1e2c3c, blade: { hex: 0x00ade6, glyph: 'ah' } };
+    if (arch === 'ah') return { wall: 0xf2f4f6, wainscot: 0xd8dee4, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xf6faff, intensity: 2.9, frame: 0x1e2c3c, blade: { hex: 0x1c2026, glyph: 'ah' } };
     if (arch === 'jumbo') return { wall: 0xf2eee4, wainscot: 0x262628, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6dc, intensity: 2.9, frame: 0x222224, blade: { hex: 0xf4c818, glyph: 'jumbo' } };
     if (arch === 'dirk') return { wall: 0xf4f0e8, wainscot: 0xd62026, floor: 0xc8c2b8, floorStyle: 'tile', light: 0xfff4de, intensity: 2.9, frame: 0x26282c, blade: { hex: 0xd62026, glyph: 'dirk' } };
     if (arch === 'gallgall') return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };
@@ -4424,7 +4449,11 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         bg.strokeStyle = 'rgba(255,255,255,0.6)'; bg.lineWidth = 6; bg.strokeRect(6, 6, 116, 116);
         bg.fillStyle = '#ffffff'; bg.textAlign = 'center'; bg.textBaseline = 'middle';
         if (theme.blade.glyph === 'cross') { bg.fillRect(50, 24, 28, 80); bg.fillRect(24, 50, 80, 28); }
-        else if (theme.blade.glyph === 'ah') { bg.font = '900 62px system-ui,sans-serif'; bg.fillText('ah', 64, 68); }
+        else if (theme.blade.glyph === 'ah') {
+          bg.fillStyle = '#009fe3';
+          bg.beginPath(); bg.moveTo(64, 18); bg.lineTo(108, 48); bg.lineTo(100, 108); bg.lineTo(28, 108); bg.lineTo(20, 48); bg.closePath(); bg.fill();
+          bg.fillStyle = '#ffffff'; bg.font = '900 50px system-ui,sans-serif'; bg.fillText('ah', 64, 70);
+        }
         else if (theme.blade.glyph === 'beer') { bg.font = '800 32px system-ui,sans-serif'; bg.fillText('BIER', 64, 66); }
         else if (theme.blade.glyph === 'dd') { bg.font = '900 54px system-ui,sans-serif'; bg.fillText('DD', 64, 68); }
         else if (theme.blade.glyph === 'bike') { bg.font = '800 26px system-ui,sans-serif'; bg.fillText('FIETS', 64, 66); }
