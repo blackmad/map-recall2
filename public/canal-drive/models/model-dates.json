@@ -10987,13 +10987,33 @@
       "dateSource": "asset-update"
     },
     "berlage-nachtegaalstraat": {
-      "updatedAt": "2026-12-08T03:16:18.790Z",
-      "version": "62537edd0a930348",
+      "updatedAt": "2026-12-08T03:38:52.163Z",
+      "version": "6b4c157c845cd194",
       "dateSource": "asset-update"
     },
     "berlage-spreeuwenpark": {
-      "updatedAt": "2026-12-08T03:16:48.167Z",
-      "version": "ca2dc30247ca44e4",
+      "updatedAt": "2026-12-08T03:39:02.362Z",
+      "version": "78d03a93109b11b6",
+      "dateSource": "asset-update"
+    },
+    "berlage-nachtegaalstraat.lod1": {
+      "updatedAt": "2026-12-08T03:23:11.094Z",
+      "version": "7bce48586b9c57b5",
+      "dateSource": "asset-update"
+    },
+    "berlage-nachtegaalstraat.lod2": {
+      "updatedAt": "2026-12-08T03:23:11.600Z",
+      "version": "52338505c678488f",
+      "dateSource": "asset-update"
+    },
+    "berlage-spreeuwenpark.lod1": {
+      "updatedAt": "2026-12-08T03:29:46.923Z",
+      "version": "6a93732b7e701dde",
+      "dateSource": "asset-update"
+    },
+    "berlage-spreeuwenpark.lod2": {
+      "updatedAt": "2026-12-08T03:29:47.653Z",
+      "version": "b32b86ee6af5d4d3",
       "dateSource": "asset-update"
     }
   }

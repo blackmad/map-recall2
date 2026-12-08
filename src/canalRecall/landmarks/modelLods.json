@@ -9319,5 +9319,31 @@
    "triangles": 589,
    "cap": 600
   }
+ },
+ "berlage-nachtegaalstraat": {
+  "sourceHash": "6b4c157c845cd194",
+  "buildVersion": 2,
+  "bytes": 60400,
+  "triangles": 3426,
+  "lod2": {
+   "sourceHash": "6b4c157c845cd194",
+   "buildVersion": 6,
+   "bytes": 14688,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "berlage-spreeuwenpark": {
+  "sourceHash": "78d03a93109b11b6",
+  "buildVersion": 2,
+  "bytes": 67768,
+  "triangles": 3878,
+  "lod2": {
+   "sourceHash": "78d03a93109b11b6",
+   "buildVersion": 6,
+   "bytes": 15000,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

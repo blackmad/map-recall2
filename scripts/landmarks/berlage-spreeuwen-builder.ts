@@ -87,7 +87,7 @@ const LAYOUTS: Record<string, Layout[]> = {
      * the ground floor mostly behind hedges (doors from the 2024 alt). */
     {tag: 's01', a: [-26.81, -2.46], b: [10.22, 29.49], k: 0.88, eaves: 'plain', els:
       'O:1.5 gw:1.5 W:5.1 W:6.4 q:8.5 p:8.5 O:10.8 gw:10.8 Ww:13.95 W:16.75 W:18.05 uw:20.05 uw:22.45 P:20.2 P:22.45 W:24.55 W:25.9 ' +
-      'Ww:28.65 O:31.6 gw:31.6 q:33.95 p:33.95 q:37.3 p:37.3 O:39.3 gw:39.3 W:42.0 W:44.3 W:45.6 ' +
+      'Ww:28.65 O:31.6 gw:31.6 q:34.3 p:34.3 q:37.3 p:37.3 O:39.3 gw:39.3 W:42.0 W:44.3 W:45.6 ' +
       'd:6.6 d:11.7 d:17.65 d:25.1 d3:30.65 d3:37.4 d:43.75 C:27.0 C:42.1'},
     /** w06-221 (_02294, 10 m out, square on): Spreeuwenpark 107-113, the one-storey link, the Leeuwerikstraat corner house. */
     {tag: 's06', a: [10.42, 29.49], b: [23.9, 41.04], k: 0.88, eaves: 'plain', els:
@@ -186,7 +186,9 @@ function eaves(b: BuildingTools, FF: FR, M: Made, pcs: Piece[]) {
     const f = onPiece(FF, M, r.o), w = r.s1 - r.s0, low = r.y < 4.5;
     if (low) { slab(b, f, (r.s0 + r.s1) / 2, r.y - 0.25, w + 0.1, 0.25, 0.12, C.white, -0.05); continue; }
     const out = M.L.eaves === 'rafter' ? 0.75 : 0.5;
-    slab(b, f, (r.s0 + r.s1) / 2, r.y - 0.24, w + 0.3, 0.26, out + 0.12, C.white, -0.12);
+    // a wall that rises to the flat deck (the three-storey passage end, 9.4 m): the box's top 3 cm under the deck, not 2 cm over it
+    const yb = r.y > 9.0 ? r.y - 0.29 : r.y - 0.24;
+    slab(b, f, (r.s0 + r.s1) / 2, yb, w + 0.3, 0.26, out + 0.12, C.white, -0.12);
     if (M.L.eaves !== 'rafter') continue;
     for (let s = r.s0 + 0.3; s < r.s1 - 0.2; s += 0.6) slab(b, f, s, r.y - 0.42, 0.08, 0.18, out, C.white, -0.05);
   }
@@ -250,9 +252,10 @@ function oriel(b: BuildingTools, FF: FR, s: number, base: number, k: number, top
  * The Nachtegaalstraat and Spreeuwenpark rows' roof as 3DBAG measures it away from the dormers (probe across n01 and s01): a
  * steep pantile slope from the 5.9-6.1 m eaves to the 9.3 m deck about 2 m in, the deck running back to the court walls,
  * which rise to it (three storeys on the court side). 3DBAG draws every dormer on the slope as a lump of short walls and
- * shards (ragged from above and from the street); every corner above this profile is brought down onto it and a wall left
- * with no height goes. The dormers are drawn by hand. Only the rows' own spans are clamped: the hipped Sperwerlaan and
- * Leeuwerikstraat rows and the gabled corner houses keep 3DBAG's roofs.
+ * shards (ragged from above and from the street). Over the rows' own spans 3DBAG's roof is replaced by one hand mansard
+ * (handMansard: mansard-roof.ts over the plan, the street edges sloped from EAVES to DECK, walls snapped to the eaves); the
+ * dormers are drawn by hand. The hipped Sperwerlaan and Leeuwerikstraat rows and the gabled corner houses keep 3DBAG's roofs,
+ * with their dormer lumps brought down onto the 45 deg street slope (clampHipped).
  */
 const DECK = 9.35, SLOPE_RUN = 2.0, EAVES = 6.0;
 const MANSARD: Record<string, {a: P2; b: P2; s: [number, number]}[]> = {
@@ -319,9 +322,12 @@ function handMansard(id: string, surfs: Surf[], pands: number[]): {surfaces: Sur
  * behind the front) comes down onto it, and walls standing wholly on the slope go; the dormers are drawn by hand. The gabled
  * corner houses at both ends are outside the spans and keep 3DBAG's roofs.
  */
-const HIPPED: Record<string, {a: P2; b: P2; s: [number, number]; eaves: number}[]> = {
+const HIPPED: Record<string, {a: P2; b: P2; s: [number, number]; eaves: number; from?: number}[]> = {
   'berlage-nachtegaalstraat': [{a: [-29.01, -41.09], b: [-33.45, -8.18], s: [4.8, 29.5], eaves: 6.8}],
-  'berlage-spreeuwenpark': [{a: [23.9, 41.04], b: [47.15, 14.04], s: [6.2, 29.0], eaves: 6.95}],
+  'berlage-spreeuwenpark': [{a: [23.9, 41.04], b: [47.15, 14.04], s: [6.2, 29.0], eaves: 6.95},
+    // Leeuwerikstraat 1's Spreeuwenpark side (s06 past the link): its 3DBAG dormer lump hid the white three-light dormer
+    // (its cheek triangles stand on the front plane itself, so the clamp reaches from 0.3 m in front of it)
+    {a: [10.42, 29.49], b: [23.9, 41.04], s: [9.9, 18.6], eaves: 6.7, from: -0.3}],
 };
 function clampHipped(id: string, surfs: Surf[], pands: number[]): {surfaces: Surf[]; pands: number[]} {
   const lines = HIPPED[id].map(m => { const L = Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]), u: P2 = [(m.b[0] - m.a[0]) / L, (m.b[1] - m.a[1]) / L]; return {...m, u, n: [-u[1], u[0]] as P2}; });
@@ -329,7 +335,7 @@ function clampHipped(id: string, surfs: Surf[], pands: number[]): {surfaces: Sur
     let best = Infinity;
     for (const l of lines) {
       const s = (x - l.a[0]) * l.u[0] + (z - l.a[1]) * l.u[1], d = -((x - l.a[0]) * l.n[0] + (z - l.a[1]) * l.n[1]);
-      if (s >= l.s[0] && s <= l.s[1] && d > 0.15 && d < 4.0) best = Math.min(best, l.eaves + d);
+      if (s >= l.s[0] && s <= l.s[1] && d > (l.from ?? 0.15) && d < 4.0) best = Math.min(best, l.eaves + Math.max(d, 0.15));
     }
     return best;
   };
@@ -344,6 +350,26 @@ function clampHipped(id: string, surfs: Surf[], pands: number[]): {surfaces: Sur
   return {surfaces: out, pands: po};
 }
 
+/**
+ * A wall that welding left with extra vertices on its straight edges (the hand mansard's densified eaves points along its top,
+ * a lower neighbour's corner up its side) is a rectangle again without them. Kept, they failed the kit's rectangle test and the
+ * corner of a one-storey link (3.2 m) became the wall's step: only the part under it was rebuilt with openings and the first
+ * floor over it stayed blank shell (the Spreeuwenpark 107-113 front). A wall that is not a rectangle keeps its vertices.
+ */
+function unweldRect(sf: Surf): Surf {
+  if (sf.type !== 'WallSurface') return sf;
+  const r = sf.rings[0], n = r.length;
+  const keep = r.filter((p, k) => {
+    const a = r[(k + n - 1) % n], c = r[(k + 1) % n];
+    const ab = [p[0] - a[0], p[1] - a[1], p[2] - a[2]], bc = [c[0] - p[0], c[1] - p[1], c[2] - p[2]];
+    const cr = Math.hypot(ab[1] * bc[2] - ab[2] * bc[1], ab[2] * bc[0] - ab[0] * bc[2], ab[0] * bc[1] - ab[1] * bc[0]);
+    return cr > 1e-3 * Math.hypot(...ab) * Math.hypot(...bc) + 1e-9;
+  });
+  if (keep.length !== 4 || keep.length === n) return sf;
+  const ys = keep.map(p => p[1]).sort((x, y) => x - y);
+  return ys[1] - ys[0] < 0.02 && ys[3] - ys[2] < 0.02 ? {...sf, rings: [keep]} : sf;
+}
+
 function build(b: BuildingTools, id: string, raw0: Src) {
   const hp = clampHipped(id, raw0.surfaces as Surf[], raw0.surfacePand);
   const hm = handMansard(id, hp.surfaces, hp.pands);
@@ -351,7 +377,8 @@ function build(b: BuildingTools, id: string, raw0: Src) {
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const mg = mergeGableHalves(feet as never, dd.pands);
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never])), pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
-  const src: Shell = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
+  const welded = weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as unknown as Surf[];
+  const src: Shell = {...raw0, surfacePand: pandOf, surfaces: welded.map(unweldRect) as never};
   const made = LAYOUTS[id].map(makeFront);
   const pieces = new Map(made.map(M => [M, piecesOf(src, M)]));
   for (const M of made) clearSeams(M, pieces.get(M)!);

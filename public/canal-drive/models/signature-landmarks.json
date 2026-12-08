@@ -243713,7 +243713,7 @@
         "min": [
           -34.419830322265625,
           0,
-          -42.147315979003906
+          -42.14985656738281
         ],
         "max": [
           29.49848175048828,
@@ -243734,12 +243734,25 @@
       "extent": {
         "widthMetres": 63.918312072753906,
         "heightMetres": 11.142000198364258,
-        "depthMetres": 46.50379276275635,
-        "depthCoverage": 0.7416872848924457
+        "depthMetres": 46.506333351135254,
+        "depthCoverage": 0.7417278046433055
       },
-      "triangles": 9471,
-      "bytes": 136680,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 10470,
+      "bytes": 150108,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "6b4c157c845cd194",
+        "buildVersion": 2,
+        "bytes": 60400,
+        "triangles": 3426
+      },
+      "lod2": {
+        "sourceHash": "6b4c157c845cd194",
+        "buildVersion": 6,
+        "bytes": 14688,
+        "triangles": 600,
+        "cap": 600
+      }
     },
     "berlage-spreeuwenpark": {
       "id": "berlage-spreeuwenpark",
@@ -244491,9 +244504,22 @@
         "depthMetres": 50.58101940155029,
         "depthCoverage": 0.683527289210139
       },
-      "triangles": 11955,
-      "bytes": 169260,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 12357,
+      "bytes": 175080,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "78d03a93109b11b6",
+        "buildVersion": 2,
+        "bytes": 67768,
+        "triangles": 3878
+      },
+      "lod2": {
+        "sourceHash": "78d03a93109b11b6",
+        "buildVersion": 6,
+        "bytes": 15000,
+        "triangles": 600,
+        "cap": 600
+      }
     }
   }
 }
