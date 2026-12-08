@@ -1,0 +1,67 @@
+{
+ "about": "Round 31 gap fixes: Van Effenstraat 2-12 recolour beside Noorlander (target cropped to the recoloured pair) and the Baanders Maasstraat roof, eaves and dormers. Dropped: versteeg gate, kuipers Vaartstraat corner and epen Gerard Terborgstraat bays (no clear visible change at any cockpit pose tried).",
+ "pairs": [
+  {
+   "name": "effen-2-12-r1",
+   "centre": [
+    4.862719733,
+    52.365901
+   ],
+   "standDeg": 120,
+   "standM": 40,
+   "before": {
+    "ref": "70bc6a3b49"
+   },
+   "after": {
+    "ref": "a0a11abced"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.4,
+    "y": 0.26,
+    "w": 0.16,
+    "h": 0.44
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 300,
+   "camZoom": 0.8
+  },
+  {
+   "name": "baanders-roosevelt-maasstraat",
+   "centre": [
+    4.89865379,
+    52.34333196
+   ],
+   "standDeg": 240,
+   "standM": 155,
+   "before": {
+    "ref": "70bc6a3b49"
+   },
+   "after": {
+    "ref": "a0a11abced"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.9
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 55,
+   "camZoom": 0.8
+  }
+ ]
+}
