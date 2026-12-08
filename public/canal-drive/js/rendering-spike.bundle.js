@@ -1050,11 +1050,11 @@
           y0 = y0 * s + y1 * t;
           z0 = z0 * s + z1 * t;
           w0 = w0 * s + w1 * t;
-          const f = 1 / Math.sqrt(x0 * x0 + y0 * y0 + z0 * z0 + w0 * w0);
-          x0 *= f;
-          y0 *= f;
-          z0 *= f;
-          w0 *= f;
+          const f2 = 1 / Math.sqrt(x0 * x0 + y0 * y0 + z0 * z0 + w0 * w0);
+          x0 *= f2;
+          y0 *= f2;
+          z0 *= f2;
+          w0 *= f2;
         }
       }
       dst[dstOffset] = x0;
@@ -2729,8 +2729,8 @@
      */
     determinant() {
       const te = this.elements;
-      const a = te[0], b = te[1], c = te[2], d = te[3], e = te[4], f = te[5], g = te[6], h = te[7], i = te[8];
-      return a * e * i - a * f * h - b * d * i + b * f * g + c * d * h - c * e * g;
+      const a = te[0], b = te[1], c = te[2], d = te[3], e = te[4], f2 = te[5], g = te[6], h = te[7], i = te[8];
+      return a * e * i - a * f2 * h - b * d * i + b * f2 * g + c * d * h - c * e * g;
     }
     /**
      * Inverts this matrix, using the [analytic method](https://en.wikipedia.org/wiki/Invertible_matrix#Analytic_solution).
@@ -4942,11 +4942,11 @@
       const x = euler.x, y = euler.y, z = euler.z;
       const a = Math.cos(x), b = Math.sin(x);
       const c = Math.cos(y), d = Math.sin(y);
-      const e = Math.cos(z), f = Math.sin(z);
+      const e = Math.cos(z), f2 = Math.sin(z);
       if (euler.order === "XYZ") {
-        const ae = a * e, af = a * f, be = b * e, bf = b * f;
+        const ae = a * e, af = a * f2, be = b * e, bf = b * f2;
         te[0] = c * e;
-        te[4] = -c * f;
+        te[4] = -c * f2;
         te[8] = d;
         te[1] = af + be * d;
         te[5] = ae - bf * d;
@@ -4955,20 +4955,20 @@
         te[6] = be + af * d;
         te[10] = a * c;
       } else if (euler.order === "YXZ") {
-        const ce = c * e, cf = c * f, de = d * e, df = d * f;
+        const ce = c * e, cf = c * f2, de = d * e, df = d * f2;
         te[0] = ce + df * b;
         te[4] = de * b - cf;
         te[8] = a * d;
-        te[1] = a * f;
+        te[1] = a * f2;
         te[5] = a * e;
         te[9] = -b;
         te[2] = cf * b - de;
         te[6] = df + ce * b;
         te[10] = a * c;
       } else if (euler.order === "ZXY") {
-        const ce = c * e, cf = c * f, de = d * e, df = d * f;
+        const ce = c * e, cf = c * f2, de = d * e, df = d * f2;
         te[0] = ce - df * b;
-        te[4] = -a * f;
+        te[4] = -a * f2;
         te[8] = de + cf * b;
         te[1] = cf + de * b;
         te[5] = a * e;
@@ -4977,11 +4977,11 @@
         te[6] = b;
         te[10] = a * c;
       } else if (euler.order === "ZYX") {
-        const ae = a * e, af = a * f, be = b * e, bf = b * f;
+        const ae = a * e, af = a * f2, be = b * e, bf = b * f2;
         te[0] = c * e;
         te[4] = be * d - af;
         te[8] = ae * d + bf;
-        te[1] = c * f;
+        te[1] = c * f2;
         te[5] = bf * d + ae;
         te[9] = af * d - be;
         te[2] = -d;
@@ -4990,25 +4990,25 @@
       } else if (euler.order === "YZX") {
         const ac = a * c, ad = a * d, bc = b * c, bd = b * d;
         te[0] = c * e;
-        te[4] = bd - ac * f;
-        te[8] = bc * f + ad;
-        te[1] = f;
+        te[4] = bd - ac * f2;
+        te[8] = bc * f2 + ad;
+        te[1] = f2;
         te[5] = a * e;
         te[9] = -b * e;
         te[2] = -d * e;
-        te[6] = ad * f + bc;
-        te[10] = ac - bd * f;
+        te[6] = ad * f2 + bc;
+        te[10] = ac - bd * f2;
       } else if (euler.order === "XZY") {
         const ac = a * c, ad = a * d, bc = b * c, bd = b * d;
         te[0] = c * e;
-        te[4] = -f;
+        te[4] = -f2;
         te[8] = d * e;
-        te[1] = ac * f + bd;
+        te[1] = ac * f2 + bd;
         te[5] = a * e;
-        te[9] = ad * f - bc;
-        te[2] = bc * f - ad;
+        te[9] = ad * f2 - bc;
+        te[2] = bc * f2 - ad;
         te[6] = b * e;
-        te[10] = bd * f + ac;
+        te[10] = bd * f2 + ac;
       }
       te[3] = 0;
       te[7] = 0;
@@ -8250,7 +8250,7 @@
      * @param {Vector3} target - The target vector that is used to store the method's result.
      * @return {?Vector3} The interpolated value.
      */
-    static getInterpolation(point, p1, p2, p3, v1, v2, v3, target) {
+    static getInterpolation(point, p1, p2, p3, v1, v2, v32, target) {
       if (this.getBarycoord(point, p1, p2, p3, _v3$2) === null) {
         target.x = 0;
         target.y = 0;
@@ -8261,7 +8261,7 @@
       target.setScalar(0);
       target.addScaledVector(v1, _v3$2.x);
       target.addScaledVector(v2, _v3$2.y);
-      target.addScaledVector(v3, _v3$2.z);
+      target.addScaledVector(v32, _v3$2.z);
       return target;
     }
     /**
@@ -8425,8 +8425,8 @@
      * @param {Vector3} target - The target vector that is used to store the method's result.
      * @return {?Vector3} The interpolated value.
      */
-    getInterpolation(point, v1, v2, v3, target) {
-      return _Triangle.getInterpolation(point, this.a, this.b, this.c, v1, v2, v3, target);
+    getInterpolation(point, v1, v2, v32, target) {
+      return _Triangle.getInterpolation(point, this.a, this.b, this.c, v1, v2, v32, target);
     }
     /**
      * Returns `true` if the given point, when projected onto the plane of the
@@ -27437,6 +27437,7 @@ void main() {
   var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
   var shopInteriorsOn = flag("__canalRecallShopInteriors", /[?&]shopInteriors=(1|all)\b/, "SHOP_INTERIORS");
   var shopInteriorsAllOn = flag("__canalRecallShopInteriorsAll", /[?&]shopInteriors=all\b/, "SHOP_INTERIORS_ALL");
+  var shop3dInteriorsOn = flag("__canalRecallShop3dInteriors", /[?&]shop3dInteriors=1\b/, "SHOP_3D_INTERIORS");
 
   // src/canalRecall/retailRoomTone.ts
   var ROOM_FAMILIES = ["shop", "takeaway", "sweet", "warm", "dark"];
@@ -27714,10 +27715,10 @@ void main() {
     p.c.fillStyle = g;
     p.c.fillRect(x, y, w, h);
   }
-  function glow(p, x, y, rad, rgb, a) {
+  function glow(p, x, y, rad, rgb2, a) {
     const g = p.c.createRadialGradient(x, y, 0, x, y, rad);
-    g.addColorStop(0, `rgba(${rgb},${a})`);
-    g.addColorStop(1, `rgba(${rgb},0)`);
+    g.addColorStop(0, `rgba(${rgb2},${a})`);
+    g.addColorStop(1, `rgba(${rgb2},0)`);
     p.c.fillStyle = g;
     p.c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
@@ -27835,6 +27836,25 @@ void main() {
   var FILLER_CELLS = ROOM_FAMILIES.flatMap((family) => FAMILY_FILLERS[family].map((filler) => ({ family, filler })));
   var FILLER_LAYERS = Math.ceil(FILLER_CELLS.length / GOODS_PER_LAYER);
   var { rect: rect2, round: round2, oval: oval2, poly: poly2, glow: glow2, room: room2, shelves: shelves2, packets: packets2, pick: pick2, PRODUCT: PRODUCT2 } = goodsPaint;
+
+  // src/canalRecall/look/shopRoomAtlas.ts
+  var SHOP_ROOM_FAMILIES = [
+    "warmBakery",
+    "supermarketAisle",
+    "brownCafeAmber",
+    "boutiqueMinimal",
+    "bookshopWood",
+    "pharmacyClean",
+    "floristBotanical",
+    "salonMirrors",
+    "takeawayCounter",
+    "bikeWorkshop",
+    "redlightVelvet",
+    "vacantPapered"
+  ];
+  var SHOP_ROOM_GRID = 2;
+  var SHOP_ROOM_PER_LAYER = SHOP_ROOM_GRID * SHOP_ROOM_GRID;
+  var SHOP_ROOM_LAYERS = Math.ceil(SHOP_ROOM_FAMILIES.length / SHOP_ROOM_PER_LAYER);
 
   // src/canalRecall/retailPages.ts
   var RETAIL_REAL_DEFAULT = true;
@@ -28215,6 +28235,265 @@ void main() {
   })();
   var STONE_CELL_MEAN = 228 / 255;
 
+  // src/canalRecall/look/cityGlass.ts
+  var CITY_GLASS_PARAM = "cityGlass";
+  function cityGlassEnabled(search) {
+    try {
+      const g = globalThis;
+      if (search === void 0 && typeof g.__canalRecallCityGlass === "boolean") return g.__canalRecallCityGlass;
+      const q2 = search ?? g.location?.search;
+      if (q2 !== void 0) return new URLSearchParams(q2).get(CITY_GLASS_PARAM) !== "0";
+      return g.process?.env?.CITY_GLASS !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var CITY_GLASS_RULE = { base: 43.7 / 255, slope: 0.8, min: 0.25, max: 0.62 };
+  var CITY_GLASS_MEDIAN_WALL = 88 / 255;
+  var DARK_GLASS_STOPS = ["#6f8796", "#2f4350", "#1d2a33"];
+  var CITY_GLASS_STOPS = ["#909ba2", "#626b71", "#4e575d"];
+  function glassStops(on = cityGlassEnabled()) {
+    return on ? CITY_GLASS_STOPS : DARK_GLASS_STOPS;
+  }
+  var rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  var luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  function glassAt(stops, t, lift) {
+    const [a, b, c] = stops.map(rgb);
+    const g = t < 0.55 ? a.map((v, k2) => v + (b[k2] - v) * (t / 0.55)) : b.map((v, k2) => v + (c[k2] - v) * ((t - 0.55) / 0.45));
+    const lum = (g[0] + g[1] + g[2]) / 3;
+    if (lum >= 90) return g;
+    const k = lift * (1 - lum / 90);
+    return g.map((v) => v + (150 - v) * k);
+  }
+  function paneMeanLuma(stops, lift) {
+    const N = 256;
+    let sum = 0;
+    for (let i = 0; i < N; i++) sum += luma(glassAt(stops, (i + 0.5) / N, lift));
+    return sum / N / 255;
+  }
+  var PHOTO_GLASS_LIFT = 0.5;
+  var f = (v) => v.toFixed(5);
+  function cityGlassGlsl(on = cityGlassEnabled()) {
+    if (!on) return "float wsGlassGain(vec3 wall) { return 1.0; }";
+    const r = CITY_GLASS_RULE, mean = paneMeanLuma(CITY_GLASS_STOPS, PHOTO_GLASS_LIFT);
+    return `float wsGlassGain(vec3 wall) {
+  float wl = dot(wall, vec3(0.2126, 0.7152, 0.0722));
+  return clamp(${f(r.base)} + ${f(r.slope)} * wl, ${f(r.min)}, ${f(r.max)}) / ${f(mean)};
+}`;
+  }
+
+  // src/canalRecall/look/windowSdf.ts
+  var CELL_DEBUG_CLASSES = [
+    { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
+    { name: "rho 1-2", rgb: [255, 255, 0] },
+    { name: "rho 2-4", rgb: [0, 255, 0] },
+    { name: "rho 4-8", rgb: [0, 255, 255] },
+    { name: "rho 8-16", rgb: [0, 0, 255] },
+    { name: "rho 16-tier", rgb: [255, 128, 0] },
+    { name: "tier far > 0", rgb: [255, 0, 255] },
+    { name: "depth-fade far > 0 (tier 0)", rgb: [255, 255, 255] },
+    // Lane R3-D (#233): with the anisotropy-aware tier, 'tier far' is the flatten on the effective footprint and this the
+    // fade where the filter undersamples along the wall.
+    { name: "under fade > 0", rgb: [128, 0, 255] },
+    { name: "roof layer", rgb: [128, 128, 128] }
+  ];
+  var CELL_DEBUG_FACADE_CLASSES = CELL_DEBUG_CLASSES.length - 1;
+  var WINDOW_TABLE_MAX = 3;
+  var SDF_BAY_PX = 520;
+  var BAY_PX_GLSL = SDF_BAY_PX.toFixed(1);
+  var WINDOW_MAX_GLSL = String(WINDOW_TABLE_MAX);
+  var v3 = (rgb2) => `vec3(${rgb2.map((c) => (c / 255).toFixed(4)).join(", ")})`;
+  var CELL_DEBUG_GLSL = (
+    /* glsl */
+    `
+#ifdef CELL_DEBUG_RHO
+vec3 cellDebugColour(float layer) {
+  if (roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5) return ${v3(CELL_DEBUG_CLASSES[9].rgb)};
+#if defined(CELL_TIER_ANISO) && defined(CELL_DEBUG_UNDER)
+  if (cellFarFlat > 0.001) return ${v3(CELL_DEBUG_CLASSES[6].rgb)};
+  if (cellFarTier <= 0.001 && cellFar > 0.001) return ${v3(CELL_DEBUG_CLASSES[7].rgb)};
+  if (cellUnder < 0.5) return ${v3(CELL_DEBUG_CLASSES[0].rgb)};
+  if (cellUnder < 0.75) return ${v3(CELL_DEBUG_CLASSES[1].rgb)};
+  if (cellUnder < 1.0) return ${v3(CELL_DEBUG_CLASSES[2].rgb)};
+  if (cellUnder < 1.5) return ${v3(CELL_DEBUG_CLASSES[3].rgb)};
+  if (cellUnder < 2.0) return ${v3(CELL_DEBUG_CLASSES[4].rgb)};
+  return ${v3(CELL_DEBUG_CLASSES[5].rgb)};
+#else
+#ifdef CELL_TIER_ANISO
+  if (cellFarFlat > 0.001) return ${v3(CELL_DEBUG_CLASSES[6].rgb)};
+  if (cellFarUnder > 0.001) return ${v3(CELL_DEBUG_CLASSES[8].rgb)};
+#else
+  if (cellFarTier > 0.001) return ${v3(CELL_DEBUG_CLASSES[6].rgb)};
+#endif
+  if (cellFar > 0.001) return ${v3(CELL_DEBUG_CLASSES[7].rgb)};
+  if (cellRho < 1.0) return ${v3(CELL_DEBUG_CLASSES[0].rgb)};
+  if (cellRho < 2.0) return ${v3(CELL_DEBUG_CLASSES[1].rgb)};
+  if (cellRho < 4.0) return ${v3(CELL_DEBUG_CLASSES[2].rgb)};
+  if (cellRho < 8.0) return ${v3(CELL_DEBUG_CLASSES[3].rgb)};
+  if (cellRho < 16.0) return ${v3(CELL_DEBUG_CLASSES[4].rgb)};
+  return ${v3(CELL_DEBUG_CLASSES[5].rgb)};
+#endif
+}
+#endif`
+  );
+  var WINDOW_SDF_FOOTPRINT = 1.25;
+  var WINDOW_SDF_FADE_PX = [2.5, 5];
+  var GLASS_STOPS = glassStops();
+  var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
+  var WINDOW_SDF_GLSL = (
+    /* glsl */
+    `
+#ifdef CITY_WINDOW_SDF
+uniform highp sampler2D windowTable;
+// 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
+uniform float windowSdfMix;
+// Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
+// x = 0 is round two's shader exactly (?windowSdfBand=0).
+uniform vec4 windowSdfBand;
+uniform vec4 windowSdfShape;
+// Coverage of [a, b] by a pixel of width fw centred at x (exact for a box pixel; thin bars give their area). Band mode
+// with windowSdfShape.w = 1: a tent reaching fw either side instead (a partition of unity at the pixel pitch, so a thin bar's
+// summed coverage and its peak stay the same at every sub-pixel phase).
+float wsTentCdf(float u) { u = clamp(u, -1.0, 1.0); return u < 0.0 ? 0.5 * (1.0 + u) * (1.0 + u) : 1.0 - 0.5 * (1.0 - u) * (1.0 - u); }
+float wsCover(float x, float a, float b, float fw) {
+  if (windowSdfBand.x > 0.5 && windowSdfShape.w > 0.5) return max(wsTentCdf((b - x) / fw) - wsTentCdf((a - x) / fw), 0.0);
+  return clamp((min(b, x + 0.5 * fw) - max(a, x - 0.5 * fw)) / fw, 0.0, 1.0);
+}
+// Coverage of the opening [x0, x1] x [y0, top(x)] in canvas px (y up); shape 1 segmental, 2 arch.
+float wsOpening(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float shape, float rise) {
+  float cx = wsCover(p.x, x0, x1, fw.x);
+  if (shape > 1.5) {
+    float r = 0.5 * (x1 - x0), cy = y1 - r;
+    float below = wsCover(p.y, y0, cy, fw.y);
+    float d = length(p - vec2(x0 + r, cy)) - r, fwr = max(0.5 * (fw.x + fw.y), 1e-4);
+    float above = p.y > cy ? clamp(0.5 - d / fwr, 0.0, 1.0) : 0.0;
+    return max(cx * below, above * wsCover(p.y, cy, y1, fw.y));
+  }
+  float top = y1;
+  if (shape > 0.5) { float s = clamp((p.x - x0) / max(x1 - x0, 1e-4), 0.0, 1.0); top = y1 - rise + 4.0 * rise * s * (1.0 - s); }
+  return cx * wsCover(p.y, y0, top, fw.y);
+}
+float wsBarH(vec2 p, vec2 fw, float x0, float x1, float yc, float hw) { return wsCover(p.x, x0, x1, fw.x) * wsCover(p.y, yc - hw, yc + hw, fw.y); }
+float wsBarV(vec2 p, vec2 fw, float y0, float y1, float xc, float hw) { return wsCover(p.y, y0, y1, fw.y) * wsCover(p.x, xc - hw, xc + hw, fw.x); }
+// Band mode: a bar's weight as its width on screen (2 hw / fw across it) falls through the bar fade, and its area share
+// of the span it crosses (what the glass takes over as it fades).
+float wsBarFade(float hw, float fwAcross) { return windowSdfShape.z <= 0.0 ? 1.0 : smoothstep(windowSdfShape.y, windowSdfShape.z, 2.0 * hw / max(fwAcross, 1e-4)); }
+${cityGlassGlsl()}
+// glassGain: the glass gradient's scale for this wall (the measured city-glass rule, wsGlassGain of the drawn wall albedo).
+void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c, inout vec2 m) {
+  weight *= windowSdfMix;
+  if (weight <= 0.0) return;
+  int row = int(layer + 0.5);
+  vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
+  int count = int(head.x + 0.5);
+  if (count <= 0) return;
+  bool band = windowSdfBand.x > 0.5;
+  vec2 cell = vec2(${BAY_PX_GLSL}, head.y);
+  vec2 p = fract(uv) * cell;
+  // The pixel's footprint from the continuous uv (fract jumps at the cell seam), in canvas px per framebuffer px.
+  vec2 fpx = max(fwidth(uv * cell), vec2(1e-3));
+  vec2 fw = fpx * (band ? windowSdfBand.y : ${WINDOW_SDF_FOOTPRINT.toFixed(2)});
+#ifdef CELL_TAPS
+  // The footprint prefilter's taps (roofTier.ts, lane R4-D #246) widen the edge box with the wall under the windows.
+  fw *= mix(1.0, cellTapsSdf, cellTapW);
+#endif
+  vec2 fade = band ? windowSdfBand.zw : vec2(${WINDOW_SDF_FADE_PX[0].toFixed(1)}, ${WINDOW_SDF_FADE_PX[1].toFixed(1)});
+  for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
+    if (i >= count) break;
+    vec4 r = texelFetch(windowTable, ivec2(1 + 4 * i, row), 0) * vec4(cell.x, cell.x, cell.y, cell.y);
+    // Windows never overlap in x: skip any whose opening (plus a footprint) does not hold this pixel.
+    if (p.x < r.x - fw.x || p.x > r.y + fw.x || p.y < r.z - fw.y || p.y > r.w + fw.y) continue;
+    vec4 t1 = texelFetch(windowTable, ivec2(2 + 4 * i, row), 0);
+    vec4 frame = texelFetch(windowTable, ivec2(3 + 4 * i, row), 0);
+    vec4 t3 = texelFetch(windowTable, ivec2(4 + 4 * i, row), 0);
+    float shape = t1.x, muntin = t1.y, ix = t1.z * cell.x, iy = t1.w * cell.y, rise = t3.x * cell.y, lift = t3.y;
+    // Small windows go back to the painted (mip-filtered) cell: a box-filtered grid of 2-4 px openings beats against
+    // the pixel grid as the camera moves (S3 still pan, DPR 2 and the phone), where the trilinear texel does not.
+    // Band mode measures the opening in true pixels (the footprint widens the box, not the size test).
+    vec2 fs = band ? fpx : fw;
+    float sizePx = min((r.y - r.x) / fs.x, (r.w - r.z) / fs.y);
+    float wk = weight * smoothstep(fade.x, fade.y, sizePx);
+    if (wk <= 0.0) continue;
+    float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
+    if (outer <= 0.0) continue;
+    // Band mode: the frame ring at least frameMinPx wide on screen (widened into the glass, the outline stays), drawn
+    // at the contrast k that keeps its integrated tone: true ring area over the drawn ring's.
+    float k = 1.0, ixd = ix, iyd = iy;
+    if (band) {
+      ixd = min(max(ix, windowSdfShape.x * fpx.x), 0.35 * (r.y - r.x));
+      iyd = min(max(iy, windowSdfShape.x * fpx.y), 0.35 * (r.w - r.z));
+      float W = r.y - r.x, H = r.w - r.z;
+      float trueRing = W * H - max(W - 2.0 * ix, 0.0) * max(H - 2.0 * iy, 0.0);
+      float drawnRing = W * H - max(W - 2.0 * ixd, 0.0) * max(H - 2.0 * iyd, 0.0);
+      k = drawnRing > 0.0 ? clamp(trueRing / drawnRing, 0.0, 1.0) : 1.0;
+    }
+    float px0 = r.x + ixd, px1 = r.y - ixd, py0 = r.z + iyd, py1 = r.w - iyd;
+    float paneRise = shape > 0.5 && shape < 1.5 ? rise : 0.0;
+    float pane = wsOpening(p, fw, px0, px1, py0, py1, shape, paneRise);
+    // Muntins, the painter's bars (bayTextures.ts windowAt), positioned on the opening's height h from its top. In band
+    // mode each bar fades out by its width on screen and its lost area goes into the glass mean (barMean).
+    float h = r.w - r.z, top = r.w, xm = 0.5 * (r.x + r.y), bars = 0.0, barMean = 0.0;
+    float bh = 1.0, bv = 1.0;
+    float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
+    if (muntin > 0.5 && muntin < 1.5) {
+      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
+      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
+    } else if (muntin < 2.5 && muntin > 1.5) {
+      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
+    } else if (muntin < 3.5 && muntin > 2.5) {
+      if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
+    } else if (muntin < 4.5 && muntin > 3.5) {
+      float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
+      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
+      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
+      float third = (px1 - px0) / 3.0;
+      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
+    } else if (muntin > 4.5) {
+      if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
+      float quarter = (px1 - px0) / 4.0;
+      bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    }
+    float glass = pane * (1.0 - bars);
+    // Physical inner recess depth: masonry/lintel head shadow across top of pane, subtle side jamb reveal, and sash overlap.
+    float pr = 0.5 * wp, pcy = py1 - pr, pdx = clamp(p.x - xm, -pr, pr);
+    float ps = clamp((p.x - px0) / wp, 0.0, 1.0);
+    float paneTop = shape > 1.5 ? (p.y > pcy ? pcy + sqrt(max(pr * pr - pdx * pdx, 0.0)) : py1) : (shape > 0.5 ? py1 - paneRise + 4.0 * paneRise * ps * (1.0 - ps) : py1);
+    float dHead = max(paneTop - p.y, 0.0);
+    float recessH = clamp(0.20 * hp, 12.0, 28.0);
+    float headShade = 1.0 - 0.30 * exp(-dHead / max(0.42 * recessH, fpx.y));
+    float dSide = min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0));
+    float jambShade = muntin < 4.5 ? 1.0 - 0.14 * exp(-dSide / max(6.0, fpx.x)) : 1.0;
+    float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : top - 0.5 * h - 3.0;
+    float dBarDrop = max(barDropY - p.y, 0.0);
+    float barVis = (band && muntin > 3.5) ? wsBarFade(3.0, fpx.y) : bh;
+    float barShade = (muntin > 0.5 && muntin < 4.5) ? 1.0 - 0.14 * barVis * step(p.y, barDropY) * exp(-dBarDrop / max(3.5, fpx.y)) : 1.0;
+    // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
+    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
+    vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
+    float lum = (gc.r + gc.g + gc.b) / 3.0;
+    if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
+    gc = min(gc * glassGain, vec3(1.0)) * headShade * jambShade * barShade;
+    // Subtle frame depth bevel: recessed top rail in head shadow, bottom sill rail catching sky light.
+    float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
+    float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
+    vec3 fc = min(frame.rgb * (mix(0.86, 1.0, fTop) + 0.04 * fBot), vec3(1.0));
+    if (band) {
+      // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
+      vec3 gm = mix(gc, fc, clamp(barMean, 0.0, 1.0));
+      float mf = frame.a * clamp(barMean, 0.0, 1.0);
+      c = mix(c, mix(gm, fc, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);
+      c = mix(c, mix(gm, fc, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);
+      continue;
+    }
+    c = mix(c, fc, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);
+    c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);
+  }
+}
+#endif`
+  );
+
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
@@ -28281,7 +28560,37 @@ void main() {
     if (typeof HTMLImageElement !== "undefined" && source instanceof HTMLImageElement) return source.complete && source.naturalWidth > 0;
     return true;
   }
-  function wall(p, w, h, brick, archetype, material) {
+  var SMOOTH_TILE_PX = 104;
+  var smoothTile = null;
+  function smoothGrainTile() {
+    if (smoothTile && smoothTile.width > 0) return smoothTile;
+    if (typeof document === "undefined") return null;
+    const c = document.createElement("canvas");
+    c.width = c.height = SMOOTH_TILE_PX;
+    const g = c.getContext?.("2d");
+    if (!g || typeof g.createImageData !== "function" || typeof g.putImageData !== "function") return null;
+    const img = g.createImageData(SMOOTH_TILE_PX, SMOOTH_TILE_PX);
+    if (!img?.data) return null;
+    const d = img.data;
+    for (let y = 0; y < SMOOTH_TILE_PX; y++) {
+      for (let x = 0; x < SMOOTH_TILE_PX; x++) {
+        const fx = Math.floor(x / 2), fy = Math.floor(y / 2);
+        const h1 = Math.imul(fx * 374761393 + fy * 668265263, 1274126177) >>> 24;
+        const h2 = Math.imul(x * 1597334677 + y * 3812015801, 2246822519) >>> 24;
+        const wave = Math.round(Math.sin(x * Math.PI * 2 / SMOOTH_TILE_PX) * 2 + Math.cos(y * Math.PI * 4 / SMOOTH_TILE_PX) * 2);
+        const v = Math.max(216, Math.min(255, 244 + (h1 - 128 >> 4) + (h2 - 128 >> 5) + wave));
+        const o = (y * SMOOTH_TILE_PX + x) * 4;
+        d[o] = v;
+        d[o + 1] = Math.max(214, v - 1);
+        d[o + 2] = Math.max(210, v - 4);
+        d[o + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    smoothTile = c;
+    return c;
+  }
+  function wall(p, w, h, brick, archetype, material, bare = false) {
     const { ctx } = p;
     if (p.pass === "mask") {
       p.fill("wall", "");
@@ -28290,19 +28599,44 @@ void main() {
     }
     const smooth = material === "smooth" || archetype === "modern" && material !== "brick";
     if (smooth || !isDrawable(brick)) {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = smooth ? "rgba(0,0,0,0.05)" : "rgba(60,30,20,0.16)";
-      ctx.lineWidth = 2;
       if (smooth) {
+        const tile = smoothGrainTile();
+        if (tile) {
+          for (let y = 0; y < h; y += SMOOTH_TILE_PX) for (let x = 0; x < w; x += SMOOTH_TILE_PX) ctx.drawImage(tile, x, y);
+        } else {
+          ctx.fillStyle = "#f4f3ef";
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.lineWidth = 2;
         for (let x = 130; x < w; x += 130) {
+          ctx.strokeStyle = "rgba(0,0,0,0.09)";
           ctx.beginPath();
           ctx.moveTo(x, 0);
           ctx.lineTo(x, h);
           ctx.stroke();
+          ctx.strokeStyle = "rgba(255,255,255,0.22)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x + 1.5, 0);
+          ctx.lineTo(x + 1.5, h);
+          ctx.stroke();
+          ctx.lineWidth = 2;
+        }
+        if (archetype === "modern" && !bare) {
+          ctx.fillStyle = "rgba(0,0,0,0.10)";
+          ctx.fillRect(0, 0, w, 2);
+          const sg = ctx.createLinearGradient(0, 2, 0, 14);
+          sg.addColorStop(0, "rgba(0,0,0,0.06)");
+          sg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = sg;
+          ctx.fillRect(0, 2, w, 12);
         }
         return;
       }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(60,30,20,0.16)";
+      ctx.lineWidth = 2;
       for (let row = 0, y = 6; y < h; y += 14, row++) {
         ctx.beginPath();
         ctx.moveTo(0, y);
@@ -28333,7 +28667,7 @@ void main() {
       }
     }
     if (archetype === "school") {
-      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fillStyle = "rgba(20,10,5,0.08)";
       ctx.fillRect(0, 0, w, h);
     }
   }
@@ -28396,9 +28730,34 @@ void main() {
           }
         });
       }
+      const sx = x - (restrained ? 4 : 10), sy = y + h + 2, sw = w + (restrained ? 8 : 20), sh = restrained ? 5 : 12;
       p.fill("ink", stone);
-      p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, 1);
+      p.rr(sx, sy, sw, sh, 1);
       ctx.fill();
+      p.shade(() => {
+        ctx.fillStyle = "rgba(255,252,244,0.32)";
+        ctx.fillRect(sx + 1, sy, sw - 2, 1.5);
+        const drop = restrained ? 7 : 11;
+        const sg = ctx.createLinearGradient(0, sy + sh, 0, sy + sh + drop);
+        sg.addColorStop(0, "rgba(18,14,12,0.36)");
+        sg.addColorStop(1, "rgba(18,14,12,0)");
+        ctx.fillStyle = sg;
+        ctx.fillRect(sx + 1, sy + sh, sw - 2, drop);
+      });
+    } else if (v.family !== "ribbon" && v.family !== "curtain" && v.facadeAssembly !== "french-balcony" && v.facadeAssembly !== "balcony-band" && !v.groundAssembly) {
+      const sx = x - 3, sy = y + h + 1, sw = w + 6, sh = 4;
+      p.fill("ink", "#c4bfb5");
+      p.rr(sx, sy, sw, sh, 1);
+      ctx.fill();
+      p.shade(() => {
+        ctx.fillStyle = "rgba(255,252,246,0.30)";
+        ctx.fillRect(sx + 1, sy, sw - 2, 1);
+        const sg = ctx.createLinearGradient(0, sy + sh, 0, sy + sh + 8);
+        sg.addColorStop(0, "rgba(18,14,12,0.32)");
+        sg.addColorStop(1, "rgba(18,14,12,0)");
+        ctx.fillStyle = sg;
+        ctx.fillRect(sx + 1, sy + sh, sw - 2, 8);
+      });
     }
     if (v.paleAccents && !v.entranceAssembly) {
       p.fill("ink", "#eee9de");
@@ -28430,26 +28789,42 @@ void main() {
     ctx.fill();
     const m = restrained ? 5 : v.paleAccents ? 13 : 9;
     p.shade(() => {
+      ctx.save();
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      g.addColorStop(0, "#6f8796");
-      g.addColorStop(0.55, "#2f4350");
-      g.addColorStop(1, "#1d2a33");
+      g.addColorStop(0, GLASS_STOPS[0]);
+      g.addColorStop(0.55, GLASS_STOPS[1]);
+      g.addColorStop(1, GLASS_STOPS[2]);
       ctx.fillStyle = g;
-      if (shape === "segmental") {
-        segmentalPath(ctx, x + m, y + m, w - 2 * m, h - 2 * m, headRise);
-        ctx.fill();
-      } else if (shape === "arch") {
+      if (shape === "segmental") segmentalPath(ctx, x + m, y + m, w - 2 * m, h - 2 * m, headRise);
+      else if (shape === "arch") {
         ctx.beginPath();
         ctx.moveTo(x + m, y + h - m);
         ctx.lineTo(x + m, y + w / 2);
         ctx.arc(x + w / 2, y + w / 2, w / 2 - m, Math.PI, 0);
         ctx.lineTo(x + w - m, y + h - m);
         ctx.closePath();
-        ctx.fill();
-      } else {
-        p.rr(x + m, y + m, w - 2 * m, h - 2 * m, 5);
-        ctx.fill();
+      } else p.rr(x + m, y + m, w - 2 * m, h - 2 * m, 5);
+      ctx.fill();
+      ctx.clip();
+      const headH = Math.min(28, (h - 2 * m) * 0.24);
+      const hg = ctx.createLinearGradient(0, y + m, 0, y + m + headH);
+      hg.addColorStop(0, "rgba(0,0,0,0.28)");
+      hg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = hg;
+      ctx.fillRect(x + m, y + m, w - 2 * m, headH);
+      if (v.family !== "ribbon" && v.family !== "curtain") {
+        const lg = ctx.createLinearGradient(x + m, 0, x + m + 7, 0);
+        lg.addColorStop(0, "rgba(0,0,0,0.12)");
+        lg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = lg;
+        ctx.fillRect(x + m, y + m, 7, h - 2 * m);
+        const rg = ctx.createLinearGradient(x + w - m - 7, 0, x + w - m, 0);
+        rg.addColorStop(0, "rgba(0,0,0,0)");
+        rg.addColorStop(1, "rgba(0,0,0,0.12)");
+        ctx.fillStyle = rg;
+        ctx.fillRect(x + w - m - 7, y + m, 7, h - 2 * m);
       }
+      ctx.restore();
     });
     if (p.pass === "mask") {
       ctx.fillStyle = "#000";
@@ -28843,7 +29218,7 @@ void main() {
   function puiAt(p, w, h, kind) {
     const { ctx } = p;
     const x0 = Math.round(w * (1 - PUI.glassShare) / 2), x1 = w - x0, y0 = Math.round(h * PUI.glassTop), y1 = Math.round(h * (1 - PUI.riser));
-    const fT = Math.round(h * PUI.fasciaTop), fB = Math.round(h * PUI.fasciaBottom), f = PUI.framePx, gw = x1 - x0, gh = y1 - y0;
+    const fT = Math.round(h * PUI.fasciaTop), fB = Math.round(h * PUI.fasciaBottom), f2 = PUI.framePx, gw = x1 - x0, gh = y1 - y0;
     const bar = kind === "shopBar";
     const frame = bar ? "#2a1a10" : "#2e2b28";
     if (bar) {
@@ -28880,7 +29255,7 @@ void main() {
     });
     if (bar) {
       p.fill("ink", frame);
-      ctx.fillRect(x0 - f, y0 - f, gw + 2 * f, gh + 2 * f);
+      ctx.fillRect(x0 - f2, y0 - f2, gw + 2 * f2, gh + 2 * f2);
     }
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y0, 0, y1);
@@ -28977,11 +29352,11 @@ void main() {
       p.fill("wall", "#f6f3ec");
       const tz = y0 + Math.round(gh * 0.27);
       ctx.fillRect(x0, tz, gw, 8);
-      ctx.fillRect(x0 - f, y1, gw + 2 * f, 9);
+      ctx.fillRect(x0 - f2, y1, gw + 2 * f2, 9);
       p.shade(() => {
         ctx.fillStyle = "rgba(0,0,0,0.45)";
         ctx.fillRect(x0, tz + 8, gw, 4);
-        ctx.fillRect(x0 - f, y1 + 9, gw + 2 * f, 5);
+        ctx.fillRect(x0 - f2, y1 + 9, gw + 2 * f2, 5);
         ctx.fillRect(x0, y0, gw, 6);
         ctx.fillRect(x0, y0, 5, gh);
       });
@@ -29073,7 +29448,7 @@ void main() {
   var isBareBay = (kind) => kind === "plain";
   function draw(p, v, w, h, brick) {
     const { ctx } = p;
-    wall(p, w, h, brick, v.archetype, v.wallMaterial);
+    wall(p, w, h, brick, v.archetype, v.wallMaterial, isBareBay(v.kind));
     if (v.facadeAssembly === "stacked-open-balcony" && (v.kind === "ground" || v.kind === "groundDoor")) {
       p.shade(() => {
         ctx.strokeStyle = "rgba(0,0,0,.19)";
@@ -29201,8 +29576,33 @@ void main() {
     }
     if (ground && !isShop && v.entranceAssembly !== "raised-plain") {
       p.shade(() => {
-        ctx.fillStyle = "rgba(40,36,34,0.78)";
+        ctx.fillStyle = "rgba(34,31,29,0.72)";
         ctx.fillRect(0, h - 24, w, 24);
+        ctx.fillStyle = "rgba(255,250,242,0.16)";
+        ctx.fillRect(0, h - 24, w, 1.5);
+        ctx.fillStyle = "rgba(18,16,14,0.28)";
+        ctx.fillRect(0, h - 22.5, w, 1.5);
+        ctx.strokeStyle = "rgba(18,16,14,0.20)";
+        ctx.lineWidth = 1.5;
+        for (let sx = 130; sx < w; sx += 130) {
+          ctx.beginPath();
+          ctx.moveTo(sx, h - 22);
+          ctx.lineTo(sx, h);
+          ctx.stroke();
+        }
+        const pg = ctx.createLinearGradient(0, h - 9, 0, h);
+        pg.addColorStop(0, "rgba(12,10,9,0)");
+        pg.addColorStop(1, "rgba(12,10,9,0.34)");
+        ctx.fillStyle = pg;
+        ctx.fillRect(0, h - 9, w, 9);
+      });
+    } else if (ground && isShop) {
+      p.shade(() => {
+        const pg = ctx.createLinearGradient(0, h - 8, 0, h);
+        pg.addColorStop(0, "rgba(14,12,10,0)");
+        pg.addColorStop(1, "rgba(14,12,10,0.26)");
+        ctx.fillStyle = pg;
+        ctx.fillRect(0, h - 8, w, 8);
       });
     }
   }
