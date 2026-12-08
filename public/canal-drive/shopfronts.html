@@ -363,10 +363,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       fctx.fillStyle = isLight ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.14)';
       fctx.fillRect(0, 0, cw, 4);
       fctx.fillRect(0, ch - 4, cw, 4);
-      if (id === 'febo' || active.template === 'febo') {
-        fctx.fillStyle = '#1a1a1c';
-        fctx.fillRect(0, 0, cw, ch);
-      } else if (id === 'mcdonalds' || active.template === 'mcdonalds') {
+      if (id === 'mcdonalds' || active.template === 'mcdonalds') {
         // Real Amsterdam McDonald's horizontal warm timber-slat fascia!
         fctx.fillStyle = '#3a2818'; fctx.fillRect(0, 0, cw, ch);
         fctx.fillStyle = '#7c5632';
@@ -4449,7 +4446,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         else if (theme.blade.glyph === 'bar') { bg.font = '900 34px system-ui,sans-serif'; bg.fillText('BAR', 64, 66); }
         else if (theme.blade.glyph === 'patat') { bg.font = '900 28px system-ui,sans-serif'; bg.fillText('PATAT', 64, 66); }
         else if (theme.blade.glyph === 'wafel') { bg.font = '900 27px system-ui,sans-serif'; bg.fillText('WAFEL', 64, 66); }
-        else if (theme.blade.glyph === 'febo') { bg.fillStyle = '#f8d020'; bg.font = '900 34px system-ui,sans-serif'; bg.fillText('FEBO', 64, 66); }
+        else if (theme.blade.glyph === 'febo') { bg.fillStyle = '#ffffff'; bg.font = '900 34px system-ui,sans-serif'; bg.fillText('FEBO', 64, 66); }
         else if (theme.blade.glyph === 'mcd') { bg.fillStyle = '#f4b818'; bg.font = '900 72px system-ui,sans-serif'; bg.fillText('M', 64, 70); }
         else if (theme.blade.glyph === 'lidl') { bg.fillStyle = '#fff000'; bg.font = '900 42px system-ui,sans-serif'; bg.fillText('LIDL', 64, 68); }
         else if (theme.blade.glyph === 'action') { bg.font = '900 26px system-ui,sans-serif'; bg.fillText('ACTION', 64, 66); }
