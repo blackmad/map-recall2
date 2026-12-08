@@ -150,6 +150,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
   'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 700,
+  // 4-5 pand Centrum canal ensembles: under LOD2_BLOCK_MIN_PANDS (6), so cap explicitly at block budget
+  'keizersgracht-208-216': 420, 'keizersgracht-557-565': 420, 'bloemgracht-121-129': 420,
+  'bloemgracht-20-36': 420, 'herengracht-491-505': 420, 'nieuwezijds-voorburgwal-159-177': 420,
+  'herengracht-411-435': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
@@ -188,13 +192,11 @@ export const LOD2_MIN_ALPHA = 0.5;
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid']);
 
 /**
- * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long
- * boxes under tiled roofs: their lod2 keeps the block at 800 triangles, where the 1,500 cap left ~27 KB each and the
- * whole-block lanes of 2026-12-06 pushed the set average over its 14 KB budget. 600 since 2026-12-07: at 800 the
- * 77 block models averaged 17.2 KB and took the set to 13.88 KB with each new block raising it; at 600 a block sits
- * near the average, so more of them no longer push it toward the budget.
+ * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt, Centrum canal rows…)
+ * are long boxes under tiled roofs: 600 averaged ~16.5 KB/block and pushed the 817-model set past 14.0 KB; 420 sits
+ * comfortably below the 14 KB average so adding more ensembles lowers the set average instead of raising it.
  */
-export const LOD2_BLOCK_MAX_TRIANGLES = 600;
+export const LOD2_BLOCK_MAX_TRIANGLES = 420;
 export const LOD2_BLOCK_MIN_PANDS = 6;
 const BAG_PAND = /^(NL\.IMBAG\.Pand\.)?\d{16}$/;
 /** The lod2 triangle cap for a model with these suppressOsmIds. */
