@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Round 34: third gap-fix round (2026-12-08)
+
+- **Roofs:**
+  - staal-pythagoras-noord: the w03 lower weatherboarded roof is one hand slope (`handRoof`, staal-linnaeus-builder) from the gable corner to the step: the sky gap where the long row meets the Copernicusstraat leg and the dormer-cheek slits are closed (largest open loop 14.9 m).
+  - nieuwen-amstel-*: five of the six missing dormers drawn (Waalstraat three, Maasstraat 27–31; oost w05-8 at 1.4 m wide, as the photo's 1.8 m pierces 3DBAG's hip); the dormer token takes an optional outward offset and sill.
+  - baanders-roosevelt-maasstraat: the 9.7 m slit above the last kept Maas roof closed with a party wall up to the 15.6 m eaves (`closeMaasParty`; largest loop 29.9 → 15.6 m).
+- **Fronts:**
+  - roodenburgh-legmeerstraat-*: the portieken are pointed arches with a 0.24 m rowlock ring, stone dashes and jamb blocks. Kit: `Win.head` (`pointedHead`, two-centred, clipped per piece) and `Win.across` (an opening cut across a 3DBAG party seam), tested, every manual landmark byte-identical when absent (lane full rebuild).
+  - peters-hesperiden: the Hesperiden portiek bay recessed 0.6 m with the glazed canted corner on its west side.
+  - kuipers-zaanhof-zaanstraat-noord/-zuid: the gate arches 5.6 m as in the crop; the noord gate gable gets its two-light window and a wrought-iron finial.
+- **Not fixed:** harmoniehof-staal's second tower door: the board's "doubled return" premise was wrong (the pieces are collinear to ~1 mm); the tower axis sits on a piece seam and the openings gate's wall clusters reject a door cut across it (parked attempt in the lane's artifacts/gap-fronts3/hf-across.wip.ts). effen-2-12-r1 dormers not attempted (needs a per-house override on bellamy-1915-green-tile).
+- **Checks:** tsc, test:landmark-kits 571, check:manual-landmarks, check:window-stickers, check:landmark-lods, check:osm-under-models, test:building-taxonomy, check:covers. modelSourceHashes.json is stale for the toolchain change (the kit edit); the next full build-manual-landmarks in the periodic integration refreshes it (GLBs byte-identical per the lane's full rebuild).
+
 ## Round 33: Roodenburgh's Legmeerstraat, Kuipers & Ingwersen's Zaanhof (2026-12-08)
 
 - Worked under the coordination set up after round 32: another session integrates to main; this round stays on integrate/20261206 (fast-forwarded to 5557cfcf45) for the periodic integration, with targeted checks only (no full check:canal) and no shared derived rebuilds.
