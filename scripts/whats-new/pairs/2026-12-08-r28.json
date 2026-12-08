@@ -1,0 +1,98 @@
+{
+ "about": "Round 28 gap fixes: Walenkamp Tasmanstraat attic dormers, Hasebroekstraat 90-98 recolour beside Noorlander, De Bazel Van Hallstraat retint. Targets are cropped to the changed region. baanders-oriels did not clear the gate (best 1.9 %) and is left out.",
+ "pairs": [
+  {
+   "name": "walenkamp-tasman",
+   "centre": [
+    4.882653,
+    52.390865
+   ],
+   "standDeg": 75.18,
+   "standM": 36.4,
+   "before": {
+    "ref": "ea4ea718a9"
+   },
+   "after": {
+    "ref": "24f74fc6b2"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.3,
+    "y": 0.35,
+    "w": 0.7,
+    "h": 0.6
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 250,
+   "camZoom": 0.95
+  },
+  {
+   "name": "hasebroek-recolour",
+   "centre": [
+    4.86254679,
+    52.36571193
+   ],
+   "standDeg": 105.18,
+   "standM": 19.8,
+   "before": {
+    "ref": "ea4ea718a9"
+   },
+   "after": {
+    "ref": "24f74fc6b2"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0.3,
+    "y": 0.5,
+    "w": 0.2,
+    "h": 0.45
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 300,
+   "camZoom": 0.85
+  },
+  {
+   "name": "van-hallstraat-retint",
+   "centre": [
+    4.87,
+    52.38195
+   ],
+   "standDeg": 19.82,
+   "standM": 94.8,
+   "before": {
+    "ref": "ea4ea718a9"
+   },
+   "after": {
+    "ref": "24f74fc6b2"
+   },
+   "query": "?engine=own",
+   "target": {
+    "x": 0,
+    "y": 0.3,
+    "w": 0.55,
+    "h": 0.45
+   },
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "view": "cockpit",
+   "faceDeg": 215,
+   "camZoom": 0.8
+  }
+ ]
+}
