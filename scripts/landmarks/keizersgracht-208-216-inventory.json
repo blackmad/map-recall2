@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-208-216",
+ "pand": "0363100012172355",
+ "brief": "scripts/landmarks/keizersgracht-208-216-brief.md",
+ "signature": [
+  "kg208_double_sandstone_216_sierhek",
+  "kg208_festoon_halsgevel_214",
+  "kg208_charcoal_arched_cornice_212",
+  "kg208_pilaster_arcade_208"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 13.8,
+   "centre": [
+    4.8842559,
+    52.373436
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-3",
+   "bearing": 3,
+   "lengthM": 13.3,
+   "centre": [
+    4.8845135,
+    52.373427
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00680",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg208_north_alley_return",
+     "kind": "window-shape",
+     "where": "north alley return of Keizersgracht 208 (s 0..19.5)",
+     "approxSizeM": [19.5, 12.6],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00809",
+     "how": "brown-brick side wall with regular 2-pane sash bays over grey ground plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 11.4,
+   "centre": [
+    4.884151,
+    52.373389
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 4.5,
+   "centre": [
+    4.884609,
+    52.373404
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002990_pano_0008_000013",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg208_festoon_halsgevel_214",
+     "kind": "sculpture",
+     "where": "Keizersgracht 214 brick & sandstone festoon halsgevel (s 11.1..17.0)",
+     "approxSizeM": [5.8, 17.8],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002990_pano_0008_000013",
+     "how": "red-brown brick 3-bay house with stone ground order, double stoop, horizontal festoon frieze, pilaster piers and scrolled neck gable"
+    },
+    {
+     "id": "kg208_charcoal_arched_cornice_212",
+     "kind": "relief",
+     "where": "Keizersgracht 212 charcoal brick house & #210 halsgevel (s 17.0..28.4)",
+     "approxSizeM": [11.4, 18.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_00682",
+     "how": "charcoal-brick 3-bay house with elevated curved white cornice and stone stoop beside brown-brick house with carved white doorway surround and scrolled halsgevel"
+    },
+    {
+     "id": "kg208_pilaster_arcade_208",
+     "kind": "relief",
+     "where": "Keizersgracht 208 1652 pilaster-arcade kloktop (s 28.4..33.5)",
+     "approxSizeM": [5.1, 16.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_00682",
+     "how": "dark charcoal-brick house with giant vertical brick pilasters, white sandstone impost blocks and crowning bell gable"
+    }
+   ]
+  },
+  {
+   "tag": "w05-94",
+   "bearing": 94,
+   "lengthM": 4.2,
+   "centre": [
+    4.884603,
+    52.373343
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00685",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg208_double_sandstone_216_sierhek",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 216 double sandstone house & ornate stoop (s 0.1..11.2)",
+     "approxSizeM": [11.1, 17.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_00685",
+     "how": "5-bay cream sandstone double house with classical central pilaster doorway, deep console cornice and double stone stoop with black iron circular-ring railing"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

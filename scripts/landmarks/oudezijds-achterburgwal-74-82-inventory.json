@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "oudezijds-achterburgwal-74-82",
+ "pand": "0363100012178290",
+ "brief": "scripts/landmarks/oudezijds-achterburgwal-74-82-brief.md",
+ "signature": [
+  "oza_rectorswoning_pakhuis_klokgevel",
+  "oza_pilaster_halsgevel_1651",
+  "oza_voorburgwal_101_klokgevel",
+  "oza_casa_rosso_ovale_medallion_gable",
+  "oza_achterburgwal_78_82_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-26",
+   "bearing": 26,
+   "lengthM": 18.5,
+   "centre": [
+    4.898435,
+    52.3732715
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01578",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_stoofsteeg_shopfronts",
+     "kind": "other",
+     "where": "Stoofsteeg NE alley facade (s 0..18.5)",
+     "approxSizeM": [18.5, 12.5],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00033",
+     "how": "warm brick alley facade with white-framed red-curtained shopfront bays and tall white-framed upper sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-123",
+   "bearing": 123,
+   "lengthM": 9.2,
+   "centre": [
+    4.898449,
+    52.373131
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01509",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_pilaster_halsgevel_1651",
+     "kind": "sculpture",
+     "where": "Oudezijds Achterburgwal 80 1651 pilaster-halsgevel (s 5.6..11.3)",
+     "approxSizeM": [5.7, 16.4],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00128",
+     "how": "brick 1651 pilaster-halsgevel with sandstone horizontal bands, sculpted festoons, A° 1651 date tablet, hoist beam and stone stoop"
+    },
+    {
+     "id": "oza_achterburgwal_78_82_cornices",
+     "kind": "relief",
+     "where": "Oudezijds Achterburgwal 82 console cornice & pedimented dormer (s 0..5.6)",
+     "approxSizeM": [5.6, 17.3],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00128",
+     "how": "brown-brick 3-bay house with cream stone souterrain plinth, raised door, white console cornice and triangular-pediment roof dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w03-308",
+   "bearing": 308,
+   "lengthM": 7.2,
+   "centre": [
+    4.898045,
+    52.3733485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02075",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_voorburgwal_101_klokgevel",
+     "kind": "sculpture",
+     "where": "Oudezijds Voorburgwal 101 richly scrolled klokgevel (w03-308)",
+     "approxSizeM": [7.2, 17.4],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track02_Sphere_00089",
+     "how": "3-bay warm brick canal house with grey stone souterrain, right stone stoop & carved doorway surround, and richly sculpted sandstone klokgevel crest"
+    }
+   ]
+  },
+  {
+   "tag": "w04-123",
+   "bearing": 123,
+   "lengthM": 7.1,
+   "centre": [
+    4.898529,
+    52.373209
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01511",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_rectorswoning_pakhuis_klokgevel",
+     "kind": "relief",
+     "where": "Oudezijds Achterburgwal 76 Rectorswoning pakhuis (s 18.6..26.0)",
+     "approxSizeM": [7.4, 18.2],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00132",
+     "how": "tall 1575 brick warehouse facade with central stacked loft windows, flanking red-curtain sash windows and scrolled sandstone klokgevel"
+    },
+    {
+     "id": "oza_casa_rosso_ovale_medallion_gable",
+     "kind": "relief",
+     "where": "Oudezijds Achterburgwal 74A-74 medallion neck gable & white shopfront (s 26.1..32.6)",
+     "approxSizeM": [6.5, 12.9],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00132",
+     "how": "white-plastered ground shopfront with red fascia sign band under 3-bay brick upper and sandstone oval medallion neck gable beside corner halsgevel"
+    }
+   ]
+  },
+  {
+   "tag": "w05-25",
+   "bearing": 25,
+   "lengthM": 5.8,
+   "centre": [
+    4.898247,
+    52.373284
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01754",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_stoofsteeg_93_charcoal",
+     "kind": "other",
+     "where": "Stoofsteeg 93 charcoal-brick side front (s 0..5.8)",
+     "approxSizeM": [5.8, 12.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01754",
+     "how": "dark charcoal-brick facade with white-framed mezzanine shopfront, white plaster fascia band and upper sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w06-115",
+   "bearing": 115,
+   "lengthM": 4.3,
+   "centre": [
+    4.898221,
+    52.3733125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01584",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_alley_sash_return_e",
+     "kind": "window-shape",
+     "where": "courtyard step return east (4.3 m)",
+     "approxSizeM": [4.3, 12.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01584",
+     "how": "warm brick return with tall multipane sash over grey stone plinth"
+    }
+   ]
+  },
+  {
+   "tag": "w07-296",
+   "bearing": 296,
+   "lengthM": 4.2,
+   "centre": [
+    4.898299,
+    52.37329
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01748",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "oza_alley_sash_return_w",
+     "kind": "window-shape",
+     "where": "courtyard step return west (4.2 m)",
+     "approxSizeM": [4.2, 12.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01748",
+     "how": "warm brick return with tall multipane sash over grey stone plinth"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

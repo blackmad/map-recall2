@@ -46,6 +46,11 @@ import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
 import {buildNieuwezijdsVoorburgwal159177} from './nieuwezijds-voorburgwal-159-177-builder';
 import {buildAmstel127135} from './amstel-127-135-builder';
+import {buildBrouwersgracht4856} from './brouwersgracht-48-56-builder';
+import {buildKeizersgracht557565} from './keizersgracht-557-565-builder';
+import {buildKeizersgracht208216} from './keizersgracht-208-216-builder';
+import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
+import {buildSingel2034} from './singel-20-34-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1642,6 +1647,11 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
     else if(id==='nieuwezijds-voorburgwal-159-177')buildNieuwezijdsVoorburgwal159177(w,d,helpers);
     else if(id==='amstel-127-135')buildAmstel127135(w,d,helpers);
+    else if(id==='brouwersgracht-48-56')buildBrouwersgracht4856(w,d,helpers);
+    else if(id==='keizersgracht-557-565')buildKeizersgracht557565(w,d,helpers);
+    else if(id==='keizersgracht-208-216')buildKeizersgracht208216(w,d,helpers);
+    else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);
+    else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
