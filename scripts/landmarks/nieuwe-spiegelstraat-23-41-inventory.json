@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-23-41",
+ "pand": "0363100012176069",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-23-41-brief.md",
+ "signature": [
+  "ns29_jaski_stepped_brick_gable",
+  "ns23_central_balustrade_balcony",
+  "ns31_walnut_stained_glass_shopfront",
+  "ns41_stach_keystone_corner",
+  "ks155_163_kerkstraat_shopfronts",
+  "ns33_39_striped_awnings_dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-192",
+   "bearing": 192,
+   "lengthM": 27.8,
+   "centre": [4.8889905, 52.363402],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00357",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ks155_163_kerkstraat_shopfronts",
+     "kind": "relief",
+     "where": "Kerkstraat 155-163 corner & terrace (S s 0..27.1)",
+     "approxSizeM": [27.1, 15.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00357",
+     "how": "Kerkstraat corner row combining red-framed #157 shopfront and tripartite windows, sharp shingled triangular dormer at #155, 1-storey shopfront with rooftop terrace rail, and wide white-framed #161-#163 shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 20.3,
+   "centre": [4.888851, 52.363522],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00234",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns41_stach_keystone_corner",
+     "kind": "relief",
+     "where": "Nieuwe Spiegelstraat 41 / Kerkstraat 159 corner (W-South s 25.5..37.6)",
+     "approxSizeM": [12.1, 14.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00234",
+     "how": "dark charcoal 2-bay corner building with red-brick piers, white horizontal stone lintel and keystone bands, classical pilastered corner portal and canopy"
+    },
+    {
+     "id": "ns33_39_striped_awnings_dormers",
+     "kind": "canopy",
+     "where": "Nieuwe Spiegelstraat 33-39 (W-South s 0..25.2)",
+     "approxSizeM": [25.2, 15.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00234",
+     "how": "brick townhouses over antiques and gallery shopfronts featuring tall projecting hoist dormers (#33-#35), varnished oak shopfront (#37) and dark green shop canopy (#39)"
+    }
+   ]
+  },
+  {
+   "tag": "w03-30",
+   "bearing": 30,
+   "lengthM": 14.4,
+   "centre": [4.8890145, 52.36357],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00370",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns_courtyard_rear_e",
+     "kind": "other",
+     "where": "East courtyard flank behind #31-#35",
+     "approxSizeM": [14.4, 13.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00370",
+     "how": "courtyard brickwork and regular multipane sash rows via zoned facade"
+    }
+   ]
+  },
+  {
+   "tag": "w04-120",
+   "bearing": 120,
+   "lengthM": 7.8,
+   "centre": [4.8890781, 52.3635075],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00353",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns_kerkstraat_courtyard_gap",
+     "kind": "other",
+     "where": "Exposed east courtyard side wall near Kerkstraat",
+     "approxSizeM": [7.8, 12.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00353",
+     "how": "courtyard brickwork and multipane sash bays via zoned facade"
+    }
+   ]
+  },
+  {
+   "tag": "w05-282",
+   "bearing": 282,
+   "lengthM": 4.7,
+   "centre": [4.8891089, 52.3634795],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00364",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns23_central_balustrade_balcony",
+     "kind": "balcony-ironwork",
+     "where": "Nieuwe Spiegelstraat 23 (W-North s 0..5.2)",
+     "approxSizeM": [5.2, 15.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00364",
+     "how": "dark charcoal 3-bay house over wide plate-glass shopfront with projecting classical stone balustraded balcony, arched pediment bay, 7-console cornice and dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w06-13",
+   "bearing": 13,
+   "lengthM": 4.5,
+   "centre": [4.8892004, 52.3634995],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00370",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns31_walnut_stained_glass_shopfront",
+     "kind": "relief",
+     "where": "Nieuwe Spiegelstraat 31 (W-North s 21.7..27.9)",
+     "approxSizeM": [6.3, 15.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00370",
+     "how": "brown-brick 3-bay townhouse over varnished double-height oak/walnut shopfront with six tall leaded stained-glass clerestory windows, dentil cornice and rounded dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w07-30",
+   "bearing": 30,
+   "lengthM": 4,
+   "centre": [4.8890759, 52.363468],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000716",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns29_jaski_stepped_brick_gable",
+     "kind": "crest",
+     "where": "Nieuwe Spiegelstraat 25-29 (W-North s 5.9..21.7)",
+     "approxSizeM": [15.8, 13.9],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000716",
+     "how": "white-stuccoed #25-#27 with canopy and striped awning beside Neo-Renaissance red-brick stepped gable #29 (Jaski) with dark granite shopfront, brick blind arches and arched loft window"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

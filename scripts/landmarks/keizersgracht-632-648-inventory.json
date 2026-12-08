@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-632-648",
+ "pand": "0363100012176751",
+ "brief": "scripts/landmarks/keizersgracht-632-648-brief.md",
+ "signature": [
+  "kg632_tall_pilaster_cornice",
+  "kg640_648_neck_gables_row",
+  "kg648_vijzelstraat_colonnade",
+  "kg642_kerkstraat_mullions",
+  "kg648_kerkstraat_stone_facade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 44.8,
+   "centre": [4.891562, 52.363737],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00258",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg632_tall_pilaster_cornice",
+     "kind": "relief",
+     "where": "Keizersgracht 632 (N s 44.8..51.1)",
+     "approxSizeM": [6.3, 20.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00258",
+     "how": "tall 4-bay brown-brick townhouse over ashlar stone base with vertical pilaster strips and heavy white 12-console classical cornice"
+    },
+    {
+     "id": "kg640_648_neck_gables_row",
+     "kind": "crest",
+     "where": "Keizersgracht 634-648 (N s 0..44.8)",
+     "approxSizeM": [44.8, 19.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00258",
+     "how": "contiguous canal row alternating brown brick (#634-#638) and dark charcoal brick (#640-#648) over grey stone souterrains with stoops, French balconies and scrolled sandstone neck gables with oval cartouches"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 29.4,
+   "centre": [4.8918365, 52.363565],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00270",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg648_vijzelstraat_colonnade",
+     "kind": "colonnade",
+     "where": "Keizersgracht 648 / Vijzelstraat east elevation (s 0..23.0)",
+     "approxSizeM": [23.0, 15.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55_00270",
+     "how": "2-storey colonnaded corner wing with square white concrete piers supporting recessed glazed arcade and dark charcoal mezzanine fascia under concrete curtain wall"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 23.2,
+   "centre": [4.8912035, 52.3636785],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00247",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg632_west_courtyard_wing",
+     "kind": "other",
+     "where": "Keizersgracht 632 west rear wing",
+     "approxSizeM": [23.2, 14.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00247",
+     "how": "brick rear wing elevation rendered via zoned brickwork and sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 14.4,
+   "centre": [4.89158, 52.363492],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000748",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg642_kerkstraat_mullions",
+     "kind": "relief",
+     "where": "Kerkstraat rear wing of Keizersgracht 642B-646 (S s 0..16.9)",
+     "approxSizeM": [16.9, 11.3],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000748",
+     "how": "brown-brick Kerkstraat elevation divided by tall concrete mullions and keystone relieving lintels"
+    }
+   ]
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 8.1,
+   "centre": [4.891384, 52.3635835],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002956_pano_0002_000050",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg640_lightwell_east_a",
+     "kind": "other",
+     "where": "Interior courtyard east wall",
+     "approxSizeM": [8.1, 14.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002956_pano_0002_000050",
+     "how": "zoned brick courtyard return"
+    }
+   ]
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 8.1,
+   "centre": [4.8912235, 52.3636055],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000022_pano_0000_000247",
+   "capturedAt": "2016-08-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg636_lightwell_east_b",
+     "kind": "other",
+     "where": "Interior courtyard east wall",
+     "approxSizeM": [8.1, 14.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316060226-000022_pano_0000_000247",
+     "how": "zoned brick courtyard return"
+    }
+   ]
+  },
+  {
+   "tag": "w07-283",
+   "bearing": 283,
+   "lengthM": 8.0,
+   "centre": [4.891456, 52.363574],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002956_pano_0002_000040",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg642_lightwell_west_a",
+     "kind": "other",
+     "where": "Interior courtyard west wall",
+     "approxSizeM": [8.0, 14.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002956_pano_0002_000040",
+     "how": "zoned brick courtyard return"
+    }
+   ]
+  },
+  {
+   "tag": "w08-283",
+   "bearing": 283,
+   "lengthM": 8.0,
+   "centre": [4.891295, 52.363596],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002956_pano_0002_000038",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg638_lightwell_west_b",
+     "kind": "other",
+     "where": "Interior courtyard west wall",
+     "approxSizeM": [8.0, 14.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002956_pano_0002_000038",
+     "how": "zoned brick courtyard return"
+    }
+   ]
+  },
+  {
+   "tag": "w09-194",
+   "bearing": 194,
+   "lengthM": 6.2,
+   "centre": [4.8913265, 52.3635545],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000745",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg636_kerkstraat_rear",
+     "kind": "other",
+     "where": "Keizersgracht 636-638 south rear wing",
+     "approxSizeM": [6.2, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000745",
+     "how": "brown-brick rear elevation with white sash rows"
+    }
+   ]
+  },
+  {
+   "tag": "w10-193",
+   "bearing": 193,
+   "lengthM": 5.6,
+   "centre": [4.8917495, 52.3634415],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000751",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg648_kerkstraat_stone_facade",
+     "kind": "relief",
+     "where": "Keizersgracht 648 Kerkstraat rear (S s 16.9..22.5)",
+     "approxSizeM": [5.7, 12.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002952_pano_0003_000751",
+     "how": "light grey rusticated ashlar elevation with cream classical architraves, console cornice and paneled entrance door"
+    }
+   ]
+  },
+  {
+   "tag": "w11-283",
+   "bearing": 283,
+   "lengthM": 5.4,
+   "centre": [4.8916745, 52.3634545],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000744",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg648_courtyard_west_short",
+     "kind": "other",
+     "where": "Keizersgracht 648 courtyard west wall",
+     "approxSizeM": [5.4, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000744",
+     "how": "zoned rear courtyard return"
+    }
+   ]
+  },
+  {
+   "tag": "w12-193",
+   "bearing": 193,
+   "lengthM": 5.0,
+   "centre": [4.891433, 52.363614],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000746",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg640_rear_wing_south",
+     "kind": "other",
+     "where": "Keizersgracht 640 rear courtyard south wall",
+     "approxSizeM": [5.0, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000746",
+     "how": "zoned rear wing elevation"
+    }
+   ]
+  },
+  {
+   "tag": "w13-193",
+   "bearing": 193,
+   "lengthM": 5.0,
+   "centre": [4.891272, 52.363636],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000743",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg636_lightwell_south",
+     "kind": "other",
+     "where": "Keizersgracht 636 lightwell south wall",
+     "approxSizeM": [5.0, 12.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002952_pano_0003_000743",
+     "how": "zoned brick lightwell elevation"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

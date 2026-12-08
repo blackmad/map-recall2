@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-615-649",
+ "pand": "0363100012167982",
+ "brief": "scripts/landmarks/keizersgracht-615-649-brief.md",
+ "signature": [
+  "kg615_amphion_triton_gable",
+  "kg617_627_institutional_palace",
+  "kg635_rusticated_three_arch_coachhouse",
+  "kg639_portico_kuif_crest",
+  "kg641_645_white_console_cornices",
+  "kg647_649_neck_gable_oculus"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 59.3,
+   "centre": [4.894811, 52.363755],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01058",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg615_amphion_triton_gable",
+     "kind": "crest",
+     "where": "Keizersgracht 615 (S s 0..7.43)",
+     "approxSizeM": [7.4, 20.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "brown-brick mansion over grey stone souterrain with stepped stoop, recessed upper French balconies and XVIIIa sandstone neck gable with Amphion-and-Triton scrolled cheeks"
+    },
+    {
+     "id": "kg617_627_institutional_palace",
+     "kind": "relief",
+     "where": "Keizersgracht 617-627 (S s 7.43..47.00)",
+     "approxSizeM": [39.6, 19.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "monumental 11-bay red-brown brick canal block over grey granite souterrain with projecting wings flanking recessed portal court, brick pilasters, continuous entablature and modillioned roof cornice with central lantern"
+    },
+    {
+     "id": "kg631_633_anchors_dormer",
+     "kind": "relief",
+     "where": "Keizersgracht 631-633 (S s 47.00..59.40)",
+     "approxSizeM": [12.4, 15.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "rusticated stone-base #631 with iron anchors and cornice beside #633 with central framed door, twin wall lanterns, white cornice and arched dormer with hoist beam"
+    },
+    {
+     "id": "kg635_rusticated_three_arch_coachhouse",
+     "kind": "relief",
+     "where": "Keizersgracht 635 (S s 59.40..74.29)",
+     "approxSizeM": [14.9, 13.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "broad 3-bay brown-brick coachhouse over rusticated grey stone ground floor with three arched carriage/entrance portals, continuous stone stringcourse, deep cornice and triple rounded dormers"
+    },
+    {
+     "id": "kg637_charcoal_anchors_dormer",
+     "kind": "relief",
+     "where": "Keizersgracht 637 (S s 74.29..81.65)",
+     "approxSizeM": [7.4, 12.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "dark charcoal 3-bay canal house over stone souterrain with decorative wall anchors, deep cornice and curved pediment dormer with hoist beam"
+    },
+    {
+     "id": "kg639_portico_kuif_crest",
+     "kind": "crest",
+     "where": "Keizersgracht 639 (S s 81.65..89.01)",
+     "approxSizeM": [7.4, 15.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "brown-brick 3-bay house over white rusticated arched carriage portico with gilded keystone, upper window keystones, 4-console cornice and sculpted baroque scroll roof crest"
+    },
+    {
+     "id": "kg641_645_white_console_cornices",
+     "kind": "relief",
+     "where": "Keizersgracht 641-645 (S s 89.01..103.89)",
+     "approxSizeM": [14.9, 17.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "tall white-stuccoed 2-bay #641 with carved frieze plaques and bracketed cornice beside brown-brick #643-#645 with deep 7-console white cornices"
+    },
+    {
+     "id": "kg647_649_neck_gable_oculus",
+     "kind": "crest",
+     "where": "Keizersgracht 647-649 (S s 103.89..118.75)",
+     "approxSizeM": [14.9, 18.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01058",
+     "how": "3-bay #647 over white stone ground floor with scrolled sandstone neck gable and hoist beam beside 2-bay #649 with upper French balconies and oval stucco cartouche in scrolled neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-14",
+   "bearing": 14,
+   "lengthM": 44.5,
+   "centre": [4.8950045, 52.3639885],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 41.5,
+   "centre": [4.894452, 52.363995],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01068",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg615_west_courtyard_flank",
+     "kind": "other",
+     "where": "West flank along Keizersgracht 615-617 access alley (s 0..20.55)",
+     "approxSizeM": [20.5, 14.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01068",
+     "how": "brick west return wall over rusticated grey stone souterrain base with barred basement openings and tall multi-pane sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w04-14",
+   "bearing": 14,
+   "lengthM": 14.7,
+   "centre": [4.8946225, 52.364161],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 12.5,
+   "centre": [4.894707, 52.36409],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksdienst voor het Cultureel Erfgoed",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/2394",
+   "licence": "CC0"
+  }
+ ]
+}

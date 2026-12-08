@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-616-630",
+ "pand": "0363100012175655",
+ "brief": "scripts/landmarks/keizersgracht-616-630-brief.md",
+ "signature": [
+  "kg618_keizershof_double_stoop",
+  "kg620_corner_rusticated_mansion",
+  "kg626_630_neck_gables_cartouches",
+  "kg616_11_console_cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 28.6,
+   "centre": [4.89082, 52.3637065],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00253",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg630_east_return_flank",
+     "kind": "other",
+     "where": "East return wall along alley/Vijzelstraat",
+     "approxSizeM": [28.6, 14.0],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-21-55_00253",
+     "how": "brick east flank over stone base rendered via zoned facade"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 18.5,
+   "centre": [4.890733, 52.3638495],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002988_pano_0021_000071",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg616_11_console_cornice",
+     "kind": "relief",
+     "where": "Keizersgracht 616 (N s 38.4..46.0)",
+     "approxSizeM": [7.6, 18.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002988_pano_0021_000071",
+     "how": "brown-brick 2-bay canal house over white stone ground floor with central hoist pole and 11-console classical cornice"
+    },
+    {
+     "id": "kg618_keizershof_double_stoop",
+     "kind": "relief",
+     "where": "Keizersgracht 618 Keizershof (N s 30.9..38.4)",
+     "approxSizeM": [7.5, 18.8],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002988_pano_0021_000071",
+     "how": "brown-brick 3-bay house with curved double stone stoop, wrought-iron railings, classical pilastered doorway, twin porthole attic doors and white cornice"
+    },
+    {
+     "id": "kg620_corner_rusticated_mansion",
+     "kind": "relief",
+     "where": "Keizersgracht 620-624 (N s 14.8..30.9)",
+     "approxSizeM": [16.1, 19.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002988_pano_0021_000071",
+     "how": "5-bay red-brown brick mansion over rusticated grey stone souterrain with stone stoop and French balconies beside 2-bay #624 with 6-console cornice"
+    },
+    {
+     "id": "kg626_630_neck_gables_cartouches",
+     "kind": "crest",
+     "where": "Keizersgracht 626-630 (N s 0..14.8)",
+     "approxSizeM": [14.8, 17.8],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002988_pano_0021_000071",
+     "how": "trio of 3-bay houses (#626, #628 with twin stucco oval cartouches, #630 charcoal with red loft shutter) crowned by scrolled sandstone neck gables and hoist beams"
+    }
+   ]
+  },
+  {"tag": "w03-283", "bearing": 283, "lengthM": 15.1, "centre": [4.890576, 52.3638005], "evidence": "photo", "panoId": "recording_2025-06-16_06-21-55_00240", "capturedAt": "2025-06-16", "checked": true, "items": [{"id": "kg616_west_courtyard", "kind": "other", "where": "West courtyard side", "approxSizeM": [15.1, 16.0], "plan": "simplified", "seenIn": "recording_2025-06-16_06-21-55_00240", "how": "zoned brick courtyard elevation"}]},
+  {"tag": "w04-193", "bearing": 193, "lengthM": 12.6, "centre": [4.8906835, 52.3635935], "evidence": "photo", "panoId": "TMX7316010203-002952_pano_0003_000736", "capturedAt": "2023-01-30", "checked": true, "items": [{"id": "kg620_rear_garage_south", "kind": "other", "where": "South rear elevation facing Kerkstraat", "approxSizeM": [12.6, 12.0], "plan": "simplified", "seenIn": "TMX7316010203-002952_pano_0003_000736", "how": "zoned brick rear elevation"}]},
+  {"tag": "w05-283", "bearing": 283, "lengthM": 8.2, "centre": [4.890582, 52.363673], "evidence": "photo", "panoId": "recording_2025-06-16_06-21-55_00240", "capturedAt": "2025-06-16", "checked": true, "items": [{"id": "kg616_west_annex", "kind": "other", "where": "West rear annex wall", "approxSizeM": [8.2, 12.0], "plan": "simplified", "seenIn": "recording_2025-06-16_06-21-55_00240", "how": "zoned brick elevation"}]}
+ ],
+ "sources": [{"name": "Gemeente Amsterdam panoramas", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}]
+}

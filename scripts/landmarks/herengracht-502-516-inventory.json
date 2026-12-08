@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-502-516",
+ "pand": "0363100012179338",
+ "brief": "scripts/landmarks/herengracht-502-516-brief.md",
+ "signature": [
+  "hg502_ambtswoning_portico_cornice",
+  "hg514_516_sandstone_risalit_busts",
+  "hg504_510_scrolled_neck_gables",
+  "hg512_516a_stoops_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 37.3,
+   "centre": [4.894234, 52.3647795],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00965",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg502_ambtswoning_portico_cornice",
+     "kind": "colonnade",
+     "where": "Herengracht 502 Ambtswoning (s 67.2..82.1)",
+     "approxSizeM": [14.9, 20.7],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00955",
+     "how": "5-bay Mayor's Residence with rusticated stone ground floor, projecting twin-column portico + balustraded balcony, white central beletage surround and tall bracketed attic cornice"
+    },
+    {
+     "id": "hg504_510_scrolled_neck_gables",
+     "kind": "crest",
+     "where": "Herengracht 504-510 canal houses (s 37.3..67.2)",
+     "approxSizeM": [29.9, 20.7],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00956",
+     "how": "row of four 3-bay brick houses (#504, #506, #508, #510) with rusticated stone souterrains, elevated stone stoops with iron rails, white doorway surrounds and sandstone-scrolled neck gables"
+    },
+    {
+     "id": "hg514_516_sandstone_risalit_busts",
+     "kind": "relief",
+     "where": "Herengracht 514-516 double patrician mansion (s 7.9..26.1)",
+     "approxSizeM": [18.2, 16.7],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00965",
+     "how": "5-bay brown-brick mansion with full-height white sandstone central risalit, arched portal, twin hoist dormers and deep white crowning cornice"
+    },
+    {
+     "id": "hg512_516a_stoops_cornices",
+     "kind": "relief",
+     "where": "Herengracht 512 and 516A (s 0..7.5, 26.1..37.3)",
+     "approxSizeM": [18.7, 19.1],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00965",
+     "how": "3-bay #516A and 4-bay #512 brown-brick houses with stone souterrains, elevated double stoop (#512) and deep bracketed white cornices"
+    }
+   ]
+  },
+  {"tag": "w02-283", "bearing": 283, "lengthM": 25.9, "centre": [4.8939255, 52.3647025], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01122", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w03-100", "bearing": 100, "lengthM": 17.3, "centre": [4.8941105, 52.3646175], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01135", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w04-283", "bearing": 283, "lengthM": 15.5, "centre": [4.8943303, 52.364579], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01129", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w05-103", "bearing": 103, "lengthM": 11.2, "centre": [4.8942535, 52.364609], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01137", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w06-103", "bearing": 103, "lengthM": 10, "centre": [4.894378, 52.364548], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01138", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w07-193", "bearing": 193, "lengthM": 8.9, "centre": [4.8939875, 52.364645], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w08-103", "bearing": 103, "lengthM": 7.6, "centre": [4.893912, 52.3646205], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01132", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w09-193", "bearing": 193, "lengthM": 5.8, "centre": [4.8943133, 52.3646525], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w10-194", "bearing": 194, "lengthM": 5.6, "centre": [4.894195, 52.364566], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w11-283", "bearing": 283, "lengthM": 5.5, "centre": [4.8941795, 52.364645], "evidence": "photo", "panoId": "recording_2025-06-16_06-42-40_01126", "capturedAt": "2025-06-16", "checked": true, "items": []},
+  {"tag": "w12-283", "bearing": 283, "lengthM": 5, "centre": [4.8940461, 52.3645701], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []},
+  {"tag": "w13-193", "bearing": 193, "lengthM": 4.6, "centre": [4.8944161, 52.3645995], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": false, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
