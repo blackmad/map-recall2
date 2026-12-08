@@ -1,0 +1,360 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-571-587-utrechtsestraat-14-18a",
+ "pand": "0363100012178853",
+ "brief": "scripts/landmarks/herengracht-571-587-utrechtsestraat-14-18a-brief.md",
+ "signature": [
+  "her571-573-twin-stoop-garlands",
+  "utr18-bay-window-pita-queen",
+  "her575-587-canal-palaces"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 44.9,
+   "centre": [4.897304, 52.3652535],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02178",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her571-573-twin-stoop-garlands",
+     "kind": "relief",
+     "where": "Herengracht 571-573",
+     "plan": "modelled",
+     "how": "Red-brown brick twin-door mansion with double stone stoop, twin fanlight portals, sandstone garland strips and central bust relief",
+     "approxSizeM": [26.5, 13.4],
+     "seenIn": "recording_2025-06-19_03-28-47_02178",
+     "note": "Herengracht 571-573 twin-portal facade"
+    },
+    {
+     "id": "her575-587-canal-palaces",
+     "kind": "other",
+     "where": "Herengracht 575-587",
+     "plan": "modelled",
+     "how": "Dark brown #575 with stone souterrain, warm brown #579-#581 with stone quoins and stoops, #583-#587 corner with dark ground shopfront",
+     "approxSizeM": [44.9, 19.3],
+     "seenIn": "recording_2025-06-19_03-28-47_02178",
+     "note": "Herengracht 575-587 canal frontage"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 26.9,
+   "centre": [4.8968005, 52.3651575],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002975_pano_0001_000200",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "her575-brown-brick",
+     "kind": "other",
+     "where": "Herengracht 575",
+     "plan": "modelled",
+     "how": "Dark brown 3-bay house with stone souterrain, arched central doorway and cornice",
+     "approxSizeM": [13.1, 12.6],
+     "seenIn": "TMX7316010203-002975_pano_0001_000200",
+     "note": "Herengracht 575"
+    }
+   ]
+  },
+  {
+   "tag": "w03-77",
+   "bearing": 77,
+   "lengthM": 20.7,
+   "centre": [4.8975964, 52.3654175],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02360",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr18-bay-window-pita-queen",
+     "kind": "window-shape",
+     "where": "Utrechtsestraat 14-18A",
+     "plan": "modelled",
+     "how": "Ochre-fronted #14, dark shopfront #16, red-brown #18 with stone horizontal bands and projecting 2nd-floor bay window, and brown corner #18A",
+     "approxSizeM": [20.6, 16.7],
+     "seenIn": "recording_2025-06-19_03-28-47_02360",
+     "note": "Utrechtsestraat 14-18A commercial terrace"
+    }
+   ]
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 11.8,
+   "centre": [4.8967685, 52.3653615],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her571-rear-court",
+     "kind": "other",
+     "where": "Herengracht 571 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall with sash grid",
+     "approxSizeM": [11.8, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-254",
+   "bearing": 254,
+   "lengthM": 10.2,
+   "centre": [4.8970715, 52.365429],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002958_pano_0001_000088",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "her579-stone-quoins",
+     "kind": "other",
+     "where": "Herengracht 579",
+     "plan": "modelled",
+     "how": "Brick and stone-rusticated souterrain",
+     "approxSizeM": [9.7, 12.3],
+     "seenIn": "TMX7316010203-002958_pano_0001_000088",
+     "note": "Herengracht 579 quoins"
+    }
+   ]
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 10.2,
+   "centre": [4.8972775, 52.3654605],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her581-rear",
+     "kind": "other",
+     "where": "Herengracht 581 rear",
+     "plan": "simplified",
+     "how": "Inferred brick courtyard wall",
+     "approxSizeM": [10.2, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear"
+    }
+   ]
+  },
+  {
+   "tag": "w07-73",
+   "bearing": 73,
+   "lengthM": 9.3,
+   "centre": [4.896969, 52.365233],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02178",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her573-east-court",
+     "kind": "other",
+     "where": "Herengracht 573 east step",
+     "plan": "simplified",
+     "how": "Brick courtyard wing",
+     "approxSizeM": [9.3, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_02178",
+     "note": "Courtyard step"
+    }
+   ]
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 9.3,
+   "centre": [4.897115, 52.3654855],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her579-rear",
+     "kind": "other",
+     "where": "Herengracht 579 rear",
+     "plan": "simplified",
+     "how": "Inferred brick rear wall",
+     "approxSizeM": [9.3, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear"
+    }
+   ]
+  },
+  {
+   "tag": "w09-253",
+   "bearing": 253,
+   "lengthM": 9.2,
+   "centre": [4.896969, 52.3652335],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02186",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her575-west-step",
+     "kind": "other",
+     "where": "Herengracht 575 west step",
+     "plan": "simplified",
+     "how": "Brick court step",
+     "approxSizeM": [9.2, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_02186",
+     "note": "Court step"
+    }
+   ]
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 9.1,
+   "centre": [4.8970295, 52.365417],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00072",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "her581-garland-stoop",
+     "kind": "relief",
+     "where": "Herengracht 581",
+     "plan": "modelled",
+     "how": "Red brick with stone souterrain, stoop and carved garland strips",
+     "approxSizeM": [9.7, 12.5],
+     "seenIn": "b_20241203_0939_Track01_Sphere_00072",
+     "note": "Herengracht 581"
+    }
+   ]
+  },
+  {
+   "tag": "w11-343",
+   "bearing": 343,
+   "lengthM": 8.9,
+   "centre": [4.8966135, 52.365296],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her571-west-rear",
+     "kind": "other",
+     "where": "Herengracht 571 west rear",
+     "plan": "simplified",
+     "how": "Inferred brick court wall",
+     "approxSizeM": [8.9, 13],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred court wall"
+    }
+   ]
+  },
+  {
+   "tag": "w12-252",
+   "bearing": 252,
+   "lengthM": 8.5,
+   "centre": [4.8969305, 52.3653975],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02186",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "her575-court-west",
+     "kind": "other",
+     "where": "Herengracht 575 court west",
+     "plan": "simplified",
+     "how": "Brick courtyard wing",
+     "approxSizeM": [8.5, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_02186",
+     "note": "Courtyard wing"
+    }
+   ]
+  },
+  {
+   "tag": "w13-73",
+   "bearing": 73,
+   "lengthM": 5.9,
+   "centre": [4.897193, 52.3654725],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00299",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr14-16-shopfronts",
+     "kind": "other",
+     "where": "Utrechtsestraat 14-16",
+     "plan": "modelled",
+     "how": "Ochre fascia shopfront #14 and white-framed dark #16",
+     "approxSizeM": [5.9, 15],
+     "seenIn": "b_20241203_1333_Track01_Sphere_00299",
+     "note": "O Mai & SLA shopfronts"
+    }
+   ]
+  },
+  {
+   "tag": "w14-343",
+   "bearing": 343,
+   "lengthM": 5.9,
+   "centre": [4.896909, 52.365353],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her579-court-north",
+     "kind": "other",
+     "where": "Herengracht 579 court north",
+     "plan": "simplified",
+     "how": "Inferred brick court wall",
+     "approxSizeM": [5.9, 12],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred court wall"
+    }
+   ]
+  },
+  {
+   "tag": "w15-73",
+   "bearing": 73,
+   "lengthM": 4.2,
+   "centre": [4.896677, 52.365364],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002958_pano_0001_000085",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "her571-souterrain-return",
+     "kind": "other",
+     "where": "Herengracht 571 east wing",
+     "plan": "simplified",
+     "how": "Brick wing with stone souterrain",
+     "approxSizeM": [4.2, 13],
+     "seenIn": "TMX7316010203-002958_pano_0001_000085",
+     "note": "East wing return"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

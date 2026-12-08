@@ -1,0 +1,27 @@
+{
+ "id": "rembrandtplein-16-24-thorbeckeplein-3-5",
+ "name": "Rembrandtplein 16-24 / Thorbeckeplein 3-5",
+ "heightMetres": 19.2,
+ "bagYear": 1760,
+ "galleryView": {
+  "yawDeg": 305,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171124, 0363100012171125, 0363100012178862, 0363100012178856, 0363100012171123, 0363100012169160; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/rembrandtplein-16-24-thorbeckeplein-3-5-brief.md & rembrandtplein-16-24-thorbeckeplein-3-5-inventory.json.",
+ "attribution": {
+  "title": "Rembrandtplein 16-24 / Thorbeckeplein 3-5",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

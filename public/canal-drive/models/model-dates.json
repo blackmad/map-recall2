@@ -4347,8 +4347,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-444-446.lod2": {
-      "updatedAt": "2026-12-08T22:49:30.776Z",
-      "version": "34cade0058758e6f",
+      "updatedAt": "2026-12-08T22:05:45.819Z",
+      "version": "e74ade19778f3c74",
       "dateSource": "asset-update"
     },
     "herengracht-448-460": {
@@ -4362,8 +4362,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-448-460.lod2": {
-      "updatedAt": "2026-12-08T22:49:29.608Z",
-      "version": "29faf5910149ff00",
+      "updatedAt": "2026-12-08T22:05:45.590Z",
+      "version": "b4890a8531c5b1b2",
       "dateSource": "asset-update"
     },
     "herengracht-459": {
@@ -4392,8 +4392,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-466-474.lod2": {
-      "updatedAt": "2026-12-08T22:49:37.899Z",
-      "version": "197b94c10ff030ec",
+      "updatedAt": "2026-12-08T22:14:35.761Z",
+      "version": "be0aef095edf4c3f",
       "dateSource": "asset-update"
     },
     "herengracht-475": {
@@ -4452,8 +4452,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-478-480.lod2": {
-      "updatedAt": "2026-12-08T22:49:31.809Z",
-      "version": "9f8705b01dfb4fc4",
+      "updatedAt": "2026-12-08T22:13:43.814Z",
+      "version": "aeb349c1a587aba0",
       "dateSource": "asset-update"
     },
     "herengracht-491-505": {
@@ -5627,8 +5627,8 @@
       "dateSource": "asset-update"
     },
     "keizersgracht-579-585.lod2": {
-      "updatedAt": "2026-12-08T22:49:34.177Z",
-      "version": "a2aed95c07d5c752",
+      "updatedAt": "2026-12-08T22:13:44.017Z",
+      "version": "72c7397e518fab33",
       "dateSource": "asset-update"
     },
     "keizersgracht-596-614": {
@@ -5702,8 +5702,8 @@
       "dateSource": "asset-update"
     },
     "keizersgracht-662-670.lod2": {
-      "updatedAt": "2026-12-08T22:49:32.916Z",
-      "version": "b123848aab0df6dc",
+      "updatedAt": "2026-12-08T22:13:43.924Z",
+      "version": "005016214f3ce3c3",
       "dateSource": "asset-update"
     },
     "keizersgracht-663-677": {
@@ -5732,8 +5732,8 @@
       "dateSource": "asset-update"
     },
     "keizersgracht-674.lod2": {
-      "updatedAt": "2026-12-08T22:49:31.200Z",
-      "version": "6fca7272e0944cb5",
+      "updatedAt": "2026-12-08T22:13:43.725Z",
+      "version": "d71b57eb96d162c5",
       "dateSource": "asset-update"
     },
     "keizersgracht-678-692": {
@@ -5942,8 +5942,8 @@
       "dateSource": "asset-update"
     },
     "kerkstraat-128-134.lod2": {
-      "updatedAt": "2026-12-08T22:49:30.091Z",
-      "version": "26c146fa35403438",
+      "updatedAt": "2026-12-08T22:05:45.703Z",
+      "version": "758fdbcd88b1e9c5",
       "dateSource": "asset-update"
     },
     "kerkstraat-133-151": {
@@ -6057,8 +6057,8 @@
       "dateSource": "asset-update"
     },
     "kerkstraat-245-255.lod2": {
-      "updatedAt": "2026-12-08T22:49:39.936Z",
-      "version": "80fd207ca2a737a9",
+      "updatedAt": "2026-12-08T22:14:35.977Z",
+      "version": "fe5233300a63476b",
       "dateSource": "asset-update"
     },
     "kerkstraat-246-266": {
@@ -9802,8 +9802,8 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-859-869.lod2": {
-      "updatedAt": "2026-12-08T22:49:35.421Z",
-      "version": "b9b2e88e19c91054",
+      "updatedAt": "2026-12-08T22:13:44.226Z",
+      "version": "aa6e35e8eb00b93a",
       "dateSource": "asset-update"
     },
     "prinsengracht-917-927": {
@@ -9817,8 +9817,8 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-917-927.lod2": {
-      "updatedAt": "2026-12-08T22:49:39.242Z",
-      "version": "10da5a553272ef77",
+      "updatedAt": "2026-12-08T22:13:44.750Z",
+      "version": "a502b804f373aaf6",
       "dateSource": "asset-update"
     },
     "prinsengracht-963-981": {
@@ -13464,6 +13464,201 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
+      "dateSource": "asset-update"
+    },
+    "herengracht-553-561-thorbeckeplein-18-28": {
+      "updatedAt": "2026-12-08T22:51:23.956Z",
+      "version": "596c9843592be440",
+      "dateSource": "asset-update"
+    },
+    "herengracht-553-561-thorbeckeplein-18-28.lod1": {
+      "updatedAt": "2026-12-08T23:00:57.204Z",
+      "version": "30846c6c47512d88",
+      "dateSource": "asset-update"
+    },
+    "herengracht-553-561-thorbeckeplein-18-28.lod2": {
+      "updatedAt": "2026-12-08T23:01:00.305Z",
+      "version": "0f841b36110be90a",
+      "dateSource": "asset-update"
+    },
+    "herengracht-571-587-utrechtsestraat-14-18a": {
+      "updatedAt": "2026-12-08T23:05:31.122Z",
+      "version": "7f011267eff69c97",
+      "dateSource": "asset-update"
+    },
+    "herengracht-571-587-utrechtsestraat-14-18a.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.686Z",
+      "version": "297863fe6c9c646d",
+      "dateSource": "asset-update"
+    },
+    "herengracht-571-587-utrechtsestraat-14-18a.lod2": {
+      "updatedAt": "2026-12-08T23:01:00.956Z",
+      "version": "dc425d1887da0ebf",
+      "dateSource": "asset-update"
+    },
+    "herengracht-607-621": {
+      "updatedAt": "2026-12-08T23:00:45.922Z",
+      "version": "ce6295472faf2902",
+      "dateSource": "asset-update"
+    },
+    "herengracht-607-621.lod1": {
+      "updatedAt": "2026-12-08T23:00:57.497Z",
+      "version": "6197b2b6f41cb9f7",
+      "dateSource": "asset-update"
+    },
+    "herengracht-607-621.lod2": {
+      "updatedAt": "2026-12-08T23:01:01.751Z",
+      "version": "a489c7ecd4fdf212",
+      "dateSource": "asset-update"
+    },
+    "herengracht-623-627-amstel-202-212": {
+      "updatedAt": "2026-12-08T23:05:31.198Z",
+      "version": "f083c192d09d77fa",
+      "dateSource": "asset-update"
+    },
+    "herengracht-623-627-amstel-202-212.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.721Z",
+      "version": "7e82f76bab4a12b0",
+      "dateSource": "asset-update"
+    },
+    "herengracht-623-627-amstel-202-212.lod2": {
+      "updatedAt": "2026-12-08T23:04:55.839Z",
+      "version": "ff4543b2b3d30caf",
+      "dateSource": "asset-update"
+    },
+    "reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14": {
+      "updatedAt": "2026-12-08T22:55:04.070Z",
+      "version": "788c2cc5f5865ea6",
+      "dateSource": "asset-update"
+    },
+    "reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14.lod1": {
+      "updatedAt": "2026-12-08T23:00:57.621Z",
+      "version": "4127df2ff2287c9e",
+      "dateSource": "asset-update"
+    },
+    "reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14.lod2": {
+      "updatedAt": "2026-12-08T23:01:02.519Z",
+      "version": "4db5b4ae006aca2c",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-98-116-thorbeckeplein-4-16": {
+      "updatedAt": "2026-12-08T23:05:31.003Z",
+      "version": "1f6e0df7366fc8df",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-98-116-thorbeckeplein-4-16.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.624Z",
+      "version": "a06ad65aa3775943",
+      "dateSource": "asset-update"
+    },
+    "reguliersdwarsstraat-98-116-thorbeckeplein-4-16.lod2": {
+      "updatedAt": "2026-12-08T23:01:00.119Z",
+      "version": "3f8cd20034c09e05",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-16-24-thorbeckeplein-3-5": {
+      "updatedAt": "2026-12-08T22:51:24.050Z",
+      "version": "06d7a2872411a861",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-16-24-thorbeckeplein-3-5.lod1": {
+      "updatedAt": "2026-12-08T23:00:57.255Z",
+      "version": "c02ec75dbffc4321",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-16-24-thorbeckeplein-3-5.lod2": {
+      "updatedAt": "2026-12-08T23:01:00.466Z",
+      "version": "00253ca896fe13bb",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-38-44-utrechtsestraat-4-12": {
+      "updatedAt": "2026-12-08T22:51:24.571Z",
+      "version": "ef56d6bc9f33f75b",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-38-44-utrechtsestraat-4-12.lod1": {
+      "updatedAt": "2026-12-08T23:00:57.433Z",
+      "version": "b0e6a3c9a32d8cae",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-38-44-utrechtsestraat-4-12.lod2": {
+      "updatedAt": "2026-12-08T23:01:01.266Z",
+      "version": "f8317d543e09e787",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-4-14-reguliersdwarsstraat-121-133": {
+      "updatedAt": "2026-12-08T23:04:51.671Z",
+      "version": "468e92e74edb5c99",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-4-14-reguliersdwarsstraat-121-133.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.781Z",
+      "version": "7c4b161459865ffe",
+      "dateSource": "asset-update"
+    },
+    "rembrandtplein-4-14-reguliersdwarsstraat-121-133.lod2": {
+      "updatedAt": "2026-12-08T23:01:03.081Z",
+      "version": "43be4c0f8ced18a1",
+      "dateSource": "asset-update"
+    },
+    "thorbeckeplein-7-15-herengracht-563-569": {
+      "updatedAt": "2026-12-08T23:04:51.429Z",
+      "version": "5dea9a1022fe3b00",
+      "dateSource": "asset-update"
+    },
+    "thorbeckeplein-7-15-herengracht-563-569.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.655Z",
+      "version": "ed701365f189c6d4",
+      "dateSource": "asset-update"
+    },
+    "thorbeckeplein-7-15-herengracht-563-569.lod2": {
+      "updatedAt": "2026-12-08T23:01:00.633Z",
+      "version": "4105c3bf887b0129",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-31-37-reguliersdwarsstraat-87-107": {
+      "updatedAt": "2026-12-08T23:04:51.637Z",
+      "version": "80a6cc3a88f8ccd9",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-31-37-reguliersdwarsstraat-87-107.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.752Z",
+      "version": "7e0acc03441a9c33",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-31-37-reguliersdwarsstraat-87-107.lod2": {
+      "updatedAt": "2026-12-08T23:01:02.910Z",
+      "version": "0be318a9e303180d",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-39-49-reguliersdwarsstraat-70-90": {
+      "updatedAt": "2026-12-08T22:56:54.487Z",
+      "version": "cd68bd7277dc6edd",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-39-49-reguliersdwarsstraat-70-90.lod1": {
+      "updatedAt": "2026-12-08T23:00:56.980Z",
+      "version": "be6b67506bb1c518",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-39-49-reguliersdwarsstraat-70-90.lod2": {
+      "updatedAt": "2026-12-08T23:00:58.250Z",
+      "version": "0959eda6b88e9500",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-51-59-herengracht-527-551": {
+      "updatedAt": "2026-12-08T23:04:51.282Z",
+      "version": "8f7f2d4baddf798e",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-51-59-herengracht-527-551.lod1": {
+      "updatedAt": "2026-12-08T23:04:54.589Z",
+      "version": "2ff81357a74d59dc",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-51-59-herengracht-527-551.lod2": {
+      "updatedAt": "2026-12-08T23:04:55.316Z",
+      "version": "2c1ec056a88b6af9",
       "dateSource": "asset-update"
     }
   }

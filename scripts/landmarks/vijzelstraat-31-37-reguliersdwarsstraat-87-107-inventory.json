@@ -1,0 +1,262 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-31-37-reguliersdwarsstraat-87-107",
+ "pand": "0363100012179395",
+ "brief": "scripts/landmarks/vijzelstraat-31-37-reguliersdwarsstraat-87-107-brief.md",
+ "signature": [
+  "vijz31-aurora-neck-gable",
+  "regdw87-107-street-terrace",
+  "vijz37-corner-hipped"
+ ],
+ "walls": [
+  {
+   "tag": "w01-192",
+   "bearing": 192,
+   "lengthM": 56.3,
+   "centre": [4.8937005, 52.366059],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01708",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw87-107-street-terrace",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 87-107",
+     "plan": "modelled",
+     "how": "Varied historic and 2003-2004 infill fronts: #87 red-framed Duvel shopfront, #89-#91 brick with steel gates, #93 blue-grey 2004 infill, #95 red brick, #99 charcoal 2003 infill, #103-#107 warm brown brick",
+     "approxSizeM": [67.3, 16.2],
+     "seenIn": "recording_2025-06-19_03-28-47_01708",
+     "note": "Reguliersdwarsstraat 87-107 north frontage"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 37,
+   "centre": [4.893879, 52.36617],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw-north-court",
+     "kind": "other",
+     "where": "north rear & alley courtyard",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevations with regular sash grid",
+     "approxSizeM": [37, 15],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred rear courtyard"
+    }
+   ]
+  },
+  {
+   "tag": "w03-279",
+   "bearing": 279,
+   "lengthM": 23.1,
+   "centre": [4.893318, 52.3662655],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01663",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijz31-aurora-neck-gable",
+     "kind": "crest",
+     "where": "Vijzelstraat 31-35 (Aurora)",
+     "plan": "modelled",
+     "how": "Red-brown brick and stone-banded Neo-Renaissance facade, narrow brown neck gable and dark upper commercial bays over red Aurora fascia",
+     "approxSizeM": [18.3, 16.1],
+     "seenIn": "recording_2025-06-16_06-42-40_01663",
+     "note": "Aurora Electronics Vijzelstraat 31-35"
+    }
+   ]
+  },
+  {
+   "tag": "w04-192",
+   "bearing": 192,
+   "lengthM": 11.9,
+   "centre": [4.8941905, 52.365994],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01701",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw103-107-cornice",
+     "kind": "balcony-ironwork",
+     "where": "Reguliersdwarsstraat 103-107",
+     "plan": "modelled",
+     "how": "Brown brick 4-bay house #103-105 with Juliet balcony and #107 with dark ground shopfront",
+     "approxSizeM": [11.9, 13.3],
+     "seenIn": "recording_2025-06-19_03-28-47_01701",
+     "note": "Reguliersdwarsstraat 103-107"
+    }
+   ]
+  },
+  {
+   "tag": "w05-100",
+   "bearing": 100,
+   "lengthM": 7.7,
+   "centre": [4.8942855, 52.366017],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01696",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw107-east-flank",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 107 east alley",
+     "plan": "simplified",
+     "how": "Brick alley end wall with cornice",
+     "approxSizeM": [7.7, 13.3],
+     "seenIn": "recording_2025-06-19_03-28-47_01696",
+     "note": "East alley end"
+    }
+   ]
+  },
+  {
+   "tag": "w06-282",
+   "bearing": 282,
+   "lengthM": 7,
+   "centre": [4.8941155, 52.366036],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01706",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw99-west-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 99 west step",
+     "plan": "simplified",
+     "how": "Charcoal side flank",
+     "approxSizeM": [7, 15],
+     "seenIn": "recording_2025-06-19_03-28-47_01706",
+     "note": "Side flank"
+    }
+   ]
+  },
+  {
+   "tag": "w07-102",
+   "bearing": 102,
+   "lengthM": 6.9,
+   "centre": [4.8941155, 52.3660365],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01698",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw95-east-step",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 95 east step",
+     "plan": "simplified",
+     "how": "Brick flank step",
+     "approxSizeM": [6.9, 14],
+     "seenIn": "recording_2025-06-19_03-28-47_01698",
+     "note": "Side flank"
+    }
+   ]
+  },
+  {
+   "tag": "w08-194",
+   "bearing": 194,
+   "lengthM": 6.7,
+   "centre": [4.8936355, 52.366234],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01710",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw87-duvel-bay",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 87",
+     "plan": "modelled",
+     "how": "Red-framed ground shopfront with projecting red bay above",
+     "approxSizeM": [6.7, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01710",
+     "note": "Duvel 666 front"
+    }
+   ]
+  },
+  {
+   "tag": "w09-13",
+   "bearing": 13,
+   "lengthM": 4.5,
+   "centre": [4.8935724, 52.3661795],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001547_pano_0000_000924",
+   "capturedAt": "2020-01-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijz31-north-flank",
+     "kind": "other",
+     "where": "Vijzelstraat 31 north seam",
+     "plan": "simplified",
+     "how": "Brick side wall",
+     "approxSizeM": [4.5, 13],
+     "seenIn": "TMX7316010203-001547_pano_0000_000924",
+     "note": "North flank"
+    }
+   ]
+  },
+  {
+   "tag": "w10-279",
+   "bearing": 279,
+   "lengthM": 4.3,
+   "centre": [4.8932865, 52.366143],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01660",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijz37-corner-hipped",
+     "kind": "other",
+     "where": "Vijzelstraat 37",
+     "plan": "modelled",
+     "how": "Low 2-storey brown brick corner house with dark shopfront and hipped tile roof",
+     "approxSizeM": [4, 8.7],
+     "seenIn": "recording_2025-06-16_06-42-40_01660",
+     "note": "Vijzelstraat 37 corner"
+    }
+   ]
+  },
+  {
+   "tag": "w11-108",
+   "bearing": 108,
+   "lengthM": 4.2,
+   "centre": [4.8935415, 52.36623],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01706",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "regdw89-alley-gate",
+     "kind": "other",
+     "where": "Reguliersdwarsstraat 89 gate",
+     "plan": "simplified",
+     "how": "Charcoal wall and steel gate",
+     "approxSizeM": [4.2, 12],
+     "seenIn": "recording_2025-06-19_03-28-47_01706",
+     "note": "Alley gate"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

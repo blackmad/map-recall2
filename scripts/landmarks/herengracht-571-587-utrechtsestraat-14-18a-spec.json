@@ -1,0 +1,27 @@
+{
+ "id": "herengracht-571-587-utrechtsestraat-14-18a",
+ "name": "Herengracht 571-587 / Utrechtsestraat 14-18A",
+ "heightMetres": 20.1,
+ "bagYear": 1665,
+ "galleryView": {
+  "yawDeg": 145,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178853, 0363100012178847, 0363100012178848, 0363100012178941, 0363100012178775, 0363100012178776, 0363100012169212, 0363100012169159, 0363100012171121, 0363100012171122; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/herengracht-571-587-utrechtsestraat-14-18a-brief.md & herengracht-571-587-utrechtsestraat-14-18a-inventory.json.",
+ "attribution": {
+  "title": "Herengracht 571-587 / Utrechtsestraat 14-18A",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

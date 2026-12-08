@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-553-561-thorbeckeplein-18-28",
+ "pand": "0363100012179630",
+ "brief": "scripts/landmarks/herengracht-553-561-thorbeckeplein-18-28-brief.md",
+ "signature": [
+  "her553-555-stoop-pilasters",
+  "th18-28-cafe-terrace-row",
+  "her559-561-corner-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 30.6,
+   "centre": [4.8953935, 52.365039],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002951_pano_0017_000172",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "her553-555-stoop-pilasters",
+     "kind": "other",
+     "where": "Herengracht 553-555",
+     "plan": "modelled",
+     "how": "Warm brown brick #553 with stone stoop and cream doorway surround; #555 with sandstone pilastered ground storey and wide sashes",
+     "approxSizeM": [14.7, 17.5],
+     "seenIn": "TMX7316010203-002951_pano_0017_000172",
+     "note": "Herengracht 553 stoop and 555 sandstone ground floor"
+    },
+    {
+     "id": "her559-561-corner-cornice",
+     "kind": "other",
+     "where": "Herengracht 559-561",
+     "plan": "modelled",
+     "how": "Brown and red-brown brick corner houses with stone souterrain, corner doorway and cornices",
+     "approxSizeM": [15.9, 14],
+     "seenIn": "TMX7316010203-002951_pano_0017_000172",
+     "note": "Herengracht 559-561 corner"
+    }
+   ]
+  },
+  {
+   "tag": "w02-87",
+   "bearing": 87,
+   "lengthM": 26.4,
+   "centre": [4.8956025, 52.3651285],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01759",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th18-28-cafe-terrace-row",
+     "kind": "canopy",
+     "where": "Thorbeckeplein 18-28",
+     "plan": "modelled",
+     "how": "Alternating brown brick and dark charcoal 3-bay houses with ground shopfronts, dark cafe fascias and cornices",
+     "approxSizeM": [39.2, 13.6],
+     "seenIn": "recording_2025-06-19_03-28-47_01759",
+     "note": "Thorbeckeplein 18-28 terrace row"
+    }
+   ]
+  },
+  {
+   "tag": "w03-358",
+   "bearing": 358,
+   "lengthM": 13.6,
+   "centre": [4.895492, 52.365244],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01752",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "th18-north-step",
+     "kind": "other",
+     "where": "Thorbeckeplein 18 north step",
+     "plan": "simplified",
+     "how": "Plain party/step wall where ensemble meets Thorbeckeplein 16",
+     "approxSizeM": [13.6, 13.3],
+     "seenIn": "recording_2025-06-19_03-28-47_01752",
+     "note": "North seam step"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 10.4,
+   "centre": [4.8953175, 52.365251],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "her553-rear-court",
+     "kind": "other",
+     "where": "Herengracht 553-555 rear court",
+     "plan": "simplified",
+     "how": "Inferred brick rear elevations with sash grid",
+     "approxSizeM": [10.4, 15],
+     "seenIn": "3DBAG LoD2.2 shell & aerial/map context (inferred rear)",
+     "note": "Inferred courtyard walls"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

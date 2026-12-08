@@ -829,6 +829,19 @@ import {buildPrinsengracht673699} from './prinsengracht-673-699-builder';
 import {buildKerkstraat222} from './kerkstraat-2-22-builder';
 import {buildKerkstraat2840} from './kerkstraat-28-40-builder';
 import {buildPrinsengracht701707Leidsestraat6480} from './prinsengracht-701-707-leidsestraat-64-80-builder';
+import {buildVijzelstraat3949Reguliersdwarsstraat7090} from './vijzelstraat-39-49-reguliersdwarsstraat-70-90-builder';
+import {buildVijzelstraat5159Herengracht527551} from './vijzelstraat-51-59-herengracht-527-551-builder';
+import {buildReguliersdwarsstraat98116Thorbeckeplein416} from './reguliersdwarsstraat-98-116-thorbeckeplein-4-16-builder';
+import {buildHerengracht553561Thorbeckeplein1828} from './herengracht-553-561-thorbeckeplein-18-28-builder';
+import {buildRembrandtplein1624Thorbeckeplein35} from './rembrandtplein-16-24-thorbeckeplein-3-5-builder';
+import {buildThorbeckeplein715Herengracht563569} from './thorbeckeplein-7-15-herengracht-563-569-builder';
+import {buildHerengracht571587Utrechtsestraat1418a} from './herengracht-571-587-utrechtsestraat-14-18a-builder';
+import {buildRembrandtplein3844Utrechtsestraat412} from './rembrandtplein-38-44-utrechtsestraat-4-12-builder';
+import {buildHerengracht607621} from './herengracht-607-621-builder';
+import {buildHerengracht623627Amstel202212} from './herengracht-623-627-amstel-202-212-builder';
+import {buildReguliersbreestraat3846KorteReguliersdwarsstraat414} from './reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14-builder';
+import {buildVijzelstraat3137Reguliersdwarsstraat87107} from './vijzelstraat-31-37-reguliersdwarsstraat-87-107-builder';
+import {buildRembrandtplein414Reguliersdwarsstraat121133} from './rembrandtplein-4-14-reguliersdwarsstraat-121-133-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1930,6 +1943,19 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kerkstraat-2-22')buildKerkstraat222(w,d,helpers);
     else if(id==='kerkstraat-28-40')buildKerkstraat2840(w,d,helpers);
     else if(id==='prinsengracht-701-707-leidsestraat-64-80')buildPrinsengracht701707Leidsestraat6480(w,d,helpers);
+    else if(id==='vijzelstraat-39-49-reguliersdwarsstraat-70-90')buildVijzelstraat3949Reguliersdwarsstraat7090(w,d,helpers);
+    else if(id==='vijzelstraat-51-59-herengracht-527-551')buildVijzelstraat5159Herengracht527551(w,d,helpers);
+    else if(id==='reguliersdwarsstraat-98-116-thorbeckeplein-4-16')buildReguliersdwarsstraat98116Thorbeckeplein416(w,d,helpers);
+    else if(id==='herengracht-553-561-thorbeckeplein-18-28')buildHerengracht553561Thorbeckeplein1828(w,d,helpers);
+    else if(id==='rembrandtplein-16-24-thorbeckeplein-3-5')buildRembrandtplein1624Thorbeckeplein35(w,d,helpers);
+    else if(id==='thorbeckeplein-7-15-herengracht-563-569')buildThorbeckeplein715Herengracht563569(w,d,helpers);
+    else if(id==='herengracht-571-587-utrechtsestraat-14-18a')buildHerengracht571587Utrechtsestraat1418a(w,d,helpers);
+    else if(id==='rembrandtplein-38-44-utrechtsestraat-4-12')buildRembrandtplein3844Utrechtsestraat412(w,d,helpers);
+    else if(id==='herengracht-607-621')buildHerengracht607621(w,d,helpers);
+    else if(id==='herengracht-623-627-amstel-202-212')buildHerengracht623627Amstel202212(w,d,helpers);
+    else if(id==='reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14')buildReguliersbreestraat3846KorteReguliersdwarsstraat414(w,d,helpers);
+    else if(id==='vijzelstraat-31-37-reguliersdwarsstraat-87-107')buildVijzelstraat3137Reguliersdwarsstraat87107(w,d,helpers);
+    else if(id==='rembrandtplein-4-14-reguliersdwarsstraat-121-133')buildRembrandtplein414Reguliersdwarsstraat121133(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

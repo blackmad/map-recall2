@@ -1,0 +1,27 @@
+{
+ "id": "herengracht-607-621",
+ "name": "Herengracht 607-621",
+ "heightMetres": 22.2,
+ "bagYear": 1670,
+ "galleryView": {
+  "yawDeg": 163,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182432, 0363100012171565, 0363100012171568, 0363100012171566, 0363100012171567, 0363100012171564, 0363100012171576, 0363100012171570; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/herengracht-607-621-brief.md & herengracht-607-621-inventory.json.",
+ "attribution": {
+  "title": "Herengracht 607-621",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

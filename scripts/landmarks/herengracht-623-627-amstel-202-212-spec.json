@@ -1,0 +1,27 @@
+{
+ "id": "herengracht-623-627-amstel-202-212",
+ "name": "Herengracht 623-627 / Amstel 202-212",
+ "heightMetres": 19.6,
+ "bagYear": 1673,
+ "galleryView": {
+  "yawDeg": 115,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171569, 0363100012171574, 0363100012171575, 0363100012182759, 0363100012182492, 0363100012182756, 0363100012182757, 0363100012182755, 0363100012182493; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/herengracht-623-627-amstel-202-212-brief.md & herengracht-623-627-amstel-202-212-inventory.json.",
+ "attribution": {
+  "title": "Herengracht 623-627 / Amstel 202-212",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
