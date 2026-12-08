@@ -180,7 +180,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (renderer) return true;
     const THREE = window.CanalRecallThree?.THREE || window.THREE;
     if (!THREE) return false;
-    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(cv.clientWidth || 820, cv.clientHeight || 380, false);
     scene = new THREE.Scene();
@@ -4753,6 +4753,16 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     camera.lookAt(0, 1.75, 0);
     renderer.render(scene, camera);
   }
+
+  window.shopfrontsPage.renderThumb = (idx) => {
+    const e = state.entries[idx];
+    if (!e) return null;
+    active = e; shape = 'pui'; variant = 0; yaw = 0.24; pitch = 0.06;
+    buildScene();
+    return cv.toDataURL('image/webp', 0.9);
+  };
+  window.shopfrontsPage.entriesCount = () => state.entries.length;
+  window.shopfrontsPage.thumbFile = (idx) => state.entries[idx]?.thumb?.split('/').pop() || null;
 
   document.getElementById('grid').addEventListener('click', ev => {
     const btn = ev.target.closest?.('button[data-preview]');
