@@ -11626,5 +11626,279 @@
       "triangles": 419,
       "cap": 420
     }
+  },
+  "vijzelstraat-1-5": {
+    "lod2": {
+      "sourceHash": "0db023d1ea3de27a",
+      "buildVersion": 6,
+      "bytes": 12984,
+      "triangles": 424
+    }
+  },
+  "muntplein-5-7-reguliersbreestraat-2-4": {
+    "sourceHash": "4101c2af908115e0",
+    "buildVersion": 2,
+    "bytes": 41172,
+    "triangles": 1990,
+    "lod2": {
+      "sourceHash": "4101c2af908115e0",
+      "buildVersion": 6,
+      "bytes": 13324,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstel-4-14-reguliersbreestraat-1-15": {
+    "sourceHash": "3357ee9ab1828f60",
+    "buildVersion": 2,
+    "bytes": 62524,
+    "triangles": 3557,
+    "lod2": {
+      "sourceHash": "3357ee9ab1828f60",
+      "buildVersion": 6,
+      "bytes": 12584,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "amstel-16-26-reguliersbreestraat-19-27": {
+    "sourceHash": "eb118df5d76073fa",
+    "buildVersion": 2,
+    "bytes": 60384,
+    "triangles": 3278,
+    "lod2": {
+      "sourceHash": "eb118df5d76073fa",
+      "buildVersion": 6,
+      "bytes": 13040,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "reguliersbreestraat-18-22": {
+    "sourceHash": "e3cacf12d6e25721",
+    "buildVersion": 2,
+    "bytes": 54504,
+    "triangles": 3195,
+    "lod2": {
+      "sourceHash": "e3cacf12d6e25721",
+      "buildVersion": 6,
+      "bytes": 12788,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstel-28-36-reguliersbreestraat-31-39": {
+    "sourceHash": "855188c43ca95f5e",
+    "buildVersion": 2,
+    "bytes": 51852,
+    "triangles": 2506,
+    "lod2": {
+      "sourceHash": "855188c43ca95f5e",
+      "buildVersion": 6,
+      "bytes": 13532,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "reguliersbreestraat-30-36": {
+    "sourceHash": "d0b9bff045716f0c",
+    "buildVersion": 2,
+    "bytes": 47280,
+    "triangles": 2628,
+    "lod2": {
+      "sourceHash": "d0b9bff045716f0c",
+      "buildVersion": 6,
+      "bytes": 12848,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "reguliersbreestraat-41-51-rembrandtplein-1": {
+    "sourceHash": "f357bcf50d9ece2d",
+    "buildVersion": 2,
+    "bytes": 43456,
+    "triangles": 1913,
+    "lod2": {
+      "sourceHash": "f357bcf50d9ece2d",
+      "buildVersion": 6,
+      "bytes": 13420,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstel-50-54-halvemaansteeg-4-14": {
+    "sourceHash": "026cc854ea284c0f",
+    "buildVersion": 2,
+    "bytes": 43136,
+    "triangles": 2085,
+    "lod2": {
+      "sourceHash": "026cc854ea284c0f",
+      "buildVersion": 6,
+      "bytes": 13660,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "rembrandtplein-3-9-halvemaansteeg-9-21": {
+    "sourceHash": "19e6bfcaf032710e",
+    "buildVersion": 2,
+    "bytes": 38060,
+    "triangles": 1867,
+    "lod2": {
+      "sourceHash": "19e6bfcaf032710e",
+      "buildVersion": 6,
+      "bytes": 12556,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "rembrandtplein-19": {
+    "sourceHash": "af5be9398fe88364",
+    "buildVersion": 2,
+    "bytes": 33636,
+    "triangles": 1530,
+    "lod2": {
+      "sourceHash": "af5be9398fe88364",
+      "buildVersion": 6,
+      "bytes": 12588,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstel-84-94": {
+    "sourceHash": "6bcd4ec77211662e",
+    "buildVersion": 2,
+    "bytes": 30612,
+    "triangles": 1264,
+    "lod2": {
+      "sourceHash": "6bcd4ec77211662e",
+      "buildVersion": 6,
+      "bytes": 14024,
+      "triangles": 473
+    }
+  },
+  "amstel-98-112": {
+    "sourceHash": "092402f47d67b58b",
+    "buildVersion": 2,
+    "bytes": 52604,
+    "triangles": 2696,
+    "lod2": {
+      "sourceHash": "092402f47d67b58b",
+      "buildVersion": 6,
+      "bytes": 13124,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "amstel-130-136-rembrandtplein-27": {
+    "sourceHash": "807fd157c728d4db",
+    "buildVersion": 2,
+    "bytes": 107068,
+    "triangles": 6773,
+    "lod2": {
+      "sourceHash": "807fd157c728d4db",
+      "buildVersion": 6,
+      "bytes": 18124,
+      "triangles": 590,
+      "cap": 420
+    }
+  },
+  "amstel-138-140-paardenstraat-1": {
+    "lod2": {
+      "sourceHash": "ac3e099c70400248",
+      "buildVersion": 6,
+      "bytes": 13596,
+      "triangles": 442
+    }
+  },
+  "paardenstraat-7-15": {
+    "sourceHash": "d00e0c164e19937c",
+    "buildVersion": 2,
+    "bytes": 35592,
+    "triangles": 1614,
+    "lod2": {
+      "sourceHash": "d00e0c164e19937c",
+      "buildVersion": 6,
+      "bytes": 13272,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstel-172-178": {
+    "sourceHash": "0a2719befa46fdec",
+    "buildVersion": 2,
+    "bytes": 33748,
+    "triangles": 1246,
+    "lod2": {
+      "sourceHash": "0a2719befa46fdec",
+      "buildVersion": 6,
+      "bytes": 15420,
+      "triangles": 525
+    }
+  },
+  "amstel-180-192-wagenstraat-3-7": {
+    "sourceHash": "de79983eb094e442",
+    "buildVersion": 2,
+    "bytes": 53088,
+    "triangles": 2627,
+    "lod2": {
+      "sourceHash": "de79983eb094e442",
+      "buildVersion": 6,
+      "bytes": 13328,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstelstraat-21-27-wagenstraat-4-14": {
+    "sourceHash": "474e0f08ecd4e486",
+    "buildVersion": 2,
+    "bytes": 41644,
+    "triangles": 2199,
+    "lod2": {
+      "sourceHash": "474e0f08ecd4e486",
+      "buildVersion": 6,
+      "bytes": 12524,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "amstelstraat-31-43": {
+    "sourceHash": "b9e3f248aaf5f9fb",
+    "buildVersion": 2,
+    "bytes": 41664,
+    "triangles": 2088,
+    "lod2": {
+      "sourceHash": "b9e3f248aaf5f9fb",
+      "buildVersion": 6,
+      "bytes": 12848,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "amstel-194-200-amstelstraat-45-49": {
+    "sourceHash": "cdfc5cb615305405",
+    "buildVersion": 2,
+    "bytes": 42160,
+    "triangles": 1934,
+    "lod2": {
+      "sourceHash": "cdfc5cb615305405",
+      "buildVersion": 6,
+      "bytes": 13332,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "amstelstraat-8-12-herengracht-603": {
+    "sourceHash": "78de5f4bdc42e74f",
+    "buildVersion": 2,
+    "bytes": 93072,
+    "triangles": 6036,
+    "lod2": {
+      "sourceHash": "78de5f4bdc42e74f",
+      "buildVersion": 6,
+      "bytes": 60064,
+      "triangles": 3140,
+      "cap": 420
+    }
   }
 }

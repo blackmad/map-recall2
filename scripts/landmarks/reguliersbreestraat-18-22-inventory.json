@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersbreestraat-18-22",
+ "pand": "0363100012168183",
+ "brief": "scripts/landmarks/reguliersbreestraat-18-22-brief.md",
+ "signature": [
+  "r18-curved-ribbon-front",
+  "r22-red-brick-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-117",
+   "bearing": 117,
+   "lengthM": 47.9,
+   "centre": [
+    4.8943265,
+    52.366356
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r18-east-party",
+     "kind": "other",
+     "where": "east alley return",
+     "plan": "simplified",
+     "how": "Inferred modern white-clad commercial flank with ribbon windows",
+     "approxSizeM": [
+      47.9,
+      17.3
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w02-26",
+   "bearing": 26,
+   "lengthM": 43.8,
+   "centre": [
+    4.894227,
+    52.3666705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01604",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r18-curved-ribbon-front",
+     "kind": "canopy",
+     "where": "Reguliersbreestraat 18-20",
+     "plan": "modelled",
+     "how": "Curved white-clad modern commercial front with continuous dark glazing, fascia canopy and horizontal ribbon windows",
+     "approxSizeM": [
+      35,
+      17.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01604"
+    },
+    {
+     "id": "r22-red-brick-shop",
+     "kind": "other",
+     "where": "Reguliersbreestraat 22",
+     "plan": "modelled",
+     "how": "Narrow historic red-brick shopfront with white dentil cornice",
+     "approxSizeM": [
+      5.1,
+      15.1
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01604"
+    }
+   ]
+  },
+  {
+   "tag": "w03-297",
+   "bearing": 297,
+   "lengthM": 36.6,
+   "centre": [
+    4.8939685,
+    52.3663545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "r18-west-courtyard",
+     "kind": "other",
+     "where": "west service flank",
+     "plan": "simplified",
+     "how": "Inferred ribbon-glazed commercial flank",
+     "approxSizeM": [
+      36.6,
+      19.3
+     ],
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 22.2,
+   "centre": [
+    4.894008,
+    52.3661855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01704",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r18-south-shop",
+     "kind": "other",
+     "where": "south alley shopfront",
+     "plan": "modelled",
+     "how": "Dark charcoal ground retail with red brick upper sashes",
+     "approxSizeM": [
+      7.5,
+      13.1
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01704"
+    }
+   ]
+  },
+  {
+   "tag": "w05-297",
+   "bearing": 297,
+   "lengthM": 12.1,
+   "centre": [
+    4.8944715,
+    52.3664915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01603",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r18-west-curve",
+     "kind": "canopy",
+     "where": "west curve",
+     "plan": "modelled",
+     "how": "Curved white cladding and ribbon glazing continuing around corner",
+     "approxSizeM": [
+      12.1,
+      17.3
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01603"
+    }
+   ]
+  },
+  {
+   "tag": "w06-26",
+   "bearing": 26,
+   "lengthM": 5.4,
+   "centre": [
+    4.894579,
+    52.3665685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01609",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r22-north-bay",
+     "kind": "other",
+     "where": "north narrow bay",
+     "plan": "simplified",
+     "how": "Merged with north street front",
+     "approxSizeM": [
+      5.4,
+      15.1
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01609"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

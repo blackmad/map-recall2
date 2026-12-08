@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "muntplein-5-7-reguliersbreestraat-2-4",
+ "pand": "0363100012168189",
+ "brief": "scripts/landmarks/muntplein-5-7-reguliersbreestraat-2-4-brief.md",
+ "signature": [
+  "m7-white-mansard-corner",
+  "m5-dark-bell-gable",
+  "r2-4-reguliers-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-26",
+   "bearing": 26,
+   "lengthM": 18.9,
+   "centre": [
+    4.89373,
+    52.3668165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01596",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r2-4-reguliers-shopfronts",
+     "kind": "other",
+     "where": "Reguliersbreestraat 2-4",
+     "plan": "modelled",
+     "how": "Curved cream stucco #2 corner and dark charcoal #4 bell gable over retail shopfronts",
+     "approxSizeM": [
+      18.9,
+      15.9
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01596"
+    }
+   ]
+  },
+  {
+   "tag": "w02-115",
+   "bearing": 115,
+   "lengthM": 16.6,
+   "centre": [
+    4.8938035,
+    52.3667125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01602",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "m-east-alley-flank",
+     "kind": "other",
+     "where": "east alley return",
+     "plan": "simplified",
+     "how": "Charcoal and brick commercial side bays with multipane sashes",
+     "approxSizeM": [
+      16.3,
+      14.2
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01602"
+    }
+   ]
+  },
+  {
+   "tag": "w03-301",
+   "bearing": 301,
+   "lengthM": 15.9,
+   "centre": [
+    4.893527,
+    52.3667885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01676",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "m7-white-mansard-corner",
+     "kind": "other",
+     "where": "Muntplein 7 corner",
+     "plan": "modelled",
+     "how": "White stuccoed 4-storey corner house with cornice and twin mansard dormers",
+     "approxSizeM": [
+      5.6,
+      17
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01676"
+    },
+    {
+     "id": "m5-dark-bell-gable",
+     "kind": "crest",
+     "where": "Muntplein 5",
+     "plan": "modelled",
+     "how": "Dark charcoal painted brick facade with sandstone bell gable crest and white shopfront",
+     "approxSizeM": [
+      5.1,
+      15.1
+     ],
+     "seenIn": "recording_2025-06-16_06-42-40_01676"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

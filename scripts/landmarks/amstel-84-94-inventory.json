@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-84-94",
+ "pand": "0363100012178948",
+ "brief": "scripts/landmarks/amstel-84-94-brief.md",
+ "signature": [
+  "amstel-84-speklagen",
+  "amstel-84-north-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-85",
+   "bearing": 85,
+   "lengthM": 35.8,
+   "centre": [
+    4.896717,
+    52.366825
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002628_pano_0000_000035",
+   "capturedAt": "2022-06-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-84-speklagen",
+     "kind": "crest",
+     "where": "Amstel 84-94",
+     "plan": "modelled",
+     "how": "Dark charcoal 1744 canal row #88-94 and ornate red-brick #84 with stone speklagen and stoops",
+     "approxSizeM": [
+      35.8,
+      11.0
+     ],
+     "seenIn": "TMX7316010203-002628_pano_0000_000035"
+    }
+   ]
+  },
+  {
+   "tag": "w02-355",
+   "bearing": 355,
+   "lengthM": 5.7,
+   "centre": [
+    4.8966495,
+    52.3669825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01173",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-84-north-gable",
+     "kind": "crest",
+     "where": "Amstel 84 north flank",
+     "plan": "modelled",
+     "how": "Red-brick stepped gable return with sandstone trim",
+     "approxSizeM": [
+      5.7,
+      11.0
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01173"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

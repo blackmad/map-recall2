@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-4-14-reguliersbreestraat-1-15",
+ "pand": "0363100012179460",
+ "brief": "scripts/landmarks/amstel-4-14-reguliersbreestraat-1-15-brief.md",
+ "signature": [
+  "a12-red-brick-balcony-oriel",
+  "a4-8-canted-bays",
+  "r1-15-retail-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-206",
+   "bearing": 206,
+   "lengthM": 48.5,
+   "centre": [
+    4.8940581,
+    52.366857
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01599",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r1-15-retail-row",
+     "kind": "canopy",
+     "where": "Reguliersbreestraat 1-15",
+     "plan": "modelled",
+     "how": "Continuous commercial shopfronts beneath cream, ochre and speklagen red-brick facades with canopies",
+     "approxSizeM": [
+      48.5,
+      17.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01599"
+    }
+   ]
+  },
+  {
+   "tag": "w02-7",
+   "bearing": 7,
+   "lengthM": 25.2,
+   "centre": [
+    4.8943045,
+    52.366973
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01204",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a12-red-brick-balcony-oriel",
+     "kind": "balcony-ironwork",
+     "where": "Amstel 12 canal front",
+     "plan": "modelled",
+     "how": "Red-brick mansion with horizontal sandstone speklagen, projecting glazed oriel/balcony and spout gable",
+     "approxSizeM": [
+      5.6,
+      15.5
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01204"
+    },
+    {
+     "id": "a10-14-tall-canal-houses",
+     "kind": "crest",
+     "where": "Amstel 10 & 14",
+     "plan": "modelled",
+     "how": "Tall 5-storey dark charcoal canal houses with white stone ground bases, dentil cornice and bell gable",
+     "approxSizeM": [
+      12.5,
+      16.5
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01204"
+    }
+   ]
+  },
+  {
+   "tag": "w03-290",
+   "bearing": 290,
+   "lengthM": 10.5,
+   "centre": [
+    4.8940953,
+    52.3669426
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01596",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a4-west-flank",
+     "kind": "other",
+     "where": "Amstel 4 west flank",
+     "plan": "simplified",
+     "how": "Brown brick side elevation with glazed shopfront and sash bays",
+     "approxSizeM": [
+      10.5,
+      14.7
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01596"
+    }
+   ]
+  },
+  {
+   "tag": "w04-17",
+   "bearing": 17,
+   "lengthM": 10.4,
+   "centre": [
+    4.894034,
+    52.367002
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01208",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a4-8-canted-bays",
+     "kind": "other",
+     "where": "Amstel 4A-G corner",
+     "plan": "modelled",
+     "how": "Cream gable and brown-brick canal corner with projecting 2-storey canted bay windows",
+     "approxSizeM": [
+      10.4,
+      15.4
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01208"
+    }
+   ]
+  },
+  {
+   "tag": "w05-110",
+   "bearing": 110,
+   "lengthM": 9.9,
+   "centre": [
+    4.894083,
+    52.366947
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01201",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a4-east-flank",
+     "kind": "other",
+     "where": "Amstel 4 east flank",
+     "plan": "simplified",
+     "how": "Red brick return facade with white shopfront and regular sashes",
+     "approxSizeM": [
+      9.9,
+      13.5
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01201"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

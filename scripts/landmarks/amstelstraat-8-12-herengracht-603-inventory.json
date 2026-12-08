@@ -1,0 +1,263 @@
+{
+ "schemaVersion": 1,
+ "id": "amstelstraat-8-12-herengracht-603",
+ "pand": "0363100012169213",
+ "brief": "scripts/landmarks/amstelstraat-8-12-herengracht-603-brief.md",
+ "signature": [
+  "amstelstraat-bank-portal",
+  "berlage-copper-dormers",
+  "berlage-east-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 36.8,
+   "centre": [
+    4.8984695,
+    52.3661665
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02388",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-bank-portal",
+     "kind": "colonnade",
+     "where": "Amstelstraat 8-12",
+     "plan": "modelled",
+     "how": "Monumental Berlage bank entrance portal, stone plinth colonnade and brick upper facade",
+     "approxSizeM": [
+      36.8,
+      31.7
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02388"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 24.9,
+   "centre": [
+    4.8985885,
+    52.365496
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02159",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "berlage-copper-dormers",
+     "kind": "crest",
+     "where": "Herengracht corner",
+     "plan": "modelled",
+     "how": "Berlage 1932 dark-brick facade with stone pilasters, gridded bays and twin copper roof dormers",
+     "approxSizeM": [
+      24.9,
+      31.7
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02159"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 23.8,
+   "centre": [
+    4.8986439,
+    52.365788
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "berlage-east-wing",
+     "kind": "crest",
+     "where": "East wing",
+     "plan": "modelled",
+     "how": "Tall dark-brick bank wing with stone pilasters and cornice",
+     "approxSizeM": [
+      23.8,
+      31.7
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  },
+  {
+   "tag": "w04-257",
+   "bearing": 257,
+   "lengthM": 23.1,
+   "centre": [
+    4.8982505,
+    52.365822
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-8-1-w04-257",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w04-257",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      23.1,
+      31.7
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  },
+  {
+   "tag": "w05-94",
+   "bearing": 94,
+   "lengthM": 21.8,
+   "centre": [
+    4.89873,
+    52.366059
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02398",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-8-1-w05-94",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w05-94",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      21.8,
+      31.7
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02398"
+    }
+   ]
+  },
+  {
+   "tag": "w06-165",
+   "bearing": 165,
+   "lengthM": 11.4,
+   "centre": [
+    4.8988445,
+    52.3655445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02156",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "herengracht-603-portal",
+     "kind": "crest",
+     "where": "Herengracht 603",
+     "plan": "modelled",
+     "how": "3-bay brown brick canal facade over stone ground floor with portal and dentil cornice",
+     "approxSizeM": [
+      11.4,
+      31.7
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02156"
+    }
+   ]
+  },
+  {
+   "tag": "w07-170",
+   "bearing": 170,
+   "lengthM": 11.1,
+   "centre": [
+    4.8986725,
+    52.365899
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-8-1-w07-170",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w07-170",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      11.1,
+      31.7
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 10.7,
+   "centre": [
+    4.898771,
+    52.3657
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0004_000001",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-8-1-w08-343",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w08-343",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      10.7,
+      31.7
+     ],
+     "seenIn": "TMX7316010203-002865_pano_0004_000001"
+    }
+   ]
+  },
+  {
+   "tag": "w09-74",
+   "bearing": 74,
+   "lengthM": 6.1,
+   "centre": [
+    4.8987405,
+    52.3659345
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000162",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-8-1-w09-74",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w09-74",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      6.1,
+      31.7
+     ],
+     "seenIn": "TMX7316010203-002865_pano_0002_000162"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

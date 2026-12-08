@@ -1,0 +1,317 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-180-192-wagenstraat-3-7",
+ "pand": "0363100012182494",
+ "brief": "scripts/landmarks/amstel-180-192-wagenstraat-3-7-brief.md",
+ "signature": [
+  "wagenstraat-3-7-alley",
+  "amstel-188-192-canal-corner",
+  "amstel-180-stepped-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-289",
+   "bearing": 289,
+   "lengthM": 32,
+   "centre": [
+    4.8993705,
+    52.3665855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01137",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "wagenstraat-3-7-alley",
+     "kind": "canopy",
+     "where": "Wagenstraat 3-7",
+     "plan": "modelled",
+     "how": "Historic brick alley gable row over dark ground shopfronts",
+     "approxSizeM": [
+      32,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01137"
+    }
+   ]
+  },
+  {
+   "tag": "w02-29",
+   "bearing": 29,
+   "lengthM": 25,
+   "centre": [
+    4.8997965,
+    52.3666025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01127",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-188-192-canal-corner",
+     "kind": "crest",
+     "where": "Amstel 186-192",
+     "plan": "modelled",
+     "how": "Dark charcoal corner mansion #190-192 with stoops and red carriage doors, 5-storey #188",
+     "approxSizeM": [
+      25,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01127"
+    }
+   ]
+  },
+  {
+   "tag": "w03-120",
+   "bearing": 120,
+   "lengthM": 17.7,
+   "centre": [
+    4.8995645,
+    52.3664785
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00252",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w03-120",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w03-120",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      17.7,
+      14.6
+     ],
+     "seenIn": "b_20241203_1333_Track01_Sphere_00252"
+    }
+   ]
+  },
+  {
+   "tag": "w04-114",
+   "bearing": 114,
+   "lengthM": 16.4,
+   "centre": [
+    4.8995854,
+    52.3665878
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01126",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w04-114",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w04-114",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      16.4,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01126"
+    }
+   ]
+  },
+  {
+   "tag": "w05-30",
+   "bearing": 30,
+   "lengthM": 14.9,
+   "centre": [
+    4.8995388,
+    52.3666888
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01132",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-stepped-gable",
+     "kind": "crest",
+     "where": "Amstel 180-184",
+     "plan": "modelled",
+     "how": "1635 red-brick stepped gable #180 adjoining #182-184",
+     "approxSizeM": [
+      14.9,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01132"
+    }
+   ]
+  },
+  {
+   "tag": "w06-294",
+   "bearing": 294,
+   "lengthM": 12.6,
+   "centre": [
+    4.899599,
+    52.366605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01136",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w06-294",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w06-294",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      12.6,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01136"
+    }
+   ]
+  },
+  {
+   "tag": "w07-299",
+   "bearing": 299,
+   "lengthM": 10.7,
+   "centre": [
+    4.89959,
+    52.366506
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000198",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w07-299",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w07-299",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      10.7,
+      14.6
+     ],
+     "seenIn": "TMX7316010203-002865_pano_0002_000198"
+    }
+   ]
+  },
+  {
+   "tag": "w08-193",
+   "bearing": 193,
+   "lengthM": 9.1,
+   "centre": [
+    4.899362,
+    52.36644
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02400",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w08-193",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w08-193",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      9.1,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02400"
+    }
+   ]
+  },
+  {
+   "tag": "w09-299",
+   "bearing": 299,
+   "lengthM": 7,
+   "centre": [
+    4.8996047,
+    52.3664146
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w09-299",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w09-299",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      7,
+      14.6
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  },
+  {
+   "tag": "w10-205",
+   "bearing": 205,
+   "lengthM": 5.8,
+   "centre": [
+    4.8995907,
+    52.3664531
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02401",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w10-205",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w10-205",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      5.8,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02401"
+    }
+   ]
+  },
+  {
+   "tag": "w11-206",
+   "bearing": 206,
+   "lengthM": 5.6,
+   "centre": [
+    4.899464,
+    52.36642
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02400",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-180-192-w-w11-206",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w11-206",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      5.6,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02400"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

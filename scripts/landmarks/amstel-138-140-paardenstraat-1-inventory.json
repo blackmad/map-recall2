@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-138-140-paardenstraat-1",
+ "pand": "0363100012177694",
+ "brief": "scripts/landmarks/amstel-138-140-paardenstraat-1-brief.md",
+ "signature": [
+  "amstel-138-140-bell-gables",
+  "paardenstraat-1-stucco"
+ ],
+ "walls": [
+  {
+   "tag": "w01-280",
+   "bearing": 280,
+   "lengthM": 14.9,
+   "centre": [
+    4.898355,
+    52.366852
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01152",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "paardenstraat-1-stucco",
+     "kind": "crest",
+     "where": "Paardenstraat 1",
+     "plan": "modelled",
+     "how": "White-stuccoed corner canal house with stoop adjoining dark brick #138 flank",
+     "approxSizeM": [
+      14.9,
+      14.2
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01152"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 14.1,
+   "centre": [
+    4.898477,
+    52.3669115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01147",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-138-140-bell-gables",
+     "kind": "crest",
+     "where": "Amstel 138-140",
+     "plan": "modelled",
+     "how": "Twin dark charcoal 1750s bell-gabled canal houses over shopfront and carriage door",
+     "approxSizeM": [
+      14.1,
+      14.2
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01147"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

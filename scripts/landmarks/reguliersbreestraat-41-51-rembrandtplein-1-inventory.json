@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersbreestraat-41-51-rembrandtplein-1",
+ "pand": "0363100012179806",
+ "brief": "scripts/landmarks/reguliersbreestraat-41-51-rembrandtplein-1-brief.md",
+ "signature": [
+  "r45-51-gables",
+  "rembrandtplein-1-cafe",
+  "reguliersbreestr-w02-293"
+ ],
+ "walls": [
+  {
+   "tag": "w01-205",
+   "bearing": 205,
+   "lengthM": 21.6,
+   "centre": [
+    4.8956065,
+    52.366409
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01623",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "r45-51-gables",
+     "kind": "crest",
+     "where": "Reguliersbreestraat 43-51",
+     "plan": "modelled",
+     "how": "Bell-gable brick facades #45-49 and tall 5-storey #51 over ground shopfronts",
+     "approxSizeM": [
+      21.6,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01623"
+    }
+   ]
+  },
+  {
+   "tag": "w02-293",
+   "bearing": 293,
+   "lengthM": 19,
+   "centre": [
+    4.8955175,
+    52.3665285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01616",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersbreestr-w02-293",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w02-293",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      19,
+      14.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01616"
+    }
+   ]
+  },
+  {
+   "tag": "w03-84",
+   "bearing": 84,
+   "lengthM": 15.2,
+   "centre": [
+    4.895808,
+    52.366471
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250131_0919_Track03_Sphere_00034",
+   "capturedAt": "2025-01-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "rembrandtplein-1-cafe",
+     "kind": "canopy",
+     "where": "Rembrandtplein 1 & Halvemaansteeg 16-18",
+     "plan": "modelled",
+     "how": "Dark charcoal corner cafe canopy on Rembrandtplein 1 and gable houses #16-18",
+     "approxSizeM": [
+      15.2,
+      14.6
+     ],
+     "seenIn": "b_20250131_0919_Track03_Sphere_00034"
+    }
+   ]
+  },
+  {
+   "tag": "w04-22",
+   "bearing": 22,
+   "lengthM": 4.8,
+   "centre": [
+    4.8956525,
+    52.366536
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03441",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersbreestr-w04-22",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w04-22",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      4.8,
+      14.6
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03441"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

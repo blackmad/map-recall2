@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-130-136-rembrandtplein-27",
+ "pand": "0363100012171133",
+ "brief": "scripts/landmarks/amstel-130-136-rembrandtplein-27-brief.md",
+ "signature": [
+  "rembrandtplein-27-turret",
+  "amstel-130-136-mansions",
+  "bakkersstraat-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-101",
+   "bearing": 101,
+   "lengthM": 71,
+   "centre": [
+    4.898182,
+    52.366609
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "paardenstraat-4-6",
+     "kind": "crest",
+     "where": "Paardenstraat 4-6",
+     "plan": "modelled",
+     "how": "Brown-brick office wing and restored brick gable #4-6",
+     "approxSizeM": [
+      71,
+      22.6
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 57.9,
+   "centre": [
+    4.897852,
+    52.366949
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01156",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-130-136-mansions",
+     "kind": "crest",
+     "where": "Amstel 130-136",
+     "plan": "modelled",
+     "how": "Tall brown and red brick canal mansions with stoops, stepped gables and cornices",
+     "approxSizeM": [
+      57.9,
+      22.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01156"
+    }
+   ]
+  },
+  {
+   "tag": "w03-275",
+   "bearing": 275,
+   "lengthM": 40.5,
+   "centre": [
+    4.8974055,
+    52.3667935
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000716_pano_0001_000263",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bakkersstraat-gables",
+     "kind": "crest",
+     "where": "Bakkersstraat 1-23",
+     "plan": "modelled",
+     "how": "Historic brick stepped and bell gables adjoining Rembrandtplein 27",
+     "approxSizeM": [
+      40.5,
+      22.6
+     ],
+     "seenIn": "TMX7316010203-000716_pano_0001_000263"
+    }
+   ]
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 27.6,
+   "centre": [
+    4.8978875,
+    52.366306
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02380",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-5-office",
+     "kind": "canopy",
+     "where": "Amstelstraat 5-7",
+     "plan": "modelled",
+     "how": "1985 brown-brick office facade with continuous horizontal window ribbons",
+     "approxSizeM": [
+      27.6,
+      22.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02380"
+    }
+   ]
+  },
+  {
+   "tag": "w05-272",
+   "bearing": 272,
+   "lengthM": 19.9,
+   "centre": [
+    4.8973779,
+    52.3665225
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000716_pano_0001_000244",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rembrandtplein-27-turret",
+     "kind": "tower",
+     "where": "Rembrandtplein 27",
+     "plan": "modelled",
+     "how": "Ornate red-brick corner with sandstone bands, corner copper turret, dormers and red awnings",
+     "approxSizeM": [
+      19.9,
+      22.6
+     ],
+     "seenIn": "TMX7316010203-000716_pano_0001_000244"
+    }
+   ]
+  },
+  {
+   "tag": "w06-276",
+   "bearing": 276,
+   "lengthM": 12.3,
+   "centre": [
+    4.8976955,
+    52.366372
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track19_Sphere_00111",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-130-136-r-w06-276",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w06-276",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      12.3,
+      22.6
+     ],
+     "seenIn": "b_20241211_0954_Track19_Sphere_00111"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

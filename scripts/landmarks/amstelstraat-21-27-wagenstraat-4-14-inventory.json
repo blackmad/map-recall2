@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "amstelstraat-21-27-wagenstraat-4-14",
+ "pand": "0363100012171371",
+ "brief": "scripts/landmarks/amstelstraat-21-27-wagenstraat-4-14-brief.md",
+ "signature": [
+  "robin-corner-ribbons",
+  "wagenstraat-corner-retail"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 19.2,
+   "centre": [
+    4.898806,
+    52.366261
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02393",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "robin-corner-ribbons",
+     "kind": "canopy",
+     "where": "Amstelstraat 21-23",
+     "plan": "modelled",
+     "how": "Modern brick and concrete-spandrel Robin corner facade over dark ground retail",
+     "approxSizeM": [
+      19.2,
+      14.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02393"
+    }
+   ]
+  },
+  {
+   "tag": "w02-97",
+   "bearing": 97,
+   "lengthM": 12.8,
+   "centre": [
+    4.898958,
+    52.366313
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02399",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "wagenstraat-corner-retail",
+     "kind": "canopy",
+     "where": "Wagenstraat corner",
+     "plan": "modelled",
+     "how": "Concrete-banded east return and 1-storey retail terrace",
+     "approxSizeM": [
+      12.8,
+      14.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02399"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

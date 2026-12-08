@@ -1,0 +1,209 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-50-54-halvemaansteeg-4-14",
+ "pand": "0363100012179878",
+ "brief": "scripts/landmarks/amstel-50-54-halvemaansteeg-4-14-brief.md",
+ "signature": [
+  "amstel-54-step-gable",
+  "halvemaansteeg-corner",
+  "amstel-50-54-hal-w02-262"
+ ],
+ "walls": [
+  {
+   "tag": "w01-84",
+   "bearing": 84,
+   "lengthM": 22.2,
+   "centre": [
+    4.8957435,
+    52.366817
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01180",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "halvemaansteeg-corner",
+     "kind": "canopy",
+     "where": "Amstel 50B & alley flank",
+     "plan": "modelled",
+     "how": "Brick and charcoal corner elevations with ground shopfronts",
+     "approxSizeM": [
+      22.2,
+      13.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01180"
+    }
+   ]
+  },
+  {
+   "tag": "w02-262",
+   "bearing": 262,
+   "lengthM": 18.9,
+   "centre": [
+    4.895544,
+    52.366834
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001664_pano_0000_001895",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-50-54-hal-w02-262",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w02-262",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      18.9,
+      13.8
+     ],
+     "seenIn": "TMX7316010203-001664_pano_0000_001895"
+    }
+   ]
+  },
+  {
+   "tag": "w03-357",
+   "bearing": 357,
+   "lengthM": 12.6,
+   "centre": [
+    4.8956155,
+    52.3669215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01187",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-54-step-gable",
+     "kind": "crest",
+     "where": "Amstel 52-54",
+     "plan": "modelled",
+     "how": "1615 red-brick stepped gable on #54 and ornate #52 with sandstone speklagen and balcony",
+     "approxSizeM": [
+      12.6,
+      13.8
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_01187"
+    }
+   ]
+  },
+  {
+   "tag": "w04-175",
+   "bearing": 175,
+   "lengthM": 12.6,
+   "centre": [
+    4.89567,
+    52.3667125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03437",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "halvemaansteeg-alley",
+     "kind": "canopy",
+     "where": "Halvemaansteeg 4-14",
+     "plan": "modelled",
+     "how": "Brown-brick alley shopfronts with white cornice",
+     "approxSizeM": [
+      12.6,
+      13.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03437"
+    }
+   ]
+  },
+  {
+   "tag": "w05-176",
+   "bearing": 176,
+   "lengthM": 7,
+   "centre": [
+    4.895616,
+    52.3667525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03439",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-50-54-hal-w05-176",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w05-176",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      7,
+      13.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03439"
+    }
+   ]
+  },
+  {
+   "tag": "w06-355",
+   "bearing": 355,
+   "lengthM": 6.6,
+   "centre": [
+    4.895619,
+    52.3667525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03446",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-50-54-hal-w06-355",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w06-355",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      6.6,
+      13.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03446"
+    }
+   ]
+  },
+  {
+   "tag": "w07-265",
+   "bearing": 265,
+   "lengthM": 4.8,
+   "centre": [
+    4.8955745,
+    52.3667285
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001900_pano_0005_000569",
+   "capturedAt": "2020-08-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-50-54-hal-w07-265",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w07-265",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      4.8,
+      13.8
+     ],
+     "seenIn": "TMX7316010203-001900_pano_0005_000569"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

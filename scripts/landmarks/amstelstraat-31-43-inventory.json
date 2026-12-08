@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "amstelstraat-31-43",
+ "pand": "0363100012182679",
+ "brief": "scripts/landmarks/amstelstraat-31-43-brief.md",
+ "signature": [
+  "amstelstraat-31-43-row",
+  "wagenstraat-flank-31"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 36.6,
+   "centre": [
+    4.8994555,
+    52.366235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02403",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-31-43-row",
+     "kind": "crest",
+     "where": "Amstelstraat 31-43",
+     "plan": "modelled",
+     "how": "Paired 1741 bell gables #31-33, brown-brick row #35-39 and 5-storey #41-43",
+     "approxSizeM": [
+      36.6,
+      13.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02403"
+    }
+   ]
+  },
+  {
+   "tag": "w02-289",
+   "bearing": 289,
+   "lengthM": 22.7,
+   "centre": [
+    4.8992405,
+    52.3663455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02394",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "wagenstraat-flank-31",
+     "kind": "canopy",
+     "where": "Wagenstraat 15",
+     "plan": "modelled",
+     "how": "Cream annex and brown-brick flank with shopfronts",
+     "approxSizeM": [
+      22.7,
+      13.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02394"
+    }
+   ]
+  },
+  {
+   "tag": "w03-11",
+   "bearing": 11,
+   "lengthM": 5.9,
+   "centre": [
+    4.8993365,
+    52.366437
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_005295",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-31--w03-11",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w03-11",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      5.9,
+      13.6
+     ],
+     "seenIn": "TMX7316060226-000019_pano_0000_005295"
+    }
+   ]
+  },
+  {
+   "tag": "w04-25",
+   "bearing": 25,
+   "lengthM": 5.9,
+   "centre": [
+    4.899418,
+    52.366421
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_005296",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-31--w04-25",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w04-25",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      5.9,
+      13.6
+     ],
+     "seenIn": "TMX7316060226-000019_pano_0000_005296"
+    }
+   ]
+  },
+  {
+   "tag": "w05-173",
+   "bearing": 173,
+   "lengthM": 5.4,
+   "centre": [
+    4.8997635,
+    52.366226
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02408",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-31--w05-173",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w05-173",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      5.4,
+      13.6
+     ],
+     "seenIn": "recording_2025-06-19_03-28-47_02408"
+    }
+   ]
+  },
+  {
+   "tag": "w06-18",
+   "bearing": 18,
+   "lengthM": 4,
+   "centre": [
+    4.899512,
+    52.3663075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "amstelstraat-31--w06-18",
+     "kind": "canopy",
+     "where": "Side/courtyard wall w06-18",
+     "plan": "modelled",
+     "how": "Brick masonry wall dressed consistently with ensemble shell",
+     "approxSizeM": [
+      4,
+      13.6
+     ],
+     "seenIn": "3DBAG shell"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
