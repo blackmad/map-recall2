@@ -1,0 +1,212 @@
+{
+ "schemaVersion": 1,
+ "id": "brouwersgracht-158-160",
+ "pand": "0363100012176124",
+ "brief": "scripts/landmarks/brouwersgracht-158-160-brief.md",
+ "signature": [
+  "corner-canal-gable",
+  "corner-kool",
+  "smit-arched-windows",
+  "smit-overhang",
+  "smit-yellow-bands",
+  "corner-side-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 17.1,
+   "centre": [
+    4.888904,
+    52.380624
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002989_pano_0001_000141",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-side-gable",
+     "kind": "other",
+     "where": "Korte Prinsengracht 103-111 side: point gable with scrolls, curved white copings and an arched white crown over the hoist column (register 4698)",
+     "approxSizeM": [
+      4.9,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0001_000141",
+     "how": "gable plate before the roof slope, coping strips, scroll blocks, arched crown"
+    },
+    {
+     "id": "corner-hoist-column",
+     "kind": "window-shape",
+     "where": "the hoist column of loading doors under the side gable",
+     "approxSizeM": [
+      1.4,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0001_000141",
+     "how": "dark double doors per floor, the ground door"
+    },
+    {
+     "id": "corner-side-cornice",
+     "kind": "other",
+     "where": "white cornices either side of the side gable, small white dormers and roof lights in the slope",
+     "approxSizeM": [
+      17,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0001_000141",
+     "how": "cornice bands, dormer boxes with framed lights"
+    }
+   ]
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 16.6,
+   "centre": [
+    4.888871,
+    52.380541
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00310",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-canal-gable",
+     "kind": "other",
+     "where": "Korte Prinsengracht 103-111 canal front: point gable with white scrolls at the shoulders and curved white copings, register 4698 \"puntgevels met krullen en gebogen afdekking\"",
+     "approxSizeM": [
+      5.3,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00310",
+     "how": "the house roof rises to the gable; scroll blocks, coping strips"
+    },
+    {
+     "id": "corner-kool",
+     "kind": "sculpture",
+     "where": "Korte Prinsengracht 103-111: the white \"kool\" crown at the canal gable apex over the hoist hood (register 4698)",
+     "approxSizeM": [
+      1.4,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_03-46-32_00310",
+     "how": "pedestal slab and a rounded white crown, the leaf carving not cut"
+    },
+    {
+     "id": "corner-fanlight",
+     "kind": "balcony-ironwork",
+     "where": "Korte Prinsengracht 103-111: wrought-iron ornament in the arched fanlight over the canal door (register 4698)",
+     "approxSizeM": [
+      1.1,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_03-46-32_00310",
+     "how": "round-headed fanlight with a frame; the ironwork not drawn"
+    },
+    {
+     "id": "corner-oculi",
+     "kind": "window-shape",
+     "where": "two round gable lights flanking the lower gable window",
+     "approxSizeM": [
+      0.4,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00310",
+     "how": "dark discs"
+    },
+    {
+     "id": "smit-arched-windows",
+     "kind": "window-shape",
+     "where": "Brouwersgracht 158-160: small round-arched windows round a hoist column of arched doors, hardstenen lekdorpels (register 211001)",
+     "approxSizeM": [
+      11.3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00393",
+     "how": "segmental heads, dark frames, stone sills"
+    },
+    {
+     "id": "smit-yellow-bands",
+     "kind": "other",
+     "where": "Brouwersgracht 158-160: yellow facing-brick bands and dotted sill courses (register 211001: accenten in gele verblendsteen)",
+     "approxSizeM": [
+      11.3,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00393",
+     "how": "proud ochre bands, brick blocks on the two dotted courses"
+    },
+    {
+     "id": "smit-overhang",
+     "kind": "canopy",
+     "where": "Brouwersgracht 160: wide overhang with cornice on consoles, continuing raked round the higher 158 (register 211001)",
+     "approxSizeM": [
+      11.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00393",
+     "how": "dark overhang slab with console slabs over 160, raked overhang strips round 158"
+    },
+    {
+     "id": "smit-mansard-dormer",
+     "kind": "other",
+     "where": "Brouwersgracht 160: mansard with a glazed dormer and railing",
+     "approxSizeM": [
+      1.6,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00310",
+     "how": "framed dormer box, glass, bar railing"
+    },
+    {
+     "id": "smit-shopfronts",
+     "kind": "other",
+     "where": "Brouwersgracht 160 dark green shop front; 158 hardsteen pui with glazed doors",
+     "approxSizeM": [
+      11.3,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00310",
+     "how": "glazed doors in dark green frames, beam bands, stone piers"
+    },
+    {
+     "id": "smit-names",
+     "kind": "lettering",
+     "where": "faded painted names TROMSOE / HAMMERFEST across the second floor and the HAMMERFEST shop board (register 211001: nog deels leesbaar)",
+     "approxSizeM": [
+      9,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241203_0939_Track06_Sphere_00393",
+     "skip": {
+      "reason": "too-small",
+      "note": "faded paint, only partly legible from across the canal"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

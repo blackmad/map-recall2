@@ -1251,6 +1251,21 @@
       "version": "3d957855e80e407d",
       "dateSource": "asset-update"
     },
+    "brouwersgracht-158-160": {
+      "updatedAt": "2026-12-09T20:11:37.617Z",
+      "version": "2c996878fe68c49a",
+      "dateSource": "asset-update"
+    },
+    "brouwersgracht-158-160.lod1": {
+      "updatedAt": "2026-12-09T20:07:04.882Z",
+      "version": "13e8e469fcac14ec",
+      "dateSource": "asset-update"
+    },
+    "brouwersgracht-158-160.lod2": {
+      "updatedAt": "2026-12-09T20:07:05.134Z",
+      "version": "ac361347ece5706a",
+      "dateSource": "asset-update"
+    },
     "buiksloterkerk": {
       "updatedAt": "2026-10-20T10:12:23.621Z",
       "version": "d3f0cb103c5247c4",
@@ -5539,6 +5554,16 @@
     "koningsplein-1.lod2": {
       "updatedAt": "2026-11-23T09:07:33.955Z",
       "version": "e5bd525b6a136cb6",
+      "dateSource": "asset-update"
+    },
+    "korte-prinsengracht-97-101": {
+      "updatedAt": "2026-12-09T20:10:05.098Z",
+      "version": "9bc3f5f0d2511ee8",
+      "dateSource": "asset-update"
+    },
+    "korte-prinsengracht-97-101.lod2": {
+      "updatedAt": "2026-12-09T20:06:59.617Z",
+      "version": "631ff7c806d3221d",
       "dateSource": "asset-update"
     },
     "kpn-teleport": {
