@@ -150,6 +150,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
   'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 700,
+  // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
+  // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
+  'herengracht-174-184': 600, 'raadhuisstraat-38-50': 600,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

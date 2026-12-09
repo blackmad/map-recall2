@@ -11917,13 +11917,43 @@
       "dateSource": "asset-update"
     },
     "herengracht-174-184": {
-      "updatedAt": "2026-12-09T18:39:28.914Z",
-      "version": "95c28c5bf322625d",
+      "updatedAt": "2026-12-09T19:12:31.214Z",
+      "version": "92295c2c6d16921f",
       "dateSource": "asset-update"
     },
     "keizersgracht-181-183": {
-      "updatedAt": "2026-12-09T18:43:09.036Z",
-      "version": "8b8f1c3d3efc24b2",
+      "updatedAt": "2026-12-09T19:01:59.486Z",
+      "version": "06ad795b2ee0a5f6",
+      "dateSource": "asset-update"
+    },
+    "herengracht-174-184.lod1": {
+      "updatedAt": "2026-12-09T19:02:00.981Z",
+      "version": "baf9fc9165d9f888",
+      "dateSource": "asset-update"
+    },
+    "herengracht-174-184.lod2": {
+      "updatedAt": "2026-12-09T19:02:02.081Z",
+      "version": "1b4ebbaf1e907f4d",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-181-183.lod2": {
+      "updatedAt": "2026-12-09T19:02:02.220Z",
+      "version": "fa6085ed63cb94e1",
+      "dateSource": "asset-update"
+    },
+    "raadhuisstraat-38-50": {
+      "updatedAt": "2026-12-09T19:09:57.408Z",
+      "version": "4c5e9b6e6d65d8f7",
+      "dateSource": "asset-update"
+    },
+    "raadhuisstraat-38-50.lod1": {
+      "updatedAt": "2026-12-09T19:02:01.019Z",
+      "version": "1027702294f88dce",
+      "dateSource": "asset-update"
+    },
+    "raadhuisstraat-38-50.lod2": {
+      "updatedAt": "2026-12-09T19:02:03.053Z",
+      "version": "9555b13416d085bd",
       "dateSource": "asset-update"
     }
   }

@@ -3,7 +3,12 @@
  "id": "raadhuisstraat-38-50",
  "pand": "0363100012169579",
  "brief": "scripts/landmarks/raadhuisstraat-38-50-brief.md",
- "signature": [],
+ "signature": [
+  "r4650_spout_gables_tableau",
+  "r44_bow_erker",
+  "r42_round_erker_balcony",
+  "r3840_triangular_erker"
+ ],
  "walls": [
   {
    "tag": "w01-223",
@@ -16,8 +21,69 @@
    "evidence": "photo",
    "panoId": "recording_2025-06-16_03-46-32_01467",
    "capturedAt": "2025-06-16",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "r44_bow_erker",
+     "kind": "other",
+     "where": "Raadhuisstraat 44, first to second floor",
+     "approxSizeM": [
+      4.5,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00018",
+     "how": "curved stone bow erker drawn as a flat-fronted box with its three lights, the iron balcony on top (the kit has no curved bay)"
+    },
+    {
+     "id": "r42_round_erker_balcony",
+     "kind": "other",
+     "where": "Raadhuisstraat 42, centre",
+     "approxSizeM": [
+      2.6,
+      8.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00019",
+     "how": "round centre erker over two storeys drawn as a flat-fronted box with three lights a storey, a straight iron balcony above (the kit has no curved bay)"
+    },
+    {
+     "id": "r42_scroll_finials",
+     "kind": "other",
+     "where": "Raadhuisstraat 42, cornice",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00019",
+     "how": "corner finials over the cornice"
+    },
+    {
+     "id": "r3840_triangular_erker",
+     "kind": "other",
+     "where": "Raadhuisstraat 38-40, west travee",
+     "approxSizeM": [
+      1.5,
+      5.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track31_Sphere_00069",
+     "how": "white triangular erkers on two storeys drawn as flat-fronted boxes with one light each"
+    },
+    {
+     "id": "r3840_dormers",
+     "kind": "other",
+     "where": "Raadhuisstraat 38-40, roof",
+     "approxSizeM": [
+      1.2,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00026",
+     "how": "three small white dormers on the long saddle roof"
+    }
+   ]
   },
   {
    "tag": "w02-43",
@@ -30,7 +96,7 @@
    "evidence": "inferred",
    "panoId": null,
    "capturedAt": null,
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -44,8 +110,61 @@
    "evidence": "photo",
    "panoId": "recording_2025-06-16_03-46-32_01473",
    "capturedAt": "2025-06-16",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "r4650_spout_gables_tableau",
+     "kind": "other",
+     "where": "Raadhuisstraat 46-50, top",
+     "approxSizeM": [
+      19.8,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00016",
+     "how": "two brick spout gables with stone copings and a hoist beam, a raised centre parapet with the tile tableau 'T BINNENHUIS"
+    },
+    {
+     "id": "r4650_light_groups",
+     "kind": "window-shape",
+     "where": "Raadhuisstraat 46-50, upper storeys",
+     "approxSizeM": [
+      19.8,
+      9.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00016",
+     "how": "narrow-wide-narrow light groups under the gables and a five-light centre group, stone sills and lintels"
+    },
+    {
+     "id": "r4650_ground_arches",
+     "kind": "window-shape",
+     "where": "Raadhuisstraat 46-50, ground floor",
+     "approxSizeM": [
+      14.0,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00016",
+     "how": "three wide round-arched shop openings and an arched side door"
+    },
+    {
+     "id": "r4650_awnings",
+     "kind": "other",
+     "where": "Raadhuisstraat 46-50, window heads",
+     "approxSizeM": [
+      1.2,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00016",
+     "how": "striped fabric valances",
+     "skip": {
+      "reason": "temporary",
+      "note": "striped fabric shop valances, changed by the tenant"
+     }
+    }
+   ]
   },
   {
    "tag": "w04-88",
@@ -58,7 +177,7 @@
    "evidence": "inferred",
    "panoId": null,
    "capturedAt": null,
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -72,7 +191,7 @@
    "evidence": "inferred",
    "panoId": null,
    "capturedAt": null,
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -86,8 +205,21 @@
    "evidence": "photo",
    "panoId": "recording_2025-06-16_03-46-32_01475",
    "capturedAt": "2025-06-16",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "r4650_corner_risalit",
+     "kind": "other",
+     "where": "Raadhuisstraat 46-50, west end",
+     "approxSizeM": [
+      1.6,
+      16.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track31_Sphere_00069",
+     "how": "narrow corner bay of single lights under a pierced parapet"
+    }
+   ]
   },
   {
    "tag": "w07-216",
@@ -100,8 +232,21 @@
    "evidence": "photo",
    "panoId": "recording_2025-06-16_03-46-32_01462",
    "capturedAt": "2025-06-16",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "r3840_garden_shop",
+     "kind": "other",
+     "where": "Raadhuisstraat 38, garden wall of Herengracht 182",
+     "approxSizeM": [
+      11.0,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00026",
+     "how": "low one-storey shop in the garden wall, glazed front"
+    }
+   ]
   },
   {
    "tag": "w08-133",
@@ -114,7 +259,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-06-16_03-46-32_01463",
    "capturedAt": "2025-06-16",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -128,7 +273,7 @@
    "evidence": "inferred",
    "panoId": null,
    "capturedAt": null,
-   "checked": false,
+   "checked": true,
    "items": []
   }
  ],

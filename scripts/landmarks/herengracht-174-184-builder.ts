@@ -157,9 +157,9 @@ export function buildHerengracht174184(_w: number, _d: number, b: BuildingTools)
       cornice(t, F.f, 0, 4.87, 15.75, {h: 1.25, proj: 0.55, col: C.white});
       slab(t, F.f, 2.43, 17.0, 4.87, 0.3, 0.2, C.white, 0);
       // 176: pui pilasters and entablature, the cornice on consoles, the balustrade, the arched dormer
-      for (const [s0, s1] of [[4.9, 5.4], [6.3, 6.85], [8.3, 8.55]] as const) slab(t, F.f, (s0 + s1) / 2, 0, s1 - s0, 4.2, 0.02, C.white, 0);
+      for (const [s0, s1] of [[4.9, 5.4], [6.3, 6.85], [8.3, 8.55]] as const) slab(t, F.f, (s0 + s1) / 2, 0, s1 - s0, 4.2, 0.05, C.white, 0);
       for (const s of [5.0, 6.55, 8.43]) slab(t, F.f, s, 0, 0.22, 4.2, 0.1, C.white, 0);
-      slab(t, F.f, 5.85, 0.2, 0.9, 2.05, 0.02, C.white, 0);
+      slab(t, F.f, 5.85, 0.2, 0.9, 2.05, 0.05, C.white, 0);
       slab(t, F.f, 6.72, 4.2, 3.6, 0.55, 0.16, C.white, 0);
       for (const s of [5.85, 7.55]) for (const [y0, y1] of [[5.2, 7.4], [8.0, 10.0]] as const) surround(t, F, s, 1.1, y0, y1, C.white, 0.1);
       cornice(t, F.f, 4.87, 8.57, 10.75, {h: 0.8, proj: 0.45, col: C.white});
@@ -230,17 +230,17 @@ export function buildHerengracht174184(_w: number, _d: number, b: BuildingTools)
     slab(t, F.f, s, y0, w, y1 - y0, d, C.berlage, 0);
     for (const [a, c] of lights) {
       slab(t, F.f, s, a, w - 0.6, c - a, 0.04, C.dark, d);
-      for (const k of [-1, 1]) slab(t, F.f, s + k * (w - 0.6) / 2, a, 0.07, c - a, 0.06, C.frame, d);
-      for (const y of [a, (a + c) / 2, c - 0.07]) slab(t, F.f, s, y, w - 0.6, 0.07, 0.06, C.frame, d);
+      for (const k of [-1, 1]) slab(t, F.f, s + k * (w - 0.6) / 2, a, 0.07, c - a, 0.08, C.frame, d);
+      for (const y of [a, (a + c) / 2, c - 0.07]) slab(t, F.f, s, y, w - 0.6, 0.07, 0.08, C.frame, d);
       slab(t, F.f, s, a - 0.15, w - 0.3, 0.12, 0.12, C.berlage, d);
     }
     for (const y of [y1 - 0.3]) slab(t, F.f, s, y, w + 0.12, 0.3, d + 0.08, C.berlage, -0.04);
-    poly(t, F.f, s, y1, [[-w / 2 - 0.05, 0], [w / 2 + 0.05, 0], [0, 1.15]], d + 0.1, C.greyTile, -0.05);
+    poly(t, F.f, s, y1, [[-w / 2 - 0.05, 0], [w / 2 + 0.05, 0], [0, 1.15]], d + 0.2, C.greyTile, -0.05);
   };
   const crenels = (t: BuildingTools, F: FR, s0: number, s1: number, y: number) => {
     slab(t, F.f, (s0 + s1) / 2, y - 0.8, s1 - s0, 0.8, 0.45, C.berlage, -0.25);
     slab(t, F.f, (s0 + s1) / 2, y, s1 - s0 + 0.1, 0.18, 0.55, C.berlage, -0.3);
-    for (let s = s0 + 0.6; s < s1 - 0.3; s += 1.5) slab(t, F.f, s, y - 0.55, 0.28, 0.3, 0.04, C.dark, 0.19);
+    for (let s = s0 + 0.6; s < s1 - 0.3; s += 1.5) slab(t, F.f, s, y - 0.55, 0.28, 0.3, 0.07, C.dark, 0.19);
   };
   const fR32c: Front = {
     tag: 'r32c', ...frontLine([-17.88, 7.69], [-11.74, 11.1]), ownEdge: true,
@@ -282,26 +282,26 @@ export function buildHerengracht174184(_w: number, _d: number, b: BuildingTools)
       ...cells([2.2, 3.0], 0.6, [[15.7, 17.0]], SASH(1, 2)),
     ]}],
     extra: (t, F) => {
-      longBand(t, F, 0, 10.5, 4.2, 4.6, 0.12, C.berlage);
+      longBand(t, F, 0, 10.5, 4.2, 4.6, 0.2, C.berlage);
       oriel(t, F, 5.45, 1.6, 0.55, 4.6, 14.8, [[5.6, 7.1], [8.8, 10.3], [12.1, 13.7]]);
       // the pointed gable: coping along both slopes, three arched lights, the ball finial
       const g0 = -0.1, g1 = 6.0, gx = 2.95, gy0 = 17.3, gy1 = 22.6;
-      poly(t, F.f, 0, 0, [[g0, gy0], [g1, gy0], [gx + 0.25, gy1], [gx - 0.25, gy1]], 0.45, C.berlage, -0.45);
+      poly(t, F.f, 0, 0, [[g0, gy0], [g1, gy0], [gx + 0.25, gy1], [gx - 0.25, gy1]], 0.6, C.berlage, -0.45);
       for (const [a, c] of [[[g0, gy0], [gx, gy1]], [[g1, gy0], [gx, gy1]]] as [P2, P2][]) {
         const L = Math.hypot(c[0] - a[0], c[1] - a[1]), ang = Math.atan2(c[1] - a[1], c[0] - a[0]);
         const nx = -Math.sin(ang) * 0.25, ny = Math.cos(ang) * 0.25;
-        poly(t, F.f, 0, 0, [[a[0], a[1]], [c[0], c[1]], [c[0] + nx, c[1] + ny], [a[0] + nx, a[1] + ny]], 0.6, C.berlage, -0.5);
+        poly(t, F.f, 0, 0, [[a[0], a[1]], [c[0], c[1]], [c[0] + nx, c[1] + ny], [a[0] + nx, a[1] + ny]], 0.8, C.berlage, -0.5);
         void L;
       }
-      for (const s of [2.45, 2.95, 3.45]) gableLight(t, F, s, 0.36, 18.4, 19.4, 0.02, true);
-      slab(t, F.f, gx, gy1, 0.45, 0.4, 0.45, C.berlage, -0.45);
+      for (const s of [2.45, 2.95, 3.45]) gableLight(t, F, s, 0.36, 18.4, 19.4, 0.17, true);
+      slab(t, F.f, gx, gy1, 0.45, 0.4, 0.7, C.berlage, -0.45);
       oculus(t, F.f, gx, gy1 + 0.65, 0.28, {ring: C.berlage, frame: C.berlage, glass: C.berlage, out: -0.4});
       cornice(t, F.f, 6.2, 10.4, 17.3, {h: 0.4, proj: 0.35, col: C.berlage});
       resetFaces();
       stripDormer(t, F, {t0: 8.1, t1: 9.1, y0: 18.0, y1: 19.3, out: -1.0, depth: 1.2, wall: C.white, cap: C.white,
         lights: [{s: 8.6, w: 0.6, y: [18.2, 19.0], o: SASH(1, 2)}]});
       flushFaces(t);
-      slab(t, F.f, 6.45, 4.6, 0.12, 13.0, 0.12, C.greyTile, 0);
+      slab(t, F.f, 6.45, 4.6, 0.12, 13.0, 0.12, C.greyTile, 0.08);
     },
   };
   // the rounded corner: three storeys of loggias (round arches over stone parapets)
@@ -324,8 +324,8 @@ export function buildHerengracht174184(_w: number, _d: number, b: BuildingTools)
     ]}],
     extra: (t, F) => {
       longBand(t, F, 0, 8.01, 4.2, 4.6, 0.12, C.berlage);
-      poly(t, F.f, 0, 0, [[0.05, 17.3], [5.1, 17.3], [2.85, 22.2], [2.35, 22.2]], 0.45, C.berlage, -0.45);
-      for (const s of [2.0, 2.6, 3.2]) gableLight(t, F, s, 0.36, 17.6, 18.6, 0.02, true);
+      poly(t, F.f, 0, 0, [[0.05, 17.3], [5.1, 17.3], [2.85, 22.2], [2.35, 22.2]], 0.6, C.berlage, -0.45);
+      for (const s of [2.0, 2.6, 3.2]) gableLight(t, F, s, 0.36, 17.6, 18.6, 0.17, true);
       oculus(t, F.f, 2.6, 22.45, 0.25, {ring: C.berlage, frame: C.berlage, glass: C.berlage, out: -0.4});
       crenels(t, F, 5.1, 8.01, 21.6);
     },

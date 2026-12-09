@@ -11,5 +11,21 @@
   "title": "Raadhuisstraat 38-50: 't Binnenhuis (Kropholler & Staal 1907, Rijksmonument 518375), Caron's no. 44, Duncker's no. 42, Ouendag's 38-40 (gemeentelijke monumenten 203044-203046)",
   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monument registers (CC0)"
  },
- "materialOverrides": {}
+ "materialOverrides": {
+  "brick": "#684d3c",
+  "stone": "#b9ad94",
+  "ochre": "#c4bdad",
+  "greyBrick": "#3d3129",
+  "concrete": "#8c857a",
+  "frame": "#efeee8",
+  "dark": "#24272b",
+  "bronze": "#2b2b2b",
+  "green": "#5f7058",
+  "gold": "#c9a65a",
+  "pink": "#5e4b43",
+  "slate": "#47494c",
+  "red": "#6b3a2e",
+  "copper": "#d9d7cf",
+  "white": "#e8e6de"
+ }
 }

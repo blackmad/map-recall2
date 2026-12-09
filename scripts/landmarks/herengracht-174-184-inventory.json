@@ -210,9 +210,13 @@
       3.5,
       1.0
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "b_20241216_0911_Track30_Sphere_00032",
-     "how": "blue fill in the arch heads"
+     "how": "blue fill in the arch heads",
+     "skip": {
+      "reason": "temporary",
+      "note": "blue shop awnings, the tenant's, not drawn"
+     }
     }
    ]
   },

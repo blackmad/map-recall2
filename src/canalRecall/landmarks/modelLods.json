@@ -10119,23 +10119,37 @@
   }
  },
  "herengracht-174-184": {
-  "sourceHash": "95c28c5bf322625d",
+  "sourceHash": "92295c2c6d16921f",
   "buildVersion": 2,
-  "bytes": 73168,
+  "bytes": 73772,
   "triangles": 4159,
   "lod2": {
-   "sourceHash": "95c28c5bf322625d",
+   "sourceHash": "92295c2c6d16921f",
    "buildVersion": 6,
-   "bytes": 32476,
-   "triangles": 1500
+   "bytes": 16888,
+   "triangles": 600,
+   "cap": 600
   }
  },
  "keizersgracht-181-183": {
   "lod2": {
-   "sourceHash": "8b8f1c3d3efc24b2",
+   "sourceHash": "06ad795b2ee0a5f6",
    "buildVersion": 6,
-   "bytes": 10132,
+   "bytes": 10576,
    "triangles": 279
+  }
+ },
+ "raadhuisstraat-38-50": {
+  "sourceHash": "4c5e9b6e6d65d8f7",
+  "buildVersion": 2,
+  "bytes": 72252,
+  "triangles": 3846,
+  "lod2": {
+   "sourceHash": "4c5e9b6e6d65d8f7",
+   "buildVersion": 6,
+   "bytes": 17960,
+   "triangles": 600,
+   "cap": 600
   }
  }
 }

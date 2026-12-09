@@ -28,5 +28,16 @@
   "copper": "#55575a",
   "slate": "#47494c",
   "brick": "#5e4a42"
- }
+ },
+ "detachedStructures": [
+  {
+   "box": [
+    -4.0,
+    -37.0,
+    19.0,
+    -15.0
+   ],
+   "evidence": "Herengracht 174-178, the row north of the tile house no. 180 (not in this set): a separate volume, its stoops a few small parts at up to 29 m from the corner block's hull"
+  }
+ ]
 }

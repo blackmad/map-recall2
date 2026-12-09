@@ -288237,19 +288237,20 @@
         "depthCoverage": 1.0440229100673473
       },
       "triangles": 18005,
-      "bytes": 237612,
+      "bytes": 238208,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "95c28c5bf322625d",
+        "sourceHash": "92295c2c6d16921f",
         "buildVersion": 2,
-        "bytes": 73168,
+        "bytes": 73772,
         "triangles": 4159
       },
       "lod2": {
-        "sourceHash": "95c28c5bf322625d",
+        "sourceHash": "92295c2c6d16921f",
         "buildVersion": 6,
-        "bytes": 32476,
-        "triangles": 1500
+        "bytes": 16888,
+        "triangles": 600,
+        "cap": 600
       }
     },
     "keizersgracht-181-183": {
@@ -288444,13 +288445,364 @@
         "depthCoverage": 0.4917698193200027
       },
       "triangles": 2785,
-      "bytes": 50812,
+      "bytes": 51360,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "8b8f1c3d3efc24b2",
+        "sourceHash": "06ad795b2ee0a5f6",
         "buildVersion": 6,
-        "bytes": 10132,
+        "bytes": 10576,
         "triangles": 279
+      }
+    },
+    "raadhuisstraat-38-50": {
+      "id": "raadhuisstraat-38-50",
+      "name": "Raadhuisstraat 38-50",
+      "modelUrl": "./models/raadhuisstraat-38-50.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169579",
+        "NL.IMBAG.Pand.0363100012176352",
+        "NL.IMBAG.Pand.0363100012169578",
+        "NL.IMBAG.Pand.0363100012169577"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88582421,
+          52.37403454
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 52.9,
+        "widthMetres": 52.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88582421,
+          52.37403454
+        ],
+        "northOffsetDegrees": 0
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 23.2,
+      "galleryView": {
+        "yawDeg": 220,
+        "pitchDeg": 12
+      },
+      "bagYear": 1754,
+      "materialOverrides": {
+        "brick": "#684d3c",
+        "stone": "#b9ad94",
+        "ochre": "#c4bdad",
+        "greyBrick": "#3d3129",
+        "concrete": "#8c857a",
+        "frame": "#efeee8",
+        "dark": "#24272b",
+        "bronze": "#2b2b2b",
+        "green": "#5f7058",
+        "gold": "#c9a65a",
+        "pink": "#5e4b43",
+        "slate": "#47494c",
+        "red": "#6b3a2e",
+        "copper": "#d9d7cf",
+        "white": "#e8e6de"
+      },
+      "attribution": {
+        "title": "Raadhuisstraat 38-50: 't Binnenhuis (Kropholler & Staal 1907, Rijksmonument 518375), Caron's no. 44, Duncker's no. 42, Ouendag's 38-40 (gemeentelijke monumenten 203044-203046)",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monument registers (CC0)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8856222,
+                52.3740307
+              ],
+              [
+                4.8856232,
+                52.3740309
+              ],
+              [
+                4.8856508,
+                52.3740202
+              ],
+              [
+                4.8856543,
+                52.3740237
+              ],
+              [
+                4.8857058,
+                52.3740038
+              ],
+              [
+                4.8857959,
+                52.3739695
+              ],
+              [
+                4.885845,
+                52.3739503
+              ],
+              [
+                4.8858415,
+                52.3739468
+              ],
+              [
+                4.8858681,
+                52.3739366
+              ],
+              [
+                4.8858683,
+                52.373936
+              ],
+              [
+                4.8859742,
+                52.3740133
+              ],
+              [
+                4.8860121,
+                52.374041
+              ],
+              [
+                4.886019,
+                52.374046
+              ],
+              [
+                4.8859611,
+                52.374068
+              ],
+              [
+                4.8859515,
+                52.3740588
+              ],
+              [
+                4.8859069,
+                52.3740758
+              ],
+              [
+                4.8859165,
+                52.374085
+              ],
+              [
+                4.8858718,
+                52.3741021
+              ],
+              [
+                4.8858468,
+                52.3740775
+              ],
+              [
+                4.8857498,
+                52.3741145
+              ],
+              [
+                4.8857428,
+                52.3741076
+              ],
+              [
+                4.885705,
+                52.374122
+              ],
+              [
+                4.8856222,
+                52.3740307
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8860423,
+                52.374063
+              ],
+              [
+                4.8860342,
+                52.3740571
+              ],
+              [
+                4.8860121,
+                52.374041
+              ],
+              [
+                4.8859742,
+                52.3740133
+              ],
+              [
+                4.8858683,
+                52.373936
+              ],
+              [
+                4.8858684,
+                52.3739354
+              ],
+              [
+                4.8859393,
+                52.3738957
+              ],
+              [
+                4.8860621,
+                52.3739774
+              ],
+              [
+                4.8860558,
+                52.3740554
+              ],
+              [
+                4.8860423,
+                52.374063
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8861535,
+                52.3739437
+              ],
+              [
+                4.8861581,
+                52.3739468
+              ],
+              [
+                4.8861596,
+                52.3739617
+              ],
+              [
+                4.886106,
+                52.3739638
+              ],
+              [
+                4.8860969,
+                52.3739578
+              ],
+              [
+                4.8860621,
+                52.3739774
+              ],
+              [
+                4.8859393,
+                52.3738957
+              ],
+              [
+                4.886016,
+                52.3738523
+              ],
+              [
+                4.8861535,
+                52.3739437
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.886016,
+                52.3738523
+              ],
+              [
+                4.8861065,
+                52.3738013
+              ],
+              [
+                4.8862162,
+                52.3737398
+              ],
+              [
+                4.8862599,
+                52.3737153
+              ],
+              [
+                4.8863254,
+                52.3736796
+              ],
+              [
+                4.886393,
+                52.3736494
+              ],
+              [
+                4.8864021,
+                52.3737374
+              ],
+              [
+                4.8863781,
+                52.3737384
+              ],
+              [
+                4.8863581,
+                52.3737496
+              ],
+              [
+                4.8863602,
+                52.3737702
+              ],
+              [
+                4.8861479,
+                52.3738897
+              ],
+              [
+                4.8861841,
+                52.3739138
+              ],
+              [
+                4.8861945,
+                52.3739206
+              ],
+              [
+                4.8861535,
+                52.3739437
+              ],
+              [
+                4.886016,
+                52.3738523
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -13.792206764221191,
+          0,
+          -9.853638648986816
+        ],
+        "max": [
+          39.201805114746094,
+          22.399999618530273,
+          43.38888168334961
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88582421,
+          52.37403454
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 53.242520332336426,
+        "heightMetres": 22.399999618530273,
+        "depthMetres": 52.994011878967285,
+        "depthCoverage": 1.0017771621732947
+      },
+      "triangles": 12548,
+      "bytes": 181624,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4c5e9b6e6d65d8f7",
+        "buildVersion": 2,
+        "bytes": 72252,
+        "triangles": 3846
+      },
+      "lod2": {
+        "sourceHash": "4c5e9b6e6d65d8f7",
+        "buildVersion": 6,
+        "bytes": 17960,
+        "triangles": 600,
+        "cap": 600
       }
     }
   }
