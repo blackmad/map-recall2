@@ -114,7 +114,7 @@ export function kramerShell(src: Src): Surf[] {
   const own = new Set([src.bagId, ...src.extraBagIds].map(String));
   const others = src.complexRings.filter((_, i) => !own.has(String(src.complexBagIds[i])));
   const classes = heightClasses(src);
-  const out: Surf[] = [];
+  const out: Surf[] = [], gables: Surf[] = [];
   for (const {cls, plan} of classes) {
     const rest = classes.filter(c => c.plan !== plan);
     const status = (x: number, z: number): {s: Status; below?: number} => {
@@ -150,9 +150,29 @@ export function kramerShell(src: Src): Surf[] {
       const n: P2 = [(b[2] - a[2]) / L, -(b[0] - a[0]) / L];
       return [1, -1].some(sg => others.some(r => inRing(r, mx + sg * n[0] * 0.3, mz + sg * n[1] * 0.3)));
     };
-    out.push(...mansardRoof(plan, {eaves: cls.eaves, top: cls.top, depth: cls.top > cls.eaves ? SLOPE : 0.01, isSeam}));
+    const roof = mansardRoof(plan, {eaves: cls.eaves, top: cls.top, depth: cls.top > cls.eaves ? SLOPE : 0.01, isSeam});
+    out.push(...roof);
+    // where a seam edge meets an outer wall the roof stands at full height over that wall's end (the cross wing's end on
+    // Solebaystraat): close every open roof edge above the eaves on the outline with a gable piece, unless it faces a seam
+    const key = (p: number[]) => `${p[0].toFixed(2)},${p[1].toFixed(2)},${p[2].toFixed(2)}`, edges = new Map<string, number[][]>();
+    for (const r of roof) { const g = r.rings[0]; for (let i = 0; i < g.length; i++) { const a = g[i], b = g[(i + 1) % g.length], k = [key(a), key(b)].sort().join('|'); if (edges.has(k)) edges.delete(k); else edges.set(k, [a, b]); } }
+    for (const [a, b] of edges.values()) {
+      if (Math.max(a[1], b[1]) < cls.eaves + 0.05 || isSeam(a, b)) continue;
+      const L = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      if (L < 0.05) continue;
+      let n: P2 = [(b[2] - a[2]) / L, -(b[0] - a[0]) / L];
+      const mx = (a[0] + b[0]) / 2, mz = (a[2] + b[2]) / 2;
+      if (inMp(plan, mx + n[0] * 0.05, mz + n[1] * 0.05)) n = [-n[0], -n[1]];
+      if (inMp(plan, mx + n[0] * 0.05, mz + n[1] * 0.05) || status(mx + n[0] * 0.3, mz + n[1] * 0.3).s !== 'out') continue;
+      const r = [[a[0], a[1], a[2]], [a[0], cls.eaves, a[2]], [b[0], cls.eaves, b[2]], [b[0], b[1], b[2]]].filter((q, i, all) => i === 0 || Math.hypot(q[0] - all[i - 1][0], q[1] - all[i - 1][1], q[2] - all[i - 1][2]) > 0.01);
+      if (r.length < 3) continue;
+      // same winding rule as shell-prisms' quad (Newell normal against n)
+      let nx = 0, nz = 0;
+      for (let i = 0; i < r.length; i++) { const p = r[i], c = r[(i + 1) % r.length]; nx += (p[1] - c[1]) * (p[2] + c[2]); nz += (p[0] - c[0]) * (p[1] + c[1]); }
+      gables.push({type: 'WallSurface', rings: [nx * n[0] + nz * n[1] < 0 ? r.reverse() : r]} as Surf);
+    }
   }
-  return mergeCollinear(out);
+  return [...mergeCollinear(out), ...gables];
 }
 
 /** Consecutive coplanar wall quads of one height merged (the BAG outlines keep a vertex at every party line). */
@@ -259,7 +279,8 @@ function headFront(len: number, seams: number[], shop = false): El[] {
 /** The corner house's short side (6.3 m; the ends crops lw w05-358, kij w05-179, lo w10-179, sol w07-359): the balcony stack from
  * the corner (`a`), a pipe, a single on every storey; a ground single under the balconies, or the corner shop's window. */
 function sideFront(len: number, shop = false): El[] {
-  return [{k: 'B', s: 0, s1: 2.8}, {k: 'p', s: 3.1}, {k: 'w', s: len - 1.6}, shop ? {k: 'S', s: 1.5, s1: 2.6} : {k: 'g', s: 1.3}];
+  // the balcony stack round the corner, then a window either side of the downpipe (Solebaystraat 101 head, pano 2025)
+  return [{k: 'B', s: 0, s1: 2.4}, {k: 'u', s: 2.95}, {k: 'p', s: 3.75}, {k: 'w', s: Math.min(len - 0.9, 4.55)}, shop ? {k: 'S', s: 1.5, s1: 2.6} : {k: 'g', s: 1.3}];
 }
 
 const L4 = (a: P2, b: P2) => Math.hypot(b[0] - a[0], b[1] - a[1]);
