@@ -6,6 +6,7 @@ import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, weldTJunctions} from './canal-front-kit';
 import {neckGable} from './neck-gable';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
+import {houseShells} from './canal-ensemble-kit';
 import source from './amstel-127-135-footprints.json';
 
 /**
@@ -38,7 +39,8 @@ const C = {
   frame: 'frame',
   dark: 'dark',
   beam: 'bronze',
-  tile: 'ochre',
+  tile: 'red',
+  greyTile: 'white',
   flatRoof: 'slate',
   rail: 'copper',
 } as const satisfies Record<string, Col>;
@@ -94,7 +96,26 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
   const mg = mergeGableHalves(sq.flat() as never, sq.flatMap((l, i) => l.map(() => pands0[i])));
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
-  const src: Src = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
+  // the gallery card read 3DBAG's roof shards over 127-133 and the Intercodam as a heap with dark wells: each house is redrawn
+  // whole from its BAG footprint (houseShells), its main body under one saddle with the ridge parallel to the Amstel from its
+  // front top (127's gable shoulder, the cornice lines), heights from 3DBAG's ridges; the rear of each lot flat at 3DBAG's
+  // height of its back wing (Intercodam: its warehouse deck). The orthophoto (PDOK Actueel_orthoHR) shows grey tiles on 127-133
+  // and red-brown tiles on the Intercodam front.
+  // BAG's front corners lie up to 11 cm before and behind the Amstel line: on it, so the courses, arches and plinths laid on
+  // the front line sit on the wall (2-3 cm off, they bled through)
+  const nA = norm2(-0.96, 0.29);
+  const flatFront = raw0.nativeRings.map((r, i) => (i > 4 ? r : r.map(p => {
+    const e = (p[0] - AMSTEL.a[0]) * nA[0] + (p[1] - AMSTEL.a[1]) * nA[1];
+    return Math.abs(e) < 0.2 ? [p[0] - nA[0] * e, p[1] - nA[1] * e] : p;
+  })));
+  const houses = houseShells(snapAcrossPands(split.flat() as never, pandOf) as unknown as Surface[], pandOf, flatFront, {a: AMSTEL.a, n: norm2(-0.96, 0.29)}, {
+    0: {depth: 10.6, eaves: 10.5, ridge: 12.3, backEaves: 10.5, rear: 5.5},
+    1: {depth: 11.0, eaves: 11.8, ridge: 12.4, backEaves: 10.4, rear: 5.4},
+    2: {depth: 11.5, eaves: 16.9, ridge: 17.3, backEaves: 13.5, rear: 6.5},
+    3: {depth: 11.5, eaves: 16.9, ridge: 17.3, backEaves: 13.5, rear: 11.3},
+    4: {depth: 8.1, eaves: 12.2, ridge: 16.25, rear: 12.2},
+  });
+  const src: Src = {...raw0, surfacePand: houses.pands, surfaces: weldTJunctions(houses.surfaces as never) as never};
 
   // ---- Amstel front ---------------------------------------------------------------------------------------------------
   const R1: [number, number] = [5.8, 7.9], R2: [number, number] = [8.6, 10.1];
@@ -180,7 +201,7 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
       cornice(t, F.f, 8.29, 19.68, 15.65, {h: 1.25, proj: 0.8, col: C.stone, returns: 0.3});
       slab(t, F.f, 11.1, 16.5, 0.18, 0.18, 1.3, C.beam, -0.2);
       slab(t, F.f, 16.8, 16.5, 0.18, 0.18, 1.3, C.beam, -0.2);
-      for (const [a0, a1] of [[19.7, 22.4], [25.65, 29.0], [30.2, 30.94]]) slab(t, F.f, (a0 + a1) / 2, 0, a1 - a0, 0.6, 0.08, C.plinth, -0.02);
+      for (const [a0, a1] of [[19.7, 22.4], [25.65, 29.0], [30.2, 30.94]]) slab(t, F.f, (a0 + a1) / 2, 0, a1 - a0, 0.6, 0.2, C.plinth, -0.02);
       // Intercodam: sill course, white head blocks, relieving arches, dentil frieze and cornice
       slab(t, F.f, 25.3, 4.3, 11.2, 0.2, 0.12, C.stone, 0);
       for (const s of [...ICOLS, TURRET]) {
@@ -297,7 +318,14 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
     setbackColour: C.charcoal,
     gridDefaults: {depth: 0.16, edge: 0.07, frame: C.frame},
     wallFor: w => (w.cz > 17.2 ? C.render : w.cz < 1 && w.cx < -2 ? C.brick : C.charcoal),
-    roofFor: s => (roofSlope(s) > 12 ? C.tile : C.flatRoof),
+    roofFor: s => {
+      // grey tiles on 127-133's main roofs, red-brown on the Intercodam's front saddle, bitumen on the decks (orthophoto)
+      const r = s.rings[0], cx = r.reduce((a, p) => a + p[0], 0) / r.length, cz = r.reduce((a, p) => a + p[2], 0) / r.length;
+      const u = norm2(AMSTEL.b[0] - AMSTEL.a[0], AMSTEL.b[1] - AMSTEL.a[1]), ds = [cx - AMSTEL.a[0], cz - AMSTEL.a[1]];
+      const along = ds[0] * u[0] + ds[1] * u[1], depth = Math.abs(ds[0] * u[1] - ds[1] * u[0]);
+      if (along < 19.68 && depth < 11.6) return C.greyTile;
+      return roofSlope(s) > 12 ? C.tile : C.flatRoof;
+    },
     plain: () => true,
   });
 }

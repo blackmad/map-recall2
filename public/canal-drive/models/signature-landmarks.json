@@ -256237,7 +256237,7 @@
       "bagYear": 1733,
       "materialOverrides": {
         "brick": "#634d43",
-        "red": "#87332d",
+        "red": "#7a5048",
         "greyBrick": "#2b2d2f",
         "stone": "#e4e2da",
         "concrete": "#8f8e89",
@@ -256245,7 +256245,10 @@
         "dark": "#1f2122",
         "bronze": "#463226",
         "ochre": "#8a4737",
-        "slate": "#46484b"
+        "slate": "#46484b",
+        "white": "#6f706d",
+        "pink": "#dddbd3",
+        "blue": "#8c8a84"
       },
       "attribution": {
         "title": "Amstel 127-135",
@@ -256623,12 +256626,12 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -18.29633140563965,
+          -18.299495697021484,
           -4.7683716530855236e-8,
-          -17.99686622619629
+          -17.995864868164062
         ],
         "max": [
-          34.26668167114258,
+          34.267860412597656,
           17.799999237060547,
           39.67103958129883
         ]
@@ -256644,25 +256647,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 57.66790580749512,
+        "widthMetres": 57.66690444946289,
         "heightMetres": 17.799999284744263,
-        "depthMetres": 52.56301307678223,
-        "depthCoverage": 1.0367458200548763
+        "depthMetres": 52.56735610961914,
+        "depthCoverage": 1.036831481452054
       },
-      "triangles": 12580,
-      "bytes": 189748,
+      "triangles": 12048,
+      "bytes": 184060,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d15d1e054d257785",
+        "sourceHash": "ba9bf7df93f8deec",
         "buildVersion": 2,
-        "bytes": 78584,
-        "triangles": 4243
+        "bytes": 76480,
+        "triangles": 3994
       },
       "lod2": {
-        "sourceHash": "d15d1e054d257785",
+        "sourceHash": "ba9bf7df93f8deec",
         "buildVersion": 6,
-        "bytes": 15320,
-        "triangles": 600,
+        "bytes": 15188,
+        "triangles": 599,
         "cap": 600
       }
     },
