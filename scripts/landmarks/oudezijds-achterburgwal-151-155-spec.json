@@ -1,0 +1,13 @@
+{
+ "id": "oudezijds-achterburgwal-151-155",
+ "name": "Oudezijds Achterburgwal 151-155 and Oude Hoogstraat 2-12",
+ "heightMetres": 20,
+ "galleryView": {"theta": 3.6, "phi": 1.1},
+ "surveyedSource": "BAG pand 0363100012178732 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "pand 0363100012178732 Oudezijds Achterburgwal 153; 0363100012178734 Oude Hoogstraat 2; 0363100012178733 OZA 151; 0363100012171213 OZA 155 / Walenpleintje 155; 0363100012178736 Oude Hoogstraat 6; 0363100012178737 Oude Hoogstraat 8; 0363100012171210 Oude Hoogstraat 12 (BAG verblijfsobjecten, api.data.amsterdam.nl). Oude Hoogstraat 4 and 10 (not monuments) and Walenpleintje 157 are not part of the model",
+  "monuments": "rijksmonuments 46 (151), 47 (153), 48 (155), 518443 (Oude Hoogstraat 2), 2007 (8), 2008 (12); gemeentelijk monument 212032 (6)"
+ },
+ "materialOverrides": {"pink": "#383436", "brick": "#7d4a3c", "blue": "#4d4a50", "greyBrick": "#5a504d", "red": "#6e5040", "gold": "#c4a985", "copper": "#2e3134", "white": "#8e2a25", "stone": "#e6e2d6", "concrete": "#8e8b85", "frame": "#e8e4da", "dark": "#24272a", "ochre": "#8a4a35", "slate": "#45474a"},
+ "attribution": {"title": "Oudezijds Achterburgwal 151-155 and Oude Hoogstraat 2-12", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 46-48, 518443, 2007, 2008, gemeentelijk monument 212032"}
+}

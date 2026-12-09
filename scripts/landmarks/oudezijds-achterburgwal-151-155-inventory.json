@@ -1,0 +1,335 @@
+{
+ "schemaVersion": 1,
+ "id": "oudezijds-achterburgwal-151-155",
+ "pand": "0363100012178732",
+ "brief": "scripts/landmarks/oudezijds-achterburgwal-151-155-brief.md",
+ "signature": [
+  "o151-155-cornice",
+  "o151-155-oculi",
+  "o2-cross-gable",
+  "oh2-step-gable",
+  "o151-155-pediments",
+  "oh8-point-gable",
+  "oh12-raised-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-301",
+   "bearing": 301,
+   "lengthM": 25.2,
+   "centre": [
+    4.896911,
+    52.37132
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002356_pano_0005_000004",
+   "capturedAt": "2021-12-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "o151-155-cornice",
+     "kind": "crest",
+     "where": "151-155: white architrave, dark frieze and the deep white cornice raised over 153",
+     "approxSizeM": [
+      17.1,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "architrave band, frieze in the wall, cornice bands per house with 153 raised 0.15 m"
+    },
+    {
+     "id": "o151-155-oculi",
+     "kind": "window-shape",
+     "where": "151-155: attic band with four oculi in white cartouches round 153's square light",
+     "approxSizeM": [
+      9.0,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "white oval cartouche solids with dark oval lights; the cartouches' carving not drawn"
+    },
+    {
+     "id": "o151-155-pediments",
+     "kind": "window-shape",
+     "where": "pedimented windows over each house's middle column on the top storey",
+     "approxSizeM": [
+      1.9,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "white entablature slab and triangular pediment per window"
+    },
+    {
+     "id": "o151-155-lisenen",
+     "kind": "other",
+     "where": "pilasters of the shared lisenengevel between the window columns",
+     "approxSizeM": [
+      0.35,
+      16.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "shallow wall-coloured pilasters"
+    },
+    {
+     "id": "o151-claw",
+     "kind": "other",
+     "where": "white claw piece on 151's corner beside Oude Hoogstraat 2",
+     "approxSizeM": [
+      1.1,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "a white curved solid"
+    },
+    {
+     "id": "o151-155-hoist-hoods",
+     "kind": "other",
+     "where": "two white hoist-beam hoods in the frieze (over 151 and 153)",
+     "approxSizeM": [
+      0.45,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "white blocks"
+    },
+    {
+     "id": "o153-pui",
+     "kind": "other",
+     "where": "153's white stucco pui with pilasters, mezzanine lights, door, shop window, door",
+     "approxSizeM": [
+      5.7,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "stone band zone, pilasters, bands, openings read off the crop"
+    },
+    {
+     "id": "o155-arched-windows",
+     "kind": "window-shape",
+     "where": "155's two segmental-arched ground-floor windows",
+     "approxSizeM": [
+      1.3,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "how": "kit segmental heads"
+    },
+    {
+     "id": "o2-cross-gable",
+     "kind": "other",
+     "where": "Oude Hoogstraat 2: stepped cross gable over the corner travee, stone-capped steps, gable window, a lion on the top step",
+     "approxSizeM": [
+      5.6,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002963_pano_0004_000064",
+     "how": "stepped solid with stone tread plates, framed light, a cross roof behind; the lion as a stone block"
+    },
+    {
+     "id": "o2-dressings",
+     "kind": "other",
+     "where": "Oude Hoogstraat 2: cross windows with stone sills, jamb blocks and lintel blocks; quoins; sill course; straight cornice",
+     "approxSizeM": [
+      8.2,
+      15.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002963_pano_0004_000064",
+     "how": "stone blocks round each window, quoin blocks, bands"
+    },
+    {
+     "id": "o2-shop",
+     "kind": "other",
+     "where": "Oude Hoogstraat 2: white shopfront round the corner (Burger shop), second door with an 18-light transom",
+     "approxSizeM": [
+      2.8,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002963_pano_0004_000064",
+     "how": "white posts and frames, dark fascia, door and transom"
+    },
+    {
+     "id": "o151-155-signs",
+     "kind": "sign",
+     "where": "shop and street signs, lamp posts",
+     "approxSizeM": [
+      1.0,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002356_pano_0005_000004",
+     "skip": {
+      "reason": "temporary",
+      "note": "signage and street furniture change; not part of the buildings"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-24",
+   "bearing": 24,
+   "lengthM": 29.2,
+   "centre": [
+    4.8970375,
+    52.371409
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000227_pano_0000_000226",
+   "capturedAt": "2017-03-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "oh2-step-gable",
+     "kind": "other",
+     "where": "Oude Hoogstraat 2: street-front step gable with stone-capped steps, three-light and one-light gable windows, lion on the top step",
+     "approxSizeM": [
+      5.0,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_02985",
+     "how": "stepped solid over the saddle's end, stone treads, framed lights; the lion as a stone block"
+    },
+    {
+     "id": "oh2-shop-inscription",
+     "kind": "lettering",
+     "where": "Oude Hoogstraat 2: white shopfront with an inscription band and a relief tableau",
+     "approxSizeM": [
+      5.0,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_03-29-47_02985",
+     "how": "white posts and the band; letters and tableau relief not drawn"
+    },
+    {
+     "id": "oh2-anchors",
+     "kind": "other",
+     "where": "Oude Hoogstraat 2: year anchors (1902) between the 2nd and 3rd storeys",
+     "approxSizeM": [
+      1.0,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-03_03-29-47_02985",
+     "skip": {
+      "reason": "too-small",
+      "note": "iron numerals, not legible at gallery size"
+     }
+    },
+    {
+     "id": "oh6-cornice",
+     "kind": "crest",
+     "where": "Oude Hoogstraat 6: wooden cornice on four consoles, architrave, small pedimented dormer with hoist beam",
+     "approxSizeM": [
+      5.5,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000227_pano_0000_000226",
+     "how": "bands, console blocks, dormer box with light and pediment"
+    },
+    {
+     "id": "oh6-keystones",
+     "kind": "window-shape",
+     "where": "Oude Hoogstraat 6: segmental-headed windows with stucco keystones",
+     "approxSizeM": [
+      1.2,
+      2.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000227_pano_0000_000226",
+     "how": "kit segmental heads, white keystone blocks; the keystones' reliefs not drawn"
+    },
+    {
+     "id": "oh6-pui",
+     "kind": "other",
+     "where": "Oude Hoogstraat 6: symmetric shopfront and stair door under a classical wooden entablature, hardstone plinth, red doors",
+     "approxSizeM": [
+      5.5,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000227_pano_0000_000226",
+     "how": "pilasters, entablature band, openings, plinth band"
+    },
+    {
+     "id": "oh6-ironwork",
+     "kind": "balcony-ironwork",
+     "where": "Oude Hoogstraat 6: cast-iron wall anchors and low window guards",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-000227_pano_0000_000226",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin ironwork not legible at gallery size"
+     }
+    },
+    {
+     "id": "oh8-point-gable",
+     "kind": "other",
+     "where": "Oude Hoogstraat 8: point gable with white edges, gable light and loading door, hoist beam",
+     "approxSizeM": [
+      4.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000227_pano_0000_000226",
+     "how": "gable-fronted house shell, white edge strips, framed lights, hoist beam block"
+    },
+    {
+     "id": "oh12-raised-cornice",
+     "kind": "crest",
+     "where": "Oude Hoogstraat 12: carved raised cornice (XVIIIb) with sandstone frieze panels and a raised centre",
+     "approxSizeM": [
+      4.2,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001051_pano_0002_001542",
+     "how": "sandstone frieze with panels, cornice band, raised segmental crest solid; the carving not drawn"
+    },
+    {
+     "id": "oh-awnings",
+     "kind": "canopy",
+     "where": "shop awnings and signs on Oude Hoogstraat 8 and 12",
+     "approxSizeM": [
+      3.0,
+      1.0
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-000227_pano_0000_000226",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop furniture changes between recordings"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister (RCE) and municipal monument register",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/",
+   "licence": "CC0"
+  }
+ ]
+}
