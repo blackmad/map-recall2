@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "eerste-weteringdwarsstraat-44-62",
+ "pand": "0363100012175913",
+ "brief": "scripts/landmarks/eerste-weteringdwarsstraat-44-62-brief.md",
+ "signature": [
+  "ewds50_52_holland_center_shopfront",
+  "ewds56_galerij_cottage",
+  "ewds44_48_modern_and_historic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 24.4,
+   "centre": [4.890109, 52.361691],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track20_Sphere_00040",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds50_52_holland_center_shopfront",
+     "kind": "sign",
+     "where": "Eerste Weteringdwarsstraat 50-52 north front (w01-13)",
+     "approxSizeM": [16.5, 15.2],
+     "plan": "modelled",
+     "how": "red-brown brick #50-52 block with white shopfront fascia, stone lintel bands and #54 dark garage entry",
+     "seenIn": "b_20241203_1333_Track20_Sphere_00040"
+    },
+    {
+     "id": "ewds44_48_modern_and_historic",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 44-48 north front",
+     "approxSizeM": [15.3, 14.7],
+     "plan": "modelled",
+     "how": "1749 #44 brick facade with stone bands & porch beside 1983 #48 concrete-banded shopfront",
+     "seenIn": "b_20241203_1333_Track20_Sphere_00040"
+    }
+   ]
+  },
+  {
+   "tag": "w02-282",
+   "bearing": 282,
+   "lengthM": 12.3,
+   "centre": [4.8899155, 52.361661],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00467",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds44_west_flank",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 44-48 west flank (w02-282)",
+     "approxSizeM": [12.3, 11.0],
+     "plan": "simplified",
+     "how": "courtyard/alley brickwork with zoned multipane sash windows where unblocked via defaultWeteringZone",
+     "seenIn": "recording_2025-07-14_05-25-22_00467"
+    }
+   ]
+  },
+  {
+   "tag": "w03-102",
+   "bearing": 102,
+   "lengthM": 10.5,
+   "centre": [4.8902681, 52.361621],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00480",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds54_62_east_flank",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 54-62 east/rear wing (w03-102/w06-103)",
+     "approxSizeM": [10.5, 13.5],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00480"
+    }
+   ]
+  },
+  {
+   "tag": "w04-192",
+   "bearing": 192,
+   "lengthM": 8.1,
+   "centre": [4.8900565, 52.3615405],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00512",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds56_galerij_cottage",
+     "kind": "sign",
+     "where": "Eerste Weteringdwarsstraat 56 shopfront & rear annex (w04-192)",
+     "approxSizeM": [8.1, 8.8],
+     "plan": "modelled",
+     "how": "low 2-storey brown-brick cottage with stone fascia and red-framed ground shopfront",
+     "seenIn": "recording_2025-07-14_05-25-22_00512"
+    }
+   ]
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 8.1,
+   "centre": [4.889955, 52.3615995],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00513",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds60_stone_ground_and_rails",
+     "kind": "balcony-ironwork",
+     "where": "Eerste Weteringdwarsstraat 60 rear/street facade (w05-192)",
+     "approxSizeM": [8.1, 13.8],
+     "plan": "modelled",
+     "how": "brown-brick 4-storey house over grey stone ground band with 1st-floor Juliet window guardrails",
+     "seenIn": "recording_2025-07-14_05-25-22_00513"
+    }
+   ]
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 6.5,
+   "centre": [4.890125, 52.3615615],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00479",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds62_garage_wing",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 62 rear wing (w06-103)",
+     "approxSizeM": [6.5, 10.6],
+     "plan": "simplified",
+     "how": "rear brick facade with zoned sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00479"
+    }
+   ]
+  },
+  {
+   "tag": "w07-282",
+   "bearing": 282,
+   "lengthM": 5,
+   "centre": [4.8900055, 52.36157],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00467",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds44_alley_return",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 44 alley return (w07-282)",
+     "approxSizeM": [5.0, 11.0],
+     "plan": "simplified",
+     "how": "alley brickwork with zoned sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00467"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

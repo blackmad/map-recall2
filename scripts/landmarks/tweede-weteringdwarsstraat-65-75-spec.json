@@ -1,0 +1,28 @@
+{
+ "id": "tweede-weteringdwarsstraat-65-75",
+ "name": "Tweede Weteringdwarsstraat 65-75",
+ "heightMetres": 13.7,
+ "bagYear": 1905,
+ "galleryView": {
+  "yawDeg": 195,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#644a41",
+  "red": "#7d4435",
+  "greyBrick": "#313337",
+  "stone": "#e6e0d3",
+  "concrete": "#92969a",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#402d24",
+  "ochre": "#8f4c39",
+  "slate": "#404347",
+  "copper": "#3b5c4d"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012175975, 0363100012175974, 0363100012176047, 0363100012175971, 0363100012175972, 0363100012168494, 0363100012168495, 0363100012168497; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/tweede-weteringdwarsstraat-65-75-brief.md & tweede-weteringdwarsstraat-65-75-inventory.json.",
+ "attribution": {
+  "title": "Tweede Weteringdwarsstraat 65-75",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

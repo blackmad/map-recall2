@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "eerste-weteringdwarsstraat-11-45",
+ "pand": "0363100012177292",
+ "brief": "scripts/landmarks/eerste-weteringdwarsstraat-11-45-brief.md",
+ "signature": [
+  "grills_hofje_klokgevels",
+  "grills_hofje_sandstone_portal",
+  "grills_hofje_paired_stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 42.1,
+   "centre": [4.888436, 52.361998],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00370",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "grills_hofje_sandstone_portal",
+     "kind": "relief",
+     "where": "Grill's Hofje central poortgebouw #19 (w01-193)",
+     "approxSizeM": [4.2, 11.7],
+     "plan": "modelled",
+     "how": "white sandstone pilastered portal with double panelled dark doors, entablature frieze, and framed three-light upper window",
+     "seenIn": "recording_2025-07-14_05-25-22_00370"
+    },
+    {
+     "id": "grills_hofje_klokgevels",
+     "kind": "other",
+     "where": "Nine 1721 bell gables #11-43 (w01-193)",
+     "approxSizeM": [38.0, 11.9],
+     "plan": "modelled",
+     "how": "white sandstone bell-gable coping trim, hoist beams, dark shuttered loft hatches, and upper gable windows across #11-43",
+     "seenIn": "recording_2025-07-14_05-25-22_00370"
+    },
+    {
+     "id": "grills_hofje_paired_stoops",
+     "kind": "other",
+     "where": "Paired triple-door stoops and souterrain windows #11-45 (w01-193)",
+     "approxSizeM": [42.1, 4.0],
+     "plan": "modelled",
+     "how": "shared raised three-door white portico surrounds with stoops, souterrain half-basement openings, and 12-pane ground/1st-floor sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00370"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 6.0,
+   "centre": [4.888524, 52.362061],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "grills_hofje_courtyard_north",
+     "kind": "other",
+     "where": "Inner courtyard rear wall (w02-13)",
+     "approxSizeM": [42.0, 12.6],
+     "plan": "simplified",
+     "how": "inferred rear courtyard brickwork with zoned multipane sash windows where unblocked via defaultWeteringZone",
+     "seenIn": "inferred"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 6345",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/6345",
+   "licence": "CC0"
+  }
+ ]
+}

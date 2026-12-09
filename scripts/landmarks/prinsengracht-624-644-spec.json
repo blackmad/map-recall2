@@ -1,0 +1,28 @@
+{
+ "id": "prinsengracht-624-644",
+ "name": "Prinsengracht 624-644",
+ "heightMetres": 14.3,
+ "bagYear": 1665,
+ "galleryView": {
+  "yawDeg": 29,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#644a41",
+  "red": "#7d4435",
+  "greyBrick": "#313337",
+  "stone": "#e6e0d3",
+  "concrete": "#92969a",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#402d24",
+  "ochre": "#8f4c39",
+  "slate": "#404347",
+  "copper": "#3b5c4d"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012167549, 0363100012175102, 0363100012175103, 0363100012167548, 0363100012167561, 0363100012176046, 0363100012175797, 0363100012175798, 0363100012176051, 0363100012176049; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/prinsengracht-624-644-brief.md & prinsengracht-624-644-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 624-644",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

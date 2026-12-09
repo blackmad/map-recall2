@@ -1,0 +1,209 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-2-eerste-weteringdwarsstraat-55-107",
+ "pand": "0363100012176050",
+ "brief": "scripts/landmarks/vijzelgracht-2-eerste-weteringdwarsstraat-55-107-brief.md",
+ "signature": [
+  "walenweeshuis_vijzelgracht_palace",
+  "walenweeshuis_sandstone_portal",
+  "walenweeshuis_courtyard_gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 49.9,
+   "centre": [4.8906245, 52.3619555],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002545_pano_0000_001167",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds55_107_curved_brick",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 55-107 curved brick & garden wings (w01-193, w05-193)",
+     "approxSizeM": [117.3, 14.2],
+     "plan": "modelled",
+     "how": "long curved brown-brick complex uniting 2-storey historic orphanage wings with #63-65 brick apartment block and #55-59 townhouses",
+     "seenIn": "TMX7316010203-002545_pano_0000_001167"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 45.0,
+   "centre": [4.891314, 52.362228],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02554",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "walenweeshuis_prinsengracht_wing",
+     "kind": "window-shape",
+     "where": "Prinsengracht / Vijzelgracht north curved brick corner (w02-13)",
+     "approxSizeM": [44.0, 14.9],
+     "plan": "modelled",
+     "how": "curved dark-brick canal wing with arched ground shop entrances beside the pale-stone Vijzelgracht palace block",
+     "seenIn": "recording_2025-06-16_04-42-37_02554"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 37.4,
+   "centre": [4.8915195, 52.362011],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00177",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "walenweeshuis_vijzelgracht_palace",
+     "kind": "other",
+     "where": "Vijzelgracht 2 classical facade (w03-103)",
+     "approxSizeM": [44.2, 15.4],
+     "plan": "modelled",
+     "how": "1671 cream-stone classical 3-storey palace facade with regular 12-pane sash bays, bracketed white cornice and slate hipped dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00177"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 30.5,
+   "centre": [4.8908925, 52.3621075],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02544",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds63_85_courtyard_west",
+     "kind": "other",
+     "where": "Inner courtyard pavilion & passage walls (w04-283)",
+     "approxSizeM": [30.5, 11.2],
+     "plan": "simplified",
+     "how": "courtyard wings and freestanding brick pavilion (0363100012175907) zoned with multipane sash openings via defaultWeteringZone",
+     "seenIn": "recording_2025-06-16_04-42-37_02544"
+    }
+   ]
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 28.2,
+   "centre": [4.890211, 52.3618625],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00475",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "walenweeshuis_courtyard_gate",
+     "kind": "relief",
+     "where": "Eerste Weteringdwarsstraat sandstone courtyard portal & garden wing (w05-193, w07-283, w08-103)",
+     "approxSizeM": [28.2, 7.1],
+     "plan": "modelled",
+     "how": "historic brick garden wing punctuated by white sandstone pilastered courtyard gate with triangular pediment and twin dark doors",
+     "seenIn": "recording_2025-07-14_05-25-22_00475"
+    }
+   ]
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 14.8,
+   "centre": [4.8900895, 52.3618895],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00468",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds63_glazed_stair_wing",
+     "kind": "window-shape",
+     "where": "Eerste Weteringdwarsstraat 63-65 glazed stair towers & west wing (w06-283)",
+     "approxSizeM": [27.0, 14.1],
+     "plan": "modelled",
+     "how": "modern brick apartment block with projecting multi-storey glazed stair bays and wide horizontal window openings",
+     "seenIn": "recording_2025-07-14_05-25-22_00468"
+    }
+   ]
+  },
+  {
+   "tag": "w07-283",
+   "bearing": 283,
+   "lengthM": 12.1,
+   "centre": [4.8904605, 52.361942],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00474",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds83_85_brick_flank",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 83-85 courtyard return (w07-283)",
+     "approxSizeM": [12.1, 9.6],
+     "plan": "modelled",
+     "how": "2-storey brown-brick courtyard wing with sash openings and cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00474"
+    }
+   ]
+  },
+  {
+   "tag": "w08-103",
+   "bearing": 103,
+   "lengthM": 12.1,
+   "centre": [4.890425, 52.3619425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00476",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds83_85_east_flank",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 83-85 east alley wing (w08-103)",
+     "approxSizeM": [12.1, 9.6],
+     "plan": "simplified",
+     "how": "brown-brick wing facing garden passage with zoned white sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00476"
+    }
+   ]
+  },
+  {
+   "tag": "w09-100",
+   "bearing": 100,
+   "lengthM": 8.2,
+   "centre": [4.8913515, 52.361826],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00181",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "walenweeshuis_sandstone_portal",
+     "kind": "relief",
+     "where": "Vijzelgracht 2 central arched sandstone entrance & SE wing (w09-100)",
+     "approxSizeM": [16.3, 14.5],
+     "plan": "modelled",
+     "how": "grand classical white sandstone entrance portal with flanked pilasters and arched doorway plus matching SE wing sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00181"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

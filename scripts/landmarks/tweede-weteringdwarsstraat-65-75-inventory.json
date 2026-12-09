@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-weteringdwarsstraat-65-75",
+ "pand": "0363100012175975",
+ "brief": "scripts/landmarks/tweede-weteringdwarsstraat-65-75-brief.md",
+ "signature": [
+  "twds75_curved_brick_corner",
+  "twds65_69a_banded_townhouses",
+  "twds67_71_weaver_cottages"
+ ],
+ "walls": [
+  {
+   "tag": "w01-282",
+   "bearing": 282,
+   "lengthM": 11.7,
+   "centre": [4.8906705, 52.3613625],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00507",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds65_69a_banded_townhouses",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 65 west end & 65A-69A townhouses (w01-282)",
+     "approxSizeM": [10.1, 13.7],
+     "plan": "modelled",
+     "how": "dark brick west alley flank with stone bands, raised ground windows and 4-storey upper sash arrays",
+     "seenIn": "recording_2025-07-14_05-25-22_00507"
+    }
+   ]
+  },
+  {
+   "tag": "w02-192",
+   "bearing": 192,
+   "lengthM": 9.0,
+   "centre": [4.8907985, 52.361294],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002979_pano_0004_000113",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds75_curved_brick_corner",
+     "kind": "window-shape",
+     "where": "Tweede Weteringdwarsstraat 75 curved corner & east flank (w02-192)",
+     "approxSizeM": [9.0, 12.2],
+     "plan": "modelled",
+     "how": "3-storey curved brown-brick corner with paired dark arched-transom doors, tall ground windows, attic frieze windows, and white cornice",
+     "seenIn": "TMX7316010203-002979_pano_0004_000113"
+    }
+   ]
+  },
+  {
+   "tag": "w03-12",
+   "bearing": 12,
+   "lengthM": 8.0,
+   "centre": [4.8907454, 52.3614065],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00236",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds67_71_weaver_cottages",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 67 & 71A-D two-storey cottages & rear wings (w03-12, w04-12)",
+     "approxSizeM": [25.0, 8.8],
+     "plan": "modelled",
+     "how": "two-storey brown-brick cottages with projecting ground bays, paired dark doors, and north courtyard sash windows",
+     "seenIn": "recording_2025-07-14_05-25-22_00236"
+    }
+   ]
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 6.5,
+   "centre": [4.890854, 52.361405],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00235",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds71_rear_elevation",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 71 north elevation (w04-12)",
+     "approxSizeM": [8.0, 8.8],
+     "plan": "simplified",
+     "how": "rear brown brickwork with multipane sash openings and cornice where unblocked via defaultWeteringZone",
+     "seenIn": "recording_2025-07-14_05-25-22_00235"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -545,6 +545,22 @@ const AF08_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+const AH03_NW_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#644a41', why: 'brown Amsterdam canal and Weteringbuurt weaver-cottage brickwork'},
+  red: {slot: 'brick', measured: '#7d4435', why: 'warm red-brown brickwork and painted hoist shutters'},
+  greyBrick: {slot: 'brick', measured: '#313337', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#e6e0d3', why: 'sandstone gables, pilasters, cornices, stoops and white-stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#92969a', why: 'grey stone souterrains, plinths and concrete lintel bands'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes, shopfront frames and timber cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark entrance doors, stoop ironwork and dark glazing bars'},
+  bronze: {slot: 'paint', measured: '#402d24', why: 'varnished walnut timber shopfronts, doors and hoist beams'},
+  ochre: {slot: 'roofTile', measured: '#8f4c39', why: 'terracotta pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#404347', why: 'dark slate roofs and flat bitumen decks'},
+  copper: {slot: 'paint', measured: '#3b5c4d', why: 'dark heritage green awnings, fascias and doors'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage and decorative accents'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4367,6 +4383,20 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3': AF08_NORTH_TAGS,
   'raamgracht-7-15-zandstraat-6-10': AF08_NORTH_TAGS,
   'kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32': AF08_NORTH_TAGS,
+  'spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9': AH03_NW_TAGS,
+  'weteringstraat-16-26-eerste-weteringdwarsstraat-20-22': AH03_NW_TAGS,
+  'weteringstraat-19-27-eerste-weteringdwarsstraat-30-42': AH03_NW_TAGS,
+  'eerste-weteringdwarsstraat-44-62': AH03_NW_TAGS,
+  'tweede-weteringdwarsstraat-41-63a': AH03_NW_TAGS,
+  'eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10': AH03_NW_TAGS,
+  'tweede-weteringdwarsstraat-65-75': AH03_NW_TAGS,
+  'eerste-weteringdwarsstraat-11-45': AH03_NW_TAGS,
+  'prinsengracht-572-590': AH03_NW_TAGS,
+  'prinsengracht-592-598-weteringstraat-2-12': AH03_NW_TAGS,
+  'spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16': AH03_NW_TAGS,
+  'prinsengracht-600-622-weteringstraat-1-17': AH03_NW_TAGS,
+  'prinsengracht-624-644': AH03_NW_TAGS,
+  'vijzelgracht-2-eerste-weteringdwarsstraat-55-107': AH03_NW_TAGS,
 };
 
 /**
