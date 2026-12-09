@@ -9514,15 +9514,15 @@
   }
  },
  "oudezijds-voorburgwal-92-160": {
-  "sourceHash": "885c0134c74a9ae6",
+  "sourceHash": "056e9ebc8961c7ee",
   "buildVersion": 2,
-  "bytes": 49376,
-  "triangles": 2566,
+  "bytes": 45732,
+  "triangles": 2151,
   "lod2": {
-   "sourceHash": "885c0134c74a9ae6",
+   "sourceHash": "056e9ebc8961c7ee",
    "buildVersion": 6,
-   "bytes": 16596,
-   "triangles": 600,
+   "bytes": 17196,
+   "triangles": 595,
    "cap": 600
   }
  },
@@ -9539,15 +9539,15 @@
   }
  },
  "herengracht-491-505": {
-  "sourceHash": "65b22008e65b938b",
+  "sourceHash": "d4acde9740687903",
   "buildVersion": 2,
-  "bytes": 41468,
-  "triangles": 2132,
+  "bytes": 41652,
+  "triangles": 2142,
   "lod2": {
-   "sourceHash": "65b22008e65b938b",
+   "sourceHash": "d4acde9740687903",
    "buildVersion": 6,
-   "bytes": 20688,
-   "triangles": 878
+   "bytes": 20804,
+   "triangles": 881
   }
  },
  "nieuwe-herengracht-93-143": {
@@ -9577,15 +9577,15 @@
   }
  },
  "kloveniersburgwal-117-143": {
-  "sourceHash": "2d453351bd9f70a2",
+  "sourceHash": "b7b08b8242df97ae",
   "buildVersion": 2,
-  "bytes": 52176,
-  "triangles": 2727,
+  "bytes": 54140,
+  "triangles": 2860,
   "lod2": {
-   "sourceHash": "2d453351bd9f70a2",
+   "sourceHash": "b7b08b8242df97ae",
    "buildVersion": 6,
-   "bytes": 15836,
-   "triangles": 594,
+   "bytes": 15812,
+   "triangles": 599,
    "cap": 600
   }
  },

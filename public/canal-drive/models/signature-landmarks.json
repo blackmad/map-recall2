@@ -252412,17 +252412,19 @@
           ]
         ]
       },
+      "status": "held",
+      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.440946578979492,
+          -19.439973831176758,
           0,
-          -14.632025718688965
+          -14.969904899597168
         ],
         "max": [
-          21.191133499145508,
-          18.408000946044922,
-          16.5205135345459
+          21.159297943115234,
+          19.38712501525879,
+          16.75208854675293
         ]
       },
       "placement": {
@@ -252436,25 +252438,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 40.632080078125,
-        "heightMetres": 18.408000946044922,
-        "depthMetres": 31.152539253234863,
-        "depthCoverage": 0.7691985000798731
+        "widthMetres": 40.59927177429199,
+        "heightMetres": 19.38712501525879,
+        "depthMetres": 31.721993446350098,
+        "depthCoverage": 0.7832590974407432
       },
-      "triangles": 5736,
-      "bytes": 92192,
+      "triangles": 6455,
+      "bytes": 102636,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "885c0134c74a9ae6",
+        "sourceHash": "056e9ebc8961c7ee",
         "buildVersion": 2,
-        "bytes": 49376,
-        "triangles": 2566
+        "bytes": 45732,
+        "triangles": 2151
       },
       "lod2": {
-        "sourceHash": "885c0134c74a9ae6",
+        "sourceHash": "056e9ebc8961c7ee",
         "buildVersion": 6,
-        "bytes": 16596,
-        "triangles": 600,
+        "bytes": 17196,
+        "triangles": 595,
         "cap": 600
       }
     },
@@ -253173,20 +253175,20 @@
         "depthMetres": 35.361483573913574,
         "depthCoverage": 0.8300817740355299
       },
-      "triangles": 6062,
-      "bytes": 96136,
+      "triangles": 6093,
+      "bytes": 96616,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "65b22008e65b938b",
+        "sourceHash": "d4acde9740687903",
         "buildVersion": 2,
-        "bytes": 41468,
-        "triangles": 2132
+        "bytes": 41652,
+        "triangles": 2142
       },
       "lod2": {
-        "sourceHash": "65b22008e65b938b",
+        "sourceHash": "d4acde9740687903",
         "buildVersion": 6,
-        "bytes": 20688,
-        "triangles": 878
+        "bytes": 20804,
+        "triangles": 881
       }
     },
     "nieuwe-herengracht-93-143": {
@@ -254761,14 +254763,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.39912223815918,
+          -19.38416290283203,
           0,
-          -16.122652053833008
+          -16.118999481201172
         ],
         "max": [
           21.940279006958008,
           19.200000762939453,
-          11.187932014465332
+          11.187273979187012
         ]
       },
       "placement": {
@@ -254782,25 +254784,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 41.33940124511719,
+        "widthMetres": 41.32444190979004,
         "heightMetres": 19.200000762939453,
-        "depthMetres": 27.31058406829834,
-        "depthCoverage": 0.6726744844408458
+        "depthMetres": 27.306273460388184,
+        "depthCoverage": 0.6725683118322212
       },
-      "triangles": 8103,
-      "bytes": 124308,
+      "triangles": 8567,
+      "bytes": 130404,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2d453351bd9f70a2",
+        "sourceHash": "b7b08b8242df97ae",
         "buildVersion": 2,
-        "bytes": 52176,
-        "triangles": 2727
+        "bytes": 54140,
+        "triangles": 2860
       },
       "lod2": {
-        "sourceHash": "2d453351bd9f70a2",
+        "sourceHash": "b7b08b8242df97ae",
         "buildVersion": 6,
-        "bytes": 15836,
-        "triangles": 594,
+        "bytes": 15812,
+        "triangles": 599,
         "cap": 600
       }
     },

@@ -101,14 +101,18 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
     const st = h.street ?? street, v: Pt = [-st.n[0], -st.n[1]], u: Pt = [v[1], -v[0]];
     const dOf = (p: Pt) => (p[0] - st.a[0]) * v[0] + (p[1] - st.a[1]) * v[1];
     const pand = Number(key), foot = openR(rings[pand].map(p => [r3(p[0]), r3(p[1])] as Pt));
-    // the house's front: its nearest outline edge over 1.5 m running along the street (a stoop or bay jutting out before it is
-    // left off: the builder draws those on the front)
-    const ds = foot.map(dOf), dMax = Math.max(...ds);
-    const along = foot.map((a, k) => [a, foot[(k + 1) % foot.length]] as [Pt, Pt]).filter(([a, b]) => {
+    // the house's front: its nearest outline edge over 1.5 m running along the street, within 2 m of its nearest corner; else
+    // (a front broken into short pieces) the frontmost run of parallel edges with 1.5 m within 20 cm, at its longest edge's
+    // line. A stoop or bay jutting out before it is left off: the builder draws those on the front
+    const ds = foot.map(dOf), dMax = Math.max(...ds), dMin = Math.min(...ds);
+    const along = foot.map((a, k) => [a, foot[(k + 1) % foot.length]] as [Pt, Pt]).map(([a, b]) => {
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      return L > 1.5 && Math.abs(((b[0] - a[0]) * u[0] + (b[1] - a[1]) * u[1]) / L) > 0.95;
-    }).map(([a, b]) => (dOf(a) + dOf(b)) / 2);
-    const d0 = along.length ? Math.min(...along) : Math.min(...ds), d1 = Math.min(dMax, d0 + h.depth);
+      return {L, d: (dOf(a) + dOf(b)) / 2, par: L > 0.2 && Math.abs(((b[0] - a[0]) * u[0] + (b[1] - a[1]) * u[1]) / L) > 0.95};
+    }).filter(e => e.par && e.d < dMin + 2).sort((x, y) => x.d - y.d);
+    const long = along.find(e => e.L > 1.5);
+    const frontRun = along.map(e => along.filter(f => f.d >= e.d - 1e-6 && f.d <= e.d + 0.2)).find(es => es.reduce((m, f) => m + f.L, 0) >= 1.5);
+    const d0 = long ? long.d : frontRun ? frontRun.reduce((m, e) => (e.L > m.L ? e : m)).d : dMin;
+    const d1 = Math.min(dMax, d0 + h.depth);
     // corners within 20 cm of the front line move onto it: a few-cm jog in BAG's outline would stand a sliver of wall a hand's
     // breadth before or behind the front (z-fight with the front's trim)
     for (const p of foot) { const e = dOf(p) - d0; if (Math.abs(e) < 0.2 && e !== 0) { p[0] = r3(p[0] - v[0] * e); p[1] = r3(p[1] - v[1] * e); } }
@@ -168,8 +172,26 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
     // walls: every outline edge, split at the roof corners on it, from the ground (the wing roof on the main body's back; a
     // listed neighbour's roof on a party wall) to this house's roof; a wall with nothing above its foot is left out
     const walls = (mp: Pt[][][], top: (p: Pt) => number, skipCut: boolean, cutFoot: number) => {
-      for (const poly of mp) for (const r of poly) r.forEach((a, k) => {
-        const b = r[(k + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      // each outline edge is cut where another listed house's corner lies on it: the part along that house and the part
+      // open to the street become their own walls (a long side wall half against a shorter neighbour)
+      const pieces = (a: Pt, b: Pt): [Pt, Pt][] => {
+        const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, L = Math.sqrt(L2);
+        // just outside the edge at t (3 cm out, away from this house)
+        const nrm: Pt = [-(b[1] - a[1]) / L * 0.03, (b[0] - a[0]) / L * 0.03];
+        const sgn = insideRing(P.foot, [(a[0] + b[0]) / 2 + nrm[0], (a[1] + b[1]) / 2 + nrm[1]]) ? -1 : 1;
+        const outAt = (t: number): Pt => [a[0] + (b[0] - a[0]) * t + sgn * nrm[0], a[1] + (b[1] - a[1]) * t + sgn * nrm[1]];
+        const cuts = plans.filter(Q => Q !== P).flatMap(Q => Q.foot.map(p => {
+          const t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2;
+          const off = Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) / L;
+          // only where the neighbour starts or stops along the edge
+          return off < 0.02 && t * L > 0.3 && (1 - t) * L > 0.3
+            && insideRing(Q.foot, outAt(t - 0.15 / L)) !== insideRing(Q.foot, outAt(t + 0.15 / L)) ? t : -1;
+        })).filter(t => t > 0).sort((x, y) => x - y).filter((t, i, all) => i === 0 || (t - all[i - 1]) * L > 0.3);
+        const ts = [0, ...cuts, 1];
+        return ts.slice(1).map((t, i) => [[a[0] + (b[0] - a[0]) * ts[i], a[1] + (b[1] - a[1]) * ts[i]], [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]] as [Pt, Pt]);
+      };
+      for (const poly of mp) for (const r of poly) r.forEach((a0, k) => pieces(a0, r[(k + 1) % r.length]).forEach(([a, b]) => {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
         if (L < 0.05) return;
         const cut = P.onCut(a, b);
         if (cut && skipCut) return;
@@ -190,7 +212,7 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
         if (ring.length < 3) return;
         add({type: 'WallSurface', rings: [ring]});
         if (N) party.push([a, b]);
-      });
+      }));
     };
     walls(P.main, P.height, false, P.rearP.length ? P.rearH : 0);
     walls(P.rearP, () => P.rearH, true, 0);

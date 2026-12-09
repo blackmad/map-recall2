@@ -182,7 +182,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
       }
       // cafe: stone keystones over the upper windows, string courses, burgundy awning over the shop
       for (const s of [17.6, 19.4, 21.3, 23.1]) for (const y of RCAFE.slice(1)) slab(tools, F.f, s, y[1] + 0.05, 0.3, 0.35, 0.1, C.stone, 0);
-      for (const y of [RCAFE[1][0] - 0.2, RCAFE[2][0] - 0.2]) longBand(tools, F, 16.85, 24.55, y, y + 0.12, 0.06, C.stone);
+      for (const y of [RCAFE[1][0] - 0.2, RCAFE[2][0] - 0.2]) longBand(tools, F, 16.85, 24.55, y, y + 0.12, 0.12, C.stone);
       longBand(tools, F, 16.9, 24.5, 4.75, 5.1, 0.9, C.awning);
     },
   };

@@ -1,5 +1,5 @@
 {
-  "toolchain": "f916943f01cfbb5fe5b7df5e7522096b8f48a74ddfd9437e6e715f769a2479f9",
+  "toolchain": "9ebbda9812ad28e3c08ec27929b766f3abdb4671069c4bce1c2099383b2fb2c9",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -289,7 +289,7 @@
     "herengracht-411-435": "811997135d6c7a6939c3920531aab4e8f799eaf39eafe4961e84d4410fb61880",
     "herengracht-475": "a11a022233e0d995dd70d7d64665bdbc296b1765d049797c9a44755db870af4a",
     "herengracht-476": "68f5c91f4a52cfdb04564c5bbf8ca8ada64dd8af90259417ba01813dc3345387",
-    "herengracht-491-505": "0ece2eedc67137126095ee172438f5cf38458768deaa6abb9dc4aae2522d64e3",
+    "herengracht-491-505": "c111d8206ab8e555f4f22c4766087c1139f4e8ac9fc52efb4c2779840bf76153",
     "herepoort-bergpoort": "1b98d0ea5ee387b17393decdf512713741831f0bf7021ce2002105c31bb87d3b",
     "het-nieuwe-huis": "d9150c788d029ed02f0b64d85cb827d4d07dd995a5e3be5566a18108affbc633",
     "het-schip": "648c9a98a5e279c67c52edc221eb026f78c3264fb3dad72bdbd5ce87ba13052f",
@@ -374,7 +374,7 @@
     "kleine-trippenhuis": "77ee0b99fca992889102f031f5553500e2cd664b37b42e1cebf96fa77d9df847",
     "klimhal": "b6f485ba9602b0ef75cac366c02d4eefeb076398d1fd176dd976914973dba8c9",
     "klimmuur-centraal": "fb84dd32c52b239d14320657d6b152459cbb952a765f050b3895db95c8ed9646",
-    "kloveniersburgwal-117-143": "893fa8fd6e9d1a80c0d74d71cf3273d3a2f834b803030990da902a2980eb0ade",
+    "kloveniersburgwal-117-143": "2fc8870c2178db4c48ea2361e78239fbbcc92c4c6d3a78b3fb784865460bec8e",
     "kloveniersburgwal-29-39": "9040e1d4ca30c36dce41e63fd1b0a7c33426c973ca027a41e2080881ad0438c5",
     "koetshuis-keizersgracht-607": "4450c8df67b6b968ba6dce40952cfbc577c808af6acddd801d16d0b89d2bcfc0",
     "kohnstammhuis": "603180e75014264ba8ff93a6bdfda4681a095d0386287d19c580e5e56df3e922",
@@ -524,7 +524,7 @@
     "oude-lutherse-kerk": "d7ae525ddd344f6530d01526af3adda81aa04baa57645d43fc78c6f3191dbc0a",
     "oude-turfmarkt-139": "4206918080bf69acce088c237b27697b32ed53d77227acdaf3d8680ac969bef7",
     "oudemanhuispoort": "39bcf2467c775888ea8ce1a563ab8a04b437c69c0b1575cf306a9ed8fa4a332d",
-    "oudezijds-voorburgwal-92-160": "f96dc25fb439845a866468b50bef660e16d03b0e83582b8a85d94b22034cb4b7",
+    "oudezijds-voorburgwal-92-160": "3573621b29c482e7ece1c1294d4708dff01406f2e6fbd0e1166c7d1ea19768d8",
     "overtoom-197": "39e443dbf69feaa7123c49b724a6ec554ffe4d14d0a83ed7d65700e702ae72af",
     "pakhuis-afrika": "610d3855d621830693fe3c843b4759c96586628efc4b9ce8376d1c577dacea18",
     "pakhuis-australie": "75f6ecc3fa7d1efeadc8451b4b2d9d6348ab0125cbb04b3446715962c057d71f",

@@ -2425,6 +2425,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'paint', measured: '#294435', why: 'classic Amsterdam dark green carriage double doors and side doors (w02-207, w01-129)'},
     ochre: {slot: 'roofTile', measured: '#8d4737', why: 'terracotta pitched roofs along De Wallen'},
     slate: {slot: 'bitumen', measured: '#48494b', why: 'dark bitumen rear roofs'},
+    gold: {slot: 'stucco', measured: '#b49c6c', why: 'sandstone door portal of H1 (2024 winter panorama)'},
     glass: {slot: 'glass', why: 'sash and display window glass'},
   },
   // Plan 2026-12-07 Centrum: Herengracht 411-435 / Leidsegracht-Zuid (Rijksmonument 518489).
