@@ -9564,15 +9564,15 @@
   }
  },
  "nieuwe-herengracht-181-235": {
-  "sourceHash": "adb6411e60f064b7",
+  "sourceHash": "c079e8114893c0a3",
   "buildVersion": 2,
-  "bytes": 49196,
-  "triangles": 2222,
+  "bytes": 48500,
+  "triangles": 2137,
   "lod2": {
-   "sourceHash": "adb6411e60f064b7",
+   "sourceHash": "c079e8114893c0a3",
    "buildVersion": 6,
-   "bytes": 17816,
-   "triangles": 597,
+   "bytes": 16940,
+   "triangles": 600,
    "cap": 600
   }
  },

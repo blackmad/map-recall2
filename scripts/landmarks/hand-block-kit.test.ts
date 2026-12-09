@@ -872,3 +872,11 @@ test('flushFront lays front pieces on the line, drops the step wall between them
   // outside the span: unchanged
   assert.equal(flushFront([proud], {a: [0, 0], b: [10, 0]}, 6, 10)[0], proud);
 });
+
+test('squareFrontTops with keepRoof squares the wall and leaves the roof on the line alone', () => {
+  const wall = {type: 'WallSurface', rings: [[[0, 0, 0], [6, 0, 0], [6, 8, 0], [3, 12, 0], [0, 8, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 8, 0], [3, 12, 0], [3, 12, 10], [0, 8, 10]]]};
+  const out = squareFrontTops([wall, roof], {a: [0, 0], b: [10, 0]}, [{s0: 0, s1: 6, top: 9.5, lift: true, keepRoof: true}]);
+  assert.deepEqual(out[0].rings[0].map(p => p[1]).sort((a, b) => a - b), [0, 0, 9.5, 9.5]);
+  assert.equal(out[1], roof);
+});

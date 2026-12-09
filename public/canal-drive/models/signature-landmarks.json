@@ -253976,16 +253976,18 @@
           ]
         ]
       },
+      "status": "held",
+      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -25.54808807373047,
-          -2.38418573772492e-9,
+          -4.7683716530855236e-8,
           -18.039316177368164
         ],
         "max": [
-          19.43609619140625,
-          16.020999908447266,
+          19.197221755981445,
+          17.482013702392578,
           19.199260711669922
         ]
       },
@@ -254000,27 +254002,28 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 44.98418426513672,
-        "heightMetres": 16.020999910831453,
+        "widthMetres": 44.745309829711914,
+        "heightMetres": 17.482013750076295,
         "depthMetres": 37.238576889038086,
         "depthCoverage": 0.8330777827525299
       },
-      "triangles": 5504,
-      "bytes": 92744,
+      "triangles": 7163,
+      "bytes": 116252,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "adb6411e60f064b7",
+        "sourceHash": "c079e8114893c0a3",
         "buildVersion": 2,
-        "bytes": 49196,
-        "triangles": 2222
+        "bytes": 48500,
+        "triangles": 2137
       },
       "lod2": {
-        "sourceHash": "adb6411e60f064b7",
+        "sourceHash": "c079e8114893c0a3",
         "buildVersion": 6,
-        "bytes": 17816,
-        "triangles": 597,
+        "bytes": 16940,
+        "triangles": 600,
         "cap": 600
-      }
+      },
+      "held": true
     },
     "kloveniersburgwal-117-143": {
       "id": "kloveniersburgwal-117-143",

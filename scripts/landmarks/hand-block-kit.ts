@@ -560,7 +560,12 @@ export function mergeGableHalves(surfs: Surface[], pandOf?: number[]): {surfaces
 /** A run of a street front whose wall tops are square at `top` (m): a cornice or parapet line, `s0..s1` along the front.
  * `lift`: the roof's front-edge vertices in the run are raised to `top` as well as lowered (the roof starts behind the parapet
  * at its top, so a 3DBAG eave lower than the top storey's windows no longer crosses them). */
-export type FrontTop = {s0: number; s1: number; top: number; lift?: boolean};
+/**
+ * One run of a squared front: s0..s1 along the line, the level top; `lift` also raises roof corners on the line to it;
+ * `keepRoof` leaves the roof alone (a neck gable's saddle roof keeps its ridge: the gable solids drawn over the shoulder
+ * line close the front, and pulling the ridge end down to the shoulder made a pyramid of every roof).
+ */
+export type FrontTop = {s0: number; s1: number; top: number; lift?: boolean; keepRoof?: boolean};
 /**
  * Square the tops of the shell's walls on a street front (lane rereview-ens-b-20261209). 3DBAG draws a canal house under a
  * saddle roof whose ridge runs back from the street as a triangle-topped front wall, but the photo's cornice (lijstgevel) or
@@ -599,7 +604,8 @@ export function squareFrontTops<S extends {type: string; rings: number[][][]}>(s
       const runOf = (p: number[]) => {
         if (Math.abs(oOf(p)) >= tol) return undefined;
         const near = runs.filter(q => sOf(p) >= q.s0 - 0.05 && sOf(p) <= q.s1 + 0.05);
-        return near.find(q => mid >= q.s0 && mid <= q.s1) ?? runAt(sOf(p));
+        const run = near.find(q => mid >= q.s0 && mid <= q.s1) ?? runAt(sOf(p));
+        return run?.keepRoof ? undefined : run;
       };
       const moved = (p: number[]) => { const run = runOf(p); return !!run && (p[1] > run.top || (!!run.lift && p[1] < run.top)); };
       out.push(r.some(moved) ? {...sf, rings: [r.map(p => (moved(p) ? [p[0], runOf(p)!.top, p[2]] : p)), ...sf.rings.slice(1)]} : sf);

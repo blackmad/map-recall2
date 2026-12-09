@@ -27,37 +27,49 @@
      "id": "nh181_four_sandstone_neck_gables",
      "kind": "relief",
      "where": "upper canal facade crowns of houses #1, #2, #3 and #5 (s -12.37..12.77)",
-     "approxSizeM": [24, 4.5],
+     "approxSizeM": [
+      24,
+      4.5
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_06-21-49_01464",
-     "how": "white sandstone volute scroll cheeks and stepped crest pediments proud of the four brick neck gables with hoist beams"
+     "how": "four neck gables (neckGable kit, segmental crowns) over photo-measured shoulder lines 12.5-13.1 m, a window in each neck and one at its foot, hoist beams; fronts squared to the shoulders with the saddle roofs kept (squareFrontTops keepRoof)"
     },
     {
      "id": "nh181_pale_console_cornice_house",
      "kind": "relief",
      "where": "house #4 center bays (s 3.28..8.00) with crowned cornice",
-     "approxSizeM": [4.7, 14.5],
+     "approxSizeM": [
+      4.7,
+      14.5
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_06-21-49_01464",
-     "how": "three-bay tan brick facade topped by deep white stone bracketed console cornice and dentil frieze"
+     "how": "brown brick cornice house (the photo shows brick, not a pale front): three bays, white attic frieze 13.1-14.4 m with its round vents and a cornice"
     },
     {
      "id": "nh181_flanking_white_timber_erkers",
      "kind": "other",
      "where": "far-left (s -18.7..-12.4) and far-right (s 16.1..19.3) 3-storey bay wings",
-     "approxSizeM": [6.3, 12],
+     "approxSizeM": [
+      6.3,
+      12
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_06-21-49_01464",
-     "how": "multi-tier white timber projecting box erker bays with tall wrap glass and crisp floor transom bands"
+     "how": "south-west: a white timber zone over three storeys with a box bay on posts, floor bands and glazed lights, flanking windows; north-east: a two-storey white erker over the shop front of the red brick house"
     },
     {
      "id": "nh181_raised_stoeps_and_iron_rails",
      "kind": "balcony-ironwork",
      "where": "canal entrances along s -12.37..16.08",
-     "approxSizeM": [28, 1.3],
+     "approxSizeM": [
+      28,
+      1.3
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_06-21-49_01464",
-     "how": "stone entry landing platforms and stepped stoeps with slim charcoal iron balustrade rails"
+     "how": "four stone stoops with landings and steps running along the front, thin black rails"
     }
    ]
   },
@@ -78,7 +90,10 @@
      "id": "nh181_ne_courtyard_plaster_wing",
      "kind": "other",
      "where": "NE side wing facing inner court",
-     "approxSizeM": [12.3, 12.2],
+     "approxSizeM": [
+      12.3,
+      12.2
+     ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002926_pano_0018_000065",
      "how": "warm brown/grey brick courtyard elevation with punched dark-mullion casements kept tidy behind neighbour walls"
@@ -102,7 +117,10 @@
      "id": "nh181_sw_modern_brown_wing",
      "kind": "other",
      "where": "SW rear wing along Weesperstraat side alley",
-     "approxSizeM": [9.6, 14.4],
+     "approxSizeM": [
+      9.6,
+      14.4
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_01094",
      "how": "brown brick facade with continuous crisp white concrete lintel band at y=3.1m and stacked asymmetric casement windows"
@@ -126,7 +144,10 @@
      "id": "nh181_sw_glazed_door_bay",
      "kind": "other",
      "where": "SW wing ground doorway and window stack",
-     "approxSizeM": [10.3, 12.3],
+     "approxSizeM": [
+      10.3,
+      12.3
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_01132",
      "how": "brown brick facade with white concrete string band, single vertical column of 2-pane windows and glazed entry door"
@@ -178,7 +199,10 @@
      "id": "nh181_white_plaster_rear_gable",
      "kind": "other",
      "where": "NW rear courtyard gable wall",
-     "approxSizeM": [7.8, 15.6],
+     "approxSizeM": [
+      7.8,
+      15.6
+     ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_06-21-49_01393",
      "how": "smooth cream plaster courtyard rear facade with dark-framed multi-pane sashes"
@@ -216,7 +240,10 @@
      "id": "nh181_nw_charcoal_band_wall",
      "kind": "other",
      "where": "NW rear elevation",
-     "approxSizeM": [5.8, 10.5],
+     "approxSizeM": [
+      5.8,
+      10.5
+     ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_06-21-49_01393",
      "how": "charcoal lower panelling separated by crisp cream cornice moulding from brown brick upper level with sash window"
