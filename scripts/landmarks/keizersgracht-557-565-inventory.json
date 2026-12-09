@@ -4,60 +4,136 @@
  "pand": "0363100012176757",
  "brief": "scripts/landmarks/keizersgracht-557-565-brief.md",
  "signature": [
-  "kg557_patrician_stoop_and_coachway",
-  "kg557_twin_stoop_559_561",
+  "kg557_neck_gables",
+  "kg557_passage_565",
   "kg557_console_puibalk_563",
-  "kg557_bell_and_neck_gables"
+  "kg557_cornices"
  ],
  "walls": [
   {
    "tag": "w01-193",
    "bearing": 193,
-   "lengthM": 29.8,
+   "lengthM": 33.5,
    "centre": [
     4.8904174,
     52.364347
    ],
    "evidence": "photo",
-   "panoId": "TMX7316010203-002970_pano_0008_000045",
-   "capturedAt": "2023-02-13",
+   "panoId": "TMX7316010203-001975_pano_0000_000093",
+   "capturedAt": "2021-01-22",
    "checked": true,
    "items": [
     {
-     "id": "kg557_patrician_stoop_and_coachway",
+     "id": "kg557_neck_gables",
      "kind": "relief",
-     "where": "Keizersgracht 563-567 coachway & 4-bay patrician house (s 18.7..33.5)",
-     "approxSizeM": [14.9, 14.1],
-     "plan": "modelled",
-     "seenIn": "TMX7316010203-002970_pano_0008_000045",
-     "how": "overbuilt brick carriage passage with wide dark carriage doors in white surround and 3 tiers of slate-blue shutters beside 4-bay patrician house with ornate balustered stone stoop and deep white cornice"
+     "where": "Keizersgracht 559, 561 and 563 neck gables (s 3.75..18.67, y 12.9..19.8)",
+     "approxSizeM": [
+      14.9,
+      7.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000093",
+     "how": "three brick neck gables with white sandstone claws and segmental crowns (559 to 16.0, 561 to 19.2, 563 to 19.8), each with its gable light; 563 also a hoist beam -- simplified: the outline (neck, claws, cornice, crown) as neckGable solids with white trim; the claw carving is not drawn, and 563's shoulder is drawn at 15.55 where the photo has 14.8 (its gable-foot window rises to 15.4)"
     },
     {
      "id": "kg557_console_puibalk_563",
      "kind": "relief",
-     "where": "Keizersgracht 563 ground cornice frieze (s 13.6..18.7)",
-     "approxSizeM": [5.1, 16.0],
+     "where": "Keizersgracht 563 white console frieze over the pui (s 13.45..18.67, y 6.55..7.6)",
+     "approxSizeM": [
+      5.2,
+      1.05
+     ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002970_pano_0008_000045",
-     "how": "white console-bracketed puibalk frieze across ground floor under 3-bay brick upper and sandstone bell gable"
+     "seenIn": "TMX7316010203-001975_pano_0000_000093",
+     "how": "white puibalk band with four consoles over the three-bay pui (door with lights over it, two transomed windows)"
     },
     {
-     "id": "kg557_twin_stoop_559_561",
-     "kind": "relief",
-     "where": "Keizersgracht 559-561 paired stone double stoop (s 3.7..13.6)",
-     "approxSizeM": [9.8, 16.4],
+     "id": "kg557_passage_565",
+     "kind": "other",
+     "where": "Keizersgracht 565 overbuilt passage (s 18.67..22.35)",
+     "approxSizeM": [
+      3.7,
+      14.4
+     ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002970_pano_0008_000045",
-     "how": "symmetrical stone double stoop with twin souterrain doors and dark iron handrails linking 3-bay brick houses"
+     "seenIn": "TMX7316010203-002958_pano_0001_000343",
+     "how": "two-leaf dark carriage doors with glazed upper panels in a white stone surround; one window column on three storeys between dark green-grey shutters"
     },
     {
-     "id": "kg557_bell_and_neck_gables",
+     "id": "kg557_cornices",
      "kind": "relief",
-     "where": "Keizersgracht 557-563 upper brick gables (s 0..18.7)",
-     "approxSizeM": [18.7, 18.6],
+     "where": "white straight cornices of 557 (y 13.3..14.5) and 565-567 (y 13.5..14.45)",
+     "approxSizeM": [
+      18.6,
+      1.2
+     ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002970_pano_0008_000045",
-     "how": "row of brown-brick bell and neck gables with sandstone scroll trim, central loft windows and hoist beams"
+     "seenIn": "TMX7316010203-001975_pano_0000_000093",
+     "how": "deep white cornice bands"
+    },
+    {
+     "id": "kg557_stoops",
+     "kind": "other",
+     "where": "stoops of 557, 561/563 (shared) and 567",
+     "approxSizeM": [
+      2.9,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002958_pano_0001_000343",
+     "how": "stone stoop masses at the doors (557 1.0 m, 561/563 1.6 m, 567 1.5 m high) -- simplified: blocks without steps, iron railings or the decorated balusters"
+    },
+    {
+     "id": "kg557_doors_fanlights",
+     "kind": "window-shape",
+     "where": "doors of 557 (traceried fanlight), 559 (fanlight in a white surround, RM 2382 \"deuromlijsting en snijraamhek\") and 567 (diamond fanlight)",
+     "approxSizeM": [
+      1.4,
+      5.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002958_pano_0001_000343",
+     "how": "doors with their fanlights as transomed openings and white surrounds as pilaster slabs -- the tracery and diamond glazing patterns are drawn as plain panes"
+    },
+    {
+     "id": "kg557_dormers",
+     "kind": "other",
+     "where": "three white dormers on 565-567 (over the passage and the second and third bays)",
+     "approxSizeM": [
+      1.15,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000093",
+     "how": "white box dormers with a light and a tile cap, standing back on the roof"
+    },
+    {
+     "id": "kg557_gevellantaarn",
+     "kind": "lamp",
+     "where": "facade lantern beside the door of 567 (RM 2385 \"gevellantaarn\")",
+     "approxSizeM": [
+      0.35,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000093",
+     "how": "a small dark lantern box on the wall; the bracket is not drawn"
+    },
+    {
+     "id": "kg557_awnings",
+     "kind": "canopy",
+     "where": "awning boxes over the windows of 557 and 559",
+     "approxSizeM": [
+      4.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002958_pano_0001_000343",
+     "how": "temporary sun-awning fittings, not drawn",
+     "skip": {
+      "reason": "temporary",
+      "note": "sun-awning boxes over the windows of 557 and 559, a fitting that comes and goes"
+     }
     }
    ]
   },
@@ -97,21 +173,11 @@
     4.890224,
     52.3644335
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-16_06-42-40_00391",
-   "capturedAt": "2025-06-16",
-   "checked": true,
-   "items": [
-    {
-     "id": "kg557_west_party_return",
-     "kind": "other",
-     "where": "west return beside Spaces 555 (s 0..13.1)",
-     "approxSizeM": [13.1, 14.5],
-     "plan": "simplified",
-     "seenIn": "recording_2025-06-16_06-42-40_00391",
-     "how": "brick side return kept plain where adjoining neighbouring building"
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   },
   {
    "tag": "w05-279",
@@ -121,21 +187,11 @@
     4.890657,
     52.3644705
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-16_06-42-40_00387",
-   "capturedAt": "2025-06-16",
-   "checked": true,
-   "items": [
-    {
-     "id": "kg557_east_alley_return",
-     "kind": "window-shape",
-     "where": "east courtyard return of Keizersgracht 565 (s 0..6.4)",
-     "approxSizeM": [6.4, 14.1],
-     "plan": "modelled",
-     "seenIn": "recording_2025-06-16_06-42-40_00387",
-     "how": "brown-brick return wall with tall multipane sashes above grey stone plinth"
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   }
  ],
  "sources": [

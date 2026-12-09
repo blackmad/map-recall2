@@ -44,6 +44,7 @@ import {buildNieuweHerengracht181235} from './nieuwe-herengracht-181-235-builder
 import {buildKloveniersburgwal117143} from './kloveniersburgwal-117-143-builder';
 import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
+import {buildKeizersgracht557565} from './keizersgracht-557-565-builder';
 import {buildBrouwersgracht4856} from './brouwersgracht-48-56-builder';
 import {buildNieuwezijdsVoorburgwal159177} from './nieuwezijds-voorburgwal-159-177-builder';
 import {buildAmstel127135} from './amstel-127-135-builder';
@@ -1680,6 +1681,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-117-143')buildKloveniersburgwal117143(w,d,helpers);
     else if(id==='geldersekade-2-16')buildGeldersekade216(w,d,helpers);
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
+    else if(id==='keizersgracht-557-565')buildKeizersgracht557565(w,d,helpers);
     else if(id==='brouwersgracht-48-56')buildBrouwersgracht4856(w,d,helpers);
     else if(id==='nieuwezijds-voorburgwal-159-177')buildNieuwezijdsVoorburgwal159177(w,d,helpers);
     else if(id==='amstel-127-135')buildAmstel127135(w,d,helpers);

@@ -1,38 +1,54 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
-import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, roofSlope, type Front, type P2, type Zone} from './hand-block-kit';
-import {dropDoubledWalls} from './leliman-tugela-builder';
-import {weldTJunctions} from './canal-front-kit';
-import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
+import {type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {buildHandBlock, flushFront, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
+import {neckGable} from './neck-gable';
 import source from './keizersgracht-557-565-footprints.json';
 
 /**
- * Keizersgracht 557-565 canal row (4 contiguous Rijksmonumenten: RM 2381, 2382, 2383, 2384, 2385
- * anchored at BAG 0363100012176757).
+ * Keizersgracht 557-567 canal row (five canal houses on four BAG pands, Rijksmonumenten 2381-2385; anchored at RM 2385,
+ * BAG 0363100012176757). BAG addresses per pand, west to east: 3 = #557, 2 = #559, 1 = #561 and #563 (one pand, two
+ * houses: split here at the party line the photo shows, the eastern half drawn as house 4), 0 = #565-567.
  *
- * Read from the rectified Gemeente Amsterdam panoramas (CC BY 4.0) of
- * scripts/landmarks/keizersgracht-557-565-brief.md:
- *  - Keizersgracht S canal front (w01-193 extended across all 4 panden, 33.5 m):
- *     * #557 (s 0..3.75): 3-bay brown-brick house with white doorway surround and crowning cornice;
- *     * #559 (s 3.75..8.41): 3-bay brown-brick house with left half of shared double stoop & sandstone
- *       halsgevel;
- *     * #561 (s 8.41..13.58): 3-bay brick house with right half of shared double stoop & bell gable;
- *     * #563 (s 13.58..18.67): 3-bay brick house with crisp white console-bracketed puibalk frieze
- *       over ground floor and sandstone-scrolled bell gable;
- *     * #565-567 (s 18.67..33.53, RM 2385): narrow 1-bay overbuilt carriage passage (wide dark carriage
- *       doors in white surround + 3 tiers of slate-blue shutters) beside grand 4-bay patrician house
- *       with balustered stone stoop, diamond transom and deep white cornice.
+ * Re-review 2026-12-09 (lane mon-oldlane-ensembles-20261209; the first pass on lane centrum-ensembles-20261208 was rejected:
+ * it had three bays on #557, a double stoop at #559/#561 and a bell gable and console frieze one house off). The canal front
+ * is laid out from the Gemeente Amsterdam panorama TMX7316010203-001975_pano_0000_000093 (January 2021, leaf-off, taken
+ * across the canal 30 m away, CC BY 4.0) rectified onto the whole 33.5 m front at 50 px/m and read on a metre grid (s from
+ * #557's west corner, y from the pavement); its eaves (14.5) agree with 3DBAG's. Window kinds and panes, the doors and the
+ * stoops were read from the close panorama TMX7316010203-002958_pano_0001_000341/343 (February 2023), whose scale is off
+ * at 5 m (it is used for kinds, not measures). The house lines fall within 0.3 m of BAG's. Register texts read first:
+ *  - #557 (s 0..3.75, RM 2381, "gevel onder rechte lijst (XIX A), versierde stoep"): two bays; a black door with a traceried
+ *    fanlight and a tall small-paned window over a stoop platform; three storeys of sashes; a deep white cornice at 13.3..14.5;
+ *  - #559 (3.75..8.42, RM 2382, "halsgevel (XVII B), deuromlijsting en snijraamhek XVIII A"): three bays on four storeys,
+ *    the door in the third under a fanlight in a white surround, a neck gable with white claws, its light and a segmental
+ *    crown to 16.0;
+ *  - #561 (8.42..13.45): three bays (the middle narrower) on five storeys, the ground storey's tall windows with transoms,
+ *    the door up the double stoop it shares with #563, a neck gable with white claws to 19.2;
+ *  - #563 (13.45..18.67): a pui of three bays (door with lights over it, two transomed windows) under a white console
+ *    frieze (puibalk), three bays (narrow, wide, narrow) on two storeys, a wide window in the gable foot, then the tall neck
+ *    gable with its light, hoist beam and segmental crown to 19.8;
+ *  - #565-567 (18.67..33.53, RM 2385, "vier traveeën ... links aansluitend overbouwde doorgang ... rechte lijsten (XIX),
+ *    gevellantaarn"): the overbuilt passage (carriage doors in a white stone surround, one window column with dark shutters
+ *    on three storeys) and the four-bay house (door up a stoop under a diamond fanlight, a souterrain, two storeys of tall
+ *    sashes), both under one white cornice at 13.5..14.4; three white dormers; the facade lantern beside the door.
+ * The east and west sides stand against #569 and #555 (party walls, plain); the back walls face closed gardens no panorama
+ * reaches (an inferred sash grid, as the precedents). Roofs: each house redrawn whole from its BAG footprint (`houseShells`):
+ * a saddle from the cornice or gable shoulder, the gables standing in front. Not drawn: the gable carving (the gable solids
+ * carry the outline), the awning boxes over #557's and #559's windows, the stoop railings, house numbers and lamp brackets.
+ * Kit limit: #563's gable shoulder is drawn at 15.55 (the photo's claws start at 14.8) because its wide gable window rises
+ * to 15.4 and an opening cannot cross the wall top into a gable solid.
  */
 const C = {
   brick: 'brick',
   red: 'red',
-  charcoal: 'greyBrick',
+  umber: 'pink',
+  shutter: 'greyBrick',
   stone: 'stone',
   plinth: 'concrete',
   frame: 'frame',
   dark: 'dark',
-  walnut: 'bronze',
+  door: 'bronze',
   tile: 'ochre',
   flatRoof: 'slate',
 } as const satisfies Record<string, Col>;
@@ -40,166 +56,181 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const R1: [number, number] = [4.35, 6.75];
-const R2: [number, number] = [7.45, 9.55];
-const R3: [number, number] = [10.25, 11.85];
-const RG: [number, number] = [1.30, 3.85];
-
-const SASH = (cols = 2): OpenOpts => ({depth: 0.16, edge: 0.08, bar: 0.05, frame: C.frame, cols, bars: [1.05]});
-const DOOR = (back: Col = C.walnut): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [2.15], back});
-const SHOP = (cols = 3): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: [2.15]});
+const SASH = (cols = 2, rows = 3): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
+/** a door; `bars` are transom heights over its foot */
+const DOOR = (bars: number[] = [], back: Col = C.dark, cols = 1): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars, back});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
+const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => cols.map(s => ({s, w, y, o})));
+
+/** the canal front line: from #557's west corner to #565's east corner (s runs from A) */
+const A: P2 = [-27.5, 1.94], B: P2 = [5.18, 9.44];
+const U = norm2(B[0] - A[0], B[1] - A[1]);
+/** the party line of #561 and #563 inside BAG pand 1 (photo: 13.45 m along the front) */
+const S_563 = 13.45;
+
+/** A light on a gable solid (it stands before the wall plane): frame bars round a dark pane. */
+function gableLight(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number, out = 0, mull = 0) {
+  const e = 0.08;
+  slab(b, F.f, s, y0 + e, w - 2 * e, y1 - y0 - 2 * e, 0.06, C.dark, out);
+  for (const t of [s - w / 2 + e / 2, s + w / 2 - e / 2]) slab(b, F.f, t, y0, e, y1 - y0, 0.1, C.frame, out);
+  for (const y of [y0, y1 - e]) slab(b, F.f, s, y, w - 2 * e, e, 0.1, C.frame, out);
+  for (let k = 1; k <= mull; k++) slab(b, F.f, s - w / 2 + (w * k) / (mull + 1), y0 + e, 0.06, y1 - y0 - 2 * e, 0.1, C.frame, out);
+}
+
+/** A white box dormer standing back on the roof: front at `out` (behind the wall plane), a tile cap, a light. */
+function dormer(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number, out: number) {
+  slab(b, F.f, s, y0, w, y1 - y0, 1.4, C.stone, out - 1.4);
+  slab(b, F.f, s, y1, w + 0.16, 0.12, 1.5, C.tile, out - 1.4);
+  gableLight(b, F, s, w - 0.3, y0 + 0.45, y1 - 0.12, out);
+}
 
 export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
-  const dd = dropDoubledWalls(raw0.surfaces, raw0.surfacePand);
-  const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.55 ? [p[0], 0, p[2]] : p)))}));
-  const mg = mergeGableHalves(feet as never, dd.pands);
-  const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
-  const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
-  const src: Src = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
+  const feet = raw0.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.55 ? [p[0], 0, p[2]] : p)))}));
+  // BAG pand 1 holds two houses (#561, #563): its ring cut at their party line, #563 drawn as house 4
+  const uOf = (p: [number, number]) => (p[0] - A[0]) * U[0] + (p[1] - A[1]) * U[1];
+  const ring1 = raw0.nativeRings[1].map(p => [p[0], p[1]] as [number, number]);
+  const rings = [...raw0.nativeRings];
+  rings[1] = clipSlab(ring1, uOf, -99, S_563)[0][0];
+  rings[4] = clipSlab(ring1, uOf, S_563, 99)[0][0];
+  const street = {a: A, n: norm2(-U[1], U[0])};
+  const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
+    3: {depth: 99, eaves: 14.5, ridge: 16.3},
+    2: {depth: 99, eaves: 12.9, ridge: 14.8},
+    1: {depth: 99, eaves: 16.3, ridge: 18.3},
+    4: {depth: 99, eaves: 15.55, ridge: 18.3},
+    0: {depth: 13.8, eaves: 14.5, ridge: 18.2, rear: 3.0},
+  });
+  const partyWall = isParty(roofs.party);
+  // BAG's fronts stand up to 15 cm before or behind each other: laid on one plane, so the front's trim lands on every piece
+  const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: flushFront(roofs.surfaces, {a: A, b: B}, 0, 33.53, 0.2)};
 
   const fCanal: Front = {
     tag: 'w01-193',
-    a: [-27.50, 1.93],
-    b: [8.80, 10.20],
-    n: norm2(-0.2232, 0.9748),
+    a: A,
+    b: B,
+    n: norm2(-U[1], U[0]),
     ownEdge: true,
     segs: [
-      // #557 (pand 3, s 0..3.75)
-      {
+      { // #557: two bays; door with a traceried fanlight and a tall window over the stoop; three storeys of sashes
         s: [0, 3.75],
-        bands: [[1.15, C.plinth], [99, C.brick]],
+        bands: [[99, C.brick]],
         wins: [
-          {s: 0.65, w: 0.80, y: RG, o: SASH(2)},
-          {s: 1.85, w: 0.80, y: RG, o: SASH(2)},
-          {s: 3.05, w: 0.85, y: [1.15, 3.85], o: DOOR(C.dark)},
-          ...[0.65, 1.85, 3.05].flatMap(s => [R1, R2, R3].map(y => ({s, w: 0.80, y, o: SASH(2)}))),
+          {s: 0.85, w: 0.8, y: [1.0, 3.5], o: DOOR()},
+          {s: 0.85, w: 0.8, y: [3.65, 5.9], o: SASH(2, 2)},
+          {s: 2.6, w: 1.35, y: [2.3, 5.9], o: SASH(3, 6)},
+          ...cells([0.85], 1.05, [[6.5, 8.3], [8.9, 10.8], [11.3, 12.8]], SASH(3, 4)),
+          ...cells([2.6], 1.2, [[6.5, 8.3], [8.9, 10.8], [11.3, 12.8]], SASH(3, 4)),
         ],
       },
-      // #559 (pand 2, s 3.75..8.41; splits at 5.22 and 6.17)
-      {
-        s: [3.75, 8.41],
-        bands: [[1.15, C.plinth], [99, C.brick]],
+      { // #559: three bays on four storeys, the door in the third under a fanlight
+        s: [3.75, 8.42],
+        bands: [[99, C.brick]],
         wins: [
-          {s: 4.50, w: 0.92, y: RG, o: SASH(2)},
-          {s: 5.70, w: 0.78, y: RG, o: SASH(2)},
-          {s: 7.30, w: 1.05, y: [1.20, 3.90], o: DOOR(C.dark)},
-          {s: 7.30, w: 0.95, y: [0.15, 0.95], o: SASH(2)},
-          ...[4.50, 7.30].flatMap(s => [R1, R2, R3].map(y => ({s, w: 0.90, y, o: SASH(2)}))),
-          ...[R1, R2, R3].map(y => ({s: 5.70, w: 0.78, y, o: SASH(2)})),
+          ...cells([4.72, 6.13], 0.95, [[1.0, 4.2]], SASH(2, 4)),
+          {s: 7.59, w: 0.85, y: [0.4, 3.2], o: DOOR()},
+          {s: 7.59, w: 0.85, y: [3.35, 4.4], o: SASH(2, 1)},
+          ...cells([4.72, 6.13, 7.59], 0.95, [[5.2, 7.4], [8.6, 10.5], [11.3, 12.75]], SASH(2, 3)),
         ],
       },
-      // #561 & #563 (pand 1, s 8.41..18.67; walls at 8.41..10.02, 12.61..13.58, 16.15..18.67)
-      {
-        s: [8.41, 18.67],
-        bands: [[1.15, C.plinth], [99, C.brick]],
+      { // #561: three bays (the middle narrower) on five storeys; tall transomed ground windows, the door up the stoop
+        s: [8.42, S_563],
+        bands: [[99, C.umber]],
         wins: [
-          {s: 9.20, w: 1.05, y: [1.20, 3.90], o: DOOR(C.dark)},
-          {s: 9.20, w: 0.95, y: [0.15, 0.95], o: SASH(2)},
-          {s: 13.10, w: 0.78, y: RG, o: SASH(2)},
-          {s: 16.85, w: 0.95, y: RG, o: SASH(2)},
-          {s: 18.00, w: 0.95, y: RG, o: SASH(2)},
-          ...[9.20, 16.85, 18.00].flatMap(s => [R1, R2, R3].map(y => ({s, w: 0.90, y, o: SASH(2)}))),
-          ...[R1, R2, R3].map(y => ({s: 13.10, w: 0.78, y, o: SASH(2)})),
+          {s: 9.45, w: 1.0, y: [0.4, 1.4], o: SASH(2, 1)},
+          {s: 9.45, w: 1.1, y: [2.4, 7.2], o: {...SASH(2, 5), bars: [2.8]}},
+          {s: 11.1, w: 0.8, y: [2.4, 7.2], o: {...SASH(2, 5), bars: [2.8]}},
+          {s: 12.4, w: 0.85, y: [1.65, 5.8], o: DOOR([3.1])},
+          ...cells([9.45, 12.4], 1.05, [[8.9, 10.9], [11.9, 13.4], [14.4, 15.9]], SASH(2, 3)),
+          ...cells([11.1], 0.8, [[8.9, 10.9], [11.9, 13.4], [14.4, 15.9]], SASH(2, 3)),
         ],
       },
-      // #565-567 coachway (pand 0 left, s 18.92..22.50)
-      {
-        s: [18.67, 22.50],
-        bands: [[1.05, C.plinth], [99, C.brick]],
+      { // #563: a pui of three bays under the console frieze; narrow, wide, narrow on two storeys; the gable-foot window
+        s: [S_563, 18.67],
+        bands: [[99, C.umber]],
         wins: [
-          {s: 20.71, w: 2.25, y: [0.20, 3.10], o: DOOR(C.dark)},
-          ...[R1, R2, R3].map(y => ({s: 20.71, w: 1.35, y, o: SASH(2)})),
+          {s: 14.12, w: 0.9, y: [1.7, 7.0], o: DOOR([2.95, 3.65])},
+          ...cells([15.71, 17.24], 1.15, [[2.4, 7.0]], {...SASH(2, 4), bars: [3.1]}),
+          ...cells([14.12, 17.24], 0.75, [[8.3, 10.3], [11.5, 13.0]], SASH(2, 3)),
+          ...cells([15.71], 1.25, [[8.3, 10.3], [11.5, 13.0]], SASH(3, 3)),
+          {s: 15.8, w: 1.35, y: [14.2, 15.4], o: SASH(3, 2)},
         ],
       },
-      // #565-567 4-bay patrician house (pand 0 right, s 22.50..33.53)
-      {
-        s: [22.50, 33.53],
-        bands: [[1.25, C.plinth], [99, C.brick]],
+      { // #565: the overbuilt passage: carriage doors, one window column with shutters
+        s: [18.67, 22.35],
+        bands: [[99, C.red]],
         wins: [
-          {s: 24.10, w: 1.35, y: [1.45, 4.15], o: DOOR(C.dark)},
-          {s: 24.10, w: 1.30, y: [0.18, 1.05], o: SASH(2)},
-          ...[26.70, 29.40, 32.00].map(s => ({s, w: 1.35, y: [1.50, 4.10] as [number, number], o: SASH(2)})),
-          ...[26.70, 29.40, 32.00].map(s => ({s, w: 1.25, y: [0.20, 1.05] as [number, number], o: SASH(2)})),
-          ...[24.10, 26.70, 29.40, 32.00].flatMap(s =>
-            [[4.85, 7.35], [8.15, 10.35], [10.95, 12.25]].map(y => ({s, w: 1.30, y: y as [number, number], o: SASH(2)})),
-          ),
+          {s: 20.5, w: 2.85, y: [0.05, 3.6], o: DOOR([2.4], C.dark, 2)},
+          ...cells([20.5], 1.25, [[4.3, 5.9], [7.3, 9.3], [10.3, 12.0]], SASH(3, 3)),
+        ],
+      },
+      { // #567: four bays; door up the stoop under a diamond fanlight, a souterrain, two storeys of tall sashes
+        s: [22.35, 33.53],
+        bands: [[99, C.red]],
+        wins: [
+          {s: 23.55, w: 1.1, y: [1.6, 5.8], o: DOOR([3.0])},
+          {s: 23.55, w: 0.7, y: [0.1, 1.3], o: DOOR()},
+          ...cells([26.35, 29.15, 31.85], 1.35, [[0.35, 1.55]], SASH(4, 2)),
+          ...cells([26.35, 29.15, 31.85], 1.4, [[2.4, 5.6]], SASH(3, 4)),
+          ...cells([23.55, 26.35, 29.15, 31.85], 1.4, [[7.0, 10.0]], SASH(3, 4)),
+          ...cells([23.55, 26.35, 29.15, 31.85], 1.4, [[10.6, 12.4]], SASH(3, 3)),
         ],
       },
     ],
     extra: (tools, F) => {
-      // #557 white doorway surround & crowning cornice
-      slab(tools, F.f, 3.05, 3.85, 1.35, 0.35, 0.36, C.stone, -0.22);
-      longBand(tools, F, 0.0, 3.75, 13.60, 14.35, 0.28, C.stone);
-      // Shared symmetrical double stone stoop at #559-#561 (s 6.8..10.1)
-      slab(tools, F.f, 8.40, 0, 3.40, 1.25, 1.35, C.plinth, -0.24);
-      slab(tools, F.f, 8.40, 1.25, 3.45, 0.14, 1.40, C.stone, -0.24);
-      // #563 white console-bracketed puibalk frieze (s 13.5..18.67, y 3.7..4.3)
-      longBand(tools, F, 13.58, 18.67, 3.75, 4.30, 0.28, C.stone);
-      for (const sc of [14.1, 15.6, 17.1, 18.3]) slab(tools, F.f, sc, 3.45, 0.24, 0.45, 0.34, C.stone, -0.22);
-      // Halsgevel / klokgevel sandstone volute scrolls & pediments (#559, #561, #563)
-      for (const [sg, yb, wg, yp] of [[5.70, 13.00, 2.35, 14.70], [11.40, 13.00, 2.50, 18.20], [17.40, 13.55, 2.50, 18.40]] as const) {
-        slab(tools, F.f, sg - wg * 0.45, yb, 0.50, (yp - yb) * 0.55, 0.24, C.stone, -0.18);
-        slab(tools, F.f, sg + wg * 0.45, yb, 0.50, (yp - yb) * 0.55, 0.24, C.stone, -0.18);
-        slab(tools, F.f, sg, yp - 0.50, 1.65, 0.55, 0.24, C.stone, -0.18);
-        slab(tools, F.f, sg, yb + 0.65, 0.90, 1.35, 0.12, C.charcoal, -0.02);
-        slab(tools, F.f, sg, yp + 0.12, 0.16, 0.16, 0.95, C.walnut, -0.18);
-      }
-      // #565 coachway: white stone surround + 3 tiers of bold slate-blue shutters + cornice
-      slab(tools, F.f, 20.71, 3.15, 2.75, 0.35, 0.32, C.stone, -0.22);
-      for (const ySh of [4.45, 7.50, 10.25]) {
-        slab(tools, F.f, 19.65, ySh, 0.62, 1.95, 0.24, C.charcoal, -0.18);
-        slab(tools, F.f, 21.77, ySh, 0.62, 1.95, 0.24, C.charcoal, -0.18);
-      }
-      longBand(tools, F, 18.92, 22.50, 13.10, 13.75, 0.28, C.stone);
-      // #565-567 patrician house: grand balustered stone stoop (s 24.1) + deep white crowning cornice
-      slab(tools, F.f, 24.60, 0, 3.20, 1.45, 1.55, C.plinth, -0.26);
-      slab(tools, F.f, 24.60, 1.45, 3.25, 0.16, 1.60, C.stone, -0.26);
-      for (const sb of [23.2, 23.8, 24.4, 25.0, 25.6, 26.0]) {
-        slab(tools, F.f, sb, 1.61, 0.14, 0.85, 0.14, C.walnut, 1.25);
-      }
-      slab(tools, F.f, 24.60, 2.42, 3.10, 0.10, 0.16, C.walnut, 1.25);
-      longBand(tools, F, 22.50, 33.53, 12.70, 13.65, 0.36, C.stone);
+      // #557: the stoop platform and the deep white cornice
+      slab(tools, F.f, 1.7, 0, 3.3, 1.0, 1.2, C.plinth, 0);
+      longBand(tools, F, 0, 3.75, 13.3, 14.5, 0.4, C.stone);
+      // #559: the white door surround, the neck gable with white claws, its light and segmental crown
+      for (const t of [6.98, 8.2]) slab(tools, F.f, t, 0.3, 0.16, 4.3, 0.12, C.stone, 0);
+      slab(tools, F.f, 7.59, 4.55, 1.45, 0.3, 0.18, C.stone, 0);
+      neckGable(tools, F.f, {x0: 3.85, x1: 8.32, axis: 5.98, neckHalf: 1.27, shoulderY: 12.9, clawTopY: 14.2, corniceY: 14.9, corniceH: 0.2,
+        corniceHalf: 1.45, apexY: 16.0, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
+      gableLight(tools, F, 5.98, 0.85, 13.2, 14.2);
+      // #561 and #563: the shared double stoop
+      slab(tools, F.f, 13.25, 0, 2.9, 1.6, 1.5, C.plinth, 0);
+      // #561: neck gable with white claws, its light
+      neckGable(tools, F.f, {x0: 8.5, x1: 13.4, axis: 11.05, neckHalf: 0.95, shoulderY: 16.3, clawTopY: 17.5, corniceY: 18.45, corniceH: 0.2,
+        corniceHalf: 1.1, apexY: 19.2, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.umber, trim: C.stone});
+      gableLight(tools, F, 11.05, 0.85, 16.5, 17.6);
+      // #563: the white console frieze over the pui, the tall neck gable, its light and hoist beam
+      longBand(tools, F, S_563, 18.67, 7.0, 7.6, 0.3, C.stone);
+      for (const t of [13.65, 14.9, 16.48, 18.5]) slab(tools, F.f, t, 6.55, 0.22, 0.45, 0.24, C.stone, 0);
+      neckGable(tools, F.f, {x0: 13.5, x1: 18.6, axis: 15.8, neckHalf: 1.13, shoulderY: 15.55, clawTopY: 16.8, corniceY: 18.9, corniceH: 0.25,
+        corniceHalf: 1.45, apexY: 19.8, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.umber, trim: C.stone});
+      gableLight(tools, F, 15.8, 0.7, 16.65, 17.6);
+      slab(tools, F.f, 15.8, 17.85, 0.18, 0.18, 0.7, C.door, 0);
+      // #565: the carriage doors' white stone surround, the shutters, the passage dormer
+      for (const t of [18.95, 22.05]) slab(tools, F.f, t, 0, 0.25, 3.95, 0.12, C.stone, 0);
+      slab(tools, F.f, 20.5, 3.6, 3.35, 0.35, 0.14, C.stone, 0);
+      for (const [y0, y1] of [[4.2, 6.0], [7.25, 9.4], [10.25, 12.1]]) for (const t of [19.55, 21.45]) slab(tools, F.f, t, y0, 0.62, y1 - y0, 0.05, C.shutter, 0);
+      // #565-567: one white cornice, the stoop, the door's white surround, the facade lantern, the dormers
+      longBand(tools, F, 18.67, 33.53, 13.5, 14.45, 0.4, C.stone);
+      slab(tools, F.f, 23.4, 0, 2.3, 1.5, 1.5, C.plinth, 0);
+      for (const t of [22.9, 24.2]) slab(tools, F.f, t, 1.5, 0.16, 4.5, 0.12, C.stone, 0);
+      slab(tools, F.f, 27.75, 3.7, 0.35, 0.7, 0.35, C.dark, 0);
+      for (const s of [20.5, 26.35, 29.2]) dormer(tools, F, s, 1.15, 14.6, 16.0, -0.8);
     },
   };
 
-  // East courtyard return of #565 (len 13.06 m)
-  const fEast: Front = {
-    tag: 'w05-279',
-    a: [5.31, 8.88],
-    b: [8.12, -3.87],
-    n: norm2(0.976, 0.216),
-    ownEdge: true,
-    segs: [{
-      s: [0, 13.06],
-      bands: [[1.15, C.plinth], [99, C.brick]],
-      wins: [
-        ...[2.2, 5.2, 8.4, 11.2].map(s => ({s, w: 1.20, y: [1.35, 3.85] as [number, number], o: SASH(2)})),
-        ...[2.2, 5.2, 8.4, 11.2].flatMap(s => [R1, R2].map(y => ({s, w: 1.15, y, o: SASH(2)}))),
-      ],
-    }],
-  };
-
+  // the back walls on the closed gardens (no panorama): an inferred sash grid; party walls, side walls and slivers plain
   const isPlain = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) =>
-    w.len < 2.2 || w.yt - w.yb < 3.0 || Math.abs(w.cx + 23.66) < 1.5;
-
+    partyWall(w) || w.len < 3.0 || w.yt - w.yb < 3.4 || Math.abs(w.n[0] * U[0] + w.n[1] * U[1]) > 0.9;
   const zoneForWall = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null => {
     if (isPlain(w)) return null;
-    const rows: Zone['rows'] = [{y: R1, pitch: 2.8, w: 1.15, o: {...SASH(2), depth: 0.16}}];
-    if (w.yt > 10.2) rows.push({y: R2, pitch: 2.8, w: 1.10, o: {...SASH(2), depth: 0.16}});
-    return {bands: [[99, C.brick]], rows};
+    const rows = ([[3.0, 5.0], [6.6, 8.4], [9.2, 11.0], [11.8, 13.4]] as [number, number][]).filter(y => y[1] < w.yt - 0.6);
+    return {bands: [[99, C.brick]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2, 2), depth: 0.10}}))};
   };
 
   buildHandBlock(b, {
     src: src as never,
-    fronts: [fCanal, fEast],
+    fronts: [fCanal],
     wall: C.brick,
     roof: C.tile,
     ledge: C.stone,
     setbackAbove: 99,
     setbackColour: C.brick,
-    gridDefaults: {depth: 0.16, edge: 0.07, frame: C.frame},
+    gridDefaults: {depth: 0.15, edge: 0.07, frame: C.frame},
     roofFor: s => (roofSlope(s) > 12 ? C.tile : C.flatRoof),
     zoned: zoneForWall,
     plain: isPlain,
