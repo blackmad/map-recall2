@@ -252124,8 +252124,7 @@
         "bytes": 16916,
         "triangles": 599,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "oudezijds-voorburgwal-92-160": {
       "id": "oudezijds-voorburgwal-92-160",
@@ -252413,8 +252412,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -252492,7 +252489,7 @@
       "facingOffsetDegrees": 0,
       "heightMetres": 17.9,
       "galleryView": {
-        "yawDeg": 32,
+        "yawDeg": 212,
         "pitchDeg": 14
       },
       "bagYear": 1898,
@@ -253554,8 +253551,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -253585,19 +253580,19 @@
         "depthMetres": 67.77467346191406,
         "depthCoverage": 1.004069236472801
       },
-      "triangles": 6938,
-      "bytes": 110748,
+      "triangles": 6961,
+      "bytes": 111092,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bf2899297805568b",
+        "sourceHash": "0614f86ed3db8281",
         "buildVersion": 2,
-        "bytes": 55080,
-        "triangles": 2503
+        "bytes": 55052,
+        "triangles": 2500
       },
       "lod2": {
-        "sourceHash": "bf2899297805568b",
+        "sourceHash": "0614f86ed3db8281",
         "buildVersion": 6,
-        "bytes": 18236,
+        "bytes": 18164,
         "triangles": 600,
         "cap": 600
       }
@@ -253982,8 +253977,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -255740,8 +255733,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -256642,8 +256633,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [

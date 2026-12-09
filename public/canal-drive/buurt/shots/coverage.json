@@ -85,7 +85,7 @@
  },
  {
   "slug": "da-costabuurt",
-  "buildings": 22,
+  "buildings": 27,
   "kits": 0,
   "facts": 15,
   "origins": 22,
@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 31,
+  "buildings": 33,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -156,7 +156,7 @@
  },
  {
   "slug": "frederik-hendrikbuurt",
-  "buildings": 9,
+  "buildings": 12,
   "kits": 0,
   "facts": 27,
   "origins": 40,
@@ -194,7 +194,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 118,
+  "buildings": 120,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -264,16 +264,15 @@
  },
  {
   "slug": "ijselbuurt",
-  "buildings": 0,
+  "buildings": 6,
   "kits": 0,
   "facts": 1,
   "origins": 19,
   "bridges": 0,
   "shots": 2,
-  "plan": 2,
+  "plan": 4,
   "lacks": [
    "photo borrowed from Rivierenbuurt",
-   "buildings",
    "bridges"
   ]
  },
@@ -466,7 +465,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 82,
+  "buildings": 86,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -640,7 +639,7 @@
  },
  {
   "slug": "rivierenbuurt",
-  "buildings": 22,
+  "buildings": 28,
   "kits": 0,
   "facts": 17,
   "origins": 93,
@@ -802,7 +801,7 @@
  },
  {
   "slug": "valkenburg",
-  "buildings": 7,
+  "buildings": 9,
   "kits": 0,
   "facts": 8,
   "origins": 12,
@@ -816,7 +815,7 @@
  },
  {
   "slug": "van-galenbuurt",
-  "buildings": 12,
+  "buildings": 14,
   "kits": 315,
   "facts": 7,
   "origins": 14,
@@ -881,7 +880,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 27,
+  "buildings": 28,
   "kits": 0,
   "facts": 63,
   "origins": 42,

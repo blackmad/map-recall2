@@ -334,6 +334,17 @@
      ]
     },
     {
+     "label": "Eldering housing, Da Costaplein 1-3, Allard Piersonstraat 10",
+     "lat": 52.37056603,
+     "lng": 4.87322861,
+     "view": "chase",
+     "at": [
+      4.873697,
+      52.370629,
+      258
+     ]
+    },
+    {
      "label": "Kinkerstraat 32-54 (Vomar block, 1999)",
      "lat": 52.36805388,
      "lng": 4.87415777,
@@ -342,17 +353,6 @@
       4.873267,
       52.367497,
       44
-     ]
-    },
-    {
-     "label": "Tetterode complex (former type foundry), Da Costakade",
-     "lat": 52.36813224,
-     "lng": 4.87246997,
-     "view": "chase",
-     "at": [
-      4.872402,
-      52.367144,
-      2
      ]
     },
     {
@@ -1006,6 +1006,28 @@
    "slug": "ijselbuurt",
    "name": "IJselbuurt",
    "shots": [
+    {
+     "label": "Lammers housing, Amsteldijk 116-123, Uithoornstraat 2A-4",
+     "lat": 52.34868047,
+     "lng": 4.9099064,
+     "view": "chase",
+     "at": [
+      4.910477,
+      52.347768,
+      339
+     ]
+    },
+    {
+     "label": "Loogman housing, Amstelkade 95-105",
+     "lat": 52.34743502,
+     "lng": 4.89625859,
+     "view": "chase",
+     "at": [
+      4.895144,
+      52.347119,
+      65
+     ]
+    },
     {
      "label": "IJselbuurt centre",
      "lat": 52.347424366666665,
@@ -2976,14 +2998,14 @@
      ]
     },
     {
-     "label": "Valkenburgerstraat 69-165 housing block",
-     "lat": 52.36921242,
-     "lng": 4.90712568,
+     "label": "Nieuwe Herengracht 93-143",
+     "lat": 52.36807509,
+     "lng": 4.90740654,
      "view": "chase",
      "at": [
-      4.908126,
-      52.369997,
-      218
+      4.906904,
+      52.368826,
+      158
      ]
     },
     {
