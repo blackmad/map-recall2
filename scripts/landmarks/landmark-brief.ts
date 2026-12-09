@@ -23,6 +23,8 @@
  * --pands (lane blocks-spaarndam-20261206): a complex over many panden. The walls are those of the union of the listed
  * panden's outlines (pand-reference/union-footprint.ts), the members are no obstacles, and --pand (one of them) supplies the
  * BAG facts. Absent: one pand, as before.
+ * --all-pieces (lane blocks-gratama-apollo-20261209): with --pands, the exposed walls of every piece of the union, not only the
+ * largest (a complex of detached rows and villas). Absent: the largest piece, as before.
  *
  * Sources: Gemeente Amsterdam panoramas (CC BY 4.0), BAG via api.data.amsterdam.nl (CC0), 3DBAG (CC BY 4.0), monument
  * registers (CC0), Wikipedia (CC BY-SA 4.0, quoted with its URL). Network responses are cached in .cache/pand-reference.
@@ -76,18 +78,21 @@ if (!fp) {
 }
 const memberIds = arg('pands').split(',').filter(Boolean).map(normId);
 let members = new Set<string>();
+let pieces: NonNullable<typeof fp>[] = [];
 if (memberIds.length) {
   const found = await findPands(memberIds), missing = memberIds.filter(m => !found.has(m));
   if (missing.length) console.log(`  --pands: not in the building tiles: ${missing.join(', ')}`);
   const u = unionFootprint(pand, [...found.values()]);
   fp = u.fp; members = u.members;
+  if (flag('all-pieces')) pieces = u.all;
   console.log(`  --pands: union of ${found.size} panden, ${u.pieces} piece(s), ${u.holes} court(s), ${fp.ring.length} vertices`);
 }
 const centre = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};
 // --ignore=w1490152348,... drops the building's own OSM parts from the neighbours: the Carlton Hotel's OSM outline reaches past
 // the BAG line over the arcade and hid its whole Vijzelstraat front as a "party wall".
 const ignore = new Set(arg('ignore').split(',').filter(Boolean));
-const allWalls = exposedWalls(fp, withoutMembers((await neighbourhood(centre)).filter(o => !ignore.has(o.id)), members)).sort((a, b) => b.len - a.len);
+const others = withoutMembers((await neighbourhood(centre)).filter(o => !ignore.has(o.id)), members);
+const allWalls = (pieces.length ? pieces : [fp]).flatMap(f => exposedWalls(f, others)).sort((a, b) => b.len - a.len);
 const walls = allWalls.filter(w => w.len >= minLen).slice(0, maxWalls);
 const dropped = allWalls.length - walls.length;
 // --setback[=m]: the upper fronts behind the footprint, after the footprint walls (their tags do not move)

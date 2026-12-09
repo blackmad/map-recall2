@@ -1,3 +1,16 @@
+/** Lane blocks-gratama-apollo-20261209: J. Gratama's 1926 villa park on the Apollolaan and Mozartkade (ordekaart 10365), one
+ * palette for both parts. The 2025 crops are deep in tree shade (pier readings #21211a-#4e5357); the brick is drawn as the
+ * dark purple-brown of the sunlit stretches, checked on the in-game frame. */
+const GRATAMA_APOLLO_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#534240', why: 'the dark purple-brown brick (shaded crops #21211a-#4e5357; sunlit drawn a shade lighter)'},
+  frame: {slot: 'frame', measured: '#ebe9e0', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#e6e4dc', why: 'the white boxed eaves, sill course, lintels, wall-dormer boarding and gable bargeboards'},
+  ochre: {slot: 'roofTile', measured: '#9c5a3e', why: 'palette name only: the red pantiles (sunlit roof patches on gratama-apollolaan w02-231)'},
+  slate: {slot: 'bitumen', measured: '#4a4846', why: 'palette name only: the flat roof decks over the dormers'},
+  green: {slot: 'door', measured: '#2c3430', why: 'palette name only: the dark garage doors'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings'},
+};
 /** Lane blocks-versteeg-bourbon-20261208: G. Versteeg's 1937 Bos en Lommer housing (ordekaart 14865), one palette for the
  * four parts. Brick read off the overcast 2025 brief crops: bn w01-134 #7a7168 / #716a5b, bz w02-78 #6a5a4b, cn w02-314 #6a625a,
  * cz w02-314 #726459 (between the windows); drawn as the grey-brown between, matching Vorkink's #75685b across the street. */
@@ -1083,6 +1096,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'gratama-apollolaan': GRATAMA_APOLLO_TAGS,
+  'gratama-mozartkade': GRATAMA_APOLLO_TAGS,
   'leliman-koekoeksplein': LELIMAN_KOEKOEK_TAGS,
   'staal-pythagoras-noord': STAAL_LINNAEUS_TAGS,
   'staal-pythagoras-zuid': STAAL_LINNAEUS_TAGS,

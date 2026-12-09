@@ -1,5 +1,5 @@
 {
-  "toolchain": "64a494d62c6aba4ada13cc06b725ff489cb266e996b8375a4048d6cd70bacb62",
+  "toolchain": "3ed49d344316c72bda7e3b27e32273dbed0fddf922110a283bd6766b6cbc42f6",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -240,6 +240,8 @@
     "gerrit-rietveld-academie": "d3964f994eafeeb10f198cce152592a56c5b7938db0762fac653371c28b0f724",
     "graansilo-korthals-altes": "4f7f7dc7292a0d52057950cf912714df70a4fc9e116d56577e8b6087a95e2b75",
     "grasweg-116": "abda931294dce1a245604e4c5c4e169ccbbb2822d1e72e9a60e2a6a7977c8b56",
+    "gratama-apollolaan": "e6d5a6ccb2ffc64fedcd9c16936fc3469740185fbc2fb262f97d4ac206fcbe79",
+    "gratama-mozartkade": "fa979d8eba00d0ce9c243e05bb56cec9b36bdf4227832a1277c7a49689cca252",
     "groenburgwal-45-73": "04a5670ea3f2dc7cb80a771244ac3ff7e927e385640ca0a2be95ad496fce717d",
     "groot-melkhuis": "ae81ac61754fd84de19a73c750c6ce61bf07f6051ce4a1076b75ec1e2d92019b",
     "groote-museum": "cebf1876903af653ada33edb1e55f57800bb685696ccc78de6c217863fb657c0",

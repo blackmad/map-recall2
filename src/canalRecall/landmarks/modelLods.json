@@ -9730,5 +9730,31 @@
    "triangles": 609,
    "cap": 600
   }
+ },
+ "gratama-apollolaan": {
+  "sourceHash": "aa93e443e3d2401c",
+  "buildVersion": 2,
+  "bytes": 86176,
+  "triangles": 5400,
+  "lod2": {
+   "sourceHash": "aa93e443e3d2401c",
+   "buildVersion": 6,
+   "bytes": 16152,
+   "triangles": 597,
+   "cap": 600
+  }
+ },
+ "gratama-mozartkade": {
+  "sourceHash": "f4df8292b3d62356",
+  "buildVersion": 2,
+  "bytes": 81528,
+  "triangles": 5171,
+  "lod2": {
+   "sourceHash": "f4df8292b3d62356",
+   "buildVersion": 6,
+   "bytes": 16008,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

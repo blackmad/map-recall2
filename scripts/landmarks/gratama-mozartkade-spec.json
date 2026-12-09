@@ -1,0 +1,29 @@
+{
+ "id": "gratama-mozartkade",
+ "name": "Gratama villa park, Mozartkade 1-17",
+ "heightMetres": 13,
+ "bagYear": 1926,
+ "galleryView": {
+  "theta": -0.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 10365 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, J. Gratama 1926), Mozartkade 1-17 with the garage rows by Mozartkade 12 and 15 (23 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 42 panden of the complex; the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in the brief and inventory (scripts/landmarks/gratama-mozartkade-brief.md, scripts/landmarks/gratama-mozartkade-inventory.json).",
+ "materialOverrides": {
+  "brick": "#534240",
+  "frame": "#ebe9e0",
+  "concrete": "#e6e4dc",
+  "ochre": "#9c5a3e",
+  "slate": "#4a4846",
+  "green": "#2c3430",
+  "glass": "#3b4448",
+  "dark": "#2a2826"
+ },
+ "attribution": {
+  "title": "Villa park by J. Gratama (1926, ordekaart object 10365, Apollobuurt): Mozartkade 1-17 with the garage rows by Mozartkade 12 and 15 (23 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): dark brick in two storeys with white-framed casements under small-paned top lights, a white sill course and a deep white boxed eaves round the rounded corners, steep pantile roofs with white wall dormers, bell gables under broad white bargeboards with a six-sided attic light, garage rows with white diamonds on the doors. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
