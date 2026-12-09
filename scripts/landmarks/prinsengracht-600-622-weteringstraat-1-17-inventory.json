@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-600-622-weteringstraat-1-17",
+ "pand": "0363100012167611",
+ "brief": "scripts/landmarks/prinsengracht-600-622-weteringstraat-1-17-brief.md",
+ "signature": [
+  "prinsen612_amsterdam_school_erker",
+  "prinsen600_monument_corner",
+  "wetering1_17_banded_townhouses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 29.3,
+   "centre": [4.889747, 52.362755],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02536",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen612_amsterdam_school_erker",
+     "kind": "window-shape",
+     "where": "Prinsengracht 612A-C wide brick wing & projecting bay (w01-13, w02-193)",
+     "approxSizeM": [29.3, 21.4],
+     "plan": "modelled",
+     "how": "tall 1920s brick canal wing with horizontal stone ground bands, wide stone-framed entrance portal, projecting 1st-floor oriel bay, and multi-tier sash arrays",
+     "seenIn": "recording_2025-06-16_04-42-37_02536"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 29.3,
+   "centre": [4.8897195, 52.3625985],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00466",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen612_rear_balcony_wing",
+     "kind": "balcony-ironwork",
+     "where": "Prinsengracht 612 courtyard south & east elevations (w02-193)",
+     "approxSizeM": [23.8, 21.0],
+     "plan": "modelled",
+     "how": "red-brick courtyard elevations with stone string courses, garage bay and upper multi-pane sash windows",
+     "seenIn": "recording_2025-07-14_05-25-22_00466"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 24.0,
+   "centre": [4.889241, 52.362441],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00347",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wetering1_17_banded_townhouses",
+     "kind": "other",
+     "where": "Weteringstraat 1-17 west street row (w03-283)",
+     "approxSizeM": [44.7, 14.3],
+     "plan": "modelled",
+     "how": "19th-c. brown-brick and painted townhouses along Weteringstraat with stone plinths, stoops, white door surrounds and cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00347"
+    }
+   ]
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 23.8,
+   "centre": [4.889401, 52.362709],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02545",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen600_monument_corner",
+     "kind": "other",
+     "where": "Prinsengracht 600-610 historic canal front (w04-103)",
+     "approxSizeM": [26.0, 14.1],
+     "plan": "modelled",
+     "how": "1888 monument corner house #600 beside white-painted #602-604 and brick/gable canal houses #606-610 with stoops and cornices",
+     "seenIn": "recording_2025-06-16_04-42-37_02545"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

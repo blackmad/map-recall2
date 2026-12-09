@@ -15330,6 +15330,186 @@
       "updatedAt": "2026-12-09T00:55:16.235Z",
       "version": "b00c23b732dc8372",
       "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-11-45": {
+      "updatedAt": "2026-12-09T01:06:58.166Z",
+      "version": "1655ac558a8c130c",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-11-45.lod1": {
+      "updatedAt": "2026-12-09T01:07:52.606Z",
+      "version": "1ec5c98ea88cde48",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-11-45.lod2": {
+      "updatedAt": "2026-12-09T01:06:02.766Z",
+      "version": "66e84ccd5762dbff",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-44-62": {
+      "updatedAt": "2026-12-09T00:56:51.112Z",
+      "version": "e78782abf7eaf51b",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-44-62.lod1": {
+      "updatedAt": "2026-12-09T00:56:53.728Z",
+      "version": "3ebd9f31f7295b9d",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-44-62.lod2": {
+      "updatedAt": "2026-12-09T00:56:54.267Z",
+      "version": "0bc0289e9859b31d",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10": {
+      "updatedAt": "2026-12-09T01:06:00.476Z",
+      "version": "ca8b495b6fb03fa5",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10.lod1": {
+      "updatedAt": "2026-12-09T01:06:02.457Z",
+      "version": "6ef0a6da6e44b2c2",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10.lod2": {
+      "updatedAt": "2026-12-09T01:06:03.052Z",
+      "version": "7c3b057af7b886ba",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-590": {
+      "updatedAt": "2026-12-09T01:13:26.891Z",
+      "version": "6ef9abfc44fc5a8d",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-590.lod1": {
+      "updatedAt": "2026-12-09T01:13:50.113Z",
+      "version": "60fa0e34ec282dad",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-590.lod2": {
+      "updatedAt": "2026-12-09T01:13:50.310Z",
+      "version": "1e41ed5bd674e038",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-592-598-weteringstraat-2-12": {
+      "updatedAt": "2026-12-09T01:11:38.926Z",
+      "version": "87eca33c813f8004",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-592-598-weteringstraat-2-12.lod1": {
+      "updatedAt": "2026-12-09T01:12:10.528Z",
+      "version": "60fc6b5168775670",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-592-598-weteringstraat-2-12.lod2": {
+      "updatedAt": "2026-12-09T01:12:10.853Z",
+      "version": "6d1501bd01784fa2",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-600-622-weteringstraat-1-17": {
+      "updatedAt": "2026-12-09T01:16:18.138Z",
+      "version": "31fe69c5f14c4843",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-624-644": {
+      "updatedAt": "2026-12-09T01:16:18.224Z",
+      "version": "3b0ace1f85b82540",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9": {
+      "updatedAt": "2026-12-09T00:54:06.454Z",
+      "version": "b95a19078f131ad4",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9.lod1": {
+      "updatedAt": "2026-12-09T00:54:11.224Z",
+      "version": "fe205e4e6b8aa18e",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9.lod2": {
+      "updatedAt": "2026-12-09T00:52:16.625Z",
+      "version": "f4059d2a86275db8",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16": {
+      "updatedAt": "2026-12-09T01:14:13.370Z",
+      "version": "78cca227daff64f3",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16.lod1": {
+      "updatedAt": "2026-12-09T01:14:15.044Z",
+      "version": "6a8f03538bd6aedd",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16.lod2": {
+      "updatedAt": "2026-12-09T01:14:15.257Z",
+      "version": "a85e4bf6591da7ed",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-41-63a": {
+      "updatedAt": "2026-12-09T01:07:50.975Z",
+      "version": "4cdd87ae37b0c5c8",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-41-63a.lod1": {
+      "updatedAt": "2026-12-09T01:07:52.649Z",
+      "version": "7d76ceeae7d59e82",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-41-63a.lod2": {
+      "updatedAt": "2026-12-09T01:07:52.982Z",
+      "version": "a2e99ab2fdbb82c3",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-65-75": {
+      "updatedAt": "2026-12-09T01:06:00.501Z",
+      "version": "b431d77e234c3240",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-65-75.lod1": {
+      "updatedAt": "2026-12-09T01:06:02.333Z",
+      "version": "7a335db55b3abcb3",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-65-75.lod2": {
+      "updatedAt": "2026-12-09T01:06:02.623Z",
+      "version": "bbc42ac93f469ec4",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-2-eerste-weteringdwarsstraat-55-107": {
+      "updatedAt": "2026-12-09T01:16:35.256Z",
+      "version": "9b066421190da024",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22": {
+      "updatedAt": "2026-12-09T00:56:50.947Z",
+      "version": "0d66ab7aba976c19",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22.lod1": {
+      "updatedAt": "2026-12-09T00:56:53.632Z",
+      "version": "80518f16b96db4d8",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22.lod2": {
+      "updatedAt": "2026-12-09T00:56:53.899Z",
+      "version": "f3d2253337eb8ec4",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42": {
+      "updatedAt": "2026-12-09T00:58:53.581Z",
+      "version": "e194e94db0492af0",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42.lod1": {
+      "updatedAt": "2026-12-09T00:58:55.202Z",
+      "version": "a14962b1ce8dcde5",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42.lod2": {
+      "updatedAt": "2026-12-09T00:58:55.375Z",
+      "version": "51bebf6975ef8920",
+      "dateSource": "asset-update"
     }
   }
 }

@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "id": "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10",
+ "pand": "0363100012176043",
+ "brief": "scripts/landmarks/eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10-brief.md",
+ "signature": [
+  "ewds64_68a_curved_1881_block",
+  "vijzelgracht4_8_historic_porch",
+  "vijzelgracht10c_corner_wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 25.9,
+   "centre": [4.8907985, 52.361595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00236",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds64_68a_curved_1881_block",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 64-70 north facade (w01-13)",
+     "approxSizeM": [39.2, 13.7],
+     "plan": "modelled",
+     "how": "1881 brown-brick row with arched/segmental ground openings, paired door surrounds, upper sashes, white cornice, and #70 lower townhouse",
+     "seenIn": "recording_2025-07-14_05-25-22_00236"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 25.9,
+   "centre": [4.890762, 52.36149],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00502",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht10c_corner_wing",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat south facades #64-68A & Vijzelgracht 10C (w02-193)",
+     "approxSizeM": [39.5, 13.7],
+     "plan": "modelled",
+     "how": "4-storey 1881 brown-brick block with white cornice and paired dark doors opposite #65-75 plus Vijzelgracht 10C south wing",
+     "seenIn": "recording_2025-07-14_05-25-22_00502"
+    }
+   ]
+  },
+  {
+   "tag": "w03-102",
+   "bearing": 102,
+   "lengthM": 12.1,
+   "centre": [4.8909655, 52.361517],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00229",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht4_8_historic_porch",
+     "kind": "canopy",
+     "where": "Vijzelgracht 4-10 east street front (w03-102)",
+     "approxSizeM": [27.1, 17.6],
+     "plan": "modelled",
+     "how": "historic 2-storey Vijzelgracht 4-8 brown-brick houses with charcoal plinth, 12-pane sashes and projecting white-framed entrance porch beside tall Vijzelgracht 10C corner",
+     "seenIn": "recording_2025-07-14_05-25-22_00229"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

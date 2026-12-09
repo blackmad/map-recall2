@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-592-598-weteringstraat-2-12",
+ "pand": "0363100012167609",
+ "brief": "scripts/landmarks/prinsengracht-592-598-weteringstraat-2-12-brief.md",
+ "signature": [
+  "prinsen596_598_charcoal_corner",
+  "wetering2_12_east_row",
+  "grills_hofje_courtyard_houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 25.6,
+   "centre": [4.8884405, 52.3621965],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00369",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "grills_hofje_courtyard_houses",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 29-31 inner hofje wing (w01-193)",
+     "approxSizeM": [30.4, 6.4],
+     "plan": "modelled",
+     "how": "2-storey brown-brick inner almshouse terrace with multipane sashes, dark doors and brick cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00369"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 21.5,
+   "centre": [4.889184, 52.3623595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00460",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wetering2_12_east_row",
+     "kind": "other",
+     "where": "Weteringstraat 2-12 east facade (w02-103, w05-283)",
+     "approxSizeM": [45.6, 15.9],
+     "plan": "modelled",
+     "how": "6 townhouses along Weteringstraat with tall multipane workshop shopfronts, raised stoops, white cornices and Prinsengracht 596-598 return",
+     "seenIn": "recording_2025-07-14_05-25-22_00460"
+    }
+   ]
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 12.9,
+   "centre": [4.889083, 52.3621715],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00337",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds47_wetering12_corner",
+     "kind": "canopy",
+     "where": "Eerste Weteringdwarsstraat 47 & Weteringstraat 12 south corner (w03-192, w04-13)",
+     "approxSizeM": [12.9, 11.7],
+     "plan": "modelled",
+     "how": "3-storey brown-brick corner with ground shop awning, tall multipane windows and white cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00337"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 12.3,
+   "centre": [4.889143, 52.3626465],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00349",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen596_598_charcoal_corner",
+     "kind": "relief",
+     "where": "Prinsengracht 592-598 north canal front (w04-13)",
+     "approxSizeM": [14.7, 14.8],
+     "plan": "modelled",
+     "how": "charcoal-brick #596-598 corner with white stone pedimented entrance portal and bracketed cornice beside pale-plinthed #592-594",
+     "seenIn": "recording_2025-07-14_05-25-22_00349"
+    }
+   ]
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 5.7,
+   "centre": [4.8889485, 52.362709],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00377",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen592_wetering_west_flank",
+     "kind": "other",
+     "where": "Prinsengracht 592 west flank (w05-283)",
+     "approxSizeM": [15.4, 10.3],
+     "plan": "modelled",
+     "how": "pale-plinthed brick west return with multipane workshop sashes and cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00377"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

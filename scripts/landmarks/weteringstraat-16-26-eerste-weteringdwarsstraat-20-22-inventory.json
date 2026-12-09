@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22",
+ "pand": "0363100012165001",
+ "brief": "scripts/landmarks/weteringstraat-16-26-eerste-weteringdwarsstraat-20-22-brief.md",
+ "signature": [
+  "twds29_garage_balconies",
+  "wetering16_18_curved_shopfront",
+  "wetering20_26_stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 24.6,
+   "centre": [4.8884605, 52.361571],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002979_pano_0004_000069",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds29_garage_balconies",
+     "kind": "balcony-ironwork",
+     "where": "Tweede Weteringdwarsstraat 29 south facade (w01-191)",
+     "approxSizeM": [24.6, 12.9],
+     "plan": "modelled",
+     "how": "grey concrete ground band with dark green garage doors and brown-brick upper bays with projecting brick balconies",
+     "seenIn": "TMX7316010203-002979_pano_0004_000069"
+    }
+   ]
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 14.8,
+   "centre": [4.888507, 52.3617185],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00368",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds20_22_front",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 20-22 north front (w02-11)",
+     "approxSizeM": [13.3, 13.4],
+     "plan": "modelled",
+     "how": "brown-brick townhouses with white-framed door #22, ground glazing and white multipane upper sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00368"
+    }
+   ]
+  },
+  {
+   "tag": "w03-101",
+   "bearing": 101,
+   "lengthM": 10.3,
+   "centre": [4.8886525, 52.3615955],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00333",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wetering20_26_stoops",
+     "kind": "other",
+     "where": "Weteringstraat 20-26 east front (w03-101)",
+     "approxSizeM": [18.0, 15.2],
+     "plan": "modelled",
+     "how": "charcoal and brown-brick street houses with raised entrance stoops, souterrain lights and white sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00333"
+    }
+   ]
+  },
+  {
+   "tag": "w04-101",
+   "bearing": 101,
+   "lengthM": 6.5,
+   "centre": [4.888605, 52.3616775],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00334",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wetering16_18_curved_shopfront",
+     "kind": "canopy",
+     "where": "Weteringstraat 16-18 east front (w04-101)",
+     "approxSizeM": [8.4, 8.6],
+     "plan": "modelled",
+     "how": "white-framed classical shopfront with pilasters and cornice beneath brown-brick upper storey",
+     "seenIn": "recording_2025-07-14_05-25-22_00334"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

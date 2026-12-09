@@ -13092,5 +13092,187 @@
       "triangles": 420,
       "cap": 420
     }
+  },
+  "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9": {
+    "sourceHash": "b95a19078f131ad4",
+    "buildVersion": 2,
+    "bytes": 64884,
+    "triangles": 3443,
+    "lod2": {
+      "sourceHash": "b95a19078f131ad4",
+      "buildVersion": 6,
+      "bytes": 13508,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22": {
+    "sourceHash": "0d66ab7aba976c19",
+    "buildVersion": 2,
+    "bytes": 60960,
+    "triangles": 3338,
+    "lod2": {
+      "sourceHash": "0d66ab7aba976c19",
+      "buildVersion": 6,
+      "bytes": 13348,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42": {
+    "sourceHash": "e194e94db0492af0",
+    "buildVersion": 2,
+    "bytes": 59576,
+    "triangles": 3402,
+    "lod2": {
+      "sourceHash": "e194e94db0492af0",
+      "buildVersion": 6,
+      "bytes": 12864,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "eerste-weteringdwarsstraat-44-62": {
+    "sourceHash": "e78782abf7eaf51b",
+    "buildVersion": 2,
+    "bytes": 50124,
+    "triangles": 2832,
+    "lod2": {
+      "sourceHash": "e78782abf7eaf51b",
+      "buildVersion": 6,
+      "bytes": 12716,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "tweede-weteringdwarsstraat-65-75": {
+    "sourceHash": "b431d77e234c3240",
+    "buildVersion": 2,
+    "bytes": 29556,
+    "triangles": 1341,
+    "lod2": {
+      "sourceHash": "b431d77e234c3240",
+      "buildVersion": 6,
+      "bytes": 12312,
+      "triangles": 416,
+      "cap": 420
+    }
+  },
+  "eerste-weteringdwarsstraat-11-45": {
+    "sourceHash": "1655ac558a8c130c",
+    "buildVersion": 2,
+    "bytes": 37048,
+    "triangles": 1751,
+    "lod2": {
+      "sourceHash": "1655ac558a8c130c",
+      "buildVersion": 6,
+      "bytes": 11564,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "tweede-weteringdwarsstraat-41-63a": {
+    "sourceHash": "4cdd87ae37b0c5c8",
+    "buildVersion": 2,
+    "bytes": 48112,
+    "triangles": 2573,
+    "lod2": {
+      "sourceHash": "4cdd87ae37b0c5c8",
+      "buildVersion": 6,
+      "bytes": 12736,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10": {
+    "sourceHash": "ca8b495b6fb03fa5",
+    "buildVersion": 2,
+    "bytes": 48820,
+    "triangles": 2612,
+    "lod2": {
+      "sourceHash": "ca8b495b6fb03fa5",
+      "buildVersion": 6,
+      "bytes": 12348,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "prinsengracht-572-590": {
+    "sourceHash": "6ef9abfc44fc5a8d",
+    "buildVersion": 2,
+    "bytes": 54892,
+    "triangles": 2861,
+    "lod2": {
+      "sourceHash": "6ef9abfc44fc5a8d",
+      "buildVersion": 6,
+      "bytes": 13168,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "prinsengracht-592-598-weteringstraat-2-12": {
+    "sourceHash": "87eca33c813f8004",
+    "buildVersion": 2,
+    "bytes": 57144,
+    "triangles": 3171,
+    "lod2": {
+      "sourceHash": "87eca33c813f8004",
+      "buildVersion": 6,
+      "bytes": 12944,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16": {
+    "sourceHash": "78cca227daff64f3",
+    "buildVersion": 2,
+    "bytes": 71004,
+    "triangles": 4001,
+    "lod2": {
+      "sourceHash": "78cca227daff64f3",
+      "buildVersion": 6,
+      "bytes": 14540,
+      "triangles": 413,
+      "cap": 420
+    }
+  },
+  "prinsengracht-600-622-weteringstraat-1-17": {
+    "sourceHash": "31fe69c5f14c4843",
+    "buildVersion": 2,
+    "bytes": 71384,
+    "triangles": 4204,
+    "lod2": {
+      "sourceHash": "31fe69c5f14c4843",
+      "buildVersion": 6,
+      "bytes": 12428,
+      "triangles": 417,
+      "cap": 420
+    }
+  },
+  "prinsengracht-624-644": {
+    "sourceHash": "3b0ace1f85b82540",
+    "buildVersion": 2,
+    "bytes": 42268,
+    "triangles": 1905,
+    "lod2": {
+      "sourceHash": "3b0ace1f85b82540",
+      "buildVersion": 6,
+      "bytes": 12312,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "vijzelgracht-2-eerste-weteringdwarsstraat-55-107": {
+    "sourceHash": "9b066421190da024",
+    "buildVersion": 2,
+    "bytes": 82516,
+    "triangles": 5383,
+    "lod2": {
+      "sourceHash": "9b066421190da024",
+      "buildVersion": 6,
+      "bytes": 13132,
+      "triangles": 413,
+      "cap": 420
+    }
   }
 }

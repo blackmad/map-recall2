@@ -1,0 +1,28 @@
+{
+ "id": "prinsengracht-572-590",
+ "name": "Prinsengracht 572-590",
+ "heightMetres": 17.1,
+ "bagYear": 1910,
+ "galleryView": {
+  "yawDeg": 29,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#644a41",
+  "red": "#7d4435",
+  "greyBrick": "#313337",
+  "stone": "#e6e0d3",
+  "concrete": "#92969a",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#402d24",
+  "ochre": "#8f4c39",
+  "slate": "#404347",
+  "copper": "#3b5c4d"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012177622, 0363100012177160, 0363100012177157, 0363100012177077, 0363100012177078, 0363100012177156, 0363100012177158, 0363100012170896, 0363100012177076, 0363100012171284; Gemeente Amsterdam panoramas (CC BY 4.0) & municipal register 205044 in scripts/landmarks/prinsengracht-572-590-brief.md & prinsengracht-572-590-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 572-590",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Gemeentelijk monument 205044"
+ }
+}

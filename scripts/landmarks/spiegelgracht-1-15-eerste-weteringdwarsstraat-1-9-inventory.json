@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9",
+ "pand": "0363100012177623",
+ "brief": "scripts/landmarks/spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9-brief.md",
+ "signature": [
+  "spiegel13_hoist_shutters",
+  "wds3_7_twin_neck_gables",
+  "pg568_cafe_heuvel_awning"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 31.2,
+   "centre": [4.887709, 52.362247],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00409",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegel13_hoist_shutters",
+     "kind": "other",
+     "where": "Spiegelgracht 13 central hoist bay (w01-299)",
+     "approxSizeM": [2.8, 7.5],
+     "plan": "modelled",
+     "how": "brown-brick loom-house facade with central hoist openings flanked by paired red-and-white hourglass shutters",
+     "seenIn": "recording_2025-07-14_05-25-22_00409"
+    },
+    {
+     "id": "spiegel5_15_shopfronts",
+     "kind": "canopy",
+     "where": "Spiegelgracht 5-15 ground-floor shopfronts and #11 neck gable",
+     "approxSizeM": [31.2, 12.0],
+     "plan": "modelled",
+     "how": "dark charcoal, red and stone shopfront frames with #11 white neck-gable trim and #15 corner shopfront",
+     "seenIn": "recording_2025-07-14_05-25-22_00409"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 25.7,
+   "centre": [4.88795, 52.362064],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00377",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wds3_7_twin_neck_gables",
+     "kind": "crest",
+     "where": "Eerste Weteringdwarsstraat 3-7 (w02-193 centre)",
+     "approxSizeM": [13.1, 12.8],
+     "plan": "modelled",
+     "how": "continuous white-pilastered dark glazed ground front beneath pointed gable and twin white-trimmed neck gables with hoist beams",
+     "seenIn": "recording_2025-07-14_05-25-22_00377"
+    },
+    {
+     "id": "wds1_9_corner_and_carriage",
+     "kind": "other",
+     "where": "Eerste Weteringdwarsstraat 1 oriel and #9 pointed-gable carriage house",
+     "approxSizeM": [12.5, 11.3],
+     "plan": "modelled",
+     "how": "stone-toned #1 bay with 2-storey projecting oriel and #9 brick carriage bay with white frame and pointed gable",
+     "seenIn": "recording_2025-07-14_05-25-22_00377"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 17.8,
+   "centre": [4.888163, 52.362117],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00371",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg570_east_courtyard_wing",
+     "kind": "other",
+     "where": "East alley/courtyard elevation of Prinsengracht 570 wing",
+     "approxSizeM": [17.8, 12.5],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked via defaultWeteringZone",
+     "seenIn": "recording_2025-07-14_05-25-22_00371"
+    }
+   ]
+  },
+  {
+   "tag": "w04-299",
+   "bearing": 299,
+   "lengthM": 14,
+   "centre": [4.8878685, 52.3624255],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00404",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegel1_3_shopfronts",
+     "kind": "canopy",
+     "where": "Spiegelgracht 1-3 west canal front",
+     "approxSizeM": [14.0, 17.3],
+     "plan": "modelled",
+     "how": "brown-brick #1 corner with green Cafe Heuvel canopy and paired white sashes beside #3 dark charcoal shopfront",
+     "seenIn": "recording_2025-07-14_05-25-22_00404"
+    }
+   ]
+  },
+  {
+   "tag": "w05-13",
+   "bearing": 13,
+   "lengthM": 11.2,
+   "centre": [4.888022, 52.362477],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00256",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pg568_cafe_heuvel_awning",
+     "kind": "canopy",
+     "where": "Prinsengracht 568-570 canal front",
+     "approxSizeM": [11.2, 17.2],
+     "plan": "modelled",
+     "how": "Prinsengracht 568 Cafe Heuvel green awning & gable dormer beside #570 timber arched shopfront & dormers",
+     "seenIn": "recording_2025-06-16_06-42-40_00256"
+    }
+   ]
+  },
+  {
+   "tag": "w06-29",
+   "bearing": 29,
+   "lengthM": 10.4,
+   "centre": [4.8878863, 52.3623476],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02512",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegel1_rear_north",
+     "kind": "other",
+     "where": "Prinsengracht 568 / Spiegelgracht 1 north-east corner face",
+     "approxSizeM": [10.4, 15.0],
+     "plan": "simplified",
+     "how": "courtyard/flank brickwork with zoned multipane sash windows where unblocked",
+     "seenIn": "recording_2025-06-16_04-42-37_02512"
+    }
+   ]
+  },
+  {
+   "tag": "w07-209",
+   "bearing": 209,
+   "lengthM": 10.4,
+   "centre": [4.8878868, 52.3623476],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00386",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegel3_courtyard_south",
+     "kind": "other",
+     "where": "Spiegelgracht 3-5 south/courtyard face",
+     "approxSizeM": [10.4, 12.0],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00386"
+    }
+   ]
+  },
+  {
+   "tag": "w08-191",
+   "bearing": 191,
+   "lengthM": 7.3,
+   "centre": [4.887709, 52.362098],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00380",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegel15_wds_gable",
+     "kind": "relief",
+     "where": "Spiegelgracht 15 south return onto Eerste Weteringdwarsstraat",
+     "approxSizeM": [7.3, 15.9],
+     "plan": "modelled",
+     "how": "brown-brick corner gable with stone-keystone twin doors, cross-windows, festoon band and white shopfront return",
+     "seenIn": "recording_2025-07-14_05-25-22_00380"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

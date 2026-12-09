@@ -958,6 +958,20 @@ import {buildNoorderstraat71115} from './noorderstraat-71-115-builder';
 import {buildNieuweLooiersdwarsstraat117NieuweLooiersstraat4551Noorderstraat5460} from './nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60-builder';
 import {buildNoorderstraat6292} from './noorderstraat-62-92-builder';
 import {buildReguliersgracht110124NieuweLooiersstraat5375} from './reguliersgracht-110-124-nieuwe-looiersstraat-53-75-builder';
+import {buildSpiegelgracht115EersteWeteringdwarsstraat19} from './spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9-builder';
+import {buildWeteringstraat1626EersteWeteringdwarsstraat2022} from './weteringstraat-16-26-eerste-weteringdwarsstraat-20-22-builder';
+import {buildWeteringstraat1927EersteWeteringdwarsstraat3042} from './weteringstraat-19-27-eerste-weteringdwarsstraat-30-42-builder';
+import {buildEersteWeteringdwarsstraat4462} from './eerste-weteringdwarsstraat-44-62-builder';
+import {buildTweedeWeteringdwarsstraat4163a} from './tweede-weteringdwarsstraat-41-63a-builder';
+import {buildEersteWeteringdwarsstraat6470Vijzelgracht410} from './eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10-builder';
+import {buildTweedeWeteringdwarsstraat6575} from './tweede-weteringdwarsstraat-65-75-builder';
+import {buildEersteWeteringdwarsstraat1145} from './eerste-weteringdwarsstraat-11-45-builder';
+import {buildPrinsengracht572590} from './prinsengracht-572-590-builder';
+import {buildPrinsengracht592598Weteringstraat212} from './prinsengracht-592-598-weteringstraat-2-12-builder';
+import {buildSpiegelgracht1925EersteWeteringdwarsstraat216} from './spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16-builder';
+import {buildPrinsengracht600622Weteringstraat117} from './prinsengracht-600-622-weteringstraat-1-17-builder';
+import {buildPrinsengracht624644} from './prinsengracht-624-644-builder';
+import {buildVijzelgracht2EersteWeteringdwarsstraat55107} from './vijzelgracht-2-eerste-weteringdwarsstraat-55-107-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2188,6 +2202,20 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60')buildNieuweLooiersdwarsstraat117NieuweLooiersstraat4551Noorderstraat5460(w,d,helpers);
     else if(id==='noorderstraat-62-92')buildNoorderstraat6292(w,d,helpers);
     else if(id==='reguliersgracht-110-124-nieuwe-looiersstraat-53-75')buildReguliersgracht110124NieuweLooiersstraat5375(w,d,helpers);
+    else if(id==='spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9')buildSpiegelgracht115EersteWeteringdwarsstraat19(w,d,helpers);
+    else if(id==='weteringstraat-16-26-eerste-weteringdwarsstraat-20-22')buildWeteringstraat1626EersteWeteringdwarsstraat2022(w,d,helpers);
+    else if(id==='weteringstraat-19-27-eerste-weteringdwarsstraat-30-42')buildWeteringstraat1927EersteWeteringdwarsstraat3042(w,d,helpers);
+    else if(id==='eerste-weteringdwarsstraat-44-62')buildEersteWeteringdwarsstraat4462(w,d,helpers);
+    else if(id==='tweede-weteringdwarsstraat-41-63a')buildTweedeWeteringdwarsstraat4163a(w,d,helpers);
+    else if(id==='eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10')buildEersteWeteringdwarsstraat6470Vijzelgracht410(w,d,helpers);
+    else if(id==='tweede-weteringdwarsstraat-65-75')buildTweedeWeteringdwarsstraat6575(w,d,helpers);
+    else if(id==='eerste-weteringdwarsstraat-11-45')buildEersteWeteringdwarsstraat1145(w,d,helpers);
+    else if(id==='prinsengracht-572-590')buildPrinsengracht572590(w,d,helpers);
+    else if(id==='prinsengracht-592-598-weteringstraat-2-12')buildPrinsengracht592598Weteringstraat212(w,d,helpers);
+    else if(id==='spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16')buildSpiegelgracht1925EersteWeteringdwarsstraat216(w,d,helpers);
+    else if(id==='prinsengracht-600-622-weteringstraat-1-17')buildPrinsengracht600622Weteringstraat117(w,d,helpers);
+    else if(id==='prinsengracht-624-644')buildPrinsengracht624644(w,d,helpers);
+    else if(id==='vijzelgracht-2-eerste-weteringdwarsstraat-55-107')buildVijzelgracht2EersteWeteringdwarsstraat55107(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-weteringdwarsstraat-41-63a",
+ "pand": "0363100012175830",
+ "brief": "scripts/landmarks/tweede-weteringdwarsstraat-41-63a-brief.md",
+ "signature": [
+  "twds47_57_garage_curve",
+  "twds45_peugeot_workshop",
+  "twds59_63a_lintel_porticos"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 57.1,
+   "centre": [4.8897675, 52.361416],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track21_Sphere_00014",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds47_57_garage_curve",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 47-57 curved red/ochre brick front (w01-191)",
+     "approxSizeM": [24.6, 11.7],
+     "plan": "modelled",
+     "how": "curved interwar red and ochre brick fronts with continuous stone window-band lintels and wide recessed ground garage entrance",
+     "seenIn": "b_20241203_1333_Track21_Sphere_00014"
+    }
+   ]
+  },
+  {
+   "tag": "w02-102",
+   "bearing": 102,
+   "lengthM": 17.1,
+   "centre": [4.890205, 52.361443],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00505",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds59_63a_lintel_porticos",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 59-63A & east return wall (w02-102)",
+     "approxSizeM": [16.3, 14.4],
+     "plan": "modelled",
+     "how": "4-storey brick townhouses with stone horizontal bands, 3-door recessed porticos, and east end return windows",
+     "seenIn": "recording_2025-07-14_05-25-22_00505"
+    }
+   ]
+  },
+  {
+   "tag": "w03-12",
+   "bearing": 12,
+   "lengthM": 8.3,
+   "centre": [4.8899205, 52.3615045],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00471",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds41_63a_courtyard_north",
+     "kind": "other",
+     "where": "North courtyard elevations (w03-12, w04-12, w05-12)",
+     "approxSizeM": [45.9, 13.8],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked via defaultWeteringZone",
+     "seenIn": "recording_2025-07-14_05-25-22_00471"
+    }
+   ]
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 8.2,
+   "centre": [4.8898113, 52.3615444],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00470",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds41_43_recessed_stoop",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 41-43 stoops & stone bands (w04-12)",
+     "approxSizeM": [16.2, 13.8],
+     "plan": "modelled",
+     "how": "brown-brick 4-storey fronts with white stone lintel bands and raised 3-door recessed portiek",
+     "seenIn": "recording_2025-07-14_05-25-22_00470"
+    }
+   ]
+  },
+  {
+   "tag": "w05-12",
+   "bearing": 12,
+   "lengthM": 8.1,
+   "centre": [4.890173, 52.3615255],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00475",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds55_57_ochre_bands",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 55-57 curved ochre front (w05-12)",
+     "approxSizeM": [8.2, 11.4],
+     "plan": "modelled",
+     "how": "ochre-brick upper bays over white-framed ground shop/door openings and curved stone cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00475"
+    }
+   ]
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 5.8,
+   "centre": [4.889989, 52.3615225],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00518",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds45_peugeot_workshop",
+     "kind": "sign",
+     "where": "Tweede Weteringdwarsstraat 45 garage front & Weteringstraat flank (w06-283)",
+     "approxSizeM": [8.2, 13.0],
+     "plan": "modelled",
+     "how": "dark charcoal-tiled garage plinth with wide blue-dark roller portal, side door, and brick upper bays plus Weteringstraat flank windows",
+     "seenIn": "recording_2025-07-14_05-25-22_00518"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

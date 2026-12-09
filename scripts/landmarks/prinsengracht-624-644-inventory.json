@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-624-644",
+ "pand": "0363100012167549",
+ "brief": "scripts/landmarks/prinsengracht-624-644-brief.md",
+ "signature": [
+  "prinsen624_644_canal_gables",
+  "prinsen634_white_canal_house",
+  "prinsen642_644_curved_corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 12.5,
+   "centre": [4.8907905, 52.362958],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02542",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen642_644_curved_corner",
+     "kind": "other",
+     "where": "Prinsengracht 642-644 curved canal corner & charcoal front (w01-13)",
+     "approxSizeM": [11.3, 14.3],
+     "plan": "modelled",
+     "how": "curved charcoal and pale-plinthed corner houses with raised stoops, white cornice and arched attic dormer",
+     "seenIn": "recording_2025-06-16_04-42-37_02542"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 12.5,
+   "centre": [4.890266, 52.3628505],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02548",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen624_644_canal_gables",
+     "kind": "other",
+     "where": "Prinsengracht 624-640 historic canal gable row (w02-103, w05-103, w07-102)",
+     "approxSizeM": [50.5, 14.2],
+     "plan": "modelled",
+     "how": "ten narrow 17th/18th-c. canal houses with raised stone stoops, souterrain half-basements, white gable coping trims and hoist beams",
+     "seenIn": "recording_2025-06-16_04-42-37_02548"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 11.0,
+   "centre": [4.890198, 52.3627915],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02537",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen624_626_banded_west",
+     "kind": "other",
+     "where": "Prinsengracht 624-626 red-brick stone-banded west flank (w03-283, w04-283)",
+     "approxSizeM": [11.1, 9.1],
+     "plan": "modelled",
+     "how": "red-brick canal corner flank with horizontal stone bands and multipane sash bays",
+     "seenIn": "recording_2025-06-16_04-42-37_02537"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 8.3,
+   "centre": [4.890211, 52.3627805],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02537",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen624_west_alley",
+     "kind": "other",
+     "where": "West alley elevation #624 (w04-283)",
+     "approxSizeM": [8.3, 9.1],
+     "plan": "simplified",
+     "how": "brick alley flank with zoned multipane sash windows",
+     "seenIn": "recording_2025-06-16_04-42-37_02537"
+    }
+   ]
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 6.6,
+   "centre": [4.8905685, 52.3628355],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02548",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen634_white_canal_house",
+     "kind": "other",
+     "where": "Prinsengracht 634 painted white canal facade (w05-103, w06-283)",
+     "approxSizeM": [4.3, 13.3],
+     "plan": "modelled",
+     "how": "white-painted canal house with tall 6-pane sashes, raised stoop and neck-gable trim beside darker brick neighbours",
+     "seenIn": "recording_2025-06-16_04-42-37_02548"
+    }
+   ]
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 6.5,
+   "centre": [4.8907905, 52.362903],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02539",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen644_east_flank",
+     "kind": "other",
+     "where": "Prinsengracht 644 east passage flank (w06-283, w07-102)",
+     "approxSizeM": [8.3, 10.5],
+     "plan": "modelled",
+     "how": "brown-brick passage wall with sash openings and stone cornice",
+     "seenIn": "recording_2025-06-16_04-42-37_02539"
+    }
+   ]
+  },
+  {
+   "tag": "w07-102",
+   "bearing": 102,
+   "lengthM": 6.1,
+   "centre": [4.890497, 52.362835],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02548",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen628_632_stoops",
+     "kind": "other",
+     "where": "Prinsengracht 628-632 historic stoops & surrounds (w07-102)",
+     "approxSizeM": [12.5, 13.7],
+     "plan": "modelled",
+     "how": "raised stone stoops with white door portals and souterrain openings",
+     "seenIn": "recording_2025-06-16_04-42-37_02548"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

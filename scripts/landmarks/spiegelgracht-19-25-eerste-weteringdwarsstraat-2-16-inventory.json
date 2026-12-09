@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16",
+ "pand": "0363100012177618",
+ "brief": "scripts/landmarks/spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16-brief.md",
+ "signature": [
+  "ewds2_16_curved_workshops",
+  "spiegelgracht19_25_gallery_shops",
+  "spiegelgracht25_striped_awning"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 46.5,
+   "centre": [4.8878725, 52.3621075],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000020_pano_0006_000278",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ewds2_16_curved_workshops",
+     "kind": "window-shape",
+     "where": "Eerste Weteringdwarsstraat 2-16 curved north workshop block (w01-13)",
+     "approxSizeM": [49.3, 10.8],
+     "plan": "modelled",
+     "how": "1930 curved red-brown brick block with dark multi-pane garage/workshop bays topped by continuous white transom lintel strip and upper workshop windows",
+     "seenIn": "TMX7316060226-000020_pano_0006_000278"
+    }
+   ]
+  },
+  {
+   "tag": "w02-191",
+   "bearing": 191,
+   "lengthM": 30.6,
+   "centre": [4.8876605, 52.3618605],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00560",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds3_21_south_row",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 3-21 south terrace (w02-191, w04-191)",
+     "approxSizeM": [65.0, 13.2],
+     "plan": "modelled",
+     "how": "continuous brown-brick south street row with multipane ground and upper sashes, dark doors and stone cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00560"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 20.0,
+   "centre": [4.8874395, 52.3620755],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00434",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegelgracht19_25_gallery_shops",
+     "kind": "canopy",
+     "where": "Spiegelgracht 21-25 curved antique/gallery shopfronts (w03-283)",
+     "approxSizeM": [29.1, 18.6],
+     "plan": "modelled",
+     "how": "walnut timber gallery shopfront with canopy on #21, white stone REFLEX shopfront with entrance bay on #23-25, and tall brick upper storeys",
+     "seenIn": "recording_2025-07-14_05-25-22_00434"
+    }
+   ]
+  },
+  {
+   "tag": "w04-191",
+   "bearing": 191,
+   "lengthM": 18.9,
+   "centre": [4.8880225, 52.361851],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track26_Sphere_00013",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "twds7_21_lower_front",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 7-21 east return (w04-191)",
+     "approxSizeM": [24.0, 12.3],
+     "plan": "modelled",
+     "how": "brown-brick two- and three-storey houses with white window surrounds and cornices",
+     "seenIn": "b_20241203_1333_Track26_Sphere_00013"
+    }
+   ]
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 11.8,
+   "centre": [4.8873275, 52.3620195],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00429",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegelgracht25_striped_awning",
+     "kind": "canopy",
+     "where": "Tweede Weteringdwarsstraat 3 corner stoop & awning (w05-283)",
+     "approxSizeM": [10.7, 12.8],
+     "plan": "modelled",
+     "how": "Spiegelgracht/Tweede Weteringdwarsstraat corner brick front with projecting red shop awning, stoop and dark entry door",
+     "seenIn": "recording_2025-07-14_05-25-22_00429"
+    }
+   ]
+  },
+  {
+   "tag": "w06-101",
+   "bearing": 101,
+   "lengthM": 7.8,
+   "centre": [4.888176, 52.362052],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00364",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wetering_east_workshops",
+     "kind": "other",
+     "where": "Weteringstraat east end return (w06-101)",
+     "approxSizeM": [38.0, 16.3],
+     "plan": "modelled",
+     "how": "brown-brick east return bays along Weteringstraat with tall multi-pane sashes, doors and cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00364"
+    }
+   ]
+  },
+  {
+   "tag": "w07-283",
+   "bearing": 283,
+   "lengthM": 7.7,
+   "centre": [4.887373, 52.3621115],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00431",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegelgracht19_gallery_del",
+     "kind": "sign",
+     "where": "Spiegelgracht 19 black/glazed gallery facade (w07-283)",
+     "approxSizeM": [12.8, 17.1],
+     "plan": "modelled",
+     "how": "dark charcoal glazed gallery ground shopfront beneath tall brick upper storeys",
+     "seenIn": "recording_2025-07-14_05-25-22_00431"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

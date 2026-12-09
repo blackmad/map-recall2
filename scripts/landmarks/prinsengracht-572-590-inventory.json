@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-572-590",
+ "pand": "0363100012177622",
+ "brief": "scripts/landmarks/prinsengracht-572-590-brief.md",
+ "signature": [
+  "prinsen572_erker_pediment",
+  "prinsen586_oriel_awning",
+  "prinsen574_590_canal_houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 16.0,
+   "centre": [4.8881165, 52.362629],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02512",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen572_erker_pediment",
+     "kind": "window-shape",
+     "where": "Prinsengracht 572 canal front & Spiegelgracht flank (w01-283, w06-283)",
+     "approxSizeM": [28.2, 16.1],
+     "plan": "modelled",
+     "how": "1913 monument house with wooden projecting 1st-floor oriel bay (erker), classical triangular pediment trim, and Spiegelgracht flank gallery windows",
+     "seenIn": "recording_2025-06-16_04-42-37_02512"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 14.8,
+   "centre": [4.888685, 52.362787],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02524",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen590_charcoal_east",
+     "kind": "other",
+     "where": "Prinsengracht 590 charcoal corner & east flank (w02-103, w05-103, w07-103)",
+     "approxSizeM": [18.4, 15.8],
+     "plan": "modelled",
+     "how": "charcoal-brick canal corner and east alley flank with dark ground shopfront, white door surround, and upper multipane sashes",
+     "seenIn": "recording_2025-06-16_04-42-37_02524"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 14.7,
+   "centre": [4.888597, 52.3628345],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02518",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen574_590_canal_houses",
+     "kind": "other",
+     "where": "Prinsengracht 574-590 canal row (w03-13)",
+     "approxSizeM": [49.9, 17.1],
+     "plan": "modelled",
+     "how": "10 contiguous canal houses combining brick/red/charcoal facades, white cornices, gable trims with hoist beams, and stoops",
+     "seenIn": "recording_2025-06-16_04-42-37_02518"
+    }
+   ]
+  },
+  {
+   "tag": "w04-194",
+   "bearing": 194,
+   "lengthM": 6.8,
+   "centre": [4.8881425, 52.3625205],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen572_590_courtyard_south",
+     "kind": "other",
+     "where": "Rear courtyard wings (w04-194)",
+     "approxSizeM": [45.0, 12.0],
+     "plan": "simplified",
+     "how": "inferred courtyard brickwork with zoned multipane sash openings where unblocked via defaultWeteringZone",
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 6.5,
+   "centre": [4.8888105, 52.3628535],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02525",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen590_portal_cornice",
+     "kind": "relief",
+     "where": "Prinsengracht 590/588 white surrounds & cornices (w05-103)",
+     "approxSizeM": [8.5, 12.1],
+     "plan": "modelled",
+     "how": "white stone door surrounds, stoops and projecting bracketed cornices on the east canal bays",
+     "seenIn": "recording_2025-06-16_04-42-37_02525"
+    }
+   ]
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 5.1,
+   "centre": [4.888055, 52.362683],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track08_Sphere_00079",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen586_oriel_awning",
+     "kind": "canopy",
+     "where": "Prinsengracht 586 red-brick facade with wooden bay & awning (w06-283)",
+     "approxSizeM": [4.3, 10.3],
+     "plan": "modelled",
+     "how": "red-brick gallery front with white wooden projecting first-floor bay window and red ground awning",
+     "seenIn": "b_20241203_0939_Track08_Sphere_00079"
+    }
+   ]
+  },
+  {
+   "tag": "w07-103",
+   "bearing": 103,
+   "lengthM": 5.0,
+   "centre": [4.8886415, 52.3627565],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track08_Sphere_00090",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen586_590_alley_return",
+     "kind": "other",
+     "where": "East return bays near #590 (w07-103)",
+     "approxSizeM": [5.0, 12.2],
+     "plan": "modelled",
+     "how": "charcoal brickwork and zoned white multipane sashes on the east return walls",
+     "seenIn": "b_20241203_0939_Track08_Sphere_00090"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
