@@ -254061,7 +254061,7 @@
       },
       "bagYear": 1817,
       "materialOverrides": {
-        "brick": "#624b41",
+        "brick": "#74493c",
         "red": "#7c2e2e",
         "greyBrick": "#2d2f31",
         "stone": "#dad8cf",
@@ -254070,7 +254070,8 @@
         "dark": "#212224",
         "bronze": "#463226",
         "ochre": "#8a4737",
-        "slate": "#46484b"
+        "slate": "#46484b",
+        "pink": "#1f2124"
       },
       "attribution": {
         "title": "Kloveniersburgwal 117-143",
@@ -254760,14 +254761,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.185455322265625,
+          -19.391294479370117,
           0,
-          -16.097999572753906
+          -16.11849021911621
         ],
         "max": [
           21.942277908325195,
-          18.152000427246094,
-          11.31352710723877
+          18.58209228515625,
+          11.190872192382812
         ]
       },
       "placement": {
@@ -254781,25 +254782,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 41.12773323059082,
-        "heightMetres": 18.152000427246094,
-        "depthMetres": 27.411526679992676,
-        "depthCoverage": 0.6751607556648442
+        "widthMetres": 41.33357238769531,
+        "heightMetres": 18.58209228515625,
+        "depthMetres": 27.309362411499023,
+        "depthCoverage": 0.6726443943718972
       },
-      "triangles": 5842,
-      "bytes": 95568,
+      "triangles": 8233,
+      "bytes": 126900,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "002a35a990581604",
+        "sourceHash": "53260115ea482caf",
         "buildVersion": 2,
-        "bytes": 48928,
-        "triangles": 2316
+        "bytes": 53040,
+        "triangles": 2700
       },
       "lod2": {
-        "sourceHash": "002a35a990581604",
+        "sourceHash": "53260115ea482caf",
         "buildVersion": 6,
-        "bytes": 17168,
-        "triangles": 598,
+        "bytes": 15820,
+        "triangles": 600,
         "cap": 600
       }
     },

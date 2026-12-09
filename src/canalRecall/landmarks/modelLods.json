@@ -9577,15 +9577,15 @@
   }
  },
  "kloveniersburgwal-117-143": {
-  "sourceHash": "002a35a990581604",
+  "sourceHash": "53260115ea482caf",
   "buildVersion": 2,
-  "bytes": 48928,
-  "triangles": 2316,
+  "bytes": 53040,
+  "triangles": 2700,
   "lod2": {
-   "sourceHash": "002a35a990581604",
+   "sourceHash": "53260115ea482caf",
    "buildVersion": 6,
-   "bytes": 17168,
-   "triangles": 598,
+   "bytes": 15820,
+   "triangles": 600,
    "cap": 600
   }
  },

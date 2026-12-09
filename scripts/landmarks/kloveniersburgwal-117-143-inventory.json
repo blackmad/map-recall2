@@ -27,10 +27,13 @@
      "id": "klo_black_brick_canal_cornices",
      "kind": "relief",
      "where": "Kloveniersburgwal quay three black-brick townhouses (f ~13.4m, s -10.4..5.9)",
-     "approxSizeM": [16.3, 16.2],
+     "approxSizeM": [
+      16.3,
+      16.2
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-03_03-29-47_03499",
-     "how": "charcoal greyBrick facades with projecting white timber dentil and carved console cornices, loft shutter dormer, and white arched stoep portals"
+     "how": "four canal houses laid out from one rectified 24.6 m crop of the builder chord (recording_2025-07-03_03-29-47_03498): bays, storeys, raised ground floors, door surrounds, attic hatch with open shutters, balconettes; white console/dentil cornices at each house eaves"
     }
    ]
   },
@@ -51,10 +54,25 @@
      "id": "klo_staalstraat_twin_bell_gables",
      "kind": "relief",
      "where": "Staalstraat south frontage (s 3.3..12.9)",
-     "approxSizeM": [9.6, 10.5],
+     "approxSizeM": [
+      9.6,
+      10.5
+     ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002973_pano_0000_000251",
-     "how": "twin black-brick bell gables crowned with scrolled white sandstone volutes and curved pediments above shopfront and Mario Smartshop red fascia"
+     "how": "two bays and a gable light per house from the 2023 rectified Staalstraat crop; bell outline over 3DBAG flat 9.9/10.0 m wall tops as neck-gable kit solids (wide neck, white cornice, segmental cap); the volute scrolls are not drawn"
+    },
+    {
+     "id": "klo_staalstraat_neck_gable",
+     "kind": "other",
+     "where": "red-brown brick neck gable with segmental cap over a glazed first-floor band and shop (Staalstraat)",
+     "approxSizeM": [
+      4.1,
+      19.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002973_pano_0000_000249",
+     "how": "two bays, gable light, glazed first-floor band and shop from the rectified 2023 crop; neck gable (neck-gable kit) over 3DBAG 14.6 m wall top to 18.5 m"
     }
    ]
   },
@@ -75,10 +93,13 @@
      "id": "klo_cafe_de_doelen_corner",
      "kind": "canopy",
      "where": "Kloveniersburgwal SW corner house Cafe de Doelen (s 6.6..13.7)",
-     "approxSizeM": [7.1, 18.1],
+     "approxSizeM": [
+      7.1,
+      18.1
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-03_03-29-47_03481",
-     "how": "red-brown brick upper storeys with sandstone keystones and bracketed white cornice over grey concrete stone pub shopfront and burgundy Cafe de Doelen awning"
+     "how": "four bays on three storeys, stone keystones, string courses, grey stone shop base with two shop windows and door, burgundy awning, console cornice; brick #74493c"
     }
    ]
   },
@@ -99,10 +120,13 @@
      "id": "klo_staalstraat_charcoal_console",
      "kind": "relief",
      "where": "Staalstraat townhouse at (-3.9, 8.9)",
-     "approxSizeM": [7.5, 13.0],
+     "approxSizeM": [
+      7.5,
+      13.0
+     ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002973_pano_0000_000248",
-     "how": "charcoal greyBrick facade with arched white door pediment, carved white console cornice and arched dormer with projecting hoist beam"
+     "how": "three bays from the 2023 crop, door under an arched white hood, console frieze, round-headed white dormer on the roof"
     }
    ]
   },
@@ -123,10 +147,13 @@
      "id": "klo_staalkade_blind_diamond_bays",
      "kind": "relief",
      "where": "SW corner cafe return facing Staalstraat",
-     "approxSizeM": [7.0, 18.1],
-     "plan": "modelled",
+     "approxSizeM": [
+      7.0,
+      18.1
+     ],
+     "plan": "simplified",
      "seenIn": "TMX7316010203-002973_pano_0000_000246",
-     "how": "red-brown brick with grey stone pub bays, blind brick diamond lozenge panels, burgundy awning strip and white bracketed cornice"
+     "how": "the cafe return run on to the corner pier: three bays on three storeys, two shop windows under the awning, console cornice; the blind lozenge panels were not seen on the 2023 crop and are not drawn"
     }
    ]
   },
@@ -147,7 +174,10 @@
      "id": "klo_courtyard_plaster_wing",
      "kind": "other",
      "where": "SE inner courtyard rear wing",
-     "approxSizeM": [5.6, 11.9],
+     "approxSizeM": [
+      5.6,
+      11.9
+     ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-003017_pano_0000_000136",
      "how": "smooth cream plaster upper wall over low charcoal base with tidy square window"
@@ -171,7 +201,10 @@
      "id": "klo_ne_low_brick_wing",
      "kind": "other",
      "where": "low NW pavilion extension (s -17.0..-12.3)",
-     "approxSizeM": [4.6, 4.1],
+     "approxSizeM": [
+      4.6,
+      4.1
+     ],
      "plan": "simplified",
      "seenIn": "recording_2025-07-03_03-29-47_03502",
      "how": "charcoal lower plinth under white fascia band and warm brick upper strip with sash window"

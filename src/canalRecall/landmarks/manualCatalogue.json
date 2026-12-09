@@ -220055,7 +220055,7 @@
   },
   "bagYear": 1817,
   "materialOverrides": {
-   "brick": "#624b41",
+   "brick": "#74493c",
    "red": "#7c2e2e",
    "greyBrick": "#2d2f31",
    "stone": "#dad8cf",
@@ -220064,7 +220064,8 @@
    "dark": "#212224",
    "bronze": "#463226",
    "ochre": "#8a4737",
-   "slate": "#46484b"
+   "slate": "#46484b",
+   "pink": "#1f2124"
   },
   "attribution": {
    "title": "Kloveniersburgwal 117-143",
@@ -220750,9 +220751,7 @@
      ]
     ]
    ]
-  },
-  "status": "held",
-  "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding."
+  }
  },
  {
   "id": "geldersekade-2-16",
