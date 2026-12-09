@@ -3,6 +3,23 @@
   "notes": [
     {
         "date": "2026-12-09",
+        "title": "Shopfront cards in 3D",
+        "text": "The shopfront gallery's cards now show each shopfront in 3D, with its interior, sign and doorway as in the 3D Preview, instead of the old flat drawing.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-09-shopfront-cards-3d-before.jpg",
+                "alt": "The shopfront gallery with flat drawings of the Albert Heijn, Kruidvat and Etos fronts",
+                "caption": "Before"
+            },
+            {
+                "src": "whats-new/2026-12-09-shopfront-cards-3d-after.jpg",
+                "alt": "The same cards showing each shopfront in 3D with its interior, sign and doorway",
+                "caption": "After"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-09",
         "title": "Lammers' row on the Amstel",
         "text": "Th.J. Lammers' 1922 row along the Amsteldijk now stands as built: 200 m of yellow-ochre brick over a red ground floor, alternating brick stairs with stacked balconies and pairs of bay windows, with red corner houses at each end.",
         "where": [

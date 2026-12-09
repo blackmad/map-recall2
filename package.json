@@ -287,6 +287,7 @@
     "test:bgt-plazas": "tsx scripts/routing/check-bgt-plazas.ts",
     "test:glass-parts": "node --import tsx --test src/canalRecall/glassParts.test.ts src/canalRecall/pavilionFronts.test.ts",
     "test:building-nesting": "node --import tsx --test src/canalRecall/buildingNesting.test.ts",
+    "shopfronts:thumbs3d": "tsx scripts/retail-ground/shopfront-thumbs-3d.ts --out=$HOME/Code/map-recall2-screenshots/ui/shopfronts/3d",
     "test:shopfronts": "tsx scripts/check-shopfronts.ts",
     "build:shopfronts": "tsx scripts/build-shopfronts.ts",
     "test:facade-extras": "tsx scripts/check-facade-extras.ts",

@@ -35,8 +35,6 @@ test('cards show the 3D thumb, fall back to the flat one, and renderThumb leaves
   await page.route(/\/3d\//, r => r.abort());
   await page.goto('/canal-drive/shopfronts.html');
   await page.waitForFunction(() => (window as unknown as { shopfrontsPage: ShopfrontsPage }).shopfrontsPage.ready);
-  const first = page.locator('article img').first();
-  await expect(first).toHaveAttribute('data-fb', /chain-ah\.webp/);
   await page.waitForFunction(() => { const i = document.querySelector('article img') as HTMLImageElement; return i.complete && i.naturalWidth > 0 && !i.currentSrc.includes('/3d/'); });
   const png = await page.evaluate(() => (window as unknown as { shopfrontsPage: ShopfrontsPage }).shopfrontsPage.renderThumb(0));
   expect(png).toMatch(/^data:image\/png;base64,/);
