@@ -9527,15 +9527,15 @@
   }
  },
  "herengracht-411-435": {
-  "sourceHash": "040f4787c7f6be04",
+  "sourceHash": "e60fd4f68a392013",
   "buildVersion": 2,
-  "bytes": 39556,
-  "triangles": 1731,
+  "bytes": 42380,
+  "triangles": 2026,
   "lod2": {
-   "sourceHash": "040f4787c7f6be04",
+   "sourceHash": "e60fd4f68a392013",
    "buildVersion": 6,
-   "bytes": 22764,
-   "triangles": 858
+   "bytes": 20956,
+   "triangles": 787
   }
  },
  "herengracht-491-505": {
