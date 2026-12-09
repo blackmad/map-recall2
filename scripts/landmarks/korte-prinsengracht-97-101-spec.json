@@ -1,0 +1,14 @@
+{
+ "id": "korte-prinsengracht-97-101",
+ "name": "Korte Prinsengracht 97-101",
+ "heightMetres": 18,
+ "galleryView": {"yawDeg": 300, "pitchDeg": 14},
+ "bagYear": 1749,
+ "surveyedSource": "BAG pand 0363100012176196 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "pand 0363100012176196 Korte Prinsengracht 99; 0363100012176194 Korte Prinsengracht 97; 0363100012176195 Korte Prinsengracht 101A-G (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 4697 (KP 99), 4696 (KP 97); gemeentelijk monument 204030 (KP 101)"
+ },
+ "materialOverrides": {"brick": "#4e3830", "greyBrick": "#5b4d45", "red": "#683e33", "stone": "#e6e2d6", "concrete": "#8e8b85", "frame": "#e8e4da", "dark": "#222528", "green": "#2c4438", "slate": "#45474a", "copper": "#8c4632"},
+ "attribution": {"title": "Korte Prinsengracht 97-101", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 4696, 4697, gemeentelijk monument 204030"}
+}

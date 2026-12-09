@@ -290439,6 +290439,504 @@
         "triangles": 479,
         "cap": 480
       }
+    },
+    "brouwersgracht-158-160": {
+      "id": "brouwersgracht-158-160",
+      "name": "Brouwersgracht 158-160",
+      "modelUrl": "./models/brouwersgracht-158-160.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176124",
+        "NL.IMBAG.Pand.0363100012176202",
+        "NL.IMBAG.Pand.0363100012176096"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88894534,
+          52.38062526
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 26.1,
+        "widthMetres": 28.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88894534,
+          52.38062526
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012176124 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 20,
+      "galleryView": {
+        "yawDeg": 255,
+        "pitchDeg": 14
+      },
+      "bagYear": 1772,
+      "materialOverrides": {
+        "brick": "#6c4636",
+        "greyBrick": "#3f4144",
+        "red": "#5c3a2e",
+        "ochre": "#b39563",
+        "stone": "#e8e4da",
+        "concrete": "#8e8b85",
+        "frame": "#e8e4da",
+        "dark": "#222528",
+        "green": "#27302b",
+        "slate": "#45474a",
+        "copper": "#8c4632"
+      },
+      "attribution": {
+        "title": "Brouwersgracht 158-160",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 4698, gemeentelijk monument 211001"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.889081,
+                52.3806475
+              ],
+              [
+                4.8889635,
+                52.3806884
+              ],
+              [
+                4.8889512,
+                52.3806753
+              ],
+              [
+                4.8889395,
+                52.3806627
+              ],
+              [
+                4.8888394,
+                52.3805551
+              ],
+              [
+                4.8888974,
+                52.3805226
+              ],
+              [
+                4.889081,
+                52.3806475
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8891543,
+                52.380622
+              ],
+              [
+                4.889081,
+                52.3806475
+              ],
+              [
+                4.8888974,
+                52.3805226
+              ],
+              [
+                4.8889567,
+                52.3804877
+              ],
+              [
+                4.8889578,
+                52.3804884
+              ],
+              [
+                4.889058,
+                52.3805566
+              ],
+              [
+                4.8890728,
+                52.3805484
+              ],
+              [
+                4.8891021,
+                52.3805683
+              ],
+              [
+                4.8890873,
+                52.3805765
+              ],
+              [
+                4.8891543,
+                52.380622
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8892301,
+                52.3805979
+              ],
+              [
+                4.8892584,
+                52.3806172
+              ],
+              [
+                4.8891969,
+                52.3806511
+              ],
+              [
+                4.8891543,
+                52.380622
+              ],
+              [
+                4.8890873,
+                52.3805765
+              ],
+              [
+                4.8891021,
+                52.3805683
+              ],
+              [
+                4.8890728,
+                52.3805484
+              ],
+              [
+                4.889058,
+                52.3805566
+              ],
+              [
+                4.8889578,
+                52.3804884
+              ],
+              [
+                4.8890189,
+                52.3804543
+              ],
+              [
+                4.8890195,
+                52.3804547
+              ],
+              [
+                4.8892301,
+                52.3805979
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.521127700805664,
+          -1.4305114426349519e-8,
+          -7.170840263366699
+        ],
+        "max": [
+          21.370100021362305,
+          19.899999618530273,
+          19.55483627319336
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88894534,
+          52.38062526
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 28.89122772216797,
+        "heightMetres": 19.89999963283539,
+        "depthMetres": 26.72567653656006,
+        "depthCoverage": 0.9344642145650369
+      },
+      "triangles": 5672,
+      "bytes": 97832,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2c996878fe68c49a",
+        "buildVersion": 2,
+        "bytes": 39780,
+        "triangles": 1552
+      },
+      "lod2": {
+        "sourceHash": "2c996878fe68c49a",
+        "buildVersion": 6,
+        "bytes": 14576,
+        "triangles": 500,
+        "cap": 500
+      }
+    },
+    "korte-prinsengracht-97-101": {
+      "id": "korte-prinsengracht-97-101",
+      "name": "Korte Prinsengracht 97-101",
+      "modelUrl": "./models/korte-prinsengracht-97-101.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176196",
+        "NL.IMBAG.Pand.0363100012176194",
+        "NL.IMBAG.Pand.0363100012176195"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88908534,
+          52.38074185
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24.3,
+        "widthMetres": 28.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.88908534,
+          52.38074185
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012176196 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 14
+      },
+      "bagYear": 1749,
+      "materialOverrides": {
+        "brick": "#4e3830",
+        "greyBrick": "#5b4d45",
+        "red": "#683e33",
+        "stone": "#e6e2d6",
+        "concrete": "#8e8b85",
+        "frame": "#e8e4da",
+        "dark": "#222528",
+        "green": "#2c4438",
+        "slate": "#45474a",
+        "copper": "#8c4632"
+      },
+      "attribution": {
+        "title": "Korte Prinsengracht 97-101",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 4696, 4697, gemeentelijk monument 204030"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8890584,
+                52.3807916
+              ],
+              [
+                4.8890427,
+                52.3807971
+              ],
+              [
+                4.8890281,
+                52.3807815
+              ],
+              [
+                4.8890438,
+                52.380776
+              ],
+              [
+                4.8890357,
+                52.3807674
+              ],
+              [
+                4.8890195,
+                52.38075
+              ],
+              [
+                4.889011,
+                52.380741
+              ],
+              [
+                4.8890074,
+                52.3807371
+              ],
+              [
+                4.8891222,
+                52.3806972
+              ],
+              [
+                4.8891519,
+                52.3806869
+              ],
+              [
+                4.8892165,
+                52.3806644
+              ],
+              [
+                4.8892867,
+                52.3807122
+              ],
+              [
+                4.8890584,
+                52.3807916
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8890994,
+                52.3808352
+              ],
+              [
+                4.8890666,
+                52.3808002
+              ],
+              [
+                4.8890584,
+                52.3807916
+              ],
+              [
+                4.8892867,
+                52.3807122
+              ],
+              [
+                4.889313,
+                52.38073
+              ],
+              [
+                4.889343,
+                52.3807505
+              ],
+              [
+                4.8890994,
+                52.3808352
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8891519,
+                52.3806869
+              ],
+              [
+                4.8891227,
+                52.3806554
+              ],
+              [
+                4.889093,
+                52.3806657
+              ],
+              [
+                4.8891222,
+                52.3806972
+              ],
+              [
+                4.8890074,
+                52.3807371
+              ],
+              [
+                4.8890034,
+                52.3807328
+              ],
+              [
+                4.8889935,
+                52.3807223
+              ],
+              [
+                4.8889769,
+                52.3807045
+              ],
+              [
+                4.8889622,
+                52.3806889
+              ],
+              [
+                4.8889635,
+                52.3806884
+              ],
+              [
+                4.889081,
+                52.3806475
+              ],
+              [
+                4.8891543,
+                52.380622
+              ],
+              [
+                4.8891969,
+                52.3806511
+              ],
+              [
+                4.8892584,
+                52.3806172
+              ],
+              [
+                4.8892723,
+                52.3806267
+              ],
+              [
+                4.8893745,
+                52.3806961
+              ],
+              [
+                4.889313,
+                52.38073
+              ],
+              [
+                4.8892867,
+                52.3807122
+              ],
+              [
+                4.8892165,
+                52.3806644
+              ],
+              [
+                4.8891519,
+                52.3806869
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.774667739868164,
+          0,
+          -10.606588363647461
+        ],
+        "max": [
+          19.711105346679688,
+          17.682191848754883,
+          14.011099815368652
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88908534,
+          52.38074185
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 28.48577308654785,
+        "heightMetres": 17.682191848754883,
+        "depthMetres": 24.617688179016113,
+        "depthCoverage": 0.8760743124205022
+      },
+      "triangles": 2304,
+      "bytes": 47508,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "9bc3f5f0d2511ee8",
+        "buildVersion": 6,
+        "bytes": 13072,
+        "triangles": 387
+      }
     }
   }
 }

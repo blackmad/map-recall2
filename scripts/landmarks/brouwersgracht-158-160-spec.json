@@ -1,0 +1,32 @@
+{
+ "id": "brouwersgracht-158-160",
+ "name": "Brouwersgracht 158-160",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 255,
+  "pitchDeg": 14
+ },
+ "bagYear": 1772,
+ "surveyedSource": "BAG pand 0363100012176124 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "pand 0363100012176124 Korte Prinsengracht 103-111 (corner, 'De Twee Stokvissen'); 0363100012176202 Brouwersgracht 160; 0363100012176096 Brouwersgracht 158A-D (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonument 4698 (Korte Prinsengracht 103-111); gemeentelijk monument 211001 (Brouwersgracht 158-160)"
+ },
+ "materialOverrides": {
+  "brick": "#6c4636",
+  "greyBrick": "#3f4144",
+  "red": "#5c3a2e",
+  "ochre": "#b39563",
+  "stone": "#e8e4da",
+  "concrete": "#8e8b85",
+  "frame": "#e8e4da",
+  "dark": "#222528",
+  "green": "#27302b",
+  "slate": "#45474a",
+  "copper": "#8c4632"
+ },
+ "attribution": {
+  "title": "Brouwersgracht 158-160",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 4698, gemeentelijk monument 211001"
+ }
+}

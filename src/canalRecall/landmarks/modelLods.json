@@ -10203,5 +10203,26 @@
    "triangles": 479,
    "cap": 480
   }
+ },
+ "brouwersgracht-158-160": {
+  "sourceHash": "2c996878fe68c49a",
+  "buildVersion": 2,
+  "bytes": 39780,
+  "triangles": 1552,
+  "lod2": {
+   "sourceHash": "2c996878fe68c49a",
+   "buildVersion": 6,
+   "bytes": 14576,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "korte-prinsengracht-97-101": {
+  "lod2": {
+   "sourceHash": "9bc3f5f0d2511ee8",
+   "buildVersion": 6,
+   "bytes": 13072,
+   "triangles": 387
+  }
  }
 }

@@ -1,5 +1,5 @@
 {
-  "toolchain": "fd15422b5d534b50a7ec09364cffb7d1e02c1a0c6461534c6a5f01110e545756",
+  "toolchain": "e732a4a1bd1279d06b64dcb289a61290c6a320c67c2195bbdeba037ad25332f0",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -88,6 +88,7 @@
     "breitner-tower": "dfc987e5d3c678b765e3b1f04edd63fd259c9a106cf2bf2195b80d3effc42a45",
     "broekmans-koningsplein": "8d185ec7b4b29ff2b80f2e28a96049574f4c5f53d246a4ec4d87861f112f8c92",
     "brouwerij-het-ij": "31e3f6c009d80862d236ff8d155d1dcce9de3c12f9b17ef4d0446282b0ff8570",
+    "brouwersgracht-158-160": "9017b780aac0e5752b8b2b56cefc007a39e34c0560f03a9eb2327b1af6106960",
     "buiksloterkerk": "e85ad389bc7007f7c9d23b293a1c4f9b3bda0b8e2f5772c78804fcfaeef0f69d",
     "bulldog-first": "e7747fa0a7e97d365d2bd5b8aedc1a775977239ae0c7fb3c130dd8d3f32e4d3c",
     "bungehuis": "662d64216482891f23fbb8c3e164755ce55f91c4b859c19a5bc6abfd32c9eecc",
@@ -391,6 +392,7 @@
     "kohnstammhuis": "ca58d65b209ff50bfa289d716943e6df43d3d03c29260c72981d9e1c87e5fe83",
     "koningskerk": "d12c0c30d99cef88eed961f29d66e5b8a173e6ec6969d9de52ca131004c20d11",
     "koningsplein-1": "762eb91bdb8357812c9ebdb7b61e2f0e27ac3ead581692e565bd3392c25ad926",
+    "korte-prinsengracht-97-101": "3221c8a0537e866177ed3f330f649bad1030a9c13ba2f9c0d5725647b95323b6",
     "kpn-teleport": "d70fc89fabe94602ef5ea4b13278c35af81ed4af7f469b4850c8b23aed077e68",
     "kraanspoor": "ca85dea8f97223c473826b71245cf097c278eb1a343f82be1ec2f65689a39221",
     "krakeling-passeerdersstraat": "c6492130c8b0ff5e539b06a07e71de7ba453f5838953872168cfc94a631a1c56",

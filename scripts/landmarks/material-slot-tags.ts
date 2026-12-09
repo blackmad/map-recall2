@@ -682,6 +682,33 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
   // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
   // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
+  'brouwersgracht-158-160': {
+    brick: {slot: 'brick', measured: '#6c4636', why: 'red-brown brick of the corner warehouse canal gable (b_20241203 Track06 00393, sunlit, darkened)'},
+    greyBrick: {slot: 'paint', measured: '#3f4144', why: 'dark-painted Korte Prinsengracht side of the corner warehouse (TMX7316010203-002989 000141, b_20241121 Track01 00537)'},
+    red: {slot: 'brick', measured: '#5c3a2e', why: 'brown brick of Brouwersgracht 158-160 (00393)'},
+    ochre: {slot: 'brick', measured: '#b39563', why: 'yellow facing-brick bands of 158-160 (register 211001: gele verblendsteen)'},
+    stone: {slot: 'stucco', measured: '#e8e4da', why: 'white scrolls, copings, crowns and cornices'},
+    concrete: {slot: 'stone', measured: '#8e8b85', why: 'hardsteen piers, sills and steps'},
+    frame: {slot: 'frame', measured: '#e8e4da', why: 'white sashes'},
+    dark: {slot: 'frame', measured: '#222528', why: 'dark doors and panes'},
+    green: {slot: 'paint', measured: '#27302b', why: 'dark green shopfronts, window frames and the overhang of 158-160'},
+    slate: {slot: 'bitumen', measured: '#45474a', why: 'dark roofs'},
+    copper: {slot: 'roofTile', measured: '#8c4632', why: 'red pantile mansard of 160 and hipped roof of 158'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+  'korte-prinsengracht-97-101': {
+    brick: {slot: 'brick', measured: '#4e3830', why: 'dark brown brick of KP 97 (TMX7316010203-002989 000141, March 2023)'},
+    greyBrick: {slot: 'brick', measured: '#5b4d45', why: 'grey-brown brick of the bell-gabled KP 99 (same view)'},
+    red: {slot: 'brick', measured: '#683e33', why: 'red-brown brick of KP 101 (same view)'},
+    stone: {slot: 'stucco', measured: '#e6e2d6', why: 'white cornices, string course, gable trim'},
+    concrete: {slot: 'stone', measured: '#8e8b85', why: 'stoops'},
+    frame: {slot: 'frame', measured: '#e8e4da', why: 'white sashes and shop frame'},
+    dark: {slot: 'frame', measured: '#222528', why: 'doors, panes and cornice consoles'},
+    green: {slot: 'paint', measured: '#2c4438', why: 'green awning of KP 97'},
+    slate: {slot: 'bitumen', measured: '#45474a', why: 'dark roofs'},
+    copper: {slot: 'roofTile', measured: '#8c4632', why: 'red pantiles of KP 101'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   'hoofdweg-wijdeveld-west': {
     brick: {slot: 'brick', measured: '#9a5d46', why: 'dark red-brown brick of Wijdeveld\'s Hoofdweg rows: camera-matched sheet (2025 panorama, sun behind the camera) reads #915941 on the west row; the east row is the same brick in shade'},
     bronze: {slot: 'roofTile', measured: '#8f6c55', why: 'the steep tile-hung roof face over the attic band (3DBAG draws it as wall) and the tile fascia: sheet #8a6951 in sun'},
