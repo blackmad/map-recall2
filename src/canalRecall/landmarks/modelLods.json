@@ -10156,5 +10156,18 @@
    "triangles": 480,
    "cap": 480
   }
+ },
+ "prins-hendrikkade-162-170": {
+  "sourceHash": "070283ba87bbbbd7",
+  "buildVersion": 2,
+  "bytes": 47812,
+  "triangles": 2557,
+  "lod2": {
+   "sourceHash": "070283ba87bbbbd7",
+   "buildVersion": 6,
+   "bytes": 14268,
+   "triangles": 479,
+   "cap": 480
+  }
  }
 }

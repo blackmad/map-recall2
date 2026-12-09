@@ -152,8 +152,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 700,
   // Kloveniersburgwal canal ensembles (2026-12-09): five pands each, ~22 KB at the default cap
   'kloveniersburgwal-39-45': 500, 'kloveniersburgwal-47-55': 500,
-  // Prins Hendrikkade quay ensembles (2026-12-09): 16.7 KB at the automatic 600 for six pands
-  'prins-hendrikkade-171-175': 480,
+  // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
+  'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
