@@ -10117,5 +10117,18 @@
    "triangles": 596,
    "cap": 600
   }
+ },
+ "brouwersgracht-48-56": {
+  "sourceHash": "879e97d1868bd63c",
+  "buildVersion": 2,
+  "bytes": 51520,
+  "triangles": 2478,
+  "lod2": {
+   "sourceHash": "879e97d1868bd63c",
+   "buildVersion": 6,
+   "bytes": 17968,
+   "triangles": 597,
+   "cap": 600
+  }
  }
 }
