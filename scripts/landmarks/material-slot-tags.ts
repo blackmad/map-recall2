@@ -131,6 +131,21 @@ const ELDERING_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#3a2a22', why: 'the dark varnished front doors'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the black iron balcony railings'},
 };
+/** Lane blocks-looy-reigersbergen-20261209: J. van Looy's 1903 Van Reigersbergenstraat / Van Houweningenstraat block (ordekaart
+ * 14762), one palette for the three pieces. The rectified crops are washed out (overcast 2024 Van Houweningenstraat, glare on
+ * the 2025 kade); the tones are set from the aimed views (w02-114 thumb) and checked on the in-game frame. */
+const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6c4c43', why: 'the dull red-brown brick of the fronts (aimed view w02-114, kade w05-163; first set at #7a5446, read too red in the in-game frame)'},
+  ochre: {slot: 'brick', measured: '#c9b07a', why: 'the yellow brick bands, voussoirs and dentil frieze'},
+  greyBrick: {slot: 'stone', measured: '#5a4a44', why: 'the dark plinth'},
+  stone: {slot: 'stone', measured: '#a9a69e', why: 'the grey stone band and cornice over the ground storey, the gate pilasters, the dakhuis copings'},
+  frame: {slot: 'frame', measured: '#e8e8e2', why: 'the white window frames and door frames'},
+  concrete: {slot: 'paint', measured: '#e4e2da', why: 'the white gutter cornices'},
+  slate: {slot: 'slate', measured: '#4a4a4e', why: 'the slate roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+  bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
+  dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
+};
 /** Lane blocks-roodenburgh-shackleton-20261209: J.R. Roodenburgh's 1925-26 Vespuccistraat row (ordekaart 14963), one palette
  * for both halves. Brick read off the overcast 2025 crops between the windows: zuid w06-255 #86645d / #846053, zuid w01-255
  * #815b4a, noord w04-255 #8f6454; drawn a shade under the diffuse reading as the other block lanes (their in-game frames read light). */
@@ -1178,6 +1193,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
   'loogman-amstelkade': LOOGMAN_TAGS,
+  'looy-hugo-de-grootkade': LOOY_TAGS,
+  'looy-van-reigersbergenstraat': LOOY_TAGS,
+  'looy-van-houweningenstraat': LOOY_TAGS,
   'loogman-maasstraat': LOOGMAN_TAGS,
   'loogman-slingerbeekstraat': LOOGMAN_TAGS,
   'loogman-churchill-laan': LOOGMAN_TAGS,

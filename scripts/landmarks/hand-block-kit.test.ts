@@ -970,3 +970,10 @@ test('segmental head: one circle through both springs and the crown, level at th
   for (const [x, y] of ext.left) assert.ok(Math.abs(Math.hypot(x, y - cy) - (R + 0.2)) < 1e-9);
   assert.deepEqual(pointedArc(w, spring, apex, 6, 0, false), pointedArc(w, spring, apex, 6));
 });
+
+import {ringVoussoirColours} from './hand-block-kit';
+test('ring voussoirs: two colours alternating from each foot, mirrored about the crown', () => {
+  assert.deepEqual(ringVoussoirColours(6, 'y', 'r'), ['y', 'r', 'y', 'y', 'r', 'y']);
+  assert.deepEqual(ringVoussoirColours(8, 'y', 'r'), ['y', 'r', 'y', 'r', 'r', 'y', 'r', 'y']);
+  assert.deepEqual(ringVoussoirColours(1, 'y', 'r'), ['y']);
+});

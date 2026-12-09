@@ -11780,6 +11780,51 @@
       "updatedAt": "2026-12-09T15:01:29.758Z",
       "version": "fd1f7e48a644e125",
       "dateSource": "asset-update"
+    },
+    "looy-hugo-de-grootkade": {
+      "updatedAt": "2026-12-09T16:21:56.735Z",
+      "version": "04d2790a362eceab",
+      "dateSource": "asset-update"
+    },
+    "looy-hugo-de-grootkade.lod1": {
+      "updatedAt": "2026-12-09T16:22:28.184Z",
+      "version": "c0d9341350406cab",
+      "dateSource": "asset-update"
+    },
+    "looy-hugo-de-grootkade.lod2": {
+      "updatedAt": "2026-12-09T16:22:28.686Z",
+      "version": "8ca505f9a869497a",
+      "dateSource": "asset-update"
+    },
+    "looy-van-houweningenstraat": {
+      "updatedAt": "2026-12-09T16:22:13.028Z",
+      "version": "185885bc00790b14",
+      "dateSource": "asset-update"
+    },
+    "looy-van-houweningenstraat.lod1": {
+      "updatedAt": "2026-12-09T16:22:28.265Z",
+      "version": "d8eb839fcc8f8cf7",
+      "dateSource": "asset-update"
+    },
+    "looy-van-houweningenstraat.lod2": {
+      "updatedAt": "2026-12-09T16:22:31.343Z",
+      "version": "1091219a91408e89",
+      "dateSource": "asset-update"
+    },
+    "looy-van-reigersbergenstraat": {
+      "updatedAt": "2026-12-09T16:22:04.949Z",
+      "version": "402358b95e3340d7",
+      "dateSource": "asset-update"
+    },
+    "looy-van-reigersbergenstraat.lod1": {
+      "updatedAt": "2026-12-09T16:22:28.224Z",
+      "version": "3bb4bae72b95c9cc",
+      "dateSource": "asset-update"
+    },
+    "looy-van-reigersbergenstraat.lod2": {
+      "updatedAt": "2026-12-09T16:22:29.800Z",
+      "version": "0145150d5f51fdfa",
+      "dateSource": "asset-update"
     }
   }
 }

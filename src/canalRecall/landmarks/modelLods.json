@@ -10001,5 +10001,44 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "looy-hugo-de-grootkade": {
+  "sourceHash": "04d2790a362eceab",
+  "buildVersion": 2,
+  "bytes": 145832,
+  "triangles": 8806,
+  "lod2": {
+   "sourceHash": "04d2790a362eceab",
+   "buildVersion": 6,
+   "bytes": 15592,
+   "triangles": 598,
+   "cap": 600
+  }
+ },
+ "looy-van-reigersbergenstraat": {
+  "sourceHash": "402358b95e3340d7",
+  "buildVersion": 2,
+  "bytes": 126036,
+  "triangles": 7780,
+  "lod2": {
+   "sourceHash": "402358b95e3340d7",
+   "buildVersion": 6,
+   "bytes": 13720,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "looy-van-houweningenstraat": {
+  "sourceHash": "185885bc00790b14",
+  "buildVersion": 2,
+  "bytes": 157680,
+  "triangles": 10184,
+  "lod2": {
+   "sourceHash": "185885bc00790b14",
+   "buildVersion": 6,
+   "bytes": 15032,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

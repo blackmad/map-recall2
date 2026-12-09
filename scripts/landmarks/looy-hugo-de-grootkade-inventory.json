@@ -1,0 +1,915 @@
+{
+ "schemaVersion": 1,
+ "id": "looy-hugo-de-grootkade",
+ "pand": "0363100012156315",
+ "brief": "scripts/landmarks/looy-hugo-de-grootkade-brief.md",
+ "signature": [
+  "arch-windows-w01-342",
+  "yellow-bands-w01-342",
+  "stair-dakhuis-w01-342"
+ ],
+ "walls": [
+  {
+   "tag": "w01-342",
+   "bearing": 342,
+   "lengthM": 39.9,
+   "centre": [
+    4.869995,
+    52.372663
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02182",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w01-342",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02182",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w01-342",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02182",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w01-342",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02182",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w01-342",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02182",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w01-342",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02182",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w02-114",
+   "bearing": 114,
+   "lengthM": 12.1,
+   "centre": [
+    4.8703675,
+    52.37267
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02433",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w02-114",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02433",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w02-114",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02433",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w02-114",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02433",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w02-114",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02433",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w02-114",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02433",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w03-162",
+   "bearing": 162,
+   "lengthM": 10.6,
+   "centre": [
+    4.869876,
+    52.372525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02423",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w03-162",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02423",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w03-162",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02423",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w03-162",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02423",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w03-162",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02423",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w03-162",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02423",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w04-162",
+   "bearing": 162,
+   "lengthM": 10.5,
+   "centre": [
+    4.8700295,
+    52.372556
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02427",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w04-162",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02427",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w04-162",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02427",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w04-162",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02427",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w04-162",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02427",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w04-162",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02427",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 10.5,
+   "centre": [
+    4.8701835,
+    52.3725875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02428",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w05-163",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02428",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w05-163",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02428",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w05-163",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02428",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w05-163",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02428",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w05-163",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02428",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w06-295",
+   "bearing": 295,
+   "lengthM": 8.9,
+   "centre": [
+    4.8696865,
+    52.372567
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02176",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w06-295",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02176",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w06-295",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02176",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w06-295",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02176",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w06-295",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02176",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w06-295",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02176",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w07-294",
+   "bearing": 294,
+   "lengthM": 6.8,
+   "centre": [
+    4.870293,
+    52.372747
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "court-w07-294",
+     "kind": "other",
+     "where": "the court side of the block",
+     "approxSizeM": [
+      6.8,
+      13
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court; the crop the brief chose shows the front across the court. A plain window grid on the storey lines is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w08-114",
+   "bearing": 114,
+   "lengthM": 6.4,
+   "centre": [
+    4.870424,
+    52.3727505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02435",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w08-114",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w08-114",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w08-114",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w08-114",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w08-114",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w09-294",
+   "bearing": 294,
+   "lengthM": 5.7,
+   "centre": [
+    4.870289,
+    52.3728095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "court-w09-294",
+     "kind": "other",
+     "where": "the court side of the block",
+     "approxSizeM": [
+      5.7,
+      13
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court; the crop the brief chose shows the front across the court. A plain window grid on the storey lines is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w10-252",
+   "bearing": 252,
+   "lengthM": 5.4,
+   "centre": [
+    4.8696695,
+    52.372508
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02418",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w10-252",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02418",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w10-252",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02418",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w10-252",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02418",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w10-252",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02418",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w10-252",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02418",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w11-112",
+   "bearing": 112,
+   "lengthM": 4.9,
+   "centre": [
+    4.870457,
+    52.3727975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02435",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w11-112",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w11-112",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w11-112",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w11-112",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w11-112",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02435",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w12-161",
+   "bearing": 161,
+   "lengthM": 4.8,
+   "centre": [
+    4.869715,
+    52.372492
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02422",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w12-161",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02422",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w12-161",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02422",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w12-161",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02422",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w12-161",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02422",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w12-161",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02422",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  },
+  {
+   "tag": "w13-161",
+   "bearing": 161,
+   "lengthM": 4.3,
+   "centre": [
+    4.870293,
+    52.3726095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02429",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w13-161",
+     "kind": "window-shape",
+     "where": "every upper window: white two-light sashes with a top light under a shallow segmental arch whose voussoirs alternate yellow and red-brown",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_02429",
+     "how": "kit segmental head with a 0.2 m proud ring, voussoir colours alternating (hand-block-kit PointedHead.ring.alt, added in this lane)"
+    },
+    {
+     "id": "yellow-bands-w13-161",
+     "kind": "other",
+     "where": "yellow brick bands, about four a storey, across the red-brown brick; yellow quoin blocks at the window jambs",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02429",
+     "how": "0.13 m yellow strips 1.5 cm proud between the openings at the sill, two intermediate and the springing levels; the quoin blocks read as the bands' ends"
+    },
+    {
+     "id": "stair-dakhuis-w13-161",
+     "kind": "other",
+     "where": "over each stair bay a small stepped dakhuis gable with stone copings and a round-arched attic light",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02429",
+     "how": "three stepped brick (kade: stone) slabs with stone coping strips and a glazed light over every 1.6 m stair piece"
+    },
+    {
+     "id": "portiek-door-w13-161",
+     "kind": "other",
+     "where": "the portiek door under each stair column: dark door between green bell panels under a four-light transom in a white frame",
+     "approxSizeM": [
+      1.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02429",
+     "how": "a 1.25 m door opening with a dark green back under a four-light transom; the bell panels are not separate"
+    },
+    {
+     "id": "eaves-w13-161",
+     "kind": "other",
+     "where": "a yellow dentil frieze under a white gutter cornice; a grey stone band and cornice over the ground storey",
+     "approxSizeM": [
+      12,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-18_08-56-14_02429",
+     "how": "a yellow strip 0.4 m and a white gutter slab at 3DBAG's eaves; a grey stone band and cornice strip at 3.3-3.7 m (kade 3.7-4.15 m)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 14762)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "toolchain": "078d64108be9cdade572a9c7f5028f5402f246adeec4c2742f23ba8cd3d11430",
+  "toolchain": "f50987907686435f1bb6b666a281dc57ef2a85f90af4dec59fc435c662195c10",
   "models": {
     "abn-amro-hoofdkantoor": "4ebc994b8ca494916feceea3e360485f2384e64a0bb0eee2a6c9eeebf8e1c489",
     "academie-theater-dans": "5b358e6a439aeb25b042f6795b0b5655cfa8ea6fa2368df907c8c813e3e55eaa",
@@ -431,6 +431,9 @@
     "loogman-churchill-laan": "a507db51000abca7ec4ba17ccdfdd09cc9a84e9d770db824b5654821950a19e2",
     "loogman-maasstraat": "4336083e97fe71d0307cba169334c0f58be8390e73d31b64a16f894a13c207dc",
     "loogman-slingerbeekstraat": "efa816f609acbeeb34d7fbe8af4abb2237654470c85244b1aadb925720dae12a",
+    "looy-hugo-de-grootkade": "4d1506b023e40985576a70e2aa229347aad0ad0bfbc290633d60ebcd05b46812",
+    "looy-van-houweningenstraat": "3bb5cfe03fca14f0ef63f234aeb26196896c9382e78ae09ad8d022984de205fc",
+    "looy-van-reigersbergenstraat": "f5cbb8f1ea62f3f0d87cb98875d0a5e82a141d5b58375c311b715a359aecc04a",
     "luther-museum": "84f0ceaf21955c36a63b762786d733f201711d51061cab0973185b6d13d4d87e",
     "maagdenhuis": "e3dd414917ddce27b87a0fb2e9f80892d3be5c8ac3cf304a07dee60292ebce36",
     "maarten-lutherkerk": "4a4e3283d7751078528b626e948a7624d28d65f73f69364e4eca0ff6dc5ce431",
