@@ -9616,15 +9616,15 @@
   }
  },
  "nieuwezijds-voorburgwal-159-177": {
-  "sourceHash": "3cde4606a748cbab",
+  "sourceHash": "acf8d66ad3b88795",
   "buildVersion": 2,
-  "bytes": 49532,
-  "triangles": 2369,
+  "bytes": 69432,
+  "triangles": 3926,
   "lod2": {
-   "sourceHash": "3cde4606a748cbab",
+   "sourceHash": "acf8d66ad3b88795",
    "buildVersion": 6,
-   "bytes": 26840,
-   "triangles": 1106
+   "bytes": 33164,
+   "triangles": 1472
   }
  },
  "amstel-127-135": {

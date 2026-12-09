@@ -255379,16 +255379,16 @@
       "bytes": 246500,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "aa5d39c5b6f86efc",
+        "sourceHash": "5037fa33a19fcea1",
         "buildVersion": 2,
-        "bytes": 65332,
-        "triangles": 3544
+        "bytes": 85860,
+        "triangles": 4909
       },
       "lod2": {
-        "sourceHash": "aa5d39c5b6f86efc",
+        "sourceHash": "5037fa33a19fcea1",
         "buildVersion": 6,
-        "bytes": 16528,
-        "triangles": 599,
+        "bytes": 16040,
+        "triangles": 600,
         "cap": 600
       }
     },
@@ -255833,16 +255833,19 @@
       },
       "bagYear": 1685,
       "materialOverrides": {
-        "brick": "#654c43",
-        "red": "#7b483b",
-        "greyBrick": "#2c2e30",
-        "stone": "#dedbd2",
-        "concrete": "#8b8a86",
+        "brick": "#5e4a40",
+        "pink": "#7a5040",
+        "greyBrick": "#3e3c3e",
+        "blue": "#2b2c2e",
+        "stone": "#dcd9cf",
+        "concrete": "#8d8a83",
         "frame": "#efeee8",
-        "dark": "#1f2123",
-        "bronze": "#4d3228",
-        "ochre": "#8a4737",
-        "slate": "#47494c"
+        "dark": "#202224",
+        "red": "#a8322c",
+        "gold": "#c9a23c",
+        "bronze": "#4a3428",
+        "ochre": "#9c5b45",
+        "slate": "#6f706e"
       },
       "attribution": {
         "title": "Nieuwezijds Voorburgwal 159-177",
@@ -256177,19 +256180,17 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -11.224815368652344,
-          0,
-          -35.92107009887695
+          -11.593538284301758,
+          -1.1920929132713809e-8,
+          -35.77000045776367
         ],
         "max": [
-          25.291000366210938,
-          18.910999298095703,
-          19.590999603271484
+          25.3709659576416,
+          18.899999618530273,
+          19.58099937438965
         ]
       },
       "placement": {
@@ -256203,27 +256204,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 55.51206970214844,
-        "heightMetres": 18.910999298095703,
-        "depthMetres": 36.51581573486328,
-        "depthCoverage": 1.0059453370485754
+        "widthMetres": 55.35099983215332,
+        "heightMetres": 18.8999996304512,
+        "depthMetres": 36.96450424194336,
+        "depthCoverage": 1.0183059019819107
       },
-      "triangles": 5535,
-      "bytes": 89428,
+      "triangles": 11999,
+      "bytes": 170896,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3cde4606a748cbab",
+        "sourceHash": "acf8d66ad3b88795",
         "buildVersion": 2,
-        "bytes": 49532,
-        "triangles": 2369
+        "bytes": 69432,
+        "triangles": 3926
       },
       "lod2": {
-        "sourceHash": "3cde4606a748cbab",
+        "sourceHash": "acf8d66ad3b88795",
         "buildVersion": 6,
-        "bytes": 26840,
-        "triangles": 1106
-      },
-      "held": true
+        "bytes": 33164,
+        "triangles": 1472
+      }
     },
     "amstel-127-135": {
       "id": "amstel-127-135",
