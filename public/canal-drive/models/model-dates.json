@@ -11915,6 +11915,36 @@
       "updatedAt": "2026-12-09T17:00:08.151Z",
       "version": "2cfdb73ea6a005bb",
       "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-39-45": {
+      "updatedAt": "2026-12-09T18:48:46.220Z",
+      "version": "7e30374f825a3a83",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-39-45.lod1": {
+      "updatedAt": "2026-12-09T18:31:05.937Z",
+      "version": "b64c13d9c4654fd4",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-39-45.lod2": {
+      "updatedAt": "2026-12-09T18:44:21.277Z",
+      "version": "e8da7fa6eb66834d",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-47-55": {
+      "updatedAt": "2026-12-09T18:38:29.862Z",
+      "version": "92fdad868a8f4f6d",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-47-55.lod1": {
+      "updatedAt": "2026-12-09T18:41:40.086Z",
+      "version": "edca18bbd449cc3c",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-47-55.lod2": {
+      "updatedAt": "2026-12-09T18:44:21.535Z",
+      "version": "6e58ab7ee6e2c39d",
+      "dateSource": "asset-update"
     }
   }
 }

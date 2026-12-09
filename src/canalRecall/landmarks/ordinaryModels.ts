@@ -112,6 +112,9 @@ export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
   // a red-brown bay grid without the chimney tower, the glazed stair, the entrance tower, the dormers or the eaves board;
   // the bespoke model (landmarks r9, 2026-11-20) draws them).
   'ordinary-0363100012253754': 'nieuwe-achtergracht-129',
+  // Kloveniersburgwal 51 (ordinary install): the canal ensemble kloveniersburgwal-47-55 (monument ensembles pilot,
+  // 2026-12-09) draws it in its row from the leaf-off panorama, with one roof per house.
+  'ordinary-0363100012171452': 'kloveniersburgwal-47-55',
 };
 /** Every catalogue model (both categories) that no landmark shadows and no hold (ordinaryHolds.ts, held.json) keeps out: what the game draws. */
 export const ORDINARY_BUILDINGS: readonly SignatureModelSpec[] = models.filter(m => !SHADOWED_BY_LANDMARK[m.id] && !isHeldOrdinary(m.id)).map(ordinarySpecFor);
