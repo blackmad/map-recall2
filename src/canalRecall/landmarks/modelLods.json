@@ -9551,28 +9551,28 @@
   }
  },
  "nieuwe-herengracht-93-143": {
-  "sourceHash": "a1d45e4fc061446f",
+  "sourceHash": "dac7d3a8b2d58cac",
   "buildVersion": 2,
-  "bytes": 65924,
-  "triangles": 3560,
+  "bytes": 64676,
+  "triangles": 3061,
   "lod2": {
-   "sourceHash": "a1d45e4fc061446f",
+   "sourceHash": "dac7d3a8b2d58cac",
    "buildVersion": 6,
-   "bytes": 17212,
+   "bytes": 18768,
    "triangles": 599,
    "cap": 600
   }
  },
  "nieuwe-herengracht-181-235": {
-  "sourceHash": "adb6411e60f064b7",
+  "sourceHash": "c079e8114893c0a3",
   "buildVersion": 2,
-  "bytes": 49196,
-  "triangles": 2222,
+  "bytes": 48500,
+  "triangles": 2137,
   "lod2": {
-   "sourceHash": "adb6411e60f064b7",
+   "sourceHash": "c079e8114893c0a3",
    "buildVersion": 6,
-   "bytes": 17816,
-   "triangles": 597,
+   "bytes": 16940,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -9628,15 +9628,15 @@
   }
  },
  "amstel-127-135": {
-  "sourceHash": "4540ef754d706d6f",
+  "sourceHash": "d15d1e054d257785",
   "buildVersion": 2,
-  "bytes": 48524,
-  "triangles": 2490,
+  "bytes": 78584,
+  "triangles": 4243,
   "lod2": {
-   "sourceHash": "4540ef754d706d6f",
+   "sourceHash": "d15d1e054d257785",
    "buildVersion": 6,
-   "bytes": 15420,
-   "triangles": 599,
+   "bytes": 15320,
+   "triangles": 600,
    "cap": 600
   }
  },

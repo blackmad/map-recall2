@@ -1,9 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
-import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, roofSlope, type Front, type P2, type Zone} from './hand-block-kit';
+import {type Col, type OpenOpts, type FR} from './modern-front-kit';
+import {buildHandBlock, longBand, mergeGableHalves, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import {weldTJunctions} from './canal-front-kit';
+import {cornice, weldTJunctions} from './canal-front-kit';
+import {neckGable} from './neck-gable';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import source from './nieuwe-herengracht-181-235-footprints.json';
 
@@ -11,21 +12,26 @@ import source from './nieuwe-herengracht-181-235-footprints.json';
  * Nieuwe Herengracht 181-235 canal ensemble (7 contiguous panden anchored at Rijksmonument 1944 /
  * BAG 0363100012170616).
  *
- * Architectural reading from the rectified Gemeente Amsterdam panoramas (CC BY 4.0) of
- * scripts/landmarks/nieuwe-herengracht-181-235-brief.md:
- *  - Main SE Nieuwe Herengracht quay w01-133 (38.0 m):
- *     * Left erker wing s 0..6.33: warm brown brick + 3-storey projecting white timber bay window;
- *     * Four 17c/18c brick neck gables s 6.33..21.99 & 26.70..31.48 with scrolled white sandstone volutes,
- *       hoist beams, raised stone stoeps and slim charcoal iron handrails;
- *     * Pale tan/stone center townhouse s 21.98..26.70 with 3 regular bays + carved white bracketed cornice;
- *     * Right straight-cornice narrow house s 31.48..34.78 + far-right red brick white timber erker wing s 34.78..38.04.
- *  - SW modern wing w03-225 & w04-224: brown brick with continuous white string course & stacked windows.
+ * Re-read on 2026-12-09 (lane rereview-ens-b) from rectified Gemeente Amsterdam panoramas (CC BY 4.0) cut per 12.6 m chord
+ * (recording_2025-06-19_06-21-49_01462 / 01464 / 01467; the 01464 crop sits 2.4 m high, 01462 0.9 m, both corrected),
+ * positions on the BAG pand lines along the quay (s from the south-west end):
+ *  - 0-6.33: brown brick with two white string courses; a white timber zone 0.8-5.1 over three storeys with a canted box
+ *    bay (erker) in the middle and a small window either side, the ground window under it, a two-light window over it;
+ *  - 6.33-11.65, 11.65-16.83, 16.83-21.99, 26.7-31.48: four brick neck gables (halsgevels) with white claw pieces and
+ *    segmental crowns, a window in the neck and one at its foot, three / two bays below, raised doors over stoops;
+ *  - 21.99-26.7: brown brick cornice house, three bays, white attic frieze at 13.1-14.4 m;
+ *  - 31.48-34.78: narrow brick house, three small upper bays, deep white box cornice with a hoist beam;
+ *  - 34.78-38.04: red brick with a two-storey white timber erker over a shop front, a three-light top window.
+ *  - SW wings w03-225 and w04-224: brown brick, a white string course, stacked windows (unchanged).
+ * The NE side (w02-43) is blank brick in the photo: drawn plain (the previous build gave it a window grid). The old
+ * rule-placed gable bars, dark erker panels and black stoop boxes are gone.
  */
 const C = {
   brick: 'brick',
   red: 'red',
-  tan: 'sandstone',
   charcoal: 'greyBrick',
+  rail: 'copper',
+  glass: 'glass',
   stone: 'stone',
   plinth: 'concrete',
   frame: 'frame',
@@ -48,11 +54,32 @@ const SASH = (cols = 2): OpenOpts => ({depth: 0.16, edge: 0.08, bar: 0.05, frame
 const DOOR = (back: Col = C.walnut): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [2.25], back});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
 
-function neckGableScrolls(b: BuildingTools, F: Front, sL: number, sR: number, yb = 10.9, yt = 15.2) {
-  const sC = (sL + sR) / 2;
-  const f = (b2: BuildingTools, F2: {f: Parameters<typeof slab>[1]}, s: number, y: number, w: number, h: number) =>
-    slab(b2, F2.f, s, y, w, h, 0.16, C.stone, 0.02);
-  void b; void F; void f; void sC; void yb; void yt;
+const sash = (s: number, w: number, y: [number, number], cols = 2): Win => ({s, w, y, o: SASH(cols)});
+const door = (s: number, w: number, y: [number, number]): Win => ({s, w, y, o: DOOR(C.dark)});
+
+/** A raised stoop: a stone landing s0..s1, `h` high and `d` deep, its steps running down along the front towards `dir`, and a rail. */
+function stoop(b: BuildingTools, F: FR, s0: number, s1: number, h: number, d: number, dir: -1 | 1) {
+  slab(b, F.f, (s0 + s1) / 2, 0, s1 - s0, h, d, C.stone, -0.05);
+  const n = Math.max(2, Math.round(h / 0.19)), rise = h / n, tread = 0.28, edge = dir > 0 ? s1 : s0;
+  for (let k = 1; k < n; k++) slab(b, F.f, edge + dir * tread * (k - 0.5), 0, tread, h - k * rise, d, C.stone, -0.05);
+  slab(b, F.f, (s0 + s1) / 2, h + 0.85, s1 - s0, 0.05, 0.05, C.rail, d - 0.1);
+  for (const t of [s0 + 0.05, s1 - 0.05]) slab(b, F.f, t, h, 0.05, 0.85, 0.05, C.rail, d - 0.1);
+}
+
+/** A white timber box bay (erker) on the front: posts, a floor band per storey, glazed front and canted sides. */
+function erker(b: BuildingTools, F: FR, s: number, w: number, ys: number[], d: number) {
+  const y0 = ys[0], y1 = ys[ys.length - 1];
+  for (const t of [s - w / 2 + 0.08, s + w / 2 - 0.08]) slab(b, F.f, t, y0, 0.16, y1 - y0, d + 0.05, C.stone, -0.05);
+  for (let k = 0; k < ys.length; k++) {
+    const y = ys[k], h = k === 0 || k === ys.length - 1 ? 0.35 : 0.5;
+    slab(b, F.f, s, k === ys.length - 1 ? y - h : y, w + 0.12, h, d + 0.12, C.stone, -0.05);
+  }
+  for (let k = 0; k + 1 < ys.length; k++) {
+    const lo = ys[k] + (k === 0 ? 0.35 : 0.5), hi = ys[k + 1] - (k + 1 === ys.length - 1 ? 0.35 : 0);
+    slab(b, F.f, s, lo, w - 0.32, hi - lo, d - 0.08, C.glass, -0.05);
+    for (const t of [s - w / 6, s + w / 6]) slab(b, F.f, t, lo, 0.1, hi - lo, d + 0.01, C.stone, -0.05);
+    slab(b, F.f, s, lo + (hi - lo) * 0.62, w - 0.32, 0.08, d + 0.01, C.stone, -0.05);
+  }
 }
 
 export function buildNieuweHerengracht181235(_w: number, _d: number, b: BuildingTools) {
@@ -60,167 +87,106 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
   const dd = dropDoubledWalls(raw0.surfaces, raw0.surfacePand);
   // Ground pand[2] (s -18.7..-12.4) whose ground surface sits at y=0.8 so facades meet the sidewalk cleanly
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.95 ? [p[0], 0, p[2]] : p)))}));
-  const mg = mergeGableHalves(feet as never, dd.pands);
+  const CANAL0 = {a: [-6.91, 19.13] as P2, b: [19.03, -8.67] as P2};
+  const TOPS0: FrontTop[] = [
+    {s0: 6.33, s1: 11.65, top: 12.9, keepRoof: true}, {s0: 11.65, s1: 16.83, top: 13.1, keepRoof: true}, {s0: 16.83, s1: 21.99, top: 13.1, keepRoof: true},
+    {s0: 21.99, s1: 26.7, top: 14.4, lift: true}, {s0: 26.7, s1: 31.48, top: 12.5, keepRoof: true}, {s0: 31.48, s1: 34.78, top: 14.1, lift: true},
+  ];
+  const sq = feet.map(f => squareFrontTops([f], CANAL0, TOPS0, 0.6));
+  const mg = mergeGableHalves(sq.flat() as never, sq.flatMap((l, i) => l.map(() => dd.pands[i])));
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
   const src: Src = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
 
+  // the photo's cornice / gable-shoulder lines (TOPS0 above; the necks and crowns are drawn by neckGable on top of them)
+  const CANAL = CANAL0;
+  const F1: [number, number] = [5.7, 7.9], F2: [number, number] = [8.7, 10.7], GR: [number, number] = [2.0, 4.6];
   const fCanal: Front = {
     tag: 'w01-133',
-    a: [-6.91, 19.13],
-    b: [19.03, -8.67],
+    a: CANAL.a,
+    b: CANAL.b,
     n: norm2(0.731, 0.682),
     ownEdge: true,
     segs: [
-      // House 0 (s 0..6.33): brown brick left wing + 3-storey white erker bay (drawn in extra)
-      {
-        s: [0, 6.33],
-        bands: [[1.05, C.plinth], [99, C.brick]],
-        wins: [
-          {s: 3.15, w: 1.55, y: [1.10, 2.55], o: SASH(2)},
-          {s: 3.15, w: 1.35, y: [12.50, 13.95], o: SASH(2)},
-        ],
-      },
-      // House 1 (s 6.33..11.65): brown brick neck gable #1 (stepTop 10.9)
-      {
-        s: [6.33, 11.65],
-        bands: [[1.15, C.plinth], [99, C.brick]],
-        wins: [
-          {s: 7.45, w: 1.00, y: RG, o: SASH(2)},
-          {s: 9.00, w: 1.15, y: RG, o: SASH(2)},
-          {s: 10.65, w: 1.05, y: DG, o: DOOR(C.dark)},
-          {s: 7.35, w: 0.80, y: R1, o: SASH(1)},
-          {s: 9.00, w: 1.30, y: R1, o: SASH(2)},
-          {s: 10.65, w: 0.80, y: R1, o: SASH(1)},
-          {s: 7.35, w: 0.78, y: R2, o: SASH(1)},
-          {s: 9.00, w: 1.20, y: R2, o: SASH(2)},
-          {s: 10.65, w: 0.78, y: R2, o: SASH(1)},
-        ],
-      },
-      // House 2 (s 11.65..16.83): brown brick neck gable #2 (stepTop 11.1)
-      {
-        s: [11.65, 16.83],
-        bands: [[1.10, C.plinth], [99, C.brick]],
-        wins: [
-          {s: 13.15, w: 1.40, y: SOU, o: SASH(2)},
-          {s: 13.15, w: 1.90, y: RG, o: SASH(2)},
-          {s: 15.55, w: 1.15, y: DG, o: DOOR(C.dark)},
-          {s: 13.15, w: 1.50, y: R1, o: SASH(2)},
-          {s: 15.55, w: 1.45, y: R1, o: SASH(2)},
-          {s: 13.15, w: 1.40, y: R2, o: SASH(2)},
-          {s: 15.55, w: 1.35, y: R2, o: SASH(2)},
-        ],
-      },
-      // House 3 (s 16.83..21.99): warm tan-brown neck gable #3 (split at 20.86, stepTop 11.4)
-      {
-        s: [16.83, 21.99],
-        bands: [[1.10, C.plinth], [99, C.tan]],
-        wins: [
-          {s: 17.55, w: 0.85, y: RG, o: SASH(1)},
-          {s: 18.85, w: 1.25, y: RG, o: SASH(2)},
-          {s: 20.15, w: 0.95, y: DG, o: DOOR(C.dark)},
-          {s: 17.55, w: 0.78, y: R1, o: SASH(1)},
-          {s: 18.85, w: 1.25, y: R1, o: SASH(2)},
-          {s: 20.15, w: 0.78, y: R1, o: SASH(1)},
-          {s: 17.55, w: 0.75, y: R2, o: SASH(1)},
-          {s: 18.85, w: 1.15, y: R2, o: SASH(2)},
-          {s: 20.15, w: 0.75, y: R2, o: SASH(1)},
-        ],
-      },
-      // House 4 (s 21.99..26.70): pale stone/sand 3-bay townhouse + classical cornice (split at 24.51, stepTop 11.4 on right)
-      {
-        s: [21.99, 26.70],
-        bands: [[1.15, C.plinth], [99, C.stone]],
-        wins: [
-          {s: 23.10, w: 1.35, y: DG, o: DOOR(C.dark)},
-          {s: 25.10, w: 0.95, y: RG, o: SASH(1)},
-          {s: 26.18, w: 0.90, y: RG, o: SASH(1)},
-          ...[22.75, 23.90].flatMap(s => [R1, R2].map(y => ({s, w: 0.85, y, o: SASH(1)}))),
-          ...[25.10, 26.18].flatMap(s => [R1, R2].map(y => ({s, w: 0.85, y, o: SASH(1)}))),
-        ],
-      },
-      // House 5 (s 26.70..31.48): brown brick neck gable #5 (stepTop 11.4)
-      {
-        s: [26.70, 31.48],
-        bands: [[1.10, C.plinth], [99, C.brick]],
-        wins: [
-          {s: 28.20, w: 1.30, y: SOU, o: SASH(2)},
-          {s: 28.20, w: 1.95, y: RG, o: SASH(2)},
-          {s: 30.50, w: 1.05, y: DG, o: DOOR(C.dark)},
-          {s: 28.15, w: 1.40, y: R1, o: SASH(2)},
-          {s: 30.35, w: 1.35, y: R1, o: SASH(2)},
-          {s: 28.15, w: 1.30, y: R2, o: SASH(2)},
-          {s: 30.35, w: 1.25, y: R2, o: SASH(2)},
-        ],
-      },
-      // House 6 (s 31.48..38.04): straight white cornice brown house (31.48..34.78) + red/white erker right (34.78..38.04)
-      {
-        s: [31.48, 34.78],
-        bands: [[1.15, C.plinth], [99, C.brick]],
-        wins: [
-          {s: 32.25, w: 0.98, y: DG, o: DOOR(C.dark)},
-          {s: 33.80, w: 1.20, y: RG, o: SASH(2)},
-          ...[32.25, 33.80].flatMap(s => [R1, R2].map(y => ({s, w: 1.10, y, o: SASH(2)}))),
-          ...[32.05, 33.15, 34.25].map(s => ({s, w: 0.68, y: [10.35, 11.95] as [number, number], o: SASH(1)})),
-        ],
-      },
-      {
-        s: [34.78, 38.04],
-        bands: [[1.05, C.plinth], [99, C.red]],
-        wins: [
-          {s: 36.40, w: 1.75, y: [1.05, 2.55], o: SASH(2)},
-          {s: 36.40, w: 1.40, y: [11.50, 12.80], o: SASH(2)},
-        ],
-      },
+      // A: brown brick, the white timber zone with the erker (drawn in extra) and a window either side of it
+      {s: [0, 0.8], bands: [[99, C.brick]], wins: []},
+      {s: [0.8, 5.1], bands: [[3.3, C.brick], [12.8, C.stone], [99, C.brick]], wins: [
+        ...[1.25, 4.6].flatMap(t => [[4.4, 5.9], [7.1, 8.5], [9.9, 11.2]].map(y => sash(t, 0.8, y as [number, number], 1))),
+        sash(2.9, 2.0, [1.5, 3.0], 2), sash(2.9, 1.4, [12.9, 13.9], 2),
+      ]},
+      {s: [5.1, 6.33], bands: [[99, C.brick]], wins: []},
+      // B: neck gable, three bays, door on the right
+      {s: [6.33, 11.65], bands: [[1.2, C.plinth], [99, C.brick]], wins: [
+        ...[7.2, 10.45].flatMap(t => [F1, F2].map(y => sash(t, 0.75, y, 1))), ...[F1, F2].map(y => sash(8.85, 1.2, y)),
+        sash(7.2, 1.1, GR), sash(8.85, 1.2, GR), door(10.5, 0.8, [1.5, 3.8]), sash(10.5, 0.8, [3.95, 4.6], 1),
+        sash(8.85, 1.4, [11.5, 12.8]), ...[7.2, 8.85].map(t => sash(t, 1.0, [0.25, 0.95])),
+      ]},
+      // C: neck gable, two bays, door on the left
+      {s: [11.65, 16.83], bands: [[1.2, C.plinth], [99, C.brick]], wins: [
+        ...[13.05, 15.5].flatMap(t => [F1, F2].map(y => sash(t, 1.4, y))),
+        door(12.35, 0.8, [1.5, 3.8]), sash(12.35, 0.8, [3.95, 4.6], 1), sash(15.0, 2.4, [1.9, 4.7], 3),
+        sash(14.2, 1.4, [11.3, 12.95]),
+      ]},
+      // D: neck gable, three bays, door on the right
+      {s: [16.83, 21.99], bands: [[1.2, C.plinth], [99, C.brick]], wins: [
+        ...[17.75, 21.05].flatMap(t => [F1, F2].map(y => sash(t, 0.8, y, 1))), ...[F1, F2].map(y => sash(19.35, 1.4, y)),
+        sash(18.65, 2.7, [2.1, 4.7], 3), door(21.0, 0.8, [1.5, 3.8]), sash(21.0, 0.8, [3.95, 4.6], 1),
+        sash(19.35, 1.4, [11.2, 12.95]),
+      ]},
+      // E: cornice house, three bays, white attic
+      {s: [21.99, 26.7], bands: [[1.2, C.plinth], [13.1, C.brick], [99, C.stone]], wins: [
+        ...[22.85, 24.35, 25.85].flatMap(t => [F1, F2, [11.2, 12.85] as [number, number]].map(y => sash(t, 1.1, y))),
+        sash(22.85, 1.4, [2.2, 4.8]), sash(25.85, 1.1, [2.2, 4.8]), door(24.4, 0.9, [1.3, 3.9]), sash(24.4, 0.9, [4.05, 4.8], 1),
+      ]},
+      // F: neck gable, two bays, door on the right
+      {s: [26.7, 31.48], bands: [[1.1, C.plinth], [99, C.brick]], wins: [
+        ...[27.95, 29.95].flatMap(t => [[5.4, 7.8], [8.4, 10.2]].map(y => sash(t, 1.3, y as [number, number]))),
+        sash(28.3, 2.4, [2.0, 4.6], 3), door(30.55, 0.8, [1.45, 3.6]), sash(30.55, 0.8, [3.75, 4.6], 1),
+        sash(29.0, 1.3, [10.7, 12.35]), sash(27.8, 1.2, [0.2, 0.9]),
+      ]},
+      // G: narrow cornice house
+      {s: [31.48, 34.78], bands: [[1.1, C.plinth], [12.2, C.brick], [99, C.stone]], wins: [
+        door(32.1, 0.75, [1.45, 3.6]), sash(32.1, 0.75, [3.75, 4.5], 1), sash(33.35, 1.6, [2.1, 4.9]),
+        ...[32.2, 33.7].map(t => sash(t, 1.1, [5.9, 7.7])),
+        ...[31.95, 32.95, 33.95].flatMap(t => [[8.6, 9.8], [10.6, 11.7]].map(y => sash(t, 0.6, y as [number, number], 1))),
+      ]},
+      // H: red brick, shop front, the erker (extra), the three-light top window
+      {s: [34.78, 38.04], bands: [[3.4, C.stone], [99, C.red]], wins: [
+        {s: 35.6, w: 1.4, y: [0.2, 3.1], o: {depth: 0.2, edge: 0.06, bar: 0.05, frame: C.frame, cols: 2}}, door(37.1, 0.8, [0.1, 3.0]),
+        sash(36.1, 1.9, [10.7, 12.0], 3),
+      ]},
     ],
-    extra: (tools, F) => {
-      void neckGableScrolls;
-      // 1. White sandstone scrolled neck gables + stepped pediments & loft frames (Houses #1, #2, #3, #5)
-      for (const [sL, sR] of [[6.45, 11.55], [11.75, 16.72], [16.95, 21.85], [26.82, 31.35]] as const) {
-        const sC = (sL + sR) / 2;
-        const neckW = Math.min(2.35, (sR - sL) * 0.46);
-        // Side sandstone volute scroll cheeks stepping up along the neck gable
-        slab(tools, F.f, sC - neckW / 2 - 0.55, 11.0, 0.95, 0.75, 0.16, C.stone, 0);
-        slab(tools, F.f, sC + neckW / 2 + 0.55, 11.0, 0.95, 0.75, 0.16, C.stone, 0);
-        slab(tools, F.f, sC - neckW / 2 - 0.18, 12.1, 0.36, 2.20, 0.16, C.stone, 0);
-        slab(tools, F.f, sC + neckW / 2 + 0.18, 12.1, 0.36, 2.20, 0.16, C.stone, 0);
-        // Top sandstone triangular crest & hoist beam
-        slab(tools, F.f, sC, 14.55, neckW + 0.35, 0.55, 0.22, C.stone, 0);
-        slab(tools, F.f, sC, 14.85, 0.16, 0.16, 0.85, C.walnut, 0);
-        // Attic & loft dark window panes framed in crisp white stone (since shell owns wall above stepTop)
-        slab(tools, F.f, sC, 10.65, 1.38, 1.65, 0.14, C.stone, 0);
-        slab(tools, F.f, sC, 10.82, 1.05, 1.30, 0.11, C.charcoal, 0.13);
-        slab(tools, F.f, sC, 12.85, 0.92, 1.05, 0.14, C.stone, 0);
-        slab(tools, F.f, sC, 12.98, 0.65, 0.78, 0.11, C.charcoal, 0.13);
+    extra: (t, F) => {
+      // A: string courses and the erker
+      for (const y of [3.3, 11.6]) slab(t, F.f, 3.165, y, 6.33, 0.3, 0.08, C.stone, 0);
+      erker(t, F, 2.9, 2.4, [3.5, 6.4, 9.6, 12.8], 0.7);
+      // the neck gables: claw pieces, neck and segmental crown over each shoulder line; a window in each neck
+      const necks: [number, number, number, number, number, number, number, number][] = [
+        // x0, x1, axis, neckHalf, shoulder, clawTop, cornice, apex
+        [6.35, 11.63, 8.85, 1.3, 12.9, 15.0, 16.3, 17.4], [11.67, 16.81, 14.2, 1.3, 13.1, 15.0, 15.9, 16.7],
+        [16.85, 21.97, 19.35, 1.3, 13.1, 15.0, 15.6, 16.5], [26.72, 31.46, 29.1, 1.2, 12.5, 14.0, 15.4, 16.3],
+      ];
+      for (const [x0, x1, axis, neckHalf, sh, ct, cy, ap] of necks) {
+        neckGable(t, F.f, {x0, x1, axis, neckHalf, shoulderY: sh, clawTopY: ct, corniceY: cy, corniceH: 0.22, corniceHalf: neckHalf + 0.2,
+          apexY: ap, crown: 'segment', footScroll: false, thick: 0.4}, {wall: C.brick, trim: C.stone, neck: C.brick});
+        slab(t, F.f, axis, sh + 0.9, 0.75, 1.0, 0.06, C.dark, 0);
+        slab(t, F.f, axis, sh + 0.85, 0.9, 0.06, 0.1, C.frame, 0);
+        slab(t, F.f, axis, cy - 0.5, 0.16, 0.16, 1.0, C.walnut, -0.3);
       }
-
-      // 2. Monumental white bracketed console cornice on center stone house #4 & right cornice house #6
-      longBand(tools, F, 21.99, 26.70, 12.35, 13.15, 0.34, C.stone);
-      for (const sx of [22.15, 23.60, 25.05, 26.52]) slab(tools, F.f, sx, 11.95, 0.24, 0.55, 0.28, C.stone, 0);
-      longBand(tools, F, 31.48, 34.78, 12.45, 13.15, 0.30, C.stone);
-      slab(tools, F.f, 33.15, 13.18, 0.16, 0.16, 0.90, C.walnut, 0);
-
-      // 3. Left (s 3.15) and far-right (s 36.4) 3-storey white projecting timber erker bays
-      for (const [sE, wE, y0, y1] of [[3.15, 4.10, 2.75, 11.45], [36.40, 2.65, 2.85, 11.20]] as const) {
-        slab(tools, F.f, sE - wE / 2 + 0.16, y0, 0.30, y1 - y0, 0.68, C.stone, 0);
-        slab(tools, F.f, sE + wE / 2 - 0.16, y0, 0.30, y1 - y0, 0.68, C.stone, 0);
-        slab(tools, F.f, sE, y0, 0.22, y1 - y0, 0.68, C.stone, 0);
-        for (const yBand of [y0, y0 + 2.75, y0 + 5.55, y1 - 0.35]) {
-          slab(tools, F.f, sE, yBand, wE + 0.16, 0.34, 0.74, C.stone, 0);
-        }
-        // Dark glazed window recess backing anchored at wall plane (0.50m vs 0.68m = 18cm depth separation)
-        slab(tools, F.f, sE - wE * 0.25, y0 + 0.35, wE * 0.40, y1 - y0 - 0.70, 0.50, C.charcoal, 0);
-        slab(tools, F.f, sE + wE * 0.25, y0 + 0.35, wE * 0.40, y1 - y0 - 0.70, 0.50, C.charcoal, 0);
-      }
-
-      // 4. Raised stone stoep landings + crisp dark iron railings along canal entries
-      for (const [sS, wS] of [[10.65, 1.85], [15.55, 1.80], [21.65, 3.30], [31.35, 2.75]] as const) {
-        slab(tools, F.f, sS, 0, wS, 1.12, 1.25, C.plinth, 0);
-        slab(tools, F.f, sS, 1.12, wS, 0.08, 1.32, C.stone, 0);
-        slab(tools, F.f, sS - wS / 2 + 0.06, 1.20, 0.06, 0.72, 1.20, C.charcoal, 0);
-        slab(tools, F.f, sS + wS / 2 - 0.06, 1.20, 0.06, 0.72, 1.20, C.charcoal, 0);
-        slab(tools, F.f, sS, 1.88, wS, 0.06, 1.20, C.charcoal, 0);
-      }
+      // E: cornice over the white attic; G: the deep box cornice and its hoist beam
+      cornice(t, F.f, 21.99, 26.7, 14.0, {h: 0.4, proj: 0.4, col: C.stone});
+      for (let k = 0; k < 6; k++) slab(t, F.f, 22.6 + k * 0.8, 13.45, 0.18, 0.18, 0.06, C.dark, 0);
+      cornice(t, F.f, 31.48, 34.78, 13.3, {h: 0.8, proj: 0.7, col: C.stone});
+      slab(t, F.f, 33.1, 12.7, 0.16, 0.16, 1.2, C.walnut, -0.2);
+      // H: white shop-front posts and fascia, the two-storey erker, the brick corbel band
+      for (const s0 of [34.88, 36.62, 37.94]) slab(t, F.f, s0, 0, 0.2, 3.4, 0.1, C.stone, 0);
+      erker(t, F, 36.1, 2.4, [3.6, 6.9, 10.3], 0.75);
+      slab(t, F.f, 36.41, 12.4, 3.26, 0.7, 0.12, C.red, 0);
+      // stoops
+      stoop(t, F, 9.95, 12.85, 1.5, 1.25, 1);
+      stoop(t, F, 20.4, 21.8, 1.5, 1.25, -1);
+      stoop(t, F, 23.9, 24.9, 1.3, 1.1, 1);
+      stoop(t, F, 29.95, 32.4, 1.45, 1.25, -1);
     },
   };
 
@@ -262,6 +228,8 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
 
   const isPlain = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) =>
     w.len < 3.4 || w.yt - w.yb < 3.4
+    // the NE side on the Nieuwe Herengracht corner is blank brick in the photo (w02-43)
+    || (w.n[0] > 0.5 && w.n[1] < -0.5)
     || (w.cz < -10 && w.yt < 8.5)
     || (w.cx > -10 && w.cx < 12 && w.cz > -11 && w.cz < 7 && Math.abs(w.cx * 0.731 + w.cz * 0.682) < 6.5);
 

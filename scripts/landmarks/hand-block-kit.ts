@@ -560,3 +560,113 @@ export function mergeGableHalves(surfs: Surface[], pandOf?: number[]): {surfaces
   }
   return {surfaces: list, ...(pands ? {pands} : {}), merged};
 }
+
+/** A run of a street front whose wall tops are square at `top` (m): a cornice or parapet line, `s0..s1` along the front.
+ * `lift`: the roof's front-edge vertices in the run are raised to `top` as well as lowered (the roof starts behind the parapet
+ * at its top, so a 3DBAG eave lower than the top storey's windows no longer crosses them). */
+/**
+ * One run of a squared front: s0..s1 along the line, the level top; `lift` also raises roof corners on the line to it;
+ * `keepRoof` leaves the roof alone (a neck gable's saddle roof keeps its ridge: the gable solids drawn over the shoulder
+ * line close the front, and pulling the ridge end down to the shoulder made a pyramid of every roof).
+ */
+export type FrontTop = {s0: number; s1: number; top: number; lift?: boolean; keepRoof?: boolean};
+/**
+ * Square the tops of the shell's walls on a street front (lane rereview-ens-b-20261209). 3DBAG draws a canal house under a
+ * saddle roof whose ridge runs back from the street as a triangle-topped front wall, but the photo's cornice (lijstgevel) or
+ * gable shoulder is level: every wall piece lying on the front line `L` (every vertex within `tol` m of it) is cut at each
+ * run's ends and redrawn there as a rectangle from its foot to the run's `top` (raised as a free-standing parapet where the
+ * roof is lower, lowered where 3DBAG's gable rose higher); the roof vertices on the front line inside a run that stand above
+ * its top come down to it, so no roof pokes through the parapet. Wall parts outside every run, walls off the line and the
+ * other surfaces pass through unchanged and in order; with no runs the input is returned as is.
+ */
+export function squareFrontTops<S extends {type: string; rings: number[][][]}>(surfs: S[], L: {a: P2; b: P2}, runs: FrontTop[], tol = 0.35): S[] {
+  if (!runs.length) return surfs;
+  const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len];
+  const sOf = (p: number[]) => (p[0] - L.a[0]) * u[0] + (p[2] - L.a[1]) * u[1];
+  const oOf = (p: number[]) => (p[0] - L.a[0]) * -u[1] + (p[2] - L.a[1]) * u[0];
+  const runAt = (s: number) => runs.find(r => s >= r.s0 - 1e-6 && s <= r.s1 + 1e-6);
+  const newell = (r: number[][]) => {
+    let nx = 0, nz = 0;
+    for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nx += (a[1] - c[1]) * (a[2] + c[2]); nz += (a[0] - c[0]) * (a[1] + c[1]); }
+    return [nx, nz];
+  };
+  const clip = (r: number[][], f: (p: number[]) => number) => {
+    const out: number[][] = [];
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = r[(i + 1) % r.length], da = f(a), db = f(b);
+      if (da >= 0) out.push(a);
+      if ((da >= 0) !== (db >= 0)) { const k = da / (da - db); out.push(a.map((v, j) => v + (b[j] - v) * k)); }
+    }
+    return out;
+  };
+  const out: S[] = [];
+  for (const sf of surfs) {
+    const r = sf.rings[0];
+    if (sf.type === 'RoofSurface') {
+      // a vertex on a run end belongs to the run the roof itself lies over (its ring's mean s), not to the neighbour's
+      const mid = r.reduce((a, p) => a + sOf(p), 0) / r.length;
+      const runOf = (p: number[]) => {
+        if (Math.abs(oOf(p)) >= tol) return undefined;
+        const near = runs.filter(q => sOf(p) >= q.s0 - 0.05 && sOf(p) <= q.s1 + 0.05);
+        const run = near.find(q => mid >= q.s0 && mid <= q.s1) ?? runAt(sOf(p));
+        return run?.keepRoof ? undefined : run;
+      };
+      const moved = (p: number[]) => { const run = runOf(p); return !!run && (p[1] > run.top || (!!run.lift && p[1] < run.top)); };
+      out.push(r.some(moved) ? {...sf, rings: [r.map(p => (moved(p) ? [p[0], runOf(p)!.top, p[2]] : p)), ...sf.rings.slice(1)]} : sf);
+      continue;
+    }
+    if (sf.type !== 'WallSurface' || sf.rings.length > 1 || !r.every(p => Math.abs(oOf(p)) < tol)) { out.push(sf); continue; }
+    const ss = r.map(sOf), lo = Math.min(...ss), hi = Math.max(...ss);
+    const hits = runs.filter(q => q.s1 > lo + 0.01 && q.s0 < hi - 0.01);
+    if (!hits.length || hi - lo < 0.05) { out.push(sf); continue; }
+    const [nx, nz] = newell(r), y0 = Math.min(...r.map(p => p[1]));
+    const pt = (s: number): number[] => { const k = (s - lo) / (hi - lo), A = r[ss.indexOf(lo)], B = r[ss.indexOf(hi)]; return [A[0] + (B[0] - A[0]) * k, A[2] + (B[2] - A[2]) * k]; };
+    // the parts outside every run keep their own outline
+    const cuts = [lo, ...hits.flatMap(q => [Math.max(lo, q.s0), Math.min(hi, q.s1)]), hi];
+    for (let k = 0; k + 1 < cuts.length; k += 2) {
+      if (cuts[k + 1] - cuts[k] < 0.01) continue;
+      const part = clip(clip(r, p => sOf(p) - cuts[k]), p => cuts[k + 1] - sOf(p));
+      if (part.length >= 3) out.push({...sf, rings: [part]});
+    }
+    for (const q of hits) {
+      const s0 = Math.max(lo, q.s0), s1 = Math.min(hi, q.s1), A = pt(s0), B = pt(s1);
+      let ring = [[A[0], y0, A[1]], [B[0], y0, B[1]], [B[0], q.top, B[1]], [A[0], q.top, A[1]]];
+      const [mx, mz] = newell(ring);
+      if (mx * nx + mz * nz < 0) ring = ring.reverse();
+      out.push({...sf, rings: [ring]});
+    }
+  }
+  return out;
+}
+
+/**
+ * Lay a front's wall pieces on one plane. 3DBAG draws a terrace front as pieces a few centimetres in front of or behind each
+ * other; a front's `extra` stands on their area-weighted mean plane, so a band or slab drawn on it lands exactly on a piece
+ * standing proud by its depth and z-fights (amstel-127-135's Intercodam, 2026-12-09). Every vertex of every surface within
+ * `tol` of the line a-b (in plan) and between s0 and s1 along it moves onto the line, so shared corners stay shared and the
+ * shell stays closed; a surface left with no area (the short step wall between two pieces) is dropped. Other vertices and
+ * surfaces are unchanged; with no span (s1 <= s0) the input is returned as is.
+ */
+export function flushFront<S extends {type: string; rings: number[][][]}>(surfs: S[], L: {a: P2; b: P2}, s0: number, s1: number, tol = 0.15): S[] {
+  if (!(s1 > s0)) return surfs;
+  const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len], n: P2 = [-u[1], u[0]];
+  const move = (p: number[]): number[] => {
+    const dx = p[0] - L.a[0], dz = p[2] - L.a[1], s = dx * u[0] + dz * u[1], d = dx * n[0] + dz * n[1];
+    if (Math.abs(d) > tol || d === 0 || s < s0 - 1e-3 || s > s1 + 1e-3) return p;
+    return [p[0] - d * n[0], p[1], p[2] - d * n[1], ...p.slice(3)];
+  };
+  const area = (r: number[][]) => {
+    let x = 0, y = 0, z = 0;
+    for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; x += (a[1] - c[1]) * (a[2] + c[2]); y += (a[2] - c[2]) * (a[0] + c[0]); z += (a[0] - c[0]) * (a[1] + c[1]); }
+    return Math.hypot(x, y, z) / 2;
+  };
+  const out: S[] = [];
+  for (const f of surfs) {
+    let moved = false;
+    const rings = f.rings.map(r => r.map(p => { const q = move(p); if (q !== p) moved = true; return q; }));
+    if (!moved) { out.push(f); continue; }
+    if (area(rings[0]) < 1e-3) continue;
+    out.push({...f, rings});
+  }
+  return out;
+}

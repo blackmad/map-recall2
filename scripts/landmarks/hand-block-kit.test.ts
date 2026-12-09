@@ -819,3 +819,76 @@ test('Front.facing: a wall 14 deg off a front matches it at the default 0.97 but
   // the flat front itself still takes it
   assert.equal(frontOf([{...facet, facing: 0.995}, {tag: 'main', a: [-1, 0] as P2, b: [5, 0] as P2, n: [0, 1] as P2, segs: [], facing: 0.995}], w)?.F.tag, 'main');
 });
+
+// ---- squareFrontTops (lane rereview-ens-b-20261209) ----------------------------------------------------------------
+import {squareFrontTops} from './hand-block-kit';
+
+test('squareFrontTops squares a triangle-topped front wall to the run top and lowers the roof edge on the line', () => {
+  // a 6 m front along x (z = 0), 3DBAG gable: eaves 8 m at the party walls, apex 12 m mid-front; a roof edge on the line
+  const wall = {type: 'WallSurface', rings: [[[0, 0, 0], [6, 0, 0], [6, 8, 0], [3, 12, 0], [0, 8, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 8, 0], [3, 12, 0], [3, 12, 10], [0, 8, 10]]]};
+  const back = {type: 'WallSurface', rings: [[[0, 0, 10], [0, 8, 10], [6, 8, 10], [6, 0, 10]]]};
+  const out = squareFrontTops([wall, roof, back], {a: [0, 0], b: [10, 0]}, [{s0: 0, s1: 6, top: 10.5}]);
+  assert.equal(out.length, 3);
+  const w = out.find(s => s.type === 'WallSurface' && s.rings[0].every(p => p[2] === 0))!;
+  assert.deepEqual(w.rings[0].map(p => p[1]).sort((a, b) => a - b), [0, 0, 10.5, 10.5]);
+  // same facing as the input (Newell x/z of the wall keep their sign)
+  const n = (r: number[][]) => { let nz = 0; for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; nz += (a[0] - c[0]) * (a[1] + c[1]); } return Math.sign(nz); };
+  assert.equal(n(w.rings[0]), n(wall.rings[0]));
+  const rf = out.find(s => s.type === 'RoofSurface')!;
+  assert.deepEqual(rf.rings[0].map(p => p[1]), [8, 10.5, 12, 8]);
+  assert.equal(out.find(s => s === back), back);
+});
+
+test('squareFrontTops cuts a wall at a run end and keeps the part outside it; no runs is the identity', () => {
+  const wall = {type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 9, 0], [0, 9, 0]]]};
+  const out = squareFrontTops([wall], {a: [0, 0], b: [10, 0]}, [{s0: 4, s1: 10, top: 12}]);
+  assert.equal(out.length, 2);
+  const xs = (s: {rings: number[][][]}) => s.rings[0].map(p => p[0]);
+  assert.deepEqual([Math.min(...xs(out[0])), Math.max(...xs(out[0]))], [0, 4]);
+  assert.equal(Math.max(...out[0].rings[0].map(p => p[1])), 9);
+  assert.equal(Math.max(...out[1].rings[0].map(p => p[1])), 12);
+  const same = [wall];
+  assert.equal(squareFrontTops(same, {a: [0, 0], b: [10, 0]}, []), same);
+});
+
+test('squareFrontTops with lift raises the roof edge on the line to the run top', () => {
+  const roof = {type: 'RoofSurface', rings: [[[0, 8, 0], [3, 12, 0], [3, 12, 10], [0, 8, 10]]]};
+  const [rf] = squareFrontTops([roof], {a: [0, 0], b: [10, 0]}, [{s0: 0, s1: 6, top: 10.5, lift: true}]);
+  assert.deepEqual(rf.rings[0].map(p => p[1]), [10.5, 10.5, 12, 8]);
+});
+
+test('squareFrontTops gives a roof corner on a run end the run the roof lies over', () => {
+  // roof over 4..8 (second run, top 16) with its corner at s 4, the first run (0..4, top 11) ending there
+  const roof = {type: 'RoofSurface', rings: [[[4, 11.5, 0], [8, 14, 0], [8, 14, 10], [4, 11.5, 10]]]};
+  const [rf] = squareFrontTops([roof], {a: [0, 0], b: [10, 0]}, [{s0: 0, s1: 4, top: 11, lift: true}, {s0: 4, s1: 8, top: 16, lift: true}]);
+  assert.deepEqual(rf.rings[0].map(p => p[1]), [16, 16, 14, 11.5]);
+});
+
+test('flushFront lays front pieces on the line, drops the step wall between them, keeps the rest', async () => {
+  const {flushFront} = await import('./hand-block-kit');
+  // two front pieces along x: 0..5 at z = 0.06 (proud), 5..10 at z = 0; the 6 cm step wall at x = 5; a roof edge on the line
+  const proud = {type: 'WallSurface', rings: [[[0, 0, 0.06], [5, 0, 0.06], [5, 9, 0.06], [0, 9, 0.06]]]};
+  const step = {type: 'WallSurface', rings: [[[5, 0, 0.06], [5, 0, 0], [5, 9, 0], [5, 9, 0.06]]]};
+  const flush = {type: 'WallSurface', rings: [[[5, 0, 0], [10, 0, 0], [10, 9, 0], [5, 9, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 9, 0.06], [5, 9, 0.06], [5, 12, 6], [0, 12, 6]]]};
+  const far = {type: 'WallSurface', rings: [[[0, 0, 0.5], [0, 9, 0.5], [0, 9, 6]]]};
+  const out = flushFront([proud, step, flush, roof, far], {a: [0, 0], b: [10, 0]}, 0, 10, 0.15);
+  assert.equal(out.length, 4);
+  assert.ok(out[0].rings[0].every(p => Math.abs(p[2]) < 1e-12));
+  assert.equal(out[1], flush);
+  assert.deepEqual(out[2].rings[0].map(p => +p[2].toFixed(9)), [0, 0, 6, 6]);
+  assert.equal(out[3], far);
+  const same = [proud];
+  assert.equal(flushFront(same, {a: [0, 0], b: [10, 0]}, 0, 0), same);
+  // outside the span: unchanged
+  assert.equal(flushFront([proud], {a: [0, 0], b: [10, 0]}, 6, 10)[0], proud);
+});
+
+test('squareFrontTops with keepRoof squares the wall and leaves the roof on the line alone', () => {
+  const wall = {type: 'WallSurface', rings: [[[0, 0, 0], [6, 0, 0], [6, 8, 0], [3, 12, 0], [0, 8, 0]]]};
+  const roof = {type: 'RoofSurface', rings: [[[0, 8, 0], [3, 12, 0], [3, 12, 10], [0, 8, 10]]]};
+  const out = squareFrontTops([wall, roof], {a: [0, 0], b: [10, 0]}, [{s0: 0, s1: 6, top: 9.5, lift: true, keepRoof: true}]);
+  assert.deepEqual(out[0].rings[0].map(p => p[1]).sort((a, b) => a - b), [0, 0, 9.5, 9.5]);
+  assert.equal(out[1], roof);
+});

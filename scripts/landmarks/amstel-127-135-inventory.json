@@ -27,28 +27,37 @@
      "id": "ams_charcoal_pediment_townhouses",
      "kind": "relief",
      "where": "north Amstel charcoal townhouses (s 0..19.7)",
-     "approxSizeM": [19.7, 15.8],
+     "approxSizeM": [
+      19.7,
+      15.8
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00286",
-     "how": "charcoal greyBrick canal houses with white arched doorway pediments, crisp window sills, deep white cornices and loft hoist beams"
+     "how": "127: neck gable (neckGable kit) over a 10.5 m shoulder, two bays, raised ground floor over a shared stoop; 129: cornice with a white crest and hoist beam; 131-133: three bays each, arched door cases, one heavy white cornice; front tops squared to the photo lines (squareFrontTops) in place of 3DBAG triangles"
     },
     {
      "id": "ams_intercodam_corbel_and_turret",
      "kind": "tower",
      "where": "center Amstel Intercodam showroom (s 19.7..34.2)",
-     "approxSizeM": [14.6, 15.4],
+     "approxSizeM": [
+      14.6,
+      15.4
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00286",
-     "how": "black-brick showroom with crisp horizontal white corbel-table frieze, white string course, keystone door frame and right attic loggia gable turret"
+     "how": "black brick front with four shop openings, white sill course and head blocks, relieving arches over the first floor, 14-tooth dentil frieze and cornice; the turret over its own door case: tower box over the cornice, loggia arch, balcony, gable with white rakes and finial"
     },
     {
      "id": "ams_white_cantilever_balcony_wing",
      "kind": "balcony-ironwork",
      "where": "south Amstel modernist white wing (s 34.2..53.6)",
-     "approxSizeM": [19.3, 15.4],
+     "approxSizeM": [
+      19.3,
+      15.4
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00286",
-     "how": "smooth cream stucco apartment facade with three stacked tiers of crisp white projecting concrete balcony trays above glazed ground showroom"
+     "how": "four storeys over shop glass; three balcony stacks with concrete floor slabs, solid fronts and bar railings at the sides (photo chords 2025-06-19); window bays measured per storey"
     }
    ]
   },
@@ -69,10 +78,13 @@
      "id": "ams_rear_arched_carriage_lane",
      "kind": "relief",
      "where": "east rear lane elevation w02-74",
-     "approxSizeM": [39.9, 15.4],
+     "approxSizeM": [
+      39.9,
+      15.4
+     ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002544_pano_0000_002291",
-     "how": "charcoal brick coach-house rear elevation with wide white-trimmed arched ground bays and regular upper sashes under continuous white eaves"
+     "how": "nine bays of segment-headed windows over four carriage arches with white piers, stair window over its door, white sill course and cornice; the flats’ rear with its balcony stack"
     }
    ]
   },
@@ -93,10 +105,13 @@
      "id": "ams_south_curved_showroom_corner",
      "kind": "other",
      "where": "south cross-street modern elevation w03-163",
-     "approxSizeM": [21.5, 15.4],
+     "approxSizeM": [
+      21.5,
+      15.4
+     ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002544_pano_0000_002269",
-     "how": "cream concrete modernist base and upper horizontal balcony bands wrapping south side street"
+     "how": "the flats’ side street: glass ground floor, a balcony stack (three storeys), two four-light bays, four two-light windows; the top storey of the middle 21.5 m set back 1.83 m with its own windows"
     }
    ]
   },
@@ -201,10 +216,16 @@
      "id": "ams_alley_red_doors",
      "kind": "other",
      "where": "north alley charcoal side wall w10-71",
-     "approxSizeM": [10.6, 11.8],
-     "plan": "simplified",
+     "approxSizeM": [
+      10.6,
+      11.8
+     ],
+     "plan": "skipped",
      "seenIn": "TMX7316010203-002544_pano_0000_002287",
-     "how": "charcoal greyBrick side wall with red service doors and crisp white glazed sashes"
+     "skip": {
+      "reason": "not-visible",
+      "note": "re-review 2026-12-09: the red doors belong to a neighbouring building seen past the block; the block’s north walls stand against Carré"
+     }
     }
    ]
   }

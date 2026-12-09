@@ -1,221 +1,303 @@
 import type {BuildingTools} from './cultural-builders';
-import {slab} from './nearbar-kit';
-import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, roofSlope, type Front, type P2, type Zone} from './hand-block-kit';
+import {slab, poly} from './nearbar-kit';
+import {type Col, type OpenOpts, type FR} from './modern-front-kit';
+import {buildHandBlock, mergeGableHalves, flushFront, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import {weldTJunctions} from './canal-front-kit';
+import {cornice, weldTJunctions} from './canal-front-kit';
+import {neckGable} from './neck-gable';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import source from './amstel-127-135-footprints.json';
 
 /**
- * Amstel 127-135 riverfront ensemble next to Royal Theatre Carre (6 contiguous panden, 4
- * Rijksmonumenten anchored at BAG 0363100012182166).
+ * Amstel 127-135, the riverfront block between Carré and the side-street corner (six BAG pands, anchor 0363100012182166).
  *
- * Read from the rectified Gemeente Amsterdam panoramas (CC BY 4.0) of
- * scripts/landmarks/amstel-127-135-brief.md:
- *  - Amstel WSW riverfront (w01-253, 53.6 m):
- *     * North charcoal brick canal houses (s 0..19.7) with crisp curved white doorway pediments,
- *       window sills, deep white cornices and loft hoist beams;
- *     * Intercodam showroom (s 19.7..34.3): black brick with white string course, horizontal white
- *       corbel-tooth frieze, keystone entrance and right gabled attic loggia turret;
- *     * Modernist white stucco apartment wing (s 34.3..53.6) with glazed showroom plinth and 3
- *       stacked tiers of crisp white cantilevered concrete balconies.
- *  - East coach-house rear lane w02-74: charcoal brick with wide arched carriage openings;
- *  - North alley side w10-71: charcoal brick with three bold red service doors.
+ * Re-read on 2026-12-09 (lane rereview-ens-b) from rectified Gemeente Amsterdam panoramas (CC BY 4.0) cut per 13.6 m chord
+ * from the least oblique panorama (recording_2025-06-19_04-38-42_00282 / 00285 / 00288 / 00290 on the Amstel,
+ * TMX7316010203-002544_pano_0000_002288 / 002291 and recording_2025-06-19_04-38-42_00307 on the rear lane,
+ * TMX7316010203-002544_pano_0000_002269 / 002271 and b_20250130_1255_Track03_Sphere_00001 on the side street), every position
+ * anchored on the BAG pand lines along the front:
+ *  - Amstel front (s from the Carré end): 127 (0-4.18) a neck gable, two bays, raised ground floor over a stoop; 129
+ *    (4.18-8.29) a cornice front with a white crest; 131 and 133 (8.29-13.97, 13.98-19.68) five-storey cornice houses, three
+ *    bays each, arched front doors, one heavy white cornice; the Intercodam (19.68-30.94) black brick with white string
+ *    courses, relieving arches, a dentil frieze and the turret over its own door; the 1950s white flats (30.94-53.58),
+ *    four storeys over shop glass, three stacks of balconies with solid fronts and bar railings at the sides.
+ *  - Rear lane: the flats' back (balcony stack, wide and narrow windows) and the Intercodam warehouse, nine bays of
+ *    segment-headed windows over carriage arches, a stair window over its door.
+ *  - Side street: the flats' long side, glass ground floor, a balcony stack, two wide bays and four two-light windows.
+ * The north walls stand against Carré and are seen from no street: plain. The previous build's red doors there, the rule
+ * grid and 3DBAG's triangle gables over the cornice houses are gone.
  */
 const C = {
   brick: 'brick',
-  red: 'red',
   charcoal: 'greyBrick',
+  render: 'pink',
   stone: 'stone',
-  plinth: 'concrete',
+  plinth: 'blue',
+  balc: 'concrete',
+  loggia: 'green',
   frame: 'frame',
   dark: 'dark',
-  walnut: 'bronze',
+  beam: 'bronze',
   tile: 'ochre',
   flatRoof: 'slate',
+  rail: 'copper',
 } as const satisfies Record<string, Col>;
 
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const R1: [number, number] = [4.05, 6.75];
-const R2: [number, number] = [7.45, 9.75];
-const R3: [number, number] = [10.45, 12.15];
-const RG: [number, number] = [0.75, 3.15];
-const DG: [number, number] = [0.35, 3.25];
-
-const SASH = (cols = 2): OpenOpts => ({depth: 0.16, edge: 0.08, bar: 0.05, frame: C.frame, cols, bars: [1.05]});
-const DOOR = (back: Col = C.walnut): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [2.15], back});
-const SHOP = (cols = 3): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: [2.15]});
+const SASH = (h: number, cols = 2): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.05, frame: C.frame, cols, bars: [h * 0.58]});
+const DOOR = (back: Col = C.dark): OpenOpts => ({depth: 0.24, edge: 0.07, bar: 0.05, frame: C.frame, back});
+const GLASS = (cols = 2): OpenOpts => ({depth: 0.2, edge: 0.06, bar: 0.05, frame: C.frame, cols});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
+const sash = (s: number, w: number, y: [number, number], cols = 2): Win => ({s, w, y, o: SASH(y[1] - y[0], cols)});
+const RIB = {frame: C.frame, depth: 0.2, edge: 0.06};
+
+/** Storey floors of the 1950s flats (3DBAG eaves 15.4 m; the photo's slab lines scaled to it). */
+const FL = [3.53, 6.49, 9.45, 12.4];
+
+/** A cantilevered balcony: floor slab, solid front, bar railings on the sides (the photo's balconies). */
+function balcony(b: BuildingTools, F: FR, t: number, w: number, y: number, depth: number) {
+  slab(b, F.f, t, y - 0.24, w, 0.24, depth + 0.2, C.balc, -0.2);
+  slab(b, F.f, t, y, w, 1.05, 0.12, C.balc, depth - 0.12);
+  for (const side of [-1, 1]) {
+    const ts = t + side * (w / 2 - 0.03);
+    slab(b, F.f, ts, y + 1.0, 0.05, 0.05, depth - 0.12, C.rail, 0);
+    for (let k = 1; k * 0.3 < depth - 0.15; k++) slab(b, F.f, ts, y, 0.03, 1.0, 0.03, C.rail, k * 0.3 - 0.015);
+  }
+}
+
+/** A white door case: two jambs and a head round an opening s +- w/2, y0..y1 (a frame, never a panel over the door). */
+function doorCase(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number, jamb = 0.2) {
+  for (const side of [-1, 1]) slab(b, F.f, s + side * (w / 2 + jamb / 2), y0, jamb, y1 - y0, 0.08, C.stone, -0.02);
+  slab(b, F.f, s, y1, w + 2 * jamb, 0.25, 0.1, C.stone, -0.02);
+}
+
+/** An inverted-V coping band over a gable W wide and H high, `c` thick (outline in the wall frame, foot at y = 0). */
+const rakeBand = (W: number, H: number, c: number): [number, number][] =>
+  [[-W / 2, 0], [0, H], [W / 2, 0], [W / 2 - c * 1.4, 0], [0, H - c * 1.4], [-W / 2 + c * 1.4, 0]];
 
 export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
-  const dd = dropDoubledWalls(raw0.surfaces, raw0.surfacePand);
+  // Carré's flue behind no. 127 rises to 19.3 m in 3DBAG: capped at a chimney's height
+  const capped = raw0.surfaces.map((f, i) => (raw0.surfacePand[i] === 0 ? {...f, rings: f.rings.map(r => r.map(p => (p[1] > 12.3 && p[2] < -14 ? [p[0], 12.3, p[2]] : p)))} : f));
+  const dd = dropDoubledWalls(capped, raw0.surfacePand);
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
-  const mg = mergeGableHalves(feet as never, dd.pands);
+  const AMSTEL = {a: [-17.01, -12.25] as P2, b: [-1.52, 39.04] as P2};
+  // the gable shoulder and cornice lines read off the photo, in place of 3DBAG's triangle-topped fronts
+  const TOPS: FrontTop[] = [{s0: 0, s1: 4.18, top: 10.5, lift: true}, {s0: 4.18, s1: 8.29, top: 11.8, lift: true}, {s0: 8.29, s1: 19.68, top: 16.9, lift: true}];
+  // and 131-133's roofs, whose 3DBAG hips start up to 2 m behind the front, start at the cornice top
+  const sq = feet.map(f => squareFrontTops(f.type === 'RoofSurface' ? squareFrontTops([f], AMSTEL, [TOPS[2]], 2.0) : [f], AMSTEL, TOPS, 0.6))
+    // the Intercodam's 3DBAG pieces stand a few cm in and out of each other: one plane, so its courses never sit on a proud piece
+    .map(l => flushFront(l, AMSTEL, 19.68, 30.94, 0.12));
+  const pands0 = dd.pands ?? raw0.surfacePand;
+  const mg = mergeGableHalves(sq.flat() as never, sq.flatMap((l, i) => l.map(() => pands0[i])));
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
   const src: Src = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
 
+  // ---- Amstel front ---------------------------------------------------------------------------------------------------
+  const R1: [number, number] = [5.8, 7.9], R2: [number, number] = [8.6, 10.1];
+  const H1: [number, number] = [3.1, 5.7], H2: [number, number] = [6.6, 8.6], H3: [number, number] = [9.5, 11.5], H4: [number, number] = [12.1, 13.7];
+  const ICOLS = [21.0, 23.0, 25.0, 27.05], TURRET = 29.6;
   const fAmstel: Front = {
     tag: 'w01-253',
-    a: [-17.01, -12.25],
-    b: [-1.52, 39.04],
+    a: AMSTEL.a,
+    b: AMSTEL.b,
     n: norm2(-0.96, 0.29),
     ownEdge: true,
     segs: [
-      // North low twin charcoal canal houses (s 0.04..10.19, stepTop 8.7..9.0)
-      {
-        s: [0, 10.2],
-        bands: [[1.15, C.plinth], [99, C.charcoal]],
-        wins: [
-          ...[1.3, 3.1, 5.2, 7.1, 9.0].map(s => ({s, w: 0.95, y: [1.20, 3.35] as [number, number], o: SASH(2)})),
-          ...[1.3, 3.1, 5.2, 7.1, 9.0].map(s => ({s, w: 0.92, y: R1, o: SASH(2)})),
-        ],
-      },
-      // High 4-storey charcoal twin townhouses (s 10.19..19.69, splits 12.53, 13.97, 16.14, 17.67)
-      {
-        s: [10.2, 19.7],
-        bands: [[1.15, C.plinth], [99, C.charcoal]],
-        wins: [
-          {s: 11.35, w: 1.05, y: [1.15, 3.55], o: DOOR(C.dark)},
-          {s: 13.25, w: 0.85, y: [1.15, 3.45], o: SASH(2)},
-          {s: 15.05, w: 1.05, y: [1.15, 3.45], o: SASH(2)},
-          {s: 16.90, w: 0.85, y: [1.15, 3.45], o: SASH(2)},
-          {s: 18.68, w: 1.05, y: [1.15, 3.55], o: DOOR(C.dark)},
-          ...[11.35, 13.25, 15.05, 16.90, 18.68].flatMap(s => [R1, R2].map(y => ({s, w: 0.88, y, o: SASH(2)}))),
-          ...[11.35, 15.05].map(s => ({s, w: 0.88, y: [10.05, 11.30] as [number, number], o: SASH(2)})),
-        ],
-      },
-      // Intercodam flagship black-brick showroom + right turret bay (s 19.69..34.26, splits 27.06, 30.94)
-      {
-        s: [19.7, 34.3],
-        bands: [[99, C.charcoal]],
-        wins: [
-          ...[21.3, 23.4, 25.5].map(s => ({s, w: 1.45, y: [0.55, 3.25] as [number, number], o: SASH(2)})),
-          {s: 29.0, w: 1.25, y: DG, o: DOOR(C.dark)},
-          {s: 32.6, w: 1.45, y: [0.55, 3.25], o: SASH(2)},
-          ...[21.0, 22.9, 24.8, 26.5, 29.0, 32.6].flatMap(s =>
-            [[4.15, 6.75], [7.55, 10.15]].map(y => ({s, w: 1.15, y: y as [number, number], o: SASH(2)})),
-          ),
-        ],
-      },
-      // White modernist cantilevered-balcony apartment wing (s 34.26..53.59, single wall)
-      {
-        s: [34.3, 53.6],
-        bands: [[99, C.stone]],
-        wins: [
-          ...[36.5, 41.5, 46.5, 51.0].map(s => ({s, w: 3.10, y: [0.40, 3.15] as [number, number], o: SHOP(3)})),
-          ...[36.5, 41.5, 46.5, 51.0].flatMap(s =>
-            [R1, R2, R3, [12.75, 14.45] as [number, number]].map(y => ({s, w: 2.65, y, o: SASH(3)})),
-          ),
-        ],
-      },
+      // 127: neck gable, raised ground floor
+      {s: [0, 4.18], bands: [[1.9, C.plinth], [99, C.brick]], wins: [
+        sash(1.3, 1.75, [2.9, 5.2], 2), {s: 3.35, w: 1.0, y: [2.2, 4.3], o: DOOR()}, {s: 3.35, w: 1.0, y: [4.4, 5.1], o: GLASS(1)},
+        sash(1.1, 1.35, R1), sash(2.95, 1.45, R1),
+        sash(0.65, 0.7, R2, 1), sash(1.95, 0.85, R2), sash(3.3, 0.8, R2, 1),
+        {s: 2.85, w: 0.85, y: [0.05, 1.7], o: DOOR()},
+      ]},
+      // 129: cornice front
+      {s: [4.18, 8.29], bands: [[1.9, C.plinth], [99, C.brick]], wins: [
+        {s: 4.85, w: 0.9, y: [2.2, 4.3], o: DOOR()}, {s: 4.85, w: 0.9, y: [4.4, 5.1], o: GLASS(1)}, sash(6.85, 1.85, [2.9, 5.2], 3),
+        sash(5.15, 1.45, R1), sash(7.05, 1.45, R1), sash(5.15, 1.4, R2), sash(7.05, 1.4, R2),
+        {s: 4.3, w: 0.75, y: [0.05, 1.7], o: DOOR()}, {s: 6.85, w: 1.6, y: [0.95, 1.85], o: GLASS(2)},
+      ]},
+      // 131: three bays, arched door left, basement door under the stoop
+      {s: [8.29, 13.97], bands: [[2.3, C.plinth], [99, C.brick]], wins: [
+        {s: 9.25, w: 1.1, y: [2.5, 4.95], o: DOOR()}, {s: 9.25, w: 1.25, y: [5.05, 5.75], o: GLASS(3)},
+        ...[11.05, 12.85].map(s => sash(s, 1.3, H1)),
+        ...[9.25, 11.05, 12.85].flatMap(s => [H2, H3, H4].map(y => sash(s, 1.3, y))),
+        {s: 9.85, w: 1.15, y: [0.05, 2.1], o: DOOR()},
+      ]},
+      // 133: three bays, arched door right, basement shop
+      {s: [13.98, 19.68], bands: [[99, C.brick]], wins: [
+        {s: 18.4, w: 1.1, y: [2.5, 4.95], o: DOOR()}, {s: 18.4, w: 1.25, y: [5.05, 5.75], o: GLASS(3)},
+        ...[14.75, 16.6].map(s => sash(s, 1.3, H1)),
+        ...[14.75, 16.6, 18.4].flatMap(s => [H2, H3, H4].map(y => sash(s, 1.3, y))),
+        ...[14.75, 16.6].map(s => ({s, w: 1.3, y: [0.4, 2.0] as [number, number], o: GLASS(2)})),
+      ]},
+      // Intercodam: shop windows and two glass doors, five-bay first floor, four bays and the turret window above
+      {s: [19.68, 30.94], bands: [[99, C.charcoal]], wins: [
+        {s: 21.0, w: 1.1, y: [0.65, 3.15], o: GLASS(1)}, {s: 23.0, w: 1.15, y: [0.1, 3.15], o: GLASS(1)},
+        {s: 25.0, w: 1.2, y: [0.1, 3.15], o: GLASS(1)}, {s: 27.05, w: 1.2, y: [0.65, 3.15], o: GLASS(1)},
+        {s: TURRET, w: 0.95, y: [0.5, 2.5], o: DOOR()}, {s: TURRET, w: 0.75, y: [2.75, 3.2], o: GLASS(1)},
+        ...[...ICOLS, TURRET].map(s => sash(s, 1.15, [4.6, 6.7])),
+        ...ICOLS.map(s => sash(s, 1.15, [8.1, 10.2])), sash(TURRET, 0.9, [8.2, 9.3]),
+      ]},
+      // the flats: glass ground floor and entrances; per storey a door group behind each balcony stack and two window bays
+      {s: [30.94, 53.58], bands: [[99, C.render]], wins: [
+        {s: 32.75, w: 2.4, y: [0.15, 3.0], o: GLASS(3)},
+        ...ribbon(34.5, 40.3, [0.6, 3.2], 1.9, RIB),
+        {s: 42.15, w: 3.2, y: [0.1, 3.2], o: DOOR()},
+        ...ribbon(43.9, 53.3, [0.6, 3.2], 1.9, RIB),
+        ...FL.flatMap(f => [
+          {s: 32.65, w: 2.4, y: [f + 0.3, f + 2.6] as [number, number], o: GLASS(3)},
+          {s: 36.5, w: 4.1, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(3)},
+          {s: 40.45, w: 2.4, y: [f + 0.3, f + 2.6] as [number, number], o: GLASS(3)},
+          {s: 43.1, w: 1.9, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(2)},
+          {s: 45.75, w: 2.4, y: [f + 0.3, f + 2.6] as [number, number], o: GLASS(3)},
+          {s: 49.15, w: 3.7, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(3)},
+        ]),
+      ]},
     ],
-    extra: (tools, F) => {
-      // North cornice bands + curved doorway pediments + hoist beams (anchored 30cm into masonry)
-      slab(tools, F.f, 5.15, 8.15, 10.0, 0.75, 0.56, C.stone, -0.30);
-      for (const sPed of [11.35, 18.68]) {
-        slab(tools, F.f, sPed, 3.55, 1.50, 0.45, 0.54, C.stone, -0.30);
-        slab(tools, F.f, sPed, 0, 1.65, 1.10, 1.25, C.plinth, -0.30);
+    extra: (t, F) => {
+      // 127: neck gable over the 10.5 m shoulder line, its window in the neck; the stoop shared with 129
+      neckGable(t, F.f, {x0: 0.02, x1: 4.16, axis: 2.05, neckHalf: 0.85, shoulderY: 10.5, clawTopY: 12.0, corniceY: 13.15, corniceH: 0.22,
+        corniceHalf: 1.05, apexY: 14.3, crown: 'segment', footScroll: false, thick: 0.4}, {wall: C.brick, trim: C.stone, neck: C.brick});
+      slab(t, F.f, 2.05, 11.0, 0.8, 0.85, 0.06, C.dark, 0);
+      slab(t, F.f, 2.05, 10.95, 0.95, 0.06, 0.1, C.frame, 0);
+      slab(t, F.f, 3.95, 0, 3.3, 2.2, 1.6, C.plinth, -0.1);
+      for (let k = 1; k <= 6; k++) for (const side of [-1, 1]) slab(t, F.f, 3.95 + side * (1.65 + 0.15 + 0.3 * (k - 1)), 0, 0.3, 2.2 - k * 0.32, 1.6, C.plinth, -0.1);
+      doorCase(t, F, 3.35, 1.0, 2.2, 5.15, 0.14); doorCase(t, F, 4.85, 0.9, 2.2, 5.15, 0.14);
+      // 129: cornice and its crest with the hoist beam
+      cornice(t, F.f, 4.18, 8.29, 11.0, {h: 0.8, proj: 0.45, col: C.stone});
+      poly(t, F.f, 6.15, 11.8, [[-0.8, 0], [0.8, 0], [0.7, 0.8], [0.35, 1.45], [0, 1.65], [-0.35, 1.45], [-0.7, 0.8]], 0.3, C.stone, -0.3);
+      slab(t, F.f, 6.15, 12.6, 0.16, 0.16, 1.0, C.beam, -0.3);
+      // 131-133: arched door cases and the heavy white cornice over both
+      for (const s of [9.25, 18.4]) {
+        doorCase(t, F, s, 1.25, 2.5, 5.8, 0.18);
+        poly(t, F.f, s, 5.9, [[-0.8, 0], [0.8, 0], [0.6, 0.35], [0, 0.55], [-0.6, 0.35]], 0.12, C.stone, 0);
       }
-      slab(tools, F.f, 14.95, 11.45, 9.40, 0.65, 0.54, C.stone, -0.30);
-      slab(tools, F.f, 13.0, 14.40, 0.16, 0.16, 1.15, C.walnut, -0.30);
-      slab(tools, F.f, 17.5, 14.40, 0.16, 0.16, 1.15, C.walnut, -0.30);
-      // Intercodam horizontal string course + corbel-tooth top frieze + keystone frame + loggia turret balustrade
-      slab(tools, F.f, 27.0, 7.00, 14.5, 0.35, 0.48, C.stone, -0.30);
-      slab(tools, F.f, 25.3, 11.20, 11.1, 0.85, 0.58, C.stone, -0.30);
-      slab(tools, F.f, 29.0, 3.25, 1.75, 0.45, 0.52, C.stone, -0.30);
-      slab(tools, F.f, 32.6, 11.40, 2.40, 0.95, 0.75, C.stone, -0.30);
-      // 3 stacked rows of crisp cantilevered concrete balcony trays on white modernist wing
-      for (const sBal of [38.2, 43.8, 49.4]) {
-        for (const yBal of [3.55, 6.85, 10.15]) {
-          slab(tools, F.f, sBal, yBal, 3.80, 0.95, 1.75, C.stone, -0.30);
-        }
+      slab(t, F.f, 9.6, 0, 2.2, 2.3, 1.3, C.plinth, -0.1);
+      cornice(t, F.f, 8.29, 19.68, 15.65, {h: 1.25, proj: 0.8, col: C.stone, returns: 0.3});
+      slab(t, F.f, 11.1, 16.5, 0.18, 0.18, 1.3, C.beam, -0.2);
+      slab(t, F.f, 16.8, 16.5, 0.18, 0.18, 1.3, C.beam, -0.2);
+      for (const [a0, a1] of [[19.7, 22.4], [25.65, 29.0], [30.2, 30.94]]) slab(t, F.f, (a0 + a1) / 2, 0, a1 - a0, 0.6, 0.08, C.plinth, -0.02);
+      // Intercodam: sill course, white head blocks, relieving arches, dentil frieze and cornice
+      slab(t, F.f, 25.3, 4.3, 11.2, 0.2, 0.12, C.stone, 0);
+      for (const s of [...ICOLS, TURRET]) {
+        slab(t, F.f, s, 6.75, 1.55, 0.22, 0.1, C.stone, 0);
+        slab(t, F.f, s, 4.45, 1.45, 0.12, 0.14, C.stone, 0);
+        poly(t, F.f, s, 6.97, [[-0.6, 0], [0.6, 0], [0.42, 0.42], [0, 0.6], [-0.42, 0.42]], 0.05, C.dark, 0);
       }
+      for (const s of ICOLS) { slab(t, F.f, s, 10.3, 1.55, 0.22, 0.1, C.stone, 0); slab(t, F.f, s, 7.95, 1.45, 0.12, 0.14, C.stone, 0); }
+      for (let k = 0; k < 14; k++) slab(t, F.f, 20.2 + k * 0.6, 11.15, 0.3, 0.45, 0.22, C.stone, 0);
+      slab(t, F.f, 24.0, 11.6, 8.7, 0.65, 0.3, C.charcoal, -0.05);
+      slab(t, F.f, 24.0, 12.25, 8.9, 0.25, 0.45, C.stone, 0);
+      // the turret: door case, the tower over the cornice with its loggia arch, balcony, gable and finial
+      doorCase(t, F, TURRET, 0.95, 0.4, 3.25, 0.25);
+      poly(t, F.f, TURRET, 3.5, [[-0.8, 0], [0.8, 0], [0.8, 0.25], [0.4, 0.45], [-0.4, 0.45], [-0.8, 0.25]], 0.12, C.stone, 0);
+      slab(t, F.f, TURRET, 12.4, 2.69, 2.8, 3.0, C.charcoal, -3.0);
+      slab(t, F.f, TURRET, 12.1, 1.7, 0.18, 0.55, C.stone, 0);
+      slab(t, F.f, TURRET, 12.28, 1.6, 0.6, 0.3, C.stone, 0.15);
+      slab(t, F.f, TURRET, 12.95, 1.3, 1.6, 0.06, C.loggia, 0);
+      poly(t, F.f, TURRET, 14.55, [[-0.65, 0], [0.65, 0], [0.46, 0.46], [0, 0.65], [-0.46, 0.46]], 0.06, C.loggia, 0);
+      slab(t, F.f, TURRET, 13.3, 0.6, 0.9, 0.08, C.frame, 0.04);
+      slab(t, F.f, TURRET, 15.2, 2.85, 0.2, 0.25, C.stone, 0);
+      poly(t, F.f, TURRET, 15.4, [[-1.35, 0], [1.35, 0], [0, 1.9]], 3.0, C.charcoal, -3.0);
+      poly(t, F.f, TURRET, 15.4, rakeBand(2.95, 2.05, 0.16), 0.2, C.stone, 0);
+      slab(t, F.f, TURRET, 17.3, 0.22, 0.5, 0.22, C.stone, -0.11);
+      for (const [a0, a1] of [[34.4, 40.4], [43.8, 53.4]]) slab(t, F.f, (a0 + a1) / 2, 0, a1 - a0, 0.55, 0.08, C.charcoal, -0.02);
+      // the flats: balcony stacks, slab lines, roof edge
+      for (const f of FL) for (const [s, w] of [[32.55, 3.2], [40.45, 3.2], [45.75, 2.9]]) balcony(t, F, s, w, f, 1.45);
+      for (const f of FL) slab(t, F.f, 42.25, f - 0.02, 22.6, 0.1, 0.1, C.stone, 0);
+      slab(t, F.f, 42.25, 15.2, 22.7, 0.25, 0.3, C.stone, 0);
     },
   };
 
-  // East rear coach-house lane w02-74 (s 0..39.8 along REAR_74, f=24.1)
+  // ---- rear lane (s from the flats' end, south to north) ------------------------------------------------------------
+  const RCOLS = Array.from({length: 9}, (_, k) => 18.4 + 2.51 * k);
   const fRear: Front = {
     tag: 'w02-74',
     a: [33.70, 28.60],
     b: [22.60, -9.60],
     n: norm2(0.96, -0.29),
     ownEdge: true,
-    segs: [{
-      s: [0, 39.8],
-      bands: [[99, C.charcoal]],
-      wins: [
-        ...[14.5, 20.0, 25.5, 31.0].map(s => ({s, w: 2.35, y: [0.40, 3.25] as [number, number], o: SHOP(3)})),
-        ...[4.0, 9.5, 14.5, 20.0, 25.5, 31.0, 36.2].flatMap(s =>
-          [[4.25, 6.35], [7.55, 10.35]].map(y => ({s, w: 1.50, y: y as [number, number], o: SASH(2)})),
-        ),
-      ],
-    }],
-    extra: (tools, F) => {
-      slab(tools, F.f, 23.2, 3.55, 22.0, 0.30, 0.48, C.stone, -0.32);
-      slab(tools, F.f, 23.2, 11.20, 22.0, 0.75, 0.56, C.stone, -0.32);
+    segs: [
+      {s: [0, 12.1], bands: [[99, C.render]], wins: [
+        ...ribbon(0.9, 7.8, [0.6, 3.2], 1.9, RIB),
+        {s: 9.8, w: 3.0, y: [0.1, 3.2], o: GLASS(3)},
+        ...FL.flatMap(f => [
+          {s: 2.6, w: 3.4, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(3)},
+          {s: 6.15, w: 2.4, y: [f + 0.3, f + 2.6] as [number, number], o: GLASS(3)},
+          {s: 9.8, w: 1.5, y: [f + 0.95, f + 2.1] as [number, number], o: GLASS(2)},
+        ]),
+      ]},
+      {s: [12.1, 39.8], bands: [[99, C.charcoal]], wins: [
+        {s: 13.8, w: 1.2, y: [0.1, 3.0], o: DOOR(C.beam)}, {s: 13.8, w: 1.2, y: [3.15, 3.85], o: GLASS(2)},
+        {s: 13.8, w: 1.4, y: [7.2, 11.1], o: {...GLASS(3), rows: 4}},
+        ...[19.8, 25.2, 28.9, 33.8].map(s => ({s, w: 2.4, y: [0.1, 3.35] as [number, number], o: {...GLASS(4), rows: 3}})),
+        ...RCOLS.flatMap(s => [sash(s, 1.3, [4.4, 6.2]), sash(s, 1.3, [7.5, 10.3])]),
+      ]},
+    ],
+    extra: (t, F) => {
+      for (const f of FL) balcony(t, F, 6.2, 3.2, f, 1.4);
+      slab(t, F.f, 6.05, 15.2, 12.1, 0.25, 0.45, C.stone, -0.15);
+      doorCase(t, F, 13.8, 1.2, 0, 3.9, 0.2);
+      for (const s of [19.8, 25.2, 28.9, 33.8]) for (const side of [-1, 1]) slab(t, F.f, s + side * 1.4, 0, 0.4, 3.7, 0.1, C.stone, 0);
+      for (const s of RCOLS) {
+        slab(t, F.f, s, 6.25, 1.6, 0.15, 0.1, C.stone, 0);
+        slab(t, F.f, s, 4.25, 1.6, 0.12, 0.12, C.stone, 0);
+        for (const side of [-1, 1]) slab(t, F.f, s + side * 0.85, 10.35, 0.3, 0.3, 0.08, C.stone, 0);
+      }
+      slab(t, F.f, 26.0, 7.3, 27.4, 0.15, 0.25, C.stone, -0.15);
+      slab(t, F.f, 26.0, 11.95, 27.6, 0.45, 0.5, C.stone, -0.2);
     },
   };
 
-  // South modern curved cross-street wing w03-163
+  // ---- side street (the flats' long side, west to east from the Amstel corner) ----------------------------------------
   const fSideS: Front = {
     tag: 'w03-163',
-    a: [7.80, 36.60],
-    b: [28.40, 30.40],
+    a: [-1.44, 39.38],
+    b: [33.76, 28.79],
     n: norm2(0.29, 0.96),
     ownEdge: true,
-    segs: [{
-      s: [0, 21.47],
-      bands: [[99, C.stone]],
-      wins: [
-        ...[3.5, 9.5, 15.5].map(s => ({s, w: 4.10, y: [0.40, 3.15] as [number, number], o: SHOP(4)})),
-        ...[3.5, 9.5, 15.5].flatMap(s => [R1, R2, R3].map(y => ({s, w: 3.10, y, o: SASH(3)}))),
-      ],
-    }],
+    segs: [{s: [0, 36.7], bands: [[0.6, C.charcoal], [99, C.render]], wins: [
+      ...ribbon(0.45, 36.2, [0.7, 3.3], 2.7, RIB),
+      ...FL.flatMap(f => [4.55, 7.8, 31.6, 34.8].map(s => ({s, w: 1.9, y: [f + 0.9, f + 2.5] as [number, number], o: GLASS(2)}))),
+      ...FL.slice(0, 3).flatMap(f => [
+        {s: 15.7, w: 4.4, y: [f + 0.3, f + 2.6] as [number, number], o: GLASS(3)},
+        {s: 21.6, w: 5.3, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(4)},
+        {s: 27.7, w: 5.3, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(4)},
+      ]),
+    ]}],
+    extra: (t, F) => {
+      for (const f of FL.slice(0, 3)) balcony(t, F, 15.7, 5.2, f, 1.6);
+      slab(t, F.f, 18.35, 12.25, 36.8, 0.25, 0.3, C.stone, 0);
+    },
   };
-
-  // North alley side wall w10-71 with 3 bold red service doors
-  const fSideN: Front = {
-    tag: 'w10-71',
-    a: [-4.50, -7.50],
-    b: [-14.60, -4.30],
-    n: norm2(-0.29, -0.96),
+  // the top storey of the side's middle 21.5 m stands 1.83 m back (3DBAG): its windows on their own line
+  const back = 1.83, nS = norm2(0.29, 0.96);
+  const fSideTop: Front = {
+    tag: 'w03-163-top',
+    a: [-1.44 - nS[0] * back, 39.38 - nS[1] * back],
+    b: [33.76 - nS[0] * back, 28.79 - nS[1] * back],
+    n: nS,
     ownEdge: true,
-    segs: [{
-      s: [0, 10.60],
-      bands: [[99, C.charcoal]],
-      wins: [
-        ...[2.0, 5.2, 8.4].map(s => ({s, w: 1.35, y: DG, o: DOOR(C.red)})),
-        ...[2.0, 5.2, 8.4].flatMap(s => [R1, R2].map(y => ({s, w: 1.25, y, o: SASH(2)}))),
-      ],
-    }],
-  };
-
-  const isPlain = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) =>
-    w.len < 3.4 || w.yt - w.yb < 3.4 || (w.cx > -14 && w.cx < 30 && w.cz > -10 && w.cz < 32);
-
-  const zoneForWall = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null => {
-    if (isPlain(w)) return null;
-    const rows: Zone['rows'] = [{y: R1, pitch: 2.8, w: 1.20, o: {...SASH(2), depth: 0.16}}];
-    if (w.yt > 10.2) rows.push({y: R2, pitch: 2.8, w: 1.12, o: {...SASH(2), depth: 0.16}});
-    return {bands: [[99, C.charcoal]], rows};
+    segs: [{s: [0, 36.7], bands: [[99, C.render]], wins: [
+      {s: 15.7, w: 4.4, y: [12.7, 15.0], o: GLASS(3)}, {s: 21.6, w: 5.3, y: [12.9, 15.15], o: GLASS(4)}, {s: 27.7, w: 2.6, y: [12.9, 15.15], o: GLASS(2)},
+    ]}],
   };
 
   buildHandBlock(b, {
     src: src as never,
-    fronts: [fAmstel, fRear, fSideS, fSideN],
+    fronts: [fAmstel, fRear, fSideS, fSideTop],
     wall: C.charcoal,
     roof: C.flatRoof,
     ledge: C.stone,
     setbackAbove: 99,
     setbackColour: C.charcoal,
     gridDefaults: {depth: 0.16, edge: 0.07, frame: C.frame},
+    wallFor: w => (w.cz > 17.2 ? C.render : w.cz < 1 && w.cx < -2 ? C.brick : C.charcoal),
     roofFor: s => (roofSlope(s) > 12 ? C.tile : C.flatRoof),
-    zoned: zoneForWall,
-    plain: isPlain,
+    plain: () => true,
   });
 }
