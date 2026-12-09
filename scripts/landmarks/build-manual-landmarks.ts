@@ -431,6 +431,7 @@ import {buildKramerGibraltar, KRAMER_GIBRALTAR_IDS} from './kramer-gibraltar-bui
 import {buildMerkelbach, MERKELBACH_IDS} from './merkelbach-bourbon-builder';
 import {buildRoodenburgh, ROODENBURGH_IDS} from './roodenburgh-legmeer-builder';
 import {buildRoodenburghVespucci, ROODENBURGH_VESPUCCI_IDS} from './roodenburgh-vespucci-builder';
+import {buildEldering, ELDERING_DACOSTA_IDS} from './eldering-dacosta-builder';
 import {buildVdMey, VDMEY_IDS} from './vdmey-hoofdweg-builder';
 import {buildStaalK, STAALK_IDS} from './staalk-ortelius-builder';
 import {buildGratamaApollo, GRATAMA_APOLLO_IDS} from './gratama-apollo-builder';
@@ -811,6 +812,7 @@ for(const g of KRAMER_GIBRALTAR_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of MERKELBACH_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of ROODENBURGH_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of ROODENBURGH_VESPUCCI_IDS)THIN_SLIVER_IDS.add(g);
+for(const g of ELDERING_DACOSTA_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of VDMEY_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of STAALK_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of GRATAMA_APOLLO_IDS)THIN_SLIVER_IDS.add(g);
@@ -1506,6 +1508,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if((MERKELBACH_IDS as readonly string[]).includes(id))buildMerkelbach(id)(w,d,helpers);
     else if((ROODENBURGH_IDS as readonly string[]).includes(id))buildRoodenburgh(id)(w,d,helpers);
     else if((ROODENBURGH_VESPUCCI_IDS as readonly string[]).includes(id))buildRoodenburghVespucci(id)(w,d,helpers);
+    else if((ELDERING_DACOSTA_IDS as readonly string[]).includes(id))buildEldering(id)(w,d,helpers);
     else if((VDMEY_IDS as readonly string[]).includes(id))buildVdMey(id)(w,d,helpers);
     else if((STAALK_IDS as readonly string[]).includes(id))buildStaalK(id)(w,d,helpers);
     else if((GRATAMA_APOLLO_IDS as readonly string[]).includes(id))buildGratamaApollo(id)(w,d,helpers);

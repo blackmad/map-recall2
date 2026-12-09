@@ -9886,5 +9886,68 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "eldering-dacostaplein-noordwest": {
+  "sourceHash": "171e7e1a74191a8d",
+  "buildVersion": 2,
+  "bytes": 119872,
+  "triangles": 7194,
+  "lod2": {
+   "sourceHash": "171e7e1a74191a8d",
+   "buildVersion": 6,
+   "bytes": 17352,
+   "triangles": 580,
+   "cap": 600
+  }
+ },
+ "eldering-dacostaplein-noordoost": {
+  "sourceHash": "a3bc77b454118653",
+  "buildVersion": 2,
+  "bytes": 42820,
+  "triangles": 2111,
+  "lod2": {
+   "sourceHash": "a3bc77b454118653",
+   "buildVersion": 6,
+   "bytes": 19964,
+   "triangles": 802
+  }
+ },
+ "eldering-dacostaplein-zuidwest": {
+  "sourceHash": "dac36785d5808ae0",
+  "buildVersion": 2,
+  "bytes": 84976,
+  "triangles": 5173,
+  "lod2": {
+   "sourceHash": "dac36785d5808ae0",
+   "buildVersion": 6,
+   "bytes": 14960,
+   "triangles": 598,
+   "cap": 600
+  }
+ },
+ "eldering-dacostaplein-zuidoost": {
+  "sourceHash": "b8cc3f8607a832aa",
+  "buildVersion": 2,
+  "bytes": 87664,
+  "triangles": 5194,
+  "lod2": {
+   "sourceHash": "b8cc3f8607a832aa",
+   "buildVersion": 6,
+   "bytes": 14420,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "eldering-dacostastraat-6-8": {
+  "sourceHash": "798c4994d02900d8",
+  "buildVersion": 2,
+  "bytes": 30688,
+  "triangles": 1231,
+  "lod2": {
+   "sourceHash": "798c4994d02900d8",
+   "buildVersion": 6,
+   "bytes": 14148,
+   "triangles": 481
+  }
  }
 }

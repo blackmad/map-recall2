@@ -272887,6 +272887,1663 @@
         "triangles": 600,
         "cap": 600
       }
+    },
+    "eldering-dacostaplein-noordwest": {
+      "id": "eldering-dacostaplein-noordwest",
+      "name": "Eldering housing, Da Costaplein 2-12 (even), Allard Piersonstraat 12-16 (even), Da Costastraat 12-16 (even)",
+      "modelUrl": "./models/eldering-dacostaplein-noordwest.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012117310",
+        "NL.IMBAG.Pand.0363100012154426",
+        "NL.IMBAG.Pand.0363100012125327",
+        "NL.IMBAG.Pand.0363100012166462",
+        "NL.IMBAG.Pand.0363100012062980",
+        "NL.IMBAG.Pand.0363100012138334",
+        "NL.IMBAG.Pand.0363100012076436",
+        "NL.IMBAG.Pand.0363100012074982",
+        "NL.IMBAG.Pand.0363100012078225",
+        "NL.IMBAG.Pand.0363100012122240",
+        "NL.IMBAG.Pand.0363100012085290"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87322861,
+          52.37056603
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 66.4,
+        "widthMetres": 48.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 15308 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, C.H. Eldering 1905), Da Costaplein 2-12 (even), Allard Piersonstraat 12-16 (even), Da Costastraat 12-16 (even) (11 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 28 panden round the Da Costaplein into scripts/landmarks/eldering-dacostaplein-noordwest-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/eldering-dacostaplein-noordwest-brief.md and scripts/landmarks/eldering-dacostaplein-noordwest-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": -0.4,
+        "phi": 1.05
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#5a4538",
+        "red": "#7e4632",
+        "greyBrick": "#3e2f28",
+        "copper": "#a5705f",
+        "ochre": "#d2c08e",
+        "stone": "#8f8c86",
+        "frame": "#e8e8e2",
+        "concrete": "#e2e0d8",
+        "slate": "#4a4a4e",
+        "glass": "#3b4448",
+        "bronze": "#3a2a22",
+        "dark": "#1e1d1c"
+      },
+      "attribution": {
+        "title": "Da Costaplein housing (C.H. Eldering, 1905): Da Costaplein 2-12 (even), Allard Piersonstraat 12-16 (even), Da Costastraat 12-16 (even) (11 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): one quadrant of the four-storey housing round the circular Da Costaplein, tall white-framed windows under segmental brick arches, red-brown courses, a corbelled frieze under a white gutter, balcony stacks with iron railings and the corner pavilions; read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.87302,
+                52.3708453
+              ],
+              [
+                4.8730076,
+                52.3708502
+              ],
+              [
+                4.8729776,
+                52.3708214
+              ],
+              [
+                4.8729235,
+                52.3708425
+              ],
+              [
+                4.8729032,
+                52.3708398
+              ],
+              [
+                4.8728903,
+                52.3708274
+              ],
+              [
+                4.8730464,
+                52.3707664
+              ],
+              [
+                4.8730484,
+                52.3707673
+              ],
+              [
+                4.8730503,
+                52.3707682
+              ],
+              [
+                4.8730523,
+                52.3707691
+              ],
+              [
+                4.8730791,
+                52.3707806
+              ],
+              [
+                4.8731073,
+                52.3707909
+              ],
+              [
+                4.8731366,
+                52.3707998
+              ],
+              [
+                4.87302,
+                52.3708453
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8731768,
+                52.3710266
+              ],
+              [
+                4.8728986,
+                52.3710165
+              ],
+              [
+                4.8728998,
+                52.3709963
+              ],
+              [
+                4.8729149,
+                52.3709879
+              ],
+              [
+                4.8730139,
+                52.3709915
+              ],
+              [
+                4.8730156,
+                52.3709621
+              ],
+              [
+                4.8731802,
+                52.370968
+              ],
+              [
+                4.8731768,
+                52.3710266
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8731802,
+                52.370968
+              ],
+              [
+                4.8730156,
+                52.3709621
+              ],
+              [
+                4.8729927,
+                52.3709612
+              ],
+              [
+                4.8729561,
+                52.3709599
+              ],
+              [
+                4.8729603,
+                52.3709015
+              ],
+              [
+                4.872997,
+                52.3709029
+              ],
+              [
+                4.873019,
+                52.3709035
+              ],
+              [
+                4.8731844,
+                52.3709094
+              ],
+              [
+                4.8731802,
+                52.370968
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8731844,
+                52.3709094
+              ],
+              [
+                4.873019,
+                52.3709035
+              ],
+              [
+                4.87302,
+                52.37089
+              ],
+              [
+                4.8730363,
+                52.3708771
+              ],
+              [
+                4.8730374,
+                52.370862
+              ],
+              [
+                4.87302,
+                52.3708453
+              ],
+              [
+                4.8731366,
+                52.3707998
+              ],
+              [
+                4.8731455,
+                52.3708021
+              ],
+              [
+                4.8731546,
+                52.3708044
+              ],
+              [
+                4.8731637,
+                52.3708065
+              ],
+              [
+                4.8731729,
+                52.3708086
+              ],
+              [
+                4.8731822,
+                52.3708104
+              ],
+              [
+                4.8731915,
+                52.3708122
+              ],
+              [
+                4.8731844,
+                52.3709094
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8728903,
+                52.3708274
+              ],
+              [
+                4.872878,
+                52.3708322
+              ],
+              [
+                4.8728513,
+                52.3708067
+              ],
+              [
+                4.8728637,
+                52.3708019
+              ],
+              [
+                4.8728429,
+                52.3707819
+              ],
+              [
+                4.8729814,
+                52.3707277
+              ],
+              [
+                4.8729913,
+                52.3707347
+              ],
+              [
+                4.8730016,
+                52.3707415
+              ],
+              [
+                4.8730122,
+                52.3707481
+              ],
+              [
+                4.8730233,
+                52.3707544
+              ],
+              [
+                4.8730347,
+                52.3707605
+              ],
+              [
+                4.8730464,
+                52.3707664
+              ],
+              [
+                4.8728903,
+                52.3708274
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8728429,
+                52.3707819
+              ],
+              [
+                4.8728163,
+                52.3707564
+              ],
+              [
+                4.8728039,
+                52.3707613
+              ],
+              [
+                4.872782,
+                52.3707402
+              ],
+              [
+                4.8727944,
+                52.3707354
+              ],
+              [
+                4.8729311,
+                52.3706819
+              ],
+              [
+                4.8729384,
+                52.3706899
+              ],
+              [
+                4.8729461,
+                52.3706979
+              ],
+              [
+                4.8729543,
+                52.3707056
+              ],
+              [
+                4.8729629,
+                52.3707132
+              ],
+              [
+                4.8729719,
+                52.3707205
+              ],
+              [
+                4.8729814,
+                52.3707277
+              ],
+              [
+                4.8728429,
+                52.3707819
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8727944,
+                52.3707354
+              ],
+              [
+                4.8727689,
+                52.370711
+              ],
+              [
+                4.8727565,
+                52.3707158
+              ],
+              [
+                4.8727341,
+                52.3706944
+              ],
+              [
+                4.8728973,
+                52.3706304
+              ],
+              [
+                4.8729017,
+                52.3706392
+              ],
+              [
+                4.8729066,
+                52.370648
+              ],
+              [
+                4.872912,
+                52.3706567
+              ],
+              [
+                4.8729179,
+                52.3706652
+              ],
+              [
+                4.8729243,
+                52.3706736
+              ],
+              [
+                4.8729311,
+                52.3706819
+              ],
+              [
+                4.8727944,
+                52.3707354
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8727341,
+                52.3706944
+              ],
+              [
+                4.872717,
+                52.3706779
+              ],
+              [
+                4.8727214,
+                52.3706655
+              ],
+              [
+                4.8727817,
+                52.370642
+              ],
+              [
+                4.8727555,
+                52.3706168
+              ],
+              [
+                4.872774,
+                52.3706096
+              ],
+              [
+                4.8728811,
+                52.3705677
+              ],
+              [
+                4.8728821,
+                52.3705783
+              ],
+              [
+                4.8728838,
+                52.3705888
+              ],
+              [
+                4.8728862,
+                52.3705993
+              ],
+              [
+                4.8728892,
+                52.3706098
+              ],
+              [
+                4.8728929,
+                52.3706201
+              ],
+              [
+                4.8728973,
+                52.3706304
+              ],
+              [
+                4.8727341,
+                52.3706944
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8728811,
+                52.3705677
+              ],
+              [
+                4.872774,
+                52.3706096
+              ],
+              [
+                4.8727351,
+                52.3705723
+              ],
+              [
+                4.8727865,
+                52.3704943
+              ],
+              [
+                4.8728855,
+                52.3705189
+              ],
+              [
+                4.8728838,
+                52.370527
+              ],
+              [
+                4.8728824,
+                52.3705351
+              ],
+              [
+                4.8728815,
+                52.3705433
+              ],
+              [
+                4.872881,
+                52.3705514
+              ],
+              [
+                4.8728809,
+                52.3705595
+              ],
+              [
+                4.8728811,
+                52.3705677
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8727351,
+                52.3705723
+              ],
+              [
+                4.8726671,
+                52.3705554
+              ],
+              [
+                4.8726726,
+                52.370547
+              ],
+              [
+                4.8726045,
+                52.3705301
+              ],
+              [
+                4.8726504,
+                52.3704605
+              ],
+              [
+                4.8727865,
+                52.3704943
+              ],
+              [
+                4.8727351,
+                52.3705723
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8726045,
+                52.3705301
+              ],
+              [
+                4.8725064,
+                52.3705058
+              ],
+              [
+                4.8724983,
+                52.370494
+              ],
+              [
+                4.8725106,
+                52.3704755
+              ],
+              [
+                4.8724862,
+                52.3704694
+              ],
+              [
+                4.8725138,
+                52.3704273
+              ],
+              [
+                4.8725145,
+                52.3704268
+              ],
+              [
+                4.8726504,
+                52.3704605
+              ],
+              [
+                4.8726045,
+                52.3705301
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -50.93247604370117,
+          0,
+          -51.568199157714844
+        ],
+        "max": [
+          -2.046333074569702,
+          16.975000381469727,
+          15.442273139953613
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 67.01047229766846,
+        "heightMetres": 16.975000381469727,
+        "depthMetres": 48.88614296913147,
+        "depthCoverage": 1.0121354651994094
+      },
+      "triangles": 25752,
+      "bytes": 377232,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "171e7e1a74191a8d",
+        "buildVersion": 2,
+        "bytes": 119872,
+        "triangles": 7194
+      },
+      "lod2": {
+        "sourceHash": "171e7e1a74191a8d",
+        "buildVersion": 6,
+        "bytes": 17352,
+        "triangles": 580,
+        "cap": 600
+      }
+    },
+    "eldering-dacostaplein-noordoost": {
+      "id": "eldering-dacostaplein-noordoost",
+      "name": "Eldering housing, Da Costaplein 1-3, Allard Piersonstraat 10",
+      "modelUrl": "./models/eldering-dacostaplein-noordoost.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012158339",
+        "NL.IMBAG.Pand.0363100012166499",
+        "NL.IMBAG.Pand.0363100012158742"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87322861,
+          52.37056603
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 19.9,
+        "widthMetres": 25.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 15308 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, C.H. Eldering 1905), Da Costaplein 1-3, Allard Piersonstraat 10 (3 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 28 panden round the Da Costaplein into scripts/landmarks/eldering-dacostaplein-noordoost-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/eldering-dacostaplein-noordoost-brief.md and scripts/landmarks/eldering-dacostaplein-noordoost-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": 0.8,
+        "phi": 1.05
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#5a4538",
+        "red": "#7e4632",
+        "greyBrick": "#3e2f28",
+        "copper": "#a5705f",
+        "ochre": "#d2c08e",
+        "stone": "#8f8c86",
+        "frame": "#e8e8e2",
+        "concrete": "#e2e0d8",
+        "slate": "#4a4a4e",
+        "glass": "#3b4448",
+        "bronze": "#3a2a22",
+        "dark": "#1e1d1c"
+      },
+      "attribution": {
+        "title": "Da Costaplein housing (C.H. Eldering, 1905): Da Costaplein 1-3, Allard Piersonstraat 10 (3 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): one quadrant of the four-storey housing round the circular Da Costaplein, tall white-framed windows under segmental brick arches, red-brown courses, a corbelled frieze under a white gutter, balcony stacks with iron railings and the corner pavilions; read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8736709,
+                52.370846
+              ],
+              [
+                4.8735832,
+                52.3708801
+              ],
+              [
+                4.8734994,
+                52.3707996
+              ],
+              [
+                4.8735889,
+                52.3707671
+              ],
+              [
+                4.8736709,
+                52.370846
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8735832,
+                52.3708801
+              ],
+              [
+                4.8735521,
+                52.3708923
+              ],
+              [
+                4.8735448,
+                52.370892
+              ],
+              [
+                4.8734061,
+                52.370888
+              ],
+              [
+                4.8734108,
+                52.3708179
+              ],
+              [
+                4.8734994,
+                52.3707996
+              ],
+              [
+                4.8735832,
+                52.3708801
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8737161,
+                52.3708283
+              ],
+              [
+                4.8736709,
+                52.370846
+              ],
+              [
+                4.8735889,
+                52.3707671
+              ],
+              [
+                4.8736769,
+                52.3707142
+              ],
+              [
+                4.8737757,
+                52.3707388
+              ],
+              [
+                4.8737161,
+                52.3708283
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          12.042471885681152,
+          0,
+          -36.43975830078125
+        ],
+        "max": [
+          37.69213104248047,
+          15.972999572753906,
+          -16.19071388244629
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 25.649659156799316,
+        "heightMetres": 15.972999572753906,
+        "depthMetres": 20.24904441833496,
+        "depthCoverage": 0.806734837383863
+      },
+      "triangles": 4833,
+      "bytes": 78876,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a3bc77b454118653",
+        "buildVersion": 2,
+        "bytes": 42820,
+        "triangles": 2111
+      },
+      "lod2": {
+        "sourceHash": "a3bc77b454118653",
+        "buildVersion": 6,
+        "bytes": 19964,
+        "triangles": 802
+      }
+    },
+    "eldering-dacostaplein-zuidwest": {
+      "id": "eldering-dacostaplein-zuidwest",
+      "name": "Eldering housing, Da Costaplein 14-20 (even), Allard Piersonstraat 11-13, Da Costastraat 18-20 (even)",
+      "modelUrl": "./models/eldering-dacostaplein-zuidwest.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012128480",
+        "NL.IMBAG.Pand.0363100012066589",
+        "NL.IMBAG.Pand.0363100012076000",
+        "NL.IMBAG.Pand.0363100012109707",
+        "NL.IMBAG.Pand.0363100012117447",
+        "NL.IMBAG.Pand.0363100012067323"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87322861,
+          52.37056603
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 30.1,
+        "widthMetres": 41.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 15308 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, C.H. Eldering 1905), Da Costaplein 14-20 (even), Allard Piersonstraat 11-13, Da Costastraat 18-20 (even) (6 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 28 panden round the Da Costaplein into scripts/landmarks/eldering-dacostaplein-zuidwest-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/eldering-dacostaplein-zuidwest-brief.md and scripts/landmarks/eldering-dacostaplein-zuidwest-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": -2,
+        "phi": 1.05
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#5a4538",
+        "red": "#7e4632",
+        "greyBrick": "#3e2f28",
+        "copper": "#a5705f",
+        "ochre": "#d2c08e",
+        "stone": "#8f8c86",
+        "frame": "#e8e8e2",
+        "concrete": "#e2e0d8",
+        "slate": "#4a4a4e",
+        "glass": "#3b4448",
+        "bronze": "#3a2a22",
+        "dark": "#1e1d1c"
+      },
+      "attribution": {
+        "title": "Da Costaplein housing (C.H. Eldering, 1905): Da Costaplein 14-20 (even), Allard Piersonstraat 11-13, Da Costastraat 18-20 (even) (6 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): one quadrant of the four-storey housing round the circular Da Costaplein, tall white-framed windows under segmental brick arches, red-brown courses, a corbelled frieze under a white gutter, balcony stacks with iron railings and the corner pavilions; read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8731179,
+                52.370313
+              ],
+              [
+                4.873037,
+                52.3703465
+              ],
+              [
+                4.8729725,
+                52.3702699
+              ],
+              [
+                4.8729596,
+                52.3702547
+              ],
+              [
+                4.8729997,
+                52.370242
+              ],
+              [
+                4.8729762,
+                52.370214
+              ],
+              [
+                4.8729857,
+                52.3701959
+              ],
+              [
+                4.8730123,
+                52.3701875
+              ],
+              [
+                4.8731179,
+                52.370313
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.872823,
+                52.3703584
+              ],
+              [
+                4.8727467,
+                52.3703396
+              ],
+              [
+                4.8728185,
+                52.3702308
+              ],
+              [
+                4.8728947,
+                52.3702496
+              ],
+              [
+                4.872881,
+                52.3702704
+              ],
+              [
+                4.872823,
+                52.3703584
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.873037,
+                52.3703465
+              ],
+              [
+                4.872968,
+                52.3703942
+              ],
+              [
+                4.872823,
+                52.3703584
+              ],
+              [
+                4.872881,
+                52.3702704
+              ],
+              [
+                4.8729314,
+                52.3702829
+              ],
+              [
+                4.8729725,
+                52.3702699
+              ],
+              [
+                4.873037,
+                52.3703465
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8732073,
+                52.3702926
+              ],
+              [
+                4.8731179,
+                52.370313
+              ],
+              [
+                4.8730123,
+                52.3701875
+              ],
+              [
+                4.8730379,
+                52.3701794
+              ],
+              [
+                4.8730675,
+                52.3701852
+              ],
+              [
+                4.8730911,
+                52.3702132
+              ],
+              [
+                4.8731301,
+                52.3702009
+              ],
+              [
+                4.873143,
+                52.3702162
+              ],
+              [
+                4.8732073,
+                52.3702926
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8732073,
+                52.3702926
+              ],
+              [
+                4.873143,
+                52.3702162
+              ],
+              [
+                4.8731851,
+                52.3702029
+              ],
+              [
+                4.8731935,
+                52.3701809
+              ],
+              [
+                4.8733436,
+                52.3702022
+              ],
+              [
+                4.8733119,
+                52.3702858
+              ],
+              [
+                4.8732073,
+                52.3702926
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8733436,
+                52.3702022
+              ],
+              [
+                4.8731935,
+                52.3701809
+              ],
+              [
+                4.8731575,
+                52.3701758
+              ],
+              [
+                4.8731771,
+                52.3701241
+              ],
+              [
+                4.8733632,
+                52.3701506
+              ],
+              [
+                4.8733436,
+                52.3702022
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -33.29140853881836,
+          0,
+          18.6986141204834
+        ],
+        "max": [
+          9.170592308044434,
+          17.042999267578125,
+          49.447669982910156
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 42.46200084686279,
+        "heightMetres": 17.042999267578125,
+        "depthMetres": 30.749055862426758,
+        "depthCoverage": 0.7356233459910708
+      },
+      "triangles": 16334,
+      "bytes": 251792,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "dac36785d5808ae0",
+        "buildVersion": 2,
+        "bytes": 84976,
+        "triangles": 5173
+      },
+      "lod2": {
+        "sourceHash": "dac36785d5808ae0",
+        "buildVersion": 6,
+        "bytes": 14960,
+        "triangles": 598,
+        "cap": 600
+      }
+    },
+    "eldering-dacostaplein-zuidoost": {
+      "id": "eldering-dacostaplein-zuidoost",
+      "name": "Eldering housing, Da Costaplein 7-15 (odd), Allard Piersonstraat 5-7, Da Costastraat 19-21 (odd)",
+      "modelUrl": "./models/eldering-dacostaplein-zuidoost.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012149984",
+        "NL.IMBAG.Pand.0363100012134129",
+        "NL.IMBAG.Pand.0363100012087403",
+        "NL.IMBAG.Pand.0363100012098532",
+        "NL.IMBAG.Pand.0363100012127426",
+        "NL.IMBAG.Pand.0363100012074481",
+        "NL.IMBAG.Pand.0363100012104275"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87322861,
+          52.37056603
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 47,
+        "widthMetres": 31.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 15308 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, C.H. Eldering 1905), Da Costaplein 7-15 (odd), Allard Piersonstraat 5-7, Da Costastraat 19-21 (odd) (7 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 28 panden round the Da Costaplein into scripts/landmarks/eldering-dacostaplein-zuidoost-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/eldering-dacostaplein-zuidoost-brief.md and scripts/landmarks/eldering-dacostaplein-zuidoost-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": 2.4,
+        "phi": 1.05
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#5a4538",
+        "red": "#7e4632",
+        "greyBrick": "#3e2f28",
+        "copper": "#a5705f",
+        "ochre": "#d2c08e",
+        "stone": "#8f8c86",
+        "frame": "#e8e8e2",
+        "concrete": "#e2e0d8",
+        "slate": "#4a4a4e",
+        "glass": "#3b4448",
+        "bronze": "#3a2a22",
+        "dark": "#1e1d1c"
+      },
+      "attribution": {
+        "title": "Da Costaplein housing (C.H. Eldering, 1905): Da Costaplein 7-15 (odd), Allard Piersonstraat 5-7, Da Costastraat 19-21 (odd) (7 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): one quadrant of the four-storey housing round the circular Da Costaplein, tall white-framed windows under segmental brick arches, red-brown courses, a corbelled frieze under a white gutter, balcony stacks with iron railings and the corner pavilions; read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8736908,
+                52.3704063
+              ],
+              [
+                4.8736328,
+                52.3703632
+              ],
+              [
+                4.8737543,
+                52.3703248
+              ],
+              [
+                4.8737934,
+                52.3703124
+              ],
+              [
+                4.8738139,
+                52.3703367
+              ],
+              [
+                4.8738335,
+                52.3703305
+              ],
+              [
+                4.873854,
+                52.3703548
+              ],
+              [
+                4.8736908,
+                52.3704063
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8739221,
+                52.3706312
+              ],
+              [
+                4.8738403,
+                52.3706111
+              ],
+              [
+                4.8738987,
+                52.3705233
+              ],
+              [
+                4.8739326,
+                52.3705318
+              ],
+              [
+                4.8739437,
+                52.3705152
+              ],
+              [
+                4.8739911,
+                52.3705271
+              ],
+              [
+                4.8739221,
+                52.3706312
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8738403,
+                52.3706111
+              ],
+              [
+                4.8737571,
+                52.3705907
+              ],
+              [
+                4.8737561,
+                52.3705088
+              ],
+              [
+                4.8738772,
+                52.3704705
+              ],
+              [
+                4.8739088,
+                52.370508
+              ],
+              [
+                4.8738987,
+                52.3705233
+              ],
+              [
+                4.8738403,
+                52.3706111
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8739164,
+                52.3704582
+              ],
+              [
+                4.8738772,
+                52.3704705
+              ],
+              [
+                4.8737561,
+                52.3705088
+              ],
+              [
+                4.8737319,
+                52.3704549
+              ],
+              [
+                4.8738754,
+                52.3704096
+              ],
+              [
+                4.873895,
+                52.3704034
+              ],
+              [
+                4.8739155,
+                52.3704277
+              ],
+              [
+                4.8738959,
+                52.3704339
+              ],
+              [
+                4.8739164,
+                52.3704582
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8738754,
+                52.3704096
+              ],
+              [
+                4.8737319,
+                52.3704549
+              ],
+              [
+                4.8736908,
+                52.3704063
+              ],
+              [
+                4.873854,
+                52.3703548
+              ],
+              [
+                4.8738745,
+                52.3703791
+              ],
+              [
+                4.8738549,
+                52.3703853
+              ],
+              [
+                4.8738754,
+                52.3704096
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8737543,
+                52.3703248
+              ],
+              [
+                4.8736328,
+                52.3703632
+              ],
+              [
+                4.8735255,
+                52.370316
+              ],
+              [
+                4.8735462,
+                52.3702619
+              ],
+              [
+                4.8736976,
+                52.3702837
+              ],
+              [
+                4.8737226,
+                52.3702872
+              ],
+              [
+                4.8737543,
+                52.3703248
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8736976,
+                52.3702837
+              ],
+              [
+                4.8735462,
+                52.3702619
+              ],
+              [
+                4.8735672,
+                52.3702071
+              ],
+              [
+                4.873808,
+                52.3702416
+              ],
+              [
+                4.8738013,
+                52.3702591
+              ],
+              [
+                4.8737837,
+                52.3702658
+              ],
+              [
+                4.8737086,
+                52.370255
+              ],
+              [
+                4.8736976,
+                52.3702837
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          19.805837631225586,
+          0,
+          -7.213472843170166
+        ],
+        "max": [
+          51.93022918701172,
+          17.111000061035156,
+          40.40962219238281
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.62309503555298,
+        "heightMetres": 17.111000061035156,
+        "depthMetres": 32.12439155578613,
+        "depthCoverage": 1.007034218049722
+      },
+      "triangles": 17037,
+      "bytes": 259404,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b8cc3f8607a832aa",
+        "buildVersion": 2,
+        "bytes": 87664,
+        "triangles": 5194
+      },
+      "lod2": {
+        "sourceHash": "b8cc3f8607a832aa",
+        "buildVersion": 6,
+        "bytes": 14420,
+        "triangles": 599,
+        "cap": 600
+      }
+    },
+    "eldering-dacostastraat-6-8": {
+      "id": "eldering-dacostastraat-6-8",
+      "name": "Eldering housing, Da Costastraat 6-8",
+      "modelUrl": "./models/eldering-dacostastraat-6-8.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012162168"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87322861,
+          52.37056603
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 13.3,
+        "widthMetres": 26.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 15308 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, C.H. Eldering 1905), Da Costastraat 6-8 (1 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 28 panden round the Da Costaplein into scripts/landmarks/eldering-dacostastraat-6-8-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/eldering-dacostastraat-6-8-brief.md and scripts/landmarks/eldering-dacostastraat-6-8-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "galleryView": {
+        "theta": 0.4,
+        "phi": 1.05
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#5a4538",
+        "red": "#7e4632",
+        "greyBrick": "#3e2f28",
+        "copper": "#a5705f",
+        "ochre": "#d2c08e",
+        "stone": "#8f8c86",
+        "frame": "#e8e8e2",
+        "concrete": "#e2e0d8",
+        "slate": "#4a4a4e",
+        "glass": "#3b4448",
+        "bronze": "#3a2a22",
+        "dark": "#1e1d1c"
+      },
+      "attribution": {
+        "title": "Da Costaplein housing (C.H. Eldering, 1905): Da Costastraat 6-8 (1 BAG panden)",
+        "author": "Map Recall",
+        "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): the four-storey block north of the Da Costaplein, tall white-framed windows under segmental brick arches, red-brown courses, a corbelled frieze under a white gutter, balcony stacks with iron railings and the corner pavilions; read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8727893,
+              52.3710713
+            ],
+            [
+              4.8730088,
+              52.3710792
+            ],
+            [
+              4.8731734,
+              52.3710852
+            ],
+            [
+              4.873163,
+              52.3711926
+            ],
+            [
+              4.8729725,
+              52.3711857
+            ],
+            [
+              4.8729187,
+              52.3711838
+            ],
+            [
+              4.8728537,
+              52.3711814
+            ],
+            [
+              4.8728585,
+              52.3711319
+            ],
+            [
+              4.8727982,
+              52.3711329
+            ],
+            [
+              4.8727893,
+              52.3710713
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.59963607788086,
+          0,
+          -70.04517364501953
+        ],
+        "max": [
+          -2.6978321075439453,
+          16.947999954223633,
+          -56.34710693359375
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87322861,
+          52.37056603
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.901803970336914,
+        "heightMetres": 16.947999954223633,
+        "depthMetres": 13.698066711425781,
+        "depthCoverage": 0.5228269737185413
+      },
+      "triangles": 3957,
+      "bytes": 71464,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "798c4994d02900d8",
+        "buildVersion": 2,
+        "bytes": 30688,
+        "triangles": 1231
+      },
+      "lod2": {
+        "sourceHash": "798c4994d02900d8",
+        "buildVersion": 6,
+        "bytes": 14148,
+        "triangles": 481
+      }
     }
   }
 }

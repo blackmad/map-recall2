@@ -1,5 +1,5 @@
 {
-  "toolchain": "dc8a49127f759c027425b547c5a7797c6afd933716112dae4a8c872822a18d48",
+  "toolchain": "8f86866c4041dd30e2afe0f6cbb065938a1eee575dbd81694b1658915aefb0bb",
   "models": {
     "abn-amro-hoofdkantoor": "4ebc994b8ca494916feceea3e360485f2384e64a0bb0eee2a6c9eeebf8e1c489",
     "academie-theater-dans": "5b358e6a439aeb25b042f6795b0b5655cfa8ea6fa2368df907c8c813e3e55eaa",
@@ -187,6 +187,11 @@
     "eerste-openluchtschool": "4ccfbd6cd0962043412b1fd5b09b6e5e1dbb91b10e75d3a67485c7b00fd05638",
     "effectenbeurs": "efac0c4bc7548f53978de284dca4d159bde2dc17beebe2d7a8abc92b2baaa2aa",
     "el-tawheed": "d12f45def4e6ef5c328f3193be5bf5ce07ec8e3b75235f5be6d2588e17e90774",
+    "eldering-dacostaplein-noordoost": "d3ceb2df8331d154d5507bf0b4cde36ce67af22c99649b22b21e86ca68c483a9",
+    "eldering-dacostaplein-noordwest": "9d3a5c07caf3448f6f83ad5ab8d0cffd6639bf77aad3e5218c689eb757f26960",
+    "eldering-dacostaplein-zuidoost": "2a4030b9f04e09146df13e8b8a7e9aaa95bdfce966d83c680506792a949f1795",
+    "eldering-dacostaplein-zuidwest": "35539cae9a63fcd0b96b97e6f093b6770138b61138fee14cdcb0932f22019b73",
+    "eldering-dacostastraat-6-8": "f19391ec4db662f485ab049726730b833bfc73862b1b199acd080dbc1c3b8d44",
     "electric-ladyland": "cbaf69576d85efb48145650d214e629eefb3b4e4fa0541c72d76a0fb4dd370d3",
     "embassy-free-mind": "327a81b839b7a85048bfb18548eae5791f847a1000727adb566435ef1a1f4dd7",
     "english-reformed-church": "ba9354ac5906f1a0196cd7efaabcc87445156b1711c8e91b5f9c277d49c82f23",
