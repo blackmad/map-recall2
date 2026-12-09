@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "id": "kramer-livornostraat-west",
+ "pand": "0363100012062703",
+ "brief": "scripts/landmarks/kramer-livornostraat-west-brief.md",
+ "signature": [
+  "lww01-portiek",
+  "lww01-triple",
+  "lww01-dormer",
+  "lww01-gutter",
+  "lww01-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 131.1,
+   "centre": [
+    4.8533495,
+    52.38425
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_05_36_39_00419",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "lww01-portiek",
+     "kind": "canopy",
+     "where": "every second party line: four green doors (two on the door-pair seams) between pale stone jambs under a dark brick hood of upright courses, two singles over it on every storey",
+     "approxSizeM": [
+      3.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "P / D elements (longFront, headFront): a 3.0 m four-leaf door opening 0.3 m in, stone jamb slabs, a 0.3 m brick hood box 0.3 m out",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    },
+    {
+     "id": "lww01-triple",
+     "kind": "window-shape",
+     "where": "2.45 m either side of every downpipe, on every storey: three-light windows (narrow side lights, wide centre, a transom), white frames set in; wide and low on three storeys, narrower and taller on four",
+     "approxSizeM": [
+      2.56,
+      1.62
+     ],
+     "plan": "modelled",
+     "how": "T / U elements: openings 0.15 m in with colsAt side lights and a transom bar, white sills",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    },
+    {
+     "id": "lww01-dormer",
+     "kind": "window-shape",
+     "where": "on the pantile roof over every three-light window: a small white dormer with one light under a little gablet",
+     "approxSizeM": [
+      1.0,
+      0.95
+     ],
+     "plan": "simplified",
+     "how": "stripDormer over each T, 0.45 m behind the wall, one recessed light; the gablet drawn as a flat white cap",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    },
+    {
+     "id": "lww01-gutter",
+     "kind": "other",
+     "where": "the whole roofline: a white concrete gutter over a course of orange-red headers (a toothed course)",
+     "approxSizeM": [
+      30,
+      0.6
+     ],
+     "plan": "simplified",
+     "how": "a white box 0.34 m out over a 4 cm proud orange-red band; the teeth of the course drawn as one band",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    },
+    {
+     "id": "lww01-pipes",
+     "kind": "other",
+     "where": "a grey downpipe on every second party line, from the gutter to the ground",
+     "approxSizeM": [
+      0.1,
+      9.5
+     ],
+     "plan": "modelled",
+     "how": "p elements: 0.1 m square grey slabs 3 cm off the wall",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    },
+    {
+     "id": "lww01-plinth",
+     "kind": "other",
+     "where": "a pale stone plinth band along the street, broken by the doorways",
+     "approxSizeM": [
+      30,
+      0.55
+     ],
+     "plan": "modelled",
+     "how": "3 cm proud stone slab 0.55 m tall with gaps at the doors and shops",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    },
+    {
+     "id": "lww01-balconies",
+     "kind": "balcony-ironwork",
+     "where": "the corner: a stack of cantilevered concrete balconies with pale parapets and part railings, round the rounded corner, on every upper storey",
+     "approxSizeM": [
+      5.5,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "B elements: 0.22 m concrete slab 1.3 m out, pale 0.95 m parapet front and free ends, wrapping the corner from the long front; the railing sections drawn as the solid parapet",
+     "seenIn": "2025_09_26_05_36_39_00419"
+    }
+   ]
+  },
+  {
+   "tag": "w02-269",
+   "bearing": 269,
+   "lengthM": 110.1,
+   "centre": [
+    4.8532025,
+    52.3842345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no panorama: the plain grid of singles (inferred)"
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 35.7,
+   "centre": [
+    4.853102,
+    52.3836485
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_05_36_39_00807",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "lww03-portiek",
+     "kind": "canopy",
+     "where": "every second party line: four green doors (two on the door-pair seams) between pale stone jambs under a dark brick hood of upright courses, two singles over it on every storey",
+     "approxSizeM": [
+      3.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "P / D elements (longFront, headFront): a 3.0 m four-leaf door opening 0.3 m in, stone jamb slabs, a 0.3 m brick hood box 0.3 m out",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    },
+    {
+     "id": "lww03-triple",
+     "kind": "window-shape",
+     "where": "2.45 m either side of every downpipe, on every storey: three-light windows (narrow side lights, wide centre, a transom), white frames set in; wide and low on three storeys, narrower and taller on four",
+     "approxSizeM": [
+      2.56,
+      1.62
+     ],
+     "plan": "modelled",
+     "how": "T / U elements: openings 0.15 m in with colsAt side lights and a transom bar, white sills",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    },
+    {
+     "id": "lww03-dormer",
+     "kind": "window-shape",
+     "where": "on the pantile roof over every three-light window: a small white dormer with one light under a little gablet",
+     "approxSizeM": [
+      1.0,
+      0.95
+     ],
+     "plan": "simplified",
+     "how": "stripDormer over each T, 0.45 m behind the wall, one recessed light; the gablet drawn as a flat white cap",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    },
+    {
+     "id": "lww03-gutter",
+     "kind": "other",
+     "where": "the whole roofline: a white concrete gutter over a course of orange-red headers (a toothed course)",
+     "approxSizeM": [
+      30,
+      0.6
+     ],
+     "plan": "simplified",
+     "how": "a white box 0.34 m out over a 4 cm proud orange-red band; the teeth of the course drawn as one band",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    },
+    {
+     "id": "lww03-pipes",
+     "kind": "other",
+     "where": "a grey downpipe on every second party line, from the gutter to the ground",
+     "approxSizeM": [
+      0.1,
+      9.5
+     ],
+     "plan": "modelled",
+     "how": "p elements: 0.1 m square grey slabs 3 cm off the wall",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    },
+    {
+     "id": "lww03-plinth",
+     "kind": "other",
+     "where": "a pale stone plinth band along the street, broken by the doorways",
+     "approxSizeM": [
+      30,
+      0.55
+     ],
+     "plan": "modelled",
+     "how": "3 cm proud stone slab 0.55 m tall with gaps at the doors and shops",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    },
+    {
+     "id": "lww03-balconies",
+     "kind": "balcony-ironwork",
+     "where": "the corner: a stack of cantilevered concrete balconies with pale parapets and part railings, round the rounded corner, on every upper storey",
+     "approxSizeM": [
+      5.5,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "B elements: 0.22 m concrete slab 1.3 m out, pale 0.95 m parapet front and free ends, wrapping the corner from the long front; the railing sections drawn as the solid parapet",
+     "seenIn": "2025_09_26_05_36_39_00807"
+    }
+   ]
+  },
+  {
+   "tag": "w04-359",
+   "bearing": 359,
+   "lengthM": 23.4,
+   "centre": [
+    4.853052,
+    52.383737
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side, no panorama: the plain grid of singles (inferred)"
+  },
+  {
+   "tag": "w05-358",
+   "bearing": 358,
+   "lengthM": 6.3,
+   "centre": [
+    4.853267,
+    52.384844
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_05_36_39_00062",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "lww05-balconies",
+     "kind": "balcony-ironwork",
+     "where": "the corner: a stack of cantilevered concrete balconies with pale parapets and part railings, round the rounded corner, on every upper storey",
+     "approxSizeM": [
+      5.5,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "B elements: 0.22 m concrete slab 1.3 m out, pale 0.95 m parapet front and free ends, wrapping the corner from the long front; the railing sections drawn as the solid parapet",
+     "seenIn": "2025_09_26_05_36_39_00062"
+    },
+    {
+     "id": "lww05-single",
+     "kind": "window-shape",
+     "where": "a single window on every storey beside a grey downpipe",
+     "approxSizeM": [
+      1.3,
+      1.46
+     ],
+     "plan": "modelled",
+     "how": "w and p elements",
+     "seenIn": "2025_09_26_05_36_39_00062"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (addresses, construction year)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde Basis, P.L. Kramer 1937, object 14862)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2 heights",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

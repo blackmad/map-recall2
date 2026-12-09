@@ -27,6 +27,22 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-kramer-gibraltar-20261209: P.L. Kramer's 1937 Bos en Lommer housing (ordekaart 14862), one palette for the four
+ * parts. Read off the overcast 2025-09-26 brief crops between the windows: lw w03-179 #7c5b4e, sb w05-179 #7f5d50 / #745749;
+ * drawn a shade darker (the block lanes' in-game frames read light and red). Pantile lw w03-179 #8b5c58, sb #8b6664. */
+const KRAMER_GIBRALTAR_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6e5145', why: 'the red-brown brick (lw w03-179 #7c5b4e, sb w05-179 #745749, overcast)'},
+  frame: {slot: 'frame', measured: '#e6e3d8', why: 'the white window and door frames'},
+  green: {slot: 'door', measured: '#33413a', why: 'the dark green portiek doors (sb w05-179 #46463d in shade)'},
+  stone: {slot: 'stone', measured: '#a29a8e', why: 'the pale stone door jambs and plinth (sb w05-179 #928a80)'},
+  bronze: {slot: 'brick', measured: '#5a3a30', why: 'the dark brick hoods of upright courses over the portieken'},
+  pink: {slot: 'paint', measured: '#e8e6de', why: 'palette name only: the white gutter, sills, dormers and balcony parapets (#f0f0ec)'},
+  red: {slot: 'brick', measured: '#a4604f', why: 'the orange-red header course under the gutter (sb w05-179 #a4685c)'},
+  concrete: {slot: 'paint', measured: '#9d9b95', why: 'the balcony slabs'},
+  blue: {slot: 'paint', measured: '#8e918f', why: 'palette name only: the grey downpipes'},
+  ochre: {slot: 'roofTile', measured: '#7d4f48', why: 'the red pantile roofs (lw w03-179 #8b5c58, overcast)'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 /** Lane blocks-vdmey-ortelius-20261209: J.M. van der Mey's 1927 Hoofdweg housing (ordekaart 14927), one palette for both
  * halves. Brick read off the 2025-09-25 morning crops between the windows: g1 w02-72 #8c7262 / #826b5c (sunlit), #756358
  * (parapet), g4 w02-72 #8b6f5c / #685846, g6 w01-72 #9c7860 / #86644e; drawn a shade darker than the sunlit
@@ -1122,6 +1138,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'versteeg-bourbon-zuid': VERSTEEG_TAGS,
   'versteeg-coligny-noord': VERSTEEG_TAGS,
   'versteeg-coligny-zuid': VERSTEEG_TAGS,
+  'kramer-kijkduinstraat': KRAMER_GIBRALTAR_TAGS,
+  'kramer-livornostraat-west': KRAMER_GIBRALTAR_TAGS,
+  'kramer-livornostraat-oost': KRAMER_GIBRALTAR_TAGS,
+  'kramer-solebaystraat': KRAMER_GIBRALTAR_TAGS,
   'merkelbach-coligny': MERKELBACH_TAGS,
   'merkelbach-stolberg': MERKELBACH_TAGS,
   'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
