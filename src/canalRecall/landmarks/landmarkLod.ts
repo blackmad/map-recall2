@@ -158,7 +158,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'brouwersgracht-122-134': 400,
   // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
   // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
-  'herengracht-174-184': 600, 'raadhuisstraat-38-50': 600,
+  'herengracht-174-184': 500, 'raadhuisstraat-38-50': 480,
   // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
   'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
   // Keizersgracht 208-216 (2026-12-09): five canal houses; the guard re-baked 1.25 m at 0.75 m (983 triangles, 25.6 KB) and
@@ -170,6 +170,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Singel 16-36 (2026-12-09): eleven canal houses and two Brouwersgracht buildings; 320 is 14.1 KB, lifting the set's average
   // over its 14 KB budget; 290 (13.7 KB) keeps it under
   'singel-20-34': 290,
+  // monument ensembles merged together (2026-12-09) put the fleet lod2 average over 14 KB; the two heaviest new ones
+  'brouwersgracht-48-56': 450,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
