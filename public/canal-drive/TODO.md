@@ -413,7 +413,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Peters 10203 follow-ups: the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
-  - Rounds since 2026-12-08 stay on integrate/20261206 for the periodic integration to main (another session integrates). Rounds 33 (Roodenburgh, Zaanhof) and 34 (gap fixes) done; next: new complexes (rounds 35, 36), then gap-fix round 37. The periodic integration must run a full build-manual-landmarks (source hashes are stale after round 34's kit change).
+  - Rounds since 2026-12-08 stay on integrate/20261206 for the periodic integration to main (another session integrates). Rounds 33 (Roodenburgh, Zaanhof), 34 (gap fixes) and 35 (Van der Mey, Gratama) done; round 36 (Staal-Kropholler Hoofdweg, Kramer Gibraltarstraat) running; then the integration to main and the storefronts lane (user 2026-12-09), then gap-fix round 37 and more rounds. The periodic integration must run a full build-manual-landmarks (source hashes are stale after round 34's kit change).
+  - vdmey-hoofdweg-*: brick courses don't step round the lowered stair-bay windows; lozenge attic glazing drawn plain; the Erasmusgracht balcony slabs square (rounded in the photo); north-end parapet height from 3DBAG (the crop reads lower); garden sides inferred.
+  - gratama-*: front doors and their white canopies not drawn (ground storey an even window row); white walls where hipped roofs and dormer cheeks should be on some three-storey parts; dormer panels, chimneys (3DBAG spikes on the ridges), attic-light glazing bars; two Mozartkade wall pieces plain (PLAIN_AT).
   - roodenburgh-legmeerstraat-*: the canted portiek jambs; the set-back attic loggia (no photo evidence found yet) under the corner wings' eaves; the mansard foot is painted on 3DBAG's vertical wall, not sloped; brick a shade light in game; court sides inferred.
   - kuipers-zaanhof-*: the Spaarndammerdijk gate arch stays 5.0 m (its 3DBAG gate wall is 5.46 m); the house gable lights need a kit cut inside gable triangles; two court window columns on zuid held (3DBAG wall on two planes a few cm apart); the dormer over the Oostzaanstraat head held (hip behind); court sides inferred.
   - merkelbach-*: court fronts inferred (no photo), grilles flat slabs, glazed stair walls without mullion depth.
@@ -432,7 +434,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - dunnebier-* follow-ups: eaves stepping round each chimney; gate scrollwork; three-pane top lights; court balconies; court elevations inferred.
   - nieuwen-amstel-* follow-ups: small panes and top lights; six dormers that would pierce 3DBAG's hipped corners; the Waalstraat café awning; mansard storeys as proud panels.
   - baanders-roosevelt-* follow-ups: the tower's half-round balcony and arched door; the Maasstraat-side oriels; café lettering.
-  - Next, by ranked list (unmodelled, checked 2026-12-08): Gratama Apollolaan 10365, Van der Mey Orteliusstraat 14927, Staal-Kropholler Hoofdweg 14935/14936; large: Boeyinga Vogeldorp 14000 (266 pands), Kramer Haarlemmerweg 14861/14862.
+  - Next, by ranked list (unmodelled, checked 2026-12-08): Staal-Kropholler Hoofdweg 14935/14936; large: Boeyinga Vogeldorp 14000 (266 pands), Kramer Haarlemmerweg 14861/14862.
   - More come from the ranked ordekaart list.
 - **hoofdweg-kramer:** the shop lettering is missing.
 - **hoofdweg-wijdeveld:** better in-game frames of the no. 397 bay and the row ends are still owed (round 31 drew them; its poses missed).

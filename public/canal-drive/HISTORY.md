@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Round 35: Van der Mey's Hoofdweg row, Gratama's Apollolaan villa park (2026-12-09)
+
+- **vdmey-hoofdweg-zuid / -noord** (18 + 23 pands), ordekaart 14927, J.M. van der Mey 1927: one straight 234 m four-storey row, Hoofdweg 413–493 and Erasmusgracht 17 (the ranked list's "Orteliusstraat" is wrong: BAG puts every pand on the Hoofdweg). Three two-light windows per pand and storey set in 17 cm, door groups on every second party line (paired double doors with arrow cut-outs under flat concrete canopies, teal / black / yellow south to north), brick stair piers, attic lights under a toothed course and zinc cap, the 441–447 set-back with balcony stacks, the 2 m proud corner tower with a cantilevered hood and shop, stepped towers with corbelled chimney hoods on the Erasmusgracht. Brick #6c5649.
+- **gratama-apollolaan / -mozartkade** (19 + 23 pands), ordekaart 10365, J. Gratama 1926: not a closed block but rows, pairs, villas and garage rows. Dark purple-brown brick (#534240), two-light casements over three-light ground windows under white lintels, white sill course and deep white boxed eaves round the rounded corners, 3DBAG's steep lower roof slope cut at the eaves and leaned back at 72° as pantile (#9c5a3e), white wall dormers, bell gables with broad white bargeboards and six-sided attic lights, garage rows with white diamonds. `landmark-brief.ts --all-pieces` (off by default) briefs every piece of a split union.
+- **Checks:** tsc, test:landmark-kits, check:manual-landmarks 773, check:landmark-lods, check:osm-under-models, covers rebuilt (four ids added), check:covers.
+
 ## Round 34: third gap-fix round (2026-12-08)
 
 - **Roofs:**

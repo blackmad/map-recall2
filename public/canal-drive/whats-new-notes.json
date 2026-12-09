@@ -2,6 +2,24 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+        "date": "2026-12-09",
+        "title": "Van der Mey's Hoofdweg row",
+        "text": "J.M. van der Mey's 1927 row on the Hoofdweg, numbers 413 to 493, now stands as built: 234 metres of four-storey brown brick with teal, black and yellow door groups under concrete canopies, brick stair piers, a row of small attic lights, and a corner tower with a shop at the Erasmusgracht.",
+        "where": [
+            4.8476,
+            52.3744
+        ]
+    },
+    {
+        "date": "2026-12-09",
+        "title": "Gratama's Apollolaan villa park",
+        "text": "J. Gratama's 1926 houses on the Apollolaan and Mozartkade now stand as built: low rows, pairs and villas in dark purple-brown brick under steep red pantile roofs, with deep white eaves round rounded corners, white dormers, bell gables with broad white bargeboards and garage rows marked with white diamonds.",
+        "where": [
+            4.883,
+            52.3497
+        ]
+    },
+    {
         "date": "2026-12-08",
         "title": "Pointed arches, closed roofs and more dormers",
         "text": "Fixes on recent blocks: Roodenburgh's Legmeerstraat porches are now pointed brick arches; Kuipers' Zaanhof gateways on the Zaanstraat are as wide as built, with a gable window and finial over the north gate; Peters' Hesperiden porch is recessed with its glazed canted corner; the sky no longer shows through the roof of Staal's north row; and five missing dormers are back on Van den Nieuwen Amstel's blocks."
