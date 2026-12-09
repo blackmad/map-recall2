@@ -1,0 +1,14 @@
+{
+ "id": "singel-184-208",
+ "name": "Singel 184-208",
+ "heightMetres": 26,
+ "galleryView": {"yawDeg": 103, "pitchDeg": 12},
+ "bagYear": 1737,
+ "surveyedSource": "BAG pand 0363100012175928 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "pand 0363100012175928 Singel 184 / Oude Leliestraat; 0363100012175933 Singel 186; 0363100012167676 Singel 188; 0363100012167687 Singel 190; 0363100012169150 Singel 192; 0363100012169005 Singel 194-198; 0363100012167640 Singel 200-208 / Driekoningenstraat (BAG, monument register adressering)",
+  "monuments": "gemeentelijk monument 211039 (184, G.D. Clausing 1909), rijksmonuments 5319 (186), 5320 (188, 1737), gemeentelijk 210051 (190, P.F. Laarman 1880), rijksmonument 5321 (192, 1739), gemeentelijk 204059 (194-198, Associatie Cassa), gemeentelijk 203051 (200-208, A.D.N. van Gendt, De Drie Koningen)"
+ },
+ "materialOverrides": {"red": "#8a5038", "stone": "#dcd7ca", "brick": "#5a342c", "ochre": "#d2c7b1", "bronze": "#302828", "greyBrick": "#694334", "copper": "#5a3a30", "pink": "#784536", "concrete": "#a39887", "frame": "#e8e4da", "dark": "#24272a", "slate": "#45474a", "gold": "#5c514c", "blue": "#5b2b33", "green": "#6c2724"},
+ "attribution": {"title": "Singel 184-208", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 5319, 5320, 5321; gemeentelijke monumenten 211039, 210051, 204059, 203051"}
+}

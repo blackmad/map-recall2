@@ -1,5 +1,5 @@
 {
-  "toolchain": "89fc44abb8b798cf5c055bc72e0abaeea26827516daea37257abd54cfac43e3c",
+  "toolchain": "36c53c1b3caab5480b86ad962b0480a4216d8cf982a3b394d8af9c8060d0de51",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -641,6 +641,7 @@
     "sexmuseum-venustempel": "7e5c50e2fe6b0b3b8069e0e6bc8c53820764d67ae720a4e74e4cb90d21533502",
     "shell-technology-centre": "3c53f77663535d9522a94b6bc8e33632e0eb440e12bbff41347be75faec815fe",
     "silodam": "16d08f1f011f9c1ea997c6d98f8b3cae860e1205229285a91a706849f4d2b6f3",
+    "singel-184-208": "2bacf733cedcbf1aae769daabbc34e681f68496513f56f4e1bbb4c320c06b8b3",
     "singelkerk": "e91bea44f93ffdaba0d4b64c8f722c45a4dc9192f6d2e8e349cb615e5bc7b988",
     "sint-agneskerk": "30abbd374c0ef33edcfce366ddbec69a0115308c756cccb9b6408d874b687b05",
     "sint-jacob-plantage": "d2515c7fe27b8e784b7954408916a735cffe2c1dbd6a1a07c76dde467e433441",
