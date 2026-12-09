@@ -9860,5 +9860,31 @@
    "triangles": 583,
    "cap": 600
   }
+ },
+ "roodenburgh-vespuccistraat-zuid": {
+  "sourceHash": "ea928b354483e416",
+  "buildVersion": 2,
+  "bytes": 79804,
+  "triangles": 5206,
+  "lod2": {
+   "sourceHash": "ea928b354483e416",
+   "buildVersion": 6,
+   "bytes": 13072,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "roodenburgh-vespuccistraat-noord": {
+  "sourceHash": "f962d4a383642d76",
+  "buildVersion": 2,
+  "bytes": 76604,
+  "triangles": 5101,
+  "lod2": {
+   "sourceHash": "f962d4a383642d76",
+   "buildVersion": 6,
+   "bytes": 13464,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

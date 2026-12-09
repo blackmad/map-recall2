@@ -95,6 +95,20 @@ const ROODENBURGH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'window glass'},
   dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings'},
 };
+/** Lane blocks-roodenburgh-shackleton-20261209: J.R. Roodenburgh's 1925-26 Vespuccistraat row (ordekaart 14963), one palette
+ * for both halves. Brick read off the overcast 2025 crops between the windows: zuid w06-255 #86645d / #846053, zuid w01-255
+ * #815b4a, noord w04-255 #8f6454; drawn a shade under the diffuse reading as the other block lanes (their in-game frames read light). */
+const ROODENBURGH_VESPUCCI_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#7a5546', why: 'the red-brown brick of the fronts, ladder strips and parapet teeth (diffuse #846053 / #815b4a)'},
+  greyBrick: {slot: 'brick', measured: '#5e4136', why: 'the dark three-course brick bands through and under the windows (zuid w06-255 #614438)'},
+  frame: {slot: 'frame', measured: '#e6e8e2', why: 'the white window frames and sashes (zuid w06-255 #dcecea)'},
+  concrete: {slot: 'paint', measured: '#cfd0cb', why: 'the concrete canopy slabs over the stair-tower portieken'},
+  stone: {slot: 'stone', measured: '#9aa5a0', why: 'the grey parapet cap and the lintel lines of the recesses (zuid w06-255 #a3b0ab)'},
+  green: {slot: 'door', measured: '#263028', why: 'the dark green front doors (zuid w06-255 #1b201a)'},
+  slate: {slot: 'bitumen', measured: '#4b4a48', why: 'the flat roofs behind the parapet'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the portieken and the vent slits'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -1165,6 +1179,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'merkelbach-stolberg': MERKELBACH_TAGS,
   'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
   'roodenburgh-legmeerstraat-oost': ROODENBURGH_TAGS,
+  'roodenburgh-vespuccistraat-zuid': ROODENBURGH_VESPUCCI_TAGS,
+  'roodenburgh-vespuccistraat-noord': ROODENBURGH_VESPUCCI_TAGS,
   'vdmey-hoofdweg-zuid': VDMEY_TAGS,
   'vdmey-hoofdweg-noord': VDMEY_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,

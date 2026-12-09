@@ -11615,6 +11615,36 @@
       "updatedAt": "2026-12-09T09:59:49.510Z",
       "version": "0ff6c4ff2972296e",
       "dateSource": "asset-update"
+    },
+    "roodenburgh-vespuccistraat-noord": {
+      "updatedAt": "2026-12-09T12:43:27.278Z",
+      "version": "f962d4a383642d76",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-vespuccistraat-noord.lod1": {
+      "updatedAt": "2026-12-09T12:07:05.229Z",
+      "version": "2f59f86968f97b7c",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-vespuccistraat-noord.lod2": {
+      "updatedAt": "2026-12-09T12:07:20.686Z",
+      "version": "509098ff1a6f8b43",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-vespuccistraat-zuid": {
+      "updatedAt": "2026-12-09T12:43:26.941Z",
+      "version": "ea928b354483e416",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-vespuccistraat-zuid.lod1": {
+      "updatedAt": "2026-12-09T12:07:04.803Z",
+      "version": "fa614e5f6fb8b273",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-vespuccistraat-zuid.lod2": {
+      "updatedAt": "2026-12-09T12:07:13.664Z",
+      "version": "4b7a8b6b17650835",
+      "dateSource": "asset-update"
     }
   }
 }

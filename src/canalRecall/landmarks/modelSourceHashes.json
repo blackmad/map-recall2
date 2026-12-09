@@ -1,5 +1,5 @@
 {
-  "toolchain": "5d4d5c776dfdc819cf3c42013e82dbc341d30c38dc267b2464f66edadc85b4ec",
+  "toolchain": "c7323cf8c868d728939d70e4b726b5c447a4261c6d67db6f69922dcc33a6bec2",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -593,6 +593,8 @@
     "roode-leeuw-damrak": "e093f2728df5dd99f726bc7db92988ba4e408e7d94bf0b180cdf6d46989d7e6b",
     "roodenburgh-legmeerstraat-oost": "0cfa2ee1f6bd2d13a39d8a64717d99bcdede9f6ee956f3105571810e7d0ecf1b",
     "roodenburgh-legmeerstraat-west": "035ced53eb9fb0cc8f3bdff91907b897cd0e68261dc921708d7ce90234d0e082",
+    "roodenburgh-vespuccistraat-noord": "a93281d3faf821feb61e4d8f4cbfc8e043ce704b2dbfdc0f53f6edc32951b9a7",
+    "roodenburgh-vespuccistraat-zuid": "95dd64b75c2f9f61daa5cab6227d7d42c1bd532223a1c07159f44d7b58bc5837",
     "room-mate-aitana": "74a3230354712b7091582371e5a6ad0e6e153ff981b23b12d6a55df207eefc5b",
     "royal-theater-carre": "3a246904062eb11f75274a85fd441e9c27f798ae8bbeb990385bbe0bb83ab478",
     "sameplace": "1a72980fbb7d7fac75abf09d97625ec7469302e1eb32e7518af1846840fb61be",

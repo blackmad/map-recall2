@@ -1,0 +1,566 @@
+{
+ "schemaVersion": 1,
+ "id": "roodenburgh-vespuccistraat-noord",
+ "pand": "0363100012144856",
+ "brief": "scripts/landmarks/roodenburgh-vespuccistraat-noord-brief.md",
+ "signature": [
+  "portiek-arch-w01-255",
+  "ladder-strip-w01-255",
+  "stair-tower-w01-255",
+  "window-groups-w01-255",
+  "recess-bands-w01-255"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 82.7,
+   "centre": [
+    4.8530174,
+    52.3724655
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00617",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek-arch-w01-255",
+     "kind": "window-shape",
+     "where": "round-arched portieken (2.1 m, apex ~2.5 m, rowlock ring) on every second party line and at the ends of the recesses",
+     "approxSizeM": [
+      2.1,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "kit pointed head with rise = half width (a semicircle), rowlock ring 0.22 m, cut 1.0 m deep onto a dark back"
+    },
+    {
+     "id": "ladder-strip-w01-255",
+     "kind": "other",
+     "where": "a 1.2 m strip of projecting brick courses over each flat-stretch portiek, from the arch to under the parapet",
+     "approxSizeM": [
+      1.25,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "a 0.2 m course standing 8 cm proud every 0.42 m"
+    },
+    {
+     "id": "window-groups-w01-255",
+     "kind": "window-shape",
+     "where": "one wide white-framed four-light window per pand and upper storey (3.8 m x 1.5 m, sills 3.5/6.6/9.7 m), three-light windows in the ground storey",
+     "approxSizeM": [
+      3.8,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "set 16 cm in with white frames, casement bars and top lights"
+    },
+    {
+     "id": "dark-band-w01-255",
+     "kind": "other",
+     "where": "a dark three-course brick band through the top-storey windows",
+     "approxSizeM": [
+      82.7,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "one 0.3 m band 5 cm proud in darker brick, broken at the windows and ladder strips"
+    },
+    {
+     "id": "parapet-w01-255",
+     "kind": "crest",
+     "where": "toothed brick course under a grey cap on the 12.8 m parapet of the flat roof",
+     "approxSizeM": [
+      82.7,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "grey cap box over a row of proud headers every 0.3 m"
+    },
+    {
+     "id": "downpipes-w01-255",
+     "kind": "other",
+     "where": "zinc downpipes on the party lines",
+     "approxSizeM": [
+      0.1,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm pipes"
+     }
+    },
+    {
+     "id": "flag-irons-w01-255",
+     "kind": "other",
+     "where": "diagonal flag irons on the parapet",
+     "approxSizeM": [
+      0.05,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin irons"
+     }
+    },
+    {
+     "id": "chimneys-w01-255",
+     "kind": "other",
+     "where": "brick chimneys over some ladder strips",
+     "approxSizeM": [
+      0.9,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "brick stacks over every second ladder strip, placed from the crops (and two on the north recess)"
+    },
+    {
+     "id": "stair-tower-w01-255",
+     "kind": "tower",
+     "where": "five-storey stair towers at 112-116 and 122-124 (15.8 m), the stair bay with two columns of vent slits and a portiek under a concrete canopy, a window group per storey and a small attic window",
+     "approxSizeM": [
+      9,
+      15.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "3DBAG mass; slits as 0.14 x 0.3 m openings every 1.15 m, canopy slab 0.85 m deep, attic window 1.9 m"
+    },
+    {
+     "id": "recess-bands-w01-255",
+     "kind": "other",
+     "where": "the recessed stretch between the towers: dark brick bands under every upper sill, grey lintel lines, portieken at both ends, one six-light ribbon per storey",
+     "approxSizeM": [
+      15,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "bands 5 cm proud, grey lines 4 cm proud, windows set in 16 cm"
+    },
+    {
+     "id": "rounded-corner-w01-255",
+     "kind": "other",
+     "where": "the tower's rounded top corner beside the stair bay",
+     "approxSizeM": [
+      1,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00617",
+     "how": "square corner on the 3DBAG mass"
+    }
+   ]
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 77.9,
+   "centre": [
+    4.8531887,
+    52.372473
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315080123-000310_pano_0000_002469",
+   "capturedAt": "2016-06-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w02-75",
+     "kind": "other",
+     "where": "the garden side towards the Shackletonstraat",
+     "approxSizeM": [
+      77.9,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the crop (taken from the Shackletonstraat, 34 m off) shows the Shackletonstraat row in front of this garden side; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-75",
+   "bearing": 75,
+   "lengthM": 24.2,
+   "centre": [
+    4.8530075,
+    52.3729185
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00461",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w03-75",
+     "kind": "other",
+     "where": "the garden side towards the Shackletonstraat",
+     "approxSizeM": [
+      24.2,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the crop (taken from the Shackletonstraat, 34 m off) shows the Shackletonstraat row in front of this garden side; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-255",
+   "bearing": 255,
+   "lengthM": 16.9,
+   "centre": [
+    4.85276,
+    52.373023
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00604",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek-arch-w04-255",
+     "kind": "window-shape",
+     "where": "round-arched portieken (2.1 m, apex ~2.5 m, rowlock ring) on every second party line and at the ends of the recesses",
+     "approxSizeM": [
+      2.1,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "how": "kit pointed head with rise = half width (a semicircle), rowlock ring 0.22 m, cut 1.0 m deep onto a dark back"
+    },
+    {
+     "id": "ladder-strip-w04-255",
+     "kind": "other",
+     "where": "a 1.2 m strip of projecting brick courses over each flat-stretch portiek, from the arch to under the parapet",
+     "approxSizeM": [
+      1.25,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "how": "a 0.2 m course standing 8 cm proud every 0.42 m"
+    },
+    {
+     "id": "window-groups-w04-255",
+     "kind": "window-shape",
+     "where": "one wide white-framed four-light window per pand and upper storey (3.8 m x 1.5 m, sills 3.5/6.6/9.7 m), three-light windows in the ground storey",
+     "approxSizeM": [
+      3.8,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "how": "set 16 cm in with white frames, casement bars and top lights"
+    },
+    {
+     "id": "dark-band-w04-255",
+     "kind": "other",
+     "where": "a dark three-course brick band through the top-storey windows",
+     "approxSizeM": [
+      16.9,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "how": "one 0.3 m band 5 cm proud in darker brick, broken at the windows and ladder strips"
+    },
+    {
+     "id": "parapet-w04-255",
+     "kind": "crest",
+     "where": "toothed brick course under a grey cap on the 12.8 m parapet of the flat roof",
+     "approxSizeM": [
+      16.9,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "how": "grey cap box over a row of proud headers every 0.3 m"
+    },
+    {
+     "id": "downpipes-w04-255",
+     "kind": "other",
+     "where": "zinc downpipes on the party lines",
+     "approxSizeM": [
+      0.1,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm pipes"
+     }
+    },
+    {
+     "id": "flag-irons-w04-255",
+     "kind": "other",
+     "where": "diagonal flag irons on the parapet",
+     "approxSizeM": [
+      0.05,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin irons"
+     }
+    },
+    {
+     "id": "chimneys-w04-255",
+     "kind": "other",
+     "where": "brick chimneys over some ladder strips",
+     "approxSizeM": [
+      0.9,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00604",
+     "how": "brick stacks over every second ladder strip, placed from the crops (and two on the north recess)"
+    }
+   ]
+  },
+  {
+   "tag": "w05-255",
+   "bearing": 255,
+   "lengthM": 14.7,
+   "centre": [
+    4.8528445,
+    52.3728905
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00595",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek-arch-w05-255",
+     "kind": "window-shape",
+     "where": "round-arched portieken (2.1 m, apex ~2.5 m, rowlock ring) on every second party line and at the ends of the recesses",
+     "approxSizeM": [
+      2.1,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "how": "kit pointed head with rise = half width (a semicircle), rowlock ring 0.22 m, cut 1.0 m deep onto a dark back"
+    },
+    {
+     "id": "ladder-strip-w05-255",
+     "kind": "other",
+     "where": "a 1.2 m strip of projecting brick courses over each flat-stretch portiek, from the arch to under the parapet",
+     "approxSizeM": [
+      1.25,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "how": "a 0.2 m course standing 8 cm proud every 0.42 m"
+    },
+    {
+     "id": "window-groups-w05-255",
+     "kind": "window-shape",
+     "where": "one wide white-framed four-light window per pand and upper storey (3.8 m x 1.5 m, sills 3.5/6.6/9.7 m), three-light windows in the ground storey",
+     "approxSizeM": [
+      3.8,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "how": "set 16 cm in with white frames, casement bars and top lights"
+    },
+    {
+     "id": "dark-band-w05-255",
+     "kind": "other",
+     "where": "a dark three-course brick band through the top-storey windows",
+     "approxSizeM": [
+      14.7,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "how": "one 0.3 m band 5 cm proud in darker brick, broken at the windows and ladder strips"
+    },
+    {
+     "id": "parapet-w05-255",
+     "kind": "crest",
+     "where": "toothed brick course under a grey cap on the 12.8 m parapet of the flat roof",
+     "approxSizeM": [
+      14.7,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "how": "grey cap box over a row of proud headers every 0.3 m"
+    },
+    {
+     "id": "downpipes-w05-255",
+     "kind": "other",
+     "where": "zinc downpipes on the party lines",
+     "approxSizeM": [
+      0.1,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm pipes"
+     }
+    },
+    {
+     "id": "flag-irons-w05-255",
+     "kind": "other",
+     "where": "diagonal flag irons on the parapet",
+     "approxSizeM": [
+      0.05,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin irons"
+     }
+    },
+    {
+     "id": "chimneys-w05-255",
+     "kind": "other",
+     "where": "brick chimneys over some ladder strips",
+     "approxSizeM": [
+      0.9,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00595",
+     "how": "brick stacks over every second ladder strip, placed from the crops (and two on the north recess)"
+    }
+   ]
+  },
+  {
+   "tag": "w06-345",
+   "bearing": 345,
+   "lengthM": 13.2,
+   "centre": [
+    4.852819,
+    52.373112
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00597",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-w06-345",
+     "kind": "window-shape",
+     "where": "the north end of no. 134: wide white-framed windows per storey, the 17 m corner block set back over it",
+     "approxSizeM": [
+      13.2,
+      17
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_26_09_12_44_00597",
+     "how": "the kit's inferred grid of white-framed windows on the end wall and the set-back corner block; the canted corner pieces stay 3DBAG facets"
+    }
+   ]
+  },
+  {
+   "tag": "w07-75",
+   "bearing": 75,
+   "lengthM": 6.2,
+   "centre": [
+    4.8529245,
+    52.3730449
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00458",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w07-75",
+     "kind": "other",
+     "where": "the garden side towards the Shackletonstraat",
+     "approxSizeM": [
+      6.2,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the crop (taken from the Shackletonstraat, 34 m off) shows the Shackletonstraat row in front of this garden side; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w08-75",
+   "bearing": 75,
+   "lengthM": 6,
+   "centre": [
+    4.8529239,
+    52.373102
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_09_12_44_00457",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w08-75",
+     "kind": "other",
+     "where": "the garden side towards the Shackletonstraat",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the crop (taken from the Shackletonstraat, 34 m off) shows the Shackletonstraat row in front of this garden side; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 14963)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
