@@ -1,6 +1,6 @@
 import pc, {type MultiPolygon, type Polygon} from 'polygon-clipping';
 import type {BuildingTools} from './cultural-builders';
-import {roofHeightAt, slab} from './nearbar-kit';
+import {ledgeStrip, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {mansardRoof} from './mansard-roof';
@@ -376,14 +376,40 @@ function openings(els: El[], len: number, top: (s: number) => number): Win[] {
 }
 
 /** A balcony stack on F from s0 to s1 (`ext` metres past an end: round the corner), floors per storey; a concrete slab with a
- * pale parapet on its front and its free ends. */
-function balconies(b: BuildingTools, F: FR, s0: number, s1: number, floors: number[], capA: boolean, capB: boolean) {
-  const m = (s0 + s1) / 2, w = s1 - s0;
+ * white open railing on its front (gap round 37: the corner crops, lo w10-179 and w06-359, show bar railings with a white top
+ * rail, not solid parapets) and pale solid panels on its free ends. `roundA` / `roundB`: the end wraps the corner (s0 = -BAL_D or
+ * s1 = len + BAL_D); its railing turns the corner in a quarter round of the balcony depth about the wall's corner, as the
+ * photos' rounded fronts (the slab under it stays square, see below). */
+function balconies(b: BuildingTools, F: FR, s0: number, s1: number, floors: number[], capA: boolean, capB: boolean, roundA = false, roundB = false) {
+  const D = BAL_D, N = 6, cA = s0 + D, cB = s1 - D;
+  // the front line in (t, o): straight between the corners, quarter rounds at the wrapped ends
+  const arc = (c: number, sg: number, r: number): [number, number][] => Array.from({length: N + 1}, (_, k) => {
+    const a = (Math.PI / 2) * k / N;
+    return [c + sg * r * Math.sin(a), r * Math.cos(a)];
+  });
+  const front = (r: number): [number, number][] => [
+    ...(roundA ? arc(cA, -1, r).reverse() : [[s0, r] as [number, number]]),
+    ...(roundB ? arc(cB, 1, r) : [[s1, r] as [number, number]]),
+  ];
+  const W = (t: number, o: number): [number, number] => [F.f.origin[0] + F.f.tangent[0] * t + F.f.n[0] * o, F.f.origin[1] + F.f.tangent[1] * t + F.f.n[1] * o];
+  const rail = front(D - 0.05);
   for (const y of floors) {
-    slab(b, F.f, m, y - 0.22, w, 0.22, BAL_D, C.slab, 0);
-    slab(b, F.f, m, y, w, 0.95, 0.07, C.cornice, BAL_D - 0.07);
-    if (capA) slab(b, F.f, s0 + 0.035, y, 0.07, 0.95, BAL_D - 0.09, C.cornice, 0.02);
-    if (capB) slab(b, F.f, s1 - 0.035, y, 0.07, 0.95, BAL_D - 0.09, C.cornice, 0.02);
+    // the slab stays square round the wrapped corner: a rounded slab there left a window of the side front past its wall's
+    // silhouette (openings gate, kramer-livornostraat-west Gibraltarstraat corner), which the square slab's corner covers
+    slab(b, F.f, (s0 + s1) / 2, y - 0.22, s1 - s0, 0.22, D, C.slab, 0);
+    // the railing: a white top rail and bars 0.2 m apart along each piece of the front line, a bottom rail on the slab
+    for (let k = 0; k + 1 < rail.length; k++) {
+      const [p, q] = [rail[k], rail[k + 1]], P = W(p[0], p[1]), Q = W(q[0], q[1]), L = Math.hypot(Q[0] - P[0], Q[1] - P[1]);
+      if (L < 0.02) continue;
+      const tg: [number, number] = [(Q[0] - P[0]) / L, (Q[1] - P[1]) / L], f: Frame = {origin: P, tangent: tg, n: [-tg[1], tg[0]]};
+      // traversed with the wall's tangent, [-tg.z, tg.x] is the wall's outward n on the straight and points out of the rounds
+      slab(b, f, L / 2, y + 0.88, L + 0.03, 0.07, 0.08, C.cornice, -0.04);
+      ledgeStrip(b, f, L / 2, y, L, 0.08, 0.05, C.cornice, -0.025);
+      const nb = Math.max(1, Math.round(L / 0.2));
+      for (let j = 0; j < nb; j++) ledgeStrip(b, f, (j + 0.5) * L / nb, y + 0.08, 0.025, 0.8, 0.025, C.cornice, -0.0125);
+    }
+    if (capA && !roundA) slab(b, F.f, s0 + 0.035, y, 0.07, 0.95, D - 0.09, C.cornice, 0.02);
+    if (capB && !roundB) slab(b, F.f, s1 - 0.035, y, 0.07, 0.95, D - 0.09, C.cornice, 0.02);
   }
 }
 
@@ -443,7 +469,7 @@ function makeFront(line: Line, surfaces: Surf[], exts: Ext[]): Front {
           if (ea && ps.every(p => p.s < 3)) s0 = Math.max(s0, ...ps.map(p => p.s)) + 0.02;
           if (eb && ps.every(p => p.s > len - 3)) s1 = Math.min(s1, ...ps.map(p => p.s)) - 0.02;
         }
-        balconies(bb, F, s0, s1, pr.floors, !(ea && !e.wrap), !(eb && !e.wrap));
+        balconies(bb, F, s0, s1, pr.floors, !(ea && !e.wrap), !(eb && !e.wrap), !!e.wrap && ea, !!e.wrap && eb);
       }
     }
   }};
