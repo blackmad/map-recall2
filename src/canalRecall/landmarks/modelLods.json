@@ -10237,5 +10237,69 @@
    "triangles": 398,
    "cap": 400
   }
+ },
+ "brouwersgracht-48-56": {
+  "sourceHash": "879e97d1868bd63c",
+  "buildVersion": 2,
+  "bytes": 51520,
+  "triangles": 2478,
+  "lod2": {
+   "sourceHash": "879e97d1868bd63c",
+   "buildVersion": 6,
+   "bytes": 17968,
+   "triangles": 597,
+   "cap": 600
+  }
+ },
+ "keizersgracht-557-565": {
+  "sourceHash": "7d7b61a1cff5f02d",
+  "buildVersion": 2,
+  "bytes": 49488,
+  "triangles": 2282,
+  "lod2": {
+   "sourceHash": "7d7b61a1cff5f02d",
+   "buildVersion": 6,
+   "bytes": 19608,
+   "triangles": 826
+  }
+ },
+ "keizersgracht-208-216": {
+  "sourceHash": "1970fb2e8c27f6d2",
+  "buildVersion": 2,
+  "bytes": 54188,
+  "triangles": 2486,
+  "lod2": {
+   "sourceHash": "1970fb2e8c27f6d2",
+   "buildVersion": 6,
+   "bytes": 14700,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "oudezijds-achterburgwal-74-82": {
+  "sourceHash": "7c7f1b3cb1f7752b",
+  "buildVersion": 2,
+  "bytes": 62704,
+  "triangles": 3086,
+  "lod2": {
+   "sourceHash": "7c7f1b3cb1f7752b",
+   "buildVersion": 6,
+   "bytes": 14300,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "singel-20-34": {
+  "sourceHash": "f495cc871ae34b81",
+  "buildVersion": 2,
+  "bytes": 94256,
+  "triangles": 5356,
+  "lod2": {
+   "sourceHash": "f495cc871ae34b81",
+   "buildVersion": 6,
+   "bytes": 13752,
+   "triangles": 297,
+   "cap": 290
+  }
  }
 }

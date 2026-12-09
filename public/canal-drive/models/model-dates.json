@@ -12045,6 +12045,31 @@
       "updatedAt": "2026-12-09T19:18:01.797Z",
       "version": "87008b3171157f66",
       "dateSource": "asset-update"
+    },
+    "brouwersgracht-48-56": {
+      "updatedAt": "2026-12-09T18:47:29.731Z",
+      "version": "879e97d1868bd63c",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-557-565": {
+      "updatedAt": "2026-12-09T19:11:53.076Z",
+      "version": "7d7b61a1cff5f02d",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-208-216": {
+      "updatedAt": "2026-12-09T19:36:44.252Z",
+      "version": "1970fb2e8c27f6d2",
+      "dateSource": "asset-update"
+    },
+    "oudezijds-achterburgwal-74-82": {
+      "updatedAt": "2026-12-09T20:06:22.158Z",
+      "version": "7c7f1b3cb1f7752b",
+      "dateSource": "asset-update"
+    },
+    "singel-20-34": {
+      "updatedAt": "2026-12-09T20:58:03.729Z",
+      "version": "f495cc871ae34b81",
+      "dateSource": "asset-update"
     }
   }
 }

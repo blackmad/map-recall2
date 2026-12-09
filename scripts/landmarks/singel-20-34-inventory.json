@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-20-34",
+ "pand": "0363100012171101",
+ "brief": "scripts/landmarks/singel-20-34-brief.md",
+ "signature": [
+  "sg_corner_mansion_schilddak_5255",
+  "sg_triglyph_attic_and_bals_bend",
+  "sg_red_shutter_house_30",
+  "sg_brouwersgracht_white_pakhuis"
+ ],
+ "walls": [
+  {
+   "tag": "w01-20",
+   "bearing": 20,
+   "lengthM": 29.1,
+   "centre": [
+    4.8933728,
+    52.3788422
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002950_pano_0000_000393",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_brouwersgracht_white_pakhuis",
+     "kind": "relief",
+     "where": "Brouwersgracht 1-3 double warehouse, white plastered trapezium front (s 9.0..22.35)",
+     "approxSizeM": [
+      13.4,
+      16.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002950_pano_0000_000393",
+     "how": "white plaster, two mirrored halves each with a loading stack (dark doors on the ground and second storeys, dark-framed windows between) between two columns of dark-framed windows, the balconies before the second-storey doors, the gable lights and the hoist light at the axis -- simplified: the trapezium top is the saddle roof end, the shoulder steps and the hoist beam are not drawn"
+    },
+    {
+     "id": "sg_singel16_brouwersgracht_side",
+     "kind": "window-shape",
+     "where": "Singel 16 Brouwersgracht side (s 0..9.0)",
+     "approxSizeM": [
+      9.0,
+      15.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002950_pano_0000_000393",
+     "how": "dark brown brick over the grey basement, four tall windows on the bel-etage, three bays on three storeys, the console cornice round the corner and the dormer on the hip"
+    },
+    {
+     "id": "sg_brouwersgracht_5_ribbons",
+     "kind": "window-shape",
+     "where": "Brouwersgracht 5 (s 22.35..29.06)",
+     "approxSizeM": [
+      6.7,
+      13.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002950_pano_0000_000393",
+     "how": "red brick piers round three white bands of ribbon windows, the four-light window and the gable light above under white lintels"
+    }
+   ]
+  },
+  {
+   "tag": "w03-124",
+   "bearing": 124,
+   "lengthM": 28.7,
+   "centre": [
+    4.8931289,
+    52.378391
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001503",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_36_crested_attic",
+     "kind": "relief",
+     "where": "Singel 36 (RM 5265): carved door surround, triglyph cornice, balustrade and crested attic (s 0.27..6.56)",
+     "approxSizeM": [
+      6.3,
+      18.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001503",
+     "how": "dark brown brick, the door up the stoop in its stone surround with a crest, two tall windows, three storeys of three bays, the frieze, the cornice, the balustrade and the crest -- simplified: the carving of the surround and the attic crest are plain stone shapes, the frieze lettering is not drawn"
+    },
+    {
+     "id": "sg_34_32_30",
+     "kind": "other",
+     "where": "Singel 34 (RM 5264), 32 (RM 5263) and 30 (RM 5262) (s 6.56..23.04)",
+     "approxSizeM": [
+      16.5,
+      17.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001503",
+     "how": "34 orange-brown brick with a plastered frieze and cornice; 32 charcoal over the carved stone basement storey, the oxblood door up the stoop, shutters on the top two storeys, the deep frieze, cornice and urns; 30 orange-brown brick with the attic storey between consoles, the cornice and crest -- simplified: the basement carving of 32 and the urns as plain shapes"
+    },
+    {
+     "id": "sg_red_shutter_house_30",
+     "kind": "relief",
+     "where": "Singel 28 neck gable (RM 5261; s 23.04..28.69)",
+     "approxSizeM": [
+      5.7,
+      16.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001503",
+     "how": "red-brown brick, two windows and the door, the oxblood shutters, the neck gable with white claws, its light with shutters and the segmental crown -- simplified: the claws as flat stone shapes"
+    }
+   ]
+  },
+  {
+   "tag": "w04-125",
+   "bearing": 125,
+   "lengthM": 28.6,
+   "centre": [
+    4.8933638,
+    52.3786046
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001506",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_26_neck_gable",
+     "kind": "relief",
+     "where": "Singel 26 neck gable (RM 5260; s 28.69..34.1)",
+     "approxSizeM": [
+      5.4,
+      16.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001506",
+     "how": "charcoal brick, the door between side lights in its white surround, three storeys, the neck gable with white claws and segmental crown and its light -- simplified: the claws as flat shapes"
+    },
+    {
+     "id": "sg_triglyph_attic_and_bals_bend",
+     "kind": "relief",
+     "where": "Singel 24 (RM 5259; s 34.1..40.1): stone pui, lettered frieze, triglyph cornice, balustrade and sandstone attic with the ship",
+     "approxSizeM": [
+      6.0,
+      19.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001506",
+     "how": "the grey stone pui with two windows and the door, three storeys of three tall bays, the frieze, triglyphs, cornice, two balustrade runs and the stepped attic at the middle -- simplified: the ship relief and the lettering \"VRIESLAND\" are not drawn, the attic is a stepped stone panel"
+    },
+    {
+     "id": "sg_22_20_18",
+     "kind": "balcony-ironwork",
+     "where": "Singel 22 (RM 5258), 20 (RM 5257) and 18 (RM 5256) (s 40.1..57.29)",
+     "approxSizeM": [
+      17.2,
+      17.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001506",
+     "how": "22: the door with side lights up the stoop, three storeys, the window railings of the third storey, the straight cornice and the plastered attic storey with pilasters; 20: three storeys with window railings, console frieze and cornice; 18: two storeys, consoles and cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w05-123",
+   "bearing": 123,
+   "lengthM": 11.5,
+   "centre": [
+    4.893528,
+    52.3787546
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001508",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_corner_mansion_schilddak_5255",
+     "kind": "sculpture",
+     "where": "Singel 16 corner house (RM 5255; s 57.29..68.81)",
+     "approxSizeM": [
+      11.5,
+      19.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001508",
+     "how": "six bays of dark brown brick over the grey basement, the double stoop, the white door surround with its cornice and tablet, three storeys, the console cornice, the hipped roof and its dormer -- simplified: the carving of the door surround and the consoles as plain blocks"
+    }
+   ]
+  },
+  {
+   "tag": "w06-304",
+   "bearing": 304,
+   "lengthM": 30.0,
+   "centre": [
+    4.8929492,
+    52.3784618
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-305",
+   "bearing": 305,
+   "lengthM": 25.0,
+   "centre": [
+    4.8932078,
+    52.3786661
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-200",
+   "bearing": 200,
+   "lengthM": 20.0,
+   "centre": [
+    4.8933704,
+    52.3787234
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/",
+   "licence": "CC0"
+  }
+ ]
+}

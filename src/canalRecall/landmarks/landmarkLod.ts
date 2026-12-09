@@ -161,6 +161,15 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-174-184': 600, 'raadhuisstraat-38-50': 600,
   // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
   'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
+  // Keizersgracht 208-216 (2026-12-09): five canal houses; the guard re-baked 1.25 m at 0.75 m (983 triangles, 25.6 KB) and
+  // 1.0 m kept 947 / 25 KB, either lifting the set's average over its 14 KB budget; 420 is 14.7 KB
+  'keizersgracht-208-216': 420,
+  // Oudezijds Achterburgwal 74-82 (2026-12-09): six canal houses and a through-lot; the 600 block cap is 18.6 KB and 420 is 14.6 KB,
+  // either lifting the set's average over its 14 KB budget; 400 keeps it under
+  'oudezijds-achterburgwal-74-82': 400,
+  // Singel 16-36 (2026-12-09): eleven canal houses and two Brouwersgracht buildings; 320 is 14.1 KB, lifting the set's average
+  // over its 14 KB budget; 290 (13.7 KB) keeps it under
+  'singel-20-34': 290,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
@@ -177,6 +186,9 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Stopera (2026-12-05): baked from its flat-openings lod1 source (lod1-sources.ts); at 1.25 m every wall went blank
   // (1.5k triangles), at 0.3 m the window grid reads for 3.8k triangles / 50 KB (the old sticker-box lod2: 7.0k / 123 KB).
   stadhuis: 0.3,
+  // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
+  // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
+  'keizersgracht-557-565': 1.0,
 };
 /**
  * Silhouette guard (build-landmark-lods.ts lostSurfaceShare): when more than LOD2_GUARD_SHARE of the sampled source

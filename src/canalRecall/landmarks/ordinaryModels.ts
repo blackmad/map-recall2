@@ -115,6 +115,14 @@ export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
   // Kloveniersburgwal 51 (ordinary install): the canal ensemble kloveniersburgwal-47-55 (monument ensembles pilot,
   // 2026-12-09) draws it in its row from the leaf-off panorama, with one roof per house.
   'ordinary-0363100012171452': 'kloveniersburgwal-47-55',
+  // Oudezijds Achterburgwal 74-82 (house recipes for #76, #82 and the #74 corner): the canal ensemble (lane
+  // mon-oldlane-ensembles-20261209) draws the six canal fronts, the Voorburgwal 101 bell gable and the Stoofsteeg return.
+  'ordinary-0363100012178396': 'oudezijds-achterburgwal-74-82',
+  'ordinary-0363100012178302': 'oudezijds-achterburgwal-74-82',
+  'ordinary-0363100012179005': 'oudezijds-achterburgwal-74-82',
+  // Singel 16-36 / Brouwersgracht 1-5 (house recipe on the Singel 16 corner pand, which also holds Singel 22-26 and the
+  // Brouwersgracht warehouses): the canal ensemble (lane mon-oldlane-ensembles-20261209) draws its fronts house by house.
+  'ordinary-0363100012171101': 'singel-20-34',
 };
 /** Every catalogue model (both categories) that no landmark shadows and no hold (ordinaryHolds.ts, held.json) keeps out: what the game draws. */
 export const ORDINARY_BUILDINGS: readonly SignatureModelSpec[] = models.filter(m => !SHADOWED_BY_LANDMARK[m.id] && !isHeldOrdinary(m.id)).map(ordinarySpecFor);

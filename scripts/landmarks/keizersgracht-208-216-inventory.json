@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-208-216",
+ "pand": "0363100012172355",
+ "brief": "scripts/landmarks/keizersgracht-208-216-brief.md",
+ "signature": [
+  "kg208_double_sandstone_216",
+  "kg208_neck_gable_214",
+  "kg208_neck_gable_210",
+  "kg208_pilaster_bell_gable_208",
+  "kg208_raised_cornice_212"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 13.8,
+   "centre": [
+    4.8842559,
+    52.373436
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-3",
+   "bearing": 3,
+   "lengthM": 13.3,
+   "centre": [
+    4.8845135,
+    52.373427
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 11.4,
+   "centre": [
+    4.884151,
+    52.373389
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 33.4,
+   "centre": [
+    4.8846127,
+    52.3734718
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000216",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg208_double_sandstone_216",
+     "kind": "other",
+     "where": "Keizersgracht 216 sandstone double house (s 0..11.06)",
+     "approxSizeM": [
+      11.1,
+      16.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000216",
+     "how": "cream sandstone front of five bays on four storeys with dark grey-green framed sashes, three string courses, the middle door under a fanlight between pilasters with an entablature, the double stoop platform, five frieze lights and the console cornice (14.5..16.1) -- simplified: the stoop as its platform and steps (its empire railing and posts are not drawn), the consoles as plain blocks"
+    },
+    {
+     "id": "kg208_neck_gable_214",
+     "kind": "relief",
+     "where": "Keizersgracht 214 pilaster neck gable with oeils-de-boeuf (s 11.06..16.87, y 14.6..19.0)",
+     "approxSizeM": [
+      5.8,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000216",
+     "how": "sandstone pui of two small-paned windows and the door under a light up its stoop, three bays on two storeys with the festoon panels between them, the gable storey's window between two oeils-de-boeuf, the neck with its window, relief panel and hoist light under a segmental crown -- simplified: the claws and crown as neckGable solids in grey stone, the festoons and relief as flat panels, the oeils-de-boeuf as square lights in a stone surround, no carving"
+    },
+    {
+     "id": "kg208_raised_cornice_212",
+     "kind": "relief",
+     "where": "Keizersgracht 212 white cornice raised over the middle (s 16.87..22.17, y 16.3..18.7)",
+     "approxSizeM": [
+      5.3,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000216",
+     "how": "charcoal brick, three bays on four storeys of white-framed sashes, door with fanlight up its stoop; the white cornice at 16.3..17.0 with the raised crest to 18.7 -- simplified: the crest as one flat half-ellipse solid, its carving not drawn"
+    },
+    {
+     "id": "kg208_neck_gable_210",
+     "kind": "relief",
+     "where": "Keizersgracht 210 neck gable and carved door surround (s 22.17..28.29)",
+     "approxSizeM": [
+      6.1,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000216",
+     "how": "brown brick, three bays of thick white frames on four storeys, the door in its white surround up the stoop, two souterrain lights; the neck gable with white claws, its window, a white cartouche and the segmental crown to 17.8 -- simplified: claws and crown as neckGable solids with white trim, the door surround as plain pilasters and lintel, no carving"
+    },
+    {
+     "id": "kg208_pilaster_bell_gable_208",
+     "kind": "relief",
+     "where": "Keizersgracht 208 giant pilasters, arch blocks and bell gable (s 28.29..33.43)",
+     "approxSizeM": [
+      5.1,
+      16.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000216",
+     "how": "charcoal brick with giant pilasters; the pui of two windows and the door between white pilasters with white blocks over them; the white arch blocks over the second storey; three gable-foot lights; the bell gable with its white edge and light to 16.9 -- simplified: the arches between the pilasters are drawn as their white blocks only, the bell gable as one symmetric bell outline with a round head, the crest ornament as one block"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

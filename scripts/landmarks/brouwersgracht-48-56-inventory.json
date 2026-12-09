@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "brouwersgracht-48-56",
+ "pand": "0363100012175131",
+ "brief": "scripts/landmarks/brouwersgracht-48-56-brief.md",
+ "signature": [
+  "bg_neck_gables_row",
+  "bg_dolphin_halsgevel_48",
+  "bg_klokgevel_corner_46",
+  "bg_pui_timber_shopfronts",
+  "bg_belhamel_rusticated_plinth"
+ ],
+ "walls": [
+  {
+   "tag": "w01-201",
+   "bearing": 201,
+   "lengthM": 23.7,
+   "centre": [
+    4.8924815,
+    52.379308
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00879",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg_neck_gables_row",
+     "kind": "relief",
+     "where": "Brouwersgracht 50-54 upper brick halsgevels (s 0..13.8)",
+     "approxSizeM": [
+      13.8,
+      15.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00505",
+     "how": "three contiguous warm brown-brick neck gables with central loft openings, white sandstone scroll volutes, arched pediments and projecting hoist beams -- simplified: the gable outline (neck, claws, crown) as neckGable solids in white sandstone trim; the carved dolphins, volutes and hoist-beam sculpture are not drawn"
+    },
+    {
+     "id": "bg_dolphin_halsgevel_48",
+     "kind": "sculpture",
+     "where": "Brouwersgracht 48 sculpted sandstone halsgevel (s 13.8..18.7)",
+     "approxSizeM": [
+      4.9,
+      14.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00505",
+     "how": "richly carved sandstone scroll neck gable flanking central loft window and curved pediment over tall brick bays with stone stoop -- simplified: the gable outline (neck, claws, crown) as neckGable solids in white sandstone trim; the carved dolphins, volutes and hoist-beam sculpture are not drawn"
+    },
+    {
+     "id": "bg_klokgevel_corner_46",
+     "kind": "relief",
+     "where": "Brouwersgracht 46 charcoal-brick corner bell gable (s 18.7..23.6)",
+     "approxSizeM": [
+      4.9,
+      12.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00505",
+     "how": "dark charcoal-brick 3-storey corner house with sculpted sandstone klokgevel scrolls, tripartite attic frieze and white pillared ground shopfront -- simplified: the gable outline (neck, claws, crown) as neckGable solids in white sandstone trim; the carved dolphins, volutes and hoist-beam sculpture are not drawn"
+    },
+    {
+     "id": "bg_pui_timber_shopfronts",
+     "kind": "other",
+     "where": "Brouwersgracht 46-54 ground floor timber shopfronts (y 0..3.3)",
+     "approxSizeM": [
+      23.7,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00505",
+     "how": "continuous rhythm of white-painted timber pui pilasters, lintel beams, recessed doorways and tall multipane shopfront sashes"
+    }
+   ]
+  },
+  {
+   "tag": "w03-119",
+   "bearing": 119,
+   "lengthM": 9.6,
+   "centre": [
+    4.8927195,
+    52.379356
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01251",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg_vissersstraat_mezzanine_pui",
+     "kind": "other",
+     "where": "Binnen Vissersstraat 26 white wooden mezzanine shopfront (s 5.3..9.3)",
+     "approxSizeM": [
+      4.0,
+      9.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_03-46-32_01251",
+     "how": "projecting white timber shopfront with multipane upper mezzanine windows over dark doorway beside charcoal corner wall -- simplified: laid out from an oblique panorama (no square-on view of the side street), openings placed to its columns"
+    }
+   ]
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 8.4,
+   "centre": [
+    4.8922515,
+    52.379401
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01265",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg_belhamel_rusticated_plinth",
+     "kind": "relief",
+     "where": "Binnen Wieringerstraat corner ground floor (s 0.3..8.5)",
+     "approxSizeM": [
+      8.2,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_03-46-32_01265",
+     "how": "crisp white rusticated plaster ground plinth with shopfront windows and carved white doorway surround under brick upper storeys and white console cornice -- simplified: laid out from an oblique panorama (no square-on view of the side street), openings placed to its columns"
+    }
+   ]
+  },
+  {
+   "tag": "w05-201",
+   "bearing": 201,
+   "lengthM": 6.9,
+   "centre": [
+    4.8922685,
+    52.379357
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00876",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bg_corner_56_4storey_halsgevel",
+     "kind": "relief",
+     "where": "Brouwersgracht 56 tall 4-storey corner house (s 0..6.9)",
+     "approxSizeM": [
+      6.9,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00503",
+     "how": "tall dark brown brick 3-bay house with continuous white 4-pilaster timber shopfront, 4 upper sash rows and sandstone neck gable"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
