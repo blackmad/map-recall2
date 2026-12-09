@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Round 41: Roodenburgh's Surinameplein, De Jong's De Lairessestraat row (2026-12-09)
+
+- **roodenburgh-surinameplein / -surinamestraat** (14 + 5 pands), ordekaart 15202, J.R. Roodenburgh 1927 (the southern five BAG-dated 1930 and 1956): the curved Surinameplein front at Hoofdweg 2–8 and Surinameplein 8–24, with the five-storey corner tower over pavement arches, a continuous balcony over a ground storey banded in cream courses, piers under stepped stone corbels, a white dormer per window column, canted oriels and four-door groups; the Surinamestraat piece with the 1956 flat block, shops between stone-capped piers and Baarsjesweg 310–312's oriels. No kit change.
+- **dejong-lairessestraat-oost / -west** (8 + 7 pands), ordekaart 10164, H.L. de Jong 1923: the symmetrical 150 m row De Lairessestraat 142–174 with corner towers at Dufaystraat 12 and Lassusstraat 9, split at its axis. Wings over sunk basements with double stairs to railed landings, a white band course, a cream attic band, red pantiles; the dropped-eaves centre with pointed portals in cream-and-brick rings, white pointed dormers and corbelled lozenge oriels; the towers' white canopies and oriels; Lassusstraat 9 painted blue-grey. No kit change.
+- **Checks:** tsc, test:landmark-kits, check:manual-landmarks 801, check:window-stickers 818, check:landmark-lods, check:osm-under-models, test:building-taxonomy, modelOverlap, covers rebuilt, check:covers.
+
 ## Round 40: Lammers' Amsteldijk row, Van Looy's Frederik Hendrikbuurt block (2026-12-09)
 
 - **lammers-amsteldijk-noord / -zuid** (10 + 10 pands), ordekaart 11070, gemeentelijk monument 222244, Th.J. Lammers 1921–22 for Eigen Hulp: the 200 m river front at Amsteldijk 108–123 with Amstelkade 1–2 and Uithoornstraat 2A/4 (BAG has no Holendrechtstraat address). Two alternating modules read off rectified crops, each centred on a party line: a stair module (a stepped brick stair to a recessed door pair, white shield lights, stacked concrete balconies on corbels, a toothed red frieze, piers above the roof) and a bay module (two canted bays through the upper storeys, window pairs on stone piers below). Yellow-ochre brick over a red ground storey; the red four-storey corner pands with storey courses. No kit change.

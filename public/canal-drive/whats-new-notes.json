@@ -3,6 +3,24 @@
   "notes": [
     {
         "date": "2026-12-09",
+        "title": "Roodenburgh's Surinameplein",
+        "text": "J.R. Roodenburgh's 1927 curve on the Surinameplein now stands as built: red-brown brick with a continuous balcony over a banded ground floor, a white dormer over every window column, and the tall corner tower on the Hoofdweg with the pavement running under its arches.",
+        "where": [
+            4.8541,
+            52.3587
+        ]
+    },
+    {
+        "date": "2026-12-09",
+        "title": "De Jong's row on the De Lairessestraat",
+        "text": "H.L. de Jong's 1923 row on the De Lairessestraat now stands as built: houses up double stairs under red pantiled roofs, a lower centre with pointed brick portals and white oriels, and a corner tower at each end.",
+        "where": [
+            4.8672,
+            52.3526
+        ]
+    },
+    {
+        "date": "2026-12-09",
         "title": "Lammers' row on the Amstel",
         "text": "Th.J. Lammers' 1922 row along the Amsteldijk now stands as built: 200 m of yellow-ochre brick over a red ground floor, alternating brick stairs with stacked balconies and pairs of bay windows, with red corner houses at each end.",
         "where": [
