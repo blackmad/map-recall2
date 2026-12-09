@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-39-45",
+ "pand": "0363100012165017",
+ "brief": "scripts/landmarks/kloveniersburgwal-39-45-brief.md",
+ "signature": [
+  "k41-neck-gable",
+  "k43-neck-gable",
+  "k39-corner-oriel",
+  "k45-straight-cornice",
+  "k39-window-heads"
+ ],
+ "walls": [
+  {
+   "tag": "w01-202",
+   "bearing": 202,
+   "lengthM": 28.7,
+   "centre": [
+    4.8990315,
+    52.370644
+   ],
+   "evidence": "inferred",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-24",
+   "bearing": 24,
+   "lengthM": 16.8,
+   "centre": [
+    4.899148,
+    52.3708525
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250114_1026_Track14_Sphere_00022",
+   "capturedAt": "2025-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nh2a-neck-gable",
+     "kind": "window-shape",
+     "where": "Nieuwe Hoogstraat 2A: narrow grey-brown front, three bays on three storeys, small neck gable to 14.7 m with an attic light",
+     "approxSizeM": [
+      4.25,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere_00022",
+     "how": "neckGable (triangle crown) on the Nieuwe Hoogstraat front"
+    },
+    {
+     "id": "k39-nh-blind",
+     "kind": "other",
+     "where": "Kloveniersburgwal 39 side on the Nieuwe Hoogstraat: three window columns at the east end, blind banded brick for the remaining 7 m, the shopfront below and a white dormer with pediment over the middle",
+     "approxSizeM": [
+      12.6,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere_00022",
+     "how": "openings only where photographed; bands, heads, cornice, dormer slab and pediment"
+    },
+    {
+     "id": "nh-signs",
+     "kind": "lettering",
+     "where": "shop signs and hanging signs (The Headshop, Pizzeria Steakhouse)",
+     "approxSizeM": [
+      3,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250114_1026_Track14_Sphere_00022",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop signage changes with the tenant"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-22",
+   "bearing": 22,
+   "lengthM": 10.3,
+   "centre": [
+    4.899193,
+    52.370667
+   ],
+   "evidence": "inferred",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 8.6,
+   "centre": [
+    4.898928,
+    52.3707915
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track23_Sphere_00144",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "k41-neck-gable",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 41: brown-brick neck gable with white sandstone claws, attic light and a segmental crown to 18.6 m",
+     "approxSizeM": [
+      6.2,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00144",
+     "how": "neckGable (segment crown) from the shoulder at 14.4 m, stone claw feet, attic sash"
+    },
+    {
+     "id": "k43-neck-gable",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 43: the matching neck gable, crown to 18.2 m",
+     "approxSizeM": [
+      6.4,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00143",
+     "how": "neckGable (segment crown) from 14.4 m, stone claw feet, attic sash"
+    },
+    {
+     "id": "k45-straight-cornice",
+     "kind": "other",
+     "where": "Kloveniersburgwal 45: white straight cornice at 12.0-12.7 m over three bays (register: gevel onder rechte lijst) with one dormer in the slate mansard",
+     "approxSizeM": [
+      6.3,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00143",
+     "how": "longBand cornice, dormer box with a two-light window"
+    },
+    {
+     "id": "k39-window-heads",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 39 (1892): segmental heads with a white keystone and two springer blocks over every window, white sill and springing bands, white dentil cornice",
+     "approxSizeM": [
+      4.6,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00144",
+     "how": "k39Heads blocks per window, banded wall, longBand cornice with dentil slabs"
+    },
+    {
+     "id": "k39-shopfront",
+     "kind": "other",
+     "where": "Kloveniersburgwal 39: dark blue shopfront with pilasters across the ground floor",
+     "approxSizeM": [
+      4.6,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere_00022",
+     "how": "shop openings in a blue band, pilaster slabs (Nieuwe Hoogstraat front)"
+    },
+    {
+     "id": "k41-k43-doors",
+     "kind": "other",
+     "where": "door surrounds of K41 (first bay) and K43 (third bay) over grey stoops",
+     "approxSizeM": [
+      1.4,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00144",
+     "how": "door openings with transoms, white surround slab, stoop platforms"
+    },
+    {
+     "id": "k-lamps",
+     "kind": "lamp",
+     "where": "lamp brackets beside the K41 door",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00144",
+     "skip": {
+      "reason": "too-small",
+      "note": "bracket lamps under 0.5 m"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-300",
+   "bearing": 300,
+   "lengthM": 4.6,
+   "centre": [
+    4.8989895,
+    52.370858
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track23_Sphere_00144",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "k39-corner-oriel",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 39 / Nieuwe Hoogstraat corner: white timber oriel on the chamfer through the first and second floors with a balcony slab on top, and a pedimented corner dormer",
+     "approxSizeM": [
+      1.5,
+      6.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track23_Sphere_00144",
+     "how": "white box per storey with a two-light window (chamfer front extra), top slab, dormer box with a triangular pediment"
+    }
+   ]
+  },
+  {
+   "tag": "w06-299",
+   "bearing": 299,
+   "lengthM": 4.2,
+   "centre": [
+    4.898866,
+    52.3707245
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track23_Sphere_00021",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 2982 (Kloveniersburgwal 45)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/2982",
+   "licence": "CC0"
+  },
+  {
+   "name": "Municipal register 211053 (Nieuwe Hoogstraat 2 / Kloveniersburgwal 39)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/",
+   "licence": "CC0"
+  }
+ ]
+}

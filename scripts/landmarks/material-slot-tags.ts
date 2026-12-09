@@ -2534,6 +2534,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#4b4c4e', why: 'dark bitumen flat roofs and dormer caps'},
     glass: {slot: 'glass', why: 'sash and storefront window glass'},
   },
+  // Monument ensembles pilot 2026-12-09: Kloveniersburgwal 39-45 with Nieuwe Hoogstraat 2A.
+  'kloveniersburgwal-39-45': {
+    brick: {slot: 'brick', measured: '#5e4237', why: 'brown brick of the neck-gabled K41 and K43 (leaf-off b_20250108 Track23 00143/00144)'},
+    red: {slot: 'brick', measured: '#7a5040', why: 'red-brown brick of the 1892 corner house K39 (canal 00144, Nieuwe Hoogstraat Track14 00022)'},
+    pink: {slot: 'brick', measured: '#6e4c3c', why: 'brown brick of K45 under its straight cornice (00143)'},
+    greyBrick: {slot: 'brick', measured: '#4a403b', why: 'grey-brown brick of Nieuwe Hoogstraat 2A (Track14 00022)'},
+    stone: {slot: 'stucco', measured: '#e6e0d2', why: 'white cornices, bands, window-head blocks, oriel and gable claws'},
+    concrete: {slot: 'stucco', measured: '#8e969c', why: 'grey stoops and K45 plinth'},
+    frame: {slot: 'frame', measured: '#e8e4d8', why: 'white painted sash boxes'},
+    dark: {slot: 'frame', measured: '#232629', why: 'black doors and panes, NH 2A fascia'},
+    blue: {slot: 'paint', measured: '#1d2740', why: 'dark blue shopfront and pilasters of K39 (Track14 00022)'},
+    slate: {slot: 'bitumen', measured: '#4b4d50', why: 'slate mansards of K39 and K45, flat rear roofs'},
+    ochre: {slot: 'roofTile', measured: '#8a4838', why: 'clay pantile saddles behind the neck gables'},
+    glass: {slot: 'glass', why: 'sash glass'},
+  },
   // Plan 2026-12-07 Centrum: Groenburgwal 45-73 / Staalstraat corner block (Groenburgwal 49, 200162).
   'groenburgwal-45-73': {
     brick: {slot: 'brick', measured: '#654c44', why: 'brown canal brick of Groenburgwal 49, 55 and 57 (leaf-off crops w01-300, w05-299)'},

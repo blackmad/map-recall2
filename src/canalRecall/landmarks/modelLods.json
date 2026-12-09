@@ -10117,5 +10117,17 @@
    "triangles": 596,
    "cap": 600
   }
+ },
+ "kloveniersburgwal-39-45": {
+  "sourceHash": "30afadd4ffe44026",
+  "buildVersion": 2,
+  "bytes": 50572,
+  "triangles": 2328,
+  "lod2": {
+   "sourceHash": "30afadd4ffe44026",
+   "buildVersion": 6,
+   "bytes": 21740,
+   "triangles": 799
+  }
  }
 }

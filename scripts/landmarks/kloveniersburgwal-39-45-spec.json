@@ -1,0 +1,14 @@
+{
+ "id": "kloveniersburgwal-39-45",
+ "name": "Kloveniersburgwal 39-45",
+ "heightMetres": 19,
+ "galleryView": {"yawDeg": 300, "pitchDeg": 14},
+ "bagYear": 1755,
+ "surveyedSource": "BAG pand 0363100012165017 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "pand 0363100012165017 Kloveniersburgwal 41A-C; 0363100012171637 Kloveniersburgwal 39 (Nieuwe Hoogstraat 2); 0363100012165016 Kloveniersburgwal 43; 0363100012171625 Kloveniersburgwal 45, Onkelboerensteeg 1A-B; 0363100012182503 Nieuwe Hoogstraat 2A (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 2980 (K41), 2981 (K43), 2982 (K45), 1995 (NH 2A); gemeentelijk monument 211053 (K39 / NH 2)"
+ },
+ "materialOverrides": {"brick": "#5e4237", "red": "#7a5040", "pink": "#6e4c3c", "greyBrick": "#4a403b", "stone": "#e6e0d2", "concrete": "#8e969c", "frame": "#e8e4d8", "dark": "#232629", "blue": "#1d2740", "slate": "#4b4d50", "ochre": "#8a4838"},
+ "attribution": {"title": "Kloveniersburgwal 39-45 and Nieuwe Hoogstraat 2A", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 2980, 2981, 2982, 1995; gemeentelijk monument 211053"}
+}
