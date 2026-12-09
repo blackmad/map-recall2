@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Round 38: Roodenburgh's Vespuccistraat row (2026-12-09)
+
+- **roodenburgh-vespuccistraat-zuid / -noord** (22 + 23 pands), ordekaart 14963, J.R. Roodenburgh 1925–26, gemeentelijk monument 200064: BAG puts all 45 pands on the Vespuccistraat 44–134 (the ranked list's Shackletonstraat only sees the garden side). One straight 272 m four-storey row: 12 m bays with a round-arched portiek and rowlock ring on every second party line under a 1.25 m ladder strip of proud brick courses, one white four-light window per pand and storey, a dark three-course band through the top storey, a toothed course under a grey parapet cap; two set-pieces (52–64 and 112–124) where the front steps back 1.6 m between 15.8 m stair towers with vent-slit columns, concrete-canopied portieken and attic windows (three window groups a storey in the south recess, an 8.4 m six-light ribbon in the north). `snapFronts` puts 3DBAG's 1–3 cm-off fronts on one plane (roof vertices moved with them) so the openings gate reads whole windows on their wall.
+- Noord work stopped at the user's request (2026-12-09): the Boeyinga Vogeldorp (14000) and Mulder Wognumerstraat (14177) lanes were stopped before any commit.
+- **Checks:** tsc, check:manual-landmarks 772, check:landmark-lods, check:osm-under-models, covers rebuilt, check:covers.
+
 ## Round 37: gap fixes on rounds 35–36 (2026-12-09)
 
 - **gratama-apollolaan / -mozartkade:** front doors back: paired doors under one white canopy slab with side lights and transoms, read off the crops per wall (16 groups), snapped to the house seam within 1.6 m; dormer cheeks in pantile, not white. Kit: `Zone.wins` places openings at given points along a wall (cut before the window rows; row openings that touch one are dropped), tested, byte-identical when absent.
