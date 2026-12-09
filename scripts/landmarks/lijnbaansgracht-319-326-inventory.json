@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "lijnbaansgracht-319-326",
+ "pand": "0363100012179747",
+ "brief": "scripts/landmarks/lijnbaansgracht-319-326-brief.md",
+ "signature": [
+  "lg324_325_weaver_bell_gables_1665",
+  "lg322_323_charcoal_warehouse_shop",
+  "fs16_26_brick_terrace_cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 21.2,
+   "centre": [4.892358, 52.360119],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00641",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg322_323_charcoal_warehouse_shop",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 319-323 (S canal front, s 0.7..26.6)",
+     "approxSizeM": [25.9, 15.6],
+     "plan": "modelled",
+     "how": "brown and red-brick 19th-century canal houses (#319-#321) with stone cornices flanking #322-323 charcoal warehouse facade over white classical shopfront and twin box dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00641"
+    }
+   ]
+  },
+  {
+   "tag": "w02-277",
+   "bearing": 277,
+   "lengthM": 17.9,
+   "centre": [4.892217, 52.360209],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00635",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_277_flank",
+     "kind": "other",
+     "where": "West flank/party-wall zone (w02-277)",
+     "approxSizeM": [17.9, 13.0],
+     "plan": "simplified",
+     "how": "brick flank masonry with party-wall blocking respected",
+     "seenIn": "recording_2025-07-14_05-25-22_00635"
+    }
+   ]
+  },
+  {
+   "tag": "w03-95",
+   "bearing": 95,
+   "lengthM": 14.6,
+   "centre": [4.8925225, 52.3601745],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00647",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg324_325_weaver_bell_gables_1665",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 324-325 (SE canal front, s 26.6..35.6, RM 3656/3657)",
+     "approxSizeM": [9.0, 13.4],
+     "plan": "modelled",
+     "how": "twin 1665 brown-brick weaver houses with sandstone bell/spout gables, lozenge door transoms, raised stone stoops, white window frames and hoist beams",
+     "seenIn": "recording_2025-07-14_05-25-22_00647"
+    }
+   ]
+  },
+  {
+   "tag": "w04-98",
+   "bearing": 98,
+   "lengthM": 12.9,
+   "centre": [4.8925445, 52.3602975],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00834",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_98_side",
+     "kind": "other",
+     "where": "East return wall (w04-98)",
+     "approxSizeM": [12.9, 13.0],
+     "plan": "simplified",
+     "how": "brown brick return wall",
+     "seenIn": "recording_2025-07-14_05-25-22_00834"
+    }
+   ]
+  },
+  {
+   "tag": "w05-9",
+   "bearing": 9,
+   "lengthM": 12.5,
+   "centre": [4.892466, 52.360363],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00839",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs16_26_brick_terrace_cornices",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 16-26 (N street front, s 3.3..28.1)",
+     "approxSizeM": [24.8, 15.8],
+     "plan": "modelled",
+     "how": "red-brown and brown-brick 19th-century terraced houses (#16-26) with white shopfront cornices, stone window lintels with keystones, mansard dormers and raised entry",
+     "seenIn": "recording_2025-07-14_05-25-22_00839"
+    }
+   ]
+  },
+  {
+   "tag": "w06-276",
+   "bearing": 276,
+   "lengthM": 10.4,
+   "centre": [4.892367, 52.3603245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00844",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_276_courtyard",
+     "kind": "other",
+     "where": "Courtyard recess (w06-276)",
+     "approxSizeM": [10.4, 12.0],
+     "plan": "simplified",
+     "how": "brick courtyard elevation",
+     "seenIn": "recording_2025-07-14_05-25-22_00844"
+    }
+   ]
+  },
+  {
+   "tag": "w07-9",
+   "bearing": 9,
+   "lengthM": 5.3,
+   "centre": [4.8922695, 52.3602855],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00902",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_9_n_bay",
+     "kind": "other",
+     "where": "Fokke Simonszstraat west bay (w07-9)",
+     "approxSizeM": [5.3, 15.0],
+     "plan": "modelled",
+     "how": "red-brick terrace bay matching #16-18 fenestration",
+     "seenIn": "recording_2025-07-14_05-25-22_00902"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

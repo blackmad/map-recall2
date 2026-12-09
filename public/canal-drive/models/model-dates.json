@@ -15510,6 +15510,186 @@
       "updatedAt": "2026-12-09T00:58:55.375Z",
       "version": "51bebf6975ef8920",
       "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-17-29": {
+      "updatedAt": "2026-12-09T01:18:25.629Z",
+      "version": "c5364aa8eff6aa7a",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-17-29.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.099Z",
+      "version": "c5ff8a9ad14cd9ca",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-17-29.lod2": {
+      "updatedAt": "2026-12-09T01:18:29.884Z",
+      "version": "94d3943057ce63ad",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-26-42": {
+      "updatedAt": "2026-12-09T01:18:25.982Z",
+      "version": "17a2e6cc52333950",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-26-42.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.293Z",
+      "version": "088f5417e737caec",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-26-42.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.754Z",
+      "version": "be44b058f1c967b6",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-44-70": {
+      "updatedAt": "2026-12-09T01:21:05.406Z",
+      "version": "4d6a04eb2bafcd72",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-44-70.lod1": {
+      "updatedAt": "2026-12-09T01:19:44.064Z",
+      "version": "6995e47f99be026c",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-44-70.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.944Z",
+      "version": "b3afcfde8c39a06d",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-61-73": {
+      "updatedAt": "2026-12-09T01:18:25.842Z",
+      "version": "2d5e35c03428460e",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-61-73.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.195Z",
+      "version": "6fdcb607ea0fada1",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-61-73.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.391Z",
+      "version": "f360ef4cc5f3c013",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-319-326": {
+      "updatedAt": "2026-12-09T01:18:25.929Z",
+      "version": "46995e163131bbeb",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-319-326.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.261Z",
+      "version": "b6e4cd1ae6d51382",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-319-326.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.665Z",
+      "version": "acda631d3c332ae6",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-365-385": {
+      "updatedAt": "2026-12-09T01:18:26.097Z",
+      "version": "2a23c0f0bb56c4db",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-365-385.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.380Z",
+      "version": "2bf61ed6892f83de",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-365-385.lod2": {
+      "updatedAt": "2026-12-09T01:18:31.201Z",
+      "version": "27d19d59b1195129",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-12-50": {
+      "updatedAt": "2026-12-09T01:18:25.572Z",
+      "version": "03f4fd29025dcea3",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-12-50.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.065Z",
+      "version": "ccbc4ee05861e608",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-12-50.lod2": {
+      "updatedAt": "2026-12-09T01:18:29.784Z",
+      "version": "71d28b1a18f9890a",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-72-92": {
+      "updatedAt": "2026-12-09T01:18:25.699Z",
+      "version": "d050c3acc0ef7184",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-72-92.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.131Z",
+      "version": "a37401babd3e1783",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-72-92.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.070Z",
+      "version": "826d2a80fd6c561b",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-94-118": {
+      "updatedAt": "2026-12-09T01:18:25.749Z",
+      "version": "9e000222809b960c",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-94-118.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.163Z",
+      "version": "d3859f1f2293532e",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-94-118.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.185Z",
+      "version": "10e7aba9c6f32f73",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-134-136-lijnbaansgracht-386-394": {
+      "updatedAt": "2026-12-09T01:18:26.123Z",
+      "version": "c0c8e386de3b90c1",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-134-136-lijnbaansgracht-386-394.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.422Z",
+      "version": "6ab7d1649fe90fe1",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-134-136-lijnbaansgracht-386-394.lod2": {
+      "updatedAt": "2026-12-09T01:18:31.311Z",
+      "version": "bef1dfb445a53c72",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49": {
+      "updatedAt": "2026-12-09T01:18:25.497Z",
+      "version": "70cbb8730c7415fc",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.032Z",
+      "version": "298e06cbf0fc50d5",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49.lod2": {
+      "updatedAt": "2026-12-09T01:18:29.667Z",
+      "version": "c14804efdc471a9b",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63": {
+      "updatedAt": "2026-12-09T01:19:41.916Z",
+      "version": "246af03ddd75b78b",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63.lod1": {
+      "updatedAt": "2026-12-09T01:19:44.026Z",
+      "version": "b5deb643e927bffd",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.568Z",
+      "version": "3f4bc0c7715b4120",
+      "dateSource": "asset-update"
     }
   }
 }

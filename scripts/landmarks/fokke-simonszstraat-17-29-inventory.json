@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "fokke-simonszstraat-17-29",
+ "pand": "0363100012179898",
+ "brief": "scripts/landmarks/fokke-simonszstraat-17-29-brief.md",
+ "signature": [
+  "fs17_25_charcoal_white_base_row",
+  "nl68_70_balcony_garage_block",
+  "nl58_66_neck_gables_stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-189",
+   "bearing": 189,
+   "lengthM": 34.4,
+   "centre": [4.892504, 52.3604545],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00838",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs17_25_charcoal_white_base_row",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 17-29 (S front, s 0..34.4)",
+     "approxSizeM": [34.4, 14.5],
+     "plan": "modelled",
+     "how": "#17-25 four-storey red and charcoal brick houses over continuous cream-stuccoed ground shopfronts with console cornices beside #27-29 garage terrace",
+     "seenIn": "recording_2025-07-14_05-25-22_00838"
+    }
+   ]
+  },
+  {
+   "tag": "w02-10",
+   "bearing": 10,
+   "lengthM": 15.5,
+   "centre": [4.8927131, 52.3606865],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002040_pano_0001_001281",
+   "capturedAt": "2021-03-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl68_70_balcony_garage_block",
+     "kind": "balcony-ironwork",
+     "where": "Nieuwe Looiersstraat 68-70 (N front, s -2.1..8.8)",
+     "approxSizeM": [10.9, 12.3],
+     "plan": "modelled",
+     "how": "1940s pale stone-faced terrace (GM 212052) with black double garage doors and recessed upper balconies with iron railings",
+     "seenIn": "TMX7316010203-002040_pano_0001_001281"
+    }
+   ]
+  },
+  {
+   "tag": "w03-281",
+   "bearing": 281,
+   "lengthM": 11.9,
+   "centre": [4.8925855, 52.3606455],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00877",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl58_66_neck_gables_stoops",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 58-66 (N front, s 8.8..31.3)",
+     "approxSizeM": [22.5, 15.2],
+     "plan": "modelled",
+     "how": "#62-66 brick neck-gable houses (RM 3611, 3612) with sandstone trim and raised stoops beside #58-60 four-storey cornice houses",
+     "seenIn": "recording_2025-07-14_05-25-22_00877"
+    }
+   ]
+  },
+  {
+   "tag": "w04-281",
+   "bearing": 281,
+   "lengthM": 6.1,
+   "centre": [4.8926342, 52.3605801],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00876",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_281_courtyard",
+     "kind": "other",
+     "where": "West flank / lightwell (w04-281)",
+     "approxSizeM": [6.1, 14],
+     "plan": "simplified",
+     "how": "brick flank with zoned sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00876"
+    }
+   ]
+  },
+  {
+   "tag": "w05-9",
+   "bearing": 9,
+   "lengthM": 5.4,
+   "centre": [4.892412, 52.3605505],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00878",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl60_62_row",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 60-62 (w05-9)",
+     "approxSizeM": [5.4, 14],
+     "plan": "modelled",
+     "how": "brick houses with stoops and white multipane sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00878"
+    }
+   ]
+  },
+  {
+   "tag": "w06-9",
+   "bearing": 9,
+   "lengthM": 5.2,
+   "centre": [4.892546, 52.3605385],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00880",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl64_66_row",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 64-66 (w06-9)",
+     "approxSizeM": [5.2, 13.8],
+     "plan": "modelled",
+     "how": "brick houses with stoops and sandstone neck-gable trim",
+     "seenIn": "recording_2025-07-14_05-25-22_00880"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

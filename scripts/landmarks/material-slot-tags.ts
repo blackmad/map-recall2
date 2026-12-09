@@ -593,6 +593,11 @@ const AH03_NW_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+const AH03_SE_TAGS: Readonly<Record<string, SlotTag>> = {
+  ...AG04_SOUTH_TAGS,
+  blue: {slot: 'paint', measured: '#8ea2b3', why: 'blue-grey painted brick facades and panels in Weteringbuurt'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4456,6 +4461,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'prinsengracht-600-622-weteringstraat-1-17': AH03_NW_TAGS,
   'prinsengracht-624-644': AH03_NW_TAGS,
   'vijzelgracht-2-eerste-weteringdwarsstraat-55-107': AH03_NW_TAGS,
+  'vijzelgracht-37-49': AH03_SE_TAGS,
+  'nieuwe-looiersstraat-12-50': AH03_SE_TAGS,
+  'fokke-simonszstraat-17-29': AH03_SE_TAGS,
+  'nieuwe-looiersstraat-72-92': AH03_SE_TAGS,
+  'nieuwe-looiersstraat-94-118': AH03_SE_TAGS,
+  'fokke-simonszstraat-61-73': AH03_SE_TAGS,
+  'vijzelgracht-51-63': {
+    ...AH03_SE_TAGS,
+    blue: {slot: 'paint', measured: '#9cb2c6', why: 'light blue painted facade trim on Vijzelgracht 63'},
+  },
+  'lijnbaansgracht-319-326': AH03_SE_TAGS,
+  'fokke-simonszstraat-26-42': AH03_SE_TAGS,
+  'fokke-simonszstraat-44-70': AH03_SE_TAGS,
+  'lijnbaansgracht-365-385': AH03_SE_TAGS,
+  'reguliersgracht-134-136-lijnbaansgracht-386-394': AH03_SE_TAGS,
 };
 
 /**

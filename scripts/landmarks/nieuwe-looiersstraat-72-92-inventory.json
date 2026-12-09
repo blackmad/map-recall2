@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-looiersstraat-72-92",
+ "pand": "0363100012179912",
+ "brief": "scripts/landmarks/nieuwe-looiersstraat-72-92-brief.md",
+ "signature": [
+  "nl76_workshop_pilasters_gm200416",
+  "fs_low_curved_workshop_hall",
+  "nl72_74_weaver_stoops_rm3613_3614"
+ ],
+ "walls": [
+  {
+   "tag": "w01-188",
+   "bearing": 188,
+   "lengthM": 27.2,
+   "centre": [4.8931497, 52.3603966],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00830",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs_low_curved_workshop_hall",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat #35-43 & #76 rear hall (S front, s 15.0..75.4)",
+     "approxSizeM": [60.0, 14.3],
+     "plan": "modelled",
+     "how": "low 1-storey brown-brick curved workshop hall (#76 back wing) with large cream multi-pane arched hall windows alongside #35-43 brick weaver and 4-storey houses",
+     "seenIn": "recording_2025-07-14_05-25-22_00830"
+    }
+   ]
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 24.4,
+   "centre": [4.8930708, 52.3606462],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002040_pano_0001_001286",
+   "capturedAt": "2021-03-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl76_workshop_pilasters_gm200416",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 76-92 (N street front, s 0..64.0, GM 200416)",
+     "approxSizeM": [64.0, 12.5],
+     "plan": "modelled",
+     "how": "red-brown brick #76 workshop hall (GM 200416) with sandstone pilasters, corner quoins, arched multi-pane ground windows and stone cornice beside #78-92 brick rows",
+     "seenIn": "TMX7316010203-002040_pano_0001_001286"
+    }
+   ]
+  },
+  {
+   "tag": "w03-100",
+   "bearing": 100,
+   "lengthM": 15.4,
+   "centre": [4.8933162, 52.3605466],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00895",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_100_east_return",
+     "kind": "other",
+     "where": "East return/courtyard wall (w03-100)",
+     "approxSizeM": [15.4, 12.0],
+     "plan": "simplified",
+     "how": "brick party and return masonry",
+     "seenIn": "recording_2025-07-14_05-25-22_00895"
+    }
+   ]
+  },
+  {
+   "tag": "w04-100",
+   "bearing": 100,
+   "lengthM": 10.3,
+   "centre": [4.8933602, 52.3604248],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00823",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_100_east_party",
+     "kind": "other",
+     "where": "East flank at FS #43 (w04-100)",
+     "approxSizeM": [10.3, 10.0],
+     "plan": "simplified",
+     "how": "brown brick east flank wall",
+     "seenIn": "recording_2025-07-14_05-25-22_00823"
+    }
+   ]
+  },
+  {
+   "tag": "w05-281",
+   "bearing": 281,
+   "lengthM": 8.3,
+   "centre": [4.892884, 52.3606295],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00880",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_281_west_flank",
+     "kind": "other",
+     "where": "West party flank behind #72-76 (w05-281)",
+     "approxSizeM": [8.3, 13.0],
+     "plan": "simplified",
+     "how": "brick flank wall with party-wall blocking respected",
+     "seenIn": "recording_2025-07-14_05-25-22_00880"
+    }
+   ]
+  },
+  {
+   "tag": "w06-12",
+   "bearing": 12,
+   "lengthM": 6.2,
+   "centre": [4.893291, 52.3606206],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01040",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl72_74_weaver_stoops_rm3613_3614",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 72-74 (NW front, s 64.9..74.3, RM 3613/3614)",
+     "approxSizeM": [9.4, 13.9],
+     "plan": "modelled",
+     "how": "twin brown-brick Rijksmonumenten houses (#72-74) with raised stone stoops, white door trim, sandstone speklagen and eaves cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_01040"
+    }
+   ]
+  },
+  {
+   "tag": "w07-281",
+   "bearing": 281,
+   "lengthM": 5.9,
+   "centre": [4.89296, 52.3604396],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00837",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_281_workshop_west",
+     "kind": "other",
+     "where": "Workshop courtyard west return (w07-281)",
+     "approxSizeM": [5.9, 6.0],
+     "plan": "simplified",
+     "how": "low brown brick courtyard return",
+     "seenIn": "recording_2025-07-14_05-25-22_00837"
+    }
+   ]
+  },
+  {
+   "tag": "w08-193",
+   "bearing": 193,
+   "lengthM": 5.6,
+   "centre": [4.8929322, 52.3605603],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00833",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w08_193_workshop_wing",
+     "kind": "other",
+     "where": "Workshop east recess (w08-193)",
+     "approxSizeM": [5.6, 5.6],
+     "plan": "modelled",
+     "how": "low brick workshop return with large studio glazing",
+     "seenIn": "recording_2025-07-14_05-25-22_00833"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

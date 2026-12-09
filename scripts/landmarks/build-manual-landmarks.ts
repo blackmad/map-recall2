@@ -972,6 +972,18 @@ import {buildSpiegelgracht1925EersteWeteringdwarsstraat216} from './spiegelgrach
 import {buildPrinsengracht600622Weteringstraat117} from './prinsengracht-600-622-weteringstraat-1-17-builder';
 import {buildPrinsengracht624644} from './prinsengracht-624-644-builder';
 import {buildVijzelgracht2EersteWeteringdwarsstraat55107} from './vijzelgracht-2-eerste-weteringdwarsstraat-55-107-builder';
+import {buildVijzelgracht3749} from './vijzelgracht-37-49-builder';
+import {buildNieuweLooiersstraat1250} from './nieuwe-looiersstraat-12-50-builder';
+import {buildFokkeSimonszstraat1729} from './fokke-simonszstraat-17-29-builder';
+import {buildNieuweLooiersstraat7292} from './nieuwe-looiersstraat-72-92-builder';
+import {buildNieuweLooiersstraat94118} from './nieuwe-looiersstraat-94-118-builder';
+import {buildFokkeSimonszstraat6173} from './fokke-simonszstraat-61-73-builder';
+import {buildVijzelgracht5163} from './vijzelgracht-51-63-builder';
+import {buildLijnbaansgracht319326} from './lijnbaansgracht-319-326-builder';
+import {buildFokkeSimonszstraat2642} from './fokke-simonszstraat-26-42-builder';
+import {buildFokkeSimonszstraat4470} from './fokke-simonszstraat-44-70-builder';
+import {buildLijnbaansgracht365385} from './lijnbaansgracht-365-385-builder';
+import {buildReguliersgracht134136Lijnbaansgracht386394} from './reguliersgracht-134-136-lijnbaansgracht-386-394-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2216,6 +2228,18 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='prinsengracht-600-622-weteringstraat-1-17')buildPrinsengracht600622Weteringstraat117(w,d,helpers);
     else if(id==='prinsengracht-624-644')buildPrinsengracht624644(w,d,helpers);
     else if(id==='vijzelgracht-2-eerste-weteringdwarsstraat-55-107')buildVijzelgracht2EersteWeteringdwarsstraat55107(w,d,helpers);
+    else if(id==='vijzelgracht-37-49')buildVijzelgracht3749(w,d,helpers);
+    else if(id==='nieuwe-looiersstraat-12-50')buildNieuweLooiersstraat1250(w,d,helpers);
+    else if(id==='fokke-simonszstraat-17-29')buildFokkeSimonszstraat1729(w,d,helpers);
+    else if(id==='nieuwe-looiersstraat-72-92')buildNieuweLooiersstraat7292(w,d,helpers);
+    else if(id==='nieuwe-looiersstraat-94-118')buildNieuweLooiersstraat94118(w,d,helpers);
+    else if(id==='fokke-simonszstraat-61-73')buildFokkeSimonszstraat6173(w,d,helpers);
+    else if(id==='vijzelgracht-51-63')buildVijzelgracht5163(w,d,helpers);
+    else if(id==='lijnbaansgracht-319-326')buildLijnbaansgracht319326(w,d,helpers);
+    else if(id==='fokke-simonszstraat-26-42')buildFokkeSimonszstraat2642(w,d,helpers);
+    else if(id==='fokke-simonszstraat-44-70')buildFokkeSimonszstraat4470(w,d,helpers);
+    else if(id==='lijnbaansgracht-365-385')buildLijnbaansgracht365385(w,d,helpers);
+    else if(id==='reguliersgracht-134-136-lijnbaansgracht-386-394')buildReguliersgracht134136Lijnbaansgracht386394(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

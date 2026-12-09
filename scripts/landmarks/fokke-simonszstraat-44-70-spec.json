@@ -1,0 +1,24 @@
+{
+ "name": "Fokke Simonszstraat 44-70 & Lijnbaansgracht 340-364",
+ "heightMetres": 16.6,
+ "galleryView": {"yawDeg": 8, "pitchDeg": 14},
+ "bagYear": 1960,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#7e6b58",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b",
+  "blue": "#8ea2b3"
+ },
+ "attribution": {
+  "title": "Fokke Simonszstraat 44-70 & Lijnbaansgracht 340-364",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonument 3662"
+ }
+}

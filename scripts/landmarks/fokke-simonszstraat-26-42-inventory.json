@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "fokke-simonszstraat-26-42",
+ "pand": "0363100012179741",
+ "brief": "scripts/landmarks/fokke-simonszstraat-26-42-brief.md",
+ "signature": [
+  "fs32_38_speklagen_stoop_row",
+  "lg333_335_weaver_trio_1665",
+  "lg336_339_warehouse_garage_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-8",
+   "bearing": 8,
+   "lengthM": 38,
+   "centre": [4.892865, 52.360328],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00833",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs32_38_speklagen_stoop_row",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 26A-42 (N street front, s 1.6..39.6)",
+     "approxSizeM": [38.0, 16.4],
+     "plan": "modelled",
+     "how": "brown and red-brick weaver-street row (#28-30 low 3-storey beside #32-38 4-storey houses with sandstone speklagen, stone keystones and raised entry steps, and #40-42 brick row)",
+     "seenIn": "recording_2025-07-14_05-25-22_00833"
+    }
+   ]
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 15.9,
+   "centre": [4.892886, 52.360158],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00645",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_276_flank",
+     "kind": "other",
+     "where": "West flank/garden return (w02-276)",
+     "approxSizeM": [15.9, 12.0],
+     "plan": "simplified",
+     "how": "brick party/return wall behind #26A-#30",
+     "seenIn": "recording_2025-07-14_05-25-22_00645"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 15.7,
+   "centre": [4.892989, 52.36008],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track11_Sphere_00103",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg336_339_warehouse_garage_row",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 336-339 (SE canal front, s 15.2..31.0)",
+     "approxSizeM": [15.7, 15.7],
+     "plan": "modelled",
+     "how": "4-storey #336-337 and 3-storey #338-339 brown-brick canal houses with dark garage/carriage doors beneath white ground lintel bands and stone eaves cornices",
+     "seenIn": "b_20241203_1333_Track11_Sphere_00103"
+    }
+   ]
+  },
+  {
+   "tag": "w04-278",
+   "bearing": 278,
+   "lengthM": 11.5,
+   "centre": [4.8925786, 52.3603005],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00841",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_278_party",
+     "kind": "other",
+     "where": "West party flank (w04-278)",
+     "approxSizeM": [11.5, 12.8],
+     "plan": "simplified",
+     "how": "brick flank beside #26A",
+     "seenIn": "recording_2025-07-14_05-25-22_00841"
+    }
+   ]
+  },
+  {
+   "tag": "w05-187",
+   "bearing": 187,
+   "lengthM": 8.6,
+   "centre": [4.8927235, 52.3602425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00646",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg333_335_weaver_trio_1665",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 333-335 (SW canal front, s 0.6..15.2, RM 3658/3659/3660)",
+     "approxSizeM": [14.6, 8.3],
+     "plan": "modelled",
+     "how": "trio of low 1665 two-storey brown-brick weaver houses with raised stoops, lozenge door transoms, white eaves cornices and pantile roofs with box dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00646"
+    }
+   ]
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 6.3,
+   "centre": [4.892614, 52.360246],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00644",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg333_weaver_west",
+     "kind": "other",
+     "where": "Lijnbaansgracht 333 (w06-186)",
+     "approxSizeM": [5.0, 8.2],
+     "plan": "modelled",
+     "how": "1665 brown-brick weaver house matching #334-335 cornice and stoop rhythm",
+     "seenIn": "recording_2025-07-14_05-25-22_00644"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "lijnbaansgracht-365-385",
+ "pand": "0363100012179515",
+ "brief": "scripts/landmarks/lijnbaansgracht-365-385-brief.md",
+ "signature": [
+  "lg365_370_industrial_loft_glazing",
+  "fs88_brick_french_balconies",
+  "lg377_385_brick_garage_canal_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 27.5,
+   "centre": [4.8943535, 52.360001],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00668",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg365_370_industrial_loft_glazing",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 365-370 (SW canal front, s 0..27.3)",
+     "approxSizeM": [27.3, 13.9],
+     "plan": "modelled",
+     "how": "2006 dark charcoal-brick loft complex with tall multi-pane industrial studio glazing, bronze/dark steel spandrel mullions and concrete cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00668"
+    }
+   ]
+  },
+  {
+   "tag": "w02-9",
+   "bearing": 9,
+   "lengthM": 27.1,
+   "centre": [4.89439, 52.3601995],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00812",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg365_370_fokke_north_wing",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 365-370 Fokke Simonszstraat wing (N front, s 55.8..83.0)",
+     "approxSizeM": [27.1, 14.1],
+     "plan": "modelled",
+     "how": "charcoal-brick studio wing with wide multi-pane workshop windows and dark steel floor bands",
+     "seenIn": "recording_2025-07-14_05-25-22_00812"
+    }
+   ]
+  },
+  {
+   "tag": "w03-97",
+   "bearing": 97,
+   "lengthM": 21.1,
+   "centre": [4.8947905, 52.360068],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00678",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_97_east_flank",
+     "kind": "other",
+     "where": "East return flank behind #88 & #385 (w03-97)",
+     "approxSizeM": [21.1, 15.0],
+     "plan": "simplified",
+     "how": "brown brick flank with party-wall blocking respected",
+     "seenIn": "recording_2025-07-14_05-25-22_00678"
+    }
+   ]
+  },
+  {
+   "tag": "w04-9",
+   "bearing": 9,
+   "lengthM": 15,
+   "centre": [4.894699, 52.360172],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track11_Sphere_00020",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs88_brick_french_balconies",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 76-88 (N street front, s 0..55.6)",
+     "approxSizeM": [55.6, 15.4],
+     "plan": "modelled",
+     "how": "five-storey 2006 brown-brick apartment block (#88) with dark steel French balcony railings alongside #76-86 brick terraces with stone cornices",
+     "seenIn": "b_20241203_1333_Track11_Sphere_00020"
+    }
+   ]
+  },
+  {
+   "tag": "w05-186",
+   "bearing": 186,
+   "lengthM": 15,
+   "centre": [4.8946635, 52.3599805],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track11_Sphere_00126",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg377_385_brick_garage_canal_row",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 373-385 (SE canal front, s 27.4..85.0)",
+     "approxSizeM": [57.5, 16.3],
+     "plan": "modelled",
+     "how": "1996 red-brick #373, lower warehouse #375, 1929 brown-brick #377-381 workshop garages with concrete lintels, and #382-385 canal houses",
+     "seenIn": "b_20241203_1333_Track11_Sphere_00126"
+    }
+   ]
+  },
+  {
+   "tag": "w06-277",
+   "bearing": 277,
+   "lengthM": 6.1,
+   "centre": [4.894559, 52.3600142],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00667",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_277_courtyard_w",
+     "kind": "other",
+     "where": "Courtyard recess west (w06-277)",
+     "approxSizeM": [6.1, 12.0],
+     "plan": "simplified",
+     "how": "brick recess return beside #377",
+     "seenIn": "recording_2025-07-14_05-25-22_00667"
+    }
+   ]
+  },
+  {
+   "tag": "w07-97",
+   "bearing": 97,
+   "lengthM": 6,
+   "centre": [4.894559, 52.3600147],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00676",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_97_courtyard_e",
+     "kind": "other",
+     "where": "Courtyard recess east (w07-97)",
+     "approxSizeM": [6.0, 12.0],
+     "plan": "simplified",
+     "how": "brick recess return beside #375",
+     "seenIn": "recording_2025-07-14_05-25-22_00676"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "fokke-simonszstraat-61-73",
+ "pand": "0363100012247902",
+ "brief": "scripts/landmarks/fokke-simonszstraat-61-73-brief.md",
+ "signature": [
+  "nl124_128_neck_gable_carriage_house",
+  "fs61_73_brick_speklagen_row",
+  "nl120_122_142_144_curved_weaver_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-99",
+   "bearing": 99,
+   "lengthM": 12.6,
+   "centre": [4.8953115, 52.360267],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00796",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs61_73_brick_speklagen_row",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 65-73 (S front)",
+     "approxSizeM": [22.9, 14.9],
+     "plan": "modelled",
+     "how": "five 19th-century brick houses (#65-73) with white sandstone speklagen bands, console cornices and #73 arched entrance",
+     "seenIn": "recording_2025-07-14_05-25-22_00796"
+    }
+   ]
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 11.9,
+   "centre": [4.8953125, 52.360391],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002364_pano_0001_000308",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl124_128_neck_gable_carriage_house",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 124-128 (N front, s 10.4..22.2)",
+     "approxSizeM": [11.9, 13.9],
+     "plan": "modelled",
+     "how": "#126-128 red-brick carriage warehouse with double arched doors, wrought-iron balconies and triangular gable beside #124 brown-brick neck gable (RM 3619)",
+     "seenIn": "TMX7316010203-002364_pano_0001_000308"
+    }
+   ]
+  },
+  {
+   "tag": "w03-189",
+   "bearing": 189,
+   "lengthM": 8.8,
+   "centre": [4.895234, 52.360217],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00680",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs73_arched_portal",
+     "kind": "other",
+     "where": "Fokke Simonszstraat 73 (S front, s 61.6..67.1)",
+     "approxSizeM": [8.8, 13.1],
+     "plan": "modelled",
+     "how": "dark brick facade with horizontal stone courses, glazed arched bay and console cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00680"
+    }
+   ]
+  },
+  {
+   "tag": "w04-101",
+   "bearing": 101,
+   "lengthM": 7.2,
+   "centre": [4.8953885, 52.360349],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00924",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl142_144_white_weaver_row",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 142-144 (N front, s 0..10.4)",
+     "approxSizeM": [10.4, 8.5],
+     "plan": "modelled",
+     "how": "white-stuccoed 2-storey weaver-street row with raised stoops, white eaves cornice and pantile roof",
+     "seenIn": "recording_2025-07-14_05-25-22_00924"
+    }
+   ]
+  },
+  {
+   "tag": "w05-10",
+   "bearing": 10,
+   "lengthM": 6.4,
+   "centre": [4.8951174, 52.360413],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00916",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl120_122_142_144_curved_weaver_row",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 120-122 east bay (w05-10)",
+     "approxSizeM": [6.4, 14.5],
+     "plan": "modelled",
+     "how": "pale cream-brick modern terrace with dark brick stringcourses and curved stair drum",
+     "seenIn": "recording_2025-07-14_05-25-22_00916"
+    }
+   ]
+  },
+  {
+   "tag": "w06-10",
+   "bearing": 10,
+   "lengthM": 6.4,
+   "centre": [4.8947005, 52.360459],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00909",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl120_122_west_bay",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 120-122 west bay (w06-10)",
+     "approxSizeM": [6.4, 14.5],
+     "plan": "modelled",
+     "how": "pale cream-brick modern terrace with dark brick stringcourses",
+     "seenIn": "recording_2025-07-14_05-25-22_00909"
+    }
+   ]
+  },
+  {
+   "tag": "w07-10",
+   "bearing": 10,
+   "lengthM": 6.4,
+   "centre": [4.8949085, 52.360436],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00912",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl120_122_mid_bay",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 120-122 mid bay (w07-10)",
+     "approxSizeM": [6.4, 14.5],
+     "plan": "modelled",
+     "how": "pale cream-brick modern terrace with dark brick stringcourses",
+     "seenIn": "recording_2025-07-14_05-25-22_00912"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

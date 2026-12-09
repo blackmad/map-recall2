@@ -13274,5 +13274,161 @@
       "triangles": 413,
       "cap": 420
     }
+  },
+  "vijzelgracht-37-49": {
+    "sourceHash": "70cbb8730c7415fc",
+    "buildVersion": 2,
+    "bytes": 47200,
+    "triangles": 2194,
+    "lod2": {
+      "sourceHash": "70cbb8730c7415fc",
+      "buildVersion": 6,
+      "bytes": 13884,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "nieuwe-looiersstraat-12-50": {
+    "sourceHash": "03f4fd29025dcea3",
+    "buildVersion": 2,
+    "bytes": 49884,
+    "triangles": 2586,
+    "lod2": {
+      "sourceHash": "03f4fd29025dcea3",
+      "buildVersion": 6,
+      "bytes": 12868,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "fokke-simonszstraat-17-29": {
+    "sourceHash": "c5364aa8eff6aa7a",
+    "buildVersion": 2,
+    "bytes": 56816,
+    "triangles": 3138,
+    "lod2": {
+      "sourceHash": "c5364aa8eff6aa7a",
+      "buildVersion": 6,
+      "bytes": 12900,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "nieuwe-looiersstraat-72-92": {
+    "sourceHash": "d050c3acc0ef7184",
+    "buildVersion": 2,
+    "bytes": 52088,
+    "triangles": 2696,
+    "lod2": {
+      "sourceHash": "d050c3acc0ef7184",
+      "buildVersion": 6,
+      "bytes": 13728,
+      "triangles": 415,
+      "cap": 420
+    }
+  },
+  "nieuwe-looiersstraat-94-118": {
+    "sourceHash": "9e000222809b960c",
+    "buildVersion": 2,
+    "bytes": 56824,
+    "triangles": 3039,
+    "lod2": {
+      "sourceHash": "9e000222809b960c",
+      "buildVersion": 6,
+      "bytes": 13348,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "fokke-simonszstraat-61-73": {
+    "sourceHash": "2d5e35c03428460e",
+    "buildVersion": 2,
+    "bytes": 64828,
+    "triangles": 3711,
+    "lod2": {
+      "sourceHash": "2d5e35c03428460e",
+      "buildVersion": 6,
+      "bytes": 13320,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "vijzelgracht-51-63": {
+    "sourceHash": "246af03ddd75b78b",
+    "buildVersion": 2,
+    "bytes": 79880,
+    "triangles": 5038,
+    "lod2": {
+      "sourceHash": "246af03ddd75b78b",
+      "buildVersion": 6,
+      "bytes": 13544,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "lijnbaansgracht-319-326": {
+    "sourceHash": "46995e163131bbeb",
+    "buildVersion": 2,
+    "bytes": 56620,
+    "triangles": 3045,
+    "lod2": {
+      "sourceHash": "46995e163131bbeb",
+      "buildVersion": 6,
+      "bytes": 13372,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "fokke-simonszstraat-26-42": {
+    "sourceHash": "17a2e6cc52333950",
+    "buildVersion": 2,
+    "bytes": 54424,
+    "triangles": 2846,
+    "lod2": {
+      "sourceHash": "17a2e6cc52333950",
+      "buildVersion": 6,
+      "bytes": 13968,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "fokke-simonszstraat-44-70": {
+    "sourceHash": "4d6a04eb2bafcd72",
+    "buildVersion": 2,
+    "bytes": 75760,
+    "triangles": 4689,
+    "lod2": {
+      "sourceHash": "4d6a04eb2bafcd72",
+      "buildVersion": 6,
+      "bytes": 13132,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "lijnbaansgracht-365-385": {
+    "sourceHash": "2a23c0f0bb56c4db",
+    "buildVersion": 2,
+    "bytes": 73860,
+    "triangles": 4609,
+    "lod2": {
+      "sourceHash": "2a23c0f0bb56c4db",
+      "buildVersion": 6,
+      "bytes": 14404,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "reguliersgracht-134-136-lijnbaansgracht-386-394": {
+    "sourceHash": "c0c8e386de3b90c1",
+    "buildVersion": 2,
+    "bytes": 51284,
+    "triangles": 2703,
+    "lod2": {
+      "sourceHash": "c0c8e386de3b90c1",
+      "buildVersion": 6,
+      "bytes": 13072,
+      "triangles": 420,
+      "cap": 420
+    }
   }
 }
