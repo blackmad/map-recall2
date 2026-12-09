@@ -156,6 +156,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Oudezijds Achterburgwal 74-82 (2026-12-09): six canal houses and a through-lot; the 600 block cap is 18.6 KB and 420 is 14.6 KB,
   // either lifting the set's average over its 14 KB budget; 400 keeps it under
   'oudezijds-achterburgwal-74-82': 400,
+  // Singel 16-36 (2026-12-09): eleven canal houses and two Brouwersgracht buildings; 320 is 14.1 KB, lifting the set's average
+  // over its 14 KB budget; 290 (13.7 KB) keeps it under
+  'singel-20-34': 290,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
