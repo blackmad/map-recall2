@@ -143,7 +143,8 @@ test('the published index is well formed and every GLB it names exists', { skip:
   }
   // 384 KB since 2026-11-20: the index had not been rebuilt since the explorer shipped; rebuilt, it lists 1000 models
   // (311 KB). Only explore.html loads it, never the game.
-  assert.ok(readFileSync('public/data/extracts/amsterdam/explorer-index.json').length < 384 * 1024, 'index stays under 384 KB');
+  // 448 KB since 2026-12-09: monument round 1 took it to 384.1 KB (main was already at 379 KB); explore.html only.
+  assert.ok(readFileSync('public/data/extracts/amsterdam/explorer-index.json').length < 448 * 1024, 'index stays under 448 KB');
 });
 
 test('compactIndex drops default model URLs and expandIndex restores them exactly', () => {

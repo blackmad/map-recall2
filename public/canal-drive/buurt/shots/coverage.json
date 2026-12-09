@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 33,
+  "buildings": 35,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -194,7 +194,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 120,
+  "buildings": 126,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -465,7 +465,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 86,
+  "buildings": 93,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -533,7 +533,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 113,
+  "buildings": 115,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -601,7 +601,7 @@
  },
  {
   "slug": "rapenburg",
-  "buildings": 7,
+  "buildings": 12,
   "kits": 0,
   "facts": 36,
   "origins": 22,
@@ -893,13 +893,13 @@
  },
  {
   "slug": "westindische-buurt",
-  "buildings": 0,
+  "buildings": 2,
   "kits": 234,
   "facts": 0,
   "origins": 19,
   "bridges": 0,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": [
    "photo borrowed from De Baarsjes",
    "trivia",
@@ -922,7 +922,7 @@
  },
  {
   "slug": "willemspark",
-  "buildings": 7,
+  "buildings": 9,
   "kits": 0,
   "facts": 8,
   "origins": 30,

@@ -77,7 +77,7 @@ test('published catalogue: every thumbnail ships under public/ and every link na
   }
 });
 
-test('published regressions: Da Costabuurt-Noord has faces and types, a Nieuw-West buurt has designs, Terrasdorp has building-type designs only, Paramariboplein e.o. has nothing', { skip: !published }, () => {
+test('published regressions: Da Costabuurt-Noord has faces and types, a Nieuw-West buurt has designs, Terrasdorp has building-type designs only, Paramariboplein e.o. has the Surinameplein models, Petroleumhaven has nothing', { skip: !published }, () => {
   const { feats, items } = load();
   const by = (code: string) => feats.find(f => f.properties.code === code)!.properties;
   const daCosta = by('EQ01');
@@ -92,6 +92,9 @@ test('published regressions: Da Costabuurt-Noord has faces and types, a Nieuw-We
   assert.equal(terras.name, 'Terrasdorp');
   assert.ok(terras.content.designs.length >= 1 && terras.content.designs.every(([id]) => items.designs[id].links.length));
   assert.deepEqual([terras.content.faces.length, terras.content.types.length, terras.content.models.length, terras.content.kits.length], [0, 0, 0, 0]);
+  // Paramariboplein e.o. was the empty pin until the Surinameplein blocks (round 41, 2026-12-09) landed in it.
   assert.equal(by('ER02').name, 'Paramariboplein e.o.');
-  assert.equal(hasContent(by('ER02').content), false);
+  assert.ok(by('ER02').content.models.some(([id]) => id === 'roodenburgh-surinameplein'));
+  assert.equal(by('BA04').name, 'Petroleumhaven');
+  assert.equal(hasContent(by('BA04').content), false);
 });

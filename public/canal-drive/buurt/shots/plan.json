@@ -3315,6 +3315,17 @@
    "name": "Westindische Buurt",
    "shots": [
     {
+     "label": "Roodenburgh housing, Surinameplein 2, Surinamestraat 2-40 (even), Baarsjesweg 310-314",
+     "lat": 52.35877819,
+     "lng": 4.85402363,
+     "view": "chase",
+     "at": [
+      4.854498,
+      52.358089,
+      337
+     ]
+    },
+    {
      "label": "Westindische Buurt centre",
      "lat": 52.36120158947368,
      "lng": 4.853867668421053,
@@ -3393,6 +3404,17 @@
      ]
     },
     {
+     "label": "De Jong housing, De Lairessestraat 142-156, Dufaystraat 12",
+     "lat": 52.35260929,
+     "lng": 4.8671316,
+     "view": "chase",
+     "at": [
+      4.865622,
+      52.352721,
+      97
+     ]
+    },
+    {
      "label": "De Zonne-Wijzer, Valeriusplein 13",
      "lat": 52.35164385,
      "lng": 4.86497837,
@@ -3401,17 +3423,6 @@
       4.865269,
       52.351952,
       210
-     ]
-    },
-    {
-     "label": "Emmalaan 4A-6 / Koningslaan 35, Amsterdam-Zuid (1912 brick block at the Emmalaan, south of the Vondelpark; BAG pand 0363100012236822)",
-     "lat": 52.3550876,
-     "lng": 4.8618301,
-     "view": "chase",
-     "at": [
-      4.861294,
-      52.355006,
-      76
      ]
     },
     {
