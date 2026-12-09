@@ -807,6 +807,17 @@
    "name": "Hoofddorppleinbuurt",
    "shots": [
     {
+     "label": "Roodenburgh housing, Legmeerstraat 1-37 (odd) with the heads Theophile de Bockstraat 5-9 and Legmeerplein 1-5",
+     "lat": 52.35414679,
+     "lng": 4.85134286,
+     "view": "chase",
+     "at": [
+      4.850236,
+      52.353424,
+      43
+     ]
+    },
+    {
      "label": "Riekerhavenbrug",
      "lat": 52.342235,
      "lng": 4.846475,
@@ -2609,14 +2620,14 @@
      ]
     },
     {
-     "label": "Walenkamp block, Bontekoestraat",
-     "lat": 52.39065714,
-     "lng": 4.88251122,
+     "label": "Kuipers & Ingwersen flats, Spaarndammerdijk (Zaanhof)",
+     "lat": 52.39217777,
+     "lng": 4.8714863,
      "view": "chase",
      "at": [
-      4.88154,
-      52.390985,
-      119
+      4.872759,
+      52.392779,
+      232
      ]
     },
     {
@@ -2965,14 +2976,14 @@
      ]
     },
     {
-     "label": "Nieuwe Herengracht 93-143",
-     "lat": 52.36807509,
-     "lng": 4.90740654,
+     "label": "Valkenburgerstraat 69-165 housing block",
+     "lat": 52.36921242,
+     "lng": 4.90712568,
      "view": "chase",
      "at": [
-      4.906904,
-      52.368826,
-      158
+      4.908126,
+      52.369997,
+      218
      ]
     },
     {

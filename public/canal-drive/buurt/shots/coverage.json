@@ -1,7 +1,7 @@
 [
  {
   "slug": "apollobuurt",
-  "buildings": 7,
+  "buildings": 9,
   "kits": 0,
   "facts": 25,
   "origins": 64,
@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 27,
+  "buildings": 31,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -194,7 +194,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 120,
+  "buildings": 118,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -218,16 +218,14 @@
  },
  {
   "slug": "hoofddorppleinbuurt",
-  "buildings": 0,
+  "buildings": 2,
   "kits": 0,
   "facts": 18,
   "origins": 59,
   "bridges": 2,
   "shots": 3,
-  "plan": 3,
-  "lacks": [
-   "buildings"
-  ]
+  "plan": 4,
+  "lacks": []
  },
  {
   "slug": "hoofdweg-e-o",
@@ -364,7 +362,7 @@
  },
  {
   "slug": "landlust",
-  "buildings": 41,
+  "buildings": 45,
   "kits": 0,
   "facts": 17,
   "origins": 56,
@@ -468,7 +466,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 86,
+  "buildings": 82,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -536,7 +534,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 109,
+  "buildings": 113,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -707,7 +705,7 @@
  },
  {
   "slug": "spaarndammerbuurt",
-  "buildings": 24,
+  "buildings": 27,
   "kits": 0,
   "facts": 14,
   "origins": 35,
@@ -804,7 +802,7 @@
  },
  {
   "slug": "valkenburg",
-  "buildings": 9,
+  "buildings": 7,
   "kits": 0,
   "facts": 8,
   "origins": 12,
@@ -818,7 +816,7 @@
  },
  {
   "slug": "van-galenbuurt",
-  "buildings": 8,
+  "buildings": 12,
   "kits": 315,
   "facts": 7,
   "origins": 14,
@@ -883,7 +881,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 28,
+  "buildings": 27,
   "kits": 0,
   "facts": 63,
   "origins": 42,
