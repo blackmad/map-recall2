@@ -9719,93 +9719,93 @@
   }
  },
  "vdmey-hoofdweg-noord": {
-  "sourceHash": "3cc4f0e4f872f2de",
+  "sourceHash": "60cd5e8ea9861f69",
   "buildVersion": 2,
-  "bytes": 150288,
-  "triangles": 10340,
+  "bytes": 151096,
+  "triangles": 10372,
   "lod2": {
-   "sourceHash": "3cc4f0e4f872f2de",
+   "sourceHash": "60cd5e8ea9861f69",
    "buildVersion": 6,
-   "bytes": 16540,
-   "triangles": 609,
+   "bytes": 15904,
+   "triangles": 605,
    "cap": 600
   }
  },
  "gratama-apollolaan": {
-  "sourceHash": "aa93e443e3d2401c",
+  "sourceHash": "c6602ff1b256cd88",
   "buildVersion": 2,
-  "bytes": 86176,
-  "triangles": 5400,
+  "bytes": 94640,
+  "triangles": 5984,
   "lod2": {
-   "sourceHash": "aa93e443e3d2401c",
+   "sourceHash": "c6602ff1b256cd88",
    "buildVersion": 6,
-   "bytes": 16152,
-   "triangles": 597,
+   "bytes": 16296,
+   "triangles": 589,
    "cap": 600
   }
  },
  "gratama-mozartkade": {
-  "sourceHash": "f4df8292b3d62356",
+  "sourceHash": "32ad14cd67bd40c8",
   "buildVersion": 2,
-  "bytes": 81528,
-  "triangles": 5171,
+  "bytes": 85560,
+  "triangles": 5452,
   "lod2": {
-   "sourceHash": "f4df8292b3d62356",
+   "sourceHash": "32ad14cd67bd40c8",
    "buildVersion": 6,
-   "bytes": 16008,
-   "triangles": 600,
+   "bytes": 16148,
+   "triangles": 597,
    "cap": 600
   }
  },
  "kramer-livornostraat-west": {
-  "sourceHash": "d88fa454dec36849",
+  "sourceHash": "40373a61b8520a5e",
   "buildVersion": 2,
-  "bytes": 93140,
-  "triangles": 7027,
+  "bytes": 93184,
+  "triangles": 7036,
   "lod2": {
-   "sourceHash": "d88fa454dec36849",
+   "sourceHash": "40373a61b8520a5e",
    "buildVersion": 6,
-   "bytes": 11164,
+   "bytes": 11236,
    "triangles": 382,
    "cap": 600
   }
  },
  "kramer-kijkduinstraat": {
-  "sourceHash": "b6e447c1b8ce4d3f",
+  "sourceHash": "b54b15a393a69a76",
   "buildVersion": 2,
-  "bytes": 113000,
-  "triangles": 8570,
+  "bytes": 115456,
+  "triangles": 8742,
   "lod2": {
-   "sourceHash": "b6e447c1b8ce4d3f",
+   "sourceHash": "b54b15a393a69a76",
    "buildVersion": 6,
-   "bytes": 11908,
+   "bytes": 11976,
    "triangles": 515,
    "cap": 600
   }
  },
  "kramer-livornostraat-oost": {
-  "sourceHash": "95341635b2a4964b",
+  "sourceHash": "29bcc5fc63bef22e",
   "buildVersion": 2,
-  "bytes": 100172,
-  "triangles": 7419,
+  "bytes": 101864,
+  "triangles": 7540,
   "lod2": {
-   "sourceHash": "95341635b2a4964b",
+   "sourceHash": "29bcc5fc63bef22e",
    "buildVersion": 6,
-   "bytes": 12092,
+   "bytes": 12088,
    "triangles": 474,
    "cap": 600
   }
  },
  "kramer-solebaystraat": {
-  "sourceHash": "09ed7e416a65767b",
+  "sourceHash": "ac62e9c212335b0e",
   "buildVersion": 2,
-  "bytes": 109208,
-  "triangles": 8351,
+  "bytes": 113596,
+  "triangles": 8620,
   "lod2": {
-   "sourceHash": "09ed7e416a65767b",
+   "sourceHash": "ac62e9c212335b0e",
    "buildVersion": 6,
-   "bytes": 12760,
-   "triangles": 457,
+   "bytes": 12640,
+   "triangles": 453,
    "cap": 600
   }
  },
@@ -9823,15 +9823,15 @@
   }
  },
  "staalk-orteliusstraat-west-noord": {
-  "sourceHash": "265c6ef19ead4b3e",
+  "sourceHash": "2aa8c7bff891f3c2",
   "buildVersion": 2,
-  "bytes": 113296,
+  "bytes": 113464,
   "triangles": 7780,
   "lod2": {
-   "sourceHash": "265c6ef19ead4b3e",
+   "sourceHash": "2aa8c7bff891f3c2",
    "buildVersion": 6,
-   "bytes": 15104,
-   "triangles": 598,
+   "bytes": 14404,
+   "triangles": 592,
    "cap": 600
   }
  },
@@ -9849,15 +9849,15 @@
   }
  },
  "staalk-orteliusstraat-oost-noord": {
-  "sourceHash": "4d257d4c33a1b760",
+  "sourceHash": "214386bee3db6c0a",
   "buildVersion": 2,
-  "bytes": 117904,
-  "triangles": 8157,
+  "bytes": 117556,
+  "triangles": 8121,
   "lod2": {
-   "sourceHash": "4d257d4c33a1b760",
+   "sourceHash": "214386bee3db6c0a",
    "buildVersion": 6,
-   "bytes": 14276,
-   "triangles": 583,
+   "bytes": 14724,
+   "triangles": 584,
    "cap": 600
   }
  }

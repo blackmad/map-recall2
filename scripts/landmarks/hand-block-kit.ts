@@ -101,7 +101,10 @@ export type ZoneRow = {y: [number, number]; pitch: number; w?: number; gap?: num
   /** The back of opening k is `backs[k % backs.length]` (absent: `o.back`): drawn blinds or curtains closed in some panes
    * and open in others, counted from each wall's own first opening (lane hand-blocks-e-20261123). */
   backs?: (Col | null)[]};
-export type Zone = {bands: [number, Col][]; rows: ZoneRow[]; extra?: (b: BuildingTools, F: FR, w: WallGeom) => void};
+/** `wins`: openings at given places along the wall (`s` its centre in the wall's own t, from its start), cut before the rows
+ * (a row's opening touching one is dropped): doors and the windows beside them read off a crop (lane gap-gap-r37-20261209).
+ * Absent: as before. */
+export type Zone = {bands: [number, Col][]; rows: ZoneRow[]; wins?: Win[]; extra?: (b: BuildingTools, F: FR, w: WallGeom) => void};
 
 export type WallInfo = {i: number; f: Frame; len: number; yb: number; yt: number; cx: number; cz: number; rect: boolean; stepTop?: number; stepped?: boolean};
 export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
@@ -418,6 +421,7 @@ function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols
 /** A wall in a `Zone` style: its bands, then each row's openings spaced evenly (the wall's own length over the pitch). */
 function zonedWall(b: BuildingTools, w: WallInfo, z: Zone, o: BlockOpts, runCols?: RunCols) {
   const faceAt = bandFaces(w, 0, w.len, z.bands);
+  for (const x of z.wins ?? []) cut(b, faceAt, x.s, {...x, s: 0}, o.gridDefaults ?? {});
   for (const r of z.rows) {
     if (runCols) {
       // run grid: the row's pitch is the bay along the whole plane run

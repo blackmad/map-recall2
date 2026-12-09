@@ -1,13 +1,15 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab} from './nearbar-kit';
 import {addPolys, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {boxBand, buildHandBlock, chevronOutline, mergeGableHalves, roofSlope, wallInfo, type WallGeom, type Zone} from './hand-block-kit';
+import {boxBand, buildHandBlock, chevronOutline, mergeGableHalves, roofSlope, wallInfo, type WallGeom, type Win, type Zone} from './hand-block-kit';
 import type {Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import apolloSource from './gratama-apollolaan-footprints.json';
 import mozartSource from './gratama-mozartkade-footprints.json';
+import apolloInv from './gratama-apollolaan-inventory.json';
+import mozartInv from './gratama-mozartkade-inventory.json';
 
 /**
  * J. Gratama's 1926 villa park on the Apollolaan and the Mozartkade (Apollobuurt, Plan Zuid; ordekaart object 10365, orde 1,
@@ -47,6 +49,95 @@ const DORMER = WIN({depth: 0.1, edge: 0.05, cols: 1});
  * Mozartkade 17 roof whose dormer row pierced 3DBAG's roof. */
 const PLAIN_AT: Record<string, [number, number][]> = {'gratama-mozartkade': [[35.81, -2.85], [-61.98, -42.25]]};
 
+/**
+ * The front doors, read off the inventory's rectified crops (50 px/m; metres from the crop's left edge, lane gap-gap-r37-20261209).
+ * `pair`: two mirrored doors either side of a party line under one white canopy (gratama-apollolaan w02-231: canopy 6.95-12.65,
+ * doors 8.1-9.0 and 10.8-11.7 with side lights, a band of small transom panes over the canopy up to the 2.85 m window head);
+ * snapped to the nearest pand seam within 1.6 m. `single`: one door with side lights under a short canopy (villa ends, corner
+ * houses). The crop's line is placed from the inventory wall's centre, bearing and length (about 0.5 m off 3DBAG at worst).
+ * Walls hidden by hedges and trees (apollolaan w03-231 left half, mozartkade w03-51, w08-52, w12-321) are not read.
+ */
+type DoorRead = {tag: string; at: number; kind: 'pair' | 'single'};
+const DOORS: Record<string, DoorRead[]> = {
+  'gratama-apollolaan': [
+    {tag: 'w01-232', at: 9.5, kind: 'pair'}, {tag: 'w01-232', at: 24.1, kind: 'pair'},
+    {tag: 'w02-231', at: 9.8, kind: 'pair'}, {tag: 'w02-231', at: 24.5, kind: 'pair'},
+    {tag: 'w03-231', at: 11.6, kind: 'pair'}, {tag: 'w06-231', at: 7.0, kind: 'pair'},
+    {tag: 'w11-51', at: 9.6, kind: 'single'}, {tag: 'w20-231', at: 5.1, kind: 'single'},
+    {tag: 'w27-52', at: 1.0, kind: 'single'}, {tag: 'w36-322', at: 2.6, kind: 'single'},
+  ],
+  'gratama-mozartkade': [
+    {tag: 'w01-17', at: 17.2, kind: 'pair'}, {tag: 'w02-51', at: 14.0, kind: 'pair'}, {tag: 'w04-17', at: 12.0, kind: 'single'},
+    {tag: 'w05-17', at: 9.9, kind: 'pair'}, {tag: 'w13-321', at: 9.3, kind: 'pair'},
+  ],
+};
+type InvWall = {tag: string; bearing: number; lengthM: number; centre: number[]};
+const INV: Record<string, {walls: InvWall[]}> = {'gratama-apollolaan': apolloInv as never, 'gratama-mozartkade': mozartInv as never};
+/** A door read as a point in the complex frame (x east, z south from the anchor) and the outward normal of its wall. */
+type DoorPt = {x: number; z: number; n: [number, number]; kind: 'pair' | 'single'};
+function doorPoints(id: string, anchor: number[]): DoorPt[] {
+  const k = Math.cos(anchor[1] * Math.PI / 180);
+  return (DOORS[id] ?? []).flatMap(d => {
+    const w = INV[id].walls.find(v => v.tag === d.tag);
+    if (!w) return [];
+    // r: left to right for someone facing the wall (the kit's tangent, [n.z, -n.x])
+    const B = w.bearing * Math.PI / 180, n: [number, number] = [Math.sin(B), -Math.cos(B)], r: [number, number] = [n[1], -n[0]];
+    const cx = (w.centre[0] - anchor[0]) * 111320 * k, cz = -(w.centre[1] - anchor[1]) * 110574, s = d.at - w.lengthM / 2;
+    return [{x: cx + r[0] * s, z: cz + r[1] * s, n, kind: d.kind}];
+  });
+}
+/** Door group geometry along a wall (t from its start): door centre offsets and widths from the group axis. */
+const PAIR_HALF = 2.55, SINGLE_HALF = 1.25;
+const DOOR = (s: number): Win => ({s, w: 0.9, y: [0.05, 2.3], o: {depth: 0.2, edge: 0.07, back: C.door, frame: C.sash, bars: [1.6]}});
+const SIDE = (s: number): Win => ({s, w: 0.3, y: [0.9, 2.3], o: WIN({cols: 1})});
+const TRANSOM = (s: number, w: number): Win => ({s, w, y: [2.48, 2.8], o: WIN({cols: Math.max(2, Math.round(w / 0.3)), depth: 0.1})});
+type Ground = {wins: Win[]; lintels: [number, number][]; canopies: [number, number][]};
+/** The ground storey of a wall piece carrying read doors: the door groups, then a three-light window centred in each free
+ * stretch (two where it holds two houses' windows, 5 m apart), white lintels over the windows and canopies over the doors. */
+function groundWith(w: WallGeom, doors: DoorPt[], seams: [number, number][], blocked: (x: number, z: number) => boolean): Ground | null {
+  const tan: [number, number] = [w.n[1], -w.n[0]], tOf = (x: number, z: number) => w.len / 2 + (x - w.cx) * tan[0] + (z - w.cz) * tan[1];
+  const groups: {t: number; kind: 'pair' | 'single'}[] = [];
+  for (const d of doors) {
+    if (d.n[0] * w.n[0] + d.n[1] * w.n[1] < 0.9 || Math.abs((d.x - w.cx) * w.n[0] + (d.z - w.cz) * w.n[1]) > 1.5) continue;
+    let p: [number, number] = [d.x, d.z];
+    if (d.kind === 'pair') {
+      const near = seams.map(q => ({q, dd: Math.hypot(q[0] - d.x, q[1] - d.z)})).filter(o => o.dd < 1.6).sort((a, c) => a.dd - c.dd)[0];
+      if (near) p = near.q;
+    }
+    const t = tOf(p[0], p[1]), half = d.kind === 'pair' ? PAIR_HALF : SINGLE_HALF;
+    if (t + half > 0.3 && t - half < w.len - 0.3) groups.push({t, kind: d.kind});
+  }
+  if (!groups.length) return null;
+  const g: Ground = {wins: [], lintels: [], canopies: []};
+  for (const {t, kind} of groups) {
+    if (kind === 'single') {
+      g.wins.push(DOOR(t), SIDE(t - 0.7), SIDE(t + 0.7), TRANSOM(t, 1.75));
+      g.canopies.push([t - SINGLE_HALF, t + SINGLE_HALF]);
+    } else {
+      for (const sg of [-1, 1]) g.wins.push(DOOR(t + sg * 1.45), SIDE(t + sg * 0.75), SIDE(t + sg * 2.15), TRANSOM(t + sg * 1.45, 1.75));
+      g.canopies.push([t - PAIR_HALF, t + PAIR_HALF]);
+    }
+  }
+  // free stretches between the groups (0.45 m of brick kept to each group and wall end)
+  const busy = groups.map(({t, kind}) => [t - (kind === 'pair' ? PAIR_HALF : SINGLE_HALF) - 0.45, t + (kind === 'pair' ? PAIR_HALF : SINGLE_HALF) + 0.45]).sort((a, c) => a[0] - c[0]);
+  let from = 0.5;
+  for (const [a, c] of [...busy, [w.len - 0.5, w.len + 1]]) {
+    const span = a - from;
+    if (span >= 1.4) {
+      const n = Math.max(1, Math.round(span / 5.0)), p = span / n, ww = Math.min(3.3, p - 0.6);
+      // a window the openings gate puts past its wall's silhouette is left out (mozartkade w04-17 beside the garage row, at
+      // (-43.5, -45.1): the 3DBAG piece stands there to 8.8 m, the cause is not found; the photo has a 2.2 m window there)
+      const free = (s: number) => !blocked(w.cx + tan[0] * (s - w.len / 2), w.cz + tan[1] * (s - w.len / 2));
+      if (ww >= 0.9) for (let k = 0; k < n; k++) { const s = from + (k + 0.5) * p; if (!free(s)) continue; g.wins.push({s, w: ww, y: Y.g, o: {...GROUND, cols: ww > 2 ? 3 : ww > 1.4 ? 2 : 1}}); g.lintels.push([s, ww]); }
+    }
+    from = Math.max(from, c);
+  }
+  return g;
+}
+
+/** Ground windows of `groundWith` left out (x, z of the window's centre on its wall). */
+const NO_GROUND_WIN: Record<string, [number, number][]> = {'gratama-mozartkade': [[-43.48, -45.1]]};
+
 /** BAG suffixes of the one-storey garage rows (5.5-5.9 m ridges). */
 const GARAGES = new Set(['127416', '062183', '105814', '134083', '073138', '141643', '097867', '130046']);
 
@@ -64,21 +155,31 @@ const both = (b: BuildingTools, F: FR, q: V3[], c: Col) => addPolys(b, F.f, [{pt
 /** Opening centres a zoned row puts on a wall (the kit's even spacing). */
 const centres = (len: number, pitch: number) => { const n = Math.max(1, Math.round(len / pitch)), p = len / n; return {p, at: Array.from({length: n}, (_, k) => (k + 0.5) * p)}; };
 
-function brickZone(w: WallGeom, gable = false): Zone {
+function brickZone(w: WallGeom, gable = false, ground: Ground | null = null): Zone {
   const top = w.yt, gw = Math.min(2.9, centres(w.len, 4.85).p - 1.0), uw = Math.min(1.4, centres(w.len, 2.42).p - 0.9);
   const dormerFlush = !gable && top > EAVES + 1.0, dy: [number, number] = [EAVES + 0.75, Math.min(top - 0.35, EAVES + 2.0)];
   return {
     bands: [[dormerFlush ? EAVES + 0.3 : 99, C.brick], [99, C.white]],
     // the openings keep 0.5 m of brick to each end of a short wall piece (rounded corners, bays): the audit's silhouette
     rows: [
-      ...(gw >= 0.9 ? [{y: Y.g, pitch: 4.85, w: gw, o: GROUND}] : []),
+      ...(gw >= 0.9 && !ground ? [{y: Y.g, pitch: 4.85, w: gw, o: GROUND}] : []),
       ...(uw >= 0.7 ? [{y: Y.u, pitch: 2.42, w: uw, o: UP}] : []),
       ...(dormerFlush && dy[1] - dy[0] > 0.5 ? [{y: dy, pitch: 0.95, gap: 0.3, o: DORMER}] : []),
     ],
+    ...(ground ? {wins: ground.wins} : {}),
     extra: (b, F) => {
       const len = F.len;
       // white lintel over every ground light, the sill course, the boxed eaves
-      if (gw >= 0.9) for (const s of centres(len, 4.85).at) slab(b, F.f, s, Y.g[1] + 0.02, gw + 0.3, 0.2, 0.12, C.white, 0);
+      if (ground) {
+        for (const [s, ww] of ground.lintels) slab(b, F.f, s, Y.g[1] + 0.02, ww + 0.3, 0.2, 0.12, C.white, 0);
+        // the door canopies: a thin white roof 0.6 m out at 2.32 m, and the white head over the transom panes
+        for (const [t0, t1] of ground.canopies) {
+          const a = Math.max(0.02, t0), c = Math.min(len - 0.02, t1);
+          if (c - a < 0.3) continue;
+          slab(b, F.f, (a + c) / 2, 2.32, c - a, 0.12, 0.6, C.white, 0);
+          slab(b, F.f, (a + c) / 2, Y.g[1] + 0.02, c - a, 0.2, 0.12, C.white, 0);
+        }
+      } else if (gw >= 0.9) for (const s of centres(len, 4.85).at) slab(b, F.f, s, Y.g[1] + 0.02, gw + 0.3, 0.2, 0.12, C.white, 0);
       if (top > SILL + 0.5) ledgeStrip(b, F.f, len / 2, SILL - 0.08, len + 0.02, 0.12, 0.07, C.white, 0);
       if (top > EAVES - 0.4) {
         const y = gable ? EAVES + 0.05 : Math.min(top, EAVES + 0.05);
@@ -189,6 +290,20 @@ function build(b: BuildingTools, raw: Src, id: string) {
     const w = wallInfo(src as never, s as never, i);
     return w && w.stepTop !== undefined && Math.max(...s.rings[0].map(p => p[1])) > w.stepTop + 1.5 ? [key(w.cx, w.cz)] : [];
   }));
+  // pand seams on the ground-standing fronts: an end of one pand's wall touching an end of another pand's coplanar wall
+  const feetOf = src.surfaces.flatMap((s, i) => {
+    if (s.type !== 'WallSurface') return [];
+    const w = wallInfo(src as never, s as never, i);
+    if (!w || w.yb > 0.35 || w.len < 1.0) return [];
+    const e = (t: number): [number, number] => [w.f.origin[0] + w.f.tangent[0] * t, w.f.origin[1] + w.f.tangent[1] * t];
+    return [{p: src.surfacePand![i], n: w.f.n, ends: [e(0), e(w.len)]}];
+  });
+  const seams: [number, number][] = [];
+  for (const a of feetOf) for (const c of feetOf) {
+    if (a.p >= c.p || a.n[0] * c.n[0] + a.n[1] * c.n[1] < 0.95) continue;
+    for (const q of a.ends) if (c.ends.some(r => Math.hypot(r[0] - q[0], r[1] - q[1]) < 0.2)) seams.push(q);
+  }
+  const doors = doorPoints(id, raw.anchor as unknown as number[]);
   const garageAt = (x: number, z: number) => raw.nativeRings.some((r, k) => GARAGES.has(ids[k].slice(-6)) && inRing(r, x, z));
   buildHandBlock(b, {
     src, fronts: [], wall: C.brick, roof: C.tile, ledge: C.white, setbackAbove: 99, setbackColour: C.white,
@@ -196,13 +311,20 @@ function build(b: BuildingTools, raw: Src, id: string) {
     roofFor: s => (roofSlope(s) > 12 ? C.tile : C.flat),
     // the walls over the eaves (dormer fronts and cheeks) are white boarding
     // (a gable's triangle over its rebuilt rectangle also starts at the eaves, but rises more than 2.6 m: brick)
-    shellWallFor: s => { const ys = s.rings[0].map(p => p[1]), lo = Math.min(...ys); return lo > EAVES - 0.3 && Math.max(...ys) - lo < 2.6 ? C.white : undefined; },
+    // (gap round 37: only a dormer front, a flat-topped quad; the triangles and sloped-top pieces 3DBAG stands in the hips and
+    // valleys and on the dormer cheeks read as the pantile roof in the photos, so they take the roof's colour)
+    shellWallFor: s => {
+      const ys = s.rings[0].map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys);
+      if (!(lo > EAVES - 0.3 && hi - lo < 2.6)) return undefined;
+      const tops = ys.filter(y => y > lo + 0.1), feet = ys.filter(y => y <= lo + 0.1);
+      return ys.length >= 4 && feet.length >= 2 && tops.length >= 2 && hi - Math.min(...tops) < 0.15 ? C.white : C.tile;
+    },
     plain: w => w.len < 0.9 || (PLAIN_AT[id] ?? []).some(([x, z]) => segDist(x, z, w) < 0.3),
     zoned: w => {
       if (garageAt(w.cx - w.n[0] * 0.4, w.cz - w.n[1] * 0.4)) return garageZone(w);
       if (w.yb > EAVES - 0.3) return dormerZone(w);
       if (w.yb > 1.5) { const uw = Math.min(1.4, centres(w.len, 2.42).p - 0.9); return {bands: [[99, C.brick]], rows: uw >= 0.7 ? [{y: Y.u, pitch: 2.42, w: uw, o: UP}] : []}; }
-      return brickZone(w, gableKeys.has(key(w.cx, w.cz)));
+      return brickZone(w, gableKeys.has(key(w.cx, w.cz)), w.yb < 0.35 ? groundWith(w, doors, seams, (x, z) => (NO_GROUND_WIN[id] ?? []).some(([px, pz]) => Math.hypot(px - x, pz - z) < 0.6)) : null);
     },
   });
   flushFaces(b);

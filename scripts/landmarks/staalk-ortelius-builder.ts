@@ -6,6 +6,7 @@ import type {Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {dropDoubledWalls} from './leliman-tugela-builder';
+import {cantedBayOn} from './canted-bay-kit';
 import westZuid from './staalk-orteliusstraat-west-zuid-footprints.json';
 import westNoord from './staalk-orteliusstraat-west-noord-footprints.json';
 import oostZuid from './staalk-orteliusstraat-oost-zuid-footprints.json';
@@ -221,8 +222,6 @@ const SPECIAL: Partial<Record<Part, Special[]>> = {
       wins: [
         ...[2.1, 4.41, 6.75, 9.08, 11.26, 13.49, 15.69, 17.9, 20.4].flatMap(t => ROWS_JVG
           .filter(y => !(y[0] < 6 && t > 15 && t < 19)).map(y => ({c: -13.5 - t, w: t === 6.75 ? 1.36 : 1.25, y, o: two()}))),
-        // the five-light window over the shop
-        {c: -13.5 - 17.25, w: 3.6, y: [4.3, 6.1], o: WIN({cols: 5, bars: [1.3]})},
         ...[11.0, 17.55].map(t => ({c: -13.5 - t, w: 0.6, y: [14.6, 15.3] as [number, number], o: WIN({cols: 1})})),
         // the ground storey: the cafe, shop windows in the black tiled base, the doors, the shop under the canopy
         {c: -13.5 - 1.45, w: 2.6, y: [0.15, 2.6], o: shopGlass({cols: 3})},
@@ -237,6 +236,13 @@ const SPECIAL: Partial<Record<Part, Special[]>> = {
         slab(b, f, t(-13.5 - 1.5), 2.65, 3.0, 0.5, 0.3, C.white, 0);
         slab(b, f, t(-13.5 - 18.1), 2.95, 7.2, 0.14, 1.0, C.white, 0);
         slab(b, f, t(-13.5 - 18.1), 3.1, 7.2, 1.05, 0.25, C.brick, 0.45);
+        // over the shop the shallow canted oriel on the balcony (gap round 37, wall-342 pano of the round 36 sheet; it was a
+        // flat five-light window): a three-light front with top lights and a light in each cheek, white frames, a white
+        // roof board and sill, standing 0.5 m out of the wall
+        cantedBayOn(b, f, {plan: {t: t(-13.5 - 17.25), base: 3.6, front: 2.6, out: 0.5}, body: [4.15, 6.2],
+          windows: [{y0: 4.3, y1: 6.05, cols: 3, rows: 2, rowWeights: [0.3, 0.7], sideCols: 1, margin: 0.08, out: 0.02}],
+          bands: [{y: 6.2, h: 0.14, d: 0.06}, {y: 4.07, h: 0.1, d: 0.04}],
+          colours: {wall: C.white, trim: C.white, glass: C.glass, frame: C.sash}});
       }},
     {tag: 'o287-upper', line: 'o', at: -9.7, span: [115.6, 123.7], n: 'E',
       wins: [...BAY_ROWS.map(y => ({c: 117.25, w: 2.3, y, o: WIN({cols: 4, bars: [1.5]})})), ...STAIR_ROWS.map(y => ({c: 119.0, w: 1.0, y, o: WIN({cols: 2, bars: [1.2]})}))]},
@@ -247,9 +253,15 @@ const SPECIAL: Partial<Record<Part, Special[]>> = {
   'oost-noord': [
     // the head first: the kit gives a wall to the first front in reach, and the tower's line is 1.2 m from the head's
     {tag: 'jvg-oost', line: 's', at: 122.75, span: [14.7, 28.3], n: 'N',
-      wins: [...[15.6, 17.5, 19.4, 21.3, 23.2, 25.1, 27.0].flatMap(c => [[4.2, 5.7], [7.2, 8.7], [10.2, 11.7]].map(y => ({c, w: 1.05, y: y as [number, number], o: two({bars: [1.1]})}))),
-        {c: 17.2, w: 4.2, y: [0.4, 2.6], o: shopGlass({cols: 3})}, {c: 19.8, w: 1.0, y: [0.32, 2.4], o: blackDoor()},
-        {c: 24.9, w: 4.6, y: [0.4, 2.6], o: shopGlass({cols: 3})}],
+      // seven columns of uneven width (gap round 37: wall-342 pano of the round 36 sheet, each storey's window edges mapped to
+      // the wall by a line homography fitted to the model's own columns, agreeing to 0.1 m across the three storeys): a narrow
+      // one by the tower, two-lights of 1.5-1.6 m, one three-light of 2.15 m, a narrow one at the east end
+      wins: [...([[15.74, 1.1, 1], [17.41, 1.55, 2], [19.66, 2.15, 3], [21.8, 1.5, 2], [23.63, 1.6, 2], [25.5, 1.55, 2], [27.07, 1.2, 1]] as const)
+        .flatMap(([c, w, cols]) => [[4.2, 5.7], [7.2, 8.7], [10.2, 11.7]].map(y => ({c, w, y: y as [number, number], o: two({cols, bars: [1.1]})}))),
+        // the ground: a shop window, the glazed double door, a shop window, three black doors under one lintel
+        {c: 16.25, w: 2.8, y: [0.4, 2.6], o: shopGlass({cols: 3})}, {c: 19.63, w: 2.2, y: [0.32, 2.5], o: shopGlass({cols: 4})},
+        {c: 22.48, w: 2.2, y: [0.4, 2.6], o: shopGlass({cols: 2})},
+        ...[24.85, 25.75, 26.68].map(c => ({c, w: 0.8, y: [0.32, 2.4] as [number, number], o: blackDoor()}))],
       // a window or door is cut inside one band: the plinth stops under them
       bands: [{span: [14.7, 28.3], bands: [[0.3, C.band], [99, C.brick]]}]},
     {tag: 'jvg-tower', line: 's', at: 124.05, span: [10.45, 14.54], n: 'N',
