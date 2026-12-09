@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "staalkade-4-7-zwanenburgwal-272-296",
+ "pand": "0363100012178638",
+ "brief": "scripts/landmarks/staalkade-4-7-zwanenburgwal-272-296-brief.md",
+ "signature": [
+  "staalkade-6-7-stucco-base-gable",
+  "staalkade-4-balcony",
+  "zwanenburgwal-290-carriage-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-282",
+   "bearing": 282,
+   "lengthM": 21.7,
+   "centre": [
+    4.897797,
+    52.367855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03753",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-west-alley-door",
+     "kind": "other",
+     "where": "Staalkade 4 west/courtyard flank",
+     "plan": "modelled",
+     "how": "Brown brickwork with panel door over stone stoop and iron railing",
+     "approxSizeM": [
+      16.5,
+      13.5
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03753"
+    }
+   ]
+  },
+  {
+   "tag": "w02-192",
+   "bearing": 192,
+   "lengthM": 21.1,
+   "centre": [
+    4.89795,
+    52.367711
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002999_pano_0003_000053",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalkade-6-7-stucco-base-gable",
+     "kind": "crest",
+     "where": "Staalkade 6-7",
+     "plan": "modelled",
+     "how": "Two-storey white-stuccoed classical base with basement garage door and stoop under brown-brick upper stories and gable crest",
+     "approxSizeM": [
+      13.8,
+      14.2
+     ],
+     "seenIn": "TMX7316010203-002999_pano_0003_000053"
+    },
+    {
+     "id": "staalkade-4-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Staalkade 4-5",
+     "plan": "modelled",
+     "how": "White-stuccoed townhouses with projecting stone first-floor balcony, balustrade and frieze",
+     "approxSizeM": [
+      11.8,
+      17.9
+     ],
+     "seenIn": "TMX7316010203-002999_pano_0003_000053"
+    }
+   ]
+  },
+  {
+   "tag": "w03-121",
+   "bearing": 121,
+   "lengthM": 19.8,
+   "centre": [
+    4.898141,
+    52.367782
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03736",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-290-carriage-doors",
+     "kind": "other",
+     "where": "Zwanenburgwal 272-296",
+     "plan": "modelled",
+     "how": "Curved white-painted ground bay with wide dark multi-panel garage doors, transom lights, white cornice and brown-brick upper bays",
+     "approxSizeM": [
+      16.7,
+      12.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03736"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

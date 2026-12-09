@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "id": "staalstraat-14-20-groenburgwal-44-56",
+ "pand": "0363100012177778",
+ "brief": "scripts/landmarks/staalstraat-14-20-groenburgwal-44-56-brief.md",
+ "signature": [
+  "staalstraat-14-20-bell-gables",
+  "groenburgwal-44-56-carriage-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-121",
+   "bearing": 121,
+   "lengthM": 30.2,
+   "centre": [
+    4.8973465,
+    52.368101
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03756",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-44-56-canal-row",
+     "kind": "other",
+     "where": "Groenburgwal 44-56",
+     "plan": "modelled",
+     "how": "Variegated charcoal and brown-brick canal row with white cornices, stoops and white-framed shopfronts",
+     "approxSizeM": [
+      30.2,
+      13.6
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03756"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 22.1,
+   "centre": [
+    4.8972965,
+    52.3682275
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0001_000926",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-14-20-bell-gables",
+     "kind": "crest",
+     "where": "Staalstraat 14-20",
+     "plan": "modelled",
+     "how": "Twin brown-brick bell gables over tall white-framed timber shopfronts with diamond transoms and sandstone scroll trim",
+     "approxSizeM": [
+      22.1,
+      13.8
+     ],
+     "seenIn": "TMX7316010203-002310_pano_0001_000926"
+    }
+   ]
+  },
+  {
+   "tag": "w03-211",
+   "bearing": 211,
+   "lengthM": 19.6,
+   "centre": [
+    4.8970675,
+    52.3679805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03595",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gravelandse-veer-9-10-stucco",
+     "kind": "other",
+     "where": "'s-Gravelandse Veer 9-10",
+     "plan": "modelled",
+     "how": "Pale stuccoed facade with tall dark-framed studio glazing and Juliet rail",
+     "approxSizeM": [
+      11.5,
+      16.0
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03595"
+    }
+   ]
+  },
+  {
+   "tag": "w04-210",
+   "bearing": 210,
+   "lengthM": 6.2,
+   "centre": [
+    4.8971955,
+    52.3679975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03594",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-30",
+   "bearing": 30,
+   "lengthM": 6.1,
+   "centre": [
+    4.8971951,
+    52.3679975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03585",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-119",
+   "bearing": 119,
+   "lengthM": 6.1,
+   "centre": [
+    4.897213,
+    52.36796
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03753",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-44-56-carriage-gable",
+     "kind": "crest",
+     "where": "Groenburgwal 54-56",
+     "plan": "modelled",
+     "how": "Brown-brick warehouse with double dark carriage doors and central loft shutter beneath pointed gable",
+     "approxSizeM": [
+      5.8,
+      10.2
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03753"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

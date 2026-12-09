@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "id": "staalstraat-2-12-kloveniersburgwal-127",
+ "pand": "0363100012177774",
+ "brief": "scripts/landmarks/staalstraat-2-12-kloveniersburgwal-127-brief.md",
+ "signature": [
+  "staalstraat-2-cafe-staalmeesters-awning",
+  "staalstraat-4-12-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 26.5,
+   "centre": [
+    4.8967725,
+    52.3682605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03498",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-2-cafe-staalmeesters-awning",
+     "kind": "canopy",
+     "where": "Staalstraat 2 corner",
+     "plan": "modelled",
+     "how": "Charcoal-brick corner house over dark cafe shopfront with projecting canopy, white cornice and multipane windows",
+     "approxSizeM": [
+      12.0,
+      14.5
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03498"
+    },
+    {
+     "id": "staalstraat-4-12-shopfronts",
+     "kind": "other",
+     "where": "Staalstraat 4-12",
+     "plan": "modelled",
+     "how": "Variegated brown and red-brown brick canal townhouses over white-framed shopfronts with cornices and hoist beams",
+     "approxSizeM": [
+      26.0,
+      14.5
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03498"
+    }
+   ]
+  },
+  {
+   "tag": "w02-211",
+   "bearing": 211,
+   "lengthM": 18.1,
+   "centre": [
+    4.8966525,
+    52.3681845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03474",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kloveniersburgwal-129-white-cornice",
+     "kind": "other",
+     "where": "Kloveniersburgwal 127-129 south",
+     "plan": "modelled",
+     "how": "Cream stuccoed corner shopfront base with projecting cream awnings under dark-brick upper facade",
+     "approxSizeM": [
+      18.1,
+      12.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03474"
+    }
+   ]
+  },
+  {
+   "tag": "w03-105",
+   "bearing": 105,
+   "lengthM": 17.7,
+   "centre": [
+    4.8969325,
+    52.368171
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03586",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-31",
+   "bearing": 31,
+   "lengthM": 13.1,
+   "centre": [
+    4.89662,
+    52.368196
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03496",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-299",
+   "bearing": 299,
+   "lengthM": 6.4,
+   "centre": [
+    4.8965145,
+    52.368201
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03481",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-298",
+   "bearing": 298,
+   "lengthM": 5.9,
+   "centre": [
+    4.8965585,
+    52.3682495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03482",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-32",
+   "bearing": 32,
+   "lengthM": 5,
+   "centre": [
+    4.8967145,
+    52.368135
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002546_pano_0000_000107",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

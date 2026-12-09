@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "id": "groenburgwal-1-23-raamgracht-58-74",
+ "pand": "0363100012171558",
+ "brief": "scripts/landmarks/groenburgwal-1-23-raamgracht-58-74-brief.md",
+ "signature": [
+  "groenburgwal-7-11-arched-portals",
+  "raamgracht-58-carriage-arch",
+  "groenburgwal-21-23-spout-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 33.1,
+   "centre": [
+    4.899452,
+    52.369388
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03698",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-2-6-arched-entry",
+     "kind": "other",
+     "where": "Verversstraat 2-6",
+     "plan": "modelled",
+     "how": "Arched ground doorway surround with ribbon/sash upper bays and stone stucco finish",
+     "approxSizeM": [
+      15.2,
+      12.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03698"
+    }
+   ]
+  },
+  {
+   "tag": "w02-18",
+   "bearing": 18,
+   "lengthM": 30.4,
+   "centre": [
+    4.8993715,
+    52.3695615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00057",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raamgracht-58-carriage-arch",
+     "kind": "other",
+     "where": "Raamgracht 58-74",
+     "plan": "modelled",
+     "how": "White-stuccoed factory/apartment row with arched walnut carriage portals, 6-pane sashes, oculus and cornices",
+     "approxSizeM": [
+      30.4,
+      16.0
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00057"
+    }
+   ]
+  },
+  {
+   "tag": "w03-301",
+   "bearing": 301,
+   "lengthM": 30.2,
+   "centre": [
+    4.8989735,
+    52.3694015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03550",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-7-11-arched-portals",
+     "kind": "other",
+     "where": "Groenburgwal 7-15",
+     "plan": "modelled",
+     "how": "1973 slate-grey apartment block with arched stone ground portals, first-floor ribbon bays and Juliet balcony rails",
+     "approxSizeM": [
+      29.0,
+      20.0
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03550"
+    }
+   ]
+  },
+  {
+   "tag": "w04-209",
+   "bearing": 209,
+   "lengthM": 15.2,
+   "centre": [
+    4.89896,
+    52.369251
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00017",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-23-south-flank",
+     "kind": "other",
+     "where": "Groenburgwal 23 south flank",
+     "plan": "modelled",
+     "how": "Brown brick alley wall with multipane sashes and stone sills",
+     "approxSizeM": [
+      15.2,
+      12.7
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00017"
+    }
+   ]
+  },
+  {
+   "tag": "w05-121",
+   "bearing": 121,
+   "lengthM": 13.6,
+   "centre": [
+    4.8991092,
+    52.3692704
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0001_000811",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-carriage-door",
+     "kind": "other",
+     "where": "Verversstraat rear bays",
+     "plan": "modelled",
+     "how": "Red double carriage doors in white-framed ground bay",
+     "approxSizeM": [
+      13.6,
+      12.0
+     ],
+     "seenIn": "TMX7316010203-002310_pano_0001_000811"
+    }
+   ]
+  },
+  {
+   "tag": "w06-299",
+   "bearing": 299,
+   "lengthM": 10.4,
+   "centre": [
+    4.899123,
+    52.369562
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03546",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-21-23-spout-gables",
+     "kind": "crest",
+     "where": "Groenburgwal 17-23",
+     "plan": "modelled",
+     "how": "Brown and red-brown brick canal houses with white timber shopfronts, multipane sashes, spout gable trim and hoist beam",
+     "approxSizeM": [
+      22.5,
+      13.0
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03546"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

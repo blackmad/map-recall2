@@ -1,0 +1,29 @@
+{
+ "id": "kloveniersburgwal-131-143-s-gravelandse-veer-1-8",
+ "name": "Kloveniersburgwal 131-143 & 's-Gravelandse Veer 1-8",
+ "heightMetres": 22.5,
+ "bagYear": 1744,
+ "galleryView": {
+  "yawDeg": 230,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674437",
+  "red": "#7d4434",
+  "greyBrick": "#34373c",
+  "stone": "#dfd8c7",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#423026",
+  "ochre": "#9e6244",
+  "slate": "#3d4045",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012177818, 0363100012177819, 0363100012177790, 0363100012177825, 0363100012177789, 0363100012177785, 0363100012177784, 0363100012177788, 0363100012177786, 0363100012177787, 0363100012177791, 0363100012177792; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kloveniersburgwal-131-143-s-gravelandse-veer-1-8-brief.md & kloveniersburgwal-131-143-s-gravelandse-veer-1-8-inventory.json.",
+ "attribution": {
+  "title": "Kloveniersburgwal 131-143 & 's-Gravelandse Veer 1-8",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

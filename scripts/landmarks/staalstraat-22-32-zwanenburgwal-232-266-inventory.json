@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "id": "staalstraat-22-32-zwanenburgwal-232-266",
+ "pand": "0363100012178627",
+ "brief": "scripts/landmarks/staalstraat-22-32-zwanenburgwal-232-266-brief.md",
+ "signature": [
+  "zwanenburgwal-232-pero-canopy-balconies",
+  "staalstraat-22-32-canal-row",
+  "staalstraat-south-frenzi-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-124",
+   "bearing": 124,
+   "lengthM": 28.4,
+   "centre": [
+    4.898431,
+    52.36829
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03738",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-232-pero-canopy-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Zwanenburgwal 232-266",
+     "plan": "modelled",
+     "how": "Curved brown-brick 4-storey canal block with projecting first-floor balconies, dark shopfront and PERO canopy",
+     "approxSizeM": [
+      32.9,
+      16.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03738"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 19.6,
+   "centre": [
+    4.898313,
+    52.368115
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002999_pano_0001_000105",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-22-32-canal-row",
+     "kind": "crest",
+     "where": "Staalstraat 22-32",
+     "plan": "modelled",
+     "how": "Variegated brown, red and dark charcoal brick canal houses over shopfront bases, white cornices and gables",
+     "approxSizeM": [
+      48.1,
+      14.4
+     ],
+     "seenIn": "TMX7316010203-002999_pano_0001_000105"
+    }
+   ]
+  },
+  {
+   "tag": "w03-7",
+   "bearing": 7,
+   "lengthM": 23.2,
+   "centre": [
+    4.897996,
+    52.36814
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002999_pano_0001_000108",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-219",
+   "bearing": 219,
+   "lengthM": 18.7,
+   "centre": [
+    4.898359,
+    52.36835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03734",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-south-frenzi-shopfronts",
+     "kind": "balcony-ironwork",
+     "where": "Zwanenburgwal 260-266 south return",
+     "plan": "modelled",
+     "how": "White shopfront bases with projecting stone balconies, dark FRENZI canopy and brown-brick upper stories",
+     "approxSizeM": [
+      18.7,
+      12.6
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03734"
+    }
+   ]
+  },
+  {
+   "tag": "w05-39",
+   "bearing": 39,
+   "lengthM": 18.5,
+   "centre": [
+    4.898019,
+    52.368287
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03734",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-125",
+   "bearing": 125,
+   "lengthM": 8.4,
+   "centre": [
+    4.898448,
+    52.368265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03738",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-225",
+   "bearing": 225,
+   "lengthM": 9.9,
+   "centre": [
+    4.89811,
+    52.368232
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03734",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-42",
+   "bearing": 42,
+   "lengthM": 9.6,
+   "centre": [
+    4.898127,
+    52.368216
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03734",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-299",
+   "bearing": 299,
+   "lengthM": 4.5,
+   "centre": [
+    4.897782,
+    52.368112
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03756",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ]
+}

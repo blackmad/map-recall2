@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "verversstraat-36-38",
+ "pand": "0363100012178368",
+ "brief": "scripts/landmarks/verversstraat-36-38-brief.md",
+ "signature": [
+  "verversstraat-36-38-shopfront",
+  "verversstraat-36-brick-atelier"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 8.9,
+   "centre": [
+    4.898276,
+    52.368371
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03726",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-36-38-shopfront",
+     "kind": "canopy",
+     "where": "Verversstraat 36-38 street front",
+     "plan": "modelled",
+     "how": "Pale stuccoed corner shopfront with dark cafe awning, wide storefront windows and horizontal upper ribbon glazing",
+     "approxSizeM": [
+      8.9,
+      9.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03726"
+    }
+   ]
+  },
+  {
+   "tag": "w02-31",
+   "bearing": 31,
+   "lengthM": 7.9,
+   "centre": [
+    4.898268,
+    52.368419
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00006",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-36-brick-atelier",
+     "kind": "other",
+     "where": "Verversstraat 36 north alley wall",
+     "plan": "modelled",
+     "how": "Brown brickwork with tall dark-framed ground atelier bays and white upper sashes with Juliet rail",
+     "approxSizeM": [
+      7.9,
+      10.0
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00006"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "staalstraat-11",
+ "pand": "0363100012178445",
+ "brief": "scripts/landmarks/staalstraat-11-brief.md",
+ "signature": [
+  "staalstraat-11-white-oriel",
+  "staalstraat-11-stucco-base"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 7.4,
+   "centre": [
+    4.8979964,
+    52.3682405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03757",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-11-white-oriel",
+     "kind": "other",
+     "where": "Staalstraat 11 south front",
+     "plan": "modelled",
+     "how": "Projecting white timber bracketed first-floor oriel (erker) over glazed entry",
+     "approxSizeM": [
+      2.4,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03757"
+    }
+   ]
+  },
+  {
+   "tag": "w02-300",
+   "bearing": 300,
+   "lengthM": 5.6,
+   "centre": [
+    4.8979325,
+    52.3682825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03578",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-11-stucco-base",
+     "kind": "other",
+     "where": "Staalstraat 11 west corner facade",
+     "plan": "modelled",
+     "how": "Two-storey white-stuccoed classical shopfront/entresol base under brown-brick upper stories and slate mansard",
+     "approxSizeM": [
+      5.6,
+      16.6
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03578"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

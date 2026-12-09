@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "groenburgwal-25-43-verversstraat-16-34",
+ "pand": "0363100012178893",
+ "brief": "scripts/landmarks/groenburgwal-25-43-verversstraat-16-34-brief.md",
+ "signature": [
+  "groenburgwal-25-warehouse-loft",
+  "groenburgwal-33-spout-gable",
+  "groenburgwal-41-south-stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-124",
+   "bearing": 124,
+   "lengthM": 31.4,
+   "centre": [
+    4.8989076,
+    52.368897
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03711",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-16-34-row",
+     "kind": "other",
+     "where": "Verversstraat 16-34",
+     "plan": "modelled",
+     "how": "Variegated cream stucco and brown-brick Verversstraat rear/street facades with white window frames and cornices",
+     "approxSizeM": [
+      31.4,
+      12.3
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03711"
+    }
+   ]
+  },
+  {
+   "tag": "w02-210",
+   "bearing": 210,
+   "lengthM": 22.8,
+   "centre": [
+    4.898634,
+    52.3688315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00007",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-41-south-stoops",
+     "kind": "other",
+     "where": "Groenburgwal 41-43 south alley",
+     "plan": "modelled",
+     "how": "Brown-brick 1918 facade over grey souterrain plinth, twin stone stoops with iron handrails, white sashes and stone plaque",
+     "approxSizeM": [
+      13.6,
+      17.8
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00007"
+    }
+   ]
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 22.8,
+   "centre": [
+    4.898572,
+    52.368972
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03561",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-25-warehouse-loft",
+     "kind": "crest",
+     "where": "Groenburgwal 25",
+     "plan": "modelled",
+     "how": "1711 brown-brick warehouse with double dark-framed ground doors, central stacked loft shutters and pointed gable",
+     "approxSizeM": [
+      5.7,
+      13.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03561"
+    },
+    {
+     "id": "groenburgwal-33-spout-gable",
+     "kind": "crest",
+     "where": "Groenburgwal 29-39",
+     "plan": "modelled",
+     "how": "Canal houses with sandstone lintels/speklagen, tall central white-framed loft bay, white shopfront base and spout gable",
+     "approxSizeM": [
+      34.0,
+      17.2
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03561"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
