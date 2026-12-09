@@ -12115,6 +12115,21 @@
       "updatedAt": "2026-12-09T20:23:58.485Z",
       "version": "c956a561f03a4318",
       "dateSource": "asset-update"
+    },
+    "driekoningenstraat-1-17": {
+      "updatedAt": "2026-12-09T22:53:29.518Z",
+      "version": "71c4948360ca57bc",
+      "dateSource": "asset-update"
+    },
+    "driekoningenstraat-1-17.lod1": {
+      "updatedAt": "2026-12-09T22:55:13.392Z",
+      "version": "99abbed3bf69155f",
+      "dateSource": "asset-update"
+    },
+    "driekoningenstraat-1-17.lod2": {
+      "updatedAt": "2026-12-09T22:55:13.740Z",
+      "version": "509c5ab01312fa68",
+      "dateSource": "asset-update"
     }
   }
 }

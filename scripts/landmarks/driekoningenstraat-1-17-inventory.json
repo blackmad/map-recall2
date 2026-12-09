@@ -1,0 +1,559 @@
+{
+ "schemaVersion": 1,
+ "id": "driekoningenstraat-1-17",
+ "pand": "0363100012167633",
+ "brief": "scripts/landmarks/driekoningenstraat-1-17-brief.md",
+ "signature": [
+  "s210-triglyph-cornice",
+  "dk15-bell-gable",
+  "s212-neck-top",
+  "h201-erker",
+  "dk7-dormers",
+  "dk1-point-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-192",
+   "bearing": 192,
+   "lengthM": 38.3,
+   "centre": [
+    4.88833,
+    52.373738
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001050_pano_0000_000075",
+   "capturedAt": "2019-01-11",
+   "checked": true,
+   "items": [],
+   "note": "Singel 214's blank side wall on the alley to the south; the brief's crop shows the neighbouring office, not this wall"
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 24,
+   "centre": [
+    4.8884499,
+    52.373771
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01417",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk7-dormers",
+     "kind": "window-shape",
+     "where": "Driekoningenstraat 7: two carved dormers in the transverse roof (register 920: dwars dak met gesneden dakkapellen)",
+     "approxSizeM": [
+      1.6,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000029",
+     "how": "white strip dormers with a curved crest solid; the carving not drawn"
+    },
+    {
+     "id": "dk7-cornice-consoles",
+     "kind": "other",
+     "where": "Driekoningenstraat 7: white eaves cornice on six consoles over the five-window front",
+     "approxSizeM": [
+      9.0,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000029",
+     "how": "cornice band and console blocks"
+    },
+    {
+     "id": "dk7-carriage-arch",
+     "kind": "window-shape",
+     "where": "Driekoningenstraat 7: segment-arched carriage doorway, the arched three-light ground-floor window and the side door",
+     "approxSizeM": [
+      3.0,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00008",
+     "how": "segmental heads on the openings"
+    },
+    {
+     "id": "dk11-pui",
+     "kind": "other",
+     "where": "Driekoningenstraat 11: wooden shopfront with the arched carriage door (register 921: houten pui)",
+     "approxSizeM": [
+      4.5,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00008",
+     "how": "white posts and cornice, the doors as openings with a segmental head"
+    },
+    {
+     "id": "dk11-point-gable",
+     "kind": "other",
+     "where": "Driekoningenstraat 11: point gable with gable windows and hoist beam",
+     "approxSizeM": [
+      4.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002360_pano_0005_000029",
+     "how": "houseShells across roof (the front wall rises to the apex), windows, hoist beam"
+    },
+    {
+     "id": "dk13-pui",
+     "kind": "other",
+     "where": "Driekoningenstraat 13: carved wooden shopfront, pilasters and fascia (register 922: houten pui tweede helft negentiende eeuw)",
+     "approxSizeM": [
+      4.5,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00006",
+     "how": "white pilaster blocks and fascia band; carving not drawn"
+    },
+    {
+     "id": "dk13-cornice",
+     "kind": "other",
+     "where": "Driekoningenstraat 13: straight cornice (rechte lijst)",
+     "approxSizeM": [
+      4.5,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002360_pano_0005_000032",
+     "how": "two-step cornice band"
+    },
+    {
+     "id": "dk15-bell-gable",
+     "kind": "other",
+     "where": "Driekoningenstraat 15: bell gable with its crown and gable window (register 923: klokgevel)",
+     "approxSizeM": [
+      4.2,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000032",
+     "how": "neck-gable kit with a segmental crown stands in for the bell outline (no bell component); window and hoist beam"
+    },
+    {
+     "id": "dk15-door-case",
+     "kind": "window-shape",
+     "where": "Driekoningenstraat 15: tall white door case with a transom light over the stoop, the tall twenty-pane window beside it",
+     "approxSizeM": [
+      3.2,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00006",
+     "how": "openings with bars, white surround, stone stoop"
+    },
+    {
+     "id": "h201-rustica",
+     "kind": "other",
+     "where": "Driekoningenstraat 17 / Herengracht 201: rusticated natural-stone ground storey with barred windows (register 518342)",
+     "approxSizeM": [
+      17.0,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000034",
+     "how": "grey stone band with sunk joints every 0.55 m, cordon; window bars drawn as dark backs"
+    },
+    {
+     "id": "h201-cornice",
+     "kind": "other",
+     "where": "201: deep bracketed eaves cornice",
+     "approxSizeM": [
+      17.0,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000034",
+     "how": "console row under a projecting cornice band"
+    },
+    {
+     "id": "h201-dormers",
+     "kind": "other",
+     "where": "201: two dormers on the north roof slope with stone pointed gables and finials",
+     "approxSizeM": [
+      2.0,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000034",
+     "how": "brick box with a dark window and a pointed stone gable solid"
+    },
+    {
+     "id": "h201-chimneys",
+     "kind": "other",
+     "where": "201: brick chimneys at the corners of the truncated hipped roof",
+     "approxSizeM": [
+      1.0,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002988_pano_0024_000219",
+     "how": "four brick boxes at the deck corners"
+    },
+    {
+     "id": "lamps",
+     "kind": "lamp",
+     "where": "wall lamps by the doors of 15 and 7",
+     "approxSizeM": [
+      0.3,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00006",
+     "skip": {
+      "reason": "too-small",
+      "note": "30 cm lanterns"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-11",
+   "bearing": 11,
+   "lengthM": 17.9,
+   "centre": [
+    4.88818,
+    52.373911
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002936_pano_0004_000019",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "s210-triglyph-cornice",
+     "kind": "other",
+     "where": "Singel 210: the triglyph frieze and cornice wrapping round from the Singel onto the Driekoningenstraat (register 5322: omlopende triglyfenlijst)",
+     "approxSizeM": [
+      20.0,
+      1.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002360_pano_0005_000023",
+     "how": "frieze band with triglyph blocks every 0.9-1.0 m and a projecting cornice; the Singel block stands 1.8 m higher for its first 3.3 m"
+    },
+    {
+     "id": "s210-anchors",
+     "kind": "other",
+     "where": "Singel 210: rows of wall anchors on the warehouse side",
+     "approxSizeM": [
+      0.1,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00014",
+     "how": "dark bars at four levels between the axes"
+    },
+    {
+     "id": "s210-loading-windows",
+     "kind": "window-shape",
+     "where": "Singel 210: broad loading windows on the upper floors, small windows below, the stoop and barred ground windows",
+     "approxSizeM": [
+      1.5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00014",
+     "how": "openings"
+    },
+    {
+     "id": "dk1-point-gable",
+     "kind": "other",
+     "where": "Driekoningenstraat 1F-G: point gable with gable window and hoist beam (register 917: latere punttop)",
+     "approxSizeM": [
+      4.6,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002360_pano_0005_000026",
+     "how": "across roof, window, beam"
+    },
+    {
+     "id": "dk1-stoop",
+     "kind": "other",
+     "where": "Driekoningenstraat 1F-G: stoop with white door case",
+     "approxSizeM": [
+      3.0,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00011",
+     "how": "stone block on BAG's 0.93 m jut, white jambs and lintel; railing not drawn"
+    },
+    {
+     "id": "dk3-pui",
+     "kind": "other",
+     "where": "Driekoningenstraat 3: 18th-century wooden shopfront (register 918: houten pui)",
+     "approxSizeM": [
+      4.0,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00011",
+     "how": "white posts and cornice, doors as openings"
+    },
+    {
+     "id": "dk5-pui",
+     "kind": "other",
+     "where": "Driekoningenstraat 5: early 19th-century wooden shopfront (register 919)",
+     "approxSizeM": [
+      4.9,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120_0926_Track13_Sphere_00011",
+     "how": "white pilasters and cornice, three doors"
+    },
+    {
+     "id": "dk3-dk5-gables",
+     "kind": "other",
+     "where": "Driekoningenstraat 3 and 5: point tops with gable windows and hoist beams",
+     "approxSizeM": [
+      4.5,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002360_pano_0005_000026",
+     "how": "across roofs"
+    }
+   ]
+  },
+  {
+   "tag": "w04-281",
+   "bearing": 281,
+   "lengthM": 11.7,
+   "centre": [
+    4.8880355,
+    52.3738745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00747",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h201-erker",
+     "kind": "window-shape",
+     "where": "Herengracht 201: the broad erker of the main floor on four stone consoles (register 518342)",
+     "approxSizeM": [
+      9.4,
+      4.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002988_pano_0024_000219",
+     "how": "stone sill panel, mullions and head band 0.65 m proud, recessed glass with transoms, four console blocks"
+    },
+    {
+     "id": "h201-her-stoop",
+     "kind": "other",
+     "where": "Herengracht 201: small stoop to the double panelled door",
+     "approxSizeM": [
+      2.2,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002988_pano_0024_000219",
+     "how": "stone block"
+    },
+    {
+     "id": "h201-her-dormers",
+     "kind": "other",
+     "where": "Herengracht 201: two dormers on the west roof slope with stone pointed gables",
+     "approxSizeM": [
+      1.8,
+      2.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002988_pano_0024_000219",
+     "how": "as on the north slope"
+    },
+    {
+     "id": "h201-pilasters",
+     "kind": "other",
+     "where": "Herengracht 201: stone pilasters and lintels between the upper windows",
+     "approxSizeM": [
+      0.55,
+      6.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002988_pano_0024_000219",
+     "how": "stone strips and lintel blocks"
+    }
+   ]
+  },
+  {
+   "tag": "w05-101",
+   "bearing": 101,
+   "lengthM": 9.2,
+   "centre": [
+    4.8882965,
+    52.3738555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01421",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "s212-neck-top",
+     "kind": "other",
+     "where": "Singel 212: sandstone top in the form of a neck with its window and pediment (register 5323)",
+     "approxSizeM": [
+      5.6,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002045_pano_0001_002029",
+     "how": "neck-gable kit in stone, triangular crown, a framed dark window"
+    },
+    {
+     "id": "s212-door-surround",
+     "kind": "window-shape",
+     "where": "Singel 212: the round-headed door in its carved stone surround",
+     "approxSizeM": [
+      1.35,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001444",
+     "how": "opening with a segmental head in a stone panel; carving not drawn"
+    },
+    {
+     "id": "s214-entablature",
+     "kind": "other",
+     "where": "Singel 214: classical entablature with four baroque console volutes (register 206041)",
+     "approxSizeM": [
+      5.5,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001444",
+     "how": "frieze band, cornice, four console blocks"
+    },
+    {
+     "id": "s214-balustrade",
+     "kind": "balcony-ironwork",
+     "where": "Singel 214: balustrade along the roof edge either side of the dormer",
+     "approxSizeM": [
+      5.3,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001444",
+     "how": "two rails and baluster blocks"
+    },
+    {
+     "id": "s214-dormer",
+     "kind": "window-shape",
+     "where": "Singel 214: wooden dormer with a segment-headed window, flanking lisenes, cornice and hoist beam (register 206041)",
+     "approxSizeM": [
+      1.7,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001444",
+     "how": "strip dormer, segmental window head, a low pediment and the beam"
+    },
+    {
+     "id": "s214-entrances",
+     "kind": "window-shape",
+     "where": "Singel 214: hardstone ground storey with three segment-headed entrances (register 206041)",
+     "approxSizeM": [
+      5.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002947_pano_0000_000226",
+     "how": "grey band, three openings with segmental heads"
+    }
+   ]
+  },
+  {
+   "tag": "w06-103",
+   "bearing": 103,
+   "lengthM": 5.5,
+   "centre": [
+    4.888614,
+    52.373726
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002947_pano_0000_000198",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "s210-loading-column",
+     "kind": "window-shape",
+     "where": "Singel 210: the central loading column between two window axes with stone lintels",
+     "approxSizeM": [
+      1.6,
+      13.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001444",
+     "how": "dark-framed openings with stone lintel blocks"
+    },
+    {
+     "id": "s210-canopy",
+     "kind": "canopy",
+     "where": "Singel 210: white canopy over the blocked ground storey with its two arched doorways",
+     "approxSizeM": [
+      5.9,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002947_pano_0000_000226",
+     "how": "awning slab; arched doorways with segmental heads in the grey stone storey"
+    }
+   ]
+  },
+  {
+   "tag": "w07-281",
+   "bearing": 281,
+   "lengthM": 5,
+   "centre": [
+    4.8880619,
+    52.3737958
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track13_Sphere_00003",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [],
+   "note": "short return or rear wall, plain brick"
+  },
+  {
+   "tag": "w08-191",
+   "bearing": 191,
+   "lengthM": 4,
+   "centre": [
+    4.8882551,
+    52.3738185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "short return or rear wall, plain brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Monument registers (Gemeente Amsterdam monumenten, RCE)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/",
+   "licence": "CC0"
+  }
+ ]
+}
