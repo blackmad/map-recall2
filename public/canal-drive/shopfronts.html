@@ -180,7 +180,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (renderer) return true;
     const THREE = window.CanalRecallThree?.THREE || window.THREE;
     if (!THREE) return false;
-    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
+    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(cv.clientWidth || 820, cv.clientHeight || 380, false);
     scene = new THREE.Scene();
@@ -316,10 +316,10 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     const id = String(active.id || '').toLowerCase();
     // Brand-accurate fascia overrides calibrated directly against real 2025 Amsterdam streetfront photos!
     const brandHex = {
-      febo: '#1a1a1c', intertoys: '#1652a8', 'intertoys-xl': '#1652a8',
+      febo: '#d62026', intertoys: '#1652a8', 'intertoys-xl': '#1652a8',
       gollem: '#1b3526', 'the-doner-company': '#b83220', 'het-zwarte-fietsenplan': '#1a1a1c',
-      'bagels-and-beans': '#2e2a26', 'albert-heijn': '#009fe3', ah: '#009fe3',
-      kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#1c1c1e', dirk: '#26282c',
+      'bagels-and-beans': '#2e2a26', 'albert-heijn': '#1c2026', ah: '#1c2026',
+      kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613',
       stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', 'gall-and-gall': '#1c1c1e',
       mcdonalds: '#4a3422', wakuli: '#f4d218', keurslager: '#142c64', duck: '#f6c915',
       'beter-bed': '#163d7a',
@@ -329,7 +329,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       benu: '#f4f6f4', 'new-york-pizza': '#1e5c38', 'domino-s': '#1e2226',
       'de-pizzabakkers': '#3a3e42', 'coffee-company': '#262422',
       // Batch 3 (calibrated against 2025 Amsterdam street panoramas)
-      cafecito: '#e4e0cc', 'holland-and-barrett': '#1d5e3a', subway: '#222426',
+      cafecito: '#e4e0cc', 'holland-and-barrett': '#1d5e3a', subway: '#1d4d2e',
       'service-apotheek': '#f4f6f8', bbrood: '#2a3a2c', sla: '#f4f4f0',
       ekoplaza: '#f2f0ec', praxis: '#3a3e42', 'spar-city': '#007a3d',
       blokker: '#f06418', aldi: '#003c7e', 'pizza-beppe': '#262422',
@@ -343,8 +343,8 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       'burger-king': '#f5ebdc', kinki: '#e02878', kwantum: '#e86418',
       zuivelhoeve: '#222224', 'henri-willig': '#1a241e', 'wok-to-walk': '#e82c78',
       'simon-levelt': '#3a2418', 'vlaamsch-broodhuis': '#6e1e26', 'amsterdam-cheese-company': '#f2ece0',
-    }[id] || { febo: '#1a1a1c', duck: '#f6c915', doner: '#b83220', ah: '#009fe3', kruidvat: '#d61f26', etos: '#1e1e20', jumbo: '#1c1c1e', dirk: '#26282c', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c' }[active.template];
-    const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'new-york-pizza', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'blokker', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'salsa-shop', 'simon-meijssen', 'grapedistrict', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'anne-and-max', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'wok-to-walk', 'simon-levelt', 'vlaamsch-broodhuis', 'amsterdam-cheese-company']);
+    }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
+    const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'jumbo', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'new-york-pizza', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'blokker', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'salsa-shop', 'simon-meijssen', 'grapedistrict', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'anne-and-max', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'wok-to-walk', 'simon-levelt', 'vlaamsch-broodhuis', 'amsterdam-cheese-company']);
 
     const genFascias = ['#1e3828', '#222836', '#5e2028', '#f2ece0', '#3a2c24', '#8c3c24', '#263848', '#2a2a2c'];
     const isGenericVar = active.kind !== 'chain' && !brandHex && variant > 0;
@@ -363,10 +363,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       fctx.fillStyle = isLight ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.14)';
       fctx.fillRect(0, 0, cw, 4);
       fctx.fillRect(0, ch - 4, cw, 4);
-      if (id === 'febo' || active.template === 'febo') {
-        fctx.fillStyle = '#1a1a1c';
-        fctx.fillRect(0, 0, cw, ch);
-      } else if (id === 'mcdonalds' || active.template === 'mcdonalds') {
+      if (id === 'mcdonalds' || active.template === 'mcdonalds') {
         // Real Amsterdam McDonald's horizontal warm timber-slat fascia!
         fctx.fillStyle = '#3a2818'; fctx.fillRect(0, 0, cw, ch);
         fctx.fillStyle = '#7c5632';
@@ -403,12 +400,37 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       }
       fctx.textAlign = 'center';
       fctx.textBaseline = 'middle';
-      if (id === 'febo' || active.template === 'febo' || id === 'lidl') {
+      if (id === 'ah' || id === 'albert-heijn') {
+        const fs = Math.round(ch * 0.62);
+        fctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        const tw = fctx.measureText('Albert Heijn').width;
+        const badgeS = Math.round(ch * 0.72);
+        const totalW = badgeS + 20 + tw;
+        const bx = (cw - totalW) / 2, by = (ch - badgeS) / 2;
+        fctx.fillStyle = '#009fe3';
+        fctx.beginPath();
+        fctx.moveTo(bx + badgeS * 0.5, by);
+        fctx.lineTo(bx + badgeS, by + badgeS * 0.34);
+        fctx.lineTo(bx + badgeS * 0.9, by + badgeS);
+        fctx.lineTo(bx + badgeS * 0.1, by + badgeS);
+        fctx.lineTo(bx, by + badgeS * 0.34);
+        fctx.closePath();
+        fctx.fill();
+        fctx.fillStyle = '#ffffff';
+        fctx.font = `900 ${Math.round(badgeS * 0.54)}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        fctx.fillText('ah', bx + badgeS * 0.5, by + badgeS * 0.58);
+        fctx.fillStyle = '#009fe3';
+        fctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+        fctx.textAlign = 'left';
+        fctx.fillText('Albert Heijn', bx + badgeS + 20, ch / 2 + 2);
+        return;
+      }
+      if (id === 'lidl') {
         fctx.strokeStyle = '#d62026'; fctx.lineWidth = 10; fctx.strokeText(label, cw / 2, ch / 2 + 1);
         fctx.fillStyle = '#f8d020'; fctx.fillText(label, cw / 2, ch / 2 + 1);
         return;
       }
-      fctx.fillStyle = overrideInk || (id === 'wakuli' ? '#1254c8' : (id === 'ah' || id === 'albert-heijn') ? '#ffffff' : id === 'zeeman' ? '#1246a8' : id === 'new-york-pizza' ? '#ffffff' : id === 'ijscuypje' ? '#1c4ea0' : id === 'dirk' ? '#e02424' : id === 'mcdonalds' ? '#ffffff' : id === 'beter-bed' ? '#ff8c1a' : id === 'burger-king' ? '#d62300' : id === 'cafecito' || id === 'amsterdam-cheese-company' ? '#241e1a' : id === 'bbrood' || id === 'rituals' || id === 'simon-meijssen' || id === 'grapedistrict' || id === 'henri-willig' || id === 'simon-levelt' ? '#e8b848' : id === 'service-apotheek' ? '#16529c' : id === 'praxis' ? '#f4c818' : id === 'vanharen' ? '#f06418' : id === 'joe-and-the-juice' ? '#f4a8be' : id === 'blokker' || id === 'spar-city' || id === 'leen-bakker' || id === 'jysk' || id === 'odido' || id === 'loetje' || id === 'starbucks' || id === 'salsa-shop' || id === 'kinki' || id === 'kwantum' || id === 'zuivelhoeve' || id === 'wok-to-walk' || id === 'anne-and-max' || id === 'episode' || id === 'vlaamsch-broodhuis' ? '#ffffff' : id === 'aldi' ? '#ff9418' : ink);
+      fctx.fillStyle = overrideInk || (id === 'wakuli' ? '#1254c8' : id === 'action' ? '#0a58a8' : id === 'etos' ? '#0b4f9c' : (id === 'ah' || id === 'albert-heijn' || id === 'febo' || active.template === 'febo' || id === 'subway') ? '#ffffff' : id === 'zeeman' ? '#1246a8' : id === 'new-york-pizza' ? '#ffffff' : id === 'ijscuypje' ? '#1c4ea0' : id === 'dirk' ? '#ffffff' : id === 'mcdonalds' ? '#ffffff' : id === 'beter-bed' ? '#ff8c1a' : id === 'burger-king' ? '#d62300' : id === 'cafecito' || id === 'amsterdam-cheese-company' ? '#241e1a' : id === 'bbrood' || id === 'rituals' || id === 'simon-meijssen' || id === 'grapedistrict' || id === 'henri-willig' || id === 'simon-levelt' ? '#e8b848' : id === 'service-apotheek' ? '#16529c' : id === 'praxis' ? '#f4c818' : id === 'vanharen' ? '#f06418' : id === 'joe-and-the-juice' ? '#f4a8be' : id === 'blokker' || id === 'spar-city' || id === 'leen-bakker' || id === 'jysk' || id === 'odido' || id === 'loetje' || id === 'starbucks' || id === 'salsa-shop' || id === 'kinki' || id === 'kwantum' || id === 'zuivelhoeve' || id === 'wok-to-walk' || id === 'anne-and-max' || id === 'episode' || id === 'vlaamsch-broodhuis' ? '#ffffff' : id === 'aldi' ? '#ff9418' : ink);
       fctx.fillText(label, cw / 2, ch / 2 + 1);
     };
 
@@ -640,6 +662,48 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     return tex;
   }
 
+  /** Procedural vinyl album cover art (jazz geometric, sunburst, synth grid, indie print). */
+  function makeAlbumCoverTex(THREE, style = 0) {
+    const c = document.createElement('canvas'); c.width = 96; c.height = 96;
+    const g = c.getContext('2d');
+    const s = ((style | 0) % 4 + 4) % 4;
+    if (s === 0) {
+      g.fillStyle = '#1c3a5c'; g.fillRect(0, 0, 96, 96);
+      g.fillStyle = '#f0a830'; g.beginPath(); g.arc(48, 52, 26, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f6efe0'; g.fillRect(10, 12, 76, 10);
+    } else if (s === 1) {
+      g.fillStyle = '#c83828'; g.fillRect(0, 0, 96, 96);
+      g.fillStyle = '#f4c428'; g.fillRect(14, 14, 68, 42);
+      g.fillStyle = '#181818'; g.fillRect(14, 64, 52, 12);
+    } else if (s === 2) {
+      g.fillStyle = '#241834'; g.fillRect(0, 0, 96, 96);
+      g.fillStyle = '#e84888'; g.fillRect(0, 52, 96, 8);
+      g.fillStyle = '#48d0c8'; g.beginPath(); g.arc(48, 36, 18, 0, Math.PI * 2); g.fill();
+    } else {
+      g.fillStyle = '#f2eadc'; g.fillRect(0, 0, 96, 96);
+      g.fillStyle = '#2c6838'; g.fillRect(18, 22, 60, 48);
+      g.fillStyle = '#1c1816'; g.fillRect(18, 76, 44, 6);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  /** Procedural toy & board-game box front texture. */
+  function makeToyBoxTex(THREE, style = 0) {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d');
+    const pals = [['#d83228', '#f4c418'], ['#1c68c0', '#f6f2e8'], ['#3a9644', '#f4c418'], ['#e86c28', '#1c68c0']];
+    const [bg, fg] = pals[((style | 0) % 4 + 4) % 4];
+    g.fillStyle = bg; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#fff8ec'; g.fillRect(6, 6, 52, 24);
+    g.fillStyle = fg; g.beginPath(); g.arc(32, 44, 12, 0, Math.PI * 2); g.fill();
+    g.fillStyle = bg; g.fillRect(12, 14, 40, 8);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
   /** Procedural Dutch gallery artwork (canal houses, tulip still life, De Stijl, terracotta arch) — zero flat RGB placeholders! */
   function makePaintingTex(THREE, style = 0) {
     const c = document.createElement('canvas'); c.width = 256; c.height = 320;
@@ -798,7 +862,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (/^(spar-express|shell-select|cafe-bonjour)/.test(k) || tpl === 'minimarket') return 'minimarket';
     if (['eatery', 'restaurant', 'famHoreca'].includes(tpl)) return 'bistro';
     if (['chemist', 'drugstore', 'etos', 'kruidvat'].includes(tpl)) return 'drugstore';
-    if (['fastFood', 'snackbar', 'frites', 'takeaway', 'mcdonalds'].includes(tpl)) return 'fastCasual';
+    if (['fastFood', 'snackbar', 'takeaway', 'mcdonalds'].includes(tpl)) return 'fastCasual';
     if (['sportsShop'].includes(tpl)) return 'sports';
     return tpl;
   }
@@ -815,7 +879,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       ];
       return bs[vi];
     }
-    if (['cafe', 'coffeeBar', 'pancake', 'waffle'].includes(arch)) {
+    if (['cafe', 'coffeeBar', 'pancake'].includes(arch)) {
       const cs = [
         { wall: 0x6b4e38, wainscot: 0x3b2618, floor: 0x523926, floorStyle: 'wood', light: 0xffc87a, intensity: 2.9, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'], blade: { hex: 0x22201e, glyph: 'koffie' } },
         { wall: 0xf0e8dc, wainscot: 0xa68460, floor: 0xb69874, floorStyle: 'wood', light: 0xffecc4, intensity: 2.9, frame: 0x382c24, awning: ['#c86838', '#f6f0e4'], blade: { hex: 0x382c24, glyph: 'koffie' } },
@@ -910,7 +974,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'saladBar') return { wall: 0xf4f6f2, wainscot: 0xa4bc9e, floor: 0xd2c4aa, floorStyle: 'wood', light: 0xf8fff4, intensity: 3.0, frame: 0x2c4834, blade: { hex: 0x3a6e44, glyph: 'sla' } };
     if (arch === 'organic') return { wall: 0xeee6d6, wainscot: 0x7c5a38, floor: 0x826242, floorStyle: 'wood', light: 0xffecc0, intensity: 2.9, frame: 0x22462e, awning: ['#2a5e3a', '#f4efe2'], blade: { hex: 0x3a7c3c, glyph: 'eko' } };
     if (arch === 'candy') return { wall: 0xf8dce6, wainscot: 0xe88cb0, floor: 0xeae2d8, floorStyle: 'tile', light: 0xfff4e0, intensity: 3.1, frame: 0xd83278, awning: ['#e84a8a', '#ffffff'] };
-    if (['cafe', 'coffeeBar', 'pancake', 'waffle'].includes(arch)) return { wall: 0x6b4e38, wainscot: 0x3b2618, floor: 0x523926, floorStyle: 'wood', light: 0xffc87a, intensity: 2.9, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'] };
+    if (['cafe', 'coffeeBar', 'pancake'].includes(arch)) return { wall: 0x6b4e38, wainscot: 0x3b2618, floor: 0x523926, floorStyle: 'wood', light: 0xffc87a, intensity: 2.9, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'] };
     if (arch === 'thrift') return { wall: 0xeee6d6, wainscot: 0x6c8c4c, floor: 0x9c8264, floorStyle: 'wood', light: 0xfff0cc, intensity: 2.9, frame: 0x2e5830, awning: ['#548c3c', '#f4a824'], blade: { hex: 0x2e5830, glyph: 'vintage' } };
     if (arch === 'minimarket') return { wall: 0xf2eee4, wainscot: 0x2e6440, floor: 0xb6b2aa, floorStyle: 'tile', light: 0xfff8e6, intensity: 3.0, frame: 0x1e3828, awning: ['#2e6e3e', '#f4c828'] };
     if (arch === 'bistro') return { wall: 0xebd9c4, wainscot: 0x425c4c, floor: 0x7c5a3e, floorStyle: 'wood', light: 0xffd288, intensity: 2.9, frame: 0x24343c, awning: ['#2c4252', '#f4ece0'] };
@@ -942,9 +1006,21 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (['books', 'bestseller', 'tobacco', 'souvenir', 'smartshop'].includes(arch)) return { wall: 0x6e4e34, wainscot: 0x442d1c, floor: 0x5a402a, floorStyle: 'wood', light: 0xffd28c, intensity: 2.7, frame: 0x223628 };
     if (['hairdresser', 'beautySalon', 'tattoo'].includes(arch)) return { wall: 0x443e3a, wainscot: 0x262220, floor: 0x3a3634, floorStyle: 'wood', light: 0xffe4bc, intensity: 2.6, frame: 0x222020 };
     if (['florist', 'greengrocer', 'sla'].includes(arch)) return { wall: 0xcfd6c6, wainscot: 0x6c543c, floor: 0x7c766c, floorStyle: 'tile', light: 0xfff4dc, intensity: 2.8, frame: 0x1f3d2b, awning: ['#2f6840', '#f4efe2'] };
-    if (['hardware'].includes(arch)) return { wall: 0xdcdad4, wainscot: 0x4a4c50, floor: 0x8e8c86, floorStyle: 'tile', light: 0xf4f8ff, intensity: 2.7, frame: 0x222428, blade: { hex: 0xf4c818, glyph: 'praxis' } };
-    if (['toys'].includes(arch)) return { wall: 0xf6eed8, wainscot: 0x2878c8, floor: 0xc8b496, floorStyle: 'wood', light: 0xfff4d8, intensity: 2.9, frame: 0x1652a8 };
-    if (['petshop'].includes(arch)) return { wall: 0xf6f4f0, wainscot: 0xd62026, floor: 0xc8b496, floorStyle: 'wood', light: 0xfff8ec, intensity: 3.0, frame: 0x222428, awning: ['#d62026', '#ffffff'] };
+    if (['hardware'].includes(arch)) return { wall: 0xdcdad4, wainscot: 0x4a4c50, floor: 0x8e8c86, floorStyle: 'tile', light: 0xf4f8ff, intensity: 2.7, frame: 0x2e3238, blade: { hex: 0xf4c818, glyph: 'verf' } };
+    if (arch === 'chocolatier') return { wall: 0x5c3a28, wainscot: 0x2e1810, floor: 0x7c5a3e, floorStyle: 'checker', light: 0xffd284, intensity: 3.1, frame: 0x3a241a, awning: ['#3c2216', '#f2e4cc'], blade: { hex: 0x3a2218, glyph: 'choco' } };
+    if (arch === 'deli') return { wall: 0xefe7d6, wainscot: 0x3e523a, floor: 0x8c6c4a, floorStyle: 'herringbone', light: 0xffe4a8, intensity: 2.9, frame: 0x2a3828, awning: ['#3e523a', '#f4ece0'], blade: { hex: 0x2e4830, glyph: 'deli' } };
+    if (arch === 'recordShop') return { wall: 0x423438, wainscot: 0x241c20, floor: 0x6c4c34, floorStyle: 'wood', light: 0xffc878, intensity: 3.0, frame: 0x34282e, blade: { hex: 0x8c2824, glyph: 'vinyl' } };
+    if (arch === 'toyShop' || arch === 'toys') return { wall: 0xf6eed8, wainscot: 0xc8382c, floor: 0xc8b496, floorStyle: 'wood', light: 0xfff4d8, intensity: 3.0, frame: 0x1e58a8, awning: ['#c8382c', '#fff4d8'], blade: { hex: 0xc8382c, glyph: 'toys' } };
+    if (arch === 'petShop' || arch === 'petshop') return { wall: 0xebf2ee, wainscot: 0x264844, floor: 0xb8a286, floorStyle: 'wood', light: 0xf4fcff, intensity: 2.9, frame: 0x264844, blade: { hex: 0x264844, glyph: 'dier' } };
+    if (arch === 'stationery') return { wall: 0xf2ece0, wainscot: 0x223048, floor: 0x9c7c58, floorStyle: 'herringbone', light: 0xffecc4, intensity: 2.9, frame: 0x283854, blade: { hex: 0x223048, glyph: 'papier' } };
+    if (arch === 'tailor') return { wall: 0xe6dfd2, wainscot: 0x242e3c, floor: 0x6e523a, floorStyle: 'herringbone', light: 0xffe4b0, intensity: 3.0, frame: 0x2b3648, blade: { hex: 0x243044, glyph: 'maat' } };
+    if (arch === 'fitness') return { wall: 0xe6e8ec, wainscot: 0x26282e, floor: 0x34363a, floorStyle: 'tile', light: 0xf4f8ff, intensity: 3.0, frame: 0x2c3038, blade: { hex: 0xc82828, glyph: 'gym' } };
+    if (arch === 'hotel') return { wall: 0xeae0d0, wainscot: 0x423022, floor: 0x7c583a, floorStyle: 'herringbone', light: 0xffdc94, intensity: 3.2, frame: 0x342820, blade: { hex: 0x2a241e, glyph: 'hotel' } };
+    if (arch === 'cocktailBar') return { wall: 0x261e2c, wainscot: 0x181422, floor: 0x2c2224, floorStyle: 'checker', light: 0xff9850, intensity: 3.1, frame: 0x2e263c, blade: { hex: 0x8c2458, glyph: 'bar' } };
+    if (arch === 'dentalClinic') return { wall: 0xeef5f4, wainscot: 0xc4dcd8, floor: 0xc8d0d2, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.6, frame: 0x2a585c, blade: { hex: 0x2a585c, glyph: 'cross' } };
+    if (arch === 'veterinary') return { wall: 0xedf4f0, wainscot: 0x2c4e42, floor: 0xc4ccc8, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.7, frame: 0x2c4e42, blade: { hex: 0x2c4e42, glyph: 'cross' } };
+    if (arch === 'frites') return { wall: 0xf6efe0, wainscot: 0xd62428, floor: 0x4a4642, floorStyle: 'checker', light: 0xffe8a8, intensity: 3.0, frame: 0x2c2a2c, awning: ['#d62428', '#f6c818'], blade: { hex: 0xd62428, glyph: 'patat' } };
+    if (arch === 'waffle') return { wall: 0xf8eae6, wainscot: 0xd85880, floor: 0x9c7c58, floorStyle: 'herringbone', light: 0xffe0b0, intensity: 3.0, frame: 0x462834, awning: ['#e85888', '#fff4e8'], blade: { hex: 0xe85888, glyph: 'wafel' } };
     if (['bedroom'].includes(arch)) return { wall: 0xebe4da, wainscot: 0x9c8c78, floor: 0x8a6c4e, floorStyle: 'wood', light: 0xffe8c4, intensity: 2.9, frame: 0x1a3868 };
     if (['drugstore'].includes(arch)) return { wall: 0xf2f0ec, wainscot: 0xdcd8d2, floor: 0xd0cec8, floorStyle: 'tile', light: 0xf8fcff, intensity: 2.8, frame: 0x222428 };
     if (['fastCasual'].includes(arch)) return { wall: 0xf2eee6, wainscot: 0xc82428, floor: 0x9c9892, floorStyle: 'tile', light: 0xfff6e4, intensity: 2.9, frame: 0x1e1e20 };
@@ -963,7 +1039,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'stach') return { wall: 0xf4f4f0, wainscot: 0x9ec8b0, floor: 0xc2b298, floorStyle: 'wood', light: 0xfff8e8, intensity: 3.0, frame: 0xf2f0ec, blade: { hex: 0x1a1a1c, glyph: 'stach' } };
     if (arch === 'hema') return { wall: 0xf6f4f0, wainscot: 0xd8d2c8, floor: 0xb89a74, floorStyle: 'wood', light: 0xfff6e4, intensity: 3.0, frame: 0x222428, blade: { hex: 0xe01e26, glyph: 'hema' } };
     if (arch === 'mcdonalds') return { wall: 0x3a342e, wainscot: 0x221e1a, floor: 0x5c544c, floorStyle: 'tile', light: 0xffd888, intensity: 3.0, frame: 0x24201c, blade: { hex: 0x1a482c, glyph: 'mcd' } };
-    if (arch === 'ah') return { wall: 0xf2f4f6, wainscot: 0xd8dee4, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xf6faff, intensity: 2.9, frame: 0x1e2c3c, blade: { hex: 0x00ade6, glyph: 'ah' } };
+    if (arch === 'ah') return { wall: 0xf2f4f6, wainscot: 0xd8dee4, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xf6faff, intensity: 2.9, frame: 0x1e2c3c, blade: { hex: 0x1c2026, glyph: 'ah' } };
     if (arch === 'jumbo') return { wall: 0xf2eee4, wainscot: 0x262628, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6dc, intensity: 2.9, frame: 0x222224, blade: { hex: 0xf4c818, glyph: 'jumbo' } };
     if (arch === 'dirk') return { wall: 0xf4f0e8, wainscot: 0xd62026, floor: 0xc8c2b8, floorStyle: 'tile', light: 0xfff4de, intensity: 2.9, frame: 0x26282c, blade: { hex: 0xd62026, glyph: 'dirk' } };
     if (arch === 'gallgall') return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };
@@ -1395,7 +1471,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       }
       cyl(0.06, 0.08, 0.14, -hw * 0.26, z0 + 0.82, -0.58, M(0xd87a48), 10); // teapot
       addPlant(hw * 0.74, z0, -0.6, 1.0);
-    } else if (tpl === 'cafe' || tpl === 'coffeeBar' || tpl === 'starbucks' || tpl === 'pancake' || tpl === 'waffle') {
+    } else if (tpl === 'cafe' || tpl === 'coffeeBar' || tpl === 'starbucks' || tpl === 'pancake') {
       // COSY SPECIALTY COFFEE BAR (4 distinct generative layouts for generic cafés; Starbucks keeps Layout 0!)
       const cLayout = tpl === 'starbucks' ? 0 : vi;
       addPendants([-hw * 0.58, 0, hw * 0.58], 0xffd284, 0xffaa44, [0x2c221a, 0x3a483c, 0xc8a248, 0x1e2228][cLayout]);
@@ -3668,6 +3744,298 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         box(0.14, 0.14, 0.12, mx + 0.22, z0 + 0.92, -0.52, otc[mx < 0 ? 0 : 2]);
       }
       addPlant(hw * 0.72, z0, -0.58, 0.95);
+    } else if (tpl === 'chocolatier') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffd898, 0xffb84c, 0x2a1812);
+      const cocoa = M(0x3a2016, 0, 0, 0.48, 0.06), gold = M(0xe6c058, 0, 0, 0.24, 0.85), marble = M(0xf4eee4, 0, 0, 0.28, 0.06);
+      const boxes = [M(0x7c2428), M(0xc89a38), M(0x4c2a1a), M(0x284a38), M(0xf2e4cc)];
+      addBoard(hw * 1.1, 0.36, 0, z1 - 0.36, -1.68, 'BONBONS • CHOCOLADE', [['PRALINES • TRUFFELS', 'AMBACHTELIJK']], '#2a1812', '#f4e4c4', '#e2b848');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.36;
+        box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, cocoa);
+        box(hw * 1.8, 0.015, 0.02, 0, sy - 0.02, -1.4, M(0xffe098, 0xffbe54, 0.85));
+        for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.28, i++) {
+          box(0.2, 0.1, 0.18, x, sy + 0.07, -1.5, boxes[(i + r) % boxes.length]);
+          box(0.21, 0.025, 0.19, x, sy + 0.07, -1.5, gold);
+          box(0.04, 0.11, 0.19, x, sy + 0.07, -1.5, gold);
+        }
+      }
+      box(hw * 1.48, 0.62, 0.56, -hw * 0.12, z0 + 0.31, -0.62, cocoa);
+      box(hw * 1.52, 0.05, 0.6, -hw * 0.12, z0 + 0.64, -0.62, marble);
+      const vit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.38, 0.36, 0.48), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.24, roughness: 0.1, metalness: 0.18 }));
+      vit.position.set(-hw * 0.12, z0 + 0.84, -0.62); g.add(vit);
+      for (const bx of [-hw * 0.81, hw * 0.57]) box(0.025, 0.36, 0.025, bx, z0 + 0.84, -0.38, gold);
+      for (let i = 0, x = -hw * 0.68; x <= hw * 0.44; x += 0.18, i++) {
+        cyl(0.06, 0.06, 0.02, x, z0 + 0.68, -0.6, gold, 10);
+        sph(0.048, x, z0 + 0.73, -0.6, boxes[i % 3]).scale.set(1.1, 0.7, 1.0);
+      }
+    } else if (tpl === 'deli') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe29c, 0xffbe54, 0x2c3c28);
+      const oak = M(0x7c5432, 0, 0, 0.52, 0.05), olive = M(0x3e523a, 0, 0, 0.56, 0.04), marble = M(0xf2ece0, 0, 0, 0.3, 0.05), brass = M(0xd8a840, 0, 0, 0.24, 0.85);
+      const jars = [M(0xc84828, 0, 0, 0.22, 0.12), M(0x527a34, 0, 0, 0.22, 0.12), M(0xe2a828, 0, 0, 0.22, 0.12), M(0x8c2824, 0, 0, 0.22, 0.12), M(0xd8b868, 0, 0, 0.22, 0.12)];
+      addBoard(hw * 1.08, 0.38, 0, z1 - 0.36, -1.68, 'DELICATESSEN', [['OLIJVEN • TAPAS • KAAS', 'VERS']], '#243422', '#f4ece0', '#c89438');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.36;
+        box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, oak);
+        for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.24, i++) {
+          cyl(0.065, 0.065, 0.18, x, sy + 0.11, -1.5, jars[(i + r) % jars.length], 10);
+          cyl(0.068, 0.068, 0.07, x, sy + 0.11, -1.5, M(0xf4ece0), 10);
+          cyl(0.068, 0.068, 0.025, x, sy + 0.21, -1.5, brass, 10);
+        }
+      }
+      box(hw * 1.48, 0.64, 0.58, -hw * 0.12, z0 + 0.32, -0.62, olive);
+      box(hw * 1.52, 0.05, 0.62, -hw * 0.12, z0 + 0.66, -0.62, marble);
+      const dVit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.38, 0.34, 0.48), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.24, roughness: 0.1, metalness: 0.16 }));
+      dVit.position.set(-hw * 0.12, z0 + 0.85, -0.62); g.add(dVit);
+      for (let i = 0, x = -hw * 0.66; x <= hw * 0.22; x += 0.28, i++) cyl(0.11, 0.11, 0.07, x, z0 + 0.72, -0.6, jars[i % jars.length], 12);
+      box(0.38, 0.03, 0.26, hw * 0.4, z0 + 0.7, -0.6, oak);
+      new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 3), M(0xf8de68)).position.set(hw * 0.4, z0 + 0.75, -0.6);
+      box(hw * 1.1, 0.025, 0.025, -hw * 0.12, z1 - 0.34, -0.62, brass);
+      for (let si = 0; si < 4; si++) {
+        cyl(0.035, 0.03, 0.28, -hw * 0.52 + si * 0.26, z1 - 0.52, -0.62, si % 2 === 0 ? M(0x8c2824) : M(0x6e3222), 10);
+      }
+    } else if (tpl === 'recordShop') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffd280, 0xffaa44, 0x221a1e);
+      const wal = M(0x4a2e1c, 0, 0, 0.56, 0.04), steel = M(0xb8c0c8, 0, 0, 0.24, 0.85);
+      const sleeves = [0, 1, 2, 3].map((si) => new THREE.MeshStandardMaterial({ map: makeAlbumCoverTex(THREE, si), roughness: 0.55, metalness: 0.05 }));
+      addBoard(hw * 1.0, 0.32, 0, z1 - 0.34, -1.68, 'VINYL • PLATEN', [['LP • SINGLE • CD', '2E HANDS']], '#1c181a', '#f6efe0', '#e86828');
+      for (let r = 0; r < 2; r++) {
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.38, i++) {
+          box(0.3, 0.3, 0.03, x, z0 + 0.92 + r * 0.38, -1.62, sleeves[(i + r * 3) % sleeves.length]);
+          cyl(0.1, 0.1, 0.015, x + 0.06, z0 + 0.92 + r * 0.38, -1.6, M(0x161618, 0, 0, 0.24, 0.2), 12).rotation.x = Math.PI / 2;
+        }
+      }
+      box(hw * 1.56, 0.72, 0.56, -hw * 0.08, z0 + 0.36, -0.72, wal);
+      for (let i = 0, x = -hw * 0.72; x <= hw * 0.42; x += 0.24, i++) {
+        const lp = box(0.2, 0.26, 0.04, x, z0 + 0.82, -0.72, sleeves[i % sleeves.length]);
+        lp.rotation.x = -0.25;
+      }
+      box(0.38, 0.06, 0.32, hw * 0.6, z0 + 0.76, -0.68, steel);
+      cyl(0.11, 0.11, 0.02, hw * 0.6, z0 + 0.8, -0.68, M(0x161618), 14);
+      box(0.02, 0.02, 0.16, hw * 0.72, z0 + 0.81, -0.68, steel).rotation.y = 0.35;
+      box(0.04, 0.02, 0.02, hw * 0.46, z0 + 0.78, -0.54, M(0x38d868, 0x38d868, 0.95));
+    } else if (tpl === 'toyShop') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xfff4d0, 0xffe098, 0x1652a8);
+      const birch = M(0xd8bc90), cols = [M(0xd83228), M(0x1c68c0), M(0xf4c418), M(0x3a9644), M(0xe86c28)];
+      const toyBoxes = [0, 1, 2, 3].map((ti) => new THREE.MeshStandardMaterial({ map: makeToyBoxTex(THREE, ti), roughness: 0.48, metalness: 0.04 }));
+      addBoard(hw * 1.08, 0.34, 0, z1 - 0.34, -1.68, 'SPEELGOED • GAMES', [['HOUT • PUZZELS • LEGO', '']], '#c8382c', '#fff8ec', '#f4c418');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.38;
+        box(hw * 1.84, 0.04, 0.32, 0, sy, -1.52, birch);
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.32, i++) {
+          box(0.22, 0.22, 0.18, x, sy + 0.13, -1.5, toyBoxes[(i + r) % toyBoxes.length]);
+        }
+      }
+      box(hw * 1.18, 0.52, 0.58, -hw * 0.2, z0 + 0.26, -0.62, birch);
+      for (let i = 0; i < 3; i++) box(0.16, 0.16, 0.16, -hw * 0.64 + i * 0.18, z0 + 0.6, -0.6, cols[i]);
+      box(0.16, 0.16, 0.16, -hw * 0.55, z0 + 0.76, -0.6, cols[3]);
+      // Wooden locomotive & plush bear prominently on counter!
+      box(0.34, 0.14, 0.16, -hw * 0.06, z0 + 0.59, -0.6, cols[0]);
+      cyl(0.065, 0.065, 0.18, hw * 0.02, z0 + 0.7, -0.6, cols[1], 10).rotation.z = Math.PI / 2;
+      sph(0.1, hw * 0.26, z0 + 0.62, -0.6, M(0xa86834));
+      sph(0.075, hw * 0.26, z0 + 0.76, -0.6, M(0xa86834));
+      sph(0.14, hw * 0.52, z0 + 0.14, -0.58, cols[2]);
+      sph(0.1, hw * 0.52, z0 + 0.32, -0.58, cols[4]);
+    } else if (tpl === 'petShop') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xf0faff, 0xd4f0ff, 0x264844);
+      const oak = M(0x8a643c), sacks = [0, 1, 2, 3].map((pi) => new THREE.MeshStandardMaterial({ map: makeProductPackTex(THREE, pi), roughness: 0.52, metalness: 0.04 }));
+      addBoard(hw * 1.14, 0.34, 0, z1 - 0.34, -1.68, 'DIERENSPECIAALZAAK', [['VOER • AQUARIA • TOYS', '']], '#264844', '#f4f0e8', '#48b8a0');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.38;
+        box(hw * 1.84, 0.04, 0.32, 0, sy, -1.52, oak);
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.3, i++) box(0.2, 0.24, 0.16, x, sy + 0.14, -1.5, sacks[(i + r) % sacks.length]);
+      }
+      // Multi-tier plush cat tower on left floor + transparent glass aquarium with bright fish!
+      box(0.42, 0.04, 0.42, -hw * 0.74, z0 + 0.02, -0.68, M(0xc8b288));
+      cyl(0.045, 0.045, 0.48, -hw * 0.74, z0 + 0.26, -0.68, M(0xd8c088), 10);
+      box(0.36, 0.05, 0.36, -hw * 0.74, z0 + 0.52, -0.68, M(0x8a643c));
+      cyl(0.04, 0.04, 0.4, -hw * 0.7, z0 + 0.74, -0.68, M(0xd8c088), 10);
+      box(0.32, 0.24, 0.28, -hw * 0.7, z0 + 1.06, -0.68, M(0xc8b288));
+      box(hw * 0.96, 0.62, 0.52, -hw * 0.02, z0 + 0.31, -0.62, oak);
+      box(hw * 0.88, 0.04, 0.44, -hw * 0.02, z0 + 0.64, -0.62, M(0x222628));
+      box(hw * 0.82, 0.04, 0.38, -hw * 0.02, z0 + 0.67, -0.62, M(0xe2cc94));
+      for (const fx of [-hw * 0.26, -hw * 0.02, hw * 0.22]) {
+        box(0.04, 0.22, 0.04, fx - 0.06, z0 + 0.78, -0.64, M(0x2ea848));
+        sph(0.042, fx, z0 + 0.88, -0.56, M(0xff6818, 0xff5010, 0.45)).scale.set(1.5, 0.8, 0.6);
+      }
+      const aqGlass = new THREE.Mesh(new THREE.BoxGeometry(hw * 0.86, 0.4, 0.4), new THREE.MeshStandardMaterial({ color: 0x58d0f8, emissive: 0x186888, emissiveIntensity: 0.28, transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.15 }));
+      aqGlass.position.set(-hw * 0.02, z0 + 0.86, -0.62); g.add(aqGlass);
+      for (let s = 0; s < 3; s++) cyl(0.11, 0.13, 0.34, hw * 0.52 + s * 0.16, z0 + 0.17, -0.6, sacks[s], 10);
+    } else if (tpl === 'hardware') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xf4f8ff, 0xd8ecff, 0x222428);
+      const peg = M(0x34383e), steel = M(0xc8ced4, 0, 0, 0.22, 0.88), cans = [M(0xd83428), M(0x1c64b0), M(0xf4c418), M(0x3a8848)];
+      addBoard(hw * 1.1, 0.34, 0, z1 - 0.34, -1.68, 'IJZERWAREN • VERF', [['GEREEDSCHAP • SLOTEN', '']], '#222428', '#f4c818', '#d83428');
+      box(hw * 1.84, 1.32, 0.06, 0, z0 + 0.96, -1.64, peg);
+      for (let r = 0; r < 2; r++) {
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.24, i++) box(0.05, 0.34, 0.04, x, z0 + 0.72 + r * 0.46, -1.58, i % 3 === 0 ? M(0xd83428) : steel);
+      }
+      box(hw * 1.24, 0.52, 0.5, -hw * 0.18, z0 + 0.26, -0.62, M(0x52565c));
+      for (let i = 0, x = -hw * 0.66; x <= hw * 0.3; x += 0.26, i++) cyl(0.09, 0.09, 0.22, x, z0 + 0.63, -0.6, cans[i % cans.length], 10);
+    } else if (tpl === 'stationery') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffecc4, 0xffd088, 0x223048);
+      const oak = M(0x8a643c), cols = [M(0x223868), M(0xb82e28), M(0x3a7a4a), M(0xe2b244), M(0xd87088)];
+      const cardMats = [0, 1, 2, 3].map((ci) => new THREE.MeshStandardMaterial({ map: makeToyBoxTex(THREE, ci), roughness: 0.55, metalness: 0.04 }));
+      addBoard(hw * 1.1, 0.34, 0, z1 - 0.34, -1.68, 'PAPIER • KAARTEN', [['PENNEN • BOEKEN • CADEAU', '']], '#223048', '#f4ece0', '#e2b244');
+      for (let r = 0; r < 4; r++) {
+        const sy = z0 + 0.28 + r * 0.32;
+        box(hw * 1.84, 0.035, 0.26, 0, sy, -1.54, oak);
+        for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.24, i++) {
+          const card = box(0.16, 0.22, 0.03, x, sy + 0.12, -1.5, cardMats[(i + r) % cardMats.length]);
+          card.rotation.x = -0.18;
+        }
+      }
+      box(hw * 1.24, 0.68, 0.52, -hw * 0.16, z0 + 0.34, -0.62, oak);
+      for (let s = 0; s < 3; s++) box(0.24, 0.045, 0.3, -hw * 0.52, z0 + 0.7 + s * 0.05, -0.62, cols[s]);
+      cyl(0.05, 0.045, 0.14, -hw * 0.1, z0 + 0.75, -0.62, M(0xc8a248, 0, 0, 0.22, 0.85), 10);
+      cyl(0.08, 0.12, 0.14, hw * 0.24, z0 + 0.84, -0.62, M(0x3a7a4a, 0x48a858, 0.35), 10);
+      cyl(0.18, 0.16, 0.34, hw * 0.56, z0 + 0.17, -0.62, M(0x3a3e44, 0, 0, 0.3, 0.7), 10);
+      for (let i = 0; i < 5; i++) cyl(0.035, 0.035, 0.72, hw * 0.56 + (i - 2) * 0.055, z0 + 0.42, -0.62, cols[i], 8);
+    } else if (tpl === 'tailor') {
+      addPendants([-hw * 0.48, hw * 0.48], 0xffe4a8, 0xffc060, 0x202834);
+      const wal = M(0x5c3c28, 0, 0, 0.5, 0.05), fabrics = [M(0x283e5c), M(0x6e2a2e), M(0x4a5e4e), M(0x9a8268), M(0x3a3c44)];
+      addBoard(hw * 1.12, 0.34, 0, z1 - 0.34, -1.68, 'MAATWERK • REPARATIE', [['KOSTUUMS • VERSTELLEN', '']], '#202834', '#f4ece0', '#c8a248');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.36;
+        box(hw * 1.76, 0.04, 0.3, 0, sy, -1.52, wal);
+        for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.34, i++) cyl(0.075, 0.075, 0.28, x, sy + 0.09, -1.5, fabrics[(i + r) % fabrics.length], 10).rotation.z = Math.PI / 2;
+      }
+      box(hw * 0.94, 0.68, 0.52, -hw * 0.34, z0 + 0.34, -0.64, wal);
+      box(0.28, 0.2, 0.14, -hw * 0.44, z0 + 0.78, -0.64, M(0xe8e2d4, 0, 0, 0.35, 0.2));
+      cyl(0.07, 0.07, 0.03, -hw * 0.28, z0 + 0.82, -0.62, M(0xd8dde2, 0, 0, 0.2, 0.9), 10).rotation.x = Math.PI / 2;
+      box(0.26, 0.04, 0.22, -hw * 0.06, z0 + 0.7, -0.6, M(0xc83828));
+      const mir = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 1.38), new THREE.MeshStandardMaterial({ map: makeMirrorTex(THREE), roughness: 0.12, metalness: 0.85 }));
+      mir.position.set(-hw * 0.78, z0 + 0.72, -1.04); mir.rotation.y = 0.35; g.add(mir);
+      box(0.5, 1.42, 0.03, -hw * 0.79, z0 + 0.72, -1.06, M(0xc8a248, 0, 0, 0.22, 0.85)).rotation.y = 0.35;
+      // Suited dress form prominently centered-right in clear window view!
+      cyl(0.025, 0.025, 0.78, hw * 0.22, z0 + 0.39, -0.64, M(0xc8a248, 0, 0, 0.22, 0.85), 8);
+      cyl(0.14, 0.18, 0.68, hw * 0.22, z0 + 1.04, -0.64, fabrics[0], 10);
+      box(0.1, 0.34, 0.04, hw * 0.22, z0 + 1.18, -0.47, M(0xf6f4ee));
+      box(0.04, 0.28, 0.05, hw * 0.22, z0 + 1.16, -0.46, M(0x8c2424));
+      cyl(0.02, 0.02, 1.32, hw * 0.56, z0 + 0.66, -0.82, M(0xc8a248, 0, 0, 0.22, 0.85), 8);
+      cyl(0.11, 0.17, 0.22, hw * 0.56, z0 + 1.32, -0.82, M(0xfff0c8, 0xffd280, 0.88), 10);
+    } else if (tpl === 'fitness') {
+      box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
+      const mir = new THREE.Mesh(new THREE.PlaneGeometry(hw * 1.82, 1.38), new THREE.MeshStandardMaterial({ map: makeMirrorTex(THREE), roughness: 0.1, metalness: 0.85 }));
+      mir.position.set(0, z0 + 0.86, -1.66); g.add(mir);
+      const steel = M(0x32363e, 0, 0, 0.3, 0.8), chrome = M(0xd0d4da, 0, 0, 0.18, 0.9);
+      box(hw * 1.4, 0.62, 0.34, -hw * 0.16, z0 + 0.31, -1.32, steel);
+      for (let i = 0, x = -hw * 0.74; x <= hw * 0.42; x += 0.24, i++) cyl(0.075, 0.075, 0.22, x, z0 + 0.66, -1.32, chrome, 10).rotation.x = Math.PI / 2;
+      // Weight bench + kettlebells in foreground left + punching bag on ceiling chain!
+      box(0.92, 0.1, 0.34, -hw * 0.46, z0 + 0.42, -0.66, M(0x9c282c));
+      for (const bx of [-hw * 0.72, -hw * 0.2]) box(0.06, 0.42, 0.28, bx, z0 + 0.21, -0.66, steel);
+      for (const [ki, kx] of [-hw * 0.04, hw * 0.12].entries()) sph(0.085, kx, z0 + 0.09, -0.58, ki === 0 ? M(0x2868c0) : M(0xe2a828));
+      cyl(0.16, 0.16, 0.92, hw * 0.36, z0 + 0.98, -0.68, M(0xc82828), 12);
+      cyl(0.015, 0.015, 0.48, hw * 0.36, z0 + 1.68, -0.68, chrome, 8);
+    } else if (tpl === 'hotel') {
+      addPendants([-hw * 0.48, hw * 0.48], 0xffd888, 0xffb24c, 0xc8a248);
+      const wal = M(0x6e4428, 0, 0, 0.46, 0.06), brass = M(0xe2b248, 0, 0, 0.2, 0.88), leather = M(0x8c4428);
+      addBoard(hw * 1.0, 0.32, 0, z1 - 0.34, -1.68, 'RECEPTIE • LOBBY', [['WELCOME • CHECK-IN 24H', '']], '#22201e', '#f4ece0', '#e2b248');
+      box(hw * 1.36, 1.04, 0.18, 0, z0 + 0.84, -1.6, wal);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) {
+        box(0.16, 0.2, 0.04, -hw * 0.5 + c * hw * 0.2, z0 + 0.56 + r * 0.28, -1.5, M(0x28221e));
+        cyl(0.015, 0.015, 0.07, -hw * 0.5 + c * hw * 0.2, z0 + 0.52 + r * 0.28, -1.47, brass, 6);
+      }
+      box(hw * 1.08, 0.82, 0.5, -hw * 0.34, z0 + 0.41, -0.68, wal);
+      cyl(0.05, 0.06, 0.05, -hw * 0.16, z0 + 0.85, -0.64, brass, 10);
+      box(0.24, 0.04, 0.18, -hw * 0.52, z0 + 0.84, -0.64, M(0x8c2428));
+      cyl(0.08, 0.12, 0.12, -hw * 0.68, z0 + 1.02, -0.68, M(0x3a8448, 0x48b858, 0.45), 10);
+      // Leather armchair + brass luggage cart with suitcase clear of door mullion!
+      box(0.52, 0.38, 0.5, hw * 0.28, z0 + 0.19, -0.64, leather);
+      box(0.52, 0.44, 0.14, hw * 0.28, z0 + 0.58, -0.84, leather);
+      box(0.36, 0.06, 0.32, hw * 0.62, z0 + 0.08, -0.64, brass);
+      box(0.28, 0.34, 0.16, hw * 0.62, z0 + 0.28, -0.64, M(0x4a3222));
+    } else if (tpl === 'cocktailBar') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xff9850, 0xff6828, 0x181822);
+      cyl(0.02, 0.02, hw * 1.3, 0, z1 - 0.18, -1.66, M(0xff4898, 0xff2880, 0.95), 8).rotation.z = Math.PI / 2;
+      const bar = M(0x201c28, 0, 0, 0.4, 0.1), marble = M(0xeae6e0, 0, 0, 0.24, 0.08), brass = M(0xe2b248, 0, 0, 0.2, 0.88);
+      const cols = [M(0x289888, 0, 0, 0.18, 0.2), M(0xd84868, 0, 0, 0.18, 0.2), M(0xe8a828, 0, 0, 0.18, 0.2), M(0x3868c8, 0, 0, 0.18, 0.2)];
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.52 + r * 0.34;
+        box(hw * 1.72, 0.04, 0.28, 0, sy, -1.56, bar);
+        box(hw * 1.68, 0.015, 0.02, 0, sy + 0.02, -1.64, M(0xffb868, 0xff8838, 0.9));
+        for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.22, i++) {
+          const bc = cols[(i + r) % cols.length];
+          cyl(0.036, 0.036, 0.18, x, sy + 0.11, -1.54, bc, 8);
+          cyl(0.038, 0.038, 0.06, x, sy + 0.12, -1.54, M(0xf4ece0), 8);
+          cyl(0.014, 0.018, 0.08, x, sy + 0.23, -1.54, bc, 8);
+        }
+      }
+      box(hw * 1.54, 0.86, 0.48, -hw * 0.08, z0 + 0.43, -0.78, bar);
+      box(hw * 1.58, 0.05, 0.54, -hw * 0.08, z0 + 0.88, -0.78, marble);
+      for (const sx of [-hw * 0.52, -hw * 0.08, hw * 0.36]) {
+        cyl(0.14, 0.14, 0.05, sx, z0 + 0.64, -0.46, M(0x7c2448), 10);
+        cyl(0.02, 0.02, 0.62, sx, z0 + 0.31, -0.46, brass, 8);
+        cyl(0.04, 0.008, 0.06, sx, z0 + 0.96, -0.76, M(0xdcf0fa, 0, 0, 0.1, 0.2), 10);
+      }
+      cyl(0.035, 0.045, 0.18, hw * 0.14, z0 + 0.99, -0.76, brass, 10);
+    } else if (tpl === 'dentalClinic') {
+      box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.55));
+      const white = M(0xf4f8f8), teal = M(0x2a7882), chrome = M(0xc8ced4, 0, 0, 0.18, 0.9);
+      box(hw * 0.78, 0.82, 0.48, -hw * 0.52, z0 + 0.41, -0.78, white);
+      box(0.3, 0.22, 0.04, -hw * 0.52, z0 + 0.94, -0.78, M(0x1e2836, 0x60c8e8, 0.5));
+      // Reclined contoured dental chair centered cleanly in main window + articulated surgical lamp!
+      box(0.46, 0.16, 0.92, -hw * 0.02, z0 + 0.36, -0.96, teal);
+      const back = box(0.44, 0.56, 0.14, -hw * 0.02, z0 + 0.58, -1.36, teal); back.rotation.x = -0.55;
+      box(0.24, 0.14, 0.1, -hw * 0.02, z0 + 0.84, -1.52, teal);
+      cyl(0.14, 0.18, 0.28, -hw * 0.02, z0 + 0.14, -0.96, chrome, 10);
+      cyl(0.025, 0.025, 0.88, hw * 0.24, z0 + 0.78, -1.04, chrome, 8);
+      box(0.24, 0.07, 0.16, hw * 0.02, z0 + 1.24, -0.96, M(0xf8fcff, 0xd8f4ff, 0.55));
+      addPlant(hw * 0.48, z0, -1.42, 0.95);
+    } else if (tpl === 'veterinary') {
+      box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
+      const sage = M(0x2c5a48), white = M(0xf4f6f4), steel = M(0xc8ced4, 0, 0, 0.2, 0.9);
+      addBoard(hw * 0.82, 0.34, hw * 0.36, z0 + 1.44, -1.66, 'DIERENARTS', [['CONSULT • VACCINATIE', '']], '#2c4e42', '#f4f6f4', '#48b878');
+      box(0.4, 0.13, 0.06, -hw * 0.48, z0 + 1.42, -1.62, M(0x20a858, 0x38d878, 0.88));
+      box(0.13, 0.4, 0.06, -hw * 0.48, z0 + 1.42, -1.62, M(0x20a858, 0x38d878, 0.88));
+      box(hw * 0.84, 0.82, 0.48, -hw * 0.46, z0 + 0.41, -0.72, sage);
+      box(hw * 0.88, 0.05, 0.52, -hw * 0.46, z0 + 0.84, -0.72, white);
+      box(0.92, 0.06, 0.54, hw * 0.38, z0 + 0.78, -0.98, steel);
+      for (const lx of [-0.38, 0.38]) cyl(0.025, 0.025, 0.76, hw * 0.38 + lx, z0 + 0.38, -0.98, steel, 8);
+      addPlant(hw * 0.78, z0, -1.42, 0.9);
+    } else if (tpl === 'frites') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe498, 0xffc048, 0xc82428);
+      const steel = M(0xc8ced4, 0, 0, 0.2, 0.9), red = M(0xd62428), yel = M(0xf4c418), fries = M(0xf0b828);
+      addBoard(hw * 1.15, 0.42, 0, z1 - 0.38, -1.68, 'VERSE VLAAMSE FRITES', [['PATAT • MAYO • JOPPIE', '€3.80'], ['KROKET • FRIKANDEL', '€2.80']], '#f4c418', '#c82428', '#1c1c1e');
+      box(hw * 1.68, 0.82, 0.44, 0, z0 + 0.41, -1.38, steel);
+      for (const fx of [-hw * 0.48, 0, hw * 0.48]) {
+        box(0.38, 0.22, 0.34, fx, z0 + 0.92, -1.36, steel);
+        box(0.28, 0.08, 0.24, fx, z0 + 1.05, -1.36, fries);
+        cyl(0.08, 0.14, 0.1, fx, z0 + 1.46, -1.36, M(0xffb838, 0xff9820, 0.65), 10);
+      }
+      box(hw * 1.46, 0.72, 0.52, -hw * 0.1, z0 + 0.36, -0.62, red);
+      box(hw * 1.5, 0.05, 0.56, -hw * 0.1, z0 + 0.74, -0.62, steel);
+      for (const cx of [-hw * 0.46, -hw * 0.22]) {
+        cyl(0.08, 0.02, 0.24, cx, z0 + 0.88, -0.6, M(0xf6f2e8), 10);
+        cyl(0.068, 0.045, 0.06, cx, z0 + 0.88, -0.6, red, 10);
+        sph(0.065, cx, z0 + 1.0, -0.6, fries);
+      }
+      for (const [si, sx] of [hw * 0.12, hw * 0.32].entries()) {
+        cyl(0.05, 0.05, 0.22, sx, z0 + 0.87, -0.6, si === 0 ? yel : red, 10);
+        cyl(0.015, 0.015, 0.06, sx, z0 + 1.01, -0.6, steel, 8);
+      }
+    } else if (tpl === 'waffle') {
+      addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe4b4, 0xffbe68, 0xe85888);
+      const cream = M(0xf6efe4, 0, 0, 0.46, 0.05), pink = M(0xe85888), caramel = M(0xb86824, 0, 0, 0.35, 0.08), steel = M(0xc8ced4, 0, 0, 0.2, 0.9), gold = M(0xe2b248, 0, 0, 0.22, 0.85);
+      const tins = [0, 1, 2, 3].map((pi) => new THREE.MeshStandardMaterial({ map: makeProductPackTex(THREE, pi), roughness: 0.4, metalness: 0.25 }));
+      addBoard(hw * 1.15, 0.4, 0, z1 - 0.36, -1.68, 'VERSE STROOPWAFELS', [['KARAMEL • CHOCOLA', '€3.50'], ['BLIK 8 STUKS', '€9.50']], '#e85888', '#ffffff', '#f4c848');
+      for (let r = 0; r < 3; r++) {
+        const sy = z0 + 0.34 + r * 0.38;
+        box(hw * 1.84, 0.04, 0.3, 0, sy, -1.52, cream);
+        for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.28, i++) {
+          cyl(0.09, 0.09, 0.22, x, sy + 0.13, -1.5, tins[(i + r) % tins.length], 12);
+          cyl(0.093, 0.093, 0.03, x, sy + 0.24, -1.5, gold, 12);
+        }
+      }
+      box(hw * 1.48, 0.66, 0.54, -hw * 0.1, z0 + 0.33, -0.62, pink);
+      box(hw * 1.52, 0.05, 0.58, -hw * 0.1, z0 + 0.68, -0.62, cream);
+      // Open hinged stainless waffle irons showing golden caramel waffle inside!
+      for (const ix of [-hw * 0.52, -hw * 0.16]) {
+        cyl(0.14, 0.15, 0.07, ix, z0 + 0.74, -0.62, steel, 12);
+        cyl(0.12, 0.12, 0.03, ix, z0 + 0.78, -0.62, caramel, 12);
+        const lid = cyl(0.14, 0.14, 0.04, ix, z0 + 0.88, -0.74, steel, 12); lid.rotation.x = 0.85;
+      }
+      for (let s = 0; s < 5; s++) cyl(0.11, 0.11, 0.03, hw * 0.26, z0 + 0.72 + s * 0.034, -0.6, caramel, 12);
+      const cloche = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.24, 14), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.28, roughness: 0.1, metalness: 0.15 }));
+      cloche.position.set(hw * 0.26, z0 + 0.82, -0.6); g.add(cloche);
     } else {
       // Supermarkets / drugstores (AH, Ekoplaza, Lidl, Vomar, Jumbo, Dirk, SPAR, Kruidvat, Etos, Chemist):
       // Full-width refrigerated back wall + bright ceiling LED strips + stocked aisles + front fresh-produce crates!
@@ -3717,6 +4085,22 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
           box(0.48, 0.1, 0.48, px, z0 + 0.1, -0.58, accent);
           for (let k = -1; k <= 1; k += 2) box(0.16, 0.16, 0.16, px + k * 0.1, z0 + 0.54, -0.58, packs[(pi * 2 + k + 2) % packs.length]);
         }
+      } else if (tpl === 'lidl') {
+        // Lidl signature brightly-lit open wooden & glass 'VERS VAN DE BAKKER' bake-off stand on left, leaving produce & aisles visible!
+        box(hw * 0.72, 0.56, 0.44, -hw * 0.48, z0 + 0.28, -0.62, M(0x8a6034));
+        for (let br = 0; br < 2; br++) {
+          const by = z0 + 0.64 + br * 0.32;
+          box(hw * 0.68, 0.035, 0.34, -hw * 0.48, by, -0.62, M(0x6e4824));
+          box(hw * 0.64, 0.015, 0.02, -hw * 0.48, by + 0.22, -0.62, M(0xfff0b8, 0xffe080, 0.9));
+          for (let ox = -hw * 0.7; ox <= -hw * 0.24; ox += 0.22) sph(0.075, ox, by + 0.07, -0.6, M(0xd8983c)).scale.set(1.2, 0.65, 0.8);
+        }
+        const lidlGlass = new THREE.Mesh(new THREE.BoxGeometry(hw * 0.7, 0.66, 0.36), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.2, roughness: 0.1, metalness: 0.16 }));
+        lidlGlass.position.set(-hw * 0.48, z0 + 0.92, -0.62); g.add(lidlGlass);
+        addBoard(hw * 0.7, 0.22, -hw * 0.48, z0 + 1.38, -0.62, 'VERS VAN DE BAKKER', [['CROISSANT  €0.49', '']], '#0050aa', '#ffffff', '#fff000');
+        // Keep a bright green produce crate stand next to the bakery stand so the store retains depth!
+        box(0.56, 0.44, 0.46, hw * 0.14, z0 + 0.22, -0.58, M(0x0050aa));
+        const cr = box(0.46, 0.14, 0.38, hw * 0.14, z0 + 0.52, -0.56, M(0x3a5e34)); cr.rotation.x = 0.22;
+        for (let px = -0.1; px <= 0.1; px += 0.1) sph(0.055, hw * 0.14 + px, z0 + 0.61, -0.56, produce[0]);
       } else {
         box(hw * 1.15, 0.44, 0.56, -hw * 0.22, z0 + 0.22, -0.58, tableMat);
         box(hw * 1.17, 0.04, 0.58, -hw * 0.22, z0 + 0.45, -0.58, accent);
@@ -3796,7 +4180,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     const gen = isGenArch ? {
       wallKind: variant % 4,
       archMode: variant % 4, // 0: right door, 1: center door + dual flank windows, 2: left door + 3-pane mullions + transom, 3: high dado + recessed portal + fluted pilasters
-      signMode: (variant + 1) % 4, // 0: full fascia, 1: compact floating plaque + gooseneck lamps, 2: fascia + blade sign, 3: arched/stepped pediment fascia
+      signMode: variant % 4, // 0: full fascia, 1: compact floating plaque + gooseneck lamps, 2: fascia + blade sign, 3: arched/stepped pediment fascia
       awningMode: (variant === 1) ? 1 : (variant % 3), // 0: striped, 1: bare heritage transom, 2: solid canopy
       sidewalkMode: variant % 4,
     } : { wallKind: 0, archMode: 0, signMode: 0, awningMode: 0, sidewalkMode: 0 };
@@ -3977,7 +4361,14 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.24, 8), new THREE.MeshLambertMaterial({ color: 0xd8b048 }));
       handle.position.set(doorX0 + 0.14, 1.04, dRecess + 0.06); group.add(handle);
       if (arch !== 'vacant' && arch !== 'redLight') {
-        const openSign = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 0.02), new THREE.MeshLambertMaterial({ color: 0xffe4a0, emissive: 0xffc050, emissiveIntensity: 0.7 }));
+        const oc = document.createElement('canvas'); oc.width = 128; oc.height = 56;
+        const og = oc.getContext('2d');
+        og.fillStyle = '#1e1c1a'; og.fillRect(0, 0, 128, 56);
+        og.strokeStyle = '#d8b048'; og.lineWidth = 4; og.strokeRect(3, 3, 122, 50);
+        og.fillStyle = '#f8f0dc'; og.font = '800 28px system-ui,sans-serif'; og.textAlign = 'center'; og.textBaseline = 'middle';
+        og.fillText('OPEN', 64, 30);
+        const oTex = new THREE.CanvasTexture(oc); oTex.colorSpace = THREE.SRGBColorSpace;
+        const openSign = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.105), new THREE.MeshBasicMaterial({ map: oTex }));
         openSign.position.set(dx, Math.min(1.56, dTop - 0.25), dRecess + 0.03); group.add(openSign);
       }
       // Window mullions & horizontal heritage transom muntin bars (+ stained-glass glas-in-lood on heritage cafes!)
@@ -4058,7 +4449,11 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         bg.strokeStyle = 'rgba(255,255,255,0.6)'; bg.lineWidth = 6; bg.strokeRect(6, 6, 116, 116);
         bg.fillStyle = '#ffffff'; bg.textAlign = 'center'; bg.textBaseline = 'middle';
         if (theme.blade.glyph === 'cross') { bg.fillRect(50, 24, 28, 80); bg.fillRect(24, 50, 80, 28); }
-        else if (theme.blade.glyph === 'ah') { bg.font = '900 62px system-ui,sans-serif'; bg.fillText('ah', 64, 68); }
+        else if (theme.blade.glyph === 'ah') {
+          bg.fillStyle = '#009fe3';
+          bg.beginPath(); bg.moveTo(64, 18); bg.lineTo(108, 48); bg.lineTo(100, 108); bg.lineTo(28, 108); bg.lineTo(20, 48); bg.closePath(); bg.fill();
+          bg.fillStyle = '#ffffff'; bg.font = '900 50px system-ui,sans-serif'; bg.fillText('ah', 64, 70);
+        }
         else if (theme.blade.glyph === 'beer') { bg.font = '800 32px system-ui,sans-serif'; bg.fillText('BIER', 64, 66); }
         else if (theme.blade.glyph === 'dd') { bg.font = '900 54px system-ui,sans-serif'; bg.fillText('DD', 64, 68); }
         else if (theme.blade.glyph === 'bike') { bg.font = '800 26px system-ui,sans-serif'; bg.fillText('FIETS', 64, 66); }
@@ -4067,7 +4462,20 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         else if (theme.blade.glyph === 'kv') { bg.font = '900 30px system-ui,sans-serif'; bg.fillText('KRUID', 64, 52); bg.fillText('VAT', 64, 82); }
         else if (theme.blade.glyph === 'stach') { bg.font = '900 28px system-ui,sans-serif'; bg.fillText('STACH', 64, 66); }
         else if (theme.blade.glyph === 'hema') { bg.font = '900 32px system-ui,sans-serif'; bg.fillText('HEMA', 64, 66); }
-        else if (theme.blade.glyph === 'febo') { bg.fillStyle = '#f8d020'; bg.font = '900 34px system-ui,sans-serif'; bg.fillText('FEBO', 64, 66); }
+        else if (theme.blade.glyph === 'choco') { bg.font = '700 24px Georgia,serif'; bg.fillText('BONBON', 64, 66); }
+        else if (theme.blade.glyph === 'deli') { bg.font = '800 32px Georgia,serif'; bg.fillText('DELI', 64, 66); }
+        else if (theme.blade.glyph === 'vinyl') { bg.font = '900 28px system-ui,sans-serif'; bg.fillText('VINYL', 64, 66); }
+        else if (theme.blade.glyph === 'toys') { bg.font = '900 30px system-ui,sans-serif'; bg.fillText('TOYS', 64, 66); }
+        else if (theme.blade.glyph === 'dier') { bg.font = '900 30px system-ui,sans-serif'; bg.fillText('DIER', 64, 66); }
+        else if (theme.blade.glyph === 'verf') { bg.fillStyle = '#181818'; bg.font = '900 32px system-ui,sans-serif'; bg.fillText('VERF', 64, 66); }
+        else if (theme.blade.glyph === 'papier') { bg.font = '700 25px Georgia,serif'; bg.fillText('PAPIER', 64, 66); }
+        else if (theme.blade.glyph === 'maat') { bg.font = '700 28px Georgia,serif'; bg.fillText('MAAT', 64, 66); }
+        else if (theme.blade.glyph === 'gym') { bg.font = '900 34px system-ui,sans-serif'; bg.fillText('GYM', 64, 66); }
+        else if (theme.blade.glyph === 'hotel') { bg.fillStyle = '#e8c468'; bg.font = '700 26px Georgia,serif'; bg.fillText('HOTEL', 64, 66); }
+        else if (theme.blade.glyph === 'bar') { bg.font = '900 34px system-ui,sans-serif'; bg.fillText('BAR', 64, 66); }
+        else if (theme.blade.glyph === 'patat') { bg.font = '900 28px system-ui,sans-serif'; bg.fillText('PATAT', 64, 66); }
+        else if (theme.blade.glyph === 'wafel') { bg.font = '900 27px system-ui,sans-serif'; bg.fillText('WAFEL', 64, 66); }
+        else if (theme.blade.glyph === 'febo') { bg.fillStyle = '#ffffff'; bg.font = '900 34px system-ui,sans-serif'; bg.fillText('FEBO', 64, 66); }
         else if (theme.blade.glyph === 'mcd') { bg.fillStyle = '#f4b818'; bg.font = '900 72px system-ui,sans-serif'; bg.fillText('M', 64, 70); }
         else if (theme.blade.glyph === 'lidl') { bg.fillStyle = '#fff000'; bg.font = '900 42px system-ui,sans-serif'; bg.fillText('LIDL', 64, 68); }
         else if (theme.blade.glyph === 'action') { bg.font = '900 26px system-ui,sans-serif'; bg.fillText('ACTION', 64, 66); }
@@ -4371,6 +4779,16 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     camera.lookAt(0, 1.75, 0);
     renderer.render(scene, camera);
   }
+
+  window.shopfrontsPage.renderThumb = (idx) => {
+    const e = state.entries[idx];
+    if (!e) return null;
+    active = e; shape = 'pui'; variant = 0; yaw = 0.24; pitch = 0.06;
+    buildScene();
+    return cv.toDataURL('image/webp', 0.9);
+  };
+  window.shopfrontsPage.entriesCount = () => state.entries.length;
+  window.shopfrontsPage.thumbFile = (idx) => state.entries[idx]?.thumb?.split('/').pop() || null;
 
   document.getElementById('grid').addEventListener('click', ev => {
     const btn = ev.target.closest?.('button[data-preview]');

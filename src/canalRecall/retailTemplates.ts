@@ -16,7 +16,7 @@
 import type { GoodsKind } from './retailGoods.js';
 import type { TypeFace } from './retailTypeFaces.js';
 import { retailRealOn } from './retailPages.js';
-import { INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_R3_LOOKS, INDIE_R4_LOOKS, INDIE_TEMPLATES, SALON4_ACCEPTED, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
+import { INDIE_BREAKOUT_TEMPLATES, INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_R3_LOOKS, INDIE_R4_LOOKS, INDIE_TEMPLATES, SALON4_ACCEPTED, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
 import { retailIndie3On } from './retailIndie3.js';
 import { retailIndie2On } from './retailIndie2.js';
 import { SALON3 } from './retailR3.js';
@@ -89,11 +89,13 @@ export const RETAIL_TEMPLATES = [
   // Lane r25-d-shop-hosting-20261129: an honestly vacant unit (OSM shop=vacant or disused:*): papered glass and a
   // TE HUUR board. Only rows the fill lists (`?shopFill=0` drops them, shopSpan.ts shopFillOn).
   'vacant',
+  // Lane storefronts-3d-20261208: subcategories broken out from famFood/famGoods/famServices/famHoreca/famHealth.
+  ...INDIE_BREAKOUT_TEMPLATES,
 ] as const;
 /** The chain-type templates (lane retail-real): drawn only for a chain, only with retailReal on. */
 export const CHAIN_TYPE_TEMPLATES: readonly RetailTemplate[] = ['supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety'];
 /** Templates that exist only with retailReal on (`?retailReal=0` draws those pands as round n did: no template). */
-export const REAL_ONLY_TEMPLATES: readonly RetailTemplate[] = [...CHAIN_TYPE_TEMPLATES, 'tattoo', 'snackbar', ...INDIE_TEMPLATES];
+export const REAL_ONLY_TEMPLATES: readonly RetailTemplate[] = [...CHAIN_TYPE_TEMPLATES, 'tattoo', 'snackbar', ...INDIE_TEMPLATES, ...INDIE_BREAKOUT_TEMPLATES];
 export type RetailTemplate = (typeof RETAIL_TEMPLATES)[number];
 export const CHAIN_TEMPLATES: readonly RetailTemplate[] = ['ah', 'jumbo', 'dirk', 'etos', 'hema', 'action', 'febo', 'stach', 'sla', 'bruna', 'bestseller', 'duck', 'moneyTransfer', 'gallgall', 'mcdonalds', 'kruidvat'];
 
@@ -310,7 +312,7 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   variety: { fascia: '#ffffff', letters: '#1d1d1b', content: 'shelves', lit: true },
   tattoo: { fascia: '#1d1d1b', letters: '#e8dcc0', word: 'name', content: 'neon', lit: false },
   snackbar: { fascia: '#1d1d1b', letters: '#f2d16b', word: 'name', content: 'counter', lit: true },
-  ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v])) as Record<(typeof INDIE_TEMPLATES)[number], TemplateLook>,
+  ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v])) as Record<(typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number], TemplateLook>,
   // Lane r25-d: a vacant unit as the street shows one: whitewashed or papered glass, an agent's white board with red
   // TE HUUR, no goods, a plain grey frame.
   vacant: { fascia: '#f4f2ec', letters: '#c8341f', word: 'TE HUUR', content: 'papered', lit: false, frame: '#5b5a57' },
@@ -338,7 +340,7 @@ export const TEMPLATE_REAL: Record<RetailTemplate, Partial<Pick<TemplateLook, 'g
   restaurant: { goods: 'cafe' }, cafe: { goods: 'cafe' }, clothes: { goods: 'clothing' }, shoes: { goods: 'shoes' }, optician: { goods: 'optician' },
   telecom: { goods: 'phones' }, cosmetics: { goods: 'cosmetics' }, liquor: { goods: 'liquor' }, variety: { goods: 'aisles' },
   tattoo: { goods: 'tattoo', face: 'serif' }, snackbar: { goods: 'frites', face: 'condensed' },
-  ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }])) as Record<(typeof INDIE_TEMPLATES)[number], Partial<Pick<TemplateLook, 'goods' | 'face' | 'lit'>>>,
+  ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }])) as Record<(typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number], Partial<Pick<TemplateLook, 'goods' | 'face' | 'lit'>>>,
   vacant: {},
 };
 /**

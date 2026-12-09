@@ -23,6 +23,8 @@ test('categories: the most specific FSQ path wins, a null stops a broader rule',
   assert.deepEqual(fsqRule('Dining and Drinking > Bar > Pub'), { amenity: 'pub' });
   assert.equal(fsqRule('Dining and Drinking > Bar > Cocktail Bar'), null);
   assert.deepEqual(fsqRule('Dining and Drinking > Restaurant > Italian Restaurant'), { amenity: 'restaurant' });
+  assert.deepEqual(fsqRule('Retail > Food and Beverage Retail > Chocolate Store'), { shop: 'chocolate' });
+  assert.deepEqual(fsqRule('Retail > Pet Store'), { shop: 'pet' });
   assert.equal(fsqRule('Health and Medicine > Dentist'), undefined);
   // Every rule key is a whole path (no trailing separators) and maps to OSM-style tags or null.
   for (const [k, v] of Object.entries(FSQ_TAGS)) { assert.ok(!/>\s*$/.test(k), k); assert.ok(v === null || Object.keys(v).length > 0, k); }
