@@ -256620,17 +256620,19 @@
           ]
         ]
       },
+      "status": "held",
+      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -17.22500228881836,
-          -1.1920929132713809e-8,
+          -18.309507369995117,
+          -4.7683716530855236e-8,
           -17.99686622619629
         ],
         "max": [
-          33.65700149536133,
-          19.299999237060547,
-          39.39500045776367
+          34.26668167114258,
+          17.799999237060547,
+          39.67103958129883
         ]
       },
       "placement": {
@@ -256644,27 +256646,28 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 57.39186668395996,
-        "heightMetres": 19.299999248981475,
-        "depthMetres": 50.88200378417969,
-        "depthCoverage": 1.0035898182283962
+        "widthMetres": 57.66790580749512,
+        "heightMetres": 17.799999284744263,
+        "depthMetres": 52.576189041137695,
+        "depthCoverage": 1.037005701008633
       },
-      "triangles": 5855,
-      "bytes": 93124,
+      "triangles": 12580,
+      "bytes": 189504,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4540ef754d706d6f",
+        "sourceHash": "7a1067aae8ebd088",
         "buildVersion": 2,
-        "bytes": 48524,
-        "triangles": 2490
+        "bytes": 78552,
+        "triangles": 4246
       },
       "lod2": {
-        "sourceHash": "4540ef754d706d6f",
+        "sourceHash": "7a1067aae8ebd088",
         "buildVersion": 6,
-        "bytes": 15420,
-        "triangles": 599,
+        "bytes": 15272,
+        "triangles": 598,
         "cap": 600
-      }
+      },
+      "held": true
     },
     "roodenburgh-legmeerstraat-west": {
       "id": "roodenburgh-legmeerstraat-west",
