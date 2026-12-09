@@ -1,0 +1,218 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-69-85-prinsengracht-750-754",
+ "pand": "0363100012178562",
+ "brief": "scripts/landmarks/reguliersgracht-69-85-prinsengracht-750-754-brief.md",
+ "signature": [
+  "reg69-85-canal-row-and-twin-bell-gables",
+  "reg77-two-storey-erker",
+  "utrdw3-5-curved-corner-and-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-268",
+   "bearing": 268,
+   "lengthM": 47,
+   "centre": [4.8963645, 52.361215],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00756",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg69-85-canal-row-and-twin-bell-gables",
+     "kind": "gable-stone",
+     "where": "Reguliersgracht 69-85 & Prinsengracht 750 canal front",
+     "plan": "modelled",
+     "how": "Brick and dark charcoal canal houses over stone souterrains and stoops, twin sandstone bell gables at #73-#75, spout/stepped gable at #83, white cornices and Prinsengracht 750 corner shopfront",
+     "approxSizeM": [47.0, 17.6],
+     "seenIn": "recording_2025-07-14_05-25-22_00756"
+    },
+    {
+     "id": "reg77-two-storey-erker",
+     "kind": "other",
+     "where": "Reguliersgracht 77 dark charcoal front",
+     "plan": "modelled",
+     "how": "Two-storey projecting white timber bay window (erker) over dark ground bay with mansard attic sash",
+     "approxSizeM": [2.2, 5.4],
+     "seenIn": "recording_2025-07-14_05-25-22_00756"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 19.8,
+   "centre": [4.89652, 52.3610305],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01452",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw3-5-curved-corner-and-shopfront",
+     "kind": "other",
+     "where": "Reguliersgracht 85 / Utrechtsedwarsstraat 3-5 south front",
+     "plan": "modelled",
+     "how": "Brown brick corner bays curving into dark charcoal #3 with wide white-framed double garage/shopfront and red brick #5",
+     "approxSizeM": [19.8, 9.7],
+     "seenIn": "recording_2025-07-14_06-43-08_01452"
+    }
+   ]
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 15.1,
+   "centre": [4.8964405, 52.361381],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01349",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr754-duif-alley-flank",
+     "kind": "other",
+     "where": "Prinsengracht 750-754 / Reguliersgracht 69 east courtyard and alley walls",
+     "plan": "simplified",
+     "how": "Courtyard brick walls glazed via zoned bays where unobstructed; party wall against De Duif left plain",
+     "approxSizeM": [15.1, 17.6],
+     "seenIn": "recording_2025-06-16_06-42-40_01349"
+    }
+   ]
+  },
+  {
+   "tag": "w04-353",
+   "bearing": 353,
+   "lengthM": 10.2,
+   "centre": [4.8965659, 52.3610935],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00729",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw5-courtyard-north",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 5 north courtyard wall",
+     "plan": "modelled",
+     "how": "Red brick courtyard wall with zoned sash windows",
+     "approxSizeM": [7.5, 9.6],
+     "seenIn": "recording_2025-07-14_05-25-22_00729"
+    }
+   ]
+  },
+  {
+   "tag": "w05-177",
+   "bearing": 177,
+   "lengthM": 7,
+   "centre": [4.8965676, 52.3611411],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01452",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg77-rear-wing",
+     "kind": "other",
+     "where": "Reguliersgracht 77 rear courtyard wing",
+     "plan": "simplified",
+     "how": "Brick courtyard wing with zoned sash bays where unobstructed",
+     "approxSizeM": [7.0, 12.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01452"
+    }
+   ]
+  },
+  {
+   "tag": "w06-82",
+   "bearing": 82,
+   "lengthM": 5.4,
+   "centre": [4.8965221, 52.3611152],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01448",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg79-rear-wing",
+     "kind": "other",
+     "where": "Reguliersgracht 79 east courtyard wing",
+     "plan": "simplified",
+     "how": "Brick courtyard rear wall with zoned sash bays",
+     "approxSizeM": [5.4, 15.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01448"
+    }
+   ]
+  },
+  {
+   "tag": "w07-86",
+   "bearing": 86,
+   "lengthM": 4.8,
+   "centre": [4.8965425, 52.3612186],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01446",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg75-rear-wing",
+     "kind": "other",
+     "where": "Reguliersgracht 75 courtyard wing",
+     "plan": "simplified",
+     "how": "Brick courtyard wall glazed via zoned bays where clear of neighbours",
+     "approxSizeM": [4.8, 9.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01446"
+    }
+   ]
+  },
+  {
+   "tag": "w08-358",
+   "bearing": 358,
+   "lengthM": 4.4,
+   "centre": [4.896577, 52.3611981],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01347",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr754-rusticated-portal-and-gable-stone",
+     "kind": "gable-stone",
+     "where": "Prinsengracht 754 canal front entrance and bridge plaque",
+     "plan": "modelled",
+     "how": "Rusticated stone ground storey with arched portal and sandstone bridge plaque above on Prinsengracht 754 front",
+     "approxSizeM": [5.3, 17.7],
+     "seenIn": "recording_2025-06-16_06-42-40_01347"
+    }
+   ]
+  },
+  {
+   "tag": "w09-357",
+   "bearing": 357,
+   "lengthM": 4.1,
+   "centre": [4.896531, 52.361264],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01347",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "reg73-rear-court-wall",
+     "kind": "other",
+     "where": "Reguliersgracht 73 north courtyard return",
+     "plan": "simplified",
+     "how": "Courtyard wall treated uniformly by zoned/plain rules",
+     "approxSizeM": [4.1, 8.4],
+     "seenIn": "recording_2025-06-16_06-42-40_01347"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

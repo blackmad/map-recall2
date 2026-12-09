@@ -1,0 +1,239 @@
+{
+ "schemaVersion": 1,
+ "id": "frederiksplein-10-32",
+ "pand": "0363100012178442",
+ "brief": "scripts/landmarks/frederiksplein-10-32-brief.md",
+ "signature": [
+  "fred12-14-stucco-mansion-and-charcoal-house",
+  "fred20-26-curved-stone-corner-and-speklagen-houses",
+  "fred16-18-brick-balconies-and-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 17.9,
+   "centre": [4.8984315, 52.3609515],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01463",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred20-26-curved-stone-corner-and-speklagen-houses",
+     "kind": "balcony-ironwork",
+     "where": "Frederiksplein 20-32 west front",
+     "plan": "modelled",
+     "how": "Curved stone/brick #20 with dark ground shopfront and 1st-floor erker, #22 brick, #24 stone/charcoal arched arcade & curved erker, #26 red brick with stone speklagen & portal, #28-#32",
+     "approxSizeM": [44.7, 16.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01463"
+    },
+    {
+     "id": "fred16-18-brick-balconies-and-portal",
+     "kind": "balcony-ironwork",
+     "where": "Frederiksplein 16-18",
+     "plan": "modelled",
+     "how": "Red brick facade with stone pilasters, arched entrance surround, balconies and projecting stone cornice",
+     "approxSizeM": [13.0, 16.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01463"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 14.4,
+   "centre": [4.8982825, 52.3609955],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01463",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred18-west-courtyard-flank",
+     "kind": "other",
+     "where": "Frederiksplein 18 west courtyard flank",
+     "plan": "simplified",
+     "how": "Courtyard flank treated via zoned/plain rules",
+     "approxSizeM": [14.4, 16.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01463"
+    }
+   ]
+  },
+  {
+   "tag": "w03-72",
+   "bearing": 72,
+   "lengthM": 11.9,
+   "centre": [4.898624, 52.361049],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01464",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred12-14-stucco-mansion-and-charcoal-house",
+     "kind": "relief",
+     "where": "Frederiksplein 10-14 east front",
+     "plan": "modelled",
+     "how": "Ornate 4-bay cream stucco mansion (#12) with tall multi-pane sashes, relief lintels and stoop, flanked by dark charcoal #14 and stone-banded #10",
+     "approxSizeM": [19.1, 17.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01464"
+    }
+   ]
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 10.3,
+   "centre": [4.89838, 52.3611035],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01463",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+    "items": [
+    {
+     "id": "fred18-rear-court-north",
+     "kind": "other",
+     "where": "Frederiksplein 18 rear courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard rear glazed via zoned bays where unobstructed",
+     "approxSizeM": [10.3, 15.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01463"
+    }
+   ]
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 6.2,
+   "centre": [4.898322, 52.361063],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00729",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred18-rear-west-wing",
+     "kind": "other",
+     "where": "Frederiksplein 18 rear wing",
+     "plan": "simplified",
+     "how": "Courtyard wing treated via zoned/plain rules",
+     "approxSizeM": [6.2, 15.9],
+     "seenIn": "recording_2025-07-14_05-25-22_00729"
+    }
+   ]
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 5.5,
+   "centre": [4.8986055, 52.3609885],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01464",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred14-charcoal-bay",
+     "kind": "other",
+     "where": "Frederiksplein 14",
+     "plan": "modelled",
+     "how": "Dark charcoal 3-bay house over grey stone souterrain with white cornice",
+     "approxSizeM": [5.5, 13.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01464"
+    }
+   ]
+  },
+  {
+   "tag": "w07-74",
+   "bearing": 74,
+   "lengthM": 4.8,
+   "centre": [4.8985235, 52.3611565],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01464",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred18-east-rear",
+     "kind": "other",
+     "where": "Frederiksplein 18 east courtyard return",
+     "plan": "simplified",
+     "how": "Courtyard return treated via zoned/plain rules",
+     "approxSizeM": [4.8, 13.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01464"
+    }
+   ]
+  },
+  {
+   "tag": "w08-342",
+   "bearing": 342,
+   "lengthM": 4.5,
+   "centre": [4.8984825, 52.3611705],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01464",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred18-north-annex",
+     "kind": "other",
+     "where": "Frederiksplein 18 north courtyard annex",
+     "plan": "simplified",
+     "how": "Courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [4.5, 8.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01464"
+    }
+   ]
+  },
+  {
+   "tag": "w09-71",
+   "bearing": 71,
+   "lengthM": 4.4,
+   "centre": [4.898295, 52.3610435],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01463",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred20-east-court",
+     "kind": "other",
+     "where": "Frederiksplein 20 east courtyard return",
+     "plan": "simplified",
+     "how": "Courtyard wall glazed via zoned bays where unobstructed",
+     "approxSizeM": [4.4, 11.7],
+     "seenIn": "recording_2025-07-14_06-43-08_01463"
+    }
+   ]
+  },
+  {
+   "tag": "w10-72",
+   "bearing": 72,
+   "lengthM": 4.3,
+   "centre": [4.8985345, 52.3611085],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01463",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred14-east-court",
+     "kind": "other",
+     "where": "Frederiksplein 14 east courtyard flank",
+     "plan": "simplified",
+     "how": "Courtyard flank glazed via zoned bays where clear",
+     "approxSizeM": [4.3, 12.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01463"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

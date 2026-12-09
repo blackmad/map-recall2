@@ -1,0 +1,27 @@
+{
+ "id": "reguliersgracht-87-105-utrechtsedwarsstraat-4-6",
+ "name": "Reguliersgracht 87-105 & Utrechtsedwarsstraat 4-6",
+ "heightMetres": 16.6,
+ "bagYear": 1780,
+ "galleryView": {
+  "yawDeg": 268,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7f4334",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#9e6244",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012177813, 0363100012177833, 0363100012178556, 0363100012178555, 0363100012177837, 0363100012177836, 0363100012177835, 0363100012177834, 0363100012177851, 0363100012177850, 0363100012177845, 0363100012253760; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/reguliersgracht-87-105-utrechtsedwarsstraat-4-6-brief.md & reguliersgracht-87-105-utrechtsedwarsstraat-4-6-inventory.json.",
+ "attribution": {
+  "title": "Reguliersgracht 87-105 & Utrechtsedwarsstraat 4-6",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

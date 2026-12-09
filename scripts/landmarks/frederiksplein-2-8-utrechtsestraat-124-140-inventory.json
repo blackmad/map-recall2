@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "id": "frederiksplein-2-8-utrechtsestraat-124-140",
+ "pand": "0363100012178434",
+ "brief": "scripts/landmarks/frederiksplein-2-8-utrechtsestraat-124-140-brief.md",
+ "signature": [
+  "fred2-utr140-curved-stucco-corner-erker",
+  "fred4-8-brick-stoop-and-red-awning",
+  "utr124-138-shopping-street-row-and-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 32,
+   "centre": [4.899044, 52.361085],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01465",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred4-8-brick-stoop-and-red-awning",
+     "kind": "canopy",
+     "where": "Frederiksplein 4-8",
+     "plan": "modelled",
+     "how": "Brown brick #6-8 with raised stoop and white stone ground bays, and dark charcoal #4 with red shopfront awning",
+     "approxSizeM": [17.1, 16.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01465"
+    },
+    {
+     "id": "fred2-utr140-curved-stucco-corner-erker",
+     "kind": "balcony-ironwork",
+     "where": "Frederiksplein 2 / Utrechtsestraat 140 corner",
+     "plan": "modelled",
+     "how": "White stuccoed commercial corner building with dark ground shopfront, projecting 1st-floor curved white bay window (erker) and balcony rail",
+     "approxSizeM": [14.7, 12.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01465"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 28.2,
+   "centre": [4.898791, 52.3611945],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01464",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred6-west-courtyard-flank",
+     "kind": "other",
+     "where": "Frederiksplein 6 west courtyard flank",
+     "plan": "simplified",
+     "how": "Courtyard flank glazed via zoned bays where unobstructed",
+     "approxSizeM": [28.2, 16.4],
+     "seenIn": "recording_2025-07-14_06-43-08_01464"
+    }
+   ]
+  },
+  {
+   "tag": "w03-347",
+   "bearing": 347,
+   "lengthM": 19.9,
+   "centre": [4.8989775, 52.361294],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01427",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr124-138-shopping-street-row-and-gables",
+     "kind": "gable-stone",
+     "where": "Utrechtsestraat 124-138 east shopping street front",
+     "plan": "modelled",
+     "how": "Continuous Utrechtsestraat shopping row (#136-138 stone/charcoal, #134 red brick with walnut shopfront, #132 charcoal with arched shop and erker, #128-130 brick bell/neck gables, #124-126)",
+     "approxSizeM": [44.2, 19.1],
+     "seenIn": "recording_2025-07-14_06-43-08_01427"
+    }
+   ]
+  },
+  {
+   "tag": "w04-76",
+   "bearing": 76,
+   "lengthM": 16.7,
+   "centre": [4.8991645, 52.361152],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01148",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utr136-140-east-front",
+     "kind": "other",
+     "where": "Utrechtsestraat 136-140",
+     "plan": "modelled",
+     "how": "White stuccoed #140 corner with dark shopfront and #136-138 dark charcoal/stone commercial bays",
+     "approxSizeM": [16.7, 17.3],
+     "seenIn": "recording_2025-07-14_06-43-08_01148"
+    }
+   ]
+  },
+  {
+   "tag": "w05-342",
+   "bearing": 342,
+   "lengthM": 10.5,
+   "centre": [4.8987025, 52.3613225],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01427",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred6-north-court-annex",
+     "kind": "other",
+     "where": "Frederiksplein 6 north courtyard annex",
+     "plan": "simplified",
+     "how": "Low courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [10.5, 2.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01427"
+    }
+   ]
+  },
+  {
+   "tag": "w06-75",
+   "bearing": 75,
+   "lengthM": 9.2,
+   "centre": [4.898794, 52.3612945],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01151",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fred6-east-court-annex",
+     "kind": "other",
+     "where": "Frederiksplein 6 east courtyard annex",
+     "plan": "simplified",
+     "how": "Courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [9.2, 7.4],
+     "seenIn": "recording_2025-07-14_06-43-08_01151"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

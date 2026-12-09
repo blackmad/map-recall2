@@ -1,0 +1,164 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsedwarsstraat-32-68",
+ "pand": "0363100012171002",
+ "brief": "scripts/landmarks/utrechtsedwarsstraat-32-68-brief.md",
+ "signature": [
+  "utrdw44-48-curved-stone-arcade-and-juliet-rails",
+  "utrdw52-arched-carriage-portal",
+  "utrdw32-68-mixed-historic-and-infill-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-344",
+   "bearing": 344,
+   "lengthM": 46,
+   "centre": [4.8979525, 52.3612005],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002824_pano_0021_000033",
+   "capturedAt": "2022-10-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw44-48-curved-stone-arcade-and-juliet-rails",
+     "kind": "balcony-ironwork",
+     "where": "Utrechtsedwarsstraat 44-48",
+     "plan": "modelled",
+     "how": "2007 curved brick apartment block with stone-clad ground arcade, dark Juliet balcony railings on upper floors and corniced attic dormer",
+     "approxSizeM": [18.6, 12.4],
+     "seenIn": "TMX7316010203-002824_pano_0021_000033"
+    },
+    {
+     "id": "utrdw52-arched-carriage-portal",
+     "kind": "relief",
+     "where": "Utrechtsedwarsstraat 52",
+     "plan": "modelled",
+     "how": "Historic brick house with sandstone-trimmed arched double carriage doors and multi-pane upper windows",
+     "approxSizeM": [4.4, 9.2],
+     "seenIn": "TMX7316010203-002824_pano_0021_000033"
+    },
+    {
+     "id": "utrdw32-68-mixed-historic-and-infill-row",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 32-68 north street front",
+     "plan": "modelled",
+     "how": "Full 98 m row spanning #66-68 tall brick building, #62-64 and #60, #58 spout gable, #56 brick infill, #54 timber pui, #40-42 brick shopfront and #32-38 infill",
+     "approxSizeM": [98.1, 14.1],
+     "seenIn": "TMX7316010203-002824_pano_0021_000033"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 15.8,
+   "centre": [4.8976355, 52.3611085],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01433",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw32-west-flank",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 32-40 west courtyard return",
+     "plan": "simplified",
+     "how": "Courtyard return walls treated via zoned/plain rules",
+     "approxSizeM": [15.8, 7.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01433"
+    }
+   ]
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 13.2,
+   "centre": [4.898276, 52.3612155],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01430",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw58-east-court-wall",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 58 east courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall glazed via zoned bays where unobstructed",
+     "approxSizeM": [13.2, 2.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01430"
+    }
+   ]
+  },
+  {
+   "tag": "w07-71",
+   "bearing": 71,
+   "lengthM": 6,
+   "centre": [4.897744, 52.3610625],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01431",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw40-east-court-wing",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 40 east courtyard wing",
+     "plan": "simplified",
+     "how": "Courtyard wing treated via zoned/plain rules",
+     "approxSizeM": [6.0, 10.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01431"
+    }
+   ]
+  },
+  {
+   "tag": "w08-162",
+   "bearing": 162,
+   "lengthM": 5.6,
+   "centre": [4.8983385, 52.361156],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01362",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw62-rear-court",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 62 south courtyard rear",
+     "plan": "simplified",
+     "how": "Courtyard rear treated via zoned/plain rules",
+     "approxSizeM": [5.6, 14.1],
+     "seenIn": "recording_2025-06-16_06-42-40_01362"
+    }
+   ]
+  },
+  {
+   "tag": "w10-343",
+   "bearing": 343,
+   "lengthM": 4.4,
+   "centre": [4.898336, 52.3611865],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01427",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw60-street-bay",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 60",
+     "plan": "modelled",
+     "how": "Brick street house with white timber shop/window frame",
+     "approxSizeM": [4.1, 8.7],
+     "seenIn": "recording_2025-07-14_06-43-08_01427"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

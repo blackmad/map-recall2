@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "falckstraat-1-15",
+ "pand": "0363100012178551",
+ "brief": "scripts/landmarks/falckstraat-1-15-brief.md",
+ "signature": [
+  "falck11-13-curved-balconies-and-walnut-arcade",
+  "falck15-tall-charcoal-garage-block",
+  "falck1-9-reguliersgracht105a-houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 21.6,
+   "centre": [4.896682, 52.360731],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00766",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck11-west-courtyard-flank",
+     "kind": "other",
+     "where": "Falckstraat 11 west courtyard flank",
+     "plan": "simplified",
+     "how": "Brick courtyard wing glazed via zoned bays where unobstructed",
+     "approxSizeM": [21.6, 18.5],
+     "seenIn": "recording_2025-07-14_05-25-22_00766"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 17.1,
+   "centre": [4.896752, 52.3606765],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01457",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck11-13-curved-balconies-and-walnut-arcade",
+     "kind": "balcony-ironwork",
+     "where": "Falckstraat 11-13",
+     "plan": "modelled",
+     "how": "Warm brick 4-storey warehouse conversion with double-height walnut timber carriage entrance and three tiers of curved wrought-iron balconies",
+     "approxSizeM": [7.5, 17.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01457"
+    },
+    {
+     "id": "falck15-tall-charcoal-garage-block",
+     "kind": "other",
+     "where": "Falckstraat 15",
+     "plan": "modelled",
+     "how": "Tall 5-storey dark grey/charcoal brick facade with recessed ground garage portal under white lintel and 4-bay upper window grid",
+     "approxSizeM": [9.7, 19.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01457"
+    },
+    {
+     "id": "falck1-9-reguliersgracht105a-houses",
+     "kind": "other",
+     "where": "Falckstraat 1-9 & Reguliersgracht 105A",
+     "plan": "modelled",
+     "how": "Corner #1/Reguliersgracht 105A and #3-9 brick/charcoal houses with raised stoops, white cornices and projecting bay window",
+     "approxSizeM": [23.0, 14.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01457"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 5.8,
+   "centre": [4.896688, 52.3608785],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00762",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck15-rear-courtyard",
+     "kind": "other",
+     "where": "Falckstraat 15 rear courtyard wing",
+     "plan": "simplified",
+     "how": "Courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [5.8, 5.9],
+     "seenIn": "recording_2025-07-14_05-25-22_00762"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

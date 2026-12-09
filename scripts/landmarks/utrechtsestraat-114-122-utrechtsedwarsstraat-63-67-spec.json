@@ -1,0 +1,27 @@
+{
+ "id": "utrechtsestraat-114-122-utrechtsedwarsstraat-63-67",
+ "name": "Utrechtsestraat 114-122 & Utrechtsedwarsstraat 63-67",
+ "heightMetres": 14.5,
+ "bagYear": 1820,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7f4334",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#9e6244",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178604, 0363100012178600, 0363100012171775, 0363100012171774, 0363100012171776, 0363100012178515, 0363100012178510, 0363100012178511; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/utrechtsestraat-114-122-utrechtsedwarsstraat-63-67-brief.md & utrechtsestraat-114-122-utrechtsedwarsstraat-63-67-inventory.json.",
+ "attribution": {
+  "title": "Utrechtsestraat 114-122 & Utrechtsedwarsstraat 63-67",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

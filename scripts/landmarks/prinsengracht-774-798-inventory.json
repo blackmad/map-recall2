@@ -1,0 +1,230 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-774-798",
+ "pand": "0363100012171006",
+ "brief": "scripts/landmarks/prinsengracht-774-798-brief.md",
+ "signature": [
+  "pr794-798-stucco-mansions-and-stoops",
+  "pr776-778-twin-bell-gables",
+  "pr794-rear-erker-and-zwarte-paart-stone"
+ ],
+ "walls": [
+  {
+   "tag": "w01-344",
+   "bearing": 344,
+   "lengthM": 22.8,
+   "centre": [4.8983435, 52.361796],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000873",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr794-798-stucco-mansions-and-stoops",
+     "kind": "balcony-ironwork",
+     "where": "Prinsengracht 792-798 canal front",
+     "plan": "modelled",
+     "how": "Cream stuccoed canal facades (#798 with wall anchors, #796 over charcoal souterrain, #794 with raised stoop and pilasters/crest), plus #792 brick house with Juliet rails and dormer",
+     "approxSizeM": [22.8, 16.2],
+     "seenIn": "TMX7316010203-002952_pano_0003_000873"
+    }
+   ]
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 15,
+   "centre": [4.898092, 52.3616805],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01364",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr788-west-courtyard-step",
+     "kind": "other",
+     "where": "Prinsengracht 786-788 west courtyard step",
+     "plan": "simplified",
+     "how": "Courtyard setback walls treated via zoned/plain rules",
+     "approxSizeM": [15.0, 17.8],
+     "seenIn": "recording_2025-06-16_06-42-40_01364"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 9.2,
+   "centre": [4.8984765, 52.3616385],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01423",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr798-courtyard-rear",
+     "kind": "other",
+     "where": "Prinsengracht 798 rear wing",
+     "plan": "simplified",
+     "how": "Courtyard wing glazed via zoned bays",
+     "approxSizeM": [9.2, 6.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01423"
+    }
+   ]
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 8.7,
+   "centre": [4.898121, 52.3617565],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000869",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr776-778-twin-bell-gables",
+     "kind": "gable-stone",
+     "where": "Prinsengracht 774-790 canal front",
+     "plan": "modelled",
+     "how": "Stuccoed #790 with mansard dormer, brick #788 with stone speklagen, #784-786 with walnut portal, #782 stucco, #780 brick, #776-#778 bell gables, and #774 tall 4-storey warehouse",
+     "approxSizeM": [48.0, 18.9],
+     "seenIn": "TMX7316010203-002952_pano_0003_000869"
+    }
+   ]
+  },
+  {
+   "tag": "w05-74",
+   "bearing": 74,
+   "lengthM": 8.4,
+   "centre": [4.8985235, 52.361687],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01379",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr798-east-court-wing",
+     "kind": "other",
+     "where": "Prinsengracht 798 east courtyard flank",
+     "plan": "simplified",
+     "how": "Brick courtyard wing glazed via zoned bays where clear of neighbours",
+     "approxSizeM": [8.4, 8.3],
+     "seenIn": "recording_2025-06-16_06-42-40_01379"
+    }
+   ]
+  },
+  {
+   "tag": "w06-162",
+   "bearing": 162,
+   "lengthM": 6.5,
+   "centre": [4.898357, 52.361636],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01424",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr794-rear-erker-and-zwarte-paart-stone",
+     "kind": "gable-stone",
+     "where": "Prinsengracht 794 south courtyard rear wall",
+     "plan": "modelled",
+     "how": "Red-brown brick rear facade with projecting white bay window (erker) and sandstone relief gable stone",
+     "approxSizeM": [6.5, 13.4],
+     "seenIn": "recording_2025-07-14_06-43-08_01424"
+    }
+   ]
+  },
+  {
+   "tag": "w07-253",
+   "bearing": 253,
+   "lengthM": 5.2,
+   "centre": [4.8984005, 52.3616482],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01367",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr798-west-court-wing",
+     "kind": "other",
+     "where": "Prinsengracht 798 courtyard return",
+     "plan": "simplified",
+     "how": "Courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [5.2, 6.1],
+     "seenIn": "recording_2025-06-16_06-42-40_01367"
+    }
+   ]
+  },
+  {
+   "tag": "w08-165",
+   "bearing": 165,
+   "lengthM": 4.7,
+   "centre": [4.8982055, 52.3616325],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002824_pano_0021_000031",
+   "capturedAt": "2022-10-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr790-rear-wall",
+     "kind": "other",
+     "where": "Prinsengracht 790 rear courtyard wall",
+     "plan": "simplified",
+     "how": "Courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [4.7, 4.2],
+     "seenIn": "TMX7316010203-002824_pano_0021_000031"
+    }
+   ]
+  },
+  {
+   "tag": "w09-72",
+   "bearing": 72,
+   "lengthM": 4.4,
+   "centre": [4.898192, 52.361749],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01375",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr792-east-court-step",
+     "kind": "other",
+     "where": "Prinsengracht 792 courtyard step",
+     "plan": "simplified",
+     "how": "Courtyard wall treated via zoned/plain rules",
+     "approxSizeM": [4.4, 13.8],
+     "seenIn": "recording_2025-06-16_06-42-40_01375"
+    }
+   ]
+  },
+  {
+   "tag": "w10-253",
+   "bearing": 253,
+   "lengthM": 4.3,
+   "centre": [4.8981925, 52.3617485],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01366",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "pr790-west-step",
+     "kind": "other",
+     "where": "Prinsengracht 790 upper side step",
+     "plan": "simplified",
+     "how": "Upper side step treated via zoned/plain rules",
+     "approxSizeM": [4.3, 14.3],
+     "seenIn": "recording_2025-06-16_06-42-40_01366"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

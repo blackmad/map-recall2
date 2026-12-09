@@ -1,0 +1,27 @@
+{
+ "id": "reguliersgracht-69-85-prinsengracht-750-754",
+ "name": "Reguliersgracht 69-85 & Prinsengracht 750-754",
+ "heightMetres": 18.5,
+ "bagYear": 1750,
+ "galleryView": {
+  "yawDeg": 268,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674337",
+  "red": "#7f4334",
+  "greyBrick": "#33363b",
+  "stone": "#ded5c4",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#3a2d25",
+  "ochre": "#9e6244",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178562, 0363100012171004, 0363100012171003, 0363100012171005, 0363100012178484, 0363100012178483, 0363100012178482, 0363100012177854, 0363100012177810, 0363100012177811, 0363100012177812, 0363100012177846, 0363100012177847; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/reguliersgracht-69-85-prinsengracht-750-754-brief.md & reguliersgracht-69-85-prinsengracht-750-754-inventory.json.",
+ "attribution": {
+  "title": "Reguliersgracht 69-85 & Prinsengracht 750-754",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

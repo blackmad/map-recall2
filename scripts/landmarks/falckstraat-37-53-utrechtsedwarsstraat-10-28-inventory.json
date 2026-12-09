@@ -1,0 +1,239 @@
+{
+ "schemaVersion": 1,
+ "id": "falckstraat-37-53-utrechtsedwarsstraat-10-28",
+ "pand": "0363100012177838",
+ "brief": "scripts/landmarks/falckstraat-37-53-utrechtsedwarsstraat-10-28-brief.md",
+ "signature": [
+  "falck37-41-garage-and-erker-front",
+  "falck43-53-brick-and-curved-corner-erker",
+  "utrdw10-28-curved-brick-and-charcoal-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-344",
+   "bearing": 344,
+   "lengthM": 52.7,
+   "centre": [4.897151, 52.361001],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01433",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw10-28-curved-brick-and-charcoal-row",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 10-28 north street front",
+     "plan": "modelled",
+     "how": "Curved brick #28 apartment/workshop row, 2008 infill #26B, charcoal/brick #24-26, #18-20 and charcoal #10 with red door",
+     "approxSizeM": [60.7, 17.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01433"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 50.7,
+   "centre": [4.897385, 52.360799],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01458",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck37-41-garage-and-erker-front",
+     "kind": "other",
+     "where": "Falckstraat 37-41 south front",
+     "plan": "modelled",
+     "how": "Brick complex with white-framed garage portal, 1st-floor projecting white bay window (erker), dark ground bays and awnings",
+     "approxSizeM": [25.2, 18.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01458"
+    },
+    {
+     "id": "falck43-53-brick-and-curved-corner-erker",
+     "kind": "balcony-ironwork",
+     "where": "Falckstraat 43-53 south front",
+     "plan": "modelled",
+     "how": "1928 brick/stone #43-45 with balconies, wide brick #47-51 and #53 curved brick corner with 2-storey white erker",
+     "approxSizeM": [31.2, 16.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01458"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 16.5,
+   "centre": [4.8977105, 52.3609425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01461",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck47-east-courtyard-flank",
+     "kind": "other",
+     "where": "Falckstraat 47 east courtyard flank",
+     "plan": "simplified",
+     "how": "Courtyard flank glazed via zoned bays where clear of Frederiksplein 32",
+     "approxSizeM": [16.5, 16.6],
+     "seenIn": "recording_2025-07-14_06-43-08_01461"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 16.4,
+   "centre": [4.8977105, 52.360943],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01459",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck47-west-courtyard-flank",
+     "kind": "other",
+     "where": "Falckstraat 47 west courtyard flank",
+     "plan": "simplified",
+     "how": "Courtyard flank treated via zoned/plain rules",
+     "approxSizeM": [16.4, 16.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01459"
+    }
+   ]
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 11.7,
+   "centre": [4.896827, 52.3610775],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00729",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw18-west-courtyard",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 18 west courtyard flank",
+     "plan": "simplified",
+     "how": "Courtyard flank treated via zoned/plain rules",
+     "approxSizeM": [11.7, 8.9],
+     "seenIn": "recording_2025-07-14_05-25-22_00729"
+    }
+   ]
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 11.4,
+   "centre": [4.896826, 52.3610795],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01440",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw10-east-courtyard",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 10 east courtyard return",
+     "plan": "simplified",
+     "how": "Courtyard flank treated via zoned/plain rules",
+     "approxSizeM": [11.4, 8.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01440"
+    }
+   ]
+  },
+  {
+   "tag": "w07-342",
+   "bearing": 342,
+   "lengthM": 8,
+   "centre": [4.896745, 52.3611175],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01442",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "utrdw10-charcoal-front",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 10",
+     "plan": "modelled",
+     "how": "Dark charcoal brick house with red ground door and white-framed windows",
+     "approxSizeM": [8.0, 10.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01442"
+    }
+   ]
+  },
+  {
+   "tag": "w08-162",
+   "bearing": 162,
+   "lengthM": 5.7,
+   "centre": [4.897787, 52.3608785],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01461",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck53-corner-front",
+     "kind": "other",
+     "where": "Falckstraat 53 corner bay",
+     "plan": "modelled",
+     "how": "Curved corner bay with dark shopfront and two-storey projecting white erker",
+     "approxSizeM": [5.7, 15.1],
+     "seenIn": "recording_2025-07-14_06-43-08_01461"
+    }
+   ]
+  },
+  {
+   "tag": "w09-342",
+   "bearing": 342,
+   "lengthM": 5.4,
+   "centre": [4.897687, 52.3610755],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01433",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck53-rear-court",
+     "kind": "other",
+     "where": "Falckstraat 53 north courtyard wall",
+     "plan": "simplified",
+     "how": "Low courtyard annex treated via zoned/plain rules",
+     "approxSizeM": [5.4, 3.4],
+     "seenIn": "recording_2025-07-14_06-43-08_01433"
+    }
+   ]
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 5.3,
+   "centre": [4.897638, 52.361091],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01432",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck47-east-annex",
+     "kind": "other",
+     "where": "Falckstraat 47 east courtyard wing",
+     "plan": "simplified",
+     "how": "Courtyard wing treated via zoned/plain rules",
+     "approxSizeM": [5.3, 13.2],
+     "seenIn": "recording_2025-07-14_06-43-08_01432"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
