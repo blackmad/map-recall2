@@ -252420,14 +252420,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.440946578979492,
+          -19.439973831176758,
           0,
-          -14.632025718688965
+          -14.969904899597168
         ],
         "max": [
-          21.191133499145508,
-          18.408000946044922,
-          16.5205135345459
+          21.159297943115234,
+          19.38712501525879,
+          16.75208854675293
         ]
       },
       "placement": {
@@ -252441,28 +252441,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 40.632080078125,
-        "heightMetres": 18.408000946044922,
-        "depthMetres": 31.152539253234863,
-        "depthCoverage": 0.7691985000798731
+        "widthMetres": 40.59927177429199,
+        "heightMetres": 19.38712501525879,
+        "depthMetres": 31.721993446350098,
+        "depthCoverage": 0.7832590974407432
       },
-      "triangles": 5736,
-      "bytes": 92192,
+      "triangles": 6455,
+      "bytes": 102636,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "885c0134c74a9ae6",
+        "sourceHash": "056e9ebc8961c7ee",
         "buildVersion": 2,
-        "bytes": 49376,
-        "triangles": 2566
+        "bytes": 45732,
+        "triangles": 2151
       },
       "lod2": {
-        "sourceHash": "885c0134c74a9ae6",
+        "sourceHash": "056e9ebc8961c7ee",
         "buildVersion": 6,
-        "bytes": 16596,
-        "triangles": 600,
+        "bytes": 17196,
+        "triangles": 595,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "herengracht-411-435": {
       "id": "herengracht-411-435",
@@ -252922,14 +252921,15 @@
       "materialOverrides": {
         "brick": "#58443d",
         "red": "#77493d",
-        "greyBrick": "#333130",
         "stone": "#edeae1",
         "concrete": "#9e9d97",
         "frame": "#e8e4d8",
         "dark": "#232528",
         "bronze": "#4c3024",
         "ochre": "#8a4838",
-        "slate": "#48494c"
+        "slate": "#48494c",
+        "gold": "#bca883",
+        "pink": "#1f2124"
       },
       "attribution": {
         "title": "Herengracht 491-505 (1667)",
@@ -253152,19 +253152,17 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -25.402000427246094,
-          0,
-          -15.40999984741211
+          -25.47610092163086,
+          -2.3841858265427618e-8,
+          -15.483077049255371
         ],
         "max": [
-          17.179431915283203,
-          22.93600082397461,
-          19.5201358795166
+          17.23895835876465,
+          24,
+          19.878406524658203
         ]
       },
       "placement": {
@@ -253178,27 +253176,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 42.5814323425293,
-        "heightMetres": 22.93600082397461,
-        "depthMetres": 34.93013572692871,
-        "depthCoverage": 0.8199562377213312
+        "widthMetres": 42.71505928039551,
+        "heightMetres": 24.000000023841856,
+        "depthMetres": 35.361483573913574,
+        "depthCoverage": 0.8300817740355299
       },
-      "triangles": 6114,
-      "bytes": 96584,
+      "triangles": 6093,
+      "bytes": 96616,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ecee3b4d4da2e4f8",
+        "sourceHash": "d4acde9740687903",
         "buildVersion": 2,
-        "bytes": 51964,
-        "triangles": 2790
+        "bytes": 41652,
+        "triangles": 2142
       },
       "lod2": {
-        "sourceHash": "ecee3b4d4da2e4f8",
+        "sourceHash": "d4acde9740687903",
         "buildVersion": 6,
-        "bytes": 27536,
-        "triangles": 1173
-      },
-      "held": true
+        "bytes": 20804,
+        "triangles": 881
+      }
     },
     "nieuwe-herengracht-93-143": {
       "id": "nieuwe-herengracht-93-143",
@@ -254078,7 +254075,7 @@
       },
       "bagYear": 1817,
       "materialOverrides": {
-        "brick": "#624b41",
+        "brick": "#74493c",
         "red": "#7c2e2e",
         "greyBrick": "#2d2f31",
         "stone": "#dad8cf",
@@ -254087,7 +254084,8 @@
         "dark": "#212224",
         "bronze": "#463226",
         "ochre": "#8a4737",
-        "slate": "#46484b"
+        "slate": "#46484b",
+        "pink": "#1f2124"
       },
       "attribution": {
         "title": "Kloveniersburgwal 117-143",
@@ -254774,19 +254772,17 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.185455322265625,
+          -19.38416290283203,
           0,
-          -16.097999572753906
+          -16.118999481201172
         ],
         "max": [
-          21.942277908325195,
-          18.152000427246094,
-          11.31352710723877
+          21.940279006958008,
+          19.200000762939453,
+          11.187273979187012
         ]
       },
       "placement": {
@@ -254800,28 +254796,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 41.12773323059082,
-        "heightMetres": 18.152000427246094,
-        "depthMetres": 27.411526679992676,
-        "depthCoverage": 0.6751607556648442
+        "widthMetres": 41.32444190979004,
+        "heightMetres": 19.200000762939453,
+        "depthMetres": 27.306273460388184,
+        "depthCoverage": 0.6725683118322212
       },
-      "triangles": 5842,
-      "bytes": 95568,
+      "triangles": 8567,
+      "bytes": 130404,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "002a35a990581604",
+        "sourceHash": "b7b08b8242df97ae",
         "buildVersion": 2,
-        "bytes": 48928,
-        "triangles": 2316
+        "bytes": 54140,
+        "triangles": 2860
       },
       "lod2": {
-        "sourceHash": "002a35a990581604",
+        "sourceHash": "b7b08b8242df97ae",
         "buildVersion": 6,
-        "bytes": 17168,
-        "triangles": 598,
+        "bytes": 15812,
+        "triangles": 599,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "geldersekade-2-16": {
       "id": "geldersekade-2-16",

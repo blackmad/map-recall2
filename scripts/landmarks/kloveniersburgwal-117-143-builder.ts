@@ -1,37 +1,44 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
-import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, roofSlope, type Front, type P2, type Zone} from './hand-block-kit';
+import {type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {buildHandBlock, longBand, mergeGableHalves, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
+import {houseShells, isParty, scaleRows} from './canal-ensemble-kit';
+import {neckGable} from './neck-gable';
 import source from './kloveniersburgwal-117-143-footprints.json';
 
 /**
- * Kloveniersburgwal 117-143 + Staalstraat corner block (9 contiguous panden anchored at
- * Rijksmonument 3008 / BAG 0363100012171159).
+ * Kloveniersburgwal 117-143 + Staalstraat corner block (9 panden anchored at Rijksmonument 3008 / BAG 0363100012171159).
  *
- * Read from the rectified Gemeente Amsterdam panoramas (CC BY 4.0) of
- * scripts/landmarks/kloveniersburgwal-117-143-brief.md:
- *  - NW Kloveniersburgwal canal quay (w01-299 + w03-299, 24.5 m):
- *     * Three charcoal greyBrick canal houses s 0..16.4 with crisp white dentil/console cornices,
- *       white attic shutter frieze, souterrains and white portal surrounds;
- *     * SW corner cafe "Cafe de Doelen" s 17.1..24.2: red-brown brick upper bays with white stone
- *       keystones + bracketed white cornice over grey concrete stone pub shopfront and burgundy awning.
- *  - South Staalstraat street frontage:
- *     * w05-187 Cafe de Doelen Staalstraat return (blind lozenge brick bays + burgundy awning);
- *     * w04-186 3-bay charcoal townhouse with arched white door pediment, classical cornice & arched dormer;
- *     * w02-185 Twin charcoal 17c bell gables over Mario Smartshop red fascia & glazed neighbor shop.
+ * Re-review 2026-12-09 (lane rereview-ens-a-20261209): every front laid out from rectified Gemeente Amsterdam panoramas
+ * (CC BY 4.0) of the builder's own chords, read on a metre grid: the canal front from recording_2025-07-03_03-29-47_03498
+ * (24.6 m, one crop), the Staalstraat side from TMX7316010203-002973_pano_0000_000249 (2023, 30.4 m chord from the cafe
+ * corner to the two bell gables). Rows read in crop metres are scaled per house onto 3DBAG's eaves (`scaleRows`).
+ *  - canal: house A (s 0..5.2) three bays, raised ground floor, big white cornice; B (5.2..9.2) two bays, attic hatch with
+ *    open shutters in the cornice, white door surround; C (9.2..13.0) two bays over a glazed ground bay with oval light and
+ *    a door, dentil cornice; D (13.2..16.4) two bays with balconettes, white door surround, console cornice; Cafe de Doelen
+ *    (16.8..24.6) brown-red brick, four bays on three storeys, stone keystones, grey stone shop base under a burgundy awning,
+ *    console cornice;
+ *  - Staalstraat: the cafe return; the charcoal townhouse (three bays, door under an arched white hood, console frieze,
+ *    round-headed dormer); the red neck-gable house (two bays, glazed first-floor band over a shop, neck gable with a
+ *    segmental cap drawn over 3DBAG's flat wall top); two charcoal bell-gable houses over shops (a bay pair and a gable light
+ *    each, bell outline with white cornice and arched cap).
+ * The rule-placed stone bars and boxes on the bell gables are gone. Roofs (second pass, after the gallery-card review): each
+ * house redrawn whole from its BAG footprint (`houseShells`): a front house under its own saddle, ridge parallel to its street,
+ * from its cornice or gable-foot line, the rest of the lot flat behind it, the cafe flat; no 3DBAG shards or lumps remain.
  */
 const C = {
   brick: 'brick',
-  red: 'red',
+  awning: 'red',
   charcoal: 'greyBrick',
   stone: 'stone',
   plinth: 'concrete',
   frame: 'frame',
   dark: 'dark',
   walnut: 'bronze',
+  rail: 'pink',
   tile: 'ochre',
   flatRoof: 'slate',
 } as const satisfies Record<string, Col>;
@@ -39,16 +46,36 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const R1: [number, number] = [3.95, 6.65];
-const R2: [number, number] = [7.30, 9.35];
-const R3: [number, number] = [10.05, 11.70];
-const RG: [number, number] = [1.05, 3.25];
-const DG: [number, number] = [1.10, 3.45];
-
-const SASH = (cols = 2): OpenOpts => ({depth: 0.16, edge: 0.08, bar: 0.05, frame: C.frame, cols, bars: [1.05]});
-const DOOR = (back: Col = C.walnut): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [2.15], back});
-const SHOP = (cols = 3): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: [2.15]});
+const SASH = (cols: number, rows: number, sill: Col | false = false): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, sill});
+const DOOR = (back: Col = C.dark, transom?: number): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, back, ...(transom ? {bars: [transom]} : {})});
+const SHOP = (cols = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.26, edge: 0.08, bar: 0.06, frame, cols, bars: [2.3]});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
+const cells = (cols: number[], w: number, ys: [number, number][], o: (row: number) => OpenOpts): Win[] =>
+  ys.flatMap((y, r) => cols.map(s => ({s, w, y, o: o(r)})));
+
+/**
+ * A white console cornice: frieze, consoles every `pitch` m, projecting lid. Every piece reaches 0.2 m behind the front's
+ * mean plane, so a house wall standing a few cm behind it (3DBAG pieces off the run line) still carries it.
+ */
+const SINK = 0.2;
+function bar(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, proj: number, c: Col) {
+  const n = Math.max(1, Math.ceil((t1 - t0) / 12)), step = (t1 - t0) / n;
+  for (let k = 0; k < n; k++) slab(b, F.f, t0 + step * (k + 0.5), y0, step, y1 - y0, proj + SINK, c, -SINK);
+}
+function cornice(b: BuildingTools, F: FR, t0: number, t1: number, y: number, h: number, lid: number, pitch = 0.8, fp = 0.13) {
+  bar(b, F, t0, t1, y, y + h * 0.65, fp, C.stone);
+  for (let t = t0 + pitch / 2; t < t1 - 0.2; t += pitch) slab(b, F.f, t, y + h * 0.2, 0.14, h * 0.6, lid * 0.75, C.stone, 0.13);
+  bar(b, F, t0 - 0.04, t1 + 0.04, y + h * 0.82, y + h, lid, C.stone);
+}
+
+// canal rows (crop metres)
+const RA = scaleRows([[12.4, 13.8], [9.6, 11.5], [6.6, 9.0]], 1);
+const RB = scaleRows([[10.0, 11.6], [7.5, 9.4], [4.9, 6.9]], 0.93);
+const RC: [number, number][] = [[10.3, 11.7], [7.7, 9.5], [5.1, 7.0]];
+const RD = scaleRows([[11.1, 12.5], [8.2, 10.2], [5.4, 7.7]], 0.97);
+const RCAFE = scaleRows([[12.4, 14.0], [9.1, 11.1], [6.0, 7.9]], 1.05);
+// Staalstraat townhouse rows
+const RT = scaleRows([[9.1, 11.2], [6.1, 8.3]], 0.94);
 
 export function buildKloveniersburgwal117143(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
@@ -57,9 +84,25 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
   const mg = mergeGableHalves(feet as never, dd.pands);
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
-  const src: Src = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
+  const snapped = snapAcrossPands(split.flat() as never, pandOf) as unknown as Surface[];
+  // each house redrawn whole from its BAG footprint (houseShells): a front house under a saddle roof with its ridge parallel to
+  // its street at its front eaves (the cornice or gable-foot line), the rest of the lot behind it flat at 3DBAG's height;
+  // the cafe (pand 7) flat at 18.1 m as 3DBAG drew it
+  const staal = {a: [-7.68, 8.56] as P2, n: norm2(-0.103, 0.995)};
+  const roofs = houseShells(snapped, pandOf, raw0.nativeRings, {a: [-6.65, -15.70], n: norm2(-0.875, -0.485)}, {
+    0: {depth: 11, eaves: 16.2, ridge: 19.2},
+    1: {depth: 10, eaves: 13.5, ridge: 16.0},
+    3: {depth: 10, eaves: 14.6, ridge: 17.0},
+    4: {depth: 10, eaves: 13.5, ridge: 16.0},
+    5: {depth: 6, eaves: 13.0, ridge: 15.2, street: staal},
+    2: {depth: 9, eaves: 14.6, ridge: 17.4, street: staal},
+    6: {depth: 9, eaves: 9.9, ridge: 12.4, street: staal},
+    8: {depth: 9, eaves: 10.0, ridge: 12.4, street: staal},
+    7: {depth: 99, eaves: 18.1, ridge: 18.1},
+  });
+  const partyWall = isParty(roofs.party);
+  const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: weldTJunctions(roofs.surfaces as never) as never};
 
-  // Main NW Kloveniersburgwal quay (w01-299 + w03-299)
   const fCanal: Front = {
     tag: 'w01-299',
     a: [-6.65, -15.70],
@@ -67,101 +110,106 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     n: norm2(-0.875, -0.485),
     ownEdge: true,
     segs: [
-      // House A (s 0.1..5.2): high charcoal townhouse with white shutter loft frieze
-      {
-        s: [0, 5.25],
-        bands: [[1.00, C.stone], [99, C.charcoal]],
+      { // A: three bays, raised ground floor over a basement
+        s: [0, 5.2],
+        bands: [[2.55, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 0.90, w: 0.85, y: RG, o: SASH(1)},
-          ...[2.45, 3.95].map(s => ({s, w: 0.95, y: RG, o: s < 3 ? DOOR(C.dark) : SASH(2)})),
-          ...[0.90, 2.45, 3.95].flatMap(s => [R1, R2, R3].map(y => ({s, w: s < 1.5 ? 0.80 : 0.95, y, o: SASH(2)}))),
+          {s: 1.2, w: 0.95, y: [2.62, 5.70], o: DOOR(C.dark, 2.2)},
+          ...cells([2.8, 4.45], 0.95, [[2.80, 5.70]], () => SASH(2, 3)),
+          ...cells([1.2, 2.8, 4.45], 0.95, RA, r => SASH(2, r === 2 ? 3 : 2)),
+          ...cells([2.8, 4.45], 0.9, [[0.4, 2.2]], () => SASH(2, 2)),
         ],
       },
-      // House B (s 5.25..9.25): narrow charcoal parlor townhouse (splits 5.64..7.27, 7.27..9.23)
-      {
-        s: [5.25, 9.25],
-        bands: [[99, C.charcoal]],
+      { // B: two bays, door in a white surround, attic hatch in the cornice
+        s: [5.2, 9.2],
+        bands: [[1.0, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 6.45, w: 0.92, y: [0.90, 3.30], o: DOOR(C.dark)},
-          {s: 8.25, w: 1.45, y: [0.90, 3.25], o: SASH(2)},
-          ...[6.45, 8.25].flatMap(s => [R1, R2, R3].map(y => ({s, w: s > 7 ? 1.25 : 0.90, y, o: SASH(2)}))),
+          {s: 6.35, w: 1.05, y: [1.95, 4.00], o: SASH(2, 2)},
+          {s: 8.25, w: 1.0, y: [1.10, 4.10], o: DOOR(C.dark, 2.3)},
+          ...cells([6.35, 8.2], 1.1, RB, () => SASH(2, 2)),
+          {s: 6.9, w: 0.9, y: [11.9, 12.85], o: SASH(2, 1)},
         ],
       },
-      // House C (s 9.25..16.41): double charcoal cornice house (splits 9.23..10.69, 10.69..13.01, 13.23..14.65, 14.65..16.41)
-      {
-        s: [9.25, 16.50],
-        bands: [[1.05, C.stone], [99, C.charcoal]],
+      { // C: glazed ground bay with an oval light, door, two bays above, dentil cornice
+        s: [9.2, 13.0],
+        bands: [[1.55, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 9.95, w: 0.90, y: RG, o: SASH(2)},
-          {s: 11.85, w: 1.25, y: RG, o: SASH(2)},
-          {s: 13.95, w: 0.95, y: [1.05, 3.40], o: DOOR(C.dark)},
-          {s: 15.52, w: 1.00, y: RG, o: SASH(2)},
-          ...[9.95, 11.40, 12.40, 13.95, 15.52].flatMap(s => [R1, R2].map(y => ({s, w: 0.78, y, o: SASH(2)}))),
-          ...[11.85, 13.95, 15.52].map(s => ({s, w: 0.80, y: R3, o: SASH(2)})),
+          {s: 10.0, w: 0.9, y: [1.62, 4.40], o: DOOR(C.dark, 2.0)},
+          {s: 11.85, w: 2.1, y: [1.70, 4.40], o: SHOP(3)},
+          {s: 11.85, w: 1.9, y: [0.10, 1.45], o: SASH(3, 1)},
+          ...cells([10.4, 12.1], 1.05, RC, () => SASH(2, 2)),
         ],
       },
-      // Cafe de Doelen (s 17.10..24.23): grey stone pub base + rich red brick upper + awning
-      {
-        s: [17.0, 24.5],
-        bands: [[3.65, C.plinth], [99, C.red]],
+      { // D: two bays with balconettes, door in a white surround
+        s: [13.2, 16.4],
+        bands: [[1.55, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 20.00, w: 2.05, y: [0.40, 3.35], o: SHOP(3)},
-          {s: 22.90, w: 2.05, y: [0.40, 3.35], o: SHOP(3)},
-          ...[17.72, 19.35, 20.65, 22.25, 23.60].flatMap(s =>
-            [[4.25, 6.90], [7.55, 9.95], [10.65, 12.65]].map(y => ({s, w: 0.85, y: y as [number, number], o: SASH(2)})),
-          ),
+          {s: 14.2, w: 1.25, y: [2.15, 4.45], o: SASH(2, 2)},
+          {s: 15.75, w: 0.85, y: [1.62, 4.45], o: DOOR(C.dark, 2.1)},
+          ...cells([14.1, 15.65], 1.05, RD, () => SASH(2, 2)),
+        ],
+      },
+      { // Cafe de Doelen: grey stone shop base, brown-red brick, four bays on three storeys
+        s: [16.8, 24.6],
+        bands: [[5.1, C.plinth], [99, C.brick]],
+        wins: [
+          {s: 18.1, w: 2.0, y: [0.45, 4.55], o: SHOP(3, C.dark)},
+          {s: 20.35, w: 1.3, y: [0.20, 4.55], o: DOOR(C.dark, 2.6)},
+          {s: 22.6, w: 2.4, y: [0.45, 4.55], o: SHOP(3, C.dark)},
+          ...cells([17.6, 19.4, 21.3, 23.1], 1.15, RCAFE, () => SASH(2, 2)),
         ],
       },
     ],
     extra: (tools, F) => {
-      // Crisp white dentil / console cornices across black-brick houses
-      longBand(tools, F, 0.1, 5.20, 12.60, 14.20, 0.24, C.stone);
-      slab(tools, F.f, 2.75, 12.80, 0.85, 1.05, 0.28, C.charcoal, 0);
-      longBand(tools, F, 5.25, 9.25, 11.95, 13.20, 0.28, C.stone);
-      longBand(tools, F, 9.25, 16.45, 12.00, 13.25, 0.28, C.stone);
-      // Black iron juliet window guards on R1/R2 of House C
-      for (const s of [9.95, 11.40, 12.40, 13.95, 15.52]) {
-        for (const y of [4.15, 7.50]) slab(tools, F.f, s, y, 0.80, 0.22, 0.08, C.charcoal, 0);
+      cornice(tools, F, 0, 5.2, 14.9, 1.2, 0.7);
+      cornice(tools, F, 5.2, 9.2, 12.95, 0.47, 0.55);
+      // B's attic hatch: open white shutters either side
+      for (const s of [6.2, 7.6]) slab(tools, F.f, s, 11.85, 0.45, 1.05, 0.06 + SINK, C.stone, -SINK);
+      cornice(tools, F, 9.2, 13.0, 12.1, 1.32, 0.45, 0.45);
+      cornice(tools, F, 13.2, 16.4, 12.35, 1.07, 0.5);
+      cornice(tools, F, 16.8, 24.6, 15.6, 1.6, 0.6);
+      // white door surrounds (B, C bay, D) and C's bay head
+      for (const [s, w, y1] of [[8.25, 1.5, 4.5], [15.75, 1.3, 4.85]] as const) {
+        slab(tools, F.f, s - w / 2 + 0.1, 1.0, 0.2, y1 - 1.0, 0.12 + SINK, C.stone, -SINK);
+        slab(tools, F.f, s + w / 2 - 0.1, 1.0, 0.2, y1 - 1.0, 0.12 + SINK, C.stone, -SINK);
+        slab(tools, F.f, s, y1, w + 0.15, 0.3, 0.18 + SINK, C.stone, -SINK);
       }
-      // Raised white-edged stoep steps at House A & C entries
-      slab(tools, F.f, 2.50, 0, 1.50, 0.95, 1.05, C.plinth, 0);
-      slab(tools, F.f, 13.95, 0, 1.45, 1.00, 1.05, C.plinth, 0);
-      // Cafe de Doelen burgundy awning canopy, white cornice + central loft dormer + hoist beam
-      longBand(tools, F, 17.10, 24.23, 3.55, 3.92, 0.82, C.red);
-      longBand(tools, F, 17.10, 24.23, 13.35, 14.30, 0.34, C.stone);
-      slab(tools, F.f, 20.65, 14.35, 2.10, 1.85, 0.36, C.stone, 0);
-      slab(tools, F.f, 20.65, 14.55, 1.25, 1.25, 0.11, C.charcoal, 0.35);
-      slab(tools, F.f, 20.65, 16.35, 0.16, 0.16, 1.05, C.walnut, 0);
+      bar(tools, F, 9.3, 12.9, 4.5, 4.75, 0.15, C.stone);
+      // D's wrought-iron balconettes under the second and third storeys
+      for (const s of [14.1, 15.65]) for (const y of [RD[1][0], RD[2][0]]) {
+        slab(tools, F.f, s, y + 0.55, 1.1, 0.04, 0.04, C.rail, 0.22);
+        slab(tools, F.f, s, y, 1.1, 0.04, 0.24, C.rail, 0);
+      }
+      // cafe: stone keystones over the upper windows, string courses, burgundy awning over the shop
+      for (const s of [17.6, 19.4, 21.3, 23.1]) for (const y of RCAFE.slice(1)) slab(tools, F.f, s, y[1] + 0.05, 0.3, 0.35, 0.1, C.stone, 0);
+      for (const y of [RCAFE[1][0] - 0.2, RCAFE[2][0] - 0.2]) longBand(tools, F, 16.85, 24.55, y, y + 0.12, 0.12, C.stone);
+      longBand(tools, F, 16.9, 24.5, 4.75, 5.1, 0.9, C.awning);
     },
   };
 
-  // Cafe de Doelen SW Staalstraat corner return (w05-187)
+  // Cafe de Doelen's Staalstraat return, run on to the corner pier (s 9.3)
   const fDoelenS: Front = {
     tag: 'w05-187',
     a: [-18.10, 7.20],
-    b: [-10.50, 8.10],
+    b: [-7.87, 8.41],
     n: norm2(-0.12, 0.993),
     ownEdge: true,
     segs: [{
-      s: [1.8, 7.2],
-      bands: [[3.65, C.plinth], [99, C.red]],
+      s: [0, 10.3],
+      bands: [[5.1, C.plinth], [99, C.brick]],
       wins: [
-        {s: 2.90, w: 1.50, y: [0.40, 3.35], o: SHOP(2)},
-        {s: 6.15, w: 1.35, y: [0.40, 3.35], o: SHOP(2)},
-        ...[2.90, 6.15].flatMap(s =>
-          [[4.25, 6.90], [7.55, 9.95], [10.65, 12.65]].map(y => ({s, w: 1.05, y: y as [number, number], o: SASH(2)})),
-        ),
+        {s: 2.9, w: 1.6, y: [0.45, 4.55], o: SHOP(2, C.dark)},
+        {s: 6.15, w: 1.3, y: [0.45, 4.55], o: SHOP(2, C.dark)},
+        ...cells([0.9, 5.4, 9.3], 1.05, RCAFE, () => SASH(2, 2)),
       ],
     }],
     extra: (tools, F) => {
-      longBand(tools, F, 1.80, 7.20, 3.55, 3.92, 0.80, C.red);
-      longBand(tools, F, 1.80, 7.20, 13.35, 14.30, 0.34, C.stone);
-      // Diamond stone lozenge blind bay accent between upper windows (matching w05-187)
-      for (const y of [5.4, 8.6, 11.4]) slab(tools, F.f, 4.65, y, 0.36, 0.42, 0.10, C.stone, 0);
+      longBand(tools, F, 0.2, 7.6, 4.75, 5.1, 0.9, C.awning);
+      cornice(tools, F, 0.1, 10.15, 15.6, 1.6, 0.6, 0.7, 0.24);
     },
   };
 
-  // Staalstraat charcoal classical townhouse (w04-186, single 7.51 m wall)
+  // Staalstraat charcoal townhouse: three bays, door under an arched white hood, console frieze, round-headed dormer
   const fMidS: Front = {
     tag: 'w04-186',
     a: [-7.68, 8.56],
@@ -170,92 +218,87 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     ownEdge: true,
     segs: [{
       s: [0, 7.51],
-      bands: [[1.05, C.stone], [99, C.charcoal]],
+      bands: [[1.0, C.plinth], [99, C.charcoal]],
       wins: [
-        ...[1.35, 3.55].map(s => ({s, w: 1.25, y: [0.15, 0.85] as [number, number], o: SASH(2)})),
-        ...[1.35, 3.55].map(s => ({s, w: 1.35, y: [1.20, 3.50] as [number, number], o: SASH(2)})),
-        {s: 5.85, w: 1.20, y: [1.15, 3.65], o: DOOR(C.dark)},
-        ...[1.35, 3.55, 5.85].flatMap(s => [[4.25, 6.75], [7.45, 9.55]].map(y => ({s, w: 1.25, y: y as [number, number], o: SASH(2)}))),
+        ...cells([1.5, 3.6], 1.3, [[2.10, 4.95]], () => SASH(2, 3)),
+        {s: 6.0, w: 1.05, y: [1.10, 4.30], o: DOOR(C.dark, 2.4)},
+        ...cells([1.5, 3.6, 6.0], 1.3, RT, () => SASH(2, 2)),
       ],
     }],
     extra: (tools, F) => {
-      // Deep classical white console cornice + 2 sculpted scroll brackets
-      longBand(tools, F, 0, 7.51, 10.45, 11.75, 0.34, C.stone);
-      for (const s of [2.50, 4.85]) slab(tools, F.f, s, 9.95, 0.28, 0.65, 0.28, C.stone, 0);
-      // Curved doorway pediment + stoep steps + top central arched dormer & hoist beam
-      slab(tools, F.f, 5.85, 3.70, 1.55, 0.40, 0.24, C.stone, 0);
-      slab(tools, F.f, 5.85, 0, 1.60, 0.95, 0.95, C.plinth, 0);
-      slab(tools, F.f, 3.75, 11.78, 1.75, 1.65, 0.35, C.stone, 0);
-      slab(tools, F.f, 3.75, 11.95, 1.05, 1.05, 0.11, C.charcoal, 0.34);
-      slab(tools, F.f, 3.75, 13.35, 0.16, 0.16, 0.95, C.walnut, 0);
+      cornice(tools, F, 0, 7.51, 10.9, 2.02, 0.45, 1.25);
+      slab(tools, F.f, 6.0, 4.35, 1.5, 0.45, 0.2, C.stone, 0);
+      // round-headed white dormer on the roof behind the cornice
+      slab(tools, F.f, 3.6, 13.0, 1.6, 1.6, 0.9, C.stone, -0.6);
+      slab(tools, F.f, 3.6, 13.25, 1.0, 1.1, 0.05, C.dark, 0.32);
     },
   };
 
-  // Staalstraat Mario Smartshop + twin charcoal bell gables (w02-185, 9.7 m)
+  // Staalstraat: the red neck-gable house (s 0..4.1) and two charcoal bell-gable houses over shops (4.1..8.4, 8.4..11.9)
   const fEastS: Front = {
     tag: 'w02-185',
-    a: [2.30, 9.70],
-    b: [12.00, 10.60],
+    a: [0.09, 9.25],
+    b: [11.91, 10.59],
     n: norm2(-0.09, 0.996),
     ownEdge: true,
     segs: [
       {
-        s: [0, 6.12],
-        bands: [[3.20, C.stone], [99, C.charcoal]],
+        s: [0, 4.1],
+        bands: [[3.75, C.plinth], [99, C.brick]],
         wins: [
-          {s: 0.92, w: 1.15, y: [0.35, 2.85], o: SHOP(2)},
-          {s: 3.15, w: 1.75, y: [0.35, 2.85], o: SHOP(2)},
-          {s: 5.25, w: 1.10, y: [0.35, 2.85], o: DOOR(C.dark)},
-          ...[0.92, 2.65, 3.80, 5.25].map(s => ({s, w: 0.92, y: [3.65, 5.65] as [number, number], o: SASH(2)})),
+          {s: 1.0, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
+          {s: 2.8, w: 2.0, y: [0.35, 3.45], o: SHOP(2, C.dark)},
+          {s: 2.05, w: 3.5, y: [3.95, 5.55], o: SASH(4, 1)},
+          ...cells([1.2, 3.0], 1.15, [[9.3, 11.0], [6.7, 8.5]], () => SASH(2, 2)),
+          {s: 2.25, w: 1.2, y: [11.8, 13.3], o: SASH(2, 2)},
         ],
       },
       {
-        s: [6.12, 9.61],
-        bands: [[3.20, C.stone], [99, C.charcoal]],
+        s: [4.1, 8.4],
+        bands: [[3.8, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 6.95, w: 0.95, y: [0.35, 2.85], o: DOOR(C.dark)},
-          {s: 8.55, w: 1.55, y: [0.35, 2.85], o: SASH(3)},
-          ...[7.05, 8.70].map(s => ({s, w: 1.05, y: [3.65, 5.65] as [number, number], o: SASH(2)})),
+          {s: 5.3, w: 1.9, y: [0.35, 3.45], o: SHOP(2, C.dark)},
+          {s: 7.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
+          ...cells([5.5, 7.5], 1.2, [[4.6, 6.6]], () => SASH(2, 2)),
+          {s: 6.6, w: 1.0, y: [7.8, 9.0], o: SASH(2, 2)},
+        ],
+      },
+      {
+        s: [8.4, 11.9],
+        bands: [[3.8, C.plinth], [99, C.charcoal]],
+        wins: [
+          {s: 9.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
+          {s: 11.0, w: 1.3, y: [0.35, 3.45], o: SHOP(2)},
+          ...cells([9.8, 11.3], 1.0, [[4.6, 6.6]], () => SASH(2, 2)),
+          {s: 10.8, w: 0.9, y: [7.9, 8.9], o: SASH(2, 2)},
         ],
       },
     ],
     extra: (tools, F) => {
-      // Bright red Mario Smartshop fascia sign strip + white glazed neighbor shop lintel
-      longBand(tools, F, 1.90, 4.40, 2.95, 3.45, 0.22, C.red);
-      longBand(tools, F, 6.12, 9.55, 2.95, 3.35, 0.22, C.stone);
-      // Twin crisp white sandstone bell-gable volutes + curved crest caps & hoist beams above y=6.2..9.8
-      for (const sG of [3.50, 7.90]) {
-        slab(tools, F.f, sG - 1.15, 6.45, 0.45, 1.85, 0.16, C.stone, 0);
-        slab(tools, F.f, sG + 1.15, 6.45, 0.45, 1.85, 0.16, C.stone, 0);
-        slab(tools, F.f, sG, 9.25, 1.85, 0.55, 0.20, C.stone, 0);
-        slab(tools, F.f, sG, 7.15, 1.15, 1.25, 0.14, C.stone, 0);
-        slab(tools, F.f, sG, 7.25, 0.85, 0.95, 0.11, C.charcoal, 0.13);
-        slab(tools, F.f, sG, 9.55, 0.14, 0.14, 0.85, C.walnut, 0);
+      // the neck-gable house's white cornice at the gable foot; Mario Smartshop's red fascia
+      bar(tools, F, 0, 4.1, 13.45, 13.75, 0.2, C.stone);
+      bar(tools, F, 4.3, 6.4, 2.95, 3.6, 0.18, C.awning);
+      // gable tops over 3DBAG's flat wall tops, read off the 2023 crop: the red neck gable (crop top ~19.5 m, scaled onto the
+      // 14.6 m wall) and the two charcoal bell gables, each crowned with a white cornice and arched cap
+      neckGable(tools, F.f, {x0: 0.05, x1: 4.05, axis: 2.05, neckHalf: 0.85, shoulderY: 14.6, clawTopY: 16.0, corniceY: 17.5, corniceH: 0.3,
+        corniceHalf: 1.05, apexY: 18.5, crown: 'segment', thick: 0.4}, {wall: C.brick, trim: C.stone});
+      for (const [x0, x1, y] of [[4.15, 8.35, 9.9], [8.45, 11.85, 10.0]] as const) {
+        const axis = (x0 + x1) / 2, half = (x1 - x0) / 2;
+        neckGable(tools, F.f, {x0, x1, axis, neckHalf: half * 0.55, shoulderY: y, clawTopY: y + 0.9, corniceY: y + 1.15, corniceH: 0.22,
+          corniceHalf: half * 0.62, apexY: y + 1.75, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.charcoal, trim: C.stone});
       }
     },
   };
 
   const isPlain = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) =>
-    w.len < 3.4 || w.yt - w.yb < 3.4
+    partyWall(w) || w.len < 3.4 || w.yt - w.yb < 3.4
     || (w.cz < 5.0 && w.n[1] > 0.5)
     || (Math.abs(w.cx) < 8 && Math.abs(w.cz) < 8);
 
   const zoneForWall = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null => {
     if (isPlain(w)) return null;
-    // w06-118 smooth cream plaster court rear; w07-300/w08-26 charcoal plinth + brown brick low pavilion
-    const isCourtPlaster = w.n[0] > 0.7 && w.n[1] > 0.3 && w.cx < 10;
-    const isLowPavilion = w.yt < 7.0;
-    const rows: Zone['rows'] = isLowPavilion
-      ? [{y: [1.10, 3.00], pitch: 2.5, w: 1.25, o: {...SASH(2), depth: 0.16}}]
-      : [{y: R1, pitch: 2.6, w: 1.15, o: {...SASH(2), depth: 0.16}}, ...(w.yt > 10.0 ? [{y: R2, pitch: 2.6, w: 1.10, o: {...SASH(2), depth: 0.16}}] : [])];
-    return {
-      bands: isCourtPlaster
-        ? [[1.15, C.charcoal], [99, C.stone]]
-        : isLowPavilion
-          ? [[1.75, C.charcoal], [2.10, C.stone], [99, C.brick]]
-          : [[99, C.brick]],
-      rows,
-    };
+    const rows = ([[4.0, 6.2], [7.0, 9.0], [10.0, 11.8]] as [number, number][]).filter(y => y[1] < w.yt - 0.6);
+    return {bands: [[99, C.charcoal]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.1, o: SASH(2, 2)}))};
   };
 
   buildHandBlock(b, {
@@ -267,10 +310,9 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     setbackAbove: 99,
     setbackColour: C.charcoal,
     gridDefaults: {depth: 0.16, edge: 0.07, frame: C.frame},
-    roofFor: s => {
-      const mY = Math.max(...s.rings[0].map(p => p[1]));
-      return roofSlope(s) > 12 ? (mY > 15.0 ? C.flatRoof : C.tile) : C.flatRoof;
-    },
+    // shell parts above the rebuilt fronts (gable tops) take their own house's brick: the neck-gable house and the cafe return
+    // red-brown, the bell gables and the rest charcoal
+    wallFor: w => (w.n[1] > 0.9 && w.cz > 6 && ((w.cx > -0.5 && w.cx < 4.0) || w.cx < -8.0) ? C.brick : C.charcoal),
     zoned: zoneForWall,
     plain: isPlain,
   });

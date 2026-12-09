@@ -33,7 +33,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_06-42-40_00469",
-     "how": "stone ground-to-cornice white elevation with concrete souterrain plinth and 4 tall window tiers"
+     "how": "three bays of 15/9-light sashes on four storeys read off the rectified crop, sill courses, grey stone basement with door and two windows, console cornice"
     },
     {
      "id": "hg491_stoep_parapet",
@@ -45,7 +45,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_06-42-40_00469",
-     "how": "sandstone forecourt dwarf wall slab and stone door frame before souterrain bays"
+     "how": "sandstone forecourt parapet 0.95 m high, 1.35 m out round the basement light well, taller pier at its west end"
     },
     {
      "id": "hg491_louis_xv_sandstone_front",
@@ -57,7 +57,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_06-42-40_00469",
-     "how": "concrete grey stone ashlar elevation with cream/stone trim bands and 4 storeys of tall sashes"
+     "how": "two bays on four storeys read off the rectified crop, a cartouche over every window, rusticated base with door and two windows, stone cornice"
     },
     {
      "id": "hg491_brown_baroque_cornice",
@@ -69,7 +69,19 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_06-42-40_00469",
-     "how": "deep projecting white cornice band along eaves + central sandstone portal frame"
+     "how": "#491 three bays read off the rectified 2025 crop; stone pilasters and entablature round the raised door, the surround carried on round the window above with its crest; stoop landing and flight with black railings; console cornice (frieze, consoles every 0.9 m, 0.75 m lid)"
+    },
+    {
+     "id": "hg501_red_brick_front",
+     "kind": "window-shape",
+     "where": "#501-505 red-brown brick front, three bays on four storeys over a stone basement",
+     "approxSizeM": [
+      7.4,
+      19.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00149",
+     "how": "three bays of sashes laid out from the 2024 rectified crop (2025 shows scaffolding), basement windows and door, white console cornice"
     }
    ]
   },
@@ -108,9 +120,12 @@
       12.9,
       14.7
      ],
-     "plan": "modelled",
+     "plan": "skipped",
      "seenIn": "b_20241203_0939_Track01_Sphere_00155",
-     "how": "grey concrete ground course beneath warm brown brick wing and white-framed sashes"
+     "skip": {
+      "reason": "not-visible",
+      "note": "re-review 2026-12-09: the 2024 and 2025 panoramas aimed at this wall show Herengracht 489 in front of it; drawn plain brick"
+     }
     }
    ]
   },

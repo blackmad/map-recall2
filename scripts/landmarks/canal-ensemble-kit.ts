@@ -1,0 +1,228 @@
+/**
+ * Helpers for the Centrum canal ensembles (lane rereview-ens-a-20261209): a row of canal houses, each its own BAG pand at its
+ * own height, built as one hand block.
+ *
+ * `mansardPerPand`: 3DBAG draws each canal house's roof as many shards (a saddle cut at every chimney, dormer and rear step),
+ * which read jumbled on the gallery card. Each listed pand gets its own `mansardShell` at its own eaves (the front cornice
+ * line), so the row keeps its stepped roofline and every house reads as one roof; a pand not listed keeps 3DBAG's roof.
+ * The new roof surfaces take their pand's index (mansardShell gives -1). Surfaces are returned in pand order of first
+ * appearance; a pand's other surfaces keep their relative order.
+ */
+import earcutFn from 'earcut';
+import {mansardShell, type MansardOpts} from './mansard-roof';
+
+type Surf = {type: string; rings: number[][][]};
+
+export function mansardPerPand<S extends Surf>(surfaces: S[], pandOf: number[], roofs: Record<number, MansardOpts>): {surfaces: S[]; pands: number[]} {
+  const order: number[] = [];
+  pandOf.forEach(p => { if (!order.includes(p)) order.push(p); });
+  const outS: S[] = [], outP: number[] = [];
+  for (const p of order) {
+    const idx = pandOf.map((q, i) => (q === p ? i : -1)).filter(i => i >= 0);
+    const sub = idx.map(i => surfaces[i]);
+    const spec = roofs[p];
+    if (!spec) { sub.forEach(s => { outS.push(s); outP.push(p); }); continue; }
+    const r = mansardShell(sub as never, idx.map(() => p), spec);
+    (r.surfaces as unknown as S[]).forEach((s, k) => { outS.push(s); outP.push(r.pands[k] === -1 ? p : r.pands[k]); });
+  }
+  return {surfaces: outS, pands: outP};
+}
+
+/** Window rows read off a rectified crop (metres above the crop's foot), scaled by `k` onto the model's wall height. */
+export const scaleRows = (rows: [number, number][], k: number): [number, number][] =>
+  rows.map(([a, b]) => [Math.round(a * k * 100) / 100, Math.round(b * k * 100) / 100]);
+
+/**
+ * `houseShells`: a canal house redrawn whole from its BAG footprint, in place of every 3DBAG surface of its pand (the gallery
+ * card read mansards over 3DBAG's rear walls and shards as a heap; lane rereview-ens-a-20261209, second pass).
+ *  - the main body: the footprint within `depth` m of the house's own front (its nearest point to the street line), walls
+ *    from the ground to the roof, a saddle roof with its ridge parallel to the street: from `eaves` at the front and at the
+ *    back up `run` m inward to `ridge` (a run under half the depth leaves a flat deck at `ridge`: the flat-topped mansard);
+ *  - the rear wing: the rest of the footprint, walls to a flat roof at `rear` (its wall along the main body's back starts at
+ *    the wing roof). A house's side walls rise to its own roof line, so a taller neighbour's side wall closes the step.
+ * Every wall carries a vertex wherever a roof crease meets it, so walls and roof share their edges (no open loops). Pands not
+ * listed keep their 3DBAG surfaces in order; with no houses the input comes back unchanged. `party` lists the edges of the
+ * walls standing against another listed house (no street sees them: `isParty` tells the builder to keep them plain).
+ */
+
+export type HouseShell = {
+  /** main body depth from the house's front (m) */
+  depth: number;
+  eaves: number;
+  ridge: number;
+  /** horizontal run of each slope (m); default half the main body's depth (a plain saddle) */
+  run?: number;
+  /** flat roof height of the rear wing (m) */
+  rear?: number;
+  /** the back slope's eaves, when lower than the front's (default `eaves`) */
+  backEaves?: number;
+  /** this house's own street line, when it fronts another street than the row's (a corner block's side street) */
+  street?: {a: Pt; n: Pt};
+};
+type Pt = [number, number];
+/** The part of a ring with lo <= f(p) <= hi (f linear), Sutherland-Hodgman against each bound; [] when nothing is left. */
+function clipSlab(ring: Pt[], f: (p: Pt) => number, lo: number, hi: number): Pt[][][] {
+  const cut = (r: Pt[], keep: (x: number) => number): Pt[] => {
+    const out: Pt[] = [];
+    r.forEach((a, k) => {
+      const b = r[(k + 1) % r.length], ka = keep(f(a)), kb = keep(f(b));
+      if (ka >= 0) out.push(a);
+      if ((ka >= 0) !== (kb >= 0)) { const t = ka / (ka - kb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+    });
+    return out;
+  };
+  const r = cut(cut(ring, x => x - lo), x => hi - x).map(p => [r3(p[0]), r3(p[1])] as Pt)
+    .filter((p, i, all) => { const q = all[(i + 1) % all.length]; return p[0] !== q[0] || p[1] !== q[1]; });
+  let ar = 0;
+  r.forEach((p, i) => { const q = r[(i + 1) % r.length]; ar += p[0] * q[1] - q[0] * p[1]; });
+  return r.length >= 3 && Math.abs(ar) > 1e-3 ? [[r]] : [];
+}
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+const openR = (r: Pt[]): Pt[] => (r.length > 1 && r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1] ? r.slice(0, -1) : r);
+
+const insideRing = (ring: Pt[], p: Pt): boolean => {
+  let r = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i], [xj, zj] = ring[j];
+    if ((zi > p[1]) !== (zj > p[1]) && p[0] < (xj - xi) * (p[1] - zi) / (zj - zi) + xi) r = !r;
+  }
+  return r;
+};
+
+export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rings: number[][][], street: {a: Pt; n: Pt},
+  houses: Record<number, HouseShell>): {surfaces: S[]; pands: number[]; party: [Pt, Pt][]} {
+  if (!Object.keys(houses).length) return {surfaces, pands: pandOf, party: []};
+  const party: [Pt, Pt][] = [];
+  const outS: S[] = [], outP: number[] = [];
+  surfaces.forEach((s, i) => { if (!houses[pandOf[i]]) { outS.push(s); outP.push(pandOf[i]); } });
+  type Plan = {pand: number; foot: Pt[]; main: Pt[][][]; rearP: Pt[][][]; regions: Pt[][][][]; height: (p: Pt) => number; rearH: number;
+    at: (p: Pt) => number; onCut: (a: Pt, b: Pt) => boolean};
+  const plans: Plan[] = Object.entries(houses).map(([key, h]) => {
+    const st = h.street ?? street, v: Pt = [-st.n[0], -st.n[1]], u: Pt = [v[1], -v[0]];
+    const dOf = (p: Pt) => (p[0] - st.a[0]) * v[0] + (p[1] - st.a[1]) * v[1];
+    const pand = Number(key), foot = openR(rings[pand].map(p => [r3(p[0]), r3(p[1])] as Pt));
+    // the house's front: its nearest outline edge over 1.5 m running along the street, within 2 m of its nearest corner; else
+    // (a front broken into short pieces) the frontmost run of parallel edges with 1.5 m within 20 cm, at its longest edge's
+    // line. A stoop or bay jutting out before it is left off: the builder draws those on the front
+    const ds = foot.map(dOf), dMax = Math.max(...ds), dMin = Math.min(...ds);
+    const along = foot.map((a, k) => [a, foot[(k + 1) % foot.length]] as [Pt, Pt]).map(([a, b]) => {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return {L, d: (dOf(a) + dOf(b)) / 2, par: L > 0.2 && Math.abs(((b[0] - a[0]) * u[0] + (b[1] - a[1]) * u[1]) / L) > 0.95};
+    }).filter(e => e.par && e.d < dMin + 2).sort((x, y) => x.d - y.d);
+    const long = along.find(e => e.L > 1.5);
+    const frontRun = along.map(e => along.filter(f => f.d >= e.d - 1e-6 && f.d <= e.d + 0.2)).find(es => es.reduce((m, f) => m + f.L, 0) >= 1.5);
+    const d0 = long ? long.d : frontRun ? frontRun.reduce((m, e) => (e.L > m.L ? e : m)).d : dMin;
+    const d1 = Math.min(dMax, d0 + h.depth);
+    // corners within 20 cm of the front line move onto it: a few-cm jog in BAG's outline would stand a sliver of wall a hand's
+    // breadth before or behind the front (z-fight with the front's trim)
+    for (const p of foot) { const e = dOf(p) - d0; if (Math.abs(e) < 0.2 && e !== 0) { p[0] = r3(p[0] - v[0] * e); p[1] = r3(p[1] - v[1] * e); } }
+    // and a corner left in a straight run goes (one wall per straight run: an opening across it stays on one wall)
+    for (let k = foot.length - 1; k >= 0 && foot.length > 3; k--) {
+      const a = foot[(k + foot.length - 1) % foot.length], b = foot[k], c = foot[(k + 1) % foot.length];
+      const L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      if (L > 0 && Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / L < 0.01) foot.splice(k, 1);
+    }
+    const main = clipSlab(foot, dOf, d0 - 1e-4, d1);
+    const rearP = d1 < dMax - 0.3 ? clipSlab(foot, dOf, d1, dMax + 1) : [];
+    const run = Math.min(h.run ?? (d1 - d0) / 2, (d1 - d0) / 2), be = h.backEaves ?? h.eaves;
+    const kF = (h.ridge - h.eaves) / run, kB = (h.ridge - be) / run;
+    const height = (p: Pt) => { const d = dOf(p); return Math.min(h.ridge, h.eaves + kF * Math.max(0, d - d0), be + kB * (d1 - d)); };
+    // roof regions: front slope, deck, back slope (split lines through the crease points)
+    const dF = d0 + run, dB = kB > 0 ? d1 - (h.ridge - be) / kB : d1;
+    const regions = [[d0 - 1, dF], ...(dB > dF + 1e-3 ? [[dF, dB]] : []), [Math.max(dF, dB), d1 + 1]]
+      .flatMap(([lo, hi]) => (main.length ? [clipSlab(main[0][0], dOf, lo, hi)] : []));
+    // the wing's roof: given, or 3DBAG's highest roof corner of this pand behind the main body, at most the back eaves
+    const wingYs = surfaces.flatMap((s, i) => (pandOf[i] === pand && s.type === 'RoofSurface' ? s.rings[0] : []))
+      .filter(p => dOf([p[0], p[2]]) > d1 + 0.3).map(p => p[1]);
+    const rearH = Math.min(be, h.rear ?? (wingYs.length ? Math.max(3, ...wingYs) : 3));
+    const at = (p: Pt) => (dOf(p) <= d1 + 1e-3 ? height(p) : rearP.length ? rearH : 0);
+    const onCut = (a: Pt, b: Pt) => Math.abs(dOf(a) - d1) < 0.01 && Math.abs(dOf(b) - d1) < 0.01;
+    return {pand, foot, main, rearP, regions, height, rearH, at, onCut};
+  });
+  // every roof corner of every house: walls are split there, so a wall meets its own and its neighbour's roof at a vertex
+  const roofPts: Pt[] = plans.flatMap(P => [...P.regions, P.rearP].flatMap(mp => mp.flatMap(poly => poly.flat())));
+  /** an edge's points: its ends and every roof corner on it, in order */
+  const pts0 = (a: Pt, b: Pt): Pt[] => {
+    const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, L = Math.sqrt(L2);
+    const ts = [0, 1, ...roofPts.map(p => {
+      const t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2;
+      const off = Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) / L;
+      return off < 0.005 && t > 1e-3 && t < 1 - 1e-3 ? t : -1;
+    }).filter(t => t > 0)].sort((x, y) => x - y).filter((t, i, s) => i === 0 || t - s[i - 1] > 1e-4);
+    return ts.map(t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as Pt);
+  };
+  for (const P of plans) {
+    const add = (s: Surf) => { outS.push(s as S); outP.push(P.pand); };
+    const tri = (mp: Pt[][][], y: (p: Pt) => number) => {
+      for (const poly of mp) {
+        const flat = poly.flat(), holes: number[] = [];
+        let n = 0;
+        poly.forEach((r, i) => { if (i) holes.push(n); n += r.length; });
+        const idx = earcutFn(flat.flat(), holes, 2);
+        for (let k = 0; k < idx.length; k += 3) {
+          const t = [idx[k], idx[k + 1], idx[k + 2]].map(j => [flat[j][0], r3(y(flat[j])), flat[j][1]]);
+          const ar = (t[1][0] - t[0][0]) * (t[2][2] - t[0][2]) - (t[2][0] - t[0][0]) * (t[1][2] - t[0][2]);
+          if (Math.abs(ar) < 1e-4) continue;
+          add({type: 'RoofSurface', rings: [ar < 0 ? t : [t[0], t[2], t[1]]]});
+        }
+      }
+    };
+    P.regions.forEach(rg => tri(rg, P.height));
+    if (P.rearP.length) tri(P.rearP, () => P.rearH);
+    // walls: every outline edge, split at the roof corners on it, from the ground (the wing roof on the main body's back; a
+    // listed neighbour's roof on a party wall) to this house's roof; a wall with nothing above its foot is left out
+    const walls = (mp: Pt[][][], top: (p: Pt) => number, skipCut: boolean, cutFoot: number) => {
+      // each outline edge is cut where another listed house's corner lies on it: the part along that house and the part
+      // open to the street become their own walls (a long side wall half against a shorter neighbour)
+      const pieces = (a: Pt, b: Pt): [Pt, Pt][] => {
+        const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, L = Math.sqrt(L2);
+        // just outside the edge at t (3 cm out, away from this house)
+        const nrm: Pt = [-(b[1] - a[1]) / L * 0.03, (b[0] - a[0]) / L * 0.03];
+        const sgn = insideRing(P.foot, [(a[0] + b[0]) / 2 + nrm[0], (a[1] + b[1]) / 2 + nrm[1]]) ? -1 : 1;
+        const outAt = (t: number): Pt => [a[0] + (b[0] - a[0]) * t + sgn * nrm[0], a[1] + (b[1] - a[1]) * t + sgn * nrm[1]];
+        const cuts = plans.filter(Q => Q !== P).flatMap(Q => Q.foot.map(p => {
+          const t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2;
+          const off = Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) / L;
+          // only where the neighbour starts or stops along the edge
+          return off < 0.02 && t * L > 0.3 && (1 - t) * L > 0.3
+            && insideRing(Q.foot, outAt(t - 0.15 / L)) !== insideRing(Q.foot, outAt(t + 0.15 / L)) ? t : -1;
+        })).filter(t => t > 0).sort((x, y) => x - y).filter((t, i, all) => i === 0 || (t - all[i - 1]) * L > 0.3);
+        const ts = [0, ...cuts, 1];
+        return ts.slice(1).map((t, i) => [[a[0] + (b[0] - a[0]) * ts[i], a[1] + (b[1] - a[1]) * ts[i]], [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]] as [Pt, Pt]);
+      };
+      for (const poly of mp) for (const r of poly) r.forEach((a0, k) => pieces(a0, r[(k + 1) % r.length]).forEach(([a, b]) => {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (L < 0.05) return;
+        const cut = P.onCut(a, b);
+        if (cut && skipCut) return;
+        // the neighbour across this edge: a listed house whose footprint holds the points 3 cm outside it along its whole length
+        // (lots with a gap between them keep both walls whole: the gap stays closed)
+        const mid: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], nrm: Pt = [-(b[1] - a[1]) / L * 0.03, (b[0] - a[0]) / L * 0.03];
+        const sgn = insideRing(P.foot, [mid[0] + nrm[0], mid[1] + nrm[1]]) ? -1 : 1;
+        const probes = [0.5, ...(L > 0.6 ? [0.15 / L, 1 - 0.15 / L] : [])].map(t => [a[0] + (b[0] - a[0]) * t + sgn * nrm[0], a[1] + (b[1] - a[1]) * t + sgn * nrm[1]] as Pt);
+        const N = cut ? undefined : plans.find(Q => Q !== P && probes.every(q => insideRing(Q.foot, q)));
+        // a party wall the neighbour's roof rises over along its whole length is left to the neighbour (ties: the lower pand
+        // number keeps it); otherwise it stands from the ground, the one wall in that plane
+        const hidden = N && pts0(a, b).every(p => N.at(p) >= top(p) - 1e-3) && (pts0(a, b).some(p => N.at(p) > top(p) + 1e-3) || N.pand < P.pand);
+        const foot = (p: Pt) => (cut ? cutFoot : hidden ? top(p) : 0);
+        const pts = pts0(a, b);
+        if (pts.every(p => top(p) - foot(p) < 0.05)) return;
+        const ring = [...pts.map(p => [p[0], r3(foot(p)), p[1]]), ...pts.slice().reverse().map(p => [p[0], r3(top(p)), p[1]])]
+          .filter((q, i, all) => { const w = all[(i + 1) % all.length]; return Math.abs(q[0] - w[0]) + Math.abs(q[1] - w[1]) + Math.abs(q[2] - w[2]) > 1e-6; });
+        if (ring.length < 3) return;
+        add({type: 'WallSurface', rings: [ring]});
+        if (N) party.push([a, b]);
+      }));
+    };
+    walls(P.main, P.height, false, P.rearP.length ? P.rearH : 0);
+    walls(P.rearP, () => P.rearH, true, 0);
+  }
+  return {surfaces: outS, pands: outP, party};
+}
+
+/** A wall on one of `houseShells`' party edges (its centre within 3 cm of the edge): the builder keeps it plain. */
+export const isParty = (party: [Pt, Pt][]) => (w: {cx: number; cz: number}) => party.some(([a, b]) => {
+  const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz;
+  const t = Math.max(0, Math.min(1, ((w.cx - a[0]) * dx + (w.cz - a[1]) * dz) / L2));
+  return Math.hypot(w.cx - a[0] - dx * t, w.cz - a[1] - dz * t) < 0.03;
+});
