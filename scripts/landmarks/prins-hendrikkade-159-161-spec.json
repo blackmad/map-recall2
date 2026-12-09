@@ -1,0 +1,16 @@
+{
+ "name": "Prins Hendrikkade 159-161",
+ "heightMetres": 20,
+ "galleryView": {"yawDeg": 30, "pitchDeg": 14},
+ "bagYear": 1902,
+ "surveyedSource": "BAG pand 0363100012571678 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "pand 0363100012571678 Prins Hendrikkade 159A-F and Peperstraat 1; 0363100012186000 Prins Hendrikkade 160A-K; 0363100012181289 Prins Hendrikkade 161A-D (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 518429 (159, the Gebr. van Gendt's 1902-03 shipping office), 4189 (160), 4190 (161)"
+ },
+ "materialOverrides": {"brick": "#4e3b36", "red": "#6b4234", "pink": "#7d4c3d", "concrete": "#8e8b85", "blue": "#a3a29c", "ochre": "#b6ab97", "stone": "#e6e3da", "frame": "#e8e5dc", "dark": "#22262a", "slate": "#4b4d50", "copper": "#8a4838", "greyBrick": "#55575a"},
+ "attribution": {
+  "title": "Prins Hendrikkade 159-161",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 518429, 4189, 4190"
+ }
+}

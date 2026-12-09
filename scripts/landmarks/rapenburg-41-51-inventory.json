@@ -1,0 +1,214 @@
+{
+ "schemaVersion": 1,
+ "id": "rapenburg-41-51",
+ "pand": "0363100012170625",
+ "brief": "scripts/landmarks/rapenburg-41-51-brief.md",
+ "signature": [
+  "r51-lisenes-pinnacles",
+  "r51-portiek",
+  "r51-tableau",
+  "r51-arched-windows",
+  "r41-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-221",
+   "bearing": 221,
+   "lengthM": 17,
+   "centre": [
+    4.9087805,
+    52.3712335
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track13_Sphere_00016",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "r51-lisenes-pinnacles",
+     "kind": "other",
+     "where": "51: broad lisenes at the ends and either side of the entrance, rising through the roof edge as low pinnacles with pyramid caps (register 212038)",
+     "approxSizeM": [
+      1.2,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "proud brick piers with cream bands, a block over the parapet and a cream pyramid"
+    },
+    {
+     "id": "r51-portiek",
+     "kind": "other",
+     "where": "51: round-headed portiek with iron gate, two stone steps and the white double door with fanlight behind",
+     "approxSizeM": [
+      1.5,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "deep segmental-headed opening with a barred dark gate frame over a white back, a step block"
+    },
+    {
+     "id": "r51-tableau",
+     "kind": "lettering",
+     "where": "51: the sober tile tableau over the entrance (Vereeniging tot Bevordering van Christelijk Schoolonderwijs)",
+     "approxSizeM": [
+      1.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "a pale tile panel; the lettering is not drawn (illegible at 3 m off)"
+    },
+    {
+     "id": "r51-double-arch",
+     "kind": "other",
+     "where": "51: the double segmental arch over the entrance zone",
+     "approxSizeM": [
+      1.5,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "two cream segmental bands"
+    },
+    {
+     "id": "r51-arched-windows",
+     "kind": "window-shape",
+     "where": "51: tall classroom windows under segmental arches filled with decorative brick, artificial-stone springers",
+     "approxSizeM": [
+      1.3,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "openings with segmental brick bands and cream springer blocks"
+    },
+    {
+     "id": "r51-speklagen",
+     "kind": "other",
+     "where": "51: cream speklagen across the front",
+     "approxSizeM": [
+      17,
+      0.15
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "cream bands at five heights"
+    },
+    {
+     "id": "r51-frieze",
+     "kind": "other",
+     "where": "51: frieze of cream diamond elements under a very modest cornice",
+     "approxSizeM": [
+      17,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "how": "cream diamonds between the lisenes, a thin cornice band"
+    },
+    {
+     "id": "r41-cornice",
+     "kind": "other",
+     "where": "41: straight cornice on consoles (RCE 4786)",
+     "approxSizeM": [
+      4.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04087",
+     "how": "projecting white band on four console slabs"
+    },
+    {
+     "id": "r41-pui",
+     "kind": "other",
+     "where": "41: white-painted pui with two narrow doors under transoms and a glazed double door",
+     "approxSizeM": [
+      4.4,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_04087",
+     "how": "white band with the doors and transom openings, pui cornice"
+    },
+    {
+     "id": "r51-shrubs",
+     "kind": "other",
+     "where": "shrubs and climbers in front of 51",
+     "approxSizeM": [
+      8,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track13_Sphere_00016",
+     "skip": {
+      "reason": "temporary",
+      "note": "planting, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 16.6,
+   "centre": [
+    4.9090525,
+    52.3713865
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track13_Sphere_00011",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [],
+   "note": "side wall over the neighbour, plain"
+  },
+  {
+   "tag": "w03-41",
+   "bearing": 41,
+   "lengthM": 7.5,
+   "centre": [
+    4.908963,
+    52.371295
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-221",
+   "bearing": 221,
+   "lengthM": 4.4,
+   "centre": [
+    4.9084715,
+    52.371396
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04087",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "Rapenburg 41, drawn on the w01-221 front line (same street line)"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 4786",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4786",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeentelijk monument 212038 (redengevende omschrijving)",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/",
+   "licence": "CC0"
+  }
+ ]
+}

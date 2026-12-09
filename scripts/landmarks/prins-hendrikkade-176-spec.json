@@ -1,0 +1,30 @@
+{
+ "name": "Prins Hendrikkade 176 (VOC warehouses)",
+ "heightMetres": 14,
+ "galleryView": {
+  "yawDeg": 30,
+  "pitchDeg": 14
+ },
+ "bagYear": 1600,
+ "surveyedSource": "BAG pand 0363100012181611 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts",
+ "identity": {
+  "addresses": "pand 0363100012181611 Prins Hendrikkade 176A, 176B-1..5, 176C-1..4, 176D-1..14 (BAG verblijfsobjecten, api.data.amsterdam.nl); the gateway between 175 and 176 stands on no pand",
+  "monuments": "rijksmonument 4204 (former VOC warehouse complex, D'oude Werf)"
+ },
+ "materialOverrides": {
+  "brick": "#5b4a42",
+  "red": "#7c3f31",
+  "stone": "#d9d5ca",
+  "frame": "#e6e3da",
+  "dark": "#24282b",
+  "green": "#2a3431",
+  "slate": "#45474a",
+  "copper": "#9a4a30",
+  "concrete": "#d6d2c6",
+  "greyBrick": "#2e3235"
+ },
+ "attribution": {
+  "title": "Prins Hendrikkade 176 (VOC warehouses)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); PDOK orthophoto (CC BY 4.0); rijksmonument 4204"
+ }
+}

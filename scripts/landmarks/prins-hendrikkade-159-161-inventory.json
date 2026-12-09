@@ -1,0 +1,370 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-159-161",
+ "pand": "0363100012571678",
+ "brief": "scripts/landmarks/prins-hendrikkade-159-161-brief.md",
+ "signature": [
+  "ph159-quay-gable",
+  "ph159-erkers",
+  "ph159-bell-gable",
+  "ph160-door-case",
+  "ph161-attic-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-118",
+   "bearing": 118,
+   "lengthM": 22,
+   "centre": [
+    4.9087745,
+    52.3720515
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track12_Sphere_00009",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [],
+   "note": "rear or party wall, plain"
+  },
+  {
+   "tag": "w02-298",
+   "bearing": 298,
+   "lengthM": 18.4,
+   "centre": [
+    4.9086235,
+    52.372121
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track11_Sphere_00149",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "ph159-erkers",
+     "kind": "other",
+     "where": "159 Peperstraat: the wide erker on seven consoles (one storey, seven lights, tiled lean-to) and the two-storey erker (register 518429)",
+     "approxSizeM": [
+      14,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00149",
+     "how": "two projecting boxes with their lights, consoles, tiled lean-to roofs"
+    },
+    {
+     "id": "ph159-bell-gable",
+     "kind": "other",
+     "where": "159 Peperstraat: the bell gable over the two-storey erker between brick piers with stone caps, its window",
+     "approxSizeM": [
+      3.5,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track14_Sphere_00016",
+     "how": "bell-outlined gable mass, piers with caps, gable light"
+    },
+    {
+     "id": "ph159-cross-gable",
+     "kind": "other",
+     "where": "159 Peperstraat: the point gable at the quay corner with its three-light window",
+     "approxSizeM": [
+      5.6,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00149",
+     "how": "triangular gable wall, copings, two tiled roof planes back to the ridge"
+    },
+    {
+     "id": "ph159-dormers",
+     "kind": "other",
+     "where": "159 Peperstraat: four dormers with double six-pane casements (register: vier dakkapellen)",
+     "approxSizeM": [
+      2,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00149",
+     "how": "box dormers with two lights each; the two far ones placed on the window axes (only the near two are visible in the crops)"
+    },
+    {
+     "id": "ph159-frieze",
+     "kind": "other",
+     "where": "159 Peperstraat: stone frieze with decoration under the eaves on klossen",
+     "approxSizeM": [
+      23,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00149",
+     "how": "stone band and eaves band; the relief decoration is not carved"
+    },
+    {
+     "id": "ph159-grilles",
+     "kind": "balcony-ironwork",
+     "where": "159 Peperstraat: ornamental iron grilles on the ground windows",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track14_Sphere_00016",
+     "skip": {
+      "reason": "too-small",
+      "note": "2 cm bars"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-29",
+   "bearing": 29,
+   "lengthM": 12.7,
+   "centre": [
+    4.9087685,
+    52.3721665
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track08_Sphere_00216",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "ph159-quay-gable",
+     "kind": "other",
+     "where": "159: point gable over the quay front with copings, the stepped three-light gable window, hoist beam and the truncated gable stone (register 518429)",
+     "approxSizeM": [
+      6.4,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "the saddle end of the Peperstraat roof, coping strips, gable lights, hoist beam slab, truncated stone"
+    },
+    {
+     "id": "ph159-mullioned-windows",
+     "kind": "window-shape",
+     "where": "159: a three-light stone-mullioned window with transom lights on the first and second floor",
+     "approxSizeM": [
+      3.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "three openings over three transom openings in a stone surround with mullions"
+    },
+    {
+     "id": "ph159-portal",
+     "kind": "other",
+     "where": "159: the arched entrance in the natural-stone ground storey with two windows over it and paired windows either side",
+     "approxSizeM": [
+      4.6,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "segmental-headed door opening, small openings, cordon band"
+    },
+    {
+     "id": "ph159-hoppers",
+     "kind": "other",
+     "where": "159: big round rainwater hoppers on the gable feet with downpipes",
+     "approxSizeM": [
+      0.6,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "stone blocks with dark pipes"
+    },
+    {
+     "id": "ph159-lettering-stones",
+     "kind": "lettering",
+     "where": "159: granite stones with the text Holland West Afrika Lijn either side of the entrance",
+     "approxSizeM": [
+      0.6,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "skip": {
+      "reason": "too-small",
+      "note": "lettering 5 cm high on two small stones, not legible from the quay"
+     }
+    },
+    {
+     "id": "ph160-door-case",
+     "kind": "other",
+     "where": "160: carved door case with pilasters, fanlight (snijraam) and cornice over the stoop (register 4189)",
+     "approxSizeM": [
+      3.3,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "pilaster slabs, gridded fanlight opening, cornice slab, stoop block"
+    },
+    {
+     "id": "ph160-cornice",
+     "kind": "other",
+     "where": "160: plain white frieze and cornice at 15.6-17.8",
+     "approxSizeM": [
+      12.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "white band plus projecting cornice"
+    },
+    {
+     "id": "ph161-attic-cornice",
+     "kind": "other",
+     "where": "161: white attic band with four low frieze lights under the cornice (register 4190: lijst XIX)",
+     "approxSizeM": [
+      12.7,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "white band with four low openings, projecting cornice"
+    },
+    {
+     "id": "ph161-pui",
+     "kind": "other",
+     "where": "161: grey rusticated stone pui to 4.7 m with two doors and two windows",
+     "approxSizeM": [
+      12.7,
+      4.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "how": "grey band with openings and a cornice; the rustication grooves are not drawn"
+    },
+    {
+     "id": "ph-quay-trees",
+     "kind": "other",
+     "where": "quay trees in front of 160",
+     "approxSizeM": [
+      6,
+      15
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00216",
+     "skip": {
+      "reason": "temporary",
+      "note": "street trees, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-118",
+   "bearing": 118,
+   "lengthM": 11.9,
+   "centre": [
+    4.908593,
+    52.37186
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-298",
+   "bearing": 298,
+   "lengthM": 11.9,
+   "centre": [
+    4.908454,
+    52.371907
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04033",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "part of the Peperstraat side, see w02-298"
+  },
+  {
+   "tag": "w06-300",
+   "bearing": 300,
+   "lengthM": 11.3,
+   "centre": [
+    4.9085855,
+    52.371981
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04036",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "part of the Peperstraat side, see w02-298"
+  },
+  {
+   "tag": "w07-117",
+   "bearing": 117,
+   "lengthM": 11.2,
+   "centre": [
+    4.9086225,
+    52.371969
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-209",
+   "bearing": 209,
+   "lengthM": 10.8,
+   "centre": [
+    4.9084825,
+    52.3718365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-210",
+   "bearing": 210,
+   "lengthM": 5.2,
+   "centre": [
+    4.9085935,
+    52.3720365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04032",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "rear or party wall, plain"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 518429",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518429",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4189",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4189",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4190",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4190",
+   "licence": "CC0"
+  }
+ ]
+}

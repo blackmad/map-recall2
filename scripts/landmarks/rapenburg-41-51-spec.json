@@ -1,0 +1,16 @@
+{
+ "name": "Rapenburg 41 and 51",
+ "heightMetres": 14,
+ "galleryView": {"yawDeg": 220, "pitchDeg": 14},
+ "bagYear": 1913,
+ "surveyedSource": "BAG pand 0363100012181218 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "pand 0363100012181218 Rapenburg 41-1, 41-2, 41-3, 41-H; 0363100012170625 Rapenburg 51A-C (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonument 4786 (41); gemeentelijk monument 212038 (51, the 1913 school by C.B. Posthumus Meyjes sr.)"
+ },
+ "materialOverrides": {"brick": "#58403a", "greyBrick": "#3d302d", "ochre": "#cdbf9f", "pink": "#c9d3d6", "blue": "#3f4b5e", "stone": "#e8e5dc", "frame": "#e8e5dc", "dark": "#22262a", "slate": "#4b4d50"},
+ "attribution": {
+  "title": "Rapenburg 41 and 51",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 4786; gemeentelijk monument 212038 (data.amsterdam.nl)"
+ }
+}

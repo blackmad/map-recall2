@@ -157,6 +157,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-174-184': 600, 'raadhuisstraat-38-50': 600,
   // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
   'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
+  // Van Gendt's 159 with 160-161 (lane mon-ph-voc-20261209): 22.5 KB at the automatic 875 put the set's average over 14 KB
+  'prins-hendrikkade-159-161': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
