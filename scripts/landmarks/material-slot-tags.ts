@@ -1,3 +1,21 @@
+/** Lane blocks-loogman-amstelkade-20261209: G.A.M. Loogman's 1923 housing round the Amstelkade / Slingerbeekstraat /
+ * Churchill-laan / Maasstraat block (ordekaart 11133), one palette for the four parts. The 2025 crops carry a strong cyan cast
+ * (Amstelkade w02-347 brick between the windows #7c8489 / #757b7e); the hue is taken off the 2019 crop (w03-258 #5c4d40 /
+ * #655c4c upper, #4e483e ground storey) at the 2025 crops' lightness, greyed after the first in-game frame read it red-brown
+ * beside the grey-brown photos (Churchill-laan w01-185 in sun: upper #aaa595, ground storey #8b9084). */
+const LOOGMAN_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#75675e', why: 'the grey-brown brick of the upper storeys, the bays and the balcony boxes'},
+  greyBrick: {slot: 'brick', measured: '#6b685e', why: 'the greyer, yellower brick of the ground storey (w03-258 #4e483e under #5c4d40)'},
+  bronze: {slot: 'brick', measured: '#4e4239', why: 'the dark brick course over the ground storey'},
+  frame: {slot: 'frame', measured: '#ddd7b8', why: 'the cream window and door frames and the boarded panels in the window groups'},
+  stone: {slot: 'stucco', measured: '#dcd8c6', why: 'the cream eaves soffits, fascias and struts, the box caps'},
+  concrete: {slot: 'stucco', measured: '#cfccc2', why: 'the concrete canopies over the Slingerbeekstraat door pairs and the Maasstraat shop canopies'},
+  red: {slot: 'door', measured: '#6b3528', why: 'the brown-red front doors'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'the flat roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2b2a28', why: 'the dark shop-front frames and awning arms'},
+  copper: {slot: 'paint', measured: '#a8463c', why: 'the red shop awning on the Maasstraat'},
+};
 /** Lane blocks-staalk-hoofdweg-20261209: M. Staal-Kropholler's 1927 Orteliusstraat housing (ordekaart 14935 and 14936), one
  * palette for the four pieces. Brick read off the 2025 crops between the bays: diffuse #7b6152 / #6a584a, sunlit #98745c; drawn a
  * shade under the diffuse reading as the other block lanes (their in-game frames read light). */
@@ -1159,6 +1177,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'loogman-amstelkade': LOOGMAN_TAGS,
+  'loogman-maasstraat': LOOGMAN_TAGS,
+  'loogman-slingerbeekstraat': LOOGMAN_TAGS,
+  'loogman-churchill-laan': LOOGMAN_TAGS,
   'staalk-orteliusstraat-west-zuid': STAALK_TAGS,
   'staalk-orteliusstraat-west-noord': STAALK_TAGS,
   'staalk-orteliusstraat-oost-zuid': STAALK_TAGS,

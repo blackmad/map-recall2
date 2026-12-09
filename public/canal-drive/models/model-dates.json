@@ -11720,6 +11720,66 @@
       "updatedAt": "2026-12-09T14:54:19.001Z",
       "version": "4a44a86cb08b3f89",
       "dateSource": "asset-update"
+    },
+    "loogman-amstelkade": {
+      "updatedAt": "2026-12-09T15:00:16.991Z",
+      "version": "de23531387c14de5",
+      "dateSource": "asset-update"
+    },
+    "loogman-amstelkade.lod1": {
+      "updatedAt": "2026-12-09T15:01:28.628Z",
+      "version": "31ccfae016795d79",
+      "dateSource": "asset-update"
+    },
+    "loogman-amstelkade.lod2": {
+      "updatedAt": "2026-12-09T15:01:29.044Z",
+      "version": "e935d3af663b52d7",
+      "dateSource": "asset-update"
+    },
+    "loogman-churchill-laan": {
+      "updatedAt": "2026-12-09T15:00:34.524Z",
+      "version": "6fe038df40d5aaa4",
+      "dateSource": "asset-update"
+    },
+    "loogman-churchill-laan.lod1": {
+      "updatedAt": "2026-12-09T15:01:28.712Z",
+      "version": "65435454db296874",
+      "dateSource": "asset-update"
+    },
+    "loogman-churchill-laan.lod2": {
+      "updatedAt": "2026-12-09T15:01:30.120Z",
+      "version": "fbbf6f171d397bec",
+      "dateSource": "asset-update"
+    },
+    "loogman-maasstraat": {
+      "updatedAt": "2026-12-09T15:00:22.645Z",
+      "version": "d14647899b898596",
+      "dateSource": "asset-update"
+    },
+    "loogman-maasstraat.lod1": {
+      "updatedAt": "2026-12-09T15:01:28.657Z",
+      "version": "91bdb74ced62b38d",
+      "dateSource": "asset-update"
+    },
+    "loogman-maasstraat.lod2": {
+      "updatedAt": "2026-12-09T15:01:29.358Z",
+      "version": "35688f0f638a94be",
+      "dateSource": "asset-update"
+    },
+    "loogman-slingerbeekstraat": {
+      "updatedAt": "2026-12-09T15:00:28.344Z",
+      "version": "1988b39537431050",
+      "dateSource": "asset-update"
+    },
+    "loogman-slingerbeekstraat.lod1": {
+      "updatedAt": "2026-12-09T15:01:28.687Z",
+      "version": "d1e94705f62a7d60",
+      "dateSource": "asset-update"
+    },
+    "loogman-slingerbeekstraat.lod2": {
+      "updatedAt": "2026-12-09T15:01:29.758Z",
+      "version": "fd1f7e48a644e125",
+      "dateSource": "asset-update"
     }
   }
 }

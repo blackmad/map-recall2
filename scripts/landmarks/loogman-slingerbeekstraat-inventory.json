@@ -1,0 +1,734 @@
+{
+ "schemaVersion": 1,
+ "id": "loogman-slingerbeekstraat",
+ "pand": "0363100012115481",
+ "brief": "scripts/landmarks/loogman-slingerbeekstraat-brief.md",
+ "signature": [
+  "eaves-w01-82",
+  "bay-box-w01-82",
+  "window-groups-w01-82",
+  "door-pairs-w01-82",
+  "balcony-box-w03-347"
+ ],
+ "walls": [
+  {
+   "tag": "w01-82",
+   "bearing": 82,
+   "lengthM": 26.2,
+   "centre": [
+    4.8968951,
+    52.3475625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_03268",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "eaves-w01-82",
+     "kind": "other",
+     "where": "the whole wall head: a deep cream eaves, the soffit rising from the brick to a slim fascia about 1 m out, on small struts, stepping with the roof heights",
+     "approxSizeM": [
+      26.2,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "eaves(): soffit quads from 0.85 m under the roof to 0.3 m under it 1 m out, fascia, mitred corners, end caps, struts every ~3 m",
+     "seenIn": "recording_2025-07-15_08-32-06_03268"
+    },
+    {
+     "id": "window-groups-w01-82",
+     "kind": "window-shape",
+     "where": "both upper storeys: cream-framed window groups, the 4.9 m and 2.7 m ones split by a cream boarded panel, single lights at the ends",
+     "approxSizeM": [
+      5.0,
+      1.45
+     ],
+     "plan": "modelled",
+     "how": "set-in openings (16 cm) with cream frames and bars at the crop's light divisions, the panel a cream strip inside the reveal",
+     "seenIn": "recording_2025-07-15_08-32-06_03268"
+    },
+    {
+     "id": "door-pairs-w01-82",
+     "kind": "other",
+     "where": "ground storey: brown-red door pairs beside a cream panel, single doors at the ends, two-light windows with top lights",
+     "approxSizeM": [
+      2.2,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "door openings 22 cm deep with cream frames and the cream panel between the leaves",
+     "seenIn": "recording_2025-07-15_08-32-06_03268"
+    },
+    {
+     "id": "plinth-course-w01-82",
+     "kind": "other",
+     "where": "the greyer ground-storey brick under a dark brick course at 2.5-2.8 m",
+     "approxSizeM": [
+      26.2,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "colour bands on the rebuilt walls",
+     "seenIn": "recording_2025-07-15_08-32-06_03268"
+    },
+    {
+     "id": "vent-slits-w01-82",
+     "kind": "other",
+     "where": "pairs of small dark vent slits over the window groups",
+     "approxSizeM": [
+      0.3,
+      0.25
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "6 cm slits, under a pixel at gallery size"
+     },
+     "seenIn": "recording_2025-07-15_08-32-06_03268"
+    },
+    {
+     "id": "bay-box-w01-82",
+     "kind": "other",
+     "where": "the brick bay over the door pair of Slingerbeekstraat 6-8: a corbelled apron at 2.8-4.5 m, the bay to the eaves, a concrete canopy over the doors",
+     "approxSizeM": [
+      3.7,
+      7.5
+     ],
+     "plan": "modelled",
+     "how": "bay(): an apron box 0.55 m out, a bay box 0.45 m out with a panelled group per storey, a concrete canopy slab",
+     "seenIn": "recording_2025-07-15_08-32-06_03268"
+    }
+   ]
+  },
+  {
+   "tag": "w02-91",
+   "bearing": 91,
+   "lengthM": 26,
+   "centre": [
+    4.896922,
+    52.347329
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_03273",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "eaves-w02-91",
+     "kind": "other",
+     "where": "the whole wall head: a deep cream eaves, the soffit rising from the brick to a slim fascia about 1 m out, on small struts, stepping with the roof heights",
+     "approxSizeM": [
+      26,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "eaves(): soffit quads from 0.85 m under the roof to 0.3 m under it 1 m out, fascia, mitred corners, end caps, struts every ~3 m",
+     "seenIn": "recording_2025-07-15_08-32-06_03273"
+    },
+    {
+     "id": "window-groups-w02-91",
+     "kind": "window-shape",
+     "where": "both upper storeys: cream-framed window groups, the 4.9 m and 2.7 m ones split by a cream boarded panel, single lights at the ends",
+     "approxSizeM": [
+      5.0,
+      1.45
+     ],
+     "plan": "modelled",
+     "how": "set-in openings (16 cm) with cream frames and bars at the crop's light divisions, the panel a cream strip inside the reveal",
+     "seenIn": "recording_2025-07-15_08-32-06_03273"
+    },
+    {
+     "id": "door-pairs-w02-91",
+     "kind": "other",
+     "where": "ground storey: brown-red door pairs beside a cream panel, single doors at the ends, two-light windows with top lights",
+     "approxSizeM": [
+      2.2,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "door openings 22 cm deep with cream frames and the cream panel between the leaves",
+     "seenIn": "recording_2025-07-15_08-32-06_03273"
+    },
+    {
+     "id": "plinth-course-w02-91",
+     "kind": "other",
+     "where": "the greyer ground-storey brick under a dark brick course at 2.5-2.8 m",
+     "approxSizeM": [
+      26,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "colour bands on the rebuilt walls",
+     "seenIn": "recording_2025-07-15_08-32-06_03273"
+    },
+    {
+     "id": "vent-slits-w02-91",
+     "kind": "other",
+     "where": "pairs of small dark vent slits over the window groups",
+     "approxSizeM": [
+      0.3,
+      0.25
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "6 cm slits, under a pixel at gallery size"
+     },
+     "seenIn": "recording_2025-07-15_08-32-06_03273"
+    },
+    {
+     "id": "bay-box-w02-91",
+     "kind": "other",
+     "where": "the brick bay over the door pair of Slingerbeekstraat 18-20, as on w01-82",
+     "approxSizeM": [
+      3.6,
+      7.5
+     ],
+     "plan": "modelled",
+     "how": "as bay-box-w01-82",
+     "seenIn": "recording_2025-07-15_08-32-06_03273"
+    }
+   ]
+  },
+  {
+   "tag": "w03-347",
+   "bearing": 347,
+   "lengthM": 13.6,
+   "centre": [
+    4.8967719,
+    52.34776
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_03255",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "eaves-w03-347",
+     "kind": "other",
+     "where": "the whole wall head: a deep cream eaves, the soffit rising from the brick to a slim fascia about 1 m out, on small struts, stepping with the roof heights",
+     "approxSizeM": [
+      13.6,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "eaves(): soffit quads from 0.85 m under the roof to 0.3 m under it 1 m out, fascia, mitred corners, end caps, struts every ~3 m",
+     "seenIn": "recording_2025-07-15_08-32-06_03255"
+    },
+    {
+     "id": "plinth-course-w03-347",
+     "kind": "other",
+     "where": "the greyer ground-storey brick under a dark brick course at 2.5-2.8 m",
+     "approxSizeM": [
+      13.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "colour bands on the rebuilt walls",
+     "seenIn": "recording_2025-07-15_08-32-06_03255"
+    },
+    {
+     "id": "balcony-box-w03-347",
+     "kind": "other",
+     "where": "a closed brick balcony box under the middle window column of the Amstelkade end",
+     "approxSizeM": [
+      2.1,
+      1.6
+     ],
+     "plan": "modelled",
+     "how": "a brick box 0.5 m out at 2.85-4.45 m with a cream cap",
+     "seenIn": "recording_2025-07-15_08-32-06_03255"
+    }
+   ]
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 13.5,
+   "centre": [
+    4.8968595,
+    52.3472145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_03272",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w04-6",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      13.5,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_03272",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w05-183",
+   "bearing": 183,
+   "lengthM": 10.9,
+   "centre": [
+    4.896874,
+    52.34717
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01663",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w05-183",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      10.9,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_12-49-24_01663",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 10.8,
+   "centre": [
+    4.896873,
+    52.3471675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_03273",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w06-5",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      10.8,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_03273",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 10.4,
+   "centre": [
+    4.8968449,
+    52.347216
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01663",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w07-185",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      10.4,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_12-49-24_01663",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 7.2,
+   "centre": [
+    4.896802,
+    52.3471245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01664",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w08-185",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      7.2,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_12-49-24_01664",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w09-267",
+   "bearing": 267,
+   "lengthM": 5.6,
+   "centre": [
+    4.8967545,
+    52.347481
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w09-267",
+     "kind": "other",
+     "where": "the court side",
+     "approxSizeM": [
+      5.6,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court; the storey rows are drawn on an even pitch"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w10-266",
+   "bearing": 266,
+   "lengthM": 5.1,
+   "centre": [
+    4.896726,
+    52.347344
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w10-266",
+     "kind": "other",
+     "where": "the court side",
+     "approxSizeM": [
+      5.1,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court; the storey rows are drawn on an even pitch"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w11-266",
+   "bearing": 266,
+   "lengthM": 5,
+   "centre": [
+    4.896737,
+    52.3472535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01670",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w11-266",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      5,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_12-49-24_01670",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w12-266",
+   "bearing": 266,
+   "lengthM": 5,
+   "centre": [
+    4.896776,
+    52.3473005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01668",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w12-266",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      5,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_12-49-24_01668",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w13-266",
+   "bearing": 266,
+   "lengthM": 5,
+   "centre": [
+    4.896715,
+    52.3474315
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w13-266",
+     "kind": "other",
+     "where": "the court side",
+     "approxSizeM": [
+      5,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court; the storey rows are drawn on an even pitch"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w14-266",
+   "bearing": 266,
+   "lengthM": 4.9,
+   "centre": [
+    4.8966925,
+    52.347613
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_08-04-19_00044",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w14-266",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      4.9,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_08-04-19_00044",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w15-266",
+   "bearing": 266,
+   "lengthM": 4.9,
+   "centre": [
+    4.8967435,
+    52.347571
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002225_pano_0001_000651",
+   "capturedAt": "2021-07-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w15-266",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      4.9,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002225_pano_0001_000651",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w16-267",
+   "bearing": 267,
+   "lengthM": 4.8,
+   "centre": [
+    4.8967031,
+    52.3475255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_08-04-19_00045",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w16-267",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      4.8,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_08-04-19_00045",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w17-257",
+   "bearing": 257,
+   "lengthM": 4.7,
+   "centre": [
+    4.896742,
+    52.3477075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_08-04-19_00046",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w17-257",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      4.7,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-29_08-04-19_00046",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w18-266",
+   "bearing": 266,
+   "lengthM": 4.7,
+   "centre": [
+    4.8967655,
+    52.34739
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w18-266",
+     "kind": "other",
+     "where": "the court side",
+     "approxSizeM": [
+      4.7,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court; the storey rows are drawn on an even pitch"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w19-71",
+   "bearing": 71,
+   "lengthM": 4.3,
+   "centre": [
+    4.8968795,
+    52.347756
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_03249",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w19-71",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      4.3,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_03249",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w20-185",
+   "bearing": 185,
+   "lengthM": 4.2,
+   "centre": [
+    4.8969155,
+    52.3471195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_12-49-24_01662",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dress-w20-185",
+     "kind": "other",
+     "where": "a short end, corner or court-side wall; the crop is oblique (30-47 deg) and partly shows the neighbouring walls",
+     "approxSizeM": [
+      4.2,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_12-49-24_01662",
+     "how": "the block's storey rows (two-light windows, the ground storey and the dark course) on an even 2.7 m pitch, under the eaves"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 11133)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

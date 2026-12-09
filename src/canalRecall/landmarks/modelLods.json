@@ -9949,5 +9949,57 @@
    "bytes": 14148,
    "triangles": 481
   }
+ },
+ "loogman-amstelkade": {
+  "sourceHash": "de23531387c14de5",
+  "buildVersion": 2,
+  "bytes": 70356,
+  "triangles": 4385,
+  "lod2": {
+   "sourceHash": "de23531387c14de5",
+   "buildVersion": 6,
+   "bytes": 14428,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "loogman-maasstraat": {
+  "sourceHash": "d14647899b898596",
+  "buildVersion": 2,
+  "bytes": 61188,
+  "triangles": 3415,
+  "lod2": {
+   "sourceHash": "d14647899b898596",
+   "buildVersion": 6,
+   "bytes": 15076,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "loogman-slingerbeekstraat": {
+  "sourceHash": "1988b39537431050",
+  "buildVersion": 2,
+  "bytes": 74772,
+  "triangles": 4515,
+  "lod2": {
+   "sourceHash": "1988b39537431050",
+   "buildVersion": 6,
+   "bytes": 14856,
+   "triangles": 597,
+   "cap": 600
+  }
+ },
+ "loogman-churchill-laan": {
+  "sourceHash": "6fe038df40d5aaa4",
+  "buildVersion": 2,
+  "bytes": 64408,
+  "triangles": 3939,
+  "lod2": {
+   "sourceHash": "6fe038df40d5aaa4",
+   "buildVersion": 6,
+   "bytes": 14188,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }
