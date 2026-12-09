@@ -14,6 +14,25 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-vdmey-ortelius-20261209: J.M. van der Mey's 1927 Hoofdweg housing (ordekaart 14927), one palette for both
+ * halves. Brick read off the 2025-09-25 morning crops between the windows: g1 w02-72 #8c7262 / #826b5c (sunlit), #756358
+ * (parapet), g4 w02-72 #8b6f5c / #685846, g6 w01-72 #9c7860 / #86644e; drawn a shade darker than the sunlit
+ * readings (the block lanes' in-game frames read light); #6f5348 read a shade red on the first ?engine=own frame. */
+const VDMEY_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6c5649', why: 'the purple-brown brick (g1 w02-72 #826b5c, g4 w02-72 #685846, g6 w01-72 #86644e)'},
+  greyBrick: {slot: 'brick', measured: '#5a4239', why: 'the brick courses, the toothed course under the parapet and the sills (in shadow on every crop)'},
+  frame: {slot: 'frame', measured: '#e6e3d8', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#cbc8bd', why: 'the door canopies, balcony slabs and the hood soffits'},
+  stone: {slot: 'stone', measured: '#aca89d', why: 'the pale stone door posts and the window frames of Erasmusgracht 17'},
+  green: {slot: 'door', measured: '#3d8582', why: 'the teal doors of Hoofdweg 413-459 (g1 w02-72 #558381 sunlit)'},
+  ochre: {slot: 'door', measured: '#cf9e25', why: 'the yellow doors of Hoofdweg 473-493 (g6 w01-72 #ae862c, g5 #96762f in shade)'},
+  bronze: {slot: 'door', measured: '#2c2d2d', why: 'palette name only: the black doors of Hoofdweg 461-471 and the Erasmusgracht'},
+  copper: {slot: 'paint', measured: '#6f7a74', why: 'palette name only: the thin zinc cap on the parapet (w05-72)'},
+  pink: {slot: 'paint', measured: '#c8b9d0', why: 'palette name only: the lilac shop surround under the corner tower (w10-72)'},
+  slate: {slot: 'bitumen', measured: '#4e4b49', why: 'palette name only: the flat and low-pitched roofs behind the parapet'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings and the arrow cut-outs in the doors'},
+};
 /** Lane blocks-roodenburgh-bock-20261208: J.R. Roodenburgh's 1931 Legmeerstraat housing (ordekaart 10024, monument 222006), one
  * palette for both halves. Brick read off the 2025 crops between the windows: oost-tdb (north face, shade) #6d4c46, w01-269
  * #9b7c77 (above the windows, haze) and #6b6263 (pier), oost-n1 #b97b71 (low sun); the register's red quasi-handvorm brick
@@ -1092,6 +1111,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'merkelbach-stolberg': MERKELBACH_TAGS,
   'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
   'roodenburgh-legmeerstraat-oost': ROODENBURGH_TAGS,
+  'vdmey-hoofdweg-zuid': VDMEY_TAGS,
+  'vdmey-hoofdweg-noord': VDMEY_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,
