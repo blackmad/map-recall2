@@ -162,7 +162,8 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
-/** Lane blocks-roodenburgh-surinameplein-20261209: J.R. Roodenburgh's 1927 Surinameplein / Hoofdweg row (ordekaart 15202).
+/** Lane blocks-roodenburgh-surinameplein-20261209: J.R. Roodenburgh's 1927 Surinameplein / Hoofdweg housing (ordekaart 15202), one
+ * palette for the curved row and the southern block.
  * Brick read off the 2025 crops between the windows: w01-269 #5a3627 / #5e382a (overcast), its 2024 alternate #694b36 /
  * #6f513d, w03-256 #68534d (sunlit, blue cast), the corner tower w14-269 #5a4949; drawn as the warm red-brown between. */
 const ROODENBURGH_SURINAME_TAGS: Readonly<Record<string, SlotTag>> = {
@@ -1278,6 +1279,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'eldering-dacostastraat-6-8': ELDERING_TAGS,
   'roodenburgh-vespuccistraat-noord': ROODENBURGH_VESPUCCI_TAGS,
   'roodenburgh-surinameplein': ROODENBURGH_SURINAME_TAGS,
+  'roodenburgh-surinamestraat': ROODENBURGH_SURINAME_TAGS,
   'vdmey-hoofdweg-zuid': VDMEY_TAGS,
   'vdmey-hoofdweg-noord': VDMEY_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,

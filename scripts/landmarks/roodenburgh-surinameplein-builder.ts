@@ -9,6 +9,7 @@ import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import pleinSource from './roodenburgh-surinameplein-footprints.json';
+import straatSource from './roodenburgh-surinamestraat-footprints.json';
 
 /**
  * J.R. Roodenburgh's 1927 housing on the west side of the Surinameplein (De Baarsjes, Surinamebuurt; ordekaart object 15202,
@@ -48,12 +49,13 @@ const WIN = (o: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, 
 /** a three-light window with top lights (the transom 0.45 m under the head) */
 const TRIPLE = (h: number, cols = 3) => WIN({cols, bars: [h - 0.45]});
 
-type Kind = 'row' | 'tower' | 'side' | 'stack';
+type Kind = 'row' | 'tower' | 'side' | 'custom';
 type Line = {tag: string; a: P2; b: P2; kind: Kind;
   /** row: window column centres (s from a) */ cols?: number[];
   /** row: door-group centres (four doors) */ doors?: number[];
   /** row: columns whose second floor is a canted oriel */ oriels?: number[];
-  /** row: the stretch [s0, s1] the row's balcony, bands and eaves run along (absent: the whole line) */ span?: [number, number]};
+  /** row: the stretch [s0, s1] the row's balcony, bands and eaves run along (absent: the whole line) */ span?: [number, number];
+  /** custom: the openings and the trim (the southern block's fronts) */ wins?: Win[]; trim?: (b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) => void};
 
 /** Columns either side of party lines `p` (1.9 m off), in order. */
 const around = (...p: number[]) => p.flatMap(x => [+(x - 1.9).toFixed(2), +(x + 1.9).toFixed(2)]);
@@ -129,15 +131,16 @@ function oriel(b: BuildingTools, F: FR, s: number) {
   const f: Frame = {origin: ptAt(F, s), tangent: F.f.tangent, n: F.f.n};
   cantedBayOn(b, f, {plan: {t: 0, base: 3.0, front: 2.0, out: 0.45}, body: [6.95, 9.55],
     windows: [{y0: 7.3, y1: 9.15, cols: 3, rows: 1, margin: 0.1, sideCols: 1, out: 0.02}],
-    bands: [{y: 6.95, h: 0.14, d: 0.04, colour: C.white}, {y: 9.42, h: 0.13, d: 0.04, colour: C.white}],
+    bands: [{y: 6.92, h: 0.17, d: 0.04, colour: C.white}, {y: 9.42, h: 0.16, d: 0.04, colour: C.white}],
     colours: {wall: C.white, trim: C.white, glass: C.glass, frame: C.sash}});
 }
 /** A dormer on the mansard over column `s`: white front and cheeks, three lights (the crops: 2.4 m, 11.0-12.4 m). */
 function dormer(b: BuildingTools, F: FR, src: Shell, s: number, eaves: number, w = 2.4) {
   const back = 1.05, [x, z] = ptAt(F, s, -back), y = roofAt(src, x, z);
   if (!Number.isFinite(y) || y < eaves + 0.2) return;
-  stripDormer(b, F, {t0: s - w / 2, t1: s + w / 2, y0: y - 0.25, y1: y + 1.45, out: -back + 0.2, depth: 1.4, wall: C.white, cap: C.white,
-    lights: [{s, w: w - 0.35, y: [y + 0.1, y + 1.2], o: WIN({cols: 3, depth: 0.1, edge: 0.06})}]});
+  const t0 = Math.max(s - w / 2, 0.3), t1 = Math.min(s + w / 2, F.len - 0.3);
+  stripDormer(b, F, {t0, t1, y0: y - 0.25, y1: y + 1.45, out: -back + 0.2, depth: 1.4, wall: C.white, cap: C.white,
+    lights: [{s: (t0 + t1) / 2, w: t1 - t0 - 0.35, y: [y + 0.1, y + 1.2], o: WIN({cols: 3, depth: 0.1, edge: 0.06})}]});
 }
 /** The stepped grey stone corbel block on a brick pier between first-floor windows. */
 function pierCorbel(b: BuildingTools, F: FR, s: number) {
@@ -216,13 +219,14 @@ function sideWins(L: number): Win[] {
 
 function makeFront(line: Line, surfaces: Surf[], src: Shell): Front {
   const pcs = piecesOn(line, surfaces), L = lenOf(line);
-  const wins = line.kind === 'row' ? rowWins(line) : line.kind === 'tower' ? towerWins() : line.kind === 'side' ? sideWins(L) : [];
+  const wins = line.kind === 'row' ? rowWins(line) : line.kind === 'tower' ? towerWins() : line.kind === 'side' ? sideWins(L) : line.wins ?? [];
   return {tag: line.tag, a: line.a, b: line.b, n: normalOf(line.a, line.b), ownEdge: true,
     segs: [{s: [0, L], bands: [[99, C.brick]], wins}],
     extra: (bb, F0) => {
       const F = onLine(F0, line);
       if (line.kind === 'row') rowExtra(bb, F, line, pcs, src);
       else if (line.kind === 'tower') towerExtra(bb, shifted(F, offAt(pcs, L / 2)), Math.max(...pcs.map(p => p.top)));
+      else if (line.kind === 'custom') line.trim?.(bb, F, (x: number) => shifted(F, offAt(pcs, x)), pcs);
       else if (line.kind === 'side') {
         const G = shifted(F, offAt(pcs, L / 2)), top = Math.max(...pcs.map(p => p.top));
         longBand(bb, G, -0.05, L + 0.05, top - 0.15, top + 0.05, 0.08, C.stone);
@@ -247,13 +251,122 @@ function mergeTowerWest(surfs: Surf[], pands: number[]): {surfaces: Surf[]; pand
   return {surfaces: keep.map(i => (i === idx[0] ? quad : surfs[i])), pands: keep.map(i => pands[i])};
 }
 
-function build(b: BuildingTools, raw: Src) {
+/* ---- roodenburgh-surinamestraat: the object's southern block (Surinameplein 2, Surinamestraat 2-40, Baarsjesweg 310-314) ----
+ * Read off scripts/landmarks/roodenburgh-surinamestraat-brief.md: w07-276 (2025_10_01_10_09_51_00587) the plein end, w02-207
+ * (recording_2025-06-30_05-16-46_00049) and w01-207 (recording_2025-07-15_13-02-15_01326) the Surinamestraat, w03-117
+ * (2025_10_01_05_29_50_00885) Baarsjesweg 310-312, w06-117 (_00889) the rounded Baarsjesweg corner; the object-wide w11-207
+ * (recording_2025-06-30_05-16-46_00054) the corner block. About 50 px/m, the pavement placed from 3DBAG's wall tops.
+ *  - the plein end (Surinameplein 2 and the head of Surinamestraat 34-40): the row's module, as on the curve;
+ *  - the five-storey flat block at the plein corner (BAG 1956): window pairs over a shop;
+ *  - the Surinamestraat row: shops between brick piers carrying grey stone caps at 7.4 m, a brick box balcony on a white slab
+ *    under each first-floor window, three-light windows on a 3.8 m pitch, a railing along the top floor under the eaves;
+ *  - the corner block at the Baarsjesweg (four storeys, flat roof) and the rounded corner over the tobacco shop;
+ *  - Baarsjesweg 310-312 (BAG 1930): four storeys under a toothed parapet, canted three-storey oriels at both ends, window
+ *    groups over shop windows, two round-arched portieken under ladder strips of proud brick courses, a row of small square
+ *    attic lights, stone lintel blocks and banded jambs in the ground storey. */
+const R3: [number, number][] = [[5.5, 7.0], [8.5, 10.0], [11.3, 12.9]];
+const grp = (s: number, w: number, ys: [number, number][], cols = 3): Win[] => ys.map(y => ({s, w, y, o: TRIPLE(y[1] - y[0], cols)}));
+const shopWin = (s: number, w: number, y: [number, number] = [0.35, 3.0]): Win => ({s, w, y, o: {depth: 0.25, edge: 0.08, frame: C.sash, cols: Math.max(2, Math.round(w / 1.2)), bars: [y[1] - y[0] - 0.5], back: C.glass}});
+/** The Surinamestraat row's columns (w02-207: 3.8 m pitch; s from the row's west end) */
+const STR_COLS = [1.92, 5.72, 9.52, 13.32, 17.12, 20.92, 24.72, 28.52];
+const STR_ROWS = {w1: [4.5, 7.0] as [number, number], w2: [8.6, 10.3] as [number, number], w3: [11.15, 12.8] as [number, number]};
+/** Baarsjesweg 310-312 (w03-117, s from the Surinamestraat corner; the pand from 20.45 m) */
+const B_GROUPS: [number, number][] = [[24.15, 1.4], [27.05, 2.8], [31.8, 2.7], [35.25, 2.6], [39.85, 2.6], [42.6, 1.3]];
+const B_PORTIEK = [29.45, 37.6], B_ORIEL = [21.95, 44.9];
+const B_ATTIC = [26.45, 27.65, 31.25, 32.35, 33.55, 34.69, 35.81, 39.25, 40.35];
+
+function straatTrim(b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) {
+  const L = F.len;
+  // piers with stone caps between the columns, box balconies, the top-floor railing, the eaves
+  for (let i = 0; i + 1 < STR_COLS.length; i++) {
+    const p = (STR_COLS[i] + STR_COLS[i + 1]) / 2, H = G(p);
+    slab(b, H.f, p, 0, 0.6, 7.2, 0.14, C.brick, 0);
+    slab(b, H.f, p, 7.2, 0.74, 0.25, 0.22, C.stone, 0);
+    slab(b, H.f, p, 7.45, 0.5, 0.2, 0.14, C.stone, 0);
+  }
+  for (const c of STR_COLS) {
+    const H = G(c);
+    slab(b, H.f, c, 4.05, 2.9, 0.22, 1.0, C.white, 0);
+    slab(b, H.f, c, 4.27, 2.8, 1.1, 0.22, C.brick, 0.76);
+    for (const e of [-1.29, 1.29]) slab(b, H.f, c + e, 4.27, 0.22, 1.1, 0.76, C.brick, 0);
+    slab(b, H.f, c, 5.37, 2.9, 0.07, 0.3, C.stone, 0.72);
+  }
+  const R = G(15);
+  longBand(b, R, 0.2, L - 0.2, 3.6, 3.85, 0.08, C.stone);
+  longBand(b, R, 0.2, L - 0.2, 10.9, 11.08, 0.25, C.white);
+  railing(b, R, 0.3, L - 0.3, 11.08, 0.2);
+  const eaves = Math.min(...pcs.map(q => q.top));
+  longBand(b, R, 0.0, L, eaves - 0.3, eaves + 0.03, 0.55, C.white);
+}
+/** The flat blocks at either end of the Surinamestraat: a stone band over the shops, a coping on the roof edge. */
+function blockTrim(b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) {
+  const top = Math.max(...pcs.map(q => q.top)), H = G(F.len / 2);
+  longBand(b, H, 0.1, F.len - 0.1, 3.6, 3.85, 0.08, C.stone);
+  longBand(b, H, 0.0, F.len, top - 0.12, top + 0.06, 0.1, C.stone);
+}
+/** A steel railing: top and bottom rails, bars every 0.12 m, `out` off the wall. */
+function railing(b: BuildingTools, F: FR, s0: number, s1: number, y: number, out: number, h = 0.95) {
+  ledgeStrip(b, F.f, (s0 + s1) / 2, y + h - 0.05, s1 - s0, 0.05, 0.05, C.dark, out);
+  ledgeStrip(b, F.f, (s0 + s1) / 2, y + 0.06, s1 - s0, 0.04, 0.04, C.dark, out);
+  const n = Math.max(2, Math.round((s1 - s0) / 0.25));
+  for (let k = 0; k <= n; k++) ledgeStrip(b, F.f, s0 + (s1 - s0) * k / n, y + 0.1, 0.025, h - 0.15, 0.025, C.dark, out + 0.01);
+}
+function baarsTrim(b: BuildingTools, F: FR, G: (s: number) => FR, pcs: Piece[]) {
+  // the ground storey: stone lintel ledge with blocks, banded jambs, the portieken's brick rings
+  const H = G(33);
+  longBand(b, H, 20.5, 46.3, 3.15, 3.4, 0.1, C.stone);
+  courses(b, F, pcs, 20.5, 46.3, [...B_PORTIEK.map(p => [p - 1.3, p + 1.3] as [number, number]), [23.6, 27.3], [31.6, 35.2], [39.6, 42.7]], [0.4, 0.9, 1.4, 1.9, 2.4], 0.18, C.band);
+  // ladder strips of proud courses over the portieken
+  for (const p of B_PORTIEK) for (let y = 4.5; y < 12.1; y += 0.4) slab(b, G(p).f, p, y, 0.4, 0.2, 0.12, C.brick, 0);
+  // canted three-storey oriels at the pand's ends
+  for (const s of B_ORIEL) {
+    const f: Frame = {origin: ptAt(G(s), s), tangent: F.f.tangent, n: F.f.n};
+    cantedBayOn(b, f, {plan: {t: 0, base: 3.0, front: 2.1, out: 0.6}, body: [4.6, 13.4],
+      windows: R3.map(([y0, y1]) => ({y0, y1, cols: 3, rows: 1, margin: 0.1, sideCols: 1, out: 0.02})),
+      bands: [{y: 4.57, h: 0.21, d: 0.04, colour: C.stone}, {y: 13.25, h: 0.18, d: 0.04, colour: C.stone}],
+      colours: {wall: C.brick, trim: C.stone, glass: C.glass, frame: C.sash}});
+  }
+  // the toothed parapet: headers proud every 0.3 m under a stone cap
+  for (const q of pcs.filter(x => x.s0 > 19 && x.top > 16)) {
+    const a = Math.max(20.5, q.s0) + 0.1, e = Math.min(46.3, q.s1) - 0.1, K = shifted(F, q.off);
+    longBand(b, K, a, e, q.top - 0.12, q.top + 0.05, 0.1, C.stone);
+    for (let t = a + 0.15; t < e - 0.1; t += 0.3) slab(b, K.f, t, q.top - 0.75, 0.13, 0.4, 0.07, C.brick, 0);
+  }
+  // the rounded corner and Baarsjesweg 313-314: stone band over the shops, a coping
+  const top = Math.max(...pcs.filter(q => q.s1 < 21).map(q => q.top));
+  longBand(b, G(10), 0.1, 20.4, 3.6, 3.85, 0.08, C.stone);
+  longBand(b, G(10), 0.0, 20.45, top - 0.12, top + 0.06, 0.1, C.stone);
+}
+
+const STRAAT_LINES: Line[] = [
+  // the plein end (faces W; a the north end): the curve's module (w07-276: columns 1.2 / 5.0 / 8.8 m)
+  {tag: 'plein2', a: [-1.24, 39.97], b: [-2.36, 50.87], kind: 'row', cols: [1.2, 5.0, 8.8], oriels: []},
+  // the Surinamestraat (faces SSW): the five-storey 1956 block at the plein corner (0.7 m proud of the row), the row, the
+  // four-storey corner block at the Baarsjesweg (proud again)
+  {tag: 'straat-w', a: [-4.66, 55.88], b: [2.0, 59.24], kind: 'custom', trim: blockTrim, wins: [
+    ...[2.4, 4.9].flatMap(s => grp(s, 1.3, [[4.6, 6.2], [7.8, 9.3], [11.0, 12.5], [14.1, 15.6]], 2)), shopWin(3.7, 5.6)]},
+  {tag: 'straat', a: [3.34, 59.29], b: [32.19, 73.83], kind: 'custom', trim: straatTrim, wins: [
+    ...STR_COLS.flatMap(c => [...grp(c, 2.6, [STR_ROWS.w1, STR_ROWS.w2, STR_ROWS.w3]), shopWin(c, 3.0)]),
+    ...grp(31.1, 1.3, [[5.6, 7.2], [8.6, 10.0], [11.4, 12.7]], 2)]},
+  {tag: 'straat-e', a: [31.96, 74.34], b: [38.18, 77.48], kind: 'custom', trim: blockTrim, wins: [
+    ...[1.8, 4.3].flatMap(s => grp(s, 1.7, [[5.6, 7.2], [8.8, 10.2], [11.9, 13.4]], 2)), shopWin(3.0, 5.0)]},
+  // the Baarsjesweg (faces ESE; a the Surinamestraat corner)
+  {tag: 'baars', a: [38.18, 77.48], b: [59.1, 36.06], kind: 'custom', trim: baarsTrim, wins: [
+    shopWin(4.1, 5.4), ...grp(4.1, 3.0, R3), shopWin(13.0, 4.0), shopWin(18.0, 3.6), ...[11.4, 15.3, 19.0].flatMap(s => grp(s, 2.6, R3)),
+    ...B_GROUPS.flatMap(([s, w]) => grp(s, w, R3, w > 2 ? 4 : 2)),
+    ...B_ATTIC.map((s): Win => ({s, w: 0.45, y: [14.3, 14.85], o: WIN()})),
+    ...B_PORTIEK.map((s): Win => ({s, w: 2.0, y: [0.05, 3.5], o: {depth: 1.0, edge: 0, back: C.dark, reveal: C.brick}, head: {spring: 2.5, seg: 6, segmental: true, ring: {th: 0.24, out: 0.05, c: C.brick}}})),
+    shopWin(25.45, 3.4, [1.0, 3.0]), shopWin(33.4, 3.6, [1.0, 3.0]), shopWin(41.15, 3.0, [1.0, 3.0]),
+  ]},
+];
+
+function build(b: BuildingTools, raw: Src, lines: Line[]) {
   const dd = dropDoubledWalls(raw.surfaces as Surf[], raw.surfacePand);
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const split = feet.map(f => splitSteppedWalls([f as never])), pandOf = split.flatMap((l, i) => l.map(() => dd.pands[i]));
   const merged = mergeTowerWest(split.flat() as Surf[], pandOf);
   const src: Shell = {...raw, surfacePand: merged.pands, surfaces: weldTJunctions(snapAcrossPands(merged.surfaces as never, merged.pands) as never) as never};
-  const fronts: Front[] = LINES.map(l => makeFront(l, src.surfaces as Surf[], src));
+  const fronts: Front[] = lines.map(l => makeFront(l, src.surfaces as Surf[], src));
   buildHandBlock(b, {
     src, fronts, wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 99, setbackColour: C.brick,
     storey: 3.1, firstSill: 3.7, gridWin: 1.4,
@@ -265,5 +378,6 @@ function build(b: BuildingTools, raw: Src) {
   flushFaces(b);
 }
 
-export const ROODENBURGH_SURINAME_IDS = ['roodenburgh-surinameplein'] as const;
-export const buildRoodenburghSuriname = (_id: string) => (_w: number, _d: number, b: BuildingTools) => build(b, pleinSource as unknown as Src);
+export const ROODENBURGH_SURINAME_IDS = ['roodenburgh-surinameplein', 'roodenburgh-surinamestraat'] as const;
+export const buildRoodenburghSuriname = (id: string) => (_w: number, _d: number, b: BuildingTools) =>
+  (id === 'roodenburgh-surinamestraat' ? build(b, straatSource as unknown as Src, STRAAT_LINES) : build(b, pleinSource as unknown as Src, LINES));
