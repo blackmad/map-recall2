@@ -23,6 +23,9 @@ export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
  * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
 export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col};
+  /** A segmental head (one centre below the apex, the arcs meeting level at the apex) instead of the two-centred point (lane
+   * blocks-eldering-dacosta-20261209: Eldering's 1905 Da Costaplein windows under shallow brick arches). Absent: pointed as before. */
+  segmental?: boolean;
   /** Set by the kit when a wall piece's end splits the opening: the whole opening's centre (in the piece's t) and width; the
    * head is drawn for the whole opening and clipped to this piece's part. */
   whole?: {t: number; w: number}};
@@ -209,10 +212,23 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
  * arc from its foot to the apex and the right arc from the apex to its foot, `seg` segments each. A rise under w/2 gives a
  * drop arch (centres inside the opposite half) and still meets in a point.
  */
-export function pointedArc(w: number, spring: number, apex: number, seg = 6, grow = 0): {left: P2[]; right: P2[]} {
+export function pointedArc(w: number, spring: number, apex: number, seg = 6, grow = 0, segmental = false): {left: P2[]; right: P2[]} {
+  if (segmental) return segmentalArc(w, spring, apex, seg, grow);
   const hw = w / 2, h = apex - spring, c = (h * h - hw * hw) / (2 * hw), R = hw + c + grow;
   const a0 = Math.acos(Math.max(-1, Math.min(1, -c / R)));
   const left: P2[] = Array.from({length: seg + 1}, (_, k) => { const a = Math.PI + (a0 - Math.PI) * k / seg; return [c + R * Math.cos(a), spring + R * Math.sin(a)]; });
+  left[seg][0] = 0;
+  return {left, right: left.map(([x, y]) => [-x, y] as P2).reverse()};
+}
+/**
+ * The two halves of a segmental arch `w` wide springing at `spring` with its crown at `apex` (rise at most w/2): one centre on
+ * the axis below the crown, radius (rise^2 + (w/2)^2) / (2 rise); `grow` widens the radius (a ring's extrados, its feet on the
+ * spring line's normal through the centre). Same shape of result as `pointedArc`: the left half foot to crown, the right half
+ * crown to foot; the halves meet level at the crown.
+ */
+export function segmentalArc(w: number, spring: number, apex: number, seg = 6, grow = 0): {left: P2[]; right: P2[]} {
+  const hw = w / 2, h = Math.min(hw, Math.max(1e-3, apex - spring)), R = (h * h + hw * hw) / (2 * h), cy = spring + h - R, a0 = Math.atan2(spring - cy, -hw);
+  const left: P2[] = Array.from({length: seg + 1}, (_, k) => { const a = a0 + (Math.PI / 2 - a0) * k / seg; return [(R + grow) * Math.cos(a), cy + (R + grow) * Math.sin(a)]; });
   left[seg][0] = 0;
   return {left, right: left.map(([x, y]) => [-x, y] as P2).reverse()};
 }
@@ -239,7 +255,7 @@ const addClipped = (b: BuildingTools, f: FR['f'], ps: {pts: [number, number, num
  */
 export function pointedHead(b: BuildingTools, F: FR, t: number, w: number, spring: number, apex: number, depth: number, wall: Col, reveal: Col, head: PointedHead,
   clip?: [number, number]) {
-  const seg = head.seg ?? 6, hw = w / 2, {left, right} = pointedArc(w, spring, apex, seg);
+  const seg = head.seg ?? 6, hw = w / 2, {left, right} = pointedArc(w, spring, apex, seg, 0, head.segmental);
   const addPolys = (bb: BuildingTools, f: FR['f'], ps: {pts: [number, number, number][]}[], c: Col) => addClipped(bb, f, ps, c, clip);
   const P = (q: P2, o: number): [number, number, number] => [t + q[0], q[1], o];
   const tris: {pts: [number, number, number][]}[] = [];
@@ -253,7 +269,7 @@ export function pointedHead(b: BuildingTools, F: FR, t: number, w: number, sprin
   });
   addPolys(b, F.f, strip(arch, 0.002, -depth, false), reveal);
   if (head.ring) {
-    const {th, out, c} = head.ring, ext = pointedArc(w, spring, apex, seg, th), extA = [...ext.left, ...ext.right.slice(1)], fr: {pts: [number, number, number][]}[] = [];
+    const {th, out, c} = head.ring, ext = pointedArc(w, spring, apex, seg, th, head.segmental), extA = [...ext.left, ...ext.right.slice(1)], fr: {pts: [number, number, number][]}[] = [];
     for (let i = 0; i + 1 < arch.length; i++) fr.push({pts: [P(arch[i], out), P(arch[i + 1], out), P(extA[i + 1], out), P(extA[i], out)]});
     const footL: P2[] = [extA[0], arch[0]], footR: P2[] = [arch[arch.length - 1], extA[extA.length - 1]];
     addPolys(b, F.f, [...fr, ...strip(extA, out, 0, true), ...strip(arch, out, 0.002, false), ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);

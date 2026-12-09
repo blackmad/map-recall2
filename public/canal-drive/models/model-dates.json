@@ -11645,6 +11645,81 @@
       "updatedAt": "2026-12-09T12:43:48.350Z",
       "version": "e63b87cbab30c41c",
       "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-noordoost": {
+      "updatedAt": "2026-12-09T15:06:26.256Z",
+      "version": "a3bc77b454118653",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-noordoost.lod1": {
+      "updatedAt": "2026-12-09T14:54:15.674Z",
+      "version": "304a1844b1ac8e06",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-noordoost.lod2": {
+      "updatedAt": "2026-12-09T14:54:17.327Z",
+      "version": "7ed178be1032430f",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-noordwest": {
+      "updatedAt": "2026-12-09T15:06:26.196Z",
+      "version": "171e7e1a74191a8d",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-noordwest.lod1": {
+      "updatedAt": "2026-12-09T14:54:15.627Z",
+      "version": "19c69360137ff87a",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-noordwest.lod2": {
+      "updatedAt": "2026-12-09T14:54:16.951Z",
+      "version": "493d923b114001ec",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-zuidoost": {
+      "updatedAt": "2026-12-09T15:06:26.490Z",
+      "version": "b8cc3f8607a832aa",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-zuidoost.lod1": {
+      "updatedAt": "2026-12-09T14:54:15.799Z",
+      "version": "ed1546f1c756e359",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-zuidoost.lod2": {
+      "updatedAt": "2026-12-09T14:54:18.741Z",
+      "version": "46d6590f81768ce5",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-zuidwest": {
+      "updatedAt": "2026-12-09T15:06:26.395Z",
+      "version": "dac36785d5808ae0",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-zuidwest.lod1": {
+      "updatedAt": "2026-12-09T14:54:15.733Z",
+      "version": "1484a77af1c12df9",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostaplein-zuidwest.lod2": {
+      "updatedAt": "2026-12-09T14:54:18.111Z",
+      "version": "18ec37f6bf92efde",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostastraat-6-8": {
+      "updatedAt": "2026-12-09T15:06:26.513Z",
+      "version": "798c4994d02900d8",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostastraat-6-8.lod1": {
+      "updatedAt": "2026-12-09T14:54:15.834Z",
+      "version": "3c68369b176fe0b6",
+      "dateSource": "asset-update"
+    },
+    "eldering-dacostastraat-6-8.lod2": {
+      "updatedAt": "2026-12-09T14:54:19.001Z",
+      "version": "4a44a86cb08b3f89",
+      "dateSource": "asset-update"
     }
   }
 }

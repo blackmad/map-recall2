@@ -1,0 +1,172 @@
+{
+ "schemaVersion": 1,
+ "id": "eldering-dacostastraat-6-8",
+ "pand": "0363100012162168",
+ "brief": "scripts/landmarks/eldering-dacostastraat-6-8-brief.md",
+ "signature": [
+  "arch-windows-w02-87"
+ ],
+ "walls": [
+  {
+   "tag": "w01-177",
+   "bearing": 177,
+   "lengthM": 26.2,
+   "centre": [
+    4.872984,
+    52.37108
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00586",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w01-177",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00586",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w01-177",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      26.2,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00586",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w01-177",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      26.2,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00586",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  },
+  {
+   "tag": "w02-87",
+   "bearing": 87,
+   "lengthM": 12,
+   "centre": [
+    4.873171,
+    52.371141
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00592",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w02-87",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00592",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w02-87",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      12,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00592",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w02-87",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      12,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00592",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  },
+  {
+   "tag": "w03-275",
+   "bearing": 275,
+   "lengthM": 6.9,
+   "centre": [
+    4.8727965,
+    52.371104
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00721",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 5.6,
+   "centre": [
+    4.8728585,
+    52.371159
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00722",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-2",
+   "bearing": 2,
+   "lengthM": 4.1,
+   "centre": [
+    4.872831,
+    52.3711345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00480",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 15308)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

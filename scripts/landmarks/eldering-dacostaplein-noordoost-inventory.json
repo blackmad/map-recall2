@@ -1,0 +1,314 @@
+{
+ "schemaVersion": 1,
+ "id": "eldering-dacostaplein-noordoost",
+ "pand": "0363100012158339",
+ "brief": "scripts/landmarks/eldering-dacostaplein-noordoost-brief.md",
+ "signature": [
+  "arch-windows-w05-211",
+  "arch-windows-w06-199"
+ ],
+ "walls": [
+  {
+   "tag": "w01-33",
+   "bearing": 33,
+   "lengthM": 13.2,
+   "centre": [
+    4.873637,
+    52.370862
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "court-w01-33",
+     "kind": "other",
+     "where": "the court side of the quadrant block",
+     "approxSizeM": [
+      13.2,
+      13
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the court side; a plain window grid on the storey lines is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-225",
+   "bearing": 225,
+   "lengthM": 8.4,
+   "centre": [
+    4.873636,
+    52.3707425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00580",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w02-225",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00580",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w02-225",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      8.4,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00580",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w02-225",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      8.4,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00580",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  },
+  {
+   "tag": "w03-268",
+   "bearing": 268,
+   "lengthM": 7.8,
+   "centre": [
+    4.8734115,
+    52.370855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00586",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w03-268",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00586",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w03-268",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      7.8,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00586",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w03-268",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      7.8,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00586",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  },
+  {
+   "tag": "w04-158",
+   "bearing": 158,
+   "lengthM": 7.2,
+   "centre": [
+    4.873729,
+    52.3707285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00577",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w04-158",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00577",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w04-158",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      7.2,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00577",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w04-158",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      7.2,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00577",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  },
+  {
+   "tag": "w05-211",
+   "bearing": 211,
+   "lengthM": 7.1,
+   "centre": [
+    4.873547,
+    52.3707855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00582",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w05-211",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00582",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w05-211",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      7.1,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00582",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w05-211",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      7.1,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00582",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  },
+  {
+   "tag": "w06-199",
+   "bearing": 199,
+   "lengthM": 6.3,
+   "centre": [
+    4.8734581,
+    52.370811
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00582",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch-windows-w06-199",
+     "kind": "window-shape",
+     "where": "every window of the four storeys: tall two-light sashes with top lights under shallow segmental brick arches with a dark recessed tympanum and a red-brown ring",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00582",
+     "how": "kit segmental head (hand-block-kit PointedHead.segmental): the glazed opening to the springing, a 5 cm recessed dark tympanum over it under a 0.13 m red-brown ring standing 3 cm proud"
+    },
+    {
+     "id": "courses-w06-199",
+     "kind": "other",
+     "where": "red-brown brick courses under the sills of the upper storeys",
+     "approxSizeM": [
+      6.3,
+      0.13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00582",
+     "how": "a 0.15 m red band in the wall colours under each upper sill row"
+    },
+    {
+     "id": "cornice-w06-199",
+     "kind": "other",
+     "where": "the eaves: a corbelled brick frieze under a white gutter",
+     "approxSizeM": [
+      6.3,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-58-37_00582",
+     "how": "a 0.55 m frieze band 10 cm proud and a white gutter slab 0.35 m out; the corbels are not drawn one by one"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 15308)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

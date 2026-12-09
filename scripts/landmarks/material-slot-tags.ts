@@ -95,6 +95,24 @@ const ROODENBURGH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'window glass'},
   dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings'},
 };
+/** Lane blocks-eldering-dacosta-20261209: C.H. Eldering's 1905 Da Costaplein / Da Costastraat housing (ordekaart 15308), one
+ * palette for the five pieces. Brick read off the 2025 crops between the windows: noordwest w05-87 #645b57, w02-88 #7d716d,
+ * noordoost w03-268 #857977 (grey-brown, shaded); cream Da Costaplein 3 (w05-211) #eee4c9 and salmon Da Costaplein 1
+ * (w06-199) #e7d3ca both sunlit, drawn a step under. */
+const ELDERING_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6a5850', why: 'the grey-brown brick of the fronts (noordwest w05-87 #645b57, w02-88 #7d716d)'},
+  red: {slot: 'brick', measured: '#7a4a3c', why: 'the red brick courses at the storey lines'},
+  greyBrick: {slot: 'brick', measured: '#4a3c36', why: 'the dark frieze under the cornice'},
+  pink: {slot: 'stucco', measured: '#b98d7c', why: 'the salmon walls of the north-east corner houses (w06-199 #e7d3ca sunlit)'},
+  ochre: {slot: 'stucco', measured: '#d6c9a6', why: 'the cream plastered front of Da Costaplein 3 (w05-211 #eee4c9 sunlit)'},
+  stone: {slot: 'stone', measured: '#8f8c86', why: 'the grey stone plinth'},
+  frame: {slot: 'frame', measured: '#e8e8e2', why: 'the white window frames, sashes and gutters'},
+  concrete: {slot: 'paint', measured: '#e2e0d8', why: 'the white cornice gutters, dormers, oriel and balcony slabs'},
+  slate: {slot: 'slate', measured: '#4a4a4e', why: 'the mansard and flat roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+  bronze: {slot: 'door', measured: '#3a2a22', why: 'the dark varnished front doors'},
+  dark: {slot: 'paint', measured: '#1e1d1c', why: 'the black iron balcony railings'},
+};
 /** Lane blocks-roodenburgh-shackleton-20261209: J.R. Roodenburgh's 1925-26 Vespuccistraat row (ordekaart 14963), one palette
  * for both halves. Brick read off the overcast 2025 crops between the windows: zuid w06-255 #86645d / #846053, zuid w01-255
  * #815b4a, noord w04-255 #8f6454; drawn a shade under the diffuse reading as the other block lanes (their in-game frames read light). */
@@ -1180,6 +1198,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
   'roodenburgh-legmeerstraat-oost': ROODENBURGH_TAGS,
   'roodenburgh-vespuccistraat-zuid': ROODENBURGH_VESPUCCI_TAGS,
+  'eldering-dacostaplein-noordwest': ELDERING_TAGS,
+  'eldering-dacostaplein-noordoost': ELDERING_TAGS,
+  'eldering-dacostaplein-zuidwest': ELDERING_TAGS,
+  'eldering-dacostaplein-zuidoost': ELDERING_TAGS,
+  'eldering-dacostastraat-6-8': ELDERING_TAGS,
   'roodenburgh-vespuccistraat-noord': ROODENBURGH_VESPUCCI_TAGS,
   'vdmey-hoofdweg-zuid': VDMEY_TAGS,
   'vdmey-hoofdweg-noord': VDMEY_TAGS,
