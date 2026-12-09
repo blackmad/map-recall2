@@ -902,6 +902,20 @@ import {buildFrederiksplein1529} from './frederiksplein-15-29-builder';
 import {buildFrederiksplein33Achtergracht319} from './frederiksplein-33-achtergracht-3-19-builder';
 import {buildAchtergracht2143} from './achtergracht-21-43-builder';
 import {buildAmstel300312Utrechtsedwarsstraat148154} from './amstel-300-312-utrechtsedwarsstraat-148-154-builder';
+import {buildGroenburgwal123Raamgracht5874} from './groenburgwal-1-23-raamgracht-58-74-builder';
+import {buildGroenburgwal2543Verversstraat1634} from './groenburgwal-25-43-verversstraat-16-34-builder';
+import {buildRaamgracht92100Zwanenburgwal840} from './raamgracht-92-100-zwanenburgwal-8-40-builder';
+import {buildZwanenburgwal72126Verversstraat4757} from './zwanenburgwal-72-126-verversstraat-47-57-builder';
+import {buildVerversstraat101137Zwanenburgwal168190} from './verversstraat-101-137-zwanenburgwal-168-190-builder';
+import {buildStaalstraat1721Zwanenburgwal206230} from './staalstraat-17-21-zwanenburgwal-206-230-builder';
+import {buildStaalstraat212Kloveniersburgwal127} from './staalstraat-2-12-kloveniersburgwal-127-builder';
+import {buildStaalstraat1420Groenburgwal4456} from './staalstraat-14-20-groenburgwal-44-56-builder';
+import {buildKloveniersburgwal131143SGravelandseVeer18} from './kloveniersburgwal-131-143-s-gravelandse-veer-1-8-builder';
+import {buildStaalstraat2232Zwanenburgwal232266} from './staalstraat-22-32-zwanenburgwal-232-266-builder';
+import {buildGroenburgwal5973Staalkade14} from './groenburgwal-59-73-staalkade-1-4-builder';
+import {buildStaalkade47Zwanenburgwal272296} from './staalkade-4-7-zwanenburgwal-272-296-builder';
+import {buildVerversstraat3638} from './verversstraat-36-38-builder';
+import {buildStaalstraat11} from './staalstraat-11-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2076,6 +2090,20 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='frederiksplein-33-achtergracht-3-19')buildFrederiksplein33Achtergracht319(w,d,helpers);
     else if(id==='achtergracht-21-43')buildAchtergracht2143(w,d,helpers);
     else if(id==='amstel-300-312-utrechtsedwarsstraat-148-154')buildAmstel300312Utrechtsedwarsstraat148154(w,d,helpers);
+    else if(id==='groenburgwal-1-23-raamgracht-58-74')buildGroenburgwal123Raamgracht5874(w,d,helpers);
+    else if(id==='groenburgwal-25-43-verversstraat-16-34')buildGroenburgwal2543Verversstraat1634(w,d,helpers);
+    else if(id==='raamgracht-92-100-zwanenburgwal-8-40')buildRaamgracht92100Zwanenburgwal840(w,d,helpers);
+    else if(id==='zwanenburgwal-72-126-verversstraat-47-57')buildZwanenburgwal72126Verversstraat4757(w,d,helpers);
+    else if(id==='verversstraat-101-137-zwanenburgwal-168-190')buildVerversstraat101137Zwanenburgwal168190(w,d,helpers);
+    else if(id==='staalstraat-17-21-zwanenburgwal-206-230')buildStaalstraat1721Zwanenburgwal206230(w,d,helpers);
+    else if(id==='staalstraat-2-12-kloveniersburgwal-127')buildStaalstraat212Kloveniersburgwal127(w,d,helpers);
+    else if(id==='staalstraat-14-20-groenburgwal-44-56')buildStaalstraat1420Groenburgwal4456(w,d,helpers);
+    else if(id==='kloveniersburgwal-131-143-s-gravelandse-veer-1-8')buildKloveniersburgwal131143SGravelandseVeer18(w,d,helpers);
+    else if(id==='staalstraat-22-32-zwanenburgwal-232-266')buildStaalstraat2232Zwanenburgwal232266(w,d,helpers);
+    else if(id==='groenburgwal-59-73-staalkade-1-4')buildGroenburgwal5973Staalkade14(w,d,helpers);
+    else if(id==='staalkade-4-7-zwanenburgwal-272-296')buildStaalkade47Zwanenburgwal272296(w,d,helpers);
+    else if(id==='verversstraat-36-38')buildVerversstraat3638(w,d,helpers);
+    else if(id==='staalstraat-11')buildStaalstraat11(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

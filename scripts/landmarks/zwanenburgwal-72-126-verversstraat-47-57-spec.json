@@ -1,0 +1,29 @@
+{
+ "id": "zwanenburgwal-72-126-verversstraat-47-57",
+ "name": "Zwanenburgwal 72-126 & Verversstraat 47-57",
+ "heightMetres": 25.1,
+ "bagYear": 1905,
+ "galleryView": {
+  "yawDeg": 125,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#674437",
+  "red": "#7d4434",
+  "greyBrick": "#34373c",
+  "stone": "#dfd8c7",
+  "concrete": "#9aa0a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#423026",
+  "ochre": "#9e6244",
+  "slate": "#3d4045",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171381, 0363100012178100, 0363100012178095, 0363100012178101, 0363100012178102, 0363100012182766, 0363100012182768; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/zwanenburgwal-72-126-verversstraat-47-57-brief.md & zwanenburgwal-72-126-verversstraat-47-57-inventory.json.",
+ "attribution": {
+  "title": "Zwanenburgwal 72-126 & Verversstraat 47-57",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

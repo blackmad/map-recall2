@@ -1,0 +1,156 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-131-143-s-gravelandse-veer-1-8",
+ "pand": "0363100012177818",
+ "brief": "scripts/landmarks/kloveniersburgwal-131-143-s-gravelandse-veer-1-8-brief.md",
+ "signature": [
+  "kloveniersburgwal-137-speklagen-pilasters",
+  "s-gravelandse-veer-5-oriel-balcony",
+  "kloveniersburgwal-141-corner-stoop",
+  "kloveniersburgwal-131-cafe-awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-176",
+   "bearing": 176,
+   "lengthM": 30.5,
+   "centre": [
+    4.8963694,
+    52.3677685
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002987_pano_0000_000316",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-gravelandse-veer-5-oriel-balcony",
+     "kind": "balcony-ironwork",
+     "where": "'s-Gravelandse Veer 5",
+     "plan": "modelled",
+     "how": "White-stuccoed canal facade with projecting first-floor glazed wooden oriel bay and full-width wrought-iron balcony rail",
+     "approxSizeM": [
+      4.6,
+      16.4
+     ],
+     "seenIn": "TMX7316010203-002987_pano_0000_000316"
+    }
+   ]
+  },
+  {
+   "tag": "w02-298",
+   "bearing": 298,
+   "lengthM": 30.4,
+   "centre": [
+    4.896312,
+    52.367969
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03471",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kloveniersburgwal-137-speklagen-pilasters",
+     "kind": "relief",
+     "where": "Kloveniersburgwal 137-139",
+     "plan": "modelled",
+     "how": "Ornate red-brick facade with horizontal sandstone speklagen bands, fluted pilasters, classical cornice and arched entry canopy",
+     "approxSizeM": [
+      12.3,
+      17.4
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03471"
+    }
+   ]
+  },
+  {
+   "tag": "w03-173",
+   "bearing": 173,
+   "lengthM": 22.7,
+   "centre": [
+    4.8967655,
+    52.367792
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03598",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-gravelandse-veer-6-8-row",
+     "kind": "other",
+     "where": "'s-Gravelandse Veer 6-8",
+     "plan": "modelled",
+     "how": "Slate-grey and dark-brick 1929 townhouses with curved white-framed window bays and red/white ground doors",
+     "approxSizeM": [
+      16.0,
+      19.7
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03598"
+    }
+   ]
+  },
+  {
+   "tag": "w04-301",
+   "bearing": 301,
+   "lengthM": 10.1,
+   "centre": [
+    4.8961715,
+    52.367809
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03467",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kloveniersburgwal-141-corner-stoop",
+     "kind": "other",
+     "where": "Kloveniersburgwal 141-143 / 's-Gravelandse Veer 1-2",
+     "plan": "modelled",
+     "how": "Curved white-stuccoed 1711 corner mansion with stone stoop, iron handrails, central black door and crisp eaves cornice",
+     "approxSizeM": [
+      10.1,
+      11.3
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03467"
+    }
+   ]
+  },
+  {
+   "tag": "w05-298",
+   "bearing": 298,
+   "lengthM": 8.5,
+   "centre": [
+    4.8964458,
+    52.3681234
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03475",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kloveniersburgwal-131-cafe-awnings",
+     "kind": "canopy",
+     "where": "Kloveniersburgwal 131",
+     "plan": "modelled",
+     "how": "Charcoal-brick upper facade with arched windows over white-stuccoed cafe base and twin cream awnings",
+     "approxSizeM": [
+      9.4,
+      18.7
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03475"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "id": "staalstraat-17-21-zwanenburgwal-206-230",
+ "pand": "0363100012178625",
+ "brief": "scripts/landmarks/staalstraat-17-21-zwanenburgwal-206-230-brief.md",
+ "signature": [
+  "zwanenburgwal-206-curved-brick",
+  "staalstraat-17-21-balconies",
+  "staalstraat-frenzi-canopy"
+ ],
+ "walls": [
+  {
+   "tag": "w01-187",
+   "bearing": 187,
+   "lengthM": 23.2,
+   "centre": [
+    4.898477,
+    52.368186
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03744",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-17-21-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Staalstraat 17-21",
+     "plan": "modelled",
+     "how": "Brown-brick upper bays with projecting white stone first-floor balconies and dark iron balustrades",
+     "approxSizeM": [
+      22.8,
+      12.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03744"
+    },
+    {
+     "id": "staalstraat-frenzi-canopy",
+     "kind": "canopy",
+     "where": "Staalstraat 19-21 restaurant shopfront",
+     "plan": "modelled",
+     "how": "Dark charcoal shopfront awning and glazed double restaurant doors",
+     "approxSizeM": [
+      10.0,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03744"
+    }
+   ]
+  },
+  {
+   "tag": "w02-124",
+   "bearing": 124,
+   "lengthM": 20.9,
+   "centre": [
+    4.898693,
+    52.3683065
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track20_Sphere_00059",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-206-curved-brick",
+     "kind": "other",
+     "where": "Zwanenburgwal 206-226",
+     "plan": "modelled",
+     "how": "Curved brown-brick 1972 studio/office facade over light concrete plinth with dark-framed horizontal window bays",
+     "approxSizeM": [
+      24.9,
+      16.7
+     ],
+     "seenIn": "b_20250108_1041_Track20_Sphere_00059"
+    }
+   ]
+  },
+  {
+   "tag": "w03-304",
+   "bearing": 304,
+   "lengthM": 12.3,
+   "centre": [
+    4.8986055,
+    52.368416
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00001",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-206-north-brick",
+     "kind": "other",
+     "where": "Zwanenburgwal 206 north flank",
+     "plan": "modelled",
+     "how": "Brown brickwork with white window frames and stone sills",
+     "approxSizeM": [
+      12.3,
+      17.8
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00001"
+    }
+   ]
+  },
+  {
+   "tag": "w04-33",
+   "bearing": 33,
+   "lengthM": 12,
+   "centre": [
+    4.8985535,
+    52.368443
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000717_pano_0000_000309",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-157-rear-stucco",
+     "kind": "other",
+     "where": "Moddermolensteeg / alley",
+     "plan": "modelled",
+     "how": "Cream stuccoed base under brown-brick upper stories with Juliet rail",
+     "approxSizeM": [
+      12.0,
+      13.6
+     ],
+     "seenIn": "TMX7316010203-000717_pano_0000_000309"
+    }
+   ]
+  },
+  {
+   "tag": "w05-305",
+   "bearing": 305,
+   "lengthM": 11.4,
+   "centre": [
+    4.8983505,
+    52.368295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00002",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-157-stoop",
+     "kind": "other",
+     "where": "Verversstraat 157 west side",
+     "plan": "modelled",
+     "how": "Dark panel double door over grey stone stoop with iron handrail",
+     "approxSizeM": [
+      11.4,
+      12.8
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00002"
+    }
+   ]
+  },
+  {
+   "tag": "w06-303",
+   "bearing": 303,
+   "lengthM": 9.3,
+   "centre": [
+    4.898445,
+    52.36835
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000717_pano_0000_000306",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-curved-pavilion",
+     "kind": "other",
+     "where": "Verversstraat courtyard wing",
+     "plan": "modelled",
+     "how": "Cream stuccoed curved ground pavilion with dark-framed storefront glazing",
+     "approxSizeM": [
+      9.3,
+      4.8
+     ],
+     "seenIn": "TMX7316010203-000717_pano_0000_000306"
+    }
+   ]
+  },
+  {
+   "tag": "w07-33",
+   "bearing": 33,
+   "lengthM": 4.9,
+   "centre": [
+    4.898344,
+    52.3683295
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000717_pano_0000_000307",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-alley-return",
+     "kind": "other",
+     "where": "Alley return",
+     "plan": "modelled",
+     "how": "Brown-brick alley return wall with regular sash windows",
+     "approxSizeM": [
+      4.9,
+      12.8
+     ],
+     "seenIn": "TMX7316010203-000717_pano_0000_000307"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

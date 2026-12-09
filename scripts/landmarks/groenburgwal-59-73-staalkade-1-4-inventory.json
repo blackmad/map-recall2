@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "id": "groenburgwal-59-73-staalkade-1-4",
+ "pand": "0363100012178371",
+ "brief": "scripts/landmarks/groenburgwal-59-73-staalkade-1-4-brief.md",
+ "signature": [
+  "staalkade-1-4-stone-base-corner",
+  "groenburgwal-59-fluted-pilasters",
+  "groenburgwal-63-71-canal-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 19.6,
+   "centre": [
+    4.897387,
+    52.368001
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03756",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-63-71-canal-row",
+     "kind": "crest",
+     "where": "Groenburgwal 59-73",
+     "plan": "modelled",
+     "how": "Variegated brown and charcoal brick canal houses, white stuccoed central wing, stoops and white roof cornices",
+     "approxSizeM": [
+      48.8,
+      20.3
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03756"
+    }
+   ]
+  },
+  {
+   "tag": "w02-189",
+   "bearing": 189,
+   "lengthM": 18.2,
+   "centre": [
+    4.897399,
+    52.367818
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002999_pano_0003_000049",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalkade-1-4-stone-base-corner",
+     "kind": "other",
+     "where": "Staalkade 1-4",
+     "plan": "modelled",
+     "how": "Curved brown-brick 4-storey corner over pale grey stone ground floor with tall first-floor windows, flanked by dark charcoal house",
+     "approxSizeM": [
+      18.2,
+      15.4
+     ],
+     "seenIn": "TMX7316010203-002999_pano_0003_000049"
+    }
+   ]
+  },
+  {
+   "tag": "w03-298",
+   "bearing": 298,
+   "lengthM": 23.1,
+   "centre": [
+    4.897567,
+    52.368186
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03756",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-35",
+   "bearing": 35,
+   "lengthM": 25.0,
+   "centre": [
+    4.897782,
+    52.368112
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002999_pano_0001_000108",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "groenburgwal-59-fluted-pilasters",
+     "kind": "other",
+     "where": "Groenburgwal 59 / Staalstraat corner",
+     "plan": "modelled",
+     "how": "White classical pilasters framing Staalstraat corner shopfront under brown-brick upper bays and stepped gable",
+     "approxSizeM": [
+      22.9,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-002999_pano_0001_000108"
+    }
+   ]
+  },
+  {
+   "tag": "w05-299",
+   "bearing": 299,
+   "lengthM": 6.1,
+   "centre": [
+    4.897268,
+    52.367883
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03756",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ]
+}

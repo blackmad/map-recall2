@@ -12384,5 +12384,177 @@
       "triangles": 419,
       "cap": 420
     }
+  },
+  "groenburgwal-1-23-raamgracht-58-74": {
+    "sourceHash": "c3f97ef0f53bb6b9",
+    "buildVersion": 2,
+    "bytes": 76904,
+    "triangles": 4624,
+    "lod2": {
+      "sourceHash": "c3f97ef0f53bb6b9",
+      "buildVersion": 6,
+      "bytes": 13324,
+      "triangles": 414,
+      "cap": 420
+    }
+  },
+  "groenburgwal-25-43-verversstraat-16-34": {
+    "sourceHash": "683a66ec6d5c9c60",
+    "buildVersion": 2,
+    "bytes": 64100,
+    "triangles": 3513,
+    "lod2": {
+      "sourceHash": "683a66ec6d5c9c60",
+      "buildVersion": 6,
+      "bytes": 14104,
+      "triangles": 415,
+      "cap": 420
+    }
+  },
+  "raamgracht-92-100-zwanenburgwal-8-40": {
+    "sourceHash": "41c70c73464061cf",
+    "buildVersion": 2,
+    "bytes": 69496,
+    "triangles": 4109,
+    "lod2": {
+      "sourceHash": "41c70c73464061cf",
+      "buildVersion": 6,
+      "bytes": 42000,
+      "triangles": 2138,
+      "cap": 420
+    }
+  },
+  "zwanenburgwal-72-126-verversstraat-47-57": {
+    "sourceHash": "72e10b8f7ccba1fc",
+    "buildVersion": 2,
+    "bytes": 58312,
+    "triangles": 2960,
+    "lod2": {
+      "sourceHash": "72e10b8f7ccba1fc",
+      "buildVersion": 6,
+      "bytes": 12960,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "verversstraat-101-137-zwanenburgwal-168-190": {
+    "sourceHash": "c75d6b111cf06dd8",
+    "buildVersion": 2,
+    "bytes": 46400,
+    "triangles": 2351,
+    "lod2": {
+      "sourceHash": "c75d6b111cf06dd8",
+      "buildVersion": 6,
+      "bytes": 12560,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "staalstraat-17-21-zwanenburgwal-206-230": {
+    "sourceHash": "5a73a0d150635dcc",
+    "buildVersion": 2,
+    "bytes": 49340,
+    "triangles": 2636,
+    "lod2": {
+      "sourceHash": "5a73a0d150635dcc",
+      "buildVersion": 6,
+      "bytes": 12560,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "staalstraat-2-12-kloveniersburgwal-127": {
+    "sourceHash": "9d3e0392842746d0",
+    "buildVersion": 2,
+    "bytes": 46592,
+    "triangles": 2317,
+    "lod2": {
+      "sourceHash": "9d3e0392842746d0",
+      "buildVersion": 6,
+      "bytes": 13280,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "staalstraat-14-20-groenburgwal-44-56": {
+    "sourceHash": "fe2c396281d0a624",
+    "buildVersion": 2,
+    "bytes": 48064,
+    "triangles": 2305,
+    "lod2": {
+      "sourceHash": "fe2c396281d0a624",
+      "buildVersion": 6,
+      "bytes": 13100,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-131-143-s-gravelandse-veer-1-8": {
+    "sourceHash": "cac8a1ab98f6ff3b",
+    "buildVersion": 2,
+    "bytes": 74352,
+    "triangles": 4214,
+    "lod2": {
+      "sourceHash": "cac8a1ab98f6ff3b",
+      "buildVersion": 6,
+      "bytes": 13904,
+      "triangles": 414,
+      "cap": 420
+    }
+  },
+  "staalstraat-22-32-zwanenburgwal-232-266": {
+    "sourceHash": "45032a51df967e16",
+    "buildVersion": 2,
+    "bytes": 53516,
+    "triangles": 2728,
+    "lod2": {
+      "sourceHash": "45032a51df967e16",
+      "buildVersion": 6,
+      "bytes": 13156,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "groenburgwal-59-73-staalkade-1-4": {
+    "sourceHash": "a9bcbe782ba0ff30",
+    "buildVersion": 2,
+    "bytes": 52668,
+    "triangles": 2822,
+    "lod2": {
+      "sourceHash": "a9bcbe782ba0ff30",
+      "buildVersion": 6,
+      "bytes": 12216,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "staalkade-4-7-zwanenburgwal-272-296": {
+    "sourceHash": "ec78b41a9a3feab8",
+    "buildVersion": 2,
+    "bytes": 51012,
+    "triangles": 2590,
+    "lod2": {
+      "sourceHash": "ec78b41a9a3feab8",
+      "buildVersion": 6,
+      "bytes": 13020,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "verversstraat-36-38": {
+    "lod2": {
+      "sourceHash": "826f4b92c72cf55d",
+      "buildVersion": 6,
+      "bytes": 8080,
+      "triangles": 197
+    }
+  },
+  "staalstraat-11": {
+    "lod2": {
+      "sourceHash": "3813edeba0628056",
+      "buildVersion": 6,
+      "bytes": 10948,
+      "triangles": 353
+    }
   }
 }

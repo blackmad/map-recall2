@@ -527,6 +527,8 @@ const AH04_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+const AF08_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = AG03_NORTH_TAGS;
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4320,6 +4322,20 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'frederiksplein-33-achtergracht-3-19': AH04_NORTH_TAGS,
   'achtergracht-21-43': AH04_NORTH_TAGS,
   'amstel-300-312-utrechtsedwarsstraat-148-154': AH04_NORTH_TAGS,
+  'groenburgwal-1-23-raamgracht-58-74': AF08_SOUTH_TAGS,
+  'groenburgwal-25-43-verversstraat-16-34': AF08_SOUTH_TAGS,
+  'raamgracht-92-100-zwanenburgwal-8-40': AF08_SOUTH_TAGS,
+  'zwanenburgwal-72-126-verversstraat-47-57': AF08_SOUTH_TAGS,
+  'verversstraat-101-137-zwanenburgwal-168-190': AF08_SOUTH_TAGS,
+  'staalstraat-17-21-zwanenburgwal-206-230': AF08_SOUTH_TAGS,
+  'staalstraat-2-12-kloveniersburgwal-127': AF08_SOUTH_TAGS,
+  'staalstraat-14-20-groenburgwal-44-56': AF08_SOUTH_TAGS,
+  'kloveniersburgwal-131-143-s-gravelandse-veer-1-8': AF08_SOUTH_TAGS,
+  'staalstraat-22-32-zwanenburgwal-232-266': AF08_SOUTH_TAGS,
+  'groenburgwal-59-73-staalkade-1-4': AF08_SOUTH_TAGS,
+  'staalkade-4-7-zwanenburgwal-272-296': AF08_SOUTH_TAGS,
+  'verversstraat-36-38': AF08_SOUTH_TAGS,
+  'staalstraat-11': AF08_SOUTH_TAGS,
 };
 
 /**

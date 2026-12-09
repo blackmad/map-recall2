@@ -1,0 +1,254 @@
+{
+ "schemaVersion": 1,
+ "id": "raamgracht-92-100-zwanenburgwal-8-40",
+ "pand": "0363100012171545",
+ "brief": "scripts/landmarks/raamgracht-92-100-zwanenburgwal-8-40-brief.md",
+ "signature": [
+  "verversstraat-8-overpass-arch",
+  "zwanenburgwal-studio-arch",
+  "raamgracht-92-100-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-124",
+   "bearing": 124,
+   "lengthM": 22.5,
+   "centre": [
+    4.8996845,
+    52.369134
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track20_Sphere_00027",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-studio-arch",
+     "kind": "other",
+     "where": "Zwanenburgwal 8-40 south",
+     "plan": "modelled",
+     "how": "Grey stone ground studio base with arched red workshop portal under warm ochre and brown-brick upper stories",
+     "approxSizeM": [
+      22.5,
+      19.2
+     ],
+     "seenIn": "b_20250108_1041_Track20_Sphere_00027"
+    }
+   ]
+  },
+  {
+   "tag": "w02-304",
+   "bearing": 304,
+   "lengthM": 18.6,
+   "centre": [
+    4.8995695,
+    52.3694035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03685",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-east-stucco",
+     "kind": "other",
+     "where": "Verversstraat 8-12",
+     "plan": "modelled",
+     "how": "Pale stuccoed residential facade over tiled plinth with dark doors and horizontal window bays",
+     "approxSizeM": [
+      18.6,
+      13.1
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03685"
+    }
+   ]
+  },
+  {
+   "tag": "w03-124",
+   "bearing": 124,
+   "lengthM": 17.4,
+   "centre": [
+    4.8998495,
+    52.369284
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track20_Sphere_00023",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "raamgracht-92-100-corner",
+     "kind": "other",
+     "where": "Zwanenburgwal 8-20",
+     "plan": "modelled",
+     "how": "Brown-brick and cream-stuccoed apartment facades with projecting white-framed bays and Juliet rails",
+     "approxSizeM": [
+      17.4,
+      16.0
+     ],
+     "seenIn": "b_20250108_1041_Track20_Sphere_00023"
+    }
+   ]
+  },
+  {
+   "tag": "w04-305",
+   "bearing": 305,
+   "lengthM": 13.6,
+   "centre": [
+    4.899134,
+    52.369261
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00023",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-38",
+   "bearing": 38,
+   "lengthM": 11.7,
+   "centre": [
+    4.899847,
+    52.369401
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00048",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-125",
+   "bearing": 125,
+   "lengthM": 11.4,
+   "centre": [
+    4.8992525,
+    52.369209
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03703",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-35",
+   "bearing": 35,
+   "lengthM": 9.9,
+   "centre": [
+    4.8994642,
+    52.3692276
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03690",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-214",
+   "bearing": 214,
+   "lengthM": 9.5,
+   "centre": [
+    4.8995518,
+    52.3693103
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0001_000810",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-304",
+   "bearing": 304,
+   "lengthM": 9,
+   "centre": [
+    4.8995611,
+    52.3692356
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0001_000813",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-303",
+   "bearing": 303,
+   "lengthM": 8.1,
+   "centre": [
+    4.8993415,
+    52.3691965
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001174_pano_0000_002836",
+   "capturedAt": "2019-05-10",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-208",
+   "bearing": 208,
+   "lengthM": 5.7,
+   "centre": [
+    4.8993369,
+    52.369239
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0001_000810",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-8-overpass-arch",
+     "kind": "other",
+     "where": "Verversstraat 8-12 overpass bridge",
+     "plan": "modelled",
+     "how": "Cream-stuccoed second-storey overpass wing spanning Verversstraat with square frieze openings and arched portal",
+     "approxSizeM": [
+      5.7,
+      3.5
+     ],
+     "seenIn": "TMX7316010203-002310_pano_0001_000810"
+    }
+   ]
+  },
+  {
+   "tag": "w12-28",
+   "bearing": 28,
+   "lengthM": 5.7,
+   "centre": [
+    4.899348,
+    52.369249
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002310_pano_0001_000816",
+   "capturedAt": "2021-09-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-37",
+   "bearing": 37,
+   "lengthM": 4.3,
+   "centre": [
+    4.89971,
+    52.3694655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00051",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

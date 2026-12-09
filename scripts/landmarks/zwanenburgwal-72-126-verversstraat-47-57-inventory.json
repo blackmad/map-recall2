@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "zwanenburgwal-72-126-verversstraat-47-57",
+ "pand": "0363100012171381",
+ "brief": "scripts/landmarks/zwanenburgwal-72-126-verversstraat-47-57-brief.md",
+ "signature": [
+  "zwanenburgwal-114-curved-balconies",
+  "verversstraat-47-57-studio-arch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 28.4,
+   "centre": [
+    4.899331,
+    52.3688165
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03709",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-114-curved-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Zwanenburgwal 72-126",
+     "plan": "modelled",
+     "how": "White-stuccoed rounded residential wing with stacked projecting balconies, iron railings and adjacent brown-brick canal house",
+     "approxSizeM": [
+      28.4,
+      21.3
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03709"
+    }
+   ]
+  },
+  {
+   "tag": "w02-306",
+   "bearing": 306,
+   "lengthM": 28.2,
+   "centre": [
+    4.899047,
+    52.3689315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00016",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-57-stucco-front",
+     "kind": "other",
+     "where": "Verversstraat 47-57",
+     "plan": "modelled",
+     "how": "Pale stuccoed facade with stone sills, glazed ground atelier and brown-brick flank",
+     "approxSizeM": [
+      28.2,
+      12.4
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00016"
+    }
+   ]
+  },
+  {
+   "tag": "w03-34",
+   "bearing": 34,
+   "lengthM": 22.9,
+   "centre": [
+    4.8993075,
+    52.3689785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03701",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-47-57-studio-arch",
+     "kind": "other",
+     "where": "Zwanenburgwal 72 / north alley",
+     "plan": "modelled",
+     "how": "Grey stone studio plinth with arched red workshop doors beneath warm ochre/yellow stucco upper stories",
+     "approxSizeM": [
+      22.9,
+      16.5
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03701"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

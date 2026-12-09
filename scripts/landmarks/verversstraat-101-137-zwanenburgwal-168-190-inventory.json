@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "id": "verversstraat-101-137-zwanenburgwal-168-190",
+ "pand": "0363100012171379",
+ "brief": "scripts/landmarks/verversstraat-101-137-zwanenburgwal-168-190-brief.md",
+ "signature": [
+  "zwanenburgwal-184-stacked-balconies",
+  "verversstraat-105-rusticated-piers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-305",
+   "bearing": 305,
+   "lengthM": 24.2,
+   "centre": [
+    4.8986594,
+    52.368588
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00007",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-101-137-shopfront",
+     "kind": "other",
+     "where": "Verversstraat 101-137",
+     "plan": "modelled",
+     "how": "Brown brickwork over white cornice fascia and tall dark-framed ground studio glazing",
+     "approxSizeM": [
+      24.2,
+      14.4
+     ],
+     "seenIn": "recording_2025-07-03_04-36-25_00007"
+    }
+   ]
+  },
+  {
+   "tag": "w02-125",
+   "bearing": 125,
+   "lengthM": 22,
+   "centre": [
+    4.89903,
+    52.3685495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03717",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zwanenburgwal-184-stacked-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Zwanenburgwal 184-190",
+     "plan": "modelled",
+     "how": "Curved white-stuccoed apartment block over tiled plinth with three stacked projecting semicircular balconies and iron railings",
+     "approxSizeM": [
+      12.0,
+      20.8
+     ],
+     "seenIn": "recording_2025-07-03_03-29-47_03717"
+    }
+   ]
+  },
+  {
+   "tag": "w03-34",
+   "bearing": 34,
+   "lengthM": 12,
+   "centre": [
+    4.8988345,
+    52.3686475
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000717_pano_0000_000315",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-215",
+   "bearing": 215,
+   "lengthM": 11.9,
+   "centre": [
+    4.898965,
+    52.368765
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003017_pano_0001_000053",
+   "capturedAt": "2023-04-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-124",
+   "bearing": 124,
+   "lengthM": 10.6,
+   "centre": [
+    4.899168,
+    52.3686725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03713",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-305",
+   "bearing": 305,
+   "lengthM": 6.6,
+   "centre": [
+    4.8990095,
+    52.3687105
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001174_pano_0000_002826",
+   "capturedAt": "2019-05-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "verversstraat-105-rusticated-piers",
+     "kind": "other",
+     "where": "Verversstraat 105-113",
+     "plan": "modelled",
+     "how": "Brown brickwork with cream stone rusticated ground piers, band courses and tall dark-framed windows",
+     "approxSizeM": [
+      6.6,
+      14.3
+     ],
+     "seenIn": "TMX7316010203-001174_pano_0000_002826"
+    }
+   ]
+  },
+  {
+   "tag": "w07-304",
+   "bearing": 304,
+   "lengthM": 4.9,
+   "centre": [
+    4.89895,
+    52.3686715
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001174_pano_0000_002826",
+   "capturedAt": "2019-05-10",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-305",
+   "bearing": 305,
+   "lengthM": 4.3,
+   "centre": [
+    4.898911,
+    52.368811
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00013",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
