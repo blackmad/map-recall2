@@ -251663,7 +251663,7 @@
     },
     "groenburgwal-45-73": {
       "id": "groenburgwal-45-73",
-      "name": "Groenburgwal 45-73",
+      "name": "Groenburgwal 45-57",
       "modelUrl": "./models/groenburgwal-45-73.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012169335",
@@ -251695,7 +251695,7 @@
       "facingOffsetDegrees": 0,
       "heightMetres": 22,
       "galleryView": {
-        "yawDeg": -42,
+        "yawDeg": 300,
         "pitchDeg": 14
       },
       "bagYear": 1940,
@@ -251712,7 +251712,7 @@
         "slate": "#4b4d50"
       },
       "attribution": {
-        "title": "Groenburgwal 45-73 (1938/1940)",
+        "title": "Groenburgwal 45-57 (1938/1940)",
         "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Municipal monument 200162"
       },
       "buildingFootprint": {
@@ -252083,14 +252083,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -14.02690315246582,
-          0,
-          -20.292457580566406
+          -14.360177040100098,
+          -2.3841858265427618e-8,
+          -20.372102737426758
         ],
         "max": [
-          17.525724411010742,
-          22.02400016784668,
-          17.80612564086914
+          17.546802520751953,
+          21.600000381469727,
+          17.64699935913086
         ]
       },
       "placement": {
@@ -252104,25 +252104,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 38.09858322143555,
-        "heightMetres": 22.02400016784668,
-        "depthMetres": 31.552627563476562,
-        "depthCoverage": 1.0080711681621906
+        "widthMetres": 38.01910209655762,
+        "heightMetres": 21.600000405311583,
+        "depthMetres": 31.90697956085205,
+        "depthCoverage": 1.0193923182380846
       },
-      "triangles": 3830,
-      "bytes": 67024,
+      "triangles": 9376,
+      "bytes": 145176,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ccc464e6fc4f99f3",
+        "sourceHash": "e30cb3f2b5d5268e",
         "buildVersion": 2,
-        "bytes": 38688,
-        "triangles": 1744
+        "bytes": 61380,
+        "triangles": 3331
       },
       "lod2": {
-        "sourceHash": "ccc464e6fc4f99f3",
+        "sourceHash": "e30cb3f2b5d5268e",
         "buildVersion": 6,
-        "bytes": 16892,
-        "triangles": 600,
+        "bytes": 16916,
+        "triangles": 599,
         "cap": 600
       }
     },

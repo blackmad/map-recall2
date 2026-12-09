@@ -217915,7 +217915,7 @@
  },
  {
   "id": "groenburgwal-45-73",
-  "name": "Groenburgwal 45-73",
+  "name": "Groenburgwal 45-57",
   "modelUrl": "./models/groenburgwal-45-73.glb",
   "suppressOsmIds": [
    "NL.IMBAG.Pand.0363100012169335",
@@ -217947,7 +217947,7 @@
   "facingOffsetDegrees": 0,
   "heightMetres": 22,
   "galleryView": {
-   "yawDeg": -42,
+   "yawDeg": 300,
    "pitchDeg": 14
   },
   "bagYear": 1940,
@@ -217964,7 +217964,7 @@
    "slate": "#4b4d50"
   },
   "attribution": {
-   "title": "Groenburgwal 45-73 (1938/1940)",
+   "title": "Groenburgwal 45-57 (1938/1940)",
    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Municipal monument 200162"
   },
   "buildingFootprint": {
@@ -218331,9 +218331,7 @@
      ]
     ]
    ]
-  },
-  "status": "held",
-  "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding."
+  }
  },
  {
   "id": "oudezijds-voorburgwal-92-160",

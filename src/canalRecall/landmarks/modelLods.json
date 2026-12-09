@@ -9501,15 +9501,15 @@
   }
  },
  "groenburgwal-45-73": {
-  "sourceHash": "ccc464e6fc4f99f3",
+  "sourceHash": "e30cb3f2b5d5268e",
   "buildVersion": 2,
-  "bytes": 38688,
-  "triangles": 1744,
+  "bytes": 61380,
+  "triangles": 3331,
   "lod2": {
-   "sourceHash": "ccc464e6fc4f99f3",
+   "sourceHash": "e30cb3f2b5d5268e",
    "buildVersion": 6,
-   "bytes": 16892,
-   "triangles": 600,
+   "bytes": 16916,
+   "triangles": 599,
    "cap": 600
   }
  },
