@@ -253147,14 +253147,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -25.474761962890625,
+          -25.47610092163086,
           -2.3841858265427618e-8,
-          -15.40999984741211
+          -15.483077049255371
         ],
         "max": [
-          17.179431915283203,
-          22.399999618530273,
-          19.872547149658203
+          17.23895835876465,
+          24,
+          19.878406524658203
         ]
       },
       "placement": {
@@ -253168,25 +253168,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 42.65419387817383,
-        "heightMetres": 22.39999964237213,
-        "depthMetres": 35.28254699707031,
-        "depthCoverage": 0.8282288027481294
+        "widthMetres": 42.71505928039551,
+        "heightMetres": 24.000000023841856,
+        "depthMetres": 35.361483573913574,
+        "depthCoverage": 0.8300817740355299
       },
-      "triangles": 4735,
-      "bytes": 80132,
+      "triangles": 6062,
+      "bytes": 96136,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8b0dd07c985eb40a",
+        "sourceHash": "65b22008e65b938b",
         "buildVersion": 2,
-        "bytes": 38100,
-        "triangles": 1585
+        "bytes": 41468,
+        "triangles": 2132
       },
       "lod2": {
-        "sourceHash": "8b0dd07c985eb40a",
+        "sourceHash": "65b22008e65b938b",
         "buildVersion": 6,
-        "bytes": 19960,
-        "triangles": 807
+        "bytes": 20688,
+        "triangles": 878
       }
     },
     "nieuwe-herengracht-93-143": {
@@ -254761,14 +254761,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.391294479370117,
+          -19.39912223815918,
           0,
-          -16.11831283569336
+          -16.122652053833008
         ],
         "max": [
-          21.942277908325195,
-          18.58209228515625,
-          11.190872192382812
+          21.940279006958008,
+          19.200000762939453,
+          11.187932014465332
         ]
       },
       "placement": {
@@ -254782,25 +254782,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 41.33357238769531,
-        "heightMetres": 18.58209228515625,
-        "depthMetres": 27.309185028076172,
-        "depthCoverage": 0.6726400253220731
+        "widthMetres": 41.33940124511719,
+        "heightMetres": 19.200000762939453,
+        "depthMetres": 27.31058406829834,
+        "depthCoverage": 0.6726744844408458
       },
-      "triangles": 8245,
-      "bytes": 127016,
+      "triangles": 8103,
+      "bytes": 124308,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "86592be9a30cee00",
+        "sourceHash": "2d453351bd9f70a2",
         "buildVersion": 2,
-        "bytes": 52792,
-        "triangles": 2701
+        "bytes": 52176,
+        "triangles": 2727
       },
       "lod2": {
-        "sourceHash": "86592be9a30cee00",
+        "sourceHash": "2d453351bd9f70a2",
         "buildVersion": 6,
-        "bytes": 15888,
-        "triangles": 600,
+        "bytes": 15836,
+        "triangles": 594,
         "cap": 600
       }
     },

@@ -5,7 +5,7 @@ import {buildHandBlock, longBand, mergeGableHalves, type Front, type P2, type Wi
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
-import {mansardPerPand, scaleRows} from './canal-ensemble-kit';
+import {houseShells, isParty, scaleRows} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import source from './kloveniersburgwal-117-143-footprints.json';
 
@@ -25,7 +25,9 @@ import source from './kloveniersburgwal-117-143-footprints.json';
  *    round-headed dormer); the red neck-gable house (two bays, glazed first-floor band over a shop, neck gable with a
  *    segmental cap drawn over 3DBAG's flat wall top); two charcoal bell-gable houses over shops (a bay pair and a gable light
  *    each, bell outline with white cornice and arched cap).
- * The rule-placed stone bars and boxes on the bell gables are gone. Roofs: one mansard per house at its 3DBAG eaves.
+ * The rule-placed stone bars and boxes on the bell gables are gone. Roofs (second pass, after the gallery-card review): each
+ * house redrawn whole from its BAG footprint (`houseShells`): a front house under its own saddle, ridge parallel to its street,
+ * from its cornice or gable-foot line, the rest of the lot flat behind it, the cafe flat; no 3DBAG shards or lumps remain.
  */
 const C = {
   brick: 'brick',
@@ -83,17 +85,22 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
   const snapped = snapAcrossPands(split.flat() as never, pandOf) as unknown as Surface[];
-  // one mansard per house at its front eaves (3DBAG front wall tops); the cafe's flat roof (pand 7) stays
-  const roofs = mansardPerPand(snapped, pandOf, {
-    0: {eaves: 16.2, top: 18.0, depth: 2.0, keepBelow: 3},
-    1: {eaves: 13.5, top: 14.8, depth: 1.6, keepBelow: 3},
-    2: {eaves: 14.6, top: 16.4, depth: 1.8, keepBelow: 3},
-    3: {eaves: 13.5, top: 14.8, depth: 1.6, keepBelow: 3},
-    4: {eaves: 13.5, top: 15.2, depth: 1.8, keepBelow: 3},
-    5: {eaves: 13.0, top: 15.0, depth: 2.0},
-    6: {eaves: 9.9, top: 11.4, depth: 1.6, keepBelow: 3},
-    8: {eaves: 10.0, top: 11.4, depth: 1.6, keepBelow: 3},
+  // each house redrawn whole from its BAG footprint (houseShells): a front house under a saddle roof with its ridge parallel to
+  // its street at its front eaves (the cornice or gable-foot line), the rest of the lot behind it flat at 3DBAG's height;
+  // the cafe (pand 7) flat at 18.1 m as 3DBAG drew it
+  const staal = {a: [-7.68, 8.56] as P2, n: norm2(-0.103, 0.995)};
+  const roofs = houseShells(snapped, pandOf, raw0.nativeRings, {a: [-6.65, -15.70], n: norm2(-0.875, -0.485)}, {
+    0: {depth: 11, eaves: 16.2, ridge: 19.2},
+    1: {depth: 10, eaves: 13.5, ridge: 16.0},
+    3: {depth: 10, eaves: 14.6, ridge: 17.0},
+    4: {depth: 10, eaves: 13.5, ridge: 16.0},
+    5: {depth: 6, eaves: 13.0, ridge: 15.2, street: staal},
+    2: {depth: 9, eaves: 14.6, ridge: 17.4, street: staal},
+    6: {depth: 9, eaves: 9.9, ridge: 12.4, street: staal},
+    8: {depth: 9, eaves: 10.0, ridge: 12.4, street: staal},
+    7: {depth: 99, eaves: 18.1, ridge: 18.1},
   });
+  const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: weldTJunctions(roofs.surfaces as never) as never};
 
   const fCanal: Front = {
@@ -284,7 +291,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
   };
 
   const isPlain = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) =>
-    w.len < 3.4 || w.yt - w.yb < 3.4
+    partyWall(w) || w.len < 3.4 || w.yt - w.yb < 3.4
     || (w.cz < 5.0 && w.n[1] > 0.5)
     || (Math.abs(w.cx) < 8 && Math.abs(w.cz) < 8);
 

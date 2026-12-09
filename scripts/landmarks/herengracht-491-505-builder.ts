@@ -5,7 +5,7 @@ import {buildHandBlock, longBand, mergeGableHalves, type Front, type P2, type Wi
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
-import {mansardPerPand, scaleRows} from './canal-ensemble-kit';
+import {houseShells, isParty, scaleRows} from './canal-ensemble-kit';
 import source from './herengracht-491-505-footprints.json';
 
 /**
@@ -23,9 +23,11 @@ import source from './herengracht-491-505-footprints.json';
  *    with a door and two windows;
  *  - #501-505 (s 29.52..36.94): red-brown brick, three bays, four storeys over a stone basement (2024 photo).
  * Not seen from any street: the west wall (w03-283, behind #489) and the long east wall (party with #507) stay plain brick;
- * the garden walls keep a plain inferred grid. Roofs: #491, #495-497 and #499 each get their own mansard shell at their 3DBAG
- * eaves (`mansardPerPand`) in place of 3DBAG's roof shards; #501-505's flat roof stays as 3DBAG drew it (a mansard there left
- * a 44 m open loop over its lower rear walls).
+ * the garden walls keep a plain inferred grid. Roofs (second pass, after the integrator's gallery-card review): 3DBAG's roof
+ * shards and the first pass's mansards over its rear walls read as a heap from above. Each house is now redrawn whole from its
+ * BAG footprint (`houseShells`): a front house under its own saddle, ridge parallel to the canal, from its cornice line, and
+ * the back house behind it flat; the houses step at the party walls. #495-497's forecourt parapet (a loose plank on the
+ * pavement in the street frame) is no longer drawn.
  */
 const C = {
   brick: 'brick',
@@ -72,13 +74,15 @@ export function buildHerengracht491505(_w: number, _d: number, b: BuildingTools)
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
   const snapped = snapAcrossPands(split.flat() as never, pandOf) as unknown as Surface[];
-  // one mansard per house at its front eaves (3DBAG front wall tops): 491 16.7, 495-497 18.5, 499 20.2; 501-505 (flat) keeps 3DBAG's
-  const roofs = mansardPerPand(snapped, pandOf, {
-    0: {eaves: 16.7, top: 19.6, depth: 3.0},
-    1: {eaves: 18.5, top: 20.4, depth: 2.2},
-    2: {eaves: 20.2, top: 22.4, depth: 2.4},
-
+  // each house redrawn whole from its BAG footprint: a 15 m front house under a saddle roof with its ridge parallel to the canal
+  // at its front eaves (the cornice line: 491 16.7, 495-497 18.5, 499 20.2, 501-505 19.7), the back house behind it flat
+  const roofs = houseShells(snapped, pandOf, raw0.nativeRings, {a: [-25.26, 11.10], n: norm2(-0.2229, 0.9748)}, {
+    0: {depth: 15, eaves: 16.7, ridge: 21.0},
+    1: {depth: 15, eaves: 18.5, ridge: 22.6},
+    2: {depth: 15, eaves: 20.2, ridge: 24.0},
+    3: {depth: 13, eaves: 19.7, ridge: 22.0, run: 2.5},
   });
+  const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: weldTJunctions(roofs.surfaces as never) as never};
 
   const fW01: Front = {
@@ -149,16 +153,14 @@ export function buildHerengracht491505(_w: number, _d: number, b: BuildingTools)
       slab(tools, F.f, 6.2, 2.55, 5.2, 0.05, 0.05, C.rail, 1.65);
       slab(tools, F.f, 6.2, 3.45, 5.2, 0.05, 0.05, C.rail, 1.65);
       for (const s of [3.7, 8.7, 10.7]) slab(tools, F.f, s, s > 10 ? 0.4 : 2.55, 0.08, s > 10 ? 1.4 : 0.95, 0.08, C.rail, 1.6);
-      // #495-497 sandstone forecourt parapet round the basement light well
-      slab(tools, F.f, 18.75, 0, 7.6, 0.95, 0.30, C.sand, 1.35);
-      slab(tools, F.f, 15.6, 0, 1.6, 1.25, 0.30, C.sand, 1.35);
+      // #495-497's sandstone forecourt parapet is not drawn: standing 1.35 m out it read as a loose plank on the pavement
     },
   };
 
   const facing = (w: {n: P2}, n: P2) => w.n[0] * n[0] + w.n[1] * n[1] > 0.9;
   // party and side walls no street sees: east (#507) and west (#489) of the row
   const isPlain = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}) =>
-    w.len < 3.6 || w.yt - w.yb < 3.4 || facing(w, norm2(0.9742, 0.2257)) || facing(w, norm2(-0.9742, -0.2257));
+    partyWall(w) || w.len < 3.6 || w.yt - w.yb < 3.4 || facing(w, norm2(0.9742, 0.2257)) || facing(w, norm2(-0.9742, -0.2257));
 
   const zoneForWall = (w: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null => {
     if (isPlain(w)) return null;

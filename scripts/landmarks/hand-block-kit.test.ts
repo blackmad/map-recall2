@@ -831,3 +831,40 @@ test('mansardPerPand: each listed pand gets its own mansard at its eaves; an unl
   // absent: byte-identical pass-through
   assert.deepEqual(mansardPerPand(surfaces, pandOf, {}).surfaces, surfaces);
 });
+
+test('houseShells: a listed pand redrawn from its footprint under a saddle along the street; others untouched', async () => {
+  const {houseShells} = await import('./canal-ensemble-kit');
+  // two 6 x 20 m lots fronting z = 0 (street to -z); pand 0 with 3DBAG shards, pand 1 kept
+  const box = (x0: number, h: number) => {
+    const c = [[x0, 0], [x0 + 6, 0], [x0 + 6, 20], [x0, 20]];
+    const walls = c.map((p, k) => { const q = c[(k + 1) % 4]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], h, q[1]], [p[0], h, p[1]]]]}; });
+    return [...walls, {type: 'RoofSurface', rings: [[[x0, h, 0], [x0 + 6, h, 0], [x0 + 6, h, 20], [x0, h, 20]]]}];
+  };
+  const surfaces = [...box(0, 12), ...box(6, 15)];
+  const pandOf = surfaces.map((_, i) => (i < 5 ? 0 : 1));
+  const rings = [[[0, 0], [6, 0], [6, 20], [0, 20]], [[6, 0], [12, 0], [12, 20], [6, 20]]];
+  const street = {a: [0, 0] as [number, number], n: [0, -1] as [number, number]};
+  const r = houseShells(surfaces, pandOf, rings, street, {0: {depth: 12, eaves: 12, ridge: 15, rear: 6}});
+  assert.equal(r.surfaces.length, r.pands.length);
+  assert.deepEqual(r.surfaces.filter((_, i) => r.pands[i] === 1), surfaces.slice(5));
+  const mine = r.surfaces.filter((_, i) => r.pands[i] === 0);
+  const roofY = mine.filter(s => s.type === 'RoofSurface').flatMap(s => s.rings[0].map(p => p[1]));
+  assert.equal(Math.max(...roofY), 15, 'ridge');
+  assert.ok(roofY.includes(6), 'flat rear wing');
+  // the ridge runs along the street at half the main body's depth
+  const ridge = mine.filter(s => s.type === 'RoofSurface').flatMap(s => s.rings[0]).filter(p => p[1] === 15);
+  assert.ok(ridge.every(p => Math.abs(p[2] - 6) < 1e-6));
+  // the front wall is one rectangle to the eaves; the side walls carry the ridge vertex
+  const front = mine.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => p[2] === 0));
+  assert.equal(front.length, 1);
+  assert.equal(Math.max(...front[0].rings[0].map(p => p[1])), 12);
+  const side = mine.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => p[0] === 0) && s.rings[0].some(p => p[1] === 15));
+  assert.equal(side.length, 1);
+  // roofs face up
+  for (const s of mine.filter(q => q.type === 'RoofSurface')) {
+    const [a, b, c] = s.rings[0];
+    assert.ok((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0);
+  }
+  // absent: unchanged
+  assert.equal(houseShells(surfaces, pandOf, rings, street, {}).surfaces, surfaces);
+});

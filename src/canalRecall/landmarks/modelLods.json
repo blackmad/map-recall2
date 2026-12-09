@@ -9539,15 +9539,15 @@
   }
  },
  "herengracht-491-505": {
-  "sourceHash": "8b0dd07c985eb40a",
+  "sourceHash": "65b22008e65b938b",
   "buildVersion": 2,
-  "bytes": 38100,
-  "triangles": 1585,
+  "bytes": 41468,
+  "triangles": 2132,
   "lod2": {
-   "sourceHash": "8b0dd07c985eb40a",
+   "sourceHash": "65b22008e65b938b",
    "buildVersion": 6,
-   "bytes": 19960,
-   "triangles": 807
+   "bytes": 20688,
+   "triangles": 878
   }
  },
  "nieuwe-herengracht-93-143": {
@@ -9577,15 +9577,15 @@
   }
  },
  "kloveniersburgwal-117-143": {
-  "sourceHash": "86592be9a30cee00",
+  "sourceHash": "2d453351bd9f70a2",
   "buildVersion": 2,
-  "bytes": 52792,
-  "triangles": 2701,
+  "bytes": 52176,
+  "triangles": 2727,
   "lod2": {
-   "sourceHash": "86592be9a30cee00",
+   "sourceHash": "2d453351bd9f70a2",
    "buildVersion": 6,
-   "bytes": 15888,
-   "triangles": 600,
+   "bytes": 15836,
+   "triangles": 594,
    "cap": 600
   }
  },
