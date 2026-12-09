@@ -1,0 +1,278 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-162-170",
+ "pand": "0363100012170686",
+ "brief": "scripts/landmarks/prins-hendrikkade-162-170-brief.md",
+ "signature": [
+  "ph167-neck-gable",
+  "ph166-attic",
+  "ph162-balustrade",
+  "ph165-entablature",
+  "ph162-gateway"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 43.8,
+   "centre": [
+    4.9092822,
+    52.3716174
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-298",
+   "bearing": 298,
+   "lengthM": 31.5,
+   "centre": [
+    4.9091825,
+    52.371593
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-299",
+   "bearing": 299,
+   "lengthM": 26.5,
+   "centre": [
+    4.909325,
+    52.371842
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track12_Sphere_00007",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-30",
+   "bearing": 30,
+   "lengthM": 9.4,
+   "centre": [
+    4.909479,
+    52.3719255
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002032_pano_0000_000094",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "ph167-neck-gable",
+     "kind": "other",
+     "where": "Prins Hendrikkade 167: richly carved neck gable (register 4196) with white claws, the neck light and a segmental crown at 17.0 m",
+     "approxSizeM": [
+      4.7,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00226",
+     "how": "neckGable: claws, neck, cornice and segmental crown in white trim, the neck light; the carving itself not drawn"
+    },
+    {
+     "id": "ph167-door-case",
+     "kind": "other",
+     "where": "Prins Hendrikkade 167: empire door with a round-arched head on the west bay",
+     "approxSizeM": [
+      1.4,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00226",
+     "how": "door with transom light between two stone pilaster slabs under a stone half-ring arch"
+    },
+    {
+     "id": "ph166-attic",
+     "kind": "crest",
+     "where": "Prins Hendrikkade 166: white attic with two small lights and a round-headed middle light under a curved crest",
+     "approxSizeM": [
+      6.2,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00226",
+     "how": "stone band zone with three set-in lights (the middle one round-headed), corner pilasters, cornice and a half-elliptic crest; the scrollwork not drawn"
+    },
+    {
+     "id": "ph162-balustrade",
+     "kind": "balcony-ironwork",
+     "where": "Prins Hendrikkade 162-164: stone balustrade over the console entablature, solid middle panel",
+     "approxSizeM": [
+      6.2,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002032_pano_0000_000094",
+     "how": "plinth, two baluster runs, middle panel, end piers, rail"
+    },
+    {
+     "id": "ph162-gateway",
+     "kind": "window-shape",
+     "where": "Prins Hendrikkade 162-164: rusticated grey stone ground storey with the round-arched gateway",
+     "approxSizeM": [
+      2.2,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00226",
+     "how": "grey ground band with a segmental-headed double door; the rustication joints not drawn"
+    },
+    {
+     "id": "ph165-entablature",
+     "kind": "other",
+     "where": "Prins Hendrikkade 162-165: one white entablature with a row of consoles (register 4193: rechte lijst met rij consoles; 4194 vierraamsgevel)",
+     "approxSizeM": [
+      12.5,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002032_pano_0000_000094",
+     "how": "frieze band, consoles every 1.05 m, cornice"
+    },
+    {
+     "id": "ph168-rosette-cornice",
+     "kind": "other",
+     "where": "Prins Hendrikkade 168: white cornice with rosettes (register 4197)",
+     "approxSizeM": [
+      4.8,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00226",
+     "how": "frieze band with four dark rosette discs as square insets, cornice"
+    },
+    {
+     "id": "ph-lamps-b",
+     "kind": "lamp",
+     "where": "street lamps and signs before 162-170",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002032_pano_0000_000094",
+     "skip": {
+      "reason": "too-small",
+      "note": "street furniture, not the facade"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-30",
+   "bearing": 30,
+   "lengthM": 9.3,
+   "centre": [
+    4.9095995,
+    52.3718835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_02123",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-299",
+   "bearing": 299,
+   "lengthM": 9.2,
+   "centre": [
+    4.9094315,
+    52.371693
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-299",
+   "bearing": 299,
+   "lengthM": 4.9,
+   "centre": [
+    4.9094665,
+    52.3717535
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track12_Sphere_00011",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-209",
+   "bearing": 209,
+   "lengthM": 4.7,
+   "centre": [
+    4.909261,
+    52.371728
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-209",
+   "bearing": 209,
+   "lengthM": 4.2,
+   "centre": [
+    4.909426,
+    52.371648
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 4193",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4193",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4194",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4194",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4196",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4196",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4197",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4197",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4198",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4198",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4199",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4199",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -155,6 +155,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
   // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
   'herengracht-174-184': 600, 'raadhuisstraat-38-50': 600,
+  // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
+  'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

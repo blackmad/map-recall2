@@ -1,0 +1,14 @@
+{
+ "name": "Prins Hendrikkade 162-170",
+ "heightMetres": 21,
+ "galleryView": {"yawDeg": 30, "pitchDeg": 14},
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012571640 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "pand 0363100012571640 Prins Hendrikkade 162A-S, 163, 164A; 0363100012170685 Prins Hendrikkade 165A-E, 166C; 0363100012571641 Prins Hendrikkade 166A-E; 0363100012170686 Prins Hendrikkade 167A-D, 168A; 0363100012170691 Prins Hendrikkade 168-1..H; 0363100012181609 Prins Hendrikkade 169-1, 170-2, 170-3; 0363100012181608 Prins Hendrikkade 170-1, 170-H (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 4193 (162-164), 4194 (165), 4196 (167), 4197 (168), 4198 (169-170), 4199 (170); 166 is not a monument"
+ },
+ "extraSuppressOsmIds": ["tower:NL.IMBAG.Pand.0363100012170691"],
+ "materialOverrides": {"greyBrick": "#34333a", "brick": "#5e4a40", "red": "#5a463d", "stone": "#e6e3da", "concrete": "#a8a7a2", "frame": "#e8e5dc", "dark": "#22262a", "slate": "#4b4d50", "copper": "#8a4838"},
+ "attribution": {"title": "Prins Hendrikkade 162-170", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 4193, 4194, 4196, 4197, 4198, 4199"}
+}

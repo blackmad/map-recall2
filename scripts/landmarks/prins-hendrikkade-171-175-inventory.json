@@ -1,0 +1,307 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-171-175",
+ "pand": "0363100012181612",
+ "brief": "scripts/landmarks/prins-hendrikkade-171-175-brief.md",
+ "signature": [
+  "ph171-ship-balustrade",
+  "ph172-console-cornice",
+  "ph174-gable",
+  "ph173-console-cornice",
+  "ph173-door-case",
+  "ph171-triglyph-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-129",
+   "bearing": 129,
+   "lengthM": 42.7,
+   "centre": [
+    4.9098201,
+    52.371588
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001181_pano_0000_001884",
+   "capturedAt": "2019-05-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 27.8,
+   "centre": [
+    4.9094374,
+    52.371502
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-128",
+   "bearing": 128,
+   "lengthM": 24.8,
+   "centre": [
+    4.909514,
+    52.3713495
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001181_pano_0000_001891",
+   "capturedAt": "2019-05-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-30",
+   "bearing": 30,
+   "lengthM": 8.2,
+   "centre": [
+    4.9098235,
+    52.371807
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002032_pano_0000_000088",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "ph171-ship-balustrade",
+     "kind": "sculpture",
+     "where": "Prins Hendrikkade 171: sandstone balustrade over the triglyph cornice with the ship group on its middle and vases on the end piers (register 4200: balustrade waarin een schip)",
+     "approxSizeM": [
+      6.3,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00231",
+     "how": "balusters along the balustrade, end piers with vase finials, a pedestal and a rounded stone mass for the ship group with a proud hull band; the carving itself is not drawn"
+    },
+    {
+     "id": "ph171-triglyph-cornice",
+     "kind": "other",
+     "where": "Prins Hendrikkade 171: sandstone entablature with triglyphs and consoles 16.9-19.1 m",
+     "approxSizeM": [
+      6.3,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00231",
+     "how": "frieze band, five triglyph slabs, projecting cornice"
+    },
+    {
+     "id": "ph172-console-cornice",
+     "kind": "other",
+     "where": "Prins Hendrikkade 172: white frieze with four consoles, recessed panels and a lambrequin under the cornice, the hoist hood on top (register 4201: rechte lijst met consoles)",
+     "approxSizeM": [
+      7.0,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00231",
+     "how": "frieze band, four console slabs, three recessed panels, a scalloped lambrequin polygon, cornice band, hood block"
+    },
+    {
+     "id": "ph172-stoop",
+     "kind": "other",
+     "where": "Prins Hendrikkade 172: the stoop before the door (register: versierde stoep en flesbalusters)",
+     "approxSizeM": [
+      3.2,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002032_pano_0000_000088",
+     "how": "stone stoop block with a cap slab; the bottle balusters of its railing are not drawn"
+    },
+    {
+     "id": "ph173-door-case",
+     "kind": "other",
+     "where": "Prins Hendrikkade 173: empire door case with pilasters and entablature, the transom light over the door (register 4202: empire deurpartij)",
+     "approxSizeM": [
+      1.95,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00231",
+     "how": "two pilaster slabs and an entablature slab round the door and its light"
+    },
+    {
+     "id": "ph173-console-cornice",
+     "kind": "other",
+     "where": "Prins Hendrikkade 173: white entablature with four consoles and a hoist beam, cornice 19.8 m",
+     "approxSizeM": [
+      5.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00231",
+     "how": "frieze band, four console slabs, cornice band, hoist beam"
+    },
+    {
+     "id": "ph174-gable",
+     "kind": "other",
+     "where": "Prins Hendrikkade 174-175: common front under a partly chamfered, partly horizontal crown (register 4203), two hoist beams on the flat top",
+     "approxSizeM": [
+      8.9,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002032_pano_0000_000088",
+     "how": "across roof with 2 m chamfers from 12.3 to 15.2, a brick parapet to 16.1 with a stone cap, stone copings on the chamfers, two hoist beams"
+    },
+    {
+     "id": "ph174-oculi",
+     "kind": "window-shape",
+     "where": "Prins Hendrikkade 174-175: two round oculi beside the gable windows at 12.5 m",
+     "approxSizeM": [
+      0.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002032_pano_0000_000088",
+     "how": "stone ring and dark disc"
+    },
+    {
+     "id": "ph175-fanlight",
+     "kind": "window-shape",
+     "where": "Prins Hendrikkade 175: the empire fanlight over the door (register 4203: empire bovenlicht)",
+     "approxSizeM": [
+      1.05,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00231",
+     "how": "a segmental-headed light over the door; the radiating bars drawn as three panes"
+    },
+    {
+     "id": "ph-lamps",
+     "kind": "lamp",
+     "where": "street lamps and a flagpole before 171-173",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002032_pano_0000_000088",
+     "skip": {
+      "reason": "too-small",
+      "note": "street furniture, not the facade"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-209",
+   "bearing": 209,
+   "lengthM": 6.3,
+   "centre": [
+    4.909494,
+    52.3716255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-34",
+   "bearing": 34,
+   "lengthM": 6.2,
+   "centre": [
+    4.9093025,
+    52.3714075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-30",
+   "bearing": 30,
+   "lengthM": 4.5,
+   "centre": [
+    4.9097525,
+    52.371845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00185",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-301",
+   "bearing": 301,
+   "lengthM": 4.4,
+   "centre": [
+    4.9092485,
+    52.371406
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-30",
+   "bearing": 30,
+   "lengthM": 4.3,
+   "centre": [
+    4.9096864,
+    52.3718535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_02124",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-29",
+   "bearing": 29,
+   "lengthM": 4.1,
+   "centre": [
+    4.9099125,
+    52.37179
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_02128",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 4200",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4200",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4201",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4201",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4202",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4202",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4203",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4203",
+   "licence": "CC0"
+  }
+ ]
+}
