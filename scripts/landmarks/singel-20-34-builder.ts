@@ -455,8 +455,6 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
           ...cells([10.07, 14.4, 16.9, 21.22], 0.95, [[10.73, 12.09]], SASH(2, 2, C.dark)),
           ...cells([12.21, 19.03], 1.6, [[1.85, 3.7], [7.36, 9.57]], DOOR([], C.dark, C.dark)),
           ...cells([12.21, 19.03], 1.6, [[4.91, 6.81], [10.73, 12.09]], SASH(2, 2, C.dark)),
-          ...cells([12.21, 19.03], 1.1, [[13.2, 14.0]], SASH(2, 1, C.dark)),
-          {s: 15.68, w: 0.95, y: [13.1, 14.4], o: SASH(2, 2, C.dark)},
         ],
       },
       { // #5: red brick piers round three white bands of ribbon windows, a four-light window and the gable light above
@@ -480,6 +478,9 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       longBand(tools, F, 0, 9.0, 14.7, 15.3, 0.55, C.stone);
       slab(tools, F.f, 4.7, 15.4, 1.6, 1.6, 1.4, C.stone, -1.7);
       gableLight(tools, F, 4.7, 1.0, 15.95, 16.8, -0.3, 1);
+      // the warehouse's gable lights: above its eaves the front is the gable solid (no grid there), so they stand on it
+      for (const s of [12.21, 19.03]) gableLight(tools, F, s, 1.1, 13.2, 14.0, 0, 1, C.dark);
+      gableLight(tools, F, 15.68, 0.95, 13.1, 14.4, 0, 1, C.dark);
       // the warehouse balconies before the second-storey loading doors
       for (const s of [12.21, 19.03]) {
         slab(tools, F.f, s, 7.3, 1.75, 0.08, 0.35, C.dark, 0);
