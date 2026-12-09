@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60",
+ "pand": "0363100012178250",
+ "brief": "scripts/landmarks/nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60-brief.md",
+ "signature": [
+  "nieuwelooiersdwars9-brick-atelier",
+  "nieuwelooiers47-curved-balcony",
+  "nieuwelooiers49-school-wings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-284",
+   "bearing": 284,
+   "lengthM": 37.9,
+   "centre": [
+    4.8937405,
+    52.360819
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00891",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwelooiersdwars9-brick-atelier",
+     "kind": "other",
+     "where": "Nieuwe Looiersdwarsstraat 1-17 west front",
+     "approxSizeM": [
+      59.7,
+      13.4
+     ],
+     "plan": "modelled",
+     "how": "1670 weaver cottages (#1-3) joining 1912 red-brick school/atelier corner block (#9) with brick pilasters, concrete belt course and grouped multi-pane frames",
+     "seenIn": "recording_2025-07-14_05-25-22_00891"
+    }
+   ]
+  },
+  {
+   "tag": "w02-190",
+   "bearing": 190,
+   "lengthM": 25.5,
+   "centre": [
+    4.893861,
+    52.360633
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track12_Sphere_00031",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-101",
+   "bearing": 101,
+   "lengthM": 25.2,
+   "centre": [
+    4.8944485,
+    52.3607095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00911",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwelooiers49-school-wings",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 49-51 south street front",
+     "approxSizeM": [
+      57.8,
+      10.2
+     ],
+     "plan": "modelled",
+     "how": "Long 1837 brick school wing (#49) with sandstone lintel band and tall multi-pane classroom windows joined to 1968 brick wing (#51)",
+     "seenIn": "recording_2025-07-14_05-25-22_00911"
+    }
+   ]
+  },
+  {
+   "tag": "w04-191",
+   "bearing": 191,
+   "lengthM": 24.7,
+   "centre": [
+    4.8942365,
+    52.3606185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00902",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwelooiers47-curved-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Nieuwe Looiersstraat 47 south street front",
+     "approxSizeM": [
+      24.7,
+      16.3
+     ],
+     "plan": "modelled",
+     "how": "Four-storey brown brick curved residential/school facade with central projecting balcony, stacked windows and dentil white cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00902"
+    }
+   ]
+  },
+  {
+   "tag": "w05-11",
+   "bearing": 11,
+   "lengthM": 24.7,
+   "centre": [
+    4.8943035,
+    52.360841
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01077",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-101",
+   "bearing": 101,
+   "lengthM": 19.2,
+   "centre": [
+    4.8939885,
+    52.360871
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-13",
+   "bearing": 13,
+   "lengthM": 14.7,
+   "centre": [
+    4.893909,
+    52.3609705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01048",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-11",
+   "bearing": 11,
+   "lengthM": 8.2,
+   "centre": [
+    4.894022,
+    52.360779
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01045",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

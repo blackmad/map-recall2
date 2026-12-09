@@ -1,0 +1,29 @@
+{
+ "id": "noorderstraat-71-115",
+ "name": "Noorderstraat 71-115",
+ "heightMetres": 22.2,
+ "bagYear": 1690,
+ "galleryView": {
+  "yawDeg": 155,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179116, 0363100012168241, 0363100012168109, 0363100012180319, 0363100012180320, 0363100012180254, 0363100012180253, 0363100012169076; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/noorderstraat-71-115-brief.md & noorderstraat-71-115-inventory.json.",
+ "attribution": {
+  "title": "Noorderstraat 71-115",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

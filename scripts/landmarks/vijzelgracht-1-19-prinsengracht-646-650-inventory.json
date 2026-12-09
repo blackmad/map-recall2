@@ -1,0 +1,133 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-1-19-prinsengracht-646-650",
+ "pand": "0363100012179914",
+ "brief": "scripts/landmarks/vijzelgracht-1-19-prinsengracht-646-650-brief.md",
+ "signature": [
+  "vijzel13-stepped-palladian",
+  "vijzel15-17-twin-neck-gables",
+  "vijzel19-erker-speklagen"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 31,
+   "centre": [
+    4.8918,
+    52.361818
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00176",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzel7-11-bell-cornice",
+     "kind": "other",
+     "where": "Vijzelgracht 7-11 commercial front",
+     "approxSizeM": [12.9, 13.9],
+     "plan": "modelled",
+     "how": "Red-brown and brown brick shopfront facades with projecting red awnings, bell/neck gable trims with hoist beams and cornice dormer",
+     "seenIn": "recording_2025-07-14_05-25-22_00176"
+    },
+    {
+     "id": "vijzel13-stepped-palladian",
+     "kind": "window-shape",
+     "where": "Vijzelgracht 13 west front",
+     "approxSizeM": [4.6, 13.5],
+     "plan": "modelled",
+     "how": "Dark charcoal shopfront supporting 3-bay brick piano nobile, tripartite arched attic window and 4-tier stepped gable",
+     "seenIn": "recording_2025-07-14_05-25-22_00176"
+    },
+    {
+     "id": "vijzel15-17-twin-neck-gables",
+     "kind": "other",
+     "where": "Vijzelgracht 15-17 west front",
+     "approxSizeM": [10.5, 13.8],
+     "plan": "modelled",
+     "how": "Twin white-stuccoed shopfront houses crowned by twin scrolled neck gables with sandstone trim and hoist beams",
+     "seenIn": "recording_2025-07-14_05-25-22_00176"
+    },
+    {
+     "id": "vijzel19-erker-speklagen",
+     "kind": "other",
+     "where": "Vijzelgracht 19 / Noorderstraat 1-3 corner front",
+     "approxSizeM": [4.8, 14.3],
+     "plan": "modelled",
+     "how": "Red-brown brick corner house with cream horizontal stone bands, projecting 1st-floor erker and console cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00176"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 25.2,
+   "centre": [
+    4.8920285,
+    52.361929
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track15_Sphere_00169",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen646-650-corner",
+     "kind": "other",
+     "where": "Prinsengracht 646-650 & Vijzelgracht 1 north canal front",
+     "approxSizeM": [25.0, 14.3],
+     "plan": "modelled",
+     "how": "Red and brown brick canal houses with stone stoops, bell gable on #650, red shopfront awning on corner and pitched tile roof dormers",
+     "seenIn": "b_20241203_1333_Track15_Sphere_00169"
+    }
+   ]
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 13.9,
+   "centre": [
+    4.8918515,
+    52.361669
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01130",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder1-7-stoop",
+     "kind": "other",
+     "where": "Noorderstraat 1-7 south street front",
+     "approxSizeM": [26.5, 12.1],
+     "plan": "modelled",
+     "how": "Red-brown brick residential front over stone plinth with raised stoop, white-trimmed sashes and console cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_01130"
+    }
+   ]
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 7.2,
+   "centre": [
+    4.8920635,
+    52.3617167
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01290",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

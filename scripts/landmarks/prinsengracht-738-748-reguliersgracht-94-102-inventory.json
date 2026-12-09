@@ -1,0 +1,157 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-738-748-reguliersgracht-94-102",
+ "pand": "0363100012169077",
+ "brief": "scripts/landmarks/prinsengracht-738-748-reguliersgracht-94-102-brief.md",
+ "signature": [
+  "prinsen748-ochre-corner",
+  "prinsen740-charcoal-stoop",
+  "reguliers102-garage-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 20.3,
+   "centre": [
+    4.8958715,
+    52.361311
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01341",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen748-ochre-corner",
+     "kind": "other",
+     "where": "Prinsengracht 748-H / Reguliersgracht corner",
+     "approxSizeM": [
+      6.7,
+      15.7
+     ],
+     "plan": "modelled",
+     "how": "White-stuccoed 4-storey corner house with butter-ochre timber pilaster shopfront along Prinsengracht & Reguliersgracht",
+     "seenIn": "recording_2025-06-16_06-42-40_01341"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 11.7,
+   "centre": [
+    4.8957125,
+    52.3613685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01332",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-180",
+   "bearing": 180,
+   "lengthM": 10.1,
+   "centre": [
+    4.8958015,
+    52.36122
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00760",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 9.5,
+   "centre": [
+    4.895799,
+    52.361411
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000837",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen740-charcoal-stoop",
+     "kind": "other",
+     "where": "Prinsengracht 740 north canal front",
+     "approxSizeM": [
+      4.2,
+      14
+     ],
+     "plan": "modelled",
+     "how": "Deep charcoal brick 1690 canal house with raised stone stoop, souterrain window and classic 6-pane sashes",
+     "seenIn": "TMX7316010203-002952_pano_0003_000837"
+    }
+   ]
+  },
+  {
+   "tag": "w05-277",
+   "bearing": 277,
+   "lengthM": 5.9,
+   "centre": [
+    4.8957619,
+    52.3613028
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01331",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-0",
+   "bearing": 0,
+   "lengthM": 5.6,
+   "centre": [
+    4.8957161,
+    52.3612762
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01335",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-179",
+   "bearing": 179,
+   "lengthM": 4.4,
+   "centre": [
+    4.895695,
+    52.3612515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00760",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliers102-garage-gables",
+     "kind": "other",
+     "where": "Reguliersgracht 94-102 canal front",
+     "approxSizeM": [
+      24.7,
+      12.3
+     ],
+     "plan": "modelled",
+     "how": "1675 brown/red brick canal row with arched dark carriage/garage bay at #102 and stepped/neck gables across #98-102",
+     "seenIn": "recording_2025-07-14_05-25-22_00760"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

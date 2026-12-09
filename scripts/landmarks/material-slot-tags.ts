@@ -545,6 +545,22 @@ const AF08_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+const AH03_NE_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#654c44', why: 'brown Weteringbuurt and Prinsengracht historic brickwork'},
+  red: {slot: 'brick', measured: '#7c4434', why: 'warm red-brown brickwork of weaver cottages and Vijzelgracht'},
+  greyBrick: {slot: 'brick', measured: '#2e3033', why: 'deep charcoal painted canal and shopfront masonry'},
+  stone: {slot: 'stucco', measured: '#e5dfd2', why: 'sandstone gables, cornices, stoops, portals and stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#8e9296', why: 'stone plinths, concrete trim bands and souterrains'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes, shopfront frames and weaver dormers'},
+  dark: {slot: 'frame', measured: '#202327', why: 'dark entrance doors, stoop railings and shutters'},
+  bronze: {slot: 'paint', measured: '#3e2c23', why: 'varnished walnut timber shopfronts, hoist beams and doors'},
+  ochre: {slot: 'roofTile', measured: '#8e4a38', why: 'terracotta pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#414448', why: 'slate mansards, canopies and flat roof decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper accents and historic doors'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage and decorative crest accents'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4367,6 +4383,19 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3': AF08_NORTH_TAGS,
   'raamgracht-7-15-zandstraat-6-10': AF08_NORTH_TAGS,
   'kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32': AF08_NORTH_TAGS,
+  'vijzelgracht-1-19-prinsengracht-646-650': AH03_NE_TAGS,
+  'prinsengracht-652-674': AH03_NE_TAGS,
+  'prinsengracht-676-696-noorderdwarsstraat-4-12': AH03_NE_TAGS,
+  'noorderstraat-11-27': AH03_NE_TAGS,
+  'noorderstraat-31-55-noorderdwarsstraat-14-20': AH03_NE_TAGS,
+  'prinsengracht-698-712': AH03_NE_TAGS,
+  'prinsengracht-714-728': AH03_NE_TAGS,
+  'prinsengracht-738-748-reguliersgracht-94-102': AH03_NE_TAGS,
+  'noorderdwarsstraat-1-11-noorderstraat-61-69': AH03_NE_TAGS,
+  'noorderstraat-71-115': AH03_NE_TAGS,
+  'nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60': AH03_NE_TAGS,
+  'noorderstraat-62-92': AH03_NE_TAGS,
+  'reguliersgracht-110-124-nieuwe-looiersstraat-53-75': AH03_NE_TAGS,
 };
 
 /**

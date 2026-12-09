@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-652-674",
+ "pand": "0363100012179992",
+ "brief": "scripts/landmarks/prinsengracht-652-674-brief.md",
+ "signature": [
+  "prinsen656-charcoal-bell-gable",
+  "prinsen654-erker-balcony",
+  "prinsen658-674-canal-stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-14",
+   "bearing": 14,
+   "lengthM": 14,
+   "centre": [
+    4.892309,
+    52.3618895
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000787",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen652-restaurant-awnings",
+     "kind": "canopy",
+     "where": "Prinsengracht 652 ground facade",
+     "approxSizeM": [3.8, 12.6],
+     "plan": "modelled",
+     "how": "Brown brick house with red restaurant window canopy, white cornice and roof dormer",
+     "seenIn": "TMX7316010203-002952_pano_0003_000787"
+    },
+    {
+     "id": "prinsen654-erker-balcony",
+     "kind": "other",
+     "where": "Prinsengracht 654 north canal front",
+     "approxSizeM": [3.9, 10.1],
+     "plan": "modelled",
+     "how": "Narrow charcoal brick facade with projecting white 1st-floor erker supporting 2nd-floor iron balcony",
+     "seenIn": "TMX7316010203-002952_pano_0003_000787"
+    },
+    {
+     "id": "prinsen656-charcoal-bell-gable",
+     "kind": "other",
+     "where": "Prinsengracht 656 north canal front",
+     "approxSizeM": [6.3, 15.8],
+     "plan": "modelled",
+     "how": "Deep charcoal 3-bay facade over grey stone souterrain crowned by scrolled sandstone bell gable and hoist beam",
+     "seenIn": "TMX7316010203-002952_pano_0003_000787"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 12.5,
+   "centre": [
+    4.8923094,
+    52.361718
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01294",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen658-674-canal-stoops",
+     "kind": "other",
+     "where": "Prinsengracht 658-674 canal row",
+     "approxSizeM": [50.5, 18.2],
+     "plan": "modelled",
+     "how": "Historic brown, red and charcoal canal houses with raised stone stoops, sandstone door portals, white stuccoed #662 and bell/stepped gables",
+     "seenIn": "recording_2025-06-16_06-42-40_01294"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 12.3,
+   "centre": [
+    4.8923895,
+    52.361821
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01294",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 11,
+   "centre": [
+    4.892258,
+    52.3617185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01284",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 5.8,
+   "centre": [
+    4.8922113,
+    52.3617485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01293",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "noorderstraat-11-27",
+ "name": "Noorderstraat 11-27",
+ "heightMetres": 17.5,
+ "bagYear": 1674,
+ "galleryView": {
+  "yawDeg": 193,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012180082, 0363100012179915, 0363100012180004, 0363100012180005, 0363100012180081, 0363100012179997, 0363100012179994; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/noorderstraat-11-27-brief.md & noorderstraat-11-27-inventory.json.",
+ "attribution": {
+  "title": "Noorderstraat 11-27",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

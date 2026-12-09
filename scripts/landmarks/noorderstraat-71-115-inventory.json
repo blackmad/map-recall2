@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "id": "noorderstraat-71-115",
+ "pand": "0363100012179116",
+ "brief": "scripts/landmarks/noorderstraat-71-115-brief.md",
+ "signature": [
+  "reguliers-twin-gable-warehouse",
+  "noorder101-garage-workshops",
+  "noorder81-95-weaver-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 65.7,
+   "centre": [
+    4.8954254,
+    52.361042
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track11_Sphere_00175",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder101-garage-workshops",
+     "kind": "other",
+     "where": "Noorderstraat 97-115 south front",
+     "approxSizeM": [
+      49.3,
+      15.6
+     ],
+     "plan": "modelled",
+     "how": "1929 Amsterdam brick garage/atelier complex with recessed dark garage bays, wide multi-pane arched steel workshop windows and continuous stone piers",
+     "seenIn": "b_20241203_1333_Track11_Sphere_00175"
+    },
+    {
+     "id": "noorder81-95-weaver-row",
+     "kind": "other",
+     "where": "Noorderstraat 71A-95 south front",
+     "approxSizeM": [
+      48.3,
+      14.2
+     ],
+     "plan": "modelled",
+     "how": "Charcoal #71A, brick #77A, 1694 stepped weaver cottage #81, slate-plinth #83A, #87-89 brick houses and 1690 gabled #95",
+     "seenIn": "b_20241203_1333_Track11_Sphere_00175"
+    }
+   ]
+  },
+  {
+   "tag": "w02-284",
+   "bearing": 284,
+   "lengthM": 29.4,
+   "centre": [
+    4.8951187,
+    52.3613696
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01323",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 20.3,
+   "centre": [
+    4.8953135,
+    52.361478
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track08_Sphere_00180",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 16.3,
+   "centre": [
+    4.894981,
+    52.3611775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01081",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-88",
+   "bearing": 88,
+   "lengthM": 14.3,
+   "centre": [
+    4.8958915,
+    52.361042
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00723",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliers-twin-gable-warehouse",
+     "kind": "other",
+     "where": "Reguliersgracht canal front (east face of #101)",
+     "approxSizeM": [
+      14.3,
+      21.1
+     ],
+     "plan": "modelled",
+     "how": "Monumental twin-gabled 1929 brick warehouse facade over Reguliersgracht with twin arched dark carriage portals and central diamond-patterned brick vertical bay",
+     "seenIn": "recording_2025-07-14_05-25-22_00723"
+    }
+   ]
+  },
+  {
+   "tag": "w06-13",
+   "bearing": 13,
+   "lengthM": 11.6,
+   "centre": [
+    4.8955445,
+    52.361191
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01335",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-13",
+   "bearing": 13,
+   "lengthM": 6.3,
+   "centre": [
+    4.8954085,
+    52.36119
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01333",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-12",
+   "bearing": 12,
+   "lengthM": 4.3,
+   "centre": [
+    4.8950381,
+    52.3612451
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01327",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

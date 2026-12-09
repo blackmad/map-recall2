@@ -931,6 +931,19 @@ import {buildKloveniersburgwal121SintAntoniesbreestraat214} from './kloveniersbu
 import {buildNieuweHoogstraat2048Zanddwarsstraat13} from './nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3-builder';
 import {buildRaamgracht715Zandstraat610} from './raamgracht-7-15-zandstraat-6-10-builder';
 import {buildKloveniersburgwal2329SintAntoniesbreestraat1632} from './kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32-builder';
+import {buildVijzelgracht119Prinsengracht646650} from './vijzelgracht-1-19-prinsengracht-646-650-builder';
+import {buildPrinsengracht652674} from './prinsengracht-652-674-builder';
+import {buildPrinsengracht676696Noorderdwarsstraat412} from './prinsengracht-676-696-noorderdwarsstraat-4-12-builder';
+import {buildNoorderstraat1127} from './noorderstraat-11-27-builder';
+import {buildNoorderstraat3155Noorderdwarsstraat1420} from './noorderstraat-31-55-noorderdwarsstraat-14-20-builder';
+import {buildPrinsengracht698712} from './prinsengracht-698-712-builder';
+import {buildPrinsengracht714728} from './prinsengracht-714-728-builder';
+import {buildPrinsengracht738748Reguliersgracht94102} from './prinsengracht-738-748-reguliersgracht-94-102-builder';
+import {buildNoorderdwarsstraat111Noorderstraat6169} from './noorderdwarsstraat-1-11-noorderstraat-61-69-builder';
+import {buildNoorderstraat71115} from './noorderstraat-71-115-builder';
+import {buildNieuweLooiersdwarsstraat117NieuweLooiersstraat4551Noorderstraat5460} from './nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60-builder';
+import {buildNoorderstraat6292} from './noorderstraat-62-92-builder';
+import {buildReguliersgracht110124NieuweLooiersstraat5375} from './reguliersgracht-110-124-nieuwe-looiersstraat-53-75-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2134,6 +2147,19 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3')buildNieuweHoogstraat2048Zanddwarsstraat13(w,d,helpers);
     else if(id==='raamgracht-7-15-zandstraat-6-10')buildRaamgracht715Zandstraat610(w,d,helpers);
     else if(id==='kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32')buildKloveniersburgwal2329SintAntoniesbreestraat1632(w,d,helpers);
+    else if(id==='vijzelgracht-1-19-prinsengracht-646-650')buildVijzelgracht119Prinsengracht646650(w,d,helpers);
+    else if(id==='prinsengracht-652-674')buildPrinsengracht652674(w,d,helpers);
+    else if(id==='prinsengracht-676-696-noorderdwarsstraat-4-12')buildPrinsengracht676696Noorderdwarsstraat412(w,d,helpers);
+    else if(id==='noorderstraat-11-27')buildNoorderstraat1127(w,d,helpers);
+    else if(id==='noorderstraat-31-55-noorderdwarsstraat-14-20')buildNoorderstraat3155Noorderdwarsstraat1420(w,d,helpers);
+    else if(id==='prinsengracht-698-712')buildPrinsengracht698712(w,d,helpers);
+    else if(id==='prinsengracht-714-728')buildPrinsengracht714728(w,d,helpers);
+    else if(id==='prinsengracht-738-748-reguliersgracht-94-102')buildPrinsengracht738748Reguliersgracht94102(w,d,helpers);
+    else if(id==='noorderdwarsstraat-1-11-noorderstraat-61-69')buildNoorderdwarsstraat111Noorderstraat6169(w,d,helpers);
+    else if(id==='noorderstraat-71-115')buildNoorderstraat71115(w,d,helpers);
+    else if(id==='nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60')buildNieuweLooiersdwarsstraat117NieuweLooiersstraat4551Noorderstraat5460(w,d,helpers);
+    else if(id==='noorderstraat-62-92')buildNoorderstraat6292(w,d,helpers);
+    else if(id==='reguliersgracht-110-124-nieuwe-looiersstraat-53-75')buildReguliersgracht110124NieuweLooiersstraat5375(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

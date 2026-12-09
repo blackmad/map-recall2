@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "noorderstraat-31-55-noorderdwarsstraat-14-20",
+ "pand": "0363100012179996",
+ "brief": "scripts/landmarks/noorderstraat-31-55-noorderdwarsstraat-14-20-brief.md",
+ "signature": [
+  "noorder33-37-weaver-workshops",
+  "noorder51-balcony-apartments",
+  "noorderdwars18-cottage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 31.4,
+   "centre": [
+    4.893036,
+    52.3613705
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002545_pano_0000_000903",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder33-37-weaver-workshops",
+     "kind": "other",
+     "where": "Noorderstraat 33-37 south front",
+     "approxSizeM": [
+      13.6,
+      14.3
+     ],
+     "plan": "modelled",
+     "how": "Triple 1715 brown brick artisan workshops with white-framed double garage/workshop gates, wide multi-pane sashes and bell/stepped gables",
+     "seenIn": "TMX7316010203-002545_pano_0000_000903"
+    },
+    {
+     "id": "noorder39-45-apartments",
+     "kind": "other",
+     "where": "Noorderstraat 39-45 south front",
+     "approxSizeM": [
+      18,
+      15.5
+     ],
+     "plan": "modelled",
+     "how": "White-stuccoed 1991 apartments (#39B) beside 1934 brown-brick 4-storey townhouse (#45-H) with cornice",
+     "seenIn": "TMX7316010203-002545_pano_0000_000903"
+    }
+   ]
+  },
+  {
+   "tag": "w02-14",
+   "bearing": 14,
+   "lengthM": 19.9,
+   "centre": [
+    4.893007,
+    52.3615335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01299",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 13.2,
+   "centre": [
+    4.8932815,
+    52.361397
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01105",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder51-balcony-apartments",
+     "kind": "balcony-ironwork",
+     "where": "Noorderstraat 51A south front",
+     "approxSizeM": [
+      19.5,
+      8.5
+     ],
+     "plan": "modelled",
+     "how": "White-stuccoed 1990 corner apartment block with projecting balconies across upper storeys",
+     "seenIn": "recording_2025-07-14_05-25-22_01105"
+    },
+    {
+     "id": "noorderdwars18-cottage",
+     "kind": "other",
+     "where": "Noorderdwarsstraat 14-20 east front",
+     "approxSizeM": [
+      13.5,
+      12.9
+     ],
+     "plan": "modelled",
+     "how": "Intimate 1702 brown-brick cottage (#18) flanked by 1905 brick houses (#14, #20) with cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_01105"
+    }
+   ]
+  },
+  {
+   "tag": "w04-12",
+   "bearing": 12,
+   "lengthM": 6.3,
+   "centre": [
+    4.8932565,
+    52.361461
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-13",
+   "bearing": 13,
+   "lengthM": 5.3,
+   "centre": [
+    4.8931783,
+    52.361484
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003025_pano_0022_000025",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
