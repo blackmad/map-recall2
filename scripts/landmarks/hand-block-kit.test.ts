@@ -892,3 +892,20 @@ test('squareFrontTops with keepRoof squares the wall and leaves the roof on the 
   assert.deepEqual(out[0].rings[0].map(p => p[1]).sort((a, b) => a - b), [0, 0, 9.5, 9.5]);
   assert.equal(out[1], roof);
 });
+
+import {segmentalArc} from './hand-block-kit';
+test('segmental head: one circle through both springs and the crown, level at the crown; absent = the pointed arc', () => {
+  const w = 1.3, spring = 2.9, apex = 3.2, {left, right} = pointedArc(w, spring, apex, 6, 0, true);
+  assert.deepEqual(left, segmentalArc(w, spring, apex, 6).left);
+  assert.ok(Math.abs(left[0][0] + 0.65) < 1e-9 && Math.abs(left[0][1] - spring) < 1e-9);
+  assert.ok(Math.abs(left[6][0]) < 1e-9 && Math.abs(left[6][1] - apex) < 1e-9);
+  assert.ok(Math.abs(right[6][0] - 0.65) < 1e-9 && Math.abs(right[6][1] - spring) < 1e-9);
+  const R = (0.3 ** 2 + 0.65 ** 2) / 0.6, cy = apex - R;
+  for (const [x, y] of left) assert.ok(Math.abs(Math.hypot(x, y - cy) - R) < 1e-9);
+  // level at the crown: the last segment is shallower than the first
+  const slope = (a: P2, c: P2) => Math.abs((c[1] - a[1]) / (c[0] - a[0]));
+  assert.ok(slope(left[5], left[6]) < 0.1 && slope(left[0], left[1]) > slope(left[5], left[6]));
+  const ext = pointedArc(w, spring, apex, 6, 0.2, true);
+  for (const [x, y] of ext.left) assert.ok(Math.abs(Math.hypot(x, y - cy) - (R + 0.2)) < 1e-9);
+  assert.deepEqual(pointedArc(w, spring, apex, 6, 0, false), pointedArc(w, spring, apex, 6));
+});
