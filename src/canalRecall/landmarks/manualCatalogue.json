@@ -219310,12 +219310,15 @@
    "red": "#7c493b",
    "greyBrick": "#2d3033",
    "stone": "#ece8dc",
-   "concrete": "#9c9b95",
+   "concrete": "#d8d1bf",
    "frame": "#e6e1d3",
    "dark": "#232528",
    "bronze": "#5b3526",
    "ochre": "#8a4737",
-   "slate": "#4a4b4e"
+   "slate": "#4a4b4e",
+   "copper": "#64676c",
+   "pink": "#7a6150",
+   "green": "#2a2c2c"
   },
   "attribution": {
    "title": "Nieuwe Herengracht 93-143 (1730)",
@@ -222056,7 +222059,7 @@
   "bagYear": 1733,
   "materialOverrides": {
    "brick": "#634d43",
-   "red": "#87332d",
+   "red": "#7a5048",
    "greyBrick": "#2b2d2f",
    "stone": "#e4e2da",
    "concrete": "#8f8e89",
@@ -222064,7 +222067,10 @@
    "dark": "#1f2122",
    "bronze": "#463226",
    "ochre": "#8a4737",
-   "slate": "#46484b"
+   "slate": "#46484b",
+   "white": "#6f706d",
+   "pink": "#dddbd3",
+   "blue": "#8c8a84"
   },
   "attribution": {
    "title": "Amstel 127-135",

@@ -9551,15 +9551,15 @@
   }
  },
  "nieuwe-herengracht-93-143": {
-  "sourceHash": "dac7d3a8b2d58cac",
+  "sourceHash": "bf2899297805568b",
   "buildVersion": 2,
-  "bytes": 64676,
-  "triangles": 3061,
+  "bytes": 55080,
+  "triangles": 2503,
   "lod2": {
-   "sourceHash": "dac7d3a8b2d58cac",
+   "sourceHash": "bf2899297805568b",
    "buildVersion": 6,
-   "bytes": 18768,
-   "triangles": 599,
+   "bytes": 18236,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -9628,15 +9628,15 @@
   }
  },
  "amstel-127-135": {
-  "sourceHash": "d15d1e054d257785",
+  "sourceHash": "ba9bf7df93f8deec",
   "buildVersion": 2,
-  "bytes": 78584,
-  "triangles": 4243,
+  "bytes": 76480,
+  "triangles": 3994,
   "lod2": {
-   "sourceHash": "d15d1e054d257785",
+   "sourceHash": "ba9bf7df93f8deec",
    "buildVersion": 6,
-   "bytes": 15320,
-   "triangles": 600,
+   "bytes": 15188,
+   "triangles": 599,
    "cap": 600
   }
  },

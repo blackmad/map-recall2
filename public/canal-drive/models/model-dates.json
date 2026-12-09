@@ -187,18 +187,18 @@
       "dateSource": "asset-update"
     },
     "amstel-127-135": {
-      "updatedAt": "2026-12-09T13:11:10.041Z",
-      "version": "d15d1e054d257785",
+      "updatedAt": "2026-12-09T14:24:57.732Z",
+      "version": "ba9bf7df93f8deec",
       "dateSource": "asset-update"
     },
     "amstel-127-135.lod1": {
-      "updatedAt": "2026-12-08T08:33:41.188Z",
-      "version": "da2707d365d5345c",
+      "updatedAt": "2026-12-09T14:25:13.033Z",
+      "version": "1c42bf6c71bb674f",
       "dateSource": "asset-update"
     },
     "amstel-127-135.lod2": {
-      "updatedAt": "2026-12-08T08:33:42.749Z",
-      "version": "65416aea1c6010fb",
+      "updatedAt": "2026-12-09T14:25:13.737Z",
+      "version": "a0c49f86b22f3fbb",
       "dateSource": "asset-update"
     },
     "amstel-179": {
@@ -6912,18 +6912,18 @@
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143": {
-      "updatedAt": "2026-12-09T14:04:57.048Z",
-      "version": "dac7d3a8b2d58cac",
+      "updatedAt": "2026-12-09T14:26:31.164Z",
+      "version": "bf2899297805568b",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod1": {
-      "updatedAt": "2026-12-07T21:15:33.103Z",
-      "version": "e68017dae3d06daf",
+      "updatedAt": "2026-12-09T14:25:12.996Z",
+      "version": "1ae207fe225326eb",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod2": {
-      "updatedAt": "2026-12-07T21:15:33.926Z",
-      "version": "52ce49ea54b782f3",
+      "updatedAt": "2026-12-09T14:25:13.408Z",
+      "version": "807c3f775682d4da",
       "dateSource": "asset-update"
     },
     "nieuwe-kerk": {

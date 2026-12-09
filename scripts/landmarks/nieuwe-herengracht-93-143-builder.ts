@@ -5,6 +5,7 @@ import {buildHandBlock, mergeGableHalves, roofSlope, squareFrontTops, type Front
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
+import {houseShells} from './canal-ensemble-kit';
 import source from './nieuwe-herengracht-93-143-footprints.json';
 
 /**
@@ -63,6 +64,16 @@ function dormer(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: n
 const crest = (w: number, h: number): [number, number][] => [[-w / 2, 0], [w / 2, 0], [w * 0.36, h * 0.3], [w * 0.2, h * 0.5], [w * 0.12, h * 0.78], [0, h],
   [-w * 0.12, h * 0.78], [-w * 0.2, h * 0.5], [-w * 0.36, h * 0.3]];
 
+/** The part of a plan ring with lo <= f(p) <= hi (f linear in plan), by Sutherland-Hodgman against each bound. */
+function cutRing(ring: number[][], f: (p: number[]) => number, lo: number, hi: number): number[][] {
+  const cut = (r: number[][], g: (p: number[]) => number) => r.flatMap((a, k) => {
+    const b = r[(k + 1) % r.length], ga = g(a), gb = g(b), out: number[][] = ga >= 0 ? [a] : [];
+    if ((ga >= 0) !== (gb >= 0)) { const t = ga / (ga - gb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+    return out;
+  });
+  return cut(cut(ring, p => f(p) - lo), p => hi - f(p));
+}
+
 export function buildNieuweHerengracht93143(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
   const dd = dropDoubledWalls(raw0.surfaces, raw0.surfacePand);
@@ -80,7 +91,25 @@ export function buildNieuweHerengracht93143(_w: number, _d: number, b: BuildingT
   const mg = mergeGableHalves(sq.flat() as never, sq.flatMap((l, i) => l.map(() => pands0[i])));
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
-  const src: Src = {...raw0, surfacePand: pandOf, surfaces: weldTJunctions(snapAcrossPands(split.flat() as never, pandOf) as never) as never};
+  // the gallery card read 3DBAG's roof shards as a heap with dark wells between them: each house is redrawn whole from its BAG
+  // footprint (houseShells), its main body under one roof with the ridge parallel to the canal from its front top (cornice,
+  // attic or gable line), the top heights and back eaves from 3DBAG, a flat deck where 3DBAG and the orthophoto (PDOK
+  // Actueel_orthoHR) show a flat-topped mansard; the rear of each lot flat. 133-135's low wing (s 38.2-41.16) gets its own
+  // footprint (the pand's ring cut at the wing line) so it keeps its own 11.7 m eaves.
+  const u = norm2(CANAL.b[0] - CANAL.a[0], CANAL.b[1] - CANAL.a[1]);
+  const sOf = (p: number[]) => (p[0] - CANAL.a[0]) * u[0] + (p[1] - CANAL.a[1]) * u[1];
+  const rings = [...raw0.nativeRings.map((r, i) => (i === 4 ? cutRing(r, sOf, -1e9, 38.2) : r)), cutRing(raw0.nativeRings[4], sOf, 38.2, 1e9)];
+  const houses = houseShells(snapAcrossPands(split.flat() as never, pandOf) as unknown as Surface[], pandOf, rings, {a: CANAL.a, n: norm2(0.729, 0.685)}, {
+    6: {depth: 12.5, eaves: 12.6, ridge: 16.3, run: 2.5, backEaves: 12.1, rear: 12.1},
+    5: {depth: 14.0, eaves: 14.4, ridge: 17.6, run: 3.0, backEaves: 13.7, rear: 10.6},
+    4: {depth: 12.0, eaves: 19.0, ridge: 19.0, run: 3.0, backEaves: 15.8, rear: 11.0},
+    7: {depth: 8.5, eaves: 11.7, ridge: 13.0, backEaves: 11.7, rear: 8.3},
+    3: {depth: 22.0, eaves: 13.3, ridge: 14.2, run: 3.0, backEaves: 13.0, rear: 8.3},
+    2: {depth: 14.5, eaves: 18.4, ridge: 21.8, run: 3.5, backEaves: 15.6, rear: 11.0},
+    1: {depth: 13.0, eaves: 18.1, ridge: 18.7, run: 2.0, backEaves: 14.2, rear: 11.5},
+    0: {depth: 13.2, eaves: 18.1, ridge: 18.7, run: 2.0, backEaves: 14.0, rear: 14.0},
+  });
+  const src: Src = {...raw0, surfacePand: houses.pands, surfaces: weldTJunctions(houses.surfaces as never) as never};
 
   const P5 = [9.7, 12.7, 15.5, 18.5, 21.3], P4 = [29.9, 33.1, 36.3], P3 = [41.85, 43.4, 45.0], P2c = [48.55, 52.15, 55.75];
   const P1 = [58.85, 60.45, 62.05], P0 = [63.85, 65.45, 67.05];
@@ -139,7 +168,7 @@ export function buildNieuweHerengracht93143(_w: number, _d: number, b: BuildingT
       dormer(t, F, 3.9, 1.6, 12.7, 14.3, 0.9);
       // the five-bay house: cornice, two pedimented dormers on the slope behind it
       cornice(t, F.f, 8.11, 23.1, 13.6, {h: 0.8, proj: 0.5, col: C.stone});
-      for (const s of [12.7, 18.5]) dormer(t, F, s, 1.6, 15.3, 17.1, 0.5);
+      for (const s of [12.7, 18.5]) dormer(t, F, s, 1.6, 14.75, 17.1, 0.3);
       // the erker on consoles over the middle bay, the attic's crest
       const e = 33.1;
       for (const side of [-1, 1]) slab(t, F.f, e + side * 1.35, 4.3, 0.3, 0.6, 0.55, C.stone, 0);
@@ -161,7 +190,7 @@ export function buildNieuweHerengracht93143(_w: number, _d: number, b: BuildingT
       poly(t, F.f, 52.15, 5.0, [[-1.2, 0], [1.2, 0], [1.0, 0.45], [0.5, 0.75], [0, 0.85], [-0.5, 0.75], [-1.0, 0.45]], 0.18, C.cream, 0);
       slab(t, F.f, 52.15, 0, 2.6, 1.45, 1.4, C.stone, -0.1);
       cornice(t, F.f, 45.99, 57.9, 17.6, {h: 0.75, proj: 0.45, col: C.cream});
-      for (const s of [49.4, 53.3]) slab(t, F.f, s, 17.0, 1.2, 3.1, 0.8, C.cream, -1.6);
+      for (const s of [49.4, 53.3]) slab(t, F.f, s, 17.0, 1.2, 4.6, 0.8, C.cream, -1.6);
       // the twin fronts: cornices, white attics with Louis XV crests, the stoop of the left door (the right door's basement door stays clear)
       cornice(t, F.f, 57.9, 67.87, 16.2, {h: 0.45, proj: 0.35, col: C.stone});
       for (const ax of [60.4, 65.39]) poly(t, F.f, ax, 18.1, crest(4.2, 2.1), 0.35, C.stone, -0.35);
