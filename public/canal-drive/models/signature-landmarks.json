@@ -253973,8 +253973,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -254019,8 +254017,7 @@
         "bytes": 16940,
         "triangles": 600,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "kloveniersburgwal-117-143": {
       "id": "kloveniersburgwal-117-143",
