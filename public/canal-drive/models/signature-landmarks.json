@@ -253547,17 +253547,19 @@
           ]
         ]
       },
+      "status": "held",
+      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -38.91101837158203,
-          0,
+          -2.3841858265427618e-8,
           -30.735797882080078
         ],
         "max": [
-          28.658687591552734,
+          29.213478088378906,
           23.841999053955078,
-          38.23701477050781
+          38.59420394897461
         ]
       },
       "placement": {
@@ -253571,27 +253573,28 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 68.97281265258789,
-        "heightMetres": 23.841999053955078,
-        "depthMetres": 67.56970596313477,
-        "depthCoverage": 1.0010326809353298
+        "widthMetres": 69.33000183105469,
+        "heightMetres": 23.841999077796935,
+        "depthMetres": 68.12449645996094,
+        "depthCoverage": 1.0092517994068286
       },
-      "triangles": 8102,
-      "bytes": 123692,
+      "triangles": 8015,
+      "bytes": 126688,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a1d45e4fc061446f",
+        "sourceHash": "eac49ab329cf1cfc",
         "buildVersion": 2,
-        "bytes": 65924,
-        "triangles": 3560
+        "bytes": 64740,
+        "triangles": 3055
       },
       "lod2": {
-        "sourceHash": "a1d45e4fc061446f",
+        "sourceHash": "eac49ab329cf1cfc",
         "buildVersion": 6,
-        "bytes": 17212,
-        "triangles": 599,
+        "bytes": 18728,
+        "triangles": 600,
         "cap": 600
-      }
+      },
+      "held": true
     },
     "nieuwe-herengracht-181-235": {
       "id": "nieuwe-herengracht-181-235",
