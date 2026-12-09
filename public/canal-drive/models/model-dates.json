@@ -1252,8 +1252,18 @@
       "dateSource": "asset-update"
     },
     "brouwersgracht-122-134": {
-      "updatedAt": "2026-12-09T20:39:19.450Z",
-      "version": "214372deeee429a5",
+      "updatedAt": "2026-12-09T20:48:54.172Z",
+      "version": "6c7eaae9a77d1b73",
+      "dateSource": "asset-update"
+    },
+    "brouwersgracht-122-134.lod1": {
+      "updatedAt": "2026-12-09T20:49:20.372Z",
+      "version": "5c72cede2b70198d",
+      "dateSource": "asset-update"
+    },
+    "brouwersgracht-122-134.lod2": {
+      "updatedAt": "2026-12-09T20:49:20.995Z",
+      "version": "1cf322b82a8cb7cc",
       "dateSource": "asset-update"
     },
     "brouwersgracht-158-160": {

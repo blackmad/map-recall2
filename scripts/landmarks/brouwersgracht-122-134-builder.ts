@@ -37,6 +37,7 @@ import source from './brouwersgracht-122-134-footprints.json';
  *  - 122 (29.0..34.4): dark brown brick, the door in a white case on the left over a stoop, bel-etage sashes over the grey
  *    souterrain front with its two doors, sashes in dark frames, shutters on the second floor's middle window, the carved
  *    white frieze between end consoles and the raised middle cornice with its vase.
+ * Also the 0.95 m gang front between 126 and 124 (no BAG pand, so nothing else draws it; the game showed a slot of lawn).
  * Roofs: one per house (`houseShells`). Not drawn: stoop railings, lamps, house numbers, the shop lettering on the fascia,
  * the carving itself (garlands, shell, frieze and vase are plain white solids at their measured size).
  */
@@ -217,6 +218,13 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
         ringSlab(tools, F.f, s, 11.9, 0.24, 0.34, 0.08, C.frame, 0, 14);
         disc(tools, F.f, s, 11.9, 0.24, 0.04, C.dark, 0);
       }
+      // ---- the 0.95 m gang front between 126 and 124 (no BAG pand; nothing else draws it): brick to 10 m under a small white
+      // gable, a white-framed door and the six-pane light over it; 5 cm behind the row line so it never shares a plane with it
+      slab(tools, F.f, 23.135, 0, 1.05, 10.0, 3.0, C.b124, -3.05);
+      poly(tools, F.f, 23.135, 10.0, [[-0.5, 0], [0.5, 0], [0, 0.6]], 0.3, C.stone, -0.35);
+      slab(tools, F.f, 23.135, 0.05, 0.85, 3.35, 0.04, C.stone, -0.05);
+      slab(tools, F.f, 23.135, 0.1, 0.65, 2.0, 0.07, C.dark, -0.05);
+      slab(tools, F.f, 23.135, 2.3, 0.65, 0.95, 0.07, C.dark, -0.05);
       // ---- 124: door case and stoop, gable with split claws, crown and palmette, hoist window and beam
       slab(tools, F.f, 24.45, 0, 1.9, 1.4, 1.4, C.hard, 0);
       for (const s of [23.9, 25.0]) slab(tools, F.f, s, 1.4, 0.22, 4.0, 0.1, C.stone, 0);

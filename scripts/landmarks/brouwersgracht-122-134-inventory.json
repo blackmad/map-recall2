@@ -130,6 +130,18 @@
      "plan": "modelled",
      "seenIn": "TMX7316010203-003013_pano_0009_000102",
      "how": "two thin dark leaves"
+    },
+    {
+     "id": "gang-door",
+     "kind": "other",
+     "where": "the 0.95 m gang between 126 and 124 (no BAG pand): brick front to about 10 m under a small white gable, white-framed door with a six-pane light over it",
+     "approxSizeM": [
+      0.95,
+      10.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0012_000014",
+     "how": "brick block set 5 cm behind the row line, white triangle, door and light as framed dark panels"
     }
    ]
   }
