@@ -29,6 +29,40 @@ const AG04_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
+
+/** AF08 North Zuiderkerkbuurt ensembles: Nieuwmarkt / Kloveniersburgwal / Raamgracht shared palette. */
+const AF08_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#654c44', why: 'brown Amsterdam canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7c4434', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#2e3033', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#e5dfd2', why: 'sandstone pilasters, gables, cornices and white-stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#8e9296', why: 'stone plinths, concrete trim bands and souterrains'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes, shopfront frames and timber cornices'},
+  dark: {slot: 'frame', measured: '#202327', why: 'dark entrance doors, stoop railings and steel mullions'},
+  bronze: {slot: 'paint', measured: '#3e2c23', why: 'varnished walnut timber shopfronts and doors'},
+  ochre: {slot: 'roofTile', measured: '#8e4a38', why: 'clay pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#414448', why: 'slate mansards, canopies and flat roof decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'historic green doors and teal postmodern metal framing'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'ochre-yellow accents on 1980s Sint Antoniesbreestraat facades'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
+/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
+const AG03_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
+  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
+  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
+  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -4200,21 +4234,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14': AG03_SOUTH_TAGS,
   'vijzelstraat-31-37-reguliersdwarsstraat-87-107': AG03_SOUTH_TAGS,
   'rembrandtplein-4-14-reguliersdwarsstraat-121-133': AG03_SOUTH_TAGS,
-
-/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
-  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
-  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
-  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
-  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
-  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
-  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
-  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
-  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
-  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
-  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
-  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
-  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
-  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
   ...Object.fromEntries([
     'leidsegracht-1-15',
     'leidsegracht-17-27',
@@ -4244,7 +4263,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen' as const, measured: '#3d4045', why: 'dark slate and flat roof decks'},
     glass: {slot: 'glass' as const, why: 'multipane sashes and glazed shopfronts'},
   }])),
-};
   'vijzelstraat-1-5': AG03_NORTH_TAGS,
   'muntplein-5-7-reguliersbreestraat-2-4': AG03_NORTH_TAGS,
   'amstel-4-14-reguliersbreestraat-1-15': AG03_NORTH_TAGS,
@@ -4267,6 +4285,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'amstelstraat-31-43': AG03_NORTH_TAGS,
   'amstel-194-200-amstelstraat-45-49': AG03_NORTH_TAGS,
   'amstelstraat-8-12-herengracht-603': AG03_NORTH_TAGS,
+  'raamgracht-4-12-groenburgwal-2-22': AF08_NORTH_TAGS,
+  'kloveniersburgwal-77-95': AF08_NORTH_TAGS,
+  'groenburgwal-26-40-kloveniersburgwal-97-99': AF08_NORTH_TAGS,
+  'kloveniersburgwal-101-115-staalstraat-9': AF08_NORTH_TAGS,
+  'kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18': AF08_NORTH_TAGS,
+  'kloveniersburgwal-47-55-zandstraat-1-9': AF08_NORTH_TAGS,
+  'zandstraat-11-15-zanddwarsstraat-8-14': AF08_NORTH_TAGS,
+  'kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11': AF08_NORTH_TAGS,
+  'nieuwe-hoogstraat-13-33': AF08_NORTH_TAGS,
+  'raamgracht-17-37-moddermolenstraat-26': AF08_NORTH_TAGS,
+  'zandstraat-14-28-zanddwarsstraat-7-11': AF08_NORTH_TAGS,
+  'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14': AF08_NORTH_TAGS,
+  'nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3': AF08_NORTH_TAGS,
+  'raamgracht-7-15-zandstraat-6-10': AF08_NORTH_TAGS,
+  'kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32': AF08_NORTH_TAGS,
 };
 
 /**

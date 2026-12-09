@@ -879,6 +879,21 @@ import {buildHerengracht433437Singel462464} from './herengracht-433-437-singel-4
 import {buildSingel454458} from './singel-454-458-builder';
 import {buildSingel448450} from './singel-448-450-builder';
 import {buildKoningsplein1012} from './koningsplein-10-12-builder';
+import {buildRaamgracht412Groenburgwal222} from './raamgracht-4-12-groenburgwal-2-22-builder';
+import {buildKloveniersburgwal7795} from './kloveniersburgwal-77-95-builder';
+import {buildGroenburgwal2640Kloveniersburgwal9799} from './groenburgwal-26-40-kloveniersburgwal-97-99-builder';
+import {buildKloveniersburgwal101115Staalstraat9} from './kloveniersburgwal-101-115-staalstraat-9-builder';
+import {buildKloveniersburgwal3945NieuweHoogstraat218} from './kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18-builder';
+import {buildKloveniersburgwal4755Zandstraat19} from './kloveniersburgwal-47-55-zandstraat-1-9-builder';
+import {buildZandstraat1115Zanddwarsstraat814} from './zandstraat-11-15-zanddwarsstraat-8-14-builder';
+import {buildKloveniersburgwal2937NieuweHoogstraat111} from './kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11-builder';
+import {buildNieuweHoogstraat1333} from './nieuwe-hoogstraat-13-33-builder';
+import {buildRaamgracht1737Moddermolenstraat26} from './raamgracht-17-37-moddermolenstraat-26-builder';
+import {buildZandstraat1428Zanddwarsstraat711} from './zandstraat-14-28-zanddwarsstraat-7-11-builder';
+import {buildKloveniersburgwal121SintAntoniesbreestraat214} from './kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14-builder';
+import {buildNieuweHoogstraat2048Zanddwarsstraat13} from './nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3-builder';
+import {buildRaamgracht715Zandstraat610} from './raamgracht-7-15-zandstraat-6-10-builder';
+import {buildKloveniersburgwal2329SintAntoniesbreestraat1632} from './kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2030,6 +2045,21 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='singel-454-458')buildSingel454458(w,d,helpers);
     else if(id==='singel-448-450')buildSingel448450(w,d,helpers);
     else if(id==='koningsplein-10-12')buildKoningsplein1012(w,d,helpers);
+    else if(id==='raamgracht-4-12-groenburgwal-2-22')buildRaamgracht412Groenburgwal222(w,d,helpers);
+    else if(id==='kloveniersburgwal-77-95')buildKloveniersburgwal7795(w,d,helpers);
+    else if(id==='groenburgwal-26-40-kloveniersburgwal-97-99')buildGroenburgwal2640Kloveniersburgwal9799(w,d,helpers);
+    else if(id==='kloveniersburgwal-101-115-staalstraat-9')buildKloveniersburgwal101115Staalstraat9(w,d,helpers);
+    else if(id==='kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18')buildKloveniersburgwal3945NieuweHoogstraat218(w,d,helpers);
+    else if(id==='kloveniersburgwal-47-55-zandstraat-1-9')buildKloveniersburgwal4755Zandstraat19(w,d,helpers);
+    else if(id==='zandstraat-11-15-zanddwarsstraat-8-14')buildZandstraat1115Zanddwarsstraat814(w,d,helpers);
+    else if(id==='kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11')buildKloveniersburgwal2937NieuweHoogstraat111(w,d,helpers);
+    else if(id==='nieuwe-hoogstraat-13-33')buildNieuweHoogstraat1333(w,d,helpers);
+    else if(id==='raamgracht-17-37-moddermolenstraat-26')buildRaamgracht1737Moddermolenstraat26(w,d,helpers);
+    else if(id==='zandstraat-14-28-zanddwarsstraat-7-11')buildZandstraat1428Zanddwarsstraat711(w,d,helpers);
+    else if(id==='kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14')buildKloveniersburgwal121SintAntoniesbreestraat214(w,d,helpers);
+    else if(id==='nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3')buildNieuweHoogstraat2048Zanddwarsstraat13(w,d,helpers);
+    else if(id==='raamgracht-7-15-zandstraat-6-10')buildRaamgracht715Zandstraat610(w,d,helpers);
+    else if(id==='kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32')buildKloveniersburgwal2329SintAntoniesbreestraat1632(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

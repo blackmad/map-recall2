@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14",
+ "pand": "0363100012182587",
+ "brief": "scripts/landmarks/kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14-brief.md",
+ "signature": [
+  "nieuwmarkt-oriental-co-pediment",
+  "klov-7-9-vishandel-awning",
+  "klov-19-21-oak-door-stoop",
+  "sabreestraat-2-14-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 54.9,
+   "centre": [
+    4.8999175,
+    52.3718465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03079",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-7-9-vishandel-awning",
+     "kind": "canopy",
+     "where": "w01-300 (300 deg)",
+     "approxSizeM": [
+      8.9,
+      15.3
+     ],
+     "plan": "modelled",
+     "how": "Black-brick Kloveniersburgwal 5-9 facade with dark projecting shopfront awning and stone keystone arches.",
+     "seenIn": "recording_2025-07-03_03-29-47_03079"
+    }
+   ]
+  },
+  {
+   "tag": "w02-113",
+   "bearing": 113,
+   "lengthM": 23.3,
+   "centre": [
+    4.9000745,
+    52.3716305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03623",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-209",
+   "bearing": 209,
+   "lengthM": 22.6,
+   "centre": [
+    4.899863,
+    52.371583
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03068",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-22",
+   "bearing": 22,
+   "lengthM": 17,
+   "centre": [
+    4.900246,
+    52.3720355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03101",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwmarkt-oriental-co-pediment",
+     "kind": "relief",
+     "where": "w04-22 (22 deg)",
+     "approxSizeM": [
+      10.4,
+      15
+     ],
+     "plan": "modelled",
+     "how": "1876 Oriental Co. landmark at Nieuwmarkt with rounded corners, red ground shopfront, central pilasters, cornice, and triangular pediment.",
+     "seenIn": "recording_2025-07-03_03-29-47_03101"
+    }
+   ]
+  },
+  {
+   "tag": "w05-85",
+   "bearing": 85,
+   "lengthM": 15.5,
+   "centre": [
+    4.900362,
+    52.3717925
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1349_Track02_Sphere_00080",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "sabreestraat-2-14-shopfronts",
+     "kind": "window-shape",
+     "where": "w05-85 (85 deg)",
+     "approxSizeM": [
+      14,
+      16.2
+     ],
+     "plan": "modelled",
+     "how": "Historic brown-brick shopfronts and stone cornice along Sint Antoniesbreestraat 2-14.",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00080"
+    }
+   ]
+  },
+  {
+   "tag": "w06-95",
+   "bearing": 95,
+   "lengthM": 15.5,
+   "centre": [
+    4.9003605,
+    52.3719315
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1349_Track02_Sphere_00083",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-209",
+   "bearing": 209,
+   "lengthM": 6.5,
+   "centre": [
+    4.900146,
+    52.371781
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03074",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-19-21-oak-door-stoop",
+     "kind": "relief",
+     "where": "w07-209 (209 deg)",
+     "approxSizeM": [
+      6.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 19 white shopfront surround with panelled oak double doors and stone stoop.",
+     "seenIn": "recording_2025-07-03_03-29-47_03074"
+    }
+   ]
+  },
+  {
+   "tag": "w08-293",
+   "bearing": 293,
+   "lengthM": 5.9,
+   "centre": [
+    4.900051,
+    52.3719685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03078",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

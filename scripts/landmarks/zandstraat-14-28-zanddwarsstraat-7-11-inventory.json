@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "id": "zandstraat-14-28-zanddwarsstraat-7-11",
+ "pand": "0363100012178149",
+ "brief": "scripts/landmarks/zandstraat-14-28-zanddwarsstraat-7-11-brief.md",
+ "signature": [
+  "zandstraat-charcoal-bay-window",
+  "zuiderkerkhof-quoins-doors",
+  "zanddwars-7-11-white-plaster"
+ ],
+ "walls": [
+  {
+   "tag": "w01-200",
+   "bearing": 200,
+   "lengthM": 25.3,
+   "centre": [
+    4.8994309,
+    52.3699985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00060",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zandstraat-charcoal-bay-window",
+     "kind": "window-shape",
+     "where": "w01-200 (200 deg)",
+     "approxSizeM": [
+      8.3,
+      11.9
+     ],
+     "plan": "modelled",
+     "how": "Dark charcoal house along Zandstraat with full-height white wooden bay window and twin stoop doorways.",
+     "seenIn": "recording_2025-07-03_04-36-25_00060"
+    }
+   ]
+  },
+  {
+   "tag": "w02-20",
+   "bearing": 20,
+   "lengthM": 17,
+   "centre": [
+    4.8994535,
+    52.370093
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track21_Sphere_00006",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-122",
+   "bearing": 122,
+   "lengthM": 10.7,
+   "centre": [
+    4.899647,
+    52.370002
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002031_pano_0000_001304",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-301",
+   "bearing": 301,
+   "lengthM": 10.5,
+   "centre": [
+    4.8992964,
+    52.3700785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03198",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zanddwars-7-11-white-plaster",
+     "kind": "other",
+     "where": "w04-301 (301 deg)",
+     "approxSizeM": [
+      10.5,
+      11.6
+     ],
+     "plan": "modelled",
+     "how": "White-plastered Zanddwarsstraat apartment wing flanked by taller red-brown brick historic houses.",
+     "seenIn": "recording_2025-07-03_03-29-47_03198"
+    }
+   ]
+  },
+  {
+   "tag": "w05-19",
+   "bearing": 19,
+   "lengthM": 8.4,
+   "centre": [
+    4.8996295,
+    52.370055
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track21_Sphere_00004",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "zuiderkerkhof-quoins-doors",
+     "kind": "relief",
+     "where": "w05-19 (19 deg)",
+     "approxSizeM": [
+      8.4,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "Red-brick Zuiderkerkhof flank with white sandstone corner quoins and low green double doors.",
+     "seenIn": "b_20250108_1041_Track21_Sphere_00004"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

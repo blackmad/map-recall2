@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18",
+ "pand": "0363100012171637",
+ "brief": "scripts/landmarks/kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18-brief.md",
+ "signature": [
+  "klov-39-corner-oriel",
+  "nhoog-2-16-shopfronts",
+  "nhoog-18-red-bay-corner",
+  "klov-39-41-speklagen-cornice",
+  "zanddwars-26-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-202",
+   "bearing": 202,
+   "lengthM": 32.9,
+   "centre": [
+    4.8990605,
+    52.370637
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03184",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-alley-stucco-plinth",
+     "kind": "window-shape",
+     "where": "w01-202 (202 deg)",
+     "approxSizeM": [
+      29.6,
+      15
+     ],
+     "plan": "modelled",
+     "how": "White-plastered ground floor entrance doors and lantern under tall brown-brick upper storeys.",
+     "seenIn": "recording_2025-07-03_03-29-47_03184"
+    }
+   ]
+  },
+  {
+   "tag": "w02-24",
+   "bearing": 24,
+   "lengthM": 20.5,
+   "centre": [
+    4.8995302,
+    52.3707516
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001178_pano_0000_000164",
+   "capturedAt": "2019-05-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-18-red-bay-corner",
+     "kind": "window-shape",
+     "where": "w02-24 (24 deg)",
+     "approxSizeM": [
+      7.1,
+      14.9
+     ],
+     "plan": "modelled",
+     "how": "1980s Nieuwe Hoogstraat 18 / Zanddwarsstraat corner with red-framed shopfront, red upper window frames, and projecting corner balcony.",
+     "seenIn": "TMX7316010203-001178_pano_0000_000164"
+    }
+   ]
+  },
+  {
+   "tag": "w03-118",
+   "bearing": 118,
+   "lengthM": 17.8,
+   "centre": [
+    4.8992005,
+    52.370751
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03152",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zanddwars-26-shopfront",
+     "kind": "window-shape",
+     "where": "w03-118 (118 deg)",
+     "approxSizeM": [
+      23.8,
+      14
+     ],
+     "plan": "modelled",
+     "how": "Zanddwarsstraat return with dark charcoal shopfronts, white upper window frames, and cantilevered balconies.",
+     "seenIn": "recording_2025-07-03_03-29-47_03152"
+    }
+   ]
+  },
+  {
+   "tag": "w04-24",
+   "bearing": 24,
+   "lengthM": 16.8,
+   "centre": [
+    4.899148,
+    52.3708525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03058",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-8-10-shopfronts",
+     "kind": "window-shape",
+     "where": "w04-24 (24 deg)",
+     "approxSizeM": [
+      9.6,
+      16.2
+     ],
+     "plan": "modelled",
+     "how": "White-framed red double-door shopfront next to dark Stach shopfront under brick upper storeys.",
+     "seenIn": "recording_2025-07-03_03-29-47_03058"
+    }
+   ]
+  },
+  {
+   "tag": "w05-22",
+   "bearing": 22,
+   "lengthM": 13.4,
+   "centre": [
+    4.8992147,
+    52.3706622
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03155",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-2-16-shopfronts",
+     "kind": "window-shape",
+     "where": "w05-22 (22 deg)",
+     "approxSizeM": [
+      38.4,
+      3.6
+     ],
+     "plan": "modelled",
+     "how": "Continuous 19th-century carved timber and stone-pilastered shopfronts along Nieuwe Hoogstraat 2-16.",
+     "seenIn": "recording_2025-07-03_03-29-47_03155"
+    }
+   ]
+  },
+  {
+   "tag": "w06-298",
+   "bearing": 298,
+   "lengthM": 12.9,
+   "centre": [
+    4.8993485,
+    52.3707375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03158",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-39-corner-oriel",
+     "kind": "window-shape",
+     "where": "w06-298 (298 deg)",
+     "approxSizeM": [
+      1.5,
+      5.4
+     ],
+     "plan": "modelled",
+     "how": "Two-storey projecting corner wooden oriel at Kloveniersburgwal 39 / Nieuwe Hoogstraat 2.",
+     "seenIn": "recording_2025-07-03_03-29-47_03158"
+    },
+    {
+     "id": "klov-39-41-speklagen-cornice",
+     "kind": "other",
+     "where": "w06-298 (298 deg)",
+     "approxSizeM": [
+      10.6,
+      13
+     ],
+     "plan": "modelled",
+     "how": "Horizontal sandstone speklagen bands and dentil cornice across Kloveniersburgwal 39-41.",
+     "seenIn": "recording_2025-07-03_03-29-47_03158"
+    }
+   ]
+  },
+  {
+   "tag": "w07-119",
+   "bearing": 119,
+   "lengthM": 11.9,
+   "centre": [
+    4.8996262,
+    52.3706671
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03146",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-121",
+   "bearing": 121,
+   "lengthM": 11.5,
+   "centre": [
+    4.899194,
+    52.370415
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001174_pano_0000_002973",
+   "capturedAt": "2019-05-10",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

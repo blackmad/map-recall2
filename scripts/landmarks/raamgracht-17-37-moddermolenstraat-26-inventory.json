@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "id": "raamgracht-17-37-moddermolenstraat-26",
+ "pand": "0363100012178148",
+ "brief": "scripts/landmarks/raamgracht-17-37-moddermolenstraat-26-brief.md",
+ "signature": [
+  "moddermolenstraat-26-bay-tower",
+  "raamgracht-arched-canal-row",
+  "raamgracht-17-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-306",
+   "bearing": 306,
+   "lengthM": 17.3,
+   "centre": [
+    4.899617,
+    52.369858
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03209",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raamgracht-17-shopfront",
+     "kind": "window-shape",
+     "where": "w01-306 (306 deg)",
+     "approxSizeM": [
+      10.8,
+      16
+     ],
+     "plan": "modelled",
+     "how": "Historic Raamgracht shopfront and cross-window bays with white surrounds.",
+     "seenIn": "recording_2025-07-03_03-29-47_03209"
+    }
+   ]
+  },
+  {
+   "tag": "w02-201",
+   "bearing": 201,
+   "lengthM": 6.4,
+   "centre": [
+    4.8997055,
+    52.369759
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03687",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-307",
+   "bearing": 307,
+   "lengthM": 6.2,
+   "centre": [
+    4.8997971,
+    52.3698795
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002031_pano_0000_001311",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-200",
+   "bearing": 200,
+   "lengthM": 6.1,
+   "centre": [
+    4.899585,
+    52.369786
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03686",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raamgracht-arched-canal-row",
+     "kind": "other",
+     "where": "w04-200 (200 deg)",
+     "approxSizeM": [
+      26.8,
+      17.5
+     ],
+     "plan": "modelled",
+     "how": "Row of brown and red brick Raamgracht canal houses with arched plinth portals and central gable.",
+     "seenIn": "recording_2025-07-03_03-29-47_03686"
+    }
+   ]
+  },
+  {
+   "tag": "w05-126",
+   "bearing": 126,
+   "lengthM": 5.9,
+   "centre": [
+    4.899652,
+    52.3698015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00051",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-126",
+   "bearing": 126,
+   "lengthM": 5.8,
+   "centre": [
+    4.899862,
+    52.369751
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00048",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-20",
+   "bearing": 20,
+   "lengthM": 5.7,
+   "centre": [
+    4.8999605,
+    52.3699845
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002031_pano_0000_001307",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "moddermolenstraat-26-bay-tower",
+     "kind": "window-shape",
+     "where": "w07-20 (20 deg)",
+     "approxSizeM": [
+      12.2,
+      15.1
+     ],
+     "plan": "modelled",
+     "how": "Curved 1976 brick Moddermolenstraat 26 corner apartment block with projecting 3-storey stone-trimmed bay window.",
+     "seenIn": "TMX7316010203-002031_pano_0000_001307"
+    }
+   ]
+  },
+  {
+   "tag": "w08-127",
+   "bearing": 127,
+   "lengthM": 5.3,
+   "centre": [
+    4.899749,
+    52.369807
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00052",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "schemaVersion": 1,
+ "id": "raamgracht-4-12-groenburgwal-2-22",
+ "pand": "0363100012178217",
+ "brief": "scripts/landmarks/raamgracht-4-12-groenburgwal-2-22-brief.md",
+ "signature": [
+  "raam4-twin-gables",
+  "groen2a-step-speklagen",
+  "raam12-bell-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-17",
+   "bearing": 17,
+   "lengthM": 56.3,
+   "centre": [4.898401, 52.3697395],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03221",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raam4-twin-gables",
+     "kind": "gable-stone",
+     "where": "Raamgracht 4-8 / Kloveniersburgwal 73 north canal front",
+     "approxSizeM": [28.0, 22.2],
+     "plan": "modelled",
+     "how": "Red-brown brick 1914 facade over grey stone base with arched sandstone portal, triangular window pediments and twin sandstone-trimmed bell gables",
+     "seenIn": "recording_2025-07-03_03-29-47_03221"
+    },
+    {
+     "id": "raam12-bell-gable",
+     "kind": "gable-stone",
+     "where": "Raamgracht 12 and Groenburgwal 4 canal fronts (left of Raamgracht)",
+     "approxSizeM": [14.9, 15.6],
+     "plan": "modelled",
+     "how": "Dark charcoal and brown brick facades with stoops, white cornice with consoles (#4) and sandstone bell gable (#12)",
+     "seenIn": "recording_2025-07-03_03-29-47_03221"
+    }
+   ]
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 22.2,
+   "centre": [4.897926, 52.369725],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03234",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov73-75-canal",
+     "kind": "gable-stone",
+     "where": "Kloveniersburgwal 73-75 west canal front",
+     "approxSizeM": [22.2, 21.8],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 73 red-brick corner gable with arched stone portal and #75 red-brick over pale stone ground arcade",
+     "seenIn": "recording_2025-07-03_03-29-47_03234"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 17.4,
+   "centre": [4.8983215, 52.3694775],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03558",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov73-court-return",
+     "kind": "other",
+     "where": "Alley/courtyard return behind Kloveniersburgwal 73 and Groenburgwal 4",
+     "approxSizeM": [17.4, 9.9],
+     "plan": "simplified",
+     "how": "Zoned rear window bays via defaultZuiderkerkZone",
+     "seenIn": "recording_2025-07-03_03-29-47_03558"
+    }
+   ]
+  },
+  {
+   "tag": "w04-119",
+   "bearing": 119,
+   "lengthM": 16.6,
+   "centre": [4.8987385, 52.3696015],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00027",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raam12-east-flank",
+     "kind": "window-shape",
+     "where": "Raamgracht 12 east side wall",
+     "approxSizeM": [16.6, 11.5],
+     "plan": "modelled",
+     "how": "Charcoal painted brick side wall with twin columns of three white-framed square sashes and white eaves cornice",
+     "seenIn": "recording_2025-07-03_04-36-25_00027"
+    }
+   ]
+  },
+  {
+   "tag": "w05-120",
+   "bearing": 120,
+   "lengthM": 11.3,
+   "centre": [4.8986069, 52.369454],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00023",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen2a-step-speklagen",
+     "kind": "gable-stone",
+     "where": "Groenburgwal 2A and 2 east canal fronts",
+     "approxSizeM": [11.3, 12.3],
+     "plan": "modelled",
+     "how": "1600 stepped gable (#2A) with sandstone speklagen bands, stoop and white door frame beside charcoal #2",
+     "seenIn": "recording_2025-07-03_04-36-25_00023"
+    }
+   ]
+  },
+  {
+   "tag": "w06-210",
+   "bearing": 210,
+   "lengthM": 8.2,
+   "centre": [4.8984495, 52.3693615],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03559",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen16-plaster-house",
+     "kind": "other",
+     "where": "Groenburgwal 14-22 street row seen along Groenburgwal",
+     "approxSizeM": [8.2, 13.7],
+     "plan": "modelled",
+     "how": "Pale plastered #16 flanked by brown/red brick #14, #18, #20-22 with cornices along fGroen",
+     "seenIn": "recording_2025-07-03_03-29-47_03559"
+    }
+   ]
+  },
+  {
+   "tag": "w07-29",
+   "bearing": 29,
+   "lengthM": 7.3,
+   "centre": [4.8986007, 52.3695139],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03545",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen2-north-return",
+     "kind": "window-shape",
+     "where": "Groenburgwal 2 north side return",
+     "approxSizeM": [7.3, 11.2],
+     "plan": "simplified",
+     "how": "Zoned charcoal/brick return bays",
+     "seenIn": "recording_2025-07-03_03-29-47_03545"
+    }
+   ]
+  },
+  {
+   "tag": "w08-209",
+   "bearing": 209,
+   "lengthM": 7.2,
+   "centre": [4.8986335, 52.3695515],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03554",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raam12-south-wall",
+     "kind": "other",
+     "where": "Raamgracht 12 south garden gate and wall",
+     "approxSizeM": [7.2, 15.6],
+     "plan": "simplified",
+     "how": "Zoned rear facade via defaultZuiderkerkZone",
+     "seenIn": "recording_2025-07-03_03-29-47_03554"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

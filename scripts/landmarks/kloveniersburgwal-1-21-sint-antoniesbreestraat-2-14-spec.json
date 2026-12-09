@@ -1,0 +1,27 @@
+{
+ "id": "kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14",
+ "name": "Kloveniersburgwal 1-21 & Sint Antoniesbreestraat 2-14",
+ "heightMetres": 19.8,
+ "bagYear": 1876,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182587, 0363100012182586, 0363100012182585, 0363100012182584, 0363100012182778, 0363100012182777, 0363100012571679, 0363100012571680, 0363100012182776, 0363100012182775, 0363100012182774, 0363100012182773, 0363100012182772; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14-brief.md & kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14-inventory.json.",
+ "attribution": {
+  "title": "Kloveniersburgwal 1-21 & Sint Antoniesbreestraat 2-14",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonument 2968, 5432"
+ }
+}

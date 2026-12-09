@@ -14195,6 +14195,231 @@
       "updatedAt": "2026-12-08T23:08:59.791Z",
       "version": "41406a1fc4fac81b",
       "dateSource": "asset-update"
+    },
+    "groenburgwal-26-40-kloveniersburgwal-97-99": {
+      "updatedAt": "2026-12-09T00:17:38.129Z",
+      "version": "f01d62a05aca3145",
+      "dateSource": "asset-update"
+    },
+    "groenburgwal-26-40-kloveniersburgwal-97-99.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.395Z",
+      "version": "39ba3de77e601c05",
+      "dateSource": "asset-update"
+    },
+    "groenburgwal-26-40-kloveniersburgwal-97-99.lod2": {
+      "updatedAt": "2026-12-09T00:21:16.479Z",
+      "version": "c6c40330c9672d6a",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14": {
+      "updatedAt": "2026-12-09T00:19:56.278Z",
+      "version": "19dd42f0de3a490a",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.663Z",
+      "version": "f63b14bf7ab25741",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.913Z",
+      "version": "e9d3b574daeaf013",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-101-115-staalstraat-9": {
+      "updatedAt": "2026-12-09T00:17:38.325Z",
+      "version": "259d2f483684ffb5",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-101-115-staalstraat-9.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.430Z",
+      "version": "574356ccb556847c",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-101-115-staalstraat-9.lod2": {
+      "updatedAt": "2026-12-09T00:21:16.740Z",
+      "version": "5301d8ba9bb69a8b",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32": {
+      "updatedAt": "2026-12-09T00:19:56.537Z",
+      "version": "b4f8dd3c2754980c",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.753Z",
+      "version": "71c760db6c186ec5",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32.lod2": {
+      "updatedAt": "2026-12-09T00:21:18.346Z",
+      "version": "5eab9781384d6d2b",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11": {
+      "updatedAt": "2026-12-09T00:19:56.036Z",
+      "version": "4162f76148100241",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.549Z",
+      "version": "b828c236c81332f3",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.271Z",
+      "version": "5c5c29395327f57a",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18": {
+      "updatedAt": "2026-12-09T00:19:55.908Z",
+      "version": "516008a646d24f9d",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.461Z",
+      "version": "54558cea9405a738",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18.lod2": {
+      "updatedAt": "2026-12-09T00:21:16.917Z",
+      "version": "72638edd371a8e3a",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-47-55-zandstraat-1-9": {
+      "updatedAt": "2026-12-09T00:19:55.975Z",
+      "version": "c9dd87fbee6aea9d",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-47-55-zandstraat-1-9.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.492Z",
+      "version": "5acac86c9b46d71f",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-47-55-zandstraat-1-9.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.052Z",
+      "version": "6c043bded68e984f",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-77-95": {
+      "updatedAt": "2026-12-09T00:22:01.734Z",
+      "version": "b4828aa9ccddfc5b",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-77-95.lod1": {
+      "updatedAt": "2026-12-09T00:22:03.597Z",
+      "version": "da2a72bb9111dfdc",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-77-95.lod2": {
+      "updatedAt": "2026-12-09T00:21:16.262Z",
+      "version": "03f86804c74f862b",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-hoogstraat-13-33": {
+      "updatedAt": "2026-12-09T00:19:56.101Z",
+      "version": "a98bb474a2d73f01",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-hoogstraat-13-33.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.579Z",
+      "version": "1bc68bfdc17bcaec",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-hoogstraat-13-33.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.437Z",
+      "version": "ef817325b8bd7748",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3": {
+      "updatedAt": "2026-12-09T00:19:56.357Z",
+      "version": "cf9d8050567b2042",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.694Z",
+      "version": "7931ddd6d488f4a5",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3.lod2": {
+      "updatedAt": "2026-12-09T00:21:18.072Z",
+      "version": "28d504251acdd1be",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-17-37-moddermolenstraat-26": {
+      "updatedAt": "2026-12-09T00:19:56.171Z",
+      "version": "b3cbaa9a85e5f015",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-17-37-moddermolenstraat-26.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.606Z",
+      "version": "2345743d4d99c508",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-17-37-moddermolenstraat-26.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.597Z",
+      "version": "c38c27a134498c11",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-12-groenburgwal-2-22": {
+      "updatedAt": "2026-12-09T00:19:55.322Z",
+      "version": "ea708ac0b695d337",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-12-groenburgwal-2-22.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.317Z",
+      "version": "6937f76e0cf8bc19",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-12-groenburgwal-2-22.lod2": {
+      "updatedAt": "2026-12-09T00:21:16.034Z",
+      "version": "47e1798197c8da67",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-7-15-zandstraat-6-10": {
+      "updatedAt": "2026-12-09T00:22:01.810Z",
+      "version": "36319ac2df9637ea",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-7-15-zandstraat-6-10.lod1": {
+      "updatedAt": "2026-12-09T00:22:03.637Z",
+      "version": "bb6abaa3d69216e3",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-7-15-zandstraat-6-10.lod2": {
+      "updatedAt": "2026-12-09T00:21:18.178Z",
+      "version": "e5a6326decbdfbf5",
+      "dateSource": "asset-update"
+    },
+    "zandstraat-11-15-zanddwarsstraat-8-14": {
+      "updatedAt": "2026-12-09T00:19:55.997Z",
+      "version": "d125615d45410cd9",
+      "dateSource": "asset-update"
+    },
+    "zandstraat-11-15-zanddwarsstraat-8-14.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.519Z",
+      "version": "bfa05447a2135e4f",
+      "dateSource": "asset-update"
+    },
+    "zandstraat-11-15-zanddwarsstraat-8-14.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.158Z",
+      "version": "154e82a04fa112d6",
+      "dateSource": "asset-update"
+    },
+    "zandstraat-14-28-zanddwarsstraat-7-11": {
+      "updatedAt": "2026-12-09T00:19:56.198Z",
+      "version": "a32bc1033454ca61",
+      "dateSource": "asset-update"
+    },
+    "zandstraat-14-28-zanddwarsstraat-7-11.lod1": {
+      "updatedAt": "2026-12-09T00:21:15.633Z",
+      "version": "e2ddf55546b68f29",
+      "dateSource": "asset-update"
+    },
+    "zandstraat-14-28-zanddwarsstraat-7-11.lod2": {
+      "updatedAt": "2026-12-09T00:21:17.719Z",
+      "version": "085cf52c591cd543",
+      "dateSource": "asset-update"
     }
   }
 }

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-47-55-zandstraat-1-9",
+ "pand": "0363100012171561",
+ "brief": "scripts/landmarks/kloveniersburgwal-47-55-zandstraat-1-9-brief.md",
+ "signature": [
+  "klov-47-sandstone-colonnade-triglyphs",
+  "nhoog-blue-white-shopfronts",
+  "zandstraat-steel-glazed-plinth"
+ ],
+ "walls": [
+  {
+   "tag": "w01-199",
+   "bearing": 199,
+   "lengthM": 36.9,
+   "centre": [
+    4.8989395,
+    52.3704785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03195",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zandstraat-steel-glazed-plinth",
+     "kind": "window-shape",
+     "where": "w01-199 (199 deg)",
+     "approxSizeM": [
+      36,
+      3.4
+     ],
+     "plan": "modelled",
+     "how": "Steel-framed modern studio shopfront glazing across Zandstraat 1-9 under brown brick upper storeys.",
+     "seenIn": "recording_2025-07-03_03-29-47_03195"
+    }
+   ]
+  },
+  {
+   "tag": "w02-22",
+   "bearing": 22,
+   "lengthM": 33.4,
+   "centre": [
+    4.899041,
+    52.3706125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03157",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-blue-white-shopfronts",
+     "kind": "window-shape",
+     "where": "w02-22 (22 deg)",
+     "approxSizeM": [
+      13.7,
+      3.6
+     ],
+     "plan": "modelled",
+     "how": "White timber shopfront beside deep navy-blue carved timber shopfront (#2) along Nieuwe Hoogstraat / alley corner.",
+     "seenIn": "recording_2025-07-03_03-29-47_03157"
+    }
+   ]
+  },
+  {
+   "tag": "w03-301",
+   "bearing": 301,
+   "lengthM": 17.5,
+   "centre": [
+    4.898748,
+    52.3706
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03183",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-47-sandstone-colonnade-triglyphs",
+     "kind": "colonnade",
+     "where": "w03-301 (301 deg)",
+     "approxSizeM": [
+      11.6,
+      15
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 47 sandstone ground-floor colonnade pilasters, dark plinth, and heavy white triglyph loggia cornice over 4 bays of brick.",
+     "seenIn": "recording_2025-07-03_03-29-47_03183"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

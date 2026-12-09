@@ -1,0 +1,29 @@
+{
+ "id": "nieuwe-hoogstraat-13-33",
+ "name": "Nieuwe Hoogstraat 13-33",
+ "heightMetres": 16.5,
+ "bagYear": 1983,
+ "galleryView": {
+  "yawDeg": 85,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182331, 0363100012182332, 0363100012182504, 0363100012182506, 0363100012182242, 0363100012182246, 0363100012182243, 0363100012165560; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/nieuwe-hoogstraat-13-33-brief.md & nieuwe-hoogstraat-13-33-inventory.json.",
+ "attribution": {
+  "title": "Nieuwe Hoogstraat 13-33",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
