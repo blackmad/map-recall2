@@ -8891,6 +8891,21 @@
       "version": "f19dbdfc8c9f3f3c",
       "dateSource": "asset-update"
     },
+    "singel-184-208": {
+      "updatedAt": "2026-12-09T21:32:40.359Z",
+      "version": "1c05962e6e8cd012",
+      "dateSource": "asset-update"
+    },
+    "singel-184-208.lod1": {
+      "updatedAt": "2026-12-09T21:30:23.074Z",
+      "version": "ac2aebc05a3e805c",
+      "dateSource": "asset-update"
+    },
+    "singel-184-208.lod2": {
+      "updatedAt": "2026-12-09T21:30:23.547Z",
+      "version": "466a60b5d4a48309",
+      "dateSource": "asset-update"
+    },
     "singelkerk": {
       "updatedAt": "2026-12-02T07:24:18.262Z",
       "version": "1568b8adef2c5d3f",
