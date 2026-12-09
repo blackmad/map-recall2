@@ -1,10 +1,10 @@
 /** Lane blocks-lammers-amsteldijk-20261209: Th.J. Lammers' 1921-23 Amsteldijk row (ordekaart 11070), one palette for both
  * parts. The 2025 crops carry a cyan cast (white frames #d5f9f9; the yellow-brown brick between the windows #7c8178 / #8d8a77, the
- * red ground storey #8e796c); hues taken at the frames' white balance and drawn a shade darker, as the other block lanes' in-game
- * frames read light. */
+ * red ground storey #8e796c); hues taken at the frames' white balance. The first in-game frame read the yellow-brown a shade
+ * dark and brown and the red ground storey too bright: brick lifted from #7f6f58, red brick dulled from #85503f. */
 const LAMMERS_TAGS: Readonly<Record<string, SlotTag>> = {
-  brick: {slot: 'brick', measured: '#7f6f58', why: 'the yellow-brown brick of the upper storeys, the bays and the piers'},
-  greyBrick: {slot: 'brick', measured: '#85503f', why: 'the red brick of the ground storey, the stairs and the four-storey corner panden'},
+  brick: {slot: 'brick', measured: '#857659', why: 'the yellow-brown brick of the upper storeys, the bays and the piers'},
+  greyBrick: {slot: 'brick', measured: '#7c4a3c', why: 'the red brick of the ground storey, the stairs and the four-storey corner panden'},
   bronze: {slot: 'brick', measured: '#a04a33', why: 'the toothed red brick frieze under the roof of the stair modules'},
   frame: {slot: 'frame', measured: '#e4e4dc', why: 'the white window and door frames'},
   stone: {slot: 'stucco', measured: '#c9c0a6', why: 'the stone piers, lintels and consoles of the bay modules, the shield-light sills'},

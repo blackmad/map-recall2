@@ -390,40 +390,28 @@
    "checked": true,
    "items": [
     {
-     "id": "courses-w08-168",
+     "id": "stair-w08-168",
      "kind": "other",
-     "where": "storey courses of red brick at every floor of the four-storey corner pand",
+     "where": "Uithoornstraat 2A-4: the brick stair rising to the paired doors, shield lights and side doors, as on the Amsteldijk",
      "approxSizeM": [
-      11.7,
-      0.14
+      4.4,
+      1.2
      ],
      "plan": "modelled",
-     "seenIn": "recording_2025-07-14_08-27-06_02840",
-     "how": "ledgeStrip courses at 2.9, 6.15, 9.45 and 12.5 m on the red corner walls"
+     "how": "moduleE: the stair module without balcony stacks",
+     "seenIn": "recording_2025-07-14_08-27-06_02840"
     },
     {
      "id": "windows-w08-168",
      "kind": "window-shape",
-     "where": "white two-light windows with top lights on four storeys; canted and rounded corner bays",
+     "where": "four white windows with top lights on each of the three upper storeys of the yellow-brown four-storey front",
      "approxSizeM": [
-      1.9,
-      2.1
+      1.4,
+      1.5
      ],
-     "plan": "simplified",
-     "seenIn": "recording_2025-07-14_08-27-06_02840",
-     "how": "zoned rows on the 3.3 m pitch, set in 16 cm; the bays are 3DBAG facets with one light per facet and storey"
-    },
-    {
-     "id": "parapet-w08-168",
-     "kind": "other",
-     "where": "the curved parapet rising over the rounded corner",
-     "approxSizeM": [
-      11.7,
-      0.8
-     ],
-     "plan": "simplified",
-     "seenIn": "recording_2025-07-14_08-27-06_02840",
-     "how": "3DBAG roof edge; the curve over the corner is drawn by the shell facets"
+     "plan": "modelled",
+     "how": "moduleE: set-in lights at 1.4, c-1.1, c+1.1 and len-1.4 m",
+     "seenIn": "recording_2025-07-14_08-27-06_02840"
     }
    ]
   },

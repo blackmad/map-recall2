@@ -876,40 +876,67 @@
    "checked": true,
    "items": [
     {
-     "id": "courses-w21-78",
+     "id": "stair-w21-78",
      "kind": "other",
-     "where": "storey courses of red brick at every floor of the four-storey corner pand",
+     "where": "ground centre: brick stair rising in a stepped pyramid to the paired doors in a recess",
      "approxSizeM": [
-      7.4,
-      0.14
+      4.4,
+      1.2
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-14_05-10-02_00200",
-     "how": "ledgeStrip courses at 2.9, 6.15, 9.45 and 12.5 m on the red corner walls"
+     "how": "moduleA: six stepped red brick slabs, the door pair 0.5 m deep"
     },
     {
-     "id": "windows-w21-78",
+     "id": "shields-w21-78",
      "kind": "window-shape",
-     "where": "white two-light windows with top lights on four storeys; canted and rounded corner bays",
+     "where": "white shield-shaped lights with the house numbers either side of the door recess",
      "approxSizeM": [
-      1.9,
-      2.1
+      0.42,
+      0.95
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-07-14_05-10-02_00200",
-     "how": "zoned rows on the 3.3 m pitch, set in 16 cm; the bays are 3DBAG facets with one light per facet and storey"
+     "how": "moduleA: a framed light 0.42 m wide with a stone sill; the pointed foot is square"
     },
     {
-     "id": "parapet-w21-78",
-     "kind": "other",
-     "where": "the curved parapet rising over the rounded corner",
+     "id": "balconies-w21-78",
+     "kind": "balcony-ironwork",
+     "where": "stacked solid concrete balconies on two corbels at each end of the module, first and second storey",
+     "approxSizeM": [
+      2.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-10-02_00200",
+     "how": "moduleA: concrete parapet slabs 0.75 m out on two corbels each"
+    },
+    {
+     "id": "lamps-w21-78",
+     "kind": "lamp",
+     "where": "small white wall lamps under the frieze over the balcony stacks",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-10-02_00200",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m fittings high on the wall"
+     }
+    },
+    {
+     "id": "fourth-storey-w21-78",
+     "kind": "balcony-ironwork",
+     "where": "Amsteldijk 108 half of the stair module: a fourth storey of windows and a third balcony, no frieze",
      "approxSizeM": [
       7.4,
-      0.8
+      2.0
      ],
-     "plan": "simplified",
-     "seenIn": "recording_2025-07-14_05-10-02_00200",
-     "how": "3DBAG roof edge; the curve over the corner is drawn by the shell facets"
+     "plan": "modelled",
+     "how": "moduleA: S3 row and a third balcony where the wall top is over 12.5 m; frieze and pier left off there",
+     "seenIn": "recording_2025-07-14_05-10-02_00200"
     }
    ]
   },

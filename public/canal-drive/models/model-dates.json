@@ -11782,13 +11782,33 @@
       "dateSource": "asset-update"
     },
     "lammers-amsteldijk-noord": {
-      "updatedAt": "2026-12-09T15:49:10.835Z",
-      "version": "7dd93849b7964d00",
+      "updatedAt": "2026-12-09T16:01:21.779Z",
+      "version": "3e8b1657c932b506",
       "dateSource": "asset-update"
     },
     "lammers-amsteldijk-zuid": {
-      "updatedAt": "2026-12-09T15:50:03.077Z",
-      "version": "8f4fe1b0b4ad1fae",
+      "updatedAt": "2026-12-09T16:01:22.045Z",
+      "version": "e95a9549d763aaf1",
+      "dateSource": "asset-update"
+    },
+    "lammers-amsteldijk-noord.lod1": {
+      "updatedAt": "2026-12-09T16:01:25.680Z",
+      "version": "7563c1c397eda3a8",
+      "dateSource": "asset-update"
+    },
+    "lammers-amsteldijk-noord.lod2": {
+      "updatedAt": "2026-12-09T16:01:27.100Z",
+      "version": "911afea6c4a28519",
+      "dateSource": "asset-update"
+    },
+    "lammers-amsteldijk-zuid.lod1": {
+      "updatedAt": "2026-12-09T16:01:25.738Z",
+      "version": "caa5c4c548dff1bf",
+      "dateSource": "asset-update"
+    },
+    "lammers-amsteldijk-zuid.lod2": {
+      "updatedAt": "2026-12-09T16:01:28.373Z",
+      "version": "0a4ac12bfa956244",
       "dateSource": "asset-update"
     }
   }
