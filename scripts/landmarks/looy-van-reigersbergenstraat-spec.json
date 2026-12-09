@@ -1,0 +1,31 @@
+{
+  "id": "looy-van-reigersbergenstraat",
+  "name": "Van Looy housing, Van Reigersbergenstraat 39-77 (odd)",
+  "heightMetres": 17,
+  "bagYear": 1903,
+  "galleryView": {
+    "theta": -2.0,
+    "phi": 1.05
+  },
+  "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14762 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, J. van Looy 1903), Van Reigersbergenstraat 39-77 (odd) (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 31 panden of the block into scripts/landmarks/looy-van-reigersbergenstraat-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/looy-van-reigersbergenstraat-brief.md and scripts/landmarks/looy-van-reigersbergenstraat-inventory.json.",
+  "materialOverrides": {
+    "brick": "#6c4c43",
+    "ochre": "#c9b07a",
+    "stone": "#a9a69e",
+    "frame": "#e8e8e2",
+    "concrete": "#e4e2da",
+    "slate": "#4a4a4e",
+    "glass": "#3b4448",
+    "bronze": "#2c4a3e",
+    "dark": "#1e1d1c",
+    "greyBrick": "#5a4a44"
+  },
+  "attribution": {
+    "title": "Van Looy housing (J. van Looy, 1903): Van Reigersbergenstraat 39-77 (odd) (10 BAG panden)",
+    "author": "Map Recall",
+    "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four-storey double houses in red-brown brick banded in yellow, segmental-arched windows with yellow and red voussoirs, a grey stone band over the ground storey, portiek doors under transoms, a stepped dakhuis over each stair bay, a dentil frieze under a white gutter; read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+  }
+}

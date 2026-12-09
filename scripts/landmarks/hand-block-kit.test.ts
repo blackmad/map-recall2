@@ -1001,3 +1001,10 @@ test('houseShells across: a gable-fronted saddle, ridge back from the street ove
   // without across the saddle is unchanged (the option is byte-identical when absent)
   assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {depth: 12, eaves: 12, ridge: 15, rear: 6, across: false}}).surfaces, plain.surfaces);
 });
+
+import {ringVoussoirColours} from './hand-block-kit';
+test('ring voussoirs: two colours alternating from each foot, mirrored about the crown', () => {
+  assert.deepEqual(ringVoussoirColours(6, 'y', 'r'), ['y', 'r', 'y', 'y', 'r', 'y']);
+  assert.deepEqual(ringVoussoirColours(8, 'y', 'r'), ['y', 'r', 'y', 'r', 'r', 'y', 'r', 'y']);
+  assert.deepEqual(ringVoussoirColours(1, 'y', 'r'), ['y']);
+});

@@ -22,7 +22,11 @@ export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
   across?: boolean};
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
  * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
-export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col};
+export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col;
+  /** Voussoirs in two colours (lane blocks-looy-reigersbergen-20261209: Van Looy's 1903 Van Houweningenstraat arches, yellow
+   * springers and crown blocks between red-brown ones): the ring's front faces alternate from each foot towards the crown, `c`
+   * at the feet, `alt` next (ringVoussoirColours). Absent: one colour as before. */
+  alt?: Col};
   /** A segmental head (one centre below the apex, the arcs meeting level at the apex) instead of the two-centred point (lane
    * blocks-eldering-dacosta-20261209: Eldering's 1905 Da Costaplein windows under shallow brick arches). Absent: pointed as before. */
   segmental?: boolean;
@@ -232,6 +236,13 @@ export function segmentalArc(w: number, spring: number, apex: number, seg = 6, g
   left[seg][0] = 0;
   return {left, right: left.map(([x, y]) => [-x, y] as P2).reverse()};
 }
+/**
+ * The colours of a ring's `n` voussoirs, left foot to right foot: alternating from each foot towards the crown, `c` at the
+ * feet, so the two halves mirror (an even `n` puts a pair of like blocks at the crown, a keystone pair).
+ */
+export function ringVoussoirColours<C>(n: number, c: C, alt: C): C[] {
+  return Array.from({length: n}, (_, i) => (Math.min(i, n - 1 - i) % 2 === 0 ? c : alt));
+}
 /** Clips a convex polygon in frame coordinates (t, y, o) to t0 <= t <= t1 (Sutherland-Hodgman on t). */
 export function clipToT(pts: [number, number, number][], t0: number, t1: number): [number, number, number][] {
   let out = pts;
@@ -272,7 +283,12 @@ export function pointedHead(b: BuildingTools, F: FR, t: number, w: number, sprin
     const {th, out, c} = head.ring, ext = pointedArc(w, spring, apex, seg, th, head.segmental), extA = [...ext.left, ...ext.right.slice(1)], fr: {pts: [number, number, number][]}[] = [];
     for (let i = 0; i + 1 < arch.length; i++) fr.push({pts: [P(arch[i], out), P(arch[i + 1], out), P(extA[i + 1], out), P(extA[i], out)]});
     const footL: P2[] = [extA[0], arch[0]], footR: P2[] = [arch[arch.length - 1], extA[extA.length - 1]];
-    addPolys(b, F.f, [...fr, ...strip(extA, out, 0, true), ...strip(arch, out, 0.002, false), ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);
+    if (head.ring.alt) {
+      const cols = ringVoussoirColours(fr.length, c, head.ring.alt);
+      addPolys(b, F.f, fr.filter((_, i) => cols[i] === head.ring!.alt), head.ring.alt);
+      addPolys(b, F.f, [...fr.filter((_, i) => cols[i] !== head.ring!.alt), ...strip(extA, out, 0, true), ...strip(arch, out, 0.002, false),
+        ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);
+    } else addPolys(b, F.f, [...fr, ...strip(extA, out, 0, true), ...strip(arch, out, 0.002, false), ...strip(footL, out, 0, false), ...strip(footR, out, 0, false)], c);
   }
 }
 /**
