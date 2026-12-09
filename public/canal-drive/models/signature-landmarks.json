@@ -253173,20 +253173,20 @@
         "depthMetres": 35.28254699707031,
         "depthCoverage": 0.8282288027481294
       },
-      "triangles": 4630,
-      "bytes": 78152,
+      "triangles": 4735,
+      "bytes": 80132,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "65abea2a1f9e6dc2",
+        "sourceHash": "8b0dd07c985eb40a",
         "buildVersion": 2,
-        "bytes": 36192,
-        "triangles": 1492
+        "bytes": 38100,
+        "triangles": 1585
       },
       "lod2": {
-        "sourceHash": "65abea2a1f9e6dc2",
+        "sourceHash": "8b0dd07c985eb40a",
         "buildVersion": 6,
-        "bytes": 19084,
-        "triangles": 773
+        "bytes": 19960,
+        "triangles": 807
       }
     },
     "nieuwe-herengracht-93-143": {
@@ -254763,7 +254763,7 @@
         "min": [
           -19.391294479370117,
           0,
-          -16.11849021911621
+          -16.11831283569336
         ],
         "max": [
           21.942277908325195,
@@ -254784,22 +254784,22 @@
       "extent": {
         "widthMetres": 41.33357238769531,
         "heightMetres": 18.58209228515625,
-        "depthMetres": 27.309362411499023,
-        "depthCoverage": 0.6726443943718972
+        "depthMetres": 27.309185028076172,
+        "depthCoverage": 0.6726400253220731
       },
-      "triangles": 8233,
-      "bytes": 126900,
+      "triangles": 8245,
+      "bytes": 127016,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "53260115ea482caf",
+        "sourceHash": "86592be9a30cee00",
         "buildVersion": 2,
-        "bytes": 53040,
-        "triangles": 2700
+        "bytes": 52792,
+        "triangles": 2701
       },
       "lod2": {
-        "sourceHash": "53260115ea482caf",
+        "sourceHash": "86592be9a30cee00",
         "buildVersion": 6,
-        "bytes": 15820,
+        "bytes": 15888,
         "triangles": 600,
         "cap": 600
       }

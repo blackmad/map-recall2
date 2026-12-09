@@ -51,11 +51,19 @@ const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; r
 const cells = (cols: number[], w: number, ys: [number, number][], o: (row: number) => OpenOpts): Win[] =>
   ys.flatMap((y, r) => cols.map(s => ({s, w, y, o: o(r)})));
 
-/** A white console cornice: frieze band, consoles every `pitch` m, projecting lid. */
-function cornice(b: BuildingTools, F: FR, t0: number, t1: number, y: number, h: number, lid: number, pitch = 0.8) {
-  longBand(b, F, t0, t1, y, y + h * 0.65, 0.1, C.stone);
-  for (let t = t0 + pitch / 2; t < t1 - 0.2; t += pitch) slab(b, F.f, t, y + h * 0.2, 0.14, h * 0.6, lid * 0.75, C.stone, 0.1);
-  longBand(b, F, t0 - 0.04, t1 + 0.04, y + h * 0.82, y + h, lid, C.stone);
+/**
+ * A white console cornice: frieze, consoles every `pitch` m, projecting lid. Every piece reaches 0.2 m behind the front's
+ * mean plane, so a house wall standing a few cm behind it (3DBAG pieces off the run line) still carries it.
+ */
+const SINK = 0.2;
+function bar(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, proj: number, c: Col) {
+  const n = Math.max(1, Math.ceil((t1 - t0) / 12)), step = (t1 - t0) / n;
+  for (let k = 0; k < n; k++) slab(b, F.f, t0 + step * (k + 0.5), y0, step, y1 - y0, proj + SINK, c, -SINK);
+}
+function cornice(b: BuildingTools, F: FR, t0: number, t1: number, y: number, h: number, lid: number, pitch = 0.8, fp = 0.13) {
+  bar(b, F, t0, t1, y, y + h * 0.65, fp, C.stone);
+  for (let t = t0 + pitch / 2; t < t1 - 0.2; t += pitch) slab(b, F.f, t, y + h * 0.2, 0.14, h * 0.6, lid * 0.75, C.stone, 0.13);
+  bar(b, F, t0 - 0.04, t1 + 0.04, y + h * 0.82, y + h, lid, C.stone);
 }
 
 // canal rows (crop metres)
@@ -146,20 +154,20 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
       },
     ],
     extra: (tools, F) => {
-      cornice(tools, F, 0, 5.2, 14.9, 1.3, 0.7);
-      cornice(tools, F, 5.2, 9.2, 12.95, 0.55, 0.55);
+      cornice(tools, F, 0, 5.2, 14.9, 1.2, 0.7);
+      cornice(tools, F, 5.2, 9.2, 12.95, 0.47, 0.55);
       // B's attic hatch: open white shutters either side
-      for (const s of [6.2, 7.6]) slab(tools, F.f, s, 11.85, 0.5, 1.05, 0.06, C.stone, 0.35);
-      cornice(tools, F, 9.2, 13.0, 12.1, 1.4, 0.45, 0.45);
-      cornice(tools, F, 13.2, 16.4, 12.35, 1.15, 0.5);
+      for (const s of [6.2, 7.6]) slab(tools, F.f, s, 11.85, 0.45, 1.05, 0.06 + SINK, C.stone, -SINK);
+      cornice(tools, F, 9.2, 13.0, 12.1, 1.32, 0.45, 0.45);
+      cornice(tools, F, 13.2, 16.4, 12.35, 1.07, 0.5);
       cornice(tools, F, 16.8, 24.6, 15.6, 1.6, 0.6);
       // white door surrounds (B, C bay, D) and C's bay head
       for (const [s, w, y1] of [[8.25, 1.5, 4.5], [15.75, 1.3, 4.85]] as const) {
-        slab(tools, F.f, s - w / 2 + 0.1, 1.0, 0.2, y1 - 1.0, 0.12, C.stone, 0);
-        slab(tools, F.f, s + w / 2 - 0.1, 1.0, 0.2, y1 - 1.0, 0.12, C.stone, 0);
-        slab(tools, F.f, s, y1, w + 0.15, 0.3, 0.18, C.stone, 0);
+        slab(tools, F.f, s - w / 2 + 0.1, 1.0, 0.2, y1 - 1.0, 0.12 + SINK, C.stone, -SINK);
+        slab(tools, F.f, s + w / 2 - 0.1, 1.0, 0.2, y1 - 1.0, 0.12 + SINK, C.stone, -SINK);
+        slab(tools, F.f, s, y1, w + 0.15, 0.3, 0.18 + SINK, C.stone, -SINK);
       }
-      longBand(tools, F, 9.3, 12.9, 4.5, 4.75, 0.15, C.stone);
+      bar(tools, F, 9.3, 12.9, 4.5, 4.75, 0.15, C.stone);
       // D's wrought-iron balconettes under the second and third storeys
       for (const s of [14.1, 15.65]) for (const y of [RD[1][0], RD[2][0]]) {
         slab(tools, F.f, s, y + 0.55, 1.1, 0.04, 0.04, C.rail, 0.22);
@@ -190,7 +198,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     }],
     extra: (tools, F) => {
       longBand(tools, F, 0.2, 7.6, 4.75, 5.1, 0.9, C.awning);
-      cornice(tools, F, 0, 10.3, 15.6, 1.6, 0.6);
+      cornice(tools, F, 0.1, 10.15, 15.6, 1.6, 0.6, 0.7, 0.24);
     },
   };
 
@@ -211,7 +219,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
       ],
     }],
     extra: (tools, F) => {
-      cornice(tools, F, 0, 7.51, 10.9, 2.1, 0.45, 1.25);
+      cornice(tools, F, 0, 7.51, 10.9, 2.02, 0.45, 1.25);
       slab(tools, F.f, 6.0, 4.35, 1.5, 0.45, 0.2, C.stone, 0);
       // round-headed white dormer on the roof behind the cornice
       slab(tools, F.f, 3.6, 13.0, 1.6, 1.6, 0.9, C.stone, -0.6);
@@ -261,8 +269,8 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     ],
     extra: (tools, F) => {
       // the neck-gable house's white cornice at the gable foot; Mario Smartshop's red fascia
-      longBand(tools, F, 0, 4.1, 13.45, 13.75, 0.2, C.stone);
-      longBand(tools, F, 4.3, 6.4, 2.95, 3.6, 0.18, C.awning);
+      bar(tools, F, 0, 4.1, 13.45, 13.75, 0.2, C.stone);
+      bar(tools, F, 4.3, 6.4, 2.95, 3.6, 0.18, C.awning);
       // gable tops over 3DBAG's flat wall tops, read off the 2023 crop: the red neck gable (crop top ~19.5 m, scaled onto the
       // 14.6 m wall) and the two charcoal bell gables, each crowned with a white cornice and arched cap
       neckGable(tools, F.f, {x0: 0.05, x1: 4.05, axis: 2.05, neckHalf: 0.85, shoulderY: 14.6, clawTopY: 16.0, corniceY: 17.5, corniceH: 0.3,
@@ -297,7 +305,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     gridDefaults: {depth: 0.16, edge: 0.07, frame: C.frame},
     // shell parts above the rebuilt fronts (gable tops) take their own house's brick: the neck-gable house and the cafe return
     // red-brown, the bell gables and the rest charcoal
-    wallFor: w => (w.n[1] > 0.9 && ((w.cx > -0.5 && w.cx < 4.0) || w.cx < -8.0) ? C.brick : C.charcoal),
+    wallFor: w => (w.n[1] > 0.9 && w.cz > 6 && ((w.cx > -0.5 && w.cx < 4.0) || w.cx < -8.0) ? C.brick : C.charcoal),
     zoned: zoneForWall,
     plain: isPlain,
   });

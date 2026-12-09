@@ -23,8 +23,9 @@ import source from './herengracht-491-505-footprints.json';
  *    with a door and two windows;
  *  - #501-505 (s 29.52..36.94): red-brown brick, three bays, four storeys over a stone basement (2024 photo).
  * Not seen from any street: the west wall (w03-283, behind #489) and the long east wall (party with #507) stay plain brick;
- * the garden walls keep a plain inferred grid. Roofs: each house its own mansard shell at its 3DBAG eaves (`mansardPerPand`)
- * in place of 3DBAG's 69 roof shards.
+ * the garden walls keep a plain inferred grid. Roofs: #491, #495-497 and #499 each get their own mansard shell at their 3DBAG
+ * eaves (`mansardPerPand`) in place of 3DBAG's roof shards; #501-505's flat roof stays as 3DBAG drew it (a mansard there left
+ * a 44 m open loop over its lower rear walls).
  */
 const C = {
   brick: 'brick',
@@ -71,12 +72,12 @@ export function buildHerengracht491505(_w: number, _d: number, b: BuildingTools)
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
   const pandOf = split.flatMap((l, i) => l.map(() => mg.pands![i]));
   const snapped = snapAcrossPands(split.flat() as never, pandOf) as unknown as Surface[];
-  // one mansard per house at its front eaves (3DBAG front wall tops): 491 16.7, 495-497 18.5, 499 20.2, 501-505 19.9 (flat)
+  // one mansard per house at its front eaves (3DBAG front wall tops): 491 16.7, 495-497 18.5, 499 20.2; 501-505 (flat) keeps 3DBAG's
   const roofs = mansardPerPand(snapped, pandOf, {
-    0: {eaves: 16.7, top: 19.6, depth: 3.0, keepBelow: 3.5},
-    1: {eaves: 18.5, top: 20.4, depth: 2.2, keepBelow: 3.5},
-    2: {eaves: 20.2, top: 22.4, depth: 2.4, keepBelow: 3.5},
-    3: {eaves: 19.9, top: 20.9, depth: 1.4, keepBelow: 3.5},
+    0: {eaves: 16.7, top: 19.6, depth: 3.0},
+    1: {eaves: 18.5, top: 20.4, depth: 2.2},
+    2: {eaves: 20.2, top: 22.4, depth: 2.4},
+
   });
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: weldTJunctions(roofs.surfaces as never) as never};
 
