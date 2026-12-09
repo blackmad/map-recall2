@@ -74,6 +74,18 @@ test('a zone draws its bands and spaces each row evenly along every wall', () =>
   assert.ok((r.perColour.get('glass') ?? 0) > 0);
 });
 
+test('zone wins: absent or empty draws as before; a door is cut first and the row opening it touches is dropped', () => {
+  const plain = recorder(), empty = recorder(), door = recorder();
+  const z = (wins?: import('./hand-block-kit').Win[]): BlockOpts => ({...base(), zoned: () => ({bands: [[99, 'brick']], rows: [{y: [1.5, 3.5], pitch: 3, w: 1.2}], ...(wins ? {wins} : {})})});
+  buildHandBlock(plain.b, z());
+  buildHandBlock(empty.b, z([]));
+  assert.deepEqual(empty.log, plain.log, 'an empty wins list is no wins');
+  // a dark door over the first row opening of every wall (centre 1.5 m on the 6 m walls, 1.5 m on the 12 m walls)
+  buildHandBlock(door.b, z([{s: 1.5, w: 1.0, y: [0.05, 3.0], o: {back: 'dark'}}]));
+  assert.ok((door.perColour.get('dark') ?? 0) > 0, 'the door is drawn');
+  assert.ok((door.perColour.get('glass') ?? 0) < (plain.perColour.get('glass') ?? 0), 'the row window under it is dropped');
+});
+
 // ---- zone row backs and heavier bars (lane hand-blocks-e-20261123) --------------------------------------------------
 const zoneWith = (row: Partial<import('./hand-block-kit').ZoneRow>): BlockOpts =>
   ({...base(), zoned: () => ({bands: [[99, 'brick']], rows: [{y: [1.5, 3.5], pitch: 3, w: 1.2, ...row}]})});
