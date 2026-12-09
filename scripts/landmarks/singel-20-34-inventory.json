@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-20-34",
+ "pand": "0363100012171101",
+ "brief": "scripts/landmarks/singel-20-34-brief.md",
+ "signature": [
+  "sg_corner_mansion_schilddak_5255",
+  "sg_triglyph_attic_and_bals_bend",
+  "sg_red_shutter_house_30",
+  "sg_brouwersgracht_white_pakhuis"
+ ],
+ "walls": [
+  {
+   "tag": "w01-20",
+   "bearing": 20,
+   "lengthM": 29,
+   "centre": [
+    4.8933755,
+    52.378844
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01243",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_brouwersgracht_white_pakhuis",
+     "kind": "relief",
+     "where": "Brouwersgracht 3-5 white plastered double warehouse (s 6.5..21.6)",
+     "approxSizeM": [15.1, 16.6],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01_Sphere_00419",
+     "how": "white plastered trapezoidal double warehouse gable with dark French doors and Juliet railings beside charcoal corner house and warm red-brick neighbour"
+    }
+   ]
+  },
+  {
+   "tag": "w02-212",
+   "bearing": 212,
+   "lengthM": 26.7,
+   "centre": [
+    4.8930345,
+    52.378522
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00913",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_roomolenstraat_alley_return",
+     "kind": "window-shape",
+     "where": "Roomolenstraat SW return (s 7.8..10.6)",
+     "approxSizeM": [2.8, 10.2],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track17_Sphere_00048",
+     "how": "brown-brick alley facade with tall white-framed sash bays"
+    }
+   ]
+  },
+  {
+   "tag": "w03-124",
+   "bearing": 124,
+   "lengthM": 17.6,
+   "centre": [
+    4.8932735,
+    52.3785245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00905",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_red_shutter_house_30",
+     "kind": "relief",
+     "where": "Singel 28-34 & Singel 24-26 red-shutter & halsgevel row (s 0..17.6 + SW)",
+     "approxSizeM": [17.6, 18.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00908",
+     "how": "charcoal and red brick houses with bold red loft shutters, red doorway, white halsgevels, oval fanlight stoops and deep white console cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w04-125",
+   "bearing": 125,
+   "lengthM": 14.8,
+   "centre": [
+    4.893423,
+    52.3786585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00902",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_triglyph_attic_and_bals_bend",
+     "kind": "balcony-ironwork",
+     "where": "Singel bend triglyph attic & wrought-iron Juliet balcony house (s 0..14.8)",
+     "approxSizeM": [14.8, 18.1],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track17_Sphere_00037",
+     "how": "charcoal and brown brick curved canal bend with white triglyph cornice & stone attic crest, curved wrought-iron Juliet railings, stone stoops and deep console cornices"
+    }
+   ]
+  },
+  {
+   "tag": "w05-123",
+   "bearing": 123,
+   "lengthM": 11.5,
+   "centre": [
+    4.8935305,
+    52.3787565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00899",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_corner_mansion_schilddak_5255",
+     "kind": "sculpture",
+     "where": "Singel 20 / Brouwersgracht 3 grand corner mansion (s 0.3..11.2)",
+     "approxSizeM": [11.2, 16.3],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00899",
+     "how": "6-bay charcoal-brick corner mansion under tall hipped roof with cream ashlar souterrain, double stone stoop, carved white doorway surround with globe transom and deep console cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w06-30",
+   "bearing": 30,
+   "lengthM": 9.4,
+   "centre": [
+    4.8929225,
+    52.37874
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00889",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_korsjespoort_red_shutters",
+     "kind": "other",
+     "where": "Brouwersgracht rear corner shuttered wall (w06-30)",
+     "approxSizeM": [9.4, 15.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00889",
+     "how": "charcoal-brick return wall with bold red wooden shutters beside dark sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w07-212",
+   "bearing": 212,
+   "lengthM": 6.4,
+   "centre": [
+    4.8928719,
+    52.3786429
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01016",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_roomolenstraat_shop_step",
+     "kind": "window-shape",
+     "where": "Roomolenstraat 3-5 stepped return (w07-212)",
+     "approxSizeM": [6.4, 15.7],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01016",
+     "how": "warm brick facade with white-framed shop doors and upper sash windows"
+    }
+   ]
+  },
+  {
+   "tag": "w08-302",
+   "bearing": 302,
+   "lengthM": 5.7,
+   "centre": [
+    4.892854,
+    52.37868
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01021",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_roomolenstraat_5_grilles",
+     "kind": "balcony-ironwork",
+     "where": "Roomolenstraat 5 ground twin window with iron grilles (w08-302)",
+     "approxSizeM": [5.7, 3.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01021",
+     "how": "dark brick ground bay with white mullioned twin sash and dark iron window bars beside arched doorway"
+    }
+   ]
+  },
+  {
+   "tag": "w09-302",
+   "bearing": 302,
+   "lengthM": 5.6,
+   "centre": [
+    4.8928899,
+    52.3786064
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01020",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_roomolenstraat_3_twin_mullion",
+     "kind": "window-shape",
+     "where": "Roomolenstraat 3 twin mullioned shopfront (w09-302)",
+     "approxSizeM": [5.6, 14.8],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01020",
+     "how": "warm brown brick facade with white stone mullioned ground windows and white cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w10-212",
+   "bearing": 212,
+   "lengthM": 4.1,
+   "centre": [
+    4.8928505,
+    52.3787115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01016",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sg_roomolenstraat_north_wing",
+     "kind": "window-shape",
+     "where": "Roomolenstraat 5-7 north step (w10-212)",
+     "approxSizeM": [4.1, 12.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01016",
+     "how": "warm brick facade with white lintel band and upper sashes"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

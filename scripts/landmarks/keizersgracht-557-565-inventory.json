@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-557-565",
+ "pand": "0363100012176757",
+ "brief": "scripts/landmarks/keizersgracht-557-565-brief.md",
+ "signature": [
+  "kg557_patrician_stoop_and_coachway",
+  "kg557_twin_stoop_559_561",
+  "kg557_console_puibalk_563",
+  "kg557_bell_and_neck_gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 29.8,
+   "centre": [
+    4.8904174,
+    52.364347
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002970_pano_0008_000045",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg557_patrician_stoop_and_coachway",
+     "kind": "relief",
+     "where": "Keizersgracht 563-567 coachway & 4-bay patrician house (s 18.7..33.5)",
+     "approxSizeM": [14.9, 14.1],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0008_000045",
+     "how": "overbuilt brick carriage passage with wide dark carriage doors in white surround and 3 tiers of slate-blue shutters beside 4-bay patrician house with ornate balustered stone stoop and deep white cornice"
+    },
+    {
+     "id": "kg557_console_puibalk_563",
+     "kind": "relief",
+     "where": "Keizersgracht 563 ground cornice frieze (s 13.6..18.7)",
+     "approxSizeM": [5.1, 16.0],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0008_000045",
+     "how": "white console-bracketed puibalk frieze across ground floor under 3-bay brick upper and sandstone bell gable"
+    },
+    {
+     "id": "kg557_twin_stoop_559_561",
+     "kind": "relief",
+     "where": "Keizersgracht 559-561 paired stone double stoop (s 3.7..13.6)",
+     "approxSizeM": [9.8, 16.4],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0008_000045",
+     "how": "symmetrical stone double stoop with twin souterrain doors and dark iron handrails linking 3-bay brick houses"
+    },
+    {
+     "id": "kg557_bell_and_neck_gables",
+     "kind": "relief",
+     "where": "Keizersgracht 557-563 upper brick gables (s 0..18.7)",
+     "approxSizeM": [18.7, 18.6],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0008_000045",
+     "how": "row of brown-brick bell and neck gables with sandstone scroll trim, central loft windows and hoist beams"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 14.9,
+   "centre": [
+    4.890351,
+    52.3644765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 13.3,
+   "centre": [
+    4.890555,
+    52.364455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-282",
+   "bearing": 282,
+   "lengthM": 13.1,
+   "centre": [
+    4.890224,
+    52.3644335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00391",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg557_west_party_return",
+     "kind": "other",
+     "where": "west return beside Spaces 555 (s 0..13.1)",
+     "approxSizeM": [13.1, 14.5],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00391",
+     "how": "brick side return kept plain where adjoining neighbouring building"
+    }
+   ]
+  },
+  {
+   "tag": "w05-279",
+   "bearing": 279,
+   "lengthM": 6.4,
+   "centre": [
+    4.890657,
+    52.3644705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00387",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg557_east_alley_return",
+     "kind": "window-shape",
+     "where": "east courtyard return of Keizersgracht 565 (s 0..6.4)",
+     "approxSizeM": [6.4, 14.1],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00387",
+     "how": "brown-brick return wall with tall multipane sashes above grey stone plinth"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
