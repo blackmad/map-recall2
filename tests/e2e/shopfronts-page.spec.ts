@@ -28,3 +28,20 @@ test('whats-new Shopfronts button opens the gallery', async ({ page }) => {
   await page.locator('.seg button[data-kind=shopfronts]').click();
   await expect(page).toHaveURL(/shopfronts\.html$/);
 });
+
+type ShopfrontsPage = { ready: boolean; renderThumb(i: number): Promise<string | null> };
+test('cards show the 3D thumb, fall back to the flat one, and renderThumb leaves the preview alone', async ({ page }) => {
+  // No 3D file reachable: every card must still show its flat drawing.
+  await page.route(/\/3d\//, r => r.abort());
+  await page.goto('/canal-drive/shopfronts.html');
+  await page.waitForFunction(() => (window as unknown as { shopfrontsPage: ShopfrontsPage }).shopfrontsPage.ready);
+  const first = page.locator('article img').first();
+  await expect(first).toHaveAttribute('data-fb', /chain-ah\.webp/);
+  await page.waitForFunction(() => { const i = document.querySelector('article img') as HTMLImageElement; return i.complete && i.naturalWidth > 0 && !i.currentSrc.includes('/3d/'); });
+  const png = await page.evaluate(() => (window as unknown as { shopfrontsPage: ShopfrontsPage }).shopfrontsPage.renderThumb(0));
+  expect(png).toMatch(/^data:image\/png;base64,/);
+  const dims = await page.evaluate(async (u: string) => { const i = new Image(); i.src = u; await i.decode(); return [i.width, i.height]; }, png!);
+  expect(dims).toEqual([960, 594]);
+  await page.locator('button[data-preview]').first().click();
+  expect(await page.evaluate(() => { const c = document.getElementById('mcanvas') as HTMLCanvasElement; return c.width !== 960 || c.height !== 594; })).toBe(true);
+});

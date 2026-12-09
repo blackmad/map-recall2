@@ -1,7 +1,7 @@
 // `node --import tsx --test src/canalRecall/shopfrontIndex.test.ts`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildShopfrontIndex, humanise, thumbFile, type ShopTemplateExtract } from './shopfrontIndex.js';
+import { buildShopfrontIndex, humanise, thumb3dUrl, thumbFile, type ShopTemplateExtract } from './shopfrontIndex.js';
 
 const extract: ShopTemplateExtract = {
   templates: ['ah', 'brownBar', 'supermarket', 'bakery'],
@@ -33,9 +33,13 @@ test('example is the pand nearest the centre; brand and logo flags carry through
   assert.equal(by.lidl.logoSource, 'https://example.org/lidl');
   assert.equal(by.lidl.thumb, 'https://x/chain-lidl.webp');
   assert.equal(by.brownBar.thumb, 'https://x/generic-brownBar.webp');
+  assert.equal(by.lidl.thumb3d, 'https://x/3d/chain-lidl.webp');
+  assert.equal(by.brownBar.thumb3d, 'https://x/3d/generic-brownBar.webp');
 });
 test('sorted by pand count, helpers', () => {
   assert.ok(idx.every((e, i) => i === 0 || idx[i - 1].pands >= e.pands));
   assert.equal(humanise('brownBar'), 'Brown bar');
   assert.equal(thumbFile('template', 'bakery'), 'generic-bakery.webp');
+  assert.equal(thumb3dUrl('https://x/ui/shopfronts/generic-bakery.webp'), 'https://x/ui/shopfronts/3d/generic-bakery.webp');
+  assert.equal(thumb3dUrl(null), null);
 });
