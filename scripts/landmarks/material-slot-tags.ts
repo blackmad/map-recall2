@@ -1,3 +1,19 @@
+/** Lane blocks-lammers-amsteldijk-20261209: Th.J. Lammers' 1921-23 Amsteldijk row (ordekaart 11070), one palette for both
+ * parts. The 2025 crops carry a cyan cast (white frames #d5f9f9; the yellow-brown brick between the windows #7c8178 / #8d8a77, the
+ * red ground storey #8e796c); hues taken at the frames' white balance. The first in-game frame read the yellow-brown a shade
+ * dark and brown and the red ground storey too bright: brick lifted from #7f6f58, red brick dulled from #85503f. */
+const LAMMERS_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#857659', why: 'the yellow-brown brick of the upper storeys, the bays and the piers'},
+  greyBrick: {slot: 'brick', measured: '#7c4a3c', why: 'the red brick of the ground storey, the stairs and the four-storey corner panden'},
+  bronze: {slot: 'brick', measured: '#a04a33', why: 'the toothed red brick frieze under the roof of the stair modules'},
+  frame: {slot: 'frame', measured: '#e4e4dc', why: 'the white window and door frames'},
+  stone: {slot: 'stucco', measured: '#c9c0a6', why: 'the stone piers, lintels and consoles of the bay modules, the shield-light sills'},
+  concrete: {slot: 'stucco', measured: '#6f6a60', why: 'the solid concrete balcony parapets and their corbels'},
+  red: {slot: 'door', measured: '#5e3220', why: 'the varnished wooden front doors'},
+  slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'the flat roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2b2a28', why: 'dark details'},
+};
 /** Lane blocks-loogman-amstelkade-20261209: G.A.M. Loogman's 1923 housing round the Amstelkade / Slingerbeekstraat /
  * Churchill-laan / Maasstraat block (ordekaart 11133), one palette for the four parts. The 2025 crops carry a strong cyan cast
  * (Amstelkade w02-347 brick between the windows #7c8489 / #757b7e); the hue is taken off the 2019 crop (w03-258 #5c4d40 /
@@ -1177,6 +1193,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'lammers-amsteldijk-noord': LAMMERS_TAGS,
+  'lammers-amsteldijk-zuid': LAMMERS_TAGS,
   'loogman-amstelkade': LOOGMAN_TAGS,
   'loogman-maasstraat': LOOGMAN_TAGS,
   'loogman-slingerbeekstraat': LOOGMAN_TAGS,

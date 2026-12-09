@@ -1,5 +1,5 @@
 {
-  "toolchain": "078d64108be9cdade572a9c7f5028f5402f246adeec4c2742f23ba8cd3d11430",
+  "toolchain": "f6090f664e46182c849547e07fb6f1f189bf1a39fb4194a51b908144b1e6577a",
   "models": {
     "abn-amro-hoofdkantoor": "4ebc994b8ca494916feceea3e360485f2384e64a0bb0eee2a6c9eeebf8e1c489",
     "academie-theater-dans": "5b358e6a439aeb25b042f6795b0b5655cfa8ea6fa2368df907c8c813e3e55eaa",
@@ -407,6 +407,8 @@
     "kweekschool-machinisten": "961650bd345e1047bfe65dbf48509c4ebe09d7da7a9b83f61aea8d3a801ec30b",
     "kweekschool-zeevaart": "78a0f78a48963008bfd953dad1805aa1a268674db04238d3f2eb56296bb476df",
     "lab111": "95e7d6c82a888b96336308e7655c5b157657235e526cf31a3aacdd04c9e797ac",
+    "lammers-amsteldijk-noord": "365cdf63976d0941f35cda19d7d19eb74134d86eb09d8236b1dd10cfd3030be9",
+    "lammers-amsteldijk-zuid": "539cd42a90a71d58f6ac58df69ef4a7de9ea8df827a41305bb8c604ed1d2e0d8",
     "leidsestraat-1": "3163267582c556990eef0a65d9af4dfdd6a1e7784a72813d724586b4a4835184",
     "leidsestraat-40": "4d609660231c9009e2a8eb211bec44631613140b20e0ab16dcd60e579aa1e976",
     "lekstraat-synagoge": "4ab5b4fbda4ae1fdb91fdacb99b804f47663bcdf7717d79700fa6a64242bb901",

@@ -1,0 +1,1140 @@
+{
+ "schemaVersion": 1,
+ "id": "lammers-amsteldijk-zuid",
+ "pand": "0363100012088622",
+ "brief": "scripts/landmarks/lammers-amsteldijk-zuid-brief.md",
+ "signature": [
+  "stair-w01-78",
+  "balconies-w01-78",
+  "frieze-w01-78",
+  "bays-w12-78"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 14.8,
+   "centre": [
+    4.910047,
+    52.348593
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01980",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w01-78",
+     "kind": "other",
+     "where": "ground centre: brick stair rising in a stepped pyramid to the paired doors in a recess",
+     "approxSizeM": [
+      4.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01980",
+     "how": "moduleA: six stepped red brick slabs, the door pair 0.5 m deep"
+    },
+    {
+     "id": "shields-w01-78",
+     "kind": "window-shape",
+     "where": "white shield-shaped lights with the house numbers either side of the door recess",
+     "approxSizeM": [
+      0.42,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01980",
+     "how": "moduleA: a framed light 0.42 m wide with a stone sill; the pointed foot is square"
+    },
+    {
+     "id": "balconies-w01-78",
+     "kind": "balcony-ironwork",
+     "where": "stacked solid concrete balconies on two corbels at each end of the module, first and second storey",
+     "approxSizeM": [
+      2.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01980",
+     "how": "moduleA: concrete parapet slabs 0.75 m out on two corbels each"
+    },
+    {
+     "id": "frieze-w01-78",
+     "kind": "other",
+     "where": "toothed red brick frieze under the roof line",
+     "approxSizeM": [
+      14.8,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01980",
+     "how": "frieze(): a red band and teeth every ~0.33 m"
+    },
+    {
+     "id": "piers-w01-78",
+     "kind": "tower",
+     "where": "brick piers at the module ends rising over the frieze with blocks on top",
+     "approxSizeM": [
+      0.6,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01980",
+     "how": "moduleA: proud brick piers to 0.75 m over the roof with two blocks"
+    },
+    {
+     "id": "lamps-w01-78",
+     "kind": "lamp",
+     "where": "small white wall lamps under the frieze over the balcony stacks",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_08-27-06_01980",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m fittings high on the wall"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-78",
+   "bearing": 78,
+   "lengthM": 14.8,
+   "centre": [
+    4.910278,
+    52.347971
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02536",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w02-78",
+     "kind": "other",
+     "where": "ground centre: brick stair rising in a stepped pyramid to the paired doors in a recess",
+     "approxSizeM": [
+      4.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02536",
+     "how": "moduleA: six stepped red brick slabs, the door pair 0.5 m deep"
+    },
+    {
+     "id": "shields-w02-78",
+     "kind": "window-shape",
+     "where": "white shield-shaped lights with the house numbers either side of the door recess",
+     "approxSizeM": [
+      0.42,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02536",
+     "how": "moduleA: a framed light 0.42 m wide with a stone sill; the pointed foot is square"
+    },
+    {
+     "id": "balconies-w02-78",
+     "kind": "balcony-ironwork",
+     "where": "stacked solid concrete balconies on two corbels at each end of the module, first and second storey",
+     "approxSizeM": [
+      2.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02536",
+     "how": "moduleA: concrete parapet slabs 0.75 m out on two corbels each"
+    },
+    {
+     "id": "frieze-w02-78",
+     "kind": "other",
+     "where": "toothed red brick frieze under the roof line",
+     "approxSizeM": [
+      14.8,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02536",
+     "how": "frieze(): a red band and teeth every ~0.33 m"
+    },
+    {
+     "id": "piers-w02-78",
+     "kind": "tower",
+     "where": "brick piers at the module ends rising over the frieze with blocks on top",
+     "approxSizeM": [
+      0.6,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02536",
+     "how": "moduleA: proud brick piers to 0.75 m over the roof with two blocks"
+    },
+    {
+     "id": "lamps-w02-78",
+     "kind": "lamp",
+     "where": "small white wall lamps under the frieze over the balcony stacks",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_08-27-06_02536",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m fittings high on the wall"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-258",
+   "bearing": 258,
+   "lengthM": 14.7,
+   "centre": [
+    4.91005,
+    52.3481575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w04-78",
+   "bearing": 78,
+   "lengthM": 14.7,
+   "centre": [
+    4.910201,
+    52.3481785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02531",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w04-78",
+     "kind": "other",
+     "where": "ground centre: brick stair rising in a stepped pyramid to the paired doors in a recess",
+     "approxSizeM": [
+      4.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02531",
+     "how": "moduleA: six stepped red brick slabs, the door pair 0.5 m deep"
+    },
+    {
+     "id": "shields-w04-78",
+     "kind": "window-shape",
+     "where": "white shield-shaped lights with the house numbers either side of the door recess",
+     "approxSizeM": [
+      0.42,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02531",
+     "how": "moduleA: a framed light 0.42 m wide with a stone sill; the pointed foot is square"
+    },
+    {
+     "id": "balconies-w04-78",
+     "kind": "balcony-ironwork",
+     "where": "stacked solid concrete balconies on two corbels at each end of the module, first and second storey",
+     "approxSizeM": [
+      2.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02531",
+     "how": "moduleA: concrete parapet slabs 0.75 m out on two corbels each"
+    },
+    {
+     "id": "frieze-w04-78",
+     "kind": "other",
+     "where": "toothed red brick frieze under the roof line",
+     "approxSizeM": [
+      14.7,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02531",
+     "how": "frieze(): a red band and teeth every ~0.33 m"
+    },
+    {
+     "id": "piers-w04-78",
+     "kind": "tower",
+     "where": "brick piers at the module ends rising over the frieze with blocks on top",
+     "approxSizeM": [
+      0.6,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02531",
+     "how": "moduleA: proud brick piers to 0.75 m over the roof with two blocks"
+    },
+    {
+     "id": "lamps-w04-78",
+     "kind": "lamp",
+     "where": "small white wall lamps under the frieze over the balcony stacks",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_08-27-06_02531",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m fittings high on the wall"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w05-168",
+   "bearing": 168,
+   "lengthM": 13.1,
+   "centre": [
+    4.9102546,
+    52.347823
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02842",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w05-168",
+     "kind": "other",
+     "where": "storey courses of red brick at every floor of the four-storey corner pand",
+     "approxSizeM": [
+      13.1,
+      0.14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02842",
+     "how": "ledgeStrip courses at 2.9, 6.15, 9.45 and 12.5 m on the red corner walls"
+    },
+    {
+     "id": "windows-w05-168",
+     "kind": "window-shape",
+     "where": "white two-light windows with top lights on four storeys; canted and rounded corner bays",
+     "approxSizeM": [
+      1.9,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02842",
+     "how": "zoned rows on the 3.3 m pitch, set in 16 cm; the bays are 3DBAG facets with one light per facet and storey"
+    },
+    {
+     "id": "parapet-w05-168",
+     "kind": "other",
+     "where": "the curved parapet rising over the rounded corner",
+     "approxSizeM": [
+      13.1,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02842",
+     "how": "3DBAG roof edge; the curve over the corner is drawn by the shell facets"
+    }
+   ]
+  },
+  {
+   "tag": "w06-347",
+   "bearing": 347,
+   "lengthM": 12.8,
+   "centre": [
+    4.9099805,
+    52.347907
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w07-348",
+   "bearing": 348,
+   "lengthM": 12.5,
+   "centre": [
+    4.9100345,
+    52.3483735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01979",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "party wall between two panden of the row (their BAG outlines meet off a vertex, so the union keeps it); the crop shows the street front obliquely; drawn plain inside the row"
+  },
+  {
+   "tag": "w08-168",
+   "bearing": 168,
+   "lengthM": 11.7,
+   "centre": [
+    4.910073,
+    52.3478095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02840",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w08-168",
+     "kind": "other",
+     "where": "Uithoornstraat 2A-4: the brick stair rising to the paired doors, shield lights and side doors, as on the Amsteldijk",
+     "approxSizeM": [
+      4.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "how": "moduleE: the stair module without balcony stacks",
+     "seenIn": "recording_2025-07-14_08-27-06_02840"
+    },
+    {
+     "id": "windows-w08-168",
+     "kind": "window-shape",
+     "where": "four white windows with top lights on each of the three upper storeys of the yellow-brown four-storey front",
+     "approxSizeM": [
+      1.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "how": "moduleE: set-in lights at 1.4, c-1.1, c+1.1 and len-1.4 m",
+     "seenIn": "recording_2025-07-14_08-27-06_02840"
+    }
+   ]
+  },
+  {
+   "tag": "w09-168",
+   "bearing": 168,
+   "lengthM": 10.6,
+   "centre": [
+    4.9100485,
+    52.3483755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02531",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [],
+   "note": "party wall between two panden of the row (their BAG outlines meet off a vertex, so the union keeps it); the crop shows the street front obliquely; drawn plain inside the row"
+  },
+  {
+   "tag": "w10-258",
+   "bearing": 258,
+   "lengthM": 9,
+   "centre": [
+    4.9099165,
+    52.3484655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w11-258",
+   "bearing": 258,
+   "lengthM": 8.9,
+   "centre": [
+    4.9100705,
+    52.348051
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w12-78",
+   "bearing": 78,
+   "lengthM": 8.9,
+   "centre": [
+    4.9101815,
+    52.348285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01987",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-w12-78",
+     "kind": "window-shape",
+     "where": "two canted bays through both upper storeys, three lights on the front facet, one on each cheek",
+     "approxSizeM": [
+      2.7,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01987",
+     "how": "cantedBay(): 1.7 m front facet, 0.5 m cheeks at 45 deg, set-in lights with top lights"
+    },
+    {
+     "id": "ground-pairs-w12-78",
+     "kind": "window-shape",
+     "where": "ground window pairs under each bay split by a stone pier, a stone lintel and console",
+     "approxSizeM": [
+      2.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01987",
+     "how": "moduleB: two lights, a stone pier, lintel and console"
+    },
+    {
+     "id": "ribs-w12-78",
+     "kind": "other",
+     "where": "ribbed brick courses under the roof beside and between the bays",
+     "approxSizeM": [
+      0.85,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01987",
+     "how": "moduleB: four proud brick courses"
+    },
+    {
+     "id": "wavy-parapet-w12-78",
+     "kind": "other",
+     "where": "the parapet rising in a curve over each bay and dipping between",
+     "approxSizeM": [
+      8.9,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01987",
+     "how": "the bays and wall run straight to the 3DBAG roof edge; the curve is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w13-78",
+   "bearing": 78,
+   "lengthM": 8.9,
+   "centre": [
+    4.9102584,
+    52.348077
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02534",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-w13-78",
+     "kind": "window-shape",
+     "where": "two canted bays through both upper storeys, three lights on the front facet, one on each cheek",
+     "approxSizeM": [
+      2.7,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02534",
+     "how": "cantedBay(): 1.7 m front facet, 0.5 m cheeks at 45 deg, set-in lights with top lights"
+    },
+    {
+     "id": "ground-pairs-w13-78",
+     "kind": "window-shape",
+     "where": "ground window pairs under each bay split by a stone pier, a stone lintel and console",
+     "approxSizeM": [
+      2.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02534",
+     "how": "moduleB: two lights, a stone pier, lintel and console"
+    },
+    {
+     "id": "ribs-w13-78",
+     "kind": "other",
+     "where": "ribbed brick courses under the roof beside and between the bays",
+     "approxSizeM": [
+      0.85,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02534",
+     "how": "moduleB: four proud brick courses"
+    },
+    {
+     "id": "wavy-parapet-w13-78",
+     "kind": "other",
+     "where": "the parapet rising in a curve over each bay and dipping between",
+     "approxSizeM": [
+      8.9,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02534",
+     "how": "the bays and wall run straight to the 3DBAG roof edge; the curve is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w14-78",
+   "bearing": 78,
+   "lengthM": 8.9,
+   "centre": [
+    4.9101045,
+    52.348492
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01982",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-w14-78",
+     "kind": "window-shape",
+     "where": "two canted bays through both upper storeys, three lights on the front facet, one on each cheek",
+     "approxSizeM": [
+      2.7,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01982",
+     "how": "cantedBay(): 1.7 m front facet, 0.5 m cheeks at 45 deg, set-in lights with top lights"
+    },
+    {
+     "id": "ground-pairs-w14-78",
+     "kind": "window-shape",
+     "where": "ground window pairs under each bay split by a stone pier, a stone lintel and console",
+     "approxSizeM": [
+      2.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01982",
+     "how": "moduleB: two lights, a stone pier, lintel and console"
+    },
+    {
+     "id": "ribs-w14-78",
+     "kind": "other",
+     "where": "ribbed brick courses under the roof beside and between the bays",
+     "approxSizeM": [
+      0.85,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01982",
+     "how": "moduleB: four proud brick courses"
+    },
+    {
+     "id": "wavy-parapet-w14-78",
+     "kind": "other",
+     "where": "the parapet rising in a curve over each bay and dipping between",
+     "approxSizeM": [
+      8.9,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01982",
+     "how": "the bays and wall run straight to the 3DBAG roof edge; the curve is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w15-78",
+   "bearing": 78,
+   "lengthM": 8.3,
+   "centre": [
+    4.9103345,
+    52.3478725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02543",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w15-78",
+     "kind": "other",
+     "where": "storey courses of red brick at every floor of the four-storey corner pand",
+     "approxSizeM": [
+      8.3,
+      0.14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02543",
+     "how": "ledgeStrip courses at 2.9, 6.15, 9.45 and 12.5 m on the red corner walls"
+    },
+    {
+     "id": "windows-w15-78",
+     "kind": "window-shape",
+     "where": "white two-light windows with top lights on four storeys; canted and rounded corner bays",
+     "approxSizeM": [
+      1.9,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02543",
+     "how": "zoned rows on the 3.3 m pitch, set in 16 cm; the bays are 3DBAG facets with one light per facet and storey"
+    },
+    {
+     "id": "parapet-w15-78",
+     "kind": "other",
+     "where": "the curved parapet rising over the rounded corner",
+     "approxSizeM": [
+      8.3,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02543",
+     "how": "3DBAG roof edge; the curve over the corner is drawn by the shell facets"
+    }
+   ]
+  },
+  {
+   "tag": "w16-78",
+   "bearing": 78,
+   "lengthM": 7.4,
+   "centre": [
+    4.910136,
+    52.3483535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01986",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w16-78",
+     "kind": "other",
+     "where": "ground centre: brick stair rising in a stepped pyramid to the paired doors in a recess",
+     "approxSizeM": [
+      4.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01986",
+     "how": "moduleA: six stepped red brick slabs, the door pair 0.5 m deep"
+    },
+    {
+     "id": "shields-w16-78",
+     "kind": "window-shape",
+     "where": "white shield-shaped lights with the house numbers either side of the door recess",
+     "approxSizeM": [
+      0.42,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01986",
+     "how": "moduleA: a framed light 0.42 m wide with a stone sill; the pointed foot is square"
+    },
+    {
+     "id": "balconies-w16-78",
+     "kind": "balcony-ironwork",
+     "where": "stacked solid concrete balconies on two corbels at each end of the module, first and second storey",
+     "approxSizeM": [
+      2.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01986",
+     "how": "moduleA: concrete parapet slabs 0.75 m out on two corbels each"
+    },
+    {
+     "id": "frieze-w16-78",
+     "kind": "other",
+     "where": "toothed red brick frieze under the roof line",
+     "approxSizeM": [
+      7.4,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01986",
+     "how": "frieze(): a red band and teeth every ~0.33 m"
+    },
+    {
+     "id": "piers-w16-78",
+     "kind": "tower",
+     "where": "brick piers at the module ends rising over the frieze with blocks on top",
+     "approxSizeM": [
+      0.6,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01986",
+     "how": "moduleA: proud brick piers to 0.75 m over the roof with two blocks"
+    },
+    {
+     "id": "lamps-w16-78",
+     "kind": "lamp",
+     "where": "small white wall lamps under the frieze over the balcony stacks",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_08-27-06_01986",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m fittings high on the wall"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w17-257",
+   "bearing": 257,
+   "lengthM": 7.3,
+   "centre": [
+    4.909961,
+    52.348397
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w18-257",
+   "bearing": 257,
+   "lengthM": 7.3,
+   "centre": [
+    4.909957,
+    52.348329
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w19-257",
+   "bearing": 257,
+   "lengthM": 7.3,
+   "centre": [
+    4.909849,
+    52.348599
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w20-77",
+   "bearing": 77,
+   "lengthM": 7.3,
+   "centre": [
+    4.910112,
+    52.348418
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01984",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w20-77",
+     "kind": "other",
+     "where": "ground centre: brick stair rising in a stepped pyramid to the paired doors in a recess",
+     "approxSizeM": [
+      4.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01984",
+     "how": "moduleA: six stepped red brick slabs, the door pair 0.5 m deep"
+    },
+    {
+     "id": "shields-w20-77",
+     "kind": "window-shape",
+     "where": "white shield-shaped lights with the house numbers either side of the door recess",
+     "approxSizeM": [
+      0.42,
+      0.95
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01984",
+     "how": "moduleA: a framed light 0.42 m wide with a stone sill; the pointed foot is square"
+    },
+    {
+     "id": "balconies-w20-77",
+     "kind": "balcony-ironwork",
+     "where": "stacked solid concrete balconies on two corbels at each end of the module, first and second storey",
+     "approxSizeM": [
+      2.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01984",
+     "how": "moduleA: concrete parapet slabs 0.75 m out on two corbels each"
+    },
+    {
+     "id": "frieze-w20-77",
+     "kind": "other",
+     "where": "toothed red brick frieze under the roof line",
+     "approxSizeM": [
+      7.3,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01984",
+     "how": "frieze(): a red band and teeth every ~0.33 m"
+    },
+    {
+     "id": "piers-w20-77",
+     "kind": "tower",
+     "where": "brick piers at the module ends rising over the frieze with blocks on top",
+     "approxSizeM": [
+      0.6,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01984",
+     "how": "moduleA: proud brick piers to 0.75 m over the roof with two blocks"
+    },
+    {
+     "id": "lamps-w20-77",
+     "kind": "lamp",
+     "where": "small white wall lamps under the frieze over the balcony stacks",
+     "approxSizeM": [
+      0.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_08-27-06_01984",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.5 m fittings high on the wall"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w21-257",
+   "bearing": 257,
+   "lengthM": 7.3,
+   "centre": [
+    4.9099081,
+    52.3485399
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w22-257",
+   "bearing": 257,
+   "lengthM": 4.7,
+   "centre": [
+    4.910111,
+    52.3479935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w23-258",
+   "bearing": 258,
+   "lengthM": 4.5,
+   "centre": [
+    4.910001,
+    52.348239
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w24-257",
+   "bearing": 257,
+   "lengthM": 4.5,
+   "centre": [
+    4.9098115,
+    52.3486485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w25-78",
+   "bearing": 78,
+   "lengthM": 4.4,
+   "centre": [
+    4.910035,
+    52.3486795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_01978",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-w25-78",
+     "kind": "window-shape",
+     "where": "two canted bays through both upper storeys, three lights on the front facet, one on each cheek",
+     "approxSizeM": [
+      2.7,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01978",
+     "how": "cantedBay(): 1.7 m front facet, 0.5 m cheeks at 45 deg, set-in lights with top lights"
+    },
+    {
+     "id": "ground-pairs-w25-78",
+     "kind": "window-shape",
+     "where": "ground window pairs under each bay split by a stone pier, a stone lintel and console",
+     "approxSizeM": [
+      2.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01978",
+     "how": "moduleB: two lights, a stone pier, lintel and console"
+    },
+    {
+     "id": "ribs-w25-78",
+     "kind": "other",
+     "where": "ribbed brick courses under the roof beside and between the bays",
+     "approxSizeM": [
+      0.85,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_01978",
+     "how": "moduleB: four proud brick courses"
+    },
+    {
+     "id": "wavy-parapet-w25-78",
+     "kind": "other",
+     "where": "the parapet rising in a curve over each bay and dipping between",
+     "approxSizeM": [
+      4.4,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_01978",
+     "how": "the bays and wall run straight to the 3DBAG roof edge; the curve is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w26-258",
+   "bearing": 258,
+   "lengthM": 4.4,
+   "centre": [
+    4.909958,
+    52.3482745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w27-168",
+   "bearing": 168,
+   "lengthM": 4.2,
+   "centre": [
+    4.909963,
+    52.347782
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_08-27-06_02838",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w27-168",
+     "kind": "other",
+     "where": "storey courses of red brick at every floor of the four-storey corner pand",
+     "approxSizeM": [
+      4.2,
+      0.14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_08-27-06_02838",
+     "how": "ledgeStrip courses at 2.9, 6.15, 9.45 and 12.5 m on the red corner walls"
+    },
+    {
+     "id": "windows-w27-168",
+     "kind": "window-shape",
+     "where": "white two-light windows with top lights on four storeys; canted and rounded corner bays",
+     "approxSizeM": [
+      1.9,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02838",
+     "how": "zoned rows on the 3.3 m pitch, set in 16 cm; the bays are 3DBAG facets with one light per facet and storey"
+    },
+    {
+     "id": "parapet-w27-168",
+     "kind": "other",
+     "where": "the curved parapet rising over the rounded corner",
+     "approxSizeM": [
+      4.2,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-14_08-27-06_02838",
+     "how": "3DBAG roof edge; the curve over the corner is drawn by the shell facets"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten, nummeraanduidingen)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 11070)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Gemeentelijk monument 222244",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/",
+   "licence": "CC0"
+  }
+ ]
+}
