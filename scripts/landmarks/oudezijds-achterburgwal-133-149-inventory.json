@@ -1,0 +1,326 @@
+{
+ "schemaVersion": 1,
+ "id": "oudezijds-achterburgwal-133-149",
+ "pand": "0363100012171237",
+ "brief": "scripts/landmarks/oudezijds-achterburgwal-133-149-brief.md",
+ "signature": [
+  "o139-crest",
+  "o135-neck-gable",
+  "o143-neck-gable",
+  "o145-speklagen",
+  "ohz-pediment",
+  "o137-console-frieze"
+ ],
+ "walls": [
+  {
+   "tag": "w02-303",
+   "bearing": 303,
+   "lengthM": 61.9,
+   "centre": [
+    4.8975566,
+    52.3716896
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002862_pano_0005_000049",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "o133-cornice-dormer",
+     "kind": "crest",
+     "where": "#133 (rm 39): white frieze with four consoles under the cornice, slate mansard with a pedimented dormer and finial",
+     "approxSizeM": [
+      4.6,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000042",
+     "how": "frieze band, console blocks, cornice band; the dormer as a slate box with its light, a white triangular pediment, a finial rod and ball"
+    },
+    {
+     "id": "o133-hoods-keystones",
+     "kind": "window-shape",
+     "where": "#133: white hoods over the door and two shop windows, white keystone blocks over every window",
+     "approxSizeM": [
+      4.6,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000042"
+    },
+    {
+     "id": "o135-neck-gable",
+     "kind": "other",
+     "where": "#135 (rm 40): ingezwenkte halsgevel with a segmental crown and the gable light",
+     "approxSizeM": [
+      4.2,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000042",
+     "how": "neck-gable kit: near-black claws with white edges from the party lines, segmental crown, the light"
+    },
+    {
+     "id": "o135-pui",
+     "kind": "other",
+     "where": "#135: white puilijst over the pui (window, door with transom up its stoop, souterrain door)",
+     "approxSizeM": [
+      4.2,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000042"
+    },
+    {
+     "id": "o137-door-surround",
+     "kind": "other",
+     "where": "#137 (rm 41): arched door in a hardstone surround with a carved crest, over the double stoop",
+     "approxSizeM": [
+      2.5,
+      6.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000044",
+     "how": "stone pilasters and lintel, a low arched block for the carved crest, the stoop as one stone block; the ten-baluster railings not drawn"
+    },
+    {
+     "id": "o137-console-frieze",
+     "kind": "crest",
+     "where": "#137: white frieze with six carved consoles and the cornice (rechte lijst met consoles)",
+     "approxSizeM": [
+      12.7,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000044",
+     "how": "frieze band, six console blocks, cornice band; the carving not drawn"
+    },
+    {
+     "id": "o137-shutters",
+     "kind": "other",
+     "where": "#137: dark red shutters beside the top storey windows of the two end bays",
+     "approxSizeM": [
+      0.6,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01619"
+    },
+    {
+     "id": "o139-crest",
+     "kind": "crest",
+     "where": "#139 (rm 42): rijk gebeeldhouwde cirkelvormig verhoogde zandstenen lijst: the white cornice with a raised semicircular crest and carved field",
+     "approxSizeM": [
+      4.5,
+      2.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000046",
+     "how": "cornice band and a half-disc solid for the crest, a proud inner half-disc for the carved field"
+    },
+    {
+     "id": "o139-stucco-pui",
+     "kind": "other",
+     "where": "#139: white stucco ground floor and mezzanine with the door up its stoop",
+     "approxSizeM": [
+      4.5,
+      7.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000046"
+    },
+    {
+     "id": "o143-neck-gable",
+     "kind": "other",
+     "where": "#143 (rm 43): ingezwenkte halsgevel with white edges, vases on the shoulders, a segmental crown with an ornament",
+     "approxSizeM": [
+      4.6,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000049",
+     "how": "neck-gable kit with white trim, a block and ball for each shoulder vase, a block for the crown ornament, the gable light"
+    },
+    {
+     "id": "o145-speklagen",
+     "kind": "other",
+     "where": "#145 (gm 210040, Wennink 1886): white bands, white quoins and jamb blocks, white-and-red voussoirs over every window",
+     "approxSizeM": [
+      4.1,
+      12.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000049"
+    },
+    {
+     "id": "o145-gable",
+     "kind": "crest",
+     "where": "#145: gable with sloped white copings, a flat top and three ball finials; an iron ornament on it",
+     "approxSizeM": [
+      4.1,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000049",
+     "how": "orange brick trapezium solid, white sloped copings and top, three balls; the iron ornament and the relief arches in the gable not drawn"
+    },
+    {
+     "id": "o145-shop",
+     "kind": "sign",
+     "where": "#145: barber shop under a lettered fascia, barber poles",
+     "approxSizeM": [
+      4.0,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000049",
+     "how": "stone pilasters, the fascia as a plain dark board; lettering and poles not drawn"
+    },
+    {
+     "id": "o147-dentil-cornice",
+     "kind": "crest",
+     "where": "#147 (rm 44): rechte klossenlijst: white fascia, a dentil row and the block cornice",
+     "approxSizeM": [
+      4.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01625"
+    },
+    {
+     "id": "o149-door-surround",
+     "kind": "other",
+     "where": "#149 (rm 45): white door surround with door and snijraam over the stoop",
+     "approxSizeM": [
+      1.8,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000051"
+    },
+    {
+     "id": "o149-cornice",
+     "kind": "crest",
+     "where": "#149: deep plain white cornice (rechte lijst XIXa)",
+     "approxSizeM": [
+      4.9,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000051"
+    },
+    {
+     "id": "ohz-pediment",
+     "kind": "crest",
+     "where": "#149A-C / Oude Hoogstraat 1 (rm 1999): the fronton over the three right bays with a figure in its field",
+     "approxSizeM": [
+      4.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000052",
+     "how": "white triangular pediment with a cream field and a block for the figure"
+    },
+    {
+     "id": "ohz-frieze-festoons",
+     "kind": "relief",
+     "where": "#149A-C: frieze with festoons and carved ornaments, consoles under the cornice",
+     "approxSizeM": [
+      9.6,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0005_000052",
+     "how": "frieze band, two swags as thin arched solids under the pediment, two console blocks, cornice band"
+    },
+    {
+     "id": "ohz-shopfront",
+     "kind": "other",
+     "where": "#149A-C: dark grey shopfront with four lights and two doors under its fascia",
+     "approxSizeM": [
+      9.6,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002862_pano_0005_000052"
+    },
+    {
+     "id": "o147-hoist-beams",
+     "kind": "other",
+     "where": "hoist beams on the roofs of #147 and #149",
+     "approxSizeM": [
+      0.3,
+      1.0
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002862_pano_0005_000051",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin beams above the cornices, not legible at gallery size"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w01-203",
+   "bearing": 203,
+   "lengthM": 14.2,
+   "centre": [
+    4.8975,
+    52.3713
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002031_pano_0001_001770",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "ohz-arched-shop",
+     "kind": "window-shape",
+     "where": "Oude Hoogstraat side: four round-arched shop lights and a wider shop part under one fascia",
+     "approxSizeM": [
+      14.2,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002031_pano_0001_001770"
+    },
+    {
+     "id": "ohz-blind-windows",
+     "kind": "window-shape",
+     "where": "Oude Hoogstraat side: two columns of blind windows beside a real window column on two storeys",
+     "approxSizeM": [
+      6.0,
+      7.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002031_pano_0001_001770"
+    },
+    {
+     "id": "ohz-pilasters",
+     "kind": "other",
+     "where": "Oude Hoogstraat side: pilastered three-bay part under the same cornice (omlopende lijst)",
+     "approxSizeM": [
+      5.6,
+      9.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002031_pano_0001_001770",
+     "how": "two cream pilaster strips, the shared cornice bands"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister (RCE) and municipal monument register",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/",
+   "licence": "CC0"
+  }
+ ]
+}

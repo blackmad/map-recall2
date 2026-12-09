@@ -156,6 +156,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'brouwersgracht-158-160': 500,
   // Brouwersgracht 122-134 (2026-12-09): seven canal houses on one front
   'brouwersgracht-122-134': 400,
+  // Oudezijds Achterburgwal 133-149 (2026-12-09): nine canal houses and the corner's street side; the fleet lod2 average sits at
+  // its 14 KB budget
+  'oudezijds-achterburgwal-133-149': 400,
   // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
   // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
   'herengracht-174-184': 500, 'raadhuisstraat-38-50': 480,
