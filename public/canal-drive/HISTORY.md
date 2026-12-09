@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Monument ensembles, round 1: Kloveniersburgwal 39–55 (2026-12-09)
+
+- **Programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure; the canal-ring boundary from 2026-12-08 is lifted. Baseline 15.9 % of 12,420 monument pands in a bespoke model.
+- **kloveniersburgwal-39-45** (K39 / Nieuwe Hoogstraat 2 corner shop-house 1892, K41, K43, K45, Nieuwe Hoogstraat 2A; rijksmonuments 2980–2982, 1995, gemeentelijk 211053) and **kloveniersburgwal-47-55** (K47 "vierraamsgevel" with stone ground storey and entablature, K49 with frieze and crest, K51 neck gable (not a monument, closes the row), K53 white stucco with arched openings and a pediment with oculi, K55 point gable with red shutters): every front laid out from January leaf-off panoramas and a 2023 frontal view across the canal, house order checked against BAG addresses, register text read per house, one roof per house via `houseShells`. Per-id lod2 caps of 500 keep the fleet lod2 average under its 14 KB budget. Before these the stretch drew as an empty lot in game.
+- **Checks:** tsc, test:landmark-kits, test:landmark-lod, check:manual-landmarks 803, check:window-stickers 820, check:landmark-lods, check:osm-under-models, test:building-taxonomy, modelOverlap, covers rebuilt, check:covers, check:stale-installs.
+
 ## Round 41: Roodenburgh's Surinameplein, De Jong's De Lairessestraat row (2026-12-09)
 
 - **roodenburgh-surinameplein / -surinamestraat** (14 + 5 pands), ordekaart 15202, J.R. Roodenburgh 1927 (the southern five BAG-dated 1930 and 1956): the curved Surinameplein front at Hoofdweg 2–8 and Surinameplein 8–24, with the five-storey corner tower over pavement arches, a continuous balcony over a ground storey banded in cream courses, piers under stepped stone corbels, a white dormer per window column, canted oriels and four-door groups; the Surinamestraat piece with the 1956 flat block, shops between stone-capped piers and Baarsjesweg 310–312's oriels. No kit change.
