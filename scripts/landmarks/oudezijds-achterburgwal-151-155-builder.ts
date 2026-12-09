@@ -145,9 +145,9 @@ function stepGable(b: BuildingTools, F: FR, cx: number, base: number, steps: [nu
 }
 /** Neo-Renaissance dressings round a window: stone jamb blocks at three heights, three lintel blocks, a sill */
 function dressings(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number) {
-  for (const sgn of [-1, 1]) for (const y of [y0 + 0.05, (y0 + y1) / 2 - 0.11, y1 - 0.3]) slab(b, F.f, s + sgn * (w / 2 + 0.1), y, 0.22, 0.22, 0.04, C.stone, 0);
-  for (const t of [-w / 3, 0, w / 3]) slab(b, F.f, s + t, y1 + 0.05, 0.24, 0.26, 0.04, C.stone, 0);
-  slab(b, F.f, s, y0 - 0.12, w + 0.3, 0.12, 0.08, C.stone, 0);
+  for (const sgn of [-1, 1]) for (const y of [y0 + 0.05, (y0 + y1) / 2 - 0.11, y1 - 0.3]) slab(b, F.f, s + sgn * (w / 2 + 0.13), y, 0.22, 0.22, 0.09, C.stone, 0);
+  for (const t of [-w / 3, 0, w / 3]) slab(b, F.f, s + t, y1 + 0.05, 0.24, 0.26, 0.09, C.stone, 0);
+  slab(b, F.f, s, y0 - 0.12, w + 0.3, 0.12, 0.13, C.stone, 0);
 }
 
 export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: BuildingTools) {
@@ -257,7 +257,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
       dressings(tools, F, mO2.s(5.6), 1.05, mO2.y(2.9), mO2.y(4.5));
       for (const s of [6.55, 7.55]) slab(tools, F.f, mO2.s(s), 0.05, 0.2, mO2.y(4.55) - 0.05, 0.05, C.stone, 0);
       slab(tools, F.f, mO2.s(7.08), mO2.y(4.55), 1.25, 0.25, 0.06, C.stone, 0);
-      for (let y = 5.2; y < 14.6; y += 0.7) slab(tools, F.f, 0.2 + ((Math.round(y / 0.7) % 2) ? 0.06 : 0), y, ((Math.round(y / 0.7) % 2) ? 0.5 : 0.38), 0.24, 0.04, C.stone, 0);
+      for (let y = 5.2; y < 14.6; y += 0.7) slab(tools, F.f, 0.2 + ((Math.round(y / 0.7) % 2) ? 0.06 : 0), y, ((Math.round(y / 0.7) % 2) ? 0.5 : 0.38), 0.24, 0.1, C.stone, 0);
       longBand(tools, F, mO2.s(3.9), 8.17, mO2.y(15.15), mO2.y(15.42), 0.22, C.stone);
       // OH 2: the stepped cross gable over the corner travee, its light, the lion's block; the cross roof behind it
       const gc = mO2.s(2.46), gb = 14.9;
@@ -271,15 +271,15 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
       const pil = [8.2, 9.8, 11.9, 13.74, 15.6, 17.7, 19.56, 21.38, 23.42, 24.55];
       for (const s0 of pil) {
         const s = s0 < 13.8 ? m151.s(s0) : s0 < 19.5 ? m153.s(s0) : m155.s(s0);
-        const y0 = s0 > 13.8 && s0 < 19.5 ? m153.y(6.35) : 0.05;
+        const y0 = s0 >= 13.7 && s0 <= 19.6 ? m153.y(6.35) : 0.05;
         slab(tools, F.f, Math.min(25.1, Math.max(8.32, s)), y0, 0.3, m153.y(16.45) - y0, 0.05, C.lisenen, 0);
       }
-      for (const s of [13.85, 15.6, 17.75, 19.45]) slab(tools, F.f, Math.min(19.5, m153.s(s)), 0.05, 0.32, m153.y(6.0) - 0.05, 0.08, C.stone, 0);
+      for (const s of [13.85, 15.6, 17.75, 19.45]) slab(tools, F.f, Math.min(19.5, m153.s(s)), 0.05, 0.32, m153.y(6.0) - 0.05, 0.13, C.stone, 0);
       longBand(tools, F, 13.95, 19.64, m153.y(3.1), m153.y(3.6), 0.08, C.stone);
       longBand(tools, F, 13.95, 19.64, m153.y(6.0), m153.y(6.35), 0.18, C.stone);
       longBand(tools, F, 19.64, 25.26, m155.y(6.2), m155.y(6.35), 0.06, C.stone);
       slab(tools, F.f, m153.s(16.64), m153.y(0.8), m153.w(2.4), 0.3, 0.06, C.stone, 0);
-      poly(tools, F.f, 0, 0, [[8.17, m151.y(13.1)], [8.6, m151.y(13.3)], [8.95, m151.y(14.2)], [9.2, m151.y(15.6)], [9.25, m151.y(16.9)], [8.17, m151.y(16.9)]], 0.18, C.stone, 0);
+      poly(tools, F.f, 0, 0, [[8.17, m151.y(13.1)], [8.6, m151.y(13.3)], [8.95, m151.y(14.2)], [9.2, m151.y(15.6)], [9.25, m151.y(16.8)], [8.17, m151.y(16.8)]], 0.18, C.stone, 0);
       // pediments over each house's middle column on the top storey
       for (const [m, s] of [[m151, 10.86], [m153, 16.64], [m155, 22.4]] as [CropMap, number][]) {
         const c = m.s(s), y = m.y(14.45);
@@ -395,7 +395,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
       longBand(tools, F, 24.15, 29.18, 4.25, 4.85, 0.1, C.stone);
       longBand(tools, F, 24.15, 29.18, 5.2, 5.32, 0.08, C.stone);
       for (const s of [25.18, 26.68, 28.18]) for (const [y0, y1] of [[5.33, 7.5], [8.5, 10.67], [11.83, 14.0]]) dressings(tools, F, s, 1.23, y0, y1);
-      for (let y = 5.2; y < 14.6; y += 0.7) slab(tools, F.f, 28.98 - ((Math.round(y / 0.7) % 2) ? 0.06 : 0), y, ((Math.round(y / 0.7) % 2) ? 0.5 : 0.38), 0.24, 0.04, C.stone, 0);
+      for (let y = 5.2; y < 14.6; y += 0.7) slab(tools, F.f, 28.98 - ((Math.round(y / 0.7) % 2) ? 0.06 : 0), y, ((Math.round(y / 0.7) % 2) ? 0.5 : 0.38), 0.24, 0.1, C.stone, 0);
       stepGable(tools, F, 26.67, 14.9, [[2.5, 15.75], [1.9, 16.7], [1.35, 17.7], [0.8, 18.65], [0.4, 19.85]], 0.45, -0.35, C.oh2,
         OH2_LIGHTS.map(([s, w, y0, y1]) => rect(s, w, y0, y1)));
       slab(tools, F.f, 26.67, 19.97, 0.42, 1.15, 0.4, C.plinth, -0.3);
