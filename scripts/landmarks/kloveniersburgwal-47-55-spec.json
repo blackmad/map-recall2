@@ -1,0 +1,14 @@
+{
+ "id": "kloveniersburgwal-47-55",
+ "name": "Kloveniersburgwal 47-55",
+ "heightMetres": 19,
+ "galleryView": {"yawDeg": 300, "pitchDeg": 14},
+ "bagYear": 1605,
+ "surveyedSource": "BAG pand 0363100012178304 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "pand 0363100012178304 Kloveniersburgwal 49; 0363100012171561 Kloveniersburgwal 47, Onkelboerensteeg 2/2A; 0363100012171452 Kloveniersburgwal 51A-B; 0363100012171451 Kloveniersburgwal 53; 0363100012178226 Kloveniersburgwal 55 (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 387862 (K47), 2983 (K49), 2985 (K53), 2986 (K55); K51 is not a monument"
+ },
+ "materialOverrides": {"brick": "#664c42", "greyBrick": "#56403a", "red": "#6e4a3e", "white": "#e9e6de", "blue": "#62605e", "stone": "#ebe7dc", "concrete": "#a9a49b", "frame": "#e8e4d8", "dark": "#232629", "ochre": "#6b3f28", "bronze": "#8a2f2a", "slate": "#4b4d50", "copper": "#8a4838"},
+ "attribution": {"title": "Kloveniersburgwal 47-55", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 387862, 2983, 2985, 2986"}
+}

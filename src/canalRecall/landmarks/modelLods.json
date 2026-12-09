@@ -10119,15 +10119,29 @@
   }
  },
  "kloveniersburgwal-39-45": {
-  "sourceHash": "30afadd4ffe44026",
+  "sourceHash": "7e30374f825a3a83",
   "buildVersion": 2,
   "bytes": 50572,
   "triangles": 2328,
   "lod2": {
-   "sourceHash": "30afadd4ffe44026",
+   "sourceHash": "7e30374f825a3a83",
    "buildVersion": 6,
-   "bytes": 21740,
-   "triangles": 799
+   "bytes": 15548,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "kloveniersburgwal-47-55": {
+  "sourceHash": "92fdad868a8f4f6d",
+  "buildVersion": 2,
+  "bytes": 50584,
+  "triangles": 2374,
+  "lod2": {
+   "sourceHash": "92fdad868a8f4f6d",
+   "buildVersion": 6,
+   "bytes": 15996,
+   "triangles": 500,
+   "cap": 500
   }
  }
 }

@@ -150,6 +150,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
   'stuyt-israelskade': 700, 'stuyt-hilligaert-noord': 700, 'stuyt-israelskade-noord': 700, 'stuyt-hilligaert-zuid': 700,
+  // Kloveniersburgwal canal ensembles (2026-12-09): five pands each, ~22 KB at the default cap
+  'kloveniersburgwal-39-45': 500, 'kloveniersburgwal-47-55': 500,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

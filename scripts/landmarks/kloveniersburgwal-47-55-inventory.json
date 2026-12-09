@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-47-55",
+ "pand": "0363100012171561",
+ "brief": "scripts/landmarks/kloveniersburgwal-47-55-brief.md",
+ "signature": [
+  "k53-pediment",
+  "k53-arched-windows",
+  "k51-neck-gable",
+  "k47-entablature",
+  "k55-point-gable",
+  "k49-crest"
+ ],
+ "walls": [
+  {
+   "tag": "w01-199",
+   "bearing": 199,
+   "lengthM": 36.9,
+   "centre": [
+    4.8989395,
+    52.3704785
+   ],
+   "evidence": "inferred",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-22",
+   "bearing": 22,
+   "lengthM": 33.4,
+   "centre": [
+    4.899041,
+    52.3706125
+   ],
+   "evidence": "inferred",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-301",
+   "bearing": 301,
+   "lengthM": 17.5,
+   "centre": [
+    4.898748,
+    52.3706
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002987_pano_0001_000108",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "k53-pediment",
+     "kind": "other",
+     "where": "Kloveniersburgwal 53: white stucco front crowned by a raised triangular pediment with three oculi and an obelisk (register 2985)",
+     "approxSizeM": [
+      9.1,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "how": "attic slab, triangular pediment solid, three stone rings with dark centres, obelisk block and point; the ranken and korenschoven reliefs in the oculi not drawn"
+    },
+    {
+     "id": "k53-arched-windows",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 53: round-arched ground openings (the double entrance on the left over the stoop) and second-floor windows, square first and third floors, dentil sill courses",
+     "approxSizeM": [
+      9.1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "how": "arched openings (segmental head through the springing), dentil slabs along the sill courses"
+    },
+    {
+     "id": "k47-entablature",
+     "kind": "other",
+     "where": "Kloveniersburgwal 47: white entablature over four window bays with four attic grilles and triglyph brackets (register 387862: rechte lijst met trigliefen)",
+     "approxSizeM": [
+      11.55,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "how": "longBands, four grilled attic lights, five bracket slabs"
+    },
+    {
+     "id": "k47-stone-ground",
+     "kind": "other",
+     "where": "Kloveniersburgwal 47: pale stone ground storey with five tall windows between piers and the brown door under a mullioned light",
+     "approxSizeM": [
+      11.55,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "how": "stone band colour, openings read off the crop"
+    },
+    {
+     "id": "k49-crest",
+     "kind": "other",
+     "where": "Kloveniersburgwal 49: white frieze with three attic lights, the middle round-headed, under a raised crest",
+     "approxSizeM": [
+      5.3,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "how": "frieze band, three lights, half-disc head, crest slab and low pediment; the scroll carving reduced to the outline"
+    },
+    {
+     "id": "k51-neck-gable",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 51: red-brown neck gable with white claws and a light in the neck, three small lights at its foot",
+     "approxSizeM": [
+      6.8,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "how": "neckGable (segment crown) from 14.35 m, claw slabs, neck and foot lights"
+    },
+    {
+     "id": "k55-point-gable",
+     "kind": "window-shape",
+     "where": "Kloveniersburgwal 55: grey-brown straight point gable with white edges, two gable windows with red shutters, white plaques between the second-floor windows",
+     "approxSizeM": [
+      6.3,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_03025",
+     "how": "houseShells across saddle (front wall to the apex), white edge quads, shutter slabs, plaque slabs"
+    },
+    {
+     "id": "k-lamps",
+     "kind": "lamp",
+     "where": "street lamps and bracket lamp in front of K53",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002987_pano_0001_000108",
+     "skip": {
+      "reason": "too-small",
+      "note": "bracket lamp under 0.5 m; the street lamp is street furniture, not the facade"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 2985 (Kloveniersburgwal 53)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/2985",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 387862 (Kloveniersburgwal 47)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/387862",
+   "licence": "CC0"
+  }
+ ]
+}
