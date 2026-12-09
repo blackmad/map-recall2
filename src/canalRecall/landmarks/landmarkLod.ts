@@ -172,6 +172,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'singel-20-34': 290,
   // monument ensembles merged together (2026-12-09) put the fleet lod2 average over 14 KB; the two heaviest new ones
   'brouwersgracht-48-56': 450,
+  // Van Gendt's 159 with 160-161 (lane mon-ph-voc-20261209): 22.5 KB at the automatic 875 put the set's average over 14 KB
+  'prins-hendrikkade-159-161': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

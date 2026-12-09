@@ -256702,6 +256702,569 @@
   }
  },
  {
+  "id": "prins-hendrikkade-176",
+  "name": "Prins Hendrikkade 176 (VOC warehouses)",
+  "modelUrl": "./models/prins-hendrikkade-176.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012181611"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91005211,
+    52.37153618
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.6,
+   "widthMetres": 44.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.91005211,
+    52.37153618
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012181611 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14,
+  "galleryView": {
+   "yawDeg": 30,
+   "pitchDeg": 14
+  },
+  "bagYear": 1600,
+  "materialOverrides": {
+   "brick": "#5b4a42",
+   "red": "#7c3f31",
+   "stone": "#d9d5ca",
+   "frame": "#e6e3da",
+   "dark": "#24282b",
+   "green": "#2a3431",
+   "slate": "#45474a",
+   "copper": "#9a4a30",
+   "concrete": "#d6d2c6",
+   "greyBrick": "#2e3235"
+  },
+  "attribution": {
+   "title": "Prins Hendrikkade 176 (VOC warehouses)",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); PDOK orthophoto (CC BY 4.0); rijksmonument 4204"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9102436,
+      52.3714956
+     ],
+     [
+      4.910247,
+      52.3714939
+     ],
+     [
+      4.9104,
+      52.3715938
+     ],
+     [
+      4.9101102,
+      52.371699
+     ],
+     [
+      4.910057,
+      52.3717193
+     ],
+     [
+      4.9097454,
+      52.3714825
+     ],
+     [
+      4.9098095,
+      52.3714477
+     ],
+     [
+      4.9098777,
+      52.3714078
+     ],
+     [
+      4.9099317,
+      52.3714483
+     ],
+     [
+      4.9100991,
+      52.3715739
+     ],
+     [
+      4.9102436,
+      52.3714956
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "prins-hendrikkade-159-161",
+  "name": "Prins Hendrikkade 159-161",
+  "modelUrl": "./models/prins-hendrikkade-159-161.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012571678",
+   "NL.IMBAG.Pand.0363100012186000",
+   "NL.IMBAG.Pand.0363100012181289"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90847858,
+    52.37206155
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 45.4,
+   "widthMetres": 47
+  },
+  "surveyed": {
+   "anchor": [
+    4.90847858,
+    52.37206155
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012571678 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20,
+  "galleryView": {
+   "yawDeg": 30,
+   "pitchDeg": 14
+  },
+  "bagYear": 1902,
+  "materialOverrides": {
+   "brick": "#4e3b36",
+   "red": "#6b4234",
+   "pink": "#7d4c3d",
+   "concrete": "#8e8b85",
+   "blue": "#a3a29c",
+   "ochre": "#b6ab97",
+   "stone": "#e6e3da",
+   "frame": "#e8e5dc",
+   "dark": "#22262a",
+   "slate": "#4b4d50",
+   "copper": "#8a4838",
+   "greyBrick": "#55575a"
+  },
+  "attribution": {
+   "title": "Prins Hendrikkade 159-161",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 518429, 4189, 4190"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9083211,
+       52.3720238
+      ],
+      [
+       4.9084687,
+       52.371945
+      ],
+      [
+       4.9085085,
+       52.3719906
+      ],
+      [
+       4.9084654,
+       52.3720051
+      ],
+      [
+       4.9084762,
+       52.3720174
+      ],
+      [
+       4.9084944,
+       52.3720113
+      ],
+      [
+       4.9085044,
+       52.3720227
+      ],
+      [
+       4.9085292,
+       52.3720143
+      ],
+      [
+       4.9085569,
+       52.372046
+      ],
+      [
+       4.9086845,
+       52.3721921
+      ],
+      [
+       4.9086021,
+       52.3722196
+      ],
+      [
+       4.9085163,
+       52.3721598
+      ],
+      [
+       4.9084418,
+       52.3721078
+      ],
+      [
+       4.9084242,
+       52.3720955
+      ],
+      [
+       4.9083978,
+       52.3720771
+      ],
+      [
+       4.9083792,
+       52.3720641
+      ],
+      [
+       4.908365,
+       52.3720542
+      ],
+      [
+       4.9083211,
+       52.3720238
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9084105,
+       52.3718584
+      ],
+      [
+       4.9085496,
+       52.3718115
+      ],
+      [
+       4.9086314,
+       52.3719051
+      ],
+      [
+       4.9085824,
+       52.3719216
+      ],
+      [
+       4.9086533,
+       52.3720029
+      ],
+      [
+       4.9086496,
+       52.3720041
+      ],
+      [
+       4.9086568,
+       52.3720124
+      ],
+      [
+       4.9086996,
+       52.3719979
+      ],
+      [
+       4.9086744,
+       52.3719691
+      ],
+      [
+       4.9086967,
+       52.3719616
+      ],
+      [
+       4.9086993,
+       52.3719645
+      ],
+      [
+       4.9088469,
+       52.3721374
+      ],
+      [
+       4.9088136,
+       52.3721486
+      ],
+      [
+       4.9087905,
+       52.3721564
+      ],
+      [
+       4.9087311,
+       52.3721764
+      ],
+      [
+       4.908717,
+       52.3721812
+      ],
+      [
+       4.9086845,
+       52.3721921
+      ],
+      [
+       4.9085569,
+       52.372046
+      ],
+      [
+       4.9086238,
+       52.3720235
+      ],
+      [
+       4.9086166,
+       52.3720152
+      ],
+      [
+       4.9086123,
+       52.3720167
+      ],
+      [
+       4.9085413,
+       52.3719355
+      ],
+      [
+       4.9084923,
+       52.371952
+      ],
+      [
+       4.9084105,
+       52.3718584
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9090099,
+       52.3720815
+      ],
+      [
+       4.9088469,
+       52.3721374
+      ],
+      [
+       4.9086993,
+       52.3719645
+      ],
+      [
+       4.9088605,
+       52.3719128
+      ],
+      [
+       4.9090099,
+       52.3720815
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "rapenburg-41-51",
+  "name": "Rapenburg 41 and 51",
+  "modelUrl": "./models/rapenburg-41-51.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012181218",
+   "NL.IMBAG.Pand.0363100012170625"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90861058,
+    52.37149222
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 42.2,
+   "widthMetres": 47
+  },
+  "surveyed": {
+   "anchor": [
+    4.90861058,
+    52.37149222
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012181218 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14,
+  "galleryView": {
+   "yawDeg": 220,
+   "pitchDeg": 14
+  },
+  "bagYear": 1913,
+  "materialOverrides": {
+   "brick": "#58403a",
+   "greyBrick": "#3d302d",
+   "ochre": "#cdbf9f",
+   "pink": "#c9d3d6",
+   "blue": "#3f4b5e",
+   "stone": "#e8e5dc",
+   "frame": "#e8e5dc",
+   "dark": "#22262a",
+   "slate": "#4b4d50"
+  },
+  "attribution": {
+   "title": "Rapenburg 41 and 51",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 4786; gemeentelijk monument 212038 (data.amsterdam.nl)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.9086944,
+       52.3715171
+      ],
+      [
+       4.9086835,
+       52.3715231
+      ],
+      [
+       4.9087166,
+       52.3715454
+      ],
+      [
+       4.9086887,
+       52.3715601
+      ],
+      [
+       4.9086496,
+       52.3715337
+      ],
+      [
+       4.9085679,
+       52.3714785
+      ],
+      [
+       4.9085577,
+       52.3714839
+      ],
+      [
+       4.9084439,
+       52.3714071
+      ],
+      [
+       4.9084931,
+       52.3713812
+      ],
+      [
+       4.9086944,
+       52.3715171
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.9091243,
+       52.371443
+      ],
+      [
+       4.9090712,
+       52.3714665
+      ],
+      [
+       4.9090691,
+       52.3714648
+      ],
+      [
+       4.9090474,
+       52.3714749
+      ],
+      [
+       4.9090287,
+       52.371462
+      ],
+      [
+       4.908987,
+       52.3714844
+      ],
+      [
+       4.9089408,
+       52.3714536
+      ],
+      [
+       4.9088788,
+       52.3714123
+      ],
+      [
+       4.9088365,
+       52.3713841
+      ],
+      [
+       4.9086824,
+       52.3712813
+      ],
+      [
+       4.9088732,
+       52.3711816
+      ],
+      [
+       4.9088755,
+       52.371183
+      ],
+      [
+       4.9088743,
+       52.3711838
+      ],
+      [
+       4.9088806,
+       52.3711881
+      ],
+      [
+       4.9088818,
+       52.3711874
+      ],
+      [
+       4.9088809,
+       52.3711868
+      ],
+      [
+       4.9088833,
+       52.3711856
+      ],
+      [
+       4.9090006,
+       52.3712685
+      ],
+      [
+       4.9089994,
+       52.3712693
+      ],
+      [
+       4.909002,
+       52.3712711
+      ],
+      [
+       4.9089185,
+       52.3713147
+      ],
+      [
+       4.9089507,
+       52.3713378
+      ],
+      [
+       4.9089662,
+       52.3713297
+      ],
+      [
+       4.909133,
+       52.3714392
+      ],
+      [
+       4.9091243,
+       52.371443
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
   "id": "brouwersgracht-122-134",
   "name": "Brouwersgracht 122-134",
   "modelUrl": "./models/brouwersgracht-122-134.glb",

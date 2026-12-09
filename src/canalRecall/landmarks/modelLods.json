@@ -10301,5 +10301,42 @@
    "triangles": 297,
    "cap": 290
   }
+ },
+ "prins-hendrikkade-176": {
+  "sourceHash": "230eb004032ef248",
+  "buildVersion": 2,
+  "bytes": 34828,
+  "triangles": 1336,
+  "lod2": {
+   "sourceHash": "230eb004032ef248",
+   "buildVersion": 6,
+   "bytes": 12744,
+   "triangles": 454
+  }
+ },
+ "prins-hendrikkade-159-161": {
+  "sourceHash": "dd6cb40ecedb76a8",
+  "buildVersion": 2,
+  "bytes": 44456,
+  "triangles": 1882,
+  "lod2": {
+   "sourceHash": "dd6cb40ecedb76a8",
+   "buildVersion": 6,
+   "bytes": 14248,
+   "triangles": 419,
+   "cap": 420
+  }
+ },
+ "rapenburg-41-51": {
+  "sourceHash": "617a481023da02fc",
+  "buildVersion": 2,
+  "bytes": 27144,
+  "triangles": 897,
+  "lod2": {
+   "sourceHash": "617a481023da02fc",
+   "buildVersion": 6,
+   "bytes": 10068,
+   "triangles": 281
+  }
  }
 }

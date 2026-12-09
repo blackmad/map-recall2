@@ -1,5 +1,5 @@
 {
-  "toolchain": "d3b90fe7b6124a4de061b632e52f71f6e117266dae9508cffdf43a113fdd7a2f",
+  "toolchain": "299870ed69fac53f5630458ddc4f167cffc774b6105a3d54ca8a824cfb7fb97a",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -587,8 +587,10 @@
     "port-van-cleve": "936b1cea9365bfe9266b45df1987d243f8612daa3d92ca084b8ebc2330ff955c",
     "portuguese-synagogue": "d8977d45992f5088e79f0e22bb06381682a3f62cb89176e14334d8bedae11ee2",
     "posthoornkerk": "e355f6d0346f6e7ce567af2475262b71f2278412463f133bd0f4d1920a27e768",
+    "prins-hendrikkade-159-161": "1db93b837194602c4ff9fe4ffbfa0b426d7506399c005015ecac7bac084baf07",
     "prins-hendrikkade-162-170": "725fffe2ec843b9f009c0deb732b4aa2733ad50a5b401eec612f6c75fe43845a",
     "prins-hendrikkade-171-175": "96088f9272da71f2f92481b58e05eef3f802fbfb47ba69ae333c0e5f378b77a9",
+    "prins-hendrikkade-176": "61ea7e09cfa65af0a2e63c40c9f59063a8662d004d3056215bee973a802cea56",
     "prinsengracht-808": "7452a8aa694eb36eef2ecd8b880e7fd43efe86ae8aa56d866ee54cf811ce920f",
     "pulitzer-amsterdam": "cfe64de8a3e820beb57bf184723b8c84991c533abcb2100f43f10e646b914b6b",
     "q-factory": "a6c427510035f5b49ecca2f2505e880ee417873bfce0865effa4679434fc7d29",
@@ -597,6 +599,7 @@
     "raadhuisstraat-galerij": "dd3802a6bcadba668eb6f395be781797b526b516dd21177e48c702e07b9fd02d",
     "radion": "92ce93da518514616431ef385f05ecde038bf56ad85726ffdff1752d1101d1ae",
     "rai-amsterdam": "e08627d1ccc09a60725a3a0a822d1737a4347a3fbe33e4bc002a78f47dc9e87d",
+    "rapenburg-41-51": "aef4f8a6b9f4cf0bdb386c63f5b676c147d954cb1ed763643a3b1bdd34d35fcd",
     "rapenburgerstraat-220": "df895d7aeab2027cd4bd0df022f6a5616c58f67c0c1378cdb9240163e42bf21e",
     "rapenburgerstraat-4": "9d4421eca8dc22936f935e07fece5797e6edbeea531efdabd6bc3b7f52963715",
     "rasphuispoort": "48a0ff06ef7b87af9ece1f1b0895a8ce0cf0dfa28d963c691500b0e47ab83791",

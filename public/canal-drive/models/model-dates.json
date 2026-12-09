@@ -12070,6 +12070,51 @@
       "updatedAt": "2026-12-09T20:58:03.729Z",
       "version": "f495cc871ae34b81",
       "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-159-161": {
+      "updatedAt": "2026-12-09T20:23:42.601Z",
+      "version": "dd6cb40ecedb76a8",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-159-161.lod1": {
+      "updatedAt": "2026-12-09T20:23:57.207Z",
+      "version": "3a5f296337e2b488",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-159-161.lod2": {
+      "updatedAt": "2026-12-09T20:24:12.442Z",
+      "version": "f36978d9dcc22ffa",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-176": {
+      "updatedAt": "2026-12-09T20:23:19.645Z",
+      "version": "230eb004032ef248",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-176.lod1": {
+      "updatedAt": "2026-12-09T20:23:57.178Z",
+      "version": "c4e35d377789154d",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-176.lod2": {
+      "updatedAt": "2026-12-09T20:23:57.789Z",
+      "version": "4aacc97454210482",
+      "dateSource": "asset-update"
+    },
+    "rapenburg-41-51": {
+      "updatedAt": "2026-12-09T20:22:30.756Z",
+      "version": "617a481023da02fc",
+      "dateSource": "asset-update"
+    },
+    "rapenburg-41-51.lod1": {
+      "updatedAt": "2026-12-09T20:23:57.240Z",
+      "version": "5160a2cbb22cff90",
+      "dateSource": "asset-update"
+    },
+    "rapenburg-41-51.lod2": {
+      "updatedAt": "2026-12-09T20:23:58.485Z",
+      "version": "c956a561f03a4318",
+      "dateSource": "asset-update"
     }
   }
 }

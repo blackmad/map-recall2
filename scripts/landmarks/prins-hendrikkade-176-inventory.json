@@ -1,0 +1,177 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-176",
+ "pand": "0363100012181611",
+ "brief": "scripts/landmarks/prins-hendrikkade-176-brief.md",
+ "signature": [
+  "voc-trapezium-gables",
+  "voc-windkasten",
+  "voc-loading-columns",
+  "voc-arched-two-lights",
+  "voc-gateway"
+ ],
+ "walls": [
+  {
+   "tag": "w01-309",
+   "bearing": 309,
+   "lengthM": 33.9,
+   "centre": [
+    4.909904,
+    52.3716025
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "the north-west side over the low rear lots of 171-175: no frontal view (only a 39-degree oblique from the quay); drawn plain"
+  },
+  {
+   "tag": "w02-31",
+   "bearing": 31,
+   "lengthM": 27.2,
+   "centre": [
+    4.9102315,
+    52.3716585
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track08_Sphere_00237",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "voc-trapezium-gables",
+     "kind": "other",
+     "where": "two trapezium gables over the double warehouses, flat tops at 13.25 m with stone copings (register: trapeziumgevels)",
+     "approxSizeM": [
+      27.2,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "how": "houseShells across with a 3 m run per side, coping strips along the slopes and tops"
+    },
+    {
+     "id": "voc-windkasten",
+     "kind": "canopy",
+     "where": "four hoist hoods (windkasten) on brackets above the loading columns, 10-12 m (register: vier windkasten)",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "how": "two brackets, a dark back, a stone cap and a finial per hood"
+    },
+    {
+     "id": "voc-loading-columns",
+     "kind": "window-shape",
+     "where": "four loading columns in pale stone surrounds with six stacked lights and a door under a canopy",
+     "approxSizeM": [
+      1.8,
+      9.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "how": "stacked openings, stone jambs and transoms, door canopy slab"
+    },
+    {
+     "id": "voc-arched-two-lights",
+     "kind": "window-shape",
+     "where": "rows of two-lights with dark shutters, the first floor under segmental arches with big pale blocks (register: op de 1e verdieping onder bogen met grote blokken)",
+     "approxSizeM": [
+      1.9,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "how": "openings, shutter slabs, red segmental band with three stone blocks"
+    },
+    {
+     "id": "voc-oculi",
+     "kind": "window-shape",
+     "where": "an oculus in each gable at 9.2 m",
+     "approxSizeM": [
+      0.7,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "how": "stone ring and dark disc"
+    },
+    {
+     "id": "voc-gateway",
+     "kind": "other",
+     "where": "the gateway with banded pilasters, cornice and pediment between 175 and 176 (register: poortje met pilasters en fronton, midden XVII)",
+     "approxSizeM": [
+      3.6,
+      5.1
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00235",
+     "how": "pilasters with bands, dark gate, segmental head, cornice, triangular pediment with an inner field and a boss"
+    },
+    {
+     "id": "voc-wall-anchors",
+     "kind": "other",
+     "where": "iron wall anchors in the gables",
+     "approxSizeM": [
+      0.1,
+      1.0
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm bars, not legible from the street at gallery scale"
+     }
+    },
+    {
+     "id": "voc-shop-signs",
+     "kind": "sign",
+     "where": "the pawnshop and second-hand shop fascias and the ONE boards in the ground storey",
+     "approxSizeM": [
+      2.0,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00237",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant signs and estate boards"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-133",
+   "bearing": 133,
+   "lengthM": 15.2,
+   "centre": [
+    4.9103265,
+    52.371546
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_00934",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "the south-east side stands against the modern neighbour (the panorama shows its concrete wall): plain"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 4204",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4204",
+   "licence": "CC0"
+  },
+  {
+   "name": "PDOK orthophoto (roof tiles)",
+   "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
