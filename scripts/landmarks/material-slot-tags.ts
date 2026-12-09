@@ -162,6 +162,22 @@ const LOOY_TAGS: Readonly<Record<string, SlotTag>> = {
   bronze: {slot: 'door', measured: '#2c4a3e', why: 'the dark green portiek doors and bell panels'},
   dark: {slot: 'paint', measured: '#1e1d1c', why: 'the iron gates of the gateway'},
 };
+/** Lane blocks-roodenburgh-surinameplein-20261209: J.R. Roodenburgh's 1927 Surinameplein / Hoofdweg housing (ordekaart 15202), one
+ * palette for the curved row and the southern block.
+ * Brick read off the 2025 crops between the windows: w01-269 #5a3627 / #5e382a (overcast), its 2024 alternate #694b36 /
+ * #6f513d, w03-256 #68534d (sunlit, blue cast), the corner tower w14-269 #5a4949; drawn as the warm red-brown between. */
+const ROODENBURGH_SURINAME_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6c4436', why: 'the red brick of the fronts, piers, balcony parapet and towers (w01-269 #5e382a, alt #694b36)'},
+  greyBrick: {slot: 'brick', measured: '#4f3a33', why: 'the dark brick plinth course of the ground storey'},
+  ochre: {slot: 'stone', measured: '#c8bfae', why: 'palette name only: the cream courses banding the ground storey'},
+  stone: {slot: 'stone', measured: '#a7a59d', why: 'the grey stone corbel blocks, parapet coping and tower ledges'},
+  frame: {slot: 'frame', measured: '#e8e8e2', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#e4e2da', why: 'palette name only: the white balcony slab, boxed eaves, dormers and lozenges'},
+  slate: {slot: 'roofTile', measured: '#45413f', why: 'palette name only: the dark grey pantiles of the mansards (w01-269 #3f403f)'},
+  glass: {slot: 'glass', why: 'window glass'},
+  bronze: {slot: 'door', measured: '#6e2e26', why: 'palette name only: the red-brown front doors'},
+  dark: {slot: 'paint', measured: '#1e1d1c', why: 'the dark depth of the pavement arches and the portiek'},
+};
 /** Lane blocks-roodenburgh-shackleton-20261209: J.R. Roodenburgh's 1925-26 Vespuccistraat row (ordekaart 14963), one palette
  * for both halves. Brick read off the overcast 2025 crops between the windows: zuid w06-255 #86645d / #846053, zuid w01-255
  * #815b4a, noord w04-255 #8f6454; drawn a shade under the diffuse reading as the other block lanes (their in-game frames read light). */
@@ -1262,6 +1278,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'eldering-dacostaplein-zuidoost': ELDERING_TAGS,
   'eldering-dacostastraat-6-8': ELDERING_TAGS,
   'roodenburgh-vespuccistraat-noord': ROODENBURGH_VESPUCCI_TAGS,
+  'roodenburgh-surinameplein': ROODENBURGH_SURINAME_TAGS,
+  'roodenburgh-surinamestraat': ROODENBURGH_SURINAME_TAGS,
   'vdmey-hoofdweg-zuid': VDMEY_TAGS,
   'vdmey-hoofdweg-noord': VDMEY_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,

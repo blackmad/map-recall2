@@ -1,0 +1,436 @@
+{
+ "schemaVersion": 1,
+ "id": "roodenburgh-surinamestraat",
+ "pand": "0363100012108846",
+ "brief": "scripts/landmarks/roodenburgh-surinamestraat-brief.md",
+ "signature": [
+  "oriels-w03-117",
+  "ladders-w03-117",
+  "piers-w02-207",
+  "balconies-w02-207",
+  "plein-end-w07-276"
+ ],
+ "walls": [
+  {
+   "tag": "w01-207",
+   "bearing": 207,
+   "lengthM": 35.6,
+   "centre": [
+    4.854494,
+    52.358322
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_13-02-15_01326",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "piers-w01-207",
+     "kind": "other",
+     "where": "the Surinamestraat row: brick piers between the shops rising to grey stone caps at 7.4 m",
+     "approxSizeM": [
+      0.6,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_13-02-15_01326",
+     "how": "0.6 m brick pier 14 cm proud, a two-step stone cap (straatTrim)"
+    },
+    {
+     "id": "balconies-w01-207",
+     "kind": "other",
+     "where": "a brick box balcony on a white slab under every first-floor window",
+     "approxSizeM": [
+      2.9,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_13-02-15_01326",
+     "how": "white slab 1.0 m out, brick front and cheeks to 5.4 m, stone coping (straatTrim)"
+    },
+    {
+     "id": "shops-w01-207",
+     "kind": "other",
+     "where": "shop windows between the piers with dark fascia signs",
+     "approxSizeM": [
+      3.0,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_13-02-15_01326",
+     "how": "glazed openings 0.25 m deep with a transom; the signs are not drawn (temporary)"
+    },
+    {
+     "id": "railing-w01-207",
+     "kind": "balcony-ironwork",
+     "where": "a steel railing along the top floor on a white slab under the white eaves",
+     "approxSizeM": [
+      30,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_13-02-15_01326",
+     "how": "railing with bars every 0.25 m on a white slab at 10.9 m (railing)"
+    }
+   ]
+  },
+  {
+   "tag": "w02-207",
+   "bearing": 207,
+   "lengthM": 31.6,
+   "centre": [
+    4.854172,
+    52.358215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00049",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "piers-w02-207",
+     "kind": "other",
+     "where": "the Surinamestraat row: brick piers between the shops rising to grey stone caps at 7.4 m",
+     "approxSizeM": [
+      0.6,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00049",
+     "how": "0.6 m brick pier 14 cm proud, a two-step stone cap (straatTrim)"
+    },
+    {
+     "id": "balconies-w02-207",
+     "kind": "other",
+     "where": "a brick box balcony on a white slab under every first-floor window",
+     "approxSizeM": [
+      2.9,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00049",
+     "how": "white slab 1.0 m out, brick front and cheeks to 5.4 m, stone coping (straatTrim)"
+    },
+    {
+     "id": "shops-w02-207",
+     "kind": "other",
+     "where": "shop windows between the piers with dark fascia signs",
+     "approxSizeM": [
+      3.0,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_05-16-46_00049",
+     "how": "glazed openings 0.25 m deep with a transom; the signs are not drawn (temporary)"
+    },
+    {
+     "id": "railing-w02-207",
+     "kind": "balcony-ironwork",
+     "where": "a steel railing along the top floor on a white slab under the white eaves",
+     "approxSizeM": [
+      30,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00049",
+     "how": "railing with bars every 0.25 m on a white slab at 10.9 m (railing)"
+    },
+    {
+     "id": "flatblock-w02-207",
+     "kind": "other",
+     "where": "the five-storey flat-roofed block at the plein corner (BAG 1956): window pairs over a shop",
+     "approxSizeM": [
+      7.5,
+      17.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00049",
+     "how": "two 1.3 m two-light windows per storey, a shop window, a stone band"
+    }
+   ]
+  },
+  {
+   "tag": "w03-117",
+   "bearing": 117,
+   "lengthM": 26,
+   "centre": [
+    4.854813,
+    52.3583555
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00885",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "oriels-w03-117",
+     "kind": "window-shape",
+     "where": "Baarsjesweg 310-312: canted three-storey oriels at both ends",
+     "approxSizeM": [
+      3.0,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "how": "cantedBayOn 3.0 m base, 2.1 m front, 0.6 m out, a window per facet and storey"
+    },
+    {
+     "id": "portieken-w03-117",
+     "kind": "window-shape",
+     "where": "two round-arched portieken with brick rings and banded stone jambs",
+     "approxSizeM": [
+      2.0,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "how": "segmental-headed openings 1.0 m deep with a brick ring; stone courses on the ground piers"
+    },
+    {
+     "id": "ladders-w03-117",
+     "kind": "other",
+     "where": "ladder strips of proud brick courses over each portiek from 4.5 to 12 m",
+     "approxSizeM": [
+      0.4,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "how": "0.2 m courses 12 cm proud every 0.4 m (baarsTrim)"
+    },
+    {
+     "id": "attic-w03-117",
+     "kind": "window-shape",
+     "where": "a row of small square attic lights under the parapet",
+     "approxSizeM": [
+      0.45,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "how": "nine 0.45 m lights at 14.3 m"
+    },
+    {
+     "id": "parapet-w03-117",
+     "kind": "other",
+     "where": "the toothed parapet: brick headers under a stone cap",
+     "approxSizeM": [
+      26,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "how": "headers every 0.3 m under a stone coping (baarsTrim)"
+    },
+    {
+     "id": "windowgroups-w03-117",
+     "kind": "window-shape",
+     "where": "window groups of four and two lights on three storeys over the shop windows",
+     "approxSizeM": [
+      2.7,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "how": "kit openings from the crop columns"
+    },
+    {
+     "id": "flagrods-w03-117",
+     "kind": "other",
+     "where": "four iron flag-pole brackets on the parapet",
+     "approxSizeM": [
+      0.1,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_10_01_05_29_50_00885",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin iron rods"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-27",
+   "bearing": 27,
+   "lengthM": 20.6,
+   "centre": [
+    4.8543615,
+    52.3583375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-26",
+   "bearing": 26,
+   "lengthM": 18.8,
+   "centre": [
+    4.8544475,
+    52.358433
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-117",
+   "bearing": 117,
+   "lengthM": 17.9,
+   "centre": [
+    4.8544385,
+    52.358224
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00889",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-w06-117",
+     "kind": "other",
+     "where": "the rounded corner over the tobacco shop",
+     "approxSizeM": [
+      8,
+      15
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_01_05_29_50_00889",
+     "how": "3DBAG facets with a shop window and a wide window per storey; the shop sign is not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w07-276",
+   "bearing": 276,
+   "lengthM": 11.5,
+   "centre": [
+    4.854004,
+    52.3583695
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_09_51_00587",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "plein-end-w07-276",
+     "kind": "other",
+     "where": "the plein end: the curve's module (balcony, banded ground storey, corbelled piers, eaves, dormers)",
+     "approxSizeM": [
+      11.5,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_10_09_51_00587",
+     "how": "the row kind of the curved row"
+    }
+   ]
+  },
+  {
+   "tag": "w08-297",
+   "bearing": 297,
+   "lengthM": 8.7,
+   "centre": [
+    4.8546734,
+    52.358445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-296",
+   "bearing": 296,
+   "lengthM": 8.1,
+   "centre": [
+    4.854633,
+    52.3583735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-75",
+   "bearing": 75,
+   "lengthM": 6.1,
+   "centre": [
+    4.8545839,
+    52.3583708
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00883",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "portiek-w10-75",
+     "kind": "window-shape",
+     "where": "Baarsjesweg 310: round-arched portiek with banded stone jambs on the north return",
+     "approxSizeM": [
+      2,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_10_01_05_29_50_00883",
+     "how": "kit inferred grid on the return wall"
+    }
+   ]
+  },
+  {
+   "tag": "w11-296",
+   "bearing": 296,
+   "lengthM": 5,
+   "centre": [
+    4.85398,
+    52.358298
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00277",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "flatblock-side-w11-296",
+     "kind": "other",
+     "where": "the five-storey flat block's plein side: window pairs over the shop",
+     "approxSizeM": [
+      3.7,
+      17.4
+     ],
+     "plan": "simplified",
+     "how": "kit inferred grid",
+     "seenIn": "2025_10_01_05_29_50_00277"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (verblijfsobjecten, panden)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (Gemeente Amsterdam open geodata)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

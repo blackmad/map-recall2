@@ -1,5 +1,5 @@
 {
-  "toolchain": "89a00d3aa2ca7ab01d20ff7e43613b55fd77f25d14b960b1cc86fe02b3b0a247",
+  "toolchain": "a3cf824e5b99f977591a142dfa753debb63612f93a844deb884239f155a868c2",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -607,6 +607,8 @@
     "roode-leeuw-damrak": "7258be579463a0a5907e613cc98a3a290017ffba440e02c65f9f84417f731ec2",
     "roodenburgh-legmeerstraat-oost": "86198f89950b41d9e71dc590b3560c9774ad47801ebdacc98f3c5ccfd84c6f0c",
     "roodenburgh-legmeerstraat-west": "e9299efeefcf4d8a182ee2b579cabd3584ac32bff2529e3d6825423d4f240498",
+    "roodenburgh-surinameplein": "494f4b6a10c11cb7dadd3de5f20c8e1db62d4b73578c2b74033c7f6442c67412",
+    "roodenburgh-surinamestraat": "cd0319dc90ecc288f94721f4fa7a08333bcd8e7db28e872ca6d391fbf4cae9f8",
     "roodenburgh-vespuccistraat-noord": "4d90db1573796d3f988bb9dd461ba98fbc70d7c2f03a4bf13d33b487e129be9d",
     "roodenburgh-vespuccistraat-zuid": "25eaea63aadad6f4e053346f64ef4c1ef741ebf1cc713e4785d5dfdc87d04de4",
     "room-mate-aitana": "93be2ace57458b0d97ea26e7ce2c816c95ef35929ea55f4afa34588b098a8b85",

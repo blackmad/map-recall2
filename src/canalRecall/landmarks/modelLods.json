@@ -10066,5 +10066,30 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "roodenburgh-surinameplein": {
+  "sourceHash": "95474bebfb9b03f6",
+  "buildVersion": 2,
+  "bytes": 81408,
+  "triangles": 5171,
+  "lod2": {
+   "sourceHash": "95474bebfb9b03f6",
+   "buildVersion": 6,
+   "bytes": 14452,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "roodenburgh-surinamestraat": {
+  "sourceHash": "3d1909d5247fdeb9",
+  "buildVersion": 2,
+  "bytes": 65068,
+  "triangles": 3953,
+  "lod2": {
+   "sourceHash": "3d1909d5247fdeb9",
+   "buildVersion": 6,
+   "bytes": 31900,
+   "triangles": 1499
+  }
  }
 }
