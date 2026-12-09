@@ -1,0 +1,568 @@
+{
+ "schemaVersion": 1,
+ "id": "staalk-orteliusstraat-west-noord",
+ "pand": "0363100012062672",
+ "brief": "scripts/landmarks/staalk-orteliusstraat-west-noord-brief.md",
+ "signature": [
+  "canted-bay",
+  "bay-windows",
+  "door-group",
+  "stair-column",
+  "roof-light"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 119.9,
+   "centre": [
+    4.8479668,
+    52.371858
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w01-253",
+     "kind": "other",
+     "where": "a garden or court side, or a front no panorama reaches",
+     "approxSizeM": [
+      119.9,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees it; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-345",
+   "bearing": 345,
+   "lengthM": 21.7,
+   "centre": [
+    4.847595,
+    52.3724325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-57-50_01255",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "jvg-head-windows",
+     "kind": "window-shape",
+     "where": "the Jan van Galenstraat head: nine columns of two-light windows on three storeys on a 2.2 m pitch, two small attic lights under the parapet",
+     "approxSizeM": [
+      21.7,
+      8
+     ],
+     "plan": "modelled",
+     "how": "explicit front from the rectified crop (49.9 px/m): rows 4.21-5.81, 7.27-8.88, 10.36-11.96 m, 1.25 m two-light openings, attic lights 0.6 m at 14.6-15.3 m",
+     "seenIn": "recording_2025-06-18_10-57-50_01255"
+    },
+    {
+     "id": "jvg-head-shops",
+     "kind": "window-shape",
+     "where": "the ground storey: a black tiled base with shop windows, a pair of black doors and a single one, a wide shop window under a white canopy at the west end, the corner cafe's white shopfront",
+     "approxSizeM": [
+      21.7,
+      3
+     ],
+     "plan": "modelled",
+     "how": "a dark band to 2.62 m with two-light windows, black door openings and a 5 m shop window, a white canopy slab 1.0 m deep at 2.95 m, the cafe's white fascia",
+     "seenIn": "recording_2025-06-18_10-57-50_01255"
+    },
+    {
+     "id": "jvg-oriel",
+     "kind": "window-shape",
+     "where": "a five-light window over the shop on a brick balcony; in the photo it is a shallow canted oriel",
+     "approxSizeM": [
+      3.6,
+      1.8
+     ],
+     "plan": "simplified",
+     "how": "a flat five-light opening over a 0.25 m brick slab 1.05 m deep; the oriel's cant is not drawn",
+     "seenIn": "recording_2025-06-18_10-57-50_01255"
+    },
+    {
+     "id": "jvg-corner-step",
+     "kind": "window-shape",
+     "where": "the corner step 0.5 m proud of the head: a column of two-light windows over the cafe's glass",
+     "approxSizeM": [
+      4,
+      12
+     ],
+     "plan": "modelled",
+     "how": "explicit front at the step: three two-light windows, the cafe glass and white fascia",
+     "seenIn": "recording_2025-06-18_10-57-50_01255"
+    }
+   ]
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 16.9,
+   "centre": [
+    4.8474791,
+    52.3723335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-37-16_00044",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-w03-253",
+     "kind": "window-shape",
+     "where": "a flat brick side or head front: single two-light windows on three upper storeys over the ground storey",
+     "approxSizeM": [
+      16.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_03-37-16_00044",
+     "how": "the 3DBAG wall with the kit's grid of single 1.15 m windows on a 3.0 m storey pitch from 4.05 m"
+    }
+   ]
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 7.7,
+   "centre": [
+    4.847594,
+    52.372312
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00428",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "canted-bay",
+     "kind": "other",
+     "where": "on every second party line: a three-storey canted bay, two facets 13-14 deg off the front meeting in a sharp brick corner 0.85 m out, cantilevered over the ground storey on a thin white soffit and stopping under a pantile edge below the parapet",
+     "approxSizeM": [
+      6.9,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00428",
+     "how": "the 3DBAG front walls of each pand replaced: facet walls from 2.55 to 12.5 m, the front line below and above them, white soffit and pantile-topped bay roof triangles, a pantile edge on each facet"
+    },
+    {
+     "id": "bay-windows",
+     "kind": "window-shape",
+     "where": "a wide four-light window with top lights on each facet on each of the three upper storeys; under the bay the ground storey's wide window over a grey plinth",
+     "approxSizeM": [
+      2.7,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00428",
+     "how": "openings 0.17 m deep, white frames, four lights and a transom at 3/4; ground window 4 lights over a 0.55 m grey plinth strip"
+    },
+    {
+     "id": "door-group",
+     "kind": "canopy",
+     "where": "on the other party lines: four dark green doors in white frames, two either side of the line, under a thin white lintel",
+     "approxSizeM": [
+      4.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00428",
+     "how": "four 0.9 m door openings 0.25 m deep on dark green, white frames, a white lintel strip 0.1 m proud over the flat stretch"
+    },
+    {
+     "id": "stair-column",
+     "kind": "window-shape",
+     "where": "beside each bay on the flat stretch: a column of narrow two-light stair-landing windows with a top light, one per upper storey",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00428",
+     "how": "1.0 m two-light openings with a transom, 0.1 m deep, 1.0 m from the bay"
+    },
+    {
+     "id": "roof-light",
+     "kind": "other",
+     "where": "behind the parapet over every bay corner: a glazed roof-light box with two dark flues at its ends",
+     "approxSizeM": [
+      2.4,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00428",
+     "how": "a glass box with a white lid 0.45 m behind the front line and two dark flue posts; the flues lean outwards in the photo, drawn upright"
+    },
+    {
+     "id": "parapet",
+     "kind": "other",
+     "where": "the front wall rises behind the bays to a flat parapet with a pantile coping",
+     "approxSizeM": [
+      12,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00428",
+     "how": "a pantile-coloured coping box along the front at the 3DBAG parapet height"
+    },
+    {
+     "id": "corner-287",
+     "kind": "window-shape",
+     "where": "Orteliusstraat 287 on the corner: a one-storey cafe box with a white shopfront and over it a wide four-light window and a stair column; toward the corner the upper front is blank brick",
+     "approxSizeM": [
+      8.1,
+      15
+     ],
+     "plan": "modelled",
+     "how": "explicit fronts on the cafe box (three white-framed shop windows on a white ground) and on the upper front (four-light window and two-light stair windows per storey)",
+     "seenIn": "2025_09_25_08_37_35_00428"
+    }
+   ]
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 6.8,
+   "centre": [
+    4.8475635,
+    52.37227
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w05-163",
+     "kind": "other",
+     "where": "a garden or court side, or a front no panorama reaches",
+     "approxSizeM": [
+      6.8,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees it; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 6.7,
+   "centre": [
+    4.84785,
+    52.3724465
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00426",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w06-73",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00426",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w07-165",
+   "bearing": 165,
+   "lengthM": 6.4,
+   "centre": [
+    4.847624,
+    52.3723535
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001502_pano_0001_002131",
+   "capturedAt": "2019-12-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-w07-165",
+     "kind": "window-shape",
+     "where": "a flat brick side or head front: single two-light windows on three upper storeys over the ground storey",
+     "approxSizeM": [
+      6.4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001502_pano_0001_002131",
+     "how": "the 3DBAG wall with the kit's grid of single 1.15 m windows on a 3.0 m storey pitch from 4.05 m"
+    }
+   ]
+  },
+  {
+   "tag": "w08-72",
+   "bearing": 72,
+   "lengthM": 5.5,
+   "centre": [
+    4.8478945,
+    52.3722975
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00429",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w08-72",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00429",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w09-72",
+   "bearing": 72,
+   "lengthM": 5.3,
+   "centre": [
+    4.848002,
+    52.3720915
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00434",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w09-72",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00434",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w10-72",
+   "bearing": 72,
+   "lengthM": 5.3,
+   "centre": [
+    4.848271,
+    52.3715765
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00446",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w10-72",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00446",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w11-72",
+   "bearing": 72,
+   "lengthM": 5.3,
+   "centre": [
+    4.84811,
+    52.3718855
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00439",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w11-72",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00439",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w12-72",
+   "bearing": 72,
+   "lengthM": 5.3,
+   "centre": [
+    4.848056,
+    52.3719885
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00436",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w12-72",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00436",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w13-73",
+   "bearing": 73,
+   "lengthM": 5.2,
+   "centre": [
+    4.8483245,
+    52.3714735
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00449",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w13-73",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00449",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w14-73",
+   "bearing": 73,
+   "lengthM": 5.2,
+   "centre": [
+    4.8481635,
+    52.3717825
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00441",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w14-73",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00441",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w15-73",
+   "bearing": 73,
+   "lengthM": 5.2,
+   "centre": [
+    4.8479485,
+    52.3721945
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00432",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w15-73",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00432",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w16-73",
+   "bearing": 73,
+   "lengthM": 5.2,
+   "centre": [
+    4.8482175,
+    52.3716795
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00444",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w16-73",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00444",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

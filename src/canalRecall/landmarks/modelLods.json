@@ -9756,5 +9756,57 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "staalk-orteliusstraat-west-zuid": {
+  "sourceHash": "05dd911281627940",
+  "buildVersion": 2,
+  "bytes": 106432,
+  "triangles": 7212,
+  "lod2": {
+   "sourceHash": "05dd911281627940",
+   "buildVersion": 6,
+   "bytes": 14488,
+   "triangles": 586,
+   "cap": 600
+  }
+ },
+ "staalk-orteliusstraat-west-noord": {
+  "sourceHash": "265c6ef19ead4b3e",
+  "buildVersion": 2,
+  "bytes": 113296,
+  "triangles": 7780,
+  "lod2": {
+   "sourceHash": "265c6ef19ead4b3e",
+   "buildVersion": 6,
+   "bytes": 15104,
+   "triangles": 598,
+   "cap": 600
+  }
+ },
+ "staalk-orteliusstraat-oost-zuid": {
+  "sourceHash": "699a1aa95cfc48a9",
+  "buildVersion": 2,
+  "bytes": 113080,
+  "triangles": 7755,
+  "lod2": {
+   "sourceHash": "699a1aa95cfc48a9",
+   "buildVersion": 6,
+   "bytes": 13756,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "staalk-orteliusstraat-oost-noord": {
+  "sourceHash": "4d257d4c33a1b760",
+  "buildVersion": 2,
+  "bytes": 117904,
+  "triangles": 8157,
+  "lod2": {
+   "sourceHash": "4d257d4c33a1b760",
+   "buildVersion": 6,
+   "bytes": 14276,
+   "triangles": 583,
+   "cap": 600
+  }
  }
 }

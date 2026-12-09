@@ -27,6 +27,21 @@ const VERSTEEG_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8c918f', why: 'the grey gallery balustrades on the court sides (cz w03-224, behind the row)'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+/** Lane blocks-staalk-hoofdweg-20261209: M. Staal-Kropholler's 1927 Orteliusstraat housing (ordekaart 14935 and 14936), one
+ * palette for the four pieces. Brick read off the 2025 crops between the bays: diffuse #7b6152 / #6a584a, sunlit #98745c; drawn a
+ * shade under the diffuse reading as the other block lanes (their in-game frames read light). */
+const STAALK_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#735648', why: 'the red-brown brick of the fronts and bays (diffuse #7b6152 / #6a584a, sunlit #98745c)'},
+  greyBrick: {slot: 'brick', measured: '#5c4438', why: 'the roof-light flues and the dark plinth course of the Jan van Galenstraat shops'},
+  frame: {slot: 'frame', measured: '#ebe8de', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#e8e6de', why: 'the white bay soffits, door lintels, cafe fascias and the shop canopy'},
+  stone: {slot: 'stone', measured: '#9a968e', why: 'the grey plinth under the bays'},
+  green: {slot: 'door', measured: '#2f3d36', why: 'the dark-green front doors, four to a group'},
+  ochre: {slot: 'roofTile', measured: '#a4553a', why: 'the red pantile coping on the parapets and the bay tops'},
+  slate: {slot: 'bitumen', measured: '#4e4b49', why: 'the flat roofs behind the parapet and the roof lights over the bay corners'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the black tiled shop base of the Jan van Galenstraat head and its black doors'},
+};
 /** Lane blocks-vdmey-ortelius-20261209: J.M. van der Mey's 1927 Hoofdweg housing (ordekaart 14927), one palette for both
  * halves. Brick read off the 2025-09-25 morning crops between the windows: g1 w02-72 #8c7262 / #826b5c (sunlit), #756358
  * (parapet), g4 w02-72 #8b6f5c / #685846, g6 w01-72 #9c7860 / #86644e; drawn a shade darker than the sunlit
@@ -1127,6 +1142,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
   'roodenburgh-legmeerstraat-oost': ROODENBURGH_TAGS,
   'vdmey-hoofdweg-zuid': VDMEY_TAGS,
+  'staalk-orteliusstraat-west-zuid': STAALK_TAGS,
+  'staalk-orteliusstraat-west-noord': STAALK_TAGS,
+  'staalk-orteliusstraat-oost-zuid': STAALK_TAGS,
+  'staalk-orteliusstraat-oost-noord': STAALK_TAGS,
   'vdmey-hoofdweg-noord': VDMEY_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,

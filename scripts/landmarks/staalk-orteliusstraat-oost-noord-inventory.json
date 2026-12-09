@@ -1,0 +1,466 @@
+{
+ "schemaVersion": 1,
+ "id": "staalk-orteliusstraat-oost-noord",
+ "pand": "0363100012061751",
+ "brief": "scripts/landmarks/staalk-orteliusstraat-oost-noord-brief.md",
+ "signature": [
+  "canted-bay",
+  "bay-windows",
+  "door-group",
+  "stair-column",
+  "roof-light"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 42,
+   "centre": [
+    4.848463,
+    52.372098
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w01-73",
+     "kind": "other",
+     "where": "a garden or court side, or a front no panorama reaches",
+     "approxSizeM": [
+      42,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees it; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 14.2,
+   "centre": [
+    4.848299,
+    52.3723205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-37-16_00061",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "jvg-head-windows",
+     "kind": "window-shape",
+     "where": "the Jan van Galenstraat head of 284/301 and 299: single two-light windows on three storeys on a 1.9 m pitch",
+     "approxSizeM": [
+      13.6,
+      8
+     ],
+     "plan": "simplified",
+     "how": "seven columns of 1.05 m two-light windows at 4.2, 7.2, 10.2 m; the photo shows a tighter rhythm (about nine columns) with wider lights at the east end",
+     "seenIn": "recording_2025-06-16_03-37-16_00061"
+    },
+    {
+     "id": "jvg-head-shops",
+     "kind": "window-shape",
+     "where": "two wide shop windows and a black door between dark brick piers over a low dark plinth",
+     "approxSizeM": [
+      13.6,
+      2.6
+     ],
+     "plan": "modelled",
+     "how": "two three-light shop windows 4.2 and 4.6 m wide, a black door, a 0.3 m dark plinth",
+     "seenIn": "recording_2025-06-16_03-37-16_00061"
+    }
+   ]
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 12.7,
+   "centre": [
+    4.84853,
+    52.3718565
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00445",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-w03-163",
+     "kind": "window-shape",
+     "where": "a flat brick side or head front: single two-light windows on three upper storeys over the ground storey",
+     "approxSizeM": [
+      12.7,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00445",
+     "how": "the 3DBAG wall with the kit's grid of single 1.15 m windows on a 3.0 m storey pitch from 4.05 m"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 8.8,
+   "centre": [
+    4.8482195,
+    52.3722635
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00431",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "canted-bay",
+     "kind": "other",
+     "where": "on every second party line: a three-storey canted bay, two facets 13-14 deg off the front meeting in a sharp brick corner 0.85 m out, cantilevered over the ground storey on a thin white soffit and stopping under a pantile edge below the parapet",
+     "approxSizeM": [
+      6.9,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00431",
+     "how": "the 3DBAG front walls of each pand replaced: facet walls from 2.55 to 12.5 m, the front line below and above them, white soffit and pantile-topped bay roof triangles, a pantile edge on each facet"
+    },
+    {
+     "id": "bay-windows",
+     "kind": "window-shape",
+     "where": "a wide four-light window with top lights on each facet on each of the three upper storeys; under the bay the ground storey's wide window over a grey plinth",
+     "approxSizeM": [
+      2.7,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00431",
+     "how": "openings 0.17 m deep, white frames, four lights and a transom at 3/4; ground window 4 lights over a 0.55 m grey plinth strip"
+    },
+    {
+     "id": "door-group",
+     "kind": "canopy",
+     "where": "on the other party lines: four dark green doors in white frames, two either side of the line, under a thin white lintel",
+     "approxSizeM": [
+      4.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00431",
+     "how": "four 0.9 m door openings 0.25 m deep on dark green, white frames, a white lintel strip 0.1 m proud over the flat stretch"
+    },
+    {
+     "id": "stair-column",
+     "kind": "window-shape",
+     "where": "beside each bay on the flat stretch: a column of narrow two-light stair-landing windows with a top light, one per upper storey",
+     "approxSizeM": [
+      1.0,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00431",
+     "how": "1.0 m two-light openings with a transom, 0.1 m deep, 1.0 m from the bay"
+    },
+    {
+     "id": "roof-light",
+     "kind": "other",
+     "where": "behind the parapet over every bay corner: a glazed roof-light box with two dark flues at its ends",
+     "approxSizeM": [
+      2.4,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00431",
+     "how": "a glass box with a white lid 0.45 m behind the front line and two dark flue posts; the flues lean outwards in the photo, drawn upright"
+    },
+    {
+     "id": "parapet",
+     "kind": "other",
+     "where": "the front wall rises behind the bays to a flat parapet with a pantile coping",
+     "approxSizeM": [
+      12,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00431",
+     "how": "a pantile-coloured coping box along the front at the 3DBAG parapet height"
+    },
+    {
+     "id": "corner-284",
+     "kind": "window-shape",
+     "where": "Orteliusstraat 284 on the corner: a door pair and two stair columns, the shop window on the corner",
+     "approxSizeM": [
+      8.3,
+      15
+     ],
+     "plan": "modelled",
+     "how": "explicit front: two green doors, two columns of 0.95 m two-light stair windows, a 3.8 m shop window",
+     "seenIn": "2025_09_25_08_37_35_00431"
+    }
+   ]
+  },
+  {
+   "tag": "w05-252",
+   "bearing": 252,
+   "lengthM": 6,
+   "centre": [
+    4.8484275,
+    52.3718645
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00440",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w05-252",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00440",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w06-72",
+   "bearing": 72,
+   "lengthM": 6,
+   "centre": [
+    4.8484115,
+    52.3723145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w06-72",
+     "kind": "other",
+     "where": "a garden or court side, or a front no panorama reaches",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees it; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w07-72",
+   "bearing": 72,
+   "lengthM": 6,
+   "centre": [
+    4.8486055,
+    52.3718995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "inferred-w07-72",
+     "kind": "other",
+     "where": "a garden or court side, or a front no panorama reaches",
+     "approxSizeM": [
+      6,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees it; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w08-163",
+   "bearing": 163,
+   "lengthM": 5.9,
+   "centre": [
+    4.8484444,
+    52.3718961
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00444",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-w08-163",
+     "kind": "window-shape",
+     "where": "a flat brick side or head front: single two-light windows on three upper storeys over the ground storey",
+     "approxSizeM": [
+      5.9,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00444",
+     "how": "the 3DBAG wall with the kit's grid of single 1.15 m windows on a 3.0 m storey pitch from 4.05 m"
+    }
+   ]
+  },
+  {
+   "tag": "w09-252",
+   "bearing": 252,
+   "lengthM": 5.7,
+   "centre": [
+    4.848334,
+    52.3720445
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00436",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w09-252",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00436",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w10-252",
+   "bearing": 252,
+   "lengthM": 5.7,
+   "centre": [
+    4.8482799,
+    52.3721475
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00434",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w10-252",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00434",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w11-253",
+   "bearing": 253,
+   "lengthM": 5.7,
+   "centre": [
+    4.8483875,
+    52.3719415
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00439",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "module-w11-253",
+     "kind": "window-shape",
+     "where": "one more stretch of the two-pand module: a canted bay on a party line with wide four-light windows on its facets, the flat stretch with four green doors under a white lintel and the narrow stair-landing windows",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_37_35_00439",
+     "how": "the same module code as the signature items (staalk-ortelius-builder moduleFronts / moduleTrim), laid out per pand from its BAG ring"
+    }
+   ]
+  },
+  {
+   "tag": "w12-343",
+   "bearing": 343,
+   "lengthM": 5.1,
+   "centre": [
+    4.8484499,
+    52.3718971
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00436",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-tower",
+     "kind": "tower",
+     "where": "the 15.8 m corner tower on the Jan van Galenstraat: a wide three-light window a storey on four storeys over a shop window",
+     "approxSizeM": [
+      4.1,
+      15.8
+     ],
+     "plan": "modelled",
+     "how": "explicit front: 2.3 m three-light windows at 4.2, 7.27, 10.36, 13.3 m and a 3 m shop window",
+     "seenIn": "2025_09_25_08_37_35_00436"
+    }
+   ]
+  },
+  {
+   "tag": "w13-163",
+   "bearing": 163,
+   "lengthM": 4,
+   "centre": [
+    4.848397,
+    52.3722835
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_37_35_00437",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-w13-163",
+     "kind": "window-shape",
+     "where": "a flat brick side or head front: single two-light windows on three upper storeys over the ground storey",
+     "approxSizeM": [
+      4,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_37_35_00437",
+     "how": "the 3DBAG wall with the kit's grid of single 1.15 m windows on a 3.0 m storey pitch from 4.05 m"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
