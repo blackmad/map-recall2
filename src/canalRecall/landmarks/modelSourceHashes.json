@@ -1,5 +1,5 @@
 {
-  "toolchain": "9ebbda9812ad28e3c08ec27929b766f3abdb4671069c4bce1c2099383b2fb2c9",
+  "toolchain": "ab9a85d5f47b13047032651dfb66fb985a2ee19d31d38f5f4e84954b394eedf2",
   "models": {
     "abn-amro-hoofdkantoor": "4ebc994b8ca494916feceea3e360485f2384e64a0bb0eee2a6c9eeebf8e1c489",
     "academie-theater-dans": "5b358e6a439aeb25b042f6795b0b5655cfa8ea6fa2368df907c8c813e3e55eaa",
@@ -286,7 +286,7 @@
     "hemp-gallery": "c0c7cf7359d5d7f43c783a368710d9635266556948ba34ea350254fc808dc3cf",
     "henrick-de-keijser-buurtgebouw": "6176e73dd48613545b43bdd2d93bba354b3ac7afed07c6cfe19a29e899b0c123",
     "herengracht-179": "23d73086c6286607d101190eab5b29fc27f91f929fa03d4c5d2a298a88d56cde",
-    "herengracht-411-435": "9ad4bcaf781ed3dd69baeeca05b4cab9057594c6c19f906b2ed31bd003537a5a",
+    "herengracht-411-435": "a5a9022497ff95489d4a935749601876f1cd5b31f5cba5eb31565992e24c0620",
     "herengracht-475": "82d409e4a957b11c43d39ed4a84c14ad45273e472a5c17b8fffcdc8c27833c99",
     "herengracht-476": "256b244e682c9334555a8590df8594428742c2b74cb64b22b908323a79bcbc28",
     "herengracht-491-505": "c111d8206ab8e555f4f22c4766087c1139f4e8ac9fc52efb4c2779840bf76153",
@@ -630,7 +630,7 @@
     "spaarbank-singel-548": "2bf602a97afba9024df23938dbd7a15a613b5704af2b8a0ef6ddc28e21ea9abd",
     "spanjemonument": "7787147f1d9657fc4d3d8d4413bdedb84905a79a5fa9708cca08cb94a509b226",
     "sphinx-hotel": "3aa3376189bb22ba4d1bc0bcad658b503963cdb809607a55514485c5891bacf4",
-    "spiegelgracht-6-20": "103a570e7312d2ed3b4cbcb5fee01c7b6171d17a4a566d9020720f98706136cb",
+    "spiegelgracht-6-20": "ea1ad32425a3421bdea089b952a0624625d687e648f1975942628706f159cf71",
     "spiegelhof": "06b5b74377625a1be010ca19847eff2eabefc3f9bd2acf816911b810a37087f9",
     "spinoza-standbeeld": "b12768f9b689e1be57e8d4110f9db87a4013c0a4061321e6d6de770a08e1c834",
     "splendor": "b917455b1c97f457aa8945654f3a5f9fa1e922b9f8c6818743d87fb0ac41cd72",

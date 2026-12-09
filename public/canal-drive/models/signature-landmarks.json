@@ -252835,19 +252835,17 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -16.399782180786133,
+          -16.41777992248535,
           0,
-          -18.960376739501953
+          -18.976360321044922
         ],
         "max": [
           27.172740936279297,
-          17.542999267578125,
-          20.612279891967773
+          17.481643676757812,
+          20.633893966674805
         ]
       },
       "placement": {
@@ -252861,27 +252859,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 43.57252311706543,
-        "heightMetres": 17.542999267578125,
-        "depthMetres": 39.57265663146973,
-        "depthCoverage": 0.9118123647804085
+        "widthMetres": 43.59052085876465,
+        "heightMetres": 17.481643676757812,
+        "depthMetres": 39.61025428771973,
+        "depthCoverage": 0.9126786702239569
       },
-      "triangles": 3957,
-      "bytes": 69580,
+      "triangles": 5294,
+      "bytes": 88004,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "040f4787c7f6be04",
+        "sourceHash": "e60fd4f68a392013",
         "buildVersion": 2,
-        "bytes": 39556,
-        "triangles": 1731
+        "bytes": 42380,
+        "triangles": 2026
       },
       "lod2": {
-        "sourceHash": "040f4787c7f6be04",
+        "sourceHash": "e60fd4f68a392013",
         "buildVersion": 6,
-        "bytes": 22764,
-        "triangles": 858
-      },
-      "held": true
+        "bytes": 20956,
+        "triangles": 787
+      }
     },
     "herengracht-491-505": {
       "id": "herengracht-491-505",
@@ -255433,13 +255430,13 @@
       "bagYear": 1953,
       "materialOverrides": {
         "brick": "#674e44",
-        "red": "#7d4437",
+        "red": "#3b302c",
         "greyBrick": "#2d2f31",
         "stone": "#dcdad1",
         "concrete": "#8a8985",
         "frame": "#f0efe9",
         "dark": "#202224",
-        "bronze": "#463226",
+        "bronze": "#8a2f27",
         "ochre": "#8a4737",
         "slate": "#46484b"
       },
@@ -255755,12 +255752,12 @@
         "min": [
           -10.194375038146973,
           0,
-          -20.458999633789062
+          -20.53427505493164
         ],
         "max": [
-          15.074000358581543,
-          18.542999267578125,
-          18.284509658813477
+          15.158600807189941,
+          18.68130874633789,
+          18.421436309814453
         ]
       },
       "placement": {
@@ -255774,28 +255771,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 38.74350929260254,
-        "heightMetres": 18.542999267578125,
-        "depthMetres": 25.268375396728516,
-        "depthCoverage": 1.0027133093939888
+        "widthMetres": 38.955711364746094,
+        "heightMetres": 18.68130874633789,
+        "depthMetres": 25.352975845336914,
+        "depthCoverage": 1.0060704700530523
       },
-      "triangles": 3850,
-      "bytes": 64812,
+      "triangles": 5697,
+      "bytes": 92764,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dee75bec0a9b4bc9",
+        "sourceHash": "01de59d53f79bc97",
         "buildVersion": 2,
-        "bytes": 35616,
-        "triangles": 1697
+        "bytes": 40628,
+        "triangles": 1815
       },
       "lod2": {
-        "sourceHash": "dee75bec0a9b4bc9",
+        "sourceHash": "01de59d53f79bc97",
         "buildVersion": 6,
-        "bytes": 16456,
-        "triangles": 599,
+        "bytes": 17156,
+        "triangles": 600,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "nieuwezijds-voorburgwal-159-177": {
       "id": "nieuwezijds-voorburgwal-159-177",

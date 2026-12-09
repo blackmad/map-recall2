@@ -218993,9 +218993,7 @@
      ]
     ]
    ]
-  },
-  "status": "held",
-  "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding."
+  }
  },
  {
   "id": "herengracht-491-505",
@@ -221316,13 +221314,13 @@
   "bagYear": 1953,
   "materialOverrides": {
    "brick": "#674e44",
-   "red": "#7d4437",
+   "red": "#3b302c",
    "greyBrick": "#2d2f31",
    "stone": "#dcdad1",
    "concrete": "#8a8985",
    "frame": "#f0efe9",
    "dark": "#202224",
-   "bronze": "#463226",
+   "bronze": "#8a2f27",
    "ochre": "#8a4737",
    "slate": "#46484b"
   },
@@ -221630,9 +221628,7 @@
      ]
     ]
    ]
-  },
-  "status": "held",
-  "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding."
+  }
  },
  {
   "id": "nieuwezijds-voorburgwal-159-177",
