@@ -1,0 +1,31 @@
+{
+ "id": "staalk-orteliusstraat-west-zuid",
+ "name": "Staal-Kropholler housing, Orteliusstraat 205-245 (odd)",
+ "heightMetres": 16,
+ "bagYear": 1927,
+ "galleryView": {
+  "theta": -0.4,
+  "phi": 1.15
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14935 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 2, M. Staal-Kropholler 1927): Orteliusstraat 205-245 (odd) (21 BAG panden), the south half of the west row, merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 87 panden of objects 14935 and 14936 into scripts/landmarks/staalk-orteliusstraat-west-zuid-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/staalk-orteliusstraat-west-zuid-brief.md, scripts/landmarks/staalk-orteliusstraat-west-zuid-inventory.json and the builder scripts/landmarks/staalk-ortelius-builder.ts.",
+ "materialOverrides": {
+  "brick": "#735648",
+  "greyBrick": "#5c4438",
+  "frame": "#ebe8de",
+  "concrete": "#e8e6de",
+  "stone": "#9a968e",
+  "green": "#2f3d36",
+  "ochre": "#a4553a",
+  "slate": "#4e4b49",
+  "glass": "#3b4448",
+  "dark": "#2a2826"
+ },
+ "attribution": {
+  "title": "Orteliusstraat housing (M. Staal-Kropholler, 1927, ordekaart 14935): Orteliusstraat 205-245 (odd) (21 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): red-brown brick in four storeys, a canted three-storey bay on every second party line cantilevered over the ground storey on a white soffit and capped by a pantile edge under the higher parapet, wide four-light bay windows, entrance groups of four dark green doors under a white lintel with a column of narrow stair-landing windows beside each bay, roof lights with two flues over the bay corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

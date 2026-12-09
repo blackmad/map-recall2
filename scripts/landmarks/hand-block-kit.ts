@@ -30,7 +30,11 @@ export type Seg = {s: [number, number]; bands: [number, Col][]; wins: Win[]};
 export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: BuildingTools, F: FR) => void;
   /** The front draws its own roof edge in `extra`: the kit's coping is left off its walls (a second band on a wall piece standing
    * a few cm proud of the run line lies in the plane of the front's own coping and z-fights it). Absent: the coping as before. */
-  ownEdge?: boolean};
+  ownEdge?: boolean;
+  /** The least cosine between a wall's outward normal and `n` for the wall to belong to this front (lane
+   * blocks-staalk-hoofdweg-20261209: Staal-Kropholler's Orteliusstraat bays are canted only 13-14 deg off the main front, so
+   * at the default 0.97 a facet and the flat wall beside it each matched the other's front). Absent: 0.97 as before. */
+  facing?: number};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]};
 
 export const rows = (s: number, w: number, ys: [number, number][], o?: OpenOpts): Win[] => ys.map(y => ({s, w, y, o}));
@@ -145,7 +149,7 @@ export function risesAtBothEnds(pts: P2[], t0: number, t1: number, yb: number): 
 /** The front a wall belongs to: facing the same way (within ~14 deg), its plane within 1.2 m of the crop's wall line. */
 export function frontOf(fronts: Front[], w: WallInfo): {F: Front; s0: number} | null {
   for (const F of fronts) {
-    if (w.f.n[0] * F.n[0] + w.f.n[1] * F.n[1] < 0.97) continue;
+    if (w.f.n[0] * F.n[0] + w.f.n[1] * F.n[1] < (F.facing ?? 0.97)) continue;
     const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
     const d = (w.cx - F.a[0]) * F.n[0] + (w.cz - F.a[1]) * F.n[1];
     if (Math.abs(d) > 1.2) continue;

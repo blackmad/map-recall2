@@ -1,3 +1,18 @@
+/** Lane blocks-staalk-hoofdweg-20261209: M. Staal-Kropholler's 1927 Orteliusstraat housing (ordekaart 14935 and 14936), one
+ * palette for the four pieces. Brick read off the 2025 crops between the bays: diffuse #7b6152 / #6a584a, sunlit #98745c; drawn a
+ * shade under the diffuse reading as the other block lanes (their in-game frames read light). */
+const STAALK_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#735648', why: 'the red-brown brick of the fronts and bays (diffuse #7b6152 / #6a584a, sunlit #98745c)'},
+  greyBrick: {slot: 'brick', measured: '#5c4438', why: 'the roof-light flues and the dark plinth course of the Jan van Galenstraat shops'},
+  frame: {slot: 'frame', measured: '#ebe8de', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#e8e6de', why: 'the white bay soffits, door lintels, cafe fascias and the shop canopy'},
+  stone: {slot: 'stone', measured: '#9a968e', why: 'the grey plinth under the bays'},
+  green: {slot: 'door', measured: '#2f3d36', why: 'the dark-green front doors, four to a group'},
+  ochre: {slot: 'roofTile', measured: '#a4553a', why: 'the red pantile coping on the parapets and the bay tops'},
+  slate: {slot: 'bitumen', measured: '#4e4b49', why: 'the flat roofs behind the parapet and the roof lights over the bay corners'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the black tiled shop base of the Jan van Galenstraat head and its black doors'},
+};
 /** Lane blocks-gratama-apollo-20261209: J. Gratama's 1926 villa park on the Apollolaan and Mozartkade (ordekaart 10365), one
  * palette for both parts. The 2025 crops are deep in tree shade (pier readings #21211a-#4e5357); the brick is drawn as the
  * dark purple-brown of the sunlit stretches, checked on the in-game frame. */
@@ -1112,6 +1127,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'staalk-orteliusstraat-west-zuid': STAALK_TAGS,
+  'staalk-orteliusstraat-west-noord': STAALK_TAGS,
+  'staalk-orteliusstraat-oost-zuid': STAALK_TAGS,
+  'staalk-orteliusstraat-oost-noord': STAALK_TAGS,
   'gratama-apollolaan': GRATAMA_APOLLO_TAGS,
   'gratama-mozartkade': GRATAMA_APOLLO_TAGS,
   'leliman-koekoeksplein': LELIMAN_KOEKOEK_TAGS,

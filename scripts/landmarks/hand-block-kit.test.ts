@@ -795,3 +795,15 @@ test('Win.across: an opening on a wall-piece seam runs to the seam on both piece
   assert.ok(Math.abs(frontBrick(false) - (96 - 2 * 2 * 0.92)) < 1e-3, `${frontBrick(false)}`);
   assert.ok(Math.abs(frontBrick(true) - (96 - 2 * 2)) < 1e-3, `${frontBrick(true)}`);
 });
+
+test('Front.facing: a wall 14 deg off a front matches it at the default 0.97 but not at facing 0.995', async () => {
+  const {frontOf} = await import('./hand-block-kit');
+  const th = 14 * Math.PI / 180, n: P2 = [Math.sin(th), Math.cos(th)];
+  // a 3 m wall piece on the main line (outward +z), its centre 0.4 m from a facet line through the origin turned 14 deg
+  const w = {i: 0, f: {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, len: 3, yb: 0, yt: 10, cx: 1.5, cz: 0, rect: true};
+  const facet = {tag: 'facet', a: [0, 0] as P2, b: [Math.cos(th) * 3.4, -Math.sin(th) * 3.4] as P2, n, segs: []};
+  assert.equal(frontOf([facet], w)?.F.tag, 'facet');
+  assert.equal(frontOf([{...facet, facing: 0.995}], w), null);
+  // the flat front itself still takes it
+  assert.equal(frontOf([{...facet, facing: 0.995}, {tag: 'main', a: [-1, 0] as P2, b: [5, 0] as P2, n: [0, 1] as P2, segs: [], facing: 0.995}], w)?.F.tag, 'main');
+});

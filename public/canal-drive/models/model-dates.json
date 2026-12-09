@@ -9286,6 +9286,66 @@
       "version": "f84cdd458ca17639",
       "dateSource": "asset-update"
     },
+    "staalk-orteliusstraat-oost-noord": {
+      "updatedAt": "2026-12-09T11:13:40.163Z",
+      "version": "4d257d4c33a1b760",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-oost-noord.lod1": {
+      "updatedAt": "2026-12-09T11:09:25.530Z",
+      "version": "0bcb9f53c4f301d6",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-oost-noord.lod2": {
+      "updatedAt": "2026-12-09T11:09:28.893Z",
+      "version": "b909a80e9b4bae49",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-oost-zuid": {
+      "updatedAt": "2026-12-09T11:13:40.067Z",
+      "version": "699a1aa95cfc48a9",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-oost-zuid.lod1": {
+      "updatedAt": "2026-12-09T11:09:25.494Z",
+      "version": "95a40a122c4bd5c4",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-oost-zuid.lod2": {
+      "updatedAt": "2026-12-09T11:09:27.948Z",
+      "version": "57bbf76b1c580940",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-west-noord": {
+      "updatedAt": "2026-12-09T11:13:39.966Z",
+      "version": "265c6ef19ead4b3e",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-west-noord.lod1": {
+      "updatedAt": "2026-12-09T11:09:25.459Z",
+      "version": "c5abba935890124e",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-west-noord.lod2": {
+      "updatedAt": "2026-12-09T11:09:27.165Z",
+      "version": "e2e6e436ac936b70",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-west-zuid": {
+      "updatedAt": "2026-12-09T11:13:39.802Z",
+      "version": "05dd911281627940",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-west-zuid.lod1": {
+      "updatedAt": "2026-12-09T11:09:25.422Z",
+      "version": "90e6daf37bf89c8a",
+      "dateSource": "asset-update"
+    },
+    "staalk-orteliusstraat-west-zuid.lod2": {
+      "updatedAt": "2026-12-09T11:09:26.364Z",
+      "version": "28f5045ce236d55e",
+      "dateSource": "asset-update"
+    },
     "stadhouderskade-105-114": {
       "updatedAt": "2026-12-06T11:43:10.226Z",
       "version": "cd46394018a949d2",
