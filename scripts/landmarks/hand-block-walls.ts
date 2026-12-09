@@ -1,7 +1,7 @@
 /**
  * Crop-to-native wall lines for a hand-modelled block (lane hand-blocks-a-20261121).
  *
- *   node --import tsx scripts/landmarks/hand-block-walls.ts <id> [--min-len=4] [--setback[=<min m>]] [--union]
+ *   node --import tsx scripts/landmarks/hand-block-walls.ts <id> [--min-len=4] [--setback[=<min m>]] [--union [--all-pieces]]
  *
  * Recomputes the exposed walls exactly as landmark-brief.ts tags them (w<NN>-<bearing>, longest first) and prints, per wall,
  * its end points in the native frame of scripts/landmarks/<id>-footprints.json (x east, z south, metres from the anchor),
@@ -29,14 +29,18 @@ const pand = normId(String(src.bagId));
 const union = process.argv.includes('--union') && Array.isArray(src.extraBagIds);
 let members = new Set<string>();
 let fp = (await findPands([pand])).get(pand);
+let pieces: NonNullable<typeof fp>[] = [];
 if (union) {
   const ids = [pand, ...src.extraBagIds.map((x: unknown) => normId(String(x)))];
   const u = unionFootprint(pand, [...(await findPands(ids)).values()]);
   fp = u.fp; members = u.members;
+  // --all-pieces (lane blocks-kramer-gibraltar-20261209): every piece of the union, as landmark-brief.ts --all-pieces tags them
+  if (process.argv.includes('--all-pieces')) pieces = u.all;
 }
 if (!fp) throw new Error(`pand ${pand} not in the building tiles`);
 const centre = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};
-const walls = exposedWalls(fp, withoutMembers(await neighbourhood(centre), members)).sort((a, b) => b.len - a.len).filter(w => w.len >= minLen).slice(0, 30);
+const others = withoutMembers(await neighbourhood(centre), members);
+const walls = (pieces.length ? pieces : [fp]).flatMap(f => exposedWalls(f, others)).sort((a, b) => b.len - a.len).filter(w => w.len >= minLen).slice(0, 30);
 const ll = (p: {x: number; y: number}) => rdToLngLat(p).map(v => v.toFixed(7)).join(',');
 const nat = (p: {x: number; y: number}) => [+(p.x - src.anchorRD[0]).toFixed(2), +(src.anchorRD[1] - p.y).toFixed(2)];
 const setbackArg = process.argv.find(a => a === '--setback' || a.startsWith('--setback='));

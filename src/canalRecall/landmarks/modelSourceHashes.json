@@ -1,5 +1,5 @@
 {
-  "toolchain": "3ed49d344316c72bda7e3b27e32273dbed0fddf922110a283bd6766b6cbc42f6",
+  "toolchain": "e84d32abf2d20a43a0ac2c98643fe516794c8c51786239559eef7a1e0db522f5",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -385,6 +385,10 @@
     "krakeling-passeerdersstraat": "60cc42f2f2704ac7900aa17af055380e2545a299b7e862675d645c3adaa9a859",
     "kramatplantsoen": "04d047b91422e5a739073ec10c92dfc5526c2ee93a20e3d39761b264e84f3487",
     "kramatplantsoen-203": "a9a29660dd942c16e4e016f6307a76ff2e9eec170bfb9d001879c88f9e6d719b",
+    "kramer-kijkduinstraat": "64ff360162bc915a631a910f193efbaa3f40636c597cd0dd8f61df35cb3892cf",
+    "kramer-livornostraat-oost": "d7866d9576bcd9fab467b23a7b8714b07b7af534bb2f9515c713c19405a0e4d8",
+    "kramer-livornostraat-west": "a5d2681f3a762d90abc5a407102a338a4fc1d375449d1ed6f663b82227dffbcd",
+    "kramer-solebaystraat": "5c480d05a2b03c44ab4fcfb8685b28a7749e9c7a47b082edd7c1f47398c8e469",
     "krasnapolsky": "14b55232d13da73d4fa134a5dfb8f3365db425ee9d83b4579862922e091d16d3",
     "krijtberg": "a5a8fb8f4554b9d2e21c2d057559158eb59d36fb2e4cae175cde60e11a2f0210",
     "kriterion": "480baaed0f69dd5e4f467535f2370a9fdad019da938a13cfb05f6c07dcdc6559",

@@ -1,0 +1,32 @@
+{
+ "id": "kramer-solebaystraat",
+ "name": "Kramer housing, Solebaystraat",
+ "heightMetres": 15,
+ "bagYear": 1937,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "BAG panden (CC0) of ordekaart object 14862 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde Basis, P.L. Kramer 1937), Solebaystraat 55-101 and Gibraltarstraat 2-10 (23 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 95 addressed panden of the complex into scripts/landmarks/kramer-solebaystraat-footprints.json (native east/south metres); the shell is the BAG outlines with 3DBAG LoD2.2 (CC BY 4.0) heights (kramer-gibraltar-builder.ts kramerShell); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/kramer-solebaystraat-brief.md and scripts/landmarks/kramer-solebaystraat-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6e5145",
+  "frame": "#e6e3d8",
+  "green": "#33413a",
+  "stone": "#a29a8e",
+  "bronze": "#5a3a30",
+  "pink": "#e8e6de",
+  "red": "#a4604f",
+  "concrete": "#9d9b95",
+  "blue": "#8e918f",
+  "ochre": "#7d4f48",
+  "glass": "#3b4448"
+ },
+ "attribution": {
+  "title": "Bos en Lommer housing (P.L. Kramer, 1937): Solebaystraat 55-101 and Gibraltarstraat 2-10 (23 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the BAG outlines (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): red-brown brick fronts of three and four storeys under pantile roofs with small white dormers, a white gutter over an orange-red brick course, portieken with four green doors in pale stone surrounds under dark brick hoods, three-light and single windows set in with white frames, grey downpipes, a pale stone plinth, balcony stacks round the corners. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

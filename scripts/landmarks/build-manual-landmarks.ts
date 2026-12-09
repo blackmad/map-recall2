@@ -427,6 +427,7 @@ import {buildLelimanTugela, LELIMAN_TUGELA_IDS} from './leliman-tugela-builder';
 import {buildNoorlander, NOORLANDER_IDS} from './noorlander-hasebroek-builder';
 import {buildVorkink, VORKINK_IDS} from './vorkink-burenstraat-builder';
 import {buildVersteeg, VERSTEEG_IDS} from './versteeg-bourbon-builder';
+import {buildKramerGibraltar, KRAMER_GIBRALTAR_IDS} from './kramer-gibraltar-builder';
 import {buildMerkelbach, MERKELBACH_IDS} from './merkelbach-bourbon-builder';
 import {buildRoodenburgh, ROODENBURGH_IDS} from './roodenburgh-legmeer-builder';
 import {buildVdMey, VDMEY_IDS} from './vdmey-hoofdweg-builder';
@@ -804,6 +805,7 @@ for(const g of LELIMAN_TUGELA_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of NOORLANDER_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of VORKINK_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of VERSTEEG_IDS)THIN_SLIVER_IDS.add(g);
+for(const g of KRAMER_GIBRALTAR_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of MERKELBACH_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of ROODENBURGH_IDS)THIN_SLIVER_IDS.add(g);
 for(const g of VDMEY_IDS)THIN_SLIVER_IDS.add(g);
@@ -895,7 +897,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   await quantizeOrdinaryMesh(doc,mesh,ordinaryNode);
   await doc.transform(quantize({pattern:/^(?!POSITION$).+/,patternTargets:/^(?!POSITION$).+/}));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
- }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','noorlander-bellamystraat','noorlander-hasebroekstraat',...VORKINK_IDS,...WALENKAMP_MEEUWEN_IDS,...PETERS_IDS,...LELIMAN_KOEKOEK_IDS,...BAANDERS_ROOSEVELT_IDS,...NIEUWEN_AMSTEL_IDS,...VERSTEEG_IDS,...DUNNEBIER_IDS,...STAAL_LINNAEUS_IDS,...BERLAGE_SPREEUWEN_IDS,...EPEN_VOGELBUURT_IDS,...MERKELBACH_IDS,...ROODENBURGH_IDS,...KUIPERS_ZAANHOF_IDS,...VDMEY_IDS,...GRATAMA_APOLLO_IDS].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
+ }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','noorlander-bellamystraat','noorlander-hasebroekstraat',...VORKINK_IDS,...WALENKAMP_MEEUWEN_IDS,...PETERS_IDS,...LELIMAN_KOEKOEK_IDS,...BAANDERS_ROOSEVELT_IDS,...NIEUWEN_AMSTEL_IDS,...VERSTEEG_IDS,...DUNNEBIER_IDS,...STAAL_LINNAEUS_IDS,...BERLAGE_SPREEUWEN_IDS,...EPEN_VOGELBUURT_IDS,...MERKELBACH_IDS,...ROODENBURGH_IDS,...KUIPERS_ZAANHOF_IDS,...VDMEY_IDS,...GRATAMA_APOLLO_IDS,...KRAMER_GIBRALTAR_IDS].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
  await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}).write(dest,doc);
  const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
  for(let i=0;i<all.length;i++){const axis=i%3;bounds.min[axis]=Math.min(bounds.min[axis],all[i]);bounds.max[axis]=Math.max(bounds.max[axis],all[i]);}
@@ -1496,6 +1498,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if((NOORLANDER_IDS as readonly string[]).includes(id))buildNoorlander(id)(w,d,helpers);
     else if((VORKINK_IDS as readonly string[]).includes(id))buildVorkink(id)(w,d,helpers);
     else if((VERSTEEG_IDS as readonly string[]).includes(id))buildVersteeg(id)(w,d,helpers);
+    else if((KRAMER_GIBRALTAR_IDS as readonly string[]).includes(id))buildKramerGibraltar(id)(w,d,helpers);
     else if((MERKELBACH_IDS as readonly string[]).includes(id))buildMerkelbach(id)(w,d,helpers);
     else if((ROODENBURGH_IDS as readonly string[]).includes(id))buildRoodenburgh(id)(w,d,helpers);
     else if((VDMEY_IDS as readonly string[]).includes(id))buildVdMey(id)(w,d,helpers);

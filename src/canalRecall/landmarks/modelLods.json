@@ -9756,5 +9756,57 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "kramer-livornostraat-west": {
+  "sourceHash": "e69b6122c5ecae56",
+  "buildVersion": 2,
+  "bytes": 92580,
+  "triangles": 6995,
+  "lod2": {
+   "sourceHash": "e69b6122c5ecae56",
+   "buildVersion": 6,
+   "bytes": 11196,
+   "triangles": 408,
+   "cap": 600
+  }
+ },
+ "kramer-kijkduinstraat": {
+  "sourceHash": "219374d23db6ee6b",
+  "buildVersion": 2,
+  "bytes": 112548,
+  "triangles": 8533,
+  "lod2": {
+   "sourceHash": "219374d23db6ee6b",
+   "buildVersion": 6,
+   "bytes": 11996,
+   "triangles": 520,
+   "cap": 600
+  }
+ },
+ "kramer-livornostraat-oost": {
+  "sourceHash": "0303ce11d3c934fc",
+  "buildVersion": 2,
+  "bytes": 99776,
+  "triangles": 7385,
+  "lod2": {
+   "sourceHash": "0303ce11d3c934fc",
+   "buildVersion": 6,
+   "bytes": 12104,
+   "triangles": 471,
+   "cap": 600
+  }
+ },
+ "kramer-solebaystraat": {
+  "sourceHash": "5ba17d8cbc31694a",
+  "buildVersion": 2,
+  "bytes": 109044,
+  "triangles": 8340,
+  "lod2": {
+   "sourceHash": "5ba17d8cbc31694a",
+   "buildVersion": 6,
+   "bytes": 12740,
+   "triangles": 453,
+   "cap": 600
+  }
  }
 }

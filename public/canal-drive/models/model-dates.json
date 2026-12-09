@@ -11495,6 +11495,66 @@
       "updatedAt": "2026-12-09T07:49:08.565Z",
       "version": "5637e6c4ed1943f6",
       "dateSource": "asset-update"
+    },
+    "kramer-kijkduinstraat": {
+      "updatedAt": "2026-12-09T09:56:40.113Z",
+      "version": "219374d23db6ee6b",
+      "dateSource": "asset-update"
+    },
+    "kramer-kijkduinstraat.lod1": {
+      "updatedAt": "2026-12-09T09:42:48.455Z",
+      "version": "4e633b44f1f9391d",
+      "dateSource": "asset-update"
+    },
+    "kramer-kijkduinstraat.lod2": {
+      "updatedAt": "2026-12-09T09:42:51.293Z",
+      "version": "da9616a3260fdbbb",
+      "dateSource": "asset-update"
+    },
+    "kramer-livornostraat-oost": {
+      "updatedAt": "2026-12-09T09:56:41.286Z",
+      "version": "0303ce11d3c934fc",
+      "dateSource": "asset-update"
+    },
+    "kramer-livornostraat-oost.lod1": {
+      "updatedAt": "2026-12-09T09:42:48.492Z",
+      "version": "e6725b54466f7367",
+      "dateSource": "asset-update"
+    },
+    "kramer-livornostraat-oost.lod2": {
+      "updatedAt": "2026-12-09T09:42:52.535Z",
+      "version": "6058655404ad3ec7",
+      "dateSource": "asset-update"
+    },
+    "kramer-livornostraat-west": {
+      "updatedAt": "2026-12-09T09:56:40.753Z",
+      "version": "e69b6122c5ecae56",
+      "dateSource": "asset-update"
+    },
+    "kramer-livornostraat-west.lod1": {
+      "updatedAt": "2026-12-09T09:42:48.407Z",
+      "version": "8ed7e040edffdd41",
+      "dateSource": "asset-update"
+    },
+    "kramer-livornostraat-west.lod2": {
+      "updatedAt": "2026-12-09T09:42:49.916Z",
+      "version": "03e1f3760a398291",
+      "dateSource": "asset-update"
+    },
+    "kramer-solebaystraat": {
+      "updatedAt": "2026-12-09T09:56:41.834Z",
+      "version": "5ba17d8cbc31694a",
+      "dateSource": "asset-update"
+    },
+    "kramer-solebaystraat.lod1": {
+      "updatedAt": "2026-12-09T09:42:48.532Z",
+      "version": "dbe0f124be4e5e5c",
+      "dateSource": "asset-update"
+    },
+    "kramer-solebaystraat.lod2": {
+      "updatedAt": "2026-12-09T09:42:53.693Z",
+      "version": "b6549ac3b3c324ae",
+      "dateSource": "asset-update"
     }
   }
 }
