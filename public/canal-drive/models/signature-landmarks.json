@@ -255415,13 +255415,13 @@
       "bagYear": 1953,
       "materialOverrides": {
         "brick": "#674e44",
-        "red": "#7d4437",
+        "red": "#3b302c",
         "greyBrick": "#2d2f31",
         "stone": "#dcdad1",
         "concrete": "#8a8985",
         "frame": "#f0efe9",
         "dark": "#202224",
-        "bronze": "#463226",
+        "bronze": "#8a2f27",
         "ochre": "#8a4737",
         "slate": "#46484b"
       },
@@ -255730,17 +255730,19 @@
           ]
         ]
       },
+      "status": "held",
+      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -10.194375038146973,
           0,
-          -20.458999633789062
+          -20.53427505493164
         ],
         "max": [
-          15.074000358581543,
-          18.542999267578125,
-          18.284509658813477
+          15.158600807189941,
+          18.68130874633789,
+          18.421436309814453
         ]
       },
       "placement": {
@@ -255754,25 +255756,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 38.74350929260254,
-        "heightMetres": 18.542999267578125,
-        "depthMetres": 25.268375396728516,
-        "depthCoverage": 1.0027133093939888
+        "widthMetres": 38.955711364746094,
+        "heightMetres": 18.68130874633789,
+        "depthMetres": 25.352975845336914,
+        "depthCoverage": 1.0060704700530523
       },
-      "triangles": 3850,
-      "bytes": 64812,
+      "triangles": 5697,
+      "bytes": 92764,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dee75bec0a9b4bc9",
+        "sourceHash": "01de59d53f79bc97",
         "buildVersion": 2,
-        "bytes": 35616,
-        "triangles": 1697
+        "bytes": 40628,
+        "triangles": 1815
       },
       "lod2": {
-        "sourceHash": "dee75bec0a9b4bc9",
+        "sourceHash": "01de59d53f79bc97",
         "buildVersion": 6,
-        "bytes": 16456,
-        "triangles": 599,
+        "bytes": 17156,
+        "triangles": 600,
         "cap": 600
       }
     },

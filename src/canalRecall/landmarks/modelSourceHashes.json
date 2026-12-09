@@ -1,5 +1,5 @@
 {
-  "toolchain": "9ebbda9812ad28e3c08ec27929b766f3abdb4671069c4bce1c2099383b2fb2c9",
+  "toolchain": "ab9a85d5f47b13047032651dfb66fb985a2ee19d31d38f5f4e84954b394eedf2",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -628,7 +628,7 @@
     "spaarbank-singel-548": "d242f4c0b1fdf128ceba362f7b270518571b94f0f8fa0c2618d1e8b8b8d15400",
     "spanjemonument": "f27ad77a40468ed59c31559f0ce242c3d10429e24f08c65a7e063264931282e9",
     "sphinx-hotel": "981a1bd39adf81d0dab77523ec624d77df0ebd4aa2eec8a64d4f3bf920ee3275",
-    "spiegelgracht-6-20": "334385e80cbe7dfda862814f72a54360ed1a3ef17e173110f262bbf4ec43efaf",
+    "spiegelgracht-6-20": "ea1ad32425a3421bdea089b952a0624625d687e648f1975942628706f159cf71",
     "spiegelhof": "ad24da655a83b63ebbf99b85dc36254d0acb1dd20a3dd4d6eb7718358a7ad9cc",
     "spinoza-standbeeld": "2840a57570e04b2ea8f54e31bc0127122b2756d545038a219ed1ed83ae802f3e",
     "splendor": "39d8eb7d7b3fd269b22b6291f55694ffdcbb1e67ea182cb7ff34c473e29fc5d1",

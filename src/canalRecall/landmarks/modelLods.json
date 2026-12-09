@@ -9603,15 +9603,15 @@
   }
  },
  "spiegelgracht-6-20": {
-  "sourceHash": "dee75bec0a9b4bc9",
+  "sourceHash": "01de59d53f79bc97",
   "buildVersion": 2,
-  "bytes": 35616,
-  "triangles": 1697,
+  "bytes": 40628,
+  "triangles": 1815,
   "lod2": {
-   "sourceHash": "dee75bec0a9b4bc9",
+   "sourceHash": "01de59d53f79bc97",
    "buildVersion": 6,
-   "bytes": 16456,
-   "triangles": 599,
+   "bytes": 17156,
+   "triangles": 600,
    "cap": 600
   }
  },
