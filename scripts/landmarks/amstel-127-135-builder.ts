@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, poly} from './nearbar-kit';
 import {type Col, type OpenOpts, type FR} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, mergeGableHalves, flushFront, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, weldTJunctions} from './canal-front-kit';
 import {neckGable} from './neck-gable';
@@ -58,7 +58,7 @@ const FL = [3.53, 6.49, 9.45, 12.4];
 
 /** A cantilevered balcony: floor slab, solid front, bar railings on the sides (the photo's balconies). */
 function balcony(b: BuildingTools, F: FR, t: number, w: number, y: number, depth: number) {
-  slab(b, F.f, t, y - 0.24, w, 0.24, depth + 0.06, C.balc, -0.06);
+  slab(b, F.f, t, y - 0.24, w, 0.24, depth + 0.2, C.balc, -0.2);
   slab(b, F.f, t, y, w, 1.05, 0.12, C.balc, depth - 0.12);
   for (const side of [-1, 1]) {
     const ts = t + side * (w / 2 - 0.03);
@@ -87,7 +87,9 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
   // the gable shoulder and cornice lines read off the photo, in place of 3DBAG's triangle-topped fronts
   const TOPS: FrontTop[] = [{s0: 0, s1: 4.18, top: 10.5, lift: true}, {s0: 4.18, s1: 8.29, top: 11.8, lift: true}, {s0: 8.29, s1: 19.68, top: 16.9, lift: true}];
   // and 131-133's roofs, whose 3DBAG hips start up to 2 m behind the front, start at the cornice top
-  const sq = feet.map(f => squareFrontTops(f.type === 'RoofSurface' ? squareFrontTops([f], AMSTEL, [TOPS[2]], 2.0) : [f], AMSTEL, TOPS, 0.6));
+  const sq = feet.map(f => squareFrontTops(f.type === 'RoofSurface' ? squareFrontTops([f], AMSTEL, [TOPS[2]], 2.0) : [f], AMSTEL, TOPS, 0.6))
+    // the Intercodam's 3DBAG pieces stand a few cm in and out of each other: one plane, so its courses never sit on a proud piece
+    .map(l => flushFront(l, AMSTEL, 19.68, 30.94, 0.12));
   const pands0 = dd.pands ?? raw0.surfacePand;
   const mg = mergeGableHalves(sq.flat() as never, sq.flatMap((l, i) => l.map(() => pands0[i])));
   const split = mg.surfaces.map(f => splitSteppedWalls([f as never]));
@@ -189,7 +191,7 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
       for (const s of ICOLS) { slab(t, F.f, s, 10.3, 1.55, 0.22, 0.1, C.stone, 0); slab(t, F.f, s, 7.95, 1.45, 0.12, 0.14, C.stone, 0); }
       for (let k = 0; k < 14; k++) slab(t, F.f, 20.2 + k * 0.6, 11.15, 0.3, 0.45, 0.22, C.stone, 0);
       slab(t, F.f, 24.0, 11.6, 8.7, 0.65, 0.3, C.charcoal, -0.05);
-      slab(t, F.f, 24.0, 12.25, 8.9, 0.15, 0.45, C.stone, 0);
+      slab(t, F.f, 24.0, 12.25, 8.9, 0.25, 0.45, C.stone, 0);
       // the turret: door case, the tower over the cornice with its loggia arch, balcony, gable and finial
       doorCase(t, F, TURRET, 0.95, 0.4, 3.25, 0.25);
       poly(t, F.f, TURRET, 3.5, [[-0.8, 0], [0.8, 0], [0.8, 0.25], [0.4, 0.45], [-0.4, 0.45], [-0.8, 0.25]], 0.12, C.stone, 0);
@@ -206,7 +208,7 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
       for (const [a0, a1] of [[34.4, 40.4], [43.8, 53.4]]) slab(t, F.f, (a0 + a1) / 2, 0, a1 - a0, 0.55, 0.08, C.charcoal, -0.02);
       // the flats: balcony stacks, slab lines, roof edge
       for (const f of FL) for (const [s, w] of [[32.55, 3.2], [40.45, 3.2], [45.75, 2.9]]) balcony(t, F, s, w, f, 1.45);
-      for (const f of FL) slab(t, F.f, 42.25, f - 0.02, 22.6, 0.1, 0.06, C.stone, 0);
+      for (const f of FL) slab(t, F.f, 42.25, f - 0.02, 22.6, 0.1, 0.1, C.stone, 0);
       slab(t, F.f, 42.25, 15.2, 22.7, 0.25, 0.3, C.stone, 0);
     },
   };
@@ -237,8 +239,8 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
       ]},
     ],
     extra: (t, F) => {
-      for (const f of FL) balcony(t, F, 6.15, 3.0, f, 1.4);
-      slab(t, F.f, 6.05, 15.2, 12.1, 0.25, 0.3, C.stone, 0);
+      for (const f of FL) balcony(t, F, 6.2, 3.2, f, 1.4);
+      slab(t, F.f, 6.05, 15.2, 12.1, 0.25, 0.45, C.stone, -0.15);
       doorCase(t, F, 13.8, 1.2, 0, 3.9, 0.2);
       for (const s of [19.8, 25.2, 28.9, 33.8]) for (const side of [-1, 1]) slab(t, F.f, s + side * 1.4, 0, 0.4, 3.7, 0.1, C.stone, 0);
       for (const s of RCOLS) {
@@ -246,8 +248,8 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
         slab(t, F.f, s, 4.25, 1.6, 0.12, 0.12, C.stone, 0);
         for (const side of [-1, 1]) slab(t, F.f, s + side * 0.85, 10.35, 0.3, 0.3, 0.08, C.stone, 0);
       }
-      slab(t, F.f, 26.0, 7.3, 27.4, 0.15, 0.1, C.stone, 0);
-      slab(t, F.f, 26.0, 11.95, 27.6, 0.45, 0.3, C.stone, 0);
+      slab(t, F.f, 26.0, 7.3, 27.4, 0.15, 0.25, C.stone, -0.15);
+      slab(t, F.f, 26.0, 11.95, 27.6, 0.45, 0.5, C.stone, -0.2);
     },
   };
 

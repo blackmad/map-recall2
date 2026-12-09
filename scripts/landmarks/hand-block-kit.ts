@@ -628,3 +628,35 @@ export function squareFrontTops<S extends {type: string; rings: number[][][]}>(s
   }
   return out;
 }
+
+/**
+ * Lay a front's wall pieces on one plane. 3DBAG draws a terrace front as pieces a few centimetres in front of or behind each
+ * other; a front's `extra` stands on their area-weighted mean plane, so a band or slab drawn on it lands exactly on a piece
+ * standing proud by its depth and z-fights (amstel-127-135's Intercodam, 2026-12-09). Every vertex of every surface within
+ * `tol` of the line a-b (in plan) and between s0 and s1 along it moves onto the line, so shared corners stay shared and the
+ * shell stays closed; a surface left with no area (the short step wall between two pieces) is dropped. Other vertices and
+ * surfaces are unchanged; with no span (s1 <= s0) the input is returned as is.
+ */
+export function flushFront<S extends {type: string; rings: number[][][]}>(surfs: S[], L: {a: P2; b: P2}, s0: number, s1: number, tol = 0.15): S[] {
+  if (!(s1 > s0)) return surfs;
+  const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1]), u: P2 = [(L.b[0] - L.a[0]) / len, (L.b[1] - L.a[1]) / len], n: P2 = [-u[1], u[0]];
+  const move = (p: number[]): number[] => {
+    const dx = p[0] - L.a[0], dz = p[2] - L.a[1], s = dx * u[0] + dz * u[1], d = dx * n[0] + dz * n[1];
+    if (Math.abs(d) > tol || d === 0 || s < s0 - 1e-3 || s > s1 + 1e-3) return p;
+    return [p[0] - d * n[0], p[1], p[2] - d * n[1], ...p.slice(3)];
+  };
+  const area = (r: number[][]) => {
+    let x = 0, y = 0, z = 0;
+    for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length]; x += (a[1] - c[1]) * (a[2] + c[2]); y += (a[2] - c[2]) * (a[0] + c[0]); z += (a[0] - c[0]) * (a[1] + c[1]); }
+    return Math.hypot(x, y, z) / 2;
+  };
+  const out: S[] = [];
+  for (const f of surfs) {
+    let moved = false;
+    const rings = f.rings.map(r => r.map(p => { const q = move(p); if (q !== p) moved = true; return q; }));
+    if (!moved) { out.push(f); continue; }
+    if (area(rings[0]) < 1e-3) continue;
+    out.push({...f, rings});
+  }
+  return out;
+}

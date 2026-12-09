@@ -9628,15 +9628,15 @@
   }
  },
  "amstel-127-135": {
-  "sourceHash": "7a1067aae8ebd088",
+  "sourceHash": "d15d1e054d257785",
   "buildVersion": 2,
-  "bytes": 78552,
-  "triangles": 4246,
+  "bytes": 78584,
+  "triangles": 4243,
   "lod2": {
-   "sourceHash": "7a1067aae8ebd088",
+   "sourceHash": "d15d1e054d257785",
    "buildVersion": 6,
-   "bytes": 15272,
-   "triangles": 598,
+   "bytes": 15320,
+   "triangles": 600,
    "cap": 600
   }
  },
