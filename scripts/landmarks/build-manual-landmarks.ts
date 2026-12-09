@@ -43,6 +43,7 @@ import {buildPrinsHendrikkade162170} from './prins-hendrikkade-162-170-builder';
 import {buildBrouwersgracht158160} from './brouwersgracht-158-160-builder';
 import {buildBrouwersgracht122134} from './brouwersgracht-122-134-builder';
 import {buildSingel184208} from './singel-184-208-builder';
+import {buildOudezijdsAchterburgwal133149} from './oudezijds-achterburgwal-133-149-builder';
 import {buildKortePrinsengracht97101} from './korte-prinsengracht-97-101-builder';
 import {buildPrinsHendrikkade176} from './prins-hendrikkade-176-builder';
 import {buildPrinsHendrikkade159161} from './prins-hendrikkade-159-161-builder';
@@ -1697,6 +1698,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='brouwersgracht-158-160')buildBrouwersgracht158160(w,d,helpers);
     else if(id==='brouwersgracht-122-134')buildBrouwersgracht122134(w,d,helpers);
     else if(id==='singel-184-208')buildSingel184208(w,d,helpers);
+    else if(id==='oudezijds-achterburgwal-133-149')buildOudezijdsAchterburgwal133149(w,d,helpers);
     else if(id==='korte-prinsengracht-97-101')buildKortePrinsengracht97101(w,d,helpers);
     else if(id==='prins-hendrikkade-176')buildPrinsHendrikkade176(w,d,helpers);
     else if(id==='prins-hendrikkade-159-161')buildPrinsHendrikkade159161(w,d,helpers);

@@ -682,6 +682,25 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
   // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
   // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
+  'oudezijds-achterburgwal-133-149': {
+    pink: {slot: 'brick', measured: '#3b3638', why: 'near-black brick of 133 and 135 (TMX7316010203-002862_pano_0005 (December 2022) and recording_2025-06-30_05-16-46 (June 2025))'},
+    blue: {slot: 'brick', measured: '#383a3f', why: 'near-black brick of 139 and 149 (same views)'},
+    brick: {slot: 'brick', measured: '#6e4f45', why: 'red-brown brick of the double house 137 (same views)'},
+    greyBrick: {slot: 'brick', measured: '#6a5a52', why: 'grey-brown brick of the neck-gabled 143, and the courtyard walls (same views)'},
+    red: {slot: 'brick', measured: '#94553f', why: 'orange facing brick of Wennink\'s 1886 front at 145 (same views)'},
+    bronze: {slot: 'brick', measured: '#6e6058', why: 'grey-brown brick of 147 (same views)'},
+    green: {slot: 'stucco', measured: '#8a949c', why: 'blue-grey painted basement of 147'},
+    gold: {slot: 'stucco', measured: '#c9c0aa', why: 'cream stucco of the corner house 149A-C / Oude Hoogstraat 1'},
+    copper: {slot: 'paint', measured: '#3f454d', why: 'dark grey shopfronts and sashes of the corner house, the 145 fascia'},
+    white: {slot: 'paint', measured: '#6b2f35', why: 'dark red shutters of 137'},
+    stone: {slot: 'stucco', measured: '#e6e2d6', why: 'white cornices, friezes, gables, bands, 139\'s stucco ground floor'},
+    concrete: {slot: 'stone', measured: '#8e8b85', why: 'stone basements, stoops and door surrounds'},
+    frame: {slot: 'frame', measured: '#e8e4da', why: 'white sashes'},
+    dark: {slot: 'door', measured: '#24272a', why: 'doors, dark sashes'},
+    ochre: {slot: 'roofTile', measured: '#4f4744', why: 'dark pantile saddles'},
+    slate: {slot: 'bitumen', measured: '#45474a', why: 'flat roofs and 133\'s slate mansard'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   'brouwersgracht-158-160': {
     brick: {slot: 'brick', measured: '#6c4636', why: 'red-brown brick of the corner warehouse canal gable (b_20241203 Track06 00393, sunlit, darkened)'},
     greyBrick: {slot: 'paint', measured: '#3f4144', why: 'dark-painted Korte Prinsengracht side of the corner warehouse (TMX7316010203-002989 000141, b_20241121 Track01 00537)'},

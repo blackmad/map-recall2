@@ -1,0 +1,13 @@
+{
+ "id": "oudezijds-achterburgwal-133-149",
+ "name": "Oudezijds Achterburgwal 133-149",
+ "heightMetres": 20,
+ "galleryView": {"theta": 4.14, "phi": 1.1},
+ "surveyedSource": "BAG pand 0363100012178378 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "pand 0363100012178378 Oudezijds Achterburgwal 133; 0363100012171250 OZA 135; 0363100012171253 OZA 137A-G; 0363100012171214 OZA 139A-G; 0363100012171235 OZA 143A-D; 0363100012171215 OZA 145; 0363100012171237 OZA 147; 0363100012171209 OZA 149; 0363100012178839 OZA 149A-C / Oude Hoogstraat 1 (BAG verblijfsobjecten, api.data.amsterdam.nl). OZA 141 (0363100012171249, mostly Bethanienstraat 6) is not part of the model",
+  "monuments": "rijksmonuments 39 (133), 40 (135), 41 (137), 42 (139), 43 (143), 44 (147), 45 (149), 1999 (149A-C / Oude Hoogstraat 1); gemeentelijk monument 210040 (145)"
+ },
+ "materialOverrides": {"pink": "#3b3638", "blue": "#383a3f", "brick": "#6e4f45", "greyBrick": "#6a5a52", "red": "#94553f", "bronze": "#6e6058", "green": "#8a949c", "gold": "#c9c0aa", "copper": "#3f454d", "white": "#6b2f35", "stone": "#e6e2d6", "concrete": "#8e8b85", "frame": "#e8e4da", "dark": "#24272a", "ochre": "#4f4744", "slate": "#45474a"},
+ "attribution": {"title": "Oudezijds Achterburgwal 133-149", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 39-45 and 1999, gemeentelijk monument 210040"}
+}

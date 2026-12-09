@@ -7606,6 +7606,21 @@
       "version": "89f78454b79ba271",
       "dateSource": "asset-update"
     },
+    "oudezijds-achterburgwal-133-149": {
+      "updatedAt": "2026-12-09T21:54:12.121Z",
+      "version": "2cf45d42672636f9",
+      "dateSource": "asset-update"
+    },
+    "oudezijds-achterburgwal-133-149.lod1": {
+      "updatedAt": "2026-12-09T21:47:31.565Z",
+      "version": "8a9f0043375c63a6",
+      "dateSource": "asset-update"
+    },
+    "oudezijds-achterburgwal-133-149.lod2": {
+      "updatedAt": "2026-12-09T21:38:57.540Z",
+      "version": "6c8f2d9ff431e968",
+      "dateSource": "asset-update"
+    },
     "oudezijds-voorburgwal-92-160": {
       "updatedAt": "2026-12-09T14:15:23.554Z",
       "version": "056e9ebc8961c7ee",

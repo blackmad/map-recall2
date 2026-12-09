@@ -10351,5 +10351,18 @@
    "triangles": 450,
    "cap": 450
   }
+ },
+ "oudezijds-achterburgwal-133-149": {
+  "sourceHash": "2cf45d42672636f9",
+  "buildVersion": 2,
+  "bytes": 82460,
+  "triangles": 4280,
+  "lod2": {
+   "sourceHash": "2cf45d42672636f9",
+   "buildVersion": 6,
+   "bytes": 14420,
+   "triangles": 400,
+   "cap": 400
+  }
  }
 }
