@@ -254860,15 +254860,17 @@
       },
       "bagYear": 1650,
       "materialOverrides": {
-        "brick": "#654b41",
+        "brick": "#544846",
+        "pink": "#615040",
+        "greyBrick": "#3e3733",
         "red": "#8e302a",
-        "greyBrick": "#2f2f31",
         "stone": "#dcd9cf",
         "concrete": "#8d8c87",
         "frame": "#efeee8",
         "dark": "#202224",
         "bronze": "#473225",
         "ochre": "#8a4737",
+        "copper": "#5f6064",
         "slate": "#47494c"
       },
       "attribution": {
@@ -255344,19 +255346,17 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -27.662992477416992,
+          -27.70903968811035,
           0,
-          -24.413999557495117
+          -24.50677490234375
         ],
         "max": [
-          14.352999687194824,
-          22.30900001525879,
-          34.28862380981445
+          14.671637535095215,
+          20.399999618530273,
+          34.348419189453125
         ]
       },
       "placement": {
@@ -255370,13 +255370,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 58.70262336730957,
-        "heightMetres": 22.30900001525879,
-        "depthMetres": 42.015992164611816,
-        "depthCoverage": 1.0003807658240909
+        "widthMetres": 58.855194091796875,
+        "heightMetres": 20.399999618530273,
+        "depthMetres": 42.380677223205566,
+        "depthCoverage": 1.0090637434096563
       },
-      "triangles": 8447,
-      "bytes": 129316,
+      "triangles": 17899,
+      "bytes": 246500,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "aa5d39c5b6f86efc",
@@ -255390,8 +255390,7 @@
         "bytes": 16528,
         "triangles": 599,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "spiegelgracht-6-20": {
       "id": "spiegelgracht-6-20",

@@ -9590,15 +9590,15 @@
   }
  },
  "geldersekade-2-16": {
-  "sourceHash": "aa5d39c5b6f86efc",
+  "sourceHash": "5037fa33a19fcea1",
   "buildVersion": 2,
-  "bytes": 65332,
-  "triangles": 3544,
+  "bytes": 85860,
+  "triangles": 4909,
   "lod2": {
-   "sourceHash": "aa5d39c5b6f86efc",
+   "sourceHash": "5037fa33a19fcea1",
    "buildVersion": 6,
-   "bytes": 16528,
-   "triangles": 599,
+   "bytes": 16040,
+   "triangles": 600,
    "cap": 600
   }
  },

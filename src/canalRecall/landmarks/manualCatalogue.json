@@ -220789,15 +220789,17 @@
   },
   "bagYear": 1650,
   "materialOverrides": {
-   "brick": "#654b41",
+   "brick": "#544846",
+   "pink": "#615040",
+   "greyBrick": "#3e3733",
    "red": "#8e302a",
-   "greyBrick": "#2f2f31",
    "stone": "#dcd9cf",
    "concrete": "#8d8c87",
    "frame": "#efeee8",
    "dark": "#202224",
    "bronze": "#473225",
    "ochre": "#8a4737",
+   "copper": "#5f6064",
    "slate": "#47494c"
   },
   "attribution": {
@@ -221272,9 +221274,7 @@
      ]
     ]
    ]
-  },
-  "status": "held",
-  "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding."
+  }
  },
  {
   "id": "spiegelgracht-6-20",

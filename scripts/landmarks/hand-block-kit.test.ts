@@ -953,3 +953,34 @@ test('houseShells: a listed pand redrawn from its footprint under a saddle along
   // absent: unchanged
   assert.equal(houseShells(surfaces, pandOf, rings, street, {}).surfaces, surfaces);
 });
+
+test('houseShells across: a gable-fronted saddle, ridge back from the street over the middle of the front', async () => {
+  const {houseShells} = await import('./canal-ensemble-kit');
+  const c = [[0, 0], [6, 0], [6, 20], [0, 20]];
+  const walls = c.map((p, k) => { const q = c[(k + 1) % 4]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], 12, q[1]], [p[0], 12, p[1]]]]}; });
+  const surfaces = [...walls, {type: 'RoofSurface', rings: [[[0, 12, 0], [6, 12, 0], [6, 12, 20], [0, 12, 20]]]}];
+  const pandOf = surfaces.map(() => 0);
+  const street = {a: [0, 0] as [number, number], n: [0, -1] as [number, number]};
+  const plain = houseShells(surfaces, pandOf, [c], street, {0: {depth: 12, eaves: 12, ridge: 15, rear: 6}});
+  const r = houseShells(surfaces, pandOf, [c], street, {0: {depth: 12, eaves: 12, ridge: 15, rear: 6, across: true}});
+  assert.notDeepEqual(r.surfaces, plain.surfaces);
+  const roofs = r.surfaces.filter(s => s.type === 'RoofSurface');
+  // the ridge runs back from the street at x = 3, from the front to the main body's back (z = 12)
+  const ridge = roofs.flatMap(s => s.rings[0]).filter(p => p[1] === 15);
+  assert.ok(ridge.length && ridge.every(p => Math.abs(p[0] - 3) < 1e-6 && p[2] <= 12 + 1e-6));
+  assert.ok(ridge.some(p => p[2] === 0) && ridge.some(p => Math.abs(p[2] - 12) < 1e-6));
+  // eaves on the side walls, the flat wing behind at its own height
+  assert.ok(roofs.flatMap(s => s.rings[0]).filter(p => p[0] === 0 && p[2] < 12).every(p => p[1] === 12));
+  assert.ok(roofs.flatMap(s => s.rings[0]).some(p => p[1] === 6));
+  // the front wall rises to a point over its middle
+  const front = r.surfaces.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => p[2] === 0));
+  assert.equal(front.length, 1);
+  assert.ok(front[0].rings[0].some(p => p[0] === 3 && p[1] === 15));
+  assert.equal(Math.max(...front[0].rings[0].filter(p => p[0] === 0 || p[0] === 6).map(p => p[1])), 12);
+  for (const s of roofs) {
+    const [a, b, d] = s.rings[0];
+    assert.ok((b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]) > 0, 'roofs face up');
+  }
+  // without across the saddle is unchanged (the option is byte-identical when absent)
+  assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {depth: 12, eaves: 12, ridge: 15, rear: 6, across: false}}).surfaces, plain.surfaces);
+});
