@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Round 37: gap fixes on rounds 35–36 (2026-12-09)
+
+- **gratama-apollolaan / -mozartkade:** front doors back: paired doors under one white canopy slab with side lights and transoms, read off the crops per wall (16 groups), snapped to the house seam within 1.6 m; dormer cheeks in pantile, not white. Kit: `Zone.wins` places openings at given points along a wall (cut before the window rows; row openings that touch one are dropped), tested, byte-identical when absent.
+- **kramer-*:** the corner balconies get open railings (white top rail, bars every 0.2 m) turning the corner in a quarter-round.
+- **staalk-orteliusstraat-oost-noord:** the Jan van Galenstraat head re-laid as measured (a line homography of the photo: seven uneven columns of 1.1–2.15 m, not nine as the board said), with two shops, a glazed double door and three black doors.
+- **staalk-orteliusstraat-west-noord:** the white canted oriel on the Jan van Galenstraat head (3.6 m base, 0.5 m deep, three lights over two rows).
+- **vdmey-hoofdweg-noord:** the Erasmusgracht balconies bowed (parabolic plan) instead of square.
+- **Checks:** tsc, test:landmark-kits 573, check:manual-landmarks, check:window-stickers, check:landmark-lods.
+
 ## Round 36: Staal-Kropholler's Orteliusstraat, Kramer's Gibraltarstraat; Centrum ensembles held (2026-12-09)
 
 - **staalk-orteliusstraat-west-zuid / -west-noord / -oost-zuid / -oost-noord** (21 + 23 + 21 + 22 pands), ordekaart 14935/14936, Margaret Staal-Kropholler 1927: BAG puts them on the Orteliusstraat (205–287, 202–284) and the Jan van Galenstraat heads, not the Hoofdweg. The two-pand module: a three-storey canted bay (facets 13–14° off the front, 0.85 m out) on a white soffit at 2.55 m with a pantile edge, four-light windows with top lights on each facet, door groups of four dark-green doors under a white lintel, two-light stair-landing windows, roof lights with two flues over each bay corner, pantile coping. Measured heads: the west Jan van Galenstraat head with its black tiled shop base and café front, the oost 15.8 m corner tower over a shop. Kit: `Front.facing` (least cosine for a wall to match a front, default 0.97 as before), tested, the 139 kit models rebuilt byte-identical.
