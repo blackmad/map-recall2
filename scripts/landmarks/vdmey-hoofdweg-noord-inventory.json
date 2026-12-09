@@ -1,0 +1,287 @@
+{
+ "schemaVersion": 1,
+ "id": "vdmey-hoofdweg-noord",
+ "pand": "0363100012143312",
+ "brief": "scripts/landmarks/vdmey-hoofdweg-noord-brief.md",
+ "signature": [
+  "doors",
+  "stair-pier",
+  "dentils",
+  "attic",
+  "tower",
+  "hoods"
+ ],
+ "walls": [
+  {
+   "tag": "w01-252",
+   "bearing": 252,
+   "lengthM": 126,
+   "centre": [
+    4.847464,
+    52.3745445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "garden",
+     "kind": "other",
+     "where": "the garden side: no panorama reaches it",
+     "approxSizeM": [
+      10,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "inferred",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no street panorama sees the gardens; the kit's inferred window grid is drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-72",
+   "bearing": 72,
+   "lengthM": 126,
+   "centre": [
+    4.847625,
+    52.3745765
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00875",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "doors",
+     "kind": "canopy",
+     "where": "on every second party line (12 m apart): two double doors between pale stone posts under a flat concrete canopy 5 m wide; teal on 413-459, black on 461-471, yellow on 473-493, each leaf with three stacked arrow cut-outs",
+     "approxSizeM": [
+      5.0,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00875",
+     "how": "two 1.5 m openings 0.28 m deep onto the door colour with a white leaf bar, stone posts 0.3/0.55 m, a concrete canopy 5.05 x 0.22 m 0.75 m deep at 2.2 m, three dark arrow triangles on each leaf"
+    },
+    {
+     "id": "stair-pier",
+     "kind": "other",
+     "where": "over every other door group (party lines 6, 30, 54, 78, 114, 138, 162, 186, 210 m): a brick pier on the party line from the canopy into the attic zone under a small cap, the two windows beside it with their heads 0.25 m lower",
+     "approxSizeM": [
+      0.45,
+      10.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00875",
+     "how": "a pier 0.42 m wide 0.1 m proud from 2.42 m to 2 m under the parapet, a 0.6 m cap; the flanking windows' heads 0.25 m lower; the brick courses broken at the pier"
+    },
+    {
+     "id": "grid",
+     "kind": "window-shape",
+     "where": "three two-light windows per pand and storey in white frames, four rows; brick courses under and over each row",
+     "approxSizeM": [
+      1.25,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00875",
+     "how": "1.25 x 1.55-1.6 m two-light openings 0.17 m deep at 1/6, 3/6, 5/6 of each 6 m pand; brick courses 0.1 m tall 4.5 cm proud under and over each row"
+    },
+    {
+     "id": "attic",
+     "kind": "window-shape",
+     "where": "two small square attic lights per pand under the parapet, some with lozenge glazing",
+     "approxSizeM": [
+      0.72,
+      0.74
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_07_44_15_00875",
+     "how": "0.72 x 0.74 m lights 0.2 m deep either side of each pand's middle, 2.5 m under the parapet top (2.2 m on the raised stretches); the lozenge bars of some are drawn plain"
+    },
+    {
+     "id": "dentils",
+     "kind": "other",
+     "where": "a toothed brick course under the parapet top over a plain course, a thin zinc cap on the parapet",
+     "approxSizeM": [
+      1.0,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00875",
+     "how": "teeth 0.13 x 0.4 m at 0.32 m 6 cm proud over a 0.12 m course, a zinc box band on the top edge"
+    },
+    {
+     "id": "raised",
+     "kind": "other",
+     "where": "the parapet raised to 16.0 m over Hoofdweg 465-483 behind a stepped corner pier, and to 16.5 m at the north end; the window rows 0.5 m higher over two stretches of it",
+     "approxSizeM": [
+      54,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00880",
+     "how": "3DBAG's wall tops; rows +0.5 m at 163.7-180 m and 189.4-211 m along the front; attic lights 2.2 m under the top there"
+    },
+    {
+     "id": "north-door",
+     "kind": "canopy",
+     "where": "the single double door under the corner tower's hood (no. 491)",
+     "approxSizeM": [
+      2.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00886",
+     "how": "a 1.75 m yellow double door between stone posts under a 2.95 m canopy"
+    }
+   ]
+  },
+  {
+   "tag": "w03-345",
+   "bearing": 345,
+   "lengthM": 13.2,
+   "centre": [
+    4.8472135,
+    52.375151
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00094",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "hoods",
+     "kind": "sculpture",
+     "where": "the corbelled chimney hoods on the stepped corner towers (21.4 m on no. 491, the Erasmusgracht 17 tower): a brick cap on white corbels",
+     "approxSizeM": [
+      4.6,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "2025_09_25_08_03_55_00094",
+     "how": "a brick cap box 0.35 m over its stack, 0.75 m tall, three white corbel blocks on the street side; the 17 stack 1.3 m high drawn under its cap"
+    },
+    {
+     "id": "corner-balc",
+     "kind": "balcony-ironwork",
+     "where": "the corner balcony stack on the Erasmusgracht at no. 491: brick parapets on white slabs over the shop",
+     "approxSizeM": [
+      4.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00094",
+     "how": "three white slabs 1.3 m deep, brick parapets 1.2 m, doors and small windows behind, the shop window under a concrete band"
+    },
+    {
+     "id": "eras-windows",
+     "kind": "window-shape",
+     "where": "wide three-light windows on the tower piece, pairs on the stair side, two windows under a canopy in a stone surround",
+     "approxSizeM": [
+      2.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00094",
+     "how": "laid out from the w03-345 crop at 50 px/m"
+    }
+   ]
+  },
+  {
+   "tag": "w04-342",
+   "bearing": 342,
+   "lengthM": 8.9,
+   "centre": [
+    4.847058,
+    52.3751225
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00098",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-frames",
+     "kind": "window-shape",
+     "where": "Erasmusgracht 17: wide three-light windows in projecting pale stone frames, a balcony stack, the stair's small pairs over the black entrance",
+     "approxSizeM": [
+      2.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00098",
+     "how": "stone frame boxes 0.32 m proud round 2.4 x 2.0 m windows; balcony slabs 1.4 m deep with brick parapets; four small stair pairs; a black double door under a canopy"
+    }
+   ]
+  },
+  {
+   "tag": "w05-162",
+   "bearing": 162,
+   "lengthM": 7.4,
+   "centre": [
+    4.8471225,
+    52.3750725
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00436",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-face",
+     "kind": "other",
+     "where": "the south face of no. 413 over the neighbour",
+     "approxSizeM": [
+      7.4,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_25_08_03_55_00436",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the crop shows the front at 53 deg; the face is plain brick in the kit"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-72",
+   "bearing": 72,
+   "lengthM": 4.9,
+   "centre": [
+    4.8473525,
+    52.37514
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_10_07_13_12_00058",
+   "capturedAt": "2025-10-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower",
+     "kind": "tower",
+     "where": "the corner tower 2 m proud on the Hoofdweg: two multi-pane windows a storey in brick surrounds, a door and a shop under a lilac surround, a toothed course and zinc cap, the hood cantilevered south over the main front",
+     "approxSizeM": [
+      4.9,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_10_07_13_12_00058",
+     "how": "its own front: 1.22 x 1.7 m windows in 2 x 4 panes with brick jambs, heads and dark sills; a black door and a three-light shop window with lilac jambs and head; the hood a brick box 2.6 x 1.2 m on a white slab at 13.2 m, 0.9 m off the tower face"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

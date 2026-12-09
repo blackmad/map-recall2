@@ -9704,5 +9704,31 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "vdmey-hoofdweg-zuid": {
+  "sourceHash": "f9336d07e37a0f1e",
+  "buildVersion": 2,
+  "bytes": 117888,
+  "triangles": 7953,
+  "lod2": {
+   "sourceHash": "f9336d07e37a0f1e",
+   "buildVersion": 6,
+   "bytes": 12724,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "vdmey-hoofdweg-noord": {
+  "sourceHash": "3cc4f0e4f872f2de",
+  "buildVersion": 2,
+  "bytes": 150288,
+  "triangles": 10340,
+  "lod2": {
+   "sourceHash": "3cc4f0e4f872f2de",
+   "buildVersion": 6,
+   "bytes": 16540,
+   "triangles": 609,
+   "cap": 600
+  }
  }
 }

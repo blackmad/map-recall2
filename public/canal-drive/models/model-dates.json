@@ -11435,6 +11435,36 @@
       "updatedAt": "2026-12-08T18:45:29.288Z",
       "version": "7f344c00a241d4bd",
       "dateSource": "asset-update"
+    },
+    "vdmey-hoofdweg-noord": {
+      "updatedAt": "2026-12-09T08:58:33.013Z",
+      "version": "3cc4f0e4f872f2de",
+      "dateSource": "asset-update"
+    },
+    "vdmey-hoofdweg-noord.lod1": {
+      "updatedAt": "2026-12-09T08:58:08.897Z",
+      "version": "b1201f15b75a13b2",
+      "dateSource": "asset-update"
+    },
+    "vdmey-hoofdweg-noord.lod2": {
+      "updatedAt": "2026-12-09T08:58:10.913Z",
+      "version": "7074582528c17cb6",
+      "dateSource": "asset-update"
+    },
+    "vdmey-hoofdweg-zuid": {
+      "updatedAt": "2026-12-09T08:58:06.781Z",
+      "version": "f9336d07e37a0f1e",
+      "dateSource": "asset-update"
+    },
+    "vdmey-hoofdweg-zuid.lod1": {
+      "updatedAt": "2026-12-09T08:58:08.853Z",
+      "version": "b456c74b2bb9ca7f",
+      "dateSource": "asset-update"
+    },
+    "vdmey-hoofdweg-zuid.lod2": {
+      "updatedAt": "2026-12-09T08:58:09.692Z",
+      "version": "7b3f2e1c63c80cf5",
+      "dateSource": "asset-update"
     }
   }
 }

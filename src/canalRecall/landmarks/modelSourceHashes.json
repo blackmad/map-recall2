@@ -1,5 +1,5 @@
 {
-  "toolchain": "930eeb001c6e0012c24e173b4652bf8ad3945cdbc3aac7ddf3c3abad54ccef31",
+  "toolchain": "64a494d62c6aba4ada13cc06b725ff489cb266e996b8375a4048d6cd70bacb62",
   "models": {
     "abn-amro-hoofdkantoor": "fd9223428a737ea4dc4b8c7d7a2b045c016180f41d784ad0c860680b4e15903f",
     "academie-theater-dans": "f3011d4a0dfc4148dc4508dd27f0a5dba0173a60fd0809f54646e9485114246a",
@@ -694,6 +694,8 @@
     "van-hallstraat-oost": "9f605f9fe3b8401eda929b3ba05ddc6c1f7c2d689ed1b1efccd5184c57a9dbef",
     "van-hallstraat-west": "d6862463424a77b37965fad65276ac15ad48efc31a81e2934638cb63799ba194",
     "van-hallstraat-zuid": "bcfbb8184ea8abbb8365b8362aa3e58ab026125cb8a8f0d89d71c94732ef4b86",
+    "vdmey-hoofdweg-noord": "ed954689b0ba35c6e0d85e6e6495a1fa54e5363ced9930f5547a6d15b930ea88",
+    "vdmey-hoofdweg-zuid": "46e84fe6176794883c805a4f7ccf6f47c270a87a8e0a337d16ad7050a7c81150",
     "versteeg-bourbon-noord": "7a540b69a0c308efe03a020c929180f56b553e776098d6227bf83aea4e5ead75",
     "versteeg-bourbon-zuid": "1d93b19b554fff1d89ca1ffe1cdbdcb67ae4a0dc1c02afa7f5b1f15b2e1b2c1d",
     "versteeg-coligny-noord": "5b4b41219bfa1fd06b8a0183528baca40c6fc26e98848d849e10657212c41c6d",
