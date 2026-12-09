@@ -1,0 +1,43 @@
+{
+ "id": "herengracht-174-184",
+ "name": "Herengracht 174-184",
+ "heightMetres": 24.4,
+ "galleryView": {
+  "yawDeg": 96,
+  "pitchDeg": 12
+ },
+ "bagYear": 1772,
+ "attribution": {
+  "title": "Herengracht 174-184 (Rijksmonumenten 1763, 1764, 1765, 1767, 1768)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumentenregister (RCE, CC0)"
+ },
+ "materialOverrides": {
+  "stone": "#a8a191",
+  "white": "#e6e3da",
+  "concrete": "#8f8f88",
+  "red": "#a5564b",
+  "greyBrick": "#4d4746",
+  "ochre": "#9c9177",
+  "gold": "#5f5d58",
+  "frame": "#efeee8",
+  "dark": "#22252a",
+  "green": "#26302b",
+  "blue": "#2f5a8c",
+  "bronze": "#2b2b2b",
+  "pink": "#8a4737",
+  "copper": "#55575a",
+  "slate": "#47494c",
+  "brick": "#5e4a42"
+ },
+ "detachedStructures": [
+  {
+   "box": [
+    -4.0,
+    -37.0,
+    19.0,
+    -15.0
+   ],
+   "evidence": "Herengracht 174-178, the row north of the tile house no. 180 (not in this set): a separate volume, its stoops a few small parts at up to 29 m from the corner block's hull"
+  }
+ ]
+}

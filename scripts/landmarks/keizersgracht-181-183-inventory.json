@@ -1,0 +1,110 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-181-183",
+ "pand": "0363100012169574",
+ "brief": "scripts/landmarks/keizersgracht-181-183-brief.md",
+ "signature": [
+  "k183_stepped_gable",
+  "k181_cornice_balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-276",
+   "bearing": 276,
+   "lengthM": 11.3,
+   "centre": [
+    4.8854205,
+    52.3742145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01483",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k183_stepped_gable",
+     "kind": "other",
+     "where": "Keizersgracht 183, top",
+     "approxSizeM": [
+      5.7,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00794",
+     "how": "white stucco crow-stepped gable, two treads a side over a band at 12 m, a window, a round light and a scroll crest"
+    },
+    {
+     "id": "k183_star_fanlight",
+     "kind": "window-shape",
+     "where": "Keizersgracht 183, door",
+     "approxSizeM": [
+      1.1,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0011_000036",
+     "how": "dark fanlight panel with a white eight-pointed star"
+    },
+    {
+     "id": "k181_cornice_balconies",
+     "kind": "balcony-ironwork",
+     "where": "Keizersgracht 181, first floor and top",
+     "approxSizeM": [
+      5.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0011_000036",
+     "how": "three French balconies with bar railings; a white cornice to 14.9"
+    },
+    {
+     "id": "k181_saltire_fanlight",
+     "kind": "window-shape",
+     "where": "Keizersgracht 181, door",
+     "approxSizeM": [
+      1.0,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0011_000036",
+     "how": "fanlight with a white saltire (the oval ring round it is not drawn)"
+    }
+   ]
+  },
+  {
+   "tag": "w02-105",
+   "bearing": 105,
+   "lengthM": 4.7,
+   "centre": [
+    4.8858675,
+    52.3741875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-97",
+   "bearing": 97,
+   "lengthM": 4.4,
+   "centre": [
+    4.885855,
+    52.3741475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

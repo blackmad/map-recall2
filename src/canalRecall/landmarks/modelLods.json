@@ -10143,5 +10143,39 @@
    "triangles": 500,
    "cap": 500
   }
+ },
+ "herengracht-174-184": {
+  "sourceHash": "92295c2c6d16921f",
+  "buildVersion": 2,
+  "bytes": 73772,
+  "triangles": 4159,
+  "lod2": {
+   "sourceHash": "92295c2c6d16921f",
+   "buildVersion": 6,
+   "bytes": 16888,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "keizersgracht-181-183": {
+  "lod2": {
+   "sourceHash": "06ad795b2ee0a5f6",
+   "buildVersion": 6,
+   "bytes": 10576,
+   "triangles": 279
+  }
+ },
+ "raadhuisstraat-38-50": {
+  "sourceHash": "4c5e9b6e6d65d8f7",
+  "buildVersion": 2,
+  "bytes": 72252,
+  "triangles": 3846,
+  "lod2": {
+   "sourceHash": "4c5e9b6e6d65d8f7",
+   "buildVersion": 6,
+   "bytes": 17960,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }
