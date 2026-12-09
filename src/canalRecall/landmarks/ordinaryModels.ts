@@ -117,6 +117,23 @@ export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
   'ordinary-0363100012171101': 'singel-20-34',
   'ordinary-0363100012178302': 'oudezijds-achterburgwal-74-82',
   'ordinary-0363100012178396': 'oudezijds-achterburgwal-74-82',
+  // AF08 Zuiderkerkbuurt Kloveniersburgwal ensembles (2026-12-09): bespoke multi-pand ensembles supersede older per-pand installs.
+  'ordinary-0363100012169338': 'groenburgwal-26-40-kloveniersburgwal-97-99',
+  'ordinary-0363100012182584': 'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14',
+  'ordinary-0363100012182776': 'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14',
+  'ordinary-0363100012182777': 'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14',
+  'ordinary-0363100012182778': 'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14',
+  'ordinary-0363100012571679': 'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14',
+  'ordinary-0363100012571680': 'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14',
+  'ordinary-0363100012171160': 'kloveniersburgwal-101-115-staalstraat-9',
+  'ordinary-0363100012171161': 'kloveniersburgwal-101-115-staalstraat-9',
+  'ordinary-0363100012177826': 'kloveniersburgwal-101-115-staalstraat-9',
+  'ordinary-0363100012177858': 'kloveniersburgwal-101-115-staalstraat-9',
+  'ordinary-0363100012571675': 'kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11',
+  'ordinary-0363100012171452': 'kloveniersburgwal-47-55-zandstraat-1-9',
+  'ordinary-0363100012171186': 'kloveniersburgwal-77-95',
+  'ordinary-0363100012171187': 'kloveniersburgwal-77-95',
+  'ordinary-0363100012571643': 'kloveniersburgwal-77-95',
 };
 /** Every catalogue model (both categories) that no landmark shadows and no hold (ordinaryHolds.ts, held.json) keeps out: what the game draws. */
 export const ORDINARY_BUILDINGS: readonly SignatureModelSpec[] = models.filter(m => !SHADOWED_BY_LANDMARK[m.id] && !isHeldOrdinary(m.id)).map(ordinarySpecFor);
