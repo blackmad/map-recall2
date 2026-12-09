@@ -1,0 +1,35 @@
+{
+ "id": "dejong-lairessestraat-west",
+ "name": "De Jong housing, De Lairessestraat 158-174, Lassusstraat 9",
+ "heightMetres": 21,
+ "bagYear": 1923,
+ "galleryView": {
+  "theta": 0.9,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 10164 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, H.L. de Jong 1923), De Lairessestraat 158-174, Lassusstraat 9 (7 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 15 panden of the row into scripts/landmarks/dejong-lairessestraat-west-footprints.json (native east/south metres); the street fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/dejong-lairessestraat-west-brief.md and scripts/landmarks/dejong-lairessestraat-west-inventory.json.",
+ "materialOverrides": {
+  "brick": "#86634b",
+  "stone": "#ece9df",
+  "frame": "#ece9df",
+  "ochre": "#e0d6bc",
+  "bronze": "#cbb98d",
+  "red": "#5e3a26",
+  "slate": "#b0573b",
+  "glass": "#3b4448",
+  "dark": "#2e2d2b",
+  "greyBrick": "#3a3735",
+  "copper": "#2a2a28",
+  "pink": "#4a4846",
+  "blue": "#3f4d5c",
+  "green": "#38473c"
+ },
+ "attribution": {
+  "title": "Housing by H.L. de Jong (1923, ordekaart object 10164): De Lairessestraat 158-174, Lassusstraat 9 (7 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): a symmetrical brick row over sunk basements, paired doors up double curved stairs to iron-railed landings, a white band course, a cream attic band on a toothed course under white eaves and red pantiles; a lower centre with pointed portals, white pointed dormers and white lozenge-panelled oriels; five-storey corner towers with a white canopy, window pairs on white pilasters and white canted corner oriels. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}

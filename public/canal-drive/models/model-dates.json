@@ -11885,6 +11885,36 @@
       "updatedAt": "2026-12-09T17:02:00.030Z",
       "version": "501b29b1c81ff664",
       "dateSource": "asset-update"
+    },
+    "dejong-lairessestraat-oost": {
+      "updatedAt": "2026-12-09T17:07:59.317Z",
+      "version": "1fb1ddfaa6d9e43e",
+      "dateSource": "asset-update"
+    },
+    "dejong-lairessestraat-oost.lod1": {
+      "updatedAt": "2026-12-09T17:08:25.902Z",
+      "version": "468c37b315feb76c",
+      "dateSource": "asset-update"
+    },
+    "dejong-lairessestraat-oost.lod2": {
+      "updatedAt": "2026-12-09T17:00:07.609Z",
+      "version": "986a6978220ad811",
+      "dateSource": "asset-update"
+    },
+    "dejong-lairessestraat-west": {
+      "updatedAt": "2026-12-09T17:11:55.580Z",
+      "version": "820833bda76c885a",
+      "dateSource": "asset-update"
+    },
+    "dejong-lairessestraat-west.lod1": {
+      "updatedAt": "2026-12-09T17:08:26.057Z",
+      "version": "682dfc239bb09bc5",
+      "dateSource": "asset-update"
+    },
+    "dejong-lairessestraat-west.lod2": {
+      "updatedAt": "2026-12-09T17:00:08.151Z",
+      "version": "2cfdb73ea6a005bb",
+      "dateSource": "asset-update"
     }
   }
 }

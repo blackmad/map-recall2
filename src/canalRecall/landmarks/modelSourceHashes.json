@@ -1,5 +1,5 @@
 {
-  "toolchain": "a3cf824e5b99f977591a142dfa753debb63612f93a844deb884239f155a868c2",
+  "toolchain": "4bb024ccb0b3944c96180ade5207ce27fc1d61b2460f5f1ba79885fa38a53a2d",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -164,6 +164,8 @@
     "de-walvis": "5fe2ac37d22b5b34128a4bed91f288ac95eaeda979ceab0413cbea532d0adeaa",
     "de-wester": "35c5b8a06b4ef94788c1b9c6fd4d16aadbd17ea09d0c58eb2741ce9ed34d4cea",
     "de-zonne-wijzer": "6652b5b1c9ca11508fce196707f479224ace76214068e0a27cd8e42cc5a1469b",
+    "dejong-lairessestraat-oost": "740eb547f3a6c059cd34c364b1fea616054e0e81eb04f0f05fb1abf1bbc59a32",
+    "dejong-lairessestraat-west": "72308815cb29d5e6b639a81630e1212b42819243f99b730ec2e305ad548219cb",
     "delamar": "12cf2c4dca4b35b7f8c4cd513a7752740b255265cf21147396097aa72a8bcec9",
     "depot-scheepvaartmuseum": "650445027333dc71fe185b959e1875a83e54795f1f74079c008f48a7df607d24",
     "diamant-museum": "a350c3b848e20bc3ad6d83ae6f5feb02becc8d16fd35a95f9b8bec6546ad745b",

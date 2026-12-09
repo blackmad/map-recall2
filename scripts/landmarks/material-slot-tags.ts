@@ -1,3 +1,21 @@
+/** Lane blocks-dejong-lairesse-20261209: H.L. de Jong's 1923 De Lairessestraat row (ordekaart 10164), one palette for both
+ * parts, read off the 2024 leaf-off and 2025 crops (warm brown brick with purple headers, cream attic piers, white trim). */
+const DEJONG_LAIRESSE_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#86634b', why: 'the warm brown brick of the fronts, stairs, cheeks and chimneys'},
+  stone: {slot: 'stucco', measured: '#ece9df', why: 'palette name only: the white band course, ledges, eaves, canopies, pilasters, oriels and dormers'},
+  frame: {slot: 'frame', measured: '#ece9df', why: 'the white window and door frames'},
+  ochre: {slot: 'stucco', measured: '#e0d6bc', why: 'palette name only: the cream voussoirs of the pointed portals'},
+  bronze: {slot: 'stucco', measured: '#cbb98d', why: 'palette name only: the cream attic band between the attic lights'},
+  red: {slot: 'door', measured: '#5e3a26', why: 'the varnished wooden front doors'},
+  green: {slot: 'door', measured: '#38473c', why: 'the dark green portal and basement doors'},
+  slate: {slot: 'roofTile', measured: '#b0573b', why: 'palette name only: the red-orange pantile roofs'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'glass', measured: '#2e2d2b', why: 'the dark backs of the basement grilles'},
+  greyBrick: {slot: 'brick', measured: '#3a3735', why: 'palette name only: the dark glazed brick plinth'},
+  copper: {slot: 'paint', measured: '#2a2a28', why: 'palette name only: the black iron railings of the landings'},
+  pink: {slot: 'bitumen', measured: '#4a4846', why: 'palette name only: the flat roofs behind the pantile fronts'},
+  blue: {slot: 'stucco', measured: '#3f4d5c', why: 'palette name only: the dark blue-grey paint of Lassusstraat 9'},
+};
 /** Lane blocks-lammers-amsteldijk-20261209: Th.J. Lammers' 1921-23 Amsteldijk row (ordekaart 11070), one palette for both
  * parts. The 2025 crops carry a cyan cast (white frames #d5f9f9; the yellow-brown brick between the windows #7c8178 / #8d8a77, the
  * red ground storey #8e796c); hues taken at the frames' white balance. The first in-game frame read the yellow-brown a shade
@@ -1224,6 +1242,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'frame', why: 'dark shopfront frames, fascias and doors (w01-329)'},
     slate: {slot: 'bitumen', why: 'flat bitumen roofs, not slate'},
   },
+  'dejong-lairessestraat-oost': DEJONG_LAIRESSE_TAGS,
+  'dejong-lairessestraat-west': DEJONG_LAIRESSE_TAGS,
   'lammers-amsteldijk-noord': LAMMERS_TAGS,
   'lammers-amsteldijk-zuid': LAMMERS_TAGS,
   'loogman-amstelkade': LOOGMAN_TAGS,

@@ -1,0 +1,430 @@
+{
+ "schemaVersion": 1,
+ "id": "dejong-lairessestraat-west",
+ "pand": "0363100012121495",
+ "brief": "scripts/landmarks/dejong-lairessestraat-west-brief.md",
+ "signature": [
+  "portals-w02-159",
+  "loweaves-w02-159",
+  "oriel-w02-159",
+  "stair-w01-159",
+  "band-w01-159",
+  "dormers-w02-159",
+  "oriels-w10-158",
+  "pairs-w10-158"
+ ],
+ "walls": [
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 39.7,
+   "centre": [
+    4.8666505,
+    52.352433
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01144",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w01-159",
+     "kind": "other",
+     "where": "double curved brick stair on every second party line up to an iron-railed landing before a door pair",
+     "approxSizeM": [
+      8.0,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01144",
+     "how": "dressHouse: eight stepped brick blocks per flight, a brick landing slab; the curve of the flights is drawn straight"
+    },
+    {
+     "id": "railing-w01-159",
+     "kind": "balcony-ironwork",
+     "where": "black iron railing along the landing and down the flights, curled ends",
+     "approxSizeM": [
+      4.0,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01144",
+     "how": "dressHouse: top rail and bars every 0.38 m; the curls are not drawn"
+    },
+    {
+     "id": "doors-w01-159",
+     "kind": "other",
+     "where": "door pair under transom lights either side of a round brick column with a white cap under the band course",
+     "approxSizeM": [
+      3.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01144",
+     "how": "houseWins + dressHouse: two doors 0.95 m set 0.3 m in, transoms, a brick column and white cap"
+    },
+    {
+     "id": "basement-w01-159",
+     "kind": "window-shape",
+     "where": "basement door pair under the landing with oval lights either side",
+     "approxSizeM": [
+      2.6,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01144",
+     "how": "houseWins: doors 0.85 m and small square lights at the ovals"
+    },
+    {
+     "id": "band-w01-159",
+     "kind": "other",
+     "where": "white band course over the bel-etage, toothed brick course and white ledge under a cream attic band of four lights per house, white eaves",
+     "approxSizeM": [
+      100,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01144",
+     "how": "Seg bands (cream 10.2-11.85), ledgeStrips, teeth every 0.32 m, the kit coping as eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w02-159",
+   "bearing": 159,
+   "lengthM": 14.1,
+   "centre": [
+    4.8670595,
+    52.352531
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01150",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "portals-w02-159",
+     "kind": "window-shape",
+     "where": "two pairs of pointed portals with a cream-and-brick voussoir ring up short stairs between brick cheeks",
+     "approxSizeM": [
+      5.4,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01150",
+     "how": "Win.head pointed with ring.alt (cream/brick), 0.55 m porch depth, stepped stairs and cheeks"
+    },
+    {
+     "id": "loweaves-w02-159",
+     "kind": "other",
+     "where": "the centre houses 154-160 under eaves at 9.25 m and a steep pantile roof (3DBAG draws the eaves at 12.5 m)",
+     "approxSizeM": [
+      30,
+      9.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01150",
+     "how": "squareFrontTops to 9.25 m, surfaces split at t = +-15, gable cheeks at the steps"
+    },
+    {
+     "id": "dormers-w02-159",
+     "kind": "other",
+     "where": "white dormers with a pointed top on the steep centre roof",
+     "approxSizeM": [
+      1.4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01150",
+     "how": "dressHouse: extruded pentagon front, glazed"
+    },
+    {
+     "id": "oriel-w02-159",
+     "kind": "window-shape",
+     "where": "white corbelled oriel with lozenge (quatrefoil) panels at the step from the centre to the wing",
+     "approxSizeM": [
+      1.9,
+      6.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01150",
+     "how": "oriel(): white box on a corbel, lights, white panels with a brick lozenge; the quatrefoil fretwork is a lozenge"
+    },
+    {
+     "id": "chimney-w02-159",
+     "kind": "other",
+     "where": "brick chimney stack on the axis party line",
+     "approxSizeM": [
+      0.8,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01150",
+     "how": "dressHouse chimney"
+    }
+   ]
+  },
+  {
+   "tag": "w03-68",
+   "bearing": 68,
+   "lengthM": 10.3,
+   "centre": [
+    4.8661795,
+    52.352461
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w04-339",
+   "bearing": 339,
+   "lengthM": 10,
+   "centre": [
+    4.8666855,
+    52.3525925
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w05-340",
+   "bearing": 340,
+   "lengthM": 10,
+   "centre": [
+    4.8669495,
+    52.352655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w06-339",
+   "bearing": 339,
+   "lengthM": 9.8,
+   "centre": [
+    4.866421,
+    52.352529
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w07-339",
+   "bearing": 339,
+   "lengthM": 9.4,
+   "centre": [
+    4.8665625,
+    52.3525465
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w08-338",
+   "bearing": 338,
+   "lengthM": 9.2,
+   "centre": [
+    4.8668255,
+    52.3526105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w09-338",
+   "bearing": 338,
+   "lengthM": 8.5,
+   "centre": [
+    4.866266,
+    52.3524325
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241106_1111_Track20_Sphere_00011",
+   "capturedAt": "2024-11-06",
+   "checked": true,
+   "items": [],
+   "note": "the crop at this obliquity shows the neighbouring houses, not the block's own front"
+  },
+  {
+   "tag": "w10-158",
+   "bearing": 158,
+   "lengthM": 5.2,
+   "centre": [
+    4.866274,
+    52.3523
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01138",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "pairs-w10-158",
+     "kind": "window-shape",
+     "where": "window pairs split by a white pilaster rising over the lights under a brick fan, three storeys",
+     "approxSizeM": [
+      3.6,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01138",
+     "how": "towerWins + white pilaster slab; the brick fan above is not drawn"
+    },
+    {
+     "id": "canopy-w10-158",
+     "kind": "canopy",
+     "where": "white canopy slab over the ground storey of door groups and office windows, round brick piers, dark glazed plinth",
+     "approxSizeM": [
+      14,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01138",
+     "how": "dressTower slab, dark plinth band; the round piers are flat"
+    },
+    {
+     "id": "oriels-w10-158",
+     "kind": "window-shape",
+     "where": "white oriels with lozenge panels: one at the tower front's inner end, a canted one on the street corner flanked by toothed brick strips",
+     "approxSizeM": [
+      3.0,
+      10.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01137",
+     "how": "oriel() via cantedBayOn, white panels with a brick lozenge between the storey lights, toothed strips of brick slabs"
+    },
+    {
+     "id": "towerdormers-w10-158",
+     "kind": "other",
+     "where": "white pointed dormers on the tower roof",
+     "approxSizeM": [
+      1.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01138",
+     "how": "dressTower extruded pentagons"
+    }
+   ]
+  },
+  {
+   "tag": "w11-67",
+   "bearing": 67,
+   "lengthM": 4.8,
+   "centre": [
+    4.866178,
+    52.352533
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w12-339",
+   "bearing": 339,
+   "lengthM": 4.5,
+   "centre": [
+    4.8663315,
+    52.3524915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w13-250",
+   "bearing": 250,
+   "lengthM": 4.4,
+   "centre": [
+    4.8663125,
+    52.3524655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01175",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "lassus9-w13-250",
+     "kind": "other",
+     "where": "Lassusstraat 9 painted dark blue-grey, door pair with diamond transoms under the white canopy, a white oriel with quatrefoil panels",
+     "approxSizeM": [
+      4.4,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-30_07-40-42_01175",
+     "how": "wallFor blue paint, zoned rows and canopy, oriel(); transoms plain"
+    }
+   ]
+  },
+  {
+   "tag": "w14-341",
+   "bearing": 341,
+   "lengthM": 4.3,
+   "centre": [
+    4.8670545,
+    52.3526665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten, nummeraanduidingen)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 10164)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Aimed panorama views (big-pano-around.mjs) of the corners and the step",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-15_08-32-06_01168/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
