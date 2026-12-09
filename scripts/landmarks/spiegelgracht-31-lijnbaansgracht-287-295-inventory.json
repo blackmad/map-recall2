@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "spiegelgracht-31-lijnbaansgracht-287-295",
+ "pand": "0363100012177108",
+ "brief": "scripts/landmarks/spiegelgracht-31-lijnbaansgracht-287-295-brief.md",
+ "signature": [
+  "spiegelgracht-31-black-bell-gable",
+  "lijnbaansgracht-293-295-neck-gables",
+  "tweede-6-klokgevel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 45.8,
+   "centre": [4.8877165, 52.361581],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track26_Sphere_00020",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-6-klokgevel",
+     "kind": "crest",
+     "where": "Tweede Weteringdwarsstraat 4-10 north front",
+     "approxSizeM": [15.2, 11.3],
+     "plan": "modelled",
+     "how": "Red-brown brick bell gable #6 with stone coping trim, low cornice #4 and #10 brick facade",
+     "seenIn": "b_20241203_1333_Track26_Sphere_00020"
+    }
+   ]
+  },
+  {
+   "tag": "w02-218",
+   "bearing": 218,
+   "lengthM": 33.4,
+   "centre": [4.8875495, 52.361503],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00558",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "spiegelgracht-31-black-bell-gable",
+     "kind": "crest",
+     "where": "Spiegelgracht 31 / Lijnbaansgracht 287 corner",
+     "approxSizeM": [13.2, 12.8],
+     "plan": "modelled",
+     "how": "Black-painted brick curved corner bell gable over crisp white timber shopfront pui, white window frames and white gable coping",
+     "seenIn": "recording_2025-07-14_05-25-22_00558"
+    }
+   ]
+  },
+  {
+   "tag": "w03-129",
+   "bearing": 129,
+   "lengthM": 19.4,
+   "centre": [4.8878317, 52.3614793],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00565",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lijnbaansgracht-293-295-neck-gables",
+     "kind": "crest",
+     "where": "Lijnbaansgracht 293-295 south canal row",
+     "approxSizeM": [12.3, 11.4],
+     "plan": "modelled",
+     "how": "1725 charcoal and red-brown brick canal houses with souterrains, stone stoops and sandstone neck-gable trims",
+     "seenIn": "recording_2025-07-14_05-25-22_00565"
+    }
+   ]
+  },
+  {
+   "tag": "w04-194",
+   "bearing": 194,
+   "lengthM": 8.6,
+   "centre": [4.888062, 52.361478],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00564",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-12",
+   "bearing": 12,
+   "lengthM": 6.6,
+   "centre": [4.8880945, 52.361535],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002937_pano_0004_000090",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-281",
+   "bearing": 281,
+   "lengthM": 5.6,
+   "centre": [4.8879127, 52.3615228],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00545",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-101",
+   "bearing": 101,
+   "lengthM": 5.5,
+   "centre": [4.8880396, 52.3615178],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00534",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-281",
+   "bearing": 281,
+   "lengthM": 5.4,
+   "centre": [4.8880396, 52.3615173],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00543",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "vijzelgracht-21-35-nieuwe-looiersstraat-1-5",
+ "name": "Vijzelgracht 21-35 & Nieuwe Looiersstraat 1-5",
+ "heightMetres": 22.9,
+ "bagYear": 1745,
+ "galleryView": {
+  "yawDeg": 283,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6b473a",
+  "red": "#7f3f33",
+  "greyBrick": "#2d3035",
+  "stone": "#e4ded1",
+  "concrete": "#929699",
+  "frame": "#efeae0",
+  "dark": "#1d2024",
+  "bronze": "#463125",
+  "ochre": "#9c573f",
+  "slate": "#3d4147",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012252762, 0363100012168500, 0363100012168501, 0363100012175542, 0363100012175482, 0363100012175481, 0363100012168490, 0363100012179902, 0363100012179907; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/vijzelgracht-21-35-nieuwe-looiersstraat-1-5-brief.md & vijzelgracht-21-35-nieuwe-looiersstraat-1-5-inventory.json.",
+ "attribution": {
+  "title": "Vijzelgracht 21-35 & Nieuwe Looiersstraat 1-5",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

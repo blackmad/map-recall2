@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "derde-weteringdwarsstraat-26-36",
+ "pand": "0363100012175080",
+ "brief": "scripts/landmarks/derde-weteringdwarsstraat-26-36-brief.md",
+ "signature": [
+  "derde-30-brick-terrace",
+  "derde-26b-atelier-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 24.5,
+   "centre": [4.8903235, 52.3609595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00291",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-30-brick-terrace",
+     "kind": "relief",
+     "where": "Derde Weteringdwarsstraat 30 north front",
+     "approxSizeM": [24.5, 13.5],
+     "plan": "modelled",
+     "how": "1981 curving brown-brick row with continuous concrete lintel bands & 3 window tiers",
+     "seenIn": "recording_2025-07-14_05-25-22_00291"
+    }
+   ]
+  },
+  {
+   "tag": "w02-281",
+   "bearing": 281,
+   "lengthM": 7.8,
+   "centre": [4.8901365, 52.3609455],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00297",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-26b-atelier-front",
+     "kind": "other",
+     "where": "Derde Weteringdwarsstraat 26B west/north corner",
+     "approxSizeM": [9.2, 10.8],
+     "plan": "modelled",
+     "how": "1921 charcoal & brick corner with large dark steel-framed ground atelier glazing",
+     "seenIn": "recording_2025-07-14_05-25-22_00297"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 5.7,
+   "centre": [4.8904905, 52.360914],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00284",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

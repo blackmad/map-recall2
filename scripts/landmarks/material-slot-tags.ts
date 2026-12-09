@@ -545,6 +545,22 @@ const AF08_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+const AH03_SW_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6b473b', why: 'warm brown Weteringbuurt canal and weaver-quarter brickwork'},
+  red: {slot: 'brick', measured: '#804133', why: 'warm red-brown Eclectic and Neo-Renaissance brickwork'},
+  greyBrick: {slot: 'brick', measured: '#2e3136', why: 'dark charcoal painted weaver-house brick and shopfront piers'},
+  stone: {slot: 'stucco', measured: '#e4ded1', why: 'sandstone speklagen, portals, cornices and neoclassical stuccoed fronts'},
+  concrete: {slot: 'stucco', measured: '#929699', why: 'grey stone souterrains, stoops, plinths and lintels'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes, shopfront frames and eaves cornices'},
+  dark: {slot: 'frame', measured: '#1e2125', why: 'dark panel doors, carriage portals and steel mullions'},
+  bronze: {slot: 'paint', measured: '#463125', why: 'varnished walnut timber shopfronts and doors'},
+  ochre: {slot: 'roofTile', measured: '#9c573f', why: 'clay pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#3f4348', why: 'slate mansards, dormers and flat roof decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'historic green doors and painted trim'},
+  gold: {slot: 'paint', measured: '#cfa24a', why: 'warm ochre accents'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4367,6 +4383,20 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3': AF08_NORTH_TAGS,
   'raamgracht-7-15-zandstraat-6-10': AF08_NORTH_TAGS,
   'kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32': AF08_NORTH_TAGS,
+  'weteringstraat-29-37-tweede-weteringdwarsstraat-34-38': AH03_SW_TAGS,
+  'tweede-weteringdwarsstraat-40-60': AH03_SW_TAGS,
+  'derde-weteringdwarsstraat-7-25': AH03_SW_TAGS,
+  'vijzelgracht-14-16-weteringdwarsstraat': AH03_SW_TAGS,
+  'spiegelgracht-31-lijnbaansgracht-287-295': AH03_SW_TAGS,
+  'tweede-weteringdwarsstraat-12-24-weteringstraat-28-34': AH03_SW_TAGS,
+  'lijnbaansgracht-296-302a-weteringstraat-36-48': AH03_SW_TAGS,
+  'vijzelgracht-21-35-nieuwe-looiersstraat-1-5': AH03_SW_TAGS,
+  'nieuwe-looiersstraat-9-35-noorderstraat-44-46': AH03_SW_TAGS,
+  'weteringstraat-39-45-lijnbaansgracht-304-305': AH03_SW_TAGS,
+  'vijzelgracht-20-26-derde-weteringdwarsstraat-38-44': AH03_SW_TAGS,
+  'noorderstraat-6-42': AH03_SW_TAGS,
+  'derde-weteringdwarsstraat-26-36': AH03_SW_TAGS,
+  'reguliersgracht-126-130-nieuwe-looiersstraat-156': AH03_SW_TAGS,
 };
 
 /**

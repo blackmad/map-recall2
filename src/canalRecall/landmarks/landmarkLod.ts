@@ -177,6 +177,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-433-437-singel-462-464': 420,
   'singel-454-458': 420,
   'kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32': 420,
+  'noorderstraat-6-42': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

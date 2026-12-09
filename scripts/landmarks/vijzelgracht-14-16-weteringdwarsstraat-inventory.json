@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-14-16-weteringdwarsstraat",
+ "pand": "0363100012168489",
+ "brief": "scripts/landmarks/vijzelgracht-14-16-weteringdwarsstraat-brief.md",
+ "signature": [
+  "derde-27-33-weaver-cottages",
+  "tweede-62-70-weaver-cottages",
+  "vijzelgracht-14-16-eclectic-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 45.8,
+   "centre": [4.8906385, 52.360998],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001176_pano_0001_000449",
+   "capturedAt": "2019-05-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-27-33-weaver-cottages",
+     "kind": "other",
+     "where": "Derde Weteringdwarsstraat 27-35 south front",
+     "approxSizeM": [45.8, 14.8],
+     "plan": "modelled",
+     "how": "1670 Noordsche Bos weaver cottages #27-33 with raised stoops, souterrains and white multipane sashes beside 1880 #35 corner",
+     "seenIn": "TMX7316010203-001176_pano_0001_000449"
+    }
+   ]
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 35.5,
+   "centre": [4.8907949, 52.3612145],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00500",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-62-70-weaver-cottages",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 62-70 north front",
+     "approxSizeM": [41, 13.5],
+     "plan": "modelled",
+     "how": "1670 weaver cottages #64-70 and 1768 #62 with white multipane windows, paired porch bays and cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00500"
+    }
+   ]
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 19.8,
+   "centre": [4.8910005, 52.361047],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00195",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht-14-16-eclectic-corner",
+     "kind": "relief",
+     "where": "Vijzelgracht 14-16 east front",
+     "approxSizeM": [25.6, 14.9],
+     "plan": "modelled",
+     "how": "1905 brick and cream-stone corner block (H. Moen) with sandstone stringcourses, loggia stoop and bracketed cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00195"
+    }
+   ]
+  },
+  {
+   "tag": "w04-11",
+   "bearing": 11,
+   "lengthM": 13.9,
+   "centre": [4.8903675, 52.361265],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00506",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-191",
+   "bearing": 191,
+   "lengthM": 10.1,
+   "centre": [4.89096, 52.3611425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00283",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-11",
+   "bearing": 11,
+   "lengthM": 10.1,
+   "centre": [4.8909595, 52.3611425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00498",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-103",
+   "bearing": 103,
+   "lengthM": 5.7,
+   "centre": [4.891042, 52.361159],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00192",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-282",
+   "bearing": 282,
+   "lengthM": 5.3,
+   "centre": [4.890406, 52.3611035],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00294",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

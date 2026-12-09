@@ -1,0 +1,29 @@
+{
+ "id": "vijzelgracht-20-26-derde-weteringdwarsstraat-38-44",
+ "name": "Vijzelgracht 20-26 & Derde Weteringdwarsstraat 38-44",
+ "heightMetres": 14.4,
+ "bagYear": 1680,
+ "galleryView": {
+  "yawDeg": 102,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6d483b",
+  "red": "#7f3f33",
+  "greyBrick": "#2d3034",
+  "stone": "#e4ded1",
+  "concrete": "#929699",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#463125",
+  "ochre": "#a25b3f",
+  "slate": "#3f4348",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012175546, 0363100012175725, 0363100012175791, 0363100012175795, 0363100012175721, 0363100012175722, 0363100012175723; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/vijzelgracht-20-26-derde-weteringdwarsstraat-38-44-brief.md & vijzelgracht-20-26-derde-weteringdwarsstraat-38-44-inventory.json.",
+ "attribution": {
+  "title": "Vijzelgracht 20-26 & Derde Weteringdwarsstraat 38-44",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

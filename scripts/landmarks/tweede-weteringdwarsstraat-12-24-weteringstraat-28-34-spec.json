@@ -1,0 +1,29 @@
+{
+ "id": "tweede-weteringdwarsstraat-12-24-weteringstraat-28-34",
+ "name": "Tweede Weteringdwarsstraat 12-24 & Weteringstraat 28-34",
+ "heightMetres": 18.3,
+ "bagYear": 1865,
+ "galleryView": {
+  "yawDeg": 11,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#68473c",
+  "red": "#7d4436",
+  "greyBrick": "#313439",
+  "stone": "#e3ddd0",
+  "concrete": "#95999c",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#453126",
+  "ochre": "#98553e",
+  "slate": "#3f4247",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012177611, 0363100012177547, 0363100012177546, 0363100012177379, 0363100012177378, 0363100012177377, 0363100012177375, 0363100012177616, 0363100012177374, 0363100012177373, 0363100012171978; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/tweede-weteringdwarsstraat-12-24-weteringstraat-28-34-brief.md & tweede-weteringdwarsstraat-12-24-weteringstraat-28-34-inventory.json.",
+ "attribution": {
+  "title": "Tweede Weteringdwarsstraat 12-24 & Weteringstraat 28-34",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

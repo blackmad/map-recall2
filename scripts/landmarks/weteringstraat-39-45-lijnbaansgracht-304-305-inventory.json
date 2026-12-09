@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringstraat-39-45-lijnbaansgracht-304-305",
+ "pand": "0363100012171825",
+ "brief": "scripts/landmarks/weteringstraat-39-45-lijnbaansgracht-304-305-brief.md",
+ "signature": [
+  "weteringstraat-41-45-speklagen-corner",
+  "lijnbaansgracht-305a-modern-oriel",
+  "derde-weteringdwarsstraat-2-14a-brick-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 43.9,
+   "centre": [4.889305, 52.361075],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00305",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-weteringdwarsstraat-2-14a-brick-row",
+     "kind": "other",
+     "where": "Derde Weteringdwarsstraat 2-14A north front",
+     "approxSizeM": [59.8, 13.7],
+     "plan": "modelled",
+     "how": "Curving brick facades with ground carriage doors, stone cornices and 2-3 window tiers",
+     "seenIn": "recording_2025-07-14_05-25-22_00305"
+    }
+   ]
+  },
+  {
+   "tag": "w02-191",
+   "bearing": 191,
+   "lengthM": 34.9,
+   "centre": [4.889278, 52.36079],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000705_pano_0000_001905",
+   "capturedAt": "2018-05-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwe-weteringstraat-49-glazed-bays",
+     "kind": "other",
+     "where": "Nieuwe Weteringstraat 49 east/south front",
+     "approxSizeM": [20.3, 12.8],
+     "plan": "modelled",
+     "how": "Red-brown brick wall with stacked cream-framed glazed infill panels and double-height center opening",
+     "seenIn": "TMX7316010203-000705_pano_0000_001905"
+    }
+   ]
+  },
+  {
+   "tag": "w03-11",
+   "bearing": 11,
+   "lengthM": 34.4,
+   "centre": [4.8893136, 52.3608865],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00304",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-284",
+   "bearing": 284,
+   "lengthM": 20.7,
+   "centre": [4.8887245, 52.3610475],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00573",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringstraat-41-45-speklagen-corner",
+     "kind": "relief",
+     "where": "Weteringstraat 39A-45 west front",
+     "approxSizeM": [21.8, 18.0],
+     "plan": "modelled",
+     "how": "White-plastered #41 flanked by red/brown Neo-Renaissance #43-#45 corner with sandstone speklagen & cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00573"
+    }
+   ]
+  },
+  {
+   "tag": "w05-191",
+   "bearing": 191,
+   "lengthM": 14.3,
+   "centre": [4.8894865, 52.360954],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00589",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-190",
+   "bearing": 190,
+   "lengthM": 12,
+   "centre": [4.8892995, 52.360985],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00586",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-216",
+   "bearing": 216,
+   "lengthM": 11.6,
+   "centre": [4.888897, 52.3608625],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002926_pano_0000_000009",
+   "capturedAt": "2023-01-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "lijnbaansgracht-305a-modern-oriel",
+     "kind": "balcony-ironwork",
+     "where": "Lijnbaansgracht 304A-305A canal front",
+     "approxSizeM": [26.9, 19.0],
+     "plan": "modelled",
+     "how": "Red-brick postmodern canal elevation with double-height entry, projecting dark oriel bay & balcony",
+     "seenIn": "TMX7316010203-002926_pano_0000_000009"
+    }
+   ]
+  },
+  {
+   "tag": "w08-281",
+   "bearing": 281,
+   "lengthM": 8.8,
+   "centre": [4.8888616, 52.3610852],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00314",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

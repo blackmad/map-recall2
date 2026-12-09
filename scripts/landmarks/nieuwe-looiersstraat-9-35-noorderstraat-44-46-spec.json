@@ -1,0 +1,29 @@
+{
+ "id": "nieuwe-looiersstraat-9-35-noorderstraat-44-46",
+ "name": "Nieuwe Looiersstraat 9-35 & Noorderstraat 44-46",
+ "heightMetres": 18.3,
+ "bagYear": 1908,
+ "galleryView": {
+  "yawDeg": 191,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6e4c41",
+  "red": "#844335",
+  "greyBrick": "#313438",
+  "stone": "#e3dcd0",
+  "concrete": "#92979a",
+  "frame": "#efebe1",
+  "dark": "#1f2226",
+  "bronze": "#473227",
+  "ochre": "#9a573f",
+  "slate": "#3f4348",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179908, 0363100100091869, 0363100012179909, 0363100012179903, 0363100012168098, 0363100012168249, 0363100012179121, 0363100012179120; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/nieuwe-looiersstraat-9-35-noorderstraat-44-46-brief.md & nieuwe-looiersstraat-9-35-noorderstraat-44-46-inventory.json.",
+ "attribution": {
+  "title": "Nieuwe Looiersstraat 9-35 & Noorderstraat 44-46",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

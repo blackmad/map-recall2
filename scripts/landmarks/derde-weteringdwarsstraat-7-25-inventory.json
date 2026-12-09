@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "id": "derde-weteringdwarsstraat-7-25",
+ "pand": "0363100012175069",
+ "brief": "scripts/landmarks/derde-weteringdwarsstraat-7-25-brief.md",
+ "signature": [
+  "derde-17-21-banded-apartments",
+  "derde-7-15-weaver-stoops",
+  "derde-23-25-heemskerkhofje"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 24.6,
+   "centre": [4.889894, 52.361083],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001681_pano_0000_007166",
+   "capturedAt": "2020-04-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-17-21-banded-apartments",
+     "kind": "relief",
+     "where": "Derde Weteringdwarsstraat 17-21 central Eclectic row",
+     "approxSizeM": [24.6, 14.2],
+     "plan": "modelled",
+     "how": "1886-1895 brown-red brick Eclectic flats with sandstone horizontal speklagen bands, wide dark-framed windows and cornices",
+     "seenIn": "TMX7316010203-001681_pano_0000_007166"
+    }
+   ]
+  },
+  {
+   "tag": "w02-281",
+   "bearing": 281,
+   "lengthM": 13.1,
+   "centre": [4.8897341, 52.361161],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00303",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-7-15-weaver-stoops",
+     "kind": "other",
+     "where": "Derde Weteringdwarsstraat 7-15 west half",
+     "approxSizeM": [40.9, 14.2],
+     "plan": "modelled",
+     "how": "17th- and 19th-c. brown brick weaver cottages #7, #11, #13 with raised stoops, white multipane sashes and taller #9 and #15",
+     "seenIn": "recording_2025-07-14_05-25-22_00303"
+    }
+   ]
+  },
+  {
+   "tag": "w03-101",
+   "bearing": 101,
+   "lengthM": 9.1,
+   "centre": [4.8900845, 52.361103],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00290",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-23-25-heemskerkhofje",
+     "kind": "other",
+     "where": "Derde Weteringdwarsstraat 23-25 east end (Heemskerkhofje)",
+     "approxSizeM": [16.4, 10.6],
+     "plan": "modelled",
+     "how": "1670 #23 and 1898 Heemskerkhofje #25 brown brick facades with sandstone trim and white sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00290"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

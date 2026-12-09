@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "id": "noorderstraat-6-42",
+ "pand": "0363100012165041",
+ "brief": "scripts/landmarks/noorderstraat-6-42-brief.md",
+ "signature": [
+  "noorderstraat-6-42-weaver-terrace"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 97.6,
+   "centre": [4.892674, 52.3613395],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01118",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorderstraat-6-42-weaver-terrace",
+     "kind": "other",
+     "where": "Noorderstraat 6-42 north front",
+     "approxSizeM": [97.6, 10.4],
+     "plan": "modelled",
+     "how": "16 subdivided 1670 Noordsche Bos weaver cottages in charcoal & dark brick with stoops, triple workshop doors, basement lights & roof dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_01118"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 97.5,
+   "centre": [4.892637, 52.3612375],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

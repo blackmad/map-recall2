@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-126-130-nieuwe-looiersstraat-156",
+ "pand": "0363100012180069",
+ "brief": "scripts/landmarks/reguliersgracht-126-130-nieuwe-looiersstraat-156-brief.md",
+ "signature": [
+  "reguliersgracht-130-neoclassical-mansion",
+  "nieuwe-looiersstraat-156-stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 18.4,
+   "centre": [4.8959439, 52.3602355],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00705",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersgracht-130-neoclassical-mansion",
+     "kind": "relief",
+     "where": "Reguliersgracht 130 & Nieuwe Looiersstraat 156 east front",
+     "approxSizeM": [18.4, 15.5],
+     "plan": "modelled",
+     "how": "White neoclassical #130 mansion with central arched portal, balcony, stone cornice & mansard dormers beside charcoal #156",
+     "seenIn": "recording_2025-07-14_05-25-22_00705"
+    }
+   ]
+  },
+  {
+   "tag": "w02-189",
+   "bearing": 189,
+   "lengthM": 14.7,
+   "centre": [4.8958415, 52.360163],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00688",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-11",
+   "bearing": 11,
+   "lengthM": 11.4,
+   "centre": [4.895858, 52.3603275],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00771",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwe-looiersstraat-156-stoops",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 156 north street front",
+     "approxSizeM": [11.4, 13.7],
+     "plan": "modelled",
+     "how": "Charcoal brick townhouse with twin raised stoops, white door frames, basement windows & cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00771"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

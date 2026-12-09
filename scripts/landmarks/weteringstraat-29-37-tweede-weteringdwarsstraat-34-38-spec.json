@@ -1,0 +1,29 @@
+{
+ "id": "weteringstraat-29-37-tweede-weteringdwarsstraat-34-38",
+ "name": "Weteringstraat 29-37 & Tweede Weteringdwarsstraat 34-38",
+ "heightMetres": 14.4,
+ "bagYear": 1880,
+ "galleryView": {
+  "yawDeg": 235,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#68473c",
+  "red": "#7d4436",
+  "greyBrick": "#313439",
+  "stone": "#e3ddd0",
+  "concrete": "#95999c",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#453126",
+  "ochre": "#98553e",
+  "slate": "#3f4247",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012175101, 0363100012175901, 0363100012171985, 0363100012171986, 0363100100091617, 0363100012175079, 0363100012175902, 0363100012175899, 0363100012171988; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/weteringstraat-29-37-tweede-weteringdwarsstraat-34-38-brief.md & weteringstraat-29-37-tweede-weteringdwarsstraat-34-38-inventory.json.",
+ "attribution": {
+  "title": "Weteringstraat 29-37 & Tweede Weteringdwarsstraat 34-38",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

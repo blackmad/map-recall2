@@ -931,6 +931,20 @@ import {buildKloveniersburgwal121SintAntoniesbreestraat214} from './kloveniersbu
 import {buildNieuweHoogstraat2048Zanddwarsstraat13} from './nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3-builder';
 import {buildRaamgracht715Zandstraat610} from './raamgracht-7-15-zandstraat-6-10-builder';
 import {buildKloveniersburgwal2329SintAntoniesbreestraat1632} from './kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32-builder';
+import {buildWeteringstraat2937TweedeWeteringdwarsstraat3438} from './weteringstraat-29-37-tweede-weteringdwarsstraat-34-38-builder';
+import {buildTweedeWeteringdwarsstraat4060} from './tweede-weteringdwarsstraat-40-60-builder';
+import {buildDerdeWeteringdwarsstraat725} from './derde-weteringdwarsstraat-7-25-builder';
+import {buildVijzelgracht1416Weteringdwarsstraat} from './vijzelgracht-14-16-weteringdwarsstraat-builder';
+import {buildSpiegelgracht31Lijnbaansgracht287295} from './spiegelgracht-31-lijnbaansgracht-287-295-builder';
+import {buildTweedeWeteringdwarsstraat1224Weteringstraat2834} from './tweede-weteringdwarsstraat-12-24-weteringstraat-28-34-builder';
+import {buildLijnbaansgracht296302aWeteringstraat3648} from './lijnbaansgracht-296-302a-weteringstraat-36-48-builder';
+import {buildVijzelgracht2135NieuweLooiersstraat15} from './vijzelgracht-21-35-nieuwe-looiersstraat-1-5-builder';
+import {buildNieuweLooiersstraat935Noorderstraat4446} from './nieuwe-looiersstraat-9-35-noorderstraat-44-46-builder';
+import {buildWeteringstraat3945Lijnbaansgracht304305} from './weteringstraat-39-45-lijnbaansgracht-304-305-builder';
+import {buildVijzelgracht2026DerdeWeteringdwarsstraat3844} from './vijzelgracht-20-26-derde-weteringdwarsstraat-38-44-builder';
+import {buildNoorderstraat642} from './noorderstraat-6-42-builder';
+import {buildDerdeWeteringdwarsstraat2636} from './derde-weteringdwarsstraat-26-36-builder';
+import {buildReguliersgracht126130NieuweLooiersstraat156} from './reguliersgracht-126-130-nieuwe-looiersstraat-156-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2134,6 +2148,20 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3')buildNieuweHoogstraat2048Zanddwarsstraat13(w,d,helpers);
     else if(id==='raamgracht-7-15-zandstraat-6-10')buildRaamgracht715Zandstraat610(w,d,helpers);
     else if(id==='kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32')buildKloveniersburgwal2329SintAntoniesbreestraat1632(w,d,helpers);
+    else if(id==='weteringstraat-29-37-tweede-weteringdwarsstraat-34-38')buildWeteringstraat2937TweedeWeteringdwarsstraat3438(w,d,helpers);
+    else if(id==='tweede-weteringdwarsstraat-40-60')buildTweedeWeteringdwarsstraat4060(w,d,helpers);
+    else if(id==='derde-weteringdwarsstraat-7-25')buildDerdeWeteringdwarsstraat725(w,d,helpers);
+    else if(id==='vijzelgracht-14-16-weteringdwarsstraat')buildVijzelgracht1416Weteringdwarsstraat(w,d,helpers);
+    else if(id==='spiegelgracht-31-lijnbaansgracht-287-295')buildSpiegelgracht31Lijnbaansgracht287295(w,d,helpers);
+    else if(id==='tweede-weteringdwarsstraat-12-24-weteringstraat-28-34')buildTweedeWeteringdwarsstraat1224Weteringstraat2834(w,d,helpers);
+    else if(id==='lijnbaansgracht-296-302a-weteringstraat-36-48')buildLijnbaansgracht296302aWeteringstraat3648(w,d,helpers);
+    else if(id==='vijzelgracht-21-35-nieuwe-looiersstraat-1-5')buildVijzelgracht2135NieuweLooiersstraat15(w,d,helpers);
+    else if(id==='nieuwe-looiersstraat-9-35-noorderstraat-44-46')buildNieuweLooiersstraat935Noorderstraat4446(w,d,helpers);
+    else if(id==='weteringstraat-39-45-lijnbaansgracht-304-305')buildWeteringstraat3945Lijnbaansgracht304305(w,d,helpers);
+    else if(id==='vijzelgracht-20-26-derde-weteringdwarsstraat-38-44')buildVijzelgracht2026DerdeWeteringdwarsstraat3844(w,d,helpers);
+    else if(id==='noorderstraat-6-42')buildNoorderstraat642(w,d,helpers);
+    else if(id==='derde-weteringdwarsstraat-26-36')buildDerdeWeteringdwarsstraat2636(w,d,helpers);
+    else if(id==='reguliersgracht-126-130-nieuwe-looiersstraat-156')buildReguliersgracht126130NieuweLooiersstraat156(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

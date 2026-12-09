@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "lijnbaansgracht-296-302a-weteringstraat-36-48",
+ "pand": "0363100012171976",
+ "brief": "scripts/landmarks/lijnbaansgracht-296-302a-weteringstraat-36-48-brief.md",
+ "signature": [
+  "lijnbaansgracht-301-302-neck-gables",
+  "lijnbaansgracht-302a-white-stucco",
+  "weteringstraat-46-stone-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-218",
+   "bearing": 218,
+   "lengthM": 36.7,
+   "centre": [4.8883745, 52.361109],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00572",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lijnbaansgracht-301-302-neck-gables",
+     "kind": "crest",
+     "where": "Lijnbaansgracht 296-302 canal stretch",
+     "approxSizeM": [31.7, 13.8],
+     "plan": "modelled",
+     "how": "Twin 1725/1905 brown-brick neck-gable houses #301-302 sharing stone stoop beside #296-299 brick facades",
+     "seenIn": "recording_2025-07-14_05-25-22_00572"
+    },
+    {
+     "id": "lijnbaansgracht-302a-white-stucco",
+     "kind": "other",
+     "where": "Lijnbaansgracht 302A / Weteringstraat 48 corner",
+     "approxSizeM": [16.6, 10.6],
+     "plan": "modelled",
+     "how": "Cream-white stuccoed #302A with teal ground doors and white cornice turning into Weteringstraat 48",
+     "seenIn": "recording_2025-07-14_05-25-22_00572"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 31.7,
+   "centre": [4.8886375, 52.361147],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00309",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringstraat-46-stone-portal",
+     "kind": "relief",
+     "where": "Weteringstraat 40-48 east street front",
+     "approxSizeM": [31.5, 14.7],
+     "plan": "modelled",
+     "how": "Brown brick townhouses with white garage lintel #48, sandstone portal & stoop #46 and wide shopfronts #40-42",
+     "seenIn": "recording_2025-07-14_05-25-22_00309"
+    }
+   ]
+  },
+  {
+   "tag": "w03-309",
+   "bearing": 309,
+   "lengthM": 25.6,
+   "centre": [4.8882784, 52.3613005],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00538",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lijnbaansgracht-296-nw-wing",
+     "kind": "other",
+     "where": "Lijnbaansgracht 296 north wing",
+     "approxSizeM": [20.0, 9.6],
+     "plan": "modelled",
+     "how": "Dark brown brick wing with white timber shopfront and multipane sash bays",
+     "seenIn": "recording_2025-07-14_05-25-22_00538"
+    }
+   ]
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 5.2,
+   "centre": [4.8885305, 52.361367],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00531",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-weteringdwarsstraat-12-24-weteringstraat-28-34",
+ "pand": "0363100012177611",
+ "brief": "scripts/landmarks/tweede-weteringdwarsstraat-12-24-weteringstraat-28-34-brief.md",
+ "signature": [
+  "tweede-14-24-neck-gable-row",
+  "weteringstraat-28-corner-shop",
+  "weteringstraat-30-34-low-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 19.6,
+   "centre": [4.88872, 52.361372],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00525",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringstraat-30-34-low-row",
+     "kind": "other",
+     "where": "Weteringstraat 28-34 east street front",
+     "approxSizeM": [19.6, 16.1],
+     "plan": "modelled",
+     "how": "Tall 1861 corner #28 beside low 19th-c. #30-32 and 1937 #34 townhouses with white sashes and cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00525"
+    }
+   ]
+  },
+  {
+   "tag": "w02-12",
+   "bearing": 12,
+   "lengthM": 18.8,
+   "centre": [4.8885365, 52.3614835],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00335",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-14-24-neck-gable-row",
+     "kind": "crest",
+     "where": "Tweede Weteringdwarsstraat 12-24 north front",
+     "approxSizeM": [30.8, 12.8],
+     "plan": "modelled",
+     "how": "Charcoal and brown brick 19th-c. houses #14-22 with sandstone neck-gable trims, raised stoops and white multipane sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00335"
+    },
+    {
+     "id": "weteringstraat-28-corner-shop",
+     "kind": "canopy",
+     "where": "Weteringstraat 28 / Tweede Weteringdwarsstraat corner",
+     "approxSizeM": [11.5, 13.5],
+     "plan": "modelled",
+     "how": "1861 brown-brick corner house with cream-white timber shopfront surround, stone lintel bands and cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00335"
+    }
+   ]
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 9.2,
+   "centre": [4.888388, 52.3614595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00538",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

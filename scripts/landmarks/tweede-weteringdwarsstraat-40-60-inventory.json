@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-weteringdwarsstraat-40-60",
+ "pand": "0363100012172039",
+ "brief": "scripts/landmarks/tweede-weteringdwarsstraat-40-60-brief.md",
+ "signature": [
+  "tweede-40-44-stone-portal",
+  "tweede-46-58-garages-juliets",
+  "tweede-50-52-weaver-cottages"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 27.8,
+   "centre": [4.8896425, 52.361353],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00516",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-46-58-garages-juliets",
+     "kind": "balcony-ironwork",
+     "where": "Tweede Weteringdwarsstraat 46-58 north front",
+     "approxSizeM": [24.5, 13.5],
+     "plan": "modelled",
+     "how": "1929 brown brick terrace with dark ground garage doors, wide 3-pane upper windows and dark Juliet balcony railings",
+     "seenIn": "recording_2025-07-14_05-25-22_00516"
+    },
+    {
+     "id": "tweede-50-52-weaver-cottages",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 50-52 center historic pair",
+     "approxSizeM": [8.2, 10.6],
+     "plan": "modelled",
+     "how": "1762 brown brick historic houses with white sash frames and walnut doors",
+     "seenIn": "recording_2025-07-14_05-25-22_00516"
+    }
+   ]
+  },
+  {
+   "tag": "w02-101",
+   "bearing": 101,
+   "lengthM": 11.3,
+   "centre": [4.8898275, 52.361279],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00510",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-60-corner-shop",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 60 east flank",
+     "approxSizeM": [11.2, 12.7],
+     "plan": "modelled",
+     "how": "Brown brick corner facade with dark shopfront fascia, timber door and white-framed upper sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00510"
+    }
+   ]
+  },
+  {
+   "tag": "w03-191",
+   "bearing": 191,
+   "lengthM": 11,
+   "centre": [4.8894895, 52.3612695],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00303",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-40-60-courtyard-south",
+     "kind": "other",
+     "where": "South courtyard walls",
+     "approxSizeM": [11, 13],
+     "plan": "simplified",
+     "how": "Brown brick courtyard facades with zoned sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00303"
+    }
+   ]
+  },
+  {
+   "tag": "w04-191",
+   "bearing": 191,
+   "lengthM": 8.3,
+   "centre": [4.8897025, 52.361231],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00300",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 8.1,
+   "centre": [4.889346, 52.361266],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00305",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-12",
+   "bearing": 12,
+   "lengthM": 8,
+   "centre": [4.8893818, 52.361383],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track21_Sphere_00009",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-40-44-stone-portal",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 40-44 west end",
+     "approxSizeM": [19, 15.6],
+     "plan": "modelled",
+     "how": "Tall 1929 brown brick block with grey stone plinth, double walnut doors, horizontal ribbon windows and cornice",
+     "seenIn": "b_20241203_1333_Track21_Sphere_00009"
+    }
+   ]
+  },
+  {
+   "tag": "w07-191",
+   "bearing": 191,
+   "lengthM": 5.4,
+   "centre": [4.889602, 52.3612365],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00301",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

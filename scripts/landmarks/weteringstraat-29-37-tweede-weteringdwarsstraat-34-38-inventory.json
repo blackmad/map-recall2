@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringstraat-29-37-tweede-weteringdwarsstraat-34-38",
+ "pand": "0363100012175101",
+ "brief": "scripts/landmarks/weteringstraat-29-37-tweede-weteringdwarsstraat-34-38-brief.md",
+ "signature": [
+  "derde-3-5-rusticated-pui",
+  "weteringstraat-29-37-shopfronts",
+  "tweede-34-38-brick-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 27.3,
+   "centre": [4.888827, 52.3613245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00533",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringstraat-29-37-shopfronts",
+     "kind": "other",
+     "where": "Weteringstraat 29-37 west street row",
+     "approxSizeM": [21.3, 11.1],
+     "plan": "modelled",
+     "how": "17th-c. brown brick corner #29-31 with white sash windows and #33-37 sandstone-framed shopfronts and cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00533"
+    }
+   ]
+  },
+  {
+   "tag": "w02-191",
+   "bearing": 191,
+   "lengthM": 13.6,
+   "centre": [4.889027, 52.361179],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001681_pano_0000_007154",
+   "capturedAt": "2020-04-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-3-5-rusticated-pui",
+     "kind": "relief",
+     "where": "Derde Weteringdwarsstraat 3-5 south front",
+     "approxSizeM": [8.2, 13.9],
+     "plan": "modelled",
+     "how": "Cream rusticated sandstone ground pui with cornice, twin dark doors over stone stoop and red-brick upper storeys",
+     "seenIn": "TMX7316010203-001681_pano_0000_007154"
+    }
+   ]
+  },
+  {
+   "tag": "w03-101",
+   "bearing": 101,
+   "lengthM": 10.6,
+   "centre": [4.8890765, 52.361371],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00520",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-38-east-return",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 38 east return",
+     "approxSizeM": [10.6, 12.8],
+     "plan": "modelled",
+     "how": "Grey stone plinth, dark garage and walnut door under 3 storeys of white-framed sash windows",
+     "seenIn": "recording_2025-07-14_05-25-22_00520"
+    }
+   ]
+  },
+  {
+   "tag": "w04-11",
+   "bearing": 11,
+   "lengthM": 8,
+   "centre": [4.8890336, 52.3614248],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00336",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-34-38-brick-cornice",
+     "kind": "other",
+     "where": "Tweede Weteringdwarsstraat 34-38 north front",
+     "approxSizeM": [24.5, 13.4],
+     "plan": "modelled",
+     "how": "1930s brown-brick townhouses with stone plinths, dark ground doors and continuous cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00336"
+    }
+   ]
+  },
+  {
+   "tag": "w05-189",
+   "bearing": 189,
+   "lengthM": 5.8,
+   "centre": [4.888885, 52.361184],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00316",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringstraat-37-south-wing",
+     "kind": "other",
+     "where": "Weteringstraat 37 south wing",
+     "approxSizeM": [5.8, 11.0],
+     "plan": "modelled",
+     "how": "Brown brick facade with cream shopfront lintel and multipane sash bays",
+     "seenIn": "recording_2025-07-14_05-25-22_00316"
+    }
+   ]
+  },
+  {
+   "tag": "w06-12",
+   "bearing": 12,
+   "lengthM": 5.2,
+   "centre": [4.8891125, 52.3612535],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00523",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-12",
+   "bearing": 12,
+   "lengthM": 4.5,
+   "centre": [4.8889465, 52.361445],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00334",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringstraat-29-north-stoop",
+     "kind": "other",
+     "where": "Weteringstraat 29 north flank on Tweede Weteringdwarsstraat",
+     "approxSizeM": [7.0, 11.1],
+     "plan": "modelled",
+     "how": "1670 brown brick weaver house with white multipane windows, raised stone stoop and cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00334"
+    }
+   ]
+  },
+  {
+   "tag": "w08-191",
+   "bearing": 191,
+   "lengthM": 4.4,
+   "centre": [4.8888145, 52.3612015],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00316",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-101",
+   "bearing": 101,
+   "lengthM": 4.1,
+   "centre": [4.8889935, 52.361307],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00304",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

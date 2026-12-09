@@ -1,0 +1,29 @@
+{
+ "id": "weteringstraat-39-45-lijnbaansgracht-304-305",
+ "name": "Weteringstraat 39-45 & Lijnbaansgracht 304-305",
+ "heightMetres": 19.8,
+ "bagYear": 1865,
+ "galleryView": {
+  "yawDeg": 217,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6f4b3e",
+  "red": "#884334",
+  "greyBrick": "#323539",
+  "stone": "#e4ded2",
+  "concrete": "#92979a",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#473227",
+  "ochre": "#9a573f",
+  "slate": "#3f4348",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171825, 0363100012171888, 0363100012171826, 0363100012176837, 0363100012171984, 0363100012175083, 0363100012175085, 0363100012175086, 0363100012175087, 0363100012175071, 0363100012175065, 0363100012175070, 0363100012175081; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/weteringstraat-39-45-lijnbaansgracht-304-305-brief.md & weteringstraat-39-45-lijnbaansgracht-304-305-inventory.json.",
+ "attribution": {
+  "title": "Weteringstraat 39-45 & Lijnbaansgracht 304-305",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

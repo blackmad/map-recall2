@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-21-35-nieuwe-looiersstraat-1-5",
+ "pand": "0363100012252762",
+ "brief": "scripts/landmarks/vijzelgracht-21-35-nieuwe-looiersstraat-1-5-brief.md",
+ "signature": [
+  "vijzelgracht-21-neo-renaissance-corner",
+  "vijzelgracht-31-pale-plaster-front",
+  "nieuwe-looiersstraat-1-5-weaver-houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 36.4,
+   "centre": [4.891746, 52.360873],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00869",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwe-looiersstraat-1-5-weaver-houses",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 1A-5 south front & #35 charcoal corner",
+     "approxSizeM": [36.4, 8.2],
+     "plan": "modelled",
+     "how": "Charcoal and brown-brick 19th-c. bays with grey plinths, raised stoops, white 6-pane sashes and basement lights",
+     "seenIn": "recording_2025-07-14_05-25-22_00869"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 35.5,
+   "centre": [4.891838, 52.3611549],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001594_pano_0004_001104",
+   "capturedAt": "2020-01-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht-21-south-return",
+     "kind": "relief",
+     "where": "Vijzelgracht 21 south return",
+     "approxSizeM": [18.6, 17.1],
+     "plan": "modelled",
+     "how": "Red-brick and sandstone banded return elevation with ground shopfront, door and upper sash rows",
+     "seenIn": "TMX7316010203-001594_pano_0004_001104"
+    }
+   ]
+  },
+  {
+   "tag": "w03-193",
+   "bearing": 193,
+   "lengthM": 9,
+   "centre": [4.8915957, 52.3610369],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00866",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-13",
+   "bearing": 13,
+   "lengthM": 9,
+   "centre": [4.8915957, 52.3610364],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00143",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-282",
+   "bearing": 282,
+   "lengthM": 8.1,
+   "centre": [4.8915429, 52.3610815],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00193",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht-31-pale-plaster-front",
+     "kind": "other",
+     "where": "Vijzelgracht 31 west front",
+     "approxSizeM": [8.1, 11.1],
+     "plan": "modelled",
+     "how": "Light stone plaster band, 3-bay shopfront, upper sash row, white cornice and central roof dormer",
+     "seenIn": "recording_2025-07-14_05-25-22_00193"
+    }
+   ]
+  },
+  {
+   "tag": "w06-281",
+   "bearing": 281,
+   "lengthM": 6.5,
+   "centre": [4.891507, 52.3609755],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00136",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht-33-35-shopfronts",
+     "kind": "other",
+     "where": "Vijzelgracht 33-35 west front",
+     "approxSizeM": [14.0, 16.0],
+     "plan": "modelled",
+     "how": "Brown-brick #33 & charcoal #35 with dark shopfronts, white cornices and roof dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00136"
+    }
+   ]
+  },
+  {
+   "tag": "w07-13",
+   "bearing": 13,
+   "lengthM": 6.2,
+   "centre": [4.8915996, 52.3611111],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00143",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht-21-neo-renaissance-corner",
+     "kind": "relief",
+     "where": "Vijzelgracht 21 west corner",
+     "approxSizeM": [20.0, 17.2],
+     "plan": "modelled",
+     "how": "1910 red-brick and sandstone banded facade with charcoal shopfront pilasters, bay sash rows and stone cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00143"
+    }
+   ]
+  },
+  {
+   "tag": "w08-193",
+   "bearing": 193,
+   "lengthM": 6.2,
+   "centre": [4.8916002, 52.3611111],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00135",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

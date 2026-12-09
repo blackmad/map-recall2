@@ -1,0 +1,29 @@
+{
+ "id": "reguliersgracht-126-130-nieuwe-looiersstraat-156",
+ "name": "Reguliersgracht 126-130 & Nieuwe Looiersstraat 156",
+ "heightMetres": 16.3,
+ "bagYear": 1816,
+ "galleryView": {
+  "yawDeg": 89,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#68473c",
+  "red": "#7f3f33",
+  "greyBrick": "#2d3035",
+  "stone": "#e9e3d7",
+  "concrete": "#92979a",
+  "frame": "#f1ece3",
+  "dark": "#1f2226",
+  "bronze": "#463125",
+  "ochre": "#9a573f",
+  "slate": "#3f4348",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012180070, 0363100012180069; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/reguliersgracht-126-130-nieuwe-looiersstraat-156-brief.md & reguliersgracht-126-130-nieuwe-looiersstraat-156-inventory.json.",
+ "attribution": {
+  "title": "Reguliersgracht 126-130 & Nieuwe Looiersstraat 156",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

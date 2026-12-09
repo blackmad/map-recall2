@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-20-26-derde-weteringdwarsstraat-38-44",
+ "pand": "0363100012175546",
+ "brief": "scripts/landmarks/vijzelgracht-20-26-derde-weteringdwarsstraat-38-44-brief.md",
+ "signature": [
+  "vijzelgracht-20-26-plaster-row",
+  "derde-38-42-weaver-stoops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 28.7,
+   "centre": [4.890901, 52.360763],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00201",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vijzelgracht-20-26-plaster-row",
+     "kind": "other",
+     "where": "Vijzelgracht 20-26 east front",
+     "approxSizeM": [28.7, 9.8],
+     "plan": "modelled",
+     "how": "1680 cream-plaster row with shopfronts, upper sash windows, white cornice & tiled roof dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00201"
+    }
+   ]
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 11.4,
+   "centre": [4.890863, 52.360898],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00219",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "derde-38-42-weaver-stoops",
+     "kind": "other",
+     "where": "Vijzelgracht 20 flank & Derde Weteringdwarsstraat 38-42",
+     "approxSizeM": [27.6, 9.8],
+     "plan": "modelled",
+     "how": "Charcoal corner shopfront beside 1737 red/charcoal weaver houses with iron-railed raised stoops & 6-pane sashes",
+     "seenIn": "recording_2025-07-14_05-25-22_00219"
+    }
+   ]
+  },
+  {
+   "tag": "w03-281",
+   "bearing": 281,
+   "lengthM": 6.9,
+   "centre": [4.890772, 52.3608765],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00288",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-282",
+   "bearing": 282,
+   "lengthM": 6.3,
+   "centre": [4.8907185, 52.3607305],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00601",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 6.1,
+   "centre": [4.8908135, 52.3606425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00607",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-191",
+   "bearing": 191,
+   "lengthM": 5.3,
+   "centre": [4.8907475, 52.3606985],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00607",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-282",
+   "bearing": 282,
+   "lengthM": 5.2,
+   "centre": [4.890778, 52.360671],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00603",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-282",
+   "bearing": 282,
+   "lengthM": 5.1,
+   "centre": [4.8908275, 52.3608145],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00287",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
