@@ -58,10 +58,16 @@ export type HouseShell = {
   backEaves?: number;
   /** this house's own street line, when it fronts another street than the row's (a corner block's side street) */
   street?: {a: Pt; n: Pt};
+  /**
+   * a gable-fronted house: the main body's ridge runs back from the street over the middle of the front (its eaves on the
+   * side walls, `run` the horizontal run of each slope across the front, default half its width), so the front and back walls
+   * rise to a point at `ridge` (lane rereview-ens-b-20261209, Geldersekade's spout and warehouse gables)
+   */
+  across?: boolean;
 };
 type Pt = [number, number];
 /** The part of a ring with lo <= f(p) <= hi (f linear), Sutherland-Hodgman against each bound; [] when nothing is left. */
-function clipSlab(ring: Pt[], f: (p: Pt) => number, lo: number, hi: number): Pt[][][] {
+export function clipSlab(ring: Pt[], f: (p: Pt) => number, lo: number, hi: number): Pt[][][] {
   const cut = (r: Pt[], keep: (x: number) => number): Pt[] => {
     const out: Pt[] = [];
     r.forEach((a, k) => {
@@ -126,11 +132,20 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
     const rearP = d1 < dMax - 0.3 ? clipSlab(foot, dOf, d1, dMax + 1) : [];
     const run = Math.min(h.run ?? (d1 - d0) / 2, (d1 - d0) / 2), be = h.backEaves ?? h.eaves;
     const kF = (h.ridge - h.eaves) / run, kB = (h.ridge - be) / run;
-    const height = (p: Pt) => { const d = dOf(p); return Math.min(h.ridge, h.eaves + kF * Math.max(0, d - d0), be + kB * (d1 - d)); };
+    let height = (p: Pt) => { const d = dOf(p); return Math.min(h.ridge, h.eaves + kF * Math.max(0, d - d0), be + kB * (d1 - d)); };
     // roof regions: front slope, deck, back slope (split lines through the crease points)
     const dF = d0 + run, dB = kB > 0 ? d1 - (h.ridge - be) / kB : d1;
-    const regions = [[d0 - 1, dF], ...(dB > dF + 1e-3 ? [[dF, dB]] : []), [Math.max(dF, dB), d1 + 1]]
+    let regions = [[d0 - 1, dF], ...(dB > dF + 1e-3 ? [[dF, dB]] : []), [Math.max(dF, dB), d1 + 1]]
       .flatMap(([lo, hi]) => (main.length ? [clipSlab(main[0][0], dOf, lo, hi)] : []));
+    if (h.across && main.length) {
+      // the gable-fronted saddle: slopes across the front from the side walls' eaves to a ridge over its middle
+      const uOf = (p: Pt) => (p[0] - st.a[0]) * u[0] + (p[1] - st.a[1]) * u[1], us = main[0][0].map(uOf);
+      const u0 = Math.min(...us), u1 = Math.max(...us), half = (u1 - u0) / 2, uc = (u0 + u1) / 2;
+      const runA = Math.min(h.run ?? half, half), kA = (h.ridge - h.eaves) / runA;
+      height = (p: Pt) => Math.min(h.ridge, h.eaves + kA * Math.max(0, half - Math.abs(uOf(p) - uc)));
+      regions = [[u0 - 1, u0 + runA], ...(runA < half - 1e-3 ? [[u0 + runA, u1 - runA]] : []), [u1 - runA, u1 + 1]]
+        .map(([lo, hi]) => clipSlab(main[0][0], uOf, lo, hi));
+    }
     // the wing's roof: given, or 3DBAG's highest roof corner of this pand behind the main body, at most the back eaves
     const wingYs = surfaces.flatMap((s, i) => (pandOf[i] === pand && s.type === 'RoofSurface' ? s.rings[0] : []))
       .filter(p => dOf([p[0], p[2]]) > d1 + 0.3).map(p => p[1]);
