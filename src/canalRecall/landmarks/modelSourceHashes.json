@@ -1,5 +1,5 @@
 {
-  "toolchain": "4bb024ccb0b3944c96180ade5207ce27fc1d61b2460f5f1ba79885fa38a53a2d",
+  "toolchain": "7e65dfe862149d9c3755ee35140e9fe0ce7b7a242c118578b3ec0da1af16dfb6",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -292,6 +292,7 @@
     "heinekenplein-block": "8eca3b50f19101cd93d7c8ff89f955760cb4c80dbca29b5f2e6f4f5b9bafc393",
     "hemp-gallery": "2f162e797a16999e973e763fce3eeaf5494f6dfdd381a81833acd6069c4b6bba",
     "henrick-de-keijser-buurtgebouw": "2e7350ebe3cc9f59fa04190f5d22a9c45449ff07a2d4625e383bcefd2fe3a87c",
+    "herengracht-174-184": "6b3ffbcbab5a382efc3913a8a7bfe2c4914be07ac31c619b8b87c8dace421dea",
     "herengracht-179": "27bcc957431872f7ddf6b168cf234da9bf162a3a474ce076a9fc9ca7741fc1ae",
     "herengracht-411-435": "4fe86ca786000bb19b0cc4f86b9de1a4e29df982fc284de07fa537d2580d7dab",
     "herengracht-475": "292c0ae90c5e2ab90a7228ab8f00001b3c5237fb56197f3b9bd00e259ce4d2a2",
@@ -358,6 +359,7 @@
     "kalvertoren": "a6b35c7fe3ac51ef1be1c7ca4eae2742e985f0efeb1067101305ddcd19c2c315",
     "kattenkabinet": "8c085fbc02e55bc4e504fb2f45e6585d36311f36efff0968cc542023e36bdc6c",
     "keith-haring-mural": "4dd7bf8ed8a13d76e65cc3ed666ce9d144632a7c1f4090d9178ee6385ef53fa7",
+    "keizersgracht-181-183": "bd8706a8666cab9f1d7df3de87186655992bd38379ec0bface48c61d05fb2424",
     "keizersgrachtkerk": "ed323acaa0f01f9e257690aca2978ef86c05df7f67d6fbc999e14242a7803b04",
     "kesbeke": "00275bcf205ae70787eb0e63bee85ba43f5afd9fea8fff5c6cee44c674deb631",
     "kesbeke-shop": "63428eb6f1259a6e3f261d103c55a4e5570332d15d1e55652e81de49230fc986",

@@ -46,6 +46,9 @@ import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
 import {buildNieuwezijdsVoorburgwal159177} from './nieuwezijds-voorburgwal-159-177-builder';
 import {buildAmstel127135} from './amstel-127-135-builder';
+import {buildHerengracht174184} from './herengracht-174-184-builder';
+import {buildRaadhuisstraat3850} from './raadhuisstraat-38-50-builder';
+import {buildKeizersgracht181183} from './keizersgracht-181-183-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
 import {buildWaag} from './waag-builder';
@@ -1681,6 +1684,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
     else if(id==='nieuwezijds-voorburgwal-159-177')buildNieuwezijdsVoorburgwal159177(w,d,helpers);
     else if(id==='amstel-127-135')buildAmstel127135(w,d,helpers);
+    else if(id==='herengracht-174-184')buildHerengracht174184(w,d,helpers);
+    else if(id==='raadhuisstraat-38-50')buildRaadhuisstraat3850(w,d,helpers);
+    else if(id==='keizersgracht-181-183')buildKeizersgracht181183(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

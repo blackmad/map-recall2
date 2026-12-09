@@ -1,0 +1,142 @@
+{
+ "schemaVersion": 1,
+ "id": "raadhuisstraat-38-50",
+ "pand": "0363100012169579",
+ "brief": "scripts/landmarks/raadhuisstraat-38-50-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 42.2,
+   "centre": [
+    4.8860995,
+    52.37381
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01467",
+   "capturedAt": "2025-06-16",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 19.7,
+   "centre": [
+    4.886257,
+    52.373832
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-214",
+   "bearing": 214,
+   "lengthM": 13.4,
+   "centre": [
+    4.8857895,
+    52.3739725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01473",
+   "capturedAt": "2025-06-16",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-88",
+   "bearing": 88,
+   "lengthM": 8.7,
+   "centre": [
+    4.886062,
+    52.374019
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-32",
+   "bearing": 32,
+   "lengthM": 7.8,
+   "centre": [
+    4.8858015,
+    52.3740985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-209",
+   "bearing": 209,
+   "lengthM": 6.3,
+   "centre": [
+    4.885667,
+    52.3740195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01475",
+   "capturedAt": "2025-06-16",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-216",
+   "bearing": 216,
+   "lengthM": 5.7,
+   "centre": [
+    4.886362,
+    52.373667
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01462",
+   "capturedAt": "2025-06-16",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-133",
+   "bearing": 133,
+   "lengthM": 4.7,
+   "centre": [
+    4.886174,
+    52.3739075
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01463",
+   "capturedAt": "2025-06-16",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-32",
+   "bearing": 32,
+   "lengthM": 4.6,
+   "centre": [
+    4.8859929,
+    52.3740591
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

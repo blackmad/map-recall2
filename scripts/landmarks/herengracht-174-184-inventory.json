@@ -1,0 +1,323 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-174-184",
+ "pand": "0363100012165020",
+ "brief": "scripts/landmarks/herengracht-174-184-brief.md",
+ "signature": [
+  "h182_louis_xvi_front",
+  "h184_berlage_gable_and_oriels",
+  "h176_dormer_balustrade",
+  "h178_rich_cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 31.4,
+   "centre": [
+    4.8866685,
+    52.373871
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0016_000116",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 15.7,
+   "centre": [
+    4.8868915,
+    52.3737916
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01551",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h182_louis_xvi_front",
+     "kind": "other",
+     "where": "Herengracht 182, whole front",
+     "approxSizeM": [
+      17.0,
+      23.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000439",
+     "how": "five-bay sandstone double house: window surrounds, entablature at 7 m, cornice at 20 m, plain attic to 23.7"
+    },
+    {
+     "id": "h182_arched_door_stoop",
+     "kind": "other",
+     "where": "Herengracht 182, door axis",
+     "approxSizeM": [
+      2.8,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000439",
+     "how": "round-arched door case over a double stoop with iron rails"
+    },
+    {
+     "id": "h182_bel_etage_pediment",
+     "kind": "relief",
+     "where": "Herengracht 182, middle bel-etage window",
+     "approxSizeM": [
+      2.5,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000439",
+     "how": "carved apron as a row of rosettes on a panel; the pediment as a cornice slab on two consoles"
+    },
+    {
+     "id": "h182_roof_figures",
+     "kind": "sculpture",
+     "where": "on the attic coping",
+     "approxSizeM": [
+      6,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000439",
+     "skip": {
+      "reason": "temporary",
+      "note": "small coloured figures stood on the roof in January 2021; not on the register or later recordings"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-94",
+   "bearing": 94,
+   "lengthM": 15.1,
+   "centre": [
+    4.8868753,
+    52.3736286
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01449",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h178_rich_cornice",
+     "kind": "other",
+     "where": "Herengracht 178, top",
+     "approxSizeM": [
+      4.9,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000436",
+     "how": "white profiled cornice with a coping; the carving is not drawn"
+    },
+    {
+     "id": "h178_door_case",
+     "kind": "other",
+     "where": "Herengracht 178, south bay ground floor",
+     "approxSizeM": [
+      1.5,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000436",
+     "how": "white door case with an oval light and a plaque above"
+    },
+    {
+     "id": "h176_dormer_balustrade",
+     "kind": "other",
+     "where": "Herengracht 176, top",
+     "approxSizeM": [
+      3.7,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000436",
+     "how": "white cornice on consoles, turned balustrade, arched dormer with a scroll crest"
+    },
+    {
+     "id": "h176_pui",
+     "kind": "other",
+     "where": "Herengracht 176, ground floor",
+     "approxSizeM": [
+      3.7,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000436",
+     "how": "white pui: three pilasters, entablature, window and tall door"
+    },
+    {
+     "id": "h174_door_case_stoop",
+     "kind": "other",
+     "where": "Herengracht 174, north bay",
+     "approxSizeM": [
+      2.7,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000436",
+     "how": "pilastered door case under an entablature, stoop with an iron rail"
+    },
+    {
+     "id": "h174_modillion_cornice",
+     "kind": "other",
+     "where": "Herengracht 174, top",
+     "approxSizeM": [
+      8.3,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000436",
+     "how": "profiled cornice over a row of modillion blocks"
+    }
+   ]
+  },
+  {
+   "tag": "w04-208",
+   "bearing": 208,
+   "lengthM": 9.2,
+   "centre": [
+    4.886489,
+    52.3736175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01460",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h184_corner_loggias",
+     "kind": "colonnade",
+     "where": "Herengracht/Raadhuisstraat corner",
+     "approxSizeM": [
+      1.9,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00035",
+     "how": "a stack of round-arched loggia openings with stone parapets on the corner chamfer"
+    },
+    {
+     "id": "h184_shop_awnings",
+     "kind": "canopy",
+     "where": "arched shop windows",
+     "approxSizeM": [
+      3.5,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00032",
+     "how": "blue fill in the arch heads"
+    }
+   ]
+  },
+  {
+   "tag": "w05-274",
+   "bearing": 274,
+   "lengthM": 8.9,
+   "centre": [
+    4.8864342,
+    52.3738401
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01469",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-191",
+   "bearing": 191,
+   "lengthM": 7.6,
+   "centre": [
+    4.886792,
+    52.373557
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01456",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h184_west_tower",
+     "kind": "tower",
+     "where": "Raadhuisstraat 32, west end of the curve",
+     "approxSizeM": [
+      2.8,
+      21.8
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00030",
+     "how": "proud stone tower with single windows per storey, an arched doorway under a stone hood and a hipped cap"
+    }
+   ]
+  },
+  {
+   "tag": "w07-196",
+   "bearing": 196,
+   "lengthM": 7.5,
+   "centre": [
+    4.88667,
+    52.373573
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01457",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h184_berlage_gable_and_oriels",
+     "kind": "window-shape",
+     "where": "Raadhuisstraat 32, curved front",
+     "approxSizeM": [
+      30,
+      18.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track30_Sphere_00032",
+     "how": "two narrow stone oriels on corbels with pyramid caps, paired windows, arched shop windows, a crenellated parapet with small openings, the pointed gable with three arched lights and a ball finial"
+    }
+   ]
+  },
+  {
+   "tag": "w08-274",
+   "bearing": 274,
+   "lengthM": 7,
+   "centre": [
+    4.8864398,
+    52.3737681
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01466",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-201",
+   "bearing": 201,
+   "lengthM": 5,
+   "centre": [
+    4.886583,
+    52.37359
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01459",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

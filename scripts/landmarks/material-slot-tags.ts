@@ -2699,6 +2699,25 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'sashes, shop glass and the flats\' windows'},
   },
 
+  'herengracht-174-184': {
+    stone: {slot: 'stone', measured: '#a8a191', why: 'sandstone Louis XVI front of Herengracht 182 and its trim'},
+    white: {slot: 'paint', measured: '#e6e3da', why: 'white cornices, door cases, pui and balustrade of 176 and 178'},
+    concrete: {slot: 'stone', measured: '#8f8f88', why: 'grey hardstone front of Herengracht 174 and the stoops'},
+    red: {slot: 'stucco', measured: '#a5564b', why: 'red-painted stucco of narrow Herengracht 176'},
+    greyBrick: {slot: 'brick', measured: '#4d4746', why: 'dark brick of Herengracht 178'},
+    ochre: {slot: 'stone', measured: '#9c9177', why: 'yellow-grey sandstone of Berlage and Bonda\'s Herengracht 184 / Raadhuisstraat 32'},
+    gold: {slot: 'stone', measured: '#5f5d58', why: 'granite plinths'},
+    frame: {slot: 'frame', measured: '#efeee8', why: 'white sash frames'},
+    dark: {slot: 'frame', measured: '#22252a', why: 'dark window frames of 174, shop frames, door leaves'},
+    green: {slot: 'door', measured: '#26302b', why: 'dark green doors'},
+    blue: {slot: 'accent', measured: '#2f5a8c', why: 'blue shop awnings'},
+    bronze: {slot: 'paint', measured: '#2b2b2b', why: 'black iron stoop rails'},
+    pink: {slot: 'roofTile', measured: '#8a4737', why: 'red pantiles'},
+    copper: {slot: 'slate', measured: '#55575a', why: 'grey slate and tile roofs, oriel caps'},
+    slate: {slot: 'bitumen', measured: '#47494c', why: 'flat bitumen roofs'},
+    brick: {slot: 'brick', measured: '#5e4a42', why: 'brown brick of the rear and side walls'},
+    glass: {slot: 'glass', why: 'sash and shop glazing'},
+  },
 };
 
 /**

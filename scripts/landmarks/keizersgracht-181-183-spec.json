@@ -1,0 +1,26 @@
+{
+ "id": "keizersgracht-181-183",
+ "name": "Keizersgracht 181-183",
+ "heightMetres": 15.3,
+ "galleryView": {
+  "yawDeg": 276,
+  "pitchDeg": 12
+ },
+ "bagYear": 1875,
+ "attribution": {
+  "title": "Keizersgracht 181-183 (Rijksmonumenten 2272, 2273)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumentenregister (RCE, CC0)"
+ },
+ "materialOverrides": {
+  "brick": "#563f34",
+  "white": "#e8e6de",
+  "stone": "#dddbd1",
+  "frame": "#efeee8",
+  "dark": "#24272b",
+  "green": "#26302b",
+  "bronze": "#2b2b2b",
+  "concrete": "#8a8984",
+  "copper": "#55575a",
+  "slate": "#47494c"
+ }
+}

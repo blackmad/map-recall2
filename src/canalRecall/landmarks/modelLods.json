@@ -10117,5 +10117,25 @@
    "triangles": 596,
    "cap": 600
   }
+ },
+ "herengracht-174-184": {
+  "sourceHash": "95c28c5bf322625d",
+  "buildVersion": 2,
+  "bytes": 73168,
+  "triangles": 4159,
+  "lod2": {
+   "sourceHash": "95c28c5bf322625d",
+   "buildVersion": 6,
+   "bytes": 32476,
+   "triangles": 1500
+  }
+ },
+ "keizersgracht-181-183": {
+  "lod2": {
+   "sourceHash": "8b8f1c3d3efc24b2",
+   "buildVersion": 6,
+   "bytes": 10132,
+   "triangles": 279
+  }
  }
 }

@@ -1,0 +1,15 @@
+{
+ "id": "raadhuisstraat-38-50",
+ "name": "Raadhuisstraat 38-50",
+ "heightMetres": 23.2,
+ "galleryView": {
+  "yawDeg": 220,
+  "pitchDeg": 12
+ },
+ "bagYear": 1754,
+ "attribution": {
+  "title": "Raadhuisstraat 38-50: 't Binnenhuis (Kropholler & Staal 1907, Rijksmonument 518375), Caron's no. 44, Duncker's no. 42, Ouendag's 38-40 (gemeentelijke monumenten 203044-203046)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monument registers (CC0)"
+ },
+ "materialOverrides": {}
+}
