@@ -1,0 +1,183 @@
+{
+ "schemaVersion": 1,
+ "id": "frederiksplein-15-29",
+ "pand": "0363100012171784",
+ "brief": "scripts/landmarks/frederiksplein-15-29-brief.md",
+ "signature": [
+  "f15-hotel-oriel",
+  "f17-21-charcoal-speklagen",
+  "f23-29-stoop-balcony-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 22.1,
+   "centre": [
+    4.9003165,
+    52.361257
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01519",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "f15-hotel-oriel",
+     "kind": "window-shape",
+     "where": "Frederiksplein 15",
+     "plan": "modelled",
+     "how": "Warm-brown brick hotel house with cream shopfront, 1st-floor projecting box oriel, and upper balcony rail",
+     "approxSizeM": [
+      3.7,
+      10.3
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01519"
+    },
+    {
+     "id": "f17-21-charcoal-speklagen",
+     "kind": "other",
+     "where": "Frederiksplein 17-21",
+     "plan": "modelled",
+     "how": "Trio of tall dark-charcoal canal houses with cream-rustic ground base on #17, sandstone quoins/speklagen bands on #21, and bracketed white cornices",
+     "approxSizeM": [
+      14.2,
+      14.5
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01519"
+    },
+    {
+     "id": "f23-29-stoop-balcony-row",
+     "kind": "balcony-ironwork",
+     "where": "Frederiksplein 23-29",
+     "plan": "modelled",
+     "how": "Raised stone stoops on #23-#25, red-brick #27 with stacked double iron-railed balconies, and corner #29 over dark Oocker cafe shopfront",
+     "approxSizeM": [
+      16.8,
+      13.6
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01522"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 11.2,
+   "centre": [
+    4.9004465,
+    52.361335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01528",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 8.5,
+   "centre": [
+    4.9002515,
+    52.3613895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01515",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 8.5,
+   "centre": [
+    4.900183,
+    52.3613765
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000998_pano_0002_000176",
+   "capturedAt": "2018-11-21",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-73",
+   "bearing": 73,
+   "lengthM": 8.4,
+   "centre": [
+    4.9002875,
+    52.361397
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01524",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-71",
+   "bearing": 71,
+   "lengthM": 6.7,
+   "centre": [
+    4.9003835,
+    52.3614225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01526",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 5.8,
+   "centre": [
+    4.900124,
+    52.3614055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00017",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 5.6,
+   "centre": [
+    4.900328,
+    52.3614435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00014",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-343",
+   "bearing": 343,
+   "lengthM": 4.9,
+   "centre": [
+    4.9002355,
+    52.3613465
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001664_pano_0000_002546",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

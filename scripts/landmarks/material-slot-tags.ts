@@ -495,6 +495,38 @@ const AG03_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
+const AG03_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
+  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
+  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
+  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
+/** AH04 Utrechtsebuurt-Zuid North ensembles: Prinsengracht, Utrechtsestraat, Utrechtsedwarsstraat, Frederiksplein, Achtergracht, Amstel. */
+const AH04_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#694538', why: 'warm brown canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7b4032', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#35383d', why: 'dark charcoal brick and painted masonry'},
+  stone: {slot: 'stucco', measured: '#e3ddd0', why: 'sandstone gables, stoops, portals, cornices and stuccoed fronts'},
+  concrete: {slot: 'stucco', measured: '#9ea2a6', why: 'grey stone souterrains, plinths and projecting bay frames'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and shopfront framing'},
+  bronze: {slot: 'paint', measured: '#5c3329', why: 'walnut timber shopfronts, hoist beams and reddish-brown mullions'},
+  ochre: {slot: 'roofTile', measured: '#c89b5d', why: 'clay roof tiles and ochre carriage door timber'},
+  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4200,21 +4232,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'reguliersbreestraat-38-46-korte-reguliersdwarsstraat-4-14': AG03_SOUTH_TAGS,
   'vijzelstraat-31-37-reguliersdwarsstraat-87-107': AG03_SOUTH_TAGS,
   'rembrandtplein-4-14-reguliersdwarsstraat-121-133': AG03_SOUTH_TAGS,
-
-/** AG03 Rembrandtplein North ensembles: shared Amsterdam Centrum / Amstel / Reguliersbreestraat palette. */
-  brick: {slot: 'brick', measured: '#674437', why: 'Amsterdam Centrum brown canal and street brickwork'},
-  red: {slot: 'brick', measured: '#7d4434', why: 'warm red-brown brickwork'},
-  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
-  stone: {slot: 'stucco', measured: '#dfd8c7', why: 'sandstone gables, stoops, portals, cornices and stuccoed facades'},
-  concrete: {slot: 'stucco', measured: '#9aa0a6', why: 'grey stone plinths, souterrains and modernist concrete bands'},
-  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
-  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and wrought-iron rails'},
-  bronze: {slot: 'paint', measured: '#423026', why: 'walnut timber shopfronts, hoist beams and pub fascias'},
-  ochre: {slot: 'roofTile', measured: '#9e6244', why: 'terracotta pantile roof slopes'},
-  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
-  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper dormers, turret roofs and fascias'},
-  gold: {slot: 'paint', measured: '#d4a64a', why: 'gilded signage lettering and decorative crest bands'},
-  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
   ...Object.fromEntries([
     'leidsegracht-1-15',
     'leidsegracht-17-27',
@@ -4244,7 +4261,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen' as const, measured: '#3d4045', why: 'dark slate and flat roof decks'},
     glass: {slot: 'glass' as const, why: 'multipane sashes and glazed shopfronts'},
   }])),
-};
   'vijzelstraat-1-5': AG03_NORTH_TAGS,
   'muntplein-5-7-reguliersbreestraat-2-4': AG03_NORTH_TAGS,
   'amstel-4-14-reguliersbreestraat-1-15': AG03_NORTH_TAGS,
@@ -4267,6 +4283,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'amstelstraat-31-43': AG03_NORTH_TAGS,
   'amstel-194-200-amstelstraat-45-49': AG03_NORTH_TAGS,
   'amstelstraat-8-12-herengracht-603': AG03_NORTH_TAGS,
+  'prinsengracht-808b-840': AH04_NORTH_TAGS,
+  'prinsengracht-842-872-amstel-288': AH04_NORTH_TAGS,
+  'utrechtsestraat-127-133-utrechtsedwarsstraat-71-91': AH04_NORTH_TAGS,
+  'utrechtsedwarsstraat-101-151': AH04_NORTH_TAGS,
+  'utrechtsestraat-137-149-frederiksplein-1-3': AH04_NORTH_TAGS,
+  'utrechtsedwarsstraat-94-120': AH04_NORTH_TAGS,
+  'utrechtsedwarsstraat-126-140': AH04_NORTH_TAGS,
+  'frederiksplein-15-29': AH04_NORTH_TAGS,
+  'frederiksplein-33-achtergracht-3-19': AH04_NORTH_TAGS,
+  'achtergracht-21-43': AH04_NORTH_TAGS,
+  'amstel-300-312-utrechtsedwarsstraat-148-154': AH04_NORTH_TAGS,
 };
 
 /**

@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 1,
+ "id": "achtergracht-21-43",
+ "pand": "0363100012182555",
+ "brief": "scripts/landmarks/achtergracht-21-43-brief.md",
+ "signature": [
+  "a21-25-triple-neck-gables",
+  "a31-33-charcoal-neck-oriel",
+  "a39-41-white-gables-awnings",
+  "ud142-146-garage-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-72",
+   "bearing": 72,
+   "lengthM": 42.6,
+   "centre": [
+    4.901673,
+    52.361725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01777",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 15.6,
+   "centre": [
+    4.9015435,
+    52.361572
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01534",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 13.8,
+   "centre": [
+    4.9016725,
+    52.361524
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01539",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "a21-25-triple-neck-gables",
+     "kind": "crest",
+     "where": "Achtergracht 21-29",
+     "plan": "modelled",
+     "how": "Triple matching 1730 brown-brick canal houses RM 137-139 (#21-#25) with raised stone stoops, sandstone portals, and sculpted neck gables plus #27 and RM 141 (#29)",
+     "approxSizeM": [
+      22.5,
+      13.9
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01538"
+    },
+    {
+     "id": "a31-33-charcoal-neck-oriel",
+     "kind": "window-shape",
+     "where": "Achtergracht 31-35",
+     "plan": "modelled",
+     "how": "Dark-charcoal RM 142 (#31) with stoop, portal, and sandstone neck gable beside G201002 (#33) with 1st-floor projecting box oriel and pointed gable, plus #35",
+     "approxSizeM": [
+      16.5,
+      15.5
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01542"
+    },
+    {
+     "id": "a39-41-white-gables-awnings",
+     "kind": "canopy",
+     "where": "Achtergracht 39-43",
+     "plan": "modelled",
+     "how": "Twin cream-white plastered gables #39-#41 with ochre window awnings on #41 and hoist beams, beside low 1831 brown-brick #43",
+     "approxSizeM": [
+      12,
+      11.8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01545"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 12.6,
+   "centre": [
+    4.901608,
+    52.361719
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01786",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 10.6,
+   "centre": [
+    4.9015025,
+    52.361893
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01782",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud142-146-garage-row",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 142-146",
+     "plan": "modelled",
+     "how": "North-side extension of #27 facing Utrechtsedwarsstraat: dark-brick 2-bay wing and 3-bay brown-brick house over dark double garage doors with bracketed white cornice and hoist",
+     "approxSizeM": [
+      10.6,
+      13.2
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01782"
+    }
+   ]
+  },
+  {
+   "tag": "w06-341",
+   "bearing": 341,
+   "lengthM": 8.9,
+   "centre": [
+    4.901573,
+    52.361652
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01783",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-164",
+   "bearing": 164,
+   "lengthM": 6.3,
+   "centre": [
+    4.9015365,
+    52.361765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01539",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

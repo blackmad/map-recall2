@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-842-872-amstel-288",
+ "pand": "0363100012170927",
+ "brief": "scripts/landmarks/prinsengracht-842-872-amstel-288-brief.md",
+ "signature": [
+  "amstel288-oriel-arches",
+  "p860-art-nouveau-crest",
+  "p842-872-canal-cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 26.5,
+   "centre": [4.902059, 52.362077],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01752",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 19.4,
+   "centre": [4.901873, 52.3621495],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003001_pano_0002_000081",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 18.4,
+   "centre": [4.9018015, 52.362307],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01776",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 18.3,
+   "centre": [4.9019695, 52.3622535],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01778",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-254",
+   "bearing": 254,
+   "lengthM": 12.8,
+   "centre": [4.901646, 52.362337],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01415",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 12.1,
+   "centre": [4.902097, 52.362405],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01740",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel288-oriel-arches",
+     "kind": "window-shape",
+     "where": "Amstel 288 east Amstel and north Prinsengracht wings",
+     "plan": "modelled",
+     "how": "1984 grey-brown brick corner apartment block with projecting light-stone box bay windows, red-brown window mullions, arched attic gable parapets and stone terrace plinth",
+     "approxSizeM": [35.5, 19.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01740"
+    }
+   ]
+  },
+  {
+   "tag": "w07-346",
+   "bearing": 346,
+   "lengthM": 10.1,
+   "centre": [4.9018395, 52.3624355],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01422",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p860-art-nouveau-crest",
+     "kind": "crest",
+     "where": "Prinsengracht 860 and 866-872",
+     "plan": "modelled",
+     "how": "Warm brown brick 1920 facade (#860) with twin ground portals, 1st-floor balcony and stepped attic crest, beside twin warehouse fronts (#866-#870) with timber carriage doors",
+     "approxSizeM": [19.0, 14.4],
+     "seenIn": "recording_2025-06-16_06-42-40_01418"
+    }
+   ]
+  },
+  {
+   "tag": "w08-346",
+   "bearing": 346,
+   "lengthM": 8.6,
+   "centre": [4.9019705, 52.3624605],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01429",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p842-872-canal-cornices",
+     "kind": "other",
+     "where": "Prinsengracht 842-864 canal row",
+     "plan": "modelled",
+     "how": "Charcoal and warm-brown brick canal houses (#842-#864) with raised stoops, ground shopfront (#846), sandstone speklagen (#842, #844), heavy bracketed white cornices and hoist beams",
+     "approxSizeM": [48.0, 17.3],
+     "seenIn": "recording_2025-06-16_06-42-40_01405"
+    }
+   ]
+  },
+  {
+   "tag": "w09-167",
+   "bearing": 167,
+   "lengthM": 6.4,
+   "centre": [4.901977, 52.362362],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01778",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 4.4,
+   "centre": [4.9020965, 52.36234],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01743",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-335",
+   "bearing": 335,
+   "lengthM": 4.1,
+   "centre": [4.9020175, 52.362479],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01420",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-73",
+   "bearing": 73,
+   "lengthM": 4.1,
+   "centre": [4.902116, 52.362371],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01742",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

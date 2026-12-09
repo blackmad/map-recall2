@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsedwarsstraat-101-151",
+ "pand": "0363100012182414",
+ "brief": "scripts/landmarks/utrechtsedwarsstraat-101-151-brief.md",
+ "signature": [
+  "ud139-143-triple-gable",
+  "ud129-curved-bays",
+  "ud113-central-stair-arch",
+  "ud145-151-historic-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 48.2,
+   "centre": [4.9003685, 52.3617575],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001664_pano_0000_002543",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud113-central-stair-arch",
+     "kind": "window-shape",
+     "where": "Utrechtsedwarsstraat 101-125",
+     "plan": "modelled",
+     "how": "Brown brick #101-#107 over grey stone base and overhanging eaves, red-brown 1999 #113 with central vertical glass stair bay and arched crown, #117-#123 brick houses with white cornices, and spout gable #125",
+     "approxSizeM": [69.4, 15.9],
+     "seenIn": "recording_2025-07-14_07-34-51_00014"
+    },
+    {
+     "id": "ud129-curved-bays",
+     "kind": "window-shape",
+     "where": "Utrechtsedwarsstraat 129-135",
+     "plan": "modelled",
+     "how": "Cream-stone 1994 #129 with twin projecting glazed bay towers over garage doors, and 1962 twin red-brick gable houses #133-#135",
+     "approxSizeM": [25.0, 14.8],
+     "seenIn": "b_20241203_1333_Track08_Sphere_00031"
+    },
+    {
+     "id": "ud139-143-triple-gable",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 139-143",
+     "plan": "modelled",
+     "how": "1905 sand-grey brick triple-house terrace with three peaked triangular gables, dark timber ground doors and continuous canopy",
+     "approxSizeM": [9.5, 9.1],
+     "seenIn": "recording_2025-07-14_06-43-08_01783"
+    },
+    {
+     "id": "ud145-151-historic-gables",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 145-151",
+     "plan": "modelled",
+     "how": "Cream bell gable #145 (RM 5805), dark brick plain gable #147 (RM 5806), brown-brick garage #149 with deep white cornice, and #151 stepped gable with hoist",
+     "approxSizeM": [21.1, 14.5],
+     "seenIn": "recording_2025-07-14_06-43-08_01780"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 17.4,
+   "centre": [4.900265, 52.3618655],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track08_Sphere_00249",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-345",
+   "bearing": 345,
+   "lengthM": 16,
+   "centre": [4.900492, 52.3619245],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01401",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-75",
+   "bearing": 75,
+   "lengthM": 13.1,
+   "centre": [4.900681, 52.3618775],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00002",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-346",
+   "bearing": 346,
+   "lengthM": 6.4,
+   "centre": [4.9000885, 52.361855],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01396",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

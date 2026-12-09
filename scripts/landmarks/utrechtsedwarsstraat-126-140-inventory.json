@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsedwarsstraat-126-140",
+ "pand": "0363100012182386",
+ "brief": "scripts/landmarks/utrechtsedwarsstraat-126-140-brief.md",
+ "signature": [
+  "ud128-modern-crown-bay",
+  "ud130-red-pilaster-balconies",
+  "ud138-charcoal-red-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 17.6,
+   "centre": [
+    4.901203,
+    52.3617525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00004",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud128-modern-crown-bay",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 126-128",
+     "plan": "modelled",
+     "how": "1809 brown-brick #126 over cream shopfront beside 1998 dark-charcoal #128 with central vertical window stack and flared white top crown over dark garage",
+     "approxSizeM": [
+      8.7,
+      12.1
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00002"
+    },
+    {
+     "id": "ud130-red-pilaster-balconies",
+     "kind": "other",
+     "where": "Utrechtsedwarsstraat 130-134",
+     "plan": "modelled",
+     "how": "1998 terracotta-red #130 with giant brick pilasters, cream central balcony stack, and triple dormers beside 4-bay brown-brick #134",
+     "approxSizeM": [
+      14.3,
+      14
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00002"
+    }
+   ]
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 17.4,
+   "centre": [
+    4.9013723,
+    52.3617846
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01781",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud138-charcoal-red-doors",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 138-140",
+     "plan": "modelled",
+     "how": "Dark-charcoal 4-bay #138 with triple red street doors and deep white frieze cornice beside brown-brick #140 with double garage doors and hoist beam",
+     "approxSizeM": [
+      11.8,
+      14.2
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01785"
+    }
+   ]
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 12.3,
+   "centre": [
+    4.9012517,
+    52.3618441
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01786",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
