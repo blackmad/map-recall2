@@ -1,5 +1,5 @@
 {
-  "toolchain": "dc8a49127f759c027425b547c5a7797c6afd933716112dae4a8c872822a18d48",
+  "toolchain": "078d64108be9cdade572a9c7f5028f5402f246adeec4c2742f23ba8cd3d11430",
   "models": {
     "abn-amro-hoofdkantoor": "4ebc994b8ca494916feceea3e360485f2384e64a0bb0eee2a6c9eeebf8e1c489",
     "academie-theater-dans": "5b358e6a439aeb25b042f6795b0b5655cfa8ea6fa2368df907c8c813e3e55eaa",
@@ -422,6 +422,10 @@
     "lloyd-prins-hendrikkade-33": "dee0be6453a80b7bbf7730348b63b4145413716acf8f18b63af00c8358911f24",
     "lofi": "8baa0ff1e154447213dff30ec00204bafcea97ff8449c1c397bb19c91010a5df",
     "loods-6": "225685ee3c8eacf5ca1548cf980d92d3ea4183d045da5f2714f43ff3f7d30250",
+    "loogman-amstelkade": "1a46386edb2db1cf713d44c0ba8ea83d21a6b6d3d52e4e5d4e5222ae5c26c4f3",
+    "loogman-churchill-laan": "a507db51000abca7ec4ba17ccdfdd09cc9a84e9d770db824b5654821950a19e2",
+    "loogman-maasstraat": "4336083e97fe71d0307cba169334c0f58be8390e73d31b64a16f894a13c207dc",
+    "loogman-slingerbeekstraat": "efa816f609acbeeb34d7fbe8af4abb2237654470c85244b1aadb925720dae12a",
     "luther-museum": "84f0ceaf21955c36a63b762786d733f201711d51061cab0973185b6d13d4d87e",
     "maagdenhuis": "e3dd414917ddce27b87a0fb2e9f80892d3be5c8ac3cf304a07dee60292ebce36",
     "maarten-lutherkerk": "4a4e3283d7751078528b626e948a7624d28d65f73f69364e4eca0ff6dc5ce431",
