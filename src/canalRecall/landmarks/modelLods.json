@@ -9539,15 +9539,15 @@
   }
  },
  "herengracht-491-505": {
-  "sourceHash": "ecee3b4d4da2e4f8",
+  "sourceHash": "65abea2a1f9e6dc2",
   "buildVersion": 2,
-  "bytes": 51964,
-  "triangles": 2790,
+  "bytes": 36192,
+  "triangles": 1492,
   "lod2": {
-   "sourceHash": "ecee3b4d4da2e4f8",
+   "sourceHash": "65abea2a1f9e6dc2",
    "buildVersion": 6,
-   "bytes": 27536,
-   "triangles": 1173
+   "bytes": 19084,
+   "triangles": 773
   }
  },
  "nieuwe-herengracht-93-143": {

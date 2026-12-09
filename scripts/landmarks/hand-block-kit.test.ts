@@ -807,3 +807,27 @@ test('Front.facing: a wall 14 deg off a front matches it at the default 0.97 but
   // the flat front itself still takes it
   assert.equal(frontOf([{...facet, facing: 0.995}, {tag: 'main', a: [-1, 0] as P2, b: [5, 0] as P2, n: [0, 1] as P2, segs: [], facing: 0.995}], w)?.F.tag, 'main');
 });
+
+test('mansardPerPand: each listed pand gets its own mansard at its eaves; an unlisted pand keeps its roof', async () => {
+  const {mansardPerPand} = await import('./canal-ensemble-kit');
+  // two 6 x 10 m boxes side by side: pand 0 to 12 m with a shard roof, pand 1 to 15 m
+  const box = (x0: number, h: number) => {
+    const c = [[x0, 0], [x0 + 6, 0], [x0 + 6, 10], [x0, 10]];
+    const walls = c.map((p, k) => { const q = c[(k + 1) % 4]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], h, q[1]], [p[0], h, p[1]]]]}; });
+    const roofs = [[[x0, h, 0], [x0 + 6, h, 0], [x0 + 6, h + 1, 5], [x0, h + 1, 5]], [[x0, h + 1, 5], [x0 + 6, h + 1, 5], [x0 + 6, h, 10], [x0, h, 10]]]
+      .map(r => ({type: 'RoofSurface', rings: [r]}));
+    return [...walls, ...roofs];
+  };
+  const surfaces = [...box(0, 12), ...box(6, 15)];
+  const pandOf = surfaces.map((_, i) => (i < 6 ? 0 : 1));
+  const r = mansardPerPand(surfaces, pandOf, {0: {eaves: 12, top: 14, depth: 2}});
+  assert.equal(r.surfaces.length, r.pands.length);
+  assert.ok(!r.pands.includes(-1), 'new roofs take their pand');
+  const roofs0 = r.surfaces.filter((s, i) => r.pands[i] === 0 && s.type === 'RoofSurface');
+  assert.ok(roofs0.length > 2, 'pand 0 drawn as a mansard');
+  assert.equal(Math.max(...roofs0.flatMap(s => s.rings[0].map(p => p[1]))), 14);
+  // pand 1 untouched: its walls and its two shards, in order
+  assert.deepEqual(r.surfaces.filter((_, i) => r.pands[i] === 1), surfaces.slice(6));
+  // absent: byte-identical pass-through
+  assert.deepEqual(mansardPerPand(surfaces, pandOf, {}).surfaces, surfaces);
+});

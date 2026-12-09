@@ -252913,14 +252913,15 @@
       "materialOverrides": {
         "brick": "#58443d",
         "red": "#77493d",
-        "greyBrick": "#333130",
         "stone": "#edeae1",
         "concrete": "#9e9d97",
         "frame": "#e8e4d8",
         "dark": "#232528",
         "bronze": "#4c3024",
         "ochre": "#8a4838",
-        "slate": "#48494c"
+        "slate": "#48494c",
+        "gold": "#bca883",
+        "pink": "#1f2124"
       },
       "attribution": {
         "title": "Herengracht 491-505 (1667)",
@@ -253146,14 +253147,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -25.402000427246094,
-          0,
+          -25.474761962890625,
+          -2.3841858265427618e-8,
           -15.40999984741211
         ],
         "max": [
           17.179431915283203,
-          22.93600082397461,
-          19.5201358795166
+          22.399999618530273,
+          19.872547149658203
         ]
       },
       "placement": {
@@ -253167,25 +253168,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 42.5814323425293,
-        "heightMetres": 22.93600082397461,
-        "depthMetres": 34.93013572692871,
-        "depthCoverage": 0.8199562377213312
+        "widthMetres": 42.65419387817383,
+        "heightMetres": 22.39999964237213,
+        "depthMetres": 35.28254699707031,
+        "depthCoverage": 0.8282288027481294
       },
-      "triangles": 6114,
-      "bytes": 96584,
+      "triangles": 4630,
+      "bytes": 78152,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ecee3b4d4da2e4f8",
+        "sourceHash": "65abea2a1f9e6dc2",
         "buildVersion": 2,
-        "bytes": 51964,
-        "triangles": 2790
+        "bytes": 36192,
+        "triangles": 1492
       },
       "lod2": {
-        "sourceHash": "ecee3b4d4da2e4f8",
+        "sourceHash": "65abea2a1f9e6dc2",
         "buildVersion": 6,
-        "bytes": 27536,
-        "triangles": 1173
+        "bytes": 19084,
+        "triangles": 773
       }
     },
     "nieuwe-herengracht-93-143": {

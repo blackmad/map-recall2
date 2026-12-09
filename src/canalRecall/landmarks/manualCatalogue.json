@@ -219037,14 +219037,15 @@
   "materialOverrides": {
    "brick": "#58443d",
    "red": "#77493d",
-   "greyBrick": "#333130",
    "stone": "#edeae1",
    "concrete": "#9e9d97",
    "frame": "#e8e4d8",
    "dark": "#232528",
    "bronze": "#4c3024",
    "ochre": "#8a4838",
-   "slate": "#48494c"
+   "slate": "#48494c",
+   "gold": "#bca883",
+   "pink": "#1f2124"
   },
   "attribution": {
    "title": "Herengracht 491-505 (1667)",
@@ -219266,9 +219267,7 @@
      ]
     ]
    ]
-  },
-  "status": "held",
-  "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding."
+  }
  },
  {
   "id": "nieuwe-herengracht-93-143",

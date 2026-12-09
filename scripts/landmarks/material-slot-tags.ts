@@ -2444,8 +2444,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Plan 2026-12-07 Centrum: Herengracht 491-505 Golden Bend quartet (Rijksmonument 1663).
   'herengracht-491-505': {
     brick: {slot: 'brick', measured: '#58443d', why: 'deep warm brown 17th-century Herengracht brick (#491, w03-283)'},
-    red: {slot: 'brick', measured: '#77493d', why: 'warmer red-brown courtyard brickwork'},
-    greyBrick: {slot: 'brick', measured: '#333130', why: 'charcoal-brown eastern Golden Bend mansion (#501-505)'},
+    red: {slot: 'brick', measured: '#77493d', why: 'red-brown brick of #501-505 (2024 panorama, before its scaffolding)'},
     stone: {slot: 'stucco', measured: '#edeae1', why: 'crisp white plastered facade (#495-497), Baroque cornices and stoep dwarf wall'},
     concrete: {slot: 'stucco', measured: '#9e9d97', why: 'sculpted grey Louis-XV sandstone ashlar facade (#499) and basement bases'},
     frame: {slot: 'frame', measured: '#e8e4d8', why: 'white painted timber multi-pane window frames'},
@@ -2453,6 +2452,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'paint', measured: '#4c3024', why: 'carved dark oak/bronze portal doors (#491)'},
     ochre: {slot: 'roofTile', measured: '#8a4838', why: 'clay roof slopes'},
     slate: {slot: 'bitumen', measured: '#48494c', why: 'dark slate/bitumen Golden Bend roofs'},
+    gold: {slot: 'stucco', measured: '#bca883', why: 'sandstone forecourt parapet before #495-497'},
+    pink: {slot: 'paint', measured: '#1f2124', why: 'black wrought-iron stoop railings (#491)'},
     glass: {slot: 'glass', why: 'tall multi-pane sash window glass'},
   },
   // Plan 2026-12-07 Centrum: Nieuwe Herengracht 93-143 palace row (Rijksmonument 1936).
