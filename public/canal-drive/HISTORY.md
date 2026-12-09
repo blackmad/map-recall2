@@ -1,10 +1,11 @@
 # Canal Recall — what is built
 
-## Monument ensembles, round 1: Kloveniersburgwal 39–55 (2026-12-09)
+## Monument ensembles, round 1: Kloveniersburgwal 39–55, Herengracht 174–184, Keizersgracht 181–183, Raadhuisstraat 38–50 (2026-12-09)
 
 - **Programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure; the canal-ring boundary from 2026-12-08 is lifted. Baseline 15.9 % of 12,420 monument pands in a bespoke model.
 - **kloveniersburgwal-39-45** (K39 / Nieuwe Hoogstraat 2 corner shop-house 1892, K41, K43, K45, Nieuwe Hoogstraat 2A; rijksmonuments 2980–2982, 1995, gemeentelijk 211053) and **kloveniersburgwal-47-55** (K47 "vierraamsgevel" with stone ground storey and entablature, K49 with frieze and crest, K51 neck gable (not a monument, closes the row), K53 white stucco with arched openings and a pediment with oculi, K55 point gable with red shutters): every front laid out from January leaf-off panoramas and a 2023 frontal view across the canal, house order checked against BAG addresses, register text read per house, one roof per house via `houseShells`. Per-id lod2 caps of 500 keep the fleet lod2 average under its 14 KB budget. Before these the stretch drew as an empty lot in game.
-- **Checks:** tsc, test:landmark-kits, test:landmark-lod, check:manual-landmarks 803, check:window-stickers 820, check:landmark-lods, check:osm-under-models, test:building-taxonomy, modelOverlap, covers rebuilt, check:covers, check:stale-installs.
+- **herengracht-174-184** (H174 hardstone, H176 red stucco with its white shopfront, H178, Druck's 1772 Louis XVI double house at H182, Berlage and Bonda's sandstone corner block at H184 / Raadhuisstraat 32 with tower, oriels, crenellations and pointed gables), **keizersgracht-181-183** (brick sash house; white stucco stepped gable), **raadhuisstraat-38-50** ('t Binnenhuis with its lettered tableau and three round-arched shop openings, the two erker houses at 42 and 44, 38–40 with its west travee and the shop in Herengracht 182's garden wall): fronts laid out from 2021 canal-boat and December 2024 panoramas, heights checked against a metre grid on the matched sheets, `houseShells` roofs except H184 (tower and cross gables keep the 3DBAG roof). Herengracht 180 is not a monument and stays on the tiles. Per-id lod2 caps of 600 for the two corner runs.
+- **Checks:** tsc, test:landmark-kits, test:landmark-lod, check:manual-landmarks 806, check:window-stickers 823, check:landmark-lods, check:osm-under-models, test:building-taxonomy, modelOverlap, covers rebuilt, check:covers, check:stale-installs.
 
 ## Round 41: Roodenburgh's Surinameplein, De Jong's De Lairessestraat row (2026-12-09)
 
