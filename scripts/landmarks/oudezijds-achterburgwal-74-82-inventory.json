@@ -19,21 +19,11 @@
     4.898435,
     52.3732715
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-30_05-16-46_01578",
-   "capturedAt": "2025-06-30",
-   "checked": true,
-   "items": [
-    {
-     "id": "oza_stoofsteeg_shopfronts",
-     "kind": "other",
-     "where": "Stoofsteeg NE alley facade (s 0..18.5)",
-     "approxSizeM": [18.5, 12.5],
-     "plan": "modelled",
-     "seenIn": "b_20250114_1026_Track06_Sphere_00033",
-     "how": "warm brick alley facade with white-framed red-curtained shopfront bays and tall white-framed upper sashes"
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   },
   {
    "tag": "w02-123",
@@ -44,27 +34,45 @@
     52.373131
    ],
    "evidence": "photo",
-   "panoId": "recording_2025-06-30_05-16-46_01509",
-   "capturedAt": "2025-06-30",
+   "panoId": "b_20250114_1026_Track06_Sphere_00130",
+   "capturedAt": "2025-01-14",
    "checked": true,
    "items": [
     {
-     "id": "oza_pilaster_halsgevel_1651",
-     "kind": "sculpture",
-     "where": "Oudezijds Achterburgwal 80 1651 pilaster-halsgevel (s 5.6..11.3)",
-     "approxSizeM": [5.7, 16.4],
-     "plan": "modelled",
-     "seenIn": "b_20250114_1026_Track06_Sphere_00128",
-     "how": "brick 1651 pilaster-halsgevel with sandstone horizontal bands, sculpted festoons, A° 1651 date tablet, hoist beam and stone stoop"
-    },
-    {
      "id": "oza_achterburgwal_78_82_cornices",
      "kind": "relief",
-     "where": "Oudezijds Achterburgwal 82 console cornice & pedimented dormer (s 0..5.6)",
-     "approxSizeM": [5.6, 17.3],
+     "where": "Oudezijds Achterburgwal 82 frieze, console cornice and pedimented dormer (s 0..5.57, y 13.95..17.65)",
+     "approxSizeM": [
+      5.6,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00130",
+     "how": "brown brick, cream souterrain with a light and a door, the bel-etage door up the stoop and two windows, three storeys of three white-framed bays; the cream frieze with four consoles and the cornice to 15.3, the mansard and the dormer with its triangular pediment -- simplified: consoles as plain blocks, the stoop as its landing (its steps and railing are not drawn)"
+    },
+    {
+     "id": "oza_pilaster_halsgevel_1651",
+     "kind": "relief",
+     "where": "Oudezijds Achterburgwal 80 neck gable of 1651 with festoons and date stone (s 5.57..11.29, y 12.3..16.5)",
+     "approxSizeM": [
+      5.7,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00130",
+     "how": "orange-brown brick over a cream base, the dark-framed pui of two windows and the door up the stoop, two storeys of three white-framed bays, the string course, the festoons and the date stone between them, the gable-foot band and the concave neck gable with its flat later top, its window and hoist door -- simplified: festoons and date stone as flat panels (no carving), the hoist beam as a block, the gable pilasters not drawn"
+    },
+    {
+     "id": "oza_78a_cornice_house",
+     "kind": "other",
+     "where": "Oudezijds Achterburgwal 78A (RM 97, achterhuis of Voorburgwal 101; s 11.29..18.47)",
+     "approxSizeM": [
+      7.2,
+      14.3
+     ],
      "plan": "modelled",
-     "seenIn": "b_20250114_1026_Track06_Sphere_00128",
-     "how": "brown-brick 3-bay house with cream stone souterrain plinth, raised door, white console cornice and triangular-pediment roof dormer"
+     "seenIn": "b_20250114_1026_Track06_Sphere_00130",
+     "how": "grey stone plinth with the souterrain door, three storeys of three tall white-framed sashes, the plastered frieze and the straight cornice at 14.25"
     }
    ]
   },
@@ -83,12 +91,15 @@
    "items": [
     {
      "id": "oza_voorburgwal_101_klokgevel",
-     "kind": "sculpture",
-     "where": "Oudezijds Voorburgwal 101 richly scrolled klokgevel (w03-308)",
-     "approxSizeM": [7.2, 17.4],
-     "plan": "modelled",
+     "kind": "relief",
+     "where": "Oudezijds Voorburgwal 101 bell gable (RM 6055, \"zeer zware rijkgekuifde klokgevel\"; y 12.85..18.6)",
+     "approxSizeM": [
+      7.1,
+      5.8
+     ],
+     "plan": "simplified",
      "seenIn": "b_20250114_1026_Track02_Sphere_00089",
-     "how": "3-bay warm brick canal house with grey stone souterrain, right stone stoop & carved doorway surround, and richly sculpted sandstone klokgevel crest"
+     "how": "brown brick over a grey stone souterrain with two lights, the bel-etage of two tall many-paned sashes and the door with its fanlight in a white surround up the stoop, two storeys of three bays; the bell gable with white edge, white scrolls at its feet, the gable window and the crest to 18.6 -- simplified: the carved crest as one stone outline, the scrolls as plain claws (heights from recording_2025-06-16_06-42-40_02075 and TMX7316010203-002930_pano_0005_000008; the 2025-01 frame reads its upper storeys short)"
     }
    ]
   },
@@ -101,27 +112,60 @@
     52.373209
    ],
    "evidence": "photo",
-   "panoId": "recording_2025-06-30_05-16-46_01511",
-   "capturedAt": "2025-06-30",
+   "panoId": "b_20250114_1026_Track06_Sphere_00132",
+   "capturedAt": "2025-01-14",
    "checked": true,
    "items": [
     {
      "id": "oza_rectorswoning_pakhuis_klokgevel",
      "kind": "relief",
-     "where": "Oudezijds Achterburgwal 76 Rectorswoning pakhuis (s 18.6..26.0)",
-     "approxSizeM": [7.4, 18.2],
-     "plan": "modelled",
-     "seenIn": "b_20250114_1026_Track06_Sphere_00132",
-     "how": "tall 1575 brick warehouse facade with central stacked loft windows, flanking red-curtain sash windows and scrolled sandstone klokgevel"
+     "where": "Oudezijds Achterburgwal 78 Rectorswoning warehouse front under its heavy concave neck (RM 96; s 18.47..26.06, y 0..18.35)",
+     "approxSizeM": [
+      7.6,
+      18.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00127",
+     "how": "grey-brown brick, the stack of five loft openings on the axis between white lintels (railings across three), two side bays of small dark-framed windows with red curtains and white sills, three ground doors; the concave neck gable with white edges, the shoulder blocks, the crown cornice and segmental crest to 18.35 -- simplified: the carved crest as a segment crown, the shoulder ornaments as stone blocks"
     },
     {
      "id": "oza_casa_rosso_ovale_medallion_gable",
      "kind": "relief",
-     "where": "Oudezijds Achterburgwal 74A-74 medallion neck gable & white shopfront (s 26.1..32.6)",
-     "approxSizeM": [6.5, 12.9],
-     "plan": "modelled",
+     "where": "Oudezijds Achterburgwal 76 neck gable with oval cartouche (s 26.06..31.12, y 9.9..13.6)",
+     "approxSizeM": [
+      5.1,
+      3.7
+     ],
+     "plan": "simplified",
      "seenIn": "b_20250114_1026_Track06_Sphere_00132",
-     "how": "white-plastered ground shopfront with red fascia sign band under 3-bay brick upper and sandstone oval medallion neck gable beside corner halsgevel"
+     "how": "white-painted pui (entrance, door, three red-lit lights), two storeys of three white-framed bays with the string course and two tablets, the neck gable with white claws, brick neck, its window, the oval cartouche and the segmental crown -- simplified: the scrolls as plain claws, the cartouche as an oval panel"
+    },
+    {
+     "id": "oza_74_corner_neck_gable",
+     "kind": "relief",
+     "where": "Oudezijds Achterburgwal 74 corner neck gable (RM 94; s 31.12..36.85, y 9.95..13.4)",
+     "approxSizeM": [
+      5.7,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00132",
+     "how": "white pui of five red-light doors with lights above, two storeys of three white-framed bays, the concave neck gable with white edges, its window and segmental crown -- simplified: the foot volutes and the crest ornament are not drawn; the Stoofsteeg side is not seen by any panorama (the alley has none; the canal panoramas see the houses across it) and carries the canal storey grid"
+    },
+    {
+     "id": "oza_casa_rosso_sign",
+     "kind": "sign",
+     "where": "neon lettering and light boxes on the puis of 76, 74 and 78",
+     "approxSizeM": [
+      4.0,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250114_1026_Track06_Sphere_00132",
+     "skip": {
+      "reason": "temporary",
+      "note": "business signs and neon lettering of the current tenants"
+     }
     }
    ]
   },
@@ -133,21 +177,11 @@
     4.898247,
     52.373284
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-30_05-16-46_01754",
-   "capturedAt": "2025-06-30",
-   "checked": true,
-   "items": [
-    {
-     "id": "oza_stoofsteeg_93_charcoal",
-     "kind": "other",
-     "where": "Stoofsteeg 93 charcoal-brick side front (s 0..5.8)",
-     "approxSizeM": [5.8, 12.1],
-     "plan": "modelled",
-     "seenIn": "recording_2025-06-30_05-16-46_01754",
-     "how": "dark charcoal-brick facade with white-framed mezzanine shopfront, white plaster fascia band and upper sash windows"
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   },
   {
    "tag": "w06-115",
@@ -157,21 +191,11 @@
     4.898221,
     52.3733125
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-30_05-16-46_01584",
-   "capturedAt": "2025-06-30",
-   "checked": true,
-   "items": [
-    {
-     "id": "oza_alley_sash_return_e",
-     "kind": "window-shape",
-     "where": "courtyard step return east (4.3 m)",
-     "approxSizeM": [4.3, 12.0],
-     "plan": "modelled",
-     "seenIn": "recording_2025-06-30_05-16-46_01584",
-     "how": "warm brick return with tall multipane sash over grey stone plinth"
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   },
   {
    "tag": "w07-296",
@@ -181,21 +205,11 @@
     4.898299,
     52.37329
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-30_05-16-46_01748",
-   "capturedAt": "2025-06-30",
-   "checked": true,
-   "items": [
-    {
-     "id": "oza_alley_sash_return_w",
-     "kind": "window-shape",
-     "where": "courtyard step return west (4.2 m)",
-     "approxSizeM": [4.2, 12.0],
-     "plan": "modelled",
-     "seenIn": "recording_2025-06-30_05-16-46_01748",
-     "how": "warm brick return with tall multipane sash over grey stone plinth"
-    }
-   ]
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
   }
  ],
  "sources": [
@@ -203,6 +217,11 @@
    "name": "Gemeente Amsterdam panoramas",
    "url": "https://api.data.amsterdam.nl/panorama/",
    "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/",
+   "licence": "CC0"
   }
  ]
 }

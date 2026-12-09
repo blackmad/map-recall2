@@ -112,6 +112,11 @@ export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
   // a red-brown bay grid without the chimney tower, the glazed stair, the entrance tower, the dormers or the eaves board;
   // the bespoke model (landmarks r9, 2026-11-20) draws them).
   'ordinary-0363100012253754': 'nieuwe-achtergracht-129',
+  // Oudezijds Achterburgwal 74-82 (house recipes for #76, #82 and the #74 corner): the canal ensemble (lane
+  // mon-oldlane-ensembles-20261209) draws the six canal fronts, the Voorburgwal 101 bell gable and the Stoofsteeg return.
+  'ordinary-0363100012178396': 'oudezijds-achterburgwal-74-82',
+  'ordinary-0363100012178302': 'oudezijds-achterburgwal-74-82',
+  'ordinary-0363100012179005': 'oudezijds-achterburgwal-74-82',
 };
 /** Every catalogue model (both categories) that no landmark shadows and no hold (ordinaryHolds.ts, held.json) keeps out: what the game draws. */
 export const ORDINARY_BUILDINGS: readonly SignatureModelSpec[] = models.filter(m => !SHADOWED_BY_LANDMARK[m.id] && !isHeldOrdinary(m.id)).map(ordinarySpecFor);

@@ -153,6 +153,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Keizersgracht 208-216 (2026-12-09): five canal houses; the guard re-baked 1.25 m at 0.75 m (983 triangles, 25.6 KB) and
   // 1.0 m kept 947 / 25 KB, either lifting the set's average over its 14 KB budget; 420 is 14.7 KB
   'keizersgracht-208-216': 420,
+  // Oudezijds Achterburgwal 74-82 (2026-12-09): six canal houses and a through-lot; the 600 block cap is 18.6 KB and 420 is 14.6 KB,
+  // either lifting the set's average over its 14 KB budget; 400 keeps it under
+  'oudezijds-achterburgwal-74-82': 400,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
