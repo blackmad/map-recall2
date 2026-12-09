@@ -11780,6 +11780,16 @@
       "updatedAt": "2026-12-09T15:01:29.758Z",
       "version": "fd1f7e48a644e125",
       "dateSource": "asset-update"
+    },
+    "lammers-amsteldijk-noord": {
+      "updatedAt": "2026-12-09T15:49:10.835Z",
+      "version": "7dd93849b7964d00",
+      "dateSource": "asset-update"
+    },
+    "lammers-amsteldijk-zuid": {
+      "updatedAt": "2026-12-09T15:50:03.077Z",
+      "version": "8f4fe1b0b4ad1fae",
+      "dateSource": "asset-update"
     }
   }
 }

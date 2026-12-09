@@ -10001,5 +10001,31 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "lammers-amsteldijk-noord": {
+  "sourceHash": "7dd93849b7964d00",
+  "buildVersion": 2,
+  "bytes": 94928,
+  "triangles": 6165,
+  "lod2": {
+   "sourceHash": "7dd93849b7964d00",
+   "buildVersion": 6,
+   "bytes": 15132,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "lammers-amsteldijk-zuid": {
+  "sourceHash": "8f4fe1b0b4ad1fae",
+  "buildVersion": 2,
+  "bytes": 95780,
+  "triangles": 6183,
+  "lod2": {
+   "sourceHash": "8f4fe1b0b4ad1fae",
+   "buildVersion": 6,
+   "bytes": 14896,
+   "triangles": 593,
+   "cap": 600
+  }
  }
 }

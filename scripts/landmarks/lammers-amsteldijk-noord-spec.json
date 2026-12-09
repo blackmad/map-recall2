@@ -1,0 +1,31 @@
+{
+ "id": "lammers-amsteldijk-noord",
+ "name": "Lammers housing, Amstelkade 1-2, Amsteldijk 108-115",
+ "heightMetres": 15,
+ "bagYear": 1923,
+ "galleryView": {
+  "theta": 0.9,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 11070 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, Th.J. Lammers 1923; gemeentelijk monument 222244), Amstelkade 1-2, Amsteldijk 108-115 (10 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 20 panden of the row into scripts/landmarks/lammers-amsteldijk-noord-footprints.json (native east/south metres); the street fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/lammers-amsteldijk-noord-brief.md and scripts/landmarks/lammers-amsteldijk-noord-inventory.json.",
+ "materialOverrides": {
+  "brick": "#7f6f58",
+  "greyBrick": "#85503f",
+  "bronze": "#a04a33",
+  "frame": "#e4e4dc",
+  "stone": "#c9c0a6",
+  "concrete": "#6f6a60",
+  "red": "#5e3220",
+  "slate": "#4f4d4b",
+  "glass": "#3b4448",
+  "dark": "#2b2a28"
+ },
+ "attribution": {
+  "title": "Housing by Th.J. Lammers for Eigen Hulp (1921-23, ordekaart object 11070): Amstelkade 1-2, Amsteldijk 108-115 (10 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): a three-storey yellow-brown brick row over a red brick ground storey, alternating stair modules (stepped brick stairs to paired doors, shield lights, stacked concrete balconies, a toothed red frieze, piers over the roof line) and bay modules (paired canted bays through two storeys over stone-piered window pairs), red brick four-storey corner blocks with storey courses. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
