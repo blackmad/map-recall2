@@ -32,6 +32,19 @@ const ROODENBURGH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'window glass'},
   dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings'},
 };
+/** Lane blocks-gratama-apollo-20261209: J. Gratama's 1926 villa park on the Apollolaan and Mozartkade (ordekaart 10365), one
+ * palette for both parts. The 2025 crops are deep in tree shade (pier readings #21211a-#4e5357); the brick is drawn as the
+ * dark purple-brown of the sunlit stretches, checked on the in-game frame. */
+const GRATAMA_APOLLO_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#534240', why: 'the dark purple-brown brick (shaded crops #21211a-#4e5357; sunlit drawn a shade lighter)'},
+  frame: {slot: 'frame', measured: '#ebe9e0', why: 'the white window and door frames'},
+  concrete: {slot: 'paint', measured: '#e6e4dc', why: 'the white boxed eaves, sill course, lintels, wall-dormer boarding and gable bargeboards'},
+  ochre: {slot: 'roofTile', measured: '#9c5a3e', why: 'palette name only: the red pantiles (sunlit roof patches on gratama-apollolaan w02-231)'},
+  slate: {slot: 'bitumen', measured: '#4a4846', why: 'palette name only: the flat roof decks over the dormers'},
+  green: {slot: 'door', measured: '#2c3430', why: 'palette name only: the dark garage doors'},
+  glass: {slot: 'glass', why: 'window glass'},
+  dark: {slot: 'paint', measured: '#2a2826', why: 'the dark depth of the openings'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -1092,6 +1105,8 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'merkelbach-stolberg': MERKELBACH_TAGS,
   'roodenburgh-legmeerstraat-west': ROODENBURGH_TAGS,
   'roodenburgh-legmeerstraat-oost': ROODENBURGH_TAGS,
+  'gratama-apollolaan': GRATAMA_APOLLO_TAGS,
+  'gratama-mozartkade': GRATAMA_APOLLO_TAGS,
   'leliman-tugela-west': LELIMAN_TAGS,
   'leliman-tugela-oost': LELIMAN_TAGS,
   'epen-roelof-hartstraat': EPEN_HART_TAGS,

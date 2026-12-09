@@ -11435,6 +11435,36 @@
       "updatedAt": "2026-12-08T18:45:29.288Z",
       "version": "7f344c00a241d4bd",
       "dateSource": "asset-update"
+    },
+    "gratama-apollolaan": {
+      "updatedAt": "2026-12-09T08:58:33.937Z",
+      "version": "aa93e443e3d2401c",
+      "dateSource": "asset-update"
+    },
+    "gratama-apollolaan.lod1": {
+      "updatedAt": "2026-12-09T07:49:05.742Z",
+      "version": "30ef012480deb175",
+      "dateSource": "asset-update"
+    },
+    "gratama-apollolaan.lod2": {
+      "updatedAt": "2026-12-09T07:49:07.108Z",
+      "version": "b55fede44543e96c",
+      "dateSource": "asset-update"
+    },
+    "gratama-mozartkade": {
+      "updatedAt": "2026-12-09T08:58:34.249Z",
+      "version": "f4df8292b3d62356",
+      "dateSource": "asset-update"
+    },
+    "gratama-mozartkade.lod1": {
+      "updatedAt": "2026-12-09T07:49:05.787Z",
+      "version": "b774727177e5e5f5",
+      "dateSource": "asset-update"
+    },
+    "gratama-mozartkade.lod2": {
+      "updatedAt": "2026-12-09T07:49:08.565Z",
+      "version": "5637e6c4ed1943f6",
+      "dateSource": "asset-update"
     }
   }
 }

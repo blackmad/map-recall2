@@ -9,7 +9,10 @@
 import polygonClipping, {type Polygon} from 'polygon-clipping';
 import type {Footprint, Rd} from './core.ts';
 
-export type UnionFootprint = {fp: Footprint; pieces: number; holes: number; members: Set<string>};
+export type UnionFootprint = {fp: Footprint; pieces: number; holes: number; members: Set<string>;
+  /** The outer ring of every piece, largest first (lane blocks-gratama-apollo-20261209: a villa park of detached rows, where
+   * the largest piece alone left most fronts out of the brief; landmark-brief.ts --all-pieces). */
+  all: Footprint[]};
 
 const area = (r: [number, number][]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
 
@@ -19,9 +22,10 @@ export function unionFootprint(id: string, parts: Footprint[]): UnionFootprint {
   const snap = (v: number) => Math.round(v * 100) / 100;
   const polys: Polygon[] = parts.map(p => [p.ring.map(q => [snap(q.x), snap(q.y)] as [number, number])]);
   const mp = polygonClipping.union(polys[0], ...polys.slice(1));
-  const best = mp.map(poly => ({poly, a: Math.abs(area(poly[0] as [number, number][]))})).sort((x, y) => y.a - x.a)[0].poly;
-  const ring: Rd[] = (best[0] as [number, number][]).map(([x, y]) => ({x, y}));
-  return {fp: {id, ring, height: Math.max(...parts.map(p => p.height))}, pieces: mp.length, holes: best.length - 1, members: new Set(parts.map(p => p.id))};
+  const ranked = mp.map(poly => ({poly, a: Math.abs(area(poly[0] as [number, number][]))})).sort((x, y) => y.a - x.a), best = ranked[0].poly;
+  const height = Math.max(...parts.map(p => p.height));
+  const all = ranked.map(({poly}) => ({id, ring: (poly[0] as [number, number][]).map(([x, y]): Rd => ({x, y})), height}));
+  return {fp: all[0], pieces: mp.length, holes: best.length - 1, members: new Set(parts.map(p => p.id)), all};
 }
 
 /** The neighbourhood without the complex's own members (they are not obstacles to its walls). */

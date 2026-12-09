@@ -1,0 +1,644 @@
+{
+ "schemaVersion": 1,
+ "id": "gratama-apollolaan",
+ "pand": "0363100012071549",
+ "brief": "scripts/landmarks/gratama-apollolaan-brief.md",
+ "signature": [
+  "a-row-eaves",
+  "a-row-dormer",
+  "a-row-windows",
+  "a-row-mansard",
+  "a-row-doors",
+  "a-g-gable",
+  "a-g-hexlight"
+ ],
+ "walls": [
+  {
+   "tag": "w01-232",
+   "bearing": 232,
+   "lengthM": 33.9,
+   "centre": [
+    4.882591,
+    52.3495955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00006",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-231",
+   "bearing": 231,
+   "lengthM": 27.5,
+   "centre": [
+    4.883033,
+    52.349263
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_11-16-59_01719",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-row-eaves",
+     "kind": "other",
+     "where": "the deep white boxed eaves at 6.4 m that runs the whole row and round its rounded corners",
+     "approxSizeM": [
+      27,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01719",
+     "how": "a white box 0.55 m out, 0.32 m deep, on every brick wall reaching the eaves, the 3DBAG facets of the rounded corners each carrying their part"
+    },
+    {
+     "id": "a-row-dormer",
+     "kind": "other",
+     "where": "long white wall dormers on the pantile roof with a dense row of small casements (carved panels between)",
+     "approxSizeM": [
+      12,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_11-16-59_01719",
+     "how": "3DBAG's dormer walls drawn as white boarding with a row of small white-framed casements at a 0.95 m pitch and a white cap; the carved panels are left out"
+    },
+    {
+     "id": "a-row-windows",
+     "kind": "window-shape",
+     "where": "upper casement pairs with small-paned top lights at a 2.42 m pitch, three-light ground windows under small transom panes and white lintels, a white sill course at 4.2 m",
+     "approxSizeM": [
+      1.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01719",
+     "how": "zoned rows: upper 1.4 x 1.6 m two-light casements with a transom 0.45 m under the head, ground 2.9 x 1.95 m three-light windows with a transom and a white lintel slab, a continuous white sill course"
+    },
+    {
+     "id": "a-row-mansard",
+     "kind": "other",
+     "where": "the steep pantile slope from the eaves to the dormers (3DBAG draws it as wall)",
+     "approxSizeM": [
+      27,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01719",
+     "how": "walls topping out between 7.4 and 10 m are cut at the eaves and the rest leans back at 72 deg as pantile roof"
+    },
+    {
+     "id": "a-row-doors",
+     "kind": "canopy",
+     "where": "front doors in white surrounds under small white canopies between the ground windows",
+     "approxSizeM": [
+      1.0,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_11-16-59_01719",
+     "how": "the ground storey keeps one regular rhythm of three-light windows under white lintels; the doors stand in that rhythm as windows"
+    },
+    {
+     "id": "a-chimneys",
+     "kind": "other",
+     "where": "brick chimney stacks on the ridges",
+     "approxSizeM": [
+      0.7,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-15_11-16-59_01719",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.7 m stacks; not in 3DBAG LoD2.2 and not drawn"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-231",
+   "bearing": 231,
+   "lengthM": 26.6,
+   "centre": [
+    4.8818785,
+    52.3501035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00021",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-51",
+   "bearing": 51,
+   "lengthM": 20.7,
+   "centre": [
+    4.8831919,
+    52.349302
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-51",
+   "bearing": 51,
+   "lengthM": 20.1,
+   "centre": [
+    4.882719,
+    52.349659
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-231",
+   "bearing": 231,
+   "lengthM": 16.8,
+   "centre": [
+    4.8821763,
+    52.3498794
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00015",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-52",
+   "bearing": 52,
+   "lengthM": 15,
+   "centre": [
+    4.883112,
+    52.3495595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-51",
+   "bearing": 51,
+   "lengthM": 14.9,
+   "centre": [
+    4.8826285,
+    52.349908
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00365",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-231",
+   "bearing": 231,
+   "lengthM": 14.1,
+   "centre": [
+    4.8825005,
+    52.349845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00012",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-231",
+   "bearing": 231,
+   "lengthM": 14.1,
+   "centre": [
+    4.882984,
+    52.349496
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00001",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-51",
+   "bearing": 51,
+   "lengthM": 10.5,
+   "centre": [
+    4.8822705,
+    52.3499685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00359",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-142",
+   "bearing": 142,
+   "lengthM": 9.8,
+   "centre": [
+    4.882803,
+    52.3495045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002118_pano_0000_007324",
+   "capturedAt": "2021-04-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-322",
+   "bearing": 322,
+   "lengthM": 9.8,
+   "centre": [
+    4.882491,
+    52.3497415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00015",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-142",
+   "bearing": 142,
+   "lengthM": 9.8,
+   "centre": [
+    4.88231,
+    52.3498485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00008",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-321",
+   "bearing": 321,
+   "lengthM": 9.7,
+   "centre": [
+    4.8829615,
+    52.3493865
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_004595",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-321",
+   "bearing": 321,
+   "lengthM": 9.5,
+   "centre": [
+    4.882071,
+    52.350012
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00023",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-231",
+   "bearing": 231,
+   "lengthM": 9.3,
+   "centre": [
+    4.8834471,
+    52.3492975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-324",
+   "bearing": 324,
+   "lengthM": 8,
+   "centre": [
+    4.8835519,
+    52.3494385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-51",
+   "bearing": 51,
+   "lengthM": 7.8,
+   "centre": [
+    4.8833064,
+    52.349196
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w20-231",
+   "bearing": 231,
+   "lengthM": 7.6,
+   "centre": [
+    4.882052,
+    52.3499585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00017",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-g-gable",
+     "kind": "other",
+     "where": "bell gable at the house end: brick gable under a broad white bargeboard flaring out at the foot, the eaves box across its foot",
+     "approxSizeM": [
+      7.6,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_12-19-22_00017",
+     "how": "every sloping top edge of a 3DBAG gable wall gets a white board 0.45 m deep, 0.12 m proud, closed at both edges; the eaves box runs across the gable at 6.4 m"
+    },
+    {
+     "id": "a-g-hexlight",
+     "kind": "window-shape",
+     "where": "elongated six-sided attic light with three lights in a white frame under the apex",
+     "approxSizeM": [
+      1.9,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_12-19-22_00017",
+     "how": "a six-sided white frame (chevronOutline 1.9 x 0.62 m) round a dark light 2.6 m over the gable foot; its two glazing bars are left out"
+    }
+   ]
+  },
+  {
+   "tag": "w21-52",
+   "bearing": 52,
+   "lengthM": 7.1,
+   "centre": [
+    4.8828265,
+    52.349557
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w22-52",
+   "bearing": 52,
+   "lengthM": 7.1,
+   "centre": [
+    4.8823334,
+    52.349901
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-51",
+   "bearing": 51,
+   "lengthM": 7.1,
+   "centre": [
+    4.88305,
+    52.3493895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w24-51",
+   "bearing": 51,
+   "lengthM": 7,
+   "centre": [
+    4.8825794,
+    52.3497445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w25-321",
+   "bearing": 321,
+   "lengthM": 6.3,
+   "centre": [
+    4.883505,
+    52.349371
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w26-141",
+   "bearing": 141,
+   "lengthM": 6.3,
+   "centre": [
+    4.883584,
+    52.349312
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02329",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w27-52",
+   "bearing": 52,
+   "lengthM": 6.1,
+   "centre": [
+    4.88218,
+    52.3500155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00360",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w28-142",
+   "bearing": 142,
+   "lengthM": 6.1,
+   "centre": [
+    4.882037,
+    52.350028
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00013",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w29-321",
+   "bearing": 321,
+   "lengthM": 5.4,
+   "centre": [
+    4.881788,
+    52.3502205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00348",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w30-322",
+   "bearing": 322,
+   "lengthM": 5,
+   "centre": [
+    4.883433,
+    52.349344
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w31-316",
+   "bearing": 316,
+   "lengthM": 5,
+   "centre": [
+    4.883017,
+    52.3495965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w32-146",
+   "bearing": 146,
+   "lengthM": 5,
+   "centre": [
+    4.883151,
+    52.3494945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w33-141",
+   "bearing": 141,
+   "lengthM": 4.9,
+   "centre": [
+    4.883267,
+    52.349131
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_02335",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w34-147",
+   "bearing": 147,
+   "lengthM": 4.9,
+   "centre": [
+    4.882668,
+    52.349844
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w35-51",
+   "bearing": 51,
+   "lengthM": 4.6,
+   "centre": [
+    4.8836565,
+    52.349375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00387",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w36-322",
+   "bearing": 322,
+   "lengthM": 4.3,
+   "centre": [
+    4.8825315,
+    52.349941
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_12-19-22_00360",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas (the brief crops, rectified at 50 px/m)",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Ordekaart (gebouwen naar orde), object 10365: J. Gratama 1926, orde 1",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC0"
+  },
+  {
+   "name": "BAG (addresses, construction year) via PDOK OGC API",
+   "url": "https://api.pdok.nl/kadaster/bag/ogc/v2/",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
