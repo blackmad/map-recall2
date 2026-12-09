@@ -1,0 +1,30 @@
+{
+ "name": "Prins Hendrikkade 171-175",
+ "heightMetres": 22,
+ "galleryView": {
+  "yawDeg": 30,
+  "pitchDeg": 14
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012181612 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "pand 0363100012181612 Prins Hendrikkade 171A-K; 0363100012170690 Prins Hendrikkade 172A-K; 0363100012181614 Prins Hendrikkade 173; 0363100012181615 Prins Hendrikkade 174; 0363100012181613 Prins Hendrikkade 175; 0363100012170689 rear building of 174-175, no address (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 4200 (171), 4201 (172), 4202 (173), 4203 (174-175 with the rear pand)"
+ },
+ "materialOverrides": {
+  "brick": "#52433c",
+  "greyBrick": "#36333a",
+  "blue": "#6e625c",
+  "red": "#7a6858",
+  "stone": "#e6e3da",
+  "concrete": "#a8a7a2",
+  "frame": "#e8e5dc",
+  "dark": "#22262a",
+  "slate": "#4b4d50",
+  "copper": "#8a4838"
+ },
+ "attribution": {
+  "title": "Prins Hendrikkade 171-175",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 4200, 4201, 4202, 4203"
+ }
+}

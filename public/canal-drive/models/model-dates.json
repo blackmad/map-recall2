@@ -11945,6 +11945,21 @@
       "updatedAt": "2026-12-09T18:44:21.535Z",
       "version": "6e58ab7ee6e2c39d",
       "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-171-175": {
+      "updatedAt": "2026-12-09T19:21:27.344Z",
+      "version": "936b740bc68a5daa",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-171-175.lod1": {
+      "updatedAt": "2026-12-09T19:17:50.693Z",
+      "version": "5435975f8c297284",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-171-175.lod2": {
+      "updatedAt": "2026-12-09T19:18:01.797Z",
+      "version": "87008b3171157f66",
+      "dateSource": "asset-update"
     }
   }
 }

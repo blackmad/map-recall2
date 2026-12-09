@@ -10143,5 +10143,18 @@
    "triangles": 500,
    "cap": 500
   }
+ },
+ "prins-hendrikkade-171-175": {
+  "sourceHash": "936b740bc68a5daa",
+  "buildVersion": 2,
+  "bytes": 34616,
+  "triangles": 1430,
+  "lod2": {
+   "sourceHash": "936b740bc68a5daa",
+   "buildVersion": 6,
+   "bytes": 14764,
+   "triangles": 480,
+   "cap": 480
+  }
  }
 }

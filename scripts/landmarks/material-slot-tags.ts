@@ -2534,6 +2534,20 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#4b4c4e', why: 'dark bitumen flat roofs and dormer caps'},
     glass: {slot: 'glass', why: 'sash and storefront window glass'},
   },
+  // Monument ensembles 2026-12-09: Prins Hendrikkade 171-175 (lane mon-rapenburg-20261209).
+  'prins-hendrikkade-171-175': {
+    brick: {slot: 'brick', measured: '#52433c', why: 'dark brown brick of 171 (TMX7316010203-002032 0000_000088, March 2021, overcast; scaled to the stone; less red after the in-game frame)'},
+    greyBrick: {slot: 'paint', measured: '#36333a', why: 'charcoal painted front of 172 (same view; recording_2025-06-30 02127 sunlit)'},
+    blue: {slot: 'brick', measured: '#6e625c', why: 'grey-brown brick of 173 (same view)'},
+    red: {slot: 'brick', measured: '#7a6858', why: 'light brown brick of the 174-175 front (same view)'},
+    stone: {slot: 'stucco', measured: '#e6e3da', why: 'white and sandstone entablatures, consoles, balustrade, door case, copings'},
+    concrete: {slot: 'stucco', measured: '#a8a7a2', why: 'grey painted basements and stoops'},
+    frame: {slot: 'frame', measured: '#e8e5dc', why: 'white painted sashes'},
+    dark: {slot: 'frame', measured: '#22262a', why: 'black and dark green doors, gable glass, hoist beams'},
+    slate: {slot: 'bitumen', measured: '#4b4d50', why: 'flat roofs and decks'},
+    copper: {slot: 'roofTile', measured: '#8a4838', why: 'clay pantile slopes'},
+    glass: {slot: 'glass', why: 'sash glass'},
+  },
   // Monument ensembles pilot 2026-12-09: Kloveniersburgwal 47-55.
   'kloveniersburgwal-47-55': {
     brick: {slot: 'brick', measured: '#664c42', why: 'brown brick of K47 (TMX7316010203-002987 0001_000108, March 2023)'},
