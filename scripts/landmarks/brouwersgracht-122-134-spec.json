@@ -1,0 +1,14 @@
+{
+ "id": "brouwersgracht-122-134",
+ "name": "Brouwersgracht 122-134",
+ "heightMetres": 18,
+ "galleryView": {"yawDeg": 223, "pitchDeg": 14},
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012168272 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "pand 0363100012168272 Brouwersgracht 122; 0363100012168273 Brouwersgracht 124; 0363100012176203 Brouwersgracht 126; 0363100012176199 Brouwersgracht 128; 0363100012176200 Brouwersgracht 130; 0363100012176204 Brouwersgracht 132; 0363100012176201 Brouwersgracht 134 (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 783 (122), 784 (124), 785 (126); gemeentelijk monument 200618 (130-134, the former pastorie of the huiskerk H.H. Johannes en Willibrordus); 128 is not a monument and closes the row"
+ },
+ "materialOverrides": {"red": "#6e4537", "brick": "#5a4438", "greyBrick": "#5d4c42", "bronze": "#4a3a32", "ochre": "#55402f", "stone": "#e6e2d6", "sandstone": "#d9d2bf", "concrete": "#8e8b85", "frame": "#e8e4da", "dark": "#24272a", "slate": "#45474a"},
+ "attribution": {"title": "Brouwersgracht 122-134", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 783, 784, 785, gemeentelijk monument 200618"}
+}

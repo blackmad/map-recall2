@@ -154,6 +154,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'kloveniersburgwal-39-45': 500, 'kloveniersburgwal-47-55': 500,
   // Brouwersgracht 158-160 with the corner warehouse (2026-12-09): two fronts, ~18 KB at the default cap
   'brouwersgracht-158-160': 500,
+  // Brouwersgracht 122-134 (2026-12-09): seven canal houses on one front
+  'brouwersgracht-122-134': 400,
   // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
   // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
   'herengracht-174-184': 600, 'raadhuisstraat-38-50': 600,

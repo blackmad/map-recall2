@@ -10224,5 +10224,18 @@
    "bytes": 13072,
    "triangles": 387
   }
+ },
+ "brouwersgracht-122-134": {
+  "sourceHash": "214372deeee429a5",
+  "buildVersion": 2,
+  "bytes": 41204,
+  "triangles": 1651,
+  "lod2": {
+   "sourceHash": "214372deeee429a5",
+   "buildVersion": 6,
+   "bytes": 14064,
+   "triangles": 398,
+   "cap": 400
+  }
  }
 }
