@@ -219313,12 +219313,15 @@
    "red": "#7c493b",
    "greyBrick": "#2d3033",
    "stone": "#ece8dc",
-   "concrete": "#9c9b95",
+   "concrete": "#d8d1bf",
    "frame": "#e6e1d3",
    "dark": "#232528",
    "bronze": "#5b3526",
    "ochre": "#8a4737",
-   "slate": "#4a4b4e"
+   "slate": "#4a4b4e",
+   "copper": "#64676c",
+   "pink": "#7a6150",
+   "green": "#2a2c2c"
   },
   "attribution": {
    "title": "Nieuwe Herengracht 93-143 (1730)",

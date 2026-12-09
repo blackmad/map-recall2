@@ -253231,12 +253231,15 @@
         "red": "#7c493b",
         "greyBrick": "#2d3033",
         "stone": "#ece8dc",
-        "concrete": "#9c9b95",
+        "concrete": "#d8d1bf",
         "frame": "#e6e1d3",
         "dark": "#232528",
         "bronze": "#5b3526",
         "ochre": "#8a4737",
-        "slate": "#4a4b4e"
+        "slate": "#4a4b4e",
+        "copper": "#64676c",
+        "pink": "#7a6150",
+        "green": "#2a2c2c"
       },
       "attribution": {
         "title": "Nieuwe Herengracht 93-143 (1730)",
@@ -253550,14 +253553,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -38.91101837158203,
+          -38.91202163696289,
           -2.3841858265427618e-8,
-          -30.735797882080078
+          -30.725282669067383
         ],
         "max": [
-          28.85187339782715,
-          23.841999053955078,
-          38.59420394897461
+          28.862651824951172,
+          21.799999237060547,
+          38.601829528808594
         ]
       },
       "placement": {
@@ -253571,25 +253574,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.33000183105469,
-        "heightMetres": 23.841999077796935,
-        "depthMetres": 67.76289176940918,
-        "depthCoverage": 1.003894692880136
+        "widthMetres": 69.32711219787598,
+        "heightMetres": 21.799999260902403,
+        "depthMetres": 67.77467346191406,
+        "depthCoverage": 1.004069236472801
       },
-      "triangles": 8015,
-      "bytes": 126660,
+      "triangles": 6938,
+      "bytes": 110748,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dac7d3a8b2d58cac",
+        "sourceHash": "bf2899297805568b",
         "buildVersion": 2,
-        "bytes": 64676,
-        "triangles": 3061
+        "bytes": 55080,
+        "triangles": 2503
       },
       "lod2": {
-        "sourceHash": "dac7d3a8b2d58cac",
+        "sourceHash": "bf2899297805568b",
         "buildVersion": 6,
-        "bytes": 18768,
-        "triangles": 599,
+        "bytes": 18236,
+        "triangles": 600,
         "cap": 600
       }
     },
