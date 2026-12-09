@@ -289016,9 +289016,9 @@
       "lod2": {
         "sourceHash": "92295c2c6d16921f",
         "buildVersion": 6,
-        "bytes": 16888,
-        "triangles": 600,
-        "cap": 600
+        "bytes": 14492,
+        "triangles": 500,
+        "cap": 500
       }
     },
     "keizersgracht-181-183": {
@@ -289568,9 +289568,9 @@
       "lod2": {
         "sourceHash": "4c5e9b6e6d65d8f7",
         "buildVersion": 6,
-        "bytes": 17960,
-        "triangles": 600,
-        "cap": 600
+        "bytes": 14988,
+        "triangles": 480,
+        "cap": 480
       }
     },
     "prins-hendrikkade-171-175": {
@@ -291805,9 +291805,9 @@
       "lod2": {
         "sourceHash": "879e97d1868bd63c",
         "buildVersion": 6,
-        "bytes": 17968,
-        "triangles": 597,
-        "cap": 600
+        "bytes": 14964,
+        "triangles": 450,
+        "cap": 450
       }
     },
     "keizersgracht-557-565": {
