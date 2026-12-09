@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-101-115-staalstraat-9",
+ "pand": "0363100012169333",
+ "brief": "scripts/landmarks/kloveniersburgwal-101-115-staalstraat-9-brief.md",
+ "signature": [
+  "klov-101-quoins-pediment",
+  "klov-105-louis-xiv-portal",
+  "klov-107-stucco-cornice",
+  "klov-109-arched-hoist-cornice",
+  "klov-113-juliet-rails",
+  "groen-44-46-canal-houses"
+ ],
+ "walls": [
+  {
+   "tag": "w01-120",
+   "bearing": 120,
+   "lengthM": 28.6,
+   "centre": [
+    4.8976224,
+    52.368402
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03764",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen-44-46-canal-houses",
+     "kind": "other",
+     "where": "w01-120 (120 deg)",
+     "approxSizeM": [
+      28.3,
+      11.8
+     ],
+     "plan": "modelled",
+     "how": "Two contrasting Groenburgwal canal houses (#44 blue-grey ground, brick upper with relieving arches, pitched roof; #46 2-storey 6-bay white plastered facade with flat timber cornice).",
+     "seenIn": "recording_2025-07-03_03-29-47_03764"
+    }
+   ]
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 28.5,
+   "centre": [
+    4.897312,
+    52.368302
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03586",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "staalstraat-9-corner",
+     "kind": "window-shape",
+     "where": "w02-186 (186 deg)",
+     "approxSizeM": [
+      28.3,
+      12.6
+     ],
+     "plan": "modelled",
+     "how": "Staalstraat 7B-9 / Groenburgwal 44 painted dark grey plinth and white stuccoed upper facade with cornice.",
+     "seenIn": "recording_2025-07-03_03-29-47_03586"
+    }
+   ]
+  },
+  {
+   "tag": "w03-29",
+   "bearing": 29,
+   "lengthM": 27,
+   "centre": [
+    4.8975515,
+    52.3685725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03570",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 26.3,
+   "centre": [
+    4.896965,
+    52.36869
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03504",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-107-stucco-cornice",
+     "kind": "other",
+     "where": "w04-300 (300 deg)",
+     "approxSizeM": [
+      8.3,
+      13
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 107 white stucco 4-bay house with right carved portal, Juliet rail, and bracketed timber cornice.",
+     "seenIn": "recording_2025-07-03_03-29-47_03504"
+    },
+    {
+     "id": "klov-109-arched-hoist-cornice",
+     "kind": "other",
+     "where": "w04-300 (300 deg)",
+     "approxSizeM": [
+      6.2,
+      13.5
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 109 brown brick house with stoop, red double doors, and raised semicircular arched hoist cornice.",
+     "seenIn": "recording_2025-07-03_03-29-47_03504"
+    },
+    {
+     "id": "klov-113-juliet-rails",
+     "kind": "balcony-ironwork",
+     "where": "w04-300 (300 deg)",
+     "approxSizeM": [
+      5.2,
+      16
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 113 dark slate-blue 3-bay house with three R1 Juliet iron railings and top cornice.",
+     "seenIn": "recording_2025-07-03_03-29-47_03504"
+    }
+   ]
+  },
+  {
+   "tag": "w05-29",
+   "bearing": 29,
+   "lengthM": 13.1,
+   "centre": [
+    4.8971455,
+    52.3687645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03511",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-105-louis-xiv-portal",
+     "kind": "relief",
+     "where": "w05-29 (29 deg)",
+     "approxSizeM": [
+      1.7,
+      3.6
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 105 carved Louis XIV sandstone doorway portal and raised stoop.",
+     "seenIn": "recording_2025-07-03_03-29-47_03511"
+    }
+   ]
+  },
+  {
+   "tag": "w06-28",
+   "bearing": 28,
+   "lengthM": 11.2,
+   "centre": [
+    4.8972875,
+    52.368635
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track19_Sphere_00053",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-101-quoins-pediment",
+     "kind": "relief",
+     "where": "w06-28 (28 deg)",
+     "approxSizeM": [
+      5.6,
+      15.2
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 101 red-brick facade with white sandstone speklagen bands, cornice, and curved top pediment.",
+     "seenIn": "b_20250108_1041_Track19_Sphere_00053"
+    }
+   ]
+  },
+  {
+   "tag": "w07-301",
+   "bearing": 301,
+   "lengthM": 5.2,
+   "centre": [
+    4.8968489,
+    52.368567
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03501",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-115-curved-corner",
+     "kind": "other",
+     "where": "w07-301 (301 deg)",
+     "approxSizeM": [
+      11,
+      15.6
+     ],
+     "plan": "modelled",
+     "how": "Kloveniersburgwal 115 / Staalstraat corner dark charcoal and brown brick garage return.",
+     "seenIn": "recording_2025-07-03_03-29-47_03501"
+    }
+   ]
+  },
+  {
+   "tag": "w08-119",
+   "bearing": 119,
+   "lengthM": 5,
+   "centre": [
+    4.8972315,
+    52.368678
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

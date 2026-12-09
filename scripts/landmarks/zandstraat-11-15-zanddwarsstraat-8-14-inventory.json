@@ -1,0 +1,156 @@
+{
+ "schemaVersion": 1,
+ "id": "zandstraat-11-15-zanddwarsstraat-8-14",
+ "pand": "0363100012182321",
+ "brief": "scripts/landmarks/zandstraat-11-15-zanddwarsstraat-8-14-brief.md",
+ "signature": [
+  "zanddwars-8-curved-shopfront",
+  "zanddwars-10-14-gable-row",
+  "zandstraat-concrete-corner-balconies",
+  "north-alley-red-shop-carriage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-121",
+   "bearing": 121,
+   "lengthM": 31.9,
+   "centre": [
+    4.899403,
+    52.370316
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track21_Sphere_00005",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "zanddwars-8-curved-shopfront",
+     "kind": "other",
+     "where": "w01-121 (121 deg)",
+     "approxSizeM": [
+      5,
+      9.8
+     ],
+     "plan": "modelled",
+     "how": "Red-brick shopfront at Zanddwarsstraat 8 with white projecting fascia cornice over dark double glazing.",
+     "seenIn": "b_20250108_1041_Track21_Sphere_00005"
+    },
+    {
+     "id": "zanddwars-10-14-gable-row",
+     "kind": "other",
+     "where": "w01-121 (121 deg)",
+     "approxSizeM": [
+      24,
+      12.2
+     ],
+     "plan": "modelled",
+     "how": "Row of narrow painted stucco and red-brick historic houses along Zanddwarsstraat 10-14 with gable peaks.",
+     "seenIn": "b_20250108_1041_Track21_Sphere_00005"
+    }
+   ]
+  },
+  {
+   "tag": "w02-23",
+   "bearing": 23,
+   "lengthM": 19.7,
+   "centre": [
+    4.899389,
+    52.3704725
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001174_pano_0000_002981",
+   "capturedAt": "2019-05-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "north-alley-red-shop-carriage",
+     "kind": "window-shape",
+     "where": "w02-23 (23 deg)",
+     "approxSizeM": [
+      12,
+      11.2
+     ],
+     "plan": "modelled",
+     "how": "Red-framed 1980s gallery shopfront beside red-brick carriage-house coach doors.",
+     "seenIn": "TMX7316010203-001174_pano_0000_002981"
+    }
+   ]
+  },
+  {
+   "tag": "w03-294",
+   "bearing": 294,
+   "lengthM": 16.2,
+   "centre": [
+    4.8991385,
+    52.3703025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03194",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-200",
+   "bearing": 200,
+   "lengthM": 14,
+   "centre": [
+    4.8991865,
+    52.3702145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03210",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zandstraat-concrete-corner-balconies",
+     "kind": "balcony-ironwork",
+     "where": "w04-200 (200 deg)",
+     "approxSizeM": [
+      7.9,
+      17.6
+     ],
+     "plan": "modelled",
+     "how": "White stuccoed modern corner apartment building at Zandstraat with projecting concrete balconies and dark steel railings.",
+     "seenIn": "recording_2025-07-03_03-29-47_03210"
+    }
+   ]
+  },
+  {
+   "tag": "w05-199",
+   "bearing": 199,
+   "lengthM": 6.6,
+   "centre": [
+    4.899204,
+    52.3703655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03199",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-19",
+   "bearing": 19,
+   "lengthM": 4.5,
+   "centre": [
+    4.8992185,
+    52.3703625
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track21_Sphere_00001",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

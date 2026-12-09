@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32",
+ "pand": "0363100012171700",
+ "brief": "scripts/landmarks/kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32-brief.md",
+ "signature": [
+  "klov-23-29-curved-brick-horizon",
+  "sabreestraat-16-32-studio-bays",
+  "inner-stone-court-juliet-rails"
+ ],
+ "walls": [
+  {
+   "tag": "w01-30",
+   "bearing": 30,
+   "lengthM": 35.3,
+   "centre": [
+    4.8999303,
+    52.3715412
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002962_pano_0000_000110",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-300",
+   "bearing": 300,
+   "lengthM": 32.4,
+   "centre": [
+    4.8995868,
+    52.3714917
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03070",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov-23-29-curved-brick-horizon",
+     "kind": "window-shape",
+     "where": "w02-300 (300 deg)",
+     "approxSizeM": [
+      31.8,
+      16
+     ],
+     "plan": "modelled",
+     "how": "Curved 1980s Kloveniersburgwal brown-brick facade with wide multi-pane horizontal window bands and white cornice.",
+     "seenIn": "recording_2025-07-03_03-29-47_03070"
+    }
+   ]
+  },
+  {
+   "tag": "w03-276",
+   "bearing": 276,
+   "lengthM": 27.7,
+   "centre": [
+    4.9001773,
+    52.3715876
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03075",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-86",
+   "bearing": 86,
+   "lengthM": 19.2,
+   "centre": [
+    4.9003864,
+    52.3715877
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1349_Track02_Sphere_00076",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "sabreestraat-16-32-studio-bays",
+     "kind": "window-shape",
+     "where": "w04-86 (86 deg)",
+     "approxSizeM": [
+      19,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "Curved Sint Antoniesbreestraat brick elevation with large square multi-pane studio windows.",
+     "seenIn": "b_20250108_1349_Track02_Sphere_00076"
+    }
+   ]
+  },
+  {
+   "tag": "w05-204",
+   "bearing": 204,
+   "lengthM": 13.7,
+   "centre": [
+    4.9003588,
+    52.3710924
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03608",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-208",
+   "bearing": 208,
+   "lengthM": 10.2,
+   "centre": [
+    4.8998715,
+    52.3712915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-107",
+   "bearing": 107,
+   "lengthM": 9.9,
+   "centre": [
+    4.9003383,
+    52.3714572
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03620",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "inner-stone-court-juliet-rails",
+     "kind": "balcony-ironwork",
+     "where": "w07-107 (107 deg)",
+     "approxSizeM": [
+      25,
+      14
+     ],
+     "plan": "modelled",
+     "how": "Pale-tan inner courtyard facade with grand glazed portal, circular oculus windows, and Juliet ironwork rails.",
+     "seenIn": "recording_2025-06-17_08-04-10_03620"
+    }
+   ]
+  },
+  {
+   "tag": "w08-209",
+   "bearing": 209,
+   "lengthM": 9,
+   "centre": [
+    4.899974,
+    52.371474
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

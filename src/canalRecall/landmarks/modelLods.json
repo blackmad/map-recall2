@@ -12556,5 +12556,200 @@
       "bytes": 10948,
       "triangles": 353
     }
+  },
+  "raamgracht-4-12-groenburgwal-2-22": {
+    "sourceHash": "ea708ac0b695d337",
+    "buildVersion": 2,
+    "bytes": 90252,
+    "triangles": 5683,
+    "lod2": {
+      "sourceHash": "ea708ac0b695d337",
+      "buildVersion": 6,
+      "bytes": 15036,
+      "triangles": 448,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-77-95": {
+    "sourceHash": "b4828aa9ccddfc5b",
+    "buildVersion": 2,
+    "bytes": 83632,
+    "triangles": 5162,
+    "lod2": {
+      "sourceHash": "b4828aa9ccddfc5b",
+      "buildVersion": 6,
+      "bytes": 14880,
+      "triangles": 462,
+      "cap": 420
+    }
+  },
+  "groenburgwal-26-40-kloveniersburgwal-97-99": {
+    "sourceHash": "f01d62a05aca3145",
+    "buildVersion": 2,
+    "bytes": 84800,
+    "triangles": 5253,
+    "lod2": {
+      "sourceHash": "f01d62a05aca3145",
+      "buildVersion": 6,
+      "bytes": 13080,
+      "triangles": 416,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-101-115-staalstraat-9": {
+    "sourceHash": "259d2f483684ffb5",
+    "buildVersion": 2,
+    "bytes": 95636,
+    "triangles": 5936,
+    "lod2": {
+      "sourceHash": "259d2f483684ffb5",
+      "buildVersion": 6,
+      "bytes": 15444,
+      "triangles": 453,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18": {
+    "sourceHash": "516008a646d24f9d",
+    "buildVersion": 2,
+    "bytes": 68880,
+    "triangles": 3921,
+    "lod2": {
+      "sourceHash": "516008a646d24f9d",
+      "buildVersion": 6,
+      "bytes": 14700,
+      "triangles": 412,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-47-55-zandstraat-1-9": {
+    "sourceHash": "c9dd87fbee6aea9d",
+    "buildVersion": 2,
+    "bytes": 59260,
+    "triangles": 3248,
+    "lod2": {
+      "sourceHash": "c9dd87fbee6aea9d",
+      "buildVersion": 6,
+      "bytes": 12784,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "zandstraat-11-15-zanddwarsstraat-8-14": {
+    "sourceHash": "d125615d45410cd9",
+    "buildVersion": 2,
+    "bytes": 39912,
+    "triangles": 1842,
+    "lod2": {
+      "sourceHash": "d125615d45410cd9",
+      "buildVersion": 6,
+      "bytes": 13036,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11": {
+    "sourceHash": "4162f76148100241",
+    "buildVersion": 2,
+    "bytes": 52616,
+    "triangles": 2704,
+    "lod2": {
+      "sourceHash": "4162f76148100241",
+      "buildVersion": 6,
+      "bytes": 12704,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "nieuwe-hoogstraat-13-33": {
+    "sourceHash": "a98bb474a2d73f01",
+    "buildVersion": 2,
+    "bytes": 67080,
+    "triangles": 3605,
+    "lod2": {
+      "sourceHash": "a98bb474a2d73f01",
+      "buildVersion": 6,
+      "bytes": 15228,
+      "triangles": 417,
+      "cap": 420
+    }
+  },
+  "raamgracht-17-37-moddermolenstraat-26": {
+    "sourceHash": "b3cbaa9a85e5f015",
+    "buildVersion": 2,
+    "bytes": 46176,
+    "triangles": 2411,
+    "lod2": {
+      "sourceHash": "b3cbaa9a85e5f015",
+      "buildVersion": 6,
+      "bytes": 12732,
+      "triangles": 417,
+      "cap": 420
+    }
+  },
+  "zandstraat-14-28-zanddwarsstraat-7-11": {
+    "sourceHash": "a32bc1033454ca61",
+    "buildVersion": 2,
+    "bytes": 40836,
+    "triangles": 1964,
+    "lod2": {
+      "sourceHash": "a32bc1033454ca61",
+      "buildVersion": 6,
+      "bytes": 12976,
+      "triangles": 418,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14": {
+    "sourceHash": "19dd42f0de3a490a",
+    "buildVersion": 2,
+    "bytes": 73760,
+    "triangles": 4299,
+    "lod2": {
+      "sourceHash": "19dd42f0de3a490a",
+      "buildVersion": 6,
+      "bytes": 13940,
+      "triangles": 399,
+      "cap": 420
+    }
+  },
+  "nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3": {
+    "sourceHash": "cf9d8050567b2042",
+    "buildVersion": 2,
+    "bytes": 54928,
+    "triangles": 2983,
+    "lod2": {
+      "sourceHash": "cf9d8050567b2042",
+      "buildVersion": 6,
+      "bytes": 14256,
+      "triangles": 416,
+      "cap": 420
+    }
+  },
+  "raamgracht-7-15-zandstraat-6-10": {
+    "sourceHash": "36319ac2df9637ea",
+    "buildVersion": 2,
+    "bytes": 54744,
+    "triangles": 2835,
+    "lod2": {
+      "sourceHash": "36319ac2df9637ea",
+      "buildVersion": 6,
+      "bytes": 12480,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32": {
+    "sourceHash": "b4f8dd3c2754980c",
+    "buildVersion": 2,
+    "bytes": 75664,
+    "triangles": 4551,
+    "lod2": {
+      "sourceHash": "b4f8dd3c2754980c",
+      "buildVersion": 6,
+      "bytes": 13324,
+      "triangles": 416,
+      "cap": 420
+    }
   }
 }

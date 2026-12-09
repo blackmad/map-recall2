@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-hoogstraat-13-33",
+ "pand": "0363100012182331",
+ "brief": "scripts/landmarks/nieuwe-hoogstraat-13-33-brief.md",
+ "signature": [
+  "sint-antoniesbreestraat-postmodern-curtain",
+  "nhoog-13-21-shopfronts",
+  "nhoog-25-spout-gable",
+  "nhoog-27-33-corner-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-204",
+   "bearing": 204,
+   "lengthM": 26.6,
+   "centre": [
+    4.9002041,
+    52.370658
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002932_pano_0007_000138",
+   "capturedAt": "2023-01-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-13-21-shopfronts",
+     "kind": "window-shape",
+     "where": "w01-204 (204 deg)",
+     "approxSizeM": [
+      26.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "how": "Continuous timber and stone historic shopfronts across Nieuwe Hoogstraat 13-21 under tall brick canal houses.",
+     "seenIn": "TMX7316010203-002932_pano_0007_000138"
+    }
+   ]
+  },
+  {
+   "tag": "w02-294",
+   "bearing": 294,
+   "lengthM": 25.8,
+   "centre": [
+    4.900201,
+    52.3709915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-289",
+   "bearing": 289,
+   "lengthM": 18.4,
+   "centre": [
+    4.9000685,
+    52.3707845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03149",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-85",
+   "bearing": 85,
+   "lengthM": 13.3,
+   "centre": [
+    4.900525,
+    52.3706345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03603",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "sint-antoniesbreestraat-postmodern-curtain",
+     "kind": "window-shape",
+     "where": "w04-85 (85 deg)",
+     "approxSizeM": [
+      33.8,
+      14.5
+     ],
+     "plan": "modelled",
+     "how": "1983 postmodern facade along Sint Antoniesbreestraat with dark-blue lower piers, yellow-trimmed mezzanine openings, and teal-framed upper curtain glazing.",
+     "seenIn": "recording_2025-06-17_08-04-10_03603"
+    }
+   ]
+  },
+  {
+   "tag": "w05-24",
+   "bearing": 24,
+   "lengthM": 13,
+   "centre": [
+    4.900363,
+    52.3710745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03617",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-22",
+   "bearing": 22,
+   "lengthM": 9.8,
+   "centre": [
+    4.900179,
+    52.370847
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03612",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-85",
+   "bearing": 85,
+   "lengthM": 9.7,
+   "centre": [
+    4.90047,
+    52.3710065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03614",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-25-spout-gable",
+     "kind": "other",
+     "where": "w07-85 (85 deg)",
+     "approxSizeM": [
+      9.6,
+      13.6
+     ],
+     "plan": "modelled",
+     "how": "Pale brick 3-storey historic infill with white shopfront and spout gable peak.",
+     "seenIn": "recording_2025-06-17_08-04-10_03614"
+    }
+   ]
+  },
+  {
+   "tag": "w08-85",
+   "bearing": 85,
+   "lengthM": 9.5,
+   "centre": [
+    4.900462,
+    52.370811
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03609",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-27-33-corner-balconies",
+     "kind": "balcony-ironwork",
+     "where": "w08-85 (85 deg)",
+     "approxSizeM": [
+      16.7,
+      15.3
+     ],
+     "plan": "modelled",
+     "how": "1983 curved pale brick corner building with teal ribbon windows and projecting round corner balconies.",
+     "seenIn": "recording_2025-06-17_08-04-10_03609"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

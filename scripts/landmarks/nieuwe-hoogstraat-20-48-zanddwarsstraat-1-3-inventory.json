@@ -1,0 +1,157 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3",
+ "pand": "0363100012182245",
+ "brief": "scripts/landmarks/nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3-brief.md",
+ "signature": [
+  "nhoog-22-black-gable-red-shop",
+  "nhoog-48-white-corner-arcade",
+  "zuiderkerkhof-quoined-coach-wall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 27.8,
+   "centre": [
+    4.899916,
+    52.3704795
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track21_Sphere_00005",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "zuiderkerkhof-quoined-coach-wall",
+     "kind": "relief",
+     "where": "w01-209 (209 deg)",
+     "approxSizeM": [
+      12.2,
+      13.8
+     ],
+     "plan": "modelled",
+     "how": "Red-brick Zuiderkerkhof wall with white sandstone speklagen bands and dark-green double carriage doors.",
+     "seenIn": "b_20250108_1041_Track21_Sphere_00005"
+    }
+   ]
+  },
+  {
+   "tag": "w02-24",
+   "bearing": 24,
+   "lengthM": 19.9,
+   "centre": [
+    4.899991,
+    52.370632
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250114_1026_Track14_Sphere_00009",
+   "capturedAt": "2025-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-22-black-gable-red-shop",
+     "kind": "window-shape",
+     "where": "w02-24 (24 deg)",
+     "approxSizeM": [
+      4.8,
+      15
+     ],
+     "plan": "modelled",
+     "how": "Black-painted Nieuwe Hoogstraat 22 merchant facade with white-trimmed spout gable over red timber shopfront.",
+     "seenIn": "b_20250114_1026_Track14_Sphere_00009"
+    }
+   ]
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 14.2,
+   "centre": [
+    4.899805,
+    52.3706125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03151",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-24",
+   "bearing": 24,
+   "lengthM": 13.2,
+   "centre": [
+    4.900217,
+    52.3705715
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03606",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-107",
+   "bearing": 107,
+   "lengthM": 9.3,
+   "centre": [
+    4.9003705,
+    52.370487
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03599",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "nhoog-48-white-corner-arcade",
+     "kind": "window-shape",
+     "where": "w05-107 (107 deg)",
+     "approxSizeM": [
+      9.9,
+      16.6
+     ],
+     "plan": "modelled",
+     "how": "White modernist corner building at Sint Antoniesbreestraat / Nieuwe Hoogstraat 48 with wide arched shopfront glazing.",
+     "seenIn": "recording_2025-06-17_08-04-10_03599"
+    }
+   ]
+  },
+  {
+   "tag": "w06-204",
+   "bearing": 204,
+   "lengthM": 6.2,
+   "centre": [
+    4.900191,
+    52.370445
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000073_pano_0003_000038",
+   "capturedAt": "2016-06-09",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-199",
+   "bearing": 199,
+   "lengthM": 5.9,
+   "centre": [
+    4.900296,
+    52.3704315
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000073_pano_0003_000036",
+   "capturedAt": "2016-06-09",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

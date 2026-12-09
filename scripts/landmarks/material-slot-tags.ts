@@ -529,6 +529,22 @@ const AH04_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
 
 const AF08_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = AG03_NORTH_TAGS;
 
+const AF08_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#654c44', why: 'brown Amsterdam canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7c4434', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#2e3033', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#e5dfd2', why: 'sandstone pilasters, gables, cornices and white-stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#8e9296', why: 'stone plinths, concrete trim bands and souterrains'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes, shopfront frames and timber cornices'},
+  dark: {slot: 'frame', measured: '#202327', why: 'dark entrance doors, stoop railings and steel mullions'},
+  bronze: {slot: 'paint', measured: '#3e2c23', why: 'varnished walnut timber shopfronts and doors'},
+  ochre: {slot: 'roofTile', measured: '#8e4a38', why: 'clay pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#414448', why: 'slate mansards, canopies and flat roof decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'historic green doors and teal postmodern metal framing'},
+  gold: {slot: 'paint', measured: '#d4a64a', why: 'ochre-yellow accents on 1980s Sint Antoniesbreestraat facades'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4336,6 +4352,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'staalkade-4-7-zwanenburgwal-272-296': AF08_SOUTH_TAGS,
   'verversstraat-36-38': AF08_SOUTH_TAGS,
   'staalstraat-11': AF08_SOUTH_TAGS,
+  'raamgracht-4-12-groenburgwal-2-22': AF08_NORTH_TAGS,
+  'kloveniersburgwal-77-95': AF08_NORTH_TAGS,
+  'groenburgwal-26-40-kloveniersburgwal-97-99': AF08_NORTH_TAGS,
+  'kloveniersburgwal-101-115-staalstraat-9': AF08_NORTH_TAGS,
+  'kloveniersburgwal-39-45-nieuwe-hoogstraat-2-18': AF08_NORTH_TAGS,
+  'kloveniersburgwal-47-55-zandstraat-1-9': AF08_NORTH_TAGS,
+  'zandstraat-11-15-zanddwarsstraat-8-14': AF08_NORTH_TAGS,
+  'kloveniersburgwal-29-37-nieuwe-hoogstraat-1-11': AF08_NORTH_TAGS,
+  'nieuwe-hoogstraat-13-33': AF08_NORTH_TAGS,
+  'raamgracht-17-37-moddermolenstraat-26': AF08_NORTH_TAGS,
+  'zandstraat-14-28-zanddwarsstraat-7-11': AF08_NORTH_TAGS,
+  'kloveniersburgwal-1-21-sint-antoniesbreestraat-2-14': AF08_NORTH_TAGS,
+  'nieuwe-hoogstraat-20-48-zanddwarsstraat-1-3': AF08_NORTH_TAGS,
+  'raamgracht-7-15-zandstraat-6-10': AF08_NORTH_TAGS,
+  'kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32': AF08_NORTH_TAGS,
 };
 
 /**

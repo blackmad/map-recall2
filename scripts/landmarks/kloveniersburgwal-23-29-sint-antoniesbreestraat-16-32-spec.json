@@ -1,0 +1,27 @@
+{
+ "id": "kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32",
+ "name": "Kloveniersburgwal 23-29 & Sint Antoniesbreestraat 16-32",
+ "heightMetres": 24.2,
+ "bagYear": 1980,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012171700, 0363100012249775, 0363100012171638, 0363100012249776, 0363100012249774; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32-brief.md & kloveniersburgwal-23-29-sint-antoniesbreestraat-16-32-inventory.json.",
+ "attribution": {
+  "title": "Kloveniersburgwal 23-29 & Sint Antoniesbreestraat 16-32",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

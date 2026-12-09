@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "id": "raamgracht-7-15-zandstraat-6-10",
+ "pand": "0363100012178221",
+ "brief": "scripts/landmarks/raamgracht-7-15-zandstraat-6-10-brief.md",
+ "signature": [
+  "raamgracht-red-carriage-quoins",
+  "zanddwars-stoop-concrete-infill",
+  "zandstraat-6-10-mansard-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-121",
+   "bearing": 121,
+   "lengthM": 28.7,
+   "centre": [
+    4.899101,
+    52.3700055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00061",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zanddwars-stoop-concrete-infill",
+     "kind": "relief",
+     "where": "w01-121 (121 deg)",
+     "approxSizeM": [
+      16.5,
+      18.4
+     ],
+     "plan": "modelled",
+     "how": "Tall brown-brick houses with raised stone stoops next to white stuccoed modern apartment wing.",
+     "seenIn": "recording_2025-07-03_04-36-25_00061"
+    }
+   ]
+  },
+  {
+   "tag": "w02-20",
+   "bearing": 20,
+   "lengthM": 21.1,
+   "centre": [
+    4.8990805,
+    52.3701775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03198",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "zandstraat-6-10-mansard-row",
+     "kind": "other",
+     "where": "w02-20 (20 deg)",
+     "approxSizeM": [
+      20.9,
+      14.3
+     ],
+     "plan": "modelled",
+     "how": "Three-house Zandstraat row combining white stucco apartment block, 2-storey red brick mansard cottage, and tall brick canal return.",
+     "seenIn": "recording_2025-07-03_03-29-47_03198"
+    }
+   ]
+  },
+  {
+   "tag": "w03-301",
+   "bearing": 301,
+   "lengthM": 20.8,
+   "centre": [
+    4.8988265,
+    52.370019
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track20_Sphere_00165",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-197",
+   "bearing": 197,
+   "lengthM": 17.4,
+   "centre": [
+    4.8988705,
+    52.369917
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03545",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "raamgracht-red-carriage-quoins",
+     "kind": "relief",
+     "where": "w04-197 (197 deg)",
+     "approxSizeM": [
+      5.6,
+      19.1
+     ],
+     "plan": "modelled",
+     "how": "Red double carriage doors framed by rusticated white sandstone quoins under tall charcoal and brick Raamgracht facades.",
+     "seenIn": "recording_2025-07-03_03-29-47_03545"
+    }
+   ]
+  },
+  {
+   "tag": "w05-301",
+   "bearing": 301,
+   "lengthM": 5,
+   "centre": [
+    4.8990715,
+    52.3700965
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03195",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-123",
+   "bearing": 123,
+   "lengthM": 4.6,
+   "centre": [
+    4.8990155,
+    52.3701335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03209",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-201",
+   "bearing": 201,
+   "lengthM": 4.5,
+   "centre": [
+    4.898966,
+    52.370123
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03217",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-19",
+   "bearing": 19,
+   "lengthM": 4.5,
+   "centre": [
+    4.8990555,
+    52.3701085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03197",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

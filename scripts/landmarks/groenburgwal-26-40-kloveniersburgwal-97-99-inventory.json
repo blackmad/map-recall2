@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "groenburgwal-26-40-kloveniersburgwal-97-99",
+ "pand": "0363100012178896",
+ "brief": "scripts/landmarks/groenburgwal-26-40-kloveniersburgwal-97-99-brief.md",
+ "signature": [
+  "groen28-red-shutters",
+  "groen32-modernist-grid",
+  "klov97-portal-frieze"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 18.4,
+   "centre": [4.89782, 52.3687795],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03574",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen36-south-alley",
+     "kind": "other",
+     "where": "Groenburgwal 36-38 south alley side wall",
+     "approxSizeM": [18.4, 12.0],
+     "plan": "modelled",
+     "how": "Charcoal brick upper wall over white-boarded ground door bay along fSouth",
+     "seenIn": "recording_2025-07-03_03-29-47_03574"
+    }
+   ]
+  },
+  {
+   "tag": "w02-120",
+   "bearing": 120,
+   "lengthM": 16.2,
+   "centre": [4.898155, 52.36897],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00010",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen28-red-shutters",
+     "kind": "other",
+     "where": "Groenburgwal 26-28 east canal front",
+     "approxSizeM": [9.5, 15.7],
+     "plan": "modelled",
+     "how": "Warehouse loft (#28) with white ground shopfront and central bays flanked by red wooden shutters beside #26 townhouse with cornice and dormer",
+     "seenIn": "recording_2025-07-03_04-36-25_00010"
+    }
+   ]
+  },
+  {
+   "tag": "w03-121",
+   "bearing": 121,
+   "lengthM": 12.5,
+   "centre": [4.8979855, 52.3687885],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00006",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen32-modernist-grid",
+     "kind": "window-shape",
+     "where": "Groenburgwal modernist infill beside #36-#38",
+     "approxSizeM": [12.5, 14.9],
+     "plan": "modelled",
+     "how": "White three-bay concrete/steel frame curtain wall with red spandrel bands beside red-brick #36-#38 townhouses",
+     "seenIn": "recording_2025-07-03_04-36-25_00006"
+    }
+   ]
+  },
+  {
+   "tag": "w04-301",
+   "bearing": 301,
+   "lengthM": 11.9,
+   "centre": [4.8972835, 52.369031],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03513",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov97-portal-frieze",
+     "kind": "lettering",
+     "where": "Kloveniersburgwal 97-99 west canal front",
+     "approxSizeM": [11.9, 16.2],
+     "plan": "modelled",
+     "how": "Brown brick facade over grey stone souterrain with stoop, sandstone door portal, stone frieze band and deep white console cornice",
+     "seenIn": "recording_2025-07-03_03-29-47_03513"
+    }
+   ]
+  },
+  {
+   "tag": "w05-297",
+   "bearing": 297,
+   "lengthM": 9.7,
+   "centre": [4.8979835, 52.369018],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-118",
+   "bearing": 118,
+   "lengthM": 8.5,
+   "centre": [4.8980605, 52.368873],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_00008",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen30-school",
+     "kind": "lettering",
+     "where": "Groenburgwal 30 (Joodsche School) east canal front",
+     "approxSizeM": [14.9, 15.9],
+     "plan": "modelled",
+     "how": "1905 brown brick school facade over grey plinth with triple windows, central arched entry, stone inscription band and six-bay upper sashes",
+     "seenIn": "recording_2025-07-03_04-36-25_00008"
+    }
+   ]
+  },
+  {
+   "tag": "w07-209",
+   "bearing": 209,
+   "lengthM": 6.5,
+   "centre": [4.89776, 52.368899],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03573",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov97-side-return",
+     "kind": "other",
+     "where": "Kloveniersburgwal 97 south courtyard return",
+     "approxSizeM": [6.5, 14.0],
+     "plan": "simplified",
+     "how": "Zoned rear facade via defaultZuiderkerkZone",
+     "seenIn": "recording_2025-07-03_03-29-47_03573"
+    }
+   ]
+  },
+  {
+   "tag": "w08-299",
+   "bearing": 299,
+   "lengthM": 5.4,
+   "centre": [4.8977826, 52.3688636],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

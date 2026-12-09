@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-77-95",
+ "pand": "0363100012171199",
+ "brief": "scripts/landmarks/kloveniersburgwal-77-95-brief.md",
+ "signature": [
+  "klov95-poppenhuis-pilasters",
+  "klov87-guild-arches",
+  "klov93-cornice-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-29",
+   "bearing": 29,
+   "lengthM": 41.9,
+   "centre": [4.897868, 52.3692805],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03526",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen24a-north-wing",
+     "kind": "other",
+     "where": "Groenburgwal 24A north brick facade with stone plinth and entry garage",
+     "approxSizeM": [36.0, 17.5],
+     "plan": "modelled",
+     "how": "Brick upper storeys over stone ground plinth with dark door and garage portal",
+     "seenIn": "recording_2025-07-03_03-29-47_03526"
+    }
+   ]
+  },
+  {
+   "tag": "w02-209",
+   "bearing": 209,
+   "lengthM": 28.6,
+   "centre": [4.897636, 52.3691255],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03512",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov77-93-south-return",
+     "kind": "other",
+     "where": "Alley/courtyard side walls along w02-209",
+     "approxSizeM": [28.6, 15.0],
+     "plan": "simplified",
+     "how": "Zoned brick rear elevations via defaultZuiderkerkZone",
+     "seenIn": "recording_2025-07-03_03-29-47_03512"
+    }
+   ]
+  },
+  {
+   "tag": "w03-29",
+   "bearing": 29,
+   "lengthM": 20.2,
+   "centre": [4.897582, 52.3691435],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03523",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov95-north-alley",
+     "kind": "relief",
+     "where": "Kloveniersburgwal 95 north side wall with stone portal",
+     "approxSizeM": [20.2, 14.8],
+     "plan": "modelled",
+     "how": "Brick side facade with sandstone entrance portal and cornice along fKlov95N",
+     "seenIn": "recording_2025-07-03_03-29-47_03523"
+    }
+   ]
+  },
+  {
+   "tag": "w04-209",
+   "bearing": 209,
+   "lengthM": 17.4,
+   "centre": [4.8979689, 52.3690719],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03568",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "groen24a-courtyard",
+     "kind": "other",
+     "where": "Groenburgwal 24A south wing",
+     "approxSizeM": [17.4, 18.0],
+     "plan": "simplified",
+     "how": "Zoned brick rear elevation via defaultZuiderkerkZone",
+     "seenIn": "recording_2025-07-03_03-29-47_03568"
+    }
+   ]
+  },
+  {
+   "tag": "w05-300",
+   "bearing": 300,
+   "lengthM": 12,
+   "centre": [4.8973745, 52.369125],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03516",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov95-poppenhuis-pilasters",
+     "kind": "colonnade",
+     "where": "Kloveniersburgwal 95 (Poppenhuis) west canal front",
+     "approxSizeM": [12.0, 14.8],
+     "plan": "modelled",
+     "how": "Sandstone facade with five colossal pilasters, deep dentil cornice and classical triangular pediment",
+     "seenIn": "recording_2025-07-03_03-29-47_03516"
+    }
+   ]
+  },
+  {
+   "tag": "w06-301",
+   "bearing": 301,
+   "lengthM": 10.7,
+   "centre": [4.897527, 52.3692945],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03520",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov87-guild-arches",
+     "kind": "gable-stone",
+     "where": "Kloveniersburgwal 87-89 / Groenburgwal 24A west canal front",
+     "approxSizeM": [10.1, 21.7],
+     "plan": "modelled",
+     "how": "Red-brick 1883 Neo-Renaissance guild facade with twin portals, sandstone band courses, bracket cornice and stepped gable",
+     "seenIn": "recording_2025-07-03_03-29-47_03520"
+    }
+   ]
+  },
+  {
+   "tag": "w07-30",
+   "bearing": 30,
+   "lengthM": 8.7,
+   "centre": [4.8977155, 52.36901],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-295",
+   "bearing": 295,
+   "lengthM": 8.4,
+   "centre": [4.8974484, 52.3692044],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03517",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "klov93-cornice-stoop",
+     "kind": "other",
+     "where": "Kloveniersburgwal 91-93 west canal front",
+     "approxSizeM": [8.4, 13.0],
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house (#93) with grey plinth, raised stoop, four storeys of white sashes and deep bracketed cornice with hoist beam",
+     "seenIn": "recording_2025-07-03_03-29-47_03517"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
