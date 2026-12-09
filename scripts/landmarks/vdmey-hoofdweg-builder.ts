@@ -6,6 +6,7 @@ import type {Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {dropDoubledWalls} from './leliman-tugela-builder';
+import {planPrism} from './canted-bay-kit';
 import zuidSource from './vdmey-hoofdweg-zuid-footprints.json';
 import noordSource from './vdmey-hoofdweg-noord-footprints.json';
 
@@ -238,6 +239,22 @@ function towerExtra(b: BuildingTools, F: FR) {
 /** The Erasmusgracht faces (crops w03-345, 13.2 m, and w04-342, 8.9 m; s from the east end, the Hoofdweg corner). */
 const ERAS491 = {a: [-31.1, -113.25] as P2, b: [-43.81, -109.79] as P2};
 const ERAS17 = {a: [-43.81, -109.79] as P2, b: [-52.33, -107.07] as P2};
+/**
+ * A balcony with a bowed front (gap round 37: the aimed views of w03-345 and w04-342 show both Erasmusgracht stacks with
+ * rounded fronts, not square slabs): the white slab and the brick parapet follow one arc in plan, `dEnd` out of the wall at
+ * the balcony's ends and `dMid` at its middle; the parapet is a 0.22 m band along the arc with short returns to the wall.
+ */
+function bowedBalcony(b: BuildingTools, f: Frame, t0: number, t1: number, fl: number, dEnd: number, dMid: number, park: number) {
+  const tc = (t0 + t1) / 2, hw = (t1 - t0) / 2, N = 8;
+  const arc = (inset: number): [number, number][] => Array.from({length: N + 1}, (_, k) => {
+    const t = t0 + inset + (t1 - t0 - 2 * inset) * k / N, u = (t - tc) / hw;
+    return [t, dEnd + (dMid - dEnd) * (1 - u * u) - inset];
+  });
+  // the slab: 0.2 m deep, its edge 2 cm past the parapet's face
+  planPrism(b, f, [[t0, 0], ...arc(-0.02), [t1, 0]], fl - 0.2, 0.2, C.canopy);
+  const th = 0.22, outer = arc(0), inner = arc(th).reverse();
+  planPrism(b, f, [[t0, 0], ...outer, [t1, 0], [t1 - th, 0], ...inner, [t0 + th, 0]], fl, park, C.brick);
+}
 function eras491Wins(): Win[] {
   const out: Win[] = [];
   // the corner balcony stack: a door behind each balcony, the small top window
@@ -256,8 +273,7 @@ function eras491Wins(): Win[] {
 }
 function eras491Extra(b: BuildingTools, F: FR) {
   for (const fl of [2.6, 5.7, 8.8]) {
-    slab(b, F.f, 2.25, fl - 0.2, 4.5, 0.2, 1.3, C.canopy, 0);
-    slab(b, F.f, 2.25, fl, 4.5, 1.2, 0.22, C.brick, 1.1);
+    bowedBalcony(b, F.f, 0, 4.5, fl, 1.0, 1.45, 1.2);
   }
   slab(b, F.f, 2.25, 2.35, 4.6, 0.2, 0.3, C.canopy, 0);
   for (const s of [9.3, 11.65]) for (const y of [4.0, 7.1, 10.2]) slab(b, F.f, s, y - 0.2, 2.0, 0.12, 0.1, C.band, 0);
@@ -285,8 +301,7 @@ function eras17Extra(b: BuildingTools, F: FR) {
     slab(b, F.f, 1.8, y[0] - 0.12, 2.88, 0.12, 0.32, C.post, 0);
   }
   for (const fl of [3.1, 6.2, 9.4]) {
-    slab(b, F.f, 5.1, fl - 0.2, 3.8, 0.2, 1.4, C.canopy, 0);
-    slab(b, F.f, 5.1, fl, 3.8, 1.15, 0.22, C.brick, 1.18);
+    bowedBalcony(b, F.f, 3.2, 7.0, fl, 1.05, 1.5, 1.15);
   }
   slab(b, F.f, 7.95, 2.2, 1.9, 0.18, 0.5, C.canopy, 0);
 }
