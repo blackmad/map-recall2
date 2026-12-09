@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-51-63",
+ "pand": "0363100012168285",
+ "brief": "scripts/landmarks/vijzelgracht-51-63-brief.md",
+ "signature": [
+  "vg63_cafe_de_wetering_eclectic",
+  "vg51_55_blue_panel_office",
+  "lg312_318_amsterdam_school_block"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 50.6,
+   "centre": [4.8917661, 52.3601555],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track11_Sphere_00086",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg312_318_amsterdam_school_block",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 310-318 (S canal front, s 11.3..61.9)",
+     "approxSizeM": [50.6, 14.5],
+     "plan": "modelled",
+     "how": "1938 red-brown brick terrace over dark shopfront with continuous white stone lintel band and paired walnut doors",
+     "seenIn": "b_20241203_1333_Track11_Sphere_00086"
+    }
+   ]
+  },
+  {
+   "tag": "w02-8",
+   "bearing": 8,
+   "lengthM": 49.4,
+   "centre": [4.8918225, 52.360418],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00848",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs2_14_brick_row",
+     "kind": "other",
+     "where": "Fokke Simonszstraat 2-14 (N street front, s 0..49.4)",
+     "approxSizeM": [49.4, 14.3],
+     "plan": "modelled",
+     "how": "#8-14 red-brick 1938 block with stone ground band beside #2-6 brown-brick 1905 houses",
+     "seenIn": "recording_2025-07-14_05-25-22_00848"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 17.4,
+   "centre": [4.891298, 52.3603785],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00619",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg51_55_blue_panel_office",
+     "kind": "relief",
+     "where": "Vijzelgracht 51-55 (W street front, s 0..17.5)",
+     "approxSizeM": [17.4, 18.5],
+     "plan": "modelled",
+     "how": "6-storey 1990 blue-silver metal-panel office facade over dark glazed ground arcade with regular square window grid",
+     "seenIn": "recording_2025-07-14_05-25-22_00619"
+    }
+   ]
+  },
+  {
+   "tag": "w04-187",
+   "bearing": 187,
+   "lengthM": 12.3,
+   "centre": [4.8913345, 52.3602205],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00627",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg63_cafe_de_wetering_eclectic",
+     "kind": "canopy",
+     "where": "Vijzelgracht 63 / Lijnbaansgracht 308 (SW corner)",
+     "approxSizeM": [12.3, 14.7],
+     "plan": "modelled",
+     "how": "1893 Eclectic corner café building (GM 200421) in dark red brick with sandstone speklagen, green canopy awning and gable crest",
+     "seenIn": "recording_2025-07-14_05-25-22_00627"
+    }
+   ]
+  },
+  {
+   "tag": "w05-7",
+   "bearing": 7,
+   "lengthM": 10.9,
+   "centre": [4.8913235, 52.360221],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00123",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_7_alley_flank",
+     "kind": "other",
+     "where": "Interior return (w05-7)",
+     "approxSizeM": [10.9, 14],
+     "plan": "simplified",
+     "how": "brick flank with zoned sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00123"
+    }
+   ]
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 10.7,
+   "centre": [4.8913095, 52.3601835],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00114",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg308_south_return",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 308 (S front, s 0..11.3)",
+     "approxSizeM": [10.7, 14.5],
+     "plan": "modelled",
+     "how": "Eclectic red-brick south front with sandstone courses and green café canopy",
+     "seenIn": "recording_2025-07-14_05-25-22_00114"
+    }
+   ]
+  },
+  {
+   "tag": "w07-9",
+   "bearing": 9,
+   "lengthM": 8.7,
+   "centre": [4.891397, 52.360453],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00128",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg51_north_return",
+     "kind": "other",
+     "where": "Vijzelgracht 51 N return (s 49.6..58.3)",
+     "approxSizeM": [8.7, 18.5],
+     "plan": "modelled",
+     "how": "blue-silver metal-panel north return matching Vijzelgracht 51-55",
+     "seenIn": "recording_2025-07-14_05-25-22_00128"
+    }
+   ]
+  },
+  {
+   "tag": "w08-282",
+   "bearing": 282,
+   "lengthM": 6.9,
+   "centre": [4.8912595, 52.3602685],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00621",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg61_stucco_erker",
+     "kind": "relief",
+     "where": "Vijzelgracht 59-61 (W front, s 17.7..26.0)",
+     "approxSizeM": [8.2, 13.8],
+     "plan": "modelled",
+     "how": "#61 white-stuccoed facade with projecting 2-storey bay window (erker) beside #59 buff-brick house",
+     "seenIn": "recording_2025-07-14_05-25-22_00621"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

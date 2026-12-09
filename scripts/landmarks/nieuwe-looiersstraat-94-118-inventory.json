@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-looiersstraat-94-118",
+ "pand": "0363100012180416",
+ "brief": "scripts/landmarks/nieuwe-looiersstraat-94-118-brief.md",
+ "signature": [
+  "fs45_49_willibrordus_patronaat_gm200549",
+  "nl94_98_weaver_stoops_rm3615_3617",
+  "fs55_concrete_grid_infill"
+ ],
+ "walls": [
+  {
+   "tag": "w01-189",
+   "bearing": 189,
+   "lengthM": 38.1,
+   "centre": [4.8941125, 52.3603155],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00817",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs45_49_willibrordus_patronaat_gm200549",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 45-59 (S front, s 0..47.7, GM 200549)",
+     "approxSizeM": [47.7, 15.1],
+     "plan": "modelled",
+     "how": "monumental St. Willibrorduspatronaat (#45-49, GM 200549) in dark brown brick with wide arched multi-pane ground and upper hall windows and sandstone frieze, beside #51-53 red brick, #55 grey concrete grid and #57-59 brick houses",
+     "seenIn": "recording_2025-07-14_05-25-22_00817"
+    }
+   ]
+  },
+  {
+   "tag": "w02-11",
+   "bearing": 11,
+   "lengthM": 24,
+   "centre": [4.894275, 52.360508],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002545_pano_0000_001004",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl100_118_patronaat_and_weaver_row",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 100-118 (NE front, s -0.4..28.2)",
+     "approxSizeM": [28.6, 11.8],
+     "plan": "modelled",
+     "how": "1989 brown-brick #116-118, low #112-114 weaver houses (RM 3618) with dormers, and Nieuwe Looiersstraat 100 brick hall wing (GM 200549) with cream multi-pane arched windows",
+     "seenIn": "TMX7316010203-002545_pano_0000_001004"
+    }
+   ]
+  },
+  {
+   "tag": "w03-8",
+   "bearing": 8,
+   "lengthM": 12.4,
+   "centre": [4.8939525, 52.3604185],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00900",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl94_98_weaver_stoops_rm3615_3617",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 94-98 (NW front, s 28.2..47.4, RM 3615/3616/3617)",
+     "approxSizeM": [19.2, 12.4],
+     "plan": "modelled",
+     "how": "brown-brick Rijksmonumenten terrace (#94-98) with raised stone stoops, white door trim, sandstone speklagen and eaves cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00900"
+    }
+   ]
+  },
+  {
+   "tag": "w04-281",
+   "bearing": 281,
+   "lengthM": 8.8,
+   "centre": [4.89409, 52.360489],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00897",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_281_west_flank",
+     "kind": "other",
+     "where": "West flank behind #94-98 & Patronaat (w04-281)",
+     "approxSizeM": [8.8, 12.0],
+     "plan": "simplified",
+     "how": "brick party/return wall",
+     "seenIn": "recording_2025-07-14_05-25-22_00897"
+    }
+   ]
+  },
+  {
+   "tag": "w05-101",
+   "bearing": 101,
+   "lengthM": 8.1,
+   "centre": [4.894437, 52.360452],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00910",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_101_east_flank",
+     "kind": "other",
+     "where": "East flank behind #116-118 (w05-101)",
+     "approxSizeM": [8.1, 11.8],
+     "plan": "simplified",
+     "how": "brown brick east party flank",
+     "seenIn": "recording_2025-07-14_05-25-22_00910"
+    }
+   ]
+  },
+  {
+   "tag": "w06-100",
+   "bearing": 100,
+   "lengthM": 7.2,
+   "centre": [4.8943975, 52.360323],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00808",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs55_concrete_grid_infill",
+     "kind": "other",
+     "where": "Fokke Simonszstraat 55 side return (w06-100)",
+     "approxSizeM": [7.2, 13.0],
+     "plan": "simplified",
+     "how": "brick and concrete infill party wall",
+     "seenIn": "recording_2025-07-14_05-25-22_00808"
+    }
+   ]
+  },
+  {
+   "tag": "w07-9",
+   "bearing": 9,
+   "lengthM": 7,
+   "centre": [4.894099, 52.3604265],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00902",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_9_courtyard_bay",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 98B courtyard bay (w07-9)",
+     "approxSizeM": [7.0, 10.4],
+     "plan": "simplified",
+     "how": "brown brick courtyard elevation",
+     "seenIn": "recording_2025-07-14_05-25-22_00902"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

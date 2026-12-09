@@ -1,0 +1,23 @@
+{
+ "name": "Fokke Simonszstraat 17-29 & Nieuwe Looiersstraat 58-70",
+ "heightMetres": 15.6,
+ "galleryView": {"yawDeg": 189, "pitchDeg": 14},
+ "bagYear": 1856,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b"
+ },
+ "attribution": {
+  "title": "Fokke Simonszstraat 17-29 & Nieuwe Looiersstraat 58-70",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 3611, 3612; Gemeentelijk monument 212052"
+ }
+}

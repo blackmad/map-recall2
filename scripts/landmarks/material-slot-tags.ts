@@ -29,6 +29,11 @@ const AG04_SOUTH_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#46484b', why: 'dark bitumen flat rear decks'},
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
+
+const AH03_SE_TAGS: Readonly<Record<string, SlotTag>> = {
+  ...AG04_SOUTH_TAGS,
+  blue: {slot: 'paint', measured: '#8ea2b3', why: 'blue-grey painted brick facades and panels in Weteringbuurt'},
+};
 /** Lane blocks-merkelbach-bourbon-20261208: B. Merkelbach and J.F. Karsten's 1937 Bos en Lommer housing (ordekaart 14864), one
  * palette for the four parts. Brick read off the overcast 2025 crops between the windows: mk-h-sto w01-314 #766b5e / #887d6c,
  * mk-h-col w01-134 #615547 / #635746; drawn as the brown between, a shade warmer than Versteeg's #6c5d52 across the street. */
@@ -3615,6 +3620,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'kerkstraat-133-151': AG04_SOUTH_TAGS,
   'prinsengracht-771-807': AG04_SOUTH_TAGS,
   'nieuwe-spiegelstraat-54-74': AG04_SOUTH_TAGS,
+  'vijzelgracht-37-49': AH03_SE_TAGS,
+  'nieuwe-looiersstraat-12-50': AH03_SE_TAGS,
+  'fokke-simonszstraat-17-29': AH03_SE_TAGS,
+  'nieuwe-looiersstraat-72-92': AH03_SE_TAGS,
+  'nieuwe-looiersstraat-94-118': AH03_SE_TAGS,
+  'fokke-simonszstraat-61-73': AH03_SE_TAGS,
+  'vijzelgracht-51-63': {
+    ...AH03_SE_TAGS,
+    blue: {slot: 'paint', measured: '#9cb2c6', why: 'light blue painted facade trim on Vijzelgracht 63'},
+  },
+  'lijnbaansgracht-319-326': AH03_SE_TAGS,
+  'fokke-simonszstraat-26-42': AH03_SE_TAGS,
+  'fokke-simonszstraat-44-70': AH03_SE_TAGS,
+  'lijnbaansgracht-365-385': AH03_SE_TAGS,
+  'reguliersgracht-134-136-lijnbaansgracht-386-394': AH03_SE_TAGS,
   'herengracht-459': {
     brick: {slot: 'brick', measured: '#5f493e', why: 'warm brown-plum brickwork'},
     red: {slot: 'brick', measured: '#7b463a', why: 'red-brown Dutch brick bays'},

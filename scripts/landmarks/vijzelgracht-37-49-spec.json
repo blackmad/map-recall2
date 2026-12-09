@@ -1,0 +1,24 @@
+{
+ "name": "Vijzelgracht 37-49 & Fokke Simonszstraat 1",
+ "heightMetres": 16.2,
+ "galleryView": {"yawDeg": 282, "pitchDeg": 14},
+ "bagYear": 1905,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#5f493e",
+  "red": "#7b463a",
+  "greyBrick": "#3b3835",
+  "stone": "#e6e3d9",
+  "concrete": "#929490",
+  "frame": "#efeee8",
+  "dark": "#1f2225",
+  "bronze": "#473225",
+  "ochre": "#8a4737",
+  "slate": "#46484b",
+  "blue": "#8ea2b3"
+ },
+ "attribution": {
+  "title": "Vijzelgracht 37-49 & Fokke Simonszstraat 1",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonumenten 6175, 6176, 6177; Gemeentelijk monument 201044"
+ }
+}

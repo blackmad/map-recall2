@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "id": "fokke-simonszstraat-44-70",
+ "pand": "0363100012168097",
+ "brief": "scripts/landmarks/fokke-simonszstraat-44-70-brief.md",
+ "signature": [
+  "fs44_70_balcony_stacks_shopfront",
+  "lg340_348_charcoal_twin_gables",
+  "lg349_364_east_wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-8",
+   "bearing": 8,
+   "lengthM": 72,
+   "centre": [4.893665, 52.3602605],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00822",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs44_70_balcony_stacks_shopfront",
+     "kind": "balcony-ironwork",
+     "where": "Fokke Simonszstraat 44-70 (N street front, s 0..72.1)",
+     "approxSizeM": [72.1, 12.3],
+     "plan": "modelled",
+     "how": "72m tan-brick 4-storey housing block over continuous concrete-framed ground glazing with four 3-tier projecting balcony stacks and white roof fascia",
+     "seenIn": "recording_2025-07-14_05-25-22_00822"
+    }
+   ]
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 71.6,
+   "centre": [4.893627, 52.360044],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00658",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg340_348_charcoal_twin_gables",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 340-348 (S canal front, s 0..42.8)",
+     "approxSizeM": [42.8, 16.5],
+     "plan": "modelled",
+     "how": "#340-341 neck gable (RM 3662), #344-345 twin charcoal houses with stone lintel bands and cornices, #346 narrow cornice house, and #347-348 twin blue-grey spout gables over red-brick ground floor",
+     "seenIn": "recording_2025-07-14_05-25-22_00658"
+    },
+    {
+     "id": "lg349_364_east_wing",
+     "kind": "balcony-ironwork",
+     "where": "Lijnbaansgracht 349-364 (S canal front, s 42.8..71.5)",
+     "approxSizeM": [28.7, 16.5],
+     "plan": "modelled",
+     "how": "buff-brick rear wing with projecting balcony stacks and #363-364 brick canal houses",
+     "seenIn": "recording_2025-07-14_05-25-22_00658"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 24.1,
+   "centre": [4.893298, 52.3601765],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00654",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_186_courtyard",
+     "kind": "other",
+     "where": "Courtyard south elevation (w03-186)",
+     "approxSizeM": [24.1, 12.3],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00654"
+    }
+   ]
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 14.6,
+   "centre": [4.8933675, 52.360172],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00826",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_6_courtyard",
+     "kind": "other",
+     "where": "Courtyard north elevation (w04-6)",
+     "approxSizeM": [14.6, 12.3],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00826"
+    }
+   ]
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 9.5,
+   "centre": [4.8931845, 52.360138],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00829",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_6_courtyard",
+     "kind": "other",
+     "where": "North return wing (w05-6)",
+     "approxSizeM": [9.5, 12.3],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00829"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

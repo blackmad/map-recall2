@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-134-136-lijnbaansgracht-386-394",
+ "pand": "0363100012179978",
+ "brief": "scripts/landmarks/reguliersgracht-134-136-lijnbaansgracht-386-394-brief.md",
+ "signature": [
+  "rg134_136_stucco_neck_gable_stoops",
+  "lg386_394_canal_cornices_gable",
+  "fs90_98_weaver_row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-187",
+   "bearing": 187,
+   "lengthM": 31.3,
+   "centre": [4.8957555, 52.359917],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00688",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg386_394_canal_cornices_gable",
+     "kind": "relief",
+     "where": "Lijnbaansgracht 386-394 (S canal front, s 0.5..39.7)",
+     "approxSizeM": [39.2, 15.1],
+     "plan": "modelled",
+     "how": "monumental #386 brown-brick warehouse/gable with sandstone speklagen (RM 3664), #390-393 brick houses with white cornices, dormers and dark plinth, and #394 stuccoed corner wing",
+     "seenIn": "recording_2025-07-14_05-25-22_00688"
+    }
+   ]
+  },
+  {
+   "tag": "w02-9",
+   "bearing": 9,
+   "lengthM": 29.5,
+   "centre": [4.895743, 52.360079],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00925",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs90_98_weaver_row",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 90-98 & Reguliersgracht S flank (N front, s 0.5..37.3)",
+     "approxSizeM": [36.8, 14.0],
+     "plan": "modelled",
+     "how": "stuccoed Reguliersgracht 134 return beside red and brown-brick weaver houses (#90-98) with raised entries, sandstone speklagen, white cornices and attic dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00925"
+    }
+   ]
+  },
+  {
+   "tag": "w03-88",
+   "bearing": 88,
+   "lengthM": 16,
+   "centre": [4.895961, 52.359988],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00699",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg134_136_stucco_neck_gable_stoops",
+     "kind": "relief",
+     "where": "Reguliersgracht 134-136 (E canal front, s 1.5..17.5, RM 4957)",
+     "approxSizeM": [16.0, 12.1],
+     "plan": "modelled",
+     "how": "symmetrical white-stuccoed double canal house over grey souterrain plinth with twin raised stone stoops, central sandstone neck gable with hoist beam and flanking eaves cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_00699"
+    }
+   ]
+  },
+  {
+   "tag": "w04-276",
+   "bearing": 276,
+   "lengthM": 9.8,
+   "centre": [4.895534, 52.359977],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00681",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_276_west_party",
+     "kind": "other",
+     "where": "West party wall behind #386 (w04-276)",
+     "approxSizeM": [9.8, 15.0],
+     "plan": "simplified",
+     "how": "brick flank wall with party-wall blocking respected",
+     "seenIn": "recording_2025-07-14_05-25-22_00681"
+    }
+   ]
+  },
+  {
+   "tag": "w05-189",
+   "bearing": 189,
+   "lengthM": 8.5,
+   "centre": [4.8955796, 52.3600315],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00685",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_189_courtyard_s",
+     "kind": "other",
+     "where": "Courtyard south return (w05-189)",
+     "approxSizeM": [8.5, 11.2],
+     "plan": "simplified",
+     "how": "courtyard brickwork beside #386 rear wing",
+     "seenIn": "recording_2025-07-14_05-25-22_00685"
+    }
+   ]
+  },
+  {
+   "tag": "w06-277",
+   "bearing": 277,
+   "lengthM": 6.8,
+   "centre": [4.8955235, 52.3600675],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00801",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_277_flank",
+     "kind": "other",
+     "where": "West flank behind FS #90 (w06-277)",
+     "approxSizeM": [6.8, 11.2],
+     "plan": "simplified",
+     "how": "brick flank masonry",
+     "seenIn": "recording_2025-07-14_05-25-22_00801"
+    }
+   ]
+  },
+  {
+   "tag": "w07-8",
+   "bearing": 8,
+   "lengthM": 6.7,
+   "centre": [4.8955895, 52.360017],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00795",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w07_8_courtyard_n",
+     "kind": "other",
+     "where": "Courtyard north return (w07-8)",
+     "approxSizeM": [6.7, 11.2],
+     "plan": "simplified",
+     "how": "courtyard brickwork facing #90 rear",
+     "seenIn": "recording_2025-07-14_05-25-22_00795"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

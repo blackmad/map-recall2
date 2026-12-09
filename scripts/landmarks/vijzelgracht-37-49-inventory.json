@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-37-49",
+ "pand": "0363100012175794",
+ "brief": "scripts/landmarks/vijzelgracht-37-49-brief.md",
+ "signature": [
+  "vg37_49_canal_gables_cornices",
+  "fs1_blue_brick_dentil_dormers",
+  "nl2_4_weaver_corner_shops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-282",
+   "bearing": 282,
+   "lengthM": 31.2,
+   "centre": [4.8914066, 52.360693],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00202",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg37_49_canal_gables_cornices",
+     "kind": "relief",
+     "where": "Vijzelgracht 37-49 (W street front, s 0..31.2)",
+     "approxSizeM": [31.2, 15.2],
+     "plan": "modelled",
+     "how": "charcoal #37 cornice house, #39 brown-brick neck gable with red ANTIEK awning and stoop, #41-45 brick cornice houses with dormers, #47 charcoal neck gable with loft shutter, and #49 red-brick stepped gable with sandstone speklagen",
+     "seenIn": "recording_2025-07-14_05-25-22_00202"
+    }
+   ]
+  },
+  {
+   "tag": "w02-189",
+   "bearing": 189,
+   "lengthM": 18.9,
+   "centre": [4.891632, 52.360534],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00851",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs1_blue_brick_dentil_dormers",
+     "kind": "relief",
+     "where": "Fokke Simonszstraat 1 (S front, s 9.4..28.2)",
+     "approxSizeM": [18.9, 14.3],
+     "plan": "modelled",
+     "how": "pale blue-grey painted brick 4-bay 1905 terrace over dark grey plinth with white stone sill bands, dentil cornice and four attic box dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00851"
+    }
+   ]
+  },
+  {
+   "tag": "w03-8",
+   "bearing": 8,
+   "lengthM": 17.5,
+   "centre": [4.8916746, 52.36063],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00868",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_8_courtyard",
+     "kind": "other",
+     "where": "Rear/courtyard wall (w03-8)",
+     "approxSizeM": [17.5, 10.9],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00868"
+    }
+   ]
+  },
+  {
+   "tag": "w04-11",
+   "bearing": 11,
+   "lengthM": 11.6,
+   "centre": [4.8916344, 52.360809],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00138",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl2_4_weaver_corner_shops",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 2-4 & Vijzelgracht 37 N flank",
+     "approxSizeM": [18.3, 11.4],
+     "plan": "modelled",
+     "how": "low 2-storey brown-brick weaver house (#2) with pantile roof, box dormer and dark fascia beside 3-storey #4 and cream stuccoed #37 flank",
+     "seenIn": "recording_2025-07-14_05-25-22_00138"
+    }
+   ]
+  },
+  {
+   "tag": "w05-102",
+   "bearing": 102,
+   "lengthM": 10,
+   "centre": [4.8917034, 52.360755],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00872",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05_102_courtyard",
+     "kind": "other",
+     "where": "East return wall (w05-102)",
+     "approxSizeM": [10, 11.4],
+     "plan": "simplified",
+     "how": "brick flank with zoned sash openings where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00872"
+    }
+   ]
+  },
+  {
+   "tag": "w06-102",
+   "bearing": 102,
+   "lengthM": 9.4,
+   "centre": [4.8915607, 52.3606825],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00872",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_102_courtyard",
+     "kind": "other",
+     "where": "Courtyard wall (w06-102)",
+     "approxSizeM": [9.4, 12],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00872"
+    }
+   ]
+  },
+  {
+   "tag": "w07-188",
+   "bearing": 188,
+   "lengthM": 8.5,
+   "centre": [4.8914206, 52.360551],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00853",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg49_south_flank",
+     "kind": "other",
+     "where": "Vijzelgracht 49 S return (w07-188)",
+     "approxSizeM": [8.5, 8.5],
+     "plan": "modelled",
+     "how": "cream-stuccoed side return wall with flush door, sash bays and horizontal eaves band",
+     "seenIn": "recording_2025-07-14_05-25-22_00853"
+    }
+   ]
+  },
+  {
+   "tag": "w08-11",
+   "bearing": 11,
+   "lengthM": 5.3,
+   "centre": [4.8914921, 52.3608255],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00137",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "vg37_north_flank",
+     "kind": "other",
+     "where": "Vijzelgracht 37 N return (w08-11)",
+     "approxSizeM": [5.3, 9.8],
+     "plan": "modelled",
+     "how": "cream-stuccoed north return over dark shopfront",
+     "seenIn": "recording_2025-07-14_05-25-22_00137"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

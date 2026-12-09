@@ -1,0 +1,281 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-looiersstraat-12-50",
+ "pand": "0363100012168491",
+ "brief": "scripts/landmarks/nieuwe-looiersstraat-12-50-brief.md",
+ "signature": [
+  "nl24_38_looiershofje_1665_portal",
+  "nl12_14_bell_gable_cornice",
+  "fs9_15_school_frieze_carriage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 34.5,
+   "centre": [4.8920935, 52.3607555],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00873",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nl24_38_looiershofje_1665_portal",
+     "kind": "gable-stone",
+     "where": "Nieuwe Looiersstraat 24-38 (N front, s 18.2..34.4)",
+     "approxSizeM": [16.2, 9.6],
+     "plan": "modelled",
+     "how": "dark charcoal 2-storey Het Looiershofje row with arched doorway, 1665 sandstone cartouche, stoop, white eaves cornice and box dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00873"
+    },
+    {
+     "id": "nl12_14_bell_gable_cornice",
+     "kind": "relief",
+     "where": "Nieuwe Looiersstraat 12-14 (N front, s 34.6..42.4)",
+     "approxSizeM": [7.8, 11.9],
+     "plan": "modelled",
+     "how": "#14 dark charcoal neck/bell gable (RM 3605) with sandstone trim and stoop beside #12 cornice house (RM 3604)",
+     "seenIn": "recording_2025-07-14_05-25-22_00873"
+    }
+   ]
+  },
+  {
+   "tag": "w02-101",
+   "bearing": 101,
+   "lengthM": 16.9,
+   "centre": [4.8921935, 52.3605595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00839",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_101_courtyard",
+     "kind": "other",
+     "where": "East flank / courtyard wall (w02-101)",
+     "approxSizeM": [16.9, 12],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00839"
+    }
+   ]
+  },
+  {
+   "tag": "w03-281",
+   "bearing": 281,
+   "lengthM": 16.8,
+   "centre": [4.892194, 52.3605595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00847",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_281_courtyard",
+     "kind": "other",
+     "where": "West flank / courtyard wall (w03-281)",
+     "approxSizeM": [16.8, 12],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned multipane sash windows where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00847"
+    }
+   ]
+  },
+  {
+   "tag": "w04-10",
+   "bearing": 10,
+   "lengthM": 15.9,
+   "centre": [4.891908, 52.3605715],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00872",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04_10_hofje_north",
+     "kind": "other",
+     "where": "Hofje north courtyard elevation (w04-10)",
+     "approxSizeM": [15.9, 7],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing",
+     "seenIn": "recording_2025-07-14_05-25-22_00872"
+    }
+   ]
+  },
+  {
+   "tag": "w05-190",
+   "bearing": 190,
+   "lengthM": 15.9,
+   "centre": [4.891894, 52.3605225],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00846",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "hofje_south_row",
+     "kind": "other",
+     "where": "RM 3608 south wing (S front, s 0..15.9)",
+     "approxSizeM": [15.9, 6.7],
+     "plan": "modelled",
+     "how": "2-storey brown-brick hofje row with white sash windows, eaves cornice and box dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_00846"
+    }
+   ]
+  },
+  {
+   "tag": "w06-192",
+   "bearing": 192,
+   "lengthM": 13.6,
+   "centre": [4.8920542, 52.360675],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00846",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06_192_courtyard",
+     "kind": "other",
+     "where": "Hofje interior wall (w06-192)",
+     "approxSizeM": [13.6, 8],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00846"
+    }
+   ]
+  },
+  {
+   "tag": "w07-189",
+   "bearing": 189,
+   "lengthM": 11,
+   "centre": [4.892091, 52.3604925],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00844",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs9_15_school_frieze_carriage",
+     "kind": "lettering",
+     "where": "Fokke Simonszstraat 9-13 (S front, s 16..27.3)",
+     "approxSizeM": [11.4, 16.4],
+     "plan": "modelled",
+     "how": "4-storey brown-brick former school with arched ground windows, recessed entrance, horizontal stone inscription band and eaves cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00844"
+    }
+   ]
+  },
+  {
+   "tag": "w08-11",
+   "bearing": 11,
+   "lengthM": 9.1,
+   "centre": [4.8921082, 52.3606115],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00874",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w08_11_courtyard",
+     "kind": "other",
+     "where": "North courtyard wall (w08-11)",
+     "approxSizeM": [9.1, 10],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00874"
+    }
+   ]
+  },
+  {
+   "tag": "w09-280",
+   "bearing": 280,
+   "lengthM": 7.9,
+   "centre": [4.8919755, 52.360617],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00852",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w09_280_courtyard",
+     "kind": "other",
+     "where": "West courtyard wing (w09-280)",
+     "approxSizeM": [7.9, 7],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00852"
+    }
+   ]
+  },
+  {
+   "tag": "w10-280",
+   "bearing": 280,
+   "lengthM": 6.2,
+   "centre": [4.891835, 52.3607565],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00866",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w10_280_courtyard",
+     "kind": "other",
+     "where": "West return wall (w10-280)",
+     "approxSizeM": [6.2, 10],
+     "plan": "simplified",
+     "how": "brick flank with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00866"
+    }
+   ]
+  },
+  {
+   "tag": "w11-189",
+   "bearing": 189,
+   "lengthM": 5.7,
+   "centre": [4.892213, 52.360481],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00843",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fs15_charcoal_carriage",
+     "kind": "other",
+     "where": "Fokke Simonszstraat 15 (S front, s 27.3..33.0)",
+     "approxSizeM": [5.7, 13.9],
+     "plan": "modelled",
+     "how": "dark charcoal 4-storey facade with double black carriage doors and white cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00843"
+    }
+   ]
+  },
+  {
+   "tag": "w12-191",
+   "bearing": 191,
+   "lengthM": 5.4,
+   "centre": [4.891866, 52.3607245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00848",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w12_191_courtyard",
+     "kind": "other",
+     "where": "Courtyard south return (w12-191)",
+     "approxSizeM": [5.4, 9],
+     "plan": "simplified",
+     "how": "courtyard brickwork with zoned sash glazing where unblocked",
+     "seenIn": "recording_2025-07-14_05-25-22_00848"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
