@@ -2,7 +2,7 @@
  "id": "oudezijds-achterburgwal-133-149",
  "name": "Oudezijds Achterburgwal 133-149",
  "heightMetres": 20,
- "galleryView": {"yawDeg": 303, "pitchDeg": 14},
+ "galleryView": {"theta": 4.14, "phi": 1.1},
  "surveyedSource": "BAG pand 0363100012178378 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
  "identity": {
   "addresses": "pand 0363100012178378 Oudezijds Achterburgwal 133; 0363100012171250 OZA 135; 0363100012171253 OZA 137A-G; 0363100012171214 OZA 139A-G; 0363100012171235 OZA 143A-D; 0363100012171215 OZA 145; 0363100012171237 OZA 147; 0363100012171209 OZA 149; 0363100012178839 OZA 149A-C / Oude Hoogstraat 1 (BAG verblijfsobjecten, api.data.amsterdam.nl). OZA 141 (0363100012171249, mostly Bethanienstraat 6) is not part of the model",

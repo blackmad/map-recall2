@@ -294418,8 +294418,8 @@
       "facingOffsetDegrees": 0,
       "heightMetres": 20,
       "galleryView": {
-        "yawDeg": 303,
-        "pitchDeg": 14
+        "theta": 4.14,
+        "phi": 1.1
       },
       "materialOverrides": {
         "pink": "#3b3638",
@@ -294929,19 +294929,19 @@
         "depthMetres": 43.69984006881714,
         "depthCoverage": 1.0115703719633595
       },
-      "triangles": 13756,
-      "bytes": 209344,
+      "triangles": 13860,
+      "bytes": 210676,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "76509c819bbca6a6",
+        "sourceHash": "2cf45d42672636f9",
         "buildVersion": 2,
-        "bytes": 81996,
-        "triangles": 4243
+        "bytes": 82460,
+        "triangles": 4280
       },
       "lod2": {
-        "sourceHash": "76509c819bbca6a6",
+        "sourceHash": "2cf45d42672636f9",
         "buildVersion": 6,
-        "bytes": 15204,
+        "bytes": 14420,
         "triangles": 400,
         "cap": 400
       }

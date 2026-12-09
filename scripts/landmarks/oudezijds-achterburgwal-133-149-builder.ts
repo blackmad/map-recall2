@@ -205,11 +205,11 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
       },
       { // #137: red-brown brick on a stone basement, five bays on four storeys, the arched door
         s: [8.79, 21.51],
-        bands: [[m137.y(2.2), C.plinth], [99, C.brick137]],
+        bands: [[m137.y(2.05), C.plinth], [99, C.brick137]],
         wins: [
           ...wins(m137, [10.49, 12.83, 17.74, 20.1], 1.5, [[0.45, 1.85]], SASH(3, 1)),
           ...wins(m137, [10.49, 12.83, 17.74, 20.1], 1.68, [[2.7, 5.45]], SASH(2, 3)),
-          win(m137, 15.29, 1.29, 2.1, 5.43, DOOR([]), {spring: 4.85, seg: 4, segmental: true}),
+          win(m137, 15.29, 1.29, 2.15, 5.43, DOOR([]), {spring: 4.85, seg: 4, segmental: true}),
           ...wins(m137, [10.49, 12.83, 15.29, 17.74, 20.1], 1.68, [[6.5, 8.86]], {...SASH(2, 2), bars: [1.75]}),
           ...wins(m137, [10.49, 12.83, 15.29, 17.74, 20.1], 1.68, [[9.64, 11.8], [12.64, 14.5]], SASH(2, 2)),
         ],
@@ -257,12 +257,12 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
       },
       { // #149: near-black on a stone basement, three bays on five storeys, the door in its white surround up the stoop
         s: [47.47, 52.36],
-        bands: [[m149.y(2.4), C.plinth], [99, C.black139]],
+        bands: [[m149.y(1.95), C.plinth], [99, C.black139]],
         wins: [
-          ...wins(m149, [47.86, 49.57], 1.0, [[0.5, 1.9]], SASH(2, 1, C.dark)),
+          ...wins(m149, [47.86, 49.57], 1.0, [[0.5, 1.8]], SASH(2, 1, C.dark)),
           win(m149, 47.86, 1.1, 2.6, 6.6, SASH(2, 4)),
           win(m149, 49.57, 1.3, 2.6, 6.6, SASH(2, 4)),
-          win(m149, 51.06, 0.97, 2.0, 4.65, DOOR([])),
+          win(m149, 51.06, 0.97, 2.05, 4.65, DOOR([])),
           win(m149, 51.06, 0.97, 4.85, 6.5, SASH(2, 2)),
           ...wins(m149, [47.86, 51.26], 1.1, [[7.5, 10.1], [10.7, 12.8], [13.7, 15.4]], SASH(2, 3)),
           ...wins(m149, [49.57], 1.3, [[7.5, 10.1], [10.7, 13.1], [13.7, 15.7]], SASH(2, 3)),

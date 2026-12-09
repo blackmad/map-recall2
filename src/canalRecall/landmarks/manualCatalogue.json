@@ -257723,8 +257723,8 @@
   "facingOffsetDegrees": 0,
   "heightMetres": 20,
   "galleryView": {
-   "yawDeg": 303,
-   "pitchDeg": 14
+   "theta": 4.14,
+   "phi": 1.1
   },
   "materialOverrides": {
    "pink": "#3b3638",
