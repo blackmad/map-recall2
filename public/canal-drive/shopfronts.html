@@ -97,10 +97,15 @@ function updateBar() {
 }
 let saving = false;
 const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-const thumbUrl = e => e.thumb ? (isLocal ? './local-shopfronts-thumbs/' + e.thumb.split('/').pop() : e.thumb) : '';
+// Card picture: the 3D preview render (thumb3d) first, the flat drawing (thumb) if that fails. On localhost the dev server's
+// ./local-shopfronts-thumbs/ (artifacts/shopfronts/thumbs, 3D under 3d/) comes before the published copies.
+const localThumb = (url, sub) => url && isLocal ? `./local-shopfronts-thumbs/${sub}${url.split('/').pop()}` : '';
+const flatThumbUrls = e => [localThumb(e.thumb, ''), e.thumb].filter(Boolean);
+const cardThumbUrls = e => [localThumb(e.thumb3d, '3d/'), e.thumb3d, ...flatThumbUrls(e)].filter(Boolean);
+window.shopfrontThumbFallback = img => { const rest = (img.dataset.fb || '').split('|').filter(Boolean); if (!rest.length) { img.onerror = null; return; } img.dataset.fb = rest.slice(1).join('|'); img.src = rest[0]; };
 function card(e) {
-  const srcUrl = thumbUrl(e);
-  const pic = srcUrl ? `<img src="${esc(srcUrl)}"${isLocal && e.thumb ? ` onerror="this.onerror=null;this.src='${esc(e.thumb)}'"` : ''} alt="${esc(e.name)} shopfront as the game draws it" loading="lazy">`
+  const urls = cardThumbUrls(e);
+  const pic = urls.length ? `<img src="${esc(urls[0])}" data-fb="${esc(urls.slice(1).join('|'))}" onerror="shopfrontThumbFallback(this)" alt="${esc(e.name)} shopfront as the game draws it" loading="lazy">`
     : '<div class="none">The game draws no template for this chain yet; its shops stay the plain measured front.</div>';
   const tags = [e.kind === 'chain' ? 'chain' : 'generic', e.template !== e.id ? e.template : '', e.brandAccepted ? 'brand style on' : ''].filter(Boolean)
     .map(t => `<span class="tag${t === 'brand style on' ? ' ok' : ''}">${esc(t)}</span>`).join('');
@@ -139,7 +144,7 @@ document.getElementById('signin').addEventListener('click', async () => {
   bar(''); refreshUser();
 });
 const noteFor = e => ({
-  targetId: `shopfront:${e.kind}:${e.id}`, label: e.name, imageUrl: e.thumb || '', text: drafts[key(e)] || '', category: 'building',
+  targetId: `shopfront:${e.kind}:${e.id}`, label: e.name, imageUrl: e.thumb3d || e.thumb || '', text: drafts[key(e)] || '', category: 'building',
   ...(e.example ? { subject: { kind: 'pand', id: e.example.pand, lngLat: [e.example.lng, e.example.lat] } } : {}),
   context: { template: e.template, chain: e.kind === 'chain' ? e.id : null, pands: e.pands, brandAccepted: !!e.brandAccepted, drawn: !!e.drawn },
 });
@@ -298,7 +303,32 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       logoImgCache.set(url, img);
     }
     if (img.complete && img.naturalWidth) onLoad(img);
-    else img.addEventListener('load', () => onLoad(img), { once: true });
+    else if (!img.complete) {
+      // renderThumb awaits these so the fascia's logo is on the board before the capture.
+      const p = new Promise(res => { img.addEventListener('load', () => { try { onLoad(img); } finally { res(); } }, { once: true }); img.addEventListener('error', res, { once: true }); });
+      pendingImages.add(p); p.then(() => pendingImages.delete(p));
+    }
+  }
+
+  // The fascia colour is sampled from the FLAT thumb (the card now shows the 3D render, which would feed back into
+  // itself). Own cached Image with CORS so the published raw.githubusercontent copy is readable too.
+  const pendingImages = new Set();
+  const flatImgCache = new Map();
+  function flatThumbImg(e) {
+    const k = key(e);
+    if (flatImgCache.has(k)) return flatImgCache.get(k);
+    const urls = flatThumbUrls(e);
+    if (!urls.length) { flatImgCache.set(k, { img: null, ready: Promise.resolve(null) }); return flatImgCache.get(k); }
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    const ready = new Promise(res => {
+      let i = 0;
+      img.onload = () => res(img);
+      img.onerror = () => { i++; if (i < urls.length) img.src = urls[i]; else res(null); };
+      img.src = urls[0];
+    });
+    const rec = { img, ready };
+    flatImgCache.set(k, rec);
+    return rec;
   }
 
   /** Sample the shop's exact fascia colour and composite its real flat chain logo onto an aspect-matched 1024px fascia canvas (zero horizontal stretching!). */
@@ -4166,10 +4196,11 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     const signW = (shape === 'round' || shape === 'segmental') ? Math.min(span - 0.8, 3.2) : span;
     const signH = (shape === 'round' || shape === 'segmental') ? 0.38 : 0.56;
 
-    const cardImg = document.querySelector(`#${CSS.escape(active.kind + '-' + active.id)} img`);
-    if (cardImg && !cardImg.complete) cardImg.addEventListener('load', () => buildScene(), { once: true });
+    const flat = flatThumbImg(active), built = active;
+    const flatImg = flat.img && flat.img.complete && flat.img.naturalWidth ? flat.img : null;
+    if (flat.img && !flatImg) flat.ready.then(img => { if (img && active === built) buildScene(); });
     let fasciaMat;
-    const { fasciaTex, fasciaHex } = makeCleanFascia(THREE, active, cardImg, signW, signH, (newHex) => {
+    const { fasciaTex, fasciaHex } = makeCleanFascia(THREE, active, flatImg, signW, signH, (newHex) => {
       if (newHex && fasciaMat) fasciaMat.color.set(newHex);
       render3D();
     });
@@ -4772,20 +4803,39 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     render3D();
   }
 
+  let camR = 6.2;
   function render3D() {
     if (!renderer || !camera || !scene) return;
-    const r = 6.2;
+    const r = camR;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch) * r, 1.75 + Math.sin(pitch) * r * 0.5, Math.cos(yaw) * Math.cos(pitch) * r);
     camera.lookAt(0, 1.75, 0);
     renderer.render(scene, camera);
   }
 
-  window.shopfrontsPage.renderThumb = (idx) => {
+  /** The card thumbnail: this entry's standard pui, variant 1, at the card's 480:297 (drawn 960x594), PNG data URL.
+   * Waits for the flat thumb (fascia colour) and the logo so the capture has the finished board; restores the modal. */
+  const THUMB_W = 960, THUMB_H = 594, THUMB_POSE = { yaw: 0.24, pitch: 0.06, r: 7.0 };
+  window.shopfrontsPage.renderThumb = async (idx, pose = {}) => {
     const e = state.entries[idx];
-    if (!e) return null;
-    active = e; shape = 'pui'; variant = 0; yaw = 0.24; pitch = 0.06;
-    buildScene();
-    return cv.toDataURL('image/webp', 0.9);
+    if (!e || !ensureWebGL()) return null;
+    const THREE = window.CanalRecallThree?.THREE || window.THREE;
+    const was = { active, shape, variant, yaw, pitch, camR, pr: renderer.getPixelRatio(), size: renderer.getSize(new THREE.Vector2()), aspect: camera.aspect };
+    try {
+      await flatThumbImg(e).ready;
+      active = e; shape = 'pui'; variant = 0;
+      ({ yaw, pitch, r: camR } = { ...THUMB_POSE, ...pose });
+      renderer.setPixelRatio(1); renderer.setSize(THUMB_W, THUMB_H, false);
+      camera.aspect = THUMB_W / THUMB_H; camera.updateProjectionMatrix();
+      buildScene();
+      while (pendingImages.size) await Promise.all([...pendingImages]);
+      render3D();
+      return cv.toDataURL('image/png');
+    } finally {
+      ({ active, shape, variant, yaw, pitch, camR } = was);
+      renderer.setPixelRatio(was.pr); renderer.setSize(was.size.x, was.size.y, false);
+      camera.aspect = was.aspect; camera.updateProjectionMatrix();
+      if (active) buildScene();
+    }
   };
   window.shopfrontsPage.entriesCount = () => state.entries.length;
   window.shopfrontsPage.thumbFile = (idx) => state.entries[idx]?.thumb?.split('/').pop() || null;

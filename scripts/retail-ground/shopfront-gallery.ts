@@ -344,5 +344,5 @@ for (const en of index) {
   drawn.add(`${en.kind}:${en.id}`); n++; bytes += size; biggest = Math.max(biggest, size);
 }
 fs.mkdirSync(path.dirname(INDEX), { recursive: true });
-fs.writeFileSync(INDEX, JSON.stringify({ version: 1, source: extract.source, entries: only ? index : index.map(e => (drawn.has(`${e.kind}:${e.id}`) ? { ...e, drawn: true } : { ...e, drawn: false, thumb: null })) }, null, 1) + '\n');
+fs.writeFileSync(INDEX, JSON.stringify({ version: 1, source: extract.source, entries: only ? index : index.map(e => (drawn.has(`${e.kind}:${e.id}`) ? { ...e, drawn: true } : { ...e, drawn: false, thumb: null, thumb3d: null })) }, null, 1) + '\n');
 console.log(`wrote ${n} thumbnails to ${THUMBS} (${(bytes / 1024).toFixed(0)} KB total, largest ${(biggest / 1024).toFixed(1)} KB) and ${index.length} index entries to ${INDEX}`);
