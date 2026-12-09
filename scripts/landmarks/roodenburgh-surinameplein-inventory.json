@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "id": "roodenburgh-surinameplein",
+ "pand": "0363100012106715",
+ "brief": "scripts/landmarks/roodenburgh-surinameplein-brief.md",
+ "signature": [
+  "tower-triplets-w14-269",
+  "balcony-w01-269",
+  "banded-ground-w01-269",
+  "corbels-w01-269",
+  "dormers-w01-269",
+  "pavement-arch-w15-179",
+  "stack-w04-165"
+ ],
+ "walls": [
+  {
+   "tag": "w01-269",
+   "bearing": 269,
+   "lengthM": 34.1,
+   "centre": [
+    4.853647,
+    52.359242
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00512",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-w01-269",
+     "kind": "other",
+     "where": "the Hoofdweg front: a continuous balcony over the ground storey, white slab under a brick parapet with a grey coping",
+     "approxSizeM": [
+      25,
+      1.5
+     ],
+     "plan": "modelled",
+     "how": "white slab 2.82-3.08 m 0.95 m out, brick parapet to 4.3 m, stone coping, closed ends (rowExtra)",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "banded-ground-w01-269",
+     "kind": "other",
+     "where": "the Hoofdweg front: the ground storey banded in cream courses between the openings, a dark plinth",
+     "approxSizeM": [
+      25,
+      2.4
+     ],
+     "plan": "modelled",
+     "how": "five cream courses 0.13 m at 0.55-2.15 m broken at the openings, a 0.3 m dark plinth (courses)",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "corbels-w01-269",
+     "kind": "other",
+     "where": "the Hoofdweg front: brick piers between the first-floor windows under stepped grey stone corbel blocks",
+     "approxSizeM": [
+      0.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "brick pier 0.5 m 10 cm proud to 5.85 m, three stepped stone blocks (pierCorbel)",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "windows-w01-269",
+     "kind": "window-shape",
+     "where": "the Hoofdweg front: one three-light white window with top lights per column and floor, a column 1.9 m either side of each party line",
+     "approxSizeM": [
+      2.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "how": "kit openings 16 cm deep, three lights, transom 0.45 m under the head (rowWins)",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "dormers-w01-269",
+     "kind": "other",
+     "where": "the Hoofdweg front: a white three-light dormer over every window column on the pantile mansard; white boxed eaves",
+     "approxSizeM": [
+      2.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "how": "stripDormer on 3DBAG's roof 1.05 m behind the wall; eaves a white box 0.65 m out (dormer, rowExtra)",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "doors-w01-269",
+     "kind": "other",
+     "where": "the Hoofdweg front: door groups of four red-brown and black doors with diamond-paned lights on every second party line, a white stone lozenge either side",
+     "approxSizeM": [
+      5.0,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "four 0.9 m doors at 1.35 m pitch with a transom bar; lozenges 0.44 x 0.9 m, 3.45 m off the group centre",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "corner-bays-w01-269",
+     "kind": "window-shape",
+     "where": "both ends of the Hoofdweg front: canted second-floor bays under canted dormers",
+     "approxSizeM": [
+      3.0,
+      2.6
+     ],
+     "plan": "simplified",
+     "how": "canted oriel (cantedBayOn) on the second floor and a wider dormer; the first floor keeps a flat window behind the balcony",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    }
+   ]
+  },
+  {
+   "tag": "w02-234",
+   "bearing": 234,
+   "lengthM": 30.1,
+   "centre": [
+    4.8537895,
+    52.3589325
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00502",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-w02-234",
+     "kind": "other",
+     "where": "Surinameplein 24-18: a continuous balcony over the ground storey, white slab under a brick parapet with a grey coping",
+     "approxSizeM": [
+      25,
+      1.5
+     ],
+     "plan": "modelled",
+     "how": "white slab 2.82-3.08 m 0.95 m out, brick parapet to 4.3 m, stone coping, closed ends (rowExtra)",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    },
+    {
+     "id": "banded-ground-w02-234",
+     "kind": "other",
+     "where": "Surinameplein 24-18: the ground storey banded in cream courses between the openings, a dark plinth",
+     "approxSizeM": [
+      25,
+      2.4
+     ],
+     "plan": "modelled",
+     "how": "five cream courses 0.13 m at 0.55-2.15 m broken at the openings, a 0.3 m dark plinth (courses)",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    },
+    {
+     "id": "corbels-w02-234",
+     "kind": "other",
+     "where": "Surinameplein 24-18: brick piers between the first-floor windows under stepped grey stone corbel blocks",
+     "approxSizeM": [
+      0.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "brick pier 0.5 m 10 cm proud to 5.85 m, three stepped stone blocks (pierCorbel)",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    },
+    {
+     "id": "windows-w02-234",
+     "kind": "window-shape",
+     "where": "Surinameplein 24-18: one three-light white window with top lights per column and floor, a column 1.9 m either side of each party line",
+     "approxSizeM": [
+      2.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "how": "kit openings 16 cm deep, three lights, transom 0.45 m under the head (rowWins)",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    },
+    {
+     "id": "dormers-w02-234",
+     "kind": "other",
+     "where": "Surinameplein 24-18: a white three-light dormer over every window column on the pantile mansard; white boxed eaves",
+     "approxSizeM": [
+      2.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "how": "stripDormer on 3DBAG's roof 1.05 m behind the wall; eaves a white box 0.65 m out (dormer, rowExtra)",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    },
+    {
+     "id": "doors-w02-234",
+     "kind": "other",
+     "where": "Surinameplein 24-18: door groups of four red-brown and black doors with diamond-paned lights on every second party line, a white stone lozenge either side",
+     "approxSizeM": [
+      5.0,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "four 0.9 m doors at 1.35 m pitch with a transom bar; lozenges 0.44 x 0.9 m, 3.45 m off the group centre",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    },
+    {
+     "id": "oriel-w02-234",
+     "kind": "window-shape",
+     "where": "the column next to the north knee stack: a canted second-floor oriel",
+     "approxSizeM": [
+      3.0,
+      2.6
+     ],
+     "plan": "modelled",
+     "how": "cantedBayOn, 3.0 m base, 2.0 m front, 0.45 m out, three lights",
+     "seenIn": "2025_09_25_07_44_15_00502"
+    }
+   ]
+  },
+  {
+   "tag": "w03-256",
+   "bearing": 256,
+   "lengthM": 22.5,
+   "centre": [
+    4.8539629,
+    52.358726
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_09_51_00595",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-w03-256",
+     "kind": "other",
+     "where": "Surinameplein 16-10: a continuous balcony over the ground storey, white slab under a brick parapet with a grey coping",
+     "approxSizeM": [
+      25,
+      1.5
+     ],
+     "plan": "modelled",
+     "how": "white slab 2.82-3.08 m 0.95 m out, brick parapet to 4.3 m, stone coping, closed ends (rowExtra)",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "banded-ground-w03-256",
+     "kind": "other",
+     "where": "Surinameplein 16-10: the ground storey banded in cream courses between the openings, a dark plinth",
+     "approxSizeM": [
+      25,
+      2.4
+     ],
+     "plan": "modelled",
+     "how": "five cream courses 0.13 m at 0.55-2.15 m broken at the openings, a 0.3 m dark plinth (courses)",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "corbels-w03-256",
+     "kind": "other",
+     "where": "Surinameplein 16-10: brick piers between the first-floor windows under stepped grey stone corbel blocks",
+     "approxSizeM": [
+      0.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "brick pier 0.5 m 10 cm proud to 5.85 m, three stepped stone blocks (pierCorbel)",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "windows-w03-256",
+     "kind": "window-shape",
+     "where": "Surinameplein 16-10: one three-light white window with top lights per column and floor, a column 1.9 m either side of each party line",
+     "approxSizeM": [
+      2.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "how": "kit openings 16 cm deep, three lights, transom 0.45 m under the head (rowWins)",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "dormers-w03-256",
+     "kind": "other",
+     "where": "Surinameplein 16-10: a white three-light dormer over every window column on the pantile mansard; white boxed eaves",
+     "approxSizeM": [
+      2.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "how": "stripDormer on 3DBAG's roof 1.05 m behind the wall; eaves a white box 0.65 m out (dormer, rowExtra)",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "doors-w03-256",
+     "kind": "other",
+     "where": "Surinameplein 16-10: door groups of four red-brown and black doors with diamond-paned lights on every second party line, a white stone lozenge either side",
+     "approxSizeM": [
+      5.0,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "four 0.9 m doors at 1.35 m pitch with a transom bar; lozenges 0.44 x 0.9 m, 3.45 m off the group centre",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "oriel-w03-256",
+     "kind": "window-shape",
+     "where": "the columns next to both stacks: canted second-floor oriels",
+     "approxSizeM": [
+      3.0,
+      2.6
+     ],
+     "plan": "modelled",
+     "how": "cantedBayOn, 3.0 m base, 2.0 m front, 0.45 m out, three lights",
+     "seenIn": "2025_10_01_10_09_51_00595"
+    },
+    {
+     "id": "awnings-w03-256",
+     "kind": "other",
+     "where": "red striped awnings over some second-floor windows",
+     "approxSizeM": [
+      2.6,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_10_01_10_09_51_00595",
+     "skip": {
+      "reason": "temporary",
+      "note": "residents' awnings, not part of the design"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-165",
+   "bearing": 165,
+   "lengthM": 12.2,
+   "centre": [
+    4.8540914,
+    52.3586425
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_09_51_00588",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "stack-w04-165",
+     "kind": "tower",
+     "where": "the tall brick stack at the north knee (Surinameplein 18/16), plain brick to 18.6 m",
+     "approxSizeM": [
+      4.4,
+      18.6
+     ],
+     "plan": "simplified",
+     "how": "3DBAG's tall pieces drawn in plain brick",
+     "seenIn": "2025_10_01_10_09_51_00588"
+    }
+   ]
+  },
+  {
+   "tag": "w05-142",
+   "bearing": 142,
+   "lengthM": 11.2,
+   "centre": [
+    4.8537195,
+    52.359071
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_09_51_00596",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "stack-view-w05-142",
+     "kind": "tower",
+     "where": "oblique view of the corner tower and the Surinameplein 24 front",
+     "approxSizeM": [
+      11,
+      17
+     ],
+     "plan": "simplified",
+     "how": "covered by the tower and row items",
+     "seenIn": "2025_10_01_10_09_51_00596"
+    }
+   ]
+  },
+  {
+   "tag": "w06-322",
+   "bearing": 322,
+   "lengthM": 10.9,
+   "centre": [
+    4.853721,
+    52.3590715
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00511",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "stack-view-w06-322",
+     "kind": "tower",
+     "where": "oblique view of the corner tower north side and the Hoofdweg 2 bay",
+     "approxSizeM": [
+      11,
+      17
+     ],
+     "plan": "simplified",
+     "how": "covered by the tower and row items",
+     "seenIn": "2025_09_25_07_44_15_00511"
+    }
+   ]
+  },
+  {
+   "tag": "w07-75",
+   "bearing": 75,
+   "lengthM": 10.5,
+   "centre": [
+    4.8541574,
+    52.3587025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-54",
+   "bearing": 54,
+   "lengthM": 9.4,
+   "centre": [
+    4.8539765,
+    52.358932
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-54",
+   "bearing": 54,
+   "lengthM": 9.2,
+   "centre": [
+    4.8538435,
+    52.359041
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-90",
+   "bearing": 90,
+   "lengthM": 8.9,
+   "centre": [
+    4.853801,
+    52.359261
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-90",
+   "bearing": 90,
+   "lengthM": 6,
+   "centre": [
+    4.8538285,
+    52.359194
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-90",
+   "bearing": 90,
+   "lengthM": 5.9,
+   "centre": [
+    4.8538245,
+    52.3593285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-53",
+   "bearing": 53,
+   "lengthM": 5.9,
+   "centre": [
+    4.85393,
+    52.358996
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-269",
+   "bearing": 269,
+   "lengthM": 5.6,
+   "centre": [
+    4.85358,
+    52.359063
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00458",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-triplets-w14-269",
+     "kind": "tower",
+     "where": "the Hoofdweg corner tower: three storeys of window triplets between proud brick pilasters on stone feet, sunk brick panels, a string course, three slit lights at the top, a toothed course under the coping",
+     "approxSizeM": [
+      5.5,
+      17.3
+     ],
+     "plan": "modelled",
+     "how": "towerWins / towerExtra from the crop (0.87 m lights at 1.71 / 2.96 / 4.19 m, rows 3.8 / 7.1 / 10.5 m)",
+     "seenIn": "2025_09_25_07_44_15_00458"
+    },
+    {
+     "id": "tower-portiek-w14-269",
+     "kind": "window-shape",
+     "where": "the round-headed portiek at the foot of the tower west face",
+     "approxSizeM": [
+      2.6,
+      2.75
+     ],
+     "plan": "modelled",
+     "how": "segmental head with a brick ring, 1.2 m deep onto a dark back",
+     "seenIn": "2025_09_25_07_44_15_00458"
+    }
+   ]
+  },
+  {
+   "tag": "w15-179",
+   "bearing": 179,
+   "lengthM": 5,
+   "centre": [
+    4.853618,
+    52.3590385
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_09_51_00599",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "pavement-arch-w15-179",
+     "kind": "window-shape",
+     "where": "the round-headed arch carrying the Hoofdweg pavement under the corner tower",
+     "approxSizeM": [
+      2.6,
+      2.75
+     ],
+     "plan": "simplified",
+     "how": "a segmental-headed opening 2.4 m deep from each side onto a dark back (the two meet in the tower; no through passage)",
+     "seenIn": "2025_10_01_10_09_51_00599"
+    },
+    {
+     "id": "side-windows-w15-179",
+     "kind": "window-shape",
+     "where": "one two-light window per storey on the tower side, a small top light",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "how": "sideWins",
+     "seenIn": "2025_10_01_10_09_51_00599"
+    }
+   ]
+  },
+  {
+   "tag": "w16-359",
+   "bearing": 359,
+   "lengthM": 5,
+   "centre": [
+    4.853616,
+    52.3590885
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00512",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "pavement-arch-w16-359",
+     "kind": "window-shape",
+     "where": "the round-headed arch carrying the Hoofdweg pavement under the corner tower",
+     "approxSizeM": [
+      2.6,
+      2.75
+     ],
+     "plan": "simplified",
+     "how": "a segmental-headed opening 2.4 m deep from each side onto a dark back (the two meet in the tower; no through passage)",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    },
+    {
+     "id": "side-windows-w16-359",
+     "kind": "window-shape",
+     "where": "one two-light window per storey on the tower side, a small top light",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "how": "sideWins",
+     "seenIn": "2025_09_25_07_44_15_00512"
+    }
+   ]
+  },
+  {
+   "tag": "w17-75",
+   "bearing": 75,
+   "lengthM": 4.9,
+   "centre": [
+    4.8540849,
+    52.3588048
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-53",
+   "bearing": 53,
+   "lengthM": 4.9,
+   "centre": [
+    4.8540595,
+    52.3588895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-75",
+   "bearing": 75,
+   "lengthM": 4.9,
+   "centre": [
+    4.8540905,
+    52.358851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w20-90",
+   "bearing": 90,
+   "lengthM": 4.7,
+   "centre": [
+    4.8537975,
+    52.359376
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w21-75",
+   "bearing": 75,
+   "lengthM": 4.6,
+   "centre": [
+    4.854153,
+    52.358772
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w22-89",
+   "bearing": 89,
+   "lengthM": 4.6,
+   "centre": [
+    4.8538045,
+    52.3591465
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-345",
+   "bearing": 345,
+   "lengthM": 3.5,
+   "centre": [
+    4.8541194,
+    52.3587877
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_10_09_51_00599",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "knee-w23-345",
+     "kind": "other",
+     "where": "the jog at Surinameplein 16, oblique view",
+     "approxSizeM": [
+      3.5,
+      10
+     ],
+     "plan": "simplified",
+     "how": "3DBAG jog in plain brick with the row's eaves",
+     "seenIn": "2025_10_01_10_09_51_00599"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (verblijfsobjecten, panden)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (Gemeente Amsterdam open geodata)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

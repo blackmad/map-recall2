@@ -11855,6 +11855,21 @@
       "updatedAt": "2026-12-09T16:22:29.800Z",
       "version": "0145150d5f51fdfa",
       "dateSource": "asset-update"
+    },
+    "roodenburgh-surinameplein": {
+      "updatedAt": "2026-12-09T16:51:16.686Z",
+      "version": "edc04ae5f61afa6d",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-surinameplein.lod1": {
+      "updatedAt": "2026-12-09T16:51:35.840Z",
+      "version": "5d83fbe52d921409",
+      "dateSource": "asset-update"
+    },
+    "roodenburgh-surinameplein.lod2": {
+      "updatedAt": "2026-12-09T16:51:36.572Z",
+      "version": "16e3cc9e357e67e5",
+      "dateSource": "asset-update"
     }
   }
 }

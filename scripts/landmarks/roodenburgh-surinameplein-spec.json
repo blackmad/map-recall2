@@ -1,0 +1,31 @@
+{
+ "id": "roodenburgh-surinameplein",
+ "name": "Roodenburgh housing, Surinameplein 8-24 (even), Hoofdweg 2-8 (even)",
+ "heightMetres": 20,
+ "bagYear": 1927,
+ "galleryView": {
+  "theta": -1.9,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 15202 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, J.R. Roodenburgh 1927), Surinameplein 8-24 (even), Hoofdweg 2-8 (even) (14 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 19 panden of the object into scripts/landmarks/roodenburgh-surinameplein-footprints.json (native east/south metres); the fronts read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/roodenburgh-surinameplein-brief.md and scripts/landmarks/roodenburgh-surinameplein-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6c4436",
+  "ochre": "#c8bfae",
+  "stone": "#a7a59d",
+  "frame": "#e8e8e2",
+  "concrete": "#e4e2da",
+  "slate": "#45413f",
+  "glass": "#3b4448",
+  "bronze": "#6e2e26",
+  "dark": "#1e1d1c",
+  "greyBrick": "#4f3a33"
+ },
+ "attribution": {
+  "title": "Surinameplein housing (J.R. Roodenburgh, 1927): Surinameplein 8-24 (even), Hoofdweg 2-8 (even) (14 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): a curved three-storey red brick row under a pantile mansard with white dormers, a continuous brick balcony parapet over a ground storey banded in cream stone, brick piers with grey stone corbel blocks between the first-floor windows, white boxed eaves, canted oriels and corner bays, door groups with stone lozenges, and three brick towers: the five-storey Hoofdweg corner tower over an arched pavement passage with its strip of window triplets, and two tall stacks at the knees of the curve. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
