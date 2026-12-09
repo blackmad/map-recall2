@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "noorderstraat-62-92",
+ "pand": "0363100012178190",
+ "brief": "scripts/landmarks/noorderstraat-62-92-brief.md",
+ "signature": [
+  "noorder82-92-charcoal-stoops",
+  "noorder72-74-paired-doors",
+  "noorder64-tall-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 49.2,
+   "centre": [
+    4.8948235,
+    52.361045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01084",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder82-92-charcoal-stoops",
+     "kind": "other",
+     "where": "Noorderstraat 80-92 north front",
+     "approxSizeM": [
+      41.5,
+      15.5
+     ],
+     "plan": "modelled",
+     "how": "Deep charcoal and warm brown brick 18th-20th c. townhouses with raised stone stoops, paired white timber door portals and continuous cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_01084"
+    },
+    {
+     "id": "noorder64-tall-gable",
+     "kind": "other",
+     "where": "Noorderstraat 62-68 north front",
+     "approxSizeM": [
+      24.5,
+      15.9
+     ],
+     "plan": "modelled",
+     "how": "1670 cottage #68 flanked by tall 1752 gabled house #64-H and brick #62-O",
+     "seenIn": "recording_2025-07-14_05-25-22_01084"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 28.5,
+   "centre": [
+    4.8951295,
+    52.360873
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track11_Sphere_00173",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 16.1,
+   "centre": [
+    4.8949911,
+    52.3608326
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01082",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder72-74-paired-doors",
+     "kind": "other",
+     "where": "Noorderstraat 72-78 north front",
+     "approxSizeM": [
+      32.7,
+      13.6
+     ],
+     "plan": "modelled",
+     "how": "Charcoal #72-74 cottages with white paired-door portals and raised stoops beside 1931 brown-brick #76-78",
+     "seenIn": "recording_2025-07-14_05-25-22_01082"
+    }
+   ]
+  },
+  {
+   "tag": "w04-194",
+   "bearing": 194,
+   "lengthM": 8.2,
+   "centre": [
+    4.8949587,
+    52.3609116
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-191",
+   "bearing": 191,
+   "lengthM": 8.2,
+   "centre": [
+    4.895024,
+    52.360755
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00913",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-193",
+   "bearing": 193,
+   "lengthM": 8.1,
+   "centre": [
+    4.8947295,
+    52.360959
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-193",
+   "bearing": 193,
+   "lengthM": 6.4,
+   "centre": [
+    4.8948597,
+    52.3609406
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-193",
+   "bearing": 193,
+   "lengthM": 5,
+   "centre": [
+    4.89461,
+    52.360969
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-193",
+   "bearing": 193,
+   "lengthM": 4.2,
+   "centre": [
+    4.89446,
+    52.360979
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

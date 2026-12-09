@@ -1,0 +1,29 @@
+{
+ "id": "noorderdwarsstraat-1-11-noorderstraat-61-69",
+ "name": "Noorderdwarsstraat 1-11 & Noorderstraat 61-69",
+ "heightMetres": 18.7,
+ "bagYear": 1694,
+ "galleryView": {
+  "yawDeg": 235,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179151, 0363100012179195, 0363100012168253, 0363100012168252, 0363100012179119, 0363100012179113, 0363100012179112, 0363100012168247, 0363100012179111, 0363100012179115; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/noorderdwarsstraat-1-11-noorderstraat-61-69-brief.md & noorderdwarsstraat-1-11-noorderstraat-61-69-inventory.json.",
+ "attribution": {
+  "title": "Noorderdwarsstraat 1-11 & Noorderstraat 61-69",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

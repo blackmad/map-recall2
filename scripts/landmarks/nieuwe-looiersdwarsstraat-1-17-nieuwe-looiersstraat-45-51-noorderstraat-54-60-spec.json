@@ -1,0 +1,29 @@
+{
+ "id": "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60",
+ "name": "Nieuwe Looiersdwarsstraat 1-17, Nieuwe Looiersstraat 45-51 & Noorderstraat 54-60",
+ "heightMetres": 18.4,
+ "bagYear": 1670,
+ "galleryView": {
+  "yawDeg": 230,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012178250, 0363100012185846, 0363100012179117, 0363100012178254, 0363100012179110, 0363100012168246, 0363100012180327, 0363100012185845, 0363100012179114, 0363100012178251, 0363100012178252; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60-brief.md & nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60-inventory.json.",
+ "attribution": {
+  "title": "Nieuwe Looiersdwarsstraat 1-17, Nieuwe Looiersstraat 45-51 & Noorderstraat 54-60",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

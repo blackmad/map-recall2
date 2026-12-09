@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-110-124-nieuwe-looiersstraat-53-75",
+ "pand": "0363100012180331",
+ "brief": "scripts/landmarks/reguliersgracht-110-124-nieuwe-looiersstraat-53-75-brief.md",
+ "signature": [
+  "reguliers114-stucco-stoop",
+  "reguliers110-carriage-portal",
+  "nieuwelooiers53-69-workshops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-191",
+   "bearing": 191,
+   "lengthM": 36.7,
+   "centre": [
+    4.8955585,
+    52.3604405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00798",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwelooiers53-69-workshops",
+     "kind": "other",
+     "where": "Nieuwe Looiersstraat 53-73 south front",
+     "approxSizeM": [
+      36.4,
+      11.7
+     ],
+     "plan": "modelled",
+     "how": "Brick atelier/workshop row (#53-69) with wide white arched ground window and paired carriage door portal turning to charcoal corner house #71-73",
+     "seenIn": "recording_2025-07-14_05-25-22_00798"
+    }
+   ]
+  },
+  {
+   "tag": "w02-88",
+   "bearing": 88,
+   "lengthM": 35.3,
+   "centre": [
+    4.8959235,
+    52.3605645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00712",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliers114-stucco-stoop",
+     "kind": "other",
+     "where": "Reguliersgracht 114-122 canal front",
+     "approxSizeM": [
+      39,
+      13.4
+     ],
+     "plan": "modelled",
+     "how": "Bright white-stuccoed 4-storey canal house (#114-2) with raised grey stoop flanking charcoal #120 and brown-brick #112A",
+     "seenIn": "recording_2025-07-14_05-25-22_00712"
+    }
+   ]
+  },
+  {
+   "tag": "w03-268",
+   "bearing": 268,
+   "lengthM": 16.4,
+   "centre": [
+    4.8957554,
+    52.3606195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00919",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-280",
+   "bearing": 280,
+   "lengthM": 16,
+   "centre": [
+    4.8953146,
+    52.360542
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00914",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-10",
+   "bearing": 10,
+   "lengthM": 16,
+   "centre": [
+    4.895423,
+    52.36067
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001681_pano_0000_006161",
+   "capturedAt": "2020-04-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-357",
+   "bearing": 357,
+   "lengthM": 15,
+   "centre": [
+    4.8958009,
+    52.3607195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00763",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-100",
+   "bearing": 100,
+   "lengthM": 9.6,
+   "centre": [
+    4.8956269,
+    52.3605845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00770",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-11",
+   "bearing": 11,
+   "lengthM": 8.2,
+   "centre": [
+    4.895563,
+    52.360548
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00767",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-191",
+   "bearing": 191,
+   "lengthM": 7.7,
+   "centre": [
+    4.8955594,
+    52.3605485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00921",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-10",
+   "bearing": 10,
+   "lengthM": 7.3,
+   "centre": [
+    4.895586,
+    52.3606325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00764",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-280",
+   "bearing": 280,
+   "lengthM": 7.2,
+   "centre": [
+    4.895298,
+    52.36065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00912",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-268",
+   "bearing": 268,
+   "lengthM": 5,
+   "centre": [
+    4.8957975,
+    52.3605245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00921",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliers110-carriage-portal",
+     "kind": "other",
+     "where": "Reguliersgracht 110-2 north corner front",
+     "approxSizeM": [
+      8.4,
+      14.6
+     ],
+     "plan": "modelled",
+     "how": "Deep charcoal brick corner canal house (#110-2) with paired white portal and arched carriageway entrance",
+     "seenIn": "recording_2025-07-14_05-25-22_00921"
+    }
+   ]
+  },
+  {
+   "tag": "w13-190",
+   "bearing": 190,
+   "lengthM": 4.1,
+   "centre": [
+    4.895851,
+    52.360396
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00778",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

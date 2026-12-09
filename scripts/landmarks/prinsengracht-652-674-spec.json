@@ -1,0 +1,29 @@
+{
+ "id": "prinsengracht-652-674",
+ "name": "Prinsengracht 652-674",
+ "heightMetres": 19.0,
+ "bagYear": 1680,
+ "galleryView": {
+  "yawDeg": 14,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179992, 0363100012180085, 0363100012180084, 0363100012179986, 0363100012179987, 0363100012179988, 0363100012179989, 0363100012179990, 0363100012179984, 0363100012179985, 0363100012179982, 0363100012179983; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/prinsengracht-652-674-brief.md & prinsengracht-652-674-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 652-674",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonument 4625"
+ }
+}

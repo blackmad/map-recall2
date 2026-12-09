@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "noorderdwarsstraat-1-11-noorderstraat-61-69",
+ "pand": "0363100012179151",
+ "brief": "scripts/landmarks/noorderdwarsstraat-1-11-noorderstraat-61-69-brief.md",
+ "signature": [
+  "noorderdwars9-wrought-balconies",
+  "noorderdwars11-stucco-corner",
+  "noorder65-paired-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 30,
+   "centre": [
+    4.8941114,
+    52.361221
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01045",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder65-paired-stoop",
+     "kind": "other",
+     "where": "Noorderstraat 61-69 south front",
+     "approxSizeM": [
+      20.4,
+      13.9
+     ],
+     "plan": "modelled",
+     "how": "1694-1715 brown-brick weaver houses with paired white timber door portal and raised stoop at #65, stepped cottage #67 and white shopfront at #69",
+     "seenIn": "recording_2025-07-14_05-25-22_01045"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 21,
+   "centre": [
+    4.893974,
+    52.361459
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01308",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorderdwars9-wrought-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Noorderdwarsstraat 7-9 west front",
+     "approxSizeM": [
+      11.5,
+      17.5
+     ],
+     "plan": "modelled",
+     "how": "Red-brown 1802 brick facade (#9-2) with ochre tile frieze and projecting wrought-iron balconies beside deep charcoal #7-H with raised stoop",
+     "seenIn": "recording_2025-06-16_06-42-40_01308"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 17.2,
+   "centre": [
+    4.8940445,
+    52.361297
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01056",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-194",
+   "bearing": 194,
+   "lengthM": 12.4,
+   "centre": [
+    4.894029,
+    52.3613535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01071",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-283",
+   "bearing": 283,
+   "lengthM": 7.9,
+   "centre": [
+    4.8941803,
+    52.3613144
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01052",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-284",
+   "bearing": 284,
+   "lengthM": 7.2,
+   "centre": [
+    4.893909,
+    52.3612825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01105",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorderdwars11-stucco-corner",
+     "kind": "other",
+     "where": "Noorderdwarsstraat 11 / Noorderstraat corner",
+     "approxSizeM": [
+      9.1,
+      18.7
+     ],
+     "plan": "modelled",
+     "how": "White-stuccoed 1940 corner house turning Noorderdwarsstraat into Noorderstraat with classic sashes and stone cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_01105"
+    }
+   ]
+  },
+  {
+   "tag": "w07-192",
+   "bearing": 192,
+   "lengthM": 4.8,
+   "centre": [
+    4.8941435,
+    52.3613135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01073",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-13",
+   "bearing": 13,
+   "lengthM": 4.6,
+   "centre": [
+    4.8942329,
+    52.3612865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01056",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-103",
+   "bearing": 103,
+   "lengthM": 4.5,
+   "centre": [
+    4.8941854,
+    52.361329
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01079",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-13",
+   "bearing": 13,
+   "lengthM": 4.1,
+   "centre": [
+    4.894305,
+    52.361304
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

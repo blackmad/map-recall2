@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-676-696-noorderdwarsstraat-4-12",
+ "pand": "0363100012165037",
+ "brief": "scripts/landmarks/prinsengracht-676-696-noorderdwarsstraat-4-12-brief.md",
+ "signature": [
+  "prinsen696-charcoal-bell-gable",
+  "prinsen676-694-stoop-portals",
+  "dwars4-12-weaver-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 27.9,
+   "centre": [
+    4.89363,
+    52.3615785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01057",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "dwars4-12-weaver-row",
+     "kind": "other",
+     "where": "Noorderdwarsstraat 4-12 east street front",
+     "approxSizeM": [20.7, 14.2],
+     "plan": "modelled",
+     "how": "Brown and red brick narrow weaver/artisan houses with ground workshop windows, cornices and pitched tile roof dormers",
+     "seenIn": "recording_2025-07-14_05-25-22_01057"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 20.9,
+   "centre": [
+    4.8935235,
+    52.3617215
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track08_Sphere_00156",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen696-charcoal-bell-gable",
+     "kind": "other",
+     "where": "Prinsengracht 696 corner facade",
+     "approxSizeM": [10.5, 16.8],
+     "plan": "modelled",
+     "how": "Deep charcoal corner house over stone souterrain crowned by scrolled sandstone bell gable and hoist beam",
+     "seenIn": "b_20241203_0939_Track08_Sphere_00156"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 19.2,
+   "centre": [
+    4.8935267,
+    52.3615525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01301",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "prinsen676-694-stoop-portals",
+     "kind": "other",
+     "where": "Prinsengracht 676-694 canal front",
+     "approxSizeM": [50.8, 16.2],
+     "plan": "modelled",
+     "how": "17th-19th c. charcoal, brown and red brick canal houses with stone stoops, sandstone door portals and bell/stepped gables",
+     "seenIn": "recording_2025-06-16_06-42-40_01301"
+    }
+   ]
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 16.9,
+   "centre": [
+    4.8933475,
+    52.361668
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01299",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-102",
+   "bearing": 102,
+   "lengthM": 8.9,
+   "centre": [
+    4.8934946,
+    52.361605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01057",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-102",
+   "bearing": 102,
+   "lengthM": 6.7,
+   "centre": [
+    4.89337,
+    52.3616185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01309",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-193",
+   "bearing": 193,
+   "lengthM": 6.3,
+   "centre": [
+    4.8935419,
+    52.361462
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01106",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

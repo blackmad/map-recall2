@@ -15165,6 +15165,171 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60": {
+      "updatedAt": "2026-12-09T01:13:50.230Z",
+      "version": "72ec52e7b543f042",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60.lod1": {
+      "updatedAt": "2026-12-09T01:13:51.959Z",
+      "version": "59f13d35826a5783",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60.lod2": {
+      "updatedAt": "2026-12-09T01:13:32.659Z",
+      "version": "df3425a27fbeeb46",
+      "dateSource": "asset-update"
+    },
+    "noorderdwarsstraat-1-11-noorderstraat-61-69": {
+      "updatedAt": "2026-12-09T01:02:53.820Z",
+      "version": "13e50dc09215b6cf",
+      "dateSource": "asset-update"
+    },
+    "noorderdwarsstraat-1-11-noorderstraat-61-69.lod1": {
+      "updatedAt": "2026-12-09T01:02:55.694Z",
+      "version": "ea69972d4605bde8",
+      "dateSource": "asset-update"
+    },
+    "noorderdwarsstraat-1-11-noorderstraat-61-69.lod2": {
+      "updatedAt": "2026-12-09T01:02:56.449Z",
+      "version": "37bf721f3ce96695",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-11-27": {
+      "updatedAt": "2026-12-09T00:58:58.341Z",
+      "version": "4924b72b35a57a15",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-31-55-noorderdwarsstraat-14-20": {
+      "updatedAt": "2026-12-09T00:59:14.174Z",
+      "version": "f2a846f72b3ac0da",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-31-55-noorderdwarsstraat-14-20.lod1": {
+      "updatedAt": "2026-12-09T00:59:16.403Z",
+      "version": "88c994da5732429f",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-31-55-noorderdwarsstraat-14-20.lod2": {
+      "updatedAt": "2026-12-09T00:59:16.641Z",
+      "version": "6c12822ba6ba7422",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-62-92": {
+      "updatedAt": "2026-12-09T01:08:18.580Z",
+      "version": "a57f5a1d2211128b",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-62-92.lod1": {
+      "updatedAt": "2026-12-09T01:11:56.782Z",
+      "version": "0da3058493b125f3",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-62-92.lod2": {
+      "updatedAt": "2026-12-09T01:11:57.710Z",
+      "version": "79522a2edbbefc16",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-71-115": {
+      "updatedAt": "2026-12-09T01:10:23.069Z",
+      "version": "9765e6923bccc459",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-71-115.lod1": {
+      "updatedAt": "2026-12-09T01:11:56.706Z",
+      "version": "4e3e4e1c3b240671",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-71-115.lod2": {
+      "updatedAt": "2026-12-09T01:11:57.143Z",
+      "version": "c475762e9b36d106",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-652-674": {
+      "updatedAt": "2026-12-09T00:58:58.163Z",
+      "version": "ab4572328127a588",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-676-696-noorderdwarsstraat-4-12": {
+      "updatedAt": "2026-12-09T00:58:58.300Z",
+      "version": "7be3fa55082addef",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-698-712": {
+      "updatedAt": "2026-12-09T01:05:30.222Z",
+      "version": "060cb76c1704fb49",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-698-712.lod1": {
+      "updatedAt": "2026-12-09T01:05:31.890Z",
+      "version": "e1630a2129b83593",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-698-712.lod2": {
+      "updatedAt": "2026-12-09T01:05:32.046Z",
+      "version": "f145de7268e4e41a",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-714-728": {
+      "updatedAt": "2026-12-09T01:02:53.747Z",
+      "version": "1beda558b6fcda8b",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-714-728.lod1": {
+      "updatedAt": "2026-12-09T01:02:55.615Z",
+      "version": "dbeb4ff3c1987f3a",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-714-728.lod2": {
+      "updatedAt": "2026-12-09T01:02:55.990Z",
+      "version": "c8f6891fd7d52f1f",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-738-748-reguliersgracht-94-102": {
+      "updatedAt": "2026-12-09T01:02:29.746Z",
+      "version": "7831621889218cb6",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-738-748-reguliersgracht-94-102.lod1": {
+      "updatedAt": "2026-12-09T01:02:55.655Z",
+      "version": "d44d5d83348368c2",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-738-748-reguliersgracht-94-102.lod2": {
+      "updatedAt": "2026-12-09T01:02:56.124Z",
+      "version": "f87ffa7628ffcb7e",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75": {
+      "updatedAt": "2026-12-09T01:08:18.626Z",
+      "version": "c227f6d5f24d6ad4",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75.lod1": {
+      "updatedAt": "2026-12-09T01:11:56.814Z",
+      "version": "1eeeda8de6238736",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75.lod2": {
+      "updatedAt": "2026-12-09T01:11:57.828Z",
+      "version": "a104bcf4d859f868",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-1-19-prinsengracht-646-650": {
+      "updatedAt": "2026-12-09T00:55:13.438Z",
+      "version": "cef3027d85202807",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-1-19-prinsengracht-646-650.lod1": {
+      "updatedAt": "2026-12-09T00:55:16.009Z",
+      "version": "a08398fdf1e3b976",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-1-19-prinsengracht-646-650.lod2": {
+      "updatedAt": "2026-12-09T00:55:16.235Z",
+      "version": "b00c23b732dc8372",
+      "dateSource": "asset-update"
     }
   }
 }

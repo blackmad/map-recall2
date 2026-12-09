@@ -1,0 +1,29 @@
+{
+ "id": "prinsengracht-676-696-noorderdwarsstraat-4-12",
+ "name": "Prinsengracht 676-696 & Noorderdwarsstraat 4-12",
+ "heightMetres": 17.5,
+ "bagYear": 1630,
+ "galleryView": {
+  "yawDeg": 13,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#654c44",
+  "red": "#7c4434",
+  "greyBrick": "#2e3033",
+  "stone": "#e5dfd2",
+  "concrete": "#8e9296",
+  "frame": "#efeae0",
+  "dark": "#202327",
+  "bronze": "#3e2c23",
+  "ochre": "#8e4a38",
+  "slate": "#414448",
+  "copper": "#4e7d6c",
+  "gold": "#d4a64a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012165037, 0363100012165038, 0363100012179158, 0363100012179159, 0363100012179160, 0363100012179162, 0363100012179163, 0363100012179200, 0363100012179201, 0363100012179198, 0363100012179196, 0363100012179199, 0363100012179197, 0363100012179206; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/prinsengracht-676-696-noorderdwarsstraat-4-12-brief.md & prinsengracht-676-696-noorderdwarsstraat-4-12-inventory.json.",
+ "attribution": {
+  "title": "Prinsengracht 676-696 & Noorderdwarsstraat 4-12",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

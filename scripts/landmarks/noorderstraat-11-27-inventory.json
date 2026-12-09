@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "noorderstraat-11-27",
+ "pand": "0363100012180082",
+ "brief": "scripts/landmarks/noorderstraat-11-27-brief.md",
+ "signature": [
+  "noorder13-17-weaver-cottages",
+  "noorder19-21-garage-base",
+  "noorder11-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 18.9,
+   "centre": [
+    4.892222,
+    52.3614805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01124",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder11-stoop",
+     "kind": "other",
+     "where": "Noorderstraat 11 south front",
+     "approxSizeM": [6.2, 12.8],
+     "plan": "modelled",
+     "how": "Brown brick 3-bay house with stone stoop, cornice and roof dormer",
+     "seenIn": "recording_2025-07-14_05-25-22_01124"
+    },
+    {
+     "id": "noorder13-17-weaver-cottages",
+     "kind": "other",
+     "where": "Noorderstraat 13-17 weaver row",
+     "approxSizeM": [12.6, 11.8],
+     "plan": "modelled",
+     "how": "Intimate brown brick weaver cottages with triple workshop ground portal, stepped/neck gables and loft shutters",
+     "seenIn": "recording_2025-07-14_05-25-22_01124"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 9,
+   "centre": [
+    4.892371,
+    52.3615015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01118",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "noorder19-21-garage-base",
+     "kind": "other",
+     "where": "Noorderstraat 19-27 east half",
+     "approxSizeM": [24.6, 17.0],
+     "plan": "modelled",
+     "how": "Dark charcoal garage and ground workshop base under brown and red-brown brick upper storeys with white cornices",
+     "seenIn": "recording_2025-07-14_05-25-22_01118"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 4.7,
+   "centre": [
+    4.892335,
+    52.3615785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 4.3,
+   "centre": [
+    4.892244,
+    52.36158
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01118",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
