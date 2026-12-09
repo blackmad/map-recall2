@@ -1,0 +1,30 @@
+{
+ "id": "roodenburgh-vespuccistraat-zuid",
+ "name": "Roodenburgh housing, Vespuccistraat 44-88 (even)",
+ "heightMetres": 16,
+ "bagYear": 1925,
+ "galleryView": {
+  "theta": -0.6,
+  "phi": 1.1
+ },
+ "surveyedSource": "3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden (CC0) of ordekaart object 14963 (Gemeente Amsterdam, https://maps.amsterdam.nl/open_geodata/, orde 1, J.R. Roodenburgh 1926; gemeentelijk monument 200064), Vespuccistraat 44-88 (even) (22 BAG panden), merged by block-complex-prepare.ts --complex --surface-pand --party=shell --foot-to-ground on the frame of all 45 panden of the row into scripts/landmarks/roodenburgh-vespuccistraat-zuid-footprints.json (native east/south metres); the street front read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed in scripts/landmarks/roodenburgh-vespuccistraat-zuid-brief.md and scripts/landmarks/roodenburgh-vespuccistraat-zuid-inventory.json.",
+ "materialOverrides": {
+  "brick": "#7a5546",
+  "greyBrick": "#5e4136",
+  "frame": "#e6e8e2",
+  "concrete": "#cfd0cb",
+  "stone": "#9aa5a0",
+  "green": "#263028",
+  "slate": "#4b4a48",
+  "glass": "#3b4448",
+  "dark": "#2a2826"
+ },
+ "attribution": {
+  "title": "Vespuccistraat housing (J.R. Roodenburgh, 1925-26, gemeentelijk monument 200064): Vespuccistraat 44-88 (even) (22 BAG panden)",
+  "author": "Map Recall",
+  "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): a four-storey red-brown brick row with a flat roof behind a toothed parapet, round-arched portieken under full-height ribbed brick strips, wide white-framed window groups, dark brick bands, two recessed stretches each between two five-storey stair towers with vent slits and a concrete canopy. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+ }
+}
