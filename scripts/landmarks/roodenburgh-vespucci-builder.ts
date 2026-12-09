@@ -129,7 +129,8 @@ function frameOf(l: Line): {a: P2; b: P2; offOf: (s: number) => number} {
 /** Openings of a zone, in s (converted to t by the caller). */
 function zoneWins(z: Zone, pcs: Piece[]): Win[] {
   const out: Win[] = [];
-  const group = (s: number, w = GROUP_W, cols = 4) => { for (const y of UP) out.push({s, w, y, o: GROUP(y[1] - y[0], cols)}); };
+  // a ribbon longer than a pand runs on across the pand seams (the north recess: one 8.4 m six-light ribbon per storey)
+  const group = (s: number, w = GROUP_W, cols = 4) => { for (const y of UP) out.push({s, w, y, o: GROUP(y[1] - y[0], cols), ...(w > 5 ? {across: true} : {})}); };
   switch (z.k) {
     case 'bay':
       for (const g of z.groups) { group(g); out.push({s: g, w: 2.4, y: G, o: GROUP(G[1] - G[0], 3)}); }

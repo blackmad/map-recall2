@@ -9875,14 +9875,14 @@
   }
  },
  "roodenburgh-vespuccistraat-noord": {
-  "sourceHash": "f962d4a383642d76",
+  "sourceHash": "98f48dacd8b6d637",
   "buildVersion": 2,
-  "bytes": 76604,
-  "triangles": 5101,
+  "bytes": 76528,
+  "triangles": 5086,
   "lod2": {
-   "sourceHash": "f962d4a383642d76",
+   "sourceHash": "98f48dacd8b6d637",
    "buildVersion": 6,
-   "bytes": 13464,
+   "bytes": 13516,
    "triangles": 600,
    "cap": 600
   }
