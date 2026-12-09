@@ -14375,6 +14375,101 @@
       "updatedAt": "2026-12-08T23:52:19.295Z",
       "version": "6ac407069eba3a49",
       "dateSource": "asset-update"
+    },
+    "achtergracht-21-43": {
+      "updatedAt": "2026-12-09T00:00:52.791Z",
+      "version": "5b4778229a451cee",
+      "dateSource": "asset-update"
+    },
+    "amstel-300-312-utrechtsedwarsstraat-148-154": {
+      "updatedAt": "2026-12-09T00:00:07.735Z",
+      "version": "09943b2b2e0c03c3",
+      "dateSource": "asset-update"
+    },
+    "frederiksplein-15-29": {
+      "updatedAt": "2026-12-09T00:00:52.662Z",
+      "version": "6142154f078c3e6b",
+      "dateSource": "asset-update"
+    },
+    "frederiksplein-33-achtergracht-3-19": {
+      "updatedAt": "2026-12-09T00:00:52.723Z",
+      "version": "d74650b572aed3f8",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-808b-840": {
+      "updatedAt": "2026-12-08T23:53:35.327Z",
+      "version": "07535197a47178fb",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-808b-840.lod1": {
+      "updatedAt": "2026-12-08T23:54:57.130Z",
+      "version": "d86a724a834d46dd",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-808b-840.lod2": {
+      "updatedAt": "2026-12-08T23:55:00.134Z",
+      "version": "1128a945b4cafe72",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-842-872-amstel-288": {
+      "updatedAt": "2026-12-08T23:46:57.386Z",
+      "version": "0a269ea517dfe0ff",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-842-872-amstel-288.lod1": {
+      "updatedAt": "2026-12-08T23:47:50.139Z",
+      "version": "b0143c2b27c4225d",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-842-872-amstel-288.lod2": {
+      "updatedAt": "2026-12-08T23:47:52.250Z",
+      "version": "b06c091ae6a74224",
+      "dateSource": "asset-update"
+    },
+    "utrechtsedwarsstraat-101-151": {
+      "updatedAt": "2026-12-08T23:54:39.213Z",
+      "version": "60631adc35336128",
+      "dateSource": "asset-update"
+    },
+    "utrechtsedwarsstraat-101-151.lod1": {
+      "updatedAt": "2026-12-08T23:54:57.603Z",
+      "version": "3299ccf6be69027b",
+      "dateSource": "asset-update"
+    },
+    "utrechtsedwarsstraat-101-151.lod2": {
+      "updatedAt": "2026-12-08T23:55:03.390Z",
+      "version": "1d3cd47d5b6105c6",
+      "dateSource": "asset-update"
+    },
+    "utrechtsedwarsstraat-126-140": {
+      "updatedAt": "2026-12-09T00:00:52.624Z",
+      "version": "adadf27fc8b07ea7",
+      "dateSource": "asset-update"
+    },
+    "utrechtsedwarsstraat-94-120": {
+      "updatedAt": "2026-12-09T00:00:07.468Z",
+      "version": "20b0a3e7b3c9b7cb",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-127-133-utrechtsedwarsstraat-71-91": {
+      "updatedAt": "2026-12-08T23:46:57.554Z",
+      "version": "c6a810ca1dbe889e",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-127-133-utrechtsedwarsstraat-71-91.lod1": {
+      "updatedAt": "2026-12-08T23:47:50.206Z",
+      "version": "d2fbbc05da9ee1ec",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-127-133-utrechtsedwarsstraat-71-91.lod2": {
+      "updatedAt": "2026-12-08T23:47:52.625Z",
+      "version": "6a1a8f931762cc15",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-137-149-frederiksplein-1-3": {
+      "updatedAt": "2026-12-09T00:00:52.506Z",
+      "version": "1319334649ae3362",
+      "dateSource": "asset-update"
     }
   }
 }

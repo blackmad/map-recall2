@@ -1,0 +1,27 @@
+{
+ "id": "amstel-300-312-utrechtsedwarsstraat-148-154",
+ "name": "Amstel 300-312 / Achtergracht 45-47",
+ "heightMetres": 19.3,
+ "bagYear": 1806,
+ "galleryView": {
+  "yawDeg": 73,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#694538",
+  "red": "#7b4032",
+  "greyBrick": "#35383d",
+  "stone": "#e3ddd0",
+  "concrete": "#9ea2a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#5c3329",
+  "ochre": "#c89b5d",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012183025, 0363100012171613, 0363100012183024, 0363100012183019, 0363100012183027, 0363100012183020, 0363100012183018, 0363100012182273, 0363100012182271, 0363100012182272, 0363100012181799; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/amstel-300-312-utrechtsedwarsstraat-148-154-brief.md & amstel-300-312-utrechtsedwarsstraat-148-154-inventory.json.",
+ "attribution": {
+  "title": "Amstel 300-312 / Achtergracht 45-47",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

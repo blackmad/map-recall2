@@ -512,6 +512,21 @@ const AG03_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
   glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
 };
 
+/** AH04 Utrechtsebuurt-Zuid North ensembles: Prinsengracht, Utrechtsestraat, Utrechtsedwarsstraat, Frederiksplein, Achtergracht, Amstel. */
+const AH04_NORTH_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#694538', why: 'warm brown canal and street brickwork'},
+  red: {slot: 'brick', measured: '#7b4032', why: 'warm red-brown brickwork'},
+  greyBrick: {slot: 'brick', measured: '#35383d', why: 'dark charcoal brick and painted masonry'},
+  stone: {slot: 'stucco', measured: '#e3ddd0', why: 'sandstone gables, stoops, portals, cornices and stuccoed fronts'},
+  concrete: {slot: 'stucco', measured: '#9ea2a6', why: 'grey stone souterrains, plinths and projecting bay frames'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'white multipane sashes, shopfront frames and cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage doors and shopfront framing'},
+  bronze: {slot: 'paint', measured: '#5c3329', why: 'walnut timber shopfronts, hoist beams and reddish-brown mullions'},
+  ochre: {slot: 'roofTile', measured: '#c89b5d', why: 'clay roof tiles and ochre carriage door timber'},
+  slate: {slot: 'bitumen', measured: '#3d4045', why: 'dark slate roofs and flat bitumen decks'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4294,6 +4309,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen' as const, measured: '#3d4045', why: 'dark slate and flat roof decks'},
     glass: {slot: 'glass' as const, why: 'multipane sashes and glazed shopfronts'},
   }])),
+  'prinsengracht-808b-840': AH04_NORTH_TAGS,
+  'prinsengracht-842-872-amstel-288': AH04_NORTH_TAGS,
+  'utrechtsestraat-127-133-utrechtsedwarsstraat-71-91': AH04_NORTH_TAGS,
+  'utrechtsedwarsstraat-101-151': AH04_NORTH_TAGS,
+  'utrechtsestraat-137-149-frederiksplein-1-3': AH04_NORTH_TAGS,
+  'utrechtsedwarsstraat-94-120': AH04_NORTH_TAGS,
+  'utrechtsedwarsstraat-126-140': AH04_NORTH_TAGS,
+  'frederiksplein-15-29': AH04_NORTH_TAGS,
+  'frederiksplein-33-achtergracht-3-19': AH04_NORTH_TAGS,
+  'achtergracht-21-43': AH04_NORTH_TAGS,
+  'amstel-300-312-utrechtsedwarsstraat-148-154': AH04_NORTH_TAGS,
 };
 
 /**

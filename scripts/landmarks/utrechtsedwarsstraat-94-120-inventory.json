@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsedwarsstraat-94-120",
+ "pand": "0363100012182341",
+ "brief": "scripts/landmarks/utrechtsedwarsstraat-94-120-brief.md",
+ "signature": [
+  "ud94-100-terrace-row",
+  "ud102-red-balcony-stack",
+  "ud106-bell-gable-stoop",
+  "ud120-stair-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 23.1,
+   "centre": [
+    4.900056,
+    52.3616155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00016",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud94-100-terrace-row",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 94-100",
+     "plan": "modelled",
+     "how": "1992 brown-plinth and stone-faced apartment terrace with 6 regular bays, overhanging steel cornice, and roof dormers",
+     "approxSizeM": [
+      17.7,
+      10.5
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00017"
+    },
+    {
+     "id": "ud102-red-balcony-stack",
+     "kind": "balcony-ironwork",
+     "where": "Utrechtsedwarsstraat 102-104",
+     "plan": "modelled",
+     "how": "Red-brick #102 (G212059) with 3-tier central balcony stack flanked by sidelights, plus #104 deep bracketed white cornice and hoist",
+     "approxSizeM": [
+      9.4,
+      13.1
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00013"
+    },
+    {
+     "id": "ud106-bell-gable-stoop",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 106-116",
+     "plan": "modelled",
+     "how": "Sandstone bell-gable RM 5814 (#106) and RM 5815 (#108) with raised stone stoops, spout gable #112, and 4-storey houses #110-#116 with cornices",
+     "approxSizeM": [
+      29.4,
+      13.7
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00010"
+    },
+    {
+     "id": "ud120-stair-tower",
+     "kind": "window-shape",
+     "where": "Utrechtsedwarsstraat 118-120",
+     "plan": "modelled",
+     "how": "Low 2-storey RM 5817 (#118) beside 4-storey brown-brick #120 with central stepped stairwell windows and wide flanking sashes",
+     "approxSizeM": [
+      12.5,
+      15
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_00006"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 12,
+   "centre": [
+    4.900245,
+    52.3615945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00010",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 8.3,
+   "centre": [
+    4.8999975,
+    52.361507
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-164",
+   "bearing": 164,
+   "lengthM": 5.5,
+   "centre": [
+    4.9001584,
+    52.361537
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 4.9,
+   "centre": [
+    4.900238,
+    52.3615365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 4.5,
+   "centre": [
+    4.9000914,
+    52.361517
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

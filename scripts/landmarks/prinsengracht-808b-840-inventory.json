@@ -1,0 +1,139 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-808b-840",
+ "pand": "0363100012182663",
+ "brief": "scripts/landmarks/prinsengracht-808b-840-brief.md",
+ "signature": [
+  "p836-840-neck-gables",
+  "p814-loggia-apartments",
+  "p808b-prinsenhof-stoop",
+  "u123-zwartjes-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-257",
+   "bearing": 257,
+   "lengthM": 16.8,
+   "centre": [
+    4.8991696,
+    52.3618047
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01409",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "u123-zwartjes-shopfront",
+     "kind": "colonnade",
+     "where": "Utrechtsestraat 123-125 west facade (p0 wrap)",
+     "plan": "modelled",
+     "how": "Dark walnut/charcoal 2-storey Art Nouveau arched shopfront showcase with curved 1st-floor triple sash, iron balcony, and brown brick upper storeys with cornice",
+     "approxSizeM": [16.3, 15.9],
+     "seenIn": "recording_2025-07-14_06-43-08_01409"
+    }
+   ]
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 14.9,
+   "centre": [
+    4.8995209,
+    52.3619398
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01393",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p814-826-courtyard-return",
+     "kind": "other",
+     "where": "east courtyard wall and rear wing",
+     "plan": "simplified",
+     "how": "Warm brown brick courtyard elevation with regular 2-pane sash grid where unblocked",
+     "approxSizeM": [14.9, 14.5],
+     "seenIn": "recording_2025-06-16_06-42-40_01393"
+    }
+   ]
+  },
+  {
+   "tag": "w03-75",
+   "bearing": 75,
+   "lengthM": 14.1,
+   "centre": [
+    4.8995896,
+    52.3618163
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00017",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-343",
+   "bearing": 343,
+   "lengthM": 6.8,
+   "centre": [
+    4.8994448,
+    52.3619952
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01388",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p808b-prinsenhof-stoop",
+     "kind": "other",
+     "where": "Prinsengracht 808B-812 north canal facade",
+     "plan": "modelled",
+     "how": "Dark charcoal 3-storey upper facade over cream stone ground base with raised stone stoop and handrail, bracketed white cornice",
+     "approxSizeM": [6.8, 15.4],
+     "seenIn": "recording_2025-06-16_06-42-40_01388"
+    },
+    {
+     "id": "p814-loggia-apartments",
+     "kind": "window-shape",
+     "where": "Prinsengracht 814 north canal facade",
+     "plan": "modelled",
+     "how": "1989 pale stone-grey apartment facade with vertical recessed loggia bay and full-height glazing flanking it, topped by deep projecting cornice",
+     "approxSizeM": [7.3, 17.3],
+     "seenIn": "recording_2025-06-16_06-42-40_01389"
+    },
+    {
+     "id": "p836-840-neck-gables",
+     "kind": "crest",
+     "where": "Prinsengracht 816-840 canal row",
+     "plan": "modelled",
+     "how": "Trio of 18th-c. brown brick neck gables (#836-#840) with sandstone scroll cheeks, hoist beams and raised stoops, #830 1984 twin brick houses with loggia plinth, #820-#826 bracketed cornices and speklagen neck gable",
+     "approxSizeM": [52.0, 18.4],
+     "seenIn": "recording_2025-06-16_06-42-40_01401"
+    }
+   ]
+  },
+  {
+   "tag": "w05-167",
+   "bearing": 167,
+   "lengthM": 4.7,
+   "centre": [
+    4.8993929,
+    52.3617739
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00024",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

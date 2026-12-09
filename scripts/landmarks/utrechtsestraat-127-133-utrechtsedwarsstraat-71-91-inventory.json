@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-127-133-utrechtsedwarsstraat-71-91",
+ "pand": "0363100012182665",
+ "brief": "scripts/landmarks/utrechtsestraat-127-133-utrechtsedwarsstraat-71-91-brief.md",
+ "signature": [
+  "u127-speklagen-gable",
+  "u129-133-shopfront-row",
+  "ud81-canted-oriel",
+  "ud89-bell-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 20.1,
+   "centre": [4.8993965, 52.36162],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00025",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud81-canted-oriel",
+     "kind": "window-shape",
+     "where": "Utrechtsedwarsstraat 71-81",
+     "plan": "modelled",
+     "how": "Brown brick corner #71 with white shopfront and cornice, red-brick #75 with projecting balcony stack, and 1990 #81 with projecting glazed bay window and balconies",
+     "approxSizeM": [34.3, 15.3],
+     "seenIn": "recording_2025-07-14_07-34-51_00022"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 18.7,
+   "centre": [4.899634, 52.3616185],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001664_pano_0000_002552",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud89-bell-gable",
+     "kind": "crest",
+     "where": "Utrechtsedwarsstraat 85-91",
+     "plan": "modelled",
+     "how": "Brown brick #85 over dark restaurant shopfront, red-brick spout gable #87, pale stone-brick RM 5804 bell gable #89 with hoist beam and stoop, and red-brick #91",
+     "approxSizeM": [18.9, 13.3],
+     "seenIn": "recording_2025-07-14_07-34-51_00018"
+    }
+   ]
+  },
+  {
+   "tag": "w03-257",
+   "bearing": 257,
+   "lengthM": 15.8,
+   "centre": [4.8992285, 52.361664],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01411",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "u127-speklagen-gable",
+     "kind": "crest",
+     "where": "Utrechtsestraat 127",
+     "plan": "modelled",
+     "how": "Red-brown brick 2-bay house with stone speklagen courses, arched 1st-floor sash frames, dark shopfront and pedimented gable crest",
+     "approxSizeM": [4.1, 14.8],
+     "seenIn": "recording_2025-07-14_06-43-08_01411"
+    },
+    {
+     "id": "u129-133-shopfront-row",
+     "kind": "other",
+     "where": "Utrechtsestraat 129-133 and corner #71",
+     "plan": "modelled",
+     "how": "Charcoal #129 with white cornice & dormer, white-plastered #131, warm brown brick #133 and RM 5832 corner house #71 over continuous ground shopfronts",
+     "approxSizeM": [17.0, 16.0],
+     "seenIn": "recording_2025-07-14_06-43-08_01411"
+    }
+   ]
+  },
+  {
+   "tag": "w04-73",
+   "bearing": 73,
+   "lengthM": 14.1,
+   "centre": [4.899735, 52.3617045],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00016",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-344",
+   "bearing": 344,
+   "lengthM": 5.9,
+   "centre": [4.8996635, 52.3617575],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01389",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

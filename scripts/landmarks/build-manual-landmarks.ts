@@ -891,6 +891,17 @@ import {buildFalckstraat3753Utrechtsedwarsstraat1028} from './falckstraat-37-53-
 import {buildUtrechtsedwarsstraat3268} from './utrechtsedwarsstraat-32-68-builder';
 import {buildFrederiksplein1032} from './frederiksplein-10-32-builder';
 import {buildFrederiksplein28Utrechtsestraat124140} from './frederiksplein-2-8-utrechtsestraat-124-140-builder';
+import {buildPrinsengracht808b840} from './prinsengracht-808b-840-builder';
+import {buildPrinsengracht842872Amstel288} from './prinsengracht-842-872-amstel-288-builder';
+import {buildUtrechtsestraat127133Utrechtsedwarsstraat7191} from './utrechtsestraat-127-133-utrechtsedwarsstraat-71-91-builder';
+import {buildUtrechtsedwarsstraat101151} from './utrechtsedwarsstraat-101-151-builder';
+import {buildUtrechtsestraat137149Frederiksplein13} from './utrechtsestraat-137-149-frederiksplein-1-3-builder';
+import {buildUtrechtsedwarsstraat94120} from './utrechtsedwarsstraat-94-120-builder';
+import {buildUtrechtsedwarsstraat126140} from './utrechtsedwarsstraat-126-140-builder';
+import {buildFrederiksplein1529} from './frederiksplein-15-29-builder';
+import {buildFrederiksplein33Achtergracht319} from './frederiksplein-33-achtergracht-3-19-builder';
+import {buildAchtergracht2143} from './achtergracht-21-43-builder';
+import {buildAmstel300312Utrechtsedwarsstraat148154} from './amstel-300-312-utrechtsedwarsstraat-148-154-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2054,6 +2065,17 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='utrechtsedwarsstraat-32-68')buildUtrechtsedwarsstraat3268(w,d,helpers);
     else if(id==='frederiksplein-10-32')buildFrederiksplein1032(w,d,helpers);
     else if(id==='frederiksplein-2-8-utrechtsestraat-124-140')buildFrederiksplein28Utrechtsestraat124140(w,d,helpers);
+    else if(id==='prinsengracht-808b-840')buildPrinsengracht808b840(w,d,helpers);
+    else if(id==='prinsengracht-842-872-amstel-288')buildPrinsengracht842872Amstel288(w,d,helpers);
+    else if(id==='utrechtsestraat-127-133-utrechtsedwarsstraat-71-91')buildUtrechtsestraat127133Utrechtsedwarsstraat7191(w,d,helpers);
+    else if(id==='utrechtsedwarsstraat-101-151')buildUtrechtsedwarsstraat101151(w,d,helpers);
+    else if(id==='utrechtsestraat-137-149-frederiksplein-1-3')buildUtrechtsestraat137149Frederiksplein13(w,d,helpers);
+    else if(id==='utrechtsedwarsstraat-94-120')buildUtrechtsedwarsstraat94120(w,d,helpers);
+    else if(id==='utrechtsedwarsstraat-126-140')buildUtrechtsedwarsstraat126140(w,d,helpers);
+    else if(id==='frederiksplein-15-29')buildFrederiksplein1529(w,d,helpers);
+    else if(id==='frederiksplein-33-achtergracht-3-19')buildFrederiksplein33Achtergracht319(w,d,helpers);
+    else if(id==='achtergracht-21-43')buildAchtergracht2143(w,d,helpers);
+    else if(id==='amstel-300-312-utrechtsedwarsstraat-148-154')buildAmstel300312Utrechtsedwarsstraat148154(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

@@ -1,0 +1,27 @@
+{
+ "id": "utrechtsestraat-137-149-frederiksplein-1-3",
+ "name": "Utrechtsestraat 137-149 / Frederiksplein 1-3",
+ "heightMetres": 18.3,
+ "bagYear": 1764,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "materialOverrides": {
+  "brick": "#694538",
+  "red": "#7b4032",
+  "greyBrick": "#35383d",
+  "stone": "#e3ddd0",
+  "concrete": "#9ea2a6",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#5c3329",
+  "ochre": "#c89b5d",
+  "slate": "#3d4045"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182864, 0363100012182675, 0363100012171861, 0363100012171782, 0363100012182334, 0363100012178161, 0363100012171779, 0363100012182676, 0363100012182677, 0363100012182672, 0363100012182673, 0363100012182674; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/utrechtsestraat-137-149-frederiksplein-1-3-brief.md & utrechtsestraat-137-149-frederiksplein-1-3-inventory.json.",
+ "attribution": {
+  "title": "Utrechtsestraat 137-149 / Frederiksplein 1-3",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

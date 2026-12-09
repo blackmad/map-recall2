@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "frederiksplein-33-achtergracht-3-19",
+ "pand": "0363100012171865",
+ "brief": "scripts/landmarks/frederiksplein-33-achtergracht-3-19-brief.md",
+ "signature": [
+  "f33-red-oriel",
+  "a1-3-charcoal-awnings",
+  "a5-15-neck-gable-row",
+  "a17-19-twin-oriels-terrace"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 34.7,
+   "centre": [
+    4.9012695,
+    52.3614445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01533",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "f33-red-oriel",
+     "kind": "window-shape",
+     "where": "Frederiksplein 33",
+     "plan": "modelled",
+     "how": "Red-brick corner house with 1st-floor projecting box oriel and curved top coping",
+     "approxSizeM": [
+      4.2,
+      9.8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01528"
+    },
+    {
+     "id": "a1-3-charcoal-awnings",
+     "kind": "canopy",
+     "where": "Achtergracht 1-3",
+     "plan": "modelled",
+     "how": "Dark-charcoal De Munck canal houses with raised stoops, central projecting balcony on #1, red awnings, and sandstone neck gable RM 130 (#3)",
+     "approxSizeM": [
+      9.2,
+      14.1
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01526"
+    },
+    {
+     "id": "a5-15-neck-gable-row",
+     "kind": "crest",
+     "where": "Achtergracht 5-15",
+     "plan": "modelled",
+     "how": "Six 18th-c. monument canal houses (RM 131-136) in brown brick with raised stone stoops, sandstone portals, and sculpted neck gables",
+     "approxSizeM": [
+      32.9,
+      16.2
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01529"
+    },
+    {
+     "id": "a17-19-twin-oriels-terrace",
+     "kind": "window-shape",
+     "where": "Achtergracht 17-19",
+     "plan": "modelled",
+     "how": "1911 G201001 double house with cream-stone loggia ground, full-width 1st-floor terrace balcony, twin 2-storey projecting bay towers, and deep eaves",
+     "approxSizeM": [
+      11.5,
+      15.8
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01535"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 22.4,
+   "centre": [
+    4.9009775,
+    52.361493
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track03_Sphere_00036",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 16.5,
+   "centre": [
+    4.9010905,
+    52.3616035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00007",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-72",
+   "bearing": 72,
+   "lengthM": 9.8,
+   "centre": [
+    4.9011055,
+    52.361575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01537",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 5.9,
+   "centre": [
+    4.9011855,
+    52.361698
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00001",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

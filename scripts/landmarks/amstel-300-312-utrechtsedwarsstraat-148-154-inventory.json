@@ -1,0 +1,156 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-300-312-utrechtsedwarsstraat-148-154",
+ "pand": "0363100012183025",
+ "brief": "scripts/landmarks/amstel-300-312-utrechtsedwarsstraat-148-154-brief.md",
+ "signature": [
+  "am300-306-balcony-wings",
+  "am310-312-charcoal-palazzo-neck",
+  "a45-47-corner-gable-balconies",
+  "ud148-154-curved-balcony-terrace"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 41.6,
+   "centre": [
+    4.9019905,
+    52.3619865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01775",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ud148-154-curved-balcony-terrace",
+     "kind": "balcony-ironwork",
+     "where": "Utrechtsedwarsstraat 148-168",
+     "plan": "modelled",
+     "how": "Cream-plaster corner apartment blocks #168/Amstel 306 with stacked projecting balcony shafts beside twin brown-brick corniced houses #152-#154 and low RM 5818 (#150) with red doors",
+     "approxSizeM": [
+      50.3,
+      16.4
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01773"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 20.1,
+   "centre": [
+    4.9018946,
+    52.3618505
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003045_pano_0001_000042",
+   "capturedAt": "2023-04-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 18.1,
+   "centre": [
+    4.902319,
+    52.361964
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01750",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "am300-306-balcony-wings",
+     "kind": "balcony-ironwork",
+     "where": "Amstel 300-308",
+     "plan": "modelled",
+     "how": "White-plaster corner wing Amstel 300 with 4 cantilevered balconies, brick canal house #300A with stoop, charcoal #306 with double stone balconies, and brown-brick #308",
+     "approxSizeM": [
+      24.2,
+      16.4
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01750"
+    },
+    {
+     "id": "am310-312-charcoal-palazzo-neck",
+     "kind": "crest",
+     "where": "Amstel 310-312 / Achtergracht 47 corner",
+     "plan": "modelled",
+     "how": "Charcoal sandstone neck gable RM 254 (#310) beside broad dark-charcoal #312 with central stoop, rusticated arch keystones, and red-brick pilastered G205057 corner",
+     "approxSizeM": [
+      18.2,
+      18.5
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01755"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 15.3,
+   "centre": [
+    4.902249,
+    52.361865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01756",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "a45-47-corner-gable-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Achtergracht 45-47",
+     "plan": "modelled",
+     "how": "Brown-brick #45 with white keystone lintels and bracketed cornice beside G205057 (#47) with 3-tier central projecting balconies, striped window awnings, and peaked gable wing",
+     "approxSizeM": [
+      17.3,
+      19.3
+     ],
+     "seenIn": "recording_2025-07-14_06-43-08_01553"
+    }
+   ]
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 12.6,
+   "centre": [
+    4.9017265,
+    52.361877
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01784",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 5.9,
+   "centre": [
+    4.902092,
+    52.361854
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01547",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
