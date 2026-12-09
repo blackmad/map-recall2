@@ -10142,5 +10142,18 @@
    "bytes": 19608,
    "triangles": 826
   }
+ },
+ "keizersgracht-208-216": {
+  "sourceHash": "1970fb2e8c27f6d2",
+  "buildVersion": 2,
+  "bytes": 54188,
+  "triangles": 2486,
+  "lod2": {
+   "sourceHash": "1970fb2e8c27f6d2",
+   "buildVersion": 6,
+   "bytes": 14700,
+   "triangles": 419,
+   "cap": 420
+  }
  }
 }
