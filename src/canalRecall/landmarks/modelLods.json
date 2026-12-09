@@ -9551,15 +9551,15 @@
   }
  },
  "nieuwe-herengracht-93-143": {
-  "sourceHash": "eac49ab329cf1cfc",
+  "sourceHash": "dac7d3a8b2d58cac",
   "buildVersion": 2,
-  "bytes": 64740,
-  "triangles": 3055,
+  "bytes": 64676,
+  "triangles": 3061,
   "lod2": {
-   "sourceHash": "eac49ab329cf1cfc",
+   "sourceHash": "dac7d3a8b2d58cac",
    "buildVersion": 6,
-   "bytes": 18728,
-   "triangles": 600,
+   "bytes": 18768,
+   "triangles": 599,
    "cap": 600
   }
  },

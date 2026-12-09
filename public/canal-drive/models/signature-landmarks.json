@@ -253547,8 +253547,6 @@
           ]
         ]
       },
-      "status": "held",
-      "heldReason": "Held 2026-12-09 at the user's request, pending photo re-review: Centrum ensemble published without panorama sheets or in-game frames; gallery shows blank walls where houses have windows, rule-placed kit parts (gable bars, blank bay panels, floating slabs, cross ornament) and jumbled 3DBAG roofs. Re-review against rectified panoramas before un-holding.",
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -253557,7 +253555,7 @@
           -30.735797882080078
         ],
         "max": [
-          29.213478088378906,
+          28.85187339782715,
           23.841999053955078,
           38.59420394897461
         ]
@@ -253575,11 +253573,11 @@
       "extent": {
         "widthMetres": 69.33000183105469,
         "heightMetres": 23.841999077796935,
-        "depthMetres": 68.12449645996094,
-        "depthCoverage": 1.0092517994068286
+        "depthMetres": 67.76289176940918,
+        "depthCoverage": 1.003894692880136
       },
       "triangles": 8015,
-      "bytes": 126688,
+      "bytes": 126660,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "eac49ab329cf1cfc",
@@ -253593,8 +253591,7 @@
         "bytes": 18728,
         "triangles": 600,
         "cap": 600
-      },
-      "held": true
+      }
     },
     "nieuwe-herengracht-181-235": {
       "id": "nieuwe-herengracht-181-235",

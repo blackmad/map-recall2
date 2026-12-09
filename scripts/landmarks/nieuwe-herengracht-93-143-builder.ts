@@ -139,7 +139,7 @@ export function buildNieuweHerengracht93143(_w: number, _d: number, b: BuildingT
       dormer(t, F, 3.9, 1.6, 12.7, 14.3, 0.9);
       // the five-bay house: cornice, two pedimented dormers on the slope behind it
       cornice(t, F.f, 8.11, 23.1, 13.6, {h: 0.8, proj: 0.5, col: C.stone});
-      for (const s of [12.7, 18.5]) dormer(t, F, s, 1.6, 14.4, 16.4, 1.2);
+      for (const s of [12.7, 18.5]) dormer(t, F, s, 1.6, 15.3, 17.1, 0.5);
       // the erker on consoles over the middle bay, the attic's crest
       const e = 33.1;
       for (const side of [-1, 1]) slab(t, F.f, e + side * 1.35, 4.3, 0.3, 0.6, 0.55, C.stone, 0);
@@ -162,10 +162,10 @@ export function buildNieuweHerengracht93143(_w: number, _d: number, b: BuildingT
       slab(t, F.f, 52.15, 0, 2.6, 1.45, 1.4, C.stone, -0.1);
       cornice(t, F.f, 45.99, 57.9, 17.6, {h: 0.75, proj: 0.45, col: C.cream});
       for (const s of [49.4, 53.3]) slab(t, F.f, s, 17.0, 1.2, 3.1, 0.8, C.cream, -1.6);
-      // the twin fronts: cornices, white attics with Louis XV crests, the shared stoop
+      // the twin fronts: cornices, white attics with Louis XV crests, the stoop of the left door (the right door's basement door stays clear)
       cornice(t, F.f, 57.9, 67.87, 16.2, {h: 0.45, proj: 0.35, col: C.stone});
       for (const ax of [60.4, 65.39]) poly(t, F.f, ax, 18.1, crest(4.2, 2.1), 0.35, C.stone, -0.35);
-      slab(t, F.f, 63.0, 0, 9.2, 1.9, 1.2, C.stone, -0.1);
+      slab(t, F.f, 58.85, 0, 1.5, 2.25, 1.2, C.stone, -0.1);
     },
   };
 
