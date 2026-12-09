@@ -1,5 +1,5 @@
 {
-  "toolchain": "e732a4a1bd1279d06b64dcb289a61290c6a320c67c2195bbdeba037ad25332f0",
+  "toolchain": "89fc44abb8b798cf5c055bc72e0abaeea26827516daea37257abd54cfac43e3c",
   "models": {
     "abn-amro-hoofdkantoor": "0de8a3edc01683c719ba8cd47194cd4d39a5b3772ef7acf4c69d5d71a2a2ebc7",
     "academie-theater-dans": "f1f244a8a021de6bc5ab158ed16bf4c0550ec4838fa024589b1fb79ec5de01bb",
@@ -88,6 +88,7 @@
     "breitner-tower": "dfc987e5d3c678b765e3b1f04edd63fd259c9a106cf2bf2195b80d3effc42a45",
     "broekmans-koningsplein": "8d185ec7b4b29ff2b80f2e28a96049574f4c5f53d246a4ec4d87861f112f8c92",
     "brouwerij-het-ij": "31e3f6c009d80862d236ff8d155d1dcce9de3c12f9b17ef4d0446282b0ff8570",
+    "brouwersgracht-122-134": "88ce4d6ba89dea46620924dfba7904bd55cf52cd7c58a96687449ab7b11a737d",
     "brouwersgracht-158-160": "9017b780aac0e5752b8b2b56cefc007a39e34c0560f03a9eb2327b1af6106960",
     "buiksloterkerk": "e85ad389bc7007f7c9d23b293a1c4f9b3bda0b8e2f5772c78804fcfaeef0f69d",
     "bulldog-first": "e7747fa0a7e97d365d2bd5b8aedc1a775977239ae0c7fb3c130dd8d3f32e4d3c",

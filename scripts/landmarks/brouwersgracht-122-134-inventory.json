@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "brouwersgracht-122-134",
+ "pand": "0363100012168272",
+ "brief": "scripts/landmarks/brouwersgracht-122-134-brief.md",
+ "signature": [
+  "b124-neck-gable",
+  "b126-neck-gable",
+  "b122-raised-cornice-vase",
+  "b130-risaliet"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 34.4,
+   "centre": [
+    4.8893895,
+    52.38025
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003013_pano_0009_000107",
+   "capturedAt": "2023-03-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "b122-raised-cornice-vase",
+     "kind": "crest",
+     "where": "Brouwersgracht 122: carved white frieze between end consoles, the raised middle cornice with its vase (register 783: in het midden verhoogde lijst met siervaas)",
+     "approxSizeM": [
+      5.4,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003013_pano_0009_000102",
+     "how": "frieze band, cornice, end console blocks, the raised middle as a concave-shouldered white solid with a plinth and a stepped vase; the carving itself not drawn"
+    },
+    {
+     "id": "b124-neck-gable",
+     "kind": "other",
+     "where": "Brouwersgracht 124: neck gable with split claw pieces and a palmette in the crown (register 784)",
+     "approxSizeM": [
+      5.0,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0012_000014",
+     "how": "neck-gable kit: white claws from the party lines, brick neck, segmental crown, a white block for the palmette, the hoist window and beam"
+    },
+    {
+     "id": "b126-neck-gable",
+     "kind": "other",
+     "where": "Brouwersgracht 126: neck gable with garlands (siertrossen) and a shell in the fronton (register 785), two oculi beside the gable window",
+     "approxSizeM": [
+      3.4,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003013_pano_0009_000105",
+     "how": "neck-gable kit with narrow claws standing for the garlands up the neck sides, segmental crown with a white block for the shell, white-ringed oculi"
+    },
+    {
+     "id": "b126-pui",
+     "kind": "other",
+     "where": "Brouwersgracht 126: white pui with an arched door and a wide arched carriage opening, the three-light window band over it",
+     "approxSizeM": [
+      5.0,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003013_pano_0009_000105",
+     "how": "stone wall band with a cornice, segment-headed door and carriage opening with transom, three white-framed lights"
+    },
+    {
+     "id": "b130-risaliet",
+     "kind": "other",
+     "where": "Brouwersgracht 130-134 (gemeentelijk monument 200618): rusticated middle risaliet with garlands over the entrance, garage doors under white fascias either side",
+     "approxSizeM": [
+      11.3,
+      12.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003013_pano_0009_000107",
+     "how": "cream pilaster strips with capitals, a garland band over the door, white fascias without the shop lettering, dark panelled garage doors"
+    },
+    {
+     "id": "b130-windows",
+     "kind": "window-shape",
+     "where": "Brouwersgracht 130-134: white T-windows with hoods on the first floor, sashes with keystones on the second, the white entablature and the roof storey's window band",
+     "approxSizeM": [
+      11.3,
+      10.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003013_pano_0009_000107",
+     "how": "measured openings with transoms, hood and sill slabs, keystones, entablature bands, the attic band of white-framed windows"
+    },
+    {
+     "id": "b128-cornice",
+     "kind": "other",
+     "where": "Brouwersgracht 128: segment-headed sashes in dark frames, white door case over a stoop, a deep white cornice with a hoist beam",
+     "approxSizeM": [
+      6.3,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003013_pano_0009_000106",
+     "how": "segmental-head openings, door case pilasters and head, stoop block, frieze and cornice bands, beam"
+    },
+    {
+     "id": "b122-b124-stoops",
+     "kind": "other",
+     "where": "Brouwersgracht 122, 124, 128: doors in white door cases over stone stoops",
+     "approxSizeM": [
+      2.0,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003013_pano_0009_000102",
+     "how": "stoop blocks and door-case pilasters; the railings not drawn"
+    },
+    {
+     "id": "b122-shutters",
+     "kind": "other",
+     "where": "Brouwersgracht 122: dark shutters open beside the second-floor middle window",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003013_pano_0009_000102",
+     "how": "two thin dark leaves"
+    },
+    {
+     "id": "gang-door",
+     "kind": "other",
+     "where": "the 0.95 m gang between 126 and 124 (no BAG pand): brick front to about 10 m under a small white gable, white-framed door with a six-pane light over it",
+     "approxSizeM": [
+      0.95,
+      10.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0012_000014",
+     "how": "brick block set 5 cm behind the row line, white triangle, door and light as framed dark panels"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 783, 784, 785",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/783",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeentelijk monument 200618",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/45d7de67-146a-4e3d-88a7-50bdaa83d679?_format=json",
+   "licence": "CC0"
+  }
+ ]
+}
