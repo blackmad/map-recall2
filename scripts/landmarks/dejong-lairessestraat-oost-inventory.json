@@ -1,0 +1,372 @@
+{
+ "schemaVersion": 1,
+ "id": "dejong-lairessestraat-oost",
+ "pand": "0363100012122278",
+ "brief": "scripts/landmarks/dejong-lairessestraat-oost-brief.md",
+ "signature": [
+  "portals-w02-159",
+  "loweaves-w02-159",
+  "oriel-w02-159",
+  "stair-w01-159",
+  "band-w01-159",
+  "dormers-w02-159",
+  "oriels-teast",
+  "pairs-teast"
+ ],
+ "walls": [
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 38.2,
+   "centre": [
+    4.867687,
+    52.3526805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01159",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-w01-159",
+     "kind": "other",
+     "where": "double curved brick stair on every second party line up to an iron-railed landing before a door pair",
+     "approxSizeM": [
+      8.0,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01159",
+     "how": "dressHouse: eight stepped brick blocks per flight, a brick landing slab; the curve of the flights is drawn straight"
+    },
+    {
+     "id": "railing-w01-159",
+     "kind": "balcony-ironwork",
+     "where": "black iron railing along the landing and down the flights, curled ends",
+     "approxSizeM": [
+      4.0,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01159",
+     "how": "dressHouse: top rail and bars every 0.38 m; the curls are not drawn"
+    },
+    {
+     "id": "doors-w01-159",
+     "kind": "other",
+     "where": "door pair under transom lights either side of a round brick column with a white cap under the band course",
+     "approxSizeM": [
+      3.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01159",
+     "how": "houseWins + dressHouse: two doors 0.95 m set 0.3 m in, transoms, a brick column and white cap"
+    },
+    {
+     "id": "basement-w01-159",
+     "kind": "window-shape",
+     "where": "basement door pair under the landing with oval lights either side",
+     "approxSizeM": [
+      2.6,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01159",
+     "how": "houseWins: doors 0.85 m and small square lights at the ovals"
+    },
+    {
+     "id": "band-w01-159",
+     "kind": "other",
+     "where": "white band course over the bel-etage, toothed brick course and white ledge under a cream attic band of four lights per house, white eaves",
+     "approxSizeM": [
+      100,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01159",
+     "how": "Seg bands (cream 10.2-11.85), ledgeStrips, teeth every 0.32 m, the kit coping as eaves"
+    },
+    {
+     "id": "pairs-teast",
+     "kind": "window-shape",
+     "where": "window pairs split by a white pilaster rising over the lights under a brick fan, three storeys",
+     "approxSizeM": [
+      3.6,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01163",
+     "how": "towerWins + white pilaster slab; the brick fan above is not drawn"
+    },
+    {
+     "id": "canopy-teast",
+     "kind": "canopy",
+     "where": "white canopy slab over the ground storey of door groups and office windows, round brick piers, dark glazed plinth",
+     "approxSizeM": [
+      14,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01163",
+     "how": "dressTower slab, dark plinth band; the round piers are flat"
+    },
+    {
+     "id": "oriels-teast",
+     "kind": "window-shape",
+     "where": "white oriels with lozenge panels: one at the tower front's inner end, a canted one on the street corner flanked by toothed brick strips",
+     "approxSizeM": [
+      3.0,
+      10.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01168",
+     "how": "oriel() via cantedBayOn, white panels with a brick lozenge between the storey lights, toothed strips of brick slabs"
+    },
+    {
+     "id": "towerdormers-teast",
+     "kind": "other",
+     "where": "white pointed dormers on the tower roof",
+     "approxSizeM": [
+      1.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01163",
+     "how": "dressTower extruded pentagons"
+    }
+   ],
+   "note": "the east tower front (142-144) is not a brief wall; read from the aimed views recording_2025-07-15_08-32-06_01163 / _01168"
+  },
+  {
+   "tag": "w02-159",
+   "bearing": 159,
+   "lengthM": 15.2,
+   "centre": [
+    4.86726,
+    52.352579
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01153",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "portals-w02-159",
+     "kind": "window-shape",
+     "where": "two pairs of pointed portals with a cream-and-brick voussoir ring up short stairs between brick cheeks",
+     "approxSizeM": [
+      5.4,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01153",
+     "how": "Win.head pointed with ring.alt (cream/brick), 0.55 m porch depth, stepped stairs and cheeks"
+    },
+    {
+     "id": "loweaves-w02-159",
+     "kind": "other",
+     "where": "the centre houses 154-160 under eaves at 9.25 m and a steep pantile roof (3DBAG draws the eaves at 12.5 m)",
+     "approxSizeM": [
+      30,
+      9.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01153",
+     "how": "squareFrontTops to 9.25 m, surfaces split at t = +-15, gable cheeks at the steps"
+    },
+    {
+     "id": "dormers-w02-159",
+     "kind": "other",
+     "where": "white dormers with a pointed top on the steep centre roof",
+     "approxSizeM": [
+      1.4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01153",
+     "how": "dressHouse: extruded pentagon front, glazed"
+    },
+    {
+     "id": "oriel-w02-159",
+     "kind": "window-shape",
+     "where": "white corbelled oriel with lozenge (quatrefoil) panels at the step from the centre to the wing",
+     "approxSizeM": [
+      1.9,
+      6.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-15_08-32-06_01153",
+     "how": "oriel(): white box on a corbel, lights, white panels with a brick lozenge; the quatrefoil fretwork is a lozenge"
+    },
+    {
+     "id": "chimney-w02-159",
+     "kind": "other",
+     "where": "brick chimney stack on the axis party line",
+     "approxSizeM": [
+      0.8,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01153",
+     "how": "dressHouse chimney"
+    }
+   ]
+  },
+  {
+   "tag": "w03-70",
+   "bearing": 70,
+   "lengthM": 13.8,
+   "centre": [
+    4.8679125,
+    52.352801
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002119_pano_0000_002782",
+   "capturedAt": "2021-04-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "dufay-w03-70",
+     "kind": "canopy",
+     "where": "Dufaystraat 12 side: white canopy on round brick piers, green door with a diamond transom, three-light windows",
+     "approxSizeM": [
+      13.8,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002119_pano_0000_002782",
+     "how": "zoned tower rows with the canopy slab; piers flat, transom plain"
+    }
+   ],
+   "note": "the 2021 crop is a close-up of the ground storey; the upper storeys from the aimed view recording_2025-07-15_08-32-06_01168"
+  },
+  {
+   "tag": "w04-339",
+   "bearing": 339,
+   "lengthM": 10.2,
+   "centre": [
+    4.86721,
+    52.3527165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w05-339",
+   "bearing": 339,
+   "lengthM": 9.8,
+   "centre": [
+    4.867475,
+    52.352779
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w06-340",
+   "bearing": 340,
+   "lengthM": 9.7,
+   "centre": [
+    4.8677375,
+    52.3528405
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w07-340",
+   "bearing": 340,
+   "lengthM": 9.3,
+   "centre": [
+    4.867351,
+    52.3527355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w08-340",
+   "bearing": 340,
+   "lengthM": 9.2,
+   "centre": [
+    4.8676135,
+    52.3527975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  },
+  {
+   "tag": "w09-340",
+   "bearing": 340,
+   "lengthM": 4.7,
+   "centre": [
+    4.8678446,
+    52.3528515
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002119_pano_0000_002787",
+   "capturedAt": "2021-04-28",
+   "checked": true,
+   "items": [],
+   "note": "the crop at this obliquity shows the neighbouring houses, not the block's own front"
+  },
+  {
+   "tag": "w10-339",
+   "bearing": 339,
+   "lengthM": 4.6,
+   "centre": [
+    4.8671155,
+    52.3526805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden or court side, no panorama reaches it: the storey rows on an even pitch"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG addresses (verblijfsobjecten, nummeraanduidingen)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/",
+   "licence": "CC0"
+  },
+  {
+   "name": "Ordekaart (orde 1, object 10164)",
+   "url": "https://maps.amsterdam.nl/open_geodata/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Aimed panorama views (big-pano-around.mjs) of the corners and the step",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-15_08-32-06_01168/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

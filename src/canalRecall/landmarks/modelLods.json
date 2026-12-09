@@ -10066,5 +10066,31 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "dejong-lairessestraat-oost": {
+  "sourceHash": "1fb1ddfaa6d9e43e",
+  "buildVersion": 2,
+  "bytes": 73508,
+  "triangles": 3946,
+  "lod2": {
+   "sourceHash": "1fb1ddfaa6d9e43e",
+   "buildVersion": 6,
+   "bytes": 16672,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "dejong-lairessestraat-west": {
+  "sourceHash": "820833bda76c885a",
+  "buildVersion": 2,
+  "bytes": 75660,
+  "triangles": 4039,
+  "lod2": {
+   "sourceHash": "820833bda76c885a",
+   "buildVersion": 6,
+   "bytes": 17028,
+   "triangles": 596,
+   "cap": 600
+  }
  }
 }
