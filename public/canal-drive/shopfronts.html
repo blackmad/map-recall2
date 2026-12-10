@@ -4435,20 +4435,47 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       const dTop = isArched ? archSp : z1;
       const dRecess = (!isArched && gen.archMode === 3) ? -0.28 : -0.1;
       for (const jx of ((!isArched && gen.archMode === 1) ? [doorX0, doorX1] : (!isArched && gen.archMode === 2) ? [doorX1] : [doorX0])) {
-        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.08, dTop, (!isArched && gen.archMode === 3) ? 0.34 : 0.14), doorFrameMat);
+        // A tiled front keeps a glazed pilaster beside the door (Simon Meijssen), not a thin jamb.
+        const jamb = theme.tiledPiers ? new THREE.Mesh(new THREE.BoxGeometry(0.2, dTop, 0.12), pierMat) : new THREE.Mesh(new THREE.BoxGeometry(0.08, dTop, (!isArched && gen.archMode === 3) ? 0.34 : 0.14), doorFrameMat);
         jamb.position.set(jx, dTop / 2, (!isArched && gen.archMode === 3) ? -0.05 : 0.05); group.add(jamb);
       }
       const step = new THREE.Mesh(new THREE.BoxGeometry(doorW, 0.08, (!isArched && gen.archMode === 3) ? 0.44 : 0.28), new THREE.MeshLambertMaterial({ color: 0x62605c }));
       step.position.set(dx, 0.04, (!isArched && gen.archMode === 3) ? -0.04 : 0.04); group.add(step);
-      const doorLow = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, 0.82, 0.07), doorFrameMat);
-      doorLow.position.set(dx, 0.45, dRecess); group.add(doorLow);
-      if (dTop > 2.15) {
+      if (theme.tiledPiers) {
+        // Simon Meijssen's door: dark timber, glazed nearly to the floor, under a round-arched timber head, between
+        // the amber pilasters (panorama recording_2025-07-30_08-35-53_00865).
+        const timber = new THREE.MeshLambertMaterial({ color: 0x2e2018 });
+        const lw = doorW - 0.12, R = lw / 2, x0 = doorX0 + 0.1, cx = x0 + lw / 2;
+        const kick = new THREE.Mesh(new THREE.BoxGeometry(lw, 0.36, 0.07), timber); kick.position.set(cx, 0.26, dRecess); group.add(kick);
+        for (const sx of [x0 + 0.035, x0 + lw - 0.035]) {
+          const stile = new THREE.Mesh(new THREE.BoxGeometry(0.07, dTop - 0.08, 0.08), timber); stile.position.set(sx, 0.08 + (dTop - 0.08) / 2, dRecess); group.add(stile);
+        }
+        const head = new THREE.Shape();
+        head.moveTo(-R, 0); head.lineTo(-R, R + 0.06); head.lineTo(R, R + 0.06); head.lineTo(R, 0);
+        for (let i = 1; i < 24; i++) { const a = (i / 24) * Math.PI; head.lineTo(Math.cos(a) * (R - 0.05), Math.sin(a) * (R - 0.05)); }
+        head.closePath();
+        const headMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(head, { depth: 0.08, bevelEnabled: false }), timber);
+        // The head sits below the awning's valance (2.24 m) so the arch reads; timber fills above it to the pui head.
+        const headTop = Math.min(dTop, 2.2);
+        headMesh.position.set(cx, headTop - R - 0.06, dRecess - 0.04); group.add(headMesh);
+        if (dTop > headTop + 0.01) {
+          const over = new THREE.Mesh(new THREE.BoxGeometry(lw, dTop - headTop, 0.08), timber);
+          over.position.set(cx, headTop + (dTop - headTop) / 2, dRecess); group.add(over);
+        }
+        const lglass = new THREE.Mesh(new THREE.PlaneGeometry(lw - 0.14, dTop - 0.44), glassMat);
+        lglass.position.set(cx, 0.44 + (dTop - 0.44) / 2, dRecess - 0.005); group.add(lglass);
+      }
+      const doorLow = theme.tiledPiers ? null : new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, 0.82, 0.07), doorFrameMat);
+      if (doorLow) { doorLow.position.set(dx, 0.45, dRecess); group.add(doorLow); }
+      if (dTop > 2.15 && !theme.tiledPiers) {
         const doorTransom = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, 0.07, 0.08), doorFrameMat);
         doorTransom.position.set(dx, 2.18, dRecess); group.add(doorTransom);
       }
       const dGlassH = Math.max(0.75, dTop - 0.94);
-      const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(doorW - 0.16, dGlassH), glassMat);
-      doorGlass.position.set(dx, 0.88 + dGlassH / 2, dRecess + 0.01); group.add(doorGlass);
+      if (!theme.tiledPiers) {
+        const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(doorW - 0.16, dGlassH), glassMat);
+        doorGlass.position.set(dx, 0.88 + dGlassH / 2, dRecess + 0.01); group.add(doorGlass);
+      }
       const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.24, 8), new THREE.MeshLambertMaterial({ color: 0xd8b048 }));
       handle.position.set(doorX0 + 0.14, 1.04, dRecess + 0.06); group.add(handle);
       if (arch !== 'vacant' && arch !== 'redLight') {
