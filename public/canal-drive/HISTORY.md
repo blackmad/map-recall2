@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Chain boards: Zeeman, Vomar, Kwantum, Praxis take their photo colours (2026-12-10)
+
+David approved moving the shopfront gallery's photo-correct colours into the game's chain data. Done in
+`data/retail-ground/chain-overrides.json`: Zeeman yellow `#f4c818` / blue letters; Vomar `#d9262e` (the panorama
+readers' measured red, not the gallery's guess) with a white logo ink; Kwantum orange `#e86418` with a white logo ink;
+Praxis dark grey `#3a3e42` / yellow. Vomar previously went red only through `chainBoardFix`, which drops the logo;
+with the red in its table the fix no longer fires and the white script logo shows (`retailR2.test.ts` updated).
+Het Zwarte Fietsenplan stays white: the readers saw a white-painted pui with dark capitals in three 2025 panoramas,
+against one panorama behind the gallery's black. `build-chain-logos.ts --incremental` has drifted from the committed
+table (a full re-run would change dozens of chains' templates), so only the four entries were patched in
+`retailChains.gen.ts` and only their logo cells were packed (page 20); three unused cells the run also packed
+(goudwisselkantoor, boels, geldmaat, none of them in the table) were left out of the pack.
+
 ## Shopfront gallery cards: Simon Meijssen's art deco, drawn logos back, logo-background fix (2026-12-10)
 
 - David: "Simon Meijssen is missing the art-deco vibe", and review antigravity's 2026-12-08 storefront work. Cause: the gallery's 3D card renderer (shopfronts.html `makeCleanFascia`) kept a hand-made `preferCrispText` list that replaced a chain's drawn wordmark with plain system-ui text, and Simon Meijssen's drawn tile-frieze wordmark (after city panorama recording_2025-07-30_08-35-53_00865) was on it; the card also ignored the chain data's `frame` and `awning`.
