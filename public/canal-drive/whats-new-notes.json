@@ -3,6 +3,28 @@
   "notes": [
     {
         "date": "2026-12-10",
+        "title": "Shopfront cards: Simon Meijssen's art deco, and real logos back",
+        "text": "Simon Meijssen's card in the shopfront gallery now looks like the Van Baerlestraat shop: the green tile frieze with ochre diamonds and gold capitals, amber tiled pilasters, a brown awning with gold lettering, and an arched glass door. Eight more chains get their own logo back instead of plain text (Blokker, Simon Lévelt, Wok to Walk, New York Pizza, Salsa Shop and others), and nine cards no longer paint the whole sign in the logo's ink colour.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-10-shopfront-cards/00-simon-meijssen.webp",
+                "alt": "Simon Meijssen shopfront card before and after, beside a city panorama of the shop",
+                "caption": "Simon Meijssen: before, after, and the real shop"
+            },
+            {
+                "src": "whats-new/2026-12-10-shopfront-cards/03-blokker.webp",
+                "alt": "Blokker shopfront card before and after",
+                "caption": "Blokker: white board with its own logo"
+            },
+            {
+                "src": "whats-new/2026-12-10-shopfront-cards/07-simon-levelt.webp",
+                "alt": "Simon Lévelt shopfront card before and after",
+                "caption": "Simon Lévelt: its script logo on white"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-10",
         "title": "The Driekoningenstraat, house by house",
         "text": "The south side of the Driekoningenstraat now stands from the Singel to the Herengracht: the 1785 corner house on the Singel with its frieze and raised attic, a run of point gables with hoist beams over small shops, and the 1917 corner on the Herengracht with its rusticated base and bay window. Before, the Singel and Herengracht corners were empty lots in the game.",
         "where": [

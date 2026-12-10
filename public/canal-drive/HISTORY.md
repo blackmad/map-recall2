@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Shopfront gallery cards: Simon Meijssen's art deco, drawn logos back, logo-background fix (2026-12-10)
+
+- David: "Simon Meijssen is missing the art-deco vibe", and review antigravity's 2026-12-08 storefront work. Cause: the gallery's 3D card renderer (shopfronts.html `makeCleanFascia`) kept a hand-made `preferCrispText` list that replaced a chain's drawn wordmark with plain system-ui text, and Simon Meijssen's drawn tile-frieze wordmark (after city panorama recording_2025-07-30_08-35-53_00865) was on it; the card also ignored the chain data's `frame` and `awning`.
+- lane/shopfront-cards-20261210 (fe29423490, 067cf3e904): Simon Meijssen's card draws the tile frieze edge to edge, amber relief-tile pilasters with green insets, a brown awning with gold "SIMON MEIJSSEN" / "BROODBAKKER SINDS 1910", and an arched glazed timber door. Cards take `frame`/`awning` from the chain data (new bundle export `lookupRetailChainLook`). Drawn logos restored, each checked against one city panorama: grapedistrict, Wok to Walk, Blokker, New York Pizza, Anne&Max, Salsa Shop, Simon Lévelt, Vlaamsch Broodhuys (the plain text misspelled it). Logo-background fix: a letter touching the logo's top-left corner no longer paints the whole board in ink (Blokker, Wok to Walk, TK Maxx, Lucardi, Bloem, Birkenstock, Hunkemöller, Spar Express, America Today). New York Pizza loses an invented striped awning.
+- Kept as plain text where the photo matches it better (Zeeman, Vomar, Kwantum, Het Zwarte Fietsenplan, Praxis, De Pizzabakkers), the logo is the wrong shape (Cafecito, Keurslager, Leen Bakker, Lidl, Loetje), or no usable photo was found (Jumbo, Dirk, AH and 14 more).
+- 18 card renders re-made in the screenshots repo (ui/shopfronts/3d). Checks: lint, shopfrontIndex tests 3/3, shopfronts-page e2e 8/8.
+
 ## Monument ensembles, round 1: Kloveniersburgwal 39–55, Herengracht 174–184, Keizersgracht 181–183, Raadhuisstraat 38–50, Prins Hendrikkade 162–175, Brouwersgracht 158–160, Korte Prinsengracht 97–101, Brouwersgracht 122–134, the old lane's five Centrum ensembles, Prins Hendrikkade 159–161 and 176, Rapenburg 41/51, Singel 184–208, Oudezijds Achterburgwal 133–155, Driekoningenstraat 1–17 (2026-12-09)
 
 - **Programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure; the canal-ring boundary from 2026-12-08 is lifted. Baseline 15.9 % of 12,420 monument pands in a bespoke model.

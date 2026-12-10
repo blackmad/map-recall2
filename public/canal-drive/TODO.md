@@ -2648,6 +2648,7 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 ---
 
 ## P1 — The learning model itself
+- **Gallery colours vs game colours (David's call, 2026-12-10):** the shopfront gallery's hand-kept `brandHex` table (shopfronts.html) disagrees with the game's chain data for ~30 chains. Checked against one city panorama each: the game is right for grapedistrict, Blokker, Salsa Shop, Wok to Walk, Simon Lévelt, New York Pizza, Vlaamsch Broodhuys; the gallery is right for Zeeman (yellow), Vomar (red), Kwantum (orange), Praxis (grey), Het Zwarte Fietsenplan (black), and those could move into data/retail-ground/chain-overrides.json so the game draws them; neither is right for Beter Bed (dark board), Bbrood (dark brown, orange letters), Loetje (red-brown timber); unverified: Odido, Episode, Burger King, Jysk, KPN, Kinki, Leen Bakker, Spar city, Holland & Barrett (panorama suggests the gallery's dark green), Coffee Company, vanHaren, Amsterdam Cheese Company, Primera, Intertoys (XL), The Döner Company, Cafecito. Simon Meijssen card still lacks the corner tile return and second awning; many archetype frames/awnings/blade colours on the cards are invented, not read from photos.
 - **Bridge follow-ups (F1 2026-11-13, F1b 2026-11-14, HISTORY).** F1b fixed the motorway parapets, the cap steps and the Lelylaan drape.
   - **Still open:**
     - BRU1883: the median edge walk crosses the open water slot between its carriageways (+10.9 m inside traffic); needs a water test on the gap.
