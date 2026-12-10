@@ -2,6 +2,15 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+        "date": "2026-12-10",
+        "title": "Oudezijds Achterburgwal 151–155 and the Oude Hoogstraat corner",
+        "text": "Three canal houses sharing one 1643 front, with pilasters and a row of round attic windows, now stand on the Oudezijds Achterburgwal, with the stepped gables of the 1902 corner house round into the Oude Hoogstraat. The game drew grey boxes here before.",
+        "where": [
+            4.8979,
+            52.3708
+        ]
+    },
+    {
         "date": "2026-12-09",
         "title": "Singel bank and Oudezijds Achterburgwal monuments",
         "text": "The Singel between the Oude Leliestraat and the Driekoningenstraat now stands house by house: the old Associatie Cassa bank with its arched windows, Van Gendt's De Drie Koningen with its lettered stone base, and the neck gables between them. On the Oudezijds Achterburgwal, nine monument houses up to the Oude Hoogstraat corner are drawn from photos, from the black front with its round crest to the striped brick of number 145.",
