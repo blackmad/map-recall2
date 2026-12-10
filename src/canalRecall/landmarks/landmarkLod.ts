@@ -181,6 +181,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'brouwersgracht-48-56': 450,
   // Van Gendt's 159 with 160-161 (lane mon-ph-voc-20261209): 22.5 KB at the automatic 875 put the set's average over 14 KB
   'prins-hendrikkade-159-161': 420,
+  // Driekoningenstraat 1-17 with Singel 210-214 (lane mon-driekoningen2-20261209): eleven canal houses. At 400 the 3 m bake
+  // stayed under the cap, the guard read the point gables as lost and re-baked at 0.75 m (~1,800 triangles, 38 KB, the set
+  // average over its 14 KB budget); at 300 the bake fills the cap: 295 triangles, 13.9 KB
+  'driekoningenstraat-1-17': 300,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

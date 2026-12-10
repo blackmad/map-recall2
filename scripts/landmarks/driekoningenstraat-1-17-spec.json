@@ -1,0 +1,35 @@
+{
+ "id": "driekoningenstraat-1-17",
+ "name": "Driekoningenstraat 1-17 and Singel 210-214",
+ "heightMetres": 25,
+ "galleryView": {
+  "yawDeg": 20,
+  "pitchDeg": 14
+ },
+ "bagYear": 1785,
+ "surveyedSource": "BAG pand 0363100012167633 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 11 panden",
+ "identity": {
+  "addresses": "pand 0363100012167633 Singel 210 / Driekoningenstraat 1A-E; 0363100012177591 Singel 212; 0363100012176304 Singel 214; 0363100012167635 Driekoningenstraat 1F-G; 0363100012167632 Driekoningenstraat 3; 0363100012167630 Driekoningenstraat 5; 0363100012167631 Driekoningenstraat 7(-9); 0363100012167637 Driekoningenstraat 11; 0363100012167638 Driekoningenstraat 13; 0363100012167639 Driekoningenstraat 15; 0363100012167636 Driekoningenstraat 17 / Herengracht 201 (BAG verblijfsobjecten, monument register adressering)",
+  "monuments": "rijksmonuments 5322 (Singel 210, corner warehouse under a wrap-round triglyph cornice), 5323 (Singel 212, sandstone neck top), 917 (Driekoningenstraat 1), 918 (3), 919 (5), 920 (7, five-window front), 921 (11), 922 (13), 923 (15, bell gable), 518342 (17 / Herengracht 201, F.W.M. Poggenbeek 1917-19); gemeentelijk monument 206041 (Singel 214)"
+ },
+ "materialOverrides": {
+  "red": "#5f4237",
+  "brick": "#664a3f",
+  "bronze": "#563c33",
+  "greyBrick": "#694a40",
+  "ochre": "#563f37",
+  "green": "#61463b",
+  "blue": "#7a5143",
+  "pink": "#5c4237",
+  "stone": "#d9d3c5",
+  "concrete": "#a59d8f",
+  "frame": "#e8e4da",
+  "dark": "#25272a",
+  "slate": "#45474a",
+  "gold": "#604438"
+ },
+ "attribution": {
+  "title": "Driekoningenstraat 1-17 and Singel 210-214",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 917-923, 5322, 5323, 518342; gemeentelijk monument 206041"
+ }
+}

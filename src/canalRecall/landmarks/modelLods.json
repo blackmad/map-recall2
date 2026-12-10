@@ -10377,5 +10377,18 @@
    "triangles": 399,
    "cap": 400
   }
+ },
+ "driekoningenstraat-1-17": {
+  "sourceHash": "71c4948360ca57bc",
+  "buildVersion": 2,
+  "bytes": 72584,
+  "triangles": 3765,
+  "lod2": {
+   "sourceHash": "71c4948360ca57bc",
+   "buildVersion": 6,
+   "bytes": 13872,
+   "triangles": 295,
+   "cap": 300
+  }
  }
 }

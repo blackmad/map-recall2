@@ -1,5 +1,5 @@
 {
-  "toolchain": "5f3154751aa84627089aade4aed9a4b3149babe2f2cca14db1300142762cea1a",
+  "toolchain": "a0cafcb23af14bdc0e8e1e4ac2fd9058435fe417893ddda0e4a157a4471c931d",
   "models": {
     "abn-amro-hoofdkantoor": "37321cc96cce197685765f900b3aea511e90e89902beac7c3585a4401e83ea1d",
     "academie-theater-dans": "ddf03a0dcb9143561c984c439e83f2c34dce693e1d3c6429a7f2178ff109ecde",
@@ -182,6 +182,7 @@
     "dominicuskerk": "87ea8a2a411a279425d1399b750404f08d3fa75059d77e483cb15c43c0a7d009",
     "dorus-theus-brug": "3eeaea172a268c80364b056b4fa708ef1f8a35af17f02683788b91f6572cfb45",
     "doubletree-centraal": "e34375f5b2cd765708ba46c2183654025b85005b29fc0a4bee73bb7656be6692",
+    "driekoningenstraat-1-17": "a0c112a9b40773291c54482b5ca59ae0e3240389da0606738512f9ac70672a34",
     "droogbak": "23e45bf122efb764b6bd6c0e6324c63390e793f8b9dd7366c992d6b502527674",
     "dunnebier-geuzenkade": "663923cbaf4db7aa8bbd06d4e7859dfe1b01d45e0adb314edf2e9355a83a586c",
     "dunnebier-geuzenstraat": "ff73626cf0ee30c591a0099cda96a08eba1bb36e45ad89e66ec9cb0989ad338f",
