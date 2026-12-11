@@ -24,6 +24,7 @@ export {
   WALK_BRIDGES_EXTRACT, WALK_BIKE_NOTICE, WALK_LINK_COST_SCALE, WALK_SPEED_FRACTION, walkBridgesEnabled, walkLinkWays,
   walkSpeedCap, initialWalkState, updateWalkState, capToWalkingPace, walkLinkUnderfoot,
 } from './walkBridges.ts';
+export { PARK_PATHS_EXTRACT, PARK_PATHS_DEFAULT, parkPathsEnabled, parkPathWays } from './parkPaths.ts';
 
 export interface RoadPoint { x: number; y: number }
 

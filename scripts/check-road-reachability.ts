@@ -13,6 +13,8 @@ import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/b
 import { loadRoutingFeatures, routingDirectory, routingSource } from './lib/routingFeatures.ts';
 import { deadEndNodes } from '../src/canalRecall/routing/deadEnds.ts';
 import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../src/canalRecall/routing/walkBridges.ts';
+import { PARK_PATHS_EXTRACT, type ParkPathsExtract } from '../src/canalRecall/routing/parkPaths.ts';
+import { existsSync } from 'node:fs';
 
 const PIXELS_PER_METER = 3;
 const SIMPLIFICATION_TOLERANCE = 0.00003; // degrees, as constants.js
@@ -374,4 +376,65 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     if (!ok) failed = true;
   }
   if (failed) { console.error('A named walk link is not crossable.'); process.exitCode = 1; }
+}
+
+// Park footways (parkPaths.ts, lane street-leftovers-20261211, feedback 8ad71fbf "I should be able to bike into the
+// park"): the live graph with and without them, appended after the streets and walk links as osm-loader.js does under
+// `?parkPaths=1`, and the Vondelpark side paths by the Reyer Anslostraat pinned on the Dam's component. Reads the
+// published extract, else the staged one (PARK_PATHS_FILE overrides); with neither it says so and pins nothing.
+{
+  const file = process.env.PARK_PATHS_FILE
+    || [path.join('public/data/extracts/amsterdam', PARK_PATHS_EXTRACT), path.join('public/data/extracts/amsterdam/staging/park-paths', PARK_PATHS_EXTRACT)].find((f) => existsSync(f));
+  if (!file) console.log(`\npark paths: no ${PARK_PATHS_EXTRACT} published or staged; not measured`);
+  else {
+    const park = JSON.parse(await readFile(file, 'utf8')) as ParkPathsExtract;
+    const parkFeatures: Feature[] = park.ways.map((w) => ({ id: w.id, name: '', highway: 'footway', path: w.path }));
+    const base = process.env.WALK_BRIDGES === '0' ? streetFeatures : [...streetFeatures, ...walkFeatures];
+    const measure = (list: Feature[]) => {
+      const { nodes } = stitch(buildSegments(true, waysOf(list)), 10);
+      const groups = components(nodes);
+      return { nodes, groups, largest: groups[0]?.length || 0 };
+    };
+    const before = measure(base), after = measure([...base, ...parkFeatures]);
+    const km = (list: Feature[]) => list.reduce((m, f) => {
+      const line = f.path ?? [];
+      for (let i = 1; i < line.length; i++) {
+        const a = project(line[i - 1]), b = project(line[i]);
+        m += Math.hypot(a.x - b.x, a.y - b.y) / PIXELS_PER_METER;
+      }
+      return m;
+    }, 0) / 1000;
+    const deadBefore = deadEndNodes(base as Parameters<typeof deadEndNodes>[0]).length;
+    const deadAfter = deadEndNodes([...base, ...parkFeatures] as Parameters<typeof deadEndNodes>[0]).length;
+    console.log(`\npark paths (${file}): ${park.ways.length} ways, ${km(parkFeatures).toFixed(1)} km`);
+    console.log(`  without: ${before.nodes.size} nodes, ${before.groups.length} components, largest ${before.largest} (${(100 * before.largest / before.nodes.size).toFixed(1)}%), ${deadBefore} dead ends`);
+    console.log(`  with:    ${after.nodes.size} nodes, ${after.groups.length} components, largest ${after.largest} (${(100 * after.largest / after.nodes.size).toFixed(1)}%), ${deadAfter} dead ends; +${after.largest - before.largest} nodes on the largest component`);
+    const nearestIn = (graph: ReturnType<typeof measure>, lat: number, lon: number) => {
+      const target = project([lat, lon]);
+      let best: Node | null = null, bestDistance = Infinity;
+      for (const node of graph.nodes.values()) {
+        const distance = Math.hypot(node.x - target.x, node.y - target.y);
+        if (distance < bestDistance) { best = node; bestDistance = distance; }
+      }
+      return { node: best!, meters: bestDistance / PIXELS_PER_METER };
+    };
+    const componentOf = new Map<Node, number>();
+    after.groups.forEach((group, index) => { for (const node of group) componentOf.set(node, index); });
+    const dam = componentOf.get(nearestIn(after, 52.37310, 4.89260).node);
+    // [label, lat, lon, max metres to a graph node with park paths, min metres without them]
+    const pins: Array<[string, number, number, number, number]> = [
+      // 8ad71fbf: the Vondelpark side path (OSM w166764378, an untagged footway) 59 m west of the Reyer Anslostraat
+      // entrance, and the entrance footway (w7381922) itself.
+      ['Vondelpark side path west of the Reyer Anslostraat (8ad71fbf)', 52.357067, 4.858192, 3, 40],
+      ['Vondelpark entrance footway at the Reyer Anslostraat (8ad71fbf)', 52.357663, 4.860102, 3, 8],
+    ];
+    let failed = false;
+    for (const [label, lat, lon, maxWith, minWithout] of pins) {
+      const on = nearestIn(after, lat, lon), off = nearestIn(before, lat, lon);
+      const ok = componentOf.get(on.node) === dam && on.meters <= maxWith && off.meters >= minWithout;
+      console.log(`  ${label}: with ${on.meters.toFixed(1)} m${componentOf.get(on.node) === dam ? ' on the Dam component' : '  <-- cut off from the Dam'}, without ${off.meters.toFixed(1)} m${ok ? '' : '  <-- pin failed'}`);
+      if (!ok) failed = true;
+    }
+    if (failed) { console.error('A park-path pin failed.'); process.exitCode = 1; }
+  }
 }
