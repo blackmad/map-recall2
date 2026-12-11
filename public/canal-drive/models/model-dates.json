@@ -4257,18 +4257,18 @@
       "dateSource": "asset-update"
     },
     "herengracht-464-474": {
-      "updatedAt": "2026-12-11T13:44:59.125Z",
-      "version": "fe4e8055f1024ded",
+      "updatedAt": "2026-12-11T14:08:31.246Z",
+      "version": "523e792d4bc8c26c",
       "dateSource": "asset-update"
     },
     "herengracht-464-474.lod1": {
-      "updatedAt": "2026-12-11T11:10:27.000Z",
-      "version": "9fc13257effe586d",
+      "updatedAt": "2026-12-11T14:08:42.121Z",
+      "version": "acbbd2cfe34b69d8",
       "dateSource": "asset-update"
     },
     "herengracht-464-474.lod2": {
-      "updatedAt": "2026-12-11T11:10:27.371Z",
-      "version": "fa0af8b6ec617060",
+      "updatedAt": "2026-12-11T14:08:42.758Z",
+      "version": "72d5b05397daa5f4",
       "dateSource": "asset-update"
     },
     "herengracht-475": {
@@ -6994,6 +6994,21 @@
     "nieuwe-kerk.lod2": {
       "updatedAt": "2026-12-02T00:42:12.402Z",
       "version": "6803b2379fc58b07",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18": {
+      "updatedAt": "2026-12-11T14:14:25.233Z",
+      "version": "03408840931c0102",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18.lod1": {
+      "updatedAt": "2026-12-11T14:14:51.286Z",
+      "version": "f378d3fdfb0b7b1d",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18.lod2": {
+      "updatedAt": "2026-12-11T14:14:51.881Z",
+      "version": "04f552965ae9d7b8",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-oost": {

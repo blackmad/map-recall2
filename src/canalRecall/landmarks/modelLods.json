@@ -10392,15 +10392,28 @@
   }
  },
  "herengracht-464-474": {
-  "sourceHash": "fe4e8055f1024ded",
+  "sourceHash": "523e792d4bc8c26c",
   "buildVersion": 2,
-  "bytes": 55956,
-  "triangles": 2969,
+  "bytes": 55988,
+  "triangles": 2972,
   "lod2": {
-   "sourceHash": "fe4e8055f1024ded",
+   "sourceHash": "523e792d4bc8c26c",
    "buildVersion": 6,
-   "bytes": 13400,
+   "bytes": 13344,
    "triangles": 396,
+   "cap": 400
+  }
+ },
+ "nieuwe-spiegelstraat-2-18": {
+  "sourceHash": "03408840931c0102",
+  "buildVersion": 2,
+  "bytes": 39524,
+  "triangles": 1667,
+  "lod2": {
+   "sourceHash": "03408840931c0102",
+   "buildVersion": 6,
+   "bytes": 13396,
+   "triangles": 400,
    "cap": 400
   }
  }
