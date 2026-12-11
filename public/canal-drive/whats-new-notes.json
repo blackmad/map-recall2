@@ -21,7 +21,12 @@
             {
                 "src": "whats-new/2026-12-10-shopfront-cards/00-simon-meijssen.webp",
                 "alt": "Simon Meijssen shopfront card before and after, beside a city panorama of the shop",
-                "caption": "Simon Meijssen: before, after, and the real shop"
+                "caption": "Simon Meijssen: before, after, and the real shop",
+                "guard": {
+                  "panels": 3,
+                  "pair": [0, 1],
+                  "reason": "before | after | city panorama; the photo panel is not part of the pair"
+                }
             },
             {
                 "src": "whats-new/2026-12-10-shopfront-cards/03-blokker.webp",
