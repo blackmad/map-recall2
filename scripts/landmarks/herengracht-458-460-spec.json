@@ -1,0 +1,14 @@
+{
+ "id": "herengracht-458-460",
+ "name": "Herengracht 458-460",
+ "heightMetres": 21,
+ "galleryView": {"yawDeg": 223, "pitchDeg": 12},
+ "bagYear": 1875,
+ "surveyedSource": "BAG pand 0363100012176238 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "pand 0363100012176238 Herengracht 460; 0363100012176236 Herengracht 458 (BAG, api.data.amsterdam.nl)",
+  "monuments": "rijksmonument 1858 (Herengracht 460: double house, 17th c., front with corner lisenes, middle risalit and attic, empire pui and stoop), rijksmonument 1857 (Herengracht 458: double house, 1875 front with sandstone corner risalits and middle part with fronton, stoop 1903)"
+ },
+ "materialOverrides": {"greyBrick": "#6a4a3b", "red": "#33302e", "sandstone": "#cdc8ba", "stone": "#e4e1d8", "concrete": "#8a8780", "ochre": "#9c6a2e", "frame": "#eceae3", "dark": "#2b2d2f", "slate": "#4d4a48"},
+ "attribution": {"title": "Herengracht 458-460", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"}
+}
