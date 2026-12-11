@@ -1158,7 +1158,12 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
       for (let z = base; z < top - 0.05; z += GF_DEPTH.courseM) b.slab(p0 + 0.015, p1 - 0.015, out - GF_DEPTH.channelM, out, z + 0.03, Math.min(top, z + GF_DEPTH.courseM) - 0.01, hex, 'top');
       b.face([b.P(p0, 0, base), b.P(p0, out - GF_DEPTH.channelM, base), b.P(p0, out - GF_DEPTH.channelM, top), b.P(p0, 0, top)], b.N(-1, 0, 0), shadeHex(hex, 0.85));
       b.face([b.P(p1, 0, base), b.P(p1, out - GF_DEPTH.channelM, base), b.P(p1, out - GF_DEPTH.channelM, top), b.P(p1, 0, top)], b.N(1, 0, 0), shadeHex(hex, 0.85));
-    } else b.fin(p0, p1, 0, out, base, top, hex);
+    } else {
+      // Note 8d7fa6e3 round 2: a pier beside an opening runs its side back to the glass line as one face, in place of the
+      // opening's reveal there, so no T-junction is left along the wall line to leak pinholes (dark dots after round 1).
+      const abuts = ops.some(o => Math.abs(o.a0 - p1) < 1e-3 || Math.abs(o.a1 - p0) < 1e-3);
+      b.fin(p0, p1, abuts ? -recess : 0, out, base, top, hex);
+    }
   }
   // The finish over and under each opening: the spandrel to the storey top (following an arch), the stall under a sill.
   for (const o of ops) {
@@ -1175,8 +1180,10 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
     }
     // Reveals into the cut wall: both sides to the spring, the soffit or the arch's intrados, in the finish's shade.
     const rev = shadeHex(finish, 0.62);
-    b.face([b.P(o.a0, -recess, o.z0), b.P(o.a0, 0, o.z0), b.P(o.a0, 0, o.spring), b.P(o.a0, -recess, o.spring)], b.N(1, 0, 0), rev);
-    b.face([b.P(o.a1, -recess, o.z0), b.P(o.a1, 0, o.z0), b.P(o.a1, 0, o.spring), b.P(o.a1, -recess, o.spring)], b.N(-1, 0, 0), rev);
+    // A plain pier abutting the side draws that reveal itself (its side runs back to the glass line, above).
+    const pierAt = (a: number, side: 0 | 1) => gf.piers.some(p => !p.rusticated && Math.abs(s0 + (side ? p.a0 : p.a1) * W - a) < 1e-3 && (p.a1 - p.a0) * W >= 0.02);
+    if (!pierAt(o.a0, 0)) b.face([b.P(o.a0, -recess, o.z0), b.P(o.a0, 0, o.z0), b.P(o.a0, 0, o.spring), b.P(o.a0, -recess, o.spring)], b.N(1, 0, 0), rev);
+    if (!pierAt(o.a1, 1)) b.face([b.P(o.a1, -recess, o.z0), b.P(o.a1, 0, o.z0), b.P(o.a1, 0, o.spring), b.P(o.a1, -recess, o.spring)], b.N(-1, 0, 0), rev);
     for (let i = 1; i < line.length; i++) {
       const [x0, y0] = line[i - 1], [x1, y1] = line[i], nx = y1 - y0, nz = -(x1 - x0), l = Math.hypot(nx, nz) || 1;
       const n = b.N(nx / l, 0, nz / l);
