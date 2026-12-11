@@ -16,6 +16,7 @@ import {chunkWallExposure} from '../look/chunkWallExposure.ts';
 import {chunkLod2IsCurrent} from './landmarkLod.ts';
 import {rowFrontFlagNow} from '../houseLine/rowFrontFlag.ts';
 import {kitRetailOn} from '../kitRetail/flag.ts';
+import {kitDressOn} from '../kitRetail/kitDress.ts';
 
 export {pandIndexForFace} from '../streetChunks/extras.ts';
 
@@ -67,7 +68,7 @@ export function rowWallChunks(json: unknown): Set<string> {
  */
 export function chunkSpecWith(c: ChunkManifestEntry, wallChunks: ReadonlySet<string>): SignatureModelSpec {
   // A row-front variant (walls drawn by the row) outranks the kit retail one: the two are not compiled together.
-  const model = c.rowFront && wallChunks.has(c.id) && rowFrontFlagNow() ? c.rowFront : c.kitRetail && kitRetailOn() ? c.kitRetail : null;
+  const model = c.rowFront && wallChunks.has(c.id) && rowFrontFlagNow() ? c.rowFront : c.kitDress && kitDressOn() ? c.kitDress : c.kitRetail && kitRetailOn() ? c.kitRetail : null;
   const length = c.bounds.max[0] - c.bounds.min[0], width = c.bounds.max[2] - c.bounds.min[2];
   return {
     id: c.id, assetKind: 'ordinary-building', buildingCategory: 'street-survey', name: c.name, landmarkId: '',
