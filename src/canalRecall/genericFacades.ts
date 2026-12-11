@@ -34,7 +34,8 @@
 
 import { seedIdOf } from './designUnits/drawProps.js';
 import { measuredWallForYear, measuredWallsEnabled } from './look/measuredWalls.js';
-import { decodeWallRows } from './look/wallRows.js';
+import { decodeWallRows, decodeWallRunHexes } from './look/wallRows.js';
+import { wallRunsOn } from './look/wallFamilies.js';
 import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PERIOD_FROM, materialWallDisplayPrior, type ContextualBuildingColour } from './look/palette.js';
 import { BUILDING_FACT_ZOOM, BUILDING_TYPES, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
 
@@ -209,12 +210,16 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
     let rows: BuildingFactTile['buildings'] | null = null;
     // `?walls=measured` (look/measuredWalls.ts): each dated building also takes its row's measured period wall.
     let wallRows: Map<string, string> | null = null;
+    // `?wallRuns=1` (look/wallFamilies.ts): each building in a run also takes the run seed and the run's measured brick.
+    const runs = wallRunsOn();
+    let runWalls: Map<string, string> | null = null;
     try {
       const response = await fetchImpl(`${root}/building-facts/${tile.z}/${tile.x}/${tile.y}.json.gz`, { signal });
       if (response.ok) {
         const value = await readMaybeGzippedJson(response) as BuildingFactTile;
         if (value && value.version === 1 && value.buildings && typeof value.buildings === 'object') rows = value.buildings;
-        if (rows && measuredWalls) wallRows = decodeWallRows(rows, (value as { rows?: unknown }).rows);
+        if (rows && (measuredWalls || runs)) wallRows = decodeWallRows(rows, (value as { rows?: unknown }).rows);
+        if (rows && runs) runWalls = decodeWallRunHexes((value as { runWalls?: unknown }).runWalls);
       }
     } catch (error) {
       if ((error as Error)?.name === 'AbortError') throw error;
@@ -228,8 +233,10 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
           feature.properties.constructionYear = row[0];
           // The OSM building type (office, retail, ...) is the modern vocabulary's use signal (modernFacades.ts).
           if (row[1] >= 0 && BUILDING_TYPES[row[1]]) feature.properties.buildingType = BUILDING_TYPES[row[1]];
-          if (wallRows) feature.properties.periodWallHex = measuredWallForYear(id, row[0], wallRows.get(shortBuildingId(id)));
+          if (wallRows && measuredWalls) feature.properties.periodWallHex = measuredWallForYear(id, row[0], wallRows.get(shortBuildingId(id)));
         }
+        const run = runs && wallRows ? wallRows.get(shortBuildingId(id)) : undefined;
+        if (run) { feature.properties.wallRun = run; const hex = runWalls?.get(run); if (hex) feature.properties.wallRunHex = hex; }
       }
     };
   };
