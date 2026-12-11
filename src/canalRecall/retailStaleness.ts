@@ -312,16 +312,58 @@ export function retiredLabel(text: string, at: [number, number], gone: ReadonlyA
   return gone.some(([lng, lat, w]) => Math.hypot((lng - at[0]) * 67967, (lat - at[1]) * 111320) <= RETIRED_LABEL_M && (w === word || looseSameName(w, text)));
 }
 
-export const SHOP_STALE_DEFAULT = false;
-export function shopStaleEnabled(search?: string | null, env?: string | null): boolean {
-  const q = search ? /[?&]shopStale=([01])\b/.exec(search)?.[1] : undefined;
-  const v = q ?? (env === '0' || env === '1' ? env : undefined);
-  return v === undefined ? SHOP_STALE_DEFAULT : v === '1';
+/**
+ * `?shopStale` (lane shop-tenant-data):
+ *   sure (the default; `=1` too): swap only rows the staleness script lists in the extract's `staleSure` (sureSuccessor);
+ *   all: every successor in the `stale` map (the review list);  0: none, the extract's rows as they are.
+ * The `stale` map ships only when the integrator stages it (staleness.ts --stage), so the default changes nothing before.
+ */
+export type ShopStaleMode = 'off' | 'sure' | 'all';
+export const SHOP_STALE_DEFAULT: ShopStaleMode = 'sure';
+export function shopStaleMode(search?: string | null, env?: string | null): ShopStaleMode {
+  const v = (search ? /[?&]shopStale=(0|1|sure|all)\b/.exec(search)?.[1] : undefined) ?? (env && /^(0|1|sure|all)$/.test(env) ? env : undefined);
+  return v === undefined ? SHOP_STALE_DEFAULT : v === '0' ? 'off' : v === 'all' ? 'all' : 'sure';
 }
-let cached: boolean | undefined;
-/** The flag for this page, worker or process; a test sets `__canalRecallShopStale`. */
-export function shopStaleOn(): boolean {
-  const g = globalThis as { __canalRecallShopStale?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-  if (typeof g.__canalRecallShopStale === 'boolean') return g.__canalRecallShopStale;
-  return (cached ??= shopStaleEnabled(g.location?.search ?? null, g.process?.env?.SHOP_STALE ?? null));
+/** Whether any swap can happen (labels, re-push): not `?shopStale=0`. */
+export function shopStaleEnabled(search?: string | null, env?: string | null): boolean {
+  return shopStaleMode(search, env) !== 'off';
+}
+let cached: ShopStaleMode | undefined;
+/** The mode for this page, worker or process; a test sets `__canalRecallShopStale` (true = all, false = off, or a mode). */
+export function shopStaleModeNow(): ShopStaleMode {
+  const g = globalThis as { __canalRecallShopStale?: boolean | ShopStaleMode; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  const o = g.__canalRecallShopStale;
+  if (o !== undefined) return o === true ? 'all' : o === false ? 'off' : o;
+  return (cached ??= shopStaleMode(g.location?.search ?? null, g.process?.env?.SHOP_STALE ?? null));
+}
+export function shopStaleOn(): boolean { return shopStaleModeNow() !== 'off'; }
+/** Whether pand `id`'s successor draws: every one under `all`, the sure tier's under `sure`. */
+export function shopStaleAllows(id: string, sure: ReadonlySet<string>): boolean {
+  const m = shopStaleModeNow();
+  return m === 'all' || (m === 'sure' && sure.has(id));
+}
+
+/** A licence from this date on can stand for the successor in the default tier. */
+export const SURE_LICENCE_FROM = '2022-01-01';
+/**
+ * The default-on tier (`staleSure`): a successor resting on evidence someone could check at the door: a panorama read
+ * naming it; a licence granted since SURE_LICENCE_FROM at the row's own address, letter for letter; or an FSQ sighting
+ * from FRESH_FROM on that Overture places (open, same name) at the row's own address, letter for letter.
+ * Everything else stays on the review list (`?shopStale=all`).
+ */
+export function sureSuccessor(row: StaleRow, s: StaleScore): boolean {
+  const su = s.successor;
+  if (!su || s.verdict !== 'stale') return false;
+  if (su.source === 'read') return true;
+  const own = parseGroundAddress(row.street, row.housenumber);
+  if (!own || own.upper) return false;
+  const at = (addr?: string | null) => { const a = addr ? parseGroundAddress(addr) : null; return !!a && !a.upper && sameGroundAddress(own, a, true); };
+  if (su.source === 'horeca') return !!su.date && su.date >= SURE_LICENCE_FROM && at(su.addr);
+  // FSQ and Overture together: whichever was picked, a fresh FSQ sighting and an open Overture place at this address agree.
+  if (su.source === 'fsq' || su.source === 'overture') {
+    const fsqSeen = row.near.some(e => e.source === 'fsq' && e.d <= MATCH_M && !!e.date && e.date >= FRESH_FROM && sameName(e.name, su.name));
+    const ovHere = row.near.some(e => e.source === 'overture' && e.status !== 'permanently_closed' && sameName(e.name, su.name) && at(e.addr));
+    return fsqSeen && ovHere;
+  }
+  return false;
 }

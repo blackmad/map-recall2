@@ -92,7 +92,7 @@ export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
 import { groundFloorFor } from './groundFloor/extract.js';
 import { shopAnchorsFor, shopRunOn } from './shopRun.js';
 import { retailFsqOn } from './retailFsq.js';
-import { retiredLabel, shopStaleOn } from './retailStaleness.js';
+import { retiredLabel, shopStaleAllows, shopStaleOn } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 import { shopHostOn } from './groundFloor/synth.js';
@@ -121,19 +121,21 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   /** Lane shop-tenant-data (retailStaleness.ts): a row scored stale -> the business a dated source now puts at its
    *  address, [template name, lng, lat, word, nearest?] (`?shopStale=1` draws it; off, the row is as staged). */
   stale?: Record<string, [string, number, number, string, (0 | 1)?]>;
+  /** The default-on tier of `stale` (retailStaleness.ts sureSuccessor): drawn by default; the rest only with `?shopStale=all`. */
+  staleSure?: string[];
   /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn with `?shopHost=1` only): a pand
    *  holding several businesses -> one unit each, [template index, lng0, lat0, lng1, lat1, word] on its street wall. */
   units?: Record<string, Array<[number, number, number, number, number, string]>> };
-let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set();
+let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set(), staleSure: Set<string> = new Set();
 /** Install the template extract (only the flag's loader calls this); null removes it. Absent = nothing stamped. */
 /**
- * `?shopStale=1` (lane shop-tenant-data, note 2d5109da): the map's name labels without the businesses whose front now
+ * `?shopStale` (lane shop-tenant-data, note 2d5109da): the map's name labels without the businesses whose front now
  * carries a successor (Flowers & Powers over Stacks Deli's board). Off, or with no successors, `pois` comes back as is.
  */
 export function withoutStaleLabels<T extends { text: string; lngLat: [number, number] }>(pois: T[]): T[] {
   if (!templates?.stale || !shopStaleOn()) return pois;
   const gone: Array<[number, number, string]> = [];
-  for (const id of Object.keys(templates.stale)) { const r = templates.buildings[id]; if (r?.[3]) gone.push([r[1], r[2], r[3]]); }
+  for (const id of Object.keys(templates.stale)) { const r = templates.buildings[id]; if (r?.[3] && shopStaleAllows(id, staleSure)) gone.push([r[1], r[2], r[3]]); }
   return gone.length ? pois.filter(p => !retiredLabel(p.text, p.lngLat, gone)) : pois;
 }
 
@@ -143,6 +145,7 @@ export function setShopTemplates(data: ShopTemplateExtract | null): void {
   neutralReads = new Set(templates?.neutral ?? []); quietReads = new Set(templates?.quiet ?? []);
   fsqRows = new Set(templates?.fsq ?? []);
   spanRows = new Set(templates?.spanAdded ?? []); fillRows = new Set(templates?.fill ?? []);
+  staleSure = new Set(templates?.staleSure ?? []);
 }
 /**
  * Stamp `shopTemplate` ([name, lng, lat, word?, nearest?, redLight audit?]) on a pand the template extract lists, and `puiPaint` (a hex)
@@ -162,7 +165,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   const paint = templates.paint?.[id] ?? templates.prior?.[id];
   const span = row && templates.spans && shopSpanOn() ? templates.spans[id] : undefined;
   // Lane shop-tenant-data (`?shopStale=1`, retailStaleness.ts): a stale row draws its successor (template by name).
-  const succ = row && templates.stale?.[id] && shopStaleOn() ? templates.stale[id] : undefined;
+  const succ = row && templates.stale?.[id] && shopStaleAllows(id, staleSure) ? templates.stale[id] : undefined;
   if (succ) row = succ[4] === 1 ? [0, succ[1], succ[2], succ[3], 1] : [0, succ[1], succ[2], succ[3]];
   // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
   // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
