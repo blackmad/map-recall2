@@ -80,3 +80,54 @@ export function groundFixOptions(flags: GroundFixFlags | undefined): GroundFixFl
   for (const f of GROUND_FIXES) if (flags?.[f] === false) out[f] = false;
   return out;
 }
+
+/**
+ * Lane street-fixes-20261211: street trials, one URL flag each. The ones in TRIAL_DEFAULTS_ON are on unless the page
+ * says `?<name>=0|false|off`; the rest are off unless it says `?<name>=1|true|on` (or `window.__canalRecallGroundTrials
+ * = { <name>: boolean }`). The default lives in the cell (`trialOn`), so every builder (page, worker, offline bakes and
+ * audits) draws the same; the page hands the worker only what it changed (`groundTrials`), the store passes it to every
+ * cell input (`trials`).
+ */
+export const GROUND_TRIALS = [
+  /** Park benches mapped on a wall, fence or hedge stand clear of it, backs to it; a line drawn twice is drawn once (benchClearance.ts, feedback 9a4d3e2c). */
+  'benchClear',
+  /** Classic steel/concrete decks draw brick arch faces inside the canal belt only, girders outside (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug). */
+  'beltArches',
+  /** The kerb shadow as a 0.2 m gutter line at the kerb foot, not the 0.45–0.8 m ramp (roadSurfaces.ts KERB_GUTTER, feedback 92c11038 / 82a2c4e9). */
+  'kerbGutter',
+  /** The kerb shadow's outer tone per piece of the kerb run, not one per run: no red tail along a klinker kerb (roadSurfaces.ts kerbEndPieces, feedback 1c053e46 / 3802ecd9). */
+  'kerbEnds',
+  /** A deck's stations continuous across its centreline's bends (surface.ts locate `bisect`): no cliff in the riding surface beside a bent deck (feedback 0052abb2, the Ryckerbrug BRU0167). Read by the store (its surface), not the cell. */
+  'deckBisect',
+] as const;
+export type GroundTrial = (typeof GROUND_TRIALS)[number];
+export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
+
+/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038). */
+export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter']);
+
+/** Whether a trial is on for a cell: the page's word if it gave one, else the default. */
+export function trialOn(flags: GroundTrialFlags | undefined, t: GroundTrial): boolean {
+  return flags?.[t] ?? TRIAL_DEFAULTS_ON.has(t);
+}
+
+/** The trials the page set away from their defaults; only those are listed. */
+export function groundTrialFlags(search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): GroundTrialFlags {
+  const g = globalThis as { __canalRecallGroundTrials?: Partial<Record<GroundTrial, boolean>> };
+  const out: GroundTrialFlags = {};
+  for (const f of GROUND_TRIALS) {
+    const forced = g.__canalRecallGroundTrials?.[f];
+    const want = typeof forced === 'boolean' ? forced
+      : new RegExp(`[?&]${f}=(1|true|on)\\b`).test(search) ? true
+        : new RegExp(`[?&]${f}=(0|false|off)\\b`).test(search) ? false : undefined;
+    if (want !== undefined && want !== TRIAL_DEFAULTS_ON.has(f)) out[f] = want;
+  }
+  return out;
+}
+
+/** The trial set as store / cell options: absent when nothing moved from its default (the inputs stay as they were). */
+export function groundTrialOptions(flags: GroundTrialFlags | undefined): { trials?: GroundTrialFlags } {
+  const moved: GroundTrialFlags = {};
+  for (const f of GROUND_TRIALS) { const v = flags?.[f]; if (typeof v === 'boolean' && v !== TRIAL_DEFAULTS_ON.has(f)) moved[f] = v; }
+  return Object.keys(moved).length ? { trials: moved } : {};
+}
