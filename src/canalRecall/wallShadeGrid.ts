@@ -26,7 +26,7 @@ export const CONTACT_SHADE = {
   /** Crown, sun-facing wall: shade down to the cast line, then to 1 over featherM; the cast line is capped at capM. */
   crownSun: { edge: 0.62, featherM: 0.08, capM: 1.2 },
   /** Base: shade at the wall's foot, 1 at reachM up. */
-  base: { edge: 0.86, reachM: 0.5 },
+  base: { edge: 0.86, reachM: 1.0 },
   /** Under a projection: shade at its underside, 1 at min(reachMaxM, reachPerOut x out) below; sideM soft sides. */
   under: { edge: 0.66, reachMaxM: 0.9, reachPerOut: 1.2, sideM: 0.05 },
   /** Pass 3: an under term's darkening scales with its projection, `minWeight` at register.projectM (a flower box, a

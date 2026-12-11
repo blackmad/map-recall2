@@ -13,9 +13,9 @@ test('no terms: the single quad in the mesher order', () => {
   assert.equal(wallShadeGrid(piece, [{ kind: 'base', a0: -Infinity, a1: Infinity, z: 0, out: 0 }], { sunCos: 0, k: 0 }).tris.length, 6);
 });
 
-test('base band: 0.86 at the pavement, 1 at 0.5 m, one row of cells', () => {
+test('base band: 0.86 at the foot, 1 at 1 m, one row of cells', () => {
   const g = wallShadeGrid(piece, [{ kind: 'base', a0: -Infinity, a1: Infinity, z: 0, out: 0 }], away);
-  assert.deepEqual(g.a, [0, 6, 0, 6, 0, 6]); assert.deepEqual(g.z, [0, 0, 0.5, 0.5, 12, 12]);
+  assert.deepEqual(g.a, [0, 6, 0, 6, 0, 6]); assert.deepEqual(g.z, [0, 0, 1, 1, 12, 12]);
   assert.deepEqual(g.shade.map(s => +s.toFixed(4)), [0.86, 0.86, 1, 1, 1, 1]);
   assert.deepEqual(g.tris, [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4]);
 });
@@ -55,7 +55,7 @@ test('under a part: its width plus 5 cm soft sides, reach min(0.9, 1.2 out)', ()
 
 test('terms combine by the minimum; k scales the darkening', () => {
   const a: ShadeTerm = { kind: 'base', a0: -Infinity, a1: Infinity, z: 0, out: 0 }, b: ShadeTerm = { kind: 'under', a0: 0, a1: 6, z: 0.3, out: 0.8 };
-  assert.equal(+shadeAt([a, b], 1, 0.3, away).toFixed(4), Math.min(CONTACT_SHADE.under.edge, 0.86 + 0.14 * 0.6));
+  assert.equal(+shadeAt([a, b], 1, 0.3, away).toFixed(4), Math.min(CONTACT_SHADE.under.edge, 0.86 + 0.14 * 0.3));
   assert.equal(+shadeAt([b], 1, 0.3, { sunCos: -1, k: 0.5 }).toFixed(4), +(1 - 0.5 * (1 - CONTACT_SHADE.under.edge)).toFixed(4));
   assert.equal(+shadeAt([b], 1, 0.3, { sunCos: -1, k: 1.5 }).toFixed(9), +(1 - 1.5 * (1 - CONTACT_SHADE.under.edge)).toFixed(9));
 });
