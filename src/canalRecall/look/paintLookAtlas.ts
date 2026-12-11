@@ -18,6 +18,7 @@ import { shopVarietyOn } from '../shopVariety.js';
 import { GOODS_LAYERS, GOODS2_LAYERS, paintGoods2Layer, paintGoodsLayer, type Ctx2D } from '../retailGoods.js';
 import { TYPE_FACES } from '../retailTypeFaces.js';
 import { letterTexel } from '../signFlush.js';
+import { CRISP_LETTER_PX, crispLetterMap, crispPageLayers } from './crispLetters.js';
 import { CHAIN_LOGO_PAGES, chainLogoPath } from '../retailChainLogos.js';
 import { FACADE_STYLES } from '../genericFacades.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
@@ -232,6 +233,23 @@ function paintShopRoomPage(colour: Uint8Array, mask: Uint8Array, layer: number, 
     colour[at * 4] = colPx[from]; colour[at * 4 + 1] = colPx[from + 1]; colour[at * 4 + 2] = colPx[from + 2]; colour[at * 4 + 3] = 255;
     mask[at * 2] = 0; mask[at * 2 + 1] = emPx[from + 1];
   }
+}
+
+/**
+ * `?crispLetters=1|2` (look/crispLetters.ts, note 8124834c): the lettering pages alone at their published 512 px, in
+ * crispPageLayers order, painted as the atlas paints them (same coverage and channels), for their own texture array.
+ */
+export async function paintCrispLetterPages(level: 1 | 2): Promise<LookAtlasArrays> {
+  const map = crispLetterMap(level), layers = crispPageLayers(map), size = CRISP_LETTER_PX, px = size * size;
+  const colour = new Uint8Array(px * layers.length * 4), mask = new Uint8Array(px * layers.length * 2);
+  for (let k = 0; k < layers.length; k++) {
+    const off = layers[k] - map[0];
+    if (off === 0) await paintLogoLayer(colour, mask, k, size);
+    else if (off === 1) await paintLogoLayer(colour, mask, k, size, LOGO_ATLAS_2_PATH);
+    else if (off < CHAIN_LOGO_BASE) await paintLogoLayer(colour, mask, k, size, `materials/retail-logos/type-${TYPE_FACES[off - TYPE_BASE]}.png`, true);
+    else await paintLogoLayer(colour, mask, k, size, chainLogoPath(off - CHAIN_LOGO_BASE));
+  }
+  return { colour, mask, size, layers: layers.length, total: layers.length };
 }
 
 async function paintLogoLayer(colour: Uint8Array, mask: Uint8Array, layer: number, size: number, path = LOGO_ATLAS_PATH, lettering = false): Promise<void> {
