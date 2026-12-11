@@ -26,3 +26,53 @@ export function wordColours(ink: string, board: string, flush = signFlushOn()): 
 
 /** The look-atlas cache stamp under the flag (the pages differ, so a flag-off visit's stored atlas must not be read). */
 export const flushStamp = (stamp: string | null, flush = signFlushOn()): string | null => (stamp && flush ? `${stamp}~signFlush` : stamp);
+
+// Lane shops-onesource-20261211 (the same plate on logo boards): a chain logo page (build-chain-logos.ts) packs each logo
+// on a cell of its board's colour, painted into the atlas as is with no mask, so the ground around a logo drew 1.0 x board
+// beside the board slab's 0.9 x board x wall gain: a lighter plate round every logo on a pale board (KPN, vanHaren's
+// neighbours). With the flag a chain page's ground texels (within LOGO_GROUND_TOL of their cell's board, read off the
+// cell's padding) go in the wall channel at the flat cell's luminance, and the logo quad's tint is its board, so the
+// ground draws exactly as the board does; the mark's own texels keep their colours, unmasked, as before.
+
+/** build-chain-logos.ts PAD: the board-coloured margin round each packed logo, px on the 512 px page. */
+export const CHAIN_CELL_PAD = 3;
+/** A texel within this sum of channel differences from its cell's board is ground (PNG pages: the ground is exact;
+ *  this takes the anti-aliased edge's outer half with it). */
+export const LOGO_GROUND_TOL = 40;
+
+type Rgb = [number, number, number];
+/** One chain-page texel: its colour bytes and RG mask. `board` is its cell's board (null outside every cell). */
+export function logoTexel(rgb: Rgb, board: Rgb | null, flush = signFlushOn()): { rgb: Rgb; r: number; g: number } {
+  if (!flush || !board || Math.abs(rgb[0] - board[0]) + Math.abs(rgb[1] - board[1]) + Math.abs(rgb[2] - board[2]) > LOGO_GROUND_TOL) return { rgb, r: 0, g: 0 };
+  return { rgb: [FLAT_CELL_MEAN, FLAT_CELL_MEAN, FLAT_CELL_MEAN], r: 255, g: 0 };
+}
+
+/** A logo quad's tint: its board under the flag (the ground texels take it), else white as before. */
+export const logoTint = (board: string, flush = signFlushOn()): string => (flush ? board : '#ffffff');
+
+/** The cells of chain page `page` (0-based), padding included, in page px: [x0, y0, x1, y1], y down. */
+export function chainPageCells(logos: Readonly<Record<string, readonly [number, number, number, number, number]>>, page: number): Array<[number, number, number, number]> {
+  const out: Array<[number, number, number, number]> = [];
+  for (const [p, x, y, w, h] of Object.values(logos)) if (p === page) out.push([x - CHAIN_CELL_PAD, y - CHAIN_CELL_PAD, x + w + CHAIN_CELL_PAD, y + h + CHAIN_CELL_PAD]);
+  return out;
+}
+
+/** Each texel's cell board on a page drawn at `size` px (RGBA rows, y down): the cells scaled from `pageSize`, each
+ *  board the per-channel median of the ring one texel inside the cell's edge (the padding, which the downscale blurs
+ *  at its very edge; a logo touching its edge is outvoted). Returns the boards and a texel -> board index map (-1: none). */
+export function cellBoardMap(pixels: ArrayLike<number>, size: number, cells: ReadonlyArray<readonly [number, number, number, number]>, pageSize = 512): { boards: Rgb[]; at: Int32Array } {
+  const at = new Int32Array(size * size).fill(-1), boards: Rgb[] = [], k = size / pageSize;
+  for (const c of cells) {
+    const x0 = Math.ceil(c[0] * k), y0 = Math.ceil(c[1] * k), x1 = Math.floor(c[2] * k), y1 = Math.floor(c[3] * k);
+    if (x1 - x0 < 3 || y1 - y0 < 3) continue;
+    const ring: Rgb[] = [];
+    for (let y = y0 + 1; y < y1 - 1; y++) for (let x = x0 + 1; x < x1 - 1; x++) {
+      if (x !== x0 + 1 && y !== y0 + 1 && x !== x1 - 2 && y !== y1 - 2) continue;
+      const i = (y * size + x) * 4; ring.push([pixels[i], pixels[i + 1], pixels[i + 2]]);
+    }
+    const board = [0, 1, 2].map(ch => ring.map(p => p[ch]).sort((a, b) => a - b)[ring.length >> 1]) as Rgb;
+    const idx = boards.push(board) - 1;
+    for (let y = y0; y < y1; y++) at.fill(idx, y * size + x0, y * size + x1);
+  }
+  return { boards, at };
+}
