@@ -18,7 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { scoreStaleness, markDuplicates, gapTenant, type Evidence, type StaleRow, type StaleScore } from '../../src/canalRecall/retailStaleness.ts';
+import { scoreStaleness, markDuplicates, gapTenant, successorWord, type Evidence, type StaleRow, type StaleScore } from '../../src/canalRecall/retailStaleness.ts';
 import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { fsqTags } from '../../src/canalRecall/retailFsq.ts';
 import { CHAIN_TEMPLATES, signWord, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
@@ -83,7 +83,9 @@ if (OVERTURE_FILE) for (const p of read<{ places: Array<{ id: string; name: stri
   addEv([p.lng, p.lat], { source: 'overture', id: p.id, name: p.name, addr: p.addr, status: p.status, conf: p.confidence, via: p.src, front: !OFFICE.test(p.cat ?? ''), tags: p.cat && OVERTURE_TAGS[p.cat] ? { ...OVERTURE_TAGS[p.cat], name: p.name } : undefined });
 }
 const HORECA_FILE = latest('data/retail-ground', /^horeca-licences-\d+\.json$/);
-const LICENCE_TAGS: Record<string, Record<string, string>> = { 'Café': { amenity: 'bar' }, 'Café met zaalverhuur': { amenity: 'bar' }, Restaurant: { amenity: 'restaurant' }, 'Restaurant met zaalverhuur': { amenity: 'restaurant' }, Eethuis: { amenity: 'restaurant' }, Fastfood: { amenity: 'fast_food' }, Alcoholvrij: { amenity: 'cafe' }, Coffeeshop: { amenity: 'bar' } };
+const LICENCE_TAGS: Record<string, Record<string, string>> = { 'Café': { amenity: 'bar' }, 'Café met zaalverhuur': { amenity: 'bar' }, Restaurant: { amenity: 'restaurant' }, 'Restaurant met zaalverhuur': { amenity: 'restaurant' }, Eethuis: { amenity: 'restaurant' }, Fastfood: { amenity: 'fast_food' }, Alcoholvrij: { amenity: 'cafe' }, Coffeeshop: { shop: 'cannabis' } };
+// The register's coffeeshops are the city's coffeeshop register (category Coffeeshop, 154 rows on 2026-11-28): they type a
+// successor FSQ / Overture call a "coffee shop" (scoreStaleness), and a gap filled there draws the coffeeshop template.
 if (HORECA_FILE) for (const r of read<{ rows: Array<{ id: number; name: string; address: string; category: string; status: string; begin: string | null; end: string | null; at: [number, number] | null }> }>(`data/retail-ground/${HORECA_FILE}`).rows) {
   // The register's name field sometimes carries the licensees' names and birth dates on further lines: keep the first.
   const first = (r.name ?? '').split(/\r?\n/)[0].trim();
@@ -91,7 +93,10 @@ if (HORECA_FILE) for (const r of read<{ rows: Array<{ id: number; name: string; 
   const name = r.category === 'Coffeeshop' && !/coffee ?shop/i.test(first) ? `Coffeeshop ${first}` : first;
   addEv(r.at, { source: 'horeca', id: String(r.id), name, addr: r.address, status: r.status, date: r.begin, end: r.end, front: r.category !== 'Hotel' && r.category !== 'Additionele horeca', tags: LICENCE_TAGS[r.category] ? { ...LICENCE_TAGS[r.category], name } : undefined });
 }
-const reads = fs.existsSync('data/retail-ground/sign-reads.json') ? read<{ reads: Record<string, { node: number; pano: string; date: string; v: string; name?: string; tag?: string; conf: number }> }>('data/retail-ground/sign-reads.json').reads : {};
+type SignRead = { node: number; pano: string; date: string; v: string; name?: string; tag?: string; conf: number };
+// sign-reads-stale.json: this lane's own reads (the panorama shows a sign the other sources miss, e.g. the coffeeshop
+// at De Clercqstraat 30 the register does not list); they override the shared reads for the same pand, here only.
+const reads: Record<string, SignRead> = Object.assign({}, ...['sign-reads.json', 'sign-reads-stale.json'].map(f => `data/retail-ground/${f}`).filter(f => fs.existsSync(f)).map(f => read<{ reads: Record<string, SignRead> }>(f).reads));
 
 // --- OSM last edit (the OSM API's multi-fetch, 400 ids a call, about one call a second), cached:
 // id -> [last edit YYYY-MM-DD, version, 0 when deleted since the Overpass cache].
@@ -141,7 +146,7 @@ for (const { pand, r, node } of rowsToMatch) {
   else { unmatched++; name = word; source = 'unmatched'; }
   const from = node?.at ?? at, near: Evidence[] = [];
   for (const e of evGrid.near(from)) { const d = dist(from, e.at); if (d <= 60) near.push({ ...e, d }); }
-  if (rd && (!node || String(rd.node) === node.id.split('/')[1])) near.push({ source: 'read', id: rd.pano, name: rd.name ?? '', d: 0, date: rd.date, status: rd.v, conf: rd.conf });
+  if (rd && (!node || String(rd.node) === node.id.split('/')[1])) near.push({ source: 'read', id: rd.pano, name: rd.name ?? '', d: 0, date: rd.date, status: rd.v, conf: rd.conf, ...(rd.tag && rd.name ? { tags: { ...Object.fromEntries([rd.tag.split('=') as [string, string]]), name: rd.name } } : {}) });
   const checkDate = [tags.check_date, tags['check_date:opening_hours'], tags['survey:date']].filter(Boolean).sort().pop();
   const row: StaleRow = { name, street: tags['addr:street'], housenumber: tags['addr:housenumber'], checkDate, edited: node ? meta[node.id]?.[0] : undefined, deleted: node ? meta[node.id]?.[2] === 0 : false, chain: chain || !!tags.brand || !!tags['brand:wikidata'], horeca: /^(cafe|restaurant|bar|pub|fast_food)$/.test(tags.amenity ?? ''), near };
   // A row only a source filled (FSQ add) is its own evidence; score it on the sources alone.
@@ -161,7 +166,7 @@ for (const s of scored) {
   if (s.score.verdict === 'stale' && su && sut) {
     const r = ext.buildings[s.pand];
     // By template name, not index: the staged extract's `templates` list may predate newer templates (deli).
-    stale[s.pand] = [sut, r[1], r[2], signWord(su.name.replace(/['’]s\b/gi, 's').replace(/\s+\d+e$/i, '')), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
+    stale[s.pand] = [sut, r[1], r[2], successorWord(su.name), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
   }
 }
 // --- R6d: unnamed rows a current source names (gapTenant): the same `stale` map, the same flag.
@@ -201,7 +206,7 @@ for (const [pand, r] of unnamedRows) {
   const e = gapTenant(near.filter(fits), taken, TODAY), t = e?.tags ? templateForTags(e.tags) : null;
   if (!e || !t) continue;
   named.set(pand, e);
-  stale[pand] = [t, r[1], r[2], signWord(e.name.replace(/['’]s\b/gi, 's')), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
+  stale[pand] = [t, r[1], r[2], successorWord(e.name), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
   out[pand] = { name: '', t: ext.templates[r[0]], source: 'unnamed row', at, verdict: 'named', score: 0, signals: [], successor: { name: e.name, source: e.source, id: e.id, addr: e.addr, date: e.date, t } };
 }
 

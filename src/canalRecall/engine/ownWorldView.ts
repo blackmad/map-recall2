@@ -885,7 +885,7 @@ export class OwnWorldView implements WorldViewOracles {
       json('shopfronts.json').then(data => { if (data && api?.setShopfronts) { api.setShopfronts(data); this.decorateCity(); } }),
       // Shopfront templates (lane retail-ground, `?retailGround=1`): fetched only with the flag on.
       // Ground floors (lane ground-floor, `?groundFloor=1`): installed before the templates stamp them, fetched only with the flag on.
-      ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); } })] : []),
+      ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); if (data.stale && api.shopStaleOn?.()) this.pushPois(); } })] : []),
       // Shop anchors (lane shop-band-ground, `?shopRun=1`, shopRun.ts): fetched only with the flag on.
       ...(api?.shopRunOn?.() && api.setShopAnchors ? [json('shop-anchors.json').then(data => { if (data) { api.setShopAnchors(data); this.decorateCity(); } })] : []),
       json('monument-gables.json').then(data => {
@@ -1288,7 +1288,12 @@ export class OwnWorldView implements WorldViewOracles {
       this.pushPois();
     } catch (error) { this.fail('pois', error); }
   }
-  private pushPois(): void { this._labels.setPois([...this.orientationPois, ...this.placePois, ...this.brandedPois]); }
+  private pushPois(): void {
+    const pois = [...this.orientationPois, ...this.placePois, ...this.brandedPois];
+    // `?shopStale=1` (shopfronts.ts withoutStaleLabels): no name label for a business whose front a successor took.
+    const api = W().CanalRecallThreeBuildings;
+    this._labels.setPois(api?.withoutStaleLabels ? api.withoutStaleLabels(pois) : pois);
+  }
 
   private graphicsProbe(): Record<string, unknown> {
     const r = this.host.renderer;

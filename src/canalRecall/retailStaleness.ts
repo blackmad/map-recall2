@@ -15,6 +15,7 @@
 // the corner does not keep a closed one alive. Pure: Node scripts (scripts/retail-ground/staleness.ts) and tests.
 
 import { sameName, MATCH_M } from './retailSources.js';
+import { signWord } from './retailTemplates.js';
 
 export type StaleSource = 'fsq' | 'fsqClosed' | 'overture' | 'horeca' | 'read';
 export type Evidence = {
@@ -125,6 +126,20 @@ export function looseSameName(a: string, b: string): boolean {
   return ja.length >= 5 && jb.length >= 5 && editWithin(ja, jb, 2);
 }
 
+/** Longest board word a successor keeps whole (signWord stops at 14, which cut "Jan Pieter IJsje" to "JAN PIETER"). */
+export const SUCCESSOR_WORD_MAX = 18;
+/**
+ * The board word for a successor (only the `stale` map, so `?shopStale=1`; signWord's own output is unchanged): the
+ * whole name when it fits SUCCESSOR_WORD_MAX, else signWord's cut. A possessive 's joins its word (CHEECH CHONGS), a
+ * branch number goes ("2e"), and so do the words signWord drops (COFFEESHOP, CAFE, BV, ...).
+ */
+export function successorWord(name: string): string {
+  const clean = name.replace(/['’]s\b/gi, 's').replace(/\s+\d+e$/i, '').replace(/\s*\(.*\)\s*$/, '');
+  const whole = clean.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ')
+    .split(/\s+/).filter(w => w && !/^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET|\d+E)$/.test(w)).join(' ');
+  return whole && whole.length <= SUCCESSOR_WORD_MAX ? whole : signWord(clean);
+}
+
 const newest = (...ds: Array<string | null | undefined>) => ds.filter((d): d is string => !!d).sort().pop();
 const SUCCESSOR_RANK: Record<StaleSource, number> = { read: 0, horeca: 1, fsq: 2, overture: 3, fsqClosed: 9 };
 
@@ -179,7 +194,10 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
     // confirmation (the FSQ record may lack the address) is dated by that sighting.
     const sighted = (u: Evidence) => row.near.find(e => (e.source === 'fsq' || e.source === 'horeca') && e.d <= MATCH_M && sameName(u.name, e.name) && !!e.date && e.date >= FRESH_FROM && (!confirmedOn || e.date > confirmedOn));
     // A building many businesses share one address with (a hotel's restaurants, a mall) says nothing about this one.
-    if (new Set(rivals.map(e => tokens(e.name).join(''))).size >= 3) rivals.length = 0;
+    // Names count once per business (looseSameName: "Second Cheech and Chong's" is "Cheech & Chong's 2e").
+    const businesses: string[] = [];
+    for (const e of rivals) if (!businesses.some(b => looseSameName(b, e.name))) businesses.push(e.name);
+    if (businesses.length >= 3) rivals.length = 0;
     const dated = [...rivals.filter(e => e.source !== 'overture'), ...rivals.filter(e => e.source === 'overture' && sighted(e)).map(e => ({ ...e, date: sighted(e)!.date }))];
     const undated = rivals.filter(e => e.source === 'overture' && !sighted(e));
     // A dated rival is the strong signal; Overture (no date) alone only says "check", unless a dated one agrees.
@@ -194,6 +212,17 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
     const nameable = (e: Evidence) => !/\b(b\.?\s?v\.?|v\.?o\.?f\.?|holding|beheer)\s*$/i.test(e.name.trim()) && !(own && tokens(e.name).join('').startsWith(own.street.slice(0, 8)));
     const pick = [...rivals].filter(nameable).sort((a, b) => SUCCESSOR_RANK[a.source] - SUCCESSOR_RANK[b.source] || (b.date ?? '').localeCompare(a.date ?? ''))[0];
     if (pick) successor = pick;
+  }
+  // A panorama read that names another business with its kind is the best successor there is (it was seen there).
+  const readSucc = read && read.status === 'other' && (read.conf ?? 0) >= 0.6 && read.tags && read.name.trim() ? { ...read, name: read.name.replace(/\s*\(.*\)\s*$/, '') } : undefined;
+  if (readSucc) successor = readSucc;
+  // The city's coffeeshop register types a successor its sources call a café or a "coffee shop" (FSQ and Overture use
+  // that for espresso bars too): a licensed coffeeshop at its address, or at this row's, is what is there.
+  if (successor && successor.tags && successor.tags.shop !== 'cannabis') {
+    const sa = successor.addr ? parseGroundAddress(successor.addr) : null;
+    const reg = row.near.find(e => e.source === 'horeca' && e.tags?.shop === 'cannabis' && /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today)
+      && [sa, own].some(a => !!a && !a.upper && sameGroundAddress(a, e.addr ? parseGroundAddress(e.addr) : null)));
+    if (reg) successor = { ...successor, tags: { ...successor.tags, shop: 'cannabis', name: successor.name } };
   }
 
   // Moved: the same business is listed (fresh) at another address near by, and nowhere at this one.
@@ -211,7 +240,7 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
 
   const score = signals.reduce((s, v) => s + v.w, 0);
   const verdict = verdictOf(score, !!row.chain, signals);
-  return { score, verdict, signals, ...(successor && signals.some(s => s.kind === 'superseded') ? { successor } : {}) };
+  return { score, verdict, signals, ...(successor && signals.some(s => s.kind === 'superseded' || (s.kind === 'readOther' && successor!.source === 'read')) ? { successor } : {}) };
 }
 
 /** A chain branch reads `stale` only on evidence about its own address (another business there, a closed or moved
@@ -257,6 +286,15 @@ export function gapTenant(near: readonly Evidence[], taken: (name: string) => bo
 // `?shopStale=1` (default off): a row the score lists `stale` that has a successor (the business a dated source now
 // puts at its address), and an unnamed row a current source names (gapTenant), draw that business's row from the
 // extract's `stale` map; every other row is unchanged.
+/** A map label within this of a retired row's point names that row's business (m). */
+export const RETIRED_LABEL_M = 30;
+/** Whether a map name label is a business whose front a successor took: one of `gone` ([lng, lat, its old board word])
+ *  within RETIRED_LABEL_M whose word is the label's sign word or the same name. */
+export function retiredLabel(text: string, at: [number, number], gone: ReadonlyArray<[number, number, string]>): boolean {
+  const word = signWord(text);
+  return gone.some(([lng, lat, w]) => Math.hypot((lng - at[0]) * 67967, (lat - at[1]) * 111320) <= RETIRED_LABEL_M && (w === word || looseSameName(w, text)));
+}
+
 export const SHOP_STALE_DEFAULT = false;
 export function shopStaleEnabled(search?: string | null, env?: string | null): boolean {
   const q = search ? /[?&]shopStale=([01])\b/.exec(search)?.[1] : undefined;

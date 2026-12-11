@@ -1,0 +1,7 @@
+{
+  "source": "Amsterdam street panoramas (data.amsterdam.nl, CC BY 4.0), cut with scripts/retail-ground/front-photos.ts; read by Claude Opus in lane shop-tenant-data-20261211",
+  "use": "scripts/retail-ground/staleness.ts only (successors under ?shopStale=1); the shop-template build's sign-reads.json corrections are untouched",
+  "reads": {
+    "0363100012156077": { "node": 2809223508, "pano": "recording_2025-07-03_08-35-58_00434", "date": "2025-07-03", "reader": "opus shop-tenant-data-20261211", "v": "other", "tag": "shop=cannabis", "name": "Coffeeshop Cheech & Chong's", "conf": 0.95 }
+  }
+}
