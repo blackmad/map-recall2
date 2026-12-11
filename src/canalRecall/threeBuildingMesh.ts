@@ -624,6 +624,9 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
       const a = Math.max(0.3, Math.min(on(own.s[0], own.s[1]), on(own.s[2], own.s[3]))), z = Math.min(L - 0.3, Math.max(on(own.s[0], own.s[1]), on(own.s[2], own.s[3])));
       if (z - a >= 2 && off((own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2) < 3 && z - a > s1 - s0) { s0 = a; s1 = z; }
     } else if (!front.units?.length && L <= HOST_LONG_RUN_M && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
+    // Note 838bed6c (Koffie Salon, Eerste Helmersstraat, pand 0363100012162951): a 5.3 m run the default front already
+    // fills is the store's whole run too, so it wraps its corner.
+    else if (!front.units?.length && L <= HOST_LONG_RUN_M && s1 - s0 >= L - 0.6 - 1e-6) filledRun = true;
   }
   // The census (scripts/feedback/extras-census.ts) measures against the store's run with the rule off too.
   const storeSpans = frontGroundProbe.sink ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
