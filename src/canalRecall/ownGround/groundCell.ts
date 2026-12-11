@@ -35,6 +35,7 @@ import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
 import { pierMesh, pierOverWater, type PlacedPier } from './piers.js';
 import { pavedAreaSurface, type OsmGroundExtract } from './osmGround.js';
+import { buildGroundExtras, drawMotorRail, drawMotorSign, motorEntrySigns, motorRails, type GroundExtrasCell, type GroundExtrasStats } from './groundExtras.js';
 import { buildParks, cullCovered, decodeLine, drapeBisect, flatten, CULL_MARGIN_M, CULL_RES_M, CLEARANCE_M, CLEARANCE_FAR_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParkBuildStats, type ParksCell, type SurfaceRaster } from './parks.js';
 import { COURTYARD_SURFACES, type CourtyardsCell } from './courtyards.js';
 import { OPEN_GROUND_COVERS, OPEN_GROUND_DRAPE, OPEN_GROUND_LAYER, OPEN_GROUND_LIFT, type OpenGroundCell } from './groundSurface.js';
@@ -74,9 +75,11 @@ export type GroundLayer =
   /** Railway tracks (railTracks.ts, issue #124). Appended: layer ids stay. */
   | 'ballast' | 'track'
   /** Bare unpaved ground (open-ground-v1, groundSurface.ts; lane open-ground-look 2026-11-10). Appended: layer ids stay. */
-  | 'bare';
+  | 'bare'
+  /** Sports pitches (ground-extras-v1, groundExtras.ts; lane feedback-older-20261211): turf, clay / tartan. Appended: layer ids stay. */
+  | 'turf' | 'clay';
 
-export const GROUND_LAYERS: readonly GroundLayer[] = ['land', 'park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'hedge', 'furniture', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb', 'paint', 'tram', 'bollard', 'water', 'quay', 'deckBody', 'deckTop', 'garden', 'ballast', 'track', 'bare'];
+export const GROUND_LAYERS: readonly GroundLayer[] = ['land', 'park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'hedge', 'furniture', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'kerb', 'paint', 'tram', 'bollard', 'water', 'quay', 'deckBody', 'deckTop', 'garden', 'ballast', 'track', 'bare', 'turf', 'clay'];
 
 /** Transferable mesh arrays. Colours are sRGB 0..1 when present. */
 export interface PackedMesh { positions: Float32Array; normals: Float32Array; uvs: Float32Array; indices: Uint32Array; colors?: Float32Array }
@@ -104,7 +107,7 @@ export interface BuiltCell {
   tiles?: Partial<Record<GroundLayer, import('./cellTiles.js').CellTile[] | null>>;
   /** Source code per triangle per layer (sourceTrace.ts), only when tracing is on (diagnostics). */
   sources?: Partial<Record<GroundLayer, Uint8Array>>;
-  stats: { triangles: number; byLayer: Record<string, number>; ways: number; areas: number; decks: number; flatDecks: number; buildMs: number; bytes: number; bridges: BridgeStats; parks: (ParkBuildStats & { ms: number; fillCulled?: number; landCulled?: number }) | null; pockets?: PocketStats | null; greenLandCulled?: number; /** OSM green rings cut out of the paved area fills (areas + holes). */ greenCut?: number; /** Build time per phase, ms (diagnostics). */ phases?: Record<string, number>; /** roads-v1 (roadSurfaces.ts): what the surveyed partition drew, the land quads culled under it, the street pass's clips. */ /** Rail viaducts over streets (railViaducts.ts) the cell drew: deck, wall and floor heights. */ viaducts?: ViaductBuild[]; /** OSM green fills drawn as courtyard `garden`. */ courtyardGreens?: number; roads?: (RoadBuildStats & { landCulled: number; coveredWays: number; clipped?: Record<string, number>; decksCovered: number; /** Footway islands between parking bays drawn as street. */ parkingIslands?: number; /** Footway strips across the road at a crossing drawn as carriageway. */ crossingStrips?: number; /** Fietsstraat sections drawn grey on the photo's evidence. */ greyFiets?: number; /** Road-level polygons drawn as pedestrian-zone plateaus (zonePlateaus.ts). */ zonePlateaus?: number; /** surveyMarkings.ts: what the survey-aware markings drew. */ markings?: SurveyMarkingStats | null; /** cycleThrough.ts: red bands across junction mouths. */ through?: ThroughStats | null }) | null; courtyards?: number; /** open-ground-v1 areas the cell drew (groundSurface.ts). */ openGround?: number; /** railTracks.ts: what the cell's railway tracks drew. */ rails?: RailBuildStats; /** tunnels.ts clipMeshAtCuts: triangles split at the tunnel wall lines (R5-C2). */ portalClip?: PortalClipStats };
+  stats: { triangles: number; byLayer: Record<string, number>; ways: number; areas: number; decks: number; flatDecks: number; buildMs: number; bytes: number; bridges: BridgeStats; parks: (ParkBuildStats & { ms: number; fillCulled?: number; landCulled?: number }) | null; pockets?: PocketStats | null; greenLandCulled?: number; /** OSM green rings cut out of the paved area fills (areas + holes). */ greenCut?: number; /** Build time per phase, ms (diagnostics). */ phases?: Record<string, number>; /** roads-v1 (roadSurfaces.ts): what the surveyed partition drew, the land quads culled under it, the street pass's clips. */ /** Rail viaducts over streets (railViaducts.ts) the cell drew: deck, wall and floor heights. */ viaducts?: ViaductBuild[]; /** OSM green fills drawn as courtyard `garden`. */ courtyardGreens?: number; roads?: (RoadBuildStats & { landCulled: number; coveredWays: number; clipped?: Record<string, number>; decksCovered: number; /** Footway islands between parking bays drawn as street. */ parkingIslands?: number; /** Footway strips across the road at a crossing drawn as carriageway. */ crossingStrips?: number; /** Fietsstraat sections drawn grey on the photo's evidence. */ greyFiets?: number; /** Road-level polygons drawn as pedestrian-zone plateaus (zonePlateaus.ts). */ zonePlateaus?: number; /** surveyMarkings.ts: what the survey-aware markings drew. */ markings?: SurveyMarkingStats | null; /** cycleThrough.ts: red bands across junction mouths. */ through?: ThroughStats | null }) | null; courtyards?: number; /** open-ground-v1 areas the cell drew (groundSurface.ts). */ openGround?: number; /** ground-extras-v1 (groundExtras.ts): what the cell drew. */ extras?: GroundExtrasStats; /** G1 / G3 signs at the entries of roads closed to bikes. */ motorSigns?: number; /** Guardrail along them, metres. */ motorRailM?: number; /** railTracks.ts: what the cell's railway tracks drew. */ rails?: RailBuildStats; /** tunnels.ts clipMeshAtCuts: triangles split at the tunnel wall lines (R5-C2). */ portalClip?: PortalClipStats };
 }
 
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
@@ -234,6 +237,10 @@ export interface CellInput {
   openGround?: OpenGroundCell | null;
   /** Open ground of the 3×3 neighbourhood (its outer rings hide this cell's land quads too). */
   openGroundAround?: readonly (OpenGroundCell | null)[];
+  /** The cell's ground extras (ground-extras-v1, groundExtras.ts: pitches, plaza walls, site fences); absent: none or off. */
+  extras?: GroundExtrasCell | null;
+  /** G1 / G3 signs where a road closed to bikes begins (groundExtras.ts motorEntrySigns); absent: `?motorSigns=0`. */
+  motorSigns?: boolean;
   project: (lngLat: [number, number]) => Vec2;
 }
 
@@ -638,6 +645,27 @@ export function buildCell(input: CellInput): BuiltCell {
     openGround++;
   }
 
+  // Ground extras (ground-extras-v1, groundExtras.ts; lane feedback-older-20261211): pitches over the paving they lie on,
+  // their lines, the BGT walls the plaza guard cuts at, building-site fences. Absent (`?groundExtras=0` or no extract):
+  // nothing here runs, the cell is byte-identical to before.
+  let extras: GroundExtrasStats | undefined;
+  if (input.extras) {
+    const built = buildGroundExtras(input.extras, onStreet, lod, drapeBound);
+    for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
+    extras = built.stats;
+  }
+  // Roads closed to bikes (feedback 3364e549): the G1 / G3 sign where one begins and guardrails along it, near ring only.
+  let motorSigns = 0, motorRailM = 0;
+  if (input.motorSigns && lod === 0) {
+    const local = ways.map(w => ({ id: w.id, tags: w.tags, points: w.points, half: w.section.halfWidth }));
+    const signs = motorEntrySigns(local, own), rails = motorRails(local, own);
+    const m = emptyMesh(true);
+    for (const sign of signs) drawMotorSign(m, sign, onStreet);
+    for (const rail of rails) motorRailM += drawMotorRail(m, rail, onStreet);
+    add('furniture', m, 'park');
+    motorSigns = signs.length;
+  }
+
   // Streets: bridge ways sampled finer (decks hump over metres).
   const only = (bridge: boolean) => (w: LocalWay) => own.has(w.id) && isBridgeWay(w) === bridge;
   // Canal-side pavements (kerb within 3.8 m of water; the mask saturates at MASK_RANGE_M) get Amsterdammertjes, near ring only.
@@ -912,7 +940,7 @@ export function buildCell(input: CellInput): BuiltCell {
   phase('pack');
   return {
     key, lod, detail, rect, layers: packed, mask: maskOut, ...(tracing ? { sources } : {}),
-    stats: { triangles, byLayer, ways: [...own].length, areas: areas.length, decks: input.decks.length, flatDecks: input.flatDecks.length, buildMs: Date.now() - t0, bytes, bridges, parks: parkStats ? { ...parkStats, fillCulled: parkFillCulled, landCulled } : null, pockets, greenLandCulled: greenCulled, greenCut, courtyardGreens, roads, phases, courtyards, ...(openGround ? { openGround } : {}), ...(viaducts.length ? { viaducts } : {}), ...(railStats ? { rails: railStats } : {}), ...(portalClip.split ? { portalClip } : {}) },
+    stats: { triangles, byLayer, ways: [...own].length, areas: areas.length, decks: input.decks.length, flatDecks: input.flatDecks.length, buildMs: Date.now() - t0, bytes, bridges, parks: parkStats ? { ...parkStats, fillCulled: parkFillCulled, landCulled } : null, pockets, greenLandCulled: greenCulled, greenCut, courtyardGreens, roads, phases, courtyards, ...(openGround ? { openGround } : {}), ...(extras ? { extras } : {}), ...(motorSigns ? { motorSigns } : {}), ...(motorRailM ? { motorRailM: Math.round(motorRailM) } : {}), ...(viaducts.length ? { viaducts } : {}), ...(railStats ? { rails: railStats } : {}), ...(portalClip.split ? { portalClip } : {}) },
   };
 }
 
@@ -937,9 +965,9 @@ export const PARK_RANK: Partial<Record<GroundLayer, number>> = { lawn: 1.2, gard
 /** Polygon-offset rank of coplanar layers (gameGround.ts OFFSET): later wins a tie. */
 /** An OSM green fill with no road polygon within this of its outline is a courtyard (drawn as `garden`). */
 export const COURTYARD_ROAD_M = 3;
-export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, ballast: 3, track: 3 };
+export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, ballast: 3, track: 3, turf: 3.5, clay: 3.5 };
 /** Mask channel that cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */
-export const CUT_CHANNEL: Partial<Record<GroundLayer, 0 | 1>> = { land: 0, park: 0, garden: 0, wood: 0, square: 0, parking: 0, lawn: 0, bed: 0, shrub: 0, bark: 0, sand: 0, parkGravel: 0, parkPath: 0, pond: 0, bare: 0, asphalt: 1, klinker: 1, brick: 1, cycle: 1, paving: 1, gravel: 1, kerb: 1, paint: 1, tram: 1, bollard: 1 };
+export const CUT_CHANNEL: Partial<Record<GroundLayer, 0 | 1>> = { land: 0, park: 0, garden: 0, wood: 0, square: 0, parking: 0, lawn: 0, bed: 0, shrub: 0, bark: 0, sand: 0, parkGravel: 0, parkPath: 0, pond: 0, bare: 0, turf: 1, clay: 1, asphalt: 1, klinker: 1, brick: 1, cycle: 1, paving: 1, gravel: 1, kerb: 1, paint: 1, tram: 1, bollard: 1 };
 
 /** Topmost first; within 2 cm the higher draw rank wins, as the polygon offsets make it on screen. */
 export function compareHits(p: { layer: GroundLayer; z: number }, q: { layer: GroundLayer; z: number }): number {

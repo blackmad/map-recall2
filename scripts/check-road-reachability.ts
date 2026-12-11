@@ -330,8 +330,9 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     // 3364e549 "can't drive here, should I be able to?": the rider stood on the A10 (Ringweg-West, a motorway bridge),
     // closed to bikes by law (bikeAccess.ts); the service road beside it (4.3 m) joins the city.
     // 48c3a4fe "need to not get stuck here": the Oosterdok quay's parking strip by the Prins Hendrikkade, 17.9 m from
-    // the quay path's nearest node. Still open: a 4 m strip with no BGT wegdeel (tree beds, drawn as paving) blocks the
-    // way south-west to the Prins Hendrikkade, 25 m off and 64 m round by the guard's flood (routed to the BGT plaza lane).
+    // the quay path's nearest node. The 64 m way round to the Prins Hendrikkade (25 m off) is real: the strip between the
+    // parking and the quay path is a BGT scheiding muur (G0363.dc96085bd8434028ab0ff8b43e93af5f, a 0.4 m x 100 m seat
+    // wall, in the 2025 panorama), which the game now draws (groundExtras.ts plaza walls) so the guard has a cause.
     ['Derkinderenstraat roundabout (607c81d9)', 52.359338, 4.840589, 12],
     ['Service road beside the A10 (3364e549)', 52.351889, 4.842700, 10],
     ['Oosterdok quay by the Prins Hendrikkade (48c3a4fe)', 52.372276, 4.910159, 20],
