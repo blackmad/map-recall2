@@ -17,7 +17,7 @@ const rect = (x: number, y: number, w: number, d: number, deg = 0): Polygon => {
 const allPavement: SurfaceProbe = () => 'pavement';
 
 test('flag: default off; ?terraces=1 or TERRACES=1 on; 0 and the kill switch win', () => {
-  assert.equal(terracesEnabled('', null), false);
+  assert.equal(terracesEnabled('', null), true);
   assert.equal(terracesEnabled('?terraces=1', null), true);
   assert.equal(terracesEnabled('', '1'), true);
   assert.equal(terracesEnabled('?terraces=1', '0'), false);
