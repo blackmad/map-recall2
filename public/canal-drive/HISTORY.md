@@ -35,8 +35,6 @@
 - **Not verified, and what is left:** `TODO.md`, "Gate speed follow-ups". In short: CI under Node 24; the browser specs and Storybook in a full run of the new runner; the cold-run long poles, which need a quiet machine to profile.
 - **Checks.** `npm run test:check-canal`: 42 tests (the old chain's leaves all still run; units run exactly the steps' leaf commands; the scheduling rules; the lint key; the cache rules on a scratch git repository; the slot pool; the tracer on real processes, a worker thread killed mid-run and sharp).
 
-## Monument ensembles, round 1: Kloveniersburgwal 39–55, Herengracht 174–184, Keizersgracht 181–183, Raadhuisstraat 38–50, Prins Hendrikkade 162–175, Brouwersgracht 158–160, Korte Prinsengracht 97–101, Brouwersgracht 122–134, the old lane's five Centrum ensembles, Prins Hendrikkade 159–161 and 176, Rapenburg 41/51 (2026-12-09)
-
 ## Ride round 2026-12-11 (3): row colour, near rooms, per-branch boards, routing parts, feedback fixes
 
 - **Row colour default on** (integrate/depth-20261211, David "sure, wallruns=1 on by default"): see the depth section
