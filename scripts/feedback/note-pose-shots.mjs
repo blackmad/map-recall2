@@ -2,7 +2,8 @@
 // (context.player, converted to lng/lat through the note's camera centre) at its heading, with the note's camera
 // (`cam=fps` when the note's world pitch is past the chase cap of 75, the first-person eye). One frame per variant.
 //   PW_PORT=4496 node scripts/feedback/note-pose-shots.mjs <outdir> --notes 92c11038,82a2c4e9 [--variants 'before=;after=x=1']
-//     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]]
+//     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]] [--phone]
+// --phone: an iPhone viewport (390×844 at dpr 3, touch) instead of the desktop 1326×761.
 // BUNDLES_DIR=<dir> serves that directory's *.bundle.js (an after frame of a source change before the integrator
 // rebuilds the bundles); a variant `tag=@dir|qs` serves bundles from dir for that variant only.
 // Every frame: world settled (vectorMap.worldSettled) before the shot, the same seeded Math.random on every variant.
@@ -36,7 +37,7 @@ const browser = await chromium.launch({ executablePath: '/Applications/Google Ch
 for (const v of variants) for (const fpsGroup of [true, false]) {
   const group = poses.filter(p => p.fps === fpsGroup);
   if (!group.length) continue;
-  const context = await browser.newContext({ viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext(process.argv.includes('--phone') ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
   await context.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
   if (v.bundles) await context.route(/\/canal-drive\/.*\.bundle\.js/, route => {
     const file = path.join(v.bundles, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);

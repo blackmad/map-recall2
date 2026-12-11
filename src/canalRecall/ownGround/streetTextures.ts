@@ -91,7 +91,7 @@ export function asphaltGrain(size: number, amp: { fine: number; stones: number; 
  * brick per street, the bricks a few percent apart in brightness, none green, blue or purple. KLINKER_TONES' mix (±10 %
  * per channel, a blue-green and a purple brick) drew as a multicoloured mosaic at the rider's eye. BGT's
  * plus_fysiek_voorkomen is empty on these carriageways, so no per-street brick type exists to pick from: the rule is
- * city-wide. `?klinkerTone=muted`: brightness-led variation at KLINKER_MUTED_SHARE of the old spread, no hue casts.
+ * city-wide. 'muted' (the default): brightness-led variation at KLINKER_MUTED_SHARE of the old spread, no hue casts.
  */
 export const KLINKER_MUTED_SHARE = 0.35;
 export type KlinkerToneMode = 'mixed' | 'muted';
@@ -107,9 +107,9 @@ export function klinkerTones(mode: KlinkerToneMode): readonly (readonly [number,
 }
 /** The per-brick brightness jitter (0..255 units, centred) for a mode: 14 mixed, a third of it muted. */
 export function klinkerJitter(mode: KlinkerToneMode): number { return mode === 'mixed' ? 14 : 5; }
-/** `?klinkerTone=muted` (or `window.__canalRecallKlinkerTone`); default 'mixed' (unchanged). */
+/** Default 'muted' (integrator 2026-12-11); `?klinkerTone=mixed` or `?klinkerTone=0` (or `window.__canalRecallKlinkerTone`) draws the old mix. */
 export function klinkerToneFlag(search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): KlinkerToneMode {
   const forced = (globalThis as { __canalRecallKlinkerTone?: string }).__canalRecallKlinkerTone;
   const asked = forced ?? new URLSearchParams(search).get('klinkerTone');
-  return asked === 'muted' ? 'muted' : 'mixed';
+  return asked === 'mixed' || asked === '0' || asked === 'false' || asked === 'off' ? 'mixed' : 'muted';
 }
