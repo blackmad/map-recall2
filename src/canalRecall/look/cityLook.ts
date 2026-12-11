@@ -499,24 +499,30 @@ cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) <
 const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
 cityC /= max(1.0 - cityGlassK, 1e-4);`;
 /**
- * The window's identity for its interior (dark room or curtain): the world position of its centre, from the pixel's
- * position and the screen derivatives of position and facade uv (chunk quads restart their uv, so the uv alone repeats
- * per storey type), quantised to 0.7 m. A slot mesh's pane has no window table: one interior, hash 0.5.
+ * The window's identity for its interior (dark room or curtain): the world position of its pane's centre, from the
+ * pixel's position and the screen derivatives of position and facade uv (chunk quads restart their uv, so the uv alone
+ * repeats per storey type), quantised to 0.7 m. The same derivatives give where on the pane the pixel is (q -1..1, metres
+ * across, metres per pixel) and the storey (ground: the centre under 3.6 m). A slot mesh's pane has no window table:
+ * one interior, hash 0.5, the pane's centre (look/glassReflect.ts PANE_NONE).
  */
 const GLASS_VIEW_EMISSIVE = /* glsl */ `
 if (cityGlassK > 0.0) {
-  float cityGlassId = 0.5;
+  float cityGlassId = 0.5, cityGround = 0.0;
+  vec4 cityQa = vec4(0.0);
 #ifndef CITY_SLOT
   vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
   vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
     vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;
-    vec3 cityC0 = cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
-    cityGlassId = cityGlassHash(floor((vec4(cityC0 - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz / 0.7));
+    vec3 cityW0 = (vec4(cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
+    cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;
+    float cityMu = length(cityPU);
+    cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, cityMu * length(vec2(cityUX.x, cityUY.x)));
   }
 #endif
-  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId) * cityGlassK;
+  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, cityQa, cityGlassPx, cityGround) * cityGlassK;
 }`;
 const dbg = (i: number) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map(c => (c / 255).toFixed(1)).join(', ')}, 1.0)`;
 /**
@@ -714,7 +720,8 @@ const FRAGMENT_DECLS = fragmentDecls(WINDOW_SDF_GLSL);
 const GLASS_VIEW_FRAGMENT_DECLS = /* glsl */ `
 uniform highp float slotBase;
 float cityGlassK = 0.0;
-vec2 cityGlassOff = vec2(0.0);
+vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
+float cityGlassPx = 1e3;
 ${GLASS_VIEW_GLSL}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 
