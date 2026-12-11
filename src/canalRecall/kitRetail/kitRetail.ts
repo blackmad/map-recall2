@@ -267,7 +267,42 @@ export interface KitRetailPand {
   /** Side faces in RD metres that draw a shopfront, with the reason. */
   sides: (SideFace & {why: SideEvidence})[];
 }
-export interface KitRetailInput { pands: Map<string, KitRetailPand> }
+export interface KitRetailInput {
+  pands: Map<string, KitRetailPand>;
+  /**
+   * Tenant dress (lane shop-kit-dress-20261211, feedback triage R2): the live row's chain look by chain key. When given, a
+   * pand whose live row is a chain (Ekoplaza, Intertoys) letters its one baked sign slot in the chain's fascia and letter
+   * colours and word, and paints a baked awning in the chain's awning colour (`dressShopSlot`). Absent = unchanged.
+   */
+  dress?: (chainKey: string) => ChainLook | undefined;
+}
+
+/** A chain's board as the street template draws it (retailChains.ts RetailChain: fascia, letters, awning, word). */
+export interface ChainLook { word: string; fascia: string; letters: string; awning?: string }
+
+/** A fabric awning with no measured extent covers the shop zone, not the whole front (`awning.fit: 'shop'`, feedback 340ca81f). */
+export function fitShopAwning<S extends ShopfrontIntent | undefined>(sf: S): S {
+  const a = sf?.awning;
+  if (!sf || !a || a.extent || a.fit || a.style === 'rigid' || a.style === 'none' || !(sf.bays || sf.residentialDoor || sf.shopShare !== undefined)) return sf;
+  return {...sf, awning: {...a, fit: 'shop' as const}};
+}
+
+/**
+ * The kit's baked shopfront in the live chain's colours: fascia board and sign background = chain fascia, letters = chain
+ * letters, the sign reads the chain's word (when the kit's glyphs can letter it), a baked awning takes the chain's awning
+ * colour. Geometry (pui, glazing, doors, sign mount and span, awning extent) stays the strip's. Returns `sf` itself when
+ * nothing changes. A front with no fascia and no sign is left alone: the kit has no board to paint.
+ */
+export function dressShopSlot(sf: ShopfrontIntent, chainKey: string, chain: ChainLook): ShopfrontIntent {
+  if (!sf.fascia && !sf.sign) return sf;
+  const word = signTextOf(chain.word) ?? sf.sign?.text;
+  if (!word) return sf;
+  const fascia = chain.fascia.toLowerCase(), letters = chain.letters.toLowerCase();
+  const sign = {...(sf.sign ?? {span: 0.7}), text: word, textColour: letters, background: fascia};
+  const awning = sf.awning && chain.awning ? {...sf.awning, colour: chain.awning.toLowerCase()} : sf.awning;
+  const note = `kit dress: chain ${chainKey} board ${fascia}/${letters}${awning !== sf.awning ? `, awning ${awning!.colour}` : ''}`;
+  return {...sf, ...(sf.fascia ? {fasciaColour: fascia} : {}), sign, ...(awning ? {awning} : {}), evidence: sf.evidence ? `${sf.evidence}; ${note}` : note};
+}
 
 /** One pand's slot decision over its fronts: one live business per pand, so a pand with two baked shops keeps both. */
 export function decidePand<F extends {shopfront?: ShopfrontIntent}>(fronts: readonly F[], live: LiveShop | null, groundFloorDate: string | null | undefined): {decision: SlotDecision; front: number} {
@@ -284,8 +319,19 @@ export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: 
     const p = input.pands.get(intent.pandId);
     const {decision, front} = decidePand(intent.fronts, p?.live ?? null, dates(intent.pandId));
     decisions.set(intent.pandId, decision);
-    if (decision.use !== 'live') return intent;
-    return {...intent, fronts: intent.fronts.map((f, k) => k === front ? {...f, shopfront: fillShopSlot(f.shopfront!, decision)} : f)};
+    const chainKey = p?.live?.chainKey, chain = chainKey && input.dress ? input.dress(chainKey) : undefined;
+    // The fronts the chain dresses: the slot's front, or on a multi-shop pand (Intertoys, Bilderdijkstraat 135-139, a
+    // shop on two fronts) every baked shopfront whose name agrees with the chain's.
+    const dressAt = new Set(!chain ? [] : front >= 0 ? [front] : intent.fronts.flatMap((f, k) => (f.shopfront && (namesAgree(bakedNameOf(f.shopfront), chain.word) || namesAgree(bakedNameOf(f.shopfront), p?.live?.word)) ? [k] : [])));
+    // The dress also snaps every baked fabric awning without a measured extent to its shop zone (fitShopAwning).
+    const snap = !!input.dress && intent.fronts.some(f => fitShopAwning(f.shopfront) !== f.shopfront);
+    if (decision.use !== 'live' && !dressAt.size && !snap) return intent;
+    return {...intent, fronts: intent.fronts.map((f, k) => {
+      const own = input.dress && f.shopfront ? fitShopAwning(f.shopfront) : f.shopfront;
+      const filled = k === front ? fillShopSlot(own!, decision) : own;
+      const out = dressAt.has(k) ? dressShopSlot(filled!, chainKey!, chain!) : filled;
+      return out === f.shopfront ? f : {...f, shopfront: out};
+    })};
   });
   return {intents: out, decisions};
 }
