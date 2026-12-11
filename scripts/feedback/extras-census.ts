@@ -82,9 +82,16 @@ for (const tile of tiles) {
   if (++n % 20 === 0) console.error(`${n}/${tiles.length} tiles`);
 }
 if (groundMode) {
+  // Template pands whose ground storey a shown model owns (models/covers.json: cityExtras hides the pand as 'signature'),
+  // so no mesher front draws at all (notes c7d09365 Giant under a bespoke GLB, 3f545a9d Kinkerstraat under a block face).
+  const covers = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/canal-drive/models/covers.json'), 'utf8')).models as Record<string, { p?: string[] }>;
+  const coverOf = new Map<string, string>();
+  for (const [m, v] of Object.entries(covers)) for (const p of v.p ?? []) coverOf.set(`NL.IMBAG.Pand.${p}`, m);
+  const covered = [...G.pands].filter(id => coverOf.has(id)), face = covered.filter(id => coverOf.get(id)!.startsWith('chunk-face'));
   const ground = { frontGround: process.env.FRONT_GROUND ?? '', tiles: n, templatePands: G.pands.size, storeRunM: Math.round(G.storeM),
     houseCellsInRun: { m: Math.round(G.cellsM), pands: G.cellPands.size }, houseTrimInRun: { tris: G.decals, pands: G.decalPands.size },
-    houseExtrasInRun: { tris: G.extras, pands: G.extraPands.size } };
+    houseExtrasInRun: { tris: G.extras, pands: G.extraPands.size },
+    frontUnderModel: { pands: covered.length, blockFace: face.length, bespoke: covered.length - face.length } };
   console.log(JSON.stringify(ground, null, 1));
   const json = arg('json');
   if (json) fs.writeFileSync(json, JSON.stringify(ground, null, 1));
