@@ -51,7 +51,7 @@ import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT } from './retailFront.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
-import { shopInteriorsOn } from './shopProps/flags.js';
+import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
 import { roomTemplate } from './shopProps/interiors.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
@@ -596,7 +596,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane retail-pass round 2 (`?shopInteriors=1`): a room behind each window bay that lies on one flush piece of the
   // run; the wall is cut over the glass (riser top to door head) so the room shows through.
   const roomCuts: Array<{ e: Edge; cut: WallCut }> = [], rooms: number[] = [];
-  if (shopInteriorsOn() && roomTemplate(front.template) && !input.host) {
+  if ((shopInteriorsOn() && roomTemplate(front.template) || shop3dInteriorsOn()) && !input.host) {
     retailWindowBays(input, s0, s1).forEach(([c0, c1], bay) => {
       const p = c1 - c0 >= 0.6 ? run.parts.find(q => q.t0 <= c0 + 1e-6 && q.t1 >= c1 - 1e-6 && q.backM < 0.01) : undefined;
       if (!p) return;

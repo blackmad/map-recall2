@@ -23,6 +23,12 @@ export type RoomTheme = {
 /** Resolve the exact 3D interior archetype from chain id first, then template — zero mismatched or cloned interiors! */
 export function archetypeFor(tpl: string, id = ''): string {
   const k = String(id || '').toLowerCase();
+  // Lane shop-interiors-20261211 (ride notes 8318be3f, 34fc9d56, ee4d4a77, 2011111c): appliance and lamp shops, offices
+  // (an estate agent is not a pharmacy), and an explicit queer bar draws the cocktail bar's lit room.
+  if (/^(coolblue|mediamarkt|media-markt)$/.test(k) || tpl === 'appliance') return 'appliance';
+  if (tpl === 'lighting') return 'lighting';
+  if (tpl === 'famServices') return 'office';
+  if (tpl === 'queerBar') return 'cocktailBar';
   if (/^(bagels-and-beans)/.test(k)) return 'bagels';
   if (/^(wakuli)/.test(k)) return 'wakuli';
   if (/^(sla)$/.test(k) || tpl === 'sla') return 'saladBar';
@@ -101,6 +107,9 @@ export function archetypeFor(tpl: string, id = ''): string {
 /** Per-archetype room atmosphere with generative seeded variations (variant 0..3) so generic city stores never look identical! */
 export function roomThemeFor(arch: string, v = 0): RoomTheme {
   const vi = ((v | 0) % 4 + 4) % 4;
+  if (arch === 'office') return { wall: 0xeeeeea, wainscot: 0xd8d8d2, floor: 0x8c8478, floorStyle: 'wood', light: 0xf8faff, intensity: 2.9, frame: 0x2c3a4e };
+  if (arch === 'lighting') return { wall: 0x4a4540, wainscot: 0x2c2926, floor: 0x6a5a48, floorStyle: 'wood', light: 0xffe0a8, intensity: 3.2, frame: 0x26231f };
+  if (arch === 'appliance') return { wall: 0xf0f2f4, wainscot: 0xd8dcdf, floor: 0xb4b8bc, floorStyle: 'tile', light: 0xf6faff, intensity: 3.0, frame: 0x1d5fb4 };
   if (arch === 'bistro') {
     const bs = [
       { wall: 0xebd9c4, wainscot: 0x425c4c, floor: 0x7c5a3e, floorStyle: 'wood', light: 0xffd288, intensity: 2.9, frame: 0x24343c, awning: ['#2c4252', '#f4ece0'], blade: { hex: 0x24343c, glyph: 'bistro' } },

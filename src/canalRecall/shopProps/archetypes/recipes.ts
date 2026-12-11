@@ -5,6 +5,7 @@
 
 import type { InteriorCtx, InteriorShop } from './ctx.js';
 import { GroupNode, Recorder } from './ir.js';
+import { interiorPart0 } from './recipes-0.js';
 import { interiorPart1 } from './recipes-1.js';
 import { interiorPart2 } from './recipes-2.js';
 import { interiorPart3 } from './recipes-3.js';
@@ -70,7 +71,7 @@ export function buildInterior(rec: Recorder, arch: string, hw: number, z0: numbe
 
   const c: InteriorCtx = { THREE, g, tpl, vi, hw, z0, z1, active, M, box, cyl, sph, addPendants, addPlant, addBoard, addDuck };
   // One if/else chain in the original, split in four files at archetype boundaries; the last part holds the fallback.
-  if (!interiorPart1(c) && !interiorPart2(c) && !interiorPart3(c)) interiorPart4(c);
+  if (!interiorPart0(c) && !interiorPart1(c) && !interiorPart2(c) && !interiorPart3(c)) interiorPart4(c);
   return g;
 }
 

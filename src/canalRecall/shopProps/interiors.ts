@@ -20,7 +20,7 @@ export const roomTemplate = (template: string): boolean => (shopInteriorsAllOn()
 export const ROOM = { depthM: 2.4, backClearM: 0.04, lampPitchM: 1.2 } as const;
 
 /** Per template: walls, floor, ceiling and lamp colours (salons pale with dark floors; shops pale on concrete). */
-const ROOM_LOOKS: Record<string, { wall: string; floor: string; ceiling: string; lamp: string; accent?: string }> = {
+const ROOM_LOOKS: Record<string, RoomLook> = {
   hairdresser: { wall: '#ebe6dd', floor: '#3b3530', ceiling: '#e2ddd4', lamp: '#ffe6b0', accent: '#2a2826' },
   florist: { wall: '#e6dfd2', floor: '#6f6152', ceiling: '#ddd6c9', lamp: '#fff1cf' },
   bike: { wall: '#d9d6cf', floor: '#6d6b67', ceiling: '#d2cfc8', lamp: '#f4f6ff' },
@@ -33,8 +33,9 @@ const ROOM_LOOKS: Record<string, { wall: string; floor: string; ceiling: string;
  * the two side walls, a ceiling, a skirting band and lamps hanging over the room about every ROOM.lampPitchM, lit.
  * 12 + 2 per lamp tris (and 2 for a salon's dark wainscot).
  */
-export function roomTris(template: string, c0: number, c1: number, floor: number, ceil: number, seed: string, depthM: number = ROOM.depthM): PropTri[] {
-  const look = ROOM_LOOKS[template] ?? ROOM_LOOKS.florist, m = new Mesh(), D = depthM;
+export type RoomLook = { wall: string; floor: string; ceiling: string; lamp: string; accent?: string };
+export function roomTris(template: string, c0: number, c1: number, floor: number, ceil: number, seed: string, depthM: number = ROOM.depthM, over?: RoomLook): PropTri[] {
+  const look = over ?? ROOM_LOOKS[template] ?? ROOM_LOOKS.florist, m = new Mesh(), D = depthM;
   const P = (x: number, y: number, z: number): V3 => [x, y, z];
   m.quad(P(c0, -D, floor), P(c1, -D, floor), P(c1, -D, ceil), P(c0, -D, ceil), look.wall, [0, 1, 0]);
   m.quad(P(c0, -D, floor), P(c1, -D, floor), P(c1, 0, floor), P(c0, 0, floor), look.floor, [0, 0, 1]);
