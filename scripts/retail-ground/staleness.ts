@@ -18,7 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { scoreStaleness, markDuplicates, gapTenant, successorWord, type Evidence, type StaleRow, type StaleScore } from '../../src/canalRecall/retailStaleness.ts';
+import { scoreStaleness, markDuplicates, gapTenant, successorWord, sureSuccessor, type Evidence, type StaleRow, type StaleScore } from '../../src/canalRecall/retailStaleness.ts';
 import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { fsqTags } from '../../src/canalRecall/retailFsq.ts';
 import { CHAIN_TEMPLATES, signWord, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
@@ -84,14 +84,16 @@ if (OVERTURE_FILE) for (const p of read<{ places: Array<{ id: string; name: stri
 }
 const HORECA_FILE = latest('data/retail-ground', /^horeca-licences-\d+\.json$/);
 const LICENCE_TAGS: Record<string, Record<string, string>> = { 'Café': { amenity: 'bar' }, 'Café met zaalverhuur': { amenity: 'bar' }, Restaurant: { amenity: 'restaurant' }, 'Restaurant met zaalverhuur': { amenity: 'restaurant' }, Eethuis: { amenity: 'restaurant' }, Fastfood: { amenity: 'fast_food' }, Alcoholvrij: { amenity: 'cafe' }, Coffeeshop: { shop: 'cannabis' } };
+// The licence's specification is more exact than its category where it names the trade (IJswinkel IJburg: Alcoholvrij / IJssalon).
+const SPEC_TAGS: Record<string, Record<string, string>> = { IJssalon: { amenity: 'ice_cream' }, Snackbar: { amenity: 'fast_food' }, Grillroom: { amenity: 'fast_food' }, Cafetaria: { amenity: 'fast_food' }, Afhaalrestaurant: { amenity: 'fast_food' }, 'Fastfood restaurant': { amenity: 'fast_food' }, Broodjeszaak: { amenity: 'fast_food', cuisine: 'sandwich' } };
 // The register's coffeeshops are the city's coffeeshop register (category Coffeeshop, 154 rows on 2026-11-28): they type a
 // successor FSQ / Overture call a "coffee shop" (scoreStaleness), and a gap filled there draws the coffeeshop template.
-if (HORECA_FILE) for (const r of read<{ rows: Array<{ id: number; name: string; address: string; category: string; status: string; begin: string | null; end: string | null; at: [number, number] | null }> }>(`data/retail-ground/${HORECA_FILE}`).rows) {
+if (HORECA_FILE) for (const r of read<{ rows: Array<{ id: number; name: string; address: string; category: string; spec?: string; status: string; begin: string | null; end: string | null; at: [number, number] | null }> }>(`data/retail-ground/${HORECA_FILE}`).rows) {
   // The register's name field sometimes carries the licensees' names and birth dates on further lines: keep the first.
   const first = (r.name ?? '').split(/\r?\n/)[0].trim();
   if (!r.at || !first) continue;
   const name = r.category === 'Coffeeshop' && !/coffee ?shop/i.test(first) ? `Coffeeshop ${first}` : first;
-  addEv(r.at, { source: 'horeca', id: String(r.id), name, addr: r.address, status: r.status, date: r.begin, end: r.end, front: r.category !== 'Hotel' && r.category !== 'Additionele horeca', tags: LICENCE_TAGS[r.category] ? { ...LICENCE_TAGS[r.category], name } : undefined });
+  addEv(r.at, { source: 'horeca', id: String(r.id), name, addr: r.address, status: r.status, date: r.begin, end: r.end, front: r.category !== 'Hotel' && r.category !== 'Additionele horeca', tags: (SPEC_TAGS[r.spec ?? ''] ?? LICENCE_TAGS[r.category]) ? { ...(SPEC_TAGS[r.spec ?? ''] ?? LICENCE_TAGS[r.category]), name } : undefined });
 }
 type SignRead = { node: number; pano: string; date: string; v: string; name?: string; tag?: string; conf: number };
 // sign-reads-stale.json: this lane's own reads (the panorama shows a sign the other sources miss, e.g. the coffeeshop
@@ -157,6 +159,8 @@ markDuplicates(scored, dist);
 // --- Successors: a stale row whose address a dated source gives to another business draws that business (`?shopStale=1`).
 /** pand -> the successor's row: [template name, lng, lat, word, nearest?]. */
 const stale: Record<string, StaleRowOut> = {};
+/** The default-on tier (sureSuccessor); gap fills (below) stay on `?shopStale=all`. */
+const staleSure: string[] = [];
 type Out = { name: string; t: string; source: string; at: [number, number]; addr?: string; verdict: string; score: number; signals: StaleScore['signals']; successor?: { name: string; source: string; id: string; addr?: string | null; date?: string | null; t?: string } };
 const out: Record<string, Out> = {};
 for (const s of scored) {
@@ -167,6 +171,7 @@ for (const s of scored) {
     const r = ext.buildings[s.pand];
     // By template name, not index: the staged extract's `templates` list may predate newer templates (deli).
     stale[s.pand] = [sut, r[1], r[2], successorWord(su.name), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
+    if (sureSuccessor(s.row, s.score)) staleSure.push(s.pand);
   }
 }
 // --- R6d: unnamed rows a current source names (gapTenant): the same `stale` map, the same flag.
@@ -227,10 +232,10 @@ const bySignal: Record<string, number> = {};
 for (const s of scored) if (s.score.verdict !== 'ok') for (const g of s.score.signals) if (g.w > 0) bySignal[g.kind] = (bySignal[g.kind] ?? 0) + 1;
 const counts = { rows: Object.keys(ext.buildings).length, unnamed, scored: scored.length, osmMatched: scored.filter(s => s.node).length, unmatched, withMeta: scored.filter(s => s.row.edited).length,
   stale: scored.filter(s => s.score.verdict === 'stale').length, check: scored.filter(s => s.score.verdict === 'check').length, ok: scored.filter(s => s.score.verdict === 'ok').length,
-  staleWithSuccessor: Object.keys(stale).length - named.size, unnamedNamed: named.size, unseated: unseated.length, bySignal };
+  staleWithSuccessor: Object.keys(stale).length - named.size, staleSure: staleSure.length, unnamedNamed: named.size, unseated: unseated.length, bySignal };
 fs.writeFileSync(OUT, JSON.stringify({ rule: 'src/canalRecall/retailStaleness.ts scoreStaleness (stale >= STALE_AT, check >= CHECK_AT) + markDuplicates; scripts/retail-ground/staleness.ts', today: TODAY,
   sources: { osm: 'OpenStreetMap (ODbL) via .cache/retail-ground/overpass*.json; last edit via Overpass out meta', fsq: fsqFiles.join(', ') + ' (FSQ OS Places, Apache-2.0)', overture: `Overture Maps ${OVERTURE_FILE} (CDLA-Permissive-2.0)`, horeca: `${HORECA_FILE} (Gemeente Amsterdam, CC BY 4.0)`, reads: 'data/retail-ground/sign-reads.json (data.amsterdam.nl panoramas, CC BY 4.0)' },
-  counts, stale, rows: out, unseated: unseated.map(u => ({ ...u, at: u.at.map(v => +v.toFixed(6)) })) }, null, 1));
+  counts, stale, staleSure, rows: out, unseated: unseated.map(u => ({ ...u, at: u.at.map(v => +v.toFixed(6)) })) }, null, 1));
 console.log(JSON.stringify(counts));
 console.log(`-> ${OUT}`);
 
@@ -243,8 +248,9 @@ for (const p of (arg('explain') ?? '').split(',').filter(Boolean)) {
 if (process.argv.includes('--stage')) {
   const staged = read<Record<string, unknown>>(STAGING);
   if (Object.keys(stale).length) staged.stale = stale; else delete staged.stale;
+  if (staleSure.length) staged.staleSure = staleSure; else delete staged.staleSure;
   fs.writeFileSync(STAGING, JSON.stringify(staged));
-  console.log(`staged ${Object.keys(stale).length} successor rows -> ${STAGING} (stale)`);
+  console.log(`staged ${Object.keys(stale).length} successor rows (${staleSure.length} default-on) -> ${STAGING} (stale, staleSure)`);
 }
 
 const review = arg('review');

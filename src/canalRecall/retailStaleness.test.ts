@@ -3,7 +3,7 @@
 // 9d0e94b4 (IJscuypje's old De Clercqstraat 30-H node; the shop moved to Da Costakade 30, Cheech & Chong's took 30).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { looseSameName, markDuplicates, parseGroundAddress, retiredLabel, sameGroundAddress, scoreStaleness, shopStaleEnabled, successorWord, type Evidence, type StaleRow } from './retailStaleness.js';
+import { looseSameName, markDuplicates, parseGroundAddress, retiredLabel, sameGroundAddress, scoreStaleness, shopStaleEnabled, shopStaleMode, successorWord, sureSuccessor, type Evidence, type StaleRow } from './retailStaleness.js';
 
 const TODAY = '2026-12-11';
 
@@ -87,9 +87,14 @@ test('duplicates: the weaker of two same-name rows', () => {
 });
 
 test('the flag is off by default', () => {
-  assert.equal(shopStaleEnabled(''), false);
-  assert.equal(shopStaleEnabled('?shopStale=1'), true);
-  assert.equal(shopStaleEnabled(null, '1'), true);
+  // Default-on for the sure tier since 2026-12-11; `=0` turns every swap off, `=all` draws the review list too.
+  assert.equal(shopStaleMode(''), 'sure');
+  assert.equal(shopStaleMode('?shopStale=1'), 'sure');
+  assert.equal(shopStaleMode('?shopStale=all'), 'all');
+  assert.equal(shopStaleMode('?shopStale=0'), 'off');
+  assert.equal(shopStaleMode(null, '0'), 'off');
+  assert.equal(shopStaleEnabled('?shopStale=0'), false);
+  assert.equal(shopStaleEnabled(''), true);
 });
 
 test('one business under two spellings is never its own successor', () => {
@@ -152,8 +157,12 @@ test('successorWord keeps a name whole up to 18 letters (4c8f913e Jan Pieter IJs
   assert.equal(successorWord("Coffeeshop Cheech & Chong's"), 'CHEECH CHONGS');
   assert.equal(successorWord('Stacks Deli'), 'STACKS DELI');
   assert.equal(successorWord("It's a Pleasure (partly read)"), 'ITS A PLEASURE');
-  const long = successorWord('Gebrouwen door Vrouwen BAR');
-  assert.ok(long.length <= 14 && long.startsWith('GEBROUWEN'));
+  assert.equal(successorWord('Gebrouwen door Vrouwen BAR'), 'GEBROUWEN DOOR');
+  // successor spot-check 2026-12-11: no word is cut mid-way, trade words go first.
+  assert.equal(successorWord('Bierproeflokaal In de Wildeman'), 'WILDEMAN');
+  assert.equal(successorWord('Maru Japanse Kitchen & Bar'), 'MARU');
+  assert.equal(successorWord("L'antica Da Michele"), 'ANTICA DA MICHELE');
+  assert.equal(successorWord('Café Restaurant Amice'), 'RESTAURANT AMICE');
 });
 
 test('a panorama read naming another business is the successor; the coffeeshop register types a "coffee shop" (9d0e94b4)', () => {
@@ -196,5 +205,71 @@ test('withoutStaleLabels is the same array with the flag off', async () => {
     assert.equal(withoutStaleLabels(pois), pois);
     g.__canalRecallShopStale = true;
     assert.deepEqual(withoutStaleLabels(pois).map(p => p.text), ['Mook pancakes']);
+  } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});
+
+test('boardWord: a fixed-word look (GELATO) letters a successor\'s own word only when asked (4c8f913e)', async () => {
+  const { boardWord, TEMPLATE_LOOKS } = await import('./retailTemplates.js');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'JAN PIETER IJSJE'), 'GELATO');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'JAN PIETER IJSJE', true), 'JAN PIETER IJSJE');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, undefined, true), 'GELATO');
+  assert.equal(boardWord(TEMPLATE_LOOKS.coffeeshop, 'CHEECH CHONGS'), 'CHEECH CHONGS');
+});
+
+test('the decorator marks a successor row ownWord only with the flag on', async () => {
+  const { setShopTemplates, decorateShopTemplate } = await import('./shopfronts.js');
+  const id = 'NL.IMBAG.Pand.0363100012161535';
+  setShopTemplates({ version: 1, templates: ['boutique'], buildings: { [id]: [0, 4.864167, 52.362715] }, stale: { [id]: ['gelato', 4.864167, 52.362715, 'JAN PIETER IJSJE'] } } as any);
+  const f = { type: 'Feature', geometry: null, properties: { id } } as any;
+  const g = globalThis as { __canalRecallShopStale?: boolean };
+  try {
+    g.__canalRecallShopStale = false;
+    assert.equal(decorateShopTemplate(f).properties.shopOwnWord, undefined);
+    g.__canalRecallShopStale = true;
+    const p = decorateShopTemplate(f).properties;
+    assert.equal(p.shopOwnWord, 1);
+    assert.deepEqual(p.shopTemplate, ['gelato', 4.864167, 52.362715, 'JAN PIETER IJSJE']);
+  } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});
+
+test('successor spot-check 2026-12-11: 18 and 18A are two fronts; an old licence is the old operator; FSQ types a licence', () => {
+  // Property Of... (Utrechtsestraat 18A) is still there; Pita Queen is at 18.
+  const pita: Evidence = { source: 'horeca', id: 'h', name: 'Pita Queen', d: 6, addr: 'Utrechtsestraat 18 Amsterdam', date: '2024-02-01', end: '2027-02-01', status: 'Verleend', front: true, tags: { amenity: 'cafe', name: 'Pita Queen' } };
+  assert.notEqual(scoreStaleness({ name: 'Property Of...', street: 'Utrechtsestraat', housenumber: '18A', near: [pita] }, TODAY).verdict, 'stale');
+  const bb = scoreStaleness({ name: 'Bar Bitterbal', street: 'Utrechtsestraat', housenumber: '18', near: [pita, { source: 'fsq', id: 'f', name: 'Pita Queen', d: 4, date: '2025-11-01', front: true, tags: { amenity: 'fast_food', name: 'Pita Queen' } }] }, TODAY);
+  assert.equal(bb.successor?.name, 'Pita Queen');
+  assert.equal(bb.successor?.tags?.amenity, 'fast_food');
+  // Café 't Helletje: its operator's 2009 licence is not a successor.
+  const old: Evidence = { source: 'horeca', id: 'o', name: 'Pieter Kors Cafébedrijf', d: 3, addr: 'Stationsweg 13 Weesp', date: '2009-12-28', status: 'Verleend', front: true, tags: { amenity: 'bar', name: 'Pieter Kors Cafébedrijf' } };
+  assert.ok(!scoreStaleness({ name: "Café 't Helletje", street: 'Stationsweg', housenumber: '13', near: [old] }, TODAY).signals.some(g => g.kind === 'superseded'));
+});
+
+test('the default tier: a read, a recent licence at the same lettered address, or FSQ backed by Overture there', async () => {
+  const lic = (date: string, addr: string): Evidence => ({ source: 'horeca', id: 'h', name: 'Pita Queen', d: 3, addr, date, end: '2028-01-01', status: 'Verleend', front: true, tags: { amenity: 'fast_food', name: 'Pita Queen' } });
+  const row = (near: Evidence[], hn = '18'): StaleRow => ({ name: 'Bar Bitterbal', street: 'Utrechtsestraat', housenumber: hn, near });
+  const sure = (r: StaleRow) => sureSuccessor(r, scoreStaleness(r, TODAY));
+  assert.equal(sure(row([lic('2024-02-01', 'Utrechtsestraat 18 Amsterdam')])), true);
+  assert.equal(sure(row([lic('2024-02-01', 'Utrechtsestraat 18-H Amsterdam')])), true, 'H is the ground floor, not a letter');
+  assert.equal(sure(row([lic('2024-02-01', 'Utrechtsestraat 18B Amsterdam')])), false, '18B is another front');
+  assert.equal(sure(row([lic('2021-05-01', 'Utrechtsestraat 18 Amsterdam')])), false, 'licence before 2022');
+  const fsq: Evidence = { source: 'fsq', id: 'f', name: 'Pita Queen', d: 4, addr: null, date: '2025-11-01', front: true, tags: { amenity: 'fast_food', name: 'Pita Queen' } };
+  assert.equal(sure(row([fsq])), false, 'FSQ alone');
+  assert.equal(sure(row([fsq, { source: 'overture', id: 'o', name: 'Pita Queen', d: 5, addr: 'Utrechtsestraat 18', conf: 0.95, via: ['meta'], status: 'open', front: true }])), true);
+  // Cheech & Chong's rests on a panorama read.
+  const rd: Evidence = { source: 'read', id: 'p', name: "Coffeeshop Cheech & Chong's", d: 0, date: '2025-07-03', status: 'other', conf: 0.95, tags: { shop: 'cannabis', name: "Coffeeshop Cheech & Chong's" } };
+  assert.equal(sure({ name: 'IJscuypje', street: 'De Clercqstraat', housenumber: '30-H', chain: true, near: [rd] }), true);
+  // The decorator: the sure tier by default, everything under all, nothing under 0.
+  const { setShopTemplates, decorateShopTemplate } = await import('./shopfronts.js');
+  const a = 'NL.IMBAG.Pand.1', b = 'NL.IMBAG.Pand.2';
+  setShopTemplates({ version: 1, templates: ['florist'], buildings: { [a]: [0, 4.87, 52.37, 'OLD A'], [b]: [0, 4.88, 52.37, 'OLD B'] }, stale: { [a]: ['deli', 4.87, 52.37, 'NEW A'], [b]: ['deli', 4.88, 52.37, 'NEW B'] }, staleSure: [a] } as any);
+  const g = globalThis as { __canalRecallShopStale?: unknown };
+  const word = (id: string) => (decorateShopTemplate({ type: 'Feature', geometry: null, properties: { id } } as any).properties.shopTemplate as unknown[])[3];
+  try {
+    g.__canalRecallShopStale = 'sure';
+    assert.deepEqual([word(a), word(b)], ['NEW A', 'OLD B']);
+    g.__canalRecallShopStale = 'all';
+    assert.deepEqual([word(a), word(b)], ['NEW A', 'NEW B']);
+    g.__canalRecallShopStale = 'off';
+    assert.deepEqual([word(a), word(b)], ['OLD A', 'OLD B']);
   } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
 });
