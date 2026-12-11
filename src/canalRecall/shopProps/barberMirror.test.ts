@@ -59,8 +59,15 @@ test('a barber front in the window relief has no mirror glass over its frame a f
     }
     return n;
   };
-  const before = off(() => fights(buildChunk([shop], origin, 'walls', streets)));
-  const after = fights(buildChunk([shop], origin, 'walls', streets));
-  assert.ok(before > 0, `the old mirrors fought (${before})`);
-  assert.equal(after, 0, 'no stacked faces under half a millimetre');
+  // Lane shop-interiors-20261211: the window relief is the path without a 3D room (`?shop3dInteriors=0`); with rooms on
+  // (the default) the barber stands in its room, and that too must not fight.
+  const g = globalThis as { __canalRecallShop3dInteriors?: boolean };
+  g.__canalRecallShop3dInteriors = false;
+  try {
+    const before = off(() => fights(buildChunk([shop], origin, 'walls', streets)));
+    const after = fights(buildChunk([shop], origin, 'walls', streets));
+    assert.ok(before > 0, `the old mirrors fought (${before})`);
+    assert.equal(after, 0, 'no stacked faces under half a millimetre');
+  } finally { delete g.__canalRecallShop3dInteriors; }
+  assert.equal(fights(buildChunk([shop], origin, 'walls', streets)), 0, 'no stacked faces in the 3D room either');
 });

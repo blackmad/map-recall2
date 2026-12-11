@@ -174,12 +174,13 @@ const FAMILY_MATERIAL: Record<string, BridgeMaterial> = { 'masonry-arch': 'mason
  * 3.5 m. Otherwise girder.
  */
 export const ARCH_MIN_HUMP_M = 0.45;
-export function measuredKind(family: string, width: number, hump: number, waterM: number, hint: RegisterHint | null, facts: BridgeFacts | null = null): BridgeKind {
+/** `inBelt` (bridgeBelt.ts, `?beltArches=1`): false outside the canal belt, where a classic steel/concrete deck is a girder; absent: the rule as before. */
+export function measuredKind(family: string, width: number, hump: number, waterM: number, hint: RegisterHint | null, facts: BridgeFacts | null = null, inBelt?: boolean): BridgeKind {
   // Measured openings (panorama or hand): the face is drawn opening by opening, arches and girder spans alike.
   if (facts?.arches && width >= 3) return 'arch';
   if (hint?.light && width < 4.5) return 'footbridge';
   if (family === 'masonry-arch' || hint?.material === 'masonry') return width < 3 ? 'footbridge' : 'arch';
-  if (hint?.classic && family !== 'wooden-deck' && hump >= ARCH_MIN_HUMP_M && waterM <= 60 && width >= 3) return 'arch';
+  if (hint?.classic && family !== 'wooden-deck' && hump >= ARCH_MIN_HUMP_M && waterM <= 60 && width >= 3 && inBelt !== false) return 'arch';
   return width < 3.5 ? 'footbridge' : 'girder';
 }
 /** The kit for an unmeasured footprint (its across width from the crossing axis). */

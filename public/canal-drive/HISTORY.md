@@ -1,5 +1,36 @@
 # Canal Recall — what is built
 
+## Ride round 2026-12-11 (2): shop kinds, changed hands, FEBO, street fixes, LAB111/WG, Nieuwe Spiegelstraat
+
+- **FEBO red on white (David 12-11, from his photos).** One source: `retailTemplates.ts` look (#ffffff board,
+  #d62026 letters), `BRAND_RULINGS` merged over `retailBrandStyles.gen.ts` (that file's r7 inputs are gone, so a
+  regeneration would drop a hand edit), `build-chain-logos.ts`, the gallery fallback and the shared room theme's white
+  blade. Panoramas disagree in places: Leidsestraat and Nieuwendijk 220 read charcoal boards (2025), Nieuwendijk 50
+  reads white; asked David whether per-branch measured boards should win.
+- **Shop kinds 2 + rainbow flags on (lane/shop-interiors-20261211):** `shopKinds2`, `queerFlags` default on
+  (`build-shop-refine.ts --publish`, 31 rows refined: appliance, lighting, queerBar). The gallery's 3D interiors are
+  ported (`shop3dInteriors`) but stay opt-in: at Kalverstraat they add 1.9 M vertices / 64 MB because the finest mesher
+  tier is the 376 m z16 tile; a near-room chunk tier (z18, ~80 m) is the next round. Multi-piece room cut fixed
+  Coolblue and AH (bay straddling a 0.17 m set-back piece).
+- **Changed hands (lane/shop-tenant-data-20261211):** `?shopStale` default draws only `staleSure` (146 swaps resting on
+  a panorama read, a ≥2022 licence at the same lettered address, or 2025+ FSQ + same-name Overture); `=all` the 364,
+  `=0` none. Successor check: 10/14 fully right on the judgeable rows; only 29 of 364 swaps are panorama-checkable
+  (successors are 2026 sightings, panoramas mid-2025). Fixed-word looks letter the successor (`boardWord`); title
+  case keeps Dutch IJ.
+- **Host-fit round 3 (lane/shops-ride-review-20261211), shopHost still off:** multi-tenant units (1,890 businesses on
+  1,052 pands, was 569/480) and measured pui paint on the ten shopping streets (17 % → 70 % of pands; 854 MB of
+  panoramas). Publishing the extract also gives independents their pale measured paint on the default path.
+- **Street fixes default on (lane/street-fixes-20261211):** benchClear, beltArches, kerbEnds, kerbGutter, muted
+  klinkers, decided inside the ground cell (`TRIAL_DEFAULTS_ON`) so bakes match the game. `deckBisect` (off) reads a
+  deck's station between smoothed bisectors: torn decks 91 → 59 city-wide (census
+  `scripts/own-ground/deck-cliff-census.ts`); BRU0448 and BRU0611 got slightly worse, so it waits on a look.
+- **Models:** lab111 (own builder), brede-school-kinkerbuurt, wg-helmersplantsoen-1-11, wg-bastiaansestraat-2-10,
+  wg-pesthuislaan-2-88 (lane/models-kinker-wg-20261211); nieuwe-spiegelstraat-2-18 and the Herengracht 470 ground floor
+  (lane/mon-nieuwe-spiegelstraat-2-18-20261211). The NS frame needed a first-person street pose: the map-camera
+  capture cannot stand in an 8 m street.
+- **Integration:** `.cache/retail-ground` must be reachable from the integrate worktree (symlinked to the primary's
+  cache), or `build-shop-refine --publish` silently publishes 0 refinements and `staleness.ts` crashes.
+
 ## Ride round 2026-12-11: camera views, slower first person, bike HUD, terraces on, chain colours from one source, two monument rows
 
 - **Camera (lane/close-chase-20261211).** V cycles chase → close chase (74°, +1.6 zoom, about a 23 m eye) → first

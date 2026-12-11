@@ -1,4 +1,4 @@
-// Drape seal (lane feedback-late-20261211, `?drapeSeal=1`, default off): the survey polygons' adaptive drape
+// Drape seal (lane feedback-late-20261211; GROUND_TRIALS `drapeSeal`, on by default, `?drapeSeal=0` off): the survey polygons' adaptive drape
 // (roadSurfaces.ts drapeAdaptive) left T-junctions, and the cracks along them showed the clear colour through the ground.
 //
 // David 2026-12-11 on Nicolaas Beetsstraat at the Kinkerstraat (17b8da22, 52.36569 4.86544): "what are these lines".
@@ -10,14 +10,7 @@
 //
 // The seal: the leaves of a call are kept, and a leaf whose edge carries another leaf's split points (recursively, the
 // splits are at midpoints) is drawn as a fan from its centroid (on its own plane) through them, so both sides share every
-// vertex position. Leaves without one draw as before; with the flag off nothing changes.
+// vertex position. Leaves without one draw as before; with the trial off nothing changes.
 
-type G = { __canalRecallDrapeSeal?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-
-/** `?drapeSeal=1`, `window.__canalRecallDrapeSeal = true` (the ground worker sets it from its init message), or
- *  DRAPE_SEAL=1 in Node. */
-export function drapeSealOn(): boolean {
-  const g = globalThis as G;
-  if (typeof g.__canalRecallDrapeSeal === 'boolean') return g.__canalRecallDrapeSeal;
-  return /[?&]drapeSeal=1\b/.test(g.location?.search ?? '') || g.process?.env?.DRAPE_SEAL === '1';
-}
+/** The split points of every polygon a build drapes ("x,y" → z), and their leaves' emission, run after all are split. */
+export interface DrapeSealCtx { splitAt: Map<string, number>; jobs: (() => void)[] }

@@ -208,7 +208,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     s.box(c.f, x - 0.35, x + 0.35, 0, 0.06, z, z + 0.5, STONE); s.box(c.f, x - 0.25, x + 0.25, 0.06, 0.08, z + 0.08, z + 0.42, pickOf(['#3f6f8a', '#a8442c', '#c9a227'], hash01(c.id))); } },
   { id: 'door-pediment', group: 'door-frame', styles: ['canal'], p: 0.3, build: (c, s) => {
     const x = doorX(c); if (x == null) return; let z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
-    // `?doorHeadFit=1`: over the painted door's head, not through it (note 77f62561) nor floating half a metre over it.
+    // doorHeadFit (default on, `?doorHeadFit=0` off): over the painted door's head, not through it (note 77f62561) nor floating half a metre over it.
     if (doorHeadFitOn()) { const h = doorHeadZ(c, 0.45); if (h == null) return; z = h; }
     s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE, true); s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE); } },
   { id: 'shutters-3d', styles: ['canal'], p: 0.3, build: (c, s, r) => {
@@ -220,7 +220,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Flowers and green --------------------------------------------------------
   { id: 'flower-boxes', styles: ALL, p: 0.25, build: (c, s, r) => {
     const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return;
-    // `?flowerFit=1`: no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
+    // flowerFit (default on, `?flowerFit=0` off): no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
     const fit = flowerFitOn() ? windowSpans(c, 0) : null;
     for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {

@@ -3,6 +3,132 @@
   "notes": [
     {
         "date": "2026-12-11",
+        "title": "FEBO in red on white",
+        "text": "FEBO's sign is now red letters on a white board, in the game and the shopfront gallery alike, with the white blade sign and its red F.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-chain-colours/febo.webp",
+                "alt": "FEBO gallery card before and after beside a street panorama: the yellow board becomes white with red letters",
+                "caption": "Before, after, the Nieuwendijk FEBO",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama of the real front"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Calmer brick streets, cleaner kerbs, steel bridges",
+        "text": "Brick streets now look like Amsterdam's calm grey-brown klinkers instead of a patchwork of colours, the dark smear along kerbs is gone, benches stand clear of planters, and steel bridges outside the canal belt look like steel bridges rather than brick arches. The torn slabs at the Ryckerbrug are smoothed behind a switch while the other bridges it touches are checked.",
+        "where": [
+            4.8665,
+            52.3683
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round44/klinkers-kerbs.webp",
+                "alt": "De Clercqstraat before and after: the multicoloured brick strip becomes an even grey-brown herringbone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-round44/steel-bridge-hennetjesbrug.webp",
+                "alt": "Hennetjesbrug before and after: a brick arch bridge becomes a dark steel bridge",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Shops that changed hands show their new name",
+        "text": "Where a shop has verifiably changed hands, its front now carries the new tenant: on De Clercqstraat, Flowers Powers' green board gives way to Stacks Deli. Swaps backed by a street photo, a recent licence at the same address or two agreeing sources are on; 218 less certain ones wait on a review list.",
+        "where": [
+            4.8645,
+            52.3698
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round44/stacks-deli.webp",
+                "alt": "De Clercqstraat corner before and after: the Flowers Powers flower shop front becomes the dark green Stacks Deli front",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Shops look like their trade",
+        "text": "More shops now look like what they sell: Electro Walst is a lamp shop, Coolblue an appliance store with washing machines in the window, and queer bars such as the Eagle and Lellebel fly a rainbow flag."
+    },
+    {
+        "date": "2026-12-11",
+        "title": "LAB111, the Kinkerbuurt school and the Wilhelmina Gasthuis",
+        "text": "LAB111 now stands as its brown-brick hall with a copper roof and a colonnade, Brede School De Kinkerbuurt as its 1982 brick school with white window hoods and a glazed gym, and three Wilhelmina Gasthuis buildings as their own models: the two wings of the 1893 main building with yellow brick bands and white sashes, and the Pesthuislaan pavilions.",
+        "where": [
+            4.8682,
+            52.3662
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round44/lab111.webp",
+                "alt": "LAB111 from above the Singel, before and after: an orange-red slab becomes a brown brick hall with a copper roof",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Nieuwe Spiegelstraat 2–18",
+        "text": "The west side of the Nieuwe Spiegelstraat between the Herengracht and the Keizersgracht now stands as built: the white coach house at no. 2, Ed. Cuypers' 1903 stone front at no. 6 with its red window grilles, and Gosschalk's 1881 bank in red brick with white bands, banded pilasters and ball pinnacles. Herengracht 470's ground floor also gained its tall windows.",
+        "where": [
+            4.8915,
+            52.364
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round44/nieuwe-spiegelstraat-2-18.webp",
+                "alt": "Street-level view up the Nieuwe Spiegelstraat: the red-and-white banded bank front beside the stone front of no. 6",
+                "caption": "After",
+                "guard": {
+                    "kind": "single",
+                    "reason": "new model; the street had only a suppressed placeholder before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
         "title": "Herengracht 464–474 on the Golden Bend",
         "text": "Six Golden Bend houses at the Nieuwe Spiegelstraat corner now stand as built, each laid out from a panorama of its own front: the grey brick corner house and the sandstone front of 466 under mansard roofs, 468's light stucco front with its balustrade and urns, dark-brick 470, red-brick 472 with its door case and attic balustrade, and 474's curved crest.",
         "where": [
@@ -3956,7 +4082,7 @@
     {
       "date": "2026-11-16",
       "title": "FEBO and HEMA signs as on the street, and postcard stands",
-      "text": "FEBO's red letters now sit straight on the wall with no yellow band, with the white blade sign and its red F and dark plate glass, as on Korte Niezel. HEMA's letters also stand on the wall. Other chains keep their signs until their measured styles win a side-by-side test. The blue slabs outside souvenir and book shops are now postcard stands and chalkboards.",
+      "text": "FEBO lost its yellow band (since 11 December its red letters stand on a white board), with the white blade sign and its red F, as on Korte Niezel. HEMA's letters also stand on the wall. Other chains keep their signs until their measured styles win a side-by-side test. The blue slabs outside souvenir and book shops are now postcard stands and chalkboards.",
       "where": [
         4.8996,
         52.3746

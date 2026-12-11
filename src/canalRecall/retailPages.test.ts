@@ -10,7 +10,7 @@ import { RETAIL_CHAINS, chainForTags, chainOfWord } from './retailChains.js';
 import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS } from './retailTemplates.js';
 import { retailFrontTris } from './retailFront.js';
 import { PROP_COST } from './shopProps/props.js';
-import { SHOP_PROPS } from './shopProps/layout.js';
+import { SHOP_PROPS, shopPropsFor } from './shopProps/layout.js';
 
 const g = globalThis as { __canalRecallRetailReal?: boolean };
 const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, rect = [0.08, 0.155, 0.92, 0.56] as const;
@@ -45,7 +45,8 @@ test('goods tiles: about one per 1.15 m of pane, alternate tiles mirrored; a goo
   try {
     for (const t of RETAIL_TEMPLATES) {
       // Lane shop-goods: the hairdresser's salon props are budgeted with the other props (retailGround.test.ts).
-      if (SHOP_PROPS[t] || ['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) continue;
+      // Lane shop-interiors-20261211: Storefronts 2.0 props (SHOP_PROPS_3D) are budgeted with the other props too.
+      if (shopPropsFor(t) || ['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) continue;
       const tris = retailFrontTris({ template: t, seed: 'x', word: 'VERHAGEN', letters: 99, interior: { layer: 7, rect }, goods: 300, goods2: 300 }, e, 0.3, 6.3, 0, 3.6);
       // Round t: postcard stands (racks) are props, default since their blind: within 220.
       assert.ok(tris.length <= (TEMPLATE_LOOKS[t].pavement === 'racks' ? 160 + 2 * PROP_COST.postcardSpinner : TEMPLATE_LOOKS[t].pavement === 'promo' ? 220 : 160), `${t}: ${tris.length} tris`);

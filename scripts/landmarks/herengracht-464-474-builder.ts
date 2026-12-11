@@ -157,8 +157,9 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
         s: [22.32, 37.34],
         bands: [[2.77, C.grey], [99, C.b470]],
         wins: [
-          {s: 30.12, w: 1.5, y: [0.05, 2.42], o: DOOR(undefined, C.dark)},
-          ...cells(out(ax470, 2), 1.45, [[0.15, 2.07]], {...dark2(2, 2), back: C.dark}),
+          // the grey pui: the door and four tall glazed windows (lit and hung with posters, not souterrain squares)
+          {s: 30.12, w: 1.5, y: [0.05, 2.45], o: DOOR(1.95, C.dark)},
+          ...cells(out(ax470, 2), 1.3, [[0.05, 2.3]], {...dark2(2, 1), bars: [1.7]}),
           ...cells(ax470, 1.45, [[3.22, 6.97]], dark2(2, 3)),
           ...cells(ax470, 1.45, [[8.72, 11.57]], dark2(2, 3)),
           ...cells(ax470, 1.45, [[12.67, 14.37]], dark2(2, 2)),

@@ -7,7 +7,7 @@
  * The template extract keeps one row per pand, so every other business on it is lost (Maracuyá and Dolores del Dia on
  * corner pand 0363100012092757, note e5e8bbab; Johnny at the Spot on 154391, note 8d5fcc65). This step takes the
  * shop-tenant-data lane's `unseated` list (data/retail-ground/staleness.json: open, named, within 12 m of a row, but on
- * a pand whose row went to someone else), puts each business on its nearest templated pand within 12 m and on that
+ * a pand whose row went to someone else) and multi-tenant.ts's list (data/retail-ground/multi-tenant.json), puts each business on its nearest templated pand within 12 m and on that
  * pand's nearest street-facing wall, and splits each wall among its tenants (splitFrontage, the pand's own row first).
  * Writes `units` (pand -> [[template index, lng0, lat0, lng1, lat1, word], ...], the pand's own row included, its
  * piece of wall) into the staged extract data/retail-ground/shop-templates.json; `--base=published` first copies the
@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ringEdges } from '../../src/canalRecall/retailHosting.ts';
 import { RETAIL_TEMPLATES, TEMPLATE_LOOKS, signWord, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
+import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { splitFrontage, UNIT } from '../../src/canalRecall/groundFloor/units.ts';
 import { facing, lngLatOf, local, near, type Building } from './city.ts';
 
@@ -25,6 +26,8 @@ export const STAGING = 'data/retail-ground/shop-templates.json', PUBLISHED = 'pu
 export const REACH_M = 12;
 /** Businesses named in ride notes that the unseated list misses (note id and check date per node). */
 export const EXTRAS = 'data/retail-ground/unit-extras.json';
+/** Multi-tenant pands (multi-tenant.ts). */
+export const MULTI_FILE = 'data/retail-ground/multi-tenant.json';
 export type Unseated = { id: string; name: string; at: [number, number]; t: string };
 export type TemplatesIn = { templates: string[]; buildings: Record<string, [number, number, number, string?, (0 | 1)?, unknown?]>; spans?: Record<string, unknown> };
 export type UnitRow = [number, number, number, number, number, string];
@@ -104,6 +107,20 @@ export function patchUnits(opts: { staleness?: string; base?: 'published' | 'sta
   const file = opts.staleness ?? 'data/retail-ground/staleness.json';
   if (!fs.existsSync(file)) { console.log(`template units: no ${file}, skipped`); return null; }
   const unseated = (JSON.parse(fs.readFileSync(file, 'utf8')) as { unseated?: Unseated[] }).unseated ?? [];
+  // The multi-tenant list (multi-tenant.ts): businesses OSM, Foursquare or the horeca register put along a long street
+  // wall whose row names one tenant. The row's own business is not seated twice.
+  if (fs.existsSync(MULTI_FILE)) {
+    const ext = JSON.parse(fs.readFileSync(opts.base === 'published' ? PUBLISHED : STAGING, 'utf8')) as TemplatesIn;
+    const word = (n: string) => signWord(n) ?? '';
+    for (const p of (JSON.parse(fs.readFileSync(MULTI_FILE, 'utf8')) as { pands: Array<{ pand: string; row: string; businesses: Array<{ id: string; name: string; t: string; at: [number, number] }> }> }).pands) {
+      const rowWord = String(ext.buildings[p.pand]?.[3] ?? p.row);
+      for (const b of p.businesses) {
+        const id = b.id.replace(/^osm:/, '');
+        if (word(b.name) === rowWord || sameName(rowWord, b.name) || unseated.some(u => u.id === id || (word(u.name) === word(b.name) && Math.hypot((u.at[0] - b.at[0]) * 68_000, (u.at[1] - b.at[1]) * 111_000) <= 25))) continue;
+        unseated.push({ id, name: b.name, at: b.at, t: b.t });
+      }
+    }
+  }
   const listed = fs.existsSync(EXTRAS) ? (JSON.parse(fs.readFileSync(EXTRAS, 'utf8')) as { nodes: Array<{ id: number }> }).nodes.map(n => n.id) : [];
   const have = new Set(unseated.map(u => u.id));
   unseated.push(...extraNodes([...new Set([...listed, ...(opts.extra ?? [])])]).filter(u => !have.has(u.id)));

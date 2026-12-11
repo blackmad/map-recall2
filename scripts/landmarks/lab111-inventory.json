@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "id": "lab111",
+ "pand": "0363100012237077",
+ "brief": "scripts/landmarks/lab111-brief.md",
+ "signature": [
+  "deep-set-bays",
+  "copper-lean-to",
+  "lunettes",
+  "colonnade-canopy",
+  "hall-steel-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-158",
+   "bearing": 158,
+   "lengthM": 29.5,
+   "centre": [
+    4.8675855,
+    52.3636575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00317",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "deep-set-bays",
+     "kind": "window-shape",
+     "where": "ten bays of deep-set 1.2 m windows in four rows along the street front",
+     "approxSizeM": [
+      1.2,
+      2.5
+     ],
+     "plan": "modelled",
+     "how": "W01 front, openings 0.3 m deep on the measured 2.54 m pitch, barred basement lights",
+     "seenIn": "b_20241129_0829_Track20_Sphere_00008"
+    }
+   ]
+  },
+  {
+   "tag": "w02-338",
+   "bearing": 338,
+   "lengthM": 28.9,
+   "centre": [
+    4.867499,
+    52.363836
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00488",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "hall-steel-windows",
+     "kind": "window-shape",
+     "where": "eight 1.9 m steel-gridded windows of the lecture hall on the canal",
+     "approxSizeM": [
+      1.9,
+      3.5
+     ],
+     "plan": "modelled",
+     "how": "W02 front, 4x5 steel grids under a stone cornice",
+     "seenIn": "b_20241211_0838_Track59_Sphere_00013"
+    },
+    {
+     "id": "copper-lean-to",
+     "kind": "other",
+     "where": "green copper roof sloping from the hall cornice to the main wing",
+     "approxSizeM": [
+      28,
+      3
+     ],
+     "plan": "simplified",
+     "how": "3DBAG roof planes steeper than 8 deg drawn in copper",
+     "seenIn": "b_20241211_0838_Track59_Sphere_00013"
+    },
+    {
+     "id": "lunettes",
+     "kind": "window-shape",
+     "where": "seven half-round windows in the set-back wall above the copper roof",
+     "approxSizeM": [
+      1.7,
+      1.1
+     ],
+     "plan": "simplified",
+     "how": "segmental-headed openings on the 2.54 m bay, zone rule for the set-back north wall",
+     "seenIn": "b_20241211_0838_Track59_Sphere_00013"
+    }
+   ]
+  },
+  {
+   "tag": "w03-338",
+   "bearing": 338,
+   "lengthM": 25.9,
+   "centre": [
+    4.8671135,
+    52.3637645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00482",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "canal-block-windows",
+     "kind": "window-shape",
+     "where": "three bays of wide white-framed windows in three rows and the tall stair window",
+     "approxSizeM": [
+      1.9,
+      3
+     ],
+     "plan": "modelled",
+     "how": "W03 front",
+     "seenIn": "recording_2025-07-31_10-03-10_00482"
+    },
+    {
+     "id": "aula-porch",
+     "kind": "other",
+     "where": "white stone porch at the foot of the aula, right end",
+     "approxSizeM": [
+      7,
+      3
+     ],
+     "plan": "simplified",
+     "how": "stone band to 3.2 m with two small windows",
+     "seenIn": "recording_2025-07-31_10-03-10_00482"
+    }
+   ]
+  },
+  {
+   "tag": "w04-247",
+   "bearing": 247,
+   "lengthM": 18.4,
+   "centre": [
+    4.867187,
+    52.363512
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00454",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "colonnade-canopy",
+     "kind": "canopy",
+     "where": "white canopy on pillars along the foot of the south-west wing and the aula",
+     "approxSizeM": [
+      18,
+      0.55
+     ],
+     "plan": "simplified",
+     "how": "stone band 2.4-2.95 m, 0.55 m proud, pillars 0.5 m, dark recess below",
+     "seenIn": "recording_2025-07-31_10-03-10_00454"
+    }
+   ]
+  },
+  {
+   "tag": "w05-67",
+   "bearing": 67,
+   "lengthM": 13.3,
+   "centre": [
+    4.867742,
+    52.363829
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241129_0829_Track18_Sphere_00173",
+   "capturedAt": "2024-11-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-247",
+   "bearing": 247,
+   "lengthM": 10.6,
+   "centre": [
+    4.8669775,
+    52.363674
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00448",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "vent-slots",
+     "kind": "window-shape",
+     "where": "three groups of six vertical vent slots in the blank aula end wall",
+     "approxSizeM": [
+      2,
+      0.75
+     ],
+     "plan": "modelled",
+     "how": "0.12 m dark slots on a 0.33 m pitch",
+     "seenIn": "recording_2025-07-31_10-03-10_00448"
+    }
+   ]
+  },
+  {
+   "tag": "w07-67",
+   "bearing": 67,
+   "lengthM": 10.2,
+   "centre": [
+    4.867347,
+    52.363514
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00317",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-157",
+   "bearing": 157,
+   "lengthM": 10.2,
+   "centre": [
+    4.8673085,
+    52.363454
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00322",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-155",
+   "bearing": 155,
+   "lengthM": 5.9,
+   "centre": [
+    4.867362,
+    52.3635725
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00320",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "entrance-surround",
+     "kind": "other",
+     "where": "stone door surround with the lettering band at the foot of the tower",
+     "approxSizeM": [
+      2.5,
+      3.5
+     ],
+     "plan": "simplified",
+     "how": "stone jambs and head band round a 2 m double door; the lettering is not drawn",
+     "seenIn": "recording_2025-07-31_10-03-10_00320"
+    },
+    {
+     "id": "krop-figures",
+     "kind": "sculpture",
+     "where": "Hildo Krop hardstone figures in the piers (nl.wikipedia)",
+     "approxSizeM": [
+      0.6,
+      1.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the tower and entrance piers are behind scaffolding in both panorama years (2024, 2025)"
+     },
+     "seenIn": "recording_2025-07-31_10-03-10_00320"
+    }
+   ]
+  },
+  {
+   "tag": "w10-248",
+   "bearing": 248,
+   "lengthM": 5.7,
+   "centre": [
+    4.867067,
+    52.3636175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00451",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

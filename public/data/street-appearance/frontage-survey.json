@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "484cf8ff7d4d2f5c9a49ed34845b95b42d2e200db41707ec960706f72ec13a99"
+      "sha256": "ed207ee4e048287528847cd366a45c9d517e925c0df378c9ccc4a16bb3e3a14b"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
@@ -70,11 +70,11 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "f989a4af58ce9b65b8ba5e39a3c9532901e7b5a6fa1e6746d7acdbe37fce425b"
+      "sha256": "6b6d4dcd137b6cb1936fbdcec6f6b29e348747b15c9e3418c947e368fc1011eb"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "868485331cdb6f44fbab738618b9283c58b92bd0672427429e28bcd7d44dab90"
+      "sha256": "1b51ad76f1f81fb9cef6193bfb103b28df873666d11a472091f90ea97b77f20f"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",
@@ -86,7 +86,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingsBrowser.ts",
-      "sha256": "ddc179f527f62bfa16037fe22c96c52225d775b856492acf7ecc15de0522b628"
+      "sha256": "22e77af8a348c929035846d7370ab49def7fc550b548de6354d4fe751a2dc799"
     },
     {
       "file": "src/canalRecall/streetCrown.ts",
@@ -102,11 +102,11 @@
     },
     {
       "file": "src/canalRecall/facadeOrnaments.ts",
-      "sha256": "d3196a498f450655bf50ac654b7afaee6a0a2c7d8ae65d1a5b0c391382a7c27b"
+      "sha256": "a94592db7bbcccde5067a10a73f85df4ba37e097391b1b70dbfab204a4be6d68"
     },
     {
       "file": "src/canalRecall/facadeExtras.ts",
-      "sha256": "d1404bb4f15d1ff663cddb42a438b796bb99eface5ef85097f76771bd8f0e5ea"
+      "sha256": "df928f5114b2173aaac18b42af536092fe77facf0ca107486852ac3b3c3eab22"
     },
     {
       "file": "src/canalRecall/facadeOpenings.ts",
@@ -126,7 +126,7 @@
     },
     {
       "file": "src/canalRecall/facadeLayout.ts",
-      "sha256": "f1920b041af8cc8411d265f3e4ca7544ec2eccb83857aacdd43c49b343f7ec33"
+      "sha256": "bfdc7f90bc9d0d2a80380f1ebd9aabcfa9131cd609970d22b1520e7674c49081"
     },
     {
       "file": "src/canalRecall/sourceVisualRoof.ts",

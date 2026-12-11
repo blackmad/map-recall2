@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 1,
+ "id": "wg-helmersplantsoen-1-11",
+ "pand": "0363100012094934",
+ "brief": "scripts/landmarks/wg-helmersplantsoen-1-11-brief.md",
+ "signature": [
+  "speklagen",
+  "segmental-sashes",
+  "iron-gallery"
+ ],
+ "walls": [
+  {
+   "tag": "w01-247",
+   "bearing": 247,
+   "lengthM": 35.8,
+   "centre": [
+    4.8700215,
+    52.362559
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003510",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-gallery",
+     "kind": "balcony-ironwork",
+     "where": "the cast-iron gallery along the side, deck at the first-floor sill",
+     "approxSizeM": [
+      34,
+      5
+     ],
+     "plan": "simplified",
+     "how": "wgGallery: white deck 4.6-4.95 m 2.2 m out on columns at ~3.6 m, rail at 5.6 m; the half-round arch tracery is a plain valance",
+     "seenIn": "TMX7316010203-002060_pano_0000_003510"
+    },
+    {
+     "id": "speklagen",
+     "kind": "other",
+     "where": "yellow brick bands across every wall",
+     "approxSizeM": [
+      34,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "wgBands: 0.12 m yellow course every 0.65 m, grey strings at 5.6 and 10.9 m",
+     "seenIn": "TMX7316010203-002060_pano_0000_003510"
+    },
+    {
+     "id": "segmental-sashes",
+     "kind": "window-shape",
+     "where": "white twelve-light sashes with brick segmental heads in three storeys",
+     "approxSizeM": [
+      1.36,
+      2.9
+     ],
+     "plan": "modelled",
+     "how": "wgWins, measured storeys on a 2.3 m pitch",
+     "seenIn": "TMX7316010203-002060_pano_0000_003510"
+    }
+   ]
+  },
+  {
+   "tag": "w02-157",
+   "bearing": 157,
+   "lengthM": 26.6,
+   "centre": [
+    4.8703505,
+    52.362579
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00089",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-339",
+   "bearing": 339,
+   "lengthM": 15.2,
+   "centre": [
+    4.870351,
+    52.3627095
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003570",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-68",
+   "bearing": 68,
+   "lengthM": 11.5,
+   "centre": [
+    4.870065,
+    52.362689
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003521",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-337",
+   "bearing": 337,
+   "lengthM": 11.3,
+   "centre": [
+    4.8701735,
+    52.362661
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00182",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-66",
+   "bearing": 66,
+   "lengthM": 11.2,
+   "centre": [
+    4.870205,
+    52.362486
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000477_pano_0001_000319",
+   "capturedAt": "2019-11-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-337",
+   "bearing": 337,
+   "lengthM": 8.5,
+   "centre": [
+    4.8699755,
+    52.362722
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00183",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-158",
+   "bearing": 158,
+   "lengthM": 8.4,
+   "centre": [
+    4.870182,
+    52.3624255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00086",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

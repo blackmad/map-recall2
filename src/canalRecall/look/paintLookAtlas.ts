@@ -11,13 +11,15 @@ import { retailGroundOn } from '../retailTemplates.js';
 import { glyphCellBox, LOGO_ATLAS_PATH, LOGO_ATLAS_2_PATH, retailLogoLayer } from '../retailLogos.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './palette.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailPageCount, retailRealOn, shopRoomBase } from '../retailPages.js';
-import { SHOP_ROOM_LAYERS, paintShopRoomLayer } from './shopRoomAtlas.js';
+import { shopRoomLayers, paintShopRoomLayer } from './shopRoomAtlas.js';
 import { retailIndie2On } from '../retailIndie2.js';
 import { FILLER_LAYERS, paintFillerLayer } from '../retailPaneFillers.js';
 import { shopVarietyOn } from '../shopVariety.js';
 import { GOODS_LAYERS, GOODS2_LAYERS, paintGoods2Layer, paintGoodsLayer, type Ctx2D } from '../retailGoods.js';
 import { TYPE_FACES } from '../retailTypeFaces.js';
-import { letterTexel } from '../signFlush.js';
+import { cellBoardMap, chainPageCells, letterTexel, logoTexel } from '../signFlush.js';
+import { signFlushOn } from '../shopFixFlags.js';
+import { CHAIN_LOGO_PACK } from '../retailChainLogos.gen.js';
 import { CRISP_LETTER_PX, crispLetterMap, crispPageLayers } from './crispLetters.js';
 import { CHAIN_LOGO_PAGES, chainLogoPath } from '../retailChainLogos.js';
 import { FACADE_STYLES } from '../genericFacades.js';
@@ -155,14 +157,14 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
     // logo pages (published PNGs).
     for (let k = 0; k < GOODS_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + GOODS_BASE + k, size, k); await yieldBudget(); }
     for (const [k, face] of TYPE_FACES.entries()) await paintLogoLayer(colour, mask, logoLayer + TYPE_BASE + k, size, `materials/retail-logos/type-${face}.png`, true);
-    for (let k = 0; k < CHAIN_LOGO_PAGES; k++) await paintLogoLayer(colour, mask, logoLayer + CHAIN_LOGO_BASE + k, size, chainLogoPath(k));
+    for (let k = 0; k < CHAIN_LOGO_PAGES; k++) await paintLogoLayer(colour, mask, logoLayer + CHAIN_LOGO_BASE + k, size, chainLogoPath(k), false, k);
     // Lane shop-variety (default on; `?shopVariety=0` off): the pane-filler layers after the chain logos (retailPaneFillers.ts).
     if (shopVarietyOn()) for (let k = 0; k < FILLER_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + VARIETY_BASE + k, size, k, paintFillerLayer); await yieldBudget(); }
     // Lane retail-r2-20261129 (`?retailIndie2=0` off): the second goods block after the fillers (retailPages.ts goods2Base).
     if (retailIndie2On()) for (let k = 0; k < GOODS2_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + goods2Base() + k, size, k, paintGoods2Layer); await yieldBudget(); }
     // Storefronts 2.0: 3 architectural ShopRoomAtlas layers (12 room families) for parallax interior mapping.
     const roomBase = shopRoomBase();
-    for (let k = 0; k < SHOP_ROOM_LAYERS; k++) { paintShopRoomPage(colour, mask, logoLayer + roomBase + k, size, k); await yieldBudget(); }
+    for (let k = 0, n = shopRoomLayers(); k < n; k++) { paintShopRoomPage(colour, mask, logoLayer + roomBase + k, size, k); await yieldBudget(); }
   }
   let brick: CanvasImageSource = document.createElement('canvas');
   if (look === 'photo') {
@@ -252,7 +254,7 @@ export async function paintCrispLetterPages(level: 1 | 2): Promise<LookAtlasArra
   return { colour, mask, size, layers: layers.length, total: layers.length };
 }
 
-async function paintLogoLayer(colour: Uint8Array, mask: Uint8Array, layer: number, size: number, path = LOGO_ATLAS_PATH, lettering = false): Promise<void> {
+async function paintLogoLayer(colour: Uint8Array, mask: Uint8Array, layer: number, size: number, path = LOGO_ATLAS_PATH, lettering = false, chainPage?: number): Promise<void> {
   const px = size * size, canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
@@ -278,8 +280,17 @@ async function paintLogoLayer(colour: Uint8Array, mask: Uint8Array, layer: numbe
     }
     return;
   }
+  // `?signFlush=1` on a chain page (signFlush.ts logoTexel): the ground round each logo in the wall channel at the flat
+  // cell's luminance, so the logo quad's tint (its board) draws it exactly as the board slab.
+  const cells = chainPage !== undefined && signFlushOn() ? cellBoardMap(pixels, size, chainPageCells(CHAIN_LOGO_PACK.logos, chainPage), CHAIN_LOGO_PACK.size) : null;
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const iy = size - 1 - y, from = (iy * size + x) * 4, at = layer * px + y * size + x;
+    if (cells) {
+      const c = cells.at[iy * size + x], t = logoTexel([pixels[from], pixels[from + 1], pixels[from + 2]], c >= 0 ? cells.boards[c] : null, true);
+      colour[at * 4] = t.rgb[0]; colour[at * 4 + 1] = t.rgb[1]; colour[at * 4 + 2] = t.rgb[2]; colour[at * 4 + 3] = 255;
+      mask[at * 2] = t.r; mask[at * 2 + 1] = t.g;
+      continue;
+    }
     if (glyphs && x >= gx0 && x < gx1 && iy >= gy0 && iy < gy1) {
       const cover = lettered ? pixels[from] : 0, t = letterTexel(cover);
       colour[at * 4] = colour[at * 4 + 1] = colour[at * 4 + 2] = t.colour; colour[at * 4 + 3] = 255;

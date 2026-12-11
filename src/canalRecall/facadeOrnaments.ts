@@ -1492,7 +1492,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     if (c.layout.storeys < 1) return;
     let right = r < 0.5, z = storeyZ(c, 0) - 0.2;
     const L = c.f.len;
-    // `?cornerFit=1`: at the street corner, never a party wall mid-row; above a shop's board, not through it.
+    // cornerFit (default on, `?cornerFit=0` off): at the street corner, never a party wall mid-row; above a shop's board, not through it.
     if (cornerFitOn()) {
       const ends = c.streetCornerEnds;
       if (!ends || (!ends.start && !ends.end)) return;
@@ -1508,7 +1508,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // A corner tower: one end of the block carried two metres above the roof, a tall slit window in it.
     if (c.f.len < 8 || c.layout.storeys < 2) return;
     let right = r >= 0.5;
-    // `?cornerFit=1`: a corner tower stands on the street corner, never on a party wall mid-row.
+    // cornerFit (default on, `?cornerFit=0` off): a corner tower stands on the street corner, never on a party wall mid-row.
     if (cornerFitOn()) { const ends = c.streetCornerEnds; if (!ends || (!ends.start && !ends.end)) return; if (ends.start !== ends.end) right = ends.end; }
     const L = c.f.len, w = 1.6, a0 = right ? L - w : 0, brick = shadeHex(c.wallHex, 0.86);
     s.box(c.f, a0, a0 + w, 0, 0.4, storeyZ(c, 0), c.top + 2.0, brick, true, true);

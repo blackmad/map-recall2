@@ -32,8 +32,8 @@ import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
 import { ANCILLARY_CLASSES, KERB_LOW_CLASSES, type RoadCell, type RoadClass, type RoadMesh, type RoadSurface } from './roadCells.js';
 import { GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { traceMark, type GroundSource } from './sourceTrace.js';
-import { drapeSealOn } from './drapeSeal.js';
-import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, type EdgeSide } from './zonePlateaus.js';
+import type { DrapeSealCtx } from './drapeSeal.js';
+import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, ZONE_PLATEAU_TRAM_M, type EdgeSide } from './zonePlateaus.js';
 import { cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
@@ -150,6 +150,45 @@ export function setKerbShadowRoadLook(look: RoadLookId | null): void {
   KERB_SHADOW_ENDS = kerbShadowEnds(groundPalette(GROUND_LOOK_DEFAULT), look); KERB_SHADOW_TINT = kerbShadowTint(groundPalette(GROUND_LOOK_DEFAULT), look);
   kerbShadowWidth = look ? ROAD_LOOK_OPTIONS[look].kerbShadowM : KERB_SHADOW_M;
 }
+/**
+ * kerbGutter (lane street-fixes-20261211, feedback 92c11038 De Clercqstraat, 82a2c4e9 Nicolaas Beetsstraat: "black-ish
+ * shading that moves when I move the camera"; 1c053e46 and 3802ecd9 showed the same band in red). Measured at the notes'
+ * first-person poses (pitch 85, eye 1.6 m), with and without the sun's shadow map (identical: not a cast shadow): the
+ * band is the kerb shadow ramp. Road look B made it 0.8 m wide so the step reads from the phone's chase camera; it is an
+ * untextured vertex-tinted strip in the kerb material, so from the rider's eye it reads as a metre-wide smooth smudge
+ * over the klinkers and the cycle path, its apparent size swinging with the view, and a 30 % tail (round 1 of this
+ * trial) still drew the smooth strip. The panoramas show a gutter: a dark line a hand wide at the foot of the face.
+ * KERB_GUTTER draws only that: the ramp `coreM` wide, from the groove tint to the low side's tone.
+ */
+export const KERB_GUTTER = { coreM: 0.2 } as const;
+/**
+ * kerbEnds (lane street-fixes-20261211, feedback 1c053e46 Jacob van Lennepstraat "why is there only a little sliver of
+ * red here?" and 3802ecd9 Brederodestraat): the shadow ramp ends in the low side's own tone so it fades into it, but the
+ * tone was read once per kerb run, at its middle station. A run that bends round a corner from a klinker street onto a
+ * red fietspad (or the reverse) drew its whole length ending in that one surface's tone: 0.8 m of red along a klinker
+ * street's kerb with no cycle path, read as a sliver of cycle lane. Per vertex of the drawn line the low side is probed
+ * KERB_PROBE_M out (as the run's own probe) and the line split where the tone changes; a vertex whose probe finds no low
+ * surface keeps its neighbour's. Pieces share their joint vertex, so the ribbons meet.
+ */
+export function kerbEndPieces(line: readonly Vec2[], into: number, fallback: Tint, _cls: RoadClass, endAt: (x: number, y: number) => Tint | null): { pts: Vec2[]; end: Tint }[] {
+  if (line.length < 2) return [{ pts: line.slice(), end: fallback }];
+  const ends: (Tint | null)[] = line.map((p, i) => {
+    const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    const nx = -dy / l, ny = dx / l; // way-left
+    return endAt(p[0] - into * nx * KERB_PROBE_M, p[1] - into * ny * KERB_PROBE_M);
+  });
+  // Fill the unknowns from the nearest known neighbour (forward, then back), else the run's own tone.
+  for (let i = 1; i < ends.length; i++) if (!ends[i] && ends[i - 1]) ends[i] = ends[i - 1];
+  for (let i = ends.length - 2; i >= 0; i--) if (!ends[i] && ends[i + 1]) ends[i] = ends[i + 1];
+  const tone = ends.map(e => e ?? fallback), same = (a: Tint, b: Tint) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  // Segment [i - 1, i] takes its start vertex's tone; a piece runs while that tone holds.
+  const out: { pts: Vec2[]; end: Tint }[] = [];
+  let from = 0;
+  for (let i = 1; i < line.length; i++) {
+    if (i === line.length - 1 || !same(tone[i], tone[from])) { out.push({ pts: line.slice(from, i + 1) as Vec2[], end: tone[from] }); from = i; }
+  }
+  return out.length ? out : [{ pts: line.slice(), end: fallback }];
+}
 /** The shadow ramp's width: KERB_SHADOW_M, or the road look option's (round 2: 0.45 m did not read at 1:1 on the phone). */
 let kerbShadowWidth = KERB_SHADOW_M;
 
@@ -174,8 +213,6 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
  * left the Kinkerstraat asphalt 2.3 cm under the land at a quay mouth. A triangle under `minArea` m² splits by
  * `maxEdge` alone. Winding CCW from above, as drapeBisect.
  */
-/** drapeSeal.ts: the split points of every polygon a build drapes, and their leaves' emission, run by `flush` after all. */
-export interface DrapeSealCtx { splitAt: Map<string, number>; jobs: (() => void)[] }
 export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine, sealCtx?: DrapeSealCtx): void {
   const max2 = maxEdge * maxEdge, min2 = minEdge * minEdge, area2 = 2 * minArea, gate2 = gateEdge * gateEdge, fine2 = fine ? fine.minEdge * fine.minEdge : Infinity;
   /** deckSideFine: the triangle (its corners or the longest edge's midpoint) touches a deck's lateral blend (0 < w < 1, or a corner on and a corner off). */
@@ -190,8 +227,8 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
   for (let v = 0; v < nv; v++) zs[v] = height(coords[v * 2], coords[v * 2 + 1]);
   const stack: number[] = [];
   const bad = (d: number) => d > tol || -d > floatTol;
-  // drapeSeal.ts (`?drapeSeal=1`): the split points (x,y → z) and the leaves (12 numbers each), sealed after the loop.
-  const seal = !!sealCtx || drapeSealOn(), splitAt = sealCtx ? sealCtx.splitAt : seal ? new Map<string, number>() : null, leaves: number[] = [];
+  // drapeSeal.ts (a `sealCtx`): the split points (x,y → z) and the leaves (12 numbers each), sealed after the build.
+  const seal = !!sealCtx, splitAt = sealCtx ? sealCtx.splitAt : null, leaves: number[] = [];
   for (let t = 0; t < tris.length; t += 3) {
     const a = tris[t], b0 = tris[t + 1], c0 = tris[t + 2];
     const cross = (coords[b0 * 2] - coords[a * 2]) * (coords[c0 * 2 + 1] - coords[a * 2 + 1]) - (coords[b0 * 2 + 1] - coords[a * 2 + 1]) * (coords[c0 * 2] - coords[a * 2]);
@@ -232,9 +269,7 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
       else stack.push(x1, y1, z1, k1, x2, y2, z2, k2, mx, my, mz, -1, mx, my, mz, -1, x2, y2, z2, k2, x3, y3, z3, k3);
     }
   }
-  if (!seal) return;
   if (sealCtx) sealCtx.jobs.push(() => sealLeaves(m, leaves, ids, lift, splitAt!));
-  else sealLeaves(m, leaves, ids, lift, splitAt!);
 }
 
 /** drapeSeal.ts: draw the leaves, a leaf with split points on its edges as a fan through them. */
@@ -329,7 +364,7 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   private readonly classOver = new Map<number, RoadClass>();
   /** The class polygon `k` is drawn and probed as (the extract's, unless overridden). */
   drawClass(k: number): RoadClass { return this.classOver.get(k) ?? this.records[k].c; }
-  /** zonePlateaus.ts (`?zonePlateaus=1`): road-level polygons drawn as plateaus of their pedestrian zone → the layer they keep. */
+  /** zonePlateaus.ts (GROUND_TRIALS `zonePlateaus`): road-level polygons drawn as plateaus of their pedestrian zone → the layer they keep. */
   private readonly plateauLayer = new Map<number, RoadLayer>();
   /** The layer a plateau keeps (its road-level surface), or undefined for any other polygon. */
   plateauLayerOf(k: number): RoadLayer | undefined { return this.plateauLayer.get(k); }
@@ -359,7 +394,7 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
         if ((c !== 'carriage' && c !== 'parking') || this.mesh(k) === 'cycle') continue;
         const ring = this.ringsOf(k)[0];
         if (!ring || ring.length < 3 || ringArea(ring) > ZONE_PLATEAU_MAX_M2) continue;
-        if (!plateauVerdict(ring, sideOf(k)).plateau || (trams.length && linesThroughRing(ring, trams))) continue;
+        if (!plateauVerdict(ring, sideOf(k)).plateau || (trams.length && linesThroughRing(ring, trams, ZONE_PLATEAU_TRAM_M))) continue;
         joined.push(k);
       }
       // A pass decides on the previous passes' plateaus only (order-free within a pass).
@@ -668,6 +703,12 @@ export interface RoadBuildInput {
    * elsewhere. Default off here, buildCell passes it on (`?kerbLevels=0` off).
    */
   kerbLevels?: boolean;
+  /** kerbGutter (lane street-fixes-20261211, `?kerbGutter=1`): the kerb shadow as a gutter line and a faint tail (KERB_GUTTER), not the 0.8 m ramp. */
+  kerbGutter?: boolean;
+  /** kerbEnds (lane street-fixes-20261211, `?kerbEnds=1`): the shadow ramp's outer tone per piece of the kerb run (kerbEndPieces), not one per run. */
+  kerbEnds?: boolean;
+  /** drapeSeal (lane feedback-late-20261211, GROUND_TRIALS, default on): the ground polygons' T-junctions sealed (drapeSeal.ts). */
+  drapeSeal?: boolean;
   /**
    * 'touch': a cell far from the rider on a touch device (gameGround.ts, CANAL-RECALL-7). The polygons, kerbs and lines
    * are all still drawn (the footprint is unchanged); the drape and the kerb stations are coarser, as the relief's
@@ -807,8 +848,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   /** kerbLevels: `deck` where a deck polygon lies under the point or within KERB_PROBE_M of it, `street` elsewhere. */
   const kerbLevel = (deck: HeightFn, street: HeightFn): HeightFn => (x, y) => (KERB_LEVEL_PROBES.some(([dx, dy]) => index.onDeck(x + dx, y + dy)) ? deck(x, y) : street(x, y));
   const insideLowDeck = (x: number, y: number) => lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M);
-  // drapeSeal.ts (`?drapeSeal=1`): the ground polygons' T-junctions sealed across the whole build, not per polygon.
-  const sealCtx: DrapeSealCtx | undefined = drapeSealOn() ? { splitAt: new Map(), jobs: [] } : undefined;
+  // drapeSeal.ts (GROUND_TRIALS, buildCell passes it): the ground polygons' T-junctions sealed across the whole build.
+  const sealCtx: DrapeSealCtx | undefined = input.drapeSeal ? { splitAt: new Map(), jobs: [] } : undefined;
   for (let k = 0; k < index.own; k++) {
     const rec = index.records[k];
     // The index's own earcut of the polygon (SurfaceIndex flatOf): the raster and the drawn mesh are the same triangles.
@@ -961,7 +1002,15 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     // the face (and the dark end) is the ramp's left edge.
     const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
     const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
-    ribbon(kerb, line, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+    // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
+    const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
+    for (const { pts, end } of pieces) {
+      if (input.kerbGutter) {
+        // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
+        const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
+        ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+      } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+    }
     // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
     // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
     const upper = lowLeft ? right : left;

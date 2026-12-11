@@ -4257,18 +4257,18 @@
       "dateSource": "asset-update"
     },
     "herengracht-464-474": {
-      "updatedAt": "2026-12-11T13:44:59.125Z",
-      "version": "fe4e8055f1024ded",
+      "updatedAt": "2026-12-11T14:08:31.246Z",
+      "version": "523e792d4bc8c26c",
       "dateSource": "asset-update"
     },
     "herengracht-464-474.lod1": {
-      "updatedAt": "2026-12-11T11:10:27.000Z",
-      "version": "9fc13257effe586d",
+      "updatedAt": "2026-12-11T14:08:42.121Z",
+      "version": "acbbd2cfe34b69d8",
       "dateSource": "asset-update"
     },
     "herengracht-464-474.lod2": {
-      "updatedAt": "2026-12-11T11:10:27.371Z",
-      "version": "fa0af8b6ec617060",
+      "updatedAt": "2026-12-11T14:08:42.758Z",
+      "version": "72d5b05397daa5f4",
       "dateSource": "asset-update"
     },
     "herengracht-475": {
@@ -5807,18 +5807,18 @@
       "dateSource": "asset-update"
     },
     "lab111": {
-      "updatedAt": "2026-11-19T17:41:01.381Z",
-      "version": "83902baf7de6eb99",
+      "updatedAt": "2026-12-11T12:44:18.007Z",
+      "version": "9cfadce5b0e98a5f",
       "dateSource": "asset-update"
     },
     "lab111.lod1": {
-      "updatedAt": "2026-11-19T18:20:38.861Z",
-      "version": "cfb594e024a4f701",
+      "updatedAt": "2026-12-11T12:42:44.201Z",
+      "version": "55e7522a7e95bca3",
       "dateSource": "asset-update"
     },
     "lab111.lod2": {
-      "updatedAt": "2026-11-19T18:20:38.861Z",
-      "version": "86c113adc11bf1a0",
+      "updatedAt": "2026-12-11T12:45:25.422Z",
+      "version": "607d9b7db2fe941b",
       "dateSource": "asset-update"
     },
     "leidsestraat-1": {
@@ -6994,6 +6994,21 @@
     "nieuwe-kerk.lod2": {
       "updatedAt": "2026-12-02T00:42:12.402Z",
       "version": "6803b2379fc58b07",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18": {
+      "updatedAt": "2026-12-11T14:14:25.233Z",
+      "version": "03408840931c0102",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18.lod1": {
+      "updatedAt": "2026-12-11T14:14:51.286Z",
+      "version": "f378d3fdfb0b7b1d",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18.lod2": {
+      "updatedAt": "2026-12-11T14:14:51.881Z",
+      "version": "04f552965ae9d7b8",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-oost": {
@@ -12209,6 +12224,56 @@
     "westermarkt-1-17.lod2": {
       "updatedAt": "2026-12-11T11:18:24.295Z",
       "version": "a00a4240c0891cba",
+      "dateSource": "asset-update"
+    },
+    "brede-school-kinkerbuurt": {
+      "updatedAt": "2026-12-11T12:28:55.188Z",
+      "version": "6488206b888009e8",
+      "dateSource": "asset-update"
+    },
+    "brede-school-kinkerbuurt.lod1": {
+      "updatedAt": "2026-12-11T12:32:19.025Z",
+      "version": "ab30f769805d13c9",
+      "dateSource": "asset-update"
+    },
+    "brede-school-kinkerbuurt.lod2": {
+      "updatedAt": "2026-12-11T12:32:29.148Z",
+      "version": "eb36f978d8dfcd81",
+      "dateSource": "asset-update"
+    },
+    "wg-helmersplantsoen-1-11": {
+      "updatedAt": "2026-12-11T13:05:37.026Z",
+      "version": "e61dddb76995caa9",
+      "dateSource": "asset-update"
+    },
+    "wg-helmersplantsoen-1-11.lod1": {
+      "updatedAt": "2026-12-11T13:08:55.828Z",
+      "version": "ba7bdc5fb7ba7dbc",
+      "dateSource": "asset-update"
+    },
+    "wg-helmersplantsoen-1-11.lod2": {
+      "updatedAt": "2026-12-11T13:08:58.001Z",
+      "version": "021b181c536175c5",
+      "dateSource": "asset-update"
+    },
+    "wg-bastiaansestraat-2-10": {
+      "updatedAt": "2026-12-11T13:08:16.267Z",
+      "version": "43a948c580fa8cd1",
+      "dateSource": "asset-update"
+    },
+    "wg-bastiaansestraat-2-10.lod1": {
+      "updatedAt": "2026-12-11T13:08:56.014Z",
+      "version": "4b750ac0068785f2",
+      "dateSource": "asset-update"
+    },
+    "wg-bastiaansestraat-2-10.lod2": {
+      "updatedAt": "2026-12-11T13:09:00.654Z",
+      "version": "b77e4e16cdcd4e54",
+      "dateSource": "asset-update"
+    },
+    "wg-pesthuislaan-2-88": {
+      "updatedAt": "2026-12-11T13:19:22.914Z",
+      "version": "851b97308986eb41",
       "dateSource": "asset-update"
     }
   }

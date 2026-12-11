@@ -1,0 +1,30 @@
+{
+ "id": "lab111",
+ "name": "LAB111 / Pathological Anatomical Laboratory",
+ "landmarkId": "osm_arts_centre_44532021",
+ "heightMetres": 22,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 16
+ },
+ "bagYear": 1928,
+ "surveyedSource": "BAG pand 0363100012237077 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts",
+ "extraSuppressOsmIds": ["w44532021"],
+ "identity": {
+  "addresses": "pand 0363100012237077 Arie Biemondstraat 105-111 (BAG verblijfsobjecten)",
+  "monuments": "rijksmonument 524816 (A.R. Hulshoff, Publieke Werken, 1928-31; pathologisch-anatomisch laboratorium van het Wilhelmina Gasthuis)"
+ },
+ "materialOverrides": {
+  "brick": "#6b4a3e",
+  "stone": "#d8d4c8",
+  "frame": "#e6e4dc",
+  "dark": "#3a3c3d",
+  "bronze": "#3a3c3d",
+  "copper": "#7c9a8c",
+  "slate": "#4c4e50"
+ },
+ "attribution": {
+  "title": "LAB111 / Pathological Anatomical Laboratory",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 524816; nl.wikipedia Arie Biemondstraat 105-111 (CC BY-SA 4.0)"
+ }
+}

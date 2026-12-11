@@ -1,0 +1,28 @@
+{
+ "id": "wg-helmersplantsoen-1-11",
+ "name": "Wilhelmina Gasthuis main building, west wing",
+ "category": "ordinary",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 30,
+  "pitchDeg": 16
+ },
+ "bagYear": 1893,
+ "surveyedSource": "BAG pand 0363100012094934 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts",
+ "identity": {
+  "addresses": "pand 0363100012094934 Helmersplantsoen 1-11 (BAG verblijfsobjecten)",
+  "monuments": "rijksmonument 524814 (H. Leguyt, Publieke Werken, 1891-93: hoofdgebouw en poort van het Wilhelmina Gasthuis)"
+ },
+ "materialOverrides": {
+  "brick": "#7d4f40",
+  "ochre": "#c4ad84",
+  "concrete": "#a7a49c",
+  "frame": "#ece7da",
+  "slate": "#4e5155",
+  "stone": "#e4e2da"
+ },
+ "attribution": {
+  "title": "Wilhelmina Gasthuis main building, west wing",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 524814 register text (RCE, CC0)"
+ }
+}

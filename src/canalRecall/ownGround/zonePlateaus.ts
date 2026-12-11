@@ -1,5 +1,5 @@
-// Zone plateaus (lane feedback-late-20261211, `?zonePlateaus=1`, default off): a road-level survey polygon that lies in a
-// pedestrian zone is drawn at the zone's level, flush, without kerbs against it.
+// Zone plateaus (lane feedback-late-20261211; GROUND_TRIALS `zonePlateaus`, on by default, `?zonePlateaus=0` off): a
+// road-level survey polygon that lies in a pedestrian zone is drawn at the zone's level, flush, without kerbs against it.
 //
 // David 2026-12-11 at the Ten Katemarkt: "whats up with the ground here" (a631e11d), "black lines" (5ac45027). BGT maps
 // the Ten Katestraat × Bellamystraat crossing as a 68 m² rijbaan between two voetgangersgebied polygons, and the market
@@ -12,7 +12,7 @@
 // only voetgangersgebied and voetpad: pits no car can reach.
 //
 // The rule (RoadIndex.zonePlateaus, roadSurfaces.ts): a carriage or parking polygon of at most ZONE_PLATEAU_MAX_M2, with
-// no tram track through it, is a plateau when its pavement-level boundary is at least ZONE_PLATEAU_SHARE
+// no tram track within ZONE_PLATEAU_TRAM_M, is a plateau when its pavement-level boundary is at least ZONE_PLATEAU_SHARE
 // voetgangersgebied (or an earlier plateau), ZONE_PLATEAU_MIN_M of it at least ("in the zone"), or when it touches no
 // road-level polygon anywhere along a boundary known for ZONE_PLATEAU_KNOWN of its length ("enclosed"). A plateau is
 // drawn at the pavement top in its own surface (asphalt or klinker, as at carriageway level), no kerb line between it
@@ -30,18 +30,12 @@ export const ZONE_PLATEAU_MIN_M = 3;
 export const ZONE_PLATEAU_KNOWN = 0.9;
 /** Neighbour probe distance off an edge (m). */
 export const ZONE_PLATEAU_PROBE_M = 0.3;
+/** A tram track this close to a polygon (m) keeps it at road level: the Leidsestraat at the Prinsengracht (ride
+ *  2026-12-11, round 2) lifted 40 m² junction pieces beside the track into a kerbed step with canal posts on it. */
+export const ZONE_PLATEAU_TRAM_M = 8;
 /** Passes (a strip beside a new plateau may join on the next). */
 export const ZONE_PLATEAU_PASSES = 3;
 
-type G = { __canalRecallZonePlateaus?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-
-/** `?zonePlateaus=1`, `window.__canalRecallZonePlateaus = true` (the ground worker sets it from its init message), or
- *  ZONE_PLATEAUS=1 in Node. */
-export function zonePlateausOn(): boolean {
-  const g = globalThis as G;
-  if (typeof g.__canalRecallZonePlateaus === 'boolean') return g.__canalRecallZonePlateaus;
-  return /[?&]zonePlateaus=1\b/.test(g.location?.search ?? '') || g.process?.env?.ZONE_PLATEAUS === '1';
-}
 
 export type Pt = readonly [number, number];
 
@@ -52,10 +46,16 @@ export function ringArea(ring: readonly Pt[]): number {
   return Math.abs(a) / 2;
 }
 
-/** Does any of the polylines pass through the ring (a vertex inside, or a segment crossing an edge)? */
-export function linesThroughRing(ring: readonly Pt[], lines: readonly (readonly Pt[])[]): boolean {
+/** Does any of the polylines pass through the ring (a vertex inside, or a segment crossing an edge), or come within
+ *  `near` metres of it? */
+export function linesThroughRing(ring: readonly Pt[], lines: readonly (readonly Pt[])[], near = 0): boolean {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const p of ring) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+  x0 -= near; y0 -= near; x1 += near; y1 += near;
+  const segDist = (px: number, py: number, a: Pt, b: Pt) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L));
+    return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
+  };
   const inside = (x: number, y: number) => {
     let c = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -75,6 +75,10 @@ export function linesThroughRing(ring: readonly Pt[], lines: readonly (readonly 
     const q = line[i - 1];
     if (Math.max(p[0], q[0]) < x0 || Math.min(p[0], q[0]) > x1 || Math.max(p[1], q[1]) < y0 || Math.min(p[1], q[1]) > y1) continue;
     for (let k = 0; k < ring.length; k++) if (cross(q, p, ring[k], ring[(k + 1) % ring.length])) return true;
+    if (near > 0) {
+      for (const r of ring) if (segDist(r[0], r[1], q, p) < near) return true;
+      for (let k = 0; k < ring.length; k++) if (segDist(p[0], p[1], ring[k], ring[(k + 1) % ring.length]) < near) return true;
+    }
   }
   return false;
 }

@@ -12,6 +12,16 @@ function flag(global: string, query: RegExp, env: string): () => boolean {
   };
 }
 
+/** Default-on flags: `?name=0` (ENV=0, the global set false) turns them off. */
+function flagDefaultOn(global: string, off: RegExp, env: string): () => boolean {
+  let cached: boolean | undefined;
+  return () => {
+    const g = globalThis as G;
+    if (typeof g[global] === 'boolean') return g[global] as boolean;
+    return (cached ??= !off.test(g.location?.search ?? '') && g.process?.env?.[env] !== '0');
+  };
+}
+
 /** `?shopPass=1` (SHOP_PASS=1): round 1's visual pass on the shop props (salon styling stations at full size with lit
  *  mirrors, and the other round-1 template changes in shopProps/layout.ts SHOP_PROPS_PASS). */
 export const shopPassOn = flag('__canalRecallShopPass', /[?&]shopPass=1\b/, 'SHOP_PASS');
@@ -20,8 +30,13 @@ export const shopInteriorsOn = flag('__canalRecallShopInteriors', /[?&]shopInter
 /** `?shopInteriors=all` (SHOP_INTERIORS_ALL=1): rooms on every INTERIOR_TEMPLATES type, for review; `=1` salons only
  *  (coordinator 2026-11-19: rooms stay on salons until they win a blind elsewhere). */
 export const shopInteriorsAllOn = flag('__canalRecallShopInteriorsAll', /[?&]shopInteriors=all\b/, 'SHOP_INTERIORS_ALL');
-/** `?shop3dInteriors=1` (SHOP_3D_INTERIORS=1): opt-in gate for Storefronts 2.0 3D interior prop models (off by default in production until signed off). */
+/** `?shop3dInteriors=1` (SHOP_3D_INTERIORS=1): the gallery's 3D rooms behind shop glass (shopProps/archetypes, one
+ *  source with shopfronts.html) and the Storefronts 2.0 interior props. Opt-in: on 2026-12-11 they read well (frames5)
+ *  but added ~1.7-1.9 M resident vertices (+57-64 MB) at Kalverstraat, Leidsestraat and Ferdinand Bolstraat, because a
+ *  z16 detail tile (86-128k room triangles) is the finest tier the mesher has; default on waits for a near-room tier. */
 export const shop3dInteriorsOn = flag('__canalRecallShop3dInteriors', /[?&]shop3dInteriors=1\b/, 'SHOP_3D_INTERIORS');
+/** A rainbow flag outside each queerBar template (lane shop-interiors-20261211). Default on; `?queerFlags=0` (QUEER_FLAGS=0) off. */
+export const queerFlagsOn = flagDefaultOn('__canalRecallQueerFlags', /[?&]queerFlags=0\b/, 'QUEER_FLAGS');
 
 /** Feedback 91f17bb1 / 586ae05c (lane r23-a 2026-11-29, Ferdinand Bolstraat's barber from the air: "texture fighting in
  *  barber shop window", "mirrors acting weird?"): the barber station's mirror frame is four bars round its glass, as the

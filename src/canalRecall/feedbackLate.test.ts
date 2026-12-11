@@ -6,12 +6,12 @@ import { DOOR_HEAD_CLEAR_M } from './feedbackLateFlags.js';
 import { linesThroughRing, plateauVerdict, ringArea, type EdgeSide } from './ownGround/zonePlateaus.js';
 
 // Lane feedback-late-20261211: David's notes of 2026-12-11 11:05–11:20 (Ten Katestraat, Kinkerstraat, Bellamystraat),
-// each a named regression. The flags are off by default; with a flag off each component draws byte-identical.
-//  - 634bea35 (Ten Katestraat, WAX SALON ROYAL, 52.36731 4.86660): "floating flowers blocking door" (`?flowerFit=1`).
-//  - 8d7fa6e3 (Kinkerstraat): flower boxes floating in front of a glass ground floor (`?flowerFit=1`).
-//  - 77f62561 (Ten Katestraat): "slab through door": entrance-slab at a fixed 2.6 m over a 2.76 m door (`?doorHeadFit=1`).
+// each a named regression. The facade flags and drapeSeal are on by default (`?<name>=0` off); see zonePlateaus.ts.
+//  - 634bea35 (Ten Katestraat, WAX SALON ROYAL, 52.36731 4.86660): "floating flowers blocking door" (flowerFit).
+//  - 8d7fa6e3 (Kinkerstraat): flower boxes floating in front of a glass ground floor (flowerFit).
+//  - 77f62561 (Ten Katestraat): "slab through door": entrance-slab at a fixed 2.6 m over a 2.76 m door (doorHeadFit).
 //  - b9c7da0c (Bellamystraat) "what is this", 5ac45027 (Ten Katestraat) "stuff cutting through retail": a stepped
-//    corner-sculpture on a party-wall end and through a shop fascia (`?cornerFit=1`).
+//    corner-sculpture on a party-wall end and through a shop fascia (cornerFit).
 //  - a631e11d / 5ac45027 (Ten Katestraat × Bellamystraat, 52.36725 4.86666): sunken kerbed pits in the market's
 //    voetgangersgebied (`?zonePlateaus=1`, ownGround/zonePlateaus.ts; ROAD_SPOTS 'ten-katestraat-bellamystraat').
 type G = Record<string, unknown>;
@@ -31,17 +31,25 @@ const wall = (over: Partial<ExtraContext> = {}): ExtraContext => ({
 const build = (id: string, c: ExtraContext, r = 0.3) => { const s = new ExtraSink(EXTRA_BUDGET.building); WALL_COMPONENTS.find(k => k.id === id)!.build(c, s, r); return s.tris; };
 const zs = (tris: ReturnType<typeof build>) => tris.flatMap(t => t.p.map(p => p[2]));
 
-test('flags off: each touched component draws as before (byte-identical to an unset flag)', () => {
-  const cases: [string, ExtraContext][] = [['flower-boxes', wall()], ['ground-flower-boxes', wall()], ['ground-flower-boxes', wall({ shopfront: true })], ['door-pediment', wall()], ['door-canopy', wall({ style: 'modern', period: 'modern' })], ['entrance-slab', wall({ style: 'modern', period: 'modern' })], ['corner-sculpture', wall({ style: 'school', period: 'school' })], ['school-tower', wall({ style: 'school', period: 'school' })]];
-  for (const [id, c] of cases) for (const r of [0.2, 0.7]) {
-    const unset = JSON.stringify(build(id, c, r));
-    const off = withFlags({ [FLOWER]: false, [DOOR]: false, [CORNER]: false }, () => JSON.stringify(build(id, { ...c }, r)));
-    assert.equal(off, unset, `${id} r=${r}`);
+test('flags off (`?flowerFit=0` etc.): the old fixed placements come back', () => {
+  const off = { [FLOWER]: false, [DOOR]: false, [CORNER]: false };
+  withFlags(off, () => {
+    const slab = zs(build('entrance-slab', wall({ style: 'modern', period: 'modern' })));
+    assert.deepEqual([Math.min(...slab), Math.max(...slab)], [2.6, 2.75]);
+    assert.ok(build('ground-flower-boxes', wall({ shopfront: true })).length > 0, 'the old rule boxes a shop wall');
+    assert.ok(build('corner-sculpture', wall({ style: 'school', period: 'school' })).length > 0, 'the old rule needs no corner');
+  });
+});
+
+test('flags on by default: unset draws as the flags on', () => {
+  const cases: [string, ExtraContext][] = [['ground-flower-boxes', wall({ shopfront: true })], ['entrance-slab', wall({ style: 'modern', period: 'modern' })], ['corner-sculpture', wall({ style: 'school', period: 'school' })]];
+  for (const [id, c] of cases) {
+    const on = withFlags({ [FLOWER]: true, [DOOR]: true, [CORNER]: true }, () => JSON.stringify(build(id, c)));
+    assert.equal(JSON.stringify(build(id, c)), on, id);
   }
 });
 
 test('flowerFit (634bea35): no ground flower boxes on a shopfront wall, none in front of a door', () => {
-  assert.ok(build('ground-flower-boxes', wall({ shopfront: true })).length > 0, 'the old rule boxes a shop wall');
   withFlags({ [FLOWER]: true }, () => {
     assert.equal(build('ground-flower-boxes', wall({ shopfront: true })).length, 0);
     const c = wall(), tris = build('ground-flower-boxes', c);
@@ -117,9 +125,12 @@ test('zonePlateaus: a small road piece bounded by pedestrian zone is a plateau; 
   // A tram through it keeps it at road level.
   assert.equal(linesThroughRing(sq, [[[-2, 4], [10, 4]]]), true);
   assert.equal(linesThroughRing(sq, [[[-2, 20], [10, 20]]]), false);
+  // Leidsestraat (round 2 ride): a track beside the piece, not through it, keeps it at road level too.
+  assert.equal(linesThroughRing(sq, [[[-2, 12], [10, 12]]], 8), true);
+  assert.equal(linesThroughRing(sq, [[[-2, 20], [10, 20]]], 8), false);
 });
 
-test('drapeSeal (17b8da22): the adaptive drape leaves no T-junction across a polygon; off, it draws as before', async () => {
+test('drapeSeal (17b8da22): the adaptive drape with a seal context leaves no T-junction across a polygon', async () => {
   const { drapeAdaptive } = await import('./ownGround/roadSurfaces.js');
   const { emptyMesh } = await import('./ownGround/drape.js');
   // A 12 × 12 m square in two earcut triangles; a 0.3 m dip under one of them, off the shared diagonal's midpoint.
@@ -141,11 +152,11 @@ test('drapeSeal (17b8da22): the adaptive drape leaves no T-junction across a pol
     }
     return count;
   };
-  const before = emptyMesh(), after = emptyMesh(), off = emptyMesh();
+  const before = emptyMesh(), after = emptyMesh();
   drapeAdaptive(before, coords, tris, h, 0, 24, 0.022, 1.5);
-  withFlags({ __canalRecallDrapeSeal: false }, () => drapeAdaptive(off, coords, tris, h, 0, 24, 0.022, 1.5));
-  withFlags({ __canalRecallDrapeSeal: true }, () => drapeAdaptive(after, coords, tris, h, 0, 24, 0.022, 1.5));
-  assert.equal(JSON.stringify(off), JSON.stringify(before));
+  const ctx = { splitAt: new Map<string, number>(), jobs: [] as (() => void)[] };
+  drapeAdaptive(after, coords, tris, h, 0, 24, 0.022, 1.5, 0.022, 0, Infinity, undefined, ctx);
+  for (const job of ctx.jobs) job();
   assert.ok(tJunctions(before) > 0, 'the case has a T-junction to seal');
   assert.equal(tJunctions(after), 0);
 });
