@@ -9,8 +9,11 @@
 // D) creases the surface at half steps and made the splits, and so the cracks, common: with floatBound=0 the lines go.
 //
 // The seal: the leaves of a call are kept, and a leaf whose edge carries another leaf's split points (recursively, the
-// splits are at midpoints) is drawn as a fan from its centroid (on its own plane) through them, so both sides share every
-// vertex position. Leaves without one draw as before; with the trial off nothing changes.
+// splits are at midpoints) is fanned from the corner opposite that edge through them, each piece then sealed against its
+// own edges, so both sides share every vertex position. A split point takes the polygon's own height (a neighbour
+// across a deck end drapes on another surface: OSM7377715), and the corner fan keeps the leaf's height over the edge
+// (a centroid fan cut thirds-high shards: the overschiestraat and sportparklaan shard pins, gate round 45). Leaves
+// without one draw as before; with the trial off nothing changes.
 
 /** The split points of every polygon a build drapes ("x,y" → z), and their leaves' emission, run after all are split. */
 export interface DrapeSealCtx { splitAt: Map<string, number>; jobs: (() => void)[] }

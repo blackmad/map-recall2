@@ -1,5 +1,5 @@
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
-import { blockFrontage, shopHostOn } from './groundFloor/synth.js';
+import { BLOCK_RUN_ACCENT, shopHostOn } from './groundFloor/synth.js';
 import { logoFor, retailLogoLayer } from './retailLogos.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailBrandOn, retailRealOn, shopRoomBase } from './retailPages.js';
 import { retailIndie2On } from './retailIndie2.js';
@@ -404,8 +404,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     if (gf && !redRow?.s) building.retailFront.groundFloor = gf;
     delete building.signature;
     // David's note e285e8bf (retailNotes.ts): the pand's other shop cells take the front's board colour, not the hashed sign colour.
-    // Note 228f57ec: not on a block's frontage (groundFloor/synth.ts blockFrontage), where the front is one shop of many.
-    if (retailNotesOn() && building.accentHex && !spandrelAccent && !blockFrontage(feature.geometry, building.retailFront.at)) {
+    if (retailNotesOn() && building.accentHex && !spandrelAccent) {
+      // Note 228f57ec: a street run longer than HOST_LONG_RUN_M is a block's frontage, one shop of many; the mesher draws
+      // its shop cells in the plain dark pui (groundFloor/synth.ts BLOCK_RUN_ACCENT), not the front's board end to end
+      // and not the hashed sign colour (an orange base line ran along the 98 m Bazel front in the spot check).
+      building.blockAccentHex = BLOCK_RUN_ACCENT;
       const f = building.retailFront;
       building.accentHex = frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
     }

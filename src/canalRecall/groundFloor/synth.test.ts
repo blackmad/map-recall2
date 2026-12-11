@@ -83,13 +83,10 @@ test('note 228f57ec: a block frontage takes one shop width, not the whole run (H
   assert.equal(hostFrontRunM(7.5, 9), 7.5);
 });
 
-test('note 228f57ec: a block frontage is the edge nearest the shop, not a deep plot party wall', async () => {
-  const { blockFrontage, frontEdgeM } = await import('./synth.js');
-  const m = 1 / 111320, k = 1 / (111320 * Math.cos(52.36 * Math.PI / 180));
-  const box = (w: number, d: number) => ({ type: 'Polygon', coordinates: [[[4.9, 52.36], [4.9 + w * k, 52.36], [4.9 + w * k, 52.36 + d * m], [4.9, 52.36 + d * m], [4.9, 52.36]]] });
-  // a canal-belt shop: 6 m street front, 25 m deep; the point by its street edge
-  assert.ok(Math.abs(frontEdgeM(box(6, 25), [4.9 + 3 * k, 52.36 + 0.5 * m]) - 6) < 0.01);
-  assert.equal(blockFrontage(box(6, 25), [4.9 + 3 * k, 52.36 + 0.5 * m]), false);
-  // the HEMA block: a 40 m frontage, 12 m deep
-  assert.equal(blockFrontage(box(40, 12), [4.9 + 10 * k, 52.36 + 0.5 * m]), true);
+test('note 228f57ec: a long street run keeps the pand colour; Lush, Leidsestraat 14 keeps its board on its 6 m front', async () => {
+  const { runAccentHex } = await import('./synth.js');
+  const b = { accentHex: '#e2001a', blockAccentHex: '#1f4d3a' };
+  assert.equal(runAccentHex(b, 40), '#1f4d3a');
+  assert.equal(runAccentHex(b, 6), '#e2001a');
+  assert.equal(runAccentHex({ accentHex: '#e2001a' }, 40), '#e2001a');
 });
