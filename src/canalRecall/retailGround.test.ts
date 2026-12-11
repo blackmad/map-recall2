@@ -12,7 +12,7 @@ import { LOGOS, LOGO_GRID, glyphCellBox, glyphLayout, logoFor, retailLogoLayer }
 import { PARTY, hostOnFront, ringEdges, segDist, steppedRun } from './retailHosting.js';
 import fs from 'node:fs';
 import { PROP_COST } from './shopProps/props.js';
-import { SHOP_PROPS } from './shopProps/layout.js';
+import { SHOP_PROPS, shopPropsFor } from './shopProps/layout.js';
 import { decorateShopfront, setShopfronts, setShopTemplates } from './shopfronts.js';
 import { bayTextures, type BayVariant } from './bayTextures.js';
 import { insideCentre } from './retailArea.js';
@@ -131,7 +131,8 @@ test('every template builds a front on its wall, within the plot line rules', ()
       const inDoor = !!door && x >= door.a0 - 1e-6 && x <= door.a1 + 1e-6;
       // Lane shop-bikes-perp: a bike shop's bikes park across the pavement, out to 2.3 m (where the mesher finds the
       // pavement narrower than 2.5 m they stand side-on within 1 m, or not at all; retailFront pavementM).
-      assert.ok(-y >= (inDoor ? -door.depthM - 1e-6 : -0.01) && -y <= (t === 'bike' ? 2.3 : 1.11), `${t}: out ${-y}`);
+      // Lane shop-interiors-20261211 (`?queerFlags`): a queer bar's rainbow flag reaches 1.4 m out, above the door at 3.4 m.
+      assert.ok(-y >= (inDoor ? -door.depthM - 1e-6 : -0.01) && -y <= (t === 'bike' ? 2.3 : t === 'queerBar' ? 1.4 : 1.11), `${t}: out ${-y}`);
       assert.ok(z >= 0 && z <= 4.6, `${t}: up ${z}`);
     }
     assert.equal(retailFrontTris({ template: t, seed: 'x' }, e, 0, 1, 0, 3.6).length, 0);
@@ -357,12 +358,13 @@ test('round 3c cost: panes are one interior quad of the shop cell; every templat
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, rect = [0.08, 0.155, 0.92, 0.56] as const;
   for (const t of RETAIL_TEMPLATES) {
     const tris = retailFrontTris({ template: t, seed: 'x', word: 'VERHAGEN', letters: 99, interior: { layer: 7, rect } }, e, 0.3, 6.3, 0, 3.6);
-    const props = Boolean(SHOP_PROPS[t]) || ['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t);
+    // Lane shop-interiors-20261211: the Storefronts 2.0 props (SHOP_PROPS_3D, default on with `?shop3dInteriors`) are props too.
+    const props = Boolean(shopPropsFor(t)) || ['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t);
     // Round t: a rack is a postcard stand (uprights, a bar, 18 cards), default since its blind: racks fronts within 220.
     const racks = ['racks', 'promo'].includes(TEMPLATE_LOOKS[t].pavement ?? '');
     // Lane postcard-spinner: racks fronts carry up to two 3D spinners (PROP_COST.postcardSpinner each) on a 160-tri front.
     if (TEMPLATE_LOOKS[t].pavement === 'racks') assert.ok(tris.length <= 160 + 2 * PROP_COST.postcardSpinner, `${t}: ${tris.length} tris`);
-    else if (racks) assert.ok(tris.length <= (SHOP_PROPS[t] ? 360 : 220), `${t}: ${tris.length} tris`);
+    else if (racks) assert.ok(tris.length <= (shopPropsFor(t) ? 360 : 220), `${t}: ${tris.length} tris`);
     else if (!props) assert.ok(tris.length <= 160, `${t}: ${tris.length} tris`);
     else if (!['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) assert.ok(tris.length <= 420, `${t}: ${tris.length} tris`);
     // Lane shop-goods: two stepped stands of zinc buckets (3D blooms) and potted plants behind the glass: within 420.

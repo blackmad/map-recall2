@@ -135,14 +135,17 @@ export class CityExtras {
         this.furniture.load(h.extractPath());
       } catch (error) { h.fail('street furniture', error); }
     }
-    if (marketsFlag()) {
+    // Markets and terraces build on the shared three.js bundle; without it (tests, a failed load) they are
+    // absent like the other extras, not a thrown error. Terraces are default-on since 2026-12-11.
+    const three = !!W().CanalRecallThree?.THREE;
+    if (marketsFlag() && three) {
       try {
         this.markets = new MarketLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
         W().__canalMarkets = this.markets;
         void this.markets.load(h.extractPath());
       } catch (error) { h.fail('markets', error); }
     }
-    if (terraceLayerFlag()) {
+    if (terraceLayerFlag() && three) {
       try {
         this.terraces = new TerraceLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, camera: h.cameraMap.api, rider: h.rider ? () => h.rider!() : undefined });
         W().__canalTerraces = this.terraces;

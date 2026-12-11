@@ -1202,6 +1202,12 @@ const SIGN_KEYS = ['text', 'textColour', 'mount', 'background', 'span', 'align']
  */
 export interface ShopAwningIntent { style: typeof AWNING_STYLES[number]; colour: string; extent?: { from: number; to: number }; fasciaColour?: string;
   /**
+   * `shop` (lane shop-kit-dress-20261211, feedback 340ca81f): with no `extent`, a fabric awning covers the shop zone (the
+   * shop's own bays, `bays` / `residentialDoor` / `shopShare`) instead of the whole front, so it never runs over the
+   * residential door beside the shop. Set by the kit tenant dress (kitRetail.ts). Absent = the whole front, byte-identical.
+   */
+  fit?: 'shop';
+  /**
    * `{rows}` (Jan Evertsenstraat 43-135): the band is `rows` glass blocks tall (0.2 m each) instead of filling up to the
    * sills, and the canopy and the shop-glass head drop to sit under it (with `wallCourses` of brick between the band and
    * the first-storey sills). With `palette.glassBlock` the band is its own measured material. `panel` (Jan Evertsenstraat

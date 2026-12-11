@@ -4256,6 +4256,21 @@
       "version": "d6699bfc8e88069c",
       "dateSource": "asset-update"
     },
+    "herengracht-464-474": {
+      "updatedAt": "2026-12-11T14:08:31.246Z",
+      "version": "523e792d4bc8c26c",
+      "dateSource": "asset-update"
+    },
+    "herengracht-464-474.lod1": {
+      "updatedAt": "2026-12-11T14:08:42.121Z",
+      "version": "acbbd2cfe34b69d8",
+      "dateSource": "asset-update"
+    },
+    "herengracht-464-474.lod2": {
+      "updatedAt": "2026-12-11T14:08:42.758Z",
+      "version": "72d5b05397daa5f4",
+      "dateSource": "asset-update"
+    },
     "herengracht-475": {
       "updatedAt": "2026-12-07T18:48:27.000Z",
       "version": "c9064b9df16bad0f",
@@ -5792,18 +5807,18 @@
       "dateSource": "asset-update"
     },
     "lab111": {
-      "updatedAt": "2026-11-19T17:41:01.381Z",
-      "version": "83902baf7de6eb99",
+      "updatedAt": "2026-12-11T12:44:18.007Z",
+      "version": "9cfadce5b0e98a5f",
       "dateSource": "asset-update"
     },
     "lab111.lod1": {
-      "updatedAt": "2026-11-19T18:20:38.861Z",
-      "version": "cfb594e024a4f701",
+      "updatedAt": "2026-12-11T12:42:44.201Z",
+      "version": "55e7522a7e95bca3",
       "dateSource": "asset-update"
     },
     "lab111.lod2": {
-      "updatedAt": "2026-11-19T18:20:38.861Z",
-      "version": "86c113adc11bf1a0",
+      "updatedAt": "2026-12-11T12:45:25.422Z",
+      "version": "607d9b7db2fe941b",
       "dateSource": "asset-update"
     },
     "leidsestraat-1": {
@@ -6981,6 +6996,21 @@
       "version": "6803b2379fc58b07",
       "dateSource": "asset-update"
     },
+    "nieuwe-spiegelstraat-2-18": {
+      "updatedAt": "2026-12-11T14:14:25.233Z",
+      "version": "03408840931c0102",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18.lod1": {
+      "updatedAt": "2026-12-11T14:14:51.286Z",
+      "version": "f378d3fdfb0b7b1d",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-spiegelstraat-2-18.lod2": {
+      "updatedAt": "2026-12-11T14:14:51.881Z",
+      "version": "04f552965ae9d7b8",
+      "dateSource": "asset-update"
+    },
     "nieuwen-amstel-churchill-oost": {
       "updatedAt": "2026-12-08T20:12:14.349Z",
       "version": "14a0bbe2f1311c94",
@@ -8144,6 +8174,21 @@
     "posthoornkerk.lod2": {
       "updatedAt": "2026-11-07T14:08:58.179Z",
       "version": "6ba2660e8ff824af",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-142-152": {
+      "updatedAt": "2026-12-11T11:07:52.565Z",
+      "version": "f41baaa0c5ff44e3",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-142-152.lod1": {
+      "updatedAt": "2026-12-11T11:05:38.785Z",
+      "version": "13328045baac2b33",
+      "dateSource": "asset-update"
+    },
+    "prins-hendrikkade-142-152.lod2": {
+      "updatedAt": "2026-12-11T11:06:00.820Z",
+      "version": "f714a0f8186bb3f1",
       "dateSource": "asset-update"
     },
     "prinsengracht-808": {
@@ -12164,6 +12209,71 @@
     "driekoningenstraat-1-17.lod2": {
       "updatedAt": "2026-12-09T22:55:13.740Z",
       "version": "509c5ab01312fa68",
+      "dateSource": "asset-update"
+    },
+    "westermarkt-1-17": {
+      "updatedAt": "2026-12-11T11:23:47.089Z",
+      "version": "e30cbc9e1d77239a",
+      "dateSource": "asset-update"
+    },
+    "westermarkt-1-17.lod1": {
+      "updatedAt": "2026-12-11T11:17:57.616Z",
+      "version": "baa3766c53554212",
+      "dateSource": "asset-update"
+    },
+    "westermarkt-1-17.lod2": {
+      "updatedAt": "2026-12-11T11:18:24.295Z",
+      "version": "a00a4240c0891cba",
+      "dateSource": "asset-update"
+    },
+    "brede-school-kinkerbuurt": {
+      "updatedAt": "2026-12-11T12:28:55.188Z",
+      "version": "6488206b888009e8",
+      "dateSource": "asset-update"
+    },
+    "brede-school-kinkerbuurt.lod1": {
+      "updatedAt": "2026-12-11T12:32:19.025Z",
+      "version": "ab30f769805d13c9",
+      "dateSource": "asset-update"
+    },
+    "brede-school-kinkerbuurt.lod2": {
+      "updatedAt": "2026-12-11T12:32:29.148Z",
+      "version": "eb36f978d8dfcd81",
+      "dateSource": "asset-update"
+    },
+    "wg-helmersplantsoen-1-11": {
+      "updatedAt": "2026-12-11T13:05:37.026Z",
+      "version": "e61dddb76995caa9",
+      "dateSource": "asset-update"
+    },
+    "wg-helmersplantsoen-1-11.lod1": {
+      "updatedAt": "2026-12-11T13:08:55.828Z",
+      "version": "ba7bdc5fb7ba7dbc",
+      "dateSource": "asset-update"
+    },
+    "wg-helmersplantsoen-1-11.lod2": {
+      "updatedAt": "2026-12-11T13:08:58.001Z",
+      "version": "021b181c536175c5",
+      "dateSource": "asset-update"
+    },
+    "wg-bastiaansestraat-2-10": {
+      "updatedAt": "2026-12-11T13:08:16.267Z",
+      "version": "43a948c580fa8cd1",
+      "dateSource": "asset-update"
+    },
+    "wg-bastiaansestraat-2-10.lod1": {
+      "updatedAt": "2026-12-11T13:08:56.014Z",
+      "version": "4b750ac0068785f2",
+      "dateSource": "asset-update"
+    },
+    "wg-bastiaansestraat-2-10.lod2": {
+      "updatedAt": "2026-12-11T13:09:00.654Z",
+      "version": "b77e4e16cdcd4e54",
+      "dateSource": "asset-update"
+    },
+    "wg-pesthuislaan-2-88": {
+      "updatedAt": "2026-12-11T13:19:22.914Z",
+      "version": "851b97308986eb41",
       "dateSource": "asset-update"
     }
   }

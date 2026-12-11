@@ -46,6 +46,7 @@ import { paintBrick20Canvas, paintBrickCanvas, paintDoorCanvas, paintGlassCanvas
 import { HIGHLIGHT_GLSL, highlightDefines } from './highlight.ts';
 import { WINDOW_GRID_GLSL } from './windowGridGlsl.ts';
 import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
+import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
@@ -433,6 +434,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
   if (v.lodBias && v.kind === 'chunk') d.CELL_LOD_BIAS = '';
   if (v.aniso && v.kind === 'chunk') d.CELL_TIER_ANISO = '';
   if (v.taps && v.kind === 'chunk') d.CELL_TAPS = '';
+  // `?crispLetters=1|2` (crispLetters.ts, note 8124834c): lettering pages from their own 512 px array; no define off.
+  if (v.kind === 'chunk' && crispLettersOn()) d.CRISP_LETTERS = '';
   if (recordsOn(v)) d.CITY_FACADE_RECORD = '';
   if (reflectOn(v)) d.CITY_GLASS_REFLECT = '';
   if (v.lit) {
@@ -808,6 +811,10 @@ export type CityLookUniforms = {
   shopRoomRange: { value: number[] };
   /** Storefronts 2.0: `[goodsLo, goodsHi, varietyLo, goods2Hi]` layers wrapped in 3D parallax room + Fresnel glass. */
   shopGoodsRanges: { value: number[] };
+  /** CRISP_LETTERS (crispLetters.ts): the 512 px lettering pages and their place in the atlas (logo, 2, type offset, n). */
+  letterCells: { value: any };
+  letterMasks: { value: any };
+  letterMap: { value: number[] };
 };
 
 export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> = {}): CityLookUniforms {
@@ -833,6 +840,9 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     cellTapsSdf: init.cellTapsSdf ?? { value: cellTapsUniform().cellTapsSdf },
     shopRoomRange: init.shopRoomRange ?? { value: [-1, -1] },
     shopGoodsRanges: init.shopGoodsRanges ?? { value: [-1, -1, -1, -1] },
+    letterCells: init.letterCells ?? { value: null },
+    letterMasks: init.letterMasks ?? { value: null },
+    letterMap: init.letterMap ?? { value: [-1, 0, 0, 0] },
     ...windowSdfBandUniforms(),
     ...(init.windowSdfBand ? { windowSdfBand: init.windowSdfBand } : {}),
     ...(init.windowSdfShape ? { windowSdfShape: init.windowSdfShape } : {}),
@@ -1022,6 +1032,8 @@ export interface CityLook {
    * Shared frame: sample the facades' array (bay cells + slot layers starting
    * at `slotBase`) instead of the slot-only one. `null` returns to the own one.
    */
+  /** `?crispLetters` (crispLetters.ts): the 512 px lettering arrays, or null (letters from the atlas). */
+  bindLetters(letters: { colour: any; mask: any; map: readonly number[] } | null): void;
   bindAtlas(atlas: { colour: any; mask: any; slotBase: number } | null): void;
   /** Bytes of the textures this look itself holds (the slot-only atlas, until bound). */
   textureBytes(): number;
@@ -1113,6 +1125,12 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
       const v = current?.userData?.cityVariant as CityVariant | undefined;
       if (!v) return current;
       return material({ ...v, highlight: false, dim: on });
+    },
+    bindLetters(letters) {
+      // `?crispLetters` (crispLetters.ts): the 512 px lettering pages; until they are painted the map is off and the
+      // shader's branch never takes, so letters come from the atlas as before.
+      uniforms.letterCells.value = letters?.colour ?? null; uniforms.letterMasks.value = letters?.mask ?? null;
+      uniforms.letterMap.value = letters ? [...letters.map] : [-1, 0, 0, 0];
     },
     bindAtlas(atlas) {
       bound = !!atlas;

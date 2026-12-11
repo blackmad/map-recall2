@@ -1,5 +1,63 @@
 # Canal Recall — what is built
 
+## Ride round 2026-12-11 (2): shop kinds, changed hands, FEBO, street fixes, LAB111/WG, Nieuwe Spiegelstraat
+
+- **FEBO red on white (David 12-11, from his photos).** One source: `retailTemplates.ts` look (#ffffff board,
+  #d62026 letters), `BRAND_RULINGS` merged over `retailBrandStyles.gen.ts` (that file's r7 inputs are gone, so a
+  regeneration would drop a hand edit), `build-chain-logos.ts`, the gallery fallback and the shared room theme's white
+  blade. Panoramas disagree in places: Leidsestraat and Nieuwendijk 220 read charcoal boards (2025), Nieuwendijk 50
+  reads white; asked David whether per-branch measured boards should win.
+- **Shop kinds 2 + rainbow flags on (lane/shop-interiors-20261211):** `shopKinds2`, `queerFlags` default on
+  (`build-shop-refine.ts --publish`, 31 rows refined: appliance, lighting, queerBar). The gallery's 3D interiors are
+  ported (`shop3dInteriors`) but stay opt-in: at Kalverstraat they add 1.9 M vertices / 64 MB because the finest mesher
+  tier is the 376 m z16 tile; a near-room chunk tier (z18, ~80 m) is the next round. Multi-piece room cut fixed
+  Coolblue and AH (bay straddling a 0.17 m set-back piece).
+- **Changed hands (lane/shop-tenant-data-20261211):** `?shopStale` default draws only `staleSure` (146 swaps resting on
+  a panorama read, a ≥2022 licence at the same lettered address, or 2025+ FSQ + same-name Overture); `=all` the 364,
+  `=0` none. Successor check: 10/14 fully right on the judgeable rows; only 29 of 364 swaps are panorama-checkable
+  (successors are 2026 sightings, panoramas mid-2025). Fixed-word looks letter the successor (`boardWord`); title
+  case keeps Dutch IJ.
+- **Host-fit round 3 (lane/shops-ride-review-20261211), shopHost still off:** multi-tenant units (1,890 businesses on
+  1,052 pands, was 569/480) and measured pui paint on the ten shopping streets (17 % → 70 % of pands; 854 MB of
+  panoramas). Publishing the extract also gives independents their pale measured paint on the default path.
+- **Street fixes default on (lane/street-fixes-20261211):** benchClear, beltArches, kerbEnds, kerbGutter, muted
+  klinkers, decided inside the ground cell (`TRIAL_DEFAULTS_ON`) so bakes match the game. `deckBisect` (off) reads a
+  deck's station between smoothed bisectors: torn decks 91 → 59 city-wide (census
+  `scripts/own-ground/deck-cliff-census.ts`); BRU0448 and BRU0611 got slightly worse, so it waits on a look.
+- **Models:** lab111 (own builder), brede-school-kinkerbuurt, wg-helmersplantsoen-1-11, wg-bastiaansestraat-2-10,
+  wg-pesthuislaan-2-88 (lane/models-kinker-wg-20261211); nieuwe-spiegelstraat-2-18 and the Herengracht 470 ground floor
+  (lane/mon-nieuwe-spiegelstraat-2-18-20261211). The NS frame needed a first-person street pose: the map-camera
+  capture cannot stand in an 8 m street.
+- **Integration:** `.cache/retail-ground` must be reachable from the integrate worktree (symlinked to the primary's
+  cache), or `build-shop-refine --publish` silently publishes 0 refinements and `staleness.ts` crashes.
+
+## Ride round 2026-12-11: camera views, slower first person, bike HUD, terraces on, chain colours from one source, two monument rows
+
+- **Camera (lane/close-chase-20261211).** V cycles chase → close chase (74°, +1.6 zoom, about a 23 m eye) → first
+  person, stored in `canalRecallCam` (`fpsCamera.ts` `CAM_VIEWS`, `nextCamView`, `?cam=`). First person caps speed at
+  0.55 of the bike's (`?fpsSpeed=0.2–1`) and eases into the cap over 0.5 s; `car.js` clamps instantly, so player.js
+  sets `maxSpeed` to max(cap, |eased|). David asked for both on 12-11.
+- **Terraces on by default** (David 12-11, note 1607de66): `TERRACES_DEFAULT = true`, `?terraces=0` off. Frames at
+  five spots held 60 fps; Leidseplein adds 9–12 draws and ~32 k triangles, built in ~2 ms.
+- **Bike HUD (lane/bike-hud-20261211).** First person draws omafiets bars, bell, stem, head tube and fork in their
+  own scene after the world on a cleared depth buffer (`engine/bikeHud.ts` maths, `bikeHudLayer.ts`): 2 draws, 434
+  triangles, ~0.1 ms. Steer eased and capped at 0.32 rad; head-look turns the camera, not the bars; hidden off the
+  bike (boat, ferry, tram). `?bikeHud=0` creates nothing (`tests/e2e/bike-hud.spec.ts`).
+- **Chain colours from one source (lane/shops-onesource-20261211).** The gallery follows the game's chain data;
+  `build-chain-logos.ts` ignores INDIE templates, so the generator no longer drifts from the table. Board colours
+  are read from panoramas white-balanced against a neutral patch in the same crop and snapped to the brand palette
+  within CIE76 22 (`retailBoardColour.ts`, receipts under "wb" in `chain-board-receipts.json`). Burger King, Odido and
+  Coffee Company are judgement overrides (glossy panels reflect sky). Plate logos on a board of another colour are
+  keyed to their ink; Jysk is lettered. Full repack: 136 logos on 13 pages (was 21; page 22 would break the 256-layer
+  limit). FEBO untouched pending David.
+- **Monuments:** prins-hendrikkade-142-152 (lane/mon-binnenkant-20261211), herengracht-464-474 (lane/mon-nieuwe-spiegelstraat-20261211; six Golden Bend houses, lod2 396 tris) and westermarkt-1-17
+  (lane/mon-keizersgracht-218-20261211; 8 pands, 7 monuments; lod2 cap 360 because at 400 the silhouette guard
+  re-baked to 32 KB and broke the fleet lod2 average).
+- **Worker flags (found by three shop lanes at once):** a new flag added to `engine/workerPool.ts`
+  `withWorkerFlags` reaches the mesh workers only after every bundle that carries a copy is rebuilt:
+  three-buildings, building-tiles, own-ground-game (`build:canal-3d`) and engine. Frames shot with only some of them
+  rebuilt silently show flag-off, and the default world draws shop fronts from baked shells (use `?world=live`).
+
 ## Chain boards: Zeeman, Vomar, Kwantum, Praxis take their photo colours (2026-12-10)
 
 David approved moving the shopfront gallery's photo-correct colours into the game's chain data. Done in

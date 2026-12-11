@@ -298,8 +298,21 @@ test('a chunk-owned corner (86-88): the row draws its stated street wall as a sl
   assert.ok(ring[2][0] < 7.69 && ring[3][0] > 0, 'its ends slant inward, never in the plane of the chunk\'s side wall');
   // A 0.4 m slab is shed-sized: it must never fall to the garden-shed rule (bare walls; the game drew 86-88 blank).
   const far = new SegmentGrid(Float32Array.from([1e5, 1e5, 1e5 + 1, 1e5]));
-  assert.equal(isGardenShed(out as never, far, { lng, lat }), false);
-  assert.equal(isGardenShed({ ...out, properties: { ...p, rowWallOnly: undefined } } as never, far, { lng, lat }), true, 'without the mark it would be a shed');
+  // shedEaves (lane bare-walls, default on since 2026-12-11) also spares any pand whose eaves stand over 4.5 m, so the
+  // slab at the series line is no shed even unmarked; the mark is what holds it with that rule off (`?shedEaves=0`).
+  const g = globalThis as { __canalRecallShedEaves?: boolean }, prevShedEaves = g.__canalRecallShedEaves;
+  const unmarked = { ...out, properties: { ...p, rowWallOnly: undefined } } as never;
+  try {
+    for (const on of [true, false]) {
+      g.__canalRecallShedEaves = on;
+      assert.equal(isGardenShed(out as never, far, { lng, lat }), false, `marked, shedEaves ${on}`);
+    }
+    g.__canalRecallShedEaves = false;
+    assert.equal(isGardenShed(unmarked, far, { lng, lat }), true, 'without the mark (and shedEaves off) it would be a shed');
+    g.__canalRecallShedEaves = true;
+    assert.ok(r.eavesM! > 4.5, 'the series line stands over the shed eaves cap');
+    assert.equal(isGardenShed(unmarked, far, { lng, lat }), false, 'shedEaves on: its height alone spares it');
+  } finally { g.__canalRecallShedEaves = prevShedEaves; }
   // Flag off: untouched.
   assert.equal(withRowFront(f), f);
 });

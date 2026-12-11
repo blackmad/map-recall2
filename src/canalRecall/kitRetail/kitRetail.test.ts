@@ -10,6 +10,8 @@ import path from 'node:path';
 import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, sideShopEvidence, sideStreetFaces, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
 import {kitRetailEnabled} from './flag.ts';
 import {chunkSpecWith} from '../landmarks/ordinaryChunks.ts';
+// Kit tenant dress (kitDress.ts) runs with the shopfront gate.
+import './kitDress.test.ts';
 import type {ShopfrontIntent} from '../buildingRecipe/intent.ts';
 
 const table: ShopTemplateTable = {source: '© OpenStreetMap contributors (ODbL), Overpass 2026-11-14', templates: ['boutique', 'souvenir', 'cafe'],
@@ -103,7 +105,7 @@ test('?kitRetail=0 draws the baked chunk; a chunk without a variant is the same 
   // The entry as it is without a variant (an installed variant is set below).
   const {kitRetail: _installed, ...c} = manifest.chunks.find((x: {id: string}) => x.id === 'chunk-face-hooft-29-63');
   void _installed;
-  const g = globalThis as {__canalRecallKitRetail?: boolean};
+  const g = globalThis as {__canalRecallKitRetail?: boolean; __canalRecallKitDress?: boolean};
   g.__canalRecallKitRetail = true;
   const plain = chunkSpecWith(c, new Set());
   const variant = {...c, kitRetail: {modelUrl: './models/ordinary-buildings/chunks/chunk-face-hooft-29-63.kr.glb', sha256: 'x', bytes: 1, triangles: 1, asOf: '2026-11-14'}};
@@ -111,6 +113,12 @@ test('?kitRetail=0 draws the baked chunk; a chunk without a variant is the same 
   g.__canalRecallKitRetail = false;
   assert.deepEqual(chunkSpecWith(variant, new Set()), plain);
   delete g.__canalRecallKitRetail;
+  // Lane shop-kit-dress: a `kitDress` variant draws only with ?kitDress=1; off, the kit retail one as before.
+  const dressed = {...variant, kitDress: {modelUrl: './models/ordinary-buildings/chunks/chunk-face-hooft-29-63.kd.glb', sha256: 'y', bytes: 1, triangles: 1, asOf: '2026-11-14'}};
+  assert.deepEqual(chunkSpecWith(dressed, new Set()), chunkSpecWith(variant, new Set()));
+  g.__canalRecallKitDress = true;
+  assert.equal(chunkSpecWith(dressed, new Set()).modelUrl, dressed.kitDress.modelUrl);
+  delete g.__canalRecallKitDress;
 });
 
 test('block-face compile: an empty kit retail input is byte-identical; a live name and a corner change only the shop', async () => {

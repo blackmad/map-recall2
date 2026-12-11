@@ -65,6 +65,20 @@ test('the Help key tables list no unbound one-letter key (no Sound: the game has
   const keys = [...help.slice(0, help.indexOf('</details>')).matchAll(/<tr><td>([A-Z])<\/td>/g)].map(m => m[1]);
   assert.ok(keys.length >= 4, 'help key table found');
   const game = read('game.js');
-  for (const code of letterCodes(keys)) assert.match(game, new RegExp(`wasPressed\\('${code}'\\)`), `${code} in Help is bound`);
+  // V (camera view: chase / close chase / first person) is bound by the own
+  // engine itself, not game.js: ownWorldView.ts listens for `KeyV` and cycles
+  // nextCamView (fpsCamera.ts, lane close-chase 2026-12-11). Accept a key bound
+  // either way, and keep it off the steering keys.
+  const engine = readFileSync(new URL('../engine/ownWorldView.ts', import.meta.url), 'utf8');
+  const engineCodes = new Set([...engine.matchAll(/e\.code !== '(Key[A-Z])'/g)].map(m => m[1]));
+  assert.ok(engineCodes.has('KeyV'), 'the engine binds V to the camera view');
+  const steering = steeringCodes(read('player.js'));
+  for (const code of letterCodes(keys)) {
+    if (engineCodes.has(code)) {
+      assert.ok(!steering.has(code), `${code} in Help (engine-bound) steers`);
+      continue;
+    }
+    assert.match(game, new RegExp(`wasPressed\\('${code}'\\)`), `${code} in Help is bound`);
+  }
   assert.doesNotMatch(help, /help\.sound/);
 });

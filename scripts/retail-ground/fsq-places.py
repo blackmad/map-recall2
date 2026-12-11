@@ -3,7 +3,10 @@
 # dataset's terms on 2026-11-29; the token is read by DuckDB's huggingface credential chain from
 # ~/.cache/huggingface/token and never appears in a URL, a log or this repo.
 #   uv run --with duckdb python -I scripts/retail-ground/fsq-places.py [--release=2026-11-17] [--files=84,85,94]
-#     [--out=data/retail-ground/fsq-places-amsterdam-<release>.json]
+#     [--out=data/retail-ground/fsq-places-amsterdam-<release>.json] [--closed]
+# --closed (lane shop-tenant-data-20261211, the staleness score) keeps the CLOSED places instead (date_closed set), same
+# categories and columns, to data/retail-ground/fsq-closed-amsterdam-<release>.json: a same-name closed record near an
+# OSM shop is one of the signals scripts/retail-ground/staleness.ts reads.
 # Without --files it reads every file's footer (100 files, about 2 minutes) and keeps those whose row groups touch the
 # box. Output: open places (date_closed IS NULL) in shopfront-relevant categories, one array row per place:
 #   [fsq_place_id, name, lat, lng, address, fsq_category_labels (indices into `labels`), date_refreshed, date_closed]
@@ -12,7 +15,8 @@ import json, sys, time, datetime, duckdb
 
 arg = lambda n, d=None: next((a.split('=', 1)[1] for a in sys.argv if a.startswith(f'--{n}=')), d)
 release = arg('release', '2026-11-17')
-out = arg('out', f"data/retail-ground/fsq-places-amsterdam-{release.replace('-', '')}.json")
+CLOSED = '--closed' in sys.argv
+out = arg('out', f"data/retail-ground/fsq-{'closed' if CLOSED else 'places'}-amsterdam-{release.replace('-', '')}.json")
 # The high-street census's box (the broad Overpass cache, .cache/retail-ground/overpass-broad-20261129.json), padded.
 W, S, E, N = 4.84, 52.335, 4.96, 52.40
 # Top-level classes that can stand behind a shopfront; offices, factories and the like are dropped below.
@@ -41,16 +45,16 @@ rows = con.execute(f"""SELECT fsq_place_id, name, latitude, longitude, address, 
   FROM read_parquet({files}) WHERE latitude BETWEEN {S} AND {N} AND longitude BETWEEN {W} AND {E}""").fetchall()
 closed = sum(1 for r in rows if r[7] is not None)
 keep = lambda labels: bool(labels) and any(l.split(' > ')[0] in KEEP and not l.startswith(DROP) for l in labels)
-kept = sorted((r for r in rows if r[7] is None and keep(r[5])), key=lambda r: r[0])
+kept = sorted((r for r in rows if (r[7] is not None if CLOSED else r[7] is None) and keep(r[5])), key=lambda r: r[0])
 # The category labels are long and repeat: each row names them by index into `labels`.
 labels = sorted({l for r in kept for l in r[5]})
 li = {l: i for i, l in enumerate(labels)}
-places = [[r[0], r[1], round(r[2], 6), round(r[3], 6), r[4], [li[l] for l in r[5]], r[6], r[7]] for r in kept]
+places = [[r[0], r[1], round(r[2], 6), round(r[3], 6), r[4], [li[l] for l in r[5]], r[6] and str(r[6]), r[7] and str(r[7])] for r in kept]
 json.dump({
     'dataset': 'foursquare/fsq-os-places (Hugging Face)', 'release': f'dt={release}', 'licence': 'Apache-2.0 (FSQ OS Places, Foursquare Labs, Inc.)',
     # The dataset's NOTICE.txt, which Apache-2.0 section 4(d) asks a redistribution to carry.
     'notice': 'Copyright 2024 Foursquare Labs, Inc. All rights reserved. Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.',
-    'fetched': datetime.date.today().isoformat(), 'bbox': [W, S, E, N], 'filter': 'date_closed IS NULL; categories in KEEP minus DROP (scripts/retail-ground/fsq-places.py)',
+    'fetched': datetime.date.today().isoformat(), 'bbox': [W, S, E, N], 'filter': f"date_closed IS {'NOT ' if CLOSED else ''}NULL; categories in KEEP minus DROP (scripts/retail-ground/fsq-places.py{' --closed' if CLOSED else ''})",
     'counts': {'inBox': len(rows), 'closed': closed, 'kept': len(places)},
     'columns': ['fsq_place_id', 'name', 'lat', 'lng', 'address', 'fsq_category_labels (indices into labels)', 'date_refreshed', 'date_closed'], 'labels': labels, 'places': places,
 }, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))

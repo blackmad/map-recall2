@@ -40,8 +40,10 @@ import {buildKloveniersburgwal3945} from './kloveniersburgwal-39-45-builder';
 import {buildKloveniersburgwal4755} from './kloveniersburgwal-47-55-builder';
 import {buildPrinsHendrikkade171175} from './prins-hendrikkade-171-175-builder';
 import {buildPrinsHendrikkade162170} from './prins-hendrikkade-162-170-builder';
+import {buildPrinsHendrikkade142152} from './prins-hendrikkade-142-152-builder';
 import {buildBrouwersgracht158160} from './brouwersgracht-158-160-builder';
 import {buildBrouwersgracht122134} from './brouwersgracht-122-134-builder';
+import {buildWestermarkt117} from './westermarkt-1-17-builder';
 import {buildSingel184208} from './singel-184-208-builder';
 import {buildOudezijdsAchterburgwal133149} from './oudezijds-achterburgwal-133-149-builder';
 import {buildKortePrinsengracht97101} from './korte-prinsengracht-97-101-builder';
@@ -56,6 +58,8 @@ import {buildNieuweHerengracht181235} from './nieuwe-herengracht-181-235-builder
 import {buildKloveniersburgwal117143} from './kloveniersburgwal-117-143-builder';
 import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
+import {buildHerengracht464474} from './herengracht-464-474-builder';
+import {buildNieuweSpiegelstraat218} from './nieuwe-spiegelstraat-2-18-builder';
 import {buildSingel2034} from './singel-20-34-builder';
 import {buildDriekoningenstraat117} from './driekoningenstraat-1-17-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
@@ -157,6 +161,11 @@ import {buildBercylaan801855} from './bercylaan-801-855-builder';
 import {buildJacobBontiusplaats9} from './jacob-bontiusplaats-9-builder';
 import {buildHvaRhijnspoorplein2} from './hva-rhijnspoorplein-2-builder';
 import {buildHvaWibautstraat3} from './hva-wibautstraat-3-builder';
+import {buildBredeSchoolKinkerbuurt} from './brede-school-kinkerbuurt-builder';
+import {buildLab111} from './lab111-builder';
+import {buildWgHelmersplantsoen111} from './wg-helmersplantsoen-1-11-builder';
+import {buildWgBastiaansestraat210} from './wg-bastiaansestraat-2-10-builder';
+import {buildWgPesthuislaan288} from './wg-pesthuislaan-2-88-builder';
 import {buildKohnstammhuis} from './kohnstammhuis-builder';
 import {buildShellTechnologyCentre} from './shell-technology-centre-builder';
 import {buildBookingHq} from './booking-hq-builder';
@@ -793,7 +802,7 @@ const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number
   // default 2 cm they sat 2.1-2.8 cm off it after quantisation, 221 m2 of tight-band z-fight (2026-10-24, audit-regen review; the
   // accepted 2026-10-13 export audits 1.9 m2, this one 1.9).
   ['allard-pierson',{embed:-.055}]]); // per-model snapOpenings overrides
-const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','lab111','vredeskerk','scheepvaarthuis','dominicuskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
+const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','dominicuskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
 function snapPartOpenings(id:string){
  if(!SNAP_OPENING_IDS.has(id)||process.env.SNAP_SKIP===id)return;
  const positions:number[]=[],indices:number[]=[],triMaterial:number[]=[],names:string[]=[],spans:{g:T.BufferGeometry;from:number}[]=[];
@@ -1215,7 +1224,11 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
     else if(['dominicuskerk','vredeskerk'].includes(id))buildNeoChurchLandmark(id,w,d,helpers);
     else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
-    else if(['lab111','occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
+    else if(id==='lab111')buildLab111(w,d,helpers);
+    else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
+    else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);
+    else if(id==='wg-pesthuislaan-2-88')buildWgPesthuislaan288(w,d,helpers);
+    else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
     else if(['wereldmuseum-amsterdam','dutch-resistance-museum','allard-pierson'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
     else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
     else if(['foam','huis-marseille','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
@@ -1258,6 +1271,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='jacob-bontiusplaats-9')buildJacobBontiusplaats9(w,d,helpers);
     else if(id==='hva-rhijnspoorplein-2')buildHvaRhijnspoorplein2(w,d,helpers);
     else if(id==='hva-wibautstraat-3')buildHvaWibautstraat3(w,d,helpers);
+    else if(id==='brede-school-kinkerbuurt')buildBredeSchoolKinkerbuurt(w,d,helpers);
     else if(id==='kohnstammhuis')buildKohnstammhuis(w,d,helpers);
     else if(id==='shell-technology-centre')buildShellTechnologyCentre(w,d,helpers);
     else if(id==='booking-hq')buildBookingHq(w,d,helpers);
@@ -1697,8 +1711,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-47-55')buildKloveniersburgwal4755(w,d,helpers);
     else if(id==='prins-hendrikkade-171-175')buildPrinsHendrikkade171175(w,d,helpers);
     else if(id==='prins-hendrikkade-162-170')buildPrinsHendrikkade162170(w,d,helpers);
+    else if(id==='prins-hendrikkade-142-152')buildPrinsHendrikkade142152(w,d,helpers);
     else if(id==='brouwersgracht-158-160')buildBrouwersgracht158160(w,d,helpers);
     else if(id==='brouwersgracht-122-134')buildBrouwersgracht122134(w,d,helpers);
+    else if(id==='westermarkt-1-17')buildWestermarkt117(w,d,helpers);
     else if(id==='singel-184-208')buildSingel184208(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-133-149')buildOudezijdsAchterburgwal133149(w,d,helpers);
     else if(id==='korte-prinsengracht-97-101')buildKortePrinsengracht97101(w,d,helpers);
@@ -1713,6 +1729,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-117-143')buildKloveniersburgwal117143(w,d,helpers);
     else if(id==='geldersekade-2-16')buildGeldersekade216(w,d,helpers);
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
+    else if(id==='herengracht-464-474')buildHerengracht464474(w,d,helpers);
+    else if(id==='nieuwe-spiegelstraat-2-18')buildNieuweSpiegelstraat218(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
     else if(id==='driekoningenstraat-1-17')buildDriekoningenstraat117(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);

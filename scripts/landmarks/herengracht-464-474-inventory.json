@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-464-474",
+ "pand": "0363100012176763",
+ "brief": "scripts/landmarks/herengracht-464-474-brief.md",
+ "signature": [
+  "h466-fronton",
+  "h468-balustrade",
+  "h472-attic",
+  "h474-crest",
+  "h464-doorcase"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 72.2,
+   "centre": [
+    4.8909703,
+    52.3652163
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00161",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h466-fronton",
+     "kind": "relief",
+     "where": "Herengracht 466: the fronton over the middle three of the reused Vingboons front's axes, with relief in its tympanum",
+     "approxSizeM": [
+      9.9,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "triangular sandstone pediment with a raking cornice over s 54.6-64.5; the tympanum relief left plain"
+    },
+    {
+     "id": "h466-surrounds",
+     "kind": "window-shape",
+     "where": "Herengracht 466: eared stone surrounds round every window, hoods over the bel-etage, the lisene before the added axis",
+     "approxSizeM": [
+      20.2,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "jamb, head and sill solids round each of the 18 windows, hood slabs, the lisene strip"
+    },
+    {
+     "id": "h466-attic",
+     "kind": "other",
+     "where": "Herengracht 466: frieze, cornice and the attic either side of the fronton with two urns",
+     "approxSizeM": [
+      20.2,
+      2.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "frieze and stepped cornice bands, attic slabs, two urn outlines at the measured places"
+    },
+    {
+     "id": "h468-balustrade",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 468: the balustrade over the cornice with four pedestals and urns and the solid middle panel",
+     "approxSizeM": [
+      14.6,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "plinth, rail and balusters every 0.32 m in two runs, pedestals, urn outlines, the middle panel (its festoon left plain)"
+    },
+    {
+     "id": "h468-ornament",
+     "kind": "relief",
+     "where": "Herengracht 468: Martens' 1874 stucco ornament: hoods over the bel-etage, segmental pediment over the middle window, small pediment above, festooned frieze with consoles",
+     "approxSizeM": [
+      14.6,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "hood slabs, a segmental and a pointed pediment, the frieze band with six consoles; the festoons between the consoles left plain"
+    },
+    {
+     "id": "h470-entablature",
+     "kind": "other",
+     "where": "Herengracht 470: white entablature at 15.1-16.9 over five dark-framed axes, the grey stone pui with its door, two end chimneys",
+     "approxSizeM": [
+      15,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "frieze and two-step cornice bands, pui band and ledge, chimney solids"
+    },
+    {
+     "id": "h472-attic",
+     "kind": "other",
+     "where": "Herengracht 472: the white attic over the middle three axes with its balustrade, piers and middle ornament on the straight cornice",
+     "approxSizeM": [
+      9.1,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "attic panels, a balustrade between two capped piers, a block for the middle ornament, the three-step cornice"
+    },
+    {
+     "id": "h472-doorcase",
+     "kind": "other",
+     "where": "Herengracht 472: the white door case over the stoop, the corner lisenes, the white panels under the outer top windows",
+     "approxSizeM": [
+      2.6,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "how": "pilasters and entablature, the stoop block, lisene strips, panels"
+    },
+    {
+     "id": "h472-festoons",
+     "kind": "relief",
+     "where": "Herengracht 472: four small festoons under the second- and third-floor windows of the second and fourth axes",
+     "approxSizeM": [
+      1.2,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00161",
+     "skip": {
+      "reason": "too-small",
+      "note": "dark brick-coloured swags about 1.2 x 0.3 m, invisible at ride distance across the canal"
+     }
+    },
+    {
+     "id": "h474-crest",
+     "kind": "crest",
+     "where": "Herengracht 474: the round-topped crest over the attic band, the frieze and cornice",
+     "approxSizeM": [
+      1.9,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00154",
+     "how": "a round-topped sandstone outline over the attic band; the cartouche carving left plain"
+    },
+    {
+     "id": "h474-hoods",
+     "kind": "window-shape",
+     "where": "Herengracht 474: hoods and scrolled pediments over the windows, rusticated pilaster strips between the axes",
+     "approxSizeM": [
+      7.45,
+      16
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00154",
+     "how": "hood slabs, pointed and round-headed pediment outlines over the middle axis, pilaster strips"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 8.4,
+   "centre": [
+    4.8902626,
+    52.3653542
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00167",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h464-attic",
+     "kind": "other",
+     "where": "Herengracht 464: white cornice and the brick attic with its white middle panel, the rusticated corner strips",
+     "approxSizeM": [
+      8.4,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00167",
+     "how": "cornice bands, the attic slab and panel, corner strips"
+    }
+   ]
+  },
+  {
+   "tag": "w03-120",
+   "bearing": 120,
+   "lengthM": 18.2,
+   "centre": [
+    4.8902428,
+    52.3652574
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00439",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h464-doorcase",
+     "kind": "other",
+     "where": "Herengracht 464, Nieuwe Spiegelstraat side: the white door case with pilasters, entablature and segmental pediment and the two-light transom",
+     "approxSizeM": [
+      2.9,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0002_000720",
+     "how": "pilaster and entablature solids, a segmental pediment outline, the transom window"
+    },
+    {
+     "id": "h464-oculus",
+     "kind": "window-shape",
+     "where": "Herengracht 464, Nieuwe Spiegelstraat side: the oculus over the small middle window, white lintels over every window",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0002_000720",
+     "how": "a white ring with a dark disc, lintel slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w04-299",
+   "bearing": 299,
+   "lengthM": 18.4,
+   "centre": [
+    4.8903547,
+    52.3652106
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002537_pano_0002_000720",
+   "capturedAt": "2022-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "h466-side-cartouches",
+     "kind": "relief",
+     "where": "Herengracht 466, Nieuwe Spiegelstraat side: the cartouches on the corner pier and the pilaster under the frieze",
+     "approxSizeM": [
+      0.6,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0002_000720",
+     "how": "proud sandstone blocks at the measured size"
+    },
+    {
+     "id": "h466-side-modillions",
+     "kind": "other",
+     "where": "Herengracht 466, Nieuwe Spiegelstraat side: the modillion frieze under the deep cornice, the segment-headed windows in eared surrounds over the barred souterrain windows",
+     "approxSizeM": [
+      13.8,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0002_000720",
+     "how": "a row of modillion blocks every 0.95 m under the stepped cornice, segmental heads, surrounds, dark barred souterrain openings"
+    },
+    {
+     "id": "h466-rear-shop",
+     "kind": "sign",
+     "where": "the red brick back part of 466: the chocolate shop's hanging sign",
+     "approxSizeM": [
+      1.5,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002537_pano_0002_000720",
+     "skip": {
+      "reason": "temporary",
+      "note": "a shop sign that changes with the tenant"
+     }
+    }
+   ]
+  }
+ ]
+}

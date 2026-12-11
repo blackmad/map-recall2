@@ -1,0 +1,13 @@
+{
+ "name": "Prins Hendrikkade 142-152",
+ "heightMetres": 22,
+ "galleryView": {"yawDeg": 210, "pitchDeg": 14},
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012170244 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 11 panden",
+ "identity": {
+  "addresses": "pand 0363100012170244 Prins Hendrikkade 152A-B; 0363100012170243 Prins Hendrikkade 151A-B; 0363100012170242 Prins Hendrikkade 150A-B; 0363100012170241 Prins Hendrikkade 149; 0363100012170248 Prins Hendrikkade 148; 0363100012170247 Prins Hendrikkade 147; 0363100012170249 Prins Hendrikkade 146A-B; 0363100012170245 Prins Hendrikkade 145 (register); 0363100012170246 Prins Hendrikkade 144; 0363100012170512 Prins Hendrikkade 143A-B; 0363100012170513 Prins Hendrikkade 142 (BAG verblijfsobjecten, PDOK BAG WFS)",
+  "monuments": "rijksmonuments 4178 (142), 4179 (143), 4180 (144-145), 4181 (145), 4182 (146), 4183 (148), 4184 (150), 4185 (151), 4186 (152); gemeentelijk monument 202060 (149); 147 is not a monument"
+ },
+ "materialOverrides": {"brick": "#50443c", "red": "#64453a", "greyBrick": "#262b2e", "stone": "#e6e3da", "pink": "#dcd9cf", "ochre": "#d6cfbe", "concrete": "#73777a", "frame": "#e8e5dc", "dark": "#22262a", "bronze": "#5a3a28", "slate": "#4b4d50"},
+ "attribution": {"title": "Prins Hendrikkade 142-152", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 4178-4186; gemeentelijk monument 202060"}
+}

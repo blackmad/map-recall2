@@ -1,0 +1,14 @@
+{
+ "id": "nieuwe-spiegelstraat-2-18",
+ "name": "Nieuwe Spiegelstraat 2-18",
+ "heightMetres": 21,
+ "galleryView": {"yawDeg": 300, "pitchDeg": 12},
+ "bagYear": 1881,
+ "surveyedSource": "BAG pand 0363100012165046 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "pand 0363100012176170 Nieuwe Spiegelstraat 2; 0363100012176237 Nieuwe Spiegelstraat 6; 0363100012165046 Nieuwe Spiegelstraat 8-10; 0363100012176161 Nieuwe Spiegelstraat 12-18 (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "gemeentelijk monument 207018 (NS 2), rijksmonument 518363 (NS 6, Ed. Cuypers 1903), gemeentelijk monument 207024 (NS 8-18, I. Gosschalk 1881, Gebr. Terlingen 1925)"
+ },
+ "materialOverrides": {"greyBrick": "#574639", "sandstone": "#cdc5b0", "concrete": "#7e7b75", "brick": "#8a4433", "stone": "#e6e4dc", "frame": "#eceae3", "dark": "#2b2d2f", "red": "#8e4b3a", "slate": "#4d4a48"},
+ "attribution": {"title": "Nieuwe Spiegelstraat 2-18", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (Gemeente Amsterdam, RCE)"}
+}

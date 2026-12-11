@@ -1,0 +1,34 @@
+{
+ "id": "brede-school-kinkerbuurt",
+ "name": "Brede School De Kinkerbuurt",
+ "category": "ordinary",
+ "heightMetres": 11,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 18
+ },
+ "bagYear": 1982,
+ "surveyedSource": "BAG pand 0363100012147717 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts",
+ "identity": {
+  "addresses": "pand 0363100012147717 Borgerstraat 109 (BAG verblijfsobjecten 0363010001166107, 0363010012612366)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "greyBrick": "#8d877c",
+  "concrete": "#5e605e",
+  "stone": "#a8a89c",
+  "pink": "#e9e8e2",
+  "frame": "#efeee8",
+  "red": "#b8473a",
+  "dark": "#34393c",
+  "blue": "#8b959a",
+  "slate": "#5a5c5c"
+ },
+ "attribution": {
+  "title": "Brede School De Kinkerbuurt",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "extraSuppressOsmIds": [
+  "w261771417"
+ ]
+}
