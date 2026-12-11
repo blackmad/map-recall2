@@ -8,14 +8,15 @@
  * alignment). So every chunk stood 0.29 m south-west of its neighbours: a slit of sky at one party wall, an overlap at
  * the other.
  *
- * `?chunkDatum=1` (env CHUNK_DATUM=1) moves a chunk's anchor by the alignment, onto the tiles' datum. Off: unchanged.
+ * Default on (2026-12-11, after the 3b911726 frames): a chunk's anchor moves by the alignment, onto the tiles' datum.
+ * `?chunkDatum=0` (env CHUNK_DATUM=0) keeps the installed anchor.
  */
 import { NSGI_ALIGNMENT_M } from '../facade/rdNew.ts';
 
 export function chunkDatumEnabled(search?: string | null, env?: string | null): boolean {
   const q = search ? /[?&]chunkDatum=([01])\b/.exec(search)?.[1] : undefined;
   const v = q ?? (env === '0' || env === '1' ? env : undefined);
-  return v === '1';
+  return v !== '0';
 }
 let cached: boolean | undefined;
 /** The flag for this page or process; a test may set `__canalRecallChunkDatum`. */
