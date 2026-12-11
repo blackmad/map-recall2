@@ -7,18 +7,20 @@ import assert from 'node:assert/strict';
 import { beforeFront, splitGroundQuad, spansOnRun } from './frontGround.js';
 import { buildChunk } from './threeBuildingMesh.js';
 
-test('split: the part under the front is backing, the cut cells either side turn pier, whole cells keep', () => {
-  // A 12 m wall of four 3 m cells, a front over 4.5-8.5 m: cell 1 is cut at 4.5, cell 2 at 8.5 (cells 0..4 at u 0..4).
-  const p = splitGroundQuad(0, 1, 0, 4, 12, [[4.5, 8.5]])!;
-  const m = (r: string) => p.filter(x => x.role === r).map(x => [+(x.along0 * 12).toFixed(3), +(x.along1 * 12).toFixed(3)]);
-  assert.deepEqual(m('keep'), [[0, 3], [9, 12]]);
-  assert.deepEqual(m('pier'), [[3, 4.5], [8.5, 9]]);
-  assert.deepEqual(m('under'), [[4.5, 8.5]]);
-  // Every kept piece starts and ends on a whole cell.
-  for (const x of p.filter(q => q.role === 'keep')) assert.ok(Math.abs(x.u0 - Math.round(x.u0)) < 1e-9 && Math.abs(x.u1 - Math.round(x.u1)) < 1e-9);
+test('split: the part under the front is backing, a sliver of a cut cell turns pier, a wider piece keeps', () => {
+  // A 12 m wall of four 3 m cells, a front over 3.4-8.5 m: cell 1 is cut at 3.4 (0.4 m left), cell 2 at 8.5 (0.5 m left).
+  const p = splitGroundQuad(0, 1, 0, 4, 12, [[3.4, 8.5]])!;
+  const m = (q: typeof p, r: string) => q.filter(x => x.role === r).map(x => [+(x.along0 * 12).toFixed(3), +(x.along1 * 12).toFixed(3)]);
+  assert.deepEqual(m(p, 'keep'), [[0, 3], [9, 12]]);
+  assert.deepEqual(m(p, 'pier'), [[3, 3.4], [8.5, 9]]);
+  assert.deepEqual(m(p, 'under'), [[3.4, 8.5]]);
   // A wall reversed in u (u falls along the edge) splits the same way.
-  const r = splitGroundQuad(0, 1, 4, 0, 12, [[4.5, 8.5]])!;
-  assert.deepEqual(r.filter(x => x.role === 'pier').map(x => [+(x.along0 * 12).toFixed(3), +(x.along1 * 12).toFixed(3)]), [[3, 4.5], [8.5, 9]]);
+  const r = splitGroundQuad(0, 1, 4, 0, 12, [[3.4, 8.5]])!;
+  assert.deepEqual(m(r, 'pier'), [[3, 3.4], [8.5, 9]]);
+  // Frames 0f9921f7 / Boycott Books: a cut leaving 1.5 m of a cell (a window, a pane) keeps it, clipped at the front.
+  const w = splitGroundQuad(0, 1, 0, 4, 12, [[4.5, 8.5]])!;
+  assert.deepEqual(m(w, 'keep'), [[0, 4.5], [9, 12]]);
+  assert.deepEqual(m(w, 'pier'), [[8.5, 9]]);
   assert.equal(splitGroundQuad(0, 0.3, 0, 1, 12, [[6, 8]]), null, 'a quad no span touches is untouched');
 });
 

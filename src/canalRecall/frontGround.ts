@@ -19,6 +19,10 @@ export function frontGroundOn(): boolean {
 export const CORNER_SNAP_M = 3;
 /** A piece of a cell narrower than this (m) is dropped rather than drawn as a pier. */
 const SLIVER_M = 0.02;
+/** A cut cell's piece left beside a front turns to plain wall only when narrower than this (m): a sliver of frame. A
+ *  wider piece keeps its cell, clipped at the front's end (frames 0f9921f7, Boycott Books: a whole window or shop pane
+ *  beside the front turned to blank wall, its frame trim left floating). */
+export const PIER_MAX_M = 0.6;
 
 /** A front's footprint on one wall: metres along the edge and the height it covers to. */
 export type FrontSpan<E> = { e: E; a0: number; a1: number; top: number };
@@ -55,8 +59,8 @@ export function splitGroundQuad(along0: number, along1: number, u0: number, u1: 
     if (a > at + 1e-9) {
       const leftCut = at > f0 + 1e-9, rightCut = a < f1 - 1e-9;
       let k0 = at, k1 = a;
-      if (leftCut) { const u = uAt(at), w = (u1 > u0 ? Math.ceil(u - 1e-6) : Math.floor(u + 1e-6)); k0 = Math.min(a, Math.max(at, fAt(w))); }
-      if (rightCut) { const u = uAt(a), w = (u1 > u0 ? Math.floor(u + 1e-6) : Math.ceil(u - 1e-6)); k1 = Math.max(k0, Math.min(a, fAt(w))); }
+      if (leftCut) { const u = uAt(at), w = (u1 > u0 ? Math.ceil(u - 1e-6) : Math.floor(u + 1e-6)); k0 = Math.min(a, Math.max(at, fAt(w))); if ((k0 - at) * lenM > PIER_MAX_M) k0 = at; }
+      if (rightCut) { const u = uAt(a), w = (u1 > u0 ? Math.floor(u + 1e-6) : Math.ceil(u - 1e-6)); k1 = Math.max(k0, Math.min(a, fAt(w))); if ((a - k1) * lenM > PIER_MAX_M) k1 = a; }
       piece(at, k0, 'pier');
       piece(k0, k1, 'keep');
       piece(k1, a, 'pier');
