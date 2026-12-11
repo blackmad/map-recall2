@@ -1781,8 +1781,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // The reveal darkens into the depth (less sky the deeper), the head most; the door darker toward its head.
         const reveal = (lip: number, deep: number) => (_z: number, d: number) => lip + (deep - lip) * d / D;
         const doorAo = (z: number) => DOOR_RECESS.doorFoot + (DOOR_RECESS.doorHead - DOOR_RECESS.doorFoot) * (z - r.z0) / (r.z1 - r.z0);
-        // The door, set back: the cells it replaces' uv.
-        face([[r.a0, D, r.z0, uAt(r.a0), vAt(r.z0)], [r.a1, D, r.z0, uAt(r.a1), vAt(r.z0)], [r.a1, D, r.z1, uAt(r.a1), vAt(r.z1)], [r.a0, D, r.z1, uAt(r.a0), vAt(r.z1)]], out, doorAo);
+        // The door, set back from the foot to its head: the painted door's uv (its foot at paintZ0), so the leaf is the door.
+        const pv0 = vAt(recess.paintZ0);
+        face([[r.a0, D, r.z0, uAt(r.a0), pv0], [r.a1, D, r.z0, uAt(r.a1), pv0], [r.a1, D, r.z1, uAt(r.a1), vAt(r.z1)], [r.a0, D, r.z1, uAt(r.a0), vAt(r.z1)]], out, doorAo);
         // Jambs: the wall beside the door, continued into the depth (u steps outward with depth: brick at its own scale).
         const side = (a: number, dir: number) => face([[a, 0, r.z0, uAt(a - dir * 0), vAt(r.z0)], [a, D, r.z0, uAt(a - dir * D), vAt(r.z0)], [a, D, r.z1, uAt(a - dir * D), vAt(r.z1)], [a, 0, r.z1, uAt(a), vAt(r.z1)]], [along[0] * dir, along[1] * dir, 0], reveal(DOOR_RECESS.jamb[0], DOOR_RECESS.jamb[1]));
         side(r.a0, 1); side(r.a1, -1);
@@ -1955,15 +1956,21 @@ function cellDoor(b: MeshBuilding, units: { openings: Openings; doorU: number } 
 }
 
 /** A door recess on one wall piece: the piece cut around the door (its cells inside the door dropped), and the recess:
- *  the door set back `depth` with the same layer and uv, two jambs, a head and a threshold. */
-export type DoorRecess = { grid: ShadeGrid; rect: PieceRect; depth: number };
+ *  the door set back `depth` with the same layer and uv, two jambs, a head and a threshold.
+ *  The opening runs down to the piece's foot (`rect.z0` = the piece's z0; `paintZ0` the painted door's foot, where the
+ *  leaf's uv starts): the own ground drapes a wall's feet after the build (ownGround/placement.ts drapeRange) and moves
+ *  every other vertex by the base lift, so a row of vertices just over the foot (the painted door's sill, 0.24 m) pinned
+ *  the texture while the strip under it stretched down to the draped foot; Node and browser frames at Brederodestraat 67
+ *  showed the wall's plinth paint as a band over the pavement along the whole door piece. */
+export type DoorRecess = { grid: ShadeGrid; rect: PieceRect; depth: number; paintZ0: number };
 export function doorRecess(q: { e: Edge; along0: number; along1: number; z0: number; z1: number; z1Left?: number; z1Right?: number; doorRect?: PieceRect }): DoorRecess | null {
   const r = q.doorRect, len = q.e.len;
   if (!r || q.z1Left !== undefined || q.z1Right !== undefined) return null;
   const qa0 = q.along0 * len, qa1 = q.along1 * len;
   if (r.a0 < qa0 + 1e-3 || r.a1 > qa1 - 1e-3 || r.z0 < q.z0 - 1e-6 || r.z1 > q.z1 + 1e-6) return null;
-  const grid = wallShadeGrid({ a0: qa0, a1: qa1, z0: q.z0, z1: q.z1 }, [], { sunCos: 0, k: 1 }, [r]);
-  return { grid, rect: r, depth: DOOR_RECESS.depthM };
+  const cut = { ...r, z0: q.z0 };
+  const grid = wallShadeGrid({ a0: qa0, a1: qa1, z0: q.z0, z1: q.z1 }, [], { sunCos: 0, k: 1 }, [cut]);
+  return { grid, rect: cut, depth: DOOR_RECESS.depthM, paintZ0: r.z0 };
 }
 
 /** Contact shade, pass 2: what one wall piece carries. `crown`: its crown's line (the shader's band; null: none);

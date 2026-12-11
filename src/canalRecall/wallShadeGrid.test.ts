@@ -39,9 +39,11 @@ test('crown, sun-facing wall: flat 0.62 down to the cast line, capped at 1.2 m',
 });
 
 test('under a part: its width plus 5 cm soft sides, reach min(0.9, 1.2 out)', () => {
-  const t: ShadeTerm = { kind: 'under', a0: 2, a1: 3, z: 4, out: 0.42 };
+  const t: ShadeTerm = { kind: 'under', a0: 2, a1: 3, z: 4, out: 0.8 };
   assert.equal(+shadeAt([t], 2.5, 4, away).toFixed(4), CONTACT_SHADE.under.edge);
-  assert.equal(+shadeAt([t], 2.5, 4 - 1.2 * 0.42, away).toFixed(9), 1);
+  assert.equal(+shadeAt([t], 2.5, 4 - 0.9, away).toFixed(9), 1);
+  // A small part (the register's least projection) darkens at underOut.minWeight of a slab's strength.
+  assert.ok(Math.abs(shadeAt([{ ...t, out: CONTACT_SHADE.register.projectM }], 2.5, 4, away) - (1 - CONTACT_SHADE.underOut.minWeight * (1 - CONTACT_SHADE.under.edge))) < 1e-9);
   assert.equal(shadeAt([t], 1.95, 4, away), 1);
   assert.ok(Math.abs(shadeAt([t], 1.975, 4, away) - (1 - (1 - CONTACT_SHADE.under.edge) / 2)) < 1e-9);
   const g = wallShadeGrid(piece, [t], away);
@@ -52,7 +54,7 @@ test('under a part: its width plus 5 cm soft sides, reach min(0.9, 1.2 out)', ()
 });
 
 test('terms combine by the minimum; k scales the darkening', () => {
-  const a: ShadeTerm = { kind: 'base', a0: -Infinity, a1: Infinity, z: 0, out: 0 }, b: ShadeTerm = { kind: 'under', a0: 0, a1: 6, z: 0.3, out: 0.5 };
+  const a: ShadeTerm = { kind: 'base', a0: -Infinity, a1: Infinity, z: 0, out: 0 }, b: ShadeTerm = { kind: 'under', a0: 0, a1: 6, z: 0.3, out: 0.8 };
   assert.equal(+shadeAt([a, b], 1, 0.3, away).toFixed(4), Math.min(CONTACT_SHADE.under.edge, 0.86 + 0.14 * 0.6));
   assert.equal(+shadeAt([b], 1, 0.3, { sunCos: -1, k: 0.5 }).toFixed(4), +(1 - 0.5 * (1 - CONTACT_SHADE.under.edge)).toFixed(4));
   assert.equal(+shadeAt([b], 1, 0.3, { sunCos: -1, k: 1.5 }).toFixed(9), +(1 - 1.5 * (1 - CONTACT_SHADE.under.edge)).toFixed(9));
@@ -124,13 +126,13 @@ test('sun cos: the rig sun at azimuth 215 deg', () => {
   assert.ok(sunCosOf(0, 1) < 0);
 });
 
-test('flags: off by default, URL, env; k clamped to 0..1.5', () => {
+test('flags: off by default, URL, env; k clamped to 0..3', () => {
   assert.equal(contactShadeOn(''), false);
   assert.equal(contactShadeOn('?contactShade=1'), true);
   assert.equal(contactShadeOn('?contactShade=0'), false);
   assert.equal(contactShadeK(''), 1);
   assert.equal(contactShadeK('?contactShadeK=0.6'), 0.6);
-  assert.equal(contactShadeK('?contactShadeK=9'), 1.5);
+  assert.equal(contactShadeK('?contactShadeK=9'), 3);
   assert.equal(contactShadeK('?contactShadeK=x'), 1);
 });
 
@@ -190,7 +192,11 @@ test('door recess: the painted door read off the cell, mirrored, straddling; the
     const area = Math.abs((g.a[q] - g.a[p]) * (g.z[s] - g.z[p]) - (g.a[s] - g.a[p]) * (g.z[q] - g.z[p])) / 2;
     if (g.rect![t / 3] === 0) dropped += area; else kept += area;
   }
-  assert.ok(Math.abs(dropped - 0.6 * (2.55 - 0.238)) < 1e-9);
+  // The opening runs to the piece's foot (no row of vertices just over a foot the own ground drapes); the leaf's uv
+  // starts at the painted door's foot.
+  assert.ok(Math.abs(dropped - 0.6 * 2.55) < 1e-9);
+  assert.equal(rec.rect.z0, 0); assert.ok(Math.abs(rec.paintZ0 - 0.238) < 1e-9);
+  assert.ok(g.z.every(z => z === 0 || z > 2.5), 'no row between the foot and the door head');
   assert.ok(Math.abs(kept + dropped - 2 * 3.4) < 1e-9);
   assert.equal(doorRecess({ e, along0: 0.5, along1: 0.53, z0: 0, z1: 3.4, doorRect: r }), null, 'a door the piece does not hold');
   assert.equal(doorRecess({ e, along0: 0.5, along1: 0.6, z0: 0, z1: 3.4 }), null);
