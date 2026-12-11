@@ -80,3 +80,36 @@ export function groundFixOptions(flags: GroundFixFlags | undefined): GroundFixFl
   for (const f of GROUND_FIXES) if (flags?.[f] === false) out[f] = false;
   return out;
 }
+
+/**
+ * Lane street-fixes-20261211: ground trials, default off, one URL flag each (`?<name>=1|true|on`, or
+ * `window.__canalRecallGroundTrials = { <name>: true }`). Absent, the cell builds byte-identical; the worker gets the
+ * on set in its init message (`groundTrials`) and the store hands it to every cell input (`trials`).
+ */
+export const GROUND_TRIALS = [
+  /** Park benches mapped on a wall, fence or hedge stand clear of it, backs to it; a line drawn twice is drawn once (benchClearance.ts, feedback 9a4d3e2c). */
+  'benchClear',
+  /** Classic steel/concrete decks draw brick arch faces inside the canal belt only, girders outside (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug). */
+  'beltArches',
+] as const;
+export type GroundTrial = (typeof GROUND_TRIALS)[number];
+export type GroundTrialFlags = Partial<Record<GroundTrial, true>>;
+
+/** The trials switched on by the page; only the on ones are listed. */
+export function groundTrialFlags(search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): GroundTrialFlags {
+  const g = globalThis as { __canalRecallGroundTrials?: Partial<Record<GroundTrial, boolean>> };
+  const out: GroundTrialFlags = {};
+  for (const f of GROUND_TRIALS) {
+    const forced = g.__canalRecallGroundTrials?.[f];
+    if (typeof forced === 'boolean') { if (forced) out[f] = true; continue; }
+    if (new RegExp(`[?&]${f}=(1|true|on)\\b`).test(search)) out[f] = true;
+  }
+  return out;
+}
+
+/** The trial set as store / cell options: absent when none is on (so the inputs stay byte-identical). */
+export function groundTrialOptions(flags: GroundTrialFlags | undefined): { trials?: GroundTrialFlags } {
+  const on: GroundTrialFlags = {};
+  for (const f of GROUND_TRIALS) if (flags?.[f] === true) on[f] = true;
+  return Object.keys(on).length ? { trials: on } : {};
+}

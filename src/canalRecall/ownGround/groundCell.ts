@@ -24,6 +24,7 @@
 // (LOD 0) or 2 m (LOD 1).
 
 import earcut from 'earcut';
+import type { GroundTrialFlags } from './groundFixes.js';
 import { buildWaterMask, maskDistance, maskTexels, quayWallMesh, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water.js';
 import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.js';
 import { WET_CLEAR_M } from './wetGround.js';
@@ -171,6 +172,8 @@ export interface CellInput {
   roadStrips?: boolean;
   /** Lane fb-night-20261130: a bridge kerb run on the deck's level only where a deck polygon is under it (roadSurfaces.ts kerbLevels); default on, false: `?kerbLevels=0`. */
   kerbLevels?: boolean;
+  /** Ground trials switched on (groundFixes.ts GROUND_TRIALS, lane street-fixes-20261211); absent: none, byte-identical. */
+  trials?: GroundTrialFlags;
   /** Lane fb-night-20261130: a deck's reach finds the bank where the deck's own width is on land (decks.ts deckReach `deckWidth`); default on, false: `?reachDeckWidth=0`. */
   reachDeckWidth?: boolean;
   /** Lane G1 item D: the land grid split to half steps where it floats over the relief (drape.ts floatBoundGrid); default on, false: `?floatBound=0`. */
@@ -599,7 +602,7 @@ export function buildCell(input: CellInput): BuiltCell {
   let parkStats: BuiltCell['stats']['parks'] = null;
   if (input.parks) {
     const tp = Date.now();
-    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound) : { layers: {}, stats: null };
+    const built = input.parks.version === 2 ? buildParks(input.parks, onStreet, lod, overWater, touch, drapeBound, input.trials?.benchClear ? { benchClear: true } : {}) : { layers: {}, stats: null };
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
     if (built.stats) parkStats = { ...built.stats, ms: Date.now() - tp };
   }
@@ -790,7 +793,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const bespoke = !!bespokeBridge(deck.profile.id);
     if (bespoke) (bridges.bespoke ??= []).push(deck.profile.id);
     // A dry way deck (bridgeGaps step 3) has no kit: the survey draws its surface, the structure under it is not modelled.
-    else if (deck.profile.family !== 'dry-way-deck') add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein), 'deck');
+    else if (deck.profile.family !== 'dry-way-deck') add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, input.trials?.beltArches ? { beltArches: true } : {}), 'deck');
     // A bespoke model (bespokeBridges.ts) carries its own deck slab to its parapets: the top keeps to the road's half-width,
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);

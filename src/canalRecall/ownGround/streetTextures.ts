@@ -83,3 +83,33 @@ export function asphaltGrain(size: number, amp: { fine: number; stones: number; 
   for (let i = 0; i < out.length; i++) out[i] -= mean;
   return out;
 }
+
+/**
+ * Lane street-fixes-20261211 (feedback 3802ecd9, Brederodestraat: "are the streets actually this style of cobblestone
+ * in this neighborhood?"): the panoramas of seven klinker streets (Brederodestraat, Jacob van Lennepstraat, Tuinstraat,
+ * Govert Flinckstraat, Tweede Helmersstraat, Lauriergracht, Bentinckstraat; 2022-2025) show one muted grey to grey-brown
+ * brick per street, the bricks a few percent apart in brightness, none green, blue or purple. KLINKER_TONES' mix (±10 %
+ * per channel, a blue-green and a purple brick) drew as a multicoloured mosaic at the rider's eye. BGT's
+ * plus_fysiek_voorkomen is empty on these carriageways, so no per-street brick type exists to pick from: the rule is
+ * city-wide. `?klinkerTone=muted`: brightness-led variation at KLINKER_MUTED_SHARE of the old spread, no hue casts.
+ */
+export const KLINKER_MUTED_SHARE = 0.35;
+export type KlinkerToneMode = 'mixed' | 'muted';
+/** The per-brick multipliers for a mode ('mixed': KLINKER_TONES as before). Means stay 1 per channel within 2 %. */
+export function klinkerTones(mode: KlinkerToneMode): readonly (readonly [number, number, number])[] {
+  if (mode === 'mixed') return KLINKER_TONES;
+  // Each mixed tone's luminance shift, kept (scaled); its chroma dropped but for a faint warm/cool lean.
+  return KLINKER_TONES.map(t => {
+    const l = 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2], warm = (t[0] - t[2]) * 0.1;
+    const k = 1 + (l - 1) * KLINKER_MUTED_SHARE;
+    return [k + warm * KLINKER_MUTED_SHARE, k, k - warm * KLINKER_MUTED_SHARE] as const;
+  });
+}
+/** The per-brick brightness jitter (0..255 units, centred) for a mode: 14 mixed, a third of it muted. */
+export function klinkerJitter(mode: KlinkerToneMode): number { return mode === 'mixed' ? 14 : 5; }
+/** `?klinkerTone=muted` (or `window.__canalRecallKlinkerTone`); default 'mixed' (unchanged). */
+export function klinkerToneFlag(search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): KlinkerToneMode {
+  const forced = (globalThis as { __canalRecallKlinkerTone?: string }).__canalRecallKlinkerTone;
+  const asked = forced ?? new URLSearchParams(search).get('klinkerTone');
+  return asked === 'muted' ? 'muted' : 'mixed';
+}
