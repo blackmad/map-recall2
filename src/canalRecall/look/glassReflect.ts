@@ -224,6 +224,11 @@ export const GLASS_DEBUG_CLASSES = [
  * ramp: the reflected term +-ramp from the pane's foot to its head (top brighter). curtainsGround / curtainsUpper: the
  * share of windows with a curtain, by storey. fold: stripe pitch (m, +-foldVar by hash) and amp (luma); head: the
  * shade under the window head (top 15 %); fadePx: a pane narrower than this on screen loses its curtain to the room.
+ * lift: the env's skyline raised for a street window (the row opposite is a street width away, its eaves ~30 deg up
+ * from a first-floor pane, not the landmark env's open 8 deg), +-liftJitter by hash (the opposite roofline varies).
+ * row*: below that skyline the env's flat facade tone is broken into the row opposite's bays and storeys (a pattern in
+ * the reflected direction: rowLo + rowAmp in rowFreq bays round the horizon, x(0.8 + 0.2 sin(rowStorey r.z))), so a
+ * pane mirroring the row is darker and never one flat taupe.
  */
 export const GLASS_VIEW = {
   f0: 0.06,
@@ -240,6 +245,12 @@ export const GLASS_VIEW = {
   foldAmp: 0.12,
   head: 0.3,
   fadePx: [8, 16],
+  lift: 0.32,
+  liftJitter: 0.08,
+  rowFreq: 40,
+  rowLo: 0.45,
+  rowAmp: 0.3,
+  rowStorey: 30,
 } as const;
 export type GlassViewParams = typeof GLASS_VIEW;
 export const GLASS_VIEW_INTERIOR_LINEAR = linHex(GLASS_VIEW.interior);
@@ -282,13 +293,20 @@ export function glassViewTilt(n: readonly number[], hash: number, P: GlassViewPa
   return m.map(c => c / l);
 }
 
+/** The skyline lift of a window with hash `hash` (subtracted from r.z before the env). */
+export const glassViewLift = (hash: number, P: GlassViewParams = GLASS_VIEW): number => P.lift + P.liftJitter * (2 * fract(hash * 11.3) - 1);
+
 /** TS twin of `cityGlassView`: linear radiance of ordinary glass for n (unit, world), v (unit, toward the eye), hash 0..1. */
 export function glassViewInto(n0: readonly number[], v: readonly number[], hash: number, out: Float64Array | number[], at: PaneAt = PANE_NONE, P: GlassViewParams = GLASS_VIEW): void {
   const n = glassViewTilt(n0, hash, P);
   const nv = Math.max(0, Math.min(1, n[0] * v[0] + n[1] * v[1] + n[2] * v[2]));
   const env = [0, 0, 0];
-  glassEnvInto(2 * nv * n[0] - v[0], 2 * nv * n[1] - v[1], 2 * nv * n[2] - v[2], env);
-  const R = glassViewR(nv, P), I = [0, 0, 0], ramp = 1 + P.ramp * at.qy;
+  const rx = 2 * nv * n[0] - v[0], ry = 2 * nv * n[1] - v[1], rz = 2 * nv * n[2] - v[2] - glassViewLift(hash, P);
+  glassEnvInto(rx, ry, rz, env);
+  const below = 1 - smooth(-0.05, 0.05, rz);
+  const bay = smooth(0.35, 0.65, 0.5 + 0.5 * Math.sin(Math.atan2(ry, rx) * P.rowFreq + hash * 6.2831853));
+  const row = 1 + ((P.rowLo + P.rowAmp * bay) * (0.8 + 0.2 * Math.sin(rz * P.rowStorey + hash * 17)) - 1) * below;
+  const R = glassViewR(nv, P), I = [0, 0, 0], ramp = (1 + P.ramp * at.qy) * row;
   glassViewInteriorInto(hash, I, at, P);
   for (let c = 0; c < 3; c++) out[c] = I[c] * (1 - R) + env[c] * ramp * R;
 }
@@ -314,5 +332,8 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, vec4 qa, float px, float ground) 
     float fold = 1.0 + ${f(GLASS_VIEW.foldAmp)} * (1.0 - smoothstep(0.25, 0.5, qa.w / pitch)) * sin(6.2831853 * qa.z / pitch + 40.0 * hash);
     room = mix(room, ${v3(GLASS_VIEW_CURTAIN_LINEAR)} * fold * (1.0 - ${f(GLASS_VIEW.head)} * smoothstep(0.62, 0.74, qa.y)), cover);
   }
-  return mix(room, cityGlassEnv(2.0 * nv * n - v) * (1.0 + ${f(GLASS_VIEW.ramp)} * qa.y), R);
+  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f(GLASS_VIEW.lift)} + ${f(GLASS_VIEW.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
+  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f(GLASS_VIEW.rowFreq)} + hash * 6.2831853));
+  float row = mix(1.0, (${f(GLASS_VIEW.rowLo)} + ${f(GLASS_VIEW.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f(GLASS_VIEW.rowStorey)} + hash * 17.0)), 1.0 - smoothstep(-0.05, 0.05, r.z));
+  return mix(room, cityGlassEnv(r) * (1.0 + ${f(GLASS_VIEW.ramp)} * qa.y) * row, R);
 }`;

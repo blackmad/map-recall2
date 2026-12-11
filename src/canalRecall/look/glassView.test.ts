@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { cityProgramKey, createCityLookMaterial, createCityUniforms, glassViewOn, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
-import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, PANE_NONE, glassEnvInto, glassViewEnabled, glassViewInteriorInto, glassViewInto, glassViewR, glassViewTilt, type PaneAt } from './glassReflect.ts';
+import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, PANE_NONE, glassEnvInto, glassViewEnabled, glassViewInteriorInto, glassViewInto, glassViewLift, glassViewR, glassViewTilt, type PaneAt } from './glassReflect.ts';
 import { WINDOW_SDF_GLSL, windowSdfGlsl } from './windowSdf.ts';
 
 const compiled = (m: any) => {
@@ -112,12 +112,17 @@ test('the view (TS twin of cityGlassView): a dark room, a mirror at a glancing a
   // The tilt: a pane's normal leans at most tilt, differently by hash.
   const t1 = glassViewTilt([0, 1, 0], 0.11), t2 = glassViewTilt([0, 1, 0], 0.61);
   assert.ok(Math.acos(t1[1]) <= Math.SQRT2 * GLASS_VIEW.tilt + 1e-9 && Math.hypot(t1[0] - t2[0], t1[2] - t2[2]) > 1e-4);
-  // The twin: room (1 - R) + env(r) (1 + ramp q.y) R with the tilted normal.
-  const at: PaneAt = { qx: 0.2, qy: 0.5, xm: 0.1, mpp: 0.01, px: 80, ground: 0 }, h = 0.95;
-  glassViewInto([0, 1, 0], [0, 1, 0], h, out, at);
-  const n = glassViewTilt([0, 1, 0], h), nv = n[1], env = [0, 0, 0], I = [0, 0, 0], R = glassViewR(nv);
-  glassEnvInto(2 * nv * n[0], 2 * nv * n[1] - 1, 2 * nv * n[2], env); glassViewInteriorInto(h, I, at);
+  // The twin above the raised skyline: room (1 - R) + env(r) (1 + ramp q.y) R with the tilted normal.
+  const at: PaneAt = { qx: 0.2, qy: 0.5, xm: 0.1, mpp: 0.01, px: 80, ground: 0 }, h = 0.95, vu = [0, Math.cos(0.7), -Math.sin(0.7)];
+  glassViewInto([0, 1, 0], vu, h, out, at);
+  const n = glassViewTilt([0, 1, 0], h), nv = n[1] * vu[1] + n[2] * vu[2], env = [0, 0, 0], I = [0, 0, 0], R = glassViewR(nv);
+  assert.ok(2 * nv * n[2] - vu[2] - glassViewLift(h) > 0.05, 'this ray clears the row opposite');
+  glassEnvInto(2 * nv * n[0] - vu[0], 2 * nv * n[1] - vu[1], 2 * nv * n[2] - vu[2] - glassViewLift(h), env); glassViewInteriorInto(h, I, at);
   out.forEach((c, k) => assert.ok(Math.abs(c - (I[k] * (1 - R) + env[k] * (1 + GLASS_VIEW.ramp * at.qy) * R)) < 1e-12));
+  // Below the skyline the pane mirrors the row opposite: darker than the env's flat facade and varying across the pane.
+  const rowL: number[] = [];
+  for (let a = -0.3; a <= 0.3; a += 0.01) { const vv = [Math.sin(a), Math.cos(a), 0]; glassViewInto([0, 1, 0], vv, h, out); rowL.push(luma(out)); }
+  assert.ok(Math.max(...rowL) / Math.min(...rowL) > 1.3, `row reflection varies ${Math.min(...rowL)}..${Math.max(...rowL)}`);
   // An upper window seen from the street below mirrors the sky, far brighter than the room.
   const up = [0, Math.cos(0.5), -Math.sin(0.5)];
   glassViewInto([0, 1, 0], up, h, out);
