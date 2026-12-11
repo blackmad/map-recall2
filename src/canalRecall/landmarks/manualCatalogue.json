@@ -2834,38 +2834,227 @@
   "landmarkId": "osm_arts_centre_44532021",
   "modelUrl": "./models/lab111.glb",
   "suppressOsmIds": [
-   "w44532021",
-   "NL.IMBAG.Pand.0363100012237077"
+   "NL.IMBAG.Pand.0363100012237077",
+   "w44532021"
   ],
+  "spatialSuppression": false,
   "footprint": {
    "centre": [
-    4.867419736081726,
-    52.36366317589964
+    4.86736409,
+    52.36364506
    ],
-   "headingDegrees": 66.93701729326187,
-   "lengthMetres": 55.81708423248726,
-   "widthMetres": 37.18983549504506
+   "headingDegrees": 0,
+   "lengthMetres": 49.9,
+   "widthMetres": 58.7
   },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 90,
-  "spatialSuppression": false,
   "surveyed": {
    "anchor": [
-    4.867419736081726,
-    52.36366317589964
+    4.86736409,
+    52.36364506
    ],
-   "northOffsetDegrees": -23.062982706738126,
-   "source": "Individual current PDOK BAG building polygon and OSM/2025 3DBAG height, native frontage faces named entrance street. No replacement of adjacent complex buildings."
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012237077 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22,
+  "galleryView": {
+   "yawDeg": 200,
+   "pitchDeg": 16
+  },
+  "bagYear": 1928,
+  "materialOverrides": {
+   "brick": "#6b4a3e",
+   "stone": "#d8d4c8",
+   "frame": "#e6e4dc",
+   "dark": "#3a3c3d",
+   "bronze": "#3a3c3d",
+   "copper": "#7c9a8c",
+   "slate": "#4c4e50"
   },
   "attribution": {
    "title": "LAB111 / Pathological Anatomical Laboratory",
-   "author": "Map Recall",
-   "sourceUrl": "https://www.lab111.nl/over-ons/",
-   "licence": "CC BY 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": "Original texture-free low-poly reconstruction from primary venue/heritage references with individual current BAG plans; no imported meshes or textures."
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 524816; nl.wikipedia Arie Biemondstraat 105-111 (CC BY-SA 4.0)"
   },
-  "bagYear": 1928
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8676531,
+      52.3636736
+     ],
+     [
+      4.867782,
+      52.3637068
+     ],
+     [
+      4.8677965,
+      52.3637285
+     ],
+     [
+      4.8677763,
+      52.3637613
+     ],
+     [
+      4.8677939,
+      52.3637654
+     ],
+     [
+      4.8677908,
+      52.3637704
+     ],
+     [
+      4.867788,
+      52.3637749
+     ],
+     [
+      4.8677769,
+      52.3637723
+     ],
+     [
+      4.8677012,
+      52.3638819
+     ],
+     [
+      4.8676921,
+      52.3638845
+     ],
+     [
+      4.8673008,
+      52.3637843
+     ],
+     [
+      4.8672886,
+      52.3638027
+     ],
+     [
+      4.8672859,
+      52.3638068
+     ],
+     [
+      4.8670043,
+      52.3637322
+     ],
+     [
+      4.8670017,
+      52.363736
+     ],
+     [
+      4.8669351,
+      52.3637183
+     ],
+     [
+      4.8669377,
+      52.3637146
+     ],
+     [
+      4.8669438,
+      52.3637162
+     ],
+     [
+      4.8670049,
+      52.3636276
+     ],
+     [
+      4.8670486,
+      52.3636385
+     ],
+     [
+      4.8670804,
+      52.3635921
+     ],
+     [
+      4.8671179,
+      52.3635827
+     ],
+     [
+      4.8671316,
+      52.3635863
+     ],
+     [
+      4.8672179,
+      52.3634616
+     ],
+     [
+      4.8672369,
+      52.3634341
+     ],
+     [
+      4.8672416,
+      52.3634353
+     ],
+     [
+      4.8673741,
+      52.3634698
+     ],
+     [
+      4.8673715,
+      52.3634734
+     ],
+     [
+      4.8673373,
+      52.3635218
+     ],
+     [
+      4.8673355,
+      52.3635243
+     ],
+     [
+      4.8673142,
+      52.3635543
+     ],
+     [
+      4.8673221,
+      52.3635565
+     ],
+     [
+      4.8673205,
+      52.3635589
+     ],
+     [
+      4.8673853,
+      52.363576
+     ],
+     [
+      4.867384,
+      52.3635786
+     ],
+     [
+      4.8673909,
+      52.3635803
+     ],
+     [
+      4.8673979,
+      52.3635819
+     ],
+     [
+      4.8673956,
+      52.3635853
+     ],
+     [
+      4.8673832,
+      52.3636041
+     ],
+     [
+      4.8673969,
+      52.3636076
+     ],
+     [
+      4.867405,
+      52.3636097
+     ],
+     [
+      4.867449,
+      52.363621
+     ],
+     [
+      4.8676531,
+      52.3636736
+     ]
+    ]
+   ]
+  }
  },
  {
   "id": "occii",
@@ -260072,6 +260261,689 @@
        4.8887556,
        52.3741161
       ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "brede-school-kinkerbuurt",
+  "name": "Brede School De Kinkerbuurt",
+  "modelUrl": "./models/brede-school-kinkerbuurt.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012147717",
+   "w261771417"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86570009,
+    52.36456109
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 79.1,
+   "widthMetres": 60.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.86570009,
+    52.36456109
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012147717 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 11,
+  "galleryView": {
+   "yawDeg": 60,
+   "pitchDeg": 18
+  },
+  "bagYear": 1982,
+  "materialOverrides": {
+   "greyBrick": "#8d877c",
+   "concrete": "#5e605e",
+   "stone": "#a8a89c",
+   "pink": "#e9e8e2",
+   "frame": "#efeee8",
+   "red": "#b8473a",
+   "dark": "#34393c",
+   "blue": "#8b959a",
+   "slate": "#5a5c5c"
+  },
+  "attribution": {
+   "title": "Brede School De Kinkerbuurt",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8659032,
+      52.3644119
+     ],
+     [
+      4.8659458,
+      52.3644217
+     ],
+     [
+      4.8659536,
+      52.364409
+     ],
+     [
+      4.8660305,
+      52.3644267
+     ],
+     [
+      4.8660121,
+      52.3644565
+     ],
+     [
+      4.8659915,
+      52.3644518
+     ],
+     [
+      4.8659404,
+      52.3645349
+     ],
+     [
+      4.8659325,
+      52.3645479
+     ],
+     [
+      4.8659492,
+      52.3645518
+     ],
+     [
+      4.8659564,
+      52.3645613
+     ],
+     [
+      4.8659499,
+      52.3645718
+     ],
+     [
+      4.8660221,
+      52.3645884
+     ],
+     [
+      4.8659452,
+      52.3647134
+     ],
+     [
+      4.8659385,
+      52.3647246
+     ],
+     [
+      4.8659434,
+      52.3647343
+     ],
+     [
+      4.8659313,
+      52.3647365
+     ],
+     [
+      4.8659241,
+      52.3647478
+     ],
+     [
+      4.8658407,
+      52.3648839
+     ],
+     [
+      4.8658279,
+      52.3649044
+     ],
+     [
+      4.8658074,
+      52.3648999
+     ],
+     [
+      4.8655667,
+      52.3648444
+     ],
+     [
+      4.8655651,
+      52.364844
+     ],
+     [
+      4.8655636,
+      52.3648434
+     ],
+     [
+      4.8655623,
+      52.3648428
+     ],
+     [
+      4.865561,
+      52.3648421
+     ],
+     [
+      4.86556,
+      52.3648413
+     ],
+     [
+      4.8655588,
+      52.3648401
+     ],
+     [
+      4.865558,
+      52.364839
+     ],
+     [
+      4.8655574,
+      52.3648377
+     ],
+     [
+      4.8655572,
+      52.3648364
+     ],
+     [
+      4.8655572,
+      52.3648351
+     ],
+     [
+      4.8655576,
+      52.3648338
+     ],
+     [
+      4.8655581,
+      52.3648328
+     ],
+     [
+      4.8655701,
+      52.3648133
+     ],
+     [
+      4.865649,
+      52.3646847
+     ],
+     [
+      4.8656669,
+      52.3646889
+     ],
+     [
+      4.8656954,
+      52.3646424
+     ],
+     [
+      4.8657723,
+      52.3645193
+     ],
+     [
+      4.8656312,
+      52.3644863
+     ],
+     [
+      4.8656038,
+      52.3645318
+     ],
+     [
+      4.865578,
+      52.3645739
+     ],
+     [
+      4.8654739,
+      52.36455
+     ],
+     [
+      4.8653739,
+      52.364527
+     ],
+     [
+      4.8651436,
+      52.3644738
+     ],
+     [
+      4.8652892,
+      52.3642369
+     ],
+     [
+      4.8652925,
+      52.3642315
+     ],
+     [
+      4.8652944,
+      52.3642319
+     ],
+     [
+      4.8653197,
+      52.3641913
+     ],
+     [
+      4.8654017,
+      52.3642101
+     ],
+     [
+      4.8654021,
+      52.3642094
+     ],
+     [
+      4.8656444,
+      52.3642665
+     ],
+     [
+      4.8656253,
+      52.364297
+     ],
+     [
+      4.8656766,
+      52.3643088
+     ],
+     [
+      4.8656844,
+      52.3642961
+     ],
+     [
+      4.8657406,
+      52.3643092
+     ],
+     [
+      4.8657237,
+      52.3643367
+     ],
+     [
+      4.8657663,
+      52.3643465
+     ],
+     [
+      4.8657741,
+      52.3643338
+     ],
+     [
+      4.8658302,
+      52.3643467
+     ],
+     [
+      4.8658133,
+      52.3643741
+     ],
+     [
+      4.8658563,
+      52.364384
+     ],
+     [
+      4.8658641,
+      52.3643713
+     ],
+     [
+      4.8659202,
+      52.3643843
+     ],
+     [
+      4.8659032,
+      52.3644119
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "wg-helmersplantsoen-1-11",
+  "name": "Wilhelmina Gasthuis main building, west wing",
+  "modelUrl": "./models/wg-helmersplantsoen-1-11.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012094934"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8701752,
+    52.36259208
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 36.3,
+   "widthMetres": 41.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.8701752,
+    52.36259208
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012094934 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "yawDeg": 30,
+   "pitchDeg": 16
+  },
+  "bagYear": 1893,
+  "materialOverrides": {
+   "brick": "#7d4f40",
+   "ochre": "#c4ad84",
+   "concrete": "#a7a49c",
+   "frame": "#ece7da",
+   "slate": "#4e5155",
+   "stone": "#e4e2da"
+  },
+  "attribution": {
+   "title": "Wilhelmina Gasthuis main building, west wing",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 524814 register text (RCE, CC0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8705248,
+      52.3626229
+     ],
+     [
+      4.8705273,
+      52.3626236
+     ],
+     [
+      4.8704518,
+      52.362732
+     ],
+     [
+      4.8702942,
+      52.3626912
+     ],
+     [
+      4.8702916,
+      52.362695
+     ],
+     [
+      4.8702445,
+      52.3626825
+     ],
+     [
+      4.870247,
+      52.3626787
+     ],
+     [
+      4.8700942,
+      52.362639
+     ],
+     [
+      4.8700791,
+      52.3626605
+     ],
+     [
+      4.870065,
+      52.3626805
+     ],
+     [
+      4.8700675,
+      52.3626811
+     ],
+     [
+      4.8700301,
+      52.362735
+     ],
+     [
+      4.8699155,
+      52.3627052
+     ],
+     [
+      4.8699532,
+      52.3626511
+     ],
+     [
+      4.8699565,
+      52.362652
+     ],
+     [
+      4.8700101,
+      52.3625746
+     ],
+     [
+      4.870007,
+      52.3625738
+     ],
+     [
+      4.8700315,
+      52.362539
+     ],
+     [
+      4.8700349,
+      52.3625402
+     ],
+     [
+      4.8700882,
+      52.3624633
+     ],
+     [
+      4.8700846,
+      52.3624622
+     ],
+     [
+      4.8701219,
+      52.3624088
+     ],
+     [
+      4.8701282,
+      52.3624104
+     ],
+     [
+      4.8702359,
+      52.3624383
+     ],
+     [
+      4.8701984,
+      52.362492
+     ],
+     [
+      4.8701955,
+      52.3624912
+     ],
+     [
+      4.8701685,
+      52.3625298
+     ],
+     [
+      4.8703253,
+      52.3625708
+     ],
+     [
+      4.8703265,
+      52.362569
+     ],
+     [
+      4.8703666,
+      52.3625794
+     ],
+     [
+      4.8703654,
+      52.3625813
+     ],
+     [
+      4.8705248,
+      52.3626229
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "wg-bastiaansestraat-2-10",
+  "name": "Wilhelmina Gasthuis main building, east wing",
+  "modelUrl": "./models/wg-bastiaansestraat-2-10.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012233702"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87077076,
+    52.36275624
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 40.1,
+   "widthMetres": 50.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.87077076,
+    52.36275624
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012233702 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "yawDeg": 30,
+   "pitchDeg": 16
+  },
+  "bagYear": 1893,
+  "materialOverrides": {
+   "brick": "#7d4f40",
+   "ochre": "#c4ad84",
+   "concrete": "#a7a49c",
+   "frame": "#ece7da",
+   "slate": "#4e5155",
+   "stone": "#e4e2da"
+  },
+  "attribution": {
+   "title": "Wilhelmina Gasthuis main building, east wing",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonument 524814 register text (RCE, CC0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8711495,
+      52.3626771
+     ],
+     [
+      4.8711842,
+      52.3626862
+     ],
+     [
+      4.8709777,
+      52.3629826
+     ],
+     [
+      4.8709436,
+      52.3629737
+     ],
+     [
+      4.8708287,
+      52.3629437
+     ],
+     [
+      4.8708669,
+      52.36289
+     ],
+     [
+      4.8708703,
+      52.3628909
+     ],
+     [
+      4.8708994,
+      52.3628489
+     ],
+     [
+      4.870828,
+      52.3628304
+     ],
+     [
+      4.8707461,
+      52.3628092
+     ],
+     [
+      4.8707437,
+      52.3628126
+     ],
+     [
+      4.8706974,
+      52.3628006
+     ],
+     [
+      4.8706997,
+      52.3627972
+     ],
+     [
+      4.8706689,
+      52.3627892
+     ],
+     [
+      4.8706532,
+      52.3628118
+     ],
+     [
+      4.8705253,
+      52.3627781
+     ],
+     [
+      4.8705358,
+      52.362763
+     ],
+     [
+      4.8705349,
+      52.3627628
+     ],
+     [
+      4.8704465,
+      52.3627397
+     ],
+     [
+      4.8705273,
+      52.3626236
+     ],
+     [
+      4.8705248,
+      52.3626229
+     ],
+     [
+      4.870527,
+      52.3626199
+     ],
+     [
+      4.8706204,
+      52.3626443
+     ],
+     [
+      4.8706182,
+      52.3626472
+     ],
+     [
+      4.8706211,
+      52.362648
+     ],
+     [
+      4.870777,
+      52.3626887
+     ],
+     [
+      4.8707783,
+      52.3626869
+     ],
+     [
+      4.8708184,
+      52.3626974
+     ],
+     [
+      4.8708171,
+      52.3626992
+     ],
+     [
+      4.8709734,
+      52.3627401
+     ],
+     [
+      4.8710003,
+      52.3627017
+     ],
+     [
+      4.8709973,
+      52.3627009
+     ],
+     [
+      4.8710347,
+      52.3626472
+     ],
+     [
+      4.8711495,
+      52.3626771
      ]
     ]
    ]

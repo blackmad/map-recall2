@@ -157,6 +157,10 @@ import {buildBercylaan801855} from './bercylaan-801-855-builder';
 import {buildJacobBontiusplaats9} from './jacob-bontiusplaats-9-builder';
 import {buildHvaRhijnspoorplein2} from './hva-rhijnspoorplein-2-builder';
 import {buildHvaWibautstraat3} from './hva-wibautstraat-3-builder';
+import {buildBredeSchoolKinkerbuurt} from './brede-school-kinkerbuurt-builder';
+import {buildLab111} from './lab111-builder';
+import {buildWgHelmersplantsoen111} from './wg-helmersplantsoen-1-11-builder';
+import {buildWgBastiaansestraat210} from './wg-bastiaansestraat-2-10-builder';
 import {buildKohnstammhuis} from './kohnstammhuis-builder';
 import {buildShellTechnologyCentre} from './shell-technology-centre-builder';
 import {buildBookingHq} from './booking-hq-builder';
@@ -793,7 +797,7 @@ const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number
   // default 2 cm they sat 2.1-2.8 cm off it after quantisation, 221 m2 of tight-band z-fight (2026-10-24, audit-regen review; the
   // accepted 2026-10-13 export audits 1.9 m2, this one 1.9).
   ['allard-pierson',{embed:-.055}]]); // per-model snapOpenings overrides
-const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','lab111','vredeskerk','scheepvaarthuis','dominicuskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
+const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','dominicuskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
 function snapPartOpenings(id:string){
  if(!SNAP_OPENING_IDS.has(id)||process.env.SNAP_SKIP===id)return;
  const positions:number[]=[],indices:number[]=[],triMaterial:number[]=[],names:string[]=[],spans:{g:T.BufferGeometry;from:number}[]=[];
@@ -1215,7 +1219,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
     else if(['dominicuskerk','vredeskerk'].includes(id))buildNeoChurchLandmark(id,w,d,helpers);
     else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
-    else if(['lab111','occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
+    else if(id==='lab111')buildLab111(w,d,helpers);
+    else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
+    else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);
+    else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
     else if(['wereldmuseum-amsterdam','dutch-resistance-museum','allard-pierson'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
     else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
     else if(['foam','huis-marseille','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
@@ -1258,6 +1265,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='jacob-bontiusplaats-9')buildJacobBontiusplaats9(w,d,helpers);
     else if(id==='hva-rhijnspoorplein-2')buildHvaRhijnspoorplein2(w,d,helpers);
     else if(id==='hva-wibautstraat-3')buildHvaWibautstraat3(w,d,helpers);
+    else if(id==='brede-school-kinkerbuurt')buildBredeSchoolKinkerbuurt(w,d,helpers);
     else if(id==='kohnstammhuis')buildKohnstammhuis(w,d,helpers);
     else if(id==='shell-technology-centre')buildShellTechnologyCentre(w,d,helpers);
     else if(id==='booking-hq')buildBookingHq(w,d,helpers);

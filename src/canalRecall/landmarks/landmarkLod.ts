@@ -185,6 +185,13 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // stayed under the cap, the guard read the point gables as lost and re-baked at 0.75 m (~1,800 triangles, 38 KB, the set
   // average over its 14 KB budget); at 300 the bake fills the cap: 295 triangles, 13.9 KB
   'driekoningenstraat-1-17': 300,
+  // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
+  'brede-school-kinkerbuurt': 350,
+  // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet
+  'lab111': 350,
+  // Wilhelmina Gasthuis hoofdgebouw wings (same lane): 20k triangles of speklagen and sashes, cap with the fleet
+  'wg-helmersplantsoen-1-11': 350,
+  'wg-bastiaansestraat-2-10': 350,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
