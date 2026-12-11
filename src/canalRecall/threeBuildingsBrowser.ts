@@ -79,8 +79,8 @@ import { GOODS_BASE, VARIETY_BASE, goods2Base, shopRoomBase, retailRealOn } from
 import { GOODS_LAYERS, GOODS2_LAYERS } from './retailGoods.js';
 import { LOGO_ATLAS_2_PATH, LOGO_ATLAS_PATH, logoFor, retailLogoLayer } from './retailLogos.js';
 import { CHAIN_LOGO_PACK } from './retailChainLogos.gen.js';
+import { effectiveChainLook, type EffectiveChainLook } from './retailChainLook.js';
 import { chainLogoPath, TEMPLATE_CHAIN_LOGO, TEMPLATE_WORDMARK } from './retailChainLogos.js';
-import { RETAIL_CHAINS } from './retailChains.js';
 import { SLOT_LAYER_COUNT, cityLookEnabled, createCityLookMaterial, createCityUniforms, getCityLook, loadCityBrick, paintSlotLayers } from './look/cityLook.js';
 import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
 import { shaderFacadesEnabled } from './look/facadeShader.js';
@@ -283,13 +283,13 @@ export function lookupRetailLogo(id: string, template?: string): { url: string; 
   return null;
 }
 
-/** Lane shopfront-cards-20261210: a chain's own colours (retailChains.gen.ts, from chain-overrides.json) for the Shopfronts
- *  page's 3D cards, so a card draws the pui frame and awning the game draws (Simon Meijssen's amber pilasters and brown
- *  awning) instead of a hand-kept copy. Null for an unknown chain; frame and awning only where the chain states them. */
-export function lookupRetailChainLook(id: string): { fascia: string; letters: string; frame?: string; awning?: string } | null {
-  const c = id ? RETAIL_CHAINS[id] : undefined;
-  if (!c) return null;
-  return { fascia: c.fascia, letters: c.letters, ...(c.frame ? { frame: c.frame } : {}), ...(c.awning ? { awning: c.awning } : {}) };
+/** Lane shopfront-cards-20261210, widened by lane shops-onesource-20261211: what the game draws for a chain's front
+ *  (retailChainLook.ts effectiveChainLook: board and letters after the measured-board fix, frame, awning, and the logo or
+ *  the lettered word), so the Shopfronts page's cards draw the game's colours instead of a hand-kept copy. `fascia` and
+ *  `letters` stay as aliases of `board` and the board's letters. Null for an unknown chain. */
+export function lookupRetailChainLook(id: string): (EffectiveChainLook & { fascia: string }) | null {
+  const look = effectiveChainLook(id);
+  return look ? { ...look, fascia: look.board } : null;
 }
 
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };

@@ -5,11 +5,11 @@ import { retailIndie2On } from './retailIndie2.js';
 import { SHOP_BOARD } from './retailR3.js';
 import { farFrontsOn } from './farFronts.js';
 import { shopBoardOf } from './retailShopBoard.js';
-import { chainBoardFix, chainBoardOn } from './retailChainBoards.js';
+import { chainFrontParts } from './retailChainLook.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { BRAND_STYLES } from './retailBrandStyles.js';
 import { RETAIL_CHAINS, chainOfWord, chainOwnFront } from './retailChains.js';
-import { templateLogoKey, chainLogo } from './retailChainLogos.js';
+import { chainLogo } from './retailChainLogos.js';
 import {envelopeFootprintFingerprint} from './surveyedBuildingEnvelope.js';
 import { structurePriorOn, STRUCTURE_PRIOR_TABLE } from './houseSpec/structurePrior.js';
 import type { StoopIntent } from './buildingRecipe/stoop.ts';
@@ -362,14 +362,15 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const chainKey = chainOfWord(template?.[3]), chainRow = chainKey ? RETAIL_CHAINS[chainKey] : undefined;
   // A chain under a template whose real look has not won (REAL_ACCEPTED) draws as round n would: the template with its
   // name lettered, no chain colours or logo.
-  const retailChain = chainRow && retailRealOn() && (realAccepted(template![0]) || chainOwnFront(chainKey!)) ? chainRow : undefined, chainWord = chainRow && !retailChain ? chainRow.word : undefined;
+  // Lane shops-onesource-20261211: decided in retailChainLook.ts chainFrontParts, which the Shopfronts gallery reads too.
+  const parts = template ? chainFrontParts(chainKey, template[0]) : undefined, retailChain = parts?.retailChain, chainWord = parts?.chainWord;
   if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && !p.frontCarrier
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
     // Lane retail-r2 (`?chainBoard=0` off, retailChainBoards.ts): a chain whose board was measured in a colour its table
     // board is not draws the measured board, lettered, with no logo (the logo cell is painted on the table's board).
-    const boardFix = retailChain && chainKey && chainBoardOn() ? chainBoardFix(chainKey, retailChain) : undefined;
-    const logoLayer = retailLogoLayer(), tk = templateLogoKey(template[0], retailRealOn(), realAccepted(template[0])), cl = boardFix ? null : retailChain && chainKey ? chainLogo(chainKey) : tk ? chainLogo(tk) : null;
+    const boardFix = parts?.boardFix;
+    const logoLayer = retailLogoLayer(), cl = parts?.logoKey ? chainLogo(parts.logoKey) : null;
     const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : boardFix ? null : logoFor(template[0] as RetailTemplate);
     // Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (retailShopBoard.ts).
     const shopBoard = SHOP_BOARD.on() ? shopBoardOf(p.shopBoard, h => h) : undefined;
