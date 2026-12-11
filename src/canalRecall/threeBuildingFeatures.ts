@@ -303,7 +303,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const segWall = design?.at && !specLookOf(p)?.painted ? segmentPoolDraw(design.at[0], design.at[1], bay.archetype, design.seed) : null;
   if (segWall) profileWall = segWall;
   building = { id, polygons, heightM, minHeightM, style: bay.layout, wallHex: segWall ?? bay.wallHex, accentHex: bay.accentHex, layers: bay.layers, groundHex: bay.groundHex };
-  if (wallRun) building.wallRun = wallRun.seed;
+  // The run's tone only where the run drew the wall (bay.wallRun); a post-war, recipe or kit wall keeps its own tone.
+  if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
