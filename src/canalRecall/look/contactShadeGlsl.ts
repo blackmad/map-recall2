@@ -45,7 +45,10 @@ export const CROWN_CODE = {
   /** The top of the wall may stand at most this far above the crown line (behind the crown part). */
   overM: 0.3,
 } as const;
-export const BASE_REACH_M = 0.5;
+/** Pass 3: 1 m (was 0.5). The band runs from the building's foot, which sits under the pavement where the pavement is
+ *  higher than the building's base (Brederodestraat 67: the painted door's 0.24 m sill is under it), so at 0.5 m most of
+ *  the band was buried; at 1 m it reads over the pavement as a soft darkening, with no line, at k 2.5 in the Node frame. */
+export const BASE_REACH_M = 1.0;
 /** tint.a on a contact wall vertex: its height over the building's foot, this many metres a step (254 steps: 10.16 m);
  *  255: no foot band (a raised building, or a top vertex higher than that over the foot). */
 export const FOOT_STEP_M = 0.04;
