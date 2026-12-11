@@ -6,7 +6,7 @@
  * live granted permits with a terrace, converts RD to WGS84 (rdCoordinates.ts), simplifies, lays the furniture units
  * (placement.ts) and stages `terraces-v1/index.json`. The ride (engine/terraceLayer.ts) reads the published copy.
  *
- * Flag: default off. `?terraces=1` (or TERRACES=1 in Node) turns it on; `?terraces=0`, TERRACES=0 or
+ * Flag: default on since 2026-12-11 (David: yes to outdoor seating, note 1607de66). `?terraces=1` (or TERRACES=1 in Node) turns it on; `?terraces=0`, TERRACES=0 or
  * `globalThis.__canalRecallTerraces = false` force it off. Off, nothing is fetched and nothing is built.
  */
 import { rdToLngLat } from '../rdCoordinates.js';
@@ -20,8 +20,8 @@ export const TERRACES_SOURCE = {
   licence: 'CC-BY 4.0, Gemeente Amsterdam',
 } as const;
 
-/** Default off until the user has looked at it. */
-export const TERRACES_DEFAULT = false;
+/** On since 2026-12-11 (David approved turning the permit terraces on). */
+export const TERRACES_DEFAULT = true;
 /** The URL flag / env switch: '1' on, '0' off, anything else the default. */
 export function terracesEnabled(search: string | null | undefined, env: string | null | undefined, kill?: unknown): boolean {
   if (kill === false || env === '0') return false;
