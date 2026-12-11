@@ -9,6 +9,7 @@ import { FRONT_HIGHWAYS } from '../src/canalRecall/streetFronts.ts';
 import { roofPlanForFeature } from '../src/canalRecall/roofMesh.ts';
 import { bayLookFor } from '../src/canalRecall/bayLook.ts';
 import { facadeStyleFor, footprintAreaM2 } from '../src/canalRecall/genericFacades.ts';
+import { routingWayRecords } from '../src/canalRecall/routingWayParts.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const ORIGIN = { lng: 4.9, lat: 52.37 };
@@ -18,7 +19,7 @@ const tileOf = (lng: number, lat: number) => { const n = 2 ** 14, r = lat * Math
 
 const STREETS = ['Rozengracht', 'Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdinand Bolstraat', 'Haarlemmerdijk', 'Javastraat', 'Utrechtsestraat', 'Tweede Constantijn Huygensstraat'];
 
-const routing: Array<{ id: string; name: string; highway: string; path: [number, number][] }> = JSON.parse(fs.readFileSync(`${ROOT}/streets-routing.json`, 'utf8'));
+const routing: Array<{ id: string; name: string; highway: string; path: [number, number][] }> = routingWayRecords(JSON.parse(fs.readFileSync(`${ROOT}/streets-routing.json`, 'utf8')));
 const shopfronts: { buildings: Record<string, number> } = JSON.parse(fs.readFileSync(`${ROOT}/shopfronts.json`, 'utf8'));
 const readGz = (file: string) => (fs.existsSync(file) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()) : null);
 

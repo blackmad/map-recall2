@@ -16,3 +16,10 @@ export function routingWayParts(w: RoutingWay): ReadonlyArray<ReadonlyArray<read
 export function* routingWaySegments(w: RoutingWay): Generator<readonly [readonly [number, number], readonly [number, number]]> {
   for (const part of routingWayParts(w)) for (let i = 1; i < part.length; i++) yield [part[i - 1], part[i]] as const;
 }
+
+/** Each way split into one record per part (`path` that part, no `paths`), for readers written against `path`. */
+export function routingWayRecords<W extends RoutingWay>(ways: readonly W[]): Array<Omit<W, 'paths'> & { path: W['path'] }> {
+  const out: Array<Omit<W, 'paths'> & { path: W['path'] }> = [];
+  for (const w of ways) { const { paths: _p, ...rest } = w; for (const part of routingWayParts(w)) out.push({ ...rest, path: part } as Omit<W, 'paths'> & { path: W['path'] }); }
+  return out;
+}
