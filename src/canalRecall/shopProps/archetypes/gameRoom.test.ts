@@ -23,3 +23,15 @@ test('flag on: each room bay holds the archetype room, within a per-shop budget'
     }
   } finally { delete g.__canalRecallShop3dInteriors; }
 });
+
+// Named regression (note 8318be3f, Coolblue Bilderdijkstraat, NL.IMBAG.Pand.0363100012233514): its 7.5 m window bay
+// (12.57-20.07 m on the run) straddles a piece set back 0.167 m and a flush one, so the one-flush-piece rule cut no room.
+test('roomPieces: a bay over a shallow step is cut piece by piece; a deep step or a gap keeps the goods', async () => {
+  const { roomPieces, ROOM_STEP_MAX_M } = await import('../../threeBuildingMesh.js');
+  const coolblue = [[0, 4.66, 0.452], [4.66, 7, 0.262], [7, 15.58, 0.167], [15.58, 24.1, 0], [24.1, 32.7, 0]].map(([t0, t1, backM]) => ({ t0, t1, backM }));
+  const pieces = roomPieces(coolblue, 12.57, 20.07)!;
+  assert.deepEqual(pieces.map(([q, a, z]) => [q.t0, +a.toFixed(2), +z.toFixed(2)]), [[7, 12.57, 15.58], [15.58, 15.58, 20.07]]);
+  assert.equal(roomPieces(coolblue, 2, 6), null, 'over a 0.45 m step');
+  assert.ok(ROOM_STEP_MAX_M < 0.452);
+  assert.equal(roomPieces([{ t0: 0, t1: 3, backM: 0 }, { t0: 3.4, t1: 8, backM: 0 }], 1, 6), null, 'a gap in the run');
+});

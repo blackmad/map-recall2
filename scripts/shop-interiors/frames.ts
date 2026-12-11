@@ -29,6 +29,19 @@ export const SHOP_POSES: { key: string; label: string; target: [number, number];
   { key: 'makelaar-bert-ee4d4a77', label: 'ee4d4a77 Makelaar Bert, Jan Pieter Heijestraat (office)', target: [4.86343, 52.363341] },
 ];
 
+/** Re-shoots at closer poses (coordinator 12-11: AH and the makelaar were seen from too far): 3-9 m from the shop. */
+export const CLOSER_POSES: typeof SHOP_POSES = [
+  { key: 'ah-close-c80559c2', label: 'c80559c2 Albert Heijn, Bilderdijkstraat (closer)', target: [4.87073, 52.37037], minM: 2, maxM: 13, lookDownDeg: 6 },
+  { key: 'makelaar-close-ee4d4a77', label: 'ee4d4a77 Makelaar Bert, Jan Pieter Heijestraat (closer)', target: [4.86343, 52.363341], minM: 3, maxM: 9, lookDownDeg: 6 },
+];
+/** Busy shop streets for the interiors' city-wide cost (rooms on against off): a pose on the street at its middle. */
+export const PERF_POSES: typeof SHOP_POSES = [
+  { key: 'perf-kalverstraat', label: 'Kalverstraat (mid)', target: [4.89187, 52.36985], minM: 2, maxM: 20 },
+  { key: 'perf-leidsestraat', label: 'Leidsestraat (mid)', target: [4.88645, 52.36455], minM: 2, maxM: 20 },
+  { key: 'perf-ferdinand-bolstraat', label: 'Ferdinand Bolstraat (mid)', target: [4.89205, 52.35545], minM: 2, maxM: 20 },
+];
+const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
 
@@ -57,7 +70,7 @@ async function pickPanos(t: (typeof SHOP_POSES)[number]): Promise<{ rec: Pano; d
 async function prep(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
   const poses: unknown[] = [];
-  for (const t of SHOP_POSES) {
+  for (const t of POSE_SET) {
     let pick: Awaited<ReturnType<typeof pickPanos>>[number] | null = null, img = null;
     const badMissions = new Set<string>(), mission = (id: string) => id.replace(/_pano_.*$/, '');
     for (const cand of (await pickPanos(t)).slice(0, 30)) {
