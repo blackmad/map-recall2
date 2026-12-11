@@ -13,6 +13,7 @@ import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/b
 import { loadRoutingFeatures, routingDirectory, routingSource } from './lib/routingFeatures.ts';
 import { deadEndNodes } from '../src/canalRecall/routing/deadEnds.ts';
 import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../src/canalRecall/routing/walkBridges.ts';
+import { roundaboutRingKeys } from '../src/canalRecall/routing/roundaboutRings.ts';
 
 const PIXELS_PER_METER = 3;
 const SIMPLIFICATION_TOLERANCE = 0.00003; // degrees, as constants.js
@@ -35,18 +36,25 @@ const features: Feature[] = process.env.WALK_BRIDGES === '0' ? streetFeatures : 
 type Way = { id: string; name: string; nodes: LatLon[] };
 const ways: Way[] = [];
 let closedRings = 0;
+let roundabouts = 0;
 let motorOnly = 0;
 const motorNames = motorOnlyNames(streetFeatures as Parameters<typeof motorOnlyNames>[0]);
-const waysOf = (list: Feature[]) => list.flatMap((feature) => {
+// Roundabout rings stay (roundaboutRings.ts, feedback 607c81d9); ROUNDABOUTS=0 measures the old drop (`?roundabouts=0`).
+const motorClosed = (feature: Feature) => isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name));
+const roundaboutKeys = process.env.ROUNDABOUTS === '0' ? new Set<string>()
+  : roundaboutRingKeys(streetFeatures, (index) => motorClosed(streetFeatures[index]));
+const keptRing = (featureIndex: number, pathIndex: number) => roundaboutKeys.has(`${featureIndex}:${pathIndex}`);
+const waysOf = (list: Feature[]) => list.flatMap((feature, featureIndex) => {
   if (isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name))) return [];
   return (feature.paths || (feature.path ? [feature.path] : [])).flatMap((line, index) => {
     if (!line || line.length < 2) return [];
     const first = line[0], last = line[line.length - 1];
-    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) return [];
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1] && !keptRing(featureIndex, index)) return [];
     return [{ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line }];
   });
 });
-for (const feature of features) {
+for (let featureIndex = 0; featureIndex < features.length; featureIndex++) {
+  const feature = features[featureIndex];
   // Street mode is cycling: the loader drops motorways, trunk autowegen and
   // names that are mostly motor road.
   const closed = isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name));
@@ -56,7 +64,10 @@ for (const feature of features) {
     const line = paths[index];
     if (!line || line.length < 2) continue;
     const first = line[0], last = line[line.length - 1];
-    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) { closedRings++; continue; }
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) {
+      if (!keptRing(featureIndex, index)) { closedRings++; continue; }
+      roundabouts++;
+    }
     ways.push({ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line });
   }
 }
@@ -154,7 +165,7 @@ const report = (label: string, segments: Segment[], mergeSize = MERGE_SIZE) => {
   return { nodes, groups, stranded, strandedWays: names };
 };
 
-console.log(`streets-routing (${routingSource()}): ${features.length} features, ${ways.length} open paths (${closedRings} closed rings skipped)`);
+console.log(`streets-routing (${routingSource()}): ${features.length} features, ${ways.length} open paths (${closedRings} closed rings skipped, ${roundabouts} roundabout rings kept)`);
 const simplified = buildSegments(true);
 const raw = buildSegments(false);
 console.log(`geometry: ${raw.reduce((n, s) => n + s.points.length, 0)} points raw → ${simplified.reduce((n, s) => n + s.points.length, 0)} after simplification`);
@@ -314,6 +325,17 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     ['Oosterpark path by the Tropenmuseum', 52.36227, 4.92220, 12],
     ['ASC SDW square, Heathrowstraat', 52.38599, 4.83218, 30],
     ['Radarweg office courtyard', 52.38745, 4.83378, 30],
+    // Feedback round 2026-11-28..30 (lane feedback-older-20261211). 607c81d9 "got stuck in here": the Derkinderenstraat
+    // roundabout's centre, 10.2 m from its ring and arms (the ride across the island is pinned in check-canal-car.ts).
+    // 3364e549 "can't drive here, should I be able to?": the rider stood on the A10 (Ringweg-West, a motorway bridge),
+    // closed to bikes by law (bikeAccess.ts); the service road beside it (4.3 m) joins the city.
+    // 48c3a4fe "need to not get stuck here": the Oosterdok quay's parking strip by the Prins Hendrikkade, 17.9 m from
+    // the quay path's nearest node. The 64 m way round to the Prins Hendrikkade (25 m off) is real: the strip between the
+    // parking and the quay path is a BGT scheiding muur (G0363.dc96085bd8434028ab0ff8b43e93af5f, a 0.4 m x 100 m seat
+    // wall, in the 2025 panorama), which the game now draws (groundExtras.ts plaza walls) so the guard has a cause.
+    ['Derkinderenstraat roundabout (607c81d9)', 52.359338, 4.840589, 12],
+    ['Service road beside the A10 (3364e549)', 52.351889, 4.842700, 10],
+    ['Oosterdok quay by the Prins Hendrikkade (48c3a4fe)', 52.372276, 4.910159, 20],
   ];
   const centre = componentOf.get(nearest(places[0][1], places[0][2]));
   console.log(`\nmotor-only ways dropped for cycling: ${motorOnly}`);
