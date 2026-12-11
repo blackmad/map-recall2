@@ -30,7 +30,9 @@
  *        [-- --cache=verify]    run every unit and fail if one the cache would have skipped does not pass
  *        [-- --cache=off]       no tracer, no cache: the runner as it was before 2026-12-11
  *        [-- --explain=<text>]  for the units whose name contains <text>: would it be skipped, and if not, why
- * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2), PW_PORT (else a free port is picked).
+ * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2), PW_PORT (else a free port is picked),
+ *        CANAL_SLOTS (the machine's pool, scripts/gate/slotPool.ts: every gate and type-check on this machine shares
+ *        it, so two gates run as fast as the machine allows, not twice as wide; default cores − 2, 0 for none).
  */
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -40,11 +42,15 @@ import { delimiter, join } from 'node:path';
 import { BUILDS, NO_CACHE, PARTS, steps, type Part } from './check-canal/steps.ts';
 import { decide, unitsOf, type Unit } from './check-canal/units.ts';
 import { Results, Tree, baseOf, classify, locate, manifestOf, place, readTrace } from './gate/results.ts';
+import { SlotPool, poolSize } from './gate/slotPool.ts';
 
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
 const parts = (argument('part')?.split(',') ?? PARTS) as Part[];
 for (const part of parts) if (!PARTS.includes(part)) throw new Error(`--part=${part}: one of ${PARTS.join(', ')}`);
 const jobs = Math.max(1, Number(argument('jobs') || process.env.CHECK_CANAL_JOBS || Math.max(2, Math.round(availableParallelism() * 0.75))));
+/** The machine's slots, shared with every other gate and type-check on it (scripts/gate/slotPool.ts). */
+const machine = poolSize();
+const pool = machine > 0 ? new SlotPool(join('.cache', 'gate', 'slots'), machine) : undefined;
 const only = argument('only');
 const skip = new Set((argument('skip') || '').split(',').filter(Boolean));
 const selected = (name: string) => !skip.has(name) && (!only || name.includes(only));
@@ -203,7 +209,7 @@ function changedBundles(): Promise<string[]> {
 
 const started = performance.now();
 const loadAtStart = Number(loadavg()[0].toFixed(1));
-process.stdout.write(`check:canal ${parts.join(', ')}: ${stepCount} steps as ${queue.length} units${withBuilds ? ` after lint and ${BUILDS.length} builds` : ''}, ${jobs} slots, `
+process.stdout.write(`check:canal ${parts.join(', ')}: ${stepCount} steps as ${queue.length} units${withBuilds ? ` after lint and ${BUILDS.length} builds` : ''}, ${jobs} slots${pool ? ` of the machine's ${machine} (${pool.holders().filter(holder => holder.pid !== process.pid && holder.alive).length} held by other runs)` : ''}, `
   + `load ${loadavg().map(value => value.toFixed(1)).join(' ')}; browser specs one at a time on port ${port}${browserQueue ? ' via the browser queue' : ''}; logs in ${logDir}\n`);
 
 // The builds take one slot and run in order, fail-fast; `buildState` holds back every step that is not early.
@@ -236,6 +242,32 @@ async function builds() {
 const width = (unit: Unit) => Math.min(unit.slots ?? 1, jobs);
 let traces = 0;
 
+// ─── the machine's slots ─────────────────────────────────────────────────────────────────────────────────────────
+process.on('exit', () => pool?.releaseAll());
+for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => process.exit(130));
+/** Machine slots held per unit: a unit running, or a wide one still collecting. */
+const claims = new Map<string, { tokens: string[]; since: number }>();
+const coolUntil = new Map<string, number>();
+let machineRetry: ReturnType<typeof setTimeout> | undefined;
+let machineFullSince: number | undefined;
+
+/** Take the unit's machine slots. False when the machine is full: asked again in a second. */
+function claim(unit: Unit): boolean {
+  if (!pool) return true;
+  const need = width(unit), now = performance.now();
+  const held = claims.get(unit.name) ?? { tokens: [], since: now };
+  if ((coolUntil.get(unit.name) ?? 0) <= now) held.tokens.push(...pool.take(need - held.tokens.length, `${unit.name} (${process.cwd()})`));
+  if (held.tokens.length >= need) { claims.set(unit.name, held); machineFullSince = undefined; return true; }
+  // A wide unit keeps what it has for half a minute, so slots freed one at a time add up. Then it lets go and
+  // waits a few seconds, so two gates each collecting for a wide unit cannot hold each other up for good.
+  if (need > 1 && held.tokens.length && now - held.since < 30_000) claims.set(unit.name, held);
+  else { pool.release(held.tokens); claims.delete(unit.name); if (need > 1) coolUntil.set(unit.name, now + 2000 + Math.random() * 4000); }
+  machineFullSince ??= now;
+  machineRetry ??= setTimeout(() => { machineRetry = undefined; changed(); }, 1000);
+  return false;
+}
+const unclaim = (unit: Unit) => { pool?.release(claims.get(unit.name)?.tokens ?? []); claims.delete(unit.name); };
+
 function start(unit: Unit) {
   free -= width(unit);
   if (unit.browser) browserBusy = true;
@@ -247,6 +279,7 @@ function start(unit: Unit) {
     free += width(unit);
     if (unit.browser) browserBusy = false;
     running.delete(unit.name);
+    unclaim(unit);
     settle(unit, result, trace);
     if (!result.ok && predicted.has(unit.name)) { cacheWrong.push(unit.name); result.output = `THE CACHE WOULD HAVE SKIPPED THIS UNIT, AND IT FAILS.\n${result.output}`; }
     finish(unit, result);
@@ -254,36 +287,42 @@ function start(unit: Unit) {
   });
 }
 
+/** Cache lookups made, so a unit waiting for a slot is not looked up again every second. */
+const looked = new Set<string>();
+
 /** Start whatever may start, in queue order (the rules are `decide`, scripts/check-canal/units.ts). */
 function pump() {
-  // A skip can condemn a unit earlier in the queue (it waited on the skipped one): pass again until none is made.
+  // A skip or a cache answer can settle a unit earlier in the queue (it waited on that one): pass again until
+  // a pass makes none.
   for (let again = true; again;) {
     again = false;
-    scan: for (let i = 0; i < pending.length;) {
+    // Once no slot is free (here, or on the machine), only the cache can answer: it needs none.
+    let full = false;
+    for (let i = 0; i < pending.length;) {
       const unit = pending[i];
-      const verdict = decide(unit, { free, jobs, builds: buildState, browserBusy, outcome, chosen });
-      switch (verdict) {
-        case 'skip-build': case 'skip-chain':
-          pending.splice(i, 1);
-          finish(unit, { name: unit.name, ok: false, skipped: true, seconds: 0, output: verdict === 'skip-build' ? 'skipped: a build failed' : 'skipped: an earlier part of its step failed' });
-          again = true;
-          break;
-        case 'stop': break scan;
-        case 'wait': i++; break;
-        case 'start': {
-          pending.splice(i, 1);
-          // Asked only now, so the earlier parts of its chain have run and their outputs are in place.
-          const found = store && cacheMode !== 'fresh' && !neverCached(unit) ? store.lookup(unit.command, theTree()) : undefined;
-          if (found && 'hit' in found && cacheMode === 'on') {
-            finish(unit, { name: unit.name, ok: true, seconds: 0, output: '', cached: found.hit.seconds });
-            again = true;
-            break;
-          }
-          if (found && 'hit' in found) predicted.add(unit.name);
-          start(unit);
-          break;
-        }
+      const verdict = decide(unit, { free: full ? Infinity : free, jobs, builds: buildState, browserBusy, outcome, chosen });
+      if (verdict === 'skip-build' || verdict === 'skip-chain') {
+        pending.splice(i, 1);
+        finish(unit, { name: unit.name, ok: false, skipped: true, seconds: 0, output: verdict === 'skip-build' ? 'skipped: a build failed' : 'skipped: an earlier part of its step failed' });
+        again = true;
+        continue;
       }
+      if (verdict === 'stop') { full = true; continue; }
+      if (verdict === 'wait') { i++; continue; }
+      // Asked only now, so the earlier parts of its chain have run and their outputs are in place.
+      const found = store && cacheMode !== 'fresh' && !looked.has(unit.name) && !neverCached(unit) ? store.lookup(unit.command, theTree()) : undefined;
+      looked.add(unit.name);
+      if (found && 'hit' in found && cacheMode === 'on') {
+        pending.splice(i, 1);
+        finish(unit, { name: unit.name, ok: true, seconds: 0, output: '', cached: found.hit.seconds });
+        again = true;
+        continue;
+      }
+      if (found && 'hit' in found) predicted.add(unit.name);
+      if (full) { i++; continue; }
+      if (!claim(unit)) { full = true; i++; continue; }
+      pending.splice(i, 1);
+      start(unit);
     }
   }
 }
@@ -308,6 +347,11 @@ const sampler = setInterval(sample, 5000);
 sampler.unref();
 
 const heartbeat = setInterval(() => {
+  if (!running.size && pending.length && machineFullSince !== undefined && pool) {
+    const others = pool.holders().filter(holder => holder.pid !== process.pid);
+    process.stdout.write(`  … waiting ${((performance.now() - machineFullSince) / 1000).toFixed(0)}s for one of the machine's ${machine} slots (${others.length} held by other runs: ${[...new Set(others.map(holder => holder.what.replace(/^.*\((.*)\)$/, '$1').split('/').at(-1)))].join(', ')}); ${pending.length} waiting\n`);
+    return;
+  }
   if (!running.size) return;
   const now = performance.now();
   const brief = (name: string) => name.replace(/ › .*\//, ' › ');

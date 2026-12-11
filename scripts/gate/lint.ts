@@ -12,7 +12,8 @@
  *      worktree, so a tree checked in one lane is checked for all of them.
  *   3. Otherwise run `tsc --noEmit --incremental` (build info in `.tsbuildinfo`, per worktree, seeded from the last
  *      green run on the machine) and record a green. A second lint of the same tree waits for the first instead of
- *      running beside it.
+ *      running beside it, and a real tsc takes one of the machine's slots (scripts/gate/slotPool.ts), waiting up to
+ *      ten minutes for one when gates and other type-checks fill the machine.
  *
  * Usage: npm run lint [-- --no-cache]     (--no-cache or LINT_NO_CACHE=1: a full, non-incremental check; still recorded)
  *        npm run lint -- <other tsc flags>  runs plain `tsc --noEmit <flags>`, uncached.
@@ -24,6 +25,7 @@ import { createHash } from 'node:crypto';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ABSENT, blobId, holds, parseIndex, parseStatus, splitListing, treeKey, type Green } from './lintKey.ts';
+import { SlotPool, poolSize } from './slotPool.ts';
 
 const root = process.cwd();
 if (!existsSync(join(root, 'tsconfig.json'))) throw new Error('lint: run from the repository root (no tsconfig.json here)');
@@ -142,6 +144,18 @@ if (!noCache) {
   if (incremental && !existsSync(join(root, BUILD_INFO)) && existsSync(SEED)) { try { copyFileSync(SEED, join(root, BUILD_INFO)); } catch { /* cold */ } }
 }
 process.on('exit', () => { if (incremental) rmSync(infoLock, { force: true }); });
+
+// A real check is heavy work: one of the machine's slots, shared with every gate and type-check on it.
+const size = poolSize();
+const pool = size > 0 ? new SlotPool(join(root, '.cache/gate/slots'), size) : undefined;
+let slots: string[] = [];
+process.on('exit', () => pool?.release(slots));
+for (let told = false; pool && !(slots = pool.take(1, `lint ${short} (${root})`)).length && performance.now() - started < 10 * 60_000;) {
+  if (!told) { process.stdout.write(`lint: the machine's ${size} slots are taken; waiting for one (ten minutes at most)\n`); told = true; }
+  await sleep(1000);
+  const green = noCache ? undefined : hit();
+  if (green) await done(green, 'by another run while waiting');
+}
 
 const { code, listed } = await tsc(['--listFiles', ...(incremental ? ['--incremental', '--tsBuildInfoFile', BUILD_INFO] : [])]);
 const took = seconds();
