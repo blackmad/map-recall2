@@ -3,7 +3,8 @@
 // into the look atlas at its cell side, 256 px on desktop (128 on touch), so a word on a board is drawn from a
 // quarter of its pixels. `?crispLetters=1` (desktop only, the city look's facade chunks) keeps those pages at 512 px in
 // a small array of their own; the facade shader samples it for a lettering layer (roofTier.ts FACADE_TIER_GLSL,
-// CRISP_LETTERS) and the atlas for everything else. `?crispLetters=2` adds the 20 chain logo pages.
+// CRISP_LETTERS) and the atlas for everything else. `?crispLetters=2` adds the chain logo pages
+// (CHAIN_LOGO_PAGES, 13 since the 2026-12-11 repack).
 // Off (the default) no define, no texture and no uniform value change: every program and buffer is as before.
 import { retailLogoLayer } from '../retailLogos.js';
 import { CHAIN_LOGO_BASE, TYPE_BASE } from '../retailPages.js';

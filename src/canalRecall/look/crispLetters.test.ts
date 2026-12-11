@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount, crispPageLayers, crispPageOf } from './crispLetters.js';
 import { variantDefines } from './cityLook.js';
 import { FACADE_TIER_GLSL } from '../roofTier.js';
+import { CHAIN_LOGO_PAGES } from '../retailChainLogos.js';
+import { TYPE_FACES } from '../retailTypeFaces.js';
 
 // Note 8124834c (Bilderdijkstraat, "why blurry", the Swapfiets board): the 512 px lettering pages in their own array.
 const G = globalThis as Record<string, unknown>;
@@ -16,14 +18,19 @@ test('crispLetters: page map round-trips; level 1 is the logo atlases and type f
     assert.equal(crispPageOf(209 + 2, map), -1, 'the goods pages stay in the atlas');
     assert.equal(crispPageOf(0, map), -1);
   }
-  assert.equal(crispPageCount(crispLetterMap(1, 209)), 5);
-  assert.equal(crispPageCount(crispLetterMap(2, 209)), 25);
+  // Level 1: the two logo atlases and the type faces; level 2 adds every chain logo page. Derived from the pack, not
+  // hard-coded: the chain-logo repack of 2026-12-11 went from 21 to 13 pages (level 2: 25 -> 18 pages).
+  assert.equal(crispPageCount(crispLetterMap(1, 209)), 2 + TYPE_FACES.length);
+  assert.equal(TYPE_FACES.length, 3);
+  assert.equal(crispPageCount(crispLetterMap(2, 209)), 2 + TYPE_FACES.length + CHAIN_LOGO_PAGES);
 });
 
-test('crispLetters: the GPU cost (RGBA8 + R8 mask, full mips) is ~8 MB at level 1, ~42 MB at level 2', () => {
+test('crispLetters: the GPU cost (RGBA8 + R8 mask, full mips) is ~1.67 MB a page: ~8 MB at level 1, ~30 MB at level 2', () => {
   const mb = (n: number) => crispLetterBytes(n) / 1048576;
   assert.ok(Math.abs(mb(5) - 8.33) < 0.05, String(mb(5)));
   assert.ok(Math.abs(mb(25) - 41.67) < 0.1, String(mb(25)));
+  const level2 = crispPageCount(crispLetterMap(2, 209));
+  assert.ok(Math.abs(mb(level2) - level2 * 8.33 / 5) < 0.1, String(mb(level2)));
 });
 
 test('crispLetters off: no define, and the shader text only adds an #ifdef block', () => {
