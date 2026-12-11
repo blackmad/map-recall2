@@ -2613,6 +2613,22 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'sash and storefront window glass'},
   },
   // Monument ensembles 2026-12-09: Prins Hendrikkade 162-170 (lane mon-rapenburg-20261209).
+  // Monument ensembles 2026-12-11: Prins Hendrikkade 142-152 (lane mon-binnenkant-20261211). Tints white-balanced on the
+  // white cornices of the January 2025 leaf-off run b_20250108_1041_Track08_Sphere_00173-00184.
+  'prins-hendrikkade-142-152': {
+    brick: {slot: 'brick', measured: '#50443c', why: 'brown brick of 148, 150, 151, 152 (Track08 00181, 00184)'},
+    red: {slot: 'brick', measured: '#64453a', why: 'red brick of Van Oort\'s 149 (Track08 00181; June 2025 recording 03930)'},
+    greyBrick: {slot: 'paint', measured: '#262b2e', why: 'near-black painted brick of 144, 145, 146 (Track08 00175, 00178)'},
+    stone: {slot: 'stucco', measured: '#e6e3da', why: 'white cornices, puis, door cases, wing pieces, bands'},
+    pink: {slot: 'stucco', measured: '#dcd9cf', why: 'grey-white stucco of 147 and the sandstone front of 143 (Track08 00175, 00181)'},
+    ochre: {slot: 'stucco', measured: '#d6cfbe', why: 'cream stucco of 142 (Track08 00173)'},
+    concrete: {slot: 'stucco', measured: '#73777a', why: 'grey plinths and stoops of 142, 143, 147'},
+    frame: {slot: 'frame', measured: '#e8e5dc', why: 'white painted sashes'},
+    dark: {slot: 'frame', measured: '#22262a', why: 'black doors, octagon and gable light glass, balcony railing'},
+    bronze: {slot: 'frame', measured: '#5a3a28', why: 'varnished wooden doors of 148 and 149'},
+    slate: {slot: 'bitumen', measured: '#4b4d50', why: 'slate roofs, dormers and flat decks'},
+    glass: {slot: 'glass', why: 'sash glass'},
+  },
   'prins-hendrikkade-162-170': {
     greyBrick: {slot: 'paint', measured: '#34333a', why: 'charcoal painted fronts of 162-167 (TMX7316010203-002032 0000_000094, March 2021; b_20250108 Track08 00226)'},
     brick: {slot: 'brick', measured: '#5e4a40', why: 'brown brick of 168 (same views)'},

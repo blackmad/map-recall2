@@ -185,6 +185,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // stayed under the cap, the guard read the point gables as lost and re-baked at 0.75 m (~1,800 triangles, 38 KB, the set
   // average over its 14 KB budget); at 300 the bake fills the cap: 295 triangles, 13.9 KB
   'driekoningenstraat-1-17': 300,
+  // Prins Hendrikkade 142-152 (lane mon-binnenkant-20261211): eleven quay houses on one front. At 400 the 3 m bake stayed
+  // under the cap and the guard re-baked at 0.75 m (3,143 triangles, 61 KB); at 300 the bake fills it: 373 triangles, 12.8 KB
+  'prins-hendrikkade-142-152': 300,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
