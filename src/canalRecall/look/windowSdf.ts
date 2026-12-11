@@ -283,8 +283,8 @@ export const WINDOW_SDF_GLSL = windowSdfGlsl(false);
 /**
  * The same GLSL with glass with a view (`?glassView=1`, look/glassReflect.ts GLASS_VIEW_GLSL) when `glassView`: the glass
  * is no longer an albedo. Its colour in `c` is black and its share of the pixel (after frames, bars and the size and far
- * fades) accumulates in `cityGlassK`, the window's hash in `cityGlassId` (both globals the caller declares, as
- * look/cityLook.ts does), so the material draws the frame and wall in linear light over (1 - cityGlassK) and adds the
+ * fades) accumulates in `cityGlassK`, and `cityGlassOff` takes the uv offset from the pixel to its window's centre
+ * (both globals the caller declares, as look/cityLook.ts does, which hashes the centre's world position), so the material draws the frame and wall in linear light over (1 - cityGlassK) and adds the
  * view as radiance. Off, the text is exactly WINDOW_SDF_GLSL's.
  */
 export function windowSdfGlsl(glassView: boolean): string {
@@ -403,9 +403,9 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     }
     float glass = pane * (1.0 - bars);
     // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
-${glassView ? `    // Glass with a view: the glass is black here; its share goes to cityGlassK, its window's hash to cityGlassId.
+${glassView ? `    // Glass with a view: the glass is black here; its share goes to cityGlassK, the offset to its window's centre to cityGlassOff.
     vec3 gc = vec3(0.0);
-    if (glass * wk > 0.0) cityGlassId = cityGlassHash(vec3(floor(uv), float(i) + 4.0 * layer));` : `    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
+    if (glass * wk > 0.0) cityGlassOff = (vec2(0.5 * (r.x + r.y), 0.5 * (r.z + r.w)) - p) / cell;` : `    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
     vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
     float lum = (gc.r + gc.g + gc.b) / 3.0;
     if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});

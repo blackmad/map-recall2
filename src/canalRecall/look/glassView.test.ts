@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { cityProgramKey, createCityLookMaterial, createCityUniforms, glassViewOn, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
-import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_INTERIOR_LINEAR, glassEnvInto, glassViewEnabled, glassViewInto, glassViewR } from './glassReflect.ts';
+import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, glassEnvInto, glassViewEnabled, glassViewInteriorInto, glassViewInto, glassViewR } from './glassReflect.ts';
 import { WINDOW_SDF_GLSL, windowSdfGlsl } from './windowSdf.ts';
 
 const compiled = (m: any) => {
@@ -43,7 +43,7 @@ test('flag: off by default in the lane; ?glassView=1, the global or GLASS_VIEW=1
 test('flag off: shader text, program keys, defines and uniforms are the shipped ones', () => {
   // The window module's constant is the off text of the new function.
   assert.equal(windowSdfGlsl(false), WINDOW_SDF_GLSL);
-  assert.doesNotMatch(WINDOW_SDF_GLSL, /cityGlassK|cityGlassId/);
+  assert.doesNotMatch(WINDOW_SDF_GLSL, /cityGlassK|cityGlassOff/);
   withFlag(undefined, () => {
     for (const v of VARIANTS) {
       const off = describe(v), explicit = describe({ ...v, glassView: false });
@@ -102,27 +102,32 @@ test('the view (TS twin of cityGlassView): dark square-on, a mirror at a glancin
   const out = [0, 0, 0];
   const luma = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   assert.ok(Math.abs(glassViewR(1) - GLASS_VIEW.f0 * GLASS_VIEW.gain) < 1e-12, 'square on: R = f0 gain');
-  assert.equal(glassViewR(0.05), 1, 'glancing: a mirror');
+  assert.equal(glassViewR(0.05), GLASS_VIEW.rmax, 'glancing: the most it mirrors');
   // A wall facing north (n = +y), the eye level with the window and square on: interior plus a fifth of the row opposite.
   glassViewInto([0, 1, 0], [0, 1, 0], 0.5, out);
   const env = [0, 0, 0]; glassEnvInto(0, 1, 0, env);
   const R = glassViewR(1);
-  out.forEach((c, k) => assert.ok(Math.abs(c - (GLASS_VIEW_INTERIOR_LINEAR[k] * (1 - R) + env[k] * R)) < 1e-12));
+  const room = [0, 0, 0]; glassViewInteriorInto(0.5, room);
+  out.forEach((c, k) => assert.ok(Math.abs(c - (room[k] * (1 - R) + env[k] * R)) < 1e-12));
   const level = luma(out);
   // An upper window seen from the street below: the eye ray goes up, the reflection is sky.
   const up = [0, Math.cos(0.5), -Math.sin(0.5)];
   glassViewInto([0, 1, 0], up, 0.5, out);
   assert.ok(luma(out) > level * 1.5, `upper window ${luma(out)} vs eye-level ${level}`);
-  // The interior varies by window, +-spread.
-  const lo = [0, 0, 0], hi = [0, 0, 0];
-  glassViewInto([0, 1, 0], [0, 1, 0], 0, lo); glassViewInto([0, 1, 0], [0, 1, 0], 1, hi);
-  assert.ok(Math.abs((hi[0] - lo[0]) - 2 * GLASS_VIEW.spread * GLASS_VIEW_INTERIOR_LINEAR[0] * (1 - R)) < 1e-12);
-  // Glancing along the wall: the sky or row it mirrors, whatever the room.
+  // The interior varies by window: a dark room (+-spread) or, on a share of windows, a pale curtain.
+  const lo = [0, 0, 0], hi = [0, 0, 0], curtain = [0, 0, 0];
+  glassViewInto([0, 1, 0], [0, 1, 0], 0.9, lo); glassViewInto([0, 1, 0], [0, 1, 0], 0.95, hi);
+  assert.ok(luma(lo) < level * 1.5 && luma(hi) < level * 1.5, 'dark rooms stay dark');
+  glassViewInto([0, 1, 0], [0, 1, 0], GLASS_VIEW.curtains / 2, curtain);
+  assert.ok(luma(curtain) > 3 * luma(lo), `a curtained window ${luma(curtain)} reads pale against a dark room ${luma(lo)}`);
+  // Glancing along the wall: the reflection takes rmax of the pixel, the room the rest.
   const graze = [Math.cos(0.03), Math.sin(0.03), 0.3].map((x, _, a) => x / Math.hypot(...a));
-  glassViewInto([0, 1, 0], graze, 0, lo); glassViewInto([0, 1, 0], graze, 1, hi);
-  assert.ok(Math.abs(hi[0] - lo[0]) < 1e-3);
+  glassViewInto([0, 1, 0], graze, 0.9, lo);
+  const nv = graze[1], r = [-graze[0], 2 * nv - graze[1], -graze[2]], e = [0, 0, 0], I = [0, 0, 0];
+  glassEnvInto(r[0], r[1], r[2], e); glassViewInteriorInto(0.9, I);
+  lo.forEach((c, k) => assert.ok(Math.abs(c - (I[k] * (1 - GLASS_VIEW.rmax) + e[k] * GLASS_VIEW.rmax)) < 1e-9));
   // The GLSL carries the same constants.
-  assert.match(GLASS_VIEW_GLSL, new RegExp(`\\(${GLASS_VIEW.f0} \\+ ${1 - GLASS_VIEW.f0} \\* pow\\(1\\.0 - nv, 5\\.0\\)\\) \\* ${GLASS_VIEW.gain}`));
-  for (const c of GLASS_VIEW_INTERIOR_LINEAR) assert.ok(GLASS_VIEW_GLSL.includes(String(+c.toFixed(6))));
+  assert.match(GLASS_VIEW_GLSL, new RegExp(`\\(${GLASS_VIEW.f0} \\+ ${1 - GLASS_VIEW.f0} \\* pow\\(1\\.0 - nv, 5\\.0\\)\\) \\* ${GLASS_VIEW.gain}, ${GLASS_VIEW.rmax}\\)`));
+  for (const c of [...GLASS_VIEW_INTERIOR_LINEAR, ...GLASS_VIEW_CURTAIN_LINEAR]) assert.ok(GLASS_VIEW_GLSL.includes(String(+c.toFixed(6))));
   assert.ok(GLASS_ENV_LINEAR.zenith && GLASS_REFLECT.skyline > 0);
 });

@@ -498,8 +498,26 @@ const GLASS_VIEW_SLOT_SHARE = /* glsl */ `
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`;
 const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
 cityC /= max(1.0 - cityGlassK, 1e-4);`;
+/**
+ * The window's identity for its interior (dark room or curtain): the world position of its centre, from the pixel's
+ * position and the screen derivatives of position and facade uv (chunk quads restart their uv, so the uv alone repeats
+ * per storey type), quantised to 0.7 m. A slot mesh's pane has no window table: one interior, hash 0.5.
+ */
 const GLASS_VIEW_EMISSIVE = /* glsl */ `
-if (cityGlassK > 0.0) totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId) * cityGlassK;`;
+if (cityGlassK > 0.0) {
+  float cityGlassId = 0.5;
+#ifndef CITY_SLOT
+  vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
+  vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
+  float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
+  if (abs(cityDet) > 1e-12) {
+    vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;
+    vec3 cityC0 = cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
+    cityGlassId = cityGlassHash(floor((vec4(cityC0 - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz / 0.7));
+  }
+#endif
+  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId) * cityGlassK;
+}`;
 const dbg = (i: number) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map(c => (c / 255).toFixed(1)).join(', ')}, 1.0)`;
 /**
  * Step 1's paint (CITY_GLASS_DEBUG, `?glassDebug=1`, temporary): each glass path a flat colour (GLASS_DEBUG_CLASSES).
@@ -696,7 +714,7 @@ const FRAGMENT_DECLS = fragmentDecls(WINDOW_SDF_GLSL);
 const GLASS_VIEW_FRAGMENT_DECLS = /* glsl */ `
 uniform highp float slotBase;
 float cityGlassK = 0.0;
-float cityGlassId = 0.5;
+vec2 cityGlassOff = vec2(0.0);
 ${GLASS_VIEW_GLSL}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 

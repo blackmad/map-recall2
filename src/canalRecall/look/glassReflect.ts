@@ -170,11 +170,16 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
  *
  *   v = to the eye, n = the wall's normal (world, east/north/up), r = reflect(-v, n)
  *   F        = f0 + (1 - f0)(1 - n.v)^5                     f0 0.06 (clear float glass)
- *   R        = min(F gain, 1)                                gain stands in for the sky's dynamic range over a room
- *   interior = I0 (1 + spread (2 hash - 1))                  hash constant over one window (bay, storey, window index)
+ *   R        = min(F gain, rmax)                             gain stands in for the sky's dynamic range over a room;
+ *                                                            rmax < 1 because a recessed pane is never seen as a full
+ *                                                            mirror (lane measurement: at rmax 1 the near row's panes
+ *                                                            mirrored the sky and the glass mean rose 35 % at brederode-25)
+ *   interior = I0 (1 + spread (2 h' - 1)), h' = fract(7.13 hash); a share `curtains` of windows (hash < curtains)
+ *              draws a pale net curtain C (1 + spread (2 h' - 1)) instead of the dark room (the Brederodestraat
+ *              panorama: dark panes and white net curtains side by side). hash is constant over one window.
  *   glass    = interior (1 - R) + env(r) R                   env = cityGlassEnv, the landmark glass's sky/row/street
  *
- * Seen square-on a window mirrors about f0 x gain of its view; at a glancing angle it is a mirror. A rider's eye sees a
+ * Seen square-on a window mirrors about f0 x gain of its view; at a glancing angle up to rmax. A rider's eye sees a
  * ground-floor window reflect the row opposite (dark) and an upper window the sky. No texture sample, no uniform:
  * arithmetic only. Tagged reflective glass (`reflect`) and measured glass (the glassTint layer) are unchanged.
  */
@@ -212,22 +217,32 @@ export const GLASS_DEBUG_CLASSES = [
 ] as const;
 
 /**
- * The view's constants. interior: a dark warm neutral at sRGB luma 0.18 (#322d29); gain and the interior level are
- * tuned so the mean glass luma over the glass pixels at the pinned Brederodestraat poses stays within 10 % of the
- * measured rule's (lane hand-back).
+ * The view's constants. interior: a dark warm neutral at sRGB luma 0.18 (#322d29); curtain: an off-white net curtain
+ * seen through glass, on `curtains` of the windows. gain, the levels and the curtain share are tuned so the mean glass
+ * luma over the glass pixels at the pinned Brederodestraat poses stays within 10 % of today's (lane hand-back).
  */
 export const GLASS_VIEW = {
   f0: 0.06,
-  gain: 3.5,
-  interior: '#322d29',
-  spread: 0.15,
+  gain: 2.2,
+  rmax: 0.26,
+  interior: '#2c2824',
+  curtain: '#9c978d',
+  curtains: 0.2,
+  spread: 0.2,
 } as const;
 export const GLASS_VIEW_INTERIOR_LINEAR = linHex(GLASS_VIEW.interior);
+export const GLASS_VIEW_CURTAIN_LINEAR = linHex(GLASS_VIEW.curtain);
+const fract = (x: number) => x - Math.floor(x);
+/** The interior a window with hash `hash` shows (linear): a dark room or a pale curtain, +-spread. */
+export function glassViewInteriorInto(hash: number, out: number[], P: typeof GLASS_VIEW = GLASS_VIEW): void {
+  const k = 1 + P.spread * (2 * fract(hash * 7.13) - 1), c = linHex(hash < P.curtains ? P.curtain : P.interior);
+  for (let i = 0; i < 3; i++) out[i] = c[i] * k;
+}
 
 /** The view's reflectance R = min(F gain, 1) for n.v = `nv`. */
-export const glassViewR = (nv: number, P: { f0: number; gain: number } = GLASS_VIEW): number => {
+export const glassViewR = (nv: number, P: { f0: number; gain: number; rmax: number } = GLASS_VIEW): number => {
   const c = Math.max(0, Math.min(1, nv));
-  return Math.min((P.f0 + (1 - P.f0) * (1 - c) ** 5) * P.gain, 1);
+  return Math.min((P.f0 + (1 - P.f0) * (1 - c) ** 5) * P.gain, P.rmax);
 };
 
 /** TS twin of `cityGlassView`: linear radiance of ordinary glass for n (unit, world), v (unit, toward the eye), hash 0..1. */
@@ -235,8 +250,9 @@ export function glassViewInto(n: readonly number[], v: readonly number[], hash: 
   const nv = Math.max(0, Math.min(1, n[0] * v[0] + n[1] * v[1] + n[2] * v[2]));
   const env = [0, 0, 0];
   glassEnvInto(2 * nv * n[0] - v[0], 2 * nv * n[1] - v[1], 2 * nv * n[2] - v[2], env);
-  const R = glassViewR(nv, P), k = 1 + P.spread * (2 * hash - 1), I = P === GLASS_VIEW ? GLASS_VIEW_INTERIOR_LINEAR : linHex(P.interior);
-  for (let c = 0; c < 3; c++) out[c] = I[c] * k * (1 - R) + env[c] * R;
+  const R = glassViewR(nv, P), I = [0, 0, 0];
+  glassViewInteriorInto(hash, I, P);
+  for (let c = 0; c < 3; c++) out[c] = I[c] * (1 - R) + env[c] * R;
 }
 
 /**
@@ -248,7 +264,7 @@ ${GLASS_ENV_GLSL}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash) {
   float nv = clamp(dot(n, v), 0.0, 1.0);
-  float R = min((${f(GLASS_VIEW.f0)} + ${f(1 - GLASS_VIEW.f0)} * pow(1.0 - nv, 5.0)) * ${f(GLASS_VIEW.gain)}, 1.0);
-  vec3 interior = ${v3(GLASS_VIEW_INTERIOR_LINEAR)} * (1.0 + ${f(GLASS_VIEW.spread)} * (2.0 * hash - 1.0));
+  float R = min((${f(GLASS_VIEW.f0)} + ${f(1 - GLASS_VIEW.f0)} * pow(1.0 - nv, 5.0)) * ${f(GLASS_VIEW.gain)}, ${f(GLASS_VIEW.rmax)});
+  vec3 interior = (hash < ${f(GLASS_VIEW.curtains)} ? ${v3(GLASS_VIEW_CURTAIN_LINEAR)} : ${v3(GLASS_VIEW_INTERIOR_LINEAR)}) * (1.0 + ${f(GLASS_VIEW.spread)} * (2.0 * fract(hash * 7.13) - 1.0));
   return mix(interior, cityGlassEnv(2.0 * nv * n - v), R);
 }`;
