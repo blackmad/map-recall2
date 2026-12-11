@@ -62,6 +62,17 @@ working behavior, and leave it easier for the next session to continue.
   e2e exercises this checkout, not someone else's.
 - `npm run check:canal` is the aggregate pre-integration gate for typed checks,
   named driving/reachability regressions, and the production Storybook build.
+- Neither lint nor the gate repeats work it has already done (`scripts/gate/`).
+  `npm run lint` skips the type-check when this exact tree was checked green
+  before, in any worktree; `npm run check:canal` skips a unit while everything
+  it read is unchanged. `--no-cache` forces a full run of either, and
+  `npm run check:canal -- --explain=<unit>` says why a unit would run. CI runs
+  everything uncached. If a skip looks wrong, add the script to `NO_CACHE` in
+  `scripts/check-canal/steps.ts` and say so in the hand-back.
+- Call `npm run lint`, never `tsc --noEmit` directly: only the script remembers.
+- `npm run gate:report` lists recent gate runs, lint hits, the units that cannot
+  be cached and who holds the machine's slots (`CANAL_SLOTS`, shared by every
+  gate and type-check on the machine).
 - Use Storybook for deterministic visual states that are expensive to reach by
   driving. `npm run storybook` serves the workbench and
   `npm run build-storybook` verifies it compiles. Add desktop and mobile states

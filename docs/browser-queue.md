@@ -143,6 +143,24 @@ for f in batch/*.json; do scripts/ride-watch/wait-for-ride.sh; claude -p "…" <
 Tests: `node --import tsx --test scripts/ride-watch/rideWatch.test.ts` (riding decision, hold steps, log format, interval
 coverage, the AppleScript URL matcher on given URLs) and the queue's `ridewait ridestale ridekill rideshared` cases. The hook and `house:frames` take `CANAL_PW` (the wrapper path).
 
+## Machine slots for gates and type-checks (2026-12-11)
+
+The browser queue limits browsers. Everything else heavy that the gate and lint start goes through a second, wider
+pool, `scripts/gate/slotPool.ts`:
+
+- **What takes a slot.** Each running unit of `npm run check:canal` (a wide unit takes as many as it has shard
+  processes) and each real `tsc` that `npm run lint` starts. A unit the result cache answers and a lint that finds
+  its tree already green take none.
+- **Size.** `CANAL_SLOTS`, default cores − 2 (12 on the 14-core Mac). `CANAL_SLOTS=0` turns the pool off; CI has none.
+- **How.** A slot is a directory `.cache/gate/slots/slot-<i>`, taken with `mkdir`. `.cache` is linked into every
+  worktree, so all of them see the same pool. The `owner` file names the holder's pid. A slot whose holder is dead,
+  or held for more than two hours, is reclaimed by the next taker.
+- **Waiting.** A gate with nothing to run prints who holds the slots once a minute. Lint waits ten minutes at most,
+  then runs anyway, so a commit hook never hangs on the pool.
+- **Seeing it.** `npm run gate:report` ends with the holders. Tests: `node --test scripts/gate/slotPool.test.ts`.
+
+Other heavy commands (world compiles, manual landmark rebuilds, capture campaigns) do not take slots yet.
+
 ## Installing (the integrator)
 
 Never edit `/tmp/canal-pw.sh` or the hook in place. A running bash reads its script lazily, so an in-place edit

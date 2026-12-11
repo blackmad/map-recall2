@@ -30,7 +30,7 @@
  *        [-- --cache=verify]    run every unit and fail if one the cache would have skipped does not pass
  *        [-- --cache=off]       no tracer, no cache: the runner as it was before 2026-12-11
  *        [-- --explain=<text>]  for the units whose name contains <text>: would it be skipped, and if not, why
- * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2), PW_PORT (else a free port is picked),
+ * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2; every core on CI), PW_PORT (else a free port is picked),
  *        CANAL_SLOTS (the machine's pool, scripts/gate/slotPool.ts: every gate and type-check on this machine shares
  *        it, so two gates run as fast as the machine allows, not twice as wide; default cores − 2, 0 for none).
  */
@@ -47,7 +47,8 @@ import { SlotPool, poolSize } from './gate/slotPool.ts';
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
 const parts = (argument('part')?.split(',') ?? PARTS) as Part[];
 for (const part of parts) if (!PARTS.includes(part)) throw new Error(`--part=${part}: one of ${PARTS.join(', ')}`);
-const jobs = Math.max(1, Number(argument('jobs') || process.env.CHECK_CANAL_JOBS || Math.max(2, Math.round(availableParallelism() * 0.75))));
+// A slot is one busy process now, so CI (a runner to itself) takes every core; the Mac keeps a quarter for people.
+const jobs = Math.max(1, Number(argument('jobs') || process.env.CHECK_CANAL_JOBS || (process.env.CI ? availableParallelism() : Math.max(2, Math.round(availableParallelism() * 0.75)))));
 /** The machine's slots, shared with every other gate and type-check on it (scripts/gate/slotPool.ts). */
 const machine = poolSize();
 const pool = machine > 0 ? new SlotPool(join('.cache', 'gate', 'slots'), machine) : undefined;
