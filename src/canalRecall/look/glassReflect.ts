@@ -187,6 +187,25 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
 export const GLASS_VIEW_PARAM = 'glassView';
 
 /** Off by default in the lane; `?glassView=1`, `window.__canalRecallGlassView = true` or GLASS_VIEW=1 turns it on. */
+/**
+ * `?glassCost=1` (debug, measuring only; never on in the shipped path): materials the glass view applies to read the
+ * flag when they compile, and `window.__canalGlassCost.set(on)` flips `__canalRecallGlassView` and recompiles them in a
+ * held page, so off and on are timed on the same world and GPU state (scripts/perf glass cost, lane glass-view).
+ */
+export function glassCostEnabled(search?: string): boolean {
+  try {
+    const q = search ?? (globalThis as any).location?.search;
+    return q !== undefined && new URLSearchParams(q).get('glassCost') === '1';
+  } catch { return false; }
+}
+/** Registers a live material's refresh (one set across every bundle that carries the city look, on the page global). */
+export function glassCostTrack(_material: unknown, refresh: () => void): void {
+  const g = globalThis as any;
+  const set: Set<() => void> = (g.__canalGlassCostRefresh ??= new Set());
+  set.add(refresh);
+  g.__canalGlassCost ??= { set(on: boolean) { g.__canalRecallGlassView = on; for (const r of g.__canalGlassCostRefresh) r(); return g.__canalGlassCostRefresh.size; } };
+}
+
 export function glassViewEnabled(search?: string): boolean {
   try {
     const g = globalThis as any;

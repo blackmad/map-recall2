@@ -58,7 +58,7 @@ import { accentGlsl, packMask } from './maskPacking.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
-import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_GLSL, glassDebugEnabled, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
+import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_GLSL, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 
 // ---------------------------------------------------------------------------
@@ -949,6 +949,10 @@ export const CITY_LOOK_SHARED = 'recipeLookShared';
  * attribute); slot meshes use their normals.
  */
 export function createCityLookMaterial(THREE: any, variant: CityVariant, uniforms: CityLookUniforms): any {
+  // `?glassCost=1` (debug, measuring only): a material the glass view applies to reads the flag when it compiles, so
+  // glassCostSet flips it in a held page (look/glassReflect.ts glassCostEnabled). Off, `now()` is the variant as given.
+  const costLive = !!variant.lit && variant.glassView === undefined && glassViewApplies(variant) && glassCostEnabled();
+  const now = (): CityVariant => (costLive ? { ...variant, glassView: glassViewEnabled() } : variant);
   const defines = variantDefines(variant);
   const side = variant.side ?? THREE.FrontSide;
   let material: any;
@@ -964,9 +968,10 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
     const own = records ? { ...cityVariantUniforms(variant), ...createFacadeRecordUniforms() } : cityVariantUniforms(variant);
     if (records) recordUniforms = own as unknown as FacadeRecordUniforms;
     const vDecls = records ? RECORD_VERTEX_DECLS : VERTEX_DECLS, vBody = records ? RECORD_VERTEX_BODY : VERTEX_BODY;
-    const reflect = reflectOn(variant), view = glassViewText(variant), debug = glassDebugOn(variant);
-    const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? GLASS_VIEW_FRAGMENT_DECLS : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : ''), fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
+    const fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
     material.onBeforeCompile = (shader: any) => {
+      const v = now(), reflect = reflectOn(v), view = glassViewText(v), debug = glassDebugOn(v);
+      const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? GLASS_VIEW_FRAGMENT_DECLS : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
       for (const key of Object.keys(uniforms) as (keyof CityLookUniforms)[]) shader.uniforms[key] = uniforms[key];
       Object.assign(shader.uniforms, own);
       shader.vertexShader = shader.vertexShader
@@ -1002,7 +1007,11 @@ else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLum
       if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);
     };
     const programKey = cityProgramKey(variant);
-    material.customProgramCacheKey = () => programKey;
+    material.customProgramCacheKey = costLive ? () => cityProgramKey(now()) : () => programKey;
+    if (costLive) glassCostTrack(material, () => {
+      // In place: clones share this defines object (fadeClone, facadeRecordClone); the caller bumps every material.
+      delete material.defines.CITY_GLASS_VIEW; Object.assign(material.defines, variantDefines(now())); material.needsUpdate = true;
+    });
     // ThreeBuildings reads and writes these like a ShaderMaterial's uniforms.
     material.uniforms = uniforms;
   }

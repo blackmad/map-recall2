@@ -173,3 +173,35 @@ test('the view (TS twin of cityGlassView): three states, covered panes of three 
   for (const k of ['ramp', 'tilt', 'coveredGround', 'coveredUpper', 'dark', 'reflMin', 'reflVar', 'netCover', 'hemBar', 'hemShadow', 'skyBlend', 'rowLo', 'rowAmp'] as const) assert.ok(GLASS_VIEW_GLSL.includes(Number.isInteger(GLASS_VIEW[k]) ? (GLASS_VIEW[k] as number).toFixed(1) : String(GLASS_VIEW[k])), k);
   assert.ok(GLASS_ENV_LINEAR.zenith && GLASS_REFLECT.skyline > 0);
 });
+
+test('?glassCost=1 (debug): one material flips between the off and on programs in a held page, and matches each', () => {
+  const g = globalThis as any, loc = g.location;
+  const v: CityVariant = { lit: true, kind: 'chunk', windows: true };
+  const off = withFlag(false, () => describe(v)), on = withFlag(true, () => describe(v));
+  try {
+    g.location = { search: '?glassCost=1' };
+    withFlag(false, () => {
+      const m = createCityLookMaterial(THREE, v, createCityUniforms(THREE));
+      const same = (want: typeof off) => {
+        const s = compiled(m);
+        assert.equal(m.customProgramCacheKey(), want.key); assert.deepEqual(m.defines, JSON.parse(want.defines), "the same defines (order aside)"); assert.equal(s.fragmentShader, want.fs);
+      };
+      same(off);
+      const v0 = m.version;
+      assert.ok(g.__canalGlassCost.set(true) >= 1);
+      assert.ok(m.version > v0, 'the material is marked for a recompile');
+      same(on);
+      g.__canalGlassCost.set(false);
+      same(off);
+    });
+  } finally {
+    if (loc === undefined) delete g.location; else g.location = loc;
+    g.__canalGlassCostRefresh?.clear();
+  }
+  // Without ?glassCost the material is fixed at creation (the shipped path).
+  withFlag(false, () => {
+    const m = createCityLookMaterial(THREE, v, createCityUniforms(THREE));
+    g.__canalRecallGlassView = true;
+    assert.equal(m.customProgramCacheKey(), off.key);
+  });
+});
