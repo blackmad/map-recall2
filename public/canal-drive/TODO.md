@@ -40,8 +40,14 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   generic houses (`?contactShade`, `lane/contact-shade-20261211`); window proportion, trim weight and
   brick tone on generic 1860–1914 fronts (`?c19Windows`, `?brickTone`, `lane/c19-windows-20261211`,
   added after the baseline read).
+- **Next, real openings on generic houses (David, 2026-12-11: "are we doing anything to give flat generic
+  houses some 3d structure?"):** cut window and door openings into the generic wall (reveal faces, the
+  window on a quad set back 10–12 cm, doors and shared entrances 30–60 cm), near the rider only, behind
+  `?wallOpenings`. It reuses the contact-shade lane's wall grid and follows that lane on the same files;
+  step 1 is the triangle cost at the pinned poses. It replaces the shader-only reveal of the plan (B4),
+  which an earlier test put at the blind judge's noise floor.
 - **Next:** run design (`?runDesign`: crown, window style and storey scale drawn once per run), after
-  contact shade because it edits the same files; shader window reveal; kit windows recessed with the
+  contact shade because it edits the same files; kit windows recessed with the
   kit contact-shade bake (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on
   David's approval).
 - **Dropped at these poses, with the measurement:** the shadow-strength strip. Shadows are drawn (tier
