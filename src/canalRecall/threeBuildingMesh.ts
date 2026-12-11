@@ -48,7 +48,8 @@ import type { RetailTemplate } from './retailTemplates.js';
 import type { GoodsKind } from './retailGoods.js';
 import { spanOnRun } from './shopSpan.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
-import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT } from './retailFront.js';
+import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, type RetailFrontInput } from './retailFront.js';
+import { cellGlassSpans, cellGlassZ, shopCellRoomsOn } from './shopCellRooms.js';
 import { cornerFitOn } from './feedbackLateFlags.js';
 import { extrasGridOn, noEmptyBoardOn } from './shopFixFlags.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
@@ -64,7 +65,7 @@ import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
 import { cornerWall, retailFrontCandidates, retailPointDistM, shutsGround, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
-import { puiInteriorUv } from './retailTemplates.js';
+import { puiInteriorUv, PUI } from './retailTemplates.js';
 import { SHOP_KINDS } from './bayTextures.js';
 import { wordRuns } from './blockLetters.js';
 import { signatureQuads, signatureWall } from './shopSignature.js';
@@ -1464,9 +1465,33 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const groundShut = (e: Edge) => !!shared.get(`${edgeKey(e.x1, e.y1)}>${edgeKey(e.x0, e.y0)}`)?.some(o => shutsGround(o, b.minHeightM));
       return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM, nearRoomsOn() ? (mode === 'rooms' ? 'rooms' : 'walls') : undefined);
     })() : null;
+    // Lane shop-interiors-20261211 (shopCellRooms.ts, `?shopCellRooms=0` off; note 816c73b2, HEMA Kinkerstraat 313): the
+    // store's painted shop cells on its street walls beyond the template front take the store's pui colour (frame), and
+    // each whole pane is cut out of the wall: plain dark glass in the walls chunk (a pane range), a room in the rooms chunk.
+    const cellTris: SignTri[] = [], cellCuts: Array<{ e: Edge; cut: WallCut }> = [];
+    if (retail?.tris.length && shopCellRoomsOn() && shop3dInteriorsOn() && b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '')) {
+      const f = b.retailFront!, ground = b.layers.ground;
+      const input: RetailFrontInput = { template: f.template, seed: b.id, ...(f.word ? { word: f.word } : {}), ...(f.chain ? { chain: f.chain } : {}), ...(f.brand ? { brand: f.brand } : {}), ...(f.paint ? { paint: f.paint } : {}), ...(f.board ? { board: f.board } : {}), ...(f.frameHex ? { frameHex: f.frameHex } : {}), ...(nearRoomsOn() ? { roomTier: mode === 'rooms' ? 'rooms' as const : 'walls' as const } : {}) };
+      const frameRgb = parseHex(storeCellLook(input).frame);
+      let cell = 0;
+      for (const q of quads) {
+        if (q.kind !== 'ground' || q.layer !== ground || q.e.hole || !doorAllowed.has(q.e) || hiddenByNeighbour(q.e, b)) continue;
+        // The band stays the run's (runAccentHex: the store's board on a shop-sized run, the plain dark pui on a block's).
+        q.tint = [frameRgb[0], frameRgb[1], frameRgb[2], q.tint[3]];
+        const taken = [...(retail.cut?.e === q.e ? [retail.cut.cut] : []), ...(retail.cuts?.filter(c => c.e === q.e).map(c => c.cut) ?? [])];
+        const spans = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05));
+        if (!spans.length) continue;
+        const [gz0, gz1] = cellGlassZ(q.z0, q.z1, PUI.riser, PUI.glassTop);
+        const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };
+        for (const [a0, a1] of spans) {
+          cellCuts.push({ e: q.e, cut: { a0: a0 / q.e.len, a1: a1 / q.e.len, z0: gz0, z1: gz1, other: `${b.id}:cell-glass${cell}` } });
+          cellTris.push(...shopCellFillTris(input, fr, a0, a1, q.z0, gz0, gz1, cell++));
+        }
+      }
+    }
     // The front's cuts on this edge: the door's recess (`cut`) and the ground floor's or the shop rooms' (`cuts`), together.
     const cutsFor = (e: Edge): readonly WallCut[] => {
-      const own = [...(retail?.cut?.e === e ? [retail.cut.cut] : []), ...(retail?.cuts?.filter(c => c.e === e).map(c => c.cut) ?? [])];
+      const own = [...(retail?.cut?.e === e ? [retail.cut.cut] : []), ...(retail?.cuts?.filter(c => c.e === e).map(c => c.cut) ?? []), ...cellCuts.filter(c => c.e === e).map(c => c.cut)];
       return own.length ? [...(wallCuts.get(e) ?? []), ...own] : wallCuts.get(e) ?? [];
     };
     // Clip conflicting wall rectangles while retaining their original UV grid.
@@ -1490,7 +1515,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const signExposed = walled && b.signature && b.lid ? edges.filter(e => !e.hole && !hiddenByNeighbour(e, b)) : [];
     const sign: SignTri[] = [...frontageTriangles,...(walled && b.signature && b.lid ? signatureTris(b.signature, signExposed.filter(e => doorAllowed.has(e)), signExposed, edges, b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin) : [])];
     // A chain supermarket's fascia goes on a street wall (else any exposed wall) nearest its point.
-    if (retail) sign.push(...retail.tris);
+    if (retail) sign.push(...retail.tris, ...cellTris);
     else if (walled && b.chain && b.lid) {
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
       const street = exposed.filter(e => doorAllowed.has(e));
