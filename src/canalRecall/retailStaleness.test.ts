@@ -152,8 +152,12 @@ test('successorWord keeps a name whole up to 18 letters (4c8f913e Jan Pieter IJs
   assert.equal(successorWord("Coffeeshop Cheech & Chong's"), 'CHEECH CHONGS');
   assert.equal(successorWord('Stacks Deli'), 'STACKS DELI');
   assert.equal(successorWord("It's a Pleasure (partly read)"), 'ITS A PLEASURE');
-  const long = successorWord('Gebrouwen door Vrouwen BAR');
-  assert.ok(long.length <= 14 && long.startsWith('GEBROUWEN'));
+  assert.equal(successorWord('Gebrouwen door Vrouwen BAR'), 'GEBROUWEN DOOR');
+  // successor spot-check 2026-12-11: no word is cut mid-way, trade words go first.
+  assert.equal(successorWord('Bierproeflokaal In de Wildeman'), 'WILDEMAN');
+  assert.equal(successorWord('Maru Japanse Kitchen & Bar'), 'MARU');
+  assert.equal(successorWord("L'antica Da Michele"), 'ANTICA DA MICHELE');
+  assert.equal(successorWord('Café Restaurant Amice'), 'RESTAURANT AMICE');
 });
 
 test('a panorama read naming another business is the successor; the coffeeshop register types a "coffee shop" (9d0e94b4)', () => {
@@ -197,4 +201,40 @@ test('withoutStaleLabels is the same array with the flag off', async () => {
     g.__canalRecallShopStale = true;
     assert.deepEqual(withoutStaleLabels(pois).map(p => p.text), ['Mook pancakes']);
   } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});
+
+test('boardWord: a fixed-word look (GELATO) letters a successor\'s own word only when asked (4c8f913e)', async () => {
+  const { boardWord, TEMPLATE_LOOKS } = await import('./retailTemplates.js');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'JAN PIETER IJSJE'), 'GELATO');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'JAN PIETER IJSJE', true), 'JAN PIETER IJSJE');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, undefined, true), 'GELATO');
+  assert.equal(boardWord(TEMPLATE_LOOKS.coffeeshop, 'CHEECH CHONGS'), 'CHEECH CHONGS');
+});
+
+test('the decorator marks a successor row ownWord only with the flag on', async () => {
+  const { setShopTemplates, decorateShopTemplate } = await import('./shopfronts.js');
+  const id = 'NL.IMBAG.Pand.0363100012161535';
+  setShopTemplates({ version: 1, templates: ['boutique'], buildings: { [id]: [0, 4.864167, 52.362715] }, stale: { [id]: ['gelato', 4.864167, 52.362715, 'JAN PIETER IJSJE'] } } as any);
+  const f = { type: 'Feature', geometry: null, properties: { id } } as any;
+  const g = globalThis as { __canalRecallShopStale?: boolean };
+  try {
+    g.__canalRecallShopStale = false;
+    assert.equal(decorateShopTemplate(f).properties.shopOwnWord, undefined);
+    g.__canalRecallShopStale = true;
+    const p = decorateShopTemplate(f).properties;
+    assert.equal(p.shopOwnWord, 1);
+    assert.deepEqual(p.shopTemplate, ['gelato', 4.864167, 52.362715, 'JAN PIETER IJSJE']);
+  } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});
+
+test('successor spot-check 2026-12-11: 18 and 18A are two fronts; an old licence is the old operator; FSQ types a licence', () => {
+  // Property Of... (Utrechtsestraat 18A) is still there; Pita Queen is at 18.
+  const pita: Evidence = { source: 'horeca', id: 'h', name: 'Pita Queen', d: 6, addr: 'Utrechtsestraat 18 Amsterdam', date: '2024-02-01', end: '2027-02-01', status: 'Verleend', front: true, tags: { amenity: 'cafe', name: 'Pita Queen' } };
+  assert.notEqual(scoreStaleness({ name: 'Property Of...', street: 'Utrechtsestraat', housenumber: '18A', near: [pita] }, TODAY).verdict, 'stale');
+  const bb = scoreStaleness({ name: 'Bar Bitterbal', street: 'Utrechtsestraat', housenumber: '18', near: [pita, { source: 'fsq', id: 'f', name: 'Pita Queen', d: 4, date: '2025-11-01', front: true, tags: { amenity: 'fast_food', name: 'Pita Queen' } }] }, TODAY);
+  assert.equal(bb.successor?.name, 'Pita Queen');
+  assert.equal(bb.successor?.tags?.amenity, 'fast_food');
+  // Café 't Helletje: its operator's 2009 licence is not a successor.
+  const old: Evidence = { source: 'horeca', id: 'o', name: 'Pieter Kors Cafébedrijf', d: 3, addr: 'Stationsweg 13 Weesp', date: '2009-12-28', status: 'Verleend', front: true, tags: { amenity: 'bar', name: 'Pieter Kors Cafébedrijf' } };
+  assert.ok(!scoreStaleness({ name: "Café 't Helletje", street: 'Stationsweg', housenumber: '13', near: [old] }, TODAY).signals.some(g => g.kind === 'superseded'));
 });

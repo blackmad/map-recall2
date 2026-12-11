@@ -384,6 +384,14 @@ export const ownWords = (all: string[]): string[] => { const own = all.filter(w 
 /** The fascia text for a staged word: drops a trade word when the own name is also staged. A row staged before round 3b
  *  that kept only the trade ('BAKKERIJ' for Bakkerij Verhagen, the name cut at 14 chars) needs a re-stage to recover it. */
 export const signText = (word: string): string => ownWords(word.split(/\s+/).filter(Boolean)).join(' ');
+/**
+ * The board's lettering: a 'name' look letters the row's word, any other look its fixed word (GELATO). `ownWord` (a stale
+ * row's successor under `?shopStale=1`, shopfronts.ts) letters the row's own word on a fixed-word look too, so Jan
+ * Pieter IJsje reads as itself rather than GELATO; without a word the fixed word stays.
+ */
+export function boardWord(look: TemplateLook, word: string | undefined, ownWord?: boolean): string | undefined {
+  return look.word === 'name' || (ownWord && word) ? (word ? signText(word) : word) : look.word;
+}
 /** The lettering for a POI's name on a fascia: the block-letter alphabet's characters only (A-Z, 0-9, space), accents
  *  folded, generic words ("Coffeeshop", "Café") dropped, at most 14 characters; '' when nothing is left. */
 export function signWord(name: string): string {

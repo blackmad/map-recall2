@@ -94,9 +94,11 @@ export function parseGroundAddress(street: string | undefined | null, housenumbe
   return { street: streetNorm(st), nr: Number(m[1]), letter: (m[2] ?? '').toUpperCase(), upper };
 }
 /** Same ground-floor address: same street and number; a letter both state must agree. */
-export function sameGroundAddress(a: GroundAddress | null, b: GroundAddress | null): boolean {
+export function sameGroundAddress(a: GroundAddress | null, b: GroundAddress | null, strictLetter = false): boolean {
   if (!a || !b || a.street !== b.street || a.nr !== b.nr) return false;
-  return !a.letter || !b.letter || a.letter === b.letter;
+  // Strict (another business's claim on this front): 18 and 18A are two units (Pita Queen at Utrechtsestraat 18 is not
+  // the successor of Property Of... at 18A; In de Wildeman at Kolksteeg 3B is not the shop at 3).
+  return strictLetter ? a.letter === b.letter : !a.letter || !b.letter || a.letter === b.letter;
 }
 
 // Trade words that say what a business is: two names sharing only these are not one business.
@@ -130,14 +132,21 @@ export function looseSameName(a: string, b: string): boolean {
 export const SUCCESSOR_WORD_MAX = 18;
 /**
  * The board word for a successor (only the `stale` map, so `?shopStale=1`; signWord's own output is unchanged): the
- * whole name when it fits SUCCESSOR_WORD_MAX, else signWord's cut. A possessive 's joins its word (CHEECH CHONGS), a
- * branch number goes ("2e"), and so do the words signWord drops (COFFEESHOP, CAFE, BV, ...).
+ * whole name when it fits SUCCESSOR_WORD_MAX, else its own (non-trade) words, whole words only. A possessive 's joins
+ * its word (CHEECH CHONGS), an elided l' goes (ANTICA DA MICHELE), a branch number ("2e") and filler words go.
  */
+const WORD_STOP = /^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET|IN|EN|VAN|AND|\d+E)$/;
+// Trade words a long name sheds first (the board letters the business, not what it is).
+const WORD_TRADE = new Set(['RESTAURANT', 'RISTORANTE', 'KITCHEN', 'KEUKEN', 'BAR', 'GRILL', 'BISTRO', 'BRASSERIE', 'PIZZERIA', 'SNACKBAR', 'CAFETARIA', 'PROEFLOKAAL', 'BIERPROEFLOKAAL', 'BURGERHOUSE', 'JAPANSE', 'JAPANESE', 'SUSHI', 'TRATTORIA', 'LUNCHROOM', 'ESPRESSO']);
 export function successorWord(name: string): string {
-  const clean = name.replace(/['’]s\b/gi, 's').replace(/\s+\d+e$/i, '').replace(/\s*\(.*\)\s*$/, '');
-  const whole = clean.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ')
-    .split(/\s+/).filter(w => w && !/^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET|\d+E)$/.test(w)).join(' ');
-  return whole && whole.length <= SUCCESSOR_WORD_MAX ? whole : signWord(clean);
+  const clean = name.replace(/['’]s\b/gi, 's').replace(/\s+\d+e$/i, '').replace(/\s*\(.*\)\s*$/, '').replace(/\b[ldLD]['’](?=\w)/g, '');
+  const words = clean.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ').split(/\s+/).filter(w => w && !WORD_STOP.test(w));
+  if (words.join(' ').length <= SUCCESSOR_WORD_MAX) return words.join(' ');
+  // Too long: the business's own words, whole words only up to the limit (BIERPROEFLOKAAL IN DE WILDEMAN -> WILDEMAN).
+  const own = words.filter(w => !WORD_TRADE.has(w)), use = own.length ? own : words;
+  let out = '';
+  for (const w of use) { const next = out ? `${out} ${w}` : w; if (next.length > SUCCESSOR_WORD_MAX) break; out = next; }
+  return out || (use[0] ?? '').slice(0, SUCCESSOR_WORD_MAX);
 }
 
 const newest = (...ds: Array<string | null | undefined>) => ds.filter((d): d is string => !!d).sort().pop();
@@ -186,9 +195,10 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   let successor: Evidence | undefined;
   if (own && !own.upper) {
     const rivals = row.near.filter(e => e.d <= ADDRESS_M && e.front !== false && e.source !== 'fsqClosed' && e.source !== 'read' && !looseSameName(row.name, e.name))
-      .filter(e => { const a = e.addr ? parseGroundAddress(e.addr) : null; return !!a && !a.upper && sameGroundAddress(own, a); })
+      .filter(e => { const a = e.addr ? parseGroundAddress(e.addr) : null; return !!a && !a.upper && sameGroundAddress(own, a, true); })
       .filter(e => e.source === 'fsq' ? !!e.date && e.date >= FRESH_FROM && (!confirmedOn || e.date > confirmedOn)
-        : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today) && !!e.date && (!confirmedOn || e.date > confirmedOn)
+        // A licence granted before OLD_BEFORE with no end is the old operator's (Pieter Kors Cafébedrijf, 2009, is 't Helletje's).
+        : e.source === 'horeca' ? /^(Deels )?verleend$/i.test(e.status ?? '') && (!e.end || e.end >= today) && !!e.date && e.date >= OLD_BEFORE && (!confirmedOn || e.date > confirmedOn)
           : e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF && !!e.via?.some(v => v !== 'BrightQuery' && v !== 'Overture'));
     // Overture gives the address but no date: a rival it places here that FSQ or the register saw near by after every
     // confirmation (the FSQ record may lack the address) is dated by that sighting.
@@ -216,6 +226,13 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   // A panorama read that names another business with its kind is the best successor there is (it was seen there).
   const readSucc = read && read.status === 'other' && (read.conf ?? 0) >= 0.6 && read.tags && read.name.trim() ? { ...read, name: read.name.replace(/\s*\(.*\)\s*$/, '') } : undefined;
   if (readSucc) successor = readSucc;
+  // A licence says only café / restaurant / bar: the same business in FSQ or Overture says what it serves (Maijard
+  // Smashburgers is licensed as a café; Pita Queen as alcohol-free).
+  if (successor?.source === 'horeca') {
+    // Same name, at this front (Bordello A Parigi, a record shop 40 m off, is not Bordello Aperitivo).
+    const richer = row.near.find(e => (e.source === 'fsq' || e.source === 'overture') && e.tags && e.d <= ADDRESS_M && sameName(e.name, successor!.name));
+    if (richer?.tags) successor = { ...successor, tags: { ...richer.tags, name: successor.name } };
+  }
   // The city's coffeeshop register types a successor its sources call a café or a "coffee shop" (FSQ and Overture use
   // that for espresso bars too): a licensed coffeeshop at its address, or at this row's, is what is there.
   if (successor && successor.tags && successor.tags.shop !== 'cannabis') {
