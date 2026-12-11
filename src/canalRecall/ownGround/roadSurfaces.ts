@@ -32,6 +32,8 @@ import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
 import { ANCILLARY_CLASSES, KERB_LOW_CLASSES, type RoadCell, type RoadClass, type RoadMesh, type RoadSurface } from './roadCells.js';
 import { GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { traceMark, type GroundSource } from './sourceTrace.js';
+import { drapeSealOn } from './drapeSeal.js';
+import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, type EdgeSide } from './zonePlateaus.js';
 import { cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
@@ -172,7 +174,9 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
  * left the Kinkerstraat asphalt 2.3 cm under the land at a quay mouth. A triangle under `minArea` m² splits by
  * `maxEdge` alone. Winding CCW from above, as drapeBisect.
  */
-export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine): void {
+/** drapeSeal.ts: the split points of every polygon a build drapes, and their leaves' emission, run by `flush` after all. */
+export interface DrapeSealCtx { splitAt: Map<string, number>; jobs: (() => void)[] }
+export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine, sealCtx?: DrapeSealCtx): void {
   const max2 = maxEdge * maxEdge, min2 = minEdge * minEdge, area2 = 2 * minArea, gate2 = gateEdge * gateEdge, fine2 = fine ? fine.minEdge * fine.minEdge : Infinity;
   /** deckSideFine: the triangle (its corners or the longest edge's midpoint) touches a deck's lateral blend (0 < w < 1, or a corner on and a corner off). */
   const blend = (x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, mx: number, my: number): boolean => {
@@ -186,6 +190,8 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
   for (let v = 0; v < nv; v++) zs[v] = height(coords[v * 2], coords[v * 2 + 1]);
   const stack: number[] = [];
   const bad = (d: number) => d > tol || -d > floatTol;
+  // drapeSeal.ts (`?drapeSeal=1`): the split points (x,y → z) and the leaves (12 numbers each), sealed after the loop.
+  const seal = !!sealCtx || drapeSealOn(), splitAt = sealCtx ? sealCtx.splitAt : seal ? new Map<string, number>() : null, leaves: number[] = [];
   for (let t = 0; t < tris.length; t += 3) {
     const a = tris[t], b0 = tris[t + 1], c0 = tris[t + 2];
     const cross = (coords[b0 * 2] - coords[a * 2]) * (coords[c0 * 2 + 1] - coords[a * 2 + 1]) - (coords[b0 * 2 + 1] - coords[a * 2 + 1]) * (coords[c0 * 2] - coords[a * 2]);
@@ -212,6 +218,7 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
           || bad(height((x1 + x2 + x3) / 3, (y1 + y2 + y3) / 3) - (z1 + z2 + z3) / 3);
       }
       if (!split || stack.length > 1.2e6) {
+        if (seal) { leaves.push(x1, y1, z1, k1, x2, y2, z2, k2, x3, y3, z3, k3); continue; }
         const i = k1 >= 0 ? (ids[k1] >= 0 ? ids[k1] : (ids[k1] = vertex(m, x1, y1, z1 + lift))) : vertex(m, x1, y1, z1 + lift);
         const j = k2 >= 0 ? (ids[k2] >= 0 ? ids[k2] : (ids[k2] = vertex(m, x2, y2, z2 + lift))) : vertex(m, x2, y2, z2 + lift);
         const k = k3 >= 0 ? (ids[k3] >= 0 ? ids[k3] : (ids[k3] = vertex(m, x3, y3, z3 + lift))) : vertex(m, x3, y3, z3 + lift);
@@ -219,10 +226,45 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
         continue;
       }
       if (Number.isNaN(mz)) mz = height(mx, my);
+      if (splitAt) splitAt.set(`${mx},${my}`, mz);
       if (edge === 1) stack.push(x1, y1, z1, k1, mx, my, mz, -1, x3, y3, z3, k3, mx, my, mz, -1, x2, y2, z2, k2, x3, y3, z3, k3);
       else if (edge === 2) stack.push(x1, y1, z1, k1, x2, y2, z2, k2, mx, my, mz, -1, x1, y1, z1, k1, mx, my, mz, -1, x3, y3, z3, k3);
       else stack.push(x1, y1, z1, k1, x2, y2, z2, k2, mx, my, mz, -1, mx, my, mz, -1, x2, y2, z2, k2, x3, y3, z3, k3);
     }
+  }
+  if (!seal) return;
+  if (sealCtx) sealCtx.jobs.push(() => sealLeaves(m, leaves, ids, lift, splitAt!));
+  else sealLeaves(m, leaves, ids, lift, splitAt!);
+}
+
+/** drapeSeal.ts: draw the leaves, a leaf with split points on its edges as a fan through them. */
+function sealLeaves(m: MeshArrays, leaves: readonly number[], ids: Int32Array, lift: number, splitAt: ReadonlyMap<string, number>): void {
+  const corner = (k: number, x: number, y: number, z: number) => (k >= 0 ? (ids[k] >= 0 ? ids[k] : (ids[k] = vertex(m, x, y, z + lift))) : vertex(m, x, y, z + lift));
+  /** The split points on edge p→q in order (the neighbours' midpoints, recursively). */
+  const onEdge = (px: number, py: number, qx: number, qy: number, out: number[], depth = 0): void => {
+    if (depth > 12) return;
+    const mx = (px + qx) / 2, my = (py + qy) / 2;
+    // A neighbour may have split the edge from either end: (p+q)/2 and (q+p)/2 are the same float.
+    const mz = splitAt.get(`${mx},${my}`);
+    if (mz === undefined) return;
+    onEdge(px, py, mx, my, out, depth + 1);
+    out.push(mx, my, mz);
+    onEdge(mx, my, qx, qy, out, depth + 1);
+  };
+  for (let l = 0; l < leaves.length; l += 12) {
+    const x1 = leaves[l], y1 = leaves[l + 1], z1 = leaves[l + 2], k1 = leaves[l + 3], x2 = leaves[l + 4], y2 = leaves[l + 5], z2 = leaves[l + 6], k2 = leaves[l + 7], x3 = leaves[l + 8], y3 = leaves[l + 9], z3 = leaves[l + 10], k3 = leaves[l + 11];
+    const e12: number[] = [], e23: number[] = [], e31: number[] = [];
+    if (splitAt.size) { onEdge(x1, y1, x2, y2, e12); onEdge(x2, y2, x3, y3, e23); onEdge(x3, y3, x1, y1, e31); }
+    if (!e12.length && !e23.length && !e31.length) { const i = corner(k1, x1, y1, z1), j = corner(k2, x2, y2, z2), k = corner(k3, x3, y3, z3); m.indices.push(i, j, k); continue; }
+    // A fan from the centroid on the leaf's own plane through the corners and the neighbours' split points (CCW kept).
+    const ring: number[] = [corner(k1, x1, y1, z1)];
+    for (let i = 0; i < e12.length; i += 3) ring.push(vertex(m, e12[i], e12[i + 1], e12[i + 2] + lift));
+    ring.push(corner(k2, x2, y2, z2));
+    for (let i = 0; i < e23.length; i += 3) ring.push(vertex(m, e23[i], e23[i + 1], e23[i + 2] + lift));
+    ring.push(corner(k3, x3, y3, z3));
+    for (let i = 0; i < e31.length; i += 3) ring.push(vertex(m, e31[i], e31[i + 1], e31[i + 2] + lift));
+    const c = vertex(m, (x1 + x2 + x3) / 3, (y1 + y2 + y3) / 3, (z1 + z2 + z3) / 3 + lift);
+    for (let i = 0; i < ring.length; i++) m.indices.push(c, ring[i], ring[(i + 1) % ring.length]);
   }
 }
 
@@ -287,6 +329,72 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   private readonly classOver = new Map<number, RoadClass>();
   /** The class polygon `k` is drawn and probed as (the extract's, unless overridden). */
   drawClass(k: number): RoadClass { return this.classOver.get(k) ?? this.records[k].c; }
+  /** zonePlateaus.ts (`?zonePlateaus=1`): road-level polygons drawn as plateaus of their pedestrian zone → the layer they keep. */
+  private readonly plateauLayer = new Map<number, RoadLayer>();
+  /** The layer a plateau keeps (its road-level surface), or undefined for any other polygon. */
+  plateauLayerOf(k: number): RoadLayer | undefined { return this.plateauLayer.get(k); }
+  /** Is the ground polygon under (x, y) a zone plateau? */
+  plateauAt(x: number, y: number): boolean { if (!this.plateauLayer.size) return false; const k = this.findAtLevel(x, y, false); return k >= 0 && this.plateauLayer.has(k); }
+  /**
+   * zonePlateaus.ts: road-level polygons (carriage, parking; not a fietsstraat) lying in a pedestrian zone are drawn at
+   * the zone's level as plateaus (drawClass `pedestrian`, their own surface kept). `trams`: tram track lines; a polygon
+   * a track passes through stays at road level. Returns the count.
+   */
+  zonePlateaus(trams: readonly (readonly Vec2[])[] = []): number {
+    let n = 0;
+    const sideOf = (k: number) => (mx: number, my: number, nx: number, ny: number): EdgeSide => {
+      for (const s of [1, -1]) {
+        const hit = this.findAll(mx + s * nx * ZONE_PLATEAU_PROBE_M, my + s * ny * ZONE_PLATEAU_PROBE_M).find(j => j !== k && this.records[j].h === 0);
+        if (hit === undefined) continue;
+        const c = this.drawClass(hit);
+        return this.plateauLayer.has(hit) || c === 'pedestrian' ? 'zone' : isLow(c) ? 'low' : 'high';
+      }
+      return null;
+    };
+    for (let pass = 0; pass < ZONE_PLATEAU_PASSES; pass++) {
+      const joined: number[] = [];
+      for (let k = 0; k < this.records.length; k++) {
+        if (this.records[k].h !== 0 || this.plateauLayer.has(k)) continue;
+        const c = this.drawClass(k);
+        if ((c !== 'carriage' && c !== 'parking') || this.mesh(k) === 'cycle') continue;
+        const ring = this.ringsOf(k)[0];
+        if (!ring || ring.length < 3 || ringArea(ring) > ZONE_PLATEAU_MAX_M2) continue;
+        if (!plateauVerdict(ring, sideOf(k)).plateau || (trams.length && linesThroughRing(ring, trams))) continue;
+        joined.push(k);
+      }
+      // A pass decides on the previous passes' plateaus only (order-free within a pass).
+      for (const k of joined) { this.plateauLayer.set(k, surfaceLayer(this.drawClass(k), this.mesh(k))); this.classOver.set(k, 'pedestrian'); n++; }
+      if (!joined.length) break;
+    }
+    return n;
+  }
+  /** The edges of the own plateaus against a road-level neighbour, as kerb runs (the survey has no kerb there). */
+  plateauKerbRuns(): Vec2[][] {
+    const out: Vec2[][] = [];
+    if (!this.plateauLayer.size) return out;
+    for (let k = 0; k < this.own; k++) {
+      if (!this.plateauLayer.has(k)) continue;
+      const ring = this.ringsOf(k)[0];
+      let run: Vec2[] = [];
+      const flush = () => { if (run.length >= 2) out.push(run); run = []; };
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i], b = ring[(i + 1) % ring.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const nx = len ? -(b[1] - a[1]) / len : 0, ny = len ? (b[0] - a[0]) / len : 0, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        let low = false;
+        if (len >= 0.05) for (const s of [1, -1]) {
+          const hit = this.findAll(mx + s * nx * ZONE_PLATEAU_PROBE_M, my + s * ny * ZONE_PLATEAU_PROBE_M).find(j => j !== k && this.records[j].h === 0);
+          if (hit === undefined) continue;
+          low = isLow(this.drawClass(hit)) && !this.plateauLayer.has(hit);
+          break;
+        }
+        if (!low) { flush(); continue; }
+        if (!run.length) run.push([a[0], a[1]]);
+        run.push([b[0], b[1]]);
+      }
+      flush();
+    }
+    return out;
+  }
   /**
    * Rijbaan sections the extract paints red as a fietsstraat (roadCells fietsstraatSection) where the orthophoto shows
    * grey asphalt (photoEvidence greyFiets: one interior point per section): drawn as asphalt. Lane roads-lanes
@@ -699,6 +807,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   /** kerbLevels: `deck` where a deck polygon lies under the point or within KERB_PROBE_M of it, `street` elsewhere. */
   const kerbLevel = (deck: HeightFn, street: HeightFn): HeightFn => (x, y) => (KERB_LEVEL_PROBES.some(([dx, dy]) => index.onDeck(x + dx, y + dy)) ? deck(x, y) : street(x, y));
   const insideLowDeck = (x: number, y: number) => lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M);
+  // drapeSeal.ts (`?drapeSeal=1`): the ground polygons' T-junctions sealed across the whole build, not per polygon.
+  const sealCtx: DrapeSealCtx | undefined = drapeSealOn() ? { splitAt: new Map(), jobs: [] } : undefined;
   for (let k = 0; k < index.own; k++) {
     const rec = index.records[k];
     // The index's own earcut of the polygon (SurfaceIndex flatOf): the raster and the drawn mesh are the same triangles.
@@ -763,11 +873,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       }
     }
     const cls = index.drawClass(k);
-    const layer = get(cls === 'square' && index.mesh(k) === 'asphalt' && ringAreaM2(index.ringsOf(k)[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(cls, index.mesh(k)));
+    const layer = get(index.plateauLayerOf(k) ?? (cls === 'square' && index.mesh(k) === 'asphalt' && ringAreaM2(index.ringsOf(k)[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(cls, index.mesh(k))));
     // redDedupe: the red fietspad's float bounded (RED_CYCLE_TOL).
     const redPlane = redOwn && cls === 'cycle' && index.mesh(k) === 'cycle';
     const lift = ROAD_LIFT[cls];
-    traceMark(layer, cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls]);
+    const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
+    if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
     let fine: DeckSideFine | undefined;
     if (rec.h === 0 && !far && input.decksNear) {
@@ -783,7 +894,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         const f = flatten(piece);
         if (f.flat.length < 6) continue;
         const step = input.dataStep?.(f.flat[0], f.flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
-        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine);
+        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
       }
     } else {
       const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls], low = isLow(cls);
@@ -792,10 +903,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
       const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
-      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine);
+      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
     }
     stats.drawn[cls]++;
   }
+  // drapeSeal.ts: every ground polygon's leaves drawn once all are split, sealed against the neighbours' split points.
+  if (sealCtx) for (const job of sealCtx.jobs) job();
   // Kerbs: the face toward the lower side, the granite line on the upper edge, posts along canal-side pavements.
   const kerb = get('kerb');
   traceMark(kerb, 'bgtKerb');
@@ -808,22 +921,24 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (parts.length !== 1 || parts[0].length !== run.length) stats.kerbCut = (stats.kerbCut ?? 0) + 1;
     return parts;
   };
-  for (const e of cell.kerbs) for (const run of kerbRuns(e)) {
-    if (run.length < 2) continue;
+  const drawKerb = (run: Vec2[]): void => {
+    if (run.length < 2) return;
     const st = stations(run), total = st[st.length - 1];
-    if (total < 0.3) continue;
+    if (total < 0.3) return;
     // The sides are probed at the middle 4 m station, as before the relief-adaptive stations.
     const probe = densify(run, KERB_PROBE_STEP_M), mid = Math.floor(probe.length / 2), a = probe[Math.max(0, mid - 1)], b = probe[Math.min(probe.length - 1, mid)];
     const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
     const h = index.heightAt(cx, cy) ?? 0, bridge = h >= 1;
     const left = index.classAt(cx + nx * KERB_PROBE_M, cy + ny * KERB_PROBE_M, bridge), right = index.classAt(cx - nx * KERB_PROBE_M, cy - ny * KERB_PROBE_M, bridge);
     // Both sides low: a kerb of a footway island drawn as street (parkingIslands); the street has none there.
-    if (isLow(left) && isLow(right)) continue;
+    if (isLow(left) && isLow(right)) return;
+    // zonePlateaus.ts: no kerb line between a plateau and the zone or a footway (one flush surface).
+    if (!bridge && !isLow(left) && !isLow(right) && (index.plateauAt(cx + nx * KERB_PROBE_M, cy + ny * KERB_PROBE_M) || index.plateauAt(cx - nx * KERB_PROBE_M, cy - ny * KERB_PROBE_M))) return;
     const lowLeft = isLow(left) && !isLow(right), lowRight = isLow(right) && !isLow(left);
     let height = streetHeight;
     if (bridge) {
       const on = deckSurface([cx, cy]) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
-      if (!on) continue;
+      if (!on) return;
       height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
     }
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
@@ -834,7 +949,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       // No face: the line alone (a kerb between two pavements of different heights the survey does not say).
       stats.kerbUnsided++;
       ribbon(kerb, line, 0, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-      continue;
+      return;
     }
     const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
     edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
@@ -856,7 +971,10 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       bollards(get('bollard'), line, into * 0.3, height, KERB_TOP, input.canalSide);
       stats.bollards += (get('bollard').positions.length - before) / 27;
     }
-  }
+  };
+  for (const e of cell.kerbs) for (const run of kerbRuns(e)) drawKerb(run);
+  // zonePlateaus.ts: a plateau's edges against road level get the kerb face the survey has no run for.
+  for (const run of index.plateauKerbRuns()) drawKerb(run);
   for (const l of Object.keys(layers) as RoadLayer[]) if (!layers[l]!.indices.length) delete layers[l];
   stats.ms = Date.now() - t0;
   return { layers, stats, skipped, ...(carry ? { lowDeck: (k: number) => lowDeckSet.has(k) } : {}) };

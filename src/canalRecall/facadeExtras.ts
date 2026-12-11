@@ -20,8 +20,9 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
-import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
+import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
+import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn } from './feedbackLateFlags.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
@@ -139,6 +140,24 @@ export function grilleSpans(c: ExtraContext): Array<{ x: number; hw: number; z0:
 /** The painted door's axis (facadeOpenings.ts), so stoops and lanterns stand on it. */
 const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
 const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM + s * c.layout.storeyM;
+/** `?doorHeadFit=1` (feedbackLateFlags.ts): the underside of a part `thick` metres deep over the painted door's head, or
+ *  null when it would not fit under the first floor. */
+function doorHeadZ(c: ExtraContext, thick: number): number | null {
+  const d = doorSpans(c)[0]; if (!d) return null;
+  const z = d.z1 + DOOR_HEAD_CLEAR_M;
+  return z + thick > c.base + c.layout.groundM - 0.02 ? null : z;
+}
+/** `?flowerFit=1` (feedbackLateFlags.ts, note 634bea35): the ground row's boxes under the ground storey's own windows,
+ *  never on a shop wall, never over a door, never in front of glass that comes down past the box. */
+function groundFlowerBoxesFit(c: ExtraContext, s: ExtraSink, r: number, z: number): void {
+  if (c.shopfront || !c.groundLevel) return;
+  const doors = doorSpans(c);
+  for (const [i, w] of windowSpans(c, -1).slice(0, 3).entries()) {
+    const x = w.x;
+    if (w.z0 < z - 0.05 || doors.some(d => Math.abs(x - d.x) < d.hw + 0.55)) continue;
+    s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29));
+  }
+}
 
 
 const ALL: readonly FacadeStyle[] = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'];
@@ -188,7 +207,9 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const x = doorX(c); if (x == null) return; const z = c.base + c.layout.groundM + 0.25;
     s.box(c.f, x - 0.35, x + 0.35, 0, 0.06, z, z + 0.5, STONE); s.box(c.f, x - 0.25, x + 0.25, 0.06, 0.08, z + 0.08, z + 0.42, pickOf(['#3f6f8a', '#a8442c', '#c9a227'], hash01(c.id))); } },
   { id: 'door-pediment', group: 'door-frame', styles: ['canal'], p: 0.3, build: (c, s) => {
-    const x = doorX(c); if (x == null) return; const z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
+    const x = doorX(c); if (x == null) return; let z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
+    // `?doorHeadFit=1`: over the painted door's head, not through it (note 77f62561) nor floating half a metre over it.
+    if (doorHeadFitOn()) { const h = doorHeadZ(c, 0.45); if (h == null) return; z = h; }
     s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE, true); s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE); } },
   { id: 'shutters-3d', styles: ['canal'], p: 0.3, build: (c, s, r) => {
     const hex = pickOf(SHUTTERS, r);
@@ -199,9 +220,13 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Flowers and green --------------------------------------------------------
   { id: 'flower-boxes', styles: ALL, p: 0.25, build: (c, s, r) => {
     const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return;
-    for (const [i, x] of windowXs(c).slice(0, 4).entries()) { s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
+    // `?flowerFit=1`: no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
+    const fit = flowerFitOn() ? windowSpans(c, 0) : null;
+    for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {
-    const z = c.base + 0.95; for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
+    const z = c.base + 0.95;
+    if (flowerFitOn()) { groundFlowerBoxesFit(c, s, r, z); return; }
+    for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
   { id: 'geveltuin', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s, r) => {
     // Low leafy clumps hugging the wall, never in front of a shop window. Tall thin stalks read as
     // green posts (user 2026-10-03: "random artifacts in front of buildings").
@@ -245,7 +270,8 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const z = c.top - 0.15; s.box(c.f, 0, c.f.len, 0, 0.3, z - 0.1, z + 0.1, STONE, true);
     for (let x = 0.4; x < c.f.len - 0.2; x += 1.1) s.box(c.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE); } },
   { id: 'door-canopy', group: 'door-frame', styles: ['c19', 'school', 'postwar'], p: 0.25, build: (c, s) => {
-    const x = doorX(c); if (x == null) return; const z = c.base + Math.min(2.6, c.layout.groundM - 0.25);
+    const x = doorX(c); if (x == null) return; let z = c.base + Math.min(2.6, c.layout.groundM - 0.25);
+    if (doorHeadFitOn()) { const h = doorHeadZ(c, 0.06); if (h == null) return; z = h; }
     // A slim canopy over the door only (user 2026-10-03: "awful imposing extrusions on our canal house grammar"): 0.5 m out, not a 0.9 m black slab.
     s.box(c.f, x - 0.65, x + 0.65, 0, 0.5, z, z + 0.06, c.style === 'c19' ? '#3a3f45' : CONCRETE, true); } },
   // No downpipe extra (removed 2026-11-13, feedback "what's with these vertical lines", user decision): a random 40 % of every wall drew a dark stripe street to eaves.
@@ -277,7 +303,9 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     for (let k = 0; k < 3; k++) { const x = hash01(`${c.wallKey}:sd${k}`) * c.f.len, z = storeyZ(c, Math.floor(hash01(`${c.wallKey}:sz${k}`) * Math.max(1, c.layout.storeys))) + 1.3;
       s.box(c.f, x - 0.3, x + 0.3, 0.9, 0.95, z - 0.3, z + 0.3, '#e9e7e2'); } } },
   { id: 'entrance-slab', styles: ['postwar', 'modern', 'tower'], p: 0.4, build: (c, s) => {
-    const x = doorX(c); if (x == null) return; s.box(c.f, x - 1.3, x + 1.3, 0, 1.0, c.base + 2.6, c.base + 2.75, CONCRETE, true); } },
+    const x = doorX(c); if (x == null) return;
+    if (doorHeadFitOn()) { const z = doorHeadZ(c, 0.15); if (z != null) s.box(c.f, x - 1.3, x + 1.3, 0, 1.0, z, z + 0.15, CONCRETE, true); return; }
+    s.box(c.f, x - 1.3, x + 1.3, 0, 1.0, c.base + 2.6, c.base + 2.75, CONCRETE, true); } },
   { id: 'historic-balcony-stack', styles: ['c19', 'canal'], p: 0, street: true, group: 'balcony', build: (c, s) => {
     if (c.recipe?.facadeAssembly === 'stacked-iron-balcony') openBalconyStack(c, s, .5);
   } },

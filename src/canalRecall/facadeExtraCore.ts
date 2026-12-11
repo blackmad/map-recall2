@@ -15,6 +15,9 @@ export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: nu
 export type ExtraContext = {
   recipe?: ArchitecturalRecipe;
   runStart?: boolean; runEnd?: boolean;
+  /** `?cornerFit=1` (feedbackLateFlags.ts): which ends of this facet are a street corner (the ring turns onto another
+   *  street wall there, not a party wall), for corner pieces (corner-sculpture, school-tower). Absent with the flag off. */
+  streetCornerEnds?: { start: boolean; end: boolean };
   /** One eligible facet owns a defining balcony stack for its continuous wall run. */
   assemblyOwner?: boolean;
   /** One owner emits all eligible facets of a continuous shop canopy, atomically. */
