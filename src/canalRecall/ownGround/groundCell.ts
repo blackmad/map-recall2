@@ -25,6 +25,7 @@
 
 import earcut from 'earcut';
 import { trialOn, type GroundTrialFlags } from './groundFixes.js';
+import { RAIL_LIGHT_M } from './railLight.js';
 import { buildWaterMask, maskDistance, maskTexels, quayWallMesh, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water.js';
 import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.js';
 import { WET_CLEAR_M } from './wetGround.js';
@@ -672,14 +673,14 @@ export function buildCell(input: CellInput): BuiltCell {
   // roads-v1: covered ways emit no bands; paint, rails and fills are clipped by the polygons (streets.ts RoadsOption).
   const roadsOpt = roadIndex ? { index: roadIndex, covered: new Set(input.coverWays ?? []), ...(input.evidence ? { evidence: input.evidence } : {}) } : undefined;
   phase('parks');
-  const railCentre = input.railCentre !== false;
-  const streets = buildStreets(ways, onStreet, { step: fine ? 3 : 6, only: only(false), canalSide, markings: lod === 0, roads: roadsOpt, railCentre });
+  const railCentre = input.railCentre !== false, railM = trialOn(input.trials, 'railLight') ? RAIL_LIGHT_M : undefined, surveySurface = trialOn(input.trials, 'surveySurface');
+  const streets = buildStreets(ways, onStreet, { step: fine ? 3 : 6, only: only(false), canalSide, markings: lod === 0, roads: roadsOpt, railCentre, ...(railM ? { railM } : {}), ...(surveySurface ? { surveySurface } : {}) });
   phase('streets');
   // Bridge ways follow the measured deck exactly (no land under a deck over water to poke through); 0.75 m at LOD 0:
   // on a hump a 1.5 m chord sags (~9 cm on a masonry arch, ~2 cm at 0.75 m), so the bands follow the profile closer.
   // Across, a vertex every 2 m (3 m far): a deck narrower than its mapped carriageway left the band's edges on the
   // relief beside it and the band sagged under the deck top (BRU0292 by 0.15 m; +1.8 % triangles per belt cell).
-  const onBridges = buildStreets(ways, surface.height, { step: lod === 0 ? 0.75 : 3, only: only(true), acrossStep: lod === 0 ? 2 : 3, markings: lod === 0, roads: roadsOpt, railCentre });
+  const onBridges = buildStreets(ways, surface.height, { step: lod === 0 ? 0.75 : 3, only: only(true), acrossStep: lod === 0 ? 2 : 3, markings: lod === 0, roads: roadsOpt, railCentre, ...(railM ? { railM } : {}), ...(surveySurface ? { surveySurface } : {}) });
   for (const s of ['paving', 'klinker', 'asphalt', 'cycle', 'gravel', 'kerb', 'paint', 'tram', 'bollard'] as const) { add(s, streets[s], 'band'); add(s, onBridges[s], 'band'); }
   phase('bridgeStreets');
   // Railway tracks on their own corridor (rail-v1, railTracks.ts; issue #124): flat with a street they cross at grade.
@@ -824,7 +825,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const bespoke = !!bespokeBridge(deck.profile.id);
     if (bespoke) (bridges.bespoke ??= []).push(deck.profile.id);
     // A dry way deck (bridgeGaps step 3) has no kit: the survey draws its surface, the structure under it is not modelled.
-    else if (deck.profile.family !== 'dry-way-deck') add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), 'deck');
+    else if (deck.profile.family !== 'dry-way-deck') add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) }), 'deck');
     // A bespoke model (bespokeBridges.ts) carries its own deck slab to its parapets: the top keeps to the road's half-width,
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);

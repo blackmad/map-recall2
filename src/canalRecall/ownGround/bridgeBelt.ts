@@ -37,3 +37,11 @@ export function insideBelt(x: number, y: number, ring: readonly Vec2[] = BELT_RI
   }
   return c;
 }
+
+/**
+ * classicSpan (lane street-leftovers-20261211, `?classicSpan=1`, GROUND_TRIALS; feedback fd835ca9 Hennetjesbrug): a
+ * classic steel/concrete deck that beltArches draws as a girder outside the belt spans up to this much water in one, no
+ * bay piers (the Hennetjesbrug BRU0179 is one riveted steel span between brick abutments, Commons Hennetjesbrug-Lab.jpg;
+ * the kit put two 1.2 m piers across it; its mask water measures 21 m, abutment faces included). Over it the girder keeps its BAY_M bays.
+ */
+export const CLASSIC_ONE_SPAN_M = 24;

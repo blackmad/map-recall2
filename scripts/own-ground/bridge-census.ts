@@ -4,6 +4,7 @@
 //   npx tsx scripts/own-ground/bridge-census.ts                    # canal belt, Jordaan, Oud-West (audit-belt box)
 //   npx tsx scripts/own-ground/bridge-census.ts --ids=BRU0063,BRU0242   # just these bridges, with their numbers
 //   npx tsx scripts/own-ground/bridge-census.ts --json=out.json
+//   … --trials=classicSpan,beltArches=0   # ground trials moved from their defaults (groundFixes.ts GROUND_TRIALS)
 //   … --ids=BRU0242 --trace                 # every coarsening attempt: stations and triangles per part
 //
 // Exit code 1 when a deck end floats (decks.ts floatingEnds) or a bridge body is over budget (KIT_BUDGET: 600 near, 60 far; named 1,500 / 100).
@@ -32,7 +33,7 @@ const store = new GroundStore(async path => {
   if (!existsSync(file)) throw new Error(`${path}: missing`);
   const bytes = readFileSync(file);
   return new Uint8Array(bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes);
-});
+}, flag('trials') ? { trials: Object.fromEntries(flag('trials')!.split(',').map(t => [t.replace(/=0$/, ''), !t.endsWith('=0')])) } : {});
 const inBox = (x: number, y: number) => { const [lng, lat] = fromLocal(x, y); return lng >= W && lng <= E && lat >= S && lat <= N; };
 
 type Row = { id: string; kind: string; near: number; far: number; level: number; farBody?: number; farLevel?: number; posts: number; lamps: number; arches: number; piers: number; measured: boolean };

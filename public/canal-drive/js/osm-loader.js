@@ -88,6 +88,14 @@ class OSMLoader {
         ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.WALK_BRIDGES_EXTRACT}`, window.location.href))
           .then(response => (response.ok ? response.json() : null)))
         : null;
+      // Park footways (parkPaths.ts, feedback 8ad71fbf): off unless `?parkPaths=1`. Off fetches nothing, so the graph is
+      // unchanged; missing data or a stale bundle only loses the park paths.
+      const parkPathsOn = travelMode === 'car' && city.id === 'amsterdam' && SURFACE
+        && typeof SURFACE.parkPathsEnabled === 'function' && SURFACE.parkPathsEnabled(window.location.search);
+      const parkPathsLoad = parkPathsOn
+        ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.PARK_PATHS_EXTRACT}`, window.location.href))
+          .then(response => (response.ok ? response.json() : null)))
+        : null;
       const ferryLoad = travelMode === 'car' && city.id === 'amsterdam'
         ? settle(fetch(new URL(`${city.extractPath}/transit-network.json`, window.location.href))
           .then(response => {
@@ -178,6 +186,12 @@ class OSMLoader {
         const walk = await walkBridgesLoad;
         if (walk.error) console.warn('Walk-the-bike footbridges unavailable; foot-only bridges stay closed.', walk.error);
         else if (walk.value) ways.push(...SURFACE.walkLinkWays(walk.value));
+      }
+      // Park paths go after the walk links; unnamed, so never a quiz street.
+      if (parkPathsLoad) {
+        const parkPaths = await parkPathsLoad;
+        if (parkPaths.error) console.warn('Park paths unavailable; park footways stay closed.', parkPaths.error);
+        else if (parkPaths.value) ways.push(...SURFACE.parkPathWays(parkPaths.value));
       }
       // Open squares are rideable paving (pedestrianAreas.ts); the guard
       // reads them after projection. Missing data only loses the squares.
