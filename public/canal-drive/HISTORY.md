@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## Ride round 2026-12-11: camera views, slower first person, bike HUD, terraces on, chain colours from one source, two monument rows
+
+- **Camera (lane/close-chase-20261211).** V cycles chase → close chase (74°, +1.6 zoom, about a 23 m eye) → first
+  person, stored in `canalRecallCam` (`fpsCamera.ts` `CAM_VIEWS`, `nextCamView`, `?cam=`). First person caps speed at
+  0.55 of the bike's (`?fpsSpeed=0.2–1`) and eases into the cap over 0.5 s; `car.js` clamps instantly, so player.js
+  sets `maxSpeed` to max(cap, |eased|). David asked for both on 12-11.
+- **Terraces on by default** (David 12-11, note 1607de66): `TERRACES_DEFAULT = true`, `?terraces=0` off. Frames at
+  five spots held 60 fps; Leidseplein adds 9–12 draws and ~32 k triangles, built in ~2 ms.
+- **Bike HUD (lane/bike-hud-20261211).** First person draws omafiets bars, bell, stem, head tube and fork in their
+  own scene after the world on a cleared depth buffer (`engine/bikeHud.ts` maths, `bikeHudLayer.ts`): 2 draws, 434
+  triangles, ~0.1 ms. Steer eased and capped at 0.32 rad; head-look turns the camera, not the bars; hidden off the
+  bike (boat, ferry, tram). `?bikeHud=0` creates nothing (`tests/e2e/bike-hud.spec.ts`).
+- **Chain colours from one source (lane/shops-onesource-20261211).** The gallery follows the game's chain data;
+  `build-chain-logos.ts` ignores INDIE templates, so the generator no longer drifts from the table. Board colours
+  are read from panoramas white-balanced against a neutral patch in the same crop and snapped to the brand palette
+  within CIE76 22 (`retailBoardColour.ts`, receipts under "wb" in `chain-board-receipts.json`). Burger King, Odido and
+  Coffee Company are judgement overrides (glossy panels reflect sky). Plate logos on a board of another colour are
+  keyed to their ink; Jysk is lettered. Full repack: 136 logos on 13 pages (was 21; page 22 would break the 256-layer
+  limit). FEBO untouched pending David.
+- **Monuments:** prins-hendrikkade-142-152 (lane/mon-binnenkant-20261211) and westermarkt-1-17
+  (lane/mon-keizersgracht-218-20261211; 8 pands, 7 monuments; lod2 cap 360 because at 400 the silhouette guard
+  re-baked to 32 KB and broke the fleet lod2 average).
+- **Worker flags (found by three shop lanes at once):** a new flag added to `engine/workerPool.ts`
+  `withWorkerFlags` reaches the mesh workers only after every bundle that carries a copy is rebuilt:
+  three-buildings, building-tiles, own-ground-game (`build:canal-3d`) and engine. Frames shot with only some of them
+  rebuilt silently show flag-off, and the default world draws shop fronts from baked shells (use `?world=live`).
+
 ## Chain boards: Zeeman, Vomar, Kwantum, Praxis take their photo colours (2026-12-10)
 
 David approved moving the shopfront gallery's photo-correct colours into the game's chain data. Done in
