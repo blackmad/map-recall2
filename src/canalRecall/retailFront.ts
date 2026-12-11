@@ -25,6 +25,7 @@ import { TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
+import { wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 
 export type V3 = [number, number, number];
@@ -229,7 +230,8 @@ export class Builder {
       const z = (q as { z?: readonly [number, number] }).z;
       if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer!, q.rect);
       else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer!, q.rect);
-      for (const t of this.out.slice(first)) { t.hex = hex; t.accentHex = board; if (!lit) delete t.lit; }
+      const wc = wordColours(hex, board);
+      for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
   }
 }
