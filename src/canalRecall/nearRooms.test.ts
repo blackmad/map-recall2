@@ -73,3 +73,30 @@ test('shop3dInteriors off: no rooms chunk content and no pane range (byte-identi
   assert.ok(!walls.ranges.some(r => r.id.endsWith(PANE_SUFFIX)));
   assert.equal(rooms.vertexCount, 0);
 });
+
+test('the layer groups the shops of detailed tiles near the rider into rooms chunks, and none without the flag', async () => {
+  const { ORIGIN } = await import('./threeBuildingFeatures.js');
+  const { ThreeBuildings } = await import('./threeBuildingsBrowser.js');
+  const kx = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180), ll = (x: number, y: number): [number, number] => [ORIGIN.lng + x / kx, ORIGIN.lat + y / 110540];
+  const box = (id: string, x: number, y: number, shop: boolean) => ({ type: 'Feature', properties: { id, height: 12, ...(shop ? { shopTemplate: ['laundry', ...ll(x + 4, y)] } : {}) },
+    geometry: { type: 'Polygon', coordinates: [[ll(x, y), ll(x + 8, y), ll(x + 8, y + 10), ll(x, y + 10), ll(x, y)]] } });
+  const features: ReturnType<typeof box>[] = [];
+  for (let i = 0; i < 30; i++) for (let j = 0; j < 30; j++) features.push(box(`way/${i}-${j}`, i * 20 - 300, j * 20 - 300, (i + j) % 3 === 0));
+  const run = (on: boolean) => {
+    g.__canalRecallShop3dInteriors = on;
+    try {
+      const tb = new ThreeBuildings({ getZoom: () => 17, triggerRepaint() {}, getCanvas: () => ({}) } as never, {} as never, 'photo', { detail: 'full' }) as any;
+      tb.pump = () => {};
+      tb.setFeatures(features as never);
+      tb.setDetailCentre(...ll(0, 0));
+      return [...tb.sourceGroups as Map<string, { properties: { id: string; shopTemplate?: unknown } }[]>].filter(([k]) => k.startsWith('rooms:'));
+    } finally { delete g.__canalRecallShop3dInteriors; }
+  };
+  const rooms = run(true);
+  assert.ok(rooms.length >= 2, `${rooms.length} rooms chunks`);
+  for (const [k, list] of rooms) {
+    assert.ok(list.every(f => f.properties.shopTemplate), 'only shops');
+    assert.ok(roomTileDistM(ll(0, 0), k.slice('rooms:'.length)) <= ROOM_NEAR_M);
+  }
+  assert.equal(run(false).length, 0);
+});

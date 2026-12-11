@@ -764,7 +764,8 @@ function shopRoom(b: Builder, template: string, props: NonNullable<(typeof SHOP_
  */
 const hexOf = (n: number): string => '#' + n.toString(16).padStart(6, '0');
 function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number): void {
-  const id = (input.chain?.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // The chain's word, else the shop's own (an independent's name keys its room: Hong Kong -> the toko room, note 171d2e91).
+  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
   b.put(roomTris(input.template, c0, c1, base, head, `${input.seed}:bay${bay}`, undefined, look), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));

@@ -130,6 +130,24 @@ const TILE_ZOOM = 14;
 const DETAIL_ZOOM = 16;
 const EXTRAS_PREFIX = 'extras:';
 const COARSE_PREFIX = 'coarse:';
+/** The near-room tier: `groups` plus a `rooms:<z18>` list of the shops of its `near:` lists whose z18 tile is in `tiles`. */
+function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>): Map<string, Feature[]> {
+  const rooms = new Map<string, Feature[]>();
+  for (const [key, list] of groups) {
+    if (!key.startsWith('near:')) continue;
+    for (const f of list) {
+      if (!f.properties.shopTemplate) continue;
+      const rk = roomTileOfFeature(f);
+      if (!rk || !tiles.has(rk)) continue;
+      const k = ROOMS_PREFIX + rk, l = rooms.get(k);
+      if (l) l.push(f); else rooms.set(k, [f]);
+    }
+  }
+  if (!rooms.size) return groups;
+  const out = new Map(groups);
+  for (const [k, l] of rooms) out.set(k, l);
+  return out;
+}
 const chunkMode = (key: string): 'walls' | 'extras' | 'coarse' | 'rooms' => key.startsWith(EXTRAS_PREFIX) ? 'extras' : key.startsWith(ROOMS_PREFIX) ? 'rooms' : key.startsWith(COARSE_PREFIX) ? 'coarse' : 'walls';
 /**
  * Far chunks' facade level (CANAL-RECALL-7), chosen like the own ground's `detail` (gameGround.ts
@@ -1271,6 +1289,9 @@ export class ThreeBuildings {
       // Houseboats ride along with the resident building tiles, one chunk per tile.
       if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
     }
+    // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
+    // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
+    if (this.roomTiles.size) groups = withRoomGroups(groups, this.roomTiles);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -1429,8 +1450,6 @@ export class ThreeBuildings {
       else push(g.coarse, feature);
       if (this.detailTiles.has(g.near)) {
         push(g.nearKey, feature); push(g.extrasKey, feature);
-        // The near-room tier (nearRooms.ts): a shop in a z18 tile near the rider also builds its room there.
-        if (this.roomTiles.size && feature.properties.shopTemplate) { const rk = roomTileOfFeature(feature); if (rk && this.roomTiles.has(rk)) push(ROOMS_PREFIX + rk, feature); }
       }
     }
   }

@@ -40,7 +40,12 @@ export const PERF_POSES: typeof SHOP_POSES = [
   { key: 'perf-leidsestraat', label: 'Leidsestraat (mid)', target: [4.88645, 52.36455], minM: 2, maxM: 20 },
   { key: 'perf-ferdinand-bolstraat', label: 'Ferdinand Bolstraat (mid)', target: [4.89205, 52.35545], minM: 2, maxM: 20 },
 ];
-const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+/** Notes routed 2026-12-11 late: HEMA Jan Pieter Heijestraat ("hema interior is bad") and Hong Kong, Kinkerstraat ("asian supermarket interior please"). */
+export const LATE_POSES: typeof SHOP_POSES = [
+  { key: 'hema-816c73b2', label: '816c73b2 HEMA, Jan Pieter Heijestraat (interior)', target: [4.862965, 52.364772] },
+  { key: 'hongkong-171d2e91', label: '171d2e91 Hong Kong, Kinkerstraat (Asian supermarket)', target: [4.863719, 52.365174] },
+];
+const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
