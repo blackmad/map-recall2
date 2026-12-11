@@ -19,6 +19,8 @@ import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.
 import { SHOP_ROOM_LAYERS } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
 import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
 import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
+import { kitDressOn } from '../../../src/canalRecall/kitRetail/kitDress.ts';
+import { dressKitChunk, kitDressTable, scanKitChunk } from '../../../src/canalRecall/kitRetail/kitDressThree.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
@@ -1150,7 +1152,14 @@ export class SignatureLandmarks {
     // picks the city look's era brick; without it the model keeps the canal brick.
     // `wallExposure` (street chunks, look/chunkWallExposure.ts): the walls were matched to a photo strip; the sunny look
     // draws them at that colour normalised to sunlight.
-    return this._recipeLookReady.then(look => { look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true; return gltf; });
+    // `?kitDress=1` (kitRetail/kitDress.ts): the live tenant's room behind a street chunk's own shop glass.
+    const kitDress = city && spec?.chunkPands && kitDressOn() ? scanKitChunk(gltf.scene) : null;
+    const ready = kitDress ? Promise.all([this._recipeLookReady, kitDressTable(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href).href)]).then(([look]) => look) : this._recipeLookReady;
+    return ready.then(look => {
+      look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true;
+      if (kitDress) gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
+      return gltf;
+    });
   }
 
   /** LOD levels load synchronously into place: dress them too once the city look exists (`?cityLook=1` only). */

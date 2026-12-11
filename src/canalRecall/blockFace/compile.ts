@@ -26,6 +26,7 @@ import type {ChunkResult} from '../streetChunks/types.ts';
 import {houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts';
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
+import {flankOptions} from './flankNeighbours.ts';
 import {planInstancing, type FitSize, type InstancingPlan} from './instancing.ts';
 import {applyPhotoCrowns, facePhotoPatches, type PhotoCrownPatch, type PhotoGable} from './gableFromStrip.ts';
 import type {RecipeRoofReport} from './recipeRoof.ts';
@@ -735,7 +736,7 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     if (options.kitRetail) cornerShops(built, i);
     // The rear grid spends what is left of the pand's triangle budget (the gate below counts rears too).
     const maxTriangles = BUDGET_TRIANGLES * intents[i].fronts.length - groupTriangles(built.group);
-    rears.set(input.id, addInferredRear(built.group, f, built.anchorRD, report.storeyHeightsM, report.eavesM, built.recipe.palette.value.glass, built.recipe.palette.value.trim, ground.facts.filter((_, j) => j !== i), {maxTriangles}));
+    rears.set(input.id, addInferredRear(built.group, f, built.anchorRD, report.storeyHeightsM, report.eavesM, built.recipe.palette.value.glass, built.recipe.palette.value.trim, ground.facts.filter((_, j) => j !== i), {maxTriangles, ...flankOptions(f, ground.facts)}));
   };
   const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate});
   let chunk = await compile();

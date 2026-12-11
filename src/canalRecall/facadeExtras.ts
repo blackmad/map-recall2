@@ -20,7 +20,8 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
-import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, windowSpans } from './facadeOrnaments.js';
+import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
+import { extrasGridOn } from './shopFixFlags.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
@@ -41,13 +42,15 @@ export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): vo
       candidates = candidates.filter(w => Math.abs(w.hw - widest) < .001);
     } else {
       const row = openingsOf(c), axis = row.upper.axes.reduce((best, value) => Math.abs(value - row.door.axis) < Math.abs(best - row.door.axis) ? value : best, row.upper.axes[0]);
-      candidates = candidates.filter(w => Math.abs(w.x / c.layout.bayWidthM - Math.floor(w.x / c.layout.bayWidthM) - axis) < .001);
+      const u = (w: { x: number }) => (w.x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM;
+      candidates = candidates.filter(w => Math.abs(u(w) - Math.floor(u(w)) - axis) < .001);
     }
     if (!candidates.length) return;
-    const doorBay = c.layout.doorBays.find(i => candidates.some(w => Math.floor(w.x / c.layout.bayWidthM) === i));
+    const bayOf = (w: { x: number }) => Math.floor((w.x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM);
+    const doorBay = c.layout.doorBays.find(i => candidates.some(w => bayOf(w) === i));
     if (doorBay !== undefined) {
-      candidates = candidates.filter(w => Math.floor(w.x / c.layout.bayWidthM) === doorBay);
-      preferred = (doorBay + openingsOf(c).door.axis) * c.layout.bayWidthM;
+      candidates = candidates.filter(w => bayOf(w) === doorBay);
+      preferred = (c.layout.gridStartM ?? 0) + (doorBay + openingsOf(c).door.axis) * c.layout.bayWidthM;
     }
   }
   // Generic balconies retain centre selection; joint access stacks follow the entrance module.
@@ -104,14 +107,37 @@ const SHUTTERS = ['#2c4f33', '#1f3550', '#7a1f2b', '#2a2a2a', '#3f6f5a'];
 const pickOf = <T>(list: readonly T[], r: number) => list[Math.floor(r * list.length) % list.length];
 
 // --- Wall helpers -----------------------------------------------------------------
-const bayCentre = (l: WallLayout, i: number) => (i + 0.5) * l.bayWidthM;
+const bayCentre = (l: WallLayout, i: number) => (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM;
 /** Window centres across the bays: the painted windows of this building's first upper storey. */
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
   return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
 }
+/** `?extrasGrid=1`: the windows a French balcony stands before: the second upper storey's (its floor is the railing's
+ *  foot, storeyZ(c, 1)), a described row's record boxes on that storey, else the bay grid's; each as wide as its window
+ *  and a hand's width either side. At most four, as before. */
+export function julietSpans(c: ExtraContext): Array<{ x: number; hw: number }> {
+  const row = rowWindowsOf(c).filter(w => w.storey === 2);
+  const spans = row.length ? row.map(w => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2 })) : windowSpans(c, 1).map(w => ({ x: w.x, hw: w.hw }));
+  return spans.slice(0, 4).map(w => ({ x: w.x, hw: w.hw + JULIET_SIDE_M }));
+}
+const JULIET_SIDE_M = 0.08;
+/** Window-grille bar pitch (m): wrought bars a hand apart. */
+const GRILLE_PITCH_M = 0.14;
+/** Bar offsets across a railing or grille of half-width `hw`: evenly at about `pitch`, the ends kept 6 cm in. */
+export function railBars(hw: number, pitch = 0.33): number[] {
+  const span = Math.max(0, 2 * hw - 0.12), n = Math.max(2, Math.round(span / pitch) + 1);
+  return Array.from({ length: n }, (_, i) => -span / 2 + (span * i) / (n - 1));
+}
+/** `?extrasGrid=1`: the ground storey's windows (not the door bays' or a shop's), from a described row's boxes under the
+ *  first floor, else the bay grid's ground row; each with its own sill and head. */
+export function grilleSpans(c: ExtraContext): Array<{ x: number; hw: number; z0: number; z1: number }> {
+  const floor = storeyZ(c, 0), rows = rowWindowsOf(c).filter(w => w.z1 <= floor + 0.2);
+  if (c.rowDress) return rows.map(w => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2, z0: w.z0, z1: w.z1 }));
+  return windowSpans(c, -1).map(w => ({ x: w.x, hw: w.hw, z0: w.z0, z1: w.z1 }));
+}
 /** The painted door's axis (facadeOpenings.ts), so stoops and lanterns stand on it. */
-const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
+const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
 const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM + s * c.layout.storeyM;
 
 
@@ -194,10 +220,13 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'juliet-balcony', group: 'balcony', styles: ['c19', 'school'], p: 0.3, build: (c, s) => {
     if (c.layout.storeys < 2) return; const z = storeyZ(c, 1) + 0.05;
     // An openwork railing (top rail, foot rail, bars) rather than a solid plate, which read as a black box.
-    for (const x of windowXs(c).slice(0, 4)) {
-      s.box(c.f, x - 0.6, x + 0.6, 0, 0.35, z, z + 0.06, STONE, true);
-      s.strip(c.f, x - 0.6, x + 0.6, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - 0.6, x + 0.6, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
-      for (const dx of [-0.5, -0.17, 0.17, 0.5]) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+    // `?extrasGrid=1` (feedback 31ab9a46): on the storey's own painted windows, as wide as each (julietSpans).
+    const spans = extrasGridOn() ? julietSpans(c) : windowXs(c).slice(0, 4).map(x => ({ x, hw: 0.6 }));
+    for (const { x, hw } of spans) {
+      const bars = hw === 0.6 ? [-0.5, -0.17, 0.17, 0.5] : railBars(hw);
+      s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
+      s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
+      for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
     } } },
   { id: 'bay-window', group: 'oriel', styles: ['c19', 'school'], p: 0.2, build: (c, s) => {
     if (c.layout.storeys < 1 || c.f.len < 5) return;
@@ -232,7 +261,11 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // school/postwar/modern walls, it put a full-height 1 m grey glass strip on fronts that
   // have none: Dam 2 (pand 0363100012253910) and the 1991 stone corner beside the Bijenkorf
   // (0363100012179183), feedback 59b67ef0. A real stair window comes from a building type.
-  { id: 'window-grilles', styles: ['school', 'c19'], p: 0.15, build: (c, s) => {
+  // `?extrasGrid=1` (feedback fc012d2b, Brederodestraat: "grates not lining up"): never dice (house rows: no dice on a
+  // described house; nothing read says a house has grilles), a register can still state them; drawn over the ground
+  // storey's own windows, the bars spread over each window's width and height (grilleSpans).
+  { id: 'window-grilles', styles: ['school', 'c19'], get p() { return extrasGridOn() ? 0 : 0.15; }, build: (c, s) => {
+    if (extrasGridOn()) { for (const w of grilleSpans(c)) for (const x of railBars(w.hw - 0.04, GRILLE_PITCH_M)) s.box(c.f, w.x + x - 0.02, w.x + x + 0.02, 0.04, 0.08, w.z0, w.z1, IRON); return; }
     const d = doorX(c); for (const x of windowXs(c).slice(0, 4)) { if (d != null && Math.abs(x - d) < 0.8) continue; for (let k = -2; k <= 2; k++) s.box(c.f, x + k * 0.22 - 0.02, x + k * 0.22 + 0.02, 0.04, 0.08, c.base + 0.8, c.base + 2.4, IRON); } } },
   // --- Postwar / modern ------------------------------------------------------------------
   { id: 'balcony-slabs', styles: ['postwar'], p: 0.5, street: true, group: 'balcony', build: (c, s) => {

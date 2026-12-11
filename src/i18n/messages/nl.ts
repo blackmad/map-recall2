@@ -358,6 +358,7 @@ export const nl: Record<MessageKey, string> = {
   'help.panCamera': 'Camera verschuiven',
   'help.recenter': 'Opnieuw centreren',
   'help.tilt3d': '3D-kanteling (volgcamera)',
+  'help.camView': 'Camera: volgcamera, dichtbij, vanaf de fiets',
   'help.spin3d': '3D-camera om het voertuig draaien',
   'help.spinTrackpad': '3D-camera draaien (trackpad-twist in Safari)',
   'help.developerKeys': 'Ontwikkelaarstoetsen',

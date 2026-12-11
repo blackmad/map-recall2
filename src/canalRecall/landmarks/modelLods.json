@@ -10390,5 +10390,44 @@
    "triangles": 295,
    "cap": 300
   }
+ },
+ "prins-hendrikkade-142-152": {
+  "sourceHash": "f41baaa0c5ff44e3",
+  "buildVersion": 2,
+  "bytes": 106784,
+  "triangles": 6932,
+  "lod2": {
+   "sourceHash": "f41baaa0c5ff44e3",
+   "buildVersion": 6,
+   "bytes": 12840,
+   "triangles": 373,
+   "cap": 300
+  }
+ },
+ "westermarkt-1-17": {
+  "sourceHash": "e30cbc9e1d77239a",
+  "buildVersion": 2,
+  "bytes": 58684,
+  "triangles": 2642,
+  "lod2": {
+   "sourceHash": "e30cbc9e1d77239a",
+   "buildVersion": 6,
+   "bytes": 14804,
+   "triangles": 359,
+   "cap": 360
+  }
+ },
+ "herengracht-464-474": {
+  "sourceHash": "fe4e8055f1024ded",
+  "buildVersion": 2,
+  "bytes": 55956,
+  "triangles": 2969,
+  "lod2": {
+   "sourceHash": "fe4e8055f1024ded",
+   "buildVersion": 6,
+   "bytes": 13400,
+   "triangles": 396,
+   "cap": 400
+  }
  }
 }

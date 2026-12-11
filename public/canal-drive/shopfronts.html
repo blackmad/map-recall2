@@ -344,50 +344,19 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       } catch {}
     }
     const id = String(active.id || '').toLowerCase();
-    // Brand-accurate fascia overrides calibrated directly against real 2025 Amsterdam streetfront photos!
-    const brandHex = {
-      febo: '#d62026', intertoys: '#1652a8', 'intertoys-xl': '#1652a8',
-      gollem: '#1b3526', 'the-doner-company': '#b83220', 'het-zwarte-fietsenplan': '#1a1a1c',
-      'bagels-and-beans': '#2e2a26', 'albert-heijn': '#1c2026', ah: '#1c2026',
-      kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613',
-      stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', 'gall-and-gall': '#1c1c1e',
-      mcdonalds: '#4a3422', wakuli: '#f4d218', keurslager: '#142c64', duck: '#f6c915',
-      'beter-bed': '#163d7a',
-      // Batch 2 (calibrated against 2025 Amsterdam street panoramas)
-      zeeman: '#f4c818', vomar: '#e84828', lidl: '#0050aa', action: '#f6f8fa',
-      primera: '#00529c', cigo: '#2c3036', bruna: '#d62026', ijscuypje: '#f6f0e4',
-      benu: '#f4f6f4', 'new-york-pizza': '#1e5c38', 'domino-s': '#1e2226',
-      'de-pizzabakkers': '#3a3e42', 'coffee-company': '#262422',
-      // Batch 3 (calibrated against 2025 Amsterdam street panoramas)
-      cafecito: '#e4e0cc', 'holland-and-barrett': '#1d5e3a', subway: '#1d4d2e',
-      'service-apotheek': '#f4f6f8', bbrood: '#2a3a2c', sla: '#f4f4f0',
-      ekoplaza: '#f2f0ec', praxis: '#3a3e42', 'spar-city': '#007a3d',
-      blokker: '#f06418', aldi: '#003c7e', 'pizza-beppe': '#262422',
-      // Batch 4 (calibrated against 2025 Amsterdam street panoramas)
-      starbucks: '#243a2e', 'joe-and-the-juice': '#22201e', 'the-breakfast-club': '#36383c',
-      loetje: '#242220', 'salsa-shop': '#1c1a1c', 'simon-meijssen': '#1f3828',
-      grapedistrict: '#3c463c', vanharen: '#f6f4f0', 'leen-bakker': '#d81878',
-      jysk: '#003878', kpn: '#6c747c', odido: '#e82c8a',
-      // Batch 5 (calibrated against 2025 Amsterdam street panoramas)
-      rituals: '#1a1918', episode: '#5c3c24', 'anne-and-max': '#2c2e30',
-      'burger-king': '#f5ebdc', kinki: '#e02878', kwantum: '#e86418',
-      zuivelhoeve: '#222224', 'henri-willig': '#1a241e', 'wok-to-walk': '#e82c78',
-      'simon-levelt': '#3a2418', 'vlaamsch-broodhuis': '#6e1e26', 'amsterdam-cheese-company': '#f2ece0',
-    }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
-    // Chains that letter plain text instead of their drawn logo. Lane shopfront-cards-20261210 checked each drawn logo
-    // against a city panorama and gave nine back their own (Simon Meijssen's tile frieze, grapedistrict, Wok to Walk,
-    // Blokker, New York Pizza, Anne&Max, Salsa Shop, Simon Lévelt, Vlaamsch Broodhuys): the plain text stays only where
-    // the photo is closer to it (Zeeman's yellow board, Vomar's red, Kwantum's orange box), the logo is a thin strip or a
-    // square badge, or there was no photo to judge by.
-    const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'jumbo', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'amsterdam-cheese-company']);
-
+    // Lane shops-onesource-20261211: a chain the game knows draws the game's own front (retailChainLook.ts via the
+    // buildings bundle): its board, letters, frame, awning and logo-or-lettering, after the measured-board fix. The
+    // hand-kept per-chain colour table, crisp-text list and per-id ink and label overrides are gone: they drifted from the
+    // game for ~30 chains. Generic (non-chain) cards keep the per-template colours below.
+    const eff = active.kind === 'chain' ? window.CanalRecallThreeBuildings?.lookupRetailChainLook?.(active.id) : null;
+    const brandHex = eff ? eff.board : { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
     const genFascias = ['#1e3828', '#222836', '#5e2028', '#f2ece0', '#3a2c24', '#8c3c24', '#263848', '#2a2a2c'];
     const isGenericVar = active.kind !== 'chain' && !brandHex && variant > 0;
     let fasciaHex = brandHex || (isGenericVar ? genFascias[variant % genFascias.length] : ('#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')));
     const hexRgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
     const [fr, fg, fb] = hexRgb(fasciaHex);
     const lum = 0.299 * fr + 0.587 * fg + 0.114 * fb;
-    const ink = lum > 145 ? '#181715' : '#f7f4ec';
+    const ink = eff ? eff.letters : lum > 145 ? '#181715' : '#f7f4ec';
 
     const cw = 1024, ch = Math.max(96, Math.round(1024 * (signH / Math.max(0.5, signW))));
     const fc = document.createElement('canvas'); fc.width = cw; fc.height = ch;
@@ -398,12 +367,6 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       fctx.fillStyle = isLight ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.14)';
       fctx.fillRect(0, 0, cw, 4);
       fctx.fillRect(0, ch - 4, cw, 4);
-      if (id === 'mcdonalds' || active.template === 'mcdonalds') {
-        // Real Amsterdam McDonald's horizontal warm timber-slat fascia!
-        fctx.fillStyle = '#3a2818'; fctx.fillRect(0, 0, cw, ch);
-        fctx.fillStyle = '#7c5632';
-        for (let y = 8; y < ch; y += 16) fctx.fillRect(0, y, cw, 9);
-      }
     };
     paintBg(fasciaHex, lum > 145);
 
@@ -414,7 +377,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         fctx.fillRect(cw * 0.14, ch * 0.28, cw * 0.72, ch * 0.44);
         return;
       }
-      const label = id === 'duck' ? 'DUCK STORE' : id === 'beter-bed' ? 'BETER BED' : id === 'dirk' ? 'Dirk' : id === 'mcdonalds' ? "McDonald's" : (id === 'ah' || id === 'albert-heijn') ? 'ah  Albert Heijn' : id === 'vomar' ? 'Vomar VOORDEELMARKT' : id === 'ijscuypje' ? '●  IJscuypje  ●' : id === 'de-pizzabakkers' ? 'DE PIZZABAKKERS' : id === 'cafecito' ? '°C  CAFECITO' : id === 'service-apotheek' ? 'Service Apotheek' : id === 'praxis' ? 'Praxis City' : id === 'spar-city' ? 'SPAR city' : id === 'aldi' ? 'ALDI' : id === 'lidl' ? 'LIDL' : id === 'starbucks' ? 'STARBUCKS COFFEE' : id === 'the-breakfast-club' ? 'the breakfast club' : id === 'loetje' ? 'Loetje' : id === 'simon-meijssen' ? 'Simon Meijssen' : id === 'grapedistrict' ? 'grapedistrict' : id === 'vanharen' ? 'vanHaren' : id === 'leen-bakker' ? 'Leen Bakker' : id === 'rituals' ? 'RITUALS...' : id === 'anne-and-max' ? 'Anne&Max' : id === 'zuivelhoeve' ? 'Zuivelhoeve' : id === 'simon-levelt' ? 'Simon Lévelt' : id === 'vlaamsch-broodhuis' ? 'VLAAMSCH BROODHUIS' : active.template === 'brownBar' && active.kind !== 'chain' ? ['CAFÉ DE SLUYS', 'SPECIAALBIER & JENEVER', 'EETCAFÉ ’T SMALLE', 'PROEFLOKAAL 1898'][variant % 4] : (active.name || '').toUpperCase();
+      const label = eff ? eff.word : active.template === 'brownBar' && active.kind !== 'chain' ? ['CAFÉ DE SLUYS', 'SPECIAALBIER & JENEVER', 'EETCAFÉ ’T SMALLE', 'PROEFLOKAAL 1898'][variant % 4] : (active.name || '').toUpperCase();
       let fontSize = Math.round(ch * (['febo', 'bbrood', 'lidl', 'aldi', 'dirk', 'loetje', 'jysk', 'kinki'].includes(id) ? 0.78 : 0.66));
       const genFonts = [
         `900 ${fontSize}px system-ui, -apple-system, "Segoe UI", sans-serif`,
@@ -435,37 +398,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       }
       fctx.textAlign = 'center';
       fctx.textBaseline = 'middle';
-      if (id === 'ah' || id === 'albert-heijn') {
-        const fs = Math.round(ch * 0.62);
-        fctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-        const tw = fctx.measureText('Albert Heijn').width;
-        const badgeS = Math.round(ch * 0.72);
-        const totalW = badgeS + 20 + tw;
-        const bx = (cw - totalW) / 2, by = (ch - badgeS) / 2;
-        fctx.fillStyle = '#009fe3';
-        fctx.beginPath();
-        fctx.moveTo(bx + badgeS * 0.5, by);
-        fctx.lineTo(bx + badgeS, by + badgeS * 0.34);
-        fctx.lineTo(bx + badgeS * 0.9, by + badgeS);
-        fctx.lineTo(bx + badgeS * 0.1, by + badgeS);
-        fctx.lineTo(bx, by + badgeS * 0.34);
-        fctx.closePath();
-        fctx.fill();
-        fctx.fillStyle = '#ffffff';
-        fctx.font = `900 ${Math.round(badgeS * 0.54)}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-        fctx.fillText('ah', bx + badgeS * 0.5, by + badgeS * 0.58);
-        fctx.fillStyle = '#009fe3';
-        fctx.font = `900 ${fs}px system-ui, -apple-system, "Segoe UI", sans-serif`;
-        fctx.textAlign = 'left';
-        fctx.fillText('Albert Heijn', bx + badgeS + 20, ch / 2 + 2);
-        return;
-      }
-      if (id === 'lidl') {
-        fctx.strokeStyle = '#d62026'; fctx.lineWidth = 10; fctx.strokeText(label, cw / 2, ch / 2 + 1);
-        fctx.fillStyle = '#f8d020'; fctx.fillText(label, cw / 2, ch / 2 + 1);
-        return;
-      }
-      fctx.fillStyle = overrideInk || (id === 'wakuli' ? '#1254c8' : id === 'action' ? '#0a58a8' : id === 'etos' ? '#0b4f9c' : (id === 'ah' || id === 'albert-heijn' || id === 'febo' || active.template === 'febo' || id === 'subway') ? '#ffffff' : id === 'zeeman' ? '#1246a8' : id === 'new-york-pizza' ? '#ffffff' : id === 'ijscuypje' ? '#1c4ea0' : id === 'dirk' ? '#ffffff' : id === 'mcdonalds' ? '#ffffff' : id === 'beter-bed' ? '#ff8c1a' : id === 'burger-king' ? '#d62300' : id === 'cafecito' || id === 'amsterdam-cheese-company' ? '#241e1a' : id === 'bbrood' || id === 'rituals' || id === 'simon-meijssen' || id === 'grapedistrict' || id === 'henri-willig' || id === 'simon-levelt' ? '#e8b848' : id === 'service-apotheek' ? '#16529c' : id === 'praxis' ? '#f4c818' : id === 'vanharen' ? '#f06418' : id === 'joe-and-the-juice' ? '#f4a8be' : id === 'blokker' || id === 'spar-city' || id === 'leen-bakker' || id === 'jysk' || id === 'odido' || id === 'loetje' || id === 'starbucks' || id === 'salsa-shop' || id === 'kinki' || id === 'kwantum' || id === 'zuivelhoeve' || id === 'wok-to-walk' || id === 'anne-and-max' || id === 'episode' || id === 'vlaamsch-broodhuis' ? '#ffffff' : id === 'aldi' ? '#ff9418' : ink);
+      fctx.fillStyle = overrideInk || ink;
       fctx.fillText(label, cw / 2, ch / 2 + 1);
     };
 
@@ -473,13 +406,13 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     fasciaTex.colorSpace = THREE.SRGBColorSpace;
     fasciaTex.anisotropy = 4;
 
-    const logo = preferCrispText.has(id) ? null : window.CanalRecallThreeBuildings?.lookupRetailLogo?.(active.id, active.template);
+    const logo = eff ? eff.logoRect : (id === 'vacant' || active.template === 'vacant') ? null : window.CanalRecallThreeBuildings?.lookupRetailLogo?.(active.id, active.template);
     if (logo) {
       drawFallbackText();
       loadLogoImg(logo.url, (limg) => {
         const sx = logo.nx * limg.naturalWidth, sy = logo.ny * limg.naturalHeight;
         const sw = logo.nw * limg.naturalWidth, sh = logo.nh * limg.naturalHeight;
-        if (sw / Math.max(1, sh) > 12) return; // keep crisp text for ultra-thin strips
+        if (!eff && sw / Math.max(1, sh) > 12) return; // keep crisp text for ultra-thin strips (generic cards only; the game draws a chain's logo whatever its shape)
         const probe = document.createElement('canvas'); probe.width = 96; probe.height = 48;
         const pctx = probe.getContext('2d');
         pctx.drawImage(limg, sx, sy, sw, sh, 0, 0, 96, 48);
@@ -497,8 +430,8 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         // Wok to Walk's W) made the top-left pixel the "background" and repainted the whole board in the ink colour.
         // When the corners disagree, the chain's own fascia colour (the game's) is the background.
         const cornerDiff = (a, c) => Math.abs(a[0] - c[0]) + Math.abs(a[1] - c[1]) + Math.abs(a[2] - c[2]);
-        const chainFascia = active.kind === 'chain' ? window.CanalRecallThreeBuildings?.lookupRetailChainLook?.(active.id)?.fascia : null;
-        if (bgC && chainFascia && corners.some(c => cornerDiff(c, bgC) > 36)) bgC = [...hexRgb(chainFascia), 255];
+        // A chain's logo cell is packed on its board colour (build-chain-logos.ts), so the board is the game's colour.
+        if (eff) bgC = [...hexRgb(eff.board), 255];
         if (bgC) {
           // ALWAYS full-bleed an opaque logo's background colour edge-to-edge across the entire fascia!
           finalHex = '#' + [bgC[0], bgC[1], bgC[2]].map(v => v.toString(16).padStart(2, '0')).join('');
@@ -994,10 +927,13 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     // the card's per-archetype room theme. Only chains that state them change; every other card is as before.
     const chainLook = active.kind === 'chain' ? window.CanalRecallThreeBuildings?.lookupRetailChainLook?.(active.id) : null;
     const baseTheme = roomThemeFor(arch, variant);
-    const theme = chainLook && (chainLook.frame || chainLook.awning) ? {
+    // Lane shops-onesource-20261211: every chain card takes the game's frame, its awning only where the game draws one,
+    // and a blade (gallery-only) in its board and letter colours, never a hand-picked brand colour.
+    const theme = chainLook ? {
       ...baseTheme,
-      ...(chainLook.frame ? { frame: parseInt(chainLook.frame.slice(1), 16) } : {}),
-      ...(chainLook.awning ? { awning: [chainLook.awning, chainLook.awning], awningSolid: true, valanceInk: chainLook.letters } : {}),
+      frame: parseInt(chainLook.frame.slice(1), 16),
+      ...(chainLook.awning ? { awning: [chainLook.awning, chainLook.awning], awningSolid: true, valanceInk: chainLook.letters } : { awning: undefined, awningSolid: undefined, valanceInk: undefined, valanceTag: undefined }),
+      ...(baseTheme.blade && baseTheme.blade.glyph !== 'barber' ? { blade: { hex: parseInt(chainLook.board.slice(1), 16), glyph: 'chainWord', word: chainLook.word, ink: chainLook.letters } } : {}),
     } : baseTheme;
     const isGenArch = active.kind !== 'chain' && shape === 'pui' && arch !== 'vacant' && arch !== 'redLight';
     const gen = isGenArch ? {
@@ -1321,7 +1257,13 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         bg.fillRect(0, 0, 128, 128);
         bg.strokeStyle = 'rgba(255,255,255,0.6)'; bg.lineWidth = 6; bg.strokeRect(6, 6, 116, 116);
         bg.fillStyle = '#ffffff'; bg.textAlign = 'center'; bg.textBaseline = 'middle';
-        if (theme.blade.glyph === 'cross') { bg.fillRect(50, 24, 28, 80); bg.fillRect(24, 50, 80, 28); }
+        if (theme.blade.glyph === 'chainWord') {
+          // A chain's blade: its word in its letters on its board (shops-onesource), fitted to the 128 px square.
+          bg.fillStyle = theme.blade.ink; let fs = 40; bg.font = `900 ${fs}px system-ui,sans-serif`;
+          while (fs > 12 && bg.measureText(theme.blade.word).width > 104) { fs -= 2; bg.font = `900 ${fs}px system-ui,sans-serif`; }
+          bg.fillText(theme.blade.word, 64, 66);
+        }
+        else if (theme.blade.glyph === 'cross') { bg.fillRect(50, 24, 28, 80); bg.fillRect(24, 50, 80, 28); }
         else if (theme.blade.glyph === 'ah') {
           bg.fillStyle = '#009fe3';
           bg.beginPath(); bg.moveTo(64, 18); bg.lineTo(108, 48); bg.lineTo(100, 108); bg.lineTo(28, 108); bg.lineTo(20, 48); bg.closePath(); bg.fill();

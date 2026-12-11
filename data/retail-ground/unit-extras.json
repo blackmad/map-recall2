@@ -1,0 +1,7 @@
+{
+ "note": "scripts/retail-ground/template-units.ts: businesses David named in ride notes that the staleness `unseated` list misses (OSM node ids, checked against the Overpass cache). Each gets a unit on its pand like an unseated one.",
+ "nodes": [
+  { "id": 1687467626, "name": "Maracuyá", "note": "e5e8bbab", "checked": "OSM check_date 2025-07-27" },
+  { "id": 4714011113, "name": "Johnny at the Spot", "note": "8d5fcc65", "checked": "OSM check_date 2025-12-13" }
+ ]
+}
