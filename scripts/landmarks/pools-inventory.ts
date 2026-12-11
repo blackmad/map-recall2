@@ -18,6 +18,7 @@ import {execFileSync} from 'node:child_process';
 import {cachedJson, http} from '../pand-reference/core.ts';
 import {lngLatToRd, rdToLngLat} from '../../src/canalRecall/rdCoordinates.ts';
 import {listPanos} from '../pand-reference/select.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
 
 http.userAgent = 'MapRecall/1.0 (+https://github.com/blackmad/map-recall2)';
 http.minGapMs = 150;
@@ -99,7 +100,7 @@ async function pandsNear(rs: P[][], pad: number): Promise<Pand[]> {
 
 // ---- ride exposure ----
 type Seg = {a: P; b: P; len: number};
-const routing = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8'));
+const routing = routingWayRecords(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')));
 const segs: Seg[] = [];
 for (const s of routing) for (let i = 1; i < s.path.length; i++) { const a = m(s.path[i - 1][1], s.path[i - 1][0]), b = m(s.path[i][1], s.path[i][0]); segs.push({a, b, len: Math.hypot(b[0] - a[0], b[1] - a[1])}); }
 function exposure(rs: P[][], R = 60) {

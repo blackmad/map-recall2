@@ -290,8 +290,8 @@ export function lookupRetailLogo(id: string, template?: string): { url: string; 
  *  (retailChainLook.ts effectiveChainLook: board and letters after the measured-board fix, frame, awning, and the logo or
  *  the lettered word), so the Shopfronts page's cards draw the game's colours instead of a hand-kept copy. `fascia` and
  *  `letters` stay as aliases of `board` and the board's letters. Null for an unknown chain. */
-export function lookupRetailChainLook(id: string): (EffectiveChainLook & { fascia: string; logoRect: ReturnType<typeof lookupRetailLogo> }) | null {
-  const look = effectiveChainLook(id);
+export function lookupRetailChainLook(id: string, pand?: string | null): (EffectiveChainLook & { fascia: string; logoRect: ReturnType<typeof lookupRetailLogo> }) | null {
+  const look = effectiveChainLook(id, pand ? { pand } : {});
   if (!look) return null;
   let logoRect: ReturnType<typeof lookupRetailLogo> = null;
   if (look.logo?.kind === 'chainPage') {

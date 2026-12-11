@@ -311,6 +311,28 @@
    "why": "end away from the span middle"
   },
   {
+   "pand": "0363100012175355",
+   "host": "0363100012175313",
+   "name": "Cafe Moda",
+   "street": "Kalverstraat",
+   "flats": 0,
+   "otherFlats": 0,
+   "frontM": 5.71,
+   "door": null,
+   "why": "no flats"
+  },
+  {
+   "pand": "0363100012175313",
+   "host": "0363100012175313",
+   "name": "Cafe Moda",
+   "street": "Kalverstraat",
+   "flats": 0,
+   "otherFlats": 0,
+   "frontM": 3.48,
+   "door": null,
+   "why": "no flats"
+  },
+  {
    "pand": "0363100012086694",
    "host": "0363100012081099",
    "name": "Decor",
@@ -1565,24 +1587,24 @@
    "why": "end away from the span middle"
   },
   {
-   "pand": "0363100012168049",
-   "host": "0363100012168049",
-   "name": "McDonald's",
-   "street": "Nieuwendijk",
-   "flats": 0,
-   "otherFlats": 0,
-   "frontM": 3.06,
-   "door": null,
-   "why": "no flats"
-  },
-  {
    "pand": "0363100012167973",
    "host": "0363100012168049",
    "name": "McDonald's",
    "street": "Nieuwendijk",
    "flats": 0,
    "otherFlats": 0,
-   "frontM": 5.08,
+   "frontM": 6.36,
+   "door": null,
+   "why": "no flats"
+  },
+  {
+   "pand": "0363100012168049",
+   "host": "0363100012168049",
+   "name": "McDonald's",
+   "street": "Nieuwendijk",
+   "flats": 0,
+   "otherFlats": 0,
+   "frontM": 6.27,
    "door": null,
    "why": "no flats"
   },
@@ -1781,6 +1803,28 @@
    "flats": 2,
    "otherFlats": 0,
    "frontM": 5.76,
+   "door": "edge",
+   "why": "end away from the span middle"
+  },
+  {
+   "pand": "0363100012175625",
+   "host": "0363100012175625",
+   "name": "Secret Garden",
+   "street": "Reguliersdwarsstraat",
+   "flats": 0,
+   "otherFlats": 0,
+   "frontM": 7.3,
+   "door": null,
+   "why": "no flats"
+  },
+  {
+   "pand": "0363100012175624",
+   "host": "0363100012175625",
+   "name": "Secret Garden",
+   "street": "Reguliersdwarsstraat",
+   "flats": 3,
+   "otherFlats": 0,
+   "frontM": 4.99,
    "door": "edge",
    "why": "end away from the span middle"
   },

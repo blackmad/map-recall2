@@ -7,6 +7,7 @@ import zlib from 'node:zlib';
 import { type BagUsesTable } from '../../src/canalRecall/shopGate.ts';
 import { ringEdges } from '../../src/canalRecall/retailHosting.ts';
 import { FRONT_HIGHWAYS, SegmentGrid, streetDistance } from '../../src/canalRecall/streetFronts.ts';
+import { routingWaySegments, type RoutingWay } from '../../src/canalRecall/routingWayParts.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 export const CACHE = arg('cache') ?? '.cache/retail-ground/overpass.json';
@@ -44,9 +45,11 @@ for (const x of fs.readdirSync(root)) for (const f of fs.readdirSync(path.join(r
 }
 // Street-facing walls as the mesher decides them (streetFronts.ts): a FRONT_HIGHWAYS way within reach, unobstructed.
 const streetSegs: number[] = [];
-for (const w of JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')) as Array<{ highway?: string; path: [number, number][] }>) {
+// Every part of a way (routingWayParts.ts): `path` alone dropped the Leidsestraat's shopping stretch.
+const routing = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')) as Array<RoutingWay & { name?: string; highway?: string }>;
+for (const w of routing) {
   if (w.highway && !FRONT_HIGHWAYS.has(w.highway)) continue;
-  for (let i = 1; i < w.path.length; i++) { const a = local(w.path[i - 1][1], w.path[i - 1][0]), b = local(w.path[i][1], w.path[i][0]); streetSegs.push(a[0], a[1], b[0], b[1]); }
+  for (const [p, q] of routingWaySegments(w)) { const a = local(p[1], p[0]), b = local(q[1], q[0]); streetSegs.push(a[0], a[1], b[0], b[1]); }
 }
 export const streets = new SegmentGrid(Float32Array.from(streetSegs)), walls = new SegmentGrid(Float32Array.from(wallSegs), 25, Int32Array.from(wallOwners));
 export const facing = (c: { owner?: number }, e: ReturnType<typeof ringEdges>[number]) => streetDistance(e, streets, walls, (c as Building).owner) < Infinity;
@@ -58,8 +61,8 @@ export const bagKey = (id: string) => id.replace(/^NL\.IMBAG\.Pand\./, '');
 
 // Round 8: the named street segments (any highway with a name), for atOnStreetWall (retailAddress.ts).
 export const namedSegs: { name: string; x0: number; y0: number; x1: number; y1: number }[] = [];
-for (const w of JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')) as Array<{ name?: string; path: [number, number][] }>) {
+for (const w of routing) {
   if (!w.name) continue;
-  for (let i = 1; i < w.path.length; i++) { const a = local(w.path[i - 1][1], w.path[i - 1][0]), b = local(w.path[i][1], w.path[i][0]); namedSegs.push({ name: w.name, x0: a[0], y0: a[1], x1: b[0], y1: b[1] }); }
+  for (const [p, q] of routingWaySegments(w)) { const a = local(p[1], p[0]), b = local(q[1], q[0]); namedSegs.push({ name: w.name, x0: a[0], y0: a[1], x1: b[0], y1: b[1] }); }
 }
 export const lngLatOf = (x: number, y: number): [number, number] => [x / KX + 4.9, y / KY + LAT0];
