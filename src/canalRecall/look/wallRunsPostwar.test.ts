@@ -59,3 +59,23 @@ test('pre-1945 pands in no run draw byte-identically; in a run they take the run
   assert.ok(onRun.filter((s, k) => s !== offRun[k] && s.includes('"wallRun":"run:test"')).length >= years.length - 1,
     'a pre-1945 pand with a run stamp takes the run seed under the flag');
 });
+
+test('a house with its own spec wall keeps drawing it in a run, byte-identically', () => {
+  const years = [1700, 1880, 1905, 1930];
+  const spec = years.map((y, i) => { const f = pand(700 + i, y, 12, 6, 10, 'woonfunctie', 'run:test'); (f.properties as Record<string, unknown>).specRecipe = { wallHex: '#7a4535' }; return f; });
+  resetWallRunsFlag(false); const off = spec.map(mesh);
+  resetWallRunsFlag(true); const on = spec.map(mesh);
+  resetWallRunsFlag();
+  assert.deepEqual(on, off);
+});
+
+test("a run's measured wall reaches the mesher in the tiles' encoding (#rrggbb:<family index>)", () => {
+  const withIdx = pand(800, 1902, 12, 6, 10, 'woonfunctie', 'run:measured'), bare = pand(800, 1902, 12, 6, 10, 'woonfunctie', 'run:measured'), none = pand(800, 1902, 12, 6, 10, 'woonfunctie', 'run:measured');
+  (withIdx.properties as Record<string, unknown>).wallRunHex = '#5f5141:2';
+  (bare.properties as Record<string, unknown>).wallRunHex = '#5f5141';
+  resetWallRunsFlag(true);
+  const [a, b, c] = [withIdx, bare, none].map(f => meshBuildingFor(f, 'photo')!.wallHex);
+  resetWallRunsFlag();
+  assert.equal(a, b);
+  assert.notEqual(a, c, 'the measured wall replaces the run draw');
+});

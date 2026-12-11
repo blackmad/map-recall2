@@ -203,35 +203,74 @@ const medianLabHex = (hexes: readonly string[]) => {
   const med = (k: number) => { const v = labs.map(l => l[k]).sort((x, y) => x - y), n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
   return hexOf(labToRgb([med(0), med(1), med(2)]));
 };
+/**
+ * The run evidence sources, strongest first (lane wall-runs, 2026-12-11). A pand with several readings contributes its
+ * strongest; a run uses its photo-read members (RUN_PHOTO_READ) and falls back on the weaker judged readings only when it
+ * has none. Within the pool every reading counts once (median, and the painted-run rule below).
+ *   spec-reviewed  a HouseSpec wall a person reviewed or authored (`src.wallHex` reviewed | author)
+ *   spec-measured  a HouseSpec wall measured on the street-level panorama (streetlevel-measured)
+ *   face           a block-face house's palette brick: its own override or design palette, else the strip measurement
+ *   survey         the wall survey (`wall-families.json` `pands`)
+ *   judged-row     a judged district row's wall (`front-records/row-front.json`, wall.source judged)
+ */
+export const RUN_EVIDENCE_TRUST = ['spec-reviewed', 'spec-measured', 'face', 'survey', 'judged-row'] as const;
+export type RunEvidenceTier = typeof RUN_EVIDENCE_TRUST[number];
+export const RUN_PHOTO_READ: ReadonlySet<RunEvidenceTier> = new Set(['spec-reviewed', 'spec-measured', 'face', 'survey']);
+/** One pand's wall reading as run evidence: the colour its own source draws, its family, and the source. */
+export type RunReading = { hex: string; family: WallFamily; tier: RunEvidenceTier };
+/** Per bare pand number (no NL.IMBAG.Pand. prefix), keep the stronger of two readings. */
+export function addRunReading(into: Map<string, RunReading>, pandId: string, r: RunReading): void {
+  const id = pandId.replace(/^NL\.IMBAG\.Pand\./, ''), have = into.get(id);
+  if (!have || RUN_EVIDENCE_TRUST.indexOf(r.tier) < RUN_EVIDENCE_TRUST.indexOf(have.tier)) into.set(id, r);
+}
+/** The wall survey as run readings (tier `survey`). */
+export function surveyRunReadings(t: WallFamilyTable = T): Map<string, RunReading> {
+  const out = new Map<string, RunReading>();
+  for (const [id, [hex, family]] of Object.entries(t.pands)) out.set(id, { hex, family, tier: 'survey' });
+  return out;
+}
 export type RunEvidence = {
   /** The run's measured wall, encoded for the tiles' `runWalls` (`#rrggbb:<index into WALL_FAMILIES>`), or null. */
   value: string | null;
-  /** Measured members with a reading, of them painted or rendered. */
+  /** Members with a reading in the pool used (photo-read, else judged), of them painted or rendered. */
   measured: number; painted: number;
   /** Painted or rendered readings the run carries (they make it a painted run), and those it overrides with its brick. */
   paintKept: number; paintOverridden: number;
+  /** Which pool decided: photo-read readings, judged rows only, or none. */
+  pool: 'photo' | 'judged' | null;
+  /** Readings in the pool by source. */
+  tiers: Partial<Record<RunEvidenceTier, number>>;
 };
 /**
- * A run's measured wall from its members' own readings (`pands`), offline (build-wall-rows.ts stamps `runWalls`):
- *  - painted run: >= RUN_PAINT_MIN_MEMBERS painted/rendered readings that are >= RUN_PAINT_MIN_SHARE of the measured
- *    members: the commonest painted family among them, the per-channel Lab median of that family's readings;
+ * A run's wall from its members' own readings, offline (build-wall-rows.ts stamps `runWalls`). The pool is the members'
+ * photo-read readings, else (none) their judged-row readings; then:
+ *  - painted run: >= RUN_PAINT_MIN_MEMBERS painted/rendered readings that are >= RUN_PAINT_MIN_SHARE of the pool: the
+ *    commonest painted family among them, the per-channel Lab median of that family's readings;
  *  - else the Lab median of the brick readings (painted ones overridden);
  *  - else no value (the run draws among the brick families; a lone painted reading is overridden all the same).
+ * `readings` defaults to the wall survey alone (the rule as first published).
  */
-export function runEvidence(pandIds: readonly string[], t: WallFamilyTable = T, minMembers = RUN_PAINT_MIN_MEMBERS, minShare = RUN_PAINT_MIN_SHARE): RunEvidence {
-  const rows = pandIds.map(id => t.pands[id.replace(/^NL\.IMBAG\.Pand\./, '')]).filter((r): r is [string, WallFamily] => !!r);
-  const painted = rows.filter(r => PAINTED_FAMILIES.has(r[1])), brick = rows.filter(r => !PAINTED_FAMILIES.has(r[1]));
-  const base = { measured: rows.length, painted: painted.length };
+export function runEvidence(pandIds: readonly string[], t: WallFamilyTable = T, minMembers = RUN_PAINT_MIN_MEMBERS, minShare = RUN_PAINT_MIN_SHARE, readings?: ReadonlyMap<string, RunReading>): RunEvidence {
+  const all = pandIds.map(id => { const k = id.replace(/^NL\.IMBAG\.Pand\./, ''); return readings ? readings.get(k) : (r => r ? { hex: r[0], family: r[1], tier: 'survey' as const } : undefined)(t.pands[k]); })
+    .filter((r): r is RunReading => !!r);
+  const photo = all.filter(r => RUN_PHOTO_READ.has(r.tier)), rows = photo.length ? photo : all;
+  const pool = rows.length ? (photo.length ? 'photo' as const : 'judged' as const) : null;
+  const tiers: Partial<Record<RunEvidenceTier, number>> = {};
+  for (const r of rows) tiers[r.tier] = (tiers[r.tier] ?? 0) + 1;
+  const painted = rows.filter(r => PAINTED_FAMILIES.has(r.family)), brick = rows.filter(r => !PAINTED_FAMILIES.has(r.family));
+  const base = { measured: rows.length, painted: painted.length, pool, tiers };
   if (painted.length >= minMembers && painted.length >= minShare * rows.length) {
     const tally = new Map<WallFamily, number>();
-    for (const r of painted) tally.set(r[1], (tally.get(r[1]) ?? 0) + 1);
+    for (const r of painted) tally.set(r.family, (tally.get(r.family) ?? 0) + 1);
     const family = [...tally].sort((x, y) => y[1] - x[1] || WALL_FAMILIES.indexOf(x[0]) - WALL_FAMILIES.indexOf(y[0]))[0][0];
-    const hex = medianLabHex(painted.filter(r => r[1] === family).map(r => r[0]));
+    const hex = medianLabHex(painted.filter(r => r.family === family).map(r => r.hex));
     return { ...base, value: `${hex}:${WALL_FAMILIES.indexOf(family)}`, paintKept: painted.length, paintOverridden: 0 };
   }
   if (brick.length) {
-    const hex = medianLabHex(brick.map(r => r[0]));
-    return { ...base, value: `${hex}:${WALL_FAMILIES.indexOf(wallFamilyOf(rgbOf(hex)))}`, paintKept: 0, paintOverridden: painted.length };
+    const hex = medianLabHex(brick.map(r => r.hex));
+    // The median of brick readings is brick: a dull median that classifies as paint keeps the brick family nearest it.
+    const f = wallFamilyOf(rgbOf(hex)), family = PAINTED_FAMILIES.has(f) ? (rgbToLab(rgbOf(hex))[0] < 36 ? 'dark-brick' : 'brown-brick') : f;
+    return { ...base, value: `${hex}:${WALL_FAMILIES.indexOf(family)}`, paintKept: 0, paintOverridden: painted.length };
   }
   return { ...base, value: null, paintKept: 0, paintOverridden: painted.length };
 }
