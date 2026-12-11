@@ -1,5 +1,5 @@
 {
-  "toolchain": "fc9e2ff82d5d0d76ca00c9172658197cac2641ffa584e37020bd8bbe5fc1a711",
+  "toolchain": "465a0390919d13ff46db5465a19a29c8556bc404b45aa3ab570567ab60ee64fa",
   "models": {
     "abn-amro-hoofdkantoor": "37321cc96cce197685765f900b3aea511e90e89902beac7c3585a4401e83ea1d",
     "academie-theater-dans": "ddf03a0dcb9143561c984c439e83f2c34dce693e1d3c6429a7f2178ff109ecde",
@@ -807,6 +807,7 @@
     "weteringschans-corner-office": "f0caf4890d6749f87d12d63a59f17d87b530926424a0dd3b3578875bde399024",
     "wg-bastiaansestraat-2-10": "04f459ce8aef7e9c2c8ccd2635ae07c0be390943281551f34259e82e87d09d09",
     "wg-helmersplantsoen-1-11": "d75258e4ae3c55e0981a075700b3f35edd5a0ef0dcfb89a40e7badb967c55de4",
+    "wg-pesthuislaan-2-88": "bd315eb675435112c77135fa67fcde8f8fe7f77f7a8f2e52aa796b1d78de2987",
     "wiborgeiland-76": "5368651e8b4d4d06a1686b830300d94a67367f5cc7b6a044fdf6546f5e3fe02c",
     "wilhelmina-ruiterstandbeeld": "2395a19d96d0d0f46f68968542f33aed447d7d2aac4ba477f95ec6a03c5e4935",
     "wilhelminatoren": "e952ee0d1243e71f6b0550a76f848fdbf8d6091f22be8a2db2ec5be1f11fc4e0",

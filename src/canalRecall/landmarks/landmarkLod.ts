@@ -192,6 +192,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Wilhelmina Gasthuis hoofdgebouw wings (same lane): 20k triangles of speklagen and sashes, cap with the fleet
   'wg-helmersplantsoen-1-11': 350,
   'wg-bastiaansestraat-2-10': 350,
+  'wg-pesthuislaan-2-88': 350,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

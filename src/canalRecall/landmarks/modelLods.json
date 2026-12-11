@@ -10430,5 +10430,18 @@
    "triangles": 348,
    "cap": 350
   }
+ },
+ "wg-pesthuislaan-2-88": {
+  "sourceHash": "851b97308986eb41",
+  "buildVersion": 2,
+  "bytes": 61656,
+  "triangles": 3399,
+  "lod2": {
+   "sourceHash": "851b97308986eb41",
+   "buildVersion": 6,
+   "bytes": 10680,
+   "triangles": 348,
+   "cap": 350
+  }
  }
 }

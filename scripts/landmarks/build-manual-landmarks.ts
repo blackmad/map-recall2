@@ -161,6 +161,7 @@ import {buildBredeSchoolKinkerbuurt} from './brede-school-kinkerbuurt-builder';
 import {buildLab111} from './lab111-builder';
 import {buildWgHelmersplantsoen111} from './wg-helmersplantsoen-1-11-builder';
 import {buildWgBastiaansestraat210} from './wg-bastiaansestraat-2-10-builder';
+import {buildWgPesthuislaan288} from './wg-pesthuislaan-2-88-builder';
 import {buildKohnstammhuis} from './kohnstammhuis-builder';
 import {buildShellTechnologyCentre} from './shell-technology-centre-builder';
 import {buildBookingHq} from './booking-hq-builder';
@@ -1222,6 +1223,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='lab111')buildLab111(w,d,helpers);
     else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
     else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);
+    else if(id==='wg-pesthuislaan-2-88')buildWgPesthuislaan288(w,d,helpers);
     else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
     else if(['wereldmuseum-amsterdam','dutch-resistance-museum','allard-pierson'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
     else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);

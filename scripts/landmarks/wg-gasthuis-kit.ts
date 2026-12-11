@@ -76,6 +76,46 @@ function boxBandOut(b: BuildingTools, F: FR, t0: number, t1: number, y0: number,
   boxBand(b, shift, t0, t1, y0, y1, o1 - o0, WG.iron);
 }
 
+/**
+ * The pavilion style of the later WG wards (Pesthuislaan; measured on wg-pesthuislaan-2-88 w04-67, TMX7316010203-002060 2021,
+ * 50 px/m, bottom = street): a ground and a first storey of segmental-headed sashes (1.36-4.66 and 6.36-9.56 m, 1.45 m on a
+ * 3.8 m pitch, white keystoned arches) with narrow lights (0.8 m, 1.56-3.56 m) between the ground-floor ones, a second storey
+ * of wide flat-headed windows (11.26-13.6 m, 1.8 m on a 2.8 m pitch), cream courses at the sill and head lines, a white
+ * cornice at 14.4 m and a white rendered attic storey set back above it. `pav*` leave the hoofdgebouw style above untouched.
+ */
+export const PAV_COURSES = [1.25, 3.55, 4.7, 6.25, 8.6, 9.65, 11.15, 13.7];
+const PAV_SASH: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.045, frame: WG.frame, cols: 2, rows: 3};
+const PAV_WIDE: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.045, frame: WG.frame, cols: 2, rows: 2};
+const evenly = (len: number, pitch: number) => { const n = Math.floor((len - 0.8) / pitch); return n < 1 ? [] : Array.from({length: n}, (_, k) => len / 2 - (n - 1) * pitch / 2 + k * pitch); };
+export function pavWins(len: number, yb: number, yt: number): Win[] {
+  const fits = (y: [number, number]) => y[0] > yb + 0.3 && y[1] < yt - 0.4;
+  const out: Win[] = [];
+  const main = evenly(len, 3.8);
+  for (const y of [[1.36, 4.66], [6.36, 9.56]] as [number, number][]) if (fits(y)) for (const s of main) out.push({s, w: 1.45, y, o: PAV_SASH, head: {spring: y[1] - 0.25, segmental: true}});
+  if (fits([1.56, 3.56])) for (let k = 0; k + 1 < main.length; k++) out.push({s: (main[k] + main[k + 1]) / 2, w: 0.8, y: [1.56, 3.56], o: {...PAV_SASH, cols: 1}});
+  if (fits([11.26, 13.6])) for (const s of evenly(len, 2.8)) out.push({s, w: 1.8, y: [11.26, 13.6], o: PAV_WIDE});
+  return out;
+}
+/** Cream courses at the sill and head lines, 5 cm proud, broken round the windows; the white cornice when the wall reaches it. */
+export function pavCourses(len: number, top: number, wins: Win[]) {
+  return (b: BuildingTools, F: FR) => {
+    for (const y of PAV_COURSES) {
+      if (y > top - 0.4) continue;
+      const cuts = wins.filter(w => w.y[0] - 0.05 < y + 0.12 && w.y[1] + 0.3 > y).map(w => [w.s - w.w / 2 - 0.08, w.s + w.w / 2 + 0.08]).sort((a, c) => a[0] - c[0]);
+      let t = 0.05;
+      for (const [a, c] of [...cuts, [len - 0.05, len]]) { if (a - t > 0.2) longBand(b, F, t, a, y, y + 0.12, 0.05, WG.band); t = Math.max(t, c); }
+    }
+    if (top > 14.9) longBand(b, F, 0, len, 14.4, 14.7, 0.3, WG.iron);
+  };
+}
+export function pavZone(g: {len: number; yb: number; yt: number}): Zone {
+  if (g.len < 2.0 || g.yt - g.yb < 2) return {bands: [[99, g.yb > 13 ? WG.iron : WG.brick]], rows: []};
+  // the white attic storey behind the cornice: a band of windows
+  if (g.yb > 13) return {bands: [[99, WG.iron]], rows: [{y: [g.yb + 0.35, Math.min(g.yt - 0.3, g.yb + 1.9)], pitch: 1.4, w: 1.1, o: {...PAV_WIDE, rows: 1}}]};
+  const wins = pavWins(g.len, g.yb, g.yt);
+  return {bands: g.yb < 0.3 ? [[1.0, WG.stone], [99, WG.brick]] : [[99, WG.brick]], rows: [], wins, extra: g.yb < 0.3 ? pavCourses(g.len, g.yt, wins) : undefined};
+}
+
 export function buildWgWing(b: BuildingTools, src: Src, fronts: Front[]) {
   buildHandBlock(b, {
     src, fronts, wall: WG.brick, roof: WG.roof, ledge: WG.stone, setbackAbove: 99,

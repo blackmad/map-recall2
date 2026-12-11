@@ -3,7 +3,12 @@
  "id": "wg-pesthuislaan-2-88",
  "pand": "0363100012138947",
  "brief": "scripts/landmarks/wg-pesthuislaan-2-88-brief.md",
- "signature": [],
+ "signature": [
+  "cream-courses",
+  "keystoned-sashes",
+  "white-attic",
+  "curtain-wall"
+ ],
  "walls": [
   {
    "tag": "w01-247",
@@ -16,8 +21,21 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00187",
    "capturedAt": "2025-07-31",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "curtain-wall",
+     "kind": "window-shape",
+     "where": "the glazed block: white-framed curtain walls with timber spandrels, curved at the end",
+     "approxSizeM": [
+      32,
+      13
+     ],
+     "plan": "simplified",
+     "how": "curtain zone: 1.45 m lights on 1.6 m, rows of 2.9 m between timber spandrels; the curve is the 3DBAG facets",
+     "seenIn": "recording_2025"
+    }
+   ]
   },
   {
    "tag": "w02-247",
@@ -30,7 +48,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00195",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -44,7 +62,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003552",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -58,8 +76,45 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003545",
    "capturedAt": "2021-03-25",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-courses",
+     "kind": "other",
+     "where": "cream courses at every sill and head line",
+     "approxSizeM": [
+      23,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "pavCourses, 5 cm proud, broken round the windows",
+     "seenIn": "TMX7316010203-002060"
+    },
+    {
+     "id": "keystoned-sashes",
+     "kind": "window-shape",
+     "where": "segmental-headed sashes with white keystoned arches, two storeys; wide flat-headed windows above",
+     "approxSizeM": [
+      1.45,
+      3.3
+     ],
+     "plan": "simplified",
+     "how": "pavWins segmental heads; the white voussoirs are not separate pieces",
+     "seenIn": "TMX7316010203-002060"
+    },
+    {
+     "id": "white-attic",
+     "kind": "other",
+     "where": "white cornice and the white rendered attic storey with its window band",
+     "approxSizeM": [
+      23,
+      2.5
+     ],
+     "plan": "simplified",
+     "how": "cornice band 14.4-14.7 m 0.3 m proud; attic walls white with a window row",
+     "seenIn": "TMX7316010203-002060"
+    }
+   ]
   },
   {
    "tag": "w05-337",
@@ -72,7 +127,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00212",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -86,7 +141,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00214",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -100,7 +155,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003548",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -114,7 +169,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003566",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -128,7 +183,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00191",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -142,7 +197,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00198",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -156,7 +211,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003556",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -170,8 +225,24 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003568",
    "capturedAt": "2021-03-25",
-   "checked": false,
-   "items": []
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-lettering",
+     "kind": "lettering",
+     "where": "lettering on the tower top",
+     "approxSizeM": [
+      3,
+      0.4
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.4 m letters on a courtyard tower, unreadable at ride distance"
+     },
+     "seenIn": "TMX7316010203-002060"
+    }
+   ]
   },
   {
    "tag": "w13-157",
@@ -184,7 +255,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003569",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -198,7 +269,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003550",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -212,7 +283,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003546",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -226,7 +297,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003555",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -240,7 +311,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002060_pano_0000_003542",
    "capturedAt": "2021-03-25",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -254,7 +325,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00216",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -268,7 +339,7 @@
    "evidence": "photo",
    "panoId": "TMX7316010203-002788_pano_0000_000090",
    "capturedAt": "2022-09-02",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -282,7 +353,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00194",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   },
   {
@@ -296,7 +367,7 @@
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-03-10_00188",
    "capturedAt": "2025-07-31",
-   "checked": false,
+   "checked": true,
    "items": []
   }
  ],
