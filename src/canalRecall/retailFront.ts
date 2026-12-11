@@ -22,7 +22,7 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, roomTris } from './shopProps/interiors.js';
 import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
-import { TPL_BLADE } from './retailR3.js';
+import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
@@ -228,11 +228,11 @@ export class Builder {
     }
   }
   /** The word centred on [a0, a1] at height zMid, letters at most `maxH` m tall, from the logo layer's lettering cell
-   *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. */
-  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): void {
-    if (this.far || (layer === undefined && !face)) return;
+   *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. Returns the lettering's extent along the wall (null: none drawn). */
+  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): [number, number] | null {
+    if (this.far || (layer === undefined && !face)) return null;
     const fit = fitWord(text, a1 - a0, maxH, face?.face);
-    if (!fit) return;
+    if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
     for (const q of quads) {
@@ -244,6 +244,7 @@ export class Builder {
       const wc = wordColours(hex, board);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
+    return [w0, w0 + width * h];
   }
 }
 
@@ -877,6 +878,23 @@ export function templateBladeBand(top: number, on = TPL_BLADE.on()): [number, nu
 /** `?noEmptyBoard=1` (cluster R6c, note 4c8f913e, Jan Pieter Heijestraat: "why no name/sign?"): a front with nothing to
  *  letter on its board: a name template (`word: 'name'`) whose row has no name, no logo, no chain, no measured board, no
  *  red-light or frame head, and no span (a span member's board carries the run's word). Such a row drew a blank board. */
+/** Blade placements city-wide (extras-census.ts): drawn as before, moved to the free end, or dropped. */
+export const BLADE_STATS = { kept: 0, moved: 0, dropped: 0 };
+/**
+ * Where a template's blade hangs (along-wall m), or null for none. Before: 0.3 m in from the end away from the door,
+ * whatever the board says; a span member's end (shopSpan.ts) is mid-run, under the run's word (note 6a5d75e4, Overtoom
+ * apotheek: "perpendicular sign right in the middle of the sign words"). Now (BLADE_CLEAR): only a free end (not joined
+ * to the next member) whose 0.3 m board stands clear of the lettering this front draws (`word`, with 0.15 m air); the
+ * door's choice first, else the other end, else no blade.
+ */
+export function templateBladeAt(prefer: 'start' | 'end', s0: number, s1: number, span: RetailFrontInput['span'], word: [number, number] | null, on = BLADE_CLEAR.on()): number | null {
+  const ends = { start: s0 + 0.3, end: s1 - 0.3 };
+  if (!on) return ends[prefer];
+  const free = (k: 'start' | 'end') => !(k === 'start' ? span?.joinStart : span?.joinEnd) && !(word && ends[k] > word[0] - 0.15 && ends[k] < word[1] + 0.15);
+  const k = free(prefer) ? prefer : free(prefer === 'start' ? 'end' : 'start') ? (prefer === 'start' ? 'end' : 'start') : null;
+  BLADE_STATS[k === null ? 'dropped' : k === prefer ? 'kept' : 'moved']++;
+  return k === null ? null : ends[k];
+}
 export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boolean {
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
 }
@@ -949,8 +967,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Storefronts 2.0: enforce 0.22 m horizontal safe inset inside piers so long wordmarks never clip at the edge.
   const safeInset = Math.max(0.22, FRONT.postM);
   const availW = Math.max(0, (w1 - w0) - safeInset * 2);
+  // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
+  let drawnWord: [number, number] | null = null;
   if (onWall && word && availW > 0.4) {
-    b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters);
+    drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters);
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
     const hM = chainBox ? FRONT.fasciaM - 0.08 : box ? 0.85 : input.chain ? FRONT.fasciaM - 0.1 : FRONT.fasciaM - 0.12;
@@ -962,9 +982,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const z0 = (top + bottom) / 2 - actualH / 2;
     // `?signFlush=1` (signFlush.ts logoTint): a chain page's ground texels take the quad's tint, the board.
     b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board));
+    drawnWord = [mid - wM / 2, mid + wM / 2];
   } else if (word && !look.glassWord && availW > 0.4) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
+    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
   }
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
@@ -1045,8 +1066,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       else b.slope(p0, p1, 1.1, bottom - 0.05, bottom - 0.55, awning);
     }
   }
-  if (look.blade) {
-    const at = door && door.a0 < (s0 + s1) / 2 ? s0 + 0.3 : s1 - 0.3;
+  const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
+  if (look.blade && bladeAt !== null) {
+    const at = bladeAt;
     const [z0, z1] = templateBladeBand(top);
     b.box(at - 0.025, at + 0.025, 0.05, 0.65, z1, z1 + TEMPLATE_BLADE.bracketM, '#2a2a2a', false, true);
     b.box(at - 0.045, at + 0.045, 0.16, 0.68, z0, z1, calibrateFasciaHex(look.blade), look.lit, true);

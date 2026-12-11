@@ -86,3 +86,58 @@ test('extrasGrid: an edge keeps the run grid its cells are painted on (bay centr
   const a = edgeLayout(one, 0, 9.4, true), b = edgeLayout(one, 0, 9.4);
   assert.equal(a.bays, b.bays); assert.ok(Math.abs(a.bayWidthM - b.bayWidthM) < 1e-9); assert.equal(a.gridStartM, 0);
 });
+
+// Lane shops-ride-review-20261211, cause 8 of the 12-11 triage (extrasGrid now on by default).
+test('extrasGrid is on by default; ?extrasGrid=0 / EXTRAS_GRID=0 turn it off', async () => {
+  const { extrasGridOn } = await import('./shopFixFlags.js');
+  const prev = G.__canalRecallExtrasGrid;
+  try { delete G.__canalRecallExtrasGrid; assert.equal(extrasGridOn(), process.env.EXTRAS_GRID !== '0'); } finally { G.__canalRecallExtrasGrid = prev; }
+});
+
+// Named regression, note 2d036e59 (Eerste Helmersstraat, pand 0363100012160110, 52.36296 4.87371): "why gate in front of
+// door?": the light-well railing stood on the first floor's last window axis, which on that wall is the door bay's.
+test('extrasGrid (2d036e59): the basement railing is never dice; a stated one stands before a ground window clear of every door, as wide as it', async () => {
+  const comp = WALL_COMPONENTS.find(k => k.id === 'basement-well')!;
+  assert.equal(withFlag(false, () => comp.p), 0.25);
+  assert.equal(withFlag(true, () => comp.p), 0);
+  const { basementWellSpan } = await import('./facadeExtras.js');
+  const { doorSpans } = await import('./facadeOrnaments.js');
+  const oneBay = wall({ f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 2.5 }, layout: { bays: 1, bayWidthM: 2.5, groundM: 3.8, storeys: 4, storeyM: 3, doorBays: [0] } });
+  assert.equal(basementWellSpan(oneBay), null, 'a one-bay house whose only ground bay is the door: no well');
+  const c = wall({ layout: { bays: 3, bayWidthM: 2.5, groundM: 3.8, storeys: 4, storeyM: 3, doorBays: [2] } });
+  const w = basementWellSpan(c)!, d = doorSpans(c)[0];
+  assert.ok(w.x + w.hw < d.x - d.hw - 0.3 + 1e-9, 'clear of the door');
+  const sink = new ExtraSink(EXTRA_BUDGET.building);
+  withFlag(true, () => WALL_COMPONENTS.find(k => k.id === 'basement-well')!.build(c, sink, 0));
+  for (const t of sink.tris) for (const p of t.p) assert.ok(p[0] <= d.x - d.hw - 0.3 + 1e-6, `railing vertex at ${p[0].toFixed(2)} m reaches the door`);
+  const old = new ExtraSink(EXTRA_BUDGET.building);
+  withFlag(false, () => WALL_COMPONENTS.find(k => k.id === 'basement-well')!.build(c, old, 0));
+  assert.ok(old.tris.some(t => t.p.some(p => p[0] > d.x - d.hw)), 'before: across the door');
+});
+
+// Named regression, note b7d3702a (Overtoom, pand 0363100012156981): an upper flower box hung across the middle of a
+// tall window: a fixed box 0.85 m over the floor whatever the window's sill.
+test('extrasGrid (b7d3702a): an upper flower box sits under its own window\'s sill, as wide as it; none before near-floor glass', async () => {
+  const { upperFlowerBoxes } = await import('./facadeExtras.js');
+  const c = wall();
+  const ws = windowSpans(c, 0).slice(0, 4), floor = c.base + c.layout.groundM;
+  const sink = new ExtraSink(EXTRA_BUDGET.building);
+  upperFlowerBoxes(c, sink, 0.3);
+  const kept = ws.filter(w => w.z0 >= floor + 0.35 && w.hw >= 0.25);
+  assert.ok(sink.tris.length > 0 || !kept.length);
+  for (const t of sink.tris) for (const p of t.p) {
+    const under = kept.some(w => p[0] >= w.x - w.hw - 0.04 - 1e-6 && p[0] <= w.x + w.hw + 0.04 + 1e-6 && p[2] >= w.z0 - 0.25 - 1e-6 && p[2] <= w.z0 + 0.2 + 1e-6);
+    assert.ok(under, `box vertex ${p.map(v => v.toFixed(2))} is not under a window sill`);
+  }
+});
+
+// Named regression, note 6a5d75e4 (Overtoom 0363100012089651, the apotheek run): the blade hung at a span member's
+// joined end, mid-run, in the middle of the run's word.
+test('templateBladeAt (6a5d75e4): a blade keeps to a free end clear of the lettering, else none; off as before', async () => {
+  const { templateBladeAt } = await import('./retailFront.js');
+  assert.equal(templateBladeAt('end', 0, 6, { word: [2, 10], joinEnd: true }, null, true), 0.3, 'joined end: the free start');
+  assert.equal(templateBladeAt('end', 0, 6, { word: null, joinStart: true, joinEnd: true }, null, true), null, 'both ends joined: none');
+  assert.equal(templateBladeAt('end', 0, 6, undefined, [1, 5], true), 5.7, 'clear of a centred word');
+  assert.equal(templateBladeAt('end', 0, 6, undefined, [0.2, 5.8], true), null, 'a board-wide word: none');
+  assert.equal(templateBladeAt('end', 0, 6, { word: [2, 10], joinEnd: true }, null, false), 5.7, 'off: the old end');
+});

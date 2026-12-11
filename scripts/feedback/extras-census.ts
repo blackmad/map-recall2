@@ -5,6 +5,9 @@
 //
 //   npx tsx scripts/feedback/extras-census.ts [--tiles=8414/5384,...] [--json=out.json]
 //   FLOWER_FIT=1 DOOR_HEAD_FIT=1 CORNER_FIT=1 npx tsx scripts/feedback/extras-census.ts ...   (the same with the fixes on)
+//   EXTRAS_GRID=0 ...   cause 8 of the 12-11 triage (lane shops-ride-review): the extras on the wrong grid, before
+//   (`*Old` are the old placements' misses, counted whatever the flag; the rest are what the flag draws).
+//   --blades   also builds the walls pass and counts the template blades kept, moved off a span's word, or dropped.
 //
 // Counts are walls and distinct buildings. Each tile is built alone (its own features as context).
 import '../world/useBrowserMath.js';
@@ -13,7 +16,8 @@ import path from 'node:path';
 import { EXTRACT, ROOT, gameChain, loadTile, type Feature } from '../world/pipeline.js';
 import { shellProfiles, shellStreets } from '../world/shellBake.js';
 import { buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.js';
-import { extraUsage, type ExtraContext } from '../../src/canalRecall/facadeExtras.js';
+import { basementWellSpan, extraUsage, type ExtraContext } from '../../src/canalRecall/facadeExtras.js';
+import { BLADE_STATS } from '../../src/canalRecall/retailFront.js';
 import { doorSpans, windowSpans } from '../../src/canalRecall/facadeOrnaments.js';
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -27,6 +31,9 @@ const T = {
   groundBoxes: tally(), groundBoxesShop: tally(), groundBoxesDoor: tally(), groundBoxesNoWindow: tally(),
   upperBoxes: tally(), upperBoxesOverGlass: tally(),
   cornerSculpture: tally(), cornerSculptureShop: tally(), schoolTower: tally(),
+  // Cause 8: a basement railing across a door; first-floor railings off their windows; dice grilles; an upper box across glass.
+  basementWell: tally(), basementWellOverDoorOld: tally(), basementWellDropped: tally(), basementWellOverDoorNow: tally(),
+  juliet: tally(), julietOffWindowOld: tally(), grilles: tally(), upperBoxesAcrossGlassOld: tally(), upperBoxesDropped: tally(),
 };
 const hit = (t: Tally, c: ExtraContext) => { t.walls++; t.ids.add(c.id); };
 
@@ -48,6 +55,28 @@ extraUsage.record = (c, used) => {
   }
   if (used.includes('corner-sculpture')) { hit(T.cornerSculpture, c); if (c.shopfront) hit(T.cornerSculptureShop, c); }
   if (used.includes('school-tower')) hit(T.schoolTower, c);
+  const doors = doorSpans(c), overDoor = (x: number, hw: number) => doors.some(d => x + hw > d.x - d.hw - 0.3 && x - hw < d.x + d.hw + 0.3);
+  if (used.includes('basement-well')) {
+    hit(T.basementWell, c);
+    const xs = windowSpans(c, 0).map(w => w.x), x = xs.length ? xs[xs.length - 1] : null;
+    if (x !== null && overDoor(x, 0.6)) hit(T.basementWellOverDoorOld, c);
+    const now = basementWellSpan(c);
+    if (!now) hit(T.basementWellDropped, c); else if (overDoor(now.x, now.hw)) hit(T.basementWellOverDoorNow, c);
+  }
+  if (used.includes('juliet-balcony')) {
+    hit(T.juliet, c);
+    // On the run's painted grid (extrasGrid: layout.gridStartM) rather than the edge's own regridded bays: the railings
+    // that stood off their windows before (31ab9a46). Counted with the flag on.
+    if (Math.abs(c.layout.gridStartM ?? 0) > 0.05) hit(T.julietOffWindowOld, c);
+  }
+  if (used.includes('window-grilles')) hit(T.grilles, c);
+  if (used.includes('flower-boxes')) {
+    const z = c.base + c.layout.groundM + 0.85, floor = c.base + c.layout.groundM, ws = windowSpans(c, 0).slice(0, 4);
+    // The old fixed box's wooden body (z - 0.25 .. z) standing in front of a window's glass that flowerFit kept: its
+    // foot more than 5 cm over the sill (b7d3702a, the box hangs mid-window).
+    if (ws.some(w => w.z0 >= z - 0.5 && z - 0.25 > w.z0 + 0.05)) hit(T.upperBoxesAcrossGlassOld, c);
+    if (ws.some(w => w.z0 < floor + 0.35 || w.hw < 0.25)) hit(T.upperBoxesDropped, c);
+  }
   if (used.includes('flower-boxes')) {
     hit(T.upperBoxes, c);
     const z = c.base + c.layout.groundM + 0.85;
@@ -63,9 +92,10 @@ for (const tile of tiles) {
   if (!features.length) continue;
   buildings += features.length;
   buildFeatureChunk(features, 'photo', 'extras', shellStreets(ROOT, features), shellProfiles(ROOT), features);
+  if (process.argv.includes('--blades')) buildFeatureChunk(features, 'photo', 'walls', shellStreets(ROOT, features), shellProfiles(ROOT), features);
   if (++n % 20 === 0) console.error(`${n}/${tiles.length} tiles`);
 }
 const out = Object.fromEntries(Object.entries(T).map(([k, t]) => [k, { walls: t.walls, buildings: t.ids.size }]));
-console.log(JSON.stringify({ flags: { FLOWER_FIT: process.env.FLOWER_FIT ?? '', DOOR_HEAD_FIT: process.env.DOOR_HEAD_FIT ?? '', CORNER_FIT: process.env.CORNER_FIT ?? '' }, tiles: n, buildings, ...out }, null, 1));
+console.log(JSON.stringify({ flags: { FLOWER_FIT: process.env.FLOWER_FIT ?? '', DOOR_HEAD_FIT: process.env.DOOR_HEAD_FIT ?? '', CORNER_FIT: process.env.CORNER_FIT ?? '', EXTRAS_GRID: process.env.EXTRAS_GRID ?? '', BLADE_CLEAR: process.env.BLADE_CLEAR ?? '' }, tiles: n, buildings, ...out, ...(process.argv.includes('--blades') ? { blades: BLADE_STATS } : {}) }, null, 1));
 const json = arg('json');
 if (json) fs.writeFileSync(json, JSON.stringify(out, null, 1));
