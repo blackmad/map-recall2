@@ -287,9 +287,18 @@ export function lookupRetailLogo(id: string, template?: string): { url: string; 
  *  (retailChainLook.ts effectiveChainLook: board and letters after the measured-board fix, frame, awning, and the logo or
  *  the lettered word), so the Shopfronts page's cards draw the game's colours instead of a hand-kept copy. `fascia` and
  *  `letters` stay as aliases of `board` and the board's letters. Null for an unknown chain. */
-export function lookupRetailChainLook(id: string): (EffectiveChainLook & { fascia: string }) | null {
+export function lookupRetailChainLook(id: string): (EffectiveChainLook & { fascia: string; logoRect: ReturnType<typeof lookupRetailLogo> }) | null {
   const look = effectiveChainLook(id);
-  return look ? { ...look, fascia: look.board } : null;
+  if (!look) return null;
+  let logoRect: ReturnType<typeof lookupRetailLogo> = null;
+  if (look.logo?.kind === 'chainPage') {
+    const [page, x, y, w, h] = CHAIN_LOGO_PACK.logos[look.logo.key], P = CHAIN_LOGO_PACK.size;
+    logoRect = { url: chainLogoPath(page), nx: x / P, ny: y / P, nw: w / P, nh: h / P, aspect: w / h };
+  } else if (look.logo?.kind === 'atlas') {
+    const hit = logoFor(look.logo.template);
+    if (hit) { const [u0, v0, u1, v1] = hit.rect; logoRect = { url: hit.page ? LOGO_ATLAS_2_PATH : LOGO_ATLAS_PATH, nx: u0, ny: 1 - v1, nw: u1 - u0, nh: v1 - v0, aspect: hit.aspect }; }
+  }
+  return { ...look, fascia: look.board, logoRect };
 }
 
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
