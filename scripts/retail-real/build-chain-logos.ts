@@ -14,6 +14,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { CHAIN_TEMPLATES, TEMPLATE_LOOKS, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
 import { TEMPLATE_WORDMARK } from '../../src/canalRecall/retailChainLogos.ts';
+import { INDIE_BREAKOUT_TEMPLATES, INDIE_TEMPLATES } from '../../src/canalRecall/retailIndependents.ts';
 import { CHAIN_LOGO_PACK } from '../../src/canalRecall/retailChainLogos.gen.ts';
 
 type Counted = { key: string; name: string; n: number; wikidata: string; kinds: Record<string, number>; names: Record<string, number> };
@@ -31,6 +32,7 @@ const KIND: Record<string, RetailTemplate> = {
   chocolate: 'nuts', confectionery: 'nuts', pastry: 'bakery', ice_cream: 'gelato', bureau_de_change: 'exchange', money_transfer: 'moneyTransfer', cannabis: 'coffeeshop',
   bathroom_furnishing: 'variety', interior_decoration: 'variety', laundry: 'variety', dry_cleaning: 'variety', copyshop: 'variety', garden_centre: 'florist',
 };
+const INDIE_ONLY = new Set<RetailTemplate>([...INDIE_TEMPLATES, ...INDIE_BREAKOUT_TEMPLATES]);
 const hex = (r: number, g: number, b: number) => '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 const luma = (r: number, g: number, b: number) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
@@ -57,7 +59,11 @@ for (const c of counted) {
   if (o.skip) continue;
   const kind = Object.entries(c.kinds).sort((a, b) => b[1] - a[1])[0][0];
   const tags: Record<string, string> = { name: c.name, brand: c.name, ...(kind in { fast_food: 1, restaurant: 1, cafe: 1, pharmacy: 1, ice_cream: 1, bureau_de_change: 1, money_transfer: 1, bar: 1, pub: 1 } ? { amenity: kind } : { shop: kind }) };
-  const typed = templateForTags(tags);
+  // Lane shops-onesource-20261211: templateForTags has since gained the independents' trade fronts (retailIndependents.ts
+  // INDIE_TEMPLATES, INDIE_BREAKOUT_TEMPLATES: boutique, takeaway, minimarket, coffeeBar, ...). A chain draws under its own
+  // board on a chain-type template (KIND), never an independent's front, so those answers are ignored here; without this a
+  // run re-typed 147 tabled chains (Starbucks -> coffeeBar, Lidl -> minimarket) and tabled 94 logo-less independents.
+  const typedAny = templateForTags(tags), typed = typedAny && !INDIE_ONLY.has(typedAny) ? typedAny : null;
   if (typed && CHAIN_TEMPLATES.includes(typed)) { skippedRound6++; continue; }
   const file = path.join('data/retail-ground/chain-logos', `${c.key}.png`), hasLogo = fs.existsSync(file) && !!prov[c.key];
   const template = o.template ?? typed ?? KIND[kind];
