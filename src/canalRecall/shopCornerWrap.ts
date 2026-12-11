@@ -36,10 +36,11 @@ export const WRAP_SKIP_M = 8;
  * edge, the point (wall metres, the edges' frame) in the middle of the wrapped span, and the span's length (from the
  * corner, at most WRAP_MAX_M). Null when the front reaches neither end or no street turns there.
  */
-export function cornerWrap<E extends RunEdge & { hole?: boolean }>(run: SteppedRun<E>, s0: number, s1: number, along: number, candidates: readonly E[], ring: readonly E[]): { e: E; at: [number, number]; lenM: number } | null {
+export function cornerWrap<E extends RunEdge & { hole?: boolean }>(run: SteppedRun<E>, s0: number, s1: number, along: number, candidates: readonly E[], ring: readonly E[], filled = false): { e: E; at: [number, number]; lenM: number } | null {
   // A front that fills its run is the pand's own shop front (a narrow corner house): only a front that is a piece of a
-  // longer frontage (the store at the corner of a block) wraps.
-  if (!run.parts.length || s1 - s0 >= run.len - 2 * WRAP_REACH_M) return null;
+  // longer frontage (the store at the corner of a block) wraps. `filled` (frontGround.ts, the store owns its run): it
+  // wraps too, at the end its point is nearer.
+  if (!run.parts.length || (!filled && s1 - s0 >= run.len - 2 * WRAP_REACH_M)) return null;
   const key = (x: number, y: number) => `${Math.round(x * 100)},${Math.round(y * 100)}`;
   const from = new Map<string, E>(), to = new Map<string, E>();
   for (const e of ring) { from.set(key(e.x0, e.y0), e); to.set(key(e.x1, e.y1), e); }
