@@ -59,12 +59,47 @@ export function selectUnits(pos: Float64Array, buckets: Map<string, number[]>, x
 /** The dither fade: 1 inside `from`, 0 at `to`, linear between. */
 export const fadeAt = (d: number, from = FADE_FROM_M, to = RADIUS_M): number => Math.max(0, Math.min(1, (to - d) / (to - from)));
 
-export function terraceMaterial(THREE: any, rider: { value: any }) {
+/** Default on; `?terraceMerge=0` (or the global false) draws an InstancedMesh per model and level as before. */
+export function terraceMergeOn(): boolean {
+  const g = W();
+  if (typeof g.__canalRecallTerraceMerge === 'boolean') return g.__canalRecallTerraceMerge;
+  return !/[?&]terraceMerge=0\b/.test(g.location?.search ?? '');
+}
+
+/** One unit to merge: its model (non-indexed triangles, vertex colours), local position, yaw and slot colour (linear RGB). */
+export interface MergeUnit { model: { positions: Float32Array; colours: Float32Array }; x: number; y: number; z: number; yaw: number; slot: readonly [number, number, number] }
+
+/**
+ * Every selected unit in one geometry (one draw): each model's triangles turned by the yaw and moved to the unit, its
+ * slot colour (the kit's magenta, terraceMaterial's tSlot test) replaced by the unit's, and the unit's position per
+ * vertex (`anchor`) for the distance fade. Before this a terrace pose drew one InstancedMesh per model and level:
+ * 5-15 draws for a few thousand triangles (frame counts 2026-12-11).
+ */
+export function mergeTerraceUnits(units: readonly MergeUnit[]): { positions: Float32Array; colours: Float32Array; anchors: Float32Array; triangles: number } {
+  let n = 0;
+  for (const u of units) n += u.model.positions.length / 3;
+  const positions = new Float32Array(n * 3), colours = new Float32Array(n * 3), anchors = new Float32Array(n * 2);
+  let v = 0;
+  for (const u of units) {
+    const c = Math.cos(u.yaw), sn = Math.sin(u.yaw), P = u.model.positions, C = u.model.colours, k = P.length / 3;
+    for (let i = 0; i < k; i++) {
+      const a = (v + i) * 3, b = i * 3, x = P[b], y = P[b + 1];
+      positions[a] = u.x + x * c - y * sn; positions[a + 1] = u.y + x * sn + y * c; positions[a + 2] = u.z + P[b + 2];
+      const slot = C[b] >= 0.98 && C[b + 1] <= 0.02 && C[b + 2] >= 0.98;
+      colours[a] = slot ? u.slot[0] : C[b]; colours[a + 1] = slot ? u.slot[1] : C[b + 1]; colours[a + 2] = slot ? u.slot[2] : C[b + 2];
+      anchors[(v + i) * 2] = u.x; anchors[(v + i) * 2 + 1] = u.y;
+    }
+    v += k;
+  }
+  return { positions, colours, anchors, triangles: n / 3 };
+}
+
+export function terraceMaterial(THREE: any, rider: { value: any }, merged = false) {
   const material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.85, metalness: 0, flatShading: true, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
   material.onBeforeCompile = (shader: any) => {
     shader.uniforms.uTerraceRider = rider;
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\nuniform vec2 uTerraceRider;\nvarying float vTerraceFade;`)
+      .replace('#include <common>', `#include <common>\nuniform vec2 uTerraceRider;\nvarying float vTerraceFade;${merged ? '\nattribute vec2 terraceAnchor;' : ''}`)
       .replace('#include <color_vertex>', `#include <color_vertex>
 #ifdef USE_INSTANCING_COLOR
  float tSlot = step(0.98, color.r) * step(color.g, 0.02) * step(0.98, color.b);
@@ -72,6 +107,8 @@ export function terraceMaterial(THREE: any, rider: { value: any }) {
 #endif
 #ifdef USE_INSTANCING
  vTerraceFade = clamp((${RADIUS_M.toFixed(1)} - distance(instanceMatrix[3].xy, uTerraceRider)) / ${(RADIUS_M - FADE_FROM_M).toFixed(1)}, 0.0, 1.0);
+#elif ${merged ? 1 : 0}
+ vTerraceFade = clamp((${RADIUS_M.toFixed(1)} - distance(terraceAnchor, uTerraceRider)) / ${(RADIUS_M - FADE_FROM_M).toFixed(1)}, 0.0, 1.0);
 #else
  vTerraceFade = 1.0;
 #endif`);
@@ -80,7 +117,7 @@ export function terraceMaterial(THREE: any, rider: { value: any }) {
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
  if (vTerraceFade < 0.999) { vec2 q = floor(gl_FragCoord.xy); float th = fract(52.9829189 * fract(dot(q, vec2(0.06711056, 0.00583715)))); if (th >= vTerraceFade) discard; }`);
   };
-  material.customProgramCacheKey = () => 'canal-terraces';
+  material.customProgramCacheKey = () => merged ? 'canal-terraces-merged' : 'canal-terraces';
   return material;
 }
 
@@ -117,6 +154,7 @@ export class TerraceLayer {
         this.clipFromLocal.multiplyMatrices(ctx.clipFromWorld, ctx.worldFromMercator).multiply(this.transform);
         let draws = 0, triangles = 0;
         for (const cull of this.culls) { cull.update(this.clipFromLocal, this.frustum); const n = cull.mesh.count; cull.mesh.visible = n > 0; if (n > 0) { draws++; triangles += n * cull.mesh.geometry.userData.triangles; } }
+        for (const mesh of this.meshes) if (mesh.userData?.merged) { draws++; triangles += mesh.geometry.userData.triangles; }
         this.debug.draws = draws; this.debug.triangles = triangles;
         return draws > 0;
       },
@@ -162,7 +200,7 @@ export class TerraceLayer {
    */
   setSuspended(v: boolean): void { const was = this.suspended; this.suspended = !!v; if (was && !v) this.rebuilds.request(); }
   remove(): void { this.unregister?.(); this.unregister = null; this.rebuilds.cancel(); this.clear(); for (const g of this.geometries.values()) g.dispose(); this.geometries.clear(); this.material?.dispose(); this.material = null; }
-  private clear(): void { for (const m of this.meshes) { this.scene.remove(m); m.dispose?.(); } this.meshes = []; this.culls = []; }
+  private clear(): void { for (const m of this.meshes) { this.scene.remove(m); if (m.userData?.merged) m.geometry.dispose(); else m.dispose?.(); } this.meshes = []; this.culls = []; }
   private geometry(id: TerraceModelId, lo: boolean): any {
     const key = lo ? `${id}-lo` : id;
     let g = this.geometries.get(key);
@@ -175,6 +213,30 @@ export class TerraceLayer {
     }
     return g;
   }
+  /** The merged path (terraceMergeOn): every selected unit in one mesh, one draw. */
+  private rebuildMerged(THREE: any, near: number[], far: number[], t0: number): void {
+    const col = new THREE.Color(), byModel: Record<string, number> = {}, list: MergeUnit[] = [];
+    for (const [ids, lo] of [[near, false], [far, true]] as const) for (const i of ids) {
+      const u = this.units[i], id = TERRACE_MODEL_IDS[u.m], key = `${id}${lo ? '-lo' : ''}`;
+      byModel[key] = (byModel[key] ?? 0) + 1;
+      const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.level ? PARKING_LIFT_M : RIDE_BASE_LIFT_M) : 0;
+      const slot = u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : col.setRGB(1, 1, 1);
+      list.push({ model: terraceModel(id, lo), x: this.pos[2 * i], y: this.pos[2 * i + 1], z, yaw: u.yaw, slot: [slot.r, slot.g, slot.b] });
+    }
+    if (list.length) {
+      const m = mergeTerraceUnits(list), geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(m.positions, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(m.colours, 3));
+      geometry.setAttribute('terraceAnchor', new THREE.BufferAttribute(m.anchors, 2));
+      geometry.computeVertexNormals(); geometry.computeBoundingSphere(); geometry.userData.triangles = m.triangles;
+      const mesh = new THREE.Mesh(geometry, this.material);
+      mesh.name = 'terraces/merged'; mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame;
+      mesh.userData.merged = true;
+      this.scene.add(mesh); this.meshes.push(mesh);
+    }
+    Object.assign(this.debug, { instances: near.length + far.length, near: near.length, far: far.length, byModel, rebuilds: this.debug.rebuilds + 1, buildMs: +(performance.now() - t0).toFixed(2) });
+    this.cameraMap.triggerRepaint?.();
+  }
   private rebuild(): void {
     if (!this.debug.ready || this.suspended) return;
     const t0 = performance.now();
@@ -183,8 +245,10 @@ export class TerraceLayer {
     if (!c || (this.cameraMap.getZoom?.() ?? 20) < MIN_ZOOM) { this.builtAt = null; return; }
     this.builtAt = c;
     const { THREE } = W().CanalRecallThree;
-    this.material ??= terraceMaterial(THREE, this.riderUniform);
+    const merge = terraceMergeOn();
+    this.material ??= terraceMaterial(THREE, this.riderUniform, merge);
     const { near, far } = selectUnits(this.pos, this.buckets, c[0], c[1]);
+    if (merge) { this.rebuildMerged(THREE, near, far, t0); return; }
     const groups = new Map<string, { id: TerraceModelId; lo: boolean; items: number[] }>();
     for (const [list, lo] of [[near, false], [far, true]] as const) for (const i of list) {
       const id = TERRACE_MODEL_IDS[this.units[i].m], key = `${id}${lo ? '-lo' : ''}`;
