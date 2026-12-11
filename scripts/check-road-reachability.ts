@@ -13,6 +13,7 @@ import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/b
 import { loadRoutingFeatures, routingDirectory, routingSource } from './lib/routingFeatures.ts';
 import { deadEndNodes } from '../src/canalRecall/routing/deadEnds.ts';
 import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../src/canalRecall/routing/walkBridges.ts';
+import { roundaboutRingKeys } from '../src/canalRecall/routing/roundaboutRings.ts';
 
 const PIXELS_PER_METER = 3;
 const SIMPLIFICATION_TOLERANCE = 0.00003; // degrees, as constants.js
@@ -35,18 +36,25 @@ const features: Feature[] = process.env.WALK_BRIDGES === '0' ? streetFeatures : 
 type Way = { id: string; name: string; nodes: LatLon[] };
 const ways: Way[] = [];
 let closedRings = 0;
+let roundabouts = 0;
 let motorOnly = 0;
 const motorNames = motorOnlyNames(streetFeatures as Parameters<typeof motorOnlyNames>[0]);
-const waysOf = (list: Feature[]) => list.flatMap((feature) => {
+// Roundabout rings stay (roundaboutRings.ts, feedback 607c81d9); ROUNDABOUTS=0 measures the old drop (`?roundabouts=0`).
+const motorClosed = (feature: Feature) => isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name));
+const roundaboutKeys = process.env.ROUNDABOUTS === '0' ? new Set<string>()
+  : roundaboutRingKeys(streetFeatures, (index) => motorClosed(streetFeatures[index]));
+const keptRing = (featureIndex: number, pathIndex: number) => roundaboutKeys.has(`${featureIndex}:${pathIndex}`);
+const waysOf = (list: Feature[]) => list.flatMap((feature, featureIndex) => {
   if (isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name))) return [];
   return (feature.paths || (feature.path ? [feature.path] : [])).flatMap((line, index) => {
     if (!line || line.length < 2) return [];
     const first = line[0], last = line[line.length - 1];
-    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) return [];
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1] && !keptRing(featureIndex, index)) return [];
     return [{ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line }];
   });
 });
-for (const feature of features) {
+for (let featureIndex = 0; featureIndex < features.length; featureIndex++) {
+  const feature = features[featureIndex];
   // Street mode is cycling: the loader drops motorways, trunk autowegen and
   // names that are mostly motor road.
   const closed = isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name));
@@ -56,7 +64,10 @@ for (const feature of features) {
     const line = paths[index];
     if (!line || line.length < 2) continue;
     const first = line[0], last = line[line.length - 1];
-    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) { closedRings++; continue; }
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) {
+      if (!keptRing(featureIndex, index)) { closedRings++; continue; }
+      roundabouts++;
+    }
     ways.push({ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line });
   }
 }
@@ -154,7 +165,7 @@ const report = (label: string, segments: Segment[], mergeSize = MERGE_SIZE) => {
   return { nodes, groups, stranded, strandedWays: names };
 };
 
-console.log(`streets-routing (${routingSource()}): ${features.length} features, ${ways.length} open paths (${closedRings} closed rings skipped)`);
+console.log(`streets-routing (${routingSource()}): ${features.length} features, ${ways.length} open paths (${closedRings} closed rings skipped, ${roundabouts} roundabout rings kept)`);
 const simplified = buildSegments(true);
 const raw = buildSegments(false);
 console.log(`geometry: ${raw.reduce((n, s) => n + s.points.length, 0)} points raw → ${simplified.reduce((n, s) => n + s.points.length, 0)} after simplification`);

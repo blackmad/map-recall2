@@ -129,7 +129,14 @@ class OSMLoader {
           });
         }
       }
-      for (const feature of features) {
+      // Roundabouts mapped as closed rings stay rideable (roundaboutRings.ts, feedback 607c81d9): a small round
+      // carriageway ring joined by two or more streets. `?roundabouts=0` (or a stale bundle) drops every ring.
+      const roundaboutRings = travelMode === 'car' && PROJECT.roundaboutRingKeys
+        && PROJECT.roundaboutRingsEnabled && PROJECT.roundaboutRingsEnabled(window.location.search)
+        ? PROJECT.roundaboutRingKeys(features, featureIndex => closedToBikes(features[featureIndex]))
+        : null;
+      for (let featureIndex = 0; featureIndex < features.length; featureIndex++) {
+        const feature = features[featureIndex];
         if (closedToBikes(feature)) continue;
         const paths = feature.paths || (feature.path ? [feature.path] : []);
         for (let pathIndex = 0; pathIndex < paths.length; pathIndex++) {
@@ -145,7 +152,7 @@ class OSMLoader {
           const first = path[0], last = path[path.length - 1];
           const closedAreaRing = path.length > 3
             && first[0] === last[0] && first[1] === last[1];
-          if (closedAreaRing) continue;
+          if (closedAreaRing && !(roundaboutRings && roundaboutRings.has(`${featureIndex}:${pathIndex}`))) continue;
           const highway = travelMode === 'car'
             ? (feature.highway || (feature.type === 'avenue' ? 'secondary' : 'residential'))
             : (feature.type === 'canal' ? 'canal' : 'river');
