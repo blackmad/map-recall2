@@ -14,10 +14,24 @@ function flag(global: string, name: string, env: string): () => boolean {
   };
 }
 
-/** `?extrasGrid=1` (EXTRAS_GRID=1), R8: the French-balcony railings stand on their own storey's painted windows (a
+/** A fix turned on by default after its A/B: `?name=0` (ENV=0) turns it off, `?name=1` or nothing leaves it on. */
+function flagDefaultOn(global: string, name: string, env: string): () => boolean {
+  const query = new RegExp(`[?&]${name}=0\\b`);
+  let cached: boolean | undefined;
+  return () => {
+    const g = globalThis as G;
+    if (typeof g[global] === 'boolean') return g[global] as boolean;
+    return (cached ??= !(query.test(g.location?.search ?? '') || g.process?.env?.[env] === '0'));
+  };
+}
+
+/** `extrasGrid` (default on since lane shops-ride-review 2026-12-11, cause 8 of the 12-11 triage; `?extrasGrid=0` /
+ *  EXTRAS_GRID=0 off), R8: the French-balcony railings stand on their own storey's painted windows (a
  *  described row's record boxes, else the bay grid), as wide as the window; window grilles are never dice and, where a
- *  register states them, cover the ground storey's own windows, sized to each. Notes 31ab9a46, fc012d2b. */
-export const extrasGridOn = flag('__canalRecallExtrasGrid', 'extrasGrid', 'EXTRAS_GRID');
+ *  register states them, cover the ground storey's own windows, sized to each. Notes 31ab9a46, fc012d2b. Since 12-11 also: a basement railing
+ *  stands before a ground window clear of every door (2d036e59), an upper flower box under its own window's sill and as
+ *  wide as it (b7d3702a). */
+export const extrasGridOn = flagDefaultOn('__canalRecallExtrasGrid', 'extrasGrid', 'EXTRAS_GRID');
 /** `?signFlush=1` (SIGN_FLUSH=1), R5: a lettered board's word quads take the board's own surface (the flat cell's
  *  shade and the wall gain), so the letters' ground is the board, not a lighter or darker plate. Notes da412b73, c11953ae. */
 export const signFlushOn = flag('__canalRecallSignFlush', 'signFlush', 'SIGN_FLUSH');
