@@ -68,7 +68,8 @@ import { THIN_CLASS, thinCm } from './look/thinFade.js';
 import { wallToneJitter } from './look/wallFamilies.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
-import { contactShadeK, contactShadeOn, sunCosOf, wallShadeGrid, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
+import { CONTACT_SHADE, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallShadeGrid, type ContactUnder, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
+import { CROWN_CODE, encodeAo, encodeCrown, encodeFoot } from './look/contactShadeGlsl.js';
 import { industrialTris, type IndustrialMeshSpec } from './industrial/industrialKit.js';
 import { fitRect, roofTriangles, roofTrianglesForOutline, type GableShape, type RoofDims, type RoofPlan, type RoofTri } from './roofMesh.js';
 import { measuredRoofFurniture } from './roofs/roofFurniture.js';
@@ -841,8 +842,10 @@ function sourceWallCutGroups(b:MeshBuilding,edges:readonly Edge[]){
  */
 export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, mode: 'walls' | 'extras' | 'shell' = 'walls', streets?: Float32Array, context: readonly MeshBuilding[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], options: ChunkOptions = {}): Chunk {
   const recordMode = !!options.facadeRecord && mode === 'walls';
-  // Contact shade (`?contactShade=1`, wallShadeGrid.ts): the near chunk's walls split into shade bands, its extras' soffits.
+  // Contact shade (`?contactShade=1`, look/contactShadeGlsl.ts): the near chunk's walls carry their crown line and the
+  // shade under projecting parts in accent.a (the foot band is the shader's), its extras' soffits.
   const shadeOn = !recordMode && (mode === 'walls' || mode === 'extras') && contactShadeOn(), shadeK = shadeOn ? contactShadeK() : 1;
+  const shadeUnder = shadeOn ? contactShadeUnder() : 'none';
   type Prepared = { b: MeshBuilding; edges: Edge[]; top: number };
   const prepared: Prepared[] = [];
   const rings: Edge[][][] = [];
@@ -927,7 +930,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const flatSurfaceTris = new WeakSet<object>();
   type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
-  type WallShadeSource = { rects: ShadeRect[]; base: number | null };
+  type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
   const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
   type SurfaceCandidate = { entry: number; areaM2: number; coarse: boolean; furniture: SignTri[]; lip: StreetCrownTri[]; box: StreetCrownTri[]; boxAt: [number, number, number] | null };
   const surfaceCandidates: SurfaceCandidate[] = [];
@@ -1487,7 +1490,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     signTotal += sign.length;
     extrasTotal += extraTris;
-    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, base: base < 0.5 ? base : null } } : {}) });
+    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
   }
@@ -1573,10 +1576,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if(item.target){item.target.lid=changed?{xy,index}:original;lidVerts+=item.target.lid.xy.length/2;lidIndices+=item.target.lid.index.length;}
   }
-  // Contact shade: each wall piece's grid (wallShadeGrid.ts); null where no term touches it (the single quad, as off).
-  const grids: Array<Array<ShadeGrid | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadShadeGrid(q, shade.rects, shade.base, shadeK) : null)) : null;
+  // Contact shade: each wall piece's crown line, grid or decals (quadContact); null where nothing touches it.
+  const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
   let wallVerts = quadTotal * 4, wallIndices = quadTotal * 6;
-  if (grids) for (const g of grids.flat()) if (g) { wallVerts += g.a.length - 4; wallIndices += g.tris.length - 6; }
+  if (contacts) for (const c of contacts.flat()) if (c) {
+    if (c.grid) { wallVerts += c.grid.a.length - 4; wallIndices += c.grid.tris.length - 6; }
+    for (const d of c.decals) { wallVerts += d.a.length; wallIndices += d.tris.length; }
+  }
   const vertexCount = wallVerts + roofTotal * 3 + lidVerts + signTotal * 3;
   const positions = new Float32Array(vertexCount * 3), uvs = new Float32Array(vertexCount * 2);
   const layers = new Uint8Array(vertexCount), tints = new Uint8Array(vertexCount * 4), accents = new Uint8Array(vertexCount * 4);
@@ -1591,16 +1597,39 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const kinds: Record<string, number> = {};
   const addKind = (kind: string, tris: number) => { if (tris) kinds[kind] = (kinds[kind] ?? 0) + tris; };
   let v = 0, q = 0, ti = wallIndices, wi = 0;
-  for (const [bi, { b, quads, roof, lid, sign, extraTris, recInput }] of quadsByBuilding.entries()) {
+  for (const [bi, { b, quads, roof, lid, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
+    // Contact shade: every wall vertex of the building carries its foot (tint.a) and crown/ao (accent.a) codes.
+    const contactWalls = contacts && shade ? shade : null;
     if (!quads.length && !roof.length && !lid && !sign.length) continue;
     const start = v, recIndex = recInputs.length;
     if (recordMode) recInputs.push(recInput!);
     // Crown-field u is measured from the building's first footprint vertex (wall metres stay inside Int16 x 0.02 m).
     const anchor = recordMode && b.polygons[0]?.[0]?.[0] ? [(b.polygons[0][0][0][0] - origin.lng) * kxLocal, (b.polygons[0][0][0][1] - origin.lat) * M_PER_DEG_LAT] : [0, 0];
     for (const [qk, quad] of quads.entries()) {
-      const grid = grids?.[bi][qk];
+      const contact = contacts?.[bi][qk] ?? null, grid = contact?.grid;
+      // Contact shade: accent.a at height z, the crown line's code (look/contactShadeGlsl.ts) or 255 (none).
+      const crownAt = (z: number): number => !contactWalls ? CROWN_CODE.none : (contact?.crown ? encodeCrown(contact.crown.line - z, contact.crown.sun) : null) ?? CROWN_CODE.wall;
+      const footAt = (z: number): number => !contactWalls ? quad.tint[3] : contactWalls.foot === null ? 255 : encodeFoot(z - contactWalls.foot);
+      if (contact) for (const d of contact.decals) {
+        // An under-part decal: the wall's own layer, tint and uv rule, d.off proud; its shade in accent.a.
+        addKind('contact-decal', d.tris.length / 3);
+        const { e } = quad, qa0 = quad.along0 * e.len, qa1 = quad.along1 * e.len, base0 = v;
+        for (let gv = 0; gv < d.a.length; gv++) {
+          const a = d.a[gv], z = d.z[gv], t = (a - qa0) / (qa1 - qa0), al = quad.along0 + (quad.along1 - quad.along0) * t;
+          positions[v * 3] = e.x0 + (e.x1 - e.x0) * al + e.nx * d.off; positions[v * 3 + 1] = e.y0 + (e.y1 - e.y0) * al + e.ny * d.off; positions[v * 3 + 2] = z;
+          uvs[v * 2] = quad.u0 + (quad.u1 - quad.u0) * t;
+          uvs[v * 2 + 1] = (quad.v0 ?? 0) + (quad.v1 - (quad.v0 ?? 0)) * (z - quad.z0) / (quad.z1 - quad.z0);
+          layers[v] = quad.layer;
+          tints[v * 4] = quad.tint[0]; tints[v * 4 + 1] = quad.tint[1]; tints[v * 4 + 2] = quad.tint[2]; tints[v * 4 + 3] = footAt(z);
+          accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2];
+          accents[v * 4 + 3] = d.ao[gv] < 0.999 ? encodeAo(d.ao[gv]) : crownAt(z);
+          thin[v * 2 + 1] = THIN_CLASS.wall;
+          v++;
+        }
+        for (const idx of d.tris) indices[wi++] = base0 + idx;
+      }
       if (grid) {
-        // Contact shade: the piece as its grid; position and uv by the single quad's linear rule, tint.rgb x shade.
+        // Contact shade: the piece as its grid; position and uv by the single quad's linear rule, the shade in accent.a.
         addKind(quad.kind, grid.tris.length / 3);
         const { e } = quad, qa0 = quad.along0 * e.len, qa1 = quad.along1 * e.len;
         const base0 = v;
@@ -1613,8 +1642,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           uvs[v * 2 + 1] = bottom ? quad.v0 ?? 0 : top ? quad.v1 : (quad.v0 ?? 0) + (quad.v1 - (quad.v0 ?? 0)) * (z - quad.z0) / (quad.z1 - quad.z0);
           layers[v] = quad.layer;
           const k = grid.shade[gv];
-          tints[v * 4] = quad.tint[0] * k; tints[v * 4 + 1] = quad.tint[1] * k; tints[v * 4 + 2] = quad.tint[2] * k; tints[v * 4 + 3] = quad.tint[3];
-          accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = 255;
+          tints[v * 4] = quad.tint[0]; tints[v * 4 + 1] = quad.tint[1]; tints[v * 4 + 2] = quad.tint[2]; tints[v * 4 + 3] = footAt(z);
+          accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = k < 0.999 ? encodeAo(k) : crownAt(z);
           thin[v * 2 + 1] = shell ? THIN_CLASS.shell : THIN_CLASS.wall;
           v++;
         }
@@ -1634,8 +1663,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         positions[v * 3] = x; positions[v * 3 + 1] = y; positions[v * 3 + 2] = z;
         uvs[v * 2] = u; uvs[v * 2 + 1] = vv;
         layers[v] = quad.layer;
-        tints[v * 4] = quad.tint[0]; tints[v * 4 + 1] = quad.tint[1]; tints[v * 4 + 2] = quad.tint[2]; tints[v * 4 + 3] = quad.tint[3];
-        accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = 255;
+        tints[v * 4] = quad.tint[0]; tints[v * 4 + 1] = quad.tint[1]; tints[v * 4 + 2] = quad.tint[2]; tints[v * 4 + 3] = footAt(z);
+        accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = crownAt(z);
         thin[v * 2 + 1] = shell ? THIN_CLASS.shell : THIN_CLASS.wall;
         if (recordMode) recPut(v, u, vv, quad.runLen ?? e.len, recIndex, quad.wk ?? REC_KIND.side);
         v++;
@@ -1730,22 +1759,31 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
 /** Contact shade: a registered part counts on a wall in its plane (normals within ~2.6 deg, planes within 5 cm). */
 const SHADE_PLANE_COS = 0.999, SHADE_PLANE_M = 0.05;
 
+/** Contact shade, pass 2: what one wall piece carries. `crown`: its crown's line (the shader's band; null: none);
+ *  `grid` (under = 'grid'): the piece cut at its under-part terms, shade per vertex in accent.a; `decals` (under = 'decal'):
+ *  one small gradient patch per merged under-part run, `off` metres proud of the wall, the wall's own uv rule. */
+export type QuadContact = { crown: { line: number; sun: boolean } | null; grid: ShadeGrid | null; decals: ContactDecal[] };
+export type ContactDecal = { a: number[]; z: number[]; ao: number[]; tris: number[]; off: number };
+/** Decals stand this far proud of the wall, the next overlapping one DECAL_STEP_M further. */
+export const DECAL_OFF_M = 0.02, DECAL_STEP_M = 0.004;
+
 /**
- * Contact shade (`?contactShade=1`, wallShadeGrid.ts): a wall piece's grid from its building's registered parts and its
- * foot, or null when nothing touches it (the piece stays the single quad). A sloped-top piece (clampToSource) stays whole.
- * One crown term a wall frame: the lowest underside of its wide crown parts (half the wall or more), the largest projection.
+ * Contact shade (`?contactShade=1`, look/contactShadeGlsl.ts): a wall piece's crown line and its under-part shade, from
+ * its building's registered parts; null when nothing touches it. The foot band is the shader's (z alone). A sloped-top
+ * piece (clampToSource) takes no crown. One crown a wall frame: the lowest underside of its wide crown parts (half the
+ * wall or more), the largest projection; it counts on a piece it covers half of whose top is at most CROWN_CODE.overM over it.
  */
-export function quadShadeGrid(q: { e: Edge; along0: number; along1: number; z0: number; z1: number; z1Left?: number; z1Right?: number }, rects: readonly ShadeRect[], base: number | null, k: number): ShadeGrid | null {
-  if (q.z1Left !== undefined || q.z1Right !== undefined || q.z1 - q.z0 < 1e-3 || q.along1 - q.along0 < 1e-6) return null;
-  const { e } = q, ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len;
-  const terms: ShadeTerm[] = base === null ? [] : [{ kind: 'base', a0: -Infinity, a1: Infinity, z: base, out: 0 }];
+export function quadContact(q: { e: Edge; along0: number; along1: number; z0: number; z1: number; z1Left?: number; z1Right?: number }, rects: readonly ShadeRect[], k: number, under: ContactUnder): QuadContact | null {
+  if (q.z1 - q.z0 < 1e-3 || q.along1 - q.along0 < 1e-6) return null;
+  const { e } = q, ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len, qa0 = q.along0 * e.len, qa1 = q.along1 * e.len;
+  const unders: ShadeTerm[] = [];
   const crowns = new Map<object, { a0: number; a1: number; z: number; out: number; wide: boolean }>();
   for (const r of rects) {
     const f = r.f;
     if (f.nx * e.nx + f.ny * e.ny < SHADE_PLANE_COS || Math.abs((e.x0 - f.x0) * f.nx + (e.y0 - f.y0) * f.ny) > SHADE_PLANE_M) continue;
     const at = (a: number) => (f.x0 + f.ux * a - e.x0) * ux + (f.y0 + f.uy * a - e.y0) * uy;
     const t0 = at(r.a0), t1 = at(r.a1), a0 = Math.min(t0, t1), a1 = Math.max(t0, t1);
-    if (!r.crown) { terms.push({ kind: 'under', a0, a1, z: r.z, out: r.out }); continue; }
+    if (!r.crown) { unders.push({ kind: 'under', a0, a1, z: r.z, out: r.out }); continue; }
     const wide = r.a1 - r.a0 >= 0.5 * f.len, c = crowns.get(f);
     if (!c) crowns.set(f, { a0, a1, z: r.z, out: r.out, wide });
     else {
@@ -1753,10 +1791,45 @@ export function quadShadeGrid(q: { e: Edge; along0: number; along1: number; z0: 
       if (wide && !c.wide) { c.z = r.z; c.wide = true; } else if (wide === c.wide) c.z = Math.min(c.z, r.z);
     }
   }
-  for (const c of crowns.values()) terms.push({ kind: 'crown', a0: c.a0, a1: c.a1, z: c.z, out: c.out });
-  if (!terms.length) return null;
-  const g = wallShadeGrid({ a0: q.along0 * e.len, a1: q.along1 * e.len, z0: q.z0, z1: q.z1 }, terms, { sunCos: sunCosOf(e.nx, e.ny), k });
-  return g.tris.length === 6 && g.shade.every(s => s === 1) ? null : g;
+  const light = { sunCos: sunCosOf(e.nx, e.ny), k }, sun = light.sunCos > CONTACT_SHADE.sun.sunFacingCos;
+  let crown: QuadContact['crown'] = null;
+  if (q.z1Left === undefined && q.z1Right === undefined) {
+    const c = [...crowns.values()].filter(c => Math.min(qa1, c.a1) - Math.max(qa0, c.a0) >= 0.5 * (qa1 - qa0) && q.z1 <= c.z + CROWN_CODE.overM)
+      .sort((x, y) => Number(y.wide) - Number(x.wide) || x.z - y.z)[0];
+    if (c) crown = { line: sun ? c.z - castDepth(c.out, light.sunCos) : c.z, sun };
+  }
+  const piece = { a0: qa0, a1: qa1, z0: q.z0, z1: q.z1 };
+  const touching = under === 'none' || q.z1Left !== undefined || q.z1Right !== undefined ? [] : termsTouching(unders, piece, light);
+  let grid: ShadeGrid | null = null;
+  const decals: ContactDecal[] = [];
+  if (touching.length && under === 'grid') {
+    const g = wallShadeGrid(piece, touching, light);
+    grid = g.tris.length === 6 && g.shade.every(v => v === 1) ? null : g;
+  } else if (touching.length) {
+    // Merge parts on one underside into runs (a balcony's slab, rail feet, flower boxes in a row), then one patch a run.
+    const side = CONTACT_SHADE.under.sideM, runs: ShadeTerm[] = [];
+    for (const t of [...touching].sort((x, y) => y.z - x.z || x.a0 - y.a0)) {
+      const r = runs.find(r => Math.abs(r.z - t.z) < 0.01 && t.a0 <= r.a1 + 2 * side && t.a1 >= r.a0 - 2 * side);
+      if (r) { r.a0 = Math.min(r.a0, t.a0); r.a1 = Math.max(r.a1, t.a1); r.out = Math.max(r.out, t.out); } else runs.push({ ...t });
+    }
+    for (const [i, t] of runs.entries()) {
+      const reach = sun ? castDepth(t.out, light.sunCos) + CONTACT_SHADE.crownSun.featherM : Math.min(CONTACT_SHADE.under.reachMaxM, CONTACT_SHADE.under.reachPerOut * t.out);
+      const zr = (sun ? [t.z - reach, t.z - reach + CONTACT_SHADE.crownSun.featherM, t.z] : [t.z - reach, t.z]).map(z => Math.max(q.z0, Math.min(q.z1, z)));
+      // Hard sides: the 5 cm soft sides tripled the patch for a fade nobody sees at riding distance.
+      const ar = [t.a0, t.a1].map(a => Math.max(qa0, Math.min(qa1, a)));
+      const zs = zr.filter((z, j) => j === 0 || z - zr[j - 1] > 1e-4), as = ar.filter((a, j) => j === 0 || a - ar[j - 1] > 1e-4);
+      if (zs.length < 2 || as.length < 2) continue;
+      const d: ContactDecal = { a: [], z: [], ao: [], tris: [], off: DECAL_OFF_M + DECAL_STEP_M * i };
+      for (const z of zs) for (const a of as) { d.a.push(a); d.z.push(z); d.ao.push(shadeAt([t], a, z, light)); }
+      const w = as.length;
+      for (let r = 0; r + 1 < zs.length; r++) for (let c = 0; c + 1 < w; c++) {
+        const B = r * w + c, T = B + w;
+        d.tris.push(B, B + 1, T + 1, B, T + 1, T);
+      }
+      if (d.ao.some(v => v < 0.999)) decals.push(d);
+    }
+  }
+  return crown || grid || decals.length ? { crown, grid, decals } : null;
 }
 
 /** Carry the observed repeating subtype along its admitted street, across physical Pand boundaries. */

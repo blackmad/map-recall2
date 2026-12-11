@@ -38,6 +38,7 @@
  * Flag off, nothing here runs: every adapter keeps its previous code path.
  */
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
+import { contactShadeDefines, injectContactShade } from './contactShadeGlsl.ts';
 import { installThinFade } from './thinFade.ts';
 import { optOutFog } from './depthFade.ts';
 import { CITY_BRICK_LIGHTNESS, CITY_ROOF, PERIOD_FROM, PHOTO_WALL_CELL_MEAN, SLOT_CELL, SLOT_TILE_M, cityTint, glassSlotTint, isMeasuredTint, type TintSource, hexToRgb, hslToRgb, rgbToHex, rgbToHsl, type MaterialSlot, type SlotCell } from './palette.ts';
@@ -869,8 +870,10 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
     material = new THREE.ShaderMaterial({ uniforms, defines, vertexShader: UNLIT_VERTEX, fragmentShader: UNLIT_FRAGMENT, side });
   } else {
     material = new THREE.MeshLambertMaterial({ side, flatShading: variant.kind === 'chunk' });
-    material.defines = { ...(material.defines ?? {}), ...defines };
     const records = recordsOn(variant);
+    // Contact shade (look/contactShadeGlsl.ts, `?contactShade=1`): lit facade chunks only; off, no define and no text.
+    const contact = variant.kind === 'chunk' && !records ? contactShadeDefines() : {};
+    material.defines = { ...(material.defines ?? {}), ...defines, ...contact };
     const own = records ? { ...cityVariantUniforms(variant), ...createFacadeRecordUniforms() } : cityVariantUniforms(variant);
     if (records) recordUniforms = own as unknown as FacadeRecordUniforms;
     const vDecls = records ? RECORD_VERTEX_DECLS : VERTEX_DECLS, vBody = records ? RECORD_VERTEX_BODY : VERTEX_BODY;
@@ -908,8 +911,9 @@ ${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} 
 else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
 else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r);
 #endif`);
+      if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);
     };
-    const programKey = cityProgramKey(variant);
+    const programKey = cityProgramKey(variant) + ('CITY_CONTACT_SHADE' in contact ? '|contactShade' : '');
     material.customProgramCacheKey = () => programKey;
     // ThreeBuildings reads and writes these like a ShaderMaterial's uniforms.
     material.uniforms = uniforms;

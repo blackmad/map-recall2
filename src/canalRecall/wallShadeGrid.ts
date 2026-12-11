@@ -233,3 +233,15 @@ export function contactShadeK(search?: string): number {
     return Number.isFinite(k) ? Math.max(0, Math.min(CONTACT_SHADE.kMax, k)) : 1;
   } catch { return 1; }
 }
+
+export const CONTACT_SHADE_UNDER_PARAM = 'contactShadeUnder';
+/** How the band under a projecting part is drawn: 'decal' (default: a gradient patch per part run, 2 cm proud), 'grid'
+ *  (the wall piece cut at the part's lines), 'none'. `?contactShadeUnder=`, CONTACT_SHADE_UNDER. */
+export type ContactUnder = 'decal' | 'grid' | 'none';
+export function contactShadeUnder(search?: string): ContactUnder {
+  try {
+    const g = globalThis as any, q = search ?? g.location?.search;
+    const raw = q !== undefined ? new URLSearchParams(q).get(CONTACT_SHADE_UNDER_PARAM) : g.process?.env?.CONTACT_SHADE_UNDER;
+    return raw === 'grid' || raw === 'none' ? raw : 'decal';
+  } catch { return 'decal'; }
+}
