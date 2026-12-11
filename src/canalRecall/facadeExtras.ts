@@ -433,6 +433,8 @@ export const DESIGN_MEMBER_COMPONENTS: ReadonlySet<string> = new Set(['kroonlijs
 
 function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'optional'): void {
   const { used, groups } = state, beforeWall = sink.tris.length;
+  // Contact shade (`?contactShade=1`, wallShadeGrid.ts): the parts drawn below register on this wall's base.
+  if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
   const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
@@ -494,15 +496,17 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (comp.id === 'wall-anchors' && c.recipe && c.recipe.trimDensity !== 'ornate') chance *= .15;
     if (c.registerForce?.includes(comp.id)) chance = 1;
     if (roll >= chance) continue;
-    const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id);
+    const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id), contactBefore = sink.contactMark();
     if (atomic) sink.begin();
+    if (sink.contact) sink.contact.crown = comp.group === 'crown';
     comp.build(c, sink, hash01(`${seed}:${comp.id}:v`));
+    if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;
     // A crown that comes down over a shop's board is left out (shopCornice.ts, feedback 78e22104: the white fascia of a
     // 3.12 m souvenir kiosk hid the top half of SOUVENIRS). `?shopCornice=0` keeps it.
     if (comp.group === 'crown' && c.shopfront && sink.tris.length > before && shopCorniceRuleOn()
       && crownOverShopBoard(sink.tris.slice(before).map(t => Math.min(t.p[0][2], t.p[1][2], t.p[2][2])), c.base, c.layout.groundM)) {
-      sink.tris.length = before; sink.boxes = boxesBefore;
+      sink.rollback(before, boxesBefore, contactBefore);
       continue;
     }
     if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); }

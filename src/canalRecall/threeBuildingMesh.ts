@@ -66,8 +66,9 @@ import { signatureQuads, signatureWall } from './shopSignature.js';
 import earcut from 'earcut';
 import { THIN_CLASS, thinCm } from './look/thinFade.js';
 import { wallToneJitter } from './look/wallFamilies.js';
-import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, type ExtraContext } from './facadeExtras.js';
-import type { FlatTri } from './facadeExtraCore.js';
+import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
+import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
+import { contactShadeK, contactShadeOn, sunCosOf, wallShadeGrid, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
 import { industrialTris, type IndustrialMeshSpec } from './industrial/industrialKit.js';
 import { fitRect, roofTriangles, roofTrianglesForOutline, type GableShape, type RoofDims, type RoofPlan, type RoofTri } from './roofMesh.js';
 import { measuredRoofFurniture } from './roofs/roofFurniture.js';
@@ -840,6 +841,8 @@ function sourceWallCutGroups(b:MeshBuilding,edges:readonly Edge[]){
  */
 export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, mode: 'walls' | 'extras' | 'shell' = 'walls', streets?: Float32Array, context: readonly MeshBuilding[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], options: ChunkOptions = {}): Chunk {
   const recordMode = !!options.facadeRecord && mode === 'walls';
+  // Contact shade (`?contactShade=1`, wallShadeGrid.ts): the near chunk's walls split into shade bands, its extras' soffits.
+  const shadeOn = !recordMode && (mode === 'walls' || mode === 'extras') && contactShadeOn(), shadeK = shadeOn ? contactShadeK() : 1;
   type Prepared = { b: MeshBuilding; edges: Edge[]; top: number };
   const prepared: Prepared[] = [];
   const rings: Edge[][][] = [];
@@ -923,7 +926,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   // trim: drawn solid it doubled swap-zfight's still alias (s1 383 -> 732, s3 5750 -> 9656) and its excess.
   const flatSurfaceTris = new WeakSet<object>();
   type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number };
-  const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput }> = [];
+  /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
+  type WallShadeSource = { rects: ShadeRect[]; base: number | null };
+  const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
   type SurfaceCandidate = { entry: number; areaM2: number; coarse: boolean; furniture: SignTri[]; lip: StreetCrownTri[]; box: StreetCrownTri[]; boxAt: [number, number, number] | null };
   const surfaceCandidates: SurfaceCandidate[] = [];
   const copingsByZ = new Map<number, [number, number][][]>();
@@ -950,6 +955,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const jitter = wallToneJitter(hash01(`${sid}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null);
     let walls = 0;
     const extraSink = mode === 'extras' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;
+    // Contact shade: the walls chunk plans the extras the extras chunk will draw (same contexts, same budget), to learn
+    // which parts project from which wall; the extras chunk registers its own to add the soffits.
+    const shadePlan = shadeOn && mode === 'walls' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;
+    const planSink = extraSink ?? shadePlan;
+    if (shadeOn && planSink) planSink.contact = { rects: [], faces: [], base: b.minHeightM, crown: false };
+    const shadeRects: ShadeRect[] = [];
     const wallExtraContexts: ExtraContext[] = [];
     const frontageTriangles: SignTri[] = [];
     const cornice: StreetCrownTri[] = [];
@@ -1163,6 +1174,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const groundBoxes = b.specRecipe?.groundBoxes;
       const groundCut = !shell && mode === 'walls' && streetRun && traceRun && groundBoxes?.length && b.layers && b.plainLayer !== undefined && !b.plainWalls && !compound && !regular && !terrace
         ? groundSpans((seenLeftToRight(first) ? groundBoxes : groundBoxes.map(o => ({ ...o, a0: 1 - o.a1, a1: 1 - o.a0 }))).map(o => ({ a0: o.a0 * layout.lengthM, a1: o.a1 * layout.lengthM, kind: o.kind, sillM: o.sillM + base, headM: o.headM + base })), layout.lengthM) : null;
+      // Contact shade's plan: the extras chunk lays out its contexts without the traced ground (walls only), so its doors.
+      const extrasDoorBays = layout.doorBays;
       if (groundCut && layout.doorBays.length) {
         const doors = groundCut.filter(p => p.kind === 'door').map(p => Math.max(0, Math.min(layout.bays - 1, Math.floor((p.a0 + p.a1) / 2 / bw))));
         if (doors.length) layout.doorBays = [...new Set(doors)];
@@ -1170,12 +1183,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       groundSeen = Math.min(groundSeen, layout.groundM);
       // Polygon vertices do not create additional observed stacks: one eligible facet owns
       // each continuous facade. Keep relief contained on that facet, without seam matching.
-      const assemblyOwnerEdge = extraSink && b.recipe?.facadeAssembly ? run.reduce((best, { e }, k) =>
+      const assemblyOwnerEdge = planSink && b.recipe?.facadeAssembly ? run.reduce((best, { e }, k) =>
         !e.hole && e.len >= 2.5 && doorAllowed.has(e) && (best < 0 || e.len > run[best].e.len + 1e-6) ? k : best, -1) : -1;
       // A canopy spans eligible continuous facets, never a rear facet, hole or hidden party wall.
       // Collinear vertices are merged by the assembly, so tessellation cannot spend its budget.
       const canopyRuns=new Map<number,NonNullable<ExtraContext['canopyFrames']>>();
-      if(extraSink&&b.recipe?.shopCanopy){
+      if(planSink&&b.recipe?.shopCanopy){
         let start=-1,frames:NonNullable<ExtraContext['canopyFrames']>[number][]=[];
         const finish=()=>{if(start>=0&&frames.reduce((sum,f)=>sum+f.len,0)>=2.5)canopyRuns.set(start,frames);start=-1;frames=[];};
         run.forEach(({e},k)=>{
@@ -1215,7 +1228,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         }
         const q0 = quads.length;
         const s = layout.edgeStartM[k];
-        if (extraSink && !b.plainWalls && !e.hole && ((b.recipe?.openingGroup ? k === 0 && layout.lengthM >= 2.5 : e.len >= 2.5) || canopyRuns.has(k) || (curved && e.len >= 0.5))) wallExtraContexts.push({ id: b.id, style: b.style, wallKey: edgeKey(e.x0, e.y0), f: { x0: e.x0, y0: e.y0, ux: (e.x1 - e.x0) / e.len, uy: (e.y1 - e.y0) / e.len, nx: e.nx, ny: e.ny, len: b.recipe?.openingGroup ? layout.lengthM : e.len }, base, top, layout: b.recipe?.openingGroup ? layout : edgeLayout(layout, k, e.len, extrasGridOn() && !edgeGrid), wallHex: b.wallHex, accentHex: b.accentHex ?? '#ffffff', groundLevel: base < 0.5, period: b.period, ...(b.registerForce ? { registerForce: b.registerForce } : {}), ...(b.postwarKit ? { postwarKit: curved ? { ...b.postwarKit, curved: true, joinStart: !!curvedK![k - 1], joinEnd: !!curvedK![k + 1] } : b.postwarKit } : {}), ...(curved && e.len < 2.5 ? { onlyExtras: CURVE_EXTRAS } : {}), ...(b.specBandM ? { bandM: b.specBandM } : {}), ...(b.specFieldsForce?.length ? { statedFirst: b.specFieldsForce } : {}), ...(b.onlyExtras ? { onlyExtras: b.onlyExtras } : {}), ...(b.rowSeries ? { seriesId: b.rowSeries } : b.seed ? { seriesId: b.seed } : {}), ...(b.designSlice && streetRun ? { designMember: true as const } : {}), ...(b.rowDress && streetRun ? { rowDress: rowDressOnEdge(b, layout.lengthM, layout.edgeStartM[k], e.len, seenLeftToRight(first), base, traceRun, !b.rowDress.stoop || run === rowStoopRun) } : {}), ...stoopFor(e), recipe: b.recipe, runStart: k === 0, runEnd: k === run.length - 1, assemblyOwner: b.recipe?.facadeAssembly ? k === assemblyOwnerEdge : undefined, canopyOwner: b.recipe?.shopCanopy ? canopyRuns.has(k) : undefined, canopyFrames: canopyRuns.get(k), groundFrontageActive:!!(compound||regular||terrace), openings: b.recipe ? recipeBayOpenings(b.id, b.recipe, 'photo') : units ? units.openings : b.openings, streetSide: canopyRuns.has(k) || (b.recipe?.openingGroup ? run.some(r=>doorAllowed.has(r.e)) : doorAllowed.has(e)), shopfront: !!(b.shopfront || b.shop || b.retailFront), roofKind: b.roof ? b.roof.plan.kind : 'flat' });
+        const exLayout = shadePlan && layout.doorBays !== extrasDoorBays ? { ...layout, doorBays: extrasDoorBays } : layout;
+        if (planSink && !b.plainWalls && !e.hole && ((b.recipe?.openingGroup ? k === 0 && layout.lengthM >= 2.5 : e.len >= 2.5) || canopyRuns.has(k) || (curved && e.len >= 0.5))) wallExtraContexts.push({ id: b.id, style: b.style, wallKey: edgeKey(e.x0, e.y0), f: { x0: e.x0, y0: e.y0, ux: (e.x1 - e.x0) / e.len, uy: (e.y1 - e.y0) / e.len, nx: e.nx, ny: e.ny, len: b.recipe?.openingGroup ? layout.lengthM : e.len }, base, top, layout: b.recipe?.openingGroup ? exLayout : edgeLayout(exLayout, k, e.len, extrasGridOn() && !edgeGrid), wallHex: b.wallHex, accentHex: b.accentHex ?? '#ffffff', groundLevel: base < 0.5, period: b.period, ...(b.registerForce ? { registerForce: b.registerForce } : {}), ...(b.postwarKit ? { postwarKit: curved ? { ...b.postwarKit, curved: true, joinStart: !!curvedK![k - 1], joinEnd: !!curvedK![k + 1] } : b.postwarKit } : {}), ...(curved && e.len < 2.5 ? { onlyExtras: CURVE_EXTRAS } : {}), ...(b.specBandM ? { bandM: b.specBandM } : {}), ...(b.specFieldsForce?.length ? { statedFirst: b.specFieldsForce } : {}), ...(b.onlyExtras ? { onlyExtras: b.onlyExtras } : {}), ...(b.rowSeries ? { seriesId: b.rowSeries } : b.seed ? { seriesId: b.seed } : {}), ...(b.designSlice && streetRun ? { designMember: true as const } : {}), ...(b.rowDress && streetRun ? { rowDress: rowDressOnEdge(b, layout.lengthM, layout.edgeStartM[k], e.len, seenLeftToRight(first), base, traceRun, !b.rowDress.stoop || run === rowStoopRun) } : {}), ...stoopFor(e), recipe: b.recipe, runStart: k === 0, runEnd: k === run.length - 1, assemblyOwner: b.recipe?.facadeAssembly ? k === assemblyOwnerEdge : undefined, canopyOwner: b.recipe?.shopCanopy ? canopyRuns.has(k) : undefined, canopyFrames: canopyRuns.get(k), groundFrontageActive:!!(compound||regular||terrace), openings: b.recipe ? recipeBayOpenings(b.id, b.recipe, 'photo') : units ? units.openings : b.openings, streetSide: canopyRuns.has(k) || (b.recipe?.openingGroup ? run.some(r=>doorAllowed.has(r.e)) : doorAllowed.has(e)), shopfront: !!(b.shopfront || b.shop || b.retailFront), roofKind: b.roof ? b.roof.plan.kind : 'flat' });
         // A projecting cornice under the flat lid: one sloped strip that catches the light and throws a shadow line.
         // Not over a shop board (shopCornice.ts, feedback 78e22104: a one-storey kiosk's cornice hid the top of its name).
         const overBoard = !!(b.retailFront || b.chain) && shopCorniceRuleOn() && corniceOverShopBoard(top, base, layout.groundM);
@@ -1228,6 +1242,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const c0: StreetCrownTri = { p: [A, D, C], uv: [[0, 0], [0, 0.1], [u1, 0.1]], part: 'plate', n: nn }, c1: StreetCrownTri = { p: [A, C, B], uv: [[0, 0], [u1, 0.1], [u1, 0]], part: 'plate', n: nn };
           corniceTris.add(c0); corniceTris.add(c1);
           cornice.push(c0, c1);
+          // Contact shade: the cornice is a crown part on this wall (it meets the wall at z).
+          if (shadeOn) shadeRects.push({ f: { x0: e.x0, y0: e.y0, ux: (e.x1 - e.x0) / e.len, uy: (e.y1 - e.y0) / e.len, nx: e.nx, ny: e.ny, len: e.len }, a0: 0, a1: e.len, z, out, crown: true });
         }
         const tint: [number, number, number, number] = [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter), wallShade(e.nx, e.ny) * 255];
         const paint = paintTint ? [paintTint[0], paintTint[1], paintTint[2], tint[3]] as [number, number, number, number] : tint;
@@ -1354,9 +1370,18 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if (walled && b.gardenRoom) { sign.push(...b.gardenRoom.tris); gardenTotal += b.gardenRoom.tris.length; }
     if (walled && b.industrial && b.lid) sign.push(...industrialTris({ id: b.id, spec: b.industrial, wallHex: b.wallHex, edges, street: doorAllowed, hidden: e => hiddenByNeighbour(e as Edge, b), base: b.minHeightM, top: buildingTop }));
+    if (shadePlan) {
+      // The plan draws into a sink nobody keeps; the tuning hook sees only the extras chunk's own pass.
+      const record = extraUsage.record; extraUsage.record = null;
+      try { buildingWallExtras(wallExtraContexts, shadePlan); } finally { extraUsage.record = record; }
+      shadeRects.push(...shadePlan.contact!.rects);
+    }
     if (extraSink) {
       const t0 = extraSink.tris.length;
       buildingWallExtras(wallExtraContexts, extraSink);
+      // Contact shade: the added undersides join the extras (outside the budget the components were dressed in); the
+      // roof extras that follow register nothing.
+      if (extraSink.contact) { extraSink.tris.push(...extraSink.contact.faces); extraSink.contact = null; }
       if (lowSteps.length) rowStepLow(extraSink.tris, t0, lowSteps);
       // Roof extras on a flat roof only (a pitched roof has its own chimneys and dormers).
       if (!b.surveyedEnvelope && (!b.roof || b.roof.plan.kind === 'parapet')) {
@@ -1462,7 +1487,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     signTotal += sign.length;
     extrasTotal += extraTris;
-    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}) });
+    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, base: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
   }
@@ -1548,11 +1573,15 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if(item.target){item.target.lid=changed?{xy,index}:original;lidVerts+=item.target.lid.xy.length/2;lidIndices+=item.target.lid.index.length;}
   }
-  const vertexCount = quadTotal * 4 + roofTotal * 3 + lidVerts + signTotal * 3;
+  // Contact shade: each wall piece's grid (wallShadeGrid.ts); null where no term touches it (the single quad, as off).
+  const grids: Array<Array<ShadeGrid | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadShadeGrid(q, shade.rects, shade.base, shadeK) : null)) : null;
+  let wallVerts = quadTotal * 4, wallIndices = quadTotal * 6;
+  if (grids) for (const g of grids.flat()) if (g) { wallVerts += g.a.length - 4; wallIndices += g.tris.length - 6; }
+  const vertexCount = wallVerts + roofTotal * 3 + lidVerts + signTotal * 3;
   const positions = new Float32Array(vertexCount * 3), uvs = new Float32Array(vertexCount * 2);
   const layers = new Uint8Array(vertexCount), tints = new Uint8Array(vertexCount * 4), accents = new Uint8Array(vertexCount * 4);
   const thin = new Uint8Array(vertexCount * 2);
-  const indices = new Uint32Array(quadTotal * 6 + roofTotal * 3 + lidIndices + signTotal * 3);
+  const indices = new Uint32Array(wallIndices + roofTotal * 3 + lidIndices + signTotal * 3);
   const ranges: VertexRange[] = [];
   const recWalls = recordMode ? new Float32Array(vertexCount * 3) : null, recRecs = recordMode ? new Uint16Array(vertexCount) : null, recKinds = recordMode ? new Uint8Array(vertexCount) : null;
   const recInputs: FacadeRecordInput[] = [];
@@ -1561,14 +1590,38 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   /** Triangles per content kind (diagnostics only; not a rendering input). */
   const kinds: Record<string, number> = {};
   const addKind = (kind: string, tris: number) => { if (tris) kinds[kind] = (kinds[kind] ?? 0) + tris; };
-  let v = 0, q = 0, ti = quadTotal * 6;
-  for (const { b, quads, roof, lid, sign, extraTris, recInput } of quadsByBuilding) {
+  let v = 0, q = 0, ti = wallIndices, wi = 0;
+  for (const [bi, { b, quads, roof, lid, sign, extraTris, recInput }] of quadsByBuilding.entries()) {
     if (!quads.length && !roof.length && !lid && !sign.length) continue;
     const start = v, recIndex = recInputs.length;
     if (recordMode) recInputs.push(recInput!);
     // Crown-field u is measured from the building's first footprint vertex (wall metres stay inside Int16 x 0.02 m).
     const anchor = recordMode && b.polygons[0]?.[0]?.[0] ? [(b.polygons[0][0][0][0] - origin.lng) * kxLocal, (b.polygons[0][0][0][1] - origin.lat) * M_PER_DEG_LAT] : [0, 0];
-    for (const quad of quads) {
+    for (const [qk, quad] of quads.entries()) {
+      const grid = grids?.[bi][qk];
+      if (grid) {
+        // Contact shade: the piece as its grid; position and uv by the single quad's linear rule, tint.rgb x shade.
+        addKind(quad.kind, grid.tris.length / 3);
+        const { e } = quad, qa0 = quad.along0 * e.len, qa1 = quad.along1 * e.len;
+        const base0 = v;
+        for (let gv = 0; gv < grid.a.length; gv++) {
+          // The piece's own ends keep the single quad's exact numbers, so neighbouring pieces meet on the same vertices.
+          const a = grid.a[gv], z = grid.z[gv], left = a === qa0, right = a === qa1, bottom = z === quad.z0, top = z === quad.z1;
+          const t = left ? quad.along0 : right ? quad.along1 : quad.along0 + (quad.along1 - quad.along0) * (a - qa0) / (qa1 - qa0);
+          positions[v * 3] = e.x0 + (e.x1 - e.x0) * t; positions[v * 3 + 1] = e.y0 + (e.y1 - e.y0) * t; positions[v * 3 + 2] = z;
+          uvs[v * 2] = left ? quad.u0 : right ? quad.u1 : quad.u0 + (quad.u1 - quad.u0) * (a - qa0) / (qa1 - qa0);
+          uvs[v * 2 + 1] = bottom ? quad.v0 ?? 0 : top ? quad.v1 : (quad.v0 ?? 0) + (quad.v1 - (quad.v0 ?? 0)) * (z - quad.z0) / (quad.z1 - quad.z0);
+          layers[v] = quad.layer;
+          const k = grid.shade[gv];
+          tints[v * 4] = quad.tint[0] * k; tints[v * 4 + 1] = quad.tint[1] * k; tints[v * 4 + 2] = quad.tint[2] * k; tints[v * 4 + 3] = quad.tint[3];
+          accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = 255;
+          thin[v * 2 + 1] = shell ? THIN_CLASS.shell : THIN_CLASS.wall;
+          v++;
+        }
+        for (const idx of grid.tris) indices[wi++] = base0 + idx;
+        q++;
+        continue;
+      }
       addKind(quad.kind, 2);
       const { e } = quad;
       // Sub-span of the wall this quad covers (a ground run is a slice).
@@ -1588,7 +1641,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         v++;
       }
       const i = v - 4;
-      indices.set([i, i + 1, i + 2, i, i + 2, i + 3], q * 6);
+      indices.set([i, i + 1, i + 2, i, i + 2, i + 3], wi); wi += 6;
       q++;
     }
     if (roof.length) {
@@ -1637,8 +1690,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const extrasFrom = sign.length - extraTris;
     for (const [si, t] of sign.entries()) {
       // Signature storefront boxes: flat colour on the flat layer, shaded by facing and baked vertex AO.
-      const shade = Math.max(t.lit ? 0.9 : 0.55, bakedFaceShade(t.n)) * (t.ao ?? 1);
-      const [sr, sg, sb] = parseHex(t.hex);
+      // Contact shade (`?contactShade=1`): an extra's `ao` (a soffit, a face meeting the wall) is folded into its colour,
+      // since the lit path ignores tint.a; a frontage triangle's `ao` stays in the shade as before.
+      const extraAo = si >= extrasFrom ? t.ao : undefined;
+      const shade = Math.max(t.lit ? 0.9 : 0.55, bakedFaceShade(t.n)) * (extraAo === undefined ? t.ao ?? 1 : 1);
+      let [sr, sg, sb] = parseHex(t.hex);
+      if (extraAo !== undefined) { sr *= extraAo; sg *= extraAo; sb *= extraAo; }
       const prim = t.prim;
       const thinClass = shell ? THIN_CLASS.shell : si < extrasFrom ? THIN_CLASS.frontage : prim === 'strip' ? THIN_CLASS.extrasStrip : prim === 'box' ? THIN_CLASS.extrasBox : THIN_CLASS.extrasOther;
       const thinSize = shell || t.p.length < 3 ? 0 : thinCm(t.p[0], t.p[1], t.p[2]);
@@ -1669,6 +1726,38 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   return mode === 'walls' ? applyHostWallOpenings(chunk, origin, hostOpenings) : chunk;
 }
 
+
+/** Contact shade: a registered part counts on a wall in its plane (normals within ~2.6 deg, planes within 5 cm). */
+const SHADE_PLANE_COS = 0.999, SHADE_PLANE_M = 0.05;
+
+/**
+ * Contact shade (`?contactShade=1`, wallShadeGrid.ts): a wall piece's grid from its building's registered parts and its
+ * foot, or null when nothing touches it (the piece stays the single quad). A sloped-top piece (clampToSource) stays whole.
+ * One crown term a wall frame: the lowest underside of its wide crown parts (half the wall or more), the largest projection.
+ */
+export function quadShadeGrid(q: { e: Edge; along0: number; along1: number; z0: number; z1: number; z1Left?: number; z1Right?: number }, rects: readonly ShadeRect[], base: number | null, k: number): ShadeGrid | null {
+  if (q.z1Left !== undefined || q.z1Right !== undefined || q.z1 - q.z0 < 1e-3 || q.along1 - q.along0 < 1e-6) return null;
+  const { e } = q, ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len;
+  const terms: ShadeTerm[] = base === null ? [] : [{ kind: 'base', a0: -Infinity, a1: Infinity, z: base, out: 0 }];
+  const crowns = new Map<object, { a0: number; a1: number; z: number; out: number; wide: boolean }>();
+  for (const r of rects) {
+    const f = r.f;
+    if (f.nx * e.nx + f.ny * e.ny < SHADE_PLANE_COS || Math.abs((e.x0 - f.x0) * f.nx + (e.y0 - f.y0) * f.ny) > SHADE_PLANE_M) continue;
+    const at = (a: number) => (f.x0 + f.ux * a - e.x0) * ux + (f.y0 + f.uy * a - e.y0) * uy;
+    const t0 = at(r.a0), t1 = at(r.a1), a0 = Math.min(t0, t1), a1 = Math.max(t0, t1);
+    if (!r.crown) { terms.push({ kind: 'under', a0, a1, z: r.z, out: r.out }); continue; }
+    const wide = r.a1 - r.a0 >= 0.5 * f.len, c = crowns.get(f);
+    if (!c) crowns.set(f, { a0, a1, z: r.z, out: r.out, wide });
+    else {
+      c.a0 = Math.min(c.a0, a0); c.a1 = Math.max(c.a1, a1); c.out = Math.max(c.out, r.out);
+      if (wide && !c.wide) { c.z = r.z; c.wide = true; } else if (wide === c.wide) c.z = Math.min(c.z, r.z);
+    }
+  }
+  for (const c of crowns.values()) terms.push({ kind: 'crown', a0: c.a0, a1: c.a1, z: c.z, out: c.out });
+  if (!terms.length) return null;
+  const g = wallShadeGrid({ a0: q.along0 * e.len, a1: q.along1 * e.len, z0: q.z0, z1: q.z1 }, terms, { sunCos: sunCosOf(e.nx, e.ny), k });
+  return g.tris.length === 6 && g.shade.every(s => s === 1) ? null : g;
+}
 
 /** Carry the observed repeating subtype along its admitted street, across physical Pand boundaries. */
 function compoundDirection(b:MeshBuilding,e:Edge,origin:Origin):1|-1 {
