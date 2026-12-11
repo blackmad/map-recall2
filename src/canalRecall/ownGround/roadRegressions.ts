@@ -503,6 +503,14 @@ export function wetDeckWater(cells: readonly BuiltCell[], centre: [number, numbe
  */
 export interface RoadSpot { id: string; label: string; at: [number, number]; bearing: number; halfM: number; backM: number }
 export const ROAD_SPOTS: RoadSpot[] = [
+  // Lane feedback-older-20261211 round 3, cause 4 (the cycle lane drawn as clipped pieces, David 2026-12-11 evening):
+  // "bike lane sweeping into the road" (cb5129dd, 31e521ff: Kinkerstraat at Ten Katestraat), "why still breaks in bike
+  // lane?" (696a0b23, Eerste Constantijn Huygensstraat), "only a little sliver of red" (1c053e46, Jacob van Lennepstraat
+  // by the Odebrug), "gray artifacts in the bike lane" (82a2c4e9, Nicolaas Beetsstraat).
+  { id: 'kinkerstraat-ten-katestraat', label: 'Kinkerstraat at Ten Katestraat (cycle lanes sweeping, cb5129dd)', at: [4.86745, 52.36595], bearing: 70, halfM: 40, backM: 30 },
+  { id: 'eerste-constantijn-huygensstraat', label: 'Eerste Constantijn Huygensstraat (lane breaks, 696a0b23)', at: [4.87438, 52.36369], bearing: 30, halfM: 30, backM: 20 },
+  { id: 'jacob-van-lennepstraat-sliver', label: 'Jacob van Lennepstraat by the Odebrug (red sliver, 1c053e46)', at: [4.87199, 52.36605], bearing: 200, halfM: 30, backM: 20 },
+  { id: 'lane-grey-artefacts', label: 'Grey artefacts in the cycle lane (82a2c4e9)', at: [4.86756, 52.36257], bearing: 60, halfM: 30, backM: 20 },
   // Lane feedback-late-20261211, David 2026-12-11: "whats up with the ground here" (a631e11d) and "black lines" (5ac45027):
   // dark asphalt slabs sunk into the klinker of the Ten Katemarkt pedestrian street at Bellamystraat; "what are these
   // lines" (17b8da22): thin pale diagonal lines across the Nicolaas Beetsstraat klinker north of Kinkerstraat.

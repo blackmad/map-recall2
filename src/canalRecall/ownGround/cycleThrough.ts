@@ -41,7 +41,7 @@ export const THROUGH_RAISED_M = 4;
 const RAISED = new Set(['berm', 'island']);
 const STEP = 1;
 
-export interface ThroughStats { drawn: number; skipped: { long: number; bent: number; unbracketed: number; /** redDedupe: the run lay on the survey's cycle-crossing red. */ owned?: number }; metres: number; /** Runs on bridge ways (bridgeCarry). */ bridges?: number; /** Runs whose width came from the adjoining BGT fietspad (redDedupe). */ bgtWidth?: number }
+export interface ThroughStats { /** laneAlign: runs whose OSM way lay more than LANE_JOG_M off a fietspad's centre at an end (the jog the rider saw as a break), and those re-laid on the fietspad centres. */ jogs?: number; aligned?: number; drawn: number; skipped: { long: number; bent: number; unbracketed: number; /** redDedupe: the run lay on the survey's cycle-crossing red. */ owned?: number }; metres: number; /** Runs on bridge ways (bridgeCarry). */ bridges?: number; /** Runs whose width came from the adjoining BGT fietspad (redDedupe). */ bgtWidth?: number }
 export const emptyThroughStats = (): ThroughStats => ({ drawn: 0, skipped: { long: 0, bent: 0, unbracketed: 0 }, metres: 0 });
 
 /**
@@ -51,7 +51,7 @@ export const emptyThroughStats = (): ThroughStats => ({ drawn: 0, skipped: { lon
  *             one red owner per junction mouth (redDedupe; surveyMarkings' crossing is aligned with the zebra);
  *   bgtWidth  the band's width is the adjoining BGT fietspad's measured width, not the OSM tag or prior (redDedupe).
  */
-export interface ThroughOptions { bridges?: boolean; deckHeight?: HeightFn; owned?: (x: number, y: number) => boolean; bgtWidth?: boolean }
+export interface ThroughOptions { bridges?: boolean; deckHeight?: HeightFn; owned?: (x: number, y: number) => boolean; bgtWidth?: boolean; /** laneAlign (default on in the game, `?laneAlign=0` off): the band runs straight from the fietspad's centre on one side to its centre on the other (fietspadSpanAt), not along the OSM way. */ align?: boolean }
 /** A run is the survey crossing's when this share of its triangles' centroids lies on that red. */
 export const THROUGH_OWNED_SHARE = 0.25;
 /** The fietspad's width is read this far out of the run (past the mouth's kerb radius), clamped to a fietspad's range. */
@@ -71,6 +71,23 @@ export function fietspadWidthAt(index: RoadIndex, p: Vec2, d: Vec2, bridge = fal
   while (c - a < 3 && at(a - 0.1)) a -= 0.1;
   return b - a + 0.1;
 }
+
+/**
+ * The BGT fietspad's extent across direction `d` at `p`: [a, b], offsets along the left normal (-d[1], d[0]) of its
+ * two edges, as fietspadWidthAt reads them. Null when no fietspad lies under or within 1 m of the point.
+ */
+export function fietspadSpanAt(index: RoadIndex, p: Vec2, d: Vec2, bridge = false): [number, number] | null {
+  const n: Vec2 = [-d[1], d[0]], at = (t: number) => index.classAt(p[0] + n[0] * t, p[1] + n[1] * t, bridge) === 'cycle';
+  let c: number | null = null;
+  for (const t of [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1]) if (at(t)) { c = t; break; }
+  if (c === null) return null;
+  let a = c, b = c;
+  while (b - c < 3 && at(b + 0.1)) b += 0.1;
+  while (c - a < 3 && at(a - 0.1)) a -= 0.1;
+  return [a - 0.05, b + 0.05];
+}
+/** A band end more than this off the fietspad's centre is a jog (feedback 696a0b23, "why still breaks in bike lane?"). */
+export const LANE_JOG_M = 0.3;
 
 /** A point test over a mesh's triangles in plan (the survey's cycle-crossing red): 4 m buckets. */
 export function meshCover(m: MeshArrays): (x: number, y: number) => boolean {
@@ -203,13 +220,33 @@ export function cycleThrough(m: MeshArrays, ways: readonly LocalWay[], own: (w: 
         }
         if (ends.length) { width = Math.max(BGT_WIDTH_MIN_M, Math.min(BGT_WIDTH_MAX_M, Math.min(...ends))); stats.bgtWidth = (stats.bgtWidth ?? 0) + 1; }
       }
-      ribbon(m, sub(w.points, st, c0, c1), 0, width, height, ROAD_MARK_LIFT.lane, { step: STEP });
+      // laneAlign: the run's ends moved onto the fietspad's centre either side, read BGT_WIDTH_PROBE_M out of the run;
+      // the band is the straight line between them at the narrower fietspad's width (runs are straight, `bent` above).
+      let line = (u0: number, u1: number): Vec2[] => sub(w.points, st, u0, u1), jog = false, aligned = false;
+      if (opts.align && s0 - BGT_WIDTH_PROBE_M >= 0 && s1 + BGT_WIDTH_PROBE_M <= total) {
+        const ends = ([[s0 - BGT_WIDTH_PROBE_M, s0], [s1 + BGT_WIDTH_PROBE_M, s1]] as const).map(([probe, at]) => {
+          const q = pointAt(w.points, st, probe), q2 = pointAt(w.points, st, Math.min(total, probe + 1)), dd = norm([q2[0] - q[0], q2[1] - q[1]]);
+          const span = fietspadSpanAt(index, q, dd, onBridge);
+          return span ? { at, off: (span[0] + span[1]) / 2, w: span[1] - span[0], dd } : null;
+        });
+        if (ends[0] && ends[1]) {
+          const [e0, e1] = ends as { at: number; off: number; w: number; dd: Vec2 }[];
+          jog = Math.abs(e0.off) > LANE_JOG_M || Math.abs(e1.off) > LANE_JOG_M;
+          const P0 = pointAt(w.points, st, e0.at), P1 = pointAt(w.points, st, e1.at);
+          const A: Vec2 = [P0[0] - e0.dd[1] * e0.off, P0[1] + e0.dd[0] * e0.off], B: Vec2 = [P1[0] - e1.dd[1] * e1.off, P1[1] + e1.dd[0] * e1.off];
+          const lerp = (t: number): Vec2 => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
+          line = (u0: number, u1: number) => [lerp(Math.max(0, Math.min(1, (u0 - s0) / (s1 - s0)))), lerp(Math.max(0, Math.min(1, (u1 - s0) / (s1 - s0))))];
+          width = Math.max(BGT_WIDTH_MIN_M, Math.min(BGT_WIDTH_MAX_M, Math.min(e0.w, e1.w)));
+          aligned = true;
+        }
+      }
+      ribbon(m, line(c0, c1), 0, width, height, ROAD_MARK_LIFT.lane, { step: STEP });
       clipToCarriage(m, from, index);
       const onRaised: HeightFn = (x, y) => height(x, y) + raisedLift;
       for (const [a0, a1] of [[s0, c0], [c1, s1]]) {
         if (a1 - a0 < 0.5) continue;
         const at = m.indices.length;
-        ribbon(m, sub(w.points, st, a0, a1), 0, width, onRaised, ROAD_MARK_LIFT.lane, { step: STEP });
+        ribbon(m, line(a0, a1), 0, width, onRaised, ROAD_MARK_LIFT.lane, { step: STEP });
         clipToCarriage(m, at, index, true);
       }
       // redDedupe: one red owner per mouth. The survey's cycle crossing (surveyMarkings) is laid beside the zebra with
@@ -225,6 +262,8 @@ export function cycleThrough(m: MeshArrays, ways: readonly LocalWay[], own: (w: 
       }
       if (onBridge) stats.bridges = (stats.bridges ?? 0) + 1;
       stats.drawn++; stats.metres += len;
+      if (jog) stats.jogs = (stats.jogs ?? 0) + 1;
+      if (aligned) stats.aligned = (stats.aligned ?? 0) + 1;
     }
   }
   return stats;
