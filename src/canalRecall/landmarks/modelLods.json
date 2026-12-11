@@ -10521,5 +10521,18 @@
    "triangles": 399,
    "cap": 400
   }
+ },
+ "prinsengracht-318-332": {
+  "sourceHash": "fd2fb5832b9c7619",
+  "buildVersion": 2,
+  "bytes": 51000,
+  "triangles": 2436,
+  "lod2": {
+   "sourceHash": "fd2fb5832b9c7619",
+   "buildVersion": 6,
+   "bytes": 13752,
+   "triangles": 397,
+   "cap": 400
+  }
  }
 }

@@ -12295,6 +12295,21 @@
       "updatedAt": "2026-12-11T17:21:54.847Z",
       "version": "6c66d15d0b00ee35",
       "dateSource": "asset-update"
+    },
+    "prinsengracht-318-332": {
+      "updatedAt": "2026-12-11T17:58:31.925Z",
+      "version": "fd2fb5832b9c7619",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-318-332.lod1": {
+      "updatedAt": "2026-12-11T17:58:44.462Z",
+      "version": "866b72441c260c52",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-318-332.lod2": {
+      "updatedAt": "2026-12-11T17:58:45.440Z",
+      "version": "3d752d8bd486b8f6",
+      "dateSource": "asset-update"
     }
   }
 }
