@@ -16,6 +16,7 @@ import {chunkWallExposure} from '../look/chunkWallExposure.ts';
 import {chunkLod2IsCurrent} from './landmarkLod.ts';
 import {rowFrontFlagNow} from '../houseLine/rowFrontFlag.ts';
 import {kitRetailOn} from '../kitRetail/flag.ts';
+import {chunkAnchor} from '../streetChunks/chunkDatum.ts';
 
 export {pandIndexForFace} from '../streetChunks/extras.ts';
 
@@ -69,19 +70,21 @@ export function chunkSpecWith(c: ChunkManifestEntry, wallChunks: ReadonlySet<str
   // A row-front variant (walls drawn by the row) outranks the kit retail one: the two are not compiled together.
   const model = c.rowFront && wallChunks.has(c.id) && rowFrontFlagNow() ? c.rowFront : c.kitRetail && kitRetailOn() ? c.kitRetail : null;
   const length = c.bounds.max[0] - c.bounds.min[0], width = c.bounds.max[2] - c.bounds.min[2];
+  // ?chunkDatum=1 (streetChunks/chunkDatum.ts): the anchor on the building tiles' datum, flush with its neighbours.
+  const anchor = chunkAnchor(c.instance.anchor);
   return {
     id: c.id, assetKind: 'ordinary-building', buildingCategory: 'street-survey', name: c.name, landmarkId: '',
     modelUrl: model?.modelUrl ?? c.modelUrl, suppressOsmIds: [...c.suppress], spatialSuppression: false,
     buildingFootprint: c.footprint, heightMetres: c.height, heightToleranceMetres: 0.5, groundAltitudeMetres: 0, facingOffsetDegrees: 0,
     // Radius is used for visibility/loading only; suppression always uses exact IDs.
-    footprint: {centre: c.instance.anchor, headingDegrees: 90, lengthMetres: length, widthMetres: Math.max(width, 1)},
+    footprint: {centre: anchor, headingDegrees: 90, lengthMetres: length, widthMetres: Math.max(width, 1)},
     // Per-pand footprints (Polygon coordinates), for hover.
     chunkPands: c.pands.map((p, i) => ({buildingId: p.buildingId, address: p.address, footprint: c.footprint.coordinates[i]})),
     // Its walls were matched to the face's photo strip: the sunny look draws them at the strip colour normalised to sunlight.
     wallExposure: chunkWallExposure(c.name),
     // Its lod2 stand-in from the air (lane R4-C #245), only when built from this GLB.
     ...(chunkLod2IsCurrent(c.lod2, model?.sha256 ?? c.sha256) ? {chunkLod2: {...c.lod2!}} : {}),
-    surveyed: {anchor: c.instance.anchor, northOffsetDegrees: c.instance.northOffsetDegrees, source: 'Street chunk: one mesh per block face, compiled from the houses\' intent recipes and 3DBAG LoD2.2.'},
+    surveyed: {anchor: anchor, northOffsetDegrees: c.instance.northOffsetDegrees, source: 'Street chunk: one mesh per block face, compiled from the houses\' intent recipes and 3DBAG LoD2.2.'},
     attribution: {title: c.name, author: 'Ride Amsterdam', sourceUrl: 'https://data.amsterdam.nl/', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', modifications: 'Block face compiled from per-house recipes on native surveyed footprints; party walls between neighbours omitted.'},
   };
 }
