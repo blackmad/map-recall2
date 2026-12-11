@@ -96,3 +96,32 @@ export function hostGroundFloor(run: HostRun): GroundFloorDraw | null {
     sign: { kind: 'fascia' },
   };
 }
+
+/** A host front's run longer than this is a block's frontage, not one shop's (note 228f57ec) (m). */
+export const HOST_LONG_RUN_M = 16;
+/** The length a host front spans on a run: the whole run, or `capM` around the shop's point on a block frontage (the
+ *  mesher then draws no corner wrap). HEMA, Jan Pieter Heijestraat (pand 0363100012093995): one 40 m frontage of a
+ *  housing block took the HEMA front end to end and round the corner. */
+export function hostFrontRunM(runM: number, capM: number): number {
+  return runM > HOST_LONG_RUN_M ? Math.min(runM, capM) : runM;
+}
+
+/** The length (m) of the footprint edge nearest `at` [lng, lat]: the shop's frontage; 0 when unreadable. */
+export function frontEdgeM(geometry: unknown, at: readonly [number, number]): number {
+  const g = geometry as { type?: string; coordinates?: unknown };
+  const polys = g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? (g.coordinates as unknown[]) : [];
+  const kx = 111320 * Math.cos((at[1] * Math.PI) / 180), ky = 111320;
+  let best = { d: Infinity, len: 0 };
+  for (const poly of polys as number[][][][]) for (const ring of poly ?? []) for (let i = 1; i < (ring?.length ?? 0); i++) {
+    const ax = (ring[i - 1][0] - at[0]) * kx, ay = (ring[i - 1][1] - at[1]) * ky, bx = (ring[i][0] - at[0]) * kx, by = (ring[i][1] - at[1]) * ky;
+    const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+    if (len < 1e-6) continue;
+    const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (len * len))), d = Math.hypot(ax + dx * t, ay + dy * t);
+    if (d < best.d) best = { d, len };
+  }
+  return best.len;
+}
+/** A shop whose nearest footprint edge is longer than HOST_LONG_RUN_M fronts a block: the pand's other shop cells keep
+ *  their own colours, not the template front's board (note 228f57ec: HEMA's red ran along a 40 m housing block,
+ *  Jan Pieter Heijestraat, and round its corner). A deep canal-belt shop fronts on its short street edge, unchanged. */
+export function blockFrontage(geometry: unknown, at: readonly [number, number]): boolean { return frontEdgeM(geometry, at) > HOST_LONG_RUN_M; }
