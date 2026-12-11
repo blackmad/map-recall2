@@ -45,7 +45,7 @@ import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
-import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex, streetAnnexOn, streetAnnexParent } from './gardenSheds.js';
+import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
@@ -687,17 +687,19 @@ export function farFront(b: MeshBuilding, mode: 'walls' | 'extras' | 'coarse' | 
 }
 
 /**
- * A street annex (gardenSheds.ts streetAnnexParent): its own mapped wall colour (the parent's when it has none), plain
+ * A street annex (gardenSheds.ts streetAnnexParent): its wall colour is its own when measured, else the parent's when
+ * measured, else its own palette guess (`*not-measured`), else the parent's (`ownHex`, `parentMeasured`, `guessHex`). Plain
  * wall cells in the parent's style, and its door or garage doors as geometry on its one street wall (annexDoors.ts;
  * the atlas has no door-alone or garage cell). With its parent outside the chunk or bare: its own walls, the doors.
  */
-export function annexDressed(b: MeshBuilding, annex: { parent: string; ownHex?: string } | undefined, all: readonly MeshBuilding[]): MeshBuilding {
+export type AnnexOf = { parent: string; ownHex?: string; parentMeasured?: boolean; guessHex?: string };
+export function annexDressed(b: MeshBuilding, annex: AnnexOf | undefined, all: readonly MeshBuilding[]): MeshBuilding {
   if (!annex) return b;
   const doors = { ...b, oneDoor: true, annexDoor: true, extras: false };
   const parent = all.find(x => x.id === annex.parent);
   if (!parent || parent.bare || parent.plainLayer === undefined) return doors;
   const plain = parent.plainLayer;
-  return { ...doors, wallHex: annex.ownHex ?? parent.wallHex, style: parent.style, ...(parent.period ? { period: parent.period } : {}), bare: false, plainWalls: true, plainLayer: plain, layers: { upper: plain, ground: plain, door: plain } };
+  return { ...doors, wallHex: annex.ownHex ?? (annex.parentMeasured === false ? annex.guessHex ?? parent.wallHex : parent.wallHex), style: parent.style, ...(parent.period ? { period: parent.period } : {}), bare: false, plainWalls: true, plainLayer: plain, layers: { upper: plain, ground: plain, door: plain } };
 }
 
 /** A chunk for a group of streamed features in one look. */
@@ -711,9 +713,9 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const kiosks = utilityKioskOn() ? kioskIds(features, contextFeatures, ORIGIN, eavesOf, ringAreaM2) : null;
   // Street annexes (gardenSheds.ts streetAnnexParent, `?streetAnnex=0` off): a shed-sized pand against a much taller
   // building, by a street, is not a shed: it takes its parent's wall and one door (annexDressed below).
-  const annexOn = streetAnnexOn(), annexOf = new Map<string, { parent: string; ownHex?: string }>();
+  const annexOn = streetAnnexOn(), annexOf = new Map<string, AnnexOf>();
   let annexPool: Feature[] | undefined;
-  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : f).map(f => { if (!isGardenShed(f, shedStreets, ORIGIN)) return f; const parent = annexOn ? streetAnnexParent(f, annexPool ??= [...features, ...contextFeatures], shedStreets, ORIGIN) : null; if (parent) { const own = [f.properties.sideColour, f.properties.colour, f.properties.color].find(v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) as string | undefined; annexOf.set(String(f.properties.id), { parent, ...(own ? { ownHex: own } : {}) }); return f; } return { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } }; }), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
+  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : f).map(f => { if (!isGardenShed(f, shedStreets, ORIGIN)) return f; const parent = annexOn ? streetAnnexParent(f, annexPool ??= [...features, ...contextFeatures], shedStreets, ORIGIN) : null; if (parent) { const hex = mappedWallHex(f.properties), pf = annexPool!.find(x => String(x.properties.id) === parent); annexOf.set(String(f.properties.id), { parent, ...(hex && wallMeasured(f.properties) ? { ownHex: hex } : {}), ...(hex && !wallMeasured(f.properties) ? { guessHex: hex } : {}), parentMeasured: !pf || wallMeasured(pf.properties) }); return f; } return { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } }; }), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
   // Garden rooms need their neighbours (party walls, the main house): only built when the chunk has one.
   const roomContext = mode === 'walls' && marked.some(f => f.properties.gardenRoom) ? gardenRoomContext([...marked, ...contextFeatures]) : null;
   const chunk = buildChunk(marked.filter(f => !(mode === 'coarse' && f.properties.gardenShed)).map(f => {

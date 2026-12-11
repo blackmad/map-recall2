@@ -5,7 +5,7 @@
 // Run: node --import tsx --test src/canalRecall/streetAnnex.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ANNEX, isGardenShed, streetAnnexEnabled, streetAnnexParent } from './gardenSheds';
+import { ANNEX, isGardenShed, mappedWallHex, streetAnnexEnabled, streetAnnexParent, wallMeasured } from './gardenSheds';
 import { SegmentGrid } from './streetFronts';
 import { annexDressed } from './threeBuildingFeatures';
 import type { MeshBuilding } from './threeBuildingMesh';
@@ -52,7 +52,7 @@ test('the flag: default on, ?streetAnnex=0 and STREET_ANNEX=0 off', () => {
   assert.equal(streetAnnexEnabled(null, '0'), false);
 });
 
-test('an annex keeps its own mapped colour (the parent\'s when it has none), plain cells, and its doors', () => {
+test('annex colour: own measured, else parent measured, else own guess; plain cells and its doors', () => {
   const parent = { id: flat.properties.id, bare: false, wallHex: '#e9e6df', style: 'postwar', period: 'postwar', plainLayer: 11, layers: { upper: 3, ground: 4, door: 5 } } as unknown as MeshBuilding;
   const annex = { id: annex168.properties.id, bare: true, wallHex: '#84503a', plainLayer: undefined } as unknown as MeshBuilding;
   // Annex sheet s1 (pand 0363100012204477): a dark brick annex against a white-rendered block.
@@ -63,8 +63,20 @@ test('an annex keeps its own mapped colour (the parent\'s when it has none), pla
   assert.equal(own.oneDoor, true);
   assert.equal(own.annexDoor, true, 'its door is geometry (annexDoors.ts)');
   assert.equal(annexDressed(annex, { parent: flat.properties.id }, [parent, annex]).wallHex, '#e9e6df', 'no mapped colour: the parent\'s');
+  // Annex sheet s1: its #e0d6c2 is the citywide palette's guess (`*not-measured`); a measured parent wins over it,
+  // a guessed parent does not.
+  assert.equal(annexDressed(annex, { parent: flat.properties.id, guessHex: '#e0d6c2', parentMeasured: true }, [parent, annex]).wallHex, '#e9e6df', 'guess vs measured parent: the parent\'s');
+  assert.equal(annexDressed(annex, { parent: flat.properties.id, guessHex: '#e0d6c2', parentMeasured: false }, [parent, annex]).wallHex, '#e0d6c2', 'both guessed: its own guess');
+  assert.equal(annexDressed(annex, { parent: flat.properties.id, ownHex: '#84503a', parentMeasured: true }, [parent, annex]).wallHex, '#84503a', 'measured own beats measured parent');
   const alone = annexDressed(annex, { parent: flat.properties.id, ownHex: '#84503a' }, [annex]);
   assert.equal(alone.bare, true, 'parent in the next chunk: its own bare walls');
   assert.equal(alone.annexDoor, true, 'and still its door');
   assert.equal(annexDressed(annex, undefined, [parent, annex]), annex);
+});
+
+test('wallMeasured: a `*not-measured` wall source is a guess; mapped data or no source is measured', () => {
+  assert.equal(wallMeasured({ sideColour: '#e0d6c2', wallAppearanceStyleSource: 'citywide-identity-palette-v3-not-measured' }), false);
+  assert.equal(wallMeasured({ sideColour: '#84503a' }), true);
+  assert.equal(wallMeasured({ sideColour: '#84503a', wallAppearanceStyleSource: 'measured-ground' }), true);
+  assert.equal(mappedWallHex({ colour: '#AABBCC', sideColour: 'red' }), '#AABBCC');
 });

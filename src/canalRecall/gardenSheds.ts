@@ -220,3 +220,17 @@ export function streetAnnexParent(feature: ShedFeature, others: readonly ShedFea
   }
   return best?.id ?? null;
 }
+
+const HEX = /^#[0-9a-f]{6}$/i;
+/** The first mapped wall hex (sideColour, colour, color), measured or not. */
+export function mappedWallHex(p: Record<string, unknown>): string | undefined {
+  return [p.sideColour, p.colour, p.color].find(v => typeof v === 'string' && HEX.test(v)) as string | undefined;
+}
+/**
+ * Whether a pand's wall colour is measured: its wall source is not a `*not-measured` prior (the citywide identity
+ * palette buildingTilesBrowser.ts fills in when a pand has no colour and no material). No source stated is mapped data.
+ */
+export function wallMeasured(p: Record<string, unknown>): boolean {
+  const src = [p.wallAppearanceStyleSource, p.appearanceStyleSource].find(v => typeof v === 'string') as string | undefined;
+  return !src || !/not-measured$/.test(src);
+}
