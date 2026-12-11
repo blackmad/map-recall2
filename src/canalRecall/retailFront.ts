@@ -32,7 +32,7 @@ import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_W
 export type V3 = [number, number, number];
 /** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
  *  rider's rooms chunk hides it (the mesher gives it its own range, `<id>:pane`); 'room' marks the room (rooms chunk only). */
-export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' };
+export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' };
 /** The wall: origin, unit direction along it, outward normal (x along, y out, z up). */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 
@@ -1143,13 +1143,15 @@ export function storeCellLook(input: RetailFrontInput): { frame: string; band: s
  */
 export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number): FrontTri[] {
   const b = new Builder(e);
+  // The cell-room tier (shopCellRooms.ts): plain glass in the walls chunk ('cellpane'), the room in the cellrooms chunk
+  // ('cellroom'); without the near-room tier the room stands in place ('room').
   if (input.roomTier === 'walls') {
     b.panel(c0, c1, -0.04, z0, z1, ROOM_BACKING_HEX, false, 0.9);
     b.panel(c0, c1, -0.02, z0, z1, glassTone('#2a3036', 0.7), false, 0.95);
-    for (const t of b.out) t.tag = 'pane';
+    for (const t of b.out) t.tag = 'cellpane';
   } else {
     shopRoom3d(b, input, c0, c1, base, z1, 100 + cell);
-    for (const t of b.out) t.tag = 'room';
+    for (const t of b.out) t.tag = input.roomTier === 'rooms' ? 'cellroom' : 'room';
   }
   return b.out;
 }

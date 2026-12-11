@@ -2,7 +2,7 @@
 // Regression: note 816c73b2, HEMA Kinkerstraat 313 at Jan Pieter Heijestraat, pand 0363100012093995.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CELL_GLASS_MIN_M, cellGlassSpans, cellGlassZ } from './shopCellRooms.js';
+import { CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles } from './shopCellRooms.js';
 import { buildChunk } from './threeBuildingMesh.js';
 import { PANE_SUFFIX } from './nearRooms.js';
 
@@ -28,7 +28,7 @@ const hema = { id: 'NL.IMBAG.Pand.0363100012093995', polygons: [[HEMA_RING]], he
   layers: { upper: 82, ground: 70, door: 84 }, lid: { hex: '#555555', flatLayer: 2 }, retailFront: { template: 'hema', at: [4.862965, 52.364772] } } as unknown as Parameters<typeof buildChunk>[0][number];
 const [k0, k1] = [local(4.8636, 52.36495), local(4.8624, 52.36466)], [j0, j1] = [local(4.86272, 52.36475), local(4.86296, 52.36437)];
 const streets = Float32Array.from([...k0, ...k1, ...j0, ...j1]);
-const build = (mode: 'walls' | 'rooms', cells: boolean) => {
+const build = (mode: 'walls' | 'rooms' | 'cellRooms', cells: boolean) => {
   g.__canalRecallShopCellRooms = cells; g.__canalRecallShop3dInteriors = true; g.__canalRecallShopCornerWrap = true;
   try { return buildChunk([hema], origin, mode, streets); } finally { delete g.__canalRecallShopCellRooms; delete g.__canalRecallShop3dInteriors; delete g.__canalRecallShopCornerWrap; }
 };
@@ -44,12 +44,34 @@ function pastWrap(positions: ArrayLike<number>, n: number): number {
 }
 
 test('HEMA Kinkerstraat 313 (note 816c73b2): the cells along Jan Pieter Heijestraat are glass with rooms behind', () => {
-  const off = build('rooms', false), on = build('rooms', true);
-  assert.equal(pastWrap(off.positions, off.vertexCount), 0, 'without the flag no room stands past the wrapped front');
+  const off = build('cellRooms', false), on = build('cellRooms', true);
+  assert.equal(off.vertexCount, 0, 'without the flag there is no cell room');
   assert.ok(pastWrap(on.positions, on.vertexCount) > 1000, `${pastWrap(on.positions, on.vertexCount)} room vertices along the block`);
+  assert.equal(on.ranges.length, 1, 'the cellrooms chunk is the store\'s one range');
+  // The template rooms chunk does not carry the cell rooms (they have their own nearer tier).
+  const rooms = build('rooms', true), roomsOff = build('rooms', false);
+  assert.deepEqual(Array.from(rooms.positions), Array.from(roomsOff.positions));
+  // The walls chunk draws plain glass in the cells as its own range, apart from the template bays' panes.
   const walls = build('walls', true), wallsOff = build('walls', false);
-  const pane = (c: typeof walls) => c.ranges.find(r => r.id === hema.id + PANE_SUFFIX)?.count ?? 0;
-  assert.ok(pane(walls) > pane(wallsOff), 'the cells add their glass to the pane range');
+  const range = (c: typeof walls, id: string) => c.ranges.find(r => r.id === id)?.count ?? 0;
+  assert.ok(range(walls, hema.id + CELL_PANE_SUFFIX) > 0, 'the cells draw plain glass in the walls chunk');
+  assert.equal(range(walls, hema.id + PANE_SUFFIX), range(wallsOff, hema.id + PANE_SUFFIX), 'the template panes are unchanged');
+});
+
+test('the cell-room tier: z20 tiles within CELL_ROOM_NEAR_M, held to CELL_ROOM_LEAVE_M; a store by its footprint centre', () => {
+  const at: [number, number] = [4.863034, 52.364536], kxm = 111320 * Math.cos(at[1] * Math.PI / 180);
+  const near = nearCellRoomTiles(at);
+  assert.ok(near.has(cellRoomTileOf(...at)));
+  const dist = (k: string) => { const [w, s2, e, n] = cellRoomTileBox(k); return Math.hypot(Math.max(w - at[0], 0, at[0] - e) * kxm, Math.max(s2 - at[1], 0, at[1] - n) * 110540); };
+  for (const k of near) assert.ok(dist(k) <= CELL_ROOM_NEAR_M);
+  // A tile 30 m off is not wanted from here, but one already wanted stays until CELL_ROOM_LEAVE_M.
+  const off30 = cellRoomTileOf(at[0] + (CELL_ROOM_NEAR_M + 8) / kxm, at[1]);
+  assert.ok(!near.has(off30) && nearCellRoomTiles(at, new Set([off30])).has(off30));
+  const far = cellRoomTileOf(at[0] + (CELL_ROOM_LEAVE_M + 30) / kxm, at[1]);
+  assert.ok(!nearCellRoomTiles(at, new Set([far])).has(far));
+  assert.equal(nearCellRoomTiles(at, new Set(), { near: 0, leave: 0 }).size, 0, '?cellRoomM=0: plain glass everywhere');
+  const centre = HEMA_RING.reduce((a, p) => [a[0] + p[0] / HEMA_RING.length, a[1] + p[1] / HEMA_RING.length], [0, 0]);
+  assert.equal(cellRoomTileOfFeature({ geometry: { type: 'Polygon', coordinates: [HEMA_RING] } }), cellRoomTileOf(centre[0], centre[1]));
 });
 
 test('shopCellRooms off is byte-identical; a pand with no template front is untouched', () => {
