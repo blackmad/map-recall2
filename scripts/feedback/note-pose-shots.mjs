@@ -1,8 +1,9 @@
-// Copied into lane mon-nieuwe-spiegelstraat-20261211 from feedback-late-20261211 (retail-ground <- shop-tenant-data-20261211 <- bare-walls <- street-fixes-20261211). In-game frames at a feedback note's own pose, the rider
+// Lane street-fixes-20261211: in-game frames at a feedback note's own pose, the rider where the note's rider stood
 // (context.player, converted to lng/lat through the note's camera centre) at its heading, with the note's camera
 // (`cam=fps` when the note's world pitch is past the chase cap of 75, the first-person eye). One frame per variant.
 //   PW_PORT=4496 node scripts/feedback/note-pose-shots.mjs <outdir> --notes 92c11038,82a2c4e9 [--variants 'before=;after=x=1']
-//     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]]
+//     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]] [--phone]
+// --phone: an iPhone viewport (390×844 at dpr 3, touch) instead of the desktop 1326×761.
 // BUNDLES_DIR=<dir> serves that directory's *.bundle.js (an after frame of a source change before the integrator
 // rebuilds the bundles); a variant `tag=@dir|qs` serves bundles from dir for that variant only.
 // A variant `tag=hide:<id>` hides that landmark model, its suppression kept (what draws on its footprint without it, as
@@ -23,7 +24,7 @@ for (const id of (opt('notes', '') || '').split(',').filter(Boolean)) {
   const n = notes.find(x => x.id.startsWith(id));
   if (!n) { console.log('no note', id); continue; }
   const c = n.context;
-  poses.push({ name: id, cam: c.camera, player: c.player, centre: [c.mapCenter.lng, c.mapCenter.lat], fps: (c.world?.pitch ?? 0) > 75, zoom: c.camera.zoom, anchor: n.target?.anchor ? [n.target.anchor.x, n.target.anchor.y] : null });
+  poses.push({ name: id, cam: c.camera, player: c.player, centre: [c.mapCenter.lng, c.mapCenter.lat], fps: (c.world?.pitch ?? 0) > 75, zoom: c.camera.zoom });
 }
 for (const e of process.argv.flatMap((a, i) => (a === '--extra' ? [process.argv[i + 1]] : []))) {
   const [name, rest] = e.split(':'); const [lng, lat, bearing, fps = 1] = rest.split(',').map(Number);
@@ -31,8 +32,6 @@ for (const e of process.argv.flatMap((a, i) => (a === '--extra' ? [process.argv[
 }
 const variants = opt('variants', 'base=').split(';').filter(Boolean).map(v => {
   const [tag, rest = ''] = v.split(/=(.*)/s);
-  const g = /^!([^|]*)\|?(.*)$/.exec(rest);
-  if (g) return { tag, bundles: process.env.BUNDLES_DIR || null, qs: g[2], models: g[1].split(',').filter(Boolean) };
   const m = /^@([^|]*)\|?(.*)$/.exec(rest);
   return m ? { tag, bundles: m[1], qs: m[2] } : { tag, bundles: process.env.BUNDLES_DIR || null, qs: rest };
 });
@@ -41,14 +40,8 @@ const browser = await chromium.launch({ executablePath: '/Applications/Google Ch
 for (const v of variants) for (const fpsGroup of [true, false]) {
   const group = poses.filter(p => p.fps === fpsGroup);
   if (!group.length) continue;
-  const context = await browser.newContext({ viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext(process.argv.includes('--phone') ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
   await context.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
-  // Lane bare-walls: a variant `tag=!name=file,...|qs` serves staged GLBs in place of the installed ones (an after frame of a
-  // chunk recompile before the integrator installs it), as pose-pick-shots.mjs --model does.
-  for (const spec of v.models ?? []) {
-    const [name, file] = spec.split('=');
-    await context.route(new RegExp(`/models/(?:.*/)?${name.replace(/[.]/g, '\\.')}(\\?|$)`), r => r.fulfill({ path: file, contentType: 'model/gltf-binary' }));
-  }
   if (v.bundles) await context.route(/\/canal-drive\/.*\.bundle\.js/, route => {
     const file = path.join(v.bundles, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);
     return fs.existsSync(file) ? route.fulfill({ path: file, contentType: 'text/javascript' }) : route.continue();
@@ -100,9 +93,7 @@ for (const v of variants) for (const fpsGroup of [true, false]) {
     const file = path.join(outDir, `${p.name}-${v.tag}.jpg`);
     await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
     const view = await page.evaluate(() => { const c = canalRecallGame.vectorMap.camera; const m = c?.center?.(); return { zoom: c?.zoom?.(), pitch: c?.pitch?.(), bearing: c?.bearing?.(), centre: m && [m.lng, m.lat] }; });
-    // The building under the note's anchor, picked as a tap picks it (vectorMap.inspectBuilding, pose-pick-shots.mjs).
-    const pick = p.anchor ? await page.evaluate(([ax, ay]) => { const v = canalRecallGame.vectorMap, r = document.querySelector('canvas').getBoundingClientRect(); const h = v.inspectBuilding?.(ax * r.width, ay * r.height, r); return h ? { id: h.id, name: h.name, height: h.height, source: h.source, landmarkId: h.landmarkId, model: h.modelId ?? h.model } : null; }, p.anchor).catch(() => null) : null;
-    console.log(file, JSON.stringify(view), JSON.stringify(pick));
+    console.log(file, JSON.stringify(view));
   }
   await context.close();
 }
