@@ -287,20 +287,25 @@ export function runMeasuredWall(value: string): FamilyDraw | null {
   return { hex: m[1].toLowerCase(), family, painted: PAINTED_FAMILIES.has(family), source: 'run-measured' };
 }
 
-// --- the run flag (`?wallRuns=1`; default off in lane wall-runs-20261211) --------------------------------------------
-/** `?wallRuns=1` (globalThis.__canalRecallWallRuns, or WALL_RUNS=1 in Node): one wall per run (wallRows.ts). Default off. */
+// --- the run flag (default on since 2026-12-11, the owner: "sure, wallruns=1 on by default") ----------------------------
+/** Runs default: on. `?wallRuns=0`, globalThis.__canalRecallWallRuns = false or WALL_RUNS=0 in Node restore the per-pand walls. */
+export const WALL_RUNS_DEFAULT = true;
+/** One wall per run (wallRows.ts): `?wallRuns=0|1`, else globalThis.__canalRecallWallRuns, else WALL_RUNS=0|1, else WALL_RUNS_DEFAULT. */
 export function wallRunsEnabled(search?: string | null, env?: string | null): boolean {
   const g = globalThis as { __canalRecallWallRuns?: boolean };
   if (search === undefined && typeof g.__canalRecallWallRuns === 'boolean') return g.__canalRecallWallRuns;
   let q: string | null = null;
   try { q = search ? new URLSearchParams(search).get('wallRuns') : null; } catch { /* malformed */ }
-  return (q ?? env ?? '0') === '1';
+  const v = q ?? env ?? null;
+  return v === null || v === '' ? WALL_RUNS_DEFAULT : v !== '0';
 }
 let runsCached: boolean | undefined;
 export function wallRunsOn(): boolean {
   if (runsCached !== undefined) return runsCached;
   const g = globalThis as { __canalRecallWallRuns?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-  if (typeof g.__canalRecallWallRuns === 'boolean') return (runsCached = g.__canalRecallWallRuns);
+  // The page query outranks the global (as every other look flag); the global outranks WALL_RUNS and the default.
+  const q = (() => { try { return g.location?.search ? new URLSearchParams(g.location.search).get('wallRuns') : null; } catch { return null; } })();
+  if (q === null && typeof g.__canalRecallWallRuns === 'boolean') return (runsCached = g.__canalRecallWallRuns);
   return (runsCached = wallRunsEnabled(g.location?.search ?? null, g.process?.env?.WALL_RUNS ?? null));
 }
 /** Tests and reports: force the run flag (undefined: read it again). */

@@ -14,11 +14,25 @@ const T: WallFamilyTable = {
 };
 const AT = [4.885, 52.375] as const;
 
-test('flag: off by default; ?wallRuns=1, WALL_RUNS=1 or the global turn it on', () => {
-  assert.equal(wallRunsEnabled('', null), false);
+test('flag: on by default; ?wallRuns=0, WALL_RUNS=0 or the global set false turn it off', async () => {
+  assert.equal(wallRunsEnabled('', null), true);
+  assert.equal(wallRunsEnabled(null, null), true);
   assert.equal(wallRunsEnabled('?ride=free&wallRuns=1', null), true);
   assert.equal(wallRunsEnabled('?wallRuns=0', '1'), false);
+  assert.equal(wallRunsEnabled('?wallRuns=1', '0'), true);
+  assert.equal(wallRunsEnabled(null, '0'), false);
   assert.equal(wallRunsEnabled(null, '1'), true);
+  const g = globalThis as { __canalRecallWallRuns?: boolean };
+  const { wallRunsOn } = await import('./wallFamilies.ts');
+  const { withWorkerFlags } = await import('../engine/workerPool.ts');
+  try {
+    g.__canalRecallWallRuns = false; resetWallRunsFlag();
+    assert.equal(wallRunsOn(), false);
+    assert.equal(wallRunsEnabled(undefined, null), false);
+    assert.equal(withWorkerFlags('w.js', ''), 'w.js?wallRuns=0', 'the worker hears the page global');
+    assert.equal(withWorkerFlags('w.js', '?wallRuns=1'), 'w.js?wallRuns=1', 'the query outranks the global');
+  } finally { delete g.__canalRecallWallRuns; resetWallRunsFlag(); }
+  assert.equal(withWorkerFlags('w.js', ''), 'w.js');
 });
 
 test('mixed hash: 100 consecutive seeds spread over the brick families', () => {
