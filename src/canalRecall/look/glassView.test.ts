@@ -137,7 +137,7 @@ test('the view (TS twin of cityGlassView): three states, covered panes of three 
   const at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0.004, px: 100, ground: 1, muntin: 2 }, behind = [0.05, 0.05, 0.05], o = [0, 0, 0];
   const hNet = of(h => glassViewState(h, 1) === 'covered' && glassViewKind(h, 2) === 'net');
   glassViewCoverInto(hNet, at, behind, 0.2, o);
-  assert.ok(toSrgb(luma(o)) > 0.6, `net bright ${toSrgb(luma(o))}`);
+  assert.ok(toSrgb(luma(o)) > 0.5, `net bright ${toSrgb(luma(o))}`);
   const netL: number[] = []; for (let x = -1; x <= 1; x += 0.05) { glassViewCoverInto(hNet, { ...at, qx: x, xm: x * 0.5 }, behind, 0.2, o); netL.push(luma(o)); }
   assert.ok(Math.max(...netL) / Math.min(...netL) < 1.02, 'a net has no stripes');
   // Roller blind: smooth; a part-drawn one ends in a darker hem bar with a soft shadow below it on the glass.

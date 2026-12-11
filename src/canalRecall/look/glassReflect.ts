@@ -245,9 +245,9 @@ export const GLASS_VIEW = {
   gain: 3.0,
   interior: '#1c1e21',
   curtain: '#b2aea6',
-  roller: '#cfcbc2',
-  net: '#dedbd4',
-  netCover: 0.72,
+  roller: '#b3afa7',
+  net: '#c6c3bc',
+  netCover: 0.62,
   spread: 0.2,
   tilt: 0.026,
   ramp: 0.25,
@@ -349,7 +349,7 @@ export function glassViewCoverInto(hash: number, at: PaneAt, behind: readonly nu
   const edge = Math.min(0.2, Math.max(0.02, 3 / Math.max(at.px, 1)));
   for (let c = 0; c < 3; c++) out[c] = behind[c];
   if (kind === 'net') {
-    const N = GLASS_VIEW_NET_LINEAR, s = 0.96 + 0.04 * at.qy;
+    const N = GLASS_VIEW_NET_LINEAR, s = 0.9 + 0.1 * at.qy;
     for (let c = 0; c < 3; c++) out[c] += (N[c] * s * (1 - 0.5 * F) - out[c]) * P.netCover;
     return;
   }
@@ -358,7 +358,7 @@ export function glassViewCoverInto(hash: number, at: PaneAt, behind: readonly nu
     const cover = smooth(hem - edge, hem + edge, at.qy) * fade;
     const bar = 1 - P.hemBar * (1 - smooth(0, 2 * edge + 0.04, at.qy - hem)) * smooth(hem - edge, hem, at.qy);
     const shadow = 1 - P.hemShadow * fade * (1 - smooth(0, 0.25, hem - at.qy)) * (1 - smooth(hem - edge, hem + edge, at.qy));
-    const B = GLASS_VIEW_ROLLER_LINEAR, s = 0.94 + 0.06 * smooth(-1, 1, -at.qy);
+    const B = GLASS_VIEW_ROLLER_LINEAR, s = 0.82 + 0.18 * smooth(-1, 1, -at.qy);
     for (let c = 0; c < 3; c++) out[c] = (out[c] * shadow) + (B[c] * s * bar * (1 - 0.4 * F) - out[c] * shadow) * cover;
     return;
   }
@@ -411,13 +411,13 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, vec4 qa, float px, float ground, 
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
     vec2 kinds = muntin > 0.5 ? vec2(${f(GLASS_VIEW.kindsMuntin[0])}, ${f(GLASS_VIEW.kindsMuntin[1])}) : vec2(${f(GLASS_VIEW.kindsPlain[0])}, ${f(GLASS_VIEW.kindsPlain[1])});
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v3(GLASS_VIEW_NET_LINEAR)} * (0.96 + 0.04 * qa.y) * (1.0 - 0.5 * F), ${f(GLASS_VIEW.netCover)});
+      o = mix(o, ${v3(GLASS_VIEW_NET_LINEAR)} * (0.9 + 0.1 * qa.y) * (1.0 - 0.5 * F), ${f(GLASS_VIEW.netCover)});
     } else if (k < kinds.x) {
       float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, qa.y) * fade;
       float bar = 1.0 - ${f(GLASS_VIEW.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, qa.y - hem)) * smoothstep(hem - edge, hem, qa.y);
       float shadow = 1.0 - ${f(GLASS_VIEW.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - qa.y)) * (1.0 - smoothstep(hem - edge, hem + edge, qa.y));
-      o = mix(o * shadow, ${v3(GLASS_VIEW_ROLLER_LINEAR)} * (0.94 + 0.06 * smoothstep(-1.0, 1.0, -qa.y)) * bar * (1.0 - 0.4 * F), cover);
+      o = mix(o * shadow, ${v3(GLASS_VIEW_ROLLER_LINEAR)} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -qa.y)) * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(qa.x)) : 1.0) * fade;
       float pitch = ${f(GLASS_VIEW.foldPitch[0])} + ${f(GLASS_VIEW.foldPitch[1] - GLASS_VIEW.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * qa.z / pitch;
