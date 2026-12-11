@@ -130,3 +130,41 @@ test('glass with a view: step 1 shares, glass luma off and on, frames along Bred
   console.log('glass-view', JSON.stringify(analysis));
   for (const config of Object.keys(result)) expect((result[config] as any).shaderErrors, `${config}: no shader error`).toEqual([]);
 });
+
+/**
+ * Feedback note be48c8da (David, 2026-12-11, build 0a6f260d: "these windows look really bad and flat, citywide issue"):
+ * the long red-brown block on Jacob van Lennepstraat across the paved square, held at the note's recorded world camera
+ * (context.world: zoom 20.397, pitch 85; context.mapCenter; bearing from context.player.angle 2.81335 rad = 251.2 deg)
+ * at his viewport 1352 x 761, DPR 2. Same three configs and the same per-path count as the Brederodestraat poses.
+ */
+const LENNEP = { name: 'lennep-flat-windows', center: [4.868283963633708, 52.36495678724102] as [number, number], zoom: 20.397, pitch: 85, bearing: 2.8133543563297976 * 180 / Math.PI + 90 };
+test('glass with a view: note be48c8da, Jacob van Lennepstraat (held camera)', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'desktop', 'desktop frames');
+  test.skip(!!process.env.CI, 'needs a real GPU and the settled own world');
+  test.setTimeout(1_800_000);
+  const dir = join(OUT, LENNEP.name); mkdirSync(dir, { recursive: true });
+  const result: Record<string, unknown> = {};
+  for (const config of Object.keys(CONFIGS) as Config[]) {
+    const ctx = await browser.newContext({ viewport: { width: 1352, height: 761 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    const errors: string[] = [];
+    page.on('console', m => { const t = m.text(); if (/Shader Error|ERROR: \d|Program Info Log|VALIDATE_STATUS/.test(t)) errors.push(t.slice(0, 2000)); });
+    await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: `?engine=own&governor=0${CONFIGS[config]}`, abortHeavyTiles: true });
+    const jump = () => page.evaluate((pose) => {
+      const vm = (window as any).canalRecallGame.vectorMap;
+      vm.sync = () => {}; vm.aimAtWorld = () => {};
+      const g = vm._ownGround;
+      vm.jumpToLngLat({ ...pose, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
+    }, { center: LENNEP.center, zoom: LENNEP.zoom, bearing: LENNEP.bearing, pitch: LENNEP.pitch });
+    await jump(); await settleWorld(page, `${config} lennep first`, 120_000); await jump(); await settleWorld(page, `${config} lennep second`, 120_000);
+    await page.waitForTimeout(1500);
+    const url: string = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.captureFrame().then((c: HTMLCanvasElement | null) => c?.toDataURL('image/png') ?? ''));
+    writeFileSync(join(dir, `${config}.png`), Buffer.from(url.split(',')[1], 'base64'));
+    const programs = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.host?.renderer?.info?.programs?.length ?? null);
+    result[config] = { programs, shaderErrors: errors };
+    await ctx.close();
+  }
+  const analysis = await analyse(dir);
+  writeFileSync(join(dir, 'result.json'), JSON.stringify({ pose: LENNEP, result, analysis }, null, 1));
+  console.log('glass-view-lennep', JSON.stringify(analysis));
+});
