@@ -168,6 +168,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'prinsengracht-318-332': 400,
   // Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (2026-12-11): twelve houses on two fronts at the corner
   'prinsengracht-791-807': 400,
+  'herengracht-155-165': 400,
   // Nieuwe Spiegelstraat 2-18 (2026-12-11): the coach house, Ed. Cuypers' stone office and the Gosschalk bank
   'nieuwe-spiegelstraat-2-18': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget
@@ -246,9 +247,10 @@ export const LOD2_MIN_ALPHA = 0.5;
  * Flat blocks the lod2 silhouette guard misreads as towers: parapets and roof decks read as "lost surface" at the
  * capped bound, and the guard re-bakes them uncapped (molenwerf-2-10: 8,922 triangles, 111 KB, after its roof decks of
  * 2026-12-06; capped it is ~1,500). They keep the capped bake. staal-pythagoras-zuid (2026-12-08): 2,989 triangles,
- * 54 KB uncapped, a low tiled housing row the guard read as a tower.
+ * 54 KB uncapped, a low tiled housing row the guard read as a tower. herengracht-155-165 (2026-12-11): 1,828 triangles,
+ * 40 KB uncapped (4.4 % "lost", the bell and neck tops of a canal row), over the fleet's 14 KB average.
  */
-export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid']);
+export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long

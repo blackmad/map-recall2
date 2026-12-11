@@ -49,3 +49,15 @@ test('reshapeShell snaps a height band inside a region (first matching band wins
   const out = reshapeShell(s, {snap: [{inside: x => x < 5, lo: 12.9, hi: 15.3, to: 14}, {inside: x => x < 5, lo: 13, hi: 23, to: 99}, {inside: () => true, lo: 21, hi: 23, to: 22.3}]});
   assert.deepEqual(out[0].rings[0].map(p => p[1]), [14, 99, 99, 13.6]);
 });
+
+test('bellCrestOutline headRise: a flatter head over the same neck; absent, the half-round exactly as before', () => {
+  const g = {axis: 3, half: 2, neckHalf: 1.2, footY: 10, shoulderY: 12, neckTopY: 12.2};
+  const round = bellCrestOutline(g);
+  assert.deepEqual(bellCrestOutline({...g, headRise: undefined}), round);
+  assert.deepEqual(bellCrestOutline({...g, headRise: 1.2}), round);
+  const flat = bellCrestOutline({...g, headRise: 0.5});
+  assert.equal(+Math.max(...round.map(p => p[1])).toFixed(6), 13.4);
+  assert.equal(+Math.max(...flat.map(p => p[1])).toFixed(6), 12.7);
+  assert.equal(flat.length, round.length);
+  assert.ok(isSymmetric(flat, 3));
+});

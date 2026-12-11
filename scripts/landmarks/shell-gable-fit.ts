@@ -107,6 +107,12 @@ export interface BellCrestSpec {
   /** Height where the concave shoulders meet the neck, and the top of the neck (where the round head starts). */
   shoulderY: number;
   neckTopY: number;
+  /**
+   * The head's rise over the neck top (lane mon-herengracht-155-165-20261211): a half-ellipse, flatter than the half-round,
+   * so a wide neck can carry the low crown the photo shows (Herengracht 161's crown rises 0.6 m over a 2.4 m neck; a
+   * half-round head 1.2 m high stood 0.6 m over it). Absent: `neckHalf`, the half-round as before.
+   */
+  headRise?: number;
 }
 /** Curved (bell) crest: concave shoulders from the foot into a neck, a half-round head; counter-clockwise in (t, y). */
 export function bellCrestOutline(g: BellCrestSpec, steps = 6): V2[] {
@@ -123,7 +129,7 @@ export function bellCrestOutline(g: BellCrestSpec, steps = 6): V2[] {
   const head: V2[] = [];
   for (let i = 0; i <= steps * 2; i++) {
     const a = (i / (steps * 2)) * Math.PI;
-    head.push([g.axis + g.neckHalf * Math.cos(a), g.neckTopY + g.neckHalf * Math.sin(a)]);
+    head.push([g.axis + g.neckHalf * Math.cos(a), g.neckTopY + (g.headRise ?? g.neckHalf) * Math.sin(a)]);
   }
   // foot left -> foot right, up the right shoulder, over the head right to left, down the left shoulder
   const ring: V2[] = [[g.axis - g.half, g.footY], ...right, [g.axis + g.neckHalf, g.neckTopY], ...head.slice(1, -1), [g.axis - g.neckHalf, g.neckTopY], ...left.slice(0, -1)];
