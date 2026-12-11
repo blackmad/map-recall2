@@ -36,17 +36,18 @@ export function modernWindowsOn(search?: string): boolean {
 export const MODERN_DARK_FRAME = '#56626c';
 const BASE = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'punched', openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: 'restrained', lintel: 'none', frameCm: 11, sill: 'board' } as const satisfies Preset;
 /*
- * Pass 3 (2026-12-11, the round-2 judge: Slotermeer's windows too small and too evenly punched; David's Lennep note
- * be48c8da: the ground floor repeats the upper window where the photo has a wide window in many lights). The brick
- * presets glaze as the photographed pair, a wide fixed light under a toplight beside a narrow casement (bayTextures
- * pairLayout: the same glass split 0.62 : 0.38, so the wide light is 1.24 x today's window); every preset's ground cell
- * is one wide window, 0.8 of the bay, in four lights (groundWide). The occupancy stays the read 0.52.
+ * Pass 3 (2026-12-11; David's Lennep note be48c8da: the ground floor repeats the upper window where the photo has a wide
+ * window in many lights): every preset's ground cell is one wide window, 0.8 of the bay, in four lights (groundWide).
+ * Pass 4b: the wide-plus-narrow pair (bayTextures pairLayout, `pair: 'wide-narrow'`) is out of the shared cells: it changed
+ * a described front's opening count (Specsavers, 0363100012078442: three windows a storey to two) and rested on three
+ * blocks; a generic-only pair needs its own upper and door cells for presets 0 and 1 (at least four layers, the atlas has
+ * one or two spare), so the painter's pair stays unused until such layers exist.
  */
 export const MODERN_CORRECTED: Readonly<Record<number, Preset>> = {
-  // brick, light frames: a wide fixed light under a toplight beside a narrow casement (1978 Dapperbuurt, 1981 Lennep block, Slotermeer).
-  0: { ...BASE, sash: 'transom', wallMaterial: 'brick', pair: 'wide-narrow', groundWide: true },
-  // brick, dark frames: the same pair in the grey-blue frame.
-  1: { ...BASE, sash: 'transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, wallMaterial: 'brick', pair: 'wide-narrow', groundWide: true },
+  // brick, light frames: an opening casement under a toplight (1978 Dapperbuurt, 1981 Lennep block).
+  0: { ...BASE, sash: 'transom', wallMaterial: 'brick', groundWide: true },
+  // brick, dark frames: the same window in the grey-blue frame.
+  1: { ...BASE, sash: 'transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, wallMaterial: 'brick', groundWide: true },
   // smooth, light frames: three lights, a toplight over two leaves (1950s portiek blocks).
   2: { ...BASE, sash: 'paired-transom', groundWide: true },
   // smooth, dark frames: three lights in grey-blue.
