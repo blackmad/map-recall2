@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { nearRoomTiles, PANE_SUFFIX, ROOM_LEAVE_M, ROOM_NEAR_M, roomTileDistM, roomTileOf, roomTileOfFeature } from './nearRooms.js';
-import { retailFrontTris } from './retailFront.js';
+import { groundFloorFrontTris, retailFrontTris } from './retailFront.js';
+import { hostGroundFloor } from './groundFloor/synth.js';
 import { buildChunk } from './threeBuildingMesh.js';
 
 const g = globalThis as { __canalRecallShop3dInteriors?: boolean; __canalRecallNearRooms?: boolean };
@@ -99,4 +100,18 @@ test('the layer groups the shops of detailed tiles near the rider into rooms chu
     assert.ok(roomTileDistM(ll(0, 0), k.slice('rooms:'.length)) <= ROOM_NEAR_M);
   }
   assert.equal(run(false).length, 0);
+});
+
+test('a ground-floor front (the cut storey) tiers its shop openings the same way; off it is unchanged', () => {
+  const gf = hostGroundFloor({ runM: 12, groundM: 3.8, seed: 'hema' })!;
+  const E = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 } as never;
+  const draw = (extra: object) => groundFloorFrontTris({ template: 'hema', seed: 's', word: 'HEMA', hostLook: true, ...extra } as never, gf, E, 0, 12, 0, 3.8);
+  const plain = draw({});
+  assert.deepEqual(draw({ gfRooms: true }), plain, 'gfRooms without shop3dInteriors is byte-identical');
+  with3d(() => {
+    const inPlace = draw({ gfRooms: true }), walls = draw({ gfRooms: true, roomTier: 'walls' }), rooms = draw({ gfRooms: true, roomTier: 'rooms' });
+    assert.ok(inPlace.filter(t => t.tag === 'room').length > 100);
+    assert.ok(rooms.length > 100 && rooms.every(t => t.tag === 'room'));
+    assert.ok(walls.some(t => t.tag === 'pane') && !walls.some(t => t.tag === 'room'));
+  });
 });

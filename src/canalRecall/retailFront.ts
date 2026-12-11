@@ -574,6 +574,10 @@ export type RetailFrontInput = {
    *  walls chunk): the goods pane on a dark backing over the cut, tagged 'pane'; 'rooms' (the rider's rooms chunk): only
    *  the room, tagged 'room', and nothing else of the front. Absent: the room in place (tests, the gallery). */
   roomTier?: 'walls' | 'rooms';
+  /** Lane shop-interiors-20261211 (`?shop3dInteriors`, HEMA Jan Pieter Heijestraat, note 816c73b2): a ground-floor front
+   *  (groundFloorFrontTris) whose storey the mesher cut whole draws a 3D room behind each shop opening's glass, tiered by
+   *  roomTier like the bays above. */
+  gfRooms?: boolean;
   /** Round 7: the awning measured on a street panorama (measure-awning.ts, staged per pand), over the window in this
    *  colour, in place of the template's (the black awnings of Unique Eyefashion, Gall & Gall). Absent: the template's. */
   awning?: string;
@@ -1165,6 +1169,11 @@ export function groundFloorOpenings(gf: GroundFloorDraw, s0: number, s1: number,
  * shop openings. Returns flat triangles in the sign layer, like retailFrontTris.
  */
 export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFrame, s0: number, s1: number, base: number, top: number): FrontTri[] {
+  const out = groundFloorTris(input, gf, e, s0, s1, base, top);
+  return input.gfRooms && input.roomTier === 'rooms' ? out.filter(t => t.tag === 'room') : out;
+}
+
+function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFrame, s0: number, s1: number, base: number, top: number): FrontTri[] {
   if (s1 - s0 < 1.2 || !gf.openings.length) return [];
   // Fix round (blind round 1, 5-5-3: bright painted fronts where the photos show dark recessed ones): the frame, a painted
   // pui and the fascia are dark unless the record (a confident read: groundFloor/read.ts), a photo-read frame colour or a
@@ -1274,9 +1283,17 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
         if (c1 - c0 < 0.4) continue;
         const seed = baySeed(`${input.seed}:${i}`, bay), panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
-        if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
-        else fillPanes(bb, look, input, c0, c1, zr, glassTop, i * 4 + bay, panes, pw, seed, recs);
-        if (props?.inside) insideRelief(bb, props, c0, c1, o.z0, glassTop, input.seed, i * 4 + bay, look.lit);
+        const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
+        if (room3d && input.roomTier !== 'walls') {
+          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay);
+          for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
+        } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
+        else {
+          if (room3d) bb.panel(c0, c1, 0.006, zr, glassTop, ROOM_BACKING_HEX, false, 0.9);
+          fillPanes(bb, look, input, c0, c1, zr, glassTop, i * 4 + bay, panes, pw, seed, recs);
+          if (room3d) for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'pane';
+        }
+        if (props?.inside && !room3d) insideRelief(bb, props, c0, c1, o.z0, glassTop, input.seed, i * 4 + bay, look.lit);
         for (let k = 1; k < panes; k++) { const a = c0 + k * pw; bb.panel(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.frameOutM - 0.03, zr, glassTop, frame); }
       }
       if (signHere) {
