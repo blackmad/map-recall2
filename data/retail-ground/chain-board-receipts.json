@@ -576,7 +576,7 @@
   "new": {
    "fascia": "#ffffff",
    "letters": "#00b140",
-   "lettered": true
+   "logoInk": "#00b140"
   },
   "branches": [
    {
@@ -634,7 +634,7 @@
    }
   ],
   "note": "Rokin, Ferdinand Bolstraat, Kinkerstraat: the green 'kpn' mark on a light stone or panel band; Osdorpplein a green box. Every branch shows the current green mark; the table's logo was the old blue crown logo, so the word is lettered in KPN green on a light board.",
-  "decision": "Two of four reads balance to white and snap #ffffff (dE 5.6, 13.7); the others are a concrete band and a green sign box. Letters keep the measured KPN green.",
+  "decision": "Two of four reads balance to white and snap #ffffff (dE 5.6, 13.7); the others are a concrete band and a green sign box. Letters keep the measured KPN green. Logo, not lettering (integrator review): the branch shows KPN's green mark and lower-case kpn on white; the Commons logo (old blue/green crown, blue letters) is inked the measured KPN green, so the mark reads as the green mark beside green kpn.",
   "wb": {
    "board": [
     {

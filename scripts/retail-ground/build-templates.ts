@@ -36,6 +36,7 @@ import { addressVerdict, indexUnits, parseAddress, unitsAt, unitsOf, SHOP_USE, C
 import { fillTemplate, spanOf, type SpanCandidate } from '../../src/canalRecall/shopSpan.ts';
 import { bagAllowsShop } from '../../src/canalRecall/shopGate.ts';
 import { segDist } from '../../src/canalRecall/retailHosting.ts';
+import { memberRow, sameNameNeighbours, shopSpanNameOn } from '../../src/canalRecall/shopSpanByName.ts';
 
 import { CACHE, nodes, LAT0, KX, KY, local, grid, streets, walls, facing, open, near, bagUses, bagKey, namedSegs, lngLatOf, type Building, type Node } from './city.ts';
 import { foldBoards } from './fold-boards.ts';
@@ -310,6 +311,7 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
 // and hold no other business; each joined pand without a row takes the host's row at its own front. SHOP_SPAN_BUILD=0
 // stages without spans.
 const spans: Record<string, [number, number, number, number]> = {}, spanAdded: string[] = [], spanLog: Array<{ host: string; name: string; t: string; members: string[]; why: string[] }> = [];
+const nameSpan = shopSpanNameOn(process.env);
 if (unitIdx && process.env.SHOP_SPAN_BUILD !== '0') {
   const byId = new Map<string, Building>(); for (const list of grid.values()) for (const b of list) byId.set(b.id, b);
   const fid = (k: string) => k.startsWith('NL.') ? k : `NL.IMBAG.Pand.${k}`;
@@ -334,6 +336,12 @@ if (unitIdx && process.env.SHOP_SPAN_BUILD !== '0') {
     // The host's own biggest shop unit lies in several panden (a multi-bay supermarket: AH at JPH 142-H, seven).
     const big = bigUnit.get(H);
     if (big && big.pands.length > 1) for (const k of big.pands) want(k, 'unit');
+    // Lane shop-small-fixes R6a (SHOP_SPAN_NAME=1, shopSpanByName.ts; note 7089a49b, Sterk): the same business named on
+    // a touching pand of the street line is the same tenant.
+    if (nameSpan) {
+      const xy = (q: { at: [number, number] }) => local(q.at[0], q.at[1]) as [number, number];
+      for (const k of sameNameNeighbours(hid, { name: p.name, xy: xy(p) }, [...placed].filter(([q]) => !claimed.has(q)).map(([q, r]) => [q, { name: r.name, xy: xy(r) }] as const))) want(bagKey(k), 'name');
+    }
     if (!wanted.size) continue;
     const host = cand(hid); if (!host?.fronts.length) continue;
     const [px, py] = local(p.at[0], p.at[1]);
@@ -344,7 +352,8 @@ if (unitIdx && process.env.SHOP_SPAN_BUILD !== '0') {
     const ends = [...lngLatOf(sp.from[0], sp.from[1]), ...lngLatOf(sp.to[0], sp.to[1])].map(v => Math.round(v * 1e7) / 1e7) as [number, number, number, number];
     for (const m of sp.members) {
       claimed.add(m); spans[m] = ends;
-      if (placed.has(m)) continue;
+      // One tenant, one template: a same-name member draws the host's (the bigger shop's) template.
+      if (placed.has(m)) { if (nameSpan && m !== hid) placed.set(m, memberRow(placed.get(m)!, p)); continue; }
       const f = sp.fronts[m], at = lngLatOf((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2);
       placed.set(m, { ...p, at: [Math.round(at[0] * 1e6) / 1e6, Math.round(at[1] * 1e6) / 1e6], front: 'street' });
       spanAdded.push(m);

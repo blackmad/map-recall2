@@ -8,6 +8,8 @@
 //   published file): opt-in, `?lookAtlas=extract`.
 import type { Look } from '../bayTextures.js';
 import type { LookAtlasArrays } from './paintLookAtlas.js';
+import { flushStamp } from '../signFlush.js';
+import { signFlushOn } from '../shopFixFlags.js';
 
 export const LOOK_ATLAS_DIR = 'look-atlas-v1';
 /** Bumped when the file layout changes (not when the pixels do: the manifest's sha256 and source hash track those). */
@@ -71,7 +73,8 @@ export type LookAtlasLoad = { atlas: LookAtlasArrays | null; reason: 'loaded' | 
 export async function loadLookAtlas(extractBase: string, look: Look, size: number, slots: boolean, layers: number, total: number, fetcher: typeof fetch = fetch): Promise<LookAtlasLoad> {
   const file = lookAtlasFile(look, size, slots), started = performance.now();
   const done = (atlas: LookAtlasArrays | null, reason: LookAtlasLoad['reason']): LookAtlasLoad => ({ atlas, reason, ms: performance.now() - started, file });
-  if (!lookAtlasEnabled()) return done(null, 'disabled');
+  // The shipped extract is painted without `?signFlush=1`: the flag paints its own (signFlush.ts).
+  if (!lookAtlasEnabled() || signFlushOn()) return done(null, 'disabled');
   try {
     const response = await fetcher(`${extractBase.replace(/\/$/, '')}/${LOOK_ATLAS_DIR}/${file}`);
     if (!response.ok) return done(null, 'missing');
@@ -101,7 +104,8 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     const asked = new URLSearchParams(search ?? (globalThis as { location?: { search?: string } }).location?.search ?? '').get('lookAtlas');
     if (asked === 'paint' || asked === 'extract') return null;
     if (asked !== 'cache' && /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(url.hostname)) return null;
-    return url.searchParams.get('v');
+    // `?signFlush=1` paints the lettering pages differently: its own stored atlas (signFlush.ts).
+    return flushStamp(url.searchParams.get('v'));
   } catch { return null; }
 }
 
