@@ -269,37 +269,48 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
       else stack.push(x1, y1, z1, k1, x2, y2, z2, k2, mx, my, mz, -1, mx, my, mz, -1, x2, y2, z2, k2, x3, y3, z3, k3);
     }
   }
-  if (sealCtx) sealCtx.jobs.push(() => sealLeaves(m, leaves, ids, lift, splitAt!));
+  if (sealCtx) sealCtx.jobs.push(() => sealLeaves(m, leaves, ids, height, lift, splitAt!));
 }
 
-/** drapeSeal.ts: draw the leaves, a leaf with split points on its edges as a fan through them. */
-function sealLeaves(m: MeshArrays, leaves: readonly number[], ids: Int32Array, lift: number, splitAt: ReadonlyMap<string, number>): void {
+/**
+ * drapeSeal.ts: draw the leaves; a leaf with split points on an edge is fanned from the corner opposite that edge
+ * through them (each piece keeps the leaf's height over that edge, so no thin shard), the pieces sealed in turn against
+ * the split points on their own edges. A split point takes this polygon's own height there (`height`), not the
+ * neighbour's: across a deck end the neighbour drapes on another surface (OSM7377715, the Coentunnelcircuit).
+ */
+function sealLeaves(m: MeshArrays, leaves: readonly number[], ids: Int32Array, height: HeightFn, lift: number, splitAt: ReadonlyMap<string, number>): void {
   const corner = (k: number, x: number, y: number, z: number) => (k >= 0 ? (ids[k] >= 0 ? ids[k] : (ids[k] = vertex(m, x, y, z + lift))) : vertex(m, x, y, z + lift));
   /** The split points on edge p→q in order (the neighbours' midpoints, recursively). */
   const onEdge = (px: number, py: number, qx: number, qy: number, out: number[], depth = 0): void => {
     if (depth > 12) return;
     const mx = (px + qx) / 2, my = (py + qy) / 2;
     // A neighbour may have split the edge from either end: (p+q)/2 and (q+p)/2 are the same float.
-    const mz = splitAt.get(`${mx},${my}`);
-    if (mz === undefined) return;
+    if (!splitAt.has(`${mx},${my}`)) return;
     onEdge(px, py, mx, my, out, depth + 1);
-    out.push(mx, my, mz);
+    out.push(mx, my);
     onEdge(mx, my, qx, qy, out, depth + 1);
+  };
+  type P = { x: number; y: number; v: number };
+  const seal = (a: P, b: P, c: P, depth: number): void => {
+    const tri: P[] = [a, b, c];
+    if (depth < 4) for (let e = 0; e < 3; e++) {
+      const p = tri[e], q = tri[(e + 1) % 3], o = tri[(e + 2) % 3], pts: number[] = [];
+      onEdge(p.x, p.y, q.x, q.y, pts);
+      if (!pts.length) continue;
+      const chain: P[] = [p];
+      for (let i = 0; i < pts.length; i += 2) chain.push({ x: pts[i], y: pts[i + 1], v: vertex(m, pts[i], pts[i + 1], height(pts[i], pts[i + 1]) + lift) });
+      chain.push(q);
+      // (p, q, o) is CCW, so is every (chain[i], chain[i + 1], o).
+      for (let i = 0; i + 1 < chain.length; i++) seal(chain[i], chain[i + 1], o, depth + 1);
+      return;
+    }
+    m.indices.push(a.v, b.v, c.v);
   };
   for (let l = 0; l < leaves.length; l += 12) {
     const x1 = leaves[l], y1 = leaves[l + 1], z1 = leaves[l + 2], k1 = leaves[l + 3], x2 = leaves[l + 4], y2 = leaves[l + 5], z2 = leaves[l + 6], k2 = leaves[l + 7], x3 = leaves[l + 8], y3 = leaves[l + 9], z3 = leaves[l + 10], k3 = leaves[l + 11];
-    const e12: number[] = [], e23: number[] = [], e31: number[] = [];
-    if (splitAt.size) { onEdge(x1, y1, x2, y2, e12); onEdge(x2, y2, x3, y3, e23); onEdge(x3, y3, x1, y1, e31); }
-    if (!e12.length && !e23.length && !e31.length) { const i = corner(k1, x1, y1, z1), j = corner(k2, x2, y2, z2), k = corner(k3, x3, y3, z3); m.indices.push(i, j, k); continue; }
-    // A fan from the centroid on the leaf's own plane through the corners and the neighbours' split points (CCW kept).
-    const ring: number[] = [corner(k1, x1, y1, z1)];
-    for (let i = 0; i < e12.length; i += 3) ring.push(vertex(m, e12[i], e12[i + 1], e12[i + 2] + lift));
-    ring.push(corner(k2, x2, y2, z2));
-    for (let i = 0; i < e23.length; i += 3) ring.push(vertex(m, e23[i], e23[i + 1], e23[i + 2] + lift));
-    ring.push(corner(k3, x3, y3, z3));
-    for (let i = 0; i < e31.length; i += 3) ring.push(vertex(m, e31[i], e31[i + 1], e31[i + 2] + lift));
-    const c = vertex(m, (x1 + x2 + x3) / 3, (y1 + y2 + y3) / 3, (z1 + z2 + z3) / 3 + lift);
-    for (let i = 0; i < ring.length; i++) m.indices.push(c, ring[i], ring[(i + 1) % ring.length]);
+    const a = { x: x1, y: y1, v: corner(k1, x1, y1, z1) }, b = { x: x2, y: y2, v: corner(k2, x2, y2, z2) }, c = { x: x3, y: y3, v: corner(k3, x3, y3, z3) };
+    if (!splitAt.size) { m.indices.push(a.v, b.v, c.v); continue; }
+    seal(a, b, c, 0);
   }
 }
 
