@@ -9,7 +9,7 @@
 // floor) for sills and heads, measured from the bottom.
 
 import { bayLookFor, bayPreset, bayStyleForRecipe } from './bayLook.js';
-import { bayDoorGeometry, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, type BayVariant, type Look } from './bayTextures.js';
+import { bayDoorGeometry, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, type BayVariant, type Look } from './bayTextures.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 import type { FacadeStyle } from './genericFacades.js';
 
@@ -42,9 +42,12 @@ export function bayVariantOpenings(v: BayVariant, look: Look = 'photo'): Opening
       ground: rowPx(1, 80, 140, GROUND_H, 140), doorWindow: null,
       door: { ...BAY_DOOR, axis: (0.62 * BAY_W + 59) / BAY_W }, ribbon: true };
   }
-  const row = (n: 1 | 2 | 3, y: number, h: number, H: number) => {
-    const g = bayWindowGeometry({ ...v, windows: n }, y, h, look);
-    return { ...rowPx(n, g.y, g.height, H, g.width), arch: v.shape === 'arch' };
+  const row = (n: 1 | 2 | 3, y: number, h: number, H: number, ground = false) => {
+    const g = bayWindowGeometry({ ...v, windows: n }, y, h, look), base = { ...rowPx(n, g.y, g.height, H, g.width), arch: v.shape === 'arch' };
+    // Lane C pass 3 (bayTextures pairLayout / groundWideOf): the painter's wide-narrow pair and wide ground window.
+    if (ground && v.groundWide) { const q = groundWideOf(BAY_W); return { ...base, axes: [(q.x + q.w / 2) / BAY_W], width: q.w / BAY_W }; }
+    if (v.pair === 'wide-narrow' && n === 2) { const q = pairLayout(BAY_W, g.width); return { ...base, axes: q.map(o => (o.x + o.w / 2) / BAY_W), width: q[0].w / BAY_W, widths: q.map(o => o.w / BAY_W) }; }
+    return base;
   };
   const upper = v.archetype === 'school' && !v.proportions
     ? { axes: [0.3, 0.7], width: 76 / BAY_W, sill: (STOREY_H - 248) / STOREY_H, head: (STOREY_H - 68) / STOREY_H }
@@ -69,7 +72,7 @@ export function bayVariantOpenings(v: BayVariant, look: Look = 'photo'): Opening
     const ground={...row(v.windows,70,240,GROUND_H),...group};
     return {upper:{...upper,...group},ground,doorWindow:{...ground,axes:[.17,.83],widths:[.145,.145]},door};
   }
-  return { upper, ground: row(v.windows, 70, 150, GROUND_H), doorWindow, door };
+  return { upper, ground: row(v.windows, 70, 150, GROUND_H, true), doorWindow, door };
 }
 
 export function bayLookOpenings(id: string, style: FacadeStyle, look: Look = 'photo'): Openings {

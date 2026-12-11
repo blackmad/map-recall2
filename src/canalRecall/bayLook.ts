@@ -430,7 +430,10 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const measuredStyle = spec?.windowH !== undefined && !recipe && !vocab && !contemporary ? rowFrontStyle(archetype, spec.windowH, !!spec.dark, spec.bays) : null;
   // Lane C (`?c19Windows=1`): a generic c19 pand draws among the corrected presets (c19GenericStyle). Off: as before.
   const c19Generic = C19_FIX && archetype === 'c19' && look === 'photo' && !recipe && !spec && !described;
-  const ownPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
+  // Pass 3: one window design per run. A pand stamped with a wall run (its party-wall row or Ordekaart segment) draws its
+  // traits and its preset on the run's seed, so every house of the run shows one head, sash and size. No run: the pand.
+  const c19Pick = () => run?.seed ? c19GenericStyle(run.seed, era ? profileTraits(run.seed, era) : null) : c19GenericStyle(id, traits);
+  const ownPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19Pick() : ownStyle();
   // Lane C pass 2 (`?modernWindows=1`): a generic pre-1995 pand on a dark-frame modern preset takes its light twin unless
   // its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). Off, or any described pand: as drawn.
   const picked = MODERN_FIX && archetype === 'modern' && look === 'photo' && !recipe && !spec && !described && pandId !== null && measuredStyle === null && !painted

@@ -51,22 +51,33 @@ export function brickToneStrength(search?: string): number {
  *  - frame: thin white, about 5 % of the window's width (8-10 cm), with the reveal's dark gap;
  *  - heads: segmental or relieving 55 %, flat or none 45 %; stone or white accents on about 40 %; jamb blocks about 10 %.
  */
-const BASE = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'masonry', openingOccupancy: 0.66, openingHeight: 0.69, sash: 'paired-transom', trimDensity: 'restrained', lintel: 'none', frameCm: 9 } as const satisfies Preset;
+const BASE = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'masonry', openingOccupancy: 0.66, openingHeight: 0.69, sash: 'transom', trimDensity: 'restrained', lintel: 'none', frameCm: 9 } as const satisfies Preset;
+/*
+ * Pass 3 (2026-12-11, the round-2 judge): every preset glazes as a toplight over one undivided light (`transom`, two
+ * panes). The photographs' T-window (one toplight over two leaves) needs a mullion that stops at the toplight bar, which
+ * the glass shader (look/windowSdf.ts MUNTIN) cannot draw yet; `paired-transom` runs the mullion through the toplight and
+ * read as four panes. Heads: the hand-read 1860-1914 windows give brick arches (segmental 34, relieving 12, round 2) 55 %,
+ * plain (none 29, flat 11) 45 %, and a white stone head on 7 % (stone lintel 6 of 88); the white is a keystone on a
+ * brick arch on 20 % (18 of 88). So no preset draws a white arched hood: index 7, which carries the pale-and-arched
+ * trait, is a brick arch with a white keystone, and its white otherwise lives in the string course and the sill.
+ */
 export const C19_CORRECTED: Readonly<Record<number, Preset>> = {
   // was: arched lintel, six-over-six. Now: a segmental brick relieving arch over the square head (Brederodestraat 21-33).
   5: { ...BASE, head: 'brick-arch' },
-  // was: flat stone lintel, six-over-six. Now: a flat brick soldier course; a casement under a toplight.
-  6: { ...BASE, sash: 'transom', head: 'brick-flat' },
-  // was: stepped pale blocks under an arched lintel. Now: a white stone segmental head with a keystone (Kinkerstraat, Helmersstraat).
-  7: { ...BASE, head: 'stone-arch', keystone: true },
+  // was: flat stone lintel, six-over-six. Now: a flat brick soldier course.
+  6: { ...BASE, head: 'brick-flat' },
+  // was: stepped pale blocks under an arched lintel. Pass 1 drew a white stone segmental hood; pass 3: the brick arch with
+  // a white keystone (Brederodestraat 1-60, Kinkerstraat's arched side).
+  7: { ...BASE, head: 'brick-arch', keystone: true },
   // was: stepped pale blocks under a flat lintel, balanced. Now: a white flat lintel and light jamb blocks (Lennepkade 5-9).
   8: { ...BASE, proportions: 'balanced', openingHeight: 0.66, head: 'stone-flat', paleAccents: true },
-  // was: dark frames, flat lintel, six-over-six. Now: dark sashes under a toplight, a flat brick soldier course (Brederodestraat 25).
-  9: { ...BASE, sash: 'transom', frameTone: 'dark', head: 'brick-flat' },
+  // was: dark frames, flat lintel, six-over-six. Now: dark sashes, a flat brick soldier course (Brederodestraat 25).
+  9: { ...BASE, frameTone: 'dark', head: 'brick-flat' },
 };
 /**
  * The generic draw among the corrected presets when no trait is drawn, in the photographed head shares: brick arch 30 %,
- * stone arch 25 %, brick flat 25 %, stone flat with blocks 10 %, dark frames 10 %.
+ * brick arch with a white keystone 25 % (arched 55 %), brick flat 25 %, stone flat with blocks 10 %, dark frames 10 %
+ * (plain 45 %). A trait draw that leaves several presets tied draws among them in these weights (c19GenericStyle).
  */
 export const C19_DEFAULT_POOL: readonly number[] = [5, 5, 5, 5, 5, 5, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 8, 8, 9, 9];
 
@@ -76,16 +87,24 @@ export const C19_DEFAULT_POOL: readonly number[] = [5, 5, 5, 5, 5, 5, 7, 7, 7, 7
  * (hue kept within 3 deg, C/L lowered a little) nor the brick texture's (neutralised to luma, `liftBrick`).
  * Pass 2 (2026-12-11): one target per family, red against photographed red and brown against photographed brown.
  *  - red-brick: Kinkerstraat 1903 (poses2/kinkerstraat-1903/pano.png, three boxes) reads L 44-47, C 17-21, hue 47-51,
- *    C/L 0.38-0.46; the swatches' median is L 41.5, C 39.9, hue 44. At s = 1: hue 49, chroma x 0.56 (C/L 0.96 -> 0.54).
- *    The cut stops short of the photo's 0.42 because that panorama is a low evening sun; a sunlit reading is the bar.
+ *    C/L 0.38-0.46; the swatches' median is L 41.5, C 39.9, hue 44. Pass 2 set hue 49, chroma x 0.56 (C/L 0.96 -> 0.54);
+ *    pass 3 x 0.42 (below).
  *  - brown-brick: the 1860-1914 strip walls (445 warm, lean faces) read hue 69 at the median and 58-79 across; the
- *    Brederodestraat panoramas (overcast) 45-76. Target 62, chroma x 0.75 (C/L 0.59 -> 0.44, the strips' median).
+ *    Brederodestraat panoramas (overcast) 45-76. Target 62; pass 2 chroma x 0.75 (C/L 0.59 -> 0.44), pass 3 x 0.66 (below).
  *  - dark-brick 60 and x 0.8, buff-brick 72 and x 0.8: no own reading; a light pull toward the strips.
+ * Pass 3 (2026-12-11): where s = 1 lands in the game (round-2 browser frames, windowsTone1, measured with this classifier
+ * on the near walls of both Brederodestraat poses): red C/L 0.58 and 0.63 on the sunlit side, 0.52 in shade, hue 50-54;
+ * brown 0.44 in shade, hue 65. The swatch at s = 1 is red 0.51-0.54, brown 0.46: the ride's warm sun (light trim R/B 1.12-
+ * 1.19, the panoramas' 0.96-1.0) adds 14-17 % of C/L on a sunlit wall and nothing in shade; the hue moves 1-4 deg. The
+ * Brederodestraat panoramas are overcast and overexposed (trim 242-253, C 2-9): no usable albedo, so the bar stays the
+ * photographed brick that is (Kinkerstraat red 0.38-0.46, the strips' brown 0.44). Red was short by 0.12-0.17 sunlit: its
+ * keep goes 0.56 -> 0.42 (swatch C/L 0.96 -> 0.40, sunlit about 0.46); brown 0.75 -> 0.66 (0.59 -> 0.39, sunlit about 0.45).
+ * Strength stays 0..1: s > 1 would overshoot the hue target and, at 1 / (1 - keep), take the chroma to grey.
  * Lab L is kept, so the wall's luminance does not move (David's 2026-10-16 brighter palette).
  */
 export const BRICK_TONE: Readonly<Record<string, { hueTarget: number; chromaKeep: number }>> = {
-  'red-brick': { hueTarget: 49, chromaKeep: 0.56 },
-  'brown-brick': { hueTarget: 62, chromaKeep: 0.75 },
+  'red-brick': { hueTarget: 49, chromaKeep: 0.42 },
+  'brown-brick': { hueTarget: 62, chromaKeep: 0.66 },
   'dark-brick': { hueTarget: 60, chromaKeep: 0.8 },
   'buff-brick': { hueTarget: 72, chromaKeep: 0.8 },
 };
@@ -108,6 +127,7 @@ export function panesOf(v: Pick<BayVariant, 'sash' | 'family'>): number {
   if (v.sash === 'paired-transom') return 3;
   if (v.sash === 'transom') return 2;
   if (v.sash === 'plain') return 1;
+  if (v.sash === 'mullions') return 4;
   return v.family === 'punched' ? 4 : 12;
 }
 

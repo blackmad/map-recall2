@@ -16,7 +16,7 @@
 //     t3  head rise (uv y; segmental), glass lift (look's calm), 0, 0
 // All lengths are fractions of the cell (u of BAY_PX, v of the cell's canvas height).
 
-import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, type BayVariant, type Look } from '../bayTextures.js';
+import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, type BayVariant, type Look } from '../bayTextures.js';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.js';
 import { LOOK_VARIANTS } from './palette.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
@@ -39,6 +39,7 @@ function muntinOf(v: BayVariant): number {
   if (v.sash === 'paired-transom') return MUNTIN.pairedTransom;
   if (v.sash === 'transom') return MUNTIN.transom;
   if (v.sash === 'plain') return MUNTIN.none;
+  if (v.sash === 'mullions') return MUNTIN.ribbon;
   return v.family === 'punched' ? MUNTIN.cross : MUNTIN.sixOverSix;
 }
 
@@ -57,6 +58,8 @@ function layoutRow(v: BayVariant, w: number, y0: number, h0: number, look: Look)
   if (v.entranceAssembly === 'raised-plain') return [.20, .47, .80].map(a => windowOf(w * a - ww / 2, y, ww, h, v));
   if (v.entranceAssembly === 'raised-pilaster') return [.205, .53, .80].map(a => windowOf(w * a - ww / 2, y, ww, h, v));
   if (v.facadeAssembly === 'stacked-open-balcony') return [.17, .5, .83].map(a => { const wide = w * (a === .5 ? .28 : .145); return windowOf(w * a - wide / 2, y, wide, h, { ...v, sash: a === .5 ? 'paired-transom' : 'transom' }); });
+  if (v.groundWide && v.kind === 'ground') { const q = groundWideOf(w); return [windowOf(q.x, y, q.w, h, { ...v, sash: 'mullions' })]; }
+  if (v.pair === 'wide-narrow' && v.windows === 2) return pairLayout(w, ww).map(q => windowOf(q.x, y, q.w, h, { ...v, sash: q.sash }));
   return Array.from({ length: v.windows }, (_, i) => windowOf(((i + 0.5) / v.windows) * w - ww / 2, y, ww, h, v));
 }
 

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './modernWindows.ts';
 import READINGS from './modern-frame-readings.json' with { type: 'json' };
 import { presetGeometry } from './c19Windows.ts';
-import { canvasWindows } from './windowTable.ts';
+import { MUNTIN, canvasWindows } from './windowTable.ts';
+import { bayVariantOpenings } from '../facadeOpenings.ts';
 import * as off from '../bayLook.ts';
 
 const g = globalThis as { __canalRecallModernWindows?: boolean };
@@ -95,4 +96,22 @@ test('frame readings: evidence before the draw; a pand without one keeps the has
   }
   // Without a reading: the same answer as with no id at all (the cb925aa105 rule).
   for (let i = 0; i < 200; i++) for (const style of [0, 1, 2, 3]) assert.equal(modernFrameStyle(style, 1981, `s${i}`, `0363100099${i}`), modernFrameStyle(style, 1981, `s${i}`));
+});
+
+test('pass 3: the brick pair is a wide light beside a narrow casement; every ground cell one wide window in four lights', () => {
+  for (const [i, v] of Object.entries(MODERN_CORRECTED)) {
+    const up = canvasWindows({ archetype: 'modern', kind: 'upper', ...v }).windows;
+    const ground = canvasWindows({ archetype: 'modern', kind: 'ground', ...v }).windows;
+    const open = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...v });
+    assert.equal(ground.length, 1, `${i} ground`);
+    assert.ok(Math.abs(ground[0].w / 520 - 0.8) < 1e-9 && ground[0].muntin === MUNTIN.ribbon, `${i} ground wide`);
+    assert.ok(Math.abs(open.ground!.width - 0.8) < 1e-9 && open.ground!.axes.length === 1, `${i} ground opening`);
+    if (v.pair) {
+      const [a, b] = up, glass = a.w + b.w;
+      assert.ok(Math.abs(a.w / glass - 0.62) < 1e-9 && a.muntin === MUNTIN.transom && b.muntin === MUNTIN.none, `${i} pair`);
+      assert.ok(Math.abs(glass / 520 - v.openingOccupancy!) < 1e-9, `${i} glass kept`);
+      assert.deepEqual(open.upper.widths!.map(w => Math.round(w * 520)), [Math.round(a.w), Math.round(b.w)]);
+      assert.deepEqual(open.upper.axes.map(x => Math.round(x * 520)), [Math.round(a.x + a.w / 2), Math.round(b.x + b.w / 2)]);
+    } else assert.equal(Math.round(up[0].w), Math.round(up[1].w), `${i} even`);
+  }
 });

@@ -59,10 +59,13 @@ test('corrected presets: the measured size, frame and panes, and each keeps its 
     const geo = presetGeometry(v), was = traitsOf(off.BAY_STYLES.c19[Number(i)]);
     assert.ok(geo.occupancy >= 0.63 && geo.occupancy <= 0.68, `${i} occupancy ${geo.occupancy}`);
     assert.ok(geo.heightShare >= 0.64 && geo.heightShare <= 0.72, `${i} height ${geo.heightShare}`);
-    assert.ok(geo.panes <= 3, `${i} panes`);
+    // Pass 3: a toplight over one light; the T-window's three wait on a MUNTIN code in the glass shader.
+    assert.equal(geo.panes, 2, `${i} panes`);
     assert.equal(geo.frameCm, 9);
-    // Traits as the painter shows them: white accents = a stone head; arched = an arch head; dark frames; tall.
-    assert.equal(v.head!.startsWith('stone'), was.pale, `${i} pale`);
+    // Traits as the painter shows them: white accents = a stone head or (pass 3) a white keystone in a brick arch;
+    // arched = an arch head; dark frames; tall. No preset draws a white arched hood.
+    assert.equal(v.head!.startsWith('stone') || !!v.keystone, was.pale, `${i} pale`);
+    assert.notEqual(v.head, 'stone-arch', `${i} white hood`);
     assert.equal(v.head!.endsWith('arch'), was.arch, `${i} arch`);
     assert.equal(v.frameTone === 'dark', was.dark, `${i} dark`);
     assert.equal((v.proportions ?? 'tall') === 'tall', was.tall, `${i} tall`);
@@ -107,4 +110,22 @@ test('brickTone in bayLookFor: drawn brick only, never a spec, off by default', 
     assert.ok(Math.abs(l(toned) - l(base)) / l(base) < 0.02, `${id} ${base} -> ${toned}`);
   }
   assert.ok(changed > 20, `changed ${changed} of 60`);
+});
+
+test('pass 3: on, every pand of a wall run draws one c19 preset; no run, each pand its own', async () => {
+  g.__canalRecallC19Windows = true;
+  const onUrl = '../bayLook.ts?c19run';
+  const on = await import(onUrl) as typeof off;
+  delete g.__canalRecallC19Windows;
+  // A buurt whose c19 era draws every trait half the time: the per-pand draw scatters, the run's does not.
+  const profile = { eras: { c19: { n: 40, paleAccentShare: 0.5, darkFrameShare: 0.2, archShare: 0.5, tallShare: 0.5 } } } as unknown as Parameters<typeof off.bayLookFor>[7];
+  const style = (id: string, run?: string) => on.bayLookFor(id, 1900, 15, 'photo', 'quiet', undefined, undefined, profile, undefined, undefined, undefined, id, run ? { seed: run } : null).style;
+  const runs = new Set<number>();
+  for (const seed of ['run-a', 'run-b', 'run-c', 'run-d', 'run-e', 'run-f']) {
+    const picks = new Set(Array.from({ length: 12 }, (_, i) => style(`${seed}-pand-${i}`, seed)));
+    assert.equal(picks.size, 1, `${seed}: ${[...picks]}`);
+    runs.add([...picks][0]);
+  }
+  assert.ok(runs.size > 1, 'runs still differ from one another');
+  assert.ok(new Set(Array.from({ length: 12 }, (_, i) => style(`lone-pand-${i}`))).size > 1, 'no run: the pand draws');
 });
