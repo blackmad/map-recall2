@@ -262909,5 +262909,172 @@
     ]
    ]
   }
+ },
+ {
+  "id": "herengracht-458-460",
+  "name": "Herengracht 458-460",
+  "modelUrl": "./models/herengracht-458-460.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176238",
+   "NL.IMBAG.Pand.0363100012176236"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88987537,
+    52.36544935
+   ],
+   "headingDegrees": 43,
+   "lengthMetres": 38.6,
+   "widthMetres": 41.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.88987537,
+    52.36544935
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012176238 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 21,
+  "galleryView": {
+   "yawDeg": 223,
+   "pitchDeg": 12
+  },
+  "bagYear": 1875,
+  "materialOverrides": {
+   "greyBrick": "#6a4a3b",
+   "red": "#33302e",
+   "sandstone": "#cdc8ba",
+   "stone": "#e4e1d8",
+   "concrete": "#8a8780",
+   "ochre": "#9c6a2e",
+   "frame": "#eceae3",
+   "dark": "#2b2d2f",
+   "slate": "#4d4a48"
+  },
+  "attribution": {
+   "title": "Herengracht 458-460",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8900554,
+       52.3654707
+      ],
+      [
+       4.8900215,
+       52.3654899
+      ],
+      [
+       4.8900039,
+       52.3654998
+      ],
+      [
+       4.8899866,
+       52.3655096
+      ],
+      [
+       4.8899649,
+       52.3655218
+      ],
+      [
+       4.8899519,
+       52.3655292
+      ],
+      [
+       4.889926,
+       52.3655438
+      ],
+      [
+       4.8898954,
+       52.3655611
+      ],
+      [
+       4.88964,
+       52.3653931
+      ],
+      [
+       4.8896642,
+       52.3653793
+      ],
+      [
+       4.8897228,
+       52.3654179
+      ],
+      [
+       4.889837,
+       52.3653531
+      ],
+      [
+       4.889782,
+       52.3653169
+      ],
+      [
+       4.8898036,
+       52.3653047
+      ],
+      [
+       4.8900554,
+       52.3654707
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8898954,
+       52.3655611
+      ],
+      [
+       4.8898683,
+       52.3655764
+      ],
+      [
+       4.8898414,
+       52.3655916
+      ],
+      [
+       4.8897896,
+       52.3656209
+      ],
+      [
+       4.8897627,
+       52.3656361
+      ],
+      [
+       4.889735,
+       52.3656517
+      ],
+      [
+       4.8895202,
+       52.3655104
+      ],
+      [
+       4.8894502,
+       52.3654643
+      ],
+      [
+       4.88961,
+       52.3653733
+      ],
+      [
+       4.88964,
+       52.3653931
+      ],
+      [
+       4.8898954,
+       52.3655611
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

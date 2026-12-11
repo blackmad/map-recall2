@@ -160,6 +160,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'westermarkt-1-17': 360,
   // Herengracht 464-474 (2026-12-11): five Golden Bend double houses and the Nieuwe Spiegelstraat corner
   'herengracht-464-474': 400,
+  // Herengracht 458-460 (2026-12-11): two Golden Bend double houses, 460's middle risalit and 458's fronton
+  'herengracht-458-460': 400,
   // Nieuwe Spiegelstraat 2-18 (2026-12-11): the coach house, Ed. Cuypers' stone office and the Gosschalk bank
   'nieuwe-spiegelstraat-2-18': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget
