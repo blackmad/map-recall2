@@ -242,7 +242,9 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   etos: { fascia: '#f4f4f4', letters: '#0b4f9c', word: 'ETOS', content: 'shelves', lit: true },
   hema: { fascia: '#e2001a', letters: '#ffffff', word: 'HEMA', content: 'shelves', lit: true },
   action: { fascia: '#f4f4f4', letters: '#0a58a8', word: 'ACTION', content: 'shelves', lit: true },
-  febo: { fascia: '#f6d300', letters: '#d0101b', word: 'FEBO', content: 'automatiek', lit: true },
+  // David 2026-12-11 (lane shops-onesource): red FEBO letters on a white board, as at Leidsestraat, Nieuwendijk 220 and
+  // Schiphol (was the yellow board).
+  febo: { fascia: '#ffffff', letters: '#d62026', word: 'FEBO', content: 'automatiek', lit: true },
   stach: { fascia: '#f3efe6', letters: '#1d1d1b', word: 'STACH', content: 'deli', lit: true },
   sla: { fascia: '#ffffff', letters: '#2f7d32', word: 'SLA', content: 'bowls', lit: true },
   bruna: { fascia: '#ffffff', letters: '#f00000', word: 'BRUNA', content: 'magazines', lit: true },

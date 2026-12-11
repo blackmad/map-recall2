@@ -349,7 +349,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     // hand-kept per-chain colour table, crisp-text list and per-id ink and label overrides are gone: they drifted from the
     // game for ~30 chains. Generic (non-chain) cards keep the per-template colours below.
     const eff = active.kind === 'chain' ? window.CanalRecallThreeBuildings?.lookupRetailChainLook?.(active.id) : null;
-    const brandHex = eff ? eff.board : { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
+    const brandHex = eff ? eff.board : { febo: '#ffffff', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
     const genFascias = ['#1e3828', '#222836', '#5e2028', '#f2ece0', '#3a2c24', '#8c3c24', '#263848', '#2a2a2c'];
     const isGenericVar = active.kind !== 'chain' && !brandHex && variant > 0;
     let fasciaHex = brandHex || (isGenericVar ? genFascias[variant % genFascias.length] : ('#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')));
@@ -1052,7 +1052,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'jumbo') return { wall: 0xf2eee4, wainscot: 0x262628, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6dc, intensity: 2.9, frame: 0x222224, blade: { hex: 0xf4c818, glyph: 'jumbo' } };
     if (arch === 'dirk') return { wall: 0xf4f0e8, wainscot: 0xd62026, floor: 0xc8c2b8, floorStyle: 'tile', light: 0xfff4de, intensity: 2.9, frame: 0x26282c, blade: { hex: 0xd62026, glyph: 'dirk' } };
     if (arch === 'gallgall') return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };
-    if (arch === 'febo') return { wall: 0xf4ece0, wainscot: 0xd8bc90, floor: 0xc8b490, floorStyle: 'tile', light: 0xffe4a8, intensity: 3.1, frame: 0x1c1c1e, blade: { hex: 0xd62026, glyph: 'febo' } };
+    if (arch === 'febo') return { wall: 0xf4ece0, wainscot: 0xd8bc90, floor: 0xc8b490, floorStyle: 'tile', light: 0xffe4a8, intensity: 3.1, frame: 0x1c1c1e, blade: { hex: 0xf2f2f2, glyph: 'febo' } };
     // Batch 2 photo-calibrated Amsterdam chains:
     if (arch === 'zeeman') return { wall: 0xf6f4ee, wainscot: 0x164ca8, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xfff8e4, intensity: 3.0, frame: 0xf0c218, blade: { hex: 0xf0c218, glyph: 'zeeman' } };
     if (arch === 'vomar') return { wall: 0xf4eee6, wainscot: 0xe84828, floor: 0xc8c0b6, floorStyle: 'tile', light: 0xfff4dc, intensity: 3.0, frame: 0xe84828, blade: { hex: 0xe84828, glyph: 'vomar' } };
@@ -4557,7 +4557,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         else if (theme.blade.glyph === 'bar') { bg.font = '900 34px system-ui,sans-serif'; bg.fillText('BAR', 64, 66); }
         else if (theme.blade.glyph === 'patat') { bg.font = '900 28px system-ui,sans-serif'; bg.fillText('PATAT', 64, 66); }
         else if (theme.blade.glyph === 'wafel') { bg.font = '900 27px system-ui,sans-serif'; bg.fillText('WAFEL', 64, 66); }
-        else if (theme.blade.glyph === 'febo') { bg.fillStyle = '#ffffff'; bg.font = '900 34px system-ui,sans-serif'; bg.fillText('FEBO', 64, 66); }
+        else if (theme.blade.glyph === 'febo') { bg.fillStyle = '#e02a2a'; bg.font = '900 72px system-ui,sans-serif'; bg.fillText('F', 64, 70); }
         else if (theme.blade.glyph === 'mcd') { bg.fillStyle = '#f4b818'; bg.font = '900 72px system-ui,sans-serif'; bg.fillText('M', 64, 70); }
         else if (theme.blade.glyph === 'lidl') { bg.fillStyle = '#fff000'; bg.font = '900 42px system-ui,sans-serif'; bg.fillText('LIDL', 64, 68); }
         else if (theme.blade.glyph === 'action') { bg.font = '900 26px system-ui,sans-serif'; bg.fillText('ACTION', 64, 66); }

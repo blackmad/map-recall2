@@ -4,6 +4,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ACCEPTED_BRANDS, BRAND_MIN_CONF, BRAND_STYLES, brandAccepted, brandLook, type BrandStyle } from './retailBrandStyles.js';
+import { BRAND_STYLES_GEN } from './retailBrandStyles.gen.js';
+import { effectiveChainLook } from './retailChainLook.js';
+import { TEMPLATE_LOOKS } from './retailTemplates.js';
 import { retailBrandOn } from './retailPages.js';
 import { FRONT, calibrateFasciaHex, retailFrontTris, type RetailFrontInput } from './retailFront.js';
 
@@ -21,16 +24,28 @@ test('every brand has a source URL, a fetch date and its panoramas', () => {
 });
 
 test('named regression: FEBO Korte Niezel (pand 0363100012177960; shot ui/2026-11-16-user-shots/febo-korte-niezel.png)', () => {
-  // Red channel letters straight on the pale stone, no band; a white blade with a red F; dark plate glass.
+  // David 2026-12-11: red letters on a white board (was letters straight on the pale stone); a white blade with a red F;
+  // dark plate glass.
   const f = brandLook('febo')!;
-  assert.equal(f.mount, 'wall');
-  assert.equal(f.fascia, undefined);
+  assert.equal(f.mount, undefined);
+  assert.equal(f.fascia, '#ffffff');
+  assert.equal(f.letters, '#d62026');
   assert.equal(f.bladeGlyph, 'F');
   assert.equal(f.window, 'plate');
   const red = (h: string) => { const n = parseInt(h.slice(1), 16); return ((n >> 16) & 255) > 180 && ((n >> 8) & 255) < 90; };
   assert.ok(red(f.letters!) && red(f.bladeInk!));
   const white = parseInt(f.blade!.slice(1, 3), 16) > 220;
   assert.ok(white, f.blade);
+  assert.equal(BRAND_STYLES.febo.source.url, (BRAND_STYLES_GEN as Record<string, BrandStyle>).febo.source.url);
+});
+
+test('FEBO: one source, the game front, the brand ruling, the template and the gallery agree on red on white', () => {
+  const t = TEMPLATE_LOOKS.febo, f = brandLook('febo')!, eff = effectiveChainLook('febo')!;
+  assert.deepEqual([t.fascia, t.letters], ['#ffffff', '#d62026']);
+  assert.deepEqual([f.fascia, f.letters], [t.fascia, t.letters]);
+  assert.deepEqual([eff.board, eff.letters], [t.fascia, t.letters]);
+  // No yellow anywhere in the source tree for FEBO.
+  for (const v of [t.fascia, t.letters, f.fascia, f.letters, eff.board]) assert.notEqual(v, '#f6d300');
 });
 
 test('thin measurements do not act', () => {
@@ -51,15 +66,14 @@ test('byte-identical with ?retailBrand off, and with no brand', () => {
   assert.notDeepEqual(run(input, true), run(input, false));
 });
 
-test('FEBO on: no board, letters on the wall, a blade glyph on both faces, plate glass with no goods', () => {
+test('FEBO on: red letters on the white board, a blade glyph on both faces, plate glass with no goods', () => {
   const input: RetailFrontInput = { template: 'febo', seed: 'k', letters: 9, goods: 20, brand: 'febo', wallHex: '#d9d2c3' };
   const on = run(input, true), off = run(input, false);
-  const out = (t: { p: number[][] }) => Math.max(...t.p.map(p => p[1]));
-  // The board stood FRONT.fasciaOutM out in the fascia colour; on the wall nothing in the yellow stands that far.
-  assert.ok(off.some(t => t.hex === calibrateFasciaHex('#f6d300')));
-  assert.ok(!on.some(t => t.hex === '#f6d300'));
-  const letters = on.filter(t => t.layer === 9 && Math.abs(t.n[2]) < 1e-9 && Math.abs(t.n[1]) > 0.9);
-  assert.ok(letters.length >= 8 && letters.every(t => out(t) < 0.09));
+  // The board stands in white in both modes (template and brand agree); no yellow board is left.
+  for (const tris of [on, off]) {
+    assert.ok(tris.some(t => t.hex === calibrateFasciaHex('#ffffff')));
+    assert.ok(!tris.some(t => t.hex === '#f6d300' || t.hex === calibrateFasciaHex('#f6d300')));
+  }
   // The blade's F: a quad on each face across the wall (normal along u), reading the right way round on both.
   const side = on.filter(t => t.layer === 9 && Math.abs(t.n[0]) > 0.9);
   assert.equal(side.length, 4);
