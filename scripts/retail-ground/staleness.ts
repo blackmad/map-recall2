@@ -207,13 +207,13 @@ for (const [pand, r] of unnamedRows) {
 
 // --- Tenants with no row (a business hosted on a pand another business's row holds: Maracuya, 095 under JP
 // Hairstyling's row on a multi-unit corner pand): OSM businesses a template draws, with no row of their word within 30 m.
-// Only near a row (12 m): a business in the drawn area, on a pand another row holds; the rest were never hosted.
+// Only near a row (20 m): a business in the drawn area, on a pand another row holds; the rest were never hosted.
 const unseated: Array<{ id: string; name: string; at: [number, number]; t: string }> = [];
 for (const o of osmById.values()) {
   if (!o.id.startsWith('node/') || Number(o.tags.level) > 0 || !o.tags.name) continue;
   const t = templateForTags(o.tags); if (!t) continue;
   const w = signWord(o.tags.name);
-  if (!rowWords.near(o.at).some(v => dist(o.at, v.at) <= 12)) continue;
+  if (!rowWords.near(o.at).some(v => dist(o.at, v.at) <= 20)) continue;
   // A chain template's row (ah, mcdonalds) carries no word: its template seats it.
   if (!rowWords.near(o.at).some(v => dist(o.at, v.at) <= 30 && ((!v.word && v.t === t) || v.word === w || sameName(v.word, o.tags.name) || (v.word.startsWith('@') && chainForTags(o.tags) === v.word.slice(1))))) unseated.push({ id: o.id, name: o.tags.name, at: o.at, t });
 }

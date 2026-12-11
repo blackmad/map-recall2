@@ -20,7 +20,7 @@
   "ok": 8685,
   "staleWithSuccessor": 234,
   "unnamedNamed": 131,
-  "unseated": 1194,
+  "unseated": 1693,
   "bySignal": {
    "noSource": 475,
    "osmOld": 380,
@@ -27437,6 +27437,24 @@
    "t": "takeaway"
   },
   {
+   "id": "node/237168374",
+   "name": "Jonkmans Bloemenhandel",
+   "at": [
+    4.891274,
+    52.350906
+   ],
+   "t": "florist"
+  },
+  {
+   "id": "node/251147159",
+   "name": "Snipes",
+   "at": [
+    4.897953,
+    52.377068
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/251147172",
    "name": "Change No Commission",
    "at": [
@@ -27446,11 +27464,29 @@
    "t": "exchange"
   },
   {
+   "id": "node/251150451",
+   "name": "Players",
+   "at": [
+    4.895524,
+    52.373717
+   ],
+   "t": "brownBar"
+  },
+  {
    "id": "node/251150887",
    "name": "Sweet Asia",
    "at": [
     4.929061,
     52.363178
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/251165503",
+   "name": "Nam Kee",
+   "at": [
+    4.901195,
+    52.372991
    ],
    "t": "eatery"
   },
@@ -27509,6 +27545,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/432855893",
+   "name": "Agora",
+   "at": [
+    4.911176,
+    52.36356
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/432860535",
    "name": "Koh-I-Noor Diamonds",
    "at": [
@@ -27527,6 +27572,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/440356406",
+   "name": "Jinso",
+   "at": [
+    4.944758,
+    52.312738
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/447815843",
    "name": "Puri Mas Indonesisch Restaurant",
    "at": [
@@ -27534,6 +27588,24 @@
     52.364104
    ],
    "t": "toko"
+  },
+  {
+   "id": "node/465504865",
+   "name": "Wissenkerke-Sloterdijk",
+   "at": [
+    4.835093,
+    52.386311
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/467095980",
+   "name": "Etos",
+   "at": [
+    4.870642,
+    52.370596
+   ],
+   "t": "etos"
   },
   {
    "id": "node/467096042",
@@ -27554,6 +27626,15 @@
    "t": "brownBar"
   },
   {
+   "id": "node/473091568",
+   "name": "Lidl",
+   "at": [
+    4.839915,
+    52.34923
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/474752594",
    "name": "La Madonnina",
    "at": [
@@ -27570,6 +27651,15 @@
     52.365982
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/483553095",
+   "name": "Gall & Gall",
+   "at": [
+    4.862795,
+    52.313975
+   ],
+   "t": "gallgall"
   },
   {
    "id": "node/483553124",
@@ -27608,6 +27698,15 @@
    "t": "gallgall"
   },
   {
+   "id": "node/497169603",
+   "name": "Sama Sebo",
+   "at": [
+    4.883141,
+    52.360676
+   ],
+   "t": "toko"
+  },
+  {
    "id": "node/497169607",
    "name": "Maxies",
    "at": [
@@ -27624,6 +27723,15 @@
     52.364511
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/507913482",
+   "name": "Number 1",
+   "at": [
+    4.910723,
+    52.391014
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/507914494",
@@ -27689,6 +27797,24 @@
    "t": "cheese"
   },
   {
+   "id": "node/567183845",
+   "name": "TinQ",
+   "at": [
+    4.946666,
+    52.336381
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/568803131",
+   "name": "IJscuypje",
+   "at": [
+    4.893052,
+    52.355866
+   ],
+   "t": "gelato"
+  },
+  {
    "id": "node/571185753",
    "name": "Suvarnadhum",
    "at": [
@@ -27707,6 +27833,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/593503618",
+   "name": "Kwik-Fit Amstelveen",
+   "at": [
+    4.838334,
+    52.280638
+   ],
+   "t": "famGoods"
+  },
+  {
    "id": "node/595264886",
    "name": "Happiness",
    "at": [
@@ -27714,6 +27849,15 @@
     52.369996
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/603155583",
+   "name": "Bloemen & Planten Sierplein",
+   "at": [
+    4.826988,
+    52.355255
+   ],
+   "t": "florist"
   },
   {
    "id": "node/603155584",
@@ -27734,6 +27878,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/622968092",
+   "name": "De Zuyd",
+   "at": [
+    4.913735,
+    52.428982
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/704461695",
    "name": "Loetje",
    "at": [
@@ -27741,6 +27894,24 @@
     52.377503
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/746906771",
+   "name": "Bruna",
+   "at": [
+    4.810908,
+    52.345864
+   ],
+   "t": "bruna"
+  },
+  {
+   "id": "node/746910481",
+   "name": "EyeCare-Brilservice Sloten",
+   "at": [
+    4.81084,
+    52.345481
+   ],
+   "t": "opticien"
   },
   {
    "id": "node/782253192",
@@ -27768,6 +27939,24 @@
     52.295618
    ],
    "t": "snackbar"
+  },
+  {
+   "id": "node/823791020",
+   "name": "Kashmir Sports",
+   "at": [
+    4.86132,
+    52.295698
+   ],
+   "t": "sportsShop"
+  },
+  {
+   "id": "node/850718016",
+   "name": "Douglas",
+   "at": [
+    4.877048,
+    52.331586
+   ],
+   "t": "drugstore"
   },
   {
    "id": "node/850742414",
@@ -27806,6 +27995,24 @@
    "t": "toko"
   },
   {
+   "id": "node/920527904",
+   "name": "C Vullings Rijwielhandel",
+   "at": [
+    4.852753,
+    52.362725
+   ],
+   "t": "bike"
+  },
+  {
+   "id": "node/920527909",
+   "name": "Nick's Rijwielherstel",
+   "at": [
+    4.874092,
+    52.383295
+   ],
+   "t": "bike"
+  },
+  {
    "id": "node/921781904",
    "name": "Marathon Döner",
    "at": [
@@ -27815,6 +28022,15 @@
    "t": "doner"
   },
   {
+   "id": "node/963498491",
+   "name": "Albert Heijn",
+   "at": [
+    4.897888,
+    52.365416
+   ],
+   "t": "ah"
+  },
+  {
    "id": "node/1100008568",
    "name": "Let'z Beauty & Spa",
    "at": [
@@ -27822,6 +28038,15 @@
     52.300797
    ],
    "t": "beautySalon"
+  },
+  {
+   "id": "node/1123272459",
+   "name": "Airport Telecom",
+   "at": [
+    4.763579,
+    52.308928
+   ],
+   "t": "phone"
   },
   {
    "id": "node/1207350295",
@@ -27914,11 +28139,29 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/1310911731",
+   "name": "Ekoplaza",
+   "at": [
+    4.902302,
+    52.368552
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/1310974709",
    "name": "Rokin 85 gastro pub",
    "at": [
     4.893155,
     52.370214
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/1310974815",
+   "name": "Flore",
+   "at": [
+    4.894303,
+    52.367454
    ],
    "t": "eatery"
   },
@@ -27986,6 +28229,15 @@
    "t": "deli"
   },
   {
+   "id": "node/1377796306",
+   "name": "Guess",
+   "at": [
+    4.861657,
+    52.302743
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/1381993221",
    "name": "Paul Warmer",
    "at": [
@@ -28049,6 +28301,24 @@
    "t": "eatery"
   },
   {
+   "id": "node/1419479009",
+   "name": "Pizzeria Steakhouse Oost",
+   "at": [
+    4.911686,
+    52.356746
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/1421161765",
+   "name": "Landmarkt",
+   "at": [
+    4.968267,
+    52.380914
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/1427417012",
    "name": "Dan Murphy's Irish bar",
    "at": [
@@ -28085,6 +28355,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/1444572983",
+   "name": "Do Brasil",
+   "at": [
+    4.884033,
+    52.364194
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/1477529599",
    "name": "Caprice",
    "at": [
@@ -28099,6 +28378,15 @@
    "at": [
     4.885137,
     52.363105
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/1486109783",
+   "name": "The Guru of India",
+   "at": [
+    4.882863,
+    52.365018
    ],
    "t": "eatery"
   },
@@ -28130,6 +28418,15 @@
    "t": "wineShop"
   },
   {
+   "id": "node/1595364814",
+   "name": "Coffee Company",
+   "at": [
+    4.939166,
+    52.364182
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/1595594891",
    "name": "De Prins",
    "at": [
@@ -28139,6 +28436,24 @@
    "t": "takeaway"
   },
   {
+   "id": "node/1595594893",
+   "name": "Normal",
+   "at": [
+    4.883346,
+    52.364301
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/1640960750",
+   "name": "Lunchroom Oase",
+   "at": [
+    4.932852,
+    52.360922
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/1687467622",
    "name": "Zee Duivel",
    "at": [
@@ -28146,6 +28461,33 @@
     52.363975
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/1687467626",
+   "name": "Maracuyá",
+   "at": [
+    4.863454,
+    52.363867
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/1698480989",
+   "name": "Hizi Hair",
+   "at": [
+    4.796644,
+    52.357344
+   ],
+   "t": "hairdresser"
+  },
+  {
+   "id": "node/1698591646",
+   "name": "Sensemillia",
+   "at": [
+    4.807924,
+    52.360244
+   ],
+   "t": "tobacco"
   },
   {
    "id": "node/1721802758",
@@ -28175,6 +28517,24 @@
    "t": "brownBar"
   },
   {
+   "id": "node/1768618445",
+   "name": "Salubrious",
+   "at": [
+    4.827029,
+    52.353277
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/1768666305",
+   "name": "Vitaminstore",
+   "at": [
+    4.806253,
+    52.359273
+   ],
+   "t": "drugstore"
+  },
+  {
    "id": "node/1815032698",
    "name": "de Volkskruidentuin",
    "at": [
@@ -28184,6 +28544,15 @@
    "t": "deli"
   },
   {
+   "id": "node/1824494186",
+   "name": "ALDI",
+   "at": [
+    4.86179,
+    52.371324
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/1848746278",
    "name": "The best snacks",
    "at": [
@@ -28191,6 +28560,15 @@
     52.334446
    ],
    "t": "snackbar"
+  },
+  {
+   "id": "node/1875737859",
+   "name": "Etos",
+   "at": [
+    4.957212,
+    52.294206
+   ],
+   "t": "etos"
   },
   {
    "id": "node/1886938068",
@@ -28247,6 +28625,24 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/1965700984",
+   "name": "Slijterij Ganzenpoort",
+   "at": [
+    4.970779,
+    52.322026
+   ],
+   "t": "wineShop"
+  },
+  {
+   "id": "node/1976902365",
+   "name": "Puur",
+   "at": [
+    4.868281,
+    52.33122
+   ],
+   "t": "laundry"
+  },
+  {
    "id": "node/1979146301",
    "name": "Van Toor",
    "at": [
@@ -28254,6 +28650,15 @@
     52.359178
    ],
    "t": "bakery"
+  },
+  {
+   "id": "node/1987306378",
+   "name": "The Art of Wines",
+   "at": [
+    4.874122,
+    52.331896
+   ],
+   "t": "wineShop"
   },
   {
    "id": "node/2063343438",
@@ -28265,6 +28670,33 @@
    "t": "tobacco"
   },
   {
+   "id": "node/2090520801",
+   "name": "Odido",
+   "at": [
+    4.806442,
+    52.359591
+   ],
+   "t": "electronics"
+  },
+  {
+   "id": "node/2094039531",
+   "name": "Agmur AGF",
+   "at": [
+    4.82604,
+    52.355089
+   ],
+   "t": "greengrocer"
+  },
+  {
+   "id": "node/2095611812",
+   "name": "Ton Overmars",
+   "at": [
+    4.917563,
+    52.357529
+   ],
+   "t": "wineShop"
+  },
+  {
    "id": "node/2108784120",
    "name": "Apotheek Watergraafsmeer",
    "at": [
@@ -28272,6 +28704,15 @@
     52.350181
    ],
    "t": "apotheek"
+  },
+  {
+   "id": "node/2108790827",
+   "name": "East",
+   "at": [
+    4.918235,
+    52.350187
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/2138577031",
@@ -28310,6 +28751,24 @@
    "t": "minimarket"
   },
   {
+   "id": "node/2274361370",
+   "name": "Hulleman",
+   "at": [
+    4.867944,
+    52.32477
+   ],
+   "t": "bakery"
+  },
+  {
+   "id": "node/2296826437",
+   "name": "Primera Luna",
+   "at": [
+    4.851571,
+    52.28143
+   ],
+   "t": "tobacco"
+  },
+  {
    "id": "node/2297220012",
    "name": "Vivant Diana",
    "at": [
@@ -28317,6 +28776,15 @@
     52.33249
    ],
    "t": "stationery"
+  },
+  {
+   "id": "node/2297220015",
+   "name": "Tenshi Sushi",
+   "at": [
+    4.938892,
+    52.332497
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/2297220020",
@@ -28328,6 +28796,33 @@
    "t": "hairdresser"
   },
   {
+   "id": "node/2297656835",
+   "name": "De Linnenboom",
+   "at": [
+    4.80051,
+    52.35846
+   ],
+   "t": "furnishing"
+  },
+  {
+   "id": "node/2299968721",
+   "name": "Popov",
+   "at": [
+    4.860697,
+    52.302899
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/2303453224",
+   "name": "Sandwich Express",
+   "at": [
+    4.939275,
+    52.33247
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/2332382653",
    "name": "Al Basha",
    "at": [
@@ -28335,6 +28830,15 @@
     52.378082
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/2348150443",
+   "name": "Stomerij en kledingreparatie Medina",
+   "at": [
+    4.936156,
+    52.363605
+   ],
+   "t": "laundry"
   },
   {
    "id": "node/2348168277",
@@ -28382,6 +28886,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/2348278283",
+   "name": "Deco Line Gordijnspecialist",
+   "at": [
+    4.928656,
+    52.362744
+   ],
+   "t": "homeShop"
+  },
+  {
    "id": "node/2348278314",
    "name": "Kalemegdan",
    "at": [
@@ -28389,6 +28902,24 @@
     52.361986
    ],
    "t": "brownBar"
+  },
+  {
+   "id": "node/2357174271",
+   "name": "La Dushi",
+   "at": [
+    4.924669,
+    52.36226
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2357181596",
+   "name": "Basnoe Travel",
+   "at": [
+    4.926158,
+    52.362569
+   ],
+   "t": "famServices"
   },
   {
    "id": "node/2357186490",
@@ -28423,6 +28954,15 @@
    "at": [
     4.918292,
     52.35655
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/2364927894",
+   "name": "Continent Afrique Foods",
+   "at": [
+    4.927178,
+    52.363678
    ],
    "t": "minimarket"
   },
@@ -28463,6 +29003,24 @@
    "t": "famServices"
   },
   {
+   "id": "node/2366101479",
+   "name": "De Valentino's",
+   "at": [
+    4.913465,
+    52.357184
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/2366113352",
+   "name": "All World Toko",
+   "at": [
+    4.913585,
+    52.356924
+   ],
+   "t": "toko"
+  },
+  {
    "id": "node/2366113354",
    "name": "De Tol Tabakshop",
    "at": [
@@ -28490,6 +29048,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/2366138103",
+   "name": "Sickmann",
+   "at": [
+    4.915937,
+    52.357518
+   ],
+   "t": "homeShop"
+  },
+  {
    "id": "node/2366138124",
    "name": "Bo-Rent",
    "at": [
@@ -28497,6 +29064,15 @@
     52.356109
    ],
    "t": "hardware"
+  },
+  {
+   "id": "node/2366138149",
+   "name": "Nida",
+   "at": [
+    4.915104,
+    52.357311
+   ],
+   "t": "laundry"
   },
   {
    "id": "node/2366138172",
@@ -28542,6 +29118,15 @@
     52.361519
    ],
    "t": "butcher"
+  },
+  {
+   "id": "node/2366149834",
+   "name": "Slijterij Oost",
+   "at": [
+    4.928547,
+    52.361462
+   ],
+   "t": "wineShop"
   },
   {
    "id": "node/2385772432",
@@ -28661,6 +29246,15 @@
    "t": "toko"
   },
   {
+   "id": "node/2480168201",
+   "name": "Nice Copy & Mail",
+   "at": [
+    4.904849,
+    52.389812
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2506045988",
    "name": "Record Mania",
    "at": [
@@ -28697,6 +29291,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2512756635",
+   "name": "Melting Pot Amsterdam",
+   "at": [
+    4.892454,
+    52.356348
+   ],
+   "t": "furnishing"
+  },
+  {
    "id": "node/2512981956",
    "name": "Dump Store",
    "at": [
@@ -28731,6 +29334,24 @@
     52.372124
    ],
    "t": "frites"
+  },
+  {
+   "id": "node/2614492158",
+   "name": "Benu",
+   "at": [
+    4.836856,
+    52.363605
+   ],
+   "t": "apotheek"
+  },
+  {
+   "id": "node/2623388051",
+   "name": "Dirck III",
+   "at": [
+    4.892431,
+    52.357322
+   ],
+   "t": "wineShop"
   },
   {
    "id": "node/2653962863",
@@ -28803,6 +29424,24 @@
     52.377899
    ],
    "t": "hairdresser"
+  },
+  {
+   "id": "node/2721472964",
+   "name": "Cheese Store",
+   "at": [
+    4.884116,
+    52.374367
+   ],
+   "t": "cheese"
+  },
+  {
+   "id": "node/2721518205",
+   "name": "Caldi e Freddi",
+   "at": [
+    4.890776,
+    52.375006
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/2721518491",
@@ -28886,6 +29525,24 @@
    "t": "eatery"
   },
   {
+   "id": "node/2721522246",
+   "name": "Chiel van Zelst",
+   "at": [
+    4.894396,
+    52.378284
+   ],
+   "t": "gallery"
+  },
+  {
+   "id": "node/2721522262",
+   "name": "Naima",
+   "at": [
+    4.894397,
+    52.378266
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/2721580821",
    "name": "Chabrol Wines",
    "at": [
@@ -28929,6 +29586,15 @@
     52.374216
    ],
    "t": "boutique"
+  },
+  {
+   "id": "node/2721722762",
+   "name": "Pop Mart",
+   "at": [
+    4.893255,
+    52.37405
+   ],
+   "t": "toyShop"
   },
   {
    "id": "node/2721722769",
@@ -29336,6 +30002,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2724000474",
+   "name": "Pull & Bear",
+   "at": [
+    4.892645,
+    52.372039
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2724000543",
    "name": "De Pindakaaswinkel",
    "at": [
@@ -29415,6 +30090,15 @@
     52.372404
    ],
    "t": "recordShop"
+  },
+  {
+   "id": "node/2724001486",
+   "name": "Weekday",
+   "at": [
+    4.892052,
+    52.369933
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/2724001488",
@@ -29498,6 +30182,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2724038806",
+   "name": "The English Bookshop",
+   "at": [
+    4.893001,
+    52.367341
+   ],
+   "t": "books"
+  },
+  {
    "id": "node/2724038814",
    "name": "Intertoys",
    "at": [
@@ -29570,6 +30263,15 @@
    "t": "jeweller"
   },
   {
+   "id": "node/2724249215",
+   "name": "Gassan Diamonds",
+   "at": [
+    4.893141,
+    52.372497
+   ],
+   "t": "jeweller"
+  },
+  {
    "id": "node/2724249339",
    "name": "Lacoste",
    "at": [
@@ -29606,6 +30308,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/2724283838",
+   "name": "Belushi's Amsterdam",
+   "at": [
+    4.896511,
+    52.373952
+   ],
+   "t": "brownBar"
+  },
+  {
    "id": "node/2724283845",
    "name": "Happiness",
    "at": [
@@ -29622,6 +30333,15 @@
     52.375376
    ],
    "t": "bakery"
+  },
+  {
+   "id": "node/2724284463",
+   "name": "Carne Argentina",
+   "at": [
+    4.895346,
+    52.372113
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/2724284469",
@@ -29642,11 +30362,47 @@
    "t": "bike"
   },
   {
+   "id": "node/2724284534",
+   "name": "Q & Q Company Souvenir Shop",
+   "at": [
+    4.89539,
+    52.372104
+   ],
+   "t": "souvenir"
+  },
+  {
    "id": "node/2724284577",
    "name": "Original Tours",
    "at": [
     4.899361,
     52.375581
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/2724284613",
+   "name": "Dolce & Gelato",
+   "at": [
+    4.895449,
+    52.372087
+   ],
+   "t": "gelato"
+  },
+  {
+   "id": "node/2724284830",
+   "name": "Parfumerie Marjo",
+   "at": [
+    4.895567,
+    52.372051
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/2724284882",
+   "name": "Tours & Tickets",
+   "at": [
+    4.895626,
+    52.372033
    ],
    "t": "famServices"
   },
@@ -29777,11 +30533,47 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/2725747509",
+   "name": "Azijnman Opticiens",
+   "at": [
+    4.900696,
+    52.369751
+   ],
+   "t": "opticien"
+  },
+  {
+   "id": "node/2725749684",
+   "name": "Bis!",
+   "at": [
+    4.900729,
+    52.370738
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2725751981",
    "name": "San Francisco Sandwich Company",
    "at": [
     4.900593,
     52.371712
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/2725878448",
+   "name": "Gauchos",
+   "at": [
+    4.893979,
+    52.366706
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/2725878708",
+   "name": "Wok To Go",
+   "at": [
+    4.894104,
+    52.366676
    ],
    "t": "takeaway"
   },
@@ -29838,6 +30630,15 @@
     52.365535
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/2725914113",
+   "name": "Suitable",
+   "at": [
+    4.889026,
+    52.367404
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/2725914333",
@@ -29966,6 +30767,15 @@
    "t": "brownBar"
   },
   {
+   "id": "node/2730036232",
+   "name": "ABN AMRO",
+   "at": [
+    4.88226,
+    52.363468
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2730036651",
    "name": "The Madras Diaries",
    "at": [
@@ -30038,6 +30848,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2737856957",
+   "name": "Stendhal Haar & Zonnestudio",
+   "at": [
+    4.897683,
+    52.359536
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/2737864386",
    "name": "Haarstudio Hamid",
    "at": [
@@ -30081,6 +30900,15 @@
     52.369075
    ],
    "t": "gelato"
+  },
+  {
+   "id": "node/2741083110",
+   "name": "Amsterdams Sleutelpaleis",
+   "at": [
+    4.906538,
+    52.367764
+   ],
+   "t": "famServices"
   },
   {
    "id": "node/2741083256",
@@ -30173,6 +31001,24 @@
    "t": "boutique"
   },
   {
+   "id": "node/2746144130",
+   "name": "Bruna",
+   "at": [
+    4.92866,
+    52.356988
+   ],
+   "t": "bruna"
+  },
+  {
+   "id": "node/2754629496",
+   "name": "Vitaminstore",
+   "at": [
+    4.928562,
+    52.356783
+   ],
+   "t": "famGoods"
+  },
+  {
    "id": "node/2754629498",
    "name": "Simon Lévelt",
    "at": [
@@ -30182,6 +31028,33 @@
    "t": "deli"
   },
   {
+   "id": "node/2754640979",
+   "name": "Douglas",
+   "at": [
+    4.929589,
+    52.356857
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/2754640982",
+   "name": "Treasure Club",
+   "at": [
+    4.929924,
+    52.356886
+   ],
+   "t": "furnishing"
+  },
+  {
+   "id": "node/2761455266",
+   "name": "Hunkemöller",
+   "at": [
+    4.929604,
+    52.357121
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2761455277",
    "name": "GrandOptical",
    "at": [
@@ -30189,6 +31062,24 @@
     52.357175
    ],
    "t": "opticien"
+  },
+  {
+   "id": "node/2772298382",
+   "name": "Legerdump",
+   "at": [
+    4.869571,
+    52.366639
+   ],
+   "t": "sportsShop"
+  },
+  {
+   "id": "node/2772298383",
+   "name": "Belcampo",
+   "at": [
+    4.868881,
+    52.366818
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/2781451831",
@@ -30216,6 +31107,15 @@
     52.311094
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/2788131374",
+   "name": "Renato's",
+   "at": [
+    4.878673,
+    52.39062
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/2788280767",
@@ -30254,6 +31154,33 @@
    "t": "petShop"
   },
   {
+   "id": "node/2793716040",
+   "name": "Optie1",
+   "at": [
+    4.82267,
+    52.380507
+   ],
+   "t": "phone"
+  },
+  {
+   "id": "node/2793729398",
+   "name": "Nelson Schoenen",
+   "at": [
+    4.823091,
+    52.380552
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2793835236",
+   "name": "Wash Pratic",
+   "at": [
+    4.834587,
+    52.372951
+   ],
+   "t": "laundry"
+  },
+  {
    "id": "node/2795079568",
    "name": "Shandiez Persian Restaurant",
    "at": [
@@ -30261,6 +31188,24 @@
     52.35963
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/2795365450",
+   "name": "Bulgarije Shop",
+   "at": [
+    4.827651,
+    52.356992
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/2795483837",
+   "name": "Huizinglaan",
+   "at": [
+    4.827025,
+    52.354256
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/2795484360",
@@ -30272,6 +31217,24 @@
    "t": "hairdresser"
   },
   {
+   "id": "node/2795484377",
+   "name": "Liya Supermarkt",
+   "at": [
+    4.825801,
+    52.355616
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/2795485534",
+   "name": "Casa Deli",
+   "at": [
+    4.82609,
+    52.355061
+   ],
+   "t": "cheese"
+  },
+  {
    "id": "node/2797047001",
    "name": "vanHaren",
    "at": [
@@ -30281,6 +31244,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2797051063",
+   "name": "JD Sports",
+   "at": [
+    4.805746,
+    52.35961
+   ],
+   "t": "sportsShop"
+  },
+  {
    "id": "node/2797066407",
    "name": "Geldmaat",
    "at": [
@@ -30288,6 +31260,15 @@
     52.358474
    ],
    "t": "famGoods"
+  },
+  {
+   "id": "node/2797084419",
+   "name": "Specsavers",
+   "at": [
+    4.804301,
+    52.359324
+   ],
+   "t": "opticien"
   },
   {
    "id": "node/2797084421",
@@ -30308,6 +31289,24 @@
    "t": "drugstore"
   },
   {
+   "id": "node/2797084429",
+   "name": "Skechers",
+   "at": [
+    4.804738,
+    52.359412
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2797095446",
+   "name": "Coffeblends",
+   "at": [
+    4.8015,
+    52.358681
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/2797096123",
    "name": "Chris stylist",
    "at": [
@@ -30317,6 +31316,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2797096632",
+   "name": "Boulangerie Marrakech ",
+   "at": [
+    4.802076,
+    52.358405
+   ],
+   "t": "bakery"
+  },
+  {
    "id": "node/2797097018",
    "name": "Osdorp Foto & Video",
    "at": [
@@ -30324,6 +31332,60 @@
     52.358323
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/2797097679",
+   "name": "Ravioli's",
+   "at": [
+    4.801695,
+    52.358322
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/2797097750",
+   "name": "Haarmode Osdorp",
+   "at": [
+    4.801651,
+    52.358313
+   ],
+   "t": "hairdresser"
+  },
+  {
+   "id": "node/2797097934",
+   "name": "Pearle",
+   "at": [
+    4.805439,
+    52.359401
+   ],
+   "t": "opticien"
+  },
+  {
+   "id": "node/2797097936",
+   "name": "The Athlete's Foot",
+   "at": [
+    4.805615,
+    52.359429
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2797097937",
+   "name": "La Chica",
+   "at": [
+    4.805703,
+    52.359456
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2797097938",
+   "name": "Lucardi",
+   "at": [
+    4.805776,
+    52.359466
+   ],
+   "t": "jeweller"
   },
   {
    "id": "node/2797100017",
@@ -30362,6 +31424,15 @@
    "t": "homeShop"
   },
   {
+   "id": "node/2797548611",
+   "name": "Primera",
+   "at": [
+    4.786444,
+    52.356071
+   ],
+   "t": "tobacco"
+  },
+  {
    "id": "node/2797549777",
    "name": "Zanzi Grillroom",
    "at": [
@@ -30378,6 +31449,15 @@
     52.351626
    ],
    "t": "famGoods"
+  },
+  {
+   "id": "node/2797630167",
+   "name": "Alexanderhoeve",
+   "at": [
+    4.786857,
+    52.349767
+   ],
+   "t": "cheese"
   },
   {
    "id": "node/2806907924",
@@ -30425,6 +31505,24 @@
    "t": "sportsShop"
   },
   {
+   "id": "node/2807127097",
+   "name": "Astrid Drenthe",
+   "at": [
+    4.862778,
+    52.31342
+   ],
+   "t": "butcher"
+  },
+  {
+   "id": "node/2807131111",
+   "name": "Darya Market",
+   "at": [
+    4.863489,
+    52.314925
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/2807131117",
    "name": "Palais des Cosmétiques",
    "at": [
@@ -30443,6 +31541,15 @@
    "t": "famGoods"
   },
   {
+   "id": "node/2807233561",
+   "name": "Subzero's",
+   "at": [
+    4.875727,
+    52.312729
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/2807235835",
    "name": "Fuji Hair",
    "at": [
@@ -30459,6 +31566,15 @@
     52.312648
    ],
    "t": "boutique"
+  },
+  {
+   "id": "node/2807239013",
+   "name": "Pachamama",
+   "at": [
+    4.875484,
+    52.312801
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/2807239606",
@@ -30506,6 +31622,24 @@
    "t": "laundry"
   },
   {
+   "id": "node/2807254041",
+   "name": "Kasturi",
+   "at": [
+    4.875634,
+    52.313274
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/2807254064",
+   "name": "Sukarasa",
+   "at": [
+    4.875653,
+    52.31323
+   ],
+   "t": "toko"
+  },
+  {
    "id": "node/2807367253",
    "name": "Extend Your Hair",
    "at": [
@@ -30513,6 +31647,24 @@
     52.304847
    ],
    "t": "beautySalon"
+  },
+  {
+   "id": "node/2807367529",
+   "name": "Massimo Dutti",
+   "at": [
+    4.861981,
+    52.302766
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2807369493",
+   "name": "Odido",
+   "at": [
+    4.861573,
+    52.303305
+   ],
+   "t": "electronics"
   },
   {
    "id": "node/2807369575",
@@ -30533,6 +31685,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2807374626",
+   "name": "Tokyo Ramen Takeichi",
+   "at": [
+    4.860859,
+    52.302863
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/2807376404",
    "name": "Manfield",
    "at": [
@@ -30542,6 +31703,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2807376423",
+   "name": "Eazie",
+   "at": [
+    4.861146,
+    52.303647
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/2807376660",
    "name": "Wok To Go",
    "at": [
@@ -30549,6 +31719,15 @@
     52.303834
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/2807377901",
+   "name": "Costes Women",
+   "at": [
+    4.862436,
+    52.302253
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/2807384216",
@@ -30569,6 +31748,15 @@
    "t": "gelato"
   },
   {
+   "id": "node/2807394761",
+   "name": "Norah",
+   "at": [
+    4.861682,
+    52.302097
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2807394891",
    "name": "Holland & Barrett",
    "at": [
@@ -30576,6 +31764,42 @@
     52.303011
    ],
    "t": "deli"
+  },
+  {
+   "id": "node/2807394894",
+   "name": "Sports World",
+   "at": [
+    4.861496,
+    52.3029
+   ],
+   "t": "sportsShop"
+  },
+  {
+   "id": "node/2807395334",
+   "name": "ANWB winkel",
+   "at": [
+    4.862327,
+    52.301937
+   ],
+   "t": "sportsShop"
+  },
+  {
+   "id": "node/2807395358",
+   "name": "ICI PARIS XL",
+   "at": [
+    4.862221,
+    52.301963
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/2807396334",
+   "name": "Coffee Company",
+   "at": [
+    4.861155,
+    52.303325
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/2807396879",
@@ -30603,6 +31827,15 @@
     52.302056
    ],
    "t": "boutique"
+  },
+  {
+   "id": "node/2807399646",
+   "name": "Patagonias",
+   "at": [
+    4.862471,
+    52.302041
+   ],
+   "t": "gelato"
   },
   {
    "id": "node/2807399726",
@@ -30650,6 +31883,24 @@
    "t": "takeaway"
   },
   {
+   "id": "node/2807403730",
+   "name": "Fluffy",
+   "at": [
+    4.860449,
+    52.30231
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/2808100575",
+   "name": "Kruidvat",
+   "at": [
+    4.811444,
+    52.34576
+   ],
+   "t": "kruidvat"
+  },
+  {
    "id": "node/2808265915",
    "name": "Destination",
    "at": [
@@ -30657,6 +31908,15 @@
     52.301921
    ],
    "t": "opticien"
+  },
+  {
+   "id": "node/2808317467",
+   "name": "Zeeman",
+   "at": [
+    4.854337,
+    52.292978
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/2808318824",
@@ -30668,6 +31928,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/2808318993",
+   "name": "Bakkerij Renzema",
+   "at": [
+    4.855038,
+    52.292451
+   ],
+   "t": "bakery"
+  },
+  {
    "id": "node/2808319134",
    "name": "Martha de Groot",
    "at": [
@@ -30675,6 +31944,15 @@
     52.292613
    ],
    "t": "furnishing"
+  },
+  {
+   "id": "node/2808319817",
+   "name": "W-Restyl",
+   "at": [
+    4.848953,
+    52.294524
+   ],
+   "t": "famGoods"
   },
   {
    "id": "node/2808330257",
@@ -30695,6 +31973,15 @@
    "t": "furnishing"
   },
   {
+   "id": "node/2808332344",
+   "name": "Hairstyling by Selia",
+   "at": [
+    4.862186,
+    52.296322
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/2808523622",
    "name": "Watani",
    "at": [
@@ -30702,6 +31989,24 @@
     52.378695
    ],
    "t": "hairdresser"
+  },
+  {
+   "id": "node/2808529214",
+   "name": "KiK",
+   "at": [
+    4.846335,
+    52.378955
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2808531089",
+   "name": "Vishandel gebr. Molenaar",
+   "at": [
+    4.850672,
+    52.379116
+   ],
+   "t": "fishmonger"
   },
   {
    "id": "node/2808549581",
@@ -30740,6 +32045,33 @@
    "t": "eatery"
   },
   {
+   "id": "node/2809000847",
+   "name": "Primera",
+   "at": [
+    4.876316,
+    52.383465
+   ],
+   "t": "tobacco"
+  },
+  {
+   "id": "node/2809004670",
+   "name": "Pho Vietnam",
+   "at": [
+    4.875736,
+    52.384127
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/2809143981",
+   "name": "Alexanderhoeve",
+   "at": [
+    4.869897,
+    52.288932
+   ],
+   "t": "cheese"
+  },
+  {
    "id": "node/2809143982",
    "name": "Vishandel Sier",
    "at": [
@@ -30747,6 +32079,15 @@
     52.288899
    ],
    "t": "fishmonger"
+  },
+  {
+   "id": "node/2809144031",
+   "name": "Prenger",
+   "at": [
+    4.869443,
+    52.289304
+   ],
+   "t": "bakery"
   },
   {
    "id": "node/2809144061",
@@ -30765,6 +32106,15 @@
     52.288845
    ],
    "t": "gallgall"
+  },
+  {
+   "id": "node/2809213010",
+   "name": "Karavaan",
+   "at": [
+    4.870509,
+    52.369096
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/2809323309",
@@ -30830,6 +32180,15 @@
    "t": "minimarket"
   },
   {
+   "id": "node/2809772614",
+   "name": "Norah",
+   "at": [
+    4.866105,
+    52.36551
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2809774667",
    "name": "Rituals",
    "at": [
@@ -30882,6 +32241,24 @@
     52.374928
    ],
    "t": "laundry"
+  },
+  {
+   "id": "node/2812163067",
+   "name": "Combitec",
+   "at": [
+    4.862244,
+    52.374928
+   ],
+   "t": "electronics"
+  },
+  {
+   "id": "node/2812163447",
+   "name": "Plooij Brood en Banket",
+   "at": [
+    4.862185,
+    52.374892
+   ],
+   "t": "bakery"
   },
   {
    "id": "node/2814025431",
@@ -30965,6 +32342,15 @@
    "t": "jeweller"
   },
   {
+   "id": "node/2816385065",
+   "name": "Pauw",
+   "at": [
+    4.878162,
+    52.358298
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2816537539",
    "name": "Monique Gottmer",
    "at": [
@@ -30992,6 +32378,15 @@
    "t": "tobacco"
   },
   {
+   "id": "node/2816541457",
+   "name": "Uipkes Houten Vloeren",
+   "at": [
+    4.882837,
+    52.352575
+   ],
+   "t": "homeShop"
+  },
+  {
    "id": "node/2816542907",
    "name": "Imiho",
    "at": [
@@ -31008,6 +32403,15 @@
     52.349234
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/2816832388",
+   "name": "BeOne",
+   "at": [
+    4.876906,
+    52.348739
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/2816832778",
@@ -31035,6 +32439,15 @@
     52.347309
    ],
    "t": "tobacco"
+  },
+  {
+   "id": "node/2816835644",
+   "name": "ThePhoneLab",
+   "at": [
+    4.876661,
+    52.347147
+   ],
+   "t": "phone"
   },
   {
    "id": "node/2816879807",
@@ -31100,6 +32513,15 @@
    "t": "cheese"
   },
   {
+   "id": "node/2816880938",
+   "name": "Holland & Barrett",
+   "at": [
+    4.877627,
+    52.348706
+   ],
+   "t": "deli"
+  },
+  {
    "id": "node/2816881054",
    "name": "New China City",
    "at": [
@@ -31154,6 +32576,15 @@
    "t": "takeaway"
   },
   {
+   "id": "node/2816993414",
+   "name": "Grand Prix Copyrette",
+   "at": [
+    4.868006,
+    52.341833
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2817015800",
    "name": "Caffè Belmondo",
    "at": [
@@ -31190,6 +32621,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/2817511729",
+   "name": "Gowtu Centre",
+   "at": [
+    4.893385,
+    52.355657
+   ],
+   "t": "jeweller"
+  },
+  {
    "id": "node/2817512369",
    "name": "ABC SchuimPlasticHuis",
    "at": [
@@ -31217,6 +32657,33 @@
    "t": "furnishing"
   },
   {
+   "id": "node/2817514714",
+   "name": "Hot Fashion",
+   "at": [
+    4.89309,
+    52.355791
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2817514736",
+   "name": "Geldmaat",
+   "at": [
+    4.89314,
+    52.355748
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/2817515123",
+   "name": "Hans Anders",
+   "at": [
+    4.890612,
+    52.355574
+   ],
+   "t": "opticien"
+  },
+  {
    "id": "node/2817515136",
    "name": "Wijnhandel Boelen",
    "at": [
@@ -31240,6 +32707,15 @@
    "at": [
     4.893289,
     52.357773
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/2817516904",
+   "name": "Day & Night",
+   "at": [
+    4.893249,
+    52.355917
    ],
    "t": "beautySalon"
   },
@@ -31307,6 +32783,15 @@
    "t": "minimarket"
   },
   {
+   "id": "node/2817559350",
+   "name": "Mud In May",
+   "at": [
+    4.89786,
+    52.355664
+   ],
+   "t": "furnishing"
+  },
+  {
    "id": "node/2817609966",
    "name": "Marcel Van Lent",
    "at": [
@@ -31323,6 +32808,15 @@
     52.355157
    ],
    "t": "furnishing"
+  },
+  {
+   "id": "node/2817610432",
+   "name": "June Amsterdam",
+   "at": [
+    4.891833,
+    52.355133
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/2817611778",
@@ -31359,6 +32853,15 @@
     52.354665
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/2817629931",
+   "name": "LERA",
+   "at": [
+    4.891103,
+    52.352395
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/2817709455",
@@ -31406,6 +32909,42 @@
    "t": "takeaway"
   },
   {
+   "id": "node/2818708263",
+   "name": "The Nail Spa",
+   "at": [
+    4.883212,
+    52.325946
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/2818708513",
+   "name": "Tip-Top",
+   "at": [
+    4.882875,
+    52.325944
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/2818723653",
+   "name": "Boxx Opslagruimte",
+   "at": [
+    4.884665,
+    52.324604
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/2818731478",
+   "name": "Hetsal",
+   "at": [
+    4.884682,
+    52.324322
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/2818739006",
    "name": "Kokohili",
    "at": [
@@ -31424,6 +32963,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/2818833121",
+   "name": "Gall & Gall",
+   "at": [
+    4.878035,
+    52.331203
+   ],
+   "t": "gallgall"
+  },
+  {
    "id": "node/2818885926",
    "name": "Het zwarte fietsenplan",
    "at": [
@@ -31431,6 +32979,15 @@
     52.336151
    ],
    "t": "bike"
+  },
+  {
+   "id": "node/2818887330",
+   "name": "Blck",
+   "at": [
+    4.869637,
+    52.337189
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/2818887335",
@@ -31442,6 +32999,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/2818966289",
+   "name": "Naan",
+   "at": [
+    4.868273,
+    52.331508
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/2818966808",
    "name": "Peruvian Sweetness",
    "at": [
@@ -31449,6 +33015,15 @@
     52.331463
    ],
    "t": "bakery"
+  },
+  {
+   "id": "node/2819052952",
+   "name": "Derma Kliniek",
+   "at": [
+    4.868392,
+    52.326349
+   ],
+   "t": "beautySalon"
   },
   {
    "id": "node/2819052953",
@@ -31487,6 +33062,15 @@
    "t": "books"
   },
   {
+   "id": "node/2819053169",
+   "name": "Masters of Hair",
+   "at": [
+    4.867938,
+    52.325035
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/2819053171",
    "name": "Fantasia",
    "at": [
@@ -31514,11 +33098,47 @@
    "t": "takeaway"
   },
   {
+   "id": "node/2819053190",
+   "name": "Zohar Fashion",
+   "at": [
+    4.867927,
+    52.32472
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2823879266",
+   "name": "China Health Massage",
+   "at": [
+    4.938173,
+    52.372813
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/2825255221",
+   "name": "Kringloopbedrijf de Lokatie",
+   "at": [
+    4.916839,
+    52.357764
+   ],
+   "t": "secondHand"
+  },
+  {
    "id": "node/2826839399",
    "name": "Naskip",
    "at": [
     4.926647,
     52.364572
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/2826839845",
+   "name": "Baia Burger",
+   "at": [
+    4.926855,
+    52.364262
    ],
    "t": "takeaway"
   },
@@ -31530,6 +33150,24 @@
     52.362651
    ],
    "t": "hardware"
+  },
+  {
+   "id": "node/2826853425",
+   "name": "Level",
+   "at": [
+    4.924568,
+    52.362239
+   ],
+   "t": "electronics"
+  },
+  {
+   "id": "node/2826855628",
+   "name": "C&C Asian Market",
+   "at": [
+    4.92823,
+    52.362659
+   ],
+   "t": "minimarket"
   },
   {
    "id": "node/2827410823",
@@ -31550,6 +33188,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/2827412226",
+   "name": "Dubio",
+   "at": [
+    4.914152,
+    52.297017
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/2827412726",
    "name": "Lucienne",
    "at": [
@@ -31557,6 +33204,15 @@
     52.297069
    ],
    "t": "hairdresser"
+  },
+  {
+   "id": "node/2827413054",
+   "name": "Plaza Food for All",
+   "at": [
+    4.914468,
+    52.297582
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/2827413598",
@@ -31586,6 +33242,15 @@
    "t": "hairdresser"
   },
   {
+   "id": "node/2827634382",
+   "name": "Sahan",
+   "at": [
+    4.929461,
+    52.357219
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/2827634422",
    "name": "Specsavers",
    "at": [
@@ -31613,6 +33278,15 @@
    "t": "books"
   },
   {
+   "id": "node/2830018179",
+   "name": "Hair Gallery",
+   "at": [
+    4.939888,
+    52.361997
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/2830035737",
    "name": "Electronics City",
    "at": [
@@ -31620,6 +33294,24 @@
     52.360212
    ],
    "t": "electronics"
+  },
+  {
+   "id": "node/2830218079",
+   "name": "Hengelsport 2000",
+   "at": [
+    4.957673,
+    52.334255
+   ],
+   "t": "sportsShop"
+  },
+  {
+   "id": "node/2830221546",
+   "name": "Barbershop Diemen",
+   "at": [
+    4.957973,
+    52.334529
+   ],
+   "t": "hairdresser"
   },
   {
    "id": "node/2830224873",
@@ -31631,6 +33323,51 @@
    "t": "eatery"
   },
   {
+   "id": "node/2830291368",
+   "name": "SmartProFix",
+   "at": [
+    4.962447,
+    52.342163
+   ],
+   "t": "phone"
+  },
+  {
+   "id": "node/2830292028",
+   "name": "Slagerij Vedder",
+   "at": [
+    4.963048,
+    52.34223
+   ],
+   "t": "butcher"
+  },
+  {
+   "id": "node/2830292058",
+   "name": "Alexanderhoeve",
+   "at": [
+    4.962941,
+    52.342251
+   ],
+   "t": "cheese"
+  },
+  {
+   "id": "node/2830302388",
+   "name": "BLOEM!",
+   "at": [
+    4.963094,
+    52.342517
+   ],
+   "t": "florist"
+  },
+  {
+   "id": "node/2830303186",
+   "name": "Gall & Gall",
+   "at": [
+    4.963091,
+    52.342288
+   ],
+   "t": "gallgall"
+  },
+  {
    "id": "node/2830306617",
    "name": "Slijterij Tiemessen",
    "at": [
@@ -31638,6 +33375,42 @@
     52.342166
    ],
    "t": "wineShop"
+  },
+  {
+   "id": "node/2830310116",
+   "name": "My Time",
+   "at": [
+    4.962679,
+    52.342337
+   ],
+   "t": "jeweller"
+  },
+  {
+   "id": "node/2830313327",
+   "name": "Hachi",
+   "at": [
+    4.962662,
+    52.338145
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/2831636641",
+   "name": "Xab Diemen",
+   "at": [
+    4.977695,
+    52.349642
+   ],
+   "t": "electronics"
+  },
+  {
+   "id": "node/2831646362",
+   "name": "De Lekkere Dingen Bakker",
+   "at": [
+    4.977557,
+    52.349712
+   ],
+   "t": "bakery"
   },
   {
    "id": "node/2833806189",
@@ -31656,6 +33429,42 @@
     52.35512
    ],
    "t": "secondHand"
+  },
+  {
+   "id": "node/2842366848",
+   "name": "Gemakswinkel IJburg",
+   "at": [
+    4.996703,
+    52.35479
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/2842367605",
+   "name": "Dierenparadijs",
+   "at": [
+    4.998103,
+    52.354026
+   ],
+   "t": "petShop"
+  },
+  {
+   "id": "node/2842387479",
+   "name": "Motion3",
+   "at": [
+    4.988174,
+    52.359275
+   ],
+   "t": "sportsShop"
+  },
+  {
+   "id": "node/2842393922",
+   "name": "DA & BeautyX",
+   "at": [
+    4.990678,
+    52.357943
+   ],
+   "t": "drugstore"
   },
   {
    "id": "node/2846669338",
@@ -31685,6 +33494,60 @@
    "t": "florist"
   },
   {
+   "id": "node/2846670093",
+   "name": "New York Pizza",
+   "at": [
+    4.893201,
+    52.41753
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/2847192097",
+   "name": "Burger 'n Shake",
+   "at": [
+    4.911564,
+    52.390685
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/2847285252",
+   "name": "De Banne",
+   "at": [
+    4.916809,
+    52.407717
+   ],
+   "t": "doner"
+  },
+  {
+   "id": "node/2847285633",
+   "name": "KiK",
+   "at": [
+    4.916686,
+    52.407797
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2847285641",
+   "name": "Martil",
+   "at": [
+    4.916565,
+    52.407851
+   ],
+   "t": "butcher"
+  },
+  {
+   "id": "node/2847285823",
+   "name": "Trekpleister",
+   "at": [
+    4.91606,
+    52.408068
+   ],
+   "t": "drugstore"
+  },
+  {
    "id": "node/2848272534",
    "name": "Benny's Lunchroom",
    "at": [
@@ -31692,6 +33555,15 @@
     52.392286
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/2848272555",
+   "name": "Primera",
+   "at": [
+    4.954805,
+    52.392355
+   ],
+   "t": "tobacco"
   },
   {
    "id": "node/2848272847",
@@ -31739,6 +33611,33 @@
    "t": "famServices"
   },
   {
+   "id": "node/2848299533",
+   "name": "Oorbeek",
+   "at": [
+    4.936372,
+    52.398296
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/2848299863",
+   "name": "B5 mode",
+   "at": [
+    4.936642,
+    52.39915
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2848300452",
+   "name": "Lotus Nails",
+   "at": [
+    4.935531,
+    52.398607
+   ],
+   "t": "beautySalon"
+  },
+  {
    "id": "node/2848300463",
    "name": "Geldmaat",
    "at": [
@@ -31748,6 +33647,33 @@
    "t": "famGoods"
   },
   {
+   "id": "node/2848301242",
+   "name": "Doctor Phone",
+   "at": [
+    4.937949,
+    52.399245
+   ],
+   "t": "phone"
+  },
+  {
+   "id": "node/2848301287",
+   "name": "Tropische Toko Noord",
+   "at": [
+    4.937833,
+    52.399137
+   ],
+   "t": "toko"
+  },
+  {
+   "id": "node/2848301303",
+   "name": "Lamaisonora",
+   "at": [
+    4.937745,
+    52.399065
+   ],
+   "t": "beautySalon"
+  },
+  {
    "id": "node/2848301398",
    "name": "Decoline",
    "at": [
@@ -31755,6 +33681,15 @@
     52.398469
    ],
    "t": "homeShop"
+  },
+  {
+   "id": "node/2848301743",
+   "name": "Rabobank",
+   "at": [
+    4.939078,
+    52.39878
+   ],
+   "t": "famServices"
   },
   {
    "id": "node/2848301926",
@@ -31811,6 +33746,24 @@
    "t": "secondHand"
   },
   {
+   "id": "node/2848302973",
+   "name": "Daily Style",
+   "at": [
+    4.939203,
+    52.397309
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/2848303782",
+   "name": "CoCo",
+   "at": [
+    4.941005,
+    52.398287
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/2848303814",
    "name": "EmmaT&T Nails",
    "at": [
@@ -31820,6 +33773,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/2848303820",
+   "name": "Best Hair & Cosmetics",
+   "at": [
+    4.94109,
+    52.398152
+   ],
+   "t": "drugstore"
+  },
+  {
    "id": "node/2848304541",
    "name": "Reparatiefabriek",
    "at": [
@@ -31827,6 +33789,15 @@
     52.399743
    ],
    "t": "electronics"
+  },
+  {
+   "id": "node/2848305295",
+   "name": "Cafe Noord City",
+   "at": [
+    4.941146,
+    52.397928
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/2848305300",
@@ -31845,6 +33816,15 @@
     52.398052
    ],
    "t": "beautySalon"
+  },
+  {
+   "id": "node/2848305952",
+   "name": "GrandOptical",
+   "at": [
+    4.936429,
+    52.399017
+   ],
+   "t": "opticien"
   },
   {
    "id": "node/2848701163",
@@ -31890,6 +33870,33 @@
     52.384725
    ],
    "t": "hairdresser"
+  },
+  {
+   "id": "node/2860039407",
+   "name": "Primera",
+   "at": [
+    5.034089,
+    52.310532
+   ],
+   "t": "tobacco"
+  },
+  {
+   "id": "node/2860043798",
+   "name": "Vroom & Nobbe",
+   "at": [
+    5.034045,
+    52.310432
+   ],
+   "t": "opticien"
+  },
+  {
+   "id": "node/2860108706",
+   "name": "Benissimo",
+   "at": [
+    5.038185,
+    52.313815
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/2860109552",
@@ -31955,6 +33962,24 @@
    "t": "fishmonger"
   },
   {
+   "id": "node/2862272721",
+   "name": "Sab di Hatti",
+   "at": [
+    4.972255,
+    52.322571
+   ],
+   "t": "greengrocer"
+  },
+  {
+   "id": "node/2862273079",
+   "name": "GSMshop Bijlmerdreef",
+   "at": [
+    4.971189,
+    52.32216
+   ],
+   "t": "phone"
+  },
+  {
    "id": "node/2862336363",
    "name": "Dierenspeciaalzaak Reigersbos",
    "at": [
@@ -31982,6 +34007,33 @@
    "t": "famGoods"
   },
   {
+   "id": "node/2862515869",
+   "name": "Alpha Afro Shop",
+   "at": [
+    4.974983,
+    52.314009
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/2862570267",
+   "name": "Burny Quality Line",
+   "at": [
+    4.976278,
+    52.321542
+   ],
+   "t": "hairdresser"
+  },
+  {
+   "id": "node/2862573285",
+   "name": "Trans Africa Travel",
+   "at": [
+    4.972788,
+    52.321257
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2862652481",
    "name": "Kwantum",
    "at": [
@@ -31998,6 +34050,51 @@
     52.294588
    ],
    "t": "famGoods"
+  },
+  {
+   "id": "node/2862830428",
+   "name": "H&M",
+   "at": [
+    4.952977,
+    52.314048
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2862830435",
+   "name": "The Forest",
+   "at": [
+    4.95286,
+    52.314008
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/2862830493",
+   "name": "Panda Bubble Tea Bar",
+   "at": [
+    4.952249,
+    52.314039
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/2862831341",
+   "name": "SNS Bank",
+   "at": [
+    4.95152,
+    52.31448
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/2862834194",
+   "name": "Hans Anders",
+   "at": [
+    4.953311,
+    52.314689
+   ],
+   "t": "opticien"
   },
   {
    "id": "node/2862834196",
@@ -32018,6 +34115,15 @@
    "t": "secondHand"
   },
   {
+   "id": "node/2862835870",
+   "name": "Palthe",
+   "at": [
+    4.954535,
+    52.315254
+   ],
+   "t": "laundry"
+  },
+  {
    "id": "node/2862835872",
    "name": "Restaurant Asian Fantasy",
    "at": [
@@ -32034,6 +34140,24 @@
     52.315439
    ],
    "t": "wineShop"
+  },
+  {
+   "id": "node/2862835884",
+   "name": "Afro Beauty Plaza",
+   "at": [
+    4.954856,
+    52.315478
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/2862835885",
+   "name": "Celik",
+   "at": [
+    4.954931,
+    52.315518
+   ],
+   "t": "minimarket"
   },
   {
    "id": "node/2862835887",
@@ -32061,6 +34185,51 @@
     52.314054
    ],
    "t": "opticien"
+  },
+  {
+   "id": "node/2862839736",
+   "name": "Pearle",
+   "at": [
+    4.953393,
+    52.314022
+   ],
+   "t": "opticien"
+  },
+  {
+   "id": "node/2862839737",
+   "name": "Fancy jewelry",
+   "at": [
+    4.953325,
+    52.314001
+   ],
+   "t": "jeweller"
+  },
+  {
+   "id": "node/2862839738",
+   "name": "ICI PARIS XL",
+   "at": [
+    4.953242,
+    52.313973
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/2862840339",
+   "name": "Daily Style",
+   "at": [
+    4.951043,
+    52.313839
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/2862916231",
+   "name": "New York Pizza",
+   "at": [
+    4.948378,
+    52.311518
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/2862916291",
@@ -32099,6 +34268,15 @@
    "t": "deli"
   },
   {
+   "id": "node/2874126592",
+   "name": "Mamo's Kinderkleding",
+   "at": [
+    4.914818,
+    52.428503
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/2874126831",
    "name": "Tante Kee",
    "at": [
@@ -32126,6 +34304,87 @@
    "t": "deli"
   },
   {
+   "id": "node/2874255142",
+   "name": "René Arends",
+   "at": [
+    4.913348,
+    52.429114
+   ],
+   "t": "jeweller"
+  },
+  {
+   "id": "node/2874255146",
+   "name": "C&B Drogisterij Sandra",
+   "at": [
+    4.913261,
+    52.42898
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/2874255985",
+   "name": "L'Comp Automatiseringen",
+   "at": [
+    4.912625,
+    52.429415
+   ],
+   "t": "electronics"
+  },
+  {
+   "id": "node/2893990369",
+   "name": "KeukenConcurrent",
+   "at": [
+    4.826124,
+    52.42738
+   ],
+   "t": "homeShop"
+  },
+  {
+   "id": "node/2893992315",
+   "name": "Lampenlicht Outlet",
+   "at": [
+    4.824257,
+    52.428201
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/2893994259",
+   "name": "I-KOOK",
+   "at": [
+    4.826924,
+    52.426002
+   ],
+   "t": "homeShop"
+  },
+  {
+   "id": "node/2893994417",
+   "name": "Keuken Kampioen",
+   "at": [
+    4.826944,
+    52.425695
+   ],
+   "t": "homeShop"
+  },
+  {
+   "id": "node/2893994442",
+   "name": "LichtPlaza",
+   "at": [
+    4.824591,
+    52.42693
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/2894001526",
+   "name": "KwikFit",
+   "at": [
+    4.824681,
+    52.429203
+   ],
+   "t": "famGoods"
+  },
+  {
    "id": "node/2909589334",
    "name": "LOT 61",
    "at": [
@@ -32135,6 +34394,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/2938474457",
+   "name": "Fietsenmakerij het Singel",
+   "at": [
+    4.888141,
+    52.372489
+   ],
+   "t": "bike"
+  },
+  {
    "id": "node/2947885602",
    "name": "THT",
    "at": [
@@ -32142,6 +34410,15 @@
     52.383139
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/3085216715",
+   "name": "Recycle",
+   "at": [
+    4.868578,
+    52.366607
+   ],
+   "t": "bike"
   },
   {
    "id": "node/3087926616",
@@ -32158,6 +34435,15 @@
    "at": [
     4.875313,
     52.313127
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/3098840542",
+   "name": "Namu",
+   "at": [
+    4.875173,
+    52.313115
    ],
    "t": "eatery"
   },
@@ -32180,6 +34466,15 @@
    "t": "bike"
   },
   {
+   "id": "node/3117033741",
+   "name": "St George",
+   "at": [
+    4.892051,
+    52.374854
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/3120571797",
    "name": "The Burger Mafia",
    "at": [
@@ -32187,6 +34482,33 @@
     52.363965
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/3128954086",
+   "name": "The Cave Rock Club",
+   "at": [
+    4.884871,
+    52.364434
+   ],
+   "t": "cocktailBar"
+  },
+  {
+   "id": "node/3130917429",
+   "name": "Vapiano",
+   "at": [
+    4.897904,
+    52.366187
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/3196125101",
+   "name": "Belqees",
+   "at": [
+    4.928813,
+    52.355976
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/3258052461",
@@ -32198,6 +34520,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/3258052464",
+   "name": "Nana",
+   "at": [
+    4.893308,
+    52.374103
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/3258052465",
    "name": "New Yorker",
    "at": [
@@ -32205,6 +34536,15 @@
     52.375507
    ],
    "t": "boutique"
+  },
+  {
+   "id": "node/3258052466",
+   "name": "Outmayer",
+   "at": [
+    4.893373,
+    52.37415
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/3303780665",
@@ -32225,6 +34565,15 @@
    "t": "gelato"
   },
   {
+   "id": "node/3303780676",
+   "name": "Wyers",
+   "at": [
+    4.896034,
+    52.377646
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/3303780678",
    "name": "Scamm",
    "at": [
@@ -32243,6 +34592,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/3306167416",
+   "name": "IJscuypje",
+   "at": [
+    4.938724,
+    52.373796
+   ],
+   "t": "gelato"
+  },
+  {
    "id": "node/3450648878",
    "name": "Expo",
    "at": [
@@ -32250,6 +34608,15 @@
     52.308795
    ],
    "t": "souvenir"
+  },
+  {
+   "id": "node/3450648888",
+   "name": "Kiosk",
+   "at": [
+    4.766647,
+    52.311623
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/3450648896",
@@ -32324,6 +34691,42 @@
    "t": "boutique"
   },
   {
+   "id": "node/3459713922",
+   "name": "Kosiuko",
+   "at": [
+    4.891254,
+    52.36762
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/3459713923",
+   "name": "Leonidas",
+   "at": [
+    4.891991,
+    52.367492
+   ],
+   "t": "chocolatier"
+  },
+  {
+   "id": "node/3459713925",
+   "name": "Pearle",
+   "at": [
+    4.891799,
+    52.367325
+   ],
+   "t": "opticien"
+  },
+  {
+   "id": "node/3467376978",
+   "name": "V!zz!t",
+   "at": [
+    4.756921,
+    52.311088
+   ],
+   "t": "famGoods"
+  },
+  {
    "id": "node/3521440984",
    "name": "Lijstenmakerij",
    "at": [
@@ -32396,6 +34799,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/3901577743",
+   "name": "Amsterbike",
+   "at": [
+    4.914108,
+    52.377763
+   ],
+   "t": "bike"
+  },
+  {
    "id": "node/3955008027",
    "name": "HAY",
    "at": [
@@ -32405,6 +34817,15 @@
    "t": "furnishing"
   },
   {
+   "id": "node/3968065080",
+   "name": "De Tandenbleker Nederland",
+   "at": [
+    4.955354,
+    52.392966
+   ],
+   "t": "beautySalon"
+  },
+  {
    "id": "node/3994255842",
    "name": "Louffee Coffee",
    "at": [
@@ -32412,6 +34833,15 @@
     52.329152
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/4053780403",
+   "name": "Food Plus (Poolse Markt Krakus)",
+   "at": [
+    4.801056,
+    52.352021
+   ],
+   "t": "minimarket"
   },
   {
    "id": "node/4063680334",
@@ -32531,6 +34961,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/4212657853",
+   "name": "Boas Vintage",
+   "at": [
+    4.891746,
+    52.36895
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/4212657855",
    "name": "Joho",
    "at": [
@@ -32556,6 +34995,15 @@
     52.371107
    ],
    "t": "jeweller"
+  },
+  {
+   "id": "node/4212657869",
+   "name": "B&B",
+   "at": [
+    4.891883,
+    52.369513
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/4212657878",
@@ -32693,6 +35141,15 @@
    "t": "hairdresser"
   },
   {
+   "id": "node/4270081320",
+   "name": "Pearle Taylor Parkins",
+   "at": [
+    4.826316,
+    52.28181
+   ],
+   "t": "opticien"
+  },
+  {
    "id": "node/4270081322",
    "name": "Moonlight",
    "at": [
@@ -32711,6 +35168,15 @@
    "t": "electronics"
   },
   {
+   "id": "node/4270404060",
+   "name": "Euro Garage",
+   "at": [
+    4.859289,
+    52.37446
+   ],
+   "t": "famGoods"
+  },
+  {
    "id": "node/4291287664",
    "name": "Cleopapatra",
    "at": [
@@ -32727,6 +35193,15 @@
     52.3499
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/4343735200",
+   "name": "La Polpetta",
+   "at": [
+    4.854013,
+    52.358306
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/4360884523",
@@ -32756,6 +35231,24 @@
    "t": "eatery"
   },
   {
+   "id": "node/4455348289",
+   "name": "Pandora",
+   "at": [
+    4.861081,
+    52.30301
+   ],
+   "t": "jeweller"
+  },
+  {
+   "id": "node/4455357221",
+   "name": "Wijnbar Clos",
+   "at": [
+    4.918042,
+    52.356689
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/4459329911",
    "name": "Corner Bakery",
    "at": [
@@ -32765,6 +35258,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/4459777281",
+   "name": "themakerstore",
+   "at": [
+    4.86837,
+    52.366511
+   ],
+   "t": "souvenir"
+  },
+  {
    "id": "node/4474373131",
    "name": "Kiki's Burgers",
    "at": [
@@ -32772,6 +35274,15 @@
     52.372323
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/4476492417",
+   "name": "Primark",
+   "at": [
+    4.894654,
+    52.37457
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/4485090097",
@@ -32828,6 +35339,15 @@
    "t": "famGoods"
   },
   {
+   "id": "node/4571078874",
+   "name": "Vinkeles",
+   "at": [
+    4.883458,
+    52.369263
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/4581844723",
    "name": "Black Body",
    "at": [
@@ -32846,6 +35366,15 @@
    "t": "florist"
   },
   {
+   "id": "node/4602449104",
+   "name": "Restaurant Zeeburg",
+   "at": [
+    4.959459,
+    52.365518
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/4618329029",
    "name": "Mei Wah",
    "at": [
@@ -32855,6 +35384,51 @@
    "t": "eatery"
   },
   {
+   "id": "node/4623664049",
+   "name": "Rituals",
+   "at": [
+    4.876893,
+    52.348644
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/4632609485",
+   "name": "Odin",
+   "at": [
+    4.850382,
+    52.378532
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/4665606922",
+   "name": "America Today",
+   "at": [
+    4.861914,
+    52.302276
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/4665608340",
+   "name": "Dille & Kamille",
+   "at": [
+    4.862039,
+    52.302247
+   ],
+   "t": "homeShop"
+  },
+  {
+   "id": "node/4665615951",
+   "name": "Ace & tate",
+   "at": [
+    4.862193,
+    52.302217
+   ],
+   "t": "opticien"
+  },
+  {
    "id": "node/4688265763",
    "name": "Sunday's Amsterdam Kinkerstraat",
    "at": [
@@ -32862,6 +35436,15 @@
     52.364963
    ],
    "t": "beautySalon"
+  },
+  {
+   "id": "node/4701521279",
+   "name": "Rituals",
+   "at": [
+    4.861687,
+    52.30222
+   ],
+   "t": "drugstore"
   },
   {
    "id": "node/4712834213",
@@ -32882,6 +35465,15 @@
    "t": "bakery"
   },
   {
+   "id": "node/4714925405",
+   "name": "Bloem Stadionplein",
+   "at": [
+    4.857116,
+    52.344368
+   ],
+   "t": "florist"
+  },
+  {
    "id": "node/4714925407",
    "name": "Vishandel Schokker",
    "at": [
@@ -32898,6 +35490,15 @@
     52.365993
    ],
    "t": "deli"
+  },
+  {
+   "id": "node/4735314535",
+   "name": "Bodyshop",
+   "at": [
+    4.864731,
+    52.365157
+   ],
+   "t": "drugstore"
   },
   {
    "id": "node/4796168222",
@@ -32941,6 +35542,24 @@
    "at": [
     4.892797,
     52.339479
+   ],
+   "t": "drugstore"
+  },
+  {
+   "id": "node/4811917915",
+   "name": "Joe & The Juice",
+   "at": [
+    4.857816,
+    52.344367
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/4813416350",
+   "name": "Trekpleister",
+   "at": [
+    4.904572,
+    52.346846
    ],
    "t": "drugstore"
   },
@@ -32997,6 +35616,15 @@
     52.372836
    ],
    "t": "jeweller"
+  },
+  {
+   "id": "node/4866537192",
+   "name": "CoCo Fresh Tea & Juice",
+   "at": [
+    4.895074,
+    52.372228
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/4866537194",
@@ -33098,6 +35726,42 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/4876546224",
+   "name": "Ferganza",
+   "at": [
+    4.865126,
+    52.365257
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/4896131503",
+   "name": "Timberland",
+   "at": [
+    4.862022,
+    52.302379
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/4896133522",
+   "name": "Hayato",
+   "at": [
+    4.861371,
+    52.293208
+   ],
+   "t": "laundry"
+  },
+  {
+   "id": "node/4896134403",
+   "name": "Eureka",
+   "at": [
+    4.861908,
+    52.302389
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/4899442422",
    "name": "Gold Center Amsterdam",
    "at": [
@@ -33143,6 +35807,15 @@
    "t": "hairdresser"
   },
   {
+   "id": "node/4899469723",
+   "name": "Rosti",
+   "at": [
+    4.86307,
+    52.363909
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/4899469921",
    "name": "@my Surinaamse broodjes",
    "at": [
@@ -33159,6 +35832,15 @@
     52.369982
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/4907393618",
+   "name": "de Fles",
+   "at": [
+    4.892228,
+    52.362333
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/4920775022",
@@ -33188,6 +35870,15 @@
    "t": "phone"
   },
   {
+   "id": "node/4934368423",
+   "name": "Andaluz",
+   "at": [
+    4.829194,
+    52.356105
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/4943034823",
    "name": "Thrift shop",
    "at": [
@@ -33202,6 +35893,24 @@
    "at": [
     4.868754,
     52.366482
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/4960775121",
+   "name": "Oche",
+   "at": [
+    4.897748,
+    52.36576
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/4972738524",
+   "name": "C. de Jong en Zn.",
+   "at": [
+    4.89108,
+    52.352468
    ],
    "t": "boutique"
   },
@@ -33222,6 +35931,15 @@
     52.373375
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/5003012480",
+   "name": "Kom Habibi",
+   "at": [
+    4.964138,
+    52.373778
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/5011286193",
@@ -33269,6 +35987,33 @@
    "t": "drugstore"
   },
   {
+   "id": "node/5106588433",
+   "name": "Friendship Cruises",
+   "at": [
+    4.895813,
+    52.372018
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/5108853336",
+   "name": "Vivy Nails",
+   "at": [
+    4.955558,
+    52.392868
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/5134646075",
+   "name": "Kruidvat",
+   "at": [
+    4.936308,
+    52.399288
+   ],
+   "t": "kruidvat"
+  },
+  {
    "id": "node/5137467255",
    "name": "Naked Espresso",
    "at": [
@@ -33285,6 +36030,24 @@
     52.363085
    ],
    "t": "chocolatier"
+  },
+  {
+   "id": "node/5226374621",
+   "name": "Simon Meijssen",
+   "at": [
+    4.872736,
+    52.34027
+   ],
+   "t": "bakery"
+  },
+  {
+   "id": "node/5226377921",
+   "name": "Eetwinkel Zwaan",
+   "at": [
+    4.872718,
+    52.340533
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/5232434024",
@@ -33332,6 +36095,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/5325684492",
+   "name": "Nelson Schoenen",
+   "at": [
+    4.877032,
+    52.331465
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/5325684495",
    "name": "FEBO",
    "at": [
@@ -33348,6 +36120,15 @@
     52.344248
    ],
    "t": "florist"
+  },
+  {
+   "id": "node/5484552192",
+   "name": "Kledingreparatie & Stomerij",
+   "at": [
+    4.912734,
+    52.362348
+   ],
+   "t": "laundry"
   },
   {
    "id": "node/5493993718",
@@ -33458,6 +36239,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/5605093379",
+   "name": "Be You By Kelly",
+   "at": [
+    4.913878,
+    52.429027
+   ],
+   "t": "beautySalon"
+  },
+  {
    "id": "node/5649938574",
    "name": "De Bedstee",
    "at": [
@@ -33512,6 +36302,15 @@
    "t": "takeaway"
   },
   {
+   "id": "node/5715916377",
+   "name": "Schaap print+sign",
+   "at": [
+    4.940147,
+    52.332463
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/5750117779",
    "name": "Doppio Espresso",
    "at": [
@@ -33528,6 +36327,15 @@
     52.376548
    ],
    "t": "bike"
+  },
+  {
+   "id": "node/5752286114",
+   "name": "House Bar",
+   "at": [
+    4.895822,
+    52.377563
+   ],
+   "t": "brownBar"
   },
   {
    "id": "node/5752358424",
@@ -33674,6 +36482,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/5838013072",
+   "name": "The Lobby",
+   "at": [
+    4.893642,
+    52.371132
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/5838826752",
    "name": "Alif",
    "at": [
@@ -33699,6 +36516,24 @@
     52.378757
    ],
    "t": "opticien"
+  },
+  {
+   "id": "node/5842025463",
+   "name": "Phoenix Nails",
+   "at": [
+    4.848912,
+    52.37825
+   ],
+   "t": "beautySalon"
+  },
+  {
+   "id": "node/5846821058",
+   "name": "Dé Marokkaan",
+   "at": [
+    4.847103,
+    52.377192
+   ],
+   "t": "minimarket"
   },
   {
    "id": "node/5846821059",
@@ -33746,6 +36581,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/5859533269",
+   "name": "Fotostudio Tac",
+   "at": [
+    4.839502,
+    52.378353
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/5859533270",
    "name": "Meubelland",
    "at": [
@@ -33753,6 +36597,15 @@
     52.378376
    ],
    "t": "furnishing"
+  },
+  {
+   "id": "node/5859533274",
+   "name": "Almohtajiba",
+   "at": [
+    4.840438,
+    52.378203
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/5859533275",
@@ -33800,6 +36653,51 @@
    "t": "eatery"
   },
   {
+   "id": "node/5872896005",
+   "name": "Diva Wonen",
+   "at": [
+    4.830094,
+    52.379848
+   ],
+   "t": "furnishing"
+  },
+  {
+   "id": "node/5875264087",
+   "name": "Holland & Barrett",
+   "at": [
+    4.823137,
+    52.380641
+   ],
+   "t": "deli"
+  },
+  {
+   "id": "node/5879448779",
+   "name": "Tekbir Giyim",
+   "at": [
+    4.822819,
+    52.380436
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/5879448780",
+   "name": "Project 86 Women",
+   "at": [
+    4.822916,
+    52.380425
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/5890284741",
+   "name": "Mooie Boules Amsterdam-Oost",
+   "at": [
+    4.927407,
+    52.366895
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/5899995693",
    "name": "Sun City",
    "at": [
@@ -33845,6 +36743,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/5923548632",
+   "name": "Ricardo's bloemen en planten",
+   "at": [
+    4.845503,
+    52.37879
+   ],
+   "t": "florist"
+  },
+  {
    "id": "node/6003228330",
    "name": "Mojo",
    "at": [
@@ -33872,6 +36779,15 @@
    "t": "bakery"
   },
   {
+   "id": "node/6142970285",
+   "name": "Tony's Chocolonely",
+   "at": [
+    4.896867,
+    52.375518
+   ],
+   "t": "chocolatier"
+  },
+  {
    "id": "node/6192682978",
    "name": "Bougainville",
    "at": [
@@ -33886,6 +36802,24 @@
    "at": [
     4.899444,
     52.372281
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/6285727208",
+   "name": "Henxs Montana Amsterdam",
+   "at": [
+    4.90066,
+    52.369812
+   ],
+   "t": "hardware"
+  },
+  {
+   "id": "node/6295791085",
+   "name": "The White Room by Jacob Jan Boerma",
+   "at": [
+    4.894505,
+    52.37279
    ],
    "t": "eatery"
   },
@@ -33944,11 +36878,56 @@
    "t": "sportsShop"
   },
   {
+   "id": "node/6736381053",
+   "name": "Mevrouw& Meneer Galjé",
+   "at": [
+    4.892407,
+    52.401664
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/6761981956",
    "name": "Argentalia",
    "at": [
     4.898625,
     52.375582
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/7012848450",
+   "name": "Bar American",
+   "at": [
+    4.881222,
+    52.363754
+   ],
+   "t": "brownBar"
+  },
+  {
+   "id": "node/7016610746",
+   "name": "BoulesBitesBar Amsterdam Noord",
+   "at": [
+    4.934233,
+    52.401075
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/7173361241",
+   "name": "De KnipBoutique",
+   "at": [
+    4.912883,
+    52.429014
+   ],
+   "t": "hairdresser"
+  },
+  {
+   "id": "node/7213632494",
+   "name": "The Seafood Bar",
+   "at": [
+    4.890583,
+    52.368654
    ],
    "t": "eatery"
   },
@@ -33960,6 +36939,15 @@
     52.376685
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/7237434669",
+   "name": "Stadsbakker Jongejans",
+   "at": [
+    4.96282,
+    52.342285
+   ],
+   "t": "bakery"
   },
   {
    "id": "node/7380543006",
@@ -33978,6 +36966,15 @@
     52.293356
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/7639841485",
+   "name": "Brooks",
+   "at": [
+    4.877277,
+    52.348197
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/7814700796",
@@ -34007,6 +37004,15 @@
    "t": "furnishing"
   },
   {
+   "id": "node/8173896940",
+   "name": "Sanidirect",
+   "at": [
+    4.841339,
+    52.290126
+   ],
+   "t": "homeShop"
+  },
+  {
    "id": "node/8315113926",
    "name": "Lijstenmakerij Alulijst",
    "at": [
@@ -34014,6 +37020,15 @@
     52.370185
    ],
    "t": "gallery"
+  },
+  {
+   "id": "node/8334919562",
+   "name": "Fiko",
+   "at": [
+    4.874106,
+    52.364024
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/8335881302",
@@ -34043,6 +37058,33 @@
    "t": "eatery"
   },
   {
+   "id": "node/8336008505",
+   "name": "Tea Kee",
+   "at": [
+    4.882625,
+    52.361365
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/8337544530",
+   "name": "Bumpy's Chicken",
+   "at": [
+    4.805129,
+    52.35773
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/8347126106",
+   "name": "CanCanteen",
+   "at": [
+    4.955266,
+    52.369791
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/8363816737",
    "name": "Pizza & Co",
    "at": [
@@ -34059,6 +37101,24 @@
     52.357755
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/8366860349",
+   "name": "Burger 'N Shake",
+   "at": [
+    4.806173,
+    52.358996
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/8366860356",
+   "name": "Ekselans Istanbul",
+   "at": [
+    4.805136,
+    52.359493
+   ],
+   "t": "furnishing"
   },
   {
    "id": "node/8371831806",
@@ -34097,6 +37157,15 @@
    "t": "bike"
   },
   {
+   "id": "node/8710679539",
+   "name": "Sam's Coffee",
+   "at": [
+    4.866193,
+    52.36773
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/8736261228",
    "name": "Nail studio",
    "at": [
@@ -34133,6 +37202,60 @@
    "t": "minimarket"
   },
   {
+   "id": "node/8796050733",
+   "name": "Alsham Delights",
+   "at": [
+    4.801093,
+    52.358595
+   ],
+   "t": "nuts"
+  },
+  {
+   "id": "node/8796148381",
+   "name": "Villa Borghese Amsterdam",
+   "at": [
+    4.825774,
+    52.341557
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/8901737937",
+   "name": "Dunkin'",
+   "at": [
+    4.943556,
+    52.313027
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/8901737951",
+   "name": "BLVD 020",
+   "at": [
+    4.943676,
+    52.313004
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/8901737967",
+   "name": "New York Pizza",
+   "at": [
+    4.943749,
+    52.312916
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/8977207881",
+   "name": "HEMA restaurant",
+   "at": [
+    4.937761,
+    52.399009
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/8986529473",
    "name": "Treffers",
    "at": [
@@ -34160,6 +37283,15 @@
    "t": "bakery"
   },
   {
+   "id": "node/8988114099",
+   "name": "Lili's Kitchen",
+   "at": [
+    4.955738,
+    52.307202
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/8988141653",
    "name": "The Collector - Barnett Antiques",
    "at": [
@@ -34169,6 +37301,15 @@
    "t": "homeShop"
   },
   {
+   "id": "node/9036166508",
+   "name": "Losyana",
+   "at": [
+    4.804754,
+    52.358284
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/9036166515",
    "name": "Kenza",
    "at": [
@@ -34176,6 +37317,33 @@
     52.358411
    ],
    "t": "boutique"
+  },
+  {
+   "id": "node/9036188015",
+   "name": "Flour Shop",
+   "at": [
+    4.866002,
+    52.368007
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/9039148535",
+   "name": "Toolstation",
+   "at": [
+    4.870845,
+    52.369605
+   ],
+   "t": "hardware"
+  },
+  {
+   "id": "node/9039185653",
+   "name": "The Lobby",
+   "at": [
+    4.778904,
+    52.38187
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/9039944148",
@@ -34205,6 +37373,33 @@
    "t": "boutique"
   },
   {
+   "id": "node/9040878801",
+   "name": "Julia's",
+   "at": [
+    4.918006,
+    52.346449
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/9040878802",
+   "name": "Bruna",
+   "at": [
+    4.918553,
+    52.346835
+   ],
+   "t": "bruna"
+  },
+  {
+   "id": "node/9040878812",
+   "name": "Starbucks",
+   "at": [
+    4.918475,
+    52.346548
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/9044650115",
    "name": "The Weavery",
    "at": [
@@ -34212,6 +37407,24 @@
     52.35658
    ],
    "t": "homeShop"
+  },
+  {
+   "id": "node/9046463332",
+   "name": "Spin Bar",
+   "at": [
+    4.86793,
+    52.365746
+   ],
+   "t": "brownBar"
+  },
+  {
+   "id": "node/9047703226",
+   "name": "Polly Goudvisch",
+   "at": [
+    4.903411,
+    52.382529
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/9047778132",
@@ -34232,6 +37445,15 @@
    "t": "cheese"
   },
   {
+   "id": "node/9051970255",
+   "name": "I Love Sushi",
+   "at": [
+    4.955669,
+    52.392901
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/9084408159",
    "name": "Ba2 ink",
    "at": [
@@ -34239,6 +37461,33 @@
     52.336736
    ],
    "t": "tattoo"
+  },
+  {
+   "id": "node/9208532908",
+   "name": "Viet View",
+   "at": [
+    4.868337,
+    52.366901
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/9208532909",
+   "name": "Padrón",
+   "at": [
+    4.8683,
+    52.366946
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/9208532910",
+   "name": "Pita",
+   "at": [
+    4.868315,
+    52.366928
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/9208532916",
@@ -34304,6 +37553,42 @@
    "t": "eatery"
   },
   {
+   "id": "node/9208574924",
+   "name": "Maza",
+   "at": [
+    4.868069,
+    52.366929
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/9208574925",
+   "name": "The Noodle Shop",
+   "at": [
+    4.868028,
+    52.366985
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/9208574926",
+   "name": "De Ballenbar",
+   "at": [
+    4.867992,
+    52.367034
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/9208574927",
+   "name": "Renato's",
+   "at": [
+    4.867955,
+    52.367079
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/9210314692",
    "name": "Madame Chai",
    "at": [
@@ -34331,6 +37616,15 @@
    "t": "laundry"
   },
   {
+   "id": "node/9330638261",
+   "name": "Skins Cosmetics",
+   "at": [
+    4.878731,
+    52.358503
+   ],
+   "t": "drugstore"
+  },
+  {
    "id": "node/9348160059",
    "name": "Delete",
    "at": [
@@ -34349,6 +37643,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/9392820908",
+   "name": "Burger 'n Shake",
+   "at": [
+    4.860762,
+    52.302408
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/9394019701",
    "name": "Douglas",
    "at": [
@@ -34365,6 +37668,24 @@
     52.337356
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/9786988961",
+   "name": "Starbucks",
+   "at": [
+    4.957179,
+    52.294041
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/9836134115",
+   "name": "Barmhartig",
+   "at": [
+    4.938633,
+    52.374077
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/9839461695",
@@ -34502,6 +37823,24 @@
    "t": "electronics"
   },
   {
+   "id": "node/10748639488",
+   "name": "BLOEM!",
+   "at": [
+    5.044365,
+    52.318408
+   ],
+   "t": "florist"
+  },
+  {
+   "id": "node/10775555762",
+   "name": "JYSK",
+   "at": [
+    4.782359,
+    52.360661
+   ],
+   "t": "furnishing"
+  },
+  {
    "id": "node/10799554307",
    "name": "Viên",
    "at": [
@@ -34529,6 +37868,15 @@
    "t": "brownBar"
   },
   {
+   "id": "node/10855690417",
+   "name": "Fish & Chicken Corner",
+   "at": [
+    4.978983,
+    52.316376
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/10861044411",
    "name": "Tabak & Gemak De Wester",
    "at": [
@@ -34536,6 +37884,24 @@
     52.378238
    ],
    "t": "tobacco"
+  },
+  {
+   "id": "node/10862496229",
+   "name": "Coffee & Coconuts",
+   "at": [
+    4.873064,
+    52.337231
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/10862544866",
+   "name": "'t Lammetje",
+   "at": [
+    4.884607,
+    52.364037
+   ],
+   "t": "brownBar"
   },
   {
    "id": "node/10866005301",
@@ -34574,6 +37940,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/10895972005",
+   "name": "Massimo Gelato",
+   "at": [
+    4.875941,
+    52.331735
+   ],
+   "t": "gelato"
+  },
+  {
    "id": "node/10901550055",
    "name": "Dante6",
    "at": [
@@ -34606,6 +37981,15 @@
    "at": [
     4.890551,
     52.368975
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/10983187021",
+   "name": "Yamazato",
+   "at": [
+    4.893922,
+    52.348647
    ],
    "t": "eatery"
   },
@@ -34682,6 +38066,15 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/11049877818",
+   "name": "Fred's Koffie",
+   "at": [
+    4.869436,
+    52.366725
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/11092284062",
    "name": "Tropische Toko Noord",
    "at": [
@@ -34700,6 +38093,15 @@
    "t": "coffeeshop"
   },
   {
+   "id": "node/11092323205",
+   "name": "De IJspraktijk",
+   "at": [
+    4.954074,
+    52.392395
+   ],
+   "t": "gelato"
+  },
+  {
    "id": "node/11118495837",
    "name": "esra",
    "at": [
@@ -34707,6 +38109,15 @@
     52.372454
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/11121068453",
+   "name": "De Voordeelmarkt",
+   "at": [
+    4.826496,
+    52.422675
+   ],
+   "t": "hardware"
   },
   {
    "id": "node/11134103503",
@@ -34725,6 +38136,15 @@
     52.386706
    ],
    "t": "wineShop"
+  },
+  {
+   "id": "node/11160893808",
+   "name": "Luna Rossa",
+   "at": [
+    4.838374,
+    52.363709
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/11164799505",
@@ -34799,6 +38219,33 @@
    "t": "drugstore"
   },
   {
+   "id": "node/11220098587",
+   "name": "Ama Sushi",
+   "at": [
+    4.875916,
+    52.383982
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/11226759664",
+   "name": "Au Paradis",
+   "at": [
+    4.882374,
+    52.379728
+   ],
+   "t": "wineShop"
+  },
+  {
+   "id": "node/11254590490",
+   "name": "Kaddour Amsterdam Noord",
+   "at": [
+    4.912212,
+    52.39125
+   ],
+   "t": "butcher"
+  },
+  {
    "id": "node/11259444131",
    "name": "Lucky King & Hong",
    "at": [
@@ -34806,6 +38253,15 @@
     52.315308
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/11271293251",
+   "name": "Yasmin",
+   "at": [
+    4.876019,
+    52.383914
+   ],
+   "t": "hairdresser"
   },
   {
    "id": "node/11271409214",
@@ -34844,6 +38300,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/11271430931",
+   "name": "Burger 'n Shake",
+   "at": [
+    4.87518,
+    52.384124
+   ],
+   "t": "takeaway"
+  },
+  {
    "id": "node/11271459934",
    "name": "All Sound",
    "at": [
@@ -34853,6 +38318,15 @@
    "t": "electronics"
   },
   {
+   "id": "node/11271463138",
+   "name": "Bario Market",
+   "at": [
+    4.878586,
+    52.382391
+   ],
+   "t": "deli"
+  },
+  {
    "id": "node/11271486677",
    "name": "Royal hair palace",
    "at": [
@@ -34860,6 +38334,15 @@
     52.382455
    ],
    "t": "hairdresser"
+  },
+  {
+   "id": "node/11364346871",
+   "name": "Gentle Place Coffee",
+   "at": [
+    4.899166,
+    52.394894
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/11366031430",
@@ -34916,6 +38399,24 @@
    "t": "wineShop"
   },
   {
+   "id": "node/11381175089",
+   "name": "Trekkemaan",
+   "at": [
+    4.872099,
+    52.367742
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/11399268443",
+   "name": "Computersall",
+   "at": [
+    4.954343,
+    52.395497
+   ],
+   "t": "electronics"
+  },
+  {
    "id": "node/11411949862",
    "name": "Reshare Store",
    "at": [
@@ -34961,6 +38462,15 @@
    "t": "petShop"
   },
   {
+   "id": "node/11449960200",
+   "name": "Sabreen Mia",
+   "at": [
+    4.804914,
+    52.358368
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/11500036006",
    "name": "Underground Ink",
    "at": [
@@ -34995,6 +38505,24 @@
     52.37187
    ],
    "t": "coffeeBar"
+  },
+  {
+   "id": "node/11665296070",
+   "name": "Khan Communications",
+   "at": [
+    4.981299,
+    52.31619
+   ],
+   "t": "phone"
+  },
+  {
+   "id": "node/11665304669",
+   "name": "Rahiema Wasserette",
+   "at": [
+    4.981298,
+    52.316158
+   ],
+   "t": "laundry"
   },
   {
    "id": "node/11711478820",
@@ -35060,6 +38588,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/11894888180",
+   "name": "H&M",
+   "at": [
+    4.892334,
+    52.368154
+   ],
+   "t": "boutique"
+  },
+  {
    "id": "node/11898839282",
    "name": "Tretsom",
    "at": [
@@ -35096,6 +38633,15 @@
    "t": "laundry"
   },
   {
+   "id": "node/11916295422",
+   "name": "Chadni Chowk",
+   "at": [
+    4.84791,
+    52.384371
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/11948533663",
    "name": "De Sleutelspecialist",
    "at": [
@@ -35103,6 +38649,15 @@
     52.370589
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/11967432325",
+   "name": "Bella nails& spa",
+   "at": [
+    4.953545,
+    52.31425
+   ],
+   "t": "beautySalon"
   },
   {
    "id": "node/11970725416",
@@ -35121,6 +38676,15 @@
     52.354288
    ],
    "t": "fishmonger"
+  },
+  {
+   "id": "node/11991554229",
+   "name": "Frame",
+   "at": [
+    4.880213,
+    52.37988
+   ],
+   "t": "hairdresser"
   },
   {
    "id": "node/11992542045",
@@ -35249,6 +38813,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/12080410822",
+   "name": "Dusko",
+   "at": [
+    4.874652,
+    52.384522
+   ],
+   "t": "laundry"
+  },
+  {
    "id": "node/12117272566",
    "name": "Selma's",
    "at": [
@@ -35265,6 +38838,15 @@
     52.375099
    ],
    "t": "boutique"
+  },
+  {
+   "id": "node/12138025392",
+   "name": "Cane & Grain",
+   "at": [
+    4.870921,
+    52.36945
+   ],
+   "t": "wineShop"
   },
   {
    "id": "node/12138084139",
@@ -35312,6 +38894,15 @@
    "t": "gallgall"
   },
   {
+   "id": "node/12287508614",
+   "name": "Nova",
+   "at": [
+    4.952738,
+    52.313938
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/12293850219",
    "name": "WE ARE EDN",
    "at": [
@@ -35319,6 +38910,24 @@
     52.376603
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/12306743691",
+   "name": "Subway",
+   "at": [
+    4.955715,
+    52.329085
+   ],
+   "t": "takeaway"
+  },
+  {
+   "id": "node/12373448613",
+   "name": "Bagels & Beans",
+   "at": [
+    4.903452,
+    52.384843
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/12438641511",
@@ -35339,6 +38948,15 @@
    "t": "toko"
   },
   {
+   "id": "node/12530023219",
+   "name": "SPAR express",
+   "at": [
+    4.911979,
+    52.332254
+   ],
+   "t": "minimarket"
+  },
+  {
    "id": "node/12539242629",
    "name": "Xi'an Delicious Foods",
    "at": [
@@ -35346,6 +38964,15 @@
     52.364355
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/12548698762",
+   "name": "Hollandse Nieuwe Haring",
+   "at": [
+    4.883819,
+    52.384842
+   ],
+   "t": "fishmonger"
   },
   {
    "id": "node/12620459086",
@@ -35366,6 +38993,15 @@
    "t": "furnishing"
   },
   {
+   "id": "node/12647441024",
+   "name": "Kwekkeboom",
+   "at": [
+    4.928474,
+    52.356979
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/12660028143",
    "name": "Take Wok",
    "at": [
@@ -35373,6 +39009,15 @@
     52.362379
    ],
    "t": "eatery"
+  },
+  {
+   "id": "node/12672791013",
+   "name": "Museum Cafe",
+   "at": [
+    4.883879,
+    52.375095
+   ],
+   "t": "coffeeBar"
   },
   {
    "id": "node/12672923420",
@@ -35474,6 +39119,15 @@
    "t": "takeaway"
   },
   {
+   "id": "node/12714029657",
+   "name": "Barakah",
+   "at": [
+    4.939868,
+    52.362051
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/12716310550",
    "name": "Last Station",
    "at": [
@@ -35519,6 +39173,15 @@
    "t": "fishmonger"
   },
   {
+   "id": "node/12730803313",
+   "name": "Yamie Pastabar",
+   "at": [
+    4.939727,
+    52.349506
+   ],
+   "t": "eatery"
+  },
+  {
    "id": "node/12730843495",
    "name": "Schoonenberg HoorSupport",
    "at": [
@@ -35553,6 +39216,24 @@
     52.349478
    ],
    "t": "beautySalon"
+  },
+  {
+   "id": "node/12734119769",
+   "name": "SARDI",
+   "at": [
+    4.912789,
+    52.356721
+   ],
+   "t": "eatery"
+  },
+  {
+   "id": "node/12734125098",
+   "name": "Toko Bandung",
+   "at": [
+    4.912986,
+    52.357065
+   ],
+   "t": "toko"
   },
   {
    "id": "node/12734143603",
@@ -35591,6 +39272,15 @@
    "t": "boutique"
   },
   {
+   "id": "node/12794978702",
+   "name": "George Deli",
+   "at": [
+    4.879868,
+    52.396117
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/12800174627",
    "name": "De Bakkerswinkel",
    "at": [
@@ -35609,6 +39299,33 @@
    "t": "laundry"
   },
   {
+   "id": "node/12814315354",
+   "name": "Star",
+   "at": [
+    4.92976,
+    52.356893
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/12814382760",
+   "name": "Little East Amsterdam",
+   "at": [
+    4.929977,
+    52.356664
+   ],
+   "t": "boutique"
+  },
+  {
+   "id": "node/12814448118",
+   "name": "Hairboss",
+   "at": [
+    4.928129,
+    52.35731
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/12828204123",
    "name": "Co To Go",
    "at": [
@@ -35618,6 +39335,33 @@
    "t": "takeaway"
   },
   {
+   "id": "node/12849506126",
+   "name": "Food Lovers",
+   "at": [
+    4.839118,
+    52.372938
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/12870639873",
+   "name": "Geldmaat",
+   "at": [
+    4.893121,
+    52.355735
+   ],
+   "t": "famGoods"
+  },
+  {
+   "id": "node/12905436566",
+   "name": "Ice-T",
+   "at": [
+    4.913672,
+    52.357372
+   ],
+   "t": "hairdresser"
+  },
+  {
    "id": "node/12912717912",
    "name": "Geldmaat",
    "at": [
@@ -35625,6 +39369,15 @@
     52.372643
    ],
    "t": "famGoods"
+  },
+  {
+   "id": "node/12915374612",
+   "name": "Kaftan a l'aise",
+   "at": [
+    4.836636,
+    52.3687
+   ],
+   "t": "boutique"
   },
   {
    "id": "node/12915374618",
@@ -35663,6 +39416,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/13037091771",
+   "name": "Zeekr",
+   "at": [
+    4.892801,
+    52.367392
+   ],
+   "t": "famGoods"
+  },
+  {
    "id": "node/13106057933",
    "name": "The Ordinary",
    "at": [
@@ -35670,6 +39432,15 @@
     52.368941
    ],
    "t": "drugstore"
+  },
+  {
+   "id": "node/13123131150",
+   "name": "Origami",
+   "at": [
+    4.837825,
+    52.356549
+   ],
+   "t": "eatery"
   },
   {
    "id": "node/13172828691",
@@ -35699,6 +39470,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/13236464101",
+   "name": "Hagen Espresso Bar",
+   "at": [
+    4.883527,
+    52.362565
+   ],
+   "t": "deli"
+  },
+  {
    "id": "node/13243504701",
    "name": "Albert Heijn",
    "at": [
@@ -35715,6 +39495,15 @@
     52.346256
    ],
    "t": "cheese"
+  },
+  {
+   "id": "node/13418197514",
+   "name": "Kiko Milano",
+   "at": [
+    4.861559,
+    52.30328
+   ],
+   "t": "drugstore"
   },
   {
    "id": "node/13418616384",
@@ -35780,6 +39569,15 @@
    "t": "beautySalon"
   },
   {
+   "id": "node/13514424250",
+   "name": "Smidtje Luxury Cruises",
+   "at": [
+    4.886936,
+    52.354289
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/13534213901",
    "name": "Paik's Noodle",
    "at": [
@@ -35796,6 +39594,15 @@
     52.364236
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/13597852728",
+   "name": "HEBeauty",
+   "at": [
+    4.804941,
+    52.358326
+   ],
+   "t": "beautySalon"
   },
   {
    "id": "node/13597852730",
@@ -35816,6 +39623,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/13673735401",
+   "name": "Ome Tom's Poffertjes",
+   "at": [
+    4.927258,
+    52.362949
+   ],
+   "t": "bakery"
+  },
+  {
    "id": "node/13730360601",
    "name": "Wasserette De Roos",
    "at": [
@@ -35823,6 +39639,15 @@
     52.388659
    ],
    "t": "laundry"
+  },
+  {
+   "id": "node/13995691963",
+   "name": "Philadelphia Queen",
+   "at": [
+    4.943689,
+    52.312869
+   ],
+   "t": "takeaway"
   },
   {
    "id": "node/14026130319",
@@ -35870,6 +39695,24 @@
    "t": "coffeeBar"
   },
   {
+   "id": "node/14151556346",
+   "name": "Dream of Butterfly Flower",
+   "at": [
+    4.938201,
+    52.398045
+   ],
+   "t": "coffeeBar"
+  },
+  {
+   "id": "node/14151556347",
+   "name": "CoCo",
+   "at": [
+    4.938273,
+    52.398129
+   ],
+   "t": "coffeeBar"
+  },
+  {
    "id": "node/14155419776",
    "name": "Earth Works",
    "at": [
@@ -35886,6 +39729,24 @@
     52.396068
    ],
    "t": "hairdresser"
+  },
+  {
+   "id": "node/14191486354",
+   "name": "Grab & Go",
+   "at": [
+    4.954643,
+    52.354735
+   ],
+   "t": "minimarket"
+  },
+  {
+   "id": "node/14205755168",
+   "name": "Amazing Oriental",
+   "at": [
+    4.864019,
+    52.301642
+   ],
+   "t": "minimarket"
   },
   {
    "id": "node/14219202916",
@@ -35924,6 +39785,15 @@
    "t": "wineShop"
   },
   {
+   "id": "node/14357498054",
+   "name": "Banker's gebakkraam",
+   "at": [
+    4.864411,
+    52.370571
+   ],
+   "t": "bakery"
+  },
+  {
    "id": "node/4866475739",
    "name": "La Vie",
    "at": [
@@ -35940,6 +39810,24 @@
     52.372428
    ],
    "t": "famHoreca"
+  },
+  {
+   "id": "node/154798750",
+   "name": "Clayton Hotel Amsterdam American",
+   "at": [
+    4.88117,
+    52.363796
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/237912528",
+   "name": "Park Plaza Victoria Hotel",
+   "at": [
+    4.897677,
+    52.37728
+   ],
+   "t": "hotel"
   },
   {
    "id": "node/251127911",
@@ -36077,11 +39965,38 @@
    "t": "gallery"
   },
   {
+   "id": "node/497170755",
+   "name": "Huygens Place",
+   "at": [
+    4.875679,
+    52.362543
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/561326544",
    "name": "Renaissance Amsterdam Hotel",
    "at": [
     4.894709,
     52.377583
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/603367748",
+   "name": "The Hoxton",
+   "at": [
+    4.88739,
+    52.37181
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/614686062",
+   "name": "Rho Hotel",
+   "at": [
+    4.893979,
+    52.372226
    ],
    "t": "hotel"
   },
@@ -36149,6 +40064,15 @@
    "t": "cocktailBar"
   },
   {
+   "id": "node/1623897542",
+   "name": "Cooldown Cafe Rembrandtplein",
+   "at": [
+    4.897788,
+    52.366353
+   ],
+   "t": "cocktailBar"
+  },
+  {
    "id": "node/1741487897",
    "name": "Hotel Royal Taste",
    "at": [
@@ -36156,6 +40080,15 @@
     52.373513
    ],
    "t": "hotel"
+  },
+  {
+   "id": "node/1759917596",
+   "name": "De Trut",
+   "at": [
+    4.87213,
+    52.367749
+   ],
+   "t": "cocktailBar"
   },
   {
    "id": "node/1907019944",
@@ -36167,11 +40100,38 @@
    "t": "hotel"
   },
   {
+   "id": "node/1984268556",
+   "name": "Eden Hotel Amsterdam",
+   "at": [
+    4.89845,
+    52.366297
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/2084642639",
    "name": "Amigo Hotel",
    "at": [
     4.927734,
     52.356559
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/2138577019",
+   "name": "Jimmy Woo",
+   "at": [
+    4.882375,
+    52.364796
+   ],
+   "t": "cocktailBar"
+  },
+  {
+   "id": "node/2153025124",
+   "name": "NH Collection Amsterdam Flower Market",
+   "at": [
+    4.892926,
+    52.366438
    ],
    "t": "hotel"
   },
@@ -36221,6 +40181,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/2366101474",
+   "name": "Burro & Parmigiano",
+   "at": [
+    4.912158,
+    52.356855
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2411875399",
    "name": "Pluk Media BV",
    "at": [
@@ -36244,6 +40213,33 @@
    "at": [
     4.890678,
     52.356106
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/2506655306",
+   "name": "Sir Albert",
+   "at": [
+    4.887397,
+    52.354481
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/2506656653",
+   "name": "Roei- en Zeilvereniging \"De Amstel\"",
+   "at": [
+    4.885952,
+    52.349366
+   ],
+   "t": "fitness"
+  },
+  {
+   "id": "node/2521398160",
+   "name": "Isaak Makelaardij",
+   "at": [
+    4.938714,
+    52.3734
    ],
    "t": "famServices"
   },
@@ -36392,6 +40388,15 @@
    "t": "fitness"
   },
   {
+   "id": "node/2724102636",
+   "name": "Honorair Consulaat van Monaco",
+   "at": [
+    4.894309,
+    52.36766
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2724250256",
    "name": "Hotel V Nesplein",
    "at": [
@@ -36399,6 +40404,15 @@
     52.370936
    ],
    "t": "hotel"
+  },
+  {
+   "id": "node/2724250320",
+   "name": "NRC",
+   "at": [
+    4.893412,
+    52.371086
+   ],
+   "t": "famServices"
   },
   {
    "id": "node/2724284462",
@@ -36545,6 +40559,15 @@
    "t": "fitness"
   },
   {
+   "id": "node/2737864449",
+   "name": "Hotel Prinsenhof",
+   "at": [
+    4.899466,
+    52.361956
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/2737945682",
    "name": "CORE40 Centrum",
    "at": [
@@ -36570,6 +40593,15 @@
     52.370277
    ],
    "t": "fitness"
+  },
+  {
+   "id": "node/2742884750",
+   "name": "Quentin Zoo Hotel",
+   "at": [
+    4.911424,
+    52.366723
+   ],
+   "t": "hotel"
   },
   {
    "id": "node/2743194423",
@@ -36617,6 +40649,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/2809441348",
+   "name": "Basic-Fit",
+   "at": [
+    4.877177,
+    52.363065
+   ],
+   "t": "fitness"
+  },
+  {
    "id": "node/2809448155",
    "name": "Hotel NH Amsterdam Leidseplein",
    "at": [
@@ -36662,6 +40703,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/2816348373",
+   "name": "Mövenpick Hotel",
+   "at": [
+    4.914035,
+    52.377921
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/2816413083",
    "name": "Digicoins-Europe",
    "at": [
@@ -36703,6 +40753,15 @@
    "at": [
     4.885983,
     52.349542
+   ],
+   "t": "fitness"
+  },
+  {
+   "id": "node/2816903254",
+   "name": "Fūgetsudō Iaidō Dōjō",
+   "at": [
+    4.884605,
+    52.348142
    ],
    "t": "fitness"
   },
@@ -36842,6 +40901,33 @@
    "t": "hotel"
   },
   {
+   "id": "node/2826188540",
+   "name": "MVPeople Group",
+   "at": [
+    4.917777,
+    52.349568
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/2826197065",
+   "name": "Hotel Casa Amsterdam",
+   "at": [
+    4.918553,
+    52.350002
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/2826855611",
+   "name": "Boomerang Zorg",
+   "at": [
+    4.925001,
+    52.362984
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/2829431176",
    "name": "Tandartspraktijk Brinkman",
    "at": [
@@ -36878,6 +40964,42 @@
    "t": "famHoreca"
   },
   {
+   "id": "node/2885486302",
+   "name": "De Notenpret",
+   "at": [
+    4.854246,
+    52.354051
+   ],
+   "t": "nuts"
+  },
+  {
+   "id": "node/2925638901",
+   "name": "Sento",
+   "at": [
+    4.878475,
+    52.37813
+   ],
+   "t": "fitness"
+  },
+  {
+   "id": "node/2925674729",
+   "name": "Zeeburg Orthodontie",
+   "at": [
+    4.938755,
+    52.372653
+   ],
+   "t": "dentalClinic"
+  },
+  {
+   "id": "node/2946586825",
+   "name": "Hans Brinker",
+   "at": [
+    4.888169,
+    52.363618
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/3238439745",
    "name": "framelab",
    "at": [
@@ -36885,6 +41007,15 @@
     52.37901
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/3263519268",
+   "name": "TrainMore",
+   "at": [
+    4.93924,
+    52.364149
+   ],
+   "t": "fitness"
   },
   {
    "id": "node/3521438580",
@@ -36914,6 +41045,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/3808211130",
+   "name": "Glimworm IT",
+   "at": [
+    4.916048,
+    52.371752
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/3833995606",
    "name": "Inntel Hotels Amsterdam Centre",
    "at": [
@@ -36921,6 +41061,15 @@
     52.37617
    ],
    "t": "hotel"
+  },
+  {
+   "id": "node/3916745983",
+   "name": "Fysiotherapiepraktijk Schinkelkade",
+   "at": [
+    4.853952,
+    52.353863
+   ],
+   "t": "dentalClinic"
   },
   {
    "id": "node/4212536379",
@@ -36966,6 +41115,15 @@
     52.38366
    ],
    "t": "cocktailBar"
+  },
+  {
+   "id": "node/4453950322",
+   "name": "W",
+   "at": [
+    4.88931,
+    52.372676
+   ],
+   "t": "hotel"
   },
   {
    "id": "node/4500739326",
@@ -37031,6 +41189,24 @@
    "t": "gallery"
   },
   {
+   "id": "node/4886265953",
+   "name": "FD Mediagroep",
+   "at": [
+    4.917588,
+    52.348509
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/4897994926",
+   "name": "Hampshire Hotel Beethoven",
+   "at": [
+    4.877385,
+    52.348204
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/5263433506",
    "name": "Billy Com Communicatie Centrum",
    "at": [
@@ -37040,11 +41216,29 @@
    "t": "electronics"
   },
   {
+   "id": "node/5312471833",
+   "name": "Monet Garden Hotel",
+   "at": [
+    4.907272,
+    52.369923
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/5316455680",
    "name": "Banyan Studio",
    "at": [
     4.883044,
     52.363048
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/5484534429",
+   "name": "UvA JobService BV / HvA JobService BV",
+   "at": [
+    4.912044,
+    52.362212
    ],
    "t": "famServices"
   },
@@ -37103,6 +41297,15 @@
    "t": "fitness"
   },
   {
+   "id": "node/6225497983",
+   "name": "Elance Academy",
+   "at": [
+    4.870445,
+    52.363518
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/6410862085",
    "name": "CityCenter Bed and Breakfast",
    "at": [
@@ -37119,6 +41322,15 @@
     52.370423
    ],
    "t": "dentalClinic"
+  },
+  {
+   "id": "node/6488479765",
+   "name": "TrainMore",
+   "at": [
+    4.888289,
+    52.373126
+   ],
+   "t": "fitness"
   },
   {
    "id": "node/6488693367",
@@ -37175,6 +41387,15 @@
    "t": "eatery"
   },
   {
+   "id": "node/8528228747",
+   "name": "Olympic Hotel",
+   "at": [
+    4.853103,
+    52.341335
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/8711667098",
    "name": "Studio Yoga 191",
    "at": [
@@ -37189,6 +41410,15 @@
    "at": [
     4.866506,
     52.368267
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/8830150157",
+   "name": "Beat Research B.V",
+   "at": [
+    4.892603,
+    52.367693
    ],
    "t": "famServices"
   },
@@ -37209,6 +41439,15 @@
     52.346774
    ],
    "t": "takeaway"
+  },
+  {
+   "id": "node/9041202333",
+   "name": "Conscious Hotel Westerpark",
+   "at": [
+    4.875262,
+    52.386753
+   ],
+   "t": "hotel"
   },
   {
    "id": "node/9203393996",
@@ -37261,6 +41500,15 @@
    "at": [
     4.925503,
     52.345322
+   ],
+   "t": "hotel"
+  },
+  {
+   "id": "node/10599223205",
+   "name": "MAI Amsterdam",
+   "at": [
+    4.901534,
+    52.375476
    ],
    "t": "hotel"
   },
@@ -37400,6 +41648,69 @@
    "t": "hotel"
   },
   {
+   "id": "node/11138789656",
+   "name": "Kelkoo",
+   "at": [
+    4.886591,
+    52.363309
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/11138789657",
+   "name": "Catcher",
+   "at": [
+    4.886601,
+    52.363308
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/11138789658",
+   "name": "Peak Factory",
+   "at": [
+    4.886609,
+    52.363305
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/11138789659",
+   "name": "Triplinq",
+   "at": [
+    4.886568,
+    52.363331
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/11144492659",
+   "name": "Dierenkliniek Dockland",
+   "at": [
+    4.905501,
+    52.387274
+   ],
+   "t": "veterinary"
+  },
+  {
+   "id": "node/11182027670",
+   "name": "A'DAM VR Game Park",
+   "at": [
+    4.9027,
+    52.383702
+   ],
+   "t": "famHoreca"
+  },
+  {
+   "id": "node/11191674883",
+   "name": "The London Police x SUYE",
+   "at": [
+    4.880713,
+    52.380688
+   ],
+   "t": "gallery"
+  },
+  {
    "id": "node/11200811566",
    "name": "Lowrey Foley McClane (LFMC)",
    "at": [
@@ -37416,6 +41727,15 @@
     52.374537
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/11211110962",
+   "name": "Huisartsenpraktijk Westertoren",
+   "at": [
+    4.884967,
+    52.374775
+   ],
+   "t": "dentalClinic"
   },
   {
    "id": "node/11216254007",
@@ -37443,6 +41763,15 @@
     52.36554
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/11226734123",
+   "name": "De Hoektand",
+   "at": [
+    4.884834,
+    52.378987
+   ],
+   "t": "dentalClinic"
   },
   {
    "id": "node/11367990069",
@@ -37724,6 +42053,24 @@
    "t": "famHealth"
   },
   {
+   "id": "node/12079936071",
+   "name": "Tempo-Team",
+   "at": [
+    4.870404,
+    52.36131
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/12080300151",
+   "name": "Vipkids",
+   "at": [
+    4.873972,
+    52.384511
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/12080357817",
    "name": "Bo Hak",
    "at": [
@@ -37731,6 +42078,15 @@
     52.384534
    ],
    "t": "famServices"
+  },
+  {
+   "id": "node/12080407275",
+   "name": "atalmedial",
+   "at": [
+    4.8735,
+    52.384498
+   ],
+   "t": "dentalClinic"
   },
   {
    "id": "node/12080408793",
@@ -37787,6 +42143,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/12154931257",
+   "name": "Watt Nu",
+   "at": [
+    4.869044,
+    52.384546
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/12154945293",
    "name": "Studio Did That",
    "at": [
@@ -37801,6 +42166,15 @@
    "at": [
     4.869117,
     52.384562
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/12154981723",
+   "name": "GVB",
+   "at": [
+    4.869487,
+    52.384619
    ],
    "t": "famServices"
   },
@@ -37823,6 +42197,15 @@
    "t": "dentalClinic"
   },
   {
+   "id": "node/12437621732",
+   "name": "Staccato Films",
+   "at": [
+    4.931336,
+    52.378526
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/12579594500",
    "name": "Doka",
    "at": [
@@ -37841,6 +42224,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/12709746601",
+   "name": "Brouwer",
+   "at": [
+    4.929651,
+    52.36692
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/12713834692",
    "name": "Sumatra Huisartsenpraktijk",
    "at": [
@@ -37855,6 +42247,15 @@
    "at": [
     4.939979,
     52.359148
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/12714031612",
+   "name": "Kindercentrum Molukkertjes",
+   "at": [
+    4.93931,
+    52.362537
    ],
    "t": "famServices"
   },
@@ -37895,11 +42296,29 @@
    "t": "gallery"
   },
   {
+   "id": "node/12750160636",
+   "name": "Bob W.",
+   "at": [
+    4.928413,
+    52.354918
+   ],
+   "t": "hotel"
+  },
+  {
    "id": "node/12840406339",
    "name": "Asterweg Medisch Centrum",
    "at": [
     4.905103,
     52.389131
+   ],
+   "t": "dentalClinic"
+  },
+  {
+   "id": "node/12851409814",
+   "name": "Zeeburg Tandartsen",
+   "at": [
+    4.943446,
+    52.363991
    ],
    "t": "dentalClinic"
   },
@@ -37920,6 +42339,42 @@
     52.374875
    ],
    "t": "hotel"
+  },
+  {
+   "id": "node/13041526306",
+   "name": "Kneppers Schilders",
+   "at": [
+    4.921963,
+    52.383176
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/13041526307",
+   "name": "Kneppers Bouw",
+   "at": [
+    4.921945,
+    52.383226
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/13042903379",
+   "name": "Too Good To Go",
+   "at": [
+    4.907088,
+    52.377581
+   ],
+   "t": "famServices"
+  },
+  {
+   "id": "node/13042903380",
+   "name": "Digital Natives",
+   "at": [
+    4.907086,
+    52.377572
+   ],
+   "t": "famServices"
   },
   {
    "id": "node/13051368641",
@@ -38066,6 +42521,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/13907984502",
+   "name": "Tibaş Ventures",
+   "at": [
+    4.892529,
+    52.36659
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/13942069791",
    "name": "JAMstudio's",
    "at": [
@@ -38082,6 +42546,15 @@
     52.363367
    ],
    "t": "hotel"
+  },
+  {
+   "id": "node/14197528101",
+   "name": "We Are Queer - Amsterdam Oost",
+   "at": [
+    4.927683,
+    52.363246
+   ],
+   "t": "fitness"
   },
   {
    "id": "node/14197589801",
@@ -38138,6 +42611,15 @@
    "t": "famServices"
   },
   {
+   "id": "node/14270128694",
+   "name": "Heimans en Thijsse Stichting",
+   "at": [
+    4.908246,
+    52.367077
+   ],
+   "t": "famServices"
+  },
+  {
    "id": "node/14296804764",
    "name": "Glaszetters Amsterdam",
    "at": [
@@ -38163,6 +42645,15 @@
     52.362362
    ],
    "t": "brownBar"
+  },
+  {
+   "id": "node/14426743006",
+   "name": "PROW Capital",
+   "at": [
+    4.917177,
+    52.34516
+   ],
+   "t": "famServices"
   }
  ]
 }
