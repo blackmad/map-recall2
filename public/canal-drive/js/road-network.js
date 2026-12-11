@@ -816,6 +816,9 @@ class RoadNetwork {
         // Lost its place and not on screen before: nothing to draw, nothing to fade.
         if (!shown && (!fade || fade.alpha(lbl) <= 0)) continue;
         const at = angleOf(lbl);
+        // Pitched views: a name standing on end along a receding street is not drawn (labels/labelSteep.ts,
+        // feedback 7a59211a / f0231957); it fades out like a name that lost its room.
+        if (shown && placement && placement.steep && placement.steep(at.angle)) { shown = false; noHold = true; }
         // After the cheap screen tests: only a label that would otherwise draw pays for a sightline.
         // The text's two ends are tested as well as its middle: a name whose
         // end runs across a facade in front is hidden too (#122, Oosterdok).
