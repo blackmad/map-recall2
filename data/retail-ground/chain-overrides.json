@@ -8,7 +8,7 @@
   "letters": "#f4ab37"
  },
  "odido": {
-  "fascia": "#111111",
+  "fascia": "#45484c",
   "letters": "#ffffff"
  },
  "albert-heijn-to-go": {
@@ -37,7 +37,9 @@
   "fascia": "#ffffff"
  },
  "kpn": {
-  "fascia": "#ffffff"
+  "fascia": "#ffffff",
+  "letters": "#00b140",
+  "lettered": true
  },
  "rituals": {
   "fascia": "#1d1d1b"
@@ -55,7 +57,8 @@
   "letters": "#ffffff"
  },
  "burger-king": {
-  "fascia": "#502314"
+  "fascia": "#4a4e54",
+  "letters": "#ffffff"
  },
  "kfc": {
   "fascia": "#2b2b2b",
@@ -193,7 +196,9 @@
   "fascia": "#ffffff"
  },
  "beter-bed": {
-  "fascia": "#f39200"
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff",
+  "logoInk": "#ffffff"
  },
  "nespresso": {
   "fascia": "#111111",
@@ -248,5 +253,52 @@
  "praxis": {
   "fascia": "#3a3e42",
   "letters": "#f4c818"
+ },
+ "bbrood": {
+  "fascia": "#1d1d1b",
+  "letters": "#cc5a39"
+ },
+ "loetje": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff",
+  "frame": "#80564a",
+  "awning": "#6a605a"
+ },
+ "jysk": {
+  "fascia": "#034694",
+  "letters": "#ffffff",
+  "lettered": true
+ },
+ "leen-bakker": {
+  "fascia": "#d0007e",
+  "letters": "#ffffff",
+  "lettered": true
+ },
+ "coffee-company": {
+  "fascia": "#3b2e29",
+  "letters": "#ffffff",
+  "logoInk": "#ffffff"
+ },
+ "vanharen": {
+  "fascia": "#ffffff",
+  "letters": "#ffa915"
+ },
+ "amsterdam-cheese-company": {
+  "fascia": "#1d1d1b",
+  "letters": "#d8cfa0"
+ },
+ "primera": {
+  "fascia": "#1e3c96",
+  "letters": "#ffffff"
+ },
+ "cafecito": {
+  "fascia": "#5a645a",
+  "letters": "#ffffff",
+  "logoInk": "#ffffff"
+ },
+ "het-zwarte-fietsenplan": {
+  "fascia": "#ffffff",
+  "letters": "#1d1d1b",
+  "logoInk": "#1d1d1b"
  }
 }
