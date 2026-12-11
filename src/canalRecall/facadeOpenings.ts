@@ -24,6 +24,9 @@ export type Openings = {
   door: DoorOpening;
   /** Ribbon windows (one band across the bay): no per-window dressing. */
   ribbon?: boolean;
+  /** Lane C pass 3b (`?c19Windows=1`, look/c19Windows.ts): the generic c19 window design's head (its run's draw). The
+   *  white head dressings follow it instead of their own dice (facadeExtras.ts, facadeOrnaments.ts white-lintels). */
+  c19Head?: { head: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat'; keystone?: true };
 };
 
 // --- Bay looks (bayTextures.ts) --------------------------------------------------------

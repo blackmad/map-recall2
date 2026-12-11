@@ -480,5 +480,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     // `?wallRuns=1`: the run governed this wall (a pre-1945 family draw given a run). Post-war vocabularies, recipes and
     // kits never take a run's wall, so they keep their own tone too (byte-identical to the flag off).
     ...(family && run ? { wallRun: true as const } : {}),
+    // Lane C pass 3b: the pick is the corrected c19 set's own draw (c19GenericStyle), so its head dresses the extras.
+    ...(c19Generic && measuredStyle === null && !painted ? { c19Generic: true as const } : {}),
   };
 }

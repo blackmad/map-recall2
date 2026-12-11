@@ -396,10 +396,16 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
       float third = (px1 - px0) / 3.0;
       bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
-    } else if (muntin > 4.5) {
+    } else if (muntin > 4.5 && muntin < 5.5) {
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 5.5) {
+      // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
+      // mullion stopping at the toplight bar.
+      float tb = top - 0.27 * h;
+      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
+      bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
     }
     float glass = pane * (1.0 - bars);
     // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).

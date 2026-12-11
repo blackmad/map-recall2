@@ -494,6 +494,10 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     let chance = (assembly && comp.id === 'glass-balconies' || historicAssembly && comp.id === 'historic-balcony-stack') ? 1 : typeof localChance === 'number' ? localChance : chanceFor(comp.p, asStyle);
     if (comp.id === 'door-surround' && c.recipe?.period === 'c19' && c.recipe.trimDensity !== 'ornate') chance *= .85;
     if (comp.id === 'wall-anchors' && c.recipe && c.recipe.trimDensity !== 'ornate') chance *= .15;
+    // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's white heads follow its window design, not their own dice:
+    // a white lintel over a stone-flat head, a keystone in a keystoned brick arch, no hood over any design.
+    const c19Head = c.openings?.c19Head;
+    if (c19Head && (comp.id === 'stucco-hoods' || comp.id === 'white-lintels')) chance = comp.id === 'white-lintels' && (c19Head.head === 'stone-flat' || c19Head.keystone) ? 1 : 0;
     if (c.registerForce?.includes(comp.id)) chance = 1;
     if (roll >= chance) continue;
     const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id), contactBefore = sink.contactMark();

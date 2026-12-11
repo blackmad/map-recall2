@@ -43,7 +43,7 @@ export interface BayVariant {
   paleAccents?: boolean;
   openingOccupancy?: number;
   openingHeight?: number;
-  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions';
+  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window';
   facadeAssembly?: 'stacked-open-balcony' | 'stacked-iron-balcony' | 'french-balcony' | 'balcony-band';
   openingGroup?: 'canal-two' | 'canal-three' | 'canal-return';
   groundAssembly?: 'tall-side-entry' | 'tall-commercial';
@@ -278,6 +278,11 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     ctx.fillRect(x + w / 2 - mb / 2, v.mullionShare ? y : y + m, mb, v.mullionShare ? h : h - 2 * m);
   } else if (v.sash === 'transom') {
     ctx.fillRect(x + m, y + h * .29 - 2, w - 2 * m, 4);
+  } else if (v.sash === 't-window') {
+    // Lane C pass 3b: the T-window, an undivided toplight over two leaves; the mullion stops at the toplight bar (MUNTIN.tWindow).
+    const bar = 4, tb = y + h * .27;
+    ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
+    ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
   } else if (v.sash === 'mullions') {
     // Lane C pass 3: a wide ground window in four lights, three 3 px mullions at the quarters (MUNTIN.ribbon).
     for (let c = 1; c < 4; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 4 - 1.5, y + m, 3, h - 2 * m);

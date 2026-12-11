@@ -53,26 +53,27 @@ export function brickToneStrength(search?: string): number {
  */
 const BASE = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'masonry', openingOccupancy: 0.66, openingHeight: 0.69, sash: 'transom', trimDensity: 'restrained', lintel: 'none', frameCm: 9 } as const satisfies Preset;
 /*
- * Pass 3 (2026-12-11, the round-2 judge): every preset glazes as a toplight over one undivided light (`transom`, two
- * panes). The photographs' T-window (one toplight over two leaves) needs a mullion that stops at the toplight bar, which
- * the glass shader (look/windowSdf.ts MUNTIN) cannot draw yet; `paired-transom` runs the mullion through the toplight and
- * read as four panes. Heads: the hand-read 1860-1914 windows give brick arches (segmental 34, relieving 12, round 2) 55 %,
+ * Pass 3 (2026-12-11, the round-2 judge): no preset glazes as `paired-transom` (its mullion runs through the toplight and
+ * read as four panes). Pass 3b: the T-window (`t-window`, MUNTIN.tWindow: one undivided toplight over two leaves, the
+ * mullion stopping at the toplight bar) is 64 % of the 88 typed 1860-1914 bodies and a casement under a toplight 25 %;
+ * one sash per preset (the atlas cannot grow), so 5, 7 and 9 are T-windows (65 % of the default pool) and 6 and 8 a
+ * toplight over one light (35 %). Heads: the hand-read 1860-1914 windows give brick arches (segmental 34, relieving 12, round 2) 55 %,
  * plain (none 29, flat 11) 45 %, and a white stone head on 7 % (stone lintel 6 of 88); the white is a keystone on a
  * brick arch on 20 % (18 of 88). So no preset draws a white arched hood: index 7, which carries the pale-and-arched
  * trait, is a brick arch with a white keystone, and its white otherwise lives in the string course and the sill.
  */
 export const C19_CORRECTED: Readonly<Record<number, Preset>> = {
   // was: arched lintel, six-over-six. Now: a segmental brick relieving arch over the square head (Brederodestraat 21-33).
-  5: { ...BASE, head: 'brick-arch' },
+  5: { ...BASE, sash: 't-window', head: 'brick-arch' },
   // was: flat stone lintel, six-over-six. Now: a flat brick soldier course.
   6: { ...BASE, head: 'brick-flat' },
   // was: stepped pale blocks under an arched lintel. Pass 1 drew a white stone segmental hood; pass 3: the brick arch with
   // a white keystone (Brederodestraat 1-60, Kinkerstraat's arched side).
-  7: { ...BASE, head: 'brick-arch', keystone: true },
+  7: { ...BASE, sash: 't-window', head: 'brick-arch', keystone: true },
   // was: stepped pale blocks under a flat lintel, balanced. Now: a white flat lintel and light jamb blocks (Lennepkade 5-9).
   8: { ...BASE, proportions: 'balanced', openingHeight: 0.66, head: 'stone-flat', paleAccents: true },
   // was: dark frames, flat lintel, six-over-six. Now: dark sashes, a flat brick soldier course (Brederodestraat 25).
-  9: { ...BASE, frameTone: 'dark', head: 'brick-flat' },
+  9: { ...BASE, sash: 't-window', frameTone: 'dark', head: 'brick-flat' },
 };
 /**
  * The generic draw among the corrected presets when no trait is drawn, in the photographed head shares: brick arch 30 %,
@@ -128,6 +129,7 @@ export function panesOf(v: Pick<BayVariant, 'sash' | 'family'>): number {
   if (v.sash === 'transom') return 2;
   if (v.sash === 'plain') return 1;
   if (v.sash === 'mullions') return 4;
+  if (v.sash === 't-window') return 3;
   return v.family === 'punched' ? 4 : 12;
 }
 

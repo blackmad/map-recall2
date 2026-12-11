@@ -26,7 +26,7 @@ import { WINDOW_TABLE_MAX, WINDOW_TABLE_WIDTH } from './windowSdf.js';
 export { WINDOW_TABLE_MAX, WINDOW_TABLE_WIDTH };
 
 /** Muntin patterns, the painter's `sash` branches (windowAt). */
-export const MUNTIN = { none: 0, transom: 1, pairedTransom: 2, cross: 3, sixOverSix: 4, ribbon: 5 } as const;
+export const MUNTIN = { none: 0, transom: 1, pairedTransom: 2, cross: 3, sixOverSix: 4, ribbon: 5, tWindow: 6 } as const;
 export const SHAPE = { rect: 0, segmental: 1, arch: 2 } as const;
 
 /** One window in canvas pixels (y down from the cell's top), as `windowAt(p, x, y, w, h, v)` receives it. */
@@ -40,6 +40,7 @@ function muntinOf(v: BayVariant): number {
   if (v.sash === 'transom') return MUNTIN.transom;
   if (v.sash === 'plain') return MUNTIN.none;
   if (v.sash === 'mullions') return MUNTIN.ribbon;
+  if (v.sash === 't-window') return MUNTIN.tWindow;
   return v.family === 'punched' ? MUNTIN.cross : MUNTIN.sixOverSix;
 }
 

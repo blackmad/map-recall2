@@ -59,8 +59,8 @@ test('corrected presets: the measured size, frame and panes, and each keeps its 
     const geo = presetGeometry(v), was = traitsOf(off.BAY_STYLES.c19[Number(i)]);
     assert.ok(geo.occupancy >= 0.63 && geo.occupancy <= 0.68, `${i} occupancy ${geo.occupancy}`);
     assert.ok(geo.heightShare >= 0.64 && geo.heightShare <= 0.72, `${i} height ${geo.heightShare}`);
-    // Pass 3: a toplight over one light; the T-window's three wait on a MUNTIN code in the glass shader.
-    assert.equal(geo.panes, 2, `${i} panes`);
+    // Pass 3b: a T-window (three lights) or a toplight over one light (two); never the four of paired-transom.
+    assert.ok(v.sash === 't-window' ? geo.panes === 3 : geo.panes === 2, `${i} panes`);
     assert.equal(geo.frameCm, 9);
     // Traits as the painter shows them: white accents = a stone head or (pass 3) a white keystone in a brick arch;
     // arched = an arch head; dark frames; tall. No preset draws a white arched hood.
@@ -73,6 +73,9 @@ test('corrected presets: the measured size, frame and panes, and each keeps its 
     assert.ok(geo.surroundShare < presetGeometry(off.BAY_STYLES.c19[Number(i)]).surroundShare, `${i} surround`);
   }
   assert.ok(C19_DEFAULT_POOL.every(i => C19_CORRECTED[i]));
+  // The pool's T-window share is the typed bodies' 64 % (one sash per preset).
+  const t = C19_DEFAULT_POOL.filter(i => C19_CORRECTED[i].sash === 't-window').length / C19_DEFAULT_POOL.length;
+  assert.ok(Math.abs(t - 0.64) < 0.05, `T share ${t}`);
 });
 
 test('brickToneHex: identity at 0; at 1 each family lands on its own hue and chroma, lightness kept', async () => {
@@ -128,4 +131,11 @@ test('pass 3: on, every pand of a wall run draws one c19 preset; no run, each pa
   }
   assert.ok(runs.size > 1, 'runs still differ from one another');
   assert.ok(new Set(Array.from({ length: 12 }, (_, i) => style(`lone-pand-${i}`))).size > 1, 'no run: the pand draws');
+});
+
+test('pass 3b: the T-window maps to MUNTIN.tWindow; with both flags off no cell references it', async () => {
+  const { MUNTIN, canvasWindows } = await import('./windowTable.ts');
+  assert.equal(MUNTIN.tWindow, 6);
+  assert.ok(canvasWindows({ archetype: 'c19', kind: 'upper', ...C19_CORRECTED[5] }).windows.every(w => w.muntin === MUNTIN.tWindow));
+  for (const e of off.BAY_ENTRIES) for (const w of canvasWindows(off.bayVariant(e)).windows) assert.notEqual(w.muntin, MUNTIN.tWindow, `layer ${e.layer}`);
 });

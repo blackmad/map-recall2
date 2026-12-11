@@ -16,6 +16,7 @@
 import { DOOR_STEP, stoopDoorOn } from './stoopDoorStep.js';
 import { hash01, type ExtraContext, type ExtraSink, type WallComponent } from './facadeExtraCore.js';
 import { presetOpenings, type OpeningRow, type Openings } from './facadeOpenings.js';
+import { C19_HEAD } from './bayTextures.js';
 import type { FacadeStyle } from './genericFacades.js';
 import { pilasterHex } from './look/pilasterTone.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
@@ -1307,6 +1308,17 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   { id: 'white-lintels', styles: CANAL, p: { canal: 0.4, c19: 0.12 }, wide: true, group: 'window-head', build: (c, s, r) => {
     // A white flat arch over each window, with a keystone on the grander houses.
     const o = openingsOf(c); if (o.ribbon || c.recipe?.windowHead === 'segmental') return;
+    if (o.c19Head) {
+      // Lane C pass 3b: the painted head's own stone, proud (bayTextures c19Head): a flat lintel 18 cm high and 8 cm over
+      // each jamb, or the keystone at the crown of the brick arch (rise 0.12 w, ring 0.11 w, key 0.09 w wide).
+      const n = storeysThatFit(c, s, 4, 5), H = C19_HEAD;
+      for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
+        const ww = 2 * w.hw;
+        if (o.c19Head.head === 'stone-flat') s.strip(c.f, w.x - w.hw - H.stoneFlatOver / 100, w.x + w.hw + H.stoneFlatOver / 100, 0.04, w.z1, w.z1 + H.stoneFlatH / 100, WHITE);
+        else if (o.c19Head.keystone && o.c19Head.head.endsWith('arch')) s.strip(c.f, w.x - ww * H.keyW / 2, w.x + ww * H.keyW / 2, 0.05, w.z1 + ww * H.archRise - 0.02, w.z1 + ww * (H.archRise + H.archRing) + 0.03, WHITE);
+      }
+      return;
+    }
     const restrained = !!c.recipe && c.recipe.trimDensity !== 'ornate';
     const key = !restrained && r < 0.55, n = storeysThatFit(c, s, key ? 8 : 4, 5);
     for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {

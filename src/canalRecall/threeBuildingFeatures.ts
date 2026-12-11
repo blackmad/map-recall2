@@ -29,6 +29,7 @@ import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDr
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { paletteFor } from './bayTextures.js';
+import { C19_CORRECTED } from './look/c19Windows.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
 import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, hexToRgb, roofTone, type BuildingLook } from './look/palette.js';
@@ -315,6 +316,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
+  // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
+  const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
+  if (c19Design?.head) building.openings = { ...building.openings, c19Head: { head: c19Design.head, ...(c19Design.keystone ? { keystone: true as const } : {}) } };
   plain = bay.plain; roofBase = BAY_LAYER_COUNT; layout = bay.layout; building.plainLayer = bay.plain;
   quietGround = bay.quietGround ?? bayLayer(bay.archetype, bay.style, 'ground');
   if ((FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) && p.facadeStyle !== bay.layout) building.period = p.facadeStyle as FacadeStyle;
