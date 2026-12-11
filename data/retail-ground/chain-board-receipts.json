@@ -526,7 +526,8 @@
   },
   "new": {
    "fascia": "#034694",
-   "letters": "#ffffff"
+   "letters": "#ffffff",
+   "lettered": true
   },
   "branches": [
    {
@@ -544,7 +545,7 @@
    }
   ],
   "note": "Klaprozenweg (2022): the blue JYSK box as the whole sign; the only branch the cut found (Van Bleiswijkstraat's cut shows the neighbouring Leen Bakker). The blue logo box now sits on a blue board, so the sign reads as one blue band.",
-  "decision": "The balanced read #4a5a8d snaps to the logo's plate blue #034694 (dE 20.2): Jysk's board is its logo's blue box with white JYSK, so the logo now blends into the board.",
+  "decision": "The balanced read #4a5a8d snaps to the logo's plate blue #034694 (dE 20.2): Jysk's board is its logo's blue box with white JYSK, so the logo now blends into the board. Lettered (logo dropped): the logo's bird is as tall as its plate, so on a board the JYSK letters drew at about 40 % of the board height; the branch's sign is big white JYSK on that blue.",
   "wb": {
    "board": [
     {
@@ -960,7 +961,7 @@
   },
   "new": {
    "fascia": "#ffffff",
-   "letters": "#fcad1e"
+   "letters": "#ffa915"
   },
   "branches": [
    {
@@ -1005,7 +1006,7 @@
    }
   ],
   "note": "Nieuwendijk: a white board with orange 'vanHaren' letters; Kinkerstraat the same orange letters on a grey concrete band (Kalverstraat 122's cut found H&M Home).",
-  "decision": "Nieuwendijk balances to white (snap #ffffff, dE 17.4). Letters: median of the most saturated 5 % of the letter box, the lit orange cores, #fcad1e (the previous #f2a22d was the 25 % median, dulled by the board).",
+  "decision": "Nieuwendijk balances to white (snap #ffffff, dE 17.4). Letters: median of the most saturated 1 % of the letter box, the orange cores, #ffa915 (the previous #f2a22d was the 25 % median, dulled by the board).",
   "wb": {
    "board": [
     {
@@ -1448,7 +1449,7 @@
    }
   ],
   "note": "Settled: Beethovenstraat, Prins Hendrikkade, Eerste Constantijn Huygensstraat and Ferdinand Bolstraat (2025) all letter dark capitals on a white or cream fascia over a white pui (the readers saw the same on three). The gallery's black came from one panorama. The game drew it as a plain bike shop (dark board), not as the chain: now an own-front chain in its colours. The pui is white on all four: the frame takes the fascia's white.",
-  "decision": "Two board reads balance to white (snap #ffffff); the third is a white band in shade. Letters and logo ink sign black (the shop's own name; the saturated-quarter letter read #697e83 is shade). Frame a white #e8e8e4.",
+  "decision": "Two board reads balance to white (snap #ffffff); the third is a white band in shade. Letters and logo ink sign black (the shop's own name; the saturated-quarter letter read #697e83 is shade). The shopfront frame stays the chain default dark (the photos show a dark pui under the white band).",
   "wb": {
    "board": [
     {

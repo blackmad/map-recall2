@@ -266,7 +266,8 @@
  },
  "jysk": {
   "fascia": "#034694",
-  "letters": "#ffffff"
+  "letters": "#ffffff",
+  "lettered": true
  },
  "leen-bakker": {
   "fascia": "#d0007e",
@@ -280,7 +281,7 @@
  },
  "vanharen": {
   "fascia": "#ffffff",
-  "letters": "#fcad1e"
+  "letters": "#ffa915"
  },
  "amsterdam-cheese-company": {
   "fascia": "#1d1d1b",
@@ -298,7 +299,6 @@
  "het-zwarte-fietsenplan": {
   "fascia": "#ffffff",
   "letters": "#1d1d1b",
-  "logoInk": "#1d1d1b",
-  "frame": "#e8e8e4"
+  "logoInk": "#1d1d1b"
  }
 }
