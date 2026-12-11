@@ -139,3 +139,83 @@ export function steppedRun<E extends RunEdge>(best: E, ring: readonly E[]): Step
     parts: taken.map(e => ({ e, t0: t(e.x0, e.y0) - t0, t1: t(e.x1, e.y1) - t0, backM: out - off(e) })).sort((p, q) => p.t0 - q.t0),
   };
 }
+
+/**
+ * Lane shops-ride-review-20261211 (`?shopGroundWall=0`, SHOP_GROUND_WALL=0 in Node: off): a shopfront needs its ground
+ * storey open. A `front: 'nearest'` POI (no mapped street wall within FRONT_SNAP_M at build time: every pand on the
+ * Kalverstraat and the Leidsestraat, which the build's street set lacks) took the nearest of the pand's exposed walls,
+ * and a wall counts as exposed unless a neighbour stands as tall as the whole of it. A BAG address point sits deep in a
+ * narrow house, nearer its long party wall than its 4-8 m front, so the front went on the party wall over a lower
+ * neighbour's roof, where no rider sees it: 10 of the lane's 24 ride pairs (Albert Heijn Leidsestraat 106, FEBO 94,
+ * Lush 14, Bart Kalverstraat 197, ...) drew the house's own painted ground cell in its place. With the rule on, a wall
+ * with a neighbour against its ground storey (`groundShut`) carries no front; when every candidate is shut the list is
+ * kept as it was, so no shop is lost. Pure: the mesher passes its party-wall test (threeBuildingMesh shared walls).
+ */
+export const SHOP_GROUND_WALL_DEFAULT = true;
+export function shopGroundWallEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]shopGroundWall=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? SHOP_GROUND_WALL_DEFAULT : v === '1';
+}
+let groundWallCached: boolean | undefined;
+/** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopGroundWall`. */
+export function shopGroundWallOn(): boolean {
+  const g = globalThis as { __canalRecallShopGroundWall?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShopGroundWall === 'boolean') return g.__canalRecallShopGroundWall;
+  return (groundWallCached ??= shopGroundWallEnabled(g.location?.search ?? null, g.process?.env?.SHOP_GROUND_WALL ?? null));
+}
+/** A neighbour shuts a wall's ground storey when it stands on (within baseM of) the wall's foot and rises at least
+ *  topM over it (m): a lower neighbour still covers the shop's ground storey. */
+export const GROUND_SHUT = { baseM: 0.6, topM: 2.5 } as const;
+/** From a neighbour's base and top on a shared wall, whether it shuts the ground storey of a wall standing at `base`. */
+export function shutsGround(neighbour: { base: number; top: number }, base: number): boolean {
+  return neighbour.base <= base + GROUND_SHUT.baseM && neighbour.top >= base + GROUND_SHUT.topM;
+}
+/** A `nearest` POI still takes a street wall the mesher found within this of its point (m): the build's FRONT_SNAP_M
+ *  plus the slack between the build's street set and the mesher's (a BAG point 1-3 m inside a 5 m front). */
+export const NEAREST_STREET_M = FRONT_SNAP_M + 2;
+/**
+ * The walls a retail front may go on: the street walls (unless the POI is `nearest`), else the exposed walls, else every
+ * wall, as the mesher always chose. With the rule on: a `nearest` POI takes the street walls when one lies within
+ * NEAREST_STREET_M of its point (`distM`; the build marks Kalverstraat and Leidsestraat shops `nearest` because its
+ * street set lacks those streets, while the mesher's has them: Bart Kalverstraat 197's 5.7 m front is a street wall
+ * 1.0 m from its point, its 20.8 m party wall 0.4 m), and each list loses the walls whose ground storey a neighbour
+ * shuts (`groundShut`), a list that would empty kept whole.
+ */
+export function retailFrontCandidates<E>(lists: { street: readonly E[]; exposed: readonly E[]; edges: readonly E[] }, nearest: boolean, groundShut: (e: E) => boolean, distM: (e: E) => number, on: boolean = shopGroundWallOn()): readonly E[] {
+  if (!on) return lists.street.length && !nearest ? lists.street : lists.exposed.length ? lists.exposed : lists.edges;
+  const open = (list: readonly E[]) => { const o = list.filter(e => !groundShut(e)); return o.length ? o : list; };
+  if (lists.street.length && (!nearest || lists.street.some(e => distM(e) <= NEAREST_STREET_M))) return open(lists.street);
+  return lists.exposed.length ? open(lists.exposed) : lists.edges;
+}
+/** A POI's distance (m) from a mesher wall in chunk-local metres (east, north of `origin`), on the mesher's own
+ *  degree scale (threeBuildingMesh M_PER_DEG_LAT, mPerDegLng). */
+export function retailPointDistM(at: readonly [number, number], e: { x0: number; y0: number; x1: number; y1: number }, origin: { lng: number; lat: number }): number {
+  const x = (at[0] - origin.lng) * 111_320 * Math.cos(origin.lat * Math.PI / 180), y = (at[1] - origin.lat) * 110_540;
+  return segDist(e.x0, e.y0, e.x1, e.y1, x, y);
+}
+
+/** Lane shop-host-fit (`?shopHost=1`): a corner shop's second street run must meet the first within joinM of its end
+ *  (m; 2 m spans the chamfered corner of Jan Pieter Heijestraat 156137, 1.4 m), turn by at least minTurnDeg and be at
+ *  least minM long. */
+export const CORNER = { joinM: 2, minTurnDeg: 45, minM: 2.5 } as const;
+/**
+ * The street wall a corner shop wraps onto (David's note 1965242d, "need to let retail wrap around corners"): among the
+ * candidate street walls not in the front's own run, the one whose stepped run starts or ends at an end of the front's
+ * run and turns the corner. Null when the pand meets one street only.
+ */
+export function cornerWall<E extends RunEdge>(run: SteppedRun<E>, candidates: readonly E[], ring: readonly E[]): E | null {
+  const own = new Set(run.parts.map(p => p.e));
+  const ends: Array<[number, number]> = [[run.x0, run.y0], [run.x0 + run.ux * run.len, run.y0 + run.uy * run.len]];
+  const cos = Math.cos(CORNER.minTurnDeg * Math.PI / 180);
+  let best: { e: E; len: number } | null = null;
+  for (const c of candidates) {
+    if (own.has(c) || c.len < 0.5) continue;
+    const r = steppedRun(c, ring);
+    if (r.len < CORNER.minM || r.nx * run.nx + r.ny * run.ny > cos) continue;
+    const rEnds: Array<[number, number]> = [[r.x0, r.y0], [r.x0 + r.ux * r.len, r.y0 + r.uy * r.len]];
+    if (!ends.some(([x, y]) => rEnds.some(([u, v]) => Math.hypot(x - u, y - v) <= CORNER.joinM))) continue;
+    if (!best || r.len > best.len) best = { e: c, len: r.len };
+  }
+  return best?.e ?? null;
+}
