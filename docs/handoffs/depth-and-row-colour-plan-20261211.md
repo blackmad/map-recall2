@@ -25,6 +25,20 @@ complaint on Nassaukade (`look/measuredWalls.ts`, `?walls=measured`) and was nev
 Outcome wanted: at the pinned Brederodestraat poses the frame has the photo's tonal pattern (runs of one
 brick, dark or mirroring windows, shade in every crease) with no frame-time cost and no darker city.
 
+## Correction, 2026-12-11 (after the audit lane's hand-back)
+
+Two figures above are wrong for `main`. "42 % of its 64 houses something other than red or brown brick"
+and "17.9 % grey render" were read from a checkout 479 commits behind `main`. `wall-families.json` was
+re-weighted on 2026-12-07 (1051c340ca): the ring's paint and render shares are now about 7–10 %. The
+draw is still per pand, so neighbours in one building campaign still differ; Lane A reports the figures
+it measures on `main`.
+
+The audit (`docs/reports/wall-family-audit-20261211.md`, lane/wall-audit-20261211 e4b83b669d) read 26
+house fronts among the 869 measured pands: "grey render" was right 7 of 13 times, "dark paint" 1 of 4,
+"light paint" 0 of 4 (shaded brick and bright trim). Track A item 3 therefore changes: a run is painted
+or rendered only when at least two of its measured members agree; a single measured painted reading
+takes the run's brick. This is a judgement on a small sample and the two thresholds are named constants.
+
 ## Step 0: pin the pose and measure (first, small)
 
 - Named regression poses `brederode-25-wsw` (52.36180, 4.86645, heading 254°) and `brederode-67-wsw`
