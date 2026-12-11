@@ -13,28 +13,40 @@ type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
 
 type FlagGlobals = { __canalRecallC19Windows?: boolean; __canalRecallBrickTone?: number; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
-/** `?c19Windows=1` (globalThis `__canalRecallC19Windows`, env C19_WINDOWS=1): the corrected generic 1860-1914 set. Default off. */
+/**
+ * Pass 4 (2026-12-11, the coordinator's call on David's "use your best judgment for tone and windows", from the blind
+ * reads): the corrected c19 set and the brick tone at full strength are the default. `?c19Windows=0` / `?brickTone=0`
+ * (page global `__canalRecallC19Windows = false` / `__canalRecallBrickTone = 0`, env C19_WINDOWS=0 / BRICK_TONE=0)
+ * restore the earlier draw exactly. Order: the page query, then the global, then the env, then the default.
+ */
+// HELD (pass 4): the flip waits on the coordinator. Described (HouseSpec) and some kit pands share the repainted cells
+// (c19 presets 5-9, modern 0-3), so their fronts change too. Flip: true and 1.
+export const C19_WINDOWS_DEFAULT: boolean = false;
+export const BRICK_TONE_DEFAULT: number = 0;
+
+/** `?c19Windows=0|1`, else globalThis `__canalRecallC19Windows`, else env C19_WINDOWS, else C19_WINDOWS_DEFAULT. */
 export function c19WindowsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals;
-    if (search === undefined && typeof g.__canalRecallC19Windows === 'boolean') return g.__canalRecallC19Windows;
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get('c19Windows'); if (v !== null) return v === '1'; }
-    return g.process?.env?.C19_WINDOWS === '1';
-  } catch { return false; }
+    if (q) { const v = new URLSearchParams(q).get('c19Windows'); if (v !== null && v !== '') return v !== '0'; }
+    if (search === undefined && typeof g.__canalRecallC19Windows === 'boolean') return g.__canalRecallC19Windows;
+    const e = search === undefined ? g.process?.env?.C19_WINDOWS : undefined;
+    return e === undefined || e === '' ? C19_WINDOWS_DEFAULT : e !== '0';
+  } catch { return C19_WINDOWS_DEFAULT; }
 }
 
-/** `?brickTone=<0..1>` (globalThis `__canalRecallBrickTone`, env BRICK_TONE): the brick-tone correction's strength. Default 0. */
+/** `?brickTone=<0..1>`, else globalThis `__canalRecallBrickTone`, else env BRICK_TONE, else BRICK_TONE_DEFAULT. */
 export function brickToneStrength(search?: string): number {
   const clamp = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
   try {
     const g = globalThis as FlagGlobals;
-    if (search === undefined && typeof g.__canalRecallBrickTone === 'number') return clamp(g.__canalRecallBrickTone);
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get('brickTone'); if (v !== null) return clamp(Number(v)); }
-    const e = g.process?.env?.BRICK_TONE;
-    return e !== undefined ? clamp(Number(e)) : 0;
-  } catch { return 0; }
+    if (q) { const v = new URLSearchParams(q).get('brickTone'); if (v !== null && v !== '') return clamp(Number(v)); }
+    if (search === undefined && typeof g.__canalRecallBrickTone === 'number') return clamp(g.__canalRecallBrickTone);
+    const e = search === undefined ? g.process?.env?.BRICK_TONE : undefined;
+    return e === undefined || e === '' ? BRICK_TONE_DEFAULT : clamp(Number(e));
+  } catch { return BRICK_TONE_DEFAULT; }
 }
 
 /**
@@ -80,6 +92,12 @@ export const C19_CORRECTED: Readonly<Record<number, Preset>> = {
  * brick arch with a white keystone 25 % (arched 55 %), brick flat 25 %, stone flat with blocks 10 %, dark frames 10 %
  * (plain 45 %). A trait draw that leaves several presets tied draws among them in these weights (c19GenericStyle).
  */
+/**
+ * Pass 4: of the 48 arched heads among the 88 hand-read 1860-1914 windows, 18 carry a white keystone (0.375). A trait
+ * draw that lands on the keystoned arch (7, the pale-and-arched preset) keeps it at this share per run, else takes the
+ * plain brick arch (5): Brederodestraat 25's buurt (EU01, pale 0.73, arch 0.85) put a keystone on nearly every run.
+ */
+export const C19_KEYSTONE_OF_ARCH = 18 / 48;
 export const C19_DEFAULT_POOL: readonly number[] = [5, 5, 5, 5, 5, 5, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 8, 8, 9, 9];
 
 /**

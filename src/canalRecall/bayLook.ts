@@ -21,7 +21,7 @@ import { buurtKitEnabled } from './buurtGenerator/kitFlag.js';
 import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
-import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn } from './look/c19Windows.js';
+import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, C19_KEYSTONE_OF_ARCH, brickToneHex, brickToneStrength, c19WindowsOn } from './look/c19Windows.js';
 import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
 /**
@@ -323,7 +323,10 @@ export function c19GenericStyle(id: string, traits: ProfileTraits | null): numbe
       + (traits.tall === null ? 0 : t.tall === traits.tall ? 8 : 0) + (traits.arch === null ? 0 : t.arch === traits.arch ? 6 : 0);
   };
   const best = Math.max(...C19_DEFAULT_POOL.map(score)), ties = C19_DEFAULT_POOL.filter(i => score(i) === best);
-  return ties[(h >>> 4) % ties.length];
+  const pick = ties[(h >>> 4) % ties.length];
+  // Pass 4: a buurt's pale-and-arched opinion chooses the arch; the keystone is drawn at its own read share of arched
+  // windows (C19_KEYSTONE_OF_ARCH), else the plain brick arch, so a pale buurt is not keystoned on every run.
+  return pick === 7 && unitDraw(id, 'keystone') >= C19_KEYSTONE_OF_ARCH ? 5 : pick;
 }
 
 /** The presets that best match a profiled building's drawn traits (white accents, dark frames, arched heads, tall sashes). */

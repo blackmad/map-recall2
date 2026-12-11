@@ -17,15 +17,19 @@ import READINGS from './modern-frame-readings.json' with { type: 'json' };
 type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
 type FlagGlobals = { __canalRecallModernWindows?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
-/** `?modernWindows=1` (globalThis `__canalRecallModernWindows`, env MODERN_WINDOWS=1). Default off. */
+/** Pass 4 (2026-12-11): on by default; `?modernWindows=0` (global `__canalRecallModernWindows = false`, env
+ *  MODERN_WINDOWS=0) restores the earlier draw exactly. Order: the page query, the global, the env, the default. */
+// HELD (pass 4), see look/c19Windows.ts C19_WINDOWS_DEFAULT. Flip: true.
+export const MODERN_WINDOWS_DEFAULT: boolean = false;
 export function modernWindowsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals;
-    if (search === undefined && typeof g.__canalRecallModernWindows === 'boolean') return g.__canalRecallModernWindows;
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get('modernWindows'); if (v !== null) return v === '1'; }
-    return g.process?.env?.MODERN_WINDOWS === '1';
-  } catch { return false; }
+    if (q) { const v = new URLSearchParams(q).get('modernWindows'); if (v !== null && v !== '') return v !== '0'; }
+    if (search === undefined && typeof g.__canalRecallModernWindows === 'boolean') return g.__canalRecallModernWindows;
+    const e = search === undefined ? g.process?.env?.MODERN_WINDOWS : undefined;
+    return e === undefined || e === '' ? MODERN_WINDOWS_DEFAULT : e !== '0';
+  } catch { return MODERN_WINDOWS_DEFAULT; }
 }
 
 /** The photographed dark frame: the 1981 Dapperbuurt renewal block's grey-blue (pass2/panos/p1981-dapper). */

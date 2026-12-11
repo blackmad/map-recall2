@@ -1,17 +1,21 @@
 // Lane C pass 2 (2026-12-11): the corrected post-1945 window set, `?modernWindows=1`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './modernWindows.ts';
+import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn, MODERN_WINDOWS_DEFAULT } from './modernWindows.ts';
 import READINGS from './modern-frame-readings.json' with { type: 'json' };
 import { presetGeometry } from './c19Windows.ts';
 import { MUNTIN, canvasWindows } from './windowTable.ts';
 import { bayVariantOpenings } from '../facadeOpenings.ts';
-import * as off from '../bayLook.ts';
+// Pass 4: the three flags are on by default. `off` is bayLook evaluated with all three set to 0 (the earlier draw).
+const g0 = globalThis as Record<string, unknown>;
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+const offUrl = '../bayLook.ts?off';
+const off = await import(offUrl) as typeof import('../bayLook.ts');
 
 const g = globalThis as { __canalRecallModernWindows?: boolean };
 
-test('flag defaults off and reads the URL', () => {
-  assert.equal(modernWindowsOn(''), false);
+test('flag takes its named default (pass 4) and reads the URL; zero restores the earlier draw', () => {
+  assert.equal(modernWindowsOn(''), MODERN_WINDOWS_DEFAULT);
   assert.equal(modernWindowsOn('?modernWindows=1'), true);
   assert.equal(modernWindowsOn('?modernWindows=0'), false);
 });
@@ -27,7 +31,7 @@ test('on: same layer and modern cell count; only presets 0-3 change; picks uncha
   g.__canalRecallModernWindows = true;
   const onUrl = '../bayLook.ts?modernOn';
   const on = await import(onUrl) as typeof off;
-  delete g.__canalRecallModernWindows;
+  g.__canalRecallModernWindows = false;
   assert.equal(on.BAY_LAYER_COUNT, off.BAY_LAYER_COUNT);
   const n = (m: typeof off) => m.BAY_ENTRIES.filter(e => e.archetype === 'modern').length;
   assert.equal(n(on), n(off));
