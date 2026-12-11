@@ -1,0 +1,381 @@
+{
+ "schemaVersion": 1,
+ "id": "wg-pesthuislaan-2-88",
+ "pand": "0363100012138947",
+ "brief": "scripts/landmarks/wg-pesthuislaan-2-88-brief.md",
+ "signature": [
+  "cream-courses",
+  "keystoned-sashes",
+  "white-attic",
+  "curtain-wall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-247",
+   "bearing": 247,
+   "lengthM": 32.8,
+   "centre": [
+    4.8697415,
+    52.3630575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00187",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "curtain-wall",
+     "kind": "window-shape",
+     "where": "the glazed block: white-framed curtain walls with timber spandrels, curved at the end",
+     "approxSizeM": [
+      32,
+      13
+     ],
+     "plan": "simplified",
+     "how": "curtain zone: 1.45 m lights on 1.6 m, rows of 2.9 m between timber spandrels; the curve is the 3DBAG facets",
+     "seenIn": "recording_2025"
+    }
+   ]
+  },
+  {
+   "tag": "w02-247",
+   "bearing": 247,
+   "lengthM": 30.6,
+   "centre": [
+    4.869511,
+    52.3633875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00195",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-67",
+   "bearing": 67,
+   "lengthM": 23.1,
+   "centre": [
+    4.869953,
+    52.3631395
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003552",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-67",
+   "bearing": 67,
+   "lengthM": 23,
+   "centre": [
+    4.86975,
+    52.36343
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003545",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-courses",
+     "kind": "other",
+     "where": "cream courses at every sill and head line",
+     "approxSizeM": [
+      23,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "pavCourses, 5 cm proud, broken round the windows",
+     "seenIn": "TMX7316010203-002060"
+    },
+    {
+     "id": "keystoned-sashes",
+     "kind": "window-shape",
+     "where": "segmental-headed sashes with white keystoned arches, two storeys; wide flat-headed windows above",
+     "approxSizeM": [
+      1.45,
+      3.3
+     ],
+     "plan": "simplified",
+     "how": "pavWins segmental heads; the white voussoirs are not separate pieces",
+     "seenIn": "TMX7316010203-002060"
+    },
+    {
+     "id": "white-attic",
+     "kind": "other",
+     "where": "white cornice and the white rendered attic storey with its window band",
+     "approxSizeM": [
+      23,
+      2.5
+     ],
+     "plan": "simplified",
+     "how": "cornice band 14.4-14.7 m 0.3 m proud; attic walls white with a window row",
+     "seenIn": "TMX7316010203-002060"
+    }
+   ]
+  },
+  {
+   "tag": "w05-337",
+   "bearing": 337,
+   "lengthM": 9.5,
+   "centre": [
+    4.869426,
+    52.363578
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00212",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-337",
+   "bearing": 337,
+   "lengthM": 9,
+   "centre": [
+    4.869575,
+    52.363577
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00214",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-65",
+   "bearing": 65,
+   "lengthM": 8.1,
+   "centre": [
+    4.8698695,
+    52.363309
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003548",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-157",
+   "bearing": 157,
+   "lengthM": 8,
+   "centre": [
+    4.8698885,
+    52.3629325
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003566",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-250",
+   "bearing": 250,
+   "lengthM": 6.9,
+   "centre": [
+    4.8696715,
+    52.363246
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00191",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-248",
+   "bearing": 248,
+   "lengthM": 6.6,
+   "centre": [
+    4.8693805,
+    52.3635335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00198",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-67",
+   "bearing": 67,
+   "lengthM": 6,
+   "centre": [
+    4.8700655,
+    52.3629785
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003556",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-158",
+   "bearing": 158,
+   "lengthM": 5.7,
+   "centre": [
+    4.8700345,
+    52.3629185
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003568",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-lettering",
+     "kind": "lettering",
+     "where": "lettering on the tower top",
+     "approxSizeM": [
+      3,
+      0.4
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.4 m letters on a courtyard tower, unreadable at ride distance"
+     },
+     "seenIn": "TMX7316010203-002060"
+    }
+   ]
+  },
+  {
+   "tag": "w13-157",
+   "bearing": 157,
+   "lengthM": 5,
+   "centre": [
+    4.8700815,
+    52.363012
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003569",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-337",
+   "bearing": 337,
+   "lengthM": 5,
+   "centre": [
+    4.8700525,
+    52.363053
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003550",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-157",
+   "bearing": 157,
+   "lengthM": 5,
+   "centre": [
+    4.8697165,
+    52.363534
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003546",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-67",
+   "bearing": 67,
+   "lengthM": 5,
+   "centre": [
+    4.8701005,
+    52.3630415
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003555",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-67",
+   "bearing": 67,
+   "lengthM": 5,
+   "centre": [
+    4.8697355,
+    52.3635635
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003542",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-336",
+   "bearing": 336,
+   "lengthM": 4.9,
+   "centre": [
+    4.869688,
+    52.363575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00216",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-67",
+   "bearing": 67,
+   "lengthM": 4.1,
+   "centre": [
+    4.869502,
+    52.363578
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002788_pano_0000_000090",
+   "capturedAt": "2022-09-02",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-338",
+   "bearing": 338,
+   "lengthM": 4.1,
+   "centre": [
+    4.8696745,
+    52.3632
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00194",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w21-158",
+   "bearing": 158,
+   "lengthM": 4.1,
+   "centre": [
+    4.8696265,
+    52.363268
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-03-10_00188",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -92,8 +92,11 @@ export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
 import { groundFloorFor } from './groundFloor/extract.js';
 import { shopAnchorsFor, shopRunOn } from './shopRun.js';
 import { retailFsqOn } from './retailFsq.js';
+import { retiredLabel, shopStaleAllows, shopStaleOn } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
+import { shopHostOn } from './groundFloor/synth.js';
+import { refinedTemplate } from './shopKinds2.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 let extract: ShopfrontExtract | null = null;
@@ -109,18 +112,40 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   /** Lane r25-d (shopSpan.ts): each member of a business over several buildings -> the whole run [lng0, lat0, lng1, lat1];
    *  the members whose row the span added (`?shopSpan=0` ignores both); the fill's rows (`?shopFill=0` ignores them). */
   spans?: Record<string, [number, number, number, number]>; spanAdded?: string[]; fill?: string[];
+  /** Lane shop-interiors-20261211: refined templates (shopKinds2.ts), drawn only with `?shopKinds2=1`. */
+  refine?: Record<string, string>;
   /** Lane r25-h (spanDoors.ts): a span member's street door bay on the span line [lng0, lat0, lng1, lat1, leaf hex?]
    *  (`?spanDoors=0` ignores it); the span's one ground storey (m) and one board "#board/#letters[/#frame]"
    *  (`?spanEven=0` ignores both). */
-  spanDoors?: Record<string, [number, number, number, number] | [number, number, number, number, string]>; spanGround?: Record<string, number>; spanBoards?: Record<string, string> };
-let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set();
+  spanDoors?: Record<string, [number, number, number, number] | [number, number, number, number, string]>; spanGround?: Record<string, number>; spanBoards?: Record<string, string>;
+  /** Lane shop-tenant-data (retailStaleness.ts): a row scored stale -> the business a dated source now puts at its
+   *  address, [template name, lng, lat, word, nearest?] (`?shopStale=1` draws it; off, the row is as staged). */
+  stale?: Record<string, [string, number, number, string, (0 | 1)?]>;
+  /** The default-on tier of `stale` (retailStaleness.ts sureSuccessor): drawn by default; the rest only with `?shopStale=all`. */
+  staleSure?: string[];
+  /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn with `?shopHost=1` only): a pand
+   *  holding several businesses -> one unit each, [template index, lng0, lat0, lng1, lat1, word] on its street wall. */
+  units?: Record<string, Array<[number, number, number, number, number, string]>> };
+let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set(), staleSure: Set<string> = new Set();
 /** Install the template extract (only the flag's loader calls this); null removes it. Absent = nothing stamped. */
+/**
+ * `?shopStale` (lane shop-tenant-data, note 2d5109da): the map's name labels without the businesses whose front now
+ * carries a successor (Flowers & Powers over Stacks Deli's board). Off, or with no successors, `pois` comes back as is.
+ */
+export function withoutStaleLabels<T extends { text: string; lngLat: [number, number] }>(pois: T[]): T[] {
+  if (!templates?.stale || !shopStaleOn()) return pois;
+  const gone: Array<[number, number, string]> = [];
+  for (const id of Object.keys(templates.stale)) { const r = templates.buildings[id]; if (r?.[3] && shopStaleAllows(id, staleSure)) gone.push([r[1], r[2], r[3]]); }
+  return gone.length ? pois.filter(p => !retiredLabel(p.text, p.lngLat, gone)) : pois;
+}
+
 export function setShopTemplates(data: ShopTemplateExtract | null): void {
   templates = data && Array.isArray(data.templates) && data.buildings ? data : null;
   darkReads = new Set(templates?.dark ?? []);
   neutralReads = new Set(templates?.neutral ?? []); quietReads = new Set(templates?.quiet ?? []);
   fsqRows = new Set(templates?.fsq ?? []);
   spanRows = new Set(templates?.spanAdded ?? []); fillRows = new Set(templates?.fill ?? []);
+  staleSure = new Set(templates?.staleSure ?? []);
 }
 /**
  * Stamp `shopTemplate` ([name, lng, lat, word?, nearest?, redLight audit?]) on a pand the template extract lists, and `puiPaint` (a hex)
@@ -136,11 +161,17 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   }
   // Lane r25-a-fsq-20261129: with `?retailFsq=0` a row only FSQ filled is not there (the pand draws as before FSQ).
   // Lane r25-d: a row only a span or the fill added is not there with `?shopSpan=0` / `?shopFill=0`.
-  const row = (fsqRows.has(id) && !retailFsqOn()) || (spanRows.size && spanRows.has(id) && !shopSpanOn()) || (fillRows.size && fillRows.has(id) && !shopFillOn()) ? undefined : templates.buildings[id], paint = templates.paint?.[id] ?? templates.prior?.[id];
+  let row = (fsqRows.has(id) && !retailFsqOn()) || (spanRows.size && spanRows.has(id) && !shopSpanOn()) || (fillRows.size && fillRows.has(id) && !shopFillOn()) ? undefined : templates.buildings[id];
+  const paint = templates.paint?.[id] ?? templates.prior?.[id];
   const span = row && templates.spans && shopSpanOn() ? templates.spans[id] : undefined;
-  const name = row && feature.properties.shopTemplate === undefined ? templates.templates[row[0]] : undefined;
+  // Lane shop-tenant-data (`?shopStale=1`, retailStaleness.ts): a stale row draws its successor (template by name).
+  const succ = row && templates.stale?.[id] && shopStaleAllows(id, staleSure) ? templates.stale[id] : undefined;
+  if (succ) row = succ[4] === 1 ? [0, succ[1], succ[2], succ[3], 1] : [0, succ[1], succ[2], succ[3]];
+  // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
+  // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
+  const name = row && (feature.properties.shopTemplate === undefined || succ) ? succ?.[0] ?? refinedTemplate(templates.templates[row[0]], templates.refine?.[id]) : undefined;
   const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
-  const bike = name ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
+  const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
   // Lane r25-h: a span member takes the span's one board (and its frame colour) with `?spanEven` on.
   const spanBoard = name && span && spanEvenOn() ? /^(#[0-9a-f]{6}\/#[0-9a-f]{6})(?:\/(#[0-9a-f]{6}))?$/i.exec(templates.spanBoards?.[id] ?? '') : null;
@@ -149,8 +180,10 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.
   // Not keyed on `name`: a feature that arrives with its shopTemplate already stamped still takes its record.
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
+  // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
+  const units = name && !span && shopHostOn() ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
-  return { ...feature, properties: { ...feature.properties, ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
+  return { ...feature, properties: { ...feature.properties, ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...(succ && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */

@@ -242,11 +242,25 @@ uniform float cellLodBias;
 #ifdef CELL_TAPS
 ${CELL_TAPS_GLSL}
 #endif
+#ifdef CRISP_LETTERS
+// ?crispLetters=1|2 (look/crispLetters.ts, note 8124834c): the lettering pages at their own 512 px; letterMap =
+// (logo layer, logo pages, type offset, type + chain pages). The layer is flat per triangle, so the branch is uniform.
+uniform sampler2DArray letterCells;
+uniform sampler2DArray letterMasks;
+uniform vec4 letterMap;
+#endif
 void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
 #ifdef CELL_LOD_BIAS
   vec4 cc = texture(cells, p, cellLodBias); vec2 mm = texture(masks, p, cellLodBias).rg;
 #else
   vec4 cc = texture(cells, p); vec2 mm = texture(masks, p).rg;
+#endif
+#ifdef CRISP_LETTERS
+  {
+    float off = p.z - letterMap.x;
+    float page = off > -0.5 && off < letterMap.y - 0.5 ? off : (off > letterMap.z - 0.5 && off < letterMap.z + letterMap.w - 0.5 ? off - letterMap.z + letterMap.y : -1.0);
+    if (page > -0.5) { vec3 lq = vec3(p.xy, floor(page + 0.5)); cc = texture(letterCells, lq); mm = texture(letterMasks, lq).rg; }
+  }
 #endif
   c = cc.rgb; m = vec2(mm.r, ${accentGlsl('mm', 'cc')});
   float far = 0.0;

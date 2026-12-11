@@ -21,7 +21,7 @@ const { logoFor, glyphCellBox } = await import('../../src/canalRecall/retailLogo
 const { GOODS_LAYERS, GOODS2_LAYERS, paintGoodsLayer, paintGoods2Layer } = await import('../../src/canalRecall/retailGoods.ts');
 const { GOODS_BASE, TYPE_BASE, CHAIN_LOGO_BASE, VARIETY_BASE, goods2Base, shopRoomBase } = await import('../../src/canalRecall/retailPages.ts');
 const { FILLER_LAYERS, paintFillerLayer } = await import('../../src/canalRecall/retailPaneFillers.ts');
-const { SHOP_ROOM_LAYERS, paintShopRoomLayer } = await import('../../src/canalRecall/look/shopRoomAtlas.ts');
+const { shopRoomLayers, paintShopRoomLayer } = await import('../../src/canalRecall/look/shopRoomAtlas.ts');
 const VARIETY = (await import('../../src/canalRecall/shopVariety.ts')).shopVarietyOn();
 const { TYPE_FACES } = await import('../../src/canalRecall/retailTypeFaces.ts');
 const { CHAIN_LOGO_PAGES, chainLogo, TEMPLATE_CHAIN_LOGO, TEMPLATE_WORDMARK, templateLogoKey } = await import('../../src/canalRecall/retailChainLogos.ts');
@@ -70,7 +70,7 @@ for (let k = 0; k < GOODS2_LAYERS; k++) { const c = createCanvas(SIZE, SIZE); pa
 for (const [k, f] of TYPE_FACES.entries()) if (fs.existsSync(path.join(dir, `type-${f}.png`))) pages.set(LOGO + TYPE_BASE + k, await loadImage(path.join(dir, `type-${f}.png`)));
 for (let k = 0; k < CHAIN_LOGO_PAGES; k++) pages.set(LOGO + CHAIN_LOGO_BASE + k, await loadImage(path.join(dir, `chains-${k + 1}.png`)));
 if (VARIETY) for (let k = 0; k < FILLER_LAYERS; k++) { const c = createCanvas(SIZE, SIZE); paintFillerLayer(c.getContext('2d') as never, k, SIZE); pages.set(LOGO + VARIETY_BASE + k, c); }
-for (let k = 0; k < SHOP_ROOM_LAYERS; k++) {
+for (let k = 0; k < shopRoomLayers(); k++) {
   const c = createCanvas(SIZE, SIZE);
   paintShopRoomLayer(c.getContext('2d') as never, null, k, SIZE);
   pages.set(ROOM_BASE + k, c);
@@ -82,7 +82,7 @@ const isLettering = (layer: number, uv: [number, number][]) => {
   const g = glyphCellBox(), u = uv[0][0], v = 1 - uv[0][1];
   return u >= g.x - 1e-6 && u <= g.x + g.w + 1e-6 && v >= g.y - 1e-6 && v <= g.y + g.h + 1e-6;
 };
-const isShopRoom = (layer: number) => layer >= ROOM_BASE && layer < ROOM_BASE + SHOP_ROOM_LAYERS;
+const isShopRoom = (layer: number) => layer >= ROOM_BASE && layer < ROOM_BASE + shopRoomLayers();
 const isGoodsLayer = (layer: number) =>
   (layer >= LOGO + GOODS_BASE && layer < LOGO + GOODS_BASE + GOODS_LAYERS)
   || (layer >= LOGO + VARIETY_BASE && layer < GOODS2_BASE + GOODS2_LAYERS);

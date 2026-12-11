@@ -26,7 +26,19 @@ export type BrandStyle = {
   source: { url: string; fetched: string };
 };
 
-export const BRAND_STYLES: Readonly<Record<string, BrandStyle>> = BRAND_STYLES_GEN as Record<string, BrandStyle>;
+/**
+ * David's rulings over the readers' measurements, kept here so a regenerated table (scripts/retail-ground/brand-styles.ts)
+ * cannot drop them. FEBO (2026-12-11, lane shops-onesource): red letters on a white board, as at the Leidsestraat,
+ * Nieuwendijk 220 and Schiphol branches. The readers' letters straight on the wall (Korte Niezel) drew red on pale
+ * stone with no panel, which does not read as FEBO's red on white; the template (retailTemplates.ts) states the same.
+ */
+export const BRAND_RULINGS: Readonly<Record<string, Partial<BrandStyle>>> = {
+  febo: { mount: 'band', fascia: '#ffffff', letters: '#d62026', notes: 'David 2026-12-11: red FEBO letters on a white board (Leidsestraat, Nieuwendijk 220, Schiphol); the readers saw letters straight on stone at Korte Niezel.' },
+};
+
+export const BRAND_STYLES: Readonly<Record<string, BrandStyle>> = Object.fromEntries(
+  Object.entries(BRAND_STYLES_GEN as Record<string, BrandStyle>).map(([k, s]) => [k, { ...s, ...BRAND_RULINGS[k] }]),
+);
 
 /**
  * The brands whose measured style won its blind (round 7, `data/retail-ground/ab/blinds-r6-r7.json`): FEBO 2 of 2

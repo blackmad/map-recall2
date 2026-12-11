@@ -15,7 +15,7 @@ import { CHAIN_LOGO_PAGES } from './retailChainLogos.js';
 import { FILLER_LAYERS } from './retailPaneFillers.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { retailIndie2On } from './retailIndie2.js';
-import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
+import { shopRoomLayers } from './look/shopRoomAtlas.js';
 
 export const RETAIL_REAL_DEFAULT = true;
 export function retailRealEnabled(search?: string | null, env?: string | null): boolean {
@@ -45,7 +45,7 @@ export function goods2Base(variety = shopVarietyOn()): number { return VARIETY_B
 export function shopRoomBase(variety = shopVarietyOn(), indie2 = retailIndie2On()): number { return goods2Base(variety) + (indie2 ? GOODS2_LAYERS : 0); }
 /** Layers the retail look takes from the first logo layer: 2 without retailReal. */
 export function retailPageCount(real = retailRealOn(), variety = shopVarietyOn(), indie2 = retailIndie2On()): number {
-  return real ? shopRoomBase(variety, indie2) + SHOP_ROOM_LAYERS : 2;
+  return real ? shopRoomBase(variety, indie2) + shopRoomLayers() : 2;
 }
 
 let cachedBrand: boolean | undefined;

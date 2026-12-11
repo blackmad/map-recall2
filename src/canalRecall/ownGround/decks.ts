@@ -14,6 +14,7 @@
 // the type (arch, girder, footbridge, bascule) from the extract's family and
 // the municipal register, and adds the movable-bridge portals.
 
+import { insideBelt } from './bridgeBelt.js';
 import earcut from 'earcut';
 import { drapeTriangles, emptyMesh, vertex, type MeshArrays } from './drape.js';
 import {
@@ -273,7 +274,7 @@ export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number
  * deck top and the tops of the side faces follow it exactly). `detail` false
  * is the far ring (LOD 1): the kit's far budget, no railings.
  */
-export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: { left: Float64Array; right: Float64Array }, crossing?: CrossingTest, plein?: WaterTest): MeshArrays {
+export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: { left: Float64Array; right: Float64Array }, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean } = {}): MeshArrays {
   const p = deck.profile, [r0, r1] = reach ?? [p.deck[0], p.deck[1]];
   const idx: number[] = [];
   for (let i = 0; i < p.s.length; i++) if (p.s[i] >= r0 - 0.5 && p.s[i] <= r1 + 0.5) idx.push(i);
@@ -315,7 +316,9 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   const flush = isFlushDeck(deck, onSpan), material = materialOf(p.family, hint);
   const mouth = canalMouth(deck, flush, width, hint, widths);
   const facts = mouth ? mouthFacts(bridgeFacts(p.id), material === 'masonry', waterM) : bridgeFacts(p.id);
-  const kind = measuredKind(p.family, width, hump, waterM, hint, facts);
+  // beltArches (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug): the classic-deck arch rule holds inside the belt only.
+  const mid = rows[rows.length >> 1].c;
+  const kind = measuredKind(p.family, width, hump, waterM, hint, facts, trial.beltArches ? insideBelt(mid[0], mid[1]) : undefined);
   const sides = widths ? parapetRuns(deck, widths) : undefined;
   const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, parapet: [p.deck[0], p.deck[1]], spans, waterZ, lod: detail ? 0 : 1, facts, ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
   info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}) });

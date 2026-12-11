@@ -107,6 +107,46 @@ export interface DeckSurface {
   span: [number, number];
   /** Ease length at each deck end, metres (DECK_EASE_M, longer where the step onto the deck is high). */
   ease: [number, number];
+  /** Stations by smoothed bisector lines, continuous across the centreline's bends (`deckBisect`, BISECT_HALF_M; locate). */
+  bisect?: true;
+}
+
+/**
+ * deckBisect (lane street-fixes-20261211, feedback 0052abb2, the Ryckerbrug BRU0167): a point's station is read between
+ * the bisector lines of the stations either side of it, each station's tangent averaged over ±BISECT_HALF_M. The nearest
+ * segment's station jumps on the inside of a bend by about 2·lateral·tan(θ/2): 1.6 m at 19 m from the Rozengracht's
+ * centreline, where the survey widens the deck over the Lijnbaansgracht, so the deck's level and its end ease (both read
+ * by station) stood as 0.6 m cliffs in the riding surface. Averaged tangents turn slowly enough that the bisector lines
+ * do not cross within any deck's half-width.
+ */
+export const BISECT_HALF_M = 5;
+const bisectTangents = new WeakMap<DeckProfile, { tx: Float64Array; ty: Float64Array }>();
+function tangentsOf(p: DeckProfile): { tx: Float64Array; ty: Float64Array } {
+  let t = bisectTangents.get(p);
+  if (t) return t;
+  const n = p.x.length, tx = new Float64Array(n), ty = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    let a = i, b = i;
+    while (a > 0 && p.s[i] - p.s[a] < BISECT_HALF_M) a--;
+    while (b < n - 1 && p.s[b] - p.s[i] < BISECT_HALF_M) b++;
+    const dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
+    tx[i] = dx / l; ty[i] = dy / l;
+  }
+  t = { tx, ty };
+  bisectTangents.set(p, t);
+  return t;
+}
+/** The segment and fraction whose bisector lines bracket (x, y), searched from the nearest segment `i`. */
+function bisectAt(p: DeckProfile, x: number, y: number, i: number, t: number): [number, number] {
+  const n = p.x.length;
+  if (n < 3) return [i, t];
+  const { tx, ty } = tangentsOf(p);
+  const past = (k: number) => (x - p.x[k]) * tx[k] + (y - p.y[k]) * ty[k];
+  let a = past(i), b = past(i + 1);
+  for (let guard = n; guard > 0 && a < 0 && i > 0; guard--) { i--; b = a; a = past(i); }
+  for (let guard = n; guard > 0 && b > 0 && i < n - 2; guard--) { i++; a = b; b = past(i + 1); }
+  if (!(a - b > 1e-9)) return [i, a <= 0 ? 0 : 1];
+  return [i, Math.max(0, Math.min(1, a / (a - b)))];
 }
 
 /** Lower envelope of `h` at `grade` within the deck span `[d0, d1]` (outside it, h is untouched: the relief carries the ramps). */
@@ -139,6 +179,8 @@ export class GroundSurface {
 
   /** applyLocalToRdInto's out pair (read at once, never held). */
   private readonly rdScratch = new Float64Array(2);
+  /** deckBisect: decks placed from now on read stations by bisector lines (DeckSurface.bisect); default off. */
+  bisectStations = false;
   constructor(readonly field: GroundField, readonly localToRd: LocalToRd, readonly datumNAP: number) {}
 
   /** The relief's measured sample spacing under a scene point, metres (2 m in the measured centre, 4 m on the coarse ring). */
@@ -272,7 +314,7 @@ export class GroundSurface {
       const g = ground(profile.x[i], profile.y[i]);
       z[i] = g + w * (GroundSurface.deckZ(profile, ends, s) - g);
     }
-    const deck: DeckSurface = { profile, z, ends, span, ease };
+    const deck: DeckSurface = { profile, z, ends, span, ease, ...(this.bisectStations ? { bisect: true as const } : {}) };
     this.decks.push(deck);
     const [x0, y0, x1, y1] = profile.bbox, pad = deckPad(profile);
     this.deckLog.note(x0 - pad, y0 - pad, x1 + pad, y1 + pad);
@@ -365,6 +407,7 @@ export class GroundSurface {
         }
       }
     }
+    if (deck.bisect) [bi, bt] = bisectAt(p, x, y, bi, bt);
     const lerp = (arr: Float64Array) => arr[bi] + (arr[Math.min(n - 1, bi + 1)] - arr[bi]) * bt;
     const s = lerp(p.s);
     // DeckProfile.edges (bridgeGaps): the half-width on the point's side of the road line.

@@ -62,6 +62,8 @@ import { fpsCap, fpsCapFromQuery } from './frameCap';
 import { BASE_REFRESH_BUDGET_MS, baseBudgetHzFlag, baseRefreshBudgetMs } from '../rendererShared/baseRefreshBudget';
 import { CorridorPost, corridorFocusFlag } from './corridorFocus';
 import { SmaaPost, smaaFlag } from './postAA';
+import { BIKE_HUD_REST, bikeHudFromQuery, bikeHudMoving, stepBikeHudMotion, type BikeHudMotion } from './bikeHud';
+import { BikeHudLayer } from './bikeHudLayer';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
@@ -78,7 +80,7 @@ import { LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsRequested, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -883,7 +885,7 @@ export class OwnWorldView implements WorldViewOracles {
       json('shopfronts.json').then(data => { if (data && api?.setShopfronts) { api.setShopfronts(data); this.decorateCity(); } }),
       // Shopfront templates (lane retail-ground, `?retailGround=1`): fetched only with the flag on.
       // Ground floors (lane ground-floor, `?groundFloor=1`): installed before the templates stamp them, fetched only with the flag on.
-      ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); } })] : []),
+      ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); if (data.stale && api.shopStaleOn?.()) this.pushPois(); } })] : []),
       // Shop anchors (lane shop-band-ground, `?shopRun=1`, shopRun.ts): fetched only with the flag on.
       ...(api?.shopRunOn?.() && api.setShopAnchors ? [json('shop-anchors.json').then(data => { if (data) { api.setShopAnchors(data); this.decorateCity(); } })] : []),
       json('monument-gables.json').then(data => {
@@ -1151,6 +1153,12 @@ export class OwnWorldView implements WorldViewOracles {
     const t1 = phases ? performance.now() : 0;
     this.drawLabels();
     if (phases) phases.add('labels', performance.now() - t1);
+    // The rider's own bars in first person (engine/bikeHud.ts; `?bikeHud=0`): after the world, over a cleared depth.
+    if (this.bikeHudFrame) {
+      const t2 = phases ? performance.now() : 0;
+      (this._bikeHud ??= new BikeHudLayer(W().CanalRecallThree.THREE)).draw(this.host.renderer, this.bikeHudFrame, this._sharedFrame.rig);
+      if (phases) phases.add('bike hud', performance.now() - t2);
+    }
     // `?gpuBurn=<n>` (engine/gpuBurn.ts): a forced slow GPU for the detail governor's spec; off draws nothing.
     this._gpuBurn?.draw(this.host.renderer);
     this._glCounters?.endFrame();
@@ -1280,7 +1288,12 @@ export class OwnWorldView implements WorldViewOracles {
       this.pushPois();
     } catch (error) { this.fail('pois', error); }
   }
-  private pushPois(): void { this._labels.setPois([...this.orientationPois, ...this.placePois, ...this.brandedPois]); }
+  private pushPois(): void {
+    const pois = [...this.orientationPois, ...this.placePois, ...this.brandedPois];
+    // `?shopStale=1` (shopfronts.ts withoutStaleLabels): no name label for a business whose front a successor took.
+    const api = W().CanalRecallThreeBuildings;
+    this._labels.setPois(api?.withoutStaleLabels ? api.withoutStaleLabels(pois) : pois);
+  }
 
   private graphicsProbe(): Record<string, unknown> {
     const r = this.host.renderer;
@@ -1520,13 +1533,14 @@ export class OwnWorldView implements WorldViewOracles {
         try { asked = typeof prefs.parseChasePitchBase === 'function' ? prefs.parseChasePitchBase(new URLSearchParams(g.location.search).get('chasePitch')) : null; } catch (_) { /* none */ }
         this.chasePitchBase = asked;
       }
-      return this.chasePitchBase == null ? prefs.chasePitch(this._cameraTilt || 0) : prefs.chasePitch(this._cameraTilt || 0, this.chasePitchBase);
+      const base = this.camView === 'close' ? CLOSE_CHASE_PITCH_DEG : this.chasePitchBase;
+      return base == null ? prefs.chasePitch(this._cameraTilt || 0) : prefs.chasePitch(this._cameraTilt || 0, base);
     }
     return Math.max(0, Math.min(60, base + (this._cameraTilt || 0)));
   }
   zoomOffsetForViewMode(viewMode: string): number {
     if (viewMode === 'cockpit') return globalNum('COCKPIT_ZOOM_OFFSET', 1.45);
-    if (viewMode === 'chase') return globalNum('CHASE_ZOOM_OFFSET', 0.3);
+    if (viewMode === 'chase') return globalNum('CHASE_ZOOM_OFFSET', 0.3) + (this.camView === 'close' ? CLOSE_CHASE_ZOOM_EXTRA : 0);
     return 0;
   }
   get _pitchSmoothed(): number | null { return this.solver.pitchSmoothed; }
@@ -1746,7 +1760,9 @@ export class OwnWorldView implements WorldViewOracles {
     this.riderCovered = r.covered;
   }
   // ---- first-person camera (engine/fpsCamera.ts, issue #171) ----
-  private fps = (() => { try { return fpsRequested(globalThis.location?.search ?? '', globalThis.localStorage?.getItem('canalRecallCam') ?? null); } catch { return false; } })();
+  /** The rider camera V cycles (fpsCamera.ts CamView): chase, close chase, first person. */
+  private camView: CamView = (() => { try { return camViewRequested(globalThis.location?.search ?? '', globalThis.localStorage?.getItem('canalRecallCam') ?? null); } catch { return 'chase' as CamView; } })();
+  private get fps(): boolean { return this.camView === 'fps'; }
   private fpsBob = (() => { try { return new URLSearchParams(globalThis.location?.search ?? '').get('bob') === '1'; } catch { return false; } })();
   private fpsYaw: number | null = null;
   private fpsAt = 0;
@@ -1791,11 +1807,19 @@ export class OwnWorldView implements WorldViewOracles {
   fpsLookRelease(): void { this.fpsLookHeld = false; this.host.triggerRepaint(); }
   /** Measurement: the current head turn. */
   fpsLookNow(): FpsLook { return { ...this.fpsLook }; }
-  setFpsCamera(on: boolean): void {
-    this.fps = on;
+  setFpsCamera(on: boolean): void { this.setCamView(on ? 'fps' : 'chase'); }
+  private readonly fpsSpeedScaleQ = (() => { try { return fpsSpeedScaleFromQuery(globalThis.location?.search ?? ''); } catch { return fpsSpeedScaleFromQuery(''); } })();
+  /** player.js: the top-speed scale while the first-person view is drawn (fpsCamera.ts FPS_SPEED_SCALE), else 1. */
+  fpsSpeedScale(): number { return this.fpsDrawn ? this.fpsSpeedScaleQ : 1; }
+  /** player.js: one frame of easing a speed above the first-person cap down to it. */
+  fpsEaseSpeed(speed: number, cap: number, dtS: number): number { return easeSpeedToCap(speed, cap, dtS); }
+  /** The current rider camera (chase, close, fps). */
+  camViewNow(): CamView { return this.camView; }
+  setCamView(view: CamView): void {
+    this.camView = view;
     this.fpsFov = null;
     this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
-    try { globalThis.localStorage?.setItem('canalRecallCam', on ? 'fps' : 'chase'); } catch { /* storage may be blocked */ }
+    try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
     this.host.triggerRepaint();
   }
   private readonly fpsKey = (() => {
@@ -1804,12 +1828,34 @@ export class OwnWorldView implements WorldViewOracles {
         if (e.code !== 'KeyV' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target as HTMLElement | null, tag = t?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t?.isContentEditable) return;
-        this.setFpsCamera(!this.fps);
+        this.setCamView(nextCamView(this.camView));
       });
     } catch { /* no window */ }
     return true;
   })();
+  // ---- the first-person bike (engine/bikeHud.ts) ----
+  private readonly bikeHudOn = (() => { try { return bikeHudFromQuery(globalThis.location?.search ?? '', W().__canalRecallBikeHud); } catch { return true; } })();
+  /** setPlayerBike's `visible`: on the bike, pitched (not a boat, ferry or tram). */
+  private bikeHudShow = false;
+  private bikeHudMotion: BikeHudMotion = BIKE_HUD_REST;
+  /** The frame the bars draw this frame (null: not drawn). */
+  bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
+  _bikeHud: BikeHudLayer | null = null;
+  private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
+    const player = W().canalRecallGame?.player;
+    if (!this.bikeHudOn || !this.bikeHudShow || !player) { this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST; return; }
+    const input = { steerInput: Number(player.steerInput) || 0, speedPxS, headingRad: Number(player.angle) || 0, bobM, dtS };
+    this.bikeHudMotion = stepBikeHudMotion(this.bikeHudMotion, input);
+    if (bikeHudMoving(this.bikeHudMotion, input)) this.host.triggerRepaint();
+    const canvas = this.host.renderer?.domElement as HTMLCanvasElement | undefined;
+    this.bikeHudFrame = {
+      fovDeg, width: canvas?.width || vp.width, height: canvas?.height || vp.height,
+      bodyBearingDeg: this.fpsYaw ?? 0, lookYawDeg: this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg,
+      steer: this.bikeHudMotion.steer, lean: this.bikeHudMotion.lean, bobM: this.bikeHudMotion.bobM,
+    };
+  }
   private leaveFps(): void {
+    this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST;
     this.fpsYaw = null; this.fpsBack = null;
     if (this.fpsStuckId) { this.fpsStuckId = null; this._threeBuildings?.setGhosted?.('eye', []); }
   }
@@ -1848,6 +1894,7 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const pose = fpsPose({ ...base, backM });
     this._lastFps = { pose, backM, stuckId, elevation };
+    this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
     return pose;
   }
   /** The drawn pull-in fraction and pitch cap (null: none), and the building ghosted while the eye cannot get out. */
@@ -1989,6 +2036,7 @@ export class OwnWorldView implements WorldViewOracles {
       const pose = surface.riderPose(lngLat, player.angle, bike.surfaceContactOffsets?.());
       bike.setSurfacePose?.(this.easeRiderSurface(pose.heightM) + 0.22, pose.pitch);
     }
+    this.bikeHudShow = visible;
     bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
   }
   setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {

@@ -12,6 +12,7 @@ import test from 'node:test';
 // Re-recorded 2026-11-13 after F1 S6c (threeBuilding* sources, shader facades flag off) and the G3/W1 merges; frontages byte-identical, only the survey and manifest input hashes moved.
 // Re-recorded 2026-11-13 (round 124) after F1 S6d (register wall material in threeBuildingMesh/Features, flag off) and wall variety on; frontages byte-identical, only input hashes moved.
 // Re-recorded 2026-11-13 (round 129) after the equatorial-metre placement fix (buildingProjectionScale.ts in the building path); frontages byte-identical, only the survey and manifest input hashes moved.
+// Re-recorded 2026-12-11 (round 44) after the shop lanes (71d88dfeee host pui paint, shop-interiors round 2) touched threeBuildingFeatures.ts and threeBuildingMesh.ts; frontages and profiles byte-identical, only the two admission input hashes and the manifest's survey hash moved.
 import assert from 'node:assert/strict';
 import { auditFrontages } from './audit-frontages.ts';
 import { assessStreetAppearanceSourceAdmission } from './survey-admission.ts';

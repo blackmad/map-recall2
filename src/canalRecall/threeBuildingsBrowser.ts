@@ -29,7 +29,7 @@ import {buildTransportedEnvelopeChunk,diagnosticEnvelopeTransport,EMPTY_ENVELOPE
 import { CELL_LAYER_COUNT, CELL_PX, STYLE_DIMS, cellLayer, CELL_KINDS, CELL_VARIANTS, paintFatihMasonryCell } from './facadeCells.js';
 import { ROOF_CELL_M, paintRoofLayers } from './roofCells.js';
 import { FACADE_TIER_GLSL, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsEnabled, cellTapsOptions, cellTapsUniform, facadeTierAnisoEnabled, facadeTierAnisoUniform, facadeTierUniform, roofTierUniform } from './roofTier.js';
-import { pageCoarsePointer, pageTextureParams, pageTextureTier, texturePolicyFlag, type TextureParams } from './look/texturePolicy.js';
+import { HIGH_FACADE_ANISOTROPY, pageCoarsePointer, pageTextureParams, pageTextureTier, texturePolicyFlag, type TextureParams } from './look/texturePolicy.js';
 import { withMonumentGable } from './monumentGables.js';
 import { withRegisterFacts, registerFactsEnabled, registerFactsFromExtract } from './facade/registerRecipe.js';
 import { withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher } from './houseSpec/decorate.js';
@@ -49,7 +49,8 @@ import { FRONT_LIST, FRONT_PART_IDS, decorateFront } from './landmarkFrontData.j
 import { frontKitGeometry } from './landmarkFronts.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './look/palette.js';
 import { litFacadeWallGain } from './look/sunny.js';
-import { decorateShopfront, setShopfronts, setShopTemplates } from './shopfronts.js';
+import { decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels } from './shopfronts.js';
+import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
@@ -67,18 +68,20 @@ import { PROCEDURAL_RECIPE_LAYER_OFFSET } from './streetFacadeRendering.js';
 import { buildingMercatorFromLocal } from './buildingProjectionScale.js';
 import { createFacadeDepthMaterial, createLitFacadeMaterial } from './rendererShared/litFacadeMaterial.js';
 import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
-import { ROOF_LAYER_COUNT, RESTORE_TEXTURE_SLICE_MS, TEXTURE_SLICE_MS, calmBayLayers, lookAtlasLayers, paintLookArrays, type LookAtlasArrays } from './look/paintLookAtlas.js';
+import { ROOF_LAYER_COUNT, RESTORE_TEXTURE_SLICE_MS, TEXTURE_SLICE_MS, calmBayLayers, lookAtlasLayers, paintCrispLetterPages, paintLookArrays, type LookAtlasArrays } from './look/paintLookAtlas.js';
+import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } from './look/crispLetters.js';
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
 import { SwapSlots, clearSlot, paintSlot } from './swapComplement.js';
 import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
 import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled } from './coarseSplit.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
-import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
+import { shopRoomLayers } from './look/shopRoomAtlas.js';
 import { GOODS_BASE, VARIETY_BASE, goods2Base, shopRoomBase, retailRealOn } from './retailPages.js';
 import { GOODS_LAYERS, GOODS2_LAYERS } from './retailGoods.js';
 import { LOGO_ATLAS_2_PATH, LOGO_ATLAS_PATH, logoFor, retailLogoLayer } from './retailLogos.js';
 import { CHAIN_LOGO_PACK } from './retailChainLogos.gen.js';
+import { effectiveChainLook, type EffectiveChainLook } from './retailChainLook.js';
 import { chainLogoPath, TEMPLATE_CHAIN_LOGO, TEMPLATE_WORDMARK } from './retailChainLogos.js';
 import { SLOT_LAYER_COUNT, cityLookEnabled, createCityLookMaterial, createCityUniforms, getCityLook, loadCityBrick, paintSlotLayers } from './look/cityLook.js';
 import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
@@ -229,6 +232,7 @@ const infoOf = (chunk: Chunk): ChunkInfo => ({
 export { calmBayLayers, RESTORE_TEXTURE_SLICE_MS, paintLookArrays, lookAtlasLayers };
 // Lane R3-A (#230): the owner view's classes, for tests/e2e/swap-zfight.spec.ts ZFIGHT_OWNER.
 export { THIN_OWNER_CLASSES } from './look/thinFade.js';
+export { archetypeFor as shopArchetypeFor, roomThemeFor as shopRoomThemeFor, interiorToThree as shopInteriorToThree, buildInteriorRecord as shopBuildInteriorRecord } from './shopProps/archetypes/index.js';
 
 
 // Per-ring memo of tile keys by zoom: setFeatures regroups the whole resident city (up to ~20k buildings) on every
@@ -282,7 +286,25 @@ export function lookupRetailLogo(id: string, template?: string): { url: string; 
   return null;
 }
 
-export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
+/** Lane shopfront-cards-20261210, widened by lane shops-onesource-20261211: what the game draws for a chain's front
+ *  (retailChainLook.ts effectiveChainLook: board and letters after the measured-board fix, frame, awning, and the logo or
+ *  the lettered word), so the Shopfronts page's cards draw the game's colours instead of a hand-kept copy. `fascia` and
+ *  `letters` stay as aliases of `board` and the board's letters. Null for an unknown chain. */
+export function lookupRetailChainLook(id: string): (EffectiveChainLook & { fascia: string; logoRect: ReturnType<typeof lookupRetailLogo> }) | null {
+  const look = effectiveChainLook(id);
+  if (!look) return null;
+  let logoRect: ReturnType<typeof lookupRetailLogo> = null;
+  if (look.logo?.kind === 'chainPage') {
+    const [page, x, y, w, h] = CHAIN_LOGO_PACK.logos[look.logo.key], P = CHAIN_LOGO_PACK.size;
+    logoRect = { url: chainLogoPath(page), nx: x / P, ny: y / P, nw: w / P, nh: h / P, aspect: w / h };
+  } else if (look.logo?.kind === 'atlas') {
+    const hit = logoFor(look.logo.template);
+    if (hit) { const [u0, v0, u1, v1] = hit.rect; logoRect = { url: hit.page ? LOGO_ATLAS_2_PATH : LOGO_ATLAS_PATH, nx: u0, ny: 1 - v1, nw: u1 - u0, nh: v1 - v0, aspect: hit.aspect }; }
+  }
+  return { ...look, fascia: look.board, logoRect };
+}
+
+export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
 const KIT_PREFIX = 'kit:';
@@ -383,6 +405,10 @@ type ChunkReply = { key: string; gen: number; chunk: Chunk; ms: number; appearan
 const plannedTiles = new WeakMap<Chunk, { n: number; plan: PlannedTile[] | null }>();
 const KIT_HIDE_SET: ReadonlySet<string> = new Set(KIT_HIDE_IDS);
 
+
+/** `?crispLetters` (look/crispLetters.ts): the page's one set of 512 px lettering arrays (undefined: not painted yet). */
+type CrispLetterTextures = { colour: any; mask: any; map: readonly number[] };
+const crispLetters: { textures?: CrispLetterTextures | null; pending?: Promise<void> } = {};
 
 /** What stays after upload: counts only, never the typed arrays. */
 type ChunkInfo = { buildingCount: number; wallCount: number; quadCount: number; vertexCount: number; bytes: number };
@@ -651,6 +677,26 @@ export class ThreeBuildings {
 
   getLook(): BuildingLook { return this.requestedLook; }
 
+  /** `?crispLetters=1|2`: paint the lettering pages at 512 px once (crispLetters.ts) and bind them to every chunk material. */
+  private bindCrispLetters(): void {
+    const level = crispLettersLevel();
+    if (!level) return;
+    const bind = (t: CrispLetterTextures | null) => {
+      if (!t) return;
+      for (const m of this.materials.values()) if (m?.uniforms?.letterCells) { m.uniforms.letterCells.value = t.colour; m.uniforms.letterMasks.value = t.mask; m.uniforms.letterMap.value = [...t.map]; }
+    };
+    if (crispLetters.textures !== undefined) { bind(crispLetters.textures); return; }
+    if (crispLetters.pending) return;
+    const THREE = this.THREE;
+    crispLetters.pending = paintCrispLetterPages(level).then(a => {
+      const t = lookTexturesOf(THREE, a, HIGH_FACADE_ANISOTROPY), map = crispLetterMap(level);
+      crispLetters.textures = { colour: t.colour, mask: t.mask, map };
+      // What it costs (GPU, full mips): read by the memory A/B (`__canalRecallCrispLetterMB`).
+      (globalThis as Record<string, unknown>).__canalRecallCrispLetterMB = crispLetterBytes(crispPageCount(map), a.size, 1) / 1048576;
+      bind(crispLetters.textures); this.map.triggerRepaint();
+    }).catch(() => { crispLetters.textures = null; });
+  }
+
   /** Keep every resident mesh paired with the atlas and palette it was built for. */
   private bindLookMaterial(look: BuildingLook, set: { colour: any; mask: any; slotBase: number }): void {
     let material = this.materials.get(look);
@@ -666,6 +712,8 @@ export class ThreeBuildings {
     }
     material.uniforms.cells.value = set.colour;
     material.uniforms.masks.value = set.mask;
+    // `?crispLetters=1|2` (look/crispLetters.ts, note 8124834c): the 512 px lettering pages, once painted.
+    if (this.cityLook && material.uniforms.letterCells && crispLettersLevel()) this.bindCrispLetters();
     // Lit facades take the sunny look's wall exposure (look/sunny.ts litFacadeWallGain), in the city look too since its re-level (2026-10-30).
     if (material.uniforms.wallGain) material.uniforms.wallGain.value = litFacadeWallGain(LOOK_VARIANTS[look].litWallGain);
     this.material = material;
@@ -2872,7 +2920,7 @@ export class ThreeBuildings {
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
-        shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + SHOP_ROOM_LAYERS] : [-1, -1] },
+        shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + shopRoomLayers()] : [-1, -1] },
         shopGoodsRanges: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + GOODS_BASE, retailLogoLayer() + GOODS_BASE + GOODS_LAYERS, retailLogoLayer() + VARIETY_BASE, retailLogoLayer() + goods2Base() + GOODS2_LAYERS] : [-1, -1, -1, -1] },
       }));
     }

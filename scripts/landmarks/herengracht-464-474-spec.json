@@ -1,0 +1,14 @@
+{
+ "id": "herengracht-464-474",
+ "name": "Herengracht 464-474",
+ "heightMetres": 21,
+ "galleryView": {"yawDeg": 193, "pitchDeg": 12},
+ "bagYear": 1669,
+ "surveyedSource": "BAG pand 0363100012165048 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "pand 0363100012165048 Herengracht 464; 0363100012176763 Herengracht 466; 0363100012176760 Herengracht 468; 0363100012176761 Herengracht 470; 0363100012176762 Herengracht 472; 0363100012167902 Herengracht 474 (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 1860 (464), 1861 (466), 1862 (468), 1863 (470), 1864 (472), 1865 (474)"
+ },
+ "materialOverrides": {"bronze": "#8a8578", "brick": "#6a4438", "red": "#4f4440", "sandstone": "#bfb9a8", "greyBrick": "#5a4a42", "ochre": "#874a3a", "stone": "#e3e3df", "concrete": "#8e8d88", "frame": "#e8e5dc", "dark": "#2a2e31", "slate": "#45474a"},
+ "attribution": {"title": "Herengracht 464-474", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 1860-1865"}
+}

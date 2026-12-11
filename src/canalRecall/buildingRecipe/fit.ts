@@ -1509,7 +1509,9 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     }
     const awning = front.shopfront?.awning;
     if (awning && awning.style !== 'none' && awning.style !== 'rigid' && layout.shopGlass) {
-      const from = (awning.extent?.from ?? 0) * width, to = (awning.extent?.to ?? 1) * width, left = Math.max(0.05, Math.min(from, to)), right = Math.min(width - 0.05, Math.max(from, to));
+      // `fit: 'shop'` (no extent): the shop zone, in the elevation frame like the fascia over it.
+      const shopFit = awning.fit === 'shop' && !awning.extent && layout.shopZone ? round(flipX(place(0, layout.shopZone[0], layout.shopZone[1] - layout.shopZone[0]), layout.shopZone[1] - layout.shopZone[0])) : null;
+      const from = shopFit !== null ? shopFit : (awning.extent?.from ?? 0) * width, to = shopFit !== null ? shopFit + layout.shopZone![1] - layout.shopZone![0] : (awning.extent?.to ?? 1) * width, left = Math.max(0.05, Math.min(from, to)), right = Math.min(width - 0.05, Math.max(from, to));
       const top = layout.shopGlass[1] + 0.05, drop = awning.style === 'fabric-dutch' ? 0.6 : 0.5, valance = awning.style === 'fabric-dutch' ? 0.22 : 0.2;
       // Never lower than 2.1 m at the valance: lift the attachment line instead.
       const attach = Math.max(top, 2.1 + drop + valance);

@@ -253,6 +253,7 @@ test('street furniture (#170): built with the extras, suspended with the flight,
   try {
     new CityExtras(host).start();
     assert.equal(g.__canalStreetFurniture, undefined, 'no bundle, no layer');
+    assert.equal(g.__canalTerraces, undefined, 'terraces (default-on since 2026-12-11) need the three bundle: absent, not thrown');
     g.CanalRecallStreetFurniture = { StreetFurniture };
     assert.equal(new CityExtras(host).furniture, null);
     const extras = new CityExtras(host); extras.start();

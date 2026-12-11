@@ -48,7 +48,7 @@ export const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM
 export type Span = { x: number; hw: number; z0: number; z1: number };
 /** The window openings of one row across the wall: upper storey `s`, or the ground floor (s = -1). */
 export function windowSpans(c: ExtraContext, s: number): Span[] {
-  const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, out: Span[] = [];
+  const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g = l.gridStartM ?? 0, out: Span[] = [];
   const doors = new Set(l.doorBays);
   for (let i = 0; i < l.bays; i++) {
     const row: OpeningRow | null = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront ? null : o.ground;
@@ -57,7 +57,7 @@ export function windowSpans(c: ExtraContext, s: number): Span[] {
     // House rows: a stated window share (houseLine/rowSeries.ts ROW_TYPE_LOOK) widens the upper windows to that share of
     // their axis pitch, frames included (Kinkerstraat review: the photo's windows take ~75 % of the bay, the preset ~62 %).
     const share = s >= 0 ? c.rowDress?.windowShare : undefined;
-    for (const [index,axis] of row.axes.entries()) out.push({ x: (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : ((row.widths?.[index] ?? row.width) * bw) / 2, z0: z + row.sill * h, z1: z + row.head * h });
+    for (const [index,axis] of row.axes.entries()) out.push({ x: g + (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : ((row.widths?.[index] ?? row.width) * bw) / 2, z0: z + row.sill * h, z1: z + row.head * h });
   }
   return out;
 }
@@ -71,8 +71,8 @@ export function doorSpan(c: ExtraContext): Span | null {
  *  traced door). Dressings that must keep clear of doors test all of them, not only the first (feedback 4b4080d5). */
 export function doorSpans(c: ExtraContext): Span[] {
   if (!c.layout.doorBays.length || !c.groundLevel) return [];
-  const d = openingsOf(c).door, bw = c.layout.bayWidthM, g = c.layout.groundM;
-  return c.layout.doorBays.map(b => ({ x: (b + d.axis) * bw, hw: (d.width * bw) / 2, z0: c.base + d.bottom * g, z1: c.base + d.top * g }));
+  const d = openingsOf(c).door, bw = c.layout.bayWidthM, g = c.layout.groundM, g0 = c.layout.gridStartM ?? 0;
+  return c.layout.doorBays.map(b => ({ x: g0 + (b + d.axis) * bw, hw: (d.width * bw) / 2, z0: c.base + d.bottom * g, z1: c.base + d.top * g }));
 }
 /** Piers: the wall between window columns (and near each end), where consoles and fins stand. */
 export function pierXs(c: ExtraContext): number[] {

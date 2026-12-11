@@ -36,6 +36,86 @@
 
 ## Monument ensembles, round 1: Kloveniersburgwal 39–55, Herengracht 174–184, Keizersgracht 181–183, Raadhuisstraat 38–50, Prins Hendrikkade 162–175, Brouwersgracht 158–160, Korte Prinsengracht 97–101, Brouwersgracht 122–134, the old lane's five Centrum ensembles, Prins Hendrikkade 159–161 and 176, Rapenburg 41/51 (2026-12-09)
 
+## Ride round 2026-12-11 (2): shop kinds, changed hands, FEBO, street fixes, LAB111/WG, Nieuwe Spiegelstraat
+
+- **FEBO red on white (David 12-11, from his photos).** One source: `retailTemplates.ts` look (#ffffff board,
+  #d62026 letters), `BRAND_RULINGS` merged over `retailBrandStyles.gen.ts` (that file's r7 inputs are gone, so a
+  regeneration would drop a hand edit), `build-chain-logos.ts`, the gallery fallback and the shared room theme's white
+  blade. Panoramas disagree in places: Leidsestraat and Nieuwendijk 220 read charcoal boards (2025), Nieuwendijk 50
+  reads white; asked David whether per-branch measured boards should win.
+- **Shop kinds 2 + rainbow flags on (lane/shop-interiors-20261211):** `shopKinds2`, `queerFlags` default on
+  (`build-shop-refine.ts --publish`, 31 rows refined: appliance, lighting, queerBar). The gallery's 3D interiors are
+  ported (`shop3dInteriors`) but stay opt-in: at Kalverstraat they add 1.9 M vertices / 64 MB because the finest mesher
+  tier is the 376 m z16 tile; a near-room chunk tier (z18, ~80 m) is the next round. Multi-piece room cut fixed
+  Coolblue and AH (bay straddling a 0.17 m set-back piece).
+- **Changed hands (lane/shop-tenant-data-20261211):** `?shopStale` default draws only `staleSure` (146 swaps resting on
+  a panorama read, a ≥2022 licence at the same lettered address, or 2025+ FSQ + same-name Overture); `=all` the 364,
+  `=0` none. Successor check: 10/14 fully right on the judgeable rows; only 29 of 364 swaps are panorama-checkable
+  (successors are 2026 sightings, panoramas mid-2025). Fixed-word looks letter the successor (`boardWord`); title
+  case keeps Dutch IJ.
+- **Host-fit round 3 (lane/shops-ride-review-20261211), shopHost still off:** multi-tenant units (1,890 businesses on
+  1,052 pands, was 569/480) and measured pui paint on the ten shopping streets (17 % → 70 % of pands; 854 MB of
+  panoramas). Publishing the extract also gives independents their pale measured paint on the default path.
+- **Street fixes default on (lane/street-fixes-20261211):** benchClear, beltArches, kerbEnds, kerbGutter, muted
+  klinkers, decided inside the ground cell (`TRIAL_DEFAULTS_ON`) so bakes match the game. `deckBisect` (off) reads a
+  deck's station between smoothed bisectors: torn decks 91 → 59 city-wide (census
+  `scripts/own-ground/deck-cliff-census.ts`); BRU0448 and BRU0611 got slightly worse, so it waits on a look.
+- **Models:** lab111 (own builder), brede-school-kinkerbuurt, wg-helmersplantsoen-1-11, wg-bastiaansestraat-2-10,
+  wg-pesthuislaan-2-88 (lane/models-kinker-wg-20261211); nieuwe-spiegelstraat-2-18 and the Herengracht 470 ground floor
+  (lane/mon-nieuwe-spiegelstraat-2-18-20261211). The NS frame needed a first-person street pose: the map-camera
+  capture cannot stand in an 8 m street.
+- **Integration:** `.cache/retail-ground` must be reachable from the integrate worktree (symlinked to the primary's
+  cache), or `build-shop-refine --publish` silently publishes 0 refinements and `staleness.ts` crashes.
+
+## Ride round 2026-12-11: camera views, slower first person, bike HUD, terraces on, chain colours from one source, two monument rows
+
+- **Camera (lane/close-chase-20261211).** V cycles chase → close chase (74°, +1.6 zoom, about a 23 m eye) → first
+  person, stored in `canalRecallCam` (`fpsCamera.ts` `CAM_VIEWS`, `nextCamView`, `?cam=`). First person caps speed at
+  0.55 of the bike's (`?fpsSpeed=0.2–1`) and eases into the cap over 0.5 s; `car.js` clamps instantly, so player.js
+  sets `maxSpeed` to max(cap, |eased|). David asked for both on 12-11.
+- **Terraces on by default** (David 12-11, note 1607de66): `TERRACES_DEFAULT = true`, `?terraces=0` off. Frames at
+  five spots held 60 fps; Leidseplein adds 9–12 draws and ~32 k triangles, built in ~2 ms.
+- **Bike HUD (lane/bike-hud-20261211).** First person draws omafiets bars, bell, stem, head tube and fork in their
+  own scene after the world on a cleared depth buffer (`engine/bikeHud.ts` maths, `bikeHudLayer.ts`): 2 draws, 434
+  triangles, ~0.1 ms. Steer eased and capped at 0.32 rad; head-look turns the camera, not the bars; hidden off the
+  bike (boat, ferry, tram). `?bikeHud=0` creates nothing (`tests/e2e/bike-hud.spec.ts`).
+- **Chain colours from one source (lane/shops-onesource-20261211).** The gallery follows the game's chain data;
+  `build-chain-logos.ts` ignores INDIE templates, so the generator no longer drifts from the table. Board colours
+  are read from panoramas white-balanced against a neutral patch in the same crop and snapped to the brand palette
+  within CIE76 22 (`retailBoardColour.ts`, receipts under "wb" in `chain-board-receipts.json`). Burger King, Odido and
+  Coffee Company are judgement overrides (glossy panels reflect sky). Plate logos on a board of another colour are
+  keyed to their ink; Jysk is lettered. Full repack: 136 logos on 13 pages (was 21; page 22 would break the 256-layer
+  limit). FEBO untouched pending David.
+- **Monuments:** prins-hendrikkade-142-152 (lane/mon-binnenkant-20261211), herengracht-464-474 (lane/mon-nieuwe-spiegelstraat-20261211; six Golden Bend houses, lod2 396 tris) and westermarkt-1-17
+  (lane/mon-keizersgracht-218-20261211; 8 pands, 7 monuments; lod2 cap 360 because at 400 the silhouette guard
+  re-baked to 32 KB and broke the fleet lod2 average).
+- **Worker flags (found by three shop lanes at once):** a new flag added to `engine/workerPool.ts`
+  `withWorkerFlags` reaches the mesh workers only after every bundle that carries a copy is rebuilt:
+  three-buildings, building-tiles, own-ground-game (`build:canal-3d`) and engine. Frames shot with only some of them
+  rebuilt silently show flag-off, and the default world draws shop fronts from baked shells (use `?world=live`).
+
+## Chain boards: Zeeman, Vomar, Kwantum, Praxis take their photo colours (2026-12-10)
+
+David approved moving the shopfront gallery's photo-correct colours into the game's chain data. Done in
+`data/retail-ground/chain-overrides.json`: Zeeman yellow `#f4c818` / blue letters; Vomar `#d9262e` (the panorama
+readers' measured red, not the gallery's guess) with a white logo ink; Kwantum orange `#e86418` with a white logo ink;
+Praxis dark grey `#3a3e42` / yellow. Vomar previously went red only through `chainBoardFix`, which drops the logo;
+with the red in its table the fix no longer fires and the white script logo shows (`retailR2.test.ts` updated).
+Het Zwarte Fietsenplan stays white: the readers saw a white-painted pui with dark capitals in three 2025 panoramas,
+against one panorama behind the gallery's black. `build-chain-logos.ts --incremental` has drifted from the committed
+table (a full re-run would change dozens of chains' templates), so only the four entries were patched in
+`retailChains.gen.ts` and only their logo cells were packed (page 20); three unused cells the run also packed
+(goudwisselkantoor, boels, geldmaat, none of them in the table) were left out of the pack.
+
+## Shopfront gallery cards: Simon Meijssen's art deco, drawn logos back, logo-background fix (2026-12-10)
+
+- David: "Simon Meijssen is missing the art-deco vibe", and review antigravity's 2026-12-08 storefront work. Cause: the gallery's 3D card renderer (shopfronts.html `makeCleanFascia`) kept a hand-made `preferCrispText` list that replaced a chain's drawn wordmark with plain system-ui text, and Simon Meijssen's drawn tile-frieze wordmark (after city panorama recording_2025-07-30_08-35-53_00865) was on it; the card also ignored the chain data's `frame` and `awning`.
+- lane/shopfront-cards-20261210 (fe29423490, 067cf3e904): Simon Meijssen's card draws the tile frieze edge to edge, amber relief-tile pilasters with green insets, a brown awning with gold "SIMON MEIJSSEN" / "BROODBAKKER SINDS 1910", and an arched glazed timber door. Cards take `frame`/`awning` from the chain data (new bundle export `lookupRetailChainLook`). Drawn logos restored, each checked against one city panorama: grapedistrict, Wok to Walk, Blokker, New York Pizza, Anne&Max, Salsa Shop, Simon Lévelt, Vlaamsch Broodhuys (the plain text misspelled it). Logo-background fix: a letter touching the logo's top-left corner no longer paints the whole board in ink (Blokker, Wok to Walk, TK Maxx, Lucardi, Bloem, Birkenstock, Hunkemöller, Spar Express, America Today). New York Pizza loses an invented striped awning.
+- Kept as plain text where the photo matches it better (Zeeman, Vomar, Kwantum, Het Zwarte Fietsenplan, Praxis, De Pizzabakkers), the logo is the wrong shape (Cafecito, Keurslager, Leen Bakker, Lidl, Loetje), or no usable photo was found (Jumbo, Dirk, AH and 14 more).
+- 18 card renders re-made in the screenshots repo (ui/shopfronts/3d). Checks: lint, shopfrontIndex tests 3/3, shopfronts-page e2e 8/8.
+
+## Monument ensembles, round 1: Kloveniersburgwal 39–55, Herengracht 174–184, Keizersgracht 181–183, Raadhuisstraat 38–50, Prins Hendrikkade 162–175, Brouwersgracht 158–160, Korte Prinsengracht 97–101, Brouwersgracht 122–134, the old lane's five Centrum ensembles, Prins Hendrikkade 159–161 and 176, Rapenburg 41/51, Singel 184–208, Oudezijds Achterburgwal 133–155, Driekoningenstraat 1–17 (2026-12-09)
+
 - **Programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure; the canal-ring boundary from 2026-12-08 is lifted. Baseline 15.9 % of 12,420 monument pands in a bespoke model.
 - **kloveniersburgwal-39-45** (K39 / Nieuwe Hoogstraat 2 corner shop-house 1892, K41, K43, K45, Nieuwe Hoogstraat 2A; rijksmonuments 2980–2982, 1995, gemeentelijk 211053) and **kloveniersburgwal-47-55** (K47 "vierraamsgevel" with stone ground storey and entablature, K49 with frieze and crest, K51 neck gable (not a monument, closes the row), K53 white stucco with arched openings and a pediment with oculi, K55 point gable with red shutters): every front laid out from January leaf-off panoramas and a 2023 frontal view across the canal, house order checked against BAG addresses, register text read per house, one roof per house via `houseShells`. Per-id lod2 caps of 500 keep the fleet lod2 average under its 14 KB budget. Before these the stretch drew as an empty lot in game.
 - **herengracht-174-184** (H174 hardstone, H176 red stucco with its white shopfront, H178, Druck's 1772 Louis XVI double house at H182, Berlage and Bonda's sandstone corner block at H184 / Raadhuisstraat 32 with tower, oriels, crenellations and pointed gables), **keizersgracht-181-183** (brick sash house; white stucco stepped gable), **raadhuisstraat-38-50** ('t Binnenhuis with its lettered tableau and three round-arched shop openings, the two erker houses at 42 and 44, 38–40 with its west travee and the shop in Herengracht 182's garden wall): fronts laid out from 2021 canal-boat and December 2024 panoramas, heights checked against a metre grid on the matched sheets, `houseShells` roofs except H184 (tower and cross gables keep the 3DBAG roof). Herengracht 180 is not a monument and stays on the tiles. Per-id lod2 caps of 600 for the two corner runs.
@@ -44,8 +124,11 @@
 - **brouwersgracht-122-134** (122 with its raised middle cornice and vase, 124's neck gable with claws and palmette, 126's neck gable with garlands and shell over a white ground floor with a carriage arch, 128 (not a monument; closes the row), C. Blok's 1876 pastorie front at 130–134 with rusticated pilasters and a garland band; plus the 0.95 m gang between 124 and 126, which has no BAG pand and drew as lawn): fronts from a 2023 leaf-off quay run and a canal-boat view (that boat panorama needs `--eye=2.0`), register texts 783–785 and 200618 read per house. lod2 cap 400.
 - **The old Centrum lane's five ensembles, taken over and redrawn** (lane/centrum-ensembles-20261208 was never merged; its builders were raw material): **brouwersgracht-48-56** (five neck gables and 46's bell gable, white puis, 48's tall door and souterrain, 52's gevelsteen, the side walls of 46 and 56), **keizersgracht-557-565** (557 has two bays, not three; the double stoop belongs to 561/563; 563's pui was one house off), **keizersgracht-208-216** (216's sandstone five-bay front, 214's festoon neck gable, 212's cornice and crest, 210's neck gable, 208's pilasters and bell gable; BAG's 1.1 m stoop juts drawn as stoops), **oudezijds-achterburgwal-74-82** (with Oudezijds Voorburgwal 101 on its through-lot; the Rectorswoning's number had been on the wrong house) and **singel-20-34** (the corner house is Singel 16; Singel 16–36 and Brouwersgracht 1–5 house by house, the big BAG pand cut into six): every front from rectified panoramas, register text per house, `houseShells` roofs, the rule-placed parts gone.
 - **prins-hendrikkade-176** (the VOC warehouses: two trapezium gables with copings and oculi, four stone-framed loading columns with windkast hoods, green shutters under red segmental arches, the banded gateway with its pediment), **prins-hendrikkade-159-161** (A.L. van Gendt's 1902–03 shipping office on the Peperstraat corner with its cross gable, erkers and bell gable; 160's door case and stoop; 161's attic band) and **rapenburg-41-51** (41's slate-blue front over a white pui; Posthumus Meyjes' 1913 school with its lisenes rising to pinnacles, speklagen, a diamond frieze, the barred portiek and the tile tableau): finishing the Rapenburg / Prins Hendrikkade cluster. Before these, 51's plot drew as empty paving.
+- **singel-184-208** (Singel 184–208 between the Oude Leliestraat and the Driekoningenstraat: Clausing's 1909 corner house with its Oude Leliestraat side, 186's sandstone front and bust crest, 188's and 192's neck gables, Laarman's stucco 190, the Associatie Cassa bank 194–198 with its eight arched axes and mansard, Van Gendt's De Drie Koningen 200–208 with its lettered stone base and its Driekoningenstraat side; the closed gang between 192 and 194 as a slot) and **oudezijds-achterburgwal-133-149** (nine houses from the Bethaniënstraat to the Oude Hoogstraat: 135's and 143's neck gables, 137's five-bay double house, 139's black front with its round crest, Wennink's 1886 speklagen front at 145, the cream corner house 149A with its pediment and Oude Hoogstraat side; 141, not a monument, left to the tiles).
+- **oudezijds-achterburgwal-151-155** (the shared 1642–43 lisenen front of 151–155 with its pedimented windows, attic oculi in cartouches, 153's white pui and 155's arched ground floor; Stuyt and Cuypers' 1901–02 Oude Hoogstraat 2 corner with its stepped gables; Oude Hoogstraat 6, 8 and 12; OH 4 and 10, not monuments, left to the tiles). The stepped gable with window holes is a builder-local helper (`stepGable`), not yet a kit component.
+- **driekoningenstraat-1-17** (the Driekoningenstraat south side with Singel 210–214: Singel 210's 1785 corner block with its triglyph frieze and raised attic, 212's stone neck gable, 214's c.1885 front with its balustrade; DK 1F–G, 3, 5 and 11's point gables with hoist beams and shopfronts, DK 7's crested strip dormers and carriage arch, DK 15's gable; the 1917 Herengracht 201 corner with its rustica base, six stone-dressed axes and erker). Hipped roofs on the two corners via `mansardPerPand`. The candidate pand ids in the brief were wrong; the lane re-derived all eleven from BAG.
 - **lod2 budget:** merged together, the round's models put the fleet lod2 average a hair over 14 KB (each lane had fitted it alone). Lowered caps: brouwersgracht-48-56 450, herengracht-174-184 500, raadhuisstraat-38-50 480; keizersgracht-557-565 keeps its 1.0 m error cap (removing it lets the silhouette guard re-bake at 0.75 m, which is bigger).
-- **Checks:** tsc, test:landmark-kits, test:landmark-lod, check:manual-landmarks 819, check:window-stickers 836, check:landmark-lods, check:osm-under-models, test:building-taxonomy, modelOverlap, covers rebuilt, check:covers, check:stale-installs.
+- **Checks:** tsc, test:landmark-kits, test:landmark-lod, check:manual-landmarks 823, check:window-stickers 840, check:landmark-lods, check:osm-under-models, test:building-taxonomy, modelOverlap, covers rebuilt, check:covers, check:stale-installs.
 
 ## Round 41: Roodenburgh's Surinameplein, De Jong's De Lairessestraat row (2026-12-09)
 

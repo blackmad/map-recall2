@@ -39,6 +39,11 @@ export interface ChunkManifestEntry {
    * slots and shopfronts on its side street faces, from shop-templates.json as of `asOf`. Drawn unless `?kitRetail=0`.
    */
   kitRetail?: {modelUrl: string; sha256: string; bytes: number; triangles: number; asOf: string};
+  /**
+   * Kit tenant dress variant (kitRetail/kitDress.ts, lane shop-kit-dress-20261211): the kit retail compile plus chain rows
+   * lettered in the chain's board colours (kitRetail.ts dressShopSlot). Drawn only with `?kitDress=1`.
+   */
+  kitDress?: {modelUrl: string; sha256: string; bytes: number; triangles: number; asOf: string};
   footprint: {type: 'MultiPolygon'; coordinates: number[][][][]};
   pands: Pick<PandMeta, 'recipeId' | 'pandId' | 'buildingId' | 'address' | 'frontage' | 'bounds' | 'triangles' | 'ranges'>[];
   /**

@@ -24,6 +24,7 @@
 import earcut from 'earcut';
 import { emptyMesh, vertex, type MeshArrays } from './drape.js';
 import type { HeightFn, Vec2 } from './surface.js';
+import { clearBenches, duplicateLines, type BenchPoint, type ClearLine } from './benchClearance.js';
 
 /**
  * Geometry in the cell file is in the game's local frame (groundStore toLocal, metres east/north of 4.9 E
@@ -553,6 +554,20 @@ function playPiece(m: MeshArrays, k: ParkPointKind, p: Vec2, a: number, z: numbe
   }
 }
 
+/** benchClear: the cell's benches near its walls, fences and hedges, moved clear (point index -> place and facing). */
+function benchesClear(cell: ParksCell, lines: readonly { k: ParkLineKind; pts: Vec2[] }[]): Map<number, BenchPoint> {
+  const clear: ClearLine[] = [
+    ...lines.map(l => ({ pts: l.pts, closed: l.pts.length > 3 && Math.hypot(l.pts[0][0] - l.pts[l.pts.length - 1][0], l.pts[0][1] - l.pts[l.pts.length - 1][1]) < 0.05 })),
+    ...cell.hedges.map(h => { const r = decodeLine(h[0]); return { pts: r.length && (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) ? [...r, r[0]] : r, closed: true }; }),
+  ];
+  const idx = cell.points.flatMap((pt, i) => (pt.k === 'bench' ? [i] : []));
+  const before = idx.map(i => ({ p: [cell.points[i].p[0] / 10, cell.points[i].p[1] / 10] as Vec2, a: cell.points[i].a ?? 0 }));
+  const after = clearBenches(before, clear);
+  const out = new Map<number, BenchPoint>();
+  idx.forEach((i, k) => { if (after[k] !== before[k]) out.set(i, after[k]); });
+  return out;
+}
+
 /**
  * The park meshes of one cell. `height` is the land surface the other flat
  * layers drape on (groundCell `onLand`); `lod` 1 (far ring) keeps surfaces
@@ -560,7 +575,7 @@ function playPiece(m: MeshArrays, k: ParkPointKind, p: Vec2, a: number, z: numbe
  * `touch` (a `touch` detail cell, CANAL-RECALL-7) drape the surfaces as `lod` 1
  * does and drop the same objects while keeping the cell's LOD 0 semantics.
  */
-export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
+export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
   const layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>> = {};
   const fine = lod === 0 && !touch;
   const get = (l: ParkLayer | SharedLayer, colours = false) => (layers[l] ??= emptyMesh(colours));
@@ -580,8 +595,12 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
   }
   const hedge = get('hedge', true);
   for (const h of cell.hedges) hedgeBlock(hedge, h.map(decodeLine), height, 1.05);
-  for (const l of cell.lines) {
-    const line = decodeLine(l.g);
+  // benchClear (benchClearance.ts, feedback 9a4d3e2c): a line drawn twice (one ring from two sources) is drawn once.
+  const lines = cell.lines.map(l => ({ k: l.k, pts: decodeLine(l.g) }));
+  const dupLines = trial.benchClear ? duplicateLines(lines) : null;
+  for (let li = 0; li < cell.lines.length; li++) {
+    if (dupLines?.has(li)) continue;
+    const l = cell.lines[li], line = lines[li].pts;
     if (l.k === 'hedge') stats.hedgeM += strip(hedge, line, height, 0.8, 1.1, C.hedge, C.hedgeTop);
     else if (fine && l.k === 'fence') stats.fenceM += fence(get('furniture', true), line, height);
     else if (fine && l.k === 'wall') stats.wallM += strip(get('furniture', true), line, height, 0.3, 0.75, C.wall, C.wallCap);
@@ -589,13 +608,16 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
   // Benches, lamps and play pieces: objects on the ground, not the ground (a `touch` cell leaves them out).
   if (fine) {
     const f = get('furniture', true);
-    for (const pt of cell.points) {
-      const p: Vec2 = [pt.p[0] / 10, pt.p[1] / 10], z = height(p[0], p[1]);
-      if (pt.k === 'bench') { bench(f, p, pt.a ?? 0, z); stats.benches++; }
+    // benchClear: benches mapped on a wall, fence or hedge stand clear of it, backs to it (benchClearance.ts).
+    const cleared = trial.benchClear ? benchesClear(cell, lines) : null;
+    cell.points.forEach((pt, pi) => {
+      const c = cleared?.get(pi);
+      const p: Vec2 = c ? c.p : [pt.p[0] / 10, pt.p[1] / 10], z = height(p[0], p[1]);
+      if (pt.k === 'bench') { bench(f, p, c ? c.a : pt.a ?? 0, z); stats.benches++; }
       else if (pt.k === 'lamp') { lamp(f, p, z); stats.lamps++; }
       else { playPiece(f, pt.k, p, pt.a ?? 0, z); stats.play++; }
       if (pt.gen) stats.generated++;
-    }
+    });
   }
   for (const k of Object.keys(layers) as (ParkLayer | SharedLayer)[]) if (!layers[k]!.indices.length) delete layers[k];
   return { layers, stats };
