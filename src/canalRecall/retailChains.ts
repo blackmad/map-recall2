@@ -48,5 +48,9 @@ export const CHAINS_OWN_FRONT: ReadonlySet<string> = new Set(['benu',
   'ace-and-tate', 'bouwmaat', 'kwantum', 'pontmeyer', 'technische-unie', 'wok-to-walk', 'hans-anders', 'karwei', 'makker',
   'wok-to-go', 'johnny-s-burger-company', 'kwalitaria', 'toolstation', 'keuken-kampioen', 'keukenconcurrent', 'kvik',
   'maxi-zoo', 'sanistunter', 'schoonenberg', 'smullers', 'tk-maxx', 'used-products', 'dirck-iii', 'eazie', 'grandoptical',
-  'intertoys-xl', 'julia-s']);
+  'intertoys-xl', 'julia-s',
+  // Lane shops-onesource-20261211: Het Zwarte Fietsenplan drew as a plain bike shop (the bike template has not won, so
+  // the chain's colours never applied); four 2025 panoramas show dark capitals on a white fascia
+  // (data/retail-ground/chain-board-receipts.json).
+  'het-zwarte-fietsenplan']);
 export const chainOwnFront = (key: string): boolean => CHAINS_OWN_FRONT.has(key);

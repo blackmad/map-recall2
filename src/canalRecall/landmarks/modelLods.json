@@ -1283,15 +1283,16 @@
   }
  },
  "lab111": {
-  "sourceHash": "83902baf7de6eb99",
+  "sourceHash": "9cfadce5b0e98a5f",
   "buildVersion": 2,
-  "bytes": 48864,
-  "triangles": 2728,
+  "bytes": 49684,
+  "triangles": 2803,
   "lod2": {
-   "sourceHash": "83902baf7de6eb99",
+   "sourceHash": "9cfadce5b0e98a5f",
    "buildVersion": 6,
-   "bytes": 6352,
-   "triangles": 184
+   "bytes": 11084,
+   "triangles": 350,
+   "cap": 350
   }
  },
  "occii": {
@@ -10389,6 +10390,97 @@
    "bytes": 13872,
    "triangles": 295,
    "cap": 300
+  }
+ },
+ "prins-hendrikkade-142-152": {
+  "sourceHash": "f41baaa0c5ff44e3",
+  "buildVersion": 2,
+  "bytes": 106784,
+  "triangles": 6932,
+  "lod2": {
+   "sourceHash": "f41baaa0c5ff44e3",
+   "buildVersion": 6,
+   "bytes": 12840,
+   "triangles": 373,
+   "cap": 300
+  }
+ },
+ "westermarkt-1-17": {
+  "sourceHash": "e30cbc9e1d77239a",
+  "buildVersion": 2,
+  "bytes": 58684,
+  "triangles": 2642,
+  "lod2": {
+   "sourceHash": "e30cbc9e1d77239a",
+   "buildVersion": 6,
+   "bytes": 14804,
+   "triangles": 359,
+   "cap": 360
+  }
+ },
+ "herengracht-464-474": {
+  "sourceHash": "fe4e8055f1024ded",
+  "buildVersion": 2,
+  "bytes": 55956,
+  "triangles": 2969,
+  "lod2": {
+   "sourceHash": "fe4e8055f1024ded",
+   "buildVersion": 6,
+   "bytes": 13400,
+   "triangles": 396,
+   "cap": 400
+  }
+ },
+ "brede-school-kinkerbuurt": {
+  "sourceHash": "6488206b888009e8",
+  "buildVersion": 2,
+  "bytes": 47384,
+  "triangles": 2390,
+  "lod2": {
+   "sourceHash": "6488206b888009e8",
+   "buildVersion": 6,
+   "bytes": 10992,
+   "triangles": 350,
+   "cap": 350
+  }
+ },
+ "wg-helmersplantsoen-1-11": {
+  "sourceHash": "e61dddb76995caa9",
+  "buildVersion": 2,
+  "bytes": 70032,
+  "triangles": 3844,
+  "lod2": {
+   "sourceHash": "e61dddb76995caa9",
+   "buildVersion": 6,
+   "bytes": 11240,
+   "triangles": 346,
+   "cap": 350
+  }
+ },
+ "wg-bastiaansestraat-2-10": {
+  "sourceHash": "43a948c580fa8cd1",
+  "buildVersion": 2,
+  "bytes": 69176,
+  "triangles": 3786,
+  "lod2": {
+   "sourceHash": "43a948c580fa8cd1",
+   "buildVersion": 6,
+   "bytes": 11328,
+   "triangles": 348,
+   "cap": 350
+  }
+ },
+ "wg-pesthuislaan-2-88": {
+  "sourceHash": "851b97308986eb41",
+  "buildVersion": 2,
+  "bytes": 61656,
+  "triangles": 3399,
+  "lod2": {
+   "sourceHash": "851b97308986eb41",
+   "buildVersion": 6,
+   "bytes": 10680,
+   "triangles": 348,
+   "cap": 350
   }
  }
 }

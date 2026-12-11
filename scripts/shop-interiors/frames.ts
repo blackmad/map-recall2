@@ -1,0 +1,103 @@
+// Shop-interior regression frames (lane shop-interiors-20261211): David's 12-11 ride notes as named poses, the
+// panorama cut to the game's first-person pose beside the game today and with the lane's flags.
+//
+//   npx tsx scripts/shop-interiors/frames.ts prep        # pick panoramas, cut the photo at the game pose, write the job
+//   PW_PORT=4494 BUNDLES_DIR=<bundles> SHOP_FRAMES_JOB=<OUT>/job.json \
+//     bash /tmp/canal-pw.sh npx playwright test tests/e2e/shop-interiors-frames.spec.ts --project=desktop --workers=1
+//   npx tsx scripts/shop-interiors/frames.ts sheet       # photo | today | with, one row per pose
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import sharp from 'sharp';
+import { captureYear, listPanoramas, orderRecencyFirst, pickRecencyFirst } from '../panoramas/pick.ts';
+import { cutPerspective, loadEquirect } from '../house-frames/photo.ts';
+import { fpsFor, frameFor, gridConvergenceDeg, PANO_EYE_HEIGHT_M, type FramePose } from '../house-frames/pose.ts';
+import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
+import { FPS_FOV_DEG } from '../../src/canalRecall/engine/fpsCamera.ts';
+
+export const OUT = process.env.SHOP_FRAMES_OUT ?? '/Users/blackmad/Code/map-recall2-worktrees/_pruned-sheets/shop-interiors-20261211/frames';
+const W = 1440, H = 900;
+/** Variant name -> extra query (after ?engine=own&cam=fps). */
+const VARIANTS: Record<string, string> = JSON.parse(process.env.SHOP_FRAMES_VARIANTS ?? '{"today":"","with":"&shopRooms2=1&shopKinds2=1&queerFlags=1"}');
+
+/** The ride notes (feedback id) as named regression poses: target = the shop's OSM point. */
+export const SHOP_POSES: { key: string; label: string; target: [number, number]; lookDownDeg?: number; pano?: string; minM?: number; maxM?: number }[] = [
+  { key: 'ah-c80559c2', label: 'c80559c2 Albert Heijn, Bilderdijkstraat (sad supermarket room)', target: [4.87073, 52.37037] },
+  { key: 'washomatic-27636aa8', label: '27636aa8 Wash-o-Matic, De Clercqstraat (launderette)', target: [4.873615, 52.371552] },
+  { key: 'coolblue-8318be3f', label: '8318be3f Coolblue, Bilderdijkstraat 91 (appliances, not phones)', target: [4.871001, 52.369348] },
+  { key: 'pamela-2011111c', label: '2011111c / 14c72c27 Pamela, Jacob van Lennepstraat 86 (queer bar, flag)', target: [4.871893, 52.36597] },
+  { key: 'walst-34fc9d56', label: '34fc9d56 Electro Walst, Jan Pieter Heijestraat 152 (lamp shop)', target: [4.864541, 52.361644] },
+  { key: 'trakteren-c544841b', label: 'c544841b Trakteren, Jan Pieter Heijestraat 119A (coffee bar)', target: [4.864234, 52.362638] },
+  { key: 'makelaar-bert-ee4d4a77', label: 'ee4d4a77 Makelaar Bert, Jan Pieter Heijestraat (office)', target: [4.86343, 52.363341] },
+];
+
+type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
+const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
+
+/** Street panoramas 6-25 m from the shop, daytime (shops lit and open), recency first, nearest to 10 m. */
+async function pickPanos(t: (typeof SHOP_POSES)[number]): Promise<{ rec: Pano; d: number; heading: number }[]> {
+  const [lng, lat] = t.target;
+  const listed = await listPanoramas({ near: [lng, lat], radius: t.maxM ?? 25, pageSize: 200 }, 1);
+  const all: { rec: Pano; d: number; heading: number }[] = [];
+  for (const p of listed as Pano[]) {
+    if ((p.tags ?? []).includes('surface-water')) continue;
+    const [plng, plat] = p.geometry.coordinates, dx = (lng - plng) * M(lat), dy = (lat - plat) * 110_540, d = Math.hypot(dx, dy);
+    if (d < (t.minM ?? 6) || d > (t.maxM ?? 25)) continue;
+    all.push({ rec: p, d, heading: (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360 });
+  }
+  if (t.pano) return all.filter(a => a.rec.pano_id === t.pano);
+  const score = (p: Pano) => {
+    const h = +p.timestamp.slice(11, 13);
+    return (h >= 8 && h <= 17 ? 4 : 0);
+  };
+  const near12 = (a: { d: number }, b: { d: number }) => Math.abs(a.d - 10) - Math.abs(b.d - 10);
+  const r = pickRecencyFirst(all, { year: a => captureYear(a.rec), usable: a => score(a.rec) >= 4 || 'night capture', quality: near12 });
+  const rest = orderRecencyFirst(r.rejected.map(x => x.item), { year: a => captureYear(a.rec), prefer: a => -score(a.rec), preferWindowYears: Infinity, preferMaxYearsOlder: Infinity, quality: near12 });
+  return [...r.ordered, ...rest];
+}
+
+async function prep(): Promise<void> {
+  mkdirSync(OUT, { recursive: true });
+  const poses: unknown[] = [];
+  for (const t of SHOP_POSES) {
+    let pick: Awaited<ReturnType<typeof pickPanos>>[number] | null = null, img = null;
+    const badMissions = new Set<string>(), mission = (id: string) => id.replace(/_pano_.*$/, '');
+    for (const cand of (await pickPanos(t)).slice(0, 30)) {
+      if (badMissions.has(mission(cand.rec.pano_id))) continue;
+      img = await loadEquirect(cand.rec, 'full'); if (img) { pick = cand; break; }
+      badMissions.add(mission(cand.rec.pano_id)); console.log(`${t.key}: ${cand.rec.pano_id} image unavailable, skipping its mission`);
+    }
+    if (!pick || !img) { console.log(`${t.key}: no panorama`); continue; }
+    const [plng, plat] = pick.rec.geometry.coordinates;
+    const rd = lngLatToRd(plng, plat);
+    const pose: FramePose = { rd: { x: rd[0], y: rd[1] }, lngLat: [plng, plat], eyeHeightM: PANO_EYE_HEIGHT_M, cameraNap: null, headingDeg: pick.heading, lookDownDeg: t.lookDownDeg ?? 10, vfovDeg: FPS_FOV_DEG, width: W, height: H, clipped: [] };
+    const cut = cutPerspective(img, frameFor(pose), gridConvergenceDeg(pose.lngLat));
+    await sharp(Buffer.from(cut.data), { raw: { width: cut.width, height: cut.height, channels: 3 } }).png().toFile(`${OUT}/${t.key}-photo.png`);
+    poses.push({ key: t.key, label: t.label, lngLat: pose.lngLat, headingDeg: pose.headingDeg, fps: fpsFor(pose), pano: pick.rec.pano_id, panoTime: pick.rec.timestamp, distanceM: +pick.d.toFixed(1) });
+    console.log(`${t.key}: pano ${pick.rec.pano_id} ${pick.rec.timestamp.slice(0, 10)} at ${pick.d.toFixed(1)} m, heading ${pick.heading.toFixed(0)}`);
+  }
+  writeFileSync(`${OUT}/job.json`, JSON.stringify({ out: OUT, width: W, height: H, dpr: 2, poses, variants: VARIANTS }, null, 1));
+}
+
+async function label(file: string, text: string, w: number, h: number): Promise<Buffer> {
+  const svg = Buffer.from(`<svg width="${w}" height="30"><rect width="${w}" height="30" fill="black" opacity="0.72"/><text x="10" y="21" font-size="15" font-family="Helvetica" fill="white">${text.replace(/&/g, '&amp;')}</text></svg>`);
+  return sharp(file).resize(w, h).composite([{ input: svg, top: 0, left: 0 }]).jpeg({ quality: 86 }).toBuffer();
+}
+
+async function sheet(): Promise<void> {
+  const job = JSON.parse(readFileSync(`${OUT}/job.json`, 'utf8'));
+  const pw = 720, ph = 450, gap = 6, rows: Buffer[] = [];
+  for (const p of job.poses) {
+    const names = Object.keys(job.variants), files = [`${OUT}/${p.key}-photo.png`, ...names.map(n => `${OUT}/${p.key}-${n}.png`)];
+    if (!files.every(existsSync)) { console.log(`${p.key}: missing frames`); continue; }
+    const caps = [`panorama ${p.pano} ${p.panoTime.slice(0, 10)} (CC BY 4.0) | ${p.label}`, ...names.map(n => `${n}: ?engine=own&cam=fps${job.variants[n]}`)];
+    const panels = await Promise.all(files.map((f, i) => label(f, caps[i], pw, ph)));
+    const row = await sharp({ create: { width: pw * files.length + gap * (files.length - 1), height: ph, channels: 3, background: '#111' } }).composite(panels.map((input, i) => ({ input, left: i * (pw + gap), top: 0 }))).jpeg({ quality: 86 }).toBuffer();
+    writeFileSync(`${OUT}/row-${p.key}.jpg`, row);
+    rows.push(row);
+  }
+  const total = rows.length * ph + (rows.length - 1) * gap, cols = 1 + Object.keys(job.variants).length;
+  await sharp({ create: { width: pw * cols + gap * (cols - 1), height: total, channels: 3, background: '#111' } }).composite(rows.map((input, i) => ({ input, left: 0, top: i * (ph + gap) }))).jpeg({ quality: 84 }).toFile(`${OUT}/sheet.jpg`);
+  console.log(`wrote ${OUT}/sheet.jpg (${rows.length} rows)`);
+}
+
+const cmd = process.argv[2];
+if (cmd === 'prep') await prep(); else if (cmd === 'sheet') await sheet(); else console.log('usage: frames.ts prep | sheet');

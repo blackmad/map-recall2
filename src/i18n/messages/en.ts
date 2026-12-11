@@ -356,6 +356,7 @@ export const en = {
   'help.panCamera': 'Pan camera',
   'help.recenter': 'Recenter',
   'help.tilt3d': '3D tilt (Chase view)',
+  'help.camView': 'Camera: chase, close chase, first person',
   'help.spin3d': 'Spin 3D camera around vehicle',
   'help.spinTrackpad': 'Spin 3D camera (trackpad twist in Safari)',
   'help.developerKeys': 'Developer keys',

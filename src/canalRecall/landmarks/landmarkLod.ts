@@ -156,6 +156,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'brouwersgracht-158-160': 500,
   // Brouwersgracht 122-134 (2026-12-09): seven canal houses on one front
   'brouwersgracht-122-134': 400,
+  // Westermarkt 1-17 with Keizersgracht 200 (2026-12-11): eight houses on the Westermarkt and the canal corner; at 400 the cap stopped binding (~390 tris) and the silhouette guard re-baked it to 32 KB
+  'westermarkt-1-17': 360,
+  // Herengracht 464-474 (2026-12-11): five Golden Bend double houses and the Nieuwe Spiegelstraat corner
+  'herengracht-464-474': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget
   'singel-184-208': 450,
   // Oudezijds Achterburgwal 133-149 (2026-12-09): nine canal houses and the corner's street side; the fleet lod2 average sits at
@@ -185,6 +189,17 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // stayed under the cap, the guard read the point gables as lost and re-baked at 0.75 m (~1,800 triangles, 38 KB, the set
   // average over its 14 KB budget); at 300 the bake fills the cap: 295 triangles, 13.9 KB
   'driekoningenstraat-1-17': 300,
+  // Prins Hendrikkade 142-152 (lane mon-binnenkant-20261211): eleven quay houses on one front. At 400 the 3 m bake stayed
+  // under the cap and the guard re-baked at 0.75 m (3,143 triangles, 61 KB); at 300 the bake fills it: 373 triangles, 12.8 KB
+  'prins-hendrikkade-142-152': 300,
+  // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
+  'brede-school-kinkerbuurt': 350,
+  // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet
+  'lab111': 350,
+  // Wilhelmina Gasthuis hoofdgebouw wings (same lane): 20k triangles of speklagen and sashes, cap with the fleet
+  'wg-helmersplantsoen-1-11': 350,
+  'wg-bastiaansestraat-2-10': 350,
+  'wg-pesthuislaan-2-88': 350,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

@@ -1,0 +1,366 @@
+{
+ "schemaVersion": 1,
+ "id": "brede-school-kinkerbuurt",
+ "pand": "0363100012147717",
+ "brief": "scripts/landmarks/brede-school-kinkerbuurt-brief.md",
+ "signature": [
+  "white-hoods",
+  "gym-glazing-crown",
+  "glazed-stair-halls",
+  "south-fascia"
+ ],
+ "walls": [
+  {
+   "tag": "w01-250",
+   "bearing": 250,
+   "lengthM": 33.7,
+   "centre": [
+    4.865234,
+    52.3643345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01501",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "gym-glazing-crown",
+     "kind": "window-shape",
+     "where": "centre, the 17.6 m band of tall glazing with the stepped metal-clad boxes over it",
+     "approxSizeM": [
+      17.6,
+      6.1
+     ],
+     "plan": "simplified",
+     "how": "GYM front: eleven 1.45 m lights 3.4-6.95 m in aluminium frames; eleven boxes 7.15-8.6 m alternately 0.6 and 0.3 m proud",
+     "seenIn": "recording_2025-07-31_10-53-44_01501"
+    }
+   ]
+  },
+  {
+   "tag": "w02-340",
+   "bearing": 340,
+   "lengthM": 31.6,
+   "centre": [
+    4.8653635,
+    52.364526
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002787_pano_0000_002270",
+   "capturedAt": "2022-09-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "gym-mural",
+     "kind": "other",
+     "where": "the whole north wall of the gym",
+     "approxSizeM": [
+      20,
+      7
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a painted image; house style puts no photo pixels on models and the wall faces a closed playground"
+     },
+     "seenIn": "TMX7316010203-002787_pano_0000_002270"
+    }
+   ]
+  },
+  {
+   "tag": "w03-160",
+   "bearing": 160,
+   "lengthM": 23.7,
+   "centre": [
+    4.8654845,
+    52.364231
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01581",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-250",
+   "bearing": 250,
+   "lengthM": 20.2,
+   "centre": [
+    4.8657225,
+    52.364606
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-70",
+   "bearing": 70,
+   "lengthM": 20,
+   "centre": [
+    4.8658825,
+    52.364822
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00115",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-hoods",
+     "kind": "window-shape",
+     "where": "over every window head on the street fronts",
+     "approxSizeM": [
+      1.9,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "hoods() boxBand 12 cm proud",
+     "seenIn": "recording_2025-07-31_10-53-44_00115"
+    },
+    {
+     "id": "glazed-stair-halls",
+     "kind": "other",
+     "where": "left end to 5.9 m and right end porch to 3.3 m",
+     "approxSizeM": [
+      2.6,
+      5.9
+     ],
+     "plan": "simplified",
+     "how": "full-height glazed openings in aluminium frames, 4 and 2 rows",
+     "seenIn": "recording_2025-07-31_10-53-44_00115"
+    },
+    {
+     "id": "red-tiles",
+     "kind": "other",
+     "where": "small red glazed squares in the brick beside windows",
+     "approxSizeM": [
+      0.36,
+      0.36
+     ],
+     "plan": "modelled",
+     "how": "tiles() 6 cm proud",
+     "seenIn": "recording_2025-07-31_10-53-44_00115"
+    }
+   ]
+  },
+  {
+   "tag": "w06-250",
+   "bearing": 250,
+   "lengthM": 17.6,
+   "centre": [
+    4.8656065,
+    52.364761
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002787_pano_0000_002271",
+   "capturedAt": "2022-09-02",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-340",
+   "bearing": 340,
+   "lengthM": 17.6,
+   "centre": [
+    4.8656895,
+    52.364874
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00197",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-70",
+   "bearing": 70,
+   "lengthM": 16.3,
+   "centre": [
+    4.865983,
+    52.3646585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00119",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "sun-screens",
+     "kind": "window-shape",
+     "where": "first-floor left two windows and one top window drawn down as dark screens",
+     "approxSizeM": [
+      1.9,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "dark-backed openings",
+     "seenIn": "recording_2025-07-31_10-53-44_00119"
+    },
+    {
+     "id": "entrance-door",
+     "kind": "other",
+     "where": "ground floor, second bay from the left, white door with transom",
+     "approxSizeM": [
+      1.65,
+      3.0
+     ],
+     "plan": "modelled",
+     "how": "DOOR opening with transom bar",
+     "seenIn": "recording_2025-07-31_10-53-44_00119"
+    }
+   ]
+  },
+  {
+   "tag": "w09-70",
+   "bearing": 70,
+   "lengthM": 10.4,
+   "centre": [
+    4.8656075,
+    52.364532
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00120",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-339",
+   "bearing": 339,
+   "lengthM": 10.3,
+   "centre": [
+    4.8657045,
+    52.3645045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-160",
+   "bearing": 160,
+   "lengthM": 5.6,
+   "centre": [
+    4.8659945,
+    52.36442
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00128",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-fascia",
+     "kind": "canopy",
+     "where": "white fascia band along the roof of the two-storey south range",
+     "approxSizeM": [
+      20,
+      0.75
+     ],
+     "plan": "simplified",
+     "how": "white top band 0.75 m on the low walls (zone)",
+     "seenIn": "recording_2025-07-31_10-53-44_00128"
+    },
+    {
+     "id": "red-awning",
+     "kind": "canopy",
+     "where": "over a first-floor window",
+     "approxSizeM": [
+      2.5,
+      0.8
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "a retractable fabric sun awning"
+     },
+     "seenIn": "recording_2025-07-31_10-53-44_00128"
+    }
+   ]
+  },
+  {
+   "tag": "w12-160",
+   "bearing": 160,
+   "lengthM": 5.2,
+   "centre": [
+    4.865989,
+    52.364582
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00125",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bay",
+     "kind": "other",
+     "where": "first-floor white glazed bay at the corner",
+     "approxSizeM": [
+      1.8,
+      2.4
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 1.8 m bay on a 5 m wall on the playground side; the zone draws the window it holds"
+     },
+     "seenIn": "recording_2025-07-31_10-53-44_00125"
+    }
+   ]
+  },
+  {
+   "tag": "w13-160",
+   "bearing": 160,
+   "lengthM": 4.1,
+   "centre": [
+    4.865715,
+    52.3643045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000053_pano_0000_000472",
+   "capturedAt": "2016-08-09",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-160",
+   "bearing": 160,
+   "lengthM": 4.1,
+   "centre": [
+    4.865805,
+    52.3643425
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000053_pano_0000_000470",
+   "capturedAt": "2016-08-09",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-160",
+   "bearing": 160,
+   "lengthM": 4.1,
+   "centre": [
+    4.865895,
+    52.3643795
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000053_pano_0000_000469",
+   "capturedAt": "2016-08-09",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

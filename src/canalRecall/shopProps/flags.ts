@@ -22,6 +22,8 @@ export const shopInteriorsOn = flag('__canalRecallShopInteriors', /[?&]shopInter
 export const shopInteriorsAllOn = flag('__canalRecallShopInteriorsAll', /[?&]shopInteriors=all\b/, 'SHOP_INTERIORS_ALL');
 /** `?shop3dInteriors=1` (SHOP_3D_INTERIORS=1): opt-in gate for Storefronts 2.0 3D interior prop models (off by default in production until signed off). */
 export const shop3dInteriorsOn = flag('__canalRecallShop3dInteriors', /[?&]shop3dInteriors=1\b/, 'SHOP_3D_INTERIORS');
+/** `?queerFlags=1` (QUEER_FLAGS=1): a rainbow flag outside each queerBar template (lane shop-interiors-20261211). */
+export const queerFlagsOn = flag('__canalRecallQueerFlags', /[?&]queerFlags=1\b/, 'QUEER_FLAGS');
 
 /** Feedback 91f17bb1 / 586ae05c (lane r23-a 2026-11-29, Ferdinand Bolstraat's barber from the air: "texture fighting in
  *  barber shop window", "mirrors acting weird?"): the barber station's mirror frame is four bars round its glass, as the

@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "wg-bastiaansestraat-2-10",
+ "pand": "0363100012233702",
+ "brief": "scripts/landmarks/wg-bastiaansestraat-2-10-brief.md",
+ "signature": [
+  "speklagen",
+  "segmental-sashes",
+  "iron-gallery"
+ ],
+ "walls": [
+  {
+   "tag": "w01-67",
+   "bearing": 67,
+   "lengthM": 35.9,
+   "centre": [
+    4.8710835,
+    52.3628365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02355",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-gallery",
+     "kind": "balcony-ironwork",
+     "where": "the cast-iron gallery along the side, deck at the first-floor sill",
+     "approxSizeM": [
+      34,
+      5
+     ],
+     "plan": "simplified",
+     "how": "wgGallery: white deck 4.6-4.95 m 2.2 m out on columns at ~3.6 m, rail at 5.6 m; the half-round arch tracery is a plain valance",
+     "seenIn": "recording_2025-07-31_08-46-40_02355"
+    },
+    {
+     "id": "speklagen",
+     "kind": "other",
+     "where": "yellow brick bands across every wall",
+     "approxSizeM": [
+      34,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "wgBands: 0.12 m yellow course every 0.65 m, grey strings at 5.6 and 10.9 m",
+     "seenIn": "recording_2025-07-31_08-46-40_02355"
+    },
+    {
+     "id": "segmental-sashes",
+     "kind": "window-shape",
+     "where": "white twelve-light sashes with brick segmental heads in three storeys",
+     "approxSizeM": [
+      1.36,
+      2.9
+     ],
+     "plan": "modelled",
+     "how": "wgWins, measured storeys on a 2.3 m pitch",
+     "seenIn": "recording_2025-07-31_08-46-40_02355"
+    }
+   ]
+  },
+  {
+   "tag": "w02-157",
+   "bearing": 157,
+   "lengthM": 33.2,
+   "centre": [
+    4.870753,
+    52.362682
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00095",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-337",
+   "bearing": 337,
+   "lengthM": 17,
+   "centre": [
+    4.870787,
+    52.362821
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02348",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-246",
+   "bearing": 246,
+   "lengthM": 11.6,
+   "centre": [
+    4.8708665,
+    52.3628985
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003573",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-249",
+   "bearing": 249,
+   "lengthM": 11.2,
+   "centre": [
+    4.8710065,
+    52.3626955
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000477_pano_0001_000336",
+   "capturedAt": "2019-11-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-157",
+   "bearing": 157,
+   "lengthM": 11.1,
+   "centre": [
+    4.871112,
+    52.3626685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00100",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-337",
+   "bearing": 337,
+   "lengthM": 11,
+   "centre": [
+    4.8709055,
+    52.3629655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02346",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-337",
+   "bearing": 337,
+   "lengthM": 9.5,
+   "centre": [
+    4.870592,
+    52.362797
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003574",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-338",
+   "bearing": 338,
+   "lengthM": 6.6,
+   "centre": [
+    4.870494,
+    52.3627535
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002060_pano_0000_003572",
+   "capturedAt": "2021-03-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gate-arch",
+     "kind": "other",
+     "where": "round-arched carriage gate at the foot of the north front (register: the gate is the central part of the complex)",
+     "approxSizeM": [
+      2.6,
+      3.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "the gate risaliet with the arms and the renaissance gable is the central pand, not this one; this wall shows only the gate side"
+     },
+     "seenIn": "TMX7316010203-002060_pano_0000_003572"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

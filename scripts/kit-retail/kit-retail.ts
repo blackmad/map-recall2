@@ -3,7 +3,7 @@
  * the live retail layer into their sign slots and onto their side street faces (src/canalRecall/kitRetail/).
  *
  *   node --import tsx scripts/kit-retail/kit-retail.ts [--out=artifacts/kit-retail/inventory.json]
- *        [--stage=hooft-29-63,...] [--stage-dir=staging/kit-retail] [--reads=data/kit-retail/side-face-reads.json | --reads=none]
+ *        [--stage=hooft-29-63,...] [--stage-dir=staging/kit-retail] [--dress] [--reads=data/kit-retail/side-face-reads.json | --reads=none]
  *
  * Inventory: every installed block-face chunk (chunks.json) and installed per-house recipe model (catalogue.json) with a
  * baked `shopfront`; how many disagree with shop-templates.json today (name, trade); how many have a side street face
@@ -43,6 +43,7 @@ const reads: SideFaceReads | null = readsArg !== 'none' && fs.existsSync(readsAr
 type Vetoed = {lengthM: number; why: string; bearingDeg: number; read: SideFaceRead['v']; conf: number};
 const vetoedOf = new Map<string, Vetoed[]>(), clippedCount = {n: 0};
 const chainWord = (k: string) => RETAIL_CHAINS[k]?.word;
+const chainLook = (k: string) => { const c = RETAIL_CHAINS[k]; return c ? {word: c.word, fascia: c.fascia, letters: c.letters, ...(c.awning ? {awning: c.awning} : {})} : undefined; };
 // A nameless chain-template row takes its pand's OSM name (nameChainFromOsm): only chain templates, matched by tags.
 const chainTemplateOf = (tags: Record<string, string>) => { const t = templateForTags(tags); return t && (CHAIN_TEMPLATES as readonly string[]).includes(t) ? t : null; };
 
@@ -198,7 +199,8 @@ if (stage) {
     const input = faceInputs.get(id);
     if (!input) { console.warn(`${id}: not an installed face`); continue; }
     const before = await compileFace(id, {outDir: path.join(dirOut, id, 'before')});
-    const after = await compileFace(id, {outDir: path.join(dirOut, id, 'after'), kitRetail: input});
+    // `--dress`: the tenant dress (kitRetail.ts dressShopSlot): chain rows letter the kit's sign in the chain's colours.
+    const after = await compileFace(id, {outDir: path.join(dirOut, id, 'after'), kitRetail: process.argv.includes('--dress') ? {...input, dress: chainLook} : input});
     const kr = (after.report as any).kitRetail;
     console.log(`${id}: tris ${before.report.triangles.chunk} -> ${after.report.triangles.chunk}, primitives ${before.report.primitives.chunk} -> ${after.report.primitives.chunk}; live names ${Object.values(kr.decisions).filter((d: any) => d.use === 'live').length}; corner shops ${kr.corners.filter((c: any) => !c.skipped).length} (skipped ${kr.corners.filter((c: any) => c.skipped).map((c: any) => `${c.pandId.slice(-6)}:${c.skipped}`).join(' ') || 'none'})`);
   }
