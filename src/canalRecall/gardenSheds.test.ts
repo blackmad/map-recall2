@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SHED_DEFAULT_HEIGHT_M, SHED_LID_HEX, SHED_WALL_HEXES, eavesOf, isGardenShed, isShedSized, ringAreaM2, shedHeightM, shedWallHex, streetWithin } from './gardenSheds.ts';
+import { SHED_DEFAULT_HEIGHT_M, SHED_LID_HEX, SHED_WALL_HEXES, eavesOf, isGardenShed, isShedSized, ringAreaM2, shedHeightM, shedWallHex, streetWithin, shedEavesEnabled } from './gardenSheds.ts';
 import { SegmentGrid } from './streetFronts.ts';
 import { ORIGIN, buildFeatureChunk, meshBuildingFor, type Feature } from './threeBuildingFeatures.ts';
 
@@ -62,4 +62,20 @@ test('the mesh draws a shed as a bare muted box at its own height, and drops it 
   assert.equal(near.buildingCount, 2);
   assert.equal(far.buildingCount, 1, 'the shed is not drawn beyond the near tier');
   assert.equal(buildFeatureChunk([unmarked, plain], 'photo', 'coarse').buildingCount, 2, 'with no streets nothing is dropped');
+});
+
+test('shedEaves (feedback a31904f5, stair tower 0363100012218959): a tall small pand is a shed only with the flag off', () => {
+  const g = globalThis as { __canalRecallShedEaves?: boolean };
+  const tower = feature('tower', box(0, 20, 3.8, 3.8), { height: 11.51, roofEavesHeightM: 10.7 });
+  const shed = feature('shed', box(10, 20, 2.5, 2.5), { height: 2.4 });
+  const prev = g.__canalRecallShedEaves;
+  try {
+    g.__canalRecallShedEaves = false;
+    assert.equal(isGardenShed(tower, street, ORIGIN), true, 'flag off: unchanged, the 14 m2 tower is a shed');
+    g.__canalRecallShedEaves = true;
+    assert.equal(isGardenShed(tower, street, ORIGIN), false, 'eaves 10.7 m > 4.5 m: not a shed');
+    assert.equal(isGardenShed(shed, street, ORIGIN), true, 'a real 2.4 m shed still is');
+  } finally { g.__canalRecallShedEaves = prev; }
+  assert.equal(shedEavesEnabled('?a=1&shedEaves=1', null), true);
+  assert.equal(shedEavesEnabled(null, null), false);
 });

@@ -178,6 +178,16 @@ class PlayerCar extends Car {
         SURFACE.capToWalkingPace(this, this.maxSpeed);
       }
     }
+    // First person (V): a lower top speed, eased down to on entry (engine/fpsCamera.ts FPS_SPEED_SCALE, `?fpsSpeed=`).
+    const VM = window.canalRecallGame && window.canalRecallGame.vectorMap;
+    const fpsScale = !this.isBoat && VM && typeof VM.fpsSpeedScale === 'function' ? VM.fpsSpeedScale() : 1;
+    if (fpsScale < 1) {
+      const cap = Math.min(this.maxSpeed, baseMaxSpeed * fpsScale);
+      const eased = VM.fpsEaseSpeed(this.speed, cap, dt);
+      if (eased !== this.speed && this.speed !== 0) { const k = eased / this.speed; this.vx *= k; this.vy *= k; this.speed = eased; }
+      // The physics clamps to maxSpeed at once: hold the limit at the eased speed until it has come down to the cap.
+      this.maxSpeed = Math.max(cap, Math.abs(eased));
+    }
     let cruise = this._cruiseFraction;
     // Hard sideways while nearly stopped (stuck at a kerb, or waiting at a
     // junction): swing on the spot rather than rolling forward into the kerb.

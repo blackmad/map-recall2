@@ -23,6 +23,24 @@ export const SHED_LOW_EAVES_M = 3.2;
 export const SHED_STREET_REACH_M = 6;
 /** The height of a shed whose pand carries none (the generic default is 5 m, a storey and a half too much). */
 export const SHED_DEFAULT_HEIGHT_M = 2.6;
+/**
+ * Lane bare-walls-20261211 (`?shedEaves=1`, env SHED_EAVES=1; feedback a31904f5): a small footprint alone made a shed,
+ * whatever its height, so an 11.5 m stair tower beside a 1986 block (pand 0363100012218959, 14 m2) drew as a bare
+ * shed box. With the flag a pand whose eaves stand above this is never a shed. Off: unchanged.
+ */
+export const SHED_MAX_EAVES_M = 4.5;
+export function shedEavesEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]shedEaves=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === '1';
+}
+let shedEavesCached: boolean | undefined;
+/** The flag for this page, worker (withWorkerFlags forwards it) or process; a test may set `__canalRecallShedEaves`. */
+export function shedEavesOn(): boolean {
+  const g = globalThis as { __canalRecallShedEaves?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShedEaves === 'boolean') return g.__canalRecallShedEaves;
+  return (shedEavesCached ??= shedEavesEnabled(g.location?.search ?? null, g.process?.env?.SHED_EAVES ?? null));
+}
 
 /** Weathered timber, tarred board, grey render and moss green: nothing a wall palette would pick. */
 export const SHED_WALL_HEXES: readonly string[] = ['#8a8274', '#7b7568', '#6f7a70', '#857a69', '#767a7c', '#8d8576'];
@@ -114,6 +132,7 @@ export function isGardenShed(feature: ShedFeature, streets: SegmentGrid | null, 
   const ring = outerRing(feature.geometry);
   if (!ring) return false;
   if (!isShedSized({ areaM2: ringAreaM2(ring), eavesM: eavesOf(p) })) return false;
+  if (shedEavesOn() && (eavesOf(p) ?? 0) > SHED_MAX_EAVES_M) return false;
   const kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
   const local = ring.slice(0, -1).map(([lng, lat]) => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT] as [number, number]);
   return !streetWithin(local, streets);

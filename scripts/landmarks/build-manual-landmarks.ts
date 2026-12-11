@@ -40,8 +40,10 @@ import {buildKloveniersburgwal3945} from './kloveniersburgwal-39-45-builder';
 import {buildKloveniersburgwal4755} from './kloveniersburgwal-47-55-builder';
 import {buildPrinsHendrikkade171175} from './prins-hendrikkade-171-175-builder';
 import {buildPrinsHendrikkade162170} from './prins-hendrikkade-162-170-builder';
+import {buildPrinsHendrikkade142152} from './prins-hendrikkade-142-152-builder';
 import {buildBrouwersgracht158160} from './brouwersgracht-158-160-builder';
 import {buildBrouwersgracht122134} from './brouwersgracht-122-134-builder';
+import {buildWestermarkt117} from './westermarkt-1-17-builder';
 import {buildSingel184208} from './singel-184-208-builder';
 import {buildOudezijdsAchterburgwal133149} from './oudezijds-achterburgwal-133-149-builder';
 import {buildKortePrinsengracht97101} from './korte-prinsengracht-97-101-builder';
@@ -56,6 +58,7 @@ import {buildNieuweHerengracht181235} from './nieuwe-herengracht-181-235-builder
 import {buildKloveniersburgwal117143} from './kloveniersburgwal-117-143-builder';
 import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
+import {buildHerengracht464474} from './herengracht-464-474-builder';
 import {buildSingel2034} from './singel-20-34-builder';
 import {buildDriekoningenstraat117} from './driekoningenstraat-1-17-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
@@ -1697,8 +1700,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-47-55')buildKloveniersburgwal4755(w,d,helpers);
     else if(id==='prins-hendrikkade-171-175')buildPrinsHendrikkade171175(w,d,helpers);
     else if(id==='prins-hendrikkade-162-170')buildPrinsHendrikkade162170(w,d,helpers);
+    else if(id==='prins-hendrikkade-142-152')buildPrinsHendrikkade142152(w,d,helpers);
     else if(id==='brouwersgracht-158-160')buildBrouwersgracht158160(w,d,helpers);
     else if(id==='brouwersgracht-122-134')buildBrouwersgracht122134(w,d,helpers);
+    else if(id==='westermarkt-1-17')buildWestermarkt117(w,d,helpers);
     else if(id==='singel-184-208')buildSingel184208(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-133-149')buildOudezijdsAchterburgwal133149(w,d,helpers);
     else if(id==='korte-prinsengracht-97-101')buildKortePrinsengracht97101(w,d,helpers);
@@ -1713,6 +1718,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-117-143')buildKloveniersburgwal117143(w,d,helpers);
     else if(id==='geldersekade-2-16')buildGeldersekade216(w,d,helpers);
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
+    else if(id==='herengracht-464-474')buildHerengracht464474(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
     else if(id==='driekoningenstraat-1-17')buildDriekoningenstraat117(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);

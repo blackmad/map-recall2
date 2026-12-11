@@ -92,6 +92,7 @@ export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
 import { groundFloorFor } from './groundFloor/extract.js';
 import { shopAnchorsFor, shopRunOn } from './shopRun.js';
 import { retailFsqOn } from './retailFsq.js';
+import { shopStaleOn } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 
@@ -112,7 +113,10 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   /** Lane r25-h (spanDoors.ts): a span member's street door bay on the span line [lng0, lat0, lng1, lat1, leaf hex?]
    *  (`?spanDoors=0` ignores it); the span's one ground storey (m) and one board "#board/#letters[/#frame]"
    *  (`?spanEven=0` ignores both). */
-  spanDoors?: Record<string, [number, number, number, number] | [number, number, number, number, string]>; spanGround?: Record<string, number>; spanBoards?: Record<string, string> };
+  spanDoors?: Record<string, [number, number, number, number] | [number, number, number, number, string]>; spanGround?: Record<string, number>; spanBoards?: Record<string, string>;
+  /** Lane shop-tenant-data (retailStaleness.ts): a row scored stale -> the business a dated source now puts at its
+   *  address, [template name, lng, lat, word, nearest?] (`?shopStale=1` draws it; off, the row is as staged). */
+  stale?: Record<string, [string, number, number, string, (0 | 1)?]> };
 let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set();
 /** Install the template extract (only the flag's loader calls this); null removes it. Absent = nothing stamped. */
 export function setShopTemplates(data: ShopTemplateExtract | null): void {
@@ -136,11 +140,17 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   }
   // Lane r25-a-fsq-20261129: with `?retailFsq=0` a row only FSQ filled is not there (the pand draws as before FSQ).
   // Lane r25-d: a row only a span or the fill added is not there with `?shopSpan=0` / `?shopFill=0`.
-  const row = (fsqRows.has(id) && !retailFsqOn()) || (spanRows.size && spanRows.has(id) && !shopSpanOn()) || (fillRows.size && fillRows.has(id) && !shopFillOn()) ? undefined : templates.buildings[id], paint = templates.paint?.[id] ?? templates.prior?.[id];
+  let row = (fsqRows.has(id) && !retailFsqOn()) || (spanRows.size && spanRows.has(id) && !shopSpanOn()) || (fillRows.size && fillRows.has(id) && !shopFillOn()) ? undefined : templates.buildings[id];
+  const paint = templates.paint?.[id] ?? templates.prior?.[id];
   const span = row && templates.spans && shopSpanOn() ? templates.spans[id] : undefined;
-  const name = row && feature.properties.shopTemplate === undefined ? templates.templates[row[0]] : undefined;
+  // Lane shop-tenant-data (`?shopStale=1`, retailStaleness.ts): a stale row draws its successor (template by name).
+  const succ = row && templates.stale?.[id] && shopStaleOn() ? templates.stale[id] : undefined;
+  if (succ) row = succ[4] === 1 ? [0, succ[1], succ[2], succ[3], 1] : [0, succ[1], succ[2], succ[3]];
+  // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
+  // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
+  const name = row && (feature.properties.shopTemplate === undefined || succ) ? succ?.[0] ?? templates.templates[row[0]] : undefined;
   const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
-  const bike = name ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
+  const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
   // Lane r25-h: a span member takes the span's one board (and its frame colour) with `?spanEven` on.
   const spanBoard = name && span && spanEvenOn() ? /^(#[0-9a-f]{6}\/#[0-9a-f]{6})(?:\/(#[0-9a-f]{6}))?$/i.exec(templates.spanBoards?.[id] ?? '') : null;

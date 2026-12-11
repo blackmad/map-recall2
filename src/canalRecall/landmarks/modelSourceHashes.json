@@ -1,5 +1,5 @@
 {
-  "toolchain": "f570a39079d65d801341814061b98bae4eab789403f80d71b0134735e25f7854",
+  "toolchain": "89e1b656dbc43ad4458ffec4b372f171121f4df2df20b92ee970e4f151ba723f",
   "models": {
     "abn-amro-hoofdkantoor": "63296458ffcbea6915da8f883c5675da0a0f7c002dbe7696180a331099611daf",
     "academie-theater-dans": "36861a83221bfd61badbd1a3dafeb13f5b6785fc300bf4ffb5fa5aca6b8ad482",
@@ -299,6 +299,7 @@
     "herengracht-174-184": "5bb6d537ec3898b50c00f2c903fa4ab11d39b1c302fb6756e7c6994081d5f25d",
     "herengracht-179": "739037fdbb66f195f13467896d4b182db7d887d46baff03e4e58719c89a4988a",
     "herengracht-411-435": "ae2b18fbcf7f906822434dacf1a30779e32e04d9e99984ee91f2ff9ae9f65264",
+    "herengracht-464-474": "92a548ee1b644b74776951a336736749004502421e5206c2bd76c8abfb086c14",
     "herengracht-475": "2438ca5cffad6dc9e2987e04e71e773dd5845a29205970191f7d7cf32e8e14c0",
     "herengracht-476": "73661fe5dcd141c3047b919925dd12cccd52a0f365d641a69aca66c0a0e5beb5",
     "herengracht-491-505": "c49ed943e7487194f5795431d9ffeeb31802e1eddb48ca1855b9dbfec48b1821",
@@ -590,6 +591,7 @@
     "port-van-cleve": "0db9ba234ee7b2e7fc555263770366d7dc55ce9f5f8c01cffde6a3d3dc330d5b",
     "portuguese-synagogue": "5c5d4edb75db9e98de1c4ce3d40b1916b762e411d8317c4b799b8d7919169b4d",
     "posthoornkerk": "89ed7c919240abb9d983dcb1dbe8751a6cb7d1a8b48ee0f98e639088611af2a1",
+    "prins-hendrikkade-142-152": "dde724ccb57d0fdf240139f4334233b8326a2aa46e47bca667f10c6994a27d3d",
     "prins-hendrikkade-159-161": "ff2bdc232113ee4038da30a75372bcf522f85bbc314e0f85ed574e0115c5cf34",
     "prins-hendrikkade-162-170": "4a04b38e248cd5f4319228c8b9d6f24426af99084cfd9565ca56019dfed627c3",
     "prins-hendrikkade-171-175": "10665b502e7fa7c8e8c5e20b3a4a7bd036404f270a12cc45491cd13d170bc390",
@@ -802,6 +804,7 @@
     "westergas-bazenwoning-west": "7b6cade7d92e8f1840487dbc5e2b10a1d25ac9f6e7181c4280a4cbf72e4a020d",
     "westergas-gosschalklaan-12": "bb1c6434622e3d273f7e7b3eb759d592eab2e12149477062a109196976eae284",
     "westerkerk": "8f816f503a4f93226c58a0b12adf976b8b271b8f40354d9349383d2a01927872",
+    "westermarkt-1-17": "591f363d9d946493675eb0b481f46982069ed8705b8b0db47674e9eeb8d53007",
     "westermoskee": "6c998ef61491dfe1dbce65453dd9cfbf9dadb5de023e388f6eeff02b0134d561",
     "weteringschans-corner-office": "95d572c62aaa0e2aaa667e94a51ebacaf2313112b14985c04d9c2915cdf8244a",
     "wiborgeiland-76": "6005464f52775f7a0417b40f097ec018d6ba974a5314b3240bda2ac2aef8a0a0",

@@ -2,6 +2,158 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+        "date": "2026-12-11",
+        "title": "Herengracht 464–474 on the Golden Bend",
+        "text": "Six Golden Bend houses at the Nieuwe Spiegelstraat corner now stand as built, each laid out from a panorama of its own front: the grey brick corner house and the sandstone front of 466 under mansard roofs, 468's light stucco front with its balustrade and urns, dark-brick 470, red-brick 472 with its door case and attic balustrade, and 474's curved crest.",
+        "where": [
+            4.8918,
+            52.3647
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/05-herengracht-464-474.webp",
+                "alt": "Herengracht 464–474 from above the canal, before and after: an empty corner fills with a row of large canal houses",
+                "caption": "Before, after",
+                "guard": {
+                    "target": [
+                        0.0,
+                        0.25,
+                        0.45,
+                        0.3
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Your own bike in first person",
+        "text": "First person now shows the bike you ride: green omafiets handlebars with chrome bars, black grips, a bell and the lamp on the fork, at the bottom of the screen. They turn as you steer and lean into corners, and stay put when you look around. Add ?bikeHud=0 to the address to hide them.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/00-bike-hud.webp",
+                "alt": "First person at the Prinsengracht before and after: the after frame shows green handlebars with grips and a bell at the bottom",
+                "caption": "Before, after",
+                "guard": {"target": [0.25, 0.7, 0.5, 0.26]}
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "V switches the camera; a calmer first person",
+        "text": "Press V to cycle the camera: the usual chase view, a close chase just above the rider, and first person. The game remembers your choice. First person now rides at about half speed and eases into it, so the street does not rush past at eye level.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/01-camera-views.webp",
+                "alt": "The same spot in the chase view, the close chase view and first person",
+                "caption": "Chase, close chase, first person",
+                "guard": {
+                    "kind": "grid",
+                    "reason": "three camera views of one pose, no before/after"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Café terraces on the squares",
+        "text": "Café and restaurant terraces now stand where the city's terrace permits put them: tables, chairs and parasols on the Leidseplein, Rembrandtplein, Gerard Douplein and along the canals.",
+        "where": [
+            4.8826,
+            52.3641
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/02-terraces-leidseplein.webp",
+                "alt": "Leidseplein: a city panorama of a café terrace beside the game's terrace of tables, chairs and parasols",
+                "caption": "The panorama, and the game",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the model"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Westermarkt 1–17",
+        "text": "The row facing the Westerkerk on the Westermarkt now stands as built, house by house from the city panoramas: the bronze-black corner house with its cream shopfront and neck gable, Keizersgracht 200's neck gable with white claws, the hoist dormer of no. 5, the pantile hip roof of no. 7, the granite pui and two erkers of 11–15, and the white front of 17 with its fronton dormer.",
+        "where": [
+            4.8838,
+            52.3746
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/03-westermarkt.webp",
+                "alt": "Westermarkt before and after: generic blocks become a row of distinct canal houses with gables and dormers",
+                "caption": "Before, after",
+                "guard": {"target": [0.36, 0.25, 0.32, 0.28]}
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Prins Hendrikkade 142–152",
+        "text": "The monument row on the Prins Hendrikkade at the Binnenkant now stands as built from the panoramas, gables, cornices and shopfronts house by house.",
+        "where": [
+            4.9058,
+            52.3737
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/04-prins-hendrikkade.webp",
+                "alt": "Prins Hendrikkade from the quay before and after: a row of canal houses appears",
+                "caption": "Before, after"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Chain shopfronts in their branches' colours",
+        "text": "Chain shopfronts now match their Amsterdam branches. Colours are read from city panoramas with the shade and sky cast taken out and matched to each brand's own palette: Beter Bed and Loetje on black, vanHaren white with orange letters, Jysk brand blue, Leen Bakker magenta, Burger King dark grey, Odido anthracite, and Het Zwarte Fietsenplan white with black lettering. The Shopfronts gallery now shows exactly what you ride past.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-chain-colours/beter-bed.webp",
+                "alt": "Beter Bed card: blue board before, black board after, beside the branch photo",
+                "caption": "Card before, after, and the branch in a city panorama",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | city panorama"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-chain-colours/burger-king.webp",
+                "alt": "Burger King card: white board before, dark grey after, beside the Damrak branch",
+                "caption": "Card before, after, and the branch in a city panorama",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | city panorama"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-chain-colours/vanharen.webp",
+                "alt": "vanHaren card: grey board before, white with orange letters after, beside the branch photo",
+                "caption": "Card before, after, and the branch in a city panorama",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | city panorama"
+                }
+            }
+        ]
+    },
+    {
         "date": "2026-12-10",
         "title": "Zeeman, Vomar, Kwantum and Praxis in their real colours",
         "text": "Four chains now draw their own sign colours in the game: Zeeman on a yellow board, Vomar with its white script logo on red, Kwantum in white on orange, and Praxis on dark grey. Before, Zeeman, Vomar and Kwantum stood on plain white boards (Vomar was red, but as plain lettering without its logo).",

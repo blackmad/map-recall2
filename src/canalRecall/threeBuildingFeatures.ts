@@ -5,11 +5,11 @@ import { retailIndie2On } from './retailIndie2.js';
 import { SHOP_BOARD } from './retailR3.js';
 import { farFrontsOn } from './farFronts.js';
 import { shopBoardOf } from './retailShopBoard.js';
-import { chainBoardFix, chainBoardOn } from './retailChainBoards.js';
+import { chainFrontParts } from './retailChainLook.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { BRAND_STYLES } from './retailBrandStyles.js';
 import { RETAIL_CHAINS, chainOfWord, chainOwnFront } from './retailChains.js';
-import { templateLogoKey, chainLogo } from './retailChainLogos.js';
+import { chainLogo } from './retailChainLogos.js';
 import {envelopeFootprintFingerprint} from './surveyedBuildingEnvelope.js';
 import { structurePriorOn, STRUCTURE_PRIOR_TABLE } from './houseSpec/structurePrior.js';
 import type { StoopIntent } from './buildingRecipe/stoop.ts';
@@ -44,7 +44,8 @@ import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
-import { SHED_LID_HEX, isGardenShed, ringAreaM2, shedHeightM, shedWallHex } from './gardenSheds.js';
+import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex } from './gardenSheds.js';
+import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
@@ -370,14 +371,15 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const chainKey = chainOfWord(template?.[3]), chainRow = chainKey ? RETAIL_CHAINS[chainKey] : undefined;
   // A chain under a template whose real look has not won (REAL_ACCEPTED) draws as round n would: the template with its
   // name lettered, no chain colours or logo.
-  const retailChain = chainRow && retailRealOn() && (realAccepted(template![0]) || chainOwnFront(chainKey!)) ? chainRow : undefined, chainWord = chainRow && !retailChain ? chainRow.word : undefined;
+  // Lane shops-onesource-20261211: decided in retailChainLook.ts chainFrontParts, which the Shopfronts gallery reads too.
+  const parts = template ? chainFrontParts(chainKey, template[0]) : undefined, retailChain = parts?.retailChain, chainWord = parts?.chainWord;
   if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && !p.frontCarrier
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
     // Lane retail-r2 (`?chainBoard=0` off, retailChainBoards.ts): a chain whose board was measured in a colour its table
     // board is not draws the measured board, lettered, with no logo (the logo cell is painted on the table's board).
-    const boardFix = retailChain && chainKey && chainBoardOn() ? chainBoardFix(chainKey, retailChain) : undefined;
-    const logoLayer = retailLogoLayer(), tk = templateLogoKey(template[0], retailRealOn(), realAccepted(template[0])), cl = boardFix ? null : retailChain && chainKey ? chainLogo(chainKey) : tk ? chainLogo(tk) : null;
+    const boardFix = parts?.boardFix;
+    const logoLayer = retailLogoLayer(), cl = parts?.logoKey ? chainLogo(parts.logoKey) : null;
     const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : boardFix ? null : logoFor(template[0] as RetailTemplate);
     // Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (retailShopBoard.ts).
     const shopBoard = SHOP_BOARD.on() ? shopBoardOf(p.shopBoard, h => h) : undefined;
@@ -422,7 +424,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if ((!p.roofPlanned || p.roofShape === 'parapet') && !p.kitRoof && !p.kitWall) applyFlatRoof(building, p, look, sid, measured, !!mapped, look, footprintAreaM2(feature.geometry));
   // `?roofEdge=1` (roofs/roofEdge.ts): a flat kit roof (the generic school, feedback 8022e3's building) takes the edge band only.
   else if (!building.flatRoof && (p.kitRoof || p.kitWall)) { const edge = kitRoofEdge(!building.roof, footprintAreaM2(feature.geometry)); if (edge) building.flatRoof = edge; }
-  if (p.gardenShed) {
+  if (p.gardenShed || p.utilityKiosk) {
     // A back-garden shed (gardenSheds.ts): bare walls in a weathered muted colour, a tarred flat lid, nothing else.
     building.bare = true; building.wallHex = shedWallHex(id); building.lid = { hex: SHED_LID_HEX, flatLayer: roofBase + 3 };
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
@@ -556,6 +558,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   else if (pavilion && !p.kitWall && !p.gardenShed && !p.frontCarrier && !industrial && applyGlazing(building, pavilion.material, look, undefined, pavilion)) {
     if (pavilion.retail && building.retailFront) building.retailFront = { ...building.retailFront, board: { fascia: pavilion.retail.board.fascia, letters: pavilion.retail.board.letters } };
   }
+  if (p.utilityKiosk && !p.gardenRoom) Object.assign(building, asUtilityKiosk(building));
   return building;
 }
 
@@ -675,7 +678,9 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   // Garden sheds draw as low muted boxes in the near tier and not at all beyond it (gardenSheds.ts). Without the
   // chunk's streets nothing is classified, so a street kiosk is never dropped for want of a street file.
   const shedStreets = streets?.length ? new SegmentGrid(streets) : null;
-  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => isGardenShed(f, shedStreets, ORIGIN) ? { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } } : f), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
+  // `?utilityKiosk=1` (utilityKiosk.ts): a small low freestanding pand draws as a plain box with one door.
+  const kiosks = utilityKioskOn() ? kioskIds(features, contextFeatures, ORIGIN, eavesOf, ringAreaM2) : null;
+  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : f).map(f => isGardenShed(f, shedStreets, ORIGIN) ? { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } } : f), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
   // Garden rooms need their neighbours (party walls, the main house): only built when the chunk has one.
   const roomContext = mode === 'walls' && marked.some(f => f.properties.gardenRoom) ? gardenRoomContext([...marked, ...contextFeatures]) : null;
   const chunk = buildChunk(marked.filter(f => !(mode === 'coarse' && f.properties.gardenShed)).map(f => {

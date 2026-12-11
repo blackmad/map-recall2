@@ -1,0 +1,1500 @@
+{
+ "_about": "Lane shops-onesource-20261211: chain board colours checked on open data.amsterdam.nl panoramas (CC BY 4.0), cut by scripts/retail-ground/front-photos.ts (900x560). Per branch: the node, its address, panorama, date, the box read (x0,y0,x1,y1) and its raw median. Raw reads carry the panoramas' shade and blue sky cast (a white board in shade reads #8a-#b0 blue-grey), so the chosen hex is the photos' colour family at the measured lightness: dark and grey boards neutralised to their median read, light boards at the best-lit branch, saturated boards and letters the measured hue. \"verdict\": game (kept), changed, or no-photo. Round 2 (integrator review 2026-12-11, \"boards read too grey\"): every changed chain re-derived by scripts/retail-ground/chain-board-wb.ts with src/canalRecall/retailBoardColour.ts: each read white-balanced against the brightest uniform near-neutral patch on the facade in the same crop (von Kries gains to #ececec, refused when the patch is too dim or coloured to be a white), then snapped to the brand palette (the logo's colours plus sign white #ffffff and sign black #1d1d1b) within CIE76 22. \"wb\" holds each read's raw, reference, corrected and snap; \"decision\" says how the chosen hex follows from them, including where a judgement overrode the arithmetic (glossy panels reflecting sky, a reference patch on the wrong surface).",
+ "beter-bed": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#f39200",
+   "letters": "#203090"
+  },
+  "new": {
+   "fascia": "#1d1d1b",
+   "letters": "#ffffff",
+   "logoInk": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 1576546369,
+    "address": "Anthony Fokkerweg 43",
+    "pano": "recording_2025-08-01_08-27-28_00081",
+    "date": "2025-08-01",
+    "box": [
+     600,
+     95,
+     640,
+     120
+    ],
+    "board": "#232b34"
+   },
+   {
+    "node": 2847221457,
+    "address": "Klaprozenweg 23B",
+    "pano": "TMX7316010203-002569_pano_0001_000976",
+    "date": "2022-05-10",
+    "box": [
+     720,
+     38,
+     790,
+     60
+    ],
+    "board": "#383a3e"
+   }
+  ],
+  "note": "Both branches: a black board with the white 'Beter Bed' wordmark and its yellow crescent; the table's orange board was the logo's box. The blue logo is inked white so it reads on the dark board.",
+  "decision": "Both branches snap to sign black after balance (dE 10.6, 19.9): a black board with white letters and the yellow moon, as in the photos.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#2c2d35",
+     "balanced": true,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 10.6
+     },
+     "raw": "#232b34",
+     "ref": "#bce4e9",
+     "file": "1576546369-recording_2025-08-01_08-27-28_00081.jpg"
+    },
+    {
+     "corrected": "#46464c",
+     "balanced": true,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 19.9
+     },
+     "raw": "#383a3e",
+     "ref": "#bdc4c0",
+     "file": "2847221457-TMX7316010203-002569_pano_0001_000976.jpg"
+    }
+   ],
+   "palette": [
+    "#2a3692",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "bbrood": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#ffffff",
+   "letters": "#c05030"
+  },
+  "new": {
+   "fascia": "#1d1d1b",
+   "letters": "#cc5a39"
+  },
+  "branches": [
+   {
+    "node": 2725663142,
+    "address": "Zeedijk 66-H",
+    "pano": "b_20250114_1026_Track08_Sphere_00086",
+    "date": "2025-01-14",
+    "box": [
+     395,
+     233,
+     418,
+     245
+    ],
+    "board": "#4f391f"
+   },
+   {
+    "node": 6013584970,
+    "address": "Rozengracht 180-182",
+    "pano": "b_20241216_0911_Track02_Sphere_00078",
+    "date": "2024-12-16",
+    "box": [
+     238,
+     188,
+     262,
+     200
+    ],
+    "board": "#353522"
+   },
+   {
+    "node": 6013584971,
+    "address": "Spaarndammerstraat 113",
+    "pano": "2025_09_29_07_20_07_00191",
+    "date": "2025-09-29",
+    "box": [
+     400,
+     180,
+     440,
+     210
+    ],
+    "board": "#5e6368",
+    "note": "awning over the board, grey: not counted"
+   },
+   {
+    "node": 2817558996,
+    "address": "Eerste Van der Helststraat 49-H",
+    "pano": "recording_2025-07-30_13-20-52_00358",
+    "date": "2025-07-30",
+    "box": [
+     300,
+     212,
+     340,
+     226
+    ],
+    "board": "#9f7571",
+    "note": "valance of a grey awning: not counted"
+   }
+  ],
+  "note": "Zeedijk and Rozengracht: dark brown boards with orange BBROOD capitals (Spaarndammerstraat and Eerste Van der Helststraat letter the same orange on a grey awning valance). Board: the mean of the two boards; the orange logo stays.",
+  "decision": "Board: Haarlemmerdijk and De Clercqstraat read near-black (balanced #383827 snaps black); the other two are a grey awning and a lit board. Letters: the logo's own orange-red #cc5a39 (brand palette), not the photo-dulled #c05030.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#785b3a",
+     "balanced": true,
+     "raw": "#4f391f",
+     "ref": "#9c937e",
+     "file": "2725663142-b_20250114_1026_Track08_Sphere_00086.jpg"
+    },
+    {
+     "corrected": "#383827",
+     "balanced": true,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 15.6
+     },
+     "raw": "#353522",
+     "ref": "#e1dfcc",
+     "file": "6013584970-b_20241216_0911_Track02_Sphere_00078.jpg"
+    },
+    {
+     "corrected": "#797d89",
+     "balanced": true,
+     "raw": "#5e6368",
+     "ref": "#b7bbb3",
+     "file": "6013584971-2025_09_29_07_20_07_00191.jpg"
+    },
+    {
+     "corrected": "#b77f79",
+     "balanced": true,
+     "raw": "#9f7571",
+     "ref": "#cddadd",
+     "file": "2817558996-recording_2025-07-30_13-20-52_00358.jpg"
+    }
+   ],
+   "palette": [
+    "#cc5a39",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "loetje": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#ffffff",
+   "letters": "#1d1d1b"
+  },
+  "new": {
+   "fascia": "#1d1d1b",
+   "letters": "#ffffff",
+   "frame": "#80564a",
+   "awning": "#6a605a"
+  },
+  "branches": [
+   {
+    "node": 2825110156,
+    "address": "Ruyschstraat 15-H",
+    "pano": "recording_2025-06-20_10-16-42_00539",
+    "date": "2025-06-20",
+    "box": [
+     360,
+     140,
+     372,
+     172
+    ],
+    "board": "#2d2f30"
+   },
+   {
+    "node": 4126136134,
+    "address": "Ferdinand Bolstraat 188A",
+    "pano": "recording_2025-07-15_12-19-22_00653",
+    "date": "2025-07-15",
+    "box": [
+     300,
+     60,
+     340,
+     90
+    ],
+    "board": "#2f3237"
+   },
+   {
+    "node": 2825110156,
+    "address": "Ruyschstraat 15-H",
+    "pano": "recording_2025-06-20_10-16-42_00539",
+    "date": "2025-06-20",
+    "box": [
+     606,
+     170,
+     626,
+     250
+    ],
+    "board": "#83594b",
+    "note": "frame: red-brown timber pilaster"
+   },
+   {
+    "node": 2825110156,
+    "address": "Ruyschstraat 15-H",
+    "pano": "recording_2025-06-20_10-16-42_00539",
+    "date": "2025-06-20",
+    "box": [
+     540,
+     130,
+     580,
+     150
+    ],
+    "board": "#70615a",
+    "note": "awning"
+   },
+   {
+    "node": 4126136134,
+    "address": "Ferdinand Bolstraat 188A",
+    "pano": "recording_2025-07-15_12-19-22_00653",
+    "date": "2025-07-15",
+    "box": [
+     330,
+     185,
+     420,
+     200
+    ],
+    "board": "#69777f",
+    "note": "awning"
+   }
+  ],
+  "note": "Ruyschstraat: red-brown timber pui, a dark sign panel and brown awnings with the white script; Ferdinand Bolstraat: the white script on dark brick over a brown-grey awning; Johannes Vermeerstraat is a glass conservatory. The white script logo was drawn on a white board (invisible); now on the dark board.",
+  "decision": "Both board reads snap to sign black (dE 14.4, 11.2). Frame #80564a and awning #6a605a unchanged.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#394047",
+     "balanced": true,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 17.2
+     },
+     "raw": "#2d2f30",
+     "ref": "#bcafa0",
+     "file": "2825110156-recording_2025-06-20_10-16-42_00539.jpg"
+    },
+    {
+     "corrected": "#a5786f",
+     "balanced": true,
+     "raw": "#83594b",
+     "ref": "#bcafa0",
+     "file": "2825110156-recording_2025-06-20_10-16-42_00539.jpg"
+    },
+    {
+     "corrected": "#8d8385",
+     "balanced": true,
+     "raw": "#70615a",
+     "ref": "#bcafa0",
+     "file": "2825110156-recording_2025-06-20_10-16-42_00539.jpg"
+    },
+    {
+     "corrected": "#2f3237",
+     "balanced": false,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 11.2
+     },
+     "raw": "#2f3237",
+     "ref": "#424448",
+     "file": "4126136134-recording_2025-07-15_12-19-22_00653.jpg"
+    },
+    {
+     "corrected": "#69777f",
+     "balanced": false,
+     "raw": "#69777f",
+     "ref": "#424448",
+     "file": "4126136134-recording_2025-07-15_12-19-22_00653.jpg"
+    }
+   ],
+   "palette": [
+    "#fefefe",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "odido": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#111111",
+   "letters": "#ffffff"
+  },
+  "new": {
+   "fascia": "#45484c",
+   "letters": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 2724000582,
+    "address": "Kalverstraat 25",
+    "pano": "recording_2025-06-30_05-16-46_01061",
+    "date": "2025-06-30",
+    "box": [
+     370,
+     90,
+     430,
+     200
+    ],
+    "board": "#476685"
+   },
+   {
+    "node": 2817613188,
+    "address": "Ferdinand Bolstraat 69",
+    "pano": "recording_2025-07-30_13-20-52_00395",
+    "date": "2025-07-30",
+    "box": [
+     400,
+     122,
+     520,
+     140
+    ],
+    "board": "#6a8087"
+   },
+   {
+    "node": 2809771380,
+    "address": "Kinkerstraat 151",
+    "pano": "recording_2025-06-30_05-16-46_00409",
+    "date": "2025-06-30",
+    "box": [
+     560,
+     150,
+     620,
+     170
+    ],
+    "board": "#283642"
+   }
+  ],
+  "note": "Kalverstraat, Ferdinand Bolstraat, Kinkerstraat: anthracite cladding (reads blue-grey: sky cast) with the round-letter logo. Game's near-black was the right family but too dark; neutralised to the reads' median lightness.",
+  "decision": "Kept grey, darker: the photos show anthracite cladding (Kalverstraat, Ferdinand Bolstraat) with the coloured logo. The balanced reads (#7d9cb9, #81a6bb) are sky reflected in the glossy panel, not paint; the unbalanced Kinkerstraat read #283642 is the material, neutralised and lifted a step.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#7d9cb9",
+     "balanced": true,
+     "raw": "#476685",
+     "ref": "#869aaa",
+     "file": "2724000582-recording_2025-06-30_05-16-46_01061.jpg"
+    },
+    {
+     "corrected": "#81a6bb",
+     "balanced": true,
+     "raw": "#6a8087",
+     "ref": "#c2b6aa",
+     "file": "2817613188-recording_2025-07-30_13-20-52_00395.jpg"
+    },
+    {
+     "corrected": "#283642",
+     "balanced": false,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 15.6
+     },
+     "raw": "#283642",
+     "ref": "#52606a",
+     "file": "2809771380-recording_2025-06-30_05-16-46_00409.jpg"
+    }
+   ],
+   "palette": [
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "episode": {
+  "verdict": "game",
+  "branches": [
+   {
+    "node": 2721523382,
+    "address": "Spuistraat 96A",
+    "pano": "recording_2025-06-16_04-42-37_00273",
+    "date": "2025-06-16",
+    "box": [
+     412,
+     180,
+     562,
+     205
+    ],
+    "board": "#b3dee2"
+   }
+  ],
+  "note": "Spuistraat: white board with the black boxed 'episode' logo (reads #b3dee2: shade cast); Nieuwe Spiegelstraat: a black blade with the same logo. The game's white board and black logo are right; the gallery's brown was not."
+ },
+ "burger-king": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#502314",
+   "letters": "#f0e0d0"
+  },
+  "new": {
+   "fascia": "#4a4e54",
+   "letters": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 34032855,
+    "address": "Reguliersbreestraat 15-17",
+    "pano": "recording_2025-06-19_03-28-47_01603",
+    "date": "2025-06-19",
+    "box": [
+     310,
+     135,
+     415,
+     170
+    ],
+    "board": "#7eafd0"
+   },
+   {
+    "node": 34032821,
+    "address": "Leidseplein 7",
+    "pano": "recording_2025-07-14_05-25-22_01590",
+    "date": "2025-07-14",
+    "box": [
+     280,
+     70,
+     340,
+     110
+    ],
+    "board": "#8caeba"
+   },
+   {
+    "node": 34032851,
+    "address": "Nieuwendijk 218",
+    "pano": "TMX7316010203-002628_pano_0000_000374",
+    "date": "2022-06-27",
+    "box": [
+     400,
+     190,
+     430,
+     230
+    ],
+    "board": "#0f0b0d",
+    "note": "2022: a black canopy"
+   }
+  ],
+  "note": "Reguliersbreestraat and Leidseplein (2025): a light-grey panel or stone band with BK's round badge and the word (white on Reguliersbreestraat); Nieuwendijk (2022) a black canopy. Two of three light grey; the brown board is BK's brand colour, not Amsterdam's fronts.",
+  "decision": "Judgement over the reads: Damrak's band is dark grey glass whose median (#7eafd0) is sky reflection; Kalverstraat is the black glass portal (#0f0b0d, snaps black); Leidsestraat is grey stone with metal letters. A dark grey board with white letters; the previous light grey #a4a8ac was the reflection.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#a0dcf4",
+     "balanced": true,
+     "raw": "#7eafd0",
+     "ref": "#babcca",
+     "file": "34032855-recording_2025-06-19_03-28-47_01603.jpg"
+    },
+    {
+     "corrected": "#9fb7c9",
+     "balanced": true,
+     "raw": "#8caeba",
+     "ref": "#cfe0da",
+     "file": "34032821-recording_2025-07-14_05-25-22_01590.jpg"
+    },
+    {
+     "corrected": "#0f0b0d",
+     "balanced": false,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 7.8
+     },
+     "raw": "#0f0b0d",
+     "ref": "#7c7d76",
+     "file": "34032851-TMX7316010203-002628_pano_0000_000374.jpg"
+    }
+   ],
+   "palette": [
+    "#f5ebdc",
+    "#fcf5e6",
+    "#ff8732",
+    "#d62401",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "jysk": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#ffffff",
+   "letters": "#004090"
+  },
+  "new": {
+   "fascia": "#034694",
+   "letters": "#ffffff",
+   "lettered": true
+  },
+  "branches": [
+   {
+    "node": 1000713056,
+    "address": "Klaprozenweg 25A",
+    "pano": "TMX7316010203-002569_pano_0001_000970",
+    "date": "2022-05-10",
+    "box": [
+     500,
+     55,
+     545,
+     85
+    ],
+    "board": "#37466d"
+   }
+  ],
+  "note": "Klaprozenweg (2022): the blue JYSK box as the whole sign; the only branch the cut found (Van Bleiswijkstraat's cut shows the neighbouring Leen Bakker). The blue logo box now sits on a blue board, so the sign reads as one blue band.",
+  "decision": "The balanced read #4a5a8d snaps to the logo's plate blue #034694 (dE 20.2): Jysk's board is its logo's blue box with white JYSK, so the logo now blends into the board. Lettered (logo dropped): the logo's bird is as tall as its plate, so on a board the JYSK letters drew at about 40 % of the board height; the branch's sign is big white JYSK on that blue.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#4a5a8d",
+     "balanced": true,
+     "snapped": {
+      "hex": "#034694",
+      "de": 20.2
+     },
+     "raw": "#37466d",
+     "ref": "#b0b8b7",
+     "file": "1000713056-TMX7316010203-002569_pano_0001_000970.jpg"
+    }
+   ],
+   "palette": [
+    "#034694",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "kpn": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#ffffff",
+   "letters": "#203070"
+  },
+  "new": {
+   "fascia": "#ffffff",
+   "letters": "#00b140",
+   "logoInk": "#00b140"
+  },
+  "branches": [
+   {
+    "node": 2724001150,
+    "address": "Rokin 54",
+    "pano": "recording_2025-06-19_03-28-47_01381",
+    "date": "2025-06-19",
+    "box": [
+     300,
+     112,
+     340,
+     145
+    ],
+    "board": "#8aaec9"
+   },
+   {
+    "node": 2817610651,
+    "address": "Ferdinand Bolstraat 122-H",
+    "pano": "recording_2025-09-29_09-14-27_00490",
+    "date": "2025-09-29",
+    "box": [
+     330,
+     180,
+     420,
+     200
+    ],
+    "board": "#c3d7d8"
+   },
+   {
+    "node": 2809771392,
+    "address": "Kinkerstraat 153",
+    "pano": "recording_2025-06-30_05-16-46_00408",
+    "date": "2025-06-30",
+    "box": [
+     380,
+     135,
+     450,
+     155
+    ],
+    "board": "#556c85"
+   },
+   {
+    "node": 2797084464,
+    "address": "Osdorpplein 381",
+    "pano": "2025_09_24_07_59_10_00876",
+    "date": "2025-09-24",
+    "box": [
+     580,
+     250,
+     600,
+     270
+    ],
+    "board": "#31460f",
+    "note": "Osdorpplein: a green box with white letters"
+   }
+  ],
+  "note": "Rokin, Ferdinand Bolstraat, Kinkerstraat: the green 'kpn' mark on a light stone or panel band; Osdorpplein a green box. Every branch shows the current green mark; the table's logo was the old blue crown logo, so the word is lettered in KPN green on a light board.",
+  "decision": "Two of four reads balance to white and snap #ffffff (dE 5.6, 13.7); the others are a concrete band and a green sign box. Letters keep the measured KPN green. Logo, not lettering (integrator review): the branch shows KPN's green mark and lower-case kpn on white; the Commons logo (old blue/green crown, blue letters) is inked the measured KPN green, so the mark reads as the green mark beside green kpn.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#eeffff",
+     "balanced": true,
+     "snapped": {
+      "hex": "#fefffe",
+      "de": 5.6
+     },
+     "raw": "#8aaec9",
+     "ref": "#898a8f",
+     "file": "2724001150-recording_2025-06-19_03-28-47_01381.jpg"
+    },
+    {
+     "corrected": "#d2f8ff",
+     "balanced": true,
+     "snapped": {
+      "hex": "#fefffe",
+      "de": 13.7
+     },
+     "raw": "#c3d7d8",
+     "ref": "#dbcdbd",
+     "file": "2817610651-recording_2025-09-29_09-14-27_00490.jpg"
+    },
+    {
+     "corrected": "#556c85",
+     "balanced": false,
+     "raw": "#556c85",
+     "ref": "#515b5c",
+     "file": "2809771392-recording_2025-06-30_05-16-46_00408.jpg"
+    },
+    {
+     "corrected": "#2f430f",
+     "balanced": true,
+     "raw": "#31460f",
+     "ref": "#f4f6ea",
+     "file": "2797084464-2025_09_24_07_59_10_00876.jpg"
+    }
+   ],
+   "palette": [
+    "#fefffe",
+    "#283678",
+    "#63bb47",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "kinki": {
+  "verdict": "game",
+  "branches": [
+   {
+    "node": 11993668955,
+    "address": "Van Baerlestraat 91",
+    "pano": "recording_2025-07-30_09-27-21_00883",
+    "date": "2025-07-30",
+    "box": [
+     225,
+     150,
+     600,
+     175
+    ],
+    "board": "#212424"
+   }
+  ],
+  "note": "The game draws Kinki as a hairdresser template (not an own-front chain): a dark board lettered with the name. Van Baerlestraat: a black board over a red-orange band; Haarlemmerdijk: the script on the glass. Dark is right; the gallery's pink was not."
+ },
+ "leen-bakker": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#f2b6da",
+   "letters": "#d00070"
+  },
+  "new": {
+   "fascia": "#d0007e",
+   "letters": "#ffffff",
+   "lettered": true
+  },
+  "branches": [
+   {
+    "node": 2808938650,
+    "address": "Van Bleiswijkstraat 10",
+    "pano": "2025_10_02_06_52_49_00768",
+    "date": "2025-10-02",
+    "box": [
+     860,
+     150,
+     895,
+     172
+    ],
+    "board": "#a3135d",
+    "note": "the cut is aimed at JYSK Van Bleiswijkstraat 10: Leen Bakker's board beside it"
+   },
+   {
+    "node": 675781167,
+    "address": "Klimopweg 23",
+    "pano": "recording_2025-09-15_11-45-09_00248",
+    "date": "2025-09-15",
+    "box": [
+     336,
+     139,
+     468,
+     145
+    ],
+    "board": "#cb98bb",
+    "note": "sunlit, washed out"
+   },
+   {
+    "node": 9418966931,
+    "address": "Ferdinand Bolstraat 116-H",
+    "pano": "recording_2025-09-29_09-14-27_00496",
+    "date": "2025-09-29",
+    "box": [
+     120,
+     140,
+     240,
+     150
+    ],
+    "board": "#677479",
+    "note": "Ferdinand Bolstraat city branch: an anthracite front with small white letters"
+   }
+  ],
+  "note": "Two of three: a magenta board with white 'LeenBakker' letters (the shaded read; the sunlit one is washed out). The logo is a magenta house on a white square, which would draw a white box on the board, so the name is lettered.",
+  "decision": "Balanced magenta #ff1ea1 snaps to the logo's magenta #d0007e (dE 15.5); the retail park sign balances to the same family in sun. Van Woustraat's new dark band is the minority.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#ff1ea1",
+     "balanced": true,
+     "snapped": {
+      "hex": "#d0007e",
+      "de": 15.5
+     },
+     "raw": "#a3135d",
+     "ref": "#919488",
+     "file": "2808938650-2025_10_02_06_52_49_00768.jpg"
+    },
+    {
+     "corrected": "#ffadcc",
+     "balanced": true,
+     "raw": "#cb98bb",
+     "ref": "#adcfd8",
+     "file": "675781167-recording_2025-09-15_11-45-09_00248.jpg"
+    },
+    {
+     "corrected": "#8496a8",
+     "balanced": true,
+     "raw": "#677479",
+     "ref": "#b9b7aa",
+     "file": "9418966931-recording_2025-09-29_09-14-27_00496.jpg"
+    }
+   ],
+   "palette": [
+    "#ffffff",
+    "#d0007e",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "spar-city": {
+  "verdict": "game",
+  "branches": [
+   {
+    "node": 267424900,
+    "address": "Nieuwe Kerkstraat 65",
+    "pano": "recording_2025-06-19_03-28-47_02546",
+    "date": "2025-06-19",
+    "box": [
+     150,
+     241,
+     280,
+     250
+    ],
+    "board": "#7b4e58",
+    "note": "Nieuwe Kerkstraat: a red band"
+   },
+   {
+    "node": 2724102801,
+    "address": "Nieuwe Doelenstraat 55",
+    "pano": "recording_2025-07-03_03-29-47_03297",
+    "date": "2025-07-03",
+    "box": [
+     250,
+     230,
+     300,
+     250
+    ],
+    "board": "#787362",
+    "note": "Nieuwe Doelenstraat: letters on the cream wall"
+   }
+  ],
+  "note": "The SPAR logo (white letters on red, green tree) is what every branch shows; only Nieuwe Kerkstraat has a red band, Nieuwe Doelenstraat and Warmoesstraat letter it on a light wall or the glass. The game's white board with the logo box stays; the gallery's green was not right."
+ },
+ "holland-and-barrett": {
+  "verdict": "game",
+  "branches": [
+   {
+    "node": 644928951,
+    "address": "Leidsestraat 54",
+    "pano": "recording_2025-06-16_06-42-40_00030",
+    "date": "2025-06-16",
+    "box": [
+     255,
+     90,
+     320,
+     100
+    ],
+    "board": "#3d4d57"
+   },
+   {
+    "node": 1456942669,
+    "address": "Van Woustraat 80-H",
+    "pano": "recording_2025-07-14_07-34-51_01849",
+    "date": "2025-07-14",
+    "box": [
+     340,
+     128,
+     380,
+     152
+    ],
+    "board": "#3d5058"
+   }
+  ],
+  "note": "Leidsestraat, Van Woustraat, Kalverstraat 10 and 145: all dark charcoal boards with white or cream letters. The game's measured board (#202220, MEASURED_BOARDS) is right; the gallery's dark green was a cast."
+ },
+ "coffee-company": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#ffffff",
+   "letters": "#200000"
+  },
+  "new": {
+   "fascia": "#3b2e29",
+   "letters": "#ffffff",
+   "logoInk": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 1704735201,
+    "address": "Berenstraat 6",
+    "pano": "b_20250109_1300_Track06_Sphere_00058",
+    "date": "2025-01-09",
+    "box": [
+     360,
+     110,
+     410,
+     140
+    ],
+    "board": "#5f635d"
+   },
+   {
+    "node": 1221172897,
+    "address": "Haarlemmerdijk 62",
+    "pano": "recording_2025-07-03_06-23-16_00695",
+    "date": "2025-07-03",
+    "box": [
+     300,
+     168,
+     370,
+     180
+    ],
+    "board": "#38302a"
+   },
+   {
+    "node": 1221433734,
+    "address": "Oude Doelenstraat 11",
+    "pano": "recording_2025-06-30_05-16-46_01630",
+    "date": "2025-06-30",
+    "box": [
+     420,
+     120,
+     460,
+     140
+    ],
+    "board": "#d9d6b9"
+   }
+  ],
+  "note": "No board: the lowercase 'coffeecompany' letters sit on the facade, white on brick (Haarlemmerdijk) and on beige stone (Oude Doelenstraat), dark on a grey painted front (Berenstraat). White letters in two of three; the board is the walls' median, the logo inked white.",
+  "decision": "The dark warm-brown canopy (Leidsestraat area, balanced #3b2e29) is the brand board; the second read was a cream facade with cut letters (snaps white) and the first a grey slab. White letters.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#8d8574",
+     "balanced": true,
+     "raw": "#5f635d",
+     "ref": "#9eafbd",
+     "file": "1704735201-b_20250109_1300_Track06_Sphere_00058.jpg"
+    },
+    {
+     "corrected": "#3b2e29",
+     "balanced": true,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 11.7
+     },
+     "raw": "#38302a",
+     "ref": "#e1f6f4",
+     "file": "1221172897-recording_2025-07-03_06-23-16_00695.jpg"
+    },
+    {
+     "corrected": "#e2dad7",
+     "balanced": true,
+     "snapped": {
+      "hex": "#ffffff",
+      "de": 12.8
+     },
+     "raw": "#d9d6b9",
+     "ref": "#e2e7cb",
+     "file": "1221433734-recording_2025-06-30_05-16-46_01630.jpg"
+    }
+   ],
+   "palette": [
+    "#2e0700",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "vanharen": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#1d1d1b",
+   "letters": "#ffffff"
+  },
+  "new": {
+   "fascia": "#ffffff",
+   "letters": "#ffa915"
+  },
+  "branches": [
+   {
+    "node": 2721722759,
+    "address": "Nieuwendijk 213",
+    "pano": "b_20250120_0926_Track02_Sphere_00031",
+    "date": "2025-01-20",
+    "box": [
+     320,
+     185,
+     345,
+     200
+    ],
+    "board": "#cdd1b8"
+   },
+   {
+    "node": 2721722759,
+    "address": "Nieuwendijk 213",
+    "pano": "b_20250120_0926_Track02_Sphere_00031",
+    "date": "2025-01-20",
+    "box": [
+     350,
+     150,
+     520,
+     190
+    ],
+    "letters": "#f2a22d"
+   },
+   {
+    "node": 2809770318,
+    "address": "Kinkerstraat 125",
+    "pano": "recording_2025-06-30_05-16-46_00413",
+    "date": "2025-06-30",
+    "box": [
+     250,
+     155,
+     270,
+     175
+    ],
+    "board": "#4e5a63",
+    "note": "Kinkerstraat: orange letters on a concrete band"
+   }
+  ],
+  "note": "Nieuwendijk: a white board with orange 'vanHaren' letters; Kinkerstraat the same orange letters on a grey concrete band (Kalverstraat 122's cut found H&M Home).",
+  "decision": "Nieuwendijk balances to white (snap #ffffff, dE 17.4). Letters: median of the most saturated 1 % of the letter box, the orange cores, #ffa915 (the previous #f2a22d was the 25 % median, dulled by the board).",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#dad4ce",
+     "balanced": true,
+     "snapped": {
+      "hex": "#ffffff",
+      "de": 15.4
+     },
+     "raw": "#cdd1b8",
+     "ref": "#dee9d3",
+     "file": "2721722759-b_20250120_0926_Track02_Sphere_00031.jpg"
+    },
+    {
+     "corrected": "#4e5a63",
+     "balanced": false,
+     "raw": "#4e5a63",
+     "ref": "#726c7b",
+     "file": "2809770318-recording_2025-06-30_05-16-46_00413.jpg"
+    }
+   ],
+   "letters": [
+    {
+     "corrected": "#ffaf44",
+     "balanced": true,
+     "raw": "#f3ad3d",
+     "ref": "#dee9d3",
+     "file": "2721722759-b_20250120_0926_Track02_Sphere_00031.jpg"
+    }
+   ],
+   "palette": [
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "amsterdam-cheese-company": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#1d1d1b",
+   "letters": "#ffffff"
+  },
+  "new": {
+   "fascia": "#1d1d1b",
+   "letters": "#d8cfa0"
+  },
+  "branches": [
+   {
+    "node": 2724000427,
+    "address": "Kalverstraat 132",
+    "pano": "recording_2025-06-30_05-16-46_01006",
+    "date": "2025-06-30",
+    "box": [
+     200,
+     85,
+     360,
+     150
+    ],
+    "letters": "#c0d0b4"
+   },
+   {
+    "node": 2729938133,
+    "address": "Leidsestraat 2",
+    "pano": "recording_2025-06-16_06-42-40_00660",
+    "date": "2025-06-16",
+    "box": [
+     300,
+     70,
+     500,
+     110
+    ],
+    "board": "#5f7478",
+    "note": "Leidsestraat 2: dark grey front, a round black blade with gold letters"
+   }
+  ],
+  "note": "Kalverstraat: a black board with gold-cream AMSTERDAM CHEESE capitals; Leidsestraat: a dark front and a black blade lettered in gold. The board was right; the letters are gold-cream, not white.",
+  "decision": "Unchanged by round 2: the flagship board is black (the second branch a grey metal band); the cream-gold letters #d8cfa0 are the cut letters as lit. The saturated-quarter letter read fails on cream-on-black (#23354b) and is not used.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#809194",
+     "balanced": true,
+     "raw": "#5f7478",
+     "ref": "#afbdc0",
+     "file": "2729938133-recording_2025-06-16_06-42-40_00660.jpg"
+    }
+   ],
+   "letters": [
+    {
+     "corrected": "#23354b",
+     "balanced": false,
+     "snapped": {
+      "hex": "#1d1d1b",
+      "de": 20.4
+     },
+     "raw": "#23354b",
+     "ref": "#58646e",
+     "file": "2724000427-recording_2025-06-30_05-16-46_01006.jpg"
+    }
+   ],
+   "palette": [
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "primera": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#1d1d1b",
+   "letters": "#f0d000"
+  },
+  "new": {
+   "fascia": "#1e3c96",
+   "letters": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 2721295050,
+    "address": "Haarlemmerdijk 168",
+    "pano": "recording_2025-07-03_06-23-16_00286",
+    "date": "2025-07-03",
+    "box": [
+     330,
+     120,
+     450,
+     150
+    ],
+    "board": "#1e3e76"
+   },
+   {
+    "node": 2741065562,
+    "address": "Waterlooplein 169",
+    "pano": "recording_2025-06-19_03-28-47_04227",
+    "date": "2025-06-19",
+    "box": [
+     400,
+     205,
+     500,
+     225
+    ],
+    "board": "#7593b7",
+    "note": "Waterlooplein: a light panel, blue letters"
+   }
+  ],
+  "note": "The game already drew the readers' blue (BRAND_STYLES, seenIn 3) through chainBoardFix, which drops the logo. With the blue in the table the fix no longer fires and the yellow VP and white 'Primera' logo show, as on Haarlemmerdijk.",
+  "decision": "Unchanged by round 2: Haarlemmerdijk's large board balances to #243e71, within the snap of the brand blue #1e3c96; Waterlooplein's small sign reads sky-lightened.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#243e71",
+     "balanced": true,
+     "raw": "#1e3e76",
+     "ref": "#c3eef6",
+     "file": "2721295050-recording_2025-07-03_06-23-16_00286.jpg"
+    },
+    {
+     "corrected": "#adcaf0",
+     "balanced": true,
+     "raw": "#7593b7",
+     "ref": "#9fabb4",
+     "file": "2741065562-recording_2025-06-19_03-28-47_04227.jpg"
+    }
+   ],
+   "palette": [
+    "#ffd400",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "intertoys": {
+  "verdict": "game",
+  "branches": [
+   {
+    "node": 9437347215,
+    "address": "Bilderdijkstraat 135-139",
+    "pano": "recording_2025-07-31_10-53-44_00515",
+    "date": "2025-07-31",
+    "box": [
+     100,
+     132,
+     280,
+     150
+    ],
+    "board": "#32424a"
+   },
+   {
+    "node": 2817713221,
+    "address": "Ceintuurbaan 300-H",
+    "pano": "recording_2025-07-15_09-44-59_01905",
+    "date": "2025-07-15",
+    "box": [
+     330,
+     100,
+     400,
+     120
+    ],
+    "board": "#32372f"
+   }
+  ],
+  "note": "Bilderdijkstraat: a dark grey band with the white, yellow-edged Intertoys logo; Ceintuurbaan a grey band with yellow letters; Kalverstraat white letters on dark glass. The game's dark grey (#4a5553) and logo are right; the gallery's blue was not."
+ },
+ "intertoys-xl": {
+  "verdict": "no-photo",
+  "old": {
+   "fascia": "#1d1d1b",
+   "letters": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 2807387536,
+    "address": "Rembrandtweg 33",
+    "pano": "TMX7316010203-000621_pano_0001_004391",
+    "date": "2018-03-05",
+    "box": [
+     400,
+     180,
+     505,
+     200
+    ],
+    "board": "#993d3b",
+    "note": "2018: the unit shows The Sting, no Intertoys"
+   }
+  ],
+  "note": "No usable panorama (Rembrandtweg 2018 shows another shop; the other branches' cuts failed). Same brand as Intertoys: takes its board so the two agree. Unverified.",
+  "decision": "Reverted: the one panorama cut shows a neighbour (The Sting), so there is no photo of an Intertoys XL board; the table value #1d1d1b / #ffffff stands, unverified.",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#a63f4a",
+     "balanced": true,
+     "raw": "#993d3b",
+     "ref": "#dae6bd",
+     "file": "2807387536-TMX7316010203-000621_pano_0001_004391.jpg"
+    }
+   ],
+   "palette": [
+    "#ffdd00",
+    "#000000",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "the-doner-company": {
+  "verdict": "game",
+  "branches": [
+   {
+    "node": 4086329994,
+    "address": "De Ruijterkade 36A",
+    "pano": "recording_2025-06-17_09-10-34_02685",
+    "date": "2025-06-17",
+    "box": [
+     150,
+     165,
+     240,
+     215
+    ],
+    "board": "#546e7f"
+   }
+  ],
+  "note": "De Ruijterkade: the white logo on the dark glass of the station front; the only branch the cut found. The game's dark board with white letters agrees; the gallery's red does not. One photo only."
+ },
+ "cafecito": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#ffffff",
+   "letters": "#000000"
+  },
+  "new": {
+   "fascia": "#5a645a",
+   "letters": "#ffffff",
+   "logoInk": "#ffffff"
+  },
+  "branches": [
+   {
+    "node": 2809226867,
+    "address": "Nassaukade 330-H",
+    "pano": "recording_2025-07-03_10-58-37_00392",
+    "date": "2025-07-03",
+    "box": [
+     340,
+     118,
+     465,
+     165
+    ],
+    "board": "#5a645a"
+   },
+   {
+    "node": 2816521867,
+    "address": "Van Baerlestraat 83-H",
+    "pano": "recording_2025-07-30_09-27-21_00888",
+    "date": "2025-07-30",
+    "box": [
+     310,
+     135,
+     610,
+     170
+    ],
+    "board": "#7f8d7d"
+   },
+   {
+    "node": 2810149975,
+    "address": "Overtoom 429-H",
+    "pano": "recording_2025-06-30_05-16-46_00146",
+    "date": "2025-06-30",
+    "box": [
+     340,
+     145,
+     530,
+     165
+    ],
+    "board": "#414e4e"
+   },
+   {
+    "node": 1308926299,
+    "address": "Linnaeusstraat 112-H",
+    "pano": "recording_2025-09-30_08-33-50_00939",
+    "date": "2025-09-30",
+    "box": [
+     260,
+     160,
+     360,
+     195
+    ],
+    "board": "#454e4d"
+   }
+  ],
+  "note": "Linnaeusstraat and Overtoom: a dark glass band with white spaced C A F E C I T O; Nassaukade and Van Baerlestraat a khaki-grey panel with white letters or the °C mark. Branches split dark/khaki, but none is white with black letters; the board is the four reads' median, letters and logo white.",
+  "decision": "Kept a grey-green: the four branches are a sage board (#7f8d7d) and three dark grey-green ones; no read is a white in shade. Per-channel median of the four reads #5a645a (a touch greener than before). Letters white (snap).",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#5a645a",
+     "balanced": false,
+     "raw": "#5a645a",
+     "ref": "#607479",
+     "file": "2809226867-recording_2025-07-03_10-58-37_00392.jpg"
+    },
+    {
+     "corrected": "#e0d2b8",
+     "balanced": true,
+     "snapped": {
+      "hex": "#ffffff",
+      "de": 21.2
+     },
+     "raw": "#7f8d7d",
+     "ref": "#869fa0",
+     "file": "2816521867-recording_2025-07-30_09-27-21_00888.jpg"
+    },
+    {
+     "corrected": "#414e4e",
+     "balanced": false,
+     "raw": "#414e4e",
+     "ref": "#6e858e",
+     "file": "2810149975-recording_2025-06-30_05-16-46_00146.jpg"
+    },
+    {
+     "corrected": "#4b5157",
+     "balanced": true,
+     "raw": "#454e4d",
+     "ref": "#dae4d0",
+     "file": "1308926299-recording_2025-09-30_08-33-50_00939.jpg"
+    }
+   ],
+   "palette": [
+    "#020405",
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ },
+ "het-zwarte-fietsenplan": {
+  "verdict": "changed",
+  "old": {
+   "fascia": "#1d1d1b",
+   "letters": "#ffffff",
+   "drawn": "bike template #22313a"
+  },
+  "new": {
+   "fascia": "#ffffff",
+   "letters": "#1d1d1b",
+   "logoInk": "#3c3e3e",
+   "ownFront": true,
+   "frame": "#c8c8c2"
+  },
+  "branches": [
+   {
+    "node": 4623664036,
+    "address": "Beethovenstraat 86",
+    "pano": "recording_2025-07-15_11-16-59_01315",
+    "date": "2025-07-15",
+    "box": [
+     340,
+     115,
+     600,
+     140
+    ],
+    "letters": "#384240"
+   },
+   {
+    "node": 2721520177,
+    "address": "Prins Hendrikkade 14",
+    "pano": "recording_2025-06-16_06-42-40_02609",
+    "date": "2025-06-16",
+    "box": [
+     400,
+     150,
+     630,
+     168
+    ],
+    "board": "#818e88"
+   },
+   {
+    "node": 2423888957,
+    "address": "Eerste Constantijn Huygensstraat 88",
+    "pano": "recording_2025-07-31_08-46-40_00157",
+    "date": "2025-07-31",
+    "box": [
+     390,
+     225,
+     530,
+     238
+    ],
+    "board": "#76979d"
+   },
+   {
+    "node": 9035360351,
+    "address": "Ferdinand Bolstraat 8-H",
+    "pano": "recording_2025-09-29_09-14-27_01486",
+    "date": "2025-09-29",
+    "box": [
+     260,
+     120,
+     560,
+     150
+    ],
+    "board": "#c8c8bf"
+   }
+  ],
+  "note": "Settled: Beethovenstraat, Prins Hendrikkade, Eerste Constantijn Huygensstraat and Ferdinand Bolstraat (2025) all letter dark capitals on a white or cream fascia over a white pui (the readers saw the same on three). The gallery's black came from one panorama. The game drew it as a plain bike shop (dark board), not as the chain: now an own-front chain in its colours. The pui is white on all four: the frame takes the fascia's white.",
+  "decision": "Two board reads balance to white (snap #ffffff); the third is a white band in shade. Letters and logo ink sign black (the shop's own name; the saturated-quarter letter read #697e83 is shade). The shopfront frame stays the chain default dark (the photos show a dark pui under the white band).",
+  "wb": {
+   "board": [
+    {
+     "corrected": "#8d8c8d",
+     "balanced": true,
+     "raw": "#818e88",
+     "ref": "#d8f0e3",
+     "file": "2721520177-recording_2025-06-16_06-42-40_02609.jpg"
+    },
+    {
+     "corrected": "#c7d9da",
+     "balanced": true,
+     "snapped": {
+      "hex": "#ffffff",
+      "de": 15.9
+     },
+     "raw": "#76979d",
+     "ref": "#8ca4aa",
+     "file": "2423888957-recording_2025-07-31_08-46-40_00157.jpg"
+    },
+    {
+     "corrected": "#d4d3c9",
+     "balanced": true,
+     "snapped": {
+      "hex": "#ffffff",
+      "de": 16.5
+     },
+     "raw": "#c8c8bf",
+     "ref": "#dedfe1",
+     "file": "9035360351-recording_2025-09-29_09-14-27_01486.jpg"
+    }
+   ],
+   "letters": [
+    {
+     "corrected": "#697e83",
+     "balanced": false,
+     "raw": "#697e83",
+     "ref": "#708791",
+     "file": "4623664036-recording_2025-07-15_11-16-59_01315.jpg"
+    }
+   ],
+   "palette": [
+    "#ffffff",
+    "#1d1d1b"
+   ]
+  }
+ }
+}

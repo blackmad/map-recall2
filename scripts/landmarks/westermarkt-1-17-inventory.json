@@ -1,0 +1,454 @@
+{
+ "schemaVersion": 1,
+ "id": "westermarkt-1-17",
+ "pand": "0363100012169301",
+ "brief": "scripts/landmarks/westermarkt-1-17-brief.md",
+ "signature": [
+  "wm11-erkers",
+  "kg200-neck-gable",
+  "wm17-fronton-dormer",
+  "wm1-neck",
+  "wm5-hoist-dormer",
+  "wm7-pantile-hip"
+ ],
+ "walls": [
+  {
+   "tag": "w01-3",
+   "bearing": 3,
+   "lengthM": 18.3,
+   "centre": [
+    4.8844485,
+    52.373891
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01002",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "wm3-cornice-dormer",
+     "kind": "other",
+     "where": "Westermarkt 3: white frieze and dentilled cornice to 12.1 m; the dormer with a round-headed window between dark claws (register 6308: rechte lijst met dakkapel)",
+     "approxSizeM": [
+      4.3,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01000",
+     "how": "white frieze band, cornice band with a dentil row, a strip dormer with a round head and a segmental-headed light, two slate claw pieces"
+    },
+    {
+     "id": "wm3-rails",
+     "kind": "balcony-ironwork",
+     "where": "Westermarkt 3: french-balcony rails in front of the top windows",
+     "approxSizeM": [
+      1.4,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01000",
+     "how": "rail and bars per window"
+    },
+    {
+     "id": "wm5-hoist-dormer",
+     "kind": "other",
+     "where": "Westermarkt 5: the dormer with cross-braced hoist doors, a pointed head and hoist beam between dark claws, over the wide white fascia (register 6310: rechte lijst met dakkapel)",
+     "approxSizeM": [
+      2.6,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01002",
+     "how": "strip dormer, X braces as thin white bars, triangular head, beam, slate claws; fascia and cornice bands"
+    },
+    {
+     "id": "wm7-carved-cornice",
+     "kind": "other",
+     "where": "Westermarkt 7: white carved cornice on consoles over a frieze (register 6312: bijzondere gesneden lijst)",
+     "approxSizeM": [
+      4.0,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01002",
+     "how": "frieze band, four console blocks and the cornice band; carving not drawn"
+    },
+    {
+     "id": "wm7-pantile-hip",
+     "kind": "other",
+     "where": "Westermarkt 7: the red pantile hip behind the cornice",
+     "approxSizeM": [
+      4.0,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_01002"
+    },
+    {
+     "id": "wm9-mansard",
+     "kind": "other",
+     "where": "Westermarkt 9: slate mansard with three dormers, the middle one wide under a pediment",
+     "approxSizeM": [
+      5.7,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01004",
+     "how": "houseShells mansard to a deck, three strip dormers with red-framed lights, a triangular pediment"
+    },
+    {
+     "id": "wm9-keystones",
+     "kind": "other",
+     "where": "Westermarkt 9: white keystones over the red-framed windows, the white cornice",
+     "approxSizeM": [
+      0.35,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_01004"
+    },
+    {
+     "id": "shop-signs",
+     "kind": "sign",
+     "where": "shop signs and lettering on 3, 5, 7 and 9 (Alex Souvenir, Rent a Bike, Tobacco Phone, nails)",
+     "approxSizeM": [
+      2.0,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_04-42-37_01002",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenants' signs"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-3",
+   "bearing": 3,
+   "lengthM": 17.6,
+   "centre": [
+    4.884185,
+    52.3738985
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01006",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "wm11-erkers",
+     "kind": "window-shape",
+     "where": "Westermarkt 11-15: two light erkers over the first and second storeys in the middle axes, each a wide sash between two narrow ones, their flat tops balconies for the third storey (register 205046)",
+     "approxSizeM": [
+      2.9,
+      7.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01005",
+     "how": "a projecting brick face 0.45 m out with its six lights cut in, cheeks, sill and cap, the balcony rail; the slight curve drawn flat"
+    },
+    {
+     "id": "wm11-pui",
+     "kind": "window-shape",
+     "where": "Westermarkt 11-15: granite pui with two wide shop windows under bulging arches and two raised portieken in the outer axes",
+     "approxSizeM": [
+      11.8,
+      5.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01005",
+     "how": "granite band, segmental-headed openings, portieken 1 m deep over granite steps, pier slabs, the stone cornice"
+    },
+    {
+     "id": "wm11-capitals-attic",
+     "kind": "relief",
+     "where": "Westermarkt 11-15: stylised stone capitals on the piers, the stone band (hoofdgestel), the stone attic storey with fluted piers, the white field",
+     "approxSizeM": [
+      11.8,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01005",
+     "how": "capital blocks, attic pier slabs, stone bands and the white parapet band; flutes and diamond heads not drawn"
+    },
+    {
+     "id": "wm11-diamond-bands",
+     "kind": "relief",
+     "where": "Westermarkt 11-15: bands of diamond heads on the granite piers and the attic frame",
+     "approxSizeM": [
+      0.5,
+      0.1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_04-42-37_01005",
+     "skip": {
+      "reason": "too-small",
+      "note": "10 cm studs"
+     }
+    },
+    {
+     "id": "wm17-fronton-dormer",
+     "kind": "crest",
+     "where": "Westermarkt 17: the centre axis ends in a dormer crowned by a fronton with small ball pinnacles and a hoist beam, breaking the cornice (register 205047)",
+     "approxSizeM": [
+      1.9,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01007",
+     "how": "strip dormer in the facade plane, rail, triangular fronton, three pinnacle blocks, beam; the cornice drawn in two pieces either side"
+    },
+    {
+     "id": "wm17-frieze",
+     "kind": "lettering",
+     "where": "Westermarkt 17: the frieze with ANNO 1893 between palmettes and tendrils",
+     "approxSizeM": [
+      5.8,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01007",
+     "how": "white frieze band under the cornice; the inscription and ornament (0.2 m) not drawn"
+    },
+    {
+     "id": "wm17-portiek",
+     "kind": "other",
+     "where": "Westermarkt 17: the deep arched portiek against the right party wall with three doors",
+     "approxSizeM": [
+      1.5,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_01007"
+    }
+   ]
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 17.4,
+   "centre": [
+    4.8843075,
+    52.373817
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02904",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "party or side wall between the BAG pieces of the row (no street front of its own): nothing to inventory"
+  },
+  {
+   "tag": "w04-93",
+   "bearing": 93,
+   "lengthM": 17,
+   "centre": [
+    4.8843075,
+    52.3738185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00675",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "party or side wall between the BAG pieces of the row (no street front of its own): nothing to inventory"
+  },
+  {
+   "tag": "w05-93",
+   "bearing": 93,
+   "lengthM": 11.9,
+   "centre": [
+    4.884652,
+    52.3738325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00674",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg200-neck-gable",
+     "kind": "other",
+     "where": "Keizersgracht 200: neck gable with white claw pieces (register 2526: vleugelstukken van bijzonder ontwerp), the neck window, cornice and segmental crown",
+     "approxSizeM": [
+      4.4,
+      2.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0001_000127",
+     "how": "neck-gable kit: white claws, brick neck, segmental crown; the window as a frame and dark pane"
+    },
+    {
+     "id": "kg200-shopfront",
+     "kind": "other",
+     "where": "Keizersgracht 200: teak shopfront with a wide window and a door",
+     "approxSizeM": [
+      4.4,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002862_pano_0001_000127",
+     "how": "teak ground band, shop window and door, posts and cornice"
+    },
+    {
+     "id": "wm1-canal-dormer",
+     "kind": "other",
+     "where": "Westermarkt 1's canal side: white dormer with a curved head in the roof slope over a white eaves board",
+     "approxSizeM": [
+      1.8,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241121_1354_Track03_Sphere_01114",
+     "how": "strip dormer, curved head as a low pentagon, the eaves board"
+    }
+   ]
+  },
+  {
+   "tag": "w06-94",
+   "bearing": 94,
+   "lengthM": 11.8,
+   "centre": [
+    4.884578,
+    52.373834
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00675",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "party or side wall between the BAG pieces of the row (no street front of its own): nothing to inventory"
+  },
+  {
+   "tag": "w07-274",
+   "bearing": 274,
+   "lengthM": 11.8,
+   "centre": [
+    4.884578,
+    52.373834
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02910",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "party or side wall between the BAG pieces of the row (no street front of its own): nothing to inventory"
+  },
+  {
+   "tag": "w08-183",
+   "bearing": 183,
+   "lengthM": 11.7,
+   "centre": [
+    4.8842149,
+    52.3737445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-94",
+   "bearing": 94,
+   "lengthM": 6.2,
+   "centre": [
+    4.8843876,
+    52.373764
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00676",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "party or side wall between the BAG pieces of the row (no street front of its own): nothing to inventory"
+  },
+  {
+   "tag": "w10-183",
+   "bearing": 183,
+   "lengthM": 5.8,
+   "centre": [
+    4.8840855,
+    52.37374
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-2",
+   "bearing": 2,
+   "lengthM": 5,
+   "centre": [
+    4.8846196,
+    52.3738865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01000",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "wm1-neck",
+     "kind": "other",
+     "where": "Westermarkt 1: flat shoulders at 12.15 m and a narrow black neck to 14.4 m with one window (register 6307: halsgevel met vleugelstukken; the claws are not visible on the black-painted front)",
+     "approxSizeM": [
+      1.9,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01000",
+     "how": "front wall squared to the shoulders and the neck (squareFrontTops), a body behind the neck, cap and hoist beam; the window cut in the neck"
+    },
+    {
+     "id": "wm1-pui",
+     "kind": "other",
+     "where": "Westermarkt 1: the Vleeschhouwerij pui, cream, two arched shop windows with a middle post, tiled pilasters, an arched corner door with a red door behind a red-brown corner post; it wraps round onto the canal side",
+     "approxSizeM": [
+      5.0,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01000",
+     "how": "cream ground band, segmental-headed openings, pilaster slabs, the fascia and its cornice, the corner post on both sides; tile pattern not drawn"
+    },
+    {
+     "id": "wm1-lettering",
+     "kind": "lettering",
+     "where": "Westermarkt 1: VLEESCHHOUWERIJ in gold letters on the fascia",
+     "approxSizeM": [
+      4.0,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_04-42-37_01000",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m letters on the fascia; the fascia band is drawn"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 2526, 6307, 6308, 6310, 6312",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/6307",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeentelijke monumenten 205046, 205047",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/",
+   "licence": "CC0"
+  }
+ ]
+}

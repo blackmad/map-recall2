@@ -14,10 +14,11 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { CHAIN_TEMPLATES, TEMPLATE_LOOKS, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
 import { TEMPLATE_WORDMARK } from '../../src/canalRecall/retailChainLogos.ts';
+import { INDIE_BREAKOUT_TEMPLATES, INDIE_TEMPLATES } from '../../src/canalRecall/retailIndependents.ts';
 import { CHAIN_LOGO_PACK } from '../../src/canalRecall/retailChainLogos.gen.ts';
 
 type Counted = { key: string; name: string; n: number; wikidata: string; kinds: Record<string, number>; names: Record<string, number> };
-type Override = { fascia?: string; letters?: string; template?: RetailTemplate; skip?: boolean; word?: string; noLogo?: boolean; logoInk?: string; frame?: string; awning?: string; minAspect?: number; goods?: string };
+type Override = { fascia?: string; letters?: string; template?: RetailTemplate; skip?: boolean; word?: string; noLogo?: boolean; lettered?: boolean; logoInk?: string; frame?: string; awning?: string; minAspect?: number; goods?: string };
 const counted = JSON.parse(fs.readFileSync('data/retail-ground/chains-counted.json', 'utf8')) as Counted[];
 const prov = JSON.parse(fs.readFileSync('data/retail-ground/chain-logos/provenance.json', 'utf8')) as Record<string, Record<string, unknown>>;
 const overrides = (fs.existsSync('data/retail-ground/chain-overrides.json') ? JSON.parse(fs.readFileSync('data/retail-ground/chain-overrides.json', 'utf8')) : {}) as Record<string, Override>;
@@ -31,6 +32,7 @@ const KIND: Record<string, RetailTemplate> = {
   chocolate: 'nuts', confectionery: 'nuts', pastry: 'bakery', ice_cream: 'gelato', bureau_de_change: 'exchange', money_transfer: 'moneyTransfer', cannabis: 'coffeeshop',
   bathroom_furnishing: 'variety', interior_decoration: 'variety', laundry: 'variety', dry_cleaning: 'variety', copyshop: 'variety', garden_centre: 'florist',
 };
+const INDIE_ONLY = new Set<RetailTemplate>([...INDIE_TEMPLATES, ...INDIE_BREAKOUT_TEMPLATES]);
 const hex = (r: number, g: number, b: number) => '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 const luma = (r: number, g: number, b: number) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
@@ -50,16 +52,66 @@ async function readLogo(file: string) {
   return { buf, w: info.width, h: info.height, cover: cover / px, edgeFull: edge[3] / perim > 0.85, edge: edge[3] ? hex(edge[0] / edge[3], edge[1] / edge[3], edge[2] / edge[3]) : '#ffffff', ink: inkHex };
 }
 
+/** A plate logo's plate colour, or null. A plate logo is opaque along its whole edge in one colour (Jysk's blue box). */
+async function plateOf(buf: Buffer): Promise<[number, number, number] | null> {
+  const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height, edge: Array<[number, number, number]> = [];
+  // The ring two pixels in: a trimmed logo can keep a transparent first row.
+  if (W < 8 || H < 8) return null;
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+    if (x !== 2 && y !== 2 && x !== W - 3 && y !== H - 3) continue;
+    const i = (y * W + x) * 4;
+    if (data[i + 3] > 128) edge.push([data[i], data[i + 1], data[i + 2]]);
+  }
+  if (edge.length < 0.85 * 2 * (W + H - 8)) return null;
+  const med = [0, 1, 2].map(c => edge.map(p => p[c]).sort((a, b) => a - b)[edge.length >> 1]) as [number, number, number];
+  const near = edge.filter(p => Math.abs(p[0] - med[0]) + Math.abs(p[1] - med[1]) + Math.abs(p[2] - med[2]) < 40);
+  return near.length >= 0.6 * edge.length ? med : null;
+}
+const hexRgb = (h: string): [number, number, number] => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+/** Lane shops-onesource-20261211 (integrator review: "logos shrank"): a plate logo set on a board of another colour
+ *  drew as a small box on the board (Jysk's blue box on a duller blue). The plate colour is keyed out, softly by
+ *  colour distance, and the mark trimmed to its ink, so the ink alone sits on the board at the full logo height.
+ *  A plate within PLATE_TOL of its board (sum of channel differences) is the board and draws as before; so does a
+ *  plate whose ink would not read on the board without it. */
+const PLATE_TOL = 60;
+async function unplate(l: { buf: Buffer; w: number; h: number }, board: string): Promise<boolean> {
+  const plate = await plateOf(l.buf), b = hexRgb(board);
+  if (!plate || Math.abs(plate[0] - b[0]) + Math.abs(plate[1] - b[1]) + Math.abs(plate[2] - b[2]) <= PLATE_TOL) return false;
+  const { data, info } = await sharp(l.buf).raw().toBuffer({ resolveWithObject: true });
+  let inkL = 0, inkA = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const d = Math.abs(data[i] - plate[0]) + Math.abs(data[i + 1] - plate[1]) + Math.abs(data[i + 2] - plate[2]);
+    data[i + 3] = Math.round(data[i + 3] * Math.max(0, Math.min(1, (d - 30) / 60)));
+    inkL += luma(data[i], data[i + 1], data[i + 2]) * data[i + 3]; inkA += data[i + 3];
+  }
+  // The ink must still read on the board without its plate (Episode's white letters on its black box stay boxed on
+  // the white board, as on Spuistraat).
+  if (!inkA || Math.abs(inkL / inkA - luma(...b)) < 0.3) return false;
+  const keyed = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).trim({ threshold: 10 }).png().toBuffer();
+  const m = await sharp(keyed).metadata();
+  l.buf = keyed; l.w = m.width!; l.h = m.height!;
+  return true;
+}
+
 const chains: Record<string, unknown> = {}, logos: Array<{ key: string; buf: Buffer; w: number; h: number; board: string }> = [];
 let skippedRound6 = 0, noLogoNoType = 0;
+const unplated: string[] = [];
 for (const c of counted) {
   const o = overrides[c.key] ?? {};
   if (o.skip) continue;
   const kind = Object.entries(c.kinds).sort((a, b) => b[1] - a[1])[0][0];
   const tags: Record<string, string> = { name: c.name, brand: c.name, ...(kind in { fast_food: 1, restaurant: 1, cafe: 1, pharmacy: 1, ice_cream: 1, bureau_de_change: 1, money_transfer: 1, bar: 1, pub: 1 } ? { amenity: kind } : { shop: kind }) };
-  const typed = templateForTags(tags);
+  // Lane shops-onesource-20261211: templateForTags has since gained the independents' trade fronts (retailIndependents.ts
+  // INDIE_TEMPLATES, INDIE_BREAKOUT_TEMPLATES: boutique, takeaway, minimarket, coffeeBar, ...). A chain draws under its own
+  // board on a chain-type template (KIND), never an independent's front, so those answers are ignored here; without this a
+  // run re-typed 147 tabled chains (Starbucks -> coffeeBar, Lidl -> minimarket) and tabled 94 logo-less independents.
+  const typedAny = templateForTags(tags), typed = typedAny && !INDIE_ONLY.has(typedAny) ? typedAny : null;
   if (typed && CHAIN_TEMPLATES.includes(typed)) { skippedRound6++; continue; }
-  const file = path.join('data/retail-ground/chain-logos', `${c.key}.png`), hasLogo = fs.existsSync(file) && !!prov[c.key];
+  // Lane shops-onesource-20261211: `lettered` drops a tabled chain's logo (KPN's old crown logo, Leen Bakker's white
+  // square), so the name is lettered in its board and letter colours. (`noLogo` is read only for FEBO, Stach and SLA; the
+  // entries that set it on tabled chains, bloem, leonidas, smullers, jd-sports, still draw their logos as before.)
+  const file = path.join('data/retail-ground/chain-logos', `${c.key}.png`), hasLogo = fs.existsSync(file) && !!prov[c.key] && !o.lettered;
   const template = o.template ?? typed ?? KIND[kind];
   if (!template || (!hasLogo && !typed && !c.wikidata)) { noLogoNoType++; continue; }
   let fascia = o.fascia, letters = o.letters;
@@ -69,6 +121,7 @@ for (const c of counted) {
     // when its ink is dark or saturated, else on a near-black board.
     fascia ??= l.edgeFull && l.cover > 0.9 ? l.edge : (() => { const n = parseInt(l.ink.slice(1), 16), L = luma((n >> 16) & 255, (n >> 8) & 255, n & 255); return L > 0.75 ? '#1d1d1b' : '#ffffff'; })();
     letters ??= l.ink;
+    if (await unplate(l, fascia)) unplated.push(c.key);
     // The logo cell's height share of the fascia: a short wordmark fills the width, a square mark the height.
     // Lane chain-logos2 (Lidl, "make sign fit"): `minAspect` widens a square mark's cell with transparent margins (the
     // board colour once packed), so the front draws it inside the board as a wordmark, not as a lightbox over it.
@@ -155,4 +208,5 @@ if (process.argv.includes('--publish')) fs.copyFileSync('data/retail-ground/chai
 fs.writeFileSync('src/canalRecall/retailChainLogos.gen.ts', `// Generated by scripts/retail-real/build-chain-logos.ts: logo [page, x, y, w, h] px on its page.\nexport const CHAIN_LOGO_PACK: { size: number; pages: number; logos: Record<string, [number, number, number, number, number]> } = ${JSON.stringify({ size: P, pages: kept + pages.length, logos: pack })};\n`);
 fs.writeFileSync('src/canalRecall/retailChains.gen.ts', `// Generated by scripts/retail-real/build-chain-logos.ts.\nexport const RETAIL_CHAINS_GEN: Record<string, unknown> = ${JSON.stringify(chains)};\n`);
 const covered = Object.values(chains) as Array<{ pois: number }>;
+if (unplated.length) console.log(`plate keyed out (board is another colour): ${unplated.join(', ')}`);
 console.log(`${Object.keys(chains).length} chains tabled (${covered.reduce((t, c) => t + c.pois, 0)} POIs), ${logos.length} logos on ${kept + pages.length} pages; ${skippedRound6} round-6 chains kept; ${noLogoNoType} without logo or type`);

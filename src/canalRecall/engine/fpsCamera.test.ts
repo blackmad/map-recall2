@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cameraFrame, metresPerPixel } from '../ownMap/mapCamera';
-import { clearBackM, fpsPose, fpsRequested, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
+import { easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
 
 const LAT = 52.3702;
 const kx = 111_320 * Math.cos(LAT * Math.PI / 180);
@@ -158,4 +158,25 @@ test('a drag looks around within bounds and the head eases back to the heading o
   assert.deepEqual(look, { yawDeg: FPS_LOOK_MAX_YAW_DEG, downDeg: FPS_LOOK_MAX_DOWN_DEG });
   for (let i = 0; i < 120; i++) look = releaseFpsLook(look, 1 / 60);
   assert.deepEqual(look, { yawDeg: 0, downDeg: 0 }, 'back on the heading within 2 s');
+});
+
+test('camViewRequested and nextCamView: V cycles chase, close chase, first person', () => {
+  assert.equal(camViewRequested('?cam=close', 'fps'), 'close');
+  assert.equal(camViewRequested('', 'close'), 'close');
+  assert.equal(camViewRequested('?cam=bogus', 'nonsense'), 'chase');
+  assert.equal(camViewRequested('', null), 'chase');
+  assert.equal(fpsRequested('?cam=close', 'fps'), false);
+  assert.deepEqual([nextCamView('chase'), nextCamView('close'), nextCamView('fps')], ['close', 'fps', 'chase']);
+});
+
+test('first-person top speed: the scale from the query, and an eased cap', () => {
+  assert.equal(fpsSpeedScaleFromQuery(''), FPS_SPEED_SCALE);
+  assert.equal(fpsSpeedScaleFromQuery('?fpsSpeed=1'), 1);
+  assert.equal(fpsSpeedScaleFromQuery('?fpsSpeed=5'), FPS_SPEED_SCALE);
+  assert.equal(easeSpeedToCap(100, 200, 0.016), 100);
+  const once = easeSpeedToCap(350, 190, 0.016);
+  assert.ok(once < 350 && once > 190);
+  let v = 350; for (let i = 0; i < 120; i++) v = easeSpeedToCap(v, 190, 1 / 60);
+  assert.ok(Math.abs(v - 190) < 4);
+  assert.ok(easeSpeedToCap(-350, 190, 0.1) < -190);
 });
