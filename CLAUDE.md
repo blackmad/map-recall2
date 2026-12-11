@@ -66,7 +66,8 @@ working behavior, and leave it easier for the next session to continue.
   `npm run lint` skips the type-check when this exact tree was checked green
   before, in any worktree; `npm run check:canal` skips a unit while everything
   it read is unchanged. `--no-cache` forces a full run of either, and
-  `npm run check:canal -- --explain=<unit>` says why a unit would run. CI runs
+  `npm run check:canal -- --plan` says what a gate on this tree would run and
+  why, before it is paid; `-- --explain=<unit>` answers for one unit. CI runs
   everything uncached. If a skip looks wrong, add the script to `NO_CACHE` in
   `scripts/check-canal/steps.ts` and say so in the hand-back.
 - Call `npm run lint`, never `tsc --noEmit` directly: only the script remembers.

@@ -376,6 +376,11 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - `check:ground-spots`, 1,839 s;
   - `check:bridge-gaps` shards, 1,385–1,566 s: each shard initialises three `GroundStore`s for two or three regressions;
   - `check:rail-joins`, 1,294 s on 4 slots.
+- **Where the gate is still coarse** (`npm run gate:report -- --replay=400`; a commit repeats 4.1 % of the gate's work on average). In order of the work real commits repeat:
+  - **Three landmark audits, 39 %.** `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` check every landmark again when one is added (110–119 of 400 commits; 1,489 s together at load 100). Timed at load 20, the abutters audit is 156 s: 49 s deriving model footprints (GLB decode) and 107 s finding and scoring candidates. A decode cache alone is therefore 1.4× at best. The real fix is to remember each landmark's verdict, keyed by its footprint, the building tiles under it, the suppressed ids there and its facts; the suppressed-id list is city-wide today, so this is a change for whoever owns those audits. Not started.
+  - **`ownGround.test.ts`, 8 %** (1,054 s). It builds houses as well as ground, so it runs again for building-recipe and shop edits (`gate:report -- --why=ownGround.test.ts,src/canalRecall/buildingRecipe/fit.ts` prints the chain). Splitting the ground-only tests into their own file would let the cache keep them.
+  - **Ground long poles, 20 %, on 6 of 400 commits** (`engine/loadSlice.ts`, `look/palette.ts`): rare; leave.
+  - **World cell tests** (`cellFormat.test.ts` 192 s, `worldStreamer.test.ts` 144 s) run in full for every recompiled cell, 66–68 of 400 commits.
 - **Units still refused by the cache** (36, 133 s per gate; `npm run gate:report -- --reasons`):
   - `tileBuildings/golden.test.ts` (31–102 s) reads `~/Code/map-recall2-source-data/models`, outside the checkout;
   - `blockFace/lean/round20.test.ts` and `round11.test.ts` (33–95 s) start `npx`;

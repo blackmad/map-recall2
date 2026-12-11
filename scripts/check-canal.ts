@@ -30,6 +30,7 @@
  *        [-- --cache=verify]    run every unit and fail if one the cache would have skipped does not pass
  *        [-- --cache=off]       no tracer, no cache: the runner as it was before 2026-12-11
  *        [-- --explain=<text>]  for the units whose name contains <text>: would it be skipped, and if not, why
+ *        [-- --plan]            what a gate on this tree would run, by the change that causes it, and run nothing
  * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2; every core on CI), PW_PORT (else a free port is picked),
  *        CANAL_SLOTS (the machine's pool, scripts/gate/slotPool.ts: every gate and type-check on this machine shares
  *        it, so two gates run as fast as the machine allows, not twice as wide; default cores − 2, 0 for none).
@@ -111,6 +112,32 @@ if (explain !== undefined) {
     const found = never || !store ? undefined : store.lookup(unit.command, theTree());
     const say = never ? `always runs: ${never}` : !found ? 'always runs: the cache is off' : 'hit' in found ? `would be skipped: passed ${localTime(found.hit.at)} in ${found.hit.seconds} s on this tree` : `would run: ${found.miss}`;
     process.stdout.write(`${unit.name}\n    ${say}\n`);
+  }
+  process.exit(0);
+}
+
+if (process.argv.includes('--plan')) {
+  // What a gate on this tree would cost, before it is paid: the units the cache cannot answer, by cause.
+  const causes = new Map<string, Unit[]>();
+  let unchanged = 0;
+  for (const unit of queue) {
+    const never = neverCached(unit);
+    const found = never || !store ? undefined : store.lookup(unit.command, theTree());
+    if (found && 'hit' in found) { unchanged += 1; continue; }
+    const cause = never ? `always runs: ${never}` : !found ? 'the cache is off' : found.miss.replace(/^cannot be cached: .*/, 'cannot be cached (npm run gate:report -- --reasons)');
+    causes.set(cause, [...(causes.get(cause) ?? []), unit]);
+  }
+  const cost = (units: Unit[]) => units.reduce((sum, unit) => sum + (times[unit.name] ?? 0), 0);
+  const running = [...causes.values()].flat();
+  const longest = running.reduce((most, unit) => Math.max(most, times[unit.name] ?? 0), 0);
+  // Wall time is at least the longest unit, and at least the work spread over the slots.
+  const wall = Math.max(longest, cost(running) / jobs);
+  process.stdout.write(`plan for this tree: ${running.length} of ${queue.length} units would run, ${cost(running)} s of work, about ${Math.ceil(wall / 60)} min on ${jobs} slots (the longest unit is ${longest} s); ${unchanged} are unchanged since they passed${withBuilds ? '; lint and the builds always run' : ''}\n`);
+  for (const [cause, units] of [...causes].sort((a, b) => cost(b[1]) - cost(a[1]))) {
+    process.stdout.write(`\n  ${cause}: ${units.length} unit${units.length === 1 ? '' : 's'}, ${cost(units)} s\n`);
+    const byCost = [...units].sort((a, b) => (times[b.name] ?? 0) - (times[a.name] ?? 0));
+    for (const unit of byCost.slice(0, 6)) process.stdout.write(`    ${String(times[unit.name] ?? '?').padStart(5)} s  ${unit.name}\n`);
+    if (byCost.length > 6) process.stdout.write(`            and ${byCost.length - 6} more, ${cost(byCost.slice(6))} s\n`);
   }
   process.exit(0);
 }
