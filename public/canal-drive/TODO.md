@@ -446,7 +446,6 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Hooks.** The installed hooks call `npm run lint`, so a worktree gets the memory once it contains this change; lanes cut before the merge keep the old full check until they take main.
 - **Other heavy commands take no machine slot:** world compiles, manual landmark rebuilds, capture campaigns.
 - **`Results.uncached()` in `scripts/gate/results.ts`** lists records stored under other ids as well and is no longer used. Remove it with the next real change to that file: any change to it forgets every stored result, so it was left in place.
-- **`scripts/worktrees/new.sh` makes full checkouts.** Its clone reference (`integrator-transvaal-20261031`) was pruned, so each new lane writes 61,645 files and about 1.2 GB instead of an APFS clone. It needs a reference that is kept; the primary checkout will not do, because it holds nested `.claude/worktrees`.
 - **For David:** Spotlight indexes every worktree (`mds_stores` at 17 % CPU). Adding `~/Code/map-recall2-worktrees` to Spotlight's privacy list in System Settings stops that.
 
 ## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; further set-in batches only alongside other work on a model)
