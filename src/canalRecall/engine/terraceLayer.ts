@@ -155,7 +155,12 @@ export class TerraceLayer {
   private colours: string[] = [];
   setGroundBase(fn: ((p: [number, number]) => number | undefined) | null): void { this.groundBase = fn; this.refreshGroundBases(); }
   refreshGroundBases(): void { if (this.debug.ready) { this.builtAt = null; this.rebuilds.request(); } }
-  setSuspended(v: boolean): void { this.suspended = !!v; if (!v) this.rebuilds.request(); }
+  /**
+   * Only waking from a suspension rebuilds: the world view calls this every frame (cityExtras.setSuspended from the
+   * game's sync), and a request on each call rebuilt the terraces ~8 times a second at a standing pose, each rebuild
+   * asking for a repaint, so the world never went idle (render-on-change.spec: 17 draws in 2 still seconds, 2026-12-11).
+   */
+  setSuspended(v: boolean): void { const was = this.suspended; this.suspended = !!v; if (was && !v) this.rebuilds.request(); }
   remove(): void { this.unregister?.(); this.unregister = null; this.rebuilds.cancel(); this.clear(); for (const g of this.geometries.values()) g.dispose(); this.geometries.clear(); this.material?.dispose(); this.material = null; }
   private clear(): void { for (const m of this.meshes) { this.scene.remove(m); m.dispose?.(); } this.meshes = []; this.culls = []; }
   private geometry(id: TerraceModelId, lo: boolean): any {

@@ -69,7 +69,10 @@ test('standing still draws nothing, the still frame equals a redraw, and riding 
   expect(Buffer.compare(still, await canvas.screenshot({ animations: 'disabled' })), 'the still frame is the frame a redraw makes').toBe(0);
   await hud.evaluate(el => el.remove());
 
-  const before = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.stats.frames);
+  // The route's opening question can hold the ride (_quizFreezesRide): ArrowUp then moves nothing and nothing draws,
+  // which is right. Riding off is the subject here, so the hold is lifted (2026-12-11: before the StepClock fix every
+  // frame drew anyway, so this step never saw the hold).
+  const before = await page.evaluate(() => { const g = (window as any).canalRecallGame; g._quizFreezesRide = () => false; return g.vectorMap.host.stats.frames; });
   await page.keyboard.down('ArrowUp');
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.stats.frames), { timeout: 2000, intervals: [50] }).toBeGreaterThan(before + 3);
   await page.keyboard.up('ArrowUp');

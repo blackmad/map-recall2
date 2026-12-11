@@ -301,7 +301,8 @@ test('FrameHost.setSimulation: the same fixed steps at every display rate, one f
     const container: any = { clientWidth: 400, clientHeight: 300, ownerDocument: { createElement: () => canvas }, appendChild() {} };
     const createRenderer = () => ({ autoClear: true, getContext: () => ({ isContextLost: () => false }), clear() {}, setViewport() {}, setRenderTarget() {}, dispose() {} });
     let frames: Array<(t: number) => void> = [];
-    const host = new FrameHost({}, container, { render: () => {} }, { createRenderer, requestFrame: cb => { frames.push(cb); return 1; }, cancelFrame() {} });
+    let renders = 0;
+    const host = new FrameHost({}, container, { render: () => { renders++; } }, { createRenderer, requestFrame: cb => { frames.push(cb); return 1; }, cancelFrame() {} });
     let ticks = 0, simulated = 0, frameCalls = 0, frameSeconds = 0;
     host.setSimulation({ tick: dt => { ticks++; simulated += dt; }, frame: dt => { frameCalls++; frameSeconds += dt; } });
     host.start();
@@ -310,6 +311,9 @@ test('FrameHost.setSimulation: the same fixed steps at every display rate, one f
     assert.ok(Math.abs(simulated - 2) <= 1 / 120 + 1e-9, `${hz} Hz simulated ${simulated}`);
     assert.equal(frameCalls, n + 1, `${hz} Hz frame calls`);
     assert.ok(Math.abs(frameSeconds - 2) < 1e-6);
+    // Render on change: the steps alone draw nothing once the first (dirty) frame is drawn; the frame body's
+    // triggerRepaint does (a parked rider redrew every animation frame after StepClock, 2026-12-06).
+    assert.equal(renders, 1, `${hz} Hz: ticks with a frame body draw only what asked for a repaint`);
     host.setSimulation(null);
     const before = ticks; { const f = frames; frames = []; for (const cb of f) cb((n + 1) * 1000 / hz); }
     assert.equal(ticks, before, 'handed back: no more ticks');
