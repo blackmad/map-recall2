@@ -1,7 +1,7 @@
 // Lane C pass 2 (2026-12-11): the corrected post-1945 window set, `?modernWindows=1`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODERN_CORRECTED, MODERN_DARK_FRAME, modernWindowsOn } from './modernWindows.ts';
+import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './modernWindows.ts';
 import { presetGeometry } from './c19Windows.ts';
 import { canvasWindows } from './windowTable.ts';
 import * as off from '../bayLook.ts';
@@ -34,10 +34,31 @@ test('on: same layer and modern cell count; only presets 0-3 change; picks uncha
     if (e.archetype === 'modern' && MODERN_CORRECTED[e.style]) assert.equal(a.sill, 'board', `layer ${e.layer}`);
     else assert.deepEqual(a, b, `layer ${e.layer}`);
   }
-  for (let i = 0; i < 300; i++) for (const year of [1955, 1968, 1984, 1999]) {
-    const id = `0363100012${String(100000 + i)}`;
-    assert.equal(on.bayLookFor(id, year, 14, 'photo', 'quiet').style, off.bayLookFor(id, year, 14, 'photo', 'quiet').style, `${id} ${year}`);
+  // Picks: 1995 on, a spec'd pand and a light-frame pick are unchanged; a generic pre-1995 dark-frame pick takes its
+  // light twin except about MODERN_DARK_KEEP of blocks.
+  let dark = 0, kept = 0;
+  for (let i = 0; i < 400; i++) for (const year of [1955, 1968, 1984, 1999]) {
+    const id = `0363100012${String(100000 + i)}`, at = [4.80 + i * 0.003, 52.36] as const, facts = { footprintM2: 400, buildingType: 'apartments', at };
+    const a = on.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, facts, undefined, at, id).style;
+    const b = off.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, facts, undefined, at, id).style;
+    const s1 = on.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, facts, { pale: false }, at, id).style;
+    assert.equal(s1, off.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, facts, { pale: false }, at, id).style, 'spec keeps its pick');
+    assert.equal(on.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, facts, undefined, at, null).style, b, 'a row or design member (no pand id) keeps its pick');
+    if (year >= 1995 || (b !== 1 && b !== 3)) { assert.equal(a, b, `${id} ${year}`); continue; }
+    dark++; if (a === b) kept++; else assert.equal(a, b - 1);
   }
+  assert.ok(dark > 100 && Math.abs(kept / dark - MODERN_DARK_KEEP) < 0.08, `kept ${kept} of ${dark}`);
+});
+
+test('modernFrameStyle: light twins, 1995 on unchanged, one answer per block seed', () => {
+  assert.equal(modernFrameStyle(0, 1980, 'x'), 0);
+  assert.equal(modernFrameStyle(2, 1980, 'x'), 2);
+  assert.equal(modernFrameStyle(9, 1980, 'x'), 9);
+  for (let i = 0; i < 50; i++) { assert.equal(modernFrameStyle(1, 2001, `s${i}`), 1); assert.equal(modernFrameStyle(3, null, `s${i}`), 3); }
+  // Every pand of a block (same year, height and 150 m cell) gets the same frame.
+  const seeds = [[4.86777, 52.36463], [4.86779, 52.36464], [4.86781, 52.36462]].map(p => modernBlockSeed('id', 1981, 15.4, p as [number, number]));
+  assert.equal(new Set(seeds).size, 1);
+  assert.equal(modernBlockSeed('id', 1981, 15, null), 'id');
 });
 
 test('corrected presets: the photographed size, lights, frame and sill; trait signature kept', () => {

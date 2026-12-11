@@ -22,7 +22,7 @@ import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
 import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn } from './look/c19Windows.js';
-import { MODERN_CORRECTED, modernWindowsOn } from './look/modernWindows.js';
+import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
 /**
  * The contemporary family's tall preset (contemporaryFamily.ts, `?newbuildFamily=1`): two tall windows to the floor per
@@ -430,7 +430,11 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const measuredStyle = spec?.windowH !== undefined && !recipe && !vocab && !contemporary ? rowFrontStyle(archetype, spec.windowH, !!spec.dark, spec.bays) : null;
   // Lane C (`?c19Windows=1`): a generic c19 pand draws among the corrected presets (c19GenericStyle). Off: as before.
   const c19Generic = C19_FIX && archetype === 'c19' && look === 'photo' && !recipe && !spec && !described;
-  const picked = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
+  const ownPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
+  // Lane C pass 2 (`?modernWindows=1`): a generic pre-1995 pand on a dark-frame modern preset takes its light twin unless
+  // its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). Off, or any described pand: as drawn.
+  const picked = MODERN_FIX && archetype === 'modern' && look === 'photo' && !recipe && !spec && !described && pandId !== null && measuredStyle === null && !painted
+    ? modernFrameStyle(ownPick, year, run?.seed ?? modernBlockSeed(id, year, heightM, at ?? modern?.at)) : ownPick;
   // House rows (lane R): a stated glazing (the row record's window kind, houseLine/rowSeries.ts) picks the nearest preset
   // that paints it (Weteringschans: the 1880s T-window, large panes under a transom light, not six-over-six).
   const sashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, picked, spec.sash, spec.bays) : picked;
