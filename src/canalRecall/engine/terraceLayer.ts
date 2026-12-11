@@ -16,6 +16,7 @@ import { radiusCentre } from '../rendererShared/riderViewBox';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { TERRACES_EXTRACT, fromLocal, terracesFlag, toLocal, type TerracesExtract } from '../terraces/extract';
 import { TERRACE_MODEL_IDS, terraceModel, type TerraceModelId } from '../terraces/kit';
+import { FALLBACK_FILE, terraceFallbackFlag } from '../terraces/fallback';
 
 const W = () => globalThis as any;
 export const terraceLayerFlag = terracesFlag;
@@ -140,6 +141,12 @@ export class TerraceLayer {
       if (!res.ok) return;
       const ex = await res.json() as TerracesExtract;
       if (ex.version !== 1 || !Array.isArray(ex.terraces)) throw new Error('Invalid terraces extract');
+      // terraceFallback (terraces/fallback.ts, lane street-leftovers-20261211): the OSM outdoor-seating cafés with no permit
+      // terrace get their small fallback terraces from fallback.json (same shape and model list); off: never fetched.
+      if (terraceFallbackFlag()) {
+        const fb = await fetch(new URL(`${extractPath}/${TERRACES_EXTRACT}/${FALLBACK_FILE}`, location.href)).then(r => (r.ok ? r.json() as Promise<TerracesExtract> : null)).catch(() => null);
+        if (fb?.version === 1 && Array.isArray(fb.terraces) && fb.models.join() === ex.models.join()) ex.terraces = [...ex.terraces, ...fb.terraces];
+      }
       const ids = ex.models.map(m => (TERRACE_MODEL_IDS as readonly string[]).indexOf(m));
       this.units = decodeUnits(ex).filter(u => ids[u.m] >= 0).map(u => ({ ...u, m: ids[u.m] }));
       this.colours = ex.colours;
