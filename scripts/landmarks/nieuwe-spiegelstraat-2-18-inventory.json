@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-2-18",
+ "pand": "0363100012165046",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-2-18-brief.md",
+ "signature": [
+  "ns6-gable",
+  "ns8-pinnacles",
+  "ns8-dormers",
+  "ns2-pui"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 38.1,
+   "centre": [
+    4.8899085,
+    52.3648835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00406",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ns2-pui",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 2: the white pui with a pilaster on every pier and its cornice, the two doors, the garage gate and two shop windows",
+     "approxSizeM": [
+      13.5,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00412",
+     "how": "pilaster and cornice solids, the openings at their measured places"
+    },
+    {
+     "id": "ns6-gable",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 6: the middle travee's gable through the gutter cornice with three lights, its cornice and two small tower finials",
+     "approxSizeM": [
+      4.4,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00408",
+     "how": "a stone wall piece with three dark lights and mullions, a cornice band, two finial blocks with pointed caps, the short roof behind"
+    },
+    {
+     "id": "ns6-pilasters",
+     "kind": "relief",
+     "where": "Nieuwe Spiegelstraat 6: the middle travee's pilasters on decorated consoles, thickened with relief from the second floor; reliefs across the front",
+     "approxSizeM": [
+      0.9,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00408",
+     "how": "console blocks and two-step pilaster shafts; the relief carving left plain"
+    },
+    {
+     "id": "ns6-entrance",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 6: the entrance with its stoop and hardstone surround, the deep transom, the inscribed panel and the ledge on consoles",
+     "approxSizeM": [
+      3.2,
+      6.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00408",
+     "how": "surround, stoop, panel, ledge and console solids; the two-light transom"
+    },
+    {
+     "id": "ns6-grilles",
+     "kind": "balcony-ironwork",
+     "where": "Nieuwe Spiegelstraat 6: grilles before the souterrain and bel-etage windows",
+     "approxSizeM": [
+      2.9,
+      2.7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00408",
+     "how": "thin dark bars every 0.26 m"
+    },
+    {
+     "id": "ns6-cornice",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 6: the outer travees' gutter cornice on stone consoles",
+     "approxSizeM": [
+      3.9,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00408",
+     "how": "a deep cornice band on console blocks every 0.75 m"
+    },
+    {
+     "id": "ns8-pinnacles",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 8-18: the banded colossal pilasters (speklagen) at the risalits and their ball pinnacles over the cornice",
+     "approxSizeM": [
+      1.3,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00429",
+     "how": "brick shafts with white bands every 0.6 m, pedestals and ball outlines"
+    },
+    {
+     "id": "ns8-dormers",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 8-18: the dormers on the steep roof face, the large ones with pediments, the outer ones with serlianas",
+     "approxSizeM": [
+      1.7,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00429",
+     "how": "white dormer bodies with pediments or caps and a dark light; the serliana and baluster panels left as a plain light"
+    },
+    {
+     "id": "ns8-voussoirs",
+     "kind": "window-shape",
+     "where": "Nieuwe Spiegelstraat 8-18: the contrasting white voussoirs over the windows, the white lintel band over the Gosschalk part's second floor, the stone string course, the cornice on brackets",
+     "approxSizeM": [
+      24,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00429",
+     "how": "white blocks over each opening, bands and a bracket row"
+    },
+    {
+     "id": "ns8-portal",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 8-10: the grey stone portal with two columns before the glazed entrance",
+     "approxSizeM": [
+      3.9,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00429",
+     "how": "jambs, lintel and two column solids before a dark glazed opening"
+    },
+    {
+     "id": "ns18-dormer",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 12-18: the dormer with its round-arched light, pediment and finial",
+     "approxSizeM": [
+      1.9,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_00401",
+     "how": "a white dormer body, pediment, arched dark light and finial"
+    },
+    {
+     "id": "ns8-relief",
+     "kind": "relief",
+     "where": "Nieuwe Spiegelstraat 8-18: small carved ornament on the pilaster capitals",
+     "approxSizeM": [
+      0.5,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00429",
+     "skip": {
+      "reason": "too-small",
+      "note": "capital carving under the cornice, invisible at street distance"
+     }
+    }
+   ],
+   "note": "the whole west side of the Nieuwe Spiegelstraat from NS 18 to NS 2 (NS 4, a 1992 infill, is not part of the model); each pand laid out from its own rectified crop"
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 36.9,
+   "centre": [
+    4.889625,
+    52.36499
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-209",
+   "bearing": 209,
+   "lengthM": 19.7,
+   "centre": [
+    4.889648,
+    52.3647755
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a party wall hidden behind Nieuwe Spiegelstraat 20 and the Keizersgracht back houses: the brief's crop shows those neighbours, not this wall"
+  },
+  {
+   "tag": "w04-208",
+   "bearing": 208,
+   "lengthM": 8.7,
+   "centre": [
+    4.889498,
+    52.36485
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a party wall hidden behind Nieuwe Spiegelstraat 20 and the Keizersgracht back houses: the brief's crop shows those neighbours, not this wall"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "toolchain": "465a0390919d13ff46db5465a19a29c8556bc404b45aa3ab570567ab60ee64fa",
+  "toolchain": "7202921dc7984b25a25fd1a500d36f12a8daa1b6573254a4ea994cc26f009f4f",
   "models": {
     "abn-amro-hoofdkantoor": "63296458ffcbea6915da8f883c5675da0a0f7c002dbe7696180a331099611daf",
     "academie-theater-dans": "36861a83221bfd61badbd1a3dafeb13f5b6785fc300bf4ffb5fa5aca6b8ad482",
@@ -300,7 +300,7 @@
     "herengracht-174-184": "5bb6d537ec3898b50c00f2c903fa4ab11d39b1c302fb6756e7c6994081d5f25d",
     "herengracht-179": "739037fdbb66f195f13467896d4b182db7d887d46baff03e4e58719c89a4988a",
     "herengracht-411-435": "ae2b18fbcf7f906822434dacf1a30779e32e04d9e99984ee91f2ff9ae9f65264",
-    "herengracht-464-474": "92a548ee1b644b74776951a336736749004502421e5206c2bd76c8abfb086c14",
+    "herengracht-464-474": "bc42152febdd661c49c89c7d4538477738d15f00d19d560bdc9e2948e464bb2e",
     "herengracht-475": "2438ca5cffad6dc9e2987e04e71e773dd5845a29205970191f7d7cf32e8e14c0",
     "herengracht-476": "73661fe5dcd141c3047b919925dd12cccd52a0f365d641a69aca66c0a0e5beb5",
     "herengracht-491-505": "c49ed943e7487194f5795431d9ffeeb31802e1eddb48ca1855b9dbfec48b1821",
@@ -511,6 +511,7 @@
     "nieuwe-herengracht-181-235": "6df65c0d9fbecd71a06109dc829b339ecdd2a9307702f71307200cd44599db7a",
     "nieuwe-herengracht-93-143": "2634ff6e93f331c9e9cc3e68fcefbbe6f01a92853b3f3c00855c1414c61ed2f0",
     "nieuwe-kerk": "28e1d6632c2fefe11f76a2c504d5bc88f9fee6ae73c307626b2d4376c10b5de9",
+    "nieuwe-spiegelstraat-2-18": "547a49b52bc667b0ffa676139d8dad89d57a39f978353364c5d0eacae6194fa9",
     "nieuwen-amstel-churchill-oost": "a387889671eaa7a46f10748a95adf4b52be450db3da25714e0e1d45dba089c9e",
     "nieuwen-amstel-churchill-west": "0fc6459de431584d1531a3afe66403c96a03c3eb6b34cddad4c73006d5da6fb3",
     "nieuwen-amstel-maasstraat": "30416703da033d47c4d56f6b42a45510e778f960bc48711859214c1bccd01cd1",
