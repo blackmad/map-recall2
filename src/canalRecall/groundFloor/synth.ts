@@ -96,3 +96,21 @@ export function hostGroundFloor(run: HostRun): GroundFloorDraw | null {
     sign: { kind: 'fascia' },
   };
 }
+
+/** A host front's run longer than this is a block's frontage, not one shop's (note 228f57ec) (m). */
+export const HOST_LONG_RUN_M = 16;
+/** The length a host front spans on a run: the whole run, or `capM` around the shop's point on a block frontage (the
+ *  mesher then draws no corner wrap). HEMA, Jan Pieter Heijestraat (pand 0363100012093995): one 40 m frontage of a
+ *  housing block took the HEMA front end to end and round the corner. */
+export function hostFrontRunM(runM: number, capM: number): number {
+  return runM > HOST_LONG_RUN_M ? Math.min(runM, capM) : runM;
+}
+
+/** The shop cells of a block's long street run: the plain dark pui (an unstated colour takes the period default). */
+export const BLOCK_RUN_ACCENT = '#3a3734';
+/** The shop-cell colour a street run draws: the template front's board (accentHex, note e285e8bf) on a shop-sized run,
+ *  the pand's own colour (blockAccentHex) on a run longer than HOST_LONG_RUN_M, a block's frontage where the front is
+ *  one shop of many (note 228f57ec: HEMA's red ran the 40 m Jan Pieter Heijestraat block, 0363100012093995). */
+export function runAccentHex(b: { accentHex?: string; blockAccentHex?: string }, runM: number): string | undefined {
+  return b.blockAccentHex && runM > HOST_LONG_RUN_M ? b.blockAccentHex : b.accentHex;
+}

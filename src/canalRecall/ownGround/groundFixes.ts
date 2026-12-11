@@ -99,12 +99,16 @@ export const GROUND_TRIALS = [
   'kerbEnds',
   /** A deck's stations continuous across its centreline's bends (surface.ts locate `bisect`): no cliff in the riding surface beside a bent deck (feedback 0052abb2, the Ryckerbrug BRU0167). Read by the store (its surface), not the cell. */
   'deckBisect',
+  /** Lane feedback-late-20261211: the adaptive drape's T-junctions sealed across a cell's ground polygons (drapeSeal.ts, feedback 17b8da22 Nicolaas Beetsstraat, "what are these lines"). */
+  'drapeSeal',
+  /** Lane feedback-late-20261211: road-level polygons in a pedestrian zone, or touching no road-level polygon, drawn flush with it (zonePlateaus.ts, feedback a631e11d / 5ac45027 Ten Katestraat). */
+  'zonePlateaus',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
 
-/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038). */
-export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter']);
+/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038; drapeSeal and zonePlateaus, lane feedback-late round 2, zonePlateaus after rides at Ten Katestraat, the Leidsestraat tram and a Nieuw-West forecourt). */
+export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus']);
 
 /** Whether a trial is on for a cell: the page's word if it gave one, else the default. */
 export function trialOn(flags: GroundTrialFlags | undefined, t: GroundTrial): boolean {

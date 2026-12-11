@@ -38,8 +38,8 @@ test('3802ecd9 Brederodestraat: muted klinkers keep the mean, lose the hue casts
   assert.equal(klinkerToneFlag('?klinkerTone=0'), 'mixed');
 });
 
-test('street trials: benchClear, beltArches, kerbEnds and kerbGutter default on (=0 turns each off), deckBisect opt-in; options carry only what moved', () => {
-  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'kerbEnds', 'kerbGutter']);
+test('street trials: benchClear, beltArches, kerbEnds, kerbGutter, drapeSeal and zonePlateaus default on (=0 turns each off), deckBisect opt-in; options carry only what moved', () => {
+  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'drapeSeal', 'kerbEnds', 'kerbGutter', 'zonePlateaus']);
   assert.equal(trialOn(undefined, 'deckBisect'), false);
   assert.deepEqual(groundTrialFlags(''), {});
   assert.deepEqual(groundTrialOptions(groundTrialFlags('')), {});

@@ -47,6 +47,8 @@ const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const c = wall(style, 'h1', recipe ? { recipe, openings: recipeBayOpenings('h1', recipe), streetSide: true } : {});
   // Post-war colour kit components draw only with a pand's read (postwarKit/kit.ts); give them a measured-looking one.
   if (id.startsWith('postwar-')) return { ...c, streetSide: true, postwarKit: { balconyHex: '#3f4244', pierHex: '#d9d4c8', ...(id === 'postwar-stair-glazing' ? { stair: 'glazed-strip' as const } : {}), ...(id === 'postwar-white-erkers' ? { erker: 'white-glass' as const } : {}), ...(id === 'postwar-brick-erkers' ? { erker: 'brick' as const } : {}) } };
+  // Corner pieces stand only at a street corner (cornerFit, lane feedback-late-20261211): the fixture wall ends on one.
+  if (id === 'corner-sculpture' || id === 'school-tower') return { ...c, streetCornerEnds: { start: false, end: true } };
   return id.startsWith('row-') ? rowDressFor(c) : c;
 };
 const finite = (s: ExtraSink, what: string) => {
@@ -228,7 +230,7 @@ let maxStreet = 0, maxSide = 0;
 const seen = new Set<string>();
 for (let i = 0; i < 3000; i++) {
   const style = STYLES[i % 6], period = i % 7 === 0 ? 'c19' as const : undefined;
-  const s = new ExtraSink(EXTRA_BUDGET.building), streetWall = wall(style, `b${i}`, { period, layout: { ...wall(style).layout, storeys: 2 + (i % 5), bays: 1 + (i % 3) }, f: { ...wall(style).f, len: 5 + (i % 4) * 3 } });
+  const s = new ExtraSink(EXTRA_BUDGET.building), streetWall = wall(style, `b${i}`, { period, layout: { ...wall(style).layout, storeys: 2 + (i % 5), bays: 1 + (i % 3) }, f: { ...wall(style).f, len: 5 + (i % 4) * 3 }, ...(Math.floor(i / 6) % 3 === 0 ? { streetCornerEnds: { start: Math.floor(i / 6) % 2 === 0, end: Math.floor(i / 6) % 2 === 1 } } : {}) });
   for (const id of wallExtras(streetWall, s)) seen.add(id);
   maxStreet = Math.max(maxStreet, s.tris.length);
   const back = new ExtraSink(EXTRA_BUDGET.building);

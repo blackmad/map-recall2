@@ -2,6 +2,1567 @@
  "note": "scripts/retail-ground/build-templates.ts --fixture; node at the origin, metres east/north",
  "cases": [
   {
+   "node": 2138577015,
+   "what": "Leidsestraat 94, FEBO: its Leidsestraat front, a street wall once the routing way's later parts count (routingWayParts.ts), not the nearest wall",
+   "expect": {
+    "pand": "0363100012169543",
+    "front": "street"
+   },
+   "candidates": [
+    {
+     "id": "0363100012165427",
+     "uses": {
+      "vbos": 2,
+      "area": {
+       "overige gebruiksfunctie": 5580.333333333333,
+       "bijeenkomstfunctie": 5579.333333333333,
+       "logiesfunctie": 5579.333333333333
+      }
+     },
+     "ring": [
+      [
+       -111.56,
+       105.83
+      ],
+      [
+       -108.23,
+       102.12
+      ],
+      [
+       -108.15,
+       102.18
+      ],
+      [
+       -106.01,
+       99.84
+      ],
+      [
+       -106.1,
+       99.77
+      ],
+      [
+       -102.86,
+       95.99
+      ],
+      [
+       -102.77,
+       96.06
+      ],
+      [
+       -90.98,
+       83.13
+      ],
+      [
+       -91.06,
+       83.06
+      ],
+      [
+       -87.71,
+       79.32
+      ],
+      [
+       -87.63,
+       79.39
+      ],
+      [
+       -87.37,
+       79.1
+      ],
+      [
+       -87.41,
+       79.06
+      ],
+      [
+       -83.09,
+       74.23
+      ],
+      [
+       -83,
+       74.3
+      ],
+      [
+       -74.39,
+       64.68
+      ],
+      [
+       -72.72,
+       66.16
+      ],
+      [
+       -57.81,
+       50.53
+      ],
+      [
+       -59.71,
+       48.79
+      ],
+      [
+       -51.06,
+       39.22
+      ],
+      [
+       -49,
+       41.07
+      ],
+      [
+       -33.96,
+       25.16
+      ],
+      [
+       -36.32,
+       23
+      ],
+      [
+       -27.9,
+       13.86
+      ],
+      [
+       -27.98,
+       13.78
+      ],
+      [
+       -23.67,
+       9.12
+      ],
+      [
+       -23.58,
+       9.2
+      ],
+      [
+       -20.9,
+       6.29
+      ],
+      [
+       -14.06,
+       11.63
+      ],
+      [
+       -11.34,
+       13.74
+      ],
+      [
+       -14.78,
+       17.44
+      ],
+      [
+       -10.39,
+       21.49
+      ],
+      [
+       -14.45,
+       25.87
+      ],
+      [
+       -6.41,
+       33.35
+      ],
+      [
+       -6.52,
+       33.47
+      ],
+      [
+       0.07,
+       39.6
+      ],
+      [
+       4.33,
+       35.07
+      ],
+      [
+       9.3,
+       39.66
+      ],
+      [
+       9.45,
+       39.79
+      ],
+      [
+       7.44,
+       41.94
+      ],
+      [
+       7.36,
+       41.87
+      ],
+      [
+       5.32,
+       43.99
+      ],
+      [
+       6.48,
+       45.08
+      ],
+      [
+       -2.39,
+       54.55
+      ],
+      [
+       -3.56,
+       53.46
+      ],
+      [
+       -18.56,
+       69.4
+      ],
+      [
+       -17.13,
+       70.71
+      ],
+      [
+       -25.92,
+       80.15
+      ],
+      [
+       -27.34,
+       78.83
+      ],
+      [
+       -29.35,
+       80.96
+      ],
+      [
+       -29.27,
+       81.03
+      ],
+      [
+       -40.23,
+       92.63
+      ],
+      [
+       -40.3,
+       92.57
+      ],
+      [
+       -42.33,
+       94.71
+      ],
+      [
+       -41.17,
+       95.81
+      ],
+      [
+       -50.04,
+       105.17
+      ],
+      [
+       -51.2,
+       104.07
+      ],
+      [
+       -53.29,
+       106.23
+      ],
+      [
+       -53.22,
+       106.31
+      ],
+      [
+       -55.26,
+       108.41
+      ],
+      [
+       -55.38,
+       108.3
+      ],
+      [
+       -74.61,
+       128.62
+      ],
+      [
+       -90.73,
+       119.06
+      ],
+      [
+       -90.8,
+       119.15
+      ],
+      [
+       -96.66,
+       115.78
+      ],
+      [
+       -96.61,
+       115.68
+      ],
+      [
+       -101.77,
+       112.76
+      ],
+      [
+       -101.71,
+       112.66
+      ],
+      [
+       -106.94,
+       109.69
+      ],
+      [
+       -106.99,
+       109.79
+      ],
+      [
+       -111.31,
+       107.31
+      ],
+      [
+       -111.56,
+       105.83
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+     ],
+     "open": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "0363100012174473",
+     "uses": {
+      "vbos": 4,
+      "area": {
+       "winkelfunctie": 305,
+       "kantoorfunctie": 126,
+       "overige gebruiksfunctie": 183
+      }
+     },
+     "ring": [
+      [
+       -15.34,
+       -29.82
+      ],
+      [
+       -6.84,
+       -39.77
+      ],
+      [
+       2.26,
+       -32.48
+      ],
+      [
+       -6.1,
+       -23.19
+      ],
+      [
+       -6.98,
+       -23.97
+      ],
+      [
+       -7.25,
+       -23.63
+      ],
+      [
+       -15.34,
+       -29.82
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "0363100012168744",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 86
+      }
+     },
+     "ring": [
+      [
+       -11.94,
+       9.2
+      ],
+      [
+       -13.91,
+       11.85
+      ],
+      [
+       -20.71,
+       6.43
+      ],
+      [
+       -20.91,
+       6.32
+      ],
+      [
+       -15.07,
+       -0.09
+      ],
+      [
+       -10.11,
+       3.67
+      ],
+      [
+       -12.83,
+       6.99
+      ],
+      [
+       -12.08,
+       7.54
+      ],
+      [
+       -12.83,
+       8.53
+      ],
+      [
+       -11.94,
+       9.2
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012169543",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 157
+      }
+     },
+     "ring": [
+      [
+       -9.63,
+       15.06
+      ],
+      [
+       -13.91,
+       11.85
+      ],
+      [
+       -1.61,
+       -4.18
+      ],
+      [
+       3.08,
+       -0.42
+      ],
+      [
+       -9.63,
+       15.06
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012169544",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 65,
+       "woonfunctie": 65
+      }
+     },
+     "ring": [
+      [
+       -6.44,
+       17.6
+      ],
+      [
+       -9.63,
+       15.06
+      ],
+      [
+       3.08,
+       -0.42
+      ],
+      [
+       5.8,
+       1.57
+      ],
+      [
+       -6.44,
+       17.6
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012169647",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 137.5,
+       "woonfunctie": 137.5
+      }
+     },
+     "ring": [
+      [
+       -4.06,
+       19.48
+      ],
+      [
+       -6.44,
+       17.6
+      ],
+      [
+       5.8,
+       1.57
+      ],
+      [
+       8.31,
+       3.56
+      ],
+      [
+       -4.06,
+       19.48
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012169649",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 250
+      }
+     },
+     "ring": [
+      [
+       2.33,
+       24.56
+      ],
+      [
+       -4.06,
+       19.48
+      ],
+      [
+       8.38,
+       3.56
+      ],
+      [
+       14.84,
+       8.64
+      ],
+      [
+       2.33,
+       24.56
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174484",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 275
+      }
+     },
+     "ring": [
+      [
+       -11.94,
+       9.2
+      ],
+      [
+       -12.83,
+       8.53
+      ],
+      [
+       -12.08,
+       7.54
+      ],
+      [
+       -12.83,
+       6.99
+      ],
+      [
+       -10.11,
+       3.67
+      ],
+      [
+       -15.07,
+       -0.09
+      ],
+      [
+       -7.93,
+       -7.94
+      ],
+      [
+       -6.71,
+       -8.05
+      ],
+      [
+       -1.68,
+       -4.07
+      ],
+      [
+       -11.94,
+       9.2
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+     ],
+     "open": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174489",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 130
+      }
+     },
+     "ring": [
+      [
+       -27.78,
+       1.46
+      ],
+      [
+       -33.15,
+       7.32
+      ],
+      [
+       -46.2,
+       -3.74
+      ],
+      [
+       -41.92,
+       -9.04
+      ],
+      [
+       -38.72,
+       -7.72
+      ],
+      [
+       -27.78,
+       1.46
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      true,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174492",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 60
+      }
+     },
+     "ring": [
+      [
+       -32.81,
+       -2.85
+      ],
+      [
+       -35.46,
+       -5.06
+      ],
+      [
+       -22.82,
+       -20.32
+      ],
+      [
+       -19.83,
+       -18.11
+      ],
+      [
+       -32.81,
+       -2.85
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174493",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 321
+      }
+     },
+     "ring": [
+      [
+       -27.78,
+       1.46
+      ],
+      [
+       -32.81,
+       -2.85
+      ],
+      [
+       -19.83,
+       -18.11
+      ],
+      [
+       -17.38,
+       -16.23
+      ],
+      [
+       -14.59,
+       -13.91
+      ],
+      [
+       -14.46,
+       -12.25
+      ],
+      [
+       -27.78,
+       1.46
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "0363100012174570",
+     "uses": null,
+     "ring": [
+      [
+       12.59,
+       36.61
+      ],
+      [
+       9.47,
+       39.82
+      ],
+      [
+       -10.24,
+       21.69
+      ],
+      [
+       -6.44,
+       17.6
+      ],
+      [
+       -4.06,
+       19.48
+      ],
+      [
+       2.33,
+       24.56
+      ],
+      [
+       4.23,
+       26
+      ],
+      [
+       2.81,
+       27.55
+      ],
+      [
+       12.59,
+       36.61
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174474",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 424
+      }
+     },
+     "ring": [
+      [
+       1.38,
+       -18.61
+      ],
+      [
+       7.06,
+       -24.9
+      ],
+      [
+       7.17,
+       -24.86
+      ],
+      [
+       18.32,
+       -37.09
+      ],
+      [
+       28.1,
+       -28.43
+      ],
+      [
+       27.19,
+       -27.39
+      ],
+      [
+       11.21,
+       -9.42
+      ],
+      [
+       1.57,
+       -16.61
+      ],
+      [
+       1.38,
+       -18.61
+      ]
+     ],
+     "street": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+     ],
+     "open": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012253963",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 67.5,
+       "woonfunctie": 67.5
+      }
+     },
+     "ring": [
+      [
+       1.38,
+       -18.61
+      ],
+      [
+       7.06,
+       -24.9
+      ],
+      [
+       7.17,
+       -24.86
+      ],
+      [
+       18.32,
+       -37.09
+      ],
+      [
+       28.1,
+       -28.43
+      ],
+      [
+       27.19,
+       -27.39
+      ],
+      [
+       11.21,
+       -9.42
+      ],
+      [
+       1.57,
+       -16.61
+      ],
+      [
+       1.38,
+       -18.61
+      ]
+     ],
+     "street": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+     ],
+     "open": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012253964",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 1
+      }
+     },
+     "ring": [
+      [
+       1.38,
+       -18.61
+      ],
+      [
+       7.06,
+       -24.9
+      ],
+      [
+       7.17,
+       -24.86
+      ],
+      [
+       18.32,
+       -37.09
+      ],
+      [
+       28.1,
+       -28.43
+      ],
+      [
+       27.19,
+       -27.39
+      ],
+      [
+       11.21,
+       -9.42
+      ],
+      [
+       1.57,
+       -16.61
+      ],
+      [
+       1.38,
+       -18.61
+      ]
+     ],
+     "street": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+     ],
+     "open": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012169650",
+     "uses": {
+      "vbos": 2,
+      "area": {
+       "bijeenkomstfunctie": 1773,
+       "winkelfunctie": 699
+      }
+     },
+     "ring": [
+      [
+       14.97,
+       34.18
+      ],
+      [
+       2.33,
+       24.56
+      ],
+      [
+       14.84,
+       8.64
+      ],
+      [
+       26.53,
+       17.6
+      ],
+      [
+       26.46,
+       17.71
+      ],
+      [
+       27.41,
+       18.48
+      ],
+      [
+       27.55,
+       20.25
+      ],
+      [
+       26.73,
+       21.14
+      ],
+      [
+       26.87,
+       21.36
+      ],
+      [
+       14.97,
+       34.18
+      ]
+     ],
+     "street": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "open": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "id": "0363100012174475",
+     "uses": {
+      "vbos": 2,
+      "area": {
+       "winkelfunctie": 556
+      }
+     },
+     "ring": [
+      [
+       21.5,
+       -1.41
+      ],
+      [
+       11.37,
+       -9.26
+      ],
+      [
+       27.34,
+       -27.17
+      ],
+      [
+       30.54,
+       -24.3
+      ],
+      [
+       30.06,
+       -23.85
+      ],
+      [
+       27.34,
+       -21.09
+      ],
+      [
+       29.04,
+       -19.54
+      ],
+      [
+       33.87,
+       -15.23
+      ],
+      [
+       21.5,
+       -1.41
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174485",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "bijeenkomstfunctie": 50,
+       "woonfunctie": 50
+      }
+     },
+     "ring": [
+      [
+       31.29,
+       6.65
+      ],
+      [
+       28.84,
+       4.66
+      ],
+      [
+       35.36,
+       -2.19
+      ],
+      [
+       37.67,
+       -0.09
+      ],
+      [
+       31.29,
+       6.65
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174486",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 95
+      }
+     },
+     "ring": [
+      [
+       26.32,
+       2.56
+      ],
+      [
+       21.5,
+       -1.41
+      ],
+      [
+       29.86,
+       -10.7
+      ],
+      [
+       34.62,
+       -6.5
+      ],
+      [
+       26.32,
+       2.56
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174487",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 62.5,
+       "woonfunctie": 62.5
+      }
+     },
+     "ring": [
+      [
+       28.84,
+       4.66
+      ],
+      [
+       26.32,
+       2.56
+      ],
+      [
+       34.62,
+       -6.5
+      ],
+      [
+       37.2,
+       -4.18
+      ],
+      [
+       28.84,
+       4.66
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "id": "0363100012174571",
+     "uses": {
+      "vbos": 1,
+      "area": {
+       "winkelfunctie": 41,
+       "woonfunctie": 41
+      }
+     },
+     "ring": [
+      [
+       14.97,
+       34.07
+      ],
+      [
+       12.59,
+       36.61
+      ],
+      [
+       2.81,
+       27.55
+      ],
+      [
+       4.23,
+       26
+      ],
+      [
+       14.97,
+       34.07
+      ]
+     ],
+     "street": [
+      true,
+      false,
+      false,
+      false
+     ],
+     "open": [
+      true,
+      false,
+      false,
+      false
+     ]
+    }
+   ]
+  },
+  {
    "node": 2809217417,
    "what": "Kinkerstraat 252-H, MapFour (bike)",
    "expect": {
@@ -2529,9 +4090,9 @@
       false,
       false,
       true,
-      false,
       true,
-      false,
+      true,
+      true,
       true
      ],
      "open": [
