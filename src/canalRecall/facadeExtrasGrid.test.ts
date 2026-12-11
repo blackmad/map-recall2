@@ -63,3 +63,26 @@ test('railBars: evenly spread, ends 6 cm in, at least two', () => {
   assert.deepEqual(railBars(0.6, 0.33).map(v => +v.toFixed(3)), [-0.54, -0.18, 0.18, 0.54]);
   assert.equal(railBars(0.05).length, 2);
 });
+
+// Named regression, note 31ab9a46 (Bilderdijkstraat, pand 157141, the Swapfiets row): the iron balconies stood up to half
+// a bay off their windows. The wall's cells are painted on the run's grid; the extras re-gridded each edge on its own.
+test('extrasGrid: an edge keeps the run grid its cells are painted on (bay centres on the run grid, no seam doubles)', async () => {
+  const { layoutRun, edgeLayout } = await import('./facadeLayout.js');
+  const lens = [4.3, 6.2, 3.1];
+  const run = layoutRun('c19', lens, 16, 7, true)!;
+  const bw = run.bayWidthM, runCentres = Array.from({ length: run.bays }, (_, i) => (i + 0.5) * bw);
+  const drawn: number[] = [];
+  lens.forEach((len, k) => {
+    const l = edgeLayout(run, k, len, true), s = run.edgeStartM[k];
+    assert.ok(Math.abs(l.bayWidthM - bw) < 1e-9);
+    for (let i = 0; i < l.bays; i++) drawn.push(s + (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM);
+    // Off: the edge's own grid, exactly as before.
+    const old = edgeLayout(run, k, len);
+    assert.equal(old.gridStartM, undefined);
+  });
+  assert.deepEqual(drawn.map(x => x.toFixed(6)), runCentres.map(x => x.toFixed(6)), 'every run bay once, at its painted centre');
+  // A single-edge run: the run grid is the edge grid (identical layouts).
+  const one = layoutRun('c19', [9.4], 16, 7, true)!;
+  const a = edgeLayout(one, 0, 9.4, true), b = edgeLayout(one, 0, 9.4);
+  assert.equal(a.bays, b.bays); assert.ok(Math.abs(a.bayWidthM - b.bayWidthM) < 1e-9); assert.equal(a.gridStartM, 0);
+});

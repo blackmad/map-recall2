@@ -881,8 +881,10 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
       b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
       b.slab(p0, p1, 0.01, FRONT.capOutM * 0.65, top, top + FRONT.capM * 0.8, shadeHex(wallHex, 0.76), 'bottom');
     } else if (unnamed) {
-      // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead.
+      // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the
+      // band above it is plain wall, flush, so the shop cell's painted fascia behind (in the board's colour) is covered.
       b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
+      b.slab(p0 - 0.04, p1 + 0.04, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
     } else {
       b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', true, look.lit);
       b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');

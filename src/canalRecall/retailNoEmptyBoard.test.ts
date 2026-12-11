@@ -17,7 +17,10 @@ test('an unnamed famGoods row (161535) draws no board with the flag; the same ro
   const onTris = withFlag(true, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2));
   assert.ok(boardFace(offTris).length > 0, 'off: the blank board, as before');
   assert.equal(boardFace(onTris).length, 0, 'on: no board face');
-  assert.ok(onTris.length > 0 && onTris.length < offTris.length);
+  assert.ok(onTris.length > 0);
+  // The painted fascia in the shop cell behind is covered by a flush band in the pand's wall colour.
+  const walled = withFlag(true, () => retailFrontTris({ ...input, wallHex: '#8a4b3a' }, e, 0.3, 6.7, 0, 4.2));
+  assert.ok(walled.some(t => /^#8a4b3a$/i.test(t.hex) && t.p.some(p => p[2] > 3.4)), 'a wall-coloured band over the board zone');
   const named = { ...input, word: 'KASHMIR' };
   assert.equal(JSON.stringify(withFlag(true, () => retailFrontTris(named, e, 0.3, 6.7, 0, 4.2))), JSON.stringify(withFlag(false, () => retailFrontTris(named, e, 0.3, 6.7, 0, 4.2))), 'a named row is byte-identical');
 });

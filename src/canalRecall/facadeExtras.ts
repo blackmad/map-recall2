@@ -42,13 +42,15 @@ export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): vo
       candidates = candidates.filter(w => Math.abs(w.hw - widest) < .001);
     } else {
       const row = openingsOf(c), axis = row.upper.axes.reduce((best, value) => Math.abs(value - row.door.axis) < Math.abs(best - row.door.axis) ? value : best, row.upper.axes[0]);
-      candidates = candidates.filter(w => Math.abs(w.x / c.layout.bayWidthM - Math.floor(w.x / c.layout.bayWidthM) - axis) < .001);
+      const u = (w: { x: number }) => (w.x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM;
+      candidates = candidates.filter(w => Math.abs(u(w) - Math.floor(u(w)) - axis) < .001);
     }
     if (!candidates.length) return;
-    const doorBay = c.layout.doorBays.find(i => candidates.some(w => Math.floor(w.x / c.layout.bayWidthM) === i));
+    const bayOf = (w: { x: number }) => Math.floor((w.x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM);
+    const doorBay = c.layout.doorBays.find(i => candidates.some(w => bayOf(w) === i));
     if (doorBay !== undefined) {
-      candidates = candidates.filter(w => Math.floor(w.x / c.layout.bayWidthM) === doorBay);
-      preferred = (doorBay + openingsOf(c).door.axis) * c.layout.bayWidthM;
+      candidates = candidates.filter(w => bayOf(w) === doorBay);
+      preferred = (c.layout.gridStartM ?? 0) + (doorBay + openingsOf(c).door.axis) * c.layout.bayWidthM;
     }
   }
   // Generic balconies retain centre selection; joint access stacks follow the entrance module.
@@ -105,7 +107,7 @@ const SHUTTERS = ['#2c4f33', '#1f3550', '#7a1f2b', '#2a2a2a', '#3f6f5a'];
 const pickOf = <T>(list: readonly T[], r: number) => list[Math.floor(r * list.length) % list.length];
 
 // --- Wall helpers -----------------------------------------------------------------
-const bayCentre = (l: WallLayout, i: number) => (i + 0.5) * l.bayWidthM;
+const bayCentre = (l: WallLayout, i: number) => (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM;
 /** Window centres across the bays: the painted windows of this building's first upper storey. */
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
@@ -135,7 +137,7 @@ export function grilleSpans(c: ExtraContext): Array<{ x: number; hw: number; z0:
   return windowSpans(c, -1).map(w => ({ x: w.x, hw: w.hw, z0: w.z0, z1: w.z1 }));
 }
 /** The painted door's axis (facadeOpenings.ts), so stoops and lanterns stand on it. */
-const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
+const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
 const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM + s * c.layout.storeyM;
 
 
