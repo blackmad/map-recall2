@@ -1,0 +1,36 @@
+{
+ "id": "westermarkt-1-17",
+ "name": "Westermarkt 1-17",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 14
+ },
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012169515 ring vertex average (PDOK BAG WFS, CC0), block-complex-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "pand 0363100012169515 Westermarkt 1; 0363100012172311 Keizersgracht 200; 0363100012169511 Westermarkt 3; 0363100012169512 Westermarkt 5; 0363100012169363 Westermarkt 7; 0363100012169362 Westermarkt 9; 0363100012169301 Westermarkt 11-15; 0363100012169176 Westermarkt 17 (BAG verblijfsobjecten, api.data.amsterdam.nl)",
+  "monuments": "rijksmonuments 6307 (Westermarkt 1), 2526 (Keizersgracht 200), 6308 (3), 6310 (5), 6312 (7); gemeentelijk monuments 205046 (11-15, A. Jacot's Cafe Centraal) and 205047 (17, J. Bakker 1893); Westermarkt 9 (1995) is not a monument and closes the row"
+ },
+ "materialOverrides": {
+  "bronze": "#2b2d2c",
+  "greyBrick": "#6a5646",
+  "ochre": "#6f5a48",
+  "brick": "#604634",
+  "pink": "#b56f55",
+  "red": "#6a4434",
+  "green": "#7a4a3c",
+  "slate": "#45474a",
+  "stone": "#e6e2d6",
+  "blue": "#a39b88",
+  "concrete": "#b9b4a8",
+  "frame": "#ecebe4",
+  "dark": "#24272a",
+  "gold": "#9a5232",
+  "copper": "#a3302a"
+ },
+ "attribution": {
+  "title": "Westermarkt 1-17",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); rijksmonuments 2526, 6307, 6308, 6310, 6312, gemeentelijk monuments 205046, 205047"
+ }
+}
