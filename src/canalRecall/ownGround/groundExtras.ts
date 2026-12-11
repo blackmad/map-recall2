@@ -352,7 +352,9 @@ export const MOTOR_RAIL_OUT_M = 0.4;
 export const MOTOR_RAIL_CLEAR_M = 1;
 const MOTOR_RAIL_STEP_M = 2;
 const MOTOR_RAIL_MIN_M = 8;
-export function motorRails(ways: readonly { id: number; tags: Readonly<Record<string, string>>; points: readonly Vec2[]; half: number }[], own: ReadonlySet<number>): Vec2[][] {
+/** `onCarriage`: a surveyed carriageway (roads-v1) under the point; a rail sample there is left out (the A10's
+ *  carriageways draw wider than their OSM half-widths, and rails ran inside them, 3364e549 frames). */
+export function motorRails(ways: readonly { id: number; tags: Readonly<Record<string, string>>; points: readonly Vec2[]; half: number }[], own: ReadonlySet<number>, onCarriage?: (x: number, y: number) => boolean): Vec2[][] {
   const segDist = (p: Vec2, a: Vec2, b: Vec2) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
     const t = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0;
@@ -388,7 +390,7 @@ export function motorRails(ways: readonly { id: number; tags: Readonly<Record<st
         const n = Math.max(1, Math.ceil(l / MOTOR_RAIL_STEP_M));
         for (let k = i === 1 ? 0 : 1; k <= n; k++) {
           const p: Vec2 = [a[0] + (b[0] - a[0]) * k / n + nx, a[1] + (b[1] - a[1]) * k / n + ny];
-          if (blocked(p, w.id)) flush(); else run.push(p);
+          if (blocked(p, w.id) || onCarriage?.(p[0], p[1])) flush(); else run.push(p);
         }
       }
       flush();

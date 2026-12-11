@@ -38,3 +38,9 @@ export const DOOR_HEAD_CLEAR_M = 0.35;
  *  shop the sculpture starts above the ground storey instead of cutting into the shop's board (note 5ac45027, Ten
  *  Katestraat × Bellamystraat). */
 export const cornerFitOn = flag('__canalRecallCornerFit', 'cornerFit', 'CORNER_FIT');
+
+/** On by default; `?garageFit=0` (GARAGE_FIT=0) off: the post-war `garage-door` dice part (a flat 2.5 × 2.3 m grey
+ *  panel 2 m from the wall's end, one wall in eight) is no longer rolled. Nothing states a garage there, and on the
+ *  1982 block on the Overtoom it read as "what's this gray box?" beside the painted door (note 08920521). A stated
+ *  garage door still draws through the house line. */
+export const garageFitOn = flag('__canalRecallGarageFit', 'garageFit', 'GARAGE_FIT');

@@ -240,6 +240,8 @@ export interface CellInput {
   openGroundAround?: readonly (OpenGroundCell | null)[];
   /** The cell's ground extras (ground-extras-v1, groundExtras.ts: pitches, plaza walls, site fences); absent: none or off. */
   extras?: GroundExtrasCell | null;
+  /** Cycle bands across junction mouths run from the fietspad's centre to its centre (cycleThrough.ts align; feedback 696a0b23); default on, off: `?laneAlign=0`. */
+  laneAlign?: boolean;
   /** G1 / G3 signs where a road closed to bikes begins (groundExtras.ts motorEntrySigns); absent: `?motorSigns=0`. */
   motorSigns?: boolean;
   project: (lngLat: [number, number]) => Vec2;
@@ -659,7 +661,8 @@ export function buildCell(input: CellInput): BuiltCell {
   let motorSigns = 0, motorRailM = 0;
   if (input.motorSigns && lod === 0) {
     const local = ways.map(w => ({ id: w.id, tags: w.tags, points: w.points, half: w.section.halfWidth }));
-    const signs = motorEntrySigns(local, own), rails = motorRails(local, own);
+    const onCarriage = roadIndex ? (x: number, y: number) => roadIndex.findAll(x, y).some(k => roadIndex.drawClass(k) === 'carriage') : undefined;
+    const signs = motorEntrySigns(local, own), rails = motorRails(local, own, onCarriage);
     const m = emptyMesh(true);
     for (const sign of signs) drawMotorSign(m, sign, onStreet);
     for (const rail of rails) motorRailM += drawMotorRail(m, rail, onStreet);
@@ -755,7 +758,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const red = emptyMesh();
     // Lane R5-C1 (#262): the red runs on across bridges (bridgeCarry); one red owner per mouth, the fietspad's width (redDedupe).
     const carryRed = input.bridgeGaps !== false && input.bridgeCarry !== false, dedupe = input.redDedupe !== false;
-    through = cycleThrough(red, ways, w => own.has(w.id), roadIndex, onMark, { ...(carryRed ? { bridges: true, deckHeight: surface.height } : {}), ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}) });
+    through = cycleThrough(red, ways, w => own.has(w.id), roadIndex, onMark, { ...(carryRed ? { bridges: true, deckHeight: surface.height } : {}), ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
     add('cycle', red, 'cycleThrough');
   }
   phase('surveyMarkings');
