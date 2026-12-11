@@ -10508,5 +10508,18 @@
    "triangles": 332,
    "cap": 400
   }
+ },
+ "keizersgracht-529-537": {
+  "sourceHash": "4bcbad61a1160f01",
+  "buildVersion": 2,
+  "bytes": 25840,
+  "triangles": 924,
+  "lod2": {
+   "sourceHash": "4bcbad61a1160f01",
+   "buildVersion": 6,
+   "bytes": 12332,
+   "triangles": 399,
+   "cap": 400
+  }
  }
 }

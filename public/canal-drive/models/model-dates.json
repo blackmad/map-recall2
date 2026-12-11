@@ -12280,6 +12280,21 @@
       "updatedAt": "2026-12-11T15:20:07.287Z",
       "version": "92c9632350ea639f",
       "dateSource": "asset-update"
+    },
+    "keizersgracht-529-537": {
+      "updatedAt": "2026-12-11T17:27:26.202Z",
+      "version": "4bcbad61a1160f01",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-529-537.lod1": {
+      "updatedAt": "2026-12-11T17:27:40.026Z",
+      "version": "5a288acbad56bbd1",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-529-537.lod2": {
+      "updatedAt": "2026-12-11T17:21:54.847Z",
+      "version": "6c66d15d0b00ee35",
+      "dateSource": "asset-update"
     }
   }
 }

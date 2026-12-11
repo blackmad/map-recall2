@@ -1,0 +1,136 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-529-537",
+ "pand": "0363100012176167",
+ "brief": "scripts/landmarks/keizersgracht-529-537-brief.md",
+ "signature": [
+  "k529-triglyph",
+  "k535-neck",
+  "k537-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 7.4,
+   "centre": [
+    4.8893715,
+    52.364773
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00403",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k529-triglyph",
+     "kind": "other",
+     "where": "Keizersgracht 529: the white triglyph frieze and cornice over the brown brick (register 2378)",
+     "approxSizeM": [
+      7.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00401",
+     "how": "frieze band with plain triglyph blocks every 0.9 m, a deep cornice band"
+    },
+    {
+     "id": "k529-door",
+     "kind": "other",
+     "where": "Keizersgracht 529: the early 19th c. door with its surround, fanlight and stoop (register 2378)",
+     "approxSizeM": [
+      1.7,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00401",
+     "how": "surround pilasters and cornice, the door with a three-light fanlight, the stoop block"
+    },
+    {
+     "id": "k529-dormers",
+     "kind": "other",
+     "where": "Keizersgracht 529: two white dormers with curved caps over the outer bays",
+     "approxSizeM": [
+      1.6,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00401",
+     "how": "white dormer bodies, half-round caps, dark lights"
+    },
+    {
+     "id": "k535-neck",
+     "kind": "other",
+     "where": "Keizersgracht 535: the neck gable (register 2379) with claws, the hoist window, the oculus and the bell crown with white edging",
+     "approxSizeM": [
+      3.7,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00403",
+     "how": "neck-gable kit: claws, neck, cornice and segmental crown; the window and oculus"
+    },
+    {
+     "id": "k537-neck",
+     "kind": "other",
+     "where": "Keizersgracht 537: the mirrored neck gable (register 2380)",
+     "approxSizeM": [
+      3.7,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00403",
+     "how": "as 535, mirrored"
+    },
+    {
+     "id": "k535-doors",
+     "kind": "other",
+     "where": "Keizersgracht 535/537: the doors on the outer sides with their surrounds and stoops",
+     "approxSizeM": [
+      1.2,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00403",
+     "how": "door openings with transoms, jamb strips, stoop blocks"
+    },
+    {
+     "id": "k-railings",
+     "kind": "balcony-ironwork",
+     "where": "stoop railings and the fanlight railings (snijraamhek, register 2378/2380)",
+     "approxSizeM": [
+      1.2,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241203_0939_Track09_Sphere_00401",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin ironwork, invisible across the canal"
+     }
+    }
+   ],
+   "note": "the canal fronts of 529 and the 535/537 pair (531-533 between them is not part of the model), laid out from rectified crops across the canal"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 7.4,
+   "centre": [
+    4.8892265,
+    52.3646775
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "the rear wall in the closed garden block behind the Keizersgracht, seen from no street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -263076,5 +263076,187 @@
     ]
    ]
   }
+ },
+ {
+  "id": "keizersgracht-529-537",
+  "name": "Keizersgracht 529, 535 and 537",
+  "modelUrl": "./models/keizersgracht-529-537.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176167",
+   "NL.IMBAG.Pand.0363100012176164",
+   "NL.IMBAG.Pand.0363100012176163"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88927428,
+    52.36470626
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 26,
+   "widthMetres": 26.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88927428,
+    52.36470626
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012176167 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17,
+  "galleryView": {
+   "yawDeg": 224,
+   "pitchDeg": 12
+  },
+  "bagYear": 1725,
+  "materialOverrides": {
+   "brick": "#6a4336",
+   "red": "#6e4434",
+   "stone": "#e6e4dc",
+   "concrete": "#8a8780",
+   "frame": "#eceae3",
+   "dark": "#2b2d2f",
+   "slate": "#4a4846"
+  },
+  "attribution": {
+   "title": "Keizersgracht 529, 535 and 537",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8894086,
+       52.3647485
+      ],
+      [
+       4.8893295,
+       52.364794
+      ],
+      [
+       4.8891846,
+       52.3646981
+      ],
+      [
+       4.8892192,
+       52.3646782
+      ],
+      [
+       4.8892401,
+       52.3646662
+      ],
+      [
+       4.8892637,
+       52.3646527
+      ],
+      [
+       4.8894086,
+       52.3647485
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.889467,
+       52.3646401
+      ],
+      [
+       4.8895093,
+       52.3646681
+      ],
+      [
+       4.8894694,
+       52.364691
+      ],
+      [
+       4.8893439,
+       52.3646066
+      ],
+      [
+       4.8893609,
+       52.3645969
+      ],
+      [
+       4.8893749,
+       52.3645889
+      ],
+      [
+       4.8893839,
+       52.3645837
+      ],
+      [
+       4.889467,
+       52.3646401
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8895151,
+       52.3646229
+      ],
+      [
+       4.889534,
+       52.3646355
+      ],
+      [
+       4.8895554,
+       52.3646496
+      ],
+      [
+       4.8895589,
+       52.364652
+      ],
+      [
+       4.8895706,
+       52.3646596
+      ],
+      [
+       4.889531,
+       52.3646824
+      ],
+      [
+       4.8895193,
+       52.3646747
+      ],
+      [
+       4.8895093,
+       52.3646681
+      ],
+      [
+       4.889467,
+       52.3646401
+      ],
+      [
+       4.8893839,
+       52.3645837
+      ],
+      [
+       4.8893949,
+       52.3645774
+      ],
+      [
+       4.8894074,
+       52.3645703
+      ],
+      [
+       4.8894239,
+       52.3645609
+      ],
+      [
+       4.8895151,
+       52.3646229
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
