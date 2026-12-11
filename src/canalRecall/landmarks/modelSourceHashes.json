@@ -1,5 +1,5 @@
 {
-  "toolchain": "bcb9e367078506018e9db82d5dbf9621498c34e9d67f62261e173884f296a9c0",
+  "toolchain": "4d8707cb28001f9a85f42a0d5c092e673853d9e977b722ea0e78ba0caa256d55",
   "models": {
     "abn-amro-hoofdkantoor": "63296458ffcbea6915da8f883c5675da0a0f7c002dbe7696180a331099611daf",
     "academie-theater-dans": "36861a83221bfd61badbd1a3dafeb13f5b6785fc300bf4ffb5fa5aca6b8ad482",
@@ -803,6 +803,7 @@
     "westergas-bazenwoning-west": "7b6cade7d92e8f1840487dbc5e2b10a1d25ac9f6e7181c4280a4cbf72e4a020d",
     "westergas-gosschalklaan-12": "bb1c6434622e3d273f7e7b3eb759d592eab2e12149477062a109196976eae284",
     "westerkerk": "8f816f503a4f93226c58a0b12adf976b8b271b8f40354d9349383d2a01927872",
+    "westermarkt-1-17": "591f363d9d946493675eb0b481f46982069ed8705b8b0db47674e9eeb8d53007",
     "westermoskee": "6c998ef61491dfe1dbce65453dd9cfbf9dadb5de023e388f6eeff02b0134d561",
     "weteringschans-corner-office": "95d572c62aaa0e2aaa667e94a51ebacaf2313112b14985c04d9c2915cdf8244a",
     "wiborgeiland-76": "6005464f52775f7a0417b40f097ec018d6ba974a5314b3240bda2ac2aef8a0a0",

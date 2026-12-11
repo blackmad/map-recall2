@@ -10403,5 +10403,18 @@
    "triangles": 373,
    "cap": 300
   }
+ },
+ "westermarkt-1-17": {
+  "sourceHash": "e30cbc9e1d77239a",
+  "buildVersion": 2,
+  "bytes": 58684,
+  "triangles": 2642,
+  "lod2": {
+   "sourceHash": "e30cbc9e1d77239a",
+   "buildVersion": 6,
+   "bytes": 14804,
+   "triangles": 359,
+   "cap": 360
+  }
  }
 }
