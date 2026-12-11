@@ -1,7 +1,7 @@
 // The near-room tier (lane shop-interiors-20261211, `?shop3dInteriors`; `?nearRooms=0` draws the rooms in place in the
 // walls chunk as round 1 did). Rooms behind shop glass are heavy (400-540 triangles a shop, 86-128k a z16 detail tile,
 // 1.7-1.9 M resident vertices at Kalverstraat with every detail tile carrying them), so they live in their own chunks,
-// one per z18 tile (~94 m), built only within ROOM_NEAR_M of the rider and dropped past ROOM_LEAVE_M (hysteresis). The
+// one per z18 tile (~94 m), built only within ROOM_NEAR_M (60 m) of the rider and dropped past ROOM_LEAVE_M (90 m; 80/110 held 73k room triangles at Kalverstraat, over the 60k budget). The
 // walls chunk keeps each room bay's pane (goods on a dark backing over the wall cut) as its own range, `<id>:pane`,
 // which the page hides while the bay's rooms chunk draws. Shells and coarse chunks never carry rooms (retail is drawn in
 // the walls and rooms modes only).
@@ -13,9 +13,9 @@ export const ROOMS_PREFIX = 'rooms:';
 export const PANE_SUFFIX = ':pane';
 export const ROOM_TILE_ZOOM = 18;
 /** A rooms chunk is wanted within this many metres of the rider (nearest point of its z18 tile) ... */
-export const ROOM_NEAR_M = 80;
+export const ROOM_NEAR_M = 60;
 /** ... and kept until the rider is this far from it, so a rider on a tile edge does not rebuild it back and forth. */
-export const ROOM_LEAVE_M = 110;
+export const ROOM_LEAVE_M = 90;
 
 let cached: boolean | undefined;
 /** Default on; `?nearRooms=0` (NEAR_ROOMS=0, the global false) draws rooms in place in the walls chunk. */

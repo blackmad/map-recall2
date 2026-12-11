@@ -13,7 +13,7 @@ test('room tiles: every z18 tile within ROOM_NEAR_M; one already wanted stays to
   const wanted = nearRoomTiles(at);
   assert.ok(wanted.has(roomTileOf(...at)));
   for (const k of wanted) assert.ok(roomTileDistM(at, k) <= ROOM_NEAR_M);
-  assert.ok(wanted.size >= 4 && wanted.size <= 12, `${wanted.size} tiles`);
+  assert.ok(wanted.size >= 2 && wanted.size <= 9, `${wanted.size} tiles`);
   // Ride north: a tile now between NEAR and LEAVE stays, one past LEAVE goes.
   let held = 0;
   for (let m = 10; m <= 150; m += 10) {
