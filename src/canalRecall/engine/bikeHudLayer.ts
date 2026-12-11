@@ -1,0 +1,118 @@
+// The first-person bike (engine/bikeHud.ts) as three.js objects: its own scene, camera and the rig's sun and sky,
+// drawn after the world over a cleared depth buffer, so no wall or tram ever cuts into the bars. Two meshes, one
+// material: 2 draw calls, ~700 triangles. Created on the first first-person frame only; `?bikeHud=0` never makes it.
+
+import { BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_STEER_AXIS, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
+
+export interface BikeHudFrame {
+  /** The world camera's vertical fov, degrees, and the drawing buffer's size. */
+  fovDeg: number;
+  width: number;
+  height: number;
+  /** The body (bike heading) bearing, degrees, and the head look on top of it (yaw right +, down +), degrees. */
+  bodyBearingDeg: number;
+  lookYawDeg: number;
+  lookDownDeg: number;
+  steer: number;
+  lean: number;
+  bobM: number;
+}
+
+/** The world's light rig, read live each frame (sun direction ENU, colours and intensities). */
+export interface RigLike { toSun: readonly number[]; sun: any; sky: any }
+
+export class BikeHudLayer {
+  private readonly scene: any;
+  private readonly camera: any;
+  private readonly rig: any;
+  private readonly anchor: any;
+  private readonly leanPivot: any;
+  private readonly steerGroup: any;
+  private readonly sun: any;
+  private readonly sky: any;
+  private readonly material: any;
+  private readonly meshes: any[] = [];
+  private layoutKey = '';
+  private readonly zAxis: any;
+  private readonly steerAxis: any;
+  /** Draw calls and triangles of the last draw (diagnostics, the spec reads them). */
+  last = { calls: 0, triangles: 0, ms: 0 };
+
+  constructor(private readonly THREE: any) {
+    const g = bikeHudGeometry();
+    this.zAxis = new THREE.Vector3(0, 0, 1);
+    this.steerAxis = new THREE.Vector3(...BIKE_HUD_STEER_AXIS);
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(65, 1, 0.02, 10);
+    this.camera.rotation.order = 'YXZ';
+    this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.15 });
+    const mesh = (a: MeshArrays) => {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(a.positions, 3));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(a.normals, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(a.colors, 3));
+      const m = new THREE.Mesh(geo, this.material);
+      m.frustumCulled = false;
+      this.meshes.push(m);
+      return m;
+    };
+    // eye (rig: lift) -> bar centre (anchor: scale, bob) -> lean pivot -> frame + steer group.
+    this.rig = new THREE.Group();
+    this.anchor = new THREE.Group();
+    this.anchor.position.set(...BIKE_HUD_BAR_FROM_EYE);
+    this.leanPivot = new THREE.Group();
+    this.steerGroup = new THREE.Group();
+    this.steerGroup.add(mesh(g.steer));
+    this.leanPivot.add(mesh(g.frame), this.steerGroup);
+    this.anchor.add(this.leanPivot);
+    this.rig.add(this.anchor);
+    this.scene.add(this.rig);
+    this.sky = new THREE.HemisphereLight(0xffffff, 0x888888, 1);
+    this.sky.position.set(0, 1, 0);
+    this.sun = new THREE.DirectionalLight(0xffffff, 1);
+    this.scene.add(this.sky, this.sun, this.sun.target);
+  }
+
+  draw(renderer: any, frame: BikeHudFrame, light: RigLike | null): void {
+    const t0 = performance.now();
+    const aspect = frame.width / Math.max(1, frame.height);
+    const key = `${frame.fovDeg.toFixed(2)}|${aspect.toFixed(4)}`;
+    if (key !== this.layoutKey) {
+      this.layoutKey = key;
+      const layout = bikeHudLayout(frame.fovDeg, aspect);
+      this.rig.rotation.x = layout.liftRad;
+      this.anchor.scale.setScalar(layout.scale);
+      this.camera.fov = frame.fovDeg; this.camera.aspect = aspect; this.camera.updateProjectionMatrix();
+    }
+    this.anchor.position.set(BIKE_HUD_BAR_FROM_EYE[0], BIKE_HUD_BAR_FROM_EYE[1] + frame.bobM, BIKE_HUD_BAR_FROM_EYE[2]);
+    // Lean: roll about the bike's long axis through the ground under the bars (~1 m down), so the bars tip and slide.
+    // (+lean: a right turn; the top tips to the rider's right, a negative turn about +z.)
+    this.leanPivot.rotation.set(0, 0, -frame.lean);
+    this.leanPivot.position.set(0, 1, 0).applyAxisAngle(this.zAxis, -frame.lean);
+    this.leanPivot.position.y -= 1;
+    this.steerGroup.quaternion.setFromAxisAngle(this.steerAxis, frame.steer);
+    this.camera.rotation.set(-frame.lookDownDeg * Math.PI / 180, -frame.lookYawDeg * Math.PI / 180, 0);
+    if (light) {
+      const d = enuToBody(light.toSun, frame.bodyBearingDeg);
+      this.sun.position.set(d[0] * 10, d[1] * 10, d[2] * 10);
+      this.sun.color.copy(light.sun.color); this.sun.intensity = light.sun.intensity;
+      this.sky.color.copy(light.sky.color); this.sky.groundColor.copy(light.sky.groundColor); this.sky.intensity = light.sky.intensity;
+    }
+    this.scene.updateMatrixWorld(true);
+    this.camera.updateMatrixWorld(true);
+    const info = renderer.info?.render, c0 = info?.calls ?? 0, tr0 = info?.triangles ?? 0;
+    renderer.resetState?.();
+    renderer.setRenderTarget?.(null);
+    renderer.setViewport?.(0, 0, frame.width, frame.height);
+    renderer.clearDepth?.();
+    const shadowNeeds = renderer.shadowMap?.needsUpdate;
+    if (renderer.shadowMap) renderer.shadowMap.needsUpdate = false;
+    try { renderer.render(this.scene, this.camera); } finally { if (renderer.shadowMap) renderer.shadowMap.needsUpdate = shadowNeeds; }
+    this.last = { calls: (info?.calls ?? 0) - c0, triangles: (info?.triangles ?? 0) - tr0, ms: performance.now() - t0 };
+  }
+
+  dispose(): void {
+    for (const m of this.meshes) m.geometry.dispose();
+    this.material.dispose();
+  }
+}
