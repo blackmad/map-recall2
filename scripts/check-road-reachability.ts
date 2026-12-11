@@ -325,6 +325,16 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     ['Oosterpark path by the Tropenmuseum', 52.36227, 4.92220, 12],
     ['ASC SDW square, Heathrowstraat', 52.38599, 4.83218, 30],
     ['Radarweg office courtyard', 52.38745, 4.83378, 30],
+    // Feedback round 2026-11-28..30 (lane feedback-older-20261211). 607c81d9 "got stuck in here": the Derkinderenstraat
+    // roundabout's centre, 10.2 m from its ring and arms (the ride across the island is pinned in check-canal-car.ts).
+    // 3364e549 "can't drive here, should I be able to?": the rider stood on the A10 (Ringweg-West, a motorway bridge),
+    // closed to bikes by law (bikeAccess.ts); the service road beside it (4.3 m) joins the city.
+    // 48c3a4fe "need to not get stuck here": the Oosterdok quay's parking strip by the Prins Hendrikkade, 17.9 m from
+    // the quay path's nearest node. Still open: a 4 m strip with no BGT wegdeel (tree beds, drawn as paving) blocks the
+    // way south-west to the Prins Hendrikkade, 25 m off and 64 m round by the guard's flood (routed to the BGT plaza lane).
+    ['Derkinderenstraat roundabout (607c81d9)', 52.359338, 4.840589, 12],
+    ['Service road beside the A10 (3364e549)', 52.351889, 4.842700, 10],
+    ['Oosterdok quay by the Prins Hendrikkade (48c3a4fe)', 52.372276, 4.910159, 20],
   ];
   const centre = componentOf.get(nearest(places[0][1], places[0][2]));
   console.log(`\nmotor-only ways dropped for cycling: ${motorOnly}`);
