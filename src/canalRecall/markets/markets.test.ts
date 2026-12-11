@@ -9,6 +9,8 @@ import {
   localLine, marketOpenAt, placeAll, placeMarket, stallFootprint, stallSlots, type LngLat, type MarketLine, type MarketLinesFile,
 } from './placer.ts';
 import { marketsFlag, MARKETS_DEFAULT } from '../engine/marketLayer.ts';
+import { FACADE_CLEAR_M, STALL_BACK_M, footprintToFacades, stallReach } from './facades.ts';
+import { distToLine } from './clearance.ts';
 
 const KX = (lat: number) => 111320 * Math.cos(lat * Math.PI / 180), KY = 110540;
 const metres = (a: LngLat, b: LngLat) => Math.hypot((a[0] - b[0]) * KX(a[1]), (a[1] - b[1]) * KY);
@@ -32,10 +34,12 @@ test('stall parts keep inside the frame footprint: nothing past the roof overhan
   for (const id of MARKET_PART_IDS.filter(i => i !== 'van')) {
     const p = MARKET_MODELS[id]().positions;
     // Canvas roofs span the whole frame pitch so neighbours butt into one tunnel; parasols overhang the table ends.
-    const half = id === 'roof-plain' || id === 'roof-striped' || id === 'roof-open' || id === 'roof-open-striped' ? STALL.roofLength / 2 : id === 'roof-parasol' ? STALL.parasolW / 2 : STALL.length / 2;
+    const half = id === 'roof-plain' || id === 'roof-striped' || id === 'roof-open' || id === 'roof-open-striped' || id === 'roof-flat' ? STALL.roofLength / 2 : id === 'roof-parasol' ? STALL.parasolW / 2 : STALL.length / 2;
+    // The feather flag's pole stands just clear of the canvas edge (lane tenkatemarkt-20261211): 0.15 m past it at most.
+    const front = STALL.overhang + (id === 'flag-feather' ? 0.15 : 0);
     for (let i = 0; i < p.length; i += 3) {
       assert.ok(Math.abs(p[i]) <= half + 1e-6, `${id} x ${p[i]}`);
-      assert.ok(p[i + 1] <= STALL.overhang + 1e-6 && p[i + 1] >= -STALL.depth - 0.1 - 1e-6, `${id} y ${p[i + 1]}`);
+      assert.ok(p[i + 1] <= front + 1e-6 && p[i + 1] >= -STALL.depth - 0.1 - 1e-6, `${id} y ${p[i + 1]}`);
     }
   }
   // Headroom under the roof's lowest edge (the valance) and under the parasol's for shoppers.
@@ -193,10 +197,44 @@ test('named regression: the rider\'s corridor down the Albert Cuypstraat stays c
   }
 });
 
-test('named regression: Ten Kate keeps a clear centre aisle of at least 4 m', () => {
+test('named regression: Ten Kate keeps a clear centre aisle of at least 4 m between the counters', () => {
   const m = file.markets.find(x => x.id === 'ten-kate')!;
   const [left, right] = m.sides;
-  // Facing kerbs: the gap between the two kerb lines' midpoints.
+  // Facing kerbs (the canvas lines): the gap between the two kerb lines' midpoints. The counters stand FRONT_SETBACK_M
+  // behind each kerb (lane tenkatemarkt-20261211: the kerb is the canvas line, as on the Cuyp; the canvas overhangs).
   const mid = (s: typeof left) => s.kerb[s.kerb.length >> 1];
-  assert.ok(metres(mid(left), mid(right)) >= 4.0);
+  assert.ok(metres(mid(left), mid(right)) + 2 * FRONT_SETBACK_M >= 4.0);
+  // The rider's line down the street (way 7373352) stays ROUTE_CLEAR_M from every canopy.
+  const centre: LngLat[] = [[4.8666615, 52.3672511], [4.8675082, 52.366011]];
+  for (const i of frames('ten-kate')) for (const p of stallFootprint(i)) assert.ok(distToLine(p, centre) >= 1.0, `${i.stall} ${distToLine(p, centre).toFixed(2)} m`);
+});
+
+/**
+ * Ten Katestraat house fronts (BGT pand, PDOK, CC0; 2026-12-11 retrieval): the street-facing vertices, Bellamystraat to
+ * Kinkerstraat. Note b70dc869 (2026-12-11, "we should probably custom model tenkatemarkt"): at ?markets=1&marketDay=Sa@11
+ * the north-east row's green parasols nearly touched these fronts (~1.3 m; the row stood 0.8 m too far out).
+ */
+const TEN_KATE_FRONTS: Record<'north-east' | 'south-west', LngLat[]> = {
+  'north-east': [[4.8667988, 52.3672262], [4.866791, 52.3672156], [4.8668263, 52.3671646], [4.8668768, 52.3670928], [4.8669054, 52.3670513], [4.8669324, 52.3670099], [4.8669606, 52.366969], [4.8669902, 52.3669282], [4.8670183, 52.3668873], [4.8670451, 52.3668459], [4.8670741, 52.3668037], [4.8671029, 52.3667644], [4.8671264, 52.3667278], [4.8671506, 52.3666926], [4.8671754, 52.3666566], [4.8672013, 52.3666212], [4.8672244, 52.3665854], [4.8672483, 52.3665506], [4.8672728, 52.3665149], [4.8673638, 52.3663831], [4.8673873, 52.366349], [4.8674477, 52.3662617], [4.8675679, 52.3661097]],
+  'south-west': [[4.8665846, 52.3671737], [4.8666506, 52.3670777], [4.86665, 52.367076], [4.8666958, 52.3670094], [4.8667212, 52.3669739], [4.8667454, 52.3669385], [4.86677, 52.3669026], [4.8667944, 52.3668672], [4.8668189, 52.3668315], [4.8668434, 52.366796], [4.8668677, 52.3667605], [4.8668921, 52.3667239], [4.8669242, 52.3666775], [4.8669562, 52.3666307], [4.8669879, 52.3665844], [4.8670242, 52.3665313], [4.8671234, 52.3663848], [4.8671858, 52.3662957], [4.8672364, 52.3662231], [4.8672607, 52.3661896], [4.8672822, 52.3661572], [4.8673098, 52.3661167], [4.8673649, 52.3660368]],
+};
+for (const [side, fronts] of Object.entries(TEN_KATE_FRONTS)) test(`named regression: Ten Kate's ${side} row keeps the walkway to the house fronts (note b70dc869)`, () => {
+  for (const i of frames('ten-kate')) {
+    const reach = stallReach(i), samples: LngLat[] = [];
+    for (let k = 0; k < 4; k++) for (let t = 0; t < 1; t += 0.05) samples.push([reach[k][0] + (reach[(k + 1) % 4][0] - reach[k][0]) * t, reach[k][1] + (reach[(k + 1) % 4][1] - reach[k][1]) * t]);
+    const d = Math.min(...samples.map(p => distToLine(p, fronts)));
+    // The fixture keeps one street-side vertex a metre, so its chords cut the jogs between neighbouring fronts by up to
+    // ~0.2 m (scripts/markets/facade-clearance.ts measures the outlines themselves: 2.46 m at the narrowest).
+    assert.ok(d >= FACADE_CLEAR_M - 0.2, `${i.stall} ${d.toFixed(2)} m from the ${side} fronts`);
+  }
+});
+
+test('facades: footprint-to-outline distance, overlap is 0, stall reach covers the parasol and the frame', () => {
+  const sq = (x: number, y: number, h: number): LngLat[] => [[x - h, y - h], [x + h, y - h], [x + h, y + h], [x - h, y + h]].map(([a, b]) => [4.9 + a / KX(52.37), 52.37 + b / KY] as LngLat);
+  assert.ok(Math.abs(footprintToFacades(sq(0, 0, 1), [sq(5, 0, 1)]) - 3) < 0.01);
+  assert.equal(footprintToFacades(sq(0, 0, 1), [sq(1.5, 0, 1)]), 0);
+  assert.equal(footprintToFacades(sq(0, 0, 0.2), [sq(0, 0, 3)]), 0);
+  assert.ok(STALL_BACK_M >= STALL.depth && STALL_BACK_M >= STALL.parasolD - STALL.overhang);
+  const r = stallReach({ lng: 4.9, lat: 52.37, yaw: 0 }), ys = r.map(p => (p[1] - 52.37) * KY);
+  assert.ok(Math.abs(Math.max(...ys) - STALL.overhang) < 1e-6 && Math.abs(Math.min(...ys) + STALL_BACK_M) < 1e-6);
 });

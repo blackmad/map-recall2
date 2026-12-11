@@ -5,6 +5,7 @@
  *   node --import tsx scripts/markets/build-lines.ts            # staging: artifacts/markets/staging/{market-lines,report}.json
  *   node --import tsx scripts/markets/build-lines.ts --publish  # also writes scripts/data/markets/market-lines.json
  *   MARKETS=0 node --import tsx scripts/markets/build-lines.ts  # kill switch: stages an empty market list
+ *   MARKET_FACADE=0 node --import tsx scripts/markets/build-lines.ts  # without the walkway rule (facades.ts), to compare
  *
  * Sources (open data only; requests name the repo as contact):
  *   OSM (ODbL) via Overpass: the market areas (relation 7112728 "Albert Cuyp-markt", three member polygons broken at the
@@ -14,6 +15,7 @@
  *     the strip facing the carriageway (2022-03-21 panoramas). Ten Katestraat north of Kinkerstraat: one 15 m pedestrian
  *     area (voetpad); the stalls stand either side of a clear centre aisle (2024-12-11 panoramas).
  *   Gemeente Amsterdam municipal tree inventory (the game's municipal-trees extract): trees break a run.
+ *   BGT pand (PDOK OGC API, CC0): the house fronts; every row keeps facades.ts FACADE_CLEAR_M behind its stalls.
  *   Gemeente Amsterdam markets register (maps.amsterdam.nl open geodata MARKTEN): opening hours.
  * Panoramas (Gemeente Amsterdam, CC BY 4.0) set the stall frame (stallKit.ts) and the Ten Kate aisle width.
  */
@@ -23,6 +25,7 @@ import zlib from 'node:zlib';
 import { FRONT_SETBACK_M, MIN_DEPTH_M, ROOF_CLEAR_M, placeAll, stallFootprint, type LngLat, type MarketLine, type MarketLinesFile, type MarketPaletteId, type MarketSide, type Weekday } from '../../src/canalRecall/markets/placer.ts';
 import { STALL } from '../../src/canalRecall/markets/stallKit.ts';
 import { distToLine, routeConflicts, routedLinesNear, ROUTE_CLEAR_M, type RoutingStreet } from '../../src/canalRecall/markets/clearance.ts';
+import { FACADE_CLEAR_M, STALL_BACK_M, facadeClearances, facadesNear } from '../../src/canalRecall/markets/facades.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const CACHE = path.join(ROOT, '.cache/markets');
@@ -49,8 +52,11 @@ function routingClearance(markets: MarketLine[]): Record<string, unknown> {
 type Mode =
   /** The aisle is the carriageway: the kerb is where BGT leaves the aisle classes; the strip is the next class run. */
   | { kind: 'carriageway'; aisle: string[]; strip: string[] }
-  /** A pedestrian street: the aisle is a measured clear centre band; the strip runs on in the strip classes. */
-  | { kind: 'centre-aisle'; aisleHalfM: number; strip: string[] }
+  /**
+   * A pedestrian street: the aisle is a measured clear centre band; the strip runs on in the strip classes. Where the
+   * house fronts stand closer than the row plus FACADE_CLEAR_M the row moves toward the aisle, down to minAisleHalfM.
+   */
+  | { kind: 'centre-aisle'; aisleHalfM: number; minAisleHalfM?: number; strip: string[] }
   /**
    * A median between two carriageways (Westerstraat, Lindengracht): the centreline is one carriageway, the kerb is where
    * BGT leaves the aisle classes toward the median, and the row takes half the median (to MEDIAN_GAP_M short of its
@@ -118,8 +124,13 @@ export const MARKETS: MarketConfig[] = [
     // Bellamystraat the panoramas (2016-08-09, 2025-07-31) show only stray frames; south of Kinkerstraat the street
     // carries traffic and the 2025-07-31 capture shows market vans parked there, no stalls.
     area: { type: 'way', id: 78090886 }, centreline: [7373352],
-    // The clear centre aisle in the 2024-12-11 capture is ~4.4 m (the tactile strip runs down it).
-    mode: { kind: 'centre-aisle', aisleHalfM: 2.2, strip: ['voetpad', 'voetgangersgebied'] },
+    // The clear centre aisle between the counters in the 2024-12-11 capture is ~4.4 m (the tactile strip runs down it).
+    // Lane tenkatemarkt-20261211: the kerb here is the canvas line, FRONT_SETBACK_M in front of the counters (as on the
+    // Cuyp), so it stands at 2.1 - 0.8 m; round 1 put the counters 0.8 m further out, and the north-east row's parasols
+    // came within ~1.3 m of the fronts. Measured: counters ~2.0-2.15 m either side of the OSM line, stall backs ~4.4 m,
+    // walkways to the fronts ~2.7 m (north-east) and ~3.4 m (south-west) on the 2025 HR orthophoto (canvas lean read off
+    // both rows), ~2.5 m at the Bellamystraat end on the 2025-07-31 panorama (ground grid).
+    mode: { kind: 'centre-aisle', aisleHalfM: 1.3, minAisleHalfM: 1.0, strip: ['voetpad', 'voetgangersgebied'] },
     maxDepthM: 3.2,
     // With the routed-way breaks the south run's slack moved its last stall to 3.5 m from the Kinkerstraat crossing node
     // (2026-11-14 passed on slack alone: that run ended 2.7 m from the node).
@@ -214,9 +225,10 @@ const KX = (lat: number) => 111320 * Math.cos(lat * RAD);
 
 async function fetchJson(url: string, init: RequestInit = {}): Promise<any> {
   for (let i = 0; ; i++) {
-    const r = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...(init.headers ?? {}) } });
-    if (r.ok) return r.json();
-    if (i > 3) throw new Error(`${r.status} ${url}`);
+    // A dropped connection retries like a failed status (PDOK closed a socket mid-page on 2026-12-11).
+    const r = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...(init.headers ?? {}) } }).catch(e => { if (i > 3) throw e; return null; });
+    if (r?.ok) return r.json();
+    if (i > 3) throw new Error(`${r?.status} ${url}`);
     await new Promise(res => setTimeout(res, 2000 * (i + 1)));
   }
 }
@@ -230,7 +242,8 @@ async function cached(name: string, get: () => Promise<unknown>): Promise<any> {
 }
 
 type Ring = [number, number][];
-type Poly = { cls: string; rings: Ring[] };
+/** `box` [w, s, e, n] of the outer ring: classAt skips a polygon whose box misses the point. */
+type Poly = { cls: string; rings: Ring[]; box?: [number, number, number, number] };
 const pip = (x: number, y: number, r: Ring): boolean => {
   let c = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
@@ -240,7 +253,7 @@ const pip = (x: number, y: number, r: Ring): boolean => {
   return c;
 };
 const classAt = (polys: Poly[], lng: number, lat: number): string => {
-  for (const p of polys) if (pip(lng, lat, p.rings[0]) && !p.rings.slice(1).some(h => pip(lng, lat, h))) return p.cls;
+  for (const p of polys) if ((!p.box || (lng >= p.box[0] && lng <= p.box[2] && lat >= p.box[1] && lat <= p.box[3])) && pip(lng, lat, p.rings[0]) && !p.rings.slice(1).some(h => pip(lng, lat, h))) return p.cls;
   return '';
 };
 
@@ -258,12 +271,32 @@ async function bgtWegdeel(id: string, bbox: string): Promise<Poly[]> {
   const out: Poly[] = [];
   for (const f of fc.features) {
     const g = f.geometry, polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
-    for (const rings of polys) out.push({ cls: f.properties.functie, rings });
+    for (const rings of polys) { const xs = rings[0].map((q: number[]) => q[0]), ys = rings[0].map((q: number[]) => q[1]); out.push({ cls: f.properties.functie, rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }); }
   }
   return out;
 }
 
-async function osm(): Promise<any> {
+/** BGT pand outlines (outer rings, lng/lat) in a market's bbox: the house fronts the stall rows must keep clear of. */
+export async function bgtPand(id: string, bbox: string): Promise<LngLat[][]> {
+  const fc = await cached(`bgt-pand-${id}.json`, async () => {
+    const feats: any[] = [];
+    let url: string | null = `https://api.pdok.nl/lv/bgt/ogc/v1/collections/pand/items?bbox=${bbox}&f=json&limit=1000`;
+    while (url) {
+      const page = await fetchJson(url);
+      feats.push(...page.features.filter((f: any) => f.properties.eind_registratie == null).map((f: any) => ({ type: 'Feature', properties: { lokaal_id: f.properties.lokaal_id }, geometry: f.geometry })));
+      url = page.links?.find((l: any) => l.rel === 'next')?.href ?? null;
+    }
+    return { type: 'FeatureCollection', retrieved: new Date().toISOString(), features: feats };
+  });
+  const out: LngLat[][] = [];
+  for (const f of fc.features) {
+    const g = f.geometry, polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
+    for (const rings of polys) out.push(rings[0]);
+  }
+  return out;
+}
+
+export async function osm(): Promise<any> {
   // The Cuyp / Ten Kate query keeps its cache (osm.json, 2026-11-14); every later market adds its own.
   const query = (cfgs: MarketConfig[]) => {
     const rels = cfgs.flatMap(m => m.area.type === 'relation' ? [m.area.id] : []), ways = cfgs.flatMap(m => [...(m.area.type === 'way' ? [m.area.id] : []), ...m.centreline]);
@@ -304,6 +337,8 @@ function trees(bbox: number[]): LngLat[] {
   return out;
 }
 
+/** MARKET_FACADE=0 measures without the walkway rule (to count what it moves). */
+const FACADE_RULE = process.env.MARKET_FACADE !== '0';
 const STEP = 0.5, SCAN_STEP = 0.25, SCAN_MAX = 16;
 /** A tree within this distance of a stall's band (across) and along it breaks the run. */
 const TREE_ACROSS_M = 0.6, TREE_ALONG_M = 1.0;
@@ -350,10 +385,26 @@ export async function measure(cfg: MarketConfig, data: any): Promise<{ line: Mar
   const bbN = cfg.bbox.split(',').map(Number) as [number, number, number, number];
   const routed = routedLinesNear(JSON.parse(fs.readFileSync(ROUTING, 'utf8')) as RoutingStreet[], bbN);
   const bb = cfg.bbox.split(',').map(Number), treePts = trees(bb).map(loc);
+  // House fronts (BGT pand): every station measures how far the first one stands from the centreline on its side, and
+  // the row keeps FACADE_CLEAR_M behind its stalls (lane tenkatemarkt-20261211).
+  const pandRings = await bgtPand(cfg.id, cfg.bbox), pand = pandRings.map(r => {
+    const l = r.map(loc), xs = l.map(p => p[0]), ys = l.map(p => p[1]);
+    return { l, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+  // A 5 m grid over the outlines' boxes: each scan point tests only the outlines whose box covers its cell.
+  const CELL = 5, grid = new Map<string, typeof pand>();
+  for (const p of pand) for (let gx = Math.floor(p.x0 / CELL); gx <= Math.floor(p.x1 / CELL); gx++) for (let gy = Math.floor(p.y0 / CELL); gy <= Math.floor(p.y1 / CELL); gy++) {
+    const k = `${gx},${gy}`; (grid.get(k) ?? grid.set(k, []).get(k)!).push(p);
+  }
+  const inPand = (x: number, y: number) => (grid.get(`${Math.floor(x / CELL)},${Math.floor(y / CELL)}`) ?? []).some(p => x >= p.x0 && x <= p.x1 && y >= p.y0 && y <= p.y1 && pip(x, y, p.l));
+  const FACADE_SCAN_M = 30;
   const sides: MarketSide[] = [], report: Record<string, unknown> = { centrelineM: +total.toFixed(1), areaRanges: areaRanges.map(r => r.map(v => +v.toFixed(1))) };
   for (const [name, sign] of ([['left', 1], ['right', -1]] as const).filter(([n]) => !cfg.sides || cfg.sides.includes(n))) {
     // Per station: is a stall possible here, at which kerb offset, with how much depth.
     const stations: { st: Station; ok: boolean; inner: number | null; depth: number; why: string }[] = [];
+    let facadeShifted = 0;
+    /** Per station: the outermost kerb offset that keeps the walkway (Infinity: no front in reach). */
+    const kerbLimit: number[] = [];
     for (let s = 0; s <= total; s += STEP) {
       const st = at(s), cls = (o: number) => { const [lng, lat] = geo(st.x + st.nx * o * sign, st.y + st.ny * o * sign); return classAt(polys, lng, lat); };
       let inner: number | null = null, outer = 0, why = '';
@@ -381,6 +432,20 @@ export async function measure(cfg: MarketConfig, data: any): Promise<{ line: Mar
         else {
           inner = cfg.mode.aisleHalfM; let o = 0; while (o < SCAN_MAX && strip.includes(cls(o))) o += SCAN_STEP;
           outer = o; if (outer - inner < MIN_DEPTH_M) why = 'strip broken';
+        }
+      }
+      if (FACADE_RULE && !why && inner !== null) {
+        // The walkway behind the row: the stall's back (posts FRONT_SETBACK_M behind the kerb, then STALL_BACK_M) stays
+        // FACADE_CLEAR_M short of the first house front. A pedestrian street's row moves toward the aisle instead.
+        let facade = Infinity;
+        for (let o = inner; o <= FACADE_SCAN_M; o += SCAN_STEP) if (inPand(st.x + st.nx * o * sign, st.y + st.ny * o * sign)) { facade = o; break; }
+        // Refine the edge to 5 cm (the coarse scan overshoots by up to a step).
+        if (isFinite(facade)) for (let o = facade - SCAN_STEP; o < facade; o += 0.05) if (inPand(st.x + st.nx * o * sign, st.y + st.ny * o * sign)) { facade = o; break; }
+        kerbLimit[stations.length] = facade - FACADE_CLEAR_M - FRONT_SETBACK_M - STALL_BACK_M;
+        const back = inner + FRONT_SETBACK_M + STALL_BACK_M;
+        if (back + FACADE_CLEAR_M > facade + 1e-9) {
+          const floor = cfg.mode.kind === 'centre-aisle' ? cfg.mode.minAisleHalfM ?? cfg.mode.aisleHalfM : inner, want = facade - FACADE_CLEAR_M - FRONT_SETBACK_M - STALL_BACK_M;
+          if (want >= floor) { inner = want; facadeShifted += STEP; } else why = 'facade';
         }
       }
       if (!why && !inArea(s)) why = 'outside market area';
@@ -413,7 +478,16 @@ export async function measure(cfg: MarketConfig, data: any): Promise<{ line: Mar
       return w.length ? w.sort((a, b) => a - b)[w.length >> 1] : null;
     });
     let last = smooth.find(v => v !== null) ?? 0;
-    const offs = smooth.map(v => (v === null ? last : (last = v)));
+    // The walkway wins over the smoothing: no kerb vertex stands past the tightest limit within a stall's half length
+    // (the reach runs STALL.roofLength / 2 along either side of a slot) plus a station.
+    const W = Math.ceil((STALL.roofLength / 2) / STEP) + 1;
+    const offs = smooth.map(v => (v === null ? last : (last = v))).map((v, i) => {
+      // Only a pedestrian street's row moves (a carriageway's kerb is the carriageway edge: its stations block instead).
+      if (!FACADE_RULE || cfg.mode.kind !== 'centre-aisle') return v;
+      let lim = Infinity; for (let j = Math.max(0, i - W); j <= Math.min(stations.length - 1, i + W); j++) lim = Math.min(lim, kerbLimit[j] ?? Infinity);
+      const floor = cfg.mode.minAisleHalfM ?? cfg.mode.aisleHalfM;
+      return Math.max(Math.min(v, lim), Math.min(v, floor));
+    });
     // Kerb polyline every 2 m (and its own arc length), runs mapped onto it.
     const kerbIdx: number[] = [];
     for (let i = 0; i < stations.length; i += 4) kerbIdx.push(i);
@@ -436,7 +510,7 @@ export async function measure(cfg: MarketConfig, data: any): Promise<{ line: Mar
     const why: Record<string, number> = {}; for (const x of stations) if (!x.ok) why[x.why] = (why[x.why] ?? 0) + STEP;
     // The kerb line runs along the street; for the left side the aisle (carriageway / centre) lies to its right.
     sides.push({ side: cfg.sideNames?.[name] ?? name, kerb: kerbLocal.map(([x, y]) => geo(x, y).map(v => +v.toFixed(7)) as LngLat), aisle: sign === 1 ? -1 : 1, depthM: +(depths[Math.floor(depths.length * 0.05)] ?? 0).toFixed(2), runs, vans: cfg.vans[name] });
-    report[cfg.sideNames?.[name] ?? name] = { runs: runs.length, runM: +runs.reduce((a, [p, q]) => a + q - p, 0).toFixed(1), depthP05: depths[Math.floor(depths.length * 0.05)], depthMedian: depths[depths.length >> 1], kerbOffsetMedian: [...offs].sort((a, b) => a - b)[offs.length >> 1], blockedM: why };
+    report[cfg.sideNames?.[name] ?? name] = { facadeShiftedM: facadeShifted, runs: runs.length, runM: +runs.reduce((a, [p, q]) => a + q - p, 0).toFixed(1), depthP05: depths[Math.floor(depths.length * 0.05)], depthMedian: depths[depths.length >> 1], kerbOffsetMedian: [...offs].sort((a, b) => a - b)[offs.length >> 1], blockedM: why };
   }
   const line: MarketLine = { id: cfg.id, name: cfg.name, hours: cfg.hours, palette: cfg.palette, sides };
   // Clearance: no stall or van footprint (roof overhang included) may touch the carriageway / bike lane.
@@ -456,6 +530,9 @@ export async function measure(cfg: MarketConfig, data: any): Promise<{ line: Mar
   report.aisleIntrusionSamples = intrusions;
   if (intrusions) report.aisleIntrusionStalls = [...intrudingStalls];
   report.trees = treePts.length;
+  // Walkway behind the rows: every stall's whole reach against the house fronts (expected: none under FACADE_CLEAR_M).
+  const fh = facadeClearances(instances, facadesNear(pandRings, bbN)).sort((a, b) => a.distM - b.distM);
+  report.facade = { clearM: FACADE_CLEAR_M, under: fh.filter(h => h.distM < FACADE_CLEAR_M - 0.05).length, min: fh[0]?.distM ?? null, median: fh[fh.length >> 1]?.distM ?? null };
   report.evidence = cfg.evidence;
   return { line, report };
 }
@@ -478,6 +555,7 @@ async function main(): Promise<void> {
     sources: [
       'OpenStreetMap contributors (ODbL): relation 7112728, ways 78090886, 314540466, 493003731, centreline ways',
       'BGT wegdeel, PDOK OGC API (CC0)',
+      'BGT pand, PDOK OGC API (CC0): house fronts, the walkway behind each row',
       'Gemeente Amsterdam municipal tree inventory (game extract municipal-trees)',
       'Gemeente Amsterdam markets register, maps.amsterdam.nl open geodata MARKTEN (hours)',
       'Gemeente Amsterdam panoramas (CC BY 4.0): stall frame, palettes, Ten Kate aisle, Dapper / Westerstraat / Noordermarkt rows',
