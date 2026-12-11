@@ -56,3 +56,22 @@ test('retailPointDistM measures on the mesher\'s degree scale', () => {
   assert.ok(Math.abs(retailPointDistM(at, { x0: 0, y0: 0, x1: 0, y1: 10 }, origin) - 3) < 1e-9);
   assert.ok(Math.abs(retailPointDistM(at, { x0: -5, y0: 0, x1: 5, y1: 0 }, origin) - 4) < 1e-9);
 });
+
+// Corner wrap (lane shop-host-fit, note 1965242d).
+import { cornerWall, ringEdges, steppedRun } from './retailHosting.js';
+test('a corner pand\'s second street run is found; a mid-row pand has none', () => {
+  // A 6 x 10 m corner pand, counter-clockwise: south front 6 m, east side 10 m, north rear, west party wall.
+  const ring = ringEdges([[0, 0], [6, 0], [6, 10], [0, 10], [0, 0]]);
+  const [south, east, north] = ring;
+  const run = steppedRun(south, ring);
+  assert.equal(cornerWall(run, [south, east], ring), east, 'the side street wall meets the front at its end');
+  assert.equal(cornerWall(run, [south], ring), null, 'no other street wall: no wrap');
+  assert.equal(cornerWall(run, [south, north], ring), null, 'the rear wall does not meet the front');
+});
+
+test('a chamfered corner (1.4 m cut) still wraps', () => {
+  // Jan Pieter Heijestraat 156137 shape: front 4.3 m, chamfer 1.4 m, side 8 m.
+  const ring = ringEdges([[0, 0], [4.3, 0], [5.3, 1], [5.3, 9], [0, 9], [0, 0]]);
+  const [front, , side] = ring;
+  assert.equal(cornerWall(steppedRun(front, ring), [front, side], ring), side);
+});

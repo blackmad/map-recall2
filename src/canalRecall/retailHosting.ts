@@ -194,3 +194,28 @@ export function retailPointDistM(at: readonly [number, number], e: { x0: number;
   const x = (at[0] - origin.lng) * 111_320 * Math.cos(origin.lat * Math.PI / 180), y = (at[1] - origin.lat) * 110_540;
   return segDist(e.x0, e.y0, e.x1, e.y1, x, y);
 }
+
+/** Lane shop-host-fit (`?shopHost=1`): a corner shop's second street run must meet the first within joinM of its end
+ *  (m; 2 m spans the chamfered corner of Jan Pieter Heijestraat 156137, 1.4 m), turn by at least minTurnDeg and be at
+ *  least minM long. */
+export const CORNER = { joinM: 2, minTurnDeg: 45, minM: 2.5 } as const;
+/**
+ * The street wall a corner shop wraps onto (David's note 1965242d, "need to let retail wrap around corners"): among the
+ * candidate street walls not in the front's own run, the one whose stepped run starts or ends at an end of the front's
+ * run and turns the corner. Null when the pand meets one street only.
+ */
+export function cornerWall<E extends RunEdge>(run: SteppedRun<E>, candidates: readonly E[], ring: readonly E[]): E | null {
+  const own = new Set(run.parts.map(p => p.e));
+  const ends: Array<[number, number]> = [[run.x0, run.y0], [run.x0 + run.ux * run.len, run.y0 + run.uy * run.len]];
+  const cos = Math.cos(CORNER.minTurnDeg * Math.PI / 180);
+  let best: { e: E; len: number } | null = null;
+  for (const c of candidates) {
+    if (own.has(c) || c.len < 0.5) continue;
+    const r = steppedRun(c, ring);
+    if (r.len < CORNER.minM || r.nx * run.nx + r.ny * run.ny > cos) continue;
+    const rEnds: Array<[number, number]> = [[r.x0, r.y0], [r.x0 + r.ux * r.len, r.y0 + r.uy * r.len]];
+    if (!ends.some(([x, y]) => rEnds.some(([u, v]) => Math.hypot(x - u, y - v) <= CORNER.joinM))) continue;
+    if (!best || r.len > best.len) best = { e: c, len: r.len };
+  }
+  return best?.e ?? null;
+}
