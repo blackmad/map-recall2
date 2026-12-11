@@ -8,6 +8,10 @@
 // A variant `tag=hide:<id>` hides that landmark model, its suppression kept (what draws on its footprint without it, as
 // ingame-capture --underlay). FRESH_SIGNATURES=1 (run with `node --import tsx`) serves the signature bundle rebuilt from this
 // checkout, so a landmark id not yet in the installed bundle draws (lane mon-nieuwe-spiegelstraat-20261211).
+// `--free name:lng,lat,bearing[,eyeM]` (repeatable) is a first-person pose that stays exactly where it is put: the car road
+// guard that pulls an off-road rider back onto the nearest rideable way (and turns it along that way) is held off for it,
+// so a facade can be framed from any distance (a quay path, a pavement, mid-canal); `eyeM` sets the eye height (?fpsEye=).
+// `--extra` poses keep the game's behaviour (lane mon-nieuwe-spiegelstraat-20261211).
 // Every frame: world settled (vectorMap.worldSettled) before the shot, the same seeded Math.random on every variant.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -29,6 +33,10 @@ for (const e of process.argv.flatMap((a, i) => (a === '--extra' ? [process.argv[
   const [name, rest] = e.split(':'); const [lng, lat, bearing, fps = 1] = rest.split(',').map(Number);
   poses.push({ name, at: [lng, lat], angle: (bearing - 90) * Math.PI / 180, fps: !!fps, zoom: 1.1665 });
 }
+for (const e of process.argv.flatMap((a, i) => (a === '--free' ? [process.argv[i + 1]] : []))) {
+  const [name, rest] = e.split(':'); const [lng, lat, bearing, eye] = rest.split(',').map(Number);
+  poses.push({ name, at: [lng, lat], angle: (bearing - 90) * Math.PI / 180, fps: true, free: true, eye: Number.isFinite(eye) ? eye : null, zoom: 1.1665 });
+}
 const variants = opt('variants', 'base=').split(';').filter(Boolean).map(v => {
   const [tag, rest = ''] = v.split(/=(.*)/s);
   const g = /^!([^|]*)\|?(.*)$/.exec(rest);
@@ -38,8 +46,11 @@ const variants = opt('variants', 'base=').split(';').filter(Boolean).map(v => {
 });
 fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
-for (const v of variants) for (const fpsGroup of [true, false]) {
-  const group = poses.filter(p => p.fps === fpsGroup);
+// one page per camera kind and eye height (the eye is a page parameter)
+const groups = [...new Set(poses.map(p => `${p.fps ? 1 : 0}|${p.eye ?? ''}`))];
+for (const v of variants) for (const key of groups) {
+  const [fpsKey, eyeKey] = key.split('|'), fpsGroup = fpsKey === '1';
+  const group = poses.filter(p => `${p.fps ? 1 : 0}|${p.eye ?? ''}` === key);
   if (!group.length) continue;
   const context = await browser.newContext({ viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
   await context.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
@@ -59,10 +70,20 @@ for (const v of variants) for (const fpsGroup of [true, false]) {
   // lane mon-nieuwe-spiegelstraat: the game's signature bundle rebuilt from this checkout (the new landmark is listed), as ingame-capture
   if (process.env.FRESH_SIGNATURES) await (await import('../landmarks/fresh-signature-bundle.ts')).routeFreshSignatureBundle(page);
   page.on('pageerror', e => console.log('pageerror', String(e).slice(0, 200)));
-  const qs = [fpsGroup ? 'cam=fps' : 'cam=chase', /^hide:/.test(v.qs || '') ? '' : v.qs].filter(Boolean).join('&');
+  const qs = [fpsGroup ? 'cam=fps' : 'cam=chase', eyeKey ? `fpsEye=${eyeKey}` : '', /^hide:/.test(v.qs || '') ? '' : v.qs].filter(Boolean).join('&');
   await page.goto(`http://127.0.0.1:${process.env.PW_PORT || 4496}/canal-drive/?engine=own&ride=free&${qs}`);
   await page.waitForFunction(() => window.canalRecallGame?.state === 4 && window.canalRecallGame.camera?.introOverview === 0 && window.canalRecallGame.freeRide, null, { timeout: 240_000 });
   await page.evaluate(() => { const g = canalRecallGame; g.camera.viewMode = 'chase'; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; }; });
+  // --free poses: hold off the car road guard (it pulls an off-road rider onto the nearest way and turns it along it)
+  await page.evaluate(() => {
+    const car = window.CanalRecallCar, g = canalRecallGame;
+    if (!car || car.__freeWrapped) return;
+    // the bundle's exports are getters only: swap the global for a copy with the two guards wrapped
+    const guard = car.constrainCarToRoad, deadEnd = car.trackDeadEnd;
+    window.CanalRecallCar = {...car, __freeWrapped: true,
+      constrainCarToRoad: (...a) => (g.__freePose ? 'on-road' : guard(...a)),
+      ...(deadEnd ? {trackDeadEnd: (...a) => (g.__freePose ? false : deadEnd(...a))} : {})};
+  });
   // lane mon-nieuwe-spiegelstraat: a variant `tag=hide:<id>` hides that landmark model (suppression kept), as ingame-capture --underlay
   const hideId = /^hide:(.+)$/.exec(v.qs || '')?.[1];
   if (hideId) await page.evaluate(i => {
@@ -83,7 +104,9 @@ for (const v of variants) for (const fpsGroup of [true, false]) {
         const [cx, cy] = toWorld(p.centre[0], p.centre[1]);
         px = cx + (p.player.x - p.cam.x); py = cy + (p.player.y - p.cam.y); angle = p.player.angle;
       }
+      g.__freePose = !!p.free;
       g.player.angle = angle; g.player.x = px; g.player.y = py;
+      g.__posePlaced = [px, py, angle];
       cam.zoom = p.zoom; cam.resetForRide(g.player);
       return [l._lastCenterLng, l._lastCenterLat, l._lastOffsetX, l._lastOffsetY];
     }, p);
@@ -97,6 +120,10 @@ for (const v of variants) for (const fpsGroup of [true, false]) {
     await page.waitForFunction(() => { const s = canalRecallGame.vectorMap.worldSettled?.(); return !s || s.settled !== false; }, null, { timeout: 90_000, polling: 250 }).catch(() => console.log('not settled', p.name));
     await page.waitForTimeout(settle);
     await page.addStyleTag({ content: '#canal-overlay-root .landmark-card,#canal-overlay-root [class*=card]{visibility:hidden!important}' }).catch(() => {});
+    if (p.free) {
+      const drift = await page.evaluate(() => { const g = canalRecallGame, [x, y, a] = g.__posePlaced; return [Math.hypot(g.player.x - x, g.player.y - y) / (0, eval)('PIXELS_PER_METER'), Math.abs(g.player.angle - a) * 180 / Math.PI]; });
+      if (drift[0] > 0.05 || drift[1] > 0.5) console.log(`free pose ${p.name} moved ${drift[0].toFixed(2)} m / ${drift[1].toFixed(1)} deg`);
+    }
     const file = path.join(outDir, `${p.name}-${v.tag}.jpg`);
     await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
     const view = await page.evaluate(() => { const c = canalRecallGame.vectorMap.camera; const m = c?.center?.(); return { zoom: c?.zoom?.(), pitch: c?.pitch?.(), bearing: c?.bearing?.(), centre: m && [m.lng, m.lat] }; });
