@@ -4,6 +4,7 @@
 // so nothing is fetched or published for cells the rider can never reach.
 import { readFileSync } from 'node:fs';
 import { cellKey, lngLatToLocal, type ElevationIndex } from '../../src/canalRecall/elevation/elevationData.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 
@@ -14,7 +15,7 @@ export function elevationIndex(): ElevationIndex {
 /** Cell keys (elevation-v1 storage frame) that hold at least `minPoints` routing vertices. */
 export function gameCells(minPoints = 1): Set<string> {
   const index = elevationIndex();
-  const ways = JSON.parse(readFileSync(`${ROOT}/streets-routing.json`, 'utf8')) as { path: [number, number][] }[];
+  const ways = routingWayRecords(JSON.parse(readFileSync(`${ROOT}/streets-routing.json`, 'utf8')) as { path: [number, number][]; paths?: [number, number][][] }[]);
   const count = new Map<string, number>();
   for (const w of ways) for (const [lat, lng] of w.path) {
     const [x, y] = lngLatToLocal(index, lng, lat);

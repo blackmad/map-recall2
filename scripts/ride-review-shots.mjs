@@ -19,7 +19,8 @@ const bearingOf = (a, b) => (Math.atan2((b[1] - a[1]) * Math.cos(a[0] * rad), b[
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 // Bridges from the routing extract (ways with bridge=true), merged when their midpoints are within 20 m.
-const routing = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8'));
+// Every part of a merged way (src/canalRecall/routingWayParts.ts): `path` is only the first.
+const routing = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')).flatMap(w => (w.paths?.length ? w.paths : [w.path]).map(p => ({ ...w, path: p })));
 const bridges = [];
 for (const w of routing) {
   if (!w.bridge) continue;

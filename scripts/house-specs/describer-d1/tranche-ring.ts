@@ -25,6 +25,7 @@ import zlib from 'node:zlib';
 import { streetClassOf } from '../../../src/canalRecall/houseSpec/streetClass.ts';
 import { buildingMercatorFromLocal } from '../../../src/canalRecall/buildingProjectionScale.ts';
 import { mercatorOfLngLat, mercatorUnitsPerMetre } from '../../../src/canalRecall/rendererShared/frameMath.ts';
+import { routingWayRecords } from '../../../src/canalRecall/routingWayParts.ts';
 
 const arg = (k: string) => { const i = process.argv.indexOf(`--${k}`); return i >= 0 ? process.argv[i + 1] : undefined; };
 const TARGET = Number(arg('target') ?? 1000), OUT = arg('out') ?? 'artifacts/describer-d1/ring-20261114';
@@ -99,7 +100,7 @@ async function main() {
   const KX = 111_320 * Math.cos(52.37 * Math.PI / 180), KY = 110_540, CELL = 60;
   const SKIP = new Set(['cycleway', 'footway', 'path', 'service', 'motorway', 'motorway_link', 'trunk_link']);
   const segs: [number, number, number, number, string][] = [], grid = new Map<string, number[]>();
-  for (const w of JSON.parse(fs.readFileSync(path.join(EXTRACT, 'streets-routing.json'), 'utf8')) as { name: string; highway: string; path: [number, number][] }[]) {
+  for (const w of routingWayRecords(JSON.parse(fs.readFileSync(path.join(EXTRACT, 'streets-routing.json'), 'utf8')) as { name: string; highway: string; path: [number, number][]; paths?: [number, number][][] }[])) {
     if (!w.name || SKIP.has(w.highway)) continue;
     for (let i = 0; i + 1 < w.path.length; i++) {
       const [a0, b0] = w.path[i], [a1, b1] = w.path[i + 1];

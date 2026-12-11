@@ -1,9 +1,9 @@
 {
   "compiler": "world-compiler-2",
   "format": 5,
-  "changedMode": true,
-  "tilesLoaded": 37,
-  "cellsWritten": 19,
+  "changedMode": false,
+  "tilesLoaded": 295,
+  "cellsWritten": 604,
   "cellsTotal": 604,
   "cellsOutsideRoadsV1": [
     "-1_-10",
@@ -324,92 +324,92 @@
     "9_8",
     "9_9"
   ],
-  "buildings": 123866,
-  "sourceFeatures": 124357,
-  "droppedNested": 484,
+  "buildings": 350145,
+  "sourceFeatures": 350902,
+  "droppedNested": 742,
   "noCell": 0,
   "geometryChangedByDecorator": 0,
-  "styledChanged": 123866,
-  "pipelineMs": 3712,
-  "roofMs": 1,
-  "hiddenIds": 4948,
-  "hiddenPlaced": 2593,
+  "styledChanged": 350145,
+  "pipelineMs": 7973,
+  "roofMs": 8,
+  "hiddenIds": 5635,
+  "hiddenPlaced": 5479,
   "against": {
-    "dir": null,
-    "referenceFormat": null,
-    "globalInputsMatch": false,
-    "coversMatch": false,
-    "hideCompared": 0,
-    "compared": 0,
-    "buildings": 0,
+    "dir": "public/data/extracts/amsterdam/world-v1",
+    "referenceFormat": 5,
+    "globalInputsMatch": true,
+    "coversMatch": true,
+    "hideCompared": 604,
+    "compared": 604,
+    "buildings": 350145,
     "skippedStale": [],
     "missing": []
   },
   "policy": null,
   "strings": {
     "file": "strings.bin",
-    "count": 2955,
-    "hash": 3758030234,
-    "gzBytes": 15176,
-    "sha256": "e74ef52d0312113488425b13ebabc42250f26472be360a0b41f71cc0d1b02123"
+    "count": 2967,
+    "hash": 636671827,
+    "gzBytes": 15250,
+    "sha256": "2d719e20c6a07ab209db97dcdebb17e8d7e6db5027e39db44f95e5c3962b8569"
   },
   "bytes": {
-    "writtenRaw": 3942960,
-    "writtenGz": 1776472,
-    "maxCellGz": 186395,
-    "allCellsGz": 10564840,
-    "stringsGz": 15176,
-    "cityTotalGz": 10580016,
+    "writtenRaw": 23867269,
+    "writtenGz": 11434344,
+    "maxCellGz": 190500,
+    "allCellsGz": 11434344,
+    "stringsGz": 15250,
+    "cityTotalGz": 11449594,
     "perStream": {
       "STRS": {
-        "raw": 229534,
-        "gz": 73812
+        "raw": 1119410,
+        "gz": 528764
       },
       "FOOT": {
-        "raw": 1418603,
-        "gz": 801692
+        "raw": 10916086,
+        "gz": 5674585
       },
       "STYL": {
-        "raw": 2068321,
-        "gz": 778255
+        "raw": 10208674,
+        "gz": 4456827
       },
       "ROOF": {
-        "raw": 19,
-        "gz": 399
+        "raw": 604,
+        "gz": 12684
       },
       "GRP": {
-        "raw": 209855,
-        "gz": 101297
+        "raw": 1559525,
+        "gz": 616698
       },
       "HIDE": {
-        "raw": 15633,
-        "gz": 6876
+        "raw": 33537,
+        "gz": 25841
       },
       "SHEL": {
-        "raw": 59233613,
-        "gz": 18708511
+        "raw": 273686001,
+        "gz": 87441025
       },
       "SHL1": {
-        "raw": 808757,
-        "gz": 586714
+        "raw": 6601783,
+        "gz": 4578538
       }
     }
   },
   "shells": {
     "look": "photo",
-    "cells": 19,
-    "beyondReach": 0,
+    "cells": 604,
+    "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 2305699,
-    "farPrisms": 32253,
-    "bakeMs": 596,
-    "farMs": 844,
-    "shelGzMedian": 842526,
-    "shelGzMax": 2236160,
-    "shelGzTotal": 18708936,
-    "farGzMedian": 27741,
-    "farGzMax": 57142,
-    "farGzTotal": 586990
+    "coarseTriangles": 11979395,
+    "farPrisms": 270116,
+    "bakeMs": 1978,
+    "farMs": 7156,
+    "shelGzMedian": 44482,
+    "shelGzMax": 2268420,
+    "shelGzTotal": 87450642,
+    "farGzMedian": 2147,
+    "farGzMax": 70307,
+    "farGzTotal": 4587311
   },
-  "ms": 47392
+  "ms": 264396
 }

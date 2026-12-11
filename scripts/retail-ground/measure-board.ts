@@ -8,6 +8,7 @@
  * folds the confident ones into the template extract's `boards`. Never publishes. Chain rows ('@key' words) are skipped:
  * their board is the chain's (retailChainBoards.ts).
  *   node --import tsx scripts/retail-ground/measure-board.ts --only=<id,id|@file> [--refresh] [--debug=<dir>] [--max-mb=1500]
+ *   --chains [--per-chain=4]: chain fronts instead (data/retail-ground/chain-board-reads.json; chain-boards.ts reads it)
  */
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -24,7 +25,7 @@ import { CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate } from '../../src/
 http.userAgent = 'MapRecall/1.0 (+https://github.com/blackmad/map-recall2)';
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 if (process.argv.includes('--offline')) http.offline = true;
-const OUT = arg('out') ?? 'data/retail-ground/shop-boards.json', DEBUG = arg('debug'), REFRESH = process.argv.includes('--refresh');
+const OUT = arg('out') ?? (process.argv.includes('--chains') ? 'data/retail-ground/chain-board-reads.json' : 'data/retail-ground/shop-boards.json'), DEBUG = arg('debug'), REFRESH = process.argv.includes('--refresh');
 const MAX_MB = Number(arg('max-mb') ?? 1500);
 if (DEBUG) fs.mkdirSync(DEBUG, { recursive: true });
 
@@ -69,7 +70,12 @@ const freeGb = () => { try { return Number(execSync("df -k / | tail -1 | awk '{p
 const staged = JSON.parse(fs.readFileSync('data/retail-ground/shop-templates.json', 'utf8')) as { templates: string[]; buildings: Record<string, [number, number, number, string?, 1?]> };
 const onlyArg = arg('only') ?? '';
 const only = (onlyArg.startsWith('@') ? fs.readFileSync(onlyArg.slice(1), 'utf8') : onlyArg).split(/[,\s]+/).filter(Boolean).map(normId);
-let ids = (only.length ? only : Object.keys(staged.buildings)).filter(id => staged.buildings[id] && !String(staged.buildings[id][3] ?? '').startsWith('@') && !(CHAIN_TEMPLATES as readonly string[]).includes(staged.templates[staged.buildings[id][0]]));
+// Lane shop-host-fit (--chains): the chains' own fronts, up to CHAIN_FRONTS per chain with two or more rows, so
+// chain-boards.ts can set a chain's measured board against its logo cell's (Lush: a black board, white LUSH).
+const CHAINS = process.argv.includes('--chains'), CHAIN_FRONTS = Number(arg('per-chain') ?? 4);
+const chainPands = () => { const by = new Map<string, string[]>(); for (const [id, r] of Object.entries(staged.buildings).sort((a, b) => (a[0] < b[0] ? -1 : 1))) { const w = String(r[3] ?? ''); if (w.startsWith('@')) { const l = by.get(w) ?? []; l.push(id); by.set(w, l); } } return [...by.values()].filter(l => l.length >= 2).flatMap(l => l.slice(0, CHAIN_FRONTS)); };
+let ids = CHAINS ? (only.length ? only.filter(id => String(staged.buildings[id]?.[3] ?? '').startsWith('@')) : chainPands())
+  : (only.length ? only : Object.keys(staged.buildings)).filter(id => staged.buildings[id] && !String(staged.buildings[id][3] ?? '').startsWith('@') && !(CHAIN_TEMPLATES as readonly string[]).includes(staged.templates[staged.buildings[id][0]]));
 const limit = Number(arg('limit') ?? 0); if (limit) ids = ids.slice(0, limit);
 const prior: { buildings: Record<string, unknown>; skipped: Record<string, string> } = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { buildings: {}, skipped: {} };
 const out = { version: 1, source: 'Amsterdam panoramas (data.amsterdam.nl, CC BY 4.0) via scripts/retail-ground/measure-board.ts', zone: BOARD_ZONE, gate: BOARD_GATE, buildings: { ...prior.buildings } as Record<string, unknown>, skipped: { ...prior.skipped } as Record<string, string> };
@@ -103,7 +109,7 @@ for (const id of ids) {
   if (!agreed) { out.skipped[id] = reads.length ? `${reads.length} read(s) disagree or stand alone: ${reads.map(r => `${labHex(r.board)} ${r.pano}`).join(', ')}${why.length ? '; ' + why.join('; ') : ''}` : why.join('; ') || 'no panorama faces the wall'; continue; }
   const fascia = drawnBoard(agreed.board), ink = agreed.ink ? drawnBoard(agreed.ink) : null;
   const letters = boardLetters(fascia, ink, TEMPLATE_LOOKS[template]?.letters ?? '#f4f1ea');
-  out.buildings[id] = { template, fascia, letters, read: labHex(agreed.board), ink: agreed.ink ? labHex(agreed.ink) : null, agree: agreed.agree, of: reads.length,
+  out.buildings[id] = { ...(CHAINS ? { chain: String(row[3]).slice(1) } : {}), template, fascia, letters, read: labHex(agreed.board), ink: agreed.ink ? labHex(agreed.ink) : null, agree: agreed.agree, of: reads.length,
     receipts: reads.map(r => ({ pano: r.pano, date: r.date, distM: r.distM, obliquityDeg: r.obliquityDeg, hex: labHex(r.board), z: [r.z0, r.z1], share: r.share })) };
 }
 await purgeNew();
