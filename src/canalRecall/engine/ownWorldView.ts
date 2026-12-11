@@ -76,7 +76,7 @@ import { placeAliases } from './placeNames';
 import { CityExtras } from './cityExtras';
 import { gameTileEnricher } from '../gameTileEnricher';
 import { LandmarkHighlight } from './landmarkHighlight';
-import { groundEye, LabelOcclusion, reindexForLabels } from './labelOcclusion';
+import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
@@ -325,6 +325,8 @@ export class OwnWorldView implements WorldViewOracles {
    * still frame. `?labelIndexReplace=0`: as before.
    */
   private readonly labelIndexReplace = flag('labelIndexReplace', '__canalRecallLabelIndexReplace', true);
+  /** A new resident list reached the occlusion grid: place the labels again, in a frame asked for now. */
+  private readonly labelListChanged = (): void => { this._labels.occlusionChanged(); this.host?.triggerRepaint(); };
   /** Label sightlines from the eye's height over the ground, not NAP (labelEye; `?labelEyeGround=0` off). */
   private readonly labelEyeGround = flag('labelEyeGround', '__canalRecallLabelEyeGround', true);
   /**
@@ -360,8 +362,8 @@ export class OwnWorldView implements WorldViewOracles {
     idleScheduler(() => {
       this.labelIndexScheduled = false;
       if (!this.labelOcclusionOn || !this._completeCity?.residentFeatures) return;
-      if (!this.labelIndexReplace) { this.labelOcclusion.index(this._completeCity.residentFeatures(), centre()); return; }
-      reindexForLabels(this.labelOcclusion, this._completeCity.residentFeatures(), centre(), () => { this._labels.occlusionChanged(); this.host?.triggerRepaint(); });
+      this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
+      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre());
     });
   }
   get labelOcclusionOn(): boolean { return this._labelOcclusionOn; }
@@ -1256,6 +1258,7 @@ export class OwnWorldView implements WorldViewOracles {
     this._labels.movingCadenceMs = aerial && this.labelBudgetMs !== null ? AERIAL_LABEL_CADENCE_MS : null;
     if (this.labelOcclusionOn && !aerial && city?.residentFeatures) {
       const eye = this.labelEye();
+      this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
       const occRadiusM = this.fpsDrawn ? 250 : 600;
       let indexed = false;
       this._labels.setOcclusion(c => {

@@ -52,14 +52,19 @@ test('the flag: default on, ?streetAnnex=0 and STREET_ANNEX=0 off', () => {
   assert.equal(streetAnnexEnabled(null, '0'), false);
 });
 
-test('an annex takes its parent\'s wall and cells with one door; without its parent it stays as it was', () => {
-  const parent = { id: flat.properties.id, bare: false, wallHex: '#7a4a38', style: 'postwar', period: 'postwar', plainLayer: 11, layers: { upper: 3, ground: 4, door: 5 } } as unknown as MeshBuilding;
+test('an annex keeps its own mapped colour (the parent\'s when it has none), plain cells, and its doors', () => {
+  const parent = { id: flat.properties.id, bare: false, wallHex: '#e9e6df', style: 'postwar', period: 'postwar', plainLayer: 11, layers: { upper: 3, ground: 4, door: 5 } } as unknown as MeshBuilding;
   const annex = { id: annex168.properties.id, bare: true, wallHex: '#84503a', plainLayer: undefined } as unknown as MeshBuilding;
-  const dressed = annexDressed(annex, flat.properties.id, [parent, annex]);
-  assert.equal(dressed.wallHex, '#7a4a38');
-  assert.equal(dressed.bare, false);
-  assert.equal(dressed.oneDoor, true);
-  assert.deepEqual(dressed.layers, { upper: 11, ground: 11, door: 5 }, 'plain wall cells, the parent\'s door cell');
-  assert.equal(annexDressed(annex, flat.properties.id, [annex]), annex, 'parent in the next chunk: unchanged');
+  // Annex sheet s1 (pand 0363100012204477): a dark brick annex against a white-rendered block.
+  const own = annexDressed(annex, { parent: flat.properties.id, ownHex: '#84503a' }, [parent, annex]);
+  assert.equal(own.wallHex, '#84503a', 'its own colour');
+  assert.deepEqual(own.layers, { upper: 11, ground: 11, door: 11 }, 'plain wall cells in the parent\'s style: no door cell, no window');
+  assert.equal(own.plainWalls, true);
+  assert.equal(own.oneDoor, true);
+  assert.equal(own.annexDoor, true, 'its door is geometry (annexDoors.ts)');
+  assert.equal(annexDressed(annex, { parent: flat.properties.id }, [parent, annex]).wallHex, '#e9e6df', 'no mapped colour: the parent\'s');
+  const alone = annexDressed(annex, { parent: flat.properties.id, ownHex: '#84503a' }, [annex]);
+  assert.equal(alone.bare, true, 'parent in the next chunk: its own bare walls');
+  assert.equal(alone.annexDoor, true, 'and still its door');
   assert.equal(annexDressed(annex, undefined, [parent, annex]), annex);
 });

@@ -98,6 +98,7 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     const mLng = 111320 * Math.cos(centre[1] * Math.PI / 180);
     if (!this.needsIndex(features, centre, radiusM)) return;
     const t0 = performance.now();
+    const listChanged = this.indexed !== null && this.indexed !== features;
     this.indexed = features;
     this.centre = centre;
     this.radiusM = radiusM;
@@ -118,8 +119,15 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
         }
     }
     this.stats.indexes++; this.stats.indexMs += performance.now() - t0;
+    if (listChanged) this.onListChanged?.();
   }
 
+  /**
+   * Called when a rebuild takes a new resident list (not only a moved eye), wherever the rebuild happens: the idle
+   * prewarm or the lazy index inside a placement (reindexForLabels has the pose `postwar-row` story). The view re-places
+   * its labels and asks for a frame.
+   */
+  onListChanged?: () => void;
   /** The resident list the grid was last built from (the tile source hands out one array per change). */
   get indexedFeatures(): readonly F[] | null { return this.indexed; }
   /** Whether `index(features, centre, radiusM)` would rebuild the grid (the idle prewarm asks before it schedules one). */
@@ -217,9 +225,10 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
  * the frame that does it. Returns whether the list changed.
  */
 export function reindexForLabels<F extends FootprintFeature>(occ: LabelOcclusion<F>, features: readonly F[], centre: LngLat, changed?: () => void, radiusM?: number): boolean {
-  const fresh = occ.indexedFeatures !== null && occ.indexedFeatures !== features;
-  occ.index(features, centre, radiusM);
-  if (fresh) changed?.();
+  const fresh = occ.indexedFeatures !== null && occ.indexedFeatures !== features && occ.needsIndex(features, centre, radiusM);
+  const prior = occ.onListChanged;
+  if (changed) occ.onListChanged = changed;
+  try { occ.index(features, centre, radiusM); } finally { occ.onListChanged = prior; }
   return fresh;
 }
 

@@ -89,3 +89,39 @@ test('postwar-row: the sightline eye stands 1.6 m over the street, not at its NA
   occ.index([flat, ...annexes], [eye.lng, eye.lat], 250);
   assert.equal(occ.occluded('k', KEBAPCI, groundEye(nap, -1.9894)), true, 'Kebapçı stays behind the annexes at 1.6 m');
 });
+
+test('postwar-row: a new list met inside a placement (the lazy index) also re-places and asks for a frame', () => {
+  const perf = globalThis.performance as { now: () => number };
+  const real = perf.now;
+  let t = 20_000;
+  perf.now = () => t;
+  const g = globalThis as { __canalRecallLabelLedger?: unknown };
+  const prior = g.__canalRecallLabelLedger;
+  g.__canalRecallLabelLedger = createLedger();
+  try {
+    const layer = new LabelLayer(fakeContainer(), () => policy, { lazyPolicy: true, fade: false });
+    layer.setPois([{ id: 'own:30ML:4.83240', text: '30ML', kind: 'poi', lngLat: KEBAPCI, priority: 3000, minZoom: 0 }]);
+    const c = [...(layer as unknown as { poiBuckets: Map<string, { c: LabelCandidate }[]> }).poiBuckets.values()].flat()[0].c;
+    const project = (p: readonly number[]) => ({ x: 400 + (p[0] - c.at![0]) * 3, y: 300 - (p[1] - c.at![1]) * 3, depth: 30 });
+    const occ = new LabelOcclusion();
+    let repaints = 0;
+    occ.onListChanged = () => { layer.occlusionChanged(); repaints++; };
+    let resident: readonly ReturnType<typeof pand>[] = [flat];
+    layer.setOcclusion(x => { occ.index(resident, [eye.lng, eye.lat], 250); return occ.occluded(x.id, KEBAPCI, eye); }, () => null);
+    const pose: [number, number, number, number, number] = [c.at![0], c.at![1], 19, 284, 85];
+    layer.draw(frame, [c.at![0] - 400, c.at![1] - 300, c.at![0] + 400, c.at![1] + 300], 19, 1, project, pose);
+    assert.equal(repaints, 0, 'the first index is no change');
+    // A still frame with unchanged inputs is skipped outright (labelLayer draw): only a placement that runs meets the
+    // new list in its lazy index, here a turn of the camera as the annexes' tile arrives.
+    resident = [flat, ...annexes];
+    t += 50;
+    const turned: [number, number, number, number, number] = [pose[0], pose[1], 19, 290, 85];
+    layer.draw(frame, [c.at![0] - 400, c.at![1] - 300, c.at![0] + 400, c.at![1] + 300], 19, 1, project, turned);
+    assert.equal(repaints, 1, 'the lazy rebuild met the new list and asked for a frame');
+    t += 16;
+    const before = layer.stats.full;
+    layer.draw(frame, [c.at![0] - 400, c.at![1] - 300, c.at![0] + 400, c.at![1] + 300], 19, 1, project, turned);
+    assert.equal(layer.stats.full, before + 1, 'the asked-for frame is a full placement, not skipped');
+    assert.deepEqual(layer.placed.map(l => l.text), []);
+  } finally { perf.now = real; g.__canalRecallLabelLedger = prior; }
+});
