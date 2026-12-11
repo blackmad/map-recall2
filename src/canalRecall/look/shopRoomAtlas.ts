@@ -120,7 +120,8 @@ export function roomFamily2(template: string, goods?: string): ShopRoomFamily | 
   switch (template) {
     case 'laundry': return 'laundromat';
     case 'eatery': case 'restaurant': case 'famHoreca': case 'hotel': return 'diningRoom';
-    case 'famServices': case 'estateAgent': return 'officeDesks';
+    // Lane shop-tenant-data-20261211 (shopTrades.ts): travel and copy shops are counters and desks too.
+    case 'famServices': case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': return 'officeDesks';
     case 'lighting': return 'lightingShop';
     case 'appliance': return 'applianceShowroom';
     case 'coffeeBar': return 'specialtyCoffee';
@@ -177,6 +178,14 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
       return 'takeawayCounter';
     case 'bike':
       return 'bikeWorkshop';
+    // Lane shop-tenant-data-20261211 (shopTrades.ts): a key cutter's and a garage's are workshops; agents' and copy
+    // shops' bright counters; an erotic shop's blacked-out glass the velvet room.
+    case 'locksmith': case 'garage':
+      return 'bikeWorkshop';
+    case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': case 'practice':
+      return 'pharmacyClean';
+    case 'erotic':
+      return 'redlightVelvet';
     default:
       return 'boutiqueMinimal';
   }
