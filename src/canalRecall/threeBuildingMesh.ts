@@ -50,13 +50,15 @@ import { spanOnRun } from './shopSpan.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT } from './retailFront.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
+import { hostGroundFloor, shopHostOn } from './groundFloor/synth.js';
+import { TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shopInteriorsOn } from './shopProps/flags.js';
 import { roomTemplate } from './shopProps/interiors.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
-import { steppedRun } from './retailHosting.js';
+import { retailFrontCandidates, retailPointDistM, shutsGround, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
 import { puiInteriorUv } from './retailTemplates.js';
 import { SHOP_KINDS } from './bayTextures.js';
@@ -541,9 +543,14 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   const run = steppedRun(best, ring), shift = run.parts.find(p => p.e === best)?.t0 ?? 0;
   const e = { x0: run.x0, y0: run.y0, ux: run.ux, uy: run.uy, nx: run.nx, ny: run.ny };
   const L = run.len, along = Math.max(0, Math.min(L, (px - e.x0) * e.ux + (py - e.y0) * e.uy));
-  if (front.groundFloor) {
+  // Lane shop-host-fit (groundFloor/synth.ts, `?shopHost=1`): one owner per ground floor. A shop pand with no photo-read
+  // record gets one synthesised from its own street run, so the front fills the whole run on the ground-floor path (the
+  // wall and its shop band cut behind it, one door system) instead of a 9 m box over the band. Not on a historic pui, a
+  // red-light window front or a span member (spanDoors.ts still owns those).
+  const gf = front.groundFloor ?? (shopHostOn() && !front.redLight && !front.span && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host ? hostGroundFloor({ runM: L - 0.04, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(hostBoardHex(front) ? { boardHex: hostBoardHex(front) } : {}) }) ?? undefined : undefined);
+  if (gf) {
     const sd = front.template === 'bike' && streetM ? streetM(best) : Infinity;
-    return groundFloorFrontOn(front, front.groundFloor, b, run, e, base, groundM, along, Number.isFinite(sd) ? Math.max(0, sd - GENERIC_STOOP.carriageHalfM) : undefined);
+    return groundFloorFrontOn(front, gf, b, run, e, base, groundM, along, Number.isFinite(sd) ? Math.max(0, sd - GENERIC_STOOP.carriageHalfM) : undefined);
   }
   // Lane r25-h (spanDoors.ts, `?spanEven=0` off): a span member's fascia and pui top from the span's one ground storey.
   if (front.span && front.spanGround) groundM = front.spanGround;
@@ -563,6 +570,17 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const [x0, y0, x1, y1] = front.spanDoor.at, on = (lng: number, lat: number) => ((lng - origin.lng) * kx - e.x0) * e.ux + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.uy;
     const bay = spanDoorOnRun(s0, s1, on(x0, y0), on(x1, y1));
     if (bay) spanDoor = { a0: bay[0], a1: bay[1], hex: front.spanDoor.hex ?? houseDoorHex(b.id), ...(b.wallHex ? { wallHex: b.wallHex } : {}) };
+  }
+  // Lane shop-host-fit (`?shopHost=1`): a span member's ground floor is one host pui over its piece of the span run, its
+  // house door the record's door (one door system), lettered only on the member holding the span's middle.
+  if (spanRun && shopHostOn() && !front.groundFloor && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host) {
+    const W = s1 - s0, doorAt = spanDoor ? ((spanDoor.a0 + spanDoor.a1) / 2 - s0) / W : undefined;
+    const sgf = hostGroundFloor({ runM: W, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(doorAt !== undefined ? { doorAt } : {}), ...(hostBoardHex(front) ? { boardHex: hostBoardHex(front) } : {}) });
+    if (sgf) {
+      const member = spanRun.word === null ? { ...front, word: undefined, logo: undefined, ...(front.chain ? { chain: { ...front.chain, word: '' } } : {}) } : front;
+      const sd = front.template === 'bike' && streetM ? streetM(best) : Infinity;
+      return groundFloorFrontOn(member, { ...sgf, spanM: W }, b, run, e, base, groundM, (s0 + s1) / 2, Number.isFinite(sd) ? Math.max(0, sd - GENERIC_STOOP.carriageHalfM) : undefined);
+    }
   }
   // Lane retail-real: an audited red-light front spans its measured piece of the front line, projected on the run.
   if (front.redLight) {
@@ -648,6 +666,12 @@ function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf:
   return { tris, cuts };
 }
 
+/** Lane shop-host-fit: a synthesised pui's board, the tenant's (a chain's own board is drawn from its chain row). */
+function hostBoardHex(front: NonNullable<MeshBuilding['retailFront']>): string | undefined {
+  if (front.chain) return undefined;
+  const look = TEMPLATE_LOOKS[front.template];
+  return front.board?.fascia ?? front.paint ?? (look && look.board !== 'frame' && look.mount !== 'wall' ? look.fascia : undefined);
+}
 const edgeKey = (x: number, y: number) => `${Math.round(x * 10)},${Math.round(y * 10)}`;
 
 /** Edges whose directions differ by less than this read as one wall (a curve or a slight kink). */
@@ -1308,7 +1332,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const retail = mode === 'walls' && b.retailFront && b.lid ? (() => {
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
       const street = exposed.filter(e => doorAllowed.has(e));
-      return retailFrontOn(b.retailFront!, b, street.length && !b.retailFront!.nearest ? street : exposed.length ? exposed : edges, edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM);
+      // Lane shops-ride-review (retailHosting.ts retailFrontCandidates, `?shopGroundWall=0` off): no front on a wall whose ground storey a neighbour shuts.
+      const groundShut = (e: Edge) => !!shared.get(`${edgeKey(e.x1, e.y1)}>${edgeKey(e.x0, e.y0)}`)?.some(o => shutsGround(o, b.minHeightM));
+      return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM);
     })() : null;
     // The front's cuts on this edge: the door's recess (`cut`) and the ground floor's or the shop rooms' (`cuts`), together.
     const cutsFor = (e: Edge): readonly WallCut[] => {
