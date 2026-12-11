@@ -35,20 +35,21 @@ async function setPose(page: Page, pose: Pick<Pose, 'lngLat' | 'headingDeg' | 'f
 
 async function perf(page: Page): Promise<Record<string, unknown>> {
   return page.evaluate(async () => {
-    // Per frame: the sum over every WebGLRenderer.render of the frame (the own engine renders in several passes), and the
-    // resident building geometry (ThreeBuildings stats: the shop fronts live in the building chunks).
-    const w = window as any, THREE = w.CanalRecallThree?.THREE, proto = THREE?.WebGLRenderer?.prototype, orig = proto?.render;
-    let calls = 0, tris = 0;
-    if (proto) proto.render = function (this: any, ...a: unknown[]) { const r = orig.apply(this, a); calls += this.info.render.calls; tris += this.info.render.triangles; return r; };
-    const times: number[] = [], fc: number[] = [], ft: number[] = [];
-    try {
-      await new Promise<void>(done => { let last = performance.now(); const t0 = last; const f = (now: number) => { times.push(now - last); last = now; fc.push(calls); ft.push(tris); calls = 0; tris = 0; if (now - t0 < 3000) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });
-    } finally { if (proto) proto.render = orig; }
-    const med = (v: number[]) => { const s = v.filter(x => x > 0).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+    // With `?glCounters=1` (engine/glCounters.ts): per-frame draws and triangles over every pass (shadows included),
+    // the context's resident GPU memory and the triangle share by owner, over the 3 s window; plus the resident
+    // building geometry (ThreeBuildings stats).
+    const w = window as any, gl = w.__canalPerf?.gl;
+    gl?.markWarm?.();
+    const times: number[] = [];
+    await new Promise<void>(done => { let last = performance.now(); const t0 = last; const f = (now: number) => { times.push(now - last); last = now; if (now - t0 < 3000) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });
     times.sort((a, b) => a - b);
-    const tb = w.canalRecallGame?.vectorMap?._threeBuildings?.stats?.();
-    return { frames: times.length, p50: +times[Math.floor(times.length / 2)].toFixed(1), p95: +times[Math.floor(times.length * 0.95)].toFixed(1), calls: med(fc), triangles: med(ft),
-      buildingVertices: tb?.vertices ?? null, buildingChunks: tb?.chunks ?? null, buildingGeometryMB: tb?.geometryMB != null ? +tb.geometryMB.toFixed(1) : null };
+    const r = gl?.report?.(), tb = w.canalRecallGame?.vectorMap?._threeBuildings, st = tb?.stats?.();
+    let roomChunks = 0, roomTris = 0;
+    if (tb?.chunks) for (const [key, e] of tb.chunks) if (String(key).startsWith('rooms:') && e?.mesh) { roomChunks++; roomTris += (e.mesh.geometry.index?.count ?? 0) / 3; }
+    return { frames: times.length, p50: +times[Math.floor(times.length / 2)].toFixed(1), p95: +times[Math.floor(times.length * 0.95)].toFixed(1),
+      calls: r?.frames?.draws?.p50 ?? null, triangles: r?.frames?.triangles?.p50 ?? null, gpuMB: r?.resident?.totalMB ?? null, bufferMB: r?.resident?.bufferMB ?? null,
+      byOwner: r?.byOwner?.slice(0, 6) ?? null, roomChunks, roomTris,
+      buildingVertices: st?.vertices ?? null, buildingChunks: st?.chunks ?? null, buildingGeometryMB: st?.geometryMB != null ? +st.geometryMB.toFixed(1) : null };
   });
 }
 

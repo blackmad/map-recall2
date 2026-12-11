@@ -1,0 +1,75 @@
+// Lane shop-interiors-20261211: the near-room tier (nearRooms.ts).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { nearRoomTiles, PANE_SUFFIX, ROOM_LEAVE_M, ROOM_NEAR_M, roomTileDistM, roomTileOf, roomTileOfFeature } from './nearRooms.js';
+import { retailFrontTris } from './retailFront.js';
+import { buildChunk } from './threeBuildingMesh.js';
+
+const g = globalThis as { __canalRecallShop3dInteriors?: boolean; __canalRecallNearRooms?: boolean };
+const with3d = <T>(fn: () => T): T => { g.__canalRecallShop3dInteriors = true; try { return fn(); } finally { delete g.__canalRecallShop3dInteriors; } };
+
+test('room tiles: every z18 tile within ROOM_NEAR_M; one already wanted stays to ROOM_LEAVE_M', () => {
+  const at: [number, number] = [4.89187, 52.36985]; // Kalverstraat
+  const wanted = nearRoomTiles(at);
+  assert.ok(wanted.has(roomTileOf(...at)));
+  for (const k of wanted) assert.ok(roomTileDistM(at, k) <= ROOM_NEAR_M);
+  assert.ok(wanted.size >= 4 && wanted.size <= 12, `${wanted.size} tiles`);
+  // Ride north: a tile now between NEAR and LEAVE stays, one past LEAVE goes.
+  let held = 0;
+  for (let m = 10; m <= 150; m += 10) {
+    const moved: [number, number] = [at[0], at[1] + m / 110_540];
+    const kept = nearRoomTiles(moved, wanted), fresh = nearRoomTiles(moved);
+    for (const k of kept) assert.ok(roomTileDistM(moved, k) <= ROOM_LEAVE_M);
+    for (const k of fresh) assert.ok(kept.has(k));
+    held += [...kept].filter(k => !fresh.has(k)).length;
+  }
+  assert.ok(held > 0, 'hysteresis keeps a tile a fresh pick would not');
+});
+
+test('a shop is grouped by its shop point, else its first footprint vertex', () => {
+  assert.equal(roomTileOfFeature({ properties: { shopTemplate: ['ah', 4.87073, 52.37037] }, geometry: null }), roomTileOf(4.87073, 52.37037));
+  assert.equal(roomTileOfFeature({ properties: {}, geometry: { type: 'Polygon', coordinates: [[[4.9, 52.37], [4.9001, 52.37]]] } }), roomTileOf(4.9, 52.37));
+});
+
+const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+const front = (roomTier?: 'walls' | 'rooms') => retailFrontTris({ template: 'laundry', seed: 'NL.IMBAG.Pand.test', word: 'WASH', rooms: [0, 1], ...(roomTier ? { roomTier } : {}) } as never, e, 0.3, 6.3, 0, 3.6);
+
+test('roomTier: the walls chunk draws the pane (tagged), the rooms chunk only the room, together the in-place front', () => with3d(() => {
+  const inPlace = front(), walls = front('walls'), rooms = front('rooms');
+  const room = inPlace.filter(t => t.tag === 'room');
+  assert.ok(room.length > 100, `${room.length} room tris`);
+  assert.equal(rooms.length, room.length);
+  assert.ok(rooms.every(t => t.tag === 'room'));
+  assert.ok(!walls.some(t => t.tag === 'room'));
+  assert.ok(walls.some(t => t.tag === 'pane'), 'the bay keeps a pane in the walls chunk');
+  // Everything but the room bay is the same in both: the walls front is the in-place one less its room, plus the pane.
+  assert.equal(walls.filter(t => !t.tag).length, inPlace.filter(t => !t.tag).length);
+}));
+
+const origin = { lng: 4.89, lat: 52.355 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
+const pt = (x: number, y: number): [number, number] => [origin.lng + x / kx, origin.lat + y / 110540];
+const shop = { id: 'NL.IMBAG.Pand.0363100012233514', polygons: [[[pt(0, 0), pt(0, 10), pt(7, 10), pt(7, 0), pt(0, 0)]]], heightM: 12, minHeightM: 0, style: 'c19', wallHex: '#c5a883', plainLayer: 1,
+  lid: { hex: '#555555', flatLayer: 2 }, retailFront: { template: 'laundry', at: pt(3.5, 0.3), word: 'WASH' } } as unknown as Parameters<typeof buildChunk>[0][number];
+const streets = Float32Array.from([-20, -3, 30, -3]);
+
+test('chunks: walls carry the pane as `<id>:pane`, rooms only the room, shells neither', () => with3d(() => {
+  const walls = buildChunk([shop], origin, 'walls', streets), rooms = buildChunk([shop], origin, 'rooms', streets), shell = buildChunk([shop], origin, 'shell', streets);
+  const pane = walls.ranges.find(r => r.id === shop.id + PANE_SUFFIX);
+  assert.ok(pane && pane.count > 0, 'pane range');
+  assert.deepEqual(rooms.ranges.map(r => r.id), [shop.id]);
+  assert.ok(rooms.vertexCount > 300, `${rooms.vertexCount} room vertices`);
+  assert.ok(!shell.ranges.some(r => r.id.endsWith(PANE_SUFFIX)));
+  // `?nearRooms=0`: the room is drawn in place in the walls chunk (round 1), no pane range.
+  g.__canalRecallNearRooms = false;
+  try {
+    const inPlace = buildChunk([shop], origin, 'walls', streets);
+    assert.ok(!inPlace.ranges.some(r => r.id.endsWith(PANE_SUFFIX)));
+    assert.ok(inPlace.vertexCount > walls.vertexCount);
+  } finally { delete g.__canalRecallNearRooms; }
+}));
+
+test('shop3dInteriors off: no rooms chunk content and no pane range (byte-identical walls)', () => {
+  const walls = buildChunk([shop], origin, 'walls', streets), rooms = buildChunk([shop], origin, 'rooms', streets);
+  assert.ok(!walls.ranges.some(r => r.id.endsWith(PANE_SUFFIX)));
+  assert.equal(rooms.vertexCount, 0);
+});

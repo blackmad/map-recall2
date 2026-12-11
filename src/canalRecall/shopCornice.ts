@@ -19,7 +19,7 @@
 export const CORNICE_TOP_GAP_M = 0.05;
 export const CORNICE_DROP_M = 0.22;
 /** The template board (retailFront.ts FRONT): under the ground storey top by this gap; its cap rises this much over it. */
-const FASCIA_GAP_M = 0.12, CAP_M = 0.08;
+const FASCIA_GAP_M = 0.12, CAP_M = 0.09; // capM 0.09 since the storefront lane (2cac273a9e); shopCornice.test.ts pins the match
 
 /** The template board cap's top (m, absolute): retailFront.ts `top + FRONT.capM` for a ground storey of `groundM`. */
 export function shopBoardCapTop(base: number, groundM: number): number {
