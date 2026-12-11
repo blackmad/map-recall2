@@ -1,7 +1,8 @@
 // Lane C pass 2 (2026-12-11): the corrected post-1945 window set, `?modernWindows=1`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './modernWindows.ts';
+import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './modernWindows.ts';
+import READINGS from './modern-frame-readings.json' with { type: 'json' };
 import { presetGeometry } from './c19Windows.ts';
 import { canvasWindows } from './windowTable.ts';
 import * as off from '../bayLook.ts';
@@ -76,4 +77,22 @@ test('corrected presets: the photographed size, lights, frame and sill; trait si
     assert.equal(w.inset, v.frameCm);
     assert.equal(w.frame, v.frameTone === 'dark' ? MODERN_DARK_FRAME : '#f1ede2');
   }
+});
+
+test('frame readings: evidence before the draw; a pand without one keeps the hash rule', () => {
+  // Every reading carries a receipt and pands; only the five blocks read.
+  assert.equal(READINGS.blocks.length, 5);
+  for (const b of READINGS.blocks) { assert.ok(b.receipts.length && b.receipts.every(r => r.pano && r.captured)); assert.ok(b.pands.length); assert.ok(['white', 'grey-blue'].includes(b.tone)); }
+  assert.equal(MODERN_FRAME_READINGS.get('r3674868'), 'white');
+  assert.equal(MODERN_FRAME_READINGS.get('0363100012089681'), 'grey-blue');
+  // A read pand ignores year and seed.
+  for (let i = 0; i < 40; i++) for (const year of [1953, 1981, 2005, null]) {
+    assert.equal(modernFrameStyle(1, year, `seed${i}`, 'r3674868'), 0);
+    assert.equal(modernFrameStyle(3, year, `seed${i}`, 'NL.IMBAG.Pand.0363100012202171'), 2);
+    assert.equal(modernFrameStyle(0, year, `seed${i}`, '0363100012089681'), 1);
+    assert.equal(modernFrameStyle(2, year, `seed${i}`, '0363100012089681'), 3);
+    assert.equal(modernFrameStyle(9, year, `seed${i}`, 'r3674868'), 9, 'other presets untouched');
+  }
+  // Without a reading: the same answer as with no id at all (the cb925aa105 rule).
+  for (let i = 0; i < 200; i++) for (const style of [0, 1, 2, 3]) assert.equal(modernFrameStyle(style, 1981, `s${i}`, `0363100099${i}`), modernFrameStyle(style, 1981, `s${i}`));
 });

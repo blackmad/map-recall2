@@ -434,7 +434,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // Lane C pass 2 (`?modernWindows=1`): a generic pre-1995 pand on a dark-frame modern preset takes its light twin unless
   // its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). Off, or any described pand: as drawn.
   const picked = MODERN_FIX && archetype === 'modern' && look === 'photo' && !recipe && !spec && !described && pandId !== null && measuredStyle === null && !painted
-    ? modernFrameStyle(ownPick, year, run?.seed ?? modernBlockSeed(id, year, heightM, at ?? modern?.at)) : ownPick;
+    ? modernFrameStyle(ownPick, year, run?.seed ?? modernBlockSeed(id, year, heightM, at ?? modern?.at), id) : ownPick;
   // House rows (lane R): a stated glazing (the row record's window kind, houseLine/rowSeries.ts) picks the nearest preset
   // that paints it (Weteringschans: the 1880s T-window, large panes under a transom light, not six-over-six).
   const sashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, picked, spec.sash, spec.bays) : picked;

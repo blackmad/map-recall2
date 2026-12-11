@@ -12,6 +12,7 @@
  */
 import type { BayVariant } from '../bayTextures.js';
 import { hashSeed } from '../wallBays.js';
+import READINGS from './modern-frame-readings.json' with { type: 'json' };
 
 type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
 type FlagGlobals = { __canalRecallModernWindows?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -57,8 +58,19 @@ export const MODERN_DARK_DRAWN = 0.4;
 export const MODERN_DARK_KEEP = MODERN_DARK_STREETS / MODERN_DARK_DRAWN;
 export const MODERN_TWIN_BEFORE = 1995;
 const LIGHT_TWIN: Readonly<Record<number, number>> = { 1: 0, 3: 2 };
-/** The preset a generic post-1945 pick draws under `?modernWindows=1`: its light twin unless the block keeps dark frames. */
-export function modernFrameStyle(style: number, year: number | null, blockSeed: string): number {
+const DARK_TWIN: Readonly<Record<number, number>> = { 0: 1, 2: 3 };
+/**
+ * Evidence before the draw: frame tones read by hand from panoramas (modern-frame-readings.json, one entry per block with
+ * its receipts and the pands the cut shows). A pand with a reading draws that tone, whatever its year or the hash.
+ */
+export const MODERN_FRAME_READINGS: ReadonlyMap<string, 'white' | 'grey-blue'> = new Map(
+  (READINGS as { blocks: { tone: string; pands: string[] }[] }).blocks.flatMap(b => b.pands.map(id => [id, b.tone === 'grey-blue' ? 'grey-blue' : 'white'] as const)));
+const shortId = (id: string) => id.replace(/^NL\.IMBAG\.Pand\./, '');
+/** The preset a generic post-1945 pick draws under `?modernWindows=1`: a read tone first, else its light twin unless the block keeps dark frames. */
+export function modernFrameStyle(style: number, year: number | null, blockSeed: string, pandId?: string): number {
+  const read = pandId !== undefined ? MODERN_FRAME_READINGS.get(shortId(pandId)) : undefined;
+  if (read === 'white') return LIGHT_TWIN[style] ?? style;
+  if (read === 'grey-blue') return DARK_TWIN[style] ?? style;
   const twin = LIGHT_TWIN[style];
   if (twin === undefined || year === null || !(year < MODERN_TWIN_BEFORE)) return style;
   return (hashSeed(`frame|${blockSeed}`) >>> 8) % 1000 < MODERN_DARK_KEEP * 1000 ? style : twin;
