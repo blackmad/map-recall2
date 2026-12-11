@@ -43,7 +43,8 @@ import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
-import { SHED_LID_HEX, isGardenShed, ringAreaM2, shedHeightM, shedWallHex } from './gardenSheds.js';
+import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex } from './gardenSheds.js';
+import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
@@ -414,7 +415,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if ((!p.roofPlanned || p.roofShape === 'parapet') && !p.kitRoof && !p.kitWall) applyFlatRoof(building, p, look, sid, measured, !!mapped, look, footprintAreaM2(feature.geometry));
   // `?roofEdge=1` (roofs/roofEdge.ts): a flat kit roof (the generic school, feedback 8022e3's building) takes the edge band only.
   else if (!building.flatRoof && (p.kitRoof || p.kitWall)) { const edge = kitRoofEdge(!building.roof, footprintAreaM2(feature.geometry)); if (edge) building.flatRoof = edge; }
-  if (p.gardenShed) {
+  if (p.gardenShed || p.utilityKiosk) {
     // A back-garden shed (gardenSheds.ts): bare walls in a weathered muted colour, a tarred flat lid, nothing else.
     building.bare = true; building.wallHex = shedWallHex(id); building.lid = { hex: SHED_LID_HEX, flatLayer: roofBase + 3 };
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
@@ -548,6 +549,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   else if (pavilion && !p.kitWall && !p.gardenShed && !p.frontCarrier && !industrial && applyGlazing(building, pavilion.material, look, undefined, pavilion)) {
     if (pavilion.retail && building.retailFront) building.retailFront = { ...building.retailFront, board: { fascia: pavilion.retail.board.fascia, letters: pavilion.retail.board.letters } };
   }
+  if (p.utilityKiosk && !p.gardenRoom) Object.assign(building, asUtilityKiosk(building));
   return building;
 }
 
@@ -667,7 +669,9 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   // Garden sheds draw as low muted boxes in the near tier and not at all beyond it (gardenSheds.ts). Without the
   // chunk's streets nothing is classified, so a street kiosk is never dropped for want of a street file.
   const shedStreets = streets?.length ? new SegmentGrid(streets) : null;
-  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => isGardenShed(f, shedStreets, ORIGIN) ? { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } } : f), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
+  // `?utilityKiosk=1` (utilityKiosk.ts): a small low freestanding pand draws as a plain box with one door.
+  const kiosks = utilityKioskOn() ? kioskIds(features, contextFeatures, ORIGIN, eavesOf, ringAreaM2) : null;
+  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : f).map(f => isGardenShed(f, shedStreets, ORIGIN) ? { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } } : f), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
   // Garden rooms need their neighbours (party walls, the main house): only built when the chunk has one.
   const roomContext = mode === 'walls' && marked.some(f => f.properties.gardenRoom) ? gardenRoomContext([...marked, ...contextFeatures]) : null;
   const chunk = buildChunk(marked.filter(f => !(mode === 'coarse' && f.properties.gardenShed)).map(f => {

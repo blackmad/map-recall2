@@ -154,6 +154,8 @@ export type MeshBuilding = {
   plainWalls?: boolean;
   /** No facade at all (a shed, a landmark part, a building with no style): one plain quad per wall. */
   bare?: boolean;
+  /** One door only, on the street wall nearest a street (utilityKiosk.ts). */
+  oneDoor?: boolean;
   /**
    * The mesh owns this building's top: walls run to the full height (no MapLibre
    * cornice band) and a flat roof gets a lid in this colour on the flat layer.
@@ -883,6 +885,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const outer = edges.filter(e => !e.hole && e.len >= 2.4 && !hiddenByNeighbour(e, b));
     if (!streetGrid) return new Set(outer);
     const facing = new Set(outer.filter(e => streetDistance(e, streetGrid, wallGrid, bi) < Infinity));
+    // A utility kiosk (utilityKiosk.ts) has one door: on the facing wall nearest a street.
+    if (b.oneDoor && facing.size > 1) { const near = [...facing].map(e => ({ e, d: streetDistance(e, streetGrid, wallGrid, bi) })).sort((p, q) => p.d - q.d || q.e.len - p.e.len)[0].e; return new Set([near]); }
     if (facing.size || !outer.length) return facing;
     // Set back from every street (an inner-block house): one door, on the wall nearest a street.
     let best: Edge | null = null, bestD = Infinity;
