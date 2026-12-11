@@ -7,9 +7,19 @@ import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import type { Openings } from './facadeOpenings.js';
 import type { StoopIntent } from './buildingRecipe/stoop.ts';
+import { CONTACT_SHADE } from './wallShadeGrid.js';
 
 export type V3 = [number, number, number];
-export type FlatTri = { p: V3[]; hex: string; n: V3; texture?: 'glass-block'; uv?: [number, number][]; /** The primitive that drew it (look/thinFade.ts owner classes); absent for wall quads, slopes and profiles. */ prim?: 'box' | 'strip' };
+export type FlatTri = { p: V3[]; hex: string; n: V3; texture?: 'glass-block'; uv?: [number, number][]; /** The primitive that drew it (look/thinFade.ts owner classes); absent for wall quads, slopes and profiles. */ prim?: 'box' | 'strip';
+  /** Contact shade (`?contactShade=1`, wallShadeGrid.ts): a factor folded into the colour (a soffit 0.68, a face meeting
+   *  the wall 0.85). Absent: 1. The lit path has no other channel for it (it ignores `tint.a`). */
+  ao?: number };
+/** Contact shade: a part projecting from its wall, registered when drawn (wallShadeGrid.ts CONTACT_SHADE.register).
+ *  `a0..a1` along the frame, `z` its underside, `out` its projection; `crown`: drawn by a crown-group component. */
+export type ShadeRect = { f: WallFrame; a0: number; a1: number; z: number; out: number; crown: boolean };
+/** Contact shade's state on a sink (null with the flag off): the registered parts, the added undersides (outside the
+ *  triangle budget, capped), and what the runner sets before each component: the wall's base and whether it is a crown. */
+export type SinkContact = { rects: ShadeRect[]; faces: FlatTri[]; base: number; crown: boolean };
 /** Wall frame: origin at the wall's start (ground of this building), x along, y outward. */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number; len: number };
 export type ExtraContext = {
@@ -126,7 +136,9 @@ export class ExtraSink {
   readonly tris: FlatTri[] = [];
   /** Primitives (boxes, strips, slopes) accepted so far. */
   boxes = 0;
-  private mark: { tris: number; boxes: number; failed: boolean } | null = null;
+  /** Contact shade (`?contactShade=1`): set by the mesher; null keeps every output byte-identical. */
+  contact: SinkContact | null = null;
+  private mark: { tris: number; boxes: number; failed: boolean; rects: number; faces: number } | null = null;
   /** `budget`: triangles. */
   constructor(public budget: number) {}
   private fits(n: number): boolean {
@@ -137,13 +149,21 @@ export class ExtraSink {
   /** Triangles still free. */
   room(): number { return Math.max(0, this.budget - this.tris.length); }
   /** Start an all-or-nothing group. */
-  begin() { this.mark = { tris: this.tris.length, boxes: this.boxes, failed: false }; }
+  begin() { this.mark = { tris: this.tris.length, boxes: this.boxes, failed: false, rects: this.contact?.rects.length ?? 0, faces: this.contact?.faces.length ?? 0 }; }
   /** End the group: keep it if every part fitted, else drop all of it. Returns whether it was kept. */
   commit(): boolean {
     const m = this.mark; this.mark = null;
     if (!m || !m.failed) return true;
     this.tris.length = m.tris; this.boxes = m.boxes;
+    if (this.contact) { this.contact.rects.length = m.rects; this.contact.faces.length = m.faces; }
     return false;
+  }
+  /** Contact shade's lengths, for `rollback` (a component taken out again after it drew). */
+  contactMark(): [number, number] { return [this.contact?.rects.length ?? 0, this.contact?.faces.length ?? 0]; }
+  /** Take a drawn component out again: triangles, primitives and (contact shade) its registered parts and undersides. */
+  rollback(tris: number, boxes: number, contact: [number, number]) {
+    this.tris.length = tris; this.boxes = boxes;
+    if (this.contact) { this.contact.rects.length = contact[0]; this.contact.faces.length = contact[1]; }
   }
   /**
    * A box in a wall frame: x along [a0, a1], y outward [o0, o1], z up [z0, z1]. The back face is
@@ -154,13 +174,38 @@ export class ExtraSink {
     this.boxes++;
     const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z];
     const N = (a: number, o: number, z: number): V3 => [f.ux * a + f.nx * o, f.uy * a + f.ny * o, z];
+    const first = this.tris.length;
     this.face([P(a0, o1, z0), P(a1, o1, z0), P(a1, o1, z1), P(a0, o1, z1)], N(0, 1, 0), hex, 'box');
     this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, 'box');
     this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, 'box');
     this.face([P(a0, o0, z1), P(a1, o0, z1), P(a1, o1, z1), P(a0, o1, z1)], [0, 0, 1], hex, 'box');
     if (bottom) this.face([P(a0, o0, z0), P(a1, o0, z0), P(a1, o1, z0), P(a0, o1, z0)], [0, 0, -1], hex, 'box');
     if (back) this.face([P(a0, o0, z0), P(a1, o0, z0), P(a1, o0, z1), P(a0, o0, z1)], N(0, -1, 0), hex, 'box');
+    if (this.contact) this.contactBox(first, f, a0, a1, o0, o1, z0, hex, bottom, P);
     return true;
+  }
+  /**
+   * Contact shade for a box just drawn (its last 8-12 triangles: front, two sides, top, then bottom and back if asked).
+   * A box standing on the wall that projects far enough registers a shade term on it; its sides and top meet the wall
+   * in a re-entrant corner (CONTACT_SHADE.faces.reentrant), and a raised one gets an underside (soffit), added outside
+   * the budget when it had none.
+   */
+  private contactBox(first: number, f: WallFrame, a0: number, a1: number, o0: number, o1: number, z0: number, hex: string, bottom: boolean, P: (a: number, o: number, z: number) => V3) {
+    const c = this.contact!, R = CONTACT_SHADE.register, F = CONTACT_SHADE.faces;
+    if (o0 > R.attachM || a1 - a0 < R.minWidthM) return;
+    const projects = o1 >= R.projectM;
+    if ((projects || (c.crown && o1 >= R.crownProjectM)) && z0 > c.base + R.liftM) c.rects.push({ f, a0, a1, z: z0, out: o1, crown: c.crown });
+    if (!projects) return;
+    for (let i = first + 2; i < first + BOX_TRIS; i++) this.tris[i].ao = F.reentrant;
+    const raised = z0 >= c.base + F.aboveM;
+    if (!raised) return;
+    if (bottom) { this.tris[first + BOX_TRIS].ao = F.soffit; this.tris[first + BOX_TRIS + 1].ao = F.soffit; return; }
+    if (c.faces.length + 2 > F.cap) return;
+    const at = this.tris.length;
+    this.face([P(a0, o0, z0), P(a1, o0, z0), P(a1, o1, z0), P(a0, o1, z0)], [0, 0, -1], hex, 'box');
+    const added = this.tris.splice(at);
+    for (const t of added) t.ao = F.soffit;
+    c.faces.push(...added);
   }
   /**
    * A thin proud plate (a frame, a glazing bar, a band a few centimetres out): its front and top

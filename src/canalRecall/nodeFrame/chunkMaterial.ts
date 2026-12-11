@@ -23,6 +23,8 @@ import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing, type SceneLight } from './light.ts';
 import { glassViewEnabled, glassViewInto, type PaneAt } from '../look/glassReflect.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
+import { contactShadeAt, decodeContact } from '../look/contactShadeGlsl.ts';
+import { contactShadeK, contactShadeOn, wallOpeningsDoors } from '../wallShadeGrid.ts';
 
 export type ChunkArrays = { uvs: Float32Array; layers: Uint8Array; tints: Uint8Array; accents: Uint8Array; accentSize?: 3 | 4 };
 export type ShadowFn = (x: number, y: number, z: number, nx: number, ny: number, nz: number) => number;
@@ -59,6 +61,8 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
   const view = !!look.eye && glassViewEnabled(), eye = look.eye ?? [0, 0, 0];
   const pu = [0, 0, 0], pv = [0, 0, 0], rn = [0, 0, 0], rv = [0, 0, 0], radd = [0, 0, 0];
   const at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0, px: 1e3, ground: 0 };
+  // Contact shade (look/contactShadeGlsl.ts): the GLSL's twin; accent.a decoded at the provoking (last) vertex.
+  const contact = (contactShadeOn() || wallOpeningsDoors()) && as === 4, csK = contact ? contactShadeK() : 1;
   return {
     shade(s: ShadeInput, out: Float64Array): boolean {
       const { i0, i1, i2, b0, b1, b2 } = s, U = a.uvs;
@@ -120,7 +124,13 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
       const glaze = (1 - smoothstep(0.06, 0.2, luma)) * (1 - m[0]);
       const lit = look.shadow && sunFacing(light, s.nx, s.ny, s.nz) > 0 ? look.shadow(s.px, s.py, s.pz, s.nx, s.ny, s.nz) : 1;
       lambert(light, s.nx, s.ny, s.nz, lit, irr);
-      for (let k = 0; k < 3; k++) out[k] = linearToSrgb(pow22(c[k]) * irr[k] + SKY_TINT[k] * glaze);
+      let cs = 1;
+      if (contact) {
+        const P = positions, z = P[i0 * 3 + 2] * b0 + P[i1 * 3 + 2] * b1 + P[i2 * 3 + 2] * b2;
+        const top = decodeContact(A[i2 * 4 + 3], T[i2 * 4 + 3]), ao = (decodeContact(A[i0 * 4 + 3]).ao * b0 + decodeContact(A[i1 * 4 + 3]).ao * b1 + top.ao * b2);
+        cs = contactShadeAt(z, top.mode, P[i2 * 3 + 2] + top.above, top.foot === null ? null : P[i2 * 3 + 2] - top.foot, ao, csK);
+      }
+      for (let k = 0; k < 3; k++) out[k] = linearToSrgb((pow22(c[k]) * irr[k] + SKY_TINT[k] * glaze) * cs);
       if (look.fog) look.fog(s.dist, out);
       out[3] = 1;
       return true;
