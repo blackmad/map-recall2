@@ -8,8 +8,13 @@
 #    (d19004c29e, note 029bcfd1). TODO "Face recompiles pending" names 18 faces; only the 10 in RECOMPILE are
 #    installed. The 8 others (kinker-49-63, -65-87, -86-110, -120-138, -142-178, -244-332, -334-374, -363-371)
 #    have intents but no install.json shard, so a recompile would be a first install: they are left out on purpose.
-#    compile.ts --install refuses a face whose gates fail; the script stops there (rerun that face by hand
-#    with --force-install only if its failures equal those of the installed chunk, as retail-fit-20261120 did).
+#    compile.ts --install refuses a face whose gates or GLB audit fail; the script lists it as REFUSED and goes on
+#    (that face keeps its installed chunk and variants). FORCE_INSTALL=face,face passes --force-install for those.
+#    Default FORCE_INSTALL: schuyt-17-33 (opening-outside, one 0.155 m2 e8e6de_frame part) and schuyt-7-15 (zfight-tight
+#    9.6 m2 brick/frame, holes) fail the GLB audit; both failures are identical on the pre-change compile (lane
+#    shop-kit-dress stage85 before/chunk.glb, audited 2026-12-12), so the kit pui change adds none.
+#    ONLY=face,face limits steps 1-2 and 4 to those faces (resume after a stop); KR_FACES=face,face sets the faces
+#    whose kitRetail variant is restaged (and SKIP_LOD="face face" keeps a still-refused face out of the lod2 step) (default: those of RECOMPILE that carry one before the run).
 # 2. Re-stage + reinstall the kitRetail (`.kr`) variant of the recompiled faces that had one: installFace replaces
 #    the whole entry, so the variant is dropped by step 1.
 # 3. Stage every dressable face fresh with kit-retail.ts --dress (the 85 of _pruned-sheets/shop-kit-dress-20261211/
@@ -39,10 +44,20 @@ N="node --import tsx"
 if [ $DO_RECOMPILE = 1 ]; then
   # Which recompiled faces carry a kitRetail variant now (installFace drops it).
   KR=$($N -e "const m=JSON.parse(require('fs').readFileSync('public/canal-drive/ordinary-buildings-data/chunks.json','utf8'));const want='$(join "${RECOMPILE[@]}")'.split(',');console.log(m.chunks.filter(c=>c.kitRetail&&want.includes(c.name.replace(/^face-/,''))).map(c=>c.name.replace(/^face-/,'')).join(','))")
+  # A resumed run (ONLY=) has lost the variant of faces already recompiled: name them in KR_FACES.
+  [ -n "${KR_FACES:-}" ] && KR=$KR_FACES
+  ALL=("${RECOMPILE[@]}")
+  [ -n "${ONLY:-}" ] && IFS=, read -r -a RECOMPILE <<< "$ONLY"
+  REFUSED=()
   for f in "${RECOMPILE[@]}"; do
-    $N scripts/block-face/compile.ts --face="$f" --install
-    echo "DONE recompile $f"
+    force=(); [[ ",${FORCE_INSTALL-schuyt-17-33,schuyt-7-15}," == *",$f,"* ]] && force=(--force-install)
+    if $N scripts/block-face/compile.ts --face="$f" --install ${force[@]+"${force[@]}"}; then echo "DONE recompile $f"
+    else echo "REFUSED recompile $f (see staging/block-face/$f/report.json)"; REFUSED+=("$f"); fi
   done
+  # Refused faces keep their installed entry (and its kitRetail variant): drop them from the later steps.
+  # lod2 is rebuilt for every listed face (a resumed run's earlier faces lost theirs too); lods are resumable.
+  OK=(); for f in "${ALL[@]}"; do [[ " ${REFUSED[*]:-} ${SKIP_LOD:-} " == *" $f "* ]] || OK+=("$f"); done; RECOMPILE=(${OK[@]+"${OK[@]}"})
+  KR=$(echo "$KR" | tr , '\n' | while read -r f; do [[ " ${REFUSED[*]:-} " == *" $f "* ]] || echo "$f"; done | paste -sd, -)
   if [ -n "$KR" ]; then
     $N scripts/kit-retail/kit-retail.ts --stage="$KR" --stage-dir="$STAGE/kr" --out="$STAGE/kr-inventory.json"
     $N scripts/kit-retail/install-variant.ts --stage-dir="$STAGE/kr" --faces="$KR"
@@ -66,4 +81,4 @@ $N scripts/block-face/lean/install-entries.ts --import
 $N scripts/block-face/lean/install-entries.ts --check
 echo "DONE shards"
 /usr/bin/git status --short -- public/canal-drive/models/ordinary-buildings/chunks public/canal-drive/ordinary-buildings-data scripts/block-face/faces | head -40
-echo "DONE install-pending-faces"
+echo "DONE install-pending-faces; refused: ${REFUSED[*]:-none}"
