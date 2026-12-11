@@ -507,15 +507,18 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  * pixel's position and the screen derivatives of position and facade uv (chunk quads restart their uv, so the uv alone
  * repeats per storey type), quantised to 0.7 m. The same derivatives give where on the pane the pixel is (q -1..1, metres
  * across, metres per pixel) and the storey (ground: the centre under 3.6 m). A slot mesh's pane has no window table:
- * one interior, hash 0.5, the pane's centre (look/glassReflect.ts PANE_NONE).
+ * one interior, hash 0.5, the pane's centre (look/glassReflect.ts PANE_NONE). The derivatives are taken before the
+ * glass branch, in uniform control flow (inside a non-uniform branch they are undefined by spec).
  */
 const GLASS_VIEW_EMISSIVE = /* glsl */ `
+#ifndef CITY_SLOT
+vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
+vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
+#endif
 if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;
   vec4 cityQa = vec4(0.0);
 #ifndef CITY_SLOT
-  vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
-  vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
     vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;

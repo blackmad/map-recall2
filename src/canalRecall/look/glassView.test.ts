@@ -89,6 +89,16 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
     assert.match(chunk.fs, /cityC \/= max\(1\.0 - cityGlassK, 1e-4\);/);
     assert.match(chunk.fs, /cityGlassOff = vec4\(\(vec2\(0\.5 \* \(px0 \+ px1\), 0\.5 \* \(py0 \+ py1\)\) - p\) \/ cell, 0\.5 \* vec2\(px1 - px0, py1 - py0\) \/ cell\); cityGlassPx = \(px1 - px0\) \/ fpx\.x;/);
     assert.match(chunk.fs, /cityGround = cityW0\.z < 3\.6 \? 1\.0 : 0\.0;/);
+    // Screen derivatives only in uniform control flow: none inside the glass branch (undefined by spec there; it
+    // happened to work on Metal). The branch is matched to its closing brace.
+    for (const fs of [chunk.fs, describe({ lit: true, kind: 'slot' }).fs]) {
+      const at = fs.indexOf('if (cityGlassK > 0.0) {');
+      assert.ok(at >= 0, 'the glass branch');
+      let depth = 0, end = at;
+      for (let i = fs.indexOf('{', at); i < fs.length; i++) { if (fs[i] === '{') depth++; else if (fs[i] === '}' && --depth === 0) { end = i; break; } }
+      assert.doesNotMatch(fs.slice(at, end), /\b(dFdx|dFdy|fwidth)\b/, 'no derivative inside the glass branch');
+    }
+    assert.match(chunk.fs, /vec3 cityGP = -vViewPosition, cityGX = dFdx\(cityGP\), cityGY = dFdy\(cityGP\);\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\nif \(cityGlassK > 0\.0\) \{/);
     assert.doesNotMatch(chunk.fs, /gc = min\(gc \* glassGain/, 'no longer scaled to the wall (glassGain)');
     const slot = describe({ lit: true, kind: 'slot' });
     assert.equal(slot.key, 'city-look-v4|lit|slot|gview');
