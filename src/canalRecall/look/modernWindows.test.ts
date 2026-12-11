@@ -102,22 +102,20 @@ test('frame readings: evidence before the draw; a pand without one keeps the has
   for (let i = 0; i < 200; i++) for (const style of [0, 1, 2, 3]) assert.equal(modernFrameStyle(style, 1981, `s${i}`, `0363100099${i}`), modernFrameStyle(style, 1981, `s${i}`));
 });
 
-test('pass 4b: no shared cell draws the pair (one window per opening); every ground cell one wide window in four lights', () => {
+test('pass 4c: no shared cell changes an opening count (no pair, no wide ground window); the painter keeps both layouts', () => {
   for (const [i, v] of Object.entries(MODERN_CORRECTED)) {
-    const up = canvasWindows({ archetype: 'modern', kind: 'upper', ...v }).windows;
-    const ground = canvasWindows({ archetype: 'modern', kind: 'ground', ...v }).windows;
-    const open = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...v });
     assert.equal(v.pair, undefined, `${i} no pair`);
-    assert.equal(up.length, off.BAY_STYLES.modern[Number(i)].windows ?? up.length, `${i} openings as before`);
-    assert.equal(Math.round(up[0].w), Math.round(up[up.length - 1].w), `${i} even`);
-    assert.equal(ground.length, 1, `${i} ground`);
-    assert.ok(Math.abs(ground[0].w / 520 - 0.8) < 1e-9 && ground[0].muntin === MUNTIN.ribbon, `${i} ground wide`);
-    assert.ok(Math.abs(open.ground!.width - 0.8) < 1e-9 && open.ground!.axes.length === 1, `${i} ground opening`);
+    assert.equal(v.groundWide, undefined, `${i} no wide ground`);
+    for (const kind of ['upper', 'ground', 'groundDoor'] as const) {
+      const was = canvasWindows({ archetype: 'modern', kind, ...off.BAY_STYLES.modern[Number(i)] }).windows.length;
+      assert.equal(canvasWindows({ archetype: 'modern', kind, ...v }).windows.length, was, `${i} ${kind} openings as before`);
+    }
   }
-  // The painter's pair (unused by any preset) still lays out and mirrors in the openings.
-  const v = { ...MODERN_CORRECTED[0], pair: 'wide-narrow' as const };
+  const v = { ...MODERN_CORRECTED[0], pair: 'wide-narrow' as const, groundWide: true };
   const [a, b] = canvasWindows({ archetype: 'modern', kind: 'upper', ...v }).windows, glass = a.w + b.w;
   const open = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...v });
   assert.ok(Math.abs(a.w / glass - 0.62) < 1e-9 && a.muntin === MUNTIN.transom && b.muntin === MUNTIN.none, 'pair');
   assert.deepEqual(open.upper.widths!.map(w => Math.round(w * 520)), [Math.round(a.w), Math.round(b.w)]);
+  const ground = canvasWindows({ archetype: 'modern', kind: 'ground', ...v }).windows;
+  assert.ok(ground.length === 1 && Math.abs(ground[0].w / 520 - 0.8) < 1e-9 && ground[0].muntin === MUNTIN.ribbon, 'wide ground');
 });

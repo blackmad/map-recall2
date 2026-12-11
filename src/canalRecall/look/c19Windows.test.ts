@@ -172,3 +172,41 @@ test('pass 4: with nothing set the flags take their defaults; the zeros draw the
   assert.match(withWorkerFlags('w.js', '?c19Windows=1'), /c19Windows=1/);
   assert.doesNotMatch(withWorkerFlags('w.js', '?c19Windows=1'), /c19Windows=0/);
 });
+
+test('pass 4c: statedPick, head first then the lights; nothing stated keeps the pick', async () => {
+  const { statedPick, statedWindowsOf, SASH_ONE_OVER_ONE_LIMIT } = await import('./c19Windows.ts');
+  assert.deepEqual(statedPick(7, null), { style: 7 });
+  assert.deepEqual(statedPick(2, { kind: 'sash' }), { style: 2 });
+  // keystone
+  assert.equal(statedPick(5, { head: 'segmental', ring: { colour: 'stone', style: 'blocks', keystone: true } }).style, 7);
+  assert.equal(statedPick(7, { head: 'segmental', ring: { colour: 'band', style: 'solid' } }).style, 5);
+  assert.equal(statedPick(7, { surround: 'jack-blocks' }).style, 3);
+  assert.equal(statedPick(7, { kind: 't-window' }).style, 7, 'an undescribed head keeps its draw');
+  assert.equal(statedPick(7, { surround: 'keystone' }).style, 7);
+  // stone lintel
+  assert.equal(statedPick(9, { surround: 'stone-lintel' }).style, 1);
+  // surround with no head shape
+  assert.equal(statedPick(6, { surround: 'jack-blocks' }).style, 8);
+  assert.equal(statedPick(9, { surround: 'keystone' }).style, 7);
+  // head shape
+  assert.equal(statedPick(6, { head: 'segmental' }).style, 5);
+  assert.equal(statedPick(8, { head: 'segmental', ring: { colour: 'stone', style: 'none', keystone: true } }).style, 7);
+  assert.equal(statedPick(5, { head: 'flat' }).style, 6);
+  assert.equal(statedPick(7, { head: 'flat', surround: 'jack-blocks' }).style, 8);
+  // 1-over-1 sash: a light over one light where the head allows, the limit always listed
+  assert.deepEqual(statedPick(7, { kind: 'sash' }), { style: 6, rule: 'sash-1-over-1', limit: SASH_ONE_OVER_ONE_LIMIT });
+  assert.deepEqual(statedPick(8, { kind: 'sash' }), { style: 8, limit: SASH_ONE_OVER_ONE_LIMIT });
+  assert.equal(statedPick(5, { kind: 'sash', head: 'segmental' }).style, 5, 'a stated arch holds the head');
+  assert.equal(statedPick(6, { kind: 't-window', frameDark: true }).style, 9);
+  assert.equal(statedPick(6, { kind: 't-window', frameDark: false }).style, 6);
+  // the reader
+  assert.equal(statedWindowsOf({}), null);
+  assert.deepEqual(statedWindowsOf({ fronts: [{ windows: 'sash', windowHead: { kind: 'segmental', archRing: { colour: 'stone', style: 'none', keystone: true } }, windowSurround: 'sill' }], palette: { frame: 'white' } }),
+    { kind: 'sash', head: 'segmental', ring: { colour: 'stone', style: 'none', keystone: true }, surround: 'sill', frameDark: false });
+});
+
+test('pass 4c: no corrected c19 cell changes an opening count', async () => {
+  const { canvasWindows } = await import('./windowTable.ts');
+  for (const [i, v] of Object.entries(C19_CORRECTED)) for (const kind of ['upper', 'ground', 'groundDoor'] as const)
+    assert.equal(canvasWindows({ archetype: 'c19', kind, ...v }).windows.length, canvasWindows({ archetype: 'c19', kind, ...off.BAY_STYLES.c19[Number(i)] }).windows.length, `${i} ${kind}`);
+});

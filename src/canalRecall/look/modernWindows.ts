@@ -19,8 +19,7 @@ type FlagGlobals = { __canalRecallModernWindows?: boolean; location?: { search?:
 
 /** Pass 4 (2026-12-11): on by default; `?modernWindows=0` (global `__canalRecallModernWindows = false`, env
  *  MODERN_WINDOWS=0) restores the earlier draw exactly. Order: the page query, the global, the env, the default. */
-// HELD (pass 4), see look/c19Windows.ts C19_WINDOWS_DEFAULT. Flip: true.
-export const MODERN_WINDOWS_DEFAULT: boolean = false;
+export const MODERN_WINDOWS_DEFAULT: boolean = true;
 export function modernWindowsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals;
@@ -36,22 +35,22 @@ export function modernWindowsOn(search?: string): boolean {
 export const MODERN_DARK_FRAME = '#56626c';
 const BASE = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'punched', openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: 'restrained', lintel: 'none', frameCm: 11, sill: 'board' } as const satisfies Preset;
 /*
- * Pass 3 (2026-12-11; David's Lennep note be48c8da: the ground floor repeats the upper window where the photo has a wide
- * window in many lights): every preset's ground cell is one wide window, 0.8 of the bay, in four lights (groundWide).
- * Pass 4b: the wide-plus-narrow pair (bayTextures pairLayout, `pair: 'wide-narrow'`) is out of the shared cells: it changed
- * a described front's opening count (Specsavers, 0363100012078442: three windows a storey to two) and rested on three
- * blocks; a generic-only pair needs its own upper and door cells for presets 0 and 1 (at least four layers, the atlas has
- * one or two spare), so the painter's pair stays unused until such layers exist.
+ * Pass 3 (2026-12-11; David's Lennep note be48c8da) painted one wide ground window in four lights (groundWide) and a
+ * wide-plus-narrow upper pair (pairLayout). Both left the shared cells in pass 4b/4c: they changed opening counts on
+ * buildings that did not state them (Specsavers 0363100012078442, three windows a storey to two; a large modern kit,
+ * four ground windows to two), on one block's evidence. These flags change no opening count; the painter keeps both
+ * layouts (bayTextures pairLayout / groundWideOf), unused until a generic-only cell has a layer (the procedural array
+ * is full: 64 + 191 + 1 = 256).
  */
 export const MODERN_CORRECTED: Readonly<Record<number, Preset>> = {
   // brick, light frames: an opening casement under a toplight (1978 Dapperbuurt, 1981 Lennep block).
-  0: { ...BASE, sash: 'transom', wallMaterial: 'brick', groundWide: true },
+  0: { ...BASE, sash: 'transom', wallMaterial: 'brick' },
   // brick, dark frames: the same window in the grey-blue frame.
-  1: { ...BASE, sash: 'transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, wallMaterial: 'brick', groundWide: true },
+  1: { ...BASE, sash: 'transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, wallMaterial: 'brick' },
   // smooth, light frames: three lights, a toplight over two leaves (1950s portiek blocks).
-  2: { ...BASE, sash: 'paired-transom', groundWide: true },
+  2: { ...BASE, sash: 'paired-transom' },
   // smooth, dark frames: three lights in grey-blue.
-  3: { ...BASE, sash: 'paired-transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, groundWide: true },
+  3: { ...BASE, sash: 'paired-transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME },
 };
 
 /**
