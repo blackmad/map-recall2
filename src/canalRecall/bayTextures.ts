@@ -281,7 +281,7 @@ export function canalGroundGeometry(v: Pick<BayVariant, 'windows' | 'groundAssem
 
 /** Shared modern/quiet entry layout; keep it clear of the adjacent window. */
 export function bayDoorGeometry(v: BayVariant) {
-  const quiet = v.trimDensity === 'restrained';
+  const quiet = v.trimDensity === 'restrained' && !v.head; // lane C: a c19 head preset keeps the full door
   if (v.door === 'portiek-pair') return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
   if(v.groundAssembly) { const row = canalGroundGeometry(v); return {x:BAY_PX*(row.doorAxis-row.width/2),width:BAY_PX*row.width,height:GROUND_PX*(row.head-row.sill),bottom:GROUND_PX*row.sill,fanlight:false}; }
   if(v.entranceAssembly === 'raised-plain')return {x:BAY_PX*.71,width:BAY_PX*.18,height:222,bottom:70,fanlight:false};
@@ -290,11 +290,11 @@ export function bayDoorGeometry(v: BayVariant) {
   return { x: BAY_PX * .14, width: quiet ? 98 : 118, height: quiet ? 214 : 226, bottom: 24, fanlight: !quiet };
 }
 export function bayDoorWindowGeometry(v: BayVariant, look: Look = 'photo') {
-  const quiet = v.trimDensity === 'restrained';
+  const quiet = v.trimDensity === 'restrained' && !v.head; // lane C: a c19 head preset keeps the full door
   if(v.groundAssembly) { const row=canalGroundGeometry(v); return {axis:row.axes[0],width:BAY_PX*row.width,y:GROUND_PX*(1-row.head),height:GROUND_PX*(row.head-row.sill)}; }
   if(v.entranceAssembly === 'raised-plain')return {axis:.335,width:BAY_PX*.205,y:78,height:166};
   if(v.entranceAssembly === 'raised-pilaster')return {axis:.68,width:BAY_PX*.205,y:78,height:166};
-  if (quiet) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
+  if (quiet || v.head) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
   const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
   return { axis: .64, ...g };
 }
@@ -733,7 +733,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       const d=bayDoorGeometry(v);
       for(let i=0;i<3;i++)ctx.fillRect(d.x-10,h-17*(i+1),d.width+20,3);
     } else if (v.kind === 'groundDoor') {
-      if (v.trimDensity === 'restrained') quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
+      if (v.trimDensity === 'restrained' && !v.head) quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
       const g = bayDoorWindowGeometry(v, p.look);
       windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
     }
@@ -749,7 +749,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
     } else layoutWindows(p, v, w, y, wh);
     if (v.archetype === 'c19') {
       // White stucco string course at the floor line and a sill band: the 19th-century street's horizontal lines.
-      p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' ? 4 : 12); if (v.trimDensity !== 'restrained') ctx.fillRect(0, y + wh + 4, w, 7);
+      p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12); if (v.trimDensity !== 'restrained' || v.head) ctx.fillRect(0, y + wh + 4, w, 7);
     } else if (v.archetype === 'canal' && v.kind !== 'attic' && !v.openingGroup) {
       // A pale cornice line under each canal-house floor, the white trim the streets show.
       p.fill('ink', p.stone); ctx.fillRect(0, h - 7, w, 7);
