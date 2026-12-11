@@ -902,8 +902,11 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
     const hM = chainBox ? FRONT.fasciaM - 0.08 : box ? 0.85 : input.chain ? FRONT.fasciaM - 0.1 : FRONT.fasciaM - 0.12;
-    const clampedAspect = Math.max(0.45, Math.min(6.5, input.logo.aspect));
-    const wM = Math.min(availW, hM * clampedAspect), actualH = wM / clampedAspect, mid = (w0 + w1) / 2;
+    // Lane shops-onesource-20261211: the quad keeps the logo's own aspect (a letterbox inside the board), as large as the
+    // board allows. The old clamp to [0.45, 6.5] stretched the 31 logos wider than 6.5:1 (Cafecito 14.5, Het Zwarte
+    // Fietsenplan 19.3, Burger King 7.8) up to 3x taller than drawn; between the bounds the size is as before.
+    const aspect = Math.max(0.05, input.logo.aspect);
+    const wM = Math.min(availW, hM * aspect), actualH = wM / aspect, mid = (w0 + w1) / 2;
     const z0 = (top + bottom) / 2 - actualH / 2;
     b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect);
   } else if (word && !look.glassWord && availW > 0.4) {

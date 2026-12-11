@@ -39,7 +39,7 @@
  "kpn": {
   "fascia": "#ffffff",
   "letters": "#00b140",
-  "lettered": true
+  "logoInk": "#00b140"
  },
  "rituals": {
   "fascia": "#1d1d1b"
