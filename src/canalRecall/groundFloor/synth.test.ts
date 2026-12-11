@@ -51,3 +51,19 @@ test('the heads leave the board its band under the storey top, and the front dra
     assert.ok(tris.some(t => t.hex === '#2b2724' || t.hex.length === 7));
   }
 });
+
+test('a hosted record takes the tenant\'s measured paint and its template look, not the photo-read dark default', () => {
+  const gf = hostGroundFloor({ runM: 7, groundM: 3.6, seed: 'p' })!;
+  const hexes = (input: object) => new Set(groundFloorFrontTris({ template: 'bakery', word: 'BART', seed: 'x', letters: 10, ...input } as never, gf, e, 0, 7, 0, 3.6).map(t => t.hex));
+  const read = hexes({}), hosted = hexes({ hostLook: true }), painted = hexes({ hostLook: true, paint: '#5a7d6b' });
+  assert.ok(!read.has('#f3e7c9'), 'a photo-read record keeps its dark board');
+  assert.ok(hosted.has('#f3e7c9'), 'hosted: the bakery template\'s cream board');
+  assert.ok(painted.has('#5a7d6b'), 'hosted with a measured pui paint: the pui in that paint');
+  assert.ok(!read.has('#5a7d6b'));
+});
+
+test('a hosted board read on the photo letters in its own letter colour', () => {
+  const gf = hostGroundFloor({ runM: 7, groundM: 3.6, seed: 'p', boardHex: '#703738' })!;
+  const tris = groundFloorFrontTris({ template: 'bakery', word: 'BART', seed: 'x', letters: 10, hostLook: true, board: { fascia: '#703738', letters: '#ffffff' } } as never, gf, e, 0, 7, 0, 3.6);
+  assert.ok(tris.some(t => t.hex === '#703738'));
+});

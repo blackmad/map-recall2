@@ -517,6 +517,9 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 
 export type RetailFrontInput = {
   template: RetailTemplate; word?: string; seed: string;
+  /** Lane shop-host-fit (`?shopHost=1`): a ground-floor record synthesised from the host's run (groundFloor/synth.ts),
+   *  not read on a photo: the tenant's own measured paint, board and frame, else its template's look, colour the pui. */
+  hostLook?: boolean;
   /** Lane r25-d (shopSpan.ts spanOnRun): one member of a business over several buildings. `word` the stretch of this
    *  front the board's lettering (or logo) is centred on, null when another member letters it; a join end has no post. */
   span?: { word: [number, number] | null; joinStart?: boolean; joinEnd?: boolean };
@@ -1099,13 +1102,16 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   // pui and the fascia are dark unless the record (a confident read: groundFloor/read.ts), a photo-read frame colour or a
   // brand says otherwise; a template's own bright board and awning draw only for a chain or an accepted brand.
   const brandish = !input.neutral && (!!input.chain || (CHAIN_TEMPLATES as readonly string[]).includes(input.template) || !!(input.brand && retailBrandOn() && brandAccepted(input.brand)));
-  const look0 = frontLook(input), look: TemplateLook = brandish ? look0 : { ...look0, awning: undefined, blade: undefined, lit: false }, b = new Builder(e);
+  // Lane shop-host-fit: a synthesised record says nothing about colour, so the dark default (made for photo reads) would
+  // flatten every host front; it takes the tenant's measured paint / board / frame, else its template's look.
+  const hosted = !!input.hostLook && !input.neutral, hostPaint = hosted ? input.frameHex ?? input.paint : undefined;
+  const look0 = frontLook(input), look: TemplateLook = brandish || hosted ? look0 : { ...look0, awning: undefined, blade: undefined, lit: false }, b = new Builder(e);
   b.far = !!input.far;
   const painted = gf.groundFinish.material === 'painted-pui';
-  const finish = gf.groundFinish.hex ?? (gf.groundFinish.material === 'brick' && input.wallHex ? input.wallHex : painted ? input.frameHex ?? GF_DARK : GF_FINISH_HEX[gf.groundFinish.material]);
+  const finish = gf.groundFinish.hex ?? (gf.groundFinish.material === 'brick' && input.wallHex ? input.wallHex : painted ? input.frameHex ?? (hosted ? hostPaint ?? look.surround ?? look.frame : undefined) ?? GF_DARK : GF_FINISH_HEX[gf.groundFinish.material]);
   const masonry = !painted;
   const recess = masonry ? GF_DEPTH.recessMasonry : GF_DEPTH.recessPui;
-  const frame = input.frameHex ?? (painted && gf.groundFinish.hex ? shadeHex(finish, 0.8) : GF_DARK);
+  const frame = input.frameHex ?? (hosted ? hostPaint ?? look.frame : undefined) ?? (painted && gf.groundFinish.hex ? shadeHex(finish, 0.8) : GF_DARK);
   const ops = groundFloorOpenings(gf, s0, s1, base, top);
   const pierHex = (m: GfPier['material']) => m === 'iron' ? '#2b2d30' : m === 'brick' ? (gf.groundFinish.material === 'brick' ? finish : input.wallHex ?? GF_FINISH_HEX.brick) : m === 'timber' && masonry ? frame : finish;
   // Piers: proud of the finish (stone) or flush pilasters (a pui); rusticated stone in courses with channels between.
@@ -1151,8 +1157,8 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   const shops = ops.map((o, i) => ({ o, i })).filter(x => x.o.kind === 'shop');
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : look.word === 'name' ? (input.word ? signText(input.word) : input.word) : look.word;
-  const boardHex = gf.fascia.hex ?? (input.chain?.fascia ?? (brandish ? look.fascia : GF_DARK));
-  const ink = input.chain?.letters ?? (brandish || gf.fascia.hex ? look.letters : '#efe9dc');
+  const boardHex = gf.fascia.hex ?? (input.chain?.fascia ?? (brandish || hosted ? look.fascia : GF_DARK));
+  const ink = input.chain?.letters ?? (hosted && input.board && !input.logo && gf.fascia.hex === input.board.fascia ? input.board.letters : brandish || hosted || gf.fascia.hex ? look.letters : '#efe9dc');
   // A sign outside the openings that finds no room over them (a head the storey cannot press further) goes up as a board
   // in its opening instead, so the shop keeps its name (fix round 2); a read of no sign stays bare.
   const sgOut = signIdx !== undefined ? ops[signIdx] : undefined, crownMax = Math.max(...ops.map(o => o.crown));
