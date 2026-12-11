@@ -53,4 +53,9 @@ export const CRISP_SPOTS: readonly CrispSpot[] = [
 export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'brederode-25-wsw', center: [4.866159075525629, 52.3617490568729], zoom: 20.639058533958703, bearing: 254, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'brederode-67-wsw', center: [4.86427745622761, 52.3612637666553], zoom: 20.639073880058497, bearing: 249, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'nassaukade-506-row', center: [4.874059869877137, 52.37203302073729], zoom: 20.638730326327874, bearing: 352, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'canal-front-row', center: [4.881688519049708, 52.37483278804682], zoom: 20.63863082814422, bearing: 250, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'postwar-row', center: [4.83270822550704, 52.37927171185641], zoom: 20.638489336347966, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'kinkerstraat-1903', center: [4.861308435532989, 52.3644997666553], zoom: 20.638968215254646, bearing: 249, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'rozengracht-mixed', center: [4.881868685856285, 52.37367323456091], zoom: 20.638673032912013, bearing: 68, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

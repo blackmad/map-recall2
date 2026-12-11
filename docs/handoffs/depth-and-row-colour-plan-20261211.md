@@ -172,3 +172,15 @@ each visible flip.
 - **Checks:** `npm run test:look`, `test:three-buildings`, `test:facade-extras`, `check:rows`,
   `house:row-hash` byte-identical with every new flag off; `test:fit-golden` for B5;
   `test:canal-game-structure` after each merge; `check:canal` before integration; main CI after a push.
+
+## Amendment, 2026-12-11 afternoon: real openings replace the shader reveal on generic houses
+
+David asked "are we doing anything to give flat generic houses some 3d structure?". As approved, the plan
+gave generic houses shade (B2) and a shader-drawn reveal (B4), and kept real recessed geometry for kit
+houses (B5). That is not structure. B4 becomes a geometry lane: window and door openings cut into the
+generic wall, with reveal faces and the window drawn on a set-back quad (10–12 cm; doors and shared
+entrances 30–60 cm), near the rider only, flag `?wallOpenings`, default off, byte-identical off. It
+reuses B2's wall grid (`wallShadeGrid.ts` marks cells by rectangle so they can be skipped or set back) and
+runs after B2 on the same files. Step 1 is the triangle cost at the pinned poses against
+`tests/perf/frame-budget.json`. Parts that stick out (balcony ironwork, bay windows, door steps, deeper
+cornices) are drawn once per run in A2, from evidence, not as per-house dice.

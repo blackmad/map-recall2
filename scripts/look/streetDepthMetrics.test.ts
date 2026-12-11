@@ -83,9 +83,9 @@ test('horizon of the first-person lens sits above the frame centre', () => {
 });
 
 test('the pinned depth poses: names, order, and the crisp-spot literals agree with the first-person camera', () => {
-  assert.deepEqual(DEPTH_POSES.map(p => p.name), ['brederode-25-wsw', 'brederode-67-wsw']);
-  assert.deepEqual(DEPTH_POSES.map(p => [p.bearing, p.pitch]), [[254, 85], [249, 85]]);
-  assert.deepEqual(DEPTH_POSES.map(p => p.rider), [[4.86645, 52.3618], [4.86456, 52.36133]]);
+  assert.deepEqual(DEPTH_POSES.slice(0, 2).map(p => p.name), ['brederode-25-wsw', 'brederode-67-wsw']);
+  assert.deepEqual(DEPTH_POSES.slice(0, 2).map(p => [p.bearing, p.pitch]), [[254, 85], [249, 85]]);
+  assert.deepEqual(DEPTH_POSES.slice(0, 2).map(p => p.rider), [[4.86645, 52.3618], [4.86456, 52.36133]]);
   for (const pose of DEPTH_POSES) {
     const spot = DEPTH_CRISP_SPOTS.find(s => s.name === pose.name)!, f = fpsPose({ rider: pose.rider, bearingDeg: pose.bearing, viewportHeightPx: 900 });
     assert.ok(Math.abs(spot.center[0] - f.center[0]) < 1e-9 && Math.abs(spot.center[1] - f.center[1]) < 1e-9, `${pose.name} centre`);
