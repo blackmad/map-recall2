@@ -135,3 +135,13 @@ test('?shopStale=1 swaps a row even when a compiled world cell already stamped i
     assert.deepEqual(decorateShopTemplate(baked).properties.shopTemplate, ['deli', 4.8717, 52.371369, 'STACKS DELI']);
   } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
 });
+
+test('a licence still in force is not outweighed by a newer neighbour at the same number (Roz, JPH 119, frames3)', () => {
+  const near: Evidence[] = [
+    { source: 'horeca', id: 'h1', name: 'Grillroom Shoarma "ROZ"', d: 1, addr: 'Jan Pieter Heijestraat 119-H Amsterdam', date: '2025-01-01', status: 'Verleend', front: true },
+    { source: 'fsq', id: 'f1', name: 'Gebrouwen door Vrouwen BAR', d: 7, addr: 'Jan Pieter Heijestraat 119D', date: '2026-11-14', front: true },
+  ];
+  const s = scoreStaleness({ name: 'Roz', street: 'Jan Pieter Heijestraat', housenumber: '119', near }, TODAY);
+  assert.ok(s.signals.some(g => g.kind === 'licenceValid'));
+  assert.notEqual(s.verdict, 'stale');
+});

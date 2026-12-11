@@ -118,6 +118,9 @@ export function looseSameName(a: string, b: string): boolean {
   if (sameName(a, b)) return true;
   const x = tokens(a).filter(t => t.length >= 4 && !TRADE.has(t)), y = new Set(tokens(b).filter(t => t.length >= 4 && !TRADE.has(t)));
   if (x.some(t => y.has(t) || [...y].some(u => t.length >= 4 && u.length >= 4 && t[0] === u[0] && editWithin(t, u, 1)) || [...y].some(u => (u.startsWith(t) || t.startsWith(u)) && Math.min(t.length, u.length) >= 5))) return true;
+  // A short one-word name (Roz, Mook) is the business when the other names it among trade words (Grillroom Shoarma "ROZ").
+  const short = (p: string, q: string) => { const w = tokens(p).filter(t => !TRADE.has(t)); return w.length === 1 && w[0].length >= 3 && tokens(q).includes(w[0]); };
+  if (short(a, b) || short(b, a)) return true;
   const ja = tokens(a).join(''), jb = tokens(b).join('');
   return ja.length >= 5 && jb.length >= 5 && editWithin(ja, jb, 2);
 }
@@ -137,7 +140,8 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
   // Where a same-name record says the business is: at this row's address, else (no address on either side) close by.
   // Addresses are sloppy (Klopper & Stolk at 93 in FSQ, 95 in OSM), so a record this close confirms whatever it says.
   const here = (e: Evidence) => { const a = e.addr ? parseGroundAddress(e.addr) : null; return e.d <= CONFIRM_M || (!!own && !!a && sameGroundAddress(own, a)); };
-  const sameHere = same.filter(here);
+  // At its own front the looser match confirms too: the register's 'Grillroom Shoarma "ROZ"' is OSM's Roz.
+  const sameHere = near.filter(e => looseSameName(row.name, e.name)).filter(here);
 
   // Confirmations: the newest evidence that this business is at this front.
   const fsqHere = sameHere.filter(e => e.source === 'fsq');
@@ -182,9 +186,10 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
     if (dated.length) add('superseded', 3, dated[0], dated[0].date);
     else if (undated.length) add('superseded', 1, undated[0]);
     if (dated.length && undated.some(u => dated.some(d => sameName(d.name, u.name)))) add('superseded', 1, undated.find(u => dated.some(d => sameName(d.name, u.name))));
-    // Newest evidence wins: a confirmation dated before the dated rival was seen no longer offsets it.
+    // Newest evidence wins: a confirmation dated before the dated rival was seen no longer offsets it. A valid licence
+    // stays: its date is when it was granted, and it is still in force today (Roz, JPH 119, beside a newer bar at 119D).
     const seen = newest(...dated.map(e => e.date));
-    if (seen) for (let i = signals.length - 1; i >= 0; i--) if (signals[i].w < 0 && signals[i].date && signals[i].date! < seen) signals.splice(i, 1);
+    if (seen) for (let i = signals.length - 1; i >= 0; i--) if (signals[i].w < 0 && signals[i].kind !== 'licenceValid' && signals[i].date && signals[i].date! < seen) signals.splice(i, 1);
     // A company's registered name (Geldersekade BV) or a bare address says another business is there, but not what to letter.
     const nameable = (e: Evidence) => !/\b(b\.?\s?v\.?|v\.?o\.?f\.?|holding|beheer)\s*$/i.test(e.name.trim()) && !(own && tokens(e.name).join('').startsWith(own.street.slice(0, 8)));
     const pick = [...rivals].filter(nameable).sort((a, b) => SUCCESSOR_RANK[a.source] - SUCCESSOR_RANK[b.source] || (b.date ?? '').localeCompare(a.date ?? ''))[0];
