@@ -104,7 +104,8 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
     assert.equal(slot.key, 'city-look-v4|lit|slot|gview');
     assert.match(slot.fs, /cityGlassK = vSlot\.w > 0\.5 && abs\(vLayer - slotBase - 5\.0\) < 0\.5 \? 1\.0 : 0\.0;/);
     assert.match(slot.fs, /uniform highp float slotBase;/);
-    assert.equal(GLASS_VIEW_GLSL.split('vec3 cityGlassEnv(').length, 2, 'the view carries the env once');
+    assert.doesNotMatch(GLASS_VIEW_GLSL, /cityGlassEnv\b|cloud/, 'the view draws its sky without the env clouds (four sines a fragment)');
+    assert.match(GLASS_REFLECT_GLSL, /vec3 cityGlassEnv\(vec3 r\)/, 'the landmark glass keeps its env');
     assert.ok(GLASS_REFLECT_GLSL.includes(GLASS_VIEW_GLSL.split('\nfloat cityGlassHash')[0].trim()), 'one env for landmark and ordinary glass');
   });
   assert.equal(windowSdfGlsl(true).length > WINDOW_SDF_GLSL.length, true);

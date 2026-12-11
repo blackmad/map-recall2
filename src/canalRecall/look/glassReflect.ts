@@ -350,8 +350,10 @@ export const glassViewReflMin = (hash: number, P: GlassViewParams = GLASS_VIEW):
 
 /** The reflected view (linear) for the lifted direction r: the row opposite below a soft skyline, the sky above. */
 export function glassViewEnvInto(rx: number, ry: number, rz: number, hash: number, qy: number, out: number[], P: GlassViewParams = GLASS_VIEW): void {
-  const sky = [0, 0, 0];
-  glassEnvInto(rx, ry, Math.max(rz, 0) + SKY0, sky);
+  // The sky above the row: the env's gradient without its clouds (a pane shows too little sky for them; they cost
+  // four sines a glass fragment, lane glass-view 2026-12-11 paired timing).
+  const H = GLASS_ENV_LINEAR.horizon, Z = GLASS_ENV_LINEAR.zenith, up = smooth(GLASS_REFLECT.skyline, 1, Math.max(rz, 0) + SKY0);
+  const sky = [0, 1, 2].map(c => H[c] + (Z[c] - H[c]) * up);
   const bay = smooth(0.35, 0.65, 0.5 + 0.5 * Math.sin(Math.atan2(ry, rx) * P.rowFreq + hash * 6.2831853));
   const row = (P.rowLo + P.rowAmp * bay) * (0.8 + 0.2 * Math.sin(rz * P.rowStorey + hash * 17));
   const t = smooth(-P.skyBlend, P.skyBlend, rz), k = 1 + P.ramp * qy, E = GLASS_ENV_LINEAR.facades;
@@ -407,11 +409,10 @@ export function glassViewInto(n0: readonly number[], v: readonly number[], hash:
 
 /**
  * GLSL: `cityGlassView(n, v, hash, qa, px, ground, muntin)` (world n and v as in cityGlassReflect; qa = (q.x, q.y, xm,
- * mpp) and px, ground, muntin as PaneAt) and `cityGlassHash(key)`, a hash constant over a window. Carries cityGlassEnv,
- * so a program never includes both this and GLASS_REFLECT_GLSL (cityLook.ts).
+ * mpp) and px, ground, muntin as PaneAt) and `cityGlassHash(key)`, a hash constant over a window. Its sky is the env's
+ * gradient without clouds (no cityGlassEnv); cityLook.ts never puts this and GLASS_REFLECT_GLSL in one program.
  */
 export const GLASS_VIEW_GLSL = /* glsl */ `
-${GLASS_ENV_GLSL}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash, vec4 qa, float px, float ground, float muntin) {
   vec2 cityT = normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0));
@@ -421,7 +422,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, vec4 qa, float px, float ground, 
   vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f(GLASS_VIEW.lift)} + ${f(GLASS_VIEW.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
   float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f(GLASS_VIEW.rowFreq)} + hash * 6.2831853));
   vec3 rowC = ${v3(GLASS_ENV_LINEAR.facades)} * (${f(GLASS_VIEW.rowLo)} + ${f(GLASS_VIEW.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f(GLASS_VIEW.rowStorey)} + hash * 17.0));
-  vec3 env = mix(rowC, cityGlassEnv(vec3(r.xy, max(r.z, 0.0) + ${f(SKY0)})), smoothstep(-${f(GLASS_VIEW.skyBlend)}, ${f(GLASS_VIEW.skyBlend)}, r.z)) * (1.0 + ${f(GLASS_VIEW.ramp)} * qa.y);
+  vec3 env = mix(rowC, mix(${v3(GLASS_ENV_LINEAR.horizon)}, ${v3(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f(SKY0)})), smoothstep(-${f(GLASS_VIEW.skyBlend)}, ${f(GLASS_VIEW.skyBlend)}, r.z)) * (1.0 + ${f(GLASS_VIEW.ramp)} * qa.y);
   float s = fract(hash * 3.71), cs = mix(${f(GLASS_VIEW.coveredUpper)}, ${f(GLASS_VIEW.coveredGround)}, ground);
   float R = s >= cs && s < cs + ${f(GLASS_VIEW.dark)} ? F : min(1.0, max(F, ${f(GLASS_VIEW.reflMin)} + ${f(GLASS_VIEW.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
   vec3 o = mix(${v3(GLASS_VIEW_INTERIOR_LINEAR)} * (1.0 + ${f(GLASS_VIEW.spread)} * (2.0 * fract(hash * 7.13) - 1.0)), env, R);
