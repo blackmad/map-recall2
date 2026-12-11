@@ -58,6 +58,7 @@ import {buildNieuweHerengracht181235} from './nieuwe-herengracht-181-235-builder
 import {buildKloveniersburgwal117143} from './kloveniersburgwal-117-143-builder';
 import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
+import {buildHerengracht464474} from './herengracht-464-474-builder';
 import {buildSingel2034} from './singel-20-34-builder';
 import {buildDriekoningenstraat117} from './driekoningenstraat-1-17-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
@@ -1717,6 +1718,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-117-143')buildKloveniersburgwal117143(w,d,helpers);
     else if(id==='geldersekade-2-16')buildGeldersekade216(w,d,helpers);
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
+    else if(id==='herengracht-464-474')buildHerengracht464474(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
     else if(id==='driekoningenstraat-1-17')buildDriekoningenstraat117(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);

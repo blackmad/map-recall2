@@ -4256,6 +4256,21 @@
       "version": "d6699bfc8e88069c",
       "dateSource": "asset-update"
     },
+    "herengracht-464-474": {
+      "updatedAt": "2026-12-11T13:44:59.125Z",
+      "version": "fe4e8055f1024ded",
+      "dateSource": "asset-update"
+    },
+    "herengracht-464-474.lod1": {
+      "updatedAt": "2026-12-11T11:10:27.000Z",
+      "version": "9fc13257effe586d",
+      "dateSource": "asset-update"
+    },
+    "herengracht-464-474.lod2": {
+      "updatedAt": "2026-12-11T11:10:27.371Z",
+      "version": "fa0af8b6ec617060",
+      "dateSource": "asset-update"
+    },
     "herengracht-475": {
       "updatedAt": "2026-12-07T18:48:27.000Z",
       "version": "c9064b9df16bad0f",

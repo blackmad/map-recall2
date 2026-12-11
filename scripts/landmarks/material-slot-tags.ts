@@ -682,6 +682,20 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
   // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
   // Ratios are per channel, sample / white reference. Crops: artifacts/landmark-tone/ (tools/wref.cjs, peak.cjs).
+  'herengracht-464-474': {
+    bronze: {slot: 'stone', measured: '#8a8578', why: 'weathered sandstone front of Herengracht 474 (b_20241203_0939_Track01_Sphere_00154, December 2024 across the canal)'},
+    brick: {slot: 'brick', measured: '#6a4438', why: 'red-brown brick of 472 (b_20241203_0939_Track01_Sphere_00161, December 2024 across the canal)'},
+    red: {slot: 'brick', measured: '#4f4440', why: 'dark brown brick of 470 (same view)'},
+    sandstone: {slot: 'stone', measured: '#bfb9a8', why: 'sandstone front and Nieuwe Spiegelstraat side of 466 (same view; TMX7316010203-002537_pano_0002_000720, April 2022)'},
+    greyBrick: {slot: 'brick', measured: '#5a4a42', why: 'brown brick of the corner house 464 (b_20241203_0939_Track01_Sphere_00167; Nieuwe Spiegelstraat side TMX7316010203-002537_pano_0002_000720)'},
+    ochre: {slot: 'brick', measured: '#874a3a', why: 'red brick back part of 466 on the Nieuwe Spiegelstraat (TMX7316010203-002537_pano_0002_000720)'},
+    stone: {slot: 'stucco', measured: '#e3e3df', why: 'white plastered front of 468 (same view); white cornices, lisenes, attic, door cases and lintels'},
+    concrete: {slot: 'stone', measured: '#8e8d88', why: 'grey stone puis, plinths, corner strips and the stoop'},
+    frame: {slot: 'frame', measured: '#e8e5dc', why: 'white and cream sashes of 464, 468 and 472'},
+    dark: {slot: 'frame', measured: '#2a2e31', why: 'dark sashes of 466, 470 and 474, doors and souterrain openings'},
+    slate: {slot: 'bitumen', measured: '#45474a', why: 'dark roofs'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
   'oudezijds-achterburgwal-133-149': {
     pink: {slot: 'brick', measured: '#3b3638', why: 'near-black brick of 133 and 135 (TMX7316010203-002862_pano_0005 (December 2022) and recording_2025-06-30_05-16-46 (June 2025))'},
     blue: {slot: 'brick', measured: '#383a3f', why: 'near-black brick of 139 and 149 (same views)'},
