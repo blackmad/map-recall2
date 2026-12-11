@@ -1,7 +1,7 @@
 {
  "name": "Prins Hendrikkade 142-152",
  "heightMetres": 22,
- "galleryView": {"yawDeg": 30, "pitchDeg": 14},
+ "galleryView": {"yawDeg": 210, "pitchDeg": 14},
  "bagYear": 1700,
  "surveyedSource": "BAG pand 0363100012170244 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 11 panden",
  "identity": {
