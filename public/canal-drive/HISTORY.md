@@ -19,7 +19,7 @@
   Coffee Company are judgement overrides (glossy panels reflect sky). Plate logos on a board of another colour are
   keyed to their ink; Jysk is lettered. Full repack: 136 logos on 13 pages (was 21; page 22 would break the 256-layer
   limit). FEBO untouched pending David.
-- **Monuments:** prins-hendrikkade-142-152 (lane/mon-binnenkant-20261211) and westermarkt-1-17
+- **Monuments:** prins-hendrikkade-142-152 (lane/mon-binnenkant-20261211), herengracht-464-474 (lane/mon-nieuwe-spiegelstraat-20261211; six Golden Bend houses, lod2 396 tris) and westermarkt-1-17
   (lane/mon-keizersgracht-218-20261211; 8 pands, 7 monuments; lod2 cap 360 because at 400 the silhouette guard
   re-baked to 32 KB and broke the fleet lod2 average).
 - **Worker flags (found by three shop lanes at once):** a new flag added to `engine/workerPool.ts`

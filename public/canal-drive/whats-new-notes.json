@@ -3,6 +3,30 @@
   "notes": [
     {
         "date": "2026-12-11",
+        "title": "Herengracht 464–474 on the Golden Bend",
+        "text": "Six Golden Bend houses at the Nieuwe Spiegelstraat corner now stand as built, each laid out from a panorama of its own front: the grey brick corner house and the sandstone front of 466 under mansard roofs, 468's light stucco front with its balustrade and urns, dark-brick 470, red-brick 472 with its door case and attic balustrade, and 474's curved crest.",
+        "where": [
+            4.8918,
+            52.3647
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-ride/05-herengracht-464-474.webp",
+                "alt": "Herengracht 464–474 from above the canal, before and after: an empty corner fills with a row of large canal houses",
+                "caption": "Before, after",
+                "guard": {
+                    "target": [
+                        0.0,
+                        0.25,
+                        0.45,
+                        0.3
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
         "title": "Your own bike in first person",
         "text": "First person now shows the bike you ride: green omafiets handlebars with chrome bars, black grips, a bell and the lamp on the fork, at the bottom of the screen. They turn as you steer and lean into corners, and stay put when you look around. Add ?bikeHud=0 to the address to hide them.",
         "images": [
