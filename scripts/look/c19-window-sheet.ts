@@ -1,7 +1,9 @@
 /**
  * Lane C (depth round, 2026-12-11): the Node sheet of the c19 cells, flat, before any browser run.
  *
- *   node --import tsx scripts/look/c19-window-sheet.ts <out.png>
+ *   node --import tsx scripts/look/c19-window-sheet.ts <out.png> [modern]
+ *
+ * `modern` (pass 2): BAY_STYLES.modern presets 0-3 against look/modernWindows.ts MODERN_CORRECTED, on the Lennep block's red.
  *
  * Rows: BAY_STYLES.c19 presets 5-9 (the ones `?c19Windows=1` repaints) and, for scale, 1 (the sized transom preset the
  * row records use). Columns: today's cell, the corrected cell (look/c19Windows.ts C19_CORRECTED), each an upper storey
@@ -17,7 +19,10 @@ import { installNodeDom, REPO_ROOT } from '../house-preview/nodeDom.ts';
 installNodeDom();
 const { bayTextures, BAY_PX, STOREY_PX, GROUND_PX } = await import('../../src/canalRecall/bayTextures.ts');
 const { BAY_STYLES } = await import('../../src/canalRecall/bayLook.ts');
-const { C19_CORRECTED, brickToneHex, presetGeometry } = await import('../../src/canalRecall/look/c19Windows.ts');
+const { C19_CORRECTED: C19, brickToneHex, presetGeometry } = await import('../../src/canalRecall/look/c19Windows.ts');
+const { MODERN_CORRECTED } = await import('../../src/canalRecall/look/modernWindows.ts');
+const MODERN = process.argv[3] === 'modern', ARCH = MODERN ? 'modern' : 'c19';
+const C19_CORRECTED = MODERN ? MODERN_CORRECTED : C19;
 const { calmBayLayers } = await import('../../src/canalRecall/look/paintLookAtlas.ts');
 type Variant = Parameters<typeof bayTextures>[0];
 
@@ -44,35 +49,37 @@ function cell(v: Variant, wallHex: string) {
   return back;
 }
 const RED = '#9f533a', BROWN = '#7c5740', DARK = '#694c44';
-const rows = [1, 5, 6, 7, 8, 9];
+const rows = MODERN ? [0, 1, 2, 3, 8] : [1, 5, 6, 7, 8, 9];
 const colW = BAY_PX, cellH = STOREY_PX + GROUND_PX, pad = 30, label = 60;
 const W = pad + 2 * (colW + pad), stripH = 3 * (STOREY_PX + pad) + label;
-const H = label + rows.length * (cellH + label) + stripH;
+const H = label + rows.length * (cellH + label) + (MODERN ? 0 : stripH);
 const sheet = createCanvas(W, H), g = sheet.getContext('2d') as SKRSContext2D;
 g.fillStyle = '#f4f2ee'; g.fillRect(0, 0, W, H);
 g.fillStyle = '#222'; g.font = '22px sans-serif';
-g.fillText('c19 cells, flat, red-brick tint, unlit. Left: today. Right: ?c19Windows=1.', pad, 36);
+g.fillText(`${ARCH} cells, flat, red-brick tint, unlit. Left: today. Right: ?${MODERN ? 'modernWindows' : 'c19Windows'}=1.`, pad, 36);
 let y = label;
 for (const i of rows) {
-  const was = BAY_STYLES.c19[i], now = C19_CORRECTED[i] ?? was;
+  const was = BAY_STYLES[ARCH][i], now = C19_CORRECTED[i] ?? was;
   for (const [col, v] of [[0, was], [1, now]] as const) {
     const x = pad + col * (colW + pad);
-    g.drawImage(cell({ archetype: 'c19', kind: 'upper', ...v } as Variant, RED), x, y);
-    g.drawImage(cell({ archetype: 'c19', kind: 'groundDoor', ...v } as Variant, RED), x, y + STOREY_PX);
+    g.drawImage(cell({ archetype: ARCH, kind: 'upper', ...v } as Variant, RED), x, y);
+    g.drawImage(cell({ archetype: ARCH, kind: 'groundDoor', ...v } as Variant, RED), x, y + STOREY_PX);
     const geo = presetGeometry(v);
     g.fillStyle = '#222'; g.font = '17px sans-serif';
-    g.fillText(`preset ${i}${col && C19_CORRECTED[i] ? ' (corrected)' : ''}: ${geo.occupancy.toFixed(2)} of bay x ${geo.heightShare.toFixed(2)} of storey, ${geo.panes} lights, frame ${geo.frameCm} cm, ${geo.lintel}${geo.pale ? ', pale blocks' : ''}`, x, y + cellH + 24);
+    g.fillText(`preset ${i}${col && C19_CORRECTED[i] ? ' (corrected)' : ''}: ${geo.occupancy.toFixed(2)} of bay x ${geo.heightShare.toFixed(2)} of storey, ${geo.panes} lights, frame ${geo.frameCm} cm, ${MODERN ? `${v.frameHex ?? v.frameTone ?? 'light'} frame${v.sill ? ', sill' : ''}` : geo.lintel}${geo.pale ? ', pale blocks' : ''}`, x, y + cellH + 24);
   }
   y += cellH + label;
 }
+if (!MODERN) {
 g.fillStyle = '#222'; g.font = '20px sans-serif';
 g.fillText('?brickTone 0 / 0.5 / 1 on the corrected brick-arch cell: red, brown, dark swatches (lightness kept)', pad, y + 30);
 y += label;
 const tw = Math.floor((W - 4 * pad) / 3), th = Math.round(tw * STOREY_PX / BAY_PX);
 for (const [r, hex] of [RED, BROWN, DARK].entries()) for (const [c, s] of [0, 0.5, 1].entries()) {
-  const t = brickToneHex(hex, s), x = pad + c * (tw + pad), yy = y + r * (th + pad);
-  g.drawImage(cell({ archetype: 'c19', kind: 'upper', ...C19_CORRECTED[5] } as Variant, t), x, yy, tw, th);
+  const t = brickToneHex(hex, s, ['red-brick', 'brown-brick', 'dark-brick'][r]), x = pad + c * (tw + pad), yy = y + r * (th + pad);
+  g.drawImage(cell({ archetype: 'c19', kind: 'upper', ...C19[5] } as Variant, t), x, yy, tw, th);
   g.fillStyle = '#222'; g.font = '15px sans-serif'; g.fillText(`${hex} -> ${t} (s ${s})`, x, yy + th + 18);
+}
 }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, sheet.toBuffer('image/png'));

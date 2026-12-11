@@ -22,6 +22,7 @@ import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
 import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn } from './look/c19Windows.js';
+import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
 /**
  * The contemporary family's tall preset (contemporaryFamily.ts, `?newbuildFamily=1`): two tall windows to the floor per
@@ -115,8 +116,10 @@ const ARCHETYPES = Object.keys(BAY_STYLES) as Archetype[];
  * selection below (which reads BAY_STYLES) picks the same index as before. Read once at load, as the cell table is.
  * Off: every preset as listed.
  */
+// Lane C pass 2 (`?modernWindows=1`, look/modernWindows.ts): modern presets 0-3 likewise, in place.
 const C19_FIX = c19WindowsOn();
-export const bayPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || BAY_STYLES[archetype][style];
+const MODERN_FIX = modernWindowsOn();
+export const bayPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || BAY_STYLES[archetype][style];
 
 type Entry = { archetype: Archetype; style: number; kind: (typeof BAY_KINDS)[number]; layer: number; restrainedShop?: boolean; originalMasonry?: boolean; smooth?: boolean };
 /**
@@ -427,7 +430,11 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const measuredStyle = spec?.windowH !== undefined && !recipe && !vocab && !contemporary ? rowFrontStyle(archetype, spec.windowH, !!spec.dark, spec.bays) : null;
   // Lane C (`?c19Windows=1`): a generic c19 pand draws among the corrected presets (c19GenericStyle). Off: as before.
   const c19Generic = C19_FIX && archetype === 'c19' && look === 'photo' && !recipe && !spec && !described;
-  const picked = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
+  const ownPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
+  // Lane C pass 2 (`?modernWindows=1`): a generic pre-1995 pand on a dark-frame modern preset takes its light twin unless
+  // its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). Off, or any described pand: as drawn.
+  const picked = MODERN_FIX && archetype === 'modern' && look === 'photo' && !recipe && !spec && !described && pandId !== null && measuredStyle === null && !painted
+    ? modernFrameStyle(ownPick, year, run?.seed ?? modernBlockSeed(id, year, heightM, at ?? modern?.at), id) : ownPick;
   // House rows (lane R): a stated glazing (the row record's window kind, houseLine/rowSeries.ts) picks the nearest preset
   // that paints it (Weteringschans: the 1880s T-window, large panes under a transom light, not six-over-six).
   const sashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, picked, spec.sash, spec.bays) : picked;
@@ -456,7 +463,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // no recipe or HouseSpec describes, less chroma and a browner hue at strength s, its lightness kept. 0 (default): as before.
   const tone = brickToneStrength();
   if (tone > 0 && look === 'photo' && family && !family.painted && (family.source === 'family' || family.source === 'run-family') && BRICK_TONE_FAMILIES.includes(family.family)
-    && !recipe && !spec && !described && palette.wall === family.hex) palette.wall = brickToneHex(palette.wall, tone);
+    && !recipe && !spec && !described && palette.wall === family.hex) palette.wall = brickToneHex(palette.wall, tone, family.family);
   // A shop's ground floor is painted, and the paint is its own colour, not the brick's.
   const paints = GROUND_PAINTS[look];
   return {

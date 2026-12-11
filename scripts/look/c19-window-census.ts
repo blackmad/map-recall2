@@ -28,6 +28,8 @@ import { presetGeometry } from '../../src/canalRecall/look/c19Windows.ts';
 const argv = process.argv.slice(2);
 const opt = (k: string) => argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const [y0, y1] = (opt('years') ?? '1860-1914').split('-').map(Number);
+// `--archetype=modern,school` counts other archetypes' presets (pass 2: the post-1945 windows); default c19.
+const archetypes = new Set((opt('archetype') ?? 'c19').split(','));
 const cmp = opt('compare');
 if (cmp) {
   const [a, b] = cmp.split(',').map(f => JSON.parse(fs.readFileSync(f, 'utf8')) as Record<string, { route: string; hash: string }>);
@@ -39,10 +41,11 @@ if (cmp) {
 const pandFilter = opt('pands') ? new Set(fs.readFileSync(opt('pands')!, 'utf8').split(/\s+/).filter(Boolean)) : null;
 const session = new PreviewSession('photo');
 const tiles = new Set((opt('tiles') ?? '').split(',').filter(Boolean));
-if (pandFilter) for (const id of pandFilter) tiles.add(session.tileOf(id));
+if (pandFilter) for (const id of pandFilter) { try { tiles.add(session.tileOf(id)); } catch { /* an OSM-only building (w…, r…): pass its tile with --tiles */ } }
 
 type Route = 'generic' | 'spec' | 'row' | 'design';
-const counts = new Map<number, Record<Route, number>>();
+const counts = new Map<string, Record<Route, number>>();
+const decades = new Map<string, Map<number, number>>();
 let total = 0, skipped = 0;
 const hashOut = opt('hash'), hashes: Record<string, { route: string; hash: string }> = {};
 const ordered = (v: unknown): unknown => Array.isArray(v) ? v.map(ordered) : v && typeof v === 'object' && !ArrayBuffer.isView(v) ? Object.fromEntries(Object.keys(v as object).sort().map(k => [k, ordered((v as Record<string, unknown>)[k])])) : ArrayBuffer.isView(v) ? Array.from(v as unknown as ArrayLike<number>) : v;
@@ -62,17 +65,22 @@ for (const tile of tiles) {
     const year = Number(p.constructionYear);
     if (!pandFilter && !(year >= y0 && year <= y1)) continue;
     const b = meshBuildingFor(f as never, 'photo');
-    if (!b) { skipped++; continue; }
+    if (!b?.layers) { skipped++; continue; }
     const e = BAY_ENTRIES[b.layers.upper];
-    if (!e || e.archetype !== 'c19') { skipped++; continue; }
+    if (!e || !archetypes.has(e.archetype)) { skipped++; continue; }
     const route: Route = p.designUnit ? 'design' : typeof p.rowFront === 'string' ? 'row' : p.specRecipe ? 'spec' : 'generic';
-    const c = counts.get(e.style) ?? { generic: 0, spec: 0, row: 0, design: 0 };
-    c[route]++; counts.set(e.style, c); total++;
+    const key = `${e.archetype}:${e.style}`;
+    const c = counts.get(key) ?? { generic: 0, spec: 0, row: 0, design: 0 };
+    c[route]++; counts.set(key, c); total++;
+    const d = decades.get(key) ?? new Map<number, number>(); const dec = Math.floor(year / 10) * 10; d.set(dec, (d.get(dec) ?? 0) + 1); decades.set(key, d);
   }
 }
 if (hashOut) { fs.writeFileSync(hashOut, JSON.stringify(hashes)); console.log(`hashed ${Object.keys(hashes).length} pands -> ${hashOut}`); process.exit(0); }
-const out = [...counts.entries()].sort(([a], [b]) => a - b).map(([style, c]) => ({ style, ...c, share: +((c.generic + c.spec + c.row + c.design) / total).toFixed(3), ...presetGeometry(bayPreset('c19', style)) }));
-console.log(`c19 pands counted: ${total} (skipped, not c19 or no mesh: ${skipped}); tiles: ${[...tiles].join(' ')}`);
-console.log('style generic spec row design share | occ(bay) h(storey) panes frame_cm surround(bay) pale lintel sash');
-for (const o of out) console.log([o.style, o.generic, o.spec, o.row, o.design, o.share, '|', o.occupancy.toFixed(2), o.heightShare.toFixed(2), o.panes, o.frameCm, o.surroundShare.toFixed(3), o.pale, o.lintel, o.sash].join(' '));
+const out = [...counts.entries()].sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })).map(([key, c]) => {
+  const [arch, st] = key.split(':'), v = bayPreset(arch as never, Number(st));
+  return { style: key, ...c, share: +((c.generic + c.spec + c.row + c.design) / total).toFixed(3), ...presetGeometry(v), family: v.family ?? 'masonry', frameTone: v.frameTone ?? 'light', decades: Object.fromEntries([...decades.get(key)!].sort(([a], [b]) => a - b)) };
+});
+console.log(`pands counted (${[...archetypes].join(',')}): ${total} (skipped, other archetype or no mesh: ${skipped}); tiles: ${[...tiles].join(' ')}`);
+console.log('style generic spec row design share | occ(bay) h(storey) panes frame_cm frame_tone family surround(bay) pale lintel sash | decades');
+for (const o of out) console.log([o.style, o.generic, o.spec, o.row, o.design, o.share, '|', o.occupancy.toFixed(2), o.heightShare.toFixed(2), o.panes, o.frameCm, o.frameTone, o.family, o.surroundShare.toFixed(3), o.pale, o.lintel, o.sash, '|', Object.entries(o.decades).map(([d, n]) => `${d}:${n}`).join(' ')].join(' '));
 if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify({ total, skipped, tiles: [...tiles], styles: out }, null, 1));

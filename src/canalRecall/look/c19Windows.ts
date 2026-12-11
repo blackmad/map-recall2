@@ -73,22 +73,33 @@ export const C19_DEFAULT_POOL: readonly number[] = [5, 5, 5, 5, 5, 5, 7, 7, 7, 7
 /**
  * The brick-tone correction (`?brickTone=<s>`), measured in lane C step 1.4: the drawn brick's redness and saturation are
  * the wall-family swatches' (look/wall-families.json red-brick: Lab hue 44, C/L 0.96; brown 58, 0.59), not the lit look's
- * (hue kept within 3 deg, C/L lowered a little) nor the brick texture's (neutralised to luma, `liftBrick`). The 445
- * rectified-strip walls of 1860-1914 plots (lean faces) read hue 69 and C/L 0.44 at the median; the drawn Brederodestraat
- * mix sits near C/L 0.7. At s = 1: chroma x (1 - 0.37) (0.7 -> 0.44) and the hue 60 % of the way to 66 (the strips' q25-median).
+ * (hue kept within 3 deg, C/L lowered a little) nor the brick texture's (neutralised to luma, `liftBrick`).
+ * Pass 2 (2026-12-11): one target per family, red against photographed red and brown against photographed brown.
+ *  - red-brick: Kinkerstraat 1903 (poses2/kinkerstraat-1903/pano.png, three boxes) reads L 44-47, C 17-21, hue 47-51,
+ *    C/L 0.38-0.46; the swatches' median is L 41.5, C 39.9, hue 44. At s = 1: hue 49, chroma x 0.56 (C/L 0.96 -> 0.54).
+ *    The cut stops short of the photo's 0.42 because that panorama is a low evening sun; a sunlit reading is the bar.
+ *  - brown-brick: the 1860-1914 strip walls (445 warm, lean faces) read hue 69 at the median and 58-79 across; the
+ *    Brederodestraat panoramas (overcast) 45-76. Target 62, chroma x 0.75 (C/L 0.59 -> 0.44, the strips' median).
+ *  - dark-brick 60 and x 0.8, buff-brick 72 and x 0.8: no own reading; a light pull toward the strips.
  * Lab L is kept, so the wall's luminance does not move (David's 2026-10-16 brighter palette).
  */
-export const BRICK_TONE = { chromaCut: 0.37, hueTarget: 66, huePull: 0.6 } as const;
+export const BRICK_TONE: Readonly<Record<string, { hueTarget: number; chromaKeep: number }>> = {
+  'red-brick': { hueTarget: 49, chromaKeep: 0.56 },
+  'brown-brick': { hueTarget: 62, chromaKeep: 0.75 },
+  'dark-brick': { hueTarget: 60, chromaKeep: 0.8 },
+  'buff-brick': { hueTarget: 72, chromaKeep: 0.8 },
+};
 /** The brick families the correction applies to (look/wallFamilies.ts); never paint, render or stone. */
-export const BRICK_TONE_FAMILIES: readonly string[] = ['red-brick', 'brown-brick', 'dark-brick', 'buff-brick'];
+export const BRICK_TONE_FAMILIES: readonly string[] = Object.keys(BRICK_TONE);
 
-/** A brick hex corrected at strength `s` (0 = unchanged): chroma lowered and hue pulled toward the strips', L kept. */
-export function brickToneHex(hex: string, s: number): string {
-  if (!(s > 0) || !/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+/** A brick hex of `family` corrected at strength `s` (0 = unchanged): chroma and hue moved s of the way to the family's target, L kept. */
+export function brickToneHex(hex: string, s: number, family = 'red-brick'): string {
+  const t = BRICK_TONE[family];
+  if (!t || !(s > 0) || !/^#[0-9a-f]{6}$/i.test(hex)) return hex;
   const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const [L, a, b] = rgbToLab(rgb), C = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;
-  const dh = ((BRICK_TONE.hueTarget - h + 540) % 360) - 180;
-  const h2 = (h + s * BRICK_TONE.huePull * dh) * Math.PI / 180, C2 = C * (1 - s * BRICK_TONE.chromaCut);
+  const dh = ((t.hueTarget - h + 540) % 360) - 180;
+  const h2 = (h + s * dh) * Math.PI / 180, C2 = C * (1 - s * (1 - t.chromaKeep));
   return '#' + labToRgb([L, C2 * Math.cos(h2), C2 * Math.sin(h2)]).map(v => v.toString(16).padStart(2, '0')).join('');
 }
 

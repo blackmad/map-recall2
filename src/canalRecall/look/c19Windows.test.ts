@@ -72,20 +72,23 @@ test('corrected presets: the measured size, frame and panes, and each keeps its 
   assert.ok(C19_DEFAULT_POOL.every(i => C19_CORRECTED[i]));
 });
 
-test('brickToneHex: identity at 0; at 1 less chroma, browner, lightness kept', () => {
-  const reds = ['#8f4833', '#974d36', '#9f533a', '#84422f', '#a85a3d', '#7b3d2d', '#ae6142', '#934b37', '#b46745'];
-  for (const hex of reds) {
-    assert.equal(brickToneHex(hex, 0), hex);
-    const a = labHueChroma([1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16))), out = brickToneHex(hex, 1);
-    const b = labHueChroma([1, 3, 5].map(k => parseInt(out.slice(k, k + 2), 16)));
-    assert.ok(Math.abs(b.L - a.L) < 0.6, `${hex} L ${a.L} -> ${b.L}`);
-    assert.ok(Math.abs(b.chroma - a.chroma * (1 - BRICK_TONE.chromaCut)) < 1, `${hex} C ${a.chroma} -> ${b.chroma}`);
-    assert.ok(b.hue > a.hue && b.hue < BRICK_TONE.hueTarget, `${hex} hue ${a.hue} -> ${b.hue}`);
-    const half = brickToneHex(hex, 0.5), c = labHueChroma([1, 3, 5].map(k => parseInt(half.slice(k, k + 2), 16)));
-    assert.ok(c.chroma < a.chroma && c.chroma > b.chroma);
+test('brickToneHex: identity at 0; at 1 each family lands on its own hue and chroma, lightness kept', async () => {
+  const sw = (await import('./wall-families.json', { with: { type: 'json' } })).default.swatches as Record<string, string[]>;
+  const lab = (h: string) => labHueChroma([1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)));
+  for (const family of BRICK_TONE_FAMILIES) for (const hex of sw[family]) {
+    const t = BRICK_TONE[family];
+    assert.equal(brickToneHex(hex, 0, family), hex);
+    const a = lab(hex), b = lab(brickToneHex(hex, 1, family)), c = lab(brickToneHex(hex, 0.5, family));
+    assert.ok(Math.abs(b.L - a.L) < 0.6, `${family} ${hex} L ${a.L} -> ${b.L}`);
+    assert.ok(Math.abs(b.chroma - a.chroma * t.chromaKeep) < 1, `${family} ${hex} C ${a.chroma} -> ${b.chroma}`);
+    assert.ok(Math.abs(b.hue - t.hueTarget) < 2.5, `${family} ${hex} hue ${a.hue} -> ${b.hue}`);
+    assert.ok(c.chroma <= a.chroma + 0.5 && c.chroma >= b.chroma - 0.5, `${family} ${hex} half`);
   }
+  // Red lands on the photographed red (Kinkerstraat 1903: hue 47-51), not on the brown target.
+  const red = lab(brickToneHex('#9f533a', 1, 'red-brick'));
+  assert.ok(red.hue > 46 && red.hue < 52, `red hue ${red.hue}`);
   assert.equal(brickToneHex('nope', 1), 'nope');
-  assert.deepEqual(BRICK_TONE_FAMILIES, ['red-brick', 'brown-brick', 'dark-brick', 'buff-brick']);
+  assert.equal(brickToneHex('#9f533a', 1, 'light-paint'), '#9f533a');
 });
 
 test('brickTone in bayLookFor: drawn brick only, never a spec, off by default', () => {

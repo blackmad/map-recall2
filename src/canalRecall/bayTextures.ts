@@ -63,10 +63,14 @@ export interface BayVariant {
   head?: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat';
   /** Lane C: a keystone at the crown of a stone arch head. */
   keystone?: boolean;
+  /** Lane C pass 2 (`?modernWindows=1`, look/modernWindows.ts): the frame's colour in place of the tone's literal. */
+  frameHex?: string;
+  /** Lane C pass 2: a light sill board under the window (post-1945 fronts). Absent: no sill, as before. */
+  sill?: 'board';
 }
 
 export const variantKey = (v: BayVariant, look: Look) =>
-  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}`;
+  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}`;
 
 /** Building-level choices, derived from a seed so every wall of a building agrees. */
 export function buildingStyle(seed: string, archetype: Archetype): Omit<BayVariant, 'kind'> & { shop: boolean } {
@@ -238,7 +242,9 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (shape === 'segmental') { segmentalPath(ctx,x-11,y-11,w+22,h+22,headRise+3); ctx.fill(); }
     else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
   }
-  const frameColour = v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2';
+  const frameColour = v.frameHex ?? (v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2');
+  // Lane C pass 2: a light sill board under the opening, its shadow on the wall below.
+  if (v.sill === 'board') { p.fill('ink', '#dcd8cf'); ctx.fillRect(x - 6, y + h, w + 12, 7); p.shade(() => { ctx.fillStyle = 'rgba(30,22,16,0.35)'; ctx.fillRect(x - 6, y + h + 7, w + 12, 4); }); }
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
   if (shape === 'segmental') segmentalPath(ctx,x,y,w,h,headRise);
   else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); }
@@ -281,7 +287,7 @@ export function canalGroundGeometry(v: Pick<BayVariant, 'windows' | 'groundAssem
 
 /** Shared modern/quiet entry layout; keep it clear of the adjacent window. */
 export function bayDoorGeometry(v: BayVariant) {
-  const quiet = v.trimDensity === 'restrained';
+  const quiet = v.trimDensity === 'restrained' && !v.head; // lane C: a c19 head preset keeps the full door
   if (v.door === 'portiek-pair') return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
   if(v.groundAssembly) { const row = canalGroundGeometry(v); return {x:BAY_PX*(row.doorAxis-row.width/2),width:BAY_PX*row.width,height:GROUND_PX*(row.head-row.sill),bottom:GROUND_PX*row.sill,fanlight:false}; }
   if(v.entranceAssembly === 'raised-plain')return {x:BAY_PX*.71,width:BAY_PX*.18,height:222,bottom:70,fanlight:false};
@@ -290,11 +296,11 @@ export function bayDoorGeometry(v: BayVariant) {
   return { x: BAY_PX * .14, width: quiet ? 98 : 118, height: quiet ? 214 : 226, bottom: 24, fanlight: !quiet };
 }
 export function bayDoorWindowGeometry(v: BayVariant, look: Look = 'photo') {
-  const quiet = v.trimDensity === 'restrained';
+  const quiet = v.trimDensity === 'restrained' && !v.head; // lane C: a c19 head preset keeps the full door
   if(v.groundAssembly) { const row=canalGroundGeometry(v); return {axis:row.axes[0],width:BAY_PX*row.width,y:GROUND_PX*(1-row.head),height:GROUND_PX*(row.head-row.sill)}; }
   if(v.entranceAssembly === 'raised-plain')return {axis:.335,width:BAY_PX*.205,y:78,height:166};
   if(v.entranceAssembly === 'raised-pilaster')return {axis:.68,width:BAY_PX*.205,y:78,height:166};
-  if (quiet) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
+  if (quiet || v.head) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
   const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
   return { axis: .64, ...g };
 }
@@ -733,7 +739,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       const d=bayDoorGeometry(v);
       for(let i=0;i<3;i++)ctx.fillRect(d.x-10,h-17*(i+1),d.width+20,3);
     } else if (v.kind === 'groundDoor') {
-      if (v.trimDensity === 'restrained') quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
+      if (v.trimDensity === 'restrained' && !v.head) quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
       const g = bayDoorWindowGeometry(v, p.look);
       windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
     }
@@ -749,7 +755,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
     } else layoutWindows(p, v, w, y, wh);
     if (v.archetype === 'c19') {
       // White stucco string course at the floor line and a sill band: the 19th-century street's horizontal lines.
-      p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' ? 4 : 12); if (v.trimDensity !== 'restrained') ctx.fillRect(0, y + wh + 4, w, 7);
+      p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12); if (v.trimDensity !== 'restrained' || v.head) ctx.fillRect(0, y + wh + 4, w, 7);
     } else if (v.archetype === 'canal' && v.kind !== 'attic' && !v.openingGroup) {
       // A pale cornice line under each canal-house floor, the white trim the streets show.
       p.fill('ink', p.stone); ctx.fillRect(0, h - 7, w, 7);
