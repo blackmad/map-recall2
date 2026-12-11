@@ -10338,5 +10338,57 @@
    "bytes": 10068,
    "triangles": 281
   }
+ },
+ "singel-184-208": {
+  "sourceHash": "1c05962e6e8cd012",
+  "buildVersion": 2,
+  "bytes": 72988,
+  "triangles": 3730,
+  "lod2": {
+   "sourceHash": "1c05962e6e8cd012",
+   "buildVersion": 6,
+   "bytes": 16316,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "oudezijds-achterburgwal-133-149": {
+  "sourceHash": "2cf45d42672636f9",
+  "buildVersion": 2,
+  "bytes": 82460,
+  "triangles": 4280,
+  "lod2": {
+   "sourceHash": "2cf45d42672636f9",
+   "buildVersion": 6,
+   "bytes": 14420,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "oudezijds-achterburgwal-151-155": {
+  "sourceHash": "ec82f7bf78b691ff",
+  "buildVersion": 2,
+  "bytes": 56648,
+  "triangles": 2555,
+  "lod2": {
+   "sourceHash": "ec82f7bf78b691ff",
+   "buildVersion": 6,
+   "bytes": 14236,
+   "triangles": 399,
+   "cap": 400
+  }
+ },
+ "driekoningenstraat-1-17": {
+  "sourceHash": "71c4948360ca57bc",
+  "buildVersion": 2,
+  "bytes": 72584,
+  "triangles": 3765,
+  "lod2": {
+   "sourceHash": "71c4948360ca57bc",
+   "buildVersion": 6,
+   "bytes": 13872,
+   "triangles": 295,
+   "cap": 300
+  }
  }
 }

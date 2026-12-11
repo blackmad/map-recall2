@@ -125,10 +125,11 @@ test('blade: board and bracket stay within BLADE.overStoreyM of the storey line;
 
 // David's note e285e8bf and round 1's judge: Holland & Barrett, Ferdinand Bolstraat 85 (pand 0363100012236698) is a dark
 // board in the panoramas but drew white (its table board came off a transparent logo).
-test('chain board: H&B, Vomar and Primera take their measured board; a matching or unmeasured chain is unchanged', () => {
+test('chain board: H&B and Primera take their measured board, Vomar carries it in its table; a matching or unmeasured chain is unchanged', () => {
   const hb = chainBoardFix('holland-and-barrett', RETAIL_CHAINS['holland-and-barrett'])!;
   assert.equal(hb.fascia, '#202220'); assert.equal(hb.letters, '#f4f4f0');
-  assert.equal(chainBoardFix('vomar', RETAIL_CHAINS.vomar)?.fascia, '#d9262e');
+  // 2026-12-10: Vomar's measured red now sits in its table board (chain-overrides.json), so no fix is needed and its logo shows.
+  assert.equal(RETAIL_CHAINS.vomar.fascia, '#d9262e'); assert.equal(chainBoardFix('vomar', RETAIL_CHAINS.vomar), undefined);
   assert.equal(chainBoardFix('primera', RETAIL_CHAINS.primera)?.fascia, '#1e3c96');
   assert.equal(chainBoardFix('domino-s', RETAIL_CHAINS['domino-s']), undefined, 'measured and already close');
   assert.equal(measuredBoard('subway'), undefined, 'letters on the wall: no board measured');

@@ -374,7 +374,12 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       zuivelhoeve: '#222224', 'henri-willig': '#1a241e', 'wok-to-walk': '#e82c78',
       'simon-levelt': '#3a2418', 'vlaamsch-broodhuis': '#6e1e26', 'amsterdam-cheese-company': '#f2ece0',
     }[id] || { febo: '#d62026', duck: '#f6c915', doner: '#b83220', ah: '#1c2026', kruidvat: '#d61f26', etos: '#f4f4f4', jumbo: '#f5b800', dirk: '#e30613', stach: '#f4f4f0', hema: '#e01e26', gallgall: '#1c1c1e', mcdonalds: '#4a3422', action: '#f6f8fa', bruna: '#d62026', vacant: '#46423c', chocolatier: '#3a2016', deli: '#28422c', recordShop: '#5c1e24', toyShop: '#c83228', petShop: '#1f4a44', hardware: '#f4c818', stationery: '#223048', tailor: '#243044', fitness: '#26282e', hotel: '#2e241e', cocktailBar: '#341c3c', dentalClinic: '#e8f2f0', veterinary: '#2c5444' }[active.template];
-    const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'jumbo', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'new-york-pizza', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'blokker', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'salsa-shop', 'simon-meijssen', 'grapedistrict', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'anne-and-max', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'wok-to-walk', 'simon-levelt', 'vlaamsch-broodhuis', 'amsterdam-cheese-company']);
+    // Chains that letter plain text instead of their drawn logo. Lane shopfront-cards-20261210 checked each drawn logo
+    // against a city panorama and gave nine back their own (Simon Meijssen's tile frieze, grapedistrict, Wok to Walk,
+    // Blokker, New York Pizza, Anne&Max, Salsa Shop, Simon Lévelt, Vlaamsch Broodhuys): the plain text stays only where
+    // the photo is closer to it (Zeeman's yellow board, Vomar's red, Kwantum's orange box), the logo is a thin strip or a
+    // square badge, or there was no photo to judge by.
+    const preferCrispText = new Set(['het-zwarte-fietsenplan', 'wakuli', 'febo', 'keurslager', 'duck', 'beter-bed', 'vacant', 'dirk', 'jumbo', 'mcdonalds', 'ah', 'albert-heijn', 'zeeman', 'vomar', 'lidl', 'primera', 'cigo', 'bruna', 'ijscuypje', 'de-pizzabakkers', 'cafecito', 'service-apotheek', 'bbrood', 'praxis', 'spar-city', 'aldi', 'pizza-beppe', 'starbucks', 'joe-and-the-juice', 'the-breakfast-club', 'loetje', 'vanharen', 'leen-bakker', 'jysk', 'odido', 'rituals', 'episode', 'burger-king', 'kinki', 'kwantum', 'zuivelhoeve', 'henri-willig', 'amsterdam-cheese-company']);
 
     const genFascias = ['#1e3828', '#222836', '#5e2028', '#f2ece0', '#3a2c24', '#8c3c24', '#263848', '#2a2a2c'];
     const isGenericVar = active.kind !== 'chain' && !brandHex && variant > 0;
@@ -487,7 +492,13 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         }
         const avgLum = visN ? visSum / visN : 128;
         let finalHex = fasciaHex;
-        const bgC = corners.length >= 2 ? corners[0] : null;
+        let bgC = corners.length >= 2 ? corners[0] : null;
+        // The logo pack sets each logo on its chain's fascia colour, but a letter that runs into a corner (Blokker's b,
+        // Wok to Walk's W) made the top-left pixel the "background" and repainted the whole board in the ink colour.
+        // When the corners disagree, the chain's own fascia colour (the game's) is the background.
+        const cornerDiff = (a, c) => Math.abs(a[0] - c[0]) + Math.abs(a[1] - c[1]) + Math.abs(a[2] - c[2]);
+        const chainFascia = active.kind === 'chain' ? window.CanalRecallThreeBuildings?.lookupRetailChainLook?.(active.id)?.fascia : null;
+        if (bgC && chainFascia && corners.some(c => cornerDiff(c, bgC) > 36)) bgC = [...hexRgb(chainFascia), 255];
         if (bgC) {
           // ALWAYS full-bleed an opaque logo's background colour edge-to-edge across the entire fascia!
           finalHex = '#' + [bgC[0], bgC[1], bgC[2]].map(v => v.toString(16).padStart(2, '0')).join('');
@@ -511,6 +522,15 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
           }
         }
         let csx = sx, csy = sy, csw = sw, csh = sh;
+        // A board drawn whole after the city panorama (Simon Meijssen's green tile frieze with its diamond bands) is the
+        // sign itself, not a mark on a board: it fills the fascia edge to edge, stretched at most a quarter.
+        const boardAspect = cw / ch, logoAspect = sw / Math.max(1, sh);
+        if (/\/panorama\//.test(active.logoSource || '') && logoAspect / boardAspect > 0.75 && logoAspect / boardAspect < 1.33) {
+          fctx.drawImage(limg, sx, sy, sw, sh, 0, 0, cw, ch);
+          fasciaTex.needsUpdate = true;
+          onRedraw?.(finalHex);
+          return;
+        }
         if (maxX > minX + 2 && maxY > minY + 2) {
           const padX = 1.5, padY = 1.5;
           const x0 = Math.max(0, minX - padX) / 96, y0 = Math.max(0, minY - padY) / 48;
@@ -548,6 +568,32 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     });
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  /** Glazed-tile pilaster (Amsterdam School bakery fronts, Simon Meijssen): a column of glazed tiles in the glaze colour,
+   *  a stack of relief tiles down its middle, and two inset panels of the inset tile colour. */
+  function makeTiledPierTex(THREE, t) {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = t.glaze; g.fillRect(0, 0, 64, 512);
+    const insets = [[150, 240], [330, 420]];
+    for (const [y0, y1] of insets) {
+      g.fillStyle = t.inset; g.fillRect(8, y0, 48, y1 - y0);
+      g.fillStyle = 'rgba(255,255,255,0.10)';
+      for (let y = y0; y < y1; y += 12) g.fillRect(8, y, 48, 2);
+    }
+    for (let y = 8; y < 512; y += 26) {
+      if (insets.some(([y0, y1]) => y + 22 > y0 && y < y1)) continue;
+      g.fillStyle = t.relief; g.fillRect(16, y, 32, 22);
+      g.fillStyle = t.glaze;
+      g.beginPath(); g.moveTo(32, y + 3); g.lineTo(45, y + 11); g.lineTo(32, y + 19); g.lineTo(19, y + 11); g.closePath(); g.fill();
+    }
+    g.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let y = 0; y < 512; y += 26) g.fillRect(0, y, 64, 2);
+    g.fillRect(0, 0, 3, 512); g.fillRect(61, 0, 3, 512);
+    g.fillStyle = 'rgba(255,240,200,0.18)'; g.fillRect(4, 0, 4, 512);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
   }
 
@@ -1084,7 +1130,9 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'bruna') return { wall: 0xf6f4f0, wainscot: 0xd62026, floor: 0xc4b094, floorStyle: 'wood', light: 0xfff6e4, intensity: 3.0, frame: 0x262628, blade: { hex: 0xd62026, glyph: 'bruna' } };
     if (arch === 'ijscuypje') return { wall: 0xf6efe6, wainscot: 0x9ec4d0, floor: 0xd6cfc2, floorStyle: 'tile', light: 0xfff4dc, intensity: 3.0, frame: 0xf2ece2, awning: ['#1c4ea0', '#ffffff'], blade: { hex: 0x1c4ea0, glyph: 'cone' } };
     if (arch === 'benu') return { wall: 0xf2f6f2, wainscot: 0x6ab438, floor: 0xc8d0cc, floorStyle: 'tile', light: 0xf6fff6, intensity: 3.0, frame: 0xf0f2f0, blade: { hex: 0x5cb832, glyph: 'cross' } };
-    if (arch === 'nyp') return { wall: 0xf2ece0, wainscot: 0x1e5c38, floor: 0x7c6854, floorStyle: 'tile', light: 0xffe4a4, intensity: 3.0, frame: 0x1e5c38, awning: ['#1e5c38', '#d62828'], blade: { hex: 0x1e5c38, glyph: 'nyp' } };
+    // New York Pizza (panorama recording_2025-06-30_05-16-46_01310, and the game's own front): a navy board over
+    // plain timber-framed glass, no striped awning.
+    if (arch === 'nyp') return { wall: 0xf2ece0, wainscot: 0x1e5c38, floor: 0x7c6854, floorStyle: 'tile', light: 0xffe4a4, intensity: 3.0, frame: 0x8a6a3c, blade: { hex: 0x1c2533, glyph: 'nyp' } };
     if (arch === 'dominos') return { wall: 0xf2f4f6, wainscot: 0x006491, floor: 0x8c9096, floorStyle: 'tile', light: 0xf6faff, intensity: 3.0, frame: 0x1e2226, blade: { hex: 0x006491, glyph: 'domino' } };
     if (arch === 'pizzabakkers') return { wall: 0xf0e8dc, wainscot: 0x4a4642, floor: 0x7c5c42, floorStyle: 'wood', light: 0xffd890, intensity: 2.9, frame: 0xf2f0ea, awning: ['#464a4e', '#404448'], blade: { hex: 0x3a3e42, glyph: 'pizza' } };
     // Batch 3 photo-calibrated Amsterdam chains:
@@ -1102,7 +1150,10 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     if (arch === 'breakfastClub') return { wall: 0xf2ece0, wainscot: 0x3c444c, floor: 0x8a6c4e, floorStyle: 'wood', light: 0xffe4a8, intensity: 3.0, frame: 0xf0eee8, awning: ['#3c4044', '#363a3e'], blade: { hex: 0x36383c, glyph: 'bc' } };
     if (arch === 'loetje') return { wall: 0x5c3e2c, wainscot: 0x2c1c14, floor: 0x4c3424, floorStyle: 'wood', light: 0xffce80, intensity: 2.9, frame: 0x242220, awning: ['#3a3836', '#343230'], blade: { hex: 0x242220, glyph: 'loetje' } };
     if (arch === 'salsaShop') return { wall: 0x2a2426, wainscot: 0xe04838, floor: 0x524844, floorStyle: 'tile', light: 0xffd290, intensity: 3.0, frame: 0xe04838, blade: { hex: 0xe04838, glyph: 'salsa' } };
-    if (arch === 'simonMeijssen') return { wall: 0xf0e4cc, wainscot: 0x1f3828, floor: 0x7c5c3e, floorStyle: 'wood', light: 0xffdc90, intensity: 3.0, frame: 0x1f3828, awning: ['#1c1c1e', '#18181a'], blade: { hex: 0x1f3828, glyph: 'sm' } };
+    // Simon Meijssen (panorama recording_2025-07-30_08-35-53_00865): amber glazed-tile pilasters with relief panels and
+    // green tile insets, solid brown awnings lettered in gold; the chain data (chain-overrides.json) carries the same
+    // frame and awning, this is the fallback when the buildings bundle predates lookupRetailChainLook.
+    if (arch === 'simonMeijssen') return { wall: 0xf0e4cc, wainscot: 0x1f3828, floor: 0x7c5c3e, floorStyle: 'wood', light: 0xffdc90, intensity: 3.0, frame: 0xb5792c, awning: ['#6b4636', '#6b4636'], awningSolid: true, valanceInk: '#d2ab55', valanceTag: 'BROODBAKKER SINDS 1910', tiledPiers: { glaze: '#b5792c', relief: '#8a5a22', inset: '#1f4b31' }, blade: { hex: 0x1f3828, glyph: 'sm' } };
     if (arch === 'grapedistrict') return { wall: 0xe8dfd0, wainscot: 0x3c463c, floor: 0x6e5238, floorStyle: 'wood', light: 0xffe0a0, intensity: 2.9, frame: 0x3c463c, awning: ['#4c564c', '#465046'], blade: { hex: 0x3c463c, glyph: 'grape' } };
     if (arch === 'vanharen') return { wall: 0xf6f4f0, wainscot: 0xf06418, floor: 0xc8c0b4, floorStyle: 'tile', light: 0xfff8e4, intensity: 3.0, frame: 0x242628, blade: { hex: 0xf06418, glyph: 'vh' } };
     if (arch === 'leenBakker') return { wall: 0xf2eee8, wainscot: 0xd81878, floor: 0x9c8264, floorStyle: 'wood', light: 0xfff4dc, intensity: 3.0, frame: 0x262428, blade: { hex: 0xd81878, glyph: 'lb' } };
@@ -4206,7 +4257,15 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     });
 
     const arch = archetypeFor(active.template, active.id);
-    const theme = roomThemeFor(arch, variant);
+    // The chain's own pui frame and awning, as the game draws them (chain-overrides.json via the buildings bundle), over
+    // the card's per-archetype room theme. Only chains that state them change; every other card is as before.
+    const chainLook = active.kind === 'chain' ? window.CanalRecallThreeBuildings?.lookupRetailChainLook?.(active.id) : null;
+    const baseTheme = roomThemeFor(arch, variant);
+    const theme = chainLook && (chainLook.frame || chainLook.awning) ? {
+      ...baseTheme,
+      ...(chainLook.frame ? { frame: parseInt(chainLook.frame.slice(1), 16) } : {}),
+      ...(chainLook.awning ? { awning: [chainLook.awning, chainLook.awning], awningSolid: true, valanceInk: chainLook.letters } : {}),
+    } : baseTheme;
     const isGenArch = active.kind !== 'chain' && shape === 'pui' && arch !== 'vacant' && arch !== 'redLight';
     const gen = isGenArch ? {
       wallKind: variant % 4,
@@ -4326,9 +4385,10 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     // Projecting architectural end piers (stop cleanly at arch springing line on Round/Segmental Arch — never ears sticking into brick!)
     const archSp = shape === 'round' ? 1.8 : 2.25;
     const pierH = isArched ? archSp : 3.15;
-    const pierL = new THREE.Mesh(new THREE.BoxGeometry(0.24, pierH, 0.16), frameMat);
+    const pierMat = theme.tiledPiers ? new THREE.MeshLambertMaterial({ map: makeTiledPierTex(THREE, theme.tiledPiers) }) : frameMat;
+    const pierL = new THREE.Mesh(new THREE.BoxGeometry(0.24, pierH, 0.16), pierMat);
     pierL.position.set(-span / 2 + 0.12, pierH / 2, 0.06); group.add(pierL);
-    const pierR = new THREE.Mesh(new THREE.BoxGeometry(0.24, pierH, 0.16), frameMat);
+    const pierR = new THREE.Mesh(new THREE.BoxGeometry(0.24, pierH, 0.16), pierMat);
     pierR.position.set(span / 2 - 0.12, pierH / 2, 0.06); group.add(pierR);
     if (isArched) {
       // Real 3D extruded arched timber/stone frame + horizontal transom bar at the springing line!
@@ -4358,7 +4418,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       sill.position.set(0, 0.02, 0.04); group.add(sill);
     } else {
       for (const [wx0, wx1] of winSpans) {
-        const riser = new THREE.Mesh(new THREE.BoxGeometry(wx1 - wx0, z0, 0.12), frameMat);
+        const riser = new THREE.Mesh(new THREE.BoxGeometry(wx1 - wx0, z0, 0.12), theme.tiledPiers ? new THREE.MeshLambertMaterial({ color: theme.tiledPiers.inset }) : frameMat);
         riser.position.set((wx0 + wx1) / 2, z0 / 2, 0.04); group.add(riser);
         if (gen.archMode === 3) {
           // Recessed heritage timber dado panel moulding
@@ -4375,20 +4435,47 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       const dTop = isArched ? archSp : z1;
       const dRecess = (!isArched && gen.archMode === 3) ? -0.28 : -0.1;
       for (const jx of ((!isArched && gen.archMode === 1) ? [doorX0, doorX1] : (!isArched && gen.archMode === 2) ? [doorX1] : [doorX0])) {
-        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.08, dTop, (!isArched && gen.archMode === 3) ? 0.34 : 0.14), doorFrameMat);
+        // A tiled front keeps a glazed pilaster beside the door (Simon Meijssen), not a thin jamb.
+        const jamb = theme.tiledPiers ? new THREE.Mesh(new THREE.BoxGeometry(0.2, dTop, 0.12), pierMat) : new THREE.Mesh(new THREE.BoxGeometry(0.08, dTop, (!isArched && gen.archMode === 3) ? 0.34 : 0.14), doorFrameMat);
         jamb.position.set(jx, dTop / 2, (!isArched && gen.archMode === 3) ? -0.05 : 0.05); group.add(jamb);
       }
       const step = new THREE.Mesh(new THREE.BoxGeometry(doorW, 0.08, (!isArched && gen.archMode === 3) ? 0.44 : 0.28), new THREE.MeshLambertMaterial({ color: 0x62605c }));
       step.position.set(dx, 0.04, (!isArched && gen.archMode === 3) ? -0.04 : 0.04); group.add(step);
-      const doorLow = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, 0.82, 0.07), doorFrameMat);
-      doorLow.position.set(dx, 0.45, dRecess); group.add(doorLow);
-      if (dTop > 2.15) {
+      if (theme.tiledPiers) {
+        // Simon Meijssen's door: dark timber, glazed nearly to the floor, under a round-arched timber head, between
+        // the amber pilasters (panorama recording_2025-07-30_08-35-53_00865).
+        const timber = new THREE.MeshLambertMaterial({ color: 0x2e2018 });
+        const lw = doorW - 0.12, R = lw / 2, x0 = doorX0 + 0.1, cx = x0 + lw / 2;
+        const kick = new THREE.Mesh(new THREE.BoxGeometry(lw, 0.36, 0.07), timber); kick.position.set(cx, 0.26, dRecess); group.add(kick);
+        for (const sx of [x0 + 0.035, x0 + lw - 0.035]) {
+          const stile = new THREE.Mesh(new THREE.BoxGeometry(0.07, dTop - 0.08, 0.08), timber); stile.position.set(sx, 0.08 + (dTop - 0.08) / 2, dRecess); group.add(stile);
+        }
+        const head = new THREE.Shape();
+        head.moveTo(-R, 0); head.lineTo(-R, R + 0.06); head.lineTo(R, R + 0.06); head.lineTo(R, 0);
+        for (let i = 1; i < 24; i++) { const a = (i / 24) * Math.PI; head.lineTo(Math.cos(a) * (R - 0.05), Math.sin(a) * (R - 0.05)); }
+        head.closePath();
+        const headMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(head, { depth: 0.08, bevelEnabled: false }), timber);
+        // The head sits below the awning's valance (2.24 m) so the arch reads; timber fills above it to the pui head.
+        const headTop = Math.min(dTop, 2.2);
+        headMesh.position.set(cx, headTop - R - 0.06, dRecess - 0.04); group.add(headMesh);
+        if (dTop > headTop + 0.01) {
+          const over = new THREE.Mesh(new THREE.BoxGeometry(lw, dTop - headTop, 0.08), timber);
+          over.position.set(cx, headTop + (dTop - headTop) / 2, dRecess); group.add(over);
+        }
+        const lglass = new THREE.Mesh(new THREE.PlaneGeometry(lw - 0.14, dTop - 0.44), glassMat);
+        lglass.position.set(cx, 0.44 + (dTop - 0.44) / 2, dRecess - 0.005); group.add(lglass);
+      }
+      const doorLow = theme.tiledPiers ? null : new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, 0.82, 0.07), doorFrameMat);
+      if (doorLow) { doorLow.position.set(dx, 0.45, dRecess); group.add(doorLow); }
+      if (dTop > 2.15 && !theme.tiledPiers) {
         const doorTransom = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, 0.07, 0.08), doorFrameMat);
         doorTransom.position.set(dx, 2.18, dRecess); group.add(doorTransom);
       }
       const dGlassH = Math.max(0.75, dTop - 0.94);
-      const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(doorW - 0.16, dGlassH), glassMat);
-      doorGlass.position.set(dx, 0.88 + dGlassH / 2, dRecess + 0.01); group.add(doorGlass);
+      if (!theme.tiledPiers) {
+        const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(doorW - 0.16, dGlassH), glassMat);
+        doorGlass.position.set(dx, 0.88 + dGlassH / 2, dRecess + 0.01); group.add(doorGlass);
+      }
       const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.24, 8), new THREE.MeshLambertMaterial({ color: 0xd8b048 }));
       handle.position.set(doorX0 + 0.14, 1.04, dRecess + 0.06); group.add(handle);
       if (arch !== 'vacant' && arch !== 'redLight') {
@@ -4408,7 +4495,7 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         const mulCount = (!isArched && gen.archMode === 2) ? 2 : (!isArched && gen.archMode === 1) ? 0 : 1;
         const mh = dTop - z0;
         for (let mi = 1; mi <= mulCount; mi++) {
-          const mul = new THREE.Mesh(new THREE.BoxGeometry(0.06, mh, 0.09), frameMat);
+          const mul = theme.tiledPiers ? new THREE.Mesh(new THREE.BoxGeometry(0.2, mh, 0.12), pierMat) : new THREE.Mesh(new THREE.BoxGeometry(0.06, mh, 0.09), frameMat);
           mul.position.set(wx0 + (ww * mi) / (mulCount + 1), z0 + mh / 2, 0.05); group.add(mul);
         }
         if (!isArched && (gen.archMode === 1 || gen.archMode === 2 || arch === 'brownBar')) {
@@ -4445,11 +4532,33 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       } else {
         for (let i = 0; i < 16; i++) { ag.fillStyle = theme.awning[i % 2]; ag.fillRect(i * 16, 0, 16, 64); }
       }
+      if (theme.awningSolid) { ag.fillStyle = theme.awning[0]; ag.fillRect(0, 0, 256, 64); }
       const aTex = new THREE.CanvasTexture(ac); aTex.colorSpace = THREE.SRGBColorSpace;
       const aMat = new THREE.MeshLambertMaterial({ map: aTex, side: THREE.DoubleSide });
       const awning = new THREE.Mesh(new THREE.PlaneGeometry(span - 0.24, 0.72), aMat);
       awning.position.set(0, 2.54, 0.42); awning.rotation.x = -Math.PI / 2 + 0.42; group.add(awning);
-      const valance = new THREE.Mesh(new THREE.PlaneGeometry(span - 0.24, 0.16), aMat);
+      let valanceMat = aMat;
+      if (theme.valanceInk) {
+        // A chain's own awning carries its name on the valance in its letter colour (Simon Meijssen: gold capitals on
+        // brown, with "BROODBAKKER SINDS 1910" small at the left end).
+        const vw = 1024, vh = Math.round(1024 * 0.16 / Math.max(0.5, span - 0.24));
+        const vc = document.createElement('canvas'); vc.width = vw; vc.height = vh;
+        const vg = vc.getContext('2d');
+        vg.fillStyle = theme.awning[0]; vg.fillRect(0, 0, vw, vh);
+        vg.fillStyle = theme.valanceInk; vg.textBaseline = 'middle';
+        const word = String(active.name || '').toUpperCase();
+        vg.font = `500 ${Math.round(vh * 0.62)}px Futura, "Century Gothic", "Avenir Next", system-ui, sans-serif`;
+        if ('letterSpacing' in vg) vg.letterSpacing = `${Math.round(vh * 0.06)}px`;
+        vg.textAlign = theme.valanceTag ? 'right' : 'center';
+        vg.fillText(word, theme.valanceTag ? vw * 0.94 : vw / 2, vh * 0.54);
+        if (theme.valanceTag) {
+          vg.font = `500 ${Math.round(vh * 0.34)}px Futura, "Century Gothic", "Avenir Next", system-ui, sans-serif`;
+          vg.textAlign = 'left'; vg.fillText(theme.valanceTag, vw * 0.05, vh * 0.56);
+        }
+        const vTex = new THREE.CanvasTexture(vc); vTex.colorSpace = THREE.SRGBColorSpace; vTex.anisotropy = 4;
+        valanceMat = new THREE.MeshLambertMaterial({ map: vTex, side: THREE.DoubleSide });
+      }
+      const valance = new THREE.Mesh(new THREE.PlaneGeometry(span - 0.24, 0.16), valanceMat);
       valance.position.set(0, 2.32, 0.73); group.add(valance);
     }
 

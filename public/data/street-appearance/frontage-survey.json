@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "9b954145c0cb627cae5ba4375d75386cb05ed8c3ce2ac74a14bafe0136317e0d"
+      "sha256": "484cf8ff7d4d2f5c9a49ed34845b95b42d2e200db41707ec960706f72ec13a99"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
@@ -86,7 +86,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingsBrowser.ts",
-      "sha256": "8649a67ef25c1cb937ef01863e9a90bd9ff29f005fe8bd12003b06d6fd3ab140"
+      "sha256": "ddc179f527f62bfa16037fe22c96c52225d775b856492acf7ecc15de0522b628"
     },
     {
       "file": "src/canalRecall/streetCrown.ts",
@@ -140,7 +140,7 @@
   "streetFrontPathsSha256": "8bc67d18dfd30b51e795bb7973589ca8c63d43565c9913d41723e03ec8bd7078",
   "streetSegments": 153,
   "neighborHaloM": 25,
-  "features": 353,
+  "features": 351,
   "exposedRuns": 34,
   "assignments": 33,
   "profiles": [

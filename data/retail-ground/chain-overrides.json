@@ -47,7 +47,8 @@
   "letters": "#ffffff"
  },
  "zeeman": {
-  "fascia": "#ffffff"
+  "fascia": "#f4c818",
+  "letters": "#1246a8"
  },
  "domino-s": {
   "fascia": "#25282b",
@@ -76,7 +77,9 @@
   "letters": "#ffffff"
  },
  "vomar": {
-  "fascia": "#ffffff"
+  "fascia": "#d9262e",
+  "letters": "#ffffff",
+  "logoInk": "#ffffff"
  },
  "geldmaat": {
   "fascia": "#ffd200"
@@ -236,5 +239,14 @@
  "pets-place": {
   "fascia": "#e2001a",
   "letters": "#ffffff"
+ },
+ "kwantum": {
+  "fascia": "#e86418",
+  "letters": "#ffffff",
+  "logoInk": "#ffffff"
+ },
+ "praxis": {
+  "fascia": "#3a3e42",
+  "letters": "#f4c818"
  }
 }

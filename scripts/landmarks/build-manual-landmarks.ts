@@ -42,6 +42,8 @@ import {buildPrinsHendrikkade171175} from './prins-hendrikkade-171-175-builder';
 import {buildPrinsHendrikkade162170} from './prins-hendrikkade-162-170-builder';
 import {buildBrouwersgracht158160} from './brouwersgracht-158-160-builder';
 import {buildBrouwersgracht122134} from './brouwersgracht-122-134-builder';
+import {buildSingel184208} from './singel-184-208-builder';
+import {buildOudezijdsAchterburgwal133149} from './oudezijds-achterburgwal-133-149-builder';
 import {buildKortePrinsengracht97101} from './korte-prinsengracht-97-101-builder';
 import {buildPrinsHendrikkade176} from './prins-hendrikkade-176-builder';
 import {buildPrinsHendrikkade159161} from './prins-hendrikkade-159-161-builder';
@@ -55,7 +57,9 @@ import {buildKloveniersburgwal117143} from './kloveniersburgwal-117-143-builder'
 import {buildGeldersekade216} from './geldersekade-2-16-builder';
 import {buildSpiegelgracht620} from './spiegelgracht-6-20-builder';
 import {buildSingel2034} from './singel-20-34-builder';
+import {buildDriekoningenstraat117} from './driekoningenstraat-1-17-builder';
 import {buildOudezijdsAchterburgwal7482} from './oudezijds-achterburgwal-74-82-builder';
+import {buildOudezijdsAchterburgwal151155} from './oudezijds-achterburgwal-151-155-builder';
 import {buildKeizersgracht208216} from './keizersgracht-208-216-builder';
 import {buildKeizersgracht557565} from './keizersgracht-557-565-builder';
 import {buildBrouwersgracht4856} from './brouwersgracht-48-56-builder';
@@ -1695,6 +1699,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='prins-hendrikkade-162-170')buildPrinsHendrikkade162170(w,d,helpers);
     else if(id==='brouwersgracht-158-160')buildBrouwersgracht158160(w,d,helpers);
     else if(id==='brouwersgracht-122-134')buildBrouwersgracht122134(w,d,helpers);
+    else if(id==='singel-184-208')buildSingel184208(w,d,helpers);
+    else if(id==='oudezijds-achterburgwal-133-149')buildOudezijdsAchterburgwal133149(w,d,helpers);
     else if(id==='korte-prinsengracht-97-101')buildKortePrinsengracht97101(w,d,helpers);
     else if(id==='prins-hendrikkade-176')buildPrinsHendrikkade176(w,d,helpers);
     else if(id==='prins-hendrikkade-159-161')buildPrinsHendrikkade159161(w,d,helpers);
@@ -1708,7 +1714,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='geldersekade-2-16')buildGeldersekade216(w,d,helpers);
     else if(id==='spiegelgracht-6-20')buildSpiegelgracht620(w,d,helpers);
     else if(id==='singel-20-34')buildSingel2034(w,d,helpers);
+    else if(id==='driekoningenstraat-1-17')buildDriekoningenstraat117(w,d,helpers);
     else if(id==='oudezijds-achterburgwal-74-82')buildOudezijdsAchterburgwal7482(w,d,helpers);
+    else if(id==='oudezijds-achterburgwal-151-155')buildOudezijdsAchterburgwal151155(w,d,helpers);
     else if(id==='keizersgracht-208-216')buildKeizersgracht208216(w,d,helpers);
     else if(id==='keizersgracht-557-565')buildKeizersgracht557565(w,d,helpers);
     else if(id==='brouwersgracht-48-56')buildBrouwersgracht4856(w,d,helpers);
