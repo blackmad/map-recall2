@@ -3,6 +3,7 @@ import {addShell, type Surface} from './worship-shell';
 import {roofHeightAt, type Frame} from './nearbar-kit';
 import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
+import {cutGable, type GableOpening} from './shell-gable-fit';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -19,7 +20,12 @@ export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
   head?: PointedHead;
   /** The opening runs on across a wall piece's end (a recess or portiek on a party line, lane gap-fronts3-20261208): no 8 cm
    * margin at the piece ends, each piece cuts its part to the end. A pointed `head` implies it. Absent: as before. */
-  across?: boolean};
+  across?: boolean;
+  /** The opening runs on up through the wall's top into a gable solid standing on it (a bell or neck gable's window across its
+   * foot, lane mon-gable-cut-20261211): the wall's part is cut open at the top up to the wall's top, the frame is drawn to y[1],
+   * and the gable carries the rest of the cut (`gableWall` openings, the same s, w and y). Absent: an opening past the
+   * wall's top is dropped as before. */
+  gable?: boolean};
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
  * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
 export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col;
@@ -200,7 +206,7 @@ function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): 
 }
 function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts) {
   const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
-  if (win.y[0] < F.y0 + 0.05 - 1e-6 || win.y[1] > F.y1 - 0.05 + 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
+  if (win.y[0] < F.y0 + 0.05 - 1e-6 || (!win.gable && win.y[1] > F.y1 - 0.05 + 1e-6) || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
   // the first opening listed wins where two would touch
   if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
   const o: OpenOpts = {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o};
@@ -481,11 +487,44 @@ function clipAbove(ring: number[][], y: number): number[][] {
   return out;
 }
 
+/**
+ * A stepped wall's shell part above its rebuilt rectangle (`ring`, foot at `w.yt`), notched where `gable` openings of its
+ * front run on up through the rectangle's top (lane mon-gable-cut-20261211): the shell gable-end triangle behind a bell or
+ * neck gable is cut with the gable solid and the wall below, one opening. The notch points lie on the ring's foot edge and
+ * its plane; the ring is unchanged when no gable opening reaches it.
+ */
+export function notchShellRing(ring: number[][], w: WallInfo, own: {F: Front; s0: number} | null | undefined): number[][] {
+  const wins = (own?.F.segs ?? []).flatMap(g => g.wins).filter(x => x.gable && x.y[1] > w.yt + 0.01 && x.y[0] < w.yt);
+  if (!wins.length || !own) return ring;
+  const T0 = w.f.origin, tg = w.f.tangent;
+  const tOf = (p: number[]) => (p[0] - T0[0]) * tg[0] + (p[2] - T0[1]) * tg[1];
+  const flat = ring.map((p): P2 => [tOf(p), p[1]]), back = new Map(flat.map((q, k) => [q, ring[k]]));
+  const ops: GableOpening[] = wins.map(x => ({s: x.s - own.s0, w: x.w, y: x.y}));
+  const cut = cutGable(flat, ops).outline;
+  if (cut.length === flat.length) return ring;
+  const foot = Math.min(...flat.map(q => q[1]));
+  // a new point: on the foot edge whose t span holds it, at its own height
+  const edges = flat.map((a, k) => [a, flat[(k + 1) % flat.length]]).filter(([a, c]) => Math.abs(a[1] - foot) < 1e-6 && Math.abs(c[1] - foot) < 1e-6);
+  return cut.map(q => {
+    const known = back.get(q);
+    if (known) return known;
+    const [a, c] = edges.find(([a, c]) => Math.min(a[0], c[0]) - 1e-6 <= q[0] && q[0] <= Math.max(a[0], c[0]) + 1e-6) ?? edges[0];
+    const A = back.get(a)!, C = back.get(c)!, k = (q[0] - a[0]) / (c[0] - a[0] || 1);
+    return [A[0] + (C[0] - A[0]) * k, q[1], A[2] + (C[2] - A[2]) * k];
+  });
+}
+
 export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   const {fronts} = o;
   const raw = o.src.surfaces.map((s, i) => (s.type === 'WallSurface' ? wallInfo(o.src, s, i) : null));
-  // stepped walls: the shell keeps only the ring above the lowest top; the rectangle below is rebuilt
-  const surfaces = o.src.surfaces.map((s, i) => { const w = raw[i]; return w?.stepTop !== undefined ? {...s, rings: [clipAbove(s.rings[0], w.stepTop)]} : s; });
+  // stepped walls: the shell keeps only the ring above the lowest top; the rectangle below is rebuilt (and, under a gable
+  // opening running on through its top, notched: notchShellRing)
+  const surfaces = o.src.surfaces.map((s, i) => {
+    const w = raw[i];
+    if (w?.stepTop === undefined) return s;
+    const up = clipAbove(s.rings[0], w.stepTop), stepped = {...w, yt: w.stepTop};
+    return {...s, rings: [notchShellRing(up, stepped, frontOf(fronts, stepped))]};
+  });
   const src: Src = {...o.src, surfaces};
   const infos = raw.map(w => (w?.stepTop !== undefined ? {...w, yt: w.stepTop, rect: true, stepped: true} : w));
   const rebuilt = new Set(infos.filter((w): w is WallInfo => !!w && w.rect && w.len > 0.3).map(w => w.i));

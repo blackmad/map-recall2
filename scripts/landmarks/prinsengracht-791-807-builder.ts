@@ -4,7 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
-import {bellCrestOutline, gableWall} from './shell-gable-fit';
+import {bellCrestOutline, gableWall, type GableOpening} from './shell-gable-fit';
 import source from './prinsengracht-791-807-footprints.json';
 
 /**
@@ -38,7 +38,8 @@ import source from './prinsengracht-791-807-footprints.json';
  *  - 60 (rm 5530: "klokgevel (XVII B)"): two pairs of windows, the bell with its window.
  * One roof per house (houseShells): saddles running back from the bell and neck tops, saddles behind the cornices, 805's
  * mansard (mansardPerPand). 801's BAG outline carries its stoop 1.3 m before the front: the shell is drawn from the front
- * line and the stoop as a step block.
+ * line (houseShells `jog`) and the stoop as a step block. 791's bell stands on its true foot (the eaves, H(11.6)); its window
+ * crosses the foot as one opening through the wall, the shell gable-end and the bell solid (Win `gable`, gableWall openings).
  * Not drawn: the rollagen along the bell outlines, carving on the cornices, dormers and consoles (plain blocks), shop
  * lettering, awnings, signs and the clock, stoop railings.
  */
@@ -85,8 +86,9 @@ function faceWindow(b: BuildingTools, F: FR, s: number, y0: number, w: number, h
   slab(b, F.f, s, y0 + 0.08, w, h, 0.1, C.dark, out);
 }
 /** a bell top in front of the across saddle: its outline solid 5 cm proud of the wall, rising from `foot` */
-function bell(b: BuildingTools, F: FR, L: number, axis: number, neckHalf: number, foot: number, shoulder: number, crownTop: number, col: Col) {
-  gableWall(b, F.f, bellCrestOutline({axis, half: Math.min(axis, L - axis) - 0.05, neckHalf, footY: foot, shoulderY: shoulder, neckTopY: crownTop - neckHalf}), 0.35, col, 0.05);
+function bell(b: BuildingTools, F: FR, L: number, axis: number, neckHalf: number, foot: number, shoulder: number, crownTop: number, col: Col,
+  openings?: GableOpening[]) {
+  gableWall(b, F.f, bellCrestOutline({axis, half: Math.min(axis, L - axis) - 0.05, neckHalf, footY: foot, shoulderY: shoulder, neckTopY: crownTop - neckHalf}), 0.35, col, 0.05, openings);
 }
 /** a white shop front: piers between the openings, the fascia over them */
 function shopFront(b: BuildingTools, F: FR, piers: [number, number][], top: number, fascia: Col = C.white) {
@@ -119,17 +121,16 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   const L62 = line([40.91, 1.24], [42.85, -2.25]);
   const L60 = line([42.85, -2.25], [44.69, -5.56]);
   const prins = {a: L791.A, n: L791.N}, ns = {a: L68.A, n: L68.N};
-  // 801's BAG outline takes in its stoop, 1.3 m before the front: the shell runs along the front line
-  const off = (p: number[]) => (p[0] - L801.A[0]) * L801.N[0] + (p[1] - L801.A[1]) * L801.N[1];
-  const rings = raw0.nativeRings.map((r, i) => (i === 4 ? r.filter(p => off(p) < 0.3) : r));
+  const rings = raw0.nativeRings;
 
   const shells = houseShells(feet, raw0.surfacePand, rings, prins, {
-    0: {depth: 12, eaves: 9.3, ridge: 12.6, across: true, rear: 9.5},
+    0: {depth: 12, eaves: H(11.6), ridge: 12.6, across: true, rear: 9.5},
     1: {depth: 12, eaves: H(11.9), ridge: 12.0, run: 2.5, rear: 9.5},
     // 795 under its cornice; 797, the pand's south-east 3.6 m, a storey lower under its oriel's roof
     2: {depth: 13, eaves: H(15.1), ridge: 15.5, run: 2.5, rear: 9, steps: [{a: at(L795, 5.4), b: at(L795, L795.L), top: H(11.5), depth: 4, rise: 2.6}]},
     3: {depth: 13, eaves: H(13.4), ridge: 13.8, run: 2.5, rear: 7.3},
-    4: {depth: 14, eaves: H(17.4), ridge: 17.5, run: 1.5, rear: 9},
+    // 801's BAG outline takes in its stoop, 1.3 m before the front: the shell runs along the front line (`jog`)
+    4: {depth: 14, eaves: H(17.4), ridge: 17.5, run: 1.5, rear: 9, jog: {a: L801.A, n: L801.N}},
     5: {depth: 10, eaves: H(10.3), ridge: 11.0, across: true, rear: 8.8},
     6: {depth: 30, eaves: H(15.9), ridge: H(15.9)},
     // Nieuwe Spiegelstraat 60, 62, 64, 66, 68 (BAG panden 7..11)
@@ -142,7 +143,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   // 805: the mansard all round the corner block
   const hips = mansardPerPand(shells.surfaces, shells.pands, {6: {eaves: H(15.9), top: 16.0, depth: 1.6}});
   const partyWall = isParty(shells.party);
-  const src: Src = {...raw0, nativeRings: rings, surfacePand: hips.pands, surfaces: hips.surfaces};
+  const src: Src = {...raw0, surfacePand: hips.pands, surfaces: hips.surfaces};
 
   // ---- 791: three bays, the bell top, the door case on the right -------------------------------------------------------
   const ax791 = L791.L / 2, b791 = [ax791 - 1.5, ax791, ax791 + 1.5];
@@ -150,11 +151,12 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
     ...cells(b791.slice(0, 2), 1.0, [pair(H(3.7), H(5.0))], SASH(2, 2)),
     {s: b791[2], w: 1.0, y: [0.1, H(5.0)], o: DOOR(1.9)},
     ...cells(b791, 1.0, [pair(H(6.0), H(8.25)), pair(H(8.9), H(10.6))], SASH(2, 3)),
+    // the bell window, across the bell's foot: one opening through the wall and the bell solid (gableWall openings)
+    {s: ax791, w: 0.95, y: [H(11.2), H(12.7)], o: SASH(2, 2), gable: true},
   ], (t, F) => {
     for (const s of [b791[2] - 0.72, b791[2] + 0.72]) slab(t, F.f, s, 0, 0.24, H(5.4), 0.12, C.white, 0);
     slab(t, F.f, b791[2], H(5.4), 1.7, 0.25, 0.2, C.white, 0);
-    bell(t, F, L791.L, ax791, 1.0, 9.3, 12.0, H(15.5), C.dk);
-    faceWindow(t, F, ax791, H(11.2), 0.95, H(12.7) - H(11.2), 0.05);
+    bell(t, F, L791.L, ax791, 1.0, H(11.6), 12.0, H(15.5), C.dk, [{s: ax791, w: 0.95, y: [H(11.2), H(12.7)]}]);
     faceWindow(t, F, ax791, H(13.2), 0.55, H(14.3) - H(13.2), 0.05);
   });
 

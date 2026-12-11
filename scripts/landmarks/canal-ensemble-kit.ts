@@ -72,6 +72,13 @@ export type HouseShell = {
    * step. Absent: the house as before, byte-identical.
    */
   steps?: StepBay[];
+  /**
+   * a jog in BAG's outline before the front (lane mon-gable-cut-20261211: Prinsengracht 801's outline takes in its stoop 1.3 m
+   * before the front, and the stoop's edge then set the house's front): outline corners standing more than `keep` m (default
+   * 0.3) before the line through `a` with outward normal `n` are left off, so the shell runs along that line and the builder
+   * draws the stoop. Absent: the outline as before, byte-identical.
+   */
+  jog?: {a: Pt; n: Pt; keep?: number};
 };
 export type StepBay = {a: Pt; b: Pt; top: number; depth: number; rise?: number};
 type Pt = [number, number];
@@ -117,7 +124,9 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
   const plans: Plan[] = Object.entries(houses).map(([key, h]) => {
     const st = h.street ?? street, v: Pt = [-st.n[0], -st.n[1]], u: Pt = [v[1], -v[0]];
     const dOf = (p: Pt) => (p[0] - st.a[0]) * v[0] + (p[1] - st.a[1]) * v[1];
-    const pand = Number(key), foot = openR(rings[pand].map(p => [r3(p[0]), r3(p[1])] as Pt));
+    const pand = Number(key), jog = h.jog;
+    const kept = jog ? rings[pand].filter(p => (p[0] - jog.a[0]) * jog.n[0] + (p[1] - jog.a[1]) * jog.n[1] < (jog.keep ?? 0.3)) : rings[pand];
+    const foot = openR(kept.map(p => [r3(p[0]), r3(p[1])] as Pt));
     // the house's front: its nearest outline edge over 1.5 m running along the street, within 2 m of its nearest corner; else
     // (a front broken into short pieces) the frontmost run of parallel edges with 1.5 m within 20 cm, at its longest edge's
     // line. A stoop or bay jutting out before it is left off: the builder draws those on the front

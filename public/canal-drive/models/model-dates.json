@@ -12402,18 +12402,18 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807": {
-      "updatedAt": "2026-12-11T18:31:59.202Z",
-      "version": "fe83144671a3301e",
+      "updatedAt": "2026-12-11T19:09:43.203Z",
+      "version": "328cec9e5225ec3a",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod1": {
-      "updatedAt": "2026-12-11T18:32:37.721Z",
-      "version": "5674efd9dfbe12c6",
+      "updatedAt": "2026-12-11T19:34:30.120Z",
+      "version": "8a52e685be4aa114",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod2": {
-      "updatedAt": "2026-12-11T18:32:38.936Z",
-      "version": "f4fc3ad2d1366f9a",
+      "updatedAt": "2026-12-11T19:34:31.586Z",
+      "version": "a2eac4a57ed797fe",
       "dateSource": "asset-update"
     }
   }
