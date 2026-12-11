@@ -37,3 +37,28 @@ export function tileDatumAnchor([lng, lat]: readonly [number, number]): [number,
 export function chunkAnchor(anchor: readonly [number, number]): [number, number] {
   return chunkDatumOn() ? tileDatumAnchor(anchor) : [anchor[0], anchor[1]];
 }
+
+/**
+ * Surveyed models (landmarks, per-house ordinary models; not street chunks, which chunkAnchor moves) carry the same
+ * offset where their anchor came through rdNew.ts. Measured (scripts/bare-walls/model-datum.ts: each model's ground
+ * vertices, placed as the game places them, against the tile rings of the pands it suppresses; 5 cm grid search):
+ * per-house models 28 good fits, median 0.15 m E / 0.25 m N, 17 at the alignment, 3 already on the tiles; landmarks 22
+ * good fits, median 0.20 / 0.25, 10 at the alignment, 2 already on the tiles. Mostly, not always, so `?modelDatum=1`
+ * (env MODEL_DATUM=1) moves every surveyed non-chunk anchor by the alignment, at the one shared place
+ * (signaturePlacement.ts surveyedPlacement). Off (the default): unchanged.
+ */
+export function modelDatumEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]modelDatum=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === '1';
+}
+let modelCached: boolean | undefined;
+export function modelDatumOn(): boolean {
+  const g = globalThis as { __canalRecallModelDatum?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallModelDatum === 'boolean') return g.__canalRecallModelDatum;
+  return (modelCached ??= modelDatumEnabled(g.location?.search ?? null, g.process?.env?.MODEL_DATUM ?? null));
+}
+/** A surveyed model's anchor as placed: on the tiles' datum with `?modelDatum=1`, except a street chunk's (chunkAnchor). */
+export function surveyedAnchor(anchor: readonly [number, number], isChunk: boolean): readonly [number, number] {
+  return !isChunk && modelDatumOn() ? tileDatumAnchor(anchor) : anchor;
+}

@@ -11,6 +11,8 @@
 // only consumes the transform this produces.
 
 /** `[latitude, longitude]`, the order the Amsterdam extracts use. */
+import { surveyedAnchor } from '../streetChunks/chunkDatum.ts';
+
 export type LatLng = readonly [number, number];
 
 /** `[longitude, latitude]`, the order MapLibre and GeoJSON use. */
@@ -452,7 +454,8 @@ function surveyedPlacement(
   }
   return {
     ...(basis ? { horizontalBasis: basis } : {}),
-    anchor: surveyed.anchor,
+    // `?modelDatum=1` (streetChunks/chunkDatum.ts): onto the building tiles' datum; street chunks move in chunkAnchor.
+    anchor: surveyedAnchor(surveyed.anchor, !!spec.chunkPands),
     altitudeMetres: spec.groundAltitudeMetres,
     modelRotationDegrees: basis ? normaliseBearing(Math.atan2(basis.x[0],-basis.x[1])*180/Math.PI) : normaliseBearing(90 + surveyed.northOffsetDegrees),
     facadeBearingDegrees: spec.footprint

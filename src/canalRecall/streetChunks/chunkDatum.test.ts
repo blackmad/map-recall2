@@ -57,3 +57,18 @@ test('kinker-112-116: facts rings + NSGI alignment meet the tile rings within 6 
   assert.ok(med(before) > 0.2, `before ${med(before)}`);
   assert.ok(med(after) < 0.06, `after ${med(after)}`);
 });
+
+test('modelDatum: off by default; on moves a surveyed landmark anchor, never a street chunk (chunkAnchor does)', async () => {
+  const { surveyedAnchor, modelDatumEnabled } = await import('./chunkDatum.ts');
+  const g = globalThis as { __canalRecallModelDatum?: boolean };
+  const prev = g.__canalRecallModelDatum;
+  try {
+    g.__canalRecallModelDatum = false;
+    assert.deepEqual(surveyedAnchor(ANCHOR, false), ANCHOR);
+    g.__canalRecallModelDatum = true;
+    assert.deepEqual(surveyedAnchor(ANCHOR, false), tileDatumAnchor(ANCHOR));
+    assert.deepEqual(surveyedAnchor(ANCHOR, true), ANCHOR, 'a chunk is not moved twice');
+  } finally { g.__canalRecallModelDatum = prev; }
+  assert.equal(modelDatumEnabled(null, null), false);
+  assert.equal(modelDatumEnabled('?modelDatum=1', null), true);
+});
