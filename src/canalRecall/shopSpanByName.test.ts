@@ -11,6 +11,8 @@ test('Sterk (7089a49b): the same name on the pand next door joins the host; othe
     [STERK_MINI, { name: 'Sterk', xy: [9.6, 2.1] as const }],
     ['NL.IMBAG.Pand.wash', { name: 'Wash-O-Matic', xy: [18, 3] as const }],
     ['NL.IMBAG.Pand.far', { name: 'STERK', xy: [NAME_SPAN_M + 5, 0] as const }],
+    // A name sharing a word is another business (the token-subset rule joined a coffeeshop "Noord" to a butcher's row).
+    ['NL.IMBAG.Pand.other', { name: 'Sterk Slagerij', xy: [-9, 0] as const }],
   ]);
   assert.deepEqual(sameNameNeighbours(STERK_WINE, rows.get(STERK_WINE)!, rows), [STERK_MINI]);
   assert.deepEqual(sameNameNeighbours('x', { name: '', xy: [0, 0] }, rows), []);

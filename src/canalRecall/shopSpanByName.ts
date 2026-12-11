@@ -5,7 +5,6 @@
 // a touching pand along the same street line is one tenant: the span takes it (spanOf still requires touching rings on
 // the host's street line, at most SPAN_MAX), and every member draws the host's template (the host is the bigger shop:
 // build-templates.ts orders hosts by BAG shop area). SHOP_SPAN_NAME=1 at build time; off, the extract is as before.
-import { sameName } from './retailSources.js';
 
 /** A placed row's name candidates further than this from the host's point are not looked at (m; a span is <= 8 pands). */
 export const NAME_SPAN_M = 40;
@@ -14,13 +13,17 @@ export function shopSpanNameOn(env: Record<string, string | undefined> = (global
   return env.SHOP_SPAN_NAME === '1';
 }
 
+/** The name as letters and digits only. Stricter than retailSources sameName (whose token-subset rule joined "Noord" to
+ *  "Slagerij Noord"): a span by name alone needs the same name, spelled the same. */
+export const strictName = (v: string | undefined): string => (v ?? '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+
 /** The pands whose row names the host's business, within NAME_SPAN_M of the host's point (local metres). */
 export function sameNameNeighbours<R extends { name: string; xy: readonly [number, number] }>(hostId: string, host: R, rows: Iterable<readonly [string, R]>): string[] {
   const out: string[] = [];
   if (!host.name.trim()) return out;
   for (const [id, r] of rows) {
     if (id === hostId || Math.hypot(r.xy[0] - host.xy[0], r.xy[1] - host.xy[1]) > NAME_SPAN_M) continue;
-    if (sameName(r.name, host.name)) out.push(id);
+    if (strictName(r.name) && strictName(r.name) === strictName(host.name)) out.push(id);
   }
   return out;
 }
