@@ -88,7 +88,7 @@ export const DEPTH_POSE_DEFS = [
   // Lane C (c19 windows): David's note's map centre looking across the square (the glass lane's `lennep-flat-windows`
   // is the shared one), and Eerste Helmersstraat 23-57 (1889) as a second 1870-1914 street.
   { name: 'c19-lennep-note', at: [4.868284, 52.364957] as LngLat, headingDeg: 225 },
-  { name: 'c19-helmers-23-sw', at: [4.87636, 52.36363] as LngLat, headingDeg: 225 },
+  { name: 'c19-helmers-23-sw', at: [4.876281, 52.36379] as LngLat, headingDeg: 225 },
   // Contact-shade lane: projecting balcony slabs and door canopies seen along the wall (shade under parts).
   { name: 'balcony-slabs-nnw', at: [4.85080, 52.37715] as LngLat, headingDeg: 342 },
 ] as const;

@@ -1,18 +1,23 @@
 // Lane C (2026-12-11): the corrected c19 window set (`?c19Windows=1`) and the brick-tone proposal (`?brickTone=<s>`).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BRICK_TONE, BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn, presetGeometry } from './c19Windows.ts';
+import { BRICK_TONE, BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn, C19_WINDOWS_DEFAULT, BRICK_TONE_DEFAULT, presetGeometry } from './c19Windows.ts';
 import { labHueChroma } from './brickTone.ts';
-import * as off from '../bayLook.ts';
+// Pass 4: the three flags are on by default. `off` is bayLook evaluated with all three set to 0 (the earlier draw).
+const g0 = globalThis as Record<string, unknown>;
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+const offUrl = '../bayLook.ts?off';
+const off = await import(offUrl) as typeof import('../bayLook.ts');
 
 const g = globalThis as { __canalRecallC19Windows?: boolean; __canalRecallBrickTone?: number };
 const traitsOf = (v: { paleAccents?: boolean; frameTone?: string; shape?: string; lintel?: string; proportions?: string }) => off.styleTraits(v);
 
-test('flags default off, and read the URL, the global and the env', () => {
-  assert.equal(c19WindowsOn(''), false);
+test('flags take their named defaults (pass 4), and read the URL, the global and the env; zero restores the earlier draw', () => {
+  assert.equal(c19WindowsOn(''), C19_WINDOWS_DEFAULT);
   assert.equal(c19WindowsOn('?c19Windows=1'), true);
   assert.equal(c19WindowsOn('?c19Windows=0'), false);
-  assert.equal(brickToneStrength(''), 0);
+  assert.equal(brickToneStrength(''), BRICK_TONE_DEFAULT);
+  assert.equal(brickToneStrength('?brickTone=0'), 0);
   assert.equal(brickToneStrength('?brickTone=0.5'), 0.5);
   assert.equal(brickToneStrength('?brickTone=7'), 1);
   assert.equal(brickToneStrength('?brickTone=x'), 0);
@@ -31,7 +36,7 @@ test('on: same layer count and c19 cell count; 5-9 corrected, every other preset
   // A second instance of the module, evaluated with the flag on (the query makes it a separate module).
   const onUrl = '../bayLook.ts?c19on';
   const on = await import(onUrl) as typeof off;
-  delete g.__canalRecallC19Windows;
+  g.__canalRecallC19Windows = false;
   assert.equal(on.BAY_LAYER_COUNT, off.BAY_LAYER_COUNT);
   const c19 = (m: typeof off) => m.BAY_ENTRIES.filter(e => e.archetype === 'c19').length;
   assert.equal(c19(on), c19(off));
@@ -105,7 +110,7 @@ test('brickTone in bayLookFor: drawn brick only, never a spec, off by default', 
     const id = `brick-tone-${i}`, base = draw(id);
     g.__canalRecallBrickTone = 1;
     const toned = draw(id), spec = draw(id, { pale: true });
-    delete g.__canalRecallBrickTone;
+    g.__canalRecallBrickTone = 0;
     assert.equal(spec, draw(id, { pale: true }), 'a described house keeps its wall');
     if (toned !== base) changed++;
     // Lightness within 2 %.
@@ -119,7 +124,7 @@ test('pass 3: on, every pand of a wall run draws one c19 preset; no run, each pa
   g.__canalRecallC19Windows = true;
   const onUrl = '../bayLook.ts?c19run';
   const on = await import(onUrl) as typeof off;
-  delete g.__canalRecallC19Windows;
+  g.__canalRecallC19Windows = false;
   // A buurt whose c19 era draws every trait half the time: the per-pand draw scatters, the run's does not.
   const profile = { eras: { c19: { n: 40, paleAccentShare: 0.5, darkFrameShare: 0.2, archShare: 0.5, tallShare: 0.5 } } } as unknown as Parameters<typeof off.bayLookFor>[7];
   const style = (id: string, run?: string) => on.bayLookFor(id, 1900, 15, 'photo', 'quiet', undefined, undefined, profile, undefined, undefined, undefined, id, run ? { seed: run } : null).style;
@@ -138,4 +143,70 @@ test('pass 3b: the T-window maps to MUNTIN.tWindow; with both flags off no cell 
   assert.equal(MUNTIN.tWindow, 6);
   assert.ok(canvasWindows({ archetype: 'c19', kind: 'upper', ...C19_CORRECTED[5] }).windows.every(w => w.muntin === MUNTIN.tWindow));
   for (const e of off.BAY_ENTRIES) for (const w of canvasWindows(off.bayVariant(e)).windows) assert.notEqual(w.muntin, MUNTIN.tWindow, `layer ${e.layer}`);
+});
+
+test('pass 4: with nothing set the flags take their defaults; the zeros draw the earlier picks; a page global reaches the workers', async () => {
+  // The default instance, evaluated as the flipped default would be (the globals true / 1).
+  g0.__canalRecallC19Windows = true; g0.__canalRecallModernWindows = true; g0.__canalRecallBrickTone = 1;
+  const defUrl = '../bayLook.ts?default';
+  const def = await import(defUrl) as typeof off;
+  g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+  let generic = 0;
+  for (let i = 0; i < 300; i++) {
+    const on = def.bayLookFor(`p${i}`, 1895, 15, 'photo', 'quiet'), was = off.bayLookFor(`p${i}`, 1895, 15, 'photo', 'quiet');
+    assert.ok([5, 6, 7, 8, 9].includes(on.style), `default ${on.style}`);
+    if (on.c19Generic) generic++;
+    assert.equal((was as { c19Generic?: boolean }).c19Generic, undefined);
+    // The zeros: the legacy draw (any c19 preset the old ladder picks, not the corrected pool).
+    assert.equal(was.style, off.bayLookFor(`p${i}`, 1895, 15, 'photo', 'quiet').style);
+  }
+  assert.equal(generic, 300);
+  // The zeros paint the legacy cells and draw the legacy ladder: picks differ from the default's on some pands.
+  assert.ok(Array.from({ length: 300 }, (_, i) => off.bayLookFor(`p${i}`, 1895, 15, 'photo', 'quiet').style !== def.bayLookFor(`p${i}`, 1895, 15, 'photo', 'quiet').style).some(Boolean));
+  assert.equal(off.bayVariant(off.BAY_ENTRIES.find(e => e.archetype === 'c19' && e.style === 7 && e.kind === 'upper')!).head, undefined);
+  assert.equal(def.bayVariant(def.BAY_ENTRIES.find(e => e.archetype === 'c19' && e.style === 7 && e.kind === 'upper')!).head, 'brick-arch');
+  const { withWorkerFlags } = await import('../engine/workerPool.ts');
+  assert.match(withWorkerFlags('w.js', ''), /c19Windows=0/);
+  assert.match(withWorkerFlags('w.js', ''), /modernWindows=0/);
+  assert.match(withWorkerFlags('w.js', ''), /brickTone=0/);
+  assert.match(withWorkerFlags('w.js', '?c19Windows=1'), /c19Windows=1/);
+  assert.doesNotMatch(withWorkerFlags('w.js', '?c19Windows=1'), /c19Windows=0/);
+});
+
+test('pass 4c: statedPick, head first then the lights; nothing stated keeps the pick', async () => {
+  const { statedPick, statedWindowsOf, SASH_ONE_OVER_ONE_LIMIT } = await import('./c19Windows.ts');
+  assert.deepEqual(statedPick(7, null), { style: 7 });
+  assert.deepEqual(statedPick(2, { kind: 'sash' }), { style: 2 });
+  // keystone
+  assert.equal(statedPick(5, { head: 'segmental', ring: { colour: 'stone', style: 'blocks', keystone: true } }).style, 7);
+  assert.equal(statedPick(7, { head: 'segmental', ring: { colour: 'band', style: 'solid' } }).style, 5);
+  assert.equal(statedPick(7, { surround: 'jack-blocks' }).style, 3);
+  assert.equal(statedPick(7, { kind: 't-window' }).style, 7, 'an undescribed head keeps its draw');
+  assert.equal(statedPick(7, { surround: 'keystone' }).style, 7);
+  // stone lintel
+  assert.equal(statedPick(9, { surround: 'stone-lintel' }).style, 1);
+  // surround with no head shape
+  assert.equal(statedPick(6, { surround: 'jack-blocks' }).style, 8);
+  assert.equal(statedPick(9, { surround: 'keystone' }).style, 7);
+  // head shape
+  assert.equal(statedPick(6, { head: 'segmental' }).style, 5);
+  assert.equal(statedPick(8, { head: 'segmental', ring: { colour: 'stone', style: 'none', keystone: true } }).style, 7);
+  assert.equal(statedPick(5, { head: 'flat' }).style, 6);
+  assert.equal(statedPick(7, { head: 'flat', surround: 'jack-blocks' }).style, 8);
+  // 1-over-1 sash: a light over one light where the head allows, the limit always listed
+  assert.deepEqual(statedPick(7, { kind: 'sash' }), { style: 6, rule: 'sash-1-over-1', limit: SASH_ONE_OVER_ONE_LIMIT });
+  assert.deepEqual(statedPick(8, { kind: 'sash' }), { style: 8, limit: SASH_ONE_OVER_ONE_LIMIT });
+  assert.equal(statedPick(5, { kind: 'sash', head: 'segmental' }).style, 5, 'a stated arch holds the head');
+  assert.equal(statedPick(6, { kind: 't-window', frameDark: true }).style, 9);
+  assert.equal(statedPick(6, { kind: 't-window', frameDark: false }).style, 6);
+  // the reader
+  assert.equal(statedWindowsOf({}), null);
+  assert.deepEqual(statedWindowsOf({ fronts: [{ windows: 'sash', windowHead: { kind: 'segmental', archRing: { colour: 'stone', style: 'none', keystone: true } }, windowSurround: 'sill' }], palette: { frame: 'white' } }),
+    { kind: 'sash', head: 'segmental', ring: { colour: 'stone', style: 'none', keystone: true }, surround: 'sill', frameDark: false });
+});
+
+test('pass 4c: no corrected c19 cell changes an opening count', async () => {
+  const { canvasWindows } = await import('./windowTable.ts');
+  for (const [i, v] of Object.entries(C19_CORRECTED)) for (const kind of ['upper', 'ground', 'groundDoor'] as const)
+    assert.equal(canvasWindows({ archetype: 'c19', kind, ...v }).windows.length, canvasWindows({ archetype: 'c19', kind, ...off.BAY_STYLES.c19[Number(i)] }).windows.length, `${i} ${kind}`);
 });

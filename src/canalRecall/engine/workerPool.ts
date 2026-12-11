@@ -80,6 +80,13 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   // Runs are on by default (look/wallFamilies.ts): a page that turns them off with the global tells its workers too.
   const runs = (globalThis as { __canalRecallWallRuns?: unknown }).__canalRecallWallRuns;
   if (typeof runs === 'boolean' && !flags.some(f => f.startsWith('wallRuns='))) flags.push(`wallRuns=${runs ? 1 : 0}`);
+  // Lane C pass 4: the c19 windows, modern windows and brick tone are on by default too; a page global that sets them
+  // reaches the workers the same way.
+  const g = globalThis as { __canalRecallC19Windows?: unknown; __canalRecallModernWindows?: unknown; __canalRecallBrickTone?: unknown };
+  const fwd = (name: string, v: unknown) => { if (!flags.some(f => f.startsWith(`${name}=`))) flags.push(`${name}=${typeof v === 'boolean' ? (v ? 1 : 0) : v}`); };
+  if (typeof g.__canalRecallC19Windows === 'boolean') fwd('c19Windows', g.__canalRecallC19Windows);
+  if (typeof g.__canalRecallModernWindows === 'boolean') fwd('modernWindows', g.__canalRecallModernWindows);
+  if (typeof g.__canalRecallBrickTone === 'number' && Number.isFinite(g.__canalRecallBrickTone)) fwd('brickTone', g.__canalRecallBrickTone);
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }
 
