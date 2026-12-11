@@ -36,3 +36,23 @@ test('queerFlags: a queerBar front gets one rainbow flag over the pavement, only
   assert.ok(Math.min(...ps.map(p => p[2])) > 2.7 && Math.max(...ps.map(p => p[1])) < 1.4, 'flag above the door, within 1.4 m of the wall');
   assert.equal(new Set(tris.map(t => t.hex)).size, 7);
 });
+
+test('Pamela: the brownBar front (held, but drawn once its real look was accepted) becomes the queerBar front with the flag', async () => {
+  const { setShopTemplates, decorateShopfront } = await import('./shopfronts.js');
+  const { meshBuildingFor } = await import('./threeBuildingFeatures.js');
+  const id = 'NL.IMBAG.Pand.0363100012163045';
+  setShopTemplates({ version: 1, templates: ['brownBar'], buildings: { [id]: [0, 4.871893, 52.36597, 'PAMELA'] }, refine: { [id]: 'queerBar' } } as never);
+  const ring = [[4.8718, 52.3659], [4.8719, 52.3659], [4.8719, 52.36598], [4.8718, 52.36598], [4.8718, 52.3659]];
+  const f = { type: 'Feature', properties: { id, height: 14, minHeight: 0, shopKind: 'shopBar' }, geometry: { type: 'Polygon', coordinates: [ring] } };
+  const g = globalThis as { __canalRecallShopKinds2?: boolean };
+  try {
+    g.__canalRecallShopKinds2 = false;
+    const off = decorateShopfront(f as never) as { properties: { shopTemplate?: unknown[] } };
+    assert.equal(off.properties.shopTemplate?.[0], 'brownBar');
+    assert.equal(meshBuildingFor(off as never, 'photo')?.retailFront?.template, 'brownBar');
+    g.__canalRecallShopKinds2 = true;
+    const on = decorateShopfront(f as never) as { properties: { shopTemplate?: unknown[] } };
+    assert.equal(on.properties.shopTemplate?.[0], 'queerBar');
+    assert.equal(meshBuildingFor(on as never, 'photo')?.retailFront?.template, 'queerBar');
+  } finally { delete g.__canalRecallShopKinds2; setShopTemplates(null); }
+});
