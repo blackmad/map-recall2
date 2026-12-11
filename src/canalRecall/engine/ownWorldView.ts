@@ -76,7 +76,7 @@ import { placeAliases } from './placeNames';
 import { CityExtras } from './cityExtras';
 import { gameTileEnricher } from '../gameTileEnricher';
 import { LandmarkHighlight } from './landmarkHighlight';
-import { LabelOcclusion } from './labelOcclusion';
+import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
@@ -320,6 +320,16 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly labelIndexIdle = flag('labelIndexIdle', '__canalRecallLabelIndexIdle', true);
   private labelIndexScheduled = false;
   /**
+   * Pose `postwar-row` (labelOcclusion.ts reindexForLabels): when the idle re-index finds a new resident list, the
+   * labels are placed again and a frame is asked for, so a name placed before its occluders arrived does not stay on a
+   * still frame. `?labelIndexReplace=0`: as before.
+   */
+  private readonly labelIndexReplace = flag('labelIndexReplace', '__canalRecallLabelIndexReplace', true);
+  /** A new resident list reached the occlusion grid: place the labels again, in a frame asked for now. */
+  private readonly labelListChanged = (): void => { this._labels.occlusionChanged(); this.host?.triggerRepaint(); };
+  /** Label sightlines from the eye's height over the ground, not NAP (labelEye; `?labelEyeGround=0` off). */
+  private readonly labelEyeGround = flag('labelEyeGround', '__canalRecallLabelEyeGround', true);
+  /**
    * `landing`: during the start flight the eye is high over the city, so the grid is centred on where the ride lands
    * (the rider), which the chase eye stays well within REINDEX_M of; it also warms every footprint's box (featureBox),
    * which the first frame's camera clearance reads.
@@ -352,6 +362,7 @@ export class OwnWorldView implements WorldViewOracles {
     idleScheduler(() => {
       this.labelIndexScheduled = false;
       if (!this.labelOcclusionOn || !this._completeCity?.residentFeatures) return;
+      this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
       this.labelOcclusion.index(this._completeCity.residentFeatures(), centre());
     });
   }
@@ -1246,7 +1257,8 @@ export class OwnWorldView implements WorldViewOracles {
     this._labels.sticky = aerial && this.labelStickyOn;
     this._labels.movingCadenceMs = aerial && this.labelBudgetMs !== null ? AERIAL_LABEL_CADENCE_MS : null;
     if (this.labelOcclusionOn && !aerial && city?.residentFeatures) {
-      const eye = cam.eye();
+      const eye = this.labelEye();
+      this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
       const occRadiusM = this.fpsDrawn ? 250 : 600;
       let indexed = false;
       this._labels.setOcclusion(c => {
@@ -1965,7 +1977,18 @@ export class OwnWorldView implements WorldViewOracles {
   }
   worldToLngLat(worldX: number, worldY: number, loader: LoaderFrame): [number, number] { return worldToLngLat(worldX, worldY, loader); }
   /** The camera eye (lng/lat, metres up): the HUD street-name pass's occlusion test reads it (labels/streetLabelOcclusion.ts). */
-  cameraEye(): { lng: number; lat: number; altitudeM: number } { return this.cameraMap.camera.eye(); }
+  cameraEye(): { lng: number; lat: number; altitudeM: number } { return this.labelEye(); }
+  /**
+   * The eye for the label and pin sightlines (engine/labelOcclusion.ts, labels/streetLabelOcclusion.ts), metres above
+   * the ground under the camera's centre. The camera's altitude is NAP (the centre's `elevation` is the rider's ground
+   * height, AHN), while the footprints' heights and LABEL_ALT_M stand on the ground: on Theodorus Dobbestraat
+   * (ground -2.0 m NAP, pose `postwar-row`) the first-person eye read -0.39 m, 2 m under its true 1.6 m, and on a dike
+   * it read metres too high. `?labelEyeGround=0`: the NAP altitude, as before.
+   */
+  private labelEye(): { lng: number; lat: number; altitudeM: number } {
+    const cam = this.cameraMap.camera, e = cam.eye();
+    return this.labelEyeGround ? groundEye(e, cam.elevation) : e;
+  }
 
   isWater(worldX: number, worldY: number, loader: LoaderFrame): boolean {
     if (!this._overview || !loader || loader._lastCenterLat == null) return false;
@@ -1983,7 +2006,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (!city?.residentFeatures || !loader || loader._lastCenterLat == null) return null;
     const features = city.residentFeatures();
     if (!features?.length) return null;
-    const eye = this.cameraMap.camera.eye();
+    const eye = this.labelEye();
     this.indexLabelOcclusion(features, [eye.lng, eye.lat]);
     return this.labelOcclusion.occluded(`pin:${key}`, worldToLngLat(worldX, worldY, loader) as [number, number], eye, true);
   }

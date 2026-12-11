@@ -61,6 +61,7 @@ import { roomTemplate } from './shopProps/interiors.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
+import { annexDoorKind, annexDoorTris, depthBehind } from './annexDoors.js';
 import { cornerWall, retailFrontCandidates, retailPointDistM, shutsGround, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
 import { puiInteriorUv } from './retailTemplates.js';
@@ -164,6 +165,9 @@ export type MeshBuilding = {
   bare?: boolean;
   /** One door only, on the street wall nearest a street (utilityKiosk.ts). */
   oneDoor?: boolean;
+  /** A street annex (gardenSheds.ts streetAnnexParent): its door or garage doors drawn as geometry on its one door
+   *  wall (annexDoors.ts), over plain wall cells. */
+  annexDoor?: boolean;
   /**
    * The mesh owns this building's top: walls run to the full height (no MapLibre
    * cornice band) and a flat roof gets a lid in this colour on the flat layer.
@@ -1478,6 +1482,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const signExposed = walled && b.signature && b.lid ? edges.filter(e => !e.hole && !hiddenByNeighbour(e, b)) : [];
     const sign: SignTri[] = [...frontageTriangles,...(walled && b.signature && b.lid ? signatureTris(b.signature, signExposed.filter(e => doorAllowed.has(e)), signExposed, edges, b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin) : [])];
     // A chain supermarket's fascia goes on a street wall (else any exposed wall) nearest its point.
+    if (walled && b.annexDoor && b.lid) {
+      const e = [...doorAllowed].find(w => !w.hole);
+      if (e) sign.push(...annexDoorTris(b.id, annexDoorKind(e.len, depthBehind(e, edges.filter(w => !w.hole).map(w => [w.x0, w.y0] as [number, number])), b.heightM - b.minHeightM), e, b.minHeightM, b.heightM));
+    }
     if (retail) sign.push(...retail.tris);
     else if (walled && b.chain && b.lid) {
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
