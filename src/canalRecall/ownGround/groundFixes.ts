@@ -103,6 +103,12 @@ export const GROUND_TRIALS = [
   'drapeSeal',
   /** Lane feedback-late-20261211: road-level polygons in a pedestrian zone, or touching no road-level polygon, drawn flush with it (zonePlateaus.ts, feedback a631e11d / 5ac45027 Ten Katestraat). */
   'zonePlateaus',
+  /** Lane street-leftovers-20261211: tram rails a 6 cm strip in a tone halfway from the groove to the asphalt, not the 10 cm near-black groove (railLight.ts, feedback df3df7f5 Kinkerstraat). */
+  'railLight',
+  /** Lane street-leftovers-20261211: a classic deck drawn as a girder outside the belt spans up to 24 m of water in one, no bay piers (bridgeBelt.ts CLASSIC_ONE_SPAN_M, feedback fd835ca9 Hennetjesbrug). */
+  'classicSpan',
+  /** Lane street-leftovers-20261211: an untagged carriageway band off the survey takes the survey's material around its own way, not the class's klinker prior (surveySurface.ts, feedback 3802ecd9 Brederodestraat). */
+  'surveySurface',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;

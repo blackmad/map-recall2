@@ -34,7 +34,8 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
-import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions } from './groundFixes.js';
+import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
+import { railLightTone } from './railLight.js';
 import { clampToDrawLimit, currentDrawLimit } from '../engine/drawLimit';
 import { COVERED_GROUND_INSTALLS_PER_FRAME } from '../engine/startHold';
 import { HIGH_ANISOTROPY, pageTextureParams } from '../look/texturePolicy.js';
@@ -1304,7 +1305,8 @@ export class OwnGround {
       kerb: std({ color: STREET_GROUND.kerb, roughness: 0.9, vertexColors: true }),
       paint: std({ color: STREET_GROUND.paint, roughness: 0.6 }),
       // Dark grooves (issue #52): the tram rails, matte (the kerbs' shadow lines take the same tone, roadSurfaces kerbShadowTint).
-      tram: std({ color: look ? `rgb(${lookTones.rail.join(',')})` : STREET_GROUND.rail, roughness: 0.9 }),
+      // railLight (lane street-leftovers-20261211, `?railLight=1`): halfway from the groove to the asphalt (railLight.ts).
+      tram: std({ color: trialOn(groundTrialFlags(), 'railLight') ? `rgb(${railLightTone(lookTones.rail, asphaltBase).join(',')})` : look ? `rgb(${lookTones.rail.join(',')})` : STREET_GROUND.rail, roughness: 0.9 }),
       // Railway tracks (railTracks.ts, issue #124): grey-brown ballast with concrete sleepers every 0.6 m across the bed's
       // top (u across, v along the track, one SLEEPER_TILE_M tile), the shoulders sampling the gravel column at u ≈ 0.
       ballast: std({ map: this.canvasTexture(256, SLEEPER_TILE_M, (g, s) => {

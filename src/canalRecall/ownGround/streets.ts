@@ -17,6 +17,7 @@
 //   - nothing draws a disc over a junction any more (the round fills pooled
 //     into red and grey blobs).
 
+import { surveyedCarriageMesh } from './surveySurface.js';
 import { crossSection, type BgtWidthDm, type Band, type CrossSection, type OsmWay, type Surface } from './osmGround.js';
 import { cutIntervals, disc, drapeTriangles, edgeWall, emptyMesh, endCap, pointAt, ribbon, stations, triangleCount, type MeshArrays } from './drape.js';
 import type { HeightFn, Vec2 } from './surface.js';
@@ -420,7 +421,7 @@ export function shadowedWays(ways: readonly LocalWay[]): Set<number> {
  * `only` limits which ways emit geometry while the junction graph still sees
  * all of them (the prototype builds bridge ways separately, uncut by the water mask).
  */
-export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: { step?: number; only?: (w: LocalWay) => boolean; canalSide?: (x: number, y: number) => boolean; acrossStep?: number; /** Junction road markings (roadMarkings.ts); off for the far ring. */ markings?: boolean; /** Prior paint (class centre/edge lines, graph mouth marks, lane-link and path-crossing blocks); default GUESSED_PAINT (off). */ guessedPaint?: boolean; /** The surveyed road partition (roads-v1): see RoadsOption. */ roads?: RoadsOption; /** Tram rails centred in the surveyed carriageway (railCentre.ts); needs `roads`. */ railCentre?: boolean } = {}): StreetMeshes {
+export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: { step?: number; only?: (w: LocalWay) => boolean; canalSide?: (x: number, y: number) => boolean; acrossStep?: number; /** Junction road markings (roadMarkings.ts); off for the far ring. */ markings?: boolean; /** Prior paint (class centre/edge lines, graph mouth marks, lane-link and path-crossing blocks); default GUESSED_PAINT (off). */ guessedPaint?: boolean; /** The surveyed road partition (roads-v1): see RoadsOption. */ roads?: RoadsOption; /** Tram rails centred in the surveyed carriageway (railCentre.ts); needs `roads`. */ railCentre?: boolean; /** The rail strip's width (railLight.ts RAIL_LIGHT_M); default RAIL_GROOVE_M. */ railM?: number; /** A prior-material carriageway band takes the survey's material around its way (surveySurface.ts); needs `roads`. */ surveySurface?: boolean } = {}): StreetMeshes {
   const step = opts.step ?? 3;
   const bgt = opts.roads ?? null;
   const guessed = opts.guessedPaint ?? GUESSED_PAINT;
@@ -474,10 +475,12 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
       traceMark(out.cycle, 'laneRibbon');
       if (carriage) for (const band of w.section.bands) if (band.kind === 'cycle_lane') clipped.lanes += laneRibbon(out.cycle, w, band, road, bgt!, height, step);
     }
+    // surveySurface (surveySurface.ts): an untagged carriageway's prior material from the survey around its own way.
+    const voted = opts.surveySurface && bgt && carriage && !covered && !crossing && !w.tags.surface && w.section.bands[0]?.kind === 'carriageway' ? surveyedCarriageMesh(w.points, bgt.index, isBridgeWay(w)) : null;
     for (const band of w.section.bands) {
       if (crossing || covered) break;
       out.stats.bands++;
-      const m = out[band.surface];
+      const m = out[voted && band.kind === 'carriageway' && (band.surface === 'klinker' || band.surface === 'asphalt') ? voted : band.surface];
       traceMark(m, 'band'); traceMark(out.kerb, 'band'); traceMark(out.bollard, 'band');
       const onRoad = band.kind === 'carriageway' || band.kind === 'cycle_lane';
       let cuts = !carriage ? path : onRoad ? road : sides[band.offset > 0 ? 1 : -1];
@@ -559,7 +562,7 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
     const railPieces = bgt && w.section.rails?.length ? railIntervals(rw, bgt.index, isBridgeWay(w)) : null;
     if (railPieces) clipped.rails += railPieces.dropped;
     traceMark(out.tram, 'rails');
-    for (const o of w.section.rails ?? []) for (const r of [-0.7175, 0.7175]) for (const piece of railPieces ? railPieces.pieces : [rw.points]) if (piece.length >= 2) ribbon(out.tram, piece, o + r, RAIL_GROOVE_M, height, railLift, { step });
+    for (const o of w.section.rails ?? []) for (const r of [-0.7175, 0.7175]) for (const piece of railPieces ? railPieces.pieces : [rw.points]) if (piece.length >= 2) ribbon(out.tram, piece, o + r, opts.railM ?? RAIL_GROOVE_M, height, railLift, { step });
     // A separate cycle path crossing a carriageway untagged leaves a gap there (pathCuts): mark it as a cycle crossing.
     traceMark(out.cycle, 'cycleCross'); traceMark(out.paint, 'cycleCross');
     if (opts.markings !== false && !carriage && w.section.bands[0]?.kind === 'cycleway' && !isCrossing(w)) out.stats.markings.blocks += cyclePathCrossings(out, w, nodes, st, height, bgt, guessed);
