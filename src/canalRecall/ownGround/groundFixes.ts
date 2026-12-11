@@ -91,6 +91,10 @@ export const GROUND_TRIALS = [
   'benchClear',
   /** Classic steel/concrete decks draw brick arch faces inside the canal belt only, girders outside (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug). */
   'beltArches',
+  /** The kerb shadow as a gutter line with a faint tail, not the 0.8 m ramp (roadSurfaces.ts KERB_GUTTER, feedback 92c11038 / 82a2c4e9). */
+  'kerbGutter',
+  /** The kerb shadow's outer tone per piece of the kerb run, not one per run: no red tail along a klinker kerb (roadSurfaces.ts kerbEndPieces, feedback 1c053e46 / 3802ecd9). */
+  'kerbEnds',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, true>>;

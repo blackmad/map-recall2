@@ -148,6 +148,45 @@ export function setKerbShadowRoadLook(look: RoadLookId | null): void {
   KERB_SHADOW_ENDS = kerbShadowEnds(groundPalette(GROUND_LOOK_DEFAULT), look); KERB_SHADOW_TINT = kerbShadowTint(groundPalette(GROUND_LOOK_DEFAULT), look);
   kerbShadowWidth = look ? ROAD_LOOK_OPTIONS[look].kerbShadowM : KERB_SHADOW_M;
 }
+/**
+ * kerbGutter (lane street-fixes-20261211, feedback 92c11038 De Clercqstraat and 82a2c4e9 Nicolaas Beetsstraat, "black-ish
+ * shading that moves when I move the camera"): measured at both notes' first-person poses (pitch 85, eye 1.6 m), with and
+ * without the sun's shadow map (identical: not a cast shadow), the dark band is the kerb shadow ramp itself. Road look B
+ * made it 0.8 m wide so the step reads from the phone's chase camera; from the rider's eye it is a metre-wide smudge on
+ * the cycle path and the klinkers whose apparent size swings with the view, and its flat outer tone does not meet the
+ * textured surface. The panoramas show a gutter: a dark line a hand wide at the foot of the face. KERB_GUTTER keeps that
+ * core dark and only a faint tail (`tailShare` of the darkening) out to the ramp's old reach (kerbShadowWidth), so the step still reads from afar.
+ */
+export const KERB_GUTTER = { coreM: 0.14, tailShare: 0.3 } as const;
+/**
+ * kerbEnds (lane street-fixes-20261211, feedback 1c053e46 Jacob van Lennepstraat "why is there only a little sliver of
+ * red here?" and 3802ecd9 Brederodestraat): the shadow ramp ends in the low side's own tone so it fades into it, but the
+ * tone was read once per kerb run, at its middle station. A run that bends round a corner from a klinker street onto a
+ * red fietspad (or the reverse) drew its whole length ending in that one surface's tone: 0.8 m of red along a klinker
+ * street's kerb with no cycle path, read as a sliver of cycle lane. Per vertex of the drawn line the low side is probed
+ * KERB_PROBE_M out (as the run's own probe) and the line split where the tone changes; a vertex whose probe finds no low
+ * surface keeps its neighbour's. Pieces share their joint vertex, so the ribbons meet.
+ */
+export function kerbEndPieces(line: readonly Vec2[], into: number, fallback: Tint, _cls: RoadClass, endAt: (x: number, y: number) => Tint | null): { pts: Vec2[]; end: Tint }[] {
+  if (line.length < 2) return [{ pts: line.slice(), end: fallback }];
+  const ends: (Tint | null)[] = line.map((p, i) => {
+    const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+    const nx = -dy / l, ny = dx / l; // way-left
+    return endAt(p[0] - into * nx * KERB_PROBE_M, p[1] - into * ny * KERB_PROBE_M);
+  });
+  // Fill the unknowns from the nearest known neighbour (forward, then back), else the run's own tone.
+  for (let i = 1; i < ends.length; i++) if (!ends[i] && ends[i - 1]) ends[i] = ends[i - 1];
+  for (let i = ends.length - 2; i >= 0; i--) if (!ends[i] && ends[i + 1]) ends[i] = ends[i + 1];
+  const tone = ends.map(e => e ?? fallback), same = (a: Tint, b: Tint) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  // Segment [i - 1, i] takes its start vertex's tone; a piece runs while that tone holds.
+  const out: { pts: Vec2[]; end: Tint }[] = [];
+  let from = 0;
+  for (let i = 1; i < line.length; i++) {
+    if (i === line.length - 1 || !same(tone[i], tone[from])) { out.push({ pts: line.slice(from, i + 1) as Vec2[], end: tone[from] }); from = i; }
+  }
+  return out.length ? out : [{ pts: line.slice(), end: fallback }];
+}
+function mixTint(a: Tint, b: Tint, t: number): Tint { return [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t) as Tint; }
 /** The shadow ramp's width: KERB_SHADOW_M, or the road look option's (round 2: 0.45 m did not read at 1:1 on the phone). */
 let kerbShadowWidth = KERB_SHADOW_M;
 
@@ -560,6 +599,10 @@ export interface RoadBuildInput {
    * elsewhere. Default off here, buildCell passes it on (`?kerbLevels=0` off).
    */
   kerbLevels?: boolean;
+  /** kerbGutter (lane street-fixes-20261211, `?kerbGutter=1`): the kerb shadow as a gutter line and a faint tail (KERB_GUTTER), not the 0.8 m ramp. */
+  kerbGutter?: boolean;
+  /** kerbEnds (lane street-fixes-20261211, `?kerbEnds=1`): the shadow ramp's outer tone per piece of the kerb run (kerbEndPieces), not one per run. */
+  kerbEnds?: boolean;
   /**
    * 'touch': a cell far from the rider on a touch device (gameGround.ts, CANAL-RECALL-7). The polygons, kerbs and lines
    * are all still drawn (the footprint is unchanged); the drape and the kerb stations are coarser, as the relief's
@@ -846,7 +889,16 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     // the face (and the dark end) is the ramp's left edge.
     const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
     const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
-    ribbon(kerb, line, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+    // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
+    const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
+    for (const { pts, end } of pieces) {
+      if (input.kerbGutter) {
+        // kerbGutter: the dark core a gutter wide, then a faint tail to the low side's own tone (KERB_GUTTER).
+        const mid = mixTint(end, KERB_SHADOW_TINT, KERB_GUTTER.tailShare), coreM = Math.min(KERB_GUTTER.coreM, kerbShadowWidth), tailM = kerbShadowWidth - coreM;
+        ribbon(kerb, pts, -into * coreM / 2, coreM, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: mid } : { left: mid, right: KERB_SHADOW_TINT } });
+        if (tailM > 0.01) ribbon(kerb, pts, -into * (coreM + tailM / 2), tailM, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: mid, right: end } : { left: end, right: mid } });
+      } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+    }
     // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
     // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
     const upper = lowLeft ? right : left;
