@@ -49,6 +49,7 @@ import {
   formatAddress, isWrongPeriod, planAspect, rawPayoff, ringOf, routeOf, useOf,
   type DrawKind, type Evidence, type Route, type XY,
 } from './core.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const EXTRACT = path.join(ROOT, 'public/data/extracts/amsterdam');
@@ -233,7 +234,7 @@ function inRing(p: number[], ring: number[][]) {
 
 function roadGrid() {
   const C = 100, grid = new Map<string, Array<[XY, XY]>>();
-  for (const s of readJson(path.join(EXTRACT, 'streets-routing.json')) as Array<{ highway: string; path?: [number, number][] }>) {
+  for (const s of routingWayRecords(readJson(path.join(EXTRACT, 'streets-routing.json')) as Array<{ highway: string; path: [number, number][]; paths?: [number, number][][] }>)) {
     if (!s.path || /motorway/.test(s.highway)) continue;
     const pts = s.path.map(([lat, lng]) => { const r = lngLatToRd([lng, lat]); return [r.x, r.y] as XY; });
     for (let i = 1; i < pts.length; i++) {

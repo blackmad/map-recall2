@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { lngLatToRd } from '../../pand-reference/core.ts';
 import { wallOf } from './stage.ts';
+import { routingWayRecords } from '../../../src/canalRecall/routingWayParts.ts';
 
 type P = [number, number];
 const segDist = (p: P, a: P, b: P): { d: number; q: P } => {
@@ -39,7 +40,7 @@ function main() {
   const cand = JSON.parse(fs.readFileSync(candF, 'utf8'));
   const streetOf = new Map<string, string>();
   for (const r of cand.rows) for (const f of r.fronts) streetOf.set(f.id, r.key.split(' | ')[0]);
-  const ways = JSON.parse(fs.readFileSync(path.join('public/data/extracts/amsterdam', 'streets-routing.json'), 'utf8')) as { name: string; path: [number, number][] }[];
+  const ways = routingWayRecords(JSON.parse(fs.readFileSync(path.join('public/data/extracts/amsterdam', 'streets-routing.json'), 'utf8')) as { name: string; path: [number, number][]; paths?: [number, number][][] }[]);
   const segsOf = new Map<string, [P, P][]>();
   for (const w of ways) {
     if (!w.name) continue;

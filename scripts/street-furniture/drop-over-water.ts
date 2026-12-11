@@ -15,6 +15,7 @@ import { classifyOverWater, dropOverWater, type WaterClass, type WaterTests } fr
 import { placePiers, type PiersExtract } from '../../src/canalRecall/ownGround/piers.ts';
 import type { FurnitureRecord } from '../../src/canalRecall/streetFurniture/extract.ts';
 import { PUBLISHED, STAGING } from './build.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
 
 const AMS = 'public/data/extracts/amsterdam', E = `${AMS}/elevation-v1`;
 type V = [number, number];
@@ -42,7 +43,7 @@ export function waterTests(): WaterTests {
   const piersEx = JSON.parse(gunzipSync(readFileSync(`${AMS}/piers-v1/piers.json.gz`)).toString()) as PiersExtract;
   const piers = placePiers(piersEx.piers, p => P(p[0], p[1]));
   // Bridges: routing ways tagged bridge, and the register's outlines (measured decks and fallback footprints).
-  const lines = (JSON.parse(readFileSync(`${AMS}/streets-routing.json`, 'utf8')) as { bridge?: unknown; path?: [number, number][] }[]).filter(l => l.bridge && l.path);
+  const lines = routingWayRecords(JSON.parse(readFileSync(`${AMS}/streets-routing.json`, 'utf8')) as { bridge?: unknown; path: [number, number][]; paths?: [number, number][][] }[]).filter(l => l.bridge && l.path);
   const segs: [V, V][] = [];
   for (const l of lines) for (let i = 1; i < l.path!.length; i++) segs.push([P(l.path![i - 1][1], l.path![i - 1][0]), P(l.path![i][1], l.path![i][0])]);
   const G = 50, grid = new Map<string, [V, V][]>();

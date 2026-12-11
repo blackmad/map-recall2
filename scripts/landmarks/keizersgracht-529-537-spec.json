@@ -1,0 +1,14 @@
+{
+ "id": "keizersgracht-529-537",
+ "name": "Keizersgracht 529, 535 and 537",
+ "heightMetres": 17,
+ "galleryView": {"yawDeg": 224, "pitchDeg": 12},
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012176167 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "pand 0363100012176167 Keizersgracht 529; 0363100012176164 Keizersgracht 535; 0363100012176163 Keizersgracht 537 (BAG, api.data.amsterdam.nl)",
+  "monuments": "rijksmonument 2378 (Keizersgracht 529: front under a triglyph cornice, 18th c.; door, door surround, fanlight and its railing early 19th c.), rijksmonument 2379 (Keizersgracht 535: neck gable, early 18th c.; door surround 18th c.), rijksmonument 2380 (Keizersgracht 537: neck gable, early 18th c.; fanlight railing early 19th c.)"
+ },
+ "materialOverrides": {"brick": "#6a4336", "red": "#6e4434", "stone": "#e6e4dc", "concrete": "#8a8780", "frame": "#eceae3", "dark": "#2b2d2f", "slate": "#4a4846"},
+ "attribution": {"title": "Keizersgracht 529, 535 and 537", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"}
+}

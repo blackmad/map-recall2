@@ -60,7 +60,7 @@ const SOURCE_RGB: Record<GroundSource, RGB> = {
   laneRibbon: [255, 0, 160], cyclePaint: [200, 0, 255], cycleCross: [255, 210, 0],
   nodePaint: [0, 230, 120], graphPaint: [0, 255, 255], bandPaint: [255, 255, 0],
   rails: [20, 20, 20], pocket: [255, 160, 200], photoPaint: [120, 255, 200],
-  water: [48, 75, 77], quay: [90, 80, 70], deck: [120, 100, 60], other: [128, 128, 128],
+  water: [48, 75, 77], quay: [90, 80, 70], deck: [120, 100, 60], other: [128, 128, 128], cycleThrough: [255, 90, 90],
 };
 /** Bare land within GAP_REACH_M of a carriageway (drawn over the land colour). */
 const GAP_RGB: RGB = [255, 0, 0];

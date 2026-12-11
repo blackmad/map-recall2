@@ -503,6 +503,11 @@ export function wetDeckWater(cells: readonly BuiltCell[], centre: [number, numbe
  */
 export interface RoadSpot { id: string; label: string; at: [number, number]; bearing: number; halfM: number; backM: number }
 export const ROAD_SPOTS: RoadSpot[] = [
+  // Lane feedback-late-20261211, David 2026-12-11: "whats up with the ground here" (a631e11d) and "black lines" (5ac45027):
+  // dark asphalt slabs sunk into the klinker of the Ten Katemarkt pedestrian street at Bellamystraat; "what are these
+  // lines" (17b8da22): thin pale diagonal lines across the Nicolaas Beetsstraat klinker north of Kinkerstraat.
+  { id: 'ten-katestraat-bellamystraat', label: 'Ten Katestraat × Bellamystraat (Ten Katemarkt, looking north)', at: [4.86666, 52.36725], bearing: 340, halfM: 40, backM: 25 },
+  { id: 'nicolaas-beetsstraat-kinkerstraat', label: 'Nicolaas Beetsstraat north of Kinkerstraat (klinker, looking north)', at: [4.86545, 52.36580], bearing: 345, halfM: 30, backM: 20 },
   { id: 'kinkerstraat-bilderdijkstraat', label: 'Kinkerstraat × Bilderdijkstraat (tram junction by the Bilderdijkgracht)', at: [4.87215, 52.36727], bearing: 60, halfM: 40, backM: 30 },
   { id: 'marnixstraat-busway', label: 'Marnixstraat busway × the red fietsstraat (Frederik Hendrikplantsoen)', at: [4.87673, 52.374747], bearing: 20, halfM: 40, backM: 30 },
   { id: 'rozengracht-marnixstraat', label: 'Rozengracht × Marnixstraat', at: [4.87575, 52.37209], bearing: 70, halfM: 40, backM: 30 },

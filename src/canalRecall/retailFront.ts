@@ -30,7 +30,9 @@ import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 
 export type V3 = [number, number, number];
-export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number };
+/** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
+ *  rider's rooms chunk hides it (the mesher gives it its own range, `<id>:pane`); 'room' marks the room (rooms chunk only). */
+export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' };
 /** The wall: origin, unit direction along it, outward normal (x along, y out, z up). */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 
@@ -74,10 +76,14 @@ function hash01(s: string): number {
   return (h >>> 0) / 4294967296;
 }
 
+/** How far behind a fin its crack-catching back stands (m); see Builder.fin. */
+export const FIN_BACK_M = 0.012;
 export class Builder {
   readonly out: FrontTri[] = [];
   /** Lane r24-d (farFronts.ts): the far form draws no letters, glyphs or props. */
   far = false;
+  /** Note 8d7fa6e3: fins draw a crack-catching back (the ground-floor path, whose wall is cut behind the front). */
+  backs = false;
   constructor(readonly e: WallFrame) {}
   P(a: number, o: number, z: number): V3 { const e = this.e; return [e.x0 + e.ux * a + e.nx * o, e.y0 + e.uy * a + e.ny * o, z]; }
   N(a: number, o: number, z: number): V3 { const e = this.e; return [e.ux * a + e.nx * o, e.uy * a + e.ny * o, z]; }
@@ -163,6 +169,10 @@ export class Builder {
     this.face([P(a0, o1, z0), P(a1, o1, z0), P(a1, o1, z1), P(a0, o1, z1)], N(0, 1, 0), hex);
     this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, false, 0.82);
     this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, false, 0.82);
+    // Lane shops-ride-review (note 8d7fa6e3): a back FIN_BACK_M behind the upright, facing the street. Its sides meet the
+    // reveals and spandrels in T-junctions, and the rasteriser's pinholes along those edges showed the sky through the
+    // cut wall as dotted white lines up every post. The back lies inside the fin's silhouette, so only those pinholes see it.
+    if (this.backs && !this.far) this.face([P(a0, o0 - FIN_BACK_M, z0), P(a1, o0 - FIN_BACK_M, z0), P(a1, o0 - FIN_BACK_M, z1), P(a0, o0 - FIN_BACK_M, z1)], N(0, 1, 0), shadeHex(hex, 0.6));
   }
   /** Storefronts 2.0: 3D Dutch uitvalscherm awning with side cheeks, front valance drop and dark underside AO. */
   slope(a0: number, a1: number, out: number, z0: number, z1: number, hex: string): void {
@@ -568,6 +578,14 @@ export type RetailFrontInput = {
   /** Lane retail-pass round 2 (`?shopInteriors=1`): the window bays (indices into retailWindowBays) whose wall the mesher
    *  cut, so they draw a room behind the glass (shopProps/interiors.ts) in place of the pane and the props' relief. */
   rooms?: readonly number[];
+  /** Lane shop-interiors-20261211, the near-room tier (`?shop3dInteriors`): where a 3D room bay is drawn. 'walls' (the
+   *  walls chunk): the goods pane on a dark backing over the cut, tagged 'pane'; 'rooms' (the rider's rooms chunk): only
+   *  the room, tagged 'room', and nothing else of the front. Absent: the room in place (tests, the gallery). */
+  roomTier?: 'walls' | 'rooms';
+  /** Lane shop-interiors-20261211 (`?shop3dInteriors`, HEMA Jan Pieter Heijestraat, note 816c73b2): a ground-floor front
+   *  (groundFloorFrontTris) whose storey the mesher cut whole draws a 3D room behind each shop opening's glass, tiered by
+   *  roomTier like the bays above. */
+  gfRooms?: boolean;
   /** Round 7: the awning measured on a street panorama (measure-awning.ts, staged per pand), over the window in this
    *  colour, in place of the template's (the black awnings of Unique Eyefashion, Gall & Gall). Absent: the template's. */
   awning?: string;
@@ -758,13 +776,17 @@ function shopRoom(b: Builder, template: string, props: NonNullable<(typeof SHOP_
  */
 const hexOf = (n: number): string => '#' + n.toString(16).padStart(6, '0');
 function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number): void {
-  const id = (input.chain?.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // The chain's word, else the shop's own (an independent's name keys its room: Hong Kong -> the toko room, note 171d2e91).
+  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
   b.put(roomTris(input.template, c0, c1, base, head, `${input.seed}:bay${bay}`, undefined, look), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
   const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2;
   b.put(interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v), p => [mid + p[0], p[1], base + p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
 }
+
+/** The near-room tier: the dark backing behind a room bay's pane in the walls chunk (closes the wall cut). */
+const ROOM_BACKING_HEX = '#1c1a18';
 
 /** Lane shop-variety: a goods tile as drawn (its triangles in `out`, its span, bay, tile index and uv rect), for
  *  varyPanes to swap once the whole front's tiles and doors are known. */
@@ -860,6 +882,12 @@ export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boole
 }
 
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
+  const out = frontTris(input, e, s0, s1, base, groundM);
+  // The near-room tier's rooms chunk carries the rooms and nothing else of the front.
+  return input.roomTier === 'rooms' ? out.filter(t => t.tag === 'room') : out;
+}
+
+function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   // Lane retail-real: a chain (retailChains.ts) draws its type's template under its own board and letter colours.
   const look0 = chainLook(input);
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
@@ -980,8 +1008,17 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
     const room3d = !!input.rooms?.includes(bay) && shop3dInteriorsOn(), room = room3d || !!input.rooms?.includes(bay) && !!props?.inside;
     b.panel(c0, c1, props?.inside && !room ? INSIDE.riserOutM : 0.04, base, zr, riser, false, 0.92);
     b.slab(c0 - 0.02, c1 + 0.02, 0.01, FRONT.sillOutM + 0.02, zr - 0.05, zr, frame, 'top');
-    if (room3d) {
+    if (room3d && input.roomTier === 'walls') {
+      // The near-room tier: the bay keeps its pane (goods over a dark backing that closes the cut) until the rooms chunk
+      // arrives and hides it.
+      const from = b.out.length;
+      b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
+      fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs);
+      for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
+    } else if (room3d) {
+      const from = b.out.length;
       shopRoom3d(b, input, c0, c1, base, head, bay);
+      for (let i = from; i < b.out.length; i++) b.out[i].tag = 'room';
     } else if (room) {
       shopRoom(b, input.template, props!, c0, c1, base, head, input.seed, bay);
     } else fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs);
@@ -1139,7 +1176,17 @@ export function groundFloorOpenings(gf: GroundFloorDraw, s0: number, s1: number,
  * The ground floor of `gf` on the wall `e` over [s0, s1], ground storey [base, top], with the shop `input` in its
  * shop openings. Returns flat triangles in the sign layer, like retailFrontTris.
  */
+/** Lane shop-host-fit: the least luma difference between a hosted board and its lettering (0..1). */
+/** A ground-floor front's fascia overhangs its end piers by this much, so no end face shares a pier side's plane (m). */
+export const GF_END_CLEAR_M = 0.006;
+export const HOST_INK_CONTRAST = 0.35;
+
 export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFrame, s0: number, s1: number, base: number, top: number): FrontTri[] {
+  const out = groundFloorTris(input, gf, e, s0, s1, base, top);
+  return input.gfRooms && input.roomTier === 'rooms' ? out.filter(t => t.tag === 'room') : out;
+}
+
+function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFrame, s0: number, s1: number, base: number, top: number): FrontTri[] {
   if (s1 - s0 < 1.2 || !gf.openings.length) return [];
   // Fix round (blind round 1, 5-5-3: bright painted fronts where the photos show dark recessed ones): the frame, a painted
   // pui and the fascia are dark unless the record (a confident read: groundFloor/read.ts), a photo-read frame colour or a
@@ -1149,7 +1196,7 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   // flatten every host front; it takes the tenant's measured paint / board / frame, else its template's look.
   const hosted = !!input.hostLook && !input.neutral, hostPaint = hosted ? input.frameHex ?? input.paint : undefined;
   const look0 = frontLook(input), look: TemplateLook = brandish || hosted ? look0 : { ...look0, awning: undefined, blade: undefined, lit: false }, b = new Builder(e);
-  b.far = !!input.far;
+  b.far = !!input.far; b.backs = true;
   const painted = gf.groundFinish.material === 'painted-pui';
   const finish = gf.groundFinish.hex ?? (gf.groundFinish.material === 'brick' && input.wallHex ? input.wallHex : painted ? input.frameHex ?? (hosted ? hostPaint ?? look.surround ?? look.frame : undefined) ?? GF_DARK : GF_FINISH_HEX[gf.groundFinish.material]);
   const masonry = !painted;
@@ -1167,7 +1214,12 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
       for (let z = base; z < top - 0.05; z += GF_DEPTH.courseM) b.slab(p0 + 0.015, p1 - 0.015, out - GF_DEPTH.channelM, out, z + 0.03, Math.min(top, z + GF_DEPTH.courseM) - 0.01, hex, 'top');
       b.face([b.P(p0, 0, base), b.P(p0, out - GF_DEPTH.channelM, base), b.P(p0, out - GF_DEPTH.channelM, top), b.P(p0, 0, top)], b.N(-1, 0, 0), shadeHex(hex, 0.85));
       b.face([b.P(p1, 0, base), b.P(p1, out - GF_DEPTH.channelM, base), b.P(p1, out - GF_DEPTH.channelM, top), b.P(p1, 0, top)], b.N(1, 0, 0), shadeHex(hex, 0.85));
-    } else b.fin(p0, p1, 0, out, base, top, hex);
+    } else {
+      // Note 8d7fa6e3 round 2: a pier beside an opening runs its side back to the glass line as one face, in place of the
+      // opening's reveal there, so no T-junction is left along the wall line to leak pinholes (dark dots after round 1).
+      const abuts = ops.some(o => Math.abs(o.a0 - p1) < 1e-3 || Math.abs(o.a1 - p0) < 1e-3);
+      b.fin(p0, p1, abuts ? -recess : 0, out, base, top, hex);
+    }
   }
   // The finish over and under each opening: the spandrel to the storey top (following an arch), the stall under a sill.
   for (const o of ops) {
@@ -1176,14 +1228,18 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
       const [x0, y0] = line[i - 1], [x1, y1] = line[i];
       b.face([b.P(x0, 0, y0), b.P(x1, 0, y1), b.P(x1, 0, top), b.P(x0, 0, top)], b.N(0, 1, 0), finish);
     }
+    // Note 8d7fa6e3: the spandrel's crack-catcher (Builder.fin's back), over the head's crown to the storey top.
+    if (!b.far) b.panel(o.a0, o.a1, -FIN_BACK_M, o.crown, top, shadeHex(finish, 0.6));
     if (o.z0 - base > 0.05) {
       b.panel(o.a0, o.a1, 0, base, o.z0, gf.plinth.kind !== 'none' ? shadeHex(finish, 0.82) : finish);
       b.slab(o.a0 - 0.03, o.a1 + 0.03, 0, FRONT.sillOutM + 0.02, o.z0 - 0.05, o.z0, masonry ? shadeHex(finish, 1.08) : frame, 'top');
     }
     // Reveals into the cut wall: both sides to the spring, the soffit or the arch's intrados, in the finish's shade.
     const rev = shadeHex(finish, 0.62);
-    b.face([b.P(o.a0, -recess, o.z0), b.P(o.a0, 0, o.z0), b.P(o.a0, 0, o.spring), b.P(o.a0, -recess, o.spring)], b.N(1, 0, 0), rev);
-    b.face([b.P(o.a1, -recess, o.z0), b.P(o.a1, 0, o.z0), b.P(o.a1, 0, o.spring), b.P(o.a1, -recess, o.spring)], b.N(-1, 0, 0), rev);
+    // A plain pier abutting the side draws that reveal itself (its side runs back to the glass line, above).
+    const pierAt = (a: number, side: 0 | 1) => gf.piers.some(p => !p.rusticated && Math.abs(s0 + (side ? p.a0 : p.a1) * W - a) < 1e-3 && (p.a1 - p.a0) * W >= 0.02);
+    if (!pierAt(o.a0, 0)) b.face([b.P(o.a0, -recess, o.z0), b.P(o.a0, 0, o.z0), b.P(o.a0, 0, o.spring), b.P(o.a0, -recess, o.spring)], b.N(1, 0, 0), rev);
+    if (!pierAt(o.a1, 1)) b.face([b.P(o.a1, -recess, o.z0), b.P(o.a1, 0, o.z0), b.P(o.a1, 0, o.spring), b.P(o.a1, -recess, o.spring)], b.N(-1, 0, 0), rev);
     for (let i = 1; i < line.length; i++) {
       const [x0, y0] = line[i - 1], [x1, y1] = line[i], nx = y1 - y0, nz = -(x1 - x0), l = Math.hypot(nx, nz) || 1;
       const n = b.N(nx / l, 0, nz / l);
@@ -1201,7 +1257,10 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : boardWord(look, input.word, input.ownWord);
   const boardHex = gf.fascia.hex ?? (input.chain?.fascia ?? (brandish || hosted ? look.fascia : GF_DARK));
-  const ink = input.chain?.letters ?? (hosted && input.board && !input.logo && gf.fascia.hex === input.board.fascia ? input.board.letters : brandish || hosted || gf.fascia.hex ? look.letters : '#efe9dc');
+  const ink0 = input.chain?.letters ?? (hosted && input.board && !input.logo && gf.fascia.hex === input.board.fascia ? input.board.letters : brandish || hosted || gf.fascia.hex ? look.letters : '#efe9dc');
+  // Lane shop-host-fit ride (Haarlemmerdijk: KOAD, Sara Beauty lettered cream on a measured pale board): a hosted board
+  // keeps its name legible, near-black on a light board and cream on a dark one, when the ink would not contrast.
+  const ink = hosted && Math.abs(hexLuma(ink0) - hexLuma(boardHex)) < HOST_INK_CONTRAST ? (hexLuma(boardHex) > 0.3 ? '#1d1d1b' : '#f4f1ea') : ink0;
   // A sign outside the openings that finds no room over them (a head the storey cannot press further) goes up as a board
   // in its opening instead, so the shop keeps its name (fix round 2); a read of no sign stays bare.
   const sgOut = signIdx !== undefined ? ops[signIdx] : undefined, crownMax = Math.max(...ops.map(o => o.crown));
@@ -1249,9 +1308,17 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
         if (c1 - c0 < 0.4) continue;
         const seed = baySeed(`${input.seed}:${i}`, bay), panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
-        if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
-        else fillPanes(bb, look, input, c0, c1, zr, glassTop, i * 4 + bay, panes, pw, seed, recs);
-        if (props?.inside) insideRelief(bb, props, c0, c1, o.z0, glassTop, input.seed, i * 4 + bay, look.lit);
+        const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
+        if (room3d && input.roomTier !== 'walls') {
+          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay);
+          for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
+        } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
+        else {
+          if (room3d) bb.panel(c0, c1, 0.006, zr, glassTop, ROOM_BACKING_HEX, false, 0.9);
+          fillPanes(bb, look, input, c0, c1, zr, glassTop, i * 4 + bay, panes, pw, seed, recs);
+          if (room3d) for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'pane';
+        }
+        if (props?.inside && !room3d) insideRelief(bb, props, c0, c1, o.z0, glassTop, input.seed, i * 4 + bay, look.lit);
         for (let k = 1; k < panes; k++) { const a = c0 + k * pw; bb.panel(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.frameOutM - 0.03, zr, glassTop, frame); }
       }
       if (signHere) {
@@ -1279,7 +1346,9 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   if (gf.sign.kind === 'fascia' && !gf.fascia.inOpening) {
     const h = Math.min(gf.fascia.heightM ?? FRONT.fasciaM, 1.0), z1 = top - 0.08, z0 = Math.max(crownTop + 0.04, z1 - h);
     if (z1 - z0 >= 0.25) {
-      b.slab(s0, s1, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
+      // Lane shops-ride-review (note 8d7fa6e3): the board's ends stand GF_END_CLEAR_M past the end piers' sides, which
+      // shared their plane and flickered in dotted lines up the front's two outer posts.
+      b.slab(s0 - GF_END_CLEAR_M, s1 + GF_END_CLEAR_M, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
       letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
     }
   } else if (gf.sign.kind === 'wall-letters' && sg && word) {

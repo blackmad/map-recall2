@@ -34,7 +34,8 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(sla)$/.test(k) || tpl === 'sla') return 'saladBar';
   if (/^(ekoplaza|odin)/.test(k)) return 'organic';
   if (/^(jamin)/.test(k)) return 'candy';
-  if (/^(amazing-oriental)/.test(k) || tpl === 'toko') return 'toko';
+  // Asian supermarkets by name (note 171d2e91, Hong Kong, Kinkerstraat; Amsterdam's others): the toko room.
+  if (/^(amazing-oriental|hong-kong|oriental|asia|asian|toko|wah-nam-hong|dun-yong|tjin|kam-yin|sun-ming|lucky-mart|new-king|eko-asia|asian-food)/.test(k) || tpl === 'toko') return 'toko';
   if (/^(rataplan|used-products)/.test(k) || tpl === 'secondHand') return 'thrift';
   if (/^(praxis|gamma|karwei|toolstation|bouwmaat|pontmeyer|technische-unie)/.test(k)) return 'hardware';
   if (/^(intertoys|pipoos)/.test(k)) return 'toys';

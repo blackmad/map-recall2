@@ -12,6 +12,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { loadMaterialSoup } from '../landmarks/material-soup.ts';
 import { chunkMetres } from '../../src/canalRecall/world/shellMesh.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
 
 export const HELP = `node --import tsx scripts/house-audit/suppressed-faces.ts [flags]   (npm run house:audit once the integrator adds it)
 
@@ -146,7 +147,7 @@ function loadFootprints(): { rings: Ring[]; edges: Grid<Edge>; byPand: Map<strin
   }
   // Named roads (streets-routing.json: the routing ways with names; the same file the runtime's street fronts read).
   const streetsGrid = new Grid<{ name: string; highway: string; ax: number; ay: number; bx: number; by: number }>(20);
-  for (const w of readJson(path.join(EXTRACT, 'streets-routing.json')) as { name: string; highway: string; path: number[][] }[]) {
+  for (const w of routingWayRecords(readJson(path.join(EXTRACT, 'streets-routing.json')) as { name: string; highway: string; path: [number, number][]; paths?: [number, number][][] }[])) {
     if (!w.name || SKIP_HIGHWAY.test(w.highway) || !w.path || w.path.length < 2) continue;
     // path is [lat, lng]
     const pts = w.path.map(([lat, lng]) => chunkMetres(lng, lat) as V2);

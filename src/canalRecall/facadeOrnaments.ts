@@ -21,6 +21,7 @@ import type { FacadeStyle } from './genericFacades.js';
 import { pilasterHex } from './look/pilasterTone.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { HEAD, headGrammarOf, headPieces, headRise, type HeadGrammar } from './houseLine/headGrammar.js';
+import { cornerFitOn } from './feedbackLateFlags.js';
 
 // --- Palette ---------------------------------------------------------------------
 export const WHITE = '#efece4', CREAM = '#e4d9bf', STONE = '#cfc6b4', SANDSTONE = '#cdbb98', BLUESTONE = '#5b6066';
@@ -1501,7 +1502,15 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   { id: 'corner-sculpture', styles: ['school'], p: 0.2, street: true, build: (c, s, r) => {
     // A sculpted stone piece at a corner over the ground floor: blocks stepping out, then a head.
     if (c.layout.storeys < 1) return;
-    const right = r < 0.5, z = storeyZ(c, 0) - 0.2, L = c.f.len;
+    let right = r < 0.5, z = storeyZ(c, 0) - 0.2;
+    const L = c.f.len;
+    // cornerFit (default on, `?cornerFit=0` off): at the street corner, never a party wall mid-row; above a shop's board, not through it.
+    if (cornerFitOn()) {
+      const ends = c.streetCornerEnds;
+      if (!ends || (!ends.start && !ends.end)) return;
+      if (ends.start !== ends.end) right = ends.end;
+      if (c.shopfront) z = storeyZ(c, 0) + 0.4;
+    }
     const at = (a0: number, a1: number) => (right ? [L - a1, L - a0] : [a0, a1]) as [number, number];
     for (const [a0, a1, o, z0, z1] of [[0, 0.7, 0.3, z - 0.35, z], [0, 0.55, 0.48, z, z + 0.45], [0, 0.4, 0.58, z + 0.45, z + 0.95], [0.08, 0.32, 0.5, z + 0.95, z + 1.2]] as const) {
       const [p, q] = at(a0, a1); s.box(c.f, p, q, 0, o, z0, z1, SANDSTONE, true);
@@ -1510,7 +1519,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   { id: 'school-tower', styles: ['school'], p: 0.1, wide: true, street: true, rise: 2.3, build: (c, s, r) => {
     // A corner tower: one end of the block carried two metres above the roof, a tall slit window in it.
     if (c.f.len < 8 || c.layout.storeys < 2) return;
-    const L = c.f.len, w = 1.6, a0 = r < 0.5 ? 0 : L - w, brick = shadeHex(c.wallHex, 0.86);
+    let right = r >= 0.5;
+    // cornerFit (default on, `?cornerFit=0` off): a corner tower stands on the street corner, never on a party wall mid-row.
+    if (cornerFitOn()) { const ends = c.streetCornerEnds; if (!ends || (!ends.start && !ends.end)) return; if (ends.start !== ends.end) right = ends.end; }
+    const L = c.f.len, w = 1.6, a0 = right ? L - w : 0, brick = shadeHex(c.wallHex, 0.86);
     s.box(c.f, a0, a0 + w, 0, 0.4, storeyZ(c, 0), c.top + 2.0, brick, true, true);
     s.box(c.f, a0 - 0.05, a0 + w + 0.05, -0.05, 0.48, c.top + 2.0, c.top + 2.15, CREAM, true, true);
     s.strip(c.f, a0 + w / 2 - 0.2, a0 + w / 2 + 0.2, 0.42, storeyZ(c, 1), c.top + 1.6, '#4d5f6b', 0.02);
