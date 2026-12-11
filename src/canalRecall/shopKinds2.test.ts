@@ -56,3 +56,9 @@ test('Pamela: the brownBar front (held, but drawn once its real look was accepte
     assert.equal(meshBuildingFor(on as never, 'photo')?.retailFront?.template, 'queerBar');
   } finally { delete g.__canalRecallShopKinds2; setShopTemplates(null); }
 });
+
+test('a refined kind is never emptier than the template it replaces: appliance keeps the electronics goods, queerBar the brown-bar goods', async () => {
+  const { INDIE_LOOKS } = await import('./retailIndependents.js');
+  assert.equal(INDIE_LOOKS.appliance.goods, INDIE_LOOKS.electronics.goods);
+  assert.equal(INDIE_LOOKS.queerBar.goods, 'brownBar');
+});

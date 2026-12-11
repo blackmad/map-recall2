@@ -232,8 +232,10 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   veterinary: { fascia: '#2c4e42', letters: '#f4f2ec', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
   // Lane shop-interiors-20261211: no goods tiles; the glass shows the trade's room (look/shopRoomAtlas.ts, `?shopRooms2=1`).
   lighting: { fascia: '#26231f', letters: '#f4e2b8', word: 'name', content: 'shelves', lit: true, face: 'serif' },
-  appliance: { fascia: '#f4f5f6', letters: '#1d5fb4', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
-  queerBar: { fascia: '#1e1824', letters: '#ffd2ec', word: 'name', content: 'counter', lit: true, face: 'serif' },
+  // Lane shop-interiors: refined kinds keep the goods of the template they replace (electronics, brownBar) so a front
+  // with no room cut (Coolblue, Bilderdijkstraat) is never emptier than before; a cut room still draws instead.
+  appliance: { fascia: '#f4f5f6', letters: '#1d5fb4', word: 'name', content: 'shelves', lit: true, goods: 'phones', face: 'condensed' },
+  queerBar: { fascia: '#1e1824', letters: '#ffd2ec', word: 'name', content: 'counter', lit: true, goods: 'brownBar', face: 'serif' },
 };
 
 /**
