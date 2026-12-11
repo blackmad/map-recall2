@@ -1,0 +1,14 @@
+{
+ "id": "herengracht-155-165",
+ "name": "Herengracht 155-165 and Oude Leliestraat 4-14",
+ "heightMetres": 20,
+ "galleryView": {"yawDeg": 300, "pitchDeg": 12},
+ "bagYear": 1757,
+ "surveyedSource": "BAG pand 0363100012167683 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 13 panden",
+ "identity": {
+  "addresses": "panden 0363100012167683 and 0363100012176009 Herengracht 155; 0363100012167681 Herengracht 157; 0363100012167680 Herengracht 159; 0363100012167679 Herengracht 161; 0363100012167668 Herengracht 163; 0363100012167660 Herengracht 165; 0363100012167662 Oude Leliestraat 14; 0363100012167663 Oude Leliestraat 12; 0363100012167675 Oude Leliestraat 10; 0363100012167674 Oude Leliestraat 8; 0363100012167673 Oude Leliestraat 6; 0363100012167672 Oude Leliestraat 4 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 1560 (155), 1561 (157), 1562 (159), 1564 (161), 1563 (163), 1565 (165), 3528 (OL 14), 3527 (OL 12), 3526 (OL 10), 3525 (OL 8), 3524 (OL 6), 3523 (OL 4)"
+ },
+ "materialOverrides": {"brick": "#6e5148", "red": "#5e3f35", "bronze": "#6a4a40", "greyBrick": "#4f3b35", "ochre": "#2f3236", "pink": "#6a4438", "blue": "#5f6164", "copper": "#5f4740", "gold": "#4e3c36", "green": "#26332f", "white": "#c5cbcd", "stone": "#e8e6df", "sandstone": "#d8d0bd", "concrete": "#7e7b75", "frame": "#eceae3", "dark": "#2b2d2f", "slate": "#4a4846"},
+ "attribution": {"title": "Herengracht 155-165 and Oude Leliestraat 4-14", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"}
+}

@@ -1,9 +1,11 @@
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {roofHeightAt, type Frame} from './nearbar-kit';
+import {put, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
 import {cutGable, type GableOpening} from './shell-gable-fit';
+import {shutterLeaves, type ShutterOptions} from '../../src/canalRecall/landmarks/shutterLeaves';
+import * as T from 'three';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -25,7 +27,25 @@ export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
    * foot, lane mon-gable-cut-20261211): the wall's part is cut open at the top up to the wall's top, the frame is drawn to y[1],
    * and the gable carries the rest of the cut (`gableWall` openings, the same s, w and y). Absent: an opening past the
    * wall's top is dropped as before. */
-  gable?: boolean};
+  gable?: boolean;
+  /** Shutter leaves hinged on the opening's jambs (lane mon-herengracht-155-165-20261211: Herengracht 157's loading doors,
+   * their pale pairs folded back flat on the brick): `shutterLeaves` lays them out, `c` their colour. An opening split by a wall
+   * piece's end hangs both leaves once, from the piece holding its middle. Absent: no leaves, as before. */
+  shutters?: Shutters};
+/** Shutter leaves at an opening: the layout options (`shutterLeaves`), their colour and, on a gable solid standing proud of
+ * the wall, how far the hinge line stands out (`out`, default 0: the wall face). */
+export type Shutters = ShutterOptions & {c: Col; out?: number};
+/** Draws the shutter leaves at an opening `w` wide centred at `t` on frame `F`, spanning `y` (see `shutterLeaves`). */
+export function drawShutters(b: BuildingTools, F: FR, t: number, w: number, y: [number, number], sh: Shutters) {
+  const out = sh.out ?? 0;
+  for (const leaf of shutterLeaves(t, w, y, sh)) {
+    const g = new T.BoxGeometry(leaf.x[1] - leaf.x[0], leaf.y1 - leaf.y0, leaf.z[1] - leaf.z[0])
+      .translate((leaf.x[0] + leaf.x[1]) / 2, (leaf.y1 - leaf.y0) / 2, (leaf.z[0] + leaf.z[1]) / 2).rotateY(leaf.rotY);
+    // put() turns local +z onto the frame's normal: a pre-turned leaf is turned once more by the frame's own angle
+    put(b, F.f, g, leaf.hinge, leaf.y0, out, sh.c);
+    for (const r of leaf.rails) slab(b, F.f, r.t, r.y, r.w, r.h, r.d, sh.c, out + r.o);
+  }
+}
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
  * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
 export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col;
@@ -215,6 +235,7 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
     const whole = win.head.whole ?? {t, w};
     pointedHead(b, F, whole.t, whole.w, win.head.spring, win.y[1], o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head, [t - w / 2, t + w / 2]);
   }
+  if (win.shutters) drawShutters(b, F, t, w, win.y, win.shutters);
 }
 /**
  * The two arcs of a pointed arch `w` wide springing at y = `spring` with its apex at `apex`, centred on t = 0, each centred on
@@ -425,7 +446,11 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       if (c - a < Math.min(runOn ? 0.05 : 0.45, win.w * 0.6)) continue;
       const share = (c - a) / win.w, cols = win.o?.cols ? Math.max(1, Math.round(win.o.cols * share)) : undefined;
       const head = win.head && c - a < win.w - 1e-6 ? {head: {...win.head, whole: {t: win.s - s0 - p0, w: win.w}}} : {};
-      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head}, o.defaults ?? {});
+      // an opening split by a wall piece's end (an across gable's front takes a vertex under its ridge): the piece holding its
+      // middle hangs both leaves at the whole opening's jambs, the other pieces none
+      const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
+      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head, ...split}, o.defaults ?? {});
+      if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);
     }
   }
   const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]);

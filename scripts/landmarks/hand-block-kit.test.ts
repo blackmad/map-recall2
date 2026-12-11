@@ -1133,3 +1133,74 @@ test('houseShells jog: a stoop BAG draws before the front is left off and the fr
   // a jog line no corner stands before: the same shells as without it
   assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {...base, jog: {a: [0, -2], n: [0, -1]}}}).surfaces, plain.surfaces);
 });
+
+// ---- shutter leaves (lane mon-herengracht-155-165-20261211) ------------------------------------------------------------
+import {drawShutters} from './hand-block-kit';
+
+test('Win.shutters: leaves beside a drawn opening, in their colour; absent, exactly as before', () => {
+  const win = (shutters?: boolean): BlockOpts => ({...base(),
+    fronts: [{tag: 'w', a: [12, 0], b: [0, 0], n: [0, -1], segs: [{s: [0, 12], bands: [[99, 'brick']], wins: [{s: 6, w: 1.6, y: [2, 4],
+      ...(shutters ? {shutters: {c: 'white' as const, width: 0.8}} : {})}]}]}]});
+  const none = recorder(), on = recorder();
+  buildHandBlock(none.b, win());
+  buildHandBlock(on.b, win(true));
+  assert.ok(!none.perColour.has('white'));
+  // two leaves, a box each
+  assert.equal(on.perColour.get('white'), 2 * 24);
+  assert.deepEqual(on.log.filter(l => !l.includes(':white:')), none.log);
+});
+
+test('drawShutters: a flat-open leaf lies on the wall face beside the jamb, nothing inside the opening', () => {
+  const f = {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, r = recorder();
+  drawShutters(r.b, {f, len: 10}, 5, 2, [1, 3], {c: 'white', leaves: 1, width: 1});
+  const xs: number[] = [], zs: number[] = [];
+  for (const l of r.log) { const v = l.split(':')[2].split(',').map(Number); for (let i = 0; i < v.length; i += 3) { xs.push(v[i]); zs.push(v[i + 2]); } }
+  assert.deepEqual([Math.min(...xs), Math.max(...xs)].map(v => +v.toFixed(4)), [3, 4]);
+  assert.deepEqual([Math.min(...zs), Math.max(...zs)].map(v => +v.toFixed(4)), [0, 0.06]);
+});
+
+// ---- shutterLeaves layout (src/canalRecall/landmarks/shutterLeaves.ts; lane mon-herengracht-155-165-20261211) ----------
+import {shutterLeaves} from '../../src/canalRecall/landmarks/shutterLeaves';
+
+const span = (c: [number, number][], k: 0 | 1) => [Math.min(...c.map(p => p[k])), Math.max(...c.map(p => p[k]))];
+
+test('a pair folded flat lies on the wall either side of the opening, its thickness proud of the face', () => {
+  // Herengracht 157: a 1.75 m loading door at t = 3, leaves 0.85 m
+  const [l, r] = shutterLeaves(3, 1.75, [4, 5.5], {width: 0.85});
+  assert.equal(l.side, -1);
+  assert.deepEqual(span(l.corners, 0), [3 - 0.875 - 0.85, 3 - 0.875]);
+  assert.deepEqual(span(r.corners, 0), [3 + 0.875, 3 + 0.875 + 0.85]);
+  for (const leaf of [l, r]) {
+    assert.deepEqual(span(leaf.corners, 1), [0, 0.06]);
+    assert.equal(leaf.y0, 4);
+    assert.equal(leaf.y1, 5.5);
+  }
+});
+
+test('closed leaves meet in the middle of the opening in front of it; square-open ones stand off the wall at the jambs', () => {
+  const [l, r] = shutterLeaves(0, 2, [0, 2], {open: 0});
+  assert.deepEqual(span(l.corners, 0), [-1, 0]);
+  assert.deepEqual(span(r.corners, 0), [0, 1]);
+  assert.deepEqual(span(l.corners, 1), [0, 0.06]);
+  const [ls, rs] = shutterLeaves(0, 2, [0, 2], {open: 90});
+  assert.deepEqual(span(ls.corners, 1), [0, 1]);
+  assert.deepEqual(span(ls.corners, 0), [-1.06, -1]);
+  assert.deepEqual(span(rs.corners, 0), [1, 1.06]);
+});
+
+test('one leaf hangs on the side asked; leaves span their own height; rails only on flat leaves', () => {
+  const [one] = shutterLeaves(0, 1, [0, 2], {leaves: 1, side: 1, y: [0.2, 1.8]});
+  assert.equal(one.side, 1);
+  assert.deepEqual(span(one.corners, 0), [0.5, 1.5]);
+  assert.equal(one.y0, 0.2);
+  const [a] = shutterLeaves(0, 1, [0, 2], {rails: 2});
+  assert.equal(a.rails.length, 2);
+  assert.ok(a.rails.every(r => r.o === 0.06 && r.d >= 0.05 && r.y > 0 && r.y + r.h < 2));
+  assert.equal(shutterLeaves(0, 1, [0, 2], {rails: 2, open: 120})[0].rails.length, 0);
+});
+
+test('bad input throws', () => {
+  assert.throws(() => shutterLeaves(0, 0, [0, 1]));
+  assert.throws(() => shutterLeaves(0, 1, [1, 1]));
+  assert.throws(() => shutterLeaves(0, 1, [0, 1], {open: 200}));
+});

@@ -10547,5 +10547,18 @@
    "triangles": 400,
    "cap": 400
   }
+ },
+ "herengracht-155-165": {
+  "sourceHash": "81cbd61089663f20",
+  "buildVersion": 2,
+  "bytes": 76532,
+  "triangles": 3544,
+  "lod2": {
+   "sourceHash": "81cbd61089663f20",
+   "buildVersion": 6,
+   "bytes": 16956,
+   "triangles": 386,
+   "cap": 400
+  }
  }
 }
