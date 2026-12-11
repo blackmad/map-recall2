@@ -132,6 +132,8 @@ test('renderer: no record leaves the template front byte-identical', () => {
   const hash = (v: unknown) => { let h = 2166136261; const s = JSON.stringify(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
   // The golden was written from origin/main's retailFront.ts (base 92446e4c7; bestseller, bike and souvenir re-taken at the 2026-11-19 merge, where main moved them) for every template; the fillPanes
   // extraction and the inset mode must not move a byte of it.
+  // febo re-taken 2026-12-11 (a44fd07810, David's ruling): the FEBO template itself moved from the yellow board to red
+  // letters on a white board (retailTemplates.ts LOOKS_N, BRAND_RULINGS); only febo moved.
   // Lane shop-interiors-20261211: the golden is the template path; the Storefronts 2.0 props (`?shop3dInteriors`,
   // default on) are budgeted in retailGround.test.ts, so the golden is taken with them off.
   const g = globalThis as { __canalRecallShop3dInteriors?: boolean };
