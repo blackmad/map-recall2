@@ -98,3 +98,7 @@ firestore-debug.log
 
 # per-worktree dev port written by scripts/worktrees/new.sh
 .worktree-port
+
+# incremental type-check state, per worktree (scripts/gate/lint.ts)
+.tsbuildinfo
+.tsbuildinfo.lock

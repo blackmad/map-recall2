@@ -422,6 +422,33 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
+## Gate speed follow-ups (P1, 2026-12-11) — HISTORY "Lint, the gate and the machine stop repeating work"
+
+- **Not verified: CI under Node 24.** The runner, `lint.ts` (Node's type stripping, no tsx) and the unit tests ran only under Node 26; fetching a Node 24 binary to try them was refused by the session's permissions. The first CI run with this change is the check. If `lint` fails there on the `.ts` entry point, point the script at `tsx scripts/gate/lint.ts`.
+- **Not verified: a full gate with the browser specs and Storybook.** Both audit runs left out `test:look-e2e`, `test:baked-fabric` and `build-storybook`. They run through `npm run` as before, the specs still one at a time through the browser queue.
+- **Cold-run long poles.** They decide a cold gate (69 min at load 80–106) and CI's `core` job (21 min). Profile on a quiet machine first; the afternoon's load was 60–110. Times from the cold run:
+  - `crossingAudit.test.ts`, 1,878 s: `auditCity()` builds every cell twice;
+  - `check:ground-spots`, 1,839 s;
+  - `check:bridge-gaps` shards, 1,385–1,566 s: each shard initialises three `GroundStore`s for two or three regressions;
+  - `check:rail-joins`, 1,294 s on 4 slots.
+- **Where the gate is still coarse** (`npm run gate:report -- --replay=400`; a commit repeats 4.1 % of the gate's work on average). In order of the work real commits repeat:
+  - **Three landmark audits, 39 %.** `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` check every landmark again when one is added (110–119 of 400 commits; 1,489 s together at load 100). Timed at load 20, the abutters audit is 156 s: 49 s deriving model footprints (GLB decode) and 107 s finding and scoring candidates. A decode cache alone is therefore 1.4× at best. The real fix is to remember each landmark's verdict, keyed by its footprint, the building tiles under it, the suppressed ids there and its facts; the suppressed-id list is city-wide today, so this is a change for whoever owns those audits. Not started.
+  - **`ownGround.test.ts`, 8 %** (1,054 s). It builds houses as well as ground, so it runs again for building-recipe and shop edits (`gate:report -- --why=ownGround.test.ts,src/canalRecall/buildingRecipe/fit.ts` prints the chain). Splitting the ground-only tests into their own file would let the cache keep them.
+  - **Ground long poles, 20 %, on 6 of 400 commits** (`engine/loadSlice.ts`, `look/palette.ts`): rare; leave.
+  - **World cell tests** (`cellFormat.test.ts` 192 s, `worldStreamer.test.ts` 144 s) run in full for every recompiled cell, 66–68 of 400 commits.
+- **Units still refused by the cache** (36, 133 s per gate; `npm run gate:report -- --reasons`):
+  - `tileBuildings/golden.test.ts` (31–102 s) reads `~/Code/map-recall2-source-data/models`, outside the checkout;
+  - `blockFace/lean/round20.test.ts` and `round11.test.ts` (33–95 s) start `npx`;
+  - `check:underground-buildings` and `check:osm-min-level` read `.cache/osm-source/derived/amsterdam-buildings.geojsonseq`;
+  - 7 units load the canvas addon (`@napi-rs/canvas`);
+  - `test:lod1-semantic-tags` is refused for a probe of `/private/var/tsconfig.json`: the rule that ignores resolution walking up covers the checkout's ancestors, not the scratch directory's.
+- **Steps that always run:** `build-storybook` (73 s), `check:signature-bundle` (50 s), `test:canal-answer-path`, the two browser specs.
+- **Hooks.** The installed hooks call `npm run lint`, so a worktree gets the memory once it contains this change; lanes cut before the merge keep the old full check until they take main.
+- **Other heavy commands take no machine slot:** world compiles, manual landmark rebuilds, capture campaigns.
+- **`Results.uncached()` in `scripts/gate/results.ts`** lists records stored under other ids as well and is no longer used. Remove it with the next real change to that file: any change to it forgets every stored result, so it was left in place.
+- **`scripts/worktrees/new.sh` makes full checkouts.** Its clone reference (`integrator-transvaal-20261031`) was pruned, so each new lane writes 61,645 files and about 1.2 GB instead of an APFS clone. It needs a reference that is kept; the primary checkout will not do, because it holds nested `.claude/worktrees`.
+- **For David:** Spotlight indexes every worktree (`mds_stores` at 17 % CPU). Adding `~/Code/map-recall2-worktrees` to Spotlight's privacy list in System Settings stops that.
+
 ## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; further set-in batches only alongside other work on a model)
 
 - **Goal:** set the existing proud "sticker" glass into a reveal on about 320 landmark GLBs without re-laying their grids.
