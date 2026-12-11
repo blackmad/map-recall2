@@ -18,7 +18,7 @@ import { INDIE_BREAKOUT_TEMPLATES, INDIE_TEMPLATES } from '../../src/canalRecall
 import { CHAIN_LOGO_PACK } from '../../src/canalRecall/retailChainLogos.gen.ts';
 
 type Counted = { key: string; name: string; n: number; wikidata: string; kinds: Record<string, number>; names: Record<string, number> };
-type Override = { fascia?: string; letters?: string; template?: RetailTemplate; skip?: boolean; word?: string; noLogo?: boolean; logoInk?: string; frame?: string; awning?: string; minAspect?: number; goods?: string };
+type Override = { fascia?: string; letters?: string; template?: RetailTemplate; skip?: boolean; word?: string; noLogo?: boolean; lettered?: boolean; logoInk?: string; frame?: string; awning?: string; minAspect?: number; goods?: string };
 const counted = JSON.parse(fs.readFileSync('data/retail-ground/chains-counted.json', 'utf8')) as Counted[];
 const prov = JSON.parse(fs.readFileSync('data/retail-ground/chain-logos/provenance.json', 'utf8')) as Record<string, Record<string, unknown>>;
 const overrides = (fs.existsSync('data/retail-ground/chain-overrides.json') ? JSON.parse(fs.readFileSync('data/retail-ground/chain-overrides.json', 'utf8')) : {}) as Record<string, Override>;
@@ -65,7 +65,10 @@ for (const c of counted) {
   // run re-typed 147 tabled chains (Starbucks -> coffeeBar, Lidl -> minimarket) and tabled 94 logo-less independents.
   const typedAny = templateForTags(tags), typed = typedAny && !INDIE_ONLY.has(typedAny) ? typedAny : null;
   if (typed && CHAIN_TEMPLATES.includes(typed)) { skippedRound6++; continue; }
-  const file = path.join('data/retail-ground/chain-logos', `${c.key}.png`), hasLogo = fs.existsSync(file) && !!prov[c.key];
+  // Lane shops-onesource-20261211: `lettered` drops a tabled chain's logo (KPN's old crown logo, Leen Bakker's white
+  // square), so the name is lettered in its board and letter colours. (`noLogo` is read only for FEBO, Stach and SLA; the
+  // entries that set it on tabled chains, bloem, leonidas, smullers, jd-sports, still draw their logos as before.)
+  const file = path.join('data/retail-ground/chain-logos', `${c.key}.png`), hasLogo = fs.existsSync(file) && !!prov[c.key] && !o.lettered;
   const template = o.template ?? typed ?? KIND[kind];
   if (!template || (!hasLogo && !typed && !c.wikidata)) { noLogoNoType++; continue; }
   let fascia = o.fascia, letters = o.letters;

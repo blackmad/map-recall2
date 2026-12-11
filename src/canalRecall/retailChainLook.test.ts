@@ -68,3 +68,19 @@ test('an unknown id is null; a chain whose real-only template has not won and ha
     if (['supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety'].includes(row.template)) assert.equal(l.drawn, 'none', key);
   }
 });
+
+test('chain-board-receipts.json: every changed chain draws its receipt colours; Het Zwarte Fietsenplan draws as the chain', async () => {
+  const fs = await import('node:fs');
+  const receipts = JSON.parse(fs.readFileSync(new URL('../../data/retail-ground/chain-board-receipts.json', import.meta.url), 'utf8')) as Record<string, { verdict: string; new?: { fascia: string; letters: string; lettered?: boolean } }>;
+  for (const [key, r] of Object.entries(receipts)) {
+    if (key.startsWith('_') || r.verdict !== 'changed') continue;
+    const l = effectiveChainLook(key, { real: true, chainBoard: true })!;
+    assert.equal(l.drawn, 'chain', key);
+    assert.equal(l.board, r.new!.fascia, key);
+    if (l.logo === null || r.new!.lettered) assert.equal(l.letters, r.new!.letters, key);
+    if (r.new!.lettered) assert.equal(l.logo, null, key);
+  }
+  const hzf = effectiveChainLook('het-zwarte-fietsenplan', { real: true })!;
+  assert.equal(hzf.drawn, 'chain');
+  assert.deepEqual(hzf.logo, { kind: 'chainPage', key: 'het-zwarte-fietsenplan' });
+});
