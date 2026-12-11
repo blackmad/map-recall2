@@ -16,11 +16,8 @@ import {chunkWallExposure} from '../look/chunkWallExposure.ts';
 import {chunkLod2IsCurrent} from './landmarkLod.ts';
 import {rowFrontFlagNow} from '../houseLine/rowFrontFlag.ts';
 import {kitRetailOn} from '../kitRetail/flag.ts';
-<<<<<<< HEAD
 import {chunkAnchor} from '../streetChunks/chunkDatum.ts';
-=======
 import {kitDressOn} from '../kitRetail/kitDress.ts';
->>>>>>> lane/shop-kit-dress-20261211
 
 export {pandIndexForFace} from '../streetChunks/extras.ts';
 
