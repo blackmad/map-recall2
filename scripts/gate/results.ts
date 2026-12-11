@@ -16,8 +16,8 @@
  *             skipped when a manifest under 7 days old matches the tree on every input and every output it wrote is
  *             still as it left it (so a skip and a run leave the same files behind).
  *
- * The id covers the command, Node's version, the platform, the installed packages and every environment variable the
- * repository's code names. Not covered, and why that is acceptable: the clock (a unit whose own sources call
+ * The id covers the command, Node's version, the platform, the installed packages, every environment variable the
+ * repository's code names, and the text of the tracer and of this file. Not covered, and why that is acceptable: the clock (a unit whose own sources call
  * `new Date()` is trusted for the same calendar day only; everything else for 7 days) and anything a unit computes
  * from nothing (randomness). CI runs every unit, uncached, on every push to main.
  */
@@ -28,7 +28,7 @@ import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, join, sep } from 'node:path';
 import { ABSENT, blobId, parseIndex, parseStatus } from './lintKey.ts';
 
-/** Bump when the tracer or these rules change what a manifest means: every stored result is then forgotten. */
+/** Part of every id, with the text of the tracer and of this file (`baseOf`): a change to either forgets every stored result. */
 export const TRACE_VERSION = 1;
 /** A directory, as the state of a path that was only probed. */
 export const DIRECTORY = 'dir';
@@ -402,10 +402,14 @@ export function envNames(root = process.cwd()): string[] {
   return [...names].sort();
 }
 
-/** Everything but the command that a verdict depends on: Node, the platform, the installed packages, the named environment. */
+/**
+ * Everything but the command that a verdict depends on: Node, the platform, the installed packages, the named
+ * environment, and the tracer and these rules themselves (a manifest means what they made it mean).
+ */
 export function baseOf(root = process.cwd(), env: NodeJS.ProcessEnv = process.env, names = envNames(root)): string {
+  const rules = ['./trace.mjs', './results.ts', './lintKey.ts'].map(file => createHash('sha256').update(readFileSync(new URL(file, import.meta.url))).digest('hex'));
   const installed = ['node_modules/.package-lock.json', 'package-lock.json'].map(path => join(root, path)).find(path => { try { return statSync(path).isFile(); } catch { return false; } });
   const packages = installed ? createHash('sha256').update(readFileSync(installed)).digest('hex') : 'none';
   const set = names.filter(name => env[name] !== undefined).map(name => `${name}=${env[name]}`);
-  return createHash('sha256').update([process.version, process.platform, process.arch, packages, ...set].join('\0')).digest('hex');
+  return createHash('sha256').update([process.version, process.platform, process.arch, packages, ...rules, ...set].join('\0')).digest('hex');
 }

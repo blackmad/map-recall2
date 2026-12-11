@@ -97,6 +97,36 @@ test('what cannot be followed is said: another program, a child with its own env
   assert.equal(reason('rewrite', `import { readFileSync, writeFileSync } from 'node:fs'; writeFileSync('in.txt', readFileSync('in.txt', 'utf8') + 'y');`), 'rewrites a file it read: in.txt');
 });
 
+test('sharp: the files it reads and writes in native code are recorded; another addon, or an SVG file, is refused', () => {
+  const sharpAt = JSON.stringify(fileURLToPath(new URL('../../node_modules/sharp', import.meta.url)));
+  const lead = `import { createRequire } from 'node:module'; const sharp = createRequire(import.meta.url)(${sharpAt});`;
+  const pixels = `{ create: { width: 4, height: 4, channels: 3, background: '#804020' } }`;
+  const unit = fixture('sharp', {
+    'make.mjs': `${lead} await sharp(${pixels}).png().toFile('in.png'); await sharp(${pixels}).png().toFile('over.png');`,
+    'main.mjs': `${lead}
+      const meta = await sharp('in.png').metadata();
+      await sharp('in.png').composite([{ input: 'over.png' }]).toFile('out.png');
+      await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4"/></svg>')).png().toBuffer();
+      await sharp('in.png').stats();
+      if (meta.width !== 4) throw new Error('not read');`,
+    'svg.mjs': `${lead} await sharp('drawing.svg').png().toBuffer();`,
+    'drawing.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4"/></svg>',
+  });
+  // The inputs are made by an untraced run, as committed fixtures would be.
+  assert.equal(spawnSync(process.execPath, ['make.mjs'], { cwd: unit.root, env: { ...process.env, GATE_TRACE_OUT: '', NODE_OPTIONS: '' } }).status, 0);
+  const trace = unit.run('main.mjs');
+  assert.deepEqual([...trace.flags], [], 'the addon is followed, not refused');
+  for (const file of ['in.png', 'over.png']) assert.ok(trace.reads.has(unit.at(file)), `read ${file}`);
+  assert.ok(trace.writes.has(unit.at('out.png')));
+  const reading = classify(trace, unit.where);
+  assert.equal(reading.reason, undefined);
+  assert.deepEqual(reading.inputs.filter(input => input.endsWith('.png')), ['in.png', 'over.png']);
+  assert.deepEqual(reading.outputs, ['out.png']);
+
+  const svg = fixture('sharp-svg', { 'svg.mjs': `${lead} await sharp('drawing.svg').png().toBuffer();`, 'drawing.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4"/></svg>' });
+  assert.match(classify(svg.run('svg.mjs'), svg.where).reason ?? '', /^sharp reads an SVG file/);
+});
+
 test('without GATE_TRACE_OUT the tracer does nothing', () => {
   const root = join(base, 'off');
   mkdirSync(root, { recursive: true });

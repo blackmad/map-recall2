@@ -134,7 +134,51 @@ if (OUT) {
     if (target && typeof target === 'object') { if (target.path) return; flag(`network: ${target.host ?? 'localhost'}:${target.port}`); }
     else if (typeof target === 'number') flag(`network: ${typeof args[1] === 'string' ? args[1] : 'localhost'}:${target}`);
   });
-  wrap(process, 'dlopen', args => { const file = text(args[1]); flag(`native addon: ${file ? path.resolve(file) : '?'}`); });
+  // A native addon can read files where no wrapper sees it, so a unit that loads one is not cached. sharp is the
+  // exception worth making (95 units and 20 % of the gate's work loaded it, 2026-12-11): its JavaScript hands every
+  // path to three native functions inside one options object (`input.file`, `fileOut`, `withIccProfile`,
+  // `textFontfile`, the same under `composite` and `joinChannelIn`), so those three are wrapped and the paths recorded.
+  // An SVG is refused: the renderer may load the files it refers to.
+  const SHARP = /[\\/](?:@img[\\/]sharp-[^\\/]+|sharp[\\/]src[\\/]build[\\/]Release)[\\/](?:lib[\\/])?sharp[^\\/]*\.node$/;
+  const sharpPaths = (value, key, depth) => {
+    if (value == null || depth > 8) return;
+    if (typeof value === 'string') {
+      if (!value || value.length > 4096) return;
+      if (key === 'fileOut') write(value);
+      else if (/file|path|icc|profile|font/i.test(key)) { read(value); if (/\.svgz?$/i.test(value)) flag(`sharp reads an SVG file: ${value}`); }
+      return;
+    }
+    if (typeof value !== 'object') return;
+    if (ArrayBuffer.isView(value)) {
+      // An SVG handed over as bytes: fine unless it points at something that is not inline.
+      if (value.byteLength > 4 && value.byteLength < (8 << 20)) {
+        const head = Buffer.from(value.buffer, value.byteOffset, Math.min(value.byteLength, 256)).toString('latin1').trimStart();
+        if (head.startsWith('<') && /href\s*=\s*["'](?!data:|#)/.test(Buffer.from(value.buffer, value.byteOffset, value.byteLength).toString('latin1'))) flag('sharp renders an SVG that refers to other files');
+      }
+      return;
+    }
+    if (value instanceof ArrayBuffer) return;
+    if (Array.isArray(value)) { for (const item of value) sharpPaths(item, key, depth + 1); return; }
+    for (const name of Object.keys(value)) sharpPaths(value[name], name, depth + 1);
+  };
+  const dlopen = process.dlopen;
+  process.dlopen = function (module, filename, ...rest) {
+    const result = Reflect.apply(dlopen, this, [module, filename, ...rest]);
+    try {
+      const file = text(filename);
+      const full = file ? path.resolve(file) : '?';
+      let followed = false;
+      const native = module?.exports;
+      const doors = ['pipeline', 'metadata', 'stats'];
+      if (SHARP.test(full) && native && doors.every(name => typeof native[name] === 'function')) {
+        const before = doors.map(name => native[name]);
+        for (const name of doors) wrap(native, name, args => sharpPaths(args[0], '', 0));
+        followed = doors.every((name, index) => native[name] !== before[index]);
+      }
+      if (!followed) flag(`native addon: ${full}`);
+    } catch { flag('native addon: ?'); }
+    return result;
+  };
   wrap(process, 'chdir', args => flag(`chdir: ${args[0]}`));
 
   syncBuiltinESMExports();
