@@ -92,7 +92,7 @@ export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
 import { groundFloorFor } from './groundFloor/extract.js';
 import { shopAnchorsFor, shopRunOn } from './shopRun.js';
 import { retailFsqOn } from './retailFsq.js';
-import { shopStaleOn } from './retailStaleness.js';
+import { retiredLabel, shopStaleOn } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 
@@ -119,6 +119,17 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   stale?: Record<string, [string, number, number, string, (0 | 1)?]> };
 let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set();
 /** Install the template extract (only the flag's loader calls this); null removes it. Absent = nothing stamped. */
+/**
+ * `?shopStale=1` (lane shop-tenant-data, note 2d5109da): the map's name labels without the businesses whose front now
+ * carries a successor (Flowers & Powers over Stacks Deli's board). Off, or with no successors, `pois` comes back as is.
+ */
+export function withoutStaleLabels<T extends { text: string; lngLat: [number, number] }>(pois: T[]): T[] {
+  if (!templates?.stale || !shopStaleOn()) return pois;
+  const gone: Array<[number, number, string]> = [];
+  for (const id of Object.keys(templates.stale)) { const r = templates.buildings[id]; if (r?.[3]) gone.push([r[1], r[2], r[3]]); }
+  return gone.length ? pois.filter(p => !retiredLabel(p.text, p.lngLat, gone)) : pois;
+}
+
 export function setShopTemplates(data: ShopTemplateExtract | null): void {
   templates = data && Array.isArray(data.templates) && data.buildings ? data : null;
   darkReads = new Set(templates?.dark ?? []);

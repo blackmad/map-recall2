@@ -3,7 +3,7 @@
 // 9d0e94b4 (IJscuypje's old De Clercqstraat 30-H node; the shop moved to Da Costakade 30, Cheech & Chong's took 30).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { looseSameName, markDuplicates, parseGroundAddress, sameGroundAddress, scoreStaleness, shopStaleEnabled, type Evidence, type StaleRow } from './retailStaleness.js';
+import { looseSameName, markDuplicates, parseGroundAddress, retiredLabel, sameGroundAddress, scoreStaleness, shopStaleEnabled, successorWord, type Evidence, type StaleRow } from './retailStaleness.js';
 
 const TODAY = '2026-12-11';
 
@@ -144,4 +144,57 @@ test('a licence still in force is not outweighed by a newer neighbour at the sam
   const s = scoreStaleness({ name: 'Roz', street: 'Jan Pieter Heijestraat', housenumber: '119', near }, TODAY);
   assert.ok(s.signals.some(g => g.kind === 'licenceValid'));
   assert.notEqual(s.verdict, 'stale');
+});
+
+test('successorWord keeps a name whole up to 18 letters (4c8f913e Jan Pieter IJsje), else signWord cuts it', () => {
+  assert.equal(successorWord('Jan Pieter IJsje'), 'JAN PIETER IJSJE');
+  assert.equal(successorWord("Cheech & Chong's 2e"), 'CHEECH CHONGS');
+  assert.equal(successorWord("Coffeeshop Cheech & Chong's"), 'CHEECH CHONGS');
+  assert.equal(successorWord('Stacks Deli'), 'STACKS DELI');
+  assert.equal(successorWord("It's a Pleasure (partly read)"), 'ITS A PLEASURE');
+  const long = successorWord('Gebrouwen door Vrouwen BAR');
+  assert.ok(long.length <= 14 && long.startsWith('GEBROUWEN'));
+});
+
+test('a panorama read naming another business is the successor; the coffeeshop register types a "coffee shop" (9d0e94b4)', () => {
+  const base: Evidence[] = [
+    { source: 'overture', id: 'o1', name: "Second Cheech and Chong's", d: 2, addr: 'De Clercqstraat 30', conf: 0.99, via: ['meta', 'BrightQuery', 'Overture'], status: 'open', front: true, tags: { amenity: 'cafe', name: "Second Cheech and Chong's" } },
+    { source: 'fsq', id: 'f1', name: "Cheech & Chong's 2e", d: 7, addr: 'De Clercqstraat 30hs', date: '2025-10-29', front: true, tags: { amenity: 'cafe', name: "Cheech & Chong's 2e" } },
+  ];
+  const row = (near: Evidence[]): StaleRow => ({ name: 'IJscuypje', street: 'De Clercqstraat', housenumber: '30-H', chain: true, near });
+  // FSQ and Overture alone: a café.
+  assert.equal(scoreStaleness(row(base), TODAY).successor?.tags?.amenity, 'cafe');
+  assert.equal(scoreStaleness(row(base), TODAY).successor?.tags?.shop, undefined);
+  // A licensed coffeeshop at the address types it.
+  const reg: Evidence = { source: 'horeca', id: 'h1', name: 'Coffeeshop X', d: 3, addr: 'De Clercqstraat 30-H Amsterdam', date: '2024-01-01', end: '2027-01-01', status: 'Verleend', front: true, tags: { shop: 'cannabis', name: 'Coffeeshop X' } };
+  assert.equal(scoreStaleness(row([...base, reg]), TODAY).successor?.tags?.shop, 'cannabis');
+  // An ended licence does not.
+  assert.equal(scoreStaleness(row([...base, { ...reg, end: '2025-01-01' }]), TODAY).successor?.tags?.shop, undefined);
+  // The panorama read wins, and is the name lettered.
+  const rd: Evidence = { source: 'read', id: 'p', name: "Coffeeshop Cheech & Chong's", d: 0, date: '2025-07-03', status: 'other', conf: 0.95, tags: { shop: 'cannabis', name: "Coffeeshop Cheech & Chong's" } };
+  const s = scoreStaleness(row([...base, rd]), TODAY);
+  assert.equal(s.successor?.source, 'read');
+  assert.equal(s.successor?.tags?.shop, 'cannabis');
+  assert.equal(s.verdict, 'stale');
+});
+
+test('retiredLabel: the old name label near a retired front goes; others stay (2d5109da)', () => {
+  const gone: Array<[number, number, string]> = [[4.8717, 52.371369, 'FLOWERS POWERS']];
+  assert.ok(retiredLabel('Flowers & Powers', [4.87172, 52.37138], gone));
+  assert.ok(!retiredLabel('Mook pancakes', [4.87172, 52.37138], gone));
+  assert.ok(!retiredLabel('Flowers & Powers', [4.88, 52.37138], gone));
+});
+
+test('withoutStaleLabels is the same array with the flag off', async () => {
+  const { setShopTemplates, withoutStaleLabels } = await import('./shopfronts.js');
+  const id = 'NL.IMBAG.Pand.0363100012156758';
+  setShopTemplates({ version: 1, templates: ['florist'], buildings: { [id]: [0, 4.8717, 52.371369, 'FLOWERS POWERS'] }, stale: { [id]: ['deli', 4.8717, 52.371369, 'STACKS DELI'] } } as any);
+  const pois = [{ text: 'Flowers & Powers', lngLat: [4.87172, 52.37138] as [number, number] }, { text: 'Mook pancakes', lngLat: [4.8713, 52.3712] as [number, number] }];
+  const g = globalThis as { __canalRecallShopStale?: boolean };
+  try {
+    g.__canalRecallShopStale = false;
+    assert.equal(withoutStaleLabels(pois), pois);
+    g.__canalRecallShopStale = true;
+    assert.deepEqual(withoutStaleLabels(pois).map(p => p.text), ['Mook pancakes']);
+  } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
 });

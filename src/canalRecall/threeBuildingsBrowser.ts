@@ -49,7 +49,8 @@ import { FRONT_LIST, FRONT_PART_IDS, decorateFront } from './landmarkFrontData.j
 import { frontKitGeometry } from './landmarkFronts.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './look/palette.js';
 import { litFacadeWallGain } from './look/sunny.js';
-import { decorateShopfront, setShopfronts, setShopTemplates } from './shopfronts.js';
+import { decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels } from './shopfronts.js';
+import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
@@ -292,7 +293,7 @@ export function lookupRetailChainLook(id: string): { fascia: string; letters: st
   return { fascia: c.fascia, letters: c.letters, ...(c.frame ? { frame: c.frame } : {}), ...(c.awning ? { awning: c.awning } : {}) };
 }
 
-export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
+export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
 const KIT_PREFIX = 'kit:';
