@@ -3,7 +3,7 @@
 // keeping its own copies. threeBuildingFeatures.ts decides a chain row's front with `chainFrontParts`, and
 // `effectiveChainLook` resolves the same parts into the board, letters, frame, awning and logo-or-lettering a card
 // draws. Pure: the mesh worker reads it.
-import { chainBoardFix, chainBoardOn } from './retailChainBoards.js';
+import { chainBoardFix, chainBoardOn, pandBoardFor } from './retailChainBoards.js';
 import { chainLogo, templateLogoKey } from './retailChainLogos.js';
 import { RETAIL_CHAINS, chainOwnFront, type RetailChain } from './retailChains.js';
 import { logoFor } from './retailLogos.js';
@@ -16,16 +16,21 @@ export const DEFAULT_FRAME_HEX = '#2b2724';
 /** A chain row's front, as threeBuildingFeatures.ts draws it: the chain whose colours apply (only where its template's
  *  real look won, or the chain has its own front), else the word lettered under the template's own look; the measured
  *  board that replaces the table's (retailChainBoards.ts, which drops the logo); and the chain-page logo key. */
-export function chainFrontParts(chainKey: string | null, template: string, opts: { real?: boolean; chainBoard?: boolean } = {}): {
-  retailChain?: RetailChain; chainWord?: string; boardFix?: { fascia: string; letters: string }; logoKey: string | null;
+export function chainFrontParts(chainKey: string | null, template: string, opts: { real?: boolean; chainBoard?: boolean; pand?: string | null } = {}): {
+  retailChain?: RetailChain; chainWord?: string; boardFix?: { fascia: string; letters: string }; ownBoard?: { fascia: string; letters: string }; logoKey: string | null;
 } {
   const real = opts.real ?? retailRealOn(), chainRow = chainKey ? RETAIL_CHAINS[chainKey] : undefined;
   const retailChain = chainRow && real && (realAccepted(template) || chainOwnFront(chainKey!)) ? chainRow : undefined;
   const chainWord = chainRow && !retailChain ? chainRow.word : undefined;
-  const boardFix = retailChain && chainKey && (opts.chainBoard ?? chainBoardOn()) ? chainBoardFix(chainKey, retailChain) : undefined;
+  const boardOn = opts.chainBoard ?? chainBoardOn();
+  // Lane shops-onesource-20261211: the branch's own measured board (retailChainBoards.ts MEASURED_PAND_BOARDS) outranks
+  // the chain's measured board and its table board; on a chain template row (FEBO) it is the front's own board.
+  const pandBoard = boardOn ? pandBoardFor(opts.pand, chainKey ?? template) : undefined;
+  const boardFix = retailChain && chainKey && boardOn ? pandBoard ?? chainBoardFix(chainKey, retailChain) : undefined;
+  const ownBoard = !retailChain && pandBoard ? pandBoard : undefined;
   const tk = templateLogoKey(template, real, realAccepted(template));
-  const logoKey = boardFix ? null : retailChain && chainKey ? (chainLogo(chainKey) ? chainKey : null) : tk && chainLogo(tk) ? tk : null;
-  return { ...(retailChain ? { retailChain } : {}), ...(chainWord ? { chainWord } : {}), ...(boardFix ? { boardFix } : {}), logoKey };
+  const logoKey = boardFix || ownBoard ? null : retailChain && chainKey ? (chainLogo(chainKey) ? chainKey : null) : tk && chainLogo(tk) ? tk : null;
+  return { ...(retailChain ? { retailChain } : {}), ...(chainWord ? { chainWord } : {}), ...(boardFix ? { boardFix } : {}), ...(ownBoard ? { ownBoard } : {}), logoKey };
 }
 
 export type EffectiveChainLook = {
@@ -43,9 +48,9 @@ export type EffectiveChainLook = {
 };
 
 /** What the game draws for a chain (a RETAIL_CHAINS key, or a round-6 chain template such as 'ah' or 'jumbo'), or null
- *  for neither. Flags default to the page's (retailReal, chainBoard); a pand's own measured paint or awning, which the
+ *  for neither; with `pand`, at that branch (its MEASURED_PAND_BOARDS board). Flags default to the page's (retailReal, chainBoard); a pand's own measured paint or awning, which the
  *  game draws over a non-chain front only, never applies. */
-export function effectiveChainLook(id: string, opts: { real?: boolean; chainBoard?: boolean } = {}): EffectiveChainLook | null {
+export function effectiveChainLook(id: string, opts: { real?: boolean; chainBoard?: boolean; pand?: string | null } = {}): EffectiveChainLook | null {
   const row = id ? RETAIL_CHAINS[id] : undefined;
   const real = opts.real ?? retailRealOn();
   if (row) {
@@ -67,11 +72,11 @@ export function effectiveChainLook(id: string, opts: { real?: boolean; chainBoar
   }
   if ((CHAIN_TEMPLATES as readonly string[]).includes(id)) {
     const template = id as RetailTemplate, look = TEMPLATE_LOOKS[template];
-    const { logoKey } = chainFrontParts(null, template, { ...opts, real });
-    const logo = logoKey ? { kind: 'chainPage' as const, key: logoKey } : logoFor(template) ? { kind: 'atlas' as const, template } : null;
+    const { logoKey, ownBoard } = chainFrontParts(null, template, { ...opts, real });
+    const logo = logoKey ? { kind: 'chainPage' as const, key: logoKey } : !ownBoard && logoFor(template) ? { kind: 'atlas' as const, template } : null;
     return {
-      key: id, template, drawn: 'chain', board: look.fascia, letters: look.letters, word: typeof look.word === 'string' && look.word !== 'name' ? look.word : id,
-      frame: look.frame ?? DEFAULT_FRAME_HEX, ...(look.awning ? { awning: look.awning } : {}), logo, boardSource: 'template',
+      key: id, template, drawn: 'chain', board: ownBoard?.fascia ?? look.fascia, letters: ownBoard?.letters ?? look.letters, word: typeof look.word === 'string' && look.word !== 'name' ? look.word : id,
+      frame: look.frame ?? DEFAULT_FRAME_HEX, ...(look.awning ? { awning: look.awning } : {}), logo, boardSource: ownBoard ? 'measured' : 'template',
     };
   }
   return null;

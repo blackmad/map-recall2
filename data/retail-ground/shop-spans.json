@@ -4,7 +4,7 @@
   {
    "host": "0363100012064087",
    "name": "Berensen Servicemarkt",
-   "t": "famGoods",
+   "t": "hardware",
    "members": [
     "0363100012082304",
     "0363100012064087"
@@ -170,6 +170,18 @@
    ]
   },
   {
+   "host": "0363100012175313",
+   "name": "Cafe Moda",
+   "t": "boutique",
+   "members": [
+    "0363100012175355",
+    "0363100012175313"
+   ],
+   "why": [
+    "unit"
+   ]
+  },
+  {
    "host": "0363100012081099",
    "name": "Decor",
    "t": "furnishing",
@@ -184,7 +196,7 @@
   {
    "host": "0363100012236433",
    "name": "Vélo",
-   "t": "famServices",
+   "t": "fitness",
    "members": [
     "0363100012236433",
     "0363100012236434"
@@ -244,7 +256,7 @@
   {
    "host": "0363100012157087",
    "name": "Bol & Sanders",
-   "t": "famGoods",
+   "t": "recordShop",
    "members": [
     "0363100012162439",
     "0363100012157087"
@@ -292,7 +304,7 @@
   {
    "host": "0363100012160762",
    "name": "PLTS",
-   "t": "famServices",
+   "t": "fitness",
    "members": [
     "0363100012164863",
     "0363100012160762"
@@ -340,7 +352,7 @@
   {
    "host": "0363100012571527",
    "name": "Studentist",
-   "t": "famHealth",
+   "t": "dentalClinic",
    "members": [
     "0363100012571527",
     "0363100012571528"
@@ -352,7 +364,7 @@
   {
    "host": "0363100012168428",
    "name": "Evert Bruijnesteijn",
-   "t": "famGoods",
+   "t": "hardware",
    "members": [
     "0363100012168428",
     "0363100012168427"
@@ -364,7 +376,7 @@
   {
    "host": "0363100012172743",
    "name": "Terre Lente",
-   "t": "famFood",
+   "t": "deli",
    "members": [
     "0363100012172743",
     "0363100012169190"
@@ -834,8 +846,8 @@
    "name": "McDonald's",
    "t": "mcdonalds",
    "members": [
-    "0363100012168049",
-    "0363100012167973"
+    "0363100012167973",
+    "0363100012168049"
    ],
    "why": [
     "unit"
@@ -947,6 +959,18 @@
    ],
    "why": [
     "range"
+   ]
+  },
+  {
+   "host": "0363100012175625",
+   "name": "Secret Garden",
+   "t": "eatery",
+   "members": [
+    "0363100012175625",
+    "0363100012175624"
+   ],
+   "why": [
+    "source"
    ]
   },
   {
@@ -1076,7 +1100,7 @@
   {
    "host": "0363100012252020",
    "name": "St. Christopher's at The Winston",
-   "t": "famHoreca",
+   "t": "hotel",
    "members": [
     "0363100012252019",
     "0363100012252020"
