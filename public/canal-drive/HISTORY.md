@@ -37,6 +37,63 @@
 
 ## Monument ensembles, round 1: Kloveniersburgwal 39–55, Herengracht 174–184, Keizersgracht 181–183, Raadhuisstraat 38–50, Prins Hendrikkade 162–175, Brouwersgracht 158–160, Korte Prinsengracht 97–101, Brouwersgracht 122–134, the old lane's five Centrum ensembles, Prins Hendrikkade 159–161 and 176, Rapenburg 41/51 (2026-12-09)
 
+## Ride round 2026-12-11 (3): row colour, near rooms, per-branch boards, routing parts, feedback fixes
+
+- **Row colour default on** (integrate/depth-20261211, David "sure, wallruns=1 on by default"): see the depth section
+  below. One world recompile carries it together with the shop changes.
+- **Near-room tier (lane/shop-interiors-20261211):** `shop3dInteriors` default on. Rooms live in `rooms:<z18>` chunks
+  within 60 m (dropped at 90 m); each bay's goods pane is its own `<id>:pane` range, hidden while rooms are installed;
+  shells never carry rooms (`nearRooms.ts`). Kalverstraat desktop: +43.6 k room triangles (bar 60 k), +190 k resident
+  vertices (~6 MB), +4 draws. An earlier "+29 MB" reading compared an unsettled off run (22 vs 27 chunks): read
+  deltas per chunk. Ferdinand Bolstraat carries 78.7 k room triangles.
+- **Routing way parts (lane/shops-onesource-20261211):** streets-routing entries hold every part in `paths`; readers of
+  `path` alone saw 65 % of the network (Leidsestraat 0.2 of 0.7 km). Retail build + 10 build/audit readers moved onto
+  `routingWayParts.ts`; runtime game code already read all parts. Fronts on a "nearest" wall 2,142 → 1,769; the FEBO
+  Leidsestraat 94 is pinned. Per-pand measured boards (`MEASURED_PAND_BOARDS`, receipts) at 11 FEBO branches.
+- **Feedback-late (lane/feedback-late-20261211):** flowerFit, doorHeadFit, cornerFit default on (mesh flags);
+  zonePlateaus and drapeSeal default on as ground trials decided inside the cell. zonePlateaus finds trams by OSM tag
+  (a pedestrian street's cross-section carries no rail offsets) and keeps pieces within 8 m of track at road level.
+- **Ride review round 4:** Lush measured board; ground-floor front cracks (fascia end overhang, dark post backs);
+  a shop on a >16 m block frontage keeps its own cell colours (HEMA's red ran round the block).
+- **Monuments:** herengracht-458-460, keizersgracht-529-537. Street frames at 7 m: the pose tool snaps the rider to the
+  nearest rideable path, so a 10 m pose lands on the quay path facing along the canal.
+- **Shop extract** rebuilt from source after the lane merges: two lanes' staged extracts had been key-unioned by the
+  merge script, so the stage was rebuilt rather than trusted (11,445 pands; units 1,156; staleSure 146).
+
+## Depth and row colour, round 1 (2026-12-11): one wall colour per run of houses, on by default (#408)
+
+- **Why:** David, on a first-person frame of Brederodestraat: "we change house colors way too often /
+  unrealistically". The wall family was drawn per pand (`wallFamilyFor(seed = pand id)`), so a builder's terrace
+  alternated red, brown, charcoal and yellow. Runs of 3+ houses drawn in one family: 1 of 82 on nine test streets
+  (`npx tsx scripts/check-street-ensembles.ts`). A row rule existed since 2026-10-24 (`?walls=measured`) and was never
+  made the default.
+- **What:** `wallRuns` (default on; `?wallRuns=0`, `WALL_RUNS=0` or the page global restore the old draw
+  byte-identically, proved on the row hash against the base code). The seed of the family draw is the run: the
+  party-wall row stamped in `building-facts/` (`scripts/look/build-wall-rows.ts`), broken where eaves step by more than
+  1.6 m, with Ordekaart segments joining runs. Segments join rather than override: overriding split one campaign into
+  its design units and read 64.6 % on the gate against 98.8 %. Tone: ±3 % per house on ±6 % per run. The run draw uses
+  a hash with a finaliser; the old FNV put consecutive seeds together (0.84–0.95 for `du:ring:15751`–`15765`).
+- **Evidence before the draw** (`look/wallFamilies.ts` `RUN_EVIDENCE_TRUST`, `look/runReadings.ts`): a run takes the
+  median brick of its photo-read members: reviewed HouseSpec wall, measured HouseSpec wall, block-face palette, wall
+  survey, and judged district rows only when there is no photo reading. A run is painted or rendered only when two
+  measured members agree and they are at least half; a lone painted reading takes the run's brick, because the audit of
+  the survey (`docs/reports/wall-family-audit-20261211.md`) found "grey render" right 7 of 13 times and paint 1 of 8.
+  Unmeasured runs draw among the brick families only. Reach: 883 runs, 9.7 % of dated pre-1945 pands (4.5 % from a
+  photo). Photo-read wall colour exists for 3,000 pands in all, 0.9 % of the city.
+- **Bounds:** post-1945 pands are untouched (their wall comes from the modern vocabulary; the first build let the run
+  tone leak onto 174,391 of them, up to 12 % brightness, caught at the `postwar-row` pose). Described rows, design
+  units, block faces, kit houses and a house with its own spec colour keep their own walls.
+- **A bug the first review page hid:** the mesher accepted a run wall only as `#rrggbb` while the tiles write
+  `#rrggbb:<family>`, so no measured run wall was drawn until fd98d8c6b7.
+- **Measured:** Brederodestraat colour-family changes per 100 m of frontage 11.1 → 0.6; ensembles in one family 81 of
+  82; 52.3 % of dated pre-1945 pands change family; painted or rendered fronts 10,484 → 3,267. Blind judge (Opus, not
+  the builder) against the city panorama: flag on at both Brederodestraat poses (medium, high), no difference at
+  Nassaukade, Slotermeer, Kinkerstraat and Rozengracht, worse at none. David: "sure, wallruns=1 on by default".
+- **Known wrong:** which brick an unmeasured run gets is still a weighted draw (Brederodestraat is drawn red where the
+  street is brown). HouseSpec readings come from overcast photos and are duller than brick in sun; the brick-tone lane
+  measures that. Seven first-person poses with their panoramas are pinned for this programme
+  (`scripts/perf/framePoses.ts` `DEPTH_POSES`, `tests/e2e/street-depth.spec.ts`).
+
 ## Ride round 2026-12-11 (2): shop kinds, changed hands, FEBO, street fixes, LAB111/WG, Nieuwe Spiegelstraat
 
 - **FEBO red on white (David 12-11, from his photos).** One source: `retailTemplates.ts` look (#ffffff board,

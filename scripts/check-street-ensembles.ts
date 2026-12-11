@@ -9,6 +9,9 @@ import { FRONT_HIGHWAYS } from '../src/canalRecall/streetFronts.ts';
 import { roofPlanForFeature } from '../src/canalRecall/roofMesh.ts';
 import { bayLookFor } from '../src/canalRecall/bayLook.ts';
 import { facadeStyleFor, footprintAreaM2 } from '../src/canalRecall/genericFacades.ts';
+import { routingWayRecords } from '../src/canalRecall/routingWayParts.ts';
+import { resetWallRunsFlag, wallFamilyFor } from '../src/canalRecall/look/wallFamilies.ts';
+import { decodeWallRunHexes, decodeWallRows } from '../src/canalRecall/look/wallRows.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const ORIGIN = { lng: 4.9, lat: 52.37 };
@@ -16,9 +19,16 @@ const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 const proj = (lng: number, lat: number): Pt => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY];
 const tileOf = (lng: number, lat: number) => { const n = 2 ** 14, r = lat * Math.PI / 180; return [Math.floor(((lng + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)] as const; };
 
-const STREETS = ['Rozengracht', 'Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdinand Bolstraat', 'Haarlemmerdijk', 'Javastraat', 'Utrechtsestraat', 'Tweede Constantijn Huygensstraat'];
+const STREETS = ['Rozengracht', 'Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdinand Bolstraat', 'Haarlemmerdijk', 'Javastraat', 'Utrechtsestraat', 'Tweede Constantijn Huygensstraat', 'Brederodestraat'];
+// Runs (`?wallRuns=1`): the run seeds come from the facts tiles' `rows`/`runWalls`; STREET_ROWS=staging reads the staged
+// tiles (scripts/look/build-wall-rows.ts without --publish) instead of the published ones.
+const FACTS = process.env.STREET_ROWS === 'staging' ? `${ROOT}/staging/building-facts-rows` : `${ROOT}/building-facts`;
+/** Building id -> run seed and the run's measured brick, filled by load(). */
+const runOf = new Map<string, { seed: string; hex: string | null }>();
+/** Building id -> lng/lat ring (the mesher's pool point is its vertex mean). */
+const lngLatOf = new Map<string, number[][]>();
 
-const routing: Array<{ id: string; name: string; highway: string; path: [number, number][] }> = JSON.parse(fs.readFileSync(`${ROOT}/streets-routing.json`, 'utf8'));
+const routing: Array<{ id: string; name: string; highway: string; path: [number, number][] }> = routingWayRecords(JSON.parse(fs.readFileSync(`${ROOT}/streets-routing.json`, 'utf8')));
 const shopfronts: { buildings: Record<string, number> } = JSON.parse(fs.readFileSync(`${ROOT}/shopfronts.json`, 'utf8'));
 const readGz = (file: string) => (fs.existsSync(file) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()) : null);
 
@@ -37,13 +47,17 @@ function load(name: string, marginM = 260): Loaded {
   for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
     const tile = readGz(`${ROOT}/building-tiles/14/${tx}/${ty}.geojson.gz`);
     if (!tile) continue;
-    const facts = readGz(`${ROOT}/building-facts/14/${tx}/${ty}.json.gz`)?.buildings ?? {};
+    const factTile = readGz(`${FACTS}/14/${tx}/${ty}.json.gz`), facts = factTile?.buildings ?? {};
+    const rows = decodeWallRows(facts, factTile?.rows), runHex = decodeWallRunHexes(factTile?.runWalls);
     for (const f of tile.features) {
       const g = f.geometry, ring: number[][] = g.type === 'Polygon' ? g.coordinates[0] : g.coordinates[0][0];
       const p = ring.map(c => proj(c[0], c[1]));
       if (p.every(q => q[0] < x0 || q[0] > x1) || p.every(q => q[1] < y0 || q[1] > y1)) continue;
       const row = facts[String(f.properties.id).replace('NL.IMBAG.Pand.', 'P')];
       const year = row && row[0] >= 1200 && row[0] <= 2027 ? row[0] as number : null;
+      const run = rows.get(String(f.properties.id).replace('NL.IMBAG.Pand.', 'P'));
+      if (run) runOf.set(f.properties.id, { seed: run, hex: runHex.get(run) ?? null });
+      lngLatOf.set(f.properties.id, ring);
       buildings.push({ id: f.properties.id, ring: p, heightM: Number(f.properties.height), year, shop: shopfronts.buildings[f.properties.id] !== undefined });
     }
   }
@@ -185,6 +199,41 @@ export function drawnVariety(name: string, a: StreetAnalysis, buildings: Ensembl
     eaveSpreadWithin0_5mPct: pct(sameEaveWithin0_5, n), meanDistinctRoofKinds: r1(roofKinds / n), meanDistinctWallColours: r1(walls / n), meanEaveSdM: r1(eaveSdSum / n), meanRawHeightSdM: r1(rawSdSum / n) };
 }
 
+/**
+ * The wall family the default generic path draws (look/wallFamilies.ts wallFamilyFor, as bayLookFor calls it from
+ * meshBuildingFor: the pand id, the ring's vertex mean) inside each ensemble of 3+, today and under `?wallRuns=1` (the
+ * run seed from the facts tiles). `drawnToday` above calls bayLookFor without a point, so it measures the v3 period
+ * palette, not the v4 family draw the game uses for pre-1945 pands; this is the default path's figure.
+ */
+export function drawnFamilies(name: string, a: StreetAnalysis, buildings: EnsembleBuilding[], runs: boolean) {
+  resetWallRunsFlag(runs);
+  const faceIds = new Set(a.faces.filter(f => f.streetName === name).map(f => f.id));
+  const draw = (b: EnsembleBuilding) => {
+    const ring = lngLatOf.get(b.id)!, at: [number, number] = [ring.reduce((s, q) => s + q[0], 0) / ring.length, ring.reduce((s, q) => s + q[1], 0) / ring.length];
+    const archetype = bayLookFor(b.id, b.year, b.heightM, 'photo', 'quiet').archetype, run = runOf.get(b.id);
+    return wallFamilyFor(b.id, b.id, b.year, archetype, at, run?.seed, run?.hex);
+  };
+  let n = 0, oneFamily = 0, oneHex = 0, members = 0, paintedOrRender = 0;
+  for (const e of a.ensembles.filter(e => faceIds.has(e.faceId) && e.buildings.length >= 3)) {
+    const d = e.buildings.map(i => draw(buildings[i]));
+    if (d.some(x => !x)) continue; // a post-war or unstratified member: not the family draw
+    n++; members += d.length; paintedOrRender += d.filter(x => x!.painted).length;
+    if (new Set(d.map(x => x!.family)).size === 1) oneFamily++;
+    if (new Set(d.map(x => x!.hex)).size === 1) oneHex++;
+  }
+  // The longest stretch of consecutive face members sharing one run seed (organic streets stay at two or fewer).
+  let longestRun = 0;
+  for (const f of a.faces.filter(f => f.streetName === name)) {
+    let cur = 0, prev: string | null = null;
+    for (const m of [...f.members].sort((x, y) => x.startM - y.startM)) {
+      const seed = runOf.get(buildings[m.building].id)?.seed ?? null;
+      cur = seed && seed === prev ? cur + 1 : seed ? 1 : 0; prev = seed; longestRun = Math.max(longestRun, cur);
+    }
+  }
+  resetWallRunsFlag(undefined);
+  return { familyEnsemblesOf3Plus: n, membersInThem: members, oneFamilyPct: pct(oneFamily, n), oneHexPct: pct(oneHex, n), paintedOrRenderPct: pct(paintedOrRender, members), longestRunAlongFace: longestRun };
+}
+
 /** CITY=1: the grouping over every building and street in the extract, to size a published extract. */
 function cityRun() {
   const t0 = Date.now();
@@ -236,6 +285,7 @@ if (process.env.CITY) { console.log(JSON.stringify(cityRun(), null, 1)); process
 }
 
 const results = [];
+const analysed = new Map<string, { a: StreetAnalysis; buildings: EnsembleBuilding[] }>();
 const probes = [];
 const outDir = process.env.STREET_OUT;
 if (outDir) fs.mkdirSync(outDir, { recursive: true });
@@ -248,7 +298,9 @@ for (const name of STREETS) {
     const bs = e.buildings.map(i => buildings[i]), c = bs[Math.floor(bs.length / 2)].ring[0];
     return { first: bs[0].id, last: bs[bs.length - 1].id, buildings: bs.length, lengthM: Math.round(e.endM - e.startM), yearMedian: e.year, eaveM: e.eaveM, near: [Math.round((ORIGIN.lng + c[0] / KX) * 1e6) / 1e6, Math.round((ORIGIN.lat + c[1] / KY) * 1e6) / 1e6] };
   });
-  results.push({ ...m, pins, drawnToday: drawnVariety(name, a, buildings), drawnWithEnsembleSeed: drawnVariety(name, a, buildings, true) });
+  analysed.set(name, { a, buildings });
+  results.push({ ...m, pins, drawnToday: drawnVariety(name, a, buildings), drawnWithEnsembleSeed: drawnVariety(name, a, buildings, true),
+    familiesDefaultPath: drawnFamilies(name, a, buildings, false), familiesWallRuns: drawnFamilies(name, a, buildings, true) });
   probes.push(probePoint(name, a));
   if (outDir) fs.writeFileSync(`${outDir}/strip-${name.replace(/\s+/g, '-').toLowerCase()}.svg`, strips(name, a, buildings));
 }
@@ -260,6 +312,57 @@ for (const s of ['Rozengracht', 'Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdi
   assert.ok(by[s].plotWidthM.median > 3 && by[s].plotWidthM.median < 20, `${s}: plausible plot width (${by[s].plotWidthM.median})`);
 }
 for (const s of ['Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdinand Bolstraat']) assert.ok(by[s].commercialFaces >= 1, `${s} has a commercial face`);
+
+// Runs (`?wallRuns=1`): the share of ensembles of 3+ drawing one family, default path against the run path, and pins.
+{
+  const sum = (k: 'familiesDefaultPath' | 'familiesWallRuns') => { let n = 0, one = 0; for (const r of results) { n += r[k].familyEnsemblesOf3Plus; one += r[k].familyEnsemblesOf3Plus * r[k].oneFamilyPct / 100; } return { n, one: Math.round(one), pct: pct(Math.round(one), n) }; };
+  const today = sum('familiesDefaultPath'), runs = sum('familiesWallRuns');
+  console.error(`wall runs: ensembles of 3+ drawing one wall family: default path ${today.one}/${today.n} (${today.pct} %), wallRuns ${runs.one}/${runs.n} (${runs.pct} %) [facts ${FACTS}]`);
+  assert.ok(runs.pct >= 90, `wallRuns: at least 90 % of ensembles of 3+ draw one family (${runs.pct} %)`);
+  const ll = (b: EnsembleBuilding) => { const r = lngLatOf.get(b.id)!; return [r.reduce((s, q) => s + q[0], 0) / r.length, r.reduce((s, q) => s + q[1], 0) / r.length]; };
+  const distM = (p: number[], lng: number, lat: number) => Math.hypot((p[0] - lng) * KX, (p[1] - lat) * KY);
+  const familyUnderRuns = (b: EnsembleBuilding) => {
+    resetWallRunsFlag(true);
+    const run = runOf.get(b.id), d = wallFamilyFor(b.id, b.id, b.year, bayLookFor(b.id, b.year, b.heightM, 'photo', 'quiet').archetype, ll(b) as [number, number], run?.seed, run?.hex);
+    resetWallRunsFlag(undefined);
+    return d?.family ?? null;
+  };
+  /** The ensemble of 3+ on `street` nearest a point draws one family under wallRuns. */
+  const ensemblePin = (street: string, lng: number, lat: number) => {
+    const { a, buildings } = analysed.get(street)!, faceIds = new Set(a.faces.filter(f => f.streetName === street).map(f => f.id));
+    const e = a.ensembles.filter(x => faceIds.has(x.faceId) && x.buildings.length >= 3).sort((x, y) => Math.min(...x.buildings.map(i => distM(ll(buildings[i]), lng, lat))) - Math.min(...y.buildings.map(i => distM(ll(buildings[i]), lng, lat))))[0];
+    const fams = new Set(e.buildings.map(i => familyUnderRuns(buildings[i])));
+    assert.equal(fams.size, 1, `${street} pin near ${lng},${lat}: the ${e.year} ensemble of ${e.buildings.length} draws one family under wallRuns (${[...fams].join(', ')})`);
+    return `${street} ${e.year} x${e.buildings.length}: ${[...fams][0]}`;
+  };
+  /** The longest stretch of face members sharing one run seed, within `radiusM` of a point (whole street: Infinity). */
+  const longestRunNear = (street: string, lng: number, lat: number, radiusM: number) => {
+    const { a, buildings } = analysed.get(street)!;
+    let longest = 0;
+    for (const f of a.faces.filter(f => f.streetName === street)) {
+      let cur = 0, prev: string | null = null;
+      for (const m of [...f.members].sort((x, y) => x.startM - y.startM)) {
+        const b = buildings[m.building], seed = distM(ll(b), lng, lat) <= radiusM ? runOf.get(b.id)?.seed ?? null : null;
+        cur = seed && seed === prev ? cur + 1 : seed ? 1 : 0; prev = seed; longest = Math.max(longest, cur);
+      }
+    }
+    return longest;
+  };
+  const runTiles = [...runOf.values()].some(r => r.hex !== null) || FACTS.includes('staging');
+  if (runTiles) {
+    const pinned = [ensemblePin('Kinkerstraat', 4.861654, 52.364465), ensemblePin('Javastraat', 4.933378, 52.36355)];
+    // Brederodestraat 32-60 (David's street, 2026-12-11): one run, one family.
+    const brederode = ['0363100012164035', '0363100012157637', '0363100012160980', '0363100012160608', '0363100012154355', '0363100012152841', '0363100012153196', '0363100012156606', '0363100012159102', '0363100012155877', '0363100012163539', '0363100012162108', '0363100012164509', '0363100012158109', '0363100012164114'].map(id => `NL.IMBAG.Pand.${id}`);
+    const bb = analysed.get('Brederodestraat')!.buildings, byId = new Map(bb.map(b => [b.id, b]));
+    assert.equal(new Set(brederode.map(id => runOf.get(id)?.seed ?? id)).size, 1, 'Brederodestraat 32-60 is one run');
+    assert.equal(new Set(brederode.map(id => familyUnderRuns(byId.get(id)!))).size, 1, 'Brederodestraat 32-60 draws one family');
+    pinned.push(`Brederodestraat 32-60: ${familyUnderRuns(byId.get(brederode[0])!)}`);
+    // Organic streets stay ungrouped: no run longer than two houses there.
+    const organic = { 'Rozengracht (150 m of 4.881577, 52.373621)': longestRunNear('Rozengracht', 4.881577, 52.373621, 150), Haarlemmerdijk: longestRunNear('Haarlemmerdijk', 0, 0, Infinity), Utrechtsestraat: longestRunNear('Utrechtsestraat', 0, 0, Infinity) };
+    for (const [k, v] of Object.entries(organic)) assert.ok(v <= 2, `${k}: no run longer than two houses (${v})`);
+    console.error(`wall runs pins: ${pinned.join('; ')}; organic longest runs ${JSON.stringify(organic)}`);
+  } else console.error('wall runs pins: skipped, these facts tiles carry no runWalls (STREET_ROWS=staging reads the staged run tiles)');
+}
 if (outDir) { fs.writeFileSync(`${outDir}/stats.json`, JSON.stringify(results, null, 1)); fs.writeFileSync(`${outDir}/probe-points.json`, JSON.stringify(probes, null, 1)); }
 console.log(JSON.stringify(results, null, 1));
 console.log('street ensembles: ok');

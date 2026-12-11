@@ -27,7 +27,7 @@ export function diagnosticEnvelopeTransport(input:unknown):EnvelopeTransport|und
   return {revision:json,envelopes:JSON.parse(json)};
  }catch{return;}
 }
-export type EnvelopeBuildOptions={look:BuildingLook;mode?:'walls'|'extras'|'coarse'|'shell';streets?:Float32Array;profiles?:readonly StreetAppearanceProfile[];contextFeatures?:readonly Feature[];hostOpenings?:readonly ChunkHostOpeningConfig[];surveyedEnvelopeData?:readonly SurveyedBuildingEnvelope[];/** Coarse/touch shells carry their low-poly planned roof (threeBuildingFeatures.ts shellRoofPlan). */shellRoofs?:boolean;/** F1 (#380): the mesher's record mode and the pands' resolved specs (look/facadeSpecTiles.ts). */facadeRecord?:boolean;specFor?:(id:string)=>FacadeSpecInput|undefined};
+export type EnvelopeBuildOptions={look:BuildingLook;mode?:'walls'|'extras'|'coarse'|'shell'|'rooms';streets?:Float32Array;profiles?:readonly StreetAppearanceProfile[];contextFeatures?:readonly Feature[];hostOpenings?:readonly ChunkHostOpeningConfig[];surveyedEnvelopeData?:readonly SurveyedBuildingEnvelope[];/** Coarse/touch shells carry their low-poly planned roof (threeBuildingFeatures.ts shellRoofPlan). */shellRoofs?:boolean;/** F1 (#380): the mesher's record mode and the pands' resolved specs (look/facadeSpecTiles.ts). */facadeRecord?:boolean;specFor?:(id:string)=>FacadeSpecInput|undefined};
 /** Called inside the worker, or inline after worker failure. Native inputs are
  * authoritative; rejected sources never acquire roof ownership. */
 export function buildTransportedEnvelopeChunk(features:readonly Feature[],options:EnvelopeBuildOptions,now?:string){
@@ -45,6 +45,6 @@ export function buildTransportedEnvelopeChunk(features:readonly Feature[],option
  }
  const chunk=buildFeatureChunk(features,options.look,options.mode??'walls',options.streets,options.profiles,options.contextFeatures,options.hostOpenings,bindings,{...(options.shellRoofs?{shellRoofs:true}:{}),...(options.facadeRecord?{facadeRecord:true}:{}),...(options.specFor?{specFor:options.specFor}:{})});
  const sourceIds=new Set(features.map(f=>String(f.properties.id??'')));
- const boundParentIds=options.mode==='extras'?[]:[...bindings.keys()].filter(id=>sourceIds.has(id)&&chunk.ranges.some(r=>r.id===id&&r.count>0));
+ const boundParentIds=options.mode==='extras'||options.mode==='rooms'?[]:[...bindings.keys()].filter(id=>sourceIds.has(id)&&chunk.ranges.some(r=>r.id===id&&r.count>0));
  return {chunk,boundParentIds};
 }

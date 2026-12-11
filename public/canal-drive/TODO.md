@@ -15,6 +15,61 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Depth and row colour for ordinary buildings (P1, David approved 2026-12-11) — issue #408
+
+Plan `docs/handoffs/depth-and-row-colour-plan-20261211.md`; briefs `docs/handoffs/lane-depth-*-20261211.md`;
+integration branch `integrate/depth-20261211` (not on `main`). Started from David's first-person frame on
+Brederodestraat ("everything looks really flat and staid"; "we change house colors way too often") and his
+note be48c8da of the same day ("these windows look really bad and flat, citywide issue"). Every change is
+behind a flag, off by default; a default flips only on David's page for its round. This programme takes
+over three older items: "P2 Window depth in the ordinary renderer" (2026-11-13), the contact-shade bake
+that was waiting on David under the ring-houses section, and the 2026-10-03 street-ensembles P1.
+
+Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.ts` `DEPTH_POSES`,
+`tests/e2e/street-depth.spec.ts`), each beside the city panorama taken within about 2 m.
+
+- **Shipped in this round (HISTORY 2026-12-11):** one wall colour per run, `wallRuns` on by default. It needs
+  the world recompile that goes with it (`world:compile --no-policy --shell`); until then baked cells show the old
+  colours and `?world=live` shows the new ones.
+- **Row colour, still open:**
+  - Which brick an unmeasured run gets is a weighted draw. 15,280 runs have a pre-1945 member and 25,403 pre-1945
+    pands sit in no run; 883 runs have evidence. A per-run reading from the city panoramas (the measuring code behind
+    the HouseSpec walls) would settle it; pilot on Oud-West first, asked of David 2026-12-11.
+  - Cheap spreads worth trying first: street consensus (an unmeasured run takes the median of evidence runs on the same
+    street face within two build years), and Ordekaart architect plus year.
+  - Post-1945 runs are not made uniform (their walls come from the modern vocabulary; seeding it per run moves about
+    174k pands and wants its own pose review).
+  - Bespoke models and landmarks are not run evidence (their wall colour lives in the model builders).
+- **Built behind flags, frames and blind read outstanding:** window proportion and trim on generic 1860–1914
+  fronts (`?c19Windows=1`: 41 % of them draw six-over-six sashes at 0.43 of the bay, the photos show none and 0.67),
+  the modern windows of David's note be48c8da (`?modernWindows=1`: frame, sill, two or three lights, white frames
+  before 1995 on four blocks in five, photo-read frame tone for five blocks), and brick tone (`?brickTone=0..1`, one
+  target per brick family; the saturation is in the family swatches, not the lighting).
+- **Running:** glass with a view, second pass (`?glassView`; the first pass lost the blind read 1 of 3 because the
+  brief held mean glass luma and forced flat mid-grey panes); contact shade, second pass (`?contactShade`: the first
+  pass cost +69 % wall triangles, so the base band moves to the fragment shader, the crown band to the unused tint
+  alpha) with doors as real recesses (`?wallOpenings=doors`).
+- **Windows get depth from the shader, not from geometry:** one tile holds about 24,300 generic windows; cutting
+  them in would add 250–400k triangles to a tile whose walls use 58k, and a chunk is built whole, so openings cannot be
+  limited to the houses near the rider. Doors (about 545 a tile) are cut for real in the contact-shade lane. The
+  window reveal and sill shade stay a shader lane (the plan's B4), after glass, in `look/windowSdf.ts`.
+- **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
+  ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
+  frame colour in `look/windowSdf.ts`.
+- **Next:** run design (`?runDesign`: crown, window style and storey scale drawn once per run), after
+  contact shade because it edits the same files; kit windows recessed with the
+  kit contact-shade bake (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on
+  David's approval).
+- **Dropped at these poses, with the measurement:** the shadow-strength strip. Shadows are drawn (tier
+  high, 2048 map), and turning them off moves 80 % of road pixels but 0.05–1.6 % of the house rows: the
+  street is in uniform shade at this sun angle, so a stronger cast shadow darkens the road and nothing
+  else. The street-level shadow box waits until fronts have parts that stick out.
+- **Not acceptance figures:** darkest-5 % luma and local luma spread read about the same for the game
+  and the panorama (48 against 46; 35 against 31), so they cannot tell a flat front from a real one.
+  The bar is the blind comparison plus per-element measures.
+- **Known gap in the engine's own report:** `_sharedFrame.stats.shadowCasters` is never written (always
+  0); the spec reads the shadow pass's triangle count from the renderer instead.
+
 ## Ring houses as block faces, and a ride that feels smooth (P0, David approved 2026-11-29)
 
 Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs/handoffs/faces-and-smoothness-brief-20261129.md`. Executor: the faces-and-smoothness Opus session (worktree `faces-smoothness-20261129-3f82af`, port 4471). Fable only at the plan's five checkpoints. No API-billed model calls (`claude -p` on the subscription, local ollama, Jev within its caps).
@@ -755,7 +810,7 @@ The block around David's five spots (eight Haarlemmerdijk faces + Haarlemmerstra
 - **Window library (David: "we need more kinds/designs of windows ... in kit or renderer or both"):** Lane 2 cluster sheet of every measured window crop in the block (count to cover 90 %); one design definition producing kit geometry and an ordinary-renderer window unit; window units separate from wall cells (wall its own layer, unit tinted by frame colour, placed on the measured box), ≥ 32 designs; per-house pick by matching the window's own crop, era default below threshold. Then door surrounds, then shopfronts, same method.
 - **Kit / ordinary parity (David: "make them look like each other, and just pick based on ... perf, speed of compilation"):** crown outlines, window designs and the wall colour/material rule each in one module both paths call; per-front parity score between kit and ordinary rows at hand-over distance (~50 m); first target colour/material (kit walls came out flat taupe from the same record colours); then triangles, bytes and compile time per front so the renderer per distance is a budget choice.
 - **Lane 3, the page:** photo | this morning | now per row at 72°, dpr 2, regenerable in ten minutes (running).
-- **P2 Window depth in the ordinary renderer (David, 2026-11-13).** Ordinary windows are flat: there is no reveal or inset anywhere in `threeBuildingMesh.ts` or `genericFacades.ts`. Depends on window units being separate from wall cells and placed on measured boxes (window library item). Three options, to be combined by distance:
+- **P2 Window depth in the ordinary renderer (David, 2026-11-13; taken over 2026-12-11 by "Depth and row colour for ordinary buildings" at the top of this file).** Ordinary windows are flat: there is no reveal or inset anywhere in `threeBuildingMesh.ts` or `genericFacades.ts`. Depends on window units being separate from wall cells and placed on measured boxes (window library item). Three options, to be combined by distance:
   1. Painted shadow in the unit art (dark strip under the head and down one jamb). Free at run time, static. Use beyond the near tier.
   2. Real inset geometry near the rider: recessed glass, four reveal faces, a sill; estimated 10–14 triangles a window, about a third more per house, within about 40 m only, with a fade at the hand-over. Recommended first: it works with the existing light and shadow map without special cases.
   3. Shader reveal (the glass drawn 10–15 cm back from the view direction). No triangles, some per-pixel cost, likely off on touch. Fallback if the near-chunk triangle budget objects to option 2.
@@ -2676,7 +2731,9 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 ---
 
 ## P1 — The learning model itself
-- **Shop follow-ups (2026-12-11):** near-room chunk tier so `shop3dInteriors` can go default-on (budget ≤60 k triangles, ≤10 MB at Kalverstraat; lane/shop-interiors); `shopHost` trial ride on Jan Pieter Heijestraat and Haarlemmerdijk (lane/shops-ride-review); `?shopStale=all` swaps (218) need panorama reads or a review pass; `deckBisect` default after a look at BRU0448/BRU0611; Ryckerbrug end ramp still steep on the wide side; `shopCornice.test.ts` "board cap matches retailFront FRONT" fails on integrate; WG-plein 44-48, Pesthuislaan 31-55, Bastiaansestraat 1-11 and WG-plein 100 unbuilt (briefs in `_pruned-sheets/models-kinker-wg-20261211/unbuilt-briefs/`); Herengracht 458–460 in progress; Keizersgracht 529/535/537 next.
+- **Shop follow-ups (2026-12-11):** kit-dressed block-face shop windows (kitRetail.ts) need the near-room pane split (HEMA block, note 816c73b2; lane/shop-kit-dress); `shopHost` stays off after a 16-pose ride (better at 3–4 of 16); Kinkerstraat 228 narrow maroon frames + "FAT PHILL'S" come from an unknown drawer (note 029bcfd1); `?shopStale=all` swaps (218) need panorama reads; `deckBisect` default after a look at BRU0448/BRU0611; Ryckerbrug end ramp; the chain board reader reads sky in glossy boards (`skyRead` gate added, no chain auto-fixed yet); ordinary-backlog, retail-fit iconic and pools-inventory must be re-run now that they see every routing part; Ferdinand Bolstraat carries 79 k near-room triangles; WG-plein 44-48, Pesthuislaan 31-55, Bastiaansestraat 1-11, WG-plein 100 unbuilt; the pose tool needs a free (unsnapped) camera; Tenkatemarkt: markets off by default and parasols near the facades.
+- **Face recompiles pending (2026-12-11, lane/shops-ride-review 37d11f3670):** the kit pui now closes round a residential door in the shopfront's colour; 18 installed faces change on recompile + kitRetail variant (baerle-14-18, bilder-080336-090492, clercq-236681, kinker-1-29, kinker-120-138, kinker-142-178, kinker-206-242, kinker-244-332, kinker-334-374, kinker-363-371, kinker-49-63, kinker-65-87, kinker-86-110, ruysch-64-124-r1, schuyt-17-33, schuyt-18-34, schuyt-7-15, swinden-383-581-r1); only kinker-206-242 was checked in game. Also the kit-dress `.kd` variant for 85 faces (staged, `kitDressChunks` off) and schuyt-8-16's dormer compile error.
+- **CI (2026-12-11):** the Frame counts workflow has failed on every main push since 12-09 (poses never measured, ~1 h); GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
 - **Chain sign follow-ups (2026-12-11, lane/shops-onesource-20261211):** white boards show a faint grey plate behind the letters (retailFront.ts `b.word`; compare shop-small-fixes' `?signFlush=1`); logos wider than 6.5:1 (Cafecito, Het Zwarte Fietsenplan, Burger King) are stretched vertically by the aspect clamp; KPN should draw its logo, not lettering; FEBO set red on white (David 12-11); per-branch measured boards (Leidsestraat, Nieuwendijk 220 read charcoal) await his answer; the Leidsestraat FEBO is hosted on another wall (pand 0363100012169543 "nearest"), being fixed in lane/shops-onesource. Lush draws a light green logo where the photo shows a black board with white LUSH. Intertoys XL unverifiable (its panorama shows a neighbour). Simon Meijssen card still lacks the corner tile return and second awning; archetype frames/awnings on cards are invented, not read.
 - **Worker flag list is a hand-kept allowlist copied into four bundles (2026-12-11):** `engine/workerPool.ts` `withWorkerFlags` names every flag the mesh workers may read; it is compiled into three-buildings, building-tiles, own-ground-game and engine, every shop lane edits the same line (merge conflict each time), and a frame run with any of those bundles stale silently shows flag-off (four lanes lost a round to it on 12-11). Replace with one registry module the flags themselves register into (or forward every query parameter), and add a check that all bundles carrying it are rebuilt together.
 - **Bridge follow-ups (F1 2026-11-13, F1b 2026-11-14, HISTORY).** F1b fixed the motorway parapets, the cap steps and the Lelylaan drape.

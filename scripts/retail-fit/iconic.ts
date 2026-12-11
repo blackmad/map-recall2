@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import { grid, local, CELL, bagKey } from '../retail-ground/city.ts';
 import { insideRing, segDist } from '../../src/canalRecall/retailHosting.ts';
 import { FRONT_LIST } from '../../src/canalRecall/landmarkFrontData.ts';
+import { routingWayRecords } from '../../src/canalRecall/routingWayParts.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const IN = arg('in') ?? 'scripts/retail-fit/iconic-research.json', OUT = arg('out') ?? 'docs/reports/iconic-retail-20261120.json';
@@ -24,7 +25,7 @@ for (const [id, m] of Object.entries(covers.models)) for (const p of [...m.p, ..
 const hand = new Map<string, string>();
 for (const f of FRONT_LIST) for (const id of f.ids) hand.set(bagKey(id), f.name);
 // Routable streets (cycling corridor) for ride visibility.
-const ways = read(`${X}/streets-routing.json`) as Array<{ highway?: string; name?: string; path: [number, number][] }>;
+const ways = routingWayRecords(read(`${X}/streets-routing.json`) as Array<{ highway?: string; name?: string; path: [number, number][]; paths?: [number, number][][] }>);
 const segs: number[][] = [];
 for (const w of ways) for (let i = 1; i < w.path.length; i++) { const a = local(w.path[i - 1][1], w.path[i - 1][0]), b = local(w.path[i][1], w.path[i][0]); segs.push([a[0], a[1], b[0], b[1]]); }
 const streetM = (x: number, y: number) => segs.reduce((m, s) => Math.min(m, segDist(s[0], s[1], s[2], s[3], x, y)), Infinity);

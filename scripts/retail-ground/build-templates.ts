@@ -38,6 +38,7 @@ import { bagAllowsShop } from '../../src/canalRecall/shopGate.ts';
 import { segDist } from '../../src/canalRecall/retailHosting.ts';
 import { memberRow, sameNameNeighbours, shopSpanNameOn } from '../../src/canalRecall/shopSpanByName.ts';
 
+import { routingWaySegments, type RoutingWay } from '../../src/canalRecall/routingWayParts.ts';
 import { CACHE, nodes, LAT0, KX, KY, local, grid, streets, walls, facing, open, near, bagUses, bagKey, namedSegs, lngLatOf, type Building, type Node } from './city.ts';
 import { foldBoards } from './fold-boards.ts';
 
@@ -239,7 +240,7 @@ console.log('template        POIs  unhosted  pands  ring(<=' + RING_KM + 'km Dam
 for (const r of rows) console.log(`${r.t.padEnd(14)} ${String(r.pois).padStart(5)} ${String(r.unhosted).padStart(9)} ${String(r.pands).padStart(6)} ${String(r.ring).padStart(8)} ${String(r.centre).padStart(8)}`);
 // The named hosting regressions (retailGround.test.ts): each node's candidates within 30 m, rings in local metres
 // around the node, and each wall's street/open reading, so the test runs hostOnFront without the city.
-const REGRESSIONS: Record<string, string> = { '2809217417': 'Kinkerstraat 252-H, MapFour (bike)', '2809219299': 'Kinkerstraat 288, Cycle (bike)', '5198582619': 'Nieuwe Hemweg 11, AH to go at a BP station: its front, not the car wash', '10829630288': 'Haarlemmerdijk 95, Keurslagerij Pouw: the 15 m white shopfront next door (349 m2 shop), not the 23 m2 unit its node falls in' };
+const REGRESSIONS: Record<string, string> = { '2809217417': 'Kinkerstraat 252-H, MapFour (bike)', '2809219299': 'Kinkerstraat 288, Cycle (bike)', '5198582619': 'Nieuwe Hemweg 11, AH to go at a BP station: its front, not the car wash', '10829630288': 'Haarlemmerdijk 95, Keurslagerij Pouw: the 15 m white shopfront next door (349 m2 shop), not the 23 m2 unit its node falls in', '2138577015': 'Leidsestraat 94, FEBO: its Leidsestraat front, a street wall once the routing way\'s later parts count (routingWayParts.ts), not the nearest wall' };
 if (process.argv.includes('--fixture')) {
   const cases = [];
   for (const n of await nodes()) {
@@ -486,9 +487,9 @@ if (fs.existsSync(PUI)) {
   // street way nearest its centroid within PRIOR_STREET_M.
   const PRIOR_STREET_M = 30;
   const named: { name: string; x0: number; y0: number; x1: number; y1: number }[] = [];
-  for (const w of JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')) as Array<{ name?: string; highway?: string; path: [number, number][] }>) {
+  for (const w of JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')) as Array<RoutingWay & { name?: string; highway?: string }>) {
     if (!w.name || (w.highway && !FRONT_HIGHWAYS.has(w.highway))) continue;
-    for (let i = 1; i < w.path.length; i++) { const a = local(w.path[i - 1][1], w.path[i - 1][0]), b = local(w.path[i][1], w.path[i][0]); named.push({ name: w.name, x0: a[0], y0: a[1], x1: b[0], y1: b[1] }); }
+    for (const [p, q] of routingWaySegments(w)) { const a = local(p[1], p[0]), b = local(q[1], q[0]); named.push({ name: w.name, x0: a[0], y0: a[1], x1: b[0], y1: b[1] }); }
   }
   const namedGrid = new SegmentGrid(Float32Array.from(named.flatMap(n => [n.x0, n.y0, n.x1, n.y1])));
   const byId = new Map<string, Building>(); for (const list of grid.values()) for (const b of list) byId.set(b.id, b);

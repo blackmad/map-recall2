@@ -10,6 +10,7 @@
 // metres from it (measured 2026-11-28: belt and aerial-marineterrein never spawned), so those poses name a real
 // destination instead (the belt route's Westerkerk; the Waag for the Free Ride start).
 import { AB_SPOTS, AERIAL_USER_SPOTS, SWAP_SPOTS } from '../world/abSpots';
+import { FPS_EYE_HEIGHT_M, FPS_LOOK_DOWN_DEG } from '../../src/canalRecall/engine/fpsCamera';
 
 export type LngLat = readonly [number, number];
 export type FramePose =
@@ -66,3 +67,37 @@ export const FRAME_POSES: readonly FramePose[] = [
   beltPose('belt-24s'), beltPose('belt-36s'), beltPose('belt-48s'),
   aerialPose('aerial-marineterrein-user'), aerialPose('aerial-singelgracht-user'), aerialPose('aerial-science-park-user'), aerialPose('aerial-nieuwmarkt-user'),
 ];
+
+/**
+ * Street-depth poses (lane depth-poses, 2026-12-11; docs/handoffs/depth-and-row-colour-plan-20261211.md Step 0): David's
+ * first-person frames on Brederodestraat (Oud-West) looking west-south-west, at nos. 25 and 67. The rider stands at
+ * `at`, heading `headingDeg`, with the game's own first-person lens (engine/fpsCamera.ts: eye 1.8 m, 65 deg vertical,
+ * 5 deg look-down, so pitch 85). They are NOT in FRAME_POSES: that list is the frame-count gate's, and
+ * tests/perf/frame-budget.json must hold exactly one entry per pose in it (frameBudgetGate.test.ts), which needs a
+ * measured baseline from a quiet machine. Specs that want them import DEPTH_POSES (tests/e2e/street-depth.spec.ts).
+ * Reference image: the city panorama nearest the pose (scripts/look/street-depth-pano.ts), open data only.
+ */
+export const DEPTH_POSE_DEFS = [
+  { name: 'brederode-25-wsw', at: [4.86645, 52.36180] as LngLat, headingDeg: 254 },
+  { name: 'brederode-67-wsw', at: [4.86456, 52.36133] as LngLat, headingDeg: 249 },
+  { name: 'nassaukade-506-row', at: [4.874102, 52.37185] as LngLat, headingDeg: 352 },
+  { name: 'canal-front-row', at: [4.881973, 52.374896] as LngLat, headingDeg: 250 },
+  { name: 'postwar-row', at: [4.833002, 52.379227] as LngLat, headingDeg: 284 },
+  { name: 'kinkerstraat-1903', at: [4.861591, 52.364566] as LngLat, headingDeg: 249 },
+  { name: 'rozengracht-mixed', at: [4.881588, 52.373604] as LngLat, headingDeg: 68 },
+  // Lane C (c19 windows): David's note's map centre looking across the square (the glass lane's `lennep-flat-windows`
+  // is the shared one), and Eerste Helmersstraat 23-57 (1889) as a second 1870-1914 street.
+  { name: 'c19-lennep-note', at: [4.868284, 52.364957] as LngLat, headingDeg: 225 },
+  { name: 'c19-helmers-23-sw', at: [4.87636, 52.36363] as LngLat, headingDeg: 225 },
+] as const;
+
+/** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
+const aheadOf = (at: LngLat, headingDeg: number, m = 150): LngLat => {
+  const b = headingDeg * Math.PI / 180;
+  return [at[0] + Math.sin(b) * m / (111_320 * Math.cos(at[1] * Math.PI / 180)), at[1] + Math.cos(b) * m / 111_320];
+};
+
+export const DEPTH_POSES: readonly Extract<FramePose, { kind: 'eye' }>[] = DEPTH_POSE_DEFS.map(d => ({
+  name: d.name, kind: 'eye' as const, rider: d.at, face: aheadOf(d.at, d.headingDeg),
+  eye: [d.at[0], d.at[1], FPS_EYE_HEIGHT_M] as const, bearing: d.headingDeg, pitch: 90 - FPS_LOOK_DOWN_DEG,
+}));

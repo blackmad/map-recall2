@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-458-460",
+ "pand": "0363100012176238",
+ "brief": "scripts/landmarks/herengracht-458-460-brief.md",
+ "signature": [
+  "h460-risalit",
+  "h458-fronton",
+  "h458-risalits"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 29.7,
+   "centre": [
+    4.889898,
+    52.3655635
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002970_pano_0009_000034",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "h460-risalit",
+     "kind": "other",
+     "where": "Herengracht 460: the stone middle risalit, the door case with pilasters and entablature over the oak door and its transom, the round-headed window in a stone surround with its cornice above",
+     "approxSizeM": [
+      3.3,
+      9.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00172",
+     "how": "pilaster, entablature, arch-band and cornice solids around the measured openings"
+    },
+    {
+     "id": "h460-lisenes",
+     "kind": "other",
+     "where": "Herengracht 460: corner lisenes, the white entablature and the panelled attic over the brown brick (register 1858)",
+     "approxSizeM": [
+      14.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00172",
+     "how": "lisene strips, frieze and cornice bands, attic panels"
+    },
+    {
+     "id": "h460-railings",
+     "kind": "balcony-ironwork",
+     "where": "Herengracht 460: the empire window railings of the bel-etage (register 1858)",
+     "approxSizeM": [
+      1.35,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002970_pano_0009_000034",
+     "how": "two dark rails per window"
+    },
+    {
+     "id": "h458-risalits",
+     "kind": "other",
+     "where": "Herengracht 458: the sandstone corner risalits and middle part with rustication courses over the dark brick (register 1857)",
+     "approxSizeM": [
+      14.9,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00175",
+     "how": "sandstone wall segments with course strips"
+    },
+    {
+     "id": "h458-fronton",
+     "kind": "other",
+     "where": "Herengracht 458: the segmental fronton over the middle part with two urns at its feet, balustrades either side, attic panels with two small lights at the ends",
+     "approxSizeM": [
+      5,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00175",
+     "how": "a solid segmental fronton with a projecting arch band, urn outlines, balusters, attic blocks; the tympanum carving left plain"
+    },
+    {
+     "id": "h458-festoons",
+     "kind": "relief",
+     "where": "Herengracht 458: festoons under the second-floor windows of the outer axes",
+     "approxSizeM": [
+      1.1,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002970_pano_0009_000034",
+     "how": "flat swag outlines"
+    },
+    {
+     "id": "h458-doorhood",
+     "kind": "other",
+     "where": "Herengracht 458: the segmental hood over the door, its jambs, the sandstone frame of the middle window",
+     "approxSizeM": [
+      2.4,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00175",
+     "how": "jamb solids and a segmental band"
+    },
+    {
+     "id": "stoops",
+     "kind": "other",
+     "where": "both houses: stoops with railings before the doors (458 stoop 1903)",
+     "approxSizeM": [
+      3.4,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00175",
+     "how": "stoop blocks; the railings not drawn"
+    },
+    {
+     "id": "h460-fanlight",
+     "kind": "relief",
+     "where": "Herengracht 460: the fanlight tracery and the door carving",
+     "approxSizeM": [
+      1.6,
+      0.7
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00172",
+     "skip": {
+      "reason": "too-small",
+      "note": "tracery and carving invisible at canal distance; a plain transom"
+     }
+    }
+   ],
+   "note": "both canal fronts, 460 (east) and 458 (west); each laid out from its own rectified crop across the canal"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 14.9,
+   "centre": [
+    4.8895329,
+    52.3654205
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a rear wall in the closed garden block between the Herengracht and the Keizersgracht, seen from no street; the brief's close panorama shows the canal front instead"
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 10.7,
+   "centre": [
+    4.8897825,
+    52.3653875
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a rear wall in the closed garden block between the Herengracht and the Keizersgracht, seen from no street; the brief's close panorama shows the canal front instead"
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 5.9,
+   "centre": [
+    4.8896961,
+    52.3654005
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a rear wall in the closed garden block between the Herengracht and the Keizersgracht, seen from no street; the brief's close panorama shows the canal front instead"
+  },
+  {
+   "tag": "w05-314",
+   "bearing": 314,
+   "lengthM": 5.5,
+   "centre": [
+    4.8898125,
+    52.365337
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a rear wall in the closed garden block between the Herengracht and the Keizersgracht, seen from no street; the brief's close panorama shows the canal front instead"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

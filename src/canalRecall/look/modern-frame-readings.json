@@ -1,0 +1,121 @@
+{
+ "v": 1,
+ "source": "Lane C pass 2 (depth round 2026-12-11): frame tones read by hand from the city's panoramas (data.amsterdam.nl, CC BY 4.0); cut paths are under map-recall2-worktrees/_pruned-sheets/depth-20261211/. Only blocks read; only the pands each panorama shows.",
+ "blocks": [
+  {
+   "block": "jacob-van-lennepstraat-1981",
+   "years": "1981-1983",
+   "tone": "white",
+   "note": "David's 2026-12-11 note ('these windows look really bad and flat'): red brick, white frames about 10 cm, a casement under a fixed light, light sills",
+   "receipts": [
+    {
+     "pano": "recording_2025-07-31_10-53-44_00368",
+     "captured": "2025-07-31",
+     "cut": "c19-windows/pass2/panos/note-225.png",
+     "headingDeg": 225
+    },
+    {
+     "pano": "b_20241211_0838_Track61_Sphere_00011",
+     "captured": "2024-12-11",
+     "cut": "c19-windows/pass2/panos/note-block-a.png",
+     "headingDeg": 71.6
+    },
+    {
+     "pano": "TMX7316010203-001877_pano_0004_000635",
+     "captured": "2020-08-17",
+     "cut": "c19-windows/pass2/panos/note-block-b.png",
+     "headingDeg": 248.6
+    }
+   ],
+   "pands": [
+    "w276372519",
+    "w276372592",
+    "w276372715",
+    "r3674868",
+    "r3674867"
+   ]
+  },
+  {
+   "block": "dapperbuurt-1978",
+   "years": "1978",
+   "tone": "white",
+   "note": "brown brick, white frames about 13 cm, sill board and a white strip over the head",
+   "receipts": [
+    {
+     "pano": "TMX7316010203-002417_pano_0026_000001",
+     "captured": "2022-01-12",
+     "cut": "c19-windows/pass2/panos/p1978.png",
+     "headingDeg": 346.7
+    }
+   ],
+   "pands": [
+    "0363100012122004"
+   ]
+  },
+  {
+   "block": "dapperbuurt-1981",
+   "years": "1981",
+   "tone": "grey-blue",
+   "hex": "#56626c",
+   "note": "grey-brown brick, grey-blue frames about 13 cm, dark sill, a white floor band",
+   "receipts": [
+    {
+     "pano": "TMX7316010203-000248_pano_0000_000894",
+     "captured": "2017-04-06",
+     "cut": "c19-windows/pass2/panos/p1981-dapper.png",
+     "headingDeg": 194.2
+    }
+   ],
+   "pands": [
+    "0363100012089681"
+   ]
+  },
+  {
+   "block": "red-brick-1982",
+   "years": "1982",
+   "tone": "white",
+   "note": "red brick, white frames, sill",
+   "receipts": [
+    {
+     "pano": "TMX7316010203-002118_pano_0000_007595",
+     "captured": "2021-04-26",
+     "cut": "c19-windows/pass2/panos/p1982.png",
+     "headingDeg": 340.5
+    }
+   ],
+   "pands": [
+    "0363100012097110"
+   ]
+  },
+  {
+   "block": "theodorus-dobbestraat-1953",
+   "years": "1953",
+   "tone": "white",
+   "note": "brown brick portiek blocks, white frames, wide two- and three-light windows, cream balcony bands; the north side within 50 m of the pose, as the panorama shows it",
+   "receipts": [
+    {
+     "pano": "TMX7316010203-001891_pano_0000_000673",
+     "captured": "2020-08-24",
+     "cut": "poses2/postwar-row/pano.png",
+     "headingDeg": 284
+    }
+   ],
+   "pands": [
+    "0363100012202159",
+    "0363100012202158",
+    "0363100012202168",
+    "0363100012103311",
+    "0363100012202169",
+    "0363100012150319",
+    "0363100012202170",
+    "0363100012202171",
+    "0363100012202172",
+    "0363100012130925",
+    "0363100012202173",
+    "0363100012084657",
+    "0363100012202166",
+    "0363100012202167"
+   ]
+  }
+ ]
+}

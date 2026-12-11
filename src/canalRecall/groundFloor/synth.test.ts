@@ -67,3 +67,26 @@ test('a hosted board read on the photo letters in its own letter colour', () => 
   const tris = groundFloorFrontTris({ template: 'bakery', word: 'BART', seed: 'x', letters: 10, hostLook: true, board: { fascia: '#703738', letters: '#ffffff' } } as never, gf, e, 0, 7, 0, 3.6);
   assert.ok(tris.some(t => t.hex === '#703738'));
 });
+
+test('a hosted pale board letters its name dark (the ride: KOAD, Sara Beauty were cream on cream)', () => {
+  const gf = hostGroundFloor({ runM: 7, groundM: 3.6, seed: 'p', boardHex: '#eeeeea' })!;
+  const hexes = new Set(groundFloorFrontTris({ template: 'bakery', word: 'KOAD', seed: 'x', letters: 10, hostLook: true } as never, gf, e, 0, 7, 0, 3.6).map(t => t.hex));
+  assert.ok(hexes.has('#eeeeea'));
+  const dark = groundFloorFrontTris({ template: 'cosmetics', word: 'KOAD', seed: 'x', letters: 10, hostLook: true } as never, hostGroundFloor({ runM: 7, groundM: 3.6, seed: 'p', boardHex: '#202020' })!, e, 0, 7, 0, 3.6);
+  assert.ok(dark.length > 50);
+});
+
+test('note 228f57ec: a block frontage takes one shop width, not the whole run (HEMA, Jan Pieter Heijestraat 0363100012093995)', async () => {
+  const { HOST_LONG_RUN_M, hostFrontRunM } = await import('./synth.js');
+  assert.equal(hostFrontRunM(40, 9), 9);
+  assert.equal(hostFrontRunM(HOST_LONG_RUN_M, 9), HOST_LONG_RUN_M);
+  assert.equal(hostFrontRunM(7.5, 9), 7.5);
+});
+
+test('note 228f57ec: a long street run keeps the pand colour; Lush, Leidsestraat 14 keeps its board on its 6 m front', async () => {
+  const { runAccentHex } = await import('./synth.js');
+  const b = { accentHex: '#e2001a', blockAccentHex: '#1f4d3a' };
+  assert.equal(runAccentHex(b, 40), '#1f4d3a');
+  assert.equal(runAccentHex(b, 6), '#e2001a');
+  assert.equal(runAccentHex({ accentHex: '#e2001a' }, 40), '#e2001a');
+});

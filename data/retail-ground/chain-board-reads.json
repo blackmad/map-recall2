@@ -1,0 +1,1714 @@
+{
+ "version": 1,
+ "source": "Amsterdam panoramas (data.amsterdam.nl, CC BY 4.0) via scripts/retail-ground/measure-board.ts",
+ "zone": {
+  "z0": 2.3,
+  "z1": 4.7,
+  "wall": [
+   5.1,
+   6.6
+  ],
+  "inset": 0.1,
+  "ppm": 20
+ },
+ "gate": {
+  "rowDE": 0.06,
+  "rowShare": 0.5,
+  "lineShare": 0.25,
+  "minM": 0.3,
+  "maxM": 1.3,
+  "inkDE": 0.14,
+  "inkShare": 0.04,
+  "wallDE": 0.06,
+  "wallShare": 0.45,
+  "colourC": 0.07,
+  "darkL": 0.4,
+  "agreeDE": 0.09,
+  "valid": 0.85,
+  "leaf": 0.08
+ },
+ "buildings": {
+  "NL.IMBAG.Pand.0363100012102176": {
+   "chain": "makker",
+   "template": "optician",
+   "fascia": "#e1e6e4",
+   "letters": "#1d1d1b",
+   "read": "#f1f6f4",
+   "ink": "#7e7f7d",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-15_08-32-06_01768",
+     "date": "2025-07-15",
+     "distM": 14.8,
+     "obliquityDeg": 6.7,
+     "hex": "#f0f6f4",
+     "z": [
+      2.97,
+      3.27
+     ],
+     "share": 0.587
+    },
+    {
+     "pano": "recording_2025-07-15_08-32-06_01669",
+     "date": "2025-07-15",
+     "distM": 11.7,
+     "obliquityDeg": 9.3,
+     "hex": "#f2f6f3",
+     "z": [
+      2.87,
+      3.22
+     ],
+     "share": 0.532
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0362100001058608": {
+   "chain": "hans-anders",
+   "template": "optician",
+   "fascia": "#e3e5e6",
+   "letters": "#66686a",
+   "read": "#8e9091",
+   "ink": "#595b5c",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "TMX7316010203-000672_pano_0000_002083",
+     "date": "2018-03-29",
+     "distM": 23.7,
+     "obliquityDeg": 0.5,
+     "hex": "#91979a",
+     "z": [
+      2.97,
+      3.32
+     ],
+     "share": 0.682
+    },
+    {
+     "pano": "TMX7316010203-000621_pano_0001_000882",
+     "date": "2018-03-05",
+     "distM": 23.8,
+     "obliquityDeg": 3.9,
+     "hex": "#8a8a87",
+     "z": [
+      2.92,
+      3.27
+     ],
+     "share": 0.785
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012160813": {
+   "chain": "taco-mundo",
+   "template": "fastFood",
+   "fascia": "#d3e9ef",
+   "letters": "#595955",
+   "read": "#89a1a7",
+   "ink": "#4e4e49",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-31_08-46-40_01100",
+     "date": "2025-07-31",
+     "distM": 11.5,
+     "obliquityDeg": 1.8,
+     "hex": "#859ca2",
+     "z": [
+      3.92,
+      4.52
+     ],
+     "share": 0.517
+    },
+    {
+     "pano": "recording_2025-07-31_08-46-40_02056",
+     "date": "2025-07-31",
+     "distM": 20.2,
+     "obliquityDeg": 2.3,
+     "hex": "#8da6ac",
+     "z": [
+      3.97,
+      4.62
+     ],
+     "share": 0.534
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012176252": {
+   "chain": "starbucks",
+   "template": "cafe",
+   "fascia": "#d7e7f5",
+   "letters": "#1d1d1b",
+   "read": "#7c8fa0",
+   "ink": "#b2d0da",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-19_03-28-47_01536",
+     "date": "2025-06-19",
+     "distM": 21.7,
+     "obliquityDeg": 39.5,
+     "hex": "#8094a6",
+     "z": [
+      2.32,
+      3.17
+     ],
+     "share": 0.558
+    },
+    {
+     "pano": "recording_2025-06-19_03-28-47_01537",
+     "date": "2025-06-19",
+     "distM": 25.1,
+     "obliquityDeg": 30.3,
+     "hex": "#798a9a",
+     "z": [
+      2.32,
+      2.82
+     ],
+     "share": 0.624
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012063571": {
+   "chain": "wakuli",
+   "template": "cafe",
+   "fascia": "#5b8fb2",
+   "letters": "#dae8e8",
+   "read": "#4a7ea0",
+   "ink": "#bfcdcd",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-09-29_09-14-27_01682",
+     "date": "2025-09-29",
+     "distM": 23.1,
+     "obliquityDeg": 28.1,
+     "hex": "#487b9c",
+     "z": [
+      3.07,
+      4.17
+     ],
+     "share": 0.448
+    },
+    {
+     "pano": "recording_2025-09-29_09-14-27_01681",
+     "date": "2025-09-29",
+     "distM": 18.8,
+     "obliquityDeg": 34.9,
+     "hex": "#4b81a3",
+     "z": [
+      3.37,
+      4.12
+     ],
+     "share": 0.415
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0437100000002058": {
+   "chain": "cafe-bonjour",
+   "template": "supermarket",
+   "fascia": "#d8e8e7",
+   "letters": "#1d1d1b",
+   "read": "#ddedec",
+   "ink": "#a1bbb7",
+   "agree": 2,
+   "of": 3,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-26_10-28-15_00142",
+     "date": "2025-06-26",
+     "distM": 30.1,
+     "obliquityDeg": 35.7,
+     "hex": "#b4cec8",
+     "z": [
+      4.12,
+      4.47
+     ],
+     "share": 0.474
+    },
+    {
+     "pano": "recording_2025-06-26_10-28-15_00141",
+     "date": "2025-06-26",
+     "distM": 27.8,
+     "obliquityDeg": 44.5,
+     "hex": "#dcefed",
+     "z": [
+      4.17,
+      4.52
+     ],
+     "share": 0.684
+    },
+    {
+     "pano": "recording_2025-06-26_10-28-15_00140",
+     "date": "2025-06-26",
+     "distM": 26.2,
+     "obliquityDeg": 54.6,
+     "hex": "#ddeceb",
+     "z": [
+      4.02,
+      4.67
+     ],
+     "share": 0.542
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012179469": {
+   "chain": "burger-king",
+   "template": "fastFood",
+   "fascia": "#97c2e1",
+   "letters": "#1d1d1b",
+   "read": "#80abca",
+   "ink": "#eaf1f2",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-19_03-28-47_01604",
+     "date": "2025-06-19",
+     "distM": 8.3,
+     "obliquityDeg": 8.6,
+     "hex": "#85b0d1",
+     "z": [
+      3.82,
+      4.57
+     ],
+     "share": 0.533
+    },
+    {
+     "pano": "recording_2025-06-19_03-28-47_01603",
+     "date": "2025-06-19",
+     "distM": 9,
+     "obliquityDeg": 24.9,
+     "hex": "#7ca6c3",
+     "z": [
+      3.77,
+      4.52
+     ],
+     "share": 0.522
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012069798": {
+   "chain": "zuivelhoeve",
+   "template": "cheese",
+   "fascia": "#f1e2d4",
+   "letters": "#3f3d3b",
+   "read": "#cdb49d",
+   "ink": "#3f3d3b",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-15_08-32-06_01618",
+     "date": "2025-07-15",
+     "distM": 11.3,
+     "obliquityDeg": 9,
+     "hex": "#c7b099",
+     "z": [
+      3.92,
+      4.47
+     ],
+     "share": 0.497
+    },
+    {
+     "pano": "recording_2025-07-15_08-32-06_01619",
+     "date": "2025-07-15",
+     "distM": 13,
+     "obliquityDeg": 31.4,
+     "hex": "#d2b7a1",
+     "z": [
+      4.12,
+      4.52
+     ],
+     "share": 0.467
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012101116": {
+   "chain": "primera",
+   "template": "tobacco",
+   "fascia": "#d3eaee",
+   "letters": "#1d1d1b",
+   "read": "#b5d0d5",
+   "ink": "#6e8aa1",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2024-10-02_11-14-57_00849",
+     "date": "2024-10-02",
+     "distM": 6.7,
+     "obliquityDeg": 13.8,
+     "hex": "#a3c6d4",
+     "z": [
+      2.92,
+      3.32
+     ],
+     "share": 0.695
+    },
+    {
+     "pano": "recording_2024-10-02_11-14-57_00848",
+     "date": "2024-10-02",
+     "distM": 7.3,
+     "obliquityDeg": 27.6,
+     "hex": "#c7d9d5",
+     "z": [
+      4.17,
+      4.47
+     ],
+     "share": 0.905
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012177446": {
+   "chain": "hugo-boss",
+   "template": "clothes",
+   "fascia": "#d4e9f1",
+   "letters": "#656f71",
+   "read": "#82959d",
+   "ink": "#576163",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-16_06-42-40_00655",
+     "date": "2025-06-16",
+     "distM": 24.8,
+     "obliquityDeg": 39.5,
+     "hex": "#82969f",
+     "z": [
+      4.27,
+      4.67
+     ],
+     "share": 0.505
+    },
+    {
+     "pano": "recording_2025-06-16_06-42-40_00653",
+     "date": "2025-06-16",
+     "distM": 31.3,
+     "obliquityDeg": 23.7,
+     "hex": "#82949c",
+     "z": [
+      4.42,
+      4.67
+     ],
+     "share": 0.526
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012082749": {
+   "chain": "bagels-and-beans",
+   "template": "cafe",
+   "fascia": "#d3e9f0",
+   "letters": "#1d1d1b",
+   "read": "#b3d5df",
+   "ink": "#8aa0aa",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-15_08-32-06_00895",
+     "date": "2025-07-15",
+     "distM": 13,
+     "obliquityDeg": 9.1,
+     "hex": "#b5d8e2",
+     "z": [
+      3.67,
+      3.97
+     ],
+     "share": 0.73
+    },
+    {
+     "pano": "recording_2025-07-15_08-32-06_00894",
+     "date": "2025-07-15",
+     "distM": 13.2,
+     "obliquityDeg": 12.9,
+     "hex": "#b0d2dc",
+     "z": [
+      3.57,
+      3.87
+     ],
+     "share": 0.7
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012140304": {
+   "chain": "bagels-and-beans",
+   "template": "cafe",
+   "fascia": "#efe2db",
+   "letters": "#1d1d1b",
+   "read": "#958983",
+   "ink": "#dcd8cf",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-09-29_09-14-27_01011",
+     "date": "2025-09-29",
+     "distM": 6.3,
+     "obliquityDeg": 14.9,
+     "hex": "#948982",
+     "z": [
+      3.02,
+      4.27
+     ],
+     "share": 0.469
+    },
+    {
+     "pano": "recording_2025-09-29_09-14-27_01012",
+     "date": "2025-09-29",
+     "distM": 6.9,
+     "obliquityDeg": 29.7,
+     "hex": "#968a83",
+     "z": [
+      3.02,
+      4.27
+     ],
+     "share": 0.454
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012175312": {
+   "chain": "vodafone",
+   "template": "telecom",
+   "fascia": "#e4e5e3",
+   "letters": "#72706e",
+   "read": "#fbfcfa",
+   "ink": "#646260",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-16_06-42-40_01787",
+     "date": "2025-06-16",
+     "distM": 19,
+     "obliquityDeg": 7.2,
+     "hex": "#fbfcfb",
+     "z": [
+      2.32,
+      2.87
+     ],
+     "share": 0.656
+    },
+    {
+     "pano": "recording_2025-06-16_06-42-40_01788",
+     "date": "2025-06-16",
+     "distM": 18.7,
+     "obliquityDeg": 8,
+     "hex": "#fafcfa",
+     "z": [
+      2.32,
+      2.97
+     ],
+     "share": 0.812
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012099135": {
+   "chain": "30ml",
+   "template": "cafe",
+   "fascia": "#a0d8ec",
+   "letters": "#5f727f",
+   "read": "#afe6fb",
+   "ink": "#516471",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2024-10-22_07-40-29_00542",
+     "date": "2024-10-22",
+     "distM": 8.1,
+     "obliquityDeg": 29.1,
+     "hex": "#b2eafb",
+     "z": [
+      3.62,
+      4.37
+     ],
+     "share": 0.8
+    },
+    {
+     "pano": "recording_2024-10-22_07-40-29_00541",
+     "date": "2024-10-22",
+     "distM": 7,
+     "obliquityDeg": 8.9,
+     "hex": "#abe2fb",
+     "z": [
+      3.57,
+      4.37
+     ],
+     "share": 0.788
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012085141": {
+   "chain": "we",
+   "template": "clothes",
+   "fascia": "#d6e8f3",
+   "letters": "#577084",
+   "read": "#7593a6",
+   "ink": "#4a6275",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-09-22_13-10-01_01096",
+     "date": "2025-09-22",
+     "distM": 34.5,
+     "obliquityDeg": 3.6,
+     "hex": "#7895a9",
+     "z": [
+      3.42,
+      4.67
+     ],
+     "share": 0.722
+    },
+    {
+     "pano": "recording_2025-09-22_13-10-01_01097",
+     "date": "2025-09-22",
+     "distM": 34.5,
+     "obliquityDeg": 4.7,
+     "hex": "#7290a3",
+     "z": [
+      3.42,
+      4.67
+     ],
+     "share": 0.708
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012093461": {
+   "chain": "vomar",
+   "template": "supermarket",
+   "fascia": "#d2eaed",
+   "letters": "#1d1d1b",
+   "read": "#c4ebf1",
+   "ink": "#ac6d75",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-09-09_08-44-18_00060",
+     "date": "2025-09-09",
+     "distM": 13,
+     "obliquityDeg": 5.4,
+     "hex": "#c4eaf0",
+     "z": [
+      4.32,
+      4.67
+     ],
+     "share": 0.767
+    },
+    {
+     "pano": "recording_2025-09-09_08-44-18_00061",
+     "date": "2025-09-09",
+     "distM": 13.5,
+     "obliquityDeg": 16.2,
+     "hex": "#c5ebf1",
+     "z": [
+      4.27,
+      4.67
+     ],
+     "share": 0.787
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012144753": {
+   "chain": "vomar",
+   "template": "supermarket",
+   "fascia": "#d2eaea",
+   "letters": "#1d1d1b",
+   "read": "#a2bebe",
+   "ink": "#7e8082",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-14_08-27-06_02278",
+     "date": "2025-07-14",
+     "distM": 16.6,
+     "obliquityDeg": 7,
+     "hex": "#9fbbbb",
+     "z": [
+      3.17,
+      3.42
+     ],
+     "share": 0.781
+    },
+    {
+     "pano": "recording_2025-07-14_08-27-06_02279",
+     "date": "2025-07-14",
+     "distM": 16.7,
+     "obliquityDeg": 10.3,
+     "hex": "#a5c0c2",
+     "z": [
+      3.12,
+      3.37
+     ],
+     "share": 0.758
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012182587": {
+   "chain": "amazing-oriental",
+   "template": "supermarket",
+   "fascia": "#e3e5e6",
+   "letters": "#1d1d1b",
+   "read": "#f4f6f7",
+   "ink": "#dab0b9",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-03_03-29-47_03102",
+     "date": "2025-07-03",
+     "distM": 10,
+     "obliquityDeg": 23,
+     "hex": "#f6f7f8",
+     "z": [
+      3.42,
+      3.92
+     ],
+     "share": 0.622
+    },
+    {
+     "pano": "recording_2025-07-03_03-29-47_03100",
+     "date": "2025-07-03",
+     "distM": 11.6,
+     "obliquityDeg": 30.8,
+     "hex": "#f2f5f5",
+     "z": [
+      3.72,
+      4.17
+     ],
+     "share": 0.66
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012136804": {
+   "chain": "ekoplaza-foodmarqt",
+   "template": "supermarket",
+   "fascia": "#d3e9ef",
+   "letters": "#708191",
+   "read": "#95afb5",
+   "ink": "#617180",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-15_08-32-06_00882",
+     "date": "2025-07-15",
+     "distM": 23.5,
+     "obliquityDeg": 2.5,
+     "hex": "#98acb0",
+     "z": [
+      2.47,
+      2.97
+     ],
+     "share": 0.569
+    },
+    {
+     "pano": "recording_2025-07-15_08-32-06_00883",
+     "date": "2025-07-15",
+     "distM": 24.3,
+     "obliquityDeg": 14.4,
+     "hex": "#92b2ba",
+     "z": [
+      4.32,
+      4.57
+     ],
+     "share": 0.474
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012127845": {
+   "chain": "the-color",
+   "template": "hairdresser",
+   "fascia": "#e3e5e6",
+   "letters": "#1d1d1b",
+   "read": "#fbfdfe",
+   "ink": "#abacae",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-31_06-59-14_00694",
+     "date": "2025-07-31",
+     "distM": 12.9,
+     "obliquityDeg": 7.2,
+     "hex": "#fcfefe",
+     "z": [
+      2.32,
+      3.57
+     ],
+     "share": 0.827
+    },
+    {
+     "pano": "recording_2025-07-31_06-59-14_00693",
+     "date": "2025-07-31",
+     "distM": 13.3,
+     "obliquityDeg": 14.7,
+     "hex": "#fbfdfd",
+     "z": [
+      2.32,
+      3.57
+     ],
+     "share": 0.565
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012160655": {
+   "chain": "the-color",
+   "template": "hairdresser",
+   "fascia": "#d2eaee",
+   "letters": "#3a4142",
+   "read": "#94b1b6",
+   "ink": "#3a4142",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-31_08-46-40_02040",
+     "date": "2025-07-31",
+     "distM": 19.9,
+     "obliquityDeg": 2.8,
+     "hex": "#94b1b6",
+     "z": [
+      2.97,
+      3.32
+     ],
+     "share": 0.709
+    },
+    {
+     "pano": "recording_2025-07-31_08-46-40_01573",
+     "date": "2025-07-31",
+     "distM": 10.8,
+     "obliquityDeg": 3,
+     "hex": "#94b0b5",
+     "z": [
+      2.97,
+      3.37
+     ],
+     "share": 0.656
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012165196": {
+   "chain": "hunkemoller",
+   "template": "clothes",
+   "fascia": "#e3e5e5",
+   "letters": "#3a3d44",
+   "read": "#f8fafa",
+   "ink": "#1f2228",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-09-29_09-14-27_00488",
+     "date": "2025-09-29",
+     "distM": 11.9,
+     "obliquityDeg": 10.2,
+     "hex": "#fafbfb",
+     "z": [
+      2.32,
+      2.92
+     ],
+     "share": 0.772
+    },
+    {
+     "pano": "recording_2025-09-29_09-14-27_00487",
+     "date": "2025-09-29",
+     "distM": 13.7,
+     "obliquityDeg": 31.2,
+     "hex": "#f6f9f9",
+     "z": [
+      2.32,
+      2.92
+     ],
+     "share": 0.732
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012140196": {
+   "chain": "holland-and-barrett",
+   "template": "chemist",
+   "fascia": "#e0e6e4",
+   "letters": "#7a7571",
+   "read": "#919795",
+   "ink": "#6b6662",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "TMX7316010203-002576_pano_0000_000069",
+     "date": "2022-05-12",
+     "distM": 9.7,
+     "obliquityDeg": 32.5,
+     "hex": "#9a9b98",
+     "z": [
+      3.77,
+      4.37
+     ],
+     "share": 0.892
+    },
+    {
+     "pano": "TMX7316010203-001737_pano_0000_000446",
+     "date": "2020-06-08",
+     "distM": 6.5,
+     "obliquityDeg": 9.4,
+     "hex": "#899392",
+     "z": [
+      4.37,
+      4.62
+     ],
+     "share": 0.56
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012133617": {
+   "chain": "anne-and-max",
+   "template": "cafe",
+   "fascia": "#e3e5e4",
+   "letters": "#373f40",
+   "read": "#f9fbfa",
+   "ink": "#333b3c",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-31_06-59-14_00677",
+     "date": "2025-07-31",
+     "distM": 15.4,
+     "obliquityDeg": 6.4,
+     "hex": "#f9fafa",
+     "z": [
+      3.27,
+      4.27
+     ],
+     "share": 0.588
+    },
+    {
+     "pano": "recording_2025-07-31_06-59-14_00678",
+     "date": "2025-07-31",
+     "distM": 14.9,
+     "obliquityDeg": 12.5,
+     "hex": "#f9fbfa",
+     "z": [
+      3.27,
+      4.22
+     ],
+     "share": 0.51
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012156125": {
+   "chain": "pizza-beppe",
+   "template": "restaurant",
+   "fascia": "#d2eaec",
+   "letters": "#70807f",
+   "read": "#a3bcbe",
+   "ink": "#607070",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-14_07-34-51_01869",
+     "date": "2025-07-14",
+     "distM": 8.9,
+     "obliquityDeg": 3.2,
+     "hex": "#9cb6b8",
+     "z": [
+      3.42,
+      3.72
+     ],
+     "share": 0.823
+    },
+    {
+     "pano": "recording_2025-07-14_07-34-51_01531",
+     "date": "2025-07-14",
+     "distM": 13.2,
+     "obliquityDeg": 6.5,
+     "hex": "#aac3c5",
+     "z": [
+      3.12,
+      3.67
+     ],
+     "share": 0.56
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012155555": {
+   "chain": "america-today",
+   "template": "clothes",
+   "fascia": "#e1e6e7",
+   "letters": "#1d1d1b",
+   "read": "#f2f7f8",
+   "ink": "#9ab3bd",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-09-29_09-14-27_00503",
+     "date": "2025-09-29",
+     "distM": 10.6,
+     "obliquityDeg": 12,
+     "hex": "#f5f9fa",
+     "z": [
+      3.57,
+      4.62
+     ],
+     "share": 0.553
+    },
+    {
+     "pano": "recording_2025-09-29_09-14-27_00504",
+     "date": "2025-09-29",
+     "distM": 10.9,
+     "obliquityDeg": 14.8,
+     "hex": "#eff5f6",
+     "z": [
+      3.52,
+      4.62
+     ],
+     "share": 0.424
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012159922": {
+   "chain": "brainwash",
+   "template": "hairdresser",
+   "fascia": "#d3eae6",
+   "letters": "#1d1d1b",
+   "read": "#b9d1cc",
+   "ink": "#f8f9f9",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-31_06-59-14_01712",
+     "date": "2025-07-31",
+     "distM": 21.6,
+     "obliquityDeg": 0.6,
+     "hex": "#b7d0cc",
+     "z": [
+      3.22,
+      3.47
+     ],
+     "share": 0.554
+    },
+    {
+     "pano": "recording_2025-07-31_06-59-14_01711",
+     "date": "2025-07-31",
+     "distM": 22,
+     "obliquityDeg": 13.7,
+     "hex": "#bbd1cc",
+     "z": [
+      3.02,
+      3.47
+     ],
+     "share": 0.571
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012176699": {
+   "chain": "keurslager",
+   "template": "butcher",
+   "fascia": "#a3d5f6",
+   "letters": "#1d1d1b",
+   "read": "#8cbddd",
+   "ink": "#4786bb",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-07-03_06-23-16_00182",
+     "date": "2025-07-03",
+     "distM": 9,
+     "obliquityDeg": 33.2,
+     "hex": "#92c4e3",
+     "z": [
+      3.52,
+      4.12
+     ],
+     "share": 0.525
+    },
+    {
+     "pano": "recording_2025-07-03_06-23-16_00184",
+     "date": "2025-07-03",
+     "distM": 9.3,
+     "obliquityDeg": 33.4,
+     "hex": "#86b5d8",
+     "z": [
+      3.67,
+      4.17
+     ],
+     "share": 0.36
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012171289": {
+   "chain": "la-panetteria",
+   "template": "bakery",
+   "fascia": "#e0e6e4",
+   "letters": "#5f6868",
+   "read": "#8b918f",
+   "ink": "#525b5b",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-16_04-42-37_01572",
+     "date": "2025-06-16",
+     "distM": 20.5,
+     "obliquityDeg": 19.7,
+     "hex": "#959995",
+     "z": [
+      4.02,
+      4.57
+     ],
+     "share": 0.379
+    },
+    {
+     "pano": "recording_2025-06-16_04-42-37_01570",
+     "date": "2025-06-16",
+     "distM": 10.7,
+     "obliquityDeg": 27.3,
+     "hex": "#828889",
+     "z": [
+      3.02,
+      3.27
+     ],
+     "share": 0.365
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012175815": {
+   "chain": "episode",
+   "template": "clothes",
+   "fascia": "#d3eaee",
+   "letters": "#1d1d1b",
+   "read": "#b5dfe7",
+   "ink": "#698085",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-16_04-42-37_00273",
+     "date": "2025-06-16",
+     "distM": 10.6,
+     "obliquityDeg": 5.7,
+     "hex": "#b3dde4",
+     "z": [
+      2.92,
+      3.42
+     ],
+     "share": 0.371
+    },
+    {
+     "pano": "recording_2025-06-16_04-42-37_00274",
+     "date": "2025-06-16",
+     "distM": 11.9,
+     "obliquityDeg": 30.4,
+     "hex": "#b7e2e9",
+     "z": [
+      2.92,
+      3.47
+     ],
+     "share": 0.403
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012169290": {
+   "chain": "pandora",
+   "template": "cosmetics",
+   "fascia": "#d2eaed",
+   "letters": "#7e8f94",
+   "read": "#a2babe",
+   "ink": "#6d7e83",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-16_06-42-40_00029",
+     "date": "2025-06-16",
+     "distM": 6,
+     "obliquityDeg": 7.1,
+     "hex": "#a7bfc4",
+     "z": [
+      3.62,
+      4.37
+     ],
+     "share": 0.757
+    },
+    {
+     "pano": "recording_2025-06-16_06-42-40_00028",
+     "date": "2025-06-16",
+     "distM": 7.4,
+     "obliquityDeg": 35.4,
+     "hex": "#9eb4b8",
+     "z": [
+      3.62,
+      4.42
+     ],
+     "share": 0.747
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012178754": {
+   "chain": "wok-to-go",
+   "template": "fastFood",
+   "fascia": "#d7e9eb",
+   "letters": "#1d1d1b",
+   "read": "#d9ebed",
+   "ink": "#8fb9c5",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "recording_2025-06-30_05-16-46_01708",
+     "date": "2025-06-30",
+     "distM": 32.1,
+     "obliquityDeg": 33.4,
+     "hex": "#d2e7eb",
+     "z": [
+      2.52,
+      3.77
+     ],
+     "share": 0.519
+    },
+    {
+     "pano": "recording_2025-06-30_05-16-46_01707",
+     "date": "2025-06-30",
+     "distM": 28.5,
+     "obliquityDeg": 39.8,
+     "hex": "#dfeeef",
+     "z": [
+      2.47,
+      3.72
+     ],
+     "share": 0.541
+    }
+   ]
+  },
+  "NL.IMBAG.Pand.0363100012245314": {
+   "chain": "hermes",
+   "template": "clothes",
+   "fascia": "#af7c40",
+   "letters": "#ffffff",
+   "read": "#9d6b2e",
+   "ink": "#e7af64",
+   "agree": 2,
+   "of": 2,
+   "receipts": [
+    {
+     "pano": "b_20241211_0838_Track07_Sphere_00138",
+     "date": "2024-12-11",
+     "distM": 9.1,
+     "obliquityDeg": 29.8,
+     "hex": "#a16f32",
+     "z": [
+      4.07,
+      4.32
+     ],
+     "share": 0.425
+    },
+    {
+     "pano": "b_20241211_0838_Track07_Sphere_00136",
+     "date": "2024-12-11",
+     "distM": 9.6,
+     "obliquityDeg": 34.4,
+     "hex": "#986629",
+     "z": [
+      4.17,
+      4.67
+     ],
+     "share": 0.532
+    }
+   ]
+  }
+ },
+ "skipped": {
+  "NL.IMBAG.Pand.0358100019049854": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012240270": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0384100000000917": "no panorama faces the wall",
+  "w1299348954": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0362100001054146": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012109419": "band at 3.4 m grey (render or shutter) (recording_2025-09-10_11-52-19_00751); band 1.35 m: a wall (recording_2025-09-10_11-52-19_00750); band 1.35 m: a wall (recording_2025-09-10_11-52-19_00752); band at 3.4 m grey (render or shutter) (recording_2025-09-10_11-52-19_00749)",
+  "NL.IMBAG.Pand.0363100012117298": "band 2.40 m: a wall (2025_10_02_06_52_49_00773); band 2.40 m: a wall (2025_10_02_06_52_49_00774); band 2.40 m: a wall (2025_10_02_06_52_49_00772); band at 2.6 m grey (render or shutter) (recording_2024-09-11_08-54-20_00026)",
+  "NL.IMBAG.Pand.0363100012124847": "band 2.40 m: a wall (recording_2025-09-15_12-05-19_00327); band 2.40 m: a wall (recording_2025-09-15_12-05-19_00326); zone 85 % in the cut (recording_2025-09-15_12-05-19_00328); band 2.40 m: a wall (recording_2024-10-23_09-43-14_00200)",
+  "NL.IMBAG.Pand.0362100001054262": "band at 3.6 m grey (render or shutter) (TMX7316010203-000677_pano_0000_000979); band at 3.7 m grey (render or shutter) (TMX7316010203-000632_pano_0000_001902); band at 3.6 m grey (render or shutter) (TMX7316010203-000632_pano_0000_001904); band at 3.6 m grey (render or shutter) (TMX7316010203-000677_pano_0000_000981)",
+  "NL.IMBAG.Pand.0363100012068442": "foliage 27 % (recording_2025-09-09_06-44-43_01906); foliage 30 % (recording_2025-09-09_06-44-43_03613); foliage 23 % (recording_2025-09-09_06-44-43_03612); foliage 33 % (recording_2025-09-09_06-44-43_01907)",
+  "NL.IMBAG.Pand.0363100012071329": "foliage 76 % (recording_2025-07-15_08-32-06_01650); foliage 16 % (recording_2025-07-15_09-44-59_01528); foliage 100 % (recording_2025-07-15_09-44-59_01527); band at 4.3 m grey (render or shutter) (recording_2025-07-15_08-32-06_01649)",
+  "NL.IMBAG.Pand.0363100012087935": "foliage 21 % (recording_2025-09-09_06-44-43_03615); foliage 11 % (recording_2025-09-09_06-44-43_03614); band at 3.6 m grey (render or shutter) (recording_2025-09-09_06-44-43_03616); foliage 9 % (recording_2025-09-09_06-44-43_03613)",
+  "NL.IMBAG.Pand.0362100001055933": "band at 2.8 m dark (glass or board) (TMX7316010203-000678_pano_0000_001774); band at 3.3 m dark (glass or board) (TMX7316010203-000678_pano_0000_001716); foliage 11 % (TMX7316010203-000686_pano_0001_000437); band at 3.3 m dark (glass or board) (TMX7316010203-000686_pano_0001_000438)",
+  "NL.IMBAG.Pand.0363100012068916": "foliage 15 % (recording_2025-06-18_08-56-14_02639); foliage 24 % (recording_2025-07-31_08-46-40_01825); foliage 25 % (recording_2025-07-31_08-46-40_01826); foliage 8 % (recording_2025-07-31_08-46-40_01824)",
+  "NL.IMBAG.Pand.0362100001056042": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012071396": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012253506": "foliage 16 % (recording_2025-06-17_04-45-19_01307); foliage 17 % (recording_2025-06-17_04-45-19_01306); foliage 15 % (recording_2025-06-17_04-45-19_01308); foliage 20 % (recording_2025-06-17_04-45-19_01305)",
+  "NL.IMBAG.Pand.0479100000000839": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0362100001056730": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012075250": "band at 3.8 m dark (glass or board) (recording_2025-09-30_08-33-50_00731); band at 3.3 m grey (render or shutter) (recording_2025-09-30_08-33-50_00732); band at 3.4 m grey (render or shutter) (recording_2025-09-30_08-33-50_00730); band at 3.8 m dark (glass or board) (recording_2025-09-30_08-33-50_00733)",
+  "NL.IMBAG.Pand.0363100012076512": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012086892": "band at 2.3 m grey (render or shutter) (recording_2025-07-31_08-46-40_01357); foliage 71 % (recording_2025-07-31_08-46-40_01358); foliage 11 % (recording_2025-07-31_08-46-40_01356); band 1.40 m: a wall (recording_2025-07-31_08-46-40_01359)",
+  "NL.IMBAG.Pand.0362100001057194": "band at 3.8 m dark (glass or board) (TMX7316010203-000687_pano_0000_004202); band at 3.8 m dark (glass or board) (TMX7316010203-000687_pano_0000_004883); band at 3.8 m grey (render or shutter) (TMX7316010203-000623_pano_0000_001356); band at 3.8 m grey (render or shutter) (TMX7316010203-000623_pano_0000_001355)",
+  "NL.IMBAG.Pand.0362100001059971": "1 read(s) disagree or stand alone: #c1c5c0 TMX7316010203-000631_pano_0000_000251; foliage 14 % (TMX7316010203-000631_pano_0000_000234); foliage 12 % (TMX7316010203-000691_pano_0000_006348); band at 3.1 m grey (render or shutter) (TMX7316010203-000691_pano_0000_006349)",
+  "NL.IMBAG.Pand.0363100012066117": "band 1.55 m: a wall (recording_2025-06-16_03-37-16_00077); the wall above reads the same (recording_2025-06-18_10-57-50_01230); band 1.45 m: a wall (recording_2025-06-16_03-37-16_00078); band 1.40 m: a wall (recording_2025-06-18_10-57-50_01231)",
+  "NL.IMBAG.Pand.0363100012070378": "1 read(s) disagree or stand alone: #81081c 2025_09_25_11_49_44_00598; band 1.75 m: a wall (2025_09_25_11_49_44_00601); band 2.00 m: a wall (2025_09_25_11_49_44_00599); band 2.05 m: a wall (2025_09_25_11_49_44_00600)",
+  "NL.IMBAG.Pand.0362100001058592": "the wall above reads the same (TMX7316010203-000621_pano_0001_000863); the wall above reads the same (TMX7316010203-000672_pano_0000_002063); foliage 9 % (TMX7316010203-000395_pano_0002_005615); band at 4.0 m grey (render or shutter) (TMX7316010203-000395_pano_0002_005616)",
+  "NL.IMBAG.Pand.0363100012074306": "foliage 26 % (recording_2025-07-14_08-27-06_02368); foliage 16 % (recording_2025-07-14_11-54-16_02254); foliage 22 % (recording_2025-07-14_08-27-06_02369); foliage 28 % (recording_2025-07-14_08-27-06_02367)",
+  "NL.IMBAG.Pand.0363100012086671": "1 read(s) disagree or stand alone: #a0c4dc recording_2025-07-15_11-16-59_01122; band at 3.5 m dark (glass or board) (recording_2025-07-15_11-16-59_01308); band at 3.6 m dark (glass or board) (recording_2025-07-15_11-16-59_01309); band at 3.6 m dark (glass or board) (recording_2025-07-15_11-16-59_01121)",
+  "NL.IMBAG.Pand.0363100012106966": "1 read(s) disagree or stand alone: #87a1a7 recording_2025-07-14_08-27-06_02366; band at 4.1 m grey (render or shutter) (recording_2025-07-14_08-27-06_02367); band at 4.1 m grey (render or shutter) (recording_2025-07-14_11-54-16_02255); band at 4.1 m grey (render or shutter) (recording_2025-07-14_11-54-16_02256)",
+  "NL.IMBAG.Pand.0363100012164735": "band at 3.5 m grey (render or shutter) (recording_2025-06-20_08-09-45_02505); band at 4.2 m grey (render or shutter) (recording_2025-06-19_10-17-35_01050); band at 3.6 m grey (render or shutter) (recording_2025-06-20_08-09-45_02504); band at 3.4 m grey (render or shutter) (recording_2025-06-20_08-09-45_02506)",
+  "NL.IMBAG.Pand.0363100012215185": "foliage 9 % (2025_10_01_05_29_50_00208); band at 3.8 m grey (render or shutter) (2025_10_01_05_29_50_00209); zone 72 % in the cut (recording_2025-06-30_05-16-46_00344); zone 81 % in the cut (2025_10_01_05_29_50_00210)",
+  "NL.IMBAG.Pand.0362100001060677": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012237177": "foliage 45 % (recording_2025-07-30_09-27-21_00419); foliage 38 % (recording_2025-07-30_09-27-21_00420); foliage 42 % (recording_2025-07-30_09-27-21_00418); foliage 50 % (recording_2025-07-30_09-27-21_00734)",
+  "NL.IMBAG.Pand.0363100012237349": "the wall above reads the same (recording_2025-06-20_10-16-42_00637); the wall above reads the same (recording_2025-06-20_10-16-42_00638); the wall above reads the same (recording_2025-06-20_10-16-42_00636); the wall above reads the same (recording_2025-06-20_10-16-42_00639)",
+  "NL.IMBAG.Pand.0363100012240880": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0362100001075743": "1 read(s) disagree or stand alone: #5b1627 TMX7316010203-000687_pano_0000_002106; band at 3.2 m dark (glass or board) (TMX7316010203-000683_pano_0000_000371); no uniform band (TMX7316010203-000687_pano_0000_002107); no uniform band (TMX7316010203-000625_pano_0000_001131)",
+  "NL.IMBAG.Pand.0363100012080691": "band at 4.1 m dark (glass or board) (recording_2025-09-01_06-33-45_01329); band at 3.5 m dark (glass or board) (recording_2025-09-01_06-33-45_01330); band at 4.0 m dark (glass or board) (recording_2025-09-01_06-33-45_01328); band at 4.0 m grey (render or shutter) (recording_2025-09-01_06-33-45_01327)",
+  "NL.IMBAG.Pand.0363100012081891": "band 2.40 m: a wall (recording_2025-07-14_12-49-24_00002); band 1.60 m: a wall (recording_2025-07-14_08-27-06_02354); foliage 23 % (recording_2025-07-14_12-49-24_00001); band 1.65 m: a wall (recording_2025-07-14_12-49-24_00003)",
+  "NL.IMBAG.Pand.0363100012084426": "foliage 12 % (2025_10_02_08_06_04_00810); foliage 12 % (2025_10_02_08_06_04_00809); band 1.80 m: a wall (2025_10_02_08_06_04_00808); foliage 8 % (2025_10_02_08_06_04_00811)",
+  "NL.IMBAG.Pand.0362100001080170": "band at 4.3 m dark (glass or board) (TMX7316060226-000489_pano_0000_000163); band at 4.3 m dark (glass or board) (TMX7316060226-000489_pano_0000_000162); band at 3.5 m dark (glass or board) (TMX7316060226-000489_pano_0000_000164); band at 4.3 m dark (glass or board) (TMX7316060226-000489_pano_0000_000161)",
+  "NL.IMBAG.Pand.0363100012089211": "band at 3.8 m dark (glass or board) (recording_2025-07-30_08-35-53_00859); band at 3.9 m dark (glass or board) (recording_2025-07-30_09-27-21_00883); band at 3.9 m dark (glass or board) (recording_2025-07-30_08-35-53_00860); band at 3.9 m dark (glass or board) (recording_2025-07-30_08-35-53_00858)",
+  "NL.IMBAG.Pand.0363100012167796": "foliage 11 % (recording_2025-07-03_06-23-16_00674); foliage 9 % (recording_2025-07-03_06-23-16_00675); foliage 14 % (b_20241211_1256_Track12_Sphere_00657); foliage 22 % (b_20241211_1256_Track12_Sphere_00656)",
+  "NL.IMBAG.Pand.0363100012236303": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0362100001090097": "1 read(s) disagree or stand alone: #878c91 TMX7316010203-000673_pano_0000_001804; band at 4.2 m grey (render or shutter) (TMX7316010203-000673_pano_0000_001803); band at 4.1 m grey (render or shutter) (TMX7316010203-000621_pano_0001_003041); band at 4.4 m grey (render or shutter) (TMX7316010203-000621_pano_0001_003040)",
+  "NL.IMBAG.Pand.0363100012071071": "foliage 15 % (recording_2025-06-19_10-17-35_00989); foliage 22 % (recording_2025-09-26_11-33-06_00009); foliage 21 % (recording_2025-09-26_11-45-18_00025); foliage 17 % (recording_2025-09-26_11-45-18_00026)",
+  "NL.IMBAG.Pand.0363100012083152": "foliage 9 % (recording_2025-07-02_08-03-09_01535); foliage 10 % (recording_2025-07-02_08-03-09_01558); foliage 10 % (recording_2025-07-02_08-03-09_01559); foliage 13 % (recording_2025-07-02_08-03-09_01534)",
+  "NL.IMBAG.Pand.0363100012087187": "no uniform band (TMX7316010203-001195_pano_0000_003237); no uniform band (TMX7316010203-001195_pano_0000_003236); no uniform band (TMX7316010203-001195_pano_0000_003234); no uniform band (TMX7316010203-001195_pano_0000_003235)",
+  "NL.IMBAG.Pand.0362100001090098": "band at 3.7 m dark (glass or board) (TMX7316010203-000621_pano_0001_003042); band at 3.8 m grey (render or shutter) (TMX7316010203-000673_pano_0000_001804); band at 3.8 m dark (glass or board) (TMX7316010203-000673_pano_0000_001805); band at 3.7 m dark (glass or board) (TMX7316010203-000621_pano_0001_003041)",
+  "NL.IMBAG.Pand.0363100012235973": "foliage 8 % (recording_2025-07-14_08-27-06_00349); foliage 11 % (recording_2025-07-14_08-27-06_00392); foliage 49 % (recording_2025-07-14_08-27-06_00350); band at 4.3 m grey (render or shutter) (recording_2025-07-14_08-27-06_00348)",
+  "NL.IMBAG.Pand.0363100012238996": "foliage 9 % (2025_09_22_09_01_27_00504); zone 77 % in the cut (2025_09_22_09_01_27_00503); zone 76 % in the cut (2025_09_22_09_01_27_00505); zone 75 % in the cut (2025_09_22_09_01_27_00502)",
+  "NL.IMBAG.Pand.0362100001110222": "band 2.40 m: a wall (TMX7316010203-000678_pano_0000_002040); band 2.40 m: a wall (TMX7316010203-000686_pano_0001_001033); band 2.40 m: a wall (TMX7316010203-000678_pano_0000_002041); zone 80 % in the cut (TMX7316010203-000686_pano_0001_001034)",
+  "NL.IMBAG.Pand.0363100012091615": "band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01115); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01114); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01116); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01113)",
+  "NL.IMBAG.Pand.0479100000080903": "no exposed wall within 6 m of the node",
+  "passage:NL.IMBAG.Pand.0363100012138445:0": "no footprint",
+  "NL.IMBAG.Pand.0362100001111446": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012165091": "foliage 8 % (TMX7316010203-002031_pano_0000_000465); no uniform band (TMX7316010203-002031_pano_0000_000463); no uniform band (TMX7316010203-002031_pano_0000_000464); foliage 25 % (b_20250114_1026_Track09_Sphere_00029)",
+  "NL.IMBAG.Pand.0363100012169106": "band at 4.1 m grey (render or shutter) (recording_2025-06-16_06-42-40_00030); band at 4.2 m grey (render or shutter) (recording_2025-06-16_06-42-40_00029); band at 3.6 m dark (glass or board) (b_20241203_0939_Track09_Sphere_00343); band at 4.4 m dark (glass or board) (b_20241203_0939_Track09_Sphere_00344)",
+  "NL.IMBAG.Pand.0363100012175340": "1 read(s) disagree or stand alone: #64371a TMX7316010203-001530_pano_0004_000112; foliage 18 % (b_20250120_0926_Track02_Sphere_00100); band at 3.5 m grey (render or shutter) (TMX7316010203-001530_pano_0004_000110); band 2.40 m: a wall (TMX7316010203-001530_pano_0004_000111)",
+  "NL.IMBAG.Pand.0362100001111447": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012155928": "band at 3.1 m grey (render or shutter) (recording_2025-09-29_09-14-27_00942); band at 4.0 m dark (glass or board) (recording_2025-09-29_09-14-27_00943); band at 3.5 m dark (glass or board) (recording_2025-09-29_09-14-27_00944); the wall above reads the same (recording_2025-09-29_09-14-27_01740)",
+  "NL.IMBAG.Pand.0363100012179192": "no uniform band (recording_2025-06-16_06-42-40_01853); band at 2.3 m dark (glass or board) (recording_2025-07-03_03-29-47_02562); no uniform band (recording_2025-06-16_06-42-40_01852); no uniform band (recording_2025-07-03_03-29-47_02563)",
+  "NL.IMBAG.Pand.0362100100092187": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012080152": "1 read(s) disagree or stand alone: #6b8da0 recording_2025-09-15_11-45-09_00182; foliage 11 % (recording_2025-09-15_11-45-09_00181); foliage 8 % (recording_2025-09-15_11-45-09_00183); foliage 16 % (recording_2024-10-22_12-22-41_01274)",
+  "NL.IMBAG.Pand.0363100012080381": "band 2.40 m: a wall (TMX7315120208-000033_pano_0000_003624); band 2.40 m: a wall (TMX7315120208-000033_pano_0000_003625); band 2.40 m: a wall (TMX7315120208-000033_pano_0000_003626); foliage 12 % (TMX7316010203-002308_pano_0004_001082)",
+  "NL.IMBAG.Pand.0363100012104434": "foliage 59 % (recording_2025-09-30_14-19-43_00238); zone 53 % in the cut (recording_2025-09-30_14-19-43_00237); zone 60 % in the cut (recording_2025-09-30_14-19-43_00239); foliage 51 % (recording_2025-09-30_14-19-43_00236)",
+  "NL.IMBAG.Pand.0363100012061191": "foliage 9 % (b_20241021_0921_Track44_Sphere_00119); band at 3.5 m grey (render or shutter) (TMX7316010203-002648_pano_0006_000108); band at 3.9 m grey (render or shutter) (TMX7316010203-002520_pano_0000_003661); band at 3.5 m grey (render or shutter) (TMX7316010203-002520_pano_0000_003662)",
+  "NL.IMBAG.Pand.0363100012074149": "band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01106); band at 4.2 m dark (glass or board) (recording_2025-06-16_09-52-43_01107); band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01105); band at 4.2 m dark (glass or board) (recording_2025-06-16_09-52-43_01108)",
+  "NL.IMBAG.Pand.0363100012079870": "band 1.45 m: a wall (recording_2025-07-14_11-54-16_00618); band 1.40 m: a wall (recording_2025-07-14_08-27-06_02334); band 1.45 m: a wall (recording_2025-07-14_09-44-02_00246); band at 3.3 m grey (render or shutter) (recording_2025-07-14_08-27-06_02333)",
+  "NL.IMBAG.Pand.0363100012141527": "1 read(s) disagree or stand alone: #739c96 recording_2025-06-30_10-32-24_00473; foliage 16 % (recording_2025-06-30_10-32-24_00472); band 1.50 m: a wall (recording_2025-06-30_10-32-24_00475); foliage 8 % (recording_2025-06-30_10-32-24_00474)",
+  "NL.IMBAG.Pand.0363100012061601": "band 2.25 m: a wall (recording_2025-06-20_09-22-37_00743); band at 3.4 m grey (render or shutter) (recording_2025-06-20_10-16-42_00370); band 2.25 m: a wall (recording_2025-06-20_09-22-37_00742); band 1.45 m: a wall (recording_2025-06-20_10-16-42_00369)",
+  "NL.IMBAG.Pand.0363100012141955": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012159739": "band at 4.3 m grey (render or shutter) (recording_2025-07-31_08-46-40_01852); band at 4.3 m grey (render or shutter) (recording_2025-07-31_10-53-44_00546); band 1.55 m: a wall (recording_2025-07-31_10-53-44_00547); band at 4.3 m grey (render or shutter) (recording_2025-07-31_10-53-44_00545)",
+  "NL.IMBAG.Pand.0363100012062223": "foliage 17 % (2025_09_25_07_44_15_00759); foliage 14 % (2025_09_25_07_44_15_00757); foliage 13 % (2025_09_25_07_44_15_00207); foliage 22 % (2025_09_25_07_44_15_00756)",
+  "NL.IMBAG.Pand.0363100012063891": "band at 3.8 m grey (render or shutter) (recording_2025-07-15_13-02-15_01159); band 2.40 m: a wall (recording_2025-07-15_13-02-15_01160); band 2.40 m: a wall (recording_2025-07-15_13-02-15_01158); band 2.40 m: a wall (recording_2025-07-15_13-02-15_01161)",
+  "NL.IMBAG.Pand.0363100012081167": "foliage 12 % (recording_2025-07-03_08-35-58_00425); foliage 10 % (recording_2025-07-03_08-35-58_00426); foliage 8 % (recording_2025-07-03_08-35-58_00471); foliage 17 % (recording_2025-07-03_08-35-58_00427)",
+  "NL.IMBAG.Pand.0363100012083049": "foliage 8 % (recording_2025-09-26_07-29-39_01293); band at 3.6 m grey (render or shutter) (recording_2025-09-26_07-29-39_01294); foliage 10 % (recording_2025-09-26_07-29-39_01292); band at 3.6 m grey (render or shutter) (recording_2025-09-26_07-29-39_01295)",
+  "NL.IMBAG.Pand.0363100012062374": "zone 82 % in the cut (recording_2025-07-30_05-50-45_00243); foliage 18 % (recording_2025-07-29_13-17-11_02049); zone 70 % in the cut (recording_2025-07-30_05-50-45_00030); zone 70 % in the cut (recording_2025-07-30_05-50-45_00242)",
+  "NL.IMBAG.Pand.0363100012240377": "foliage 9 % (recording_2025-09-30_08-33-50_01152); foliage 9 % (recording_2025-09-30_08-33-50_01234); foliage 9 % (recording_2025-09-30_08-33-50_01153); foliage 8 % (recording_2025-09-30_08-33-50_01151)",
+  "NL.IMBAG.Pand.0363100012062444": "band at 3.7 m dark (glass or board) (b_20240918_0854_Track08_Sphere_01004); band at 3.9 m dark (glass or board) (b_20240918_0854_Track08_Sphere_01006); foliage 10 % (b_20240918_0854_Track08_Sphere_01005); band at 3.5 m dark (glass or board) (TMX7316010203-002556_pano_0000_000053)",
+  "NL.IMBAG.Pand.0363100012103105": "band 2.40 m: a wall (recording_2025-07-15_11-16-59_01265); band 2.40 m: a wall (recording_2025-07-15_11-16-59_01164); band 2.40 m: a wall (recording_2025-07-15_11-16-59_01266); band 2.40 m: a wall (recording_2025-07-15_11-16-59_01264)",
+  "NL.IMBAG.Pand.0363100012158451": "1 read(s) disagree or stand alone: #f7f8f0 recording_2025-07-30_13-20-52_00358; the wall above reads the same (recording_2025-07-30_13-20-52_00360); foliage 9 % (recording_2025-07-30_13-20-52_00359); band at 3.3 m dark (glass or board) (recording_2025-07-30_13-20-52_00362)",
+  "NL.IMBAG.Pand.0363100012161873": "1 read(s) disagree or stand alone: #7c8f90 recording_2025-06-30_05-16-46_00277; band at 2.3 m dark (glass or board) (recording_2025-06-30_05-16-46_00278); no uniform band (recording_2025-06-30_05-16-46_00279); band at 3.3 m grey (render or shutter) (b_20241129_0829_Track41_Sphere_00012)",
+  "NL.IMBAG.Pand.0363100012062871": "band at 4.1 m grey (render or shutter) (recording_2025-06-20_09-22-37_01038); band at 4.1 m grey (render or shutter) (recording_2025-06-20_09-22-37_01037); band at 4.3 m grey (render or shutter) (recording_2025-06-19_10-17-35_01013); band at 4.2 m grey (render or shutter) (recording_2025-06-19_10-17-35_01014)",
+  "NL.IMBAG.Pand.0363100012111290": "band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01087); band at 4.2 m dark (glass or board) (recording_2025-06-16_09-52-43_01086); band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01088); band at 3.9 m dark (glass or board) (recording_2025-06-16_09-52-43_01089)",
+  "NL.IMBAG.Pand.0363100012114672": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012114687": "1 read(s) disagree or stand alone: #baae62 recording_2025-07-14_12-49-24_00004; band 2.40 m: a wall (recording_2025-07-14_12-49-24_00003); band 1.60 m: a wall (recording_2025-07-14_08-27-06_02352); foliage 10 % (recording_2025-07-14_12-49-24_00005)",
+  "NL.IMBAG.Pand.0363100012062999": "foliage 10 % (2025_09_26_08_31_34_00909); foliage 13 % (2025_09_26_08_31_34_00852); foliage 10 % (2025_09_26_08_31_34_00851); band 1.70 m: a wall (2025_09_26_08_31_34_00910)",
+  "NL.IMBAG.Pand.0363100012065988": "band at 3.8 m grey (render or shutter) (2025_09_26_08_31_34_00850); band at 3.6 m grey (render or shutter) (2025_09_26_08_31_34_00910); band at 3.8 m grey (render or shutter) (2025_09_26_08_31_34_00851); band 1.65 m: a wall (2025_09_26_08_31_34_00911)",
+  "NL.IMBAG.Pand.0363100012084987": "foliage 12 % (recording_2025-09-26_12-26-58_00343); foliage 14 % (recording_2025-09-26_12-26-58_00342); foliage 11 % (recording_2025-09-26_12-26-58_00344); foliage 10 % (recording_2025-09-26_12-26-58_00341)",
+  "NL.IMBAG.Pand.0363100012153531": "band at 3.6 m unlettered (2025_10_01_05_29_50_00196); band at 4.0 m unlettered (recording_2025-06-30_05-16-46_00356); band at 4.0 m grey (render or shutter) (recording_2025-06-30_05-16-46_00355); band at 3.7 m unlettered (2025_10_01_05_29_50_00197)",
+  "NL.IMBAG.Pand.0363100012063316": "foliage 12 % (recording_2025-09-09_08-44-18_00323); foliage 15 % (recording_2025-09-09_08-44-18_00322); foliage 10 % (recording_2025-09-09_08-44-18_00324); band at 3.9 m grey (render or shutter) (recording_2025-09-09_08-44-18_00321)",
+  "NL.IMBAG.Pand.0363100012103308": "2 read(s) disagree or stand alone: #909391 TMX7316010203-001737_pano_0000_000446, #acb1b0 TMX7316010203-001737_pano_0000_000447; band at 4.2 m unlettered (TMX7316010203-001296_pano_0000_002977); the wall above reads the same (TMX7316010203-001296_pano_0000_002978)",
+  "NL.IMBAG.Pand.0363100012175416": "band at 3.7 m dark (glass or board) (TMX7316010203-000720_pano_0000_000265); band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000264); band 1.60 m: a wall (TMX7316010203-002037_pano_0000_000723); band 1.90 m: a wall (TMX7316060226-000019_pano_0000_003420)",
+  "NL.IMBAG.Pand.0363100012175634": "foliage 88 % (b_20250120_0926_Track02_Sphere_00130); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000293); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000292); band 1.45 m: a wall (TMX7316010203-002628_pano_0000_000294)",
+  "NL.IMBAG.Pand.0363100012099074": "foliage 36 % (recording_2025-07-30_12-07-02_00519); band at 3.9 m dark (glass or board) (recording_2025-07-30_12-07-02_00520); foliage 38 % (recording_2025-07-31_06-59-14_00685); foliage 83 % (recording_2025-07-31_06-59-14_00686)",
+  "NL.IMBAG.Pand.0363100012105030": "band at 2.7 m dark (glass or board) (recording_2025-09-26_11-33-06_00038); band at 2.8 m dark (glass or board) (recording_2025-09-26_11-33-06_00036); foliage 8 % (recording_2025-09-26_11-33-06_00037); foliage 12 % (recording_2025-09-30_08-33-50_00942)",
+  "NL.IMBAG.Pand.0363100012158142": "foliage 10 % (recording_2025-07-14_07-34-51_01869); foliage 12 % (recording_2025-07-14_07-34-51_01868); foliage 9 % (recording_2025-07-14_08-27-06_00037); foliage 11 % (recording_2025-07-14_07-34-51_01870)",
+  "NL.IMBAG.Pand.0363100012066873": "band at 4.3 m grey (render or shutter) (recording_2025-06-16_08-26-12_01708); band at 4.4 m dark (glass or board) (TMX7316010203-002136_pano_0000_002482); foliage 9 % (TMX7316010203-001667_pano_0000_000975); band at 4.4 m dark (glass or board) (TMX7316010203-001195_pano_0000_002936)",
+  "NL.IMBAG.Pand.0363100012093981": "band at 4.0 m dark (glass or board) (recording_2025-07-30_12-45-32_00153); band 2.40 m: a wall (recording_2025-07-15_13-02-15_01191); band 2.40 m: a wall (recording_2025-07-15_13-02-15_01190); band 2.40 m: a wall (recording_2025-07-30_12-45-32_00152)",
+  "NL.IMBAG.Pand.0363100012105918": "1 read(s) disagree or stand alone: #90a7ae recording_2025-06-19_10-17-35_01022; foliage 30 % (recording_2025-09-30_08-33-50_00941); band 2.40 m: a wall (recording_2025-06-19_10-17-35_01021); foliage 34 % (recording_2025-09-30_08-33-50_00940)",
+  "NL.IMBAG.Pand.0363100012125587": "foliage 9 % (2025_09_26_08_31_34_00778); band at 4.4 m grey (render or shutter) (2025_09_26_08_31_34_00983); foliage 12 % (2025_09_26_08_31_34_00777); band at 4.4 m grey (render or shutter) (2025_09_26_08_31_34_00984)",
+  "NL.IMBAG.Pand.0363100012067895": "band at 4.1 m grey (render or shutter) (recording_2025-07-14_06-43-08_00948); foliage 11 % (recording_2025-07-14_05-10-02_00538); foliage 14 % (recording_2025-07-14_05-10-02_00537); foliage 28 % (recording_2025-07-14_05-25-22_00002)",
+  "NL.IMBAG.Pand.0363100012236177": "1 read(s) disagree or stand alone: #8ba0a4 recording_2025-07-31_06-59-14_01784; foliage 8 % (recording_2025-07-31_06-59-14_01783); foliage 13 % (recording_2025-07-31_06-59-14_01716); band at 4.1 m unlettered (recording_2025-07-31_06-59-14_01782)",
+  "NL.IMBAG.Pand.0363100012067928": "foliage 8 % (recording_2025-06-30_05-16-46_00408); band at 3.9 m grey (render or shutter) (recording_2025-06-30_05-16-46_00407); foliage 35 % (b_20241211_0838_Track44_Sphere_00035); foliage 32 % (b_20241211_0838_Track44_Sphere_00036)",
+  "NL.IMBAG.Pand.0363100012122969": "foliage 26 % (TMX7316010203-002576_pano_0000_000105); foliage 26 % (TMX7316010203-002576_pano_0000_000104); foliage 40 % (TMX7316010203-002576_pano_0000_000116); foliage 19 % (TMX7316010203-002576_pano_0000_000117)",
+  "NL.IMBAG.Pand.0363100012158264": "foliage 9 % (recording_2025-09-29_09-14-27_00490); foliage 9 % (recording_2025-09-29_09-14-27_00489); foliage 12 % (recording_2025-09-29_09-14-27_00491); foliage 11 % (recording_2025-09-29_09-14-27_00488)",
+  "NL.IMBAG.Pand.0363100012175273": "foliage 22 % (recording_2025-06-16_06-42-40_01774); foliage 23 % (recording_2025-06-16_06-42-40_01773); foliage 18 % (recording_2025-06-19_03-28-47_01381); foliage 22 % (recording_2025-06-16_06-42-40_01775)",
+  "NL.IMBAG.Pand.0363100012068461": "the wall above reads the same (recording_2025-09-29_06-29-19_00487); the wall above reads the same (recording_2025-09-29_07-24-00_00681); the wall above reads the same (recording_2025-09-29_07-24-00_00682); foliage 12 % (recording_2025-09-29_06-29-19_00488)",
+  "passage:NL.IMBAG.Pand.0363100012096765:1": "no footprint",
+  "passage:NL.IMBAG.Pand.0363100012139342:0": "no footprint",
+  "NL.IMBAG.Pand.0363100012068830": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012137839": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012174478": "foliage 20 % (b_20241211_0954_Track13_Sphere_00066); band 1.65 m: a wall (TMX7316010203-002306_pano_0001_001366); band 1.65 m: a wall (TMX7316010203-002306_pano_0001_001367); foliage 14 % (TMX7316010203-002306_pano_0001_001368)",
+  "NL.IMBAG.Pand.0363100012169407": "1 read(s) disagree or stand alone: #f6fbfc recording_2025-07-03_10-31-52_00150; band at 4.0 m grey (render or shutter) (recording_2025-07-03_10-31-52_00151); band at 3.7 m dark (glass or board) (recording_2025-07-03_10-31-52_00152); band at 4.1 m grey (render or shutter) (recording_2025-07-03_10-31-52_00153)",
+  "NL.IMBAG.Pand.0363100012178689": "band at 4.0 m grey (render or shutter) (recording_2025-07-14_06-43-08_01177); band at 4.0 m grey (render or shutter) (recording_2025-07-14_06-43-08_01178); foliage 26 % (b_20250120_0926_Track30_Sphere_00266); foliage 25 % (b_20250120_0926_Track30_Sphere_00267)",
+  "NL.IMBAG.Pand.0363100012242748": "foliage 30 % (recording_2025-07-28_09-27-51_00067); foliage 30 % (recording_2025-07-28_09-27-51_00068); foliage 49 % (recording_2025-07-28_09-27-51_00066); foliage 36 % (recording_2025-07-28_09-27-51_00069)",
+  "NL.IMBAG.Pand.0363100012070640": "band at 4.1 m grey (render or shutter) (recording_2025-07-15_11-16-59_01116); band at 3.9 m grey (render or shutter) (recording_2025-07-15_11-16-59_01117); band 2.05 m: a wall (recording_2025-07-15_11-16-59_01115); band at 4.0 m grey (render or shutter) (recording_2025-07-15_11-16-59_01313)",
+  "NL.IMBAG.Pand.0363100012076514": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012083449": "band at 3.7 m grey (render or shutter) (recording_2025-07-14_12-49-24_00314); band at 3.6 m grey (render or shutter) (recording_2025-07-14_12-49-24_00405); band at 3.5 m grey (render or shutter) (recording_2025-07-14_12-49-24_00404); foliage 13 % (recording_2025-07-14_12-49-24_00406)",
+  "NL.IMBAG.Pand.0363100012140727": "1 read(s) disagree or stand alone: #a09b94 recording_2025-09-29_09-14-27_01757; foliage 13 % (recording_2025-09-29_09-14-27_01087); foliage 17 % (recording_2025-09-29_09-14-27_01088); the wall above reads the same (recording_2025-09-29_09-14-27_01086)",
+  "NL.IMBAG.Pand.0363100012071366": "foliage 18 % (TMX7316010203-002576_pano_0000_000116); foliage 20 % (TMX7316010203-002576_pano_0000_000105); band at 3.2 m grey (render or shutter) (TMX7316010203-001737_pano_0000_000443); band at 3.3 m grey (render or shutter) (TMX7316010203-001737_pano_0000_000444)",
+  "NL.IMBAG.Pand.0363100012103315": "band at 3.6 m dark (glass or board) (recording_2025-07-15_11-16-59_01126); band at 3.7 m dark (glass or board) (recording_2025-07-15_11-16-59_01304); band at 3.7 m dark (glass or board) (recording_2025-07-15_11-16-59_01303); band at 3.7 m dark (glass or board) (recording_2025-07-15_11-16-59_01305)",
+  "NL.IMBAG.Pand.0363100012107234": "band at 3.9 m grey (render or shutter) (recording_2025-06-30_05-16-46_00409); band at 4.3 m dark (glass or board) (recording_2025-06-30_05-16-46_00408); foliage 16 % (b_20241211_0838_Track44_Sphere_00034); foliage 16 % (b_20241211_0838_Track44_Sphere_00035)",
+  "NL.IMBAG.Pand.0363100012133038": "band at 3.8 m unlettered (recording_2025-07-30_13-20-52_00400); band at 3.4 m dark (glass or board) (recording_2025-09-29_09-14-27_00519); band at 3.8 m unlettered (recording_2025-07-30_13-20-52_00399); band 1.40 m: a wall (recording_2025-09-29_09-14-27_00521)",
+  "NL.IMBAG.Pand.0363100012071707": "band 1.35 m: a wall (recording_2025-07-14_12-49-24_00301); band at 3.4 m dark (glass or board) (recording_2025-07-14_12-49-24_00417); band at 3.4 m dark (glass or board) (recording_2025-07-14_12-49-24_00418); band at 3.4 m grey (render or shutter) (recording_2025-07-14_12-49-24_00302)",
+  "NL.IMBAG.Pand.0363100012088102": "foliage 8 % (recording_2025-07-15_13-02-15_01062); band at 3.5 m dark (glass or board) (recording_2025-07-15_13-02-15_01063); band 1.40 m: a wall (recording_2025-07-15_13-02-15_01061); band 1.35 m: a wall (recording_2025-07-15_13-02-15_01064)",
+  "NL.IMBAG.Pand.0363100012138119": "band at 3.4 m grey (render or shutter) (recording_2025-07-29_08-47-49_00139); band at 3.5 m grey (render or shutter) (recording_2025-07-29_08-47-49_00163); band at 3.5 m grey (render or shutter) (recording_2025-07-29_08-47-49_00164); band at 3.4 m grey (render or shutter) (recording_2025-07-29_08-47-49_00138)",
+  "NL.IMBAG.Pand.0363100012154487": "band 1.85 m: a wall (recording_2025-07-15_13-02-15_01065); band 2.40 m: a wall (recording_2025-07-15_13-02-15_01064); band at 3.5 m dark (glass or board) (recording_2025-07-15_13-02-15_01066); band 1.80 m: a wall (recording_2025-07-15_13-02-15_01063)",
+  "NL.IMBAG.Pand.0363100012072076": "band at 4.2 m dark (glass or board) (recording_2025-06-30_05-16-46_00412); band at 4.3 m dark (glass or board) (recording_2025-06-30_05-16-46_00411); foliage 13 % (b_20241211_0838_Track44_Sphere_00031); foliage 15 % (b_20241211_0838_Track44_Sphere_00032)",
+  "NL.IMBAG.Pand.0363100012133730": "band at 3.7 m dark (glass or board) (TMX7316010203-002576_pano_0000_000168); foliage 12 % (TMX7316010203-002576_pano_0000_000167); foliage 16 % (TMX7316010203-001737_pano_0000_000371); band at 3.7 m grey (render or shutter) (TMX7316010203-001737_pano_0000_000348)",
+  "NL.IMBAG.Pand.0363100012141675": "band at 4.2 m dark (glass or board) (recording_2025-06-30_05-16-46_00414); band at 4.4 m dark (glass or board) (recording_2025-06-30_05-16-46_00416); band at 4.4 m dark (glass or board) (recording_2025-06-30_05-16-46_00415); band at 4.2 m dark (glass or board) (b_20241211_0838_Track44_Sphere_00028)",
+  "NL.IMBAG.Pand.0363100012175469": "band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000285); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000284); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000286); band at 4.2 m dark (glass or board) (TMX7316010203-002360_pano_0000_000016)",
+  "NL.IMBAG.Pand.0363100012072376": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012125540": "foliage 11 % (recording_2025-07-14_08-27-06_02330); foliage 21 % (recording_2025-07-14_09-44-02_00250); foliage 8 % (recording_2025-07-14_08-27-06_02329); foliage 11 % (recording_2025-07-14_09-44-02_00251)",
+  "NL.IMBAG.Pand.0363100012130673": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0457100000054948": "band 1.55 m: a wall (recording_2025-09-19_11-47-49_01025); foliage 8 % (recording_2024-10-10_07-56-13_03047); foliage 10 % (recording_2024-10-10_07-56-13_03046); foliage 15 % (TMX7316010203-002784_pano_0001_000201)",
+  "NL.IMBAG.Pand.0363100012072434": "band at 4.2 m dark (glass or board) (recording_2025-07-15_11-16-59_01160); band at 4.2 m dark (glass or board) (recording_2025-07-15_11-16-59_01159); band at 4.4 m grey (render or shutter) (recording_2025-07-15_11-16-59_01269); band at 4.2 m dark (glass or board) (recording_2025-07-15_11-16-59_01161)",
+  "NL.IMBAG.Pand.0363100012141414": "band at 3.4 m dark (glass or board) (TMX7316010203-001737_pano_0000_000449); band at 4.4 m unlettered (TMX7316010203-001737_pano_0000_000448); band at 4.1 m unlettered (TMX7316010203-001296_pano_0000_002976); foliage 13 % (TMX7316010203-002576_pano_0000_000068)",
+  "NL.IMBAG.Pand.0363100012072435": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012121097": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0479100000080901": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012073222": "the wall above reads the same (TMX7316010203-002576_pano_0000_000102); band at 4.3 m unlettered (TMX7316010203-002576_pano_0000_000103); band at 4.2 m grey (render or shutter) (TMX7316010203-002576_pano_0000_000104); band at 3.6 m unlettered (TMX7316010203-002576_pano_0000_000076)",
+  "NL.IMBAG.Pand.0363100012167576": "band 1.90 m: a wall (TMX7316010203-002628_pano_0000_000335); band at 3.4 m grey (render or shutter) (TMX7316010203-002628_pano_0000_000336); band 2.25 m: a wall (TMX7316010203-002628_pano_0000_000334); band at 3.4 m dark (glass or board) (TMX7316010203-002858_pano_0000_000165)",
+  "NL.IMBAG.Pand.0363100012075101": "band at 3.4 m grey (render or shutter) (recording_2025-07-15_11-16-59_01167); foliage 8 % (recording_2025-07-15_11-16-59_01168); band 1.40 m: a wall (recording_2025-07-15_11-16-59_01261); band 1.40 m: a wall (recording_2025-07-15_11-16-59_01262)",
+  "NL.IMBAG.Pand.0363100012175275": "band 2.30 m: a wall (TMX7316010203-001659_pano_0000_000171); band 2.10 m: a wall (TMX7316010203-001659_pano_0000_000172); band 2.00 m: a wall (TMX7316010203-001659_pano_0000_000173); foliage 9 % (TMX7316010203-001174_pano_0000_000292)",
+  "NL.IMBAG.Pand.0363100012571961": "foliage 12 % (recording_2025-07-30_09-59-09_01306); foliage 14 % (recording_2025-07-30_09-59-09_01304); foliage 15 % (recording_2025-07-30_09-59-09_01305); foliage 17 % (b_20241211_0838_Track07_Sphere_00151)",
+  "NL.IMBAG.Pand.0363100012075206": "band 1.45 m: a wall (recording_2025-06-20_10-16-42_00227); band 1.40 m: a wall (recording_2025-06-20_10-16-42_00228); band 2.40 m: a wall (recording_2025-06-20_10-16-42_00226); band 2.30 m: a wall (recording_2024-10-02_11-14-57_00849)",
+  "NL.IMBAG.Pand.0363100012240381": "band at 4.0 m dark (glass or board) (TMX7316010203-002591_pano_0000_006022); zone 78 % in the cut (TMX7316010203-002906_pano_0000_000019); zone 74 % in the cut (TMX7316010203-002906_pano_0000_000018); band at 2.8 m grey (render or shutter) (TMX7316010203-001679_pano_0000_000889)",
+  "NL.IMBAG.Pand.0363100012076702": "1 read(s) disagree or stand alone: #adc5c4 recording_2025-09-22_12-38-03_00152; band at 3.7 m grey (render or shutter) (recording_2025-09-24_08-54-16_00004); band at 3.8 m grey (render or shutter) (recording_2025-09-24_08-39-14_00180); band at 4.3 m unlettered (recording_2025-09-24_08-54-16_00005)",
+  "NL.IMBAG.Pand.0363100012086510": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012091917": "band 1.45 m: a wall (recording_2025-06-17_08-04-10_01581); band at 4.4 m grey (render or shutter) (recording_2025-06-17_11-17-15_02006); band at 4.4 m grey (render or shutter) (recording_2025-06-17_11-17-15_02005); band at 4.3 m grey (render or shutter) (recording_2025-06-17_08-04-10_01582)",
+  "NL.IMBAG.Pand.0363100012077044": "foliage 10 % (recording_2025-06-30_05-16-46_00146); band 1.65 m: a wall (recording_2025-07-31_07-49-05_00228); band at 3.9 m dark (glass or board) (recording_2025-07-31_07-49-05_00227); band 1.35 m: a wall (recording_2025-07-31_07-49-05_00229)",
+  "NL.IMBAG.Pand.0363100012094011": "foliage 33 % (recording_2025-07-14_11-54-16_02250); foliage 31 % (recording_2025-07-14_08-27-06_02372); foliage 38 % (recording_2025-07-14_08-27-06_02371); foliage 24 % (recording_2025-07-14_08-27-06_02373)",
+  "NL.IMBAG.Pand.0363100012097347": "band 1.55 m: a wall (recording_2025-07-15_11-16-59_01268); band 1.90 m: a wall (recording_2025-07-15_11-16-59_01267); band 2.40 m: a wall (recording_2025-07-15_11-16-59_01161); band 1.75 m: a wall (recording_2025-07-15_11-16-59_01162)",
+  "NL.IMBAG.Pand.0363100012153747": "foliage 9 % (recording_2025-07-30_08-35-53_00853); foliage 26 % (recording_2025-07-30_09-27-21_00888); band at 4.2 m grey (render or shutter) (recording_2025-07-30_08-35-53_00854); foliage 27 % (recording_2025-07-30_09-27-21_00889)",
+  "NL.IMBAG.Pand.0363100012077297": "foliage 37 % (recording_2025-07-15_12-19-22_01099); foliage 33 % (recording_2025-07-15_12-19-22_00831); foliage 46 % (recording_2025-07-15_12-19-22_00830); foliage 49 % (recording_2025-07-15_12-19-22_01100)",
+  "NL.IMBAG.Pand.0363100012093622": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012141190": "foliage 24 % (recording_2025-07-28_08-39-34_00774); foliage 33 % (recording_2025-07-28_08-39-34_00775); foliage 33 % (recording_2025-07-28_08-39-34_00773); foliage 18 % (recording_2025-07-28_08-39-34_00776)",
+  "NL.IMBAG.Pand.0363100012142451": "band at 3.0 m grey (render or shutter) (recording_2025-07-14_09-44-02_01112); band at 3.0 m grey (render or shutter) (recording_2025-07-14_09-44-02_01111); band at 3.0 m grey (render or shutter) (recording_2025-07-14_09-44-02_01113); band at 3.1 m grey (render or shutter) (recording_2024-09-05_05-59-45_03228)",
+  "NL.IMBAG.Pand.0363100012078094": "band at 3.9 m grey (render or shutter) (recording_2025-09-24_12-05-52_00495); band at 3.9 m grey (render or shutter) (recording_2025-09-24_12-05-52_00494); band at 3.6 m grey (render or shutter) (recording_2025-09-24_12-05-52_00496); band at 3.9 m grey (render or shutter) (recording_2025-09-24_12-05-52_00493)",
+  "NL.IMBAG.Pand.0363100012107854": "foliage 16 % (recording_2025-06-17_12-33-25_00123); foliage 18 % (recording_2025-06-17_12-33-25_00124); foliage 13 % (recording_2025-06-17_12-33-25_00122); foliage 16 % (recording_2025-06-17_12-33-25_00125)",
+  "NL.IMBAG.Pand.0363100012244855": "foliage 12 % (recording_2025-09-25_14-30-30_00538); foliage 50 % (recording_2024-10-16_08-04-05_02129); foliage 24 % (recording_2024-10-16_08-04-05_00530); foliage 22 % (recording_2024-10-16_08-04-05_00529)",
+  "NL.IMBAG.Pand.0363100012078442": "foliage 10 % (recording_2025-06-30_05-16-46_00379); foliage 9 % (recording_2025-06-30_05-16-46_00380); foliage 30 % (b_20241211_0838_Track44_Sphere_00063); foliage 28 % (b_20241211_0838_Track44_Sphere_00064)",
+  "NL.IMBAG.Pand.0363100012109023": "zone 76 % in the cut (TMX7316010203-001737_pano_0000_000337); band 2.40 m: a wall (TMX7316010203-001737_pano_0000_000537); foliage 40 % (TMX7316010203-000310_pano_0000_000167); zone 85 % in the cut (TMX7316010203-000310_pano_0000_000168)",
+  "NL.IMBAG.Pand.0363100012159762": "foliage 20 % (recording_2025-09-29_09-14-27_00491); foliage 23 % (recording_2025-09-29_09-14-27_00490); foliage 11 % (recording_2025-07-30_13-20-52_00768); foliage 19 % (recording_2025-09-29_09-14-27_00492)",
+  "NL.IMBAG.Pand.0363100012078811": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012121937": "band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00138); foliage 9 % (recording_2025-07-31_07-49-05_00910); foliage 10 % (recording_2025-07-31_07-49-05_00911); band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00139)",
+  "NL.IMBAG.Pand.0363100012079587": "band at 3.7 m dark (glass or board) (recording_2025-07-15_13-02-15_01196); band at 3.7 m dark (glass or board) (recording_2025-07-15_13-02-15_01197); band at 3.7 m dark (glass or board) (recording_2025-07-15_13-02-15_01195); band at 3.8 m dark (glass or board) (recording_2025-07-15_13-02-15_01198)",
+  "NL.IMBAG.Pand.0363100012162507": "foliage 16 % (recording_2025-07-14_07-34-51_01851); foliage 13 % (recording_2025-07-14_07-34-51_01852); foliage 13 % (recording_2025-07-14_07-34-51_01850); foliage 9 % (recording_2025-07-14_07-34-51_01853)",
+  "NL.IMBAG.Pand.0363100012168929": "foliage 15 % (recording_2025-06-30_05-16-46_00574); foliage 10 % (recording_2025-06-30_05-16-46_00573); band at 4.2 m unlettered (recording_2025-06-30_05-16-46_00575); foliage 8 % (recording_2025-06-30_05-16-46_00572)",
+  "NL.IMBAG.Pand.0363100012080749": "foliage 13 % (recording_2025-07-30_09-59-09_01305); foliage 8 % (recording_2025-07-30_09-59-09_01304); band 2.20 m: a wall (recording_2025-07-30_09-59-09_01306); foliage 21 % (b_20241211_0838_Track07_Sphere_00152)",
+  "w751128383": "no uniform band (recording_2025-06-16_06-42-40_01841); no uniform band (recording_2025-07-03_03-29-47_02574); no uniform band (recording_2025-07-03_03-29-47_02575); no uniform band (recording_2025-07-03_03-29-47_02573)",
+  "NL.IMBAG.Pand.0363100012080855": "1 read(s) disagree or stand alone: #96b7b4 recording_2025-07-31_08-46-40_01072; foliage 9 % (recording_2025-07-31_08-46-40_01071); foliage 11 % (recording_2025-07-31_08-46-40_02084); foliage 9 % (recording_2025-07-31_08-46-40_01070)",
+  "NL.IMBAG.Pand.0363100012165079": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012165733": "band at 3.8 m dark (glass or board) (recording_2025-06-20_08-09-45_02497); band at 3.6 m grey (render or shutter) (recording_2025-06-19_10-17-35_01058); band 1.40 m: a wall (recording_2025-06-19_10-17-35_01057); band 1.50 m: a wall (recording_2025-06-19_10-17-35_01059)",
+  "NL.IMBAG.Pand.0363100012179735": "band at 3.3 m dark (glass or board) (recording_2025-06-16_03-46-32_02156); band at 3.4 m dark (glass or board) (recording_2025-06-16_03-46-32_02157); foliage 31 % (b_20241211_1256_Track12_Sphere_00694); foliage 19 % (b_20241211_1256_Track12_Sphere_00693)",
+  "NL.IMBAG.Pand.0363100012108352": "band at 3.7 m dark (glass or board) (b_20240918_0854_Track08_Sphere_00994); no uniform band (b_20240918_0854_Track08_Sphere_00993); band at 4.1 m dark (glass or board) (b_20240918_0854_Track08_Sphere_00995); no uniform band (b_20240918_0854_Track08_Sphere_00992)",
+  "NL.IMBAG.Pand.0363100012139585": "zone 84 % in the cut (recording_2025-09-29_14-53-32_02306); band at 4.3 m dark (glass or board) (recording_2025-07-15_13-02-15_00872); band at 3.4 m dark (glass or board) (recording_2025-07-15_13-02-15_00871); band at 4.1 m grey (render or shutter) (recording_2025-09-29_14-53-32_02307)",
+  "NL.IMBAG.Pand.0363100012083416": "foliage 22 % (2025_10_02_08_06_04_00397); foliage 23 % (2025_10_02_08_06_04_00396); foliage 21 % (2025_10_02_08_06_04_00398); foliage 19 % (2025_10_02_08_06_04_00395)",
+  "NL.IMBAG.Pand.0363100012242126": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0457100000062980": "1 read(s) disagree or stand alone: #eef9f8 recording_2024-10-10_07-56-13_03035; band at 4.0 m grey (render or shutter) (recording_2025-09-19_12-20-33_00205); band at 4.1 m dark (glass or board) (recording_2025-09-19_12-20-33_00203); band at 4.0 m grey (render or shutter) (recording_2025-09-19_12-20-33_00204)",
+  "NL.IMBAG.Pand.0479100000001356": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012084424": "foliage 13 % (recording_2024-09-10_08-30-21_02555); band at 3.3 m dark (glass or board) (recording_2024-09-10_08-30-21_02554); band at 4.2 m dark (glass or board) (TMX7316010203-001737_pano_0000_000537); band at 4.4 m dark (glass or board) (TMX7316010203-001737_pano_0000_000538)",
+  "NL.IMBAG.Pand.0363100012084657": "band at 3.9 m dark (glass or board) (recording_2025-06-17_08-04-10_01334); band at 4.2 m dark (glass or board) (recording_2025-06-17_08-04-10_01333); band at 4.1 m dark (glass or board) (recording_2025-06-17_08-04-10_01335); band 1.55 m: a wall (recording_2025-10-02_12-00-03_01370)",
+  "NL.IMBAG.Pand.0363100012108620": "band at 3.3 m grey (render or shutter) (2025_09_24_07_59_10_00768); band 1.35 m: a wall (2025_09_24_07_59_10_00767); band 1.40 m: a wall (2025_09_24_07_59_10_00769); band at 3.9 m grey (render or shutter) (TMX7316010203-002529_pano_0000_000574)",
+  "NL.IMBAG.Pand.0363100012175308": "band 2.40 m: a wall (TMX7316010203-001659_pano_0000_000173); foliage 11 % (TMX7316010203-001659_pano_0000_000174); band 2.40 m: a wall (TMX7316010203-001659_pano_0000_000175); foliage 11 % (TMX7316010203-001659_pano_0000_000176)",
+  "w1488019313": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012086323": "band at 4.1 m dark (glass or board) (recording_2025-07-15_09-44-59_01884); band at 4.3 m grey (render or shutter) (recording_2025-07-15_12-19-22_00607); band at 4.3 m grey (render or shutter) (recording_2025-07-15_12-19-22_00608); band at 4.3 m grey (render or shutter) (recording_2025-07-15_12-19-22_00606)",
+  "NL.IMBAG.Pand.0363100012086572": "1 read(s) disagree or stand alone: #a05954 recording_2024-09-10_06-50-03_00768; band at 2.3 m dark (glass or board) (recording_2025-09-24_08-39-14_00159); band at 4.2 m dark (glass or board) (recording_2025-09-24_08-39-14_00160); the wall above reads the same (recording_2024-09-10_06-50-03_00769)",
+  "NL.IMBAG.Pand.0363100012090012": "band at 3.8 m dark (glass or board) (recording_2025-06-16_08-26-12_01676); band at 3.9 m dark (glass or board) (recording_2025-06-16_08-26-12_01675); band at 3.7 m dark (glass or board) (recording_2025-06-16_08-26-12_01677); band at 4.0 m dark (glass or board) (TMX7316010203-002801_pano_0003_000202)",
+  "NL.IMBAG.Pand.0363100012130547": "1 read(s) disagree or stand alone: #b7e3e7 recording_2025-09-24_08-54-16_00015; band at 3.9 m grey (render or shutter) (recording_2025-09-24_08-39-14_00169); band at 3.6 m unlettered (recording_2025-09-24_08-54-16_00014); band at 3.9 m grey (render or shutter) (recording_2025-09-24_08-39-14_00168)",
+  "NL.IMBAG.Pand.0363100012233461": "band at 2.3 m dark (glass or board) (recording_2025-06-30_05-16-46_00432); band at 2.7 m dark (glass or board) (recording_2025-06-30_05-16-46_00433); band at 3.8 m dark (glass or board) (recording_2025-06-30_05-16-46_00431); band at 3.8 m dark (glass or board) (recording_2025-06-30_05-16-46_00434)",
+  "NL.IMBAG.Pand.0394100000209848": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012091057": "foliage 13 % (recording_2025-09-04_08-29-39_00148); foliage 17 % (recording_2025-09-04_08-29-39_00117); foliage 13 % (recording_2025-09-04_08-29-39_00149); foliage 17 % (recording_2025-09-04_08-29-39_00118)",
+  "NL.IMBAG.Pand.0363100012156849": "foliage 17 % (2025_09_29_07_20_07_00154); band at 3.7 m grey (render or shutter) (2025_10_02_09_32_34_00040); band at 3.9 m grey (render or shutter) (2025_10_02_09_32_34_00039); foliage 9 % (2025_09_29_05_45_16_00707)",
+  "NL.IMBAG.Pand.0363100012157047": "band 2.40 m: a wall (recording_2025-07-30_13-20-52_00290); foliage 20 % (recording_2025-07-30_13-20-52_00291); band 1.35 m: a wall (recording_2024-09-04_05-35-54_05356); band 2.40 m: a wall (TMX7316010203-002945_pano_0003_000032)",
+  "NL.IMBAG.Pand.0363100012164523": "band at 3.5 m dark (glass or board) (recording_2025-07-30_11-08-35_00128); band at 4.4 m dark (glass or board) (recording_2025-07-30_12-07-02_00301); band at 3.5 m dark (glass or board) (recording_2025-07-30_11-08-35_00129); band at 3.3 m dark (glass or board) (recording_2025-07-30_12-07-02_00300)",
+  "NL.IMBAG.Pand.0363100012092451": "foliage 23 % (recording_2025-09-22_07-38-50_00137); foliage 22 % (recording_2025-09-22_07-38-50_00138); foliage 22 % (recording_2024-10-23_08-22-02_00307); foliage 21 % (recording_2024-10-23_08-22-02_00306)",
+  "NL.IMBAG.Pand.0479100000000136": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012092776": "band at 3.9 m grey (render or shutter) (recording_2024-09-10_08-30-21_02554); band at 2.3 m dark (glass or board) (recording_2024-09-10_08-30-21_02553); band at 4.2 m grey (render or shutter) (recording_2024-09-19_06-00-58_01316); band at 4.1 m grey (render or shutter) (recording_2024-09-10_08-30-21_02555)",
+  "NL.IMBAG.Pand.0363100012167994": "band 1.35 m: a wall (recording_2025-06-30_05-16-46_01292); foliage 64 % (b_20250120_0926_Track02_Sphere_00168); band at 3.5 m grey (render or shutter) (TMX7316010203-002628_pano_0000_000180); band at 3.5 m grey (render or shutter) (TMX7316010203-002628_pano_0000_000181)",
+  "NL.IMBAG.Pand.0363100012168048": "band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000262); band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000261); band at 4.3 m grey (render or shutter) (TMX7316010203-001659_pano_0000_000255); band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000260)",
+  "NL.IMBAG.Pand.0363100012175346": "band at 3.6 m grey (render or shutter) (recording_2025-06-30_05-16-46_01063); band at 3.6 m grey (render or shutter) (recording_2025-06-30_05-16-46_01064); foliage 29 % (b_20250120_0926_Track02_Sphere_00088); foliage 59 % (b_20250120_0926_Track02_Sphere_00089)",
+  "NL.IMBAG.Pand.0363100012099770": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012137280": "band at 4.4 m grey (render or shutter) (recording_2025-06-30_05-16-46_00501); band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00500); band at 2.3 m dark (glass or board) (recording_2025-06-30_05-16-46_00502); band at 4.2 m grey (render or shutter) (recording_2025-06-30_05-16-46_00499)",
+  "NL.IMBAG.Pand.0363100012094404": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0437100000004757": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012095937": "band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01305); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01306); band at 3.6 m dark (glass or board) (recording_2025-07-15_11-16-59_01125); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01124)",
+  "NL.IMBAG.Pand.0363100012175413": "band at 3.2 m grey (render or shutter) (recording_2025-06-16_03-46-32_02193); band at 3.2 m grey (render or shutter) (recording_2025-06-16_03-46-32_02192); band 1.80 m: a wall (recording_2025-06-16_03-46-32_02715); foliage 44 % (b_20241121_1354_Track01_Sphere_00384)",
+  "NL.IMBAG.Pand.0363100012236453": "band at 3.5 m grey (render or shutter) (recording_2025-06-30_05-16-46_00461); band at 3.6 m grey (render or shutter) (recording_2025-06-30_05-16-46_00462); foliage 28 % (b_20241129_0829_Track03_Sphere_00131); foliage 34 % (b_20241129_0829_Track03_Sphere_00132)",
+  "NL.IMBAG.Pand.0363100012098984": "1 read(s) disagree or stand alone: #838885 TMX7316010203-002576_pano_0000_000061; band at 4.4 m dark (glass or board) (TMX7316010203-002576_pano_0000_000060); band at 3.8 m grey (render or shutter) (TMX7316010203-001296_pano_0000_002969); band at 4.3 m grey (render or shutter) (TMX7316010203-001607_pano_0001_000130)",
+  "NL.IMBAG.Pand.0363100012167972": "band 2.40 m: a wall (recording_2025-06-16_06-42-40_02323); band 2.05 m: a wall (recording_2025-06-16_06-42-40_02324); band at 3.9 m dark (glass or board) (recording_2025-06-16_06-42-40_02322); band at 4.2 m grey (render or shutter) (recording_2025-06-16_06-42-40_02320)",
+  "NL.IMBAG.Pand.0363100012175222": "band at 3.2 m grey (render or shutter) (recording_2025-06-30_05-16-46_01277); band at 4.0 m grey (render or shutter) (recording_2025-06-30_05-16-46_01276); foliage 21 % (b_20250120_0926_Track02_Sphere_00184); foliage 18 % (b_20250120_0926_Track02_Sphere_00183)",
+  "NL.IMBAG.Pand.0363100012099718": "band at 3.9 m grey (render or shutter) (recording_2025-06-17_11-17-15_02260); band at 3.9 m grey (render or shutter) (recording_2025-06-17_11-17-15_02259); band at 3.9 m grey (render or shutter) (recording_2025-06-17_11-17-15_02261); band at 3.9 m grey (render or shutter) (recording_2025-06-17_11-17-15_02258)",
+  "NL.IMBAG.Pand.0363100012239610": "1 read(s) disagree or stand alone: #879da1 recording_2025-09-24_12-05-52_00922; band 1.40 m: a wall (recording_2025-09-24_12-05-52_00920); band at 3.3 m grey (render or shutter) (recording_2025-09-24_12-05-52_00921); foliage 73 % (recording_2024-08-29_07-07-12_02214)",
+  "NL.IMBAG.Pand.0363100012100095": "band at 3.6 m unlettered (recording_2025-09-04_07-46-10_00603); band at 3.4 m unlettered (recording_2025-09-04_07-46-10_00602); band 1.35 m: a wall (recording_2025-09-04_07-46-10_00604); band at 3.4 m unlettered (recording_2025-09-04_07-46-10_00601)",
+  "NL.IMBAG.Pand.0363100012147644": "foliage 15 % (TMX7316010203-000821_pano_0000_003790); band at 4.2 m grey (render or shutter) (TMX7316010203-000821_pano_0000_003789); foliage 11 % (TMX7316010203-000821_pano_0000_003788); foliage 16 % (TMX7316010203-000821_pano_0000_003791)",
+  "NL.IMBAG.Pand.0363100012100325": "1 read(s) disagree or stand alone: #d4f2f8 recording_2025-06-17_11-17-15_02387; band at 3.7 m grey (render or shutter) (recording_2025-06-17_11-17-15_02388); band at 3.4 m grey (render or shutter) (recording_2025-10-02_12-00-03_01507); band at 3.7 m grey (render or shutter) (recording_2025-10-02_12-00-03_01506)",
+  "NL.IMBAG.Pand.0363100012100722": "foliage 26 % (recording_2025-09-09_06-44-43_03582); foliage 19 % (recording_2025-09-09_06-44-43_02400); foliage 21 % (recording_2025-09-09_06-44-43_02401); foliage 22 % (recording_2025-09-09_06-44-43_02399)",
+  "NL.IMBAG.Pand.0363100012145929": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012101072": "foliage 12 % (TMX7316010203-002576_pano_0000_000119); foliage 8 % (TMX7316010203-002576_pano_0000_000117); foliage 14 % (TMX7316010203-002576_pano_0000_000118); foliage 14 % (TMX7316010203-002576_pano_0000_000121)",
+  "NL.IMBAG.Pand.0363100012169154": "zone 78 % in the cut (recording_2025-06-19_03-28-47_01784); zone 78 % in the cut (recording_2025-06-19_03-28-47_01785); zone 79 % in the cut (b_20241203_0939_Track01_Sphere_00115); zone 79 % in the cut (b_20241203_0939_Track01_Sphere_00114)",
+  "NL.IMBAG.Pand.0363100012177450": "foliage 27 % (recording_2025-06-16_06-42-40_00670); foliage 24 % (recording_2025-06-16_06-42-40_00669); band at 3.6 m dark (glass or board) (TMX7316010203-002542_pano_0000_002527); band at 3.6 m dark (glass or board) (TMX7316010203-002542_pano_0000_002528)",
+  "NL.IMBAG.Pand.0363100012244385": "foliage 9 % (recording_2025-09-29_09-14-27_00439); band 2.20 m: a wall (recording_2025-09-29_09-14-27_00440); foliage 9 % (recording_2025-09-29_09-14-27_00514); band 1.70 m: a wall (recording_2025-09-29_09-14-27_00438)",
+  "NL.IMBAG.Pand.0363100012101945": "foliage 15 % (2025_09_29_07_20_07_00388); band at 3.5 m grey (render or shutter) (2025_10_02_08_47_34_01000); foliage 18 % (2025_09_29_07_20_07_00387); foliage 8 % (2025_09_29_07_20_07_00389)",
+  "NL.IMBAG.Pand.0363100012112655": "band at 3.8 m grey (render or shutter) (recording_2025-07-15_11-16-59_01113); band at 3.8 m grey (render or shutter) (recording_2025-07-15_11-16-59_01112); band at 4.1 m grey (render or shutter) (recording_2025-07-15_11-16-59_01114); band at 3.8 m grey (render or shutter) (recording_2025-07-15_11-16-59_01111)",
+  "NL.IMBAG.Pand.0363100012163371": "foliage 20 % (recording_2025-09-29_09-14-27_01486); foliage 26 % (recording_2025-09-29_09-14-27_01485); foliage 16 % (recording_2024-09-04_05-35-54_04502); foliage 13 % (recording_2024-09-04_05-35-54_04501)",
+  "NL.IMBAG.Pand.0363100012179073": "1 read(s) disagree or stand alone: #7f8b85 recording_2025-06-16_06-42-40_02609; foliage 12 % (recording_2025-06-16_03-46-32_00522); foliage 15 % (recording_2025-06-16_03-46-32_00523); foliage 11 % (recording_2025-06-16_03-46-32_00521)",
+  "NL.IMBAG.Pand.0363100012102749": "band 2.40 m: a wall (recording_2025-09-25_12-28-12_00112); band 2.40 m: a wall (recording_2025-09-25_12-28-12_00113); band 2.40 m: a wall (recording_2025-09-25_12-28-12_00111); band 2.40 m: a wall (recording_2025-09-25_12-28-12_00114)",
+  "NL.IMBAG.Pand.0363100012112639": "band at 3.5 m grey (render or shutter) (recording_2025-09-22_12-38-03_00834); band at 3.5 m grey (render or shutter) (recording_2025-09-22_12-38-03_00835); band at 3.6 m grey (render or shutter) (recording_2025-09-22_12-38-03_00833); foliage 25 % (recording_2024-08-29_08-32-17_00409)",
+  "NL.IMBAG.Pand.0363100012116010": "band 1.50 m: a wall (recording_2025-06-17_08-04-10_01306); band 1.50 m: a wall (recording_2025-06-17_08-04-10_01305); band 2.10 m: a wall (recording_2025-06-17_08-04-10_01307); band at 4.1 m dark (glass or board) (recording_2025-06-17_08-04-10_01304)",
+  "NL.IMBAG.Pand.0363100012125703": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012103471": "band at 3.6 m dark (glass or board) (recording_2025-07-29_13-17-11_01545); band at 3.6 m dark (glass or board) (recording_2025-07-29_13-17-11_01544); band at 3.6 m dark (glass or board) (recording_2025-07-29_13-17-11_01546); band at 3.6 m dark (glass or board) (recording_2025-07-29_13-17-11_01543)",
+  "NL.IMBAG.Pand.0363100012111460": "band at 4.0 m dark (glass or board) (recording_2025-06-16_09-52-43_01089); band at 4.0 m dark (glass or board) (recording_2025-06-16_09-52-43_01090); band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01088); band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01091)",
+  "NL.IMBAG.Pand.0363100012236206": "1 read(s) disagree or stand alone: #9cb4b4 recording_2025-07-31_10-53-44_00520; foliage 9 % (recording_2025-07-31_10-53-44_00519); foliage 21 % (recording_2025-07-31_08-46-40_01974); foliage 12 % (recording_2025-07-31_10-53-44_00518)",
+  "NL.IMBAG.Pand.0363100012104007": "band at 4.1 m grey (render or shutter) (recording_2025-06-20_10-16-42_00510); band at 4.1 m grey (render or shutter) (recording_2025-06-20_10-16-42_00509); foliage 33 % (recording_2024-10-02_08-12-25_00678); foliage 8 % (recording_2024-10-02_08-12-25_00677)",
+  "w181153235": "zone 59 % in the cut (recording_2025-09-01_06-33-45_02039); zone 57 % in the cut (recording_2025-09-01_06-33-45_02040); zone 53 % in the cut (recording_2024-09-13_11-26-33_00016); zone 62 % in the cut (recording_2024-09-13_11-26-33_00017)",
+  "NL.IMBAG.Pand.0363100012105112": "band at 4.4 m dark (glass or board) (recording_2025-07-15_11-16-59_01131); band at 3.6 m dark (glass or board) (recording_2025-07-15_11-16-59_01299); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01130); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01300)",
+  "NL.IMBAG.Pand.0363100012108330": "band at 4.4 m dark (glass or board) (recording_2025-07-15_11-16-59_01121); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01309); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01122); band at 4.3 m dark (glass or board) (recording_2025-07-15_11-16-59_01120)",
+  "NL.IMBAG.Pand.0363100012152420": "band at 3.9 m dark (glass or board) (recording_2025-07-30_09-59-09_01083); band at 4.1 m dark (glass or board) (recording_2025-07-30_09-59-09_01084); band at 3.3 m dark (glass or board) (recording_2025-07-30_11-08-35_00346); band at 4.0 m dark (glass or board) (recording_2025-07-30_11-08-35_00345)",
+  "NL.IMBAG.Pand.0363100012165890": "band 2.40 m: a wall (recording_2025-07-30_09-59-09_01093); band 2.35 m: a wall (recording_2025-07-30_11-08-35_00336); band 2.40 m: a wall (recording_2025-07-30_09-59-09_01094); band 2.40 m: a wall (recording_2025-07-30_09-59-09_01092)",
+  "NL.IMBAG.Pand.0363100012108548": "band at 4.1 m dark (glass or board) (recording_2025-07-15_11-16-59_01138); band at 4.2 m dark (glass or board) (recording_2025-07-15_11-16-59_01292); band at 4.0 m dark (glass or board) (recording_2025-07-15_11-16-59_01139); band at 4.0 m dark (glass or board) (recording_2025-07-15_11-16-59_01137)",
+  "NL.IMBAG.Pand.0363100012165421": "foliage 72 % (recording_2025-07-30_11-08-35_00880); foliage 66 % (recording_2025-07-30_11-08-35_00879); foliage 71 % (recording_2025-07-30_11-08-35_00670); foliage 72 % (recording_2025-07-30_11-08-35_00671)",
+  "NL.IMBAG.Pand.0363100012171295": "foliage 9 % (recording_2025-06-16_04-42-37_01313); no uniform band (recording_2025-06-30_05-16-46_00924); foliage 11 % (recording_2025-06-16_04-42-37_01314); band 2.15 m: a wall (recording_2025-06-30_05-16-46_00925)",
+  "NL.IMBAG.Pand.0363100012109347": "band at 4.0 m grey (render or shutter) (recording_2025-07-30_09-27-21_00257); foliage 11 % (recording_2025-09-29_09-14-27_00587); band at 4.3 m grey (render or shutter) (recording_2025-07-30_09-27-21_00258); band at 4.1 m grey (render or shutter) (recording_2025-07-30_09-27-21_00256)",
+  "NL.IMBAG.Pand.0363100012168171": "band at 3.8 m grey (render or shutter) (TMX7316010203-001174_pano_0000_002572); band at 3.8 m grey (render or shutter) (TMX7316010203-001174_pano_0000_002573); band at 3.8 m grey (render or shutter) (TMX7316010203-001051_pano_0002_001820); band at 3.8 m grey (render or shutter) (TMX7316010203-001051_pano_0002_001821)",
+  "NL.IMBAG.Pand.0363100012178235": "band 2.30 m: a wall (recording_2025-07-03_03-29-47_02784); band 2.40 m: a wall (recording_2025-07-03_03-29-47_02785); band 1.75 m: a wall (recording_2025-07-03_03-29-47_02786); band 2.15 m: a wall (recording_2025-07-03_03-29-47_02783)",
+  "NL.IMBAG.Pand.0363100012181848": "2 read(s) disagree or stand alone: #754248 recording_2025-06-19_03-28-47_02547, #721f0f b_20241204_1003_Track06_Sphere_00127; band 1.45 m: a wall (recording_2025-06-19_03-28-47_02546); band 1.65 m: a wall (b_20241204_1003_Track06_Sphere_00126)",
+  "NL.IMBAG.Pand.0363100012110017": "band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01122); band at 3.9 m dark (glass or board) (recording_2025-06-30_12-53-56_01121); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01123); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01120)",
+  "NL.IMBAG.Pand.0363100012110408": "band 1.70 m: a wall (2025_10_02_06_52_49_00777); band 1.70 m: a wall (2025_10_02_06_52_49_00776); band 1.70 m: a wall (2025_10_02_06_52_49_00775); band at 3.6 m dark (glass or board) (recording_2024-09-11_08-54-20_00030)",
+  "NL.IMBAG.Pand.0363100012137018": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0479100000000174": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012112131": "band at 4.3 m grey (render or shutter) (recording_2025-07-15_09-44-59_01925); band at 4.3 m dark (glass or board) (recording_2025-07-15_09-44-59_02140); band at 4.3 m dark (glass or board) (recording_2025-07-15_09-44-59_02141); band at 4.4 m dark (glass or board) (recording_2025-07-15_09-44-59_02139)",
+  "NL.IMBAG.Pand.0363100012153133": "band at 3.9 m dark (glass or board) (recording_2025-06-20_08-09-45_02513); foliage 9 % (recording_2025-06-19_10-17-35_01042); band at 4.2 m grey (render or shutter) (recording_2025-06-19_10-17-35_01041); band at 4.4 m grey (render or shutter) (recording_2025-06-19_10-17-35_01043)",
+  "NL.IMBAG.Pand.0363100012216988": "band at 4.2 m grey (render or shutter) (recording_2025-06-30_05-16-46_00230); band at 4.2 m grey (render or shutter) (recording_2025-06-30_05-16-46_00231); band at 4.2 m grey (render or shutter) (recording_2025-06-30_05-16-46_00229); band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00232)",
+  "NL.IMBAG.Pand.0363100012217018": "band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00232); band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00231); band at 4.4 m grey (render or shutter) (recording_2025-06-30_05-16-46_00233); band at 4.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_00230)",
+  "NL.IMBAG.Pand.0363100012113226": "1 read(s) disagree or stand alone: #abd0e5 recording_2024-10-18_09-58-03_00510; band 2.40 m: a wall (recording_2024-10-18_09-58-03_00507); band at 3.6 m grey (render or shutter) (recording_2024-10-18_09-58-03_00508); band at 3.8 m grey (render or shutter) (recording_2024-10-18_09-58-03_00509)",
+  "NL.IMBAG.Pand.0363100012135604": "band 2.40 m: a wall (2025_09_25_08_37_35_00230); band 2.40 m: a wall (2025_09_25_08_37_35_00231); band 2.40 m: a wall (2025_09_25_08_37_35_00229); band 2.40 m: a wall (2025_09_25_08_37_35_00232)",
+  "NL.IMBAG.Pand.0363100012142699": "band at 3.4 m grey (render or shutter) (recording_2025-09-26_12-26-58_00340); band at 3.4 m grey (render or shutter) (recording_2025-09-26_12-26-58_00339); band at 3.4 m grey (render or shutter) (recording_2025-09-26_12-26-58_00341); band at 2.8 m grey (render or shutter) (recording_2025-09-26_12-26-58_00338)",
+  "NL.IMBAG.Pand.0363100012243697": "band 2.40 m: a wall (recording_2025-09-09_06-44-43_04453); band 2.40 m: a wall (recording_2025-09-09_06-44-43_04452); band 1.35 m: a wall (recording_2025-09-09_06-44-43_04454); band 2.40 m: a wall (recording_2025-09-09_06-44-43_04451)",
+  "NL.IMBAG.Pand.0363100012114818": "1 read(s) disagree or stand alone: #d6f1f2 recording_2025-09-01_06-33-45_07385; foliage 9 % (recording_2025-09-01_06-33-45_07384); band 2.40 m: a wall (recording_2025-09-01_06-33-45_07383); foliage 10 % (recording_2025-09-01_06-33-45_07386)",
+  "NL.IMBAG.Pand.0363100012124721": "no panorama faces the wall",
+  "passage:NL.IMBAG.Pand.0363100012077195:1": "no footprint",
+  "NL.IMBAG.Pand.0363100012118444": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012159918": "band at 4.2 m dark (glass or board) (recording_2025-07-15_09-44-59_02129); band at 4.1 m dark (glass or board) (recording_2025-07-15_09-44-59_01937); band at 4.1 m grey (render or shutter) (recording_2025-07-15_09-44-59_01936); band at 4.2 m dark (glass or board) (recording_2025-07-15_09-44-59_02130)",
+  "NL.IMBAG.Pand.0363100012161557": "band at 4.4 m grey (render or shutter) (recording_2025-07-31_08-46-40_01661); band at 4.4 m grey (render or shutter) (recording_2025-07-31_08-46-40_01662); band at 3.5 m grey (render or shutter) (recording_2025-07-31_08-46-40_02031); band at 4.0 m grey (render or shutter) (recording_2025-07-31_08-46-40_02032)",
+  "NL.IMBAG.Pand.0363100012164433": "no uniform band (recording_2025-09-29_09-14-27_01519); band at 3.5 m grey (render or shutter) (recording_2025-09-29_09-14-27_01518); band at 3.5 m grey (render or shutter) (recording_2024-09-04_05-35-54_04814); band at 2.4 m dark (glass or board) (recording_2024-09-04_05-35-54_04812)",
+  "NL.IMBAG.Pand.0363100012119049": "band at 3.8 m dark (glass or board) (recording_2025-06-16_08-26-12_01701); band 2.40 m: a wall (recording_2025-06-16_08-26-12_01702); band at 3.9 m dark (glass or board) (recording_2025-06-16_08-26-12_01700); band at 3.9 m dark (glass or board) (TMX7316010203-002801_pano_0003_000228)",
+  "NL.IMBAG.Pand.0363100012130585": "band 2.40 m: a wall (recording_2025-09-26_09-00-14_00146); foliage 11 % (recording_2025-09-26_09-00-14_00145); foliage 28 % (recording_2025-09-26_12-26-58_01424); foliage 28 % (recording_2025-09-26_12-26-58_01423)",
+  "NL.IMBAG.Pand.0363100012120106": "foliage 11 % (recording_2025-07-15_13-02-15_01070); band at 3.6 m dark (glass or board) (recording_2025-07-15_13-02-15_01071); band at 3.7 m dark (glass or board) (recording_2025-07-15_13-02-15_01069); band at 3.5 m dark (glass or board) (recording_2025-07-15_13-02-15_01072)",
+  "NL.IMBAG.Pand.0363100012164859": "foliage 47 % (recording_2025-09-29_06-46-33_00380); foliage 48 % (recording_2025-09-29_06-46-33_00381); foliage 47 % (recording_2025-09-29_06-46-33_00384); foliage 46 % (recording_2025-09-29_06-46-33_00379)",
+  "NL.IMBAG.Pand.0363100012236819": "band at 3.0 m grey (render or shutter) (recording_2025-07-31_10-03-10_01046); band 1.40 m: a wall (recording_2025-07-31_10-03-10_01044); band at 3.0 m grey (render or shutter) (recording_2025-07-31_10-03-10_01045); no uniform band (recording_2025-07-31_11-43-48_00519)",
+  "NL.IMBAG.Pand.0363100012120364": "band at 3.6 m dark (glass or board) (recording_2025-07-15_08-32-06_01617); band at 3.6 m dark (glass or board) (recording_2025-07-15_08-32-06_01618); band at 3.6 m dark (glass or board) (recording_2025-07-15_08-32-06_01616); foliage 18 % (recording_2025-07-15_08-32-06_01619)",
+  "NL.IMBAG.Pand.0363100012128748": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012166842": "foliage 12 % (recording_2025-07-15_09-44-59_01918); band at 4.0 m dark (glass or board) (recording_2025-07-15_09-44-59_02147); foliage 17 % (recording_2025-07-15_09-44-59_01917); foliage 14 % (recording_2025-07-15_09-44-59_01919)",
+  "NL.IMBAG.Pand.0363100012125202": "1 read(s) disagree or stand alone: #778c94 recording_2025-07-31_07-49-05_00278; band at 4.4 m unlettered (recording_2025-06-30_05-16-46_00096); band at 4.4 m unlettered (recording_2025-06-30_05-16-46_00095); band at 3.9 m grey (render or shutter) (recording_2025-06-30_05-16-46_00097)",
+  "NL.IMBAG.Pand.0363100012158407": "band at 4.2 m grey (render or shutter) (recording_2025-07-14_07-34-51_01845); band at 4.2 m grey (render or shutter) (recording_2025-07-14_07-34-51_01846); band at 4.2 m grey (render or shutter) (recording_2025-07-14_07-34-51_01844); band at 4.3 m grey (render or shutter) (recording_2025-07-14_07-34-51_01847)",
+  "NL.IMBAG.Pand.0363100012125751": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012126563": "foliage 8 % (recording_2025-08-01_08-27-28_00077); foliage 9 % (recording_2025-08-01_08-27-28_00078); zone 81 % in the cut (recording_2025-08-01_08-27-28_00076); zone 81 % in the cut (recording_2025-08-01_08-27-28_00079)",
+  "NL.IMBAG.Pand.0363100012157143": "band at 3.6 m unlettered (recording_2025-09-15_11-45-09_00248); band at 3.7 m unlettered (recording_2025-09-15_11-45-09_00247); band at 3.6 m unlettered (recording_2025-09-15_11-45-09_00249); band at 3.7 m unlettered (recording_2025-09-15_11-45-09_00246)",
+  "NL.IMBAG.Pand.0363100012158607": "band at 4.3 m grey (render or shutter) (recording_2025-09-29_09-14-27_00496); band at 4.3 m dark (glass or board) (recording_2025-09-29_09-14-27_00458); band at 4.3 m grey (render or shutter) (recording_2025-09-29_09-14-27_00495); band at 4.3 m dark (glass or board) (recording_2025-09-29_09-14-27_00456)",
+  "NL.IMBAG.Pand.0363100012126732": "2 read(s) disagree or stand alone: #b2929d recording_2024-10-03_09-04-49_00139, #662735 TMX7316010203-002190_pano_0000_000681; band at 3.9 m grey (render or shutter) (recording_2025-09-22_09-01-36_02297); band 1.40 m: a wall (TMX7316010203-002190_pano_0000_000682)",
+  "NL.IMBAG.Pand.0363100012133671": "foliage 85 % (recording_2025-09-01_11-37-05_00281); foliage 88 % (recording_2025-09-10_14-48-05_00209); foliage 84 % (recording_2025-09-10_14-48-05_00210); foliage 79 % (recording_2025-09-01_11-37-05_00282)",
+  "NL.IMBAG.Pand.0363100012160574": "foliage 16 % (recording_2025-07-14_07-34-51_01592); foliage 23 % (recording_2025-07-14_07-34-51_01593); foliage 15 % (recording_2025-07-14_07-34-51_01591); foliage 17 % (recording_2025-09-29_07-24-00_01213)",
+  "NL.IMBAG.Pand.0363100012169240": "pano TMX7316010203-003026_pano_0003_000057 did not load; pano TMX7316010203-003026_pano_0003_000058 did not load; pano TMX7316010203-003026_pano_0003_000056 did not load; pano TMX7316010203-003026_pano_0003_000059 did not load",
+  "NL.IMBAG.Pand.0363100012129527": "band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01132); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01133); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01131); band at 4.0 m dark (glass or board) (recording_2025-06-30_12-53-56_01134)",
+  "NL.IMBAG.Pand.0479100000081780": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012130316": "band 2.40 m: a wall (recording_2025-09-22_13-10-01_01099); band 2.40 m: a wall (recording_2025-09-22_13-10-01_01100); band 2.40 m: a wall (recording_2025-09-22_13-10-01_01098); band 1.90 m: a wall (recording_2024-09-19_06-00-58_01320)",
+  "NL.IMBAG.Pand.0363100012175633": "band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000291); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000290); band at 4.1 m dark (glass or board) (TMX7316010203-002628_pano_0000_000292); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000289)",
+  "NL.IMBAG.Pand.0363100012130411": "band at 2.3 m grey (render or shutter) (2025_09_23_08_02_29_00563); foliage 45 % (b_20241104_1213_Track21_Sphere_00021); band 1.55 m: a wall (TMX7316010203-002503_pano_0000_001879); band at 3.2 m dark (glass or board) (TMX7316010203-002086_pano_0000_003483)",
+  "NL.IMBAG.Pand.0457100000054881": "band at 4.3 m grey (render or shutter) (recording_2025-09-19_12-20-33_00208); band at 4.3 m grey (render or shutter) (recording_2025-09-19_12-20-33_00207); foliage 13 % (recording_2024-10-10_07-56-13_03038); foliage 14 % (recording_2024-10-10_07-56-13_03037)",
+  "NL.IMBAG.Pand.0363100012130876": "band at 4.2 m grey (render or shutter) (recording_2025-07-15_09-44-59_01882); band at 4.1 m grey (render or shutter) (recording_2025-07-15_09-44-59_01883); band at 4.1 m grey (render or shutter) (recording_2025-07-15_09-44-59_01884); band at 4.1 m grey (render or shutter) (recording_2025-07-15_09-44-59_01881)",
+  "NL.IMBAG.Pand.0363100012149986": "1 read(s) disagree or stand alone: #8e9fa1 recording_2025-07-31_10-03-10_01578; band at 3.6 m grey (render or shutter) (recording_2025-06-30_05-16-46_00422); band at 3.5 m grey (render or shutter) (recording_2025-06-30_05-16-46_00425); band at 3.5 m grey (render or shutter) (recording_2025-06-30_05-16-46_00424)",
+  "NL.IMBAG.Pand.0363100012174038": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012182905": "band at 4.0 m dark (glass or board) (recording_2025-06-17_08-04-10_03566); foliage 15 % (recording_2025-07-03_04-36-25_00411); band at 4.1 m dark (glass or board) (recording_2025-06-17_08-04-10_03565); band at 4.0 m dark (glass or board) (recording_2025-06-17_08-04-10_03567)",
+  "NL.IMBAG.Pand.0363100012130970": "zone 66 % in the cut (recording_2025-09-09_08-44-18_00488); zone 67 % in the cut (recording_2025-09-09_08-44-18_00487); zone 63 % in the cut (recording_2025-09-09_08-44-18_00489); zone 62 % in the cut (recording_2025-09-09_08-44-18_00486)",
+  "NL.IMBAG.Pand.0363100012148565": "foliage 12 % (recording_2025-06-30_05-16-46_00394); foliage 8 % (recording_2025-06-30_05-16-46_00396); foliage 10 % (recording_2025-06-30_05-16-46_00395); foliage 23 % (b_20241211_0838_Track44_Sphere_00048)",
+  "w1137610432": "band at 3.6 m dark (glass or board) (TMX7316010203-002576_pano_0000_000212); foliage 30 % (TMX7316010203-002576_pano_0000_000213); foliage 27 % (TMX7316010203-002614_pano_0002_000299); band 2.40 m: a wall (TMX7316010203-002614_pano_0002_000298)",
+  "NL.IMBAG.Pand.0363100012131797": "band at 3.7 m grey (render or shutter) (TMX7316010203-002576_pano_0000_000119); band at 4.0 m dark (glass or board) (TMX7316010203-002576_pano_0000_000114); foliage 12 % (TMX7316010203-002576_pano_0000_000121); foliage 12 % (TMX7316010203-002576_pano_0000_000120)",
+  "NL.IMBAG.Pand.0363100012139773": "band at 3.6 m grey (render or shutter) (recording_2025-07-14_12-49-24_01468); band at 3.6 m grey (render or shutter) (recording_2025-07-14_12-49-24_01467); band at 3.6 m grey (render or shutter) (recording_2025-07-14_12-49-24_01469); band at 3.6 m grey (render or shutter) (recording_2025-07-14_12-49-24_01466)",
+  "NL.IMBAG.Pand.0363100012132639": "foliage 15 % (recording_2025-09-03_13-03-23_00676); foliage 10 % (recording_2025-09-03_13-03-23_01376); foliage 11 % (recording_2025-09-03_13-03-23_01375); foliage 12 % (recording_2025-09-03_13-03-23_00675)",
+  "NL.IMBAG.Pand.0363100012165372": "foliage 15 % (recording_2025-06-30_05-16-46_01719); foliage 8 % (recording_2025-06-30_05-16-46_01718); foliage 20 % (recording_2025-06-30_05-16-46_01720); no uniform band (recording_2025-06-30_05-16-46_01717)",
+  "NL.IMBAG.Pand.0363100012168742": "foliage 15 % (recording_2025-07-14_05-25-22_01594); foliage 13 % (recording_2025-07-14_05-25-22_01593); band at 4.1 m dark (glass or board) (b_20241217_0841_Track36_Sphere_00056); band 2.35 m: a wall (b_20241217_0841_Track36_Sphere_00055)",
+  "NL.IMBAG.Pand.0363100012177699": "foliage 19 % (recording_2025-06-30_05-16-46_01751); foliage 29 % (recording_2025-06-30_05-16-46_01752); no uniform band (recording_2025-06-30_05-16-46_01750); foliage 11 % (recording_2025-06-30_05-16-46_01753)",
+  "NL.IMBAG.Pand.0363100012133255": "band at 4.2 m dark (glass or board) (2025_09_24_07_59_10_00868); band at 4.2 m dark (glass or board) (2025_09_24_07_59_10_00869); band at 4.2 m dark (glass or board) (2025_09_24_07_59_10_00867); band at 4.3 m dark (glass or board) (TMX7316010203-000283_pano_0000_002048)",
+  "NL.IMBAG.Pand.0363100012161714": "band at 4.3 m grey (render or shutter) (recording_2025-07-14_07-34-51_01850); band at 4.2 m grey (render or shutter) (recording_2025-07-14_07-34-51_01851); band at 4.3 m grey (render or shutter) (recording_2025-07-14_07-34-51_01849); band at 4.2 m grey (render or shutter) (recording_2025-07-14_07-34-51_01852)",
+  "NL.IMBAG.Pand.0363100012165109": "band 2.40 m: a wall (recording_2025-06-30_05-16-46_00990); band at 3.7 m grey (render or shutter) (recording_2025-06-30_05-16-46_00991); band 2.40 m: a wall (recording_2025-06-30_05-16-46_00992); foliage 10 % (recording_2025-06-30_05-16-46_01298)",
+  "NL.IMBAG.Pand.0363100012133418": "band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01091); band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01092); band at 4.0 m dark (glass or board) (recording_2025-06-16_09-52-43_01090); band at 4.1 m dark (glass or board) (recording_2025-06-16_09-52-43_01093)",
+  "NL.IMBAG.Pand.0363100012143235": "1 read(s) disagree or stand alone: #b0c7c8 recording_2025-07-31_10-53-44_00565; no uniform band (recording_2025-07-31_10-53-44_00564); band at 3.3 m dark (glass or board) (recording_2025-07-31_08-46-40_01834); no uniform band (recording_2025-07-31_10-53-44_00563)",
+  "NL.IMBAG.Pand.0363100012163320": "band 2.40 m: a wall (recording_2025-07-15_09-44-59_02216); foliage 10 % (recording_2025-07-15_12-19-22_00560); band 2.40 m: a wall (recording_2025-07-15_09-44-59_02215); band 2.40 m: a wall (recording_2025-07-15_12-19-22_00561)",
+  "NL.IMBAG.Pand.0363100012243817": "band at 4.2 m dark (glass or board) (recording_2025-06-19_09-55-15_00115); band 2.25 m: a wall (recording_2025-06-19_09-55-15_00116); band at 4.2 m dark (glass or board) (recording_2025-06-19_09-55-15_00114); zone 63 % in the cut (b_20241204_1003_Track22_Sphere_00062)",
+  "NL.IMBAG.Pand.0363100012245785": "zone 71 % in the cut (recording_2025-06-19_08-46-57_01226); zone 70 % in the cut (recording_2025-06-19_08-46-57_01225); zone 74 % in the cut (b_20241204_1003_Track52_Sphere_00014); zone 69 % in the cut (b_20241204_1003_Track52_Sphere_00015)",
+  "NL.IMBAG.Pand.0363100012247232": "band at 4.4 m grey (render or shutter) (TMX7316010203-001596_pano_0001_000109); zone 79 % in the cut (TMX7316010203-001596_pano_0001_000110); zone 76 % in the cut (TMX7316010203-001596_pano_0001_000108); zone 79 % in the cut (TMX7316010203-001596_pano_0001_000111)",
+  "NL.IMBAG.Pand.0363100012134953": "1 read(s) disagree or stand alone: #9d9389 recording_2025-07-30_12-07-02_00703; the wall above reads the same (recording_2025-07-30_12-07-02_00702); foliage 38 % (b_20241113_1008_Track06_Sphere_00029); foliage 40 % (b_20241113_1008_Track06_Sphere_00030)",
+  "NL.IMBAG.Pand.0363100012153750": "band at 3.7 m dark (glass or board) (recording_2025-06-19_10-17-35_01047); band 1.80 m: a wall (recording_2025-06-20_08-09-45_02508); band at 3.5 m dark (glass or board) (recording_2025-06-19_10-17-35_01046); band at 3.8 m dark (glass or board) (recording_2025-06-19_10-17-35_01048)",
+  "NL.IMBAG.Pand.0363100012166217": "foliage 15 % (recording_2025-07-30_09-09-11_00122); foliage 15 % (recording_2025-07-30_09-09-11_00121); foliage 13 % (recording_2025-07-30_09-59-09_00370); foliage 17 % (recording_2025-07-30_09-09-11_00123)",
+  "NL.IMBAG.Pand.0363100012140944": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012152152": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012156313": "foliage 23 % (recording_2025-07-15_09-44-59_02170); foliage 27 % (recording_2025-07-15_09-44-59_01895); foliage 23 % (recording_2025-07-15_09-44-59_01896); foliage 25 % (recording_2025-07-15_09-44-59_01894)",
+  "NL.IMBAG.Pand.0363100012168256": "band at 3.4 m dark (glass or board) (recording_2025-06-19_03-28-47_01611); band at 4.1 m dark (glass or board) (recording_2025-06-19_03-28-47_01612); band at 4.1 m dark (glass or board) (recording_2025-06-19_03-28-47_01610); foliage 67 % (b_20241211_0954_Track19_Sphere_00075)",
+  "NL.IMBAG.Pand.0363100012144835": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012176767": "band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000288); no uniform band (TMX7316010203-002628_pano_0000_000289); no uniform band (TMX7316010203-002628_pano_0000_000287); band 1.40 m: a wall (TMX7316010203-002628_pano_0000_000290)",
+  "NL.IMBAG.Pand.0363100012145112": "zone 74 % in the cut (recording_2024-09-17_13-06-25_00693); no uniform band (TMX7316010203-002534_pano_0001_002075); zone 82 % in the cut (TMX7316010203-002534_pano_0001_002074); zone 78 % in the cut (TMX7316010203-002049_pano_0001_000114)",
+  "NL.IMBAG.Pand.0437100000004806": "band 2.40 m: a wall (recording_2025-09-01_06-33-45_03835); band 2.40 m: a wall (recording_2025-09-01_06-33-45_03836); band 2.40 m: a wall (recording_2025-09-01_06-33-45_03834); no uniform band (recording_2024-10-15_12-13-33_01716)",
+  "NL.IMBAG.Pand.0479100000001477": "no exposed wall within 6 m of the node",
+  "passage:NL.IMBAG.Pand.0363100012239475:1": "no footprint",
+  "NL.IMBAG.Pand.0363100012147129": "band at 3.4 m dark (glass or board) (recording_2025-07-02_08-42-20_04008); band at 3.6 m dark (glass or board) (recording_2025-07-02_08-42-20_04007); band at 3.4 m dark (glass or board) (recording_2025-07-02_08-42-20_04009); band at 4.0 m dark (glass or board) (recording_2025-07-02_08-42-20_04006)",
+  "NL.IMBAG.Pand.0363100012170467": "foliage 13 % (recording_2025-06-19_10-17-35_00700); foliage 13 % (recording_2025-06-19_10-17-35_00701); foliage 12 % (recording_2025-06-19_10-17-35_00699); foliage 14 % (recording_2025-06-19_10-17-35_00702)",
+  "NL.IMBAG.Pand.0384100000001530": "no panorama faces the wall",
+  "passage:NL.IMBAG.Pand.0363100012110901:1": "no footprint",
+  "NL.IMBAG.Pand.0363100012148313": "band 2.25 m: a wall (recording_2025-09-29_08-09-56_01229); band 2.30 m: a wall (recording_2025-09-29_08-09-56_01230); band 2.35 m: a wall (recording_2025-09-29_08-09-56_01305); no uniform band (recording_2025-09-29_08-09-56_01303)",
+  "NL.IMBAG.Pand.0363100012168053": "zone 83 % in the cut (b_20250120_0926_Track02_Sphere_00178); foliage 33 % (b_20250120_0926_Track02_Sphere_00185); band 1.35 m: a wall (TMX7316010203-002628_pano_0000_000171); band at 4.3 m dark (glass or board) (TMX7316010203-002628_pano_0000_000172)",
+  "NL.IMBAG.Pand.0363100012149518": "band 2.40 m: a wall (TMX7316010203-001737_pano_0000_000541); band 2.40 m: a wall (TMX7316010203-001737_pano_0000_000542); band 1.95 m: a wall (TMX7316010203-000310_pano_0000_000370); band 2.25 m: a wall (TMX7316010203-000310_pano_0000_000371)",
+  "NL.IMBAG.Pand.0363100012170941": "band 1.55 m: a wall (TMX7316010203-002037_pano_0000_000785); band 1.65 m: a wall (TMX7316010203-002037_pano_0000_000786); zone 84 % in the cut (TMX7316010203-002037_pano_0000_000784); zone 79 % in the cut (TMX7316010203-002360_pano_0002_000028)",
+  "NL.IMBAG.Pand.0363100012152566": "foliage 12 % (recording_2025-07-31_08-46-40_02004); foliage 11 % (recording_2025-07-31_10-53-44_00489); foliage 12 % (recording_2025-07-31_08-46-40_02005); foliage 8 % (recording_2025-07-31_10-53-44_00488)",
+  "NL.IMBAG.Pand.0363100012240253": "zone 80 % in the cut (TMX7316010203-002591_pano_0000_005951); zone 76 % in the cut (TMX7316010203-002591_pano_0000_005950); zone 82 % in the cut (TMX7316010203-002143_pano_0000_000545); zone 76 % in the cut (recording_2025-09-30_08-33-50_01088)",
+  "NL.IMBAG.Pand.0363100012153961": "1 read(s) disagree or stand alone: #e6f3f0 TMX7316010203-002576_pano_0000_000130; band at 3.7 m grey (render or shutter) (TMX7316010203-001737_pano_0000_000424); band at 4.0 m dark (glass or board) (TMX7316010203-001737_pano_0000_000423); band at 4.4 m grey (render or shutter) (TMX7316010203-001296_pano_0000_003030)",
+  "NL.IMBAG.Pand.0363100012236073": "band at 4.2 m grey (render or shutter) (recording_2025-09-29_09-14-27_00509); band at 3.5 m grey (render or shutter) (recording_2025-07-30_13-20-52_00511); band at 3.9 m grey (render or shutter) (recording_2025-09-29_09-14-27_00511); band at 4.0 m grey (render or shutter) (recording_2025-09-29_09-14-27_00510)",
+  "NL.IMBAG.Pand.0363100012175220": "band 2.40 m: a wall (TMX7316010203-002858_pano_0000_000049); band 2.35 m: a wall (TMX7316010203-002858_pano_0000_000048); band 1.45 m: a wall (TMX7316010203-002628_pano_0000_000098); band at 3.7 m dark (glass or board) (TMX7316010203-002037_pano_0000_000565)",
+  "NL.IMBAG.Pand.0363100012182840": "foliage 11 % (recording_2025-06-19_04-38-42_03083); band 1.35 m: a wall (recording_2025-06-19_04-38-42_03082); band at 3.7 m dark (glass or board) (recording_2025-06-19_04-38-42_02800); foliage 16 % (recording_2025-06-19_04-38-42_02799)",
+  "NL.IMBAG.Pand.0363100012155775": "foliage 28 % (recording_2025-07-15_09-44-59_02160); foliage 15 % (recording_2025-07-15_09-44-59_01905); foliage 15 % (recording_2025-07-15_09-44-59_02161); foliage 19 % (recording_2025-07-15_09-44-59_02159)",
+  "NL.IMBAG.Pand.0363100012162850": "foliage 15 % (recording_2025-07-15_09-44-59_02159); band at 3.7 m grey (render or shutter) (recording_2025-07-15_09-44-59_01906); foliage 28 % (recording_2025-07-15_09-44-59_02158); foliage 13 % (recording_2025-07-15_09-44-59_02160)",
+  "NL.IMBAG.Pand.0363100012236022": "foliage 19 % (recording_2025-07-31_10-53-44_00515); foliage 18 % (recording_2025-07-31_08-46-40_01978); foliage 20 % (recording_2025-07-31_08-46-40_01977); foliage 19 % (recording_2025-07-31_08-46-40_01979)",
+  "NL.IMBAG.Pand.0363100012156712": "band 1.45 m: a wall (recording_2025-07-15_09-44-59_02234); band 1.40 m: a wall (recording_2025-07-15_12-19-22_00543); band at 3.5 m dark (glass or board) (recording_2025-07-15_09-44-59_02233); band 1.65 m: a wall (recording_2025-07-15_09-44-59_02235)",
+  "NL.IMBAG.Pand.0363100012156982": "foliage 27 % (recording_2025-07-30_07-40-42_02161); foliage 39 % (recording_2025-07-31_06-59-14_00131); foliage 23 % (recording_2025-07-30_07-40-42_02162); foliage 36 % (recording_2025-07-31_06-59-14_00132)",
+  "NL.IMBAG.Pand.0363100012159755": "band at 3.8 m dark (glass or board) (recording_2025-09-29_09-14-27_02061); band at 3.6 m grey (render or shutter) (recording_2024-09-04_05-35-54_04446); foliage 18 % (TMX7316010203-002453_pano_0000_000428); foliage 16 % (TMX7316010203-002453_pano_0000_000429)",
+  "NL.IMBAG.Pand.0363100012159870": "foliage 19 % (TMX7316010203-002453_pano_0000_000427); foliage 19 % (TMX7316010203-002453_pano_0000_000428); foliage 14 % (TMX7316010203-002453_pano_0000_000426); foliage 19 % (TMX7316010203-002453_pano_0000_000429)",
+  "NL.IMBAG.Pand.0363100012160592": "foliage 17 % (recording_2025-07-30_08-35-53_00866); foliage 18 % (recording_2025-07-30_08-35-53_00868); foliage 16 % (recording_2025-07-30_08-35-53_00867); foliage 12 % (recording_2025-07-30_09-09-11_00055)",
+  "NL.IMBAG.Pand.0363100012157025": "band at 3.7 m grey (render or shutter) (2025_10_01_05_29_50_00199); band at 3.1 m dark (glass or board) (recording_2025-06-30_05-16-46_00353); foliage 9 % (recording_2025-06-30_05-16-46_00352); band at 4.1 m grey (render or shutter) (2025_10_01_05_29_50_00198)",
+  "NL.IMBAG.Pand.0363100012236286": "band at 3.0 m grey (render or shutter) (recording_2025-07-30_12-07-02_00535); foliage 10 % (recording_2025-07-15_08-32-06_00930); foliage 8 % (recording_2025-07-15_08-32-06_00931); band at 3.1 m grey (render or shutter) (recording_2025-07-30_12-07-02_00536)",
+  "NL.IMBAG.Pand.0363100012157566": "band at 4.1 m grey (render or shutter) (recording_2025-09-29_09-14-27_01786); band at 4.2 m grey (render or shutter) (recording_2025-09-29_09-14-27_01707); band at 4.2 m grey (render or shutter) (recording_2025-09-29_09-14-27_01708); band at 4.1 m grey (render or shutter) (recording_2025-09-29_09-14-27_01785)",
+  "NL.IMBAG.Pand.0363100012165632": "1 read(s) disagree or stand alone: #c1edfa recording_2025-07-31_08-46-40_02028; band 2.40 m: a wall (recording_2025-07-31_08-46-40_01585); band 1.50 m: a wall (recording_2025-07-31_08-46-40_01584); band 2.40 m: a wall (recording_2025-07-31_08-46-40_01586)",
+  "NL.IMBAG.Pand.0363100012180015": "band at 3.5 m grey (render or shutter) (recording_2025-06-16_03-46-32_02167); band at 3.4 m grey (render or shutter) (recording_2025-06-16_03-46-32_02168); band 2.40 m: a wall (recording_2025-06-16_03-46-32_02538); foliage 41 % (b_20241121_1354_Track01_Sphere_00359)",
+  "NL.IMBAG.Pand.0363100012157726": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012179661": "band at 4.1 m grey (render or shutter) (recording_2025-06-16_03-46-32_02539); band at 3.9 m grey (render or shutter) (recording_2025-06-16_03-46-32_02540); no uniform band (recording_2025-06-16_03-46-32_02537); band at 3.7 m grey (render or shutter) (recording_2025-06-16_03-46-32_02160)",
+  "NL.IMBAG.Pand.0363100012182493": "foliage 74 % (b_20241203_1333_Track01_Sphere_00254); foliage 74 % (b_20241203_1333_Track01_Sphere_00253); band at 2.3 m dark (glass or board) (TMX7316010203-002544_pano_0000_003149); band at 3.4 m grey (render or shutter) (TMX7316010203-002542_pano_0000_001840)",
+  "NL.IMBAG.Pand.0363100012237337": "the wall above reads the same (recording_2025-09-29_09-14-27_01487); the wall above reads the same (recording_2025-09-29_09-14-27_01488); the wall above reads the same (recording_2025-09-29_09-14-27_01486); band at 4.0 m grey (render or shutter) (recording_2024-09-04_05-35-54_04500)",
+  "NL.IMBAG.Pand.0363100012157763": "the wall above reads the same (recording_2025-06-20_08-09-45_03070); the wall above reads the same (recording_2025-06-20_08-09-45_03071); band 2.10 m: a wall (recording_2025-06-19_10-17-35_01058); band at 3.9 m grey (render or shutter) (recording_2024-10-08_11-31-22_00254)",
+  "NL.IMBAG.Pand.0363100012167627": "band at 3.5 m grey (render or shutter) (TMX7316010203-002865_pano_0020_000019); band at 3.8 m grey (render or shutter) (TMX7316010203-002865_pano_0020_000020); band at 4.3 m grey (render or shutter) (TMX7316010203-002961_pano_0010_000030); band 2.35 m: a wall (TMX7316010203-002961_pano_0010_000032)",
+  "NL.IMBAG.Pand.0363100012171431": "foliage 29 % (b_20241211_0954_Track17_Sphere_00075); band 2.40 m: a wall (TMX7316010203-002952_pano_0003_000716); band at 3.1 m dark (glass or board) (TMX7316010203-002952_pano_0003_000715); band 2.35 m: a wall (TMX7316010203-002952_pano_0003_000714)",
+  "NL.IMBAG.Pand.0363100012172397": "band at 3.9 m grey (render or shutter) (recording_2025-06-16_04-42-37_01911); foliage 13 % (b_20250109_1300_Track07_Sphere_00046); band at 3.6 m dark (glass or board) (b_20250109_1300_Track07_Sphere_00045); band at 4.2 m dark (glass or board) (TMX7316010203-002988_pano_0028_000294)",
+  "NL.IMBAG.Pand.0363100012158360": "band at 4.1 m grey (render or shutter) (recording_2025-07-30_09-59-09_01120); band at 4.0 m grey (render or shutter) (recording_2025-07-30_09-59-09_01119); band at 4.3 m grey (render or shutter) (recording_2025-07-31_08-46-40_00269); band at 4.4 m grey (render or shutter) (recording_2025-07-30_09-59-09_01121)",
+  "NL.IMBAG.Pand.0363100012159674": "band 1.50 m: a wall (recording_2025-09-29_09-14-27_00473); band at 4.4 m dark (glass or board) (recording_2025-09-29_09-14-27_00472); band at 4.3 m dark (glass or board) (recording_2025-09-29_09-14-27_00481); band at 3.8 m dark (glass or board) (recording_2025-09-29_09-14-27_00482)",
+  "NL.IMBAG.Pand.0363100012167763": "foliage 57 % (recording_2025-06-16_03-46-32_01842); foliage 55 % (recording_2025-06-16_03-46-32_01841); foliage 44 % (recording_2025-06-16_03-46-32_01843); foliage 51 % (recording_2025-06-16_03-46-32_01840)",
+  "NL.IMBAG.Pand.0363100012174957": "band at 3.4 m grey (render or shutter) (TMX7316010203-002306_pano_0002_000680); band at 3.8 m dark (glass or board) (TMX7316010203-000227_pano_0000_001453); band at 4.3 m grey (render or shutter) (TMX7316010203-002865_pano_0013_000067); band at 3.4 m dark (glass or board) (TMX7316010203-002537_pano_0001_001930)",
+  "NL.IMBAG.Pand.0363100012158488": "foliage 50 % (recording_2025-07-31_12-19-21_00065); foliage 24 % (recording_2025-07-31_12-19-21_00064); band at 4.0 m dark (glass or board) (b_20241211_0838_Track41_Sphere_00238); band at 3.9 m dark (glass or board) (b_20241211_0838_Track41_Sphere_00239)",
+  "NL.IMBAG.Pand.0363100012160786": "band 1.75 m: a wall (recording_2025-06-20_10-43-25_00357); band at 3.9 m dark (glass or board) (recording_2025-06-20_10-43-25_00358); band at 3.9 m dark (glass or board) (recording_2025-06-20_10-43-25_00356); band at 3.3 m dark (glass or board) (recording_2025-06-20_10-43-25_00359)",
+  "NL.IMBAG.Pand.0363100012176974": "band at 3.6 m grey (render or shutter) (recording_2025-06-17_11-17-15_01184); foliage 14 % (recording_2025-06-17_11-17-15_01183); band at 4.4 m grey (render or shutter) (recording_2025-06-17_10-48-55_00825); band at 4.3 m grey (render or shutter) (recording_2025-06-17_10-48-55_00826)",
+  "NL.IMBAG.Pand.0363100012181191": "foliage 13 % (recording_2025-06-19_04-38-42_02617); band at 4.4 m grey (render or shutter) (recording_2025-06-19_04-38-42_02618); foliage 10 % (recording_2025-06-19_04-38-42_02616); foliage 8 % (recording_2025-06-19_04-38-42_02619)",
+  "NL.IMBAG.Pand.0363100012159031": "1 read(s) disagree or stand alone: #e3f6f4 recording_2025-07-30_09-59-09_01282; foliage 9 % (recording_2025-07-30_09-59-09_01283); foliage 9 % (recording_2025-07-30_09-59-09_01281); foliage 20 % (b_20241211_0838_Track07_Sphere_00129)",
+  "NL.IMBAG.Pand.0363100012175339": "band 2.40 m: a wall (TMX7316010203-001530_pano_0004_000108); band 2.40 m: a wall (TMX7316010203-001530_pano_0004_000109); band at 4.3 m dark (glass or board) (TMX7316010203-001530_pano_0004_000107); band at 4.3 m dark (glass or board) (TMX7316010203-001174_pano_0000_000308)",
+  "NL.IMBAG.Pand.0363100012160228": "foliage 9 % (recording_2025-07-15_09-44-59_02162); band at 3.3 m dark (glass or board) (recording_2025-07-15_09-44-59_01903); band at 3.4 m dark (glass or board) (recording_2025-07-15_09-44-59_01904); band at 4.2 m dark (glass or board) (recording_2025-07-15_09-44-59_01902)",
+  "NL.IMBAG.Pand.0363100012166876": "band 2.40 m: a wall (recording_2025-07-31_08-46-40_00244); band at 3.9 m dark (glass or board) (recording_2025-07-31_08-46-40_00243); band at 3.9 m dark (glass or board) (recording_2025-07-31_08-46-40_00242); band at 3.9 m dark (glass or board) (recording_2025-07-31_08-46-40_00245)",
+  "NL.IMBAG.Pand.0363100012167578": "band at 2.9 m grey (render or shutter) (recording_2025-06-16_03-46-32_00697); band at 2.8 m grey (render or shutter) (recording_2025-06-16_03-46-32_00696); band at 2.3 m grey (render or shutter) (recording_2025-06-16_03-46-32_00698); foliage 16 % (b_20241216_0911_Track30_Sphere_00082)",
+  "NL.IMBAG.Pand.0363100012178786": "band at 3.3 m grey (render or shutter) (recording_2025-06-19_03-28-47_02307); band at 2.8 m grey (render or shutter) (recording_2025-06-19_03-28-47_02308); foliage 40 % (b_20241203_1333_Track01_Sphere_00354); foliage 60 % (b_20241203_1333_Track01_Sphere_00353)",
+  "NL.IMBAG.Pand.0363100012160590": "band at 4.0 m grey (render or shutter) (TMX7316010203-002453_pano_0000_000326); band at 4.0 m grey (render or shutter) (TMX7316010203-002453_pano_0000_000327); band at 4.0 m grey (render or shutter) (TMX7316010203-002453_pano_0000_000325); band at 4.3 m dark (glass or board) (TMX7316010203-002403_pano_0000_000025)",
+  "NL.IMBAG.Pand.0363100012169576": "band at 4.1 m dark (glass or board) (recording_2025-06-16_03-46-32_01467); band at 4.1 m dark (glass or board) (recording_2025-06-16_03-46-32_01468); band at 4.1 m dark (glass or board) (recording_2025-06-16_03-46-32_01466); band at 4.1 m dark (glass or board) (recording_2025-06-16_03-46-32_01469)",
+  "NL.IMBAG.Pand.0363100012177482": "band at 3.2 m dark (glass or board) (recording_2025-06-16_04-42-37_01103); band at 2.3 m dark (glass or board) (recording_2025-06-16_04-42-37_01104); band 2.40 m: a wall (TMX7316010203-002865_pano_0022_000012); band 2.35 m: a wall (TMX7316010203-002865_pano_0022_000013)",
+  "NL.IMBAG.Pand.0363100012236725": "foliage 14 % (recording_2025-07-31_10-53-44_00941); foliage 13 % (recording_2025-07-31_08-46-40_00748); band at 4.2 m grey (render or shutter) (recording_2025-07-31_08-46-40_00747); band at 4.2 m grey (render or shutter) (recording_2025-07-31_08-46-40_00749)",
+  "NL.IMBAG.Pand.0363100012161033": "1 read(s) disagree or stand alone: #adcbd9 recording_2025-07-30_09-59-09_01310; band at 3.9 m grey (render or shutter) (recording_2025-07-30_09-59-09_01308); band at 3.8 m grey (render or shutter) (recording_2025-07-30_09-59-09_01309); foliage 37 % (b_20241211_0838_Track07_Sphere_00156)",
+  "NL.IMBAG.Pand.0363100012236107": "band at 3.8 m grey (render or shutter) (recording_2025-07-30_11-08-35_00677); band at 4.0 m dark (glass or board) (recording_2025-07-30_11-08-35_00658); band at 3.8 m grey (render or shutter) (recording_2025-07-30_11-08-35_00657); band at 4.2 m grey (render or shutter) (recording_2025-07-30_11-08-35_00676)",
+  "NL.IMBAG.Pand.0363100012163406": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012164079": "foliage 23 % (recording_2025-06-30_05-16-46_00244); foliage 23 % (recording_2025-06-30_05-16-46_00245); foliage 22 % (recording_2025-06-30_05-16-46_00243); foliage 35 % (recording_2025-07-31_10-03-10_00083)",
+  "NL.IMBAG.Pand.0363100012165674": "1 read(s) disagree or stand alone: #989896 recording_2025-09-29_09-14-27_01526; band at 4.4 m grey (render or shutter) (recording_2025-09-29_09-14-27_01525); band at 4.2 m dark (glass or board) (recording_2025-09-29_09-14-27_01524); band at 3.8 m unlettered (recording_2024-09-04_05-35-54_04807)",
+  "NL.IMBAG.Pand.0363100012164368": "foliage 13 % (recording_2025-09-29_09-14-27_01759); foliage 13 % (recording_2025-09-29_09-14-27_01760); foliage 12 % (recording_2024-09-04_05-35-54_04763); foliage 13 % (recording_2024-09-04_05-35-54_04762)",
+  "NL.IMBAG.Pand.0363100012182755": "foliage 17 % (recording_2025-06-19_03-28-47_02408); foliage 20 % (recording_2025-06-19_03-28-47_02409); foliage 55 % (b_20241203_1333_Track01_Sphere_00250); foliage 65 % (b_20241203_1333_Track01_Sphere_00251)",
+  "NL.IMBAG.Pand.0363100012236002": "foliage 24 % (recording_2025-07-31_06-59-14_01664); foliage 25 % (recording_2025-07-31_06-59-14_01665); foliage 11 % (recording_2025-07-31_07-49-05_00043); band at 3.3 m dark (glass or board) (recording_2025-07-31_07-49-05_00042)",
+  "NL.IMBAG.Pand.0363100012164390": "foliage 13 % (recording_2025-07-31_08-46-40_02021); foliage 11 % (recording_2025-07-31_08-46-40_01591); foliage 17 % (recording_2025-07-31_08-46-40_02022); foliage 10 % (recording_2025-07-31_08-46-40_01592)",
+  "w277234138": "band at 3.1 m grey (render or shutter) (recording_2025-07-15_12-19-22_00591); band at 3.6 m grey (render or shutter) (recording_2025-07-15_12-19-22_00590); band at 3.9 m grey (render or shutter) (recording_2025-07-15_09-44-59_02185); foliage 12 % (recording_2025-07-15_12-19-22_00592)",
+  "w278611017": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012165052": "1 read(s) disagree or stand alone: #8d5e46 b_20250120_0926_Track01_Sphere_00048; no uniform band (b_20250120_0926_Track01_Sphere_00051); foliage 20 % (b_20250120_0926_Track01_Sphere_00052); band 1.55 m: a wall (b_20250120_0926_Track01_Sphere_00049)",
+  "NL.IMBAG.Pand.0363100012168191": "band at 4.2 m grey (render or shutter) (recording_2025-06-19_03-28-47_01608); band at 4.2 m grey (render or shutter) (recording_2025-06-19_03-28-47_01607); foliage 26 % (b_20241211_0954_Track19_Sphere_00071); foliage 43 % (b_20241211_0954_Track19_Sphere_00072)",
+  "NL.IMBAG.Pand.0363100012165080": "1 read(s) disagree or stand alone: #37567a recording_2025-06-16_06-42-40_00638; foliage 14 % (recording_2025-06-16_06-42-40_00637); band at 3.9 m dark (glass or board) (recording_2025-06-16_06-42-40_00639); band at 4.1 m grey (render or shutter) (recording_2025-06-19_03-28-47_01532)",
+  "NL.IMBAG.Pand.0363100012165126": "foliage 13 % (recording_2025-06-30_05-16-46_01069); foliage 14 % (recording_2025-06-30_05-16-46_01070); foliage 25 % (b_20250120_0926_Track02_Sphere_00082); band at 4.1 m dark (glass or board) (TMX7316010203-001530_pano_0004_000130)",
+  "NL.IMBAG.Pand.0363100012167505": "band at 4.0 m grey (render or shutter) (recording_2025-06-30_05-16-46_01287); band at 4.0 m grey (render or shutter) (recording_2025-06-30_05-16-46_01288); foliage 35 % (b_20250120_0926_Track02_Sphere_00172); foliage 16 % (b_20250120_0926_Track02_Sphere_00171)",
+  "NL.IMBAG.Pand.0363100012169175": "band at 3.4 m dark (glass or board) (TMX7316010203-002045_pano_0001_002219); band 2.25 m: a wall (TMX7316010203-000227_pano_0000_002449); band at 4.3 m grey (render or shutter) (recording_2025-06-16_04-42-37_01108); foliage 12 % (TMX7316010203-002537_pano_0001_000738)",
+  "NL.IMBAG.Pand.0363100012171602": "band at 4.4 m dark (glass or board) (recording_2025-06-16_06-42-40_00664); band at 4.3 m dark (glass or board) (recording_2025-06-16_06-42-40_00663); band at 4.4 m dark (glass or board) (TMX7316010203-002542_pano_0000_002534); band 2.10 m: a wall (TMX7316010203-002860_pano_0000_000035)",
+  "NL.IMBAG.Pand.0363100012167572": "band at 4.2 m dark (glass or board) (TMX7316010203-002628_pano_0000_000324); band 2.40 m: a wall (TMX7316010203-002858_pano_0000_000152); band 2.25 m: a wall (TMX7316010203-002858_pano_0000_000153); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000323)",
+  "NL.IMBAG.Pand.0363100012180071": "foliage 15 % (b_20250131_0919_Track02_Sphere_00008); foliage 22 % (b_20250131_0919_Track03_Sphere_00023); band at 2.3 m dark (glass or board) (TMX7316010203-002865_pano_0002_000114); foliage 9 % (TMX7316010203-002865_pano_0002_000067)",
+  "NL.IMBAG.Pand.0363100012180167": "band 2.40 m: a wall (TMX7316010203-001530_pano_0004_000228); band 2.40 m: a wall (TMX7316010203-001530_pano_0004_000227); band at 3.0 m grey (render or shutter) (TMX7316010203-001530_pano_0004_000229); foliage 27 % (TMX7316010203-001530_pano_0004_000226)",
+  "NL.IMBAG.Pand.0363100012168059": "1 read(s) disagree or stand alone: #e5f1f1 recording_2025-06-19_03-28-47_01432; foliage 8 % (recording_2025-06-16_06-42-40_01724); foliage 28 % (recording_2025-06-16_06-42-40_01725); foliage 24 % (recording_2025-06-16_06-42-40_01723)",
+  "NL.IMBAG.Pand.0363100012168113": "foliage 57 % (b_20250120_0926_Track02_Sphere_00043); band 2.20 m: a wall (TMX7316010203-002858_pano_0000_000203); band 2.40 m: a wall (TMX7316010203-002858_pano_0000_000204); no uniform band (TMX7316010203-001659_pano_0000_000326)",
+  "NL.IMBAG.Pand.0363100012175342": "band at 4.4 m dark (glass or board) (recording_2025-06-30_05-16-46_01065); foliage 11 % (recording_2025-06-30_05-16-46_01064); foliage 28 % (b_20250120_0926_Track02_Sphere_00087); foliage 56 % (b_20250120_0926_Track02_Sphere_00088)",
+  "NL.IMBAG.Pand.0363100012168119": "1 read(s) disagree or stand alone: #785524 b_20250120_0926_Track02_Sphere_00038; foliage 21 % (b_20250120_0926_Track02_Sphere_00037); foliage 37 % (b_20250120_0926_Track02_Sphere_00036); foliage 26 % (b_20250120_0926_Track02_Sphere_00039)",
+  "NL.IMBAG.Pand.0363100012168198": "1 read(s) disagree or stand alone: #6591bb recording_2025-06-30_05-16-46_01024; foliage 44 % (b_20250120_0926_Track02_Sphere_00128); foliage 36 % (b_20250120_0926_Track02_Sphere_00129); band at 4.0 m dark (glass or board) (TMX7316010203-002628_pano_0000_000295)",
+  "NL.IMBAG.Pand.0363100012168261": "band 1.85 m: a wall (TMX7316010203-002628_pano_0000_000400); band at 3.6 m dark (glass or board) (TMX7316010203-002360_pano_0001_000018); foliage 11 % (TMX7316010203-002360_pano_0001_000017); band at 3.8 m dark (glass or board) (TMX7316010203-001659_pano_0000_000357)",
+  "NL.IMBAG.Pand.0363100012168201": "foliage 16 % (recording_2025-06-30_05-16-46_01018); foliage 11 % (recording_2025-06-30_05-16-46_01017); band at 3.8 m dark (glass or board) (TMX7316010203-002037_pano_0000_000628); foliage 14 % (TMX7316010203-001530_pano_0004_000075)",
+  "NL.IMBAG.Pand.0363100012169215": "band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000254); band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000252); band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000253); zone 78 % in the cut (TMX7316010203-001659_pano_0000_000350)",
+  "NL.IMBAG.Pand.0363100012169649": "2 read(s) disagree or stand alone: #7d8d90 recording_2025-07-14_05-25-22_01749, #a6c5cf recording_2025-07-14_05-25-22_01748; band at 3.4 m dark (glass or board) (recording_2025-07-14_05-25-22_01747); foliage 9 % (TMX7316010203-002619_pano_0024_000060)",
+  "NL.IMBAG.Pand.0363100012168475": "band at 2.3 m grey (render or shutter) (TMX7316010203-001975_pano_0000_001357); band at 3.4 m grey (render or shutter) (TMX7316010203-001975_pano_0000_001358); foliage 18 % (TMX7316010203-001975_pano_0000_001356); band 2.40 m: a wall (TMX7316010203-001975_pano_0000_001355)",
+  "NL.IMBAG.Pand.0363100012168482": "foliage 22 % (TMX7316010203-001975_pano_0000_001351); band 2.40 m: a wall (TMX7316010203-001975_pano_0000_001350); band 2.40 m: a wall (TMX7316010203-001975_pano_0000_001352); band 2.40 m: a wall (TMX7316010203-001975_pano_0000_001349)",
+  "NL.IMBAG.Pand.0363100012176255": "foliage 72 % (recording_2025-06-19_03-28-47_01538); foliage 42 % (b_20241211_0954_Track19_Sphere_00002); foliage 10 % (b_20241211_0954_Track19_Sphere_00001); foliage 94 % (TMX7316010203-002631_pano_0000_000173)",
+  "NL.IMBAG.Pand.0363100012178540": "foliage 9 % (recording_2025-06-30_05-16-46_01805); band 2.40 m: a wall (recording_2025-06-30_05-16-46_01806); foliage 14 % (recording_2025-06-30_05-16-46_01803); foliage 13 % (recording_2025-06-30_05-16-46_01804)",
+  "NL.IMBAG.Pand.0363100012168485": "foliage 29 % (recording_2025-06-19_03-28-47_01545); foliage 50 % (recording_2025-06-19_03-28-47_01544); band at 3.0 m dark (glass or board) (recording_2025-06-19_03-28-47_01543); foliage 32 % (recording_2025-06-19_03-28-47_01546)",
+  "NL.IMBAG.Pand.0363100012176254": "band at 4.4 m dark (glass or board) (recording_2025-06-16_06-42-40_00640); band at 4.4 m dark (glass or board) (recording_2025-06-16_06-42-40_00641); band at 4.0 m dark (glass or board) (recording_2025-06-16_06-42-40_00639); band at 4.4 m grey (render or shutter) (recording_2025-06-16_06-42-40_00642)",
+  "NL.IMBAG.Pand.0363100012168578": "foliage 27 % (recording_2025-06-16_04-42-37_01859); foliage 27 % (recording_2025-06-16_04-42-37_01860); foliage 24 % (recording_2025-06-16_04-42-37_01861); foliage 21 % (recording_2025-06-16_04-42-37_01857)",
+  "NL.IMBAG.Pand.0363100012176072": "1 read(s) disagree or stand alone: #683016 b_20241211_0954_Track17_Sphere_00073; foliage 10 % (b_20241211_0954_Track17_Sphere_00072); band at 4.1 m dark (glass or board) (TMX7316010203-002865_pano_0011_000144); band at 4.2 m dark (glass or board) (TMX7316010203-002542_pano_0000_002446)",
+  "NL.IMBAG.Pand.0363100012182903": "the wall above reads the same (recording_2025-06-19_03-28-47_03741); band at 3.8 m grey (render or shutter) (recording_2025-06-19_03-28-47_03742); band at 3.3 m grey (render or shutter) (recording_2025-06-19_03-28-47_04254); band at 3.3 m grey (render or shutter) (recording_2025-06-19_03-28-47_04253)",
+  "NL.IMBAG.Pand.0363100012168688": "foliage 10 % (recording_2025-07-14_05-25-22_02161); foliage 10 % (recording_2025-07-14_05-25-22_02160); foliage 11 % (recording_2025-07-14_05-25-22_02159); no uniform band (recording_2025-07-14_06-43-08_00022)",
+  "NL.IMBAG.Pand.0363100012174384": "the wall above reads the same (recording_2025-07-14_05-25-22_02110); the wall above reads the same (recording_2025-07-14_05-25-22_02109); band at 3.7 m grey (render or shutter) (recording_2025-07-14_05-25-22_02018); the wall above reads the same (recording_2025-07-14_05-25-22_02111)",
+  "w754856617": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0363100012169024": "2 read(s) disagree or stand alone: #a5907a recording_2025-06-16_04-42-37_01692, #b9c4c3 recording_2025-06-16_04-42-37_01694; the wall above reads the same (recording_2025-06-16_04-42-37_01691); foliage 8 % (recording_2025-06-16_04-42-37_01690)",
+  "NL.IMBAG.Pand.0363100012182666": "foliage 22 % (recording_2025-07-14_06-43-08_01411); foliage 53 % (recording_2025-07-14_06-43-08_01412); foliage 9 % (recording_2025-07-14_06-43-08_01410); foliage 9 % (recording_2025-07-14_06-43-08_01157)",
+  "NL.IMBAG.Pand.0363100012237240": "band at 3.5 m dark (glass or board) (recording_2025-07-14_07-34-51_01500); foliage 10 % (recording_2025-07-14_07-34-51_01900); band at 2.5 m grey (render or shutter) (recording_2025-07-14_07-34-51_01499); foliage 8 % (recording_2025-07-14_07-34-51_01501)",
+  "NL.IMBAG.Pand.0363100012253838": "foliage 28 % (b_20250120_0926_Track02_Sphere_00121); band 2.05 m: a wall (TMX7316010203-001659_pano_0000_000172); band at 4.2 m dark (glass or board) (TMX7316010203-001530_pano_0004_000090); band at 3.3 m dark (glass or board) (TMX7316010203-001530_pano_0004_000089)",
+  "NL.IMBAG.Pand.0363100012171667": "band at 4.4 m grey (render or shutter) (recording_2025-06-16_06-42-40_00660); band at 3.3 m dark (glass or board) (recording_2025-06-16_06-42-40_00661); band at 3.9 m dark (glass or board) (b_20241203_0939_Track01_Sphere_00870); band at 3.8 m dark (glass or board) (b_20241203_0939_Track01_Sphere_00869)",
+  "NL.IMBAG.Pand.0363100012175472": "band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000277); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000278); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000279); band at 4.2 m dark (glass or board) (TMX7316010203-002628_pano_0000_000276)",
+  "NL.IMBAG.Pand.0363100012176658": "band at 4.1 m grey (render or shutter) (recording_2025-06-16_04-42-37_01935); band at 2.3 m dark (glass or board) (recording_2025-06-16_04-42-37_01934); band at 3.9 m grey (render or shutter) (recording_2025-06-16_04-42-37_01933); band 2.00 m: a wall (recording_2025-06-16_04-42-37_01937)",
+  "NL.IMBAG.Pand.0363100012179282": "foliage 25 % (b_20250120_0926_Track02_Sphere_00020); foliage 32 % (b_20250120_0926_Track02_Sphere_00019); foliage 26 % (b_20250120_0926_Track02_Sphere_00018); foliage 26 % (b_20250120_0926_Track02_Sphere_00017)",
+  "NL.IMBAG.Pand.0363100012171964": "1 read(s) disagree or stand alone: #79929a recording_2025-07-03_03-29-47_02761; band at 3.2 m grey (render or shutter) (recording_2025-07-03_03-29-47_02763); band 1.50 m: a wall (TMX7316010203-001187_pano_0000_001036)",
+  "NL.IMBAG.Pand.0363100012174484": "band 2.00 m: a wall (recording_2025-07-14_05-25-22_01783); band 2.40 m: a wall (recording_2025-07-14_05-25-22_01782); band at 2.3 m grey (render or shutter) (recording_2025-07-14_05-25-22_01785); band 2.20 m: a wall (recording_2025-07-14_05-25-22_01784)",
+  "NL.IMBAG.Pand.0363100012179969": "foliage 53 % (b_20250120_0926_Track01_Sphere_00050); foliage 21 % (b_20250120_0926_Track01_Sphere_00049); foliage 22 % (b_20250120_0926_Track01_Sphere_00048); band at 4.3 m dark (glass or board) (TMX7316010203-002858_pano_0000_000259)",
+  "NL.IMBAG.Pand.0363100012180213": "foliage 15 % (recording_2025-06-16_06-42-40_02117); foliage 20 % (recording_2025-06-16_06-42-40_02254); foliage 28 % (recording_2025-06-16_06-42-40_02115); foliage 25 % (recording_2025-06-16_06-42-40_02253)",
+  "NL.IMBAG.Pand.0363100012174479": "foliage 43 % (recording_2025-07-14_05-25-22_01785); foliage 40 % (recording_2025-07-14_05-25-22_01786); no uniform band (recording_2025-07-14_05-25-22_01601); foliage 32 % (b_20241211_0954_Track13_Sphere_00056)",
+  "NL.IMBAG.Pand.0363100012175488": "no uniform band (recording_2025-06-30_05-16-46_01305); band at 4.2 m dark (glass or board) (recording_2025-06-30_05-16-46_01304); band at 4.2 m dark (glass or board) (recording_2025-06-30_05-16-46_01303); no uniform band (recording_2025-06-30_05-16-46_01307)",
+  "NL.IMBAG.Pand.0363100012179225": "band at 3.5 m grey (render or shutter) (recording_2025-06-16_06-42-40_01847); band at 3.8 m dark (glass or board) (recording_2025-07-03_03-29-47_02569); band at 3.5 m grey (render or shutter) (recording_2025-06-16_06-42-40_01846); band at 3.4 m dark (glass or board) (recording_2025-07-03_03-29-47_02568)",
+  "passage:NL.IMBAG.Pand.0394100000206753:3": "no footprint",
+  "NL.IMBAG.Pand.0363100012175027": "foliage 11 % (recording_2025-06-19_03-28-47_01526); band 2.40 m: a wall (TMX7316010203-001975_pano_0000_001365); foliage 11 % (TMX7316010203-001975_pano_0000_001364); band at 4.3 m grey (render or shutter) (TMX7316010203-002359_pano_0003_000045)",
+  "NL.IMBAG.Pand.0363100012179707": "band at 4.3 m unlettered (recording_2025-06-16_06-42-40_01871); band at 4.2 m unlettered (recording_2025-07-03_03-29-47_02544); band at 4.3 m unlettered (recording_2025-06-16_06-42-40_01870); band at 4.3 m unlettered (recording_2025-07-03_03-29-47_02545)",
+  "NL.IMBAG.Pand.0363100012180316": "band 2.30 m: a wall (recording_2025-06-16_06-42-40_02260); band 2.40 m: a wall (recording_2025-06-16_06-42-40_02259); band 2.30 m: a wall (recording_2025-06-16_06-42-40_02261); band 2.40 m: a wall (recording_2025-06-16_06-42-40_02258)",
+  "NL.IMBAG.Pand.0363100012175260": "1 read(s) disagree or stand alone: #9b8e61 TMX7316010203-000354_pano_0001_000264; foliage 62 % (TMX7316010203-000354_pano_0001_000262); band 2.40 m: a wall (TMX7316010203-000354_pano_0001_000261); foliage 16 % (TMX7316010203-000354_pano_0001_000263)",
+  "NL.IMBAG.Pand.0363100012179187": "1 read(s) disagree or stand alone: #977036 TMX7316060226-000019_pano_0000_003416; band 2.10 m: a wall (TMX7316010203-001659_pano_0000_000254); band 2.40 m: a wall (TMX7316010203-000720_pano_0000_000262); band at 3.6 m dark (glass or board) (TMX7316010203-000720_pano_0000_000261)",
+  "NL.IMBAG.Pand.0363100012179223": "foliage 11 % (b_20250120_0926_Track02_Sphere_00027); foliage 60 % (b_20250120_0926_Track02_Sphere_00028); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000394); band 2.40 m: a wall (TMX7316010203-002858_pano_0000_000220)",
+  "NL.IMBAG.Pand.0363100012175387": "1 read(s) disagree or stand alone: #a6c1cb recording_2025-06-16_06-42-40_02319; foliage 21 % (recording_2025-06-16_06-42-40_02415); foliage 9 % (recording_2025-06-16_06-42-40_02420); foliage 17 % (recording_2025-06-16_06-42-40_02421)",
+  "NL.IMBAG.Pand.0363100012175632": "band at 3.3 m grey (render or shutter) (recording_2025-06-30_05-16-46_01007); foliage 37 % (b_20250120_0926_Track02_Sphere_00144); foliage 16 % (TMX7316010203-001658_pano_0000_002756); foliage 11 % (TMX7316010203-001658_pano_0000_002755)",
+  "NL.IMBAG.Pand.0363100012175389": "band at 3.6 m dark (glass or board) (recording_2025-06-16_06-42-40_02325); foliage 36 % (b_20250120_0926_Track02_Sphere_00050); foliage 57 % (b_20250108_1349_Track19_Sphere_00182); foliage 26 % (b_20250120_0926_Track02_Sphere_00051)",
+  "NL.IMBAG.Pand.0363100012178238": "foliage 75 % (b_20250120_0926_Track01_Sphere_00034); foliage 39 % (b_20250120_0926_Track01_Sphere_00033); band at 4.4 m dark (glass or board) (TMX7316010203-002628_pano_0000_000453); band at 4.2 m dark (glass or board) (TMX7316010203-002628_pano_0000_000454)",
+  "NL.IMBAG.Pand.0363100012175487": "foliage 15 % (recording_2025-06-30_05-16-46_00998); band 2.40 m: a wall (TMX7316010203-001174_pano_0000_000234); band 2.40 m: a wall (TMX7316060226-000019_pano_0000_003612); band at 4.1 m grey (render or shutter) (TMX7316060226-000019_pano_0000_003613)",
+  "NL.IMBAG.Pand.0363100012181820": "foliage 25 % (recording_2025-06-17_08-04-10_03650); foliage 10 % (recording_2025-06-17_08-04-10_03651); foliage 24 % (recording_2025-06-17_08-04-10_03649); foliage 9 % (recording_2025-06-17_08-04-10_03652)",
+  "NL.IMBAG.Pand.0363100012175490": "2 read(s) disagree or stand alone: #959da3 recording_2025-06-30_05-16-46_01309, #c2dce1 recording_2025-06-30_05-16-46_01310; foliage 20 % (b_20250120_0926_Track03_Sphere_00007); foliage 38 % (b_20250120_0926_Track03_Sphere_00006)",
+  "NL.IMBAG.Pand.0363100012177962": "foliage 24 % (b_20250114_1026_Track08_Sphere_00070); foliage 8 % (b_20250114_1026_Track08_Sphere_00069); band at 3.8 m dark (glass or board) (TMX7316010203-002629_pano_0001_000310); band at 3.7 m dark (glass or board) (TMX7316010203-001174_pano_0000_001631)",
+  "NL.IMBAG.Pand.0363100012246040": "band at 2.3 m grey (render or shutter) (recording_2025-09-29_09-14-27_00525); band at 4.0 m dark (glass or board) (recording_2025-09-29_09-14-27_00523); band 1.55 m: a wall (recording_2025-09-29_09-14-27_00524); band at 2.3 m grey (render or shutter) (recording_2025-09-29_09-14-27_00532)",
+  "NL.IMBAG.Pand.0363100012175669": "band at 4.1 m grey (render or shutter) (recording_2025-06-30_05-16-46_01002); band at 3.9 m dark (glass or board) (TMX7316010203-001658_pano_0000_002750); band 2.40 m: a wall (TMX7316010203-001658_pano_0000_002751); band 2.40 m: a wall (TMX7316010203-001658_pano_0000_002752)",
+  "NL.IMBAG.Pand.0363100012177448": "band at 4.0 m dark (glass or board) (recording_2025-06-16_06-42-40_00666); band at 4.4 m dark (glass or board) (TMX7316010203-002860_pano_0000_000037); band at 4.1 m dark (glass or board) (TMX7316010203-002542_pano_0000_002532); band at 4.0 m dark (glass or board) (TMX7316010203-002542_pano_0000_002531)",
+  "NL.IMBAG.Pand.0363100012175715": "band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000301); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000302); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000300); band at 4.2 m grey (render or shutter) (TMX7316010203-002628_pano_0000_000303)",
+  "NL.IMBAG.Pand.0363100012175742": "foliage 67 % (b_20250120_0926_Track02_Sphere_00163); band at 4.2 m grey (render or shutter) (TMX7316010203-002628_pano_0000_000185); band at 4.0 m grey (render or shutter) (TMX7316060226-000019_pano_0000_003675); band at 4.0 m grey (render or shutter) (TMX7316060226-000019_pano_0000_003674)",
+  "NL.IMBAG.Pand.0363100012175813": "band 1.45 m: a wall (TMX7316010203-001174_pano_0000_000162); band 1.65 m: a wall (TMX7316010203-001174_pano_0000_000163); foliage 54 % (b_20250120_0926_Track02_Sphere_00203); foliage 8 % (b_20250109_1300_Track05_Sphere_00333)",
+  "NL.IMBAG.Pand.0363100012175885": "band at 4.2 m grey (render or shutter) (recording_2025-06-30_05-16-46_01032); band at 3.6 m grey (render or shutter) (recording_2025-06-30_05-16-46_01034); band 2.40 m: a wall (recording_2025-06-30_05-16-46_01033); foliage 83 % (b_20250120_0926_Track02_Sphere_00120)",
+  "w751235775": "foliage 15 % (recording_2025-07-03_03-29-47_02583); foliage 14 % (recording_2025-07-03_03-29-47_02582); band at 4.0 m grey (render or shutter) (recording_2025-06-16_06-42-40_01833); band at 4.3 m dark (glass or board) (recording_2025-06-16_06-42-40_01832)",
+  "NL.IMBAG.Pand.0363100012175890": "band at 4.2 m grey (render or shutter) (TMX7316010203-002628_pano_0000_000303); band 2.40 m: a wall (TMX7316010203-002628_pano_0000_000302); band at 2.3 m dark (glass or board) (TMX7316010203-002628_pano_0000_000304); band 2.40 m: a wall (TMX7316010203-002858_pano_0000_000126)",
+  "NL.IMBAG.Pand.0363100012179226": "band at 4.3 m dark (glass or board) (TMX7316010203-001659_pano_0000_000346); band at 4.3 m dark (glass or board) (TMX7316010203-001659_pano_0000_000345); band 2.20 m: a wall (TMX7316010203-000720_pano_0000_000257); band 1.55 m: a wall (TMX7316010203-000720_pano_0000_000256)",
+  "NL.IMBAG.Pand.0363100012178210": "band at 4.1 m dark (glass or board) (TMX7316010203-002791_pano_0001_000065); band at 3.8 m grey (render or shutter) (TMX7316010203-002031_pano_0001_001783); band at 3.8 m grey (render or shutter) (TMX7316010203-002031_pano_0001_001782); band at 3.9 m dark (glass or board) (TMX7316010203-001547_pano_0000_001249)",
+  "NL.IMBAG.Pand.0363100012178659": "no uniform band (TMX7316010203-002031_pano_0001_001774); band at 4.4 m dark (glass or board) (TMX7316010203-001547_pano_0000_001239); foliage 33 % (b_20250114_1026_Track15_Sphere_00019); band at 4.2 m grey (render or shutter) (TMX7316010203-002791_pano_0001_000073)",
+  "NL.IMBAG.Pand.0363100012178716": "1 read(s) disagree or stand alone: #8a8a85 TMX7315120208-000073_pano_0003_000278; band at 4.3 m grey (render or shutter) (TMX7316010203-002031_pano_0001_001776); band at 4.1 m dark (glass or board) (TMX7316010203-001051_pano_0002_001545); foliage 9 % (TMX7315120208-000073_pano_0003_000277)",
+  "NL.IMBAG.Pand.0363100012180170": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0363100012178611": "2 read(s) disagree or stand alone: #bfd9db recording_2025-06-19_03-28-47_02296, #8eaebb recording_2025-06-19_03-28-47_02297; foliage 72 % (recording_2025-06-19_03-28-47_02299); foliage 38 % (recording_2025-07-14_06-43-08_01385)",
+  "NL.IMBAG.Pand.0363100012235956": "band at 3.5 m grey (render or shutter) (recording_2025-07-31_06-59-14_01594); band at 3.7 m grey (render or shutter) (recording_2025-07-31_07-49-05_00113); band at 3.5 m grey (render or shutter) (recording_2025-07-31_07-49-05_00112); band 1.95 m: a wall (recording_2025-07-31_07-49-05_00114)",
+  "NL.IMBAG.Pand.0363100012236713": "foliage 14 % (recording_2025-09-26_12-26-58_00301); foliage 13 % (recording_2025-09-26_12-26-58_00302); foliage 13 % (recording_2025-09-26_12-26-58_00300); band at 3.8 m grey (render or shutter) (recording_2025-09-26_12-26-58_00303)",
+  "NL.IMBAG.Pand.0363100012179080": "foliage 9 % (recording_2025-06-16_03-46-32_01062); band at 3.8 m dark (glass or board) (recording_2025-06-16_03-46-32_01061); foliage 14 % (recording_2025-06-16_03-46-32_01064); foliage 11 % (recording_2025-06-16_03-46-32_01063)",
+  "NL.IMBAG.Pand.0363100012179639": "band at 2.8 m dark (glass or board) (recording_2025-07-03_03-29-47_02538); foliage 9 % (recording_2025-06-16_06-42-40_01877); foliage 11 % (recording_2025-06-16_06-42-40_01878); band at 2.3 m dark (glass or board) (recording_2025-06-16_06-42-40_01876)",
+  "NL.IMBAG.Pand.0363100012235895": "band at 3.6 m grey (render or shutter) (recording_2025-07-30_09-59-09_01295); the wall above reads the same (recording_2025-07-30_09-59-09_01294); foliage 9 % (b_20241211_0838_Track07_Sphere_00142); the wall above reads the same (b_20241211_0838_Track07_Sphere_00140)",
+  "w751128373": "foliage 46 % (recording_2025-07-03_03-29-47_02591); foliage 45 % (recording_2025-07-03_03-29-47_02592); foliage 39 % (recording_2025-07-03_03-29-47_02590); band 2.40 m: a wall (recording_2025-06-16_06-42-40_01824)",
+  "NL.IMBAG.Pand.0363100012236038": "band at 4.2 m grey (render or shutter) (recording_2025-07-30_09-59-09_01311); foliage 10 % (recording_2025-07-30_09-59-09_01309); band at 3.5 m dark (glass or board) (recording_2025-07-30_09-59-09_01310); foliage 43 % (b_20241211_0838_Track07_Sphere_00156)",
+  "NL.IMBAG.Pand.0363100012237282": "no uniform band (recording_2025-07-30_11-08-35_00316); no uniform band (recording_2025-07-30_11-08-35_00317); no uniform band (recording_2025-07-30_11-08-35_00315); no uniform band (recording_2025-07-30_11-08-35_00318)",
+  "NL.IMBAG.Pand.0363100012240428": "foliage 12 % (recording_2025-09-09_06-44-43_04430); foliage 10 % (recording_2025-09-09_06-44-43_04431); foliage 14 % (recording_2025-09-09_06-44-43_04429); zone 83 % in the cut (recording_2025-09-09_06-44-43_04432)",
+  "w1487606286": "band at 3.0 m grey (render or shutter) (recording_2025-06-17_09-10-34_00740); no uniform band (recording_2025-06-17_09-10-34_00741); foliage 24 % (b_20241211_1256_Track04_Sphere_00014); foliage 24 % (b_20241211_1256_Track04_Sphere_00015)",
+  "NL.IMBAG.Pand.0363100012246466": "no exposed wall within 6 m of the node",
+  "NL.IMBAG.Pand.0437100000000642": "no panorama faces the wall",
+  "NL.IMBAG.Pand.0437100000004416": "no panorama faces the wall"
+ }
+}

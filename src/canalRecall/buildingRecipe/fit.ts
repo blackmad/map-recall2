@@ -1396,6 +1396,33 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       const pierH = round((front.shopfront.fascia ? top - SHOP.fasciaM - SHOP.fasciaGapM : top) - plinth - 0.02);
       const blocks = [{id: 'shop-pier-left', leftM: at(zone[0], SHOP.pierM), bottomM: round(plinth), widthM: SHOP.pierM, heightM: pierH, depthM: 0.1, surface: 'shop' as const},
         {id: 'shop-pier-right', leftM: at(zone[1] - SHOP.pierM - 0.001, SHOP.pierM), bottomM: round(plinth), widthM: SHOP.pierM, heightM: pierH, depthM: 0.1, surface: 'shop' as const}];
+      // Note 029bcfd1 (Kinkerstraat 224, face kinker-206-242: Fat Phill's dark timber pui): a residential door painted the
+      // shopfront's colour stands in the same pui, so the pui closes round it: the strip from the party wall to the door
+      // and the head over the door's transom take the shop paint too, not brick (the photo's one continuous front; two
+      // modules of brick-edged narrow fronts before). A door in another colour, or none, draws as before.
+      const rd = front.shopfront.residentialDoor;
+      let puiHeadDepth = 0;
+      if (rd?.colour && front.shopfront.colour && rd.colour.toLowerCase() === front.shopfront.colour.toLowerCase() && layout.doorLeft !== null) {
+        // The head starts over the door's own openings (its leaf, and its transom light when one is drawn).
+        const doorTops = layout.openings.filter(o => o.id === 'door' || o.id === 'door-transom' || o.id.startsWith('door-reveal')).map(o => o.bottomM + o.heightM);
+        const d0 = layout.doorLeft, d1 = layout.doorLeft + layout.doorWidth, headZ = round((doorTops.length ? Math.max(...doorTops) : layout.groundBase + 2.2) + 0.04);
+        const [e0, e1] = rd.side === 'right' ? [d1, mw] : [0, d0], ew = Math.floor((e1 - e0) * 1000 - 1) / 1000;
+        const encl = [
+          ...(ew > 0.02 ? [{id: 'shop-pui-end', leftM: at(rd.side === 'right' ? mw - ew - 0.001 : e0, ew), bottomM: round(plinth), widthM: ew, heightM: pierH, depthM: 0.1, surface: 'shop' as const}] : []),
+          // The head over the glass across the module (the dark timber band the photo's neon sits on).
+          ...(round(plinth) + pierH - round(layout.shopGlass[1] + 0.02) > 0.05 ? [{id: 'shop-pui-head', leftM: at(0, Math.floor(mw * 1000 - 1) / 1000), bottomM: round(layout.shopGlass[1] + 0.02), widthM: Math.floor(mw * 1000 - 1) / 1000, heightM: round(round(plinth) + pierH - round(layout.shopGlass[1] + 0.02)), depthM: 0.08, surface: 'shop' as const}] : []),
+          ...(round(plinth) + pierH - headZ > 0.05 ? [{id: 'shop-pui-door-head', leftM: at(d0, round(d1 - d0)), bottomM: headZ, widthM: round(d1 - d0), heightM: round(round(plinth) + pierH - headZ), depthM: 0.1, surface: 'shop' as const}] : []),
+        ];
+        elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...encl]);
+        puiHeadDepth = 0.08;
+        // The shop entrance stops at its door head while the glass beside it runs higher: a transom panel in the pui's
+        // paint closes the wall over it to the glass head (brick showed there).
+        const sd = layout.openings.find(o => o.id === 'shop-door');
+        if (sd && layout.shopGlass[1] - (sd.bottomM + sd.heightM) > 0.1) {
+          const z0 = round(sd.bottomM + sd.heightM + 0.02), w = round(sd.widthM);
+          blocks.push({id: 'shop-door-head', leftM: at(sd.leftM, w), bottomM: z0, widthM: w, heightM: round(layout.shopGlass[1] - z0), depthM: 0.06, surface: 'shop' as const});
+        }
+      }
       elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...blocks]);
       elevation.bands.value.push({id: 'shop-riser', leftM: at(zone[0], zw), bottomM: round(plinth), widthM: zw, heightM: round(Math.max(0.05, layout.shopGlass[0] - plinth - 0.01)), depthM: 0.05, surface: 'shop'});
       if (layout.shopStoreys === 2) elevation.bands.value.push({id: 'shop-mezzanine', leftM: at(zone[0], zw), bottomM: round(floor - 0.12), widthM: zw, heightM: 0.24, depthM: 0.06, surface: 'shop'});
@@ -1409,7 +1436,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         if (mount === 'fascia' && fasciaRect) signBand = {...fasciaRect, mount, sign};
         else if (mount === 'wall') {
           const l = zone[0] + SHOP.pierM + 0.05, w = round(zone[1] - zone[0] - 2 * SHOP.pierM - 0.1);
-          signBand = {mount, sign, leftM: round(l), widthM: w, bottomM: round(glassTop + 0.06), heightM: round(top - glassTop - 0.14), depthM: 0.03, frontLeftM: at(l, w), mirrored};
+          signBand = {mount, sign, leftM: round(l), widthM: w, bottomM: round(glassTop + 0.06), heightM: round(top - glassTop - 0.14), depthM: round(0.03 + puiHeadDepth), frontLeftM: at(l, w), mirrored};
         } else if (mount === 'glazing' && layout.shopSpans.length) {
           // On the glass: lettering across the head of the widest pane, standing just proud of the shop frames.
           const [a, b] = layout.shopSpans.reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p)), w = round(b - a - 0.16);

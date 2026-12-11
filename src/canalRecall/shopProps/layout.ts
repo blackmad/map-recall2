@@ -3,6 +3,7 @@
 // seeded by the pand and the bay index, so no two windows repeat and the world compile stays stable.
 import { hash01, Mesh, posed, type PropTri } from './kit.js';
 import { queerFlagsOn, shop3dInteriorsOn, shopPassOn } from './flags.js';
+import { nearRoomsOn } from '../nearRooms.js';
 import { K } from './kit.js';
 import { bakfiets, bakeryVitrine, barberStation, bistroBooth, bookcase, cafeTable, cheeseRack, donerSpit, duckDisplay, fastFoodKiosks, feboAutomatiek, garmentRack, gondolaAisle, hardwareRack, hemaVitrine, pharmacyCross, pizzaOven, plantFull, ritualsSanctuary, stylingStation, bikeHex, bikeRack, BLOOMS, bucketTier, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PRODUCE, rail, shelfUnit, washBasin, wokBar, type Produce } from './props.js';
 
@@ -178,7 +179,9 @@ export const SHOP_PROPS_PASS: Readonly<Record<string, ShopPropsSpec>> = {
 export const shopPropsFor = (template: string): ShopPropsSpec | undefined =>
   (shopPassOn() ? SHOP_PROPS_PASS[template] : undefined)
   ?? SHOP_PROPS[template]
-  ?? (shop3dInteriorsOn() ? SHOP_PROPS_3D[template] : undefined)
+  // Lane shop-interiors-20261211: under the near-room tier (nearRooms.ts, default) the rooms chunk draws the room, so the
+  // Storefronts 2.0 relief props are not drawn in every detailed walls chunk (+744k resident vertices at Kalverstraat).
+  ?? (shop3dInteriorsOn() && !nearRoomsOn() ? SHOP_PROPS_3D[template] : undefined)
   ?? (template === 'queerBar' && queerFlagsOn() ? QUEER_BAR_PROPS : undefined);
 
 /** Lane shop-interiors-20261211 (`?queerFlags=1`; David 12-11, 14c72c27: "rainbow flags hanging outside explicit queer

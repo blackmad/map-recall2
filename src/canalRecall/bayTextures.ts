@@ -55,10 +55,22 @@ export interface BayVariant {
   mullionShare?: number;
   /** The entrance: `portiek-pair` two leaves under one transom in a white frame (buurt kit, Plan Zuid portiek). */
   door?: 'portiek-pair';
+  /** Lane C (`?c19Windows=1`, look/c19Windows.ts): the frame's width in canvas px (1 px = 1 cm), in place of the trim
+   *  density's 5 / 9 / 13. Absent: as before. */
+  frameCm?: number;
+  /** Lane C: the head drawn over the opening (`c19Head`) with a thin stone sill under it, in place of the lintel slab:
+   *  a segmental brick relieving arch, a white stone segmental head, a flat brick soldier course or a flat stone lintel. */
+  head?: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat';
+  /** Lane C: a keystone at the crown of a stone arch head. */
+  keystone?: boolean;
+  /** Lane C pass 2 (`?modernWindows=1`, look/modernWindows.ts): the frame's colour in place of the tone's literal. */
+  frameHex?: string;
+  /** Lane C pass 2: a light sill board under the window (post-1945 fronts). Absent: no sill, as before. */
+  sill?: 'board';
 }
 
 export const variantKey = (v: BayVariant, look: Look) =>
-  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}`;
+  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}`;
 
 /** Building-level choices, derived from a seed so every wall of a building agrees. */
 export function buildingStyle(seed: string, archetype: Archetype): Omit<BayVariant, 'kind'> & { shop: boolean } {
@@ -149,6 +161,48 @@ function segmentalPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
   ctx.lineTo(x + w, y + h); ctx.closePath();
 }
 
+/**
+ * Lane C head geometry (canvas px, or shares of the window's width): a segmental arch springs at the window's top
+ * corners, `archOver` of its ring past each jamb, rises `archRise` of the width at the intrados, ring `archRing` deep;
+ * flat heads stand `flatH` px over the opening and `flatOver` px past each jamb; the sill is `sillH` px under it.
+ */
+export const C19_HEAD = { archRise: 0.12, archRing: 0.11, archOver: 0.5, brickFlatH: 16, brickFlatOver: 6, stoneFlatH: 18, stoneFlatOver: 8, sillH: 6, sillOver: 5, keyW: 0.09 } as const;
+function c19Head(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant): void {
+  const { ctx } = p, H = C19_HEAD, cx = x + w / 2;
+  const rise = w * H.archRise, t = w * H.archRing, o = t * H.archOver;
+  const ring = () => {
+    ctx.beginPath(); ctx.moveTo(x - o, y); ctx.quadraticCurveTo(cx, 2 * (y - rise - t) - y, x + w + o, y);
+    ctx.lineTo(x + w, y); ctx.quadraticCurveTo(cx, 2 * (y - rise) - y, x, y); ctx.closePath();
+  };
+  // A point on the outer (k = 1) or inner (k = 0) curve at parameter u (quadratic Bezier, endpoints on the springing line).
+  const at = (u: number, k: number): [number, number] => {
+    const x0 = k ? x - o : x, x1 = k ? x + w + o : x + w, cy = 2 * (y - rise - k * t) - y;
+    return [(1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1, (1 - u) * (1 - u) * y + 2 * u * (1 - u) * cy + u * u * y];
+  };
+  if (v.head === 'brick-arch') {
+    // A darker soldier ring in the wall's own brick (the mask keeps it wall, so it takes the wall's tint), with joints.
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(40,24,16,0.55)'; ring(); ctx.fill();
+      ctx.strokeStyle = 'rgba(235,223,205,0.30)'; ctx.lineWidth = 1.5;
+      const n = Math.max(6, Math.round(w / 11));
+      for (let k = 1; k < n; k++) { const [ax, ay] = at(k / n, 0), [bx, by] = at(k / n, 1); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
+    });
+  } else if (v.head === 'stone-arch') {
+    p.fill('ink', '#e9e4d8'); ring(); ctx.fill();
+    if (v.keystone) { const kw = w * H.keyW; p.fill('ink', '#f1ede4'); ctx.fillRect(cx - kw / 2, y - rise - t - 4, kw, t + 6); }
+  } else if (v.head === 'brick-flat') {
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(40,24,16,0.50)'; ctx.fillRect(x - H.brickFlatOver, y - H.brickFlatH, w + 2 * H.brickFlatOver, H.brickFlatH);
+      ctx.fillStyle = 'rgba(235,223,205,0.20)'; for (let bx = x - H.brickFlatOver + 8; bx < x + w + H.brickFlatOver; bx += 8) ctx.fillRect(bx, y - H.brickFlatH, 1.5, H.brickFlatH);
+    });
+  } else if (v.head === 'stone-flat') {
+    p.fill('ink', '#e9e4d8'); ctx.fillRect(x - H.stoneFlatOver, y - H.stoneFlatH, w + 2 * H.stoneFlatOver, H.stoneFlatH);
+  }
+  // A thin stone sill and its shadow.
+  p.fill('ink', '#ddd6c6'); ctx.fillRect(x - H.sillOver, y + h + 1, w + 2 * H.sillOver, H.sillH);
+  p.shade(() => { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x - H.sillOver, y + h + 1 + H.sillH, w + 2 * H.sillOver, 3); });
+}
+
 function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
@@ -167,6 +221,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   else ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
   const restrained = v.trimDensity === 'restrained';
   const stone = '#cfc8b8';
+  if (v.head) c19Head(p, x, y, w, h, v);
   if (v.lintel !== 'none' && v.family !== 'punched' && v.archetype !== 'modern') {
     p.fill('ink', stone);
     if (v.lintel === 'arch' || (v.lintel === undefined && shape === 'arch')) { ctx.beginPath(); ctx.ellipse(x + w / 2, y + 2, w / 2 + (restrained ? 5 : 12), restrained ? 12 : 30, 0, Math.PI, 0); ctx.fill(); }
@@ -187,13 +242,15 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (shape === 'segmental') { segmentalPath(ctx,x-11,y-11,w+22,h+22,headRise+3); ctx.fill(); }
     else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
   }
-  const frameColour = v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2';
+  const frameColour = v.frameHex ?? (v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2');
+  // Lane C pass 2: a light sill board under the opening, its shadow on the wall below.
+  if (v.sill === 'board') { p.fill('ink', '#dcd8cf'); ctx.fillRect(x - 6, y + h, w + 12, 7); p.shade(() => { ctx.fillStyle = 'rgba(30,22,16,0.35)'; ctx.fillRect(x - 6, y + h + 7, w + 12, 4); }); }
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
   if (shape === 'segmental') segmentalPath(ctx,x,y,w,h,headRise);
   else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); }
   else if (shape === 'round') { p.rr(x, y, w, h, Math.min(w / 2, 28)); } else p.rr(x, y, w, h, topR);
   ctx.fill();
-  const m = restrained ? 5 : v.paleAccents ? 13 : 9;
+  const m = v.frameCm ?? (restrained ? 5 : v.paleAccents ? 13 : 9);
   p.shade(() => {
     const g = ctx.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, GLASS_STOPS[0]); g.addColorStop(0.55, GLASS_STOPS[1]); g.addColorStop(1, GLASS_STOPS[2]);
@@ -230,7 +287,7 @@ export function canalGroundGeometry(v: Pick<BayVariant, 'windows' | 'groundAssem
 
 /** Shared modern/quiet entry layout; keep it clear of the adjacent window. */
 export function bayDoorGeometry(v: BayVariant) {
-  const quiet = v.trimDensity === 'restrained';
+  const quiet = v.trimDensity === 'restrained' && !v.head; // lane C: a c19 head preset keeps the full door
   if (v.door === 'portiek-pair') return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
   if(v.groundAssembly) { const row = canalGroundGeometry(v); return {x:BAY_PX*(row.doorAxis-row.width/2),width:BAY_PX*row.width,height:GROUND_PX*(row.head-row.sill),bottom:GROUND_PX*row.sill,fanlight:false}; }
   if(v.entranceAssembly === 'raised-plain')return {x:BAY_PX*.71,width:BAY_PX*.18,height:222,bottom:70,fanlight:false};
@@ -239,11 +296,11 @@ export function bayDoorGeometry(v: BayVariant) {
   return { x: BAY_PX * .14, width: quiet ? 98 : 118, height: quiet ? 214 : 226, bottom: 24, fanlight: !quiet };
 }
 export function bayDoorWindowGeometry(v: BayVariant, look: Look = 'photo') {
-  const quiet = v.trimDensity === 'restrained';
+  const quiet = v.trimDensity === 'restrained' && !v.head; // lane C: a c19 head preset keeps the full door
   if(v.groundAssembly) { const row=canalGroundGeometry(v); return {axis:row.axes[0],width:BAY_PX*row.width,y:GROUND_PX*(1-row.head),height:GROUND_PX*(row.head-row.sill)}; }
   if(v.entranceAssembly === 'raised-plain')return {axis:.335,width:BAY_PX*.205,y:78,height:166};
   if(v.entranceAssembly === 'raised-pilaster')return {axis:.68,width:BAY_PX*.205,y:78,height:166};
-  if (quiet) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
+  if (quiet || v.head) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
   const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
   return { axis: .64, ...g };
 }
@@ -682,7 +739,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       const d=bayDoorGeometry(v);
       for(let i=0;i<3;i++)ctx.fillRect(d.x-10,h-17*(i+1),d.width+20,3);
     } else if (v.kind === 'groundDoor') {
-      if (v.trimDensity === 'restrained') quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
+      if (v.trimDensity === 'restrained' && !v.head) quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
       const g = bayDoorWindowGeometry(v, p.look);
       windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
     }
@@ -698,7 +755,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
     } else layoutWindows(p, v, w, y, wh);
     if (v.archetype === 'c19') {
       // White stucco string course at the floor line and a sill band: the 19th-century street's horizontal lines.
-      p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' ? 4 : 12); if (v.trimDensity !== 'restrained') ctx.fillRect(0, y + wh + 4, w, 7);
+      p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12); if (v.trimDensity !== 'restrained' || v.head) ctx.fillRect(0, y + wh + 4, w, 7);
     } else if (v.archetype === 'canal' && v.kind !== 'attic' && !v.openingGroup) {
       // A pale cornice line under each canal-house floor, the white trim the streets show.
       p.fill('ink', p.stone); ctx.fillRect(0, h - 7, w, 7);

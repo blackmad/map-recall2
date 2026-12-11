@@ -253,8 +253,11 @@ test('hosting regressions: Kinkerstraat bike shops on their street fronts, the B
     5198582619: { pand: '0363100012239989', front: 'nearest' },
     // Round 5: Keurslagerij Pouw on the 15 m white shopfront next door (SPILL), not the 23 m2 unit its node falls in.
     10829630288: { pand: '0363100012165106', front: 'street' },
+    // Lane shops-onesource (David 2026-12-11): FEBO Leidsestraat 94 on its Leidsestraat wall. The build read only the
+    // first part of each routing way, so the Leidsestraat's shopping stretch was no street and the front went `nearest`.
+    2138577015: { pand: '0363100012169543', front: 'street' },
   };
-  assert.equal(fx.cases.length, 4);
+  assert.equal(fx.cases.length, 5);
   for (const c of fx.cases) {
     const cands = c.candidates.map((k: { id: string; ring: [number, number][] }) => ({ id: k.id, ring: k.ring }));
     const read = (key: 'street' | 'open') => (cand: { id: string; ring: [number, number][] }, e: ReturnType<typeof ringEdges>[number]) => {

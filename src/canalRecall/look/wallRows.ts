@@ -7,12 +7,27 @@
  * BAG outlines of a terrace share their party walls (identical or near-identical edges); OSM-only outlines and
  * redrawn pands drift by a few decimetres, hence the gap tolerance and the overlap length.
  */
-export type RowBuilding = { id: string; ring: readonly (readonly [number, number])[]; year: number | null };
+export type RowBuilding = { id: string; ring: readonly (readonly [number, number])[]; year: number | null; /** Wall height (the tiles' `height`); with `eavesBreakM` set, a step larger than that breaks the row. */ heightM?: number };
 
 /** Two walls are one party wall when parallel within maxAngleDeg, at most maxGapM apart and overlapping minOverlapM. */
 export const PARTY_WALL = { maxGapM: 0.6, minOverlapM: 2, maxAngleDeg: 10 } as const;
 /** BAG years of two neighbours in one row differ by at most this. */
 export const ROW_YEAR_GAP = 3;
+/**
+ * Runs (lane wall-runs-20261211): neighbours whose walls differ in height by more than this are two building campaigns,
+ * as street ensembles split them (streetEnsembles.ts DEFAULT_ENSEMBLE_OPTIONS.heightToleranceM).
+ */
+export const RUN_EAVES_BREAK_M = 1.6;
+export type WallRowOptions = {
+  /** Break a row where two neighbours' heights differ by more than this (m); absent: no height rule (the old rows). */
+  eavesBreakM?: number;
+  /** Building id -> design-unit segment seed (Ordekaart): a segment's members form one run, whatever their party walls
+   *  and years say, and leave the party-wall rows they would have joined. Absent: no segments (the old rows). */
+  segments?: ReadonlyMap<string, string>;
+  /** 'override' (default): a segment is its own run and cuts its members out of their party-wall rows. 'join': a
+   *  segment's members are joined to each other on top of the party-wall rows (a segment never splits a row). */
+  segmentMode?: 'override' | 'join';
+};
 
 const KY = 110_540, kxAt = (lat: number) => 111_320 * Math.cos((lat * Math.PI) / 180);
 
@@ -59,14 +74,36 @@ export function partyWallPairs(buildings: readonly RowBuilding[], refLat = 52.37
  * Rows: connected components of the party-wall graph whose edges join buildings with known years at most `yearGap`
  * apart. Returns building id -> row seed (the component's smallest id) for components of two or more.
  */
-export function wallRows(buildings: readonly RowBuilding[], pairs: readonly (readonly [number, number])[], yearGap = ROW_YEAR_GAP): Map<string, string> {
+export function wallRows(buildings: readonly RowBuilding[], pairs: readonly (readonly [number, number])[], yearGap = ROW_YEAR_GAP, opts: WallRowOptions = {}): Map<string, string> {
   const parent = buildings.map((_, i) => i);
   const find = (i: number): number => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const eaves = opts.eavesBreakM;
+  // Only segments with two or more members among `buildings` take part; a lone member stays free to join a row.
+  let seg: Map<string, string> | null = null;
+  if (opts.segments) {
+    const count = new Map<string, number>();
+    for (const b of buildings) { const s = opts.segments.get(b.id); if (s) count.set(s, (count.get(s) ?? 0) + 1); }
+    seg = new Map();
+    for (const b of buildings) { const s = opts.segments.get(b.id); if (s && count.get(s)! >= 2) seg.set(b.id, s); }
+  }
+  const join = opts.segmentMode === 'join';
   for (const [i, j] of pairs) {
+    if (seg && !join && (seg.has(buildings[i].id) || seg.has(buildings[j].id))) continue;
     const a = buildings[i].year, b = buildings[j].year;
     if (a === null || b === null || Math.abs(a - b) > yearGap) continue;
+    const ha = buildings[i].heightM, hb = buildings[j].heightM;
+    if (eaves !== undefined && ha !== undefined && hb !== undefined && Number.isFinite(ha) && Number.isFinite(hb) && Math.abs(ha - hb) > eaves) continue;
     const ri = find(i), rj = find(j);
     if (ri !== rj) parent[ri] = rj;
+  }
+  if (seg && join) {
+    const first = new Map<string, number>();
+    buildings.forEach((b, i) => {
+      const s = seg!.get(b.id);
+      if (!s) return;
+      const k = first.get(s);
+      if (k === undefined) first.set(s, i); else { const ri = find(i), rk = find(k); if (ri !== rk) parent[ri] = rk; }
+    });
   }
   const members = new Map<number, string[]>();
   buildings.forEach((b, i) => { const r = find(i); const m = members.get(r); if (m) m.push(b.id); else members.set(r, [b.id]); });
@@ -76,6 +113,7 @@ export function wallRows(buildings: readonly RowBuilding[], pairs: readonly (rea
     const seed = ids.reduce((a, b) => (b < a ? b : a));
     for (const id of ids) out.set(id, seed);
   }
+  if (seg && !join) for (const [id, s] of seg) out.set(id, s);
   return out;
 }
 
@@ -95,5 +133,14 @@ export function decodeWallRows(buildings: Record<string, unknown>, rows: unknown
     if (!Array.isArray(row) || typeof row[0] !== 'string') continue;
     for (let i = 1; i < row.length; i++) { const k = keys[row[i]]; if (typeof k === 'string') out.set(k, row[0]); }
   }
+  return out;
+}
+
+/** A facts tile's `runWalls` ({row seed: `#rrggbb[:family index]`}, build-wall-rows.ts, wallFamilies.ts runEvidence) as a
+ *  map; empty when absent. */
+export function decodeWallRunHexes(runWalls: unknown): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!runWalls || typeof runWalls !== 'object' || Array.isArray(runWalls)) return out;
+  for (const [k, v] of Object.entries(runWalls as Record<string, unknown>)) if (typeof v === 'string' && /^#[0-9a-f]{6}(?::\d)?$/i.test(v)) out.set(k, v);
   return out;
 }
