@@ -70,9 +70,12 @@ test('chunks: walls carry the pane as `<id>:pane`, rooms only the room, shells n
 }));
 
 test('shop3dInteriors off: no rooms chunk content and no pane range (byte-identical walls)', () => {
-  const walls = buildChunk([shop], origin, 'walls', streets), rooms = buildChunk([shop], origin, 'rooms', streets);
-  assert.ok(!walls.ranges.some(r => r.id.endsWith(PANE_SUFFIX)));
-  assert.equal(rooms.vertexCount, 0);
+  g.__canalRecallShop3dInteriors = false;
+  try {
+    const walls = buildChunk([shop], origin, 'walls', streets), rooms = buildChunk([shop], origin, 'rooms', streets);
+    assert.ok(!walls.ranges.some(r => r.id.endsWith(PANE_SUFFIX)));
+    assert.equal(rooms.vertexCount, 0);
+  } finally { delete g.__canalRecallShop3dInteriors; }
 });
 
 test('the layer groups the shops of detailed tiles near the rider into rooms chunks, and none without the flag', async () => {
@@ -106,8 +109,8 @@ test('a ground-floor front (the cut storey) tiers its shop openings the same way
   const gf = hostGroundFloor({ runM: 12, groundM: 3.8, seed: 'hema' })!;
   const E = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 } as never;
   const draw = (extra: object) => groundFloorFrontTris({ template: 'hema', seed: 's', word: 'HEMA', hostLook: true, ...extra } as never, gf, E, 0, 12, 0, 3.8);
-  const plain = draw({});
-  assert.deepEqual(draw({ gfRooms: true }), plain, 'gfRooms without shop3dInteriors is byte-identical');
+  g.__canalRecallShop3dInteriors = false;
+  try { assert.deepEqual(draw({ gfRooms: true }), draw({}), 'gfRooms without shop3dInteriors is byte-identical'); } finally { delete g.__canalRecallShop3dInteriors; }
   with3d(() => {
     const inPlace = draw({ gfRooms: true }), walls = draw({ gfRooms: true, roomTier: 'walls' }), rooms = draw({ gfRooms: true, roomTier: 'rooms' });
     assert.ok(inPlace.filter(t => t.tag === 'room').length > 100);

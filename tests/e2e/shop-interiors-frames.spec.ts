@@ -48,7 +48,7 @@ async function perf(page: Page): Promise<Record<string, unknown>> {
     if (tb?.chunks) for (const [key, e] of tb.chunks) if (String(key).startsWith('rooms:') && e?.mesh) { roomChunks++; roomTris += (e.mesh.geometry.index?.count ?? 0) / 3; }
     return { frames: times.length, p50: +times[Math.floor(times.length / 2)].toFixed(1), p95: +times[Math.floor(times.length * 0.95)].toFixed(1),
       calls: r?.frames?.draws?.p50 ?? null, triangles: r?.frames?.triangles?.p50 ?? null, gpuMB: r?.resident?.totalMB ?? null, bufferMB: r?.resident?.bufferMB ?? null,
-      byOwner: r?.byOwner?.slice(0, 6) ?? null, roomChunks, roomTris,
+      byOwner: r?.byOwner?.slice(0, 6) ?? null, roomChunks, roomTris, chunkVerts: tb?.chunks ? Object.fromEntries([...tb.chunks].map(([k, e]: [string, { info?: { vertexCount?: number } }]) => [k, e?.info?.vertexCount ?? 0])) : null,
       buildingVertices: st?.vertices ?? null, buildingChunks: st?.chunks ?? null, buildingGeometryMB: st?.geometryMB != null ? +st.geometryMB.toFixed(1) : null };
   });
 }
