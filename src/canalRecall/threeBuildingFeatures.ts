@@ -29,7 +29,7 @@ import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDr
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { paletteFor } from './bayTextures.js';
-import { C19_CORRECTED } from './look/c19Windows.js';
+import { statedWindowsOfProps, C19_CORRECTED } from './look/c19Windows.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
 import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, hexToRgb, roofTone, type BuildingLook } from './look/palette.js';
@@ -302,7 +302,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
     design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
     // Lane C: kit walls, hand-modelled fronts, the large tier and HouseSpec pands keep their draw under ?c19Windows / ?brickTone.
-    !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec));
+    !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec),
+    // Lane C pass 4c: what the HouseSpec front states about its windows (houseSpec/decorate.ts stamps it only with the flags on).
+    rowLook || design ? null : statedWindowsOfProps(p));
   archetype = bay.archetype; profileWall = bay.profileWall; spandrelAccent = bay.modern?.accent; postwar = bay.postwar;
   // Design units: every unpainted member draws its segment's mid-range brick from the measured pool (one per segment,
   // never the darkest tones; measuredWallPool.ts segmentPoolDraw), whatever its own profile or period wall said.

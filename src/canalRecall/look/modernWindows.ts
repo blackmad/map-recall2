@@ -17,36 +17,40 @@ import READINGS from './modern-frame-readings.json' with { type: 'json' };
 type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
 type FlagGlobals = { __canalRecallModernWindows?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
-/** `?modernWindows=1` (globalThis `__canalRecallModernWindows`, env MODERN_WINDOWS=1). Default off. */
+/** Pass 4 (2026-12-11): on by default; `?modernWindows=0` (global `__canalRecallModernWindows = false`, env
+ *  MODERN_WINDOWS=0) restores the earlier draw exactly. Order: the page query, the global, the env, the default. */
+export const MODERN_WINDOWS_DEFAULT: boolean = true;
 export function modernWindowsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals;
-    if (search === undefined && typeof g.__canalRecallModernWindows === 'boolean') return g.__canalRecallModernWindows;
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get('modernWindows'); if (v !== null) return v === '1'; }
-    return g.process?.env?.MODERN_WINDOWS === '1';
-  } catch { return false; }
+    if (q) { const v = new URLSearchParams(q).get('modernWindows'); if (v !== null && v !== '') return v !== '0'; }
+    if (search === undefined && typeof g.__canalRecallModernWindows === 'boolean') return g.__canalRecallModernWindows;
+    const e = search === undefined ? g.process?.env?.MODERN_WINDOWS : undefined;
+    return e === undefined || e === '' ? MODERN_WINDOWS_DEFAULT : e !== '0';
+  } catch { return MODERN_WINDOWS_DEFAULT; }
 }
 
 /** The photographed dark frame: the 1981 Dapperbuurt renewal block's grey-blue (pass2/panos/p1981-dapper). */
 export const MODERN_DARK_FRAME = '#56626c';
 const BASE = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'punched', openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: 'restrained', lintel: 'none', frameCm: 11, sill: 'board' } as const satisfies Preset;
 /*
- * Pass 3 (2026-12-11, the round-2 judge: Slotermeer's windows too small and too evenly punched; David's Lennep note
- * be48c8da: the ground floor repeats the upper window where the photo has a wide window in many lights). The brick
- * presets glaze as the photographed pair, a wide fixed light under a toplight beside a narrow casement (bayTextures
- * pairLayout: the same glass split 0.62 : 0.38, so the wide light is 1.24 x today's window); every preset's ground cell
- * is one wide window, 0.8 of the bay, in four lights (groundWide). The occupancy stays the read 0.52.
+ * Pass 3 (2026-12-11; David's Lennep note be48c8da) painted one wide ground window in four lights (groundWide) and a
+ * wide-plus-narrow upper pair (pairLayout). Both left the shared cells in pass 4b/4c: they changed opening counts on
+ * buildings that did not state them (Specsavers 0363100012078442, three windows a storey to two; a large modern kit,
+ * four ground windows to two), on one block's evidence. These flags change no opening count; the painter keeps both
+ * layouts (bayTextures pairLayout / groundWideOf), unused until a generic-only cell has a layer (the procedural array
+ * is full: 64 + 191 + 1 = 256).
  */
 export const MODERN_CORRECTED: Readonly<Record<number, Preset>> = {
-  // brick, light frames: a wide fixed light under a toplight beside a narrow casement (1978 Dapperbuurt, 1981 Lennep block, Slotermeer).
-  0: { ...BASE, sash: 'transom', wallMaterial: 'brick', pair: 'wide-narrow', groundWide: true },
-  // brick, dark frames: the same pair in the grey-blue frame.
-  1: { ...BASE, sash: 'transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, wallMaterial: 'brick', pair: 'wide-narrow', groundWide: true },
+  // brick, light frames: an opening casement under a toplight (1978 Dapperbuurt, 1981 Lennep block).
+  0: { ...BASE, sash: 'transom', wallMaterial: 'brick' },
+  // brick, dark frames: the same window in the grey-blue frame.
+  1: { ...BASE, sash: 'transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, wallMaterial: 'brick' },
   // smooth, light frames: three lights, a toplight over two leaves (1950s portiek blocks).
-  2: { ...BASE, sash: 'paired-transom', groundWide: true },
+  2: { ...BASE, sash: 'paired-transom' },
   // smooth, dark frames: three lights in grey-blue.
-  3: { ...BASE, sash: 'paired-transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME, groundWide: true },
+  3: { ...BASE, sash: 'paired-transom', frameTone: 'dark', frameHex: MODERN_DARK_FRAME },
 };
 
 /**

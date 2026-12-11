@@ -36,6 +36,9 @@ function paintedCell(entry: (typeof BAY_ENTRIES)[number]): Uint8ClampedArray {
 // margin of 15: 7 keeps the edges within one texel (4-5 take in a texel under the sill, 12 drops the half-covered edge).
 const isGlass = (px: Uint8ClampedArray, x: number, y: number) => { const o = (y * SIZE + x) * 4; return px[o + 3] > 128 && px[o + 2] - px[o] > 7; };
 
+// Lane C pass 2: the measured grey-blue modern frame (look/modernWindows.ts MODERN_DARK_FRAME #56626c) is itself bluer than
+// red, and so are its blends with the reveal shadow, the sill board and the glass. In a cell painted with its own frame
+// colour (`frameHex`), a bluish texel outside the table's pane is frame, not glass.
 test('every photo bay layer with windows: the table panes are the painted glass, within one texel', () => {
   const rows = lookWindowLayers('photo');
   let checked = 0;
@@ -43,7 +46,7 @@ test('every photo bay layer with windows: the table panes are the painted glass,
   for (const entry of BAY_ENTRIES) {
     const row = rows[entry.layer];
     if (!row.windows.length) continue;
-    const px = paintedCell(entry), sx = SIZE / BAY_PX, sy = SIZE / row.cellH;
+    const px = paintedCell(entry), sx = SIZE / BAY_PX, sy = SIZE / row.cellH, ownFrame = !!bayVariant(entry).frameHex;
     const claimed = new Uint8Array(SIZE * SIZE);
     for (const w of row.windows) {
       // The pane in texels (top-down), and the glass texels inside the opening (outer rect + 2 texels).
@@ -51,7 +54,9 @@ test('every photo bay layer with windows: the table panes are the painted glass,
       let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
       for (let y = Math.max(0, Math.floor(w.y * sy) - 2); y < Math.min(SIZE, Math.ceil((w.y + w.h) * sy) + 2); y++)
         for (let x = Math.max(0, Math.floor(w.x * sx) - 2); x < Math.min(SIZE, Math.ceil((w.x + w.w) * sx) + 2); x++) {
+          const outside = x + 0.5 < pane.x0 || x + 0.5 > pane.x1 || y + 0.5 < pane.y0 || y + 0.5 > pane.y1;
           if (!isGlass(px, x, y)) continue;
+          if (outside && ownFrame) { claimed[y * SIZE + x] = 1; continue; }
           claimed[y * SIZE + x] = 1;
           bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x + 1); by0 = Math.min(by0, y); by1 = Math.max(by1, y + 1);
         }

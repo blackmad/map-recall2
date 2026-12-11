@@ -13,28 +13,40 @@ type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
 
 type FlagGlobals = { __canalRecallC19Windows?: boolean; __canalRecallBrickTone?: number; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
-/** `?c19Windows=1` (globalThis `__canalRecallC19Windows`, env C19_WINDOWS=1): the corrected generic 1860-1914 set. Default off. */
+/**
+ * Pass 4 (2026-12-11, the coordinator's call on David's "use your best judgment for tone and windows", from the blind
+ * reads): the corrected c19 set and the brick tone at full strength are the default. `?c19Windows=0` / `?brickTone=0`
+ * (page global `__canalRecallC19Windows = false` / `__canalRecallBrickTone = 0`, env C19_WINDOWS=0 / BRICK_TONE=0)
+ * restore the earlier draw exactly. Order: the page query, then the global, then the env, then the default.
+ */
+// Pass 4c (2026-12-11): on. Described fronts sharing the repainted cells keep the preset that says what they state
+// (statedPick); no opening count changes (no pair, no wide ground window).
+export const C19_WINDOWS_DEFAULT: boolean = true;
+export const BRICK_TONE_DEFAULT: number = 1;
+
+/** `?c19Windows=0|1`, else globalThis `__canalRecallC19Windows`, else env C19_WINDOWS, else C19_WINDOWS_DEFAULT. */
 export function c19WindowsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals;
-    if (search === undefined && typeof g.__canalRecallC19Windows === 'boolean') return g.__canalRecallC19Windows;
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get('c19Windows'); if (v !== null) return v === '1'; }
-    return g.process?.env?.C19_WINDOWS === '1';
-  } catch { return false; }
+    if (q) { const v = new URLSearchParams(q).get('c19Windows'); if (v !== null && v !== '') return v !== '0'; }
+    if (search === undefined && typeof g.__canalRecallC19Windows === 'boolean') return g.__canalRecallC19Windows;
+    const e = search === undefined ? g.process?.env?.C19_WINDOWS : undefined;
+    return e === undefined || e === '' ? C19_WINDOWS_DEFAULT : e !== '0';
+  } catch { return C19_WINDOWS_DEFAULT; }
 }
 
-/** `?brickTone=<0..1>` (globalThis `__canalRecallBrickTone`, env BRICK_TONE): the brick-tone correction's strength. Default 0. */
+/** `?brickTone=<0..1>`, else globalThis `__canalRecallBrickTone`, else env BRICK_TONE, else BRICK_TONE_DEFAULT. */
 export function brickToneStrength(search?: string): number {
   const clamp = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0);
   try {
     const g = globalThis as FlagGlobals;
-    if (search === undefined && typeof g.__canalRecallBrickTone === 'number') return clamp(g.__canalRecallBrickTone);
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get('brickTone'); if (v !== null) return clamp(Number(v)); }
-    const e = g.process?.env?.BRICK_TONE;
-    return e !== undefined ? clamp(Number(e)) : 0;
-  } catch { return 0; }
+    if (q) { const v = new URLSearchParams(q).get('brickTone'); if (v !== null && v !== '') return clamp(Number(v)); }
+    if (search === undefined && typeof g.__canalRecallBrickTone === 'number') return clamp(g.__canalRecallBrickTone);
+    const e = search === undefined ? g.process?.env?.BRICK_TONE : undefined;
+    return e === undefined || e === '' ? BRICK_TONE_DEFAULT : clamp(Number(e));
+  } catch { return BRICK_TONE_DEFAULT; }
 }
 
 /**
@@ -80,6 +92,12 @@ export const C19_CORRECTED: Readonly<Record<number, Preset>> = {
  * brick arch with a white keystone 25 % (arched 55 %), brick flat 25 %, stone flat with blocks 10 %, dark frames 10 %
  * (plain 45 %). A trait draw that leaves several presets tied draws among them in these weights (c19GenericStyle).
  */
+/**
+ * Pass 4: of the 48 arched heads among the 88 hand-read 1860-1914 windows, 18 carry a white keystone (0.375). A trait
+ * draw that lands on the keystoned arch (7, the pale-and-arched preset) keeps it at this share per run, else takes the
+ * plain brick arch (5): Brederodestraat 25's buurt (EU01, pale 0.73, arch 0.85) put a keystone on nearly every run.
+ */
+export const C19_KEYSTONE_OF_ARCH = 18 / 48;
 export const C19_DEFAULT_POOL: readonly number[] = [5, 5, 5, 5, 5, 5, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 8, 8, 9, 9];
 
 /**
@@ -166,4 +184,109 @@ export function presetGeometry(v: Preset): { occupancy: number; heightShare: num
     surroundShare: (perWindow * windows) / bay, bandShare: (BAY_PX * band + (restrained ? 0 : BAY_PX * 7)) / bay,
     pale: !!v.paleAccents, lintel, sash: v.sash ?? (v.family === 'punched' ? 'cross' : 'six-over-six'),
   };
+}
+
+/**
+ * Pass 4c: what a HouseSpec front states about its windows (the extract's resolved design `d.fronts[0]` and palette),
+ * stamped as `p.houseSpecWindows` by houseSpec/decorate.ts's enricher while `?c19Windows` or `?modernWindows` is on.
+ * The repainted presets are shared cells: a described house keeps the preset that still says what it states.
+ */
+export interface StatedWindows {
+  /** buildingRecipe/intent.ts WINDOWS. */
+  kind?: string;
+  /** WINDOW_HEADS: flat, segmental, round, relieving. */
+  head?: string;
+  ring?: { colour?: string; style?: string; keystone?: boolean };
+  /** windowSurround: sill, jack-blocks, keystone, stone-lintel, none, ... */
+  surround?: string;
+  /** palette.frame read as a dark (true) or light (false) frame; absent when unread. */
+  frameDark?: boolean;
+}
+const LIGHT_FRAME_NAMES = new Set(['white', 'white-painted', 'cream', 'off-white', 'ivory']);
+function frameDarkOf(frame: unknown): boolean | undefined {
+  if (typeof frame !== 'string') return undefined;
+  if (LIGHT_FRAME_NAMES.has(frame)) return false;
+  const m = /^#([0-9a-f]{6})$/i.exec(frame);
+  if (!m) return undefined;
+  const n = parseInt(m[1], 16), luma = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return luma < 0.4;
+}
+/** The window fields of a resolved HouseSpec design (`HouseSpecTileRecord.d`), or null when it states none. */
+export function statedWindowsOf(d: unknown): StatedWindows | null {
+  const design = d as { fronts?: Array<Record<string, unknown>>; palette?: Record<string, unknown> } | null;
+  const f = design?.fronts?.[0];
+  if (!f) return null;
+  const out: StatedWindows = {};
+  if (typeof f.windows === 'string') out.kind = f.windows;
+  const head = f.windowHead as { kind?: unknown; archRing?: { colour?: unknown; style?: unknown; keystone?: unknown } } | undefined;
+  if (head && typeof head.kind === 'string') out.head = head.kind;
+  if (head?.archRing && typeof head.archRing === 'object') {
+    const r = head.archRing;
+    out.ring = { ...(typeof r.colour === 'string' ? { colour: r.colour } : {}), ...(typeof r.style === 'string' ? { style: r.style } : {}), ...(r.keystone === true ? { keystone: true } : {}) };
+  }
+  if (typeof f.windowSurround === 'string') out.surround = f.windowSurround;
+  const dark = frameDarkOf(design?.palette?.frame);
+  if (dark !== undefined) out.frameDark = dark;
+  return Object.keys(out).length ? out : null;
+}
+
+/** What the kit cannot say for a stated window (house line `schemaLimits` form). */
+export interface StatedWindowLimit { component: 'window'; what: string }
+export const SASH_ONE_OVER_ONE_LIMIT: StatedWindowLimit = { component: 'window', what: '1-over-1 sash, equal halves, drawn as a light over one light' };
+/** A stone ring of radiating blocks (or a solid stone ring) with a keystone: no cell draws both; the keystoned brick arch (7) keeps the keystone. */
+export const STONE_RING_KEYSTONE_LIMIT: StatedWindowLimit = { component: 'window', what: 'stone block arch ring with keystone, drawn as a brick arch with a stone keystone' };
+/** The 1-over-1 sash kinds: one meeting rail across one light. */
+const ONE_OVER_ONE = new Set(['sash', 'sash-1-over-1']);
+/** Surrounds that draw pale blocks at the jambs or in the ring (the unrepainted c19 3: a cream arch with pale blocks). */
+const PALE_BLOCKS = new Set(['jack-blocks', 'block-dressings', 'full-frame', 'eared', 'eared-keystone']);
+
+export type StatedRule = 'keystone-on' | 'keystone-off' | 'keystone-off-pale' | 'stone-lintel' | 'head-arch' | 'head-flat' | 'surround' | 'sash-1-over-1' | 't-window-dark';
+/**
+ * Pass 4c: the preset a described c19 house keeps under `?c19Windows`, from what its front states. Head first (ring,
+ * keystone, lintel, surround decide), then the lights where two presets say the head equally. `style` is the trait pick
+ * (5-9 are the repainted cells; any other index is returned as is). Rules, each named for the hand-back's counts:
+ *  - keystone-on: a stated keystone (ring or surround) on the plain brick arch (5) takes the keystoned arch (7).
+ *  - keystone-off / keystone-off-pale: a head described without a keystone on 7 takes 5, or, with pale blocks stated (a
+ *    jamb-block surround or a stone block ring), the unrepainted c19 3 (cream arch and pale blocks, as 7 drew before).
+ *  - stone-lintel: a stated stone lintel on a brick flat head (6, 9) takes the unrepainted c19 1 (cream flat lintel).
+ *  - head-arch / head-flat: a stated head shape against the pick's: an arch on 6, 8 or 9 takes 7 (keystone), 3 (pale
+ *    blocks) or 5; a flat head on 5 or 7 takes 8 (pale blocks), 1 (stone lintel), 9 (dark frame) or 6.
+ *  - surround: with no head shape stated, a keystone takes 7, pale jamb blocks 3 (on 5) or 8 (on 6, 9), a stone lintel 1.
+ *  - sash-1-over-1: a 1-over-1 sash takes a light over one light (6; 8 when pale blocks are stated) unless a stated arch
+ *    or keystone holds the head; either way the kit limit is listed (SASH_ONE_OVER_ONE_LIMIT).
+ *  - t-window-dark: a stated T-window with a dark frame on 6 takes 9 (both brick flat heads).
+ */
+export function statedPick(style: number, s: StatedWindows | null | undefined): { style: number; rule?: StatedRule; limit?: StatedWindowLimit } {
+  if (!s || style < 5 || style > 9) return { style };
+  const keystone = s.ring?.keystone === true || s.surround === 'keystone';
+  const headDescribed = s.head !== undefined || s.ring !== undefined || s.surround !== undefined;
+  const paleBlocks = (s.surround !== undefined && PALE_BLOCKS.has(s.surround)) || (s.ring?.colour === 'stone' && (s.ring.style === 'blocks' || s.ring.style === 'solid'));
+  const arch = s.head === 'segmental' || s.head === 'round' || s.head === 'relieving';
+  const sash = s.kind !== undefined && ONE_OVER_ONE.has(s.kind);
+  // Head first.
+  let out = style, rule: StatedRule | undefined;
+  if (style === 5 && keystone && s.head !== 'flat') { out = 7; rule = 'keystone-on'; }
+  else if (style === 7 && !keystone && headDescribed && s.head !== 'flat') { out = paleBlocks ? 3 : 5; rule = paleBlocks ? 'keystone-off-pale' : 'keystone-off'; }
+  else if ((style === 6 || style === 9) && s.surround === 'stone-lintel') { out = 1; rule = 'stone-lintel'; }
+  // A stated head shape against the pick's: an arch on a flat-headed preset, a flat head on an arched one.
+  else if (arch && (style === 6 || style === 8 || style === 9)) { out = keystone ? 7 : paleBlocks ? 3 : 5; rule = 'head-arch'; }
+  else if (s.head === 'flat' && (style === 5 || style === 7)) { out = paleBlocks ? 8 : s.surround === 'stone-lintel' ? 1 : s.frameDark ? 9 : 6; rule = 'head-flat'; }
+  // A stated surround where no head shape is stated: a keystone takes the keystoned arch, pale jamb blocks the preset that
+  // draws them on the pick's head shape (3 arched, 8 flat), a stone lintel the cream flat lintel.
+  else if (s.head === undefined && keystone && (style === 6 || style === 8 || style === 9)) { out = 7; rule = 'surround'; }
+  else if (s.head === undefined && paleBlocks && !keystone && (style === 5 || style === 6 || style === 9)) { out = style === 5 ? 3 : 8; rule = 'surround'; }
+  else if (s.head === undefined && s.surround === 'stone-lintel' && (style === 5 || style === 7)) { out = 1; rule = 'surround'; }
+  // Then the lights, where the head allows: a 1-over-1 sash on a T-window preset whose head no stated arch or keystone holds.
+  if (sash) {
+    if ((out === 5 || out === 7 || out === 9) && !arch && !keystone) { out = paleBlocks ? 8 : 6; rule = 'sash-1-over-1'; }
+    return { style: out, ...(rule ? { rule } : {}), limit: SASH_ONE_OVER_ONE_LIMIT };
+  }
+  if (out === 6 && !rule && s.kind === 't-window' && s.frameDark === true) { out = 9; rule = 't-window-dark'; }
+  const ringLimit = keystone && s.ring?.colour === 'stone' && (s.ring.style === 'blocks' || s.ring.style === 'solid') && out === 7;
+  return { style: out, ...(rule ? { rule } : {}), ...(ringLimit ? { limit: STONE_RING_KEYSTONE_LIMIT } : {}) };
+}
+/** The `houseSpecWindows` stamp of a feature's properties, when well formed. */
+export function statedWindowsOfProps(p: Record<string, unknown>): StatedWindows | null {
+  const w = p.houseSpecWindows;
+  return w && typeof w === 'object' && !Array.isArray(w) ? w as StatedWindows : null;
 }
