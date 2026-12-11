@@ -21,6 +21,7 @@ import { buurtKitEnabled } from './buurtGenerator/kitFlag.js';
 import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
+import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn } from './look/c19Windows.js';
 
 /**
  * The contemporary family's tall preset (contemporaryFamily.ts, `?newbuildFamily=1`): two tall windows to the floor per
@@ -108,6 +109,14 @@ export const BAY_STYLES: Record<Archetype, readonly BayStyle[]> = {
   ],
 };
 const ARCHETYPES = Object.keys(BAY_STYLES) as Archetype[];
+/**
+ * Lane C (`?c19Windows=1`, look/c19Windows.ts): the five legacy c19 presets (indices 5-9) paint the corrected window, trim
+ * and head set in place, keeping their indices and trait signatures, so the layer table keeps its length and every
+ * selection below (which reads BAY_STYLES) picks the same index as before. Read once at load, as the cell table is.
+ * Off: every preset as listed.
+ */
+const C19_FIX = c19WindowsOn();
+export const bayPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || BAY_STYLES[archetype][style];
 
 type Entry = { archetype: Archetype; style: number; kind: (typeof BAY_KINDS)[number]; layer: number; restrainedShop?: boolean; originalMasonry?: boolean; smooth?: boolean };
 /**
@@ -130,7 +139,7 @@ const sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
 const KIT_GROUND_SHARED = new Set<object>([PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED]);
 function cellKey(archetype: Archetype, style: number, kind: BayKind, restrainedShop = false): string {
   if ((kind === 'ground' || kind === 'groundDoor') && style !== 0 && KIT_GROUND_SHARED.has(BAY_STYLES[archetype][style])) return cellKey(archetype, 0, kind, restrainedShop);
-  const variant = { ...BAY_STYLES[archetype][style] };
+  const variant = { ...bayPreset(archetype, style) };
   if (kind === 'plain') return `${archetype}|plain|${variant.wallMaterial ?? (archetype === 'modern' ? 'smooth' : 'brick')}`;
   if (isShopKind(kind)) return `${archetype}|${restrainedShop && sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind as ShopKind] : kind}|${restrainedShop}`;
   if (kind === 'upper') delete variant.groundAssembly;
@@ -180,7 +189,7 @@ export const BAY_ENTRIES: readonly Entry[] = entries.map((e, layer) => ({ ...e, 
 export const BAY_LAYER_COUNT = BAY_ENTRIES.length;
 
 export const bayVariant = (e: Entry): BayVariant => {
-  const v = { archetype: e.archetype, kind: e.kind, ...BAY_STYLES[e.archetype][e.style] };
+  const v = { archetype: e.archetype, kind: e.kind, ...bayPreset(e.archetype, e.style) };
   if (e.smooth) return { ...v, wallMaterial: 'smooth' };
   if (isShopKind(e.kind)) return { ...v, trimDensity: e.restrainedShop ? 'restrained' : undefined };
   return v;
@@ -296,6 +305,24 @@ export function rowFrontStyle(archetype: Archetype, windowH: number, dark: boole
 }
 const hasTrait = (t: ProfileTraits) => t.pale !== null || t.dark !== null || t.arch !== null || t.tall !== null;
 
+/**
+ * Lane C (`?c19Windows=1`): a generic c19 pand (photo look, no recipe, no HouseSpec, row or design-unit look) draws among
+ * the corrected presets only: by the buurt profile's drawn traits when it drew any (scored as bayStyleForTraits does, on
+ * the presets' unchanged trait signatures; ties drawn in the pool's shares), else from the pool in the photographed
+ * head shares (look/c19Windows.ts C19_DEFAULT_POOL).
+ */
+export function c19GenericStyle(id: string, traits: ProfileTraits | null): number {
+  const h = hashSeed(id);
+  if (!traits || !hasTrait(traits)) return C19_DEFAULT_POOL[(h >>> 4) % C19_DEFAULT_POOL.length];
+  const score = (i: number) => {
+    const t = styleTraits(BAY_STYLES.c19[i]);
+    return (traits.pale === null ? 0 : t.pale === traits.pale ? 12 : 0) + (traits.dark === null ? 0 : t.dark === traits.dark ? 10 : 0)
+      + (traits.tall === null ? 0 : t.tall === traits.tall ? 8 : 0) + (traits.arch === null ? 0 : t.arch === traits.arch ? 6 : 0);
+  };
+  const best = Math.max(...C19_DEFAULT_POOL.map(score)), ties = C19_DEFAULT_POOL.filter(i => score(i) === best);
+  return ties[(h >>> 4) % ties.length];
+}
+
 /** The presets that best match a profiled building's drawn traits (white accents, dark frames, arched heads, tall sashes). */
 /** `bays` (a HouseSpec's stated window columns, lane H11): only presets whose window count divides it, when any does, so the
  *  look never forces a 3-window cell on a 2-bay front (or 2-window cells on 3 bays). Absent = every plain preset, as before. */
@@ -337,6 +364,10 @@ export function bayStyleForTraits(id: string, archetype: Archetype, traits: Prof
  * over a recipe or the modern vocabularies; absent (or no trait stated) = every pick as before.
  */
 /**
+ * `described` (lane C): the caller knows the pand is described elsewhere (a landmark kit wall, a hand-modelled front, the
+ * large tier, a HouseSpec), so neither `?c19Windows=1`'s generic draw nor `?brickTone` touches it. Default false.
+ */
+/**
  * `run` (`?wallRuns=1`, look/wallFamilies.ts): the pand's run seed (party-wall row or Ordekaart segment, the facts tiles'
  * `rows`) and the run's measured brick, if any: the family draw takes the run's, not the pand's. Absent: as before.
  */
@@ -351,7 +382,7 @@ export function postwarStyleIndex(s: PostwarStyle): number {
   return s === 'tall' && BAY_STYLES.modern.length <= 9 ? 1 : index;
 }
 
-export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null, run?: { seed: string; hex?: string | null } | null) {
+export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null, run?: { seed: string; hex?: string | null } | null, described = false) {
   const buurt = !recipe && look === 'photo' && profile ? profile : null;
   const archetype: Archetype = recipe?.facadeAssembly === 'stacked-iron-balcony' ? 'c19' : recipe ? (recipe.family === 'masonry' ? (recipe.period === 'c19' || recipe.period === 'school' ? recipe.period : 'canal') : 'modern')
     : year === null && buurt?.dominantEra && heightM < 28 ? buurt.dominantEra : archetypeFor(id, year, heightM);
@@ -394,7 +425,9 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const specSmooth = spec?.painted && !recipe && !vocab && !contemporary && !((s: BayVariant | undefined) => s?.paleAccents || s?.lintel === 'arch')(BAY_STYLES[archetype][ownStyle()] as BayVariant | undefined);
   const painted = draw?.painted || specSmooth ? paintedLayers(archetype) : null;
   const measuredStyle = spec?.windowH !== undefined && !recipe && !vocab && !contemporary ? rowFrontStyle(archetype, spec.windowH, !!spec.dark, spec.bays) : null;
-  const picked = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : ownStyle();
+  // Lane C (`?c19Windows=1`): a generic c19 pand draws among the corrected presets (c19GenericStyle). Off: as before.
+  const c19Generic = C19_FIX && archetype === 'c19' && look === 'photo' && !recipe && !spec && !described;
+  const picked = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
   // House rows (lane R): a stated glazing (the row record's window kind, houseLine/rowSeries.ts) picks the nearest preset
   // that paints it (Weteringschans: the 1880s T-window, large panes under a transom light, not six-over-six).
   const sashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, picked, spec.sash, spec.bays) : picked;
@@ -419,10 +452,15 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   if (postwarRead) palette.accent = postwar!.style === 'ribbon' ? SPANDREL_ACCENTS[1] : paletteFor(id, archetype, look).accent;
   if (periodWall && look === 'photo') palette.wall = periodWall;
   if (recipe?.wallHex) palette.wall = recipe.wallHex;
+  // Lane C (`?brickTone=<s>`, look/c19Windows.ts brickToneHex): a drawn (not measured) brick family's swatch, on a pand
+  // no recipe or HouseSpec describes, less chroma and a browner hue at strength s, its lightness kept. 0 (default): as before.
+  const tone = brickToneStrength();
+  if (tone > 0 && look === 'photo' && family && !family.painted && (family.source === 'family' || family.source === 'run-family') && BRICK_TONE_FAMILIES.includes(family.family)
+    && !recipe && !spec && !described && palette.wall === family.hex) palette.wall = brickToneHex(palette.wall, tone);
   // A shop's ground floor is painted, and the paint is its own colour, not the brick's.
   const paints = GROUND_PAINTS[look];
   return {
-    archetype, style, ...(vocab && !postwarRead ? { modern: vocab } : {}), ...(postwarAll ? { postwar: postwarAll } : {}), ...(contemporary ? { contemporary } : {}), variant: { archetype, ...BAY_STYLES[archetype][style] }, ...((poolWall ?? traits?.wall) && !periodWall && !recipe?.wallHex ? { profileWall: (poolWall ?? traits!.wall)! } : {}), layout: ARCHETYPE_LAYOUT[archetype], wallHex: palette.wall, accentHex: recipe?.openingGroup ? (recipe.frameHex ?? '#f1ede2') : palette.accent,
+    archetype, style, ...(vocab && !postwarRead ? { modern: vocab } : {}), ...(postwarAll ? { postwar: postwarAll } : {}), ...(contemporary ? { contemporary } : {}), variant: { archetype, ...bayPreset(archetype, style) }, ...((poolWall ?? traits?.wall) && !periodWall && !recipe?.wallHex ? { profileWall: (poolWall ?? traits!.wall)! } : {}), layout: ARCHETYPE_LAYOUT[archetype], wallHex: palette.wall, accentHex: recipe?.openingGroup ? (recipe.frameHex ?? '#f1ede2') : palette.accent,
     groundHex: recipe?.groundWallHex ? recipe.groundWallHex : shop ? paints[(h >>> 21) % paints.length] : undefined,
     layers: painted
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }

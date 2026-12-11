@@ -55,10 +55,18 @@ export interface BayVariant {
   mullionShare?: number;
   /** The entrance: `portiek-pair` two leaves under one transom in a white frame (buurt kit, Plan Zuid portiek). */
   door?: 'portiek-pair';
+  /** Lane C (`?c19Windows=1`, look/c19Windows.ts): the frame's width in canvas px (1 px = 1 cm), in place of the trim
+   *  density's 5 / 9 / 13. Absent: as before. */
+  frameCm?: number;
+  /** Lane C: the head drawn over the opening (`c19Head`) with a thin stone sill under it, in place of the lintel slab:
+   *  a segmental brick relieving arch, a white stone segmental head, a flat brick soldier course or a flat stone lintel. */
+  head?: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat';
+  /** Lane C: a keystone at the crown of a stone arch head. */
+  keystone?: boolean;
 }
 
 export const variantKey = (v: BayVariant, look: Look) =>
-  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}`;
+  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}`;
 
 /** Building-level choices, derived from a seed so every wall of a building agrees. */
 export function buildingStyle(seed: string, archetype: Archetype): Omit<BayVariant, 'kind'> & { shop: boolean } {
@@ -149,6 +157,48 @@ function segmentalPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
   ctx.lineTo(x + w, y + h); ctx.closePath();
 }
 
+/**
+ * Lane C head geometry (canvas px, or shares of the window's width): a segmental arch springs at the window's top
+ * corners, `archOver` of its ring past each jamb, rises `archRise` of the width at the intrados, ring `archRing` deep;
+ * flat heads stand `flatH` px over the opening and `flatOver` px past each jamb; the sill is `sillH` px under it.
+ */
+export const C19_HEAD = { archRise: 0.12, archRing: 0.11, archOver: 0.5, brickFlatH: 16, brickFlatOver: 6, stoneFlatH: 18, stoneFlatOver: 8, sillH: 6, sillOver: 5, keyW: 0.09 } as const;
+function c19Head(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant): void {
+  const { ctx } = p, H = C19_HEAD, cx = x + w / 2;
+  const rise = w * H.archRise, t = w * H.archRing, o = t * H.archOver;
+  const ring = () => {
+    ctx.beginPath(); ctx.moveTo(x - o, y); ctx.quadraticCurveTo(cx, 2 * (y - rise - t) - y, x + w + o, y);
+    ctx.lineTo(x + w, y); ctx.quadraticCurveTo(cx, 2 * (y - rise) - y, x, y); ctx.closePath();
+  };
+  // A point on the outer (k = 1) or inner (k = 0) curve at parameter u (quadratic Bezier, endpoints on the springing line).
+  const at = (u: number, k: number): [number, number] => {
+    const x0 = k ? x - o : x, x1 = k ? x + w + o : x + w, cy = 2 * (y - rise - k * t) - y;
+    return [(1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1, (1 - u) * (1 - u) * y + 2 * u * (1 - u) * cy + u * u * y];
+  };
+  if (v.head === 'brick-arch') {
+    // A darker soldier ring in the wall's own brick (the mask keeps it wall, so it takes the wall's tint), with joints.
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(40,24,16,0.55)'; ring(); ctx.fill();
+      ctx.strokeStyle = 'rgba(235,223,205,0.30)'; ctx.lineWidth = 1.5;
+      const n = Math.max(6, Math.round(w / 11));
+      for (let k = 1; k < n; k++) { const [ax, ay] = at(k / n, 0), [bx, by] = at(k / n, 1); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
+    });
+  } else if (v.head === 'stone-arch') {
+    p.fill('ink', '#e9e4d8'); ring(); ctx.fill();
+    if (v.keystone) { const kw = w * H.keyW; p.fill('ink', '#f1ede4'); ctx.fillRect(cx - kw / 2, y - rise - t - 4, kw, t + 6); }
+  } else if (v.head === 'brick-flat') {
+    p.shade(() => {
+      ctx.fillStyle = 'rgba(40,24,16,0.50)'; ctx.fillRect(x - H.brickFlatOver, y - H.brickFlatH, w + 2 * H.brickFlatOver, H.brickFlatH);
+      ctx.fillStyle = 'rgba(235,223,205,0.20)'; for (let bx = x - H.brickFlatOver + 8; bx < x + w + H.brickFlatOver; bx += 8) ctx.fillRect(bx, y - H.brickFlatH, 1.5, H.brickFlatH);
+    });
+  } else if (v.head === 'stone-flat') {
+    p.fill('ink', '#e9e4d8'); ctx.fillRect(x - H.stoneFlatOver, y - H.stoneFlatH, w + 2 * H.stoneFlatOver, H.stoneFlatH);
+  }
+  // A thin stone sill and its shadow.
+  p.fill('ink', '#ddd6c6'); ctx.fillRect(x - H.sillOver, y + h + 1, w + 2 * H.sillOver, H.sillH);
+  p.shade(() => { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x - H.sillOver, y + h + 1 + H.sillH, w + 2 * H.sillOver, 3); });
+}
+
 function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
@@ -167,6 +217,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   else ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
   const restrained = v.trimDensity === 'restrained';
   const stone = '#cfc8b8';
+  if (v.head) c19Head(p, x, y, w, h, v);
   if (v.lintel !== 'none' && v.family !== 'punched' && v.archetype !== 'modern') {
     p.fill('ink', stone);
     if (v.lintel === 'arch' || (v.lintel === undefined && shape === 'arch')) { ctx.beginPath(); ctx.ellipse(x + w / 2, y + 2, w / 2 + (restrained ? 5 : 12), restrained ? 12 : 30, 0, Math.PI, 0); ctx.fill(); }
@@ -193,7 +244,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); }
   else if (shape === 'round') { p.rr(x, y, w, h, Math.min(w / 2, 28)); } else p.rr(x, y, w, h, topR);
   ctx.fill();
-  const m = restrained ? 5 : v.paleAccents ? 13 : 9;
+  const m = v.frameCm ?? (restrained ? 5 : v.paleAccents ? 13 : 9);
   p.shade(() => {
     const g = ctx.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, GLASS_STOPS[0]); g.addColorStop(0.55, GLASS_STOPS[1]); g.addColorStop(1, GLASS_STOPS[2]);
