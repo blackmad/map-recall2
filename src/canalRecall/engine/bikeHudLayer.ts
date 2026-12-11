@@ -1,8 +1,8 @@
 // The first-person bike (engine/bikeHud.ts) as three.js objects: its own scene, camera and the rig's sun and sky,
 // drawn after the world over a cleared depth buffer, so no wall or tram ever cuts into the bars. Two meshes, one
-// material: 2 draw calls, ~700 triangles. Created on the first first-person frame only; `?bikeHud=0` never makes it.
+// material: 2 draw calls, ~450 triangles. Created on the first first-person frame only; `?bikeHud=0` never makes it.
 
-import { BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_STEER_AXIS, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
+import { BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_PUSH, BIKE_HUD_STEER_AXIS, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
 
 export interface BikeHudFrame {
   /** The world camera's vertical fov, degrees, and the drawing buffer's size. */
@@ -33,6 +33,7 @@ export class BikeHudLayer {
   private readonly material: any;
   private readonly meshes: any[] = [];
   private layoutKey = '';
+  private anchorAt: readonly number[] = BIKE_HUD_BAR_FROM_EYE;
   private readonly zAxis: any;
   private readonly steerAxis: any;
   /** Draw calls and triangles of the last draw (diagnostics, the spec reads them). */
@@ -59,7 +60,6 @@ export class BikeHudLayer {
     // eye (rig: lift) -> bar centre (anchor: scale, bob) -> lean pivot -> frame + steer group.
     this.rig = new THREE.Group();
     this.anchor = new THREE.Group();
-    this.anchor.position.set(...BIKE_HUD_BAR_FROM_EYE);
     this.leanPivot = new THREE.Group();
     this.steerGroup = new THREE.Group();
     this.steerGroup.add(mesh(g.steer));
@@ -82,9 +82,10 @@ export class BikeHudLayer {
       const layout = bikeHudLayout(frame.fovDeg, aspect);
       this.rig.rotation.x = layout.liftRad;
       this.anchor.scale.setScalar(layout.scale);
+      this.anchorAt = layout.anchor;
       this.camera.fov = frame.fovDeg; this.camera.aspect = aspect; this.camera.updateProjectionMatrix();
     }
-    this.anchor.position.set(BIKE_HUD_BAR_FROM_EYE[0], BIKE_HUD_BAR_FROM_EYE[1] + frame.bobM, BIKE_HUD_BAR_FROM_EYE[2]);
+    this.anchor.position.set(this.anchorAt[0], this.anchorAt[1] + frame.bobM * BIKE_HUD_PUSH, this.anchorAt[2]);
     // Lean: roll about the bike's long axis through the ground under the bars (~1 m down), so the bars tip and slide.
     // (+lean: a right turn; the top tips to the rider's right, a negative turn about +z.)
     this.leanPivot.rotation.set(0, 0, -frame.lean);

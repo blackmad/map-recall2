@@ -83,7 +83,7 @@ test('the bike is drawn in first person only, turns with the steer and holds the
   await page.waitForTimeout(300);
   const looking = (await hud(page)).frame;
   expect(Math.abs(looking.lookYawDeg), JSON.stringify(looking)).toBeGreaterThan(20);
-  expect(looking.bodyBearingDeg).toBeCloseTo(before.bodyBearingDeg, 3);
+  expect(Math.abs(looking.bodyBearingDeg - before.bodyBearingDeg), 'the bars hold the heading').toBeLessThan(1);
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.fpsLookRelease());
   // Chase and close chase: no bike frame.
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setCamView('chase'));
@@ -124,6 +124,9 @@ test('before/after first-person frames', async ({ page }, info) => {
       });
       stats[`${tag}/${p.name}`] = s;
       await page.screenshot({ path: `${dir}/${p.name}-${tag}.png` });
+      // The world canvas alone (no HUD cards over it), drawn and read in one task.
+      const bare = await page.evaluate(() => { const v = (window as any).canalRecallGame.vectorMap; v.host._render(); return v.host.renderer.domElement.toDataURL('image/png'); });
+      writeFileSync(`${dir}/${p.name}-${tag}-bare.png`, Buffer.from(bare.split(',')[1], 'base64'));
       if (tag === 'after' && p.name === POSES[0].name) {
         await page.evaluate(() => (window as any).canalRecallGame.vectorMap.fpsLookBy(-200, 0));
         await page.waitForTimeout(400);

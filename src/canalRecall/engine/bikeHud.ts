@@ -26,44 +26,63 @@ export function bikeHudFromQuery(search: string, global?: unknown): boolean {
 
 // ---- layout ----
 
-/** The bar centre (stem clamp) from the eye, metres, in body space: 0.75 m down, 0.45 m ahead. */
-export const BIKE_HUD_BAR_FROM_EYE: V3 = [0, -0.75, -0.45];
-/** Grip end to grip end, metres (the model's width before scaling). */
-export const BIKE_HUD_BAR_WIDTH_M = 0.62;
-/** Where the bar centre lands on screen, NDC y (-1 bottom): ~85 % down the frame. */
-export const BIKE_HUD_BAR_NDC_Y = -0.7;
-/** The bars' width as a share of the frame height on a wide screen ... */
-export const BIKE_HUD_WIDTH_OF_HEIGHT = 0.5;
-/** ... and at most this share of the frame width (portrait). */
-export const BIKE_HUD_MAX_WIDTH_OF_WIDTH = 0.66;
+/** The bar centre (stem clamp) from the eye, metres, in body space: 0.7 m down, 0.55 m ahead. */
+export const BIKE_HUD_BAR_FROM_EYE: V3 = [0, -0.7, -0.55];
+/** A grip's outer end in bike space (bikeHudGeometry), metres. */
+export const BIKE_HUD_GRIP_END: V3 = [0.3, 0.042, 0.19];
+/** Where the bar centre (stem clamp) lands on screen, NDC y (-1 bottom): ~76 % down the frame. */
+export const BIKE_HUD_BAR_NDC_Y = -0.52;
+/** Grip end to grip end as a share of the frame height on a wide screen ... */
+export const BIKE_HUD_SPAN_OF_HEIGHT = 0.75;
+/** ... and at most this half-width in NDC (portrait: the grips stay inside the frame). */
+export const BIKE_HUD_MAX_GRIP_NDC_X = 0.84;
+/**
+ * The rig sits this many times further from the eye than a real bike's bars (and is scaled up to match): the same
+ * picture with less perspective, so the near grips do not drop out of the bottom of a wide frame.
+ */
+export const BIKE_HUD_PUSH = 2;
 /** The base look-down the body camera keeps (fpsCamera.ts FPS_LOOK_DOWN_DEG). */
 export const BIKE_HUD_BASE_LOOK_DOWN_DEG = 5;
 
 export interface BikeHudLayout {
   /** Rotation of the whole rig about the eye's x axis, radians (+ lifts it toward the horizon). */
   liftRad: number;
+  /** The bar centre from the eye before the lift, metres (BIKE_HUD_BAR_FROM_EYE pushed out by BIKE_HUD_PUSH). */
+  anchor: V3;
   /** Uniform scale about the bar centre. */
   scale: number;
-  /** The bar width on screen as a share of the frame width / height (for checks). */
-  widthOfWidth: number;
-  widthOfHeight: number;
+  /** The right grip end on screen, NDC (for checks). */
+  grip: [number, number];
 }
 
 const DEG = Math.PI / 180;
 
-/** The rig's lift and scale for a vertical fov (deg) and aspect (w/h); the bars read the same on any screen. */
+/** A bike-space point on screen for a layout (steer, lean and bob at rest). */
+export function projectBike(p: V3 | readonly number[], l: Pick<BikeHudLayout, 'liftRad' | 'anchor' | 'scale'>, vfovDeg: number, aspect: number, lookDownDeg = BIKE_HUD_BASE_LOOK_DOWN_DEG, lookYawDeg = 0): [number, number] {
+  const q: V3 = [l.anchor[0] + p[0] * l.scale, l.anchor[1] + p[1] * l.scale, l.anchor[2] + p[2] * l.scale];
+  return projectBody(liftPoint(q, l.liftRad), vfovDeg, aspect, lookDownDeg, lookYawDeg);
+}
+
+/**
+ * The rig's lift and scale for a vertical fov (deg) and aspect (w/h): the bar centre at BIKE_HUD_BAR_NDC_Y, the grip
+ * ends BIKE_HUD_SPAN_OF_HEIGHT of the frame height apart (inside BIKE_HUD_MAX_GRIP_NDC_X), so the bars read the same
+ * on any screen and lens.
+ */
 export function bikeHudLayout(vfovDeg: number, aspect: number, baseLookDownDeg = BIKE_HUD_BASE_LOOK_DOWN_DEG): BikeHudLayout {
   const t = Math.tan((vfovDeg * DEG) / 2), a = Math.max(0.2, aspect);
-  const [, by, bz] = BIKE_HUD_BAR_FROM_EYE;
-  const real = Math.atan2(-by, -bz); // bar centre below the horizon, rad
+  const anchor: V3 = [BIKE_HUD_BAR_FROM_EYE[0] * BIKE_HUD_PUSH, BIKE_HUD_BAR_FROM_EYE[1] * BIKE_HUD_PUSH, BIKE_HUD_BAR_FROM_EYE[2] * BIKE_HUD_PUSH];
+  const real = Math.atan2(-anchor[1], -anchor[2]); // bar centre below the horizon, rad
   const wanted = baseLookDownDeg * DEG + Math.atan(-BIKE_HUD_BAR_NDC_Y * t);
   const liftRad = real - wanted;
-  const d = Math.hypot(by, bz);
-  // The bar width on screen as a share of frame height: (W/d) / (2 t) at scale 1 (the bar is about square on to the eye).
-  const naturalOfHeight = BIKE_HUD_BAR_WIDTH_M / d / (2 * t);
-  const wantOfHeight = Math.min(BIKE_HUD_WIDTH_OF_HEIGHT, BIKE_HUD_MAX_WIDTH_OF_WIDTH * a);
-  const scale = wantOfHeight / naturalOfHeight;
-  return { liftRad, scale, widthOfHeight: wantOfHeight, widthOfWidth: wantOfHeight / a };
+  const gx = Math.min(BIKE_HUD_MAX_GRIP_NDC_X, BIKE_HUD_SPAN_OF_HEIGHT / a);
+  // The grip's x grows with the scale (monotonic over this range): bisect.
+  let lo = 0.05, hi = 6;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (projectBike(BIKE_HUD_GRIP_END, { liftRad, anchor, scale: mid }, vfovDeg, a, baseLookDownDeg)[0] < gx) lo = mid; else hi = mid;
+  }
+  const scale = (lo + hi) / 2;
+  return { liftRad, anchor, scale, grip: projectBike(BIKE_HUD_GRIP_END, { liftRad, anchor, scale }, vfovDeg, a, baseLookDownDeg) };
 }
 
 /** Rotate a body-space point about the eye's x axis by `rad` (the lift). */
@@ -245,7 +264,7 @@ export function strip(m: MeshArrays, centre: V3, r: number, fromDeg: number, toD
 
 /**
  * The bike in bike space (metres, origin at the bar centre, x right, y up, -z forward). `steer`: the parts that turn
- * about BIKE_HUD_STEER_AXIS (bars, grips, bell, stem, fork, carrier, lamp, mudguard, tyre); `frame`: head tube and
+ * about BIKE_HUD_STEER_AXIS (bars, grips, bell, stem, fork, lamp, mudguard, tyre); `frame`: head tube and
  * the two tubes back toward the rider.
  */
 export function bikeHudGeometry(): { steer: MeshArrays; frame: MeshArrays } {
@@ -254,9 +273,9 @@ export function bikeHudGeometry(): { steer: MeshArrays; frame: MeshArrays } {
   const down = (k: number): V3 => mul(axis, -k);
   // Swept-back omafiets bars: a short straight across the clamp, then forward-out and back to the grips.
   for (const s of [-1, 1]) {
-    tube(steer, [[0, 0, 0], [s * 0.1, 0.004, -0.01], [s * 0.2, 0.02, 0.03], [s * 0.26, 0.035, 0.12], [s * 0.28, 0.04, 0.2]], 0.011, C.chrome);
-    tube(steer, [[s * 0.28, 0.04, 0.19], [s * 0.3, 0.042, 0.31]], 0.019, C.black, 7);
-    disc(steer, [s * 0.3, 0.042, 0.31], [s * 0.16, 0.02, 1], 0.019, C.black, 7);
+    tube(steer, [[0, 0, 0], [s * 0.1, 0.004, -0.01], [s * 0.2, 0.02, 0.03], [s * 0.26, 0.035, 0.08], [s * 0.28, 0.04, 0.11]], 0.011, C.chrome);
+    tube(steer, [[s * 0.28, 0.04, 0.1], [s * 0.3, 0.042, 0.19]], 0.019, C.black, 7);
+    disc(steer, [s * 0.3, 0.042, 0.19], [s * 0.16, 0.02, 1], 0.019, C.black, 7);
   }
   // Bell on the left bar, near the grip.
   tube(steer, [[-0.2, 0.024, 0.035], [-0.2, 0.04, 0.035]], 0.006, C.chrome, 4);
@@ -268,12 +287,9 @@ export function bikeHudGeometry(): { steer: MeshArrays; frame: MeshArrays } {
   const crown = down(0.42);
   const wheelCentre: V3 = add(crown, [0, -0.44, -0.2]);
   for (const s of [-1, 1]) tube(steer, [add(crown, [s * 0.035, 0, 0]), add(wheelCentre, [s * 0.04, 0, 0])], 0.012, C.frame, 5);
-  // Front carrier (Dutch front rack): a flat frame over the wheel, on the fork.
-  const rackY = crown[1] + 0.03, rz0 = crown[2] - 0.05, rz1 = crown[2] - 0.36, rx = 0.15;
-  tube(steer, [[-rx, rackY, rz0], [-rx, rackY, rz1], [rx, rackY, rz1], [rx, rackY, rz0], [-rx, rackY, rz0]], 0.008, C.black, 4);
-  for (const x of [-0.05, 0.05]) tube(steer, [[x, rackY, rz0], [x, rackY, rz1]], 0.006, C.black, 4);
-  // Headlamp on the carrier's front, facing forward.
-  const lamp: V3 = [0, rackY - 0.04, rz1 - 0.02];
+  // Headlamp on the fork crown, facing forward (no front carrier: it hid the road ahead).
+  const lamp: V3 = add(crown, [0, 0.01, -0.09]);
+  tube(steer, [add(crown, [0, 0.01, -0.02]), add(lamp, [0, 0, 0.03])], 0.008, C.black, 4);
   tube(steer, [add(lamp, [0, 0, 0.04]), add(lamp, [0, 0, -0.03])], 0.032, C.chrome, 8);
   disc(steer, add(lamp, [0, 0, -0.03]), [0, 0, -1], 0.03, C.lens, 8);
   disc(steer, add(lamp, [0, 0, 0.04]), [0, 0, 1], 0.032, C.chrome, 8);
