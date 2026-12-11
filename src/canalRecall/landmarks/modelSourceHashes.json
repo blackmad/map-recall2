@@ -1,5 +1,5 @@
 {
-  "toolchain": "89e1b656dbc43ad4458ffec4b372f171121f4df2df20b92ee970e4f151ba723f",
+  "toolchain": "465a0390919d13ff46db5465a19a29c8556bc404b45aa3ab570567ab60ee64fa",
   "models": {
     "abn-amro-hoofdkantoor": "63296458ffcbea6915da8f883c5675da0a0f7c002dbe7696180a331099611daf",
     "academie-theater-dans": "36861a83221bfd61badbd1a3dafeb13f5b6785fc300bf4ffb5fa5aca6b8ad482",
@@ -84,6 +84,7 @@
     "bos-en-lommerplein-kantoor": "47bd6bfdff8b7c07389392867ceb8abd2fed69e14c5a3e1c8fa10a0cbab1fd9b",
     "brakke-grond": "accadcb2d33807c6c4a90740bce21ade75d3922047de5ccbddd8f32a4da8cb10",
     "brand-bij-ca": "ea16c8532b8d541f56b3ad2e037eca3c188939ce2e6b8670b11f6195184b3b1b",
+    "brede-school-kinkerbuurt": "b31da05d09769da0fc7dbbfac2619d62c68e842b0ff3f9a8ab90741c4df4281d",
     "brediusbad": "3438025c99a71c63485a8d744776b49835618b7c6c90a2c28154c0ff3ca04044",
     "breitner-tower": "f2a2e98bc28a9fe2c6f626029087959f42727bf09522e4b2747675bee72d2542",
     "broekmans-koningsplein": "6dcc5fa67a546c6d1889f6869bedb41c9bd49377fd12a39b434fb2540b88b15f",
@@ -420,7 +421,7 @@
     "kuipers-zaanhof-zaanstraat-zuid": "341a48562edc95a1468d8d78e23863c0cc7f05205d04f4fbbcbcbd66c42aad27",
     "kweekschool-machinisten": "3022227ee2b09f7d8399adf298c87b3c51be3fd9090335ed6aebf8e3c5088f43",
     "kweekschool-zeevaart": "5fdd4444cb5f2063b8d5ca50a99c8e53df5f7c09df6ee5333b35d0682ceff199",
-    "lab111": "3865e82753cc0d25a04c5dafd1b539e556761a564efb0d8751a7ae465d6331cd",
+    "lab111": "d8f2ce609ce7aa6a47ecf86d0ac9126290d4bafdd7d7c60a27d2a6cf6c26faa4",
     "lammers-amsteldijk-noord": "6fbb036716e32027988313961512bf267f465cde913f9113ec66efb0a0de7ef9",
     "lammers-amsteldijk-zuid": "09197eaca815b59c6dc81635bb7896f57e041e56361414a4f7afcff63dc5f322",
     "leidsestraat-1": "8d4304602fff1b67670335150e1f4a0afc4c5fab97d8116598bc15ec77fa261b",
@@ -807,6 +808,9 @@
     "westermarkt-1-17": "591f363d9d946493675eb0b481f46982069ed8705b8b0db47674e9eeb8d53007",
     "westermoskee": "6c998ef61491dfe1dbce65453dd9cfbf9dadb5de023e388f6eeff02b0134d561",
     "weteringschans-corner-office": "95d572c62aaa0e2aaa667e94a51ebacaf2313112b14985c04d9c2915cdf8244a",
+    "wg-bastiaansestraat-2-10": "04f459ce8aef7e9c2c8ccd2635ae07c0be390943281551f34259e82e87d09d09",
+    "wg-helmersplantsoen-1-11": "d75258e4ae3c55e0981a075700b3f35edd5a0ef0dcfb89a40e7badb967c55de4",
+    "wg-pesthuislaan-2-88": "bd315eb675435112c77135fa67fcde8f8fe7f77f7a8f2e52aa796b1d78de2987",
     "wiborgeiland-76": "6005464f52775f7a0417b40f097ec018d6ba974a5314b3240bda2ac2aef8a0a0",
     "wilhelmina-ruiterstandbeeld": "5fdab40250c60e13780604bd423aa75b118a88729b3aea6cd7c84e09ca39de0d",
     "wilhelminatoren": "cff5ca60935e8f706362e65e47b218dbef75c5c83bb54939f2ca2ee0179e6843",

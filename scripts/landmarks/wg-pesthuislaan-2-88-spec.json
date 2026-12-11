@@ -1,0 +1,29 @@
+{
+ "id": "wg-pesthuislaan-2-88",
+ "name": "Wilhelmina Gasthuis pavilions, Pesthuislaan 2-88",
+ "category": "ordinary",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 16
+ },
+ "bagYear": 1936,
+ "surveyedSource": "BAG pand 0363100012138947 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts",
+ "identity": {
+  "addresses": "pand 0363100012138947 Pesthuislaan 2-88 (BAG verblijfsobjecten)",
+  "monuments": "none linked in the register snapshot"
+ },
+ "materialOverrides": {
+  "brick": "#7a4a3d",
+  "ochre": "#ddd3bd",
+  "concrete": "#a7a49c",
+  "frame": "#ece9e0",
+  "slate": "#4e5155",
+  "stone": "#e8e6df",
+  "green": "#7a5a40"
+ },
+ "attribution": {
+  "title": "Wilhelmina Gasthuis pavilions, Pesthuislaan 2-88",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
