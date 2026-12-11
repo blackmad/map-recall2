@@ -19,6 +19,7 @@ import { ROW_CROWN_SHAPES, ROW_GABLE_SHAPES, rowCrownRoofRise, type RowCrown, ty
 import { buurtKitEnabled } from '../buurtGenerator/kitFlag.js';
 import { buurtKitOf, frontNormalOf, kitFrontM, KIT_FLAT_RISE_M, KIT_MULLION_SHARE, kitWantsCoping, straightenFeature, type BuurtKitFront } from '../buurtGenerator/kit/frontKit.js';
 import { buurtRoofKitFor, kitDrawsFront } from '../buurtGenerator/kit/roofKit.js';
+import { centrumLookOn, CENTRUM_LOOK_BROWSER_PATH } from '../centrumLook/flag.js';
 
 export type RowCrownFamily = 'cornice' | 'neck' | 'bell' | 'point' | 'step' | 'spout' | 'raised-cornice-dormer';
 export interface RowFrontRecord {
@@ -307,6 +308,8 @@ const records = new Map<string, RowFrontRecord>();
 const key = (id: string) => String(id).replace(/^NL\.IMBAG\.Pand\./, '').slice(-16);
 /** Install the block's records (Node: scripts/world/pipeline.ts from ROW_FRONT_RECORDS; tests directly). */
 export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); for (const r of list) records.set(key(r.pandId), r); }
+/** Add records under the ones installed: a pand that already has a record keeps it (the centrum look, centrumLook/flag.ts). */
+export function addRowFrontRecords(list: readonly RowFrontRecord[]): number { let n = 0; for (const r of list) if (!records.has(key(r.pandId))) { records.set(key(r.pandId), r); n++; } return n; }
 export function rowFrontFor(id: unknown): RowFrontRecord | null { return typeof id === 'string' || typeof id === 'number' ? records.get(key(String(id))) ?? null : null; }
 
 /** The browser's records, under the site root (scripts/house-line/row-front/publish-browser.ts writes them). */
@@ -320,9 +323,14 @@ export const ROW_FRONT_BROWSER_PATH = 'data/front-records/row-front.json';
 let loading: Promise<boolean> | null = null;
 export function loadRowFrontRecords(base = '', fetchFn: typeof fetch | undefined = (globalThis as { fetch?: typeof fetch }).fetch): Promise<boolean> {
   if (!rowFrontOn() || !fetchFn) return Promise.resolve(false);
-  return loading ??= fetchFn(`${base}${ROW_FRONT_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).then(json => {
+  return loading ??= fetchFn(`${base}${ROW_FRONT_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).then(async json => {
     if (!json) return false;
     setRowFrontRecords(rowFrontsFromFile(json));
+    // The centrum look (`?centrumLook=1`, src/canalRecall/centrumLook): its records under the published ones.
+    if (centrumLookOn()) {
+      const look = await fetchFn(`${base}${CENTRUM_LOOK_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (look) addRowFrontRecords(rowFrontsFromFile(look));
+    }
     return records.size > 0;
   }).catch(() => false);
 }

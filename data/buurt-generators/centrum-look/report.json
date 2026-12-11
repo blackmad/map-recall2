@@ -1,0 +1,1733 @@
+{
+ "generatedAt": "2026-12-11T20:39:46.964Z",
+ "pands": 16168,
+ "described": 21963,
+ "held": 4815,
+ "generated": 2731,
+ "skipped": 7658,
+ "skippedReasons": {
+  "minor": 5218,
+  "no-front": 196,
+  "built N": 2093,
+  "front N m": 147,
+  "front top N": 4
+ },
+ "byWijk": {
+  "AJ": {
+   "held": 0,
+   "generated": 579,
+   "gabled": 30,
+   "skipped": 565
+  },
+  "AF": {
+   "held": 560,
+   "generated": 0,
+   "gabled": 165,
+   "skipped": 693
+  },
+  "AC": {
+   "held": 773,
+   "generated": 150,
+   "gabled": 284,
+   "skipped": 612
+  },
+  "AH": {
+   "held": 877,
+   "generated": 4,
+   "gabled": 196,
+   "skipped": 742
+  },
+  "AA": {
+   "held": 0,
+   "generated": 435,
+   "gabled": 107,
+   "skipped": 793
+  },
+  "AE": {
+   "held": 0,
+   "generated": 528,
+   "gabled": 147,
+   "skipped": 531
+  },
+  "AB": {
+   "held": 1604,
+   "generated": 1,
+   "gabled": 410,
+   "skipped": 1887
+  },
+  "AG": {
+   "held": 1001,
+   "generated": 0,
+   "gabled": 301,
+   "skipped": 674
+  },
+  "AD": {
+   "held": 0,
+   "generated": 701,
+   "gabled": 191,
+   "skipped": 554
+  },
+  "AK": {
+   "held": 0,
+   "generated": 333,
+   "gabled": 40,
+   "skipped": 604
+  },
+  "??": {
+   "held": 0,
+   "generated": 0,
+   "gabled": 0,
+   "skipped": 3
+  }
+ },
+ "priors": {
+  "belt|p1800": {
+   "n": 169,
+   "gableShare": 0.08,
+   "gableN": 84,
+   "gables": [
+    [
+     "bell",
+     6
+    ],
+    [
+     "point",
+     4
+    ],
+    [
+     "step",
+     3
+    ],
+    [
+     "neck",
+     2
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     62
+    ],
+    [
+     "casement-toplight",
+     22
+    ],
+    [
+     "sash-small-panes",
+     17
+    ],
+    [
+     "t-window",
+     9
+    ],
+    [
+     "casement-small-panes",
+     5
+    ]
+   ],
+   "whiteFrames": 0.76,
+   "walls": [
+    [
+     "dark-grey-brick",
+     62
+    ],
+    [
+     "brown-brick",
+     25
+    ],
+    [
+     "red-brown-brick",
+     24
+    ],
+    [
+     "purple-brown-brick",
+     19
+    ],
+    [
+     "painted-black",
+     16
+    ],
+    [
+     "pale-grey-stucco",
+     16
+    ],
+    [
+     "cream-render",
+     3
+    ],
+    [
+     "buff-brick",
+     2
+    ]
+   ],
+   "pitchM": 4
+  },
+  "belt|all": {
+   "n": 1859,
+   "gableShare": 0.39,
+   "gableN": 1012,
+   "gables": [
+    [
+     "neck",
+     305
+    ],
+    [
+     "bell",
+     151
+    ],
+    [
+     "point",
+     77
+    ],
+    [
+     "step",
+     27
+    ],
+    [
+     "spout",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     956
+    ],
+    [
+     "sash-small-panes",
+     222
+    ],
+    [
+     "casement-toplight",
+     143
+    ],
+    [
+     "casement-gridded-toplight",
+     31
+    ],
+    [
+     "sash",
+     29
+    ]
+   ],
+   "whiteFrames": 0.81,
+   "walls": [
+    [
+     "dark-grey-brick",
+     676
+    ],
+    [
+     "red-brown-brick",
+     386
+    ],
+    [
+     "brown-brick",
+     222
+    ],
+    [
+     "painted-black",
+     180
+    ],
+    [
+     "purple-brown-brick",
+     172
+    ],
+    [
+     "pale-grey-stucco",
+     104
+    ],
+    [
+     "painted-white",
+     35
+    ],
+    [
+     "buff-brick",
+     30
+    ]
+   ],
+   "pitchM": 3.9
+  },
+  "belt|p1700": {
+   "n": 924,
+   "gableShare": 0.42,
+   "gableN": 512,
+   "gables": [
+    [
+     "neck",
+     168
+    ],
+    [
+     "bell",
+     97
+    ],
+    [
+     "point",
+     39
+    ],
+    [
+     "step",
+     6
+    ],
+    [
+     "spout",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     470
+    ],
+    [
+     "sash-small-panes",
+     133
+    ],
+    [
+     "casement-toplight",
+     54
+    ],
+    [
+     "sash",
+     18
+    ],
+    [
+     "small-over-one",
+     18
+    ]
+   ],
+   "whiteFrames": 0.8,
+   "walls": [
+    [
+     "dark-grey-brick",
+     332
+    ],
+    [
+     "red-brown-brick",
+     211
+    ],
+    [
+     "brown-brick",
+     101
+    ],
+    [
+     "painted-black",
+     91
+    ],
+    [
+     "purple-brown-brick",
+     85
+    ],
+    [
+     "pale-grey-stucco",
+     39
+    ],
+    [
+     "painted-white",
+     24
+    ],
+    [
+     "buff-brick",
+     15
+    ]
+   ],
+   "pitchM": 3.85
+  },
+  "belt|p1600": {
+   "n": 542,
+   "gableShare": 0.47,
+   "gableN": 342,
+   "gables": [
+    [
+     "neck",
+     130
+    ],
+    [
+     "bell",
+     48
+    ],
+    [
+     "point",
+     25
+    ],
+    [
+     "step",
+     12
+    ],
+    [
+     "spout",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     349
+    ],
+    [
+     "sash-small-panes",
+     63
+    ],
+    [
+     "casement-toplight",
+     29
+    ],
+    [
+     "casement-small-panes",
+     7
+    ],
+    [
+     "casement-gridded-toplight",
+     6
+    ]
+   ],
+   "whiteFrames": 0.88,
+   "walls": [
+    [
+     "dark-grey-brick",
+     206
+    ],
+    [
+     "red-brown-brick",
+     104
+    ],
+    [
+     "brown-brick",
+     60
+    ],
+    [
+     "painted-black",
+     58
+    ],
+    [
+     "purple-brown-brick",
+     45
+    ],
+    [
+     "pale-grey-stucco",
+     37
+    ],
+    [
+     "buff-brick",
+     9
+    ],
+    [
+     "painted-white",
+     8
+    ]
+   ],
+   "pitchM": 3.89
+  },
+  "belt|p1860": {
+   "n": 224,
+   "gableShare": 0.15,
+   "gableN": 74,
+   "gables": [
+    [
+     "point",
+     9
+    ],
+    [
+     "step",
+     6
+    ],
+    [
+     "neck",
+     5
+    ],
+    [
+     "spout",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     75
+    ],
+    [
+     "casement-toplight",
+     38
+    ],
+    [
+     "casement-gridded-toplight",
+     11
+    ],
+    [
+     "sash-small-panes",
+     9
+    ],
+    [
+     "t-window",
+     8
+    ]
+   ],
+   "whiteFrames": 0.69,
+   "walls": [
+    [
+     "dark-grey-brick",
+     76
+    ],
+    [
+     "red-brown-brick",
+     47
+    ],
+    [
+     "brown-brick",
+     36
+    ],
+    [
+     "purple-brown-brick",
+     23
+    ],
+    [
+     "painted-black",
+     15
+    ],
+    [
+     "pale-grey-stucco",
+     12
+    ],
+    [
+     "buff-brick",
+     4
+    ],
+    [
+     "cream-render",
+     4
+    ]
+   ],
+   "pitchM": 4.06
+  },
+  "jordaan|p1700": {
+   "n": 318,
+   "gableShare": 0.69,
+   "gableN": 153,
+   "gables": [
+    [
+     "neck",
+     89
+    ],
+    [
+     "bell",
+     80
+    ],
+    [
+     "point",
+     20
+    ],
+    [
+     "step",
+     4
+    ],
+    [
+     "spout",
+     2
+    ]
+   ],
+   "glazing": [
+    [
+     "sash-small-panes",
+     103
+    ],
+    [
+     "tall-upper",
+     91
+    ],
+    [
+     "casement-toplight",
+     44
+    ],
+    [
+     "sash",
+     9
+    ],
+    [
+     "small-over-one",
+     5
+    ]
+   ],
+   "whiteFrames": 0.85,
+   "walls": [
+    [
+     "brown-brick",
+     196
+    ],
+    [
+     "dark-grey-brick",
+     38
+    ],
+    [
+     "painted-black",
+     28
+    ],
+    [
+     "purple-brown-brick",
+     28
+    ],
+    [
+     "red-brown-brick",
+     18
+    ],
+    [
+     "painted-white",
+     5
+    ],
+    [
+     "pale-grey-stucco",
+     2
+    ],
+    [
+     "buff-brick",
+     1
+    ]
+   ],
+   "pitchM": 3.44
+  },
+  "jordaan|all": {
+   "n": 1636,
+   "gableShare": 0.35,
+   "gableN": 645,
+   "gables": [
+    [
+     "bell",
+     146
+    ],
+    [
+     "neck",
+     129
+    ],
+    [
+     "point",
+     99
+    ],
+    [
+     "step",
+     38
+    ],
+    [
+     "spout",
+     8
+    ]
+   ],
+   "glazing": [
+    [
+     "casement-toplight",
+     501
+    ],
+    [
+     "tall-upper",
+     275
+    ],
+    [
+     "sash-small-panes",
+     193
+    ],
+    [
+     "sash",
+     138
+    ],
+    [
+     "two-light",
+     48
+    ]
+   ],
+   "whiteFrames": 0.8,
+   "walls": [
+    [
+     "brown-brick",
+     939
+    ],
+    [
+     "red-brown-brick",
+     282
+    ],
+    [
+     "purple-brown-brick",
+     137
+    ],
+    [
+     "dark-grey-brick",
+     131
+    ],
+    [
+     "painted-black",
+     90
+    ],
+    [
+     "painted-white",
+     20
+    ],
+    [
+     "buff-brick",
+     16
+    ],
+    [
+     "pale-grey-stucco",
+     11
+    ]
+   ],
+   "pitchM": 3.56
+  },
+  "jordaan|p1860": {
+   "n": 980,
+   "gableShare": 0.17,
+   "gableN": 318,
+   "gables": [
+    [
+     "point",
+     55
+    ],
+    [
+     "bell",
+     24
+    ],
+    [
+     "step",
+     19
+    ],
+    [
+     "neck",
+     18
+    ],
+    [
+     "spout",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "casement-toplight",
+     355
+    ],
+    [
+     "sash",
+     118
+    ],
+    [
+     "tall-upper",
+     118
+    ],
+    [
+     "sash-small-panes",
+     41
+    ],
+    [
+     "casement-gridded-toplight",
+     32
+    ]
+   ],
+   "whiteFrames": 0.79,
+   "walls": [
+    [
+     "brown-brick",
+     548
+    ],
+    [
+     "red-brown-brick",
+     226
+    ],
+    [
+     "purple-brown-brick",
+     78
+    ],
+    [
+     "dark-grey-brick",
+     55
+    ],
+    [
+     "painted-black",
+     35
+    ],
+    [
+     "buff-brick",
+     14
+    ],
+    [
+     "painted-white",
+     11
+    ],
+    [
+     "painted-dark",
+     5
+    ]
+   ],
+   "pitchM": 3.6
+  },
+  "jordaan|p1800": {
+   "n": 251,
+   "gableShare": 0.23,
+   "gableN": 120,
+   "gables": [
+    [
+     "bell",
+     29
+    ],
+    [
+     "point",
+     8
+    ],
+    [
+     "neck",
+     6
+    ],
+    [
+     "step",
+     4
+    ],
+    [
+     "spout",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "casement-toplight",
+     91
+    ],
+    [
+     "sash-small-panes",
+     39
+    ],
+    [
+     "tall-upper",
+     24
+    ],
+    [
+     "two-light",
+     16
+    ],
+    [
+     "sash",
+     10
+    ]
+   ],
+   "whiteFrames": 0.77,
+   "walls": [
+    [
+     "brown-brick",
+     146
+    ],
+    [
+     "dark-grey-brick",
+     31
+    ],
+    [
+     "red-brown-brick",
+     28
+    ],
+    [
+     "purple-brown-brick",
+     22
+    ],
+    [
+     "painted-black",
+     21
+    ],
+    [
+     "pale-grey-stucco",
+     2
+    ],
+    [
+     "painted-white",
+     1
+    ]
+   ],
+   "pitchM": 3.46
+  },
+  "jordaan|p1600": {
+   "n": 87,
+   "gableShare": 0.69,
+   "gableN": 54,
+   "gables": [
+    [
+     "neck",
+     16
+    ],
+    [
+     "point",
+     16
+    ],
+    [
+     "bell",
+     13
+    ],
+    [
+     "step",
+     11
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     42
+    ],
+    [
+     "casement-toplight",
+     11
+    ],
+    [
+     "sash-small-panes",
+     10
+    ],
+    [
+     "casement-gridded-toplight",
+     3
+    ],
+    [
+     "casement-pair",
+     1
+    ]
+   ],
+   "whiteFrames": 0.87,
+   "walls": [
+    [
+     "brown-brick",
+     49
+    ],
+    [
+     "red-brown-brick",
+     10
+    ],
+    [
+     "purple-brown-brick",
+     9
+    ],
+    [
+     "dark-grey-brick",
+     7
+    ],
+    [
+     "painted-black",
+     6
+    ],
+    [
+     "painted-white",
+     3
+    ],
+    [
+     "pale-grey-stucco",
+     2
+    ],
+    [
+     "buff-brick",
+     1
+    ]
+   ],
+   "pitchM": 3.6
+  },
+  "nieuwmarkt-lastage|p1800": {
+   "n": 115,
+   "gableShare": 0.15,
+   "gableN": 46,
+   "gables": [
+    [
+     "bell",
+     7
+    ],
+    [
+     "neck",
+     4
+    ],
+    [
+     "point",
+     4
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     34
+    ],
+    [
+     "sash-small-panes",
+     15
+    ],
+    [
+     "casement-toplight",
+     13
+    ],
+    [
+     "small-over-one",
+     5
+    ],
+    [
+     "casement-small-panes",
+     3
+    ]
+   ],
+   "whiteFrames": 0.66,
+   "walls": [
+    [
+     "brown-brick",
+     61
+    ],
+    [
+     "red-brown-brick",
+     19
+    ],
+    [
+     "dark-grey-brick",
+     11
+    ],
+    [
+     "painted-black",
+     7
+    ],
+    [
+     "purple-brown-brick",
+     7
+    ],
+    [
+     "pale-grey-stucco",
+     4
+    ],
+    [
+     "cream-render",
+     3
+    ],
+    [
+     "painted-white",
+     3
+    ]
+   ],
+   "pitchM": 3.8
+  },
+  "nieuwmarkt-lastage|all": {
+   "n": 617,
+   "gableShare": 0.37,
+   "gableN": 254,
+   "gables": [
+    [
+     "neck",
+     67
+    ],
+    [
+     "point",
+     56
+    ],
+    [
+     "bell",
+     49
+    ],
+    [
+     "step",
+     9
+    ],
+    [
+     "spout",
+     2
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     269
+    ],
+    [
+     "sash-small-panes",
+     84
+    ],
+    [
+     "casement-toplight",
+     53
+    ],
+    [
+     "casement-gridded-toplight",
+     25
+    ],
+    [
+     "sash",
+     20
+    ]
+   ],
+   "whiteFrames": 0.8,
+   "walls": [
+    [
+     "brown-brick",
+     332
+    ],
+    [
+     "red-brown-brick",
+     102
+    ],
+    [
+     "dark-grey-brick",
+     53
+    ],
+    [
+     "purple-brown-brick",
+     47
+    ],
+    [
+     "painted-black",
+     27
+    ],
+    [
+     "painted-white",
+     22
+    ],
+    [
+     "pale-grey-stucco",
+     19
+    ],
+    [
+     "cream-render",
+     9
+    ]
+   ],
+   "pitchM": 3.77
+  },
+  "nieuwmarkt-lastage|p1700": {
+   "n": 311,
+   "gableShare": 0.43,
+   "gableN": 135,
+   "gables": [
+    [
+     "neck",
+     45
+    ],
+    [
+     "bell",
+     33
+    ],
+    [
+     "point",
+     33
+    ],
+    [
+     "spout",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     147
+    ],
+    [
+     "sash-small-panes",
+     52
+    ],
+    [
+     "casement-gridded-toplight",
+     16
+    ],
+    [
+     "sash",
+     14
+    ],
+    [
+     "casement-toplight",
+     13
+    ]
+   ],
+   "whiteFrames": 0.85,
+   "walls": [
+    [
+     "brown-brick",
+     166
+    ],
+    [
+     "red-brown-brick",
+     36
+    ],
+    [
+     "dark-grey-brick",
+     34
+    ],
+    [
+     "purple-brown-brick",
+     34
+    ],
+    [
+     "painted-black",
+     13
+    ],
+    [
+     "pale-grey-stucco",
+     11
+    ],
+    [
+     "painted-white",
+     10
+    ],
+    [
+     "cream-render",
+     5
+    ]
+   ],
+   "pitchM": 3.7
+  },
+  "nieuwmarkt-lastage|p1600": {
+   "n": 81,
+   "gableShare": 0.57,
+   "gableN": 44,
+   "gables": [
+    [
+     "neck",
+     14
+    ],
+    [
+     "point",
+     10
+    ],
+    [
+     "bell",
+     9
+    ],
+    [
+     "step",
+     6
+    ],
+    [
+     "spout",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     47
+    ],
+    [
+     "sash-small-panes",
+     14
+    ],
+    [
+     "casement-toplight",
+     7
+    ],
+    [
+     "casement-gridded-toplight",
+     3
+    ],
+    [
+     "cross-transom",
+     1
+    ]
+   ],
+   "whiteFrames": 0.91,
+   "walls": [
+    [
+     "brown-brick",
+     50
+    ],
+    [
+     "red-brown-brick",
+     10
+    ],
+    [
+     "purple-brown-brick",
+     6
+    ],
+    [
+     "dark-grey-brick",
+     5
+    ],
+    [
+     "painted-black",
+     4
+    ],
+    [
+     "painted-white",
+     3
+    ],
+    [
+     "pale-grey-stucco",
+     3
+    ]
+   ],
+   "pitchM": 3.7
+  },
+  "nieuwmarkt-lastage|p1860": {
+   "n": 110,
+   "gableShare": 0.17,
+   "gableN": 29,
+   "gables": [
+    [
+     "point",
+     9
+    ],
+    [
+     "neck",
+     4
+    ],
+    [
+     "step",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     41
+    ],
+    [
+     "casement-toplight",
+     20
+    ],
+    [
+     "casement-gridded-toplight",
+     4
+    ],
+    [
+     "casement-sidelights-toplight",
+     3
+    ],
+    [
+     "sash",
+     3
+    ]
+   ],
+   "whiteFrames": 0.71,
+   "walls": [
+    [
+     "brown-brick",
+     55
+    ],
+    [
+     "red-brown-brick",
+     37
+    ],
+    [
+     "painted-white",
+     6
+    ],
+    [
+     "buff-brick",
+     4
+    ],
+    [
+     "dark-grey-brick",
+     3
+    ],
+    [
+     "painted-black",
+     3
+    ],
+    [
+     "cream-render",
+     1
+    ],
+    [
+     "pale-grey-stucco",
+     1
+    ]
+   ],
+   "pitchM": 3.95
+  },
+  "de-weteringschans|p1860": {
+   "n": 362,
+   "gableShare": 0.1,
+   "gableN": 124,
+   "gables": [
+    [
+     "point",
+     11
+    ],
+    [
+     "step",
+     10
+    ],
+    [
+     "neck",
+     4
+    ],
+    [
+     "bell",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     199
+    ],
+    [
+     "casement-toplight",
+     51
+    ],
+    [
+     "arched",
+     5
+    ],
+    [
+     "cross",
+     5
+    ],
+    [
+     "sash",
+     2
+    ]
+   ],
+   "whiteFrames": 0.75,
+   "walls": [
+    [
+     "brown-brick",
+     216
+    ],
+    [
+     "red-brown-brick",
+     53
+    ],
+    [
+     "dark-grey-brick",
+     32
+    ],
+    [
+     "painted-black",
+     17
+    ],
+    [
+     "purple-brown-brick",
+     16
+    ],
+    [
+     "cream-render",
+     10
+    ],
+    [
+     "pale-grey-stucco",
+     6
+    ],
+    [
+     "buff-brick",
+     5
+    ]
+   ],
+   "pitchM": 4.33
+  },
+  "de-weteringschans|all": {
+   "n": 883,
+   "gableShare": 0.32,
+   "gableN": 413,
+   "gables": [
+    [
+     "neck",
+     92
+    ],
+    [
+     "point",
+     45
+    ],
+    [
+     "bell",
+     41
+    ],
+    [
+     "step",
+     17
+    ],
+    [
+     "spout",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     469
+    ],
+    [
+     "casement-toplight",
+     82
+    ],
+    [
+     "sash-small-panes",
+     42
+    ],
+    [
+     "small-over-one",
+     15
+    ],
+    [
+     "sash",
+     12
+    ]
+   ],
+   "whiteFrames": 0.75,
+   "walls": [
+    [
+     "brown-brick",
+     543
+    ],
+    [
+     "red-brown-brick",
+     112
+    ],
+    [
+     "dark-grey-brick",
+     84
+    ],
+    [
+     "painted-black",
+     53
+    ],
+    [
+     "purple-brown-brick",
+     35
+    ],
+    [
+     "painted-white",
+     17
+    ],
+    [
+     "cream-render",
+     15
+    ],
+    [
+     "pale-grey-stucco",
+     15
+    ]
+   ],
+   "pitchM": 4.02
+  },
+  "de-weteringschans|p1800": {
+   "n": 156,
+   "gableShare": 0.25,
+   "gableN": 64,
+   "gables": [
+    [
+     "point",
+     10
+    ],
+    [
+     "bell",
+     9
+    ],
+    [
+     "neck",
+     6
+    ],
+    [
+     "spout",
+     2
+    ],
+    [
+     "step",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     71
+    ],
+    [
+     "casement-toplight",
+     21
+    ],
+    [
+     "small-over-one",
+     3
+    ],
+    [
+     "cross",
+     1
+    ],
+    [
+     "sash",
+     1
+    ]
+   ],
+   "whiteFrames": 0.64,
+   "walls": [
+    [
+     "brown-brick",
+     96
+    ],
+    [
+     "red-brown-brick",
+     23
+    ],
+    [
+     "dark-grey-brick",
+     18
+    ],
+    [
+     "painted-black",
+     11
+    ],
+    [
+     "painted-white",
+     4
+    ],
+    [
+     "purple-brown-brick",
+     3
+    ],
+    [
+     "pale-grey-stucco",
+     1
+    ]
+   ],
+   "pitchM": 3.85
+  },
+  "de-weteringschans|p1700": {
+   "n": 227,
+   "gableShare": 0.57,
+   "gableN": 136,
+   "gables": [
+    [
+     "neck",
+     72
+    ],
+    [
+     "point",
+     19
+    ],
+    [
+     "bell",
+     12
+    ],
+    [
+     "step",
+     3
+    ],
+    [
+     "spout",
+     1
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     115
+    ],
+    [
+     "sash-small-panes",
+     34
+    ],
+    [
+     "small-over-one",
+     9
+    ],
+    [
+     "sash",
+     8
+    ],
+    [
+     "casement-toplight",
+     5
+    ]
+   ],
+   "whiteFrames": 0.81,
+   "walls": [
+    [
+     "brown-brick",
+     138
+    ],
+    [
+     "dark-grey-brick",
+     30
+    ],
+    [
+     "painted-black",
+     18
+    ],
+    [
+     "purple-brown-brick",
+     13
+    ],
+    [
+     "red-brown-brick",
+     13
+    ],
+    [
+     "painted-white",
+     7
+    ],
+    [
+     "cream-render",
+     4
+    ],
+    [
+     "pale-grey-stucco",
+     4
+    ]
+   ],
+   "pitchM": 3.75
+  },
+  "de-weteringschans|p1600": {
+   "n": 138,
+   "gableShare": 0.28,
+   "gableN": 89,
+   "gables": [
+    [
+     "bell",
+     17
+    ],
+    [
+     "neck",
+     10
+    ],
+    [
+     "point",
+     5
+    ],
+    [
+     "step",
+     3
+    ]
+   ],
+   "glazing": [
+    [
+     "tall-upper",
+     84
+    ],
+    [
+     "sash-small-panes",
+     7
+    ],
+    [
+     "casement-toplight",
+     5
+    ],
+    [
+     "casement-small-panes",
+     3
+    ],
+    [
+     "small-over-one",
+     2
+    ]
+   ],
+   "whiteFrames": 0.75,
+   "walls": [
+    [
+     "brown-brick",
+     93
+    ],
+    [
+     "red-brown-brick",
+     23
+    ],
+    [
+     "painted-black",
+     7
+    ],
+    [
+     "dark-grey-brick",
+     4
+    ],
+    [
+     "pale-grey-stucco",
+     4
+    ],
+    [
+     "purple-brown-brick",
+     3
+    ],
+    [
+     "painted-white",
+     2
+    ],
+    [
+     "cream-render",
+     1
+    ]
+   ],
+   "pitchM": 4.35
+  }
+ }
+}
