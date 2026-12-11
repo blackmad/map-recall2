@@ -58,6 +58,12 @@ export const MARKET_TONES = {
   cheese: '#e2b94e',
   cheeseRind: '#b8862f',
   bucket: '#3b3f3c',
+  /** Ten Kate (2025-07-31): black tarps hung on the backs and ends of the white-roofed frames. */
+  tarp: '#2a2c2e',
+  /** The traders' bright green crates and wheelie bins (2025-07-31, 2024-12-11), cardboard boxes. */
+  crateBright: '#2f8a43',
+  bin: '#3d6e3f',
+  cardboard: '#b08a5c',
   glass: '#3a4a52',
   tyre: '#26282a',
   white: '#ece9e1',
@@ -80,8 +86,10 @@ export function shadeOf(hex: string, k: number): string {
 export type MarketPartId =
   | 'stall-frame' | 'stall-table' | 'roof-plain' | 'roof-striped' | 'roof-parasol'
   | 'goods-produce' | 'goods-fabric' | 'goods-fish' | 'goods-general' | 'goods-cheese' | 'goods-flowers'
-  | 'van' | 'stall-bare' | 'roof-open' | 'roof-open-striped' | 'goods-rack' | 'goods-bolts';
-export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts'];
+  | 'van' | 'stall-bare' | 'roof-open' | 'roof-open-striped' | 'goods-rack' | 'goods-bolts'
+  | 'roof-flat' | 'stall-crates' | 'flag-feather';
+/** `roof-flat`, `stall-crates`, `flag-feather` (lane tenkatemarkt-20261211): the Ten Katemarkt's own stall fronts. */
+export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather'];
 /** `rack` and `bolts` (lane market-stalls-20261120): the Dappermarkt's clothes rails and the Westerstraat's fabric piles. */
 export type GoodsKind = 'produce' | 'fabric' | 'fish' | 'general' | 'cheese' | 'flowers' | 'rack' | 'bolts';
 export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', 'general', 'cheese', 'flowers', 'rack', 'bolts'];
@@ -94,6 +102,7 @@ export const MARKET_TRI_CAPS: Readonly<Record<MarketPartId, number>> = {
   'stall-frame': 64, 'stall-table': 64, 'roof-plain': 40, 'roof-striped': 140, 'roof-parasol': 40,
   'goods-produce': 140, 'goods-fabric': 160, 'goods-fish': 120, 'goods-general': 140, 'goods-cheese': 140, 'goods-flowers': 140,
   van: 160, 'stall-bare': 120, 'roof-open': 40, 'roof-open-striped': 140, 'goods-rack': 160, 'goods-bolts': 140,
+  'roof-flat': 48, 'stall-crates': 80, 'flag-feather': 48,
 };
 export const STALL_TRI_CAP = 360;
 /**
@@ -407,10 +416,63 @@ export function bareModel(): MarketMesh {
   return b.done('stall-bare');
 }
 
+/**
+ * Flat-roofed frame (lane tenkatemarkt-20261211; the Ten Katemarkt 2025-07-31 Bellamystraat end and 2024-12-11 Kinkerstraat
+ * end): a level white canvas over the frame with a deep white header board along the aisle, the trader's black tarps
+ * hung down the back and the back half of both ends. Canvas and board take the instance tone.
+ */
+export function flatRoofModel(): MarketMesh {
+  // The canvas follows the frame's rails (roofZ: 2.4 m at the front posts, 2.8 m at the back), which from the aisle reads
+  // level behind the deep header board.
+  const b = new Soup(), T = MARKET_TONES, R = S.roofLength / 2, y0 = S.overhang * 0.7, y1 = -S.depth - 0.05, z0 = roofZ(y0) + 0.03, z1 = roofZ(y1) + 0.03, board = 0.36;
+  b.quad2([-R, y1, z1], [R, y1, z1], [R, y0, z0], [-R, y0, z0], SLOT);
+  // Header board: front face and its lip under the canvas edge.
+  b.quad2([-R, y0, z0 + 0.06], [R, y0, z0 + 0.06], [R, y0, z0 - board], [-R, y0, z0 - board], SLOT);
+  b.quad2([-R, y0, z0 - board], [R, y0, z0 - board], [R, y0 - 0.12, z0 - board], [-R, y0 - 0.12, z0 - board], T.steel);
+  // Tarps: the back down to 0.45 m, the back half of each end.
+  const yh = -S.counterDepth - 0.1;
+  b.quad2([-L, -S.depth, 0.45], [L, -S.depth, 0.45], [L, -S.depth, roofZ(-S.depth)], [-L, -S.depth, roofZ(-S.depth)], T.tarp);
+  for (const x of [-L, L]) b.quad2([x, -S.depth, 0.45], [x, yh, 0.6], [x, yh, roofZ(yh)], [x, -S.depth, roofZ(-S.depth)], T.tarp);
+  return b.done('roof-flat');
+}
+
+/**
+ * The trader's kit beside the counter (Ten Katemarkt 2025-07-31, 2024-12-11): stacks of bright green crates and a green
+ * wheelie bin behind one end of the counter, a cardboard box on top. Stands inside the frame (behind the counter).
+ */
+export function cratesModel(): MarketMesh {
+  const b = new Soup(), T = MARKET_TONES, y0 = -S.depth + 0.12, y1 = -S.counterDepth - 0.08;
+  const x0 = L - 1.25;
+  // Two stacks of crates (0.4 x 0.6 x 0.24 each), one four high, one three high.
+  for (const [k, n] of [[0, 4], [1, 3]] as const) b.box(x0 + k * 0.45, y1 - 0.62, 0, x0 + k * 0.45 + 0.4, y1, n * 0.24, T.crateBright, true);
+  b.box(x0 + 0.47, y1 - 0.58, 0.72, x0 + 0.85, y1 - 0.08, 0.98, T.cardboard, true);
+  // Wheelie bin (0.58 x 0.72 x 1.07) at the back corner, lid slightly proud.
+  b.box(L - 0.68, y0, 0, L - 0.1, y0 + 0.62, 1.0, T.bin, false);
+  b.box(L - 0.7, y0 - 0.03, 1.0, L - 0.08, y0 + 0.66, 1.07, T.bin, true);
+  return b.done('stall-crates');
+}
+
+/**
+ * Feather flag (the Ten Katemarkt's "Onze Vis" teardrop banner, 2024-12-11): a 3 m pole with a curved sail, printed band
+ * across it. Stands just clear of the canvas edge at the stall's end. The sail takes the instance tone.
+ */
+export function featherFlagModel(): MarketMesh {
+  const b = new Soup(), T = MARKET_TONES, x = -L + 0.15, y = S.overhang + 0.12, H0 = 0.35, H1 = 3.1, n = 8;
+  b.box(x - 0.015, y - 0.015, 0, x + 0.015, y + 0.015, H1, T.rack, false);
+  // Sail: the pole edge and a bowed outer edge, widest (0.75 m) two-thirds up, curling to the pole at the top.
+  const edge = (t: number): V => { const z = H0 + (H1 - H0) * t, w = 0.75 * Math.sin(Math.PI * Math.min(1, t * 1.05)) ** 0.8 * (t < 0.9 ? 1 : 1 - (t - 0.9) * 6); return [x + Math.max(0.04, w), y, z]; };
+  for (let i = 0; i < n; i++) {
+    const ta = i / n, tb = (i + 1) / n, a = edge(ta), c = edge(tb), za = H0 + (H1 - H0) * ta, zb = H0 + (H1 - H0) * tb;
+    b.quad2([x, y, za], a, c, [x, y, zb], i === 3 || i === 5 ? MARKET_TONES.white : SLOT);
+  }
+  return b.done('flag-feather');
+}
+
 export const MARKET_MODELS: Readonly<Record<MarketPartId, () => MarketMesh>> = {
   'stall-frame': frameModel, 'stall-table': tableModel, 'roof-plain': roofPlainModel, 'roof-striped': roofStripedModel, 'roof-parasol': parasolModel,
   'goods-produce': produceModel, 'goods-fabric': fabricModel, 'goods-fish': fishModel, 'goods-general': generalModel,
   'goods-cheese': cheeseModel, 'goods-flowers': flowersModel, van: vanModel, 'stall-bare': bareModel,
   'roof-open': roofOpenModel, 'roof-open-striped': roofOpenStripedModel, 'goods-rack': rackModel, 'goods-bolts': boltsModel,
+  'roof-flat': flatRoofModel, 'stall-crates': cratesModel, 'flag-feather': featherFlagModel,
 };
 export const goodsPart = (k: GoodsKind): MarketPartId => `goods-${k}` as MarketPartId;
