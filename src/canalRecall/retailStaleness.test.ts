@@ -121,3 +121,17 @@ test('a registered company name is never lettered as the successor', () => {
   assert.equal(s.verdict, 'stale');
   assert.equal(s.successor, undefined);
 });
+
+test('?shopStale=1 swaps a row even when a compiled world cell already stamped it; off leaves it', async () => {
+  const { setShopTemplates, decorateShopTemplate } = await import('./shopfronts.js');
+  const id = 'NL.IMBAG.Pand.0363100012156758';
+  setShopTemplates({ version: 1, templates: ['florist'], buildings: { [id]: [0, 4.8717, 52.371369, 'FLOWERS POWERS'] }, stale: { [id]: ['deli', 4.8717, 52.371369, 'STACKS DELI'] } });
+  const baked = { type: 'Feature', geometry: null, properties: { id, shopTemplate: ['florist', 4.8717, 52.371369, 'FLOWERS POWERS'] } } as any;
+  const g = globalThis as { __canalRecallShopStale?: boolean };
+  try {
+    g.__canalRecallShopStale = false;
+    assert.deepEqual(decorateShopTemplate(baked).properties.shopTemplate, ['florist', 4.8717, 52.371369, 'FLOWERS POWERS']);
+    g.__canalRecallShopStale = true;
+    assert.deepEqual(decorateShopTemplate(baked).properties.shopTemplate, ['deli', 4.8717, 52.371369, 'STACKS DELI']);
+  } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});

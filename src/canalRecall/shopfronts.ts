@@ -146,7 +146,9 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane shop-tenant-data (`?shopStale=1`, retailStaleness.ts): a stale row draws its successor (template by name).
   const succ = row && templates.stale?.[id] && shopStaleOn() ? templates.stale[id] : undefined;
   if (succ) row = succ[4] === 1 ? [0, succ[1], succ[2], succ[3], 1] : [0, succ[1], succ[2], succ[3]];
-  const name = row && feature.properties.shopTemplate === undefined ? succ?.[0] ?? templates.templates[row[0]] : undefined;
+  // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
+  // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
+  const name = row && (feature.properties.shopTemplate === undefined || succ) ? succ?.[0] ?? templates.templates[row[0]] : undefined;
   const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
   const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
