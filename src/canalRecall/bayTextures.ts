@@ -12,6 +12,7 @@ import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
+import { paintSurfaceMarks, surfaceMarks, wallSurfaceOn, type CellPart } from './look/wallSurface.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -74,7 +75,12 @@ export interface BayVariant {
   groundWide?: boolean;
 }
 
-export const variantKey = (v: BayVariant, look: Look) =>
+/** The cell's wall is the smooth (painted, render) wall, not brick (wall() below). */
+export const isSmoothCell = (v: Pick<BayVariant, 'archetype' | 'wallMaterial'>): boolean => v.wallMaterial === 'smooth' || (v.archetype === 'modern' && v.wallMaterial !== 'brick');
+/** Lane E (`?wallSurface=1`, look/wallSurface.ts): a smooth cell paints a plaster or render surface. Read once, as the cells are. */
+const WALL_SURFACE = wallSurfaceOn();
+export const variantKey = (v: BayVariant, look: Look) => variantKeyBase(v, look) + (WALL_SURFACE && isSmoothCell(v) ? '|ws1' : '');
+const variantKeyBase = (v: BayVariant, look: Look) =>
   `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}${v.pair ? `|p:${v.pair}` : ''}${v.groundWide ? '|gw' : ''}`;
 
 /** Building-level choices, derived from a seed so every wall of a building agrees. */
@@ -136,10 +142,18 @@ export function isDrawable(source: CanvasImageSource): boolean {
   return true;
 }
 
-function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth'): void {
+function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth', kind?: BayKind): void {
   const { ctx } = p;
   if (p.pass === 'mask') { p.fill('wall', ''); ctx.fillRect(0, 0, w, h); return; }
   const smooth = material === 'smooth' || archetype === 'modern' && material !== 'brick';
+  if (smooth && WALL_SURFACE) {
+    // Lane E (`?wallSurface=1`): faint plaster (pre-1945 painted cells) or render (modern smooth cells) mottling over the
+    // white base the tint colours; no lines or joints. Off: the flat cell below, byte-identical.
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    const part: CellPart = kind === 'plain' ? 'plain' : kind === 'upper' || kind === 'upperTall' || kind === 'attic' ? 'upper' : 'ground';
+    paintSurfaceMarks(ctx, surfaceMarks(archetype === 'modern' ? 'render' : 'stucco', part, w, h));
+    return;
+  }
   if (smooth || !isDrawable(brick)) {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = smooth ? 'rgba(0,0,0,0.05)' : 'rgba(60,30,20,0.16)'; ctx.lineWidth = 2;
@@ -722,7 +736,7 @@ export const isBareBay = (kind: BayKind): boolean => kind === 'plain';
 
 function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImageSource): void {
   const { ctx } = p;
-  wall(p, w, h, brick, v.archetype, v.wallMaterial);
+  wall(p, w, h, brick, v.archetype, v.wallMaterial, v.kind);
   if(v.facadeAssembly==='stacked-open-balcony'&&(v.kind==='ground'||v.kind==='groundDoor')){
     p.shade(()=>{ctx.strokeStyle='rgba(0,0,0,.19)';ctx.lineWidth=2;for(let row=0,y=12;y<h;y+=38,row++){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();for(let x=(row%2)*65;x<w;x+=130){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+38);ctx.stroke();}}});
   }

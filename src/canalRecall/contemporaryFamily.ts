@@ -24,6 +24,7 @@
 import WALLS from './contemporary-walls.json' with { type: 'json' };
 import { unitDraw } from './buurtProfiles/profiles.js';
 import { modernPandWall } from './buurtProfiles/modernPandWalls.js';
+import { postwarFinishOn, postwarRunWall } from './look/postwarFinish.js';
 
 export function newbuildFamilyEnabled(): boolean {
   const g = globalThis as { __canalRecallNewbuildFamily?: boolean; location?: { search?: string } };
@@ -103,14 +104,25 @@ export const setbackTagged = (id: string): boolean => SETBACK.has(shortId(id));
  * The contemporary look of a dated housing pand, or null (flag off, before CONTEMPORARY_FROM_YEAR, not housing).
  * Deterministic per id.
  */
-export function contemporaryLookFor(f: { id: string; year: number | null; heightM: number; use: string; at?: readonly [number, number] }): ContemporaryLook | null {
+export function contemporaryLookFor(f: { id: string; year: number | null; heightM: number; use: string; at?: readonly [number, number]; run?: string | null }, finishRule = postwarFinishOn()): ContemporaryLook | null {
   if (!newbuildFamilyEnabled() || f.year === null || f.year < CONTEMPORARY_FROM_YEAR || f.use !== 'housing') return null;
   const area = f.at ? contemporaryAreaAt(f.at[0], f.at[1]) : null;
   const areaWalls = area && AREAS[area].walls.length >= MIN_AREA_SAMPLES ? AREAS[area].walls : null;
   const pool = areaWalls ?? POOLED;
   // The pand's own measured front outranks every area draw (round 2: the draw put orange brick on a dark front).
   const own = ownContemporaryWall(f.id);
-  const code = own ?? pool[Math.floor(unitDraw(f.id, 'contemporary-wall') * pool.length)];
+  let code = own ?? pool[Math.floor(unitDraw(f.id, 'contemporary-wall') * pool.length)];
+  // Lane E (`?wallSurface=1`, modernFacades.ts postwarFinish): never a dice roll between finishes. Unmeasured: the run's
+  // measured wall, else the pool's majority finish (every area's measured fronts are mostly brick: Kwakersstraat
+  // w449011930, note 2a163e97, drew pale render from the pooled walls), the draw redrawn among the pool's fronts of it.
+  if (finishRule && !own) {
+    const runWall = f.run ? postwarRunWall(f.run) : null;
+    if (runWall) code = `${runWall.painted ? 'p' : 'b'}${runWall.hex.slice(1)}`;
+    else {
+      const painted = pool.filter(c => c[0] === 'p').length / pool.length > 0.5, same = pool.filter(c => (c[0] === 'p') === painted);
+      if ((code[0] === 'p') !== painted && same.length) code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];
+    }
+  }
   const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
   const windows = (area && AREA_WINDOWS[area]) || POOLED_WINDOWS;
   const style: ContemporaryStyle = BANDS.has(shortId(f.id)) ? 'band' : TALL.has(shortId(f.id)) ? 'tall' : painted ? 'smoothDark'
