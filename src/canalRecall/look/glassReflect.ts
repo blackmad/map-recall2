@@ -132,8 +132,7 @@ const v3 = (c: readonly number[]) => `vec3(${c.map(f).join(', ')})`;
  * world (the shared frame draws with an identity view matrix, so view space is the east/north/up world; the caller
  * turns view-space vectors into the world with viewMatrix all the same).
  */
-export const GLASS_REFLECT_GLSL = /* glsl */ `
-vec3 cityGlassEnv(vec3 r) {
+const GLASS_ENV_GLSL = /* glsl */ `vec3 cityGlassEnv(vec3 r) {
   float w = ${f(bandWidth(GLASS_REFLECT.roughness))};
   float up = smoothstep(${f(GLASS_REFLECT.skyline)}, 1.0, r.z);
   float skyK = smoothstep(${f(GLASS_REFLECT.skyline)} - w, ${f(GLASS_REFLECT.skyline)} + w, r.z);
@@ -144,7 +143,9 @@ vec3 cityGlassEnv(vec3 r) {
   vec3 s = mix(mix(${v3(GLASS_ENV_LINEAR.horizon)}, ${v3(GLASS_ENV_LINEAR.zenith)}, up), ${v3(GLASS_ENV_LINEAR.cloud)}, ${f(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
   vec3 b = mix(${v3(GLASS_ENV_LINEAR.street)}, ${v3(GLASS_ENV_LINEAR.facades)}, lowK);
   return mix(b, s, skyK);
-}
+}`;
+export const GLASS_REFLECT_GLSL = /* glsl */ `
+${GLASS_ENV_GLSL}
 vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   float nv = clamp(dot(n, v), 0.0, 1.0);
   vec3 r = 2.0 * nv * n - v;
@@ -154,4 +155,100 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   vec3 F = f0 + (max(vec3(${f(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
   keep = (1.0 - F) * ${f(1 - GLASS_REFLECT.metalness)};
   return F * (cityGlassEnv(r) + glint * ${v3(GLASS_ENV_LINEAR.sun)});
+}`;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Glass with a view (`?glassView=1`, lane glass-view-20261211, docs/handoffs/lane-depth-glass-view-20261211.md B1)
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Ordinary glass (the analytic windows of the facade chunks, look/windowSdf.ts, and the stock glass slot of kit and
+ * recipe meshes) drew one gradient at the mean luma measured over 1,921 fronts (look/cityGlass.ts), lit by Lambert: the
+ * mean is right, the picture is not. Real glass is dark where it shows a room or the row opposite and bright where it
+ * mirrors the sky, and it changes as you ride. Under the flag the glass is a radiance, not an albedo (no Lambert, no
+ * `wsGlassGain`):
+ *
+ *   v = to the eye, n = the wall's normal (world, east/north/up), r = reflect(-v, n)
+ *   F        = f0 + (1 - f0)(1 - n.v)^5                     f0 0.06 (clear float glass)
+ *   R        = min(F gain, 1)                                gain stands in for the sky's dynamic range over a room
+ *   interior = I0 (1 + spread (2 hash - 1))                  hash constant over one window (bay, storey, window index)
+ *   glass    = interior (1 - R) + env(r) R                   env = cityGlassEnv, the landmark glass's sky/row/street
+ *
+ * Seen square-on a window mirrors about f0 x gain of its view; at a glancing angle it is a mirror. A rider's eye sees a
+ * ground-floor window reflect the row opposite (dark) and an upper window the sky. No texture sample, no uniform:
+ * arithmetic only. Tagged reflective glass (`reflect`) and measured glass (the glassTint layer) are unchanged.
+ */
+export const GLASS_VIEW_PARAM = 'glassView';
+
+/** Off by default in the lane; `?glassView=1`, `window.__canalRecallGlassView = true` or GLASS_VIEW=1 turns it on. */
+export function glassViewEnabled(search?: string): boolean {
+  try {
+    const g = globalThis as any;
+    if (search === undefined && typeof g.__canalRecallGlassView === 'boolean') return g.__canalRecallGlassView;
+    const q = search ?? g.location?.search;
+    if (q !== undefined) return new URLSearchParams(q).get(GLASS_VIEW_PARAM) === '1';
+    return g.process?.env?.GLASS_VIEW === '1';
+  } catch { return false; }
+}
+
+/**
+ * Step 1 measurement (temporary, `?glassDebug=1` or `window.__canalRecallGlassDebug = true`): every glass path the city
+ * look draws paints a flat colour (GLASS_DEBUG_CLASSES), so a frame counts where glass pixels come from.
+ */
+export function glassDebugEnabled(): boolean {
+  try {
+    const g = globalThis as any;
+    if (typeof g.__canalRecallGlassDebug === 'boolean') return g.__canalRecallGlassDebug;
+    return new URLSearchParams(g.location?.search ?? '').get('glassDebug') === '1';
+  } catch { return false; }
+}
+/** The debug classes (sRGB bytes): which code path drew the glass pixel. */
+export const GLASS_DEBUG_CLASSES = [
+  { name: 'analytic windows (windowSdf)', rgb: [255, 0, 0] },
+  { name: 'painted cell glass (heuristic: untinted grey-blue texel)', rgb: [0, 255, 0] },
+  { name: 'kit/recipe stock glass slot', rgb: [0, 0, 255] },
+  { name: 'measured glass slot (glassTint)', rgb: [0, 255, 255] },
+  { name: 'tagged reflective glass', rgb: [255, 0, 255] },
+] as const;
+
+/**
+ * The view's constants. interior: a dark warm neutral at sRGB luma 0.18 (#322d29); gain and the interior level are
+ * tuned so the mean glass luma over the glass pixels at the pinned Brederodestraat poses stays within 10 % of the
+ * measured rule's (lane hand-back).
+ */
+export const GLASS_VIEW = {
+  f0: 0.06,
+  gain: 3.5,
+  interior: '#322d29',
+  spread: 0.15,
+} as const;
+export const GLASS_VIEW_INTERIOR_LINEAR = linHex(GLASS_VIEW.interior);
+
+/** The view's reflectance R = min(F gain, 1) for n.v = `nv`. */
+export const glassViewR = (nv: number, P: { f0: number; gain: number } = GLASS_VIEW): number => {
+  const c = Math.max(0, Math.min(1, nv));
+  return Math.min((P.f0 + (1 - P.f0) * (1 - c) ** 5) * P.gain, 1);
+};
+
+/** TS twin of `cityGlassView`: linear radiance of ordinary glass for n (unit, world), v (unit, toward the eye), hash 0..1. */
+export function glassViewInto(n: readonly number[], v: readonly number[], hash: number, out: Float64Array | number[], P: typeof GLASS_VIEW = GLASS_VIEW): void {
+  const nv = Math.max(0, Math.min(1, n[0] * v[0] + n[1] * v[1] + n[2] * v[2]));
+  const env = [0, 0, 0];
+  glassEnvInto(2 * nv * n[0] - v[0], 2 * nv * n[1] - v[1], 2 * nv * n[2] - v[2], env);
+  const R = glassViewR(nv, P), k = 1 + P.spread * (2 * hash - 1), I = P === GLASS_VIEW ? GLASS_VIEW_INTERIOR_LINEAR : linHex(P.interior);
+  for (let c = 0; c < 3; c++) out[c] = I[c] * k * (1 - R) + env[c] * R;
+}
+
+/**
+ * GLSL: `cityGlassView(n, v, hash)` (world n and v as in cityGlassReflect) and `cityGlassHash(key)`, a hash constant
+ * over a window. Carries cityGlassEnv, so a program never includes both this and GLASS_REFLECT_GLSL (cityLook.ts).
+ */
+export const GLASS_VIEW_GLSL = /* glsl */ `
+${GLASS_ENV_GLSL}
+float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+vec3 cityGlassView(vec3 n, vec3 v, float hash) {
+  float nv = clamp(dot(n, v), 0.0, 1.0);
+  float R = min((${f(GLASS_VIEW.f0)} + ${f(1 - GLASS_VIEW.f0)} * pow(1.0 - nv, 5.0)) * ${f(GLASS_VIEW.gain)}, 1.0);
+  vec3 interior = ${v3(GLASS_VIEW_INTERIOR_LINEAR)} * (1.0 + ${f(GLASS_VIEW.spread)} * (2.0 * hash - 1.0));
+  return mix(interior, cityGlassEnv(2.0 * nv * n - v), R);
 }`;

@@ -53,10 +53,10 @@ import { ruledSlotSource } from './wallRule.ts';
 import { brickLiftV2Tint } from './brickLift.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
-import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, type CellDebug } from './windowSdf.ts';
+import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
-import { GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, glassReflectEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
+import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_GLSL, glassDebugEnabled, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 
 // ---------------------------------------------------------------------------
@@ -414,13 +414,28 @@ export type CityVariant = {
    * only; absent, every key, define and program is the text it was before.
    */
   reflect?: boolean;
+  /**
+   * Glass with a view (`?glassView=1`, look/glassReflect.ts GLASS_VIEW_GLSL): the analytic windows' glass (chunks with
+   * `windows`) and the stock glass slot (slot meshes) draw the analytic view over a dark interior. Absent, the page
+   * flag decides (glassViewEnabled); lit only, never with `records` or `reflect`. Off, every key, define and program is
+   * the text it was before.
+   */
+  glassView?: boolean;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
 export const recordsOn = (v: CityVariant): boolean => !!v.records && v.lit && v.kind === 'chunk';
+/** The glass view applies to lit facade chunks with analytic windows and lit slot meshes, never with records or reflect. */
+const glassViewApplies = (v: CityVariant): boolean => v.lit && !recordsOn(v) && !reflectOn(v) && (v.kind === 'slot' || !!v.windows);
+export const glassViewOn = (v: CityVariant): boolean => (v.glassView ?? glassViewEnabled()) && glassViewApplies(v);
+/** Step 1's debug paint (`?glassDebug=1`, temporary): the glass-view programs plus the reflect variant, painted by path. */
+export const glassDebugOn = (v: CityVariant): boolean => glassDebugEnabled() && v.lit && !recordsOn(v) && (reflectOn(v) || glassViewApplies(v));
+/** The view's text runs in the debug paint too (the paint needs its glass share). */
+const glassViewText = (v: CityVariant): boolean => glassViewOn(v) || (glassDebugOn(v) && !reflectOn(v));
+const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
 
 /** Shader defines for a variant (also what the program cache key is built from). */
 export function variantDefines(v: CityVariant): Record<string, string> {
@@ -435,6 +450,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
   if (v.taps && v.kind === 'chunk') d.CELL_TAPS = '';
   if (recordsOn(v)) d.CITY_FACADE_RECORD = '';
   if (reflectOn(v)) d.CITY_GLASS_REFLECT = '';
+  if (glassViewText(v)) d.CITY_GLASS_VIEW = '';
+  if (glassDebugOn(v)) d.CITY_GLASS_DEBUG = '';
   if (v.lit) {
     // Lit (the shared frame's look): box UVs and the highlight/dim state are per-material uniforms (cityVariantUniforms),
     // so the uv/box and plain/highlight/dim variants of a kind share one program (#129 P4 registry).
@@ -453,7 +470,7 @@ export function cityVariantUniforms(v: CityVariant): { cityForce: { value: numbe
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}` : `city-look-v3|${variantKey({ ...v, side: 0 })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0 })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
@@ -470,6 +487,36 @@ const GLASS_REFLECT_EMISSIVE = /* glsl */ `else {
   totalEmissiveRadiance += cityGlassReflect(cityGN, cityGV, diffuseColor.rgb, cityGKeep) * vSlot.w;
   diffuseColor.rgb *= mix(vec3(1.0), cityGKeep, vSlot.w);
 }`;
+
+/**
+ * Glass with a view (CITY_GLASS_VIEW, look/glassReflect.ts): the glass share of the pixel and the view added as radiance.
+ * Slot meshes: the stock glass layer is all glass (measured glass, glassTint, keeps its cell, tint and sky tint; the
+ * window grid's glass is not glass here). Chunks: the analytic windows wrote black glass and its share into cityGlassK,
+ * so the colour divided by (1 - share) is the frame/wall the pixel's remainder shows, drawn in linear light.
+ */
+const GLASS_VIEW_SLOT_SHARE = /* glsl */ `
+cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`;
+const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
+cityC /= max(1.0 - cityGlassK, 1e-4);`;
+const GLASS_VIEW_EMISSIVE = /* glsl */ `
+if (cityGlassK > 0.0) totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId) * cityGlassK;`;
+const dbg = (i: number) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map(c => (c / 255).toFixed(1)).join(', ')}, 1.0)`;
+/**
+ * Step 1's paint (CITY_GLASS_DEBUG, `?glassDebug=1`, temporary): each glass path a flat colour (GLASS_DEBUG_CLASSES).
+ * The painted-cell class is a heuristic: an untinted texel in the city glass's grey-blue (g between r and b, b at most
+ * 0.14 over r, luma 0.12-0.68) that the analytic windows do not cover; the cell masks carry no glass channel.
+ */
+const GLASS_DEBUG_PAINT = /* glsl */ `
+#ifdef CITY_GLASS_DEBUG
+#if defined(CITY_GLASS_REFLECT)
+if (vSlot.w > 0.5) gl_FragColor = ${dbg(4)};
+#elif defined(CITY_SLOT)
+if (cityGlassK > 0.5) gl_FragColor = ${dbg(2)}; else if (vSlot.w > 0.5) gl_FragColor = ${dbg(3)};
+#else
+if (cityGlassK > 0.5) gl_FragColor = ${dbg(0)};
+else if (cityM.r < 0.3 && shopRoomEmissive <= 0.001 && cityC.g >= cityC.r - 0.02 && cityC.g <= cityC.b + 0.02 && cityC.b >= cityC.r - 0.01 && cityC.b - cityC.r < 0.14 && cityLuma > 0.12 && cityLuma < 0.68) gl_FragColor = ${dbg(1)};
+#endif
+#endif`;
 
 /**
  * The highlight keeps the light and the grain (review 2026-10-13: the first
@@ -616,7 +663,7 @@ const VERTEX_HIDE = /* glsl */ `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
 
-const FRAGMENT_DECLS = /* glsl */ `
+const fragmentDecls = (windowSdf: string) => /* glsl */ `
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
@@ -625,7 +672,7 @@ uniform float wallGain;
 ${ROOF_TIER_GLSL}
 ${FACADE_TIER_GLSL}
 ${CELL_DEBUG_GLSL}
-${WINDOW_SDF_GLSL}
+${windowSdf}
 ${WINDOW_GRID_GLSL}
 varying vec2 vFacUv;
 flat varying float vLayer;
@@ -641,6 +688,17 @@ flat varying float vCityUnder;
 ${HIGHLIGHT_GRAIN_GLSL}
 ${HIGHLIGHT_GLSL}
 ${SHOP_INTERIOR_FRAGMENT_DECLS}`;
+const FRAGMENT_DECLS = fragmentDecls(WINDOW_SDF_GLSL);
+/**
+ * Glass with a view (CITY_GLASS_VIEW): the glass share of the pixel (cityGlassK: the analytic windows' coverage on a
+ * chunk, 1 on a stock glass slot) and its window's hash, ahead of the window code that writes them.
+ */
+const GLASS_VIEW_FRAGMENT_DECLS = /* glsl */ `
+uniform highp float slotBase;
+float cityGlassK = 0.0;
+float cityGlassId = 0.5;
+${GLASS_VIEW_GLSL}
+${fragmentDecls(windowSdfGlsl(true))}`;
 
 const FRAGMENT_FADE = /* glsl */ `
 if (HL_GHOST(vHighlight)) discard;
@@ -864,8 +922,8 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
     const own = records ? { ...cityVariantUniforms(variant), ...createFacadeRecordUniforms() } : cityVariantUniforms(variant);
     if (records) recordUniforms = own as unknown as FacadeRecordUniforms;
     const vDecls = records ? RECORD_VERTEX_DECLS : VERTEX_DECLS, vBody = records ? RECORD_VERTEX_BODY : VERTEX_BODY;
-    const reflect = reflectOn(variant);
-    const fDecls = (records ? RECORD_FRAGMENT_DECLS : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : ''), fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
+    const reflect = reflectOn(variant), view = glassViewText(variant), debug = glassDebugOn(variant);
+    const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? GLASS_VIEW_FRAGMENT_DECLS : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : ''), fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
     material.onBeforeCompile = (shader: any) => {
       for (const key of Object.keys(uniforms) as (keyof CityLookUniforms)[]) shader.uniforms[key] = uniforms[key];
       Object.assign(shader.uniforms, own);
@@ -879,25 +937,26 @@ float cityLuma;`)
         .replace('#include <dithering_fragment>', `#include <dithering_fragment>
 #ifdef CELL_DEBUG_RHO
 gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
-#endif`)
+#endif${debug ? GLASS_DEBUG_PAINT : ''}`)
         .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>${FRAGMENT_FADE}`)
         .replace('#include <map_fragment>', `${fCell}
 #ifdef CITY_SLOT
-cityC *= vSlot.z;
+cityC *= vSlot.z;${view ? GLASS_VIEW_SLOT_SHARE : ''}
 #else
-cityC *= mix(1.0, wallGain * ${glslFloat(CITY_LIT_LEVEL)}, cityM.r);
+cityC *= mix(1.0, wallGain * ${glslFloat(CITY_LIT_LEVEL)}, cityM.r);${view ? GLASS_VIEW_CHUNK_SHARE : ''}
 #endif
 cityLuma = dot(cityC, vec3(0.299, 0.587, 0.114));
-diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_ALBEDO)} * pow(cityG, 2.2) : pow(hlDesat(cityC, vHighlight), vec3(2.2));`)
+diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_ALBEDO)} * pow(cityG, 2.2) : pow(hlDesat(cityC, vHighlight), vec3(2.2));${view ? `
+diffuseColor.rgb *= 1.0 - cityGlassK;` : ''}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_GLOW)};
 #ifdef CITY_SLOT
-${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} * vSlot.w;`}
+${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} * vSlot.w${view ? ' * (1.0 - cityGlassK)' : ''};`}
 #else
 // Storefronts 2.0 parallax room emissive lamps + bay glazing constant sky tint.
 else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
-else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r);
-#endif`);
+else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r)${view ? ' * (1.0 - cityGlassK)' : ''};
+#endif${view ? GLASS_VIEW_EMISSIVE : ''}`);
     };
     const programKey = cityProgramKey(variant);
     material.customProgramCacheKey = () => programKey;
