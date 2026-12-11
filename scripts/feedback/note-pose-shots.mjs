@@ -130,7 +130,9 @@ for (const v of variants) for (const key of groups) {
     const view = await page.evaluate(() => { const c = canalRecallGame.vectorMap.camera; const m = c?.center?.(); return { zoom: c?.zoom?.(), pitch: c?.pitch?.(), bearing: c?.bearing?.(), centre: m && [m.lng, m.lat] }; });
     // The building under the note's anchor, picked as a tap picks it (vectorMap.inspectBuilding, pose-pick-shots.mjs).
     const pick = p.anchor ? await page.evaluate(([ax, ay]) => { const v = canalRecallGame.vectorMap, r = document.querySelector('canvas').getBoundingClientRect(); const h = v.inspectBuilding?.(ax * r.width, ay * r.height, r); return h ? { id: h.id, name: h.name, height: h.height, source: h.source, landmarkId: h.landmarkId, model: h.modelId ?? h.model } : null; }, p.anchor).catch(() => null) : null;
-    console.log(file, JSON.stringify(view), JSON.stringify(pick));
+    // Lane flag-flips-20261211: the frame's cost (shared frame main + overlay pass), for flag A/Bs.
+    const cost = await page.evaluate(() => { const f = canalRecallGame.vectorMap._sharedFrame?.stats; return f ? { calls: f.main.calls + f.overlay.calls, triangles: f.main.triangles + f.overlay.triangles } : null; }).catch(() => null);
+    console.log(file, JSON.stringify(view), JSON.stringify(pick), 'cost', JSON.stringify(cost));
   }
   await context.close();
 }
