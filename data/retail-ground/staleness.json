@@ -18,8 +18,8 @@
   "stale": 468,
   "check": 385,
   "ok": 8685,
-  "staleWithSuccessor": 246,
-  "unnamedNamed": 277,
+  "staleWithSuccessor": 234,
+  "unnamedNamed": 131,
   "unseated": 1194,
   "bySignal": {
    "noSource": 475,
@@ -152,12 +152,6 @@
    52.370829,
    "PRIJSHAMER"
   ],
-  "NL.IMBAG.Pand.0363100012093139": [
-   "eatery",
-   4.894044,
-   52.400774,
-   "NORTH MEETS"
-  ],
   "NL.IMBAG.Pand.0363100012095139": [
    "eatery",
    4.897694,
@@ -267,13 +261,6 @@
    52.353359,
    "COTIDIANO"
   ],
-  "NL.IMBAG.Pand.0363100012133441": [
-   "eatery",
-   4.968049,
-   52.380969,
-   "VERSENZO B V",
-   1
-  ],
   "NL.IMBAG.Pand.0363100012136969": [
    "coffeeBar",
    4.856897,
@@ -320,7 +307,7 @@
    "eatery",
    4.815896,
    52.360322,
-   "BOOTHUIS B V",
+   "BOOTHUIS",
    1
   ],
   "NL.IMBAG.Pand.0363100012152659": [
@@ -385,12 +372,6 @@
    52.360026,
    "TRES AMIGOS",
    1
-  ],
-  "NL.IMBAG.Pand.0363100012156424": [
-   "eatery",
-   4.890588,
-   52.357078,
-   "YANGGUOFU B V"
   ],
   "NL.IMBAG.Pand.0363100012156758": [
    "deli",
@@ -511,13 +492,6 @@
    4.925587,
    52.3602,
    "CAFFE MILO",
-   1
-  ],
-  "NL.IMBAG.Pand.0363100012163744": [
-   "eatery",
-   4.867009,
-   52.353805,
-   "CASTELL ZUID B",
    1
   ],
   "NL.IMBAG.Pand.0363100012164105": [
@@ -751,23 +725,11 @@
    52.375695,
    "MAMAPANCAKE"
   ],
-  "NL.IMBAG.Pand.0363100012171485": [
-   "eatery",
-   4.901223,
-   52.373104,
-   "GELDERSEKADE"
-  ],
   "NL.IMBAG.Pand.0363100012171582": [
    "jeweller",
    4.88908,
    52.363971,
    "IL PUTTO"
-  ],
-  "NL.IMBAG.Pand.0363100012171640": [
-   "boutique",
-   4.900758,
-   52.374769,
-   "ZEEDIJK 60"
   ],
   "NL.IMBAG.Pand.0363100012171895": [
    "coffeeBar",
@@ -1017,7 +979,7 @@
    "coffeeBar",
    4.885905,
    52.368763,
-   "LOCALS CITY B"
+   "DAE BAKERY"
   ],
   "NL.IMBAG.Pand.0363100012176628": [
    "coffeeBar",
@@ -1060,12 +1022,6 @@
    4.899698,
    52.376197,
    "H MURRAYS"
-  ],
-  "NL.IMBAG.Pand.0363100012177957": [
-   "brownBar",
-   4.899872,
-   52.373535,
-   "RED8 B V"
   ],
   "NL.IMBAG.Pand.0363100012178061": [
    "eatery",
@@ -1122,12 +1078,6 @@
    52.363588,
    "BLOEMENKIOSK"
   ],
-  "NL.IMBAG.Pand.0363100012178809": [
-   "eatery",
-   4.89763,
-   52.374922,
-   "HOTEL CROYDON"
-  ],
   "NL.IMBAG.Pand.0363100012178819": [
    "eatery",
    4.898103,
@@ -1153,16 +1103,16 @@
    "SUSHI OODO"
   ],
   "NL.IMBAG.Pand.0363100012178890": [
-   "eatery",
+   "doner",
    4.898664,
    52.375759,
-   "MR TOM B V"
+   "KEBAB HOUSE"
   ],
   "NL.IMBAG.Pand.0363100012178942": [
    "eatery",
    4.897506,
    52.365653,
-   "CHAR D B V"
+   "CHAR D"
   ],
   "NL.IMBAG.Pand.0363100012178956": [
    "brownBar",
@@ -1342,12 +1292,6 @@
    52.374702,
    "PLANK"
   ],
-  "NL.IMBAG.Pand.0363100012182403": [
-   "eatery",
-   4.901249,
-   52.373161,
-   "GELDERSEKADE"
-  ],
   "NL.IMBAG.Pand.0363100012182535": [
    "brownBar",
    4.901161,
@@ -1403,17 +1347,11 @@
    52.355652,
    "ELAN"
   ],
-  "NL.IMBAG.Pand.0363100012236685": [
-   "books",
-   4.890471,
-   52.356584,
-   "FERDINAND"
-  ],
   "NL.IMBAG.Pand.0363100012237043": [
    "brownBar",
    4.857442,
    52.350393,
-   "LOMANS B V"
+   "LOMANS"
   ],
   "NL.IMBAG.Pand.0363100012237046": [
    "eatery",
@@ -1457,18 +1395,6 @@
    52.378693,
    "MIMOZA SMASH"
   ],
-  "NL.IMBAG.Pand.0363100012571534": [
-   "brownBar",
-   4.900739,
-   52.375777,
-   "OUR CORNER VOF"
-  ],
-  "NL.IMBAG.Pand.0363100012571672": [
-   "eatery",
-   4.902828,
-   52.375397,
-   "KEN SUSHI B V"
-  ],
   "NL.IMBAG.Pand.0437100000007076": [
    "eatery",
    4.903455,
@@ -1488,6 +1414,12 @@
    52.308292,
    "BARISTA WEESP"
   ],
+  "NL.IMBAG.Pand.0457100000058589": [
+   "eatery",
+   5.039937,
+   52.307498,
+   "MEVROU CO"
+  ],
   "NL.IMBAG.Pand.0457100000063284": [
    "brownBar",
    5.043038,
@@ -1499,13 +1431,6 @@
    4.882776,
    52.326065,
    "BROODJE TIP"
-  ],
-  "passage:NL.IMBAG.Pand.0363100012083415:2": [
-   "eatery",
-   4.88349,
-   52.326055,
-   "KOSHER",
-   1
   ],
   "w1149761338": [
    "brownBar",
@@ -1545,36 +1470,11 @@
    52.345607,
    "KAASSPECIALIST"
   ],
-  "NL.IMBAG.Pand.0363100012065738": [
-   "fishmonger",
-   4.852285,
-   52.370524,
-   "VOLENDAMMER"
-  ],
-  "NL.IMBAG.Pand.0363100012068057": [
-   "butcher",
-   4.850967,
-   52.378664,
-   "WITTE PALEIS",
-   1
-  ],
-  "NL.IMBAG.Pand.0363100012068912": [
-   "eatery",
-   4.865855,
-   52.369881,
-   "ZUMA SUSHI"
-  ],
   "NL.IMBAG.Pand.0363100012069160": [
    "beautySalon",
    4.895399,
    52.347578,
    "AL TANKA"
-  ],
-  "NL.IMBAG.Pand.0363100012069825": [
-   "coffeeBar",
-   4.926354,
-   52.362305,
-   "NEFIS FOOD"
   ],
   "NL.IMBAG.Pand.0363100012072501": [
    "eatery",
@@ -1600,12 +1500,6 @@
    52.350072,
    "OH MY NAILS"
   ],
-  "NL.IMBAG.Pand.0363100012079850": [
-   "hairdresser",
-   4.869374,
-   52.370844,
-   "ECLIPZ STUDIO"
-  ],
   "NL.IMBAG.Pand.0363100012080990": [
    "tobacco",
    4.851461,
@@ -1613,23 +1507,11 @@
    "SIGARENWINKEL",
    1
   ],
-  "NL.IMBAG.Pand.0363100012084967": [
-   "furnishing",
-   4.905272,
-   52.346792,
-   "DESIGN STORE"
-  ],
   "NL.IMBAG.Pand.0363100012086007": [
    "cheese",
    4.853973,
    52.364108,
    "KAASHUT"
-  ],
-  "NL.IMBAG.Pand.0363100012086966": [
-   "coffeeBar",
-   4.847943,
-   52.35171,
-   "CROISSANTERIE"
   ],
   "NL.IMBAG.Pand.0363100012087264": [
    "hairdresser",
@@ -1642,12 +1524,6 @@
    4.85627,
    52.351215,
    "YSCUPJE"
-  ],
-  "NL.IMBAG.Pand.0363100012088244": [
-   "souvenir",
-   4.93982,
-   52.3982,
-   "EXPO"
   ],
   "NL.IMBAG.Pand.0363100012088643": [
    "bakery",
@@ -1685,23 +1561,11 @@
    52.347095,
    "BOOTS APOTHEEK"
   ],
-  "NL.IMBAG.Pand.0363100012093068": [
-   "souvenir",
-   4.939909,
-   52.398164,
-   "EXPO"
-  ],
   "NL.IMBAG.Pand.0363100012094570": [
    "boutique",
    4.85166,
    52.351151,
    "WEN"
-  ],
-  "NL.IMBAG.Pand.0363100012096931": [
-   "cheese",
-   4.854061,
-   52.364128,
-   "KAASHUT"
   ],
   "NL.IMBAG.Pand.0363100012098361": [
    "bike",
@@ -1709,53 +1573,11 @@
    52.364132,
    "FIETSENMAKER"
   ],
-  "NL.IMBAG.Pand.0363100012099353": [
-   "hairdresser",
-   4.855878,
-   52.351414,
-   "HAIRCHEF"
-  ],
-  "NL.IMBAG.Pand.0363100012102691": [
-   "boutique",
-   4.937087,
-   52.398341,
-   "HANS ANDERS"
-  ],
-  "NL.IMBAG.Pand.0363100012103503": [
-   "coffeeBar",
-   4.869126,
-   52.370549,
-   "JOKI"
-  ],
-  "NL.IMBAG.Pand.0363100012104328": [
-   "beautySalon",
-   4.866988,
-   52.367407,
-   "EZONCS"
-  ],
-  "NL.IMBAG.Pand.0363100012106051": [
-   "gelato",
-   4.927586,
-   52.355589,
-   "LA LA IJS"
-  ],
-  "NL.IMBAG.Pand.0363100012107252": [
-   "eatery",
-   4.855157,
-   52.371171,
-   "RAMEN TSUMUGI"
-  ],
   "NL.IMBAG.Pand.0363100012107840": [
    "beautySalon",
    4.904399,
    52.347918,
    "ORANGE NAILS"
-  ],
-  "NL.IMBAG.Pand.0363100012109420": [
-   "coffeeBar",
-   4.869064,
-   52.370536,
-   "JOKI"
   ],
   "NL.IMBAG.Pand.0363100012109766": [
    "beautySalon",
@@ -1769,41 +1591,11 @@
    52.342572,
    "INCENSE BALI"
   ],
-  "NL.IMBAG.Pand.0363100012110516": [
-   "beautySalon",
-   4.858358,
-   52.358662,
-   "SANDRA"
-  ],
-  "NL.IMBAG.Pand.0363100012111609": [
-   "takeaway",
-   4.862639,
-   52.374709,
-   "JANANA BURGER"
-  ],
-  "NL.IMBAG.Pand.0363100012115365": [
-   "boutique",
-   4.855688,
-   52.351162,
-   "MARJA LAMME"
-  ],
-  "NL.IMBAG.Pand.0363100012116525": [
-   "takeaway",
-   4.913287,
-   52.356907,
-   "KALILA NL"
-  ],
   "NL.IMBAG.Pand.0363100012116559": [
    "minimarket",
    4.86018,
    52.375026,
    "OTTAVI"
-  ],
-  "NL.IMBAG.Pand.0363100012118092": [
-   "butcher",
-   4.895382,
-   52.347323,
-   "POELIER JONKER"
   ],
   "NL.IMBAG.Pand.0363100012118443": [
    "books",
@@ -1823,35 +1615,11 @@
    52.363861,
    "LALE KASABI"
   ],
-  "NL.IMBAG.Pand.0363100012120566": [
-   "bike",
-   4.85434,
-   52.364131,
-   "FIETSENMAKER"
-  ],
-  "NL.IMBAG.Pand.0363100012122504": [
-   "coffeeBar",
-   4.850586,
-   52.35125,
-   "BRAZUCA"
-  ],
-  "NL.IMBAG.Pand.0363100012122519": [
-   "butcher",
-   4.895514,
-   52.345398,
-   "PIET WOORTS"
-  ],
   "NL.IMBAG.Pand.0363100012122992": [
    "beautySalon",
    4.904768,
    52.348157,
    "THREAD"
-  ],
-  "NL.IMBAG.Pand.0363100012123160": [
-   "bakery",
-   4.903494,
-   52.351542,
-   "CROISSANTERIE"
   ],
   "NL.IMBAG.Pand.0363100012123277": [
    "eatery",
@@ -1859,35 +1627,11 @@
    52.380796,
    "OKO CULTURAL"
   ],
-  "NL.IMBAG.Pand.0363100012123352": [
-   "snackbar",
-   4.831349,
-   52.379682,
-   "EYPE SNACKS"
-  ],
   "NL.IMBAG.Pand.0363100012125629": [
    "brownBar",
    4.866665,
    52.369999,
    "FABUS"
-  ],
-  "NL.IMBAG.Pand.0363100012126724": [
-   "apotheek",
-   4.874127,
-   52.376297,
-   "MEDICIJNMAN"
-  ],
-  "NL.IMBAG.Pand.0363100012129125": [
-   "beautySalon",
-   4.855992,
-   52.358043,
-   "ALL IS ONE"
-  ],
-  "NL.IMBAG.Pand.0363100012129142": [
-   "bruna",
-   4.850842,
-   52.351145,
-   "BRUNA"
   ],
   "NL.IMBAG.Pand.0363100012129611": [
    "beautySalon",
@@ -1907,53 +1651,11 @@
    52.351138,
    "MARJA LAMME"
   ],
-  "NL.IMBAG.Pand.0363100012132092": [
-   "phone",
-   4.868207,
-   52.366049,
-   "KPN WINKEL"
-  ],
-  "NL.IMBAG.Pand.0363100012133860": [
-   "minimarket",
-   4.936355,
-   52.363863,
-   "LALE KASABI"
-  ],
-  "NL.IMBAG.Pand.0363100012134330": [
-   "hairdresser",
-   4.848208,
-   52.351711,
-   "KAPSALON ADIL"
-  ],
-  "NL.IMBAG.Pand.0363100012134527": [
-   "hairdresser",
-   4.866114,
-   52.370124,
-   "PICTURE IT"
-  ],
   "NL.IMBAG.Pand.0363100012134925": [
    "hairdresser",
    4.855073,
    52.351168,
    "KINKI"
-  ],
-  "NL.IMBAG.Pand.0363100012135474": [
-   "beautySalon",
-   4.869636,
-   52.370903,
-   "SCHOONENBERG"
-  ],
-  "NL.IMBAG.Pand.0363100012142792": [
-   "butcher",
-   4.903098,
-   52.351375,
-   "MEDINA"
-  ],
-  "NL.IMBAG.Pand.0363100012142826": [
-   "hairdresser",
-   4.940148,
-   52.398069,
-   "GALJE KAPPERS"
   ],
   "NL.IMBAG.Pand.0363100012142916": [
    "apotheek",
@@ -1961,23 +1663,11 @@
    52.353513,
    "APOTHEEK OUD"
   ],
-  "NL.IMBAG.Pand.0363100012143924": [
-   "boutique",
-   4.831577,
-   52.379647,
-   "MODEDAM"
-  ],
   "NL.IMBAG.Pand.0363100012144630": [
    "beautySalon",
    4.853948,
    52.370812,
    "JD NAILS SPA"
-  ],
-  "NL.IMBAG.Pand.0363100012146356": [
-   "boutique",
-   4.851549,
-   52.351149,
-   "WEN"
   ],
   "NL.IMBAG.Pand.0363100012149431": [
    "tobacco",
@@ -1985,53 +1675,17 @@
    52.384952,
    "TABAKSHOP"
   ],
-  "NL.IMBAG.Pand.0363100012149916": [
-   "eatery",
-   4.85624,
-   52.352892,
-   "SOTTO PIZZA"
-  ],
-  "NL.IMBAG.Pand.0363100012150083": [
-   "eatery",
-   4.936693,
-   52.363866,
-   "NUR KABAB"
-  ],
   "NL.IMBAG.Pand.0363100012150471": [
    "beautySalon",
    4.944664,
    52.391368,
    "BRIEJOUX"
   ],
-  "NL.IMBAG.Pand.0363100012151344": [
-   "beautySalon",
-   4.903683,
-   52.349833,
-   "SKIN"
-  ],
-  "NL.IMBAG.Pand.0363100012151411": [
-   "apotheek",
-   4.924986,
-   52.39124,
-   "KRING APOTHEEK"
-  ],
-  "NL.IMBAG.Pand.0363100012152838": [
-   "bakery",
-   4.896847,
-   52.356472,
-   "VERSE"
-  ],
   "NL.IMBAG.Pand.0363100012153661": [
    "furnishing",
    4.928796,
    52.355018,
    "BLOKKER"
-  ],
-  "NL.IMBAG.Pand.0363100012153794": [
-   "coffeeBar",
-   4.926183,
-   52.36227,
-   "NEFIS FOOD"
   ],
   "NL.IMBAG.Pand.0363100012154109": [
    "coffeeBar",
@@ -2044,12 +1698,6 @@
    4.865342,
    52.360934,
    "H H TABAKSSHOP"
-  ],
-  "NL.IMBAG.Pand.0363100012154405": [
-   "takeaway",
-   4.889771,
-   52.354959,
-   "MAOZ"
   ],
   "NL.IMBAG.Pand.0363100012155420": [
    "nuts",
@@ -2076,12 +1724,6 @@
    52.366819,
    "DELIFRESH"
   ],
-  "NL.IMBAG.Pand.0363100012156028": [
-   "recordShop",
-   4.871585,
-   52.367175,
-   "INS OUTS"
-  ],
   "NL.IMBAG.Pand.0363100012156290": [
    "apotheek",
    4.874848,
@@ -2089,10 +1731,10 @@
    "MEDIQ APOTHEEK"
   ],
   "NL.IMBAG.Pand.0363100012156301": [
-   "hairdresser",
+   "coffeeBar",
    4.878327,
    52.390548,
-   "KAPPER ILONAS"
+   "YIN YANG"
   ],
   "NL.IMBAG.Pand.0363100012156329": [
    "furnishing",
@@ -2100,48 +1742,11 @@
    52.35795,
    "ALLESTEDLUND"
   ],
-  "NL.IMBAG.Pand.0363100012156593": [
-   "boutique",
-   4.88078,
-   52.360357,
-   "OMEGA BOUTIQUE"
-  ],
-  "NL.IMBAG.Pand.0363100012156996": [
-   "bakery",
-   4.898074,
-   52.356637,
-   "TAIGU"
-  ],
-  "NL.IMBAG.Pand.0363100012156997": [
-   "tobacco",
-   4.871936,
-   52.366996,
-   "TABAKZAAK BLOM",
-   1
-  ],
-  "NL.IMBAG.Pand.0363100012157300": [
-   "beautySalon",
-   4.873168,
-   52.366326,
-   "CHIRU LASHES"
-  ],
-  "NL.IMBAG.Pand.0363100012157475": [
-   "minimarket",
-   4.891453,
-   52.355276,
-   "ALBERT CUYP"
-  ],
   "NL.IMBAG.Pand.0363100012158052": [
    "furnishing",
    4.898612,
    52.356797,
    "HENNIE DOST"
-  ],
-  "NL.IMBAG.Pand.0363100012158125": [
-   "bakery",
-   4.864471,
-   52.362518,
-   "BROWNIEZAAK"
   ],
   "NL.IMBAG.Pand.0363100012158721": [
    "phone",
@@ -2161,23 +1766,11 @@
    52.357977,
    "INBREAD"
   ],
-  "NL.IMBAG.Pand.0363100012159447": [
-   "tobacco",
-   4.899524,
-   52.356849,
-   "TABAKSSPECIAAL"
-  ],
   "NL.IMBAG.Pand.0363100012160746": [
    "brownBar",
    4.875179,
    52.368176,
    "SCRAPYARD"
-  ],
-  "NL.IMBAG.Pand.0363100012160884": [
-   "eatery",
-   4.892128,
-   52.355719,
-   "LADY BIRD"
   ],
   "NL.IMBAG.Pand.0363100012161535": [
    "gelato",
@@ -2191,23 +1784,11 @@
    52.363621,
    "EFE FOOD"
   ],
-  "NL.IMBAG.Pand.0363100012162482": [
-   "hairdresser",
-   4.875675,
-   52.368305,
-   "NERO"
-  ],
   "NL.IMBAG.Pand.0363100012162571": [
    "coffeeBar",
    4.894779,
    52.355733,
    "MOOS"
-  ],
-  "NL.IMBAG.Pand.0363100012162674": [
-   "coffeeBar",
-   4.871553,
-   52.371336,
-   "SECOND CHEECH"
   ],
   "NL.IMBAG.Pand.0363100012163042": [
    "bakery",
@@ -2215,29 +1796,11 @@
    52.362534,
    "BROWNIEZAAK"
   ],
-  "NL.IMBAG.Pand.0363100012163427": [
-   "takeaway",
-   4.873667,
-   52.375694,
-   "CHICKADEES"
-  ],
   "NL.IMBAG.Pand.0363100012163572": [
    "beautySalon",
    4.888016,
    52.354507,
    "BANGKOK BEAUTY"
-  ],
-  "NL.IMBAG.Pand.0363100012163880": [
-   "coffeeBar",
-   4.880351,
-   52.355865,
-   "BIU TEA"
-  ],
-  "NL.IMBAG.Pand.0363100012163986": [
-   "beautySalon",
-   4.861349,
-   52.364585,
-   "SALON ROYALE"
   ],
   "NL.IMBAG.Pand.0363100012164025": [
    "coffeeBar",
@@ -2245,41 +1808,17 @@
    52.355114,
    "COFFEEDATE"
   ],
-  "NL.IMBAG.Pand.0363100012164044": [
-   "hardware",
-   4.861539,
-   52.359493,
-   "O O IJZERWAREN"
-  ],
-  "NL.IMBAG.Pand.0363100012164188": [
-   "beautySalon",
-   4.875614,
-   52.368289,
-   "VK HAIR BEAUTY"
-  ],
   "NL.IMBAG.Pand.0363100012164392": [
    "butcher",
    4.89107,
    52.355019,
    "ISLAMIC"
   ],
-  "NL.IMBAG.Pand.0363100012165304": [
-   "furnishing",
-   4.930069,
-   52.354215,
-   "LICHT EN WONEN"
-  ],
   "NL.IMBAG.Pand.0363100012165360": [
    "butcher",
    4.928805,
    52.353991,
    "AMBACHTELIJKE"
-  ],
-  "NL.IMBAG.Pand.0363100012165417": [
-   "phone",
-   4.892161,
-   52.352792,
-   "FONE UP"
   ],
   "NL.IMBAG.Pand.0363100012165807": [
    "beautySalon",
@@ -2311,30 +1850,6 @@
    52.371261,
    "MOAK PANCAKES"
   ],
-  "NL.IMBAG.Pand.0363100012166409": [
-   "coffeeBar",
-   4.871145,
-   52.371243,
-   "MOAK PANCAKES"
-  ],
-  "NL.IMBAG.Pand.0363100012166614": [
-   "boutique",
-   4.878086,
-   52.359485,
-   "TOMMY JEANS"
-  ],
-  "NL.IMBAG.Pand.0363100012167033": [
-   "hairdresser",
-   4.92598,
-   52.36378,
-   "BEES WAX AND"
-  ],
-  "NL.IMBAG.Pand.0363100012167096": [
-   "furnishing",
-   4.890673,
-   52.353492,
-   "KWANTUM"
-  ],
   "NL.IMBAG.Pand.0363100012167298": [
    "coffeeBar",
    4.878226,
@@ -2346,12 +1861,6 @@
    4.861234,
    52.364366,
    "SUPERMERCADOS"
-  ],
-  "NL.IMBAG.Pand.0363100012167420": [
-   "books",
-   4.87083,
-   52.355592,
-   "LIBRIS"
   ],
   "NL.IMBAG.Pand.0363100012167504": [
    "deli",
@@ -2365,59 +1874,11 @@
    52.374875,
    "DNA GENETICS"
   ],
-  "NL.IMBAG.Pand.0363100012168145": [
-   "coffeeBar",
-   4.890995,
-   52.369339,
-   "VONCKELEND"
-  ],
   "NL.IMBAG.Pand.0363100012168199": [
    "coffeeBar",
    4.891023,
    52.369404,
    "VONCKELEND"
-  ],
-  "NL.IMBAG.Pand.0363100012168333": [
-   "bakery",
-   4.890198,
-   52.366894,
-   "PEPPERNUTS"
-  ],
-  "NL.IMBAG.Pand.0363100012168342": [
-   "nuts",
-   4.891508,
-   52.366708,
-   "MAGIC MUSHROOM"
-  ],
-  "NL.IMBAG.Pand.0363100012168476": [
-   "nuts",
-   4.891391,
-   52.366722,
-   "MAGIC MUSHROOM"
-  ],
-  "NL.IMBAG.Pand.0363100012168477": [
-   "nuts",
-   4.891451,
-   52.366715,
-   "MAGIC MUSHROOM"
-  ],
-  "NL.IMBAG.Pand.0363100012168479": [
-   "bakery",
-   4.890311,
-   52.366876,
-   "PEPPERNUTS"
-  ],
-  "NL.IMBAG.Pand.0363100012168613": [
-   "books",
-   4.881448,
-   52.373726,
-   "KINDERBOEKENWI"
-  ],
-  "NL.IMBAG.Pand.0363100012168642": [
-   "hairdresser",
-   4.881323,
-   52.373423,
-   "INTERLINE"
   ],
   "NL.IMBAG.Pand.0363100012168706": [
    "souvenir",
@@ -2431,18 +1892,6 @@
    52.370271,
    "HIZI HAIR 9"
   ],
-  "NL.IMBAG.Pand.0363100012169280": [
-   "coffeeshop",
-   4.895578,
-   52.366919,
-   "BALBOA FAMILY"
-  ],
-  "NL.IMBAG.Pand.0363100012169707": [
-   "boutique",
-   4.885746,
-   52.368856,
-   "VELOUR"
-  ],
   "NL.IMBAG.Pand.0363100012169778": [
    "tobacco",
    4.876662,
@@ -2455,60 +1904,12 @@
    52.373657,
    "MOYCHAY TEA"
   ],
-  "NL.IMBAG.Pand.0363100012170086": [
-   "coffeeBar",
-   4.88122,
-   52.37367,
-   "MOYCHAY TEA"
-  ],
-  "NL.IMBAG.Pand.0363100012170088": [
-   "recordShop",
-   4.880675,
-   52.37353,
-   "INDEEP N DANCE"
-  ],
-  "NL.IMBAG.Pand.0363100012170092": [
-   "beautySalon",
-   4.880419,
-   52.373465,
-   "SABAI WELLNESS"
-  ],
-  "NL.IMBAG.Pand.0363100012170141": [
-   "takeaway",
-   4.881099,
-   52.373368,
-   "PTA MULTISTORE"
-  ],
-  "NL.IMBAG.Pand.0363100012170150": [
-   "bakery",
-   4.879904,
-   52.373378,
-   "VISSER"
-  ],
   "NL.IMBAG.Pand.0363100012170600": [
    "tobacco",
    4.910357,
    52.367798,
    "HORTUS",
    1
-  ],
-  "NL.IMBAG.Pand.0363100012171324": [
-   "minimarket",
-   4.900766,
-   52.373906,
-   "CHINA TOWN"
-  ],
-  "NL.IMBAG.Pand.0363100012171327": [
-   "gelato",
-   4.898947,
-   52.3747,
-   "SCOOPS"
-  ],
-  "NL.IMBAG.Pand.0363100012171337": [
-   "coffeeBar",
-   4.898686,
-   52.375665,
-   "CHIMNEY CAKE"
   ],
   "NL.IMBAG.Pand.0363100012171352": [
    "apotheek",
@@ -2540,47 +1941,11 @@
    52.368629,
    "LAYERS"
   ],
-  "NL.IMBAG.Pand.0363100012171874": [
-   "boutique",
-   4.897244,
-   52.373932,
-   "POP TRADING"
-  ],
   "NL.IMBAG.Pand.0363100012171884": [
    "coffeeBar",
    4.897553,
    52.37355,
    "HIS SECRET"
-  ],
-  "NL.IMBAG.Pand.0363100012172021": [
-   "hairdresser",
-   4.89916,
-   52.363031,
-   "LE BARBIER"
-  ],
-  "NL.IMBAG.Pand.0363100012172196": [
-   "coffeeBar",
-   4.885186,
-   52.362882,
-   "L B WHISKY"
-  ],
-  "NL.IMBAG.Pand.0363100012172200": [
-   "takeaway",
-   4.885151,
-   52.362906,
-   "FALAFEL KING"
-  ],
-  "NL.IMBAG.Pand.0363100012172389": [
-   "eatery",
-   4.885023,
-   52.363108,
-   "ILLUSION"
-  ],
-  "NL.IMBAG.Pand.0363100012172396": [
-   "boutique",
-   4.885557,
-   52.368865,
-   "GRAY LABEL"
   ],
   "NL.IMBAG.Pand.0363100012172413": [
    "boutique",
@@ -2588,53 +1953,17 @@
    52.368784,
    "GRAY LABEL"
   ],
-  "NL.IMBAG.Pand.0363100012172434": [
-   "furnishing",
-   4.885319,
-   52.375768,
-   "ARCHIVES"
-  ],
   "NL.IMBAG.Pand.0363100012172774": [
    "beautySalon",
    4.88167,
    52.374049,
    "SPACE 4 BEAUTY"
   ],
-  "NL.IMBAG.Pand.0363100012172832": [
-   "eatery",
-   4.88459,
-   52.384061,
-   "GERMANY"
-  ],
-  "NL.IMBAG.Pand.0363100012172901": [
-   "coffeeBar",
-   4.881879,
-   52.376593,
-   "VAN GOGOS"
-  ],
   "NL.IMBAG.Pand.0363100012173451": [
    "brownBar",
    4.882391,
    52.364527,
    "KOOPER BAR"
-  ],
-  "NL.IMBAG.Pand.0363100012173560": [
-   "boutique",
-   4.883088,
-   52.368951,
-   "BUTCHER OF"
-  ],
-  "NL.IMBAG.Pand.0363100012173679": [
-   "boutique",
-   4.884034,
-   52.37242,
-   "OU BOUTIQUE BY"
-  ],
-  "NL.IMBAG.Pand.0363100012173938": [
-   "souvenir",
-   4.882603,
-   52.37253,
-   "WINKELTJE"
   ],
   "NL.IMBAG.Pand.0363100012174000": [
    "hairdresser",
@@ -2648,29 +1977,11 @@
    52.373451,
    "SCOOPS AND"
   ],
-  "NL.IMBAG.Pand.0363100012174014": [
-   "beautySalon",
-   4.881617,
-   52.373976,
-   "SPACE 4 BEAUTY"
-  ],
-  "NL.IMBAG.Pand.0363100012174039": [
-   "souvenir",
-   4.882572,
-   52.374006,
-   "KITSCH KITCHEN"
-  ],
   "NL.IMBAG.Pand.0363100012174074": [
    "minimarket",
    4.878706,
    52.372771,
    "ROSE MARKET"
-  ],
-  "NL.IMBAG.Pand.0363100012174226": [
-   "florist",
-   4.883763,
-   52.374374,
-   "MARTINS"
   ],
   "NL.IMBAG.Pand.0363100012174859": [
    "bakery",
@@ -2684,18 +1995,6 @@
    52.367878,
    "RIJK"
   ],
-  "NL.IMBAG.Pand.0363100012175109": [
-   "bakery",
-   4.892873,
-   52.376009,
-   "CRUMBS COOKIES"
-  ],
-  "NL.IMBAG.Pand.0363100012175112": [
-   "souvenir",
-   4.891902,
-   52.376154,
-   "NORA"
-  ],
   "NL.IMBAG.Pand.0363100012175139": [
    "coffeeBar",
    4.892039,
@@ -2707,12 +2006,6 @@
    4.892354,
    52.363385,
    "PETIT BY SAM"
-  ],
-  "NL.IMBAG.Pand.0363100012175187": [
-   "souvenir",
-   4.892006,
-   52.376093,
-   "NORA"
   ],
   "NL.IMBAG.Pand.0363100012175194": [
    "takeaway",
@@ -2726,29 +2019,11 @@
    52.37591,
    "CRUMBS COOKIES"
   ],
-  "NL.IMBAG.Pand.0363100012175462": [
-   "beautySalon",
-   4.892735,
-   52.374922,
-   "RARE STUDIO"
-  ],
-  "NL.IMBAG.Pand.0363100012175508": [
-   "books",
-   4.88917,
-   52.36912,
-   "KINDERBOEKWINK"
-  ],
   "NL.IMBAG.Pand.0363100012175574": [
    "takeaway",
    4.890725,
    52.374188,
    "EETSALON MOL"
-  ],
-  "NL.IMBAG.Pand.0363100012175584": [
-   "beautySalon",
-   4.890929,
-   52.374243,
-   "LAKWERK"
   ],
   "NL.IMBAG.Pand.0363100012175621": [
    "boutique",
@@ -2768,77 +2043,17 @@
    52.367547,
    "AMERICAN"
   ],
-  "NL.IMBAG.Pand.0363100012175843": [
-   "souvenir",
-   4.889593,
-   52.372102,
-   "TIBET WINKEL"
-  ],
-  "NL.IMBAG.Pand.0363100012175845": [
-   "souvenir",
-   4.889601,
-   52.372136,
-   "TIBET WINKEL"
-  ],
-  "NL.IMBAG.Pand.0363100012175846": [
-   "souvenir",
-   4.889608,
-   52.372173,
-   "TIBET WINKEL"
-  ],
-  "NL.IMBAG.Pand.0363100012176060": [
-   "snackbar",
-   4.890933,
-   52.36777,
-   "PATATJE"
-  ],
-  "NL.IMBAG.Pand.0363100012176073": [
-   "boutique",
-   4.888994,
-   52.363855,
-   "CARHARTT WORK"
-  ],
-  "NL.IMBAG.Pand.0363100012176104": [
-   "coffeeBar",
-   4.888804,
-   52.381836,
-   "ZUIVERE KOFFIE"
-  ],
   "NL.IMBAG.Pand.0363100012176133": [
    "boutique",
    4.891368,
    52.36792,
    "ABERCROMBIE"
   ],
-  "NL.IMBAG.Pand.0363100012176505": [
-   "hairdresser",
-   4.886782,
-   52.382042,
-   "BARBER"
-  ],
-  "NL.IMBAG.Pand.0363100012176540": [
-   "boutique",
-   4.88641,
-   52.368704,
-   "TEXAS GYPSET"
-  ],
   "NL.IMBAG.Pand.0363100012176727": [
    "boutique",
    4.885975,
    52.370348,
    "A KJ RBEDE"
-  ],
-  "NL.IMBAG.Pand.0363100012177123": [
-   "coffeeBar",
-   4.888192,
-   52.368878,
-   "LAMSKROON"
-  ],
-  "NL.IMBAG.Pand.0363100012177152": [
-   "bakery",
-   4.888348,
-   52.36296,
-   "OH MY CAKE"
   ],
   "NL.IMBAG.Pand.0363100012177203": [
    "souvenir",
@@ -2851,36 +2066,6 @@
    4.888356,
    52.363139,
    "AL NYHAYA"
-  ],
-  "NL.IMBAG.Pand.0363100012177354": [
-   "souvenir",
-   4.887897,
-   52.37227,
-   "IRIS GALERIE"
-  ],
-  "NL.IMBAG.Pand.0363100012177355": [
-   "waffle",
-   4.888129,
-   52.372307,
-   "VAN WONDEREN"
-  ],
-  "NL.IMBAG.Pand.0363100012177382": [
-   "hardware",
-   4.887473,
-   52.368707,
-   "ALFONS LETTER"
-  ],
-  "NL.IMBAG.Pand.0363100012177428": [
-   "bakery",
-   4.887935,
-   52.380378,
-   "NOLLEN"
-  ],
-  "NL.IMBAG.Pand.0363100012177723": [
-   "tobacco",
-   4.897226,
-   52.374403,
-   "HIGH TIME"
   ],
   "NL.IMBAG.Pand.0363100012177735": [
    "souvenir",
@@ -2899,24 +2084,6 @@
    4.893041,
    52.379984,
    "GIFT LAB"
-  ],
-  "NL.IMBAG.Pand.0363100012178305": [
-   "souvenir",
-   4.898445,
-   52.371114,
-   "ITS A PRESENT"
-  ],
-  "NL.IMBAG.Pand.0363100012178465": [
-   "tobacco",
-   4.897683,
-   52.371313,
-   "FREE ADAM"
-  ],
-  "NL.IMBAG.Pand.0363100012178466": [
-   "tobacco",
-   4.897714,
-   52.371305,
-   "FREE ADAM"
   ],
   "NL.IMBAG.Pand.0363100012178842": [
    "souvenir",
@@ -2942,30 +2109,6 @@
    52.376344,
    "DUTCH"
   ],
-  "NL.IMBAG.Pand.0363100012179459": [
-   "souvenir",
-   4.89384,
-   52.36692,
-   "GIFT"
-  ],
-  "NL.IMBAG.Pand.0363100012179474": [
-   "souvenir",
-   4.893325,
-   52.369302,
-   "3 D"
-  ],
-  "NL.IMBAG.Pand.0363100012179478": [
-   "coffeeBar",
-   4.893496,
-   52.369326,
-   "ZEEPOS"
-  ],
-  "NL.IMBAG.Pand.0363100012179555": [
-   "takeaway",
-   4.893534,
-   52.379676,
-   "CREPERIE LE"
-  ],
   "NL.IMBAG.Pand.0363100012179562": [
    "beautySalon",
    4.89281,
@@ -2978,23 +2121,11 @@
    52.378974,
    "WEMONA BEAUTY"
   ],
-  "NL.IMBAG.Pand.0363100012179702": [
-   "takeaway",
-   4.895509,
-   52.375212,
-   "TEKA ORIENTAL"
-  ],
   "NL.IMBAG.Pand.0363100012179732": [
    "bakery",
    4.890633,
    52.380808,
    "VLAAMSCH"
-  ],
-  "NL.IMBAG.Pand.0363100012180075": [
-   "brownBar",
-   4.895537,
-   52.366039,
-   "ST JAMES GATE"
   ],
   "NL.IMBAG.Pand.0363100012180157": [
    "eatery",
@@ -3014,23 +2145,11 @@
    52.370785,
    "ZIPPER"
   ],
-  "NL.IMBAG.Pand.0363100012182324": [
-   "boutique",
-   4.899346,
-   52.370801,
-   "ZIPPER"
-  ],
   "NL.IMBAG.Pand.0363100012182330": [
    "souvenir",
    4.899576,
    52.370878,
    "PRESENTS MORE"
-  ],
-  "NL.IMBAG.Pand.0363100012182331": [
-   "boutique",
-   4.899606,
-   52.370812,
-   "HOED VAN TIJN"
   ],
   "NL.IMBAG.Pand.0363100012182679": [
    "coffeeBar",
@@ -3050,23 +2169,11 @@
    52.376913,
    "SOUVENIRS"
   ],
-  "NL.IMBAG.Pand.0363100012185586": [
-   "souvenir",
-   4.928989,
-   52.369692,
-   "NOT JUST A"
-  ],
   "NL.IMBAG.Pand.0363100012233453": [
    "beautySalon",
    4.856066,
    52.358062,
    "ALL IS ONE"
-  ],
-  "NL.IMBAG.Pand.0363100012235986": [
-   "boutique",
-   4.87829,
-   52.35954,
-   "TOMMY JEANS"
   ],
   "NL.IMBAG.Pand.0363100012236118": [
    "fishmonger",
@@ -3086,24 +2193,6 @@
    52.368222,
    "HAIR NAIL"
   ],
-  "NL.IMBAG.Pand.0363100012236379": [
-   "beautySalon",
-   4.875397,
-   52.368233,
-   "HAIR NAIL"
-  ],
-  "NL.IMBAG.Pand.0363100012236492": [
-   "boutique",
-   4.880124,
-   52.36018,
-   "POLO RALPH"
-  ],
-  "NL.IMBAG.Pand.0363100012236531": [
-   "hairdresser",
-   4.863486,
-   52.365096,
-   "KAPSALON TND"
-  ],
   "NL.IMBAG.Pand.0363100012236747": [
    "gelato",
    4.89635,
@@ -3122,41 +2211,17 @@
    52.35284,
    "DAAMEN"
   ],
-  "NL.IMBAG.Pand.0363100012240062": [
-   "gelato",
-   4.872944,
-   52.339674,
-   "OLA HAPPINESS"
-  ],
   "NL.IMBAG.Pand.0363100012240063": [
    "gelato",
    4.873082,
    52.339674,
    "OLA HAPPINESS"
   ],
-  "NL.IMBAG.Pand.0363100012240067": [
-   "takeaway",
-   4.873454,
-   52.338259,
-   "SMULLERS ZUID"
-  ],
   "NL.IMBAG.Pand.0363100012240068": [
-   "ah",
+   "takeaway",
    4.87346,
    52.338194,
-   "ALBERT HEIJN"
-  ],
-  "NL.IMBAG.Pand.0363100012240071": [
-   "bruna",
-   4.873717,
-   52.338246,
-   "BRUNA"
-  ],
-  "NL.IMBAG.Pand.0363100012240072": [
-   "bruna",
-   4.873724,
-   52.338181,
-   "BRUNA"
+   "SMULLERS"
   ],
   "NL.IMBAG.Pand.0363100012243825": [
    "apotheek",
@@ -3181,25 +2246,6 @@
    4.891763,
    52.371163,
    "VODAFONE EN",
-   1
-  ],
-  "NL.IMBAG.Pand.0363100012253952": [
-   "gelato",
-   4.892775,
-   52.364585,
-   "DUTCHHOMEMADE"
-  ],
-  "NL.IMBAG.Pand.0363100100092399": [
-   "eatery",
-   4.895759,
-   52.366734,
-   "CRAZY CLUB"
-  ],
-  "NL.IMBAG.Pand.0437100000001252": [
-   "butcher",
-   4.902155,
-   52.297371,
-   "EETWINKEL",
    1
   ],
   "w1490152346": [
@@ -6268,15 +5314,7 @@
      "ref": "horeca:8914525105516446000",
      "date": "2025-03-01"
     }
-   ],
-   "successor": {
-    "name": "North Meets Taste B.V.",
-    "source": "horeca",
-    "id": "8914525105516446000",
-    "addr": "NDSM-plein 30 Amsterdam",
-    "date": "2025-03-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012093249": {
    "name": "Jun",
@@ -6637,13 +5675,7 @@
      "kind": "noSource",
      "w": 1
     }
-   ],
-   "successor": {
-    "name": "Asterweg Medisch Centrum Noord",
-    "source": "overture",
-    "id": "f3603f00-0809-4896-985c-bba52cd28c73",
-    "addr": "Asterweg 6"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012101056": {
    "name": "Nargile Hut",
@@ -6730,15 +5762,7 @@
      "ref": "horeca:8763745526861605000",
      "date": "2025-06-01"
     }
-   ],
-   "successor": {
-    "name": "Afort B.V.",
-    "source": "horeca",
-    "id": "8763745526861605000",
-    "addr": "Buitenveldertselaan 158A Amsterdam",
-    "date": "2025-06-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012103787": {
    "name": "Bakkerij Oz Pinar",
@@ -8289,15 +7313,7 @@
      "ref": "horeca:1940544950238553600",
      "date": "2024-05-01"
     }
-   ],
-   "successor": {
-    "name": "VERSENZO B.V.",
-    "source": "horeca",
-    "id": "1940544950238553600",
-    "addr": "Schellingwouderdijk 339 Amsterdam",
-    "date": "2024-05-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012135866": {
    "name": "Ron's Kringloopfietsen Bedrijf",
@@ -9147,11 +8163,10 @@
     }
    ],
    "successor": {
-    "name": "Boothuis B.V.",
-    "source": "horeca",
-    "id": "2512555396697057000",
-    "addr": "Christoffel Plantijngracht 4 Amsterdam",
-    "date": "2025-07-15",
+    "name": "Boothuis",
+    "source": "overture",
+    "id": "5eda24a9-6315-4deb-9a15-0d4172b08942",
+    "addr": "Christoffel Plantijngracht 4",
     "t": "eatery"
    }
   },
@@ -9915,15 +8930,7 @@
      "ref": "horeca:7859347114920255000",
      "date": "2026-07-13"
     }
-   ],
-   "successor": {
-    "name": "Yangguofu Amsterdam B.V.",
-    "source": "horeca",
-    "id": "7859347114920255000",
-    "addr": "Ferdinand Bolstraat 16D Amsterdam",
-    "date": "2026-07-13",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012156603": {
    "name": "Alkan Floors",
@@ -11328,15 +10335,7 @@
      "w": 1,
      "date": "2020-06-15"
     }
-   ],
-   "successor": {
-    "name": "Castell Zuid B.V.",
-    "source": "horeca",
-    "id": "5118740876482190000",
-    "addr": "Valeriusstraat 128B Amsterdam",
-    "date": "2025-03-26",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012163907": {
    "name": "New Economy",
@@ -14278,15 +13277,7 @@
      "kind": "duplicate",
      "w": 2
     }
-   ],
-   "successor": {
-    "name": "Geldersekade BV",
-    "source": "horeca",
-    "id": "6955079428422619000",
-    "addr": "Geldersekade 111-H Amsterdam",
-    "date": "2024-02-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012171582": {
    "name": "Flower Loves Me",
@@ -14386,15 +13377,7 @@
      "ref": "fsq:59fb54789deb7d0ce92e8d5d",
      "date": "2025-04-30"
     }
-   ],
-   "successor": {
-    "name": "Zeedijk 60",
-    "source": "fsq",
-    "id": "59fb54789deb7d0ce92e8d5d",
-    "addr": "Zeedijk 60",
-    "date": "2025-04-30",
-    "t": "boutique"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012171688": {
    "name": "Aan de Amstel",
@@ -17459,11 +16442,10 @@
     }
    ],
    "successor": {
-    "name": "Locals City B.V.",
-    "source": "horeca",
-    "id": "4681006016084134000",
-    "addr": "Huidenstraat 9-H Amsterdam",
-    "date": "2026-05-01",
+    "name": "Dae Bakery Cafe",
+    "source": "overture",
+    "id": "6b913f86-676b-40a0-b030-6f87162cde1a",
+    "addr": "Huidenstraat 9",
     "t": "coffeeBar"
    }
   },
@@ -17562,14 +16544,7 @@
      "w": 1,
      "date": "2019-05-21"
     }
-   ],
-   "successor": {
-    "name": "Amsterdam Analogue BV",
-    "source": "fsq",
-    "id": "6244f57eb41049ec30d40862",
-    "addr": "Herengracht 298",
-    "date": "2025-02-24"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012176726": {
    "name": "Scotch R'belle",
@@ -17630,14 +16605,7 @@
      "kind": "duplicate",
      "w": 2
     }
-   ],
-   "successor": {
-    "name": "Amsterdam Analogue BV",
-    "source": "fsq",
-    "id": "6244f57eb41049ec30d40862",
-    "addr": "Herengracht 298",
-    "date": "2025-02-24"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012176837": {
    "name": "Tribal Art",
@@ -18043,12 +17011,11 @@
     }
    ],
    "successor": {
-    "name": "Red8 B.V.",
-    "source": "horeca",
-    "id": "4053024886879821300",
-    "addr": "Molensteeg 12 Amsterdam",
-    "date": "2026-07-01",
-    "t": "brownBar"
+    "name": "Red 8 Bar",
+    "source": "fsq",
+    "id": "631ae1935653c2673bd36bf9",
+    "addr": "Molensteeg 12",
+    "date": "2026-07-16"
    }
   },
   "NL.IMBAG.Pand.0363100012177959": {
@@ -18984,15 +17951,7 @@
      "kind": "noSource",
      "w": 1
     }
-   ],
-   "successor": {
-    "name": "Hotel Croydon B.V.",
-    "source": "horeca",
-    "id": "680770134403416600",
-    "addr": "Warmoesstraat 75 Amsterdam",
-    "date": "2025-07-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012178812": {
    "name": "Getto",
@@ -19211,12 +18170,12 @@
     }
    ],
    "successor": {
-    "name": "Mr Tom B.V.",
-    "source": "horeca",
-    "id": "789588509687831600",
-    "addr": "Warmoesstraat 34G Amsterdam",
-    "date": "2025-04-01",
-    "t": "eatery"
+    "name": "Kebab House",
+    "source": "fsq",
+    "id": "4a27db29f964a5205a921fe3",
+    "addr": "Warmoesstraat 34",
+    "date": "2026-02-17",
+    "t": "doner"
    }
   },
   "NL.IMBAG.Pand.0363100012178914": {
@@ -19324,11 +18283,11 @@
     }
    ],
    "successor": {
-    "name": "CHAR'D B.V.",
-    "source": "horeca",
-    "id": "2498606587613543400",
-    "addr": "Utrechtsestraat 6-H Amsterdam",
-    "date": "2025-06-01",
+    "name": "Char.d Restaurant",
+    "source": "fsq",
+    "id": "696cd4431fdab266f3a11ba9",
+    "addr": "utrechtsestraat 6d",
+    "date": "2026-10-30",
     "t": "eatery"
    }
   },
@@ -20605,15 +19564,7 @@
      "ref": "horeca:3715292123862942700",
      "date": "2025-12-01"
     }
-   ],
-   "successor": {
-    "name": "Amice Amsterdam B.V.",
-    "source": "horeca",
-    "id": "3715292123862942700",
-    "addr": "Noorderstraat 19-H Amsterdam",
-    "date": "2025-12-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012180142": {
    "name": "The Mexican",
@@ -21341,15 +20292,7 @@
      "w": 1,
      "date": "2019-05-16"
     }
-   ],
-   "successor": {
-    "name": "Geldersekade BV",
-    "source": "horeca",
-    "id": "6955079428422619000",
-    "addr": "Geldersekade 111-H Amsterdam",
-    "date": "2024-02-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012182446": {
    "name": "KW9",
@@ -22226,15 +21169,7 @@
      "ref": "fsq:51b86fb5498e880f7149b739",
      "date": "2026-11-13"
     }
-   ],
-   "successor": {
-    "name": "ferdinand bolstraaat",
-    "source": "fsq",
-    "id": "51b86fb5498e880f7149b739",
-    "addr": "ferdinand bolstraat 28",
-    "date": "2026-11-13",
-    "t": "books"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012236702": {
    "name": "D.O.L.HOUSE",
@@ -22363,11 +21298,10 @@
     }
    ],
    "successor": {
-    "name": "Cafe Lomans B.V.",
-    "source": "horeca",
-    "id": "8853945799532227000",
-    "addr": "Amstelveenseweg 159-H Amsterdam",
-    "date": "2022-02-01",
+    "name": "Café Lomans",
+    "source": "overture",
+    "id": "9898aaaf-fb9b-4792-9590-8df54240ccda",
+    "addr": "Amstelveenseweg 159",
     "t": "brownBar"
    }
   },
@@ -23414,15 +22348,7 @@
      "w": 1,
      "date": "2018-04-05"
     }
-   ],
-   "successor": {
-    "name": "Our Corner VOF",
-    "source": "horeca",
-    "id": "3800988780700628000",
-    "addr": "Zeedijk 21 Amsterdam",
-    "date": "2025-10-01",
-    "t": "brownBar"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012571549": {
    "name": "La Casa",
@@ -23492,15 +22418,7 @@
      "ref": "horeca:695778143026003800",
      "date": "2026-01-01"
     }
-   ],
-   "successor": {
-    "name": "Ken sushi B.V",
-    "source": "horeca",
-    "id": "695778143026003800",
-    "addr": "Prins Hendrikkade 106A Amsterdam",
-    "date": "2026-01-01",
-    "t": "eatery"
-   }
+   ]
   },
   "NL.IMBAG.Pand.0363100012571975": {
    "name": "Al Hoceima Bakkerij",
@@ -24121,11 +23039,10 @@
     }
    ],
    "successor": {
-    "name": "Dorpsplein 54",
+    "name": "Duivendrecht Tandheelkundig Centrum",
     "source": "overture",
-    "id": "dc00270b-80f3-4599-8c61-141a523924cf",
-    "addr": "Dorpsplein 54",
-    "t": "hairdresser"
+    "id": "0f2cda31-a819-4cb5-9cb8-113b3a7d6b92",
+    "addr": "Dorpsplein 54"
    }
   },
   "NL.IMBAG.Pand.0437100000006447": {
@@ -24620,11 +23537,11 @@
     }
    ],
    "successor": {
-    "name": "Mevrou & Co Weesp BV",
-    "source": "horeca",
-    "id": "8532743148464407000",
-    "addr": "Nieuwstad 22 Weesp",
-    "date": "2026-06-01"
+    "name": "Mevrou & Co",
+    "source": "overture",
+    "id": "c6572257-ec83-4299-85cc-e131b8aa32fe",
+    "addr": "Nieuwstad 22",
+    "t": "eatery"
    }
   },
   "NL.IMBAG.Pand.0457100000058593": {
@@ -25190,12 +24107,10 @@
     }
    ],
    "successor": {
-    "name": "Kosher BV",
-    "source": "horeca",
-    "id": "654145444391780200",
-    "addr": "Kastelenstraat 65 Amsterdam",
-    "date": "2026-04-01",
-    "t": "eatery"
+    "name": "Meat Me Kosher",
+    "source": "overture",
+    "id": "f7dee22d-bac5-4887-8c44-016bc1c792e1",
+    "addr": "Kastelenstraat 65"
    }
   },
   "passage:NL.IMBAG.Pand.0363100012120462:1": {
@@ -25935,65 +24850,6 @@
     "t": "cheese"
    }
   },
-  "NL.IMBAG.Pand.0363100012065738": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.852285,
-    52.370524
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Volendammer Vishandel",
-    "source": "fsq",
-    "id": "4c0f4503336220a15e91cd77",
-    "addr": "Jan Evertsenstraat 116",
-    "date": "2026-07-11",
-    "t": "fishmonger"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012068057": {
-   "name": "",
-   "t": "butcher",
-   "source": "unnamed row",
-   "at": [
-    4.850967,
-    52.378664
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Slagerij Witte Paleis",
-    "source": "overture",
-    "id": "3a97ad1a-d22b-43e5-818c-0a27e9432353",
-    "addr": "Bos en Lommerweg 243",
-    "t": "butcher"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012068912": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.865855,
-    52.369881
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Zuma Sushi",
-    "source": "fsq",
-    "id": "620699341456cc5dcf9b268f",
-    "addr": "De Clerqstraat 113h",
-    "date": "2025-04-08",
-    "t": "eatery"
-   }
-  },
   "NL.IMBAG.Pand.0363100012069160": {
    "name": "",
    "t": "famGoods",
@@ -26012,26 +24868,6 @@
     "addr": null,
     "date": "2025-05-07",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012069825": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.926354,
-    52.362305
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Nefis Food",
-    "source": "horeca",
-    "id": "1990412520969856300",
-    "addr": "Eerste Van Swindenstraat 40E Amsterdam",
-    "date": "2024-03-14",
-    "t": "coffeeBar"
    }
   },
   "NL.IMBAG.Pand.0363100012072501": {
@@ -26113,26 +24949,6 @@
     "t": "beautySalon"
    }
   },
-  "NL.IMBAG.Pand.0363100012079850": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.869374,
-    52.370844
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Eclipz Studio",
-    "source": "fsq",
-    "id": "4f117e1de4b0fd294e67a5fd",
-    "addr": "De Clercqstraat 60hs",
-    "date": "2025-08-01",
-    "t": "hairdresser"
-   }
-  },
   "NL.IMBAG.Pand.0363100012080990": {
    "name": "",
    "t": "tobacco",
@@ -26153,26 +24969,6 @@
     "t": "tobacco"
    }
   },
-  "NL.IMBAG.Pand.0363100012084967": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.905272,
-    52.346792
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Design Store",
-    "source": "fsq",
-    "id": "664f47123540e8460a9aa531",
-    "addr": null,
-    "date": "2024-05-23",
-    "t": "furnishing"
-   }
-  },
   "NL.IMBAG.Pand.0363100012086007": {
    "name": "",
    "t": "cheese",
@@ -26191,26 +24987,6 @@
     "addr": "Postjesweg 95",
     "date": "2025-09-22",
     "t": "cheese"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012086966": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.847943,
-    52.35171
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Croissanterie Eifeltoren",
-    "source": "fsq",
-    "id": "4aa4f503f964a5204e4720e3",
-    "addr": "Heemstedestraat 38",
-    "date": "2024-09-19",
-    "t": "coffeeBar"
    }
   },
   "NL.IMBAG.Pand.0363100012087264": {
@@ -26250,26 +25026,6 @@
     "addr": "218 Amstelveenseweg",
     "date": "2026-09-14",
     "t": "gelato"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012088244": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.93982,
-    52.3982
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Expo",
-    "source": "fsq",
-    "id": "4ec7d26d9adf9c7bf36a72a9",
-    "addr": "Buikslotermeerplein 259, 1025 Amsterdam",
-    "date": "2024-02-24",
-    "t": "souvenir"
    }
   },
   "NL.IMBAG.Pand.0363100012088643": {
@@ -26391,26 +25147,6 @@
     "t": "apotheek"
    }
   },
-  "NL.IMBAG.Pand.0363100012093068": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.939909,
-    52.398164
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Expo",
-    "source": "fsq",
-    "id": "4ec7d26d9adf9c7bf36a72a9",
-    "addr": "Buikslotermeerplein 259, 1025 Amsterdam",
-    "date": "2024-02-24",
-    "t": "souvenir"
-   }
-  },
   "NL.IMBAG.Pand.0363100012094570": {
    "name": "",
    "t": "famGoods",
@@ -26428,26 +25164,6 @@
     "id": "0f2de182-799b-402d-beb2-ab1f26e59eaa",
     "addr": "Hoofddorpweg 10",
     "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012096931": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.854061,
-    52.364128
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "De Kaashut",
-    "source": "fsq",
-    "id": "4fcf6ccce4b00eed05da5780",
-    "addr": "Postjesweg 95",
-    "date": "2025-09-22",
-    "t": "cheese"
    }
   },
   "NL.IMBAG.Pand.0363100012098361": {
@@ -26469,125 +25185,6 @@
     "t": "bike"
    }
   },
-  "NL.IMBAG.Pand.0363100012099353": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.855878,
-    52.351414
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "hairchef",
-    "source": "fsq",
-    "id": "5802368438fab3328039b7fb",
-    "addr": "Zeilstraat",
-    "date": "2026-07-31",
-    "t": "hairdresser"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012102691": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.937087,
-    52.398341
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Hans Anders",
-    "source": "fsq",
-    "id": "4f3e464fe4b090fd16e34ca1",
-    "addr": "Buikslotermeerplein 90",
-    "date": "2025-10-17",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012103503": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.869126,
-    52.370549
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Joki",
-    "source": "fsq",
-    "id": "66279590cc5b926bd29c9f75",
-    "addr": null,
-    "date": "2024-06-09",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012104328": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.866988,
-    52.367407
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Ezoncs Amsterdam",
-    "source": "overture",
-    "id": "e0a98759-52da-4cdd-a672-8f23f74a0375",
-    "addr": "Bellamystraat 12A-H",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012106051": {
-   "name": "",
-   "t": "gelato",
-   "source": "unnamed row",
-   "at": [
-    4.927586,
-    52.355589
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "La-La-IJs",
-    "source": "fsq",
-    "id": "5f12f38045219e14c962332a",
-    "addr": null,
-    "date": "2026-05-23",
-    "t": "gelato"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012107252": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.855157,
-    52.371171
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Ramen Tsumugi",
-    "source": "fsq",
-    "id": "6af89ebabdfeb671c48064bf",
-    "addr": "Marco Polostraat 223H, 1056 DL Amsterdam",
-    "date": "2026-11-14",
-    "t": "eatery"
-   }
-  },
   "NL.IMBAG.Pand.0363100012107840": {
    "name": "",
    "t": "famGoods",
@@ -26605,26 +25202,6 @@
     "id": "04ba9dd2-1844-455e-804b-16c5a825a4e7",
     "addr": "Rijnstraat 24",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012109420": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.869064,
-    52.370536
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Joki",
-    "source": "fsq",
-    "id": "66279590cc5b926bd29c9f75",
-    "addr": null,
-    "date": "2024-06-09",
-    "t": "coffeeBar"
    }
   },
   "NL.IMBAG.Pand.0363100012109766": {
@@ -26665,83 +25242,6 @@
     "t": "beautySalon"
    }
   },
-  "NL.IMBAG.Pand.0363100012110516": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.858358,
-    52.358662
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Sandra Kapsalon",
-    "source": "overture",
-    "id": "d454da14-518f-4dd4-911f-af339947498d",
-    "addr": "Overtoom 530",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012111609": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.862639,
-    52.374709
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Janana Burger",
-    "source": "fsq",
-    "id": "62d9b705120c49221d98080d",
-    "addr": "151 Willem de Zwijgerlaan",
-    "date": "2026-09-25",
-    "t": "takeaway"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012115365": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.855688,
-    52.351162
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Marja Lamme Fashion & Agency",
-    "source": "overture",
-    "id": "cdd74957-086b-4825-9764-67b62819b3ec",
-    "addr": "Zeilstraat 11",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012116525": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.913287,
-    52.356907
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Kalila.NL",
-    "source": "overture",
-    "id": "e463b2fa-3d8f-4a06-86a8-3dc75ae254d3",
-    "addr": "Eerste Oosterparkstraat 128-H",
-    "t": "takeaway"
-   }
-  },
   "NL.IMBAG.Pand.0363100012116559": {
    "name": "",
    "t": "famGoods",
@@ -26759,26 +25259,6 @@
     "id": "b07b7f2f-ca54-44f1-8b5e-593d0dd10337",
     "addr": "Jan van Galenstraat 102H",
     "t": "minimarket"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012118092": {
-   "name": "",
-   "t": "butcher",
-   "source": "unnamed row",
-   "at": [
-    4.895382,
-    52.347323
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Poelier Jonker",
-    "source": "fsq",
-    "id": "4ccbff2572106dcb2f369899",
-    "addr": "Maasstraat 19",
-    "date": "2025-10-31",
-    "t": "butcher"
    }
   },
   "NL.IMBAG.Pand.0363100012118443": {
@@ -26840,64 +25320,6 @@
     "t": "minimarket"
    }
   },
-  "NL.IMBAG.Pand.0363100012120566": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.85434,
-    52.364131
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Fietsenmaker Qudro",
-    "source": "overture",
-    "id": "503a0a4b-61b7-4090-8465-01e35023ebbc",
-    "addr": "Hoofdweg 130",
-    "t": "bike"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012122504": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.850586,
-    52.35125
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Brazuca Coffee",
-    "source": "overture",
-    "id": "7d549498-a7bc-49b6-a6e1-34ef0549b992",
-    "addr": "Hoofddorpplein 6",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012122519": {
-   "name": "",
-   "t": "butcher",
-   "source": "unnamed row",
-   "at": [
-    4.895514,
-    52.345398
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Slagerij Piet Woorts",
-    "source": "fsq",
-    "id": "4b7e699ef964a52011ec2fe3",
-    "addr": "Maasstraat 65",
-    "date": "2026-11-03",
-    "t": "butcher"
-   }
-  },
   "NL.IMBAG.Pand.0363100012122992": {
    "name": "",
    "t": "famGoods",
@@ -26915,26 +25337,6 @@
     "id": "3b0ac2f9-7275-4002-bcec-f44c235a894e",
     "addr": "Rijnstraat 19",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012123160": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.903494,
-    52.351542
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Croissanterie El Mauri",
-    "source": "fsq",
-    "id": "53297ef511d22cd8c2e7c9cb",
-    "addr": null,
-    "date": "2025-04-05",
-    "t": "bakery"
    }
   },
   "NL.IMBAG.Pand.0363100012123277": {
@@ -26957,26 +25359,6 @@
     "t": "eatery"
    }
   },
-  "NL.IMBAG.Pand.0363100012123352": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.831349,
-    52.379682
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Eype Snacks",
-    "source": "horeca",
-    "id": "4886695819564124000",
-    "addr": "Burgemeester De Vlugtlaan 73 Amsterdam",
-    "date": "2025-05-08",
-    "t": "snackbar"
-   }
-  },
   "NL.IMBAG.Pand.0363100012125629": {
    "name": "",
    "t": "famHoreca",
@@ -26994,66 +25376,6 @@
     "id": "d3890166-c863-4ae2-a0de-ff655701dbae",
     "addr": "De Clercqstraat 105H",
     "t": "brownBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012126724": {
-   "name": "",
-   "t": "apotheek",
-   "source": "unnamed row",
-   "at": [
-    4.874127,
-    52.376297
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Medicijnman",
-    "source": "fsq",
-    "id": "642d4e7d814e5a5361ec2817",
-    "addr": "Frederik Hendrikstraat",
-    "date": "2024-02-28",
-    "t": "apotheek"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012129125": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.855992,
-    52.358043
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "All-Is-One Natuurgeneeskundige Praktijk",
-    "source": "fsq",
-    "id": "667bf364af7a501079180ca7",
-    "addr": null,
-    "date": "2024-06-26",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012129142": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.850842,
-    52.351145
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Bruna",
-    "source": "fsq",
-    "id": "fed4126fcbbf44d956049af5",
-    "addr": "Hoofddorpweg 23",
-    "date": "2025-02-06",
-    "t": "bruna"
    }
   },
   "NL.IMBAG.Pand.0363100012129611": {
@@ -27114,84 +25436,6 @@
     "t": "boutique"
    }
   },
-  "NL.IMBAG.Pand.0363100012132092": {
-   "name": "",
-   "t": "phone",
-   "source": "unnamed row",
-   "at": [
-    4.868207,
-    52.366049
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "KPN winkel Amsterdam Kinkerstraat",
-    "source": "fsq",
-    "id": "4e5c6d83b0fb4a6489a95ec2",
-    "addr": "Kinkerstraat 153",
-    "date": "2026-08-27",
-    "t": "phone"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012133860": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.936355,
-    52.363863
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Lale Kasabi",
-    "source": "overture",
-    "id": "07ef9856-77c6-4fe3-a122-d3eec4161d5f",
-    "addr": "Javastraat 101",
-    "t": "minimarket"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012134330": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.848208,
-    52.351711
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Kapsalon Adil",
-    "source": "fsq",
-    "id": "66d98eac5a29923d6319be6a",
-    "addr": null,
-    "date": "2024-09-05",
-    "t": "hairdresser"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012134527": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.866114,
-    52.370124
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Picture It hair and more",
-    "source": "overture",
-    "id": "3ef3e58e-1f67-4d6a-8b64-ade771c50839",
-    "addr": "De Clercqstraat 122",
-    "t": "hairdresser"
-   }
-  },
   "NL.IMBAG.Pand.0363100012134925": {
    "name": "",
    "t": "famGoods",
@@ -27209,66 +25453,6 @@
     "id": "56b082ac38fa9740f952a984",
     "addr": "Zeilstraat 26",
     "date": "2025-08-06",
-    "t": "hairdresser"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012135474": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.869636,
-    52.370903
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Schoonenberg",
-    "source": "fsq",
-    "id": "4c7d33789221236a707a7e3d",
-    "addr": "De Clercqstraat 54",
-    "date": "2024-03-27",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012142792": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.903098,
-    52.351375
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "slagerij medina",
-    "source": "fsq",
-    "id": "60b3855ee2408c2b90d0ec68",
-    "addr": null,
-    "date": "2026-08-23",
-    "t": "butcher"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012142826": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.940148,
-    52.398069
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Galjé Kappers",
-    "source": "fsq",
-    "id": "4bd99bd7d2cbc928910ed1ad",
-    "addr": "Buikslotermeerplein 267",
-    "date": "2025-09-15",
     "t": "hairdresser"
    }
   },
@@ -27292,25 +25476,6 @@
     "t": "apotheek"
    }
   },
-  "NL.IMBAG.Pand.0363100012143924": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.831577,
-    52.379647
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Modedam",
-    "source": "overture",
-    "id": "2ffcfdff-a7d7-4d0c-94ba-1580c2141e93",
-    "addr": "Burgemeester de Vlugtlaan 65",
-    "t": "boutique"
-   }
-  },
   "NL.IMBAG.Pand.0363100012144630": {
    "name": "",
    "t": "famGoods",
@@ -27328,25 +25493,6 @@
     "id": "d0f6a75a-ea5d-4fb5-b541-377d6eed0d1f",
     "addr": "Jan Evertsenstraat 90",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012146356": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.851549,
-    52.351149
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Wen",
-    "source": "overture",
-    "id": "0f2de182-799b-402d-beb2-ab1f26e59eaa",
-    "addr": "Hoofddorpweg 10",
-    "t": "boutique"
    }
   },
   "NL.IMBAG.Pand.0363100012149431": {
@@ -27369,46 +25515,6 @@
     "t": "tobacco"
    }
   },
-  "NL.IMBAG.Pand.0363100012149916": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.85624,
-    52.352892
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "SOTTO - Pizza Legàle",
-    "source": "fsq",
-    "id": "50cdab0fe4b000435bbba9d1",
-    "addr": "Amstelveenseweg 89",
-    "date": "2026-02-18",
-    "t": "eatery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012150083": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.936693,
-    52.363866
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Nur Kabab",
-    "source": "fsq",
-    "id": "4c6ff1fcd97fa143d560f4ca",
-    "addr": "Javastraat 109",
-    "date": "2026-10-23",
-    "t": "eatery"
-   }
-  },
   "NL.IMBAG.Pand.0363100012150471": {
    "name": "",
    "t": "famGoods",
@@ -27426,65 +25532,6 @@
     "id": "605dcc05-c2c1-4c05-a581-aa9aa00e7869",
     "addr": "Purmerplein 23",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012151344": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.903683,
-    52.349833
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Amsterdam Skin",
-    "source": "overture",
-    "id": "ba2003fe-92f9-4510-bc95-c1fe8c387c89",
-    "addr": "Van Woustraat 228",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012151411": {
-   "name": "",
-   "t": "apotheek",
-   "source": "unnamed row",
-   "at": [
-    4.924986,
-    52.39124
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Kring Apotheek 'De Meeuwen'",
-    "source": "fsq",
-    "id": "4d2b144177a2a1cd25f879b7",
-    "addr": "Waddenweg 1",
-    "date": "2026-10-16",
-    "t": "apotheek"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012152838": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.896847,
-    52.356472
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "De Verse Broodkraan",
-    "source": "fsq",
-    "id": "5ab132f50d8a0f71a767cdec",
-    "addr": null,
-    "date": "2025-04-22",
-    "t": "bakery"
    }
   },
   "NL.IMBAG.Pand.0363100012153661": {
@@ -27505,26 +25552,6 @@
     "addr": "Middenweg",
     "date": "2024-11-19",
     "t": "furnishing"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012153794": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.926183,
-    52.36227
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Nefis Food",
-    "source": "horeca",
-    "id": "1990412520969856300",
-    "addr": "Eerste Van Swindenstraat 40E Amsterdam",
-    "date": "2024-03-14",
-    "t": "coffeeBar"
    }
   },
   "NL.IMBAG.Pand.0363100012154109": {
@@ -27565,26 +25592,6 @@
     "addr": "Eerste Helmersstraat 253",
     "date": "2026-06-01",
     "t": "tobacco"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012154405": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.889771,
-    52.354959
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Maoz Vegetarian",
-    "source": "fsq",
-    "id": "53f0f0f2498ec8bf7605a080",
-    "addr": "Albert Cuypstraat 67",
-    "date": "2026-11-10",
-    "t": "takeaway"
    }
   },
   "NL.IMBAG.Pand.0363100012155420": {
@@ -27665,26 +25672,6 @@
     "t": "deli"
    }
   },
-  "NL.IMBAG.Pand.0363100012156028": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.871585,
-    52.367175
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Ins & Outs",
-    "source": "fsq",
-    "id": "4c44217cda2176b0a6b9627a",
-    "addr": "Kinkerstraat 96",
-    "date": "2025-09-15",
-    "t": "recordShop"
-   }
-  },
   "NL.IMBAG.Pand.0363100012156290": {
    "name": "",
    "t": "apotheek",
@@ -27717,11 +25704,12 @@
    "score": 0,
    "signals": [],
    "successor": {
-    "name": "Kapper Ilona's Kapsalon",
-    "source": "overture",
-    "id": "6ec8fe2f-7308-42e0-9127-30b59911853b",
-    "addr": "Spaarndammerstraat 117",
-    "t": "hairdresser"
+    "name": "Yin Yang",
+    "source": "fsq",
+    "id": "4b5a1adaf964a52083ad28e3",
+    "addr": "Knollendamstraat 5",
+    "date": "2024-05-04",
+    "t": "coffeeBar"
    }
   },
   "NL.IMBAG.Pand.0363100012156329": {
@@ -27744,105 +25732,6 @@
     "t": "furnishing"
    }
   },
-  "NL.IMBAG.Pand.0363100012156593": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.88078,
-    52.360357
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Omega Boutique",
-    "source": "fsq",
-    "id": "675024195cbd1b396a88c588",
-    "addr": "72 Pieter Cornelisz Hooftstraat",
-    "date": "2026-04-28",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012156996": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.898074,
-    52.356637
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Taigu",
-    "source": "fsq",
-    "id": "608ec90ad2d3fd14241b3ead",
-    "addr": "Andreas Bonnstraat 36",
-    "date": "2025-08-17",
-    "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012156997": {
-   "name": "",
-   "t": "tobacco",
-   "source": "unnamed row",
-   "at": [
-    4.871936,
-    52.366996
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tabakzaak Blom",
-    "source": "fsq",
-    "id": "4caaef4714c33704aaf4e53b",
-    "addr": "Kinkerstraat",
-    "date": "2026-03-08",
-    "t": "tobacco"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012157300": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.873168,
-    52.366326
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "chiru lashes",
-    "source": "fsq",
-    "id": "65fc557f204b2d16dc850570",
-    "addr": null,
-    "date": "2024-03-21",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012157475": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.891453,
-    52.355276
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Albert Cuyp Markt",
-    "source": "overture",
-    "id": "db56ad43-35af-48ee-a817-d73d09c416d5",
-    "addr": "Albert Cuypstraat 101",
-    "t": "minimarket"
-   }
-  },
   "NL.IMBAG.Pand.0363100012158052": {
    "name": "",
    "t": "famGoods",
@@ -27861,26 +25750,6 @@
     "addr": "Albert Cuypstraat 268-270",
     "date": "2025-12-20",
     "t": "furnishing"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012158125": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.864471,
-    52.362518
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "De Browniezaak",
-    "source": "fsq",
-    "id": "67431514f6af562f9f5f2eee",
-    "addr": null,
-    "date": "2026-05-16",
-    "t": "bakery"
    }
   },
   "NL.IMBAG.Pand.0363100012158721": {
@@ -27943,26 +25812,6 @@
     "t": "takeaway"
    }
   },
-  "NL.IMBAG.Pand.0363100012159447": {
-   "name": "",
-   "t": "tobacco",
-   "source": "unnamed row",
-   "at": [
-    4.899524,
-    52.356849
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tabaksspeciaalzaak Van Wou",
-    "source": "fsq",
-    "id": "4c8c95838c4576b0d6a902ae",
-    "addr": "Van Woustraat 18",
-    "date": "2025-09-15",
-    "t": "tobacco"
-   }
-  },
   "NL.IMBAG.Pand.0363100012160746": {
    "name": "",
    "t": "famHoreca",
@@ -27981,26 +25830,6 @@
     "addr": "Kinkerstraat 24",
     "date": "2024-07-15",
     "t": "brownBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012160884": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.892128,
-    52.355719
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Lady Bird",
-    "source": "fsq",
-    "id": "64397fe8c30b5f0517810e4d",
-    "addr": null,
-    "date": "2026-11-14",
-    "t": "eatery"
    }
   },
   "NL.IMBAG.Pand.0363100012161535": {
@@ -28043,26 +25872,6 @@
     "t": "greengrocer"
    }
   },
-  "NL.IMBAG.Pand.0363100012162482": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.875675,
-    52.368305
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Nero Barbershop",
-    "source": "fsq",
-    "id": "692089d0600f2d07d13f3616",
-    "addr": "Kinkerstraat 4",
-    "date": "2025-11-21",
-    "t": "hairdresser"
-   }
-  },
   "NL.IMBAG.Pand.0363100012162571": {
    "name": "",
    "t": "famGoods",
@@ -28080,25 +25889,6 @@
     "id": "4a27083ef964a5200a901fe3",
     "addr": "Albert Cuypstraat 166A",
     "date": "2024-07-25",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012162674": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.871553,
-    52.371336
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Second Cheech and Chong's",
-    "source": "overture",
-    "id": "a4727e35-5156-4fce-bbab-af8c4ea38dd3",
-    "addr": "De Clercqstraat 30",
     "t": "coffeeBar"
    }
   },
@@ -28122,26 +25912,6 @@
     "t": "bakery"
    }
   },
-  "NL.IMBAG.Pand.0363100012163427": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.873667,
-    52.375694
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Chickadee’s",
-    "source": "fsq",
-    "id": "6795140244fb8f14a1a6efa1",
-    "addr": "71 Frederik Hendrikstraat",
-    "date": "2026-10-24",
-    "t": "takeaway"
-   }
-  },
   "NL.IMBAG.Pand.0363100012163572": {
    "name": "",
    "t": "famGoods",
@@ -28158,45 +25928,6 @@
     "source": "overture",
     "id": "9c13b58b-48c0-4777-8a0a-0cf8dd335ff4",
     "addr": "Albert Cuypstraat 16",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012163880": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.880351,
-    52.355865
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Biu! Tea",
-    "source": "fsq",
-    "id": "5f2d808f7150dc431d6dd99a",
-    "addr": "Van Baerlestraat 45H",
-    "date": "2025-10-25",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012163986": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.861349,
-    52.364585
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Salon Royale",
-    "source": "overture",
-    "id": "a65e4a23-e7db-4d35-b4af-7633b06496ce",
-    "addr": "Kinkerstraat 370",
     "t": "beautySalon"
    }
   },
@@ -28220,45 +25951,6 @@
     "t": "coffeeBar"
    }
   },
-  "NL.IMBAG.Pand.0363100012164044": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.861539,
-    52.359493
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "O&O IJzerwaren",
-    "source": "fsq",
-    "id": "4d30108582fd5481c9a5afa8",
-    "addr": "Overtoom 460 - 462",
-    "date": "2025-03-10",
-    "t": "hardware"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012164188": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.875614,
-    52.368289
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "VK Hair & Beauty",
-    "source": "overture",
-    "id": "611d7eaf-7abf-4e0c-8edf-91cb5591440f",
-    "addr": "Kinkerstraat 12-Ah",
-    "t": "beautySalon"
-   }
-  },
   "NL.IMBAG.Pand.0363100012164392": {
    "name": "",
    "t": "butcher",
@@ -28276,26 +25968,6 @@
     "id": "d6968b1f-cbef-44dc-9bac-d9a6d4cdebc7",
     "addr": "Albert Cuypstraat 86",
     "t": "butcher"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012165304": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.930069,
-    52.354215
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Licht En Wonen",
-    "source": "fsq",
-    "id": "5a4ba72bc0f1632055c0d97a",
-    "addr": "Middenweg 55",
-    "date": "2024-06-12",
-    "t": "furnishing"
    }
   },
   "NL.IMBAG.Pand.0363100012165360": {
@@ -28316,26 +25988,6 @@
     "addr": "Wakkerstraat 13",
     "date": "2025-10-16",
     "t": "butcher"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012165417": {
-   "name": "",
-   "t": "phone",
-   "source": "unnamed row",
-   "at": [
-    4.892161,
-    52.352792
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Fone Up",
-    "source": "fsq",
-    "id": "50f6ceaf45b090d167fc177d",
-    "addr": "Ceintuurbaan 298",
-    "date": "2024-12-13",
-    "t": "phone"
    }
   },
   "NL.IMBAG.Pand.0363100012165807": {
@@ -28438,85 +26090,6 @@
     "t": "coffeeBar"
    }
   },
-  "NL.IMBAG.Pand.0363100012166409": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.871145,
-    52.371243
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "MOAK Pancakes West",
-    "source": "fsq",
-    "id": "56a4ffe4498edbdc61795c79",
-    "addr": "De Clercqstraat 34",
-    "date": "2026-04-26",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012166614": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.878086,
-    52.359485
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tommy Jeans",
-    "source": "overture",
-    "id": "0295b8f4-712f-47e5-8c06-3e08b6c3180d",
-    "addr": "Pieter Cornelisz. Hooftstraat 125",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012167033": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.92598,
-    52.36378
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Bee's Wax and Beauty",
-    "source": "fsq",
-    "id": "7199bd8ce4b14effc00cce27",
-    "addr": "Commelinstraat 49 sous",
-    "date": "2026-04-08",
-    "t": "hairdresser"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012167096": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.890673,
-    52.353492
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Kwantum",
-    "source": "fsq",
-    "id": "614f017028bb652379e20241",
-    "addr": null,
-    "date": "2024-01-15",
-    "t": "furnishing"
-   }
-  },
   "NL.IMBAG.Pand.0363100012167298": {
    "name": "",
    "t": "famGoods",
@@ -28554,25 +26127,6 @@
     "id": "4952e102-cd65-4765-8805-e6dca947ef33",
     "addr": "Kinkerstraat 355",
     "t": "minimarket"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012167420": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.87083,
-    52.355592
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Libris",
-    "source": "overture",
-    "id": "3b5bafc8-3055-4a3c-b197-69f1245c84c1",
-    "addr": "14 Cornelis Schuytstraat",
-    "t": "books"
    }
   },
   "NL.IMBAG.Pand.0363100012167504": {
@@ -28615,26 +26169,6 @@
     "t": "souvenir"
    }
   },
-  "NL.IMBAG.Pand.0363100012168145": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.890995,
-    52.369339
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Vonckelend",
-    "source": "fsq",
-    "id": "689605e0e176337195822c17",
-    "addr": null,
-    "date": "2026-11-06",
-    "t": "coffeeBar"
-   }
-  },
   "NL.IMBAG.Pand.0363100012168199": {
    "name": "",
    "t": "famGoods",
@@ -28653,143 +26187,6 @@
     "addr": null,
     "date": "2026-11-06",
     "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168333": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.890198,
-    52.366894
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Peppernuts Amsterdam",
-    "source": "overture",
-    "id": "245b4950-8060-41fb-9eae-780dc923cf7a",
-    "addr": "Singel 500B",
-    "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168342": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.891508,
-    52.366708
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "The Magic Mushroom Gallery",
-    "source": "fsq",
-    "id": "4fa6a967e4b01208fb944042",
-    "addr": "Singel 524 SOUS",
-    "date": "2026-08-29",
-    "t": "nuts"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168476": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.891391,
-    52.366722
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "The Magic Mushroom Gallery",
-    "source": "fsq",
-    "id": "4fa6a967e4b01208fb944042",
-    "addr": "Singel 524 SOUS",
-    "date": "2026-08-29",
-    "t": "nuts"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168477": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.891451,
-    52.366715
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "The Magic Mushroom Gallery",
-    "source": "fsq",
-    "id": "4fa6a967e4b01208fb944042",
-    "addr": "Singel 524 SOUS",
-    "date": "2026-08-29",
-    "t": "nuts"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168479": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.890311,
-    52.366876
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Peppernuts Amsterdam",
-    "source": "overture",
-    "id": "245b4950-8060-41fb-9eae-780dc923cf7a",
-    "addr": "Singel 500B",
-    "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168613": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.881448,
-    52.373726
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "De Kinderboekenwinkel",
-    "source": "fsq",
-    "id": "4e1708cd1f6eb653a5ebeb54",
-    "addr": "Rozengracht 34",
-    "date": "2026-10-17",
-    "t": "books"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012168642": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.881323,
-    52.373423
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Interline Hairstudio",
-    "source": "overture",
-    "id": "85712b04-54fb-4414-a714-492f98c07eef",
-    "addr": "Rozengracht 51A",
-    "t": "hairdresser"
    }
   },
   "NL.IMBAG.Pand.0363100012168706": {
@@ -28832,45 +26229,6 @@
     "t": "hairdresser"
    }
   },
-  "NL.IMBAG.Pand.0363100012169280": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.895578,
-    52.366919
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "The Balboa Family",
-    "source": "fsq",
-    "id": "64e0a8d6a71da2312c686668",
-    "addr": null,
-    "date": "2026-04-24",
-    "t": "coffeeshop"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012169707": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.885746,
-    52.368856
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Velour Amsterdam",
-    "source": "overture",
-    "id": "f5280e59-80e7-4ef6-854a-372a45090e5e",
-    "addr": "Huidenstraat 14",
-    "t": "boutique"
-   }
-  },
   "NL.IMBAG.Pand.0363100012169778": {
    "name": "",
    "t": "tobacco",
@@ -28911,105 +26269,6 @@
     "t": "coffeeBar"
    }
   },
-  "NL.IMBAG.Pand.0363100012170086": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.88122,
-    52.37367
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Moychay Tea Culture Club",
-    "source": "fsq",
-    "id": "6126b127efde8d2ddee36102",
-    "addr": "Rozengracht 92H",
-    "date": "2025-10-12",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012170088": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.880675,
-    52.37353
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "InDeep'n'Dance",
-    "source": "fsq",
-    "id": "4dc14277d4c07bbdf7704df7",
-    "addr": "Rozengracht 60",
-    "date": "2026-11-14",
-    "t": "recordShop"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012170092": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.880419,
-    52.373465
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Sabai Wellness",
-    "source": "fsq",
-    "id": "68a848c3a1d74515e48d56c5",
-    "addr": null,
-    "date": "2026-11-02",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012170141": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.881099,
-    52.373368
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "PTA Multistore",
-    "source": "fsq",
-    "id": "697a0c0e6b0e76016a2247b9",
-    "addr": "Rozengracht 63",
-    "date": "2026-07-22",
-    "t": "takeaway"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012170150": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.879904,
-    52.373378
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Bakkerij Visser - Amsterdam",
-    "source": "overture",
-    "id": "98bdf0ff-7b6e-4208-a23d-6053b9face9d",
-    "addr": "Rozengracht 80",
-    "t": "bakery"
-   }
-  },
   "NL.IMBAG.Pand.0363100012170600": {
    "name": "",
    "t": "tobacco",
@@ -29028,65 +26287,6 @@
     "addr": null,
     "date": "2024-11-21",
     "t": "tobacco"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012171324": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.900766,
-    52.373906
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "China Town Supermarket",
-    "source": "fsq",
-    "id": "51854325498e4d97a9253485",
-    "addr": "Geldersekade 96",
-    "date": "2025-08-01",
-    "t": "minimarket"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012171327": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.898947,
-    52.3747
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Scoops",
-    "source": "fsq",
-    "id": "55d8e54b498ebd7096bfd828",
-    "addr": null,
-    "date": "2026-07-24",
-    "t": "gelato"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012171337": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.898686,
-    52.375665
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Chimney Cake Cafe",
-    "source": "overture",
-    "id": "073d0348-158e-457f-a0b8-c332881b3f73",
-    "addr": "Warmoesstraat 46",
-    "t": "coffeeBar"
    }
   },
   "NL.IMBAG.Pand.0363100012171352": {
@@ -29187,26 +26387,6 @@
     "t": "bakery"
    }
   },
-  "NL.IMBAG.Pand.0363100012171874": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.897244,
-    52.373932
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Pop Trading",
-    "source": "fsq",
-    "id": "626540575282f321c110cdc4",
-    "addr": null,
-    "date": "2026-01-19",
-    "t": "boutique"
-   }
-  },
   "NL.IMBAG.Pand.0363100012171884": {
    "name": "",
    "t": "famGoods",
@@ -29225,105 +26405,6 @@
     "addr": null,
     "date": "2024-11-15",
     "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012172021": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.89916,
-    52.363031
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Le Barbier Amaterdam",
-    "source": "fsq",
-    "id": "68e88e2900e8ca3c5d7ddae8",
-    "addr": "Kerkstraat 391A",
-    "date": "2026-11-13",
-    "t": "hairdresser"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012172196": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.885186,
-    52.362882
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "L&B Whisky Amsterdam",
-    "source": "overture",
-    "id": "920e4b9c-2fae-45da-ad63-271f2131f59f",
-    "addr": "Korte Leidsedwarsstraat 82",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012172200": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.885151,
-    52.362906
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Falafel King Oma",
-    "source": "fsq",
-    "id": "4a270501f964a520bb861fe3",
-    "addr": "Korte Leidsedwarsstraat 141",
-    "date": "2026-06-08",
-    "t": "takeaway"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012172389": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.885023,
-    52.363108
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Illusion (Indian Tapas & Buddha Bar)",
-    "source": "fsq",
-    "id": "66084f3248a03006bc7612b9",
-    "addr": null,
-    "date": "2024-03-30",
-    "t": "eatery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012172396": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.885557,
-    52.368865
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Gray Label",
-    "source": "fsq",
-    "id": "652bd697c9555d119ab1efba",
-    "addr": null,
-    "date": "2026-06-03",
-    "t": "boutique"
    }
   },
   "NL.IMBAG.Pand.0363100012172413": {
@@ -29346,26 +26427,6 @@
     "t": "boutique"
    }
   },
-  "NL.IMBAG.Pand.0363100012172434": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.885319,
-    52.375768
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "The Amsterdam Archives",
-    "source": "fsq",
-    "id": "6162eb88c842e50fcfe3efb7",
-    "addr": null,
-    "date": "2024-11-01",
-    "t": "furnishing"
-   }
-  },
   "NL.IMBAG.Pand.0363100012172774": {
    "name": "",
    "t": "famGoods",
@@ -29385,46 +26446,6 @@
     "t": "beautySalon"
    }
   },
-  "NL.IMBAG.Pand.0363100012172832": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.88459,
-    52.384061
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Germany",
-    "source": "fsq",
-    "id": "50c2e308f2e7ea62b7485f6d",
-    "addr": "Haarlemmerdijk",
-    "date": "2024-10-09",
-    "t": "eatery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012172901": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.881879,
-    52.376593
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Van Gogo’s",
-    "source": "fsq",
-    "id": "5b265a86e0c0c9002c595f3a",
-    "addr": "Tweede Egelantiersdwarsstraat 18a",
-    "date": "2026-09-09",
-    "t": "coffeeBar"
-   }
-  },
   "NL.IMBAG.Pand.0363100012173451": {
    "name": "",
    "t": "famHoreca",
@@ -29442,66 +26463,6 @@
     "id": "32373fdc-de66-4203-b552-bc691107a4f0",
     "addr": "Leidseplein 16",
     "t": "brownBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012173560": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.883088,
-    52.368951
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Butcher Of Blue",
-    "source": "fsq",
-    "id": "5c695cbe6e4650002c918309",
-    "addr": null,
-    "date": "2025-11-25",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012173679": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.884034,
-    52.37242
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "OU. Boutique by Val +Rose",
-    "source": "fsq",
-    "id": "58b6dc47fef5fa402d2dd3a8",
-    "addr": "Reestraat 16,",
-    "date": "2025-07-08",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012173938": {
-   "name": "",
-   "t": "souvenir",
-   "source": "unnamed row",
-   "at": [
-    4.882603,
-    52.37253
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Het Winkeltje",
-    "source": "fsq",
-    "id": "4e2d28a8a809f1b1642179b9",
-    "addr": "Prinsengracht 228",
-    "date": "2025-07-12",
-    "t": "souvenir"
    }
   },
   "NL.IMBAG.Pand.0363100012174000": {
@@ -29543,45 +26504,6 @@
     "t": "gelato"
    }
   },
-  "NL.IMBAG.Pand.0363100012174014": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.881617,
-    52.373976
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Space 4 Beauty",
-    "source": "overture",
-    "id": "e8935e68-dafc-4f97-bdb9-420e042bd39a",
-    "addr": "Eerste Bloemdwarsstraat 15",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012174039": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.882572,
-    52.374006
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Kitsch Kitchen",
-    "source": "fsq",
-    "id": "4b17fe74f964a5200bcb23e3",
-    "addr": "Rozengracht 8-12",
-    "date": "2025-09-15",
-    "t": "souvenir"
-   }
-  },
   "NL.IMBAG.Pand.0363100012174074": {
    "name": "",
    "t": "famGoods",
@@ -29599,26 +26521,6 @@
     "id": "dbcb4995-97f2-466a-8adb-8e6d28ae70a5",
     "addr": "Rozengracht 135 h",
     "t": "minimarket"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012174226": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.883763,
-    52.374374
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Martin's Bloemen en Planten",
-    "source": "fsq",
-    "id": "559bb58f498ea51db3134c4b",
-    "addr": "Westermarkt 74",
-    "date": "2025-02-21",
-    "t": "florist"
    }
   },
   "NL.IMBAG.Pand.0363100012174859": {
@@ -29661,46 +26563,6 @@
     "t": "boutique"
    }
   },
-  "NL.IMBAG.Pand.0363100012175109": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.892873,
-    52.376009
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Crumbs Cookies",
-    "source": "fsq",
-    "id": "69af0224fee45f1e7fa5eae2",
-    "addr": "Nieuwezijds Voorburgwal 84H",
-    "date": "2026-09-30",
-    "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012175112": {
-   "name": "",
-   "t": "souvenir",
-   "source": "unnamed row",
-   "at": [
-    4.891902,
-    52.376154
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Nora",
-    "source": "fsq",
-    "id": "58480704ef787f7a83f33edc",
-    "addr": "Oude Nieuwstraat 23 bg",
-    "date": "2026-10-05",
-    "t": "souvenir"
-   }
-  },
   "NL.IMBAG.Pand.0363100012175139": {
    "name": "",
    "t": "famGoods",
@@ -29738,26 +26600,6 @@
     "addr": "Vijzelstraat 93",
     "date": "2026-07-15",
     "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012175187": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.892006,
-    52.376093
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Nora",
-    "source": "fsq",
-    "id": "58480704ef787f7a83f33edc",
-    "addr": "Oude Nieuwstraat 23 bg",
-    "date": "2026-10-05",
-    "t": "souvenir"
    }
   },
   "NL.IMBAG.Pand.0363100012175194": {
@@ -29800,46 +26642,6 @@
     "t": "bakery"
    }
   },
-  "NL.IMBAG.Pand.0363100012175462": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.892735,
-    52.374922
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Rare Studio",
-    "source": "fsq",
-    "id": "6a4436017249ca6bcd613766",
-    "addr": "Sint Nicolaasstraat 17",
-    "date": "2026-08-04",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012175508": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.88917,
-    52.36912
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "De Kinderboekwinkel",
-    "source": "fsq",
-    "id": "4e747d011f6e072f1339c1a4",
-    "addr": "Nieuwezijds Voorburgwal",
-    "date": "2024-04-22",
-    "t": "books"
-   }
-  },
   "NL.IMBAG.Pand.0363100012175574": {
    "name": "",
    "t": "famGoods",
@@ -29858,26 +26660,6 @@
     "addr": "Molsteeg 3",
     "date": "2025-12-06",
     "t": "takeaway"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012175584": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.890929,
-    52.374243
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Lakwerk",
-    "source": "fsq",
-    "id": "5b38b34360255e002c33d2b2",
-    "addr": "129 Spuistraat",
-    "date": "2026-04-11",
-    "t": "beautySalon"
    }
   },
   "NL.IMBAG.Pand.0363100012175621": {
@@ -29940,125 +26722,6 @@
     "t": "boutique"
    }
   },
-  "NL.IMBAG.Pand.0363100012175843": {
-   "name": "",
-   "t": "souvenir",
-   "source": "unnamed row",
-   "at": [
-    4.889593,
-    52.372102
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tibet Winkel",
-    "source": "fsq",
-    "id": "62adfba390e4f6274a5b65bc",
-    "addr": "Spuistraat 185A",
-    "date": "2025-02-21",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012175845": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.889601,
-    52.372136
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tibet Winkel",
-    "source": "fsq",
-    "id": "62adfba390e4f6274a5b65bc",
-    "addr": "Spuistraat 185A",
-    "date": "2025-02-21",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012175846": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.889608,
-    52.372173
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tibet Winkel",
-    "source": "fsq",
-    "id": "62adfba390e4f6274a5b65bc",
-    "addr": "Spuistraat 185A",
-    "date": "2025-02-21",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012176060": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.890933,
-    52.36777
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Patatje Heilige Weg",
-    "source": "fsq",
-    "id": "4ffc0111e4b068f8f9344208",
-    "addr": "Voetboogstraat",
-    "date": "2025-02-21",
-    "t": "snackbar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012176073": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.888994,
-    52.363855
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Carhartt Work in Progress",
-    "source": "overture",
-    "id": "2dc39580-a5dc-4283-b2a7-3c7291be0acf",
-    "addr": "Nieuwe Spiegelstraat 34, 1017DG Amsterdam",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012176104": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.888804,
-    52.381836
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Zuivere Koffie",
-    "source": "fsq",
-    "id": "64be57762ed371579a6b858b",
-    "addr": null,
-    "date": "2024-07-30",
-    "t": "coffeeBar"
-   }
-  },
   "NL.IMBAG.Pand.0363100012176133": {
    "name": "",
    "t": "famGoods",
@@ -30076,46 +26739,6 @@
     "id": "69d7c7d0f21c8a24c22e72a2",
     "addr": "168 Kalverstraat",
     "date": "2026-11-15",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012176505": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.886782,
-    52.382042
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Barber Amsterdam",
-    "source": "fsq",
-    "id": "4fdc9f64e4b02cb4ec6f909d",
-    "addr": "Binnen Oranjestraat 24",
-    "date": "2024-02-03",
-    "t": "hairdresser"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012176540": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.88641,
-    52.368704
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Texas Gypset Rock",
-    "source": "fsq",
-    "id": "5318611b498e9ef15d4d37a2",
-    "addr": "Huidenstraat 1",
-    "date": "2025-08-01",
     "t": "boutique"
    }
   },
@@ -30137,46 +26760,6 @@
     "addr": "12 Wolvenstraat",
     "date": "2026-11-11",
     "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177123": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.888192,
-    52.368878
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Lamskroon",
-    "source": "fsq",
-    "id": "5676b097498e3015845e2c63",
-    "addr": null,
-    "date": "2026-10-25",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177152": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.888348,
-    52.36296
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "oh my cake",
-    "source": "fsq",
-    "id": "626e92c3c30baf6fa734ddd4",
-    "addr": null,
-    "date": "2025-05-05",
-    "t": "bakery"
    }
   },
   "NL.IMBAG.Pand.0363100012177203": {
@@ -30216,105 +26799,6 @@
     "id": "9e6b8ad8-ab43-426c-9cca-5f872d1997c3",
     "addr": "Nieuwe Spiegelstraat 70",
     "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177354": {
-   "name": "",
-   "t": "souvenir",
-   "source": "unnamed row",
-   "at": [
-    4.887897,
-    52.37227
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Iris Galerie",
-    "source": "fsq",
-    "id": "627677515069294af3dd30d0",
-    "addr": null,
-    "date": "2026-09-28",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177355": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.888129,
-    52.372307
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Van Wonderen Stroopwafels",
-    "source": "fsq",
-    "id": "5c02980267a9fe002cdd1766",
-    "addr": "Gasthuismolensteeg 2-20",
-    "date": "2026-11-13",
-    "t": "waffle"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177382": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.887473,
-    52.368707
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Alfons de Letter",
-    "source": "fsq",
-    "id": "4c94a2566b35a143c8081ddc",
-    "addr": "Singel 410",
-    "date": "2025-09-15",
-    "t": "hardware"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177428": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.887935,
-    52.380378
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Bakkerij Nollen",
-    "source": "overture",
-    "id": "89390325-fe11-4ee4-95f3-47aac21a5453",
-    "addr": "Prinsengracht 10",
-    "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012177723": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.897226,
-    52.374403
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "High Time Coffeeshop",
-    "source": "fsq",
-    "id": "522ee1c911d2fc70f888a5c1",
-    "addr": "Wijde Kerksteeg 3",
-    "date": "2026-01-30",
-    "t": "tobacco"
    }
   },
   "NL.IMBAG.Pand.0363100012177735": {
@@ -30375,66 +26859,6 @@
     "addr": "Haarlemmerstraat 38",
     "date": "2026-05-20",
     "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012178305": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.898445,
-    52.371114
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "It’s A Present!",
-    "source": "fsq",
-    "id": "612bffc673b8d4119097d489",
-    "addr": "Geldersekade 9",
-    "date": "2026-10-17",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012178465": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.897683,
-    52.371313
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "CoffeeShop Free Adam",
-    "source": "fsq",
-    "id": "4a27056df964a520bd871fe3",
-    "addr": "Oude Hoogstraat 13",
-    "date": "2025-12-04",
-    "t": "tobacco"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012178466": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.897714,
-    52.371305
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "CoffeeShop Free Adam",
-    "source": "fsq",
-    "id": "4a27056df964a520bd871fe3",
-    "addr": "Oude Hoogstraat 13",
-    "date": "2025-12-04",
-    "t": "tobacco"
    }
   },
   "NL.IMBAG.Pand.0363100012178842": {
@@ -30516,86 +26940,6 @@
     "t": "souvenir"
    }
   },
-  "NL.IMBAG.Pand.0363100012179459": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.89384,
-    52.36692
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Gift shop",
-    "source": "fsq",
-    "id": "5357e5c3498e2078eb080696",
-    "addr": "Damstraat 2a",
-    "date": "2026-05-14",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012179474": {
-   "name": "",
-   "t": "souvenir",
-   "source": "unnamed row",
-   "at": [
-    4.893325,
-    52.369302
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "3-D Hologrammen",
-    "source": "fsq",
-    "id": "4f575d20e4b0279d3f238123",
-    "addr": "Grimburgwal 2",
-    "date": "2026-07-13",
-    "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012179478": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.893496,
-    52.369326
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Zeepos Cafe",
-    "source": "fsq",
-    "id": "61ab7ecfa6ae37435d4050c5",
-    "addr": null,
-    "date": "2026-10-03",
-    "t": "coffeeBar"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012179555": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.893534,
-    52.379676
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Crêperie Le Berger",
-    "source": "fsq",
-    "id": "516aa463e4b07d599d1adb8d",
-    "addr": "Haarlemmerstraat 20",
-    "date": "2026-09-09",
-    "t": "takeaway"
-   }
-  },
   "NL.IMBAG.Pand.0363100012179562": {
    "name": "",
    "t": "famGoods",
@@ -30635,26 +26979,6 @@
     "t": "beautySalon"
    }
   },
-  "NL.IMBAG.Pand.0363100012179702": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.895509,
-    52.375212
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Teka Oriental",
-    "source": "horeca",
-    "id": "3166135687071040000",
-    "addr": "Damrak 53 Amsterdam",
-    "date": "2024-08-01",
-    "t": "takeaway"
-   }
-  },
   "NL.IMBAG.Pand.0363100012179732": {
    "name": "",
    "t": "famGoods",
@@ -30673,26 +26997,6 @@
     "addr": "Haarlemmerstraat 108",
     "date": "2026-11-01",
     "t": "bakery"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012180075": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.895537,
-    52.366039
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "St. James Gate",
-    "source": "horeca",
-    "id": "7144989760179294000",
-    "addr": "Rembrandtplein 8 Amsterdam",
-    "date": "2023-05-01",
-    "t": "brownBar"
    }
   },
   "NL.IMBAG.Pand.0363100012180157": {
@@ -30754,25 +27058,6 @@
     "t": "boutique"
    }
   },
-  "NL.IMBAG.Pand.0363100012182324": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.899346,
-    52.370801
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Zipper",
-    "source": "overture",
-    "id": "e94f6018-383f-4e7e-8d52-801778d15f6c",
-    "addr": "Nieuwe Hoogstraat 10",
-    "t": "boutique"
-   }
-  },
   "NL.IMBAG.Pand.0363100012182330": {
    "name": "",
    "t": "souvenir",
@@ -30791,26 +27076,6 @@
     "addr": null,
     "date": "2026-11-15",
     "t": "souvenir"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012182331": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.899606,
-    52.370812
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "De Hoed van Tijn",
-    "source": "fsq",
-    "id": "4d946bf798c88cfaac721b49",
-    "addr": "Nieuwe Hoogstraat 15 A",
-    "date": "2026-09-09",
-    "t": "boutique"
    }
   },
   "NL.IMBAG.Pand.0363100012182679": {
@@ -30873,26 +27138,6 @@
     "t": "souvenir"
    }
   },
-  "NL.IMBAG.Pand.0363100012185586": {
-   "name": "",
-   "t": "souvenir",
-   "source": "unnamed row",
-   "at": [
-    4.928989,
-    52.369692
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Not just a gift",
-    "source": "fsq",
-    "id": "625a8c7f623ddd661ced9469",
-    "addr": "Czaar Peterstraat 94a",
-    "date": "2026-06-09",
-    "t": "souvenir"
-   }
-  },
   "NL.IMBAG.Pand.0363100012233453": {
    "name": "",
    "t": "famGoods",
@@ -30911,25 +27156,6 @@
     "addr": null,
     "date": "2024-06-26",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012235986": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.87829,
-    52.35954
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Tommy Jeans",
-    "source": "overture",
-    "id": "0295b8f4-712f-47e5-8c06-3e08b6c3180d",
-    "addr": "Pieter Cornelisz. Hooftstraat 125",
-    "t": "boutique"
    }
   },
   "NL.IMBAG.Pand.0363100012236118": {
@@ -30989,65 +27215,6 @@
     "id": "a2ed7061-d9bc-4ad8-8160-34c2b2a3750b",
     "addr": "Kinkerstraat 16-H",
     "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012236379": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.875397,
-    52.368233
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Hair, Nail, BeautyBar",
-    "source": "overture",
-    "id": "a2ed7061-d9bc-4ad8-8160-34c2b2a3750b",
-    "addr": "Kinkerstraat 16-H",
-    "t": "beautySalon"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012236492": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.880124,
-    52.36018
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Polo Ralph Lauren",
-    "source": "fsq",
-    "id": "4c4ac168959220a1d0c1910e",
-    "addr": "P.C. Hooftstraat 89-91",
-    "date": "2026-02-04",
-    "t": "boutique"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012236531": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.863486,
-    52.365096
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Kapsalon TND",
-    "source": "fsq",
-    "id": "69a6f81dc1e02231c14dabc5",
-    "addr": "279 Kinkerstraat",
-    "date": "2026-08-19",
-    "t": "hairdresser"
    }
   },
   "NL.IMBAG.Pand.0363100012236747": {
@@ -31110,26 +27277,6 @@
     "t": "eatery"
    }
   },
-  "NL.IMBAG.Pand.0363100012240062": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.872944,
-    52.339674
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Ola Happiness Station",
-    "source": "fsq",
-    "id": "4f709961e4b0e20e1787d071",
-    "addr": "Station Amsterdam Zuid",
-    "date": "2024-04-20",
-    "t": "gelato"
-   }
-  },
   "NL.IMBAG.Pand.0363100012240063": {
    "name": "",
    "t": "gelato",
@@ -31150,25 +27297,6 @@
     "t": "gelato"
    }
   },
-  "NL.IMBAG.Pand.0363100012240067": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.873454,
-    52.338259
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Smullers Amsterdam Zuid WTC",
-    "source": "overture",
-    "id": "65829223-e046-48ec-ab85-868e1380c63e",
-    "addr": "Spoorslag 21, 1082MM",
-    "t": "takeaway"
-   }
-  },
   "NL.IMBAG.Pand.0363100012240068": {
    "name": "",
    "t": "famGoods",
@@ -31181,50 +27309,12 @@
    "score": 0,
    "signals": [],
    "successor": {
-    "name": "Albert Heijn to go",
+    "name": "Smullers",
     "source": "fsq",
-    "id": "4f157e4fe4b0d59e23f4b294",
-    "addr": "Spoorslag 19",
-    "date": "2026-09-29",
-    "t": "ah"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012240071": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.873717,
-    52.338246
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Bruna",
-    "source": "overture",
-    "id": "100d5be7-43a0-4897-bf9c-ab45cb7007d9",
-    "addr": "Spoorslag 15",
-    "t": "bruna"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012240072": {
-   "name": "",
-   "t": "famGoods",
-   "source": "unnamed row",
-   "at": [
-    4.873724,
-    52.338181
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Bruna",
-    "source": "overture",
-    "id": "100d5be7-43a0-4897-bf9c-ab45cb7007d9",
-    "addr": "Spoorslag 15",
-    "t": "bruna"
+    "id": "4efc9b2de300d0dc30e1c203",
+    "addr": "Station Amsterdam Zuid",
+    "date": "2026-11-04",
+    "t": "takeaway"
    }
   },
   "NL.IMBAG.Pand.0363100012243825": {
@@ -31304,65 +27394,6 @@
     "addr": "Kalverstraat 60 - 62",
     "date": "2026-09-07",
     "t": "phone"
-   }
-  },
-  "NL.IMBAG.Pand.0363100012253952": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.892775,
-    52.364585
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Dutchhomemade",
-    "source": "fsq",
-    "id": "4f01cf87775bec6b4549373f",
-    "addr": "Vijzelstraat 69, 1017 HG Amsterdam",
-    "date": "2025-04-25",
-    "t": "gelato"
-   }
-  },
-  "NL.IMBAG.Pand.0363100100092399": {
-   "name": "",
-   "t": "famHoreca",
-   "source": "unnamed row",
-   "at": [
-    4.895759,
-    52.366734
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Crazy Club Tapas Bar",
-    "source": "fsq",
-    "id": "5425c206498e8b70f0b3cc57",
-    "addr": "Halvemaansteeg 8",
-    "date": "2026-10-08",
-    "t": "eatery"
-   }
-  },
-  "NL.IMBAG.Pand.0437100000001252": {
-   "name": "",
-   "t": "butcher",
-   "source": "unnamed row",
-   "at": [
-    4.902155,
-    52.297371
-   ],
-   "verdict": "named",
-   "score": 0,
-   "signals": [],
-   "successor": {
-    "name": "Eetwinkel Stronkhorst",
-    "source": "overture",
-    "id": "60f73c4d-6201-4d59-8b7f-3975f5d7f834",
-    "addr": "Dorpsstraat 36",
-    "t": "butcher"
    }
   },
   "w1490152346": {

@@ -185,7 +185,9 @@ export function scoreStaleness(row: StaleRow, today: string): StaleScore {
     // Newest evidence wins: a confirmation dated before the dated rival was seen no longer offsets it.
     const seen = newest(...dated.map(e => e.date));
     if (seen) for (let i = signals.length - 1; i >= 0; i--) if (signals[i].w < 0 && signals[i].date && signals[i].date! < seen) signals.splice(i, 1);
-    const pick = [...rivals].sort((a, b) => SUCCESSOR_RANK[a.source] - SUCCESSOR_RANK[b.source] || (b.date ?? '').localeCompare(a.date ?? ''))[0];
+    // A company's registered name (Geldersekade BV) or a bare address says another business is there, but not what to letter.
+    const nameable = (e: Evidence) => !/\b(b\.?\s?v\.?|v\.?o\.?f\.?|holding|beheer)\s*$/i.test(e.name.trim()) && !(own && tokens(e.name).join('').startsWith(own.street.slice(0, 8)));
+    const pick = [...rivals].filter(nameable).sort((a, b) => SUCCESSOR_RANK[a.source] - SUCCESSOR_RANK[b.source] || (b.date ?? '').localeCompare(a.date ?? ''))[0];
     if (pick) successor = pick;
   }
 
@@ -237,7 +239,7 @@ export function markDuplicates(rows: ReadonlyArray<{ name: string; chain?: boole
 // generic front) takes the business a current source puts on its front: the nearest record within GAP_M that keeps a
 // shopfront, seen since FSQ_FRESH (FSQ, the rule retailFsq.ts uses), a valid licence, or Overture from a consumer source
 // at OVERTURE_CONF; never one OSM or another row already names near by (it is drawn, or hosted, elsewhere).
-export const GAP_M = 10;
+export const GAP_M = 6;
 export const GAP_FSQ_FROM = '2024-01-01';
 export function gapTenant(near: readonly Evidence[], taken: (name: string) => boolean, today: string): Evidence | undefined {
   const ok = (e: Evidence) => e.d <= GAP_M && e.front !== false && !!e.tags && !taken(e.name) && (

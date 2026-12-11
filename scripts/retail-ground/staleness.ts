@@ -23,6 +23,8 @@ import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { fsqTags } from '../../src/canalRecall/retailFsq.ts';
 import { CHAIN_TEMPLATES, signWord, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
 import { chainForTags, RETAIL_CHAINS } from '../../src/canalRecall/retailChains.ts';
+import { indexUnits, unitsAt, unitsOf, type BagUnitsExtract } from '../../src/canalRecall/bagUnits.ts';
+import { parseGroundAddress } from '../../src/canalRecall/retailStaleness.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const TODAY = arg('today') ?? new Date().toISOString().slice(0, 10);
@@ -163,6 +165,7 @@ for (const s of scored) {
   }
 }
 // --- R6d: unnamed rows a current source names (gapTenant): the same `stale` map, the same flag.
+const unitIdx = fs.existsSync('data/retail-ground/bag-units.json') ? indexUnits(unitsOf(read<BagUnitsExtract>('data/retail-ground/bag-units.json'))) : null;
 const named = new Map<string, Evidence>();
 const rowWords = new Grid<{ word: string; t: string; at: [number, number] }>(60);
 for (const [, r] of Object.entries(ext.buildings)) rowWords.add([r[1], r[2]], { word: r[3] ?? '', t: ext.templates[r[0]], at: [r[1], r[2]] });
@@ -178,6 +181,17 @@ for (const [pand, r] of unnamedRows) {
   if (rowT === 'vacant') continue;
   const fits = (e: Evidence) => {
     if (!e.tags || /\bclosed\b|gesloten/i.test(e.name) || /^[^\d]*\d+\s*[a-z]?$/i.test(e.name.trim())) return false;
+    // A name that is its street's (Albert Cuyp Markt on Albert Cuypstraat) is a place, not this shop.
+    const ga = e.addr ? parseGroundAddress(e.addr) : null, nm = e.name.toLowerCase().replace(/[^a-z]/g, '').replace(/markt$|market$/, '');
+    if (ga && nm.length >= 4 && ga.street.startsWith(nm)) return false;
+    // Its BAG address names another pand that has no named row (the business is that pand's; Rozengracht 34's
+    // bookshop next to an unnamed front): not this one. An address on a pand a named row holds is the source's slip
+    // (Jan Pieter IJsje at 117, FSQ's 115 is BBrood's), so proximity stands.
+    if (unitIdx && e.addr) {
+      const m = /^\s*(.*?\D)\s*(\d+.*)$/.exec(e.addr.replace(/,.*$/, '').replace(/\s+amsterdam\s*$/i, '')), key = pand.replace(/^NL\.IMBAG\.Pand\./, '');
+      const ps = m ? [...new Set(unitsAt(m[1], m[2], unitIdx).flatMap(u => u.pands))] : [];
+      if (ps.length && !ps.includes(key) && ps.some(k => !ext.buildings[`NL.IMBAG.Pand.${k}`]?.[3])) return false;
+    }
     const t = templateForTags(e.tags); if (!t) return false;
     if (rowT === 'famHoreca') return !!e.tags.amenity;
     // A shop unit also holds counter trades (ice cream, takeaway, a coffee bar), not a restaurant or a bar.

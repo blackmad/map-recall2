@@ -114,3 +114,10 @@ test('spot-check fixes: Louf/Loof, a hotel address, a far record with the row ad
   assert.equal(s.verdict, 'ok');
   assert.ok(s.signals.some(g => g.kind === 'fsqFresh'));
 });
+
+test('a registered company name is never lettered as the successor', () => {
+  const near: Evidence[] = [{ source: 'horeca', id: 'h', name: 'Geldersekade BV', d: 3, addr: 'Geldersekade 111-H Amsterdam', date: '2024-02-01', status: 'Verleend', end: '2029-01-01', tags: { amenity: 'restaurant', name: 'Geldersekade BV' } }];
+  const s = scoreStaleness({ name: 'Los Pilones', street: 'Geldersekade', housenumber: '111-H', near }, TODAY);
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor, undefined);
+});
