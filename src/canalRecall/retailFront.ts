@@ -1130,6 +1130,29 @@ function frontLook(input: RetailFrontInput): TemplateLook {
   const brand = input.brand && retailBrandOn() && brandAccepted(input.brand) ? brandLook(input.brand) : undefined;
   return brand ? { ...look0, ...brand } : look0;
 }
+/** Lane shop-interiors-20261211 (shopCellRooms.ts): the store's pui colours for its painted shop cells, the same the
+ *  template front draws (its timber/frame and its board), so one store reads as one front. */
+export function storeCellLook(input: RetailFrontInput): { frame: string; band: string } {
+  const look = frontLook(input), frame = input.frameHex ?? input.paint ?? look.frame ?? '#2b2724';
+  return { frame: input.frameHex ?? look.surround ?? frame, band: input.chain?.fascia ?? input.board?.fascia ?? look.fascia };
+}
+/**
+ * Lane shop-interiors-20261211 (shopCellRooms.ts): what fills a painted shop cell's glass [c0, c1] x [z0, z1] once its
+ * wall is cut: in the walls tier plain dark shop glass on a dark backing, tagged 'pane' (hidden while the rooms chunk is
+ * in); in the rooms tier (or with no tier) the store's 3D room from the storey's base, tagged 'room'.
+ */
+export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number): FrontTri[] {
+  const b = new Builder(e);
+  if (input.roomTier === 'walls') {
+    b.panel(c0, c1, -0.04, z0, z1, ROOM_BACKING_HEX, false, 0.9);
+    b.panel(c0, c1, -0.02, z0, z1, glassTone('#2a3036', 0.7), false, 0.95);
+    for (const t of b.out) t.tag = 'pane';
+  } else {
+    shopRoom3d(b, input, c0, c1, base, z1, 100 + cell);
+    for (const t of b.out) t.tag = 'room';
+  }
+  return b.out;
+}
 /** The wall frame `d` metres further along its normal (negative: into the wall). */
 function shifted(e: WallFrame, d: number): WallFrame { return { ...e, x0: e.x0 + e.nx * d, y0: e.y0 + e.ny * d }; }
 /** canalhouseRecipes.archPoints (a circular arch through both springing points and the crown), right to left; copied

@@ -45,7 +45,12 @@ export const LATE_POSES: typeof SHOP_POSES = [
   { key: 'hema-816c73b2', label: '816c73b2 HEMA, Jan Pieter Heijestraat (interior)', target: [4.862965, 52.364772] },
   { key: 'hongkong-171d2e91', label: '171d2e91 Hong Kong, Kinkerstraat (Asian supermarket)', target: [4.863719, 52.365174] },
 ];
-const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+/** Long stores on a block (shopCellRooms.ts): the template front and the store's cells beyond it. */
+export const BLOCK_POSES: typeof SHOP_POSES = [
+  { key: 'ah-block-168275', label: 'Albert Heijn, 45 m block front (pand 0363100012168275)', target: [4.891796, 52.359713] },
+  { key: 'action-block-239578', label: 'Action, 33 m block front (pand 0363100012239578)', target: [4.930695, 52.357149] },
+];
+const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
