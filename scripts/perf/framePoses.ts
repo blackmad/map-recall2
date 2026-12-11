@@ -91,6 +91,11 @@ export const DEPTH_POSE_DEFS = [
   { name: 'c19-helmers-23-sw', at: [4.876281, 52.36379] as LngLat, headingDeg: 225 },
   // Contact-shade lane: projecting balcony slabs and door canopies seen along the wall (shade under parts).
   { name: 'balcony-slabs-nnw', at: [4.85080, 52.37715] as LngLat, headingDeg: 342 },
+  // Wall-surface lane (blank walls): rider notes 2a163e97 (Kwakersstraat, OSM w449011930, 2018, drawn as pale render; the
+  // panorama shows red-brown brick over grey stone piers) and 4c7e50dc (Overtoom 283, Reade, the large-recipe GLB with
+  // scattered windows). The riders stand at the city panorama's camera, facing the front.
+  { name: 'wall-kwakers-2a163e97', at: [4.869074, 52.368441] as LngLat, headingDeg: 167 },
+  { name: 'wall-reade-4c7e50dc', at: [4.866739, 52.360504] as LngLat, headingDeg: 160 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

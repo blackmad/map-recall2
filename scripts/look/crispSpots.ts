@@ -61,4 +61,6 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'c19-lennep-note', center: [4.868069979854142, 52.36482631295826], zoom: 20.638955447132712, bearing: 225, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'c19-helmers-23-sw', center: [4.876066985507277, 52.36365931295826], zoom: 20.63899355503459, bearing: 225, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'balcony-slabs-nnw', center: [4.850706443944287, 52.37732577368221], zoom: 20.638557193751826, bearing: 342, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-kwakers-2a163e97', center: [4.869142091348822, 52.36826091752205], zoom: 20.638841669005483, bearing: 167, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-reade-4c7e50dc', center: [4.86684250887007, 52.36033032658599], zoom: 20.639100849381858, bearing: 160, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
