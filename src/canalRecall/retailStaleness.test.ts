@@ -1,0 +1,147 @@
+// Lane shop-tenant-data-20261211 (R6b): staleness score. `node --import tsx --test src/canalRecall/retailStaleness.test.ts`
+// The two named regressions are David's notes 2d5109da (Flowers & Powers, De Clercqstraat 24-H, now Stacks Deli) and
+// 9d0e94b4 (IJscuypje's old De Clercqstraat 30-H node; the shop moved to Da Costakade 30, Cheech & Chong's took 30).
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { looseSameName, markDuplicates, parseGroundAddress, sameGroundAddress, scoreStaleness, shopStaleEnabled, type Evidence, type StaleRow } from './retailStaleness.js';
+
+const TODAY = '2026-12-11';
+
+test('ground-floor addresses', () => {
+  const a = parseGroundAddress('De Clercqstraat', '24-H'), b = parseGroundAddress('De Clercqstraat 24H'), c = parseGroundAddress('de clercqstraat 24');
+  assert.ok(a && b && c);
+  assert.ok(sameGroundAddress(a, b) && sameGroundAddress(a, c));
+  assert.equal(parseGroundAddress('De Clercqstraat 34-3')!.upper, true);
+  assert.equal(parseGroundAddress('De Clercqstraat 30hs')!.upper, false);
+  assert.equal(parseGroundAddress('Jan Pieter Heijestraat 119A')!.letter, 'A');
+  assert.ok(!sameGroundAddress(parseGroundAddress('Jan Pieter Heijestraat 119A'), parseGroundAddress('Jan Pieter Heijestraat 119B')));
+  assert.ok(sameGroundAddress(parseGroundAddress('Eerste Hugo de Grootstraat 2'), parseGroundAddress('1e Hugo de Grootstraat', '2')));
+  assert.equal(parseGroundAddress('Kinkerstraat'), null);
+  assert.ok(sameGroundAddress(parseGroundAddress('Le Smash, De Clercqstraat 34-H Amsterdam'.split(', ')[1]), parseGroundAddress('De Clercqstraat', '34')));
+});
+
+test('2d5109da Flowers & Powers: Overture puts Stacks Deli at 24H, FSQ saw it after the florist', () => {
+  const near: Evidence[] = [
+    { source: 'fsq', id: 'f1', name: 'flowers + powers', d: 11, addr: null, date: '2025-12-10', front: true },
+    { source: 'overture', id: 'o1', name: 'Stacks Deli', d: 16, addr: 'De Clercqstraat 24H', conf: 0.96, via: ['meta', 'Overture'], front: true, tags: { shop: 'deli', name: 'Stacks Deli' } },
+    { source: 'fsq', id: 'f2', name: 'Stacks Deli', d: 33, addr: null, date: '2026-10-12', front: true },
+    { source: 'overture', id: 'o2', name: 'Mondzorgpraktijk De Gezonde Lach', d: 19, addr: 'De Clercqstraat 24', conf: 0.34, via: ['meta', 'Overture'], front: false },
+  ];
+  const s = scoreStaleness({ name: 'Flowers & Powers', street: 'De Clercqstraat', housenumber: '24-H', near }, TODAY);
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor?.name, 'Stacks Deli');
+  // The florist's own 2025-12-10 sighting predates the deli's: it no longer offsets it.
+  assert.ok(!s.signals.some(g => g.kind === 'fsqFresh'));
+  // Without the dated sighting, Overture alone only asks for a check at most.
+  assert.notEqual(scoreStaleness({ name: 'Flowers & Powers', street: 'De Clercqstraat', housenumber: '24-H', near: near.filter(e => e.id !== 'f2') }, TODAY).verdict, 'stale');
+});
+
+test('9d0e94b4 IJscuypje: another business at its address and the same chain listed round the corner', () => {
+  const near: Evidence[] = [
+    { source: 'fsq', id: 'c', name: "Cheech & Chong's 2e", d: 6, addr: 'De Clercqstraat 30hs', date: '2025-10-29', front: true, tags: { amenity: 'cafe', name: "Cheech & Chong's 2e" } },
+    { source: 'fsq', id: 'i', name: 'IJscuypje', d: 21, addr: 'Da Costakade 30HS', date: '2026-07-13', front: true },
+  ];
+  const s = scoreStaleness({ name: 'IJscuypje', street: 'De Clercqstraat', housenumber: '30-H', chain: true, near }, TODAY);
+  assert.deepEqual(s.signals.map(g => g.kind).sort(), ['moved', 'superseded']);
+  // A chain branch reads stale on evidence about its own address.
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor?.id, 'c');
+  // The branch at Da Costakade 30 is confirmed by the same record.
+  const t = scoreStaleness({ name: 'IJscuypje', street: 'Da Costakade', housenumber: '30', chain: true, near }, TODAY);
+  assert.equal(t.verdict, 'ok');
+});
+
+test('confirmations: a recent check_date, a valid licence, a panorama match', () => {
+  const rival: Evidence = { source: 'fsq', id: 'r', name: 'Other', d: 5, addr: 'Kinkerstraat 10', date: '2025-03-01', front: true };
+  const base: StaleRow = { name: 'Bakker Jan', street: 'Kinkerstraat', housenumber: '10', near: [rival] };
+  assert.equal(scoreStaleness(base, TODAY).verdict, 'stale');
+  assert.equal(scoreStaleness({ ...base, checkDate: '2025-06-01' }, TODAY).verdict, 'ok');
+  assert.equal(scoreStaleness({ ...base, near: [rival, { source: 'read', id: 'p', name: 'Bakker Jan', d: 0, date: '2025-07-14', status: 'match', conf: 0.9 }] }, TODAY).verdict, 'ok');
+  const lic: Evidence = { source: 'horeca', id: 'h', name: 'Bakker Jan', d: 3, addr: 'Kinkerstraat 10-H Amsterdam', date: '2025-05-01', end: '2030-01-01', status: 'Verleend' };
+  assert.equal(scoreStaleness({ ...base, horeca: true, near: [rival, lic] }, TODAY).verdict, 'ok');
+  // A rival on an upper floor or out of the shop trades never supersedes.
+  assert.equal(scoreStaleness({ ...base, near: [{ ...rival, addr: 'Kinkerstraat 10-2' }] }, TODAY).verdict, 'ok');
+  assert.equal(scoreStaleness({ ...base, near: [{ ...rival, front: false }] }, TODAY).verdict, 'ok');
+});
+
+test('closed records and no source', () => {
+  const closed: Evidence = { source: 'fsqClosed', id: 'x', name: 'Bakker Jan', d: 4, addr: 'Kinkerstraat 10', date: '2025-02-01' };
+  const s = scoreStaleness({ name: 'Bakker Jan', street: 'Kinkerstraat', housenumber: '10', near: [closed] }, TODAY);
+  assert.ok(s.signals.some(g => g.kind === 'fsqClosed') && s.signals.some(g => g.kind === 'noSource'));
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor, undefined);
+  // Checked in OSM after FSQ closed it: kept.
+  assert.equal(scoreStaleness({ name: 'Bakker Jan', street: 'Kinkerstraat', housenumber: '10', checkDate: '2025-09-01', near: [closed] }, TODAY).verdict, 'ok');
+});
+
+test('duplicates: the weaker of two same-name rows', () => {
+  const dist = (a: [number, number], b: [number, number]) => Math.hypot(a[0] - b[0], a[1] - b[1]) * 1e5;
+  const rows = [
+    { name: 'Bakker Jan', at: [4.87, 52.37] as [number, number], score: { score: -2, verdict: 'ok' as const, signals: [{ kind: 'fsqFresh' as const, w: -2 }] } },
+    { name: 'Bakker Jan', at: [4.8702, 52.37] as [number, number], score: { score: 1, verdict: 'ok' as const, signals: [{ kind: 'noSource' as const, w: 1 }] } },
+  ];
+  markDuplicates(rows, dist);
+  assert.equal(rows[0].score.score, -2);
+  assert.equal(rows[1].score.score, 3);
+  assert.equal(rows[1].score.verdict, 'stale');
+});
+
+test('the flag is off by default', () => {
+  assert.equal(shopStaleEnabled(''), false);
+  assert.equal(shopStaleEnabled('?shopStale=1'), true);
+  assert.equal(shopStaleEnabled(null, '1'), true);
+});
+
+test('one business under two spellings is never its own successor', () => {
+  assert.ok(looseSameName('Angus Steak House', 'Angus American Steakhouse'));
+  assert.ok(looseSameName('Firma Stroop', 'Fa. Stroop Stroopwafels'));
+  assert.ok(looseSameName('Attila Turkish Food', 'Atilla Turkish Food'));
+  assert.ok(!looseSameName('Flowers & Powers', 'Stacks Deli'));
+  assert.ok(!looseSameName('IJscuypje', "Cheech & Chong's 2e"));
+  assert.ok(!looseSameName('Pizza Roma', 'Pizza Napoli'));
+  assert.ok(!looseSameName('Thai Kitchen', 'Turkish Kitchen'));
+});
+
+test('spot-check fixes: Louf/Loof, a hotel address, a far record with the row address, a near record at the next number', () => {
+  assert.ok(looseSameName('Louf - Oud West', 'Loof (bakkerij)'));
+  const row: StaleRow = { name: 'Ciel Bleu', street: 'Ferdinand Bolstraat', housenumber: '333', near: ['Le Camelia', 'Yamazato', 'Sazanka'].map((n, i) => ({ source: 'fsq' as const, id: `h${i}`, name: n, d: 5, addr: 'Ferdinand Bolstraat 333', date: '2026-11-04', front: true })) };
+  assert.equal(scoreStaleness(row, TODAY).verdict, 'ok');
+  const near: Evidence[] = [
+    { source: 'fsq', id: 'g', name: 'Gall & Gall Amstelveenseweg', d: 37, addr: 'Amstelveenseweg 95', date: '2026-06-13', front: true },
+    { source: 'fsq', id: 'k', name: 'Warme bakkers Klopper & Stolk', d: 4, addr: 'Amstelveenseweg 93', date: '2026-11-13', front: true },
+  ];
+  const s = scoreStaleness({ name: 'Klopper and Stolk', street: 'Amstelveenseweg', housenumber: '95', near }, TODAY);
+  assert.equal(s.verdict, 'ok');
+  assert.ok(s.signals.some(g => g.kind === 'fsqFresh'));
+});
+
+test('a registered company name is never lettered as the successor', () => {
+  const near: Evidence[] = [{ source: 'horeca', id: 'h', name: 'Geldersekade BV', d: 3, addr: 'Geldersekade 111-H Amsterdam', date: '2024-02-01', status: 'Verleend', end: '2029-01-01', tags: { amenity: 'restaurant', name: 'Geldersekade BV' } }];
+  const s = scoreStaleness({ name: 'Los Pilones', street: 'Geldersekade', housenumber: '111-H', near }, TODAY);
+  assert.equal(s.verdict, 'stale');
+  assert.equal(s.successor, undefined);
+});
+
+test('?shopStale=1 swaps a row even when a compiled world cell already stamped it; off leaves it', async () => {
+  const { setShopTemplates, decorateShopTemplate } = await import('./shopfronts.js');
+  const id = 'NL.IMBAG.Pand.0363100012156758';
+  setShopTemplates({ version: 1, templates: ['florist'], buildings: { [id]: [0, 4.8717, 52.371369, 'FLOWERS POWERS'] }, stale: { [id]: ['deli', 4.8717, 52.371369, 'STACKS DELI'] } });
+  const baked = { type: 'Feature', geometry: null, properties: { id, shopTemplate: ['florist', 4.8717, 52.371369, 'FLOWERS POWERS'] } } as any;
+  const g = globalThis as { __canalRecallShopStale?: boolean };
+  try {
+    g.__canalRecallShopStale = false;
+    assert.deepEqual(decorateShopTemplate(baked).properties.shopTemplate, ['florist', 4.8717, 52.371369, 'FLOWERS POWERS']);
+    g.__canalRecallShopStale = true;
+    assert.deepEqual(decorateShopTemplate(baked).properties.shopTemplate, ['deli', 4.8717, 52.371369, 'STACKS DELI']);
+  } finally { delete g.__canalRecallShopStale; setShopTemplates(null); }
+});
+
+test('a licence still in force is not outweighed by a newer neighbour at the same number (Roz, JPH 119, frames3)', () => {
+  const near: Evidence[] = [
+    { source: 'horeca', id: 'h1', name: 'Grillroom Shoarma "ROZ"', d: 1, addr: 'Jan Pieter Heijestraat 119-H Amsterdam', date: '2025-01-01', status: 'Verleend', front: true },
+    { source: 'fsq', id: 'f1', name: 'Gebrouwen door Vrouwen BAR', d: 7, addr: 'Jan Pieter Heijestraat 119D', date: '2026-11-14', front: true },
+  ];
+  const s = scoreStaleness({ name: 'Roz', street: 'Jan Pieter Heijestraat', housenumber: '119', near }, TODAY);
+  assert.ok(s.signals.some(g => g.kind === 'licenceValid'));
+  assert.notEqual(s.verdict, 'stale');
+});
