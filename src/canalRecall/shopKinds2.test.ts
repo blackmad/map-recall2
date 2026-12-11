@@ -63,14 +63,13 @@ test('a refined kind is never emptier than the template it replaces: appliance k
   assert.equal(INDIE_LOOKS.queerBar.goods, 'brownBar');
 });
 
-test('flags: shopKinds2 and queerFlags on by default, shop3dInteriors opt-in; =0 (or the global set false) turns each off', async () => {
+test('flags: shopKinds2, queerFlags and shop3dInteriors on by default; =0 (or the global set false) turns each off', async () => {
   const { shop3dInteriorsOn, queerFlagsOn } = await import('./shopProps/flags.js');
   const { shopKinds2On } = await import('./shopKinds2.js');
   const g = globalThis as Record<string, unknown>;
   for (const k of ['__canalRecallShopKinds2', '__canalRecallShop3dInteriors', '__canalRecallQueerFlags']) delete g[k];
-  if (process.env.SHOP_3D_INTERIORS !== '1') assert.equal(shop3dInteriorsOn(), false);
   if (!['SHOP_KINDS2', 'SHOP_3D_INTERIORS', 'QUEER_FLAGS'].some(k => process.env[k] === '0')) {
-    assert.equal(shopKinds2On(), true); assert.equal(queerFlagsOn(), true);
+    assert.equal(shopKinds2On(), true); assert.equal(queerFlagsOn(), true); assert.equal(shop3dInteriorsOn(), true);
   }
   try {
     g.__canalRecallShopKinds2 = false; g.__canalRecallShop3dInteriors = false; g.__canalRecallQueerFlags = false;
