@@ -30,7 +30,7 @@
   "trade: famServices -> locksmith": 8,
   "trade: famServices -> office": 322,
   "trade: famServices -> travelAgency": 36,
-  "trade: takeaway -> snackbar": 36,
+  "trade: takeaway -> snackbar": 37,
   "unmatched": 1530
  },
  "familyLeft": {
@@ -736,6 +736,7 @@
   "NL.IMBAG.Pand.0363100012236087": "estateAgent",
   "NL.IMBAG.Pand.0363100012236106": "office",
   "NL.IMBAG.Pand.0363100012236180": "office",
+  "NL.IMBAG.Pand.0363100012236212": "snackbar",
   "NL.IMBAG.Pand.0363100012236221": "office",
   "NL.IMBAG.Pand.0363100012236261": "office",
   "NL.IMBAG.Pand.0363100012236331": "estateAgent",
@@ -22587,6 +22588,15 @@
    "was": "GRAHAM S",
    "now": "GRAHAM S KITCHEN",
    "osm": "node/2817535153"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012236212",
+   "kind": "trade",
+   "name": "Constantijn",
+   "from": "takeaway",
+   "to": "snackbar",
+   "why": "FSQ Snack Place",
+   "osm": "node/1811018170"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236216",

@@ -46,10 +46,10 @@ const licences = ((Array.isArray(horeca) ? horeca : Object.values(horeca).find(v
 const metres = (lon0: number, lat0: number, lon1: number, lat1: number) => Math.hypot((lon0 - lon1) * 67800, (lat0 - lat1) * 111320);
 // A grid so the 32 k FSQ places and the licences are searched near each row only.
 const cell = (lon: number, lat: number) => `${Math.floor(lon / 0.002)}:${Math.floor(lat / 0.0012)}`;
-function grid<T>(items: T[], at: (t: T) => [number, number]): (lon: number, lat: number) => T[] {
+function grid<T>(items: T[], at: (t: T) => [number, number]): (lon: number, lat: number, r?: number) => T[] {
   const g = new Map<string, T[]>();
   for (const t of items) { const [x, y] = at(t), k = cell(x, y); (g.get(k) ?? g.set(k, []).get(k)!).push(t); }
-  return (lon, lat) => { const out: T[] = []; for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) out.push(...(g.get(cell(lon + dx * 0.002, lat + dy * 0.0012)) ?? [])); return out; };
+  return (lon, lat, r = 1) => { const out: T[] = []; const span = Array.from({ length: 2 * r + 1 }, (_, i) => i - r); for (const dx of span) for (const dy of span) out.push(...(g.get(cell(lon + dx * 0.002, lat + dy * 0.0012)) ?? [])); return out; };
 }
 const poisNear = grid(pois, p => [p.lon, p.lat]), fsqNear = grid(fsq.places, p => [p[3], p[2]]), licNear = grid(licences, l => l.at!);
 
@@ -80,7 +80,9 @@ for (const [id, row] of Object.entries(ext.buildings)) {
     receipts.push({ pand: id, kind: 'name', template: t, was: word ?? look.word, now: full, osm: `node/${poi.id}` });
   }
   // The trade: a family front the POI's tags name a trade for; a brown bar the registers call a café; a snack bar.
-  const fsqHere = name ? fsqNear(lon, lat).filter(p => metres(p[3], p[2], lon, lat) < 40 && looseSameName(p[1], name)).flatMap(p => p[5].map(i => fsq.labels[i])) : [];
+  // FSQ's point can sit a block off (Snackbar Constantijn, 160 m): the same own name (fullSignWord) counts within 250 m.
+  const own = name ? fullSignWord(name) : '';
+  const fsqHere = name ? fsqNear(lon, lat, 2).filter(p => { const d = metres(p[3], p[2], lon, lat); return d < 40 && looseSameName(p[1], name) || d < 250 && !!own && own.length >= 5 && fullSignWord(p[1]) === own; }).flatMap(p => p[5].map(i => fsq.labels[i])) : [];
   const licHere = name ? licNear(lon, lat).filter(l => metres(l.at![0], l.at![1], lon, lat) < 60 && looseSameName(l.name.split('\n')[0], name))
     .sort((a, b) => Number(b.status === 'Verleend') - Number(a.status === 'Verleend') || metres(a.at![0], a.at![1], lon, lat) - metres(b.at![0], b.at![1], lon, lat))[0] : undefined;
   const lic: LicenceKind | undefined = licHere ? { category: licHere.category, spec: licHere.spec } : undefined;
