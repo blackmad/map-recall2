@@ -76,7 +76,7 @@ import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
 import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled } from './coarseSplit.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
-import { SHOP_ROOM_LAYERS } from './look/shopRoomAtlas.js';
+import { shopRoomLayers } from './look/shopRoomAtlas.js';
 import { GOODS_BASE, VARIETY_BASE, goods2Base, shopRoomBase, retailRealOn } from './retailPages.js';
 import { GOODS_LAYERS, GOODS2_LAYERS } from './retailGoods.js';
 import { LOGO_ATLAS_2_PATH, LOGO_ATLAS_PATH, logoFor, retailLogoLayer } from './retailLogos.js';
@@ -232,6 +232,7 @@ const infoOf = (chunk: Chunk): ChunkInfo => ({
 export { calmBayLayers, RESTORE_TEXTURE_SLICE_MS, paintLookArrays, lookAtlasLayers };
 // Lane R3-A (#230): the owner view's classes, for tests/e2e/swap-zfight.spec.ts ZFIGHT_OWNER.
 export { THIN_OWNER_CLASSES } from './look/thinFade.js';
+export { archetypeFor as shopArchetypeFor, roomThemeFor as shopRoomThemeFor, interiorToThree as shopInteriorToThree, buildInteriorRecord as shopBuildInteriorRecord } from './shopProps/archetypes/index.js';
 
 
 // Per-ring memo of tile keys by zoom: setFeatures regroups the whole resident city (up to ~20k buildings) on every
@@ -2919,7 +2920,7 @@ export class ThreeBuildings {
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
-        shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + SHOP_ROOM_LAYERS] : [-1, -1] },
+        shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + shopRoomLayers()] : [-1, -1] },
         shopGoodsRanges: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + GOODS_BASE, retailLogoLayer() + GOODS_BASE + GOODS_LAYERS, retailLogoLayer() + VARIETY_BASE, retailLogoLayer() + goods2Base() + GOODS2_LAYERS] : [-1, -1, -1, -1] },
       }));
     }

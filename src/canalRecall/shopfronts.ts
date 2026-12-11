@@ -96,6 +96,7 @@ import { retiredLabel, shopStaleOn } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 import { shopHostOn } from './groundFloor/synth.js';
+import { refinedTemplate } from './shopKinds2.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 let extract: ShopfrontExtract | null = null;
@@ -111,6 +112,8 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   /** Lane r25-d (shopSpan.ts): each member of a business over several buildings -> the whole run [lng0, lat0, lng1, lat1];
    *  the members whose row the span added (`?shopSpan=0` ignores both); the fill's rows (`?shopFill=0` ignores them). */
   spans?: Record<string, [number, number, number, number]>; spanAdded?: string[]; fill?: string[];
+  /** Lane shop-interiors-20261211: refined templates (shopKinds2.ts), drawn only with `?shopKinds2=1`. */
+  refine?: Record<string, string>;
   /** Lane r25-h (spanDoors.ts): a span member's street door bay on the span line [lng0, lat0, lng1, lat1, leaf hex?]
    *  (`?spanDoors=0` ignores it); the span's one ground storey (m) and one board "#board/#letters[/#frame]"
    *  (`?spanEven=0` ignores both). */
@@ -163,7 +166,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   if (succ) row = succ[4] === 1 ? [0, succ[1], succ[2], succ[3], 1] : [0, succ[1], succ[2], succ[3]];
   // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
   // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
-  const name = row && (feature.properties.shopTemplate === undefined || succ) ? succ?.[0] ?? templates.templates[row[0]] : undefined;
+  const name = row && (feature.properties.shopTemplate === undefined || succ) ? succ?.[0] ?? refinedTemplate(templates.templates[row[0]], templates.refine?.[id]) : undefined;
   const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
   const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).

@@ -1,12 +1,12 @@
 // Shop props layout (lane shop-goods-20261116): which props a template puts on the pavement (`outside`, 0-1.2 m from the
 // wall) and behind its glass (`inside`, 0.3-2.5 m deep), as data; and the deterministic placement per run and per bay,
 // seeded by the pand and the bay index, so no two windows repeat and the world compile stays stable.
-import { hash01, posed, type PropTri } from './kit.js';
-import { shop3dInteriorsOn, shopPassOn } from './flags.js';
+import { hash01, Mesh, posed, type PropTri } from './kit.js';
+import { queerFlagsOn, shop3dInteriorsOn, shopPassOn } from './flags.js';
 import { K } from './kit.js';
 import { bakfiets, bakeryVitrine, barberStation, bistroBooth, bookcase, cafeTable, cheeseRack, donerSpit, duckDisplay, fastFoodKiosks, feboAutomatiek, garmentRack, gondolaAisle, hardwareRack, hemaVitrine, pharmacyCross, pizzaOven, plantFull, ritualsSanctuary, stylingStation, bikeHex, bikeRack, BLOOMS, bucketTier, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PRODUCE, rail, shelfUnit, washBasin, wokBar, type Produce } from './props.js';
 
-export type PropKind = 'stylingStation' | 'bike' | 'perpBike' | 'windowBike' | 'bakfiets' | 'crate' | 'bucketTier' | 'plant' | 'barberStation' | 'washBasin' | 'counter' | 'shelfUnit' | 'postcardSpinner' | 'duckDisplay' | 'cheeseRack' | 'donerSpit' | 'bakeryVitrine' | 'bookcase' | 'gondolaAisle' | 'gondolaAH' | 'gondolaJumbo' | 'gondolaRed' | 'cafeTable' | 'garmentRack' | 'hemaVitrine' | 'feboAutomatiek' | 'wokBar' | 'ritualsSanctuary' | 'pizzaOven' | 'fastFoodKiosks' | 'pharmacyCross' | 'hardwareRack' | 'bistroBooth';
+export type PropKind = 'stylingStation' | 'bike' | 'perpBike' | 'windowBike' | 'bakfiets' | 'crate' | 'bucketTier' | 'plant' | 'barberStation' | 'washBasin' | 'counter' | 'shelfUnit' | 'postcardSpinner' | 'duckDisplay' | 'cheeseRack' | 'donerSpit' | 'bakeryVitrine' | 'bookcase' | 'gondolaAisle' | 'gondolaAH' | 'gondolaJumbo' | 'gondolaRed' | 'cafeTable' | 'garmentRack' | 'hemaVitrine' | 'feboAutomatiek' | 'wokBar' | 'ritualsSanctuary' | 'pizzaOven' | 'fastFoodKiosks' | 'pharmacyCross' | 'hardwareRack' | 'bistroBooth' | 'prideFlag';
 
 /** A pavement row: props chosen by weight, laid along each run at about `pitchM`, `y` out from the wall (alternating by
  *  `yAlt`), turned up to `yawJitter`; `tilt` tips them towards the street; `stand` draws under or behind the row. */
@@ -178,10 +178,31 @@ export const SHOP_PROPS_PASS: Readonly<Record<string, ShopPropsSpec>> = {
 export const shopPropsFor = (template: string): ShopPropsSpec | undefined =>
   (shopPassOn() ? SHOP_PROPS_PASS[template] : undefined)
   ?? SHOP_PROPS[template]
-  ?? (shop3dInteriorsOn() ? SHOP_PROPS_3D[template] : undefined);
+  ?? (shop3dInteriorsOn() ? SHOP_PROPS_3D[template] : undefined)
+  ?? (template === 'queerBar' && queerFlagsOn() ? QUEER_BAR_PROPS : undefined);
+
+/** Lane shop-interiors-20261211 (`?queerFlags=1`; David 12-11, 14c72c27: "rainbow flags hanging outside explicit queer
+ *  bars"): one rainbow flag on a pole out of the wall over the door side of an explicit queer bar (the queerBar
+ *  template, OSM lgbtq=primary|only via shopKinds2.ts), its pole at 3.4 m, above the ground storey's fascia on most
+ *  Amsterdam fronts. */
+export const QUEER_BAR_PROPS: ShopPropsSpec = { outside: [{ props: [{ prop: 'prideFlag', weight: 1 }], pitchM: 1, y: 0.1, z: 3.4, beside: true, max: 1 }] };
+
+/** The rainbow flag: a pole 1.1 m out of the wall, tipped up 15 degrees, a six-stripe flag 0.9 m long and 0.6 m deep
+ *  hanging from it, drawn both sides (a flag is seen from both pavements). 2 + 24 tris. */
+function prideFlag(): PropTri[] {
+  const m = new Mesh(), STRIPES = ['#e40303', '#ff8c00', '#ffed00', '#008026', '#004dff', '#750787'];
+  const up = Math.tan(15 * Math.PI / 180), y0 = -0.1, y1 = 1.1, z = (y: number) => y * up;
+  m.strip([0, y0, z(y0)], [0, y1, z(y1)], 0.035, '#d8d8d4', [0, 0, 1]);
+  const f0 = 0.15, f1 = 1.05, h = 0.6, sh = h / STRIPES.length;
+  STRIPES.forEach((hex, k) => {
+    const t0 = z(f0) - k * sh, t1 = z(f1) - k * sh;
+    for (const nx of [1, -1] as const) m.quad([0, f0, t0 - sh], [0, f1, t1 - sh], [0, f1, t1], [0, f0, t0], hex, [nx, 0, 0]);
+  });
+  return m.tris;
+}
 
 /** What a prop takes along the wall (m). */
-const WIDTH: Record<PropKind, number> = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7 };
+const WIDTH: Record<PropKind, number> = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3 };
 const PRODUCE_ORDER = Object.keys(PRODUCE) as Produce[];
 const HAIR = ['#1d1d1b', '#7a1f2b', '#2b2b2b', '#3a2a22'] as const, PALETTE = ['#d8452f', '#f2b92e', '#3f8f4a', '#ee7f2c', '#7cb342', '#c0392b'] as const;
 
@@ -242,6 +263,7 @@ function build(kind: PropKind, r: (k: string) => number, seed: string, i: number
     case 'pharmacyCross': return pharmacyCross(widthM ?? WIDTH.pharmacyCross, '#20a858');
     case 'hardwareRack': return hardwareRack(widthM ?? WIDTH.hardwareRack);
     case 'bistroBooth': return bistroBooth(widthM ?? WIDTH.bistroBooth, `${seed}:bb${i}`);
+    case 'prideFlag': return prideFlag();
   }
 }
 
