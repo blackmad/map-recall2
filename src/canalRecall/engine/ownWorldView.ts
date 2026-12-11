@@ -62,6 +62,8 @@ import { fpsCap, fpsCapFromQuery } from './frameCap';
 import { BASE_REFRESH_BUDGET_MS, baseBudgetHzFlag, baseRefreshBudgetMs } from '../rendererShared/baseRefreshBudget';
 import { CorridorPost, corridorFocusFlag } from './corridorFocus';
 import { SmaaPost, smaaFlag } from './postAA';
+import { BIKE_HUD_REST, bikeHudFromQuery, bikeHudMoving, stepBikeHudMotion, type BikeHudMotion } from './bikeHud';
+import { BikeHudLayer } from './bikeHudLayer';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
@@ -1151,6 +1153,12 @@ export class OwnWorldView implements WorldViewOracles {
     const t1 = phases ? performance.now() : 0;
     this.drawLabels();
     if (phases) phases.add('labels', performance.now() - t1);
+    // The rider's own bars in first person (engine/bikeHud.ts; `?bikeHud=0`): after the world, over a cleared depth.
+    if (this.bikeHudFrame) {
+      const t2 = phases ? performance.now() : 0;
+      (this._bikeHud ??= new BikeHudLayer(W().CanalRecallThree.THREE)).draw(this.host.renderer, this.bikeHudFrame, this._sharedFrame.rig);
+      if (phases) phases.add('bike hud', performance.now() - t2);
+    }
     // `?gpuBurn=<n>` (engine/gpuBurn.ts): a forced slow GPU for the detail governor's spec; off draws nothing.
     this._gpuBurn?.draw(this.host.renderer);
     this._glCounters?.endFrame();
@@ -1820,7 +1828,29 @@ export class OwnWorldView implements WorldViewOracles {
     } catch { /* no window */ }
     return true;
   })();
+  // ---- the first-person bike (engine/bikeHud.ts) ----
+  private readonly bikeHudOn = (() => { try { return bikeHudFromQuery(globalThis.location?.search ?? '', W().__canalRecallBikeHud); } catch { return true; } })();
+  /** setPlayerBike's `visible`: on the bike, pitched (not a boat, ferry or tram). */
+  private bikeHudShow = false;
+  private bikeHudMotion: BikeHudMotion = BIKE_HUD_REST;
+  /** The frame the bars draw this frame (null: not drawn). */
+  bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
+  _bikeHud: BikeHudLayer | null = null;
+  private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
+    const player = W().canalRecallGame?.player;
+    if (!this.bikeHudOn || !this.bikeHudShow || !player) { this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST; return; }
+    const input = { steerInput: Number(player.steerInput) || 0, speedPxS, headingRad: Number(player.angle) || 0, bobM, dtS };
+    this.bikeHudMotion = stepBikeHudMotion(this.bikeHudMotion, input);
+    if (bikeHudMoving(this.bikeHudMotion, input)) this.host.triggerRepaint();
+    const canvas = this.host.renderer?.domElement as HTMLCanvasElement | undefined;
+    this.bikeHudFrame = {
+      fovDeg, width: canvas?.width || vp.width, height: canvas?.height || vp.height,
+      bodyBearingDeg: this.fpsYaw ?? 0, lookYawDeg: this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg,
+      steer: this.bikeHudMotion.steer, lean: this.bikeHudMotion.lean, bobM: this.bikeHudMotion.bobM,
+    };
+  }
   private leaveFps(): void {
+    this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST;
     this.fpsYaw = null; this.fpsBack = null;
     if (this.fpsStuckId) { this.fpsStuckId = null; this._threeBuildings?.setGhosted?.('eye', []); }
   }
@@ -1859,6 +1889,7 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const pose = fpsPose({ ...base, backM });
     this._lastFps = { pose, backM, stuckId, elevation };
+    this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
     return pose;
   }
   /** The drawn pull-in fraction and pitch cap (null: none), and the building ghosted while the eye cannot get out. */
@@ -2000,6 +2031,7 @@ export class OwnWorldView implements WorldViewOracles {
       const pose = surface.riderPose(lngLat, player.angle, bike.surfaceContactOffsets?.());
       bike.setSurfacePose?.(this.easeRiderSurface(pose.heightM) + 0.22, pose.pitch);
     }
+    this.bikeHudShow = visible;
     bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
   }
   setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
