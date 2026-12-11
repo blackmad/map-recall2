@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Ride round 2026-12-11 (3): row colour, near rooms, per-branch boards, routing parts, feedback fixes
+
+- **Row colour default on** (integrate/depth-20261211, David "sure, wallruns=1 on by default"): see the depth section
+  below. One world recompile carries it together with the shop changes.
+- **Near-room tier (lane/shop-interiors-20261211):** `shop3dInteriors` default on. Rooms live in `rooms:<z18>` chunks
+  within 60 m (dropped at 90 m); each bay's goods pane is its own `<id>:pane` range, hidden while rooms are installed;
+  shells never carry rooms (`nearRooms.ts`). Kalverstraat desktop: +43.6 k room triangles (bar 60 k), +190 k resident
+  vertices (~6 MB), +4 draws. An earlier "+29 MB" reading compared an unsettled off run (22 vs 27 chunks): read
+  deltas per chunk. Ferdinand Bolstraat carries 78.7 k room triangles.
+- **Routing way parts (lane/shops-onesource-20261211):** streets-routing entries hold every part in `paths`; readers of
+  `path` alone saw 65 % of the network (Leidsestraat 0.2 of 0.7 km). Retail build + 10 build/audit readers moved onto
+  `routingWayParts.ts`; runtime game code already read all parts. Fronts on a "nearest" wall 2,142 → 1,769; the FEBO
+  Leidsestraat 94 is pinned. Per-pand measured boards (`MEASURED_PAND_BOARDS`, receipts) at 11 FEBO branches.
+- **Feedback-late (lane/feedback-late-20261211):** flowerFit, doorHeadFit, cornerFit default on (mesh flags);
+  zonePlateaus and drapeSeal default on as ground trials decided inside the cell. zonePlateaus finds trams by OSM tag
+  (a pedestrian street's cross-section carries no rail offsets) and keeps pieces within 8 m of track at road level.
+- **Ride review round 4:** Lush measured board; ground-floor front cracks (fascia end overhang, dark post backs);
+  a shop on a >16 m block frontage keeps its own cell colours (HEMA's red ran round the block).
+- **Monuments:** herengracht-458-460, keizersgracht-529-537. Street frames at 7 m: the pose tool snaps the rider to the
+  nearest rideable path, so a 10 m pose lands on the quay path facing along the canal.
+- **Shop extract** rebuilt from source after the lane merges: two lanes' staged extracts had been key-unioned by the
+  merge script, so the stage was rebuilt rather than trusted (11,445 pands; units 1,156; staleSure 146).
+
 ## Depth and row colour, round 1 (2026-12-11): one wall colour per run of houses, on by default (#408)
 
 - **Why:** David, on a first-person frame of Brederodestraat: "we change house colors way too often /

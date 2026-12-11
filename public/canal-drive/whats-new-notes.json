@@ -3,6 +3,178 @@
   "notes": [
     {
         "date": "2026-12-11",
+        "title": "Shop interiors up close",
+        "text": "Shops near you now have real rooms behind their windows: the Hong Kong toko on Jan Pieter Heijestraat shows its shelves of goods, Coolblue its washing machines,, and the HEMA front its shop floor. Rooms are built only for shops within about 60 m of the rider, so busy streets stay smooth.",
+        "where": [
+            4.8607,
+            52.3627
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round45/hong-kong-room.webp",
+                "alt": "Hong Kong toko before, after and in a street panorama: a flat poster window becomes a lit room with red shelves of goods",
+                "caption": "Before, after, the real shop",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama",
+                    "target": [
+                        0.27,
+                        0.3,
+                        0.5,
+                        0.28
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Each FEBO in its own colours",
+        "text": "Every FEBO whose sign we could read from a street photo now carries its own board: charcoal on the Leidsestraat and at Nieuwendijk 220, white at Nieuwendijk 50, red with white letters at several others. The Leidsestraat FEBO also stands on its own street again: shops on streets that OSM splits into several pieces (Kalverstraat, Leidsestraat, Nieuwendijk) now find their street, which put 373 more fronts on the wall they really face.",
+        "where": [
+            4.8855,
+            52.3645
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-chain-colours/ingame-branch-febo-leidsestraat-94.webp",
+                "alt": "FEBO Leidsestraat 94 before, after and in a street panorama: a white board becomes the charcoal board of the photo",
+                "caption": "Before, after, the real FEBO",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama",
+                    "target": [
+                        0.3,
+                        0.27,
+                        0.32,
+                        0.15
+                    ]
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-chain-colours/ingame-branch-febo-nieuwendijk-220.webp",
+                "alt": "FEBO Nieuwendijk 220 before, after and in a street panorama",
+                "caption": "Before, after, the real FEBO",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Flower boxes, door canopies and corner sculptures in their places",
+        "text": "Flower boxes now hang under real windows, never in front of a shop window or a door. Door canopies, pediments and entrance slabs sit above the door instead of cutting through it (they did on most walls that had one). Amsterdam School corner sculptures and towers stand on real street corners, not halfway along a row or through a shop sign.",
+        "where": [
+            4.8665,
+            52.3655
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round45/flower-boxes.webp",
+                "alt": "Ten Katestraat shops before and after: a flower box floating in front of the salon door is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-round45/door-heads.webp",
+                "alt": "A doorway before and after: the slab that cut through the door now sits above it",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-round45/corner-sculptures.webp",
+                "alt": "A row before and after: a stepped corner sculpture in the middle of the row is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Flush market streets, and no more pale lines",
+        "text": "Market streets and squares like the Ten Katestraat are now one flush surface instead of sunken patches with kerbs all round (about 1,050 such spots across the city, tram tracks excepted), and the thin pale lines that ran across some streets are gone.",
+        "where": [
+            4.8667,
+            52.3668
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round45/ten-kate-flush.webp",
+                "alt": "Ten Katestraat before and after: dark sunken rectangles in the paving and a pale diagonal line become one flush street",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
+        "title": "Herengracht 458–460 and Keizersgracht 529–537",
+        "text": "Two more canal rows stand as built: Herengracht 460 in brown brick with its stone middle bay, and 458's sandstone front with festoons and a curved fronton with urns; on the Keizersgracht, no. 529 with its white triglyph frieze and the mirrored pair of neck gables at 535 and 537.",
+        "where": [
+            4.8912,
+            52.3648
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-round45/herengracht-458-460.webp",
+                "alt": "Street-level view of Herengracht 458 and 460: a sandstone front beside a brown brick house with a stone door case",
+                "caption": "After",
+                "guard": {
+                    "kind": "single",
+                    "reason": "new model; the street had only a suppressed placeholder before"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-round45/keizersgracht-529-537.webp",
+                "alt": "Street-level view of the Keizersgracht neck-gable pair",
+                "caption": "After",
+                "guard": {
+                    "kind": "single",
+                    "reason": "new model; the street had only a suppressed placeholder before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
         "title": "Rows of houses in one brick",
         "text": "Houses that were built together now share one wall colour. Before, every ordinary house picked its own brick, so a street like Brederodestraat alternated red, brown, charcoal and yellow from door to door; now a terrace reads as one run with slight differences in tone, and a street of unrelated fronts such as Rozengracht stays mixed. Where a house in the run has a colour read from a photo, its neighbours follow it.",
         "where": [
