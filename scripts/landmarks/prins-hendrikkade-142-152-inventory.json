@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-142-152",
+ "pand": "0363100012170249",
+ "brief": "scripts/landmarks/prins-hendrikkade-142-152-brief.md",
+ "signature": [
+  "ph144-neck-gable",
+  "ph142-balcony",
+  "ph146-bell-gable",
+  "ph148-raised-cornice",
+  "ph142-frieze",
+  "ph146-octagons"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 68.3,
+   "centre": [
+    4.9066052,
+    52.3732223
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track08_Sphere_00178",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "ph144-neck-gable",
+     "kind": "other",
+     "where": "Prins Hendrikkade 144 (RCE 4180): richly carved neck gable c.1725 with white wing pieces (vleugelstukken) and vases, the neck light, a segmental crown at 19.95 m",
+     "approxSizeM": [
+      6.2,
+      5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00175",
+     "how": "neckGable: white sandstone wing pieces and cornice, black neck, segmental crown; the neck light; the two shoulder vases as blocks; the carving itself not drawn"
+    },
+    {
+     "id": "ph142-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Prins Hendrikkade 142 (RCE 4178, Suys 1828): balcony across the four axes on consoles with an iron railing at 6.3-7.7 m",
+     "approxSizeM": [
+      12.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00173",
+     "how": "stone slab on five consoles; railing as top and bottom rails with 21 posts"
+    },
+    {
+     "id": "ph142-frieze",
+     "kind": "relief",
+     "where": "Prins Hendrikkade 142: carved frieze with roundels and five consoles under the straight cornice at 20.0-22.2 m",
+     "approxSizeM": [
+      12.5,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00173",
+     "how": "frieze band, five console blocks, projecting cornice; roundel carving not drawn"
+    },
+    {
+     "id": "ph142-lettering",
+     "kind": "lettering",
+     "where": "Prins Hendrikkade 142: lettered band (ZEEMANSHOOP) between the first and second storey at 12.75-13.65 m",
+     "approxSizeM": [
+      9.9,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00173",
+     "how": "the grey panel drawn plain; the raised letters not drawn (partly hidden by the quay tree in every leaf-off view)"
+    },
+    {
+     "id": "ph146-bell-gable",
+     "kind": "other",
+     "where": "Prins Hendrikkade 146 (RCE 4182): black brick bell-shaped gable under a rollaag top, the gable light and the hoist beam, apex 18.6 m",
+     "approxSizeM": [
+      6.3,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00178",
+     "how": "neckGable stand-in in black brick (no bell-gable component), segmental top, gable light, hoist beam"
+    },
+    {
+     "id": "ph146-octagons",
+     "kind": "window-shape",
+     "where": "Prins Hendrikkade 146: two octagonal windows flanking the middle light on the top storey at 12.5-13.7 m",
+     "approxSizeM": [
+      1.1,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00178",
+     "how": "white octagon frames with dark glass"
+    },
+    {
+     "id": "ph148-raised-cornice",
+     "kind": "other",
+     "where": "Prins Hendrikkade 148 (RCE 4183): raised white cornice (verhoogde lijst) with an arched middle, the lunette light and a crowning ornament to 16.1 m",
+     "approxSizeM": [
+      4.7,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00181",
+     "how": "entablature bands, segmental raised middle, lunette light, ornament block"
+    },
+    {
+     "id": "ph149-crest",
+     "kind": "other",
+     "where": "Prins Hendrikkade 149 (gemeentelijk 202060, Van Oort 1916): red brick front with cream stone bands, the plaque, a segmental crest with coping",
+     "approxSizeM": [
+      4.8,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00181",
+     "how": "stone bands, plaque block, segmental crest with white coping"
+    },
+    {
+     "id": "ph147-humps",
+     "kind": "other",
+     "where": "Prins Hendrikkade 147: attic with two humped ends, each with an oculus, at 13.9-14.7 m",
+     "approxSizeM": [
+      1.9,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00181",
+     "how": "segmental humps over the outer bays with dark octagonal oculi"
+    },
+    {
+     "id": "ph143-consoles",
+     "kind": "relief",
+     "where": "Prins Hendrikkade 143 (RCE 4179): four carved consoles between the attic lights under the straight cornice, 15.75-18.1 m",
+     "approxSizeM": [
+      0.5,
+      1.8
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00175",
+     "how": "console blocks and the projecting cornice; the carving not drawn"
+    },
+    {
+     "id": "ph145-door-case",
+     "kind": "other",
+     "where": "Prins Hendrikkade 145 (RCE 4181): empire door case with its fanlight",
+     "approxSizeM": [
+      1.6,
+      4.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00178",
+     "how": "white pilasters and a lintel round the door and fanlight"
+    },
+    {
+     "id": "ph144-door-case",
+     "kind": "other",
+     "where": "Prins Hendrikkade 144: white door case with an ornamented fanlight over the stoop (deurpartij c.1800, versierde stoep)",
+     "approxSizeM": [
+      2.2,
+      5.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00175",
+     "how": "white pilasters, cornice, fanlight with bars, stoop block; the ornament and stoop railing not drawn"
+    },
+    {
+     "id": "ph152-dormer",
+     "kind": "other",
+     "where": "Prins Hendrikkade 152 (RCE 4186): pointed slate dormer with its light and hoist hood above the cornice (dakvoorschot)",
+     "approxSizeM": [
+      3.5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00184",
+     "how": "slate triangle dormer, light, hoist hood"
+    },
+    {
+     "id": "ph152-arched-pui",
+     "kind": "window-shape",
+     "where": "Prins Hendrikkade 152: white stucco pui with three round-arched openings",
+     "approxSizeM": [
+      5.7,
+      3.95
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00184",
+     "how": "stone band, segmental-headed openings"
+    },
+    {
+     "id": "ph-signs",
+     "kind": "sign",
+     "where": "shop and hotel signs (Hotel Library lettering on 145, rooftop hotel sign, blue door plate on 149)",
+     "approxSizeM": [
+      4,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00178",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant shop and hotel signage, changes with the tenants and is not part of the monuments"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 6.1,
+   "centre": [
+    4.906275,
+    52.3729945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "RCE monumentenregister 4178",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4178",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4179",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4179",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4180",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4180",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4181",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4181",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4182",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4182",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4183",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4183",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4184",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4184",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4185",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4185",
+   "licence": "CC0"
+  },
+  {
+   "name": "RCE monumentenregister 4186",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4186",
+   "licence": "CC0"
+  },
+  {
+   "name": "Gemeentelijk monument 202060",
+   "url": "https://api.data.amsterdam.nl/v1/monumenten/monumenten/?monumentnummer=202060",
+   "licence": "CC0"
+  }
+ ]
+}

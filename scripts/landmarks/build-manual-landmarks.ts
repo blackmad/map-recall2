@@ -40,6 +40,7 @@ import {buildKloveniersburgwal3945} from './kloveniersburgwal-39-45-builder';
 import {buildKloveniersburgwal4755} from './kloveniersburgwal-47-55-builder';
 import {buildPrinsHendrikkade171175} from './prins-hendrikkade-171-175-builder';
 import {buildPrinsHendrikkade162170} from './prins-hendrikkade-162-170-builder';
+import {buildPrinsHendrikkade142152} from './prins-hendrikkade-142-152-builder';
 import {buildBrouwersgracht158160} from './brouwersgracht-158-160-builder';
 import {buildBrouwersgracht122134} from './brouwersgracht-122-134-builder';
 import {buildSingel184208} from './singel-184-208-builder';
@@ -1697,6 +1698,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kloveniersburgwal-47-55')buildKloveniersburgwal4755(w,d,helpers);
     else if(id==='prins-hendrikkade-171-175')buildPrinsHendrikkade171175(w,d,helpers);
     else if(id==='prins-hendrikkade-162-170')buildPrinsHendrikkade162170(w,d,helpers);
+    else if(id==='prins-hendrikkade-142-152')buildPrinsHendrikkade142152(w,d,helpers);
     else if(id==='brouwersgracht-158-160')buildBrouwersgracht158160(w,d,helpers);
     else if(id==='brouwersgracht-122-134')buildBrouwersgracht122134(w,d,helpers);
     else if(id==='singel-184-208')buildSingel184208(w,d,helpers);
