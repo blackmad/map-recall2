@@ -77,6 +77,9 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
     const q = new URLSearchParams(search);
     flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'wallRuns', 'c19Windows', 'brickTone'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
   } catch { /* no location */ }
+  // Runs are on by default (look/wallFamilies.ts): a page that turns them off with the global tells its workers too.
+  const runs = (globalThis as { __canalRecallWallRuns?: unknown }).__canalRecallWallRuns;
+  if (typeof runs === 'boolean' && !flags.some(f => f.startsWith('wallRuns='))) flags.push(`wallRuns=${runs ? 1 : 0}`);
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }
 

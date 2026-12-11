@@ -257,7 +257,7 @@ const specRecipeOf = (p: Record<string, unknown>): NonNullable<MeshBuilding['spe
 /** The `?walls=measured` stamp (genericFacades.ts constructionYearEnricher), when present and well formed. */
 /** The run stamp (`?wallRuns=1`, genericFacades.ts constructionYearEnricher from the facts tiles' `rows`/`runWalls`). */
 const wallRunOf = (p: Record<string, unknown>): { seed: string; hex: string | null } | null => typeof p.wallRun === 'string' && p.wallRun
-  ? { seed: p.wallRun, hex: typeof p.wallRunHex === 'string' && /^#[0-9a-f]{6}$/i.test(p.wallRunHex) ? p.wallRunHex : null } : null;
+  ? { seed: p.wallRun, hex: typeof p.wallRunHex === 'string' && /^#[0-9a-f]{6}(:\d)?$/i.test(p.wallRunHex) ? p.wallRunHex : null } : null;
 const periodWallOf = (p: Record<string, unknown>): string | undefined => typeof p.periodWallHex === 'string' && /^#[0-9a-f]{6}$/i.test(p.periodWallHex) ? p.periodWallHex : undefined;
 
 /**
@@ -293,7 +293,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const lookYear = rowLook ? rowLook.year ?? year : year;
   // Runs (`?wallRuns=1`, look/wallFamilies.ts): a pand's party-wall row or segment draws one wall; a house-row series or a
   // design unit keeps its own seed. Off (or no stamp): null, every draw as before.
-  const wallRun = wallRunsOn() && !rowLook && !design ? wallRunOf(p) : null;
+  // A house with its own spec wall (houseSpec/decorate.ts specRecipe.wallHex) keeps drawing it, as today: no run.
+  const wallRun = wallRunsOn() && !rowLook && !design && !specRecipeOf(p)?.wallHex ? wallRunOf(p) : null;
   const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
     lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
     design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
@@ -305,7 +306,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const segWall = design?.at && !specLookOf(p)?.painted ? segmentPoolDraw(design.at[0], design.at[1], bay.archetype, design.seed) : null;
   if (segWall) profileWall = segWall;
   building = { id, polygons, heightM, minHeightM, style: bay.layout, wallHex: segWall ?? bay.wallHex, accentHex: bay.accentHex, layers: bay.layers, groundHex: bay.groundHex };
-  if (wallRun) building.wallRun = wallRun.seed;
+  // The run's tone only where the run drew the wall (bay.wallRun); a post-war, recipe or kit wall keeps its own tone.
+  if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);

@@ -21,7 +21,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { RUN_EAVES_BREAK_M, decodeWallRows, partyWallPairs, rowSeedKey, wallRows } from '../../src/canalRecall/look/wallRows.ts';
-import { PAINTED_FAMILIES, resetWallRunsFlag, runEvidence, wallFamilyFor } from '../../src/canalRecall/look/wallFamilies.ts';
+import { PAINTED_FAMILIES, RUN_EVIDENCE_TRUST, addRunReading, resetWallRunsFlag, runEvidence, surveyRunReadings, wallFamilyFor, type RunReading } from '../../src/canalRecall/look/wallFamilies.ts';
+import { faceRunReading, judgedRunReading, specRunReading, type FaceHouse } from '../../src/canalRecall/look/runReadings.ts';
+import type { HouseSpecView } from '../../src/canalRecall/houseSpec/decorate.ts';
 import TABLE from '../../src/canalRecall/look/wall-families.json' with { type: 'json' };
 const fullId = (short: string) => short.startsWith('P') ? `NL.IMBAG.Pand.${short.slice(1)}` : short;
 import { EXTRACT, loadCity } from './cityIndex.ts';
@@ -58,12 +60,62 @@ console.log(`buildings ${city.length}; party-wall pairs ${pairs.length}; segment
 if (!legacy) coverage('old rows (party wall + year)', wallRows(city, pairs));
 const members = coverage(legacy ? 'rows' : `runs (party wall + year${eavesArg === '0' ? '' : ' + eaves'}, segments ${segArg})`, rows);
 
-// Evidence (wall-families.json `pands`): runEvidence's rule, painted only on agreeing readings, else the median brick.
+// Evidence: every wall reading the project holds (wallFamilies.ts RUN_EVIDENCE_TRUST, look/runReadings.ts), strongest
+// per pand; `--evidence=survey` keeps the wall survey alone (the rule as first published). runEvidence's rule: a run's
+// photo-read readings, else its judged ones; painted only on agreeing readings, else the median brick.
+const evidenceArg = process.argv.find(a => a.startsWith('--evidence='))?.slice(11) ?? 'all';
+function allReadings(): Map<string, RunReading> {
+  const out = surveyRunReadings(), add = (id: string, r: RunReading | null) => { if (r) addRunReading(out, id, r); };
+  const count = (label: string, n: number, read: number) => console.log(`evidence ${label}: ${n} pands with a wall, ${read} readings`);
+  // HouseSpec walls (the published extract), through the spec's own colour rule.
+  let n = 0, read = 0;
+  const specRoot = path.join(EXTRACT, 'house-specs/14');
+  for (const x of fs.existsSync(specRoot) ? fs.readdirSync(specRoot) : []) for (const f of fs.readdirSync(path.join(specRoot, x))) {
+    const tile = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(specRoot, x, f))).toString('utf8')) as { buildings: Record<string, { v?: HouseSpecView }> };
+    for (const [id, b] of Object.entries(tile.buildings)) if (b.v?.wallHex) { n++; const r = specRunReading(b.v); if (r) { read++; add(id, r); } }
+  }
+  count('HouseSpec palette.brick', n, read);
+  // Block faces that are installed (install.json), each house's own palette brick.
+  n = 0; read = 0;
+  const faces = path.join('scripts/block-face/faces');
+  for (const face of fs.readdirSync(faces)) {
+    const intent = path.join(faces, face, 'intent.json');
+    if (!fs.existsSync(path.join(faces, face, 'install.json')) || !fs.existsSync(intent)) continue;
+    for (const h of (JSON.parse(fs.readFileSync(intent, 'utf8')) as { houses?: FaceHouse[] }).houses ?? []) if (h.pandId) { n++; const r = faceRunReading(h); if (r) { read++; add(h.pandId, r); } }
+  }
+  count('block-face houses', n, read);
+  // Judged district rows.
+  n = 0; read = 0;
+  for (const rec of (JSON.parse(fs.readFileSync('public/data/front-records/row-front.json', 'utf8')) as { records: { pandId: string; wall?: { hex?: string; source?: string; finish?: string } }[] }).records) {
+    n++; const r = judgedRunReading(rec.wall); if (r) { read++; add(rec.pandId, r); }
+  }
+  count('judged row-front walls', n, read);
+  const tally: Record<string, number> = {};
+  for (const r of out.values()) tally[r.tier] = (tally[r.tier] ?? 0) + 1;
+  console.log(`evidence per pand (strongest kept): ${RUN_EVIDENCE_TRUST.map(t => `${t} ${tally[t] ?? 0}`).join(', ')}`);
+  return out;
+}
 const runWalls = new Map<string, string>();
 if (!legacy) {
+  const readings = evidenceArg === 'survey' ? surveyRunReadings() : allReadings();
+  /** Runs and dated pre-1945 pands that take a colour from evidence, under one reading set. */
+  const reach = (label: string, set: Map<string, RunReading>) => {
+    let runsWith = 0, pandsWith = 0, preWith = 0, judgedRuns = 0, prePhoto = 0;
+    for (const ids of members.values()) {
+      const e = runEvidence(ids, undefined, undefined, undefined, set);
+      if (!e.value) continue;
+      runsWith++; pandsWith += ids.length; if (e.pool === 'judged') judgedRuns++;
+      const pre = ids.filter(id => { const y = byId.get(id)!.year; return y !== null && y < 1945; }).length;
+      preWith += pre; if (e.pool === 'photo') prePhoto += pre;
+    }
+    const pre = city.filter(b => b.year !== null && b.year < 1945).length;
+    console.log(`reach ${label}: runs with a colour from evidence ${runsWith} (of them judged-only ${judgedRuns}), their pands ${pandsWith}; dated pre-1945 pands ${preWith} of ${pre} (${share(preWith, pre)}; photo-read runs only ${prePhoto}, ${share(prePhoto, pre)})`);
+  };
+  reach('survey only (before)', surveyRunReadings());
+  if (evidenceArg !== 'survey') reach('all evidence (after)', readings);
   let paintedRuns = 0, brickRuns = 0, kept = 0, overridden = 0, measuredInRuns = 0;
   for (const [seed, ids] of members) {
-    const e = runEvidence(ids);
+    const e = runEvidence(ids, undefined, undefined, undefined, readings);
     measuredInRuns += e.measured; kept += e.paintKept; overridden += e.paintOverridden;
     if (e.value) { runWalls.set(seed, e.value); if (e.paintKept) paintedRuns++; else brickRuns++; }
   }

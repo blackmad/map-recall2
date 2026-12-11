@@ -14,11 +14,25 @@ const T: WallFamilyTable = {
 };
 const AT = [4.885, 52.375] as const;
 
-test('flag: off by default; ?wallRuns=1, WALL_RUNS=1 or the global turn it on', () => {
-  assert.equal(wallRunsEnabled('', null), false);
+test('flag: on by default; ?wallRuns=0, WALL_RUNS=0 or the global set false turn it off', async () => {
+  assert.equal(wallRunsEnabled('', null), true);
+  assert.equal(wallRunsEnabled(null, null), true);
   assert.equal(wallRunsEnabled('?ride=free&wallRuns=1', null), true);
   assert.equal(wallRunsEnabled('?wallRuns=0', '1'), false);
+  assert.equal(wallRunsEnabled('?wallRuns=1', '0'), true);
+  assert.equal(wallRunsEnabled(null, '0'), false);
   assert.equal(wallRunsEnabled(null, '1'), true);
+  const g = globalThis as { __canalRecallWallRuns?: boolean };
+  const { wallRunsOn } = await import('./wallFamilies.ts');
+  const { withWorkerFlags } = await import('../engine/workerPool.ts');
+  try {
+    g.__canalRecallWallRuns = false; resetWallRunsFlag();
+    assert.equal(wallRunsOn(), false);
+    assert.equal(wallRunsEnabled(undefined, null), false);
+    assert.equal(withWorkerFlags('w.js', ''), 'w.js?wallRuns=0', 'the worker hears the page global');
+    assert.equal(withWorkerFlags('w.js', '?wallRuns=1'), 'w.js?wallRuns=1', 'the query outranks the global');
+  } finally { delete g.__canalRecallWallRuns; resetWallRunsFlag(); }
+  assert.equal(withWorkerFlags('w.js', ''), 'w.js');
 });
 
 test('mixed hash: 100 consecutive seeds spread over the brick families', () => {
@@ -125,4 +139,49 @@ test('rows: eaves break and segment override; absent options keep the old rows',
   assert.ok(!join.has('b2'), 'b2 still breaks on eaves');
   assert.deepEqual([...decodeWallRunHexes({ abc: '#884433', p: '#e8e2d4:4', bad: 'red' })], [['abc', '#884433'], ['p', '#e8e2d4:4']]);
   assert.equal(decodeWallRunHexes(undefined).size, 0);
+});
+
+test('evidence sources: strongest reading per pand; photo-read pool first, judged rows only without one', async () => {
+  const { addRunReading, RUN_EVIDENCE_TRUST, RUN_PHOTO_READ } = await import('./wallFamilies.ts');
+  assert.deepEqual([...RUN_EVIDENCE_TRUST], ['spec-reviewed', 'spec-measured', 'face', 'survey', 'judged-row']);
+  assert.ok(!RUN_PHOTO_READ.has('judged-row'));
+  const m = new Map<string, import('./wallFamilies.ts').RunReading>();
+  addRunReading(m, 'NL.IMBAG.Pand.1', { hex: '#8a8a88', family: 'grey-render', tier: 'survey' });
+  addRunReading(m, '1', { hex: '#9a4a36', family: 'red-brick', tier: 'spec-measured' });
+  addRunReading(m, '1', { hex: '#54372a', family: 'dark-brick', tier: 'judged-row' });
+  assert.equal(m.get('1')!.tier, 'spec-measured');
+  // One photo-read brick reading outranks three judged ones: the run takes the photo reading.
+  addRunReading(m, '2', { hex: '#54372a', family: 'dark-brick', tier: 'judged-row' });
+  addRunReading(m, '3', { hex: '#54372a', family: 'dark-brick', tier: 'judged-row' });
+  const e = runEvidence(['1', '2', '3'], T, undefined, undefined, m);
+  assert.equal(e.pool, 'photo'); assert.equal(e.value, '#9a4a36:0'); assert.deepEqual(e.tiers, { 'spec-measured': 1 });
+  // No photo-read member: the judged rows decide.
+  const j = runEvidence(['2', '3', '4'], T, undefined, undefined, m);
+  assert.equal(j.pool, 'judged'); assert.equal(j.value, '#54372a:2');
+  // The paint rule is the same on every source: two agreeing painted readings out of three make a painted run.
+  addRunReading(m, '5', { hex: '#e8e2d4', family: 'light-paint', tier: 'spec-reviewed' });
+  addRunReading(m, '6', { hex: '#e6dfcf', family: 'light-paint', tier: 'face' });
+  assert.equal(runEvidence(['1', '5', '6'], T, undefined, undefined, m).paintKept, 2);
+  assert.equal(runEvidence(['1', '5'], T, undefined, undefined, m).paintOverridden, 1);
+  // No readings at all: no value, no pool.
+  assert.deepEqual([runEvidence(['9'], T, undefined, undefined, m).value, runEvidence(['9'], T, undefined, undefined, m).pool], [null, null]);
+});
+
+test('run readings: spec walls through the spec rule, block-face palettes, judged rows', async () => {
+  const { specRunReading, faceRunReading, judgedRunReading, readingFamily } = await import('./runReadings.ts');
+  const { specWallColour } = await import('../houseSpec/decorate.ts');
+  const view = { src: { wallHex: 'streetlevel-measured' }, wallHex: '#7a4535' } as never;
+  const r = specRunReading(view)!;
+  assert.equal(r.hex, specWallColour(view, {})!.toLowerCase(), 'the run gets the colour the spec house draws');
+  assert.equal(r.tier, 'spec-measured');
+  assert.equal(specRunReading({ src: { wallHex: 'reviewed' }, wallHex: '#7a4535' } as never)!.tier, 'spec-reviewed');
+  assert.equal(specRunReading({ src: {} } as never), null);
+  // A stated finish decides paint against brick.
+  assert.equal(readingFamily('#8a8a88', 'brick'), 'brown-brick');
+  assert.ok(['light-paint', 'grey-render', 'dark-paint'].includes(readingFamily('#a0503a', 'paint')));
+  assert.equal(faceRunReading({ pandId: '1', type: { measuredPalette: { brick: '#7A4535' }, paletteOverrides: { brick: '#6e4238' } } })!.hex, '#6e4238');
+  assert.equal(faceRunReading({ pandId: '1', design: { palette: { brick: '#5a3a30' } } })!.tier, 'face');
+  assert.equal(faceRunReading({ pandId: '1', type: {} }), null, 'a type default is not a reading');
+  assert.equal(judgedRunReading({ hex: '#6e4238', source: 'judged', finish: 'brick' })!.tier, 'judged-row');
+  assert.equal(judgedRunReading(undefined), null);
 });
