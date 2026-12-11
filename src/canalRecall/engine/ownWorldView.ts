@@ -70,6 +70,7 @@ import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import type { MarkedPlace } from '../labels/labelDedupe';
 import { ownPoiFeatures, type OrientationPoiFile } from '../ownPois';
+import { shopLabelsOn, signedByStorefront } from '../labels/labelPlan';
 import { cameraFrame } from '../ownMap/mapCamera';
 import { fromLocal, toLocal, ORIGIN as LOCAL_ORIGIN, KX as LOCAL_KX, KY as LOCAL_KY } from '../ownMap/frame';
 import { placeAliases } from './placeNames';
@@ -1284,12 +1285,14 @@ export class OwnWorldView implements WorldViewOracles {
       const text = b[0] === 0x1f && b[1] === 0x8b ? await new Response(new Blob([b as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(b);
       // The spoiler screen runs per frame (labelPolicy); ownPoiFeatures only thins here.
       const fc = ownPoiFeatures(JSON.parse(text) as OrientationPoiFile, () => false);
-      this.orientationPois = fc.features.map(f => ({ id: `own:${f.properties.name}:${(f.geometry.coordinates as number[])[0].toFixed(5)}`, text: f.properties.name, kind: 'poi' as const, priority: f.properties.rank, lngLat: f.geometry.coordinates as [number, number] }));
+      // Storefront signs name the shops, cafés and bike shops (labelPlan.ts signedByStorefront, note f1a5483f); `?shopLabels=1` keeps them.
+      const shopChips = shopLabelsOn();
+      this.orientationPois = fc.features.filter(f => shopChips || !signedByStorefront('own', f.properties.category)).map(f => ({ id: `own:${f.properties.name}:${(f.geometry.coordinates as number[])[0].toFixed(5)}`, text: f.properties.name, kind: 'poi' as const, priority: f.properties.rank, lngLat: f.geometry.coordinates as [number, number] }));
       this.pushPois();
     } catch (error) { this.fail('pois', error); }
   }
   private pushPois(): void {
-    const pois = [...this.orientationPois, ...this.placePois, ...this.brandedPois];
+    const pois = [...this.orientationPois, ...this.placePois, ...(shopLabelsOn() ? this.brandedPois : [])];
     // `?shopStale=1` (shopfronts.ts withoutStaleLabels): no name label for a business whose front a successor took.
     const api = W().CanalRecallThreeBuildings;
     this._labels.setPois(api?.withoutStaleLabels ? api.withoutStaleLabels(pois) : pois);

@@ -22,7 +22,7 @@ import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/componen
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
-import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn } from './feedbackLateFlags.js';
+import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
@@ -316,7 +316,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // ground floor to the crown, regardless of the windows, read as dotted ladder rails beside the slab edges). Drawn only where a register states them.
   { id: 'vertical-fins', styles: ['modern', 'tower'], p: 0, build: (c, s) => {
     for (let x = 0.6; x < c.f.len - 0.3; x += 1.5) s.box(c.f, x - 0.05, x + 0.05, 0, 0.22, c.base + c.layout.groundM, c.top - 0.3, '#d6d2c8'); } },
-  { id: 'garage-door', styles: ['postwar'], p: 0.12, build: (c, s) => { if (!c.groundLevel || c.f.len < 4) return; const x = c.f.len - 2; s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, '#9aa0a6'); } },
+  { id: 'garage-door', styles: ['postwar'], get p() { return garageFitOn() ? 0 : 0.12; }, build: (c, s) => { if (!c.groundLevel || c.f.len < 4) return; const x = c.f.len - 2; s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, '#9aa0a6'); } },
   { id: 'plinth', group: 'plinth', styles: ['canal', 'c19', 'school'], p: 0.35, build: (c, s) => { if (c.groundLevel) s.box(c.f, 0, c.f.len, 0, 0.06, c.base, c.base + 0.5, '#3a3530'); } },
   // --- Street life ------------------------------------------------------------------
   // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
