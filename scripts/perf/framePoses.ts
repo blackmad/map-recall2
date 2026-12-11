@@ -80,6 +80,11 @@ export const FRAME_POSES: readonly FramePose[] = [
 export const DEPTH_POSE_DEFS = [
   { name: 'brederode-25-wsw', at: [4.86645, 52.36180] as LngLat, headingDeg: 254 },
   { name: 'brederode-67-wsw', at: [4.86456, 52.36133] as LngLat, headingDeg: 249 },
+  { name: 'nassaukade-506-row', at: [4.874102, 52.37185] as LngLat, headingDeg: 352 },
+  { name: 'canal-front-row', at: [4.881973, 52.374896] as LngLat, headingDeg: 250 },
+  { name: 'postwar-row', at: [4.833002, 52.379227] as LngLat, headingDeg: 284 },
+  { name: 'kinkerstraat-1903', at: [4.861591, 52.364566] as LngLat, headingDeg: 249 },
+  { name: 'rozengracht-mixed', at: [4.881588, 52.373604] as LngLat, headingDeg: 68 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
