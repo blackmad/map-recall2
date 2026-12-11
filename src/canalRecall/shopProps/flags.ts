@@ -30,10 +30,11 @@ export const shopInteriorsOn = flag('__canalRecallShopInteriors', /[?&]shopInter
 /** `?shopInteriors=all` (SHOP_INTERIORS_ALL=1): rooms on every INTERIOR_TEMPLATES type, for review; `=1` salons only
  *  (coordinator 2026-11-19: rooms stay on salons until they win a blind elsewhere). */
 export const shopInteriorsAllOn = flag('__canalRecallShopInteriorsAll', /[?&]shopInteriors=all\b/, 'SHOP_INTERIORS_ALL');
-/** The gallery's 3D rooms behind shop glass (shopProps/archetypes, one source with shopfronts.html) and the Storefronts
- *  2.0 interior props. Default on since lane shop-interiors-20261211 (frames5 accepted 2026-12-11); `?shop3dInteriors=0`
- *  (SHOP_3D_INTERIORS=0) draws the goods tiles as before. */
-export const shop3dInteriorsOn = flagDefaultOn('__canalRecallShop3dInteriors', /[?&]shop3dInteriors=0\b/, 'SHOP_3D_INTERIORS');
+/** `?shop3dInteriors=1` (SHOP_3D_INTERIORS=1): the gallery's 3D rooms behind shop glass (shopProps/archetypes, one
+ *  source with shopfronts.html) and the Storefronts 2.0 interior props. Opt-in: on 2026-12-11 they read well (frames5)
+ *  but added ~1.7-1.9 M resident vertices (+57-64 MB) at Kalverstraat, Leidsestraat and Ferdinand Bolstraat, because a
+ *  z16 detail tile (86-128k room triangles) is the finest tier the mesher has; default on waits for a near-room tier. */
+export const shop3dInteriorsOn = flag('__canalRecallShop3dInteriors', /[?&]shop3dInteriors=1\b/, 'SHOP_3D_INTERIORS');
 /** A rainbow flag outside each queerBar template (lane shop-interiors-20261211). Default on; `?queerFlags=0` (QUEER_FLAGS=0) off. */
 export const queerFlagsOn = flagDefaultOn('__canalRecallQueerFlags', /[?&]queerFlags=0\b/, 'QUEER_FLAGS');
 
