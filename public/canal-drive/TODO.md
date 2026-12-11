@@ -15,6 +15,45 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Depth and row colour for ordinary buildings (P1, David approved 2026-12-11) — issue #408
+
+Plan `docs/handoffs/depth-and-row-colour-plan-20261211.md`; briefs `docs/handoffs/lane-depth-*-20261211.md`;
+integration branch `integrate/depth-20261211` (not on `main`). Started from David's first-person frame on
+Brederodestraat ("everything looks really flat and staid"; "we change house colors way too often") and his
+note be48c8da of the same day ("these windows look really bad and flat, citywide issue"). Every change is
+behind a flag, off by default; a default flips only on David's page for its round. This programme takes
+over three older items: "P2 Window depth in the ordinary renderer" (2026-11-13), the contact-shade bake
+that was waiting on David under the ring-houses section, and the 2026-10-03 street-ensembles P1.
+
+Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.ts` `DEPTH_POSES`,
+`tests/e2e/street-depth.spec.ts`), each beside the city panorama taken within about 2 m.
+
+- **Built, waiting on David's page:** one wall colour per run, `?wallRuns=1`
+  (`look/wallFamilies.ts`, `look/wallRows.ts`, run tiles from `scripts/look/build-wall-rows.ts`).
+  Brederodestraat: colour-family changes 11.1 → 0.6 per 100 m of frontage; ensembles of 3+ drawn in one
+  family 1 of 82 → 81 of 82 (`npx tsx scripts/check-street-ensembles.ts`). A blind judge picked the
+  flag-on frame at both poses (high confidence at no. 67, low at no. 25, shot before the final run
+  tiles). Open: reshoot with the final run tiles; three more spots for the 4-of-5 blind bar (Nassaukade
+  506, a canal front, a post-war street); Kinkerstraat and Rozengracht frames; then a world recompile
+  with `WALL_RUNS=1` in a slot agreed with the session that pushes `main`.
+- **Running:** glass with a view (`?glassView`, `lane/glass-view-20261211`); baked contact shade on
+  generic houses (`?contactShade`, `lane/contact-shade-20261211`); window proportion, trim weight and
+  brick tone on generic 1860–1914 fronts (`?c19Windows`, `?brickTone`, `lane/c19-windows-20261211`,
+  added after the baseline read).
+- **Next:** run design (`?runDesign`: crown, window style and storey scale drawn once per run), after
+  contact shade because it edits the same files; shader window reveal; kit windows recessed with the
+  kit contact-shade bake (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on
+  David's approval).
+- **Dropped at these poses, with the measurement:** the shadow-strength strip. Shadows are drawn (tier
+  high, 2048 map), and turning them off moves 80 % of road pixels but 0.05–1.6 % of the house rows: the
+  street is in uniform shade at this sun angle, so a stronger cast shadow darkens the road and nothing
+  else. The street-level shadow box waits until fronts have parts that stick out.
+- **Not acceptance figures:** darkest-5 % luma and local luma spread read about the same for the game
+  and the panorama (48 against 46; 35 against 31), so they cannot tell a flat front from a real one.
+  The bar is the blind comparison plus per-element measures.
+- **Known gap in the engine's own report:** `_sharedFrame.stats.shadowCasters` is never written (always
+  0); the spec reads the shadow pass's triangle count from the renderer instead.
+
 ## Ring houses as block faces, and a ride that feels smooth (P0, David approved 2026-11-29)
 
 Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs/handoffs/faces-and-smoothness-brief-20261129.md`. Executor: the faces-and-smoothness Opus session (worktree `faces-smoothness-20261129-3f82af`, port 4471). Fable only at the plan's five checkpoints. No API-billed model calls (`claude -p` on the subscription, local ollama, Jev within its caps).
@@ -727,7 +766,7 @@ The block around David's five spots (eight Haarlemmerdijk faces + Haarlemmerstra
 - **Window library (David: "we need more kinds/designs of windows ... in kit or renderer or both"):** Lane 2 cluster sheet of every measured window crop in the block (count to cover 90 %); one design definition producing kit geometry and an ordinary-renderer window unit; window units separate from wall cells (wall its own layer, unit tinted by frame colour, placed on the measured box), ≥ 32 designs; per-house pick by matching the window's own crop, era default below threshold. Then door surrounds, then shopfronts, same method.
 - **Kit / ordinary parity (David: "make them look like each other, and just pick based on ... perf, speed of compilation"):** crown outlines, window designs and the wall colour/material rule each in one module both paths call; per-front parity score between kit and ordinary rows at hand-over distance (~50 m); first target colour/material (kit walls came out flat taupe from the same record colours); then triangles, bytes and compile time per front so the renderer per distance is a budget choice.
 - **Lane 3, the page:** photo | this morning | now per row at 72°, dpr 2, regenerable in ten minutes (running).
-- **P2 Window depth in the ordinary renderer (David, 2026-11-13).** Ordinary windows are flat: there is no reveal or inset anywhere in `threeBuildingMesh.ts` or `genericFacades.ts`. Depends on window units being separate from wall cells and placed on measured boxes (window library item). Three options, to be combined by distance:
+- **P2 Window depth in the ordinary renderer (David, 2026-11-13; taken over 2026-12-11 by "Depth and row colour for ordinary buildings" at the top of this file).** Ordinary windows are flat: there is no reveal or inset anywhere in `threeBuildingMesh.ts` or `genericFacades.ts`. Depends on window units being separate from wall cells and placed on measured boxes (window library item). Three options, to be combined by distance:
   1. Painted shadow in the unit art (dark strip under the head and down one jamb). Free at run time, static. Use beyond the near tier.
   2. Real inset geometry near the rider: recessed glass, four reveal faces, a sill; estimated 10–14 triangles a window, about a third more per house, within about 40 m only, with a fade at the hand-over. Recommended first: it works with the existing light and shadow map without special cases.
   3. Shader reveal (the glass drawn 10–15 cm back from the view direction). No triangles, some per-pixel cost, likely off on touch. Fallback if the near-chunk triangle budget objects to option 2.
