@@ -1,6 +1,7 @@
 // Lane retail-categories-20261128: regressions for David's retail ride notes (retailNotes.ts), each on its pand.
 //   node --import tsx --test src/canalRecall/retailNotes.test.ts
 import assert from 'node:assert/strict';
+import { BLOCK_RUN_ACCENT } from './groundFloor/synth.js';
 import { test } from 'node:test';
 import { frontBoardHex, retailNotesEnabled } from './retailNotes.js';
 import { TEMPLATE_LOOKS } from './retailTemplates.js';
@@ -36,6 +37,8 @@ test('e285e8bf: a template pand\'s other shop cells take the front\'s board colo
     assert.equal(on.accentHex, frontBoardHex({ chainFascia: rf.chain?.fascia, paint: rf.paint, hasLogo: !!rf.logo, lookFascia: TEMPLATE_LOOKS[rf.template].fascia }), word);
     assert.notEqual(on.accentHex, purple, word);
     assert.equal(off?.accentHex, purple, `${word}: off keeps the sign colour`);
-    assert.equal(JSON.stringify({ ...on, accentHex: purple }), JSON.stringify(off), `${word}: only the accent changes`);
+    // Note 228f57ec: the pand's own colour rides along for a block's long street runs (groundFloor/synth.ts runAccentHex).
+    assert.equal(on.blockAccentHex, BLOCK_RUN_ACCENT, word);
+    assert.equal(JSON.stringify({ ...on, accentHex: purple, blockAccentHex: undefined }), JSON.stringify(off), `${word}: only the accent changes`);
   }
 });
