@@ -10534,5 +10534,18 @@
    "triangles": 398,
    "cap": 400
   }
+ },
+ "prinsengracht-791-807": {
+  "sourceHash": "fe83144671a3301e",
+  "buildVersion": 2,
+  "bytes": 56692,
+  "triangles": 2602,
+  "lod2": {
+   "sourceHash": "fe83144671a3301e",
+   "buildVersion": 6,
+   "bytes": 13824,
+   "triangles": 400,
+   "cap": 400
+  }
  }
 }

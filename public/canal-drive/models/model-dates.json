@@ -12400,6 +12400,21 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "prinsengracht-791-807": {
+      "updatedAt": "2026-12-11T18:31:59.202Z",
+      "version": "fe83144671a3301e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-791-807.lod1": {
+      "updatedAt": "2026-12-11T18:32:37.721Z",
+      "version": "5674efd9dfbe12c6",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-791-807.lod2": {
+      "updatedAt": "2026-12-11T18:32:38.936Z",
+      "version": "f4fc3ad2d1366f9a",
+      "dateSource": "asset-update"
     }
   }
 }
