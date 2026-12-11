@@ -132,7 +132,13 @@ test('renderer: no record leaves the template front byte-identical', () => {
   const hash = (v: unknown) => { let h = 2166136261; const s = JSON.stringify(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
   // The golden was written from origin/main's retailFront.ts (base 92446e4c7; bestseller, bike and souvenir re-taken at the 2026-11-19 merge, where main moved them) for every template; the fillPanes
   // extraction and the inset mode must not move a byte of it.
-  for (const [t, h] of Object.entries(golden)) assert.equal(hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4)), h, t);
+  // Lane shop-interiors-20261211: the golden is the template path; the Storefronts 2.0 props (`?shop3dInteriors`,
+  // default on) are budgeted in retailGround.test.ts, so the golden is taken with them off.
+  const g = globalThis as { __canalRecallShop3dInteriors?: boolean };
+  g.__canalRecallShop3dInteriors = false;
+  try {
+    for (const [t, h] of Object.entries(golden)) assert.equal(hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4)), h, t);
+  } finally { delete g.__canalRecallShop3dInteriors; }
 });
 
 test('fix round: dark by default; a painted pui or fascia colour stands only on a confident read; neutral fill', async () => {

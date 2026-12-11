@@ -1,4 +1,4 @@
-// Lane shop-interiors-20261211 (`?shopKinds2=1`, SHOP_KINDS2=1; default off): finer shop kinds than the published
+// Lane shop-interiors-20261211 (default on since 2026-12-11; `?shopKinds2=0`, SHOP_KINDS2=0 turns it off): finer shop kinds than the published
 // template, carried in the shop-templates extract's `refine` map (pand id -> template name) so every row's template
 // index is unchanged and the flag off draws byte-identically.
 //
@@ -19,7 +19,7 @@ let cached: boolean | undefined;
 export function shopKinds2On(): boolean {
   const g = globalThis as { __canalRecallShopKinds2?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallShopKinds2 === 'boolean') return g.__canalRecallShopKinds2;
-  return (cached ??= /[?&]shopKinds2=1\b/.test(g.location?.search ?? '') || g.process?.env?.SHOP_KINDS2 === '1');
+  return (cached ??= !/[?&]shopKinds2=0\b/.test(g.location?.search ?? '') && g.process?.env?.SHOP_KINDS2 !== '0');
 }
 
 /** Appliance chains by brand:wikidata (OSM tags them shop=electronics; ids read off the 2026-11 Overpass answer). */

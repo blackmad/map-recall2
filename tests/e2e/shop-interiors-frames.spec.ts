@@ -7,7 +7,7 @@
  *   PW_PORT=4494 BUNDLES_DIR=<dir> SHOP_FRAMES_JOB=<out>/job.json SHOP_TEMPLATES_STAGED=<merged extract> \
  *     bash /tmp/canal-pw.sh npx playwright test tests/e2e/shop-interiors-frames.spec.ts --project=desktop --workers=1
  */
-import { test, type Page, type BrowserContext } from '@playwright/test';
+import { devices, test, type Page, type BrowserContext } from '@playwright/test';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { openRoute, settleWorld } from './helpers';
 
@@ -35,21 +35,31 @@ async function setPose(page: Page, pose: Pick<Pose, 'lngLat' | 'headingDeg' | 'f
 
 async function perf(page: Page): Promise<Record<string, unknown>> {
   return page.evaluate(async () => {
-    const times: number[] = [];
-    await new Promise<void>(done => { let last = performance.now(); const t0 = last; const f = (now: number) => { times.push(now - last); last = now; if (now - t0 < 3000) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });
+    // Per frame: the sum over every WebGLRenderer.render of the frame (the own engine renders in several passes), and the
+    // resident building geometry (ThreeBuildings stats: the shop fronts live in the building chunks).
+    const w = window as any, THREE = w.CanalRecallThree?.THREE, proto = THREE?.WebGLRenderer?.prototype, orig = proto?.render;
+    let calls = 0, tris = 0;
+    if (proto) proto.render = function (this: any, ...a: unknown[]) { const r = orig.apply(this, a); calls += this.info.render.calls; tris += this.info.render.triangles; return r; };
+    const times: number[] = [], fc: number[] = [], ft: number[] = [];
+    try {
+      await new Promise<void>(done => { let last = performance.now(); const t0 = last; const f = (now: number) => { times.push(now - last); last = now; fc.push(calls); ft.push(tris); calls = 0; tris = 0; if (now - t0 < 3000) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });
+    } finally { if (proto) proto.render = orig; }
+    const med = (v: number[]) => { const s = v.filter(x => x > 0).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
     times.sort((a, b) => a - b);
-    const r = (window as any).canalRecallGame?.vectorMap?.renderer?.info?.render;
-    return { frames: times.length, p50: +times[Math.floor(times.length / 2)].toFixed(1), p95: +times[Math.floor(times.length * 0.95)].toFixed(1), calls: r?.calls ?? null, triangles: r?.triangles ?? null };
+    const tb = w.canalRecallGame?.vectorMap?._threeBuildings?.stats?.();
+    return { frames: times.length, p50: +times[Math.floor(times.length / 2)].toFixed(1), p95: +times[Math.floor(times.length * 0.95)].toFixed(1), calls: med(fc), triangles: med(ft),
+      buildingVertices: tb?.vertices ?? null, buildingChunks: tb?.chunks ?? null, buildingGeometryMB: tb?.geometryMB != null ? +tb.geometryMB.toFixed(1) : null };
   });
 }
 
-test('shop interior frames', async ({ browser }) => {
+test('shop interior frames', async ({ browser }, info) => {
   test.skip(!JOB, 'set SHOP_FRAMES_JOB (scripts/shop-interiors/frames.ts prep)');
   const job = JSON.parse(readFileSync(JOB!, 'utf8'));
   test.setTimeout(300_000 + job.poses.length * 180_000);
   const out = job.out as string, results: Record<string, unknown> = {};
   for (const variant of Object.keys(job.variants)) {
-    const ctx = await browser.newContext({ viewport: { width: job.width, height: job.height }, deviceScaleFactor: job.dpr });
+    // On the iphone project the page is the phone's (iPhone 13 viewport, dpr 3, touch), for the interiors' phone cost.
+    const ctx = await browser.newContext(info.project.name === 'iphone' ? { ...devices['iPhone 13'] } : { viewport: { width: job.width, height: job.height }, deviceScaleFactor: job.dpr });
     await routeData(ctx);
     const page = await ctx.newPage();
     try {
@@ -65,10 +75,10 @@ test('shop interior frames', async ({ browser }) => {
         await setPose(page, pose); await page.waitForTimeout(1500); await setPose(page, pose);
         const settle = await settleWorld(page, `${pose.key} ${variant}`, 60_000);
         await setPose(page, pose); await page.waitForTimeout(1200);
-        await page.screenshot({ path: `${out}/${pose.key}-${variant}.png` });
+        await page.screenshot({ path: `${out}/${pose.key}-${variant}${info.project.name === 'iphone' ? '-iphone' : ''}.png` });
         results[`${pose.key}-${variant}`] = { settle, perf: await perf(page) };
       }
     } finally { await ctx.close(); }
   }
-  writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 1));
+  writeFileSync(`${out}/results${info.project.name === 'iphone' ? '-iphone' : ''}.json`, JSON.stringify(results, null, 1));
 });

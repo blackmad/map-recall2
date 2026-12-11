@@ -514,6 +514,23 @@ export function chainFrontTris(chain: NonNullable<MeshBuilding['chain']>, candid
  * Round 2: a traced door (lane 1's row-front ground boxes, specRecipe.groundBoxes) inside the front is drawn set back,
  * and `cut` is the wall rectangle the mesher removes for its recess. Round 3: an untraced front's door is recessed too.
  */
+/** Lane shop-interiors-20261211: the pieces of a stepped run under the bay [c0, c1], each clipped to it, when they cover
+ *  it without a gap and none is set back more than ROOM_STEP_MAX_M; otherwise null (the bay keeps its goods). */
+export const ROOM_STEP_MAX_M = 0.3;
+export function roomPieces<P extends { t0: number; t1: number; backM: number }>(parts: readonly P[], c0: number, c1: number): Array<[P, number, number]> | null {
+  const out: Array<[P, number, number]> = [];
+  let at = c0;
+  for (const q of [...parts].sort((x, y) => x.t0 - y.t0)) {
+    if (q.t1 <= at + 1e-6 || q.t0 >= c1 - 1e-6) continue;
+    if (q.t0 > at + 0.05 || q.backM >= ROOM_STEP_MAX_M) return null;
+    const a = Math.max(at, q.t0), z = Math.min(c1, q.t1);
+    if (z - a > 0.05) out.push([q, a, z]);
+    at = z;
+    if (at >= c1 - 1e-6) break;
+  }
+  return at >= c1 - 0.05 && out.length ? out : null;
+}
+
 function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number): { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> } {
   const kx = mPerDegLng(origin.lat), px = (front.at[0] - origin.lng) * kx, py = (front.at[1] - origin.lat) * M_PER_DEG_LAT;
   let best: Edge | null = null, bestD = Infinity;
@@ -634,9 +651,15 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   if ((shopInteriorsOn() && roomTemplate(front.template) || shop3dInteriorsOn()) && !input.host) {
     retailWindowBays(input, s0, s1).forEach(([c0, c1], bay) => {
       const p = c1 - c0 >= 0.6 ? run.parts.find(q => q.t0 <= c0 + 1e-6 && q.t1 >= c1 - 1e-6 && q.backM < 0.01) : undefined;
-      if (!p) return;
+      // Lane shop-interiors-20261211 (`?shop3dInteriors`, Coolblue Bilderdijkstraat, note 8318be3f): a bay over a stepped
+      // wall (pieces set back a few cm, as 3DBAG traces a pui) is cut piece by piece, each within ROOM_STEP_MAX_M of the
+      // front line, so the room shows through the whole glass. A bay on one flush piece is cut as before.
+      const pieces = !p && c1 - c0 >= 0.6 && shop3dInteriorsOn() ? roomPieces(run.parts, c0, c1) : null;
+      if (!p && !pieces) return;
       rooms.push(bay);
-      roomCuts.push({ e: p.e, cut: { a0: (c0 - p.t0) / p.e.len, a1: (c1 - p.t0) / p.e.len, z0: base + RETAIL_FRONT.riserM, z1: doorHead(base, groundM), other: `${b.id}:retail-room${bay}` } });
+      const z0 = base + RETAIL_FRONT.riserM, z1 = doorHead(base, groundM);
+      if (p) roomCuts.push({ e: p.e, cut: { a0: (c0 - p.t0) / p.e.len, a1: (c1 - p.t0) / p.e.len, z0, z1, other: `${b.id}:retail-room${bay}` } });
+      else pieces!.forEach(([q, a, z], k) => roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0, z1, other: `${b.id}:retail-room${bay}${k ? `-${k}` : ''}` } }));
     });
   }
   const placed = rooms.length ? { ...placed0, rooms } : placed0;
