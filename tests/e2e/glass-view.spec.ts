@@ -31,7 +31,7 @@ const along = (p: Pose, m: number): [number, number] => {
   const b = p.headingDeg * Math.PI / 180;
   return [p.at[0] + Math.sin(b) * m / (111_320 * Math.cos(p.at[1] * Math.PI / 180)), p.at[1] + Math.cos(b) * m / 111_320];
 };
-const WALK: Pose[] = [0, 8, 16, 24, 32].map(m => ({ name: `walk-${String(m).padStart(2, '0')}m`, at: along(DEPTH[0], m), headingDeg: DEPTH[0].headingDeg }));
+const WALK: Pose[] = [0, 3, 6, 12, 24].map(m => ({ name: `walk-${String(m).padStart(2, '0')}m`, at: along(DEPTH[0], m), headingDeg: DEPTH[0].headingDeg }));
 const CONFIGS = { off: '', on: '&glassView=1', debug: '&glassDebug=1' } as const;
 type Config = keyof typeof CONFIGS;
 
