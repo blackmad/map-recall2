@@ -40,3 +40,17 @@ export const CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'zeeburg-curve', center: [4.931068, 52.374300], zoom: 17.5, bearing: 90, pitch: null, band: { x0: 0, y0: 0.3, x1: 1, y1: 1 } },
   { name: 'oostertoegang', center: [4.903754, 52.376897], zoom: 17.5, bearing: 240, pitch: null, band: { x0: 0, y0: 0.3, x1: 1, y1: 1 } },
 ];
+
+/**
+ * The street-depth poses (lane depth-poses, 2026-12-11) as chase-style camera fields, for the crisp specs' CRISP_EXTRA:
+ * the first-person camera's centre, zoom, bearing and pitch for a rider at 52.36180, 4.86645 heading 254 deg
+ * (brederode-25-wsw) and 52.36133, 4.86456 heading 249 deg (brederode-67-wsw), 1440 x 900 CSS, engine/fpsCamera.ts
+ * fpsPose (eye 1.8 m, 65 deg lens, 5 deg look-down). Literals, not computed, so the .mts strip scripts that import this
+ * file under plain node keep working; scripts/perf/framePoses.ts DEPTH_POSE_DEFS is the source and
+ * scripts/look/streetDepthMetrics.test.ts checks the two agree. Kept out of CRISP_SPOTS so the default crisp run and its
+ * gates are unchanged; tests/e2e/street-depth.spec.ts drives the real first-person camera.
+ */
+export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
+  { name: 'brederode-25-wsw', center: [4.866159075525629, 52.3617490568729], zoom: 20.639058533958703, bearing: 254, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'brederode-67-wsw', center: [4.86427745622761, 52.3612637666553], zoom: 20.639073880058497, bearing: 249, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+];
