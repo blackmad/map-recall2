@@ -22,6 +22,9 @@ export type WallLayout = {
   storeyM: number;
   /** Bay indices that carry a front door, ascending. */
   doorBays: number[];
+  /** `?extrasGrid=1` (edgeLayout `runGrid`): where bay 0 begins on this edge (m, <= 0): the run's own grid, the one the
+   *  wall's cells are painted on. Absent: 0, the edge's own whole-bay grid. */
+  gridStartM?: number;
   /** House rows: the door bay drawn mirrored, its door where the read door is (Herengracht 144: a one-bay front's read
    *  door on the right drew on the preset's left). Absent: the preset's door axis, as before. */
   doorMirror?: true;
@@ -137,7 +140,16 @@ export function edgeGroundPieces(run: RunLayout, edge: number, edgeLenM: number)
 }
 
 /** An edge's own whole-bay layout inside a run (for the facade extras, which work per wall). */
-export function edgeLayout(run: RunLayout, edge: number, edgeLenM: number): WallLayout {
+export function edgeLayout(run: RunLayout, edge: number, edgeLenM: number, runGrid = false): WallLayout {
+  // `?extrasGrid=1` (feedback 31ab9a46, Bilderdijkstraat): the wall's cells are painted on the run's grid (one bay width
+  // from the run's start), so an edge's extras keep that grid: the run's bays whose centre lies on this edge, bay 0 at
+  // gridStartM. The edge's own regridded bays drew the iron balconies up to half a bay off their windows on every edge
+  // after the first of a run (a facade split by an OSM vertex).
+  if (runGrid) {
+    const bw = run.bayWidthM, s = run.edgeStartM[edge];
+    const i0 = Math.max(0, Math.ceil(s / bw - 0.5 - 1e-9)), i1 = Math.min(run.bays - 1, Math.ceil((s + edgeLenM) / bw - 0.5 - 1e-9) - 1);
+    if (i1 >= i0) return { bays: i1 - i0 + 1, bayWidthM: bw, gridStartM: i0 * bw - s, groundM: run.groundM, storeys: run.storeys, storeyM: run.storeyM, doorBays: run.doorBays.filter(b => b >= i0 && b <= i1).map(b => b - i0), ...(run.doorMirror ? { doorMirror: true as const } : {}) };
+  }
   const bays = Math.max(1, Math.round(edgeLenM / run.bayWidthM)), bayWidthM = edgeLenM / bays, s = run.edgeStartM[edge];
   const doorBays = run.doorBays.map(b => (b + 0.5) * run.bayWidthM - s).filter(c => c > 0 && c < edgeLenM).map(c => Math.min(bays - 1, Math.floor(c / bayWidthM)));
   return { bays, bayWidthM, groundM: run.groundM, storeys: run.storeys, storeyM: run.storeyM, doorBays: [...new Set(doorBays)], ...(run.doorMirror ? { doorMirror: true as const } : {}) };
