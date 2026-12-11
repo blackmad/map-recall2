@@ -283,7 +283,7 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'jumbo') return { wall: 0xf2eee4, wainscot: 0x262628, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6dc, intensity: 2.9, frame: 0x222224, blade: { hex: 0xf4c818, glyph: 'jumbo' } };
   if (arch === 'dirk') return { wall: 0xf4f0e8, wainscot: 0xd62026, floor: 0xc8c2b8, floorStyle: 'tile', light: 0xfff4de, intensity: 2.9, frame: 0x26282c, blade: { hex: 0xd62026, glyph: 'dirk' } };
   if (arch === 'gallgall') return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };
-  if (arch === 'febo') return { wall: 0xf4ece0, wainscot: 0xd8bc90, floor: 0xc8b490, floorStyle: 'tile', light: 0xffe4a8, intensity: 3.1, frame: 0x1c1c1e, blade: { hex: 0xd62026, glyph: 'febo' } };
+  if (arch === 'febo') return { wall: 0xf4ece0, wainscot: 0xd8bc90, floor: 0xc8b490, floorStyle: 'tile', light: 0xffe4a8, intensity: 3.1, frame: 0x1c1c1e, blade: { hex: 0xf2f2f2, glyph: 'febo' } };
   // Batch 2 photo-calibrated Amsterdam chains:
   if (arch === 'zeeman') return { wall: 0xf6f4ee, wainscot: 0x164ca8, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xfff8e4, intensity: 3.0, frame: 0xf0c218, blade: { hex: 0xf0c218, glyph: 'zeeman' } };
   if (arch === 'vomar') return { wall: 0xf4eee6, wainscot: 0xe84828, floor: 0xc8c0b6, floorStyle: 'tile', light: 0xfff4dc, intensity: 3.0, frame: 0xe84828, blade: { hex: 0xe84828, glyph: 'vomar' } };

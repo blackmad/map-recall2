@@ -146,7 +146,7 @@ for (const c of counted) {
     const l = await readLogo(path.join('data/retail-ground/chain-logos', `${key}.png`));
     logos.push({ key, buf: l.buf, w: l.w, h: l.h, board: TEMPLATE_LOOKS[template as RetailTemplate].fascia });
   }
-  for (const [key, board] of [['febo', '#f6d300'], ['stach', '#f3efe6'], ['sla', '#ffffff']] as const) {
+  for (const [key, board] of [['febo', '#ffffff'], ['stach', '#f3efe6'], ['sla', '#ffffff']] as const) {
     const f = path.join('data/retail-ground/chain-logos', `${key}.png`);
     if (fs.existsSync(f) && prov[key] && !overrides[key]?.noLogo) { const l = await readLogo(f); logos.push({ key, buf: l.buf, w: l.w, h: l.h, board }); }
   }
