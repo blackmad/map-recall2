@@ -142,8 +142,8 @@ export function camViewRequested(search: string, stored: string | null): CamView
 /** The next view on V: chase → close → fps → chase. */
 export function nextCamView(v: CamView): CamView { return CAM_VIEWS[(CAM_VIEWS.indexOf(v) + 1) % CAM_VIEWS.length]; }
 /** Close chase: the chase camera's base pitch (degrees; chase is 60) and extra zoom (log2: +1 halves the distance). */
-export const CLOSE_CHASE_PITCH_DEG = 70;
-export const CLOSE_CHASE_ZOOM_EXTRA = 1.3;
+export const CLOSE_CHASE_PITCH_DEG = 74;
+export const CLOSE_CHASE_ZOOM_EXTRA = 1.6;
 
 /** A finite number in [lo, hi] from a query value, else null. */
 function boundedParam(v: string | null, lo: number, hi: number): number | null {
