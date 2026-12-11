@@ -128,7 +128,18 @@ export function wallAreaAt(lng: number, lat: number, t: WallFamilyTable = T): Wa
   return i === undefined ? 'other' : WALL_AREAS[i];
 }
 const hash = (s: string, salt: string) => { let h = 2166136261; for (const c of salt + s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 2 ** 32; };
-export type FamilyDraw = { hex: string; family: WallFamily; painted: boolean; source: 'measured' | 'family' };
+/**
+ * The run path's hash (`?wallRuns=1` only; the old draw keeps `hash`, byte-identical): FNV-1a with murmur3's fmix32 on
+ * the state. Without the finaliser, seeds that differ only in their last characters land close together (the 13
+ * Brederodestraat segment seeds `du:ring:15751`...`15765` all fell in 0.84-0.95 of the family draw).
+ */
+export function mixedHash01(s: string, salt: string): number {
+  let h = 2166136261;
+  for (const c of salt + s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+  return (h >>> 0) / 2 ** 32;
+}
+export type FamilyDraw = { hex: string; family: WallFamily; painted: boolean; source: 'measured' | 'family' | 'run-measured' | 'run-family' };
 /** The stratum's family shares: the area's, else the period's pooled ones. */
 export function stratumShares(area: WallArea, period: WallPeriod, t: WallFamilyTable = T): Partial<Record<WallFamily, number>> | null {
   return t.strata[`${area}|${period}`] ?? t.strata[`*|${period}`] ?? null;
@@ -150,10 +161,135 @@ export function measuredPandWall(id: string, t: WallFamilyTable = T): FamilyDraw
   const row = t.pands[id.replace(/^NL\.IMBAG\.Pand\./, '')];
   return row ? { hex: row[0], family: row[1], painted: PAINTED_FAMILIES.has(row[1]), source: 'measured' } : null;
 }
-/** The v4 wall for an unmeasured-by-spec pre-1945 pand: its own reading, else the family draw; null when off. */
-export function wallFamilyFor(seed: string, pandId: string | null, year: number | null, archetype: string, at: readonly [number, number] | undefined): FamilyDraw | null {
+/**
+ * The families an unmeasured run (or lone pand) may draw under `?wallRuns=1`: brick only. Paint and render need a
+ * measurement: a light-paint, dark-paint or grey-render front appears only on a pand with its own reading, an exception
+ * inside its run. One named set so the integrator can widen it (a sibling lane audits the survey's grey-render share).
+ */
+export const RUN_DRAW_FAMILIES: readonly WallFamily[] = ['red-brick', 'brown-brick', 'dark-brick', 'buff-brick'];
+/**
+ * The run draw (`?wallRuns=1`): the stratum's shares restricted to RUN_DRAW_FAMILIES and renormalised, the family and the
+ * swatch picked by the mixed hash of the run seed, so every member of a run draws one wall.
+ */
+export function runFamilyDraw(seed: string, year: number | null, archetype: string, at: readonly [number, number], t: WallFamilyTable = T, families: readonly WallFamily[] = RUN_DRAW_FAMILIES): FamilyDraw | null {
+  const all = stratumShares(wallAreaAt(at[0], at[1], t), wallPeriodOf(year, archetype), t);
+  if (!all) return null;
+  const allowed = families.filter(f => (all[f] ?? 0) > 0 && t.swatches[f]?.length);
+  const total = allowed.reduce((s, f) => s + (all[f] ?? 0), 0);
+  if (!allowed.length || !(total > 0)) return null;
+  const u = mixedHash01(seed, 'family:') * total;
+  let acc = 0, family = allowed[allowed.length - 1];
+  for (const f of allowed) { acc += all[f] ?? 0; if (u < acc) { family = f; break; } }
+  const list = t.swatches[family]!;
+  return { hex: list[Math.floor(mixedHash01(seed, 'swatch:') * list.length)], family, painted: PAINTED_FAMILIES.has(family), source: 'run-family' };
+}
+/**
+ * Measured paint or render is not trusted on one house (integrator, 2026-12-11, on the wall audit's 26 house fronts:
+ * "grey render" right 7 of 13, "dark paint" 1 of 4, "light paint" 0 of 4; the misses were shaded or overcast brick and
+ * bright trim). A run is painted or rendered only when at least RUN_PAINT_MIN_MEMBERS of its measured members read
+ * painted or rendered and they are at least RUN_PAINT_MIN_SHARE of its measured members. A judgement on a small sample:
+ * the two thresholds are named so they can be moved.
+ */
+export const RUN_PAINT_MIN_MEMBERS = 2;
+export const RUN_PAINT_MIN_SHARE = 0.5;
+/**
+ * A lone painted or rendered reading inside a run (one that does not carry the run) takes the run's brick. True would let
+ * it keep its own reading again (for when a shade/exposure guard on the readings exists).
+ */
+export const TRUST_LONE_PAINT_IN_RUN = false;
+
+const medianLabHex = (hexes: readonly string[]) => {
+  const labs = hexes.map(h => rgbToLab(rgbOf(h)));
+  const med = (k: number) => { const v = labs.map(l => l[k]).sort((x, y) => x - y), n = v.length; return n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2; };
+  return hexOf(labToRgb([med(0), med(1), med(2)]));
+};
+export type RunEvidence = {
+  /** The run's measured wall, encoded for the tiles' `runWalls` (`#rrggbb:<index into WALL_FAMILIES>`), or null. */
+  value: string | null;
+  /** Measured members with a reading, of them painted or rendered. */
+  measured: number; painted: number;
+  /** Painted or rendered readings the run carries (they make it a painted run), and those it overrides with its brick. */
+  paintKept: number; paintOverridden: number;
+};
+/**
+ * A run's measured wall from its members' own readings (`pands`), offline (build-wall-rows.ts stamps `runWalls`):
+ *  - painted run: >= RUN_PAINT_MIN_MEMBERS painted/rendered readings that are >= RUN_PAINT_MIN_SHARE of the measured
+ *    members: the commonest painted family among them, the per-channel Lab median of that family's readings;
+ *  - else the Lab median of the brick readings (painted ones overridden);
+ *  - else no value (the run draws among the brick families; a lone painted reading is overridden all the same).
+ */
+export function runEvidence(pandIds: readonly string[], t: WallFamilyTable = T, minMembers = RUN_PAINT_MIN_MEMBERS, minShare = RUN_PAINT_MIN_SHARE): RunEvidence {
+  const rows = pandIds.map(id => t.pands[id.replace(/^NL\.IMBAG\.Pand\./, '')]).filter((r): r is [string, WallFamily] => !!r);
+  const painted = rows.filter(r => PAINTED_FAMILIES.has(r[1])), brick = rows.filter(r => !PAINTED_FAMILIES.has(r[1]));
+  const base = { measured: rows.length, painted: painted.length };
+  if (painted.length >= minMembers && painted.length >= minShare * rows.length) {
+    const tally = new Map<WallFamily, number>();
+    for (const r of painted) tally.set(r[1], (tally.get(r[1]) ?? 0) + 1);
+    const family = [...tally].sort((x, y) => y[1] - x[1] || WALL_FAMILIES.indexOf(x[0]) - WALL_FAMILIES.indexOf(y[0]))[0][0];
+    const hex = medianLabHex(painted.filter(r => r[1] === family).map(r => r[0]));
+    return { ...base, value: `${hex}:${WALL_FAMILIES.indexOf(family)}`, paintKept: painted.length, paintOverridden: 0 };
+  }
+  if (brick.length) {
+    const hex = medianLabHex(brick.map(r => r[0]));
+    return { ...base, value: `${hex}:${WALL_FAMILIES.indexOf(wallFamilyOf(rgbOf(hex)))}`, paintKept: 0, paintOverridden: painted.length };
+  }
+  return { ...base, value: null, paintKept: 0, paintOverridden: painted.length };
+}
+/** The median measured brick of a run (runEvidence's brick branch alone), or null. */
+export function runMedianBrick(pandIds: readonly string[], t: WallFamilyTable = T): string | null {
+  const brick = pandIds.map(id => t.pands[id.replace(/^NL\.IMBAG\.Pand\./, '')]).filter(r => r && !PAINTED_FAMILIES.has(r[1])).map(r => r[0]);
+  return brick.length ? medianLabHex(brick) : null;
+}
+/** A run's measured wall (`runWalls` value: `#rrggbb` or `#rrggbb:<family index>`), as a draw; null when malformed. */
+export function runMeasuredWall(value: string): FamilyDraw | null {
+  const m = /^(#[0-9a-f]{6})(?::(\d))?$/i.exec(value);
+  if (!m) return null;
+  const family = m[2] !== undefined && WALL_FAMILIES[Number(m[2])] ? WALL_FAMILIES[Number(m[2])] : wallFamilyOf(rgbOf(m[1]));
+  return { hex: m[1].toLowerCase(), family, painted: PAINTED_FAMILIES.has(family), source: 'run-measured' };
+}
+
+// --- the run flag (`?wallRuns=1`; default off in lane wall-runs-20261211) --------------------------------------------
+/** `?wallRuns=1` (globalThis.__canalRecallWallRuns, or WALL_RUNS=1 in Node): one wall per run (wallRows.ts). Default off. */
+export function wallRunsEnabled(search?: string | null, env?: string | null): boolean {
+  const g = globalThis as { __canalRecallWallRuns?: boolean };
+  if (search === undefined && typeof g.__canalRecallWallRuns === 'boolean') return g.__canalRecallWallRuns;
+  let q: string | null = null;
+  try { q = search ? new URLSearchParams(search).get('wallRuns') : null; } catch { /* malformed */ }
+  return (q ?? env ?? '0') === '1';
+}
+let runsCached: boolean | undefined;
+export function wallRunsOn(): boolean {
+  if (runsCached !== undefined) return runsCached;
+  const g = globalThis as { __canalRecallWallRuns?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallWallRuns === 'boolean') return (runsCached = g.__canalRecallWallRuns);
+  return (runsCached = wallRunsEnabled(g.location?.search ?? null, g.process?.env?.WALL_RUNS ?? null));
+}
+/** Tests and reports: force the run flag (undefined: read it again). */
+export const resetWallRunsFlag = (v?: boolean) => { runsCached = v; };
+
+/**
+ * The v4 wall for an unmeasured-by-spec pre-1945 pand: its own reading, else the family draw; null when off.
+ * `?wallRuns=1`, a pand in a run (`run`, its run seed; `runValue`, the run's measured wall from the tiles' `runWalls`):
+ * the run's measured wall for every member (a painted run only by runEvidence's rule); else, with no value, a member's
+ * own brick reading (tiles without `runWalls`) or, with TRUST_LONE_PAINT_IN_RUN, its own painted one; else the run draw
+ * (brick families, mixed hash) on the run seed. A pand in no run: exactly as with the flag off.
+ */
+export function wallFamilyFor(seed: string, pandId: string | null, year: number | null, archetype: string, at: readonly [number, number] | undefined, run?: string | null, runValue?: string | null): FamilyDraw | null {
   if (!at || !wallPaletteV4On() || !(archetype === 'canal' || archetype === 'c19' || archetype === 'school')) return null;
-  return (pandId ? measuredPandWall(pandId) : null) ?? familyDraw(seed, year, archetype, at);
+  const own = pandId ? measuredPandWall(pandId) : null;
+  if (!run || !wallRunsOn()) return own ?? familyDraw(seed, year, archetype, at);
+  const measured = runValue ? runMeasuredWall(runValue) : null;
+  if (measured) return measured;
+  if (own && (!own.painted || TRUST_LONE_PAINT_IN_RUN)) return own;
+  return runFamilyDraw(run, year, archetype, at);
+}
+/**
+ * The per-house wall tone factor the mesher and the facade record multiply the wall by. Today (and for a pand in no run):
+ * 0.9-1.1 per house. Inside a run (`?wallRuns=1`, MeshBuilding.wallRun set): 0.97-1.03 per house on the run's own
+ * 0.94-1.06, so a run reads as one brick with a little life. `houseU`, `runU` in [0, 1).
+ */
+export function wallToneJitter(houseU: number, runU: number | null | undefined): number {
+  return runU === null || runU === undefined ? 0.9 + houseU * 0.2 : (0.97 + houseU * 0.06) * (0.94 + runU * 0.12);
 }
 /** Lab helper for reports. */
 export const labOf = (hex: string) => { const [L, a, b] = rgbToLab(rgbOf(hex)); return { L, C: Math.hypot(a, b), h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360 }; };

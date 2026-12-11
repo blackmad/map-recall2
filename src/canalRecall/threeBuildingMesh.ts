@@ -64,6 +64,7 @@ import { wordRuns } from './blockLetters.js';
 import { signatureQuads, signatureWall } from './shopSignature.js';
 import earcut from 'earcut';
 import { THIN_CLASS, thinCm } from './look/thinFade.js';
+import { wallToneJitter } from './look/wallFamilies.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri } from './facadeExtraCore.js';
 import { industrialTris, type IndustrialMeshSpec } from './industrial/industrialKit.js';
@@ -171,6 +172,9 @@ export type MeshBuilding = {
   /** Design units (`?designUnits=1`): the segment seed every per-building dice here hashes on instead of `id`, and the
    *  member's slice of the segment frontage (m from its left end), on which its street run's bays are laid out. */
   seed?: string;
+  /** Runs (`?wallRuns=1`, look/wallFamilies.ts): the pand's run seed. Set only with the flag on; the wall tone then varies
+   *  ±3 % per house on the run's own ±6 % (wallToneJitter). Absent: ±10 % per house, as before. */
+  wallRun?: string;
   designSlice?: { fromM: number; toM: number; moduleM: number };
   /** Design units: this member's window columns (era prior or read); the mesher fits them like a stated count. */
   designBays?: number;
@@ -937,7 +941,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // No two neighbours share a rhythm: bay width, storey and ground-floor height vary per building.
     // Inside a design-unit segment the rhythm is the segment's, chosen once (b.seed).
     const scale = b.layoutScale ?? { bay: 0.88 + hash01(`${sid}:bay`) * 0.3, storey: (b.storeyScale ?? 1) * (0.93 + hash01(`${sid}:storey`) * 0.16), ground: 0.92 + hash01(`${sid}:ground`) * 0.2 };
-    const jitter = 0.9 + hash01(`${sid}:tone`) * 0.2;
+    const jitter = wallToneJitter(hash01(`${sid}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null);
     let walls = 0;
     const extraSink = mode === 'extras' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;
     const wallExtraContexts: ExtraContext[] = [];
@@ -1445,7 +1449,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       // without it the gable shows the sky (Marnixstraat 124-138, S6c). S7's crown instances draw the attic lights.
       roof = roof.filter(t => !corniceTris.has(t) && (t.part !== 'trim' && t.part !== 'decal' || (t.part === 'decal' && Math.hypot(t.n[0], t.n[1]) > 0.5) || surveyedRoofTris.has(t) || flatSurfaceTris.has(t)));
       sign.length = 0; extraTris = 0;
-      recInput = { id: b.id, style: b.style, wallHex: b.wallHex, ...(b.specRecipe?.wallHex ? { wallLifted: true } : {}), ...(b.accentHex ? { accentHex: b.accentHex } : {}),
+      recInput = { id: b.id, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), ...(b.specRecipe?.wallHex ? { wallLifted: true } : {}), ...(b.accentHex ? { accentHex: b.accentHex } : {}),
         ...(b.groundHex ? { groundHex: b.groundHex } : {}), ...(b.shop || b.shopfront ? { shop: true } : {}), ...(b.roof?.roofHex ?? b.lid?.hex ? { roofHex: b.roof?.roofHex ?? b.lid?.hex } : {}),
         ...(b.lid ? { lid: true } : {}), heightM: buildingTop, minHeightM: base, ...(b.specRecipe?.look ? { look: b.specRecipe.look } : {}),
         ...(recFrontM > 0 ? { frontLengthM: recFrontM } : {}), ...(recGeneric ? { generic: recGeneric } : {}), ...recordWallMaterial(b), ...(options.specFor?.(b.id) ? { spec: options.specFor(b.id) } : {}) };
@@ -1583,7 +1587,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if (roof.length) {
       const [wr, wg, wb] = parseHex(b.wallHex), [rr, rg, rb] = parseHex(b.roof?.roofHex ?? b.wallHex);
-      const jitter = 0.9 + hash01(`${b.id}:tone`) * 0.2, white: [number, number, number] = [255, 255, 255];
+      const jitter = wallToneJitter(hash01(`${b.id}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null), white: [number, number, number] = [255, 255, 255];
       const defaultWallTint = [wr*jitter,wg*jitter,wb*jitter];
       for (const t of roof) {
         addKind(`roof-${t.part}`, 1);

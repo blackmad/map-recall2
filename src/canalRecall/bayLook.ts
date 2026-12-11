@@ -337,6 +337,10 @@ export function bayStyleForTraits(id: string, archetype: Archetype, traits: Prof
  * over a recipe or the modern vocabularies; absent (or no trait stated) = every pick as before.
  */
 /**
+ * `run` (`?wallRuns=1`, look/wallFamilies.ts): the pand's run seed (party-wall row or Ordekaart segment, the facts tiles'
+ * `rows`) and the run's measured brick, if any: the family draw takes the run's, not the pand's. Absent: as before.
+ */
+/**
  * `at` (lng, lat): where the building stands, for the measured wall pool (look/measuredWallPool.ts, lane W1, `?wallPool=0`):
  * photo look, no recipe or modern vocabulary, a pre-1945 archetype with enough measured neighbours: their wall replaces
  * the profile's and the period palette's swatch (and outranks a material prior as a profile wall does). Absent = as before.
@@ -347,7 +351,7 @@ export function postwarStyleIndex(s: PostwarStyle): number {
   return s === 'tall' && BAY_STYLES.modern.length <= 9 ? 1 : index;
 }
 
-export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null) {
+export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null, run?: { seed: string; hex?: string | null } | null) {
   const buurt = !recipe && look === 'photo' && profile ? profile : null;
   const archetype: Archetype = recipe?.facadeAssembly === 'stacked-iron-balcony' ? 'c19' : recipe ? (recipe.family === 'masonry' ? (recipe.period === 'c19' || recipe.period === 'school' ? recipe.period : 'canal') : 'modern')
     : year === null && buurt?.dominantEra && heightM < 28 ? buurt.dominantEra : archetypeFor(id, year, heightM);
@@ -381,7 +385,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // Wall families v4 (look/wallFamilies.ts, lane wall-colour-20261130; `?palette=v3` is the chain below): the pand's own
   // measured panorama wall, else a family drawn with its area x period's measured shares. It replaces the pool's grey
   // reads, the buurt profile's swatch and the period palette for an unmeasured pre-1945 pand.
-  const family = look === 'photo' && !recipe && !vocab && !contemporary && !postwar ? wallFamilyFor(id, pandId ?? null, year, archetype, at) : null;
+  const family = look === 'photo' && !recipe && !vocab && !contemporary && !postwar ? wallFamilyFor(id, pandId ?? null, year, archetype, at, run?.seed, run?.hex) : null;
   const draw = family ? { hex: family.hex, painted: family.painted } : at && look === 'photo' && !recipe && !vocab && !contemporary && !postwar ? (measuredPoolDraw(at[0], at[1], archetype, h >>> 7) ?? (realLookOn('walls') ? measuredPoolDrawWide(at[0], at[1], archetype, h >>> 7) : null)) : null;
   // Lane WC (`?wallFinish=1`): a spec'd render, painted or stone front (spec.painted) takes the same smooth cells.
   const ownStyle = () => postwar ? postwarStyle(postwar) : contemporary ? contemporary.styleIndex : vocab ? vocab.styleIndex : keepLadder ? ladderStyle : ladder ? nearestStyle(archetype, traits!, ladderStyle, spec!.bays) : traits && (traits.pale !== null || traits.dark !== null || traits.arch !== null || traits.tall !== null) ? bayStyleForTraits(id, archetype, traits, stated ? spec!.bays : undefined) : bayStyleForRecipe(id, archetype, recipe);
