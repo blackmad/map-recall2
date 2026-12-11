@@ -2,9 +2,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
-import { GROUND_TRIALS, groundTrialFlags, groundTrialOptions } from './groundFixes.js';
+import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { BELT_RING_LNGLAT, insideBelt } from './bridgeBelt.js';
 import { measuredKind, registerHint } from './bridgeKit.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { GroundField } from './heightField.js';
+import { GroundSurface, type DeckSurface } from './surface.js';
+import type { DeckProfile } from '../elevation/bridgeDeck.js';
+import { GroundStore } from './groundStore.js';
+import { RoadIndex } from './roadSurfaces.js';
+import { CLIFF_PAIRS_MIN, deckCliffs, surveyDrape } from './deckCliffs.js';
 
 const KX = 111320 * Math.cos(52.37 * Math.PI / 180), KY = 110540;
 const at = (lng: number, lat: number): [number, number] => [(lng - 4.9) * KX, (lat - 52.37) * KY];
@@ -22,17 +31,26 @@ test('3802ecd9 Brederodestraat: muted klinkers keep the mean, lose the hue casts
   for (const t of muted) assert.ok(Math.max(...t) - Math.min(...t) <= 0.02, `${t}`);
   const spread = (ts: readonly (readonly number[])[]) => Math.max(...ts.map(t => t[1])) - Math.min(...ts.map(t => t[1]));
   assert.ok(spread(muted) < spread(KLINKER_TONES) / 2);
+  // Default muted (integrator 2026-12-11); ?klinkerTone=mixed or =0 draws the old mix.
+  assert.equal(klinkerToneFlag(''), 'muted');
   assert.equal(klinkerToneFlag('?klinkerTone=muted'), 'muted');
-  assert.equal(klinkerToneFlag(''), 'mixed');
+  assert.equal(klinkerToneFlag('?klinkerTone=mixed'), 'mixed');
+  assert.equal(klinkerToneFlag('?klinkerTone=0'), 'mixed');
 });
 
-test('ground trials are opt-in: none on by default, ?name=1 turns one on, the options stay absent when off', () => {
+test('street trials: benchClear, beltArches, kerbEnds and kerbGutter default on (=0 turns each off), deckBisect opt-in; options carry only what moved', () => {
+  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'kerbEnds', 'kerbGutter']);
+  assert.equal(trialOn(undefined, 'deckBisect'), false);
   assert.deepEqual(groundTrialFlags(''), {});
   assert.deepEqual(groundTrialOptions(groundTrialFlags('')), {});
   for (const t of GROUND_TRIALS) {
-    assert.deepEqual(groundTrialFlags(`?x=1&${t}=1`), { [t]: true });
-    assert.deepEqual(groundTrialOptions(groundTrialFlags(`?${t}=on`)), { trials: { [t]: true } });
-    assert.deepEqual(groundTrialFlags(`?${t}=0`), {});
+    const def = TRIAL_DEFAULTS_ON.has(t);
+    assert.equal(trialOn(undefined, t), def, `${t} default`);
+    // Asking for the default changes nothing; asking for the other state is carried to the cell.
+    assert.deepEqual(groundTrialFlags(`?x=1&${t}=${def ? 1 : 0}`), {});
+    assert.deepEqual(groundTrialFlags(`?x=1&${t}=${def ? 0 : 1}`), { [t]: !def });
+    assert.deepEqual(groundTrialOptions(groundTrialFlags(`?${t}=${def ? 'off' : 'on'}`)), { trials: { [t]: !def } });
+    assert.equal(trialOn(groundTrialOptions(groundTrialFlags(`?${t}=${def ? 0 : 1}`)).trials, t), !def);
   }
 });
 
@@ -117,4 +135,72 @@ test('9a4d3e2c pinned on the published parks-v1 cell -3_-1: with benchClear no b
   for (const k of Object.keys(off.layers) as (keyof typeof off.layers)[]) if (k !== 'furniture') assert.deepEqual(on.layers[k]!.positions, off.layers[k]!.positions, k);
   assert.ok(on.stats.wallM < off.stats.wallM, `wall metres ${on.stats.wallM} vs ${off.stats.wallM}`);
   assert.equal(on.stats.benches, off.stats.benches);
+});
+
+// ------------------------------------------------- 0052abb2: the Ryckerbrug (BRU0167), stations across a bent deck
+/** A deck bending 8° left at its middle station, 20 m of riding width on the left (the bend's inside), on flat relief. */
+function bentDeck(): DeckProfile {
+  const n = 121, x = new Float64Array(n), y = new Float64Array(n), s = new Float64Array(n), h = new Float64Array(n), hw = new Float64Array(n), left = new Float64Array(n), right = new Float64Array(n);
+  const turn = 8 * Math.PI / 180;
+  for (let i = 0; i < n; i++) {
+    s[i] = i * 0.5;
+    const a = i <= 60 ? 0 : turn, d = i <= 60 ? s[i] : s[i] - 30;
+    x[i] = i <= 60 ? d : 30 + d * Math.cos(a); y[i] = i <= 60 ? 0 : d * Math.sin(a);
+    // A deck rising 1 m over its span: the level a station reads differs a metre end to end.
+    h[i] = s[i] < 10 || s[i] > 50 ? 0 : (s[i] - 10) / 40;
+    hw[i] = 4; left[i] = 20; right[i] = 4;
+  }
+  return { id: 'BENT', name: 'bent', family: 'steel-deck', x, y, s, h, halfWidth: hw, water: [10, 50], deck: [10, 50], bbox: [-5, -10, 65, 30], edges: { left, right } };
+}
+function bentSurface(bisect: boolean): { surface: GroundSurface; deck: DeckSurface } {
+  const field = new GroundField(2, 100);
+  for (const [tx, ty] of [[-1, -1], [0, -1], [-1, 0], [0, 0]] as const) field.addTile(tx, ty, new Float32Array(50 * 50).fill(1));
+  const surface = new GroundSurface(field, { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] }, 1);
+  if (bisect) surface.bisectStations = true;
+  return { surface, deck: surface.addDeck(bentDeck()) };
+}
+
+test('0052abb2 deckBisect: across the inside of a bend, 18 m off the road line, the riding surface has no cliff', () => {
+  const steps = (bisect: boolean) => {
+    const { surface } = bentSurface(bisect);
+    // A line parallel to the first leg, 18 m to its left, through the bend's bisector at x = 30 + 18·tan(4°).
+    let worst = 0;
+    for (let x = 20; x < 40; x += 0.25) worst = Math.max(worst, Math.abs(surface.height(x + 0.25, 18) - surface.height(x, 18)));
+    return worst;
+  };
+  const before = steps(false), after = steps(true);
+  // Nearest-segment stations jump 2·18·tan(4°) = 2.5 m at the bisector: 6 cm of deck level in 0.25 m. Bisector stations
+  // step no more than the deck's own grade allows (0.25 m × 1/40 plus the lattice's lean).
+  assert.ok(before > 0.05, `before ${before}`);
+  assert.ok(after < 0.02, `after ${after}`);
+  // Off by default and the deck unmarked: the old stations, exactly.
+  assert.equal(trialOn(undefined, 'deckBisect'), false);
+  assert.equal(bentSurface(false).deck.bisect, undefined);
+  // On the road line itself the two agree (the bisector stations are the nearest-segment ones there).
+  const a = bentSurface(false), b = bentSurface(true);
+  for (const x of [5, 15, 29.5, 45, 58]) {
+    const y = x <= 30 ? 0 : (x - 30) * Math.tan(8 * Math.PI / 180);
+    const p = GroundSurface.locate(a.deck, x, y), q = GroundSurface.locate(b.deck, x, y);
+    assert.ok(Math.abs(p.s - q.s) < 0.05, `station at x=${x}: ${p.s} vs ${q.s}`);
+  }
+});
+
+test('0052abb2 pinned on the published extract: the Ryckerbrug (BRU0167) riding surface has cliffs without deckBisect and none with it', async () => {
+  const ROOT = 'public/data/extracts/amsterdam';
+  const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const cliffs = async (trials?: { deckBisect: true }) => {
+    const store = new GroundStore(read, { roads: true, ...(trials ? { trials } : {}) });
+    await store.init();
+    await store.prepareCell('-2_0');
+    const deck = store.surface.decks.find(d => d.profile.id === 'BRU0167');
+    assert.ok(deck, 'BRU0167 placed in cell -2_0');
+    const [x0, y0, x1, y1] = deck.profile.bbox;
+    const keys = [...store.roadCells].filter(k => { const r = store.cellRect(k); return r[2] >= x0 - 5 && r[0] <= x1 + 5 && r[3] >= y0 - 5 && r[1] <= y1 + 5; });
+    const index = new RoadIndex(await Promise.all(keys.map(k => store.roadCell(k))));
+    return deckCliffs(deck, surveyDrape(store.surface, index, [x0, y0, x1, y1]), (x, y) => store.waterZ(x, y));
+  };
+  const before = await cliffs(), after = await cliffs({ deckBisect: true });
+  // 25 pairs, worst 0.58 m at 4.87433,52.371944 (the footway along the Lijnbaansgracht, 19 m off the Rozengracht's line).
+  assert.ok(before.pairs >= CLIFF_PAIRS_MIN && before.worst > 0.4, `before ${before.pairs} pairs, worst ${before.worst}`);
+  assert.equal(after.pairs, 0, `after ${after.pairs} pairs, worst ${after.worst}`);
 });
