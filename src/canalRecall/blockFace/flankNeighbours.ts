@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { lngLatToRd, rdToLngLat } from '../facade/rdNew.ts';
+import { lngLatToRd, NSGI_ALIGNMENT_M, rdToLngLat } from '../facade/rdNew.ts';
 import type { BuildingFacts } from '../buildingRecipe/facts.ts';
 
 export const kitFlanksOn = (): boolean => typeof process !== 'undefined' && process.env?.KIT_FLANKS === '1';
@@ -33,7 +33,9 @@ function tile(x: number, y: number, root: string): { id: string; rings: number[]
   if (fs.existsSync(file)) {
     for (const f of JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()).features as { properties: { id?: unknown }; geometry: { type: string; coordinates: unknown } }[]) {
       const polys = f.geometry?.type === 'Polygon' ? [f.geometry.coordinates as number[][][]] : f.geometry?.type === 'MultiPolygon' ? f.geometry.coordinates as number[][][][] : [];
-      rows.push({ id: String(f.properties?.id ?? ''), rings: polys.map(p => p[0].map(([lng, lat]) => { const r = lngLatToRd([lng, lat]); return [r.x, r.y]; })) });
+      // The tiles were reprojected without rdNew's NSGI alignment: their rings sit 0.183 m east and 0.234 m north of the
+      // facts' RD (streetChunks/chunkDatum.ts), enough to cover a corner pand's side wall. Back onto the facts' datum.
+      rows.push({ id: String(f.properties?.id ?? ''), rings: polys.map(p => p[0].map(([lng, lat]) => { const r = lngLatToRd([lng, lat]); return [r.x - NSGI_ALIGNMENT_M.east, r.y - NSGI_ALIGNMENT_M.north]; })) });
     }
   }
   tileCache.set(key, rows);

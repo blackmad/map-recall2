@@ -88,12 +88,41 @@ export function rearEdges(facts: BuildingFacts, opts: RearOptions = {}): {a: num
       // CCW ring (positive shoelace): outward normal of direction (dx, dy) is (dy, -dx).
       const n = [sign * d[1] / len, -sign * d[0] / len];
       const dot = (n[0] * front[0] + n[1] * front[1]) / fl;
-      if (opts.flanks && Math.abs(dot) <= FLANK_MAX_DOT && len >= FLANK_MIN_EDGE_M) { out.push({a, b, n, flank: true}); continue; }
+      if (opts.flanks && Math.abs(dot) <= FLANK_MAX_DOT) continue; // flanks come from the straightened ring below
       if (dot > -0.8) continue;
       out.push({a, b, n});
     }
+    if (!opts.flanks) continue;
+    // A side wall is often surveyed as several collinear pieces (Mensink, Bilderdijkstraat 169-171: its Kinkerstraat
+    // front is 1.15 + 2.54 + 2.12 m, each under FLANK_MIN_EDGE_M); a flank is judged and gridded on the whole straight run.
+    const flat = straightRing(ring);
+    for (let i = 0; i < flat.length; i++) {
+      const a = flat[i], b = flat[(i + 1) % flat.length], d = sub(b, a), len = Math.hypot(d[0], d[1]);
+      if (len < Math.max(minEdge, FLANK_MIN_EDGE_M)) continue;
+      const n = [sign * d[1] / len, -sign * d[0] / len];
+      if (Math.abs((n[0] * front[0] + n[1] * front[1]) / fl) <= FLANK_MAX_DOT) out.push({a, b, n, flank: true});
+    }
   }
   return out;
+}
+
+/** Tolerances for straightening a ring: a vertex goes when the turn there is under 6 degrees and it sits within 0.15 m of
+ *  the line through its neighbours (survey jitter, not a corner). */
+export const STRAIGHT_MAX_TURN_DEG = 6, STRAIGHT_MAX_OFFSET_M = 0.15;
+/** The ring with its near-collinear vertices removed (repeatedly, so a run of pieces becomes one edge). */
+export function straightRing(ring: readonly number[][]): number[][] {
+  let pts = ring.slice(0, ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? -1 : undefined).map(p => [p[0], p[1]]);
+  for (let changed = true; changed && pts.length > 3;) {
+    changed = false;
+    for (let i = 0; i < pts.length && pts.length > 3; i++) {
+      const p = pts[(i + pts.length - 1) % pts.length], c = pts[i], q = pts[(i + 1) % pts.length];
+      const d1 = sub(c, p), d2 = sub(q, c), l1 = Math.hypot(d1[0], d1[1]), l2 = Math.hypot(d2[0], d2[1]);
+      if (l1 < 1e-6 || l2 < 1e-6) { pts.splice(i, 1); changed = true; i--; continue; }
+      const turn = Math.acos(Math.max(-1, Math.min(1, (d1[0] * d2[0] + d1[1] * d2[1]) / (l1 * l2)))) * 180 / Math.PI;
+      if (turn < STRAIGHT_MAX_TURN_DEG && segDistance(c, p, q) <= STRAIGHT_MAX_OFFSET_M) { pts.splice(i, 1); changed = true; i--; }
+    }
+  }
+  return pts;
 }
 
 /**

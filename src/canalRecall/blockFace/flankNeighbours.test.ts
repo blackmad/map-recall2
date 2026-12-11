@@ -7,7 +7,7 @@ import test from 'node:test';
 import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {compileBuilding} from '../buildingRecipe/compile.ts';
 import {houseIntents, validateBlockFace} from './intent.ts';
-import {addInferredRear, rearEdges} from './rear.ts';
+import {addInferredRear, rearEdges, straightRing} from './rear.ts';
 import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
 
 const FACE = 'kinker-56-84', XENOS = '0363100012152566';
@@ -30,7 +30,7 @@ test('Kinkerstraat 76-84 (Xenos corner): the Bilderdijkstraat flank gets an uppe
   const {face, facts} = load();
   const i = face.houses.findIndex(h => h.pandId === XENOS), x = facts[i];
   const flanks = rearEdges(x, {flanks: {outside: []}}).filter(e => e.flank);
-  // The ~21 m Bilderdijkstraat flank (surveyed as 10.9 + 5.1 + 5.1 m) and the short east return are flank edges.
+  // The ~21 m Bilderdijkstraat flank (surveyed as 10.9 + 5.1 + 5.1 m, straightened into one run) and the east return.
   const total = flanks.reduce((s, e) => s + Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]), 0);
   assert.ok(total > 30, `flank length ${total.toFixed(1)} m`);
   const storeys = [3.6, 3.2, 3.2, 3.2, 3.2];
@@ -67,4 +67,24 @@ test('outsideRings: nearby BAG footprints, never the face own pands', () => {
   const key = (r: readonly (readonly number[])[]) => r.map(p => `${p[0].toFixed(0)},${p[1].toFixed(0)}`).sort().join(';');
   const ownKeys = new Set(facts.flatMap(f => f.bagFootprintRD.map(p => key(p))));
   assert.ok(!rings.some(r => ownKeys.has(key(r.slice(0, -1))) || ownKeys.has(key(r))));
+});
+
+test('straightRing drops collinear survey pieces and keeps real corners', () => {
+  const sq = [[0, 0], [2, 0], [4, 0.05], [6, 0], [6, 5], [0, 5]];
+  assert.deepEqual(straightRing(sq), [[0, 0], [6, 0], [6, 5], [0, 5]]);
+  const jog = [[0, 0], [3, 0], [3, 1], [6, 1], [6, 5], [0, 5]];
+  assert.equal(straightRing(jog).length, 6, 'a 1 m jog is a corner');
+});
+
+test('Bilderdijkstraat 169-171 (Mensink, eb79eb08): the Kinkerstraat side (1.15 + 2.54 + 2.12 m pieces) gets its window columns', () => {
+  const dir = 'scripts/block-face/faces/bilder-133467-159649', members = JSON.parse(fs.readFileSync(path.join(dir, 'discovery.json'), 'utf8')).members;
+  const face = validateBlockFace(JSON.parse(fs.readFileSync(path.join(dir, 'intent.json'), 'utf8')), members);
+  const facts = face.houses.map(h => JSON.parse(fs.readFileSync(path.join(dir, 'pands', h.pandId, 'facts.json'), 'utf8')) as BuildingFacts);
+  const i = face.houses.findIndex(h => h.pandId === '0363100012133467'), m = facts[i];
+  const built = compileBuilding(houseIntents(face)[i], structuredClone(m));
+  const r = addInferredRear(built.group, m, built.anchorRD, [4.35, 3.3, 3.17, 3.04], 14.55, '#223344', '#eeeeee', facts.filter((_, j) => j !== i), {flanks: {outside: outsideRings(m, new Set(facts.map(f => f.pandId)))}});
+  const side = r.edges.filter(e => e.flank && e.windowsPerStorey > 0);
+  assert.equal(side.length, 1, JSON.stringify(r.edges.filter(e => e.flank)));
+  assert.ok(side[0].lengthM > 5.5 && side[0].lengthM < 6.2, `side ${side[0].lengthM}`);
+  assert.equal(side[0].windowsPerStorey, 3, 'the panorama shows three columns on the Kinkerstraat side');
 });
