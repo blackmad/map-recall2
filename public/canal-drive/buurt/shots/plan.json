@@ -758,13 +758,24 @@
    "shots": [
     {
      "label": "LAB111 / Pathological Anatomical Laboratory",
-     "lat": 52.36366317589964,
-     "lng": 4.867419736081726,
+     "lat": 52.36364506,
+     "lng": 4.86736409,
      "view": "chase",
      "at": [
-      4.866491,
-      52.364006,
-      121
+      4.868336,
+      52.363283,
+      301
+     ]
+    },
+    {
+     "label": "Wilhelmina Gasthuis main building, east wing",
+     "lat": 52.36275624,
+     "lng": 4.87077076,
+     "view": "chase",
+     "at": [
+      4.869814,
+      52.362807,
+      95
      ]
     },
     {
@@ -776,17 +787,6 @@
       4.872243,
       52.364475,
       204
-     ]
-    },
-    {
-     "label": "Tweede Helmersstraat 79 to 97 (10 houses)",
-     "lat": 52.36405282631291,
-     "lng": 4.8753591129098774,
-     "view": "chase",
-     "at": [
-      4.874677,
-      52.363483,
-      36
      ]
     },
     {
@@ -3076,6 +3076,17 @@
    "name": "Van Lennepbuurt",
    "shots": [
     {
+     "label": "Brede School De Kinkerbuurt",
+     "lat": 52.36456109,
+     "lng": 4.86570009,
+     "view": "chase",
+     "at": [
+      4.86556,
+      52.365481,
+      175
+     ]
+    },
+    {
      "label": "Kinkerstraat 89-105 (balcony block, 1987)",
      "lat": 52.36639922,
      "lng": 4.87015755,
@@ -3095,17 +3106,6 @@
       4.875379,
       52.369058,
       175
-     ]
-    },
-    {
-     "label": "Bilderdijkstraat 199 to 203 (corner) (4 houses)",
-     "lat": 52.36640154307707,
-     "lng": 4.87298491094448,
-     "view": "chase",
-     "at": [
-      4.873069,
-      52.366042,
-      352
      ]
     },
     {
