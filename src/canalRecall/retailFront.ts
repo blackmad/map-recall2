@@ -73,10 +73,14 @@ function hash01(s: string): number {
   return (h >>> 0) / 4294967296;
 }
 
+/** How far behind a fin its crack-catching back stands (m); see Builder.fin. */
+export const FIN_BACK_M = 0.012;
 export class Builder {
   readonly out: FrontTri[] = [];
   /** Lane r24-d (farFronts.ts): the far form draws no letters, glyphs or props. */
   far = false;
+  /** Note 8d7fa6e3: fins draw a crack-catching back (the ground-floor path, whose wall is cut behind the front). */
+  backs = false;
   constructor(readonly e: WallFrame) {}
   P(a: number, o: number, z: number): V3 { const e = this.e; return [e.x0 + e.ux * a + e.nx * o, e.y0 + e.uy * a + e.ny * o, z]; }
   N(a: number, o: number, z: number): V3 { const e = this.e; return [e.ux * a + e.nx * o, e.uy * a + e.ny * o, z]; }
@@ -162,6 +166,10 @@ export class Builder {
     this.face([P(a0, o1, z0), P(a1, o1, z0), P(a1, o1, z1), P(a0, o1, z1)], N(0, 1, 0), hex);
     this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, false, 0.82);
     this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, false, 0.82);
+    // Lane shops-ride-review (note 8d7fa6e3): a back FIN_BACK_M behind the upright, facing the street. Its sides meet the
+    // reveals and spandrels in T-junctions, and the rasteriser's pinholes along those edges showed the sky through the
+    // cut wall as dotted white lines up every post. The back lies inside the fin's silhouette, so only those pinholes see it.
+    if (this.backs && !this.far) this.face([P(a0, o0 - FIN_BACK_M, z0), P(a1, o0 - FIN_BACK_M, z0), P(a1, o0 - FIN_BACK_M, z1), P(a0, o0 - FIN_BACK_M, z1)], N(0, 1, 0), shadeHex(hex, 0.6));
   }
   /** Storefronts 2.0: 3D Dutch uitvalscherm awning with side cheeks, front valance drop and dark underside AO. */
   slope(a0: number, a1: number, out: number, z0: number, z1: number, hex: string): void {
@@ -1118,6 +1126,8 @@ export function groundFloorOpenings(gf: GroundFloorDraw, s0: number, s1: number,
  * shop openings. Returns flat triangles in the sign layer, like retailFrontTris.
  */
 /** Lane shop-host-fit: the least luma difference between a hosted board and its lettering (0..1). */
+/** A ground-floor front's fascia overhangs its end piers by this much, so no end face shares a pier side's plane (m). */
+export const GF_END_CLEAR_M = 0.006;
 export const HOST_INK_CONTRAST = 0.35;
 
 export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFrame, s0: number, s1: number, base: number, top: number): FrontTri[] {
@@ -1130,7 +1140,7 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   // flatten every host front; it takes the tenant's measured paint / board / frame, else its template's look.
   const hosted = !!input.hostLook && !input.neutral, hostPaint = hosted ? input.frameHex ?? input.paint : undefined;
   const look0 = frontLook(input), look: TemplateLook = brandish || hosted ? look0 : { ...look0, awning: undefined, blade: undefined, lit: false }, b = new Builder(e);
-  b.far = !!input.far;
+  b.far = !!input.far; b.backs = true;
   const painted = gf.groundFinish.material === 'painted-pui';
   const finish = gf.groundFinish.hex ?? (gf.groundFinish.material === 'brick' && input.wallHex ? input.wallHex : painted ? input.frameHex ?? (hosted ? hostPaint ?? look.surround ?? look.frame : undefined) ?? GF_DARK : GF_FINISH_HEX[gf.groundFinish.material]);
   const masonry = !painted;
@@ -1157,6 +1167,8 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
       const [x0, y0] = line[i - 1], [x1, y1] = line[i];
       b.face([b.P(x0, 0, y0), b.P(x1, 0, y1), b.P(x1, 0, top), b.P(x0, 0, top)], b.N(0, 1, 0), finish);
     }
+    // Note 8d7fa6e3: the spandrel's crack-catcher (Builder.fin's back), over the head's crown to the storey top.
+    if (!b.far) b.panel(o.a0, o.a1, -FIN_BACK_M, o.crown, top, shadeHex(finish, 0.6));
     if (o.z0 - base > 0.05) {
       b.panel(o.a0, o.a1, 0, base, o.z0, gf.plinth.kind !== 'none' ? shadeHex(finish, 0.82) : finish);
       b.slab(o.a0 - 0.03, o.a1 + 0.03, 0, FRONT.sillOutM + 0.02, o.z0 - 0.05, o.z0, masonry ? shadeHex(finish, 1.08) : frame, 'top');
@@ -1263,7 +1275,9 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   if (gf.sign.kind === 'fascia' && !gf.fascia.inOpening) {
     const h = Math.min(gf.fascia.heightM ?? FRONT.fasciaM, 1.0), z1 = top - 0.08, z0 = Math.max(crownTop + 0.04, z1 - h);
     if (z1 - z0 >= 0.25) {
-      b.slab(s0, s1, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
+      // Lane shops-ride-review (note 8d7fa6e3): the board's ends stand GF_END_CLEAR_M past the end piers' sides, which
+      // shared their plane and flickered in dotted lines up the front's two outer posts.
+      b.slab(s0 - GF_END_CLEAR_M, s1 + GF_END_CLEAR_M, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
       letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
     }
   } else if (gf.sign.kind === 'wall-letters' && sg && word) {
