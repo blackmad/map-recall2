@@ -23,6 +23,8 @@ import { encodeShopRoomAccent, roomFamilyForTemplate, SHOP_ROOM_WARMTH, shopRoom
 export const KIT_DRESS = {
   /** Ground-storey glass: a triangle whose top lies at most this far above the pand's lowest glass (shop glass, fanlights, transoms). */
   groundM: 4.4,
+  /** A double-height shopfront's glass up to its fascia, at most this high above the pand's lowest glass. */
+  maxGroundM: 7.5,
   /** ... and whose bottom lies at most this far above it (a first-floor window over a low shop starts higher). */
   sillM: 1.6,
   /** Facade planes: normals within this many degrees and plane offsets within `planeM` are one run. */
@@ -91,7 +93,11 @@ export function planKitRooms(glass: KitGlass, ranges: readonly PandRange[], shop
       tris.push({ a, b, c, y0, y1, nx, nz });
     }
     if (!tris.length) continue;
-    const ground = tris.filter(t => t.y1 <= base + o.groundM && t.y0 <= base + o.sillM);
+    // The shop's own top (its fascia, from the facings) caps the ground glass when it is higher than `groundM` (a
+    // double-height pui, Woodhouse 3c966152), never above `maxGroundM`.
+    const shopTop = Math.max(-Infinity, ...(facings?.get(pand) ?? []).map(f => f.top ?? -Infinity));
+    const cap = Math.min(base + o.maxGroundM, Math.max(base + o.groundM, shopTop + 0.05));
+    const ground = tris.filter(t => t.y1 <= cap && t.y0 <= base + o.sillM);
     // Plane runs: same bearing and plane offset.
     const groups: { nx: number; nz: number; d: number; tris: Tri[] }[] = [];
     for (const t of ground) {
@@ -128,16 +134,16 @@ export function planKitRooms(glass: KitGlass, ranges: readonly PandRange[], shop
 }
 
 /** A plane a pand's baked shopfront faces: unit horizontal outward normal and plane offset n . p (metres). */
-export interface ShopFacing { n: [number, number]; d: number }
+export interface ShopFacing { n: [number, number]; d: number; /** Highest point of the shopfront on this plane (its fascia top), model metres. */ top?: number }
 
 /**
  * The planes a pand's baked shopfront faces, from its `shop`-surface primitives: triangles binned by horizontal normal
- * (`binDeg`) and plane offset (`binM`), area-weighted; a bin with at least `share` of the largest bin's area is a facing
- * (the front, a corner shop's side, a recessed portal's cheeks). Small mullion and reveal sides drop out; the pui's back
+ * (`binDeg`) and plane offset (`binM`), area-weighted; a bin of at least `minAreaM2` is a facing (the front, a corner shop's
+ * side, a recessed portal's cheeks; a relative share lost a front beside a larger corner side, Ekoplaza 00147b04). the pui's back
  * faces face the other way at the front's own plane, so a rear window (the house's depth away) matches none.
  */
-export function shopFacings(prims: readonly (KitGlass & { ranges: readonly PandRange[] })[], binDeg = 10, binM = 1, share = 0.3): Map<number, ShopFacing[]> {
-  type Bin = { area: number; dSum: number; bin: number };
+export function shopFacings(prims: readonly (KitGlass & { ranges: readonly PandRange[] })[], binDeg = 10, binM = 1, minAreaM2 = 0.5): Map<number, ShopFacing[]> {
+  type Bin = { area: number; dSum: number; bin: number; top: number };
   const bins = new Map<number, Map<string, Bin>>();
   const nBins = Math.round(360 / binDeg);
   for (const { positions: P, index: I, ranges } of prims) {
@@ -153,20 +159,19 @@ export function shopFacings(prims: readonly (KitGlass & { ranges: readonly PandR
         if (l < 1e-9 || Math.abs(ny) > l) continue;
         const bin = Math.round(((Math.atan2(nz, nx) * 180 / Math.PI + 360) % 360) / binDeg) % nBins;
         const d = (nx * P[a * 3] + nz * P[a * 3 + 2]) / l, key = `${bin}|${Math.round(d / binM)}`;
-        const e = m.get(key) ?? { area: 0, dSum: 0, bin };
-        e.area += l / 2; e.dSum += d * l / 2;
+        const e = m.get(key) ?? { area: 0, dSum: 0, bin, top: -Infinity };
+        e.area += l / 2; e.dSum += d * l / 2; e.top = Math.max(e.top, P[a * 3 + 1], P[b * 3 + 1], P[c * 3 + 1]);
         m.set(key, e);
       }
     }
   }
   const out = new Map<number, ShopFacing[]>();
   for (const [pand, m] of bins) {
-    const max = Math.max(0, ...[...m.values()].map(e => e.area));
-    if (!max) continue;
-    out.set(pand, [...m.values()].filter(e => e.area >= share * max).map(e => {
+    const kept = [...m.values()].filter(e => e.area >= minAreaM2).map(e => {
       const r = e.bin * binDeg * Math.PI / 180;
-      return { n: [Math.cos(r), Math.sin(r)] as [number, number], d: e.dSum / e.area };
-    }));
+      return { n: [Math.cos(r), Math.sin(r)] as [number, number], d: e.dSum / e.area, top: e.top };
+    });
+    if (kept.length) out.set(pand, kept);
   }
   return out;
 }
