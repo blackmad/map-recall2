@@ -156,6 +156,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'brouwersgracht-158-160': 500,
   // Brouwersgracht 122-134 (2026-12-09): seven canal houses on one front
   'brouwersgracht-122-134': 400,
+  // Herengracht 464-474 (2026-12-11): five Golden Bend double houses and the Nieuwe Spiegelstraat corner
+  'herengracht-464-474': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget
   'singel-184-208': 450,
   // Oudezijds Achterburgwal 133-149 (2026-12-09): nine canal houses and the corner's street side; the fleet lod2 average sits at
