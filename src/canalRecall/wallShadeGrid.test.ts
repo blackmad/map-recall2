@@ -87,6 +87,37 @@ test('the grid covers the piece exactly, wound as the quad, with no T-junction',
   }
 });
 
+test('a rectangle (an opening to come): its cells tile it exactly, carry its index, no T-junction on its boundary', () => {
+  const win = { a0: 1.2, a1: 2.4, z0: 3.6, z1: 5.4 };
+  // A shade term whose lines fall within mergeM of the rectangle's edges: the rectangle's edges win.
+  const t: ShadeTerm = { kind: 'under', a0: 1.203, a1: 2.6, z: 5.403, out: 0.4 };
+  const g = wallShadeGrid(piece, [t], away, [win, { a0: 9, a1: 10, z0: 1, z1: 2 }]);
+  assert.equal(g.rect!.length, g.tris.length / 3);
+  let inside = 0, total = 0;
+  for (let i = 0; i < g.tris.length; i += 3) {
+    const P = [g.tris[i], g.tris[i + 1], g.tris[i + 2]].map(v => [g.a[v], g.z[v]]);
+    const s2 = (P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[2][0] - P[0][0]) * (P[1][1] - P[0][1]);
+    total += s2 / 2;
+    const inRect = P.every(([a, z]) => a >= win.a0 && a <= win.a1 && z >= win.z0 && z <= win.z1);
+    const outRect = P.every(([a, z]) => a <= win.a0 || a >= win.a1 || z <= win.z0 || z >= win.z1);
+    assert.ok(inRect || outRect, 'a triangle straddles the rectangle');
+    assert.equal(g.rect![i / 3], inRect ? 0 : -1);
+    if (inRect) inside += s2 / 2;
+    for (const [p, q] of [[P[0], P[1]], [P[1], P[2]], [P[2], P[0]]]) for (let v = 0; v < g.a.length; v++) {
+      const x = g.a[v], z = g.z[v];
+      if ((x === p[0] && z === p[1]) || (x === q[0] && z === q[1])) continue;
+      const cross = (q[0] - p[0]) * (z - p[1]) - (q[1] - p[1]) * (x - p[0]);
+      const dot = (x - p[0]) * (q[0] - p[0]) + (z - p[1]) * (q[1] - p[1]), len2 = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2;
+      assert.ok(!(Math.abs(cross) < 1e-9 && dot > 0 && dot < len2), 'T-junction');
+    }
+  }
+  assert.ok(Math.abs(inside - 1.2 * 1.8) < 1e-9, `inside ${inside}`);
+  assert.ok(Math.abs(total - 72) < 1e-9);
+  // A rectangle alone (no shade term) still cuts the piece; no rectangle and no term is the single quad.
+  assert.equal(wallShadeGrid(piece, [], away, [win]).rect!.filter(r => r === 0).length, 2);
+  assert.equal(wallShadeGrid(piece, [], away).rect, undefined);
+});
+
 test('sun cos: the rig sun at azimuth 215 deg', () => {
   const az = 215 * Math.PI / 180;
   assert.ok(Math.abs(sunCosOf(Math.sin(az), Math.cos(az)) - 1) < 1e-9);

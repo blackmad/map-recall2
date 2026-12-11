@@ -58,7 +58,13 @@ export type ShadeLight = { sunCos: number; k: number };
 export type WallPiece = { a0: number; a1: number; z0: number; z1: number };
 /** The grid: per vertex its along `a`, height `z` and `shade` (rows bottom to top, left to right), `tris` vertex indices
  *  wound as the single quad. Ends are the piece's own numbers (a vertex at a0 holds p.a0 itself). */
-export type ShadeGrid = { a: number[]; z: number[]; shade: number[]; tris: number[] };
+export type ShadeGrid = { a: number[]; z: number[]; shade: number[]; tris: number[];
+  /** With `rects` given: per triangle, the index of the rectangle it lies in, or -1 (a later pass skips these cells or
+   *  draws them set back, with the same uv and tint from the same linear rule). */
+  rect?: number[] };
+/** A rectangle on the piece (an opening to come: a window or a door), along `a0..a1`, height `z0..z1`. Its four edges are
+ *  pinned breakpoints, so every triangle lies wholly inside or wholly outside it. */
+export type PieceRect = { a0: number; a1: number; z0: number; z1: number };
 
 /** cos of the angle between a wall's outward normal (east, north) and the sun's azimuth. */
 export const sunCosOf = (nx: number, ny: number): number => nx * SUN_HORIZONTAL[0] + ny * SUN_HORIZONTAL[1];
@@ -123,10 +129,16 @@ export function termsTouching(terms: readonly ShadeTerm[], p: WallPiece, l: Shad
   });
 }
 
-/** Sorted unique breakpoints strictly inside (lo, hi), with lo and hi at the ends. */
-function lines(lo: number, hi: number, cuts: readonly number[]): number[] {
-  const m = CONTACT_SHADE.mergeM, out = [lo];
-  for (const c of [...cuts].filter(c => Number.isFinite(c) && c > lo + m && c < hi - m).sort((x, y) => x - y)) if (c - out[out.length - 1] > m) out.push(c);
+/** Sorted unique breakpoints strictly inside (lo, hi), with lo and hi at the ends. `pinned` cuts are kept exactly (a
+ *  rectangle's edges): another cut within mergeM of one gives way to it. */
+function lines(lo: number, hi: number, cuts: readonly number[], pinned: readonly number[] = []): number[] {
+  const m = CONTACT_SHADE.mergeM;
+  const pins = [...new Set(pinned.filter(c => Number.isFinite(c) && c > lo && c < hi))].sort((x, y) => x - y);
+  const free = cuts.filter(c => Number.isFinite(c) && c > lo + m && c < hi - m && !pins.some(q => Math.abs(q - c) <= m));
+  const out = [lo];
+  for (const c of [...free.map(c => ({ c, pin: false })), ...pins.map(c => ({ c, pin: true }))].sort((x, y) => x.c - y.c)) {
+    if (c.pin || c.c - out[out.length - 1] > m) out.push(c.c);
+  }
   out.push(hi);
   return out;
 }
@@ -137,28 +149,37 @@ function lines(lo: number, hi: number, cuts: readonly number[]): number[] {
  * band is triangulated as a strip between its two rows, so every vertex on a row is shared by the bands on both sides:
  * no T-junction, no crack, and a front with a balcony on every window does not become a full grid.
  *
- * No term touching it (or k = 0): the single quad, vertices (a0,z0) (a1,z0) (a1,z1) (a0,z1) and triangles 0 1 2, 0 2 3:
+ * `rects` (openings to come; none in this pass): their edges are pinned rows and, in the bands they cover, pinned columns,
+ * so each triangle lies wholly inside or outside each one; `rect` names the one it lies in. Vertex uv and tint follow the
+ * same linear rule everywhere, so a cell drawn set back keeps the same part of the window art.
+ *
+ * No term touching it (or k = 0) and no rectangle: the single quad, vertices (a0,z0) (a1,z0) (a1,z1) (a0,z1) and triangles 0 1 2, 0 2 3:
  * the mesher's own order, so the output is byte-identical to today's.
  */
-export function wallShadeGrid(p: WallPiece, terms: readonly ShadeTerm[], l: ShadeLight): ShadeGrid {
+export function wallShadeGrid(p: WallPiece, terms: readonly ShadeTerm[], l: ShadeLight, rects: readonly PieceRect[] = []): ShadeGrid {
   const touching = termsTouching(terms, p, l);
-  if (!touching.length) return { a: [p.a0, p.a1, p.a1, p.a0], z: [p.z0, p.z0, p.z1, p.z1], shade: [1, 1, 1, 1], tris: [0, 1, 2, 0, 2, 3] };
+  // Rectangles clipped to the piece; one that misses it is kept as an empty slot so the indices stay the caller's.
+  const boxes = rects.map(r => ({ a0: Math.max(p.a0, r.a0), a1: Math.min(p.a1, r.a1), z0: Math.max(p.z0, r.z0), z1: Math.min(p.z1, r.z1) }));
+  const live = boxes.map((r, i) => ({ ...r, i })).filter(r => r.a1 > r.a0 && r.z1 > r.z0);
+  if (!touching.length && !rects.length) return { a: [p.a0, p.a1, p.a1, p.a0], z: [p.z0, p.z0, p.z1, p.z1], shade: [1, 1, 1, 1], tris: [0, 1, 2, 0, 2, 3] };
   const zc: number[] = [];
   for (const t of touching) {
     if (t.kind === 'base') { zc.push(t.z, t.z + CONTACT_SHADE.base.reachM); continue; }
     zc.push(t.z + CONTACT_SHADE.lipM, t.z, t.z - reach(t, l));
     if (sunFacing(l)) zc.push(t.z - castDepth(t.out, l.sunCos));
   }
-  const zs = lines(p.z0, p.z1, zc), side = CONTACT_SHADE.under.sideM;
+  const zs = lines(p.z0, p.z1, zc, live.flatMap(r => [r.z0, r.z1])), side = CONTACT_SHADE.under.sideM;
   // Each band's own along cuts: the sides of the projection terms whose height support covers the band.
   const bandCuts = zs.slice(1).map((hi, j) => {
     const mid = (zs[j] + hi) / 2, cuts: number[] = [];
     for (const t of touching) if (t.kind === 'under' && mid < t.z + CONTACT_SHADE.lipM && mid > t.z - reach(t, l)) cuts.push(t.a0 - side, t.a0, t.a1, t.a1 + side);
     return cuts;
   });
+  // Each band's pinned cuts: the sides of the rectangles that cover it.
+  const bandPins = zs.slice(1).map((hi, j) => { const mid = (zs[j] + hi) / 2; return live.filter(r => mid > r.z0 && mid < r.z1).flatMap(r => [r.a0, r.a1]); });
   const out: ShadeGrid = { a: [], z: [], shade: [], tris: [] };
   const rows: number[][] = zs.map((z, k) => {
-    const xs = lines(p.a0, p.a1, [...(bandCuts[k - 1] ?? []), ...(bandCuts[k] ?? [])]);
+    const xs = lines(p.a0, p.a1, [...(bandCuts[k - 1] ?? []), ...(bandCuts[k] ?? [])], [...(bandPins[k - 1] ?? []), ...(bandPins[k] ?? [])]);
     return xs.map(a => { out.a.push(a); out.z.push(z); out.shade.push(shadeAt(touching, a, z, l)); return out.a.length - 1; });
   });
   for (let k = 0; k + 1 < rows.length; k++) {
@@ -170,6 +191,14 @@ export function wallShadeGrid(p: WallPiece, terms: readonly ShadeTerm[], l: Shad
       if (nb === nt) { out.tris.push(B[i], B[i + 1], T[j + 1], B[i], T[j + 1], T[j]); i++; j++; }
       else if (nb < nt) { out.tris.push(B[i], B[i + 1], T[j]); i++; }
       else { out.tris.push(B[i], T[j + 1], T[j]); j++; }
+    }
+  }
+  if (rects.length) {
+    out.rect = [];
+    for (let t = 0; t < out.tris.length; t += 3) {
+      const [u, v, w] = [out.tris[t], out.tris[t + 1], out.tris[t + 2]];
+      const ca = (out.a[u] + out.a[v] + out.a[w]) / 3, cz = (out.z[u] + out.z[v] + out.z[w]) / 3;
+      out.rect.push(live.find(r => ca > r.a0 && ca < r.a1 && cz > r.z0 && cz < r.z1)?.i ?? -1);
     }
   }
   return out;
