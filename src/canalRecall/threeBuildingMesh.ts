@@ -147,7 +147,7 @@ export type MeshBuilding = {
    * that holds no shop draws instead (its ground layer, ground paint and accent). Absent: every run draws the shop.
    */
   shopRun?: { anchors: Array<[number, number]>; quiet: { ground?: number; groundHex?: string; accentHex?: string } };
-  retailFront?: { template: RetailTemplate; at: [number, number]; word?: string; /** The node's nearest open wall carries the front (no street wall near it: retailHosting.ts). */ nearest?: boolean; /** The chain's logo on the logo layer (retailLogos.ts). */ logo?: { layer: number; rect: readonly [number, number, number, number]; aspect: number }; /** The logo layer, for the lettering cell (round 3c). */ letters?: number; /** The measured pui paint (round 4). */ paint?: string; /** Lane retail-r3: the pand's measured board (retailFront.ts RetailFrontInput.board). */ board?: { fascia: string; letters: string }; /** A bike shop's class (round 6, retailBikes.ts). */ bike?: { cls: BikeClass; fleetHex?: string }; /** Round 7: measured awning colour (measure-awning.ts). */ awning?: string; /** Lane retail-real: the first goods and face layers (retailPages.ts). */ goods?: number; faces?: number; /** Lane retail-r2: the second goods block's layer (retailPages.ts goods2Base). */ goods2?: number; /** Lane shop-variety (default on; `?shopVariety=0` off): the first pane-filler layer (retailPages.ts VARIETY_BASE). */ variety?: number; /** Storefronts 2.0: the first ShopRoomAtlas layer (retailPages.ts shopRoomBase). */ shopRoom?: number; chain?: { fascia: string; letters: string; word: string; /** Lane shopfront-feedback-20261123: the chain's own goods kind. */ goods?: GoodsKind }; /** Lane retail-real: lane R's audited window front (span [lng0, lat0, lng1, lat1] on the front line). */ redLight?: { span: [number, number, number, number] } & RedLightFront; /** Round 4: a per-pand frame colour read on a photo. */ frameHex?: string; /** Round 7: the chain's key in BRAND_STYLES (`?retailBrand=1`). */ brand?: string; /** Lane ground-floor (`?groundFloor=1`): the building's ground floor; the shop fills its openings. */ groundFloor?: GroundFloorDraw; /** Lane ground-floor: a held template drawn only for its record, with a neutral fill. */ neutral?: boolean; /** Lane r24-d (farFronts.ts): the coarse tier's far form. */ far?: boolean; /** Lane r25-d (shopSpan.ts): a business over several buildings: the whole run [lng0, lat0, lng1, lat1] on the street line. */ span?: [number, number, number, number]; /** Lane r25-h (spanDoors.ts, `?spanDoors=0`): this member's street door bay on the span line [lng0, lat0, lng1, lat1] and its leaf colour. */ spanDoor?: { at: [number, number, number, number]; hex?: string }; /** Lane r25-h (`?spanEven=0`): the span's one ground storey height, so the fascia runs level. */ spanGround?: number };
+  retailFront?: { template: RetailTemplate; at: [number, number]; word?: string; /** The node's nearest open wall carries the front (no street wall near it: retailHosting.ts). */ nearest?: boolean; /** The chain's logo on the logo layer (retailLogos.ts). */ logo?: { layer: number; rect: readonly [number, number, number, number]; aspect: number }; /** The logo layer, for the lettering cell (round 3c). */ letters?: number; /** The measured pui paint (round 4). */ paint?: string; /** Lane retail-r3: the pand's measured board (retailFront.ts RetailFrontInput.board). */ board?: { fascia: string; letters: string }; /** A bike shop's class (round 6, retailBikes.ts). */ bike?: { cls: BikeClass; fleetHex?: string }; /** Round 7: measured awning colour (measure-awning.ts). */ awning?: string; /** Lane retail-real: the first goods and face layers (retailPages.ts). */ goods?: number; faces?: number; /** Lane retail-r2: the second goods block's layer (retailPages.ts goods2Base). */ goods2?: number; /** Lane shop-variety (default on; `?shopVariety=0` off): the first pane-filler layer (retailPages.ts VARIETY_BASE). */ variety?: number; /** Storefronts 2.0: the first ShopRoomAtlas layer (retailPages.ts shopRoomBase). */ shopRoom?: number; chain?: { fascia: string; letters: string; word: string; /** Lane shopfront-feedback-20261123: the chain's own goods kind. */ goods?: GoodsKind }; /** Lane retail-real: lane R's audited window front (span [lng0, lat0, lng1, lat1] on the front line). */ redLight?: { span: [number, number, number, number] } & RedLightFront; /** Round 4: a per-pand frame colour read on a photo. */ frameHex?: string; /** Round 7: the chain's key in BRAND_STYLES (`?retailBrand=1`). */ brand?: string; /** Lane ground-floor (`?groundFloor=1`): the building's ground floor; the shop fills its openings. */ groundFloor?: GroundFloorDraw; /** Lane ground-floor: a held template drawn only for its record, with a neutral fill. */ neutral?: boolean; /** Lane r24-d (farFronts.ts): the coarse tier's far form. */ far?: boolean; /** Lane r25-d (shopSpan.ts): a business over several buildings: the whole run [lng0, lat0, lng1, lat1] on the street line. */ span?: [number, number, number, number]; /** Lane r25-h (spanDoors.ts, `?spanDoors=0`): this member's street door bay on the span line [lng0, lat0, lng1, lat1] and its leaf colour. */ spanDoor?: { at: [number, number, number, number]; hex?: string }; /** Lane r25-h (`?spanEven=0`): the span's one ground storey height, so the fascia runs level. */ spanGround?: number; /** Lane shop-host-fit (`?shopHost=1`, template-units.ts): one unit per business on the pand, its piece of street wall [lng0, lat0, lng1, lat1]; the pand's own row is the unit whose template and word match the front's. */ units?: Array<{ template: RetailTemplate; s: [number, number, number, number]; word?: string }> };
   /** Draw the facade extras (hoist beams, stoops, balconies, bikes, roof terraces): facadeExtras.ts. */
   extras?: boolean;
   /** Texture layer for bare wall: gable faces, chimneys, cornices. */
@@ -547,6 +547,12 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // record gets one synthesised from its own street run, so the front fills the whole run on the ground-floor path (the
   // wall and its shop band cut behind it, one door system) instead of a 9 m box over the band. Not on a historic pui, a
   // red-light window front or a span member (spanDoors.ts still owns those).
+  // Lane shop-host-fit (`?shopHost=1`, template-units.ts): a pand holding several businesses draws one host pui per
+  // unit over its own piece of street wall, each lettered with its own word.
+  if (front.units?.length && shopHostOn() && !front.groundFloor && !front.redLight && !front.span && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host) {
+    const drawn = unitFronts(front, front.units, b, candidates, ring, base, groundM, origin);
+    if (drawn) return drawn;
+  }
   const gf = front.groundFloor ?? (shopHostOn() && !front.redLight && !front.span && !historicPuiInput(b.id, !!(b.recipe || b.specRecipe)).host ? hostGroundFloor({ runM: L - 0.04, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: b.id, ...(hostBoardHex(front) ? { boardHex: hostBoardHex(front) } : {}) }) ?? undefined : undefined);
   if (gf) {
     const sd = front.template === 'bike' && streetM ? streetM(best) : Infinity;
@@ -658,12 +664,13 @@ const GROUND_TOP_TRUST_M = 1.6;
 export const GF_WALL_SLACK_M = 2.0;
 /** A run longer than the read's wall by this factor draws the front over the read's wall length only. */
 const GF_SPAN_SLACK = 1.25;
-function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf: GroundFloorDraw, b: MeshBuilding, run: ReturnType<typeof steppedRun<Edge>>, e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }, base: number, groundM: number, along: number, pavementM?: number): { tris: SignTri[]; cuts?: Array<{ e: Edge; cut: WallCut }> } {
+function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf: GroundFloorDraw, b: MeshBuilding, run: ReturnType<typeof steppedRun<Edge>>, e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }, base: number, groundM: number, along: number, pavementM?: number, exact?: { s0: number; s1: number }): { tris: SignTri[]; cuts?: Array<{ e: Edge; cut: WallCut }> } {
   const L = run.len;
   // The read's fractions are of its cut's wall (spanM); a run much longer than that (a corner block, a stepped run of
   // several fronts) draws the front over spanM around the shop's point, not stretched over the whole run.
   const span = gf.spanM && L > gf.spanM * GF_SPAN_SLACK + 0.5 ? gf.spanM : L - 0.04;
-  const s0 = Math.max(0.02, Math.min(L - 0.02 - span, along - span / 2)), s1 = s0 + span;
+  // Lane shop-host-fit: a ground-floor unit (template-units.ts) gives its own piece of the run.
+  const s0 = exact ? Math.max(0.02, exact.s0) : Math.max(0.02, Math.min(L - 0.02 - span, along - span / 2)), s1 = exact ? Math.min(L - 0.02, exact.s1) : s0 + span;
   if (s1 - s0 < 1.2) return { tris: [] };
   const topM = Math.max(2.6, Math.min(7, gf.groundTopM !== undefined && Math.abs(gf.groundTopM - groundM) <= GROUND_TOP_TRUST_M ? gf.groundTopM : groundM));
   const shopCell = b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '') ? b.layers.ground : undefined;
@@ -672,6 +679,35 @@ function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf:
   if (!tris.length) return { tris };
   const cuts = run.parts.filter(p => p.t1 - p.t0 > 0.05 && p.backM < 0.6).map(p => ({ e: p.e, cut: { a0: Math.max(0, (Math.max(s0, p.t0) - p.t0) / p.e.len), a1: Math.min(1, (Math.min(s1, p.t1) - p.t0) / p.e.len), z0: base - 1, z1: base + topM, other: `${b.id}:ground-floor` } }));
   return { tris, cuts };
+}
+
+/** Lane shop-host-fit: the unit fronts of a several-business pand (retailFrontOn); null when no unit lands on a wall. */
+function unitFronts(front: NonNullable<MeshBuilding['retailFront']>, units: NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin): { tris: SignTri[]; cuts: Array<{ e: Edge; cut: WallCut }> } | null {
+  const kx = mPerDegLng(origin.lat), tris: SignTri[] = [], cuts: Array<{ e: Edge; cut: WallCut }> = [];
+  const own = units.find(u => u.template === front.template && (u.word ?? '') === (front.word ?? '')) ?? units.find(u => u.template === front.template);
+  for (const u of units) {
+    const ax = (u.s[0] - origin.lng) * kx, ay = (u.s[1] - origin.lat) * M_PER_DEG_LAT, bx = (u.s[2] - origin.lng) * kx, by = (u.s[3] - origin.lat) * M_PER_DEG_LAT;
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    let best: Edge | null = null, bestD = Infinity;
+    for (const e of candidates) {
+      if (e.hole || e.len < 1.2) continue;
+      const dx = e.x1 - e.x0, dy = e.y1 - e.y0, t = Math.max(0, Math.min(1, ((mx - e.x0) * dx + (my - e.y0) * dy) / (e.len * e.len)));
+      const d = Math.hypot(mx - e.x0 - dx * t, my - e.y0 - dy * t);
+      if (d < bestD) { bestD = d; best = e; }
+    }
+    if (!best || bestD > 3) continue;
+    const run = steppedRun(best, ring), e = { x0: run.x0, y0: run.y0, ux: run.ux, uy: run.uy, nx: run.nx, ny: run.ny };
+    const on = (x: number, y: number) => Math.max(0, Math.min(run.len, (x - e.x0) * e.ux + (y - e.y0) * e.uy));
+    const s0 = Math.min(on(ax, ay), on(bx, by)), s1 = Math.max(on(ax, ay), on(bx, by)), W = s1 - s0;
+    if (W < 1.2) continue;
+    const member: NonNullable<MeshBuilding['retailFront']> = u === own ? front : { template: u.template, at: [(u.s[0] + u.s[2]) / 2, (u.s[1] + u.s[3]) / 2], ...(u.word ? { word: u.word } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}) };
+    const boardHex = u === own ? hostBoardHex(front) : hostBoardHex(member);
+    const gf = hostGroundFloor({ runM: W, groundM: Math.min(Math.max(2.8, groundM), 4.6), seed: `${b.id}:${u.s[0]}`, ...(boardHex ? { boardHex } : {}) });
+    if (!gf) continue;
+    const r = groundFloorFrontOn(member, { ...gf, spanM: W }, b, run, e, base, groundM, (s0 + s1) / 2, undefined, { s0, s1 });
+    tris.push(...r.tris); if (r.cuts) cuts.push(...r.cuts);
+  }
+  return tris.length ? { tris, cuts } : null;
 }
 
 /** Lane shop-host-fit: a synthesised pui's board, the tenant's (a chain's own board is drawn from its chain row). */
