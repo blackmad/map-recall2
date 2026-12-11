@@ -245,3 +245,24 @@ export function contactShadeUnder(search?: string): ContactUnder {
     return raw === 'grid' || raw === 'none' ? raw : 'decal';
   } catch { return 'decal'; }
 }
+
+export const WALL_OPENINGS_PARAM = 'wallOpenings';
+/** `?wallOpenings=doors` (`__canalRecallWallOpenings = 'doors'`, WALL_OPENINGS=doors): generic walls' painted doors
+ *  become recesses (threeBuildingMesh.ts doorRecess). Off by default. */
+export function wallOpeningsDoors(search?: string): boolean {
+  try {
+    const g = globalThis as any;
+    if (search === undefined && typeof g.__canalRecallWallOpenings === 'string') return g.__canalRecallWallOpenings === 'doors';
+    const q = search ?? g.location?.search;
+    if (q !== undefined) return new URLSearchParams(q).get(WALL_OPENINGS_PARAM) === 'doors';
+    return g.process?.env?.WALL_OPENINGS === 'doors';
+  } catch { return false; }
+}
+
+/**
+ * A door as a recess: the set-back door's depth; the reveal's shade at the wall's face and at the door (jambs, head,
+ * threshold), the door's own at its foot and head, so the recess reads shadowed without the shadow map. The brief's
+ * flat 0.72 reveal / 0.6 door read as a brick passage beside the facade in the Node frame at Brederodestraat 25 (both
+ * face away from the sun, so Lambert gives them the same ambient): the reveal now darkens into the depth.
+ */
+export const DOOR_RECESS = { depthM: 0.45, jamb: [0.6, 0.35], head: [0.5, 0.35], sill: [0.75, 0.55], doorFoot: 0.5, doorHead: 0.38, minWidthM: 0.5 } as const;

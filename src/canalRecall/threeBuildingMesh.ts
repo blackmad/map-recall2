@@ -26,7 +26,7 @@ import { planRepeatedTerraceFrontage, type RepeatedTerraceFrontagePlan } from '.
 import { applyHostWallOpenings, type ChunkHostOpeningConfig } from './hostWallOpenings.js';
 import { wholeCellPieces } from './partyWallStoreys.js';
 import { sharedWallCuts, subtractWallCuts, subtractConvex, polygonArea, type Point2, type WallCut, NEAR_COPLANAR_M } from './coplanarSurfaces.js';
-import { presetOpenings, recipeBayOpenings, type Openings } from './facadeOpenings.js';
+import { presetOpenings, recipeBayOpenings, type DoorOpening, type Openings } from './facadeOpenings.js';
 import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PROCEDURAL_RECIPE_LAYER_OFFSET, SPEC_SOUTERRAIN_GROUND_MIN, type FrontageBays, type StreetFacadeContext } from './streetFacadeRendering.js';
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
@@ -68,7 +68,7 @@ import { THIN_CLASS, thinCm } from './look/thinFade.js';
 import { wallToneJitter } from './look/wallFamilies.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
-import { CONTACT_SHADE, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallShadeGrid, type ContactUnder, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
+import { CONTACT_SHADE, DOOR_RECESS, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallOpeningsDoors, wallShadeGrid, type ContactUnder, type PieceRect, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
 import { CROWN_CODE, encodeAo, encodeCrown, encodeFoot } from './look/contactShadeGlsl.js';
 import { industrialTris, type IndustrialMeshSpec } from './industrial/industrialKit.js';
 import { fitRect, roofTriangles, roofTrianglesForOutline, type GableShape, type RoofDims, type RoofPlan, type RoofTri } from './roofMesh.js';
@@ -846,6 +846,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   // shade under projecting parts in accent.a (the foot band is the shader's), its extras' soffits.
   const shadeOn = !recordMode && (mode === 'walls' || mode === 'extras') && contactShadeOn(), shadeK = shadeOn ? contactShadeK() : 1;
   const shadeUnder = shadeOn ? contactShadeUnder() : 'none';
+  // `?wallOpenings=doors` (lane B2 pass 2): the near chunk's painted doors on generic walls become recesses.
+  const doorsOn = !recordMode && mode === 'walls' && wallOpeningsDoors();
   type Prepared = { b: MeshBuilding; edges: Edge[]; top: number };
   const prepared: Prepared[] = [];
   const rings: Edge[][][] = [];
@@ -928,7 +930,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   // air (U1 with ?thinFade=0 showed it; with it, not), so it owns the roof class and no thin size. The 0.25 m lip stays
   // trim: drawn solid it doubled swap-zfight's still alias (s1 383 -> 732, s3 5750 -> 9656) and its excess.
   const flatSurfaceTris = new WeakSet<object>();
-  type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number };
+  type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
+    /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
+    doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread' };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
   type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
   const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
@@ -1267,7 +1271,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const fit = rect && piece.sillM !== undefined && piece.headM !== undefined ? cellOnBox(rect, { sillM: piece.sillM, headM: piece.headM }, base, groundTop) : null;
           const [c0, c1] = rect && fit ? [rect.u0, rect.u1] : [0, (piece.a1 - piece.a0) / bw];
           const u = (a: number) => c0 + (c1 - c0) * (a - piece.a0) / (piece.a1 - piece.a0);
-          quads.push({ kind: door ? 'door' : 'ground', e, u0: u(a0), u1: u(a1), v0: fit?.v0, v1: fit ? fit.v1 : 1, tint: door && !b.recipe?.groundWallHex ? tint : paint, layer, accent, z0: fit ? fit.z0 : base, z1: fit ? fit.z1 : groundTop, along0, along1 });
+          quads.push({ kind: door ? 'door' : 'ground', e, u0: u(a0), u1: u(a1), v0: fit?.v0, v1: fit ? fit.v1 : 1, tint: door && !b.recipe?.groundWallHex ? tint : paint, layer, accent, z0: fit ? fit.z0 : base, z1: fit ? fit.z1 : groundTop, along0, along1, ...(doorsOn && door ? { doorFlat: 'traced' as const } : {}) });
           for (const [w0, w1] of fit?.walls ?? []) quads.push({ kind: 'ground-wall', e, u0: a0 / 5, u1: a1 / 5, v0: w0 / 3, v1: w1 / 3, layer: b.plainLayer!, accent, z0: w0, z1: w1, tint: paint, along0, along1 });
         }else if (groundFacet === 'plain') quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
         else if (groundFacet) quads.push({ kind: 'ground', e, u0: facetU(groundFacet, s, layout.lengthM), u1: facetU(groundFacet, s + e.len, layout.lengthM), v1: 1, tint: paint, layer: b.layers ? b.layers.ground : cellLayer(b.style, 'ground', variant), accent, z0: base, z1: groundTop, along0: 0, along1: 1 });
@@ -1276,7 +1280,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const qu0 = !units ? piece.a0 / bw : piece.door ? units.doorU : piece.a0 / bw * cellU, qu1 = !units ? piece.a1 / bw : piece.door ? units.doorU + cellU * (piece.a1 - piece.a0) / bw : piece.a1 / bw * cellU;
           // A mirrored door bay (layout.doorMirror, a row front's read door): the door cell sampled right to left.
           const [pu0, pu1] = piece.door && layout.doorMirror ? [qu1, qu0] : [qu0, qu1];
-          quads.push({ kind: piece.door ? 'door' : 'ground', e, u0: pu0, u1: pu1, v1: 1, tint: (piece.door && !b.recipe?.groundWallHex) || b.plainWalls ? tint : paint, layer: b.plainWalls && b.plainLayer !== undefined ? b.plainLayer : b.layers ? (piece.door ? b.layers.door : b.layers.ground) : cellLayer(b.style, piece.door ? 'door' : b.shop ? 'shop' : 'ground', variant), accent, z0: base, z1: groundTop, along0: (piece.a0 - s) / e.len, along1: (piece.a1 - s) / e.len });
+          // `?wallOpenings=doors`: the painted door (the cell's own door, facadeOpenings.ts) as a rectangle on the piece.
+          const doorRect = doorsOn && piece.door && !b.plainWalls ? paintedDoorRect(piece.a0 - s, piece.a1 - s, pu0, pu1, base, groundTop, cellDoor(b, units)) : null;
+          quads.push({ kind: piece.door ? 'door' : 'ground', e, u0: pu0, u1: pu1, v1: 1, tint: (piece.door && !b.recipe?.groundWallHex) || b.plainWalls ? tint : paint, layer: b.plainWalls && b.plainLayer !== undefined ? b.plainLayer : b.layers ? (piece.door ? b.layers.door : b.layers.ground) : cellLayer(b.style, piece.door ? 'door' : b.shop ? 'shop' : 'ground', variant), accent, z0: base, z1: groundTop, along0: (piece.a0 - s) / e.len, along1: (piece.a1 - s) / e.len, ...(doorRect ? { doorRect } : doorsOn && piece.door ? { doorFlat: 'unread' as const } : {}) });
         }
         if (placed) {
           const clip = (a0: number, a1: number) => [Math.max(s, a0), Math.min(s + e.len, a1)] as const;
@@ -1578,10 +1584,24 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   }
   // Contact shade: each wall piece's crown line, grid or decals (quadContact); null where nothing touches it.
   const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
+  // `?wallOpenings=doors`: each door piece's recess (doorRecess); its grid replaces the piece's quad.
+  const recesses: Array<Array<DoorRecess | null>> | null = doorsOn ? quadsByBuilding.map(({ quads }) => quads.map(q => doorRecess(q))) : null;
   let wallVerts = quadTotal * 4, wallIndices = quadTotal * 6;
+  if (recesses) for (const r of recesses.flat()) if (r) {
+    wallVerts += r.grid.a.length - 4 + RECESS_VERTS;
+    wallIndices += r.grid.rect!.filter(i => i < 0).length * 3 - 6 + RECESS_TRIS * 3;
+  }
   if (contacts) for (const c of contacts.flat()) if (c) {
     if (c.grid) { wallVerts += c.grid.a.length - 4; wallIndices += c.grid.tris.length - 6; }
     for (const d of c.decals) { wallVerts += d.a.length; wallIndices += d.tris.length; }
+  }
+  // A recessed door piece takes no under-part grid or decal (a patch over the opening would float in front of it).
+  if (contacts && recesses) for (const [bi, row] of recesses.entries()) for (const [qk, r] of row.entries()) {
+    const c = r ? contacts[bi][qk] : null;
+    if (!c) continue;
+    if (c.grid) { wallVerts -= c.grid.a.length - 4; wallIndices -= c.grid.tris.length - 6; c.grid = null; }
+    for (const d of c.decals) { wallVerts -= d.a.length; wallIndices -= d.tris.length; }
+    c.decals = [];
   }
   const vertexCount = wallVerts + roofTotal * 3 + lidVerts + signTotal * 3;
   const positions = new Float32Array(vertexCount * 3), uvs = new Float32Array(vertexCount * 2);
@@ -1606,7 +1626,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // Crown-field u is measured from the building's first footprint vertex (wall metres stay inside Int16 x 0.02 m).
     const anchor = recordMode && b.polygons[0]?.[0]?.[0] ? [(b.polygons[0][0][0][0] - origin.lng) * kxLocal, (b.polygons[0][0][0][1] - origin.lat) * M_PER_DEG_LAT] : [0, 0];
     for (const [qk, quad] of quads.entries()) {
-      const contact = contacts?.[bi][qk] ?? null, grid = contact?.grid;
+      const contact = contacts?.[bi][qk] ?? null, grid = contact?.grid, recess = recesses?.[bi][qk] ?? null;
+      const flat = quad.doorFlat ?? (quad.doorRect && !recess ? 'cut' : null);
+      if (flat) kinds[`door-flat-${flat}`] = (kinds[`door-flat-${flat}`] ?? 0) + 1;
       // Contact shade: accent.a at height z, the crown line's code (look/contactShadeGlsl.ts) or 255 (none).
       const crownAt = (z: number): number => !contactWalls ? CROWN_CODE.none : (contact?.crown ? encodeCrown(contact.crown.line - z, contact.crown.sun) : null) ?? CROWN_CODE.wall;
       const footAt = (z: number): number => !contactWalls ? quad.tint[3] : contactWalls.foot === null ? 255 : encodeFoot(z - contactWalls.foot);
@@ -1627,6 +1649,54 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           v++;
         }
         for (const idx of d.tris) indices[wi++] = base0 + idx;
+      }
+      if (recess) {
+        // `?wallOpenings=doors`: the piece cut around its door (the door's cells dropped), then the recess behind it.
+        const { e } = quad, qa0 = quad.along0 * e.len, qa1 = quad.along1 * e.len, g = recess.grid, r = recess.rect, D = recess.depth;
+        const ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len;
+        const uAt = (a: number) => quad.u0 + (quad.u1 - quad.u0) * (a - qa0) / (qa1 - qa0);
+        const vAt = (z: number) => (quad.v0 ?? 0) + (quad.v1 - (quad.v0 ?? 0)) * (Math.max(quad.z0, Math.min(quad.z1, z)) - quad.z0) / (quad.z1 - quad.z0);
+        // Codes off the contact walls: accent.a < 255 makes the shader read tint.a as the foot, so it says "none" (255).
+        const footR = (z: number) => contactWalls ? footAt(z) : 255;
+        const put = (a: number, depth: number, z: number, u: number, vv: number, acc: number) => {
+          positions[v * 3] = e.x0 + ux * a - e.nx * depth; positions[v * 3 + 1] = e.y0 + uy * a - e.ny * depth; positions[v * 3 + 2] = z;
+          uvs[v * 2] = u; uvs[v * 2 + 1] = vv; layers[v] = quad.layer;
+          tints[v * 4] = quad.tint[0]; tints[v * 4 + 1] = quad.tint[1]; tints[v * 4 + 2] = quad.tint[2]; tints[v * 4 + 3] = acc === 255 ? quad.tint[3] : footR(z);
+          accents[v * 4] = quad.accent[0]; accents[v * 4 + 1] = quad.accent[1]; accents[v * 4 + 2] = quad.accent[2]; accents[v * 4 + 3] = acc;
+          thin[v * 2 + 1] = THIN_CLASS.wall;
+          return v++;
+        };
+        const base0 = v;
+        for (let gv = 0; gv < g.a.length; gv++) {
+          const a = g.a[gv], z = g.z[gv];
+          put(a === qa0 ? qa0 : a === qa1 ? qa1 : a, 0, z, a === qa0 ? quad.u0 : a === qa1 ? quad.u1 : uAt(a), z === quad.z0 ? quad.v0 ?? 0 : z === quad.z1 ? quad.v1 : vAt(z), contactWalls ? crownAt(z) : 255);
+        }
+        for (let t = 0; t < g.tris.length; t += 3) if (g.rect![t / 3] < 0) { indices[wi++] = base0 + g.tris[t]; indices[wi++] = base0 + g.tris[t + 1]; indices[wi++] = base0 + g.tris[t + 2]; }
+        // A face from four corners [a, depth, z, u, v], wound so it faces `n` (east, north, up), shade `ao(z, depth)`.
+        const face = (c: Array<[number, number, number, number, number]>, n: [number, number, number], ao: (z: number, d: number) => number) => {
+          const p = c.map(([a, d, z]) => [e.x0 + ux * a - e.nx * d, e.y0 + uy * a - e.ny * d, z]);
+          const x1 = p[1][0] - p[0][0], y1 = p[1][1] - p[0][1], z1 = p[1][2] - p[0][2], x2 = p[2][0] - p[0][0], y2 = p[2][1] - p[0][1], z2 = p[2][2] - p[0][2];
+          const flip = (y1 * z2 - z1 * y2) * n[0] + (z1 * x2 - x1 * z2) * n[1] + (x1 * y2 - y1 * x2) * n[2] < 0;
+          const ids = c.map(([a, d, z, u, vv]) => put(a, d, z, u, vv, encodeAo(ao(z, d))));
+          const o = flip ? [ids[0], ids[3], ids[2], ids[1]] : ids;
+          indices[wi++] = o[0]; indices[wi++] = o[1]; indices[wi++] = o[2]; indices[wi++] = o[0]; indices[wi++] = o[2]; indices[wi++] = o[3];
+        };
+        const out: [number, number, number] = [e.nx, e.ny, 0], along: [number, number, number] = [ux, uy, 0];
+        // The reveal darkens into the depth (less sky the deeper), the head most; the door darker toward its head.
+        const reveal = (lip: number, deep: number) => (_z: number, d: number) => lip + (deep - lip) * d / D;
+        const doorAo = (z: number) => DOOR_RECESS.doorFoot + (DOOR_RECESS.doorHead - DOOR_RECESS.doorFoot) * (z - r.z0) / (r.z1 - r.z0);
+        // The door, set back: the cells it replaces' uv.
+        face([[r.a0, D, r.z0, uAt(r.a0), vAt(r.z0)], [r.a1, D, r.z0, uAt(r.a1), vAt(r.z0)], [r.a1, D, r.z1, uAt(r.a1), vAt(r.z1)], [r.a0, D, r.z1, uAt(r.a0), vAt(r.z1)]], out, doorAo);
+        // Jambs: the wall beside the door, continued into the depth (u steps outward with depth: brick at its own scale).
+        const side = (a: number, dir: number) => face([[a, 0, r.z0, uAt(a - dir * 0), vAt(r.z0)], [a, D, r.z0, uAt(a - dir * D), vAt(r.z0)], [a, D, r.z1, uAt(a - dir * D), vAt(r.z1)], [a, 0, r.z1, uAt(a), vAt(r.z1)]], [along[0] * dir, along[1] * dir, 0], reveal(DOOR_RECESS.jamb[0], DOOR_RECESS.jamb[1]));
+        side(r.a0, 1); side(r.a1, -1);
+        // Head (faces down) and threshold (faces up): the wall above and below the door, continued into the depth.
+        face([[r.a0, 0, r.z1, uAt(r.a0), vAt(r.z1)], [r.a1, 0, r.z1, uAt(r.a1), vAt(r.z1)], [r.a1, D, r.z1, uAt(r.a1), vAt(r.z1 + D)], [r.a0, D, r.z1, uAt(r.a0), vAt(r.z1 + D)]], [0, 0, -1], reveal(DOOR_RECESS.head[0], DOOR_RECESS.head[1]));
+        face([[r.a0, 0, r.z0, uAt(r.a0), vAt(r.z0)], [r.a1, 0, r.z0, uAt(r.a1), vAt(r.z0)], [r.a1, D, r.z0, uAt(r.a1), vAt(r.z0 - D)], [r.a0, D, r.z0, uAt(r.a0), vAt(r.z0 - D)]], [0, 0, 1], reveal(DOOR_RECESS.sill[0], DOOR_RECESS.sill[1]));
+        addKind(quad.kind, g.rect!.filter(i => i < 0).length);
+        addKind('door-recess', RECESS_TRIS);
+        q++;
+        continue;
       }
       if (grid) {
         // Contact shade: the piece as its grid; position and uv by the single quad's linear rule, the shade in accent.a.
@@ -1759,11 +1829,54 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
 /** Contact shade: a registered part counts on a wall in its plane (normals within ~2.6 deg, planes within 5 cm). */
 const SHADE_PLANE_COS = 0.999, SHADE_PLANE_M = 0.05;
 
+/**
+ * `?wallOpenings=doors`: where a door piece's painted door lies, in edge metres (`a0..a1` the piece, `u0..u1` its cell u,
+ * reversed on a mirrored door bay) and heights (`z0..z1` the ground storey; the cell's v runs 0..1 over it). The door is
+ * at frac(u) in [axis - width/2, axis + width/2] (facadeOpenings.ts, read off the painter); the copy with the largest
+ * overlap counts. Null when it is narrower than DOOR_RECESS.minWidthM or not wholly on the piece.
+ */
+export function paintedDoorRect(a0: number, a1: number, u0: number, u1: number, z0: number, z1: number, door: DoorOpening): PieceRect | null {
+  if (!(a1 - a0 > 1e-3) || Math.abs(u1 - u0) < 1e-6) return null;
+  const c0 = door.axis - door.width / 2, c1 = door.axis + door.width / 2, lo = Math.min(u0, u1), hi = Math.max(u0, u1);
+  let best: [number, number] | null = null, bestW = 0;
+  for (let n = Math.floor(lo - c1); n <= Math.ceil(hi - c0); n++) {
+    const p = Math.max(lo, n + c0), q = Math.min(hi, n + c1);
+    if (q - p > bestW) { bestW = q - p; best = [p, q]; }
+  }
+  if (!best || bestW < (c1 - c0) - 1e-6) return null;
+  const at = (u: number) => a0 + (a1 - a0) * (u - u0) / (u1 - u0);
+  const [da0, da1] = [at(best[0]), at(best[1])].sort((x, y) => x - y);
+  const r = { a0: da0, a1: da1, z0: z0 + (z1 - z0) * door.bottom, z1: z0 + (z1 - z0) * door.top };
+  return r.a1 - r.a0 >= DOOR_RECESS.minWidthM && r.a0 >= a0 - 1e-6 && r.a1 <= a1 + 1e-6 && r.z1 > r.z0 + 0.5 && r.z1 <= z1 + 1e-6 ? r : null;
+}
+
+/** The door as painted in its cell (cell u, ground-storey v): an axis-unit plan's door is in unit terms, half a cell
+ *  from `doorU` (streetFacadeRendering.ts axisUnitOpenings), mapped back here. */
+function cellDoor(b: MeshBuilding, units: { openings: Openings; doorU: number } | null): DoorOpening {
+  if (b.recipe) return recipeBayOpenings(b.id, b.recipe, 'photo').door;
+  if (units) { const d = units.openings.door; return { ...d, axis: units.doorU + d.axis / 2, width: d.width / 2 }; }
+  return (b.openings ?? presetOpenings(b.id, b.style)).door;
+}
+
+/** A door recess on one wall piece: the piece cut around the door (its cells inside the door dropped), and the recess:
+ *  the door set back `depth` with the same layer and uv, two jambs, a head and a threshold. */
+export type DoorRecess = { grid: ShadeGrid; rect: PieceRect; depth: number };
+export function doorRecess(q: { e: Edge; along0: number; along1: number; z0: number; z1: number; z1Left?: number; z1Right?: number; doorRect?: PieceRect }): DoorRecess | null {
+  const r = q.doorRect, len = q.e.len;
+  if (!r || q.z1Left !== undefined || q.z1Right !== undefined) return null;
+  const qa0 = q.along0 * len, qa1 = q.along1 * len;
+  if (r.a0 < qa0 + 1e-3 || r.a1 > qa1 - 1e-3 || r.z0 < q.z0 - 1e-6 || r.z1 > q.z1 + 1e-6) return null;
+  const grid = wallShadeGrid({ a0: qa0, a1: qa1, z0: q.z0, z1: q.z1 }, [], { sunCos: 0, k: 1 }, [r]);
+  return { grid, rect: r, depth: DOOR_RECESS.depthM };
+}
+
 /** Contact shade, pass 2: what one wall piece carries. `crown`: its crown's line (the shader's band; null: none);
  *  `grid` (under = 'grid'): the piece cut at its under-part terms, shade per vertex in accent.a; `decals` (under = 'decal'):
  *  one small gradient patch per merged under-part run, `off` metres proud of the wall, the wall's own uv rule. */
 export type QuadContact = { crown: { line: number; sun: boolean } | null; grid: ShadeGrid | null; decals: ContactDecal[] };
 export type ContactDecal = { a: number[]; z: number[]; ao: number[]; tris: number[]; off: number };
+/** A door recess's own geometry: the set-back door and four reveal faces, 4 vertices and 2 triangles each. */
+const RECESS_VERTS = 20, RECESS_TRIS = 10;
 /** Decals stand this far proud of the wall, the next overlapping one DECAL_STEP_M further. */
 export const DECAL_OFF_M = 0.02, DECAL_STEP_M = 0.004;
 

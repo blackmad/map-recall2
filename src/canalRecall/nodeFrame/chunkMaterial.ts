@@ -17,7 +17,7 @@ import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing, type SceneLight } from './light.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
 import { contactShadeAt, decodeContact } from '../look/contactShadeGlsl.ts';
-import { contactShadeK, contactShadeOn } from '../wallShadeGrid.ts';
+import { contactShadeK, contactShadeOn, wallOpeningsDoors } from '../wallShadeGrid.ts';
 
 export type ChunkArrays = { uvs: Float32Array; layers: Uint8Array; tints: Uint8Array; accents: Uint8Array; accentSize?: 3 | 4 };
 export type ShadowFn = (x: number, y: number, z: number, nx: number, ny: number, nz: number) => number;
@@ -47,7 +47,7 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
   const mean = atlas.mean, size = atlas.size;
   let lastTri = -1, texPerM = 0;
   // Contact shade (look/contactShadeGlsl.ts): the GLSL's twin; accent.a decoded at the provoking (last) vertex.
-  const contact = contactShadeOn() && as === 4, csK = contact ? contactShadeK() : 1;
+  const contact = (contactShadeOn() || wallOpeningsDoors()) && as === 4, csK = contact ? contactShadeK() : 1;
   return {
     shade(s: ShadeInput, out: Float64Array): boolean {
       const { i0, i1, i2, b0, b1, b2 } = s, U = a.uvs;

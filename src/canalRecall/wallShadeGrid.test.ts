@@ -163,3 +163,37 @@ test('the building worker gets both flags (engine/workerPool.ts withWorkerFlags)
   const { withWorkerFlags } = await import('./engine/workerPool.ts');
   assert.equal(withWorkerFlags('w.js', '?contactShade=1&contactShadeK=0.6'), 'w.js?contactShade=1&contactShadeK=0.6');
 });
+
+test('worker flags: the under-part mode and the door recesses are forwarded too', async () => {
+  const { withWorkerFlags } = await import('./engine/workerPool.ts');
+  assert.equal(withWorkerFlags('w.js', '?contactShadeUnder=grid&wallOpenings=doors'), 'w.js?contactShadeUnder=grid&wallOpenings=doors');
+});
+
+test('door recess: the painted door read off the cell, mirrored, straddling; the piece cut around it', async () => {
+  const { paintedDoorRect, doorRecess, quadContact } = await import('./threeBuildingMesh.ts');
+  const door = { axis: 0.4, width: 0.3, bottom: 0.07, top: 0.75, fanlight: false };
+  // A 2 m door bay, cell u 3..4 (frac 0..1), ground storey 0..3.4 m: the door at u 3.25..3.55 = 0.5..1.1 m.
+  const r = paintedDoorRect(10, 12, 3, 4, 0, 3.4, door)!;
+  assert.deepEqual([r.a0, r.a1, r.z0, r.z1].map(x => +x.toFixed(6)), [10.5, 11.1, 0.238, 2.55]);
+  // Mirrored door bay (u sampled right to left): the door lands mirrored on the piece.
+  const m = paintedDoorRect(10, 12, 4, 3, 0, 3.4, door)!;
+  assert.deepEqual([m.a0, m.a1].map(x => +x.toFixed(6)), [10.9, 11.5]);
+  // A bay split across two wall edges with the door on the split: no rectangle; a narrow door: none.
+  assert.equal(paintedDoorRect(10, 10.6, 3, 3.3, 0, 3.4, door), null);
+  assert.equal(paintedDoorRect(10, 11, 3, 4, 0, 3.4, door), null, '0.3 m wide');
+  const e = { x0: 0, y0: 0, x1: 20, y1: 0, len: 20, nx: 0, ny: -1, hole: false };
+  const rec = doorRecess({ e, along0: 0.5, along1: 0.6, z0: 0, z1: 3.4, doorRect: r })!;
+  const g = rec.grid;
+  let kept = 0, dropped = 0;
+  for (let t = 0; t < g.tris.length; t += 3) {
+    const [p, q, s] = [g.tris[t], g.tris[t + 1], g.tris[t + 2]];
+    const area = Math.abs((g.a[q] - g.a[p]) * (g.z[s] - g.z[p]) - (g.a[s] - g.a[p]) * (g.z[q] - g.z[p])) / 2;
+    if (g.rect![t / 3] === 0) dropped += area; else kept += area;
+  }
+  assert.ok(Math.abs(dropped - 0.6 * (2.55 - 0.238)) < 1e-9);
+  assert.ok(Math.abs(kept + dropped - 2 * 3.4) < 1e-9);
+  assert.equal(doorRecess({ e, along0: 0.5, along1: 0.53, z0: 0, z1: 3.4, doorRect: r }), null, 'a door the piece does not hold');
+  assert.equal(doorRecess({ e, along0: 0.5, along1: 0.6, z0: 0, z1: 3.4 }), null);
+  // quadContact: nothing registered on the piece, nothing drawn.
+  assert.equal(quadContact({ e, along0: 0.5, along1: 0.6, z0: 0, z1: 3.4 }, [], 1, 'decal'), null);
+});

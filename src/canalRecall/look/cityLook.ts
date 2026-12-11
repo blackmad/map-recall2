@@ -913,7 +913,7 @@ else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLum
 #endif`);
       if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);
     };
-    const programKey = cityProgramKey(variant) + ('CITY_CONTACT_SHADE' in contact ? '|contactShade' : '');
+    const programKey = cityProgramKey(variant);
     material.customProgramCacheKey = () => programKey;
     // ThreeBuildings reads and writes these like a ShaderMaterial's uniforms.
     material.uniforms = uniforms;

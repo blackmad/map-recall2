@@ -30,7 +30,7 @@
  * The strength knob (`?contactShadeK`) is compiled in as a define: no uniform, no texture fetch. The define exists
  * only while the flag is on, and the flag is one value per page, so the program count does not change.
  */
-import { CONTACT_SHADE, contactShadeK, contactShadeOn } from '../wallShadeGrid.ts';
+import { CONTACT_SHADE, contactShadeK, contactShadeOn, wallOpeningsDoors } from '../wallShadeGrid.ts';
 
 /** The coded ranges of the crown line above a vertex, metres (top vertex: the line may sit a little below the wall's
  *  top when the crown part covers it, so the range starts below zero). */
@@ -92,9 +92,10 @@ export function contactShadeAt(z: number, mode: number, line: number, foot: numb
 
 const f = (v: number) => { const s = String(+v.toFixed(6)); return s.includes('.') || s.includes('e') ? s : `${s}.0`; };
 
-/** The defines a lit chunk material takes while the flag is on (empty off). */
+/** The defines a lit chunk material takes while the flag (or `?wallOpenings=doors`, whose recesses carry their shade
+ *  in accent.a) is on; empty off. */
 export function contactShadeDefines(search?: string): Record<string, string> {
-  if (!contactShadeOn(search)) return {};
+  if (!contactShadeOn(search) && !wallOpeningsDoors(search)) return {};
   const E = contactEdges(contactShadeK(search));
   return { CITY_CONTACT_SHADE: '', CS_CROWN_EDGE: f(E.crown), CS_SUN_EDGE: f(E.sun), CS_BASE_EDGE: f(E.base) };
 }

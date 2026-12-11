@@ -89,7 +89,8 @@ test('defines and shader: none off; on, one define set and the program key and t
   assert.ok(!('CITY_CONTACT_SHADE' in off.defines));
   assert.ok('CITY_CONTACT_SHADE' in on.defines);
   assert.ok(!('CITY_CONTACT_SHADE' in slot.defines));
-  assert.notEqual(on.customProgramCacheKey(), off.customProgramCacheKey());
+  // three keys a program by customProgramCacheKey and the defines: the define alone makes the on program distinct.
+  assert.equal(on.customProgramCacheKey(), off.customProgramCacheKey());
   const a = compiled(off), b = compiled(on);
   assert.doesNotMatch(a.fragmentShader + a.vertexShader, /vCs|cityContactShade/);
   assert.match(b.vertexShader, /vCsLine = position\.z/);
