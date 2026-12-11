@@ -11,7 +11,7 @@ import { retailGroundOn } from '../retailTemplates.js';
 import { glyphCellBox, LOGO_ATLAS_PATH, LOGO_ATLAS_2_PATH, retailLogoLayer } from '../retailLogos.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './palette.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailPageCount, retailRealOn, shopRoomBase } from '../retailPages.js';
-import { SHOP_ROOM_LAYERS, paintShopRoomLayer } from './shopRoomAtlas.js';
+import { shopRoomLayers, paintShopRoomLayer } from './shopRoomAtlas.js';
 import { retailIndie2On } from '../retailIndie2.js';
 import { FILLER_LAYERS, paintFillerLayer } from '../retailPaneFillers.js';
 import { shopVarietyOn } from '../shopVariety.js';
@@ -160,7 +160,7 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
     if (retailIndie2On()) for (let k = 0; k < GOODS2_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + goods2Base() + k, size, k, paintGoods2Layer); await yieldBudget(); }
     // Storefronts 2.0: 3 architectural ShopRoomAtlas layers (12 room families) for parallax interior mapping.
     const roomBase = shopRoomBase();
-    for (let k = 0; k < SHOP_ROOM_LAYERS; k++) { paintShopRoomPage(colour, mask, logoLayer + roomBase + k, size, k); await yieldBudget(); }
+    for (let k = 0, n = shopRoomLayers(); k < n; k++) { paintShopRoomPage(colour, mask, logoLayer + roomBase + k, size, k); await yieldBudget(); }
   }
   let brick: CanvasImageSource = document.createElement('canvas');
   if (look === 'photo') {

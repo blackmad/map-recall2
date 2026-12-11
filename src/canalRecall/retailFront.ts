@@ -23,7 +23,7 @@ import { CHAIN_TEMPLATES, signText, TEMPLATE_LOOKS, type RetailTemplate, type Te
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
-import { encodeShopRoomAccent, roomFamilyForTemplate, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
+import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 
 export type V3 = [number, number, number];
 export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number };
@@ -769,7 +769,7 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
   const passProps = shopPassOn() && !!shopPropsFor(input.template)?.inside;
   if (look.window === 'plate') {
     b.panel(c0, c1, FRONT.contentOutM, zr, head, '#20272c', false, 0.92);
-  } else if (look.goods && input.goods !== undefined && (!isGoods2(look.goods) || input.goods2 !== undefined)) {
+  } else if (look.goods && input.goods !== undefined && (!isGoods2(look.goods) || input.goods2 !== undefined) && !(input.shopRoom !== undefined && roomOverGoods(input.template, look.goods))) {
     // Keep all shop-specific window goods (cheese wheels, rubber ducks, doner spit, gelato counter, bread, books, etc.)
     const cell = goodsCell(look.goods), layer = (cell.block === 2 ? input.goods2! : input.goods) + cell.page, [u0, v0, u1, v1] = cell.rect;
     for (let k = 0; k < panes; k++) for (const [ti, t] of goodsTiles(c0 + k * pw, c0 + (k + 1) * pw).entries()) {

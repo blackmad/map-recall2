@@ -35,6 +35,9 @@ export const INDIE_TEMPLATES = ['eatery', 'takeaway', 'boutique', 'beautySalon',
 export const INDIE_BREAKOUT_TEMPLATES = [
   'chocolatier', 'deli', 'recordShop', 'toyShop', 'petShop', 'hardware', 'stationery',
   'tailor', 'fitness', 'hotel', 'cocktailBar', 'dentalClinic', 'veterinary',
+  // Lane shop-interiors-20261211 (shopKinds2.ts, `?shopKinds2=1`): refinements a row takes only through the extract's
+  // `refine` map with the flag on; appended last so every index above is unchanged.
+  'lighting', 'appliance', 'queerBar',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -227,6 +230,10 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   cocktailBar: { fascia: '#181822', letters: '#ff9838', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif' },
   dentalClinic: { fascia: '#eef3f2', letters: '#2a585c', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
   veterinary: { fascia: '#2c4e42', letters: '#f4f2ec', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
+  // Lane shop-interiors-20261211: no goods tiles; the glass shows the trade's room (look/shopRoomAtlas.ts, `?shopRooms2=1`).
+  lighting: { fascia: '#26231f', letters: '#f4e2b8', word: 'name', content: 'shelves', lit: true, face: 'serif' },
+  appliance: { fascia: '#f4f5f6', letters: '#1d5fb4', word: 'name', content: 'shelves', lit: true, face: 'condensed' },
+  queerBar: { fascia: '#1e1824', letters: '#ffd2ec', word: 'name', content: 'counter', lit: true, face: 'serif' },
 };
 
 /**
