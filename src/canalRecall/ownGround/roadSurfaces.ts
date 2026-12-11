@@ -149,15 +149,16 @@ export function setKerbShadowRoadLook(look: RoadLookId | null): void {
   kerbShadowWidth = look ? ROAD_LOOK_OPTIONS[look].kerbShadowM : KERB_SHADOW_M;
 }
 /**
- * kerbGutter (lane street-fixes-20261211, feedback 92c11038 De Clercqstraat and 82a2c4e9 Nicolaas Beetsstraat, "black-ish
- * shading that moves when I move the camera"): measured at both notes' first-person poses (pitch 85, eye 1.6 m), with and
- * without the sun's shadow map (identical: not a cast shadow), the dark band is the kerb shadow ramp itself. Road look B
- * made it 0.8 m wide so the step reads from the phone's chase camera; from the rider's eye it is a metre-wide smudge on
- * the cycle path and the klinkers whose apparent size swings with the view, and its flat outer tone does not meet the
- * textured surface. The panoramas show a gutter: a dark line a hand wide at the foot of the face. KERB_GUTTER keeps that
- * core dark and only a faint tail (`tailShare` of the darkening) out to the ramp's old reach (kerbShadowWidth), so the step still reads from afar.
+ * kerbGutter (lane street-fixes-20261211, feedback 92c11038 De Clercqstraat, 82a2c4e9 Nicolaas Beetsstraat: "black-ish
+ * shading that moves when I move the camera"; 1c053e46 and 3802ecd9 showed the same band in red). Measured at the notes'
+ * first-person poses (pitch 85, eye 1.6 m), with and without the sun's shadow map (identical: not a cast shadow): the
+ * band is the kerb shadow ramp. Road look B made it 0.8 m wide so the step reads from the phone's chase camera; it is an
+ * untextured vertex-tinted strip in the kerb material, so from the rider's eye it reads as a metre-wide smooth smudge
+ * over the klinkers and the cycle path, its apparent size swinging with the view, and a 30 % tail (round 1 of this
+ * trial) still drew the smooth strip. The panoramas show a gutter: a dark line a hand wide at the foot of the face.
+ * KERB_GUTTER draws only that: the ramp `coreM` wide, from the groove tint to the low side's tone.
  */
-export const KERB_GUTTER = { coreM: 0.14, tailShare: 0.3 } as const;
+export const KERB_GUTTER = { coreM: 0.2 } as const;
 /**
  * kerbEnds (lane street-fixes-20261211, feedback 1c053e46 Jacob van Lennepstraat "why is there only a little sliver of
  * red here?" and 3802ecd9 Brederodestraat): the shadow ramp ends in the low side's own tone so it fades into it, but the
@@ -186,7 +187,6 @@ export function kerbEndPieces(line: readonly Vec2[], into: number, fallback: Tin
   }
   return out.length ? out : [{ pts: line.slice(), end: fallback }];
 }
-function mixTint(a: Tint, b: Tint, t: number): Tint { return [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t) as Tint; }
 /** The shadow ramp's width: KERB_SHADOW_M, or the road look option's (round 2: 0.45 m did not read at 1:1 on the phone). */
 let kerbShadowWidth = KERB_SHADOW_M;
 
@@ -893,10 +893,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
     for (const { pts, end } of pieces) {
       if (input.kerbGutter) {
-        // kerbGutter: the dark core a gutter wide, then a faint tail to the low side's own tone (KERB_GUTTER).
-        const mid = mixTint(end, KERB_SHADOW_TINT, KERB_GUTTER.tailShare), coreM = Math.min(KERB_GUTTER.coreM, kerbShadowWidth), tailM = kerbShadowWidth - coreM;
-        ribbon(kerb, pts, -into * coreM / 2, coreM, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: mid } : { left: mid, right: KERB_SHADOW_TINT } });
-        if (tailM > 0.01) ribbon(kerb, pts, -into * (coreM + tailM / 2), tailM, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: mid, right: end } : { left: end, right: mid } });
+        // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
+        const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
+        ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
       } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
     }
     // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the

@@ -53,7 +53,7 @@ test('fd835ca9 Hennetjesbrug (BRU0179): outside the belt a classic humped steel 
   assert.equal(measuredKind('masonry-arch', 14, 0.6, 12, { material: 'masonry', classic: true, light: false, movable: false }, null, false), 'arch');
 });
 
-test('92c11038 / 82a2c4e9 kerb gutter: the shadow reaches no further than before, dark only a gutter wide, off: identical', async () => {
+test('92c11038 / 82a2c4e9 kerb gutter: the shadow reaches no further than before, dark only a gutter wide, off: identical (round 2: no tail)', async () => {
   const { buildRoadSurfaces, kerbEdges, RoadIndex, KERB_GUTTER, kerbShadowTint, kerbShadowEnds } = await import('./roadSurfaces.js');
   const { encodeLine } = await import('./parks.js');
   // A carriageway (y < 0) against a footway (y > 0): one kerb along y = 0, the low side below it.
@@ -69,7 +69,8 @@ test('92c11038 / 82a2c4e9 kerb gutter: the shadow reaches no further than before
   // Darkening of a vertex as a share of the face's (0: the asphalt's own tone, 1: the groove tint).
   const darkening = (c: ArrayLike<number>, i: number) => Math.max(...[0, 1, 2].map(k => (end[k] - c[i + k]) / (end[k] - tint[k])));
   const far = (m: typeof before) => { let r = 0; for (let i = 0; i < m.positions.length; i += 3) if (m.positions[i + 1] < 0) r = Math.max(r, -m.positions[i + 1]); return r; };
-  for (let i = 0; i < after.positions.length; i += 3) if (after.positions[i + 1] < -KERB_GUTTER.coreM - 1e-6) assert.ok(darkening(after.colors!, i) <= KERB_GUTTER.tailShare + 1e-6, `tail vertex ${after.positions[i + 1]} darkening ${darkening(after.colors!, i)}`);
+  // Nothing of the shadow lies further than the gutter from the face.
+  for (let i = 0; i < after.positions.length; i += 3) if (after.positions[i + 1] < 0 && darkening(after.colors!, i) > 1e-6) assert.ok(-after.positions[i + 1] <= KERB_GUTTER.coreM + 1e-6, `shadow vertex ${after.positions[i + 1]}`);
   let core = 0; for (let i = 0; i < before.positions.length; i += 3) if (before.positions[i + 1] < 1e-6) core = Math.max(core, darkening(before.colors!, i));
   assert.ok(far(after) <= far(before) + 1e-6, `${far(after)} vs ${far(before)}`);
   assert.ok(core > 0.99, 'the face end stays the groove tint');
