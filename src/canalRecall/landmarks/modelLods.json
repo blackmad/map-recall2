@@ -10392,12 +10392,12 @@
   }
  },
  "herengracht-464-474": {
-  "sourceHash": "b86e08a06eed60d8",
+  "sourceHash": "fe4e8055f1024ded",
   "buildVersion": 2,
   "bytes": 55956,
   "triangles": 2969,
   "lod2": {
-   "sourceHash": "b86e08a06eed60d8",
+   "sourceHash": "fe4e8055f1024ded",
    "buildVersion": 6,
    "bytes": 13400,
    "triangles": 396,

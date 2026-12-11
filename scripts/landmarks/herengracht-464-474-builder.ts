@@ -201,7 +201,7 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
       slab(tools, F.f, 3.725, 18.97, 7.3, 0.7, 0.3, C.b474, -0.1);
       poly(tools, F.f, ax474[1], 19.67, [[-0.95, 0], [0.95, 0], [0.95, 0.55], [0.7, 0.95], [0, 1.18], [-0.7, 0.95], [-0.95, 0.55]], 0.4, C.b474, -0.2);
       // ---- 472: plinth ledge, corner lisenes, door case and stoop, panels, cornice, attic with its balustrade and piers
-      longBand(tools, F, 7.45, 22.32, 1.72, 1.95, 0.1, C.stone);
+      longBand(tools, F, 7.45, 22.32, 1.72, 1.98, 0.1, C.stone);
       for (const s of [7.6, 22.17]) slab(tools, F.f, s, 1.95, 0.3, 11.77, 0.06, C.stone, 0);
       slab(tools, F.f, 15.02, 0, 2.2, 1.95, 1.4, C.grey, 0);
       for (const s of [14.1, 15.94]) slab(tools, F.f, s, 1.95, 0.3, 4.65, 0.1, C.stone, 0);
@@ -354,14 +354,14 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
       for (const s of [2.13, 5.55]) slab(tools, F.f, s, 13.3, 0.6, 1.0, 0.2, C.sand, 0.04);
       for (const s of ax6s) {
         surround(tools, F, s, 1.45, 4.25, 7.85, 0.15, C.sand, 0.08, 0.06);
-        surround(tools, F, s, 1.45, 9.65, 12.25, 0.15, C.sand, 0.08, 0.06);
+        surround(tools, F, s, 1.45, 9.62, 12.25, 0.15, C.sand, 0.08, 0.06);
         slab(tools, F.f, s, 13.3, 1.8, 0.25, 0.14, C.grey, 0);
         slab(tools, F.f, s, 9.4, 1.8, 0.25, 0.14, C.grey, 0);
       }
       longBand(tools, F, 0, 13.79, 15.63, 16.73, 0.06, C.sand);
       for (let s = 0.7; s < 13.4; s += 0.95) slab(tools, F.f, s, 16.2, 0.22, 0.5, 0.25, C.sand, 0.06);
       longBand(tools, F, 0, 13.79, 16.73, 17.0, 0.25, C.sand);
-      longBand(tools, F, 0, 13.79, 17.0, 17.43, 0.55, C.sand);
+      longBand(tools, F, 0, 13.79, 17.0, 17.47, 0.55, C.sand);
       // the red back part: shop canopy band, stone cornice band, arch over the top window
       longBand(tools, F, 13.79, 18.37, 3.35, 3.85, 0.3, C.stone);
       longBand(tools, F, 13.79, 18.37, 11.2, 11.95, 0.3, C.stone);
