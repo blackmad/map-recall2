@@ -63,10 +63,14 @@ export interface BayVariant {
   head?: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat';
   /** Lane C: a keystone at the crown of a stone arch head. */
   keystone?: boolean;
+  /** Lane C pass 2 (`?modernWindows=1`, look/modernWindows.ts): the frame's colour in place of the tone's literal. */
+  frameHex?: string;
+  /** Lane C pass 2: a light sill board under the window (post-1945 fronts). Absent: no sill, as before. */
+  sill?: 'board';
 }
 
 export const variantKey = (v: BayVariant, look: Look) =>
-  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}`;
+  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}`;
 
 /** Building-level choices, derived from a seed so every wall of a building agrees. */
 export function buildingStyle(seed: string, archetype: Archetype): Omit<BayVariant, 'kind'> & { shop: boolean } {
@@ -238,7 +242,9 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (shape === 'segmental') { segmentalPath(ctx,x-11,y-11,w+22,h+22,headRise+3); ctx.fill(); }
     else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
   }
-  const frameColour = v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2';
+  const frameColour = v.frameHex ?? (v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2');
+  // Lane C pass 2: a light sill board under the opening, its shadow on the wall below.
+  if (v.sill === 'board') { p.fill('ink', '#dcd8cf'); ctx.fillRect(x - 6, y + h, w + 12, 7); p.shade(() => { ctx.fillStyle = 'rgba(30,22,16,0.35)'; ctx.fillRect(x - 6, y + h + 7, w + 12, 4); }); }
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
   if (shape === 'segmental') segmentalPath(ctx,x,y,w,h,headRise);
   else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); }

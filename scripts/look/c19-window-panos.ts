@@ -21,13 +21,17 @@ const [out, ...specs] = process.argv.slice(2);
 if (!out || !specs.length) { console.error('usage: c19-window-panos.ts <out dir> <name>:<lat>,<lng>:<heading>[:<vfov>] ...'); process.exit(2); }
 const W = 1600, H = 1200;
 for (const spec of specs) {
-  const [name, ll, heading, vfov, up] = spec.split(':');
+  const [name, ll, h0, vfov, up] = spec.split(':'); let heading = h0;
   const [lat, lng] = ll.split(',').map(Number);
   const here = lngLatToRd([lng, lat]);
-  const panos = (await listPanosNear([lng, lat], 15)).map(p => { const r = cameraRd(p); return { p, d: Math.hypot(r.x - here.x, r.y - here.y), year: captureYear(p) }; })
-    .filter(c => c.d <= 15).sort((a, b) => b.year - a.year || a.d - b.d);
-  if (!panos.length) { console.warn(`${name}: no panorama within 15 m`); continue; }
+  // `auto` heading (pass 2): the point is a building, not a street; take the nearest capture within 60 m whose camera is
+  // 12 m or more away, and aim it at the point.
+  const auto = heading === 'auto', reach = auto ? 60 : 15;
+  const panos = (await listPanosNear([lng, lat], reach)).map(p => { const r = cameraRd(p); return { p, r, d: Math.hypot(r.x - here.x, r.y - here.y), year: captureYear(p) }; })
+    .filter(c => c.d <= reach && (!auto || c.d >= 12)).sort((a, b) => auto ? a.d - b.d : b.year - a.year || a.d - b.d);
+  if (!panos.length) { console.warn(`${name}: no panorama within ${reach} m`); continue; }
   const pick = panos[0], at: [number, number] = [pick.p.geometry.coordinates[0], pick.p.geometry.coordinates[1]];
+  if (auto) heading = String(((Math.atan2(here.x - pick.r.x, here.y - pick.r.y) * 180 / Math.PI) + 360) % 360);
   const fp: FramePose = { rd: lngLatToRd(at), lngLat: at, eyeHeightM: PANO_EYE_HEIGHT_M, cameraNap: null, headingDeg: Number(heading), lookDownDeg: -Number(up ?? 8), vfovDeg: Number(vfov ?? 55), width: W, height: H, clipped: [] };
   const img = await loadEquirect(pick.p, 'full');
   if (!img) { console.warn(`${name}: ${pick.p.pano_id} did not load`); continue; }
