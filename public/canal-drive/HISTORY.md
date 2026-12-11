@@ -10,7 +10,8 @@
 - **Gate units: one process per slot** (`scripts/check-canal/units.ts`).
   - The runner gave each step one slot, but 38 steps are `node --test` over many files (113, 90, 78, 69…), and Node runs cores − 1 files at once per step. Eleven slots were up to 140 processes.
   - Steps are now expanded into 985 units: one per test file, the parts of an `&&` chain in order, a command two steps share run once (34 test files were in two steps), and commands started without the `npm run` wrapper. Five steps stay whole (the two browser specs, Storybook, two with shell syntax).
-  - An 8-slot run peaks at 18–28 processes. On CI a slot is one process too, so the default there is every core.
+  - An 8-slot run peaks at 18–28 processes.
+  - CI keeps 3 slots on its 4-core runner. Every core was tried in the pull request's first run: the look spec timed out booting the game beside four busy units, and `check:osm-under-models` took 289 s against 124 s for no shorter job.
 - **Result cache** (`scripts/gate/trace.mjs`, `results.ts`).
   - Each unit runs under a tracer, loaded into every Node process and thread it starts, that records the modules it loaded and the files it read, listed, probed and wrote. Inputs are recorded, not declared: a hand-written list for 985 units would be wrong within a week.
   - A unit that passed is skipped while every input is unchanged and its outputs are as it left them. Greens live in `.cache/gate/results`, shared by every worktree, for 7 days; a unit whose own sources call `new Date()` is trusted for the day only.
