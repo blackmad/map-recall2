@@ -3,6 +3,8 @@
 // Lane r25-c-shop-looks-20261129: the classifier pins here are round 3's (a Relay newsagent has no template); round 4's
 // trade families (`?retailIndie3`) are pinned in retailIndie3.test.ts.
 (globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
+// signFlush is default on since 2026-12-11; these pin the pre-flush lettering and atlas paths (signFlush*.test.ts pin the flush).
+(globalThis as { __canalRecallSignFlush?: boolean }).__canalRecallSignFlush = false;
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isIndieTemplate } from './retailIndependents.js';
