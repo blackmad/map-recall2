@@ -22,7 +22,7 @@ import { namedStreets } from '../buurt-generators/generate.ts';
 import { WorldCellReader } from '../../src/canalRecall/world/worldCells.ts';
 import { cellOf } from '../../src/canalRecall/world/cellGrid.ts';
 import { centrumPands, type CentrumWijk } from '../../src/canalRecall/centrumLook/census.ts';
-import { buildPriors, generateCentrumLook, roofStoreyFor, HELD_LOOKS, LIMITS, LOOK_REF, type CentrumTarget, type HeldLook, type PriorSample } from '../../src/canalRecall/centrumLook/generate.ts';
+import { buildPriors, generateCentrumLook, houseSubFronts, priorFor, periodOfYear, splitFractions, roofStoreyFor, SPLIT, HELD_LOOKS, LIMITS, LOOK_REF, type CentrumTarget, type HeldLook, type PriorSample } from '../../src/canalRecall/centrumLook/generate.ts';
 import { CENTRUM_LOOK_STAGED_PATH } from '../../src/canalRecall/centrumLook/flag.ts';
 import type { RowFrontRecord } from '../../src/canalRecall/houseLine/rowFront.ts';
 import type { JudgedFamily } from '../../src/canalRecall/houseSpec/judgedColour.ts';
@@ -89,6 +89,11 @@ if (cellsCache) {
   }
 }
 
+// ---- street rows (fronts and series)
+const rows = districtRows(pands, namedStreets(), { singles: true });
+const frontWidth = new Map<string, number>();
+for (const r of rows.rows) for (const m of r.members) frontWidth.set(norm(m.pand.id), m.front.lengthM);
+
 // ---- held looks and the priors measured on them
 const held = new Map<string, { look: HeldLook; rec: RowFrontRecord }>();
 const samples: PriorSample[] = [];
@@ -103,7 +108,8 @@ for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators
     cornice: rec.series?.cornice, corniceDress: rec.series?.corniceDress, glazing: rec.series?.glazing?.kind, whiteFrames: rec.series?.look?.whiteFrames,
     wallFamily, pitchM: eaves && rec.storeys ? eaves / rec.storeys : undefined,
   });
-  if (p && !described.has(id)) {
+  // Held records after LIMITS.maxYear stay with the depth/row-colour lane's run designs (integrator, round 46).
+  if (p && !described.has(id) && (p.year === null || p.year <= LIMITS.maxYear)) {
     // A held record with no roof storey drew a flat lid at its top; under a 3DBAG crown it takes the pitched roof storey
     // (generate.ts roofStoreyFor; a gabled front's roof from the gable's foot to its apex).
     let out = rec;
@@ -116,9 +122,26 @@ for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators
   }
 }
 const priors = buildPriors(samples);
+// A held record that is all period default (no photo read: its eaves are a period default, no traced windows or
+// sub-fronts) on a wide old pand drew one front with one window grid over several houses (Prins Hendrikkade 176, 27 m,
+// David's slab): split it as the look splits its own (generate.ts SPLIT, houseSubFronts), keeping its line and design.
+let heldSplit = 0;
+for (const [id, h] of held) {
+  const p = pandById.get(id)!, rec = h.rec, w = frontWidth.get(id);
+  if (!w || rec.subFronts?.length || rec.windows?.length || rec.topM === null || rec.crown.family !== 'cornice') continue;
+  if (!/^period-default/.test(String(rec.sources?.eaves ?? '')) || register.get(id)?.gable) continue;
+  if (!(w >= SPLIT.minM && w <= SPLIT.maxM && (p.year === null || p.year <= SPLIT.maxYear))) continue;
+  const pr = priorFor(priors, buurtOf.get(p.id)!.slice(0, 2) as CentrumWijk, periodOfYear(p.year));
+  if (!pr) continue;
+  const fr = splitFractions(id, w, SPLIT.houseM);
+  const able = p.eavesM !== null && p.ridgeM !== null && p.ridgeM - p.eavesM >= LIMITS.gableMinRiseM && p.roofCode !== 1 && p.roofCode !== 2;
+  const subFronts = houseSubFronts(fr, { pandId: id, widthM: w, topM: rec.topM, ridgeM: p.ridgeM, year: p.year, able }, pr.prior, 'brown-brick');
+  held.set(id, { look: h.look, rec: { ...rec, subFronts, spanM: +w.toFixed(2), sources: { ...rec.sources, subFronts: `period-default: ${LOOK_REF}: ${subFronts.length} houses on a ${w.toFixed(1)} m pand of all period defaults (BAG merges houses), walls and crowns from the ${pr.ref} prior` } } });
+  heldSplit++;
+}
+console.error(`held records split into houses: ${heldSplit}`);
 
 // ---- rows and targets
-const rows = districtRows(pands, namedStreets(), { singles: true });
 const targets: CentrumTarget[] = [];
 const skipped: Array<{ pandId: string; reason: string }> = [];
 for (const r of rows.rows) for (const s of r.series) for (const m of s.members) {

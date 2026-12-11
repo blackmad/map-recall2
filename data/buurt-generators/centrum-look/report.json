@@ -1,77 +1,77 @@
 {
- "generatedAt": "2026-12-11T20:39:46.964Z",
+ "generatedAt": "2026-12-11T22:39:57.073Z",
  "pands": 16168,
  "described": 21963,
- "held": 4815,
- "generated": 2731,
- "skipped": 7658,
+ "held": 2343,
+ "generated": 1553,
+ "skipped": 11308,
  "skippedReasons": {
   "minor": 5218,
-  "no-front": 196,
-  "built N": 2093,
-  "front N m": 147,
-  "front top N": 4
+  "no-front": 197,
+  "built N": 5825,
+  "front top N": 4,
+  "front N m": 64
  },
  "byWijk": {
+  "AF": {
+   "held": 332,
+   "generated": 0,
+   "gabled": 94,
+   "skipped": 921
+  },
   "AJ": {
    "held": 0,
-   "generated": 579,
-   "gabled": 30,
-   "skipped": 565
-  },
-  "AF": {
-   "held": 560,
-   "generated": 0,
-   "gabled": 165,
-   "skipped": 693
+   "generated": 209,
+   "gabled": 24,
+   "skipped": 935
   },
   "AC": {
-   "held": 773,
-   "generated": 150,
-   "gabled": 284,
-   "skipped": 612
-  },
-  "AH": {
-   "held": 877,
-   "generated": 4,
-   "gabled": 196,
-   "skipped": 742
+   "held": 584,
+   "generated": 111,
+   "gabled": 242,
+   "skipped": 840
   },
   "AA": {
    "held": 0,
-   "generated": 435,
-   "gabled": 107,
-   "skipped": 793
+   "generated": 202,
+   "gabled": 77,
+   "skipped": 1026
   },
   "AE": {
    "held": 0,
-   "generated": 528,
-   "gabled": 147,
-   "skipped": 531
+   "generated": 445,
+   "gabled": 121,
+   "skipped": 614
   },
-  "AB": {
-   "held": 1604,
-   "generated": 1,
-   "gabled": 410,
-   "skipped": 1887
+  "AH": {
+   "held": 359,
+   "generated": 0,
+   "gabled": 122,
+   "skipped": 1264
   },
   "AG": {
-   "held": 1001,
+   "held": 748,
    "generated": 0,
-   "gabled": 301,
-   "skipped": 674
+   "gabled": 247,
+   "skipped": 927
   },
   "AD": {
    "held": 0,
-   "generated": 701,
-   "gabled": 191,
-   "skipped": 554
+   "generated": 555,
+   "gabled": 160,
+   "skipped": 700
+  },
+  "AB": {
+   "held": 320,
+   "generated": 0,
+   "gabled": 141,
+   "skipped": 3172
   },
   "AK": {
    "held": 0,
-   "generated": 333,
-   "gabled": 40,
-   "skipped": 604
+   "generated": 31,
+   "gabled": 15,
+   "skipped": 906
   },
   "??": {
    "held": 0,

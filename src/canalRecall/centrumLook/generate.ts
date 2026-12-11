@@ -40,7 +40,9 @@ export const WIJK_PRIOR: Readonly<Record<CentrumWijk, readonly HeldLook[]>> = {
   AF: ['nieuwmarkt-lastage'], AG: ['belt'], AH: ['de-weteringschans'], AJ: ['de-weteringschans', 'nieuwmarkt-lastage'], AK: ['nieuwmarkt-lastage', 'jordaan'],
 };
 /** The look's limits: pands built after MAX_YEAR, fronts wider than MAX_FRONT_M or with eaves outside EAVES_M stay generic. */
-export const LIMITS = { maxYear: 1914, maxFrontM: 20, minFrontM: 2.2, eavesM: [5, 30] as const, narrowM: 8.5, gableMinRiseM: 2, gableMaxRiseM: 6.5, gableBeforeYear: 1800 } as const;
+/** maxYear 1850 (integrator 2026-12-11, round 46): window design and wall tone of generic 1860-1914 and post-war houses
+ *  belong to the depth/row-colour lane (look/c19Windows.ts, look/wallFamilies.ts); this look draws the pre-1851 houses. */
+export const LIMITS = { maxYear: 1850, maxFrontM: 20, minFrontM: 2.2, eavesM: [5, 30] as const, narrowM: 8.5, gableMinRiseM: 2, gableMaxRiseM: 6.5, gableBeforeYear: 1800 } as const;
 /** A roof storey is stated when 3DBAG's ridge stands this far over its eaves (m); its rise is clamped to ROOF_RISE_M. */
 export const ROOF_MIN_RISE_M = 1.5;
 export const ROOF_RISE_M = [1.5, 7] as const;
@@ -53,6 +55,20 @@ export function roofStoreyFor(eavesM: number | null, ridgeM: number | null, roof
   if (!(rise >= ROOF_MIN_RISE_M)) return { storey: { kind: 'none', riseM: 0, dormers: [] }, why: `no 3DBAG crown over the eaves (${rise.toFixed(1)} m): no roof storey` };
   const riseM = +Math.min(ROOF_RISE_M[1], Math.max(ROOF_RISE_M[0], rise)).toFixed(2), material = roofSlot === 'slate' ? 'slate' as const : 'tile' as const;
   return { storey: { kind: 'pitched', riseM, material, dormers: [] }, why: `3DBAG ridge ${ridgeM} m over eaves ${eavesM} m: a pitched roof storey of ${riseM} m (${roofSlot === 'slate' ? 'slate, the roof-facts slot' : 'tile, the period default'})` };
+}
+/** The houses of a split pand (fractions `fr`): each its own wall (a pick from the prior) and crown (the gable share per
+ *  house, as a narrow front, under a 3DBAG crown), all on the pand's cornice line `topM`. */
+export function houseSubFronts(fr: readonly number[], f: { pandId: string; widthM: number; topM: number; ridgeM: number | null; year: number | null; able: boolean }, prior: Prior, fallback: JudgedFamily): NonNullable<RowFrontRecord['subFronts']> {
+  const rise = f.ridgeM !== null ? f.ridgeM - f.topM : 0;
+  return fr.slice(1).map((a1, i) => {
+    const a0 = fr[i], sw = (a1 - a0) * f.widthM, seed = `${f.pandId}:house:${i}`;
+    const fam = pick(prior.walls, `${seed}:wall`) ?? fallback;
+    const gab = f.able && sw < LIMITS.narrowM && (f.year ?? 1700) < LIMITS.gableBeforeYear && unit(`${seed}:gabled`) < prior.gableShare ? pick(prior.gables, `${seed}:gable`) : undefined;
+    const r = gab ? Math.min(Math.max(rise, LIMITS.gableMinRiseM), FAMILY_RISE[gab] ?? 3.2, LIMITS.gableMaxRiseM) : 0;
+    const subTop = gab ? +Math.min(f.ridgeM ?? f.topM, f.topM + r).toFixed(2) : +f.topM.toFixed(2);
+    return { a0: +a0.toFixed(4), a1: +a1.toFixed(4), wallHex: variedTone(fam, seed), eavesM: +f.topM.toFixed(2), topM: subTop,
+      ...(gab && subTop - f.topM > 0.5 ? { crown: { family: gab, riseM: +(subTop - f.topM).toFixed(2), ...(gab === 'neck' || gab === 'bell' ? { atticWindows: 1 } : {}), dress: 'belt' as const } } : {}) };
+  });
 }
 /** Sub-front fractions for a wide pand: n houses of near-equal width, each varied by up to +-12 % by the pand's id. */
 export function splitFractions(pandId: string, widthM: number, houseM: number): number[] {
@@ -242,15 +258,7 @@ export function generateCentrumLook(targets: readonly CentrumTarget[], priors: P
       // A wide old pand: houses of the series' width, each its own wall (a pick from the prior) and crown (the gable share
       // per house, as a narrow front), parted by party-wall breaks; the pand keeps its cornice line and its 3DBAG roof.
       const fr = splits && !gabled ? splitFractions(t.pandId, w, houseM) : null;
-      const subFronts: NonNullable<RowFrontRecord['subFronts']> | undefined = fr ? fr.slice(1).map((a1, i) => {
-        const a0 = fr[i], sw = (a1 - a0) * w, seed = `${t.pandId}:house:${i}`;
-        const fam = pick(prior.walls, `${seed}:wall`) ?? wallFamily;
-        const gab = able && sw < LIMITS.narrowM && (t.year ?? 1700) < LIMITS.gableBeforeYear && unit(`${seed}:gabled`) < prior.gableShare ? pick(prior.gables, `${seed}:gable`) : undefined;
-        const r = gab ? +Math.min(Math.max(rise, LIMITS.gableMinRiseM), FAMILY_RISE[gab] ?? 3.2, LIMITS.gableMaxRiseM).toFixed(2) : 0;
-        const subTop = gab ? +Math.min(t.ridgeM ?? top, top + r).toFixed(2) : +top.toFixed(2);
-        return { a0: +a0.toFixed(4), a1: +a1.toFixed(4), wallHex: variedTone(fam, seed), eavesM: +top.toFixed(2), topM: subTop,
-          ...(gab && subTop - top > 0.5 ? { crown: { family: gab, riseM: +(subTop - top).toFixed(2), ...(gab === 'neck' || gab === 'bell' ? { atticWindows: 1 } : {}), dress: 'belt' as const } } : {}) };
-      }) : undefined;
+      const subFronts = fr ? houseSubFronts(fr, { pandId: t.pandId, widthM: w, topM: top, ridgeM: t.ridgeM, year: t.year, able }, prior, wallFamily) : undefined;
       const bays = subFronts ? subFronts.reduce((s, f) => s + beltBays((f.a1 - f.a0) * w), 0) : beltBays(w);
       const roof = roofStoreyFor(eavesM, t.ridgeM, t.roofSlot);
       // A gabled front's roof rises from the gable's foot to its apex (the saddle behind the gable).

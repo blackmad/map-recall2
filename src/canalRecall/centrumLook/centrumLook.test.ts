@@ -94,9 +94,9 @@ test('a wide undated old pand splits into houses with party walls; a stated one 
   assert.equal(late.records.length, 0);
 });
 
-test('after 1914, outside the width or height limits: left to the generic path', () => {
+test('after 1850, outside the width or height limits: left to the generic path', () => {
   const { records, skipped } = generateCentrumLook([
-    target({ pandId: 'a', year: 1930, series: 'x1' }), target({ pandId: 'b', front: { street: 'X', lengthM: 50 }, series: 'x2' }), target({ pandId: 'c', eavesM: 3, ridgeM: 3.5, heightM: 3.4, series: 'x3' }),
+    target({ pandId: 'a', year: 1880, series: 'x1' }), target({ pandId: 'b', front: { street: 'X', lengthM: 50 }, series: 'x2' }), target({ pandId: 'c', eavesM: 3, ridgeM: 3.5, heightM: 3.4, series: 'x3' }),
   ], PRIORS);
   assert.equal(records.length, 0);
   assert.equal(skipped.length, 3);
