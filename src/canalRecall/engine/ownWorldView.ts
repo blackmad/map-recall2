@@ -78,7 +78,7 @@ import { LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsRequested, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -1520,13 +1520,14 @@ export class OwnWorldView implements WorldViewOracles {
         try { asked = typeof prefs.parseChasePitchBase === 'function' ? prefs.parseChasePitchBase(new URLSearchParams(g.location.search).get('chasePitch')) : null; } catch (_) { /* none */ }
         this.chasePitchBase = asked;
       }
-      return this.chasePitchBase == null ? prefs.chasePitch(this._cameraTilt || 0) : prefs.chasePitch(this._cameraTilt || 0, this.chasePitchBase);
+      const base = this.camView === 'close' ? CLOSE_CHASE_PITCH_DEG : this.chasePitchBase;
+      return base == null ? prefs.chasePitch(this._cameraTilt || 0) : prefs.chasePitch(this._cameraTilt || 0, base);
     }
     return Math.max(0, Math.min(60, base + (this._cameraTilt || 0)));
   }
   zoomOffsetForViewMode(viewMode: string): number {
     if (viewMode === 'cockpit') return globalNum('COCKPIT_ZOOM_OFFSET', 1.45);
-    if (viewMode === 'chase') return globalNum('CHASE_ZOOM_OFFSET', 0.3);
+    if (viewMode === 'chase') return globalNum('CHASE_ZOOM_OFFSET', 0.3) + (this.camView === 'close' ? CLOSE_CHASE_ZOOM_EXTRA : 0);
     return 0;
   }
   get _pitchSmoothed(): number | null { return this.solver.pitchSmoothed; }
@@ -1746,7 +1747,9 @@ export class OwnWorldView implements WorldViewOracles {
     this.riderCovered = r.covered;
   }
   // ---- first-person camera (engine/fpsCamera.ts, issue #171) ----
-  private fps = (() => { try { return fpsRequested(globalThis.location?.search ?? '', globalThis.localStorage?.getItem('canalRecallCam') ?? null); } catch { return false; } })();
+  /** The rider camera V cycles (fpsCamera.ts CamView): chase, close chase, first person. */
+  private camView: CamView = (() => { try { return camViewRequested(globalThis.location?.search ?? '', globalThis.localStorage?.getItem('canalRecallCam') ?? null); } catch { return 'chase' as CamView; } })();
+  private get fps(): boolean { return this.camView === 'fps'; }
   private fpsBob = (() => { try { return new URLSearchParams(globalThis.location?.search ?? '').get('bob') === '1'; } catch { return false; } })();
   private fpsYaw: number | null = null;
   private fpsAt = 0;
@@ -1791,11 +1794,19 @@ export class OwnWorldView implements WorldViewOracles {
   fpsLookRelease(): void { this.fpsLookHeld = false; this.host.triggerRepaint(); }
   /** Measurement: the current head turn. */
   fpsLookNow(): FpsLook { return { ...this.fpsLook }; }
-  setFpsCamera(on: boolean): void {
-    this.fps = on;
+  setFpsCamera(on: boolean): void { this.setCamView(on ? 'fps' : 'chase'); }
+  private readonly fpsSpeedScaleQ = (() => { try { return fpsSpeedScaleFromQuery(globalThis.location?.search ?? ''); } catch { return fpsSpeedScaleFromQuery(''); } })();
+  /** player.js: the top-speed scale while the first-person view is drawn (fpsCamera.ts FPS_SPEED_SCALE), else 1. */
+  fpsSpeedScale(): number { return this.fpsDrawn ? this.fpsSpeedScaleQ : 1; }
+  /** player.js: one frame of easing a speed above the first-person cap down to it. */
+  fpsEaseSpeed(speed: number, cap: number, dtS: number): number { return easeSpeedToCap(speed, cap, dtS); }
+  /** The current rider camera (chase, close, fps). */
+  camViewNow(): CamView { return this.camView; }
+  setCamView(view: CamView): void {
+    this.camView = view;
     this.fpsFov = null;
     this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
-    try { globalThis.localStorage?.setItem('canalRecallCam', on ? 'fps' : 'chase'); } catch { /* storage may be blocked */ }
+    try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
     this.host.triggerRepaint();
   }
   private readonly fpsKey = (() => {
@@ -1804,7 +1815,7 @@ export class OwnWorldView implements WorldViewOracles {
         if (e.code !== 'KeyV' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target as HTMLElement | null, tag = t?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t?.isContentEditable) return;
-        this.setFpsCamera(!this.fps);
+        this.setCamView(nextCamView(this.camView));
       });
     } catch { /* no window */ }
     return true;

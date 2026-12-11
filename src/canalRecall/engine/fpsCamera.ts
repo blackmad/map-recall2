@@ -124,11 +124,26 @@ export function clearBackM(inside: (backM: number) => boolean, maxBackM = 3, ste
 
 /** Whether the first-person view is requested: `?cam=fps` (else the stored/keyed choice, `stored`). */
 export function fpsRequested(search: string, stored: string | null): boolean {
-  const q = new URLSearchParams(search).get('cam');
-  if (q === 'fps') return true;
-  if (q === 'chase') return false;
-  return stored === 'fps';
+  return camViewRequested(search, stored) === 'fps';
 }
+
+/**
+ * The rider camera the V key cycles (David 2026-12-11, "easily toggle FPS mode and close-3rd person mode"): the
+ * chase camera, a close chase (low, a few metres behind the rider), and first person. `?cam=chase|close|fps`, else
+ * the stored choice, else chase.
+ */
+export const CAM_VIEWS = ['chase', 'close', 'fps'] as const;
+export type CamView = typeof CAM_VIEWS[number];
+export function camViewRequested(search: string, stored: string | null): CamView {
+  const q = new URLSearchParams(search).get('cam');
+  const ok = (v: string | null): v is CamView => !!v && (CAM_VIEWS as readonly string[]).includes(v);
+  return ok(q) ? q : ok(stored) ? stored : 'chase';
+}
+/** The next view on V: chase → close → fps → chase. */
+export function nextCamView(v: CamView): CamView { return CAM_VIEWS[(CAM_VIEWS.indexOf(v) + 1) % CAM_VIEWS.length]; }
+/** Close chase: the chase camera's base pitch (degrees; chase is 60) and extra zoom (log2: +1 halves the distance). */
+export const CLOSE_CHASE_PITCH_DEG = 70;
+export const CLOSE_CHASE_ZOOM_EXTRA = 1.3;
 
 /** A finite number in [lo, hi] from a query value, else null. */
 function boundedParam(v: string | null, lo: number, hi: number): number | null {
@@ -206,3 +221,24 @@ export function fpsLabelCapsFromQuery(search: string): FpsLabelCaps | null {
 }
 
 export { DEFAULT_FOV_DEG };
+
+/**
+ * Top speed in first person (David 2026-12-11, "slow down the max speed in FPS mode"): at eye height the street
+ * rushes past far faster than the same speed looks from the chase camera, so the bike's top speed is scaled by
+ * FPS_SPEED_SCALE while the first-person view is drawn. `?fpsSpeed=<0.2-1>` overrides it (1: today's speed).
+ */
+export const FPS_SPEED_SCALE = 0.55;
+export function fpsSpeedScaleFromQuery(search: string): number {
+  const v = new URLSearchParams(search).get('fpsSpeed');
+  if (v == null || v.trim() === '') return FPS_SPEED_SCALE;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0.2 && n <= 1 ? n : FPS_SPEED_SCALE;
+}
+/** Seconds for a speed above the cap to ease down to it (entering first person at full speed is not a brake slam). */
+export const FPS_SPEED_EASE_S = 0.5;
+/** One frame of easing `speed` (signed) toward the cap; unchanged when within it. */
+export function easeSpeedToCap(speed: number, cap: number, dtS: number, tau = FPS_SPEED_EASE_S): number {
+  if (!(cap >= 0) || Math.abs(speed) <= cap || !(dtS > 0)) return speed;
+  const k = Math.exp(-Math.min(dtS, 0.25) / tau), sign = Math.sign(speed);
+  return sign * (cap + (Math.abs(speed) - cap) * k);
+}
