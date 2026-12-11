@@ -232,6 +232,7 @@ function spawnReason(spawn: Spawn): string | undefined {
 }
 
 const HARMLESS_FLAG = /^native addon: .*[\\/]fsevents\.node$/;
+const DERIVED = join('.cache', 'gate', 'derived');
 
 export function classify(trace: Trace, where: Place): Reading {
   const reading: Reading = { inputs: [], lists: [], globs: [], outputs: [], today: false };
@@ -245,6 +246,9 @@ export function classify(trace: Trace, where: Place): Reading {
     const spot = locate(path, where);
     if (spot === 'ignore') continue;
     if (spot === 'outside') return no(`reads outside the checkout: ${path}`);
+    // Results remembered per item (derived.ts): each is a function of values the unit read in this same run to
+    // make its key, so it is neither an input nor a reason to refuse. The rest of .cache is someone else's data.
+    if (under(spot.repo, DERIVED)) continue;
     if (under(spot.repo, '.cache')) return no(`reads the shared cache: ${spot.repo}`);
     if (under(spot.repo, '.git')) return no(`reads git's own files: ${spot.repo}`);
     // Its own product: first written by the unit, read afterwards. Read first and then rewritten is something else:
@@ -389,7 +393,7 @@ interface Stored { name: string; command: string; greens: Manifest[]; no?: { rea
 // ─── what else a verdict depends on ──────────────────────────────────────────────────────────────────────────────
 
 /** Set by the runner or the shell for every run, differently each time, and read by no cached unit's logic. */
-const ENV_NOISE = /^(?:PATH|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
+const ENV_NOISE = /^(?:PATH|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|GATE_DERIVED|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
 
 /** Every environment variable the repository's own code names (`process.env.X`). */
 export function envNames(root = process.cwd()): string[] {

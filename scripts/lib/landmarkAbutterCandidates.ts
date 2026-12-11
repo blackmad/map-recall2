@@ -6,9 +6,10 @@
  * the tile polygons of the buildings it already suppresses.
  */
 import fs from 'node:fs';
-import {ROOT, readJson, allSpecs, footprintOf, kindOf, buildingTypesPlaced, indexAround, byIdIndex, buildingsIn} from './placedFootprints';
+import {ROOT, readJson, allSpecs, footprintOf, kindOf, buildingTypesPlaced, indexAround, byIdIndex, buildingsIn, footprintSummary, modelIdentity, boundsOnly, touching, FOOTPRINT_CODE} from './placedFootprints';
+import {Derived, codeKey, fileKey} from '../gate/derived';
 import {ringsFootprint, unionFootprint, type Footprint, type LngLat, type Ring, type TileBuilding} from '../../src/canalRecall/landmarks/osmUnderModels';
-import {abutterGeometry, footprintHull, MAX_PARTIAL_OVERLAP, scoreAbutter, type AbutterGeometry, type AbutterIdentity, type ScoreTerm} from '../../src/canalRecall/landmarks/landmarkAbutters';
+import {abutterGeometry, footprintHull, MAX_PARTIAL_OVERLAP, scoreAbutter, WALL_PROBES_M, type AbutterGeometry, type AbutterIdentity, type ScoreTerm} from '../../src/canalRecall/landmarks/landmarkAbutters';
 import {PAND_PREFIX} from '../../src/canalRecall/bagTiles';
 
 /** Placed-model kinds the survey covers: landmarks (churches, museums, theatres, monuments), not ordinary blocks or street houses. */
@@ -127,4 +128,67 @@ export interface ScoredCandidate extends Candidate { identity: ReturnType<typeof
 export function scoreCandidates(model: LandmarkModel, cands: readonly Candidate[], facts: FactsSnapshot | null): ScoredCandidate[] {
   return cands.map(c => { const identity = identityOf(model, c, facts); return {...c, identity, ...scoreAbutter(c.geometry, identity)}; })
     .sort((a, b) => b.score - a.score || a.tile.id.localeCompare(b.tile.id));
+}
+
+// ---- the gate's pass, remembered per landmark (scripts/gate/derived.ts) -----------------------------------------
+
+/** One candidate as the gate reports it. */
+export interface AbutterHit { model: string; id: string; score: number; categories: string[]; terms: string }
+
+/** The code a landmark's candidates and scores are made of, on top of its footprint's. */
+export const ABUTTER_CODE = {
+  files: [...FOOTPRINT_CODE.files, 'scripts/lib/landmarkAbutterCandidates.ts'],
+  closures: [...FOOTPRINT_CODE.closures, 'src/canalRecall/landmarks/landmarkAbutters.ts'],
+};
+
+/** This file's imports that are not that code: `PAND_PREFIX` goes into each key as its value. */
+export const ABUTTER_DATA = ['src/canalRecall/bagTiles'];
+
+/**
+ * Every landmark's scored abutter candidates, as `landmarkModels` + `candidatesFor` + `scoreCandidates` give them,
+ * but each landmark's result is remembered by what it was computed from: its spec, footprints file and GLB, the
+ * tile polygons of the buildings it suppresses, the buildings within the search margin, who else claims each of
+ * them, and the facts snapshot. A landmark none of that changed for is neither decoded nor scored again.
+ *
+ * "Within the search margin" is the key's, not the computation's: `candidatesFor` is still handed every building
+ * of the tiles, but one whose box is clear of the grown bounds has no overlap, no share of the hull and no wall
+ * within the probes' reach, so no category, and is no candidate whatever its shape.
+ *
+ * The two passes and their order are `landmarkModels`' and the gate loop's: tiles are loaded and indexed as a side
+ * effect (a suppressed building is found through whatever was indexed so far, and a building split over tiles
+ * gathers its rings as tiles are visited), so the values that go into a key are the ones the computation would see.
+ */
+export async function abutterHits(only: readonly string[], claimed: ReadonlyMap<string, string>, facts: FactsSnapshot | null): Promise<{models: number; skipped: string[]; hits: AbutterHit[]; memory: string}> {
+  // The furthest any test reaches outside a footprint's bounds is the longest wall probe.
+  if (Math.max(...WALL_PROBES_M) > SEARCH_MARGIN_M) throw new Error('abutterHits: a wall probe reaches past the search margin; the remembered key would miss buildings');
+  const verdicts = new Derived<AbutterHit[]>('landmark-abutters', codeKey(ABUTTER_CODE).key);
+  const factsKey = fileKey(FACTS);
+  const skipped: string[] = [], hits: AbutterHit[] = [];
+  const staged: {spec: ReturnType<typeof allSpecs>[number]; identity: unknown[]; source: string; bounds: Footprint['bounds'] | null; real?: Footprint | null; centre: LngLat; suppress: Set<string>; own: Ring[]}[] = [];
+  for (const spec of allSpecs()) {
+    if (only.length ? !only.includes(spec.id) : !LANDMARK_KINDS.has(kindOf(spec))) continue;
+    const identity = modelIdentity(spec);
+    const {summary, real} = await footprintSummary(spec, identity);
+    const centre = (spec.surveyed?.anchor ?? spec.footprint?.centre ?? [0, 0]) as LngLat;
+    const suppress = new Set(spec.suppressOsmIds.map(String));
+    indexAround(centre);
+    const own = [...suppress].map(id => byIdIndex.get(id)).filter((b): b is TileBuilding => !!b).flatMap(b => b.rings);
+    if (!summary.bounds && !own.length) { skipped.push(spec.id); continue; }
+    staged.push({spec, identity, source: summary.source, bounds: summary.bounds, ...(real === undefined ? {} : {real}), centre, suppress, own});
+  }
+  for (const m of staged) {
+    const ownPart = m.own.length ? [ringsFootprint(m.own)] : [];
+    const bounds = unionFootprint([...(m.bounds ? [boundsOnly(m.bounds)] : []), ...ownPart]).bounds;
+    const grown = grow(bounds, SEARCH_MARGIN_M);
+    const nearby = buildingsIn(grown);
+    const inputs = [m.identity, m.own, touching(nearby, grown).map(tile => [tile.id, tile.height ?? null, tile.roofShape ?? null, tile.rings, claimed.get(tile.id) ?? null]), factsKey, PAND_PREFIX];
+    hits.push(...await verdicts.through(inputs, async () => {
+      const fp = m.real !== undefined ? m.real : (await footprintOf(m.spec)).fp;
+      const footprint = unionFootprint([...(fp ? [fp] : []), ...ownPart]);
+      const model: LandmarkModel = {id: m.spec.id, name: m.spec.name ?? m.spec.id, kind: kindOf(m.spec), source: m.source, suppress: m.suppress, footprint, hull: footprintHull(footprint), centre: m.centre};
+      return scoreCandidates(model, candidatesFor(model, claimed), facts)
+        .map(c => ({model: model.id, id: c.tile.id, score: c.score, categories: c.geometry.categories, terms: c.terms.map(t => t.signal).join(',')}));
+    }, m.spec.id));
+  }
+  return {models: staged.length, skipped, hits, memory: verdicts.summary()};
 }

@@ -86,7 +86,7 @@ const SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s+)(
 const ENDINGS = ['', '.ts', '.tsx', '.mts', '.js', '.mjs', '.cjs', '.json', '/index.ts', '/index.js'];
 
 /** The relative imports of a source text, resolved against the files the unit is known to have loaded. */
-export function importsOf(file: string, text: string, known: ReadonlySet<string>): string[] {
+export function importsOf(file: string, text: string, known: { has(file: string): boolean }): string[] {
   const out = new Set<string>();
   for (const match of text.matchAll(SPECIFIER)) {
     const specifier = match[2];
@@ -101,7 +101,7 @@ export function importsOf(file: string, text: string, known: ReadonlySet<string>
 }
 
 /** The shortest import chain from one of `entries` to `target` among the files a unit loaded, or undefined. */
-export function chain(entries: readonly string[], target: string, known: ReadonlySet<string>, read: (file: string) => string | undefined): string[] | undefined {
+export function chain(entries: readonly string[], target: string, known: { has(file: string): boolean }, read: (file: string) => string | undefined): string[] | undefined {
   const from = new Map<string, string | undefined>(entries.map(entry => [entry, undefined]));
   const queue = [...entries];
   while (queue.length) {

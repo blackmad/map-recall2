@@ -103,6 +103,9 @@ test('classify: anything the tracer cannot follow means not cached', () => {
   assert.equal(reason(t => { t.flags.add('native addon: /x/node_modules/fsevents/fsevents.node'); }), undefined);
   assert.match(reason(t => { t.reads.set('/home/someone/Code/other/data.json', 1); }) ?? '', /reads outside the checkout/);
   assert.match(reason(t => { t.reads.set(abs('.cache/tiles/1.png'), 1); }) ?? '', /reads the shared cache/);
+  // Per-item results (derived.ts) are functions of what the unit read to make their keys: not inputs, not a refusal.
+  assert.equal(reason(t => { t.reads.set(abs('.cache/gate/derived/landmark-abutters/ab/abc.json'), 1); t.writes.set(abs('.cache/gate/derived/landmark-abutters/cd/cde.json'), 2); }), undefined);
+  assert.match(reason(t => { t.reads.set(abs('.cache/gate/results/abc.json'), 1); }) ?? '', /reads the shared cache/);
   assert.match(reason(t => { t.modules.add(abs('src/times.ts')); }) ?? '', /reads file times: src\/times\.ts/);
 });
 

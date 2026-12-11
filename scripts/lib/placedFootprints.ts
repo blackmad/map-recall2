@@ -15,9 +15,10 @@ import type {SignatureModelSpec} from '../../src/canalRecall/landmarks/signature
 import {MeshoptDecoder} from 'meshoptimizer';
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
-import {soupFromDocument} from '../audit-glb-quality';
+import {soupFromDocument} from './glbSoup';
+import {Derived, codeKey, fileKey} from '../gate/derived';
 import {clipToParts, type LngLat as LngLatPoint, type PandPart} from '../../src/canalRecall/landmarks/pandParts';
-import {nativeRingToLngLat, orientedRectRing, outerRings, ringsFootprint, unionFootprint, soupFootprint, unsuppressedUnder, type Footprint, type Ring, type TileBuilding, type LngLat} from '../../src/canalRecall/landmarks/osmUnderModels';
+import {nativeRingToLngLat, orientedRectRing, outerRings, ringBounds, ringsFootprint, unionFootprint, soupFootprint, unsuppressedUnder, type Footprint, type Ring, type TileBuilding, type LngLat} from '../../src/canalRecall/landmarks/osmUnderModels';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 const TILES = `${ROOT}/public/data/extracts/amsterdam/building-tiles/14`;
@@ -109,6 +110,60 @@ export async function footprintOf(spec: SignatureModelSpec, force = false): Prom
   if (!parts.length && f && spec.assetKind !== 'ordinary-building') { parts.push(ringsFootprint([orientedRectRing(f.centre, f.headingDegrees, f.lengthMetres, f.widthMetres)])); src.push('rect'); }
   return parts.length ? {fp: unionFootprint(parts), source: src.join('+'), named} : {fp: null, source: 'none', named};
 }
+
+// ---- remembered footprints (scripts/gate/derived.ts) ------------------------------------------------------------
+// The audits over every placed model (check-osm-under-models, check-landmark-abutters) ran in full whenever one
+// landmark was added: each decodes ~1,390 GLBs and tests every model against the buildings round it. They now
+// remember each model's result by what it was computed from, and this is the part they share: which sources a
+// model's footprint has and its bounds, enough to find the buildings near it without decoding the GLB again.
+
+/** The code a footprint is made of. The model lists this file imports are data: their values go into the key. */
+export const FOOTPRINT_CODE = {
+  files: ['scripts/lib/placedFootprints.ts', 'scripts/lib/glbSoup.ts'],
+  closures: ['src/canalRecall/landmarks/osmUnderModels.ts', 'src/canalRecall/landmarks/signaturePlacement.ts', 'src/canalRecall/landmarks/pandParts.ts'],
+};
+/** This file's imports that are data, not footprint code: model lists, and what shapes the tile buildings (which reach a key as values). */
+export const FOOTPRINT_DATA = ['src/canalRecall/landmarks/manualModels', 'src/canalRecall/landmarks/signatureModels', 'src/canalRecall/landmarks/placedModels', 'src/canalRecall/landmarks/ordinaryChunks', 'src/canalRecall/buildingNesting'];
+
+/** check-osm-under-models' own loop and test, on top of the footprint's code. */
+export const UNDER_CODE = {files: [...FOOTPRINT_CODE.files, 'scripts/check-osm-under-models.ts'], closures: FOOTPRINT_CODE.closures};
+
+/** Everything `footprintOf(spec)` reads, as a key: the spec, its footprints file and its GLB. */
+export function modelIdentity(spec: SignatureModelSpec): unknown[] {
+  const glb = `public/canal-drive/${spec.modelUrl.replace(/^\.\//, '').replace(/\?.*$/, '')}`;
+  return [spec, fileKey(`scripts/landmarks/${spec.id}-footprints.json`), fileKey(glb)];
+}
+
+export interface FootprintSummary { source: string; bounds: Footprint['bounds'] | null }
+let summaries: Derived<FootprintSummary> | undefined;
+/**
+ * `footprintOf(spec)` as source and bounds, remembered. `real` is the footprint itself when it had to be computed in
+ * this run; a caller that needs it otherwise calls `footprintOf`.
+ */
+export async function footprintSummary(spec: SignatureModelSpec, identity = modelIdentity(spec)): Promise<{summary: FootprintSummary; real?: Footprint | null}> {
+  summaries ??= new Derived<FootprintSummary>('model-footprint', codeKey(FOOTPRINT_CODE).key);
+  let real: Footprint | null | undefined;
+  const summary = await summaries.through(identity, async () => { const {fp, source} = await footprintOf(spec); real = fp; return {source, bounds: fp ? fp.bounds : null}; }, spec.id);
+  return real === undefined ? {summary} : {summary, real};
+}
+const boxes = new WeakMap<Ring, ReturnType<typeof ringBounds>>();
+/**
+ * The buildings with a ring whose box touches `bounds`. `buildingsIn` returns every building of the tiles the
+ * bounds lie in (some 4,000 a tile), and the audits hand all of them to their tests; but a building wholly outside
+ * the bounds cannot be told from an absent one by a test against a footprint inside them (`overlapFraction`
+ * returns 0 when the boxes are apart, and the audits' other probes are bounded the same way), so only these go
+ * into a model's key. The caller grows `bounds` by its test's reach first.
+ */
+export function touching(buildings: readonly TileBuilding[], bounds: Footprint['bounds']): TileBuilding[] {
+  return buildings.filter(b => b.rings.some(ring => {
+    let box = boxes.get(ring);
+    if (!box) boxes.set(ring, box = ringBounds(ring));
+    return bounds.w <= box.e && bounds.e >= box.w && bounds.s <= box.n && bounds.n >= box.s;
+  }));
+}
+
+/** A stand-in with the remembered bounds, for the union's bounds only: it holds no shape. */
+export const boundsOnly = (bounds: Footprint['bounds']): Footprint => ({bounds, contains: () => { throw new Error('boundsOnly: a remembered footprint has bounds, not a shape'); }});
 
 export function buildingTypesPlaced(): Placed[] {
   const file = `${ROOT}/public/canal-drive/building-types/instances.json`;
