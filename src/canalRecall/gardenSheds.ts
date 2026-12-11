@@ -150,3 +150,73 @@ export const shedHeightM = (properties: Record<string, unknown>): number => {
   const h = Number(properties.height);
   return Number.isFinite(h) && h > 0 ? h : SHED_DEFAULT_HEIGHT_M;
 };
+
+/**
+ * Street annexes (lane shops-ride-review-20261211, pose `postwar-row`: Theodorus Dobbestraat, Slotermeer, rider
+ * [4.833002, 52.379227], heading 284). The 1953-54 flats Burgemeester De Vlugtlaan 51-59 have a row of brick storage
+ * annexes (bergingen, pands 0363100012202158-173, 2.6-3.5 m, one yellow door each) along their back street. The street
+ * is wide (pavement and a parking lane), so its centreline lies 8-10 m off, past SHED_STREET_REACH_M, and each annex
+ * drew as a back-garden shed: a windowless box in a hashed weathered colour. A shed-sized pand is a street annex when
+ * it stands against a much taller building (within ANNEX.touchM of a footprint at least ANNEX.ratio times its eaves and
+ * ANNEX.minParentM tall) and a street lies within ANNEX.reachM: it takes the parent's wall and one door
+ * (utilityKiosk.ts asUtilityKiosk), not a shed's colour. A pand with a shop keeps its own front (never an annex).
+ * `?streetAnnex=0` (env STREET_ANNEX=0): every such pand a shed, as before.
+ */
+export const ANNEX = { reachM: 12, touchM: 0.5, minParentM: 6, ratio: 2 } as const;
+export function streetAnnexEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]streetAnnex=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v !== '0';
+}
+let streetAnnexCached: boolean | undefined;
+/** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test may set `__canalRecallStreetAnnex`. */
+export function streetAnnexOn(): boolean {
+  const g = globalThis as { __canalRecallStreetAnnex?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallStreetAnnex === 'boolean') return g.__canalRecallStreetAnnex;
+  return (streetAnnexCached ??= streetAnnexEnabled(g.location?.search ?? null, g.process?.env?.STREET_ANNEX ?? null));
+}
+
+type LocalRing = Array<[number, number]>;
+/** The least distance between two rings' edges (metres), 0 when they cross. */
+function ringGap(a: LocalRing, b: LocalRing): number {
+  let best = Infinity;
+  for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) {
+    const d = segSegDist(a[i], a[(i + 1) % a.length], b[j], b[(j + 1) % b.length]);
+    if (d < best) best = d;
+    if (best === 0) return 0;
+  }
+  return best;
+}
+
+/**
+ * The id of the building a shed-sized `feature` is a street annex of, or null: called for the pands isGardenShed has
+ * made sheds. `others` are the chunk's and its context's features (the parent may stand in the next tile).
+ */
+export function streetAnnexParent(feature: ShedFeature, others: readonly ShedFeature[], streets: SegmentGrid | null, origin: { lng: number; lat: number }): string | null {
+  if (!streets) return null;
+  const p = feature.properties;
+  if (p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain || p.gardenRoom) return null;
+  const ring = outerRing(feature.geometry);
+  if (!ring) return null;
+  const kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
+  const local = (r: number[][]): LocalRing => r.slice(0, -1).map(([lng, lat]) => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT] as [number, number]);
+  const mine = local(ring);
+  if (!streetWithin(mine, streets, ANNEX.reachM)) return null;
+  const tall = Math.max(ANNEX.minParentM, ANNEX.ratio * (eavesOf(p) ?? SHED_DEFAULT_HEIGHT_M));
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of mine) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  let best: { id: string; h: number } | null = null;
+  for (const o of others) {
+    if (o === feature || o.properties.id === p.id) continue;
+    const h = Number(o.properties.height);
+    if (!(h >= tall) || Number(o.properties.minHeight) > 0.5) continue;
+    const r = outerRing(o.geometry);
+    if (!r) continue;
+    const theirs = local(r);
+    const m = ANNEX.touchM;
+    if (theirs.every(([x]) => x < x0 - m) || theirs.every(([x]) => x > x1 + m) || theirs.every(([, y]) => y < y0 - m) || theirs.every(([, y]) => y > y1 + m)) continue;
+    if (ringGap(mine, theirs) > ANNEX.touchM) continue;
+    if (!best || h > best.h) best = { id: String(o.properties.id), h };
+  }
+  return best?.id ?? null;
+}
