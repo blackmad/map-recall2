@@ -66,3 +66,36 @@ test('liveness: oriel fronts elsewhere on a facade do not host a window on anoth
   const r = await measureModel('schiller-deep-oriels', path.join(import.meta.dirname, 'fixtures/schiller-deep-oriels.glb'));
   assert.equal(r.counts.poke, 0, JSON.stringify(r.offenders));
 });
+
+/** Closed boxes [x0, x1, y0, y1, z0, z1] (faces wound outward) in material 0 (brick) or 1 (glass). */
+function boxes(list: [number, number[]][]): MaterialSoup {
+  const positions: number[] = [], indices: number[] = [], triMaterial: number[] = [];
+  const quad = (m: number, ...p: number[][]) => {
+    const base = positions.length / 3;
+    positions.push(...p.flat());
+    indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    triMaterial.push(m, m);
+  };
+  for (const [m, [x0, x1, y0, y1, z0, z1]] of list) {
+    quad(m, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]);
+    quad(m, [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]);
+    quad(m, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]);
+    quad(m, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]);
+    quad(m, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]);
+    quad(m, [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]);
+  }
+  return {positions: new Float32Array(positions), indices: new Uint32Array(indices), triMaterial: Uint16Array.from(triMaterial), materials: [{name: 'brick', rgb: [150, 80, 60]}, {name: 'glass', rgb: [90, 110, 130]}]} as unknown as MaterialSoup;
+}
+
+test('a window across a gable foot, cut through the wall and the gable solid as one opening, passes; under an uncut gable it is buried', () => {
+  // lane mon-gable-cut-20261211 (Prinsengracht 791's bell window, kit: Win.gable + gableWall openings + notchShellRing):
+  // a 10 x 6 m wall cut open at its top over x -0.5..0.5 from y 5, a gable solid standing on it (y 6..9, its face 5 cm proud,
+  // 40 cm thick) and a window y 5..7 set 13-18 cm back
+  const wall: [number, number[]][] = [[0, [-5, 5, 0, 5, -0.4, 0]], [0, [-5, -0.5, 5, 6, -0.4, 0]], [0, [0.5, 5, 5, 6, -0.4, 0]]];
+  const pane: [number, number[]] = [1, [-0.5, 0.5, 5, 7, -0.18, -0.13]];
+  const notched: [number, number[]][] = [[0, [-3, -0.5, 6, 9, -0.35, 0.05]], [0, [0.5, 3, 6, 9, -0.35, 0.05]], [0, [-0.5, 0.5, 7, 9, -0.35, 0.05]]];
+  const one = measureSoup('synthetic-gable-cut', boxes([...wall, ...notched, pane]));
+  assert.deepEqual(one.counts, ZERO, JSON.stringify(one.offenders));
+  const uncut = measureSoup('synthetic-gable-uncut', boxes([...wall, [0, [-3, 3, 6, 9, -0.35, 0.05]], pane]));
+  assert.ok(uncut.counts.poke + uncut.counts.outside >= 1, JSON.stringify(uncut.counts));
+});

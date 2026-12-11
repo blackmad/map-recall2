@@ -1,0 +1,14 @@
+{
+ "id": "prinsengracht-318-332",
+ "name": "Prinsengracht 318-332 and Looiersgracht 2-10",
+ "heightMetres": 18,
+ "galleryView": {"yawDeg": 120, "pitchDeg": 12},
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012169404 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012169404 Prinsengracht 318; 0363100012173849 Prinsengracht 320; 0363100012173853 Prinsengracht 322; 0363100012173848 Prinsengracht 324; 0363100012253893 Prinsengracht 328; 0363100012173841 Prinsengracht 332; 0363100012173855 Looiersgracht 2-4; 0363100012173856 Looiersgracht 10 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 4553 (318), 4552 (320), 4554 (322), 4555 (324), 3595 (Looiersgracht 2-4), 3596 (Looiersgracht 10); gemeentelijke monumenten 208030 (328, B.H. and H. Koolhaas 1910), 208031 (332, H.J. Zwaans 1912)"
+ },
+ "materialOverrides": {"greyBrick": "#5a4034", "brick": "#55392f", "red": "#7a4636", "stone": "#e8e6df", "sandstone": "#e2ddd0", "concrete": "#7e7b75", "frame": "#eceae3", "dark": "#2b2d2f", "slate": "#4a4846", "ochre": "#9a4a32"},
+ "attribution": {"title": "Prinsengracht 318-332 and Looiersgracht 2-10", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments registers (RCE, Gemeente Amsterdam)"}
+}

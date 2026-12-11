@@ -146,8 +146,48 @@ export function isSymmetric(r: V2[], axis: number, eps = 1e-6): boolean {
 type Col = Parameters<BuildingTools['add']>[1];
 
 /** A gable outline as a solid wall: face `out` proud of the wall plane, `thick` deep behind it. */
-export function gableWall(b: BuildingTools, f: Frame, outline: V2[], thick: number, colour: Col, out = 0.05) {
-  poly(b, f, 0, 0, outline, thick + out, colour, -thick);
+export function gableWall(b: BuildingTools, f: Frame, outline: V2[], thick: number, colour: Col, out = 0.05, openings?: GableOpening[]) {
+  if (!openings?.length) { poly(b, f, 0, 0, outline, thick + out, colour, -thick); return; }
+  const cut = cutGable(outline, openings);
+  poly(b, f, 0, 0, cut.outline, thick + out, colour, -thick, cut.holes);
+  // the glazing the wall's part of the cut carries, on up through the gable's part (2 cm thick, its face `depth` back)
+  const foot = Math.min(...outline.map(p => p[1])), top = Math.max(...outline.map(p => p[1]));
+  for (const o of openings) {
+    const y0 = Math.max(o.y[0], foot), y1 = Math.min(o.y[1], top - 0.01), d = o.depth ?? 0.18;
+    if (y1 - y0 > 0.01 && o.back !== null) slab(b, f, o.s, y0, o.w, y1 - y0, 0.02, o.back ?? 'glass', -d - 0.02);
+  }
+}
+/** An opening (t centre, width, sill and head heights) on a gable front: cut through the gable solid as well as the wall
+ * behind it, so a window across the gable's foot is one opening (lane mon-gable-cut-20261211). The wall's cut is the
+ * caller's (a window on the front). */
+export type GableOpening = {s: number; w: number; y: [number, number];
+  /** the glazing's colour behind the gable's part (null: none) and how far back its face stands (the wall opening's depth,
+   * default 18 cm, hand-block-kit's) */
+  back?: Col | null; depth?: number};
+/**
+ * The gable outline with the openings cut out: an opening reaching down to the foot notches the outline's foot edge (the solid
+ * stands either side of it and over its head), one wholly above the foot becomes a hole. The part of an opening below the
+ * foot is the wall's alone; an opening outside the outline's span or entirely below its foot cuts nothing.
+ */
+export function cutGable(outline: V2[], openings: GableOpening[]): {outline: V2[]; holes: V2[][]} {
+  const foot = Math.min(...outline.map(p => p[1])), top = Math.max(...outline.map(p => p[1]));
+  let ring = outline.slice();
+  const holes: V2[][] = [];
+  for (const o of openings) {
+    const x0 = o.s - o.w / 2, x1 = o.s + o.w / 2, y1 = Math.min(o.y[1], top - 0.01);
+    if (y1 <= foot + 0.01) continue;
+    if (o.y[0] > foot + 0.01) { holes.push([[x0, o.y[0]], [x1, o.y[0]], [x1, y1], [x0, y1]]); continue; }
+    // the foot edge holding [x0, x1]: insert the notch in the edge's own direction
+    const k = ring.findIndex((a, i) => {
+      const c = ring[(i + 1) % ring.length];
+      return Math.abs(a[1] - foot) < 1e-6 && Math.abs(c[1] - foot) < 1e-6 && Math.min(a[0], c[0]) < x0 && Math.max(a[0], c[0]) > x1;
+    });
+    if (k < 0) continue;
+    const a = ring[k], c = ring[(k + 1) % ring.length], fwd = c[0] > a[0];
+    const notch: V2[] = fwd ? [[x0, foot], [x0, y1], [x1, y1], [x1, foot]] : [[x1, foot], [x1, y1], [x0, y1], [x0, foot]];
+    ring = [...ring.slice(0, k + 1), ...notch, ...ring.slice(k + 1)];
+  }
+  return {outline: ring, holes};
 }
 
 /** Pinnacle: square shaft and pyramid cap, its back on the wall plane. */

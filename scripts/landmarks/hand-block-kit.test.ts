@@ -1008,3 +1008,128 @@ test('ring voussoirs: two colours alternating from each foot, mirrored about the
   assert.deepEqual(ringVoussoirColours(8, 'y', 'r'), ['y', 'r', 'y', 'r', 'r', 'y', 'r', 'y']);
   assert.deepEqual(ringVoussoirColours(1, 'y', 'r'), ['y']);
 });
+
+test('houseShells steps: a lower bay over part of the front, its own roof, step walls, both heights at the step', async () => {
+  const {houseShells} = await import('./canal-ensemble-kit');
+  const c = [[0, 0], [6, 0], [6, 20], [0, 20]];
+  const walls = c.map((p, k) => { const q = c[(k + 1) % 4]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], 12, q[1]], [p[0], 12, p[1]]]]}; });
+  const surfaces = [...walls, {type: 'RoofSurface', rings: [[[0, 12, 0], [6, 12, 0], [6, 12, 20], [0, 12, 20]]]}];
+  const pandOf = surfaces.map(() => 0);
+  const street = {a: [0, 0] as [number, number], n: [0, -1] as [number, number]};
+  const base = {depth: 12, eaves: 14, ridge: 14, rear: 6};
+  const plain = houseShells(surfaces, pandOf, [c], street, {0: base});
+  // absent and empty: byte-identical
+  assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {...base, steps: []}}).surfaces, plain.surfaces);
+  const r = houseShells(surfaces, pandOf, [c], street, {0: {...base, steps: [{a: [4, 0], b: [6, 0], top: 10, depth: 3, rise: 1}]}});
+  const roofs = r.surfaces.filter(s => s.type === 'RoofSurface');
+  // the bay's roof: 10 at the front, 11 at the cut, only over x 4..6, z 0..3
+  const bay = roofs.flatMap(s => s.rings[0]).filter(p => p[1] < 12 && p[1] > 6);
+  assert.ok(bay.length && bay.every(p => p[0] >= 4 - 1e-6 && p[2] <= 3 + 1e-6));
+  assert.ok(bay.some(p => p[1] === 10 && p[2] === 0) && bay.some(p => p[1] === 11 && Math.abs(p[2] - 3) < 1e-6));
+  // the main roof keeps 14 and leaves the bay open
+  const tri = (s: {rings: number[][][]}) => s.rings[0];
+  const over = (t: number[][], x: number, z: number) => {
+    const [a, b, d] = t, s0 = (b[0] - a[0]) * (z - a[2]) - (b[2] - a[2]) * (x - a[0]), s1 = (d[0] - b[0]) * (z - b[2]) - (d[2] - b[2]) * (x - b[0]), s2 = (a[0] - d[0]) * (z - d[2]) - (a[2] - d[2]) * (x - d[0]);
+    return (s0 >= 0 && s1 >= 0 && s2 >= 0) || (s0 <= 0 && s1 <= 0 && s2 <= 0);
+  };
+  assert.deepEqual(roofs.map(tri).filter(t => over(t, 5.5, 1)).map(t => Math.max(...t.map(p => p[1]))), [11]);
+  assert.deepEqual(roofs.map(tri).filter(t => over(t, 2, 1.5)).map(t => t[0][1]), [14]);
+  // the front wall steps at x = 4: both 14 and 10 there, 10 at x = 6
+  const front = r.surfaces.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => p[2] === 0));
+  assert.equal(front.length, 1);
+  const f = front[0].rings[0];
+  assert.ok(f.some(p => p[0] === 4 && p[1] === 14) && f.some(p => p[0] === 4 && p[1] === 10) && f.some(p => p[0] === 6 && p[1] === 10));
+  // the side wall at x = 6 steps at z = 3 from 11 up to 14
+  const side = r.surfaces.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => p[0] === 6));
+  assert.ok(side.some(s => s.rings[0].some(p => Math.abs(p[2] - 3) < 1e-6 && p[1] === 11) && s.rings[0].some(p => Math.abs(p[2] - 3) < 1e-6 && p[1] === 14)));
+  // step walls: one along x = 4 (z 0..3) from the bay roof up to 14, one across at z = 3 (x 4..6) from 11 to 14
+  const stepX = r.surfaces.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => Math.abs(p[0] - 4) < 1e-6));
+  const stepZ = r.surfaces.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => Math.abs(p[2] - 3) < 1e-6));
+  assert.equal(stepX.length, 1);
+  assert.equal(stepZ.length, 1);
+  assert.equal(Math.min(...stepZ[0].rings[0].map(p => p[1])), 11);
+  assert.equal(Math.max(...stepX[0].rings[0].map(p => p[1])), 14);
+  // the step wall along x = 4 faces the bay (+x) with the same handedness as the front facing the street (-z)
+  const newell = (ring: number[][]) => ring.reduce((n, p, i) => {
+    const q = ring[(i + 1) % ring.length];
+    return [n[0] + (p[1] - q[1]) * (p[2] + q[2]), n[1] + (p[2] - q[2]) * (p[0] + q[0]), n[2] + (p[0] - q[0]) * (p[1] + q[1])];
+  }, [0, 0, 0]);
+  const hand = -Math.sign(newell(f)[2]);
+  assert.ok(hand !== 0 && hand * newell(stepX[0].rings[0])[0] > 0, 'step wall faces the bay');
+  assert.ok(hand * -newell(stepZ[0].rings[0])[2] > 0, 'cross step wall faces the street');
+  for (const s of roofs) {
+    const [a, b, d] = s.rings[0];
+    assert.ok((b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]) > 0, 'roofs face up');
+  }
+});
+
+// ---- a window across a gable foot (lane mon-gable-cut-20261211) ---------------------------------------------------------
+import {cutGable, gableWall} from './shell-gable-fit';
+import {notchShellRing, wallInfo} from './hand-block-kit';
+
+test('cutGable: an opening reaching the foot notches it, one above the foot is a hole, one below the foot cuts nothing', () => {
+  const tri: P2[] = [[0, 6], [6, 6], [3, 9]];
+  const n = cutGable(tri, [{s: 3, w: 1, y: [5, 7]}]);
+  assert.deepEqual(n.outline, [[0, 6], [2.5, 6], [2.5, 7], [3.5, 7], [3.5, 6], [6, 6], [3, 9]]);
+  assert.deepEqual(n.holes, []);
+  // the foot edge wound the other way keeps the notch in its own direction
+  assert.deepEqual(cutGable([[6, 6], [0, 6], [3, 9]], [{s: 3, w: 1, y: [5, 7]}]).outline, [[6, 6], [3.5, 6], [3.5, 7], [2.5, 7], [2.5, 6], [0, 6], [3, 9]]);
+  assert.deepEqual(cutGable(tri, [{s: 3, w: 1, y: [6.5, 7.5]}]), {outline: tri, holes: [[[2.5, 6.5], [3.5, 6.5], [3.5, 7.5], [2.5, 7.5]]]});
+  assert.deepEqual(cutGable(tri, [{s: 3, w: 1, y: [4, 5.99]}]), {outline: tri, holes: []});
+});
+
+test('gableWall: no openings draws exactly as before; openings cut the solid and glaze the gable part', () => {
+  const tri: P2[] = [[0, 6], [6, 6], [3, 9]], f = {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2};
+  const a = recorder(), e = recorder(), c = recorder();
+  gableWall(a.b, f, tri, 0.35, 'brick');
+  gableWall(e.b, f, tri, 0.35, 'brick', 0.05, []);
+  assert.deepEqual(e.log, a.log);
+  gableWall(c.b, f, tri, 0.35, 'brick', 0.05, [{s: 3, w: 1, y: [5, 7]}]);
+  assert.notDeepEqual(c.log, a.log);
+  assert.ok((c.perColour.get('glass') ?? 0) > 0 && !a.perColour.has('glass'));
+});
+
+/** The box with its front (z = 0) a gable end: foot 0, eaves 8, apex 11 over x = 6. */
+function gableEndSrc(): Src {
+  const s = boxSrc();
+  s.surfaces[0] = {type: 'WallSurface', rings: [[[0, 0, 0], [12, 0, 0], [12, 8, 0], [6, 11, 0], [0, 8, 0]]]} as never;
+  return s;
+}
+test('Win.gable: the wall cuts an opening across its top and the shell gable-end above is notched with it; absent, as before', () => {
+  const win = (gable?: boolean): BlockOpts => ({...base(), src: gableEndSrc(),
+    fronts: [{tag: 'g', a: [12, 0], b: [0, 0], n: [0, -1], segs: [{s: [0, 12], bands: [[99, 'brick']], wins: [{s: 6, w: 1, y: [7.5, 9], ...(gable === undefined ? {} : {gable})}]}]}]});
+  const none = recorder(), off = recorder(), on = recorder();
+  buildHandBlock(none.b, win());
+  buildHandBlock(off.b, win(false));
+  assert.deepEqual(off.log, none.log);
+  buildHandBlock(on.b, win(true));
+  // absent: the opening past the wall's top is dropped; set: cut and glazed (the other walls carry the same inferred grid)
+  assert.ok((on.perColour.get('glass') ?? 0) > (none.perColour.get('glass') ?? 0));
+  // the shell part above the eaves, notched to 9 m over x 5.5..6.5
+  const src = gableEndSrc(), w = wallInfo(src, src.surfaces[0], 0)!;
+  assert.equal(w.stepTop, 8);
+  const F = win(true).fronts[0], up = [[0, 8, 0], [12, 8, 0], [6, 11, 0]];
+  const ring = notchShellRing(up, {...w, yt: 8}, {F, s0: 0});
+  assert.deepEqual(ring.map(p => p.map(v => +v.toFixed(6))), [[0, 8, 0], [5.5, 8, 0], [5.5, 9, 0], [6.5, 9, 0], [6.5, 8, 0], [12, 8, 0], [6, 11, 0]]);
+  // no gable opening reaching the wall: the very same ring
+  assert.equal(notchShellRing(up, {...w, yt: 8}, {F: win(false).fronts[0], s0: 0}), up);
+});
+
+test('houseShells jog: a stoop BAG draws before the front is left off and the front stays on its line; absent, as before', async () => {
+  const {houseShells} = await import('./canal-ensemble-kit');
+  // a 6 x 20 m lot (street at z = 0, outward -z) whose outline takes in a 2 x 1.6 m stoop before the front
+  const c = [[0, 0], [2, 0], [2, -1.6], [4, -1.6], [4, 0], [6, 0], [6, 20], [0, 20]];
+  const walls = c.map((p, k) => { const q = c[(k + 1) % c.length]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], 12, q[1]], [p[0], 12, p[1]]]]}; });
+  const surfaces = [...walls, {type: 'RoofSurface', rings: [[[0, 12, 0], [6, 12, 0], [6, 12, 20], [0, 12, 20]]]}];
+  const pandOf = surfaces.map(() => 0);
+  const street = {a: [0, 0] as [number, number], n: [0, -1] as [number, number]};
+  const base = {depth: 12, eaves: 14, ridge: 14, rear: 6};
+  const plain = houseShells(surfaces, pandOf, [c], street, {0: base});
+  // without the jog the stoop's 2 m edge is taken for the front: walls stand 1.6 m before the house
+  const zs = (r: typeof plain) => r.surfaces.filter(s => s.type === 'WallSurface').flatMap(s => s.rings[0].map(p => p[2]));
+  assert.ok(Math.min(...zs(plain)) < -1.5);
+  const j = houseShells(surfaces, pandOf, [c], street, {0: {...base, jog: {a: [0, 0], n: [0, -1]}}});
+  assert.equal(Math.min(...zs(j)), 0);
+  // a jog line no corner stands before: the same shells as without it
+  assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {...base, jog: {a: [0, -2], n: [0, -1]}}}).surfaces, plain.surfaces);
+});
