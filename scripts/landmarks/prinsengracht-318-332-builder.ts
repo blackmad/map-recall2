@@ -19,7 +19,8 @@ import source from './prinsengracht-318-332-footprints.json';
  *    arched windows with white upper sashes, the white cornice, a red-tiled hipped roof with dormers, the corner tower with its
  *    pointed roof; on the Looiersgracht four axes, the stone panel with the 1912 plaque, a balconette and the white dormer gable.
  *  - 328 (gemeentelijk 208030, B.H. and H. Koolhaas 1910): white plaster, shop ground floor, the wide left bay of triple
- *    windows (the arched one on the third floor) under a segmental parapet, a balcony, the narrow right bay with its dormer.
+ *    windows (the arched one on the third floor) under a segmental parapet, a balcony, the narrow right bay a storey lower under its own
+ *    cornice, its roof rising back to the main body with a dormer on it (houseShells `steps`).
  *  - 324 (rm 4555: "gevel (XVIII) onder klokvormige top met rollagen (XIX)"): dark brown brick, a glazed pui with transom
  *    lights, three bays on four floors, the neck with its window, oculus and cornice cap.
  *  - 322 (rm 4554: core 17th c., bell top 19th c.): pui with the door on the right, three bays on four floors, the bell top
@@ -64,6 +65,8 @@ const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, h
 /** a front frame from a to b (outward normal to the left of a->b seen from above, x east, z south) */
 const line = (a: P2, b: P2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), U = norm2(b[0] - a[0], b[1] - a[1]); return {A: a, U, N: [-U[1], U[0]] as P2, L}; };
 type Line = ReturnType<typeof line>;
+/** the point `s` m along a front line */
+const at = (F: Line, s: number): P2 => [F.A[0] + F.U[0] * s, F.A[1] + F.U[1] * s];
 const front = (tag: string, F: Line, bands: [number, Col][], wins: Win[], extra: Front['extra']): Front =>
   ({tag, a: F.A, b: [F.A[0] + F.U[0] * F.L, F.A[1] + F.U[1] * F.L], n: F.N, ownEdge: true, segs: [{s: [0, F.L], bands, wins}], extra});
 
@@ -101,7 +104,9 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     1: {depth: 12, eaves: 10.6, ridge: 12.0, across: true, rear: 9},
     2: {depth: 13, eaves: 14.4, ridge: 15.8, across: true, rear: 12},
     3: {depth: 13, eaves: 14.6, ridge: 16.0, across: true, rear: 12},
-    4: {depth: 14, eaves: 15.3, ridge: 15.3, rear: 12},
+    // 328: the right bay stops a storey lower at its cornice (12.65 m), a roof rising 2.65 m over 3 m back to the main body's
+    // top, its dormer on that slope (houseShells `steps`)
+    4: {depth: 14, eaves: 15.3, ridge: 15.3, rear: 12, steps: [{a: at(L328, 4.3), b: at(L328, L328.L), top: 12.65, depth: 3, rise: 2.65}]},
     5: {depth: 30, eaves: 12.0, ridge: 12.0},
     6: {street: looier, depth: 10, eaves: 12.3, ridge: 13.7, run: 2.5, rear: 9},
     7: {street: looier, depth: 10, eaves: 12.4, ridge: 14.0, run: 2.5, rear: 7.9},
@@ -191,8 +196,10 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     longBand(t, F, 0, 4.3, 14.55, 14.85, 0.25, C.white);
     poly(t, F.f, 2.15, 14.85, [[-2.1, 0], [2.1, 0], [2.0, 0.45], [1.4, 0.75], [0.5, 0.88], [-0.5, 0.88], [-1.4, 0.75], [-2.0, 0.45]], 0.35, C.plaster, -0.3);
     longBand(t, F, 4.3, L328.L, 12.3, 12.65, 0.3, C.white);
-    slab(t, F.f, 5.15, 12.65, 1.3, 1.4, 0.12, C.white, 0);
-    faceWindow(t, F, 5.15, 12.85, 0.75, 0.95, 0.12);
+    // the dormer on the right bay's roof slope (0.88 m of rise per metre back)
+    slab(t, F.f, 5.15, 12.65, 1.3, 1.65, 1.6, C.white, -1.5);
+    poly(t, F.f, 5.15, 14.3, [[-0.75, 0], [0.75, 0], [0, 0.5]], 1.7, C.white, -1.55);
+    faceWindow(t, F, 5.15, 13.0, 0.75, 0.95, 0.1);
   });
 
   // ---- 332: Zwaans 1912, the corner ----------------------------------------------------------------------------------------
