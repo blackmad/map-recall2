@@ -26,9 +26,13 @@ export const CONTACT_SHADE = {
   /** Crown, sun-facing wall: shade down to the cast line, then to 1 over featherM; the cast line is capped at capM. */
   crownSun: { edge: 0.62, featherM: 0.08, capM: 1.2 },
   /** Base: shade at the wall's foot, 1 at reachM up. */
-  base: { edge: 0.86, reachM: 0.5 },
+  base: { edge: 0.86, reachM: 1.0 },
   /** Under a projection: shade at its underside, 1 at min(reachMaxM, reachPerOut x out) below; sideM soft sides. */
   under: { edge: 0.66, reachMaxM: 0.9, reachPerOut: 1.2, sideM: 0.05 },
+  /** Pass 3: an under term's darkening scales with its projection, `minWeight` at register.projectM (a flower box, a
+   *  window head) to 1 at fullOutM (a balcony slab, a canopy): at the strengths that make slabs read (k 2-2.5), the
+   *  small parts' full-strength patches read drawn-on in the Node frames (Brederodestraat 25's flower boxes). */
+  underOut: { minWeight: 0.35, fullOutM: 0.8 },
   /** The sun's cast line: cos of the wall's angle to the sun's azimuth floored at minCos; a wall is sun-facing above sunFacingCos. */
   sun: { elevationDeg: DEFAULT_LIGHT_RIG.sunElevationDeg, minCos: 0.25, sunFacingCos: 0.25 },
   /** A part registers a shade term when it stands within attachM of the wall, projects projectM (a crown part crownProjectM)
@@ -43,7 +47,7 @@ export const CONTACT_SHADE = {
   /** Breakpoints closer than mergeM are one line. */
   mergeM: 0.005,
   /** The strength knob's range. */
-  kMax: 1.5,
+  kMax: 3,
 } as const;
 
 export type ShadeTermKind = 'crown' | 'base' | 'under';
@@ -98,13 +102,14 @@ function profile(t: ShadeTerm, z: number, l: ShadeLight): number {
   return d <= -CONTACT_SHADE.lipM ? 1 : at(0) + (1 - at(0)) * (-d / CONTACT_SHADE.lipM);
 }
 
-/** A term's along weight: 1 on the part, falling to 0 over the soft sides (crown and base: the whole piece). */
+/** A term's weight: its projection's (underOut) on the part, falling to 0 over the soft sides (crown and base: 1). */
 function alongWeight(t: ShadeTerm, a: number): number {
   if (t.kind !== 'under') return 1;
-  const s = CONTACT_SHADE.under.sideM;
-  if (a >= t.a0 && a <= t.a1) return 1;
+  const s = CONTACT_SHADE.under.sideM, { minWeight, fullOutM } = CONTACT_SHADE.underOut, p0 = CONTACT_SHADE.register.projectM;
+  const w = minWeight + (1 - minWeight) * Math.max(0, Math.min(1, (t.out - p0) / (fullOutM - p0)));
+  if (a >= t.a0 && a <= t.a1) return w;
   const d = a < t.a0 ? t.a0 - a : a - t.a1;
-  return d >= s ? 0 : 1 - d / s;
+  return d >= s ? 0 : w * (1 - d / s);
 }
 
 /** The combined shade at a point of the wall: the minimum over terms, each term's darkening scaled by k. */
@@ -219,7 +224,7 @@ export function contactShadeOn(search?: string): boolean {
   } catch { return false; }
 }
 
-/** `?contactShadeK=<0..1.5>` (`__canalRecallContactShadeK`, CONTACT_SHADE_K): the darkening scale; 1 when absent or invalid. */
+/** `?contactShadeK=<0..3>` (`__canalRecallContactShadeK`, CONTACT_SHADE_K): the darkening scale; 1 when absent or invalid. */
 export function contactShadeK(search?: string): number {
   try {
     const g = globalThis as any;
@@ -260,9 +265,14 @@ export function wallOpeningsDoors(search?: string): boolean {
 }
 
 /**
- * A door as a recess: the set-back door's depth; the reveal's shade at the wall's face and at the door (jambs, head,
- * threshold), the door's own at its foot and head, so the recess reads shadowed without the shadow map. The brief's
- * flat 0.72 reveal / 0.6 door read as a brick passage beside the facade in the Node frame at Brederodestraat 25 (both
- * face away from the sun, so Lambert gives them the same ambient): the reveal now darkens into the depth.
+ * A door as a recess: the set-back door's depth; the reveal's shade (linear, multiplying the lit colour) at the wall's
+ * face and at the door (jambs, head, threshold), the door's own at its foot and head.
+ * Pass 3 (blind read of the browser frames, 2026-12-11): at 0.45 m the far jamb hid the whole leaf from along the street
+ * ("an empty brick niche"), and reveals at 0.6 -> 0.35 linear measured 0.77 -> 0.60 of a shaded wall in sRGB
+ * (Brederodestraat 67), which reads as the same brick. Ordinary doors now sit 0.2 m back (the photos' flush-fronted
+ * doors, 0.15-0.3 m; a door surround or portiek adds its own 0.1-0.2 m in front); the reveal goes to about half the
+ * wall's brightness at the lip and dark at the door, and the leaf stays near the wall's light so it reads as a door.
+ * Nothing on a generic wall says which doors are deep porches (the door-frame extras are a per-house dice draw, not a
+ * read), so there is one depth.
  */
-export const DOOR_RECESS = { depthM: 0.45, jamb: [0.6, 0.35], head: [0.5, 0.35], sill: [0.75, 0.55], doorFoot: 0.5, doorHead: 0.38, minWidthM: 0.5 } as const;
+export const DOOR_RECESS = { depthM: 0.2, jamb: [0.3, 0.12], head: [0.25, 0.1], sill: [0.5, 0.3], doorFoot: 0.8, doorHead: 0.62, minWidthM: 0.5 } as const;
