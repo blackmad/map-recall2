@@ -1117,6 +1117,9 @@ export function groundFloorOpenings(gf: GroundFloorDraw, s0: number, s1: number,
  * The ground floor of `gf` on the wall `e` over [s0, s1], ground storey [base, top], with the shop `input` in its
  * shop openings. Returns flat triangles in the sign layer, like retailFrontTris.
  */
+/** Lane shop-host-fit: the least luma difference between a hosted board and its lettering (0..1). */
+export const HOST_INK_CONTRAST = 0.35;
+
 export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFrame, s0: number, s1: number, base: number, top: number): FrontTri[] {
   if (s1 - s0 < 1.2 || !gf.openings.length) return [];
   // Fix round (blind round 1, 5-5-3: bright painted fronts where the photos show dark recessed ones): the frame, a painted
@@ -1179,7 +1182,10 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : look.word === 'name' ? (input.word ? signText(input.word) : input.word) : look.word;
   const boardHex = gf.fascia.hex ?? (input.chain?.fascia ?? (brandish || hosted ? look.fascia : GF_DARK));
-  const ink = input.chain?.letters ?? (hosted && input.board && !input.logo && gf.fascia.hex === input.board.fascia ? input.board.letters : brandish || hosted || gf.fascia.hex ? look.letters : '#efe9dc');
+  const ink0 = input.chain?.letters ?? (hosted && input.board && !input.logo && gf.fascia.hex === input.board.fascia ? input.board.letters : brandish || hosted || gf.fascia.hex ? look.letters : '#efe9dc');
+  // Lane shop-host-fit ride (Haarlemmerdijk: KOAD, Sara Beauty lettered cream on a measured pale board): a hosted board
+  // keeps its name legible, near-black on a light board and cream on a dark one, when the ink would not contrast.
+  const ink = hosted && Math.abs(hexLuma(ink0) - hexLuma(boardHex)) < HOST_INK_CONTRAST ? (hexLuma(boardHex) > 0.3 ? '#1d1d1b' : '#f4f1ea') : ink0;
   // A sign outside the openings that finds no room over them (a head the storey cannot press further) goes up as a board
   // in its opening instead, so the shop keeps its name (fix round 2); a read of no sign stays bare.
   const sgOut = signIdx !== undefined ? ops[signIdx] : undefined, crownMax = Math.max(...ops.map(o => o.crown));

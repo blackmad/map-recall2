@@ -67,3 +67,11 @@ test('a hosted board read on the photo letters in its own letter colour', () => 
   const tris = groundFloorFrontTris({ template: 'bakery', word: 'BART', seed: 'x', letters: 10, hostLook: true, board: { fascia: '#703738', letters: '#ffffff' } } as never, gf, e, 0, 7, 0, 3.6);
   assert.ok(tris.some(t => t.hex === '#703738'));
 });
+
+test('a hosted pale board letters its name dark (the ride: KOAD, Sara Beauty were cream on cream)', () => {
+  const gf = hostGroundFloor({ runM: 7, groundM: 3.6, seed: 'p', boardHex: '#eeeeea' })!;
+  const hexes = new Set(groundFloorFrontTris({ template: 'bakery', word: 'KOAD', seed: 'x', letters: 10, hostLook: true } as never, gf, e, 0, 7, 0, 3.6).map(t => t.hex));
+  assert.ok(hexes.has('#eeeeea'));
+  const dark = groundFloorFrontTris({ template: 'cosmetics', word: 'KOAD', seed: 'x', letters: 10, hostLook: true } as never, hostGroundFloor({ runM: 7, groundM: 3.6, seed: 'p', boardHex: '#202020' })!, e, 0, 7, 0, 3.6);
+  assert.ok(dark.length > 50);
+});
