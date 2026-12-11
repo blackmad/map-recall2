@@ -3,6 +3,42 @@
   "notes": [
     {
         "date": "2026-12-11",
+        "title": "Rows of houses in one brick",
+        "text": "Houses that were built together now share one wall colour. Before, every ordinary house picked its own brick, so a street like Brederodestraat alternated red, brown, charcoal and yellow from door to door; now a terrace reads as one run with slight differences in tone, and a street of unrelated fronts such as Rozengracht stays mixed. Where a house in the run has a colour read from a photo, its neighbours follow it.",
+        "where": [
+            4.86456,
+            52.36133
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-11-row-colour/brederode-67.webp",
+                "alt": "Brederodestraat before and after: a patchwork of red, brown, charcoal and yellow fronts becomes two rows of one red brick",
+                "caption": "Brederodestraat: before, after",
+                "guard": {
+                    "panels": 2,
+                    "pair": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "src": "whats-new/2026-12-11-row-colour/brederode-25.webp",
+                "alt": "Brederodestraat further east before and after, beside the city panorama of the same spot, whose rows are one brown brick",
+                "caption": "Before, after, the real street",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | city panorama of the same pose"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-11",
         "title": "FEBO in red on white",
         "text": "FEBO's sign is now red letters on a white board, in the game and the shopfront gallery alike, with the white blade sign and its red F.",
         "images": [

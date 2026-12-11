@@ -28,24 +28,34 @@ that was waiting on David under the ring-houses section, and the 2026-10-03 stre
 Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.ts` `DEPTH_POSES`,
 `tests/e2e/street-depth.spec.ts`), each beside the city panorama taken within about 2 m.
 
-- **Built, waiting on David's page:** one wall colour per run, `?wallRuns=1`
-  (`look/wallFamilies.ts`, `look/wallRows.ts`, run tiles from `scripts/look/build-wall-rows.ts`).
-  Brederodestraat: colour-family changes 11.1 → 0.6 per 100 m of frontage; ensembles of 3+ drawn in one
-  family 1 of 82 → 81 of 82 (`npx tsx scripts/check-street-ensembles.ts`). A blind judge picked the
-  flag-on frame at both poses (high confidence at no. 67, low at no. 25, shot before the final run
-  tiles). Open: reshoot with the final run tiles; three more spots for the 4-of-5 blind bar (Nassaukade
-  506, a canal front, a post-war street); Kinkerstraat and Rozengracht frames; then a world recompile
-  with `WALL_RUNS=1` in a slot agreed with the session that pushes `main`.
-- **Running:** glass with a view (`?glassView`, `lane/glass-view-20261211`); baked contact shade on
-  generic houses (`?contactShade`, `lane/contact-shade-20261211`); window proportion, trim weight and
-  brick tone on generic 1860–1914 fronts (`?c19Windows`, `?brickTone`, `lane/c19-windows-20261211`,
-  added after the baseline read).
-- **Next, real openings on generic houses (David, 2026-12-11: "are we doing anything to give flat generic
-  houses some 3d structure?"):** cut window and door openings into the generic wall (reveal faces, the
-  window on a quad set back 10–12 cm, doors and shared entrances 30–60 cm), near the rider only, behind
-  `?wallOpenings`. It reuses the contact-shade lane's wall grid and follows that lane on the same files;
-  step 1 is the triangle cost at the pinned poses. It replaces the shader-only reveal of the plan (B4),
-  which an earlier test put at the blind judge's noise floor.
+- **Shipped in this round (HISTORY 2026-12-11):** one wall colour per run, `wallRuns` on by default. It needs
+  the world recompile that goes with it (`world:compile --no-policy --shell`); until then baked cells show the old
+  colours and `?world=live` shows the new ones.
+- **Row colour, still open:**
+  - Which brick an unmeasured run gets is a weighted draw. 15,280 runs have a pre-1945 member and 25,403 pre-1945
+    pands sit in no run; 883 runs have evidence. A per-run reading from the city panoramas (the measuring code behind
+    the HouseSpec walls) would settle it; pilot on Oud-West first, asked of David 2026-12-11.
+  - Cheap spreads worth trying first: street consensus (an unmeasured run takes the median of evidence runs on the same
+    street face within two build years), and Ordekaart architect plus year.
+  - Post-1945 runs are not made uniform (their walls come from the modern vocabulary; seeding it per run moves about
+    174k pands and wants its own pose review).
+  - Bespoke models and landmarks are not run evidence (their wall colour lives in the model builders).
+- **Built behind flags, frames and blind read outstanding:** window proportion and trim on generic 1860–1914
+  fronts (`?c19Windows=1`: 41 % of them draw six-over-six sashes at 0.43 of the bay, the photos show none and 0.67),
+  the modern windows of David's note be48c8da (`?modernWindows=1`: frame, sill, two or three lights, white frames
+  before 1995 on four blocks in five, photo-read frame tone for five blocks), and brick tone (`?brickTone=0..1`, one
+  target per brick family; the saturation is in the family swatches, not the lighting).
+- **Running:** glass with a view, second pass (`?glassView`; the first pass lost the blind read 1 of 3 because the
+  brief held mean glass luma and forced flat mid-grey panes); contact shade, second pass (`?contactShade`: the first
+  pass cost +69 % wall triangles, so the base band moves to the fragment shader, the crown band to the unused tint
+  alpha) with doors as real recesses (`?wallOpenings=doors`).
+- **Windows get depth from the shader, not from geometry:** one tile holds about 24,300 generic windows; cutting
+  them in would add 250–400k triangles to a tile whose walls use 58k, and a chunk is built whole, so openings cannot be
+  limited to the houses near the rider. Doors (about 545 a tile) are cut for real in the contact-shade lane. The
+  window reveal and sill shade stay a shader lane (the plan's B4), after glass, in `look/windowSdf.ts`.
+- **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
+  ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
+  frame colour in `look/windowSdf.ts`.
 - **Next:** run design (`?runDesign`: crown, window style and storey scale drawn once per run), after
   contact shade because it edits the same files; kit windows recessed with the
   kit contact-shade bake (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on
