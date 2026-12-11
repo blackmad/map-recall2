@@ -24,15 +24,15 @@ export const SHED_STREET_REACH_M = 6;
 /** The height of a shed whose pand carries none (the generic default is 5 m, a storey and a half too much). */
 export const SHED_DEFAULT_HEIGHT_M = 2.6;
 /**
- * Lane bare-walls-20261211 (`?shedEaves=1`, env SHED_EAVES=1; feedback a31904f5): a small footprint alone made a shed,
+ * Lane bare-walls-20261211 (default on since the ?world=live frames of 2026-12-11; `?shedEaves=0` / SHED_EAVES=0 off; feedback a31904f5): a small footprint alone made a shed,
  * whatever its height, so an 11.5 m stair tower beside a 1986 block (pand 0363100012218959, 14 m2) drew as a bare
- * shed box. With the flag a pand whose eaves stand above this is never a shed. Off: unchanged.
+ * shed box. Now a pand whose eaves stand above this is never a shed (2,939 such pands drew as sheds). `=0`: as before.
  */
 export const SHED_MAX_EAVES_M = 4.5;
 export function shedEavesEnabled(search?: string | null, env?: string | null): boolean {
   const q = search ? /[?&]shedEaves=([01])\b/.exec(search)?.[1] : undefined;
   const v = q ?? (env === '0' || env === '1' ? env : undefined);
-  return v === '1';
+  return v !== '0';
 }
 let shedEavesCached: boolean | undefined;
 /** The flag for this page, worker (withWorkerFlags forwards it) or process; a test may set `__canalRecallShedEaves`. */

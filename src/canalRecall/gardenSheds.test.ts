@@ -64,7 +64,7 @@ test('the mesh draws a shed as a bare muted box at its own height, and drops it 
   assert.equal(buildFeatureChunk([unmarked, plain], 'photo', 'coarse').buildingCount, 2, 'with no streets nothing is dropped');
 });
 
-test('shedEaves (feedback a31904f5, stair tower 0363100012218959): a tall small pand is a shed only with the flag off', () => {
+test('shedEaves (feedback a31904f5, stair tower 0363100012218959): a tall small pand is a shed only with the flag off (default on)', () => {
   const g = globalThis as { __canalRecallShedEaves?: boolean };
   const tower = feature('tower', box(0, 20, 3.8, 3.8), { height: 11.51, roofEavesHeightM: 10.7 });
   const shed = feature('shed', box(10, 20, 2.5, 2.5), { height: 2.4 });
@@ -77,5 +77,7 @@ test('shedEaves (feedback a31904f5, stair tower 0363100012218959): a tall small 
     assert.equal(isGardenShed(shed, street, ORIGIN), true, 'a real 2.4 m shed still is');
   } finally { g.__canalRecallShedEaves = prev; }
   assert.equal(shedEavesEnabled('?a=1&shedEaves=1', null), true);
-  assert.equal(shedEavesEnabled(null, null), false);
+  assert.equal(shedEavesEnabled(null, null), true, 'default on');
+  assert.equal(shedEavesEnabled('?shedEaves=0', null), false);
+  assert.equal(shedEavesEnabled(null, '0'), false);
 });
