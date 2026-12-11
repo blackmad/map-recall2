@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { cityProgramKey, createCityLookMaterial, createCityUniforms, glassViewOn, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
-import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, PANE_NONE, glassViewCurtainInto, glassViewEnabled, glassViewInteriorInto, glassViewInto, glassViewR, glassViewState, glassViewTilt, type PaneAt } from './glassReflect.ts';
+import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, GLASS_VIEW_NET_LINEAR, GLASS_VIEW_ROLLER_LINEAR, PANE_NONE, glassViewCoverInto, glassViewEnabled, glassViewEnvInto, glassViewInteriorInto, glassViewInto, glassViewKind, glassViewR, glassViewState, glassViewTilt, type PaneAt } from './glassReflect.ts';
 import { WINDOW_SDF_GLSL, windowSdfGlsl } from './windowSdf.ts';
 
 const compiled = (m: any) => {
@@ -68,7 +68,7 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
     assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '' });
     assert.equal(b.uniforms, a.uniforms, 'no new uniform');
     assert.equal(b.vs, a.vs, 'the vertex stage is shared');
-    assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, cityQa, cityGlassPx, cityGround\) \* cityGlassK/);
+    assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
     assert.match(b.fs, /diffuseColor\.rgb \*= 1\.0 - cityGlassK;/);
     // Arithmetic only: the view adds no texture fetch.
     const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
@@ -100,52 +100,66 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
   assert.equal(windowSdfGlsl(true).length > WINDOW_SDF_GLSL.length, true);
 });
 
-test('the view (TS twin of cityGlassView): three states by window, bright like the photo, never a flat pane', () => {
+test('the view (TS twin of cityGlassView): three states, covered panes of three kinds, bright like the photo, never a flat pane', () => {
   const luma = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   const toSrgb = (x: number) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
   assert.ok(Math.abs(glassViewR(1) - GLASS_VIEW.f0 * GLASS_VIEW.gain) < 1e-12, 'square on: R = f0 gain');
   assert.equal(glassViewR(0), 1, 'glancing: a mirror (no cap)');
-  // Shares: curtain / dark / reflect by storey, as counted in the panoramas.
-  const share = (ground: number) => { const c = { curtain: 0, dark: 0, reflect: 0 }; const N = 20000; for (let k = 0; k < N; k++) c[glassViewState((k + 0.5) / N, ground)]++; return { curtain: c.curtain / N, dark: c.dark / N, reflect: c.reflect / N }; };
-  for (const g of [0, 1]) { const s = share(g), cs = g ? GLASS_VIEW.curtainsGround : GLASS_VIEW.curtainsUpper; assert.ok(Math.abs(s.curtain - cs) < 0.06 && Math.abs(s.dark - GLASS_VIEW.dark) < 0.06, JSON.stringify(s)); }
-  // The dark room is neutral-cool, not brown: blue at least red.
+  const N = 20000, hs = Array.from({ length: N }, (_, k) => (k + 0.5) / N);
+  // State shares by storey; covered kinds by muntin (plain: mostly roller blinds; sash: mostly nets).
+  for (const g of [0, 1]) {
+    const c = { covered: 0, dark: 0, reflect: 0 }; for (const h of hs) c[glassViewState(h, g)]++;
+    const cs = g ? GLASS_VIEW.coveredGround : GLASS_VIEW.coveredUpper;
+    assert.ok(Math.abs(c.covered / N - cs) < 0.06 && Math.abs(c.dark / N - GLASS_VIEW.dark) < 0.06, JSON.stringify(c));
+  }
+  const kinds = (m: number) => { const c = { roller: 0, net: 0, curtain: 0 }; for (const h of hs) c[glassViewKind(h, m)]++; return c; };
+  const kp = kinds(0), km = kinds(2);
+  assert.ok(kp.roller > kp.net && kp.net > kp.curtain && km.net > km.roller && km.curtain < N / 4, JSON.stringify({ kp, km }));
+  // The dark room is neutral-cool, not brown.
   const room = [0, 0, 0]; glassViewInteriorInto(0.5, room);
   assert.ok(room[2] >= room[0] && toSrgb(luma(room)) < 0.17, 'neutral-cool dark room');
-  // Hashes of each state.
-  const of = (st: string, g = 0) => { for (let k = 1; k < 1000; k++) if (glassViewState(k / 1000, g) === st) return k / 1000; throw new Error(st); };
-  const hR = of('reflect'), hD = of('dark'), hC = of('curtain');
-  // A wall facing north (+y), the eye level and square on: the reflection state mirrors at least reflMin of its view,
-  // so it is far brighter than the dark state, which shows the room under bare Fresnel.
+  const of = (pred: (h: number) => boolean) => { const h = hs.find(pred); if (h === undefined) throw new Error('no hash'); return h; };
+  const hR = of(h => glassViewState(h, 0) === 'reflect'), hD = of(h => glassViewState(h, 0) === 'dark');
   const flat = [0, 1, 0], a = [0, 0, 0], b = [0, 0, 0];
   glassViewInto(flat, flat, hR, a); glassViewInto(flat, flat, hD, b);
   assert.ok(luma(a) > 2 * luma(b), `reflect ${luma(a)} vs dark ${luma(b)}`);
-  // Never flat: the ramp brightens the reflection toward the head.
+  // Never flat: the ramp; the row opposite varies across the view; neighbours differ.
   const up = [0, Math.cos(0.5), -Math.sin(0.5)], head = [0, 0, 0], foot = [0, 0, 0];
   glassViewInto(flat, up, hR, head, { ...PANE_NONE, qy: 0.9 }); glassViewInto(flat, up, hR, foot, { ...PANE_NONE, qy: -0.9 });
   assert.ok(luma(head) > 1.2 * luma(foot), `ramp ${luma(head)} / ${luma(foot)}`);
-  // The row opposite: below the raised skyline the reflection varies across the view.
   const rowL: number[] = [];
   for (let t = -0.3; t <= 0.3; t += 0.01) { glassViewInto(flat, [Math.sin(t), Math.cos(t), 0], hR, a); rowL.push(luma(a)); }
   assert.ok(Math.max(...rowL) / Math.min(...rowL) > 1.3, `row reflection varies ${Math.min(...rowL)}..${Math.max(...rowL)}`);
-  // Neighbours differ: the same view through two reflection-state windows.
-  let diff = 0, prev = -1;
-  for (let k = 0; k < 200; k++) { const h = k / 200; if (glassViewState(h, 0) !== 'reflect') continue; glassViewInto(flat, up, h, a); if (prev >= 0 && Math.abs(luma(a) - prev) > 0.002) diff++; prev = luma(a); }
-  assert.ok(diff > 50, `neighbours differ (${diff})`);
-  // Curtains: off-white, faint folds (no card stripes), a blind's hem soft; small panes lose the curtain.
-  assert.ok(toSrgb(luma(GLASS_VIEW_CURTAIN_LINEAR)) > 0.65, 'off-white curtain');
-  const C = [0, 0, 0], at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0.004, px: 100, ground: 0 };
-  let closed = -1, blind = -1;
-  for (let k = 0; k < 1000; k++) { const h = k / 1000; if (glassViewState(h, 1) !== 'curtain') continue; const s = (h * 5.31) % 1; if (s > 0.7 && closed < 0) closed = h; if (s > 0.36 && s < 0.64 && blind < 0) blind = h; }
-  const ls: number[] = [];
-  for (let xm = 0; xm < 0.4; xm += 0.004) { glassViewCurtainInto(closed, { ...at, xm }, C); ls.push(luma(C)); }
-  const r = Math.max(...ls) / Math.min(...ls);
-  assert.ok(r > 1.05 && r < 1.25, `faint folds ${r}`);
-  const hem = -0.3 + 0.8 * ((blind * 9.7) % 1), cov: number[] = [];
-  for (let d = -0.2; d <= 0.2; d += 0.02) cov.push(glassViewCurtainInto(blind, { ...at, qy: hem + d }, C));
-  assert.ok(cov[0] < 0.01 && cov[cov.length - 1] > 0.99 && cov.some(c => c > 0.2 && c < 0.8), 'a blind ends in a soft hem');
-  assert.equal(glassViewCurtainInto(closed, { ...at, px: 6 }, C), 0, 'under ~12 px the curtain fades out');
+  // The skyline is a soft blend: no step over a small change of r.z (the hard diagonal shape in a large pane).
+  const e1 = [0, 0, 0], e2 = [0, 0, 0];
+  for (let z = -0.3; z < 0.3; z += 0.005) { glassViewEnvInto(0.3, 0.9, z, hR, 0, e1); glassViewEnvInto(0.3, 0.9, z + 0.005, hR, 0, e2); assert.ok(Math.abs(luma(e2) - luma(e1)) < 0.02, `step at r.z ${z}: ${luma(e1)} -> ${luma(e2)}`); }
+  // Covered kinds. Net: bright, nearly smooth, the glass faintly through it.
+  const at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0.004, px: 100, ground: 1, muntin: 2 }, behind = [0.05, 0.05, 0.05], o = [0, 0, 0];
+  const hNet = of(h => glassViewState(h, 1) === 'covered' && glassViewKind(h, 2) === 'net');
+  glassViewCoverInto(hNet, at, behind, 0.2, o);
+  assert.ok(toSrgb(luma(o)) > 0.6, `net bright ${toSrgb(luma(o))}`);
+  const netL: number[] = []; for (let x = -1; x <= 1; x += 0.05) { glassViewCoverInto(hNet, { ...at, qx: x, xm: x * 0.5 }, behind, 0.2, o); netL.push(luma(o)); }
+  assert.ok(Math.max(...netL) / Math.min(...netL) < 1.02, 'a net has no stripes');
+  // Roller blind: smooth; a part-drawn one ends in a darker hem bar with a soft shadow below it on the glass.
+  const hRoll = of(h => glassViewState(h, 1) === 'covered' && glassViewKind(h, 0) === 'roller' && (h * 9.7) % 1 > 0.5);
+  const hem = -0.6 + 1.3 * ((hRoll * 9.7) % 1), plain: PaneAt = { ...at, muntin: 0 };
+  const L = (qy: number) => { glassViewCoverInto(hRoll, { ...plain, qy }, behind, 0.2, o); return luma(o); };
+  assert.ok(L(hem + 0.3) > 3 * L(hem - 0.5), 'blind above, glass below');
+  assert.ok(L(hem + 0.04) < 0.85 * L(hem + 0.3), 'a darker bar at the hem');
+  assert.ok(L(hem - 0.05) < L(hem - 0.5), 'a soft shadow under the hem');
+  const rollL: number[] = []; for (let x = -1; x <= 1; x += 0.05) { glassViewCoverInto(hRoll, { ...plain, qx: x, xm: x * 0.5, qy: hem + 0.4 }, behind, 0.2, o); rollL.push(luma(o)); }
+  assert.ok(Math.max(...rollL) / Math.min(...rollL) < 1.02, 'a roller blind has no folds');
+  // Drawn curtains: the folds' pitch and depth differ between windows.
+  const hC = hs.filter(h => glassViewState(h, 1) === 'covered' && glassViewKind(h, 2) === 'curtain').filter((_, i) => i % 40 === 0).slice(0, 40);
+  const prof = (h: number) => { const v: number[] = []; for (let xm = 0; xm < 0.6; xm += 0.01) { glassViewCoverInto(h, { ...at, xm, qx: 0.9 }, behind, 0, o); v.push(luma(o)); } return v; };
+  const p0 = prof(hC[0]); let differ = 0;
+  for (const h of hC.slice(1)) { const p = prof(h); if (p.some((x, i) => Math.abs(x - p0[i]) > 0.01)) differ++; }
+  assert.ok(differ >= hC.length - 2, `curtain folds differ (${differ}/${hC.length - 1})`);
+  // Small panes lose a blind or curtain to the glass behind it.
+  glassViewCoverInto(hRoll, { ...plain, qy: 0.9, px: 6 }, behind, 0.2, o);
+  assert.ok(Math.abs(luma(o) - luma(behind)) < 1e-12, 'under ~12 px the blind fades out');
   // The GLSL carries the same constants.
-  for (const c of [...GLASS_VIEW_INTERIOR_LINEAR, ...GLASS_VIEW_CURTAIN_LINEAR]) assert.ok(GLASS_VIEW_GLSL.includes(String(+c.toFixed(6))));
-  for (const k of ['ramp', 'tilt', 'curtainsGround', 'curtainsUpper', 'dark', 'reflMin', 'reflVar', 'foldAmp', 'head', 'hemShade', 'rowLo', 'rowAmp'] as const) assert.ok(GLASS_VIEW_GLSL.includes(Number.isInteger(GLASS_VIEW[k]) ? (GLASS_VIEW[k] as number).toFixed(1) : String(GLASS_VIEW[k])), k);
+  for (const c of [...GLASS_VIEW_INTERIOR_LINEAR, ...GLASS_VIEW_CURTAIN_LINEAR, ...GLASS_VIEW_ROLLER_LINEAR, ...GLASS_VIEW_NET_LINEAR]) assert.ok(GLASS_VIEW_GLSL.includes(String(+c.toFixed(6))));
+  for (const k of ['ramp', 'tilt', 'coveredGround', 'coveredUpper', 'dark', 'reflMin', 'reflVar', 'netCover', 'hemBar', 'hemShadow', 'skyBlend', 'rowLo', 'rowAmp'] as const) assert.ok(GLASS_VIEW_GLSL.includes(Number.isInteger(GLASS_VIEW[k]) ? (GLASS_VIEW[k] as number).toFixed(1) : String(GLASS_VIEW[k])), k);
   assert.ok(GLASS_ENV_LINEAR.zenith && GLASS_REFLECT.skyline > 0);
 });

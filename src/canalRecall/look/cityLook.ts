@@ -526,7 +526,7 @@ if (cityGlassK > 0.0) {
     cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, cityMu * length(vec2(cityUX.x, cityUY.x)));
   }
 #endif
-  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, cityQa, cityGlassPx, cityGround) * cityGlassK;
+  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
 }`;
 const dbg = (i: number) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map(c => (c / 255).toFixed(1)).join(', ')}, 1.0)`;
 /**
@@ -726,6 +726,7 @@ uniform highp float slotBase;
 float cityGlassK = 0.0;
 vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
+float cityGlassMuntin = 0.0;
 ${GLASS_VIEW_GLSL}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 
