@@ -51,7 +51,7 @@ import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT } from './retailFront.js';
 import { extrasGridOn, noEmptyBoardOn } from './shopFixFlags.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
-import { hostFrontRunM, hostGroundFloor, shopHostOn } from './groundFloor/synth.js';
+import { hostFrontRunM, runAccentHex, hostGroundFloor, shopHostOn } from './groundFloor/synth.js';
 import { TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shopInteriorsOn } from './shopProps/flags.js';
@@ -129,6 +129,8 @@ export type MeshBuilding = {
   /** A bay look's own layers and accent colour; absent means the procedural cells. */
   layers?: { upper: number; ground: number; door: number };
   accentHex?: string;
+  /** Note 228f57ec: the pand's own shop-cell colour, which a street run longer than HOST_LONG_RUN_M keeps instead of the template front's board (accentHex). */
+  blockAccentHex?: string;
   /** Paint of a shop's ground floor (bay looks): tints the shop bays' painted surface instead of the wall colour. */
   groundHex?: string;
   /** A shopfront on the street-level bays (procedural cells; the bay looks choose their own layer). */
@@ -344,6 +346,8 @@ export type LayoutProbeRun = { storeys: number; groundM: number; storeyM: number
    *  HouseSpec / structure prior fitted the run, and the exposed height the grid was laid on. */
   style?: FacadeStyle; axes?: number; recipe?: boolean; fit?: 'spec' | 'prior' | null; exposedM?: number };
 /** Lane shop-band-ground census (scripts/retail-ground/shop-run-census.ts): each shop pand's run decision, walls mode only. */
+/** Note 228f57ec census (scripts/retail-ground/block-accent-census.ts): each run that takes the pand's own colour. */
+export const blockAccentProbe: { sink?: (id: string, runM: number, street: boolean) => void } = {};
 export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs: ReadonlyArray<{ lenM: number; street: boolean; /** The run's longest wall: its middle [lng, lat] and outward bearing (deg). */ mid: [number, number]; bearing: number; /** The run's walls in local metres (diagnostics). */ segs?: ReadonlyArray<readonly [number, number, number, number]> }>, anchors: number, /** The anchors in the same local metres. */ points?: ReadonlyArray<readonly [number, number]>) => void } = {};
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
@@ -1084,6 +1088,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if(candidate.recipe?.shopCanopy)b=candidate;
       }
       if (shopKeep && !shopKeep[runList.indexOf(run)] && !b.recipe) b = quietShopRun(b);
+      // Note 228f57ec (HEMA, Jan Pieter Heijestraat 0363100012093995): a block's long street run is not the front's shop; its
+      // shop cells keep the pand's own colour, not the board's red end to end. A canal house's short front is unchanged.
+      if (b.blockAccentHex && (b.shopfront || b.shop) && runAccentHex(b, runLen(run)) !== b.accentHex) {
+        if (blockAccentProbe.sink && mode === 'walls') blockAccentProbe.sink(b.id, runLen(run), run.some(({ e }) => doorAllowed.has(e)));
+        b = { ...b, accentHex: runAccentHex(b, runLen(run)) };
+      }
       // A HouseSpec's bay count fits the street run's grid (houseSpec/decorate.ts); a street-appearance recipe keeps its own.
       const parapetSpec = b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0;
       // The storey count fits street runs (H9); with H11's fit released (`storeysFit`) every ground-level run, to the nearest
