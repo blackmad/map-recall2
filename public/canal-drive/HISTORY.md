@@ -1,5 +1,39 @@
 # Canal Recall — what is built
 
+## Depth and row colour, round 1 (2026-12-11): one wall colour per run of houses, on by default (#408)
+
+- **Why:** David, on a first-person frame of Brederodestraat: "we change house colors way too often /
+  unrealistically". The wall family was drawn per pand (`wallFamilyFor(seed = pand id)`), so a builder's terrace
+  alternated red, brown, charcoal and yellow. Runs of 3+ houses drawn in one family: 1 of 82 on nine test streets
+  (`npx tsx scripts/check-street-ensembles.ts`). A row rule existed since 2026-10-24 (`?walls=measured`) and was never
+  made the default.
+- **What:** `wallRuns` (default on; `?wallRuns=0`, `WALL_RUNS=0` or the page global restore the old draw
+  byte-identically, proved on the row hash against the base code). The seed of the family draw is the run: the
+  party-wall row stamped in `building-facts/` (`scripts/look/build-wall-rows.ts`), broken where eaves step by more than
+  1.6 m, with Ordekaart segments joining runs. Segments join rather than override: overriding split one campaign into
+  its design units and read 64.6 % on the gate against 98.8 %. Tone: ±3 % per house on ±6 % per run. The run draw uses
+  a hash with a finaliser; the old FNV put consecutive seeds together (0.84–0.95 for `du:ring:15751`–`15765`).
+- **Evidence before the draw** (`look/wallFamilies.ts` `RUN_EVIDENCE_TRUST`, `look/runReadings.ts`): a run takes the
+  median brick of its photo-read members: reviewed HouseSpec wall, measured HouseSpec wall, block-face palette, wall
+  survey, and judged district rows only when there is no photo reading. A run is painted or rendered only when two
+  measured members agree and they are at least half; a lone painted reading takes the run's brick, because the audit of
+  the survey (`docs/reports/wall-family-audit-20261211.md`) found "grey render" right 7 of 13 times and paint 1 of 8.
+  Unmeasured runs draw among the brick families only. Reach: 883 runs, 9.7 % of dated pre-1945 pands (4.5 % from a
+  photo). Photo-read wall colour exists for 3,000 pands in all, 0.9 % of the city.
+- **Bounds:** post-1945 pands are untouched (their wall comes from the modern vocabulary; the first build let the run
+  tone leak onto 174,391 of them, up to 12 % brightness, caught at the `postwar-row` pose). Described rows, design
+  units, block faces, kit houses and a house with its own spec colour keep their own walls.
+- **A bug the first review page hid:** the mesher accepted a run wall only as `#rrggbb` while the tiles write
+  `#rrggbb:<family>`, so no measured run wall was drawn until fd98d8c6b7.
+- **Measured:** Brederodestraat colour-family changes per 100 m of frontage 11.1 → 0.6; ensembles in one family 81 of
+  82; 52.3 % of dated pre-1945 pands change family; painted or rendered fronts 10,484 → 3,267. Blind judge (Opus, not
+  the builder) against the city panorama: flag on at both Brederodestraat poses (medium, high), no difference at
+  Nassaukade, Slotermeer, Kinkerstraat and Rozengracht, worse at none. David: "sure, wallruns=1 on by default".
+- **Known wrong:** which brick an unmeasured run gets is still a weighted draw (Brederodestraat is drawn red where the
+  street is brown). HouseSpec readings come from overcast photos and are duller than brick in sun; the brick-tone lane
+  measures that. Seven first-person poses with their panoramas are pinned for this programme
+  (`scripts/perf/framePoses.ts` `DEPTH_POSES`, `tests/e2e/street-depth.spec.ts`).
+
 ## Ride round 2026-12-11 (2): shop kinds, changed hands, FEBO, street fixes, LAB111/WG, Nieuwe Spiegelstraat
 
 - **FEBO red on white (David 12-11, from his photos).** One source: `retailTemplates.ts` look (#ffffff board,

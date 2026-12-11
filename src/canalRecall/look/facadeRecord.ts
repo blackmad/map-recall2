@@ -24,6 +24,7 @@ import {
   SHOP_ENTRANCES, SHOP_GLAZING, STALLRISERS, SWATCHES, TYMPANUM_FILLS, WINDOWS, WINDOW_HEADS, WINDOW_SURROUNDS,
 } from '../buildingRecipe/intent.ts';
 import { hash01 } from '../facadeExtraCore.ts';
+import { wallToneJitter } from './wallFamilies.ts';
 import { FACADE_STYLES, type FacadeStyle } from '../genericFacades.ts';
 import { STYLE_DIMS } from '../facadeCells.ts';
 
@@ -181,6 +182,8 @@ export const GENERIC_WINDOW_CELL: Partial<Record<FacadeStyle, { share: number; h
 
 export interface FacadeRecordInput {
   id: string;
+  /** The pand's run seed (`?wallRuns=1`, MeshBuilding.wallRun): the wall tone's run factor. Absent: as before. */
+  wallRun?: string;
   /** S6b: the generic layout the legacy path draws for this pand; unstated record fields copy it. */
   generic?: FacadeGenericLayout;
   style: FacadeStyle;
@@ -218,9 +221,9 @@ export interface FacadeRecordInput {
  * record follows whichever wall-colour chain is live (houseSpec/wallColour.ts -> wallHex -> brickLift when it lands:
  * every stage writes `wallHex` before the mesher reads it). One function, used by the packer and the parity test.
  */
-export function facadeWallRGB(b: { id: string; wallHex: string }): [number, number, number] {
+export function facadeWallRGB(b: { id: string; wallHex: string; wallRun?: string }): [number, number, number] {
   const [r, g, bl] = hexRgb(b.wallHex) ?? [200, 190, 175];
-  const jitter = 0.9 + hash01(`${b.id}:tone`) * 0.2;
+  const jitter = wallToneJitter(hash01(`${b.id}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null);
   return [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter)].map(Math.round) as [number, number, number];
 }
 

@@ -24,9 +24,10 @@ import { ROOF_CELL_M } from './roofCells.js';
 import { designUnitOf } from './designUnits/drawProps.js';
 import { replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
 import { sourceVisualRoof } from './sourceVisualRoof.js';
-import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor } from './bayLook.js';
+import { BAY_LAYER_COUNT, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
+import { wallRunsOn } from './look/wallFamilies.js';
 import { paletteFor } from './bayTextures.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
@@ -151,7 +152,7 @@ function applyLargeTier(building: MeshBuilding, p: Record<string, unknown>, look
   const ground = shopCell ? bayLayer(system.archetype, 0, shopCell) : bayLayer(system.archetype, system.style, 'ground');
   building.layers = { upper: bayLayer(system.archetype, system.style, 'upper'), ground, door: bayLayer(system.archetype, system.style, 'groundDoor') };
   building.plainLayer = bayLayer(system.archetype, system.style, 'plain');
-  building.openings = bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...BAY_STYLES[system.archetype][system.style] }, bayLook);
+  building.openings = bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...bayPreset(system.archetype, system.style) }, bayLook);
   building.accentHex = paletteFor(id, system.archetype, bayLook).accent;
   building.wallHex = wall;
   // A darker plinth under the window grid (the shop paint keeps its own colour).
@@ -256,6 +257,9 @@ const specRecipeOf = (p: Record<string, unknown>): NonNullable<MeshBuilding['spe
   p.specRecipe && typeof p.specRecipe === 'object' && !Array.isArray(p.specRecipe) ? p.specRecipe as NonNullable<MeshBuilding['specRecipe']> : undefined;
 
 /** The `?walls=measured` stamp (genericFacades.ts constructionYearEnricher), when present and well formed. */
+/** The run stamp (`?wallRuns=1`, genericFacades.ts constructionYearEnricher from the facts tiles' `rows`/`runWalls`). */
+const wallRunOf = (p: Record<string, unknown>): { seed: string; hex: string | null } | null => typeof p.wallRun === 'string' && p.wallRun
+  ? { seed: p.wallRun, hex: typeof p.wallRunHex === 'string' && /^#[0-9a-f]{6}(:\d)?$/i.test(p.wallRunHex) ? p.wallRunHex : null } : null;
 const periodWallOf = (p: Record<string, unknown>): string | undefined => typeof p.periodWallHex === 'string' && /^#[0-9a-f]{6}$/i.test(p.periodWallHex) ? p.periodWallHex : undefined;
 
 /**
@@ -289,15 +293,23 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // The series' look (rowLook): its year, cornice line and bays per front, and no positional pool draw.
   const rowLook = rowLookOf(p);
   const lookYear = rowLook ? rowLook.year ?? year : year;
+  // Runs (`?wallRuns=1`, look/wallFamilies.ts): a pand's party-wall row or segment draws one wall; a house-row series or a
+  // design unit keeps its own seed. Off (or no stamp): null, every draw as before.
+  // A house with its own spec wall (houseSpec/decorate.ts specRecipe.wallHex) keeps drawing it, as today: no run.
+  const wallRun = wallRunsOn() && !rowLook && !design && !specRecipeOf(p)?.wallHex ? wallRunOf(p) : null;
   const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
     lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
-    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id);
+    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
+    // Lane C: kit walls, hand-modelled fronts, the large tier and HouseSpec pands keep their draw under ?c19Windows / ?brickTone.
+    !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec));
   archetype = bay.archetype; profileWall = bay.profileWall; spandrelAccent = bay.modern?.accent; postwar = bay.postwar;
   // Design units: every unpainted member draws its segment's mid-range brick from the measured pool (one per segment,
   // never the darkest tones; measuredWallPool.ts segmentPoolDraw), whatever its own profile or period wall said.
   const segWall = design?.at && !specLookOf(p)?.painted ? segmentPoolDraw(design.at[0], design.at[1], bay.archetype, design.seed) : null;
   if (segWall) profileWall = segWall;
   building = { id, polygons, heightM, minHeightM, style: bay.layout, wallHex: segWall ?? bay.wallHex, accentHex: bay.accentHex, layers: bay.layers, groundHex: bay.groundHex };
+  // The run's tone only where the run drew the wall (bay.wallRun); a post-war, recipe or kit wall keeps its own tone.
+  if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);

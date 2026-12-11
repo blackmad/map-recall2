@@ -40,3 +40,24 @@ export const CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'zeeburg-curve', center: [4.931068, 52.374300], zoom: 17.5, bearing: 90, pitch: null, band: { x0: 0, y0: 0.3, x1: 1, y1: 1 } },
   { name: 'oostertoegang', center: [4.903754, 52.376897], zoom: 17.5, bearing: 240, pitch: null, band: { x0: 0, y0: 0.3, x1: 1, y1: 1 } },
 ];
+
+/**
+ * The street-depth poses (lane depth-poses, 2026-12-11) as chase-style camera fields, for the crisp specs' CRISP_EXTRA:
+ * the first-person camera's centre, zoom, bearing and pitch for a rider at 52.36180, 4.86645 heading 254 deg
+ * (brederode-25-wsw) and 52.36133, 4.86456 heading 249 deg (brederode-67-wsw), 1440 x 900 CSS, engine/fpsCamera.ts
+ * fpsPose (eye 1.8 m, 65 deg lens, 5 deg look-down). Literals, not computed, so the .mts strip scripts that import this
+ * file under plain node keep working; scripts/perf/framePoses.ts DEPTH_POSE_DEFS is the source and
+ * scripts/look/streetDepthMetrics.test.ts checks the two agree. Kept out of CRISP_SPOTS so the default crisp run and its
+ * gates are unchanged; tests/e2e/street-depth.spec.ts drives the real first-person camera.
+ */
+export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
+  { name: 'brederode-25-wsw', center: [4.866159075525629, 52.3617490568729], zoom: 20.639058533958703, bearing: 254, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'brederode-67-wsw', center: [4.86427745622761, 52.3612637666553], zoom: 20.639073880058497, bearing: 249, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'nassaukade-506-row', center: [4.874059869877137, 52.37203302073729], zoom: 20.638730326327874, bearing: 352, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'canal-front-row', center: [4.881688519049708, 52.37483278804682], zoom: 20.63863082814422, bearing: 250, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'postwar-row', center: [4.83270822550704, 52.37927171185641], zoom: 20.638489336347966, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'kinkerstraat-1903', center: [4.861308435532989, 52.3644997666553], zoom: 20.638968215254646, bearing: 249, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'rozengracht-mixed', center: [4.881868685856285, 52.37367323456091], zoom: 20.638673032912013, bearing: 68, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'c19-lennep-note', center: [4.868069979854142, 52.36482631295826], zoom: 20.638955447132712, bearing: 225, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'c19-helmers-23-sw', center: [4.876145986282313, 52.36349931295826], zoom: 20.638998779643238, bearing: 225, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+];

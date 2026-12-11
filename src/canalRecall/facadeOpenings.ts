@@ -8,7 +8,7 @@
 // Everything is a fraction: across a bay for axes and widths, up a storey (or the ground
 // floor) for sills and heads, measured from the bottom.
 
-import { BAY_STYLES, bayLookFor, bayStyleForRecipe } from './bayLook.js';
+import { bayLookFor, bayPreset, bayStyleForRecipe } from './bayLook.js';
 import { bayDoorGeometry, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, type BayVariant, type Look } from './bayTextures.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 import type { FacadeStyle } from './genericFacades.js';
@@ -74,7 +74,7 @@ export function bayVariantOpenings(v: BayVariant, look: Look = 'photo'): Opening
 
 export function bayLookOpenings(id: string, style: FacadeStyle, look: Look = 'photo'): Openings {
   const archetype = style === 'school' ? 'school' : style === 'c19' ? 'c19' : style === 'modern' || style === 'postwar' || style === 'tower' ? 'modern' : 'canal';
-  const v = BAY_STYLES[archetype][bayStyleForRecipe(id, archetype)];
+  const v = bayPreset(archetype, bayStyleForRecipe(id, archetype));
   return bayVariantOpenings({ archetype, kind: 'upper', ...v }, look);
 }
 
