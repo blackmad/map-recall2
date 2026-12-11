@@ -219,7 +219,8 @@ export const GLASS_DEBUG_CLASSES = [
 
 /**
  * The view's constants (second pass, tuned to the panorama table in the lane hand-back). interior: a dark room at sRGB
- * luma ~0.12; curtain: a net curtain at ~0.5. gain sets the share of the view the pane mirrors (no cap: a glancing
+ * luma ~0.12; curtain: a net curtain at ~0.42 (the panoramas put curtains at 1.0-1.3 x the brick beside them; the
+ * brief's 0.45-0.55 read 1.65 x the game's darker brick). gain sets the share of the view the pane mirrors (no cap: a glancing
  * pane is a mirror). tilt: each pane's normal leans up to `tilt` rad (hash), so neighbours mirror a little differently.
  * ramp: the reflected term +-ramp from the pane's foot to its head (top brighter). curtainsGround / curtainsUpper: the
  * share of windows with a curtain, by storey. fold: stripe pitch (m, +-foldVar by hash) and amp (luma); head: the
@@ -234,11 +235,11 @@ export const GLASS_VIEW = {
   f0: 0.06,
   gain: 3.0,
   interior: '#211e1b',
-  curtain: '#86817a',
+  curtain: '#6e6a64',
   spread: 0.2,
   tilt: 0.026,
   ramp: 0.25,
-  curtainsGround: 0.45,
+  curtainsGround: 0.35,
   curtainsUpper: 0.12,
   fold: 0.08,
   foldVar: 0.06,
@@ -248,8 +249,8 @@ export const GLASS_VIEW = {
   lift: 0.32,
   liftJitter: 0.08,
   rowFreq: 40,
-  rowLo: 0.45,
-  rowAmp: 0.3,
+  rowLo: 0.75,
+  rowAmp: 0.35,
   rowStorey: 30,
 } as const;
 export type GlassViewParams = typeof GLASS_VIEW;

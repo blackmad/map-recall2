@@ -131,10 +131,10 @@ test('the view (TS twin of cityGlassView): a dark room, a mirror at a glancing a
   const head = [0, 0, 0], foot = [0, 0, 0];
   glassViewInto([0, 1, 0], up, h, head, { ...PANE_NONE, qy: 0.9 }); glassViewInto([0, 1, 0], up, h, foot, { ...PANE_NONE, qy: -0.9 });
   assert.ok(luma(head) > 1.25 * luma(foot), `ramp ${luma(head)} / ${luma(foot)}`);
-  // Curtains: the share by storey; a curtain sits at sRGB 0.45-0.55, folds +-foldAmp, the head shaded; fades when small.
+  // Curtains: the share by storey; a curtain sits at sRGB ~0.42 (1.0-1.3 x the brick in the panoramas), folds +-foldAmp, the head shaded; fades when small.
   const share = (ground: number) => { let c = 0; const N = 4000; for (let k = 0; k < N; k++) { const x = (k + 0.5) / N; if ((x * 3.71) % 1 < (ground ? GLASS_VIEW.curtainsGround : GLASS_VIEW.curtainsUpper)) c++; } return c / N; };
   assert.ok(Math.abs(share(1) - GLASS_VIEW.curtainsGround) < 0.05 && Math.abs(share(0) - GLASS_VIEW.curtainsUpper) < 0.05);
-  assert.ok(Math.abs(toSrgb(luma(GLASS_VIEW_CURTAIN_LINEAR)) - 0.5) < 0.05);
+  assert.ok(Math.abs(toSrgb(luma(GLASS_VIEW_CURTAIN_LINEAR)) - 0.42) < 0.04);
   let closed = -1;
   for (let k = 0; k < 1000 && closed < 0; k++) { const x = k / 1000; if ((x * 3.71) % 1 < GLASS_VIEW.curtainsGround && (x * 5.31) % 1 > 0.7) closed = x; }
   const g: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0.005, px: 100, ground: 1 };

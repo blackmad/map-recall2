@@ -233,7 +233,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   const light = sceneLight(view.search ?? '');
   const fog: FogSetup = fogFor(view);
   const env: SurfaceEnv = { light, eye, focal, fog: fog.full };
-  const look: ChunkLook = { atlas, light, wallGain: litFacadeWallGain(LOOK_VARIANTS.photo.litWallGain) * cityLitLevel(), cellTier: facadeTierUniform(dpr), focal, fog: fog.full };
+  const look: ChunkLook = { atlas, light, wallGain: litFacadeWallGain(LOOK_VARIANTS.photo.litWallGain) * cityLitLevel(), cellTier: facadeTierUniform(dpr), focal, fog: fog.full, eye };
   const draws: WorldDraw[] = [], casters: WorldDraw[] = [];
   /** Detail draws' vertex ranges per building (the probe names the building under a pixel). */
   const idRanges = new Map<WorldDraw, { id: string; start: number; count: number }[]>();
