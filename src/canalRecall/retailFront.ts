@@ -23,6 +23,8 @@ import { CHAIN_TEMPLATES, signText, TEMPLATE_LOOKS, type RetailTemplate, type Te
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
+import { propPavementLift } from './shopPropGround.js';
+import { noEmptyBoardOn } from './shopFixFlags.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 
 export type V3 = [number, number, number];
@@ -826,6 +828,13 @@ export function templateBladeBand(top: number, on = TPL_BLADE.on()): [number, nu
  * divided by slim mullions at most FRONT.paneMaxM apart, with a band of transom lights (bovenlichten) over it; the door
  * always in a recess; the glass reflecting the street over its upper third.
  */
+/** `?noEmptyBoard=1` (cluster R6c, note 4c8f913e, Jan Pieter Heijestraat: "why no name/sign?"): a front with nothing to
+ *  letter on its board: a name template (`word: 'name'`) whose row has no name, no logo, no chain, no measured board, no
+ *  red-light or frame head, and no span (a span member's board carries the run's word). Such a row drew a blank board. */
+export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boolean {
+  return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
+}
+
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   // Lane retail-real: a chain (retailChains.ts) draws its type's template under its own board and letter colours.
   const look0 = chainLook(input);
@@ -863,11 +872,15 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   const onWall = look.mount === 'wall', wallHex = input.wallHex ?? '#cfc6b4';
   // Lane r25-h (spanDoors.ts): a span member's street door: the board, cap and bead stop either side of its bay.
   const sd = input.spanDoor, pieces = frontPieces(s0, s1, sd && [sd.a0, sd.a1]);
+  const unnamed = noEmptyBoardOn() && unnamedBoard(input, look);
   for (const [p0, p1] of pieces) {
     if (onWall) {
       // Storefronts 2.0: architectural stone/lintel band + subtle pin-mount backing bar behind wall-mounted channel letters (FEBO, HEMA).
       b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
       b.slab(p0, p1, 0.01, FRONT.capOutM * 0.65, top, top + FRONT.capM * 0.8, shadeHex(wallHex, 0.76), 'bottom');
+    } else if (unnamed) {
+      // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead.
+      b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
     } else {
       b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', true, look.lit);
       b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
@@ -973,10 +986,11 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   if (props?.outside) {
     const runs = pieces.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
-    b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], base + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
+    const pave = base + propPavementLift();
+    b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else if (!far) {
     const [p0, p1] = sd ? [...pieces].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
-    pavement(b, look, p0, p1, base, input.seed);
+    pavement(b, look, p0, p1, base + propPavementLift(), input.seed);
   }
   return b.out;
 }
@@ -1261,8 +1275,9 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   if (props?.outside) {
     const runs = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]).filter(([r0, r1]) => r1 - r0 > 0.5);
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
-    b.put(outsideProps(props, runs, input.seed), q => [q[0], q[1], base + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
-  } else pavement(b, look, s0, s1, base, input.seed);
+    const pave = base + propPavementLift();
+    b.put(outsideProps(props, runs, input.seed), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
+  } else pavement(b, look, s0, s1, base + propPavementLift(), input.seed);
   return [...b.out, ...bb.out];
 }
 
