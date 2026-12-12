@@ -12,7 +12,7 @@ import { houseSpecPatch } from './houseSpec/decorate.ts';
 import { planStoop, STOOP_FLIGHTS } from './buildingRecipe/stoop.ts';
 import { STOOP_MEETS_DOOR, genericStoopPlan, landingFrontWindow, streamStoopTris } from './stoopExtra.ts';
 import { EXTRA_BUDGET, ExtraSink, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.ts';
-import { RAISED_DOOR } from './stoopDoorStep.ts';
+import { RAISED_DOOR, RAISED_DOOR_DESIGN, raisedDoorDesigned } from './stoopDoorStep.ts';
 import { doorSpan } from './facadeOrnaments.ts';
 import { withWorkerFlags } from './engine/workerPool.ts';
 
@@ -118,7 +118,7 @@ test('round 2: the stoop meets its door (landing capped so the raised leaf fits;
   // On: the landing tops out where a RAISED_DOOR.minLeafM leaf still fits under the first floor; a lower flight.
   assert.ok(Math.abs(c.layout.groundM - RAISED_DOOR.headroomM - on.landing.top - RAISED_DOOR.minLeafM) < 1e-9);
   assert.ok(on.steps < 8 && on.steps === Math.round(on.landing.top / 0.18), `${on.steps} steps`);
-  assert.ok(Math.abs(on.landing.x1 - on.landing.x0 - (2 * d.hw + 2 * STOOP_MEETS_DOOR.marginM)) < 1e-3);
+  assert.ok(Math.abs(on.landing.x1 - on.landing.x0 - (2 * d.hw + 2 * STOOP_MEETS_DOOR.sideMarginM)) < 1e-3);
   assert.equal(on.landing.depth, STOOP_MEETS_DOOR.sideDepthM);
   // A stated landing width still wins; a front flight keeps the 0.9 m front landing.
   const stated = genericStoopPlan(wall640({ stoop: { flight: 'side-right', landing: { width: 1.3, depth: 1.2 } } }))!.plan.landing;
@@ -142,8 +142,21 @@ test('round 2: with the flag a stoop changes no other part of the building (same
   assert.deepEqual(withIt.used, without.used);
   // Every triangle drawn without the stoop is drawn alike, in the same order; the stoop and its raised door follow.
   assert.deepEqual(withIt.tris.slice(0, without.tris.length), without.tris);
-  assert.ok(withIt.tris.length > without.tris.length && withIt.tris.slice(without.tris.length).some(t => t.hex === RAISED_DOOR.leaf));
+  assert.ok(withIt.tris.length > without.tris.length && withIt.tris.slice(without.tris.length).some(t => t.hex === RAISED_DOOR_DESIGN.knob));
   resetStoops(undefined);
+});
+
+test('round 3: the raised door is the house\'s own door (accent leaf, panels, fanlight), the fanlight going first', () => {
+  const c = wall640({ accentHex: '#8a2b22' }), d = doorSpan(c)!;
+  const draw = (groundM: number) => { const s = new ExtraSink(400); assert.ok(raisedDoorDesigned({ ...c, layout: { ...c.layout, groundM } }, s, c.base + 0.9)); return s.tris; };
+  const roomy = draw(4.0);
+  assert.ok(roomy.some(t => t.hex === '#8a2b22'), 'the leaf takes the accent colour the painted leaf is tinted with');
+  assert.ok(roomy.some(t => t.hex === RAISED_DOOR_DESIGN.glass) && roomy.some(t => t.hex === RAISED_DOOR_DESIGN.bar), 'fanlight with bars');
+  assert.ok(roomy.length <= RAISED_DOOR_DESIGN.tris, `${roomy.length} triangles`);
+  // 3.0 m storey: 1.8 m over the landing, no room for a 0.53 m fanlight over a 1.8 m leaf; the leaf stays.
+  const tight = draw(0.9 + RAISED_DOOR.headroomM + RAISED_DOOR.minLeafM);
+  assert.ok(!tight.some(t => t.hex === RAISED_DOOR_DESIGN.glass) && tight.some(t => t.hex === '#8a2b22'));
+  assert.ok(d.hw > 0);
 });
 
 test('workers get the flag from the URL or the page global', () => {

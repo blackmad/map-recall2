@@ -1920,6 +1920,20 @@ poses build identical meshes (sha1 in `pose-frames.ts` output).
 - Tile 8414/5384 (the three poses) is 2,294,926 triangles with the flag off and 2,294,969 with it on. Stoops displace
   dice trim inside the 230-triangle building budget.
 
+**Round 3 (blind read of round 2: stoops picked at 3 of 3; every raised door a blank slab).**
+- *The raised door is the house's own door* (stoopDoorStep.ts `raisedDoorDesigned`, flag only). The painted door
+  (bayTextures.ts `doorAt`: a 118 x 226 px leaf; `quietDoorAt` where the opening has no fanlight) is redrawn in geometry
+  at its proportions, on the landing: its stone surround, the leaf in the wall's accent colour (the channel the painted
+  leaf is tinted with), the dark arched fanlight with three white bars over the top 66 px, two raised panels and the
+  knob (quiet door: a glass light and one panel). The painted head and surround left above it close in the wall colour.
+  It draws on its own room (`RAISED_DOOR_DESIGN.tris`, 96) after the stoop.
+- *Fanlight before leaf.* The fanlight keeps its painted size while the leaf under it is at least the painted leaf
+  under the painted fanlight (or 1.8 m); else it is dropped and the leaf takes the whole height. A landing capped by
+  `STOOP_MEETS_DOOR` (640) leaves 1.8 m: no fanlight there.
+- *Side-flight landing width*: door + 0.25 m each side unless stated (`sideMarginM`; front flights keep 0.1 m).
+  planStoop already rails both sides of a side flight's landing (the flight's balustrade on one side, a level rail to
+  the wall on the other); at door + 0.1 m that rail stood on the door's jamb and did not read.
+
 **Reading at scale.**
 1. Measure first (run, round 2): `kit-stoep/ahn-stoops.ts`, AHN5 DSM/DTM 0.5 m in front of each door wall of the
    3,450 belt pands (3,033 with a door wall found). A run of >= 1 m of wall with a 0.45-2.2 m block within 1.5 m of

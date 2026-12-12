@@ -37,12 +37,15 @@ export const GENERIC_STOOP = {
  *    steps are re-counted at STOOP.riseM (a stated step count that does not fit is dropped, not stretched).
  *  - Below `minSillM` (two risers) there is no flight to draw, and where the painted door is shorter than the leaf no
  *    raised door can stand: no stoop (the painted door keeps its doorstep).
- *  - Landing width: the door plus `marginM` each side, unless the source states `landing.width`.
+ *  - Landing width: the door plus `marginM` each side, unless the source states `landing.width`; a side flight's
+ *    landing the door plus `sideMarginM` each side (round 3: room for a railing on both sides of the door). planStoop
+ *    already rails both sides: the flight's balustrade on the flight side, a level rail from the wall on the other;
+ *    at door + 0.1 m that rail stood against the door's jamb and did not read.
  *  - A side flight's landing is as deep as the flight is wide (`sideDepthM`), not STOOP.sideLanding's 1.2 m, unless
  *    stated. A front landing keeps STOOP.frontLanding's 0.9 m.
  * Without the flag nothing here applies (byte-identical).
  */
-export const STOOP_MEETS_DOOR = { marginM: 0.1, sideDepthM: 1.0, minSillM: 0.36 } as const;
+export const STOOP_MEETS_DOOR = { marginM: 0.1, sideMarginM: 0.25, sideDepthM: 1.0, minSillM: 0.36 } as const;
 
 /** The plan for this wall, or null (no door, no room on the pavement or along the wall). */
 export function genericStoopPlan(c: ExtraContext): { plan: StoopPlan; x0: number } | null {
@@ -60,7 +63,7 @@ export function genericStoopPlan(c: ExtraContext): { plan: StoopPlan; x0: number
   const want: StoopIntent = { ...s, riseM: undefined, steps: (capped ? undefined : s.steps) ?? Math.max(2, Math.round(sill / (capped ? STOOP.riseM : rise))), ...(under ? { under } : {}) };
   // The landing the flag sizes (STOOP_MEETS_DOOR) for a flight: the stated width and depth win.
   const landingFor = (flight: StoopIntent['flight'], stated: StoopIntent['landing']): StoopIntent['landing'] => !meet ? stated : {
-    width: stated?.width ?? ctx.doorWidthM + 2 * STOOP_MEETS_DOOR.marginM,
+    width: stated?.width ?? ctx.doorWidthM + 2 * ((flight ?? 'front') === 'front' ? STOOP_MEETS_DOOR.marginM : STOOP_MEETS_DOOR.sideMarginM),
     depth: stated?.depth ?? ((flight ?? 'front') === 'front' ? STOOP.frontLanding.depth : STOOP_MEETS_DOOR.sideDepthM) };
   // The generic door is not the measured door, so a stated flight that does not fit there falls back: the front flight,
   // then along the wall towards the longer free side, then the other side.

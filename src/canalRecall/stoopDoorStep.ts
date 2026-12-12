@@ -15,7 +15,7 @@
  * Off switch: `?stoopDoor=0` (or STOOP_DOOR=0 in Node) draws both as before.
  */
 import type { ExtraContext, ExtraSink } from './facadeExtraCore.js';
-import { doorSpan } from './facadeOrnaments.js';
+import { doorSpan, openingsOf, shadeHex } from './facadeOrnaments.js';
 
 export const STOOP_DOOR_DEFAULT = true;
 
@@ -84,5 +84,73 @@ export function raisedDoor(c: ExtraContext, s: ExtraSink, landingZ: number): boo
   s.strip(c.f, l - F, r + F, RAISED_DOOR.frameOut, top, top + F, RAISED_DOOR.frame);
   // The painted door's head above the raised one would read as a second door: the wall closes it.
   if (d.z1 > top + F + 0.02) s.strip(c.f, l - F, r + F, RAISED_DOOR.out, top + F, d.z1 + 0.05, c.wallHex);
+  return s.commit();
+}
+
+/**
+ * `?stoops=1` (canalStoops.ts, round 3): the raised door is the door the house draws at the pavement, lifted onto the
+ * landing. The blind read of round 2 saw a blank dark slab where the house without a stoop has a panelled leaf under a
+ * fanlight. The painted door (bayTextures.ts `doorAt`, a 118 x 226 px leaf; `quietDoorAt` where the opening has no
+ * fanlight) is redrawn in geometry at the same proportions:
+ *  - its stone surround (14 px each side, 40 px over the head; 5 px for the quiet door);
+ *  - the leaf in the wall's accent colour (the channel the painted leaf is tinted with);
+ *  - the fanlight: a dark arch with three white glazing bars over the top 66 px (the quiet door: a glass light 9-45 px);
+ *  - two raised panels (one on the quiet door) and the knob.
+ * A ground storey too low for the whole door over the landing drops the fanlight before the leaf: the fanlight stays
+ * while the leaf under it is at least the painted leaf (or `RAISED_DOOR.minLeafM`), else the leaf takes the whole height. The painted door's head and surround left above the raised one are closed in the wall colour.
+ */
+export const RAISED_DOOR_DESIGN = {
+  /** The painted door in px (bayTextures doorAt): leaf, fanlight band, panels, surround; the quiet door's light. */
+  w: 118, h: 226, fan: 66, fanCentre: 52, fanR: 38, spokeTop: 20, panels: [[86, 142], [152, 208]] as const, panelInset: 16,
+  surround: 14, surroundTop: 40, quietSurround: 5, quietLight: [9, 45] as const, quietPanel: [66, 16] as const,
+  surroundHex: '#d9d4c7', quietSurroundHex: '#c9c7be', glass: '#1d2a33', bar: '#f1ede2', knob: '#ffd166',
+  /** Triangles it can take (a fanlit door ~70), granted on top of the stoop's allowance. */
+  tris: 96,
+} as const;
+
+export function raisedDoorDesigned(c: ExtraContext, s: ExtraSink, landingZ: number): boolean {
+  const d = doorSpan(c);
+  if (!d) return false;
+  const K = RAISED_DOOR_DESIGN, doorH = d.z1 - d.z0, W = 2 * d.hw, l = d.x - d.hw, r = d.x + d.hw;
+  const top = Math.min(landingZ + doorH, c.base + c.layout.groundM - RAISED_DOOR.headroomM), H = top - landingZ;
+  if (H < RAISED_DOOR.minLeafM) return false;
+  const fanlit = openingsOf(c).door.fanlight;
+  // The fanlight at its painted size; it goes first when the leaf under it would be shorter than the painted leaf under
+  // the painted fanlight (or RAISED_DOOR.minLeafM, if that is less).
+  const psz = doorH / K.h, fanH = K.fan * psz;
+  const fan = fanlit && H - fanH >= Math.min(RAISED_DOOR.minLeafM, doorH - fanH) - 1e-9;
+  const sx = W / K.w, x = (px: number) => l + px * sx;
+  // Leaf px (from the painted door's top) onto the leaf: under the fanlight's band when there is one, else the whole.
+  const p0 = fanlit ? K.fan : 0, leafTop = fan ? top - fanH : top;
+  const lz = (px: number) => leafTop - ((px - p0) / (K.h - p0)) * (leafTop - landingZ);
+  const leaf = c.accentHex || '#ffffff', panel = shadeHex(leaf, 0.82);
+  // The painted door's own surround and head as painted at the pavement, closed in the wall colour above the raised one.
+  const sur = (fanlit ? K.surround : K.quietSurround) * sx, surTop = (fanlit ? K.surroundTop : K.quietSurround) * psz;
+  s.begin();
+  const rTop = top + surTop;
+  if (d.z1 + surTop > rTop + 0.01) s.strip(c.f, l - sur, r + sur, 0.03, rTop, d.z1 + surTop + 0.02, c.wallHex);
+  s.strip(c.f, l - sur, r + sur, 0.04, landingZ, rTop, fanlit ? K.surroundHex : K.quietSurroundHex);
+  s.strip(c.f, l, r, 0.05, landingZ, top, leaf);
+  if (fan) {
+    // The arch over its band: a fan of quads from the centre, the band below it, three bars from the band's middle.
+    const cx = (l + r) / 2, cz = top - K.fanCentre * psz, R = K.fanR * sx, Rz = K.fanR * psz, n = 8, zb = top - fanH;
+    for (let i = 0; i < n; i++) {
+      const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
+      s.wallQuad(c.f, [[cx, cz], [cx + R * Math.cos(a0), cz + Rz * Math.sin(a0)], [cx + R * Math.cos(a1), cz + Rz * Math.sin(a1)], [cx, cz]], 0.06, K.glass);
+    }
+    s.strip(c.f, cx - R, cx + R, 0.06, zb, cz, K.glass);
+    for (let i = 1; i < 4; i++) {
+      const tx = cx - R + (2 * R * i) / 4, tz = top - K.spokeTop * psz, dx = tx - cx, dz = tz - zb, L = Math.hypot(dx, dz) || 1, w = 0.015;
+      s.wallQuad(c.f, [[cx - dz / L * w, zb + dx / L * w], [tx - dz / L * w, tz + dx / L * w], [tx + dz / L * w, tz - dx / L * w], [cx + dz / L * w, zb - dx / L * w]], 0.065, K.bar);
+    }
+  }
+  const panels: ReadonlyArray<readonly [number, number]> = fanlit ? K.panels : [[K.quietPanel[0], K.h - K.quietPanel[1]]];
+  const k = (leafTop - landingZ) / (K.h - p0);
+  for (const [q0, q1] of panels) {
+    s.strip(c.f, x(K.panelInset), x(K.w - K.panelInset), 0.055, lz(q1), lz(q0), panel);
+    s.strip(c.f, x(K.panelInset + 4), x(K.w - K.panelInset - 4), 0.06, lz(q1) + 4 * k, lz(q0) - 4 * k, leaf);
+  }
+  if (!fanlit) s.strip(c.f, x(8), x(K.w - 8), 0.06, lz(K.quietLight[1]), lz(K.quietLight[0]), K.glass);
+  s.strip(c.f, x(K.w - 26), x(K.w - 18), 0.07, lz(K.h * 0.55) - 0.04, lz(K.h * 0.55) + 0.04, K.knob);
   return s.commit();
 }

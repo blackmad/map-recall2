@@ -16,7 +16,7 @@ import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type Roo
 import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
-import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
+import { doorStep, raisedDoor, raisedDoorDesigned, RAISED_DOOR_DESIGN, stoopDoorOn } from './stoopDoorStep.js';
 import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
@@ -209,7 +209,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     // pavement has no room for it (or the budget), the three slabs below stand in, as before.
     // Stoops meet their door (stoopDoorStep.ts, `?stoopDoor=0` off): a stated stoop raises the door onto its landing;
     // the dice stoop is the painted door's own doorstep, no longer a block across its lower third.
-    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) raisedDoor(c, s, c.base + g.plan.landing.top); } return; }
+    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) (stoopsOn() ? raisedDoorDesigned : raisedDoor)(c, s, c.base + g.plan.landing.top); } return; }
     const x = doorX(c); if (x == null || !c.groundLevel) return;
     // A read "no stoop" (`?stoops=1`, c.noStoop) keeps the painted door's own doorstep and never the slab stoop.
     if (stoopDoorOn()) { doorStep(c, s); return; }
@@ -597,7 +597,12 @@ function statedStoopAfter(c: ExtraContext, sink: ExtraSink): void {
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   // A small explicit caller budget (below a building's) stays the cap.
   sink.budget = outer >= EXTRA_BUDGET.building ? sink.tris.length + STATED_STOOP_ALLOWANCE : outer;
-  if (specStoopExtra(c, sink) && stoopDoorOn()) { const g = genericStoopPlan(c); if (g) raisedDoor(c, sink, c.base + g.plan.landing.top); }
+  if (specStoopExtra(c, sink) && stoopDoorOn()) {
+    // The raised door is the house's own door design (stoopDoorStep.ts raisedDoorDesigned), on its own room.
+    const g = genericStoopPlan(c);
+    if (outer >= EXTRA_BUDGET.building) sink.budget = sink.tris.length + RAISED_DOOR_DESIGN.tris;
+    if (g) raisedDoorDesigned(c, sink, c.base + g.plan.landing.top);
+  }
   sink.budget = outer;
   if (sink.tris.length > before) extraUsage.built?.('stoop', 'stoop', sink.tris.slice(before));
 }
