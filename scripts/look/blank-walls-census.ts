@@ -27,9 +27,10 @@ import path from 'node:path';
 import { PreviewSession } from '../house-preview/preview.ts';
 import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
+import { groundOpeningRect } from '../../src/canalRecall/houseLine/boxCells.ts';
 import { buildFeatureChunk, asPolygons, ORIGIN, meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
-import { windowlessProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+import { windowlessProbe, layoutProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT } from '../../src/canalRecall/bayLook.ts';
 import { modelCoveredIds } from './modelCovered.ts';
 
@@ -201,7 +202,17 @@ if (pandArg) {
     console.log(`\n=== ${id} tile ${tile} covered=${covered.has(id)} route=${b ? routeOf(p, b) : 'none'} cause=${b ? buildingCause(p, b) : ''}`);
     console.log(`props: ${JSON.stringify(Object.fromEntries(keys.filter(k => argv.includes('--verbose') || ['constructionYear', 'height', 'minHeight', 'facade', 'facadeStyle', 'colour', 'buildingType', 'use', 'kitWall', 'industrial', 'gardenShed', 'utilityKiosk', 'houseSpec', 'specRecipe', 'rowFront', 'designUnit', 'largeTier', 'frontCarrier', 'retailTemplate', 'shop'].includes(k)).map(k => [k, typeof p[k] === 'object' ? JSON.stringify(p[k]).slice(0, 200) : p[k]])))}`);
     if (b) console.log(`mesh: bare=${!!b.bare} plainWalls=${!!b.plainWalls} style=${b.style} plainLayer=${b.plainLayer} layers=${JSON.stringify(b.layers ? Object.fromEntries(Object.entries(b.layers).map(([k, v]) => [k, cellName(v as number)])) : null)} industrial=${!!b.industrial} recipe=${!!b.recipe} spec=${!!b.specRecipe} wallHex=${b.wallHex}`);
-    for (const r of await measure(tile, f, styled, ctx, feet)) console.log(`  edge ${r.edge} mid ${r.mid.join(",")} len ${r.lenM} faces ${r.facesDeg} drawn ${r.drawnM2} win ${r.winM2} winUp ${r.winUpperM2} top ${r.wallTopM} party ${r.party} street ${r.street}${r.street ? ` ${r.streetM} m` : ''} ${r.blank ? 'BLANK' : r.blankUpper ? 'BLANK-UPPER' : ''} ${r.cause} | ${r.cells}`);
+    // Ground windows (3589e9d3): the extras' grille rows (openings.ground sill/head x groundM over the base) beside the
+    // painted ground cell's window (boxCells groundOpeningRect over the storey the cell spans).
+    const runs: Array<{ groundM: number; storeyM: number; storeys: number }> = [];
+    layoutProbe.sink = (pid, run) => { if (short(pid) === id) runs.push(run as never); };
+    const rowsOut = await measure(tile, f, styled, ctx, feet);
+    layoutProbe.sink = undefined;
+    if (b?.layers && b.openings) {
+      const rect = groundOpeningRect(b.layers.ground, 'window', b.openings), g = b.openings.ground, gm = runs[0]?.groundM;
+      if (gm !== undefined) console.log(`ground: groundM ${gm.toFixed(2)} | extras window (openings.ground) sill ${(g.sill * gm).toFixed(2)} head ${(g.head * gm).toFixed(2)} width ${g.width.toFixed(3)} bay | painted cell window ${rect ? `bottom ${(rect.v0 * gm).toFixed(2)} top ${(rect.v1 * gm).toFixed(2)} width ${(rect.u1 - rect.u0).toFixed(3)} bay` : 'none'} (m over the base)`);
+    }
+    for (const r of rowsOut) console.log(`  edge ${r.edge} mid ${r.mid.join(",")} len ${r.lenM} faces ${r.facesDeg} drawn ${r.drawnM2} win ${r.winM2} winUp ${r.winUpperM2} top ${r.wallTopM} party ${r.party} street ${r.street}${r.street ? ` ${r.streetM} m` : ''} ${r.blank ? 'BLANK' : r.blankUpper ? 'BLANK-UPPER' : ''} ${r.cause} | ${r.cells}`);
   }
 } else {
   const tile = opt('--tile')!; const limit = Number(opt('--limit') ?? Infinity);
