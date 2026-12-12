@@ -1327,6 +1327,44 @@
      "the wide lisene steps up to 15.6 m (drawn as a plain full lisene)",
      "trees and a pole ghost the 23-37 m strip"
     ]
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Hudsonhof",
+      "finish": "render",
+      "colour": "#e6e3da",
+      "frame": "#ece9e0",
+      "windowM": [
+       2.2,
+       1.6
+      ],
+      "sillM": 0.85,
+      "doorM": [
+       0.95,
+       2.2
+      ],
+      "door": "#22322b",
+      "transomM": 0.32,
+      "topM": 3.2,
+      "plinth": {
+       "heightM": 0.55
+      },
+      "band": {
+       "heightM": 0.38,
+       "colour": "#ece9e0"
+      },
+      "sideLightsM": 0.3,
+      "openings": "d w w d w w d w d w w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "TMX7316010203-002638_pano_0007_000008",
+       "capturedAt": "2022-06-28",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Hudsonhof side, cut at headings 45 and 125 from the pano: the ground storey is white render on a low dark brick plinth under a white band, with white frames: from the Jan Evertsenstraat gate end a glazed entrance door under glass block, the two windows of no. 30, a door with side lights, a wide window over the letterboxes (two bays), a door, a window, a door, two windows to the far end. Measured on the 2022-06-28 pano _000010 square-on (9.0 m from the wall by the street line, 0.0076 m/px at the wall): door 0.95 x 2.2 m with its head at 2.4 m, windows about 2.2 x 1.6 m with side lights, sill 0.85 m on a 0.55 m brick plinth, a transom row of small panes 0.32 m deep over every bay, a cream band 0.38 m deep whose top is 3.2 m up; door leaves dark green in white frames (the pixels read near-black #1d1e1c in the shade). Read, not drawn: the glass block, the letterbox panel, the door lights, the gate passage at the corner end (part of the front)."
+      }
+     }
+    ]
    }
   },
   {
@@ -1594,7 +1632,8 @@
   "070651: the 16.9 m step beside the stair tower is drawn at the tower line",
   "085815: the open gateway to the Hudsonhof",
   "glass-block band signs (every shop)",
-  "096363: the vent frieze"
+  "096363: the vent frieze",
+  "085815: the Hudsonhof return ground (returns.ground) draws no glass block at the gate-end entrance, no letterbox panel under the wide window and no door lights"
  ],
  "continuity": {
   "streetLevel": "shared",
