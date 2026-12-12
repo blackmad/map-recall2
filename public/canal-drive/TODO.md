@@ -17,18 +17,24 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
-- **Hudsonhof return openings (depth session).** In game at `return-grid-evertsen-91-135` the stated ground storey is a
-  blank white band; the panorama has a large window, two small ones and a green door. Openings drop between the soup
-  and the installed GLB or loader. Accept on a browser frame at that pose only; the What's New picture waits for it.
-- **Grey bases and stoop blocks (lane stoops-bases running).** 31 builders with a grey first band over 0.8 m, 23 with
-  solid stoop boxes (lists in HISTORY round 50); photo by photo, `stoopFront` / `stoop()`.
+- **24 return faces refused on the GLB audit (depth session).** Since the winding fix the parts face out and sit
+  coplanar or 2 cm off the wall (zfight, zfight-tight, opening-outside); list in HISTORY round 51. Offset or recess
+  them so all 54 install without FORCE; the forced 21 carry the same counts. The upper brick reads olive (`#473a28`).
+- **Grey bases (stoops done in round 51).** 14 builders on the grey-band list are untouched: herengracht-491-505,
+  prinsengracht-791-807, westermarkt-1-17, nieuwe-spiegelstraat-2-18, bloemgracht-20-36, bloemgracht-63-87,
+  kloveniersburgwal-117-143, kloveniersburgwal-29-39, kromme-waal-9-38, oudezijds-voorburgwal-92-160, geldersekade-3-55,
+  nieuwe-herengracht-181-235, prins-hendrikkade-162-170, brede-school-kinkerbuurt. Several look like real stone storeys
+  or base slabs, not bands (herengracht-411-435's ashlar basement stays): check that before a lane.
 - **Doorless fronts.** `HAND_BLOCK_DOORLESS_LOG=1` finds 100 numbered-address segments without an entrance (heaviest:
   kloveniersburgwal-29-39, singel-20-34, reade-overtoom-283, prins-hendrikkade-162-170, herengracht-464-474,
   bloemgracht-63-87). Read them; make the log a warning in `audit:glb` once the count is down.
 - **Band-cut opt-outs** to photo-check: driekoningenstraat-1-17 rustica, brede-school-kinkerbuurt glass halls,
   Leliman Tugela frieze windows.
-- **TTH dental practice**: drawn at Bilderdijkstraat 44-H; David asked about Van Oldenbarneveldtstraat 48-A. Needs his
-  word on the live address.
+- **TTH at Van Oldenbarneveldtstraat 48A does not draw**: its pand 0363100012137990 already hosts an OSM shop and FSQ
+  adds never displace one. Seat an FSQ add as its own unit on a multi-unit pand (`units`), then check the frame.
+- **Health practices source**: BAG health-care units as the base layer, names from OSM/FSQ by address; check whether
+  AGB (Vektis) or LRZa offer an open bulk download. BAG alone misses some (48A is "overige gebruiksfunctie"). Awaiting
+  David's yes.
 - **HEMA spec front** at pand 1fcd668d: the June panorama shows dark windows, not a HEMA; check the store's date before
   any picture of it.
 - **Source-data**: merge `lane/shop-sources-20261212` into map-recall2-source-data main.

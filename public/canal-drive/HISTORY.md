@@ -15,6 +15,28 @@
 - **Left broken, as it already was.** The Da Costa neighbourhood server (`scripts/da-costa-block/serve-neighbourhood.mjs`) still calls the removed `publish-demo.ts` and serves the removed panorama audit; the study it served was retired on 2026-10-01 (TODO).
 - **Gate.** 1,117 passed, 0 failed in 3.1 minutes on main `f326b581c1` plus this change; `test:check-canal` 70/70; lint green; `server.ts` loads; no npm script names a removed file.
 
+## Round 51 (2026-12-12): return parts face the street, stoops on 23 monument rows, TTH moved, two retirements
+
+- **Returns face outward (depth session, 97fa81da6e).** `wallPainter`'s flip sign was inverted: every frame, pane, door
+  and band on a return faced into the wall, so the game's one-sided materials culled them (the Node raster draws both
+  sides, which hid it; the round 1–2 copied return doors were never visible in the game either). A test now reads the
+  exported chunk GLB in world space. Fourth export of the 54 faces: 30 installed (the 21 FORCE faces among them),
+  **24 refused by the GLB audit**: with the parts facing out, frames and glass sit coplanar or 2 cm off the wall
+  (zfight, zfight-tight), and some openings poke (opening-outside). The forced faces carry the same counts
+  (evertsen-91-135 zfight 50.7 m2) and read right in game at `return-grid-evertsen-91-135`; the 24 keep their old
+  installs until the depth lane offsets or recesses the parts.
+- **Stoops and bases (lanes stoops-bases, stoops-bases2).** 23 monument builders: solid grey stoop boxes became
+  `stoop()`/`stoopFront()` flights with rails, cellar doors and souterrain lights where photographed; grey bands set to
+  the photographed plinth height and finish. singel-184-208 joined `LOD2_GUARD_SKIP_IDS`. Traps: an opening whose y0
+  equals a band top is dropped; `dark` rails count as openings; the openings gate's greedy wall clustering is sensitive
+  to stoop width (PHK 149, Ship Chandlers).
+- **TTH** (owner): the practice is at Van Oldenbarneveldtstraat 48A; FSQ gave Bilderdijkstraat 44, 500 m off. The
+  record is corrected in `source-hosts.json` (`corrected`), and `second-sources.ts --apply` now keeps corrected adds.
+  The true pand already hosts an OSM shop, so the FSQ add does not draw there yet (TODO). BAG lists 48A as "overige
+  gebruiksfunctie", not health care: a BAG-only health layer would have missed it.
+- **Retired** (speed-up session): the city-appearance district pipeline (138 files, 2115d50976) and the Da Costa block
+  study with the neighbourhood review (61 files, b41a50b4a2).
+
 ## Round 50 (2026-12-12): shop glass and fronts, doors through plinth lines, health practices, depth round 4
 
 - **Depth round 4** (entry below): glass with a view on by default, party seams 321 → 15 on the Dam tiles, H'ART and
