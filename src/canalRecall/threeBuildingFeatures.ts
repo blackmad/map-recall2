@@ -1,4 +1,5 @@
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
+import { paintedFrontWall } from './look/paintedFrontsWall.ts';
 import { BLOCK_RUN_ACCENT, shopHostOn } from './groundFloor/synth.js';
 import { logoFor, retailLogoLayer } from './retailLogos.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailBrandOn, retailRealOn, shopRoomBase } from './retailPages.js';
@@ -380,6 +381,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     }
     // A wall the pale-warm guard held keeps its period colour, in a brick family (wallColour.ts heldBrickWall, H9g).
     if (specRecipe?.heldBrick && p.sideColourSource !== 'measured-accepted' && archetype) building.wallHex = heldBrickWall(building.wallHex, periodWallList('photo', archetype, PERIOD_WALLS.photo[archetype as keyof typeof PERIOD_WALLS.photo]), hashSeed(sid) >>> 7);
+    // `?paintedFronts=1` (look/paintedFrontsWall.ts): a front the panoramas read as painted keeps that paint over a spec's
+    // or mapped colour (bayLook drew it on the painted cells through wallFamilyFor). Off, or not read: null, as before.
+    const paint = !rowLook && !design && (archetype === 'canal' || archetype === 'c19' || archetype === 'school') ? paintedFrontWall(id) : null;
+    if (paint) building.wallHex = paint.hex;
   }
   const front = shopfrontOf(p);
   building.shopfront = front ? front !== 'quiet' : false;
