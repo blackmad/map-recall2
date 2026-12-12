@@ -1,77 +1,78 @@
 {
- "generatedAt": "2026-12-12T00:57:02.608Z",
+ "generatedAt": "2026-12-12T01:41:18.716Z",
  "pands": 16168,
  "described": 21963,
  "held": 2343,
  "generated": 1553,
- "skipped": 11308,
+ "skipped": 12015,
  "skippedReasons": {
   "minor": 5218,
   "no-front": 197,
   "built N": 5825,
   "front top N": 4,
-  "front N m": 64
+  "front N m": 64,
+  "left to the default (NDBAG gable crown, no confident read)": 707
  },
  "byWijk": {
   "AF": {
-   "held": 332,
+   "held": 278,
    "generated": 0,
-   "gabled": 69,
-   "skipped": 921
+   "gabled": 105,
+   "skipped": 975
   },
   "AJ": {
    "held": 0,
-   "generated": 209,
+   "generated": 124,
    "gabled": 13,
-   "skipped": 935
+   "skipped": 1020
   },
   "AC": {
-   "held": 584,
-   "generated": 111,
-   "gabled": 197,
-   "skipped": 840
+   "held": 508,
+   "generated": 89,
+   "gabled": 259,
+   "skipped": 938
   },
   "AA": {
    "held": 0,
-   "generated": 202,
+   "generated": 156,
    "gabled": 60,
-   "skipped": 1026
+   "skipped": 1072
   },
   "AE": {
    "held": 0,
-   "generated": 445,
+   "generated": 346,
    "gabled": 85,
-   "skipped": 614
+   "skipped": 713
   },
   "AH": {
-   "held": 359,
+   "held": 281,
    "generated": 0,
-   "gabled": 69,
-   "skipped": 1264
+   "gabled": 127,
+   "skipped": 1342
   },
   "AG": {
-   "held": 748,
+   "held": 665,
    "generated": 0,
-   "gabled": 196,
-   "skipped": 927
+   "gabled": 272,
+   "skipped": 1010
   },
   "AD": {
    "held": 0,
-   "generated": 555,
+   "generated": 448,
    "gabled": 120,
-   "skipped": 700
+   "skipped": 807
   },
   "AB": {
-   "held": 320,
+   "held": 272,
    "generated": 0,
-   "gabled": 92,
-   "skipped": 3172
+   "gabled": 152,
+   "skipped": 3220
   },
   "AK": {
    "held": 0,
-   "generated": 31,
+   "generated": 22,
    "gabled": 14,
-   "skipped": 906
+   "skipped": 915
   },
   "??": {
    "held": 0,
