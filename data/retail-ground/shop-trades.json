@@ -31,7 +31,7 @@
   "trade: famServices -> office": 325,
   "trade: famServices -> travelAgency": 37,
   "trade: takeaway -> snackbar": 37,
-  "unmatched": 1706
+  "unmatched": 1705
  },
  "familyLeft": {
   "famServices amenity=childcare": 33,
