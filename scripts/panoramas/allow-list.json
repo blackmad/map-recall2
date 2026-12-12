@@ -6,7 +6,6 @@
     "scripts/canalhouse-recipes/research-photos.ts": { "rules": ["api"], "why": "one-off canalhouse pilot research pack (minified, 2026-10); historical, not re-run" },
     "scripts/centrum-looks/pano-sample.ts": { "rules": ["api"], "why": "coverage census (how many captures, which years, per wijk); counts every capture, picks none" },
     "scripts/centrum-looks/wallen.ts": { "rules": ["api"], "why": "panorama-reach census for De Wallen (page_size=1: is there any capture within 10 m); picks none" },
-    "scripts/city-appearance/inventory-expansion.mjs": { "rules": ["api"], "why": "byte-pinned provider-response inventory (--offline replays them); changing the URL breaks the pins" },
     "scripts/da-costa-block/acquire.mjs": { "rules": ["api"], "why": "da Costa pilot source pack: byte-pinned bbox listing; picks a capture per named year (2020 and 2025 both), not the newest" },
     "scripts/facade-eval/panos/fetch-oudzuid-crops.ts": { "rules": ["api"], "why": "frozen Oud-Zuid facade-eval benchmark inputs (Task 2); re-picking would change the benchmark" },
     "scripts/facade-eval/panos/fetch-oudzuid-elevation-crops.ts": { "rules": ["api"], "why": "frozen Oud-Zuid facade-eval benchmark inputs (A5); re-picking would change the benchmark" },
