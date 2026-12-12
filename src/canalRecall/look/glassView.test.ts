@@ -68,7 +68,7 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
     assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '' });
     assert.equal(b.uniforms, a.uniforms, 'no new uniform');
     assert.equal(b.vs, a.vs, 'the vertex stage is shared');
-    assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
+    assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, (cityGlassHouse, cityGlassPaneM, )?cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
     assert.match(b.fs, /diffuseColor\.rgb \*= 1\.0 - cityGlassK;/);
     // Arithmetic only: the view adds no texture fetch.
     const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
