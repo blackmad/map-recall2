@@ -22,6 +22,7 @@ import { namedStreets } from '../buurt-generators/generate.ts';
 import { WorldCellReader } from '../../src/canalRecall/world/worldCells.ts';
 import { cellOf } from '../../src/canalRecall/world/cellGrid.ts';
 import { centrumPands, type CentrumWijk } from '../../src/canalRecall/centrumLook/census.ts';
+import { applyEvidence, type PhotoRead } from '../../src/canalRecall/centrumLook/evidence.ts';
 import { buildPriors, generateCentrumLook, houseSubFronts, splitHouses, roofStoreyFor, SPLIT, HELD_LOOKS, LIMITS, LOOK_REF, type CentrumTarget, type HeldLook, type PriorSample } from '../../src/canalRecall/centrumLook/generate.ts';
 import { CENTRUM_LOOK_STAGED_PATH } from '../../src/canalRecall/centrumLook/flag.ts';
 import { wallFamilyFor } from '../../src/canalRecall/look/wallFamilies.ts';
@@ -108,11 +109,15 @@ console.error(`default-path walls: ${defaultWall.size}`);
 // ---- street rows (fronts and series)
 const rows = districtRows(pands, namedStreets(), { singles: true });
 const frontWidth = new Map<string, number>();
-for (const r of rows.rows) for (const m of r.members) frontWidth.set(norm(m.pand.id), m.front.lengthM);
+const frontDeg = new Map<string, number>();
+for (const r of rows.rows) for (const m of r.members) {
+  frontWidth.set(norm(m.pand.id), m.front.lengthM);
+  const [a, b] = [m.front.aLngLat, m.front.bLngLat];
+  if (a && b) frontDeg.set(norm(m.pand.id), (Math.atan2(b[1] - a[1], (b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180)) * 180 / Math.PI + 360) % 180);
+}
 
 // ---- held looks and the priors measured on them
 const held = new Map<string, { look: HeldLook; rec: RowFrontRecord }>();
-let gableToCornice = 0;
 const samples: PriorSample[] = [];
 for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators/${look}/row-front.json`).records as RowFrontRecord[]) {
   const id = norm(rec.pandId), p = pandById.get(id);
@@ -130,25 +135,16 @@ for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators
     // A held record with no roof storey drew a flat lid at its top; under a 3DBAG crown it takes the pitched roof storey
     // (generate.ts roofStoreyFor; a gabled front's roof from the gable's foot to its apex).
     let out = rec;
-    // A held gable the register does not state is the held look's own draw (its period default): a cornice at the
-    // gable's foot, the roof storey from there to the ridge (blind A/B round 1: invented gable shapes lost).
-    if (rec.crown.family !== 'cornice' && !register.get(id)?.gable && /^period-default/.test(String(rec.sources?.eaves ?? '')) && rec.eavesM !== null) {
-      // The saddle the gable fronted stays: a pitched roof storey from the foot to the old apex (a deep pand left flat
-      // at its foot read as a long dark wall over the row: Prins Hendrikkade 170691, 2026-12-12 aerial).
-      const saddle = roofStoreyFor(rec.eavesM, rec.topM, roofSlot.get(id)).storey;
-      out = { ...rec, crown: { family: 'cornice' }, topM: rec.eavesM, subFronts: undefined, series: rec.series ? { ...rec.series, cornice: rec.series.cornice === 'none' || !rec.series.cornice ? 'simple' : rec.series.cornice, roofStorey: saddle } : rec.series,
-        sources: { ...rec.sources, crown: `${LOOK_REF}: the held look's ${rec.crown.family} gable is a period default and the register states none: a cornice at its foot ${rec.eavesM} m`, roof: `${LOOK_REF}: the gable's saddle, ${rec.eavesM} m to its apex ${rec.topM} m` } };
-      gableToCornice++;
-    }
+    // Round 3: a held gable stays unless the photo reads a cornice (centrumLook/evidence.ts, after the generator).
     if (out.series && (out.series.roofStorey?.kind ?? 'none') === 'none' && out.eavesM !== null) {
       const gabled = out.crown.family !== 'cornice' && out.topM !== null && out.topM - out.eavesM! > 0.5;
       const roof = roofStoreyFor(out.eavesM!, gabled ? out.topM : p.ridgeM, roofSlot.get(id));
       if (roof.storey.kind === 'pitched') out = { ...out, series: { ...out.series, roofStorey: roof.storey }, sources: { ...out.sources, roof: `${LOOK_REF}: ${gabled ? `the gable's apex ${out.topM} m over its foot ${out.eavesM} m: the saddle behind it` : roof.why}` } };
     }
-    // A held wall that is a draw (not a photo read) takes the street's own wall instead (blind A/B round 1). Only the
-    // head of the source counts: a draw's tail cites the district's measured brick it was drawn from.
+    // A held wall that is a draw takes the street's own wall instead (blind A/B round 1). A draw from photo reads (its
+    // own or its run's) stays; of the rest only the head counts: a draw's tail cites the measured brick it was drawn from.
     const dw = defaultWall.get(id), ws = String(out.sources?.wall ?? '');
-    if (dw && !/photo|measured|reviewed|survey/.test(ws.slice(0, 48))) out = { ...out, wall: { hex: dw.hex, source: 'judged', finish: dw.painted ? 'painted-brick' : 'brick' }, sources: { ...out.sources, wall: `the default path's wall ${dw.hex} (${dw.family}, ${dw.source}; look/wallFamilies.ts wallFamilyFor) over the held draw (${ws.slice(0, 60)})` } };
+    if (dw && !/photo/.test(ws) && !/measured|reviewed|survey/.test(ws.slice(0, 48))) out = { ...out, wall: { hex: dw.hex, source: 'judged', finish: dw.painted ? 'painted-brick' : 'brick' }, sources: { ...out.sources, wall: `the default path's wall ${dw.hex} (${dw.family}, ${dw.source}; look/wallFamilies.ts wallFamilyFor) over the held draw (${ws.slice(0, 60)})` } };
     held.set(id, { look, rec: out });
   }
 }
@@ -156,7 +152,6 @@ const priors = buildPriors(samples);
 // A held record that is all period default (no photo read: its eaves are a period default, no traced windows or
 // sub-fronts) on a wide old pand drew one front with one window grid over several houses (Prins Hendrikkade 176, 27 m,
 // David's slab): split it as the look splits its own (generate.ts SPLIT, houseSubFronts), keeping its line and design.
-console.error(`held period-default gables drawn as cornices: ${gableToCornice}`);
 let heldSplit = 0;
 for (const [id, h] of held) {
   const p = pandById.get(id)!, rec = h.rec, w = frontWidth.get(id);
@@ -188,7 +183,25 @@ for (const r of rows.rows) for (const s of r.series) for (const m of s.members) 
 for (const u of rows.unplaced) if (!described.has(norm(u.id)) && !held.has(norm(u.id))) skipped.push({ pandId: norm(u.id), reason: u.reason });
 const gen = generateCentrumLook(targets, priors);
 skipped.push(...gen.skipped);
-const records = [...[...held.values()].map(h => ({ ...h.rec, pandId: norm(h.rec.pandId) })), ...gen.records].sort((a, b) => (a.pandId < b.pandId ? -1 : 1));
+const drafted = [...[...held.values()].map(h => ({ ...h.rec, pandId: norm(h.rec.pandId) })), ...gen.records].sort((a, b) => (a.pandId < b.pandId ? -1 : 1));
+
+// ---- round 3: the panorama evidence (centrumLook/evidence.ts): the held looks' photo reads, 3DBAG's ridge direction
+const reads = new Map<string, PhotoRead>();
+for (const look of HELD_LOOKS) for (const [k, v] of Object.entries<PhotoRead>(readJson(`data/buurt-generators/${look}/photo-reads.json`).reads ?? {})) reads.set(norm(k), v);
+const ridgeDeg = new Map<string, number>();
+for (const x of fs.readdirSync(`${EX}/ridge-axes/14`)) for (const f of fs.readdirSync(`${EX}/ridge-axes/14/${x}`)) {
+  if (!(+x >= 8411 && +x <= 8418)) continue;
+  for (const [k, v] of Object.entries<number>(gz(`${EX}/ridge-axes/14/${x}/${f}`).ridge ?? {})) if (pandById.has(norm(k))) ridgeDeg.set(norm(k), v);
+}
+const tally: Record<string, number> = {};
+const records: RowFrontRecord[] = [];
+for (const r of drafted) {
+  const p = pandById.get(r.pandId);
+  const { rec, why } = applyEvidence(r, { read: reads.get(r.pandId), register: register.get(r.pandId), ridgeM: p?.ridgeM ?? null, ridgeDeg: ridgeDeg.get(r.pandId) ?? null, frontDeg: frontDeg.get(r.pandId) ?? null, frontM: frontWidth.get(r.pandId), roofSlot: roofSlot.get(r.pandId) ?? null });
+  for (const w of why) { const k = w.startsWith('wall') ? 'wall from read' : w; tally[k] = (tally[k] ?? 0) + 1; }
+  if (rec) records.push(rec); else skipped.push({ pandId: r.pandId, reason: why[0] });
+}
+console.error(`evidence: reads ${reads.size}, ridges ${ridgeDeg.size}; ${JSON.stringify(tally)}`);
 
 fs.mkdirSync(OUT, { recursive: true });
 if (!cellsCache) fs.mkdirSync('.cache/centrum-generic', { recursive: true }), fs.writeFileSync('.cache/centrum-generic/cells.json', JSON.stringify({ v: 2, shop: [...shop].sort(), roofSlot: Object.fromEntries([...roofSlot].sort()), wall: Object.fromEntries([...wallIn].sort()) }));

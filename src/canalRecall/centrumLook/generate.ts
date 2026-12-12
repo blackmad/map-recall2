@@ -221,7 +221,7 @@ export const REGISTER_FAMILY: Readonly<Record<string, RowCrownFamily>> = {
 };
 const PAINT: ReadonlySet<JudgedFamily> = new Set(['painted-white', 'cream-render', 'pale-grey-stucco', 'painted-dark', 'painted-black', 'grey-stone', 'sandstone'] as JudgedFamily[]);
 /** Gable rises the looks draw (m), capped by the 3DBAG crown. */
-const FAMILY_RISE: Readonly<Record<string, number>> = { neck: 3.2, bell: 2.8, step: 4.0, point: 3.5, spout: 3.0 };
+export const FAMILY_RISE: Readonly<Record<string, number>> = { neck: 3.2, bell: 2.8, step: 4.0, point: 3.5, spout: 3.0 };
 
 export interface GenerateResult { records: RowFrontRecord[]; skipped: Array<{ pandId: string; reason: string }> }
 

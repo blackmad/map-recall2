@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { buildPriors, generateCentrumLook, houseSubFronts, pick, priorFor, roofStoreyFor, splitHouses, BAY_M, SPLIT, type CentrumTarget, type PriorSample } from './generate.ts';
 import { isGableless, slabRuns, type CensusPand } from './census.ts';
 import { centrumLookOn } from './flag.ts';
+import { applyEvidence, ridgeToStreet } from './evidence.ts';
 import { worldV1Enabled } from '../world/worldCells.ts';
 import { addRowFrontRecords, resetRowFront, setRowFrontRecords, withRowFront, type RowFrontRecord } from '../houseLine/rowFront.ts';
 
@@ -172,4 +173,30 @@ test('the houses of a split pand differ: own tone or paint, own line unless a ro
   const roofed = houseSubFronts(fr, { pandId: '0363100012181611', topM: 12.09, wallHex: '#7a4a3a', roofed: true });
   assert.ok(roofed.every(f => f.topM === 12.09), 'a roof storey keeps every house on the series line');
   assert.deepEqual(houseSubFronts(fr, { pandId: '0363100012181611', topM: 12.09, wallHex: '#7a4a3a' }), open, 'deterministic');
+});
+
+test('round 3 evidence: a read gable draws, a read cornice holds, a 3DBAG gable end is left to the default, reads paint', () => {
+  const base = (family: 'cornice' | 'neck', subs = false) => ({ pandId: '0363100012177294', eavesM: 9.1, topM: family === 'cornice' ? 9.1 : 12.3, crown: family === 'cornice' ? { family } : { family, riseM: 3.2 }, confidence: 0.5, spanM: 5.4, sources: {},
+    wall: { hex: '#7a4a3a', source: 'judged' as const, finish: 'brick' as const }, ...(subs ? { subFronts: [{ a0: 0, a1: 0.5 }, { a0: 0.5, a1: 1 }] } : {}),
+    series: { id: 's', omitExtras: [], extras: ['hoist-beam', 'warehouse-shutters'], cornice: 'simple' as const, roofStorey: { kind: 'none' as const } } }) as never;
+  // Eerste Weteringdwarsstraat 177294: read neck (cc 0.75), purple-brown brick (0.75): the look's cornice lost to the default's gable.
+  const g = applyEvidence(base('cornice'), { read: { crown: 'neck', cc: 0.75, colour: { finish: 'brick', family: 'purple-brown-brick', confidence: 0.75 } }, ridgeM: 13.4, frontM: 5.4 }).rec!;
+  assert.equal(g.crown.family, 'neck'); assert.equal(g.eavesM, 9.1); assert.ok(g.topM! > 11 && g.topM! <= 9.1 + 3.2 + 1e-9);
+  assert.equal(g.series!.cornice, 'none'); assert.equal(g.series!.roofStorey!.kind, 'pitched');
+  assert.match(g.sources.wall!, /purple-brown-brick \(photo colour read/);
+  assert.ok(g.series!.omitExtras!.includes('wall-anchors') && g.series!.omitExtras!.includes('hoist-beam'));
+  assert.ok(!g.series!.extras!.includes('hoist-beam'), 'no hoist beam unless stated');
+  assert.ok(applyEvidence(base('cornice'), { register: { hoist: true }, ridgeM: null }).rec!.series!.extras!.includes('hoist-beam'));
+  // A read cornice under a held gable: a cornice at its foot, the saddle behind it.
+  const c = applyEvidence(base('neck'), { read: { crown: 'cornice', cc: 0.8 }, ridgeM: 12.3 }).rec!;
+  assert.equal(c.crown.family, 'cornice'); assert.equal(c.topM, 9.1); assert.equal(c.series!.roofStorey!.kind, 'pitched');
+  // No read: a held gable stays; a cornice under a ridge into the street is the default's gable end.
+  assert.equal(applyEvidence(base('neck'), { ridgeM: 12.3 }).rec!.crown.family, 'neck');
+  assert.equal(applyEvidence(base('cornice'), { ridgeM: 13.4, ridgeDeg: 100, frontDeg: 5, frontM: 5.4 }).rec, null);
+  assert.notEqual(applyEvidence(base('cornice'), { ridgeM: 13.4, ridgeDeg: 10, frontDeg: 5, frontM: 5.4 }).rec, null, 'a ridge along the street: eaves to the street');
+  assert.notEqual(applyEvidence(base('cornice', true), { ridgeM: 13.4, ridgeDeg: 100, frontDeg: 5, frontM: 5.4 }).rec, null, 'a split pand keeps its houses');
+  // A low-confidence read changes nothing but the extras; a dark paint read paints.
+  assert.equal(applyEvidence(base('cornice'), { read: { crown: 'neck', cc: 0.4 }, ridgeM: 13.4 }).rec!.crown.family, 'cornice');
+  assert.match(applyEvidence(base('cornice'), { read: { colour: { finish: 'paint', family: 'dark-paint', confidence: 0.8 } }, ridgeM: null }).rec!.sources.wall!, /painted-black/);
+  assert.equal(ridgeToStreet(95, 0), true); assert.equal(ridgeToStreet(170, 0), false); assert.equal(ridgeToStreet(null, 0), false);
 });
