@@ -528,15 +528,18 @@ type WallFrame = { la: number[]; d: number[]; nL: number[]; tops: { off: number 
 function wallPainter(group: T.Group, inv: T.Matrix4, w: WallFrame) {
   const off = w.tops.reduce((s, x) => s + x.off, 0) / w.tops.length;
   const P = (s: number, y: number, z: number) => [w.la[0] + w.d[0] * s + w.nL[0] * (off + z), y, w.la[1] + w.d[1] * s + w.nL[1] * (off + z)];
-  // Counter-clockwise seen from outside (normal along nL): s runs along d, so (s0,y0) (s1,y0) (s1,y1) faces d x up.
-  const flip = w.d[0] * -w.nL[1] + w.d[1] * w.nL[0] < 0;
+  // Counter-clockwise seen from outside (normal along nL): (s0,y0) (s1,y0) (s1,y1) faces d x up = (-d.z, 0, d.x) in
+  // [x, y, z]; flip when that points into the wall. Round 50: the sign was inverted, so every return door, window and
+  // band faced in and the game (single-sided) culled them; the Node raster draws both sides and hid it.
+  const flip = -w.d[1] * w.nL[0] + w.d[0] * w.nL[1] < 0;
   const quad = (out: number[], s0: number, s1: number, y0: number, y1: number, z: number) => {
     const q = [P(s0, y0, z), P(s1, y0, z), P(s1, y1, z), P(s0, y1, z)], tri = flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3];
     for (const k of tri) out.push(...q[k]);
   };
   /** A horizontal strip at height y from the wall out to z, facing down (a band's soffit). */
   const soffit = (out: number[], s0: number, s1: number, y: number, z: number) => {
-    const q = [P(s0, y, 0), P(s1, y, 0), P(s1, y, z), P(s0, y, z)], tri = flip ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
+    // (s0,y,0) (s1,y,0) (s1,y,z) has normal z (d x nL): down when the wall quads are unflipped.
+    const q = [P(s0, y, 0), P(s1, y, 0), P(s1, y, z), P(s0, y, z)], tri = flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3];
     for (const k of tri) out.push(...q[k]);
   };
   const add = (pos: number[], colour: string, surface: string, name: string) => {
