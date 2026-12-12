@@ -231,7 +231,7 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
   const i = face.houses.findIndex(h => h.pandId.endsWith('169033'));
   // The shipped read (panorama b_20241217_0841_Track14_Sphere_00045): one window in the middle, blank brick either side.
   assert.deepEqual(face.houses[i].returns?.ground?.map(g => [g.street, g.finish, g.openings]), [['Nieuwe Tuinstraat', 'brick', 'p w p']]);
-  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f'})]}} : h))} as typeof face;
+  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f', door: '#22322b'})]}} : h))} as typeof face;
   assert.doesNotThrow(() => validateBlockFace(JSON.parse(JSON.stringify(withStated)), undefined, fileTypeLoader()));
   const gr = globalThis as {__canalRecallReturnGround?: boolean};
   gr.__canalRecallReturnGround = true;
@@ -250,5 +250,49 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
     assert.ok(!mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#26392f'), 'no ground grid under a stated ground');
     assert.ok(mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#dbdbdb'), 'the upper grid keeps the face frame');
     assert.ok(mats.some(m => m.extras.canalhouseSurface === 'trim' && m.extras.tint === '#ece9e0'), 'the band');
+    // Round 50: the parts were in the GLB but wound into the wall, so the game (single-sided) culled them. Read the
+    // exported triangles: everything on the return's render faces out of it, as the render does; the band soffit down.
+    const tris = await worldTriangles(on.chunk.glb);
+    const render = tris.filter(t => t.tint === '#e4e0d4');
+    assert.ok(render.length > 0, 'the render facing');
+    const N = unit(render.reduce((s, t) => s.map((x, k) => x + t.n[k] * t.area), [0, 0, 0]));
+    const P0 = render[0].c, dist = (v: number[]) => v.reduce((s, x, k) => s + (x - P0[k]) * N[k], 0);
+    const along = unit([N[2], 0, -N[0]]), sOf = (v: number[]) => v[0] * along[0] + v[2] * along[2];
+    const rs = render.flatMap(t => t.v.map(sOf)), ry = render.flatMap(t => t.v.map(v => v[1]));
+    const [s0, s1, y0, y1] = [Math.min(...rs), Math.max(...rs), Math.min(...ry) - 0.6, Math.max(...ry) + 0.1];
+    const onReturn = (tint: string) => tris.filter(t => t.tint === tint && Math.abs(dist(t.c)) < 0.12 && sOf(t.c) > s0 && sOf(t.c) < s1 && t.c[1] > y0 && t.c[1] < y1);
+    const dot = (a: number[]) => a[0] * N[0] + a[1] * N[1] + a[2] * N[2];
+    for (const [tint, what] of [['#26392f', 'window and transom frames'], ['#2a3a42', 'glass'], ['#22322b', 'door leaf']] as const) {
+      const ts = onReturn(tint);
+      assert.ok(ts.length > 0, `${what} on the return`);
+      assert.deepEqual(ts.filter(t => dot(t.n) < 0.9).length, 0, `${what}: ${ts.length} triangles, all facing out of the wall`);
+    }
+    const band = onReturn('#ece9e0');
+    assert.ok(band.some(t => dot(t.n) > 0.9), 'the band face');
+    assert.ok(band.some(t => t.n[1] < -0.9), 'the band soffit faces down');
+    assert.equal(band.filter(t => dot(t.n) < -0.5 || t.n[1] > 0.5).length, 0, 'no band triangle faces into the wall or up');
   } finally { delete gr.__canalRecallReturnGround; }
 });
+
+const unit = (v: number[]) => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+/** The GLB's triangles in world space with their winding normal (what back-face culling sees), centroid and area. */
+const worldTriangles = async (glb: Uint8Array) => {
+  const doc = await new NodeIO().registerExtensions([KHRMeshQuantization]).readBinary(glb);
+  const out: {tint: string; v: number[][]; c: number[]; n: number[]; area: number}[] = [];
+  for (const node of doc.getRoot().listNodes()) {
+    const mesh = node.getMesh(); if (!mesh) continue;
+    const M = node.getWorldMatrix();
+    const xf = (p: number[]) => [0, 1, 2].map(r => M[r] * p[0] + M[4 + r] * p[1] + M[8 + r] * p[2] + M[12 + r]);
+    for (const prim of mesh.listPrimitives()) {
+      const tint = String((prim.getMaterial()?.getExtras() as {tint?: string} | undefined)?.tint ?? ''), pos = prim.getAttribute('POSITION')!, idx = prim.getIndices();
+      const n = idx ? idx.getCount() : pos.getCount(), at = (i: number) => xf(pos.getElement(idx ? idx.getScalar(i) : i, []) as number[]);
+      for (let i = 0; i + 2 < n; i += 3) {
+        const v = [at(i), at(i + 1), at(i + 2)], u = v[1].map((x, k) => x - v[0][k]), w = v[2].map((x, k) => x - v[0][k]);
+        const cr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], area = Math.hypot(...cr) / 2;
+        if (area < 1e-6) continue;
+        out.push({tint, v, c: [0, 1, 2].map(k => (v[0][k] + v[1][k] + v[2][k]) / 3), n: unit(cr), area});
+      }
+    }
+  }
+  return out;
+};
