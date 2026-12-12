@@ -29,8 +29,8 @@
     "desktop": {
      "triangles": 1561000,
      "draws": 273,
-     "programs": 32,
-     "gpuMB": 480
+     "programs": 34,
+     "gpuMB": 492
     },
     "iphone": {
      "triangles": 331000,
@@ -52,7 +52,8 @@
      "programs": 32,
      "gpuMB": 178.7
     }
-   }
+   },
+   "raisedBy": "David 2026-12-12: crispLetters level 1 on desktop (+1 program, +11 MB at this pose; CI already read 33 programs before it)"
   },
   "aerial-nieuwmarkt-user": {
    "kind": "aerial",

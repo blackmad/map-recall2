@@ -507,7 +507,7 @@ class GameRouteRuntime {
       return;
     }
     this.routePattern = prefs.routePattern;
-    // Free Ride starts on the bike at a random landmark, without the overview
+    // Free Ride starts on the bike (at the rider or a rotating landmark), without the overview
     // flight (which frames start and destination). Its "destination" only
     // exists so the network has two ends; nothing shows it.
     if (freeRide) this._skipNextIntro = true;
@@ -572,7 +572,8 @@ class GameRouteRuntime {
       }
     }
 
-    // Free Ride starts at one of the city's hand-picked landmarks, in the
+    // Free Ride starts where the rider is (location already shared), else at
+    // the next of a rotation of the city's hand-picked landmarks, in the
     // thick of things, not at a random extract POI in an industrial park.
     const pool = freeRide && curated.length >= 2 ? curated : this.routePois;
     const choices = pool.filter(poi => poi.id !== this.routeFrom?.id || pool.length < 3);
@@ -584,7 +585,8 @@ class GameRouteRuntime {
     }
     const from = this.routePattern === 'home' ? this.homeBase
       : this.routePattern === 'here' ? this.gpsOrigin
-        : CanalRecallRoute.pickSurpriseStart(choices, this._masterySamples());
+        : freeRide ? await this._freeRideStart(pool, { isReroll })
+          : CanalRecallRoute.pickSurpriseStart(choices, this._masterySamples());
     const dest = this.routePattern === 'home'
       ? this._pickHomeDestination(from)
       : this._pickDestinationNear(from);
@@ -597,6 +599,40 @@ class GameRouteRuntime {
       return;
     }
     this._launchPoiRoute(from, dest);
+  }
+
+  /**
+   * Where a Free Ride starts (game/freeRideStart.ts): the rider's position when
+   * location is already shared and inside the city (no prompt), else the next
+   * place in a rotation of well-known spots. A re-roll after an unreachable
+   * start skips GPS, so a stranded fix cannot repeat.
+   */
+  async _freeRideStart(pool, { isReroll = false } = {}) {
+    const Route = window.CanalRecallRoute;
+    // A Cmd-K jump (_jumpToPlace) names the start once; a re-roll after it falls back to the rotation.
+    const jump = this._freeRideStartOverride;
+    this._freeRideStartOverride = null;
+    if (jump && !isReroll) return jump;
+    if (!isReroll) {
+      const here = await this._tourHere();
+      const gps = here && Route.freeRideGpsStart({ lat: here[1], lng: here[0] }, this._activeCity().geocodeViewbox);
+      if (gps) return gps;
+    }
+    let store = null;
+    try { store = window.localStorage; } catch (_) { /* storage unavailable */ }
+    return Route.nextFreeRideStart(pool, store);
+  }
+
+  /**
+   * Cmd/Ctrl-K jump (game/placeJump.ts): a Free Ride from the chosen place.
+   * Switches the route pattern to Free Ride, which shows names freely, so a
+   * jump during a quiz ride ends that ride rather than revealing its answer.
+   */
+  async _jumpToPlace(place) {
+    if (!this._overlay || !place || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) return;
+    if (this._prefs().routePattern !== 'free') this._overlay.store.patchPrefs({ routePattern: 'free' }, this._overlayZoom());
+    this._freeRideStartOverride = { id: 'jump', name: place.name, lat: place.lat, lng: place.lng };
+    await this._startConfiguredRoute();
   }
 
   /** Prefer two-leg transfers so surprise play teaches changing lines. */

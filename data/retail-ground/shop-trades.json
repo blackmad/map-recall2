@@ -10,16 +10,16 @@
   ]
  },
  "counts": {
-  "names: cut name": 1777,
+  "names: cut name": 1809,
   "names: own name over FRITES": 32,
   "names: own name over GELATO": 27,
-  "names: own name over KAAS": 12,
-  "names: own name over PHONE": 36,
-  "names: own name over SLAGERIJ": 59,
-  "names: own name over SOUVENIRS": 129,
-  "names: own name over TABAK LOTTO": 43,
+  "names: own name over KAAS": 13,
+  "names: own name over PHONE": 37,
+  "names: own name over SLAGERIJ": 61,
+  "names: own name over SOUVENIRS": 132,
+  "names: own name over TABAK LOTTO": 44,
   "trade: brownBar -> coffeeBar": 4,
-  "trade: famGoods -> erotic": 27,
+  "trade: famGoods -> erotic": 28,
   "trade: famGoods -> garage": 120,
   "trade: famGoods -> tattoo": 1,
   "trade: famHealth -> office": 1,
@@ -28,15 +28,15 @@
   "trade: famServices -> estateAgent": 41,
   "trade: famServices -> garage": 1,
   "trade: famServices -> locksmith": 8,
-  "trade: famServices -> office": 322,
-  "trade: famServices -> travelAgency": 36,
+  "trade: famServices -> office": 325,
+  "trade: famServices -> travelAgency": 37,
   "trade: takeaway -> snackbar": 37,
-  "unmatched": 1530
+  "unmatched": 1706
  },
  "familyLeft": {
   "famServices amenity=childcare": 33,
   "famGoods shop=trade": 23,
-  "famGoods shop=yes": 18,
+  "famGoods shop=yes": 19,
   "famFood shop=wholesale": 16,
   "famServices shop=storage_rental": 15,
   "famGoods shop=fabric": 11,
@@ -52,10 +52,10 @@
   "famGoods shop=gold_buyer": 6,
   "famGoods shop=kiosk": 6,
   "famServices amenity=post_office": 6,
+  "famGoods shop=party": 6,
   "famHealth healthcare=midwife": 6,
   "famServices craft=upholsterer": 6,
   "famGoods shop=garden_centre": 5,
-  "famGoods shop=party": 5,
   "famGoods shop=pottery": 5,
   "famGoods shop=sewing": 5,
   "famGoods shop=e-cigarette": 5,
@@ -115,12 +115,14 @@
   "famServices craft=musical_instrument": 1,
   "famServices craft=signmaker": 1,
   "famGoods shop=wool": 1,
+  "famGoods shop=peanut_butter": 1,
   "famServices craft=photographic_laboratory": 1,
   "famHealth amenity=health_centre": 1,
   "famGoods shop=marihuana": 1,
   "famGoods shop=auction": 1,
   "famGoods shop=artgallery": 1,
   "famGoods shop=candles": 1,
+  "famGoods shop=moped": 1,
   "famGoods shop=seeds": 1,
   "famGoods shop=anime": 1,
   "famGoods shop=piano_services": 1,
@@ -391,7 +393,6 @@
   "NL.IMBAG.Pand.0363100012153635": "travelAgency",
   "NL.IMBAG.Pand.0363100012154152": "office",
   "NL.IMBAG.Pand.0363100012154171": "locksmith",
-  "NL.IMBAG.Pand.0363100012154401": "office",
   "NL.IMBAG.Pand.0363100012154521": "office",
   "NL.IMBAG.Pand.0363100012154685": "garage",
   "NL.IMBAG.Pand.0363100012155229": "garage",
@@ -435,6 +436,7 @@
   "NL.IMBAG.Pand.0363100012161715": "office",
   "NL.IMBAG.Pand.0363100012161937": "office",
   "NL.IMBAG.Pand.0363100012161941": "coffeeBar",
+  "NL.IMBAG.Pand.0363100012161992": "office",
   "NL.IMBAG.Pand.0363100012162136": "office",
   "NL.IMBAG.Pand.0363100012162342": "garage",
   "NL.IMBAG.Pand.0363100012162543": "garage",
@@ -487,6 +489,7 @@
   "NL.IMBAG.Pand.0363100012167827": "office",
   "NL.IMBAG.Pand.0363100012167836": "office",
   "NL.IMBAG.Pand.0363100012167849": "office",
+  "NL.IMBAG.Pand.0363100012167971": "office",
   "NL.IMBAG.Pand.0363100012167974": "office",
   "NL.IMBAG.Pand.0363100012167975": "office",
   "NL.IMBAG.Pand.0363100012167981": "office",
@@ -503,6 +506,7 @@
   "NL.IMBAG.Pand.0363100012168447": "office",
   "NL.IMBAG.Pand.0363100012168501": "copyShop",
   "NL.IMBAG.Pand.0363100012168534": "office",
+  "NL.IMBAG.Pand.0363100012168537": "office",
   "NL.IMBAG.Pand.0363100012168579": "copyShop",
   "NL.IMBAG.Pand.0363100012168581": "office",
   "NL.IMBAG.Pand.0363100012168646": "practice",
@@ -685,6 +689,7 @@
   "NL.IMBAG.Pand.0363100012178841": "erotic",
   "NL.IMBAG.Pand.0363100012178865": "travelAgency",
   "NL.IMBAG.Pand.0363100012178929": "erotic",
+  "NL.IMBAG.Pand.0363100012178990": "erotic",
   "NL.IMBAG.Pand.0363100012179010": "office",
   "NL.IMBAG.Pand.0363100012179165": "office",
   "NL.IMBAG.Pand.0363100012179178": "snackbar",
@@ -693,6 +698,7 @@
   "NL.IMBAG.Pand.0363100012179350": "estateAgent",
   "NL.IMBAG.Pand.0363100012179606": "snackbar",
   "NL.IMBAG.Pand.0363100012179628": "office",
+  "NL.IMBAG.Pand.0363100012179629": "office",
   "NL.IMBAG.Pand.0363100012179638": "snackbar",
   "NL.IMBAG.Pand.0363100012179685": "office",
   "NL.IMBAG.Pand.0363100012179861": "office",
@@ -712,6 +718,7 @@
   "NL.IMBAG.Pand.0363100012181883": "office",
   "NL.IMBAG.Pand.0363100012181980": "office",
   "NL.IMBAG.Pand.0363100012182167": "office",
+  "NL.IMBAG.Pand.0363100012182304": "travelAgency",
   "NL.IMBAG.Pand.0363100012182368": "travelAgency",
   "NL.IMBAG.Pand.0363100012182446": "office",
   "NL.IMBAG.Pand.0363100012182454": "office",
@@ -930,6 +937,7 @@
   "NL.IMBAG.Pand.0363100012064477": "LEEUW ZUURWAREN",
   "NL.IMBAG.Pand.0363100012064671": "COR MANTEL 2WIELERS",
   "NL.IMBAG.Pand.0363100012064761": "ROYALVIS TRAITEUR",
+  "NL.IMBAG.Pand.0363100012064780": "ALEXANDERHOEVE",
   "NL.IMBAG.Pand.0363100012064954": "RAM S ROTI WEST",
   "NL.IMBAG.Pand.0363100012065365": "PONT NEUF ICE CREAM",
   "NL.IMBAG.Pand.0363100012065699": "COLOURFUL GOODIES",
@@ -1114,6 +1122,7 @@
   "NL.IMBAG.Pand.0363100012091722": "CETAS SATELLITE",
   "NL.IMBAG.Pand.0363100012091845": "POSITIVITY BRANDING",
   "NL.IMBAG.Pand.0363100012091975": "CANTINA L ESQUINA",
+  "NL.IMBAG.Pand.0363100012092098": "NOURI S LUNCHROOM",
   "NL.IMBAG.Pand.0363100012092126": "ALLCOM ELECTRONICS",
   "NL.IMBAG.Pand.0363100012092479": "CARFIX AUTOMATERIALEN",
   "NL.IMBAG.Pand.0363100012092589": "MILLER CANEFIELD",
@@ -1241,6 +1250,7 @@
   "NL.IMBAG.Pand.0363100012112217": "INDONESISCH BETAWI",
   "NL.IMBAG.Pand.0363100012112572": "BREUGEM MEETING POINT",
   "NL.IMBAG.Pand.0363100012112630": "LOKANTA EVDEN UZAKTA",
+  "NL.IMBAG.Pand.0363100012113080": "DESIGN GIETVLOER",
   "NL.IMBAG.Pand.0363100012113082": "ZENZERO PIZZERIA",
   "NL.IMBAG.Pand.0363100012113152": "GOUDWISSELKANTOOR",
   "NL.IMBAG.Pand.0363100012113168": "ARIE VAN RAA",
@@ -1271,6 +1281,7 @@
   "NL.IMBAG.Pand.0363100012117389": "CHOCOLATE HEAVEN",
   "NL.IMBAG.Pand.0363100012117430": "TOTAL COPY SERVICE",
   "NL.IMBAG.Pand.0363100012117481": "KROPHOLLER TWEEWIELERS",
+  "NL.IMBAG.Pand.0363100012117565": "STUDENTEN PIZZERIA",
   "NL.IMBAG.Pand.0363100012117629": "VAN MOSSEL PEUGEOT",
   "NL.IMBAG.Pand.0363100012117807": "EYELOVE BRILLEN",
   "NL.IMBAG.Pand.0363100012117839": "TABAKSHUIS NOORD",
@@ -1343,12 +1354,14 @@
   "NL.IMBAG.Pand.0363100012126049": "PIZZA BURGER SHACK",
   "NL.IMBAG.Pand.0363100012126249": "ELYTHE BIJ PETRA",
   "NL.IMBAG.Pand.0363100012126364": "VAN DER HOOPSTRAAT",
+  "NL.IMBAG.Pand.0363100012126502": "CHARLIE CHARLIE LIMA",
   "NL.IMBAG.Pand.0363100012126620": "WORKSHOES 4 LESS",
   "NL.IMBAG.Pand.0363100012126831": "BROUWERIJ TROOST",
   "NL.IMBAG.Pand.0363100012126894": "GVB SERVICEPUNT",
   "NL.IMBAG.Pand.0363100012126991": "XPERT HANDTHERAPIE",
   "NL.IMBAG.Pand.0363100012127063": "PHONE HOUSE",
   "NL.IMBAG.Pand.0363100012127137": "XAVIERA S HAPPY HOUSE",
+  "NL.IMBAG.Pand.0363100012127349": "SILK ROAD KEBAB HOUSE",
   "NL.IMBAG.Pand.0363100012127508": "GARAGE BERCHVLIET",
   "NL.IMBAG.Pand.0363100012127610": "KOFFIE VAN KEES",
   "NL.IMBAG.Pand.0363100012127784": "A MOG TWEEDEHANDS",
@@ -1536,6 +1549,7 @@
   "NL.IMBAG.Pand.0363100012154310": "PAPILIO INTERIORS",
   "NL.IMBAG.Pand.0363100012154327": "BRASSERIE VAN BAERLE",
   "NL.IMBAG.Pand.0363100012154340": "GIANNA HOMEMADE PASTA",
+  "NL.IMBAG.Pand.0363100012154345": "H H TABAKSHOP",
   "NL.IMBAG.Pand.0363100012154389": "HIMALAYAN KITCHEN",
   "NL.IMBAG.Pand.0363100012154509": "HAARLEMMERMEERSTATION",
   "NL.IMBAG.Pand.0363100012154582": "SERIFOGLU AFHAALWINKEL",
@@ -1585,6 +1599,7 @@
   "NL.IMBAG.Pand.0363100012156797": "WORLD EXPLORERS",
   "NL.IMBAG.Pand.0363100012156857": "TONI GUY HAIRDRESSING",
   "NL.IMBAG.Pand.0363100012156969": "ANGELS BEAUTY STYLE",
+  "NL.IMBAG.Pand.0363100012156971": "MARIS PIPER BRASSERIE",
   "NL.IMBAG.Pand.0363100012156997": "MOUNT EVEREST",
   "NL.IMBAG.Pand.0363100012157019": "BROUSSE HOLLAND",
   "NL.IMBAG.Pand.0363100012157064": "VONDEL BICYCLE PARLOR",
@@ -1600,7 +1615,9 @@
   "NL.IMBAG.Pand.0363100012157551": "FENAN KLEIN AFRIKA",
   "NL.IMBAG.Pand.0363100012157564": "SOENES ROTI BAR GRILL",
   "NL.IMBAG.Pand.0363100012157625": "BLOSSOMS CITY HOTEL",
+  "NL.IMBAG.Pand.0363100012157641": "SUPER MARKET AFOULKI",
   "NL.IMBAG.Pand.0363100012157675": "ALPHA COIFFURES",
+  "NL.IMBAG.Pand.0363100012157746": "COFFEEROASTERY DACOSTA",
   "NL.IMBAG.Pand.0363100012157756": "FIRST VINTAGE FASHION",
   "NL.IMBAG.Pand.0363100012157788": "MARIE STELLA MARIS",
   "NL.IMBAG.Pand.0363100012157792": "BAKKEN MET PASSIE",
@@ -1625,6 +1642,7 @@
   "NL.IMBAG.Pand.0363100012158434": "BACH SCHIPPEFELT",
   "NL.IMBAG.Pand.0363100012158450": "TOURBILLON",
   "NL.IMBAG.Pand.0363100012158666": "FINALEMENTE BRASIL",
+  "NL.IMBAG.Pand.0363100012158721": "PHONE HOME",
   "NL.IMBAG.Pand.0363100012158722": "WERELDWINKEL",
   "NL.IMBAG.Pand.0363100012158776": "GROENEWOUD BEDTEXTIEL",
   "NL.IMBAG.Pand.0363100012158880": "ADMIRAAL",
@@ -1650,6 +1668,7 @@
   "NL.IMBAG.Pand.0363100012159447": "VAPESHOP VAN WOU",
   "NL.IMBAG.Pand.0363100012159467": "SHURGARD SELF STORAGE",
   "NL.IMBAG.Pand.0363100012159494": "SALON ROBIN BERGAMIN",
+  "NL.IMBAG.Pand.0363100012159533": "ESTHER S COOKERY",
   "NL.IMBAG.Pand.0363100012159658": "NEFIS ETLI EKMEK",
   "NL.IMBAG.Pand.0363100012159693": "RATATOUILLE TRAITEUR",
   "NL.IMBAG.Pand.0363100012159698": "FIASCHETTERIA PISTOIA",
@@ -1756,15 +1775,18 @@
   "NL.IMBAG.Pand.0363100012164047": "CEES BOUTER",
   "NL.IMBAG.Pand.0363100012164069": "GANGNAM CHICKEN",
   "NL.IMBAG.Pand.0363100012164070": "PAKKETDIENST KINKER",
+  "NL.IMBAG.Pand.0363100012164105": "ELAND VANDERHELST",
   "NL.IMBAG.Pand.0363100012164146": "PHONEWORLD",
   "NL.IMBAG.Pand.0363100012164162": "RELOVE EXCHANGE",
   "NL.IMBAG.Pand.0363100012164227": "BRUHN BARBERSHOP",
   "NL.IMBAG.Pand.0363100012164348": "TRINH NAILS BEAUTY",
   "NL.IMBAG.Pand.0363100012164391": "MIEKE ZILVERBERG",
+  "NL.IMBAG.Pand.0363100012164392": "ISLAMITISCHE BADES",
   "NL.IMBAG.Pand.0363100012164493": "MARGO S BELLAMY",
   "NL.IMBAG.Pand.0363100012164534": "BARBERSHOP MURAT",
   "NL.IMBAG.Pand.0363100012164538": "SAFFRAAN AAN AMSTEL",
   "NL.IMBAG.Pand.0363100012164552": "FIETSENMAKERIJ JEROEN",
+  "NL.IMBAG.Pand.0363100012164596": "MARIS PIPER BRASSERIE",
   "NL.IMBAG.Pand.0363100012164601": "RISTORANTE SARDEGNA",
   "NL.IMBAG.Pand.0363100012164622": "FIETSENWINKEL ADMIRAAL",
   "NL.IMBAG.Pand.0363100012164646": "BELLA STORIA ITALIANA",
@@ -1773,6 +1795,7 @@
   "NL.IMBAG.Pand.0363100012164883": "BRASSERIE KEYZER",
   "NL.IMBAG.Pand.0363100012164911": "PONT WILG ADVOCATEN",
   "NL.IMBAG.Pand.0363100012164948": "ARTSEN ZONDER GRENZEN",
+  "NL.IMBAG.Pand.0363100012164974": "LANCASTER HOTEL",
   "NL.IMBAG.Pand.0363100012164987": "OPEN STATE FOUNDATION",
   "NL.IMBAG.Pand.0363100012165011": "DESTRA DEL PONTE",
   "NL.IMBAG.Pand.0363100012165015": "SEX PALACE PEEP SHOW",
@@ -1791,6 +1814,7 @@
   "NL.IMBAG.Pand.0363100012165205": "BED BREAKFAST OF ART",
   "NL.IMBAG.Pand.0363100012165214": "EL IMAAN WA NOUR",
   "NL.IMBAG.Pand.0363100012165297": "DROGISTERIJ YOUSEF",
+  "NL.IMBAG.Pand.0363100012165360": "WIT AMBACHTELIJKE",
   "NL.IMBAG.Pand.0363100012165417": "GSM HANDEL",
   "NL.IMBAG.Pand.0363100012165492": "UTRECHTSEDWARSTAFEL",
   "NL.IMBAG.Pand.0363100012165501": "OSCAR CIRCULAIR",
@@ -1840,6 +1864,7 @@
   "NL.IMBAG.Pand.0363100012166850": "CHIERAH HAIR BEAUTY",
   "NL.IMBAG.Pand.0363100012166869": "KAPSALON STRAAL",
   "NL.IMBAG.Pand.0363100012166909": "TRATTORIA L ANGOLETTO",
+  "NL.IMBAG.Pand.0363100012166975": "COFFEEROASTERY DACOSTA",
   "NL.IMBAG.Pand.0363100012166987": "LEVAIN ET LE VIN",
   "NL.IMBAG.Pand.0363100012167005": "STICHTING RECHTSWINKEL",
   "NL.IMBAG.Pand.0363100012167017": "NORTHEAST KITCHEN",
@@ -1851,6 +1876,7 @@
   "NL.IMBAG.Pand.0363100012167331": "TABAKSHOP LINNAEUS",
   "NL.IMBAG.Pand.0363100012167426": "ASTON CITY HOTEL",
   "NL.IMBAG.Pand.0363100012167429": "SALON BELLA BRASIL",
+  "NL.IMBAG.Pand.0363100012167500": "FLORIS VAN BOMMEL",
   "NL.IMBAG.Pand.0363100012167523": "VINTAGE CLOTHES DESIGN",
   "NL.IMBAG.Pand.0363100012167528": "ABRAXAS",
   "NL.IMBAG.Pand.0363100012167553": "LAVINIA GOOD FOOD",
@@ -1873,10 +1899,13 @@
   "NL.IMBAG.Pand.0363100012167886": "BRASSERIE BLAZER",
   "NL.IMBAG.Pand.0363100012167912": "PIZZERIA CALATA",
   "NL.IMBAG.Pand.0363100012167914": "RENE S CROISSANTS",
+  "NL.IMBAG.Pand.0363100012167915": "DAMSTRAAT RENTABIKE",
   "NL.IMBAG.Pand.0363100012167927": "MSCH COPENHAGEN",
   "NL.IMBAG.Pand.0363100012167939": "KINDERBOEKWINKEL",
   "NL.IMBAG.Pand.0363100012167963": "MELLY S STROOPWAFELS",
   "NL.IMBAG.Pand.0363100012167965": "CORNER HOUSE HOTEL",
+  "NL.IMBAG.Pand.0363100012167971": "JURIDISCH CENTRUM",
+  "NL.IMBAG.Pand.0363100012167996": "PINDAKAASWINKEL",
   "NL.IMBAG.Pand.0363100012168003": "COLLECTABLE WORLD",
   "NL.IMBAG.Pand.0363100012168075": "PLAYBACK IMAGES",
   "NL.IMBAG.Pand.0363100012168078": "EXPAT MEDICAL CENTRE",
@@ -2001,6 +2030,7 @@
   "NL.IMBAG.Pand.0363100012170918": "GARAGE KERKSTRAAT",
   "NL.IMBAG.Pand.0363100012170921": "RAIZ MOVEMENT HOUSE",
   "NL.IMBAG.Pand.0363100012170936": "H VET",
+  "NL.IMBAG.Pand.0363100012170939": "RED WINE DISTRICT",
   "NL.IMBAG.Pand.0363100012170948": "EXPERIENCE",
   "NL.IMBAG.Pand.0363100012170949": "I LOVE SALE",
   "NL.IMBAG.Pand.0363100012170956": "PARFUMERIE OMNIA",
@@ -2040,6 +2070,7 @@
   "NL.IMBAG.Pand.0363100012171540": "MCKINSEY COMPANY",
   "NL.IMBAG.Pand.0363100012171565": "KODDE ARCHITECTEN",
   "NL.IMBAG.Pand.0363100012171579": "HAVEN VAN TEXEL",
+  "NL.IMBAG.Pand.0363100012171582": "FLOWER LOVES ME",
   "NL.IMBAG.Pand.0363100012171604": "GALERIE VAN GELDER",
   "NL.IMBAG.Pand.0363100012171627": "RIANTRI COLLECTIONS",
   "NL.IMBAG.Pand.0363100012171635": "GREY TREE BAKERY",
@@ -2058,6 +2089,7 @@
   "NL.IMBAG.Pand.0363100012171823": "ZAZARE DIAMONDS",
   "NL.IMBAG.Pand.0363100012171827": "OUTSIDER ART GALLERY",
   "NL.IMBAG.Pand.0363100012171851": "DAMMIE SANDWICHES",
+  "NL.IMBAG.Pand.0363100012171895": "BUFFET VAN ODETTE",
   "NL.IMBAG.Pand.0363100012171934": "DANIELE DENTICI",
   "NL.IMBAG.Pand.0363100012171938": "COWBOYS TO CATWALK",
   "NL.IMBAG.Pand.0363100012171939": "PATISSERIE KUYT",
@@ -2074,6 +2106,7 @@
   "NL.IMBAG.Pand.0363100012172047": "BRASSERIE AMBASSADE",
   "NL.IMBAG.Pand.0363100012172052": "D VIJFF VLIEGHEN",
   "NL.IMBAG.Pand.0363100012172054": "COWBOYS TO CATWALK",
+  "NL.IMBAG.Pand.0363100012172055": "COWBOYS TO CATWALK",
   "NL.IMBAG.Pand.0363100012172140": "BRANDY MELVILLE",
   "NL.IMBAG.Pand.0363100012172160": "BOXIE24 OPSLAG HUREN",
   "NL.IMBAG.Pand.0363100012172198": "TATANKA SMARTSHOP",
@@ -2144,6 +2177,7 @@
   "NL.IMBAG.Pand.0363100012173643": "SALON PETIT BONHEUR",
   "NL.IMBAG.Pand.0363100012173662": "WASSALON T RUIME SOP",
   "NL.IMBAG.Pand.0363100012173668": "KOKO VON KNEBEL",
+  "NL.IMBAG.Pand.0363100012173675": "BROMPTON JUNCTION",
   "NL.IMBAG.Pand.0363100012173676": "L ETOILE SAINT HONORE",
   "NL.IMBAG.Pand.0363100012173681": "WHO S THAT GIRL",
   "NL.IMBAG.Pand.0363100012173683": "ARMAN",
@@ -2170,6 +2204,7 @@
   "NL.IMBAG.Pand.0363100012174351": "SIEM VAN DER GRAGT",
   "NL.IMBAG.Pand.0363100012174382": "MAXIMUS STEAK HOUSE",
   "NL.IMBAG.Pand.0363100012174387": "NJOY COCKTAILBAR",
+  "NL.IMBAG.Pand.0363100012174391": "RON GASTROBAR PARIS",
   "NL.IMBAG.Pand.0363100012174407": "HARINGKAR GIGANT",
   "NL.IMBAG.Pand.0363100012174472": "PATRICK SOUVENIRS",
   "NL.IMBAG.Pand.0363100012174473": "SMOKING PHONE MORE",
@@ -2248,11 +2283,13 @@
   "NL.IMBAG.Pand.0363100012175753": "FRIEDESCHE MOLEN",
   "NL.IMBAG.Pand.0363100012175762": "VAN NESS CUPCAKE",
   "NL.IMBAG.Pand.0363100012175782": "BCKSPACE EYEWEAR",
+  "NL.IMBAG.Pand.0363100012175794": "WAKULI SPECIALITY BAR",
   "NL.IMBAG.Pand.0363100012175795": "PROPER INDOFOOD",
   "NL.IMBAG.Pand.0363100012175796": "VAN DULST KAPPERS",
   "NL.IMBAG.Pand.0363100012175808": "NAIL ART STUDIO",
   "NL.IMBAG.Pand.0363100012175819": "INNERSPACE SMARTSHOP",
   "NL.IMBAG.Pand.0363100012175848": "BY POPULAR DEMAND",
+  "NL.IMBAG.Pand.0363100012175887": "ESPRESSO CORNER",
   "NL.IMBAG.Pand.0363100012175913": "FUNDADORE TRAVELS",
   "NL.IMBAG.Pand.0363100012175920": "PETIT HEEMELRIJCK",
   "NL.IMBAG.Pand.0363100012175925": "CAFFE IL MOMENTO",
@@ -2354,6 +2391,7 @@
   "NL.IMBAG.Pand.0363100012177705": "STROMMA",
   "NL.IMBAG.Pand.0363100012177725": "ELEMENTS OF NATURE",
   "NL.IMBAG.Pand.0363100012177732": "STAR SOUVENIRS",
+  "NL.IMBAG.Pand.0363100012177735": "STAR SOUVENIRS",
   "NL.IMBAG.Pand.0363100012177783": "GABRIEL KAPPERS",
   "NL.IMBAG.Pand.0363100012177812": "MELANIE PIGEAUD",
   "NL.IMBAG.Pand.0363100012177837": "LISANDRO CICILIA",
@@ -2403,6 +2441,7 @@
   "NL.IMBAG.Pand.0363100012178390": "FLYING DUTCHMEN",
   "NL.IMBAG.Pand.0363100012178402": "GLOBAL TELECOM",
   "NL.IMBAG.Pand.0363100012178403": "TA MOBILE HOUSE",
+  "NL.IMBAG.Pand.0363100012178412": "SMAAKVERSTERKER",
   "NL.IMBAG.Pand.0363100012178413": "TATTOOING BODYPIERCING",
   "NL.IMBAG.Pand.0363100012178445": "ZOOFUL",
   "NL.IMBAG.Pand.0363100012178473": "LES DEUX FRERES",
@@ -2427,6 +2466,7 @@
   "NL.IMBAG.Pand.0363100012178701": "WASSERETTE BEJO",
   "NL.IMBAG.Pand.0363100012178703": "IJZERHANDEL FILET",
   "NL.IMBAG.Pand.0363100012178720": "EROTIC DISCOUNT CENTRE",
+  "NL.IMBAG.Pand.0363100012178751": "XIANG HUNAN KITCHEN",
   "NL.IMBAG.Pand.0363100012178791": "REMBRANDT BLOEMEN",
   "NL.IMBAG.Pand.0363100012178794": "LEBANESE SAJERIA",
   "NL.IMBAG.Pand.0363100012178813": "BABA SOUVENIR",
@@ -2436,6 +2476,7 @@
   "NL.IMBAG.Pand.0363100012178833": "ICE BAKERY",
   "NL.IMBAG.Pand.0363100012178838": "SENSI SEEDS BANK",
   "NL.IMBAG.Pand.0363100012178840": "FRIET POINT",
+  "NL.IMBAG.Pand.0363100012178842": "TOURS TICKETS",
   "NL.IMBAG.Pand.0363100012178850": "O MAI VIETNAMEES",
   "NL.IMBAG.Pand.0363100012178866": "SCREAMING BEANS",
   "NL.IMBAG.Pand.0363100012178867": "CHOOSE HAPPINESS",
@@ -2477,6 +2518,7 @@
   "NL.IMBAG.Pand.0363100012179395": "AURORA KONTAKT B V",
   "NL.IMBAG.Pand.0363100012179414": "HOTEL CANALVIEW",
   "NL.IMBAG.Pand.0363100012179418": "SILVEREN SPIEGEL",
+  "NL.IMBAG.Pand.0363100012179467": "WAPEN VAN LONDEN",
   "NL.IMBAG.Pand.0363100012179474": "PRINTED IN SPACE",
   "NL.IMBAG.Pand.0363100012179484": "STUBBE S HARING",
   "NL.IMBAG.Pand.0363100012179501": "HAARLEMMER ELECTRONICA",
@@ -2484,14 +2526,17 @@
   "NL.IMBAG.Pand.0363100012179561": "T KAASPUNT",
   "NL.IMBAG.Pand.0363100012179602": "CHINA MASSAGE CITY",
   "NL.IMBAG.Pand.0363100012179620": "DUTCH SOUVENIRS",
+  "NL.IMBAG.Pand.0363100012179629": "HACKER BUILDING",
   "NL.IMBAG.Pand.0363100012179636": "I TODAY",
   "NL.IMBAG.Pand.0363100012179640": "TULIP HOUSE",
   "NL.IMBAG.Pand.0363100012179704": "CANDLE PALACE",
   "NL.IMBAG.Pand.0363100012179709": "DRAKE S CRUISING",
   "NL.IMBAG.Pand.0363100012179714": "AMORINO",
+  "NL.IMBAG.Pand.0363100012179733": "CARHARTT WIP STORE",
   "NL.IMBAG.Pand.0363100012179809": "TATANKA SMARTSHOP",
   "NL.IMBAG.Pand.0363100012179817": "KAPPERSAKADEMIE",
   "NL.IMBAG.Pand.0363100012179861": "TOT HEIL DES VOLKS",
+  "NL.IMBAG.Pand.0363100012179885": "RANCHO ARGENTINA",
   "NL.IMBAG.Pand.0363100012179889": "BAZAAR 2000",
   "NL.IMBAG.Pand.0363100012179907": "AUTOBEDRIJF WASSENBERG",
   "NL.IMBAG.Pand.0363100012179966": "FORMOSA ARGENTINA",
@@ -2551,6 +2596,7 @@
   "NL.IMBAG.Pand.0363100012182168": "BISTRO CARREKELDER",
   "NL.IMBAG.Pand.0363100012182243": "STEPHEN PENELOPE",
   "NL.IMBAG.Pand.0363100012182266": "AGABI SANTA MARIA",
+  "NL.IMBAG.Pand.0363100012182304": "BUN AIR TRAVEL SERVICE",
   "NL.IMBAG.Pand.0363100012182314": "PH HOTEL OOSTEINDE",
   "NL.IMBAG.Pand.0363100012182363": "AMSTERDAMSCHE BARBIER",
   "NL.IMBAG.Pand.0363100012182415": "CANALVIEW RETREAT",
@@ -2578,6 +2624,7 @@
   "NL.IMBAG.Pand.0363100012182986": "COFFESHOP REEFER",
   "NL.IMBAG.Pand.0363100012183014": "T AMSTERDAMMERTJE",
   "NL.IMBAG.Pand.0363100012184746": "STADSCAFE TEN WESTEN",
+  "NL.IMBAG.Pand.0363100012185508": "TOURIST SERVICES",
   "NL.IMBAG.Pand.0363100012185578": "DOCTOR FEELGOOD",
   "NL.IMBAG.Pand.0363100012185685": "CANNIBALE ROYALE",
   "NL.IMBAG.Pand.0363100012185766": "GLASHANDEL ACTIEF",
@@ -2625,7 +2672,6 @@
   "NL.IMBAG.Pand.0363100012235945": "SHOELALA SHOES MORE",
   "NL.IMBAG.Pand.0363100012235948": "OVERTONE BISTRO",
   "NL.IMBAG.Pand.0363100012235963": "LE PETIT GEORGE",
-  "NL.IMBAG.Pand.0363100012235982": "HOTEL JAN LUYKEN",
   "NL.IMBAG.Pand.0363100012236027": "CAMINO TAQUERIA",
   "NL.IMBAG.Pand.0363100012236030": "PIETERSMA SNACKS",
   "NL.IMBAG.Pand.0363100012236062": "FRIETBOUTIQUE",
@@ -2928,6 +2974,7 @@
   "w277219386": "BOEF S BEESTENBAZAAR",
   "w277226227": "IBIS STYLES AMSTEL",
   "w277226795": "DIERENKLINIEK PIJP",
+  "w277228588": "WOW FAMILY CENTRE",
   "w277299451": "ZILVEREN SCHAAR",
   "w277310623": "TWEEDEHANDSKLEDING",
   "w278207421": "MASSIMO GELATO OOST",
@@ -3840,6 +3887,14 @@
    "was": "ROYALVIS",
    "now": "ROYALVIS TRAITEUR",
    "osm": "node/2847194256"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012064780",
+   "kind": "name",
+   "template": "cheese",
+   "was": "KAAS",
+   "now": "ALEXANDERHOEVE",
+   "osm": "node/2818347357"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012064808",
@@ -5872,6 +5927,14 @@
    "osm": "node/4819975521"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012092098",
+   "kind": "name",
+   "template": "eatery",
+   "was": "NOURI S",
+   "now": "NOURI S LUNCHROOM",
+   "osm": "node/9039146810"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012092126",
    "kind": "name",
    "template": "electronics",
@@ -7347,6 +7410,14 @@
    "osm": "node/4872055523"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012113080",
+   "kind": "name",
+   "template": "furnishing",
+   "was": "DESIGN",
+   "now": "DESIGN GIETVLOER",
+   "osm": "node/2818340625"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012113082",
    "kind": "name",
    "template": "eatery",
@@ -7702,6 +7773,14 @@
    "was": "KROPHOLLER",
    "now": "KROPHOLLER TWEEWIELERS",
    "osm": "node/2793528580"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012117565",
+   "kind": "name",
+   "template": "takeaway",
+   "was": "STUDENTEN",
+   "now": "STUDENTEN PIZZERIA",
+   "osm": "node/2412984360"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012117629",
@@ -8505,6 +8584,14 @@
    "osm": "node/12080437105"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012126502",
+   "kind": "name",
+   "template": "hairdresser",
+   "was": "CHARLIE",
+   "now": "CHARLIE CHARLIE LIMA",
+   "osm": "node/2818066675"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012126620",
    "kind": "name",
    "template": "boutique",
@@ -8569,6 +8656,14 @@
    "was": "XAVIERA S",
    "now": "XAVIERA S HAPPY HOUSE",
    "osm": "node/4449763691"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012127349",
+   "kind": "name",
+   "template": "doner",
+   "was": "SILK ROAD",
+   "now": "SILK ROAD KEBAB HOUSE",
+   "osm": "node/2842798594"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012127508",
@@ -10661,21 +10756,20 @@
    "osm": "node/2814628340"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012154345",
+   "kind": "name",
+   "template": "tobacco",
+   "was": "TABAK LOTTO",
+   "now": "H H TABAKSHOP",
+   "osm": "node/4920782221"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012154389",
    "kind": "name",
    "template": "eatery",
    "was": "HIMALAYAN",
    "now": "HIMALAYAN KITCHEN",
    "osm": "node/8727834780"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012154401",
-   "kind": "trade",
-   "name": "Anna + Nina HQ",
-   "from": "famServices",
-   "to": "office",
-   "why": "OSM office=company",
-   "osm": "node/8363589691"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012154509",
@@ -11206,6 +11300,14 @@
    "osm": "node/4943034824"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012156971",
+   "kind": "name",
+   "template": "eatery",
+   "was": "MARIS PIPER",
+   "now": "MARIS PIPER BRASSERIE",
+   "osm": "node/2508437585"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012156997",
    "kind": "name",
    "template": "tobacco",
@@ -11353,12 +11455,28 @@
    "osm": "node/2817456038"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012157641",
+   "kind": "name",
+   "template": "greengrocer",
+   "was": "SUPER MARKET",
+   "now": "SUPER MARKET AFOULKI",
+   "osm": "node/1687467627"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012157675",
    "kind": "name",
    "template": "hairdresser",
    "was": "ALPHA",
    "now": "ALPHA COIFFURES",
    "osm": "node/12733385481"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012157746",
+   "kind": "name",
+   "template": "coffeeBar",
+   "was": "COFFEEROASTERY",
+   "now": "COFFEEROASTERY DACOSTA",
+   "osm": "node/11235761544"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012157756",
@@ -11598,6 +11716,14 @@
    "osm": "node/12006442404"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012158721",
+   "kind": "name",
+   "template": "phone",
+   "was": "PHONE",
+   "now": "PHONE HOME",
+   "osm": "node/2827535927"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012158722",
    "kind": "name",
    "template": "souvenir",
@@ -11796,6 +11922,14 @@
    "was": "SALON ROBIN",
    "now": "SALON ROBIN BERGAMIN",
    "osm": "node/13127589786"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012159533",
+   "kind": "name",
+   "template": "eatery",
+   "was": "ESTHER S",
+   "now": "ESTHER S COOKERY",
+   "osm": "node/2817454379"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012159658",
@@ -12377,6 +12511,15 @@
    "osm": "node/2817517801"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012161992",
+   "kind": "trade",
+   "name": "Brand Pioneers",
+   "from": "famServices",
+   "to": "office",
+   "why": "OSM office=advertising_agency",
+   "osm": "node/2817610163"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012162028",
    "kind": "name",
    "template": "hairdresser",
@@ -12907,6 +13050,14 @@
    "osm": "node/12010229722"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012164105",
+   "kind": "name",
+   "template": "boutique",
+   "was": "ELAND",
+   "now": "ELAND VANDERHELST",
+   "osm": "node/2817613066"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012164146",
    "kind": "name",
    "template": "phone",
@@ -12956,6 +13107,14 @@
    "osm": "node/4856997726"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012164392",
+   "kind": "name",
+   "template": "butcher",
+   "was": "SLAGERIJ",
+   "now": "ISLAMITISCHE BADES",
+   "osm": "node/2817614225"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012164493",
    "kind": "name",
    "template": "coffeeBar",
@@ -12986,6 +13145,14 @@
    "was": "FIETSENMAKERIJ",
    "now": "FIETSENMAKERIJ JEROEN",
    "osm": "node/393235136"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164596",
+   "kind": "name",
+   "template": "eatery",
+   "was": "MARIS PIPER",
+   "now": "MARIS PIPER BRASSERIE",
+   "osm": "node/2508437585"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012164601",
@@ -13104,6 +13271,14 @@
    "to": "office",
    "why": "OSM office=accountant",
    "osm": "node/2742863165"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012164974",
+   "kind": "name",
+   "template": "hotel",
+   "was": "LANCASTER",
+   "now": "LANCASTER HOTEL",
+   "osm": "node/416030643"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012164987",
@@ -13329,6 +13504,14 @@
    "was": "DROGISTERIJ",
    "now": "DROGISTERIJ YOUSEF",
    "osm": "node/2817513844"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012165360",
+   "kind": "name",
+   "template": "butcher",
+   "was": "SLAGERIJ",
+   "now": "WIT AMBACHTELIJKE",
+   "osm": "node/2411446153"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012165373",
@@ -13885,6 +14068,14 @@
    "osm": "node/2506133343"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012166975",
+   "kind": "name",
+   "template": "coffeeBar",
+   "was": "COFFEEROASTERY",
+   "now": "COFFEEROASTERY DACOSTA",
+   "osm": "node/11235761544"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012166987",
    "kind": "name",
    "template": "bakery",
@@ -13989,6 +14180,14 @@
    "was": "SALON BELLA",
    "now": "SALON BELLA BRASIL",
    "osm": "node/11411960783"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167500",
+   "kind": "name",
+   "template": "boutique",
+   "was": "FLORIS VAN",
+   "now": "FLORIS VAN BOMMEL",
+   "osm": "node/4148628992"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012167523",
@@ -14221,6 +14420,14 @@
    "osm": "node/2724249675"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012167915",
+   "kind": "name",
+   "template": "bike",
+   "was": "DAMSTRAAT",
+   "now": "DAMSTRAAT RENTABIKE",
+   "osm": "node/4315507754"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012167927",
    "kind": "name",
    "template": "boutique",
@@ -14253,6 +14460,23 @@
    "osm": "node/495321840"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012167971",
+   "kind": "name",
+   "template": "famServices",
+   "was": "JURIDISCH",
+   "now": "JURIDISCH CENTRUM",
+   "osm": "node/3117027887"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167971",
+   "kind": "trade",
+   "name": "Juridisch Centrum",
+   "from": "famServices",
+   "to": "office",
+   "why": "OSM office=lawyer",
+   "osm": "node/3117027887"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012167974",
    "kind": "trade",
    "name": "Consulaat-Generaal van Chili",
@@ -14278,6 +14502,14 @@
    "to": "office",
    "why": "OSM office=diplomatic",
    "osm": "node/2736376870"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012167996",
+   "kind": "name",
+   "template": "famGoods",
+   "was": "PINDAKAASWINKE",
+   "now": "PINDAKAASWINKEL",
+   "osm": "node/10121263868"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168003",
@@ -14643,6 +14875,15 @@
    "to": "office",
    "why": "OSM office=it",
    "osm": "node/14333741134"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012168537",
+   "kind": "trade",
+   "name": "323 Trading",
+   "from": "famServices",
+   "to": "office",
+   "why": "OSM office=company",
+   "osm": "node/11132676659"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012168546",
@@ -15650,6 +15891,14 @@
    "osm": "node/2725663415"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012170939",
+   "kind": "name",
+   "template": "eatery",
+   "was": "RED WINE",
+   "now": "RED WINE DISTRICT",
+   "osm": "node/1757236729"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012170948",
    "kind": "name",
    "template": "souvenir",
@@ -16160,6 +16409,14 @@
    "osm": "node/534025075"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012171582",
+   "kind": "name",
+   "template": "florist",
+   "was": "FLOWER LOVES",
+   "now": "FLOWER LOVES ME",
+   "osm": "node/10891616036"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012171604",
    "kind": "name",
    "template": "gallery",
@@ -16367,6 +16624,14 @@
    "osm": "node/14339335966"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012171895",
+   "kind": "name",
+   "template": "coffeeBar",
+   "was": "BUFFET VAN",
+   "now": "BUFFET VAN ODETTE",
+   "osm": "node/4737763722"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012171934",
    "kind": "name",
    "template": "boutique",
@@ -16520,6 +16785,14 @@
    "was": "COWBOYS TO",
    "now": "COWBOYS TO CATWALK",
    "osm": "node/6488408930"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012172055",
+   "kind": "name",
+   "template": "boutique",
+   "was": "COWBOYS TO",
+   "now": "COWBOYS TO CATWALK",
+   "osm": "node/2722192667"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012172140",
@@ -17262,6 +17535,14 @@
    "osm": "node/2721940163"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012173675",
+   "kind": "name",
+   "template": "famGoods",
+   "was": "BROMPTON",
+   "now": "BROMPTON JUNCTION",
+   "osm": "node/2721939182"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012173676",
    "kind": "name",
    "template": "boutique",
@@ -17477,6 +17758,14 @@
    "was": "NJOY",
    "now": "NJOY COCKTAILBAR",
    "osm": "node/2138577027"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012174391",
+   "kind": "name",
+   "template": "coffeeBar",
+   "was": "RON GASTROBAR",
+   "now": "RON GASTROBAR PARIS",
+   "osm": "node/2730033552"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012174407",
@@ -18283,6 +18572,14 @@
    "osm": "node/2721361018"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012175794",
+   "kind": "name",
+   "template": "coffeeBar",
+   "was": "WAKULI",
+   "now": "WAKULI SPECIALITY BAR",
+   "osm": "node/2737959940"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012175795",
    "kind": "name",
    "template": "toko",
@@ -18321,6 +18618,14 @@
    "was": "BY POPULAR",
    "now": "BY POPULAR DEMAND",
    "osm": "node/2721472782"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012175887",
+   "kind": "name",
+   "template": "coffeeBar",
+   "was": "ESPRESSO",
+   "now": "ESPRESSO CORNER",
+   "osm": "node/2724000732"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012175892",
@@ -19509,6 +19814,14 @@
    "osm": "node/4268028249"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012177735",
+   "kind": "name",
+   "template": "souvenir",
+   "was": "SOUVENIRS",
+   "now": "STAR SOUVENIRS",
+   "osm": "node/4268028249"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012177783",
    "kind": "name",
    "template": "hairdresser",
@@ -20072,6 +20385,14 @@
    "osm": "node/4212536385"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012178412",
+   "kind": "name",
+   "template": "takeaway",
+   "was": "SMAAKVERSTERKE",
+   "now": "SMAAKVERSTERKER",
+   "osm": "node/2721773226"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012178413",
    "kind": "name",
    "template": "tattoo",
@@ -20390,6 +20711,14 @@
    "osm": "node/4866706192"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012178751",
+   "kind": "name",
+   "template": "eatery",
+   "was": "XIANG HUNAN",
+   "now": "XIANG HUNAN KITCHEN",
+   "osm": "node/363719080"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012178791",
    "kind": "name",
    "template": "florist",
@@ -20487,6 +20816,14 @@
    "to": "erotic",
    "why": "OSM shop=erotic",
    "osm": "node/4866706191"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178842",
+   "kind": "name",
+   "template": "souvenir",
+   "was": "SOUVENIRS",
+   "now": "TOURS TICKETS",
+   "osm": "node/4866716454"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012178850",
@@ -20609,6 +20946,15 @@
    "was": "GUNEY S",
    "now": "GUNEY S DELIGHTS",
    "osm": "node/2737806361"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012178990",
+   "kind": "trade",
+   "name": "Erotic Outlet",
+   "from": "famGoods",
+   "to": "erotic",
+   "why": "OSM shop=erotic",
+   "osm": "node/2725663323"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179010",
@@ -20889,6 +21235,14 @@
    "osm": "node/2721522026"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012179467",
+   "kind": "name",
+   "template": "brownBar",
+   "was": "WAPEN VAN",
+   "now": "WAPEN VAN LONDEN",
+   "osm": "node/1724299807"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012179474",
    "kind": "name",
    "template": "souvenir",
@@ -20963,6 +21317,23 @@
    "osm": "node/6522723338"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012179629",
+   "kind": "name",
+   "template": "famServices",
+   "was": "HACKER",
+   "now": "HACKER BUILDING",
+   "osm": "node/2725879477"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179629",
+   "kind": "trade",
+   "name": "The Hacker Building",
+   "from": "famServices",
+   "to": "office",
+   "why": "OSM office=coworking",
+   "osm": "node/2725879477"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012179636",
    "kind": "name",
    "template": "souvenir",
@@ -21021,6 +21392,14 @@
    "osm": "node/3458361051"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012179733",
+   "kind": "name",
+   "template": "boutique",
+   "was": "CARHARTT WIP",
+   "now": "CARHARTT WIP STORE",
+   "osm": "node/2721575177"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012179809",
    "kind": "name",
    "template": "smartshop",
@@ -21061,6 +21440,14 @@
    "to": "snackbar",
    "why": "horeca licence spec Snackbar (id 2123425271765242600)",
    "osm": "node/1719407884"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012179885",
+   "kind": "name",
+   "template": "eatery",
+   "was": "RANCHO",
+   "now": "RANCHO ARGENTINA",
+   "osm": "node/2725879133"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012179889",
@@ -21670,6 +22057,23 @@
    "osm": "node/4997831349"
   },
   {
+   "pand": "NL.IMBAG.Pand.0363100012182304",
+   "kind": "name",
+   "template": "famServices",
+   "was": "BUN AIR TRAVEL",
+   "now": "BUN AIR TRAVEL SERVICE",
+   "osm": "node/2725660905"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012182304",
+   "kind": "trade",
+   "name": "Bun-Air Travel Service",
+   "from": "famServices",
+   "to": "travelAgency",
+   "why": "OSM shop=travel_agency",
+   "osm": "node/2725660905"
+  },
+  {
    "pand": "NL.IMBAG.Pand.0363100012182314",
    "kind": "name",
    "template": "hotel",
@@ -21956,6 +22360,14 @@
    "to": "garage",
    "why": "OSM shop=car_repair",
    "osm": "node/2743276879"
+  },
+  {
+   "pand": "NL.IMBAG.Pand.0363100012185508",
+   "kind": "name",
+   "template": "souvenir",
+   "was": "SOUVENIRS",
+   "now": "TOURIST SERVICES",
+   "osm": "node/2721773450"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012185578",
@@ -22449,14 +22861,6 @@
    "was": "LE PETIT",
    "now": "LE PETIT GEORGE",
    "osm": "node/2816318410"
-  },
-  {
-   "pand": "NL.IMBAG.Pand.0363100012235982",
-   "kind": "name",
-   "template": "hotel",
-   "was": "HOTEL JAN",
-   "now": "HOTEL JAN LUYKEN",
-   "osm": "node/497179288"
   },
   {
    "pand": "NL.IMBAG.Pand.0363100012236027",
@@ -25782,6 +26186,14 @@
    "was": "DIERENKLINIEK",
    "now": "DIERENKLINIEK PIJP",
    "osm": "node/2817534253"
+  },
+  {
+   "pand": "w277228588",
+   "kind": "name",
+   "template": "boutique",
+   "was": "WOW FAMILY",
+   "now": "WOW FAMILY CENTRE",
+   "osm": "node/2817557927"
   },
   {
    "pand": "w277299451",

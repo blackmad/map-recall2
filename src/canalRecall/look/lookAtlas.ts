@@ -9,6 +9,7 @@
 import type { Look } from '../bayTextures.js';
 import type { LookAtlasArrays } from './paintLookAtlas.js';
 import { flushStamp } from '../signFlush.js';
+import { paneFillOn } from '../shopCellRooms.js';
 import { signFlushOn } from '../shopFixFlags.js';
 import { stoneAccentsOn } from './stoneAccents.js';
 
@@ -106,9 +107,11 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     if (asked === 'paint' || asked === 'extract') return null;
     if (asked !== 'cache' && /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(url.hostname)) return null;
     // `?signFlush=1` paints the lettering pages differently: its own stored atlas (signFlush.ts).
-    // `?stoneAccents=1` paints the cells' stone inks differently (bayTextures.ts STONE_CELLS): its own stored atlas too.
-    const flushed = flushStamp(url.searchParams.get('v'));
-    return flushed && stoneAccentsOn(search) ? `${flushed}~stoneAccents` : flushed;
+    // `?paneFill=0` (shopCellRooms.ts) paints the goods' glass as before, and `?stoneAccents=1` paints the cells' stone
+    // inks differently (bayTextures.ts STONE_CELLS): each keeps its own stored atlas.
+    const stamp = flushStamp(url.searchParams.get('v'));
+    if (!stamp) return stamp;
+    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}`;
   } catch { return null; }
 }
 

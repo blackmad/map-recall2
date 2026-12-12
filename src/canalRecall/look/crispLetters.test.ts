@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount, crispPageLayers, crispPageOf } from './crispLetters.js';
+import { CRISP_LETTERS_DESKTOP_DEFAULT, crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount, crispPageLayers, crispPageOf } from './crispLetters.js';
 import { variantDefines } from './cityLook.js';
 import { FACADE_TIER_GLSL } from '../roofTier.js';
 import { CHAIN_LOGO_PAGES } from '../retailChainLogos.js';
@@ -41,4 +41,30 @@ test('crispLetters off: no define, and the shader text only adds an #ifdef block
   withLevel(1, () => assert.equal(variantDefines({ lit: true, kind: 'chunk' } as never).CRISP_LETTERS, ''));
   withLevel(2, () => assert.equal(variantDefines({ lit: true, kind: 'slot' } as never).CRISP_LETTERS, undefined, 'slot meshes never'));
   assert.match(FACADE_TIER_GLSL, /#ifdef CRISP_LETTERS[\s\S]*uniform sampler2DArray letterCells/);
+});
+
+// Lane crisp-letters-20261212 (David 2026-12-12, "why still blurry text for swapfiets? (maybe others?)"): a desktop page
+// takes CRISP_LETTERS_DESKTOP_DEFAULT (1 since David raised the aerial ceilings 2026-12-12); `?crispLetters=0` turns it
+// off; touch pointers stay 0; Node and workers (no matchMedia) stay 0.
+test('crispLetters default: desktop pages take the default, =0 is off, touch and non-pages stay 0', () => {
+  const page = <T>(search: string, coarse: boolean, f: () => T): T => {
+    const prev = { location: G.location, matchMedia: G.matchMedia };
+    Object.defineProperty(G, 'location', { value: { search }, configurable: true, writable: true });
+    G.matchMedia = (q: string) => ({ matches: coarse && q === '(pointer: coarse)' });
+    try { return withLevel(undefined, f); } finally {
+      Object.defineProperty(G, 'location', { value: prev.location, configurable: true, writable: true });
+      G.matchMedia = prev.matchMedia;
+    }
+  };
+  assert.equal(CRISP_LETTERS_DESKTOP_DEFAULT, 1, 'level 1 on desktop (David 2026-12-12)');
+  assert.equal(page('?engine=own', false, crispLettersLevel), CRISP_LETTERS_DESKTOP_DEFAULT, 'desktop default');
+  assert.equal(page('?engine=own&crispLetters=0', false, crispLettersLevel), 0, '=0 is the off switch');
+  assert.equal(page('?crispLetters=2', false, crispLettersLevel), 2);
+  assert.equal(page('?crispLetters=1', false, crispLettersLevel), 1);
+  assert.equal(page('?engine=own', true, crispLettersLevel), 0, 'touch stays 0');
+  assert.equal(page('?crispLetters=2', true, crispLettersLevel), 0, 'touch stays 0 even when asked');
+  assert.equal(page('?engine=own', false, () => variantDefines({ lit: true, kind: 'chunk' } as never).CRISP_LETTERS), CRISP_LETTERS_DESKTOP_DEFAULT ? '' : undefined, 'default');
+  assert.equal(page('?crispLetters=1', false, () => variantDefines({ lit: true, kind: 'chunk' } as never).CRISP_LETTERS), '', '=1: the define is on');
+  assert.equal(page('?crispLetters=0', false, () => variantDefines({ lit: true, kind: 'chunk' } as never).CRISP_LETTERS), undefined, '=0: no define');
+  assert.equal(withLevel(undefined, crispLettersLevel), 0, 'Node (no matchMedia): 0 unless asked');
 });

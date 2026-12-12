@@ -86,7 +86,7 @@ case 24's gable/openings. Luna independently rejected the first full-facade
 render, then reviewed a second revision fixing overlapping doors, missing shop
 glazing and false pale lintels. Root inspected both revisions and published the
 second as an improved source study, not an accepted reconstruction. Terra built
-[the actual-mesh comparison](../../public/canal-drive/case24-building-source-comparison.html)
+the actual-mesh comparison (retired 2026-12-12)
 with camera-ray projection and explicit uncertainty. Four photographs were
 audited; this pass did not repair all four or the whole neighbourhood.
 

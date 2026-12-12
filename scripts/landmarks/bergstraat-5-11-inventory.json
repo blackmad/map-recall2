@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "bergstraat-5-11",
+ "pand": "0363100012176012",
+ "brief": "scripts/landmarks/bergstraat-5-brief.md",
+ "signature": [
+  "b5-neck-gable",
+  "b5-claw-flowers",
+  "b5-oeil-hoist",
+  "b5-crown-cartouche",
+  "b11-cornice",
+  "b11-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w02-33",
+   "bearing": 33,
+   "lengthM": 4.5,
+   "centre": [4.889409, 52.375454],
+   "evidence": "photo",
+   "panoId": "beeldbank:BMAB00020000130_005",
+   "capturedAt": "1961",
+   "checked": true,
+   "note": "Bergstraat 5's front. No city panorama sees it (Bergstraat is not driven; corner captures at 70-100 degrees; captures facing it stand behind the even side). Layout from Beeldbank dff21606-ff9e-d8ec-8904-83de0aba98e8 (C.P. Schaap 1961, BMAB00020000130_005); current state (dark grey paint, red doors, white pui, ornaments present) from 2009 Beeldbank fb88128d-d7b0-a7e4-8753-d691524f30c7 and 670d3127-e424-3a76-1a1c-83bf2db65aaa (Martin Alberts). Rights holder Stadsarchief Amsterdam; measurement only.",
+   "items": [
+    {
+     "id": "b5-neck-gable",
+     "kind": "other",
+     "where": "Bergstraat 5 (rm 396): the brick neck over the shoulder with its one light, between the claws",
+     "approxSizeM": [4.5, 3.4],
+     "plan": "modelled",
+     "seenIn": "beeldbank:BMAB00020000130_005 (1961); beeldbank:010122058780 (2009)",
+     "how": "neckGable: shoulder 10.6 m, neck 2 m wide to 12.75 m, the neck light on its face"
+    },
+    {
+     "id": "b5-claw-flowers",
+     "kind": "relief",
+     "where": "Bergstraat 5: the white sandstone claws, each with its pierced flower (type-met-doorboorde-bloem)",
+     "approxSizeM": [1.2, 1.6],
+     "plan": "simplified",
+     "seenIn": "beeldbank:BMAB00020000130_005 (1961); beeldbank:010122058780 (2009)",
+     "how": "the kit's concave claws in white stone; a six-petal flower with a dark pierced heart at each claw's foot by the neck (neckGable flower, new in this lane); the foliage carving along the claws not drawn"
+    },
+    {
+     "id": "b5-oeil-hoist",
+     "kind": "window-shape",
+     "where": "Bergstraat 5: the oeil-de-boeuf round the hoist beam under the crown",
+     "approxSizeM": [0.8, 0.8],
+     "plan": "modelled",
+     "seenIn": "beeldbank:BMAB00020000130_005 (1961); beeldbank:010122058780 (2009)",
+     "how": "oculus ring with a dark light, drawHoistBeam through it with its hood and hook"
+    },
+    {
+     "id": "b5-crown-cartouche",
+     "kind": "crest",
+     "where": "Bergstraat 5: the segmental crown with the cartouche in it",
+     "approxSizeM": [2.4, 1.3],
+     "plan": "simplified",
+     "seenIn": "beeldbank:BMAB00020000130_005 (1961)",
+     "how": "segmental crown over the cornice (neckGable crown segment), the kit cartouche in white stone; its carving not drawn"
+    },
+    {
+     "id": "b5-pui",
+     "kind": "other",
+     "where": "Bergstraat 5: the white pui with the red glazed double doors and a side door",
+     "approxSizeM": [4.5, 3.85],
+     "plan": "simplified",
+     "seenIn": "beeldbank:010122058781 (2009); beeldbank:BMAB00020000130_005 (1961)",
+     "how": "red-framed glazed pair with transom lights, white piers and cornice; a dark side door"
+    },
+    {
+     "id": "b5-house-number",
+     "kind": "lettering",
+     "where": "Bergstraat 5: the house number on the right pier",
+     "approxSizeM": [0.15, 0.2],
+     "plan": "skipped",
+     "seenIn": "beeldbank:BMAB00020000130_005 (1961)",
+     "skip": {"reason": "too-small", "note": "a 15 cm figure"}
+    }
+   ]
+  },
+  {
+   "tag": "w01-34",
+   "bearing": 34,
+   "lengthM": 4.45,
+   "centre": [4.8892467, 52.3755231],
+   "evidence": "photo",
+   "panoId": "beeldbank:BMAB00020000130_001",
+   "capturedAt": "1961",
+   "checked": true,
+   "note": "Bergstraat 11's front (the brief found no exposed wall: its outline runs on the street line). No city panorama sees it; the Herengracht corner capture recording_2025-06-16_03-46-32_00787 stands behind Herengracht 133. Layout from Beeldbank 77730e74-b672-debc-3b0f-a458bf7d33da (C.P. Schaap 1961, BMAB00020000130_001); current state (dark grey paint, white frames, the stoop) from 2009 Beeldbank fb88128d-d7b0-a7e4-8753-d691524f30c7 and b3b29786-43c3-5bdd-c6bb-aceb33cb65ad (Martin Alberts). Rights holder Stadsarchief Amsterdam; measurement only.",
+   "items": [
+    {
+     "id": "b11-cornice",
+     "kind": "other",
+     "where": "Bergstraat 11 (rm 397): the straight white cornice (rechte lijst, XVIII)",
+     "approxSizeM": [4.45, 0.75],
+     "plan": "modelled",
+     "seenIn": "beeldbank:BMAB00020000130_001 (1961); beeldbank:010122058784 (2009)",
+     "how": "frieze and projecting crown to the 3DBAG eaves at 10.84 m"
+    },
+    {
+     "id": "b11-stoop",
+     "kind": "other",
+     "where": "Bergstraat 11: the stoop at the right end up to the door, the basement lights beside it",
+     "approxSizeM": [1.45, 1.25],
+     "plan": "simplified",
+     "seenIn": "beeldbank:BMAB00020000130_001 (1961); beeldbank:010122058784 (2009)",
+     "how": "a landing and four steps in hard stone inside BAG's 1.1 m jog, two dark rail posts; the railing pattern not drawn"
+    },
+    {
+     "id": "b11-door",
+     "kind": "window-shape",
+     "where": "Bergstraat 11: the door with its fanlight, the wide bel-etage window",
+     "approxSizeM": [0.85, 2.95],
+     "plan": "modelled",
+     "seenIn": "beeldbank:BMAB00020000130_001 (1961)",
+     "how": "dark door and light over it; the bel-etage window two sashes of four rows"
+    },
+    {
+     "id": "b11-dormer",
+     "kind": "other",
+     "where": "Bergstraat 11: the dormer over the left bay with its hoist beam",
+     "approxSizeM": [1.25, 1.45],
+     "plan": "simplified",
+     "seenIn": "beeldbank:BMAB00020000130_001 (1961)",
+     "how": "the kit dormer in white with its light, a hoist beam with hood over it"
+    },
+    {
+     "id": "b11-chimney",
+     "kind": "other",
+     "where": "Bergstraat 11: the square chimney on the roof (register text)",
+     "approxSizeM": [0.6, 1.9],
+     "plan": "simplified",
+     "seenIn": "rijksmonument 397 register text; beeldbank:000000091058 (1994 roof drawing)",
+     "how": "a square brick stack at the ridge over the left party wall; its position from the 1994 drawing, its height assumed"
+    },
+    {
+     "id": "b11-rooflights",
+     "kind": "window-shape",
+     "where": "Bergstraat 11: four rooflights added in 1994",
+     "approxSizeM": [0.5, 0.7],
+     "plan": "skipped",
+     "seenIn": "beeldbank:000000091058 (1994 drawing)",
+     "skip": {"reason": "not-visible", "note": "on the roof plane, not seen from the 3 m street; which slope is not stated"}
+    }
+   ]
+  },
+  {
+   "tag": "w01-215",
+   "bearing": 215,
+   "lengthM": 13.3,
+   "centre": [4.8890805, 52.375159],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "note": "Bergstraat 5's rear wing behind Herengracht 155: the brief's capture b_20241203_0939_Track01_Sphere_00403 shows Herengracht 155's front, not this wall. Plain shell wall.",
+   "items": []
+  }
+ ],
+ "sources": [
+  {"name": "Stadsarchief Amsterdam Beeldbank (Memorix API of the public viewer), C.P. Schaap 1961 and M. Alberts 2009", "url": "https://archief.amsterdam/beeldbank/", "licence": "rights holder Stadsarchief Amsterdam; measurement only, images not committed"},
+  {"name": "Stadsarchief Amsterdam Beeldbank, Publieke Werken 1939 (012000003800)", "url": "https://archief.amsterdam/beeldbank/detail/6658173a-1618-aab3-d1cc-2b3b5804fe80", "licence": "Auteursrechtvrij (public domain)"},
+  {"name": "Rijksmonumentenregister 396 and 397", "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/397", "licence": "open data (RCE)"},
+  {"name": "3DBAG", "url": "https://3dbag.nl", "licence": "CC BY 4.0"}
+ ]
+}

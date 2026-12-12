@@ -182,6 +182,22 @@
      "the outer bays' deep white eaves boards stay the simple cornice: eavesOverhang is drawn on cornice/flat fronts only",
      "gable light 1.8 x 1.05 m, sill 0.8 m over the eaves (strip 2024-12-11 x 232-305, rows 225-268: a white-framed paired light under the apex); the gable's raking edges are brick against the tiled cheeks, so crownEdge none drops the kit's white edge"
     ]
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Van Eeghenstraat",
+      "finish": "brick",
+      "openings": "w w w w w w w w w w w w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "recording_2025-07-30_10-47-04_00246",
+       "capturedAt": "2025-07-30",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Van Eeghenstraat side, cut at headings 353 and 295: a raised ground storey of tall white eight-light windows under relieving arches, one per bay, over a granite plinth with barred basement lights; no door on this side; the far end meets a lower wing. Read, not drawn: the plinth and basement grilles, the arches."
+      }
+     }
+    ]
    }
   },
   {

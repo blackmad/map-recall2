@@ -3,7 +3,8 @@
 // (`cam=fps` when the note's world pitch is past the chase cap of 75, the first-person eye). One frame per variant.
 //   PW_PORT=4496 node scripts/feedback/note-pose-shots.mjs <outdir> --notes 92c11038,82a2c4e9 [--variants 'before=;after=x=1']
 //     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]] [--phone]
-// --phone: an iPhone viewport (390×844 at dpr 3, touch) instead of the desktop 1326×761.
+// --phone: an iPhone viewport (390×844 at dpr 3, touch) instead of the desktop 1326×761. --dpr N: the desktop's device
+// pixel ratio (default 1; lane crisp-letters-20261212 judged board lettering at 2).
 // BUNDLES_DIR=<dir> serves that directory's *.bundle.js (an after frame of a source change before the integrator
 // rebuilds the bundles); a variant `tag=@dir|qs` serves bundles from dir for that variant only.
 // A variant `tag=hide:<id>` hides that landmark model, its suppression kept (what draws on its footprint without it, as
@@ -53,7 +54,7 @@ for (const v of variants) for (const key of groups) {
   const [fpsKey, eyeKey] = key.split('|'), fpsGroup = fpsKey === '1';
   const group = poses.filter(p => `${p.fps ? 1 : 0}|${p.eye ?? ''}` === key);
   if (!group.length) continue;
-  const context = await browser.newContext(process.argv.includes('--phone') ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext(process.argv.includes('--phone') ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: { width: 1326, height: 761 }, deviceScaleFactor: Number(opt('dpr', '1')) });
   await context.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
   // Lane bare-walls: a variant `tag=!name=file,...|qs` serves staged GLBs in place of the installed ones (an after frame of a
   // chunk recompile before the integrator installs it), as pose-pick-shots.mjs --model does.
@@ -130,8 +131,9 @@ for (const v of variants) for (const key of groups) {
     const view = await page.evaluate(() => { const c = canalRecallGame.vectorMap.camera; const m = c?.center?.(); return { zoom: c?.zoom?.(), pitch: c?.pitch?.(), bearing: c?.bearing?.(), centre: m && [m.lng, m.lat] }; });
     // The building under the note's anchor, picked as a tap picks it (vectorMap.inspectBuilding, pose-pick-shots.mjs).
     const pick = p.anchor ? await page.evaluate(([ax, ay]) => { const v = canalRecallGame.vectorMap, r = document.querySelector('canvas').getBoundingClientRect(); const h = v.inspectBuilding?.(ax * r.width, ay * r.height, r); return h ? { id: h.id, name: h.name, height: h.height, source: h.source, landmarkId: h.landmarkId, model: h.modelId ?? h.model } : null; }, p.anchor).catch(() => null) : null;
-    // Lane flag-flips-20261211: the frame's cost (shared frame main + overlay pass), for flag A/Bs.
-    const cost = await page.evaluate(() => { const f = canalRecallGame.vectorMap._sharedFrame?.stats; return f ? { calls: f.main.calls + f.overlay.calls, triangles: f.main.triangles + f.overlay.triangles } : null; }).catch(() => null);
+    // Lane flag-flips-20261211: the frame's cost (shared frame main + overlay pass), for flag A/Bs; programs, and resident
+    // GPU MB when the page has `glCounters=1` (lane crisp-letters-20261212).
+    const cost = await page.evaluate(() => { const f = canalRecallGame.vectorMap._sharedFrame?.stats; const vm = canalRecallGame.vectorMap, gl = window.__canalPerf?.gl; return f ? { calls: f.main.calls + f.overlay.calls, triangles: f.main.triangles + f.overlay.triangles, programs: vm.host?.renderer?.info?.programs?.length ?? null, gpuMB: gl?.report?.().resident?.totalMB ?? null, crispMB: window.__canalRecallCrispLetterMB ?? null } : null; }).catch(() => null);
     console.log(file, JSON.stringify(view), JSON.stringify(pick), 'cost', JSON.stringify(cost));
   }
   await context.close();

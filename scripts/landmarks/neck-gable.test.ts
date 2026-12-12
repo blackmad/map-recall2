@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {clawOutline, footScrollFits, gableSilhouette, neckGable, pedimentOutline, signedArea, type NeckGableSpec} from './neck-gable';
+import {clawFlowerCentre, clawOutline, flowerPetals, footScrollFits, gableSilhouette, neckGable, pedimentOutline, signedArea, type NeckGableSpec} from './neck-gable';
 import type {BuildingTools} from './cultural-builders';
 
 // Herengracht 366 as measured on the rectified 2021 panorama (cromhouthuizen-builder.ts)
@@ -76,4 +76,35 @@ test('foot scrolls: kept by default, dropped with footScroll false, and footScro
   assert.equal(footScrollFits({x0: 45.65, x1: 51.95, axis: 48.7, neckHalf: 1.5, shoulderY: 15.2, clawTopY: 16.9, corniceY: 18.3, corniceH: 0.28, corniceHalf: 1.75, apexY: 19.3}), false);
   // a tall narrow claw (Vingboons type, 3 m over 1.2 m) holds it
   assert.equal(footScrollFits({...g, x0: 12.9, clawTopY: 19.6}), true);
+});
+
+test('pierced flowers sit inside their claw and the neck shaft, near the neck, petals clear of each other and the heart; absent draws nothing more', () => {
+  // Bergstraat 5 (rm 396) as read off the 1961 Beeldbank photo: a 4.5 m front, a 2 m neck, the claws 1.6 m tall
+  const s: NeckGableSpec = {x0: 0.03, x1: 4.5, axis: 2.27, neckHalf: 1.0, shoulderY: 10.6, clawTopY: 12.2, corniceY: 12.75, corniceH: 0.22, corniceHalf: 1.2, apexY: 14.0, crown: 'segment', footScroll: false};
+  const inside = (r: [number, number][], p: [number, number]) => {
+    let c = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c;
+    return c;
+  };
+  for (const side of [-1, 1] as const) {
+    const c = clawFlowerCentre(s, side, 0.22);
+    assert.ok(c, 'fits');
+    const claw = clawOutline(s, side, 32);
+    const shaft = (q: [number, number]) => Math.abs(q[0] - s.axis) <= s.neckHalf + 1e-9 && q[1] >= s.shoulderY && q[1] <= s.corniceY;
+    for (let k = 0; k < 16; k++) {
+      const a = (2 * Math.PI * k) / 16, q: [number, number] = [c[0] + 0.22 * Math.cos(a), c[1] + 0.22 * Math.sin(a)];
+      assert.ok(inside(claw, q) || shaft(q), `circle point ${k} outside the claw and the neck shaft`);
+    }
+    assert.ok(Math.abs(c[0] - (s.axis + side * s.neckHalf)) < 0.5, 'near the neck');
+  }
+  assert.equal(clawFlowerCentre(s, -1, 0.7), null, 'too big for the claw');
+  const p = flowerPetals(0.22);
+  for (let i = 0; i < p.length; i++) {
+    const q = p[(i + 1) % p.length];
+    assert.ok(Math.hypot(p[i][0] - q[0], p[i][1] - q[1]) > p[i][2] + q[2], 'petals clear of each other');
+    assert.ok(Math.hypot(p[i][0], p[i][1]) > p[i][2] + 0.22 * 0.3, 'petals clear of the heart');
+  }
+  const frame = {origin: [0, 0] as [number, number], tangent: [1, 0] as [number, number], n: [0, 1] as [number, number]};
+  const count = (o: Parameters<typeof neckGable>[3]) => { let n = 0; neckGable({add: () => { n++; }} as unknown as BuildingTools, frame, s, o); return n; };
+  assert.equal(count({flower: {r: 0.22, hole: 'dark'}}) - count({}), 2 * 7, 'six petals and a heart a claw');
 });

@@ -56,6 +56,9 @@ const W05_WINS: Win[] = [
   w(3.0, 1.55, [1.45, 2.1], WIDE), w(5.15, 1.7, G), w(7.3, 0.65, [1.6, 3.1]), w(9.5, 1.8, G), w(11.65, 0.7, [1.6, 3.1]), w(13.75, 1.6, G), w(15.9, 0.7, [1.6, 3.1]),
 ];
 const W05: Front = {
+  // bandCut false: the glass halls through the plinth stand on 1.3-2.3 m corner pieces and fail the openings gate when cut;
+  // they wait for a photo check (lane model-fixes-20261212)
+  bandCut: false,
   tag: 'w05-70', a: [16.07, -19.57], b: [9.19, -38.31], n: [0.9387, -0.3446],
   segs: [{s: [0, 19.97], bands: PLINTH, wins: W05_WINS}],
   extra: (b, F) => { hoods(W05_WINS)(b, F); tiles([[6.45, 2.6], [15.1, 2.6]])(b, F); },
@@ -68,6 +71,9 @@ const W08_WINS: Win[] = [
   w(2.06, 1.6, [1.45, 2.0], WIDE), {s: 4.27, w: 1.65, y: [0.1, 3.1], o: DOOR}, w(6.9, 1.75, [1.0, 3.1]), w(9.05, 1.7, [1.0, 3.1]), w(11.1, 0.6, [1.0, 2.0]), w(13.3, 0.65, [1.85, 3.1]),
 ];
 const W08: Front = {
+  // bandCut false: the glass halls through the plinth stand on 1.3-2.3 m corner pieces and fail the openings gate when cut;
+  // they wait for a photo check (lane model-fixes-20261212)
+  bandCut: false,
   tag: 'w08-70', a: [22.15, -3.06], b: [16.54, -18.34], n: [0.9387, -0.3447],
   segs: [{s: [0, 16.28], bands: PLINTH, wins: W08_WINS}],
   extra: (b, F) => { hoods(W08_WINS)(b, F); tiles([[0.95, 8.15], [3.15, 2.9], [7.95, 5.55]])(b, F); },

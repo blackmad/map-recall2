@@ -837,6 +837,7 @@ export {
   pointInGeocodeViewbox,
   resolveGpsOrigin,
 } from './gpsOrigin.ts';
+export { FREE_RIDE_START_ROTATION, freeRideGpsStart, nextFreeRideStart } from './freeRideStart.ts';
 
 // Today's ride (dailyRide.ts): the surprise picker's draws seeded by the date,
 // so the ride can launch the pair the landing page names (`?ride=daily`).

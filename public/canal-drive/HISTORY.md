@@ -1,5 +1,190 @@
 # Canal Recall — what is built
 
+## Round 50 (2026-12-12): shop glass and fronts, doors through plinth lines, health practices, depth round 4
+
+- **Depth round 4** (entry below): glass with a view on by default, party seams 321 → 15 on the Dam tiles, H'ART and
+  Amsterdam Museum rebuilt, return ground storeys (third export of the 54 return faces, refused none). The in-game frame
+  at `return-grid-evertsen-91-135` shows the Hudsonhof return's ground storey as a white band with no window or door,
+  where the panorama has a large window, two small ones and a green door: the openings drop between the soup and the
+  installed GLB. Kept (a blank white band is closer than brown brick), but no note or picture claims it; the depth
+  session traces it for round 51 on a browser frame, not Node renders.
+- **Model doors (lane model-fixes, dfbe2662a6).** `hand-block-kit.ts` `cut()` dropped every measured opening that
+  crossed a wall-band line, leaving only the stone surround (David: "door looks wrong", "no door on this last house").
+  Now cut through each face crossed (`facesCrossed`); `Front.bandCut: false` opts out (brede-school-kinkerbuurt,
+  driekoningenstraat-1-17 on gate failures, Leliman Tugela on judgement). 17 GLBs: Prinsengracht 318-332 (its own 1.5 m
+  `concrete` bands and 1.5 m stoop boxes became white souterrains and `stoopFront` flights), Nieuwe Spiegelstraat 6,
+  Westermarkt 1 and 17, and 14 restored by the kit fix alone. Survey: 31 builders with a grey first band over 0.8 m,
+  23 with solid stoop blocks (lane stoops-bases running, photo by photo), 100 doorless numbered-address segments
+  (`HAND_BLOCK_DOORLESS_LOG=1`).
+- **Shop glass (e929a6a0e4)**: rooms kept inside the building, no grey panels or black panes; `roomGlass` held off
+  (its streaks read as opaque white bars at the Amstelstraat). **Chain fronts and specs (fbc66a1dab)**: one front per
+  supermarket, spec fronts held to their own unit and ground storey, chain units on shared pands, corner runs. **Facade
+  fits (4c38a95a27)**: pilasters stop at the board, run ends, shutters clear of doors.
+- **Shop sources (43e3c0beea)**: ATP chains need a BAG shop unit, ATP refreshed 12-05, 25 FSQ health practices
+  (TTH drawn at Bilderdijkstraat 44-H; David asked about Van Oldenbarneveldtstraat 48-A, open). Templates published,
+  trades and refine restaged, spec fit regenerated.
+- **Painted fronts (1aba100f75)** merged behind its flag; the city-wide read continues. **Retirements**: dead review
+  scripts (2a739698ca) and the city-expansion readers (306b58f795).
+- **Gate**: first run 1,120/4 (frontages needed a re-bake after the template publish, buurt pages stale,
+  `partySeams.test.ts` unwired); fixed in 028f158c18.
+
+## Retired: scripts that read the deleted city-expansion data (2026-12-12)
+
+- **Why.** David, 2026-12-12, third step after the two retirements below. `public/data/city-expansion` was deleted with the Da Costa study on 2026-10-01 (HISTORY, "Da Costa study retired; city-expansion removed"), and the preview packet with the workbench today. Scripts that only read them could no longer run.
+- **Removed (13 files).** `check-contextual-floors.ts` (the preview packet), `check-city-appearance-roofs.ts`, `check-district-evaluation-gallery.mjs`, `fidelity/build-repair-report.mjs`, three `scripts/facade-eval` scripts (wall-colour sample and measurement, OCR crops), and the four red `scripts/review` tests that read city-expansion from the checkout, with `freeze-facade-regressions.mjs` and `prepare-supplemental-geometry.ts`, which only those tests used. npm scripts dropped: `test:city-appearance-roofs` (also out of `test:city-appearance`), `test:district-gallery`, `test:facade-regression-freeze`, `report:facade-repair`; `test:facade-thousand` loses two files.
+- **Kept, on purpose.** The district pipeline (`scripts/city-appearance/run-district-pipeline.ts`) writes city-expansion itself, so its stages that read it (`build-district-evaluation-report.ts`, `publish-district-evaluation.mjs`, `publish-area-geometry-demo.ts`) still work in a full run; `build-district-evaluation-report.test.ts` passes in the gate. The pipeline has had no commits since September; retiring it is a separate decision (TODO).
+- **Gate.** 1,116 passed, 0 failed in 2.8 minutes on main `6d81f6c7c4` plus the second retirement and this change; `test:check-canal` 70/70.
+
+## Retired: the rest of the facade repair preview's scripts (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the workbench and the preview page went (entry below): retire the other `scripts/review` scripts that read the preview packet, `public/data/facade-repair-preview/cases.json`. The packet is no longer in the checkout, so none of them can run.
+- **Removed (49 code files).** Scripts that read the packet (the case-N candidate builders and stagers, the twelve `check-reviewed-*` checks and their aggregator `check-reviewed-cases.ts`, the `refresh-reviewed-*` siblings' inputs, `capture-facade-preview.mjs`, `report-case-framing.ts`, the thousand-building extraction and stager), their tests, the modules only they used (among them `src/canalRecall/facade/floorRowCorrections.ts` and `openingFrameCorrections.ts`), and `roof-plane-browser.test.ts`, which served the retired page. npm scripts dropped: `test:workbench-roofs`, `test:source-geometry-review`, `test:roof-plane-experiment`, `report:case-framing`; three others lost a dead file.
+- **Board.** Steps 0–3 and 5 of the September case-repair plan under item 10 are retired with it; steps 4 and 6–8 (crop tops, panorama boresight, the coordinator, profiling) use tools that remain and stay.
+- **Kept.** The correction and readiness JSON files and the notes beside the scripts (`src/canalRecall/facade/correctionsRegistry.ts` still loads the corrections; the first gate run caught that), anything still imported by code that stays, `district-notes.ts` (it serves the district evaluation notes), and readers of the packet outside `scripts/review` (`check-contextual-floors.ts`, `check-city-appearance-roofs.ts`, three `scripts/facade-eval` scripts, the district evaluation publishers, `cityAppearanceViewer.ts`). Four red `scripts/review` tests remain; they read `public/data/city-expansion`, which is also gone (TODO).
+- **Gate.** 1,116 passed, 0 failed in 3.7 minutes on main `8e8d901ac7` plus this change; `test:check-canal` 70/70; lint green.
+
+## Depth and row colour, round 4 (2026-12-12): glass on, seams closed, side walls with ground floors (#408)
+
+- **Glass with a view on by default** (owner approved 2026-12-12 after the per-house rework). The per-window dice made
+  a patchwork (owner: "why do the windows look like a patchwork?", "blue on one level and brown on another"). Now each
+  house (facade uv origin quantised to 2 m) picks one look; one window in five departs; the row opposite reflects as
+  neutral grey `#85868a`; panes wider than 1.8 m always reflect; c19 sashes lean to net curtains. Measured shares kept:
+  covered 0.34, dark 0.13, reflect 0.53 over 584k windows. Blind reads: pass 1 picked at 3 of 4, pass 2 at 4 of 4
+  against the old glass. Ride check (David's recorded ride, `--real`, two alternating off/on pairs): hitches/min
+  488 -> 497 and 444 -> 456, frames over 33 ms 295 -> 312 and 261 -> 271, p99 42.6 -> 43.0 and 40.4 -> 40.8 ms; same
+  sign in both pairs, about 2-3 %; no notch or pixel-ratio steps. `?glassView=0` restores the flat glass;
+  `?glassCoherent=0` the per-window glass.
+- **Party seams** (notes 12d40e24, 65294b6d). The mesher hid a front edge under 0.1 m as a party wall because its
+  decimetre key matched its own reverse, and a sub-decimetre spike's two sides hid each other. Now the hiding edge
+  must run back along it (cos <= -0.98). Open seams on tiles 8414/5384 + 8413/5384: 321 -> 15.
+  `check-wall-mesh-defects` section 6 holds the ceilings (8 and 7) and the four notes' pands at zero. No world
+  recompile needed; shells match after the next `--shell` bake.
+- **The two Dam notes** (b9fa4591, 7c214fe8) are landmark walls (Industrieele Groote Club's Rokin side, Nieuwe Kerk),
+  handed to the landmark owner.
+- **H'ART (note 1038017a) and the Burgerweeshuis** (`amsterdam-museum`): window panels were stacked wrong (surround
+  4 cm off the brick, glass box 15 cm proud, bars 9 cm off the glass). Now the surround is set in, the glass is 2 cm
+  proud and the 3 cm bars rest on the glass; same triangles; glb-openings pokes 3 -> 0.
+- **Returns get a ground storey.** A return without a wrapping shop takes its front's residential ground floor
+  (finish, window rhythm, door share; at most one door unless the front has more than one per 6 m). A new stated
+  field `returns[].ground` (from panorama reads, with receipts) wins; 11 returns are stated on 10 faces (Hudsonhof:
+  white render, transom row, cream band, brick plinth, green doors). Frame colour: the faces' `palette.frame` was a
+  photo reading of white at the photo's exposure (evertsen `#acab93` equals its white point), so it read as
+  khaki/cream; now pale greys draw sunlit white and named swatches draw as named. Counts over 86 returns: 47 shop
+  (unchanged), 11 stated, 19 copied, 9 plain. Blind read (Hudsonhof, Zaanhof, Marnix): the new frames picked at 3 of
+  3, high confidence. Still off: the Hudsonhof front's measured brick reads olive (`#473a28`) where the photo is
+  red-brown; storey heights leave about 1.5 m of brick above the band (photo about 1 m). Needs the 54-face re-export
+  (in the round-50 build).
+- **Flags built and off.** `?stoneAccents=1`: cream/sandstone extras and the painted cells' stucco/stone inks go to
+  measured neutral white `#e8e7e3` / grey `#c2c2bd`. Panoramas: 11 of 15 streets have white or light-grey accents,
+  2 buff brick, 1 grey stone; 49 % of generic buildings drew warm accents. The rows-rule dice fix (no dice extras on
+  described houses) is on a lane branch, not merged: 4,003 of 4,015 described houses would lose parts; the blind read
+  split (2 for, 1 against at low confidence, 1 undecided); it waits for the owner.
+- **Harness.** Crisp spots added for poses that lacked them; the old `return-grid-evertsen-91-135` rider stood inside
+  pand 070651 and was re-pinned on Hudsonhof.
+
+## Round 49 (2026-12-12): side shops limited, cut shop cells glazed, sharp lettering on desktop, monuments, depth round 3
+
+- **Side shop evidence limited** (lane shopfront-feedback, 6e06d84aa1; note "Hudsonhof drawn as a Dirk"). `kitRetail.ts`
+  `sideShopEvidence` let an OSM shop anywhere nearer a side than the front, or any BAG shop unit on another street, dress
+  a block face's whole side as glass. Now an OSM shop counts within 6 m of the side; BAG units only on a side that meets
+  the front within 8 m and, when the side's street is known, addressed on it; a BAG-dressed side draws 9 m from the
+  corner. Panorama-read sides keep the old rule. 18 sides on 12 pands, side glass 689 m → 493 m; 10 kitRetail
+  variants reinstalled. The Hudsonhof return is now plain brick where the photo has white render (second export).
+- **Cut shop cells get panes and rooms** (a3a2865e59, note ccd27292 "why flat?" at Club 204, Overtoom):
+  `cellGlassSpans` returned only panes wholly inside a quad, so a cell cut by a store front kept painted shelves.
+  2,395 cut cells on 1,472 stores (about 6.1 km of glass) now glaze. `?cellCutPanes=0` restores. Club 204's own bays
+  still paint (wall set back 0.32 m, over `ROOM_STEP_MAX_M` 0.3).
+- **Sharp shop lettering on desktop** (lane crisp-letters, b21373034e; David's "why still blurry text for swapfiets?").
+  `CRISP_LETTERS_DESKTOP_DEFAULT` = 1; touch stays 0. Cost at aerial-marineterrein-user +1 program, +11 MB; David
+  raised that pose's desktop ceilings to 34 programs / 492 MB (`raisedBy` in frame-budget.json). Level 2 (+37 MB) only
+  helps chain logos and stays off. The floating Swapfiets label was already gone (d4381c1aed); the round-46 picture
+  that still showed it was replaced.
+- **Depth round 3** (integrate/depth-20261211 @ 78020bdda2, HISTORY entry below): wallSurface, flatRoofs, annexes,
+  narrowFacetWindows on, runBuff off, runDesign=houses; the 54 return faces re-exported a second time with the front's
+  window size (all 54 installed, 21 force-installed as before). World recompiled.
+- **Monuments:** Bergstraat 5 and 11 (2ed8a51164), the first model from Stadsarchief Beeldbank photographs (no panorama
+  reaches the lane; neck-gable `flower` option added, the 38 other users byte-identical); Binnen Bantammerstraat 3-27
+  and Geldersekade 75-83 (d63551bde8; the Waalsteeg houses of row 5 have no photo).
+- **Gate:** PR #411 (45 never-run test files wired), the five review tools retired (8435544ad0),
+  `narrowFacetWindows.test.ts` wired. wallSurface on by default broke two canvas stubs: `paintSurface` now falls back
+  when a canvas gives no image data. Gate 1,114 passed, 0 failed.
+
+## Retired: the reconstruction workbench, the facade repair preview and their review tools (2026-12-12)
+
+- **Why.** David, 2026-12-12: retire five review tools whose tests the gate never ran (case-24 source comparison, facade repair preview, facade history evidence, reconstruction run, review state). They were the September facade-reconstruction loop. Nothing but mechanical renames touched them after mid-October, the data they read (`public/data/facade-repair-preview`, `public/data/city-expansion`, `review-data/reconstruction`) is no longer in the checkout, and the game loads none of their code.
+- **Removed (41 files).** The two pages (`reconstruction-workbench.html`, `facade-repair-preview.html`) with their bundles and entry modules, the generated `case24-building-source-comparison.html`, the server routes `/api/reconstruction` and `/api/facade-repair/notes`, the tools behind `review:reconstruction`, `review:snapshot`, `report:reconstruction-status`, `review:case24-mesh` and `prepare:facade-temporal`, the packet-revision publishers (`refresh-reviewed-*.ts`, `publish-preview-revision.ts`), the modules only these used, 11 tests, and 13 npm scripts. Links to the pages from the loop and status dashboards are gone.
+- **Kept.** Everything still imported by something that stays. That includes the facade extraction pipeline (`scripts/city-appearance/fidelity`) and the city appearance viewer, so the six tests of `test:facade-repair-pipeline` stay, listed as unrun. About 40 other `scripts/review` scripts still read the missing preview packet; they are dead too, but were not part of this decision (TODO).
+- **Gate.** 1,065 passed, 0 failed in 10.1 minutes on main `16478c21f4` plus this change; `test:check-canal` 70/70; `server.ts` loads. The first run caught one more user: `scripts/panoramas/allow-list.json` named `prepare-temporal-evidence.ts`, and the picker check fails on a stale entry; it is removed.
+
+## The gate runs 45 test files it never ran (2026-12-12)
+
+- **Why.** The unrun-test check (entry below) listed 266 test files that no step of `check:canal` ran. Most pass and were simply never wired in, and an unrun test rots: one of these went red between its baseline run and this change.
+- **What went in.** 21 npm scripts, added to `REST_CHECKS` in `scripts/check-canal/steps.ts`: 45 test files and two check commands (`check-poi-notability.ts`, `check-tours.ts`). Together they are 44 s of work when all of them run, 28 s of it `game/destinationPool.test.ts`; the cache skips them while what they read is unchanged. The list drops to 221.
+- **What running them through the gate caught.** 25 scripts looked ready, because every test file in them had passed when run alone at the baseline. Four came back out, each with its reason on its line in `scripts/check-canal/unrun-tests.txt`:
+  - `test:street-rendering-core` (11 files): `surveyedEnvelopeTransport.test.ts` passed at `78be2d5aad` and is red now. It evaluates `pyramidal-roofs-source.js` with the imports stripped and three names stubbed; since `0856b4a276` the source also imports `capsMergeOn`.
+  - `test:city-startup` (9 files, all passing): the script also runs `scripts/check-building-look-transition.ts`, which fails with "THREE.DataTexture is not a constructor" (`look/windowTable.ts`, against the check's stub of three.js).
+  - `test:facade-extraction`: its runner loads a live provider key from `.cache/facade-rebuild/openrouter-private.env`, and two cases start it with no stub fetch. No request is made today (the test passes with every fetch refused and none attempted), but a gate step should not hold a live key.
+  - `test:expansion-inventory` (3 files): two tests leave a folder in the shared `.cache` on every run (44 were there), and one pins a hash of a cache folder that is not in the checkout.
+- **Also out, as before.** Five scripts that hold a `scripts/review` test (11 files) wait on whether those tools are retired; 16 scripts hold a red or untried test; 155 files are named by no npm script.
+- **Gate.** 1,112 passed, 0 failed in 2.6 minutes on main `16478c21f4` plus this change; `test:check-canal` 70/70. The new steps ran green once in an earlier run of the same gate and were skipped as unchanged in this one.
+## Free Ride starts at the rider or a rotating landmark; feedback saves fire and forget (2026-12-12)
+
+- **Free Ride start** (`src/canalRecall/game/freeRideStart.ts`, wired in `game-route.js` `_freeRideStart`). The user asked for GPS first and otherwise a rotation. GPS is read only when the permission is already `granted` (`_tourHere`, no prompt) and the fix lies inside the city's geocode viewbox. Otherwise the start is the next of `FREE_RIDE_START_ROTATION` (central, westerkerk, rijksmuseum, rembrandt, maritime, mint), with the position kept in `canalRecall.freeRideStart.v1`. A re-roll after an unreachable start skips GPS and advances the rotation. Before this, the start was the fame-weighted `pickSurpriseStart` draw, which often repeated the same famous square.
+- **Cmd/Ctrl-K jump to a place** (`src/canalRecall/game/placeSearch.ts` ranking, `placeJump.ts` palette, installed from `presentationRuntime.ts`; `game-route.js` `_jumpToPlace`). It searches `routePois` (landmarks), `_clickPoiInfo.rows` (about 11k named businesses, deferred, so they join the index once loaded) and the neighbourhood, quarter and suburb polygons of `boundaries.json` (centroid of the largest outer ring). Matching ignores accents and apostrophes. Ranking is exact, then prefix, then word prefix, then a substring of three or more characters (Dutch compounds: "kerk" finds Westerkerk), then kind (area, landmark, business), then shorter name. A business row with a landmark's name folds into the landmark. Picking a place switches the pattern to Free Ride and starts there through `_freeRideStartOverride`. Streets and canals are deliberately not searchable, so the palette cannot answer a quiz ride. The game freezes while the palette is open (`_placeJumpOpen`, as with `_feedbackOpen`).
+- **Feedback fire and forget** (`src/canalRecall/feedback/browser.ts`). Save closes the dialog at once and the upload runs in the background. The note's fields, screenshot promise and draft key are captured at click time, so reopening the dialog cannot change a pending note. The local draft is removed only after the save lands. A failure shows a `.cf-toast` notice and keeps the draft for the next open. `tests/e2e/feedback.spec.ts` covers the failure path.
+
+## Landmark audits remember each model, and the gate counts the tests it never runs (2026-12-12)
+
+- **Why.** Replaying 400 of main's commits through the gate's cache (`npm run gate:report -- --replay=400`) put three landmark audits at 39 % of the work real commits make the gate repeat. `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` test every placed model again whenever one landmark is added, which is 110–119 of 400 commits.
+- **Per-item memory** (`scripts/gate/derived.ts`).
+  - `Derived.through(inputs, compute)` remembers a result by the values it was computed from and by the code that computes it: the text of named files, the runtime import closure of named modules (type-only imports erased), the package lock and Node's major version.
+  - One append-only file per audit and code version under `.cache/gate/derived`, shared by every worktree. The gate prunes files nobody asked in 7 days, once a day.
+  - `GATE_DERIVED=off` computes everything; `verify` computes and fails on a remembered result that differs. The gate sets them from its own cache mode (`--no-cache`, `--cache=verify`), and CI is off. The traced unit cache leaves the directory out of a unit's inputs.
+  - `scripts/lib/landmarkAuditMemory.test.ts` fails when the remembered code imports a module that is neither in the code key nor named as data whose values go into every key. It also keeps model lists out of the code key: there they would forget every verdict on every merge.
+- **What a model's key holds.** Its spec, its footprints file and GLB by content, the tile polygons of the buildings it suppresses, and the buildings whose box touches its bounds, each with its height, rings and who else claims it. Abutters grow the bounds by the 4 m search margin and add the facts snapshot.
+  - The audits hand every building of the surrounding tiles (4,000–16,000) to their tests. Hashing all of those per model was gigabytes of JSON. A building clear of the bounds cannot change a verdict (`overlapFraction` returns 0 when the boxes are apart; the longest wall probe is 1.1 m), and tests on the real functions pin that.
+  - The tile lookups are order dependent: a building split over tiles gathers its rings as windows are read. The memory keeps the visit order and keys on the values as seen.
+- **Found on the way; these are cheaper on CI too.**
+  - `check:osm-under-models` built a set of every claimed id but the model's own, afresh for each of 14,883 models: 42 % of its time. It asks the map now.
+  - `buildingsIn` rebuilt a window's building list on every call and `indexAround` re-set every id of it: 80 % of what was left once verdicts were remembered. `scripts/lib/tileIndex.ts` builds a window once, sets only the ids on a tile edge, and finds the buildings near a model in a grid. Behaviour is that of the code it replaces, quirks included; its test runs both on random call sequences over 150 small cities and fails on each of five broken versions tried.
+- **Measured.** CPU seconds at load 50–80, where wall time was 3–7 times these:
+
+  | Audit | Untouched | Memory off (CI) | Nothing remembered | All remembered |
+  |---|---|---|---|---|
+  | `check:landmark-abutters`, 831 landmarks | 138 | 132 | 139 | 4.5 |
+  | `check:osm-under-models`, 14,883 models | 102 | 33 | 36 | 7.2 |
+
+  - **On a quiet machine, on round 46's data** (load 6–9; 841 landmarks, 14,892 models; wall seconds). Round 46 landed ten landmarks while this lane was open, so the first run after taking it is the real case:
+
+    | Audit | Main's script | First run after round 46 | Nothing changed | Memory off (CI) |
+    |---|---|---|---|---|
+    | `check:landmark-abutters` | 78.5 | 4.7 (15 models computed) | 3.4 | 75.7 |
+    | `check:osm-under-models` | 43.1 | 4.7 (28 models computed) | 3.8 | 14.2 |
+
+  - **On round 47's data** (844 landmarks, 14,895 models), which landed next: `check:landmark-abutters` 76.0 s with main's script, 2.3 s here; `check:osm-under-models` 45.2 s and 3.3 s. Each computed 3 models. The memory carried over the merge, because the round touched none of the code the keys name.
+  - **On round 48's data** (846 landmarks, 14,897 models): 74.3 s and 3.6 s (3 computed); 50.2 s and 7.6 s (61 computed).
+  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report. The same held against main's scripts on the data of rounds 46, 47 and 48, including a fresh run in verify mode each time.
+  - **Probes on the real city.** Each was run from memory, then fresh in verify mode, which agreed on every model each time. With one to three landmarks changed an audit took 5–7 CPU seconds.
+    - A suppressed id dropped from van-gogh-museum, stedelijk-museum's footprint moved 1.4 m, westerkerk's footprints file rewritten: each audit computed 3 models and remembered the rest. Under-models reported the uncovered building (97 % inside).
+    - A pending abutter folded into oude-kerk: 1 model computed. The candidate left the abutter list (1,881 to 1,879), and under-models reported a building that now lies inside the grown footprint.
+    - A building taken from baanders-roosevelt-midden that lies within baanders-roosevelt-oost's reach: each audit computed 2 models, the owner and the neighbour. The freed building became an abutter candidate (1,881 to 1,882).
+- **Through the gate.** Run by `check:canal`, each audit is remembered as a unit and skipped while nothing it read changed. With one landmark changed, `--explain` names `manualCatalogue.json`, and the abutters unit ran in 4 s at load 60, where it took 10–15 minutes before.
+  - The first runs through the runner found the unit cache refusing both audits, which would have made them run in every gate. Two causes, both fixed:
+    - TypeScript, loaded for the code key, asks for its own file under a case-swapped path (`/uSERS/…/NODE_MODULES/…`); `locate` now knows a package path in any letter case.
+    - `prune` read file times inside `derived.ts`, and a unit that loads such code is never cached. It moved to `scripts/gate/derivedPrune.ts`, which only the runner loads; a test keeps both patterns out of the modules the audits load.
+- **Full gate on the lane merged with round 46.** 1,044 passed, 0 failed, cold, in 14.2 minutes on a quiet machine (load 6 rising to 30 under the gate itself; the same cold run took 57–76 minutes at load 60–100 on 12-11). The run also warmed the shared cache for this tree: `--plan` afterwards has 43 of 1,016 units to run, about 2 minutes.
+  - **And merged with round 47** (`6137e72717`): 1,061 passed, 0 failed in 9.8 minutes. 720 of 1,033 units were unchanged since the run above; 268 ran and are remembered, 40 cannot be cached.
+  - **And with round 48** (`6a2f715a57`): 1,065 passed, 0 failed in 6.6 minutes; 706 of 1,037 units unchanged, 286 ran and are remembered.
+  - `scripts/gate/results.ts` is part of every unit's result id and this lane edits it, so results stored by main's gates do not serve this tree. These runs stored them for the tree main gets if the lane lands on `6a2f715a57`.
+- **Not done: `audit:landmark-filler`.** Half its time decodes 1,384 models into 9.8 M occupied cells; the other half scans 350,902 tile features against all of them. Remembering per-model occupancy means storing those cells per code version for about 2×. It stays on the board.
+- **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
+  - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.
+  - A test file must now be run by a gate step or be named in `scripts/check-canal/unrun-tests.txt`. A line there whose test is now run, or gone, fails too, so the list only shrinks. The check runs inside `test:check-canal` in about 2 s.
+  - Round 46 landed while this lane was open and brought 13 more test files that no step runs, which is the case in point. They are listed too (272 in all), and all 13 pass.
+  - Round 47 landed next, and the check reported both directions on the merge: 9 listed tests were now run by gate steps (pruned; two of the red ones among them, `contemporaryFamily` and `contemporaryFamilyOn`), and 2 new files were run by no step (`centrumLook/centrumLook.test.ts`, `wallShadeGrid.test.ts`; both pass; listed). 265 in all: 233 pass, 20 red, 12 not tried.
+  - Round 48 brought one more (`curvedFacets.test.ts`; passes; listed): 266.
+  - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
+- **Closed from the 2026-12-11 entry, "Lint, the gate and the machine stop repeating work".** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
 ## Depth and row colour, round 3 (2026-12-12): six owner-approved defaults, windowed returns; glass reworked (#408)
 
 - **Why.** David answered the decision page (`_pruned-sheets/depth-20261211/round11-david/index.html`) on

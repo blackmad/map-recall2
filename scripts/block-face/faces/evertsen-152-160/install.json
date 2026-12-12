@@ -3,15 +3,15 @@
  "face": "evertsen-152-160",
  "chunks": [
   {
-   "seq": 209,
+   "seq": 182,
    "entry": {
     "id": "chunk-face-evertsen-152-160",
     "category": "street-survey",
     "name": "face-evertsen-152-160",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-152-160.glb?asset=1d2ddf4b7bd72415",
-    "sha256": "1d2ddf4b7bd72415b9236d72277bf615977cf4786ff4a30e6dab5203df0b2583",
-    "bytes": 197232,
-    "triangles": 7020,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-152-160.glb?asset=3f171f0c22059c1f",
+    "sha256": "3f171f0c22059c1f0db983f41739b017807f4ff1d82b5c21d9f41e0d36aba452",
+    "bytes": 197512,
+    "triangles": 7024,
     "primitives": 31,
     "instance": {
      "anchor": [
@@ -546,7 +546,7 @@
         0.499
        ]
       },
-      "triangles": 1398,
+      "triangles": 1402,
       "ranges": [
        {
         "primitive": 0,
@@ -576,7 +576,7 @@
        {
         "primitive": 23,
         "firstTriangle": 1872,
-        "triangleCount": 800
+        "triangleCount": 802
        },
        {
         "primitive": 24,
@@ -586,7 +586,7 @@
        {
         "primitive": 26,
         "firstTriangle": 24,
-        "triangleCount": 104
+        "triangleCount": 106
        },
        {
         "primitive": 28,
@@ -607,17 +607,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-152-160.kr.glb?asset=2f92d8bb4b61c8f5",
-     "sha256": "2f92d8bb4b61c8f546277478f9de706ae44fd1944b556e4faf7a9e90724e61e5",
-     "bytes": 202912,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-152-160.kr.glb?asset=5df7f2e41bda6daa",
+     "sha256": "5df7f2e41bda6daaab5b700381a25e394f13c6fd01d9d7845ab7f96452e1a895",
+     "bytes": 203068,
      "triangles": 7168,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "1d2ddf4b7bd72415",
+     "sourceHash": "3f171f0c22059c1f",
      "buildVersion": 4,
-     "bytes": 37096,
-     "triangles": 1090
+     "bytes": 37276,
+     "triangles": 1094
     }
    }
   }

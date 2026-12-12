@@ -1,0 +1,768 @@
+{
+ "bar": 0.66,
+ "note": "Hand labels by the lane from blind crop sheets (no readings shown, order shuffled). Tuning set: the gates (DARK_RATIO, CREAM_B, PALE_MIN_Q97) were chosen on it. Held-out set: labelled after the gates were fixed.",
+ "tuning": {
+  "sweep": [
+   {
+    "bar": 0,
+    "labelled": 59,
+    "readOverBar": 55,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1,
+    "tn": 26,
+    "precisionPainted": 0.964,
+    "recallPaintedOfRead": 0.964,
+    "recallPaintedOfLabelled": 0.931,
+    "precisionBrick": 0.963,
+    "familyAgreement": 0.852,
+    "familyN": 27,
+    "gameFamilyAgreement": 1,
+    "gameFamilyN": 25,
+    "unnamedPainted": 2
+   },
+   {
+    "bar": 0.33,
+    "labelled": 59,
+    "readOverBar": 55,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1,
+    "tn": 26,
+    "precisionPainted": 0.964,
+    "recallPaintedOfRead": 0.964,
+    "recallPaintedOfLabelled": 0.931,
+    "precisionBrick": 0.963,
+    "familyAgreement": 0.852,
+    "familyN": 27,
+    "gameFamilyAgreement": 1,
+    "gameFamilyN": 25,
+    "unnamedPainted": 2
+   },
+   {
+    "bar": 0.5,
+    "labelled": 59,
+    "readOverBar": 55,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1,
+    "tn": 26,
+    "precisionPainted": 0.964,
+    "recallPaintedOfRead": 0.964,
+    "recallPaintedOfLabelled": 0.931,
+    "precisionBrick": 0.963,
+    "familyAgreement": 0.852,
+    "familyN": 27,
+    "gameFamilyAgreement": 1,
+    "gameFamilyN": 25,
+    "unnamedPainted": 2
+   },
+   {
+    "bar": 0.66,
+    "labelled": 59,
+    "readOverBar": 51,
+    "tp": 26,
+    "fp": 1,
+    "fn": 1,
+    "tn": 23,
+    "precisionPainted": 0.963,
+    "recallPaintedOfRead": 0.963,
+    "recallPaintedOfLabelled": 0.897,
+    "precisionBrick": 0.958,
+    "familyAgreement": 0.846,
+    "familyN": 26,
+    "gameFamilyAgreement": 1,
+    "gameFamilyN": 24,
+    "unnamedPainted": 2
+   },
+   {
+    "bar": 0.75,
+    "labelled": 59,
+    "readOverBar": 38,
+    "tp": 19,
+    "fp": 1,
+    "fn": 0,
+    "tn": 18,
+    "precisionPainted": 0.95,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 0.655,
+    "precisionBrick": 1,
+    "familyAgreement": 0.895,
+    "familyN": 19,
+    "gameFamilyAgreement": 1,
+    "gameFamilyN": 18,
+    "unnamedPainted": 1
+   },
+   {
+    "bar": 1,
+    "labelled": 59,
+    "readOverBar": 34,
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "tn": 18,
+    "precisionPainted": 1,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 0.552,
+    "precisionBrick": 1,
+    "familyAgreement": 0.875,
+    "familyN": 16,
+    "gameFamilyAgreement": 1,
+    "gameFamilyN": 15,
+    "unnamedPainted": 1
+   }
+  ],
+  "labels": {
+   "0363100012172626": {
+    "finish": "brick",
+    "sheet": "#61"
+   },
+   "0363100012172624": {
+    "finish": "painted",
+    "sheet": "#22",
+    "family": "black"
+   },
+   "0363100012172623": {
+    "finish": "painted",
+    "sheet": "#5",
+    "family": "black"
+   },
+   "0363100012172103": {
+    "finish": "brick",
+    "sheet": "#59"
+   },
+   "0363100012172102": {
+    "finish": "brick",
+    "sheet": "#42"
+   },
+   "0363100012172631": {
+    "finish": "brick",
+    "sheet": "#50"
+   },
+   "0363100012172630": {
+    "finish": "brick",
+    "sheet": "#36"
+   },
+   "0363100012172632": {
+    "finish": "brick",
+    "sheet": "#51"
+   },
+   "0363100012171517": {
+    "finish": "unclear",
+    "sheet": "#3"
+   },
+   "0363100012171510": {
+    "finish": "brick",
+    "sheet": "#7"
+   },
+   "0363100012177367": {
+    "finish": "brick",
+    "sheet": "#9"
+   },
+   "0363100012177292": {
+    "finish": "painted",
+    "sheet": "#54",
+    "family": "black"
+   },
+   "0363100012177293": {
+    "finish": "painted",
+    "sheet": "#43",
+    "family": "black"
+   },
+   "0363100012177294": {
+    "finish": "painted",
+    "sheet": "#44",
+    "family": "black"
+   },
+   "0363100012177295": {
+    "finish": "painted",
+    "sheet": "#69",
+    "family": "black"
+   },
+   "0363100012170336": {
+    "finish": "brick",
+    "sheet": "#15"
+   },
+   "0363100012178392": {
+    "finish": "unclear",
+    "sheet": "#47"
+   },
+   "0363100012181250": {
+    "finish": "brick",
+    "sheet": "#28"
+   },
+   "0363100012181923": {
+    "finish": "painted",
+    "sheet": "#64",
+    "family": "black"
+   },
+   "0363100012171163": {
+    "finish": "painted",
+    "sheet": "#19",
+    "family": "black"
+   },
+   "0363100012178087": {
+    "finish": "painted",
+    "sheet": "#52",
+    "family": "white"
+   },
+   "0363100012171054": {
+    "finish": "painted",
+    "sheet": "#53",
+    "family": "white"
+   },
+   "0363100012177336": {
+    "finish": "unclear",
+    "sheet": "#57"
+   },
+   "0363100012171720": {
+    "finish": "painted",
+    "sheet": "#70",
+    "family": "black"
+   },
+   "0363100012180975": {
+    "finish": "brick",
+    "sheet": "#72"
+   },
+   "0363100012176169": {
+    "finish": "unclear",
+    "sheet": "#10"
+   },
+   "0363100012169442": {
+    "finish": "painted",
+    "sheet": "#4",
+    "family": "white"
+   },
+   "0363100012171410": {
+    "finish": "painted",
+    "sheet": "#31",
+    "family": "white"
+   },
+   "0363100012179762": {
+    "finish": "painted",
+    "sheet": "#71",
+    "family": "black"
+   },
+   "0363100012172360": {
+    "finish": "unclear",
+    "sheet": "#0"
+   },
+   "0363100012571491": {
+    "finish": "painted",
+    "sheet": "#74",
+    "family": "cream"
+   },
+   "0363100012165552": {
+    "finish": "unclear",
+    "sheet": "#12"
+   },
+   "0363100012174671": {
+    "finish": "brick",
+    "sheet": "#46"
+   },
+   "0363100012179937": {
+    "finish": "brick",
+    "sheet": "#60"
+   },
+   "0363100012178783": {
+    "finish": "painted",
+    "sheet": "#29",
+    "family": "black"
+   },
+   "0363100012177361": {
+    "finish": "painted",
+    "sheet": "#68",
+    "family": "cream"
+   },
+   "0363100012175600": {
+    "finish": "unclear",
+    "sheet": "#38"
+   },
+   "0363100012177520": {
+    "finish": "unclear",
+    "sheet": "#1"
+   },
+   "0363100012177543": {
+    "finish": "painted",
+    "sheet": "#32",
+    "family": "white"
+   },
+   "0363100012182622": {
+    "finish": "painted",
+    "sheet": "#73",
+    "family": "white"
+   },
+   "0363100012173469": {
+    "finish": "painted",
+    "sheet": "#6",
+    "family": "cream"
+   },
+   "0363100012169180": {
+    "finish": "brick",
+    "sheet": "#16"
+   },
+   "0363100012175969": {
+    "finish": "unclear",
+    "sheet": "#39"
+   },
+   "0363100012181275": {
+    "finish": "brick",
+    "sheet": "#2"
+   },
+   "0363100012170152": {
+    "finish": "brick",
+    "sheet": "#27"
+   },
+   "0363100012181768": {
+    "finish": "unclear",
+    "sheet": "#21"
+   },
+   "0363100012173407": {
+    "finish": "brick",
+    "sheet": "#33"
+   },
+   "0363100012174779": {
+    "finish": "brick",
+    "sheet": "#55"
+   },
+   "0363100012173914": {
+    "finish": "painted",
+    "sheet": "#40",
+    "family": "cream"
+   },
+   "0363100012175608": {
+    "finish": "painted",
+    "sheet": "#13",
+    "family": "black"
+   },
+   "0363100012169784": {
+    "finish": "brick",
+    "sheet": "#35"
+   },
+   "0363100012169059": {
+    "finish": "brick",
+    "sheet": "#37"
+   },
+   "0363100012181628": {
+    "finish": "painted",
+    "sheet": "#41",
+    "family": "black"
+   },
+   "0363100012178432": {
+    "finish": "painted",
+    "sheet": "#17",
+    "family": "black"
+   },
+   "0363100012171936": {
+    "finish": "brick",
+    "sheet": "#67"
+   },
+   "0363100012179314": {
+    "finish": "painted",
+    "sheet": "#34",
+    "family": "black"
+   },
+   "0363100012169197": {
+    "finish": "brick",
+    "sheet": "#23"
+   },
+   "0363100012172249": {
+    "finish": "brick",
+    "sheet": "#58"
+   },
+   "0363100012171478": {
+    "finish": "brick",
+    "sheet": "#62"
+   },
+   "0363100012177175": {
+    "finish": "painted",
+    "sheet": "#8",
+    "family": "black"
+   },
+   "0363100012173687": {
+    "finish": "brick",
+    "sheet": "#48"
+   },
+   "0363100012182610": {
+    "finish": "brick",
+    "sheet": "#49"
+   },
+   "0363100012174806": {
+    "finish": "brick",
+    "sheet": "#11"
+   },
+   "0363100012167682": {
+    "finish": "unclear",
+    "sheet": "#25"
+   },
+   "0363100012170475": {
+    "finish": "painted",
+    "sheet": "#66",
+    "family": "white"
+   },
+   "0363100012169006": {
+    "finish": "unclear",
+    "sheet": "#20"
+   },
+   "0363100012178833": {
+    "finish": "painted",
+    "sheet": "#45",
+    "family": "grey"
+   },
+   "0363100012168496": {
+    "finish": "unclear",
+    "sheet": "#63"
+   },
+   "0363100012179162": {
+    "finish": "painted",
+    "sheet": "#26",
+    "family": "black"
+   },
+   "0363100012168007": {
+    "finish": "unclear",
+    "sheet": "#30"
+   },
+   "0363100012169883": {
+    "finish": "brick",
+    "sheet": "#56"
+   },
+   "0363100012165292": {
+    "finish": "brick",
+    "sheet": "#65"
+   },
+   "0363100012175796": {
+    "finish": "brick",
+    "sheet": "#18"
+   },
+   "0363100012182457": {
+    "finish": "unclear",
+    "sheet": "#14"
+   },
+   "0363100012175974": {
+    "finish": "unclear",
+    "sheet": "#24"
+   }
+  }
+ },
+ "heldOut": {
+  "sweep": [
+   {
+    "bar": 0,
+    "labelled": 38,
+    "readOverBar": 37,
+    "tp": 12,
+    "fp": 2,
+    "fn": 0,
+    "tn": 23,
+    "precisionPainted": 0.857,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 1,
+    "precisionBrick": 1,
+    "familyAgreement": 0.5,
+    "familyN": 12,
+    "gameFamilyAgreement": 0.818,
+    "gameFamilyN": 11,
+    "unnamedPainted": 3
+   },
+   {
+    "bar": 0.33,
+    "labelled": 38,
+    "readOverBar": 37,
+    "tp": 12,
+    "fp": 2,
+    "fn": 0,
+    "tn": 23,
+    "precisionPainted": 0.857,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 1,
+    "precisionBrick": 1,
+    "familyAgreement": 0.5,
+    "familyN": 12,
+    "gameFamilyAgreement": 0.818,
+    "gameFamilyN": 11,
+    "unnamedPainted": 3
+   },
+   {
+    "bar": 0.5,
+    "labelled": 38,
+    "readOverBar": 36,
+    "tp": 12,
+    "fp": 1,
+    "fn": 0,
+    "tn": 23,
+    "precisionPainted": 0.923,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 1,
+    "precisionBrick": 1,
+    "familyAgreement": 0.5,
+    "familyN": 12,
+    "gameFamilyAgreement": 0.818,
+    "gameFamilyN": 11,
+    "unnamedPainted": 2
+   },
+   {
+    "bar": 0.66,
+    "labelled": 38,
+    "readOverBar": 34,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "tn": 22,
+    "precisionPainted": 1,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 1,
+    "precisionBrick": 1,
+    "familyAgreement": 0.5,
+    "familyN": 12,
+    "gameFamilyAgreement": 0.818,
+    "gameFamilyN": 11,
+    "unnamedPainted": 1
+   },
+   {
+    "bar": 0.75,
+    "labelled": 38,
+    "readOverBar": 28,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 18,
+    "precisionPainted": 1,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 0.833,
+    "precisionBrick": 1,
+    "familyAgreement": 0.5,
+    "familyN": 10,
+    "gameFamilyAgreement": 0.8,
+    "gameFamilyN": 10,
+    "unnamedPainted": 0
+   },
+   {
+    "bar": 1,
+    "labelled": 38,
+    "readOverBar": 28,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 18,
+    "precisionPainted": 1,
+    "recallPaintedOfRead": 1,
+    "recallPaintedOfLabelled": 0.833,
+    "precisionBrick": 1,
+    "familyAgreement": 0.5,
+    "familyN": 10,
+    "gameFamilyAgreement": 0.8,
+    "gameFamilyN": 10,
+    "unnamedPainted": 0
+   }
+  ],
+  "labels": {
+   "0363100012176030": {
+    "finish": "brick",
+    "sheet": "hl#39"
+   },
+   "0363100012173479": {
+    "finish": "unclear",
+    "sheet": "hl#21"
+   },
+   "0363100012180424": {
+    "finish": "painted",
+    "sheet": "hl#31",
+    "family": "black"
+   },
+   "0363100012170281": {
+    "finish": "brick",
+    "sheet": "hl#20"
+   },
+   "0363100012180024": {
+    "finish": "unclear",
+    "sheet": "hl#34"
+   },
+   "0363100012177108": {
+    "finish": "painted",
+    "sheet": "hl#13",
+    "family": "white"
+   },
+   "0363100012169746": {
+    "finish": "painted",
+    "sheet": "hl#22",
+    "family": "cream"
+   },
+   "0363100012171943": {
+    "finish": "painted",
+    "sheet": "hl#42",
+    "family": "white"
+   },
+   "0363100012177790": {
+    "finish": "brick",
+    "sheet": "hl#14"
+   },
+   "0363100012169249": {
+    "finish": "unclear",
+    "sheet": "hl#29"
+   },
+   "0363100012167727": {
+    "finish": "painted",
+    "sheet": "hl#41",
+    "family": "white"
+   },
+   "0363100012175037": {
+    "finish": "painted",
+    "sheet": "hl#16",
+    "family": "white"
+   },
+   "0363100012181126": {
+    "finish": "painted",
+    "sheet": "hl#25",
+    "family": "white"
+   },
+   "0363100012172277": {
+    "finish": "brick",
+    "sheet": "hl#2"
+   },
+   "0363100012176668": {
+    "finish": "brick",
+    "sheet": "hl#10"
+   },
+   "0363100012178264": {
+    "finish": "brick",
+    "sheet": "hl#19"
+   },
+   "0363100012174879": {
+    "finish": "brick",
+    "sheet": "hl#43"
+   },
+   "0363100012172425": {
+    "finish": "unclear",
+    "sheet": "hl#18"
+   },
+   "0363100012182734": {
+    "finish": "brick",
+    "sheet": "hl#5"
+   },
+   "0363100012178883": {
+    "finish": "brick",
+    "sheet": "hl#6"
+   },
+   "0363100012171683": {
+    "finish": "brick",
+    "sheet": "hl#38"
+   },
+   "0363100012174259": {
+    "finish": "brick",
+    "sheet": "hl#8"
+   },
+   "0363100012175354": {
+    "finish": "painted",
+    "sheet": "hl#44",
+    "family": "grey"
+   },
+   "0363100012175066": {
+    "finish": "brick",
+    "sheet": "hl#30"
+   },
+   "0363100012177003": {
+    "finish": "brick",
+    "sheet": "hl#4"
+   },
+   "0363100012169695": {
+    "finish": "brick",
+    "sheet": "hl#1"
+   },
+   "0363100012165063": {
+    "finish": "brick",
+    "sheet": "hl#23"
+   },
+   "0363100012170149": {
+    "finish": "unclear",
+    "sheet": "hl#28"
+   },
+   "0363100012177514": {
+    "finish": "painted",
+    "sheet": "hl#46",
+    "family": "grey"
+   },
+   "0363100012171338": {
+    "finish": "unclear",
+    "sheet": "hl#27"
+   },
+   "0363100012170672": {
+    "finish": "brick",
+    "sheet": "hl#7"
+   },
+   "0363100012170579": {
+    "finish": "brick",
+    "sheet": "hl#37"
+   },
+   "0363100012173206": {
+    "finish": "brick",
+    "sheet": "hl#9"
+   },
+   "0363100012182255": {
+    "finish": "unclear",
+    "sheet": "hl#17"
+   },
+   "0363100012167792": {
+    "finish": "painted",
+    "sheet": "hl#32",
+    "family": "black"
+   },
+   "0363100012176763": {
+    "finish": "unclear",
+    "sheet": "hl#24"
+   },
+   "0363100012177579": {
+    "finish": "brick",
+    "sheet": "hl#35"
+   },
+   "0363100012179286": {
+    "finish": "brick",
+    "sheet": "hl#45"
+   },
+   "0363100012171429": {
+    "finish": "painted",
+    "sheet": "hl#33",
+    "family": "black"
+   },
+   "0363100012176333": {
+    "finish": "unclear",
+    "sheet": "hl#3"
+   },
+   "0363100012167530": {
+    "finish": "brick",
+    "sheet": "hl#40"
+   },
+   "0363100012181852": {
+    "finish": "brick",
+    "sheet": "hl#11"
+   },
+   "0363100012169363": {
+    "finish": "brick",
+    "sheet": "hl#0"
+   },
+   "0363100012179115": {
+    "finish": "brick",
+    "sheet": "hl#12"
+   },
+   "0363100012182598": {
+    "finish": "painted",
+    "sheet": "hl#26",
+    "family": "black"
+   },
+   "0363100012170889": {
+    "finish": "brick",
+    "sheet": "hl#15"
+   },
+   "0363100012180684": {
+    "finish": "brick",
+    "sheet": "hl#36"
+   }
+  }
+ },
+ "spotCheckStagedBlack": {
+  "n": 24,
+  "clearlyRight": 20,
+  "wrong": 2,
+  "uncertain": 2,
+  "wrongIds": "crop spans a brick and a white neighbour; buff/dark brick read black"
+ }
+}

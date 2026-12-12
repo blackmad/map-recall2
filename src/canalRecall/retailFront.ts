@@ -19,7 +19,8 @@ import { insideProps, outsideProps, SHOP_PROPS, shopPropsFor } from './shopProps
 import { baySeed, goodsTileRect } from './shopProps/variety.js';
 import { shop3dInteriorsOn, shopPassOn } from './shopProps/flags.js';
 import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes/index.js';
-import { intoRoom, roomTris } from './shopProps/interiors.js';
+import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
+import { cellPaneGoodsOn, roomGlassOn } from './shopCellRooms.js';
 import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
@@ -589,6 +590,9 @@ export type RetailFrontInput = {
    *  walls chunk): the goods pane on a dark backing over the cut, tagged 'pane'; 'rooms' (the rider's rooms chunk): only
    *  the room, tagged 'room', and nothing else of the front. Absent: the room in place (tests, the gallery). */
   roomTier?: 'walls' | 'rooms';
+  /** Lane shop-glass-20261212 (`?roomClip`, shopCellRooms.ts roomDepthIn): how deep a room over [r0, r1] along the wall may
+   *  reach and stay inside the footprint. Absent: ROOM.depthM. */
+  roomDepthM?: (r0: number, r1: number) => number;
   /** Lane shop-interiors-20261211 (`?shop3dInteriors`, HEMA Jan Pieter Heijestraat, note 816c73b2): a ground-floor front
    *  (groundFloorFrontTris) whose storey the mesher cut whole draws a 3D room behind each shop opening's glass, tiered by
    *  roomTier like the bays above. */
@@ -793,24 +797,58 @@ export function oneRoomOn(): boolean {
   return !/[?&]oneRoom=0\b/.test(g.location?.search ?? '') && g.process?.env?.ONE_ROOM !== '0';
 }
 /** A bay's room shell [r0, r1] and its side walls, joined to roomed neighbours across a mullion gap. */
-export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed: (bay: number) => boolean, bay: number): { r0: number; r1: number; sides: [boolean, boolean] } {
+export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed: (bay: number) => boolean, bay: number, gapM: number = ROOM_JOIN_GAP_M): { r0: number; r1: number; sides: [boolean, boolean] } {
   const [c0, c1] = segs[bay], prev = segs[bay - 1], next = segs[bay + 1];
-  const joinPrev = !!prev && roomed(bay - 1) && c0 - prev[1] < ROOM_JOIN_GAP_M, joinNext = !!next && roomed(bay + 1) && next[0] - c1 < ROOM_JOIN_GAP_M;
+  const joinPrev = !!prev && roomed(bay - 1) && c0 - prev[1] < gapM, joinNext = !!next && roomed(bay + 1) && next[0] - c1 < gapM;
   return { r0: joinPrev ? (prev![1] + c0) / 2 : c0, r1: joinNext ? (c1 + next![0]) / 2 : c1, sides: [!joinPrev, !joinNext] };
 }
-function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }): void {
+function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }, depthM?: number): void {
   // The chain's word, else the shop's own (an independent's name keys its room: Hong Kong -> the toko room, note 171d2e91).
   const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
-  b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, undefined, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
+  // Lane shop-glass-20261212 (`?roomClip`): a room the footprint makes shallower is drawn to that depth, its props pressed
+  // to fit (note 2a6c7f00: the curved Dam room stood out into the plaza).
+  const D = depthM !== undefined && depthM < ROOM.depthM ? depthM : undefined, k = D !== undefined ? D / ROOM.depthM : 1;
+  b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
   const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v);
   // Every prop behind the glass plane (the near-room machines crossed it, note 06bc9b79).
   let front = -Infinity;
-  if (shell) for (const t of props) for (const q of t.p) front = Math.max(front, q[1]);
+  if (shell) for (const t of props) for (const q of t.p) front = Math.max(front, q[1] * k);
   const dy = shell && front > ROOM_PROP_BACK_M ? ROOM_PROP_BACK_M - front : 0;
-  b.put(props, p => [mid + p[0], p[1] + dy, base + p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
+  b.put(props, p => [mid + p[0], p[1] * k + dy, base + p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
 }
+
+/** A room's depth over [r0, r1] under `input.roomDepthM` (`?roomClip`), or undefined (ROOM.depthM). */
+function roomDepthOf(input: RetailFrontInput, r0: number, r1: number): number | undefined {
+  return input.roomDepthM ? Math.min(ROOM.depthM, input.roomDepthM(r0, r1)) : undefined;
+}
+
+/**
+ * Lane shop-glass-20261212 (`?roomGlass`, shopCellRooms.ts roomGlassOn; notes de1c32da "why no glass?", d4e8e0ab): the
+ * glass sheet in front of a 3D room over [c0, c1] x [z0, z1]. The chunk has no blending, so the glass is what the eye
+ * reads as glass on a shopfront by day: a thin dark bead round the opening and the street's reflection as two slanted
+ * pale streaks (seeded per cell), on a plane just inside the wall line, in front of the room's open face. 8 + 4 tris.
+ */
+export const ROOM_GLASS = { o: -0.012, beadM: 0.035, beadHex: '#24211e', streakHex: '#c4ced4', streak2Hex: '#dfe5e8', lean: 0.32 } as const;
+export function roomGlazing(b: Builder, c0: number, c1: number, z0: number, z1: number, seed: string, beadHex: string = ROOM_GLASS.beadHex): void {
+  const w = c1 - c0, h = z1 - z0, G = ROOM_GLASS;
+  if (w < 0.25 || h < 0.3) return;
+  const m = G.beadM;
+  b.panel(c0, c1, G.o, z0, z0 + m, beadHex); b.panel(c0, c1, G.o, z1 - m, z1, beadHex);
+  b.panel(c0, c0 + m, G.o, z0 + m, z1 - m, beadHex); b.panel(c1 - m, c1, G.o, z0 + m, z1 - m, beadHex);
+  // Two streaks leaning right, the wide one first; each stays inside the bead.
+  const lean = Math.min(h * G.lean, w * 0.35), w1 = Math.max(0.05, w * 0.075), w2 = Math.max(0.025, w * 0.03), gap = Math.max(0.04, w * 0.05);
+  const room = w - 2 * m - lean - w1 - gap - w2;
+  if (room < 0.02) return;
+  const s = c0 + m + room * (0.15 + 0.7 * hash01(`${seed}:streak`)), zb = z0 + m, zt = z1 - m, n = b.N(0, 1, 0);
+  const quad = (a: number, wd: number, hex: string) => b.face([b.P(a, G.o - 0.002, zb), b.P(a + wd, G.o - 0.002, zb), b.P(a + wd + lean, G.o - 0.002, zt), b.P(a + lean, G.o - 0.002, zt)], n, hex);
+  quad(s, w1, G.streakHex);
+  quad(s + w1 + gap, w2, G.streak2Hex);
+}
+
+/** `?cellPaneGoods`: a far cell pane whose painted fill averages under this luma (0..255) is lit glass instead. */
+const CELL_PANE_LIT_MIN = 60;
 
 /** The near-room tier: the dark backing behind a room bay's pane in the walls chunk (closes the wall cut). */
 const ROOM_BACKING_HEX = '#1c1a18';
@@ -1068,7 +1106,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
     } else if (room3d) {
       const from = b.out.length;
-      shopRoom3d(b, input, c0, c1, base, head, bay, oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined);
+      const shell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+      shopRoom3d(b, input, c0, c1, base, head, bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
+      if (roomGlassOn()) roomGlazing(b, c0, c1, zr, head, `${input.seed}:bay${bay}`, frame);
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'room';
     } else if (room) {
       shopRoom(b, input.template, props!, c0, c1, base, head, input.seed, bay);
@@ -1193,16 +1233,28 @@ export function storeCellLook(input: RetailFrontInput): { frame: string; band: s
  * wall is cut: in the walls tier plain dark shop glass on a dark backing, tagged 'pane' (hidden while the rooms chunk is
  * in); in the rooms tier (or with no tier) the store's 3D room from the storey's base, tagged 'room'.
  */
-export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }): FrontTri[] {
+export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }, depthM?: number): FrontTri[] {
   const b = new Builder(e);
   // The cell-room tier (shopCellRooms.ts): plain glass in the walls chunk ('cellpane'), the room in the cellrooms chunk
   // ('cellroom'); without the near-room tier the room stands in place ('room').
   if (input.roomTier === 'walls') {
     b.panel(c0, c1, -0.04, z0, z1, ROOM_BACKING_HEX, false, 0.9);
-    b.panel(c0, c1, -0.02, z0, z1, glassTone('#2a3036', 0.7), false, 0.95);
+    if (cellPaneGoodsOn()) {
+      // Lane shop-glass-20261212 (`?cellPaneGoods`, note bdf1d78b "why black?"): beyond the room tier the cell shows the
+      // store's own painted goods, as its template bays do (fillPanes), on a lit glass where the store has none.
+      const look = frontLook(input), from = b.out.length, panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM)));
+      fillPanes(b, look, input, c0, c1, z0, z1, 100 + cell, panes, (c1 - c0) / panes, baySeed(input.seed, 100 + cell));
+      // A look with no painted goods (a plate-glass chain, HEMA) fills the pane flat and dark: lit glass instead.
+      const drawn = b.out.slice(from), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
+      if (!drawn.some(t => t.layer !== undefined) && (!drawn.length || drawn.reduce((m, t) => m + luma(t.hex), 0) / drawn.length < CELL_PANE_LIT_MIN)) {
+        b.out.length = from;
+        b.panel(c0, c1, -0.02, z0, z1, glassTone('#7d8a93', 0.42), false, 0.95);
+      }
+    } else b.panel(c0, c1, -0.02, z0, z1, glassTone('#2a3036', 0.7), false, 0.95);
     for (const t of b.out) t.tag = 'cellpane';
   } else {
-    shopRoom3d(b, input, c0, c1, base, z1, 100 + cell, shell);
+    shopRoom3d(b, input, c0, c1, base, z1, 100 + cell, shell, depthM);
+    if (roomGlassOn()) roomGlazing(b, c0, c1, z0, z1, `${input.seed}:cell${cell}`, storeCellLook(input).frame);
     for (const t of b.out) t.tag = input.roomTier === 'rooms' ? 'cellroom' : 'room';
   }
   return b.out;
@@ -1387,7 +1439,8 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
         const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
         if (room3d && input.roomTier !== 'walls') {
-          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay);
+          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, undefined, roomDepthOf(input, c0, c1));
+          if (roomGlassOn()) roomGlazing(bb, c0, c1, zr, glassTop, `${seed}:gf`, frame);
           for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
         } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
         else {

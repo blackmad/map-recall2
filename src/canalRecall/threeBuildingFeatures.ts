@@ -1,4 +1,8 @@
+import { chainUnitsOn } from './chainFrontOnce.js';
+import { hotelPlainSkips } from './hotelFront.js';
+import { specFitOn } from './storefrontSpecFit.js';
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
+import { paintedFrontWall } from './look/paintedFrontsWall.ts';
 import { BLOCK_RUN_ACCENT, shopHostOn } from './groundFloor/synth.js';
 import { logoFor, retailLogoLayer } from './retailLogos.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailBrandOn, retailRealOn, shopRoomBase } from './retailPages.js';
@@ -64,7 +68,7 @@ import { hashSeed } from './wallBays.js';
 import { industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
 import { applyGlazing, glazingOf } from './glassParts.js';
 import { pavilionFrontOf } from './pavilionFronts.js';
-import { REAL_ONLY_TEMPLATES, RETAIL_HELD, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, retailGroundOn, type RetailTemplate } from './retailTemplates.js';
+import { CHAIN_TEMPLATES, REAL_ONLY_TEMPLATES, RETAIL_HELD, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, retailGroundOn, type RetailTemplate } from './retailTemplates.js';
 import { frontBoardHex, retailNotesOn } from './retailNotes.js';
 import { SHOP_RUN_EXEMPT, shopRunOn } from './shopRun.js';
 import { paintOverGuess } from './retailPuiPaint.js';
@@ -280,6 +284,15 @@ function poolPointOf(polygons: ReturnType<typeof asPolygons>, first: readonly nu
   if (!wallVarietyOn() || !ring?.length) return [first[0], first[1]];
   return [ring.reduce((s, q) => s + q[0], 0) / ring.length, ring.reduce((s, q) => s + q[1], 0) / ring.length];
 }
+/** Batch 2 (chainFrontOnce.ts chainUnits): a chain unit's logo cell, as the pand row's front takes its own. */
+function unitChainLogo(template: string, id: string): { logo?: { layer: number; rect: readonly [number, number, number, number]; aspect: number } } {
+  if (!(CHAIN_TEMPLATES as readonly string[]).includes(template)) return {};
+  const layer = retailLogoLayer();
+  if (layer === null) return {};
+  const parts = chainFrontParts(null, template, { pand: id }), cl = parts.logoKey ? chainLogo(parts.logoKey) : null;
+  const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : parts.ownBoard ? null : logoFor(template as RetailTemplate);
+  return logo ? { logo: { layer: layer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {};
+}
 export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = false, sourceRoofPlan?: RoofPlan): MeshBuilding | null {
   const p = feature.properties;
   const polygons = asPolygons(feature.geometry);
@@ -380,6 +393,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     }
     // A wall the pale-warm guard held keeps its period colour, in a brick family (wallColour.ts heldBrickWall, H9g).
     if (specRecipe?.heldBrick && p.sideColourSource !== 'measured-accepted' && archetype) building.wallHex = heldBrickWall(building.wallHex, periodWallList('photo', archetype, PERIOD_WALLS.photo[archetype as keyof typeof PERIOD_WALLS.photo]), hashSeed(sid) >>> 7);
+    // `?paintedFronts=1` (look/paintedFrontsWall.ts): a front the panoramas read as painted keeps that paint over a spec's
+    // or mapped colour (bayLook drew it on the painted cells through wallFamilyFor). Off, or not read: null, as before.
+    const paint = !rowLook && !design && (archetype === 'canal' || archetype === 'c19' || archetype === 'school') ? paintedFrontWall(id) : null;
+    if (paint) building.wallHex = paint.hex;
   }
   const front = shopfrontOf(p);
   building.shopfront = front ? front !== 'quiet' : false;
@@ -396,6 +413,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (building.shopfront && chain && SUPERMARKET_CHAINS[chain[0]] && !p.frontCarrier) building.chain = { at: [chain[1], chain[2]], look: SUPERMARKET_CHAINS[chain[0]] };
   // Lane retail-ground (`?retailGround=1`): a shopfront template stamped from the template extract (shopfronts.ts
   // decorateShopTemplate, which only runs with the extract installed, which only the flag's loader installs).
+  // Lane chain-fronts-specs-20261212 (storefrontSpecFit.ts, `?specFit=0` off): a storefront spec's pand draws its other
+  // businesses' template over their own stretches (the decorator stamps `shopBesideSpec` only with the flag on).
+  const besideSpec = p.shopBesideSpec === 1 && specFitOn();
   const template = Array.isArray(p.shopTemplate) ? p.shopTemplate as [string, number, number, string?, (0 | 1)?, RedLightRow?] : null;
   // Lane r25-d (shopSpan.ts, `?shopSpan=0` off: the decorator stamps nothing): the whole run of a business over several buildings.
   const isSpan = (v: unknown): v is [number, number, number, number] => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite);
@@ -409,7 +429,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // name lettered, no chain colours or logo.
   // Lane shops-onesource-20261211: decided in retailChainLook.ts chainFrontParts, which the Shopfronts gallery reads too.
   const parts = template ? chainFrontParts(chainKey, template[0], { pand: id }) : undefined, retailChain = parts?.retailChain, chainWord = parts?.chainWord;
-  if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && !p.frontCarrier
+  if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0])
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
     // Lane retail-r2 (`?chainBoard=0` off, retailChainBoards.ts): a chain whose board was measured in a colour its table
@@ -428,13 +448,14 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // shop is a chain (the template path keeps neither: a chain draws its brand, a dark read the dark default).
       ...(puiPaint && shopHostOn() ? { measuredPaint: puiPaint } : {}),
       // Lane shop-host-fit (`?shopHost=1`, shopfronts.ts stamps nothing without it): one unit per business on the pand.
-      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}) }] : []) } : {}),
+      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(chainUnitsOn() && !shopHostOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
       ...(isSpan(p.shopSpan) && !retailChain?.frame && typeof p.shopSpanFrame === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanFrame) ? { frameHex: p.shopSpanFrame } : {}) };
     // Lane ground-floor (`?groundFloor=1`): the building's own ground floor, the shop in its openings.
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
     if (gf && !redRow?.s) building.retailFront.groundFloor = gf;
     // Lane shop-interiors (`?modelFronts=1`, shopfronts.ts stamps it only then): a bespoke model covers the pand.
     if (typeof p.modelFront === 'number') building.retailFront.modelFront = p.modelFront;
+    if (besideSpec) building.retailFront.besideSpec = true;
     delete building.signature;
     // David's note e285e8bf (retailNotes.ts): the pand's other shop cells take the front's board colour, not the hashed sign colour.
     if (retailNotesOn() && building.accentHex && !spandrelAccent) {
@@ -445,7 +466,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       const f = building.retailFront;
       building.accentHex = frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
     }
-  } else if (template && !redRow && !p.frontCarrier && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
+  } else if (template && !redRow && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0]) && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
     // Lane ground-floor fix round: a pand whose template is held or not accepted still draws its ground-floor record,
     // with a neutral shop fill (retailFront.ts `neutral`) and its name lettered on a dark board.
     const gf = groundFloorOf(p.groundFloor), letters = retailLogoLayer();
@@ -715,7 +736,8 @@ const SHELL_ROOF_KIND: Partial<Record<RoofPlan['kind'], RoofPlan['kind']>> = { m
 /** A parapet roof is flat behind its parapet: the shell's lid at the same height already draws it. */
 const shellRoofed = (plan: RoofPlan) => plan.kind !== 'parapet';
 export type FeatureChunkOptions = { /** Coarse/touch shells get their planned roof, low-poly (shellRoofPlan). */ shellRoofs?: boolean;
-  /** F1 (#380): the record-mode chunk (threeBuildingMesh ChunkOptions); absent, byte-identical. */ facadeRecord?: boolean; specFor?: ChunkOptions['specFor'] };
+  /** F1 (#380): the record-mode chunk (threeBuildingMesh ChunkOptions); absent, byte-identical. */ facadeRecord?: boolean; specFor?: ChunkOptions['specFor'];
+  /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile (ChunkOptions.cellTile). */ cellTile?: string };
 
 /** Lane r24-d (farFronts.ts, `?farFronts=0` off): a coarse-tier building's shopfront in its far form. */
 export function farFront(b: MeshBuilding, mode: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms', on = farFrontsOn()): MeshBuilding {
@@ -824,7 +846,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
       building.streetAppearance = { profiles: localProfiles, look, sourceHeightM: Number(f.properties.height) || building.heightM, year: p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear), mappedWallHex, shopfront: shopfrontOf(p), periodWallHex: periodWallOf(p) };
     }
     return building;
-  }).filter((b): b is MeshBuilding => !!b).map((b, _i, all) => annexOf.size ? annexDressed(b, annexOf.get(b.id), all, hostBuildings) : b).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : {});
+  }).filter((b): b is MeshBuilding => !!b).map((b, _i, all) => annexOf.size ? annexDressed(b, annexOf.get(b.id), all, hostBuildings) : b).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || mode === 'rooms' || mode === 'cellRooms' || chunk.record) return chunk;
   const flatLayer = (BAY_LAYER_COUNT) + 3;

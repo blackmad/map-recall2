@@ -40,6 +40,8 @@ test('locate: the checkout, what never matters, and what is outside', () => {
   assert.deepEqual(locate(abs('src/a.ts'), where), { repo: 'src/a.ts' });
   assert.equal(locate(abs('node_modules/three/index.js'), where), 'ignore');
   assert.equal(locate('/elsewhere/node_modules/x/index.js', where), 'ignore');
+  assert.equal(locate('/eLSEWHERE/NODE_MODULES/TYPESCRIPT/LIB/TYPESCRIPT.JS', where), 'ignore', 'TypeScript asks for its own file case-swapped');
+  assert.equal(locate('/elsewhere/not_modules/x/index.js', where), 'outside');
   assert.equal(locate('/tmp/scratch/file', where), 'ignore');
   assert.equal(locate('/usr/share/zoneinfo/UTC', where), 'ignore');
   assert.equal(locate(join(root, '..', 'package.json'), where), 'ignore', 'resolution walking up');
@@ -103,6 +105,9 @@ test('classify: anything the tracer cannot follow means not cached', () => {
   assert.equal(reason(t => { t.flags.add('native addon: /x/node_modules/fsevents/fsevents.node'); }), undefined);
   assert.match(reason(t => { t.reads.set('/home/someone/Code/other/data.json', 1); }) ?? '', /reads outside the checkout/);
   assert.match(reason(t => { t.reads.set(abs('.cache/tiles/1.png'), 1); }) ?? '', /reads the shared cache/);
+  // Per-item results (derived.ts) are functions of what the unit read to make their keys: not inputs, not a refusal.
+  assert.equal(reason(t => { t.reads.set(abs('.cache/gate/derived/landmark-abutters/ab/abc.json'), 1); t.writes.set(abs('.cache/gate/derived/landmark-abutters/cd/cde.json'), 2); }), undefined);
+  assert.match(reason(t => { t.reads.set(abs('.cache/gate/results/abc.json'), 1); }) ?? '', /reads the shared cache/);
   assert.match(reason(t => { t.modules.add(abs('src/times.ts')); }) ?? '', /reads file times: src\/times\.ts/);
 });
 

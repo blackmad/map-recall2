@@ -3,15 +3,15 @@
  "face": "utrechtse-48-76",
  "chunks": [
   {
-   "seq": 211,
+   "seq": 184,
    "entry": {
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a6a59fd86a197e86",
-    "sha256": "a6a59fd86a197e862568773f8e59ea45eae09d4285942d5f787bddac0b3028a0",
-    "bytes": 489388,
-    "triangles": 19180,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a6e29f57ab90b641",
+    "sha256": "a6e29f57ab90b6416eeeb91c331ae845be6655caeaf2a2d06e3b93f78d4dfccb",
+    "bytes": 489664,
+    "triangles": 19184,
     "primitives": 55,
     "instance": {
      "anchor": [
@@ -1083,7 +1083,7 @@
         0.597
        ]
       },
-      "triangles": 1526,
+      "triangles": 1530,
       "ranges": [
        {
         "primitive": 3,
@@ -1108,7 +1108,7 @@
        {
         "primitive": 30,
         "firstTriangle": 6872,
-        "triangleCount": 932
+        "triangleCount": 934
        },
        {
         "primitive": 41,
@@ -1118,7 +1118,7 @@
        {
         "primitive": 42,
         "firstTriangle": 312,
-        "triangleCount": 148
+        "triangleCount": 150
        },
        {
         "primitive": 43,
@@ -1139,16 +1139,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b108a1e9db033c77",
-     "sha256": "b108a1e9db033c77776d725b93f14ab886a5e96c67c3e5b6ca5669e761236f10",
-     "bytes": 497728,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b0f973a1be6aa53f",
+     "sha256": "b0f973a1be6aa53f977742ee095e901e8398deec39f259b35126fd2f40e5e0a3",
+     "bytes": 497908,
      "triangles": 19462,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "a6a59fd86a197e86",
+     "sourceHash": "a6e29f57ab90b641",
      "buildVersion": 4,
-     "bytes": 53760,
+     "bytes": 53868,
      "triangles": 1494
     }
    }

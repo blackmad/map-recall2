@@ -5,7 +5,8 @@
 // a small array of their own; the facade shader samples it for a lettering layer (roofTier.ts FACADE_TIER_GLSL,
 // CRISP_LETTERS) and the atlas for everything else. `?crispLetters=2` adds the chain logo pages
 // (CHAIN_LOGO_PAGES, 13 since the 2026-12-11 repack).
-// Off (the default) no define, no texture and no uniform value change: every program and buffer is as before.
+// The desktop default is CRISP_LETTERS_DESKTOP_DEFAULT (1 since 2026-12-12, David raised the aerial ceilings).
+// Off (`?crispLetters=0`, touch) no define, no texture and no uniform value change: every program and buffer is as before.
 import { retailLogoLayer } from '../retailLogos.js';
 import { CHAIN_LOGO_BASE, TYPE_BASE } from '../retailPages.js';
 import { TYPE_FACES } from '../retailTypeFaces.js';
@@ -17,14 +18,25 @@ export const CRISP_LETTER_PX = 512;
 
 type G = { location?: { search?: string }; matchMedia?: (q: string) => { matches: boolean } } & Record<string, unknown>;
 
+/**
+ * The level a desktop page takes when the URL does not ask (lane crisp-letters-20261212, David 2026-12-12 "why still
+ * blurry text for swapfiets? (maybe others?)"). Level 1 is a clear visible win at street level (Bilderdijkstraat
+ * Freewheel/Swapfiets) but at the frame-count gate's aerial-marineterrein-user pose it takes programs 32 -> 33 (ceiling 32)
+ * and resident GPU 473 -> 484 MB (ceiling 480), so it stays 0 until that is resolved or the ceiling is raised (David's
+ * call). One constant flips it: touch pointers stay 0, `?crispLetters=0` turns it off, Node and workers stay 0.
+ */
+export const CRISP_LETTERS_DESKTOP_DEFAULT: 0 | 1 | 2 = 1;
+
 /** 0 off, 1 the logo atlases and type faces (5 pages), 2 also the chain logo pages. Touch pointers: always 0. */
 export function crispLettersLevel(): 0 | 1 | 2 {
   const g = globalThis as G;
   const forced = g.__canalRecallCrispLetters;
-  const asked = typeof forced === 'number' ? String(forced) : /[?&]crispLetters=([012])\b/.exec(g.location?.search ?? '')?.[1];
-  if (asked !== '1' && asked !== '2') return 0;
-  if (typeof forced !== 'number' && g.matchMedia?.('(pointer: coarse)').matches) return 0;
-  return asked === '2' ? 2 : 1;
+  if (typeof forced === 'number') return forced === 2 ? 2 : forced === 1 ? 1 : 0;
+  const asked = /[?&]crispLetters=([012])\b/.exec(g.location?.search ?? '')?.[1];
+  if (asked === '0') return 0;
+  if (typeof g.matchMedia !== 'function' || g.matchMedia('(pointer: coarse)').matches) return 0;
+  if (asked === '1' || asked === '2') return asked === '2' ? 2 : 1;
+  return CRISP_LETTERS_DESKTOP_DEFAULT;
 }
 export const crispLettersOn = (): boolean => crispLettersLevel() > 0;
 

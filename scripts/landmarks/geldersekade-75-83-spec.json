@@ -1,0 +1,30 @@
+{
+ "id": "geldersekade-75-83",
+ "name": "Geldersekade 75-83",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": -70,
+  "pitchDeg": 12
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012165698 (Geldersekade 77) ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012182249 Geldersekade 75; 0363100012165698 Geldersekade 77; 0363100012165697 Geldersekade 79; 0363100012171762 Geldersekade 83 (BAG, monumenten register)",
+  "monuments": "rijksmonument 1148 (Geldersekade 83) and municipal monuments 212012, 212013, 200151 (Geldersekade 75, 77, 79); monument ensemble 7 (Geldersekade / Prins Hendrikkade), row 5"
+ },
+ "materialOverrides": {
+  "brick": "#6c4a3e",
+  "bronze": "#6a5049",
+  "concrete": "#56453e",
+  "pink": "#bdb8ad",
+  "stone": "#e6e2d6",
+  "frame": "#ece9e0",
+  "dark": "#2a2b29",
+  "slate": "#575d5d",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Geldersekade 75-83",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ }
+}

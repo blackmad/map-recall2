@@ -1,4 +1,4 @@
-Start implementation from [RECONSTRUCTION_HANDOFF.md](../../RECONSTRUCTION_HANDOFF.md) or open the [reconstruction workbench](reconstruction-workbench.html).
+Start implementation from [RECONSTRUCTION_HANDOFF.md](../../RECONSTRUCTION_HANDOFF.md). The reconstruction workbench and the facade repair preview were retired on 2026-12-12 (HISTORY).
 
 For the current Map Recall reconstruction project, start with the
 [city review and delivery guide](../../CITY_RECONSTRUCTION_REVIEW.md) and

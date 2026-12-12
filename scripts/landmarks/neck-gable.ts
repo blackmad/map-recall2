@@ -58,6 +58,42 @@ export function footScrollFits(g: NeckGableSpec): boolean {
   return curveY >= FOOT_SCROLL.rise + FOOT_SCROLL.r;
 }
 
+/**
+ * Pierced flower (doorboorde bloem, lane mon-bergstraat-20261212): the neck gable "van het type-met-doorboorde-bloem"
+ * (c. 1700-1725; Bergstraat 5, rijksmonument 396) carves a flower in each claw whose heart is cut through the stone. The
+ * kit's claw is a concave quarter ellipse, thin away from the neck, so the flower stands where the claw meets the neck: its
+ * centre for radius `r` on one side is the point nearest the neck line (then halfway up the heights that fit) whose circle,
+ * grown by `margin`, lies inside the claw and the neck shaft and not past the neck line into the far half of the shaft.
+ * Null when no centre fits.
+ */
+export function clawFlowerCentre(g: NeckGableSpec, side: -1 | 1, r: number, margin = 0.05): V2 | null {
+  if (!(r > 0)) return null;
+  const edge = side < 0 ? g.x0 : g.x1, neck = g.axis + side * g.neckHalf, dx = neck - edge, dy = g.clawTopY - g.shoulderY;
+  const R = r + margin, step = 0.02;
+  const curve = (t: number) => { const u = (t - edge) / dx; return u <= 0 ? g.shoulderY : u >= 1 ? g.clawTopY : g.shoulderY + dy * (1 - Math.sqrt(1 - u * u)); };
+  // inside: over the shoulder, and either on the neck shaft (between the neck line and the axis) or under the claw curve
+  const inside = (t: number, y: number) => {
+    const d = side * (t - neck); // > 0 on the claw, towards the house edge; -neckHalf..0 on the shaft
+    if (y < g.shoulderY || y > g.corniceY || d < -g.neckHalf || d > Math.abs(dx)) return false;
+    return d <= 0 || y <= curve(t);
+  };
+  const fits = (t: number, y: number) => {
+    for (let k = 0; k < 24; k++) { const a = (2 * Math.PI * k) / 24; if (!inside(t + R * Math.cos(a), y + R * Math.sin(a))) return false; }
+    return true;
+  };
+  for (let n = 0; n * step <= Math.abs(dx); n++) {
+    const t = neck + side * n * step, ys: number[] = [];
+    for (let y = g.shoulderY + R; y <= g.clawTopY - R + 1e-9; y += step) if (fits(t, y)) ys.push(y);
+    if (ys.length) return [t, (ys[0] + ys[ys.length - 1]) / 2];
+  }
+  return null;
+}
+/** The petals of a pierced flower of radius `r` about the origin: `n` discs [t, y, radius] round the heart, none touching. */
+export function flowerPetals(r: number, n = 6): [number, number, number][] {
+  const d = 0.62 * r, pr = Math.min(0.3 * r, d * Math.sin(Math.PI / n) * 0.96);
+  return Array.from({length: n}, (_, i) => { const a = Math.PI / 2 + (2 * Math.PI * i) / n; return [d * Math.cos(a), d * Math.sin(a), pr]; });
+}
+
 /** Concave claw outline on one side, closed polygon in (t, y): foot at the house edge, top against the neck side. */
 export function clawOutline(g: NeckGableSpec, side: -1 | 1, steps = 8): V2[] {
   const edge = side < 0 ? g.x0 : g.x1, neck = g.axis + side * g.neckHalf;
@@ -111,7 +147,9 @@ type Col = Parameters<BuildingTools['add']>[1];
  * Builds the gable solids: claws, neck shaft, crowning cornice and pediment, the scroll at each claw foot and a
  * moulded rim along each claw curve. Openings and carving are the caller's (they differ per house).
  */
-export function neckGable(b: BuildingTools, f: Frame, g: NeckGableSpec, o: {wall?: Col; trim?: Col; neck?: Col} = {}) {
+export function neckGable(b: BuildingTools, f: Frame, g: NeckGableSpec, o: {wall?: Col; trim?: Col; neck?: Col;
+  /** A pierced flower on each claw (clawFlowerCentre, flowerPetals): petals in `trim`, the heart a `hole` disc. Absent: none. */
+  flower?: {r: number; petals?: number; hole: Col}} = {}) {
   const wall = o.wall ?? 'stone', trim = o.trim ?? wall, th = g.thick ?? 0.5;
   for (const side of [-1, 1] as const) poly(b, f, 0, 0, clawOutline(g, side), th, wall, -th);
   // neck shaft from the shoulder line to the cornice (its own colour when the neck is brick between stone claws)
@@ -142,6 +180,13 @@ export function neckGable(b: BuildingTools, f: Frame, g: NeckGableSpec, o: {wall
       if (L < 0.05) continue;
       const blk = new T.BoxGeometry(L + 0.04, 0.16, 0.16).translate(0, -0.08, 0.04).rotateZ(Math.atan2(c[1] - a[1], c[0] - a[0]));
       put(b, f, blk, (a[0] + c[0]) / 2, (a[1] + c[1]) / 2, 0, trim);
+    }
+    if (o.flower) {
+      const c = clawFlowerCentre(g, side, o.flower.r);
+      if (c) {
+        for (const [dt, dy, pr] of flowerPetals(o.flower.r, o.flower.petals)) put(b, f, new T.CylinderGeometry(pr, pr, 0.06, 8).rotateX(Math.PI / 2).translate(0, 0, 0.03), c[0] + dt, c[1] + dy, 0, trim);
+        put(b, f, new T.CylinderGeometry(o.flower.r * 0.3, o.flower.r * 0.3, 0.04, 10).rotateX(Math.PI / 2).translate(0, 0, 0.02), c[0], c[1], 0.005, o.flower.hole);
+      }
     }
     if (g.footScroll === false) continue;
     const edge = side < 0 ? g.x0 : g.x1, foot = edge - side * 0.45;

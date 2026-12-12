@@ -15,7 +15,9 @@ import type {SignatureModelSpec} from '../../src/canalRecall/landmarks/signature
 import {MeshoptDecoder} from 'meshoptimizer';
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
-import {soupFromDocument} from '../audit-glb-quality';
+import {soupFromDocument} from './glbSoup';
+import {TileIndex, touchingPlain} from './tileIndex';
+import {Derived, codeKey, fileKey} from '../gate/derived';
 import {clipToParts, type LngLat as LngLatPoint, type PandPart} from '../../src/canalRecall/landmarks/pandParts';
 import {nativeRingToLngLat, orientedRectRing, outerRings, ringsFootprint, unionFootprint, soupFootprint, unsuppressedUnder, type Footprint, type Ring, type TileBuilding, type LngLat} from '../../src/canalRecall/landmarks/osmUnderModels';
 
@@ -28,33 +30,27 @@ export const tileXY = (lon: number, lat: number): [number, number] => {
   return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)];
 };
 export type Feature = {properties: {id?: string; height?: number; roofShape?: string}; geometry: {type: string; coordinates: unknown}};
-const tileCache = new Map<string, TileBuilding[]>();
-export function tileBuildings(x: number, y: number): TileBuilding[] {
-  const key = `${x}/${y}`;
-  let out = tileCache.get(key);
-  if (!out) {
-    const file = `${TILES}/${x}/${y}.geojson.gz`;
-    // The game drops the redundant nested copy (OSM outline vs BAG pand twin) per tile before drawing; so do we.
-    const raw: Feature[] = fs.existsSync(file) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()).features : [];
-    const feats = dropNestedDuplicates(raw as never) as unknown as Feature[];
-    out = feats.filter(f => f.properties.id).map(f => ({id: String(f.properties.id), height: f.properties.height, ...(f.properties.roofShape ? {roofShape: f.properties.roofShape} : {}), rings: outerRings(f.geometry)})).filter(b => b.rings.length);
-    tileCache.set(key, out);
-  }
-  return out;
+// Every building of a tile as the game draws it, read once (scripts/lib/tileIndex.ts holds them and answers the
+// lookups below; their behaviour, quirks included, is what it was when they were written out here).
+function readTile(x: number, y: number): TileBuilding[] {
+  const file = `${TILES}/${x}/${y}.geojson.gz`;
+  // The game drops the redundant nested copy (OSM outline vs BAG pand twin) per tile before drawing; so do we.
+  const raw: Feature[] = fs.existsSync(file) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()).features : [];
+  const feats = dropNestedDuplicates(raw as never) as unknown as Feature[];
+  return feats.filter(f => f.properties.id).map(f => ({id: String(f.properties.id), height: f.properties.height, ...(f.properties.roofShape ? {roofShape: f.properties.roofShape} : {}), rings: outerRings(f.geometry)})).filter(b => b.rings.length);
 }
-export function buildingsIn(bounds: {w: number; s: number; e: number; n: number}): TileBuilding[] {
+const tiles = new TileIndex(readTile);
+export const tileBuildings = (x: number, y: number): TileBuilding[] => tiles.tile(x, y);
+const windowOf = (bounds: {w: number; s: number; e: number; n: number}) => {
   const [x0, y1] = tileXY(bounds.w, bounds.s), [x1, y0] = tileXY(bounds.e, bounds.n);
-  const seen = new Map<string, TileBuilding>();
-  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (const b of tileBuildings(x, y)) {
-    const prior = seen.get(b.id);
-    if (!prior) seen.set(b.id, b); else if (prior.rings !== b.rings && !prior.rings.some(r => b.rings.includes(r))) prior.rings = [...prior.rings, ...b.rings]; // MultiPolygon split over tiles
-  }
-  return [...seen.values()];
-}
-/** Tile polygons by id, for resolving a model's own suppressed buildings. */
-export const byIdIndex = new Map<string, TileBuilding>();
+  return [x0, x1, y0, y1] as const;
+};
+/** Every building of the tiles the bounds lie in (not only those inside the bounds). The list is shared: do not change it. */
+export const buildingsIn = (bounds: {w: number; s: number; e: number; n: number}): readonly TileBuilding[] => tiles.inWindow(windowOf(bounds));
+/** Tile polygons by id, for resolving a model's own suppressed buildings: whatever `indexAround` has indexed so far. */
+export const byIdIndex = {get: (id: string): TileBuilding | undefined => tiles.get(id)};
 export function indexAround(centre: LngLat, radiusDeg = .004) {
-  for (const b of buildingsIn({w: centre[0] - radiusDeg, e: centre[0] + radiusDeg, s: centre[1] - radiusDeg, n: centre[1] + radiusDeg})) byIdIndex.set(b.id, b);
+  tiles.index(windowOf({w: centre[0] - radiusDeg, e: centre[0] + radiusDeg, s: centre[1] - radiusDeg, n: centre[1] + radiusDeg}));
 }
 
 // ---- GLB occupancy (surveyed placement: origin at the anchor, +X east, +Z south, turned by northOffset) -----------
@@ -109,6 +105,54 @@ export async function footprintOf(spec: SignatureModelSpec, force = false): Prom
   if (!parts.length && f && spec.assetKind !== 'ordinary-building') { parts.push(ringsFootprint([orientedRectRing(f.centre, f.headingDegrees, f.lengthMetres, f.widthMetres)])); src.push('rect'); }
   return parts.length ? {fp: unionFootprint(parts), source: src.join('+'), named} : {fp: null, source: 'none', named};
 }
+
+// ---- remembered footprints (scripts/gate/derived.ts) ------------------------------------------------------------
+// The audits over every placed model (check-osm-under-models, check-landmark-abutters) ran in full whenever one
+// landmark was added: each decodes ~1,390 GLBs and tests every model against the buildings round it. They now
+// remember each model's result by what it was computed from, and this is the part they share: which sources a
+// model's footprint has and its bounds, enough to find the buildings near it without decoding the GLB again.
+
+/** The code a footprint is made of. The model lists this file imports are data: their values go into the key. */
+export const FOOTPRINT_CODE = {
+  files: ['scripts/lib/placedFootprints.ts', 'scripts/lib/glbSoup.ts', 'scripts/lib/tileIndex.ts'],
+  closures: ['src/canalRecall/landmarks/osmUnderModels.ts', 'src/canalRecall/landmarks/signaturePlacement.ts', 'src/canalRecall/landmarks/pandParts.ts'],
+};
+/** This file's imports that are data, not footprint code: model lists, and what shapes the tile buildings (which reach a key as values). */
+export const FOOTPRINT_DATA = ['src/canalRecall/landmarks/manualModels', 'src/canalRecall/landmarks/signatureModels', 'src/canalRecall/landmarks/placedModels', 'src/canalRecall/landmarks/ordinaryChunks', 'src/canalRecall/buildingNesting'];
+
+/** check-osm-under-models' own loop and test, on top of the footprint's code. */
+export const UNDER_CODE = {files: [...FOOTPRINT_CODE.files, 'scripts/check-osm-under-models.ts'], closures: FOOTPRINT_CODE.closures};
+
+/** Everything `footprintOf(spec)` reads, as a key: the spec, its footprints file and its GLB. */
+export function modelIdentity(spec: SignatureModelSpec): unknown[] {
+  const glb = `public/canal-drive/${spec.modelUrl.replace(/^\.\//, '').replace(/\?.*$/, '')}`;
+  return [spec, fileKey(`scripts/landmarks/${spec.id}-footprints.json`), fileKey(glb)];
+}
+
+export interface FootprintSummary { source: string; bounds: Footprint['bounds'] | null }
+let summaries: Derived<FootprintSummary> | undefined;
+/**
+ * `footprintOf(spec)` as source and bounds, remembered. `real` is the footprint itself when it had to be computed in
+ * this run; a caller that needs it otherwise calls `footprintOf`.
+ */
+export async function footprintSummary(spec: SignatureModelSpec, identity = modelIdentity(spec)): Promise<{summary: FootprintSummary; real?: Footprint | null}> {
+  summaries ??= new Derived<FootprintSummary>('model-footprint', codeKey(FOOTPRINT_CODE).key);
+  let real: Footprint | null | undefined;
+  const summary = await summaries.through(identity, async () => { const {fp, source} = await footprintOf(spec); real = fp; return {source, bounds: fp ? fp.bounds : null}; }, spec.id);
+  return real === undefined ? {summary} : {summary, real};
+}
+/**
+ * The buildings with a ring whose box touches `bounds`. `buildingsIn` returns every building of the tiles the
+ * bounds lie in (some 4,000 a tile), and the audits hand all of them to their tests; but a building wholly outside
+ * the bounds cannot be told from an absent one by a test against a footprint inside them (`overlapFraction`
+ * returns 0 when the boxes are apart, and the audits' other probes are bounded the same way), so only these go
+ * into a model's key. The caller grows `bounds` by its test's reach first. A list from `buildingsIn` is looked up
+ * in its grid (scripts/lib/tileIndex.ts); any other list is filtered.
+ */
+export const touching = (buildings: readonly TileBuilding[], bounds: Footprint['bounds']): TileBuilding[] => tiles.touching(buildings, bounds) ?? touchingPlain(buildings, bounds);
+
+/** A stand-in with the remembered bounds, for the union's bounds only: it holds no shape. */
+export const boundsOnly = (bounds: Footprint['bounds']): Footprint => ({bounds, contains: () => { throw new Error('boundsOnly: a remembered footprint has bounds, not a shape'); }});
 
 export function buildingTypesPlaced(): Placed[] {
   const file = `${ROOT}/public/canal-drive/building-types/instances.json`;

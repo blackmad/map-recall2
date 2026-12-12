@@ -126,7 +126,11 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   for (let y = 0.5; y < 4.0; y += 0.55) rustica.push([y, C.grey], [y + 0.05, C.dark]);
   rustica.push([4.0, C.grey]);
   const ax201 = [58.2, 60.65, 63.1, 65.5, 67.95, 70.4];
+  // bandCut false: the openings through the rustica courses (here a door and ten barred windows, four more on the other fronts)
+  // were dropped until lane model-fixes-20261212; cut, a door frame fails the openings gate (poke) and the lod2 silhouette
+  // guard re-bakes the model to 38-39 KB, so they stay dropped and wait for a photo check
   const fDK: Front = {
+    bandCut: false,
     tag: 'w-dk',
     a: A,
     b: [A[0] + U[0] * L, A[1] + U[1] * L],
@@ -327,6 +331,7 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   const c212 = [6.72, 8.57, 10.47];
   const side210 = [12.42, 16.28];
   const fS: Front = {
+    bandCut: false, // as w-dk: its rustica openings wait for a photo check (lane model-fixes-20261212)
     tag: 'w-singel',
     a: AS,
     b: [AS[0] + US[0] * LS, AS[1] + US[1] * LS],
@@ -399,6 +404,7 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   // ---- the Herengracht front of 201 (s from the Driekoningenstraat corner, south) -------------------------------------------
   const cH = [1.88, 3.88, 5.83, 7.88, 9.88];
   const fH: Front = {
+    bandCut: false, // as w-dk: its rustica openings wait for a photo check (lane model-fixes-20261212)
     tag: 'w-heren',
     a: AH,
     b: [AH[0] + UH[0] * LH, AH[1] + UH[1] * LH],

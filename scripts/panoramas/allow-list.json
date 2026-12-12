@@ -34,7 +34,6 @@
     "scripts/landmarks/worship-ref3.mjs": { "rules": ["api"], "why": "one-off worship landmark round reference shots; newest_in_range=true does the recency" },
     "scripts/ordinary-building-pilot/acquire-references.mjs": { "rules": ["api"], "why": "ordinary-building pilot source pack: full capture history on purpose (picks 2025 and 2020 per fixture); historical" },
     "scripts/own-ground/road-look-junctions.ts": { "rules": ["api"], "why": "issue #52 road-look sheets (photo-judged road lanes are parked); the API's own nearest thumbnail beside an orthophoto" },
-    "scripts/review/prepare-temporal-evidence.ts": { "rules": ["sort"], "why": "deterministic oldest-first inventory of cached multi-date evidence (a time series), not a pick" },
     "scripts/sculptures/pano-crops.ts": { "rules": ["api"], "why": "multi-view reconstruction input: crops from EVERY capture near a statue, so order does not choose anything" },
     "scripts/sculptures/pano-views.ts": { "rules": ["sort"], "why": "multi-view reconstruction input: every capture in date order for the reconstruction trial; no pick" },
     "scripts/street-appearance/investigate-overtoom.ts": { "rules": ["api"], "why": "source-only historical balcony cohort investigation (wants the old years on purpose)" },

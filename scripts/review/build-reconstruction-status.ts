@@ -59,7 +59,6 @@ ul{color:var(--ink)}li{margin:4px 0}
   <h1>Reconstruction status</h1>
   <p class="sub">Measured state of the pano→3DBAG pipeline. Reports only; nothing here certifies fidelity.</p>
   <a class="btn" href="./pano-anchor.html?task=expanded">Open the anchor tool (12 panos / ${data.task?.markers ?? 0} markers)</a>
-  <a class="btn alt" href="./reconstruction-workbench.html">Open the workbench</a>
 
   <h2>Panorama boresight calibration</h2>
   <p class="sub">Held-out residual fits the boresight on a calibration split and measures the validation split, so it is not fitted on itself.</p>

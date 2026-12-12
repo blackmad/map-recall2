@@ -25,7 +25,9 @@ test('categories: the most specific FSQ path wins, a null stops a broader rule',
   assert.deepEqual(fsqRule('Dining and Drinking > Restaurant > Italian Restaurant'), { amenity: 'restaurant' });
   assert.deepEqual(fsqRule('Retail > Food and Beverage Retail > Chocolate Store'), { shop: 'chocolate' });
   assert.deepEqual(fsqRule('Retail > Pet Store'), { shop: 'pet' });
-  assert.equal(fsqRule('Health and Medicine > Dentist'), undefined);
+  assert.deepEqual(fsqRule('Health and Medicine > Dentist'), { amenity: 'dentist', healthcare: 'dentist' });
+  assert.deepEqual(fsqRule('Health and Medicine > Physician > Doctor\'s Office'), { amenity: 'doctors', healthcare: 'doctor' });
+  assert.equal(fsqRule('Health and Medicine > Hospital'), undefined);
   // Every rule key is a whole path (no trailing separators) and maps to OSM-style tags or null.
   for (const [k, v] of Object.entries(FSQ_TAGS)) { assert.ok(!/>\s*$/.test(k), k); assert.ok(v === null || Object.keys(v).length > 0, k); }
 });
@@ -44,7 +46,8 @@ test('the template an FSQ place takes is the one an OSM node of its kind takes (
     ['Coffeeshop Kashmir', ['Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop'], 'coffeeshop'],
     ['Café de Druif', ['Dining and Drinking > Bar > Pub'], 'brownBar'],
     ['Door 74', ['Dining and Drinking > Bar > Cocktail Bar'], null],
-    ['Tandarts', ['Health and Medicine > Dentist'], null],
+    ['TTH Oldenbarneveldt', ['Health and Medicine > Dentist'], null], // a round-4 trade: indie2 off here; see below
+    ['OLVG', ['Health and Medicine > Hospital'], null],
     // The first category any rule covers decides; an uncovered first category is skipped.
     ['Corner', ['Retail > Miscellaneous Store', 'Retail > Food and Beverage Retail > Grocery Store'], 'minimarket'],
   ];
@@ -52,6 +55,20 @@ test('the template an FSQ place takes is the one an OSM node of its kind takes (
   g2.__canalRecallRetailIndie2 = false;
   try { for (const [name, labels, want] of cases) { const t = fsqTags(name, labels); assert.equal(t ? templateForTags(t) : null, want, `${name} ${labels[0]}`); } } finally { delete g2.__canalRecallRetailIndie2; }
   assert.deepEqual(fsqTags('X', []), null);
+});
+
+// Lane shop-sources-20261212 (feedback 3a9bf439, TTH Oldenbarneveldt at Bilderdijkstraat 44): with the default flags a
+// practice takes what an OSM node of its kind takes, the dentist and doctor the pale dentalClinic board.
+test('health: a dentist, doctor and physio take their OSM kind\'s template', () => {
+  for (const [name, label, want, tags] of [
+    ['TTH Oldenbarneveldt', 'Health and Medicine > Dentist', 'dentalClinic', { amenity: 'dentist', healthcare: 'dentist' }],
+    ['Huisartsenpraktijk', 'Health and Medicine > Physician > Doctor\'s Office', 'dentalClinic', { amenity: 'doctors', healthcare: 'doctor' }],
+    ['Fysio Beter', 'Health and Medicine > Physical Therapy Clinic', 'famHealth', { healthcare: 'physiotherapist' }],
+  ] as const) {
+    const t = fsqTags(name, [label]);
+    assert.deepEqual(t, { ...tags, name });
+    assert.equal(templateForTags(t!), want, name);
+  }
 });
 
 test(`freshness: refreshed on or after ${FSQ_FRESH_FROM} and not closed`, () => {
@@ -84,4 +101,33 @@ test('byte-identical off: a pand only FSQ filled draws as the pand without the r
   // A row OSM (not FSQ) staged is not the flag's: it draws with the flag off.
   const osmRow = draw({ ...withRow(0), fsq: [] }, false);
   assert.equal(osmRow.mesh?.retailFront?.template, 'boutique');
+});
+
+test('health: street-level addresses only, a vet filed as a doctor is a vet', async () => {
+  const { fsqHealthGate, upperFloorAddress } = await import('./retailFsq.js');
+  for (const nr of ['94-1', '12 II', '3 hoog', '8-bov', '20-2']) assert.ok(upperFloorAddress(nr), nr);
+  for (const nr of ['44', '44-H', '105a', '82-84', '61A-H', '150-152']) assert.ok(!upperFloorAddress(nr), nr);
+  assert.ok(fsqHealthGate('Health and Medicine > Dentist', '44'));
+  assert.ok(!fsqHealthGate('Health and Medicine > Dentist', undefined), 'no address');
+  assert.ok(!fsqHealthGate('Health and Medicine > Physician > Doctor\'s Office', '94-1'), 'upper floor');
+  assert.ok(fsqHealthGate('Retail > Pharmacy', undefined), 'not a health practice: the old rules');
+  assert.deepEqual(fsqTags('Dierenkliniek De Wingerd', ['Health and Medicine > Physician > Doctor\'s Office']), { amenity: 'veterinary', name: 'Dierenkliniek De Wingerd' });
+});
+
+// Named regression (feedback 3a9bf439, 2026-12-12): TTH Oldenbarneveldt B.V., a dentist Foursquare places at
+// Bilderdijkstraat 44 (BAG 44-H, winkel unit 0363010000585920 in pand 0363100012065764), draws there through the normal
+// FSQ path. Its KvK seat is Van Oldenbarneveldtstraat 48-A (VBO 0363010001163749, overige gebruiksfunctie, pand
+// 0363100012137990, the Albert Heijn's), 7 m from the note's pose: which address is the live practice awaits David.
+test('regression: TTH Oldenbarneveldt draws as a dental practice at Bilderdijkstraat 44', async () => {
+  const fs = await import('node:fs');
+  const hosts = JSON.parse(fs.readFileSync('data/retail-ground/source-hosts.json', 'utf8')) as { adds: Array<{ id: string; source: string; pand?: string; tags: Record<string, string> }> };
+  const add = hosts.adds.find(a => a.id === 'fsq:4dd2302545dd9197faef9d64');
+  assert.ok(add, 'the FSQ add is applied');
+  assert.equal(add!.pand, '0363100012065764');
+  assert.equal(add!.tags.amenity, 'dentist');
+  const x = JSON.parse(fs.readFileSync('data/retail-ground/shop-templates.json', 'utf8')) as { templates: string[]; buildings: Record<string, [number, ...unknown[]]>; fsq?: string[] };
+  const row = x.buildings['NL.IMBAG.Pand.0363100012065764'];
+  assert.ok(row, 'a row on the 44-H pand');
+  assert.equal(x.templates[row[0]], 'dentalClinic');
+  assert.ok(x.fsq?.includes('NL.IMBAG.Pand.0363100012065764'), 'an FSQ row (`?retailFsq=0` turns it off)');
 });

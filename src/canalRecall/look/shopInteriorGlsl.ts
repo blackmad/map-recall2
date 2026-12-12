@@ -54,7 +54,11 @@ void shopGoodsParallaxSample(vec2 atlasUv, float layer, out vec3 outCol, out flo
   vec3 B = normalize(vShopUp - N * dot(vShopUp, N));
   vec3 T = normalize(cross(B, N));
 
+#ifdef SHOP_PANE_FILL
+  float roomDepth = 0.35; // shopCellRooms.ts PANE_FILL_GOODS_DEPTH (?paneFill)
+#else
   float roomDepth = 1.05;
+#endif
   float dx = dot(V, T) / 0.85;
   float dy = dot(V, B);
   float dz = max(0.06, dot(V, -N));
@@ -109,7 +113,11 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   vec3 T = normalize(cross(B, N));
 
   // Analytical ray-box intersection against a virtual 3D room [0,1] x [0,1] x [0, roomDepth]
+#ifdef SHOP_PANE_FILL
+  float roomDepth = 0.5; // shopCellRooms.ts PANE_FILL_ROOM_DEPTH (?paneFill)
+#else
   float roomDepth = 1.35;
+#endif
   vec2 clampedUv = clamp(uv, vec2(0.002), vec2(0.998));
   float dx = dot(V, T) / aspect;
   float dy = dot(V, B);

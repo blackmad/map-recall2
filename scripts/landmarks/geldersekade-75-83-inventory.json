@@ -1,0 +1,244 @@
+{
+ "schemaVersion": 1,
+ "id": "geldersekade-75-83",
+ "pand": "0363100012165698",
+ "brief": "scripts/landmarks/geldersekade-75-83-brief.md",
+ "signature": [
+  "g75-dakhuis",
+  "g77-top",
+  "g77-balcony",
+  "g79-cornice",
+  "g83-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-287",
+   "bearing": 287,
+   "lengthM": 27.3,
+   "centre": [
+    4.901851,
+    52.3744361
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000433",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "g75-dakhuis",
+     "kind": "crest",
+     "where": "75 (gm 212012, E.M. Rood 1902): the big dakhuis over the lijst, its window, flat cornice and white claws",
+     "approxSizeM": [
+      2.7,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "a brick block standing back 1.5 m on the front, its window, a white cornice, foot scrolls for the claws, the hoist beam"
+    },
+    {
+     "id": "g75-pinnacles",
+     "kind": "other",
+     "where": "75: the natural-stone corner pedestals over the lijst",
+     "approxSizeM": [
+      0.45,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "white pedestals with caps; the carved finials not drawn"
+    },
+    {
+     "id": "g75-bands",
+     "kind": "other",
+     "where": "75: sandstone bands and blocks at the window heads, the corner quoins",
+     "approxSizeM": [
+      5.4,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "white bands, head blocks and alternating quoin blocks"
+    },
+    {
+     "id": "g75-door",
+     "kind": "window-shape",
+     "where": "75: the door at the left of the raised ground floor",
+     "approxSizeM": [
+      0.85,
+      2.85
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "door with transom"
+    },
+    {
+     "id": "g77-pui",
+     "kind": "other",
+     "where": "77 (gm 212013, J.W. & G.W. Meijer 1890): the painted stone bel-etage with Tuscan pilasters",
+     "approxSizeM": [
+      5.9,
+      5.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "white pui band with four pilasters; the diamond heads of the pilasters not drawn"
+    },
+    {
+     "id": "g77-arches",
+     "kind": "window-shape",
+     "where": "77: segment arches with white voussoir blocks over the first and third floors",
+     "approxSizeM": [
+      1.3,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "segmental heads and white segBands"
+    },
+    {
+     "id": "g77-balcony",
+     "kind": "canopy",
+     "where": "77: the balcony on the second floor, its railing and consoles",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "cantilevered slab with a bar railing and two consoles"
+    },
+    {
+     "id": "g77-top",
+     "kind": "crest",
+     "where": "77: the top with sloping sides, flat crown, mannerist corner pieces and three round-arched attic windows",
+     "approxSizeM": [
+      4.9,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "brick trapezoid with white copings and crown, corner pedestals and foot scrolls, three windows under round arches"
+    },
+    {
+     "id": "g77-date",
+     "kind": "sign",
+     "where": "77: the 1890 date in the frieze under the top",
+     "approxSizeM": [
+      0.8,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "dateStone 1890"
+    },
+    {
+     "id": "g77-bands",
+     "kind": "other",
+     "where": "77: sandstone bands across the brick",
+     "approxSizeM": [
+      5.9,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "how": "white stripes between the windows"
+    },
+    {
+     "id": "g79-cornice",
+     "kind": "other",
+     "where": "79 (gm 200151): the white wooden cornice on consoles with its frieze",
+     "approxSizeM": [
+      5.5,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002031_pano_0000_000125",
+     "how": "white frieze, three consoles, projecting crown; the carving on the consoles not drawn"
+    },
+    {
+     "id": "g79-pui",
+     "kind": "other",
+     "where": "79: the white pui with pilasters, recessed door and two windows",
+     "approxSizeM": [
+      5.5,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002031_pano_0000_000125",
+     "how": "white pui band, four pilasters, door and shop windows"
+    },
+    {
+     "id": "g79-anchors",
+     "kind": "other",
+     "where": "79: the decorative wall anchors",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002031_pano_0000_000125",
+     "how": "plain dark discs"
+    },
+    {
+     "id": "g83-neck",
+     "kind": "crest",
+     "where": "83 (rm 1148, halsgevel XVIIIb): the neck gable with white claws and crown",
+     "approxSizeM": [
+      4.4,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000434",
+     "how": "neckGable with white claws, cornice and segmental crown; the carving not drawn"
+    },
+    {
+     "id": "g83-pui",
+     "kind": "other",
+     "where": "83: the white pui with its door and shop windows (gesneden puibalk)",
+     "approxSizeM": [
+      4.4,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000434",
+     "how": "white pui band and openings; the carving of the puibalk not drawn"
+    },
+    {
+     "id": "g79-hoist",
+     "kind": "other",
+     "where": "79: the hoist beam over the cornice",
+     "approxSizeM": [
+      0.3,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002031_pano_0000_000125",
+     "how": "the kit hoist beam over a white block"
+    },
+    {
+     "id": "signs",
+     "kind": "sign",
+     "where": "street name signs on 75 and posters",
+     "approxSizeM": [
+      0.6,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001981_pano_0000_000433",
+     "skip": {
+      "reason": "temporary",
+      "note": "street furniture and posters"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -177,8 +177,10 @@ export function fillShopSlot(sf: ShopfrontIntent, d: SlotDecision): ShopfrontInt
 // Corner and side faces.
 
 export type P2 = [number, number];
-export interface Seg { a: P2; b: P2 }
-export interface SideFace { a: P2; b: P2; n: P2; lengthM: number; streetM: number }
+/** A segment; a street's carries its name (lane shopfront-feedback-20261212: a BAG unit's street must be the side's). */
+export interface Seg { a: P2; b: P2; name?: string }
+/** `street`: the name of the street the side's nearest ray meets, when the street segments carry names. */
+export interface SideFace { a: P2; b: P2; n: P2; lengthM: number; streetM: number; street?: string }
 
 /** Distance along the ray (o, d unit) to segment s, or Infinity. */
 export function rayHit(o: P2, d: P2, s: Seg): number {
@@ -213,15 +215,16 @@ export function sideStreetFaces(rings: P2[][], frontNormal: P2, obstacles: reado
       if (len < o.minLengthM) continue;
       const n: P2 = [sign * dy / len, -sign * dx / len];
       if (Math.abs((n[0] * frontNormal[0] + n[1] * frontNormal[1]) / fl) >= o.maxFrontDot) continue;
-      let best = Infinity;
+      let best = Infinity, name: string | undefined;
       for (const f of [0.25, 0.5, 0.75]) {
         const p: P2 = [a[0] + dx * f + n[0] * 0.05, a[1] + dy * f + n[1] * 0.05];
-        const street = Math.min(...streets.map(s => rayHit(p, n, s)));
+        let street = Infinity, hitName: string | undefined;
+        for (const s of streets) { const h = rayHit(p, n, s); if (h < street) { street = h; hitName = s.name; } }
         if (!(street <= o.reachM)) continue;
         const blocked = Math.min(Infinity, ...obstacles.map(s => rayHit(p, n, s)));
-        if (blocked >= street) best = Math.min(best, street);
+        if (blocked >= street && street < best) { best = street; name = hitName; }
       }
-      if (Number.isFinite(best)) out.push({a, b, n, lengthM: +len.toFixed(2), streetM: +best.toFixed(2)});
+      if (Number.isFinite(best)) out.push({a, b, n, lengthM: +len.toFixed(2), streetM: +best.toFixed(2), ...(name ? {street: name} : {})});
     }
   }
   return out;
@@ -244,21 +247,56 @@ export function segDistance(p: P2, a: P2, b: P2): number {
 }
 
 /**
- * Why a side face draws a shopfront, or null: an OSM shop of the pand nearer that face than the front; a BAG shop unit
- * addressed on another street than the front; or a BAG shop unit in a corner pand whose front is a shop (the shop wraps
- * the corner, PC Hooftstraat 29 / Hobbemastraat). `toPlane` maps the OSM lng/lat into the faces' frame.
+ * Lane shopfront-feedback-20261212 (TODO "Hudsonhof return drawn as a shop"): how far a side face's shop evidence
+ * reaches. Pand 0363100012085815 (Jan Evertsenstraat 121-125, face evertsen-91-135) is a 94-unit courtyard block; the
+ * Dirk node stands on its Mercatorplein side, 60-80 m from every side face, yet "nearer the side than the front" held
+ * for four of them, so 115 m of residential ground floor (the 24 m Hudsonhof return among them) drew Dirk glass.
+ *  - `osmReachM`: an OSM shop counts for a side only within this of it (retailHosting.ts FRONT_SNAP_M: a node sits by
+ *    its entrance; the template front takes the same reach).
+ *  - `cornerM`: a BAG unit has no position, so it wraps only onto a side that meets the front at a corner, its nearer
+ *    end within this of the front (shopCornerWrap.ts WRAP_SKIP_M: the chamfer a corner shop's glass walks past).
+ *  - `wrapM`: and only this far from that corner (shopCornerWrap.ts WRAP_MAX_M: the template front's corner wrap).
  */
-export function sideShopEvidence(side: SideFace, front: Seg, frontStreet: string, use: PandGroundUse | undefined, frontIsShop: boolean, toPlane: (lngLat: P2) => P2): SideEvidence | null {
+export const SIDE_EVIDENCE = {osmReachM: 6, cornerM: 8, wrapM: 9} as const;
+
+/** The side's end nearer the front, and its distance from the front segment. */
+export function sideCorner(side: SideFace, front: Seg): {at: P2; m: number} {
+  const da = segDistance(side.a, front.a, front.b), db = segDistance(side.b, front.a, front.b);
+  return da <= db ? {at: side.a, m: da} : {at: side.b, m: db};
+}
+
+/**
+ * Why a side face draws a shopfront, or null: an OSM shop of the pand within SIDE_EVIDENCE.osmReachM of that face and
+ * nearer it than the front; a BAG shop unit addressed on another street than the front (the side's own street, when
+ * known); or a BAG shop unit in a corner
+ * pand whose front is a shop (the shop wraps the corner, PC Hooftstraat 29 / Hobbemastraat). The two BAG reasons hold
+ * only for a side meeting the front (SIDE_EVIDENCE.cornerM). `toPlane` maps the OSM lng/lat into the faces' frame.
+ * `reach` null: no reach (a side the panorama read shows as shop, sideFaceReads.ts, is the photo's to bound).
+ */
+export function sideShopEvidence(side: SideFace, front: Seg, frontStreet: string, use: PandGroundUse | undefined, frontIsShop: boolean, toPlane: (lngLat: P2) => P2, reach: typeof SIDE_EVIDENCE | null = SIDE_EVIDENCE): SideEvidence | null {
   if (!use) return null;
   for (const o of use.osm ?? []) {
     if (!o.lngLat || !isShopTag(o.tags)) continue;
-    const p = toPlane(o.lngLat);
-    if (segDistance(p, side.a, side.b) + 0.5 < segDistance(p, front.a, front.b)) return 'osm-shop-on-side';
+    const p = toPlane(o.lngLat), d = segDistance(p, side.a, side.b);
+    if ((!reach || d <= reach.osmReachM) && d + 0.5 < segDistance(p, front.a, front.b)) return 'osm-shop-on-side';
   }
+  if (reach && sideCorner(side, front).m > reach.cornerM) return null;
   const shops = (use.groundUnits ?? []).filter(u => SHOP_USES.includes(u.use ?? ''));
-  if (shops.some(u => u.address && !u.address.startsWith(frontStreet))) return 'bag-shop-on-side-street';
+  // With a reach, a unit on another street counts for a side that faces that street (when the side's street is known).
+  if (shops.some(u => u.address && !u.address.startsWith(frontStreet) && (!reach || !side.street || u.address.startsWith(side.street)))) return 'bag-shop-on-side-street';
   if (shops.length && frontIsShop) return 'bag-shop-corner';
   return null;
+}
+
+/**
+ * The side face as far as its evidence reaches: an OSM shop's side whole (the node stands on it); a BAG reason's side
+ * the SIDE_EVIDENCE.wrapM from its corner with the front (null when that leaves under 2.6 m, cornerShop's minimum).
+ */
+export function sideShopExtent<S extends SideFace>(side: S, front: Seg, why: SideEvidence): S | null {
+  if (why === 'osm-shop-on-side' || side.lengthM <= SIDE_EVIDENCE.wrapM) return side;
+  const {at} = sideCorner(side, front), far = at === side.a ? side.b : side.a, len = Math.hypot(far[0] - at[0], far[1] - at[1]) || 1;
+  const end: P2 = [at[0] + (far[0] - at[0]) * SIDE_EVIDENCE.wrapM / len, at[1] + (far[1] - at[1]) * SIDE_EVIDENCE.wrapM / len];
+  return at === side.a ? {...side, b: end, lengthM: SIDE_EVIDENCE.wrapM} : {...side, a: end, lengthM: SIDE_EVIDENCE.wrapM};
 }
 
 export function osmCheckDateOf(use: PandGroundUse | undefined): string | null {

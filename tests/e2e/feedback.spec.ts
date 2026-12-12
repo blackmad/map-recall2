@@ -43,16 +43,17 @@ test('landmark image note keeps draft on failure, anchor and build context on re
   expect(gallery.sd, 'gallery capture is not uniform').toBeGreaterThan(8);
   await page.locator('.cf-preview').click({position:{x:40,y:40}});
   await page.locator('#cf-text').fill('The window grouping needs work.');
+  // Fire and forget: Save closes the dialog at once; a failed background save says so and keeps the draft.
   await page.locator('#cf-text').press('Control+Enter');
-  await expect(page.locator('.cf-dialog [role=status]')).toContainText('Not saved');
-  await expect(page.locator('.cf-dialog')).toBeVisible();
-  await page.locator('.cf-close').click();
+  await expect(page.locator('.cf-dialog')).not.toBeVisible();
+  await expect(page.locator('.cf-toast')).toContainText('Feedback not saved');
   await page.locator('.cf-note').click();
   await expect(page.locator('#cf-text')).toHaveValue('The window grouping needs work.');
   await page.locator('.cf-preview').click({position:{x:40,y:40}});
   await page.locator('#cf-text').press('Meta+Enter');
   await expect(page.locator('.cf-dialog')).not.toBeVisible();
   await expect(page.locator('.cf-note')).toBeFocused();
+  await page.waitForFunction(() => (window as any).savedFeedback);
   const saved = await page.evaluate(() => (window as any).savedFeedback);
   expect(saved.payload.target.id).toBe('allard-pierson');
   expect(saved.payload.target.anchor.x).toBeGreaterThan(0);
@@ -70,7 +71,8 @@ test('landmark image note keeps draft on failure, anchor and build context on re
 test('game feedback freezes updates and releases controls when closed', async ({page}) => {
   await mockCloud(page);
   await openRoute(page, {travelMode:'car'});
-  await page.waitForFunction(() => !!(window as any).canalRecallGame.vectorMap?.map?.isStyleLoaded?.());
+  // The default engine is the game's own (no MapLibre map to wait on): wait for the ride and a world canvas.
+  await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && !!g.vectorMap?.frameCanvas?.(); }, null, { timeout: 90_000 });
   await page.locator('.cf-launch').click();
   expect(await page.evaluate(() => (window as any).canalRecallGame._feedbackOpen)).toBe(true);
   const position = await page.evaluate(() => { const g=(window as any).canalRecallGame; g._update(1); return {x:g.player.x,y:g.player.y}; });
@@ -78,6 +80,7 @@ test('game feedback freezes updates and releases controls when closed', async ({
   expect(await page.evaluate(() => { const g=(window as any).canalRecallGame; return {x:g.player.x,y:g.player.y}; })).toEqual(position);
   await page.locator('.cf-save').click();
   await expect(page.locator('.cf-dialog')).not.toBeVisible();
+  await page.waitForFunction(() => (window as any).savedFeedback);
   const saved = await page.evaluate(() => (window as any).savedFeedback);
   expect(saved.payload.context.city).toBe('amsterdam');
   expect(saved.payload.context.travelMode).toBeTruthy();
@@ -92,7 +95,8 @@ test('game feedback freezes updates and releases controls when closed', async ({
 test('game feedback preview shows the map and HUD, not a black frame', async ({page}) => {
   await mockCloud(page);
   await openRoute(page, {travelMode:'car'});
-  await page.waitForFunction(() => !!(window as any).canalRecallGame.vectorMap?.map?.isStyleLoaded?.());
+  // The default engine is the game's own (no MapLibre map to wait on): wait for the ride and a world canvas.
+  await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && !!g.vectorMap?.frameCanvas?.(); }, null, { timeout: 90_000 });
   await page.waitForTimeout(3000);
   await page.locator('.cf-launch').evaluate((b: HTMLElement) => b.click());
   const stats = await previewStats(page);

@@ -5,6 +5,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop, stoopFront} from './canal-front-kit';
 import {bellCrestOutline, gableWall} from './shell-gable-fit';
 import source from './prinsengracht-318-332-footprints.json';
 
@@ -118,27 +119,32 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
 
   // ---- 318: three bays, door on the right, white cornice ---------------------------------------------------------------
   const b318 = [1.1, 2.9, 4.7];
-  const f318 = front('w01-94', L318, [[1.5, C.hard], [99, C.b318]], [
-    ...cells(b318.slice(0, 2), 1.15, [[2.2, 4.5]], SASH(2, 3)),
-    {s: 4.7, w: 1.0, y: [1.6, 4.35], o: DOOR()},
-    {s: 4.7, w: 1.0, y: [4.5, 5.05], o: SASH(2, 1)},
+  // the ground storey is a grey-painted pui at street level under a white fascia: a door at each end, two transomed windows
+  // between (b_20241216_0911_Track22_Sphere_00011 / recording_2025-06-16_04-42-37_02330; no stoop, no souterrain)
+  const f318 = front('w01-94', L318, [[4.9, C.hard], [99, C.b318]], [
+    ...cells([0.8, 4.4], 0.9, [[0.05, 2.9]], DOOR()),
+    ...cells([0.8, 4.4], 0.9, [[3.05, 3.65]], SASH(1, 1)),
+    ...cells([2.0, 3.2], 1.1, [[1.0, 4.35]], {...SASH(2, 1), bars: [2.5]}),
     ...cells(b318, 1.15, [[6.2, 7.9], [9.1, 10.8], [12.1, 13.6]], SASH(2, 3)),
   ], (t, F) => {
-    for (const s of [4.1, 5.3]) slab(t, F.f, s, 1.5, 0.18, 3.7, 0.08, C.white, 0);
-    slab(t, F.f, 4.7, 5.2, 1.5, 0.22, 0.16, C.white, 0);
-    slab(t, F.f, 4.7, 0, 1.6, 1.5, 1.2, C.hard, 0);
+    longBand(t, F, 0, L318.L, 4.9, 5.45, 0.14, C.white);
     longBand(t, F, 0, L318.L, 14.2, 14.55, 0.08, C.white);
     longBand(t, F, 0, L318.L, 14.55, 14.9, 0.4, C.white);
   });
 
   // ---- 320: two floors under the tall bell ------------------------------------------------------------------------------
   const ax320 = L320.L / 2, b320 = [ax320 - 1.65, ax320, ax320 + 1.65];
-  const f320 = front('w01-94', L320, [[1.5, C.hard], [99, C.bBell]], [
+  // a white-plastered souterrain with two windows and its door under the stoop; the bel-etage's two doors at 1.55 reached by a
+  // flight descending south along the front, iron rails (recording_2025-06-16_04-42-37_02330, June 2025)
+  const f320 = front('w01-94', L320, [[1.55, C.white], [99, C.bBell]], [
+    ...cells([b320[0], b320[1]], 1.0, [[0.3, 1.25]], SASH(2, 1)),
+    {s: b320[2], w: 0.8, y: [0.05, 1.3], o: DOOR()},
     ...cells([b320[0], b320[1]], 1.1, [[2.3, 4.6]], SASH(2, 3)),
-    {s: b320[2], w: 1.0, y: [1.6, 4.6], o: DOOR(2.5)},
+    ...cells([b320[2] - 0.4, b320[2] + 0.4], 0.72, [[1.6, 4.0]], DOOR()),
+    {s: b320[2], w: 1.52, y: [4.15, 4.6], o: SASH(2, 1)},
     ...cells(b320, 1.1, [[5.9, 7.6], [8.7, 10.3]], SASH(2, 3)),
   ], (t, F) => {
-    slab(t, F.f, b320[2], 0, 1.5, 1.5, 1.1, C.hard, 0);
+    stoop(t, F.f, {t0: b320[2] - 0.95, t1: Math.min(L320.L - 0.05, b320[2] + 0.95), top: 1.55, depth: 1.25, flights: [{t: b320[2] - 0.95, dir: -1, n: 5}], stone: C.hard, rail: C.slate});
     longBand(t, F, 0, L320.L, 10.45, 10.6, 0.08, C.white);
     gableWall(t, F.f, bellCrestOutline({axis: ax320, half: L320.L / 2 - 0.05, neckHalf: 0.85, footY: 10.6, shoulderY: 13.0, neckTopY: 14.6}), 0.35, C.bBell, 0.05);
     faceWindow(t, F, ax320, 11.0, 1.0, 1.2, 0.05);
@@ -147,7 +153,11 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
 
   // ---- 322: pui, three bays on four floors, the bell ---------------------------------------------------------------------
   const ax322 = L322.L / 2, b322 = [ax322 - 1.75, ax322, ax322 + 1.75];
-  const f322 = front('w01-94', L322, [[1.4, C.hard], [99, C.bBell]], [
+  // a white souterrain (two windows and its door at street level) under the raised pui; the bel-etage's doors at 1.55 up a
+  // flight running straight out to the pavement (recording_2025-06-16_04-42-37_02332, June 2025)
+  const f322 = front('w01-94', L322, [[1.55, C.white], [99, C.bBell]], [
+    ...cells([0.5, 2.55], 0.7, [[0.3, 1.3]], SASH(2, 1)),
+    {s: 1.52, w: 0.8, y: [0.05, 1.35], o: DOOR()},
     ...cells([b322[0], b322[1]], 1.35, [[1.9, 3.4]], SHOP(2)),
     ...cells([b322[0], b322[1]], 1.35, [[3.6, 4.9]], SASH(2, 1)),
     {s: b322[2], w: 1.1, y: [1.6, 4.9], o: DOOR(2.5)},
@@ -155,7 +165,8 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     ...cells([b322[0], b322[2]], 0.7, [[13.25, 14.2]], SASH(1, 2)),
     {s: ax322, w: 1.15, y: [13.0, 14.3], o: SASH(2, 2)},
   ], (t, F) => {
-    pui(t, F, L322.L, [0.15, (b322[0] + b322[1]) / 2, (b322[1] + b322[2]) / 2, L322.L - 0.15], 5.0);
+    pui(t, F, L322.L, [0.15, (b322[0] + b322[1]) / 2, (b322[1] + b322[2]) / 2, L322.L - 0.15], 5.0, 1.55);
+    stoopFront(t, F.f, {t: b322[2], w: 1.7, top: 1.55, depth: 0.9, n: 4, stone: C.hard, rail: C.slate});
     gableWall(t, F.f, bellCrestOutline({axis: ax322, half: L322.L / 2 - 0.05, neckHalf: 0.9, footY: 14.4, shoulderY: 16.1, neckTopY: 16.7}), 0.35, C.bBell, 0.05);
     faceWindow(t, F, ax322, 15.0, 0.65, 0.95, 0.05);
     slab(t, F.f, ax322, 16.85, 0.3, 0.3, 0.1, C.white, 0.05);
@@ -164,12 +175,16 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
 
   // ---- 324: glazed pui, three bays on four floors, the neck with its cornice cap -----------------------------------------
   const ax324 = L324.L / 2, b324 = [ax324 - 1.65, ax324, ax324 + 1.65];
-  const f324 = front('w01-94', L324, [[1.4, C.hard], [99, C.bBell]], [
-    ...cells(b324, 1.4, [[1.6, 3.45]], SHOP(2)),
+  // the glazed pui runs down to a low white sill at the pavement (no souterrain): four lights and the door on the right
+  // (recording_2025-06-16_04-42-37_02333, June 2025)
+  const f324 = front('w01-94', L324, [[0.4, C.white], [99, C.bBell]], [
+    ...cells([b324[0], b324[1]], 1.4, [[0.45, 3.45]], SHOP(2)),
+    {s: b324[2] - 0.38, w: 0.62, y: [0.45, 3.45], o: SHOP(1)},
+    {s: b324[2] + 0.38, w: 0.78, y: [0.05, 3.45], o: DOOR()},
     ...cells(b324, 1.4, [[3.8, 4.5]], SASH(3, 1)),
     ...cells(b324, 1.15, [[5.1, 6.9], [7.6, 9.5], [10.05, 11.8], [12.9, 14.2]], SASH(2, 3)),
   ], (t, F) => {
-    pui(t, F, L324.L, [0.15, (b324[0] + b324[1]) / 2, (b324[1] + b324[2]) / 2, L324.L - 0.15], 4.6);
+    pui(t, F, L324.L, [0.15, (b324[0] + b324[1]) / 2, (b324[1] + b324[2]) / 2, L324.L - 0.15], 4.6, 0);
     longBand(t, F, 0, L324.L, 3.5, 3.72, 0.1, C.white);
     neckGable(t, F.f, {x0: 0.05, x1: L324.L - 0.05, axis: ax324, neckHalf: 1.4, shoulderY: 14.6, clawTopY: 16.3,
       corniceY: 17.55, corniceH: 0.25, corniceHalf: 1.6, apexY: 18.0, crown: 'segment', thick: 0.35, footScroll: false},

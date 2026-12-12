@@ -14,6 +14,7 @@ import { shopVarietyOn } from './shopVariety.js';
 import { SALON3 } from './retailR3.js';
 import { retailIndie3On } from './retailIndie3.js';
 import { SALON3_ACCEPTED, SALON4_ACCEPTED } from './retailIndependents.js';
+import { paneFillOn } from './shopCellRooms.js';
 
 /** A pane tile's width on the wall (m): a pane wider than 1.5 tiles takes two, and so on. */
 export const GOODS_TILE_M = 1.15;
@@ -821,7 +822,10 @@ function shade(hex: string, k: number): string {
 function glassOver(p: P, lit: number): void {
   const c = p.c;
   c.fillStyle = `rgba(22,18,14,${(0.5 - 0.3 * lit).toFixed(3)})`; c.fillRect(0, 0, W, H);
-  vgrad(p, 0, 0, W, H * 0.4, [[0, 'rgba(150,164,174,0.55)'], [0.5, 'rgba(140,154,164,0.25)'], [1, 'rgba(150,164,174,0)']]);
+  // Lane shop-glass-20261212 (`?paneFill`, shopCellRooms.ts; notes 60832119, cdcf78a1 "half window"): the shader's glass
+  // already reflects the sky (shopInteriorGlsl.ts Fresnel), so the painted reflection is a faint gradient over the top fifth.
+  if (paneFillOn()) vgrad(p, 0, 0, W, H * 0.2, [[0, 'rgba(150,164,174,0.2)'], [1, 'rgba(150,164,174,0)']]);
+  else vgrad(p, 0, 0, W, H * 0.4, [[0, 'rgba(150,164,174,0.55)'], [0.5, 'rgba(140,154,164,0.25)'], [1, 'rgba(150,164,174,0)']]);
   poly(p, [[W * 0.58, 0], [W * 0.78, 0], [W * 0.38, H], [W * 0.18, H]], 'rgba(214,222,228,0.08)');
   // The frame's shadow along the head and one side: the glass sits back in its frame.
   vgrad(p, 0, 0, W, 10, [[0, 'rgba(0,0,0,0.45)'], [1, 'rgba(0,0,0,0)']]);

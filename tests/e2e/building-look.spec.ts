@@ -31,7 +31,14 @@ test('photo look only: a saved storybook look and a URL look load as photo, Sett
   // No look switches remain on the world view.
   expect(await page.evaluate(() => { const v = (window as any).canalRecallGame.vectorMap; return [typeof v.setBuildingLook, typeof v.setBuildingLookPreference, typeof v.setBuildingsLook]; })).toEqual(['undefined', 'undefined', 'undefined']);
   // B is no longer bound: the look, the saved settings and the HUD stay as they were.
-  for (let i = 0; i < 4; i++) await page.keyboard.press('b');
+  // Dispatched in the page, not page.keyboard.press: on the loaded CI runner the trusted key event waited on the
+  // renderer's input ack past the 240 s budget (main 6a2f715a57, 17735f3abc's successor 8357b2fa2f twice). The
+  // game's handler is a plain window keydown listener (input.js), so a synthetic event exercises the same binding.
+  await page.evaluate(() => {
+    for (let i = 0; i < 4; i++) {
+      for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key: 'b', code: 'KeyB', bubbles: true }));
+    }
+  });
   await page.waitForTimeout(500);
   expect(await look()).toBe('photo');
   expect(await savedLook()).toBeUndefined();

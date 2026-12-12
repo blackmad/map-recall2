@@ -79,18 +79,18 @@
     }
     return total;
   }
-  function computeRouteRibbon(input) {
+  function computeRouteRibbon(input2) {
     const axes = [];
-    const recall = input.attempts > 0 ? input.correct / input.attempts : 0;
+    const recall = input2.attempts > 0 ? input2.correct / input2.attempts : 0;
     axes.push({ id: "recall", label: "Recall", weight: 0.5, score: recall });
     let aidCost = 0;
     for (const [aid, cost] of Object.entries(RIBBON_AID_COST)) {
-      if (input.aidsUsed[aid]) aidCost += cost;
+      if (input2.aidsUsed[aid]) aidCost += cost;
     }
-    const selfReliance = 1 - aidCost + (input.typedAnswers ? TYPING_SELF_RELIANCE_BONUS : 0);
+    const selfReliance = 1 - aidCost + (input2.typedAnswers ? TYPING_SELF_RELIANCE_BONUS : 0);
     axes.push({ id: "aids", label: "Unaided", weight: 0.25, score: clamp01(selfReliance) });
-    if (input.idealPx > 0 && input.actualPx > 0) {
-      const ratio = Math.min(1, input.idealPx / input.actualPx);
+    if (input2.idealPx > 0 && input2.actualPx > 0) {
+      const ratio = Math.min(1, input2.idealPx / input2.actualPx);
       axes.push({
         id: "efficiency",
         label: "Efficiency",
@@ -1994,7 +1994,7 @@
       px -= 1;
       ctx.font = `700 ${px}px "Barlow Condensed", system-ui, sans-serif`;
     }
-    lines.forEach((line, index) => ctx.fillText(line, size / 2, size / 2 + (index - (lines.length - 1) / 2) * px * 1.05));
+    lines.forEach((line, index2) => ctx.fillText(line, size / 2, size / 2 + (index2 - (lines.length - 1) / 2) * px * 1.05));
     ctx.restore();
     punchPerforations(ctx, size);
   }
@@ -2048,11 +2048,11 @@
     }
     return canvas;
   }
-  function drawArrivalStamp(ctx, input) {
+  function drawArrivalStamp(ctx, input2) {
     const size = ARRIVAL_STAMP_HEIGHT;
-    const { x, y } = input;
+    const { x, y } = input2;
     const art = stampArtNow();
-    const image = art ? art.buurtStampCanvas(input.name) : plainStamp(input.name, size * 3);
+    const image = art ? art.buurtStampCanvas(input2.name) : plainStamp(input2.name, size * 3);
     ctx.save();
     ctx.translate(x + size / 2, y + size / 2);
     ctx.rotate(-0.05);
@@ -2062,18 +2062,18 @@
     if (image) ctx.drawImage(image, -size / 2, -size / 2, size, size);
     ctx.restore();
     const textX = x + size + 14;
-    const room = Math.max(40, input.x + input.width - textX);
+    const room = Math.max(40, input2.x + input2.width - textX);
     ctx.save();
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#b4682c";
-    ctx.font = `700 11px ${input.fontMono}`;
-    ctx.fillText(t(input.isNew ? "stamps.cardLabel" : "stamps.cardLabelAgain"), textX, y + 18, room);
+    ctx.font = `700 11px ${input2.fontMono}`;
+    ctx.fillText(t(input2.isNew ? "stamps.cardLabel" : "stamps.cardLabelAgain"), textX, y + 18, room);
     ctx.fillStyle = "#1f1c17";
     ctx.font = '700 19px "Barlow Condensed", system-ui, sans-serif';
-    ctx.fillText(input.name, textX, y + 40, room);
-    const held = !input.held ? "" : input.total ? t("stamps.heldOf", { count: input.held, total: input.total }) : t(input.held === 1 ? "stamps.held.one" : "stamps.held.other", { count: input.held });
-    const foot = [held, input.more ? t("stamps.more", { count: input.more }) : ""].filter(Boolean).join("  \xB7  ");
+    ctx.fillText(input2.name, textX, y + 40, room);
+    const held = !input2.held ? "" : input2.total ? t("stamps.heldOf", { count: input2.held, total: input2.total }) : t(input2.held === 1 ? "stamps.held.one" : "stamps.held.other", { count: input2.held });
+    const foot = [held, input2.more ? t("stamps.more", { count: input2.more }) : ""].filter(Boolean).join("  \xB7  ");
     if (foot) {
       ctx.fillStyle = "#6d655a";
       ctx.font = "600 12px system-ui, sans-serif";
@@ -2241,8 +2241,8 @@
   }
 
   // src/canalRecall/game/finishStory.ts
-  function finishStory(input) {
-    const { gain, destinationName, cityName, newPassportStamps, placeStreak } = input;
+  function finishStory(input2) {
+    const { gain, destinationName, cityName, newPassportStamps, placeStreak } = input2;
     const dest = destinationName || t("finish.destination");
     const bits = [];
     const count = (one, other, value) => bits.push(t(value === 1 ? one : other, { count: value }));
@@ -2253,7 +2253,7 @@
     const detail = bits.length ? t("finish.sticks", { city: cityName }) : t("finish.cleanRide");
     const passport = newPassportStamps.length ? t("finish.passport", { stamps: `${newPassportStamps.slice(0, 3).join(", ")}${newPassportStamps.length > 3 ? "\u2026" : ""}` }) : null;
     const streak = placeStreakLabel(placeStreak);
-    const guestTease = !input.signedIn && input.recallAvailable ? t("account.guestNote") : null;
+    const guestTease = !input2.signedIn && input2.recallAvailable ? t("account.guestNote") : null;
     return { headline, detail, passport, streak, guestTease };
   }
 
@@ -2267,40 +2267,40 @@
     for (let i = 0; i < salt.length; i++) h = h * 31 + salt.charCodeAt(i) >>> 0;
     return items[h % items.length];
   }
-  function missionBrief(input) {
-    const brief = composeBrief(input);
-    const due = input.reviewDueNearRoute ?? 0;
+  function missionBrief(input2) {
+    const brief = composeBrief(input2);
+    const due = input2.reviewDueNearRoute ?? 0;
     if (due > 0) return {
       ...brief,
       tease: due === 1 ? t("mission.reviewOne") : t("mission.reviewMany", { count: due })
     };
     return brief;
   }
-  function composeBrief(input) {
-    const rawDestination = (input.destinationName || "").trim();
+  function composeBrief(input2) {
+    const rawDestination = (input2.destinationName || "").trim();
     const dest = rawDestination || t("mission.destination");
-    const salt = `${input.cityName}|${dest}|${input.travelMode}|${input.routePattern}`;
-    if (input.routePattern === "home") {
-      const km = input.homeLearningRadiusKm || 0;
+    const salt = `${input2.cityName}|${dest}|${input2.travelMode}|${input2.routePattern}`;
+    if (input2.routePattern === "home") {
+      const km = input2.homeLearningRadiusKm || 0;
       const key = pick([0, 1], salt) === 0 ? km > 0 ? "mission.home.1" : "mission.home.2" : "mission.home.3";
       return {
         line: t(key, { km: km.toFixed(1) }),
-        tease: input.hasColdOpenReview ? t("mission.reviewFirstMinute") : void 0
+        tease: input2.hasColdOpenReview ? t("mission.reviewFirstMinute") : void 0
       };
     }
-    if (input.routePattern === "here") {
+    if (input2.routePattern === "here") {
       const key = rawDestination ? pick(HERE, salt) : "mission.here.2";
       const line2 = t(key, { destination: dest });
       return {
         line: line2,
-        tease: input.hasColdOpenReview ? t("mission.warmUp") : t("mission.arrive", { city: input.cityName })
+        tease: input2.hasColdOpenReview ? t("mission.warmUp") : t("mission.arrive", { city: input2.cityName })
       };
     }
-    const pool = input.travelMode === "boat" ? BOAT : input.travelMode === "transit" ? TRANSIT : BIKE;
+    const pool = input2.travelMode === "boat" ? BOAT : input2.travelMode === "transit" ? TRANSIT : BIKE;
     const line = t(pick(pool, salt), { destination: dest });
     return {
       line,
-      tease: input.hasColdOpenReview ? t("mission.warmUp") : t("mission.arrive", { city: input.cityName })
+      tease: input2.hasColdOpenReview ? t("mission.warmUp") : t("mission.arrive", { city: input2.cityName })
     };
   }
 
@@ -3013,8 +3013,8 @@
       this.byName = /* @__PURE__ */ new Map();
       for (let i = 0; i < labels.length; i++) {
         const text = labels[i].text;
-        const list = this.byName.get(text);
-        if (list) list.push(i);
+        const list2 = this.byName.get(text);
+        if (list2) list2.push(i);
         else this.byName.set(text, [i]);
       }
       this.names = { set: null, setSize: -1, places: null, placesSize: -1 };
@@ -3026,13 +3026,13 @@
       this.names = { set, setSize: set.size, places, placesSize: places.size };
       const picked = [];
       for (const name of set) {
-        const list = this.byName.get(name);
-        if (list) for (const i of list) picked.push(i);
+        const list2 = this.byName.get(name);
+        if (list2) for (const i of list2) picked.push(i);
       }
       for (const name of places.keys()) {
         if (set.has(name)) continue;
-        const list = this.byName.get(name);
-        if (list) for (const i of list) picked.push(i);
+        const list2 = this.byName.get(name);
+        if (list2) for (const i of list2) picked.push(i);
       }
       this.named = Int32Array.from(picked).sort();
       this.namedVersion++;
@@ -3229,22 +3229,22 @@
       const hood = hoodOf(place);
       if (!hood) continue;
       seen.add(place.key);
-      const list = byHood.get(hood);
-      if (list) list.push(place);
+      const list2 = byHood.get(hood);
+      if (list2) list2.push(place);
       else byHood.set(hood, [place]);
     }
     const out = /* @__PURE__ */ new Map();
-    for (const [hood, list] of byHood) {
-      if (list.length < min) continue;
-      list.sort((a, b) => (b.prominence ?? 0) - (a.prominence ?? 0) || a.key.localeCompare(b.key));
-      out.set(hood, { hood, places: list.slice(0, max) });
+    for (const [hood, list2] of byHood) {
+      if (list2.length < min) continue;
+      list2.sort((a, b) => (b.prominence ?? 0) - (a.prominence ?? 0) || a.key.localeCompare(b.key));
+      out.set(hood, { hood, places: list2.slice(0, max) });
     }
     return out;
   }
-  function checklistProgress(list, opened) {
-    if (!list || !list.places.length) return null;
-    const remaining = list.places.filter((place) => !opened.has(place.key)).map((place) => place.key);
-    const total = list.places.length;
+  function checklistProgress(list2, opened) {
+    if (!list2 || !list2.places.length) return null;
+    const remaining = list2.places.filter((place) => !opened.has(place.key)).map((place) => place.key);
+    const total = list2.places.length;
     return { opened: total - remaining.length, total, done: remaining.length === 0, remaining };
   }
   var norm = (text) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
@@ -3754,9 +3754,9 @@
         };
       }
       const knowledge = { mapLabelNames: cache.names, knownPlaces: /* @__PURE__ */ new Map() };
-      const index = cache.index;
+      const index2 = cache.index;
       const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
-      return (anchors, cx, cy, reach) => index.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
+      return (anchors, cx, cy, reach) => index2.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
     }
     /** Landmarks with something to say, and every named bridge crossing. */
     _freeRideCatalog() {
@@ -3804,8 +3804,8 @@
         bridgeRadiusPx: FREE_RIDE_BRIDGE_RADIUS_M * PIXELS_PER_METER
       }));
       if (collection) {
-        const list = this._freeRideChecklist(this.currentNeighborhood);
-        const progress = checklistProgress(list, collection.opened);
+        const list2 = this._freeRideChecklist(this.currentNeighborhood);
+        const progress = checklistProgress(list2, collection.opened);
         collection.token = pickTokenPlace(this.player, catalog.filter((place) => place.kind === "landmark"), collection.opened, {
           radius: TOKEN_RADIUS_M * PIXELS_PER_METER,
           prefer: new Set(progress?.remaining ?? [])
@@ -3848,7 +3848,7 @@
       collection.lists = lists;
       collection.listsFrom = { places, neighborhoods: this.neighborhoods };
       collection.hoodOfKey = /* @__PURE__ */ new Map();
-      for (const list of lists.values()) for (const place of list.places) collection.hoodOfKey.set(place.key, list.hood);
+      for (const list2 of lists.values()) for (const place of list2.places) collection.hoodOfKey.set(place.key, list2.hood);
       return lists;
     }
     /** The checklist places near a point, as anchors for the plaque's buurt
@@ -3863,8 +3863,8 @@
       const max = PLACE_AT_MAX_M * PIXELS_PER_METER;
       const reaches = collection.reach ||= /* @__PURE__ */ new Map();
       const anchors = [];
-      for (const list of lists.values()) {
-        for (const place of list.places) {
+      for (const list2 of lists.values()) {
+        for (const place of list2.places) {
           if (Math.abs(place.x - x) > max || Math.abs(place.y - y) > max) continue;
           let reach = reaches.get(place.key);
           if (reach === void 0) {
@@ -3872,7 +3872,7 @@
             reach = placeReach(road?.dist ?? null, PIXELS_PER_METER);
             if (road) reaches.set(place.key, reach);
           }
-          anchors.push({ x: place.x, y: place.y, hood: list.hood, reach });
+          anchors.push({ x: place.x, y: place.y, hood: list2.hood, reach });
         }
       }
       return anchors;
@@ -3911,8 +3911,8 @@
     _freeRideRadarPlaces() {
       const collection = this._freeRideCollection;
       if (!this.freeRide || !collection) return [];
-      const list = this._freeRideChecklist(this.currentNeighborhood);
-      const places = list ? list.places.filter((place) => !collection.opened.has(place.key)) : [];
+      const list2 = this._freeRideChecklist(this.currentNeighborhood);
+      const places = list2 ? list2.places.filter((place) => !collection.opened.has(place.key)) : [];
       const token = collection.token;
       if (token && !collection.tokenScreen && !collection.opened.has(token.key) && !places.some((place) => Math.hypot(place.x - token.x, place.y - token.y) < 1)) places.push({ x: token.x, y: token.y });
       return places;
@@ -8241,27 +8241,27 @@
       stops: []
     };
   }
-  function addStop(run, input, now) {
-    const base = run && !isIdle(run, now) ? run : newRun(now, input.fromName);
+  function addStop(run, input2, now) {
+    const base = run && !isIdle(run, now) ? run : newRun(now, input2.fromName);
     const stopNumber = base.stopCount + 1;
-    const { basePoints, bonus, points, total } = scoreStop(stopNumber, input.points, base.totalPoints, { calm: input.calm });
-    const names = [...new Set(input.names.filter(Boolean))];
+    const { basePoints, bonus, points, total } = scoreStop(stopNumber, input2.points, base.totalPoints, { calm: input2.calm });
+    const names = [...new Set(input2.names.filter(Boolean))];
     const stop = {
-      id: input.id,
-      name: input.name,
+      id: input2.id,
+      name: input2.name,
       basePoints,
       points,
       bonus,
-      bestStreak: Math.max(0, input.bestStreak || 0),
+      bestStreak: Math.max(0, input2.bestStreak || 0),
       names,
       at: now
     };
-    if (Number.isFinite(input.lat) && Number.isFinite(input.lng)) {
-      stop.lat = input.lat;
-      stop.lng = input.lng;
+    if (Number.isFinite(input2.lat) && Number.isFinite(input2.lng)) {
+      stop.lat = input2.lat;
+      stop.lng = input2.lng;
     }
-    if (input.area) stop.area = input.area;
-    const path = thinLegPath(input.path);
+    if (input2.area) stop.area = input2.area;
+    const path = thinLegPath(input2.path);
     if (path.length >= 2) stop.path = path;
     const known = new Set(base.names);
     for (const name of names) known.add(name);
@@ -8651,13 +8651,13 @@
   function wrapKeycapRows(widths, maxW, gap) {
     const rows = [];
     let used = 0;
-    widths.forEach((width, index) => {
+    widths.forEach((width, index2) => {
       const row = rows[rows.length - 1];
       if (row && used + gap + width <= maxW) {
-        row.push(index);
+        row.push(index2);
         used += gap + width;
       } else {
-        rows.push([index]);
+        rows.push([index2]);
         used = width;
       }
     });
@@ -8912,8 +8912,8 @@
       if (!run) return null;
       const first = run.stopCount - run.stops.length + 1;
       return {
-        stops: run.stops.map((stop, index) => ({
-          number: first + index,
+        stops: run.stops.map((stop, index2) => ({
+          number: first + index2,
           name: stop.name,
           lat: stop.lat,
           lng: stop.lng,
@@ -8988,7 +8988,7 @@
       y += 74;
       ctx.fillStyle = BODY;
       ctx.font = "13px system-ui, sans-serif";
-      story.forEach((line, index) => ctx.fillText(line, cardX + padX, y - 8 + index * 18));
+      story.forEach((line, index2) => ctx.fillText(line, cardX + padX, y - 8 + index2 * 18));
       y += story.length * 18;
       rule(y);
       y += 16;
@@ -8996,9 +8996,9 @@
       ctx.font = `700 11px ${font}`;
       ctx.fillText(hidden > 0 ? t("run.stopsLast", { shown: listRows, count: run.stopCount }) : t("run.stops"), cardX + padX, y + 4);
       y += 24;
-      shown.forEach((stop, index) => {
-        const number = run.stopCount - shown.length + index + 1;
-        const sy = y + index * ROW;
+      shown.forEach((stop, index2) => {
+        const number = run.stopCount - shown.length + index2 + 1;
+        const sy = y + index2 * ROW;
         ctx.strokeStyle = ACCENT;
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -9032,8 +9032,8 @@
         { label: t("ride.stat.names"), value: String(run.names.length) }
       ];
       ctx.textAlign = "center";
-      stats.forEach((stat, index) => {
-        const sx = cardX + padX + innerW / stats.length * (index + 0.5);
+      stats.forEach((stat, index2) => {
+        const sx = cardX + padX + innerW / stats.length * (index2 + 0.5);
         ctx.fillStyle = INK;
         ctx.font = `700 ${compact ? 19 : 21}px ${font}`;
         ctx.fillText(stat.value, sx, y + 24);
@@ -9051,9 +9051,9 @@
       if (canShare) actions.push({ id: "copy", key: compact ? "" : "C", caption: (this._copiedTimer ?? 0) > 0 ? t("ride.linkCopied") : t("ride.shareRun") });
       const buttons = [];
       if (compact) {
-        actions.forEach((action, index) => {
-          const bounds = { x: cardX + padX, y: y + index * (BUTTON_H + 8), w: innerW, h: BUTTON_H };
-          const primary = index === 0;
+        actions.forEach((action, index2) => {
+          const bounds = { x: cardX + padX, y: y + index2 * (BUTTON_H + 8), w: innerW, h: BUTTON_H };
+          const primary = index2 === 0;
           ctx.fillStyle = primary ? COPPER : "rgba(31,28,23,.05)";
           roundRect(ctx, bounds.x, bounds.y, bounds.w, bounds.h, 12);
           ctx.fill();
@@ -9098,6 +9098,302 @@
       if (name === "constructor") continue;
       Object.defineProperty(target.prototype, name, Object.getOwnPropertyDescriptor(GameChainedRunRuntime.prototype, name));
     }
+  }
+
+  // src/canalRecall/game/placeSearch.ts
+  function normalizeName(text) {
+    return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  var KIND_ORDER = { area: 0, landmark: 1, business: 2 };
+  function buildPlaceIndex(places) {
+    const seen = /* @__PURE__ */ new Set();
+    const out = [];
+    for (const place of places) {
+      if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
+      const norm2 = normalizeName(place.name);
+      if (!norm2) continue;
+      const key = `${place.kind}:${norm2}`;
+      if (seen.has(key) || place.kind === "business" && seen.has(`landmark:${norm2}`)) continue;
+      seen.add(key);
+      out.push({ ...place, norm: norm2, words: norm2.split(" ") });
+    }
+    return { places: out };
+  }
+  function tokenScore(token, place) {
+    if (place.norm === token) return 0;
+    if (place.norm.startsWith(token)) return 1;
+    if (place.words.some((word) => word.startsWith(token))) return 2;
+    if (token.length >= 3 && place.norm.includes(token)) return 3;
+    return Infinity;
+  }
+  function searchPlaces(index2, query, limit = 8) {
+    const norm2 = normalizeName(query);
+    if (!norm2) return [];
+    const tokens = norm2.split(" ");
+    const scored = [];
+    for (const place of index2.places) {
+      let score = 0;
+      for (const token of tokens) {
+        const s = tokenScore(token, place);
+        if (s === Infinity) {
+          score = Infinity;
+          break;
+        }
+        score += s;
+      }
+      if (place.norm === norm2) score = -1;
+      if (score !== Infinity) scored.push({ place, score });
+    }
+    scored.sort((a, b) => a.score - b.score || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind] || a.place.name.length - b.place.name.length || a.place.name.localeCompare(b.place.name));
+    return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, ...rest } }) => rest);
+  }
+  function ringCentroid(ring) {
+    if (!ring.length) return null;
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [y0, x0] = ring[j], [y1, x1] = ring[i];
+      const f = x0 * y1 - x1 * y0;
+      a += f;
+      cx += (x0 + x1) * f;
+      cy += (y0 + y1) * f;
+    }
+    if (Math.abs(a) < 1e-12) {
+      const lat = ring.reduce((s, p) => s + p[0], 0) / ring.length;
+      const lng = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+      return { lat, lng };
+    }
+    return { lat: cy / (3 * a), lng: cx / (3 * a) };
+  }
+  var AREA_KINDS = /* @__PURE__ */ new Set(["neighbourhood", "neighborhood", "quarter", "suburb", "district", "borough", "island"]);
+  function placesFromSources(input2) {
+    const out = [];
+    for (const b of input2.boundaries ?? []) {
+      if (!b.name || !AREA_KINDS.has(String(b.kind)) || !b.geometry?.length) continue;
+      const outer = [...b.geometry].sort((p, q) => (q[0]?.length ?? 0) - (p[0]?.length ?? 0))[0]?.[0];
+      const c = outer ? ringCentroid(outer) : null;
+      if (c) out.push({ id: `area:${b.id}`, name: b.name, lat: c.lat, lng: c.lng, kind: "area", detail: String(b.kind) });
+    }
+    for (const poi of input2.landmarks ?? []) {
+      if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: "landmark", detail: "landmark" });
+    }
+    for (const row of input2.businesses ?? []) {
+      const [osmId, name, lng, lat, , description, address] = row;
+      if (!name) continue;
+      out.push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: [description, address].filter(Boolean).join(" \xB7 ") });
+    }
+    return out;
+  }
+
+  // src/canalRecall/game/placeJump.ts
+  var STYLE = `
+.pj-dialog{margin:12vh auto auto;box-sizing:border-box;width:min(560px,calc(100vw - 24px));padding:0;border:1px solid #8b887f;border-radius:12px;background:#f7f4ec;color:#303b43;font:15px/1.4 system-ui;overflow:hidden}
+.pj-dialog::backdrop{background:#0006}
+.pj-input{box-sizing:border-box;width:100%;padding:14px 16px;border:0;border-bottom:1px solid #d4cfc3;background:transparent;font:inherit;font-size:17px;color:inherit;outline:none}
+.pj-list{list-style:none;margin:0;padding:4px 0;max-height:min(60vh,420px);overflow:auto}
+.pj-list:empty{display:none}
+.pj-item{display:flex;gap:10px;align-items:baseline;padding:8px 16px;cursor:pointer}
+.pj-item[aria-selected=true]{background:#e6e0d2}
+.pj-kind{flex:none;width:86px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6b6a63}
+.pj-name{font-weight:600}
+.pj-detail{font-size:13px;color:#6b6a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-hint{margin:0;padding:8px 16px;font-size:12px;color:#6b6a63;border-top:1px solid #d4cfc3}`;
+  var KIND_LABEL = { area: "Area", landmark: "Landmark", business: "Place" };
+  var game = () => window.canalRecallGame;
+  var dialog = null;
+  var input;
+  var list;
+  var hint;
+  var results = [];
+  var selected = 0;
+  var index = null;
+  var indexKey = "";
+  var boundaries = null;
+  var boundariesLoading = null;
+  function loadBoundaries(g) {
+    if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
+    const path = g._activeCity?.().extractPath;
+    if (!path) return Promise.resolve();
+    boundariesLoading = fetch(new URL(`${path}/boundaries.json`, location.href)).then((r) => r.ok ? r.json() : []).then((rows) => {
+      boundaries = Array.isArray(rows) ? rows : [];
+    }).catch(() => {
+      boundaries = [];
+    }).finally(() => {
+      boundariesLoading = null;
+    });
+    return boundariesLoading;
+  }
+  function currentIndex(g) {
+    const landmarks = g.routePois ?? [];
+    const businesses = g._clickPoiInfo?.rows ?? [];
+    const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}`;
+    if (!index || key !== indexKey) {
+      index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [] }));
+      indexKey = key;
+    }
+    return index;
+  }
+  function render() {
+    list.replaceChildren();
+    results.forEach((place, i) => {
+      const li = document.createElement("li");
+      li.className = "pj-item";
+      li.id = `pj-opt-${i}`;
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", String(i === selected));
+      const kind = document.createElement("span");
+      kind.className = "pj-kind";
+      kind.textContent = KIND_LABEL[place.kind];
+      const text = document.createElement("span");
+      const name = document.createElement("div");
+      name.className = "pj-name";
+      name.textContent = place.name;
+      text.append(name);
+      if (place.detail && place.kind !== "landmark") {
+        const detail = document.createElement("div");
+        detail.className = "pj-detail";
+        detail.textContent = place.detail;
+        text.append(detail);
+      }
+      li.append(kind, text);
+      li.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        choose(i);
+      });
+      li.addEventListener("mousemove", () => {
+        if (selected !== i) {
+          selected = i;
+          mark();
+        }
+      });
+      list.append(li);
+    });
+    input.setAttribute("aria-expanded", String(results.length > 0));
+    mark();
+    hint.textContent = input.value.trim() && !results.length ? "No place by that name." : "\u2191\u2193 to choose, Enter to ride there, Esc to close";
+  }
+  function mark() {
+    list.querySelectorAll(".pj-item").forEach((el, i) => el.setAttribute("aria-selected", String(i === selected)));
+    const active = list.children[selected];
+    if (active) {
+      input.setAttribute("aria-activedescendant", active.id);
+      active.scrollIntoView({ block: "nearest" });
+    } else input.removeAttribute("aria-activedescendant");
+  }
+  function update() {
+    const g = game();
+    if (!g) return;
+    results = searchPlaces(currentIndex(g), input.value, 8);
+    selected = 0;
+    render();
+  }
+  function choose(i) {
+    const place = results[i];
+    const g = game();
+    if (!place || !g?._jumpToPlace) return;
+    close();
+    void g._jumpToPlace(place);
+  }
+  function close() {
+    dialog?.close();
+  }
+  function build() {
+    const style = document.createElement("style");
+    style.textContent = STYLE;
+    document.head.append(style);
+    dialog = document.createElement("dialog");
+    dialog.className = "pj-dialog";
+    dialog.setAttribute("aria-label", "Jump to a place");
+    input = document.createElement("input");
+    input.className = "pj-input";
+    input.type = "text";
+    input.placeholder = "Jump to a place, shop or neighbourhood\u2026";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-controls", "pj-list");
+    input.setAttribute("aria-autocomplete", "list");
+    list = document.createElement("ul");
+    list.className = "pj-list";
+    list.id = "pj-list";
+    list.setAttribute("role", "listbox");
+    hint = document.createElement("p");
+    hint.className = "pj-hint";
+    dialog.append(input, list, hint);
+    document.body.append(dialog);
+    input.addEventListener("input", update);
+    for (const type of ["keydown", "keyup", "keypress"]) dialog.addEventListener(type, (e) => e.stopPropagation());
+    input.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (results.length) {
+          selected = (selected + 1) % results.length;
+          mark();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (results.length) {
+          selected = (selected - 1 + results.length) % results.length;
+          mark();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        choose(selected);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        close();
+      }
+    });
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) close();
+    });
+    dialog.addEventListener("close", () => {
+      const g = game();
+      if (g) {
+        g._placeJumpOpen = false;
+        if (g.input) {
+          g.input.keys = {};
+          g.input.justPressed = {};
+        }
+      }
+    });
+  }
+  function openPlaceJump() {
+    const g = game();
+    if (!g?._jumpToPlace) return;
+    if (!dialog) build();
+    if (dialog.open) return;
+    g._placeJumpOpen = true;
+    if (g.input) {
+      g.input.keys = {};
+      g.input.justPressed = {};
+    }
+    input.value = "";
+    results = [];
+    selected = 0;
+    render();
+    dialog.showModal();
+    input.focus();
+    void loadBoundaries(g).then(() => {
+      if (dialog?.open && input.value) update();
+    });
+  }
+  function otherDialogOpen() {
+    return [...document.querySelectorAll("dialog[open]")].some((d) => d !== dialog);
+  }
+  var installed = false;
+  function installPlaceJump() {
+    if (installed || typeof window === "undefined") return;
+    installed = true;
+    window.addEventListener("keydown", (e) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k" || e.isComposing) return;
+      if (dialog?.open) return;
+      if (otherDialogOpen() || !game()?._jumpToPlace) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openPlaceJump();
+    }, true);
+    window.CanalPlaceJump = { open: openPlaceJump, close };
   }
 
   // src/canalRecall/game/landmarkQuestion.ts
@@ -9153,7 +9449,7 @@
     return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
   function buildSpoilerIndex(names) {
-    const index = /* @__PURE__ */ new Set();
+    const index2 = /* @__PURE__ */ new Set();
     const lowerRaw = /* @__PURE__ */ new Set();
     const full = /* @__PURE__ */ new Set();
     for (const raw of names) {
@@ -9161,29 +9457,29 @@
       const name = normaliseSpoilerName(raw);
       if (name.length >= SPOILER_MIN_LENGTH) lowerRaw.add(raw.trim().toLowerCase());
       if (name.length < SPOILER_MIN_LENGTH) continue;
-      index.add(name);
+      index2.add(name);
       full.add(name);
       for (const suffix of DUTCH_NAME_SUFFIXES) {
         if (!name.endsWith(suffix)) continue;
         const stem = name.slice(0, -suffix.length).trim();
-        if (stem.length >= SPOILER_MIN_LENGTH) index.add(stem);
+        if (stem.length >= SPOILER_MIN_LENGTH) index2.add(stem);
         break;
       }
     }
-    return { names: index, lowerRaw, full };
+    return { names: index2, lowerRaw, full };
   }
   var spoilsMemo = /* @__PURE__ */ new WeakMap();
-  function poiNameSpoils(label, index) {
-    if (!label || !index || index.names.size === 0) return false;
-    let memo = spoilsMemo.get(index);
-    if (!memo) spoilsMemo.set(index, memo = /* @__PURE__ */ new Map());
+  function poiNameSpoils(label, index2) {
+    if (!label || !index2 || index2.names.size === 0) return false;
+    let memo = spoilsMemo.get(index2);
+    if (!memo) spoilsMemo.set(index2, memo = /* @__PURE__ */ new Map());
     let spoils = memo.get(label);
-    if (spoils === void 0) memo.set(label, spoils = labelSpoils(label, index));
+    if (spoils === void 0) memo.set(label, spoils = labelSpoils(label, index2));
     return spoils;
   }
   var labelGrams = /* @__PURE__ */ new Map();
   var fullLengths = /* @__PURE__ */ new WeakMap();
-  function labelSpoils(label, index) {
+  function labelSpoils(label, index2) {
     let held = labelGrams.get(label);
     if (!held) {
       const words2 = normaliseSpoilerName(label).split(" ").filter(Boolean), grams = [];
@@ -9191,14 +9487,14 @@
         for (let start = 0; start + size <= words2.length; start++) grams.push(words2.slice(start, start + size).join(" "));
       labelGrams.set(label, held = { words: words2, grams });
     }
-    for (const gram of held.grams) if (index.names.has(gram)) return true;
-    if (index.full && index.full.size) {
-      let lengths = fullLengths.get(index.full);
-      if (!lengths) fullLengths.set(index.full, lengths = [...new Set([...index.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
+    for (const gram of held.grams) if (index2.names.has(gram)) return true;
+    if (index2.full && index2.full.size) {
+      let lengths = fullLengths.get(index2.full);
+      if (!lengths) fullLengths.set(index2.full, lengths = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
       for (const word of held.words) {
         for (const n of lengths) {
           if (n >= word.length) break;
-          if (index.full.has(word.slice(0, n))) return true;
+          if (index2.full.has(word.slice(0, n))) return true;
         }
       }
     }
@@ -9242,10 +9538,10 @@
   }
   function mapLabelSpoils(raw, printed, asked) {
     if (!asked || !raw) return false;
-    const index = buildSpoilerIndex([asked]);
-    if (!index.names.size) return normaliseSpoilerName(raw) === normaliseSpoilerName(asked);
+    const index2 = buildSpoilerIndex([asked]);
+    if (!index2.names.size) return normaliseSpoilerName(raw) === normaliseSpoilerName(asked);
     for (const text of printed && printed !== raw ? [raw, printed] : [raw]) {
-      if (poiNameSpoils(text, index)) return true;
+      if (poiNameSpoils(text, index2)) return true;
       if (maskSpoiledName(text, [asked], "") !== text) return true;
     }
     return false;
@@ -9254,21 +9550,21 @@
   // src/canalRecall/game/recallRules.ts
   var MAX_HEADING_OFF_ROAD = Math.PI / 4;
   var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
-  function hudWithholdsRouteName(input) {
-    if (input.promptName) return true;
-    if (input.candidateName && input.candidateName !== input.currentName) return true;
-    if (!input.roadName || input.roadName === input.currentName) return false;
-    return !input.revealed && !input.learned;
+  function hudWithholdsRouteName(input2) {
+    if (input2.promptName) return true;
+    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
+    if (!input2.roadName || input2.roadName === input2.currentName) return false;
+    return !input2.revealed && !input2.learned;
   }
-  function routePlaqueName(input) {
-    const answerHidden = hudWithholdsRouteName(input);
-    return { routeName: answerHidden ? "" : input.shownName || input.roadName, answerHidden };
+  function routePlaqueName(input2) {
+    const answerHidden = hudWithholdsRouteName(input2);
+    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
   }
 
   // src/canalRecall/ownMap/labelPolicy.ts
-  function withheldNames(game) {
-    const asked = game.quizPromptName && game.quizWithheldNames?.length ? game.quizWithheldNames : NO_NAMES;
-    const approach = game.landmarkApproachWithheld?.length ? game.landmarkApproachWithheld : NO_NAMES;
+  function withheldNames(game2) {
+    const asked = game2.quizPromptName && game2.quizWithheldNames?.length ? game2.quizWithheldNames : NO_NAMES;
+    const approach = game2.landmarkApproachWithheld?.length ? game2.landmarkApproachWithheld : NO_NAMES;
     const last = lastWithheld;
     if (last && last.asked === asked && last.approach === approach && sameNames(last.askedCopy, asked) && sameNames(last.approachCopy, approach)) return last.out;
     const out = Object.freeze(approach.length ? [.../* @__PURE__ */ new Set([...asked, ...approach])] : [...asked]);
@@ -9372,9 +9668,9 @@
   var indexes = /* @__PURE__ */ new WeakMap();
   function bridgeDisplayNamesOf(bridges) {
     if (!bridges) return /* @__PURE__ */ new Map();
-    let index = indexes.get(bridges);
-    if (!index) indexes.set(bridges, index = buildBridgeDisplayNames(bridges));
-    return index;
+    let index2 = indexes.get(bridges);
+    if (!index2) indexes.set(bridges, index2 = buildBridgeDisplayNames(bridges));
+    return index2;
   }
   function displayBridgeName(names, name) {
     return names && names.get(name) || name;
@@ -9385,8 +9681,8 @@
   function factKey(featureId, fact) {
     const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
     let hash = 2166136261;
-    for (let index = 0; index < normalised.length; index++) {
-      hash ^= normalised.charCodeAt(index);
+    for (let index2 = 0; index2 < normalised.length; index2++) {
+      hash ^= normalised.charCodeAt(index2);
       hash = Math.imul(hash, 16777619);
     }
     return `${featureId}:${(hash >>> 0).toString(36)}`;
@@ -9520,9 +9816,9 @@
       "eeuw",
       "eeuwse"
     ]);
-    const isSentenceEnd = (index) => {
-      if (trimmed[index] !== ".") return true;
-      const before = /([\p{L}]+)$/u.exec(trimmed.slice(0, index));
+    const isSentenceEnd = (index2) => {
+      if (trimmed[index2] !== ".") return true;
+      const before = /([\p{L}]+)$/u.exec(trimmed.slice(0, index2));
       if (!before) return true;
       const word = before[1];
       if (word.length === 1) return false;
@@ -9564,8 +9860,8 @@
     } catch {
     }
   }
-  function factCardText(featureId, index, state, fallbackOpening) {
-    const entry = index.get(featureId);
+  function factCardText(featureId, index2, state, fallbackOpening) {
+    const entry = index2.get(featureId);
     if (!entry?.facts?.length) return null;
     const choice = chooseFact(featureId, entry.facts, state);
     if (!choice) return null;
@@ -9618,15 +9914,15 @@
     const words2 = text.trim().split(/\s+/).filter(Boolean);
     const lines = [];
     let line = "";
-    let index = 0;
-    for (; index < words2.length; index++) {
-      const next = line ? `${line} ${words2[index]}` : words2[index];
+    let index2 = 0;
+    for (; index2 < words2.length; index2++) {
+      const next = line ? `${line} ${words2[index2]}` : words2[index2];
       if (!line || measure(next) <= width) {
         line = next;
         continue;
       }
       lines.push(line);
-      line = words2[index];
+      line = words2[index2];
       if (lines.length === maxLines) break;
     }
     if (lines.length < maxLines) {
@@ -9935,11 +10231,11 @@
   };
 
   // src/canalRecall/game/teachingSurface.ts
-  function canShowMiniMap(enabled, input) {
-    return enabled && !input.utilityOpen;
+  function canShowMiniMap(enabled, input2) {
+    return enabled && !input2.utilityOpen;
   }
-  function canShowPoiLabels(labelsWanted, input) {
-    return labelsWanted && !input.quizOpen && !input.promptVisible;
+  function canShowPoiLabels(labelsWanted, input2) {
+    return labelsWanted && !input2.quizOpen && !input2.promptVisible;
   }
 
   // src/canalRecall/game/trackpadTwist.ts
@@ -10075,7 +10371,7 @@
     };
   }
   var radarLocal = (lng, lat) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY];
-  function nearestRouteIndex(route, at, hint) {
+  function nearestRouteIndex(route, at, hint2) {
     const n = route.length / 2;
     if (n === 0) return 0;
     const scan = (from, to) => {
@@ -10089,7 +10385,7 @@
       }
       return { best, bestD };
     };
-    const near = scan(hint - 30, hint + 60);
+    const near = scan(hint2 - 30, hint2 + 60);
     if (near.best >= 0 && near.bestD < 60 * 60) return near.best;
     return scan(0, n).best;
   }
@@ -10294,12 +10590,12 @@
       }
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      const stroke = (list, width, colour) => {
-        if (!list.length) return;
+      const stroke = (list2, width, colour) => {
+        if (!list2.length) return;
         ctx.strokeStyle = colour;
         ctx.lineWidth = width / (size / T);
         ctx.beginPath();
-        for (const i of list) {
+        for (const i of list2) {
           const a = streets.start[i], b = streets.start[i + 1];
           ctx.moveTo(streets.coords[a * 2], streets.coords[a * 2 + 1]);
           for (let k = a + 1; k < b; k++) ctx.lineTo(streets.coords[k * 2], streets.coords[k * 2 + 1]);
@@ -10308,11 +10604,11 @@
       };
       const dpr = this.ppm / this.cssPpm;
       const roads = inTile.slice(1);
-      roads.forEach((list, k) => stroke(list, (CLASS_WIDTH[CLASS_ORDER2[k + 1]] + 1.4) * dpr, RADAR_COLORS.streetCasing));
+      roads.forEach((list2, k) => stroke(list2, (CLASS_WIDTH[CLASS_ORDER2[k + 1]] + 1.4) * dpr, RADAR_COLORS.streetCasing));
       stroke(inTile[0], CLASS_WIDTH[5] * dpr, RADAR_COLORS.cycle);
-      roads.forEach((list, k) => {
+      roads.forEach((list2, k) => {
         const cls = CLASS_ORDER2[k + 1];
-        stroke(list, CLASS_WIDTH[cls] * dpr, cls <= 1 ? RADAR_COLORS.major : RADAR_COLORS.street);
+        stroke(list2, CLASS_WIDTH[cls] * dpr, cls <= 1 ? RADAR_COLORS.major : RADAR_COLORS.street);
       });
       this.stats.tilesRendered++;
       return canvas;
@@ -10563,7 +10859,7 @@
 
   // src/canalRecall/cardKindLabel.ts
   function camel(raw) {
-    return raw.trim().toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((part, index) => index === 0 ? part : part[0].toUpperCase() + part.slice(1)).join("");
+    return raw.trim().toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((part, index2) => index2 === 0 ? part : part[0].toUpperCase() + part.slice(1)).join("");
   }
   function kindLabel(raw) {
     const text = String(raw || "").trim();
@@ -10576,11 +10872,11 @@
   var FOOTER_SEPARATOR = " \xB7 ";
   function fitFooterItems(items, maxWidth, measure) {
     const kept = items.filter((item) => item.text);
-    const join = (list) => list.map((item) => item.text).join(FOOTER_SEPARATOR);
+    const join = (list2) => list2.map((item) => item.text).join(FOOTER_SEPARATOR);
     while (kept.length > 1 && measure(join(kept)) > maxWidth) {
       let lowest = 0;
-      kept.forEach((item, index) => {
-        if (item.rank < kept[lowest].rank) lowest = index;
+      kept.forEach((item, index2) => {
+        if (item.rank < kept[lowest].rank) lowest = index2;
       });
       kept.splice(lowest, 1);
     }
@@ -10675,8 +10971,8 @@
     let rowH;
     if (compact) {
       rowH = PAUSE_PHONE.buttonH;
-      actionRows = strings.actions.map((action, index) => ({
-        indices: [index],
+      actionRows = strings.actions.map((action, index2) => ({
+        indices: [index2],
         w: Math.min(maxInner, measure(action.caption, font.button) + PAUSE_PHONE.buttonPadX * 2)
       }));
     } else {
@@ -10724,9 +11020,9 @@
       const x = cx - w / 2;
       const top = cardY + actionsTop + r * (rowH + spec.rowGap);
       let ax = x;
-      const items = row.indices.map((index) => {
-        const iw = compact ? w : keycapActionWidth(measure, strings.actions[index], fonts.mono);
-        const item = { index, x: ax, w: iw };
+      const items = row.indices.map((index2) => {
+        const iw = compact ? w : keycapActionWidth(measure, strings.actions[index2], fonts.mono);
+        const item = { index: index2, x: ax, w: iw };
         ax += iw + (compact ? 0 : PAUSE_DESKTOP.keyGap);
         return item;
       });
@@ -11128,12 +11424,12 @@
       ctx.fillText(tag, here.x, tagRect.y + 11);
       const layout = this._hudRects();
       const hintY = layout.dpad ? layout.dpad.cy : CANVAS_H - 28;
-      const hint = layout.mode === "compact" ? "tap to start riding" : "press any key to start";
+      const hint2 = layout.mode === "compact" ? "tap to start riding" : "press any key to start";
       ctx.font = `600 12px ${surface.fontUi}`;
-      const hintWidth = ctx.measureText(hint).width + 24;
+      const hintWidth = ctx.measureText(hint2).width + 24;
       this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 12, width: hintWidth, height: 24 }, { radius: 9 });
       ctx.fillStyle = surface.inkMuted;
-      ctx.fillText(hint, CANVAS_W / 2, hintY + 1);
+      ctx.fillText(hint2, CANVAS_W / 2, hintY + 1);
       ctx.restore();
     }
     /** Canvas camera controls and card hit targets belong with the presentation layer. */
@@ -11144,8 +11440,8 @@
       const livePinch = /* @__PURE__ */ new Map();
       const syncZoom = () => {
         for (const id of ["camera-zoom", "live-zoom"]) {
-          const input = document.getElementById(id);
-          if (input) input.value = String(this.camera.zoom);
+          const input2 = document.getElementById(id);
+          if (input2) input2.value = String(this.camera.zoom);
         }
       };
       const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode);
@@ -12043,7 +12339,7 @@
         t("ride.rules.map"),
         t("ride.rules.prototype")
       ];
-      rules.forEach((line, index) => ctx.fillText(line, rulesX, 165 + index * 18));
+      rules.forEach((line, index2) => ctx.fillText(line, rulesX, 165 + index2 * 18));
       ctx.fillStyle = "rgba(255,255,255,0.45)";
       ctx.font = "11px system-ui, sans-serif";
       ctx.textAlign = "center";
@@ -12138,7 +12434,7 @@
       ctx.fillStyle = "rgba(255,255,255,0.15)";
       ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
       ctx.textAlign = "center";
-      ["RICHMOND", "CHICAGO", "NEW YORK", "LONDON", "PARIS"].forEach((name, index) => ctx.fillText(name, 130 + index * 230, CANVAS_H - 50));
+      ["RICHMOND", "CHICAGO", "NEW YORK", "LONDON", "PARIS"].forEach((name, index2) => ctx.fillText(name, 130 + index2 * 230, CANVAS_H - 50));
     }
     _renderMenuFooter(cx) {
       const ctx = this.ctx;
@@ -12274,7 +12570,7 @@
           ctx.fillText(tour?.completed ? t("ride.arrival.tourDone") : t("ride.arrival.header"), cardX + padX, top + 11);
           ctx.fillStyle = INK2;
           ctx.font = `800 ${title.size}px system-ui, sans-serif`;
-          title.lines.forEach((line, index) => ctx.fillText(line, cardX + padX, top + 42 + index * title.lineHeight));
+          title.lines.forEach((line, index2) => ctx.fillText(line, cardX + padX, top + 42 + index2 * title.lineHeight));
           ctx.fillStyle = MUTED2;
           ctx.font = "13px system-ui, sans-serif";
           ctx.fillText(wrapText(ctx, `${placeName(this.routeFrom.name)}  \u2192  ${placeName(this.routeTo.name)}`, innerW, 1)[0], cardX + padX, top + 64 + titleExtra);
@@ -12326,7 +12622,7 @@
             }
             ctx.fillStyle = BODY2;
             ctx.font = "12px system-ui, sans-serif";
-            blurb.forEach((line, index) => ctx.fillText(line, textX, top + 30 + index * 17));
+            blurb.forEach((line, index2) => ctx.fillText(line, textX, top + 30 + index2 * 17));
           } });
         }
         const profile = travelProfile(this.travelMode);
@@ -12355,11 +12651,11 @@
         const ROW_H = level2 >= 2 ? 42 : 48;
         blocks2.push({ height: 30 + statRows * ROW_H, rule: true, draw: (top) => {
           ctx.textAlign = "center";
-          stats.forEach((stat, index) => {
-            const row = Math.floor(index / statsPerRow);
+          stats.forEach((stat, index2) => {
+            const row = Math.floor(index2 / statsPerRow);
             const inRow = Math.min(statsPerRow, stats.length - row * statsPerRow);
             const column = innerW / inRow;
-            const sx = cardX + padX + column * (index % statsPerRow + 0.5);
+            const sx = cardX + padX + column * (index2 % statsPerRow + 0.5);
             const sy = top + row * ROW_H;
             ctx.fillStyle = INK2;
             ctx.font = `700 ${compact ? 19 : 21}px ${window.CanalRecallUi.hudSurface.fontMono}`;
@@ -12541,12 +12837,12 @@
             if (compact) {
               let by = top;
               const fullW = cardW - padX * 2;
-              actions.forEach((action, index) => {
+              actions.forEach((action, index2) => {
                 const primary = action.id === "again";
-                const paired = pairSecondary && index > 0;
+                const paired = pairSecondary && index2 > 0;
                 const halfW = (fullW - BUTTON_GAP) / 2;
                 const endW = primary && endRun2 ? Math.round(fullW * 0.36) : 0;
-                const bounds = paired ? { x: cardX + padX + (index - 1) * (halfW + BUTTON_GAP), y: by, w: halfW, h: BUTTON_H } : { x: cardX + padX, y: by, w: endW ? fullW - endW - BUTTON_GAP : fullW, h: BUTTON_H };
+                const bounds = paired ? { x: cardX + padX + (index2 - 1) * (halfW + BUTTON_GAP), y: by, w: halfW, h: BUTTON_H } : { x: cardX + padX, y: by, w: endW ? fullW - endW - BUTTON_GAP : fullW, h: BUTTON_H };
                 if (endW && endRun2) {
                   const endBounds = { x: cardX + padX + fullW - endW, y: by, w: endW, h: BUTTON_H };
                   ctx.fillStyle = "rgba(31,28,23,.05)";
@@ -12575,7 +12871,7 @@
                 ctx.font = "700 14px system-ui, sans-serif";
                 ctx.fillText(action.caption, bounds.x + bounds.w / 2, by + BUTTON_H / 2 + 6);
                 finishButtons.push({ ...bounds, id: action.id });
-                if (!paired || index === actions.length - 1) by += BUTTON_H + BUTTON_GAP;
+                if (!paired || index2 === actions.length - 1) by += BUTTON_H + BUTTON_GAP;
               });
               ctx.textAlign = "left";
               return;
@@ -12607,11 +12903,11 @@
       });
       let level = 0;
       let blocks = buildBlocks(0);
-      const measureCard = (lv, list) => {
+      const measureCard = (lv, list2) => {
         const { GAP: GAP3, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
         let height = PAD_TOP2 + PAD_BOTTOM;
-        list.forEach((block, index) => {
-          height += (index === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3) + block.height;
+        list2.forEach((block, index2) => {
+          height += (index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3) + block.height;
         });
         return height;
       };
@@ -12622,7 +12918,7 @@
         cardH = measureCard(level, blocks);
       }
       const { GAP: GAP2, PAD_TOP } = spacing(level);
-      const leadFor = (block, index) => index === 0 ? 0 : block.rule ? GAP2 * 2 : GAP2;
+      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP2 * 2 : GAP2;
       let scale = Math.min(1, room / cardH);
       for (let pass = 0; compact && scale < 1 && touchButtonH * scale < 44 && pass < 4; pass++) {
         touchButtonH = Math.ceil(44 / scale * 4) / 4;
@@ -12647,8 +12943,8 @@
       );
       ctx.textBaseline = "alphabetic";
       let y = cardY + PAD_TOP;
-      blocks.forEach((block, index) => {
-        const lead = leadFor(block, index);
+      blocks.forEach((block, index2) => {
+        const lead = leadFor(block, index2);
         if (block.rule && lead) rule(y + lead / 2);
         y += lead;
         block.draw(y);
@@ -12755,8 +13051,8 @@
       ctx.fillText(`${Math.round(ribbon.score * 100)}%`, textX + labelWidth + 12, boxY + 26);
       const axes = ribbon.axes;
       const trackW = (boxX + boxW - 18 - textX) / axes.length;
-      axes.forEach((axis, index) => {
-        const x = textX + index * trackW;
+      axes.forEach((axis, index2) => {
+        const x = textX + index2 * trackW;
         const w = trackW - 14;
         ctx.fillStyle = "#94A3B8";
         ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
@@ -12915,6 +13211,7 @@
   window.CanalRecallRadar = { RadarMap, radarLocal, RADAR_RADIUS_M };
   installFreeRide(GamePresentationRuntime);
   installChainedRun(GamePresentationRuntime);
+  installPlaceJump();
   window.CanalRecallGameModules = window.CanalRecallGameModules || [];
   window.CanalRecallGameModules.push(GamePresentationRuntime);
 })();

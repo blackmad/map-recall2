@@ -7,8 +7,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, sideShopEvidence, sideStreetFaces, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
+import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, type P2, type PandGroundUse, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
 import {kitRetailEnabled} from './flag.ts';
+import {lngLatToRd, rdToLngLat} from '../rdCoordinates.ts';
 import {chunkSpecWith} from '../landmarks/ordinaryChunks.ts';
 // Kit tenant dress (kitDress.ts) runs with the shopfront gate.
 import './kitDress.test.ts';
@@ -95,6 +96,43 @@ test('side street faces: an L corner sees its side street; a party side and the 
   assert.equal(sideShopEvidence(side, front, 'Front St', {groundUnits: [{address: 'Front St 29-H', use: 'winkelfunctie'}]}, true, id), 'bag-shop-corner');
   assert.equal(sideShopEvidence(side, front, 'Front St', {groundUnits: [{address: 'Front St 29-H', use: 'winkelfunctie'}]}, false, id), null);
   assert.equal(sideShopEvidence(side, front, 'Front St', {groundUnits: [{address: 'Side St 2', use: 'woonfunctie'}]}, true, id), null);
+});
+
+test('side evidence reaches: an OSM shop 6 m, a BAG unit only round the corner with the front, 9 m along it', () => {
+  // The 6 x 12 m pand of the test above, its side street face 12 m long.
+  const side = {a: [6, 0] as P2, b: [6, 12] as P2, n: [1, 0] as P2, lengthM: 12, streetM: 6}, front = {a: [0, 0] as P2, b: [6, 0] as P2}, id = (p: P2) => p;
+  // A node 7 m out from the side is nearer it than the front, but not on it.
+  assert.equal(sideShopEvidence(side, front, 'Front St', {osm: [{lngLat: [13, 9], tags: {shop: 'car'}}]}, true, id, SIDE_EVIDENCE), null);
+  assert.equal(sideShopEvidence(side, front, 'Front St', {osm: [{lngLat: [13, 9], tags: {shop: 'car'}}]}, true, id, null), 'osm-shop-on-side');
+  // A side 10 m behind the front (not meeting it) takes no BAG unit.
+  const back = {...side, a: [6, 10] as P2, b: [6, 16] as P2, lengthM: 6};
+  assert.equal(sideShopEvidence(back, front, 'Front St', {groundUnits: [{address: 'Side St 2', use: 'winkelfunctie'}]}, true, id), null);
+  // A BAG reason's 12 m side is drawn the 9 m from the corner; an OSM side whole.
+  const c = sideShopExtent(side, front, 'bag-shop-corner')!;
+  assert.deepEqual([c.a, c.b, c.lengthM], [[6, 0], [6, SIDE_EVIDENCE.wrapM], SIDE_EVIDENCE.wrapM]);
+  assert.equal(sideShopExtent(side, front, 'osm-shop-on-side'), side);
+});
+
+test('Hudsonhof (evertsen-91-135, pand 0363100012085815): the Dirk on the Mercatorplein side dresses none of the block\'s side faces', () => {
+  // Jan Evertsenstraat 121-125 is a 94-unit courtyard block; the Dirk node and its template point stand on its
+  // Mercatorplein side. Before the reach, four side faces (115 m, the 24 m Hudsonhof return among them) drew Dirk glass.
+  const dir = 'scripts/block-face/faces/evertsen-91-135';
+  const facts = JSON.parse(fs.readFileSync(path.join(dir, 'pands/0363100012085815/facts.json'), 'utf8'));
+  const use = JSON.parse(fs.readFileSync(path.join(dir, 'uses.json'), 'utf8')).pands.find((p: {pandId: string}) => p.pandId === '0363100012085815') as PandGroundUse;
+  const evidence: PandGroundUse = {...use, osm: [...(use.osm ?? []), {lngLat: [4.851822, 52.369358], tags: {shop: 'dirk'}}]};
+  const f = facts.fronts[0], front = {a: f.endpointsRD[0] as P2, b: f.endpointsRD[1] as P2}, toPlane = (p: P2) => lngLatToRd(p[0], p[1]) as P2;
+  // The side faces as kit-retail.ts finds them (named front-door streets within 150 m; no neighbour walls, so more
+  // sides see a street than the inventory's 4: a stricter pin).
+  const FRONT = new Set(['residential', 'living_street', 'pedestrian', 'unclassified', 'tertiary', 'secondary', 'primary', 'cycleway']);
+  const streets = (JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/streets-routing.json', 'utf8')) as {name?: string; highway?: string; path?: number[][]}[])
+    .filter(w => (!w.highway || FRONT.has(w.highway)) && w.path?.some(q => Math.abs(q[1] - 4.8521) < 0.002 && Math.abs(q[0] - 52.3698) < 0.0015))
+    .flatMap(w => w.path!.slice(1).map((q, i) => ({a: lngLatToRd(w.path![i][1], w.path![i][0]) as P2, b: lngLatToRd(q[1], q[0]) as P2, ...(w.name ? {name: w.name} : {})})));
+  const sides = sideStreetFaces(facts.surveyFootprintPolygonsRD.map((p: P2[][]) => p[0]), f.outwardNormalRD as P2, [], streets);
+  assert.ok(sides.length >= 4);
+  const was = sides.filter(s => sideShopEvidence(s, front, f.street, evidence, true, toPlane, null));
+  const ret = was.find(s => { const m = rdToLngLat((s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2); return Math.abs(m[0] - 4.852278) < 0.00003 && Math.abs(m[1] - 52.370011) < 0.00003; });
+  assert.ok(ret && ret.lengthM > 20, 'without the reach the Hudsonhof return took the Dirk');
+  assert.deepEqual(sides.map(s => sideShopEvidence(s, front, f.street, evidence, true, toPlane)).filter(Boolean), []);
 });
 
 test('?kitRetail=0 draws the baked chunk; a chunk without a variant is the same either way', () => {

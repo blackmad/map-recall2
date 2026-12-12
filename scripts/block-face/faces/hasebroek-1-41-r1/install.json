@@ -3,14 +3,14 @@
  "face": "hasebroek-1-41-r1",
  "chunks": [
   {
-   "seq": 189,
+   "seq": 202,
    "entry": {
     "id": "chunk-face-hasebroek-1-41-r1",
     "category": "street-survey",
     "name": "face-hasebroek-1-41-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.glb?asset=331c73cb165da813",
-    "sha256": "331c73cb165da8134f02c190c0e23e283ab48baf999b29cb643171b55d2bf5bc",
-    "bytes": 272748,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.glb?asset=3d2f0548935d1d2b",
+    "sha256": "3d2f0548935d1d2b897e375c22125f3d2d64e72c6087c31b0b55111433d4575d",
+    "bytes": 272836,
     "triangles": 11388,
     "primitives": 24,
     "instance": {
@@ -491,16 +491,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.kr.glb?asset=27d4c02accd0a772",
-     "sha256": "27d4c02accd0a772c579e4d20bc7c4c4a9ace19a4d436b3c4f14c6f49c7828d3",
-     "bytes": 279136,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.kr.glb?asset=400ee9575212a5ae",
+     "sha256": "400ee9575212a5ae01bd5ab4029d605ab8a73da24570df7095a7ad5cc6e11dbf",
+     "bytes": 279224,
      "triangles": 11618,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "331c73cb165da813",
+     "sourceHash": "3d2f0548935d1d2b",
      "buildVersion": 4,
-     "bytes": 41128,
+     "bytes": 41196,
      "triangles": 1334
     }
    }

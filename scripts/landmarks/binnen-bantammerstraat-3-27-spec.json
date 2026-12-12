@@ -1,0 +1,35 @@
+{
+ "id": "binnen-bantammerstraat-3-27",
+ "name": "Binnen Bantammerstraat 3-27",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 145,
+  "pitchDeg": 12
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012181775 (Binnen Bantammerstraat 15) ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 13 panden",
+ "identity": {
+  "addresses": "panden 0363100012183108 Binnen Bantammerstraat 3; 0363100012171764 Binnen Bantammerstraat 5; 0363100012171763 Binnen Bantammerstraat 7; 0363100012171765 Binnen Bantammerstraat 9; 0363100012171755 Binnen Bantammerstraat 11; 0363100012171754 Binnen Bantammerstraat 13; 0363100012181775 Binnen Bantammerstraat 15; 0363100012181774 Binnen Bantammerstraat 17; 0363100012182980 Binnen Bantammerstraat 19; 0363100012181787 Binnen Bantammerstraat 21; 0363100012181790 Binnen Bantammerstraat 23; 0363100012181789 Binnen Bantammerstraat 25; 0363100012183032 Binnen Bantammerstraat 27 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 294-303 and municipal monuments 200127, 200131, 200133 (Binnen Bantammerstraat 3-27); monument ensemble 7 (Geldersekade / Prins Hendrikkade), row 4"
+ },
+ "materialOverrides": {
+  "brick": "#6e5446",
+  "bronze": "#574845",
+  "concrete": "#3f3536",
+  "pink": "#7a6056",
+  "greyBrick": "#8a5446",
+  "stone": "#e8e5db",
+  "ochre": "#4e3a2c",
+  "gold": "#c9a456",
+  "blue": "#2d4f93",
+  "green": "#2e3a34",
+  "frame": "#ece9e0",
+  "dark": "#2a2b29",
+  "slate": "#575d5d",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Binnen Bantammerstraat 3-27",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "schemaVersion": 1,
+ "id": "binnen-bantammerstraat-3-27",
+ "pand": "0363100012181775",
+ "brief": "scripts/landmarks/binnen-bantammerstraat-3-27-brief.md",
+ "signature": [
+  "b27-step",
+  "b5-neck",
+  "b3-bell",
+  "b9-neck",
+  "b11-arches",
+  "b17-cornice",
+  "b23-neck",
+  "b25-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-215",
+   "bearing": 215,
+   "lengthM": 68.9,
+   "centre": [
+    4.9023474,
+    52.3737875
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001552_pano_0001_001403",
+   "capturedAt": "2020-01-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "b3-bell",
+     "kind": "crest",
+     "where": "3 (rm 294): the bell top under rollagen, crowned by a white projecting hood over the hoist beam",
+     "approxSizeM": [
+      5.6,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001552_pano_0001_001403",
+     "how": "bellCrestOutline with dark rollagen, a white frieze, crown and pitched cap over the neck, the hoist beam"
+    },
+    {
+     "id": "b3-window-pair",
+     "kind": "window-shape",
+     "where": "3: the double window across the foot of the bell",
+     "approxSizeM": [
+      2.3,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001552_pano_0001_001403",
+     "how": "two sashes side by side in one opening pair"
+    },
+    {
+     "id": "b5-neck",
+     "kind": "crest",
+     "where": "5 (rm 295): the neck gable with lobed white volute claws and a white crown",
+     "approxSizeM": [
+      5.5,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001552_pano_0001_001403",
+     "how": "neckGable with white claws, cornice and segmental crown; the lobes and carving of the claws not drawn"
+    },
+    {
+     "id": "b7-anchors",
+     "kind": "other",
+     "where": "7: round wall anchors between the windows",
+     "approxSizeM": [
+      0.25,
+      0.25
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002031_pano_0000_001509",
+     "how": "six dark discs"
+    },
+    {
+     "id": "b7-lijst",
+     "kind": "other",
+     "where": "7 (rm 296): the white lijst over three storeys",
+     "approxSizeM": [
+      5.6,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002031_pano_0000_001509",
+     "how": "cornice frieze and crown"
+    },
+    {
+     "id": "b9-neck",
+     "kind": "crest",
+     "where": "9 (rm 297): the concave-sided neck gable with white claws at its feet and a white rim",
+     "approxSizeM": [
+      4.6,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002031_pano_0000_001509",
+     "how": "bellCrestOutline (concave shoulders into the neck) with white rollaag, white foot scrolls"
+    },
+    {
+     "id": "b11-pui",
+     "kind": "other",
+     "where": "11 (gm 200127): the 1900 shop front by P. van Dijk, cast-iron columns either side of a large window on a plinth, two doors",
+     "approxSizeM": [
+      5.7,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000492_pano_0000_000442",
+     "how": "two white column slabs, the large window with its transom, two doors, the dark puibalk"
+    },
+    {
+     "id": "b11-arches",
+     "kind": "window-shape",
+     "where": "11: basket-arched windows with yellow voussoirs, white keystones and yellow brick bands",
+     "approxSizeM": [
+      1.3,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000492_pano_0000_000442",
+     "how": "segmental heads, yellow segmental bands, white keystones, yellow speklagen between the windows"
+    },
+    {
+     "id": "b11-dormer",
+     "kind": "other",
+     "where": "11: the dormer with its half-round pediment and hoist beam over the lijst",
+     "approxSizeM": [
+      1.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000492_pano_0000_000442",
+     "how": "dormer with an arched pediment slab, hoist beam"
+    },
+    {
+     "id": "b13-pui",
+     "kind": "other",
+     "where": "13 (rm 298): the tall wooden pui with its carved puilijst",
+     "approxSizeM": [
+      5.8,
+      5.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000492_pano_0000_000442",
+     "how": "dark wood band, doors and tall lights; the carving not drawn"
+    },
+    {
+     "id": "b15-pui",
+     "kind": "other",
+     "where": "15 (rm 299): the carved cream pui with four pilasters and its puilijst",
+     "approxSizeM": [
+      5.5,
+      5.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001552_pano_0001_001410",
+     "how": "cream pilaster slabs and a cornice; the carved panels and scrolls not drawn"
+    },
+    {
+     "id": "b17-cornice",
+     "kind": "other",
+     "where": "17 (gm 200131): the white cornice with frieze on four consoles",
+     "approxSizeM": [
+      5.5,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001552_pano_0001_001410",
+     "how": "deep white cornice band and four console slabs"
+    },
+    {
+     "id": "b17-keystones",
+     "kind": "window-shape",
+     "where": "17: decorated white keystones over every window",
+     "approxSizeM": [
+      0.25,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001552_pano_0001_001410",
+     "how": "plain white keystone slabs"
+    },
+    {
+     "id": "b17-dormer",
+     "kind": "other",
+     "where": "17: the mansard dormer with its hoist beam",
+     "approxSizeM": [
+      1.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001552_pano_0001_001410",
+     "how": "dormer and hoist beam"
+    },
+    {
+     "id": "b17-awning",
+     "kind": "canopy",
+     "where": "17: the green shop awning",
+     "approxSizeM": [
+      4.5,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001552_pano_0001_001410",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's awning"
+     }
+    },
+    {
+     "id": "b19-lijst",
+     "kind": "other",
+     "where": "19 (rm 300) and 21 (rm 301): the plain lijsten; 19's tall first-floor windows",
+     "approxSizeM": [
+      5.6,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000709_pano_0000_000690",
+     "how": "cornices; 4-row sashes on 19's first floor"
+    },
+    {
+     "id": "b23-neck",
+     "kind": "crest",
+     "where": "23 (rm 302): the small neck gable with a white palmette crown and claws",
+     "approxSizeM": [
+      4,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_04-36-25_00630",
+     "how": "neckGable with white claws and segmental crown; the palmette carving not drawn"
+    },
+    {
+     "id": "b25-bell",
+     "kind": "crest",
+     "where": "25 (rm 303): the bell top under rollagen with its hood, the blue door",
+     "approxSizeM": [
+      3.8,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_04-36-25_00630",
+     "how": "bellCrestOutline with rollagen, white hood, blue door panel"
+    },
+    {
+     "id": "b27-step",
+     "kind": "crest",
+     "where": "27 (gm 200133, C.A. Bombach 1892): the neo-renaissance stepped gable with white copings and pinnacle",
+     "approxSizeM": [
+      3.8,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_04-36-25_00630",
+     "how": "steppedGable (3 treads a side), white copings and a finial; the obelisks and the anchors in the gable not drawn"
+    },
+    {
+     "id": "b27-bands",
+     "kind": "window-shape",
+     "where": "27: white stone bands, arched heads with white voussoirs, the round-arched frieze over the second floor",
+     "approxSizeM": [
+      3.8,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_04-36-25_00630",
+     "how": "white speklagen between the openings, white segmental head bands, seven small white arches, a white band"
+    },
+    {
+     "id": "b27-anchors",
+     "kind": "other",
+     "where": "27: fleur-de-lis wall anchors",
+     "approxSizeM": [
+      0.35,
+      0.35
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-03_04-36-25_00630",
+     "skip": {
+      "reason": "too-small",
+      "note": "under 0.4 m"
+     }
+    },
+    {
+     "id": "signs",
+     "kind": "sign",
+     "where": "shop and restaurant signs along the row",
+     "approxSizeM": [
+      1,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001552_pano_0001_001403",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenants' signs"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -15,6 +15,8 @@ export function recipeSlotFor(intent: CanalHouseIntent) {
   const wallSlot = intent.palette.wallMaterial === 'stucco' ? 'stucco' : 'brick';
   return (mesh: T.Mesh): string => {
     const surface = mesh.userData.surface as string;
+    // A block-face return's stated render (blockFace/returnGrid.ts) names its own slot.
+    if (typeof mesh.userData.returnSlot === 'string') return mesh.userData.returnSlot;
     if (surface === 'roof') return (mesh.material as T.MeshStandardMaterial).color.getHSL({h: 0, s: 0, l: 0}).l > 0.36 ? 'bitumen' : roofSlot;
     return ({wall: wallSlot, accent: 'accent', stone: 'stone', trim: 'frame', joinery: 'frame', paint: 'paint', door: 'door', shop: 'door', awning: 'door', sign: 'door', glass: 'glass'} as Record<string, string>)[surface] ?? 'brick';
   };
@@ -37,9 +39,11 @@ export function groupToBuckets(group: T.Object3D, toFrame: T.Matrix4, slotFor: (
     // Its own window (returnGrid.ts returnGridExtras): width/bay and height/storey, each grid its own material.
     const ud = material.userData ?? {}, own = grid && typeof ud.windowGridW === 'number' && typeof ud.windowGridH === 'number'
       ? {windowGridW: ud.windowGridW as number, windowGridH: ud.windowGridH as number} : null;
-    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}${own ? `_g${own.windowGridW}_${own.windowGridH}` : ''}`;
+    // Its frame colour (returnGrid.ts returnFrameHex, lane return-ground): with or without its own box.
+    const frame = grid && typeof ud.windowGridFrame === 'string' ? {windowGridFrame: ud.windowGridFrame as string} : null;
+    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}${own ? `_g${own.windowGridW}_${own.windowGridH}` : ''}${frame ? `_f${frame.windowGridFrame.replace('#', '')}` : ''}`;
     let bucket = buckets.get(key);
-    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {}), ...(own ?? {})}; buckets.set(key, bucket); }
+    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {}), ...(own ?? {}), ...(frame ?? {})}; buckets.set(key, bucket); }
     const geometry: T.BufferGeometry = (object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone())
       .applyMatrix4(new T.Matrix4().multiplyMatrices(toFrame, object.matrixWorld));
     if (!geometry.getAttribute('normal')) geometry.computeVertexNormals();

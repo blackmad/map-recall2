@@ -171,7 +171,7 @@ export const ringAreaM2 = (ring: Ring): number => {
  */
 export function unsuppressedUnder(
   footprint: Footprint | readonly Ring[], candidates: readonly TileBuilding[], suppressed: ReadonlySet<string>,
-  claimedElsewhere: ReadonlySet<string> = new Set(), min = MIN_OVERLAP_FRACTION,
+  claimedElsewhere: {has(id: string): boolean} = new Set<string>(), min = MIN_OVERLAP_FRACTION,
 ): UnderHit[] {
   const hits: UnderHit[] = [], fp = Array.isArray(footprint) ? ringsFootprint(footprint as readonly Ring[]) : (footprint as Footprint);
   for (const c of candidates) {
