@@ -149,6 +149,12 @@ export const DEPTH_POSE_DEFS = [
   { name: 'grille-bilder-3589e9d3', at: [4.872499, 52.36203] as LngLat, headingDeg: 349 },
   { name: 'return-bilder-133467-eb79eb08', at: [4.871962, 52.367424] as LngLat, headingDeg: 90 },
   { name: 'bare-box-092454-426e6067', at: [4.860682, 52.357866] as LngLat, headingDeg: 31 },
+  // `?curvedFronts` (lane blank-walls, 2026-12-12): street-facing curves whose narrow facets get their windows back: a
+  // rounded shop corner (Alexander Boersstraat, 0363100012237084), bays on Oranje Nassaulaan (0363100012105700) and a long
+  // bent front on Amstelveenseweg (0363100012103370), each 15-18 m back on the road, looking at the curve.
+ { name: 'curved-front-237084', at: [4.877443, 52.358511] as LngLat, headingDeg: 292 },
+ { name: 'curved-front-105700', at: [4.856253, 52.354535] as LngLat, headingDeg: 209 },
+ { name: 'curved-front-103370', at: [4.856873, 52.351079] as LngLat, headingDeg: 255 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
