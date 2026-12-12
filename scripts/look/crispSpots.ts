@@ -75,4 +75,12 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'wall-mottle-131851', center: [4.906362881673004, 52.4024646683084], zoom: 20.637733838317175, bearing: 312, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-stucco-156636', center: [4.889355928269399, 52.35552891752205], zoom: 20.639257392710164, bearing: 193, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-stucco-179904', center: [4.891700114930436, 52.36076442468406], zoom: 20.63909098902031, bearing: 257, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'bellamy-run-colour-wsw', center: [4.865297377897888, 52.36690178531241], zoom: 20.63888957904805, bearing: 247, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'jph-run-colour-nnw', center: [4.864538541010978, 52.361745543762005], zoom: 20.639065945830893, bearing: 339, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'reyer-anslo-run-colour-nnw', center: [4.860410635393095, 52.35825236155151], zoom: 20.639179956935553, bearing: 338, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'nicolaas-maes-run-colour-wsw', center: [4.877409653369527, 52.353967788046816], zoom: 20.639312168314746, bearing: 250, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'kanaal-run-colour-ene', center: [4.858478605218744, 52.36098023456091], zoom: 20.63908756072373, bearing: 68, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'hacquart-run-colour-ene', center: [4.873422776287633, 52.35270511233143], zoom: 20.639357311626416, bearing: 72, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'van-eeghen-run-colour-ene', center: [4.876343566412728, 52.35821421468759], zoom: 20.639177965455943, bearing: 67, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'jvlennep-run-colour-ene', center: [4.875011513782808, 52.366758172816986], zoom: 20.638899082374618, bearing: 66, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

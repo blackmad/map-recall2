@@ -117,6 +117,15 @@ export const DEPTH_POSE_DEFS = [
   // Lane E: painted canal-belt fronts on the c19/canal smooth cell (stucco mottle; the finish rule does not touch them).
   { name: 'wall-stucco-156636', at: [4.889424, 52.355709] as LngLat, headingDeg: 193 },
   { name: 'wall-stucco-179904', at: [4.891995, 52.360806] as LngLat, headingDeg: 257 },
+  // Run-colour pilot (2026-12-12): first-person poses at leaf-off sphere panoramas, rows read from the city panoramas.
+  { name: 'bellamy-run-colour-wsw', at: [4.865576, 52.366974] as LngLat, headingDeg: 247 },
+  { name: 'jph-run-colour-nnw', at: [4.864647, 52.361573] as LngLat, headingDeg: 339 },
+  { name: 'reyer-anslo-run-colour-nnw', at: [4.860524, 52.358081] as LngLat, headingDeg: 338 }, // Reyer Anslostraat: 1qvs93s, 12p6zbh, 1pwgrih
+  { name: 'nicolaas-maes-run-colour-wsw', at: [4.877694, 52.354031] as LngLat, headingDeg: 250 }, // Nicolaas Maesstraat: wbf07, huhf5j, 995kex
+  { name: 'kanaal-run-colour-ene', at: [4.858198, 52.360911] as LngLat, headingDeg: 68 }, // Kanaalstraat: 1uae2x7, 1uuc6qe, 13c97tj
+  { name: 'hacquart-run-colour-ene', at: [4.873135, 52.352648] as LngLat, headingDeg: 72 }, // Hacquartstraat: 5aoqo3, 10u8yf2, 3da7pu
+  { name: 'van-eeghen-run-colour-ene', at: [4.876065, 52.358142] as LngLat, headingDeg: 67 }, // Van Eeghenstraat: 69roa0, 1an9ytd, 1n7bt1s
+  { name: 'jvlennep-run-colour-ene', at: [4.874735, 52.366683] as LngLat, headingDeg: 66 }, // Jacob van Lennepstraat: 59i6mv, aucmc2, 1dz5fde
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
