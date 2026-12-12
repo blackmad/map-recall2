@@ -20,18 +20,7 @@
     {
         "date": "2026-12-12",
         "title": "No more slits between buildings",
-        "text": "Thin see-through gaps where two fronts meet are closed (Albert Heijn | Mendoza, Damstraat).",
-        "images": [
-            {
-                "src": "whats-new/2026-12-12-seams/ah-mendoza.webp",
-                "alt": "Where Albert Heijn meets Mendoza on the Damstraat, before with a slit between the fronts, after closed",
-                "caption": "Before, after",
-                "guard": {
-                    "panels": 2,
-                    "reason": "before | after"
-                }
-            }
-        ]
+        "text": "Thin see-through gaps where two fronts meet are closed (Albert Heijn | Mendoza, Damstraat)."
     },
     {
         "date": "2026-12-12",
