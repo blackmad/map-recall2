@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import source from './herengracht-464-474-footprints.json';
+import {stoop} from './canal-front-kit';
 
 /**
  * Herengracht 464-474 (monument ensembles, lane mon-nieuwe-spiegelstraat-20261211): the Golden Bend row at the head of the
@@ -31,9 +32,9 @@ import source from './herengracht-464-474-footprints.json';
  *  - 472 (7.45..22.32): red-brown brick between white corner lisenes, five bays of white sashes, the door with its transom
  *    in a white door case over the stoop, white panels under the outer top windows, the white cornice and the attic over
  *    the middle three bays with its balustrade and piers;
- *  - 470 (22.32..37.34): dark brown brick over a grey stone pui with its door, five bays of dark-framed sashes, the white
+ *  - 470 (22.32..37.34): dark brown brick over a pale rusticated stone pui with its door, five bays of dark-framed sashes, the white
  *    entablature at 15.1-16.9 and its two end chimneys;
- *  - 468 (37.34..51.97): white stucco over a grey pui, five bays in cream frames, hoods over the bel-etage windows with a
+ *  - 468 (37.34..51.97): white stucco over its rusticated white pui, five bays in cream frames, hoods over the bel-etage windows with a
  *    segmental pediment over the middle one and a small one over the middle window above, the frieze with its consoles, the
  *    cornice and the balustrade with four pedestals and vases and a solid middle panel;
  *  - 466 (51.97..72.22): sandstone, six bays (the five of the reused front and one added past its lisene) of dark-framed
@@ -146,7 +147,8 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
         s: [7.45, 22.32],
         bands: [[1.72, C.grey], [99, C.b472]],
         wins: [
-          ...cells(ax472, 1.5, [[0.1, 1.37]], {...white2(2, 1), back: C.dark}),
+          ...cells(out(ax472, 2), 1.5, [[0.1, 1.37]], {...white2(2, 1), back: C.dark}),
+          {s: 15.02, w: 1.1, y: [0.05, 1.75], o: DOOR(undefined, C.dark)},
           {s: 15.02, w: 1.2, y: [2.07, 6.47], o: DOOR(2.6)},
           ...cells(out(ax472, 2), 1.6, [[2.57, 6.32]], white2(2, 3)),
           ...cells(ax472, 1.6, [[7.82, 10.67]], white2(2, 3)),
@@ -155,9 +157,9 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
       },
       { // 470
         s: [22.32, 37.34],
-        bands: [[2.77, C.grey], [99, C.b470]],
+        bands: [[2.77, C.stone], [99, C.b470]], // the pui is pale rusticated stone (recording_2025-06-16_06-42-40_00427)
         wins: [
-          // the grey pui: the door and four tall glazed windows (lit and hung with posters, not souterrain squares)
+          // the pale stone pui: the door and four tall glazed windows (lit and hung with posters, not souterrain squares)
           {s: 30.12, w: 1.5, y: [0.05, 2.45], o: DOOR(1.95, C.dark)},
           ...cells(out(ax470, 2), 1.3, [[0.05, 2.3]], {...dark2(2, 1), bars: [1.7]}),
           ...cells(ax470, 1.45, [[3.22, 6.97]], dark2(2, 3)),
@@ -167,7 +169,7 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
       },
       { // 468
         s: [37.34, 51.97],
-        bands: [[3.5, C.grey], [99, C.stucco]],
+        bands: [[3.5, C.stucco], [99, C.stucco]], // the rusticated ground floor is white like the front (recording_2025-06-16_06-42-40_00424)
         wins: [
           {s: 44.51, w: 1.45, y: [0.05, 2.7], o: DOOR(undefined, C.dark)},
           ...cells(out(ax468, 2), 1.3, [[0.4, 2.45]], {...white2(2, 2), back: C.dark}),
@@ -204,7 +206,9 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
       // ---- 472: plinth ledge, corner lisenes, door case and stoop, panels, cornice, attic with its balustrade and piers
       longBand(tools, F, 7.45, 22.32, 1.72, 1.98, 0.1, C.stone);
       for (const s of [7.6, 22.17]) slab(tools, F.f, s, 1.95, 0.3, 11.77, 0.06, C.stone, 0);
-      slab(tools, F.f, 15.02, 0, 2.2, 1.95, 1.4, C.grey, 0);
+      // the double stoop on the hardstone plinth: the landing before the door, the cellar door under it, a flight down each side
+      // along the front with the scrolled iron railing (recording_2025-06-16_06-42-40_00430, June 2025)
+      stoop(tools, F.f, {t0: 13.72, t1: 16.32, top: 1.95, depth: 1.4, flights: [{t: 13.72, dir: -1, n: 7}, {t: 16.32, dir: 1, n: 7}], stone: C.grey, rail: C.slate});
       for (const s of [14.1, 15.94]) slab(tools, F.f, s, 1.95, 0.3, 4.65, 0.1, C.stone, 0);
       slab(tools, F.f, 15.02, 6.6, 2.6, 0.6, 0.22, C.stone, 0);
       for (const s of [ax472[0], ax472[4]]) slab(tools, F.f, s, 10.95, 1.6, 0.55, 0.03, C.stone, 0);
@@ -294,7 +298,7 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
     ownEdge: true,
     segs: [{
       s: [0, 18.18],
-      bands: [[0.9, C.grey], [99, C.b464]],
+      bands: [[0.3, C.grey], [99, C.b464]], // the brick runs down to a low plinth (recording_2025-06-16_06-42-40_00415)
       wins: [
         {s: 1.8, w: 1.5, y: [0.05, 2.65], o: DOOR(undefined, C.dark)},
         {s: 1.8, w: 1.2, y: [3.3, 4.05], o: white2(2, 1)},
@@ -314,7 +318,7 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
       for (const s of up464) { slab(tools, F.f, s, 9.7, 1.7, 0.25, 0.1, C.stone, 0); slab(tools, F.f, s, 13.4, 1.8, 0.22, 0.08, C.stone, 0); }
       ringSlab(tools, F.f, 9.0, 9.48, 0.36, 0.48, 0.1, C.stone, 0, 16);
       disc(tools, F.f, 9.0, 9.48, 0.36, 0.04, C.dark, 0);
-      for (const s of [0.25, 17.93]) slab(tools, F.f, s, 0.9, 0.5, 13.03, 0.06, C.grey, 0);
+      for (const s of [0.25, 17.93]) slab(tools, F.f, s, 0.3, 0.5, 13.63, 0.06, C.grey, 0);
       longBand(tools, F, 0, 18.18, 13.93, 14.3, 0.08, C.stone);
       longBand(tools, F, 0, 18.18, 14.3, 14.93, 0.4, C.stone);
     },

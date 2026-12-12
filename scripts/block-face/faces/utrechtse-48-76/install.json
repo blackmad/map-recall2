@@ -3,14 +3,14 @@
  "face": "utrechtse-48-76",
  "chunks": [
   {
-   "seq": 184,
+   "seq": 205,
    "entry": {
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a6e29f57ab90b641",
-    "sha256": "a6e29f57ab90b6416eeeb91c331ae845be6655caeaf2a2d06e3b93f78d4dfccb",
-    "bytes": 489664,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a80914b20560a035",
+    "sha256": "a80914b20560a0351a34870bb5b3658a9002ffa09b39172510016140a79d2b70",
+    "bytes": 489676,
     "triangles": 19184,
     "primitives": 55,
     "instance": {
@@ -1146,9 +1146,9 @@
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "a6e29f57ab90b641",
+     "sourceHash": "a80914b20560a035",
      "buildVersion": 4,
-     "bytes": 53868,
+     "bytes": 53872,
      "triangles": 1494
     }
    }

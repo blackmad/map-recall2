@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, flushFront, longBand, roofSlope, type Front, type P2, type PointedHead, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './oudezijds-achterburgwal-133-149-footprints.json';
 
 /**
@@ -50,7 +51,7 @@ import source from './oudezijds-achterburgwal-133-149-footprints.json';
  * (`across`), #133's flat-topped mansard, flat rear wings. BAG's stoop juts of #135 and #149 are clipped off the house rings
  * and drawn as stoops. Not drawn: the carving of #139's crest, #137's door crest and consoles, the festoons' relief and the
  * pediment figure on the corner (flat solids carry their outline), the shop signs and barber poles, wall anchors, the hoist
- * beams of #147 and #149, the stoop railings. The back walls face closed courtyards no panorama reaches: an inferred grid.
+ * beams of #147 and #149. The back walls face closed courtyards no panorama reaches: an inferred grid.
  */
 const C = {
   black133: 'pink',
@@ -299,12 +300,14 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
       disc(tools, F.f, dS, 12.05, 0.09, 0.1, C.stone, -0.8);
       // #135: the white pui beam, the stoop, the neck gable and its light
       longBand(tools, F, 4.59, 8.79, m135.y(4.25), m135.y(4.6), 0.15, C.stone);
-      slab(tools, F.f, m135.s(8.0), 0, 1.6, 1.25, 1.25, C.plinth, 0);
+      // the landing over the souterrain light, its flight down south along the front, iron rails (recording_2025-06-30_05-16-46_01478)
+      stoop(tools, F.f, {t0: m135.s(7.6), t1: m135.s(8.75), top: 1.25, depth: 1.25, flights: [{t: m135.s(8.75), dir: 1, n: 3}], stone: C.plinth, rail: C.flatRoof});
       neckGable(tools, F.f, {x0: 4.62, x1: 8.76, axis: m135.s(6.79), neckHalf: 0.78, shoulderY: 10.2, clawTopY: m135.y(11.9), corniceY: m135.y(12.0),
         corniceH: 0.14, corniceHalf: 0.9, apexY: m135.y(12.45), crown: 'segment', thick: 0.35, footScroll: false}, {wall: C.black133, trim: C.stone});
       gableLight(tools, F, m135.s(6.84), m135.w(0.83), m135.y(10.2), m135.y(11.1));
       // #137: the stoop, the stone door surround, red shutters, the frieze with six consoles, the cornice
-      slab(tools, F.f, m137.s(15.3), 0, m137.w(4.0), m137.y(2.1), 1.5, C.plinth, 0);
+      // the hardstone landing before the door with a flight down each way along the front, iron rails (01477)
+      stoop(tools, F.f, {t0: m137.s(14.0), t1: m137.s(16.6), top: m137.y(2.1), depth: 1.5, flights: [{t: m137.s(14.0), dir: -1, n: 6}, {t: m137.s(16.6), dir: 1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       for (const s of [14.22, 16.36]) slab(tools, F.f, m137.s(s), m137.y(2.1), 0.28, m137.y(5.6) - m137.y(2.1), 0.14, C.plinth, 0);
       slab(tools, F.f, m137.s(15.29), m137.y(5.6), m137.w(2.45), m137.y(6.2) - m137.y(5.6), 0.2, C.plinth, 0);
       arcSolid(tools, F, m137.s(15.29), m137.y(6.2), 0.7, 0.3, 0.25, C.plinth, -0.1, 6);
@@ -313,7 +316,8 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
       for (const s of [9.14, 11.57, 14.07, 16.57, 19.07, 21.5]) slab(tools, F.f, Math.min(21.25, m137.s(s)), m137.y(15.0), 0.45, m137.y(16.4) - m137.y(15.0), 0.35, C.stone, 0);
       longBand(tools, F, 8.79, 21.51, m137.y(16.3), m137.y(16.65), 0.5, C.stone);
       // #139: the stoop, the white cornice, the raised semicircular crest with its carved field
-      slab(tools, F.f, m139.s(25.2), 0, 1.4, m139.y(2.2), 1.3, C.plinth, 0);
+      // the landing over the letterboxes, its flight down north along the front past the souterrain light, iron rails (01475)
+      stoop(tools, F.f, {t0: m139.s(24.5), t1: m139.s(25.95), top: m139.y(2.2), depth: 1.3, flights: [{t: m139.s(24.5), dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 21.51, 26.01, m139.y(17.65), m139.y(18.35), 0.38, C.stone);
       arcSolid(tools, F, m139.s(23.71), m139.y(18.35), m139.w(1.32), m139.y(19.65) - m139.y(18.35), 0.45, C.stone, -0.3);
       arcSolid(tools, F, m139.s(23.71), m139.y(18.35), m139.w(1.0), m139.y(19.3) - m139.y(18.35), 0.12, C.stone, 0.12, 8);
@@ -348,7 +352,8 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
       for (let s = 43.0; s < 47.3; s += 0.32) slab(tools, F.f, s, m147.y(18.85), 0.14, 0.2, 0.3, C.stone, 0);
       longBand(tools, F, 42.73, 47.47, m147.y(19.05), m147.y(19.55), 0.45, C.stone);
       // #149: the stoop, the white door surround, the deep plain cornice
-      slab(tools, F.f, 51.5, 0, 1.72, m149.y(2.0), 1.28, C.plinth, 0);
+      // the landing before the door, its flight down north along the front over the souterrain light, iron rails (01469)
+      stoop(tools, F.f, {t0: 50.4, t1: 52.3, top: m149.y(2.0), depth: 1.28, flights: [{t: 50.4, dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       for (const s of [50.4, 51.9]) slab(tools, F.f, m149.s(s), m149.y(2.0), 0.2, m149.y(6.6) - m149.y(2.0), 0.12, C.stone, 0);
       slab(tools, F.f, m149.s(51.15), m149.y(6.6), m149.w(1.75), m149.y(6.95) - m149.y(6.6), 0.2, C.stone, 0);
       longBand(tools, F, 47.47, 52.36, m149.y(18.6), m149.y(19.5), 0.15, C.stone);

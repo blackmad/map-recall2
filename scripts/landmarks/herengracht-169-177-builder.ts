@@ -4,6 +4,7 @@ import type {Col} from './modern-front-kit';
 import {buildHandBlock, longBand, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {bell, cells, cornice, faceWindow, front, gableEndsOn, line, nearestRing, onFront, pair, proud, puiFront, stripesBetween, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './herengracht-169-177-footprints.json';
@@ -40,7 +41,7 @@ import source from './herengracht-169-177-footprints.json';
  * Roofs: houseShells from the 3DBAG ridges: saddles for the canal houses (171 and 175 across, behind neck and bell), flat-topped
  * mansards for 169, 169A and Oude Leliestraat 11.
  * Not drawn: the carving on the claws and crown of 171 and in the frieze of 173, the pilasters of 175 (not visible in the
- * photo), the lettering of the shops, stoop railings, the lantern, the oriel's own brackets (a plain block).
+ * photo), the lettering of the shops, the lantern, the oriel's own brackets (a plain block).
  */
 const C = {
   h169: 'ochre',
@@ -153,7 +154,11 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
 
   // ---- 171: the neck between white claws ------------------------------------------------------------------------------------
   const b171 = [1.25, 3.09, 4.94];
+  // the dark-painted plinth holds two souterrain windows and the cellar door under the landing; the flight descends north
+  // along the front, black rails (recording_2025-06-16_03-46-32_00764, June 2025)
   const f171 = front('w01-300', L171, [[1.85, C.hard], [99, C.h171]], [
+    ...cells(b171.slice(0, 2), 1.15, [[0.3, 1.5]], SASH(3, 2)),
+    {s: 4.94, w: 0.75, y: [0.05, 1.3], o: DOOR()},
     ...cells(b171.slice(0, 2), 1.25, [pair(2.25, 5.05)], SASH(2, 3)),
     {s: 4.94, w: 0.95, y: [1.95, 3.95], o: DOOR()},
     {s: 4.94, w: 0.95, y: [4.05, 4.95], o: SASH(1, 1)},
@@ -162,7 +167,7 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
     // the door case and the stoop
     for (const s of [4.3, 5.58]) slab(t, F.f, s, 1.85, 0.28, 5.35 - 1.85, 0.14, C.white, 0);
     slab(t, F.f, 4.94, 5.0, 1.6, 0.4, 0.2, C.white, 0);
-    slab(t, F.f, 4.94, 0, 1.6, 1.85, 1.3, C.hard, 0);
+    stoop(t, F.f, {t0: 4.09, t1: Math.min(L171.L - 0.05, 5.79), top: 1.85, depth: 1.3, flights: [{t: 4.09, dir: -1, n: 6}], stone: C.hard, rail: C.slate});
     neckGable(t, proud(F.f), {x0: 0.05, x1: L171.L - 0.05, axis: 3.2, neckHalf: 1.35, shoulderY: 13.5, clawTopY: 15.5, corniceY: 16.75,
       corniceH: 0.25, corniceHalf: 1.5, apexY: 17.85, crown: 'segment', thick: 0.35}, {wall: C.white, trim: C.white, neck: C.h171});
     faceWindow(t, F, 3.12, 13.8, 1.15, 1.2, 0.05, FD);
@@ -170,7 +175,10 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
 
   // ---- 173: five floors under the deep pale cornice -----------------------------------------------------------------------
   const b173 = [1.08, 2.7, 4.3];
+  // the painted plinth with its basement lights and the white-framed cellar door under the landing; the flight descends north
+  // (recording_2025-06-16_03-46-32_00762, June 2025)
   const f173 = front('w01-300', L173, [[1.45, C.hard], [99, C.h173]], [
+    {s: 4.29, w: 0.75, y: [0.05, 1.2], o: DOOR()},
     ...cells(b173.slice(0, 2), 1.05, [pair(0.3, 1.25)], SASH(2, 1)),
     ...cells(b173.slice(0, 2), 1.05, [pair(2.27, 4.34)], SASH(2, 3)),
     {s: 4.29, w: 1.15, y: [1.57, 3.72], o: DOOR()},
@@ -179,7 +187,7 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
   ], (t, F) => {
     for (const s of [3.55, 5.03]) slab(t, F.f, s, 1.45, 0.3, 4.85 - 1.45, 0.14, C.pale, 0);
     slab(t, F.f, 4.29, 4.6, 1.9, 0.3, 0.22, C.pale, 0);
-    slab(t, F.f, 4.29, 0, 1.6, 1.45, 1.3, C.hard, 0);
+    stoop(t, F.f, {t0: 3.42, t1: Math.min(L173.L - 0.05, 5.16), top: 1.45, depth: 1.25, flights: [{t: 3.42, dir: -1, n: 5}], stone: C.hard, rail: C.slate});
     cornice(t, F, 16.3, 17.85, 0.5, 0.45, C.pale);
   });
 
@@ -195,12 +203,15 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
   ], (t, F) => {
     bell(t, F, g175, C.h175, {rollaag: {width: 0.13, colour: C.white}});
     faceWindow(t, F, 2.83, 14.95, 0.95, 1.15, 0.05, FD);
-    slab(t, F.f, 4.54, 0, 1.4, 1.3, 1.2, C.hard, 0);
+    // the stoop's flight descends north along the front, rails (recording_2025-06-16_03-46-32_00760, June 2025)
+    stoop(t, F.f, {t0: 3.72, t1: Math.min(L175.L - 0.05, 5.36), top: 1.3, depth: 1.2, flights: [{t: 3.72, dir: -1, n: 4}], stone: C.hard, rail: C.slate});
   });
 
   // ---- 177: dark grey paint, the kinked cornice -------------------------------------------------------------------------------
   const b177 = [1.01, 2.67, 4.32];
-  const f177 = front('w01-300', L177, [[99, C.h177]], [
+  // a hardstone plinth (1.15 m) under the paint, the basement lights in it; the stoop's flight descends north along the front
+  // with dark rails (recording_2025-06-16_03-46-32_00760, June 2025)
+  const f177 = front('w01-300', L177, [[1.15, C.hard], [99, C.h177]], [
     ...cells(b177.slice(0, 2), 1.0, [pair(0.25, 1.15)], SASH(2, 1)),
     ...cells(b177.slice(0, 2), 1.13, [pair(1.67, 4.72)], SASH(2, 4)),
     {s: 4.32, w: 1.0, y: [1.2, 3.45], o: DOOR()},
@@ -210,7 +221,7 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
     longBand(t, F, 0, F.len, 13.4, 13.9, 0.04, C.white);
     const m = F.len / 2;
     poly(t, F.f, 0, 0, [[0, 13.9], [F.len, 13.9], [F.len, 14.12], [m + 1.0, 14.12], [m + 0.5, 14.35], [m, 14.42], [m - 0.5, 14.35], [m - 1.0, 14.12], [0, 14.12]], 0.4, C.white, 0);
-    slab(t, F.f, 4.32, 0, 1.3, 1.2, 1.2, C.hard, 0);
+    stoop(t, F.f, {t0: 3.55, t1: Math.min(L177.L - 0.05, 5.09), top: 1.2, depth: 1.15, flights: [{t: 3.55, dir: -1, n: 4}], stone: C.hard, rail: C.slate});
   });
 
   // ---- Oude Leliestraat 11: brick and stone bands, the pedimented hoods, the dormer ------------------------------------------

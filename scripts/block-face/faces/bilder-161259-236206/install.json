@@ -3,14 +3,14 @@
  "face": "bilder-161259-236206",
  "chunks": [
   {
-   "seq": 171,
+   "seq": 194,
    "entry": {
     "id": "chunk-face-bilder-161259-236206",
     "category": "street-survey",
     "name": "face-bilder-161259-236206",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161259-236206.glb?asset=aa4dd81cf658afa5",
-    "sha256": "aa4dd81cf658afa5c3483c31c90d8a8d7706b0399617d37a147af9f283013871",
-    "bytes": 282752,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161259-236206.glb?asset=695d032a430fb582",
+    "sha256": "695d032a430fb5827738e8e7f753ede4d93b2c01050288745ae82c4f72dd23ce",
+    "bytes": 282776,
     "triangles": 11753,
     "primitives": 26,
     "instance": {
@@ -685,9 +685,9 @@
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "aa4dd81cf658afa5",
+     "sourceHash": "695d032a430fb582",
      "buildVersion": 4,
-     "bytes": 42340,
+     "bytes": 42336,
      "triangles": 1473
     }
    }

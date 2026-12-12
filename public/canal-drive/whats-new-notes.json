@@ -3,6 +3,52 @@
   "notes": [
         {
             "date": "2026-12-12",
+            "title": "Corner side walls get their ground floor",
+            "text": "Where a row ends at a side street, the side wall's ground floor now takes the storey the panorama shows: at the Hudsonhof a white rendered band with a row of small top lights, wide windows with side lights and green doors, where it was bare brick and then a blank white band. Every window frame and door on these side walls had been facing into the wall, so the game never drew them; they face the street now on 30 corners, and the other 24 follow.",
+            "where": [
+                4.852169,
+                52.369991
+            ],
+            "images": [
+                {
+                    "src": "whats-new/2026-12-12-round51/hudsonhof-return-ground.webp",
+                    "alt": "The Hudsonhof side wall in the game before and after, beside the street panorama: a blank white band gains top lights, wide windows and green doors",
+                    "caption": "Before, after, photo",
+                    "guard": {
+                        "panels": 3,
+                        "gutter": 6,
+                        "pair": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "date": "2026-12-12",
+            "title": "Front steps instead of grey blocks",
+            "text": "On 23 modelled monument rows along the Herengracht, Keizersgracht, Singel, Brouwersgracht, Kloveniersburgwal, Groenburgwal, Oudezijds Achterburgwal, Prins Hendrikkade and Driekoningenstraat, the solid grey blocks in front of the doors are now flights of steps with iron railings, single, double or along the front as each house's photo shows, with the cellar doors and basement windows beneath. Real hardstone bases stay grey; painted ones take their colour.",
+            "where": [
+                4.8846,
+                52.37339
+            ],
+            "images": [
+                {
+                    "src": "whats-new/2026-12-12-round51/keizersgracht-208-216-216.webp",
+                    "alt": "Keizersgracht 216 before, after and in a street panorama: two grey blocks become a double stoop with an iron railing over a cellar door",
+                    "caption": "Keizersgracht 216: before, after, photo",
+                    "guard": {
+                        "pair": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "date": "2026-12-12",
             "title": "Doors are back",
             "text": "Doors and ground-floor windows that crossed a stone plinth line were silently left out of 17 modelled buildings, leaving an empty frame or a blank wall. Westermarkt 17 has its arched red double door behind an iron gate again, Nieuwe Spiegelstraat 6 its red latticed door in a stone surround, and Prinsengracht 318–324 lose a 1.5 m grey band for white basements, stoops with rails and a shop front at the pavement.",
             "where": [

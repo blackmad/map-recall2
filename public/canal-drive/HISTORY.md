@@ -1,5 +1,42 @@
 # Canal Recall — what is built
 
+## Retired: the Da Costa neighbourhood study's pages, server and pipeline (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the district pipeline (entry below). The Da Costa study was retired on 2026-10-01; its neighbourhood demo (`da-costa-block.html`), review page (`neighbourhood-review.html`), server and acquisition-to-publication scripts stayed behind, and the server called the pipeline removed today.
+- **Removed (61 files).** The two pages with their scripts and styles, `scripts/da-costa-block/serve-neighbourhood.mjs` and the `--neighbourhood` branch of `scripts/facade-rebuild/serve-router-review.mjs`, the `/api/neighbourhood` routes and their state helpers in `server.ts`, the study's acquire, prepare, infer, compile, record, promote and publish scripts, and the twelve browser checks that drove the two pages. npm scripts dropped: `demo:neighbourhood`, `prepare:neighbourhood`, `publish:neighbourhood`, `inventory:neighbourhood`, `test:facade-opening-render`; `test:neighbourhood` loses its review-page check.
+- **Kept.** Every `da-costa-block` module that live code still imports, and their Node checks: `neighbourhood-core.ts` (block faces), `panorama-file-cache.ts` (street appearance; its test is a gate step), `tree-typology.js` (tree models), the facade helpers under `public/canal-drive/da-costa-block/` (`wall-intervals`, `face-containment`, `awning-evidence`, `machine-signs`, `roof-assessment`, `frontage-camera`, `neighbourhood-bounds`, `evidence`), `bay-geometry.ts`, `footprint-elevations.ts`, `roof-geometry.mjs`, `roof-components.mjs`, `visual-review.mjs`, `review-input-pins.mjs`, `area-config.mjs`. Also `public/data/da-costa-block` (Node checks read it), the Da Costakade landmark models and the da-costabuurt buurt page, which are game content.
+- **Gate.** 1,117 passed, 0 failed in 2.9 minutes on main `f326b581c1` plus the pipeline retirement and this change; `test:check-canal` 70/70; `server.ts` loads.
+
+## Retired: the city-appearance district pipeline and its viewer pages (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the three retirements below. The pipeline (`scripts/city-appearance`) turned panoramas and building data into district facade releases in `public/data/city-expansion`. That output went with the Da Costa study on 2026-10-01, the pipeline had no commits since September, and the game loads none of its code (traced from every bundle `index.html` loads).
+- **Removed (138 files).** 114 code files and pages: the pipeline's scripts (`run-district-pipeline.ts`, `run-area-pipeline.ts`, the publishers, the fidelity extraction and evaluation, the quality loop, rectification, local materials), its checks (`check-city-appearance-*`, `check-city-*pipeline*`, `check-district-*`, `check-facade-fidelity.ts`), the `cityAppearance*` modules only these used, the pages `city-appearance.html`, `case24-gable-city-preview.html`, `source-to-owner-city-preview.html`, `district-evaluation.html` and `panorama-audit.html` with their bundles and scripts, and the `/api/district-evaluation/notes` route in `server.ts`. Also its 24 published files in `public/data/city-appearance` (7.3 MB), read only by the viewer. 53 npm scripts are gone, including `build:appearance-viewer` (out of `build`) and six that #411 had put into the gate (`test:district-evaluation`, `test:district-materials:worker`, `test:facade-partial-sources`, `test:local-wall-colours`, `test:rectification-resume`, `test:source-evaluation`).
+- **Kept.** `cityAppearanceFacadeRecipes`, `cityAppearanceThree` and the modules under them, and `fidelity/synthetic-fixture.ts`: facade-recipe tests in `scripts/review` still cover them. `cityAppearancePublicRealm.ts`: the Homomonument ground builder uses it. The pipeline's area, district and fidelity JSON and notes (472 KB) stay in `scripts/city-appearance`; three thousand-building review scripts read two of them. The game's own extract checks (`check-city-extract.ts`, `check-city-extracts.ts`, `check-city-street-name-origins.ts`) were never part of it.
+- **Left broken, as it already was.** The Da Costa neighbourhood server (`scripts/da-costa-block/serve-neighbourhood.mjs`) still calls the removed `publish-demo.ts` and serves the removed panorama audit; the study it served was retired on 2026-10-01 (TODO).
+- **Gate.** 1,117 passed, 0 failed in 3.1 minutes on main `f326b581c1` plus this change; `test:check-canal` 70/70; lint green; `server.ts` loads; no npm script names a removed file.
+
+## Round 51 (2026-12-12): return parts face the street, stoops on 23 monument rows, TTH moved, two retirements
+
+- **Returns face outward (depth session, 97fa81da6e).** `wallPainter`'s flip sign was inverted: every frame, pane, door
+  and band on a return faced into the wall, so the game's one-sided materials culled them (the Node raster draws both
+  sides, which hid it; the round 1–2 copied return doors were never visible in the game either). A test now reads the
+  exported chunk GLB in world space. Fourth export of the 54 faces: 30 installed (the 21 FORCE faces among them),
+  **24 refused by the GLB audit**: with the parts facing out, frames and glass sit coplanar or 2 cm off the wall
+  (zfight, zfight-tight), and some openings poke (opening-outside). The forced faces carry the same counts
+  (evertsen-91-135 zfight 50.7 m2) and read right in game at `return-grid-evertsen-91-135`; the 24 keep their old
+  installs until the depth lane offsets or recesses the parts.
+- **Stoops and bases (lanes stoops-bases, stoops-bases2).** 23 monument builders: solid grey stoop boxes became
+  `stoop()`/`stoopFront()` flights with rails, cellar doors and souterrain lights where photographed; grey bands set to
+  the photographed plinth height and finish. singel-184-208 joined `LOD2_GUARD_SKIP_IDS`. Traps: an opening whose y0
+  equals a band top is dropped; `dark` rails count as openings; the openings gate's greedy wall clustering is sensitive
+  to stoop width (PHK 149, Ship Chandlers).
+- **TTH** (owner): the practice is at Van Oldenbarneveldtstraat 48A; FSQ gave Bilderdijkstraat 44, 500 m off. The
+  record is corrected in `source-hosts.json` (`corrected`), and `second-sources.ts --apply` now keeps corrected adds.
+  The true pand already hosts an OSM shop, so the FSQ add does not draw there yet (TODO). BAG lists 48A as "overige
+  gebruiksfunctie", not health care: a BAG-only health layer would have missed it.
+- **Retired** (speed-up session): the city-appearance district pipeline (138 files, 2115d50976) and the Da Costa block
+  study with the neighbourhood review (61 files, b41a50b4a2).
+
 ## Round 50 (2026-12-12): shop glass and fronts, doors through plinth lines, health practices, depth round 4
 
 - **Depth round 4** (entry below): glass with a view on by default, party seams 321 → 15 on the Dam tiles, H'ART and

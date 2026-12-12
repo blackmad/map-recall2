@@ -4,6 +4,7 @@ import {type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './singel-184-208-footprints.json';
 
 /**
@@ -54,7 +55,7 @@ import source from './singel-184-208-footprints.json';
  *    brick piers between the windows, then the two lower wings with their paired windows.
  * Roofs: one per house (`houseShells`): 184 a mansard across the corner, 186/188/192 saddles behind their cornice and gables,
  * 190 and 194-198 flat-topped mansards, 200-208 a hipped roof (drawn as a deep saddle) with flat lower wings. Not drawn: the
- * carving itself (bust, cartouches, claws and vases are plain solids at their measured size), stoop railings, lamps, house
+ * carving itself (bust, cartouches, claws and vases are plain solids at their measured size), lamps, house
  * numbers, the painted ghost signs on 190, shop lettering on 184's awnings, roller shutters, roof railings and roof lights.
  */
 const C = {
@@ -166,6 +167,7 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
         bands: [[99, C.w186]],
         wins: [
           ...cells(c186.slice(0, 2), 1.25, [[3.0, 5.9]], DARKW(2, 3)),
+          {s: c186[2], w: 0.8, y: [0.05, 2.1], o: DOOR(undefined, C.dark)},
           {s: c186[2], w: 1.2, y: [2.9, 5.9], o: {...DOOR(2.0, C.dark)}},
           ...cells(c186, 1.25, [[7.05, 9.3], [10.25, 12.2], [13.05, 14.9]], DARKW(2, 3)),
           ...cells(c186, 1.2, [[15.7, 17.3]], DARKW(2, 2)),
@@ -245,7 +247,9 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
       for (const s of [0.77, 3.95]) slab(tools, F.f, L - (s), 13.4, 0.3, 1.7, 0.3, C.b184, 0);
       // ---- 186: stoop and steps, cartouches over the middle windows, attic window surround, cornice, corner vases,
       //            the raised middle cornice with its curved shoulders and the bust
-      slab(tools, F.f, L - (9.67), 0, 1.75, 2.85, 1.15, C.base, 0);
+      // the high landing before the door over the cellar door, its flight down north along the front with rails
+      // (recording_2025-06-16_03-46-32_01406, June 2025)
+      stoop(tools, F.f, {t0: L - 10.45, t1: L - 8.65, top: 2.85, depth: 1.3, flights: [{t: L - 8.65, dir: 1, n: 8}], stone: C.base, rail: C.slate});
       slab(tools, F.f, L - (c186[1]), 5.95, 1.0, 0.5, 0.1, C.w186, 0);
       slab(tools, F.f, L - (c186[1]), 9.35, 0.8, 0.35, 0.08, C.w186, 0);
       longBand(tools, F, L - (10.59), L - (4.85), 18.85, 19.2, 0.3, C.w186);
@@ -276,7 +280,9 @@ export function buildSingel184208(_w: number, _d: number, b: BuildingTools) {
       slab(tools, F.f, L - (18.99), 16.75, 1.1, 1.8, 0.12, C.dark, -0.25);
       poly(tools, F.f, L - (18.99), 18.9, [[-0.95, 0], [0.95, 0], [0, 0.55]], 0.35, C.c190, -0.4);
       // ---- 192: stoop, door case, neck gable with white claws and a segmental crown with its cartouche, chimney
-      slab(tools, F.f, L - (c192[0]), 0, 1.5, 1.15, 1.2, C.base, 0);
+      // the carved stoop: the landing's panelled front, its flight down south with the rail (03-46-32_01408)
+      stoop(tools, F.f, {t0: L - 23.6, t1: L - 22.0, top: 1.15, depth: 1.3, flights: [{t: L - 23.6, dir: -1, n: 4}], stone: C.base, rail: C.slate});
+      slab(tools, F.f, L - 22.8, 0, 1.2, 0.93, 1.15, C.base, 0); // the landing's front is a solid carved panel, no cellar door
       slab(tools, F.f, L - (c192[0]), 4.8, 1.35, 0.3, 0.15, C.stone, 0);
       neckGable(tools, F.f, {x0: L - 26.68, x1: L - 21.97, axis: L - c192[1], neckHalf: 1.04, shoulderY: 14.6, clawTopY: 16.2,
         corniceY: 17.1, corniceH: 0.2, corniceHalf: 1.25, apexY: 17.95, crown: 'segment', thick: 0.4, footScroll: false},

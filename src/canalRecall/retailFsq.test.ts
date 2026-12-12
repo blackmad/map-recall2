@@ -57,7 +57,7 @@ test('the template an FSQ place takes is the one an OSM node of its kind takes (
   assert.deepEqual(fsqTags('X', []), null);
 });
 
-// Lane shop-sources-20261212 (feedback 3a9bf439, TTH Oldenbarneveldt at Bilderdijkstraat 44): with the default flags a
+// Lane shop-sources-20261212 (feedback 3a9bf439, TTH Oldenbarneveldt): with the default flags a
 // practice takes what an OSM node of its kind takes, the dentist and doctor the pale dentalClinic board.
 test('health: a dentist, doctor and physio take their OSM kind\'s template', () => {
   for (const [name, label, want, tags] of [
@@ -118,16 +118,19 @@ test('health: street-level addresses only, a vet filed as a doctor is a vet', as
 // Bilderdijkstraat 44 (BAG 44-H, winkel unit 0363010000585920 in pand 0363100012065764), draws there through the normal
 // FSQ path. Its KvK seat is Van Oldenbarneveldtstraat 48-A (VBO 0363010001163749, overige gebruiksfunctie, pand
 // 0363100012137990, the Albert Heijn's), 7 m from the note's pose: which address is the live practice awaits David.
-test('regression: TTH Oldenbarneveldt draws as a dental practice at Bilderdijkstraat 44', async () => {
+// Owner, 2026-12-12: the practice is at Van Oldenbarneveldtstraat 48A (VBO 0363010001163749); FSQ's Bilderdijkstraat 44
+// and point were 500 m off. The corrected add stays on 48A's pand and no FSQ row is left on the 44-H pand. (48A's pand
+// already hosts an OSM shop, so the add does not draw there yet: TODO "TTH ... does not draw".)
+test('regression: TTH Oldenbarneveldt is hosted at Van Oldenbarneveldtstraat 48A, not Bilderdijkstraat 44', async () => {
   const fs = await import('node:fs');
-  const hosts = JSON.parse(fs.readFileSync('data/retail-ground/source-hosts.json', 'utf8')) as { adds: Array<{ id: string; source: string; pand?: string; tags: Record<string, string> }> };
+  const hosts = JSON.parse(fs.readFileSync('data/retail-ground/source-hosts.json', 'utf8')) as { adds: Array<{ id: string; source: string; pand?: string; corrected?: string; tags: Record<string, string> }> };
   const add = hosts.adds.find(a => a.id === 'fsq:4dd2302545dd9197faef9d64');
   assert.ok(add, 'the FSQ add is applied');
-  assert.equal(add!.pand, '0363100012065764');
+  assert.equal(add!.pand, '0363100012137990');
+  assert.equal(add!.tags['addr:street'], 'Van Oldenbarneveldtstraat');
+  assert.equal(add!.tags['addr:housenumber'], '48A');
+  assert.ok(add!.corrected, 'marked corrected, so second-sources --apply keeps it');
   assert.equal(add!.tags.amenity, 'dentist');
   const x = JSON.parse(fs.readFileSync('data/retail-ground/shop-templates.json', 'utf8')) as { templates: string[]; buildings: Record<string, [number, ...unknown[]]>; fsq?: string[] };
-  const row = x.buildings['NL.IMBAG.Pand.0363100012065764'];
-  assert.ok(row, 'a row on the 44-H pand');
-  assert.equal(x.templates[row[0]], 'dentalClinic');
-  assert.ok(x.fsq?.includes('NL.IMBAG.Pand.0363100012065764'), 'an FSQ row (`?retailFsq=0` turns it off)');
+  assert.ok(!x.fsq?.includes('NL.IMBAG.Pand.0363100012065764'), 'no FSQ row left on the Bilderdijkstraat 44-H pand');
 });
