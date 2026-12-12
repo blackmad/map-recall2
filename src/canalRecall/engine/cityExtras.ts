@@ -18,6 +18,7 @@
 
 import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
+import { FlagLayer, flagMastsOn } from './flagLayer';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
 const W = () => globalThis as any;
@@ -56,6 +57,8 @@ export class CityExtras {
   markets: MarketLayer | null = null;
   /** Café and restaurant terraces from the horeca permits (terraceLayer.ts); only under `?terraces=1` (TERRACES=0 kills it). */
   terraces: TerraceLayer | null = null;
+  /** Free-standing flag masts from OSM, their flags waving (flagLayer.ts); `?flagMasts=0` never builds it. */
+  flags: FlagLayer | null = null;
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
   private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
@@ -152,6 +155,13 @@ export class CityExtras {
         void this.terraces.load(h.extractPath());
       } catch (error) { h.fail('terraces', error); }
     }
+    if (flagMastsOn() && three) {
+      try {
+        this.flags = new FlagLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, camera: h.cameraMap.api, rider: h.rider ? () => h.rider!() : undefined });
+        W().__canalFlags = this.flags;
+        void this.flags.load(h.extractPath());
+      } catch (error) { h.fail('flags', error); }
+    }
     this.syncEnabled();
   }
 
@@ -186,7 +196,7 @@ export class CityExtras {
 
   /** The start flight holds what the driving view loaded; landing resumes (vector-map.js sync). */
   setSuspended(suspended: boolean): void {
-    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces]) s?.setSuspended?.(suspended);
+    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags]) s?.setSuspended?.(suspended);
   }
 
   /** Own ground: models and trees stand on the relief / decks (vector-map.js _syncOwnGroundConsumers). */
@@ -201,6 +211,7 @@ export class CityExtras {
       () => this.markets?.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat)),
       // Terraces only when the flag built them: off, the staging is exactly as before (four steps).
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
+      ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number) => ground.pointBase(anchor, halfM)),
     ];
     do steps[this.hookStep++](); while (!staged && this.hookStep < steps.length);
@@ -217,6 +228,7 @@ export class CityExtras {
     this.furniture?.refreshGroundBases?.();
     this.markets?.refreshGroundBases();
     this.terraces?.refreshGroundBases();
+    this.flags?.refreshGroundBases();
     this.landmarkRebaseDue = true;
     this.tick(now);
   }

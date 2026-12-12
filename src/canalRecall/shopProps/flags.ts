@@ -49,3 +49,30 @@ export function barberMirrorBarsOn(): boolean {
   return (barberCached ??= !/[?&]barberMirror=0\b/.test(g.location?.search ?? '') && g.process?.env?.BARBER_MIRROR !== '0');
 }
 let barberCached: boolean | undefined;
+
+/** Feedback 06bc9b79 (David 12-11, Bilderdijkstraat's wassalon: "tearing in the machines when I drive past"): a room's
+ *  coplanar faces of different colours (the washer's porthole on its front, labels on shelves, rugs on the floor) are
+ *  separated, the later one 4 mm out (shopProps/coplanar.ts). 44 of 146 archetypes had such pairs. Default on;
+ *  `?roomCoplanar=0` (ROOM_COPLANAR=0, the global false) leaves them as before. */
+export const roomCoplanarOn = flagDefaultOn('__canalRecallRoomCoplanar', /[?&]roomCoplanar=0\b/, 'ROOM_COPLANAR');
+
+/** Feedback 515fd246 (David 12-11, Bilderdijkstraat's Bar Rio: "hanging flag looks bad, please model real flags off a
+ *  flag pole"): the queer bar's flag is a real facade flag, a white pole 1.8 m out of a wall holder at 35 degrees with
+ *  the cloth hanging from its outer end and rippled (flags/flagCloth.ts facadeFlagTris), not a stiff board under a stick.
+ *  Free-standing masts (OSM man_made=flagpole) wave in the page's flag layer. Default on; `?flagCloth=0` (FLAG_CLOTH=0,
+ *  the global false) draws the old board. */
+export const flagClothOn = flagDefaultOn('__canalRecallFlagCloth', /[?&]flagCloth=0\b/, 'FLAG_CLOTH');
+
+/** Feedback 44bcbb1e (David 12-11, Helmersbuurt: "what flag is this?"): the facade extra `house-flag` (facadeExtras.ts,
+ *  since 2026-10-02) diced a flag onto 6 % of canal and 19th-century walls with no source, in one of three made-up
+ *  colourings: the Dutch tricolour, a red-black-red Amsterdam flag without its saltires (the one he saw) or a red,
+ *  orange and green three-stripe. Flags are now drawn only where a source names them (OSM masts, queer bars). Default
+ *  on; `?houseFlagDice=1` (NO_HOUSE_FLAG_DICE=0, the global `__canalRecallNoHouseFlagDice` false) dices them as before. */
+export const noHouseFlagDiceOn = flagDefaultOn('__canalRecallNoHouseFlagDice', /[?&]houseFlagDice=1\b/, 'NO_HOUSE_FLAG_DICE');
+
+/** Feedback dbe03a9d (David 12-11, Kinkerstraat by INDIANAWEG: "texture fighting"): the retail front builder
+ *  (retailFront.ts) laid some parts in one plane with others of another colour (a pui's jamb side on a pier's, the
+ *  florist's bucket stand on the stall, a salon's mirror on its panel), so they z-fought as the rider passed: 30 of 576
+ *  template fronts in the audit. The later part of each pair moves 4 mm out (shopProps/coplanar.ts), as in the rooms.
+ *  Default on; `?frontCoplanar=0` (FRONT_COPLANAR=0, the global false) leaves the fronts as before. */
+export const frontCoplanarOn = flagDefaultOn('__canalRecallFrontCoplanar', /[?&]frontCoplanar=0\b/, 'FRONT_COPLANAR');

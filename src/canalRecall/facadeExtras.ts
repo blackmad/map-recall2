@@ -22,6 +22,7 @@ import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/componen
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
+import { noHouseFlagDiceOn } from './shopProps/flags.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
@@ -539,6 +540,8 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19') ? period : null;
     const asStyle = as ?? stated;
     if (!asStyle || (comp.street && !street) || (comp.group && groups.has(comp.group))) continue;
+    // Feedback 44bcbb1e: no diced flag on a house (shopProps/flags.ts noHouseFlagDiceOn); a register-stated one still draws.
+    if (comp.id === 'house-flag' && !c.registerForce?.includes(comp.id) && noHouseFlagDiceOn()) continue;
     // House rows: a series member rolls once per component on its series (one design per series, every wall alike).
     const seed = c.seriesId ?? c.id;
     const roll = comp.wide || WIDE.has(comp.id) || c.seriesId ? hash01(`${seed}:${comp.id}`) : hash01(`${seed}:${c.wallKey}:${comp.id}`);

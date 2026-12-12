@@ -28,6 +28,8 @@ import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
+import { frontCoplanarOn } from './shopProps/flags.js';
+import { separateCoplanar } from './shopProps/coplanar.js';
 
 export type V3 = [number, number, number];
 /** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
@@ -920,7 +922,9 @@ export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boole
 }
 
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
-  const out = frontTris(input, e, s0, s1, base, groundM);
+  const out0 = frontTris(input, e, s0, s1, base, groundM);
+  // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
+  const out = frontCoplanarOn() ? separateCoplanar(out0) : out0;
   // The near-room tier's rooms chunk carries the rooms and nothing else of the front.
   return input.roomTier === 'rooms' ? out.filter(t => t.tag === 'room') : out;
 }
