@@ -5,6 +5,8 @@ import test from 'node:test';
 import {GEOMETRY_THRESHOLDS, analyseRhythm, auditNormals, auditOpenings, auditZFight, coplanarOverlap, geometryAudit, isCoverMaterial, isOpeningMaterial, isRoofMaterial, materialSlotCoverage, nonOpeningShape, onTriangleBoundary, footClearsWall, openingsWithinWalls, regressions, rhythmVerdict, RHYTHM_FAIL} from './geometryAudit';
 import type {MaterialSoup, Opening} from './facadeCompare';
 import {zFightArea} from '../blockFace/compile';
+import {clusterWalls} from './wallPlanes';
+import {maxVInStrip} from './geometryAudit';
 
 type V3 = [number, number, number];
 const MATS = ['brick', 'glass', 'white', 'stone', 'slate'];
@@ -955,4 +957,59 @@ test('within-walls: a canted erker return light at a corner is read facing as it
   const s = fixtureSoup('within-walls-schuyt-erker.json'), r = openingsWithinWalls(s);
   assert.deepEqual(failingNear(r, -29.66, 4.67), [], s.note);
   assert.ok(r.judged >= 30, `the crop's other openings are still judged (${r.judged})`);
+});
+
+// face-fronts audit 2026-12-12: a row of fronts a degree apart, far from the origin (block-face chunks run 140 m).
+/** Vertical quad facing outward from the plan point (cx, cz) turned `deg` about y, from u0..u1 along the face and y0..y1, `out` m in front. */
+function turnedQuad(cx: number, cz: number, deg: number, u0: number, u1: number, y0: number, y1: number, out: number, mat: string): {p: V3[]; mat: string} {
+  const a = deg * Math.PI / 180, t = [Math.cos(a), -Math.sin(a)], n = [Math.sin(a), Math.cos(a)];
+  const at = (u: number, y: number): V3 => [cx + t[0] * u + n[0] * out, y, cz + t[1] * u + n[1] * out];
+  return {p: [at(u0, y0), at(u1, y0), at(u1, y1), at(u0, y1)], mat};
+}
+/** A seed front near the origin turned -0.8 degrees, its neighbour at x -36 square to z, and a front at x -42 turned +0.6 degrees
+ *  whose own plane offset (n . centroid) equals the seed's: the default clustering puts it in the seed's plane, 1 m behind it there. */
+function turnedRow(): MaterialSoup {
+  const zB = Math.sin(0.6 * Math.PI / 180) * 42; // the +0.6 degree front's plane offset is 0 at x = -42
+  return quads(
+    turnedQuad(0, 0, -0.8, -3, 3, 0, 10, 0, 'brick'),
+    turnedQuad(-42, zB, 0.6, -3, 3, 0, 10, 0, 'brick'),
+    turnedQuad(-36, zB + 0.06, 0, -3, 3, 0, 10, 0, 'brick'),
+    // a 5.5 x 1.6 m frame panel 4 cm in front of the +0.6 degree front (the glass-block band of Jan Evertsenstraat 97)
+    turnedQuad(-42, zB, 0.6, -2.75, 2.75, 3.1, 4.7, 0.04, 'white'));
+}
+
+test('clusterWalls centroidPlane: a front a degree off the seed, 42 m out, is its own plane (by default it joins the seed plane 1 m away)', () => {
+  const s = turnedRow(), soup = {positions: new Float32Array(s.positions), indices: new Uint32Array(s.indices.slice(0, 18))}; // the three fronts, not the panel
+  const holding = (segs: ReturnType<typeof clusterWalls>, x: number) => segs.find(w => w.tris.some(t => Math.abs([0, 1, 2].reduce((m, k) => m + s.positions[s.indices[t * 3 + k] * 3] / 3, 0) - x) < 1.5));
+  const old = holding(clusterWalls(soup, {outwardOnly: false}), -42)!, fixed = holding(clusterWalls(soup, {outwardOnly: false, centroidPlane: true}), -42)!;
+  // The seed plane (turned -0.8 degrees) at x = -42 stands about 1 m from the front that joined it.
+  const gap = (w: typeof old) => Math.abs(w.n[0] * -42 + w.n[1] * Math.sin(0.6 * Math.PI / 180) * 42 - w.d);
+  assert.ok(gap(old) > 0.5, `default: the front at x -42 sits ${gap(old).toFixed(2)} m off its cluster plane`);
+  assert.ok(gap(fixed) < 0.03, `centroidPlane: ${gap(fixed).toFixed(3)} m`);
+});
+
+test('within-walls: an opening on a front clustered into a plane 1 m away is read again against planes clustered by distance (evertsen-91-135 Jan Evertsenstraat 97 glass-block band)', () => {
+  const r = openingsWithinWalls(turnedRow());
+  assert.equal(r.judged, 1);
+  assert.deepEqual(r.failing, [], JSON.stringify(r.outside));
+});
+
+test('footClearsWall reads the exact column top (colTop) when given: a 10 cm cell over a 15.93 m wall top no longer holds a dormer 8 cm over it', () => {
+  const r = {u0: 0, cell: 0.1, nu: 3, colHi: [16, 16, NaN]};
+  assert.equal(footClearsWall(r, 0, 0.25, 16.01), false, 'the cell top (16.0 m) + 6 cm');
+  assert.equal(footClearsWall({...r, colTop: [15.93, 15.93, -Infinity]}, 0, 0.25, 16.01), true);
+  assert.equal(footClearsWall({...r, colTop: [15.93, 15.93, -Infinity]}, 0, 0.25, 15.98), false, 'a 5 cm sill is within the tolerance');
+  // the strip clip behind colTop: a triangle rising to the right, read over two columns
+  assert.equal(maxVInStrip([[0, 0], [2, 0], [2, 2]], 0, 1), 1);
+  assert.equal(maxVInStrip([[0, 0], [2, 0], [2, 2]], 1, 2), 2);
+  assert.equal(maxVInStrip([[0, 0], [2, 0], [2, 2]], 3, 4), -Infinity);
+});
+
+test('within-walls: a trim dormer 8 cm over a wall top that is not on a cell boundary is a dormer, not windows past the top (bilder-153622-156732)', () => {
+  // Wall z = 8 from y 0 to 15.93 (x 0..6); a frame 30 cm behind the front, its foot 8 cm over the top (2 m tall: no guard rail).
+  const wall = {p: [[0, 0, 8], [6, 0, 8], [6, 15.93, 8], [0, 15.93, 8]] as V3[], mat: 'brick'};
+  const frame = (y0: number) => quads(wall, {p: [[2, y0, 7.7], [3.6, y0, 7.7], [3.6, y0 + 2, 7.7], [2, y0 + 2, 7.7]], mat: 'white'});
+  assert.deepEqual(openingsWithinWalls(frame(15.93 + 0.08)).failing, []);
+  // its foot inside the wall: still judged
+  assert.equal(openingsWithinWalls(frame(15.2)).failing.length, 1);
 });
