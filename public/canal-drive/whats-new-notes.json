@@ -3,6 +3,25 @@
   "notes": [
         {
             "date": "2026-12-12",
+            "title": "Side-street shop fronts stand out from the wall",
+            "text": "Where a corner shop turns into a side street, its front used to be three flat sheets a few centimetres off the brick, close enough to flicker against it at a distance. It is now a shop front 16 cm deep, with its windows set into frames, and it is no longer drawn on walls that are really shared with the next building. 37 of 47 corner blocks pass the model audit with it; the other 10 fail only where their whole building already did."
+        },
+        {
+            "date": "2026-12-12",
+            "title": "Glass-block bands and canopies on the Jan Evertsenstraat",
+            "text": "On the Jan Evertsenstraat the black shop piers used to rise through the glass-block band to the first floor; they now stop under the canopy, and the band runs unbroken as it does in the street. The same round fixed dormers, glass-block joints and painted storeys on corner blocks, so 45 of 54 now pass the model audit without being forced, up from 33.",
+            "where": [
+                4.853312,
+                52.370313
+            ]
+        },
+        {
+            "date": "2026-12-12",
+            "title": "Smoother start on weaker graphics",
+            "text": "Building textures used to be painted on the graphics card and read back one by one, about 380 of them, and each read waited behind the game's own frames: on a machine without a strong graphics card the first seconds after the world appeared could freeze for many seconds. They are painted on the processor now, which is what reading them back needs."
+        },
+        {
+            "date": "2026-12-12",
             "title": "Side walls only get windows the photo shows",
             "text": "Every corner side wall's upper storeys were read against the street panorama: 64 show windows, 9 are blank brick or render, 13 can't be seen. The game had drawn a window grid on all of them; now only the 64 get one, and the rest stay plain wall. The windows and doors that remain are cut into the wall with depth instead of lying on it, so all 54 corner blocks show them. At the Marnixplein the two invented upper windows are gone and the one real ground-floor window stays. The side walls' own brick colour is next.",
             "where": [
