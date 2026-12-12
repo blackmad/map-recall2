@@ -121,4 +121,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'note-1038017a-hart-bars', center: [4.902003506473714, 52.36579574365865], zoom: 20.638933829083243, bearing: 343, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'note-742e70e9-rokin-bars', center: [4.892346892850566, 52.37020509354973], zoom: 20.63878510119055, bearing: 280, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'note-d0092e2e-rokin-accents', center: [4.89236409462266, 52.37041542113495], zoom: 20.638782357626933, bearing: 329, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'dice-keizersgracht-172282', center: [4.884824380848145, 52.36749011609329], zoom: 20.638878736642923, bearing: 5, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'dice-singel-177238', center: [4.888022651307273, 52.371835521818966], zoom: 20.638736630341963, bearing: 345, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'dice-keizersgracht-175658', center: [4.891317073692158, 52.363674991954724], zoom: 20.63899384891963, bearing: 235, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
