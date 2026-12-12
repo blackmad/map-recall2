@@ -4,31 +4,10 @@
     {
         "date": "2026-12-12",
         "title": "No shop windows on walls without a shop",
-        "text": "A shop's window display could spread along every side wall of its block, even sides tens of metres from the shop: the Hudsonhof drew a Dirk on a 24 m courtyard wall. A side wall now takes a shop window only when the shop is at that corner, and then for its first 9 m. 18 side walls on 12 buildings changed, about 200 m of false glass gone.",
+        "text": "A shop's window display could spread along every side wall of its block, even sides tens of metres from the shop: the Hudsonhof drew a Dirk across a 24 m courtyard wall. A side wall now takes a shop window only when the shop is at that corner, and then for its first 9 m. 18 side walls on 12 buildings lost about 200 m of false glass. Those walls are still plain brick where the real ones have a rendered ground floor with doors and windows; that comes next.",
         "where": [
             4.8565,
             52.3705
-        ],
-        "images": [
-            {
-                "src": "whats-new/2026-12-12-round49/hudsonhof-side-shop.webp",
-                "alt": "The Hudsonhof courtyard wall in a street panorama, before with a run of dark shop glass beside it, after as plain brick with windows",
-                "caption": "The real street, before, after",
-                "guard": {
-                    "panels": 3,
-                    "pair": [
-                        1,
-                        2
-                    ],
-                    "reason": "panorama | before | after",
-                    "target": [
-                        0,
-                        0.3,
-                        0.36,
-                        0.26
-                    ]
-                }
-            }
         ]
     },
     {
