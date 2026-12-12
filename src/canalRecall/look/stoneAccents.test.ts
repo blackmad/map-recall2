@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STONE_ACCENT, STONE_ACCENTS_DEFAULT, WARM_ACCENTS, remapStoneAccents, stoneAccentHex, stoneAccentsOn } from './stoneAccents.ts';
+import { STONE_ACCENT, STONE_ACCENTS_DEFAULT, WARM_ACCENTS, remapStoneAccents, stoneAccentHex, stoneAccentsOn, CELL_STONE, stoneCellHex } from './stoneAccents.ts';
+import { readFileSync } from 'node:fs';
 import { CREAM, SANDSTONE, WHITE } from '../facadeOrnaments.ts';
 
 test('the warm defaults are the dressing palette the flag replaces', () => {
@@ -41,4 +42,15 @@ test('remap recolours a run in place and counts it', () => {
   const tris = [{ hex: WHITE }, { hex: CREAM }, { hex: SANDSTONE }, { hex: CREAM }];
   assert.equal(remapStoneAccents(tris, 1, {}), 3);
   assert.deepEqual(tris.map(t => t.hex), [WHITE, STONE_ACCENT.white, STONE_ACCENT.grey, STONE_ACCENT.white]);
+});
+
+test('the bay cells: every warm ink the table names is painted by bayTextures, and maps into the stone family', () => {
+  const src = readFileSync(new URL('../bayTextures.ts', import.meta.url), 'utf8').toLowerCase();
+  for (const [from, to] of Object.entries(CELL_STONE)) {
+    assert.ok(src.includes(`'${from}'`), `${from} is a bayTextures ink`);
+    assert.ok(to === STONE_ACCENT.white || to === STONE_ACCENT.grey, `${from} -> ${to}`);
+    assert.equal(stoneCellHex(from.toUpperCase()), to);
+  }
+  assert.equal(stoneCellHex('#2c302f'), '#2c302f');
+  assert.equal(stoneCellHex('rgba(0,0,0,0.25)'), 'rgba(0,0,0,0.25)');
 });
