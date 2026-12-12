@@ -169,3 +169,38 @@ test('one ground floor draws one window design, the door cell included', async (
   }
   assert.ok(n > 2000 && fanlights > 0, `${fanlights} of ${n} pands gain a fanlight with their re-picked preset`);
 });
+
+// Lane A2 (`?runDesign=1`, look/runDesign.ts): a run member's crown rolls on its run seed (`crownSeed`) and dresses before
+// the per-house parts (crownFirst). The zeros replay and the drawn pass see the same seed and order, so with the seed set
+// the window flags still add no part that is not window trim.
+test('with a run crown seed the window flags add no wall extra that is not window trim', () => {
+  let walls = 0, crowned = 0;
+  for (const style of [5, 6, 7, 8, 9]) {
+    const zeros = openingsOf(BAY_STYLES.c19[style]), corrected = C19_CORRECTED[style]!;
+    const on: Openings = { ...openingsOf(corrected), ...(corrected.head ? { c19Head: { head: corrected.head, ...(corrected.keystone ? { keystone: true as const } : {}) } } : {}), zeros };
+    for (let i = 0; i < 40; i++) {
+      const id = `NL.IMBAG.Pand.93631000${String(style * 1000 + i).padStart(8, '0')}`, crownSeed = `run:fixture${i % 4}`;
+      const fronts = (o: Openings) => [wall(id, 'front', 9.48, o, true), wall(id, 'side', 6 + (i % 7), o, false), wall(id, 'back', 9.48, o, false)].map(c => ({ ...c, crownSeed }));
+      const a = dress(fronts(zeros)), b = dress(fronts(on));
+      for (const k of ['front', 'side', 'back']) {
+        assert.deepEqual(withDrops(b, k), a.used.get(k), `${id} c19/${style} ${k} (run crown): the same parts, less window parts that no longer fit`);
+        walls++;
+      }
+      assert.ok(b.tris <= a.tris, `${id} (run crown): the flags add no extras triangles`);
+      if (a.used.get('front')!.some(x => ['kroonlijst', 'console-cornice', 'cornice-brackets', 'gutter'].includes(x))) crowned++;
+    }
+  }
+  assert.equal(walls, 600);
+  assert.ok(crowned > 0, 'the fixture reaches crown parts');
+});
+
+test('members of one run draw one crown on their street front; without the seed each house rolls its own', () => {
+  const zeros = openingsOf(BAY_STYLES.c19[5]);
+  const crownOf = (id: string, crownSeed?: string) => {
+    const d = dress([{ ...wall(id, 'front', 9.48, zeros, true), ...(crownSeed ? { crownSeed } : {}) }], true);
+    return d.used.get('front')!.filter(x => ['kroonlijst', 'console-cornice', 'cornice-brackets', 'gutter', 'corbel-roofline', 'white-fascia'].includes(x)).join('+');
+  };
+  const ids = Array.from({ length: 24 }, (_, i) => `NL.IMBAG.Pand.9363100099${String(i).padStart(6, '0')}`);
+  assert.equal(new Set(ids.map(id => crownOf(id, 'run:fixture'))).size, 1, 'one crown along the run');
+  assert.ok(new Set(ids.map(id => crownOf(id))).size > 1, 'the fixture bites: own dice draw several crowns');
+});

@@ -46,6 +46,7 @@ import { inferMaterialSlot, isMaterialSlot, isWhiteWord, INFERRED_SLOT_SOURCE } 
 import { paintBrick20Canvas, paintBrickCanvas, paintDoorCanvas, paintGlassCanvas, paintGlassTintCanvas, paintStoneCanvas, paintStuccoCanvas, paintWhiteCanvas, paintWhiteStuccoCanvas, roofCanvas } from './slotCells.ts';
 import { HIGHLIGHT_GLSL, highlightDefines } from './highlight.ts';
 import { WINDOW_GRID_GLSL } from './windowGridGlsl.ts';
+import { chunkReturnsOn } from './chunkReturns.ts';
 import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
@@ -1060,7 +1061,7 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
     const inferred = ud.materialSlotSource === INFERRED_SLOT_SOURCE;
     const ruled = glassSlotTint(ud.materialSlot, ud.tint, ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined), inferred);
     const measured = ruled.source === 'measured';
-    return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true ? { windowGrid: true as const } : {}) };
+    return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true && (ud.chunkReturn !== true || chunkReturnsOn()) ? { windowGrid: true as const } : {}) };
   }
   if (!infer || slotIneligible(material) || !material.color) return null;
   const tint = '#' + material.color.getHexString();

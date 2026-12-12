@@ -11,6 +11,7 @@
  */
 import { SLOT_CELL, type MaterialSlot } from '../look/palette.ts';
 import { WINDOW_GRID_BAY_M, WINDOW_GRID_BOX, WINDOW_GRID_STOREY_M } from '../look/cityLook.ts';
+import { chunkReturnsOn } from '../look/chunkReturns.ts';
 import { makeTexture, type RasterTexture, type Vec3 } from './raster.ts';
 
 /** Tile side (m): 16 bays of 3.0 m and 15 storeys of 3.2 m. */
@@ -22,6 +23,8 @@ const GRID_CELLS: ReadonlySet<string> = new Set(['brick', 'stucco', 'stone']);
 /** True when the game paints the window grid on a material with these glTF extras. */
 export function paintsWindowGrid(extras: Record<string, unknown>): boolean {
   const slot = extras.materialSlot;
+  // A block-face return (blockFace/returnGrid.ts) follows `?chunkReturns` / CHUNK_RETURNS like the game.
+  if (extras.chunkReturn === true && !chunkReturnsOn()) return false;
   return extras.windowGrid === true && typeof slot === 'string' && GRID_CELLS.has(SLOT_CELL[slot as MaterialSlot]);
 }
 

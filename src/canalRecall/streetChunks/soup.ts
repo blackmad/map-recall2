@@ -31,14 +31,18 @@ export function groupToBuckets(group: T.Object3D, toFrame: T.Matrix4, slotFor: (
     const surface = object.userData.surface as string, slot = slotFor(object);
     // A measured tint (painted brick, oudWest.ts) is its own material: the look keeps its colour instead of the brick range.
     const measured = material.userData?.tintSource === 'measured', white: string | undefined = measured ? material.userData?.tintWhitePoint : undefined;
-    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}`;
+    // A painted block-face return (blockFace/returnGrid.ts, `CHUNK_RETURNS`): its own material, `windowGrid` + `chunkReturn`,
+    // and its own metre UVs along the wall (the grid's whole bays). Absent everywhere else, so keys and bytes are unchanged.
+    const grid = material.userData?.windowGrid === true && material.userData?.chunkReturn === true;
+    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}`;
     let bucket = buckets.get(key);
-    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {})}; buckets.set(key, bucket); }
+    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {})}; buckets.set(key, bucket); }
     const geometry: T.BufferGeometry = (object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone())
       .applyMatrix4(new T.Matrix4().multiplyMatrices(toFrame, object.matrixWorld));
     if (!geometry.getAttribute('normal')) geometry.computeVertexNormals();
     const positions = geometry.getAttribute('position').array;
-    if (slot === 'glass') bucket.uvs.push(...paneUvs(positions));
+    if (grid && geometry.getAttribute('uv')) bucket.uvs.push(...Array.from(geometry.getAttribute('uv').array as ArrayLike<number>));
+    else if (slot === 'glass') bucket.uvs.push(...paneUvs(positions));
     else if (surface === 'roof') bucket.uvs.push(...Array.from(canalhouseRoofUvs(geometry, 1).array));
     else bucket.uvs.push(...metreBoxUvs(positions));
     bucket.positions.push(...Array.from(positions));

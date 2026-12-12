@@ -28,6 +28,7 @@ import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor,
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
+import { runDesignSeedOf } from './look/runDesign.js';
 import { paletteFor } from './bayTextures.js';
 import { statedWindowsOfProps, C19_CORRECTED } from './look/c19Windows.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
@@ -321,6 +322,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
+  // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's storey and ground scale and crown
+  // extras are its run's (the mesher reads it). Off, no run or described: unset, as before.
+  const runDesign = runDesignSeedOf(p);
+  if (runDesign) building.runDesign = runDesign;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;

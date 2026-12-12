@@ -53,15 +53,17 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   (`c19Windows`, `modernWindows`) and brick tone at full strength (`brickTone` 1), on by default; zeros restore the
   old draw. The four wall-mesh faults from David's notes 787e77e4, 374b9ece and 4bc14dee (no flag). Needs all four
   bundles (`build:canal-3d` carries the worker flags) and the world recompile.
-- **Ready, waiting on David (one page, `_pruned-sheets/depth-20261211/round11-david/index.html`):**
+- **Ready, waiting on David (one page, `_pruned-sheets/depth-20261211/round11-david/index.html`, built by
+  `map-recall2-worktrees/_integrator-tools/depth-round2-drafts/david-page.mjs`; pinged 2026-12-12 06:40):**
   - Glass with curtains, blinds and reflections (`?glassView=1`): blind read 5 of 5, then 6 of 6 twice on top of
     the new windows; paired GPU cost +0.10 to +0.27 ms a frame at the two heaviest poses (`?glassCost=1` flips it
     inside one page for measuring). Before default-on: the headed ride gate, and the blemishes (blinds read as flat
     pale cards at the Lennep block and Rozengracht; one bright band at Brederodestraat 25).
   - Post-war wall finish by measurement (`?wallSurface=1`): in the game, 25,786 flat post-war walls → about 3,900;
     21,859 fronts go to brick in a brick colour, 14 to smooth. Blind read on the final code: on at 3 of 3 (high),
-    material right, colour "somewhat off" (too orange, too light). Open before the page: the brick tone correction
-    on fronts the flag moves (lane pass running 2026-12-12).
+    material right, colour "somewhat off" (too orange, too light). With the brick tone correction on moved fronts
+    (f63733fff0): on at 3 of 3 (high) again, colour still "somewhat off" (too light; lightness is held by the
+    2026-10-16 brighter-palette ruling). On the page since 2026-12-12 06:40.
   - No buff brick by dice (`?runBuff=0`): an unmeasured run never draws buff; every other run keeps its wall. Picked
     at 2 of 2 decidable poses.
 - **Wall finish, left over:** no yellow or grey post-war brick swatch (16 of 59 audit crops), so the 8,046 fronts
@@ -71,6 +73,24 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
+- **Running: walls that draw no windows** (`lane/blank-walls-20261212`, brief
+  `docs/handoffs/lane-depth-blank-walls-20261212.md`; census scripts b717effa02). What David's notes of 2026-12-11
+  turned out to be:
+  - eb79eb08 and 57364199 (by the Xenos on Bilderdijkstraat): block-face chunks. The face compiler draws windows on
+    the intent's front only, so a corner return is plain massing; 10 of 10 such walls read in the panoramas have
+    windows; 32 street-facing blank returns (313 m) on two tiles. Agreed with the session that owns the faces: this
+    lane writes the compiler change (a default for returns of 3 m or more seen from a street, blank only where the
+    intent says so, `?chunkReturns=0`), pilots it on bilder-133467-159649 and kinker-56-84, and that session runs
+    the batch re-export.
+  - 14061b55 (Overtoom): the Autopon landmark's plain flank, visible only because 0363100012062028 in front of it
+    (3DBAG 18.2 m) draws a pitched roof and an 11.9 m wall top. Being traced.
+  - 426e6067 (Reyer Anslostraat): a garden annex on the bare route (footprint under 14 m²).
+  - 31ab9a46 (offset grates, Swapfiets): fixed on 2026-12-11 by the run grid for extras (`facadeExtrasGrid.test.ts`).
+    3589e9d3 (bars 0.4 m below the window, 0363100012167421): needs a frame under today's windows.
+  - Census of two tiles, walls with no window by street-facing metres: short jogs 3,458 m (blank is right), narrow
+    facets 836 m (7 of 10 are curves or cants that carry windows), one-storey walls 495 m (garages without a door),
+    bare annexes 378 m, block-face returns 313 m. Next in the lane after the returns: `?outbuildings` (garage and
+    shed doors, after a photo read of twelve) and `?curvedFronts` (the window grid runs on across a curved run).
 - **Accepted, held for triangle headroom:** front doors as real recesses (`?wallOpenings=doors`, 0.2 m deep, picked
   3 of 3 where a door shows; +7,800 triangles a tile, about 13 % of the walls chunk). Flip when the frame-count
   ceilings have room.
@@ -88,8 +108,19 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
   ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
   frame colour in `look/windowSdf.ts`.
-- **Next:** run design (`?runDesign`: crown and storey scale drawn once per run; the window design is already per
-  run); the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
+- **Run design (`?runDesign`, off; merged from `lane/run-design-20261212` e4d4b7b85d): not passed, second pass
+  running.** Storey scale, ground-floor scale, roof kind and crown parts are drawn once per run. On three tiles the
+  first-floor step between neighbours went from a median 0.20 m to 0.00 and runs with one crown from about 1 % to
+  about 55 %; upper floor lines still step a median 0.07–0.17 m where 3DBAG heights differ; 68.8 % of street
+  ensembles draw one crown (the 90 % gate is not met: roof kind still varies with plot shape); roof triangles on run
+  pands +6.8 %, −3.8 %, +10.7 %. Blind read at seven poses (`round12-rundesign`): run design at 4 (Brederodestraat
+  32–60 and one mixed run medium, two low), no difference at 1, **today's draw at the two pinned Brederodestraat
+  poses** ("monotonous, one unbroken cornice and gutter" where the real houses step slightly at most party walls).
+  The run is the right unit for colour and too coarse for design (run 22tm8n has 55 members). Second pass: the
+  design group (an Ordekaart segment, else party-wall neighbours of one BAG year, storey count and plot width),
+  measured against the panoramas before it is built. Needs a world recompile with the flag to show roofs in the
+  baked world; `?world=live` shows it. Brief `docs/handoffs/lane-depth-run-design-20261212.md`.
+- **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
 - **Known misses after round 2:**
   - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
@@ -97,8 +128,13 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     fronts in the canal belt is the candidate; no rule made on one pose.
   - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
     the wider windows reach them, instead of the window stopping at the pier.
-  - The window flags change the storey height on some walls (`storeyM` 2.504 → 2.601 on the traced one; floor
-    cornices move on 991 buildings of 15,989, median 13 mm, string courses on 2,122). Not traced.
+  - The window flags change the storey height on most walls by a little: the eaves band
+    (`threeBuildingMesh.ts` 1340–1342, from the wall-mesh lane) is sized from the drawn window's head and sill, and
+    the storeys share what is left. Tile 8413/5385: 2,739 of 3,656 pands, median 2.0 cm, 90th percentile 6.1 cm, max
+    24.7 cm, 378 over 5 cm. Traced by the run-design lane; an unstated side effect, not a leak, and left as it is.
+  - Found by the run-design lane, for the rows work: house-row series members take their layout scale from the
+    pand's dice (`sid = b.seed ?? b.id`; `rowSeries` never sets the seed), and one member of the Kinkerstraat 1903
+    HouseSpec run draws dice cornice brackets. Both are dice on a described house.
   - The 1981 block on Jacob van Lennepstraat (OSM r3674868) is grey brick with white panel bays and draws dark red
     brick with a window on each 1.7–2 m return, more visible now the windows are larger (read, not drawn: a
     candidate large recipe).
