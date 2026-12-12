@@ -10355,14 +10355,14 @@
   }
  },
  "kloveniersburgwal-39-45": {
-  "sourceHash": "7e30374f825a3a83",
+  "sourceHash": "fb9f1daeb86e2d3f",
   "buildVersion": 2,
-  "bytes": 50572,
-  "triangles": 2328,
+  "bytes": 56024,
+  "triangles": 2714,
   "lod2": {
-   "sourceHash": "7e30374f825a3a83",
+   "sourceHash": "fb9f1daeb86e2d3f",
    "buildVersion": 6,
-   "bytes": 15548,
+   "bytes": 15824,
    "triangles": 499,
    "cap": 500
   }
@@ -10381,14 +10381,14 @@
   }
  },
  "herengracht-174-184": {
-  "sourceHash": "92295c2c6d16921f",
+  "sourceHash": "ac70623f0082f286",
   "buildVersion": 2,
-  "bytes": 73772,
-  "triangles": 4159,
+  "bytes": 74888,
+  "triangles": 4240,
   "lod2": {
-   "sourceHash": "92295c2c6d16921f",
+   "sourceHash": "ac70623f0082f286",
    "buildVersion": 6,
-   "bytes": 14492,
+   "bytes": 14500,
    "triangles": 500,
    "cap": 500
   }
@@ -10455,22 +10455,22 @@
  },
  "korte-prinsengracht-97-101": {
   "lod2": {
-   "sourceHash": "9bc3f5f0d2511ee8",
+   "sourceHash": "5dbff4376fa934a8",
    "buildVersion": 6,
-   "bytes": 13072,
-   "triangles": 387
+   "bytes": 13648,
+   "triangles": 419
   }
  },
  "brouwersgracht-122-134": {
-  "sourceHash": "6c7eaae9a77d1b73",
+  "sourceHash": "d77c80d223b602f0",
   "buildVersion": 2,
-  "bytes": 41444,
-  "triangles": 1668,
+  "bytes": 44480,
+  "triangles": 1868,
   "lod2": {
-   "sourceHash": "6c7eaae9a77d1b73",
+   "sourceHash": "d77c80d223b602f0",
    "buildVersion": 6,
-   "bytes": 13680,
-   "triangles": 398,
+   "bytes": 14244,
+   "triangles": 399,
    "cap": 400
   }
  },

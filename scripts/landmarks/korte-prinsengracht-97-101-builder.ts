@@ -4,6 +4,7 @@ import {type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop, stoopFront} from './canal-front-kit';
 import source from './korte-prinsengracht-97-101-footprints.json';
 
 /**
@@ -24,7 +25,8 @@ import source from './korte-prinsengracht-97-101-footprints.json';
  *    segmental crown) with its attic window;
  *  - KP 101 (12.6..18.8): red-brown brick, the bel-etage over the souterrain with the door in the right bay, three bays on two
  *    storeys over it, a cream wooden cornice on consoles and a dormer in the tiled roof.
- * Roofs: one per house (`houseShells`). Not drawn: the souterrain windows (behind parked cars in every capture), lamps, the
+ * KP 99's stoops: the left flight down along the front, the right one straight out, over the white souterrain plinth.
+ * Roofs: one per house (`houseShells`). Not drawn: KP 101's souterrain windows (behind parked cars in every capture), lamps, the
  * bell gable's carved ornaments (a white crown block stands for them), the shop's fittings.
  */
 const C = {
@@ -94,8 +96,12 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
       },
       { // KP 99
         s: [5.59, 12.6],
-        bands: [[99, C.k99]],
+        // the white-painted souterrain plinth: the cellar door under the left landing, two barred souterrain windows between the
+        // stoops (recording_2025-06-16_03-46-32_00320, June 2025)
+        bands: [[1.6, C.stone], [99, C.k99]],
         wins: [
+          {s: 6.87, w: 0.8, y: [0.05, 1.25], o: DOOR(C.dark)},
+          ...cells([9.25, 10.5], 0.95, [[0.3, 1.3]], {...SASH(4, 1), frame: C.dark}),
           ...cells([6.87, 11.7], 1.0, [y99([2.27, 5.3])], DOOR(C.dark, 2.33)),
           {s: 9.4, w: 1.4, y: y99([3.0, 5.3]), o: SASH(2, 2)},
           ...cells([7.32, 9.32, 11.32], 1.18, [[6.18, 8.2], [9.18, 11.0], [11.9, 13.36]].map(y => y99(y as [number, number])), SASH(2, 2)),
@@ -118,7 +124,10 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
       longBand(tools, F, 0, 5.59, 13.75, 14.75, 0.12, C.stone);
       longBand(tools, F, 0, 5.59, 14.75, 15.05, 0.45, C.stone);
       // KP 99: the stoops, the string course at the gable foot, the bell gable, its crown block and hoist beam
-      for (const s of [6.87, 11.7]) slab(tools, F.f, s, 0, 1.5, 1.05, 1.2, C.hard, 0);
+      // the left stoop has a flight down each way along the front (north past KP 97's door, south to the souterrain window), the right one runs straight out to the pavement,
+      // black iron rails (recording_2025-06-16_03-46-32_00320, June 2025)
+      stoop(tools, F.f, {t0: 6.15, t1: 7.6, top: 1.65, depth: 1.2, flights: [{t: 6.15, dir: -1, n: 4}, {t: 7.6, dir: 1, n: 3}], stone: C.hard, rail: C.slate});
+      stoopFront(tools, F.f, {t: 11.7, w: 1.3, top: 1.65, depth: 0.9, n: 5, stone: C.hard, rail: C.slate});
       longBand(tools, F, 5.59, 12.6, 13.95, 14.1, 0.1, C.stone);
       neckGable(tools, F.f, {x0: 5.62, x1: 12.57, axis: 9.35, neckHalf: 1.82, shoulderY: 14.0, clawTopY: 15.0, corniceY: 15.75, corniceH: 0.15,
         corniceHalf: 1.95, apexY: 17.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.k99, trim: C.stone});

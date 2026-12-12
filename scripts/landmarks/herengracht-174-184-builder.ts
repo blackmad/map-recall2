@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {archSlab, poly, slab} from './nearbar-kit';
 import {flushFaces, resetFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
-import {balustradeRun, cornice, oculus, stoop} from './canal-front-kit';
+import {balustradeRun, cornice, oculus, stoop, stoopFront} from './canal-front-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import source from './herengracht-174-184-footprints.json';
 
@@ -118,8 +118,12 @@ export function buildHerengracht174184(_w: number, _d: number, b: BuildingTools)
     segs: [
       { // 178: dark brick, three bays on five storeys
         s: [0, 4.87],
-        bands: [[99, C.dbrick]],
+        // a hardstone plinth (1 m) with the barred cellar door under the south bay and the souterrain light in its well under
+        // the middle one (recording_2025-06-16_03-46-32_01549, June 2025)
+        bands: [[0.98, C.hard], [99, C.dbrick]],
         wins: [
+          {s: 0.9, w: 0.8, y: [0.05, 0.92], o: DOOR(C.dark)},
+          {s: 2.4, w: 0.9, y: [0.1, 0.9], o: SASH(3, 1, C.dark)},
           ...cells([0.9, 2.4], 1.05, [[2.0, 4.2]], SASH(2, 3)),
           {s: 3.95, w: 1.0, y: [1.05, 2.95], o: DOOR()},
           ...cells([0.9, 2.4, 3.95], 1.05, [[5.0, 7.2], [7.8, 10.2]], SASH(2, 3)),
@@ -153,7 +157,11 @@ export function buildHerengracht174184(_w: number, _d: number, b: BuildingTools)
       slab(t, F.f, 3.95, 2.95, 1.45, 1.0, 0.08, C.white, 0);
       oculus(t, F.f, 3.95, 3.45, 0.32, {ring: C.white, frame: C.frame, out: 0.08});
       slab(t, F.f, 3.95, 4.2, 1.0, 0.45, 0.06, C.white, 0);
-      slab(t, F.f, 3.95, 0, 1.5, 1.0, 1.3, C.hard, 0);
+      // the low stoop: a flight straight out to the pavement between curved iron rails, stone posts either side (01549)
+      stoopFront(t, F.f, {t: 3.95, w: 1.45, top: 1.0, depth: 0.8, n: 3, stone: C.hard, rail: C.iron});
+      for (const k of [-1, 1]) slab(t, F.f, 3.95 + k * 0.95, 0, 0.28, 0.9, 0.28, C.hard, 1.5);
+      // 176: its own flight straight out before the pui door, rails (01549)
+      stoopFront(t, F.f, {t: 7.5, w: 1.6, top: 1.0, depth: 0.7, n: 3, stone: C.hard, rail: C.iron});
       cornice(t, F.f, 0, 4.87, 15.75, {h: 1.25, proj: 0.55, col: C.white});
       slab(t, F.f, 2.43, 17.0, 4.87, 0.3, 0.2, C.white, 0);
       // 176: pui pilasters and entablature, the cornice on consoles, the balustrade, the arched dormer
