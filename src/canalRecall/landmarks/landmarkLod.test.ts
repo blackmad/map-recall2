@@ -212,3 +212,29 @@ test('lod2CapFor: six or more BAG pands is a housing block at the block cap; few
   assert.equal(lod2CapFor(['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7']), LOD2_MAX_TRIANGLES);
   assert.equal(lod2CapFor(undefined), LOD2_MAX_TRIANGLES);
 });
+
+test('far-form lod1: heavy models without a lod1 source, glass whole, a metric bound, and the default far switch only for them', async () => {
+  const { wantsFarLod1, farLod1KeepsWhole, farLod1Error, farLodDefaultM, lod1IsCurrent, FAR_LOD1_MIN_SOURCE_TRIANGLES, FAR_LOD1_BUILD_VERSION, FAR_LOD1_MAX_ERROR_M, FAR_LOD_DEFAULT_M, LOD1_BUILD_VERSION } = await import('./landmarkLod');
+  assert.equal(wantsFarLod1(FAR_LOD1_MIN_SOURCE_TRIANGLES, false), true);
+  assert.equal(wantsFarLod1(FAR_LOD1_MIN_SOURCE_TRIANGLES - 1, false), false, 'light models keep the plain lod1');
+  assert.equal(wantsFarLod1(90000, true), false, 'a hand-made lod1 source wins');
+  assert.equal(farLod1KeepsWhole('glass'), true);
+  assert.equal(farLod1KeepsWhole('canopyGlass'), true);
+  assert.equal(farLod1KeepsWhole('stone'), false);
+  assert.equal(farLod1KeepsWhole(undefined), false);
+  assert.ok(Math.abs(farLod1Error(100) - FAR_LOD1_MAX_ERROR_M / 100) < 1e-12, 'metres over the primitive extent');
+  assert.equal(farLod1Error(0.01), 1, 'clamped');
+  const far = { sourceHash: 'a', buildVersion: FAR_LOD1_BUILD_VERSION, bytes: 1, triangles: 1, far: true as const };
+  const plain = { sourceHash: 'a', buildVersion: LOD1_BUILD_VERSION, bytes: 1, triangles: 1 };
+  assert.equal(lod1IsCurrent(far, 'a'), true);
+  assert.equal(lod1IsCurrent({ ...far, buildVersion: FAR_LOD1_BUILD_VERSION + 1 }, 'a'), false);
+  assert.equal(farLodDefaultM(far, ''), FAR_LOD_DEFAULT_M, 'on by default for a far-form lod1');
+  assert.equal(farLodDefaultM(far, '?engine=own'), FAR_LOD_DEFAULT_M);
+  assert.equal(farLodDefaultM(plain, ''), null, 'a plain lod1 keeps today\'s rule');
+  assert.equal(farLodDefaultM(undefined, ''), null);
+  assert.equal(farLodDefaultM(far, '?landmarkFarLod=0'), null, '=0 turns it off');
+  assert.equal(farLodDefaultM(far, '?landmarkFarLod=300'), null, 'the URL value replaces it (landmarkFarLodM)');
+  assert.equal(farLodDefaultM(far, '?landmarkFarFormM=300'), 300, 'the sweep knob');
+  assert.equal(farLodDefaultM(far, '?landmarkFarFormM=0'), null);
+  assert.equal(farLodDefaultM(plain, '?landmarkFarFormM=300'), null);
+});

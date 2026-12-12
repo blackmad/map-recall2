@@ -37,7 +37,8 @@ import catalogue from '../../public/canal-drive/ordinary-buildings-data/catalogu
 import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryModels';
 import {
   ORDINARY_LOD1_BUILD_VERSION, ORDINARY_LOD1_MAX_TEXTURE_SIZE, ORDINARY_LOD1_MIN_ATLAS_PX, ORDINARY_LOD2_BUILD_VERSION, ORDINARY_LOD2_MAX_COLOURS,
-  CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MAX_TRIANGLES_BY_ID, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
+  CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, FAR_LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MAX_TRIANGLES_BY_ID, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
+  farLod1Error, farLod1KeepsWhole, wantsFarLod1, LOD1_TRIANGLE_RATIO,
   lod1IsCurrent, lod1SimplifyOptions, lod1Url, lod2IsCurrent, lod2SimplifyOptions, lod2Url, LOD2_GUARD_SKIP_IDS, lod2CapFor,
   type LandmarkLodEntry, type LandmarkLodRecord,
 } from '../../src/canalRecall/landmarks/landmarkLod';
@@ -433,6 +434,37 @@ async function bakeLod2(io: Io, id: string, source: string | Document, output: s
   return { sourceTriangles, triangles: triangles(document), bytes: fs.statSync(output).size };
 }
 
+/** Largest bounding-box side of a primitive's positions, in its own (possibly quantised) units. */
+function primitiveExtent(primitive: ReturnType<ReturnType<Document['createMesh']>['listPrimitives']>[number]): number {
+  const a = primitive.getAttribute('POSITION');
+  if (!a) return 0;
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], v: number[] = [];
+  for (let i = 0; i < a.getCount(); i++) { a.getElement(i, v); for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], v[k]); hi[k] = Math.max(hi[k], v[k]); } }
+  return Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+}
+
+/**
+ * The far-form lod1 (landmarkLod.ts FAR_LOD1_*): glass primitives whole, every other primitive simplified to
+ * LOD1_TRIANGLE_RATIO under FAR_LOD1_MAX_ERROR_M metres, the bound converted per primitive (meshoptimizer's error is
+ * relative to the primitive's own extent, in its own units: quantised GLBs carry the metres in the node scale).
+ */
+export function simplifyFarForm() {
+  return createTransform('simplify-far-form', async doc => {
+    await MeshoptSimplifier.ready;
+    const done = new Set<unknown>();
+    for (const node of doc.getRoot().listNodes()) {
+      const mesh = node.getMesh();
+      if (!mesh) continue;
+      const w = node.getWorldMatrix(), scale = Math.cbrt(Math.abs(Math.hypot(w[0], w[1], w[2]) * Math.hypot(w[4], w[5], w[6]) * Math.hypot(w[8], w[9], w[10])));
+      for (const prim of mesh.listPrimitives()) {
+        if (done.has(prim) || farLod1KeepsWhole(prim.getMaterial()?.getName())) continue;
+        done.add(prim);
+        simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: LOD1_TRIANGLE_RATIO, error: farLod1Error(primitiveExtent(prim) * scale) });
+      }
+    }
+  });
+}
+
 async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: string[] | undefined): Promise<void> {
   let built = 0, skipped = 0, tiny = 0, addedBytes = 0;
   for (const [id, entry] of Object.entries(manifest.models)) {
@@ -440,7 +472,8 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     if (!fs.existsSync(source) || (only && !only.includes(id))) continue;
     const output = path.join(MODELS, path.basename(lod1Url(`${id}.glb`)));
     const hash = sha(source), srcHash = lod1SourceHash(id);
-    if (!force && fs.existsSync(output) && lod1IsCurrent(entry.lod1, hash, srcHash)) {
+    const far = wantsFarLod1(entry.triangles ?? 0, !!srcHash);
+    if (!force && fs.existsSync(output) && lod1IsCurrent(entry.lod1, hash, srcHash) && !!entry.lod1.far === far) {
       skipped++; addedBytes += entry.lod1.bytes; continue;
     }
     const lodSource = lod1SimplifySource(id, source);
@@ -458,7 +491,8 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
       weld(),
       // A lod1 source (lod1-sources.ts) already is the distant form: its glass quads are the window grid and are kept whole;
       // everything else is simplified as usual. Full GLBs take the plain path (byte-identical).
-      lodSource === source
+      far ? simplifyFarForm()
+      : lodSource === source
         ? simplify({ simplifier: MeshoptSimplifier, ...lod1SimplifyOptions(id) })
         : createTransform('simplify-keep-glass', async doc => {
           await MeshoptSimplifier.ready;
@@ -473,11 +507,11 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     );
     await io.write(output, document);
     const record: LandmarkLodRecord = {
-      sourceHash: hash, buildVersion: LOD1_BUILD_VERSION,
-      bytes: fs.statSync(output).size, triangles: triangles(document), ...(srcHash ? { lod1SourceHash: srcHash } : {}),
+      sourceHash: hash, buildVersion: far ? FAR_LOD1_BUILD_VERSION : LOD1_BUILD_VERSION,
+      bytes: fs.statSync(output).size, triangles: triangles(document), ...(srcHash ? { lod1SourceHash: srcHash } : {}), ...(far ? { far: true as const } : {}),
     };
     entry.lod1 = record; built++; addedBytes += record.bytes;
-    console.log(`${id}: ${sourceTriangles} -> ${record.triangles} triangles, ${record.bytes} B`);
+    console.log(`${id}: ${sourceTriangles} -> ${record.triangles} triangles${far ? ' (far form)' : ''}, ${record.bytes} B`);
     fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`); // resumable after each model
   }
   console.log(`lod1: built ${built}, up to date ${skipped}, too small ${tiny}; ${(addedBytes / 1e6).toFixed(2)} MB total`);
