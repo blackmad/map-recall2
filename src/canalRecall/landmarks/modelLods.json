@@ -10896,5 +10896,19 @@
    "triangles": 512,
    "cap": 300
   }
+ },
+ "wittenburgergracht-5-71": {
+  "sourceHash": "e4c8c4c548133fd5",
+  "buildVersion": 3,
+  "bytes": 118224,
+  "triangles": 7163,
+  "far": true,
+  "lod2": {
+   "sourceHash": "e4c8c4c548133fd5",
+   "buildVersion": 6,
+   "bytes": 13556,
+   "triangles": 379,
+   "cap": 400
+  }
  }
 }

@@ -1,0 +1,415 @@
+{
+ "schemaVersion": 1,
+ "id": "wittenburgergracht-5-71",
+ "pand": "0363100012170345",
+ "brief": "scripts/landmarks/wittenburgergracht-5-71-brief.md",
+ "signature": [
+  "f-tower",
+  "a-loading-shutters",
+  "f-gates",
+  "a-house",
+  "f-crenellations",
+  "n-quoined-loading-doors",
+  "s-stucco-arcade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 35.7,
+   "centre": [
+    4.917788,
+    52.370314
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_00073",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-loading-shutters",
+     "kind": "window-shape",
+     "where": "both warehouse wings, the column of round-arched loading doors at s 7.2 and 28.8, four storeys",
+     "approxSizeM": [
+      3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "how": "brewerySW: round-headed openings with pale shutter pairs folded flat (Win.shutters), white keystones"
+    },
+    {
+     "id": "a-house",
+     "kind": "other",
+     "where": "middle, s 11.6-23.9: the five-bay house front, white sashes, cream plinth with basement lights, the door's cream surround",
+     "approxSizeM": [
+      12.3,
+      14.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "how": "brewerySW segment 2: its own bands (cream plinth to 1.95), 2x4 sashes, the surround as four cream slabs round door and transom"
+    },
+    {
+     "id": "a-lintels",
+     "kind": "window-shape",
+     "where": "wings, over every small window",
+     "approxSizeM": [
+      0.8,
+      0.22
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "how": "red brick lintel slabs 6 cm proud"
+    },
+    {
+     "id": "a-dormers",
+     "kind": "other",
+     "where": "roof, three wide and five small dormers",
+     "approxSizeM": [
+      1.6,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "how": "dormer(): white front with its light, flat lid, body into the roof; the small ones 55 cm up the slope"
+    },
+    {
+     "id": "a-shop",
+     "kind": "canopy",
+     "where": "left wing ground floor, s 2.5-5.6: a dark shopfront with a flat canopy",
+     "approxSizeM": [
+      3.1,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "how": "a three-light dark shop opening and a dark canopy slab"
+    },
+    {
+     "id": "a-parel-lettering",
+     "kind": "lettering",
+     "where": "two shutter leaves at the ground loading doors, 'DE PAREL'",
+     "approxSizeM": [
+      0.6,
+      0.15
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "skip": {
+      "reason": "too-small",
+      "note": "15 cm lettering on a shutter leaf"
+     }
+    },
+    {
+     "id": "a-ring-roof",
+     "kind": "other",
+     "where": "the hipped roof round the court",
+     "approxSizeM": [
+      35.7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00073",
+     "how": "ring of hips from the four outer and four court corners, ridge at mid-depth of each wing"
+    }
+   ]
+  },
+  {
+   "tag": "w02-30",
+   "bearing": 30,
+   "lengthM": 32.6,
+   "centre": [
+    4.9179848,
+    52.3704989
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000353_pano_0002_000284",
+   "capturedAt": "2017-07-05",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-quoined-loading-doors",
+     "kind": "window-shape",
+     "where": "water front, four loading-door columns with white block quoins and keystones",
+     "approxSizeM": [
+      2,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000353_pano_0002_000284",
+     "how": "breweryNE: round-headed openings, alternating long/short cream blocks up both jambs, a keystone over each"
+    },
+    {
+     "id": "n-arched-windows",
+     "kind": "window-shape",
+     "where": "water front, eight columns of small round-headed windows",
+     "approxSizeM": [
+      0.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000353_pano_0002_000284",
+     "how": "round heads (spring = top - w/2)"
+    },
+    {
+     "id": "n-plaster-base",
+     "kind": "other",
+     "where": "water front ground storey, cream plaster to 3.45 m",
+     "approxSizeM": [
+      32.6,
+      3.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000353_pano_0002_000284",
+     "how": "a cream band in the front's bands"
+    },
+    {
+     "id": "n-railings",
+     "kind": "balcony-ironwork",
+     "where": "French balconies in the loading doors",
+     "approxSizeM": [
+      1.4,
+      0.9
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-000353_pano_0002_000284",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin iron bars inside the reveals, unread from the street across the water"
+     }
+    },
+    {
+     "id": "n-dormers",
+     "kind": "other",
+     "where": "four wide dormers with pitched caps over the loading columns, four small ones between",
+     "approxSizeM": [
+      2,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000353_pano_0002_000284",
+     "how": "dormer() with a gable cap / flat lid"
+    }
+   ]
+  },
+  {
+   "tag": "w03-307",
+   "bearing": 307,
+   "lengthM": 24.7,
+   "centre": [
+    4.9176681,
+    52.3704822
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01600",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w-door-column",
+     "kind": "window-shape",
+     "where": "west end, s 20.35: a column of French doors with railings on five storeys, a dormer over it",
+     "approxSizeM": [
+      1.1,
+      13.9
+     ],
+     "plan": "modelled",
+     "how": "breweryNW: five rectangular dark-framed openings on the loading-door storeys, dormer()",
+     "seenIn": "recording_2025-06-19_07-14-50_01600"
+    },
+    {
+     "id": "w-railings",
+     "kind": "balcony-ironwork",
+     "where": "the French doors' railings",
+     "approxSizeM": [
+      1.1,
+      0.9
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin bars inside the reveals"
+     },
+     "seenIn": "recording_2025-06-19_07-14-50_01600"
+    }
+   ],
+   "note": "Seen only at its west end (s 17-24.4 from the north corner), obliquely over the school from the street; the rest is hidden behind the school in every 2016-2025 view and takes the street wings' small windows on their storey lines."
+  },
+  {
+   "tag": "w04-212",
+   "bearing": 212,
+   "lengthM": 7,
+   "centre": [
+    4.9171065,
+    52.3705505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_00063",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-tower",
+     "kind": "tower",
+     "where": "middle bay s 4.7-8.5: a tower 30 cm proud to 15.3 m, three round-arched lights, white cornice, crenellations, corbelled turrets on its corners",
+     "approxSizeM": [
+      3.8,
+      15.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "how": "its own front 30 cm out, merlons, turrets as corbel/shaft/cap boxes, a grey relieving arch over the second-floor pair"
+    },
+    {
+     "id": "f-gates",
+     "kind": "window-shape",
+     "where": "ground floor: three round gates in cream rings, the middle one two arched doors under a circle",
+     "approxSizeM": [
+      3.2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "how": "round-headed openings; cream half-rings (archBand), a cream mullion and the tympanum's circle (circleBand), impost blocks"
+    },
+    {
+     "id": "f-crenellations",
+     "kind": "other",
+     "where": "parapet over both wings and the tower top, merlons over white corbel strips",
+     "approxSizeM": [
+      13,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "how": "merlon boxes on the wall top, ten white corbel strips, two white cornice bands"
+    },
+    {
+     "id": "f-arched-pairs",
+     "kind": "window-shape",
+     "where": "first and second floor, a pair of round-arched windows in each bay",
+     "approxSizeM": [
+      2.4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "how": "round heads, 3x4 lights with dark bars"
+    },
+    {
+     "id": "f-bands",
+     "kind": "other",
+     "where": "grey stone/brick courses at 4.4, 4.9, 7.7, 8.2 m and two stone consoles at the ends",
+     "approxSizeM": [
+      13,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "how": "longBand courses on each wing and the tower; console boxes"
+    },
+    {
+     "id": "f-relieving-arches",
+     "kind": "window-shape",
+     "where": "grey brick relieving arches over each wing's window pairs",
+     "approxSizeM": [
+      2.4,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "skip": {
+      "reason": "too-small",
+      "note": "a header course in a slightly greyer brick, flush, hardly reads past 10 m (the tower's large one is drawn)"
+     }
+    },
+    {
+     "id": "f-hips",
+     "kind": "other",
+     "where": "orange pantile hips of the old double warehouse behind the parapet",
+     "approxSizeM": [
+      6,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00063",
+     "how": "two hipped roofs behind the tower, eaves on the flat roof"
+    }
+   ]
+  },
+  {
+   "tag": "w05-209",
+   "bearing": 209,
+   "lengthM": 20.3,
+   "centre": [
+    4.9172815,
+    52.3704905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_00066",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-stucco-arcade",
+     "kind": "colonnade",
+     "where": "school ground storey: cream stucco, five round-arched windows between two arched red doors",
+     "approxSizeM": [
+      12,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00066",
+     "how": "stucco band to 4.55, round heads with a stucco ring, red double doors"
+    },
+    {
+     "id": "s-dormer",
+     "kind": "other",
+     "where": "roof, a pedimented dormer over the middle",
+     "approxSizeM": [
+      2.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00066",
+     "how": "thin front with its light cut, body, triangular pediment"
+    },
+    {
+     "id": "s-cornice",
+     "kind": "other",
+     "where": "school, the cornice and the stone band under it, red brick lintels",
+     "approxSizeM": [
+      14.3,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_00066",
+     "how": "cornice(), longBand, lintel slabs"
+    },
+    {
+     "id": "s-anchors",
+     "kind": "other",
+     "where": "school, a row of iron wall anchors between the storeys",
+     "approxSizeM": [
+      0.15,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_08-46-57_00066",
+     "skip": {
+      "reason": "too-small",
+      "note": "15 cm iron anchors"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

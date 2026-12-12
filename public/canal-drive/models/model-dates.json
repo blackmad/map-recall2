@@ -12485,6 +12485,21 @@
       "updatedAt": "2026-12-12T03:16:01.345Z",
       "version": "1821ba0ae43f62e7",
       "dateSource": "asset-update"
+    },
+    "wittenburgergracht-5-71": {
+      "updatedAt": "2026-12-12T03:54:45.801Z",
+      "version": "e4c8c4c548133fd5",
+      "dateSource": "asset-update"
+    },
+    "wittenburgergracht-5-71.lod1": {
+      "updatedAt": "2026-12-12T03:51:55.777Z",
+      "version": "0cbcbf7141c0aa0f",
+      "dateSource": "asset-update"
+    },
+    "wittenburgergracht-5-71.lod2": {
+      "updatedAt": "2026-12-12T03:51:57.542Z",
+      "version": "a8c613c756636fbe",
+      "dateSource": "asset-update"
     }
   }
 }

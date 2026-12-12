@@ -1,5 +1,5 @@
 {
-  "toolchain": "4d72384e992f1e0a4029a6308433aa795a8775b958eb2fd5020660498ff9d974",
+  "toolchain": "8dacb61736996174b6a6ef92203f335619727071c8cddc51e1aa32f510128d5a",
   "models": {
     "abn-amro-hoofdkantoor": "f58ba5b742ee46bf925102d2283d2a11f012b5fe72beabfbfe96d501e0f2dbd8",
     "academie-theater-dans": "5b5c91048dc7745e97ad910fcefa73c7d397d3949ffc912036642def1b8cb728",
@@ -834,6 +834,7 @@
     "winkelcentrum-plein-40-45": "1ee38befcc99b290408819fbae2c3dd2dc9b2ed6193d35fa86c78b22371fa8a6",
     "winkler-prins-monument": "6eaaa8744e17899167cefd32dee61ae0e75fdcfa9a416a014df9f535d5f902c7",
     "witte-boei-wittenburg": "5fea5e2feece50ce51de0e6f65a07099af269e3e6a920f0106def19784930673",
+    "wittenburgergracht-5-71": "c4bc8f5f3417114ec6538e127f541c5b21ce845c68981e9069b8c292a3bc1635",
     "wolkenkrabber": "7566f0f5daa20b15b91f16288badad649d8b3195e0ba3dcc6476f28dc0ee0e41",
     "wonderkamer-kanaalstraat": "49dee450b8bc57557ba0e9fea1b3576673922a9b1497ef194aa6466e4a6be4c8",
     "woongebouw-wladiwostok": "67844ef2dfa0e23720ed3d5e999545d65ba45ef8c1f1c7b352f2f8513229b81e",
