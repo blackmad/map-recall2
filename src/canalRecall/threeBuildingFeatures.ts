@@ -448,7 +448,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // shop is a chain (the template path keeps neither: a chain draws its brand, a dark read the dark default).
       ...(puiPaint && shopHostOn() ? { measuredPaint: puiPaint } : {}),
       // Lane shop-host-fit (`?shopHost=1`, shopfronts.ts stamps nothing without it): one unit per business on the pand.
-      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(chainUnitsOn() && !shopHostOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
+      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(u[6] === 1 ? { beside: true } : {}), ...(chainUnitsOn() && !shopHostOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
       ...(isSpan(p.shopSpan) && !retailChain?.frame && typeof p.shopSpanFrame === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanFrame) ? { frameHex: p.shopSpanFrame } : {}) };
     // Lane ground-floor (`?groundFloor=1`): the building's own ground floor, the shop in its openings.
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
