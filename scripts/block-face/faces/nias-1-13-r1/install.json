@@ -3,15 +3,15 @@
  "face": "nias-1-13-r1",
  "chunks": [
   {
-   "seq": 170,
+   "seq": 186,
    "entry": {
     "id": "chunk-face-nias-1-13-r1",
     "category": "street-survey",
     "name": "face-nias-1-13-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.glb?asset=3244e477a52999e3",
-    "sha256": "3244e477a52999e38cec915c51139f07d36e6ac15fd74ccca75054611142e371",
-    "bytes": 224232,
-    "triangles": 8958,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.glb?asset=0009a249962157be",
+    "sha256": "0009a249962157bedeb2395a837b7e5546af747b72827e8fd2a8a842eef211d8",
+    "bytes": 224584,
+    "triangles": 9002,
     "primitives": 27,
     "instance": {
      "anchor": [
@@ -633,17 +633,17 @@
         0.801
        ]
       },
-      "triangles": 1607,
+      "triangles": 1651,
       "ranges": [
        {
         "primitive": 13,
         "firstTriangle": 0,
-        "triangleCount": 46
+        "triangleCount": 74
        },
        {
         "primitive": 14,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 15,
@@ -663,7 +663,7 @@
        {
         "primitive": 18,
         "firstTriangle": 5240,
-        "triangleCount": 1026
+        "triangleCount": 1030
        },
        {
         "primitive": 19,
@@ -706,10 +706,10 @@
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "3244e477a52999e3",
+     "sourceHash": "0009a249962157be",
      "buildVersion": 4,
-     "bytes": 34308,
-     "triangles": 979
+     "bytes": 34588,
+     "triangles": 994
     }
    }
   }

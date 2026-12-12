@@ -3,15 +3,15 @@
  "face": "helst-39-49-r1",
  "chunks": [
   {
-   "seq": 177,
+   "seq": 194,
    "entry": {
     "id": "chunk-face-helst-39-49-r1",
     "category": "street-survey",
     "name": "face-helst-39-49-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.glb?asset=988caa9ad0cd7c98",
-    "sha256": "988caa9ad0cd7c98b0ab84d84cff5cf2d7f348ae02074698a38f992424816228",
-    "bytes": 172740,
-    "triangles": 6849,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.glb?asset=66aa3f5ba7040acc",
+    "sha256": "66aa3f5ba7040acc6220f300f49b307525df7a34754a469365efabfa5825bc1d",
+    "bytes": 173448,
+    "triangles": 6895,
     "primitives": 20,
     "instance": {
      "anchor": [
@@ -334,7 +334,7 @@
         0.508
        ]
       },
-      "triangles": 2333,
+      "triangles": 2379,
       "ranges": [
        {
         "primitive": 1,
@@ -344,12 +344,12 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 57
+        "triangleCount": 87
        },
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 24
        },
        {
         "primitive": 7,
@@ -364,7 +364,7 @@
        {
         "primitive": 9,
         "firstTriangle": 2104,
-        "triangleCount": 1110
+        "triangleCount": 1114
        },
        {
         "primitive": 10,
@@ -410,16 +410,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.kr.glb?asset=0ef534df771ddd1e",
-     "sha256": "0ef534df771ddd1eb81228ac3decc9b6bb015c745c90101de040d5e326202f1d",
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.kr.glb?asset=9e9c72617931e43f",
+     "sha256": "9e9c72617931e43f7b499ebd2738cbbc0960dd9765028f3eae3dae0e3f1e2588",
      "bytes": 179540,
      "triangles": 7143,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "988caa9ad0cd7c98",
+     "sourceHash": "66aa3f5ba7040acc",
      "buildVersion": 4,
-     "bytes": 43904,
+     "bytes": 43848,
      "triangles": 1500
     }
    }

@@ -3,15 +3,15 @@
  "face": "zaanhof-125-134",
  "chunks": [
   {
-   "seq": 184,
+   "seq": 201,
    "entry": {
     "id": "chunk-face-zaanhof-125-134",
     "category": "street-survey",
     "name": "face-zaanhof-125-134",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zaanhof-125-134.glb?asset=bcc90cc148cb7fa7",
-    "sha256": "bcc90cc148cb7fa779735dd0f2e2018ff9f1eb3c223a4f184bc3478aa49a006a",
-    "bytes": 146256,
-    "triangles": 5610,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zaanhof-125-134.glb?asset=8cc923a8ec67cc77",
+    "sha256": "8cc923a8ec67cc77e1c38bcd8e517dc7d7ea01fc1e95c442c89244bef8ed5ab2",
+    "bytes": 147624,
+    "triangles": 5700,
     "primitives": 12,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -9.721
      ],
      "max": [
-      14.946,
+      14.907,
       11.699,
       0.299
      ]
@@ -583,12 +583,12 @@
         -9.67
        ],
        "max": [
-        14.946,
+        14.907,
         11.688,
         0.29
        ]
       },
-      "triangles": 1158,
+      "triangles": 1248,
       "ranges": [
        {
         "primitive": 0,
@@ -603,12 +603,12 @@
        {
         "primitive": 2,
         "firstTriangle": 1057,
-        "triangleCount": 278
+        "triangleCount": 331
        },
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 8
+        "triangleCount": 33
        },
        {
         "primitive": 4,
@@ -628,7 +628,7 @@
        {
         "primitive": 7,
         "firstTriangle": 1760,
-        "triangleCount": 448
+        "triangleCount": 460
        },
        {
         "primitive": 8,
@@ -654,9 +654,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "bcc90cc148cb7fa7",
+     "sourceHash": "8cc923a8ec67cc77",
      "buildVersion": 4,
-     "bytes": 39004,
+     "bytes": 39504,
      "triangles": 1453
     }
    }

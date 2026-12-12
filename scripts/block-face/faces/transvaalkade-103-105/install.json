@@ -3,15 +3,15 @@
  "face": "transvaalkade-103-105",
  "chunks": [
   {
-   "seq": 182,
+   "seq": 199,
    "entry": {
     "id": "chunk-face-transvaalkade-103-105",
     "category": "street-survey",
     "name": "face-transvaalkade-103-105",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-transvaalkade-103-105.glb?asset=a2c6295dc5496195",
-    "sha256": "a2c6295dc5496195809272ccbb0903870cbca81187e3e52a74a0127872d1dfa8",
-    "bytes": 71532,
-    "triangles": 2138,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-transvaalkade-103-105.glb?asset=a93e350f50a919c8",
+    "sha256": "a93e350f50a919c8a72d3c5e889a31b309d73dc4c366147a8b39287e64079e22",
+    "bytes": 72820,
+    "triangles": 2216,
     "primitives": 12,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -9.107
      ],
      "max": [
-      8.136,
+      8.104,
       11.41,
       0.916
      ]
@@ -220,22 +220,22 @@
         -9.012
        ],
        "max": [
-        8.136,
+        8.104,
         11.41,
         0.766
        ]
       },
-      "triangles": 1085,
+      "triangles": 1163,
       "ranges": [
        {
         "primitive": 0,
         "firstTriangle": 0,
-        "triangleCount": 132
+        "triangleCount": 179
        },
        {
         "primitive": 1,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 25
        },
        {
         "primitive": 3,
@@ -250,7 +250,7 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 2
+        "triangleCount": 8
        },
        {
         "primitive": 6,
@@ -260,7 +260,7 @@
        {
         "primitive": 7,
         "firstTriangle": 792,
-        "triangleCount": 762
+        "triangleCount": 766
        },
        {
         "primitive": 8,
@@ -286,10 +286,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "a2c6295dc5496195",
+     "sourceHash": "a93e350f50a919c8",
      "buildVersion": 4,
-     "bytes": 34792,
-     "triangles": 1497
+     "bytes": 35728,
+     "triangles": 1498
     }
    }
   }

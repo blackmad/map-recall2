@@ -3,15 +3,15 @@
  "face": "houtrijk-335-409-r1",
  "chunks": [
   {
-   "seq": 171,
+   "seq": 187,
    "entry": {
     "id": "chunk-face-houtrijk-335-409-r1",
     "category": "street-survey",
     "name": "face-houtrijk-335-409-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-houtrijk-335-409-r1.glb?asset=56ca13f8547d6693",
-    "sha256": "56ca13f8547d669394dc60eb0d6966aab92b982af3de7db61bd3a684ea428d3f",
-    "bytes": 104132,
-    "triangles": 3415,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-houtrijk-335-409-r1.glb?asset=ad2cf6f076c61710",
+    "sha256": "ad2cf6f076c617104a68d25abe7fb44fb0d659e4b6d6f353aaf751a595181656",
+    "bytes": 106408,
+    "triangles": 3529,
     "primitives": 18,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -8.955
      ],
      "max": [
-      14.739,
+      14.705,
       16.181,
       1.1
      ]
@@ -212,12 +212,12 @@
         -8.955
        ],
        "max": [
-        14.739,
+        14.705,
         16.181,
         1.1
        ]
       },
-      "triangles": 2041,
+      "triangles": 2155,
       "ranges": [
        {
         "primitive": 0,
@@ -232,12 +232,12 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 130
+        "triangleCount": 194
        },
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 8
+        "triangleCount": 42
        },
        {
         "primitive": 7,
@@ -252,7 +252,7 @@
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 10,
@@ -267,7 +267,7 @@
        {
         "primitive": 12,
         "firstTriangle": 992,
-        "triangleCount": 1502
+        "triangleCount": 1506
        },
        {
         "primitive": 13,
@@ -298,10 +298,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "56ca13f8547d6693",
+     "sourceHash": "ad2cf6f076c61710",
      "buildVersion": 4,
-     "bytes": 37496,
-     "triangles": 1493
+     "bytes": 36776,
+     "triangles": 1495
     }
    }
   }

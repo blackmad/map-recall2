@@ -3,15 +3,15 @@
  "face": "polanen-184-250-r1",
  "chunks": [
   {
-   "seq": 172,
+   "seq": 188,
    "entry": {
     "id": "chunk-face-polanen-184-250-r1",
     "category": "street-survey",
     "name": "face-polanen-184-250-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-polanen-184-250-r1.glb?asset=a4be38dcebac8992",
-    "sha256": "a4be38dcebac8992d4439e93dc595b02d3d52d8c4db5977e975f2b15146cdd16",
-    "bytes": 100756,
-    "triangles": 3314,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-polanen-184-250-r1.glb?asset=7651f0501406a90a",
+    "sha256": "7651f0501406a90a8e1323299ad8bf449d92029c615a3dc1f6f495639174986e",
+    "bytes": 103168,
+    "triangles": 3442,
     "primitives": 18,
     "instance": {
      "anchor": [
@@ -23,7 +23,7 @@
     },
     "bounds": {
      "min": [
-      -14.695,
+      -14.665,
       0,
       -9.094
      ],
@@ -116,7 +116,7 @@
       },
       "bounds": {
        "min": [
-        -14.695,
+        -14.665,
         0,
         -9.094
        ],
@@ -126,7 +126,7 @@
         1.1
        ]
       },
-      "triangles": 1951,
+      "triangles": 2079,
       "ranges": [
        {
         "primitive": 0,
@@ -141,12 +141,12 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 129
+        "triangleCount": 203
        },
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 8
+        "triangleCount": 46
        },
        {
         "primitive": 7,
@@ -161,7 +161,7 @@
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 10,
@@ -176,7 +176,7 @@
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 1426
+        "triangleCount": 1430
        },
        {
         "primitive": 13,
@@ -266,7 +266,7 @@
        },
        {
         "primitive": 12,
-        "firstTriangle": 1426,
+        "firstTriangle": 1430,
         "triangleCount": 980
        },
        {
@@ -298,10 +298,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "a4be38dcebac8992",
+     "sourceHash": "7651f0501406a90a",
      "buildVersion": 4,
-     "bytes": 36792,
-     "triangles": 1495
+     "bytes": 35676,
+     "triangles": 1488
     }
    }
   }

@@ -3,15 +3,15 @@
  "face": "kinker-1-29",
  "chunks": [
   {
-   "seq": 190,
+   "seq": 217,
    "entry": {
     "id": "chunk-face-kinker-1-29",
     "category": "street-survey",
     "name": "face-kinker-1-29",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.glb?asset=5cad11adf54e6e9f",
-    "sha256": "5cad11adf54e6e9fd93bde7430c5403eacf9d029e4b381227d0f165e197e5407",
-    "bytes": 565816,
-    "triangles": 25407,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.glb?asset=11a2c7dff3791c40",
+    "sha256": "11a2c7dff3791c401f7342aa861ec6569cf3db7e88bc6d0772063903ac4896fd",
+    "bytes": 566688,
+    "triangles": 25451,
     "primitives": 49,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -18.656
      ],
      "max": [
-      41.854,
+      41.83,
       18.112,
       0.559
      ]
@@ -1239,12 +1239,12 @@
         -7.679
        ],
        "max": [
-        41.854,
+        41.83,
         16.352,
         0.159
        ]
       },
-      "triangles": 1832,
+      "triangles": 1876,
       "ranges": [
        {
         "primitive": 6,
@@ -1254,12 +1254,12 @@
        {
         "primitive": 14,
         "firstTriangle": 70,
-        "triangleCount": 54
+        "triangleCount": 82
        },
        {
         "primitive": 15,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 18,
@@ -1274,7 +1274,7 @@
        {
         "primitive": 24,
         "firstTriangle": 4948,
-        "triangleCount": 1078
+        "triangleCount": 1082
        },
        {
         "primitive": 28,
@@ -1317,10 +1317,10 @@
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "5cad11adf54e6e9f",
+     "sourceHash": "11a2c7dff3791c40",
      "buildVersion": 4,
-     "bytes": 49232,
-     "triangles": 1451
+     "bytes": 48760,
+     "triangles": 1497
     }
    }
   }
