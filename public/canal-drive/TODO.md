@@ -18,10 +18,11 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ## Depth and row colour for ordinary buildings (P1, David approved 2026-12-11) — issue #408
 
 Plan `docs/handoffs/depth-and-row-colour-plan-20261211.md`; briefs `docs/handoffs/lane-depth-*-20261211.md`;
-integration branch `integrate/depth-20261211` (not on `main`). Started from David's first-person frame on
+integration branch `integrate/depth-20261211`. Started from David's first-person frame on
 Brederodestraat ("everything looks really flat and staid"; "we change house colors way too often") and his
-note be48c8da of the same day ("these windows look really bad and flat, citywide issue"). Every change is
-behind a flag, off by default; a default flips only on David's page for its round. This programme takes
+note be48c8da of the same day ("these windows look really bad and flat, citywide issue"). Changes are built
+behind flags; a default flips on David's page for its round, except windows and brick tone, which he
+delegated on 2026-12-12 ("use your best judgmeent for tone and windows"). This programme takes
 over three older items: "P2 Window depth in the ordinary renderer" (2026-11-13), the contact-shade bake
 that was waiting on David under the ring-houses section, and the 2026-10-03 street-ensembles P1.
 
@@ -33,22 +34,53 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colours and `?world=live` shows the new ones.
 - **Row colour, still open:**
   - Which brick an unmeasured run gets is a weighted draw. 15,280 runs have a pre-1945 member and 25,403 pre-1945
-    pands sit in no run; 883 runs have evidence. A per-run reading from the city panoramas (the measuring code behind
-    the HouseSpec walls) would settle it; pilot on Oud-West first, asked of David 2026-12-11.
+    pands sit in no run; 883 runs have evidence. **A per-run reading from the city panoramas was piloted on Oud-West
+    and parked (HISTORY 2026-12-12):** in game frames at ten poses the reading was closer at 6 and today's draw at 3,
+    and a veto-only use scored 51–63 % on the judged cases. Not to be resumed as built. If it is resumed: the paint
+    path needs the brick-share gate (a red row with white bands read grey at Reyer Anslostraat), the two camera
+    generations need the cast (sphere minus TMX, b* +7), and the display must stay on the game's swatches. Branch
+    `lane/run-colour-pilot-20261211` @ 4ae6a26a44 (local, not merged); 1.4 GB of crops on the external drive.
+  - From the pilot, not done: the dice's dark share (15 %) looks high against the readings; swatches brown3, buff6
+    and dark4 drew the judge's "too orange" at three poses (thin evidence, no change made); older spec walls sit
+    about 12° yellow where they disagree with the new reader (a re-read is house-line work); survey walls lighter
+    than any brick the game draws could take a lightness ceiling (51 runs city-wide, judged 17 of 20, staged only).
   - Cheap spreads worth trying first: street consensus (an unmeasured run takes the median of evidence runs on the same
     street face within two build years), and Ordekaart architect plus year.
   - Post-1945 runs are not made uniform (their walls come from the modern vocabulary; seeding it per run moves about
     174k pands and wants its own pose review).
   - Bespoke models and landmarks are not run evidence (their wall colour lives in the model builders).
-- **Built behind flags, frames and blind read outstanding:** window proportion and trim on generic 1860–1914
-  fronts (`?c19Windows=1`: 41 % of them draw six-over-six sashes at 0.43 of the bay, the photos show none and 0.67),
-  the modern windows of David's note be48c8da (`?modernWindows=1`: frame, sill, two or three lights, white frames
-  before 1995 on four blocks in five, photo-read frame tone for five blocks), and brick tone (`?brickTone=0..1`, one
-  target per brick family; the saturation is in the family swatches, not the lighting).
-- **Running:** glass with a view, second pass (`?glassView`; the first pass lost the blind read 1 of 3 because the
-  brief held mean glass luma and forced flat mid-grey panes); contact shade, second pass (`?contactShade`: the first
-  pass cost +69 % wall triangles, so the base band moves to the fragment shader, the crown band to the unused tint
-  alpha) with doors as real recesses (`?wallOpenings=doors`).
+- **Shipped in round 2 (HISTORY 2026-12-12):** corrected windows on generic 1860–1914 and post-war fronts
+  (`c19Windows`, `modernWindows`) and brick tone at full strength (`brickTone` 1), on by default; zeros restore the
+  old draw. The four wall-mesh faults from David's notes 787e77e4, 374b9ece and 4bc14dee (no flag). Needs all four
+  bundles (`build:canal-3d` carries the worker flags) and the world recompile.
+- **Ready, waiting on David (one page, `_pruned-sheets/depth-20261211/round11-david/index.html`):**
+  - Glass with curtains, blinds and reflections (`?glassView=1`): blind read 5 of 5, then 6 of 6 twice on top of
+    the new windows; paired GPU cost +0.10 to +0.27 ms a frame at the two heaviest poses (`?glassCost=1` flips it
+    inside one page for measuring). Before default-on: the headed ride gate, and the blemishes (blinds read as flat
+    pale cards at the Lennep block and Rozengracht; one bright band at Brederodestraat 25).
+  - Post-war wall finish by measurement (`?wallSurface=1`): in the game, 25,786 flat post-war walls → about 3,900;
+    21,859 fronts go to brick in a brick colour, 14 to smooth. Blind read on the final code: on at 3 of 3 (high),
+    material right, colour "somewhat off" (too orange, too light). Open before the page: the brick tone correction
+    on fronts the flag moves (lane pass running 2026-12-12).
+  - No buff brick by dice (`?runBuff=0`): an unmeasured run never draws buff; every other run keeps its wall. Picked
+    at 2 of 2 decidable poses.
+- **Wall finish, left over:** no yellow or grey post-war brick swatch (16 of 59 audit crops), so the 8,046 fronts
+  that leave a grey pool wall take buff, red or dark; concrete cannot carry panel joints (5 of 97 crops); two white
+  streets inside brick pools go to brick (40 fronts in Van Tijenbuurt FB05, 67 in Tuindorp Nieuwendam-West: a
+  per-street photo read is the only fix); 36 moved fronts stay neutral grey (30 runs' own medians; six keep a stated
+  colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
+  0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
+  weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
+- **Accepted, held for triangle headroom:** front doors as real recesses (`?wallOpenings=doors`, 0.2 m deep, picked
+  3 of 3 where a door shows; +7,800 triangles a tile, about 13 % of the walls chunk). Flip when the frame-count
+  ceilings have room.
+- **Parked:** contact shade (`?contactShade`). Three passes; a blind judge saw it as shade at 1 of 4 poses, then at
+  0 of 4 and once as "a patch floating on the wall". The flag stays, off. Depth comes from windows, glass and doors.
+- **Wall mesh, left over:** 8 slits in 6 pands, four of them exactly 68 mm and axis-aligned in tile 8412/5382
+  (0363100012065053, 0363100012208707 twice, 0363100012143561: one systematic cut, not traced); 149 uv kinks at wall
+  tops on plain narrow facets; two after-frames (the 3.1 m drape at 0363100012233307 and the dike house
+  0363100012148501) never showed their wall (the depth spec moves an off-street rider). Census:
+  `scripts/look/wall-mesh-census.ts`, `scripts/look/eaves-clearance-census.ts`.
 - **Windows get depth from the shader, not from geometry:** one tile holds about 24,300 generic windows; cutting
   them in would add 250–400k triangles to a tile whose walls use 58k, and a chunk is built whole, so openings cannot be
   limited to the houses near the rider. Doors (about 545 a tile) are cut for real in the contact-shade lane. The
@@ -56,10 +88,25 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
   ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
   frame colour in `look/windowSdf.ts`.
-- **Next:** run design (`?runDesign`: crown, window style and storey scale drawn once per run), after
-  contact shade because it edits the same files; kit windows recessed with the
-  kit contact-shade bake (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on
-  David's approval).
+- **Next:** run design (`?runDesign`: crown and storey scale drawn once per run; the window design is already per
+  run); the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
+  (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
+- **Known misses after round 2:**
+  - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
+    the one pose of ten the blind judge gave to the old draw (`canal-front-row`, twice). A glazing-bar variant for
+    fronts in the canal belt is the candidate; no rule made on one pose.
+  - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
+    the wider windows reach them, instead of the window stopping at the pier.
+  - The window flags change the storey height on some walls (`storeyM` 2.504 → 2.601 on the traced one; floor
+    cornices move on 991 buildings of 15,989, median 13 mm, string courses on 2,122). Not traced.
+  - The 1981 block on Jacob van Lennepstraat (OSM r3674868) is grey brick with white panel bays and draws dark red
+    brick with a window on each 1.7–2 m return, more visible now the windows are larger (read, not drawn: a
+    candidate large recipe).
+  - Six described houses state a stone block ring with keystone and draw a brick arch with a stone keystone (kit
+    limit); one-over-one sash houses draw a light over one light (`schemaLimits` note); glass balconies on modern
+    walls keep their old size under the corrected windows; 10 pands lose a door fanlight (not traced).
+- **Captures:** every depth capture pins `governor=0` and checks that the road strip of a pair diffs to 0.00 %
+  (`map-recall2-worktrees/_integrator-tools/depth-reshoot2.sh`); a flag is shot at its own poses before a Node census about it is quoted.
 - **Dropped at these poses, with the measurement:** the shadow-strength strip. Shadows are drawn (tier
   high, 2048 map), and turning them off moves 80 % of road pixels but 0.05–1.6 % of the house rows: the
   street is in uniform shade at this sun angle, so a stronger cast shadow darkens the road and nothing
