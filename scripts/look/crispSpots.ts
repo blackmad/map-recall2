@@ -111,5 +111,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'narrow-facet-156087', center: [4.876032251983224, 52.365005947940844], zoom: 20.638958190171547, bearing: 44, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'narrow-facet-107090', center: [4.862304505412052, 52.3552637666553], zoom: 20.639269764844105, bearing: 111, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'grates-swapfiets-31ab9a46', center: [4.8707416604047165, 52.370260225543056], zoom: 20.638782357626933, bearing: 89, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-evertsen-085815-hudsonhof', center: [4.852343961683999, 52.36997799195472], zoom: 20.63878800805245, bearing: 125, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-baerle-237282-willemspark', center: [4.8780354128597505, 52.35813323456091], zoom: 20.639180511937287, bearing: 292, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-grid-evertsen-91-135', center: [4.853344751938132, 52.37031368939119], zoom: 20.63877670716613, bearing: 231, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
