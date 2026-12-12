@@ -99,8 +99,8 @@ import { shopHostOn } from './groundFloor/synth.js';
 import { refinedTemplate } from './shopKinds2.js';
 import { shopTradesOn, tradedTemplate } from './shopTrades.js';
 import { modelFrontOf, modelFrontsOn } from './modelFronts.js';
-import { chainFrontOnceOn, legacyChainFate, type ChainFate } from './chainFrontOnce.js';
-import { RETAIL_TEMPLATES } from './retailTemplates.js';
+import { chainFrontOnceOn, chainUnitsOn, legacyChainFate, type ChainFate } from './chainFrontOnce.js';
+import { CHAIN_TEMPLATES, RETAIL_TEMPLATES } from './retailTemplates.js';
 import { RETAIL_CHAINS } from './retailChains.js';
 import { specBeside, specFitOn, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 
@@ -203,7 +203,9 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
   // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
   const named = (u: readonly [number, number, number, number, number, string?]) => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : [];
-  const units = beside && name ? beside.units.flatMap(named) : name && !span && shopHostOn() ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
+  // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off): a pand whose units hold a chain besides its own row.
+  const chainUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? templates.units?.[id]?.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates!.templates[u[0]]) && !(u[0] === row![0] && (u[5] ?? '') === (row![3] ?? ''))) : false;
+  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || chainUnit) ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;

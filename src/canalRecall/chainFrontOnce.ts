@@ -72,3 +72,33 @@ export function legacyChainFate(id: string, key: string, lng: number, lat: numbe
   const row = chainTemplateRow(key, lng, lat, valid, chains);
   return row ? { fate: 'move', row } : { fate: 'keep' };
 }
+
+// Chain units (batch 2, note 1fcd668d: the HEMA at Haarlemmerplein 10 drew no board). A pand holding several businesses
+// lists them as units (template extract `units`), but with `?shopHost` held off nothing drew a unit other than the pand's
+// own row, and the units carry no '@key' word, so a chain unit (CHAIN_TEMPLATES: ah, hema, etos, febo, ...) never got its
+// board or logo. Default on; `?chainUnits=0` (CHAIN_UNITS=0) off, byte-identical to before. With the flag the decorator
+// stamps the units on a pand that holds a chain unit besides its own row, the features give each chain unit its logo,
+// and the mesher draws each chain unit's template front over exactly its own stretch, the pand's own front over its own.
+export const CHAIN_UNITS_DEFAULT = true;
+export function chainUnitsEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]chainUnits=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? CHAIN_UNITS_DEFAULT : v === '1';
+}
+let cachedUnits: boolean | undefined;
+/** The flag for this page, worker or process; a test sets `__canalRecallChainUnits`. */
+export function chainUnitsOn(): boolean {
+  const g = globalThis as { __canalRecallChainUnits?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallChainUnits === 'boolean') return g.__canalRecallChainUnits;
+  return (cachedUnits ??= chainUnitsEnabled(g.location?.search ?? null, g.process?.env?.CHAIN_UNITS ?? null));
+}
+/** A unit shorter than this (m) is not drawn on its own. */
+export const CHAIN_UNIT_MIN_M = 2;
+/**
+ * The units a pand's front draws beside its own: chain-template units (`chainTemplates`) other than the pand's own row
+ * (the first unit with the row's template and word, else its template). Empty when there are none.
+ */
+export function chainUnitsBeside<U extends { template: string; word?: string }>(units: readonly U[], own: { template: string; word?: string }, chainTemplates: readonly string[]): { own: U | undefined; beside: U[] } {
+  const mine = units.find(u => u.template === own.template && (u.word ?? '') === (own.word ?? '')) ?? units.find(u => u.template === own.template);
+  return { own: mine, beside: units.filter(u => u !== mine && chainTemplates.includes(u.template)) };
+}
