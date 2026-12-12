@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { modernVocabulary } from '../modernFacades.ts';
 import { contemporaryLookFor } from '../contemporaryFamily.ts';
-import { BAY_STYLES } from '../bayLook.ts';
+import { BAY_STYLES, bayPreset } from '../bayLook.ts';
 import { POSTWAR_RUN_COUNT, postwarRunWall } from './postwarFinish.ts';
 import TABLE from './postwar-run-finish.json' with { type: 'json' };
 
@@ -12,10 +12,14 @@ const SMOOTH = new Set(['smooth', 'smoothDark']), BRICKS = new Set(['brick', 'br
 const ids = Array.from({ length: 300 }, (_, i) => `NL.IMBAG.Pand.03631000${100000 + i}`);
 const facts = (id: string, i: number, year: number) => ({ id, year, heightM: 9 + (i % 20), footprintM2: 300 + 40 * (i % 50) });
 
-test('twins paint the same openings: only the wall material differs (BAY_STYLES.modern 2/3 against 0/1)', () => {
+test('twins paint the same openings: only the wall material differs, and with modernWindows on the sash', () => {
+  // BAY_STYLES.modern 2/3 against 0/1 as listed, and as drawn (bayPreset: look/modernWindows.ts MODERN_CORRECTED gives
+  // the brick twins a casement under a toplight and the smooth twins three lights; window count, size and place agree).
   for (const [s, b] of [[2, 0], [3, 1]] as const) {
     const { wallMaterial: _a, ...smooth } = BAY_STYLES.modern[s] as Record<string, unknown>, { wallMaterial: _b, ...brick } = BAY_STYLES.modern[b] as Record<string, unknown>;
     assert.deepEqual(smooth, brick);
+    const { wallMaterial: _c, sash: _d, ...ds } = bayPreset('modern', s) as Record<string, unknown>, { wallMaterial: _e, sash: _f, ...db } = bayPreset('modern', b) as Record<string, unknown>;
+    assert.deepEqual(ds, db);
   }
 });
 
@@ -70,7 +74,7 @@ test('contemporary: off is today; on, an unmeasured draw takes the pool majority
     const off = contemporaryLookFor(f, false), on = contemporaryLookFor(f, true);
     assert.deepEqual(contemporaryLookFor(f), off);
     if (!off || !on) continue;
-    if (!off.painted) assert.deepEqual(on, off); else { changed++; assert.equal(on.painted, false); }
+    if (!off.painted) assert.deepEqual(on, off); else { changed++; assert.equal(on.painted, false); assert.equal(on.style, off.style === 'smoothDark' ? 'brickDark' : 'brick', 'the twin: same openings'); }
   }
   assert.ok(changed > 10, `${changed}`);
 });

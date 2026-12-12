@@ -63,4 +63,6 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'balcony-slabs-nnw', center: [4.850706443944287, 52.37732577368221], zoom: 20.638557193751826, bearing: 342, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-kwakers-2a163e97', center: [4.869142091348822, 52.36826091752205], zoom: 20.638841669005483, bearing: 167, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-reade-4c7e50dc', center: [4.86684250887007, 52.36033032658599], zoom: 20.639100849381858, bearing: 160, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-vantijen-pool-082691', center: [4.796053101852212, 52.37905655822883], zoom: 20.63848891161059, bearing: 187, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-own-render-148253', center: [4.840750121980909, 52.38312563082388], zoom: 20.638355926340324, bearing: 176, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

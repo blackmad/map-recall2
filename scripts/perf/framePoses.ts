@@ -96,6 +96,10 @@ export const DEPTH_POSE_DEFS = [
   // scattered windows). The riders stand at the city panorama's camera, facing the front.
   { name: 'wall-kwakers-2a163e97', at: [4.869074, 52.368441] as LngLat, headingDeg: 167 },
   { name: 'wall-reade-4c7e50dc', at: [4.866739, 52.360504] as LngLat, headingDeg: 160 },
+  // Lane E: the largest painted-majority post-war pool (Van Tijenbuurt FB05, 1957 brick row, pand 0363100012082691), and a
+  // measured render front that keeps its finish (pand 0363100012148253, 1951).
+  { name: 'wall-vantijen-pool-082691', at: [4.79609, 52.37924] as LngLat, headingDeg: 187 },
+  { name: 'wall-own-render-148253', at: [4.840729, 52.38331] as LngLat, headingDeg: 176 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
