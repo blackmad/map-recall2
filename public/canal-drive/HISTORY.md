@@ -28,7 +28,8 @@
     | `check:landmark-abutters` | 78.5 | 4.7 (15 models computed) | 3.4 | 75.7 |
     | `check:osm-under-models` | 43.1 | 4.7 (28 models computed) | 3.8 | 14.2 |
 
-  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report. The same held against main's scripts on round 46's data, including a fresh run in verify mode.
+  - **On round 47's data** (844 landmarks, 14,895 models), which landed next: `check:landmark-abutters` 76.0 s with main's script, 2.3 s here; `check:osm-under-models` 45.2 s and 3.3 s. Each computed 3 models. The memory carried over the merge, because the round touched none of the code the keys name.
+  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report. The same held against main's scripts on round 46's data and again on round 47's, including a fresh run in verify mode each time.
   - **Probes on the real city.** Each was run from memory, then fresh in verify mode, which agreed on every model each time. With one to three landmarks changed an audit took 5–7 CPU seconds.
     - A suppressed id dropped from van-gogh-museum, stedelijk-museum's footprint moved 1.4 m, westerkerk's footprints file rewritten: each audit computed 3 models and remembered the rest. Under-models reported the uncovered building (97 % inside).
     - A pending abutter folded into oude-kerk: 1 model computed. The candidate left the abutter list (1,881 to 1,879), and under-models reported a building that now lies inside the grown footprint.
@@ -38,13 +39,16 @@
     - TypeScript, loaded for the code key, asks for its own file under a case-swapped path (`/uSERS/…/NODE_MODULES/…`); `locate` now knows a package path in any letter case.
     - `prune` read file times inside `derived.ts`, and a unit that loads such code is never cached. It moved to `scripts/gate/derivedPrune.ts`, which only the runner loads; a test keeps both patterns out of the modules the audits load.
 - **Full gate on the lane merged with round 46.** 1,044 passed, 0 failed, cold, in 14.2 minutes on a quiet machine (load 6 rising to 30 under the gate itself; the same cold run took 57–76 minutes at load 60–100 on 12-11). The run also warmed the shared cache for this tree: `--plan` afterwards has 43 of 1,016 units to run, about 2 minutes.
+  - **And merged with round 47** (`6137e72717`): 1,061 passed, 0 failed in 9.8 minutes. 720 of 1,033 units were unchanged since the run above; 268 ran and are remembered, 40 cannot be cached.
+  - `scripts/gate/results.ts` is part of every unit's result id and this lane edits it, so results stored by main's gates do not serve this tree. These two runs stored them for the tree main gets if the lane lands on `6137e72717`.
 - **Not done: `audit:landmark-filler`.** Half its time decodes 1,384 models into 9.8 M occupied cells; the other half scans 350,902 tile features against all of them. Remembering per-model occupancy means storing those cells per code version for about 2×. It stays on the board.
 - **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
   - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.
   - A test file must now be run by a gate step or be named in `scripts/check-canal/unrun-tests.txt`. A line there whose test is now run, or gone, fails too, so the list only shrinks. The check runs inside `test:check-canal` in about 2 s.
   - Round 46 landed while this lane was open and brought 13 more test files that no step runs, which is the case in point. They are listed too (272 in all), and all 13 pass.
+  - Round 47 landed next, and the check reported both directions on the merge: 9 listed tests were now run by gate steps (pruned; two of the red ones among them, `contemporaryFamily` and `contemporaryFamilyOn`), and 2 new files were run by no step (`centrumLook/centrumLook.test.ts`, `wallShadeGrid.test.ts`; both pass; listed). 265 in all: 233 pass, 20 red, 12 not tried.
   - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
-- **Closed from the entry below.** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
+- **Closed from the 2026-12-11 entry, "Lint, the gate and the machine stop repeating work".** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
 
 ## Round 47 (2026-12-12): street fixes on by default, three monument ensembles, far landmark LOD, Centrum look parked
 
