@@ -198,8 +198,10 @@ export function windowsOn(startM: number, lenM: number, bayM: number, row: Openi
 
 /**
  * The facets of one wall run (consecutive edges, `bayM` the run's bay width) that are part of a curve and keep the
- * run's grid: runs of at least CURVE_MIN_FACETS consecutive facets narrower than windowlessFacet's limit, each joint
- * turning at least CURVE_MIN_TURN_DEG the same way. Whole windows only: where a curve meets a facet that still draws
+ * run's grid: runs of at least CURVE_MIN_FACETS consecutive facets narrower than windowlessFacet's limit whose joints turn
+ * the same way, at least CURVE_MIN_FACETS - 1 of them by CURVE_MIN_TURN_DEG or more; a joint under that is collinear and
+ * carries the run on (Oranje Nassaulaan 0363100012105701 edges 4-9, 0363100012140385 edges 3-7: a collinear vertex
+ * ended the curve and the end trim ate the rest). Whole windows only: where a curve meets a facet that still draws
  * plain (an isolated narrow facet beside it) and a window would cross that joint, the end facet goes back to plain, and
  * so on inward; a curve left shorter than CURVE_MIN_FACETS keeps none.
  */
@@ -219,8 +221,11 @@ export function curvedFacets(edges: readonly { x0: number; y0: number; x1: numbe
   let i = 0;
   while (i < edges.length) {
     if (!narrow(i)) { i++; continue; }
-    let j = i, sign = 0;
-    while (j + 1 < edges.length && narrow(j + 1)) { const t = turn(j); if (!t || (sign && t !== sign)) break; sign = t; j++; }
+    // A collinear joint (under CURVE_MIN_TURN_DEG) is a vertex on a flat stretch: the run goes on across it. The curve
+    // needs CURVE_MIN_FACETS - 1 joints that turn, all the same way; a straight wall split by vertices has none.
+    let j = i, sign = 0, turning = 0;
+    while (j + 1 < edges.length && narrow(j + 1)) { const t = turn(j); if (t && sign && t !== sign) break; if (t) { sign = t; turning++; } j++; }
+    if (turning < CURVE_MIN_FACETS - 1) { i = j + 1; continue; }
     let a = i, b = j;
     for (let changed = true; changed && b - a + 1 >= CURVE_MIN_FACETS;) {
       changed = false;

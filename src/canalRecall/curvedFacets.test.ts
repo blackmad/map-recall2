@@ -46,6 +46,26 @@ test('an isolated jog, two narrow facets, a zig-zag and a straight split keep wi
   assert.equal(curvedFacets(chain([[0, 0], [9, 0], [10.2, 0], [11.4, 0], [12.6, 0], [21, 0]]), 3, row).size, 0);
 });
 
+test('a collinear joint (under 0.5 deg) inside a curve continues the run instead of ending it', () => {
+  // Six 1.2 m facets after a straight lead; the third joint does not turn (a vertex on a flat stretch of the curve).
+  const pts: Array<[number, number]> = [[0, 0], [9, 0]];
+  let a = 0, x = 9, y = 0;
+  for (const deg of [8, 8, 0, 8, 8, 8]) { a += deg * Math.PI / 180; x += Math.cos(a) * 1.2; y += Math.sin(a) * 1.2; pts.push([x, y]); }
+  pts.push([x + Math.cos(a) * 9, y + Math.sin(a) * 9]);
+  const edges = chain(pts), bay = 3;
+  const set = curvedFacets(edges, bay, row);
+  assert.deepEqual([...set].sort((p, q) => p - q), [1, 2, 3, 4, 5, 6], 'the whole curve, across the collinear joint');
+  // Two facets, a collinear joint, two facets: neither half is a curve alone (it was blank before); joined, one run of
+  // four with two turning joints.
+  const short = chain([[0, 0], [9, 0], [10.19, 0.17], [11.36, 0.5], [12.53, 0.83], [13.68, 1.33], [22, 4.9]]);
+  assert.ok(curvedFacets(short, bay, row).size >= 3, 'a collinear joint between two short arcs joins them');
+});
+
+test('a straight wall split by vertices with no real turn, and one with a single small turn, stay plain', () => {
+  assert.equal(curvedFacets(chain([[0, 0], [9, 0], [10.2, 0], [11.4, 0.001], [12.6, 0], [13.8, 0], [22, 0]]), 3, row).size, 0);
+  assert.equal(curvedFacets(chain([[0, 0], [9, 0], [10.2, 0], [11.4, 0], [12.6, 0.05], [13.8, 0.1], [22, 0.15]]), 3, row).size, 0);
+});
+
 test('whole windows: a curve end next to a facet that stays plain gives the end facet back while a window crosses the joint', () => {
   // three curve facets, then a facet turning the other way (stays plain); the joint at 12.6 m crosses a window of the 3 m grid
   const edges = chain([[0, 0], [9, 0], [10.2, 0.1], [11.4, 0.3], [12.55, 0.6], [13.0, 0.4], [21, 0.4]]);
