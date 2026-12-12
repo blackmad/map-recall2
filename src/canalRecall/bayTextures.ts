@@ -777,7 +777,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
     }
     else layoutWindows(p, v, w, 70, 150);
-    if (v.archetype === 'school') { p.fill('ink', '#c9c1ae'); ctx.fillRect(0, h - 70, w, 8); }
+    // No pale stone course 0.7 m up the school ground storey: 1 front in 18 panoramas showed one (feedback 4bc14dee, lane F).
     if (v.archetype === 'c19') { p.fill('ink', p.stone); ctx.fillRect(0, 0, w, 12); }
   } else {
     const [y, wh] = v.kind === 'upperTall' ? [26, 250] : v.kind === 'attic' ? [96, 118] : [62, 188];

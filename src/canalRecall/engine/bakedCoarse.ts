@@ -194,7 +194,9 @@ export function rangeMap(ranges: readonly BakedRange[]): Map<string, { start: nu
  */
 export function liftRanges(positions: Float32Array | Int16Array, ranges: ReadonlyMap<string, { start: number; count: number }>, pending: string[], applied: Map<string, number>, base: (id: string) => number | null | undefined, deadline = Infinity, now: () => number = () => performance.now(), unit = 1, foot: HeightFn | null = null,
   /** The clock is read when `k & checkMask` is checkMask (31: every 32 buildings; LIFT_CHECK_MASK with `?loadSlice` bases). */
-  checkMask = 31): { lifted: number; done: number; min: number; max: number } {
+  checkMask = 31,
+  /** The cell's uv pairs: a draped foot's v follows it (placement.ts drapeRange, lane F); null keeps every v. */
+  uvs: Float32Array | null = null): { lifted: number; done: number; min: number; max: number } {
   // Waiting ids (base not known yet) are compacted to the front in place: `w` is the write cursor. No array per call
   // (it was `splice(0, k, ...waiting)`, the third-largest source of ride garbage; lane LS 2026-11-13).
   let lifted = 0, k = 0, w = 0, min = 0, max = 0;
@@ -208,7 +210,7 @@ export function liftRanges(positions: Float32Array | Int16Array, ranges: Readonl
     if (!range || !delta) continue;
     // Lane F4: the wall feet drape to the relief (`foot`, the own ground's local metres: a lifted cell is in absolute
     // metres from ORIGIN); without it every vertex moves by the change, as before.
-    drapeRange(positions, range.start, range.count, prev, z, foot, unit);
+    drapeRange(positions, range.start, range.count, prev, z, foot, unit, [0, 0], uvs);
     lifted++; min = Math.min(min, z); max = Math.max(max, z);
   }
   const done = k;
@@ -279,7 +281,7 @@ export type BakedAttrBytes = { vertices: number; position: number; uv: number; l
 
 type Resident = BakedEntry & { /** F1: the cell's own record material (drawn once its fade ends); absent: the host's chunk material. */ own?: any; triangles: number; bytes: number; gzBytes: number; attrs: BakedAttrBytes; fade?: { start: number; clone: any; source: any }; drawn: boolean;
   /** Street-level lift: the CPU positions kept while buildings wait for their base. */
-  lift?: { positions: Float32Array | Int16Array; unit: number; pending: string[]; applied: Map<string, number>;
+  lift?: { positions: Float32Array | Int16Array; unit: number; pending: string[]; applied: Map<string, number>; /** Kept uv pairs (absent: a record cell). */ uvs?: Float32Array;
     /** The `baseToken` at which a full pass found no pending base known: skipped until the token or the ground changes. */
     stalled?: unknown;
     /** `?basesIdleSkip`: the ground stamp every applied base is good at, the buildings' boxes, the restart scan. */
@@ -574,7 +576,9 @@ export class BakedCoarse {
       g.setAttribute('wallKind', release(new THREE.BufferAttribute(record.wallKinds, 1, false)));
     } else {
       const d = data as BakedCellData;
-      g.setAttribute('uv', release(new THREE.BufferAttribute(d.uvs, 2)));
+      // A kept cell keeps its uv with its positions (lane F): the draped feet's v follows them (8 bytes a vertex).
+      const uv = new THREE.BufferAttribute(d.uvs, 2);
+      g.setAttribute('uv', keepPositions ? uv : release(uv));
       g.setAttribute('layer', release(new THREE.BufferAttribute(d.layers, 1, false)));
       g.setAttribute('tint', release(new THREE.BufferAttribute(d.tints, 4, true)));
       // RGB under the R4-I layout: the vec4 attribute's w defaults to 1.0, which is every SHEL accent's alpha (255).
@@ -614,7 +618,7 @@ export class BakedCoarse {
       // A cell widened from the decimetre grid is drawn and lifted now, and fetched again exact (reliftNear).
       lifted: keepPositions, liftable: keepPositions && (data.positionUnit ?? 1) === 1,
       ...(clone ? { fade: { start: this.now(), clone, source: material } } : {}),
-      ...(keepPositions ? { lift: { positions, unit, pending: [...ranges.keys()], applied: new Map<string, number>(), ...(this.idleSkip && this.host.baseChanged ? { stamp: this.host.baseStamp?.() ?? undefined } : {}) } } : {}),
+      ...(keepPositions ? { lift: { positions, unit, pending: [...ranges.keys()], applied: new Map<string, number>(), ...(record ? {} : { uvs: (data as BakedCellData).uvs }), ...(this.idleSkip && this.host.baseChanged ? { stamp: this.host.baseStamp?.() ?? undefined } : {}) } } : {}),
       ...(runs ? { skip: { runs, starts: Uint32Array.from(data.ranges, x => x.start), version: -1 } } : {}) };
     if (r.skip) mesh.onBeforeRender = () => this.syncSkip(r);
     if (old) this.drop(data.key, true, !!own);
@@ -714,9 +718,9 @@ export class BakedCoarse {
       if (token !== undefined && lift.stalled === token) { remaining = true; this.liftCount.stalledSkips++; continue; }
       if (this.now() > deadline) { remaining = true; continue; }
       const before = lift.pending.length;
-      const out = liftRanges(lift.positions, r.ranges, lift.pending, lift.applied, id => this.host.groundBase(id), deadline, this.now, lift.unit, this.host.groundFoot?.() ?? null, this.liftCheckMask);
+      const out = liftRanges(lift.positions, r.ranges, lift.pending, lift.applied, id => this.host.groundBase(id), deadline, this.now, lift.unit, this.host.groundFoot?.() ?? null, this.liftCheckMask, lift.uvs ?? null);
       this.liftCount.scanned += out.done;
-      if (out.lifted) { attribute.needsUpdate = true; lifted += out.lifted; }
+      if (out.lifted) { attribute.needsUpdate = true; lifted += out.lifted; if (lift.uvs) { const uv = r.mesh.geometry.getAttribute('uv'); if (uv) uv.needsUpdate = true; } }
       if (lift.pending.length) remaining = true;
       if (token !== undefined && out.done === before && lift.pending.length === before) lift.stalled = token;
     }
@@ -784,6 +788,8 @@ export class BakedCoarse {
     delete r.lift;
     if (attribute.array) attribute.onUpload(function (this: any) { this.array = null; });
     attribute.needsUpdate = true;
+    const uv = r.mesh?.geometry?.getAttribute('uv');
+    if (uv?.array) { uv.onUpload(function (this: any) { this.array = null; }); uv.needsUpdate = true; }
   }
 
   /** Per frame: a paced install (`?arrivalPace`), then the dissolves. */
@@ -855,7 +861,7 @@ export class BakedCoarse {
 
   stats(): { enabled: boolean; wanted: number; cells: number; /** F1: cells drawn from records. */ records: number; drawn: number; fading: number; fadeIns: number; covered: number; triangles: number; gpuMB: number; fetchedMB: number; uploadedMB: number; pending: number; failed: number; liftPending: number; cpuMB: number; released: number; releases: number } {
     let triangles = 0, bytes = 0, drawn = 0, liftPending = 0, cpu = 0, fading = 0;
-    for (const r of this.residents.values()) { triangles += r.triangles; bytes += r.bytes; if (r.drawn) drawn++; if (r.fade) fading++; if (r.lift) { liftPending += r.lift.pending.length; cpu += r.lift.positions.byteLength; } }
+    for (const r of this.residents.values()) { triangles += r.triangles; bytes += r.bytes; if (r.drawn) drawn++; if (r.fade) fading++; if (r.lift) { liftPending += r.lift.pending.length; cpu += r.lift.positions.byteLength + (r.lift.uvs?.byteLength ?? 0); } }
     return { enabled: this.enabled, wanted: this.wanted.size, cells: this.residents.size, records: [...this.residents.values()].filter(r => r.own).length, drawn, fading, fadeIns: this.fadeIns, covered: this.covered.size, triangles, gpuMB: +(bytes / 1048576).toFixed(1), fetchedMB: +(this.fetchedBytes / 1048576).toFixed(2), uploadedMB: +(this.uploads / 1048576).toFixed(1), pending: this.inflight.size + this.queue.length + this.ready.length, failed: this.failed.size, liftPending, cpuMB: +(cpu / 1048576).toFixed(1), released: this.released.size, releases: this.releases };
   }
 

@@ -746,7 +746,11 @@ if (cityFade < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.5698
 
 /** Cell × tint × accent, the same arithmetic as the facade shader of 2026-10-02. */
 const FRAGMENT_CELL = /* glsl */ `
+#ifdef CITY_SLOT
 vec2 cityUv = vSlot.y > 0.5 ? clamp(vFacUv, 0.0, 1.0) : vFacUv;
+#else
+vec2 cityUv = cellFootUv(vFacUv, vLayer);
+#endif
 vec3 cityP = vec3(cityUv, vLayer);
 vec3 cityC; vec2 cityM;
 float shopRoomEmissive = 0.0;

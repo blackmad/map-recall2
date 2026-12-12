@@ -233,7 +233,7 @@ void main() {
   // Screen-door coverage keeps depth writes correct while the city emerges from the overview.
   if (cityFade < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= cityFade) discard;
   if (HL_PAINT(vHighlight)) { fragColor = vec4(vec3(1.0, 0.824, 0.122) * vShade, 1.0); return; }
-  vec3 p = vec3(vUv, vLayer);
+  vec3 p = vec3(cellFootUv(vUv, vLayer), vLayer);
   vec3 c; vec2 m;
   cellTierSample(p, vDist, c, m);
   c = roofTierColour(c, vUv, vLayer, vDist);
@@ -476,6 +476,8 @@ export function lookTexturesOf(THREE: any, atlas: LookAtlasArrays, maxAnisotropy
  * and with it the full colour and mask arrays (~18 MB on a phone), alive.
  */
 function releaseTextureData(texture: { image: { data: unknown } }): void { texture.image.data = null; }
+/** A chunk mesh's uv pairs while their CPU copy is kept (a pending ground lift), else null. */
+const liftUvs = (mesh: any): Float32Array | null => (mesh?.geometry?.getAttribute('uv')?.array as Float32Array | undefined) ?? null;
 
 /** Own ground: a feature's base height (metres), undefined while its relief is not resident, null where there is none. */
 export type GroundBaseFn = (feature: Feature) => number | null | undefined;
@@ -2245,7 +2247,7 @@ export class ThreeBuildings {
     for (const entry of this.chunks.values()) {
       const lift = entry.lift, attribute = entry.mesh?.geometry?.getAttribute('position');
       if (!lift || !lift.pending.size || !attribute?.array) continue;
-      const n = this.applyGroundLift(attribute.array as Float32Array, entry.ranges, lift);
+      const n = this.applyGroundLift(attribute.array as Float32Array, entry.ranges, lift, Infinity, liftUvs(entry.mesh));
       if (!n) continue;
       lifted += n;
       this.settleGroundLift(entry, attribute, lift);
@@ -2257,6 +2259,9 @@ export class ThreeBuildings {
   /** A chunk's positions changed: upload, re-measure, grow its tiles; free the CPU copy once nothing is pending. */
   private settleGroundLift(entry: { mesh: any }, attribute: any, lift: GroundLift): void {
     attribute.needsUpdate = true;
+    // The draped feet's v moved with them (lane F): upload the uv too, and let its copy go with the positions'.
+    const uv = entry.mesh?.geometry?.getAttribute('uv');
+    if (uv?.array) { uv.needsUpdate = true; if (!lift.pending.size && !KEEP_VERTS) uv.onUpload(function (this: any) { this.array = null; }); }
     computeBoundingSphereFast(this.THREE, entry.mesh.geometry, this.fastBounds);
     // Tiles were measured at install: grow them by the largest lift since (a few metres; conservative, never short).
     const range = this.liftRange(lift.applied);
@@ -2288,7 +2293,7 @@ export class ThreeBuildings {
       if (!state) { state = { todo: [...lift.pending], lifted: 0 }; this.baseSliceState.set(key, state); }
       // applyGroundLift walks `todo` in slices and drops it when the list is done.
       const walk: GroundLift & { todo?: string[] } = { applied: lift.applied, pending: lift.pending, features: lift.features, todo: state.todo };
-      const n = state.todo.length ? this.applyGroundLift(attribute.array as Float32Array, entry.ranges, walk, deadline) : 0;
+      const n = state.todo.length ? this.applyGroundLift(attribute.array as Float32Array, entry.ranges, walk, deadline, liftUvs(entry.mesh)) : 0;
       state.lifted += n; lifted += n;
       if (walk.todo) return false;
       this.baseSliceState.delete(key);
@@ -2321,7 +2326,8 @@ export class ThreeBuildings {
     return { chunks, lifted, pending, minBase: Number.isFinite(minBase) ? +minBase.toFixed(2) : null, maxBase: Number.isFinite(maxBase) ? +maxBase.toFixed(2) : null, keptMB: +(keptBytes / 1048576).toFixed(1) };
   }
 
-  private applyGroundLift(positions: Float32Array, ranges: Map<string, { start: number; count: number }>, lift: GroundLift & { todo?: string[] }, deadline = Infinity): number {
+  /** `uvs`: the chunk's uv pairs, so a draped wall foot's v follows it (placement.ts drapeRange, lane F). */
+  private applyGroundLift(positions: Float32Array, ranges: Map<string, { start: number; count: number }>, lift: GroundLift & { todo?: string[] }, deadline = Infinity, uvs: Float32Array | null = null): number {
     let n = 0;
     // A staged lift walks its own list in slices; buildings whose relief is not resident stay pending.
     const ids = lift.todo ?? [...lift.pending];
@@ -2336,7 +2342,7 @@ export class ThreeBuildings {
       const z = base ?? 0, delta = z - (lift.applied.get(id) ?? 0), range = ranges.get(id);
       if (!range || !delta) continue;
       // Lane F4: wall feet drape to the relief (placement.ts drapeRange); with no foot every vertex moves by `delta`.
-      drapeRange(positions, range.start, range.count, lift.applied.get(id) ?? 0, z, this.groundFoot);
+      drapeRange(positions, range.start, range.count, lift.applied.get(id) ?? 0, z, this.groundFoot, 1, [0, 0], uvs);
       lift.applied.set(id, z);
       n++;
     }
@@ -2376,7 +2382,7 @@ export class ThreeBuildings {
       }
       const lift = job.lift as (GroundLift & { todo?: string[] }) | undefined;
       if (lift?.todo?.length) {
-        hitchBegin(); this.applyGroundLift(job.chunk.positions, job.ranges!, lift, deadline); hitchEnd('chunk-stage', 0, job.key);
+        hitchBegin(); this.applyGroundLift(job.chunk.positions, job.ranges!, lift, deadline, job.chunk.uvs ?? null); hitchEnd('chunk-stage', 0, job.key);
         if (lift.todo?.length) break; // out of budget: carry on next frame
       }
       // Installs per frame within the local + shared cross-layer GPU upload budget.
@@ -2423,7 +2429,7 @@ export class ThreeBuildings {
       for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); } }
       lift = { applied: new Map(), pending: new Set(chunk.ranges.map(r => r.id)), features };
       const ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
-      this.applyGroundLift(chunk.positions, ranges, lift);
+      this.applyGroundLift(chunk.positions, ranges, lift, Infinity, chunk.uvs ?? null);
     }
     const positionAttribute = new THREE.BufferAttribute(chunk.positions, 3);
     geometry.setAttribute('position', lift?.pending.size ? positionAttribute : release(positionAttribute));
@@ -2436,7 +2442,9 @@ export class ThreeBuildings {
       geometry.setAttribute('rec', release(new THREE.BufferAttribute(record.recs, 1, false)));
       geometry.setAttribute('wallKind', release(new THREE.BufferAttribute(record.wallKinds, 1, false)));
     } else {
-      geometry.setAttribute('uv', release(new THREE.BufferAttribute(chunk.uvs, 2)));
+      // A building still waiting for its relief keeps its uv copy with its positions: its feet's v follows the drape.
+      const uvAttribute = new THREE.BufferAttribute(chunk.uvs, 2);
+      geometry.setAttribute('uv', lift?.pending.size ? uvAttribute : release(uvAttribute));
       geometry.setAttribute('layer', release(new THREE.BufferAttribute(chunk.layers, 1, false)));
       geometry.setAttribute('tint', release(new THREE.BufferAttribute(chunk.tints, 4, true)));
       geometry.setAttribute('accent', release(new THREE.BufferAttribute(chunk.accents, 4, true)));

@@ -31,6 +31,18 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
+import { CROWN_STYLES, bandCapM, eavesBandM, extendTopQuads, headBandM } from './eavesClearance.js';
+/** A plain piece's foot at most this high takes the whole-repeat v lift (the drape's foot tolerance, 2 mm). */
+const PLAIN_FOOT_Z_M = 0.002;
+/** Whole v repeats added to a plain piece at the foot: more than the deepest drape (3.1 m of 3 m repeats) takes off. */
+const PLAIN_FOOT_V_LIFT = 2;
+const liftPlainV = (q: { v0?: number; v1: number; v1Left?: number; v1Right?: number }) => {
+  q.v0 = (q.v0 ?? 0) + PLAIN_FOOT_V_LIFT; q.v1 += PLAIN_FOOT_V_LIFT;
+  if (q.v1Left !== undefined) q.v1Left += PLAIN_FOOT_V_LIFT;
+  if (q.v1Right !== undefined) q.v1Right += PLAIN_FOOT_V_LIFT;
+};
+/** The eaves band never squeezes a storey under this, metres (then the grid stays as it was). */
+const EAVES_MIN_STOREY_M = 2.5;
 import { boxPlacementFor, groundOpeningRect } from './houseLine/boxCells.js';
 import { cellOnBox, groundSpans } from './houseLine/boxPlacement.js';
 import { runTakesSteps, runTakesTrace } from './houseLine/rowFront.js';
@@ -80,7 +92,7 @@ import { measuredRoofFurniture } from './roofs/roofFurniture.js';
 import { BOX_H_M, BOX_HEX, BOX_L_M, BOX_W_M, FLAT_SURFACE_BUDGET, LIP_H_M, parapetLipTris, roofBoxTris, stairCorePoint } from './roofs/flatRoofSurface.js';
 import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
-import { bentFrontFacet, facetSpan, facetU, mergeSteppedRuns, steppedFrontsOn, type FacetSpan } from './bentFrontFacets.js';
+import { bentFrontFacet, facetSpan, facetU, mergeSteppedRuns, steppedFrontsOn, windowlessFacet, type FacetSpan } from './bentFrontFacets.js';
 /** Door walls this much further from the street than the nearest still count as on the nearest road (stoop wall choice). */
 const STOOP_ROAD_SLACK_M = 4;
 
@@ -358,6 +370,8 @@ export type LayoutProbeRun = { storeys: number; groundM: number; storeyM: number
 export const blockAccentProbe: { sink?: (id: string, runM: number, street: boolean) => void } = {};
 export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs: ReadonlyArray<{ lenM: number; street: boolean; /** The run's longest wall: its middle [lng, lat] and outward bearing (deg). */ mid: [number, number]; bearing: number; /** The run's walls in local metres (diagnostics). */ segs?: ReadonlyArray<readonly [number, number, number, number]> }>, anchors: number, /** The anchors in the same local metres. */ points?: ReadonlyArray<readonly [number, number]>) => void } = {};
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
+/** Census hook (lane F): each wall facet that draws plain wall because it cannot hold a window (windowlessFacet). */
+export const windowlessProbe: { sink?: (id: string, lenM: number, street: boolean) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
 
 function hash01(text: string): number {
@@ -1137,6 +1151,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const shopKeep = b.shopRun ? shopRunsFor(runList.map(run => ({ segs: run.map(({ e }) => [e.x0, e.y0, e.x1, e.y1] as const), street: run.some(({ e }) => doorAllowed.has(e)) })),
       b.shopRun.anchors.map(([lng, lat]) => [(lng - origin.lng) * kxLocal, (lat - origin.lat) * M_PER_DEG_LAT] as const)) : null;
     if (shopKeep && shopRunProbe.sink && mode === 'walls') shopRunProbe.sink(b.id, shopKeep, runList.map(run => { const e = run.reduce((l, r) => r.e.len > l.len ? r.e : l, run[0].e); return { lenM: run.reduce((sum, { e }) => sum + e.len, 0), street: run.some(({ e }) => doorAllowed.has(e)), mid: [origin.lng + (e.x0 + e.x1) / 2 / kxLocal, origin.lat + (e.y0 + e.y1) / 2 / M_PER_DEG_LAT] as [number, number], bearing: (Math.atan2(e.nx, e.ny) * 180 / Math.PI + 360) % 360, segs: run.map(({ e }) => [e.x0, e.y0, e.x1, e.y1] as const) }; }), b.shopRun!.anchors.length, b.shopRun!.anchors.map(([lng, lat]) => [(lng - origin.lng) * kxLocal, (lat - origin.lat) * M_PER_DEG_LAT] as const));
+    // The planned roof, once (drawn below): its eaves in front of a street run set that run's band (eavesClearance.ts).
+    const plannedRoof = !b.surveyedEnvelope && b.roof ? roofTrianglesForOutline(b.polygons[0]?.[0] ?? [], origin, b.roof.plan, b.heightM, b.roof.dims, kxLocal, !b.roof.lowPoly && (b.roof.plan.kind === 'gable' || b.roof.plan.streetRidge || b.roof.plan.rowDormers) ? crownFacing(bi) : undefined) : null;
+    // How far the roof's eaves hang below the wall top in front of any of its walls (eavesClearance.ts).
+    const roofEavesM = plannedRoof?.length ? eavesBandM(plannedRoof, runList.flatMap(r => r.map(({ e }) => e)), b.heightM) : 0;
     for (const run of runList) {
       const first = run[0].e;
       const sourceSegments=run.flatMap(({e})=>sourceEdgeFor(fallbackBuilding,e)?.segments??[]);
@@ -1213,7 +1231,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       const paintTint = b === fallbackBuilding ? groundPaint : b.groundHex && b.layers ? parseHex(b.groundHex) : null;
       // A parapet band (large tier) only where the wall is tall enough to keep a storey under it.
-      const parapet = (b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0) + eavesBand, facadeTop = top - parapet;
+      let parapet = (b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0) + eavesBand, facadeTop = top - parapet;
       if (recordMode) {
         // F1: one quad per wall plane, base to top, u in metres along the run (bays carry on round a kink), v from the base.
         const runLen = run.reduce((sum, r) => sum + r.e.len, 0), street = run.some(({ e }) => doorAllowed.has(e));
@@ -1249,7 +1267,18 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         }
         continue;
       }
+      // The eaves/crown band this run's storeys were lowered by (0: not lowered).
+      let lowered = 0;
       const layout = b.bare ? null : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
+      // The roof's eaves and the crown extras hang in front of the wall's top: the same storeys go under them, the plain
+      // band fills the rest (eavesClearance.ts). One band per building; a recipe, a stated plan and a row keep their grid.
+      if (layout && layout.storeys > 0 && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
+        const upperM = layout.storeyM * layout.storeys;
+        // The band rides on the top storey's own uv (extendTopQuads, no triangle), so it stays under that cell's sills.
+        const bandSill = (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill;
+        const band = Math.min(headBandM(roofEavesM, CROWN_STYLES.has(b.style), b.openings?.upper?.head ?? 0.842, upperM, layout.storeys), bandSill === undefined ? Infinity : bandCapM(bandSill, upperM, layout.storeys));
+        if (band && (upperM - band) / layout.storeys >= EAVES_MIN_STOREY_M) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; lowered = band; }
+      }
       if (layoutProbe.sink && layout) layoutProbe.sink(b.id, { storeys: layout.storeys, groundM: layout.groundM, storeyM: layout.storeyM, bays: units ? layout.bays : layout.bays * (b.openings?.upper?.axes.length ?? 1), street: run.some(({ e }) => doorAllowed.has(e)), lengthM: layout.lengthM, base, style: b.style, axes: b.openings?.upper?.axes.length ?? 1, recipe: !!b.recipe, fit: specBays ? (b.specRecipe?.bays || b.specRecipe?.storeys ? 'spec' : 'prior') : null, exposedM: facadeTop - base });
       if(layout&&b.recipe?.facadeAssembly==='stacked-open-balcony'&&base<.5){
         const center=(layout.bays-1)/2;
@@ -1428,8 +1457,15 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           }
         } else if (upperFacet === 'plain' && layout.storeys > 0) quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer!, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
         else if (upperFacet && upperFacet !== 'plain' && layout.storeys > 0) quads.push({ kind: 'upper', e, u0: facetU(upperFacet, s, layout.lengthM), u1: facetU(upperFacet, s + e.len, layout.lengthM), v1: layout.storeys, layer: b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant), accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
+        // A facet narrower than one window and its piers that takes in part of one draws plain wall, not a squeezed or
+        // folded window (bentFrontFacets.ts windowlessFacet, pose c19-lennep-note).
+        else if (!compound&&!regular&&!terrace&&layout.storeys > 0&&!units&&!edgeGrid&&!b.recipe&&!b.designSlice&&!b.plainWalls&&b.plainLayer !== undefined&&windowlessFacet(s, e.len, bw, b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))) { windowlessProbe.sink?.(b.id, e.len, doorAllowed.has(e)); quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 }); }
         else if (!compound&&!regular&&!terrace&&layout.storeys > 0) quads.push({ kind: 'upper', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: layout.storeys, layer: b.plainWalls && b.plainLayer !== undefined ? b.plainLayer : b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant), accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
-        if (parapet && b.plainLayer !== undefined) quads.push({ kind: 'parapet', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: parapet / layout.storeyM, layer: b.plainLayer, accent, z0: facadeTop, z1: top, tint, along0: 0, along1: 1 });
+        // A lowered run's band: the top pieces carry on up to the wall top in their own uv where they can (no triangle);
+        // else, and for a stated parapet, the plain band quad (eavesClearance.ts extendTopQuads).
+        const bandUv = lowered > 0 && b.plainLayer !== undefined && extendTopQuads(quads, q0, facadeTop, facadeTop + lowered, b.plainLayer, (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill ?? null);
+        const bandZ0 = bandUv ? facadeTop + lowered : facadeTop;
+        if (parapet && b.plainLayer !== undefined && top - bandZ0 > 1e-6) quads.push({ kind: 'parapet', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: (top - bandZ0) / layout.storeyM, layer: b.plainLayer, accent, z0: bandZ0, z1: top, tint, along0: 0, along1: 1 });
         if (steps && b.plainLayer !== undefined) {
           // Each front's wall stops at its own top; above a lower front, a wall set STEP_NOTCH_M back up to the run's
           // top (the taller neighbour's flank closes each side), and its crown stands on its own top.
@@ -1493,7 +1529,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if(b.surveyedEnvelope){
       roof.push(...b.surveyedEnvelope.roofTriangles.map(t=>{const r={...t,uv:t.p.map(p=>[p[0]/5,p[1]/5])as RoofTri['uv'],part:'trim' as const,hex:'#4a525d'};surveyedRoofTris.add(r);return r;}),...b.surveyedEnvelope.closureTriangles.map(t=>({...t,uv:t.p.map(p=>[p[0]/5,p[2]/3])as RoofTri['uv'],part:'plate' as const,facadeLayer:b.plainLayer})));
     }else if (b.roof) {
-      roof = roofTrianglesForOutline(b.polygons[0]?.[0] ?? [], origin, b.roof.plan, b.heightM, b.roof.dims, kxLocal, !b.roof.lowPoly && (b.roof.plan.kind === 'gable' || b.roof.plan.streetRidge || b.roof.plan.rowDormers) ? crownFacing(bi) : undefined);
+      roof = plannedRoof!;
       if (crownFronts.length&&!b.roof.plan.repeatedTerrace&&!b.roof.lowPoly) roof = streetCrown(roof,crownFronts,b.heightM,['gable','pitched','halfHipped'].includes(b.roof.plan.kind)&&!b.roof.plan.shutters);
       if (stepCrownTris.length) roof = [...roof, ...stepCrownTris];
     }
@@ -1631,6 +1667,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (mode === 'rooms') { const kept = sign.filter(t => t.tag === 'room'); sign.length = 0; sign.push(...kept); extraTris = 0; }
     signTotal += sign.length;
     extrasTotal += extraTris;
+    // The own ground drapes the wall feet after the build and their v follows (placement.ts drapeRange); a painted cell
+    // holds its bottom row below its foot (look/cityLook.ts CITY_CELL_FLOOR), but plain brick carries on down. Its v is
+    // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
+    if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
