@@ -83,10 +83,10 @@ test('contemporary: off is today; on, an unmeasured draw takes the pool majority
   assert.ok(changed > 10, `${changed}`);
 });
 
-test('strength: ?wallSurface=2 and =4 scale the mottle; 1 and other on values are as built', async () => {
-  const { surfaceMarks, wallSurfaceStrength } = await import('./wallSurface.ts');
+test('strength: ?wallSurface=0.5 and =2 scale the mottle; 1 and other on values are as built', async () => {
+  const { surfaceField, wallSurfaceStrength } = await import('./wallSurface.ts');
   assert.equal(wallSurfaceStrength('?wallSurface=1'), 1); assert.equal(wallSurfaceStrength('?wallSurface=true'), 1);
-  assert.equal(wallSurfaceStrength('?wallSurface=4'), 4); assert.equal(wallSurfaceStrength('?wallSurface=99'), 8);
-  const a = surfaceMarks('render', 'upper', 520, 310), b = surfaceMarks('render', 'upper', 520, 310, 4);
-  assert.ok(b.length >= a.length);
+  assert.equal(wallSurfaceStrength('?wallSurface=0.5'), 0.5); assert.equal(wallSurfaceStrength('?wallSurface=99'), 8);
+  const a = surfaceField('render', 'upper', 520, 310), b = surfaceField('render', 'upper', 520, 310, 0.5);
+  for (let i = 0; i < a.length; i += 97) assert.ok(Math.abs(b[i] - a[i] / 2) < 1e-6);
 });

@@ -12,7 +12,7 @@ import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
-import { paintSurfaceMarks, surfaceMarks, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
+import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -149,9 +149,8 @@ function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archet
   if (smooth && WALL_SURFACE) {
     // Lane E (`?wallSurface=1`): faint plaster (pre-1945 painted cells) or render (modern smooth cells) mottling over the
     // white base the tint colours; no lines or joints. Off: the flat cell below, byte-identical.
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
     const part: CellPart = kind === 'plain' ? 'plain' : kind === 'upper' || kind === 'upperTall' || kind === 'attic' ? 'upper' : 'ground';
-    paintSurfaceMarks(ctx, surfaceMarks(archetype === 'modern' ? 'render' : 'stucco', part, w, h, WALL_SURFACE_K));
+    paintSurface(ctx, archetype === 'modern' ? 'render' : 'stucco', part, w, h, WALL_SURFACE_K);
     return;
   }
   if (smooth || !isDrawable(brick)) {
