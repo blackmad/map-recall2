@@ -20,6 +20,7 @@ for a in "$@"; do case $a in
   --stage-dir=*) STAGE=${a#--stage-dir=} ;;
   *) echo "unknown argument $a" >&2; exit 2 ;;
 esac; done
+rm -f "$STAGE"/kr-install.log "$STAGE"/kd-install.log
 join() { local IFS=,; echo "$*"; }
 N="node --import tsx"
 
@@ -42,7 +43,9 @@ if [ $DO_RECOMPILE = 1 ]; then
   KR=$(echo "$KR" | tr , '\n' | while read -r f; do [[ " ${REFUSED[*]:-} " == *" $f "* ]] || echo "$f"; done | paste -sd, -)
   if [ -n "$KR" ]; then
     $N scripts/kit-retail/kit-retail.ts --stage="$KR" --stage-dir="$STAGE/kr" --out="$STAGE/kr-inventory.json"
-    $N scripts/kit-retail/install-variant.ts --stage-dir="$STAGE/kr" --faces="$KR"
+    # The variant gate (install-variant.ts, lane kitretail-gate-20261212): a variant whose staged compile fails the face's
+    # audit is refused (REFUSED lines); FORCE_KR=face,... installs those anyway.
+    $N scripts/kit-retail/install-variant.ts --stage-dir="$STAGE/kr" --faces="$KR" | tee "$STAGE/kr-install.log"
   fi
   echo "DONE kitRetail variant ($KR)"
 fi
@@ -57,4 +60,4 @@ $N scripts/block-face/lean/install-entries.ts --import
 $N scripts/block-face/lean/install-entries.ts --check
 echo "DONE shards"
 /usr/bin/git status --short -- public/canal-drive/models/ordinary-buildings/chunks public/canal-drive/ordinary-buildings-data scripts/block-face/faces | head -40
-echo "DONE install-returns-faces; refused: ${REFUSED[*]:-none}"
+echo "DONE install-returns-faces; refused: ${REFUSED[*]:-none}; variants refused: $(cat "$STAGE"/k[rd]-install.log 2>/dev/null | grep -o '^REFUSED [a-zA-Z]* [^:]*' | cut -d' ' -f2- | paste -sd, - || true)"
