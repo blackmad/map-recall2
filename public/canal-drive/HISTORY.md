@@ -1,5 +1,45 @@
 # Canal Recall — what is built
 
+## Round 48 (2026-12-12): windowed corner walls, Geldersekade and Kromme Waal monuments, depth round 3
+
+- **Why this round.** David's notes eb79eb08 and 57364199 ("no windows", the side wall over the Xenos on the
+  Bilderdijkstraat) asked for the block-face returns, and rows 2 and 3 of monument ensemble 7 were ready. The depth
+  session's round 3 (curved fronts on by default; the section "Depth and row colour" below) went in the same build.
+- **Windowed corner walls, on by default** (`?chunkReturns=0` off at run time, `CHUNK_RETURNS=0` byte-identical at
+  compile time). A block face's free, street-facing side wall of at least 3 m now carries the city shader's window
+  grid on its upper storeys; the ground storey stays plain. The compile change is the depth session's 9f8b324d15
+  (merged da809f5428); lane/face-returns-export re-exported the 54 faces it changes (6d5834230b, the Hudsonhof pose
+  4383133b06; merged c5fb007aa9): 86 returns, about 785 m. 33 faces passed the GLB audit; 21 failed with the
+  identical FAIL lines when compiled with `CHUNK_RETURNS=0`, so the returns add none, and were installed with
+  `--force-install`. Against the installed GLBs +10,156 triangles and +668 KB over the 54 chunks, of which the
+  returns are +1,854 triangles; the rest is kit drift since each face's last install. schuyt-8-16 and
+  nieuwendammerdijk-135-163-r1 fail to compile with or without the change and were left out. Frames (panorama |
+  off | on) for Bilderdijkstraat, Willemsparkweg and the Hudsonhof in the face-returns-export worktree,
+  `artifacts/depth/returns-sheets/`. Read, not drawn: the returns take a fixed window box and one frame colour
+  until the second export (board).
+- **Monument ensemble 7, rows 2 and 3** (rectified panoramas per front, register text per house, `houseShells`
+  roofs):
+  - **Geldersekade 3–55** (081a615e75, merged 78e1f42805): eighteen quay monuments in five stretches (9, 19,
+    31–33, 37 and 49–51 stay generic), with bell, neck and ogee gables (45 takes round 47's ogee shoulder), 17's
+    blue-grey brick, 47's white stucco, 53's two-storey white pui. Frame centred on 27–29 so the 113 m row keeps
+    16-bit positions within a centimetre. Sheets G1–G5 in the mon-geldersekade worktree.
+  - **Kromme Waal 9–38** (65a9503076, merged ef204aebc1): 27 canal houses facing the Waalseilandsgracht, 9's 1879
+    stepped gable to 21's 1901 Baanders front, the red-shuttered warehouse at 34 and the 1745 date stone on 33. The
+    figures come from the register (rm 6209); no panorama resolves them. Measured on the 2021-01-25 across-water
+    panoramas and 2025 quay panoramas. Sheets K1–K9; K8 shows 33–34.
+- **Not seen by players:**
+  - **Kit: date-stone tablets** (`src/canalRecall/landmarks/dateTablet.ts`, `canal-monument-row-kit` `dateStone`):
+    pointed, swallow-tailed or oblong stones with the figures in the 5 x 7 pixel font. **Round-topped shutter
+    leaves** (`ShutterOptions.roundTop`): leaves cut round on the free top corner. Both byte-identical when absent
+    (Herengracht 155–165 rebuilt to the same bytes).
+  - **Depth round 3 merged** (1069e51f71, merged bdf0ad2ce0): `curvedFronts` on by default (its note and section
+    are the depth session's); `flatRoofs`, `annexes`, `runDesign` and `wallSurface` stay off.
+  - **World recompiled with `--against=none`**, as in round 47: the returns and curved fronts change the world on
+    purpose.
+- **Not done this round:** the second export of the 54 faces (route (a)), the Hudsonhof return drawn as a Dirk
+  shopfront, Geldersekade rows 4 and 5, the frame-budget decision, the two failing checks outside the gate (all on
+  the board).
+
 ## Round 47 (2026-12-12): street fixes on by default, three monument ensembles, far landmark LOD, Centrum look parked
 
 - **Why this round.** Round 46 left `laneStrips`, `stopIslands` and `streetDips` built but unjudged, and three
