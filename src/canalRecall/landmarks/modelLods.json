@@ -10953,5 +10953,17 @@
    "triangles": 597,
    "cap": 600
   }
+ },
+ "bergstraat-5-11": {
+  "sourceHash": "9f5f24a0c8ebfbd9",
+  "buildVersion": 2,
+  "bytes": 26608,
+  "triangles": 772,
+  "lod2": {
+   "sourceHash": "9f5f24a0c8ebfbd9",
+   "buildVersion": 6,
+   "bytes": 8140,
+   "triangles": 177
+  }
  }
 }
