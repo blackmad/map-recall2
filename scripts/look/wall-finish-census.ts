@@ -14,7 +14,10 @@
  *    quad), `glass` (ribbon/curtain cells, mostly glass and spandrel);
  *  - family: wallFamilyOf(wallHex) (look/wallFamilies.ts), so "painted" = light paint, grey render or dark paint;
  *  - evidence (modern route): what today's draw (the finish rule forced off) rests on: own (the pand's measured wall),
- *    measured (a draw from its buurt's measured modern walls), contemporary area/pooled draws, dice.
+ *    measured (a draw from its buurt's measured modern walls), contemporary area/pooled draws, dice;
+ *  - inGame: 0 when a model hides the generic mesh in the game (modelCovered.ts: coverage model tiers, building-type
+ *    instances, block-face chunks), so the generic draw counted here is never seen. Tables count in-game pands first
+ *    and every meshed pand ("raw") second.
  */
 import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
@@ -28,15 +31,17 @@ import { contemporaryLookFor } from '../../src/canalRecall/contemporaryFamily.ts
 import { buurtProfileAt } from '../../src/canalRecall/buurtProfiles/data.ts';
 import { modernPandWall } from '../../src/canalRecall/buurtProfiles/modernPandWalls.ts';
 import { terraceSeedOf } from '../../src/canalRecall/terraceRows.ts';
+import { modelCoveredIds } from './modelCovered.ts';
 
 const argv = process.argv.slice(2);
 const opt = (k: string) => argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const ROOT = path.resolve(import.meta.dirname, '../../public/data/extracts/amsterdam/building-tiles/14');
 const tiles = opt('tiles') ? opt('tiles')!.split(',') : fs.readdirSync(ROOT).flatMap(x => fs.readdirSync(path.join(ROOT, x)).map(f => `${x}/${f.split('.')[0]}`)).sort();
 const session = new PreviewSession('photo');
+const covered = modelCoveredIds();
 
 const periodOf = (y: number | null) => y === null ? 'unknown' : y < 1900 ? 'pre1900' : y < 1945 ? '1900-44' : y < 1965 ? '1945-64' : y < 1980 ? '1965-79' : y < 2000 ? '1980-99' : '2000+';
-type Row = { id: string; tile: string; lng: number; lat: number; year: number | null; route: string; surface: string; family: string; painted: boolean; evidence: string; wallHex: string; cell: string; tone: string };
+type Row = { id: string; inGame: boolean; tile: string; lng: number; lat: number; year: number | null; route: string; surface: string; family: string; painted: boolean; evidence: string; wallHex: string; cell: string; tone: string };
 const rows: Row[] = [];
 let n = 0;
 const t0 = Date.now();
@@ -74,26 +79,30 @@ for (const tile of tiles) {
         evidence = !vocab ? 'none' : vocab.family.startsWith('own') ? 'own' : vocab.family.startsWith('measured') ? 'measured' : `dice-${vocab.family}`;
       }
     }
-    rows.push({ id: String(p.id).replace(/^NL\.IMBAG\.Pand\./, ''), tile, lng: +at[0].toFixed(6), lat: +at[1].toFixed(6), year, route, surface, family, painted, evidence, wallHex: b.wallHex, tone, cell: e ? `${e.archetype}:${e.style}:${e.kind}${e.smooth ? ':smooth' : ''}` : String(upper) });
+    const sid16 = String(p.id).replace(/^NL\.IMBAG\.Pand\./, '');
+    rows.push({ id: sid16, inGame: !covered.has(sid16), tile, lng: +at[0].toFixed(6), lat: +at[1].toFixed(6), year, route, surface, family, painted, evidence, wallHex: b.wallHex, tone, cell: e ? `${e.archetype}:${e.style}:${e.kind}${e.smooth ? ':smooth' : ''}` : String(upper) });
   }
   if (tiles.indexOf(tile) % 20 === 0) console.error(`${tiles.indexOf(tile) + 1}/${tiles.length} tiles, ${n} pands, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 
 const blank = (r: Row) => r.surface === 'smooth' || r.surface === 'flat';
 const tab = (key: (r: Row) => string, filter: (r: Row) => boolean = () => true) => {
-  const m = new Map<string, { all: number; paintColour: number; blank: number; blankPaint: number; brickPaint: number }>();
+  const m = new Map<string, { all: number; raw: number; paintColour: number; blank: number; blankRaw: number; blankPaint: number; brickPaint: number }>();
   for (const r of rows.filter(filter)) {
-    const k = key(r), t = m.get(k) ?? { all: 0, paintColour: 0, blank: 0, blankPaint: 0, brickPaint: 0 };
+    const k = key(r), t = m.get(k) ?? { all: 0, raw: 0, paintColour: 0, blank: 0, blankRaw: 0, blankPaint: 0, brickPaint: 0 };
+    t.raw++; if (blank(r)) t.blankRaw++;
+    m.set(k, t);
+    if (!r.inGame) continue;
     t.all++; if (r.painted) t.paintColour++; if (blank(r)) t.blank++; if (blank(r) && r.painted) t.blankPaint++; if (r.painted && r.surface === 'brick') t.brickPaint++;
     m.set(k, t);
   }
   return [...m].sort((a, b) => b[1].all - a[1].all);
 };
 const print = (title: string, t: ReturnType<typeof tab>) => {
-  console.log(`\n## ${title}\nkey | pands | paint/render colour | blank surface (smooth or flat) | blank + paint colour | paint colour on brick cells`);
-  for (const [k, v] of t) console.log(`${k} | ${v.all} | ${v.paintColour} | ${v.blank} | ${v.blankPaint} | ${v.brickPaint}`);
+  console.log(`\n## ${title} (in game; raw = every meshed pand, models included)\nkey | pands | raw pands | paint/render colour | blank surface (smooth or flat) | raw blank | blank + paint colour | paint colour on brick cells`);
+  for (const [k, v] of t) console.log(`${k} | ${v.all} | ${v.raw} | ${v.paintColour} | ${v.blank} | ${v.blankRaw} | ${v.blankPaint} | ${v.brickPaint}`);
 };
-console.log(`pands meshed: ${n} in ${tiles.length} tiles`);
+console.log(`pands meshed: ${n} in ${tiles.length} tiles; drawn on the generic route in the game: ${rows.filter(r => r.inGame).length} (${covered.size} pands under models)`);
 print('by route', tab(r => r.route));
 print('by period', tab(r => periodOf(r.year)));
 print('by route x surface', tab(r => `${r.route} ${r.surface}`));
@@ -103,4 +112,4 @@ print('blank surfaces by route x tone', tab(r => `${r.route} ${r.tone}`, blank))
 print('modern route: evidence for the wall (blank surfaces only)', tab(r => r.evidence, r => r.route === 'modern' && blank(r)));
 print('blank surfaces by cell', tab(r => r.cell, blank));
 if (opt('json')) fs.writeFileSync(opt('json')!, JSON.stringify({ n, tiles: tiles.length }, null, 1));
-if (opt('list')) fs.writeFileSync(opt('list')!, ['id\ttile\tlng\tlat\tyear\troute\tsurface\tfamily\tpainted\tevidence\twallHex\tcell\ttone', ...rows.map(r => [r.id, r.tile, r.lng, r.lat, r.year ?? '', r.route, r.surface, r.family, r.painted ? 1 : 0, r.evidence, r.wallHex, r.cell, r.tone].join('\t'))].join('\n') + '\n');
+if (opt('list')) fs.writeFileSync(opt('list')!, ['id\tinGame\ttile\tlng\tlat\tyear\troute\tsurface\tfamily\tpainted\tevidence\twallHex\tcell\ttone', ...rows.map(r => [r.id, r.inGame ? 1 : 0, r.tile, r.lng, r.lat, r.year ?? '', r.route, r.surface, r.family, r.painted ? 1 : 0, r.evidence, r.wallHex, r.cell, r.tone].join('\t'))].join('\n') + '\n');

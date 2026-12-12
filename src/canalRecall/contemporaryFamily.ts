@@ -24,7 +24,7 @@
 import WALLS from './contemporary-walls.json' with { type: 'json' };
 import { unitDraw } from './buurtProfiles/profiles.js';
 import { modernPandWall } from './buurtProfiles/modernPandWalls.js';
-import { postwarFinishOn, postwarRunWall } from './look/postwarFinish.js';
+import { postwarFinishOn, postwarRunBrick } from './look/postwarFinish.js';
 
 export function newbuildFamilyEnabled(): boolean {
   const g = globalThis as { __canalRecallNewbuildFamily?: boolean; location?: { search?: string } };
@@ -120,13 +120,14 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
       : unitDraw(f.id, 'contemporary-frames') < windows.paleFrames ? 'brick' : 'brickDark';
   let code = drawn, style: ContemporaryStyle = drawnStyle;
   // Lane E (`?wallSurface=1`, modernFacades.ts postwarFinish): never a dice roll between finishes. Unmeasured: the run's
-  // measured wall, else the pool's majority finish (every area's measured fronts are mostly brick: Kwakersstraat
+  // measured wall when brick, else the pool's majority finish (every area's measured fronts are mostly brick: Kwakersstraat
   // w449011930, note 2a163e97, drew pale render from the pooled walls), the wall redrawn among the pool's fronts of it.
   // A front that changes finish keeps its openings: its preset's twin (brick 0 <-> smooth 2, brickDark 1 <-> smoothDark
   // 3); tall and band fronts keep today's draw.
   if (finishRule && !own && drawnStyle !== 'tall' && drawnStyle !== 'band') {
-    const runWall = f.run ? postwarRunWall(f.run) : null;
-    if (runWall) { if (runWall.painted !== (code[0] === 'p')) code = `${runWall.painted ? 'p' : 'b'}${runWall.hex.slice(1)}`; }
+    // A run measured painted counts as none (postwarFinish.ts postwarRunBrick): a run moves a front toward brick only.
+    const runWall = postwarRunBrick(f.run);
+    if (runWall) { if (code[0] === 'p') code = `b${runWall.hex.slice(1)}`; }
     else {
       const painted = pool.filter(c => c[0] === 'p').length / pool.length > 0.5, same = pool.filter(c => (c[0] === 'p') === painted);
       if ((code[0] === 'p') !== painted && same.length) code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];

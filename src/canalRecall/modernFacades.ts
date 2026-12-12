@@ -20,7 +20,7 @@
 import { isPaintedHex, pickWeighted, unitDraw, type EraProfile } from './buurtProfiles/profiles.js';
 import { rgbToLab } from './look/brickTone.js';
 import type { OwnWall } from './buurtProfiles/modernPandWalls.js';
-import { postwarFinishOn, postwarRunWall, smoothPool } from './look/postwarFinish.js';
+import { postwarFinishOn, postwarRunBrick, smoothPool } from './look/postwarFinish.js';
 
 /** CIE L* of a hex: a very light measured swatch (cream render, white panels) is paint whatever its tint. */
 const labOf = (hex: string) => rgbToLab([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
@@ -126,12 +126,12 @@ export type ModernVocabulary = { era: ModernEra; use: ModernUse; style: ModernSt
  */
 export function modernVocabulary(f: ModernFacts, measured?: EraProfile | null, own?: OwnWall | null, run?: string | null, finishRule = postwarFinishOn(), pool?: string | null): ModernVocabulary | null {
   const today = vocabularyToday(f, measured, own);
-  return finishRule && today && !own ? postwarFinish(f, today, measured, run ? postwarRunWall(run) : null, smoothPool(pool)) : today;
+  return finishRule && today && !own ? postwarFinish(f, today, measured, postwarRunBrick(run), smoothPool(pool)) : today;
 }
 /**
  * Lane E (`?wallSurface=1`, look/postwarFinish.ts): never a dice roll between finishes. An unmeasured post-war front's
- * finish (smooth render/concrete, or brick) is, in order: its run's measurement (one measured member decides the run,
- * look/postwar-run-finish.json); else smooth where photographs found the buurt pool mostly smooth
+ * finish (smooth render/concrete, or brick) is, in order: its run's measurement when that is brick (one measured member
+ * decides the run, look/postwar-run-finish.json; a run measured painted counts as none, postwarFinish.ts postwarRunBrick); else smooth where photographs found the buurt pool mostly smooth
  * (look/postwar-smooth-pools.json); else brick. A draw already on that finish is unchanged; one off it takes its twin preset (smooth <-> brick, smoothDark <->
  * brickDark: the same openings) and a wall of that finish (the run's, else the pool's walls of that finish, else the era's
  * families). Banded offices (ribbon, curtain) and galleries keep their draw.

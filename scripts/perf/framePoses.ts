@@ -132,6 +132,10 @@ export const DEPTH_POSE_DEFS = [
   { name: 'wall-tobrick-064476', at: [4.822001, 52.376353] as LngLat, headingDeg: 192 },
   { name: 'wall-tosmooth-063906', at: [4.816142, 52.382737] as LngLat, headingDeg: 264 },
   { name: 'wall-tosmooth-069165', at: [4.832301, 52.381117] as LngLat, headingDeg: 284 },
+  // Lane E round 10: fronts the flag visibly changes on the generic route (not under a model): two to brick, one to smooth.
+  { name: 'wall-r10-tobrick-2094946', at: [4.817754, 52.349035] as LngLat, headingDeg: 8 },
+  { name: 'wall-r10-tobrick-2123867', at: [4.851563, 52.379463] as LngLat, headingDeg: 284 },
+  { name: 'wall-r10-tosmooth-2130323', at: [4.86181, 52.327182] as LngLat, headingDeg: 269 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

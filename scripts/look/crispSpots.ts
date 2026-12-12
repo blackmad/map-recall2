@@ -87,4 +87,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'wall-tobrick-064476', center: [4.821938055090712, 52.37617221936018], zoom: 20.63858323108722, bearing: 192, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-tosmooth-063906', center: [4.815840866660869, 52.38271768111351], zoom: 20.638374650018353, bearing: 264, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-tosmooth-069165', center: [4.8320072129322, 52.381161711856414], zoom: 20.638427583976142, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-r10-tobrick-2094946', center: [4.817796108375373, 52.34921802073729], zoom: 20.63947523504093, bearing: 8, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-r10-tobrick-2123867', center: [4.851269223936924, 52.37950771185641], zoom: 20.63848162569998, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-r10-tosmooth-2130323', center: [4.8615076343723285, 52.32717877445695], zoom: 20.64018815966095, bearing: 269, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
