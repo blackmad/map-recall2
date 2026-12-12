@@ -1,0 +1,227 @@
+{
+ "rule": "src/canalRecall/shopCategoryTable.ts routeTags; scripts/retail-ground/category-census.ts",
+ "pois": {
+  "total": 12806,
+  "fellThroughBefore": 1709,
+  "fellThroughAfter": 754
+ },
+ "rows": {
+  "total": 11445,
+  "fillRowsNoTenant": 866,
+  "tenantFamilyFrontBefore": 1072,
+  "tenantFamilyFrontAfter": 411,
+  "byFamilyAfter": {
+   "famGoods": 202,
+   "famServices": 159,
+   "famHealth": 13,
+   "famFood": 16,
+   "famHoreca": 21
+  }
+ },
+ "fallThroughAfter": [
+  [
+   "amenity=childcare",
+   41
+  ],
+  [
+   "shop=yes",
+   33
+  ],
+  [
+   "shop=kiosk",
+   27
+  ],
+  [
+   "shop=trade",
+   27
+  ],
+  [
+   "amenity=bank",
+   23
+  ],
+  [
+   "shop=wholesale",
+   23
+  ],
+  [
+   "shop=storage_rental",
+   21
+  ],
+  [
+   "craft=caterer",
+   18
+  ],
+  [
+   "amenity=studio",
+   18
+  ],
+  [
+   "shop=garden_centre",
+   16
+  ],
+  [
+   "shop=fabric",
+   15
+  ],
+  [
+   "amenity=fuel",
+   15
+  ]
+ ],
+ "fallThroughBefore": [
+  [
+   "office=company",
+   179
+  ],
+  [
+   "shop=car_repair",
+   83
+  ],
+  [
+   "office=estate_agent",
+   46
+  ],
+  [
+   "shop=car",
+   43
+  ],
+  [
+   "office=lawyer",
+   43
+  ],
+  [
+   "amenity=childcare",
+   41
+  ],
+  [
+   "shop=ticket",
+   40
+  ],
+  [
+   "healthcare=physiotherapist",
+   40
+  ],
+  [
+   "shop=travel_agency",
+   36
+  ],
+  [
+   "shop=yes",
+   35
+  ],
+  [
+   "shop=erotic",
+   30
+  ],
+  [
+   "shop=copyshop",
+   28
+  ]
+ ],
+ "rooms": {
+  "ah": "supermarketAisle",
+  "jumbo": "supermarketAisle",
+  "dirk": "supermarketAisle",
+  "etos": "pharmacyClean",
+  "hema": "boutiqueMinimal",
+  "action": "supermarketAisle",
+  "febo": "takeawayCounter",
+  "stach": "warmBakery",
+  "sla": "floristBotanical",
+  "bruna": "bookshopWood",
+  "bestseller": "bookshopWood",
+  "duck": "bookshopWood",
+  "moneyTransfer": "pharmacyClean",
+  "gallgall": "brownCafeAmber",
+  "mcdonalds": "takeawayCounter",
+  "kruidvat": "pharmacyClean",
+  "coffeeshop": "brownCafeAmber",
+  "smartshop": "brownCafeAmber",
+  "brownBar": "brownCafeAmber",
+  "bike": "bikeWorkshop",
+  "redLight": "redlightVelvet",
+  "doner": "takeawayCounter",
+  "toko": "takeawayCounter",
+  "butcher": "takeawayCounter",
+  "greengrocer": "floristBotanical",
+  "florist": "floristBotanical",
+  "apotheek": "pharmacyClean",
+  "hairdresser": "salonMirrors",
+  "turkishBakery": "warmBakery",
+  "bakery": "warmBakery",
+  "nuts": "warmBakery",
+  "frites": "takeawayCounter",
+  "cheese": "warmBakery",
+  "waffle": "warmBakery",
+  "pancake": "takeawayCounter",
+  "souvenir": "bookshopWood",
+  "books": "bookshopWood",
+  "tobacco": "bookshopWood",
+  "phone": "pharmacyClean",
+  "gelato": "warmBakery",
+  "exchange": "pharmacyClean",
+  "supermarket": "supermarketAisle",
+  "chemist": "pharmacyClean",
+  "fastFood": "takeawayCounter",
+  "pizza": "takeawayCounter",
+  "restaurant": "takeawayCounter",
+  "cafe": "takeawayCounter",
+  "clothes": "boutiqueMinimal",
+  "shoes": "boutiqueMinimal",
+  "optician": "boutiqueMinimal",
+  "telecom": "pharmacyClean",
+  "cosmetics": "pharmacyClean",
+  "liquor": "brownCafeAmber",
+  "variety": "supermarketAisle",
+  "tattoo": "brownCafeAmber",
+  "snackbar": "takeawayCounter",
+  "eatery": "takeawayCounter",
+  "takeaway": "takeawayCounter",
+  "boutique": "boutiqueMinimal",
+  "beautySalon": "salonMirrors",
+  "minimarket": "supermarketAisle",
+  "coffeeBar": "boutiqueMinimal",
+  "jeweller": "boutiqueMinimal",
+  "furnishing": "boutiqueMinimal",
+  "laundry": "pharmacyClean",
+  "fishmonger": "boutiqueMinimal",
+  "sportsShop": "boutiqueMinimal",
+  "drugstore": "boutiqueMinimal",
+  "opticien": "boutiqueMinimal",
+  "electronics": "boutiqueMinimal",
+  "wineShop": "boutiqueMinimal",
+  "gallery": "boutiqueMinimal",
+  "famFood": "boutiqueMinimal",
+  "famGoods": "boutiqueMinimal",
+  "famServices": "pharmacyClean",
+  "famHealth": "pharmacyClean",
+  "famHoreca": "takeawayCounter",
+  "homeShop": "boutiqueMinimal",
+  "secondHand": "boutiqueMinimal",
+  "vacant": "vacantPapered",
+  "chocolatier": "warmBakery",
+  "deli": "warmBakery",
+  "recordShop": "bookshopWood",
+  "toyShop": "boutiqueMinimal",
+  "petShop": "supermarketAisle",
+  "hardware": "supermarketAisle",
+  "stationery": "bookshopWood",
+  "tailor": "boutiqueMinimal",
+  "fitness": "pharmacyClean",
+  "hotel": "brownCafeAmber",
+  "cocktailBar": "brownCafeAmber",
+  "dentalClinic": "pharmacyClean",
+  "veterinary": "pharmacyClean",
+  "lighting": "boutiqueMinimal",
+  "appliance": "boutiqueMinimal",
+  "queerBar": "boutiqueMinimal",
+  "locksmith": "bikeWorkshop",
+  "estateAgent": "pharmacyClean",
+  "travelAgency": "pharmacyClean",
+  "garage": "bikeWorkshop",
+  "copyShop": "pharmacyClean",
+  "erotic": "redlightVelvet",
+  "office": "pharmacyClean",
+  "practice": "pharmacyClean"
+ }
+}

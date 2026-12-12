@@ -103,12 +103,24 @@ export const GROUND_TRIALS = [
   'drapeSeal',
   /** Lane feedback-late-20261211: road-level polygons in a pedestrian zone, or touching no road-level polygon, drawn flush with it (zonePlateaus.ts, feedback a631e11d / 5ac45027 Ten Katestraat). */
   'zonePlateaus',
+  /** Lane street-leftovers-20261211: tram rails a 6 cm strip in a tone halfway from the groove to the asphalt, not the 10 cm near-black groove (railLight.ts, feedback df3df7f5 Kinkerstraat). */
+  'railLight',
+  /** Lane street-leftovers-20261211: a classic deck drawn as a girder outside the belt spans up to 24 m of water in one, no bay piers (bridgeBelt.ts CLASSIC_ONE_SPAN_M, feedback fd835ca9 Hennetjesbrug). */
+  'classicSpan',
+  /** Lane street-leftovers-20261211: an untagged carriageway band off the survey takes the survey's material around its own way, not the class's klinker prior (surveySurface.ts, feedback 3802ecd9 Brederodestraat). */
+  'surveySurface',
+  /** Lane street-leftovers-20261211 round 2: the red cycle lane as one strip per cycleway chain, its centre and width the fietspad's, carried across junction mouths and ending at crossings, in cycleThrough's place (laneStrips.ts, feedback 696a0b23 / cb5129dd / 31e521ff / 1c053e46). */
+  'laneStrips',
+  /** Lane street-leftovers-20261211 round 2: tram-stop platforms (pavement islands against a tram track) drawn 0.26 m over the road with kerb faces and a white track-side line (stopIslands.ts, feedback cb5129dd / 31e521ff Kinkerstraat). */
+  'stopIslands',
+  /** Lane street-leftovers-20261211 round 2: a short dip in the relief under a street (a culvert AHN filtered like a deck) filled with the line between its rims (streetDips.ts, feedback 6aefafbb Cornelis Lelylaan by BRU0386). Read by the store (its surface), not the cell. */
+  'streetDips',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
 
-/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038; drapeSeal and zonePlateaus, lane feedback-late round 2, zonePlateaus after rides at Ten Katestraat, the Leidsestraat tram and a Nieuw-West forecourt). */
-export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus']);
+/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038; drapeSeal and zonePlateaus, lane feedback-late round 2, zonePlateaus after rides at Ten Katestraat, the Leidsestraat tram and a Nieuw-West forecourt; railLight, classicSpan and deckBisect after the 12-12 A/B round). */
+export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus', 'railLight', 'classicSpan', 'deckBisect']);
 
 /** Whether a trial is on for a cell: the page's word if it gave one, else the default. */
 export function trialOn(flags: GroundTrialFlags | undefined, t: GroundTrial): boolean {

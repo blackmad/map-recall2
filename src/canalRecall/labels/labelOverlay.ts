@@ -16,7 +16,7 @@ import { HEIGHT_BAND_METRES, type HeightBand } from '../poiCatalog';
 import { buildSpoilerIndex, POI_ROOF_HEIGHT_METRES, type SpoilerIndex } from '../orientationPois';
 import { withheldNames } from '../ownMap/labelPolicy';
 import {
-  categoryClass, distanceFade, labelAllowed, labelBudget, labelPriority, planLabels, VENUE_RADIUS_M,
+  categoryClass, distanceFade, shopLabelsOn, signedByStorefront, labelAllowed, labelBudget, labelPriority, planLabels, VENUE_RADIUS_M,
   type LabelCandidate, type LabelRules, type Rect, type ScreenCandidate,
 } from './labelPlan';
 import { COVER_POLL_MS, isCoveredState } from './coveredState';
@@ -263,8 +263,11 @@ export class LabelOverlay {
     if (key.every((value, i) => value === this.sourceKey[i])) return;
     this.sourceKey = key;
     const out: LabelCandidate[] = [];
+    // Storefront signs name the shops (labelPlan.ts signedByStorefront); `?shopLabels=1` keeps their chips.
+    const shopChips = shopLabelsOn();
     for (const f of own?.features || []) {
       const [lng, lat] = f.geometry.coordinates, p = f.properties;
+      if (!shopChips && signedByStorefront('own', p.category)) continue;
       out.push({ id: `own:${p.name}:${lng.toFixed(5)}`, name: p.name, lng, lat, heightM: HEIGHT_BAND_METRES[p.band as HeightBand] ?? 0, cls: categoryClass(p.category), rank: p.rank || 0 });
     }
     // The game's landmarks (the same set `setPlaces` hands `poi-labels`).
@@ -283,7 +286,7 @@ export class LabelOverlay {
       }
     }
     for (const poi of branded || []) {
-      if (!poi.center) continue;
+      if (!poi.center || !shopChips) continue;
       out.push({ id: `brand:${poi.id}`, name: poi.name, lng: poi.center[1], lat: poi.center[0], heightM: HEIGHT_BAND_METRES.low, cls: 'venue', rank: poi.orientationScore || 0 });
     }
     if (destinationName && destinationName !== 'your destination' && finish && game.osmLoader) {

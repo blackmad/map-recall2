@@ -22,7 +22,8 @@ import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/componen
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
-import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn } from './feedbackLateFlags.js';
+import { noHouseFlagDiceOn } from './shopProps/flags.js';
+import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
@@ -143,6 +144,25 @@ export function grilleSpans(c: ExtraContext): Array<{ x: number; hw: number; z0:
   if (c.rowDress) return rows.map(w => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2, z0: w.z0, z1: w.z1 }));
   return windowSpans(c, -1).map(w => ({ x: w.x, hw: w.hw, z0: w.z0, z1: w.z1 }));
 }
+/** extrasGrid: the light well's railing span, before the last ground window whose railing (0.1 m past the window each
+ *  side) keeps 0.3 m off every door's leaf; null when no ground window is clear. */
+export function basementWellSpan(c: ExtraContext): { x: number; hw: number } | null {
+  const doors = doorSpans(c);
+  const clear = windowSpans(c, -1).map(w => ({ x: w.x, hw: w.hw + 0.1 }))
+    .filter(w => w.x - w.hw >= 0.04 && w.x + w.hw <= c.f.len - 0.04 && !doors.some(d => w.x + w.hw > d.x - d.hw - 0.3 && w.x - w.hw < d.x + d.hw + 0.3));
+  return clear.length ? clear[clear.length - 1] : null;
+}
+/** extrasGrid: the first floor's boxes under each window's own sill, as wide as the window and 4 cm past each side
+ *  (before: a fixed 1 m box 0.85 m over the floor, across the glass of a window whose sill is lower, note b7d3702a);
+ *  none before glass that comes down near the floor (flowerFit's rule) or on a window narrower than 0.5 m. */
+export function upperFlowerBoxes(c: ExtraContext, s: ExtraSink, r: number): void {
+  const floor = storeyZ(c, 0);
+  for (const [i, w] of windowSpans(c, 0).slice(0, 4).entries()) {
+    if (w.z0 < floor + 0.35 || w.hw < 0.25) continue;
+    const z = w.z0, hw = w.hw + 0.04;
+    s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17));
+  }
+}
 /** The painted door's axis (facadeOpenings.ts), so stoops and lanterns stand on it. */
 const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
 const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM + s * c.layout.storeyM;
@@ -200,11 +220,17 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     if (stoopDoorOn()) { doorStep(c, s); return; }
     s.box(c.f, x - 0.7, x + 0.7, 0, 1.0, c.base, c.base + 0.75, STONE);
     for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE); } },
-  { id: 'basement-well', styles: ['canal', 'c19'], p: 0.25, build: (c, s) => {
-    if (!c.groundLevel || c.shopfront) return; const xs = windowXs(c); const x = xs[xs.length - 1];
+  // extrasGrid: never dice (cause 8 of the 12-11 triage: nothing read says a house has a light well; an unstated railing
+  // read as a gate, note 2d036e59); a register can still state it.
+  { id: 'basement-well', styles: ['canal', 'c19'], get p() { return extrasGridOn() ? 0 : 0.25; }, build: (c, s) => {
+    if (!c.groundLevel || c.shopfront) return;
+    // extrasGrid: before the last ground window clear of every door, as wide as it; none such, no well. Before: the
+    // first floor's last window axis, which on a door bay put the railing across the door (note 2d036e59).
+    const well = extrasGridOn() ? basementWellSpan(c) : (() => { const xs = windowXs(c); return { x: xs[xs.length - 1], hw: 0.6 }; })();
+    if (!well) return; const { x, hw } = well;
     // An openwork railing round the light well (top rail and bars); a solid iron plate read as a black slab (user 2026-10-03).
-    s.strip(c.f, x - 0.6, x + 0.6, 0.62, c.base + 0.72, c.base + 0.76, IRON, 0.03);
-    for (const dx of [-0.6, -0.3, 0, 0.3, 0.6]) s.strip(c.f, x + dx - 0.015, x + dx + 0.015, 0.62, c.base, c.base + 0.74, IRON, 0.03); } },
+    s.strip(c.f, x - hw, x + hw, 0.62, c.base + 0.72, c.base + 0.76, IRON, 0.03);
+    for (const dx of hw === 0.6 ? [-0.6, -0.3, 0, 0.3, 0.6] : railBars(hw + 0.06)) s.strip(c.f, x + dx - 0.015, x + dx + 0.015, 0.62, c.base, c.base + 0.74, IRON, 0.03); } },
   { id: 'wall-anchors', styles: ['canal'], p: 0.5, build: (c, s) => {
     // dressFit (wallDressFit.ts): only at the wall run's ends, not at every facet's.
     for (let k = 0; k < Math.min(3, c.layout.storeys); k++) for (const x of dressFitOn() ? anchorXs(c) : [0.5, c.f.len - 0.5]) {
@@ -228,6 +254,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return;
     if (c.windowFit) { for (const [i, q] of windowPartPlan('flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.25; s.box(c.f, q.a0, q.a1, 0, 0.3, t - 0.25, t, WOOD, true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf(FLOWERS, r + i * 0.17)); } return; }
     // flowerFit (default on, `?flowerFit=0` off): no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
+    if (extrasGridOn()) { upperFlowerBoxes(c, s, r); return; }
     const fit = flowerFitOn() ? windowSpans(c, 0) : null;
     for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {
@@ -324,7 +351,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // ground floor to the crown, regardless of the windows, read as dotted ladder rails beside the slab edges). Drawn only where a register states them.
   { id: 'vertical-fins', styles: ['modern', 'tower'], p: 0, build: (c, s) => {
     for (let x = 0.6; x < c.f.len - 0.3; x += 1.5) s.box(c.f, x - 0.05, x + 0.05, 0, 0.22, c.base + c.layout.groundM, c.top - 0.3, '#d6d2c8'); } },
-  { id: 'garage-door', styles: ['postwar'], p: 0.12, build: (c, s) => { if (!c.groundLevel || c.f.len < 4) return; const x = c.f.len - 2; s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, '#9aa0a6'); } },
+  { id: 'garage-door', styles: ['postwar'], get p() { return garageFitOn() ? 0 : 0.12; }, build: (c, s) => { if (!c.groundLevel || c.f.len < 4) return; const x = c.f.len - 2; s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, '#9aa0a6'); } },
   { id: 'plinth', group: 'plinth', styles: ['canal', 'c19', 'school'], p: 0.35, build: (c, s) => { if (c.groundLevel) s.box(c.f, 0, c.f.len, 0, 0.06, c.base, c.base + 0.5, '#3a3530'); } },
   // --- Street life ------------------------------------------------------------------
   // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
@@ -643,6 +670,8 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     const forced = !!replay && !WINDOW_TRIM_COMPONENTS.has(comp.id);
     if (!asStyle || (comp.street && !street) || (!forced && comp.group && groups.has(comp.group))) continue;
     if (forced && (!replay!.used.has(comp.id) || used.includes(comp.id))) continue;
+    // Feedback 44bcbb1e: no diced flag on a house (shopProps/flags.ts noHouseFlagDiceOn); a register-stated one still draws.
+    if (comp.id === 'house-flag' && !c.registerForce?.includes(comp.id) && noHouseFlagDiceOn()) continue;
     // House rows: a series member rolls once per component on its series (one design per series, every wall alike).
     const seed = c.seriesId ?? c.id;
     const roll = comp.wide || WIDE.has(comp.id) || c.seriesId ? hash01(`${seed}:${comp.id}`) : hash01(`${seed}:${c.wallKey}:${comp.id}`);

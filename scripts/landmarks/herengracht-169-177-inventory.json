@@ -1,0 +1,375 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-169-177",
+ "pand": "0363100012176317",
+ "brief": "scripts/landmarks/herengracht-169-177-brief.md",
+ "signature": [
+  "h171-neck",
+  "h175-bell",
+  "h177-cornice",
+  "h169a-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-24",
+   "bearing": 24,
+   "lengthM": 18.5,
+   "centre": [
+    4.888412,
+    52.374704
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000716_pano_0000_001116",
+   "capturedAt": "2018-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h169a-street-sections",
+     "kind": "window-shape",
+     "where": "169A on Oude Leliestraat: the low east section under its white cornice, the gabled middle, the tall west section with the arched top light",
+     "approxSizeM": [
+      14.7,
+      16
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000716_pano_0000_001116",
+     "how": "the three sections' windows on the 3DBAG shell, segmental heads, the east cornice, the arched hood over the top light; the sections' own roofs are 3DBAG's"
+    },
+    {
+     "id": "h169a-shops",
+     "kind": "window-shape",
+     "where": "169A on Oude Leliestraat: four arched shop windows under the white band",
+     "approxSizeM": [
+      14.7,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000716_pano_0000_001116",
+     "how": "four segmental-headed shop windows and a door under the white band"
+    },
+    {
+     "id": "h169a-signs",
+     "kind": "sign",
+     "where": "the shop name boards over the arched shop windows (Kantoormachines, Archiefsystemen, ...)",
+     "approxSizeM": [
+      2.5,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-000716_pano_0000_001116",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop signage of the current tenant (2018 capture)"
+     }
+    },
+    {
+     "id": "ol11-hoods",
+     "kind": "window-shape",
+     "where": "Oude Leliestraat 11: pedimented stone hoods over the windows, stone bands",
+     "approxSizeM": [
+      3.8,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006225",
+     "how": "white lintel slabs with triangular hoods, white bands in the piers"
+    },
+    {
+     "id": "ol11-dormer",
+     "kind": "other",
+     "where": "Oude Leliestraat 11: the bracketed cornice and the dormer with its pointed cap",
+     "approxSizeM": [
+      3.8,
+      2.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006225",
+     "how": "white cornice band and crown, dormer body with a white triangular cap and its light; the brackets not drawn"
+    },
+    {
+     "id": "ol11-sign",
+     "kind": "lettering",
+     "where": "Oude Leliestraat 11: the shop lettering on the window (Wasserij)",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001054_pano_0000_006225",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant lettering on the glass (2019 capture)"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 10.9,
+   "centre": [
+    4.88811,
+    52.374563
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001979_pano_0001_000467",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "h173-cornice",
+     "kind": "other",
+     "where": "Herengracht 173 (rm 1567): the deep pale frieze and cornice",
+     "approxSizeM": [
+      5.5,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "pale frieze band and projecting crown; its carving not drawn"
+    },
+    {
+     "id": "h173-doorcase",
+     "kind": "window-shape",
+     "where": "Herengracht 173: the pale door case, the basement lights",
+     "approxSizeM": [
+      2.3,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "pale pilasters and entablature, door and transom light, two basement lights"
+    },
+    {
+     "id": "h175-bell",
+     "kind": "other",
+     "where": "Herengracht 175 (rm 1568): the bell top with its white rollagen and the gable window",
+     "approxSizeM": [
+      5.6,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "bell outline solid on its foot, rollaagBand round the outline in white, the gable window on the bell's face"
+    },
+    {
+     "id": "h175-pui",
+     "kind": "window-shape",
+     "where": "Herengracht 175: the white band over the pui, the triple window under the bell",
+     "approxSizeM": [
+      5.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "white band at 5.4-5.95 m, three tall pui lights and the door with its fanlight, the three-light window"
+    },
+    {
+     "id": "h175-pilasters",
+     "kind": "relief",
+     "where": "Herengracht 175: the pilasters of the 17th-century pilastergevel (register)",
+     "approxSizeM": [
+      0.4,
+      8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "skip": {
+      "reason": "not-visible",
+      "note": "no pilaster reads in the January 2021 far-quay crop nor the 2023 street crops; the register text names them"
+     }
+    },
+    {
+     "id": "h177-cornice",
+     "kind": "other",
+     "where": "Herengracht 177 (rm 1570): the white frieze and the cornice kinked up over the middle",
+     "approxSizeM": [
+      5.3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "white frieze band, the cornice profile rising 0.3 m over the middle bay (an extruded outline)"
+    }
+   ]
+  },
+  {
+   "tag": "w03-115",
+   "bearing": 115,
+   "lengthM": 10,
+   "centre": [
+    4.888331,
+    52.37451
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001979_pano_0001_000467",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-299",
+   "bearing": 299,
+   "lengthM": 8.4,
+   "centre": [
+    4.8882324,
+    52.374699
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001979_pano_0001_000467",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "h169a-oriel",
+     "kind": "other",
+     "where": "Herengracht 169A (1905): the oriel over the first and second floors on its stone corbel",
+     "approxSizeM": [
+      2.5,
+      7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "a box 0.6 m proud on a white corbel slab, a white cap, its two lights on the face; the oriel's facets and brackets not drawn"
+    },
+    {
+     "id": "h169a-arch-shop",
+     "kind": "window-shape",
+     "where": "Herengracht 169A: the white stone ground floor and the arched shop window",
+     "approxSizeM": [
+      4.5,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "white band to 4.2 m, the segmental-headed shop window with transom, the door"
+    },
+    {
+     "id": "h171-neck",
+     "kind": "other",
+     "where": "Herengracht 171 (rm 1566): the neck gable between big white claws under a segmental crown",
+     "approxSizeM": [
+      6,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "neckGable: the brick neck, white claws with scrolls, the cornice and the segmental crown, the neck window; the carving on claws and crown not drawn"
+    },
+    {
+     "id": "h171-door",
+     "kind": "window-shape",
+     "where": "Herengracht 171: the white door case with its oval fanlight",
+     "approxSizeM": [
+      1.6,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000467",
+     "how": "white pilasters and entablature, the door and a light over it; the oval of the fanlight drawn as a plain light"
+    }
+   ]
+  },
+  {
+   "tag": "w05-203",
+   "bearing": 203,
+   "lengthM": 7.3,
+   "centre": [
+    4.8883725,
+    52.3747815
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track11_Sphere_00012",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "h169-side-shop",
+     "kind": "window-shape",
+     "where": "Herengracht 169 on Oude Leliestraat: two shop windows between white piers, two bays of segmental-headed windows",
+     "approxSizeM": [
+      7.3,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track11_Sphere_00012",
+     "how": "white piers and cornice, two shop windows, two bays on two floors with segmental heads"
+    }
+   ]
+  },
+  {
+   "tag": "w06-203",
+   "bearing": 203,
+   "lengthM": 5.9,
+   "centre": [
+    4.8883399,
+    52.3745573
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00757",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-301",
+   "bearing": 301,
+   "lengthM": 5.8,
+   "centre": [
+    4.8883445,
+    52.3748165
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000424",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "h169-mansard",
+     "kind": "other",
+     "where": "Herengracht 169: the white cornice, the mansard and its bell-topped dormer",
+     "approxSizeM": [
+      5.8,
+      2.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000424",
+     "how": "white cornice band and crown, a white dormer body with a stepped bell cap and its light; the mansard is the 3DBAG shell"
+    },
+    {
+     "id": "h169-pui",
+     "kind": "window-shape",
+     "where": "Herengracht 169: the white pui with the shop window and the door",
+     "approxSizeM": [
+      5.8,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000424",
+     "how": "white piers and cornice, a three-light shop window with transom, the door"
+    }
+   ]
+  },
+  {
+   "tag": "w08-24",
+   "bearing": 24,
+   "lengthM": 4.6,
+   "centre": [
+    4.8883309,
+    52.3745592
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00768",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

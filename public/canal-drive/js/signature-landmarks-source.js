@@ -16,7 +16,7 @@ import { plainBounds, withinView } from '../../../src/canalRecall/engine/worldSt
 import { normaliseLandmarkMaterials } from '../../../src/canalRecall/landmarks/landmarkShading.ts';
 import { attachRetailFit, installRetailApertures, installRetailApertureTemplates } from '../../../src/canalRecall/retailFit/three.ts';
 import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.ts';
-import { SHOP_ROOM_LAYERS } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
+import { shopRoomLayers } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
 import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
 import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
 import { kitDressOn } from '../../../src/canalRecall/kitRetail/kitDress.ts';
@@ -1777,7 +1777,7 @@ export class SignatureLandmarks {
       origin: [t[12], t[13], t[14]],
       material: () => {
         const mat = this.cityLook.material({ lit: this._lit, kind: 'slot', side: THREE.FrontSide });
-        if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + SHOP_ROOM_LAYERS];
+        if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + shopRoomLayers()];
         return mat;
       },
     });

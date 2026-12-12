@@ -13,6 +13,9 @@ import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/b
 import { loadRoutingFeatures, routingDirectory, routingSource } from './lib/routingFeatures.ts';
 import { deadEndNodes } from '../src/canalRecall/routing/deadEnds.ts';
 import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../src/canalRecall/routing/walkBridges.ts';
+import { roundaboutRingKeys } from '../src/canalRecall/routing/roundaboutRings.ts';
+import { PARK_PATHS_EXTRACT, type ParkPathsExtract } from '../src/canalRecall/routing/parkPaths.ts';
+import { existsSync } from 'node:fs';
 
 const PIXELS_PER_METER = 3;
 const SIMPLIFICATION_TOLERANCE = 0.00003; // degrees, as constants.js
@@ -35,18 +38,25 @@ const features: Feature[] = process.env.WALK_BRIDGES === '0' ? streetFeatures : 
 type Way = { id: string; name: string; nodes: LatLon[] };
 const ways: Way[] = [];
 let closedRings = 0;
+let roundabouts = 0;
 let motorOnly = 0;
 const motorNames = motorOnlyNames(streetFeatures as Parameters<typeof motorOnlyNames>[0]);
-const waysOf = (list: Feature[]) => list.flatMap((feature) => {
+// Roundabout rings stay (roundaboutRings.ts, feedback 607c81d9); ROUNDABOUTS=0 measures the old drop (`?roundabouts=0`).
+const motorClosed = (feature: Feature) => isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name));
+const roundaboutKeys = process.env.ROUNDABOUTS === '0' ? new Set<string>()
+  : roundaboutRingKeys(streetFeatures, (index) => motorClosed(streetFeatures[index]));
+const keptRing = (featureIndex: number, pathIndex: number) => roundaboutKeys.has(`${featureIndex}:${pathIndex}`);
+const waysOf = (list: Feature[]) => list.flatMap((feature, featureIndex) => {
   if (isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name))) return [];
   return (feature.paths || (feature.path ? [feature.path] : [])).flatMap((line, index) => {
     if (!line || line.length < 2) return [];
     const first = line[0], last = line[line.length - 1];
-    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) return [];
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1] && !keptRing(featureIndex, index)) return [];
     return [{ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line }];
   });
 });
-for (const feature of features) {
+for (let featureIndex = 0; featureIndex < features.length; featureIndex++) {
+  const feature = features[featureIndex];
   // Street mode is cycling: the loader drops motorways, trunk autowegen and
   // names that are mostly motor road.
   const closed = isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name));
@@ -56,7 +66,10 @@ for (const feature of features) {
     const line = paths[index];
     if (!line || line.length < 2) continue;
     const first = line[0], last = line[line.length - 1];
-    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) { closedRings++; continue; }
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) {
+      if (!keptRing(featureIndex, index)) { closedRings++; continue; }
+      roundabouts++;
+    }
     ways.push({ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line });
   }
 }
@@ -154,7 +167,7 @@ const report = (label: string, segments: Segment[], mergeSize = MERGE_SIZE) => {
   return { nodes, groups, stranded, strandedWays: names };
 };
 
-console.log(`streets-routing (${routingSource()}): ${features.length} features, ${ways.length} open paths (${closedRings} closed rings skipped)`);
+console.log(`streets-routing (${routingSource()}): ${features.length} features, ${ways.length} open paths (${closedRings} closed rings skipped, ${roundabouts} roundabout rings kept)`);
 const simplified = buildSegments(true);
 const raw = buildSegments(false);
 console.log(`geometry: ${raw.reduce((n, s) => n + s.points.length, 0)} points raw → ${simplified.reduce((n, s) => n + s.points.length, 0)} after simplification`);
@@ -314,6 +327,17 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     ['Oosterpark path by the Tropenmuseum', 52.36227, 4.92220, 12],
     ['ASC SDW square, Heathrowstraat', 52.38599, 4.83218, 30],
     ['Radarweg office courtyard', 52.38745, 4.83378, 30],
+    // Feedback round 2026-11-28..30 (lane feedback-older-20261211). 607c81d9 "got stuck in here": the Derkinderenstraat
+    // roundabout's centre, 10.2 m from its ring and arms (the ride across the island is pinned in check-canal-car.ts).
+    // 3364e549 "can't drive here, should I be able to?": the rider stood on the A10 (Ringweg-West, a motorway bridge),
+    // closed to bikes by law (bikeAccess.ts); the service road beside it (4.3 m) joins the city.
+    // 48c3a4fe "need to not get stuck here": the Oosterdok quay's parking strip by the Prins Hendrikkade, 17.9 m from
+    // the quay path's nearest node. The 64 m way round to the Prins Hendrikkade (25 m off) is real: the strip between the
+    // parking and the quay path is a BGT scheiding muur (G0363.dc96085bd8434028ab0ff8b43e93af5f, a 0.4 m x 100 m seat
+    // wall, in the 2025 panorama), which the game now draws (groundExtras.ts plaza walls) so the guard has a cause.
+    ['Derkinderenstraat roundabout (607c81d9)', 52.359338, 4.840589, 12],
+    ['Service road beside the A10 (3364e549)', 52.351889, 4.842700, 10],
+    ['Oosterdok quay by the Prins Hendrikkade (48c3a4fe)', 52.372276, 4.910159, 20],
   ];
   const centre = componentOf.get(nearest(places[0][1], places[0][2]));
   console.log(`\nmotor-only ways dropped for cycling: ${motorOnly}`);
@@ -374,4 +398,65 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     if (!ok) failed = true;
   }
   if (failed) { console.error('A named walk link is not crossable.'); process.exitCode = 1; }
+}
+
+// Park footways (parkPaths.ts, lane street-leftovers-20261211, feedback 8ad71fbf "I should be able to bike into the
+// park"): the live graph with and without them, appended after the streets and walk links as osm-loader.js does under
+// `?parkPaths=1`, and the Vondelpark side paths by the Reyer Anslostraat pinned on the Dam's component. Reads the
+// published extract, else the staged one (PARK_PATHS_FILE overrides); with neither it says so and pins nothing.
+{
+  const file = process.env.PARK_PATHS_FILE
+    || [path.join('public/data/extracts/amsterdam', PARK_PATHS_EXTRACT), path.join('public/data/extracts/amsterdam/staging/park-paths', PARK_PATHS_EXTRACT)].find((f) => existsSync(f));
+  if (!file) console.log(`\npark paths: no ${PARK_PATHS_EXTRACT} published or staged; not measured`);
+  else {
+    const park = JSON.parse(await readFile(file, 'utf8')) as ParkPathsExtract;
+    const parkFeatures: Feature[] = park.ways.map((w) => ({ id: w.id, name: '', highway: 'footway', path: w.path }));
+    const base = process.env.WALK_BRIDGES === '0' ? streetFeatures : [...streetFeatures, ...walkFeatures];
+    const measure = (list: Feature[]) => {
+      const { nodes } = stitch(buildSegments(true, waysOf(list)), 10);
+      const groups = components(nodes);
+      return { nodes, groups, largest: groups[0]?.length || 0 };
+    };
+    const before = measure(base), after = measure([...base, ...parkFeatures]);
+    const km = (list: Feature[]) => list.reduce((m, f) => {
+      const line = f.path ?? [];
+      for (let i = 1; i < line.length; i++) {
+        const a = project(line[i - 1]), b = project(line[i]);
+        m += Math.hypot(a.x - b.x, a.y - b.y) / PIXELS_PER_METER;
+      }
+      return m;
+    }, 0) / 1000;
+    const deadBefore = deadEndNodes(base as Parameters<typeof deadEndNodes>[0]).length;
+    const deadAfter = deadEndNodes([...base, ...parkFeatures] as Parameters<typeof deadEndNodes>[0]).length;
+    console.log(`\npark paths (${file}): ${park.ways.length} ways, ${km(parkFeatures).toFixed(1)} km`);
+    console.log(`  without: ${before.nodes.size} nodes, ${before.groups.length} components, largest ${before.largest} (${(100 * before.largest / before.nodes.size).toFixed(1)}%), ${deadBefore} dead ends`);
+    console.log(`  with:    ${after.nodes.size} nodes, ${after.groups.length} components, largest ${after.largest} (${(100 * after.largest / after.nodes.size).toFixed(1)}%), ${deadAfter} dead ends; +${after.largest - before.largest} nodes on the largest component`);
+    const nearestIn = (graph: ReturnType<typeof measure>, lat: number, lon: number) => {
+      const target = project([lat, lon]);
+      let best: Node | null = null, bestDistance = Infinity;
+      for (const node of graph.nodes.values()) {
+        const distance = Math.hypot(node.x - target.x, node.y - target.y);
+        if (distance < bestDistance) { best = node; bestDistance = distance; }
+      }
+      return { node: best!, meters: bestDistance / PIXELS_PER_METER };
+    };
+    const componentOf = new Map<Node, number>();
+    after.groups.forEach((group, index) => { for (const node of group) componentOf.set(node, index); });
+    const dam = componentOf.get(nearestIn(after, 52.37310, 4.89260).node);
+    // [label, lat, lon, max metres to a graph node with park paths, min metres without them]
+    const pins: Array<[string, number, number, number, number]> = [
+      // 8ad71fbf: the Vondelpark side path (OSM w166764378, an untagged footway) 59 m west of the Reyer Anslostraat
+      // entrance, and the entrance footway (w7381922) itself.
+      ['Vondelpark side path west of the Reyer Anslostraat (8ad71fbf)', 52.357067, 4.858192, 3, 40],
+      ['Vondelpark entrance footway at the Reyer Anslostraat (8ad71fbf)', 52.357663, 4.860102, 3, 8],
+    ];
+    let failed = false;
+    for (const [label, lat, lon, maxWith, minWithout] of pins) {
+      const on = nearestIn(after, lat, lon), off = nearestIn(before, lat, lon);
+      const ok = componentOf.get(on.node) === dam && on.meters <= maxWith && off.meters >= minWithout;
+      console.log(`  ${label}: with ${on.meters.toFixed(1)} m${componentOf.get(on.node) === dam ? ' on the Dam component' : '  <-- cut off from the Dam'}, without ${off.meters.toFixed(1)} m${ok ? '' : '  <-- pin failed'}`);
+      if (!ok) failed = true;
+    }
+    if (failed) { console.error('A park-path pin failed.'); process.exitCode = 1; }
+  }
 }

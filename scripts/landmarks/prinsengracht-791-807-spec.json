@@ -1,0 +1,14 @@
+{
+ "id": "prinsengracht-791-807",
+ "name": "Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68",
+ "heightMetres": 18,
+ "galleryView": {"yawDeg": 220, "pitchDeg": 12},
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012177265 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 12 panden",
+ "identity": {
+  "addresses": "panden 0363100012177265 Prinsengracht 791; 0363100012177264 Prinsengracht 793; 0363100012167602 Prinsengracht 795-797; 0363100012167601 Prinsengracht 799; 0363100012167600 Prinsengracht 801; 0363100012177154 Prinsengracht 803; 0363100012177619 Prinsengracht 805-807; 0363100012177105 Nieuwe Spiegelstraat 60; 0363100012177257 Nieuwe Spiegelstraat 62; 0363100012177256 Nieuwe Spiegelstraat 64; 0363100012177262 Nieuwe Spiegelstraat 66; 0363100012177261 Nieuwe Spiegelstraat 68 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 4403 (791), 4404 (793), 4405 (795-797), 4406 (799), 4407 (801), 4408 (803), 4409 (805-807), 5530 (NS 60), 5531 (NS 62), 5532 (NS 64), 5533 (NS 66), 5534 (NS 68)"
+ },
+ "materialOverrides": {"greyBrick": "#3e3a38", "blue": "#5c5e62", "brick": "#5a3e33", "bronze": "#86664f", "red": "#7a4637", "stone": "#e8e6df", "sandstone": "#d8d0bd", "copper": "#6e4a2f", "concrete": "#7e7b75", "frame": "#eceae3", "dark": "#2b2d2f", "slate": "#4a4846"},
+ "attribution": {"title": "Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"}
+}

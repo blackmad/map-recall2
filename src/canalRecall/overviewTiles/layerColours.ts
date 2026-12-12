@@ -16,6 +16,7 @@ import { gardenTone, type GroundPalette } from '../ownGround/groundLook.js';
 import type { GroundLayer } from '../ownGround/groundCell.js';
 import { QUAY } from '../ownGround/water.js';
 import { DECK_TOP } from '../ownGround/decks.js';
+import { EXTRA_TONES } from '../ownGround/groundExtras.js';
 import { PARK_FURNITURE_COLOURS } from '../ownGround/parks.js';
 
 /** A flat tone: a CSS colour (`rgb(r,g,b)` or hex), an sRGB triple 0..255, or 'vertex' (the mesh's own colours). */
@@ -30,6 +31,8 @@ export function flatLayerTones(palette: GroundPalette): Partial<Record<GroundLay
     bollard: T.pavement, park: T.park, wood: T.wood, square: G.square.base, parking: G.parking, water: T.water,
     lawn: G.lawn, garden: gardenTone(G.lawn), bed: G.bed.soil, shrub: G.shrub.base, bark: G.bark, sand: G.sand, parkGravel: G.parkGravel, parkPath: G.parkPath, pond: G.pond, bare: G.bare.base,
     ballast: [...RAIL_TONES.ballast], track: [...RAIL_TONES.track],
+    // Ground extras (groundExtras.ts): pitch turf and clay courts.
+    turf: [...EXTRA_TONES.turf], clay: [...EXTRA_TONES.clay],
   };
 }
 

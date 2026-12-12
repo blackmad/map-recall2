@@ -136,11 +136,30 @@ test('renderer: no record leaves the template front byte-identical', () => {
   // letters on a white board (retailTemplates.ts LOOKS_N, BRAND_RULINGS); only febo moved.
   // Lane shop-interiors-20261211: the golden is the template path; the Storefronts 2.0 props (`?shop3dInteriors`,
   // default on) are budgeted in retailGround.test.ts, so the golden is taken with them off.
-  const g = globalThis as { __canalRecallShop3dInteriors?: boolean };
-  g.__canalRecallShop3dInteriors = false;
+  // signFlush, noEmptyBoard and propGround (default on since 12-12, shopFixFlags.ts) are pinned by their own tests, so
+  // the golden is taken with them off too.
+  // frontCoplanar (default on since 12-12, shopProps/flags.ts, feedback dbe03a9d) moves the later of each coplanar pair
+  // 4 mm out on brownBar, bike, greengrocer, florist and hairdresser; pinned by the dbe03a9d test below, so off here.
+  const g = globalThis as { __canalRecallShop3dInteriors?: boolean; __canalRecallSignFlush?: boolean; __canalRecallNoEmptyBoard?: boolean; __canalRecallPropGround?: boolean; __canalRecallFrontCoplanar?: boolean };
+  g.__canalRecallShop3dInteriors = false; g.__canalRecallSignFlush = false; g.__canalRecallNoEmptyBoard = false; g.__canalRecallPropGround = false; g.__canalRecallFrontCoplanar = false;
   try {
     for (const [t, h] of Object.entries(golden)) assert.equal(hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4)), h, t);
-  } finally { delete g.__canalRecallShop3dInteriors; }
+  } finally { delete g.__canalRecallShop3dInteriors; delete g.__canalRecallSignFlush; delete g.__canalRecallNoEmptyBoard; delete g.__canalRecallPropGround; delete g.__canalRecallFrontCoplanar; }
+});
+
+// Named regression dbe03a9d (David 12-11, Kinkerstraat by INDIANAWEG, "texture fighting"): with frontCoplanar on (the
+// default) no template front lays two colours in one plane; off, the five templates that had such pairs still do.
+test('dbe03a9d: frontCoplanar leaves no template front with coplanar faces of different colours', async () => {
+  const { RETAIL_TEMPLATES } = await import('../retailTemplates.js');
+  const { coplanarPairs } = await import('../shopProps/coplanar.js');
+  const g = globalThis as { __canalRecallFrontCoplanar?: boolean };
+  const pairs = () => Object.fromEntries(RETAIL_TEMPLATES.map(t => [t, coplanarPairs(retailFrontTris({ template: t, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4)).length]).filter(([, n]) => n));
+  try {
+    delete g.__canalRecallFrontCoplanar;
+    if (process.env.FRONT_COPLANAR !== '0') assert.deepEqual(pairs(), {});
+    g.__canalRecallFrontCoplanar = false;
+    assert.deepEqual(Object.keys(pairs()).sort(), ['bike', 'brownBar', 'florist', 'greengrocer', 'hairdresser']);
+  } finally { delete g.__canalRecallFrontCoplanar; }
 });
 
 test('fix round: dark by default; a painted pui or fascia colour stands only on a confident read; neutral fill', async () => {

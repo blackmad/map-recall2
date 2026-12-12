@@ -45,7 +45,37 @@ export const LATE_POSES: typeof SHOP_POSES = [
   { key: 'hema-816c73b2', label: '816c73b2 HEMA, Jan Pieter Heijestraat (interior)', target: [4.862965, 52.364772] },
   { key: 'hongkong-171d2e91', label: '171d2e91 Hong Kong, Kinkerstraat (Asian supermarket)', target: [4.863719, 52.365174] },
 ];
-const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+/** Long stores on a block (shopCellRooms.ts): the template front and the store's cells beyond it. */
+export const BLOCK_POSES: typeof SHOP_POSES = [
+  { key: 'ah-block-168275', label: 'Albert Heijn, 45 m block front (pand 0363100012168275)', target: [4.891796, 52.359713] },
+  { key: 'action-block-239578', label: 'Action, 33 m block front (pand 0363100012239578)', target: [4.930695, 52.357149] },
+];
+/** Feedback cause 1 (frontGround.ts: a store owns its ground storey), named regressions: David's Fysio Beter shot, the
+ *  bookshop corner and the six 12-11 notes; plus the two fronts a shown model replaces (cityExtras 'signature' hides the
+ *  pand: c7d09365 Giant under the bespoke GLB overtoom-197, 3f545a9d Kinkerstraat 224-242 under the block face
+ *  chunk-face-kinker-206-242), which no mesher flag reaches. */
+export const GROUND_POSES: typeof SHOP_POSES = [
+  { key: 'fysio-155872', label: 'Fysio Beter, Overtoom (doorcase before the glass, window heads behind it)', target: [4.869668, 52.361415] },
+  { key: 'boycott-131214', label: 'Boycott Books, Baarsjesweg (corner, cut cells)', target: [4.860141, 52.365318] },
+  { key: 'kinker-08b9ff6b', label: '08b9ff6b Kinkerstraat, Room (building under the store)', target: [4.87112, 52.367041] },
+  { key: 'kinker-0f9921f7', label: '0f9921f7 Kinkerstraat, Vitaminstore (only half the store)', target: [4.871812, 52.367005] },
+  { key: 'giant-c7d09365', label: 'c7d09365 Giant, Overtoom 197 (model overtoom-197 hides the front)', target: [4.870181, 52.361258] },
+  { key: 'kinker-3f545a9d', label: '3f545a9d Kinkerstraat 224-242 (block face hides the fronts: blank boards)', target: [4.865778, 52.365661] },
+];
+/** `?modelFronts=1` (modelFronts.ts): template shops under bespoke models, the board at the model's ground-storey top. */
+export const MODEL_POSES: typeof SHOP_POSES = [
+  { key: 'giant-c7d09365', label: 'c7d09365 Giant, Overtoom 197 (overtoom-197)', target: [4.870181, 52.361258], minM: 4, maxM: 16 },
+  { key: 'duchess-175847', label: 'Duchess, Spuistraat 172 (spuistraat-172)', target: [4.889353, 52.372811], minM: 4, maxM: 16 },
+  { key: 'hilfiger-168349', label: 'Tommy Hilfiger, Rokin 102 (rokin-102-leesmuseum)', target: [4.891825, 52.369373], minM: 4, maxM: 16 },
+  { key: 'anderekoek-176351', label: 'Andere Koek, Raadhuisstraat arcade (raadhuisstraat-galerij)', target: [4.88639, 52.373398], minM: 4, maxM: 16 },
+];
+/** Note 838bed6c: a front filling its short corner run wraps the corner (filledAsIs; extras-census --ground cornerWraps). */
+export const CORNER_POSES: typeof SHOP_POSES = [
+  { key: 'koffie-838bed6c', label: '838bed6c Koffie Salon, Eerste Helmersstraat (pand 0363100012162951)', target: [4.874649, 52.363255], minM: 5, maxM: 18 },
+  { key: 'corner-12170058', label: 'Jordaan corner shop (pand 0363100012170058)', target: [4.881209, 52.368647], minM: 5, maxM: 18 },
+  { key: 'corner-12169961', label: 'Jordaan corner shop (pand 0363100012169961)', target: [4.880974, 52.372281], minM: 5, maxM: 18 },
+];
+const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);

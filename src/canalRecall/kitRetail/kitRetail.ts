@@ -26,6 +26,8 @@ export interface ShopTemplateTable {
   buildings: Record<string, [number, number, number, string?, (0 | 1)?, unknown?]>;
   fsq?: string[];
   awnings?: Record<string, string>;
+  /** Lane shop-tenant-data-20261211 (shopTrades.ts fullSignWord): pand -> the business's whole sign name. */
+  names?: Record<string, string>;
 }
 
 export interface LiveShop {
@@ -39,6 +41,8 @@ export interface LiveShop {
   /** Source date (YYYY-MM-DD) of the table, or of the pand's own OSM check_date when newer. */
   asOf: string | null;
   awning?: string;
+  /** The table's whole sign name (`names`), when it has one: "JAN PIETER IJSJE" where `word` is a shortened board word. */
+  full?: string;
 }
 
 const DATE = /(\d{4}-\d{2}-\d{2})/;
@@ -62,7 +66,7 @@ export function liveShopOf(table: ShopTemplateTable, pandId: string, chainWord: 
   const tableDate = sourceDateOf(table.source);
   const asOf = [tableDate, checkDate ?? null].filter((d): d is string => !!d).sort().at(-1) ?? null;
   return {template, ...(word ? {word} : {}), ...(chainKey ? {chainKey} : {}), at: [row[1], row[2]], fsq: !!table.fsq?.includes(key), asOf,
-    ...(table.awnings?.[key] ? {awning: table.awnings[key]} : {})};
+    ...(table.awnings?.[key] ? {awning: table.awnings[key]} : {}), ...(!chainKey && table.names?.[key] ? {full: table.names[key]} : {})};
 }
 
 /**
@@ -275,10 +279,35 @@ export interface KitRetailInput {
    * colours and word, and paints a baked awning in the chain's awning colour (`dressShopSlot`). Absent = unchanged.
    */
   dress?: (chainKey: string) => ChainLook | undefined;
+  /**
+   * Lane shop-tenant-data-20261211 (coordinator 12-12, note 3f545a9d: on Kinkerstraat 224-242 only Sun City is lettered):
+   * the strip read a shop's name but no sign (Asian King, Cartagena), or no name at all, so the kit board is blank.
+   * When set, every baked shopfront with no sign is lettered (`letterBlankSlot`): with its own read name, else the live
+   * row's whole name (`names`) or word; a live-fresher name takes the whole name too. Absent = unchanged.
+   */
+  letterBlank?: boolean;
 }
 
 /** A chain's board as the street template draws it (retailChains.ts RetailChain: fascia, letters, awning, word). */
 export interface ChainLook { word: string; fascia: string; letters: string; awning?: string }
+
+const lumaOf = (hex: string) => { const v = parseInt(hex.slice(1), 16); return (0.2126 * (v >> 16 & 255) + 0.7152 * (v >> 8 & 255) + 0.0722 * (v & 255)) / 255; };
+/** Letters that differ from their board by less than this luma do not read (retailChainBoards.ts CHAIN_BOARD.minContrast). */
+export const KIT_LETTER_CONTRAST = 0.35;
+/**
+ * The chain board the kit dress letters (lane shop-tenant-data-20261211, note 989a4987: Intertoys' kit board drew pale
+ * grey with black letters, unreadable). The kit draws the chain's word, never its logo, so the street template's board
+ * (the logo cell's ground) is not enough: the board is the chain's measured one where a panorama read exists
+ * (retailChainBoards.ts measuredBoard), else the game's drawn board (retailChainLook.ts effectiveChainLook); letters the
+ * measured ink, else the table's, whichever reads on that board, else black or white (lettersFor). Of the table's 193
+ * chains, 12 letter within KIT_LETTER_CONTRAST of their board (Intertoys, Rituals, KFC, Dunkin', ...).
+ */
+export function kitChainLook(chain: ChainLook, measured?: {fascia: string; letters?: string}): ChainLook {
+  const fascia = measured?.fascia ?? chain.fascia;
+  const reads = (ink: string | undefined) => !!ink && /^#[0-9a-f]{6}$/i.test(ink) && Math.abs(lumaOf(ink) - lumaOf(fascia)) >= KIT_LETTER_CONTRAST;
+  const letters = reads(measured?.letters) ? measured!.letters! : reads(chain.letters) ? chain.letters : lettersFor(fascia);
+  return {...chain, fascia, letters};
+}
 
 /** A fabric awning with no measured extent covers the shop zone, not the whole front (`awning.fit: 'shop'`, feedback 340ca81f). */
 export function fitShopAwning<S extends ShopfrontIntent | undefined>(sf: S): S {
@@ -304,6 +333,25 @@ export function dressShopSlot(sf: ShopfrontIntent, chainKey: string, chain: Chai
   return {...sf, ...(sf.fascia ? {fasciaColour: fascia} : {}), sign, ...(awning ? {awning} : {}), evidence: sf.evidence ? `${sf.evidence}; ${note}` : note};
 }
 
+/** The text a blank board takes: the strip's own read name, else (one live business on the pand) the live whole name or
+ *  word; null when neither letters, or the strip saw a logo-only sign. */
+export function blankBoardText(sf: ShopfrontIntent, live: LiveShop | null, ownSlot: boolean): string | null {
+  if (sf.sign || LOGO_ONLY.test(sf.evidence ?? '')) return null;
+  const own = sf.name ? signTextOf(sf.name) : null;
+  if (own) return own;
+  if (!ownSlot || !live) return null;
+  return (live.full ? signTextOf(live.full) : null) ?? (live.word && nameKey(live.word).length >= 3 ? signTextOf(live.word) : null);
+}
+
+/** A sign on a baked shopfront that has none: the kit's board (or its glass, with no fascia) lettered in black or white,
+ *  whichever reads. Geometry and colours stay the strip's. */
+export function letterBlankSlot(sf: ShopfrontIntent, text: string): ShopfrontIntent {
+  const board = sf.fasciaColour ?? sf.colour;
+  const note = `kit retail: blank board lettered "${text}"`;
+  return {...sf, sign: {text, textColour: lettersFor(sf.fascia ? board : sf.colour), ...(sf.fascia ? {} : {mount: 'glazing' as const}), span: 0.7},
+    evidence: sf.evidence ? `${sf.evidence}; ${note}` : note};
+}
+
 /** One pand's slot decision over its fronts: one live business per pand, so a pand with two baked shops keeps both. */
 export function decidePand<F extends {shopfront?: ShopfrontIntent}>(fronts: readonly F[], live: LiveShop | null, groundFloorDate: string | null | undefined): {decision: SlotDecision; front: number} {
   const shops = fronts.map((f, k) => ({f, k})).filter(x => x.f.shopfront);
@@ -317,7 +365,11 @@ export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: 
   const decisions = new Map<string, SlotDecision>();
   const out = intents.map(intent => {
     const p = input.pands.get(intent.pandId);
-    const {decision, front} = decidePand(intent.fronts, p?.live ?? null, dates(intent.pandId));
+    const live = p?.live ?? null;
+    const picked = decidePand(intent.fronts, live, dates(intent.pandId)), front = picked.front;
+    // The whole name (`names`) where the live name wins: "JAN PIETER IJSJE", not its board word.
+    const full = input.letterBlank && picked.decision.use === 'live' && live?.full ? signTextOf(live.full) : null;
+    const decision = full ? {...picked.decision, word: full, liveName: live!.full} : picked.decision;
     decisions.set(intent.pandId, decision);
     const chainKey = p?.live?.chainKey, chain = chainKey && input.dress ? input.dress(chainKey) : undefined;
     // The fronts the chain dresses: the slot's front, or on a multi-shop pand (Intertoys, Bilderdijkstraat 135-139, a
@@ -325,10 +377,13 @@ export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: 
     const dressAt = new Set(!chain ? [] : front >= 0 ? [front] : intent.fronts.flatMap((f, k) => (f.shopfront && (namesAgree(bakedNameOf(f.shopfront), chain.word) || namesAgree(bakedNameOf(f.shopfront), p?.live?.word)) ? [k] : [])));
     // The dress also snaps every baked fabric awning without a measured extent to its shop zone (fitShopAwning).
     const snap = !!input.dress && intent.fronts.some(f => fitShopAwning(f.shopfront) !== f.shopfront);
-    if (decision.use !== 'live' && !dressAt.size && !snap) return intent;
+    const shopCount = intent.fronts.filter(f => f.shopfront).length;
+    const blank = (sf: ShopfrontIntent | undefined, k: number) => input.letterBlank && sf ? blankBoardText(sf, live, shopCount === 1 && k === front) : null;
+    if (decision.use !== 'live' && !dressAt.size && !snap && !intent.fronts.some((f, k) => blank(f.shopfront, k))) return intent;
     return {...intent, fronts: intent.fronts.map((f, k) => {
       const own = input.dress && f.shopfront ? fitShopAwning(f.shopfront) : f.shopfront;
-      const filled = k === front ? fillShopSlot(own!, decision) : own;
+      const slot = k === front ? fillShopSlot(own!, decision) : own;
+      const text = blank(slot, k), filled = text ? letterBlankSlot(slot!, text) : slot;
       const out = dressAt.has(k) ? dressShopSlot(filled!, chainKey!, chain!) : filled;
       return out === f.shopfront ? f : {...f, shopfront: out};
     })};

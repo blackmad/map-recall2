@@ -17,6 +17,10 @@ import { afterFerryMove, beginFerryFrame, leadingEdge, nearestWater, type FerryG
 import type { Terminal } from '../src/canalRecall/ferry/network';
 import { helm, ijFerryWorld, ijWaterTest, nearestRoadOf, sail, toLatLon as ijToLatLon, toWorld as ijToWorld } from './lib/ferryIjWorld';
 import { loadRoutingFeatures, routingSource } from './lib/routingFeatures';
+import { roundaboutRingKeys } from '../src/canalRecall/routing/roundaboutRings';
+import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/bikeAccess';
+import { PARK_PATHS_EXTRACT, parkPathWays, type ParkPathsExtract } from '../src/canalRecall/routing/parkPaths';
+import { existsSync } from 'node:fs';
 
 const options = { edgeTolerance: 12 };
 const road = (overrides: Partial<RoadContact> = {}): RoadContact => ({
@@ -348,17 +352,27 @@ const squares = JSON.parse(await readFile('public/data/extracts/amsterdam/square
 const bgtPlazas = (JSON.parse(await readFile(`public/data/extracts/amsterdam/${BGT_PLAZAS_EXTRACT}`, 'utf8')) as BgtPlazaExtract).features;
 // Walk-the-bike footbridges (walkBridges.ts, #405 q3): the published links, appended after the streets as osm-loader.js does.
 const walkBridges = JSON.parse(await readFile(`public/data/extracts/amsterdam/${WALK_BRIDGES_EXTRACT}`, 'utf8')) as WalkBridgeExtract;
-const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (streetIndex: number) => boolean, walk = false) => {
+// Roundabout rings the loader keeps (roundaboutRings.ts, feedback 607c81d9); `rings = false` is `?roundabouts=0`.
+const routingMotorNames = motorOnlyNames(routing as Parameters<typeof motorOnlyNames>[0]);
+const roundaboutKeys = roundaboutRingKeys(routing, index => isMotorOnlyHighway(routing[index].highway) || routingMotorNames.has(routing[index].name ?? ''));
+// Park footways (parkPaths.ts, `?parkPaths=1`, lane street-leftovers-20261211): the published extract, else the staged one
+// (null: neither; the park-path regression says so and is skipped until the integrator publishes).
+const parkPathsFile = [`public/data/extracts/amsterdam/${PARK_PATHS_EXTRACT}`, `public/data/extracts/amsterdam/staging/park-paths/${PARK_PATHS_EXTRACT}`].find(f => existsSync(f));
+const parkPaths = parkPathsFile ? JSON.parse(await readFile(parkPathsFile, 'utf8')) as ParkPathsExtract : null;
+const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (streetIndex: number) => boolean, walk = false, rings = true, park = false) => {
   const ways: OsmWay[] = [];
   routing.forEach((street, streetIndex) => (street.paths ?? (street.path ? [street.path] : [])).forEach((p, pathIndex) => {
     if (p.length < 2 || skipStreet?.(streetIndex)) return;
-    if (p.length > 3 && p[0][0] === p.at(-1)![0] && p[0][1] === p.at(-1)![1]) return;
+    if (p.length > 3 && p[0][0] === p.at(-1)![0] && p[0][1] === p.at(-1)![1] && !(rings && roundaboutKeys.has(`${streetIndex}:${pathIndex}`))) return;
     if (!p.some(q => metersBetween(q, centre) < radiusMetres)) return;
     const highway = street.highway || 'residential';
     ways.push({ id: `${streetIndex}:${pathIndex}`, nodes: p.map(([lat, lon]) => ({ lat, lon })), tags: { name: street.name, highway }, highway } as unknown as OsmWay);
   }));
   if (walk) {
     for (const way of walkLinkWays(walkBridges)) if (way.nodes.some(n => metersBetween([n.lat, n.lon], centre) < radiusMetres)) ways.push(way as unknown as OsmWay);
+  }
+  if (park) {
+    for (const way of parkPathWays(parkPaths)) if (way.nodes.some(n => metersBetween([n.lat, n.lon], centre) < radiusMetres)) ways.push(way as unknown as OsmWay);
   }
   const centreLL = { lat: centre[0], lon: centre[1] };
   const built = buildRoadSegments(ways, centreLL, { simplificationToleranceDegrees: 0.00003, roadWidths: PLAZA_ROAD_WIDTHS, defaultRoadWidth: 32 });
@@ -575,6 +589,19 @@ const deepestPoint = (polygon: Array<Array<[number, number]>>): [number, number]
   const tropenAfter = rideAlong(plazaWorld(tropenReport), tropenReport, tropenPath);
   assert.ok(tropenBefore.stops > 20, `Oosterpark path: without the D2 footways the path is off every corridor (${tropenBefore.stops}/${tropenBefore.steps} m blocked)`);
   assert.equal(tropenAfter.stops, 0, `Oosterpark path by the Tropenmuseum (6d9d7ddd): rideable from the report position west along the path (${tropenAfter.stops}/${tropenAfter.steps} m blocked)`);
+  // 8ad71fbf (2026-12-11, build af0f92e) "I should be able to bike into the park": the rider at the end of the Reyer
+  // Anslostraat, facing the Vondelpark's west end. Its side paths are untagged footways (w7381922, w217618030,
+  // w166764378), so the bike stopped at the park edge. With park paths (`?parkPaths=1`, parkPaths.ts) the ride from the
+  // report position along them, 190 m south-west into the park, is on a corridor all the way; without them it is not.
+  if (parkPaths) {
+    const vondelReport: [number, number] = [52.357845, 4.860617];
+    const vondelPath: Array<[number, number]> = [[52.357814, 4.860681], [52.357663, 4.860102], [52.357573, 4.859848], [52.357429, 4.859628], [52.35722, 4.858799], [52.357067, 4.858192], [52.356775, 4.857028]];
+    const vondelBefore = rideAlong(plazaWorld(vondelReport, 500), vondelReport, vondelPath);
+    const vondelAfter = rideAlong(plazaWorld(vondelReport, 500, undefined, true, true, true), vondelReport, vondelPath);
+    assert.ok(vondelBefore.stops > 100, `Vondelpark (8ad71fbf): without park paths the side path is off every corridor (${vondelBefore.stops}/${vondelBefore.steps} m blocked)`);
+    assert.equal(vondelAfter.stops, 0, `Vondelpark (8ad71fbf): with park paths the side path rides from the Reyer Anslostraat into the park (${vondelAfter.stops}/${vondelAfter.steps} m blocked)`);
+    console.log(`Vondelpark park paths (8ad71fbf, ${parkPathsFile}): ${vondelBefore.stops}/${vondelBefore.steps} m blocked without, ${vondelAfter.stops} with`);
+  } else console.log(`Vondelpark park paths (8ad71fbf): no ${PARK_PATHS_EXTRACT} published or staged; not checked`);
   // 637f346b "should be able to ride here" (ASC SDW forecourt, Heathrowstraat) and 4f47f105 (the Radarweg office
   // courtyard off Barajasweg): the bike stands on the corridor edge and open paving lies beside it. OSM has no rideable way
   // there (only unmarked paving_stones footways w1444682609, w1425820505-7: foot access, not bicycle=yes) and no pedestrian
@@ -915,6 +942,29 @@ let deadEndSummary = '';
   const stammen = open.toWorld(52.343511, 4.8509681);
   assert.ok(open.blocked(stammen.x, stammen.y, open.bgt), 'the Stammenbrug (steps, no ramp) stays closed');
   deadEndSummary += `; Kleine Jan Wilsbrug (bdbf1bf2): walked over in ${crossSeconds.toFixed(1)} s at <= ${cap.toFixed(0)} px/s (?walkBridges=0: stops at ${stuck.metres.toFixed(1)} m), Stammenbrug closed`;
+}
+
+{
+  // Named regression (feedback 607c81d9, 2026-11-30, build a879e11, "got stuck in here"): the roundabout where the
+  // Derkinderenstraat crosses the Johan Jongkindstraat (Nieuw-West), a closed tertiary ring of radius 11 m (routing
+  // 7996:0 / 12580:0, no name). osm-loader.js dropped every closed ring as an area outline, so the roundabout was not a
+  // corridor: the north and south Derkinderenstraat ends stop on the ring 23 m apart and a rider going straight on
+  // stood on the island with 6 m of nothing ahead, and the dead-end rule turned him round. Roundabout rings now stay
+  // (roundaboutRings.ts); `?roundabouts=0` (rings = false) is the old drop.
+  const report: [number, number] = [52.359303, 4.840603];
+  const southEnd: [number, number] = [52.359230, 4.840600];
+  const north: [number, number] = [52.359750, 4.840600];
+  const east: [number, number] = [52.359338, 4.840900];
+  const old = plazaWorld(report, 400, undefined, false, false);
+  const kept = plazaWorld(report, 400);
+  const across = old.ride(southEnd, north, old.bgt), through = kept.ride(southEnd, north, kept.bgt);
+  assert.ok(across.stops > 0, `Derkinderenstraat roundabout (607c81d9), ?roundabouts=0: straight across the island is blocked (${across.stops}/${across.steps} m)`);
+  assert.equal(through.stops, 0, `Derkinderenstraat roundabout (607c81d9): straight on from the south arm rides to the north arm (${through.stops}/${through.steps} m blocked)`);
+  const rk = kept.toWorld(...report);
+  assert.equal(kept.blocked(rk.x, rk.y, kept.bgt), false, 'Derkinderenstraat roundabout (607c81d9): the report position rides');
+  const eastSteps = kept.reachable(report, east, kept.bgt);
+  assert.ok(eastSteps !== null && eastSteps < 40, `Derkinderenstraat roundabout (607c81d9): the east arm is reached round the ring (${eastSteps} m)`);
+  deadEndSummary += `; Derkinderenstraat roundabout (607c81d9): straight on ${across.stops} m blocked before, 0 after; ${roundaboutKeys.size} roundabout ring paths kept`;
 }
 
 {

@@ -1,0 +1,206 @@
+// Short dips under streets filled (lane street-leftovers-20261211 round 2; feedback 6aefafbb, Cornelis Lelylaan by
+// BRU0386: "road should probably be a bridge of some sort rather than dipping up and down?").
+//
+// The relief is AHN's ground model, which filters a road off a culvert or a short overpass the way it filters a bridge
+// deck: the ground under it is interpolated from the banks or the water, so a street with no bridge tag over a culvert
+// dips 1–2 m and climbs out again (Lelylaan: −2 m beside BRU0386 under ordinary road). The survey's street polygons
+// drape on that hollow. Here each street way's centreline profile is sampled every DIP_STEP_M; a depression in it (the
+// profile below the line between its two rims, the 1-D "filled" profile of trapping-rain-water) whose length is at most
+// at most DIP_DRY_MAX_M and DIP_DRY_DEPTH_M deep, or at most DIP_MAX_M with water across the street from its deepest
+// station but not from its rims (a culvert: the water runs on under it, DIP_WATER_REACH_M), and at least DIP_MIN_M deep,
+// is a dip. Its fill is the straight line between the rims, carried over the
+// way's half-width plus DIP_PAD_M and blended to the relief over DIP_BLEND_M beside it; GroundSurface.ground takes the
+// higher of the relief and the fill, so the street, its pavements and the rider run level across. Not filled: a dip a
+// bridge way crosses over (an underpass the street dives into), a dip deeper than DIP_DEPTH_MAX_M, a dip whose rims
+// differ by more than DIP_RIM_GRADE of its length (a slope, not a hollow), tunnels and bridges themselves.
+//
+// `?streetDips=1` (groundFixes.ts GROUND_TRIALS); off, no fill is planned and the relief is unchanged.
+import type { HeightFn, Vec2 } from './surface.js';
+
+export const DIP_STEP_M = 1;
+/**
+ * Longest dip filled over a culvert, metres: AHN interpolates the filtered street from the banks, so the hollow runs well
+ * past the water's width (the Lelylaan cycle path: 0.8 m down to −2.2 m and up to 1.9 m over about 48 m).
+ */
+export const DIP_MAX_M = 60;
+/** A dip with no water evidence is filled only up to this long and this deep (AHN's noise and small filtered spans). */
+export const DIP_DRY_MAX_M = 20, DIP_DRY_DEPTH_M = 1;
+/** Culvert evidence: water within this distance across the street from the dip's deepest station, none from its rims. */
+export const DIP_WATER_REACH_M = 25;
+/** Shallowest dip filled, metres (under it AHN's noise and the camber). */
+export const DIP_MIN_M = 0.3;
+/** Deepest dip filled, metres. */
+export const DIP_DEPTH_MAX_M = 4;
+/** Rims may differ by at most this grade over the dip's length. */
+export const DIP_RIM_GRADE = 0.06;
+/** The fill reaches this far past the way's half-width, then blends to the relief over DIP_BLEND_M. */
+export const DIP_PAD_M = 1, DIP_BLEND_M = 2;
+/** Street classes whose dips are filled. */
+export const DIP_HIGHWAYS = new Set(['motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'service', 'pedestrian', 'cycleway', 'footway', 'path', 'busway', 'bus_guideway']);
+
+export interface DipWay { id: number; points: readonly Vec2[]; half: number; tags: Record<string, string> }
+export interface Fill {
+  id: string;
+  /** Stations along the centreline over the dip and its rims, local metres. */
+  pts: Vec2[];
+  /** The fill's level at each station (scene z). */
+  z: number[];
+  /** Half-width of the full fill. */
+  half: number;
+  bbox: [number, number, number, number];
+  /** Deepest point under the chord, metres. */
+  depth: number;
+  /** The OSM ways under its stations. */
+  ways: number[];
+  /** Water beside the deepest station, not the rims: a culvert. */
+  culvert: boolean;
+  /** Water beside the street under the fill (past the street's own half-width) on a DIP_WET_RES_M grid over `bbox` (1: wet), row-major from (bbox[0], bbox[1]): the fill never lifts the ground over water beside the street (a culvert's open light wells stay open). */
+  wet?: Uint8Array;
+  wetW?: number;
+}
+/** The fill's water mask resolution, metres. */
+export const DIP_WET_RES_M = 0.5;
+
+const isBridge = (t: Record<string, string>) => !!t.bridge && t.bridge !== 'no';
+const isTunnel = (t: Record<string, string>) => !!t.tunnel && t.tunnel !== 'no';
+const cross = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean => {
+  const o = (p: Vec2, q: Vec2, r: Vec2) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+};
+
+/** Stations every `step` along a polyline. */
+function sample(points: readonly Vec2[], step: number): Vec2[] {
+  const out: Vec2[] = [points[0]];
+  let carry = 0;
+  for (let i = 0; i + 1 < points.length; i++) {
+    const a = points[i], b = points[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let s = step - carry;
+    while (s <= L) { out.push([a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L]); s += step; }
+    carry = L - (s - step);
+  }
+  const last = points[points.length - 1], p = out[out.length - 1];
+  if (Math.hypot(last[0] - p[0], last[1] - p[1]) > 0.2) out.push(last);
+  return out;
+}
+
+export interface DipStats { ways: number; dips: number; metres: number; /** Fills over a culvert (water beside the deepest station). */ culverts: number; skipped: { long: number; deep: number; slope: number; underpass: number; dry: number } }
+export const emptyDipStats = (): DipStats => ({ ways: 0, dips: 0, metres: 0, culverts: 0, skipped: { long: 0, deep: 0, slope: 0, underpass: 0, dry: 0 } });
+
+/**
+ * The fills of `ways` (only those `owns` takes; every bridge way in `ways` is an underpass test). `relief`: the measured
+ * relief alone (no fills), scene z.
+ */
+export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean = () => false): { fills: Fill[]; stats: DipStats } {
+  const fills: Fill[] = [], stats = emptyDipStats();
+  const bridges = ways.filter(w => isBridge(w.tags));
+  for (const chain of dipChains(ways)) {
+    // The chain's stations, each way sampled from its own first point; the half-width of the way under each station.
+    const S: Vec2[] = [], H: number[] = [], I: number[] = [];
+    for (const w of chain) { const pts = sample(w.points, DIP_STEP_M); for (let i = S.length ? 1 : 0; i < pts.length; i++) { S.push(pts[i]); H.push(w.half); I.push(w.id); } }
+    const w = chain[0], n = S.length;
+    if (n < 3) continue;
+    const r = S.map(p => relief(p[0], p[1]));
+    // The filled profile: min(max prefix, max suffix).
+    const pre = new Float64Array(n), suf = new Float64Array(n);
+    for (let i = 0; i < n; i++) pre[i] = Math.max(i ? pre[i - 1] : -Infinity, r[i]);
+    for (let i = n - 1; i >= 0; i--) suf[i] = Math.max(i < n - 1 ? suf[i + 1] : -Infinity, r[i]);
+    let found = false;
+    for (let i = 1; i < n - 1;) {
+      if (Math.min(pre[i], suf[i]) - r[i] <= 0.02) { i++; continue; }
+      let j = i; while (j + 1 < n - 1 && Math.min(pre[j + 1], suf[j + 1]) - r[j + 1] > 0.02) j++;
+      const a = i - 1, b = j + 1; i = j + 1;
+      // Depth under the chord between the rims.
+      let depth = 0, low = a;
+      for (let k = a + 1; k < b; k++) { const d = r[a] + (r[b] - r[a]) * (k - a) / (b - a) - r[k]; if (d > depth) { depth = d; low = k; } }
+      if (depth < DIP_MIN_M) continue;
+      const len = (b - a) * DIP_STEP_M;
+      if (len > DIP_MAX_M) { stats.skipped.long++; continue; }
+      if (depth > DIP_DEPTH_MAX_M) { stats.skipped.deep++; continue; }
+      // A culvert: water across the street from its deepest station, on a side where the rims have none (the water runs
+      // under the street there; a path sunk along a quay has the water beside its rims too).
+      const dx = S[Math.min(n - 1, low + 1)][0] - S[Math.max(0, low - 1)][0], dy = S[Math.min(n - 1, low + 1)][1] - S[Math.max(0, low - 1)][1], dl = Math.hypot(dx, dy) || 1;
+      const ray = (k: number, sgn: number) => { for (let t = 2; t <= DIP_WATER_REACH_M; t += 1) if (wet(S[k][0] - sgn * dy / dl * t, S[k][1] + sgn * dx / dl * t)) return true; return false; };
+      const culvert = [1, -1].some(sgn => ray(low, sgn) && !ray(a, sgn) && !ray(b, sgn));
+      if (!culvert && (len > DIP_DRY_MAX_M || depth > DIP_DRY_DEPTH_M)) { stats.skipped.dry++; continue; }
+      if (Math.abs(r[b] - r[a]) > DIP_RIM_GRADE * len + DIP_MIN_M) { stats.skipped.slope++; continue; }
+      let under = false;
+      for (const br of bridges) for (let q = 0; q + 1 < br.points.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br.points[q], br.points[q + 1])) under = true;
+      if (under) { stats.skipped.underpass++; continue; }
+      let hw = 0; for (let k = a; k <= b; k++) hw = Math.max(hw, H[k]);
+      const pts = S.slice(a, b + 1), z = pts.map((_, k) => r[a] + (r[b] - r[a]) * k / (b - a)), half = hw + DIP_PAD_M, pad = half + DIP_BLEND_M;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const p of pts) { x0 = Math.min(x0, p[0] - pad); y0 = Math.min(y0, p[1] - pad); x1 = Math.max(x1, p[0] + pad); y1 = Math.max(y1, p[1] + pad); }
+      const W = Math.ceil((x1 - x0) / DIP_WET_RES_M), Hh = Math.ceil((y1 - y0) / DIP_WET_RES_M), mask = new Uint8Array(W * Hh);
+      let anyWet = false;
+      // Water beside the street (past its own half-width): under the street itself the fill holds (the street is drawn there).
+      const lateral = (x: number, y: number) => { let d = Infinity; for (let k = 0; k + 1 < pts.length; k++) { const A = pts[k], B = pts[k + 1], ex = B[0] - A[0], ey = B[1] - A[1], L = ex * ex + ey * ey || 1, t = Math.max(0, Math.min(1, ((x - A[0]) * ex + (y - A[1]) * ey) / L)); d = Math.min(d, Math.hypot(x - A[0] - t * ex, y - A[1] - t * ey)); } return d; };
+      for (let gy = 0; gy < Hh; gy++) for (let gx = 0; gx < W; gx++) {
+        const x = x0 + (gx + 0.5) * DIP_WET_RES_M, y = y0 + (gy + 0.5) * DIP_WET_RES_M;
+        if (wet(x, y) && lateral(x, y) > hw) { mask[gy * W + gx] = 1; anyWet = true; }
+      }
+      fills.push({ ...(anyWet ? { wet: mask, wetW: W } : {}), id: `${w.id}:${Math.round(S[a][0] * 10)}:${Math.round(S[a][1] * 10)}`, pts, z, half, bbox: [x0, y0, x1, y1], depth, ways: [...new Set(I.slice(a, b + 1))], culvert });
+      stats.dips++; stats.metres += len; found = true; if (culvert) stats.culverts++;
+    }
+    if (found) stats.ways += chain.length;
+  }
+  return { fills, stats };
+}
+
+const pkey = (p: Vec2) => `${Math.round(p[0] * 10)}:${Math.round(p[1] * 10)}`;
+/** Largest turn where two street ways join into one profile. */
+export const DIP_CHAIN_TURN_DEG = 35;
+
+/**
+ * Street ways (DIP_HIGHWAYS, not bridges or tunnels) joined end to end where one runs straight on from the other within
+ * DIP_CHAIN_TURN_DEG, each way in one chain, in id order: a dip at the node two ways share is one dip (the Lelylaan
+ * cycle path's culvert lies at the node between OSM 122528707 and 37115622).
+ */
+export function dipChains(ways: readonly DipWay[]): DipWay[][] {
+  const list = ways.filter(w => DIP_HIGHWAYS.has(w.tags.highway) && !isBridge(w.tags) && !isTunnel(w.tags) && w.points.length >= 2).sort((a, b) => a.id - b.id);
+  const ends = new Map<string, DipWay[]>();
+  for (const w of list) for (const p of [w.points[0], w.points[w.points.length - 1]]) (ends.get(pkey(p)) ?? ends.set(pkey(p), []).get(pkey(p))!).push(w);
+  const used = new Set<number>(), cos = Math.cos(DIP_CHAIN_TURN_DEG * Math.PI / 180), out: DipWay[][] = [];
+  const unit = (a: Vec2, b: Vec2): Vec2 => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  const next = (p: Vec2, dir: Vec2): DipWay | null => {
+    let best: DipWay | null = null, bestC = cos;
+    for (const o of ends.get(pkey(p)) ?? []) {
+      if (used.has(o.id)) continue;
+      const pts = pkey(o.points[0]) === pkey(p) ? o.points : [...o.points].reverse(), d = unit(pts[0], pts[1]), c = d[0] * dir[0] + d[1] * dir[1];
+      if (c >= bestC) { bestC = c; best = o; }
+    }
+    return best;
+  };
+  const from = (w: DipWay, p: Vec2): DipWay => (pkey(w.points[0]) === pkey(p) ? w : { ...w, points: [...w.points].reverse() });
+  for (const w of list) {
+    if (used.has(w.id)) continue;
+    used.add(w.id);
+    const chain = [w];
+    for (;;) { const l = chain[chain.length - 1], m = l.points.length, o = next(l.points[m - 1], unit(l.points[m - 2], l.points[m - 1])); if (!o) break; used.add(o.id); chain.push(from(o, l.points[m - 1])); }
+    for (;;) { const f = chain[0], o = next(f.points[0], unit(f.points[1], f.points[0])); if (!o) break; used.add(o.id); const r = from(o, f.points[0]); chain.unshift({ ...r, points: [...r.points].reverse() }); }
+    out.push(chain);
+  }
+  return out;
+}
+
+const smooth01 = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+
+/** The fill's level at (x, y) blended toward `r` (the relief there), or NaN off the fill. */
+export function fillAt(f: Fill, x: number, y: number, r: number): number {
+  if (x < f.bbox[0] || x > f.bbox[2] || y < f.bbox[1] || y > f.bbox[3]) return NaN;
+  if (f.wet && f.wetW && f.wet[Math.floor((y - f.bbox[1]) / DIP_WET_RES_M) * f.wetW + Math.floor((x - f.bbox[0]) / DIP_WET_RES_M)]) return NaN;
+  let best = Infinity, z = NaN, endW = 1;
+  const n = f.pts.length;
+  for (let i = 0; i + 1 < n; i++) {
+    const a = f.pts[i], b = f.pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+    const t = ((x - a[0]) * dx + (y - a[1]) * dy) / L, tc = Math.max(0, Math.min(1, t));
+    const d = Math.hypot(x - a[0] - tc * dx, y - a[1] - tc * dy);
+    if (d < best) {
+      best = d; z = f.z[i] + (f.z[i + 1] - f.z[i]) * tc;
+      // Past the fill's first or last station the level falls back to the relief (the rims are on it already).
+      const over = (i === 0 && t < 0 ? -t : i === n - 2 && t > 1 ? t - 1 : 0) * Math.sqrt(L);
+      endW = 1 - smooth01(over / DIP_BLEND_M);
+    }
+  }
+  const w = (1 - smooth01((best - f.half) / DIP_BLEND_M)) * endW;
+  return w <= 0 ? NaN : r + w * (z - r);
+}

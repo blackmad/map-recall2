@@ -13,6 +13,7 @@ import {
   pyramidalRoofMesh,
   wantsPyramidalRoof,
 } from '../../../src/canalRecall/pyramidalRoof.ts';
+import { capsMergeOn, mergeCaps } from '../../../src/canalRecall/engine/capsMerge.ts';
 
 const { THREE } = window.CanalRecallThree;
 
@@ -72,9 +73,17 @@ export class PyramidalRoofs {
     this._hiddenReasons = new Map([['surveyed-envelope', new Set(map._surveyedEnvelopeRoofIds || [])]]);
     this._sharedRoot = new THREE.Group();
     this._sharedRoot.name = 'osm-pyramidal-roofs';
+    // One draw for every visible cap (src/canalRecall/engine/capsMerge.ts; `?capsMerge=0` draws a mesh each).
+    this._merge = capsMergeOn();
+    this._mergeDirty = false;
+    this._merged = null;
     this.sharedFrame?.register('pyramidal-roofs', {
       root: this._sharedRoot,
-      beforeRender: () => { this._warmProgram(); return this.enabled && this._entries.length > 0; },
+      beforeRender: () => {
+        this._warmProgram();
+        if (this._merge && this._mergeDirty) this._rebuildMerged();
+        return this.enabled && (this._merge ? !!this._merged : this._entries.length > 0);
+      },
       revision: () => this._hiddenRevision,
     }, { order: options.sharedOrder ?? 40 });
     map._pyramidalRoofs = this;
@@ -99,6 +108,7 @@ export class PyramidalRoofs {
     for (const entry of this._entries) {
       entry.mesh.visible = !entry.ids.some(id => this._hiddenIds.has(id));
     }
+    this._mergeDirty = true;
     this.map.triggerRepaint();
   }
 
@@ -125,8 +135,9 @@ export class PyramidalRoofs {
     for (const entry of this._entries) if (!used.has(entry)) this._disposeEntry(entry);
     if (!this._keepCaps) this._capOf = null;
     // Re-adding moves a kept holder to the end: the root's children end in the new list's order, as a rebuild left them.
-    for (const entry of entries) this._sharedRoot.add(entry.holder);
+    if (!this._merge) for (const entry of entries) this._sharedRoot.add(entry.holder);
     this._entries = entries;
+    this._mergeDirty = true;
     this.debugCount = entries.length;
     this.debugRadii = entries.map(entry => entry.mesh.geometry.boundingSphere?.radius ?? null);
     this.map.triggerRepaint();
@@ -183,6 +194,8 @@ export class PyramidalRoofs {
       mesh.visible = !ids.some(id => this._hiddenIds.has(id));
       mesh.frustumCulled = false;
       const transform = mercatorTransform(this.maplibregl, meshData.originLng, meshData.originLat);
+      const coordinate = this.maplibregl.MercatorCoordinate.fromLngLat([meshData.originLng, meshData.originLat], 0);
+      const linear = new THREE.Color(parseColour(meshData.colour));
       const holder = new THREE.Group();
       holder.matrixAutoUpdate = false;
       holder.matrix.copy(transform);
@@ -192,6 +205,7 @@ export class PyramidalRoofs {
         mesh,
         holder,
         transform,
+        mergePart: { positions, indices: meshData.indices, colour: [linear.r, linear.g, linear.b], origin: [coordinate.x, coordinate.y, coordinate.z], units: coordinate.meterInMercatorCoordinateUnits() },
         id: props.osmId || props.id || null,
         ids,
         maxRadius,
@@ -209,10 +223,42 @@ export class PyramidalRoofs {
     geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
     geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(9), 3));
     geometry.setIndex(new THREE.Uint16BufferAttribute([0, 1, 2], 1));
-    const anchor = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9, metalness: 0, flatShading: true }));
+    // The merged caps draw with vertex colours: the anchor holds that program (and only that one) when merging.
+    if (this._merge) geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(9), 3));
+    const anchor = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9, metalness: 0, flatShading: true, vertexColors: this._merge }));
     this.sharedFrame.constructor.setShadows(anchor, true, true);
     this._programAnchor = anchor;
     this.sharedFrame.compileAsync(anchor);
+  }
+
+  /** The visible caps as one mesh (one draw, one shadow draw), rebuilt when the caps or the hidden set change. */
+  _rebuildMerged() {
+    this._mergeDirty = false;
+    if (this._merged) {
+      this._merged.holder.parent?.remove(this._merged.holder);
+      this._merged.mesh.geometry.dispose();
+      this._merged = null;
+    }
+    const merged = mergeCaps(this._entries.filter(entry => entry.mesh.visible).map(entry => entry.mergePart));
+    if (!merged) return;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(merged.positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(merged.colours, 3));
+    geometry.setIndex(new THREE.BufferAttribute(merged.indices, 1));
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
+    this._mergedMaterial ??= new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9, metalness: 0, flatShading: true, vertexColors: true });
+    const mesh = new THREE.Mesh(geometry, this._mergedMaterial);
+    mesh.name = 'pyramidal-caps';
+    mesh.frustumCulled = false;
+    const holder = new THREE.Group();
+    holder.matrixAutoUpdate = false;
+    holder.matrix.makeTranslation(merged.origin[0], merged.origin[1], merged.origin[2]).scale(new THREE.Vector3(merged.units, -merged.units, merged.units));
+    holder.add(mesh);
+    this.sharedFrame?.constructor.setShadows(mesh, true, true);
+    this._sharedRoot.add(holder);
+    this._merged = { mesh, holder, triangles: merged.triangles };
+    this._hiddenRevision = (this._hiddenRevision || 0) + 1;
   }
 
   _disposeEntry(entry) {

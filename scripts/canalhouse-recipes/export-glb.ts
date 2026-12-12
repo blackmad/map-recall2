@@ -5,6 +5,7 @@ import * as T from 'three';
 import {Document, NodeIO} from '@gltf-transform/core';
 import {dedup, prune, weld, quantize} from '@gltf-transform/functions';
 import {KHRMeshQuantization} from '@gltf-transform/extensions';
+import {gridWallUvsOn, wallGridUvs} from '../../src/canalRecall/look/windowGridUvs.ts';
 import {canalhouseRoofUvs, canalhouseRoofMaterialPresets, type CanalhouseRoofMaterialPreset} from '../../src/canalRecall/canalhouseRoofMaterials.ts';
 
 export interface CanalhouseGlbOptions {
@@ -81,6 +82,8 @@ export async function canalhouseGroupToGlb(id: string, group: T.Object3D, option
       // roofs: eave/down-slope metres so tile courses run along the eaves on every slope.
       if (slot === 'glass') appendAll(bucket.uvs, paneUvs(positions));
       else if (surface === 'roof') appendAll(bucket.uvs, canalhouseRoofUvs(geometry, 1).array);
+      // the shader window grid's walls: u along the wall, so bays keep their pitch and line up across jogs (4c7e50dc)
+      else if (object.material.userData?.windowGrid === true && gridWallUvsOn()) appendAll(bucket.uvs, wallGridUvs(positions));
       else appendAll(bucket.uvs, metreBoxUvs(positions));
     }
     appendAll(bucket.positions, geometry.getAttribute('position').array);

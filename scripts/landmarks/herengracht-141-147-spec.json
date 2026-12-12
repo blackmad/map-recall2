@@ -1,0 +1,29 @@
+{
+ "id": "herengracht-141-147",
+ "name": "Herengracht 141 and 147",
+ "heightMetres": 23,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 12
+ },
+ "bagYear": 1906,
+ "surveyedSource": "BAG pand 0363100012176013 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012176013 Herengracht 141; 0363100012176005 Herengracht 147 (BAG, monumenten register)",
+  "monuments": "rijksmonument 1559 (147)"
+ },
+ "materialOverrides": {
+  "brick": "#a26450",
+  "bronze": "#7a5a49",
+  "stone": "#e8e6df",
+  "gold": "#b9b0a0",
+  "concrete": "#7e7b75",
+  "frame": "#eceae3",
+  "dark": "#2b2d2f",
+  "slate": "#4a4846"
+ },
+ "attribution": {
+  "title": "Herengracht 141 and 147",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"
+ }
+}

@@ -1,5 +1,144 @@
 # Canal Recall — what is built
 
+## Round 46 (2026-12-12): the shop owns its ground storey, street fixes on by default, flags, four buildings, three monument passes
+
+- **Why this round.** David's shop feedback, clustered by cause (feedback-systemic rule, 12-11): the biggest
+  cause was that a house and its shop both drew the ground storey, so door frames, steps, flower boxes and house
+  windows stood inside shop windows. Most of the other changes were flags built on 12-11 and turned on after
+  the 12-12 A/B round (`_pruned-sheets/flag-flips-20261211/pairs/`). Each one has its `?name=0` / `ENV=0` off
+  switch.
+- **Ground storey owned by the store** (lane/shop-interiors, a9a1c46d12). Where a store has a front, its house
+  cells under the store draw no house parts. Measured over 11,048 shop pands: house cells under stores went
+  from 76 km to 0.3 km, and street extras from 5,757 pands to 30. Fysio Beter (Overtoom) is the pinned
+  example. The cell-room tier cuts each whole pane of a template pand's side-wall shop cells out of the wall,
+  so the store's 3D room shows through (HEMA Kinkerstraat 313). It costs triangles: belt-24s is +26k over its
+  ceiling, +41k of that from rooms (TODO, CI).
+- **Corner wrap owns its chamfer** (round 2, 8d4a13d46c). A corner shop's two runs and the short chamfer edges
+  between them draw as one store. 1,854 pands wrap, 1,091 of them new; 820 have a chamfer. Koffie Salon
+  (note 838bed6c) had a house window in its 2 m chamfer and is now one run. Open: the chamfer's dark backing
+  reads as a black slab at the Laurierboom, so it should take a door or glass.
+- **Shop fixes on by default** (22118bfebb):
+  - `signFlush`: the sign is one colour, with no word plate behind the letters.
+  - `noEmptyBoard`: a front with no name gets no blank board.
+  - `propGround`: bikes and other props stand on the pavement, not inside the window.
+  - `extrasGrid` (1441390f51): window bars and first-floor railings follow the run's own window grid; there are
+    no dice grilles, and no dice light-well railing across a door (on 1,499 walls).
+  - With `signFlush` on, `?lookAtlas=extract` is refused until the shipped atlas is repainted.
+  - `check:facade-extras` now lists the parts that moved off the dice as forced-only (5bf457e04b).
+- **Feedback-older round 3** (1e9e2622d4):
+  - Shop, food and bike POI labels are dropped where a storefront sign names the shop, because the label
+    floated in front of the sign.
+  - The grey dice garage-door panel is gone (`garageFit`, chance 0).
+  - Mooring walls were drawn in open water: the white L and brown beam in the Amstel by the Hogesluis.
+  - Cycle bands run fietspad centre to centre, fixing 526 sideways jogs at side-street mouths.
+  - `motorRails` keeps tram rails off the A10 carriageway.
+  - Rounds 1–2 (0d021c06b1), all on by default:
+    - roundabouts are rideable through;
+    - motorway signs;
+    - roads closed to bikes get a G1/G3 sign;
+    - `ground-extras-v1` (published 703e902360, 210 cells): OSM pitches as turf (514) or clay (338), soccer
+      markings on 175, site fences round 288 construction sites, and BGT walls and fences on plazas.
+- **Street leftovers** (a80231d9d6; defaults 00fc8c6f99, 1e00074838, e34aa8a419):
+  - `railLight`: tram rails are lighter.
+  - `classicSpan`: the Hennetjesbrug and similar bridges draw a slim span.
+  - `deckBisect`: fewer torn patches on bridge approaches (the Odebrug). It moved one tram-deck slope failure to
+    the sibling join (50323469a5); the total stays 718.
+  - `furnitureClear`: benches and furniture keep clear of paths and doors.
+  - `parkPaths` (park-paths-v1, 3,690 ways, 128.5 km): the Vondelpark pin 8ad71fbf went from blocked to rideable.
+  - `terraceFallback`: 137 cafés tagged outdoor_seating with no permit terrace within 25 m get 397 units, with a
+    1.8 m walkway kept clear.
+  - Round 2 (e5d1b6a915) adds `laneStrips`, `stopIslands` and `streetDips`, all off. The BRU0108 pin now reads
+    the trial flags.
+- **Markets** (a14df84a44, David 12-11 "sure"). Stalls stand only while the register says the market trades
+  (`marketSchedule()` reads the Amsterdam clock). The Ten Katemarkt has its own stall kit, and stalls keep
+  2.5 m from the facades (the narrowest walkway was measured on panorama and orthophoto): the narrowest went
+  from 1.31 m to 2.46 m (7a53af20b7). Not yet measured: the phone draw calls.
+- **Flags and props** (lane/props-flags, cc27387f54; flagpoles published in 1b085ce689):
+  - The queer-bar rainbow flag is a cloth flag on a mast.
+  - 510 OSM flagpoles stand; 9 fly NL, EU or Amsterdam flags (tagged), and the rest are bare.
+  - Dice house flags are gone: a flag the data does not state is dice.
+  - `frontCoplanar` moves the later of two coplanar faces 4 mm out, which ends the flicker of the launderette
+    washers and other shop rooms. The groundFloor golden now pins the template path with the flag off
+    (563c70714b).
+  - The grid wall UV fix needs a re-export of 102 grid GLBs (TODO). Reade's rebuild covered 283.
+- **Shop tenant data** (3edc58cdd2, 4638e45c74):
+  - Kit shopfronts with a blank board take the strip's read name: 141 of 281 boards, on 62 faces (Monopoly
+    and Cartagena on Kinkerstraat 224–242).
+  - `gapSure`: a gap fill that two sources name (fresh FSQ and open Overture, the same name within 6 m) joins
+    the default tier. 13 of 140 qualify, among them Jan Pieter IJsje, whose OSM node an off-season survey had
+    stripped.
+  - The lettering is small next to SUN CITY (TODO). The 18 faces carrying the closed kit pui were recompiled in
+    1b085ce689.
+- **New buildings** (fe66273cd9), built from municipal panoramas:
+  - Snackbar Constantijn;
+  - Overtoom 161, the 47 m front of the 1982–83 housing beside the Hollandsche Manege;
+  - the Jan Swammerdam complex (Hotel Mosaic and Mentrum on one BAG outline);
+  - Reade Overtoom 283, which replaces the large recipe (now in held.json) with one storey grid over the whole
+    mass.
+- **Monuments**:
+  - herengracht-155-165 with Oude Leliestraat 4–14, adding kit shutters (d39d22d306);
+  - herengracht-169-177, singel-162-182 and herengracht-141-147, adding kit rollaag, a hoist beam and the row
+    kit (661c4acd79). Bergstraat 5 and 11 are not modelled: no panorama stands within 30 m;
+  - Prinsengracht 318–332 and 791–807 with Nieuwe Spiegelstraat 60–68, adding gable cuts, steps and jogs
+    (9548580060).
+- **Ride review** (1744e33a70): street annexes on post-war rows take a measured parent colour over the citywide
+  guess (6 of 1,549 change), labels are re-placed (fewer duplicates), and the Kinkerstraat pui changed.
+- **Not visible:**
+  - **Frame-count CI** (c898711c2b, af5eada76c). Two continuous-repaint sources kept the world from going idle:
+    FrameHost dirtied on every tick, and TerraceLayer rebuilt every frame. Caps, terraces and the player's bike
+    are now merged meshes, and every desktop pose is back under its draw ceiling locally.
+  - **Gate pins** (563c70714b, 5d14293a3d, d4fda06155). Goldens that pin a template path turn the new
+    default-on flags off explicitly, rather than taking new images.
+  - **Shop extract.** It was rebuilt from source after the merges, because the merge script can union two
+    lanes' staged extracts.
+- **Kept off, and why:**
+  - `modelFronts`: the tenants are stale, so model-fronts.json is not published.
+  - `laneStrips`, `stopIslands`, `streetDips`, `surveySurface`: built but not judged.
+  - `shopHost`: better at only 3–4 of 16 poses.
+  - `kitDress`: waits on the `shopRooms2` pairing and the pending-faces install.
+  - `crispLetters`: a level-1 flip is a round-47 candidate.
+- **Round 47 queue:**
+  - The depth lane's windows and brick tone (integrate/depth-20261211 11e8753adb), pending a blind read.
+  - The centrum look (94ccbee2fe). blind3 read after 4, before 1, ties 5, on data that has since changed, so it
+    needs a re-judge before it merges, flag off.
+  - The heavy-landmark far LOD1 at 400 m (ci-frame-counts 89bfd7a332).
+
+## Lint, the gate and the machine stop repeating work (2026-12-11)
+
+- **Why.** David: "the check:canal and other commands have gotten really slow, and it's reducing our ability to work multiple lanes in parallel". Measured at 13:20 on a normal afternoon (14 cores, 48 GB): load average 73; 10.2 of 11.3 GB of swap in use; 30 `tsc --noEmit` at once, one per commit from the shared pre-commit hook of 17 lanes; two gates side by side. Nothing had become slower in itself. The work had grown, none of it was ever skipped, and it ran wider than the machine: a type-check that needs 106 s of CPU took 518 s.
+- **Lint remembers green trees** (`npm run lint` is now `scripts/gate/lint.ts`, with `lintKey.ts`).
+  - The key is the tree the type-check reads: git blob ids of `src` and `tsconfig.json`, the 95 files the program pulls in from outside `src`, the TypeScript version and the installed packages. One content has one key whether it is dirty, staged or committed.
+  - A tree checked green once is not checked again, in any worktree (`.cache/gate/lint`). A miss runs `tsc --incremental`, seeded from the last green run on the machine; a second lint of the same tree waits for the first.
+  - Measured at load 67: full check 518 s; a failing incremental check 81 s (21 s of CPU); a repeat 0.5 s; a new second worktree 0.6 s. `tsconfig` covers only `src`, so a commit under `scripts/` or `public/` now costs about a second.
+- **Gate units: one process per slot** (`scripts/check-canal/units.ts`).
+  - The runner gave each step one slot, but 38 steps are `node --test` over many files (113, 90, 78, 69…), and Node runs cores − 1 files at once per step. Eleven slots were up to 140 processes.
+  - Steps are now expanded into 985 units: one per test file, the parts of an `&&` chain in order, a command two steps share run once (34 test files were in two steps), and commands started without the `npm run` wrapper. Five steps stay whole (the two browser specs, Storybook, two with shell syntax).
+  - An 8-slot run peaks at 18–28 processes.
+  - CI keeps 3 slots on its 4-core runner. Every core was tried in the pull request's first run: the look spec timed out booting the game beside four busy units, and `check:osm-under-models` took 289 s against 124 s for no shorter job.
+- **Result cache** (`scripts/gate/trace.mjs`, `results.ts`).
+  - Each unit runs under a tracer, loaded into every Node process and thread it starts, that records the modules it loaded and the files it read, listed, probed and wrote. Inputs are recorded, not declared: a hand-written list for 985 units would be wrong within a week.
+  - A unit that passed is skipped while every input is unchanged and its outputs are as it left them. Greens live in `.cache/gate/results`, shared by every worktree, for 7 days; a unit whose own sources call `new Date()` is trusted for the day only.
+  - Refused, with the reason kept: a unit that starts git, a shell, `npx` or a browser, uses the network, loads a native addon, reads outside the checkout or from `.cache`, reads file times, or rewrites a file it read.
+  - `sharp` is followed, not refused: 95 units and 20 % of the gate's work loaded it (`check:rail-joins`, `check:rail-street`), and its JavaScript hands every path to three native functions, which the tracer wraps. An SVG file is still refused.
+  - A stored result's id covers the command, Node's version, the platform, the installed packages, every environment variable the repository's code names, and the text of the tracer and of the rules.
+  - `npm run check:canal -- --no-cache | --cache=verify | --cache=off | --explain=<text>`. CI runs with the cache off, so a wrong skip is caught there. `NO_CACHE` in `steps.ts` is the place for a check found to depend on something the tracer cannot see; it is empty.
+- **Machine slots** (`scripts/gate/slotPool.ts`, `CANAL_SLOTS`, default cores − 2 = 12). Every running gate unit and every real `tsc` takes a slot from one pool under `.cache/gate/slots`, so two gates share the machine. A dead holder's slot is reclaimed. Lint waits ten minutes at most, so a commit hook cannot hang. Details in `docs/browser-queue.md`.
+- **`npm run gate:report`** prints the last gate runs (units, unchanged, work, peak processes, load), the day's lint hits, the units that cannot be cached by reason and cost, and who holds the slots. Each gate run appends a line to `.cache/gate/runs.jsonl`.
+- **The gate is incremental per unit, and that is measured on real commits** (`scripts/gate/replay.ts`). David asked for "more incremental gating when not everything changes"; the cache already answers per unit, so the question became where it is still coarse.
+  - `npm run gate:report -- --replay=400` replays main's last 400 commits against what each unit read. A commit repeats 4.1 % of the gate's work on average (1,072 of 26,282 s). 141 commits repeat nothing, 374 repeat under 10 %, 6 repeat half or more.
+  - Three whole-city landmark audits are 39 % of all repeated work: `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler`. Each reads every landmark, so each runs again in full on the 110–119 commits that add or change one.
+  - `npm run check:canal -- --plan` prints what a gate on the current tree would run, grouped by the change that causes it, with the work and an estimate of the time, and runs nothing.
+  - `npm run gate:report -- --why=<unit>,<file>` prints the import chain that makes a unit depend on a file. `ownGround.test.ts` (1,054 s) runs again for an edit to `buildingRecipe/fit.ts` through `galleryPipeline.ts` → `roofMesh.ts` → `houseLine/crownProfile.ts` → `buildingRecipe/intent.ts` → `friezeVents.ts`.
+- **Measured: the whole gate, less the two browser specs and Storybook** (they are never cached, and the browser queue had a 20-minute wait).
+  - Cold, 8 slots, load 80–106: 69.3 min, 26,806 s of work, 1,013 results, 0 failed. 947 of 985 units stored; 36 refused, 133–282 s of work between them.
+  - Again on the same tree, 11 slots, load 32: 0.7 min. 947 units unchanged, 159 s of work, 1,013 results, 0 failed.
+  - An edit to `ownGround/groundCell.ts` would re-run 23 units in 9 ground steps; an edit to one GLB would re-run 5 landmark checks (`--explain`, against the first audit's 867 stored units).
+  - Two gates started together against `CANAL_SLOTS=2` never held more than 2 slots.
+  - The tracer's cost is not measurable on this machine: `check:tunnels` three times each way, 61 s plain and 65 s traced on average, with ±40 % between runs.
+- **New lanes are clones again** (`scripts/worktrees/new.sh`). The script cloned each lane from one fixed reference worktree, `integrator-transvaal-20261031`. That worktree was pruned, the script fell back to a plain checkout with one line on stderr, and every lane since wrote 61,645 files and about 1.2 GB. The reference is now picked each time: the populated lane worktree whose merge-base with the new lane's start is newest (never the primary checkout, whose nested `.claude/worktrees` would be cloned too). A dirty reference is safe, because cloned files are compared with the lane's HEAD by content. A fallback to a plain checkout now says so in capitals. Tried at load 150: a lane cloned from `gate-speed-20261211` came up clean at main's head, 61,908 files, in 1 min 59 s, 8 s of that picking among 46 worktrees. The disk saving was not measurable that afternoon: free space moved by hundreds of MB every ten seconds from other sessions.
+- **Not verified, and what is left:** `TODO.md`, "Gate speed follow-ups". In short: CI under Node 24; the browser specs and Storybook in a full run of the new runner; the cold-run long poles, which need a quiet machine to profile.
+- **Checks.** `npm run test:check-canal`: 42 tests (the old chain's leaves all still run; units run exactly the steps' leaf commands; the scheduling rules; the lint key; the cache rules on a scratch git repository; the slot pool; the tracer on real processes, a worker thread killed mid-run and sharp).
+
 ## Ride round 2026-12-11 (3): row colour, near rooms, per-branch boards, routing parts, feedback fixes
 
 - **Row colour default on** (integrate/depth-20261211, David "sure, wallruns=1 on by default"): see the depth section

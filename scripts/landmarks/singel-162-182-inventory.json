@@ -1,0 +1,317 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-162-182",
+ "pand": "0363100012176095",
+ "brief": "scripts/landmarks/singel-162-182-brief.md",
+ "signature": [
+  "s162-bell",
+  "s178-bell",
+  "s182-neck",
+  "s172-entrance",
+  "s180-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-23",
+   "bearing": 23,
+   "lengthM": 35.2,
+   "centre": [
+    4.8890865,
+    52.374986
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01386",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-203",
+   "bearing": 203,
+   "lengthM": 17.6,
+   "centre": [
+    4.88911,
+    52.3748685
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001050_pano_0000_000054",
+   "capturedAt": "2019-01-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-125",
+   "bearing": 125,
+   "lengthM": 11.5,
+   "centre": [
+    4.8892765,
+    52.3748815
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002976_pano_0004_000562",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "s162-bell",
+     "kind": "other",
+     "where": "Singel 162 (rm 5309): the plain bell top with its rollagen and the hoist beam under its crown",
+     "approxSizeM": [
+      6.4,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "bell outline solid on its foot with rollaagBand in white, the gable window, drawHoistBeam with its pale hood"
+    },
+    {
+     "id": "s162-oculi",
+     "kind": "window-shape",
+     "where": "Singel 162: the oval oculi either side of the window under the bell",
+     "approxSizeM": [
+      0.7,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "white ring and dark disc, round rather than oval"
+    },
+    {
+     "id": "s162-stoop",
+     "kind": "other",
+     "where": "Singel 162: the decorated 18th-century stoop and the Empire door (register)",
+     "approxSizeM": [
+      1.6,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "a grey stoop block before the door, the door and its tall fanlight; the stoop's decoration not drawn"
+    },
+    {
+     "id": "s164-pui-cornice",
+     "kind": "window-shape",
+     "where": "Singel 164 (rm 5310): the white pui and the carved cornice under the hipped roof",
+     "approxSizeM": [
+      4.7,
+      12.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "white piers and cornice of the pui, two big lights; the white frieze and crown; the carving not drawn"
+    },
+    {
+     "id": "s166-cornice",
+     "kind": "other",
+     "where": "Singel 166 (rm 5311): the 1.9 m wide front under its cornice on consoles",
+     "approxSizeM": [
+      1.9,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "two white consoles, frieze and crown; one bay, the door with its fanlight"
+    },
+    {
+     "id": "s168-front",
+     "kind": "window-shape",
+     "where": "Singel 168 (rm 5312): three bays on five low floors, the white frieze",
+     "approxSizeM": [
+      5.1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "fifteen sashes, the door, the frieze and crown, the hipped roof behind"
+    },
+    {
+     "id": "s172-entrance",
+     "kind": "other",
+     "where": "Singel 170-172 (rm 5313/5316): the entrance bay's pale door case and window surround (ingangsrisaliet)",
+     "approxSizeM": [
+      3.4,
+      10.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "pale pilasters and entablature round the door and its light, the window surround above; the risaliet's own projection not drawn"
+    },
+    {
+     "id": "s172-frieze",
+     "kind": "relief",
+     "where": "Singel 170-172: the triglyph frieze with its attic lights",
+     "approxSizeM": [
+      11.5,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002976_pano_0004_000562",
+     "how": "pale frieze between the small attic lights, the crown; the triglyphs not carved"
+    },
+    {
+     "id": "s174-attic",
+     "kind": "other",
+     "where": "Singel 174 (rm 5314): the raised cornice, its attic with consoles and the arched middle",
+     "approxSizeM": [
+      5.4,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_000294",
+     "how": "white frieze and crown, the attic slab with four white consoles, a white arched cap over the middle; the carving not drawn"
+    },
+    {
+     "id": "s176-pediment",
+     "kind": "other",
+     "where": "Singel 176 (rm 5315): the carved frieze with consoles and the pediment (fronton)",
+     "approxSizeM": [
+      5.3,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "how": "white frieze with four consoles, the crown, a triangular white pediment over the middle"
+    },
+    {
+     "id": "s176-ground",
+     "kind": "window-shape",
+     "where": "Singel 176: the ground floor and basement behind a parked van in every capture",
+     "approxSizeM": [
+      5.3,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "skip": {
+      "reason": "not-visible",
+      "note": "behind a parked van and a blurred block in the 2019 capture; left plain"
+     }
+    },
+    {
+     "id": "s178-bell",
+     "kind": "other",
+     "where": "Singel 178 (rm 5317): the bell gable with its window across the foot and vases at the feet",
+     "approxSizeM": [
+      5.6,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "how": "bell outline with its white rim, the gable window on the bell's face at its foot, white blocks at the feet and a finial; the vases are blocks"
+    },
+    {
+     "id": "s180-tower",
+     "kind": "tower",
+     "where": "Singel 180 (1905): the tan brick tower bay with arched lights, the round window and raised corners",
+     "approxSizeM": [
+      2.4,
+      18
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "how": "three arched lights, the round window (ring and disc), two raised corner blocks for the parapet"
+    },
+    {
+     "id": "s180-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Singel 180: the balconies of the right bay",
+     "approxSizeM": [
+      3.3,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "how": "a white slab and one rail bar per balcony; the ironwork pattern not drawn"
+    },
+    {
+     "id": "s182-neck",
+     "kind": "other",
+     "where": "Singel 182 (rm 5318): the neck gable between white claws under its segmental crown",
+     "approxSizeM": [
+      5.2,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "how": "neckGable with white claws and segmental crown, the neck window; the carving not drawn"
+    },
+    {
+     "id": "s182-awning",
+     "kind": "canopy",
+     "where": "Singel 182: the blue shop awnings on the canal and on Oude Leliestraat",
+     "approxSizeM": [
+      3.8,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "how": "fabricAwning in blue over the shop windows"
+    },
+    {
+     "id": "s182-signs",
+     "kind": "lettering",
+     "where": "Singel 182: the shop name on the awnings",
+     "approxSizeM": [
+      1.5,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001050_pano_0000_000261",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant lettering (2019 capture)"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-203",
+   "bearing": 203,
+   "lengthM": 6.4,
+   "centre": [
+    4.8889735,
+    52.374949
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01397",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-113",
+   "bearing": 113,
+   "lengthM": 5.9,
+   "centre": [
+    4.8888785,
+    52.3749565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01392",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-293",
+   "bearing": 293,
+   "lengthM": 4.7,
+   "centre": [
+    4.889004,
+    52.3749185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

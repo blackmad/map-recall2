@@ -34,7 +34,8 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
-import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions } from './groundFixes.js';
+import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
+import { railLightTone } from './railLight.js';
 import { clampToDrawLimit, currentDrawLimit } from '../engine/drawLimit';
 import { COVERED_GROUND_INSTALLS_PER_FRAME } from '../engine/startHold';
 import { HIGH_ANISOTROPY, pageTextureParams } from '../look/texturePolicy.js';
@@ -49,6 +50,7 @@ import { poolWorkerUrl, sharedWorkerPool } from '../engine/workerPool.js';
 const POOL_WORKER_URL = typeof document !== 'undefined' ? poolWorkerUrl((document.currentScript as HTMLScriptElement | null)?.src ?? '') : '';
 import { boundingSphereOf } from '../geometryBounds.js';
 import { compileWithinBudget, precompileBudget, precompileStepDue } from '../rendererShared/compileBudget.js';
+import { EXTRA_TONES, groundExtrasEnabled, motorSignsEnabled } from './groundExtras.js';
 import { GROUND_LAYERS, PARK_RANK, type BuiltCell, type CellDetail, type GroundLayer } from './groundCell.js';
 import { gpuMeshBytes, isCompact, type GpuMesh } from './compactMesh.js';
 import { groundParticipant, GROUND_ORDER, ndcOf } from './sharedFrameGround.js';
@@ -238,6 +240,16 @@ export function railDecksFlag(): boolean {
   if (typeof g.__canalRecallRailDecks === 'boolean') return g.__canalRecallRailDecks;
   return !/[?&]railDecks=(0|false|off)\b/.test(g.location?.search ?? '');
 }
+/** Ground extras (ground-extras-v1, groundExtras.ts; lane feedback-older-20261211): pitches, plaza walls, site fences. On by default; `?groundExtras=0` or `window.__canalRecallGroundExtras = false` draws none (the before). */
+export function groundExtrasFlag(): boolean {
+  const g = globalThis as { location?: { search?: string }; __canalRecallGroundExtras?: unknown };
+  return groundExtrasEnabled(g.location?.search ?? '', g.__canalRecallGroundExtras);
+}
+/** G1 / G3 signs where roads closed to bikes begin (groundExtras.ts; feedback 3364e549); `?motorSigns=0` or `window.__canalRecallMotorSigns = false`: none. */
+export function motorSignsFlag(): boolean {
+  const g = globalThis as { location?: { search?: string }; __canalRecallMotorSigns?: unknown };
+  return motorSignsEnabled(g.location?.search ?? '', g.__canalRecallMotorSigns);
+}
 /** BGT open ground (open-ground-v1, groundSurface.ts; lane open-ground-look 2026-11-10): on by default; `?openGround=0` or `window.__canalRecallOpenGround = false` draws it as the land again (the before). */
 export function openGroundFlag(): boolean {
   const g = globalThis as { __canalRecallOpenGround?: boolean; location?: { search?: string } };
@@ -400,13 +412,13 @@ const RESIDENCY_STEP_M = 60;
 /** Which mask channel cuts a layer: R = water (land, parks), G = water minus decks (street bands). */
 const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
   land: 'r', park: 'r', garden: 'r', wood: 'r', square: 'r', parking: 'r',
-  lawn: 'r', bed: 'r', shrub: 'r', bark: 'r', sand: 'r', parkGravel: 'r', parkPath: 'r', pond: 'r', bare: 'r',
+  lawn: 'r', bed: 'r', shrub: 'r', bark: 'r', sand: 'r', parkGravel: 'r', parkPath: 'r', pond: 'r', bare: 'r', turf: 'r', clay: 'r',
   asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
 };
 /** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. */
 /** Materials that are objects on the ground, not the ground: lit by the rig as is (no FLAT_GROUND_GAIN). */
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
-const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5 };
+const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
 /**
@@ -635,7 +647,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;
@@ -1304,7 +1316,8 @@ export class OwnGround {
       kerb: std({ color: STREET_GROUND.kerb, roughness: 0.9, vertexColors: true }),
       paint: std({ color: STREET_GROUND.paint, roughness: 0.6 }),
       // Dark grooves (issue #52): the tram rails, matte (the kerbs' shadow lines take the same tone, roadSurfaces kerbShadowTint).
-      tram: std({ color: look ? `rgb(${lookTones.rail.join(',')})` : STREET_GROUND.rail, roughness: 0.9 }),
+      // railLight (lane street-leftovers-20261211, `?railLight=1`): halfway from the groove to the asphalt (railLight.ts).
+      tram: std({ color: trialOn(groundTrialFlags(), 'railLight') ? `rgb(${railLightTone(lookTones.rail, asphaltBase).join(',')})` : look ? `rgb(${lookTones.rail.join(',')})` : STREET_GROUND.rail, roughness: 0.9 }),
       // Railway tracks (railTracks.ts, issue #124): grey-brown ballast with concrete sleepers every 0.6 m across the bed's
       // top (u across, v along the track, one SLEEPER_TILE_M tile), the shoulders sampling the gravel column at u ≈ 0.
       ballast: std({ map: this.canvasTexture(256, SLEEPER_TILE_M, (g, s) => {
@@ -1353,6 +1366,10 @@ export class OwnGround {
       // Bare unpaved ground (open-ground-v1, groundSurface.ts): earth and grit, painted last so every texture before it
       // keeps its random stream.
       bare: std({ map: this.canvasTexture(256, 4, (g, s) => { noise(g, s, G.bare.base, 26, 2); dabs(g, s, G.bare.grit, 220, 1, 3); }), roughness: 1 }),
+      // Sports pitches (ground-extras-v1, groundExtras.ts): turf and clay in the orthophoto's tones, painted after `bare`
+      // so every texture before them keeps its random stream.
+      turf: std({ map: this.canvasTexture(256, 6, (g, s) => noise(g, s, [...EXTRA_TONES.turf], 10, 2)), roughness: 1 }),
+      clay: std({ map: this.canvasTexture(256, 4, (g, s) => noise(g, s, [...EXTRA_TONES.clay], 12, 2)), roughness: 1 }),
     };
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });
     // Level sunlit ground draws its palette luminance (groundLight.ts); objects standing on it keep the rig's light as the buildings do.

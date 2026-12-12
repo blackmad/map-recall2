@@ -1,0 +1,160 @@
+{
+ "about": "Lane props-flags-20261211: the five 12-11 prop/flag/texture notes as named regression poses. Frames: PW_PORT=<port> node scripts/feedback/note-pose-shots.mjs <outdir> --queue scripts/flags/regression-notes.json --notes 515fd246,44bcbb1e,06bc9b79,dbe03a9d,4c7e50dc",
+ "notes": [
+  {
+   "id": "515fd246-d826-4f2c-b040-17a1cf08619b",
+   "text": "hanging flag looks bad, please model real flags off a flag pole",
+   "target": {
+    "anchor": {
+     "x": 0.2607966122008709,
+     "y": 0.32045454545454544
+    }
+   },
+   "context": {
+    "camera": {
+     "x": -5535.707946683971,
+     "y": -3641.461066878234,
+     "zoom": 0.65
+    },
+    "player": {
+     "x": -5510.055603567139,
+     "y": -3581.5915860900973,
+     "angle": 4.324695889974037
+    },
+    "mapCenter": {
+     "lng": 4.8723618412694165,
+     "lat": 52.36675658583818
+    },
+    "landmark": "article_streets_9e5aeb5310",
+    "world": {
+     "pitch": 85,
+     "zoom": 20.397
+    }
+   }
+  },
+  {
+   "id": "44bcbb1e-296d-4663-8d38-656bac6b2148",
+   "text": "what flag is this?",
+   "target": {
+    "anchor": {
+     "x": 0.4525588270544525,
+     "y": 0.24772727272727274
+    }
+   },
+   "context": {
+    "camera": {
+     "x": -5462.109430986854,
+     "y": -2150.4841028931287,
+     "zoom": 0.65
+    },
+    "player": {
+     "x": -5490.612395521923,
+     "y": -2091.7815773918737,
+     "angle": 11.43169251265135
+    },
+    "mapCenter": {
+     "lng": 4.872699479641449,
+     "lat": 52.36229195977117
+    },
+    "landmark": "clicked-NL.IMBAG.Pand.0363100012118761",
+    "world": {
+     "pitch": 85,
+     "zoom": 20.398
+    }
+   }
+  },
+  {
+   "id": "06bc9b79-d270-421a-99ba-efb1ab75adfa",
+   "text": "tearing in the machines when I drive past",
+   "target": {
+    "anchor": {
+     "x": 0.4014222364268307,
+     "y": 0.5431818181818182
+    }
+   },
+   "context": {
+    "camera": {
+     "x": -5566.891920359364,
+     "y": -3569.3694054596235,
+     "zoom": 0.65
+    },
+    "player": {
+     "x": -5507.086173834667,
+     "y": -3594.9942303968924,
+     "angle": 2.7541788435191132
+    },
+    "mapCenter": {
+     "lng": 4.872210585353584,
+     "lat": 52.36655579168488
+    },
+    "landmark": "article_streets_9e5aeb5310",
+    "world": {
+     "pitch": 85,
+     "zoom": 20.397
+    }
+   }
+  },
+  {
+   "id": "dbe03a9d-e533-4848-9d77-5ecb90d12292",
+   "text": "texture fighting",
+   "target": {
+    "anchor": {
+     "x": 0.49091127002516877,
+     "y": 0.5113636363636364
+    }
+   },
+   "context": {
+    "camera": {
+     "x": -5737.307984995468,
+     "y": -3772.4105543380288,
+     "zoom": 0.65
+    },
+    "player": {
+     "x": -5760.811103452877,
+     "y": -3711.647464872187,
+     "angle": -1.2189732628530907
+    },
+    "mapCenter": {
+     "lng": 4.871350718735107,
+     "lat": 52.3671484170324
+    },
+    "landmark": "article_streets_9e5aeb5310",
+    "world": {
+     "pitch": 85,
+     "zoom": 20.397
+    }
+   }
+  },
+  {
+   "id": "4c7e50dc-8f83-46f8-97be-110f8dd989ec",
+   "text": "what's happening with the texture/windows on htis building?",
+   "target": {
+    "anchor": {
+     "x": 0.5471615197155527,
+     "y": 0.27954545454545454
+    }
+   },
+   "context": {
+    "camera": {
+     "x": -6670.181497735815,
+     "y": -1518.2207917122146,
+     "zoom": 0.65
+    },
+    "player": {
+     "x": -6677.561833120717,
+     "y": -1582.9498440893317,
+     "angle": 7.721438248373314
+    },
+    "mapCenter": {
+     "lng": 4.866790093329467,
+     "lat": 52.36041761069892
+    },
+    "landmark": "clicked-NL.IMBAG.Pand.0363100012236910",
+    "world": {
+     "pitch": 85,
+     "zoom": 20.398
+    }
+   }
+  }
+ ]
+}

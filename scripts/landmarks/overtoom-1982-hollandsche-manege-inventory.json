@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 1,
+ "id": "overtoom-1982-hollandsche-manege",
+ "pand": "0363100012118761",
+ "brief": "scripts/landmarks/overtoom-1982-hollandsche-manege-brief.md",
+ "signature": [
+  "stair-towers",
+  "bay-pairs",
+  "corner-penthouse"
+ ],
+ "walls": [
+  {
+   "tag": "w01-338",
+   "bearing": 338,
+   "lengthM": 47.1,
+   "centre": [
+    4.8723015,
+    52.3618285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00055",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-towers",
+     "kind": "window-shape",
+     "where": "two narrow glazed stair towers, at 8 m and 25 m from the east end, 4-14.5 m",
+     "approxSizeM": [
+      1,
+      10.5
+     ],
+     "plan": "modelled",
+     "how": "stairTower(): red frame box 0.3 m proud, glass face, red transoms every 0.95 m and a mullion, a light cap",
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    },
+    {
+     "id": "bay-pairs",
+     "kind": "window-shape",
+     "where": "two pairs of three-sided brick bays, 12-18.3 m and 29.5-36 m, and the corner bay over the passage",
+     "approxSizeM": [
+      2.4,
+      9.6
+     ],
+     "plan": "modelled",
+     "how": "cantedBayOn(): brick body 4.25-13.9 m, white-framed lights on all facets, light bands at foot and head",
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    },
+    {
+     "id": "corner-penthouse",
+     "kind": "window-shape",
+     "where": "west end, the glazed top storey over the shop arcade",
+     "approxSizeM": [
+      6,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "five white-framed full-height lights 14-16.9 m with a light fascia",
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    },
+    {
+     "id": "string-courses",
+     "kind": "other",
+     "where": "full length over the ground floor and at 9.6 m",
+     "approxSizeM": [
+      47,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "light concrete bands 6 cm proud, broken by the bays and towers",
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    },
+    {
+     "id": "porches",
+     "kind": "other",
+     "where": "two recessed porches with dark red doors and steps",
+     "approxSizeM": [
+      2.3,
+      3.8
+     ],
+     "plan": "simplified",
+     "how": "openings 1.1-1.2 m deep with a dark red back",
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    },
+    {
+     "id": "downpipes",
+     "kind": "other",
+     "where": "three grey downpipes",
+     "approxSizeM": [
+      0.12,
+      15
+     ],
+     "plan": "modelled",
+     "how": "pipe()",
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    },
+    {
+     "id": "street-lamp",
+     "kind": "lamp",
+     "where": "hanging street lamp on the tram wires",
+     "approxSizeM": [
+      0.6,
+      0.6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "belongs to the tram wires over the street, not the building"
+     },
+     "seenIn": "recording_2025-07-31_07-49-05_00055"
+    }
+   ]
+  },
+  {
+   "tag": "w02-158",
+   "bearing": 158,
+   "lengthM": 37.8,
+   "centre": [
+    4.8724275,
+    52.361752
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-248",
+   "bearing": 248,
+   "lengthM": 16.6,
+   "centre": [
+    4.872029,
+    52.361678
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01641",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies-west",
+     "kind": "balcony-ironwork",
+     "where": "the stepped west end, two storeys of balconies",
+     "approxSizeM": [
+      3.5,
+      0.95
+     ],
+     "plan": "simplified",
+     "how": "concrete slabs 1.1 m deep with red rail and posts every 14 cm",
+     "seenIn": "recording_2025-07-31_06-59-14_01641"
+    },
+    {
+     "id": "square-columns",
+     "kind": "sculpture",
+     "where": "concrete sculpture columns on the square in front",
+     "approxSizeM": [
+      0.6,
+      6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "free-standing on the square, not part of the building"
+     },
+     "seenIn": "recording_2025-07-31_06-59-14_01641"
+    }
+   ]
+  },
+  {
+   "tag": "w04-68",
+   "bearing": 68,
+   "lengthM": 5.4,
+   "centre": [
+    4.8721859,
+    52.3616645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01653",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

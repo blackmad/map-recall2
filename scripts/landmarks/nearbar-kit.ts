@@ -61,8 +61,12 @@ export function archBand(b: BuildingTools, f: Frame, t: number, y: number, w: nu
   put(b, f, new T.ExtrudeGeometry(s, {depth: d + k, bevelEnabled: false, curveSegments: segments}), t, y, out - k, colour);
 }
 /** Flat-topped solid polygon in (x,y), extruded outward from the wall. */
-export function poly(b: BuildingTools, f: Frame, t: number, y: number, pts: [number, number][], d: number, colour: Col, out = 0) {
+export function poly(b: BuildingTools, f: Frame, t: number, y: number, pts: [number, number][], d: number, colour: Col, out = 0,
+  holes?: [number, number][][]) {
   const s = new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
+  // openings through the solid (lane mon-gable-cut-20261211: a window across a gable's foot is cut through the gable solid
+  // and the wall behind it as one opening); absent or empty: the same shape as before
+  for (const h of holes ?? []) s.holes.push(new T.Path(h.map(p => new T.Vector2(p[0], p[1]))));
   const k = sinkNext();
   put(b, f, new T.ExtrudeGeometry(s, {depth: d + k, bevelEnabled: false}), t, y, out - k, colour);
 }

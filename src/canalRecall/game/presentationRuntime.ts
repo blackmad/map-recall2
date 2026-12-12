@@ -59,6 +59,7 @@ import { commitShownFact } from '../facts/factStore';
 import { StreetLabelCandidates } from './streetLabelCandidates';
 import { occlusionWanted, StreetLabelOcclusion } from '../labels/streetLabelOcclusion';
 import { StreetLabelPlacement } from '../labels/labelFade';
+import { steepLineCapFromQuery } from '../labels/labelSteep';
 import type { PresentationHost, Vehicle } from './host';
 import type { Landmark } from './worldTypes';
 import { canShowMiniMap, canShowPoiLabels, type TeachingGateInput } from './teachingSurface';
@@ -79,6 +80,10 @@ import { drawKeycapAction } from './keycapAction';
 import { formatRideDistance } from './rideDistance';
 import { remainingRouteDistance } from './routeRemaining';
 import { drawPauseCard, pauseCardLayout, pauseStatsText, type PauseAction } from './pauseCard';
+
+let steepCapCache: { cap: number | null } | null = null;
+/** `?labelSteep` once per page (labels/labelSteep.ts). */
+const steepCap = (): number | null => (steepCapCache ??= { cap: (() => { try { return steepLineCapFromQuery(globalThis.location?.search ?? ''); } catch { return steepLineCapFromQuery(''); } })() }).cap;
 
 /** Safari's trackpad / multi-touch gesture event (not in lib.dom). */
 interface SafariGestureEvent extends UIEvent { rotation: number; scale: number }
@@ -989,6 +994,8 @@ export class GamePresentationRuntime {
     // Free Ride asks nothing, so every street and canal is named.
     // Names fade and follow their street on screen (labels/labelFade.ts, #122).
     const placement = (this._streetLabelPlacement ||= new StreetLabelPlacement());
+    // Pitched views: a name standing on end along a receding street is not drawn (labels/labelSteep.ts, `?labelSteep=0`).
+    placement.maxTiltDeg = pitched ? steepCap() : null;
     // First person: only the names of streets about to be reached (engine/fpsCamera.ts FPS_LABEL_CAPS lineDepthM; the
     // user on Valkenburgerstraat: "the street names in the distance are super distracting"; `?fpsLabels=0` off).
     const fpsCaps = this.vectorMap.fpsActive?.() ? fpsHudLabelCaps() : null;

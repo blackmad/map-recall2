@@ -12,6 +12,8 @@ import { shade, type PropTri, type V3 } from '../kit.js';
 import type { InteriorShop } from './ctx.js';
 import type { GroupNode, Mat, MeshNode, SceneNode } from './ir.js';
 import { buildInteriorRecord } from './recipes.js';
+import { separateCoplanar } from '../coplanar.js';
+import { roomCoplanarOn } from '../flags.js';
 
 type M4 = number[]; // column-major 4x4, three.js layout
 
@@ -182,7 +184,8 @@ export function recordToTris(root: GroupNode, z0: number, o: TrisOpts = {}): Pro
     }
   };
   walk(root, IDENT);
-  return out;
+  // Feedback 06bc9b79: coplanar faces of different colours z-fight as the rider passes (shopProps/coplanar.ts).
+  return roomCoplanarOn() ? separateCoplanar(out) : out;
 }
 
 /** The interior of archetype `arch` as game triangles (see recipes.ts for the arguments). */

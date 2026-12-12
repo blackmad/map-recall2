@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-318-332",
+ "pand": "0363100012169404",
+ "brief": "scripts/landmarks/prinsengracht-318-332-brief.md",
+ "signature": [
+  "p320-bell",
+  "p322-bell",
+  "p324-neck",
+  "p332-tower",
+  "l24-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 17.3,
+   "centre": [
+    4.8822881,
+    52.3690134
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_03412",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p320-bell",
+     "kind": "other",
+     "where": "Prinsengracht 320: the tall bell top with its two windows (register 4552)",
+     "approxSizeM": [
+      5.6,
+      4.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003007_pano_0007_000189",
+     "how": "bell outline solid (concave shoulders, half-round head) with two framed lights; the rollagen not drawn"
+    },
+    {
+     "id": "p322-bell",
+     "kind": "other",
+     "where": "Prinsengracht 322: the bell top with its window and oculus, white knobs on the feet (register 4554)",
+     "approxSizeM": [
+      5.7,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003007_pano_0007_000189",
+     "how": "bell outline solid with a framed light and the oculus block, foot knobs"
+    },
+    {
+     "id": "p324-neck",
+     "kind": "other",
+     "where": "Prinsengracht 324: the neck top with claws, its window, the oculus and the cornice cap (register 4555)",
+     "approxSizeM": [
+      5.9,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003007_pano_0007_000189",
+     "how": "neck-gable kit with a segmental cap, the framed light, knobs on the feet"
+    },
+    {
+     "id": "p322-pui",
+     "kind": "other",
+     "where": "Prinsengracht 322 and 324: the white puis with transom lights; 322's door on the right",
+     "approxSizeM": [
+      5.9,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003007_pano_0007_000189",
+     "how": "pilasters, fascia bands, shop and transom openings"
+    },
+    {
+     "id": "p318-cornice",
+     "kind": "other",
+     "where": "Prinsengracht 318: the white 19th c. cornice, the door case and stoop (register 4553)",
+     "approxSizeM": [
+      5.8,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003007_pano_0007_000189",
+     "how": "frieze and cornice bands, door pilasters and hood, stoop block"
+    },
+    {
+     "id": "p328-front",
+     "kind": "other",
+     "where": "Prinsengracht 328 (Koolhaas 1910): the left bay of triple windows, the arched one, the balcony, the segmental parapet, the right bay's dormer",
+     "approxSizeM": [
+      6.2,
+      15.5
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track07_Sphere_00008",
+     "how": "triple sashes and an arched head, balcony slab and bars, the parapet outline, a white dormer"
+    },
+    {
+     "id": "p332-tower",
+     "kind": "other",
+     "where": "Prinsengracht 332 (Zwaans 1912): the corner tower over the cornice with its window and pointed roof",
+     "approxSizeM": [
+      2.3,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track07_Sphere_00008",
+     "how": "a brick tower box behind the cornice, a framed light, a four-sided pointed roof"
+    },
+    {
+     "id": "p332-shop",
+     "kind": "other",
+     "where": "Prinsengracht 332: shop ground floor under the white fascia, arched windows with white bands",
+     "approxSizeM": [
+      5.4,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track07_Sphere_00008",
+     "how": "shop openings, fascia, arched sashes, string courses and cornice"
+    },
+    {
+     "id": "p-carving",
+     "kind": "relief",
+     "where": "the carving of consoles and the 328 parapet, shop lettering and awnings",
+     "approxSizeM": [
+      1,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250109_1300_Track07_Sphere_00008",
+     "skip": {
+      "reason": "too-small",
+      "note": "small carving and signage, not legible across the canal"
+     }
+    }
+   ],
+   "note": "the Prinsengracht fronts of 318, 320, 322, 324, 328 and 332 (326 and 330 are not part of the model), each house on its own BAG front line, laid out from crops across the canal"
+  },
+  {
+   "tag": "w02-151",
+   "bearing": 151,
+   "lengthM": 9.8,
+   "centre": [
+    4.8820947,
+    52.368869
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-00-02_00117",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "l24-cornice",
+     "kind": "other",
+     "where": "Looiersgracht 2-4: the white cornice raised in a half-round over the middle with consoles and its light (register 3595)",
+     "approxSizeM": [
+      4.4,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0017_000571",
+     "how": "cornice bands, console blocks at the ends, a half-round raised piece with a framed light"
+    },
+    {
+     "id": "l10-frieze",
+     "kind": "other",
+     "where": "Looiersgracht 10: the white triglyph frieze with attic lights under the straight cornice (register 3596)",
+     "approxSizeM": [
+      5.7,
+      1.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0017_000571",
+     "how": "frieze band, plain triglyph blocks, dark attic lights, cornice band"
+    },
+    {
+     "id": "l332-dormer",
+     "kind": "other",
+     "where": "Looiersgracht face of 332: the white dormer gable over the balconette axis and two side dormers",
+     "approxSizeM": [
+      1.8,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0017_000571",
+     "how": "white dormer bodies, a triangular head, framed lights"
+    },
+    {
+     "id": "l332-plaque",
+     "kind": "other",
+     "where": "Looiersgracht face of 332: the stone panel with the 1912 plaque, the balconette",
+     "approxSizeM": [
+      1,
+      6.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002951_pano_0017_000571",
+     "how": "a stone strip and plaque block; balconette slab and bars; the lettering not drawn"
+    },
+    {
+     "id": "l-shops",
+     "kind": "other",
+     "where": "shop ground floors of 10 and 2-4 under white fascias",
+     "approxSizeM": [
+      10,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002951_pano_0017_000571",
+     "how": "shop and door openings, fascia bands"
+    }
+   ],
+   "note": "the Looiersgracht fronts of 10, 2-4 and 332 laid out from one crop across the Looiersgracht"
+  },
+  {
+   "tag": "w03-153",
+   "bearing": 153,
+   "lengthM": 8.7,
+   "centre": [
+    4.8822148,
+    52.3689082
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02342",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "part of the Looiersgracht front: its items are on w02-151"
+  },
+  {
+   "tag": "w04-329",
+   "bearing": 329,
+   "lengthM": 8.6,
+   "centre": [
+    4.881807,
+    52.36912
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "a rear wall in the closed garden block behind the Prinsengracht and the Looiersgracht, seen from no street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

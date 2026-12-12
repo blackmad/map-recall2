@@ -208,6 +208,13 @@ export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
 export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'test:own-ground']);
 
+/**
+ * Scripts the result cache (scripts/gate/results.ts) must never answer for, whatever their trace says. The tracer
+ * already refuses a unit that starts git or a browser, uses the network, or reads file times, and binds one that asks
+ * for today's date to the day; this list is for a check found to depend on something it cannot see.
+ */
+export const NO_CACHE = new Set<string>([]);
+
 export interface StepOptions {
   /** Runner slots: shard counts never exceed it. */
   jobs: number;

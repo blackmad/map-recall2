@@ -10521,5 +10521,131 @@
    "triangles": 399,
    "cap": 400
   }
+ },
+ "prinsengracht-318-332": {
+  "sourceHash": "a5ce175813054234",
+  "buildVersion": 2,
+  "bytes": 50136,
+  "triangles": 2383,
+  "lod2": {
+   "sourceHash": "a5ce175813054234",
+   "buildVersion": 6,
+   "bytes": 13792,
+   "triangles": 398,
+   "cap": 400
+  }
+ },
+ "prinsengracht-791-807": {
+  "sourceHash": "328cec9e5225ec3a",
+  "buildVersion": 2,
+  "bytes": 57064,
+  "triangles": 2629,
+  "lod2": {
+   "sourceHash": "328cec9e5225ec3a",
+   "buildVersion": 6,
+   "bytes": 13744,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "herengracht-155-165": {
+  "sourceHash": "81cbd61089663f20",
+  "buildVersion": 2,
+  "bytes": 76532,
+  "triangles": 3544,
+  "lod2": {
+   "sourceHash": "81cbd61089663f20",
+   "buildVersion": 6,
+   "bytes": 16956,
+   "triangles": 386,
+   "cap": 400
+  }
+ },
+ "snackbar-constantijn": {
+  "sourceHash": "d134785e75a359ed",
+  "buildVersion": 2,
+  "bytes": 49540,
+  "triangles": 1935,
+  "lod2": {
+   "sourceHash": "d134785e75a359ed",
+   "buildVersion": 6,
+   "bytes": 9084,
+   "triangles": 265,
+   "cap": 300
+  }
+ },
+ "overtoom-1982-hollandsche-manege": {
+  "sourceHash": "11d47bdf5041cd0b",
+  "buildVersion": 2,
+  "bytes": 63416,
+  "triangles": 3617,
+  "lod2": {
+   "sourceHash": "11d47bdf5041cd0b",
+   "buildVersion": 6,
+   "bytes": 9472,
+   "triangles": 348,
+   "cap": 350
+  }
+ },
+ "jan-swammerdam-complex": {
+  "sourceHash": "e3911f20464985cf",
+  "buildVersion": 2,
+  "bytes": 175556,
+  "triangles": 11586,
+  "lod2": {
+   "sourceHash": "e3911f20464985cf",
+   "buildVersion": 6,
+   "bytes": 16236,
+   "triangles": 543,
+   "cap": 400
+  }
+ },
+ "reade-overtoom-283": {
+  "sourceHash": "38740da6c6687f19",
+  "buildVersion": 2,
+  "bytes": 133092,
+  "triangles": 8800,
+  "lod2": {
+   "sourceHash": "38740da6c6687f19",
+   "buildVersion": 6,
+   "bytes": 12944,
+   "triangles": 436,
+   "cap": 400
+  }
+ },
+ "herengracht-169-177": {
+  "sourceHash": "6d93c15c48b65ac9",
+  "buildVersion": 2,
+  "bytes": 49804,
+  "triangles": 2170,
+  "lod2": {
+   "sourceHash": "6d93c15c48b65ac9",
+   "buildVersion": 6,
+   "bytes": 13952,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "singel-162-182": {
+  "sourceHash": "2c53c1c0d76b806f",
+  "buildVersion": 2,
+  "bytes": 63064,
+  "triangles": 2736,
+  "lod2": {
+   "sourceHash": "2c53c1c0d76b806f",
+   "buildVersion": 6,
+   "bytes": 15432,
+   "triangles": 399,
+   "cap": 400
+  }
+ },
+ "herengracht-141-147": {
+  "lod2": {
+   "sourceHash": "4db2cf062fb9950e",
+   "buildVersion": 6,
+   "bytes": 11836,
+   "triangles": 344,
+   "cap": 400
+  }
  }
 }

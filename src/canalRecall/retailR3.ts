@@ -5,6 +5,7 @@
 //   ?shopBoard=0   (SHOP_BOARD=0)  every independent's board in its template colour, not the pand's measured one.
 //   ?tplBlade=0    (TPL_BLADE=0)   a template's blade (`look.blade`) rises to the cap + 0.4 m, as before.
 //   ?hbMark=0      (HB_MARK=0)     Holland & Barrett's dark board lettered in the plain serif, as round 2.
+//   ?bladeClear=0  (BLADE_CLEAR=0) a template's blade at its own front's end even where a span's word runs past it (note 6a5d75e4).
 type Flag = { enabled(search?: string | null, env?: string | null): boolean; on(): boolean };
 function flag(param: string, envName: string, global: string): Flag {
   const re = new RegExp(`[?&]${param}=([01])\\b`);
@@ -27,3 +28,4 @@ export const SALON3 = flag('salon3', 'SALON3', '__canalRecallSalon3');
 export const SHOP_BOARD = flag('shopBoard', 'SHOP_BOARD', '__canalRecallShopBoard');
 export const TPL_BLADE = flag('tplBlade', 'TPL_BLADE', '__canalRecallTplBlade');
 export const HB_MARK = flag('hbMark', 'HB_MARK', '__canalRecallHbMark');
+export const BLADE_CLEAR = flag('bladeClear', 'BLADE_CLEAR', '__canalRecallBladeClear');

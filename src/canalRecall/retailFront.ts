@@ -22,17 +22,19 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, roomTris } from './shopProps/interiors.js';
 import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
-import { TPL_BLADE } from './retailR3.js';
+import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
+import { frontCoplanarOn } from './shopProps/flags.js';
+import { separateCoplanar } from './shopProps/coplanar.js';
 
 export type V3 = [number, number, number];
 /** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
  *  rider's rooms chunk hides it (the mesher gives it its own range, `<id>:pane`); 'room' marks the room (rooms chunk only). */
-export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' };
+export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' | 'front' };
 /** The wall: origin, unit direction along it, outward normal (x along, y out, z up). */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 
@@ -228,11 +230,11 @@ export class Builder {
     }
   }
   /** The word centred on [a0, a1] at height zMid, letters at most `maxH` m tall, from the logo layer's lettering cell
-   *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. */
-  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): void {
-    if (this.far || (layer === undefined && !face)) return;
+   *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. Returns the lettering's extent along the wall (null: none drawn). */
+  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): [number, number] | null {
+    if (this.far || (layer === undefined && !face)) return null;
     const fit = fitWord(text, a1 - a0, maxH, face?.face);
-    if (!fit) return;
+    if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
     for (const q of quads) {
@@ -244,6 +246,7 @@ export class Builder {
       const wc = wordColours(hex, board);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
+    return [w0, w0 + width * h];
   }
 }
 
@@ -531,6 +534,10 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 }
 
 export type RetailFrontInput = {
+  /** Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the board alone (fascia, cap, bead and name), over a bespoke model. */
+  signOnly?: boolean;
+  /** With signOnly: the board this far out from the wall line (m), in front of the model's own face. */
+  outM?: number;
   template: RetailTemplate; word?: string; seed: string;
   /** Lane shop-tenant-data (`?shopStale=1`): a successor's own word, lettered on a fixed-word look too (retailTemplates.ts boardWord). */
   ownWord?: boolean;
@@ -775,14 +782,34 @@ function shopRoom(b: Builder, template: string, props: NonNullable<(typeof SHOP_
  * archetype by the board's word (the gallery's chain ids are the slugged names).
  */
 const hexOf = (n: number): string => '#' + n.toString(16).padStart(6, '0');
-function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number): void {
+/** Feedback cause 9 (lane shop-interiors, `?oneRoom=0` off; notes 8d1956d8, d9561067, 8318be3f, 06bc9b79): the bays of
+ *  one front share one room: a bay's shell reaches halfway across a mullion gap to its roomed neighbour and draws no
+ *  side wall there; every prop stands behind the glass plane (ROOM_PROP_BACK_M). */
+export const ROOM_JOIN_GAP_M = 0.8;
+const ROOM_PROP_BACK_M = -0.08;
+export function oneRoomOn(): boolean {
+  const g = globalThis as { __canalRecallOneRoom?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallOneRoom === 'boolean') return g.__canalRecallOneRoom;
+  return !/[?&]oneRoom=0\b/.test(g.location?.search ?? '') && g.process?.env?.ONE_ROOM !== '0';
+}
+/** A bay's room shell [r0, r1] and its side walls, joined to roomed neighbours across a mullion gap. */
+export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed: (bay: number) => boolean, bay: number): { r0: number; r1: number; sides: [boolean, boolean] } {
+  const [c0, c1] = segs[bay], prev = segs[bay - 1], next = segs[bay + 1];
+  const joinPrev = !!prev && roomed(bay - 1) && c0 - prev[1] < ROOM_JOIN_GAP_M, joinNext = !!next && roomed(bay + 1) && next[0] - c1 < ROOM_JOIN_GAP_M;
+  return { r0: joinPrev ? (prev![1] + c0) / 2 : c0, r1: joinNext ? (c1 + next![0]) / 2 : c1, sides: [!joinPrev, !joinNext] };
+}
+function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }): void {
   // The chain's word, else the shop's own (an independent's name keys its room: Hong Kong -> the toko room, note 171d2e91).
   const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
-  b.put(roomTris(input.template, c0, c1, base, head, `${input.seed}:bay${bay}`, undefined, look), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
-  const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2;
-  b.put(interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v), p => [mid + p[0], p[1], base + p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
+  b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, undefined, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
+  const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v);
+  // Every prop behind the glass plane (the near-room machines crossed it, note 06bc9b79).
+  let front = -Infinity;
+  if (shell) for (const t of props) for (const q of t.p) front = Math.max(front, q[1]);
+  const dy = shell && front > ROOM_PROP_BACK_M ? ROOM_PROP_BACK_M - front : 0;
+  b.put(props, p => [mid + p[0], p[1] + dy, base + p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
 }
 
 /** The near-room tier: the dark backing behind a room bay's pane in the walls chunk (closes the wall cut). */
@@ -877,17 +904,37 @@ export function templateBladeBand(top: number, on = TPL_BLADE.on()): [number, nu
 /** `?noEmptyBoard=1` (cluster R6c, note 4c8f913e, Jan Pieter Heijestraat: "why no name/sign?"): a front with nothing to
  *  letter on its board: a name template (`word: 'name'`) whose row has no name, no logo, no chain, no measured board, no
  *  red-light or frame head, and no span (a span member's board carries the run's word). Such a row drew a blank board. */
+/** Blade placements city-wide (extras-census.ts): drawn as before, moved to the free end, or dropped. */
+export const BLADE_STATS = { kept: 0, moved: 0, dropped: 0 };
+/**
+ * Where a template's blade hangs (along-wall m), or null for none. Before: 0.3 m in from the end away from the door,
+ * whatever the board says; a span member's end (shopSpan.ts) is mid-run, under the run's word (note 6a5d75e4, Overtoom
+ * apotheek: "perpendicular sign right in the middle of the sign words"). Now (BLADE_CLEAR): only a free end (not joined
+ * to the next member) whose 0.3 m board stands clear of the lettering this front draws (`word`, with 0.15 m air); the
+ * door's choice first, else the other end, else no blade.
+ */
+export function templateBladeAt(prefer: 'start' | 'end', s0: number, s1: number, span: RetailFrontInput['span'], word: [number, number] | null, on = BLADE_CLEAR.on()): number | null {
+  const ends = { start: s0 + 0.3, end: s1 - 0.3 };
+  if (!on) return ends[prefer];
+  const free = (k: 'start' | 'end') => !(k === 'start' ? span?.joinStart : span?.joinEnd) && !(word && ends[k] > word[0] - 0.15 && ends[k] < word[1] + 0.15);
+  const k = free(prefer) ? prefer : free(prefer === 'start' ? 'end' : 'start') ? (prefer === 'start' ? 'end' : 'start') : null;
+  BLADE_STATS[k === null ? 'dropped' : k === prefer ? 'kept' : 'moved']++;
+  return k === null ? null : ends[k];
+}
 export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boolean {
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
 }
 
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
-  const out = frontTris(input, e, s0, s1, base, groundM);
+  const out0 = frontTris(input, e, s0, s1, base, groundM);
+  // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
+  const out = frontCoplanarOn() ? separateCoplanar(out0) : out0;
   // The near-room tier's rooms chunk carries the rooms and nothing else of the front.
   return input.roomTier === 'rooms' ? out.filter(t => t.tag === 'room') : out;
 }
 
 function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
+  if (input.signOnly && input.outM) e = { ...e, x0: e.x0 + e.nx * input.outM, y0: e.y0 + e.ny * input.outM };
   // Lane retail-real: a chain (retailChains.ts) draws its type's template under its own board and letter colours.
   const look0 = chainLook(input);
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
@@ -949,8 +996,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Storefronts 2.0: enforce 0.22 m horizontal safe inset inside piers so long wordmarks never clip at the edge.
   const safeInset = Math.max(0.22, FRONT.postM);
   const availW = Math.max(0, (w1 - w0) - safeInset * 2);
+  // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
+  let drawnWord: [number, number] | null = null;
   if (onWall && word && availW > 0.4) {
-    b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters);
+    drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters);
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
     const hM = chainBox ? FRONT.fasciaM - 0.08 : box ? 0.85 : input.chain ? FRONT.fasciaM - 0.1 : FRONT.fasciaM - 0.12;
@@ -962,10 +1011,12 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const z0 = (top + bottom) / 2 - actualH / 2;
     // `?signFlush=1` (signFlush.ts logoTint): a chain page's ground texels take the quad's tint, the board.
     b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board));
+    drawnWord = [mid - wM / 2, mid + wM / 2];
   } else if (word && !look.glassWord && availW > 0.4) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
+    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
   }
+  if (input.signOnly) return b.out;
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
   // Lane r25-d: no post where a span member's front runs on into the next building's.
@@ -1017,7 +1068,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
     } else if (room3d) {
       const from = b.out.length;
-      shopRoom3d(b, input, c0, c1, base, head, bay);
+      shopRoom3d(b, input, c0, c1, base, head, bay, oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined);
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'room';
     } else if (room) {
       shopRoom(b, input.template, props!, c0, c1, base, head, input.seed, bay);
@@ -1045,8 +1096,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       else b.slope(p0, p1, 1.1, bottom - 0.05, bottom - 0.55, awning);
     }
   }
-  if (look.blade) {
-    const at = door && door.a0 < (s0 + s1) / 2 ? s0 + 0.3 : s1 - 0.3;
+  const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
+  if (look.blade && bladeAt !== null) {
+    const at = bladeAt;
     const [z0, z1] = templateBladeBand(top);
     b.box(at - 0.025, at + 0.025, 0.05, 0.65, z1, z1 + TEMPLATE_BLADE.bracketM, '#2a2a2a', false, true);
     b.box(at - 0.045, at + 0.045, 0.16, 0.68, z0, z1, calibrateFasciaHex(look.blade), look.lit, true);
@@ -1129,6 +1181,31 @@ function frontLook(input: RetailFrontInput): TemplateLook {
   const look0 = chainLook(input);
   const brand = input.brand && retailBrandOn() && brandAccepted(input.brand) ? brandLook(input.brand) : undefined;
   return brand ? { ...look0, ...brand } : look0;
+}
+/** Lane shop-interiors-20261211 (shopCellRooms.ts): the store's pui colours for its painted shop cells, the same the
+ *  template front draws (its timber/frame and its board), so one store reads as one front. */
+export function storeCellLook(input: RetailFrontInput): { frame: string; band: string } {
+  const look = frontLook(input), frame = input.frameHex ?? input.paint ?? look.frame ?? '#2b2724';
+  return { frame: input.frameHex ?? look.surround ?? frame, band: input.chain?.fascia ?? input.board?.fascia ?? look.fascia };
+}
+/**
+ * Lane shop-interiors-20261211 (shopCellRooms.ts): what fills a painted shop cell's glass [c0, c1] x [z0, z1] once its
+ * wall is cut: in the walls tier plain dark shop glass on a dark backing, tagged 'pane' (hidden while the rooms chunk is
+ * in); in the rooms tier (or with no tier) the store's 3D room from the storey's base, tagged 'room'.
+ */
+export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: number, c1: number, base: number, z0: number, z1: number, cell: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }): FrontTri[] {
+  const b = new Builder(e);
+  // The cell-room tier (shopCellRooms.ts): plain glass in the walls chunk ('cellpane'), the room in the cellrooms chunk
+  // ('cellroom'); without the near-room tier the room stands in place ('room').
+  if (input.roomTier === 'walls') {
+    b.panel(c0, c1, -0.04, z0, z1, ROOM_BACKING_HEX, false, 0.9);
+    b.panel(c0, c1, -0.02, z0, z1, glassTone('#2a3036', 0.7), false, 0.95);
+    for (const t of b.out) t.tag = 'cellpane';
+  } else {
+    shopRoom3d(b, input, c0, c1, base, z1, 100 + cell, shell);
+    for (const t of b.out) t.tag = input.roomTier === 'rooms' ? 'cellroom' : 'room';
+  }
+  return b.out;
 }
 /** The wall frame `d` metres further along its normal (negative: into the wall). */
 function shifted(e: WallFrame, d: number): WallFrame { return { ...e, x0: e.x0 + e.nx * d, y0: e.y0 + e.ny * d }; }

@@ -298,6 +298,8 @@ export class LabelLayer {
   /** Map POI ids a Free Ride marker names (setMarked). */
   markedOut: ReadonlySet<string> = new Set();
   /** Game point labels by group (answered street name, ferry landings). */
+  /** The occlusion footprints changed (labelOcclusion.ts reindexForLabels): the next draw is a full placement. */
+  occlusionChanged(): void { this.rev++; }
   setPoints(group: string, points: PointLabel[]): void { this.extra.set(group, points); this.rev++; }
 
   // Geometry-only work per path, kept across rebuilds (a policy change re-ran it for every labelled street:

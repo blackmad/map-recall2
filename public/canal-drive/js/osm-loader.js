@@ -88,6 +88,14 @@ class OSMLoader {
         ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.WALK_BRIDGES_EXTRACT}`, window.location.href))
           .then(response => (response.ok ? response.json() : null)))
         : null;
+      // Park footways (parkPaths.ts, feedback 8ad71fbf): on by default, `?parkPaths=0` off. Off fetches nothing, so the graph is
+      // unchanged; missing data or a stale bundle only loses the park paths.
+      const parkPathsOn = travelMode === 'car' && city.id === 'amsterdam' && SURFACE
+        && typeof SURFACE.parkPathsEnabled === 'function' && SURFACE.parkPathsEnabled(window.location.search);
+      const parkPathsLoad = parkPathsOn
+        ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.PARK_PATHS_EXTRACT}`, window.location.href))
+          .then(response => (response.ok ? response.json() : null)))
+        : null;
       const ferryLoad = travelMode === 'car' && city.id === 'amsterdam'
         ? settle(fetch(new URL(`${city.extractPath}/transit-network.json`, window.location.href))
           .then(response => {
@@ -129,7 +137,14 @@ class OSMLoader {
           });
         }
       }
-      for (const feature of features) {
+      // Roundabouts mapped as closed rings stay rideable (roundaboutRings.ts, feedback 607c81d9): a small round
+      // carriageway ring joined by two or more streets. `?roundabouts=0` (or a stale bundle) drops every ring.
+      const roundaboutRings = travelMode === 'car' && PROJECT.roundaboutRingKeys
+        && PROJECT.roundaboutRingsEnabled && PROJECT.roundaboutRingsEnabled(window.location.search)
+        ? PROJECT.roundaboutRingKeys(features, featureIndex => closedToBikes(features[featureIndex]))
+        : null;
+      for (let featureIndex = 0; featureIndex < features.length; featureIndex++) {
+        const feature = features[featureIndex];
         if (closedToBikes(feature)) continue;
         const paths = feature.paths || (feature.path ? [feature.path] : []);
         for (let pathIndex = 0; pathIndex < paths.length; pathIndex++) {
@@ -145,7 +160,7 @@ class OSMLoader {
           const first = path[0], last = path[path.length - 1];
           const closedAreaRing = path.length > 3
             && first[0] === last[0] && first[1] === last[1];
-          if (closedAreaRing) continue;
+          if (closedAreaRing && !(roundaboutRings && roundaboutRings.has(`${featureIndex}:${pathIndex}`))) continue;
           const highway = travelMode === 'car'
             ? (feature.highway || (feature.type === 'avenue' ? 'secondary' : 'residential'))
             : (feature.type === 'canal' ? 'canal' : 'river');
@@ -171,6 +186,12 @@ class OSMLoader {
         const walk = await walkBridgesLoad;
         if (walk.error) console.warn('Walk-the-bike footbridges unavailable; foot-only bridges stay closed.', walk.error);
         else if (walk.value) ways.push(...SURFACE.walkLinkWays(walk.value));
+      }
+      // Park paths go after the walk links; unnamed, so never a quiz street.
+      if (parkPathsLoad) {
+        const parkPaths = await parkPathsLoad;
+        if (parkPaths.error) console.warn('Park paths unavailable; park footways stay closed.', parkPaths.error);
+        else if (parkPaths.value) ways.push(...SURFACE.parkPathWays(parkPaths.value));
       }
       // Open squares are rideable paving (pedestrianAreas.ts); the guard
       // reads them after projection. Missing data only loses the squares.

@@ -98,6 +98,7 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     const mLng = 111320 * Math.cos(centre[1] * Math.PI / 180);
     if (!this.needsIndex(features, centre, radiusM)) return;
     const t0 = performance.now();
+    const listChanged = this.indexed !== null && this.indexed !== features;
     this.indexed = features;
     this.centre = centre;
     this.radiusM = radiusM;
@@ -118,8 +119,17 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
         }
     }
     this.stats.indexes++; this.stats.indexMs += performance.now() - t0;
+    if (listChanged) this.onListChanged?.();
   }
 
+  /**
+   * Called when a rebuild takes a new resident list (not only a moved eye), wherever the rebuild happens: the idle
+   * prewarm or the lazy index inside a placement (reindexForLabels has the pose `postwar-row` story). The view re-places
+   * its labels and asks for a frame.
+   */
+  onListChanged?: () => void;
+  /** The resident list the grid was last built from (the tile source hands out one array per change). */
+  get indexedFeatures(): readonly F[] | null { return this.indexed; }
   /** Whether `index(features, centre, radiusM)` would rebuild the grid (the idle prewarm asks before it schedules one). */
   needsIndex(features: readonly F[], centre: LngLat, radiusM = INDEX_RADIUS_M): boolean {
     if (features !== this.indexed || !this.centre || radiusM > this.radiusM) return true;
@@ -204,4 +214,29 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     else this.front.delete(id);
     return blocked;
   }
+}
+
+/**
+ * Pose `postwar-row` (Theodorus Dobbestraat, rider [4.833002, 52.379227], heading 284): "30ML" and "Kebapcı" stood on
+ * the storage annexes in front of their flats in a still first-person frame. They were placed before the annexes'
+ * footprints were resident, and a still camera draws no frame (render-on-change), so nothing tested them again; a
+ * 0.2 degree turn hid both. The idle re-index (ownWorldView prewarmLabelOcclusion) builds the grid from `features` and,
+ * when the resident list itself changed (not only the eye), calls `changed`: the view re-places its labels and asks for
+ * the frame that does it. Returns whether the list changed.
+ */
+export function reindexForLabels<F extends FootprintFeature>(occ: LabelOcclusion<F>, features: readonly F[], centre: LngLat, changed?: () => void, radiusM?: number): boolean {
+  const fresh = occ.indexedFeatures !== null && occ.indexedFeatures !== features && occ.needsIndex(features, centre, radiusM);
+  const prior = occ.onListChanged;
+  if (changed) occ.onListChanged = changed;
+  try { occ.index(features, centre, radiusM); } finally { occ.onListChanged = prior; }
+  return fresh;
+}
+
+/**
+ * The eye over the ground under the camera's centre: the camera's altitude is NAP (its centre stands at the rider's
+ * AHN ground height, `elevation`), the sightline model's heights stand on the ground. Pose `postwar-row`: ground
+ * -1.99 m NAP, eye -0.39 m NAP, so 1.6 m over the street.
+ */
+export function groundEye<E extends { altitudeM: number }>(eye: E, elevation: number): E {
+  return Number.isFinite(elevation) && elevation !== 0 ? { ...eye, altitudeM: eye.altitudeM - elevation } : eye;
 }

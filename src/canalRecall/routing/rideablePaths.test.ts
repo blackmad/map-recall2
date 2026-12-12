@@ -72,3 +72,53 @@ test('a junction the published way simplified away is spliced back in', () => {
   assert.equal(result.splices, 1);
   assert.deepEqual(result.features[0].path, [A, mid, B]);
 });
+
+// Lane street-leftovers-20261211, feedback 8ad71fbf (Vondelpark, "I should be able to bike into the park").
+test('park footways: admitted inside leisure=park unless a tag or sign forbids cycling', async () => {
+  const { isParkPathCandidate } = await import('./bikeAccess.ts');
+  assert.ok(isParkPathCandidate({ highway: 'footway' }), 'an untagged Vondelpark side path');
+  assert.ok(isParkPathCandidate({ highway: 'path', surface: 'compacted' }));
+  assert.ok(isParkPathCandidate({ highway: 'footway', foot: 'yes' }));
+  for (const tags of [
+    { highway: 'footway', bicycle: 'no' }, { highway: 'footway', bicycle: 'dismount' }, { highway: 'path', bicycle: 'use_sidepath' },
+    { highway: 'footway', access: 'private' }, { highway: 'path', access: 'forestry' }, { highway: 'footway', foot: 'designated' },
+    { highway: 'footway', traffic_sign: 'NL:G7' }, { highway: 'footway', traffic_sign: 'NL:G07' }, { highway: 'footway', traffic_sign: 'NL:G7-ZB,OB' },
+    { highway: 'footway', traffic_sign: 'NL:G07zb' }, { highway: 'path', traffic_sign: 'NL:G9' }, { highway: 'footway', traffic_sign: 'NL:C15' },
+    { highway: 'footway', footway: 'sidewalk' }, { highway: 'footway', footway: 'crossing' }, { highway: 'steps' }, { highway: 'bridleway' },
+    { highway: 'footway', area: 'yes' }, { highway: 'footway', level: '1' },
+  ] as Array<Record<string, string>>) assert.ok(!isParkPathCandidate(tags), JSON.stringify(tags));
+  // A bike permission overrides a closed access; G11/G13 are cycle-path signs, not bans.
+  assert.ok(isParkPathCandidate({ highway: 'footway', access: 'no', bicycle: 'yes' }));
+  assert.ok(isParkPathCandidate({ highway: 'path', traffic_sign: 'NL:G13' }));
+  assert.ok(isParkPathCandidate({ highway: 'path', traffic_sign: 'NL:G11' }));
+});
+
+test('park footways join through admitRideableWays only with inPark; without it the result is identical', async () => {
+  const { parkPathsEnabled, parkPathWays } = await import('./parkPaths.ts');
+  const osm = [
+    way('w10', { highway: 'footway', bicycle: 'yes' }, [stubEnd, [52.3620, 4.9410], far]),
+    // A park side path from the main street's west end to the top street: untagged, inside the park.
+    way('w30', { highway: 'footway' }, [A, [52.3615, 4.9400], [52.3630, 4.9400]]),
+    // The same outside a park: a sidewalk-like footway, never admitted.
+    way('w31', { highway: 'footway' }, [B, [52.3615, 4.9420], [52.3630, 4.9420]]),
+  ];
+  const inPark = ([, lon]: LatLon) => lon < 4.9405;
+  const off = admitRideableWays(routing, osm);
+  assert.deepEqual(off, admitRideableWays(routing, osm, { inPark: undefined }));
+  assert.deepEqual(Object.keys(off.candidates), ['rideable', 'service'], 'the D2 report keeps its shape');
+  const on = admitRideableWays(routing, osm, { inPark });
+  assert.deepEqual(on.added.map((e) => [e.osm, e.klass]), [['w10', 'rideable'], ['w30', 'park']]);
+  // The first features are the D2 ones, unchanged.
+  assert.deepEqual(on.features.slice(0, off.features.length), off.features);
+  // The runtime flag: on by default since 12-12; `?parkPaths=0` off.
+  assert.equal(parkPathsEnabled(''), true);
+  assert.equal(parkPathsEnabled('?parkPaths=0'), false);
+  assert.equal(parkPathsEnabled('?x=1&parkPaths=off'), false);
+  assert.equal(parkPathsEnabled('?parkPaths=1'), true);
+  assert.equal(parkPathsEnabled('?x=2&parkPaths=on'), true);
+  assert.equal(parkPathsEnabled('?parkPaths=0', true), false);
+  assert.equal(parkPathsEnabled('', true), true);
+  const ways = parkPathWays({ ways: [{ id: 'park_30', osm: 'w30', highway: 'footway', path: [A, [52.3630, 4.9400]] }, { id: 'park_1', osm: 'w1', highway: 'path', path: [A] }] });
+  assert.deepEqual(ways, [{ id: 'park_30:0', nodes: [{ lat: A[0], lon: A[1] }, { lat: 52.3630, lon: 4.9400 }], tags: { name: '', highway: 'footway', parkPath: 'yes' }, highway: 'footway' }]);
+  assert.deepEqual(parkPathWays(null), []);
+});

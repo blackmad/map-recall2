@@ -1,0 +1,372 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-155-165",
+ "pand": "0363100012167683",
+ "brief": "scripts/landmarks/herengracht-155-165-brief.md",
+ "signature": [
+  "h155-bell",
+  "h157-shutters",
+  "h157-bell",
+  "h159-attic",
+  "h161-bell",
+  "h163-neck",
+  "h165-bell",
+  "ol14-bell",
+  "ol8-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 35.8,
+   "centre": [
+    4.8885355,
+    52.3750255
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0024_000068",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "h155-bell",
+     "kind": "other",
+     "where": "Herengracht 155: the warehouse bell gable with its loading door across the foot (register 1560, 1757)",
+     "approxSizeM": [
+      6.2,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002968_pano_0000_000676",
+     "how": "bell outline solid on its true foot, the gable loading door one opening through wall and bell (Win gable), foot scroll blocks, shoulder ledge; the carving not drawn"
+    },
+    {
+     "id": "h155-loading",
+     "kind": "window-shape",
+     "where": "Herengracht 155: the arched carriage door and the column of loading doors between small side windows",
+     "approxSizeM": [
+      6.5,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002968_pano_0000_000676",
+     "how": "segmental-headed carriage door, five loading doors with white frames and dark leaves, side doors and windows on their measured rows"
+    },
+    {
+     "id": "h157-shutters",
+     "kind": "window-shape",
+     "where": "Herengracht 157: five loading doors, each with a pair of pale shutter leaves folded back on the brick (register 1561)",
+     "approxSizeM": [
+      3.5,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "Win shutters: two hinged leaves per door, swung flat open on the wall, one rail each; the white boards over each door"
+    },
+    {
+     "id": "h157-pui",
+     "kind": "other",
+     "where": "Herengracht 157: the white wooden pui with its arched middle door (register 1561, houten pui)",
+     "approxSizeM": [
+      6.1,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "white posts and fascia, the double door under a segmental fanlight, side doors with transoms"
+    },
+    {
+     "id": "h157-bell",
+     "kind": "other",
+     "where": "Herengracht 157: the bell with its white rim, the white scrolls at its feet and its oculus",
+     "approxSizeM": [
+      3.6,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "white bell solid with the brick field 7 cm prouder inside an 18 cm rim, white scroll blocks at its feet, shoulder ledge, oculus rings (also on the top floor)"
+    },
+    {
+     "id": "h159-attic",
+     "kind": "other",
+     "where": "Herengracht 159: the white entablature, balustrade and the arched attic with its hatch (register 1562, rechte lijst XIX B)",
+     "approxSizeM": [
+      5.5,
+      2.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "frieze and cornice bands, balustradeRun either side, attic block with a segmental cap and dark hatch; the door case and stoop"
+    },
+    {
+     "id": "h161-bell",
+     "kind": "other",
+     "where": "Herengracht 161: the bell with white corner claws and pinnacles, its flat white crown and the neck hatch between dark green shutters (register 1564)",
+     "approxSizeM": [
+      5.9,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "white-rimmed bell solid with a low head (BellCrestSpec headRise), claw blocks and pinnacles, shoulder ledge and finial; the hatch on the bell face with a green shutter pair"
+    },
+    {
+     "id": "h161-pui",
+     "kind": "other",
+     "where": "Herengracht 161: the white pui with pilasters, the door and the wide shop window",
+     "approxSizeM": [
+      5.9,
+      5.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002961_pano_0008_000164",
+     "how": "white pilasters, entablature bands, door with light, two-light window with transom, stoop"
+    },
+    {
+     "id": "h163-neck",
+     "kind": "other",
+     "where": "Herengracht 163: the black neck gable between big white claws, its hatch with white shutters and the cartouche (register 1563)",
+     "approxSizeM": [
+      5.8,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "neckGable with white claws and trim, the neck in the front's black, hatch with white shutter leaves on the neck face, cartouche disc; the Empire door case as pilasters and a hood"
+    },
+    {
+     "id": "h165-bell",
+     "kind": "other",
+     "where": "Herengracht 165: the tall bell with sandstone shoulders and scrolls, its window across the foot (register 1565)",
+     "approxSizeM": [
+      5.9,
+      4.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002865_pano_0024_000068",
+     "how": "bell solid on its true foot, the window one opening across the foot (Win gable) with the white panel under it, sandstone shoulder caps, foot scrolls and crown lip; the white office pui"
+    }
+   ]
+  },
+  {
+   "tag": "w02-119",
+   "bearing": 119,
+   "lengthM": 17,
+   "centre": [
+    4.8887055,
+    52.374777
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01397",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-27",
+   "bearing": 27,
+   "lengthM": 17,
+   "centre": [
+    4.888775,
+    52.3751315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00780",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-204",
+   "bearing": 204,
+   "lengthM": 12.1,
+   "centre": [
+    4.8885645,
+    52.3747315
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001054_pano_0000_006223",
+   "capturedAt": "2019-01-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ol14-bell",
+     "kind": "other",
+     "where": "Oude Leliestraat 14: the grey bell top with stone scrolls and the white pui with its arched window (register 3528, rollagentop)",
+     "approxSizeM": [
+      4.0,
+      3.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006225",
+     "how": "bell solid with its small window across the foot, white scroll blocks, white pui with a segmental-headed shop window; the rollagen not drawn"
+    },
+    {
+     "id": "ol12-awning",
+     "kind": "canopy",
+     "where": "Oude Leliestraat 12: the cream awning over the shop and its mezzanine lights",
+     "approxSizeM": [
+      3.8,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001054_pano_0000_006224",
+     "how": "fabricAwning across the pui, the mezzanine lights over it"
+    },
+    {
+     "id": "ol12-bell",
+     "kind": "other",
+     "where": "Oude Leliestraat 12: the bell top with stone scrolls (register 3527)",
+     "approxSizeM": [
+      4.1,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006224",
+     "how": "bell solid on its foot with its window just under the foot, white scroll blocks"
+    },
+    {
+     "id": "ol10-shop",
+     "kind": "other",
+     "where": "Oude Leliestraat 10: the dark green wooden shop front and the pointed bell top (register 3526)",
+     "approxSizeM": [
+      3.9,
+      5.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006223",
+     "how": "green pui posts and frames with the upper lights; bell with a low pointed head (headRise) and its window across the foot"
+    },
+    {
+     "id": "ol8-neck",
+     "kind": "other",
+     "where": "Oude Leliestraat 8: the wide neck of 1848 with small claws and an arched crown (register 3525)",
+     "approxSizeM": [
+      4.0,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006222",
+     "how": "neckGable without foot scrolls, white trim, the neck window on the neck face; the white ornate pui as posts and fascia"
+    },
+    {
+     "id": "ol6-cornice",
+     "kind": "other",
+     "where": "Oude Leliestraat 6: the white cornice and the brown wooden shop (register 3524)",
+     "approxSizeM": [
+      4.3,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006221",
+     "how": "frieze and cornice bands, the brown shop front with its fascia, the triple window under the cornice"
+    },
+    {
+     "id": "ol4-dormer",
+     "kind": "other",
+     "where": "Oude Leliestraat 4: the cornice and hoist dormer, the segmental-headed windows (register 3523)",
+     "approxSizeM": [
+      4.1,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001054_pano_0000_006221",
+     "how": "cornice bands, a white dormer with a gable cap on the roof, segmental heads on the upper windows, the white pui"
+    }
+   ]
+  },
+  {
+   "tag": "w05-24",
+   "bearing": 24,
+   "lengthM": 10.3,
+   "centre": [
+    4.889017,
+    52.3750535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-22",
+   "bearing": 22,
+   "lengthM": 6.8,
+   "centre": [
+    4.8887185,
+    52.3748555
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00403",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-113",
+   "bearing": 113,
+   "lengthM": 5.9,
+   "centre": [
+    4.8888075,
+    52.3749175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01393",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-121",
+   "bearing": 121,
+   "lengthM": 5.8,
+   "centre": [
+    4.8886941,
+    52.3748895
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002824_pano_0017_000033",
+   "capturedAt": "2022-10-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-203",
+   "bearing": 203,
+   "lengthM": 5.5,
+   "centre": [
+    4.8887535,
+    52.3749025
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track11_Sphere_00016",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-34",
+   "bearing": 34,
+   "lengthM": 5.1,
+   "centre": [
+    4.888917,
+    52.3750845
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00781",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

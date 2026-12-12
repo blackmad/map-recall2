@@ -1,0 +1,563 @@
+{
+ "schemaVersion": 1,
+ "id": "reade-overtoom-283",
+ "pand": "0363100012084999",
+ "brief": "scripts/landmarks/reade-overtoom-283-brief.md",
+ "signature": [
+  "stair-towers",
+  "entrance-canopy",
+  "mauve-strips",
+  "reade-lettering"
+ ],
+ "walls": [
+  {
+   "tag": "w01-70",
+   "bearing": 70,
+   "lengthM": 79.3,
+   "centre": [
+    4.8678475,
+    52.360041
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002789_pano_0000_000549",
+   "capturedAt": "2022-09-02",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-340",
+   "bearing": 340,
+   "lengthM": 50.4,
+   "centre": [
+    4.8671275,
+    52.360469
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00132",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-towers",
+     "kind": "window-shape",
+     "where": "glazed stair tower at the east end of w02 (and w03 s 22.7-26.4)",
+     "approxSizeM": [
+      4.2,
+      15.5
+     ],
+     "plan": "simplified",
+     "how": "tinted face with dark blue mullions and a floor edge at each storey",
+     "seenIn": "recording_2025-07-31_07-49-05_00132"
+    },
+    {
+     "id": "mauve-strips",
+     "kind": "other",
+     "where": "narrow mauve tile strips between upper window pairs, either side of each ground pair, and a mauve panel",
+     "approxSizeM": [
+      0.35,
+      2
+     ],
+     "plan": "modelled",
+     "how": "5 cm proud mauve boxes at each strip measured on the crop",
+     "seenIn": "recording_2025-07-31_07-49-05_00132"
+    },
+    {
+     "id": "reade-lettering",
+     "kind": "lettering",
+     "where": "READE and revalidatie | reumatologie in blue between the first and second rows",
+     "approxSizeM": [
+      12,
+      0.7
+     ],
+     "plan": "simplified",
+     "how": "pixel capitals READE and REVALIDATIE REUMATOLOGIE (the kit has no lower case or bar)",
+     "seenIn": "recording_2025-07-31_07-49-05_00132"
+    },
+    {
+     "id": "poster",
+     "kind": "sign",
+     "where": "a large poster over the glazed east block",
+     "approxSizeM": [
+      6,
+      6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "recruitment poster"
+     },
+     "seenIn": "recording_2025-07-31_07-49-05_00132"
+    },
+    {
+     "id": "plant-room",
+     "kind": "other",
+     "where": "dark blue-grey plant room on the roof",
+     "approxSizeM": [
+      3.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "how": "3DBAG roof walls above 14.2 m drawn dark blue-grey",
+     "seenIn": "recording_2025-07-31_07-49-05_00132"
+    }
+   ]
+  },
+  {
+   "tag": "w03-340",
+   "bearing": 340,
+   "lengthM": 43.7,
+   "centre": [
+    4.8663885,
+    52.3603
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01564",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "roof-pavilion",
+     "kind": "window-shape",
+     "where": "glass pavilion on the low west wing behind a railing",
+     "approxSizeM": [
+      10,
+      3.5
+     ],
+     "plan": "simplified",
+     "how": "the set-back 3DBAG walls drawn as tinted glass, a glass railing with a blue rail on the parapet",
+     "seenIn": "recording_2025-07-31_06-59-14_01564"
+    },
+    {
+     "id": "led-display",
+     "kind": "sign",
+     "where": "red LED temperature display beside READE",
+     "approxSizeM": [
+      1.7,
+      0.6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a changing LED read-out"
+     },
+     "seenIn": "recording_2025-07-31_06-59-14_01564"
+    },
+    {
+     "id": "flagpoles",
+     "kind": "other",
+     "where": "three flagpoles on the pavilion roof",
+     "approxSizeM": [
+      0.1,
+      6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin poles"
+     },
+     "seenIn": "recording_2025-07-31_06-59-14_01564"
+    }
+   ]
+  },
+  {
+   "tag": "w04-250",
+   "bearing": 250,
+   "lengthM": 36.5,
+   "centre": [
+    4.8661815,
+    52.3600775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-160",
+   "bearing": 160,
+   "lengthM": 23.2,
+   "centre": [
+    4.8676955,
+    52.359558
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002462_pano_0000_000039",
+   "capturedAt": "2022-03-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-160",
+   "bearing": 160,
+   "lengthM": 21.7,
+   "centre": [
+    4.86656,
+    52.35992
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-250",
+   "bearing": 250,
+   "lengthM": 21.5,
+   "centre": [
+    4.86732,
+    52.3600615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-160",
+   "bearing": 160,
+   "lengthM": 16.8,
+   "centre": [
+    4.867935,
+    52.359681
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-340",
+   "bearing": 340,
+   "lengthM": 14.9,
+   "centre": [
+    4.8675525,
+    52.3606115
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01581",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "plinth-vents",
+     "kind": "other",
+     "where": "ventilation grilles in the mauve plinth",
+     "approxSizeM": [
+      5,
+      0.3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "low grilles behind the boundary wall"
+     },
+     "seenIn": "recording_2025-07-31_06-59-14_01581"
+    }
+   ]
+  },
+  {
+   "tag": "w10-160",
+   "bearing": 160,
+   "lengthM": 14.9,
+   "centre": [
+    4.8668465,
+    52.359919
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-160",
+   "bearing": 160,
+   "lengthM": 10.3,
+   "centre": [
+    4.867715,
+    52.360391
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-295",
+   "bearing": 295,
+   "lengthM": 10.3,
+   "centre": [
+    4.8673435,
+    52.359929
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-250",
+   "bearing": 250,
+   "lengthM": 7.4,
+   "centre": [
+    4.867236,
+    52.359834
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-250",
+   "bearing": 250,
+   "lengthM": 7.2,
+   "centre": [
+    4.8663925,
+    52.3599165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-71",
+   "bearing": 71,
+   "lengthM": 7.2,
+   "centre": [
+    4.867837,
+    52.3596245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-160",
+   "bearing": 160,
+   "lengthM": 7.2,
+   "centre": [
+    4.8663245,
+    52.3599355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-160",
+   "bearing": 160,
+   "lengthM": 7,
+   "centre": [
+    4.8673035,
+    52.359814
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-340",
+   "bearing": 340,
+   "lengthM": 6.9,
+   "centre": [
+    4.8672645,
+    52.359876
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-250",
+   "bearing": 250,
+   "lengthM": 6.9,
+   "centre": [
+    4.8673695,
+    52.359796
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-250",
+   "bearing": 250,
+   "lengthM": 6.9,
+   "centre": [
+    4.8667265,
+    52.359925
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w21-340",
+   "bearing": 340,
+   "lengthM": 6.8,
+   "centre": [
+    4.8667535,
+    52.3603495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01569",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "entrance-canopy",
+     "kind": "canopy",
+     "where": "canopy of three white pyramids over the entrance on a blue fascia",
+     "approxSizeM": [
+      7,
+      1.5
+     ],
+     "plan": "modelled",
+     "how": "blue fascia slab 3.2 m deep on two posts, three four-sided white pyramids",
+     "seenIn": "recording_2025-07-31_06-59-14_01569"
+    }
+   ]
+  },
+  {
+   "tag": "w22-250",
+   "bearing": 250,
+   "lengthM": 5.6,
+   "centre": [
+    4.867522,
+    52.3595455
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001106_pano_0003_000045",
+   "capturedAt": "2019-02-18",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w23-250",
+   "bearing": 250,
+   "lengthM": 5.2,
+   "centre": [
+    4.8674475,
+    52.359668
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w24-249",
+   "bearing": 249,
+   "lengthM": 5.1,
+   "centre": [
+    4.8674845,
+    52.3596075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w25-250",
+   "bearing": 250,
+   "lengthM": 5.1,
+   "centre": [
+    4.867411,
+    52.3597285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w26-250",
+   "bearing": 250,
+   "lengthM": 4.7,
+   "centre": [
+    4.867462,
+    52.360568
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01576",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w27-160",
+   "bearing": 160,
+   "lengthM": 4.2,
+   "centre": [
+    4.867029,
+    52.3601805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w28-211",
+   "bearing": 211,
+   "lengthM": 4.2,
+   "centre": [
+    4.8672235,
+    52.3601695
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w29-191",
+   "bearing": 191,
+   "lengthM": 4.2,
+   "centre": [
+    4.867148,
+    52.3601865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

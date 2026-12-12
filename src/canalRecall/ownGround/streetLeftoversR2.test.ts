@@ -1,0 +1,144 @@
+// Lane street-leftovers-20261211 round 2: the named regressions of the cycle lane drawn as strips (696a0b23, cb5129dd,
+// 31e521ff, 1c053e46), the tram-stop islands (cb5129dd, Kinkerstraat at Ten Katestraat) and the street dips filled over
+// culverts (6aefafbb, Cornelis Lelylaan by BRU0386).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, trialOn } from './groundFixes.js';
+import { GroundStore, toLocal } from './groundStore.js';
+import { buildCell, type PackedMesh } from './groundCell.js';
+import { RoadIndex } from './roadSurfaces.js';
+import { prepareWays, resolvePriorSidewalks, type LocalWay } from './streets.js';
+import { planLaneStrips } from './laneStrips.js';
+import { findStopIslands } from './stopIslands.js';
+import { DIP_BLEND_M, fillAt, planStreetDips, type DipWay } from './streetDips.js';
+import type { Vec2 } from './surface.js';
+
+const ROOT = 'public/data/extracts/amsterdam';
+const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+
+test('laneStrips, stopIslands and streetDips are opt-in trials (off: the build as before)', () => {
+  for (const t of ['laneStrips', 'stopIslands', 'streetDips'] as const) {
+    assert.ok((GROUND_TRIALS as readonly string[]).includes(t));
+    assert.equal(TRIAL_DEFAULTS_ON.has(t), false);
+    assert.equal(trialOn(undefined, t), false);
+  }
+});
+
+/** A cell's input, its ways and road index as buildCell prepares them. */
+async function cellAt(lng: number, lat: number, trials: Record<string, boolean> = {}) {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, trials });
+  await store.init();
+  const p = toLocal(lng, lat), key = store.cellAt(p[0], p[1]);
+  const input = await store.cellInput(key, 0);
+  const seen = new Set<number>(), all: LocalWay[] = [];
+  for (const ex of [input.osm, ...input.osmAround]) if (ex) for (const w of prepareWays(ex.ways, input.project)) if (!seen.has(w.id)) { seen.add(w.id); all.push(w); }
+  const index = new RoadIndex([input.roads, ...(input.roadsAround ?? [])]);
+  return { store, input, p, ways: resolvePriorSidewalks(all), index };
+}
+
+/** Is (x, y) under a triangle of the packed mesh (in plan)? */
+function covered(m: PackedMesh | undefined, x: number, y: number): boolean {
+  if (!m) return false;
+  const P = m.positions, I = m.indices;
+  for (let t = 0; t < I.length; t += 3) {
+    const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+    if (Math.max(P[a], P[b], P[c]) < x || Math.min(P[a], P[b], P[c]) > x || Math.max(P[a + 1], P[b + 1], P[c + 1]) < y || Math.min(P[a + 1], P[b + 1], P[c + 1]) > y) continue;
+    const d = (P[b + 1] - P[c + 1]) * (P[a] - P[c]) + (P[c] - P[b]) * (P[a + 1] - P[c + 1]);
+    if (Math.abs(d) < 1e-12) continue;
+    const u = ((P[b + 1] - P[c + 1]) * (x - P[c]) + (P[c] - P[b]) * (y - P[c + 1])) / d, v = ((P[c + 1] - P[a + 1]) * (x - P[c]) + (P[a] - P[c]) * (y - P[c + 1])) / d;
+    if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) return true;
+  }
+  return false;
+}
+
+test('696a0b23 Eerste Constantijn Huygensstraat: one red strip runs on across the side-street mouth, with no klinker gap (laneStrips; off: the gap)', async () => {
+  const lng = 4.874379, lat = 52.363695;
+  const { input, p, ways, index } = await cellAt(lng, lat);
+  const { strips, stats } = planLaneStrips(ways, index);
+  assert.ok(stats.mouths > 0);
+  // The strip past the rider: its centre stations within 14 m of the pose.
+  const near = strips.map(s => s.pts.filter(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 14)).sort((a, b) => b.length - a.length)[0];
+  assert.ok(near && near.length >= 20, `a strip through the mouth (${near?.length ?? 0} stations near)`);
+  for (let i = 1; i < near.length; i++) assert.ok(Math.hypot(near[i][0] - near[i - 1][0], near[i][1] - near[i - 1][1]) < 1.6, 'continuous');
+  const on = buildCell({ ...input, trials: { laneStrips: true } }).layers.cycle, off = buildCell(input).layers.cycle;
+  // Every 10 cm along the centre and 0.5 m either side of it.
+  const probes: Vec2[] = [];
+  for (let i = 1; i < near.length; i++) {
+    const a = near[i - 1], b = near[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+    for (let t = 0; t < 1; t += 0.1) for (const o of [-0.5, 0, 0.5]) probes.push([a[0] + (b[0] - a[0]) * t + nx * o, a[1] + (b[1] - a[1]) * t + ny * o]);
+  }
+  const gapsOn = probes.filter(q => !covered(on, q[0], q[1])).length, gapsOff = probes.filter(q => !covered(off, q[0], q[1])).length;
+  assert.equal(gapsOn, 0, 'red under the whole lane');
+  assert.ok(gapsOff > 0, `the pin is live: without strips ${gapsOff} of ${probes.length} probes off the red`);
+});
+
+test('1c053e46 Jacob van Lennepstraat by the Odebrug: no sliver of red along the kerb, strips or not', async () => {
+  const { input, p } = await cellAt(4.87199, 52.36605);
+  for (const trials of [{}, { laneStrips: true }]) {
+    const cyc = buildCell({ ...input, trials }).layers.cycle;
+    let hits = 0;
+    for (let dx = -8; dx <= 8; dx += 1) for (let dy = -8; dy <= 8; dy += 1) if (covered(cyc, p[0] + dx, p[1] + dy)) hits++;
+    assert.equal(hits, 0, JSON.stringify(trials));
+  }
+});
+
+test('cb5129dd / 31e521ff Kinkerstraat at Ten Katestraat: the tram-stop platforms are found and raised (stopIslands)', async () => {
+  const { input, p, ways, index } = await cellAt(4.867583, 52.365901);
+  const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
+  const isl = findStopIslands(index, trams).filter(k => index.ringsOf(k)[0].some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 30));
+  assert.ok(isl.length >= 2, `two platforms at the stop (${isl.length})`);
+  const on = buildCell({ ...input, trials: { stopIslands: true } }), off = buildCell(input);
+  assert.ok((on.stats.roads?.stopIslands?.islands ?? 0) >= 2);
+  assert.equal(off.stats.roads?.stopIslands, undefined);
+});
+
+test('streetDips: a short dry hollow is filled, a long dry one is not, a culvert is, an underpass never', () => {
+  const way = (id: number, pts: Vec2[], tags: Record<string, string> = { highway: 'residential' }): DipWay => ({ id, points: pts, half: 4, tags });
+  const road = way(1, [[0, 0], [200, 0]]);
+  const hollow = (x0: number, len: number, depth: number) => (x: number) => (x > x0 && x < x0 + len ? -depth * Math.sin(Math.PI * (x - x0) / len) : 0);
+  const short = hollow(50, 16, 0.6), long = hollow(50, 44, 2.5);
+  assert.equal(planStreetDips([road], x => short(x)).fills.length, 1);
+  const dry = planStreetDips([road], x => long(x));
+  assert.equal(dry.fills.length, 0); assert.equal(dry.stats.skipped.dry, 1);
+  // Water 10 m off the deepest station, none off the rims: a culvert.
+  const wet = (x: number, y: number) => Math.abs(x - 72) < 4 && y > 8 && y < 20;
+  const culvert = planStreetDips([road], x => long(x), wet);
+  assert.equal(culvert.fills.length, 1); assert.equal(culvert.fills[0].culvert, true);
+  // A bridge way over the hollow: an underpass.
+  assert.equal(planStreetDips([road, way(2, [[72.5, -20], [72.5, 20]], { highway: 'primary', bridge: 'yes' })], x => long(x), wet).stats.skipped.underpass, 1);
+  // The fill holds the rims' line over the road and blends back to the relief beside it.
+  const f = culvert.fills[0], r = long(72);
+  assert.ok(Math.abs(fillAt(f, 72, 0, r) - 0) < 0.05);
+  assert.ok(Number.isNaN(fillAt(f, 72, f.half + DIP_BLEND_M + 0.5, r)));
+});
+
+test('6aefafbb Cornelis Lelylaan by BRU0386: the culvert under the street and the cycle paths is filled, the sunken footways are not (streetDips)', async () => {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, trials: { streetDips: true } });
+  await store.init();
+  const p = toLocal(4.848452, 52.358243), key = store.cellAt(p[0], p[1]);
+  await store.cellInput(key, 0);
+  const fills = store.surface.fills.filter(f => Math.hypot(f.pts[0][0] - p[0], f.pts[0][1] - p[1]) < 150);
+  assert.ok(fills.some(f => f.culvert && f.ways.includes(122528707)), 'the south cycle path over the culvert');
+  assert.ok(fills.some(f => f.culvert && f.ways.includes(7382952)), 'the carriageway over the culvert');
+  for (const id of [1472332072, 1143061883]) assert.ok(!fills.some(f => f.ways.includes(id)), `sunken footway ${id} left as it is`);
+  // At the cycle path's culvert bottom the ground stands on the rims' line, metres over the relief.
+  const bottom = toLocal(4.848020, 52.357876);
+  assert.ok(store.surface.ground(bottom[0], bottom[1]) - store.surface.relief(bottom[0], bottom[1]) > 1.5);
+  // Off: the relief.
+  const plain = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await plain.init(); await plain.cellInput(key, 0);
+  assert.equal(plain.surface.fills.length, 0);
+  assert.ok(Math.abs(plain.surface.ground(bottom[0], bottom[1]) - plain.surface.relief(bottom[0], bottom[1])) < 1e-9);
+});
+
+test('6aefafbb Cornelis Lelylaan: the covered cycle underpass (1361458551) draws no strip, so no red band lies across the road over it (laneStrips)', async () => {
+  const { ways, index } = await cellAt(4.848452, 52.358243);
+  assert.ok(ways.some(w => w.id === 1361458551 && w.tags.covered === 'yes'), 'the underpass is in the extract');
+  const { strips } = planLaneStrips(ways, index);
+  assert.ok(!strips.some(s => s.ways.includes(1361458551)));
+  // The cycleways either side still draw.
+  assert.ok(strips.some(s => s.ways.includes(1435107982)) && strips.some(s => s.ways.includes(1435107981)));
+});

@@ -41,3 +41,17 @@ test('a similar name far from the marker is another place', () => {
   const far: PoiLabelLike = { ...VENUSTEMPEL_OSM, id: 'far', lngLat: [4.8972749 + 0.0044, 52.3765815] };
   assert.equal(markerDuplicatePoiIds([far], [marker(SEXMUSEUM)]).size, 0);
 });
+
+test('storefront chips: shops, food and bike POIs and branded chains drop by default; ?shopLabels=1 keeps them (f1a5483f)', async () => {
+  const { shopLabelsOn, signedByStorefront } = await import('./labelPlan');
+  const g = globalThis as { __canalRecallShopLabels?: boolean };
+  assert.equal(signedByStorefront('own', 'food'), true);
+  assert.equal(signedByStorefront('own', 'shop'), true);
+  assert.equal(signedByStorefront('own', 'lodging'), false);
+  assert.equal(signedByStorefront('own', 'culture'), false);
+  assert.equal(signedByStorefront('brand'), true);
+  assert.equal(shopLabelsOn(), false);
+  g.__canalRecallShopLabels = true;
+  assert.equal(shopLabelsOn(), true);
+  delete g.__canalRecallShopLabels;
+});

@@ -1,0 +1,34 @@
+{
+ "id": "herengracht-169-177",
+ "name": "Herengracht 169-177 and Oude Leliestraat 11",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 12
+ },
+ "bagYear": 1627,
+ "surveyedSource": "BAG pand 0363100012167669 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012167669 Herengracht 169; 0363100012176316 Herengracht 169A and Oude Leliestraat 13-15; 0363100012176317 Herengracht 171; 0363100012176937 Herengracht 173; 0363100012176826 Herengracht 175; 0363100012176825 Herengracht 177; 0363100012176828 Oude Leliestraat 11 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 1566 (171), 1567 (173), 1568 (175), 1570 (177)"
+ },
+ "materialOverrides": {
+  "ochre": "#424444",
+  "blue": "#474d4d",
+  "brick": "#7a5a4c",
+  "bronze": "#6d5142",
+  "red": "#7c5a49",
+  "greyBrick": "#5a6067",
+  "copper": "#8a5a47",
+  "white": "#d9d4c6",
+  "stone": "#e8e6df",
+  "concrete": "#7e7b75",
+  "frame": "#eceae3",
+  "dark": "#2b2d2f",
+  "slate": "#4a4846"
+ },
+ "attribution": {
+  "title": "Herengracht 169-177 and Oude Leliestraat 11",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"
+ }
+}

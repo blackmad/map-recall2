@@ -89,7 +89,14 @@ export function hullSamples(ring: readonly Vec2[], inset = 0.15): Vec2[] {
  * Open the berths of the boats whose centroid lies in `rect` and that float
  * partly outside the cell's water. Returns the new geometry and the boat ids.
  */
-export function openUnderHouseboats(geo: WaterGeometry, boats: readonly Boat[], rect: readonly [number, number, number, number], fallbackZ: number, boxTest = true): { geo: WaterGeometry; opened: string[] } {
+/**
+ * A berth edge is a quay wall only this close to the water's old shore (feedback 55185e2d, the Amstel north of the
+ * Hogesluis: berth edges of boats moored by the Hogesluis stood 13 m out in the river as a white L, the "land" they
+ * bordered being the gap the bridge opening left in the water snapshot). The quay a boat lies against is the old
+ * shore, generalised by a metre or more; an edge farther out than this is open water, and draws no wall.
+ */
+export const BERTH_WALL_REACH_M = 3;
+export function openUnderHouseboats(geo: WaterGeometry, boats: readonly Boat[], rect: readonly [number, number, number, number], fallbackZ: number, boxTest = true, berthReach = true): { geo: WaterGeometry; opened: string[] } {
   // Each polygon's box (over all its rings) first: a point outside it cannot be inside (lane E6 #219: the full even-odd
   // test of every water polygon for each hull sample and each 0.5 m berth-edge piece was the largest main-thread owner
   // of the cold ride start, 30-40 ms slices at 4x). Same polygon found, same order. `boxTest` false: the plain scan.
@@ -144,6 +151,13 @@ export function openUnderHouseboats(geo: WaterGeometry, boats: readonly Boat[], 
     }
     flush();
   });
+  // berthReach: the old shore's segments near the berths, for the BERTH_WALL_REACH_M test.
+  const R = BERTH_WALL_REACH_M, oldSegs: [Vec2, Vec2][] = [];
+  if (berthReach) for (const line of geo.shores) for (let i = 1; i < line.length; i++) if (boxes.some(([x0, y0, x1, y1]) => Math.max(line[i][0], line[i - 1][0]) >= x0 - R && Math.min(line[i][0], line[i - 1][0]) <= x1 + R && Math.max(line[i][1], line[i - 1][1]) >= y0 - R && Math.min(line[i][1], line[i - 1][1]) <= y1 + R)) oldSegs.push([line[i - 1], line[i]]);
+  const nearOldShore = (x: number, y: number) => oldSegs.some(([a, b]) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0;
+    return Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t) <= R;
+  });
   // New shores: each berth edge, in 0.5 m pieces, where it lies on land (not in the old water, not in another berth).
   // A counter-clockwise ring has its inside (the water) on the left, as shores do.
   added.forEach((ring, k) => {
@@ -154,7 +168,7 @@ export function openUnderHouseboats(geo: WaterGeometry, boats: readonly Boat[], 
       for (let j = 0; j < n; j++) {
         const p: Vec2 = [a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n], q: Vec2 = [a[0] + (b[0] - a[0]) * (j + 1) / n, a[1] + (b[1] - a[1]) * (j + 1) / n];
         const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
-        const land = polyAt(mx, my) < 0 && !added.some((r, m) => m !== k && inPolygon([r], mx, my));
+        const land = polyAt(mx, my) < 0 && !added.some((r, m) => m !== k && inPolygon([r], mx, my)) && (!berthReach || nearOldShore(mx, my));
         if (!land) { flush(); continue; }
         if (!cur.length) cur.push(p);
         cur.push(q);

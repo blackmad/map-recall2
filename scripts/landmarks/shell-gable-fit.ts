@@ -107,6 +107,12 @@ export interface BellCrestSpec {
   /** Height where the concave shoulders meet the neck, and the top of the neck (where the round head starts). */
   shoulderY: number;
   neckTopY: number;
+  /**
+   * The head's rise over the neck top (lane mon-herengracht-155-165-20261211): a half-ellipse, flatter than the half-round,
+   * so a wide neck can carry the low crown the photo shows (Herengracht 161's crown rises 0.6 m over a 2.4 m neck; a
+   * half-round head 1.2 m high stood 0.6 m over it). Absent: `neckHalf`, the half-round as before.
+   */
+  headRise?: number;
 }
 /** Curved (bell) crest: concave shoulders from the foot into a neck, a half-round head; counter-clockwise in (t, y). */
 export function bellCrestOutline(g: BellCrestSpec, steps = 6): V2[] {
@@ -123,7 +129,7 @@ export function bellCrestOutline(g: BellCrestSpec, steps = 6): V2[] {
   const head: V2[] = [];
   for (let i = 0; i <= steps * 2; i++) {
     const a = (i / (steps * 2)) * Math.PI;
-    head.push([g.axis + g.neckHalf * Math.cos(a), g.neckTopY + g.neckHalf * Math.sin(a)]);
+    head.push([g.axis + g.neckHalf * Math.cos(a), g.neckTopY + (g.headRise ?? g.neckHalf) * Math.sin(a)]);
   }
   // foot left -> foot right, up the right shoulder, over the head right to left, down the left shoulder
   const ring: V2[] = [[g.axis - g.half, g.footY], ...right, [g.axis + g.neckHalf, g.neckTopY], ...head.slice(1, -1), [g.axis - g.neckHalf, g.neckTopY], ...left.slice(0, -1)];
@@ -138,6 +144,52 @@ function dedupe(r: V2[]): V2[] {
   return out;
 }
 
+/**
+ * Rollagen (lane mon-herengracht-pass2-20261212): the course of bricks laid on edge that caps a gable's outline where its
+ * stone coping was taken off, as on the 19th-century "rollagentop" bells (Herengracht 175, rijksmonument 1568: "pilastergevel
+ * ... met ... rollagentop (XIX)"; Singel 162, rm 5309: "later versoberde klokvormige top"). The photo shows a band a brick
+ * long running proud round the curve, its joints radial; the kit drew the outline alone. Layout only: the band as one ring
+ * (outer edge along the outline, inner edge `width` inside it) and, with `pitch`, the joints as thin radial quads across it.
+ * The path runs over the outline from its second vertex round to its first, so a kit outline (its first edge the foot, left
+ * to right, counter-clockwise) is capped over the top and not along the foot; the band's inner edge stops at the foot line.
+ */
+export function rollaagCourse(outline: V2[], width: number, o: {pitch?: number; joint?: number} = {}): {band: V2[]; joints: V2[][]} {
+  if (outline.length < 3) throw Error('rollaagCourse: an outline of three or more points');
+  if (!(width > 0)) throw Error('rollaagCourse: positive width');
+  const path = [...outline.slice(1), outline[0]], n = path.length, foot = Math.min(outline[0][1], outline[1][1]);
+  const segN = (i: number): V2 => { const [a, b] = [path[i], path[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; };
+  const inner: V2[] = path.map((p, i) => {
+    const nA = i > 0 ? segN(i - 1) : null, nB = i < n - 1 ? segN(i) : null;
+    if (!nA || !nB) { const m = (nA ?? nB)!; return [p[0] + m[0] * width, p[1] + m[1] * width]; }
+    const m: V2 = [nA[0] + nB[0], nA[1] + nB[1]], L = Math.hypot(m[0], m[1]) || 1, c = Math.max(0.5, (m[0] * nA[0] + m[1] * nA[1]) / L);
+    return [p[0] + (m[0] / L) * width / c, p[1] + (m[1] / L) * width / c];
+  }).map(q => [q[0], Math.max(q[1], foot)] as V2);
+  const r = (v: V2): V2 => [Math.round(v[0] * 1e6) / 1e6 + 0, Math.round(v[1] * 1e6) / 1e6 + 0];
+  const band = [...path, ...inner.slice().reverse()].map(r);
+  const joints: V2[][] = [];
+  if (o.pitch) {
+    if (!(o.pitch > 0)) throw Error('rollaagCourse: positive joint pitch');
+    const jw = o.joint ?? 0.02, lens = path.slice(0, -1).map((p, i) => Math.hypot(path[i + 1][0] - p[0], path[i + 1][1] - p[1]));
+    const total = lens.reduce((a, v) => a + v, 0);
+    for (let d = o.pitch / 2; d < total; d += o.pitch) {
+      let i = 0, acc = 0;
+      while (i < lens.length - 1 && acc + lens[i] < d) acc += lens[i++];
+      const f = (d - acc) / lens[i], lerp = (a: V2, b: V2): V2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      const P = lerp(path[i], path[i + 1]), m = segN(i), Q: V2 = [P[0] + m[0] * width, Math.max(foot, P[1] + m[1] * width)];
+      const tx = (path[i + 1][0] - path[i][0]) / lens[i], ty = (path[i + 1][1] - path[i][1]) / lens[i], h = jw / 2;
+      joints.push(([[P[0] - tx * h, P[1] - ty * h], [Q[0] - tx * h, Q[1] - ty * h], [Q[0] + tx * h, Q[1] + ty * h], [P[0] + tx * h, P[1] + ty * h]] as V2[]).map(r));
+    }
+  }
+  return {band, joints};
+}
+/** Draws rollagen over a gable outline (see `rollaagCourse`): the band `proud` m off a gable face at `out` (sunk 5 cm behind
+ * it), in `colour`; with `joints`, the radial joints 5 mm proud of the band in their colour. */
+export function rollaagBand(b: BuildingTools, f: Frame, outline: V2[], o: {width: number; colour: Col; out?: number; proud?: number; joints?: {pitch: number; colour: Col; width?: number}}) {
+  const out = o.out ?? 0.05, proud = o.proud ?? 0.04, c = rollaagCourse(outline, o.width, o.joints ? {pitch: o.joints.pitch, joint: o.joints.width} : {});
+  poly(b, f, 0, 0, c.band, proud + 0.05, o.colour, out - 0.05);
+  for (const j of c.joints) poly(b, f, 0, 0, j, 0.005, o.joints!.colour, out + proud);
+}
+
 /** True when an outline is mirror-symmetric about `axis` (every vertex has a mirror vertex). */
 export function isSymmetric(r: V2[], axis: number, eps = 1e-6): boolean {
   return r.every(p => r.some(q => Math.abs(q[0] - (2 * axis - p[0])) < eps && Math.abs(q[1] - p[1]) < eps));
@@ -146,8 +198,48 @@ export function isSymmetric(r: V2[], axis: number, eps = 1e-6): boolean {
 type Col = Parameters<BuildingTools['add']>[1];
 
 /** A gable outline as a solid wall: face `out` proud of the wall plane, `thick` deep behind it. */
-export function gableWall(b: BuildingTools, f: Frame, outline: V2[], thick: number, colour: Col, out = 0.05) {
-  poly(b, f, 0, 0, outline, thick + out, colour, -thick);
+export function gableWall(b: BuildingTools, f: Frame, outline: V2[], thick: number, colour: Col, out = 0.05, openings?: GableOpening[]) {
+  if (!openings?.length) { poly(b, f, 0, 0, outline, thick + out, colour, -thick); return; }
+  const cut = cutGable(outline, openings);
+  poly(b, f, 0, 0, cut.outline, thick + out, colour, -thick, cut.holes);
+  // the glazing the wall's part of the cut carries, on up through the gable's part (2 cm thick, its face `depth` back)
+  const foot = Math.min(...outline.map(p => p[1])), top = Math.max(...outline.map(p => p[1]));
+  for (const o of openings) {
+    const y0 = Math.max(o.y[0], foot), y1 = Math.min(o.y[1], top - 0.01), d = o.depth ?? 0.18;
+    if (y1 - y0 > 0.01 && o.back !== null) slab(b, f, o.s, y0, o.w, y1 - y0, 0.02, o.back ?? 'glass', -d - 0.02);
+  }
+}
+/** An opening (t centre, width, sill and head heights) on a gable front: cut through the gable solid as well as the wall
+ * behind it, so a window across the gable's foot is one opening (lane mon-gable-cut-20261211). The wall's cut is the
+ * caller's (a window on the front). */
+export type GableOpening = {s: number; w: number; y: [number, number];
+  /** the glazing's colour behind the gable's part (null: none) and how far back its face stands (the wall opening's depth,
+   * default 18 cm, hand-block-kit's) */
+  back?: Col | null; depth?: number};
+/**
+ * The gable outline with the openings cut out: an opening reaching down to the foot notches the outline's foot edge (the solid
+ * stands either side of it and over its head), one wholly above the foot becomes a hole. The part of an opening below the
+ * foot is the wall's alone; an opening outside the outline's span or entirely below its foot cuts nothing.
+ */
+export function cutGable(outline: V2[], openings: GableOpening[]): {outline: V2[]; holes: V2[][]} {
+  const foot = Math.min(...outline.map(p => p[1])), top = Math.max(...outline.map(p => p[1]));
+  let ring = outline.slice();
+  const holes: V2[][] = [];
+  for (const o of openings) {
+    const x0 = o.s - o.w / 2, x1 = o.s + o.w / 2, y1 = Math.min(o.y[1], top - 0.01);
+    if (y1 <= foot + 0.01) continue;
+    if (o.y[0] > foot + 0.01) { holes.push([[x0, o.y[0]], [x1, o.y[0]], [x1, y1], [x0, y1]]); continue; }
+    // the foot edge holding [x0, x1]: insert the notch in the edge's own direction
+    const k = ring.findIndex((a, i) => {
+      const c = ring[(i + 1) % ring.length];
+      return Math.abs(a[1] - foot) < 1e-6 && Math.abs(c[1] - foot) < 1e-6 && Math.min(a[0], c[0]) < x0 && Math.max(a[0], c[0]) > x1;
+    });
+    if (k < 0) continue;
+    const a = ring[k], c = ring[(k + 1) % ring.length], fwd = c[0] > a[0];
+    const notch: V2[] = fwd ? [[x0, foot], [x0, y1], [x1, y1], [x1, foot]] : [[x1, foot], [x1, y1], [x0, y1], [x0, foot]];
+    ring = [...ring.slice(0, k + 1), ...notch, ...ring.slice(k + 1)];
+  }
+  return {outline: ring, holes};
 }
 
 /** Pinnacle: square shaft and pyramid cap, its back on the wall plane. */

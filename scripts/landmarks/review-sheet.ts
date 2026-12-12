@@ -5,7 +5,8 @@
  *   PORT=4401 npm run dev                      # only for the in-game shot (skip with --no-game)
  *   node --import tsx scripts/landmarks/review-sheet.ts --id=nassaukerk [--bag=0363100012237328] [--glb=...]
  *        [--out=artifacts/review/<id>] [--port=4401] [--walls=6] [--no-game] [--inventory] [--ring=<n> for a MultiPolygon footprint] [--sun=camera: sun behind the camera, for sunlit photos]
- *        [--pano=<bearing>:<panoId>,...: use this panorama for the wall facing <bearing> (+-10 deg) instead of the top-ranked one]
+ *        [--pano=<bearing>:<panoId>,...: use this panorama for the wall facing <bearing> (+-10 deg) instead of the top-ranked one;
+ *         one up to 60 m off is found too]
  *        [--browser: the GLB tiles in Chromium as before lane H12; default Node, docs/house-line.md §8]
  *        [--chords=lng,lat,lng,lat,bearing;...: extra walls given by their end points and outward bearing, for a front
  *         whose BAG ring is stepped in edges under 3 m or a short chamfer, which the exposed-wall selector drops]
@@ -34,7 +35,7 @@ import {createRequire} from 'node:module';
 import sharp from 'sharp';
 import {chromium, type Page} from '@playwright/test';
 import {cachedJson, findPands, lngLatToRd, neighbourhood, normId, rdToLngLat, type Footprint} from '../pand-reference/core.ts';
-import {exposedWalls, listPanos, rankPanos, type PanoPick, type Wall} from '../pand-reference/select.ts';
+import {exposedWalls, FACADE_WINDOW, listPanos, rankPanos, type PanoPick, type Wall} from '../pand-reference/select.ts';
 import {loadPano, wallHeight} from '../pand-reference/rectify.ts';
 import {directionToPixel, sampleEquirectangular, type EquirectangularImage} from '../../src/canalRecall/facade/rectify.ts';
 import {gameListsModel, routeFreshSignatureBundle, settleHeldWorld} from './fresh-signature-bundle.ts';
@@ -286,7 +287,10 @@ async function main() {
         const ranked = rankPanos(w, await listPanos(w.mid));
         // --pano=<bearing>:<panoId>,...: a named panorama for a wall (within 10 deg), e.g. when the nearest one looks at a quay wall from a boat
         const want = (arg('pano') ?? '').split(',').filter(Boolean).map(v => v.split(':')).find(([br]) => Math.abs(((Number(br) - bearing + 540) % 360) - 180) <= 10)?.[1];
-        pick = (want && ranked.find(p => p.panoId === want)) || ranked[0];
+        pick = (want && ranked.find(p => p.panoId === want)) || undefined;
+        // a named panorama past the 35 m facade window (a canal row seen whole from the far quay, ~40 m): look up to 60 m for it
+        if (want && !pick) pick = rankPanos(w, await listPanos(w.mid, 60), {...FACADE_WINDOW, maxD: 60, maxObliquityDeg: 70}).find(p => p.panoId === want);
+        pick ??= ranked[0];
       } catch (e) { console.log('panorama lookup failed', String(e).split('\n')[0]); }
       const pano = pick ? await loadPano(pick) : null;
       let tiles: Buffer[];

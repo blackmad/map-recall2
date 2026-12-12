@@ -1,0 +1,13 @@
+{
+  "pois": 882,
+  "withPermit": 625,
+  "fallback": 137,
+  "units": 397,
+  "no-front": 49,
+  "no-room": 71,
+  "noPermitPois": 257,
+  "frontMetres": {
+    "median": 2.75,
+    "p90": 6.75
+  }
+}

@@ -2,6 +2,310 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+        "date": "2026-12-12",
+        "title": "The shop owns its ground floor",
+        "text": "Where a shop fills the ground floor, the house above no longer draws its own door frames, steps, flower boxes and windows through the shop window. Fysio Beter on the Overtoom is one clean shopfront now. Across the city's 11,000 shops, about 76 km of house parts that stood in front of shops are gone.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/ground-storey-fysio-beter.webp",
+                "alt": "Fysio Beter on the Overtoom before and after: white door posts in front of the shop window are gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/ground-storey-kinkerstraat.webp",
+                "alt": "A Kinkerstraat shop before and after: a white house door frame standing in its window is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Corner shops go round the corner",
+        "text": "Shops on a street corner now run round it, cut corner included, instead of stopping at the first wall. Koffie Salon is one shop with one sign. About 1,100 corner shops changed.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/corner-koffie-salon.webp",
+                "alt": "Koffie Salon in a street photo, before and after: two unnamed shop windows become one Koffie Salon front",
+                "caption": "The real shop, before, after",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        1,
+                        2
+                    ],
+                    "reason": "panorama | before | after",
+                    "target": [
+                        0.38,
+                        0.22,
+                        0.55,
+                        0.35
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Plainer shop signs, bikes on the pavement",
+        "text": "Shop signs are one board in one colour, without a second plate behind the letters, and a shop with no known name no longer gets an empty board. Bike shops park their bikes on the pavement instead of inside the window, and window bars and balcony railings fit the window they belong to.",
+        "where": [
+            4.8708,
+            52.3703
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/signs-and-bikes-bilderdijkstraat.webp",
+                "alt": "Bilderdijkstraat bike shops before and after: bikes that stood inside the Swapfiets window now stand on the pavement",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "No more shop names floating over the street",
+        "text": "Shops, cafés and bike shops no longer have a name label hanging in the air: their sign already says it. The grey 'garage door' panel that stood in some walls is gone too.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/shop-labels-dropped.webp",
+                "alt": "Eerste Constantijn Huygensstraat before and after: a floating shop name label in front of a shop is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/dice-garage-door-gone.webp",
+                "alt": "Overtoom before and after: a grey panel in the wall is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "target": [
+                        0.2,
+                        0.38,
+                        0.09,
+                        0.12
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "A clear Amstel by the Hogesluis",
+        "text": "The white L and the brown beam that floated in the Amstel beside the Hogesluis are gone: they were mooring walls drawn in open water.",
+        "where": [
+            4.9028,
+            52.3614
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/amstel-hogesluis.webp",
+                "alt": "The Amstel from above before and after: a white L shape and a brown beam in the water are gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Cycle lanes run straight across side streets",
+        "text": "Red cycle lanes now cross the mouth of a side street in a straight line instead of jogging sideways (526 places). Tram rails are kept off the A10 carriageway.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/cycle-lane-straight.webp",
+                "alt": "Eerste Constantijn Huygensstraat before and after: the red lane that kinked at a side street now runs straight",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Slimmer bridges, park paths and lighter tram rails",
+        "text": "The Hennetjesbrug is a slim span instead of a heavy block over the water, bridge approaches such as the Odebrug have fewer torn road patches, and tram rails are a lighter line in the street. Paths in the Vondelpark and other parks can be ridden from their entrances, and benches and street furniture keep clear of paths and doors.",
+        "where": [
+            4.8668,
+            52.3639
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/hennetjesbrug.webp",
+                "alt": "The Hennetjesbrug before and after: a thick grey slab under the bridge becomes a slim span",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "target": [
+                        0.15,
+                        0.28,
+                        0.5,
+                        0.22
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "More café tables outside, and markets on market days",
+        "text": "137 more cafés put tables outside: those OSM marks with outdoor seating but that have no terrace permit on record. Street markets now stand during their real opening hours, the Ten Katemarkt with its own stalls, and facades behind a market stay clear of the stalls.",
+        "where": [
+            4.8736,
+            52.363
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/fallback-terrace.webp",
+                "alt": "Lunchroom Wilhelmina on the Eerste Helmersstraat before and after: a row of tables appears outside",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "target": [
+                        0.65,
+                        0.42,
+                        0.2,
+                        0.12
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Real flags on real poles",
+        "text": "The rainbow flag at queer bars is now a cloth flag on a pole instead of a flat board. The 510 flagpoles in OSM stand where they are, nine of them flying the Dutch, European or Amsterdam flag. Houses no longer get a random flag, and the washing machines in the launderette and other shop rooms no longer flicker.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/pride-flag-pole.webp",
+                "alt": "Bar Bario on the Bilderdijkstraat before and after: a flat rainbow board becomes a rainbow flag on a pole",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/no-dice-house-flag.webp",
+                "alt": "Overtoom houses before and after: a random red and black flag on a house front is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "target": [
+                        0.43,
+                        0.18,
+                        0.1,
+                        0.12
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Shop names on more street fronts",
+        "text": "Shopfronts on modelled street fronts that had a blank board now carry the shop's name, like Monopoly and Cartagena on the Kinkerstraat; more fronts follow as they are rebuilt. Thirteen shops that two separate sources agree on, like Jan Pieter IJsje, are named again.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/kit-boards-kinkerstraat.webp",
+                "alt": "Kinkerstraat before and after: two blank blue boards now read Monopoly and Cartagena",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "target": [
+                        0.15,
+                        0.25,
+                        0.75,
+                        0.2
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Snackbar Constantijn, Reade and three more buildings",
+        "text": "Snackbar Constantijn stands with its own front; Overtoom 161, the 1982 housing beside the Hollandsche Manege, has its grey brick blocks; Hotel Mosaic and Mentrum on the Jan Swammerdamstraat stand as built; and Reade at Overtoom 283 was rebuilt.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/snackbar-constantijn.webp",
+                "alt": "Snackbar Constantijn before and after: a black placeholder front becomes the white tiled snackbar with its red lettering",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/overtoom-161.webp",
+                "alt": "Overtoom 161 before and after: grey placeholder blocks become a brick housing block",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/jan-swammerdam-complex.webp",
+                "alt": "The Mentrum block before and after: a pale office block becomes a brick building with a coloured mural",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/reade-overtoom-283.webp",
+                "alt": "Reade at Overtoom 283 before and after: a plain block becomes the white Reade building with its lettering",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Herengracht, Singel and Prinsengracht monuments",
+        "text": "More listed canal houses stand as they are in street photos: Herengracht 141–147, 155–165 and 169–177 with Oude Leliestraat 4–14, Singel 162–182, Prinsengracht 318–332 and 791–807, and Nieuwe Spiegelstraat 60–68, with hoist beams, shutters, stoops and gable cuts.",
+        "where": [
+            4.8894,
+            52.375
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round46/singel-162-182.webp",
+                "alt": "Singel 162–182 in a street photo beside the new model: brown brick houses with a bell gable",
+                "caption": "Photo, model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the new model; the street had placeholder houses before"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round46/herengracht-169-177.webp",
+                "alt": "Herengracht 169 in a street photo beside the new model: a dark house with a white shop corner and a bay above",
+                "caption": "Photo, model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the new model; the street had placeholder houses before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Roundabouts, motorway signs and sports pitches",
+        "text": "You can ride straight through roundabouts, motorway signs are shown by default, and sports fields show their turf, clay and pitch markings inside their fences. Post-war rows have their street-side annexes, and street names are repeated less often."
+    },
+    {
         "date": "2026-12-11",
         "title": "Shop interiors up close",
         "text": "Shops near you now have real rooms behind their windows: the Hong Kong toko on Jan Pieter Heijestraat shows its shelves of goods, and Coolblue its washing machines. Rooms are built only for shops within about 60 m of the rider, so busy streets stay smooth.",

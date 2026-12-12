@@ -2,7 +2,8 @@
 // wall) and behind its glass (`inside`, 0.3-2.5 m deep), as data; and the deterministic placement per run and per bay,
 // seeded by the pand and the bay index, so no two windows repeat and the world compile stays stable.
 import { hash01, Mesh, posed, type PropTri } from './kit.js';
-import { queerFlagsOn, shop3dInteriorsOn, shopPassOn } from './flags.js';
+import { flagClothOn, queerFlagsOn, shop3dInteriorsOn, shopPassOn } from './flags.js';
+import { facadeFlagTris } from '../flags/flagCloth.js';
 import { nearRoomsOn } from '../nearRooms.js';
 import { K } from './kit.js';
 import { bakfiets, bakeryVitrine, barberStation, bistroBooth, bookcase, cafeTable, cheeseRack, donerSpit, duckDisplay, fastFoodKiosks, feboAutomatiek, garmentRack, gondolaAisle, hardwareRack, hemaVitrine, pharmacyCross, pizzaOven, plantFull, ritualsSanctuary, stylingStation, bikeHex, bikeRack, BLOOMS, bucketTier, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PRODUCE, rail, shelfUnit, washBasin, wokBar, type Produce } from './props.js';
@@ -266,7 +267,9 @@ function build(kind: PropKind, r: (k: string) => number, seed: string, i: number
     case 'pharmacyCross': return pharmacyCross(widthM ?? WIDTH.pharmacyCross, '#20a858');
     case 'hardwareRack': return hardwareRack(widthM ?? WIDTH.hardwareRack);
     case 'bistroBooth': return bistroBooth(widthM ?? WIDTH.bistroBooth, `${seed}:bb${i}`);
-    case 'prideFlag': return prideFlag();
+    // Feedback 515fd246: a real facade flag (flags/flagCloth.ts), its ripple seeded per bar.
+    // Its holder 1 m over the old pole's 3.4 m, between the first-floor windows, so the hanging cloth clears the fascia.
+    case 'prideFlag': return flagClothOn() ? facadeFlagTris('rainbow', r(K(`f${i}`, `${i}:flag`))).map(t => ({ ...t, p: t.p.map(q => [q[0], q[1], q[2] + 1.0]) as PropTri['p'] })) : prideFlag();
   }
 }
 
