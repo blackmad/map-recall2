@@ -35,10 +35,16 @@ export const WARM_ACCENTS = { cream: '#e4d9bf', sandstone: '#cdbb98' } as const;
 
 /**
  * The stone family (sRGB hex as drawn, before the sunny grade). `white`: painted stucco dressings and bands, which take
- * CREAM's place; `grey`: unpainted natural stone (corbels, sculpture, keystones), which takes SANDSTONE's. Values from
- * the panorama measurement (scripts/look/accent-panos.ts): median of the pale dressing pixels on brick fronts.
+ * CREAM's place; `grey`: unpainted natural stone (corbels, sculpture, keystones), which takes SANDSTONE's.
+ * Measured in the city panoramas (lane windows-accents, 2026-12-12; grey-world balanced crops of the depth poses' cuts):
+ * painted dressings on brick fronts are neutral (OKLab C 0.003-0.012: Brederodestraat keystones, bands and springers,
+ * Van Eeghenstraat hoods and bands; L 0.97 lit, 0.72-0.80 in shade); natural stone is neutral grey (C 0.003-0.004,
+ * Hacquartstraat corner stones); only buff brick is warm (C 0.026-0.031 at hue 80-85, Eerste Helmersstraat), and by eye
+ * it is the accent on 2 of the 15 streets read (11 white or light grey, 1 grey stone). CREAM is C ~0.03 at hue ~85 and
+ * SANDSTONE C ~0.05: the buff-brick hue at stucco lightness. Both replacements are neutral (r - b <= 4), the white
+ * a step under the kit's WHITE #efece4 so a band does not glare beside the window frames.
  */
-export const STONE_ACCENT = { white: '#e6e5e0', grey: '#c4c3be' } as const;
+export const STONE_ACCENT = { white: '#e8e7e3', grey: '#c2c2bd' } as const;
 
 /** What a building tells the remap: a stone front (sandstone kept), and the colours its recipe states (never remapped). */
 export type AccentEvidence = { stoneFront?: boolean; stated?: readonly (string | undefined)[] };

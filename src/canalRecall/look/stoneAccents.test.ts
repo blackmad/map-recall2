@@ -28,7 +28,7 @@ test('cream draws stone white, sandstone light grey unless the front is stated s
   assert.equal(stoneAccentHex(CREAM, { stated: [CREAM] }), CREAM, 'a stated recipe colour is never remapped');
 });
 
-test('the stone family is neutral and lighter than the warm defaults it replaces', () => {
+test('the stone family is neutral (less yellow than the warm defaults it replaces)', () => {
   const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   for (const [stone, warm] of [[STONE_ACCENT.white, CREAM], [STONE_ACCENT.grey, SANDSTONE]] as const) {
     const [r, , b] = rgb(stone), [wr, , wb] = rgb(warm);
