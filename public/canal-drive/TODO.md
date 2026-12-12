@@ -542,6 +542,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
   - **Monument ensembles programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure. Baseline: 12,420 monument pands (6,701 rijks, 5,719 gemeentelijk), 15.9 % in a bespoke model; ~940 uncovered clusters of 3+ adjacent monument pands, top 50 = 36 % of their exposure (ranking: _integrator-tools/monuments/rank.ts). Lanes finish about 6–12 pands each: brief ensembles of that size, not 40-pand clusters. Bar: fronts from rectified panoramas per front, register text per house, `houseShells` roofs, in-game frame reviewed before merge. Round 1: Kloveniersburgwal 39–55 (10 pands) and Herengracht 174–184 / Keizersgracht 181–183 / Raadhuisstraat 38–50 (11 pands) and Prins Hendrikkade 162–175 (12 pands) and Brouwersgracht 158–160 / Korte Prinsengracht 97–101 (6 pands) Brouwersgracht 122–134 (7 pands), the old Centrum lane's five ensembles (redrawn; the canal-ring boundary is lifted) and Prins Hendrikkade 159–161 / 176 / Rapenburg 41/51 (6 pands) Singel 184–208 and Oudezijds Achterburgwal 133–149 merged; OZA 151–155 + the Oude Hoogstraat south side merged; Driekoningenstraat 1–17 with Singel 210–214 merged. Next by exposure: Binnenkant / Prins Hendrikkade (85 pands, split per front), Rapenburg, Brouwersgracht / Korte Prinsengracht, Geldersekade 7–11, Driekoningenstraat, Walenpleintje.
+  - **Monument round 47 follow-ups (2026-12-12):** Zeeburgerdijk 59–109, Wittenburgergracht 5–71 and Prins Hendrikkade 96–107 merged (HISTORY round 47).
+    - **Geldersekade / Prins Hendrikkade ensemble 7, rows 2–5:** in progress on lane/mon-geldersekade (row 1, the quay front, merged).
+    - **Bergstraat 5 and 11, waiting on David:** no panorama stands within 30 m, so the fronts need an archive photo. The Beeldbank archive search needs the Memorix apiKey from the Beeldbank viewer page; asked of David.
+    - **`wallPlanes` audit fix:** `clusterWalls` compares each triangle's own plane offset, so at 16-bit positions a narrow pier's normal error times its distance from the origin puts its plane 0.2–0.9 m off (traced on Zeeburgerdijk panden 14 and 5; three parts allow-listed). The fix (distance to the group plane) fails 137 models and the baseline under the old rule is unknown: run the full landmark audit before and after, then drop the Zeeburgerdijk allow-list entries. Evidence: `artifacts/mon-zbd/audit-after` in the mon-zeeburgerdijk worktree.
   - **Monument round 2 follow-ups (2026-12-11):** westermarkt-1-17 kit gaps: erkers drawn flat (slightly curved), WM1 pui tiles and fascia lettering, capital flutes/studs on 11-15, WM17 frieze inscription, neck-gable window drawn as frame + pane, no neck-on-a-corner part, dormers held in the facade plane by the openings gate. Next fronts: Keizersgracht 202–206 (between KG200 and keizersgracht-208-216), Keizersgracht 218 (1853 pastorie) and 220 (Molkenboer church). Binnenkant: PH 130–141, 120–129, 153–156 + Kalkmarkt, Binnenkant 17–35 and 36–51, Schippersstraat, Buiten Bantammerstraat.
   - old-lane ensembles (brouwersgracht-48-56, keizersgracht-208-216 / -557-565, oudezijds-achterburgwal-74-82, singel-20-34): the Oudezijds Stoofsteeg returns of 74/76 carry an inferred storey grid (no panorama in the alley; may want plain); back and court walls inferred; Brouwersgracht side streets from oblique views; Binnen Wieringerstraat 25 and Binnen Vissersstraat 26 left on the tiles; 56's front is 1 m narrower in the photo than its BAG lot. Kit: openings only rectangular (no oeils-de-boeuf, arched souterrains); no openings on a front above the eaves (gable-foot windows go on the gable solid); the neck-gable claw is one concave curve (no scrolls, no bell swell); review sheets sit the model ~1–1.5 m low against the photo (camera height in the sheet tool, not geometry).
   - prins-hendrikkade-176 / -159-161, rapenburg-41-51: windkast hoods and the gateway pediment relief simplified; 159's frieze relief and 161's rustication not drawn; 51's portiek round-headed in the photo but segmental in the kit; tableau lettering and the brick fields in 51's arches not drawn; 41's side walls above its neighbours assumed slate-blue; 176's NW and SE walls plain.
@@ -2777,18 +2781,19 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 ---
 
 ## P1 — The learning model itself
-- **Round 47 queue (from round 46, 2026-12-12):**
-  - **Depth windows and brick tone:** integrate/depth-20261211 11e8753adb, pending a blind read. It needs four
-    bundles and a recompile.
-  - **Centrum look:** 94ccbee2fe was not in round 46 because the build was already running. Re-render the blind3
-    spots on the new data and get a fresh blind judge (blind3 read after 4, before 1, ties 5), then merge it with
-    the flag off (`?centrumLook=1`) for David's ride.
-  - **Landmark far LOD1:** merge ci-frame-counts 89bfd7a332 (heavy-landmark LOD1 at 400 m, 236 GLBs, +15 MB), then
-    rebuild signature-landmarks and signature-placement.
-  - **Tests and other lanes:**
-    - Wire the 111 tests that no npm script runs into REST_CHECKS. The orphan list is in
-      `_integrator-tools/depth-round2-drafts/orphan-tests.txt`; pass it to 2848.
-    - Ping 2848 to land landmark-audit-memo 43c73ad1ed.
+- **Round 48 queue (after round 47, 2026-12-12):**
+  - **Frame budget, decide re-pin or trim:** belt-24s and westerkerk were already 5–6 % over their 11-28 pins at
+    round 45, and round 46 added about 70–100 k triangles (rooms coplanar separation ~18 k, facade cells +28–42 k,
+    the new Herengracht models +33 k at westerkerk). Either re-pin the ceilings on a CI-measured round-47 frame
+    (never a local-only SHA) or trim; the shadow pass is still not counted in glCounters `byOwner`.
+  - **Tests no npm script runs:**
+    - The 13 round-46 test files: annexDoors, flags/flagCloth, frontGround, kitRetail/kitBoards, labels/labelSteep,
+      modelFronts, routing/roundaboutRings, shopCellRooms, shopCornerWrap, shopFixFlags, shopTrades, streetAnnex,
+      unitTenants. Wire each into an npm script the gate runs; lane briefs say "add your test file to an npm script
+      the gate runs".
+    - The wider sweep: 111 orphan tests to wire into REST_CHECKS (`_integrator-tools/depth-round2-drafts/orphan-tests.txt`;
+      ten of them now run in `test:facade-extras`); passed to 2848.
+  - Ping 2848 to land landmark-audit-memo 43c73ad1ed.
   - **Red on main:** analytics/schema, designUnits/draw, gardenRooms, houseSpec/beltHaarlemmer, nodeFrame fog
     (500 != 180), ownGround/crossingAudit (hangs), audit-frontages.
 - **Round 46 re-reads (2026-12-12):**
@@ -2800,7 +2805,7 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 - **Kit faces after round 46 (2026-12-12):** the 18 face recompiles with the closed kit pui are installed (HISTORY round 46); only kinker-206-242 was checked in game, so ride two more (a Schuytstraat and a De Clercqstraat face). Still open: the kit-dress `.kd` variant for 85 faces (staged, `kitDressChunks` off; `kitDress` waits on the `shopRooms2` pairing and `install-pending-faces.sh`, 2–3 h in a quiet window) and schuyt-8-16's dormer compile error.
 - **GitHub Pages deploy disabled (David, 2026-12-11):** `gh workflow disable "Deploy to GitHub Pages"`; it uploaded ~590 MB per push and timed out. Firebase/Cloudflare serve the game. Re-enable with `gh workflow enable`; delete the workflow file once the domains are confirmed live.
 - **Markets on iPhone (round 46 shipped them default-on during real hours):** David rides one market on iPhone after deploy; the phone draw-call budget with stalls is unmeasured.
-- **CI (2026-12-11, updated 2026-12-12):** the Frame counts workflow failed on every main push from 12-09; round 46 merged the ci-frame-counts fixes (no redraw when idle, terrace suspend, merged caps, terraces and bike parts). Confirm it is green on the round-46 push. Still over budget: belt-24s +26k triangles (rooms +41k from the shop-interiors cell-room tier), westerkerk +5k. The shadow pass is not counted in glCounters `byOwner` (frame-budget says it is included). GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
+- **CI (2026-12-11, updated 2026-12-12):** the Frame counts workflow failed on every main push from 12-09; round 46 merged the ci-frame-counts fixes (no redraw when idle, terrace suspend, merged caps, terraces and bike parts) and round 47 the far-form landmark LOD1 beyond 400 m. Still over budget: belt-24s and westerkerk (the re-pin or trim decision is in the round 48 queue under P1). The shadow pass is not counted in glCounters `byOwner` (frame-budget says it is included). GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
 - **Chain sign follow-ups (2026-12-11, lane/shops-onesource-20261211):** logos wider than 6.5:1 (Cafecito, Het Zwarte Fietsenplan, Burger King) are stretched vertically by the aspect clamp; KPN should draw its logo, not lettering; FEBO set red on white (David 12-11); per-branch measured boards (Leidsestraat, Nieuwendijk 220 read charcoal) await his answer; the Leidsestraat FEBO is hosted on another wall (pand 0363100012169543 "nearest"), being fixed in lane/shops-onesource. Lush draws a light green logo where the photo shows a black board with white LUSH. Intertoys XL unverifiable (its panorama shows a neighbour). Simon Meijssen card still lacks the corner tile return and second awning; archetype frames/awnings on cards are invented, not read.
 - **Worker flag list is a hand-kept allowlist copied into four bundles (2026-12-11):** `engine/workerPool.ts` `withWorkerFlags` names every flag the mesh workers may read; it is compiled into three-buildings, building-tiles, own-ground-game and engine, every shop lane edits the same line (merge conflict each time), and a frame run with any of those bundles stale silently shows flag-off (four lanes lost a round to it on 12-11). Replace with one registry module the flags themselves register into (or forward every query parameter), and add a check that all bundles carrying it are rebuilt together.
 - **Bridge follow-ups (F1 2026-11-13, F1b 2026-11-14, HISTORY).** F1b fixed the motorway parapets, the cap steps and the Lelylaan drape.
@@ -3756,9 +3761,9 @@ All 5,333 origins are published (see HISTORY, 2026-09-30).
 ---
 
 ## P2 — Weight and reach
-- **Shop and street flags still off after round 46 (2026-12-12):**
+- **Shop and street flags still off after round 47 (2026-12-12):**
   - `modelFronts`: model-fronts.json is not published because the tenants are stale.
-  - `laneStrips`, `stopIslands`, `streetDips`, `surveySurface`: built but not yet judged in frames.
+  - `surveySurface`: built but not yet judged in frames.
   - `shopHost`: better at 3–4 of 16 poses.
   - `kitDress`: waits on the `shopRooms2` pairing (Intertoys board, restaurant room) and `install-pending-faces.sh`.
   - `crispLetters`: consider the level-1 flip in round 47.
