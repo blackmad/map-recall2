@@ -7,6 +7,7 @@
  * (#405, photo look only). Browser only.
  */
 import { shopPassOn } from './shopProps/flags.js';
+import { paintedShuttersClear, shutterDoorClearOn } from './shutterDoorClear.js';
 import { hashSeed } from './wallBays.js';
 import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
@@ -225,13 +226,15 @@ function c19Head(p: Painter, x: number, y: number, w: number, h: number, v: BayV
   p.shade(() => { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x - H.sillOver, y + h + 1 + H.sillH, w + 2 * H.sillOver, 3); });
 }
 
-function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant): void {
+/** `door` (px across the cell): the door painted in this cell; with shutterDoorClear (shutterDoorClear.ts) a window whose
+ *  leaves would come within DOOR_CLEAR_PX of it is painted without them. */
+function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant, door?: readonly [number, number]): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
   const topR = shape === 'arch' ? w / 2 : shape === 'round' ? 18 : 6;
   const shutterColour = '#ffffff';
   // Shutters belong to a canal house's ground floor; on every storey they read as New England (user screenshots 2026-10-02).
-  if (v.shutters && v.archetype === 'canal' && (v.kind === 'ground' || v.kind === 'groundDoor')) {
+  if (v.shutters && v.archetype === 'canal' && (v.kind === 'ground' || v.kind === 'groundDoor') && !(door && shutterDoorClearOn() && !paintedShuttersClear(x, w, door))) {
     for (const sx of [x - w * 0.46, x + w * 1.06]) {
       p.fill('accent', shutterColour); p.rr(sx, y + 4, w * 0.4, h - 8, 5); ctx.fill();
       p.shade(() => { ctx.strokeStyle = 'rgba(0,0,0,0.30)'; ctx.lineWidth = 2; for (let ly = y + 18; ly < y + h - 12; ly += 15) { ctx.beginPath(); ctx.moveTo(sx + 5, ly); ctx.lineTo(sx + w * 0.4 - 5, ly); ctx.stroke(); } });
@@ -756,8 +759,10 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
     if (v.groundAssembly) {
       const row=canalGroundGeometry(v), door=v.kind==='groundDoor'||v.groundAssembly==='tall-side-entry';
       if(v.groundAssembly==='tall-side-entry'){p.fill('ink',p.stone);ctx.fillRect(0,h*(1-row.sill),w,h*row.sill);}
-      for(const axis of (door?row.axes.slice(0,-1):row.axes))windowAt(p,w*(axis-row.width/2),h*(1-row.head),w*row.width,h*(row.head-row.sill),v);
-      if(door){const d=bayDoorGeometry(v),y=h-d.bottom-d.height;windowAt(p,d.x,y,d.width,d.height,v);p.fill('ink','#30342f');ctx.fillRect(d.x+5,y+d.height*.48,d.width-10,d.height*.52-5);p.fill('ink','#1d2421');ctx.fillRect(d.x+13,y+d.height*.56,d.width-26,d.height*.30);p.fill('ink','#686a60');ctx.fillRect(d.x+d.width-18,y+d.height*.58,3,18);}
+      // shutterDoorClear (shutterDoorClear.ts, notes a32f9c65, edbf13d9): no leaf against the door, and the door unshuttered.
+      const dg=door&&shutterDoorClearOn()?bayDoorGeometry(v):null, dspan=dg?[dg.x,dg.x+dg.width] as const:undefined;
+      for(const axis of (door?row.axes.slice(0,-1):row.axes))windowAt(p,w*(axis-row.width/2),h*(1-row.head),w*row.width,h*(row.head-row.sill),v,dspan);
+      if(door){const d=bayDoorGeometry(v),y=h-d.bottom-d.height;windowAt(p,d.x,y,d.width,d.height,dspan?{...v,shutters:false}:v);p.fill('ink','#30342f');ctx.fillRect(d.x+5,y+d.height*.48,d.width-10,d.height*.52-5);p.fill('ink','#1d2421');ctx.fillRect(d.x+13,y+d.height*.56,d.width-26,d.height*.30);p.fill('ink','#686a60');ctx.fillRect(d.x+d.width-18,y+d.height*.58,3,18);}
     } else if (v.facadeAssembly==='stacked-open-balcony'&&!isShop){
       const g=bayWindowGeometry(v,70,240,p.look);
       for(const axis of (v.kind==='groundDoor'?[.17,.83]:[.17,.5,.83])){const ww=w*(axis===.5?.28:.145);windowAt(p,w*axis-ww/2,g.y,ww,g.height,{...v,sash:axis===.5?'paired-transom':'transom'});}
@@ -786,8 +791,9 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       for(let i=0;i<3;i++)ctx.fillRect(d.x-10,h-17*(i+1),d.width+20,3);
     } else if (v.kind === 'groundDoor') {
       if (v.trimDensity === 'restrained' && !v.head) quietDoorAt(p, v, h - 24); else doorAt(p, w * .14, h - 24, v);
-      const g = bayDoorWindowGeometry(v, p.look);
-      windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
+      const g = bayDoorWindowGeometry(v, p.look), d = bayDoorGeometry(v);
+      // shutterDoorClear (shutterDoorClear.ts, note edbf13d9): the window beside the door keeps its leaves off the door.
+      windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v, shutterDoorClearOn() ? [d.x, d.x + d.width] : undefined);
     }
     else layoutWindows(p, v, w, 70, 150);
     // No pale stone course 0.7 m up the school ground storey: 1 front in 18 panoramas showed one (feedback 4bc14dee, lane F).

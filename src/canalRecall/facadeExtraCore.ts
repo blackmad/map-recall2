@@ -148,6 +148,9 @@ export class ExtraSink {
   /** Contact shade (`?contactShade=1`): set by the mesher; null keeps every output byte-identical. */
   contact: SinkContact | null = null;
   private mark: { tris: number; boxes: number; failed: boolean; rects: number; faces: number } | null = null;
+  /** Shop verticals (shopVerticals.ts, notes 62d018c1, a775e12d): while set, a box or strip starts no lower than this z
+   *  (a pilaster stops at the shop board's cap) and one wholly under it is left out. null (default): as before. */
+  floorZ: number | null = null;
   /** `budget`: triangles. */
   constructor(public budget: number) {}
   private fits(n: number): boolean {
@@ -179,6 +182,7 @@ export class ExtraSink {
    * omitted (it is against the wall) unless `back`: a parapet standing above the roof needs it.
    */
   box(f: WallFrame, a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, bottom = false, back = false): boolean {
+    if (this.floorZ !== null) { if (z1 <= this.floorZ + 1e-6) return true; z0 = Math.max(z0, this.floorZ); }
     if (this.mark?.failed || !this.fits(BOX_TRIS + (bottom ? 2 : 0) + (back ? 2 : 0))) return false;
     this.boxes++;
     const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z];
@@ -223,6 +227,7 @@ export class ExtraSink {
    * free of the wall passes its own thickness.
    */
   strip(f: WallFrame, a0: number, a1: number, out: number, z0: number, z1: number, hex: string, depth = out): boolean {
+    if (this.floorZ !== null) { if (z1 <= this.floorZ + 1e-6) return true; z0 = Math.max(z0, this.floorZ); }
     if (this.mark?.failed || !this.fits(4)) return false;
     this.boxes++;
     const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z];
