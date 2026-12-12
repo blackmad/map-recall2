@@ -114,4 +114,8 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'return-evertsen-085815-hudsonhof', center: [4.852343961683999, 52.36997799195472], zoom: 20.63878800805245, bearing: 125, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-baerle-237282-willemspark', center: [4.8780354128597505, 52.35813323456091], zoom: 20.639180511937287, bearing: 292, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-grid-evertsen-91-135', center: [4.853344751938132, 52.37031368939119], zoom: 20.63877670716613, bearing: 231, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-grid-evertsen-91-135', center: [4.853344751938132, 52.37031368939119], zoom: 20.63877670716613, bearing: 231, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] }, { name: 'seam-damstraat-65294b6d', center: [4.8945873669553, 52.37207060482143], zoom: 20.638718175461786, bearing: 215, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'seam-ah-mendoza-12d40e24', center: [4.883864642292621, 52.37378345604649], zoom: 20.638661207935616, bearing: 189, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'dam-blank-red-b9fa4591', center: [4.89305476086185, 52.37217464667801], zoom: 20.638725002178138, bearing: 29, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'dam-nieuwe-kerk-wall-7c214fe8', center: [4.891970578509369, 52.37357473572916], zoom: 20.638679108668526, bearing: 328, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

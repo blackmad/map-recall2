@@ -870,6 +870,8 @@ const COS_RUN = Math.cos(RUN_TURN_DEG * Math.PI / 180);
  */
 /** Sub-fronts: the party-wall break's width (m) and its shade of the pand's wall tint. */
 const PARTY_BREAK_M = 0.16, PARTY_BREAK_SHADE = 0.62;
+/** A party wall runs back along the edge it hides: directions within ~11 degrees of opposite (hiddenByNeighbour). */
+const PARTY_BACK_COS = 0.98;
 /** A record's sub-fronts (fractions left to right as seen) as spans of the run in metres, each with its wall tint. */
 function subFrontSpans(subs: ReadonlyArray<{ a0: number; a1: number; wallHex?: string }>, ltr: boolean, len: number, jitter: number, wall: [number, number, number]) {
   return subs.map(f => {
@@ -1068,7 +1070,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   type Prepared = { b: MeshBuilding; edges: Edge[]; top: number };
   const prepared: Prepared[] = [];
   const rings: Edge[][][] = [];
-  const shared = new Map<string, { top: number; base: number }[]>();
+  // dx/dy: the edge's direction, so an edge is never its own party wall (hiddenByNeighbour below).
+  const shared = new Map<string, { top: number; base: number; dx: number; dy: number }[]>();
   for (const input of buildings) {
     const b=validatedSourceBuilding(input,origin);
     // A lidded building owns its top, so its facade rows run to the full height (no band to leave room for).
@@ -1082,7 +1085,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const key = `${edgeKey(e.x0, e.y0)}>${edgeKey(e.x1, e.y1)}`;
       let list = shared.get(key);
       if (!list) shared.set(key, list = []);
-      list.push({ top: sourceEdgeFor(b,e)?.segments.reduce((m,s)=>Math.max(m,s.z0,s.z1),-Infinity)??b.heightM, base: b.minHeightM });
+      list.push({ top: sourceEdgeFor(b,e)?.segments.reduce((m,s)=>Math.max(m,s.z0,s.z1),-Infinity)??b.heightM, base: b.minHeightM, dx: e.x1 - e.x0, dy: e.y1 - e.y0 });
     }
   }
   // Resident context can include the target parent at its fallback eave height.
@@ -1097,9 +1100,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const direct=sharedWallCuts([...prepared.filter(p=>p.b.surveyedEnvelope),...cutters.filter(p=>!p.b.surveyedEnvelope)]);
     for(const p of prepared.filter(p=>p.b.surveyedEnvelope))for(const e of p.edges)if(direct.has(e))wallCuts.set(e,direct.get(e)!);
   }
+  // A party wall is an edge some building runs back along (the reverse key, decimetre ends). Only an edge running back
+  // along it (within PARTY_BACK_COS) counts: an edge under 0.1 m can have both ends in one decimetre, its reverse key is
+  // its own, and it hid itself, leaving a see-through slit at the seam between two fronts (feedback 12d40e24 AH |
+  // Mendoza, 65294b6d Damstraat); and the two sides of a sub-decimetre notch in one ring (6.8 cm across, 0363100012168962)
+  // hid each other and left the notch open. partySeams.ts openSeams counts them.
   const hiddenByNeighbour = (e: Edge, b: MeshBuilding) => {
     const others = shared.get(`${edgeKey(e.x1, e.y1)}>${edgeKey(e.x0, e.y0)}`);
-    return !!others && others.some(o => o.top >= (sourceEdgeFor(b,e)?.segments.reduce((m,s)=>Math.max(m,s.z0,s.z1),-Infinity)??b.heightM) && o.base <= b.minHeightM);
+    return !!others && others.some(o => o.dx * (e.x1 - e.x0) + o.dy * (e.y1 - e.y0) <= -PARTY_BACK_COS * Math.hypot(o.dx, o.dy) * e.len && o.top >=(sourceEdgeFor(b,e)?.segments.reduce((m,s)=>Math.max(m,s.z0,s.z1),-Infinity)??b.heightM) && o.base <= b.minHeightM);
   };
 
   // Street side: with the streets near this chunk, a door goes only on a wall that sees a street
