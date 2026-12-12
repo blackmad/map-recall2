@@ -393,8 +393,8 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const archetype: Archetype = recipe?.facadeAssembly === 'stacked-iron-balcony' ? 'c19' : recipe ? (recipe.family === 'masonry' ? (recipe.period === 'c19' || recipe.period === 'school' ? recipe.period : 'canal') : 'modern')
     : year === null && buurt?.dominantEra && heightM < 28 ? buurt.dominantEra : archetypeFor(id, year, heightM);
   // The contemporary family (`?newbuildFamily=1`): measured new-build walls and window shapes, every textured look.
-  const contemporary: ContemporaryLook | null = modern && !recipe && archetype === 'modern' ? contemporaryLookFor({ id, year, heightM, use: modernUseFor({ id, year, heightM, ...modern }), at: modern.at }) : null;
-  const vocab: ModernVocabulary | null = !contemporary && modern && !recipe && look === 'photo' && archetype === 'modern' ? modernVocabulary({ id, year, heightM, ...modern }, buurt?.eras.modern, modernPandWall(id)) : null;
+  const contemporary: ContemporaryLook | null = modern && !recipe && archetype === 'modern' ? contemporaryLookFor({ id, year, heightM, use: modernUseFor({ id, year, heightM, ...modern }), at: modern.at, run: run?.seed ?? null }) : null;
+  const vocab: ModernVocabulary | null = !contemporary && modern && !recipe && look === 'photo' && archetype === 'modern' ? modernVocabulary({ id, year, heightM, ...modern }, buurt?.eras.modern, modernPandWall(id), run?.seed ?? null, undefined, buurt?.code ?? null) : null;
   // The post-1965 housing kit (`?postwarKit=1`, postwarKit/kit.ts): a dated 1965+ housing block this lane read takes its
   // read (wall, preset, features); one with a brick-only panorama measurement takes that wall colour only, in today's preset
   // (its brick or smooth twin when the material changes). No evidence, or off: null, nothing changes.
@@ -496,6 +496,9 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
       : { upper: bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
+    // Lane E (`?wallSurface=1`): the finish rule moved a post-war style to its twin. A bare wall (a shed, no facade) paints
+    // its own mapped colour, not the vocabulary's, so the mesher keeps today's plain cell for it (plainKept).
+    ...(!painted && (contemporary?.finishFrom ?? vocab?.finishFrom) !== undefined && style === (contemporary ?? vocab)!.styleIndex ? { plainKept: bayLayer(archetype, (contemporary?.finishFrom ?? vocab?.finishFrom)!, 'plain') } : {}),
     ...(painted ? { painted: true as const, quietGround: painted.ground } : {}),
     // `?wallRuns=1`: the run governed this wall (a pre-1945 family draw given a run). Post-war vocabularies, recipes and
     // kits never take a run's wall, so they keep their own tone too (byte-identical to the flag off).

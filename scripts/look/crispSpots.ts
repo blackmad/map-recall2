@@ -68,4 +68,11 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'drape-dike-148501', center: [4.826591729468345, 52.373607], zoom: 20.638672934915608, bearing: 90, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'eaves-helmers-174', center: [4.865141606088773, 52.36111723456091], zoom: 20.639083087593423, bearing: 68, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'eaves-helmers-174-along', center: [4.865134136491947, 52.361176396674715], zoom: 20.639074075964473, bearing: 143, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-kwakers-2a163e97', center: [4.869142091348822, 52.36826091752205], zoom: 20.638841669005483, bearing: 167, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-reade-4c7e50dc', center: [4.86684250887007, 52.36033032658599], zoom: 20.639100849381858, bearing: 160, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-vantijen-pool-082691', center: [4.796053101852212, 52.37905655822883], zoom: 20.63848891161059, bearing: 187, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-own-render-148253', center: [4.840750121980909, 52.38312563082388], zoom: 20.638355926340324, bearing: 176, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-mottle-131851', center: [4.906362881673004, 52.4024646683084], zoom: 20.637733838317175, bearing: 312, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-stucco-156636', center: [4.889355928269399, 52.35552891752205], zoom: 20.639257392710164, bearing: 193, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-stucco-179904', center: [4.891700114930436, 52.36076442468406], zoom: 20.63909098902031, bearing: 257, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

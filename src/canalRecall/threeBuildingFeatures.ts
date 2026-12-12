@@ -438,6 +438,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.bare = true;
     const mappedWall = [p.sideColour, p.colour, p.color].find(v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) as string | undefined;
     building.wallHex = mappedWall ?? BARE_WALL_HEX;
+    // Lane E (`?wallSurface=1`): its own colour, so not the post-war finish rule's twin cell (bayLook.ts plainKept).
+    if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
   }
   // The mesh owns the top: walls to full height and, for a flat roof, a lid in the mapped roof
   // colour (or a neutral bitumen/gravel grey when the roof colour just repeats the wall's).
@@ -453,6 +455,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (p.gardenShed || p.utilityKiosk) {
     // A back-garden shed (gardenSheds.ts): bare walls in a weathered muted colour, a tarred flat lid, nothing else.
     building.bare = true; building.wallHex = shedWallHex(id); building.lid = { hex: SHED_LID_HEX, flatLayer: roofBase + 3 };
+    if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
     if (p.gardenRoom) {
       // A garden room (gardenRooms.ts): flat-colour slat or black walls, the measured (or EPDM) lid. The glass,

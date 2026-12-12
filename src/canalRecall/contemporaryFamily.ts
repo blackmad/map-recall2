@@ -24,6 +24,7 @@
 import WALLS from './contemporary-walls.json' with { type: 'json' };
 import { unitDraw } from './buurtProfiles/profiles.js';
 import { modernPandWall } from './buurtProfiles/modernPandWalls.js';
+import { postwarFinishOn, postwarRunWall } from './look/postwarFinish.js';
 
 export function newbuildFamilyEnabled(): boolean {
   const g = globalThis as { __canalRecallNewbuildFamily?: boolean; location?: { search?: string } };
@@ -82,12 +83,14 @@ export function contemporaryAreaAt(lng: number, lat: number): string | null {
   return best;
 }
 
-export type ContemporaryStyle = 'brick' | 'brickDark' | 'smoothDark' | 'tall' | 'band';
+export type ContemporaryStyle = 'brick' | 'brickDark' | 'smooth' | 'smoothDark' | 'tall' | 'band';
 /** `wallSource`: 'own' (the pand's own measured front), 'area' (a draw from its area's fronts) or 'pooled'. */
-export type ContemporaryLook = { area: string | null; style: ContemporaryStyle; styleIndex: number; wall: string; painted: boolean; setback: boolean; wallSource: 'own' | 'area' | 'pooled' };
+export type ContemporaryLook = { area: string | null; style: ContemporaryStyle; styleIndex: number; wall: string; painted: boolean; setback: boolean; wallSource: 'own' | 'area' | 'pooled';
+  /** Lane E (`?wallSurface=1`): today's preset index when the finish rule moved the style to its twin; absent otherwise. */
+  finishFrom?: number };
 
 /** Bay style index per contemporary style (BAY_STYLES.modern: 0 brick pale frames, 1 brick dark frames, 3 smooth dark). */
-const STYLE_INDEX: Record<ContemporaryStyle, number> = { brick: 0, brickDark: 1, smoothDark: 3, tall: TALL_PRESET_INDEX, band: BAND_PRESET_INDEX };
+const STYLE_INDEX: Record<ContemporaryStyle, number> = { brick: 0, brickDark: 1, smooth: 2, smoothDark: 3, tall: TALL_PRESET_INDEX, band: BAND_PRESET_INDEX };
 /**
  * Height from which a block may step its top storey back. Only a pand tagged `setback` does (feedback 09e7bce0,
  * 2026-11-14, "this generic roof window style is weird"): until then a 35 % hash draw of every 2005+ housing block of
@@ -103,21 +106,36 @@ export const setbackTagged = (id: string): boolean => SETBACK.has(shortId(id));
  * The contemporary look of a dated housing pand, or null (flag off, before CONTEMPORARY_FROM_YEAR, not housing).
  * Deterministic per id.
  */
-export function contemporaryLookFor(f: { id: string; year: number | null; heightM: number; use: string; at?: readonly [number, number] }): ContemporaryLook | null {
+export function contemporaryLookFor(f: { id: string; year: number | null; heightM: number; use: string; at?: readonly [number, number]; run?: string | null }, finishRule = postwarFinishOn()): ContemporaryLook | null {
   if (!newbuildFamilyEnabled() || f.year === null || f.year < CONTEMPORARY_FROM_YEAR || f.use !== 'housing') return null;
   const area = f.at ? contemporaryAreaAt(f.at[0], f.at[1]) : null;
   const areaWalls = area && AREAS[area].walls.length >= MIN_AREA_SAMPLES ? AREAS[area].walls : null;
   const pool = areaWalls ?? POOLED;
   // The pand's own measured front outranks every area draw (round 2: the draw put orange brick on a dark front).
   const own = ownContemporaryWall(f.id);
-  const code = own ?? pool[Math.floor(unitDraw(f.id, 'contemporary-wall') * pool.length)];
-  const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
+  const drawn = own ?? pool[Math.floor(unitDraw(f.id, 'contemporary-wall') * pool.length)];
   const windows = (area && AREA_WINDOWS[area]) || POOLED_WINDOWS;
-  const style: ContemporaryStyle = BANDS.has(shortId(f.id)) ? 'band' : TALL.has(shortId(f.id)) ? 'tall' : painted ? 'smoothDark'
+  const drawnStyle: ContemporaryStyle = BANDS.has(shortId(f.id)) ? 'band' : TALL.has(shortId(f.id)) ? 'tall' : drawn[0] === 'p' ? 'smoothDark'
     : unitDraw(f.id, 'contemporary-tall') < windows.tall ? 'tall'
       : unitDraw(f.id, 'contemporary-frames') < windows.paleFrames ? 'brick' : 'brickDark';
+  let code = drawn, style: ContemporaryStyle = drawnStyle;
+  // Lane E (`?wallSurface=1`, modernFacades.ts postwarFinish): never a dice roll between finishes. Unmeasured: the run's
+  // measured wall, else the pool's majority finish (every area's measured fronts are mostly brick: Kwakersstraat
+  // w449011930, note 2a163e97, drew pale render from the pooled walls), the wall redrawn among the pool's fronts of it.
+  // A front that changes finish keeps its openings: its preset's twin (brick 0 <-> smooth 2, brickDark 1 <-> smoothDark
+  // 3); tall and band fronts keep today's draw.
+  if (finishRule && !own && drawnStyle !== 'tall' && drawnStyle !== 'band') {
+    const runWall = f.run ? postwarRunWall(f.run) : null;
+    if (runWall) { if (runWall.painted !== (code[0] === 'p')) code = `${runWall.painted ? 'p' : 'b'}${runWall.hex.slice(1)}`; }
+    else {
+      const painted = pool.filter(c => c[0] === 'p').length / pool.length > 0.5, same = pool.filter(c => (c[0] === 'p') === painted);
+      if ((code[0] === 'p') !== painted && same.length) code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];
+    }
+    if ((code[0] === 'p') !== (drawn[0] === 'p')) style = ({ brick: 'smooth', brickDark: 'smoothDark', smooth: 'brick', smoothDark: 'brickDark' } as const)[drawnStyle];
+  }
+  const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
   const setback = f.heightM >= SETBACK_MIN_HEIGHT_M && SETBACK.has(shortId(f.id));
-  return { area, style, styleIndex: STYLE_INDEX[style], wall, painted, setback, wallSource: own ? 'own' : areaWalls ? 'area' : 'pooled' };
+  return { area, style, styleIndex: STYLE_INDEX[style], wall, painted, setback, wallSource: own ? 'own' : areaWalls ? 'area' : 'pooled', ...(style !== drawnStyle ? { finishFrom: STYLE_INDEX[drawnStyle] } : {}) };
 }
 
 /** Set-back top storey: how far the top storey stands in from the walls, its height and its cladding. */
