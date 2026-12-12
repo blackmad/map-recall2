@@ -14,6 +14,8 @@ import { resetWallPaletteFlag } from '../src/canalRecall/look/wallFamilies.ts';
 import { BAY_ENTRIES, bayVariant, paintedLayers } from '../src/canalRecall/bayLook.ts';
 import { bayVariantOpenings } from '../src/canalRecall/facadeOpenings.ts';
 import { noHouseFlagDiceOn } from '../src/canalRecall/shopProps/flags.ts';
+import { extrasGridOn } from '../src/canalRecall/shopFixFlags.ts';
+import { garageFitOn } from '../src/canalRecall/feedbackLateFlags.ts';
 
 const STYLES: FacadeStyle[] = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'];
 const wall = (style: ExtraContext['style'], id = 'h1', over: Partial<ExtraContext> = {}): ExtraContext => ({
@@ -31,6 +33,13 @@ const FORCED_ONLY = new Set(['vertical-fins', 'scaffolding', 'climbing-ivy', 'ea
   // Post-war colour kit (2026-11-20): placed only by a pand's read in postwarKit/kit.ts, never by generic probability.
   'postwar-balcony-band', 'postwar-round-balconies', 'postwar-projecting-balconies', 'postwar-arcade', 'postwar-dark-erkers',
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing']);
+// Feedback fixes that took a dice part off the dice (default on since 12-11; each flag =0 rolls it again). The checks
+// below then pin them as forced-only: chance 0 on every style, never in the 3000-wall sample, still built and in frame.
+// extrasGrid (shopFixFlags.ts, notes 2d036e59, fc012d2b): the basement light well and the window grilles stand only
+// where a register states them (facadeExtrasGrid.test.ts pins where). garageFit (feedbackLateFlags.ts, note 08920521):
+// no rolled post-war garage door; a stated one draws through the house line.
+if (extrasGridOn()) { FORCED_ONLY.add('basement-well'); FORCED_ONLY.add('window-grilles'); }
+if (garageFitOn()) FORCED_ONLY.add('garage-door');
 // A row series' stated dressing (houseLine/rowFront.ts RowSeriesDraw via the mesher's rowDress): the three head kinds
 // across the wall in thirds under a heavy cornice, so row-heads and row-cornice build every branch.
 const rowDressFor = (c: ExtraContext): ExtraContext => {
