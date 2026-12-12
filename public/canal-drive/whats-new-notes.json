@@ -3,6 +3,27 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Streets that hang together",
+        "text": "Ordinary streets now read more like the rows they are. Houses in a row share their storey and ground-floor heights, with a little variation per house: next-door first floors now differ by more than 0.4 m at about 1 pair in 70, where it was about 1 in 6. Buildings that OpenStreetMap marks as flat-roofed keep a flat roof and their full height, 540 buildings on the two map tiles measured, instead of a pitched roof drawn by chance. Low windowless annexes against a taller house take that house's brick and a flat top, where they used to stand as bare grey boxes. Post-war fronts on brick streets are brick, not plain render: about 21,900 of them. A narrow stretch of wall too tight for a full window now gets one slightly narrower window on its upper floors, where it used to be blank. And a row whose brick was never measured no longer turns yellow by chance.",
+        "where": [
+            4.86645,
+            52.3618
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-streets-hang-together/streets.webp",
+                "alt": "Five street views before and after: floor lines that line up along a row, a school roof replaced by the flat roof of a tall block, a bare grey box beside a house taking its brown brick, two pale rendered post-war houses becoming brick, and a blank dark side wall gaining windows on its upper floors",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "gutter": 8,
+                    "reason": "five rows, each before | after; the left column is before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
         "title": "Windows on corner side walls",
         "text": "Where a block of houses ends at a street corner, its side wall used to stand as blank brick above the shops. A side wall of 3 m or more that faces the street now has windows on its upper storeys, and the ground floor stays plain. 86 walls in 54 blocks changed, about 785 m, among them the Xenos corner on the Bilderdijkstraat, the Hudsonhof and the Willemsparkweg.",
         "where": [

@@ -53,30 +53,30 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   (`c19Windows`, `modernWindows`) and brick tone at full strength (`brickTone` 1), on by default; zeros restore the
   old draw. The four wall-mesh faults from David's notes 787e77e4, 374b9ece and 4bc14dee (no flag). Needs all four
   bundles (`build:canal-3d` carries the worker flags) and the world recompile.
-- **Ready, waiting on David (one page, `_pruned-sheets/depth-20261211/round11-david/index.html`, built by
-  `map-recall2-worktrees/_integrator-tools/depth-round2-drafts/david-page.mjs`; pinged 2026-12-12 06:40; five decisions since 09:40):**
-  - Glass with curtains, blinds and reflections (`?glassView=1`): blind read 5 of 5, then 6 of 6 twice on top of
-    the new windows; paired GPU cost +0.10 to +0.27 ms a frame at the two heaviest poses (`?glassCost=1` flips it
-    inside one page for measuring). Before default-on: the headed ride gate, and the blemishes (blinds read as flat
-    pale cards at the Lennep block and Rozengracht; one bright band at Brederodestraat 25).
-  - Post-war wall finish by measurement (`?wallSurface=1`): in the game, 25,786 flat post-war walls → about 3,900;
-    21,859 fronts go to brick in a brick colour, 14 to smooth. Blind read on the final code: on at 3 of 3 (high),
-    material right, colour "somewhat off" (too orange, too light). With the brick tone correction on moved fronts
-    (f63733fff0): on at 3 of 3 (high) again, colour still "somewhat off" (too light; lightness is held by the
-    2026-10-16 brighter-palette ruling). On the page since 2026-12-12 06:40.
-  - No buff brick by dice (`?runBuff=0`): an unmeasured run never draws buff; every other run keeps its wall. Picked
-    at 2 of 2 decidable poses.
-  - Flat roofs where the map says flat (`?flatRoofs=1`; 7b306a008e): a raw OSM `roof:shape` flat keeps the flat lid
-    (or a dice parapet) at the tile height and no dice roof; stated roofs still win (measured eaves, planned row and
-    design-unit roofs, monument gables, street recipes, models). Photo reads 23 of 23 flat. Two tiles: 540 pands
-    change, about +569 storeys (249 gain one to two), roof and wall triangles on them 60,433 → 34,153; 494 sit in a
-    wall run of three or more. Blind read at four poses (`round15-flatroofs`): flat at 3 (two medium, one low), no
-    visible difference at 1. Harm named: on the Overtoom the regained block stands over the low houses beside it
-    (one 3DBAG height for the whole pand); six storeys where the photograph has five on the Van Kinsbergenstraat
-    (storey count from height, not this rule). Roofs are baked: needs the world recompile. Decision 4 on the page
-    since 2026-12-12 09:15.
-  - Annexes in the brick of their house (`?annexes=1`; ae766dc050): blind read 3 of 3, each medium; 200 pands on
-    two tiles, +611 triangles; details under note 426e6067 below. Decision 5 on the page.
+- **Shipped in round 3 (HISTORY 2026-12-12, "six owner-approved defaults"):** David approved `wallSurface`,
+  `runBuff` off, `flatRoofs`, `annexes`, `narrowFacetWindows` and `runDesign=houses` as defaults (dd5fbdec52), and
+  the returns now draw the front's window size. `flatRoofs`, `annexes` and `runDesign=houses` are baked: they need
+  the world recompile (`world:compile --no-policy --shell`).
+- **Glass rework (`?glassView`, off; lane running, per house).** David on the round-3 page: "not sure", and the
+  frames are a "patchwork": each window picks curtain, blind, dark or reflection at random, upper floors mirror sky
+  blue and lower ones brown. The rework picks the treatment per house, not per window. Earlier evidence: blind read
+  5 of 5, then 6 of 6 twice on top of the new windows; paired GPU cost +0.10 to +0.27 ms a frame at the two heaviest
+  poses (`?glassCost=1`). Before default-on: David's look at the reworked frames, the headed ride gate, and the
+  blemishes (blinds read as flat pale cards at the Lennep block and Rozengracht; one bright band at
+  Brederodestraat 25).
+- **Round-3 defaults, harms left open:**
+  - `wallSurface`: the brick reads somewhat lighter than the photographs (lightness held by the 2026-10-16
+    brighter-palette ruling); two white streets turn brick (below).
+  - `flatRoofs` (note 14061b55): on the Overtoom the regained block stands over the low houses beside it (one 3DBAG
+    height for the whole pand); six storeys where the photograph has five on the Van Kinsbergenstraat (storey count
+    from height, not this rule).
+  - `runDesign=houses`: cream plinth panels appear under two ground floors at Brederodestraat 32–60. Cause: the
+    per-house trim budget follows the new ground height (one pand, 0363100012153196, draws a different trim set; two
+    change extras vertex counts 300 → 180 and 528 → 648); no doorstep or stoop extras change (0 against 0). Not yet
+    fixed.
+  - `narrowFacetWindows`: at two poses the new window sits beside an existing sliver corner window ("crammed
+    pair"). 530 walls stay plain above on two tiles (about 490 under 1.2 m); a clean fix needs a one-light upper
+    cell per window family in the atlas.
 - **Wall finish, left over:** no yellow or grey post-war brick swatch (16 of 59 audit crops), so the 8,046 fronts
   that leave a grey pool wall take buff, red or dark; concrete cannot carry panel joints (5 of 97 crops); two white
   streets inside brick pools go to brick (40 fronts in Van Tijenbuurt FB05, 67 in Tuindorp Nieuwendam-West: a
@@ -97,32 +97,29 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     0.5 of the storey with one frame colour (Xenos side: ten even bays where the wall has 15–17 openings a storey);
     a shop that wraps the corner. Two faces fail to compile with or without it (schuyt-8-16,
     nieuwendammerdijk-135-163-r1). City-wide list by blank metres: `_pruned-sheets/depth-20261211/blank-walls/pass2/`.
-  - **Next for the returns (agreed with that session, route (a)):** the front's own window width over bay, height
-    over storey and frame colour as material extras read as uniforms outside the program key; absent extras keep
-    today's constants; +18 draws over the 54 chunks, worst +2 (evertsen-91-135, to be shown in a frame-counts run).
-    Ships with a second export of the same faces in a later round. Large recipes' other walls can use it too.
-  - **Second export of the 54 return faces, once route (a) lands:** rerun
-    `scripts/kit-retail/install-returns-faces.sh` so the returns take their front's window proportions and frame
-    colour (today a fixed box and one frame colour; the Xenos side draws ten even bays where the wall has 15–17
-    openings a storey). Frames to compare: `artifacts/depth/returns-sheets/` in the face-returns-export worktree.
+  - **Second export of the 54 return faces (route (a) merged in round 3, cd9aed26fd → 42c31c4dad):** the compiler
+    now gives a return its front's window width over bay and height over storey (frame stays stock; lights under
+    `RETURN_GRID_MIN_WIDTH = 0.35` keep the stock box; one extra draw per distinct grid per chunk). Nothing shows in
+    the game until `scripts/kit-retail/install-returns-faces.sh` re-exports the 54 faces (today a fixed box; the Xenos
+    side draws ten even bays where the wall has 15–17 openings a storey). Frames to compare:
+    `artifacts/depth/returns-sheets/` in the face-returns-export worktree. Frame colour from the front is not built.
   - **Hudsonhof return drawn as a shop (bug, shop extent):** on evertsen-91-135 a 26 m ground floor of the return is
     drawn as a Dirk glass shopfront; the panorama shows residential doors and windows. The shop's extent runs past
     its own unit onto the return; fix it in the shop extent, not in the return grid. Frame:
     `return-evertsen-085815-hudsonhof.jpg` (pose in `scripts/perf/framePoses.ts`).
-  - **14061b55 (Overtoom): flat roofs drawn too low. Built behind `?flatRoofs` (off), waiting on David** (see the
-    page list above). The building in front of the tower (0363100012062028, 18.2 m) carries OSM `roof:shape` flat;
+  - **14061b55 (Overtoom): flat roofs drawn too low. `flatRoofs` on by default since round 3; harms open above.**
+    The building in front of the tower (0363100012062028, 18.2 m) carries OSM `roof:shape` flat;
     `decorateRoof` treated 'flat' as untagged, the dice gave a school roof with a 6.5 m rise, and the wall stopped at
     11.7 m. 3DBAG's own roof type would mislead (it calls 40 of the 65 lowest 'slanted'; its eaves and ridge include
     annexes). 'flat' is never written as a default: it comes from the matched OSM way or the smallest containing
     coloured OSM outline.
-  - **426e6067 (bare boxes): `?annexes` built (ae766dc050), off, waiting on David.** Of 1,128 facade-less boxes on two
+  - **426e6067 (bare boxes): `annexes` (ae766dc050) on by default since round 3; what is left is below.** Of 1,128 facade-less boxes on two
     tiles 1,058 are garden sheds; a shed or box sharing 3 m or more of wall with a grounded pand at least 1 m taller
     takes that host's wall colour, tone and plain cell under a flat lid (200 pands change, +611 triangles). A seeded
     read could not judge it: 12 of 12 sampled annexes stand behind the front row and are not seen from a street.
     Frames at the note's own spot and two more (`round16-annexes`): the box takes its house's brick; a blind judge
     picked the flag at 3 of 3 poses, each medium ("disappears into the wall" against "clashes with the red brick";
-    at the one pose where the photograph shows the place the real annex is brown brick like its neighbour). Decision
-    5 on David's page since 2026-12-12 09:40. Not built: the host's ground cell on the annex's street wall (the mesher has no per-wall layer
+    at the one pose where the photograph shows the place the real annex is brown brick like its neighbour). Not built: the host's ground cell on the annex's street wall (the mesher has no per-wall layer
     choice); model hosts (a worker cannot tell a face or bespoke host from a generic one; 3 of 142 here; the fix
     would be a one-byte coverage code per pand in the facts tiles). Garage doors are not built: of twelve
     street-facing bare boxes read in the panoramas, five are parts of a house or shop front, three or four stand
@@ -135,18 +132,11 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     lone jog still draws plain); a joint turning under 0.5° continues the run. Blind judge: the curve draw at 3 of 3
     poses, each high (`round14-curved`). Two tiles: facets given back 786 in 137 pands (267 in 71 before the
     collinear-joint rule), no triangles. Re-shot with the collinear-joint rule (`round16-curved2`): the Oranje Nassaulaan front (105700 and its two neighbours) is windowed on every storey.
-  - **Still blank upstairs: `?narrowFacetWindows` built (6865ae8388), off; frames and a blind read owed.**
-    `windowlessFacet` tests only the upper row, so a facet too narrow for the preset's upper window keeps its ground
-    windows and is plain above: 603 street-facing walls of 7 m or more (473 m, 245 pands) on two tiles after the curve
-    rules (921 before the collinear-joint rule). With the flag a facet of 1.2 m or more draws one window centred on
-    it: at natural width if it fits, in a narrower cell of the same family if the atlas has one (only canal:6 →
-    canal:5 exists, unused on these walls), else the run's own cell squeezed in u by 0.7 or more; otherwise plain.
-    Two tiles: 314 facets draw a squeezed window (squeeze 0.71–1.0), 73 street walls (123 m, 49 pands) get upper
-    windows back, 530 walls (351 m) stay blank above (about 490 facets under 1.2 m, 40 wider), 0 triangles; off and
-    described houses byte-identical. Photo read of twelve changed facets: windows upstairs clearly at 7, probably at
-    3, unclear 1, blank 1 (0363100012091097 e0). Two cases would have needed geometry and stay plain (a lowered run's
-    band; a facet cut by a neighbour's box). Poses `narrow-facet-146821`, `-156087`, `-107090`. What a clean fix
-    needs: a one-light upper cell per window family in the atlas.
+  - **Still blank upstairs: `narrowFacetWindows` (6865ae8388) on by default since round 3.** A facet of 1.2 m or
+    more too narrow for the preset's upper window draws one window, squeezed by up to 30 %: 73 street walls (123 m,
+    49 pands) on two tiles. Open: the crammed pair and the walls still plain above (round-3 harms above). Two cases
+    would need geometry and stay plain (a lowered run's band; a facet cut by a neighbour's box). Poses
+    `narrow-facet-146821`, `-156087`, `-107090`.
   - Census of two tiles, walls with no window by street-facing metres: short jogs 3,458 m (blank is right), narrow
     facets 836 m, one-storey walls 495 m, bare annexes 378 m, block-face returns 313 m.
 - **Accepted, held for triangle headroom:** front doors as real recesses (`?wallOpenings=doors`, 0.2 m deep, picked
@@ -166,30 +156,15 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
   ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
   frame colour in `look/windowSdf.ts`.
-- **Run design (`?runDesign`, off; merged from `lane/run-design-20261212` e4d4b7b85d): not passed, second pass
-  running.** Storey scale, ground-floor scale, roof kind and crown parts are drawn once per run. On three tiles the
-  first-floor step between neighbours went from a median 0.20 m to 0.00 and runs with one crown from about 1 % to
-  about 55 %; upper floor lines still step a median 0.07–0.17 m where 3DBAG heights differ; 68.8 % of street
-  ensembles draw one crown (the 90 % gate is not met: roof kind still varies with plot shape); roof triangles on run
-  pands +6.8 %, −3.8 %, +10.7 %. Blind read at seven poses (`round12-rundesign`): run design at 4 (Brederodestraat
-  32–60 and one mixed run medium, two low), no difference at 1, **today's draw at the two pinned Brederodestraat
-  poses** ("monotonous, one unbroken cornice and gutter" where the real houses step slightly at most party walls).
-  The run is the right unit for colour and too coarse for design (run 22tm8n has 55 members). **Design groups cannot
-  be read from the data (f5ee4107dc, scripts only):** groups from an Ordekaart segment, else party-wall neighbours of
-  one BAG year, storey count and plot width, were read against panoramas: groups one design at 7 of 10, boundaries a
-  real change of design at 1 of 10 (5 of 10 for segment edges alone); an Ordekaart segment is often a builder's row
-  of varied fronts (Brederodestraat 19–29 is one segment and several designs). `?runDesign=groups` (c43924af56: a seeded
-  partition of the run into groups of a photographed length, median 2 houses; roof on the run, storey scale and crown
-  on the group) was shot three ways at seven poses and ranked blind by two judges on separate shuffles
-  (`round15-rundesign`). **Parked: the judges name the same best draw at 2 of 7 poses** (groups at Brederodestraat
-  25; today's draw on the Javastraat, where the photograph has a real half-storey step). Best counts: groups 4 and 3,
-  today 2 and 2½, run 1 and 1½. What both judges did say: the whole-run draw "reads as one long building" (out), and
-  today's draw has oversized ground-floor jumps ("stretched ground floor", about 170 px) at Brederodestraat 25, 67 and
-  mixed-2zqsw7. Last pass running: `?runDesign=houses`, every house its own design as today, with its ground and
-  storey scale held within ±6 % and ±3 % of the run's value (photo reading: real first-floor steps are 0.1–0.3 m;
-  today's dice allow about 0.7 m). Nothing is stamped into tiles. The 'school' roof on
-  22 long runs is the 1910–1935 style's own table (30 % a tiled hip with a dormer band) rolled once for the run.
-  Needs a world recompile with the flag to show roofs in the baked world; `?world=live` shows it. Brief
+- **Run design: `runDesign=houses` on by default since round 3 (HISTORY 2026-12-12); the fuller modes parked.**
+  `houses` keeps every house its own design with its ground and storey scale held within ±6 % and ±3 % of the run's
+  value; its open side effect (cream plinth panels at Brederodestraat 32–60) is under the round-3 harms above.
+  `runDesign=1` (one design per run) and `runDesign=groups` (c43924af56, seeded groups of a photographed length) stay
+  parked: a third, independent blind judge picked today's draw at 5 of 7 poses (groups 2, run 0), and all three
+  judges said those modes make a row "read as one long building". Parked with them, unfixed: the brown strips at
+  group boundaries. Design groups cannot be read from the data (f5ee4107dc, scripts only: groups one design at 7 of
+  10, boundaries a real change at 1 of 10; an Ordekaart segment is often a builder's row of varied fronts). The
+  'school' roof on 22 long runs is the 1910–1935 style's own table rolled once for the run. Brief
   `docs/handoffs/lane-depth-run-design-20261212.md`.
 - **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
