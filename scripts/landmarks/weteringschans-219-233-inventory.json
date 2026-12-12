@@ -1,0 +1,137 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-219-233",
+ "pand": "0363100012179521",
+ "brief": "scripts/landmarks/weteringschans-219-233-brief.md",
+ "signature": [
+  "weteringschans-219-223-bay-row",
+  "weteringschans-225-233-mansard-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 43.3,
+   "centre": [4.8947525, 52.359506],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01399",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-219-223-bay-row",
+     "kind": "relief",
+     "where": "Weteringschans 219-223 south front",
+     "approxSizeM": [18.5, 18.0],
+     "plan": "modelled",
+     "how": "1879 municipal monument red-brick townhomes with white stone speklagen, two projecting white 2-storey bay windows, portals & bracketed cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_01399"
+    },
+    {
+     "id": "weteringschans-225-233-mansard-row",
+     "kind": "balcony-ironwork",
+     "where": "Weteringschans 225-233 south front",
+     "approxSizeM": [31.1, 20.9],
+     "plan": "modelled",
+     "how": "1870-1896 brown-brick municipal monument townhomes with stone speklagen, 1st-floor wrought-iron balconies, bracketed cornices & tall mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_01399"
+    }
+   ]
+  },
+  {
+   "tag": "w02-275",
+   "bearing": 275,
+   "lengthM": 14.1,
+   "centre": [4.8944449, 52.359587],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00639",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 7.1,
+   "centre": [4.8948001, 52.359625],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00675",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 6.8,
+   "centre": [4.894539, 52.3596395],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00672",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 6.1,
+   "centre": [4.8949911, 52.3596415],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00678",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-3",
+   "bearing": 3,
+   "lengthM": 4.8,
+   "centre": [4.894714, 52.359636],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00674",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-5",
+   "bearing": 5,
+   "lengthM": 3.8,
+   "centre": [4.8950595, 52.3596095],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00679",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-6",
+   "bearing": 6,
+   "lengthM": 3.7,
+   "centre": [4.8946502, 52.3596265],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003025_pano_0022_000113",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-6",
+   "bearing": 6,
+   "lengthM": 3.6,
+   "centre": [4.8949144, 52.3596185],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00677",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

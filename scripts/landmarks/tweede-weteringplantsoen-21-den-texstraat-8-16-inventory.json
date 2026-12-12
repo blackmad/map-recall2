@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-weteringplantsoen-21-den-texstraat-8-16",
+ "pand": "0363100012168122",
+ "brief": "scripts/landmarks/tweede-weteringplantsoen-21-den-texstraat-8-16-brief.md",
+ "signature": [
+  "tweede-weteringplantsoen-21-canopy",
+  "den-texstraat-14-16-hotel-asterisk",
+  "den-texstraat-8-12-speklagen-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 56.1,
+   "centre": [4.893393, 52.358857],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00898",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-8-12-speklagen-row",
+     "kind": "relief",
+     "where": "Den Texstraat 8-12 & #21 north wing",
+     "approxSizeM": [56.1, 16.0],
+     "plan": "modelled",
+     "how": "Den Texstraat 8-12 eclectic brick townhouses with stone speklagen, balconies & dormers adjoining the 1970 dark-brick office wing with horizontal concrete bands",
+     "seenIn": "b_20241204_1003_Track07_Sphere_00143"
+    }
+   ]
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 48.6,
+   "centre": [4.893519, 52.358439],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00810",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-weteringplantsoen-21-canopy",
+     "kind": "canopy",
+     "where": "Tweede Weteringplantsoen 21 south front",
+     "approxSizeM": [26.0, 19.6],
+     "plan": "modelled",
+     "how": "1970 brown-brick office facade with rhythmic concrete lintels, ground strip glazing, left bronze colonnade and cantilevered rooftop canopy with green Heineken fascia",
+     "seenIn": "recording_2025-07-14_07-34-51_00810"
+    }
+   ]
+  },
+  {
+   "tag": "w03-277",
+   "bearing": 277,
+   "lengthM": 38.3,
+   "centre": [4.8929525, 52.35871],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00795",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 29.6,
+   "centre": [4.8936335, 52.3585745],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-188",
+   "bearing": 188,
+   "lengthM": 24.9,
+   "centre": [4.8937375, 52.358721],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 16.7,
+   "centre": [4.893315, 52.358734],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-96",
+   "bearing": 96,
+   "lengthM": 14,
+   "centre": [4.8931835, 52.3586785],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002937_pano_0006_000042",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-6",
+   "bearing": 6,
+   "lengthM": 12.2,
+   "centre": [4.893893, 52.3588275],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00890",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-14-16-hotel-asterisk",
+     "kind": "canopy",
+     "where": "Den Texstraat 14-16 north front",
+     "approxSizeM": [12.2, 16.0],
+     "plan": "modelled",
+     "how": "Dark charcoal-brick hotel facade with white ground floor, stone speklagen, 5 olive-gold ground awnings and projecting vertical Hotel sign",
+     "seenIn": "recording_2025-07-14_07-34-51_00890"
+    }
+   ]
+  },
+  {
+   "tag": "w09-6",
+   "bearing": 6,
+   "lengthM": 9.2,
+   "centre": [4.893348, 52.358575],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-276",
+   "bearing": 276,
+   "lengthM": 7.8,
+   "centre": [4.8937983, 52.3587979],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00895",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-96",
+   "bearing": 96,
+   "lengthM": 7.8,
+   "centre": [4.8937978, 52.3587979],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00888",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-276",
+   "bearing": 276,
+   "lengthM": 7,
+   "centre": [4.893914, 52.3586755],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00894",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-6",
+   "bearing": 6,
+   "lengthM": 6.2,
+   "centre": [4.893237, 52.3585925],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00793",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-186",
+   "bearing": 186,
+   "lengthM": 5.8,
+   "centre": [4.8929865, 52.3584835],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00803",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-276",
+   "bearing": 276,
+   "lengthM": 5.8,
+   "centre": [4.892948, 52.358512],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00799",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-186",
+   "bearing": 186,
+   "lengthM": 5.4,
+   "centre": [4.8931265, 52.3584755],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00805",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-186",
+   "bearing": 186,
+   "lengthM": 5,
+   "centre": [4.8935155, 52.35871],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-185",
+   "bearing": 185,
+   "lengthM": 4,
+   "centre": [4.893056, 52.3584665],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00804",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

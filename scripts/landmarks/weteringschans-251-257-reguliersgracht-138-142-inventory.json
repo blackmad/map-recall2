@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-251-257-reguliersgracht-138-142",
+ "pand": "0363100012171217",
+ "brief": "scripts/landmarks/weteringschans-251-257-reguliersgracht-138-142-brief.md",
+ "signature": [
+  "weteringschans-257-reguliersgracht-corner",
+  "reguliersgracht-138-slate-canal-wall",
+  "weteringschans-251-255-oriel-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-276",
+   "bearing": 276,
+   "lengthM": 13.5,
+   "centre": [4.896001, 52.3594945],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00617",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-251-255-oriel-row",
+     "kind": "relief",
+     "where": "Weteringschans 251-255 south front",
+     "approxSizeM": [19.2, 19.4],
+     "plan": "modelled",
+     "how": "1870-1896 municipal monument brick row with rusticated souterrains, stone speklagen, projecting 1st-floor wooden oriels & iron balcony",
+     "seenIn": "recording_2025-07-14_07-34-51_00617"
+    }
+   ]
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 10.8,
+   "centre": [4.8962785, 52.3594825],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00606",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 10.2,
+   "centre": [4.8961295, 52.3594265],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01418",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-257-reguliersgracht-corner",
+     "kind": "sign",
+     "where": "Weteringschans 257 / Reguliersgracht 140-142",
+     "approxSizeM": [11.6, 19.3],
+     "plan": "modelled",
+     "how": "1879 curving Neo-Renaissance corner building with white speklagen, cream/teal shopfront fascia, projecting wooden oriel, 2nd-floor balcony & dormer pediments",
+     "seenIn": "recording_2025-07-14_07-34-51_01418"
+    }
+   ]
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 9.4,
+   "centre": [4.8962155, 52.359535],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00695",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "reguliersgracht-138-slate-canal-wall",
+     "kind": "window-shape",
+     "where": "Reguliersgracht 138 north canal wall",
+     "approxSizeM": [12.6, 19.3],
+     "plan": "modelled",
+     "how": "1905 dark charcoal painted brick canal-side wall with arched ground windows, white upper sash windows and top cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00695"
+    }
+   ]
+  },
+  {
+   "tag": "w05-5",
+   "bearing": 5,
+   "lengthM": 6.9,
+   "centre": [4.8960925, 52.3595145],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_001228",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

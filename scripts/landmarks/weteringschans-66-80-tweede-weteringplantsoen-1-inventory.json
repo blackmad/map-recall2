@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-66-80-tweede-weteringplantsoen-1",
+ "pand": "0363100012168123",
+ "brief": "scripts/landmarks/weteringschans-66-80-tweede-weteringplantsoen-1-brief.md",
+ "signature": [
+  "weteringschans-66-80-curving-row",
+  "tweede-weteringplantsoen-1-corner-mansard"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 64.9,
+   "centre": [4.8935345, 52.3593935],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00647",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-66-80-curving-row",
+     "kind": "relief",
+     "where": "Weteringschans 66-80 north front",
+     "approxSizeM": [64.9, 20.8],
+     "plan": "modelled",
+     "how": "Curving 19th-century Singelgracht terrace: #74-80 charcoal painted brick with cream ground floors & white balconies; #70-72 brick raised stoops; #66-68 & #1 stone speklagen & rusticated souterrains",
+     "seenIn": "recording_2025-07-14_07-34-51_00647"
+    }
+   ]
+  },
+  {
+   "tag": "w02-187",
+   "bearing": 187,
+   "lengthM": 22.5,
+   "centre": [4.8938255, 52.3592565],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 10.2,
+   "centre": [4.8935845, 52.359253],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 9.6,
+   "centre": [4.893409, 52.359297],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-274",
+   "bearing": 274,
+   "lengthM": 7.1,
+   "centre": [4.8930565, 52.359389],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00778",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-weteringplantsoen-1-corner-mansard",
+     "kind": "balcony-ironwork",
+     "where": "Tweede Weteringplantsoen 1 west corner",
+     "approxSizeM": [7.1, 16.2],
+     "plan": "modelled",
+     "how": "1893 brown-brick corner facade with rusticated grey souterrain, white stone speklagen, wrought-iron balconies & steep slate mansard with ornate dormer gables",
+     "seenIn": "recording_2025-07-14_07-34-51_00778"
+    }
+   ]
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 5.9,
+   "centre": [4.8932978, 52.3593145],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00785",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

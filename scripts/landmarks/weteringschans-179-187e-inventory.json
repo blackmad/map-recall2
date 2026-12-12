@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-179-187e",
+ "pand": "0363100012179812",
+ "brief": "scripts/landmarks/weteringschans-179-187e-brief.md",
+ "signature": [
+  "weteringschans-187ae-erker-rhythm",
+  "weteringschans-179-185-cornice-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 49.3,
+   "centre": [4.892941, 52.3596075],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01374",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-187ae-erker-rhythm",
+     "kind": "relief",
+     "where": "Weteringschans 187A-E south front",
+     "approxSizeM": [32.8, 19.9],
+     "plan": "modelled",
+     "how": "1935 Amsterdam School red-brown brick apartment block with 8 projecting white-framed 3-storey bay-window stacks, recessed ground retail strip and eaves cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_01374"
+    },
+    {
+     "id": "weteringschans-179-185-cornice-row",
+     "kind": "other",
+     "where": "Weteringschans 179-185 south front",
+     "approxSizeM": [16.5, 16.9],
+     "plan": "modelled",
+     "how": "1877-1883 brick townhouses with cream-stucco ground shopfronts, 3 upper sash rows & white bracketed cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_01374"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 38,
+   "centre": [4.8930515, 52.359788],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00651",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 9,
+   "centre": [4.8926755, 52.3598095],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00646",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 4.4,
+   "centre": [4.892748, 52.3597425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00647",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-276",
+   "bearing": 276,
+   "lengthM": 3.8,
+   "centre": [4.8927825, 52.359758],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_001252",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-96",
+   "bearing": 96,
+   "lengthM": 3.8,
+   "centre": [4.8927185, 52.359761],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_001249",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

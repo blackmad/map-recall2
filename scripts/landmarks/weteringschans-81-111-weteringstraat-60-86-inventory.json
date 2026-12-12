@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-81-111-weteringstraat-60-86",
+ "pand": "0363100012171823",
+ "brief": "scripts/landmarks/weteringschans-81-111-weteringstraat-60-86-brief.md",
+ "signature": [
+  "weteringschans-91-99-eclectic-row",
+  "weteringschans-81-89-bay-stacks",
+  "weteringschans-109-111-curved-office"
+ ],
+ "walls": [
+  {
+   "tag": "w01-38",
+   "bearing": 38,
+   "lengthM": 38.3,
+   "centre": [4.887267, 52.361284],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00558",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-218",
+   "bearing": 218,
+   "lengthM": 35,
+   "centre": [4.8870875, 52.361123],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00077",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-81-89-bay-stacks",
+     "kind": "other",
+     "where": "Weteringschans 81-89 SW front",
+     "approxSizeM": [35.0, 18.5],
+     "plan": "modelled",
+     "how": "1983 brown-brick office building with 4 projecting dark charcoal glazed bay-window stacks, recessed glazed entrance portal and arched rooftop penthouse",
+     "seenIn": "recording_2025-07-14_06-43-08_00077"
+    }
+   ]
+  },
+  {
+   "tag": "w03-219",
+   "bearing": 219,
+   "lengthM": 26.6,
+   "centre": [4.8874455, 52.360949],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00084",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-91-99-eclectic-row",
+     "kind": "relief",
+     "where": "Weteringschans 91-99 SW front",
+     "approxSizeM": [26.6, 20.9],
+     "plan": "modelled",
+     "how": "#91 white stuccoed facade with copper-domed oriel; #93 brick/speklagen turret; #95-97 twin white bargeboard gables, wooden oriels, iron balconies & raised stoops; #99 walnut bay",
+     "seenIn": "recording_2025-07-14_06-43-08_00084"
+    }
+   ]
+  },
+  {
+   "tag": "w04-128",
+   "bearing": 128,
+   "lengthM": 17.1,
+   "centre": [4.8876765, 52.3609355],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00107",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-109-111-curved-office",
+     "kind": "other",
+     "where": "Weteringschans 109-111 & Weteringstraat 60-86",
+     "approxSizeM": [43.8, 21.9],
+     "plan": "modelled",
+     "how": "Curved dark-brick #109 with projecting dark bay stacks and garage doors, plus #111 / Weteringstraat 60-86 corner wing with balconies and ground shopfront",
+     "seenIn": "recording_2025-07-14_06-43-08_00107"
+    }
+   ]
+  },
+  {
+   "tag": "w05-298",
+   "bearing": 298,
+   "lengthM": 16.3,
+   "centre": [4.886941, 52.3612845],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00304",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-38",
+   "bearing": 38,
+   "lengthM": 9.4,
+   "centre": [4.8874915, 52.361112],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00562",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-38",
+   "bearing": 38,
+   "lengthM": 7.1,
+   "centre": [4.8875731, 52.3610555],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00564",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-129",
+   "bearing": 129,
+   "lengthM": 5.9,
+   "centre": [4.8874639, 52.361159],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000276",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-309",
+   "bearing": 309,
+   "lengthM": 5.4,
+   "centre": [4.8870185, 52.361369],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01417",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-38",
+   "bearing": 38,
+   "lengthM": 4,
+   "centre": [4.88768, 52.36101],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00566",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

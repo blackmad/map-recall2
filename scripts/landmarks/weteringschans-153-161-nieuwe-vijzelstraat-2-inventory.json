@@ -1,0 +1,203 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-153-161-nieuwe-vijzelstraat-2",
+ "pand": "0363100012176214",
+ "brief": "scripts/landmarks/weteringschans-153-161-nieuwe-vijzelstraat-2-brief.md",
+ "signature": [
+  "weteringschans-159-balcony-loggias",
+  "weteringschans-157-cornice-dormer",
+  "weteringschans-153-155-shop-mansard"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 26.3,
+   "centre": [4.890311, 52.359768],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01183",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-159-balcony-loggias",
+     "kind": "balcony-ironwork",
+     "where": "Weteringschans 159-161 south front",
+     "approxSizeM": [26.3, 15.8],
+     "plan": "modelled",
+     "how": "1985 brown-brick apartment facade with 4 vertical stacks of semi-circular balconies, concrete lintels, ground colonnade and rooftop penthouse dormer",
+     "seenIn": "recording_2025-07-14_05-25-22_01183"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 14.8,
+   "centre": [4.890602, 52.359868],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01172",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwe-vijzelstraat-2-east-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Nieuwe Vijzelstraat 2 east front",
+     "approxSizeM": [14.8, 15.8],
+     "plan": "modelled",
+     "how": "2 projecting balcony stacks with twin steel columns, ground retail colonnade and rooftop dormer",
+     "seenIn": "recording_2025-07-14_05-25-22_01172"
+    }
+   ]
+  },
+  {
+   "tag": "w03-304",
+   "bearing": 304,
+   "lengthM": 14.1,
+   "centre": [4.8899195, 52.359864],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01194",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 13.7,
+   "centre": [4.890307, 52.3599055],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000297",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-196",
+   "bearing": 196,
+   "lengthM": 9.6,
+   "centre": [4.889931, 52.359799],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01188",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-153-155-shop-mansard",
+     "kind": "sign",
+     "where": "Weteringschans 153-155 south front",
+     "approxSizeM": [9.6, 10.9],
+     "plan": "modelled",
+     "how": "#153 dark-fascia Keizerhof shopfront + 3-bay dark-framed upper rows + deep white cornice; #155 recessed door, Juliet rails, bracketed cornice & dormer",
+     "seenIn": "recording_2025-07-14_05-25-22_01188"
+    }
+   ]
+  },
+  {
+   "tag": "w06-287",
+   "bearing": 287,
+   "lengthM": 9.1,
+   "centre": [4.8900929, 52.359941],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01193",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-96",
+   "bearing": 96,
+   "lengthM": 8.4,
+   "centre": [4.8901441, 52.3599395],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000298",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-187",
+   "bearing": 187,
+   "lengthM": 8.2,
+   "centre": [4.890059, 52.359783],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01186",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-157-cornice-dormer",
+     "kind": "other",
+     "where": "Weteringschans 157 south front",
+     "approxSizeM": [8.2, 16.9],
+     "plan": "modelled",
+     "how": "1876 4-storey brown-brick front with cream-stuccoed ground floor, paired dark doors + central pui, 1st-floor Juliet rail, bracketed cornice & dormer with hoist beam",
+     "seenIn": "recording_2025-07-14_05-25-22_01186"
+    }
+   ]
+  },
+  {
+   "tag": "w09-141",
+   "bearing": 141,
+   "lengthM": 7.9,
+   "centre": [4.8905475, 52.3597795],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01176",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-6",
+   "bearing": 6,
+   "lengthM": 7.5,
+   "centre": [4.8905145, 52.3599515],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000298",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-14",
+   "bearing": 14,
+   "lengthM": 6.9,
+   "centre": [4.890025, 52.3599095],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000295",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-275",
+   "bearing": 275,
+   "lengthM": 4.9,
+   "centre": [4.89041, 52.359922],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000296",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-5",
+   "bearing": 5,
+   "lengthM": 4.6,
+   "centre": [4.8901717, 52.3599005],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000296",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

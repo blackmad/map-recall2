@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-weteringplantsoen-3-17-den-texstraat-1-5b",
+ "pand": "0363100012180096",
+ "brief": "scripts/landmarks/tweede-weteringplantsoen-3-17-den-texstraat-1-5b-brief.md",
+ "signature": [
+  "tweede-weteringplantsoen-3-17-speklagen-row",
+  "den-texstraat-1-5b-oriel-awning"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 25.1,
+   "centre": [4.8932105, 52.3592355],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track10_Sphere_00065",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 25,
+   "centre": [4.893038, 52.359245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00782",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "tweede-weteringplantsoen-3-17-speklagen-row",
+     "kind": "balcony-ironwork",
+     "where": "Tweede Weteringplantsoen 3-17 west front",
+     "approxSizeM": [38.5, 16.7],
+     "plan": "modelled",
+     "how": "1893 brown-brick Neo-Renaissance row with rusticated stone souterrains, white speklagen, paired dark panel doors, 1st-floor iron balconies & mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00782"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 12.1,
+   "centre": [4.8931095, 52.359128],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00901",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-1-5b-oriel-awning",
+     "kind": "awning",
+     "where": "Den Texstraat 1-5B south front",
+     "approxSizeM": [44.6, 16.9],
+     "plan": "modelled",
+     "how": "Corner brown-brick #1-1B with speklagen & iron balcony, #3 projecting white wooden oriel, #5 charcoal brick with green shop awning, and #5A-5B raised stoops",
+     "seenIn": "recording_2025-07-14_07-34-51_00901"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

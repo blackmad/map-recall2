@@ -1,0 +1,171 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-113-131",
+ "pand": "0363100012177023",
+ "brief": "scripts/landmarks/weteringschans-113-131-brief.md",
+ "signature": [
+  "weteringschans-113-121-carl-denig-row",
+  "weteringschans-125-131-garage-shop-curve"
+ ],
+ "walls": [
+  {
+   "tag": "w01-219",
+   "bearing": 219,
+   "lengthM": 24.4,
+   "centre": [4.8889615, 52.360221],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01205",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-125-131-garage-shop-curve",
+     "kind": "relief",
+     "where": "Weteringschans 125-131 SW front",
+     "approxSizeM": [24.4, 18.8],
+     "plan": "modelled",
+     "how": "Curving 1867-1870 brown-brick facade with red-framed shopfront, grey concrete carriage/garage arch, stone window hoods & eaves cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_01205"
+    }
+   ]
+  },
+  {
+   "tag": "w02-309",
+   "bearing": 309,
+   "lengthM": 15.5,
+   "centre": [4.8887285, 52.3604195],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01217",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-113-121-carl-denig-row",
+     "kind": "sign",
+     "where": "Weteringschans 113-121 SW front",
+     "approxSizeM": [25.5, 19.9],
+     "plan": "modelled",
+     "how": "Charcoal-painted historic brick houses with dark Carl Denig shopfronts, white projecting 1st-floor wooden oriel & wrought-iron balconies",
+     "seenIn": "recording_2025-07-14_05-25-22_01217"
+    }
+   ]
+  },
+  {
+   "tag": "w03-218",
+   "bearing": 218,
+   "lengthM": 13.9,
+   "centre": [4.8887385, 52.3603265],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01210",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-128",
+   "bearing": 128,
+   "lengthM": 10.3,
+   "centre": [4.8888655, 52.3603245],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01204",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-309",
+   "bearing": 309,
+   "lengthM": 10.2,
+   "centre": [4.8890745, 52.360389],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000310",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-308",
+   "bearing": 308,
+   "lengthM": 10,
+   "centre": [4.888867, 52.3603255],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01212",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-39",
+   "bearing": 39,
+   "lengthM": 9.1,
+   "centre": [4.8891937, 52.3603284],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000307",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-38",
+   "bearing": 38,
+   "lengthM": 6.9,
+   "centre": [4.888839, 52.360455],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000286",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-129",
+   "bearing": 129,
+   "lengthM": 6.8,
+   "centre": [4.889215, 52.360279],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000292",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-36",
+   "bearing": 36,
+   "lengthM": 6,
+   "centre": [4.889157, 52.3604095],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000308",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-129",
+   "bearing": 129,
+   "lengthM": 5.7,
+   "centre": [4.8891672, 52.360374],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000306",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-38",
+   "bearing": 38,
+   "lengthM": 4.2,
+   "centre": [4.888909, 52.3603915],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000309",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

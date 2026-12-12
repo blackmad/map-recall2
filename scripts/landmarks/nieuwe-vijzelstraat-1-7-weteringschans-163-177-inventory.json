@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-vijzelstraat-1-7-weteringschans-163-177",
+ "pand": "0363100012175475",
+ "brief": "scripts/landmarks/nieuwe-vijzelstraat-1-7-weteringschans-163-177-brief.md",
+ "signature": [
+  "weteringschans-165-modernist-curtain",
+  "nieuwe-vijzelstraat-1-7-corner-shops",
+  "weteringschans-167-177-awning-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 77.7,
+   "centre": [4.8920135, 52.3596645],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01395",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-165-modernist-curtain",
+     "kind": "colonnade",
+     "where": "Weteringschans 165 south front",
+     "approxSizeM": [51.0, 15.9],
+     "plan": "modelled",
+     "how": "1982 white-clad modernist office facade with dark ground colonnade and continuous horizontal window ribbons",
+     "seenIn": "recording_2025-09-29_09-14-27_01395"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 51.6,
+   "centre": [4.8917606, 52.3598475],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00634",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 20.1,
+   "centre": [4.892287, 52.3598335],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00641",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-276",
+   "bearing": 276,
+   "lengthM": 18.6,
+   "centre": [4.8913705, 52.359788],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00109",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nieuwe-vijzelstraat-1-7-corner-shops",
+     "kind": "sign",
+     "where": "Nieuwe Vijzelstraat 1-7 west front",
+     "approxSizeM": [18.6, 14.9],
+     "plan": "modelled",
+     "how": "1864-1905 brown-brick row with dark & gold-accented ground shopfronts, white upper window frames & bracketed eaves cornice",
+     "seenIn": "recording_2025-07-14_05-25-22_00109"
+    }
+   ]
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 12.1,
+   "centre": [4.8924255, 52.359771],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002545_pano_0000_000716",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-276",
+   "bearing": 276,
+   "lengthM": 7.9,
+   "centre": [4.8924655, 52.3597505],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00667",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-167-177-awning-row",
+     "kind": "awning",
+     "where": "Weteringschans 167-177 south front",
+     "approxSizeM": [24.0, 14.1],
+     "plan": "modelled",
+     "how": "Lower stuccoed #171 with green canvas awning and 1847-1862 brown-brick #173-177 townhouses with stone speklagen & shopfronts",
+     "seenIn": "recording_2025-07-14_07-34-51_00667"
+    }
+   ]
+  },
+  {
+   "tag": "w07-186",
+   "bearing": 186,
+   "lengthM": 6.1,
+   "centre": [4.8914015, 52.3597025],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01387",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-7",
+   "bearing": 7,
+   "lengthM": 5.1,
+   "centre": [4.8925645, 52.3597655],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00645",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-96",
+   "bearing": 96,
+   "lengthM": 5.1,
+   "centre": [4.8925256, 52.3597601],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00656",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-5",
+   "bearing": 5,
+   "lengthM": 4,
+   "centre": [4.8925001, 52.3597845],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00644",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

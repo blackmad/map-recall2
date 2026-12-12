@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-235-249",
+ "pand": "0363100012168043",
+ "brief": "scripts/landmarks/weteringschans-235-249-brief.md",
+ "signature": [
+  "weteringschans-239-245-portico-balconies",
+  "weteringschans-247-249-oriel-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-276",
+   "bearing": 276,
+   "lengthM": 16.7,
+   "centre": [4.8951735, 52.3595565],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00631",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-247-249-oriel-row",
+     "kind": "relief",
+     "where": "Weteringschans 247-249 south front",
+     "approxSizeM": [12.6, 16.7],
+     "plan": "modelled",
+     "how": "1870 brown-red brick townhomes with white stone speklagen, projecting 1st-floor wooden oriels & mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00631"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 14.1,
+   "centre": [4.8953565, 52.359535],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00619",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-239-245-portico-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Weteringschans 239-245 south front",
+     "approxSizeM": [24.0, 17.0],
+     "plan": "modelled",
+     "how": "1870-1877 brick and charcoal-painted townhomes with stone speklagen, raised portico gablet, stone balustrade balconies & walnut/white oriels",
+     "seenIn": "recording_2025-07-14_07-34-51_00619"
+    }
+   ]
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 12.6,
+   "centre": [4.8952545, 52.359477],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01406",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 5.8,
+   "centre": [4.895266, 52.3595835],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_001284",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-95",
+   "bearing": 95,
+   "lengthM": 4.7,
+   "centre": [4.895227, 52.359607],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00619",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 3.8,
+   "centre": [4.8953386, 52.3595995],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00683",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

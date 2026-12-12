@@ -1,0 +1,29 @@
+{
+ "id": "tweede-weteringplantsoen-3-17-den-texstraat-1-5b",
+ "name": "Tweede Weteringplantsoen 3-17 & Den Texstraat 1-5B",
+ "heightMetres": 16.9,
+ "bagYear": 1893,
+ "galleryView": {
+  "yawDeg": 276,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#68473c",
+  "red": "#7f4335",
+  "greyBrick": "#303338",
+  "stone": "#e4ded1",
+  "concrete": "#92969a",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#453126",
+  "ochre": "#98553e",
+  "slate": "#3f4247",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012180096, 0363100012180095, 0363100012180094, 0363100012168127, 0363100012179440, 0363100012179439, 0363100012179438, 0363100012179437; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/tweede-weteringplantsoen-3-17-den-texstraat-1-5b-brief.md & tweede-weteringplantsoen-3-17-den-texstraat-1-5b-inventory.json.",
+ "attribution": {
+  "title": "Tweede Weteringplantsoen 3-17 & Den Texstraat 1-5B",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

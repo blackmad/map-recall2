@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-32-56-eerste-weteringplantsoen-2-74",
+ "pand": "0363100012165003",
+ "brief": "scripts/landmarks/weteringschans-32-56-eerste-weteringplantsoen-2-74-brief.md",
+ "signature": [
+  "weteringschans-34-40-eclectic-row",
+  "weteringschans-56-curved-balcony-block",
+  "eerste-weteringplantsoen-2-10-oriels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-250",
+   "bearing": 250,
+   "lengthM": 44.4,
+   "centre": [4.88923, 52.3594165],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00720",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "eerste-weteringplantsoen-2-10-oriels",
+     "kind": "relief",
+     "where": "Eerste Weteringplantsoen 2-10 west front",
+     "approxSizeM": [44.4, 19.2],
+     "plan": "modelled",
+     "how": "1941 brick apartment wing with concrete ground pui & grid balconies, #4 brick house with speklagen and wooden oriel bay, #8-10 ornate stucco pilasters & balcony",
+     "seenIn": "recording_2025-07-14_07-34-51_00720"
+    }
+   ]
+  },
+  {
+   "tag": "w02-22",
+   "bearing": 22,
+   "lengthM": 34.6,
+   "centre": [4.8897935, 52.359676],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01190",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-56-curved-balcony-block",
+     "kind": "balcony-ironwork",
+     "where": "Weteringschans 40-56 north front",
+     "approxSizeM": [34.6, 17.4],
+     "plan": "modelled",
+     "how": "1986 brown-tan brick corner block with arched semi-circular balcony stack, ground colonnade and #40 1905 brick townhouse",
+     "seenIn": "recording_2025-07-14_05-25-22_01190"
+    }
+   ]
+  },
+  {
+   "tag": "w03-160",
+   "bearing": 160,
+   "lengthM": 30.5,
+   "centre": [4.889552, 52.359276],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00728",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-91",
+   "bearing": 91,
+   "lengthM": 26.5,
+   "centre": [4.8900275, 52.3595],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01346",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-292",
+   "bearing": 292,
+   "lengthM": 22.9,
+   "centre": [4.889179, 52.359714],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00711",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-22",
+   "bearing": 22,
+   "lengthM": 18.5,
+   "centre": [4.8893664, 52.3597795],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01196",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-34-40-eclectic-row",
+     "kind": "relief",
+     "where": "Weteringschans 32-38 north front",
+     "approxSizeM": [18.5, 19.2],
+     "plan": "modelled",
+     "how": "1905 eclectic brick townhouses #34-38 with rusticated cream ground floor, vertical quoins, twin dormers and hoist beams adjoining 1941 #32 wing with cantilevered balconies",
+     "seenIn": "recording_2025-07-14_05-25-22_01196"
+    }
+   ]
+  },
+  {
+   "tag": "w07-293",
+   "bearing": 293,
+   "lengthM": 18.1,
+   "centre": [4.8895066, 52.3596577],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00711",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-112",
+   "bearing": 112,
+   "lengthM": 15.4,
+   "centre": [4.8894515, 52.3596845],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01188",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-161",
+   "bearing": 161,
+   "lengthM": 14.5,
+   "centre": [4.889925, 52.359359],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00733",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-22",
+   "bearing": 22,
+   "lengthM": 11.9,
+   "centre": [4.8893751, 52.3596017],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01194",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-112",
+   "bearing": 112,
+   "lengthM": 6.1,
+   "centre": [4.8893105, 52.3596465],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track10_Sphere_00012",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-201",
+   "bearing": 201,
+   "lengthM": 5,
+   "centre": [4.8893609, 52.359664],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00719",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-163",
+   "bearing": 163,
+   "lengthM": 4.4,
+   "centre": [4.8897815, 52.359347],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00732",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

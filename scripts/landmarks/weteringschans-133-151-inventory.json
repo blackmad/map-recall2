@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-133-151",
+ "pand": "0363100012175061",
+ "brief": "scripts/landmarks/weteringschans-133-151-brief.md",
+ "signature": [
+  "weteringschans-133-137-stone-arcade",
+  "weteringschans-139-151-balcony-row",
+  "weteringschans-133-canal-boathouse"
+ ],
+ "walls": [
+  {
+   "tag": "w01-218",
+   "bearing": 218,
+   "lengthM": 46.6,
+   "centre": [4.889371, 52.3600235],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00708",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-139-151-balcony-row",
+     "kind": "balcony-ironwork",
+     "where": "Weteringschans 139-151 SW front",
+     "approxSizeM": [36.3, 17.2],
+     "plan": "modelled",
+     "how": "1865 brown-brick row with ground shopfronts, #149-151 cream-stuccoed pui & red door, 1st-floor stone and iron balconies, bracketed cornices & dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00708"
+    }
+   ]
+  },
+  {
+   "tag": "w02-39",
+   "bearing": 39,
+   "lengthM": 21.1,
+   "centre": [4.8896479, 52.360054],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000293",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-44",
+   "bearing": 44,
+   "lengthM": 15.9,
+   "centre": [4.889409, 52.3602775],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000290",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-133-canal-boathouse",
+     "kind": "relief",
+     "where": "Weteringschans 133-137 Singelgracht rear",
+     "approxSizeM": [15.9, 13.0],
+     "plan": "modelled",
+     "how": "Brick waterside coachhouse/boathouse pavilion with blind arched window bays and stepped terrace above",
+     "seenIn": "TMX7316010203-000355_pano_0000_000290"
+    }
+   ]
+  },
+  {
+   "tag": "w04-128",
+   "bearing": 128,
+   "lengthM": 14.1,
+   "centre": [4.8897049, 52.359945],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01190",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-129",
+   "bearing": 129,
+   "lengthM": 7.1,
+   "centre": [4.8894608, 52.3602029],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000293",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-38",
+   "bearing": 38,
+   "lengthM": 6.7,
+   "centre": [4.889451, 52.3601025],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000355_pano_0000_000304",
+   "capturedAt": "2017-07-07",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-128",
+   "bearing": 128,
+   "lengthM": 5.6,
+   "centre": [4.8894375, 52.360141],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01194",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-308",
+   "bearing": 308,
+   "lengthM": 4.1,
+   "centre": [4.8895085, 52.3600985],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01203",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-133-137-stone-arcade",
+     "kind": "sign",
+     "where": "Weteringschans 133-137 SW front",
+     "approxSizeM": [10.3, 19.3],
+     "plan": "modelled",
+     "how": "1879 grey stone arched shopfront arcade with red panel doors, green Ekoplaza fascia, and red-brick upper storeys with stone architraves",
+     "seenIn": "recording_2025-07-14_05-25-22_01203"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

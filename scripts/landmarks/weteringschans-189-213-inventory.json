@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-189-213",
+ "pand": "0363100012178184",
+ "brief": "scripts/landmarks/weteringschans-189-213-brief.md",
+ "signature": [
+  "weteringschans-191-step-gable",
+  "weteringschans-193-205-stucco-bay",
+  "weteringschans-207-213-portal-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-276",
+   "bearing": 276,
+   "lengthM": 20.7,
+   "centre": [4.89375, 52.3596545],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00650",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-193-205-stucco-bay",
+     "kind": "other",
+     "where": "Weteringschans 193-205 south front",
+     "approxSizeM": [34.5, 16.7],
+     "plan": "modelled",
+     "how": "#193-197 brick townhouses with white wooden oriels and projecting bay windows, adjoining #201-205 cream-stuccoed row with dark ground shopfronts",
+     "seenIn": "recording_2025-07-14_07-34-51_00650"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 20.6,
+   "centre": [4.894048, 52.359638],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00635",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-207-213-portal-corner",
+     "kind": "relief",
+     "where": "Weteringschans 207-213 south front",
+     "approxSizeM": [26.0, 17.4],
+     "plan": "modelled",
+     "how": "#207-211 yellow-tan brick apartments with central arched stone portal & wrought-iron balconies, plus #213 modern stone corner building",
+     "seenIn": "recording_2025-07-14_07-34-51_00635"
+    }
+   ]
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 20.4,
+   "centre": [4.8939131, 52.3597385],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00663",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 20.4,
+   "centre": [4.8938851, 52.359554],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01387",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-191-step-gable",
+     "kind": "relief",
+     "where": "Weteringschans 189-191 south front",
+     "approxSizeM": [10.9, 15.4],
+     "plan": "modelled",
+     "how": "#189 red-brick front with recessed balcony above stone shopfront; #191 charcoal-painted Neo-Renaissance facade with twin white pediments & stepped gable crown",
+     "seenIn": "recording_2025-07-14_07-34-51_01387"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
