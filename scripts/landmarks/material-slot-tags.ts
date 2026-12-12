@@ -598,6 +598,23 @@ const AH03_SE_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8ea2b3', why: 'blue-grey painted brick facades and panels in Weteringbuurt'},
 };
 
+const AH08_WEST_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#64483c', why: 'dark brown Frederikspleinbuurt historic brickwork'},
+  red: {slot: 'brick', measured: '#7d4335', why: 'warm red-brown 1870s-1900s Eclectic and Neo-Renaissance brickwork'},
+  greyBrick: {slot: 'brick', measured: '#34373c', why: 'dark charcoal painted masonry and shopfront brickwork'},
+  stone: {slot: 'stucco', measured: '#e5dfd2', why: 'sandstone cornices, speklagen, rusticated plinths and stuccoed fronts'},
+  concrete: {slot: 'stucco', measured: '#929699', why: 'grey hardstone souterrains, steps, plinths and lintels'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes and shopfront woodwork'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark doors, carriage portals and French balcony ironwork'},
+  bronze: {slot: 'paint', measured: '#453125', why: 'varnished walnut timber shopfronts, doors and hoist beams'},
+  ochre: {slot: 'roofTile', measured: '#93503b', why: 'terracotta clay pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#3f4348', why: 'dark slate mansards, dormers and flat roof decks'},
+  copper: {slot: 'paint', measured: '#4a7364', why: 'patinated copper turret caps and heritage green trim'},
+  gold: {slot: 'paint', measured: '#cfa24a', why: 'gilded signage and decorative accents'},
+  blue: {slot: 'paint', measured: '#7f94a6', why: 'slate-blue painted trim and infill panels'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4476,6 +4493,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'fokke-simonszstraat-44-70': AH03_SE_TAGS,
   'lijnbaansgracht-365-385': AH03_SE_TAGS,
   'reguliersgracht-134-136-lijnbaansgracht-386-394': AH03_SE_TAGS,
+  'weteringschans-120-130-pieter-pauwstraat-2-4': AH08_WEST_TAGS,
+  'pieter-pauwstraat-6-22': AH08_WEST_TAGS,
+  'nicolaas-witsenkade-30-38': AH08_WEST_TAGS,
+  'falckstraat-10-14-huidekoperstraat-1-17': AH08_WEST_TAGS,
+  'frederiksplein-34-54-weteringschans-269-275': AH08_WEST_TAGS,
+  'reguliersgracht-107-115-weteringschans-261-267': AH08_WEST_TAGS,
+  'falckstraat-8-huidekoperstraat-4-18': AH08_WEST_TAGS,
+  'huidekoperstraat-22-32-nicolaas-witsenkade-39-45': AH08_WEST_TAGS,
+  'westeinde-2-24': AH08_WEST_TAGS,
+  'huidekoperstraat-21-29-nicolaas-witsenkade-46-48': AH08_WEST_TAGS,
+  'nicolaas-witsenstraat-1-5': AH08_WEST_TAGS,
 };
 
 /**

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "pieter-pauwstraat-6-22",
+ "pand": "0363100012177758",
+ "brief": "scripts/landmarks/pieter-pauwstraat-6-22-brief.md",
+ "signature": [
+  "pp6_22_nijman_symmetrical_row",
+  "pp14_6_wooden_shopfront_risalits",
+  "pp22_south_white_party_wall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-90",
+   "bearing": 90,
+   "lengthM": 22.6,
+   "centre": [4.8972285, 52.3586495],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01148",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pp6_22_nijman_symmetrical_row",
+     "kind": "relief",
+     "where": "Pieter Pauwstraat 6-22 east front (w01-90 spanning all 8 pands)",
+     "approxSizeM": [50.8, 15.2],
+     "plan": "modelled",
+     "how": "symmetrical 1891-92 brick row by W.J. Nijman with grey souterrains, recessed entry stoops, sandstone keystones, white eaves cornices and pedimented hoist dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_01148"
+    },
+    {
+     "id": "pp14_6_wooden_shopfront_risalits",
+     "kind": "relief",
+     "where": "Pieter Pauwstraat 6, 14 and 22 taller risalit bays",
+     "approxSizeM": [5.7, 15.2],
+     "plan": "modelled",
+     "how": "4-storey projecting risalits with classical cream-white wooden shopfront surrounds at #6 and #14, twin door surround at #22, attic frieze windows and projecting hoist cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_01148"
+    }
+   ]
+  },
+  {
+   "tag": "w02-270",
+   "bearing": 270,
+   "lengthM": 22.5,
+   "centre": [4.89704, 52.35866],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pp_west_courtyard_rear",
+     "kind": "other",
+     "where": "West rear elevation facing interior courtyard (inferred)",
+     "approxSizeM": [50.8, 14.5],
+     "plan": "simplified",
+     "how": "brown-brick courtyard rear wall with zoned sash windows",
+     "seenIn": "inferred"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 13,
+   "centre": [4.897135, 52.3585535],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01140",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pp22_south_white_party_wall",
+     "kind": "other",
+     "where": "Pieter Pauwstraat 22 south flank above Nicolaas Witsenkade 38 terrace (w03-186)",
+     "approxSizeM": [13.0, 14.4],
+     "plan": "modelled",
+     "how": "plain white-painted side party wall rising above the 1-storey terrace roof",
+     "seenIn": "recording_2025-07-14_07-34-51_01140"
+    }
+   ]
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 12.8,
+   "centre": [4.8971335, 52.358756],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01154",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "falckstraat-8-huidekoperstraat-4-18",
+ "pand": "0363100012177796",
+ "brief": "scripts/landmarks/falckstraat-8-huidekoperstraat-4-18-brief.md",
+ "signature": [
+  "huidekoper4_18_rm518435_eclectic_row",
+  "falck8_rusticated_corner_and_bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 76,
+   "centre": [4.8973025, 52.359852],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00429",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "huidekoper4_18_rm518435_eclectic_row",
+     "kind": "relief",
+     "where": "Huidekoperstraat 4-18 east street front (w01-75)",
+     "approxSizeM": [79.0, 17.3],
+     "plan": "modelled",
+     "how": "1870 Rijksmonument 518435 unified Eclectic row with continuous rusticated cream-stone ground floor, arched doors and windows, brown-brick upper storeys, continuous sandstone speklagen, projecting central risalits, bracketed cornices and pedimented dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00429"
+    }
+   ]
+  },
+  {
+   "tag": "w02-346",
+   "bearing": 346,
+   "lengthM": 10.6,
+   "centre": [4.897103, 52.360257],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00225",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck8_rusticated_corner_and_bands",
+     "kind": "relief",
+     "where": "Falckstraat 8 north corner elevation (w02-346)",
+     "approxSizeM": [12.0, 14.3],
+     "plan": "modelled",
+     "how": "matching 1870 rusticated cream-stone ground floor and brown-brick upper storeys with sandstone bands and cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00225"
+    }
+   ]
+  },
+  {"tag": "w03-255", "bearing": 255, "lengthM": 5.7, "centre": [4.8971825, 52.3598295], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {"tag": "w04-255", "bearing": 255, "lengthM": 5.7, "centre": [4.897194, 52.3597705], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {"tag": "w05-255", "bearing": 255, "lengthM": 5.7, "centre": [4.897217, 52.3596875], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w06-255",
+   "bearing": 255,
+   "lengthM": 5.7,
+   "centre": [4.897266, 52.3596055],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00600",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-255",
+   "bearing": 255,
+   "lengthM": 5.7,
+   "centre": [4.89705, 52.3601005],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00219",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-255",
+   "bearing": 255,
+   "lengthM": 5.7,
+   "centre": [4.897086, 52.3600175],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003045_pano_0007_000000",
+   "capturedAt": "2023-03-01",
+   "checked": true,
+   "items": []
+  },
+  {"tag": "w09-255", "bearing": 255, "lengthM": 5.7, "centre": [4.897122, 52.3599355], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

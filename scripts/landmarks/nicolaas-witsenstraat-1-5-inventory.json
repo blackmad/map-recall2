@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "nicolaas-witsenstraat-1-5",
+ "pand": "0363100012177794",
+ "brief": "scripts/landmarks/nicolaas-witsenstraat-1-5-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 20.9,
+   "centre": [
+    4.8966045,
+    52.3589346
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00981",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 14,
+   "centre": [
+    4.8965545,
+    52.3589376
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00856",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 13.1,
+   "centre": [
+    4.896521,
+    52.3589935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00981",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-275",
+   "bearing": 275,
+   "lengthM": 12.1,
+   "centre": [
+    4.8964175,
+    52.358945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00976",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 6,
+   "centre": [
+    4.8967525,
+    52.358899
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

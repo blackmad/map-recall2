@@ -2782,13 +2782,13 @@
       "dateSource": "asset-update"
     },
     "derde-weteringdwarsstraat-7-25.lod1": {
-      "updatedAt": "2026-12-09T01:07:30.775Z",
-      "version": "9727b4d642641797",
+      "updatedAt": "2026-12-09T01:23:25.038Z",
+      "version": "ecf942d4c5069397",
       "dateSource": "asset-update"
     },
     "derde-weteringdwarsstraat-7-25.lod2": {
-      "updatedAt": "2026-12-09T01:07:31.625Z",
-      "version": "0558de4ea6d3cf51",
+      "updatedAt": "2026-12-09T01:23:25.038Z",
+      "version": "079eab7b99a29f4e",
       "dateSource": "asset-update"
     },
     "diamant-museum": {
@@ -3074,6 +3074,51 @@
     "eerste-openluchtschool.lod2": {
       "updatedAt": "2026-11-07T14:08:58.147Z",
       "version": "e95298596c643f8d",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-11-45": {
+      "updatedAt": "2026-12-09T01:06:58.166Z",
+      "version": "1655ac558a8c130c",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-11-45.lod1": {
+      "updatedAt": "2026-12-09T01:07:52.606Z",
+      "version": "1ec5c98ea88cde48",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-11-45.lod2": {
+      "updatedAt": "2026-12-09T01:06:02.766Z",
+      "version": "66e84ccd5762dbff",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-44-62": {
+      "updatedAt": "2026-12-09T00:56:51.112Z",
+      "version": "e78782abf7eaf51b",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-44-62.lod1": {
+      "updatedAt": "2026-12-09T00:56:53.728Z",
+      "version": "3ebd9f31f7295b9d",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-44-62.lod2": {
+      "updatedAt": "2026-12-09T00:56:54.267Z",
+      "version": "0bc0289e9859b31d",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10": {
+      "updatedAt": "2026-12-09T01:06:00.476Z",
+      "version": "ca8b495b6fb03fa5",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10.lod1": {
+      "updatedAt": "2026-12-09T01:06:02.457Z",
+      "version": "6ef0a6da6e44b2c2",
+      "dateSource": "asset-update"
+    },
+    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10.lod2": {
+      "updatedAt": "2026-12-09T01:06:03.052Z",
+      "version": "7c3b057af7b886ba",
       "dateSource": "asset-update"
     },
     "effectenbeurs": {
@@ -3426,6 +3471,11 @@
       "version": "5ad3cbbd6b1605a9",
       "dateSource": "asset-update"
     },
+    "falckstraat-10-14-huidekoperstraat-1-17": {
+      "updatedAt": "2026-12-09T01:54:09.510Z",
+      "version": "db237c981db1998b",
+      "dateSource": "asset-update"
+    },
     "falckstraat-37-53-utrechtsedwarsstraat-10-28": {
       "updatedAt": "2026-12-08T23:57:16.768Z",
       "version": "f650c7704f8e6479",
@@ -3439,6 +3489,11 @@
     "falckstraat-37-53-utrechtsedwarsstraat-10-28.lod2": {
       "updatedAt": "2026-12-09T00:24:36.965Z",
       "version": "4489e24df8d68be1",
+      "dateSource": "asset-update"
+    },
+    "falckstraat-8-huidekoperstraat-4-18": {
+      "updatedAt": "2026-12-09T01:54:45.865Z",
+      "version": "bb182a25ded7e08f",
       "dateSource": "asset-update"
     },
     "faralda-crane-hotel": {
@@ -3711,6 +3766,66 @@
       "version": "4f5b37ef2f24aca9",
       "dateSource": "asset-update"
     },
+    "fokke-simonszstraat-17-29": {
+      "updatedAt": "2026-12-09T01:18:25.629Z",
+      "version": "c5364aa8eff6aa7a",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-17-29.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.099Z",
+      "version": "c5ff8a9ad14cd9ca",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-17-29.lod2": {
+      "updatedAt": "2026-12-09T01:18:29.884Z",
+      "version": "94d3943057ce63ad",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-26-42": {
+      "updatedAt": "2026-12-09T01:18:25.982Z",
+      "version": "17a2e6cc52333950",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-26-42.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.293Z",
+      "version": "088f5417e737caec",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-26-42.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.754Z",
+      "version": "be44b058f1c967b6",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-44-70": {
+      "updatedAt": "2026-12-09T01:21:05.406Z",
+      "version": "4d6a04eb2bafcd72",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-44-70.lod1": {
+      "updatedAt": "2026-12-09T01:24:18.312Z",
+      "version": "14093c3a1828f96d",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-44-70.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.944Z",
+      "version": "b3afcfde8c39a06d",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-61-73": {
+      "updatedAt": "2026-12-09T01:18:25.842Z",
+      "version": "2d5e35c03428460e",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-61-73.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.195Z",
+      "version": "6fdcb607ea0fada1",
+      "dateSource": "asset-update"
+    },
+    "fokke-simonszstraat-61-73.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.391Z",
+      "version": "f360ef4cc5f3c013",
+      "dateSource": "asset-update"
+    },
     "forum-office": {
       "updatedAt": "2026-11-07T01:35:18.484Z",
       "version": "18aa1e44fd636fda",
@@ -3799,6 +3914,11 @@
     "frederiksplein-33-achtergracht-3-19.lod2": {
       "updatedAt": "2026-12-09T00:25:02.807Z",
       "version": "7f4246d0cc9cf86c",
+      "dateSource": "asset-update"
+    },
+    "frederiksplein-34-54-weteringschans-269-275": {
+      "updatedAt": "2026-12-09T01:54:09.670Z",
+      "version": "f25d193083f47edb",
       "dateSource": "asset-update"
     },
     "gandhi-churchill-laan": {
@@ -8032,13 +8152,43 @@
       "dateSource": "asset-update"
     },
     "lijnbaansgracht-296-302a-weteringstraat-36-48.lod1": {
-      "updatedAt": "2026-12-09T01:07:30.916Z",
-      "version": "4ecf6a383e6b5b4e",
+      "updatedAt": "2026-12-09T01:23:25.039Z",
+      "version": "47adf6649a07cbfc",
       "dateSource": "asset-update"
     },
     "lijnbaansgracht-296-302a-weteringstraat-36-48.lod2": {
-      "updatedAt": "2026-12-09T01:07:32.193Z",
-      "version": "ef84f3aae1fdc239",
+      "updatedAt": "2026-12-09T01:23:25.040Z",
+      "version": "373c3317a763c767",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-319-326": {
+      "updatedAt": "2026-12-09T01:18:25.929Z",
+      "version": "46995e163131bbeb",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-319-326.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.261Z",
+      "version": "b6e4cd1ae6d51382",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-319-326.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.665Z",
+      "version": "acda631d3c332ae6",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-365-385": {
+      "updatedAt": "2026-12-09T01:18:26.097Z",
+      "version": "2a23c0f0bb56c4db",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-365-385.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.380Z",
+      "version": "2bf61ed6892f83de",
+      "dateSource": "asset-update"
+    },
+    "lijnbaansgracht-365-385.lod2": {
+      "updatedAt": "2026-12-09T01:18:31.201Z",
+      "version": "27d19d59b1195129",
       "dateSource": "asset-update"
     },
     "lippits-hilligaert": {
@@ -8981,6 +9131,11 @@
       "version": "87b7e1d09bafed7f",
       "dateSource": "asset-update"
     },
+    "nicolaas-witsenkade-30-38": {
+      "updatedAt": "2026-12-09T01:49:25.905Z",
+      "version": "ae31897f0315ebc2",
+      "dateSource": "asset-update"
+    },
     "nieuw-dakota": {
       "updatedAt": "2026-10-20T10:14:54.068Z",
       "version": "c080935a9df679fd",
@@ -9116,6 +9271,51 @@
       "version": "6803b2379fc58b07",
       "dateSource": "asset-update"
     },
+    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60": {
+      "updatedAt": "2026-12-09T01:13:50.230Z",
+      "version": "72ec52e7b543f042",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60.lod1": {
+      "updatedAt": "2026-12-09T01:13:51.959Z",
+      "version": "59f13d35826a5783",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60.lod2": {
+      "updatedAt": "2026-12-09T01:13:32.659Z",
+      "version": "df3425a27fbeeb46",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-12-50": {
+      "updatedAt": "2026-12-09T01:18:25.572Z",
+      "version": "03f4fd29025dcea3",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-12-50.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.065Z",
+      "version": "ccbc4ee05861e608",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-12-50.lod2": {
+      "updatedAt": "2026-12-09T01:18:29.784Z",
+      "version": "71d28b1a18f9890a",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-72-92": {
+      "updatedAt": "2026-12-09T01:18:25.699Z",
+      "version": "d050c3acc0ef7184",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-72-92.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.131Z",
+      "version": "a37401babd3e1783",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-72-92.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.070Z",
+      "version": "826d2a80fd6c561b",
+      "dateSource": "asset-update"
+    },
     "nieuwe-looiersstraat-9-35-noorderstraat-44-46": {
       "updatedAt": "2026-12-09T01:07:27.810Z",
       "version": "064cbcf9ff06e4d4",
@@ -9129,6 +9329,21 @@
     "nieuwe-looiersstraat-9-35-noorderstraat-44-46.lod2": {
       "updatedAt": "2026-12-09T01:07:32.744Z",
       "version": "be3a7b25300f7abb",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-94-118": {
+      "updatedAt": "2026-12-09T01:18:25.749Z",
+      "version": "9e000222809b960c",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-94-118.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.163Z",
+      "version": "d3859f1f2293532e",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-looiersstraat-94-118.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.185Z",
+      "version": "10e7aba9c6f32f73",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-2-22": {
@@ -9341,6 +9556,21 @@
       "version": "a8f99b27950e6c10",
       "dateSource": "asset-update"
     },
+    "noorderdwarsstraat-1-11-noorderstraat-61-69": {
+      "updatedAt": "2026-12-09T01:02:53.820Z",
+      "version": "13e50dc09215b6cf",
+      "dateSource": "asset-update"
+    },
+    "noorderdwarsstraat-1-11-noorderstraat-61-69.lod1": {
+      "updatedAt": "2026-12-09T01:02:55.694Z",
+      "version": "ea69972d4605bde8",
+      "dateSource": "asset-update"
+    },
+    "noorderdwarsstraat-1-11-noorderstraat-61-69.lod2": {
+      "updatedAt": "2026-12-09T01:02:56.449Z",
+      "version": "37bf721f3ce96695",
+      "dateSource": "asset-update"
+    },
     "noorderkerk": {
       "updatedAt": "2026-12-02T02:03:19.136Z",
       "version": "28a558c78571b4ec",
@@ -9371,19 +9601,79 @@
       "version": "8b66d6ee3fc7e6b1",
       "dateSource": "asset-update"
     },
+    "noorderstraat-11-27": {
+      "updatedAt": "2026-12-09T00:58:58.341Z",
+      "version": "4924b72b35a57a15",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-11-27.lod1": {
+      "updatedAt": "2026-12-09T01:23:25.983Z",
+      "version": "533a727177fe8f86",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-11-27.lod2": {
+      "updatedAt": "2026-12-09T01:23:25.984Z",
+      "version": "7d23606218e89770",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-31-55-noorderdwarsstraat-14-20": {
+      "updatedAt": "2026-12-09T00:59:14.174Z",
+      "version": "f2a846f72b3ac0da",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-31-55-noorderdwarsstraat-14-20.lod1": {
+      "updatedAt": "2026-12-09T00:59:16.403Z",
+      "version": "88c994da5732429f",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-31-55-noorderdwarsstraat-14-20.lod2": {
+      "updatedAt": "2026-12-09T00:59:16.641Z",
+      "version": "6c12822ba6ba7422",
+      "dateSource": "asset-update"
+    },
     "noorderstraat-6-42": {
       "updatedAt": "2026-12-09T01:08:05.686Z",
       "version": "c2d8cdcab2762241",
       "dateSource": "asset-update"
     },
     "noorderstraat-6-42.lod1": {
-      "updatedAt": "2026-12-09T01:07:31.096Z",
-      "version": "37d77fafc4ab2997",
+      "updatedAt": "2026-12-09T01:23:25.044Z",
+      "version": "fff3901746fab41e",
       "dateSource": "asset-update"
     },
     "noorderstraat-6-42.lod2": {
-      "updatedAt": "2026-12-09T01:07:33.407Z",
-      "version": "23cbcc397f770e7d",
+      "updatedAt": "2026-12-09T01:23:25.044Z",
+      "version": "83d1997b31ab1c9f",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-62-92": {
+      "updatedAt": "2026-12-09T01:08:18.580Z",
+      "version": "a57f5a1d2211128b",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-62-92.lod1": {
+      "updatedAt": "2026-12-09T01:11:56.782Z",
+      "version": "0da3058493b125f3",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-62-92.lod2": {
+      "updatedAt": "2026-12-09T01:11:57.710Z",
+      "version": "79522a2edbbefc16",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-71-115": {
+      "updatedAt": "2026-12-09T01:10:23.069Z",
+      "version": "9765e6923bccc459",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-71-115.lod1": {
+      "updatedAt": "2026-12-09T01:11:56.706Z",
+      "version": "4e3e4e1c3b240671",
+      "dateSource": "asset-update"
+    },
+    "noorderstraat-71-115.lod2": {
+      "updatedAt": "2026-12-09T01:11:57.143Z",
+      "version": "c475762e9b36d106",
       "dateSource": "asset-update"
     },
     "noorlander-bellamystraat": {
@@ -10211,6 +10501,11 @@
       "version": "192e9b1133f7b98a",
       "dateSource": "asset-update"
     },
+    "pieter-pauwstraat-6-22": {
+      "updatedAt": "2026-12-09T01:46:20.980Z",
+      "version": "6f9c3149e40d061f",
+      "dateSource": "asset-update"
+    },
     "plein-theater": {
       "updatedAt": "2026-10-20T10:13:02.610Z",
       "version": "c5cf7238f441c3f4",
@@ -10511,6 +10806,81 @@
       "version": "20790e3a41cc20cf",
       "dateSource": "asset-update"
     },
+    "prinsengracht-572-590": {
+      "updatedAt": "2026-12-09T01:13:26.891Z",
+      "version": "6ef9abfc44fc5a8d",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-590.lod1": {
+      "updatedAt": "2026-12-09T01:13:50.113Z",
+      "version": "60fa0e34ec282dad",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-590.lod2": {
+      "updatedAt": "2026-12-09T01:13:50.310Z",
+      "version": "1e41ed5bd674e038",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-592-598-weteringstraat-2-12": {
+      "updatedAt": "2026-12-09T01:11:38.926Z",
+      "version": "87eca33c813f8004",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-592-598-weteringstraat-2-12.lod1": {
+      "updatedAt": "2026-12-09T01:12:10.528Z",
+      "version": "60fc6b5168775670",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-592-598-weteringstraat-2-12.lod2": {
+      "updatedAt": "2026-12-09T01:12:10.853Z",
+      "version": "6d1501bd01784fa2",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-600-622-weteringstraat-1-17": {
+      "updatedAt": "2026-12-09T01:16:18.138Z",
+      "version": "31fe69c5f14c4843",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-600-622-weteringstraat-1-17.lod1": {
+      "updatedAt": "2026-12-09T01:23:52.251Z",
+      "version": "61ce727c0a2d5229",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-600-622-weteringstraat-1-17.lod2": {
+      "updatedAt": "2026-12-09T01:23:52.252Z",
+      "version": "db4885fc81dc9be1",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-624-644": {
+      "updatedAt": "2026-12-09T01:16:18.224Z",
+      "version": "3b0ace1f85b82540",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-624-644.lod1": {
+      "updatedAt": "2026-12-09T01:23:52.252Z",
+      "version": "1418624e77fac85e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-624-644.lod2": {
+      "updatedAt": "2026-12-09T01:23:52.253Z",
+      "version": "d639183c3b9f4bf8",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-652-674": {
+      "updatedAt": "2026-12-09T00:58:58.163Z",
+      "version": "ab4572328127a588",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-652-674.lod1": {
+      "updatedAt": "2026-12-09T01:23:25.991Z",
+      "version": "151cc8ecfea22568",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-652-674.lod2": {
+      "updatedAt": "2026-12-09T01:23:25.991Z",
+      "version": "83965bd63223ba33",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-673-699": {
       "updatedAt": "2026-12-08T22:49:10.287Z",
       "version": "b570e9b4393a9aa1",
@@ -10524,6 +10894,36 @@
     "prinsengracht-673-699.lod2": {
       "updatedAt": "2026-12-08T22:49:43.686Z",
       "version": "2544cd1edae3bb35",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-676-696-noorderdwarsstraat-4-12": {
+      "updatedAt": "2026-12-09T00:58:58.300Z",
+      "version": "7be3fa55082addef",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-676-696-noorderdwarsstraat-4-12.lod1": {
+      "updatedAt": "2026-12-09T01:23:25.992Z",
+      "version": "f048cc68d2efdfe5",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-676-696-noorderdwarsstraat-4-12.lod2": {
+      "updatedAt": "2026-12-09T01:23:25.993Z",
+      "version": "f0d36c14913d63f6",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-698-712": {
+      "updatedAt": "2026-12-09T01:05:30.222Z",
+      "version": "060cb76c1704fb49",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-698-712.lod1": {
+      "updatedAt": "2026-12-09T01:05:31.890Z",
+      "version": "e1630a2129b83593",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-698-712.lod2": {
+      "updatedAt": "2026-12-09T01:05:32.046Z",
+      "version": "f145de7268e4e41a",
       "dateSource": "asset-update"
     },
     "prinsengracht-701-707-leidsestraat-64-80": {
@@ -10556,6 +10956,21 @@
       "version": "f4ffe19682181297",
       "dateSource": "asset-update"
     },
+    "prinsengracht-714-728": {
+      "updatedAt": "2026-12-09T01:02:53.747Z",
+      "version": "1beda558b6fcda8b",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-714-728.lod1": {
+      "updatedAt": "2026-12-09T01:02:55.615Z",
+      "version": "dbeb4ff3c1987f3a",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-714-728.lod2": {
+      "updatedAt": "2026-12-09T01:02:55.990Z",
+      "version": "c8f6891fd7d52f1f",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-731-757": {
       "updatedAt": "2026-12-08T22:13:40.376Z",
       "version": "59873be5da0c0c39",
@@ -10569,6 +10984,21 @@
     "prinsengracht-731-757.lod2": {
       "updatedAt": "2026-12-08T22:13:42.931Z",
       "version": "28529b59c29bb061",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-738-748-reguliersgracht-94-102": {
+      "updatedAt": "2026-12-09T01:02:29.746Z",
+      "version": "7831621889218cb6",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-738-748-reguliersgracht-94-102.lod1": {
+      "updatedAt": "2026-12-09T01:02:55.655Z",
+      "version": "d44d5d83348368c2",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-738-748-reguliersgracht-94-102.lod2": {
+      "updatedAt": "2026-12-09T01:02:56.124Z",
+      "version": "f87ffa7628ffcb7e",
       "dateSource": "asset-update"
     },
     "prinsengracht-758-772-utrechtsedwarsstraat-13-23": {
@@ -11141,14 +11571,49 @@
       "version": "3f8cd20034c09e05",
       "dateSource": "asset-update"
     },
+    "reguliersgracht-107-115-weteringschans-261-267": {
+      "updatedAt": "2026-12-09T01:54:09.782Z",
+      "version": "27e566bd48425890",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75": {
+      "updatedAt": "2026-12-09T01:08:18.626Z",
+      "version": "c227f6d5f24d6ad4",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75.lod1": {
+      "updatedAt": "2026-12-09T01:11:56.814Z",
+      "version": "1eeeda8de6238736",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75.lod2": {
+      "updatedAt": "2026-12-09T01:11:57.828Z",
+      "version": "a104bcf4d859f868",
+      "dateSource": "asset-update"
+    },
     "reguliersgracht-126-130-nieuwe-looiersstraat-156": {
       "updatedAt": "2026-12-09T01:08:05.714Z",
       "version": "21c6a7818bbeea90",
       "dateSource": "asset-update"
     },
     "reguliersgracht-126-130-nieuwe-looiersstraat-156.lod2": {
-      "updatedAt": "2026-12-09T01:07:33.685Z",
-      "version": "53e3dd9f7128302c",
+      "updatedAt": "2026-12-09T01:23:25.045Z",
+      "version": "ec9b2d95bb871f5d",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-134-136-lijnbaansgracht-386-394": {
+      "updatedAt": "2026-12-09T01:18:26.123Z",
+      "version": "c0c8e386de3b90c1",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-134-136-lijnbaansgracht-386-394.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.422Z",
+      "version": "6ab7d1649fe90fe1",
+      "dateSource": "asset-update"
+    },
+    "reguliersgracht-134-136-lijnbaansgracht-386-394.lod2": {
+      "updatedAt": "2026-12-09T01:18:31.311Z",
+      "version": "bef1dfb445a53c72",
       "dateSource": "asset-update"
     },
     "reguliersgracht-15-29": {
@@ -12256,19 +12721,49 @@
       "version": "1aaeda66de2e8497",
       "dateSource": "asset-update"
     },
+    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9": {
+      "updatedAt": "2026-12-09T00:54:06.454Z",
+      "version": "b95a19078f131ad4",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9.lod1": {
+      "updatedAt": "2026-12-09T00:54:11.224Z",
+      "version": "fe205e4e6b8aa18e",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9.lod2": {
+      "updatedAt": "2026-12-09T00:52:16.625Z",
+      "version": "f4059d2a86275db8",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16": {
+      "updatedAt": "2026-12-09T01:14:13.370Z",
+      "version": "78cca227daff64f3",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16.lod1": {
+      "updatedAt": "2026-12-09T01:14:15.044Z",
+      "version": "6a8f03538bd6aedd",
+      "dateSource": "asset-update"
+    },
+    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16.lod2": {
+      "updatedAt": "2026-12-09T01:14:15.257Z",
+      "version": "a85e4bf6591da7ed",
+      "dateSource": "asset-update"
+    },
     "spiegelgracht-31-lijnbaansgracht-287-295": {
       "updatedAt": "2026-12-09T01:08:05.316Z",
       "version": "ad32b1f17fef6c15",
       "dateSource": "asset-update"
     },
     "spiegelgracht-31-lijnbaansgracht-287-295.lod1": {
-      "updatedAt": "2026-12-09T01:07:30.844Z",
-      "version": "b1a540189ae4881c",
+      "updatedAt": "2026-12-09T01:23:25.066Z",
+      "version": "798b0740027098ac",
       "dateSource": "asset-update"
     },
     "spiegelgracht-31-lijnbaansgracht-287-295.lod2": {
-      "updatedAt": "2026-12-09T01:07:31.944Z",
-      "version": "3cffc6e16e2cb6c0",
+      "updatedAt": "2026-12-09T01:23:25.067Z",
+      "version": "9b20d1df789c8c32",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
@@ -13281,6 +13776,36 @@
       "version": "3a7aa9c3920ad25a",
       "dateSource": "asset-update"
     },
+    "tweede-weteringdwarsstraat-41-63a": {
+      "updatedAt": "2026-12-09T01:07:50.975Z",
+      "version": "4cdd87ae37b0c5c8",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-41-63a.lod1": {
+      "updatedAt": "2026-12-09T01:07:52.649Z",
+      "version": "7d76ceeae7d59e82",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-41-63a.lod2": {
+      "updatedAt": "2026-12-09T01:07:52.982Z",
+      "version": "a2e99ab2fdbb82c3",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-65-75": {
+      "updatedAt": "2026-12-09T01:06:00.501Z",
+      "version": "b431d77e234c3240",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-65-75.lod1": {
+      "updatedAt": "2026-12-09T01:06:02.333Z",
+      "version": "7a335db55b3abcb3",
+      "dateSource": "asset-update"
+    },
+    "tweede-weteringdwarsstraat-65-75.lod2": {
+      "updatedAt": "2026-12-09T01:06:02.623Z",
+      "version": "bbc42ac93f469ec4",
+      "dateSource": "asset-update"
+    },
     "uilenburger-synagoge": {
       "updatedAt": "2026-10-30T18:19:39.050Z",
       "version": "6b3bb1b5c5dbafbb",
@@ -13806,19 +14331,49 @@
       "version": "e196c11cf6ef3299",
       "dateSource": "asset-update"
     },
+    "vijzelgracht-1-19-prinsengracht-646-650": {
+      "updatedAt": "2026-12-09T00:55:13.438Z",
+      "version": "cef3027d85202807",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-1-19-prinsengracht-646-650.lod1": {
+      "updatedAt": "2026-12-09T00:55:16.009Z",
+      "version": "a08398fdf1e3b976",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-1-19-prinsengracht-646-650.lod2": {
+      "updatedAt": "2026-12-09T00:55:16.235Z",
+      "version": "b00c23b732dc8372",
+      "dateSource": "asset-update"
+    },
     "vijzelgracht-14-16-weteringdwarsstraat": {
       "updatedAt": "2026-12-09T01:08:05.257Z",
       "version": "7562553ccb6bcb6f",
       "dateSource": "asset-update"
     },
     "vijzelgracht-14-16-weteringdwarsstraat.lod1": {
-      "updatedAt": "2026-12-09T01:07:30.809Z",
-      "version": "25755784e47d9455",
+      "updatedAt": "2026-12-09T01:23:25.071Z",
+      "version": "42d8b3eedecc3347",
       "dateSource": "asset-update"
     },
     "vijzelgracht-14-16-weteringdwarsstraat.lod2": {
-      "updatedAt": "2026-12-09T01:07:31.780Z",
-      "version": "7e9287a3648e2f12",
+      "updatedAt": "2026-12-09T01:23:25.072Z",
+      "version": "54f88f29b8811ab3",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-2-eerste-weteringdwarsstraat-55-107": {
+      "updatedAt": "2026-12-09T01:16:35.256Z",
+      "version": "9b066421190da024",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-2-eerste-weteringdwarsstraat-55-107.lod1": {
+      "updatedAt": "2026-12-09T01:23:52.271Z",
+      "version": "52cf5c5f7f91fcf3",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-2-eerste-weteringdwarsstraat-55-107.lod2": {
+      "updatedAt": "2026-12-09T01:23:52.272Z",
+      "version": "7038d601fa7bd5fb",
       "dateSource": "asset-update"
     },
     "vijzelgracht-20-26-derde-weteringdwarsstraat-38-44": {
@@ -13827,13 +14382,13 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-20-26-derde-weteringdwarsstraat-38-44.lod1": {
-      "updatedAt": "2026-12-09T01:07:31.063Z",
-      "version": "b07cf9a596e45144",
+      "updatedAt": "2026-12-09T01:23:25.073Z",
+      "version": "1692d6ae696b2507",
       "dateSource": "asset-update"
     },
     "vijzelgracht-20-26-derde-weteringdwarsstraat-38-44.lod2": {
-      "updatedAt": "2026-12-09T01:07:33.009Z",
-      "version": "a50d1fd292859ee4",
+      "updatedAt": "2026-12-09T01:23:25.073Z",
+      "version": "31048860879a54e6",
       "dateSource": "asset-update"
     },
     "vijzelgracht-21-35-nieuwe-looiersstraat-1-5": {
@@ -13842,13 +14397,43 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-21-35-nieuwe-looiersstraat-1-5.lod1": {
-      "updatedAt": "2026-12-09T01:07:30.948Z",
-      "version": "14373678bf459395",
+      "updatedAt": "2026-12-09T01:23:25.074Z",
+      "version": "c63c3eb7e0d969c5",
       "dateSource": "asset-update"
     },
     "vijzelgracht-21-35-nieuwe-looiersstraat-1-5.lod2": {
-      "updatedAt": "2026-12-09T01:07:32.386Z",
-      "version": "53af133876558d7f",
+      "updatedAt": "2026-12-09T01:23:25.075Z",
+      "version": "8bf2f2729163f47b",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49": {
+      "updatedAt": "2026-12-09T01:18:25.497Z",
+      "version": "70cbb8730c7415fc",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49.lod1": {
+      "updatedAt": "2026-12-09T01:18:29.032Z",
+      "version": "298e06cbf0fc50d5",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49.lod2": {
+      "updatedAt": "2026-12-09T01:18:29.667Z",
+      "version": "c14804efdc471a9b",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63": {
+      "updatedAt": "2026-12-09T01:19:41.916Z",
+      "version": "246af03ddd75b78b",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63.lod1": {
+      "updatedAt": "2026-12-09T01:19:44.026Z",
+      "version": "b5deb643e927bffd",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63.lod2": {
+      "updatedAt": "2026-12-09T01:18:30.568Z",
+      "version": "3f4bc0c7715b4120",
       "dateSource": "asset-update"
     },
     "vijzelstraat-1-5": {
@@ -14646,6 +15231,11 @@
       "version": "9f17e38d9bcd4c47",
       "dateSource": "asset-update"
     },
+    "weteringschans-120-130-pieter-pauwstraat-2-4": {
+      "updatedAt": "2026-12-09T01:51:41.621Z",
+      "version": "12405b47e4c311b3",
+      "dateSource": "asset-update"
+    },
     "weteringschans-corner-office": {
       "updatedAt": "2026-11-06T23:36:15.505Z",
       "version": "f610c7dd12f32de1",
@@ -14661,19 +15251,49 @@
       "version": "8bea7b4f764175df",
       "dateSource": "asset-update"
     },
+    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22": {
+      "updatedAt": "2026-12-09T00:56:50.947Z",
+      "version": "0d66ab7aba976c19",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22.lod1": {
+      "updatedAt": "2026-12-09T00:56:53.632Z",
+      "version": "80518f16b96db4d8",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22.lod2": {
+      "updatedAt": "2026-12-09T00:56:53.899Z",
+      "version": "f3d2253337eb8ec4",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42": {
+      "updatedAt": "2026-12-09T00:58:53.581Z",
+      "version": "e194e94db0492af0",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42.lod1": {
+      "updatedAt": "2026-12-09T00:58:55.202Z",
+      "version": "a14962b1ce8dcde5",
+      "dateSource": "asset-update"
+    },
+    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42.lod2": {
+      "updatedAt": "2026-12-09T00:58:55.375Z",
+      "version": "51bebf6975ef8920",
+      "dateSource": "asset-update"
+    },
     "weteringstraat-29-37-tweede-weteringdwarsstraat-34-38": {
       "updatedAt": "2026-12-09T01:08:05.053Z",
       "version": "4b2c7ec2de5ed9de",
       "dateSource": "asset-update"
     },
     "weteringstraat-29-37-tweede-weteringdwarsstraat-34-38.lod1": {
-      "updatedAt": "2026-12-09T01:07:30.705Z",
-      "version": "17b326e7162213f4",
+      "updatedAt": "2026-12-09T01:23:25.076Z",
+      "version": "0b038773160aff4e",
       "dateSource": "asset-update"
     },
     "weteringstraat-29-37-tweede-weteringdwarsstraat-34-38.lod2": {
-      "updatedAt": "2026-12-09T01:07:31.229Z",
-      "version": "d6413caf2a6a9d8f",
+      "updatedAt": "2026-12-09T01:23:25.076Z",
+      "version": "52259f71bb42bad0",
       "dateSource": "asset-update"
     },
     "weteringstraat-39-45-lijnbaansgracht-304-305": {
@@ -15164,531 +15784,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60": {
-      "updatedAt": "2026-12-09T01:13:50.230Z",
-      "version": "72ec52e7b543f042",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60.lod1": {
-      "updatedAt": "2026-12-09T01:13:51.959Z",
-      "version": "59f13d35826a5783",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersdwarsstraat-1-17-nieuwe-looiersstraat-45-51-noorderstraat-54-60.lod2": {
-      "updatedAt": "2026-12-09T01:13:32.659Z",
-      "version": "df3425a27fbeeb46",
-      "dateSource": "asset-update"
-    },
-    "noorderdwarsstraat-1-11-noorderstraat-61-69": {
-      "updatedAt": "2026-12-09T01:02:53.820Z",
-      "version": "13e50dc09215b6cf",
-      "dateSource": "asset-update"
-    },
-    "noorderdwarsstraat-1-11-noorderstraat-61-69.lod1": {
-      "updatedAt": "2026-12-09T01:02:55.694Z",
-      "version": "ea69972d4605bde8",
-      "dateSource": "asset-update"
-    },
-    "noorderdwarsstraat-1-11-noorderstraat-61-69.lod2": {
-      "updatedAt": "2026-12-09T01:02:56.449Z",
-      "version": "37bf721f3ce96695",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-11-27": {
-      "updatedAt": "2026-12-09T00:58:58.341Z",
-      "version": "4924b72b35a57a15",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-31-55-noorderdwarsstraat-14-20": {
-      "updatedAt": "2026-12-09T00:59:14.174Z",
-      "version": "f2a846f72b3ac0da",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-31-55-noorderdwarsstraat-14-20.lod1": {
-      "updatedAt": "2026-12-09T00:59:16.403Z",
-      "version": "88c994da5732429f",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-31-55-noorderdwarsstraat-14-20.lod2": {
-      "updatedAt": "2026-12-09T00:59:16.641Z",
-      "version": "6c12822ba6ba7422",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-62-92": {
-      "updatedAt": "2026-12-09T01:08:18.580Z",
-      "version": "a57f5a1d2211128b",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-62-92.lod1": {
-      "updatedAt": "2026-12-09T01:11:56.782Z",
-      "version": "0da3058493b125f3",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-62-92.lod2": {
-      "updatedAt": "2026-12-09T01:11:57.710Z",
-      "version": "79522a2edbbefc16",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-71-115": {
-      "updatedAt": "2026-12-09T01:10:23.069Z",
-      "version": "9765e6923bccc459",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-71-115.lod1": {
-      "updatedAt": "2026-12-09T01:11:56.706Z",
-      "version": "4e3e4e1c3b240671",
-      "dateSource": "asset-update"
-    },
-    "noorderstraat-71-115.lod2": {
-      "updatedAt": "2026-12-09T01:11:57.143Z",
-      "version": "c475762e9b36d106",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-652-674": {
-      "updatedAt": "2026-12-09T00:58:58.163Z",
-      "version": "ab4572328127a588",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-676-696-noorderdwarsstraat-4-12": {
-      "updatedAt": "2026-12-09T00:58:58.300Z",
-      "version": "7be3fa55082addef",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-698-712": {
-      "updatedAt": "2026-12-09T01:05:30.222Z",
-      "version": "060cb76c1704fb49",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-698-712.lod1": {
-      "updatedAt": "2026-12-09T01:05:31.890Z",
-      "version": "e1630a2129b83593",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-698-712.lod2": {
-      "updatedAt": "2026-12-09T01:05:32.046Z",
-      "version": "f145de7268e4e41a",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-714-728": {
-      "updatedAt": "2026-12-09T01:02:53.747Z",
-      "version": "1beda558b6fcda8b",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-714-728.lod1": {
-      "updatedAt": "2026-12-09T01:02:55.615Z",
-      "version": "dbeb4ff3c1987f3a",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-714-728.lod2": {
-      "updatedAt": "2026-12-09T01:02:55.990Z",
-      "version": "c8f6891fd7d52f1f",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-738-748-reguliersgracht-94-102": {
-      "updatedAt": "2026-12-09T01:02:29.746Z",
-      "version": "7831621889218cb6",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-738-748-reguliersgracht-94-102.lod1": {
-      "updatedAt": "2026-12-09T01:02:55.655Z",
-      "version": "d44d5d83348368c2",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-738-748-reguliersgracht-94-102.lod2": {
-      "updatedAt": "2026-12-09T01:02:56.124Z",
-      "version": "f87ffa7628ffcb7e",
-      "dateSource": "asset-update"
-    },
-    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75": {
-      "updatedAt": "2026-12-09T01:08:18.626Z",
-      "version": "c227f6d5f24d6ad4",
-      "dateSource": "asset-update"
-    },
-    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75.lod1": {
-      "updatedAt": "2026-12-09T01:11:56.814Z",
-      "version": "1eeeda8de6238736",
-      "dateSource": "asset-update"
-    },
-    "reguliersgracht-110-124-nieuwe-looiersstraat-53-75.lod2": {
-      "updatedAt": "2026-12-09T01:11:57.828Z",
-      "version": "a104bcf4d859f868",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-1-19-prinsengracht-646-650": {
-      "updatedAt": "2026-12-09T00:55:13.438Z",
-      "version": "cef3027d85202807",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-1-19-prinsengracht-646-650.lod1": {
-      "updatedAt": "2026-12-09T00:55:16.009Z",
-      "version": "a08398fdf1e3b976",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-1-19-prinsengracht-646-650.lod2": {
-      "updatedAt": "2026-12-09T00:55:16.235Z",
-      "version": "b00c23b732dc8372",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-11-45": {
-      "updatedAt": "2026-12-09T01:06:58.166Z",
-      "version": "1655ac558a8c130c",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-11-45.lod1": {
-      "updatedAt": "2026-12-09T01:07:52.606Z",
-      "version": "1ec5c98ea88cde48",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-11-45.lod2": {
-      "updatedAt": "2026-12-09T01:06:02.766Z",
-      "version": "66e84ccd5762dbff",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-44-62": {
-      "updatedAt": "2026-12-09T00:56:51.112Z",
-      "version": "e78782abf7eaf51b",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-44-62.lod1": {
-      "updatedAt": "2026-12-09T00:56:53.728Z",
-      "version": "3ebd9f31f7295b9d",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-44-62.lod2": {
-      "updatedAt": "2026-12-09T00:56:54.267Z",
-      "version": "0bc0289e9859b31d",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10": {
-      "updatedAt": "2026-12-09T01:06:00.476Z",
-      "version": "ca8b495b6fb03fa5",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10.lod1": {
-      "updatedAt": "2026-12-09T01:06:02.457Z",
-      "version": "6ef0a6da6e44b2c2",
-      "dateSource": "asset-update"
-    },
-    "eerste-weteringdwarsstraat-64-70-vijzelgracht-4-10.lod2": {
-      "updatedAt": "2026-12-09T01:06:03.052Z",
-      "version": "7c3b057af7b886ba",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-572-590": {
-      "updatedAt": "2026-12-09T01:13:26.891Z",
-      "version": "6ef9abfc44fc5a8d",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-572-590.lod1": {
-      "updatedAt": "2026-12-09T01:13:50.113Z",
-      "version": "60fa0e34ec282dad",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-572-590.lod2": {
-      "updatedAt": "2026-12-09T01:13:50.310Z",
-      "version": "1e41ed5bd674e038",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-592-598-weteringstraat-2-12": {
-      "updatedAt": "2026-12-09T01:11:38.926Z",
-      "version": "87eca33c813f8004",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-592-598-weteringstraat-2-12.lod1": {
-      "updatedAt": "2026-12-09T01:12:10.528Z",
-      "version": "60fc6b5168775670",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-592-598-weteringstraat-2-12.lod2": {
-      "updatedAt": "2026-12-09T01:12:10.853Z",
-      "version": "6d1501bd01784fa2",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-600-622-weteringstraat-1-17": {
-      "updatedAt": "2026-12-09T01:16:18.138Z",
-      "version": "31fe69c5f14c4843",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-624-644": {
-      "updatedAt": "2026-12-09T01:16:18.224Z",
-      "version": "3b0ace1f85b82540",
-      "dateSource": "asset-update"
-    },
-    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9": {
-      "updatedAt": "2026-12-09T00:54:06.454Z",
-      "version": "b95a19078f131ad4",
-      "dateSource": "asset-update"
-    },
-    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9.lod1": {
-      "updatedAt": "2026-12-09T00:54:11.224Z",
-      "version": "fe205e4e6b8aa18e",
-      "dateSource": "asset-update"
-    },
-    "spiegelgracht-1-15-eerste-weteringdwarsstraat-1-9.lod2": {
-      "updatedAt": "2026-12-09T00:52:16.625Z",
-      "version": "f4059d2a86275db8",
-      "dateSource": "asset-update"
-    },
-    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16": {
-      "updatedAt": "2026-12-09T01:14:13.370Z",
-      "version": "78cca227daff64f3",
-      "dateSource": "asset-update"
-    },
-    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16.lod1": {
-      "updatedAt": "2026-12-09T01:14:15.044Z",
-      "version": "6a8f03538bd6aedd",
-      "dateSource": "asset-update"
-    },
-    "spiegelgracht-19-25-eerste-weteringdwarsstraat-2-16.lod2": {
-      "updatedAt": "2026-12-09T01:14:15.257Z",
-      "version": "a85e4bf6591da7ed",
-      "dateSource": "asset-update"
-    },
-    "tweede-weteringdwarsstraat-41-63a": {
-      "updatedAt": "2026-12-09T01:07:50.975Z",
-      "version": "4cdd87ae37b0c5c8",
-      "dateSource": "asset-update"
-    },
-    "tweede-weteringdwarsstraat-41-63a.lod1": {
-      "updatedAt": "2026-12-09T01:07:52.649Z",
-      "version": "7d76ceeae7d59e82",
-      "dateSource": "asset-update"
-    },
-    "tweede-weteringdwarsstraat-41-63a.lod2": {
-      "updatedAt": "2026-12-09T01:07:52.982Z",
-      "version": "a2e99ab2fdbb82c3",
-      "dateSource": "asset-update"
-    },
-    "tweede-weteringdwarsstraat-65-75": {
-      "updatedAt": "2026-12-09T01:06:00.501Z",
-      "version": "b431d77e234c3240",
-      "dateSource": "asset-update"
-    },
-    "tweede-weteringdwarsstraat-65-75.lod1": {
-      "updatedAt": "2026-12-09T01:06:02.333Z",
-      "version": "7a335db55b3abcb3",
-      "dateSource": "asset-update"
-    },
-    "tweede-weteringdwarsstraat-65-75.lod2": {
-      "updatedAt": "2026-12-09T01:06:02.623Z",
-      "version": "bbc42ac93f469ec4",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-2-eerste-weteringdwarsstraat-55-107": {
-      "updatedAt": "2026-12-09T01:16:35.256Z",
-      "version": "9b066421190da024",
-      "dateSource": "asset-update"
-    },
-    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22": {
-      "updatedAt": "2026-12-09T00:56:50.947Z",
-      "version": "0d66ab7aba976c19",
-      "dateSource": "asset-update"
-    },
-    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22.lod1": {
-      "updatedAt": "2026-12-09T00:56:53.632Z",
-      "version": "80518f16b96db4d8",
-      "dateSource": "asset-update"
-    },
-    "weteringstraat-16-26-eerste-weteringdwarsstraat-20-22.lod2": {
-      "updatedAt": "2026-12-09T00:56:53.899Z",
-      "version": "f3d2253337eb8ec4",
-      "dateSource": "asset-update"
-    },
-    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42": {
-      "updatedAt": "2026-12-09T00:58:53.581Z",
-      "version": "e194e94db0492af0",
-      "dateSource": "asset-update"
-    },
-    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42.lod1": {
-      "updatedAt": "2026-12-09T00:58:55.202Z",
-      "version": "a14962b1ce8dcde5",
-      "dateSource": "asset-update"
-    },
-    "weteringstraat-19-27-eerste-weteringdwarsstraat-30-42.lod2": {
-      "updatedAt": "2026-12-09T00:58:55.375Z",
-      "version": "51bebf6975ef8920",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-17-29": {
-      "updatedAt": "2026-12-09T01:18:25.629Z",
-      "version": "c5364aa8eff6aa7a",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-17-29.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.099Z",
-      "version": "c5ff8a9ad14cd9ca",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-17-29.lod2": {
-      "updatedAt": "2026-12-09T01:18:29.884Z",
-      "version": "94d3943057ce63ad",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-26-42": {
-      "updatedAt": "2026-12-09T01:18:25.982Z",
-      "version": "17a2e6cc52333950",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-26-42.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.293Z",
-      "version": "088f5417e737caec",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-26-42.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.754Z",
-      "version": "be44b058f1c967b6",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-44-70": {
-      "updatedAt": "2026-12-09T01:21:05.406Z",
-      "version": "4d6a04eb2bafcd72",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-44-70.lod1": {
-      "updatedAt": "2026-12-09T01:19:44.064Z",
-      "version": "6995e47f99be026c",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-44-70.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.944Z",
-      "version": "b3afcfde8c39a06d",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-61-73": {
-      "updatedAt": "2026-12-09T01:18:25.842Z",
-      "version": "2d5e35c03428460e",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-61-73.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.195Z",
-      "version": "6fdcb607ea0fada1",
-      "dateSource": "asset-update"
-    },
-    "fokke-simonszstraat-61-73.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.391Z",
-      "version": "f360ef4cc5f3c013",
-      "dateSource": "asset-update"
-    },
-    "lijnbaansgracht-319-326": {
-      "updatedAt": "2026-12-09T01:18:25.929Z",
-      "version": "46995e163131bbeb",
-      "dateSource": "asset-update"
-    },
-    "lijnbaansgracht-319-326.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.261Z",
-      "version": "b6e4cd1ae6d51382",
-      "dateSource": "asset-update"
-    },
-    "lijnbaansgracht-319-326.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.665Z",
-      "version": "acda631d3c332ae6",
-      "dateSource": "asset-update"
-    },
-    "lijnbaansgracht-365-385": {
-      "updatedAt": "2026-12-09T01:18:26.097Z",
-      "version": "2a23c0f0bb56c4db",
-      "dateSource": "asset-update"
-    },
-    "lijnbaansgracht-365-385.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.380Z",
-      "version": "2bf61ed6892f83de",
-      "dateSource": "asset-update"
-    },
-    "lijnbaansgracht-365-385.lod2": {
-      "updatedAt": "2026-12-09T01:18:31.201Z",
-      "version": "27d19d59b1195129",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-12-50": {
-      "updatedAt": "2026-12-09T01:18:25.572Z",
-      "version": "03f4fd29025dcea3",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-12-50.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.065Z",
-      "version": "ccbc4ee05861e608",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-12-50.lod2": {
-      "updatedAt": "2026-12-09T01:18:29.784Z",
-      "version": "71d28b1a18f9890a",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-72-92": {
-      "updatedAt": "2026-12-09T01:18:25.699Z",
-      "version": "d050c3acc0ef7184",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-72-92.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.131Z",
-      "version": "a37401babd3e1783",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-72-92.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.070Z",
-      "version": "826d2a80fd6c561b",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-94-118": {
-      "updatedAt": "2026-12-09T01:18:25.749Z",
-      "version": "9e000222809b960c",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-94-118.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.163Z",
-      "version": "d3859f1f2293532e",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-looiersstraat-94-118.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.185Z",
-      "version": "10e7aba9c6f32f73",
-      "dateSource": "asset-update"
-    },
-    "reguliersgracht-134-136-lijnbaansgracht-386-394": {
-      "updatedAt": "2026-12-09T01:18:26.123Z",
-      "version": "c0c8e386de3b90c1",
-      "dateSource": "asset-update"
-    },
-    "reguliersgracht-134-136-lijnbaansgracht-386-394.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.422Z",
-      "version": "6ab7d1649fe90fe1",
-      "dateSource": "asset-update"
-    },
-    "reguliersgracht-134-136-lijnbaansgracht-386-394.lod2": {
-      "updatedAt": "2026-12-09T01:18:31.311Z",
-      "version": "bef1dfb445a53c72",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-37-49": {
-      "updatedAt": "2026-12-09T01:18:25.497Z",
-      "version": "70cbb8730c7415fc",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-37-49.lod1": {
-      "updatedAt": "2026-12-09T01:18:29.032Z",
-      "version": "298e06cbf0fc50d5",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-37-49.lod2": {
-      "updatedAt": "2026-12-09T01:18:29.667Z",
-      "version": "c14804efdc471a9b",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-51-63": {
-      "updatedAt": "2026-12-09T01:19:41.916Z",
-      "version": "246af03ddd75b78b",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-51-63.lod1": {
-      "updatedAt": "2026-12-09T01:19:44.026Z",
-      "version": "b5deb643e927bffd",
-      "dateSource": "asset-update"
-    },
-    "vijzelgracht-51-63.lod2": {
-      "updatedAt": "2026-12-09T01:18:30.568Z",
-      "version": "3f4bc0c7715b4120",
       "dateSource": "asset-update"
     }
   }

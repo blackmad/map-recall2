@@ -1,0 +1,130 @@
+{
+ "schemaVersion": 1,
+ "id": "falckstraat-10-14-huidekoperstraat-1-17",
+ "pand": "0363100012171725",
+ "brief": "scripts/landmarks/falckstraat-10-14-huidekoperstraat-1-17-brief.md",
+ "signature": [
+  "falck10_14_wiegand_rusticated_trio",
+  "huidekoper1_11_charcoal_brown_row",
+  "huidekoper13_17_contemporary_brick_infill"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 68,
+   "centre": [4.8975655, 52.359956],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00432",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "huidekoper1_11_charcoal_brown_row",
+     "kind": "relief",
+     "where": "Huidekoperstraat 1-11 (s 19.5..53.1 along w01-255)",
+     "approxSizeM": [33.6, 13.7],
+     "plan": "modelled",
+     "how": "19th-century charcoal-painted and brown-brick row with white-framed shop/carriage surrounds, sash bays, white eaves cornices and hoist beams",
+     "seenIn": "recording_2025-07-14_07-34-51_00432"
+    },
+    {
+     "id": "huidekoper13_17_contemporary_brick_infill",
+     "kind": "window-shape",
+     "where": "Huidekoperstraat 13-17 (s 53.1..78.1 along w01-255)",
+     "approxSizeM": [25.0, 15.3],
+     "plan": "modelled",
+     "how": "2014 warm red-brown brick infill townhouses with tall vertical full-height sash windows and recessed dark entry bays",
+     "seenIn": "recording_2025-07-14_07-34-51_00432"
+    }
+   ]
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 20,
+   "centre": [4.897631, 52.360208],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00235",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck14_east_side_return",
+     "kind": "other",
+     "where": "Falckstraat 14 east side return (w02-74)",
+     "approxSizeM": [7.5, 11.1],
+     "plan": "modelled",
+     "how": "white-stuccoed and brown-brick return wall with stone lintels and white cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00235"
+    }
+   ]
+  },
+  {"tag": "w03-76", "bearing": 76, "lengthM": 13.8, "centre": [4.8976735, 52.3597515], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w04-164",
+   "bearing": 164,
+   "lengthM": 13,
+   "centre": [4.897626, 52.3596265],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00420",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-342",
+   "bearing": 342,
+   "lengthM": 6.8,
+   "centre": [4.897423, 52.3602645],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00229",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "falck10_14_wiegand_rusticated_trio",
+     "kind": "relief",
+     "where": "Falckstraat 10-14 north front (w05-342 and w07-344, GM 213058 by C. Wiegand)",
+     "approxSizeM": [20.2, 11.3],
+     "plan": "modelled",
+     "how": "1896 trio with rusticated cream-stone ground floor, dark charcoal upper brickwork, pedimented central 1st-floor window surrounds and projecting white cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00229"
+    }
+   ]
+  },
+  {"tag": "w06-74", "bearing": 74, "lengthM": 6.6, "centre": [4.8975565, 52.3600825], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 6.4,
+   "centre": [4.897535, 52.360137],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00230",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {"tag": "w08-75", "bearing": 75, "lengthM": 6.3, "centre": [4.897636, 52.3599905], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {"tag": "w09-76", "bearing": 76, "lengthM": 6.3, "centre": [4.8976755, 52.3598975], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w10-165",
+   "bearing": 165,
+   "lengthM": 4.6,
+   "centre": [4.8975955, 52.3600335],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00426",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {"tag": "w11-76", "bearing": 76, "lengthM": 4.4, "centre": [4.897603, 52.359935], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

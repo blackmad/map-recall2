@@ -1,0 +1,201 @@
+{
+ "schemaVersion": 1,
+ "id": "nicolaas-witsenkade-30-38",
+ "pand": "0363100012178934",
+ "brief": "scripts/landmarks/nicolaas-witsenkade-30-38-brief.md",
+ "signature": [
+  "nwk33_36_baanders_erkers_and_gable",
+  "nwk38_villa_wing_oriel_and_terrace",
+  "nwk30_32_neo_renaissance_and_loggia"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 61.3,
+   "centre": [4.896767, 52.3582475],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01211",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nwk33_36_baanders_erkers_and_gable",
+     "kind": "relief",
+     "where": "Nicolaas Witsenkade 33-36 (s 27.2..53.1)",
+     "approxSizeM": [25.9, 19.9],
+     "plan": "modelled",
+     "how": "four Neo-Renaissance houses by H.H. Baanders in red brick with cream sandstone and dark-green glazed tile bands, recessed entry stoops, two-storey projecting white bay windows at #34-#35 and stepped gable crown at #33",
+     "seenIn": "recording_2025-07-14_07-34-51_01211"
+    },
+    {
+     "id": "nwk30_32_neo_renaissance_and_loggia",
+     "kind": "relief",
+     "where": "Nicolaas Witsenkade 30-32 (s 0.0..27.1)",
+     "approxSizeM": [27.1, 19.0],
+     "plan": "modelled",
+     "how": "#30 brown-brick corner palace with rusticated stone quoins, carved stone balcony over portal, French balconies and mansard dormers beside #32 buff-brick facade with stone balustrade balcony, recessed upper loggia and twin-arched turret",
+     "seenIn": "recording_2025-07-14_07-34-51_01211"
+    }
+   ]
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 24.9,
+   "centre": [4.8963351, 52.3583865],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00850",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nwk30_witsenstraat_west_front",
+     "kind": "balcony-ironwork",
+     "where": "Nicolaas Witsenstraat 21 west elevation of #30 (w02-276)",
+     "approxSizeM": [24.9, 19.0],
+     "plan": "modelled",
+     "how": "brown-brick side front with stone plinth, horizontal sandstone sill band, iron French balconies and bracketed cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00850"
+    }
+   ]
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 16.8,
+   "centre": [4.896632, 52.3583905],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00854",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-90",
+   "bearing": 90,
+   "lengthM": 13.6,
+   "centre": [4.8972305, 52.358291],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01140",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nwk38_villa_wing_oriel_and_terrace",
+     "kind": "relief",
+     "where": "Nicolaas Witsenkade 38 east wing facing Pieter Pauwstraat (w04-90)",
+     "approxSizeM": [13.6, 11.4],
+     "plan": "modelled",
+     "how": "RM 518436 buff-brick wing with twin arched basement windows, large projecting white wooden bay window with upper balustrade, green-and-gold fresco frieze band with arched clerestory windows and deep bracketed eaves",
+     "seenIn": "recording_2025-07-14_07-34-51_01140"
+    }
+   ]
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 10.2,
+   "centre": [4.896516, 52.3584425],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01210",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-91",
+   "bearing": 91,
+   "lengthM": 8.7,
+   "centre": [4.897231, 52.358408],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01142",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nwk38_terrace_garage_wing",
+     "kind": "balcony-ironwork",
+     "where": "Nicolaas Witsenkade 38 north terrace/garage wing (w06-91)",
+     "approxSizeM": [8.7, 4.2],
+     "plan": "modelled",
+     "how": "1-storey buff-brick garage wing with double white carriage doors and dark wrought-iron roof terrace railing",
+     "seenIn": "recording_2025-07-14_07-34-51_01142"
+    }
+   ]
+  },
+  {
+   "tag": "w07-277",
+   "bearing": 277,
+   "lengthM": 7.7,
+   "centre": [4.8971345, 52.3584175],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01210",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-5",
+   "bearing": 5,
+   "lengthM": 6.6,
+   "centre": [4.8969395, 52.3583935],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01146",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-6",
+   "bearing": 6,
+   "lengthM": 6.1,
+   "centre": [4.8970275, 52.3583455],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01146",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-6",
+   "bearing": 6,
+   "lengthM": 5.8,
+   "centre": [4.8968415, 52.3583555],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-276",
+   "bearing": 276,
+   "lengthM": 4.8,
+   "centre": [4.8968875, 52.3583745],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track11_Sphere_00016",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-95",
+   "bearing": 95,
+   "lengthM": 4.8,
+   "centre": [4.8968015, 52.3583795],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01205",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

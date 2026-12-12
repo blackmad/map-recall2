@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "id": "frederiksplein-34-54-weteringschans-269-275",
+ "pand": "0363100012171716",
+ "brief": "scripts/landmarks/frederiksplein-34-54-weteringschans-269-275-brief.md",
+ "signature": [
+  "fp42_52_limestone_office_curve",
+  "fp40_stucco_patrician_balcony_house",
+  "ws275_fp54_classical_shopfront_arcade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-166",
+   "bearing": 166,
+   "lengthM": 36.9,
+   "centre": [4.897997, 52.359573],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01445",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws275_fp54_classical_shopfront_arcade",
+     "kind": "canopy",
+     "where": "Weteringschans 275 / Frederiksplein 54 south frontage (w01-166, s 20.2..47.7)",
+     "approxSizeM": [27.5, 17.2],
+     "plan": "modelled",
+     "how": "1896 corner building by G.R. Soum with continuous cream-white classical wooden shopfront pilasters, fascias and blue awnings beneath brown-brick upper storeys",
+     "seenIn": "recording_2025-07-14_07-34-51_01445"
+    }
+   ]
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 36,
+   "centre": [4.8981335, 52.3598295],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00263",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fp42_52_limestone_office_curve",
+     "kind": "colonnade",
+     "where": "Frederiksplein 42-52 curved east elevation (w02-75, s 9.4..54.2)",
+     "approxSizeM": [44.8, 16.5],
+     "plan": "modelled",
+     "how": "five-storey cream limestone facade with grey stone plinth, recessed wide entrance stoop, regular vertical window bays and projecting roof cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00263"
+    }
+   ]
+  },
+  {
+   "tag": "w03-346",
+   "bearing": 346,
+   "lengthM": 20.9,
+   "centre": [4.897797, 52.360448],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00427",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 18.5,
+   "centre": [4.8979525, 52.360345],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00400",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fp34_38_brick_and_glazed_row",
+     "kind": "window-shape",
+     "where": "Frederiksplein 34-38 east front (w04-74, s 65.0..88.0)",
+     "approxSizeM": [23.0, 16.3],
+     "plan": "modelled",
+     "how": "brown-brick 1801 and 1871 townhouses with central attic gable at #34, ground-floor shop glazing and white eaves cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00400"
+    }
+   ]
+  },
+  {"tag": "w05-255", "bearing": 255, "lengthM": 16.6, "centre": [4.8979945, 52.359985], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {"tag": "w06-255", "bearing": 255, "lengthM": 15.1, "centre": [4.897925, 52.359829], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w07-165",
+   "bearing": 165,
+   "lengthM": 13.5,
+   "centre": [4.898143, 52.3595605],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00410",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-346",
+   "bearing": 346,
+   "lengthM": 13.5,
+   "centre": [4.898014, 52.360095],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00261",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-344",
+   "bearing": 344,
+   "lengthM": 12.8,
+   "centre": [4.897936, 52.360194],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00237",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-75",
+   "bearing": 75,
+   "lengthM": 10.6,
+   "centre": [4.898101, 52.360164],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00258",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fp40_stucco_patrician_balcony_house",
+     "kind": "relief",
+     "where": "Frederiksplein 40 (w10-75, GM 205011 by J.H. Schmitz, 1798)",
+     "approxSizeM": [10.6, 14.9],
+     "plan": "modelled",
+     "how": "cream-stuccoed patrician house over grey stone plinth with central carved stone balcony portal and triangular attic pediment",
+     "seenIn": "recording_2025-07-14_07-34-51_00258"
+    }
+   ]
+  },
+  {
+   "tag": "w11-255",
+   "bearing": 255,
+   "lengthM": 10,
+   "centre": [4.8979815, 52.3597105],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00423",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-256",
+   "bearing": 256,
+   "lengthM": 8.5,
+   "centre": [4.897719, 52.359582],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00421",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws269_west_corner_return",
+     "kind": "other",
+     "where": "Weteringschans 269 west return (w12-256)",
+     "approxSizeM": [8.5, 12.2],
+     "plan": "modelled",
+     "how": "brown-brick corner return with white string course and cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00421"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

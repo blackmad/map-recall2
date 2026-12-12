@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "huidekoperstraat-21-29-nicolaas-witsenkade-46-48",
+ "pand": "0363100012178346",
+ "brief": "scripts/landmarks/huidekoperstraat-21-29-nicolaas-witsenkade-46-48-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 35.3,
+   "centre": [
+    4.898024,
+    52.358661
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01062",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 35.3,
+   "centre": [
+    4.8981895,
+    52.358688
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-346",
+   "bearing": 346,
+   "lengthM": 11.7,
+   "centre": [
+    4.898039,
+    52.3588275
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01069",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-165",
+   "bearing": 165,
+   "lengthM": 11.6,
+   "centre": [
+    4.8981746,
+    52.3585215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01054",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "schemaVersion": 1,
+ "id": "westeinde-2-24",
+ "pand": "0363100012178335",
+ "brief": "scripts/landmarks/westeinde-2-24-brief.md",
+ "signature": [
+  "westeinde2_24_outshoorn_eclectic_row",
+  "w140a_haartheater_walnut_shopfront",
+  "westeinde10_14_projecting_erkers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-76",
+   "bearing": 76,
+   "lengthM": 40.7,
+   "centre": [4.898612, 52.358995],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01022",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "westeinde2_24_outshoorn_eclectic_row",
+     "kind": "relief",
+     "where": "Westeinde 2-24 east street front (w01-76, GM 200110 by C. Outshoorn)",
+     "approxSizeM": [85.4, 18.0],
+     "plan": "modelled",
+     "how": "1865-1883 Eclectic townhouse row alternating dark charcoal and warm brown-red brick with cream-white rusticated portal surrounds, continuous white cornices and mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_01022"
+    },
+    {
+     "id": "westeinde10_14_projecting_erkers",
+     "kind": "relief",
+     "where": "Westeinde 10 and 14-16 projecting 1st-floor bay windows (w01-76)",
+     "approxSizeM": [2.4, 3.2],
+     "plan": "modelled",
+     "how": "white wooden projecting 1st-floor erkers and iron balconies with stone console brackets",
+     "seenIn": "recording_2025-07-14_07-34-51_01022"
+    }
+   ]
+  },
+  {"tag": "w02-255", "bearing": 255, "lengthM": 27.2, "centre": [4.8984455, 52.358872], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w03-165",
+   "bearing": 165,
+   "lengthM": 14.8,
+   "centre": [4.898602, 52.3587715],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01032",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-346",
+   "bearing": 346,
+   "lengthM": 14.6,
+   "centre": [4.8984324, 52.3591555],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01010",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w140a_haartheater_walnut_shopfront",
+     "kind": "relief",
+     "where": "Weteringschans 140A / Westeinde 2 north corner front (w04-346)",
+     "approxSizeM": [14.6, 17.2],
+     "plan": "modelled",
+     "how": "walnut timber shopfront beneath brown-brick upper storeys with ornate cream-stone pedimented central window surround and bracketed cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_01010"
+    }
+   ]
+  },
+  {"tag": "w05-256", "bearing": 256, "lengthM": 14.1, "centre": [4.8983554, 52.3590775], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

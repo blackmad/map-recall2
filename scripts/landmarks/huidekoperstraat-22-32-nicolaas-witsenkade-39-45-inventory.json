@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "huidekoperstraat-22-32-nicolaas-witsenkade-39-45",
+ "pand": "0363100012171223",
+ "brief": "scripts/landmarks/huidekoperstraat-22-32-nicolaas-witsenkade-39-45-brief.md",
+ "signature": [
+  "nwk39_45_gm200178_eclectic_canal_row",
+  "huidekoper22_dark_brick_contemporary_block",
+  "huidekoper26_30_stone_arch_arcade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-270",
+   "bearing": 270,
+   "lengthM": 65.3,
+   "centre": [4.897383, 52.358721],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01145",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "huidekoper22_dark_brick_contemporary_block",
+     "kind": "window-shape",
+     "where": "Huidekoperstraat 22 (w01-270, w06-75, w07-345, s 0..30.6)",
+     "approxSizeM": [30.6, 19.9],
+     "plan": "modelled",
+     "how": "1999 dark charcoal-brick 5-storey infill block with tall double-height glazed bays, dark perforated infill spandrels and regular upper window bands",
+     "seenIn": "recording_2025-07-14_07-34-51_01145"
+    }
+   ]
+  },
+  {
+   "tag": "w02-183",
+   "bearing": 183,
+   "lengthM": 43,
+   "centre": [4.8977195, 52.358195],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01132",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nwk39_45_gm200178_eclectic_canal_row",
+     "kind": "balcony-ironwork",
+     "where": "Nicolaas Witsenkade 39-45 & Huidekoperstraat 32 (w02-183, GM 200178)",
+     "approxSizeM": [43.0, 16.5],
+     "plan": "modelled",
+     "how": "1870 Eclectic canal row alternating cream-stuccoed and brown-brick facades with projecting 1st-floor stone/iron balconies (#41, #43, #45), continuous white eaves cornice and mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_01132"
+    }
+   ]
+  },
+  {
+   "tag": "w03-75",
+   "bearing": 75,
+   "lengthM": 34.5,
+   "centre": [4.8977815, 52.3584015],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01055",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "huidekoper26_30_stone_arch_arcade",
+     "kind": "colonnade",
+     "where": "Huidekoperstraat 26-30 east front (w03-75 and w05-76)",
+     "approxSizeM": [49.0, 20.0],
+     "plan": "modelled",
+     "how": "1974-1999 infill with rusticated grey-stone ground arcade, round porthole openings and warm brick upper storeys with iron French balconies",
+     "seenIn": "recording_2025-07-14_07-34-51_01055"
+    }
+   ]
+  },
+  {"tag": "w04-270", "bearing": 270, "lengthM": 30.6, "centre": [4.897387, 52.358434], "evidence": "photo", "panoId": "recording_2025-07-14_07-34-51_01155", "capturedAt": "2025-07-14", "checked": true, "items": []},
+  {"tag": "w05-76", "bearing": 76, "lengthM": 27.2, "centre": [4.89772, 52.3586725], "evidence": "photo", "panoId": "recording_2025-07-14_07-34-51_01070", "capturedAt": "2025-07-14", "checked": true, "items": []},
+  {"tag": "w06-75", "bearing": 75, "lengthM": 22.2, "centre": [4.897635, 52.358999], "evidence": "photo", "panoId": "recording_2025-07-14_07-34-51_01062", "capturedAt": "2025-07-14", "checked": true, "items": []},
+  {"tag": "w07-345", "bearing": 345, "lengthM": 12.3, "centre": [4.897489, 52.3591425], "evidence": "photo", "panoId": "recording_2025-07-14_07-34-51_01436", "capturedAt": "2025-07-14", "checked": true, "items": []},
+  {"tag": "w08-94", "bearing": 94, "lengthM": 7.6, "centre": [4.897761, 52.358796], "evidence": "photo", "panoId": "recording_2025-07-14_07-34-51_01064", "capturedAt": "2025-07-14", "checked": true, "items": []},
+  {"tag": "w09-89", "bearing": 89, "lengthM": 6.8, "centre": [4.897873, 52.3585205], "evidence": "photo", "panoId": "recording_2025-07-14_07-34-51_01058", "capturedAt": "2025-07-14", "checked": true, "items": []}
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

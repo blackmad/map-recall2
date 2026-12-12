@@ -984,6 +984,13 @@ import {buildFokkeSimonszstraat2642} from './fokke-simonszstraat-26-42-builder';
 import {buildFokkeSimonszstraat4470} from './fokke-simonszstraat-44-70-builder';
 import {buildLijnbaansgracht365385} from './lijnbaansgracht-365-385-builder';
 import {buildReguliersgracht134136Lijnbaansgracht386394} from './reguliersgracht-134-136-lijnbaansgracht-386-394-builder';
+import {buildWeteringschans120130PieterPauwstraat24} from './weteringschans-120-130-pieter-pauwstraat-2-4-builder';
+import {buildPieterPauwstraat622} from './pieter-pauwstraat-6-22-builder';
+import {buildNicolaasWitsenkade3038} from './nicolaas-witsenkade-30-38-builder';
+import {buildFalckstraat1014Huidekoperstraat117} from './falckstraat-10-14-huidekoperstraat-1-17-builder';
+import {buildFrederiksplein3454Weteringschans269275} from './frederiksplein-34-54-weteringschans-269-275-builder';
+import {buildReguliersgracht107115Weteringschans261267} from './reguliersgracht-107-115-weteringschans-261-267-builder';
+import {buildFalckstraat8Huidekoperstraat418} from './falckstraat-8-huidekoperstraat-4-18-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2240,6 +2247,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='fokke-simonszstraat-44-70')buildFokkeSimonszstraat4470(w,d,helpers);
     else if(id==='lijnbaansgracht-365-385')buildLijnbaansgracht365385(w,d,helpers);
     else if(id==='reguliersgracht-134-136-lijnbaansgracht-386-394')buildReguliersgracht134136Lijnbaansgracht386394(w,d,helpers);
+    else if(id==='weteringschans-120-130-pieter-pauwstraat-2-4')buildWeteringschans120130PieterPauwstraat24(w,d,helpers);
+    else if(id==='pieter-pauwstraat-6-22')buildPieterPauwstraat622(w,d,helpers);
+    else if(id==='nicolaas-witsenkade-30-38')buildNicolaasWitsenkade3038(w,d,helpers);
+    else if(id==='falckstraat-10-14-huidekoperstraat-1-17')buildFalckstraat1014Huidekoperstraat117(w,d,helpers);
+    else if(id==='frederiksplein-34-54-weteringschans-269-275')buildFrederiksplein3454Weteringschans269275(w,d,helpers);
+    else if(id==='reguliersgracht-107-115-weteringschans-261-267')buildReguliersgracht107115Weteringschans261267(w,d,helpers);
+    else if(id==='falckstraat-8-huidekoperstraat-4-18')buildFalckstraat8Huidekoperstraat418(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

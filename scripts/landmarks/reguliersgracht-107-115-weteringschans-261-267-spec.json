@@ -1,0 +1,26 @@
+{
+ "name": "Reguliersgracht 107-115 & Weteringschans 261-267",
+ "heightMetres": 17.2,
+ "galleryView": {"yawDeg": 235, "pitchDeg": 14},
+ "bagYear": 1870,
+ "surveyedSource": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#64483c",
+  "red": "#7d4335",
+  "greyBrick": "#34373c",
+  "stone": "#e5dfd2",
+  "concrete": "#929699",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#453125",
+  "ochre": "#93503b",
+  "slate": "#3f4348",
+  "copper": "#4a7364",
+  "gold": "#cfa24a",
+  "blue": "#7f94a6"
+ },
+ "attribution": {
+  "title": "Reguliersgracht 107-115 & Weteringschans 261-267",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksmonument 518435; Gemeentelijk monumenten 215004, 215044"
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-120-130-pieter-pauwstraat-2-4",
+ "pand": "0363100012177795",
+ "brief": "scripts/landmarks/weteringschans-120-130-pieter-pauwstraat-2-4-brief.md",
+ "signature": [
+  "ws126_128_deenik_rusticated_pair",
+  "ws120_124_eclectic_speklagen_row",
+  "ws130_corner_shopfront_and_pp2_4"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 52.3,
+   "centre": [4.8968424, 52.3592055],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01428",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws126_128_deenik_rusticated_pair",
+     "kind": "relief",
+     "where": "Weteringschans 126-128 (centre of N front, s 15.2..30.0)",
+     "approxSizeM": [14.8, 18.5],
+     "plan": "modelled",
+     "how": "symmetrical Neo-Renaissance pair by Z. Deenik & Zn with rusticated cream sandstone ground floor, twin arched doors, projecting 1st-floor stone balconies, sandstone speklagen, bracketed cornice and central stepped attic pavilion",
+     "seenIn": "recording_2025-07-14_07-34-51_01428"
+    },
+    {
+     "id": "ws120_124_eclectic_speklagen_row",
+     "kind": "relief",
+     "where": "Weteringschans 120-124 (west half of N front, s 30.0..52.3)",
+     "approxSizeM": [22.3, 17.5],
+     "plan": "modelled",
+     "how": "three Eclectic red/brown brick townhouses with grey stone souterrains, sandstone speklagen, projecting 1st-floor stone balconies, bracketed cornices and mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_01428"
+    },
+    {
+     "id": "ws130_corner_shopfront_and_pp2_4",
+     "kind": "relief",
+     "where": "Weteringschans 130 (east corner of N front, s 0.0..15.2)",
+     "approxSizeM": [15.2, 17.2],
+     "plan": "modelled",
+     "how": "dark granite corner shopfront base beneath red-brick upper storeys with sandstone bands, French balconies and paired pedimented dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_01428"
+    }
+   ]
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 16.5,
+   "centre": [4.8966488, 52.359095],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track09_Sphere_00005",
+   "capturedAt": "2024-12-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02_186_courtyard_rear",
+     "kind": "other",
+     "where": "Rear courtyard wall behind Weteringschans 122-124 (w02-186)",
+     "approxSizeM": [16.5, 16.9],
+     "plan": "simplified",
+     "how": "courtyard rear wall zoned with upper sash windows clear of rear wings",
+     "seenIn": "b_20241204_1003_Track09_Sphere_00005"
+    }
+   ]
+  },
+  {
+   "tag": "w03-276",
+   "bearing": 276,
+   "lengthM": 16.2,
+   "centre": [4.896449, 52.3591545],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00980",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03_276_west_end",
+     "kind": "relief",
+     "where": "Weteringschans 120 west return facing Nicolaas Witsenstraat (w03-276)",
+     "approxSizeM": [16.2, 17.4],
+     "plan": "modelled",
+     "how": "brown-brick return facade with stone plinth, horizontal sandstone bands and sash windows",
+     "seenIn": "recording_2025-07-14_07-34-51_00980"
+    }
+   ]
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 14.2,
+   "centre": [4.8971235, 52.358964],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01149",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-275",
+   "bearing": 275,
+   "lengthM": 13.3,
+   "centre": [4.896993, 52.3590805],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00986",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-90",
+   "bearing": 90,
+   "lengthM": 11.8,
+   "centre": [4.897227, 52.359011],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01156",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pp2a_4_pieter_pauwstraat_front",
+     "kind": "relief",
+     "where": "Pieter Pauwstraat 2A-4 east front (w06-90)",
+     "approxSizeM": [11.8, 16.6],
+     "plan": "modelled",
+     "how": "Pieter Pauwstraat 4 brown-brick house with walnut timber shopfront and speklagen beside #2A grey-brick infill with carriage doors, projecting brick balcony and ribbon attic window",
+     "seenIn": "recording_2025-07-14_07-34-51_01156"
+    }
+   ]
+  },
+  {
+   "tag": "w07-95",
+   "bearing": 95,
+   "lengthM": 10.5,
+   "centre": [4.8969945, 52.359093],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01157",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-186",
+   "bearing": 186,
+   "lengthM": 7.7,
+   "centre": [4.8969314, 52.3590495],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000714_pano_0001_000452",
+   "capturedAt": "2018-05-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-186",
+   "bearing": 186,
+   "lengthM": 6.3,
+   "centre": [4.897031, 52.359018],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001048_pano_0000_000770",
+   "capturedAt": "2019-01-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-187",
+   "bearing": 187,
+   "lengthM": 5.9,
+   "centre": [4.896481, 52.359079],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00975",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-95",
+   "bearing": 95,
+   "lengthM": 5.5,
+   "centre": [4.8972215, 52.3591595],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01158",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws130_east_corner_shop",
+     "kind": "other",
+     "where": "Weteringschans 130 / Pieter Pauwstraat 2 east return (w11-95)",
+     "approxSizeM": [5.5, 17.0],
+     "plan": "modelled",
+     "how": "dark granite shopfront base beneath red-brick upper floors with sandstone speklagen",
+     "seenIn": "recording_2025-07-14_07-34-51_01158"
+    }
+   ]
+  },
+  {
+   "tag": "w12-185",
+   "bearing": 185,
+   "lengthM": 5.4,
+   "centre": [4.8968044, 52.359058],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

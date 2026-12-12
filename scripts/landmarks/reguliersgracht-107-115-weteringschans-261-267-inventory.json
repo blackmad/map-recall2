@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "reguliersgracht-107-115-weteringschans-261-267",
+ "pand": "0363100012177802",
+ "brief": "scripts/landmarks/reguliersgracht-107-115-weteringschans-261-267-brief.md",
+ "signature": [
+  "ws261_weeshuis_and_ws265_corner_cafe",
+  "rg111_115_greef_brick_school",
+  "rg107_falck2_contemporary_glass_corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 35.2,
+   "centre": [4.8968185, 52.3594695],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01430",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws261_weeshuis_and_ws265_corner_cafe",
+     "kind": "relief",
+     "where": "Weteringschans 261-267 south front (w01-186 and w04-186)",
+     "approxSizeM": [54.4, 17.2],
+     "plan": "modelled",
+     "how": "1870 Evangelisch Luthers Weeshuis by A.L. van Gendt (#261) in red brick with central stone portal bay and sandstone speklagen beside #263-267 brown-brick corner with red cafe canopy",
+     "seenIn": "recording_2025-07-14_07-34-51_01430"
+    }
+   ]
+  },
+  {
+   "tag": "w02-268",
+   "bearing": 268,
+   "lengthM": 31.5,
+   "centre": [4.8965975, 52.359668],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track10_Sphere_00038",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg111_115_greef_brick_school",
+     "kind": "window-shape",
+     "where": "Reguliersgracht 111-115 west canal front (w02-268, GM 215004 by B. de Greef, 1870)",
+     "approxSizeM": [40.1, 11.4],
+     "plan": "modelled",
+     "how": "two-storey red-brick school facade with horizontal sandstone bands, tall paired classroom sash windows and pitched terracotta pantile roof",
+     "seenIn": "b_20241203_1333_Track10_Sphere_00038"
+    }
+   ]
+  },
+  {"tag": "w03-255", "bearing": 255, "lengthM": 23.9, "centre": [4.8970155, 52.359781], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 20.3,
+   "centre": [4.8971935, 52.359489],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00605",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 17.5,
+   "centre": [4.8967755, 52.3601905],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00221",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-357",
+   "bearing": 357,
+   "lengthM": 13.2,
+   "centre": [4.896521, 52.360146],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00701",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg107_falck2_contemporary_glass_corner",
+     "kind": "window-shape",
+     "where": "Reguliersgracht 107 / Falckstraat 2 corner (w06-357 and w05-343)",
+     "approxSizeM": [14.7, 15.2],
+     "plan": "modelled",
+     "how": "2000 dark grey-brick and tall-glazed infill block with dark steel balcony rails and projecting upper facade frames",
+     "seenIn": "recording_2025-07-14_05-25-22_00701"
+    }
+   ]
+  },
+  {"tag": "w07-164", "bearing": 164, "lengthM": 13.2, "centre": [4.896959, 52.359985], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w08-166",
+   "bearing": 166,
+   "lengthM": 10.5,
+   "centre": [4.89739, 52.3594825],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00998",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {"tag": "w09-87", "bearing": 87, "lengthM": 9.9, "centre": [4.8967365, 52.3596245], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w10-268",
+   "bearing": 268,
+   "lengthM": 9.6,
+   "centre": [4.896523, 52.3598225],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001681_pano_0000_005339",
+   "capturedAt": "2020-04-29",
+   "checked": true,
+   "items": []
+  },
+  {"tag": "w11-88", "bearing": 88, "lengthM": 8.7, "centre": [4.896747, 52.359761], "evidence": "inferred", "panoId": null, "capturedAt": null, "checked": true, "items": []},
+  {
+   "tag": "w12-264",
+   "bearing": 264,
+   "lengthM": 8.5,
+   "centre": [4.896514, 52.359956],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00694",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rg109_brick_house_and_box_dormer",
+     "kind": "other",
+     "where": "Reguliersgracht 109 (w12-264)",
+     "approxSizeM": [10.8, 13.1],
+     "plan": "modelled",
+     "how": "narrow 3-storey dark brown-brick canal house with white eaves cornice and 3-bay box dormer beside 1-storey white-trimmed entry annex",
+     "seenIn": "recording_2025-07-14_05-25-22_00694"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
