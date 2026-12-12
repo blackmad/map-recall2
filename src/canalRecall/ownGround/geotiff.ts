@@ -58,6 +58,15 @@ function readIfd(view: DataView, bytes: Uint8Array): Map<number, Entry> {
 }
 
 /** Undo TIFF predictor 3 on one row of float32 samples (bytes in, little-endian floats out). */
+/**
+ * One row's float32 samples (predictor 1). The bytes are copied through their ArrayBuffer: a Node Buffer's `slice()` is
+ * a view, so `rowBytes.slice().buffer` was the whole inflated block and every row read as the first (lane canal-stoops
+ * 2026-12-12: AHN5 256-row tiles decoded in Node gave each tile's row 0 for all its rows).
+ */
+function rowFloats(rowBytes: Uint8Array, width: number): Float32Array {
+  return new Float32Array(rowBytes.buffer.slice(rowBytes.byteOffset, rowBytes.byteOffset + width * 4) as ArrayBuffer, 0, width);
+}
+
 export function undoFloatPredictor(row: Uint8Array, width: number, out: Float32Array, outOffset: number): void {
   for (let i = 1; i < row.length; i++) row[i] = (row[i] + row[i - 1]) & 0xff;
   const tmp = new Uint8Array(4), f = new Float32Array(tmp.buffer);
@@ -88,7 +97,7 @@ export function readGeoTiff(buffer: ArrayBuffer | Uint8Array, inflate: Inflate):
       const rowBytes = plain.subarray(r * bw * 4, (r + 1) * bw * 4);
       if (rowBytes.length < bw * 4) break;
       if (predictor === 3) undoFloatPredictor(rowBytes, bw, rowValues, 0);
-      else { const copy = rowBytes.slice(); rowValues.set(new Float32Array(copy.buffer, 0, bw)); }
+      else rowValues.set(rowFloats(rowBytes, bw));
       put(r, rowValues);
     }
   };
@@ -159,7 +168,7 @@ export function readTiledTiffHeader(header: Uint8Array, inflate: Inflate): Tiled
         const rowBytes = plain.subarray(r * tileWidth * 4, (r + 1) * tileWidth * 4);
         if (rowBytes.length < tileWidth * 4) break;
         if (predictor === 3) undoFloatPredictor(rowBytes, tileWidth, out, r * tileWidth);
-        else out.set(new Float32Array(rowBytes.slice().buffer, 0, tileWidth), r * tileWidth);
+        else out.set(rowFloats(rowBytes, tileWidth), r * tileWidth);
       }
       for (let i = 0; i < out.length; i++) if ((nd !== null && out[i] === nd) || !Number.isFinite(out[i]) || Math.abs(out[i]) > 1e30) out[i] = NaN;
       return out;

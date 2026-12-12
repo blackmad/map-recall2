@@ -573,9 +573,33 @@ type Replay = ZerosWall | null;
 
 /** Give every supported face its defining assembly before spending on optional trim. */
 export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): void {
-  if (!contexts.some(flaggedWall)) { dressBuilding(contexts, sink, null); return; }
-  const plan = zerosPlan(contexts, sink, false);
-  dressBuilding(contexts, sink, plan);
+  // `?stoops=1` (canalStoops.ts): a stated stoop is the only difference it makes. The walls dress as they would with no
+  // stoop stated (same order, budgets and dice), then each stoop and its raised door are drawn on their own allowance.
+  // Dressed first, the stoop wall had spent the building budget before the other walls, so they won different dice
+  // parts (blind read 2026-12-12, Singel 296: shutters, flower boxes and a doorcase the photo does not have).
+  const stoops = stoopsOn() ? contexts.filter(c => c.stoop) : [];
+  const dressed = stoops.length ? contexts.map(withoutStoop) : contexts;
+  if (!dressed.some(flaggedWall)) dressBuilding(dressed, sink, null);
+  else dressBuilding(dressed, sink, zerosPlan(dressed, sink, false));
+  for (const c of stoops) statedStoopAfter(c, sink);
+}
+/** A context as it is with no stoop stated: no `stoop`, no pavement reach, no register-forced stoop. */
+function withoutStoop(c: ExtraContext): ExtraContext {
+  if (!c.stoop) return c;
+  const { stoop: _s, stoopReachM: _r, registerForce, ...rest } = c;
+  const forced = registerForce?.filter(id => id !== 'stoop');
+  return forced?.length ? { ...rest, registerForce: forced } : rest;
+}
+/** The stoop wall's allowance for its stoop alone (`?stoops=1`): what a street wall plus its stoop share had. */
+export const STATED_STOOP_ALLOWANCE = EXTRA_BUDGET.wall + EXTRA_BUDGET.stoopWall;
+function statedStoopAfter(c: ExtraContext, sink: ExtraSink): void {
+  const outer = sink.budget, before = sink.tris.length;
+  if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
+  // A small explicit caller budget (below a building's) stays the cap.
+  sink.budget = outer >= EXTRA_BUDGET.building ? sink.tris.length + STATED_STOOP_ALLOWANCE : outer;
+  if (specStoopExtra(c, sink) && stoopDoorOn()) { const g = genericStoopPlan(c); if (g) raisedDoor(c, sink, c.base + g.plan.landing.top); }
+  sink.budget = outer;
+  if (sink.tris.length > before) extraUsage.built?.('stoop', 'stoop', sink.tris.slice(before));
 }
 function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, replay: Replay[] | null): DressingState[] {
   const original = sink.budget, baseline = Math.min(original, EXTRA_BUDGET.building);
@@ -786,9 +810,6 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (WINDOW_TRIM_COMPONENTS.has(comp.id)) state.trim = (state.trim ?? 0) + sink.tris.length - before;
     else if (sink.tris.length > before) (state.rooms ??= {})[comp.id] = room;
     if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); extraUsage.built?.(comp.id, comp.group, sink.tris.slice(before)); }
-    // `?stoops=1` (canalStoops.ts): the stoop wall's extra allowance (EXTRA_BUDGET.stoopWall) is the stoop's alone. Left
-    // over, it let dice parts in that the wall had no room for without a stoop (Singel 296 drew shutters and flower boxes).
-    if (comp.id === 'stoop' && c.stoop && !replay && stoopsOn()) sink.budget = Math.min(sink.budget, sink.tris.length + Math.max(0, remaining - EXTRA_BUDGET.stoopWall));
   }
   sink.budget = outer;
   if (street) streetDressed.add(sink);

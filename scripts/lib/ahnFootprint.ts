@@ -70,7 +70,7 @@ function ahn5Header(kind: 'dsm' | 'dtm', sheet: string): Promise<TiledTiff> {
   return headers.get(key)!;
 }
 /** A sampler over AHN5 for an RD bbox: the tiles of every sheet the box touches, NaN outside the flight. */
-async function ahn5Sampler(kind: 'dsm' | 'dtm', bbox: number[]): Promise<Sampler> {
+export async function ahn5Sampler(kind: 'dsm' | 'dtm', bbox: number[]): Promise<Sampler> {
   const parts: { tiff: TiledTiff; got: Map<number, Float32Array> }[] = [];
   for (const [sheet, [w, s, e, n]] of Object.entries(AHN5.sheets)) {
     if (bbox[2] < w || bbox[0] > e || bbox[3] < s || bbox[1] > n) continue;

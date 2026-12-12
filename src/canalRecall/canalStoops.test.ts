@@ -10,7 +10,10 @@ import { validateSpec, type HouseSpec } from './houseSpec/spec.ts';
 import { specView } from './houseSpec/view.ts';
 import { houseSpecPatch } from './houseSpec/decorate.ts';
 import { planStoop, STOOP_FLIGHTS } from './buildingRecipe/stoop.ts';
-import { landingFrontWindow, streamStoopTris } from './stoopExtra.ts';
+import { STOOP_MEETS_DOOR, genericStoopPlan, landingFrontWindow, streamStoopTris } from './stoopExtra.ts';
+import { EXTRA_BUDGET, ExtraSink, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.ts';
+import { RAISED_DOOR } from './stoopDoorStep.ts';
+import { doorSpan } from './facadeOrnaments.ts';
 import { withWorkerFlags } from './engine/workerPool.ts';
 
 const PAND = '0363100012172281'; // Keizersgracht 409: side-right flight, souterrain window in the landing face
@@ -95,6 +98,52 @@ test('landing-face window: a solid landing with the window in its street face; t
   const tris = Object.fromEntries((['plain', 'bars', 'ornate'] as const).map(r => [r, streamStoopTris({ ...got.plan, railStyle: r })]));
   assert.ok(tris.plain < tris.bars && tris.bars <= tris.ornate, JSON.stringify(tris));
   assert.ok(tris.ornate + 16 <= 230, `an ornate side stoop with its window fits the building budget: ${tris.ornate + 16}`);
+});
+
+// Keizersgracht 640 (0363100012175658) as the generic wall has it: a 3.23 m ground storey, a 1.26 m painted door.
+const wall640 = (over: Partial<ExtraContext> = {}): ExtraContext => ({
+  id: 'NL.IMBAG.Pand.0363100012175658', style: 'canal', wallKey: 'w0', f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 5.57 }, base: 0, top: 14,
+  layout: { bays: 2, bayWidthM: 2.785, groundM: 3.23, storeys: 4, storeyM: 3.1, doorBays: [0] }, wallHex: '#4a3a33', accentHex: '#ffffff', groundLevel: true, streetSide: true,
+  stoop: { flight: 'side-right', steps: 8, rail: 'iron', railStyle: 'ornate' }, stoopReachM: 3.66, ...over,
+});
+
+test('round 2: the stoop meets its door (landing capped so the raised leaf fits; width door + margin; side depth)', () => {
+  const c = wall640(), d = doorSpan(c)!;
+  resetStoops(false);
+  const off = genericStoopPlan(c)!.plan;
+  resetStoops(true);
+  const on = genericStoopPlan(c)!.plan;
+  // Off: as before (the stated 8 steps to 0.42 x ground storey; no leaf fits above it).
+  assert.ok(c.layout.groundM - RAISED_DOOR.headroomM - off.landing.top < RAISED_DOOR.minLeafM);
+  // On: the landing tops out where a RAISED_DOOR.minLeafM leaf still fits under the first floor; a lower flight.
+  assert.ok(Math.abs(c.layout.groundM - RAISED_DOOR.headroomM - on.landing.top - RAISED_DOOR.minLeafM) < 1e-9);
+  assert.ok(on.steps < 8 && on.steps === Math.round(on.landing.top / 0.18), `${on.steps} steps`);
+  assert.ok(Math.abs(on.landing.x1 - on.landing.x0 - (2 * d.hw + 2 * STOOP_MEETS_DOOR.marginM)) < 1e-3);
+  assert.equal(on.landing.depth, STOOP_MEETS_DOOR.sideDepthM);
+  // A stated landing width still wins; a front flight keeps the 0.9 m front landing.
+  const stated = genericStoopPlan(wall640({ stoop: { flight: 'side-right', landing: { width: 1.3, depth: 1.2 } } }))!.plan.landing;
+  assert.ok(Math.abs(stated.x1 - stated.x0 - 1.3) < 1e-3 && stated.depth === 1.2, JSON.stringify(stated));
+  assert.equal(genericStoopPlan(wall640({ stoop: {} }))!.plan.landing.depth, 0.9);
+  // No room for a leaf at all (a low ground storey): no stoop, the painted door keeps its doorstep.
+  assert.equal(genericStoopPlan(wall640({ layout: { ...c.layout, groundM: 2.4 } })), null);
+  resetStoops(undefined);
+});
+
+test('round 2: with the flag a stoop changes no other part of the building (same dice, the stoop added after)', () => {
+  const side = (k: string, x0: number): ExtraContext => ({ ...wall640({ stoop: undefined, stoopReachM: undefined }), wallKey: k, f: { x0, y0: 0, ux: 0, uy: 1, nx: 1, ny: 0, len: 9 }, streetSide: false, layout: { bays: 3, bayWidthM: 3, groundM: 3.23, storeys: 4, storeyM: 3.1, doorBays: [] } });
+  const dress = (withStoop: boolean) => {
+    const used: string[] = [], sink = new ExtraSink(EXTRA_BUDGET.building);
+    extraUsage.record = (c, u) => { used.push(`${c.wallKey}:${u.filter(id => id !== 'stoop').join(',')}`); };
+    try { buildingWallExtras([side('a', 0), withStoop ? wall640() : wall640({ stoop: undefined, stoopReachM: undefined }), side('b', 5.57)], sink); } finally { extraUsage.record = null; }
+    return { used, tris: sink.tris };
+  };
+  resetStoops(true);
+  const without = dress(false), withIt = dress(true);
+  assert.deepEqual(withIt.used, without.used);
+  // Every triangle drawn without the stoop is drawn alike, in the same order; the stoop and its raised door follow.
+  assert.deepEqual(withIt.tris.slice(0, without.tris.length), without.tris);
+  assert.ok(withIt.tris.length > without.tris.length && withIt.tris.slice(without.tris.length).some(t => t.hex === RAISED_DOOR.leaf));
+  resetStoops(undefined);
 });
 
 test('workers get the flag from the URL or the page global', () => {

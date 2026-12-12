@@ -15,6 +15,7 @@ import { doorSpan } from './facadeOrnaments.js';
 import { emitStoop, planStoop, STOOP, type StoopIntent, type StoopPlan } from './buildingRecipe/stoop.ts';
 import type { RailSink } from './buildingRecipe/ironRailing.ts';
 import { STOOP_HARDSTONE, stoopsOn } from './canalStoops.ts';
+import { RAISED_DOOR } from './stoopDoorStep.js';
 
 export const GENERIC_STOOP = {
   /** Landing height when the spec gives no steps: five 0.18 m risers. */
@@ -27,23 +28,46 @@ export const GENERIC_STOOP = {
   stone: '#cfc6b4', painted: '#efece4',
 } as const;
 
+/**
+ * `?stoops=1` (canalStoops.ts): the stoop meets its door (blind read 2026-12-12, Keizersgracht 640: an 8-step landing
+ * 1.36 m up in a 3.23 m ground storey left no room for the raised door, so the landing covered the painted door's lower
+ * half; and it ran 0.2 m past the door each side and 1.2 m out).
+ *  - Door first: the landing top is at most groundM - RAISED_DOOR.headroomM - RAISED_DOOR.minLeafM, so a raised leaf of
+ *    RAISED_DOOR.minLeafM always fits above it under the first floor. A landing capped there is a lower flight: the
+ *    steps are re-counted at STOOP.riseM (a stated step count that does not fit is dropped, not stretched).
+ *  - Below `minSillM` (two risers) there is no flight to draw, and where the painted door is shorter than the leaf no
+ *    raised door can stand: no stoop (the painted door keeps its doorstep).
+ *  - Landing width: the door plus `marginM` each side, unless the source states `landing.width`.
+ *  - A side flight's landing is as deep as the flight is wide (`sideDepthM`), not STOOP.sideLanding's 1.2 m, unless
+ *    stated. A front landing keeps STOOP.frontLanding's 0.9 m.
+ * Without the flag nothing here applies (byte-identical).
+ */
+export const STOOP_MEETS_DOOR = { marginM: 0.1, sideDepthM: 1.0, minSillM: 0.36 } as const;
+
 /** The plan for this wall, or null (no door, no room on the pavement or along the wall). */
 export function genericStoopPlan(c: ExtraContext): { plan: StoopPlan; x0: number } | null {
   const s = c.stoop, d = doorSpan(c);
   if (!s || !d || c.shopfront) return null;
-  const rise = s.riseM ?? STOOP.riseM;
-  const sill = Math.min(s.steps ? s.steps * rise : GENERIC_STOOP.sillM, GENERIC_STOOP.maxSillShare * c.layout.groundM);
+  const rise = s.riseM ?? STOOP.riseM, meet = stoopsOn();
+  const wanted = Math.min(s.steps ? s.steps * rise : GENERIC_STOOP.sillM, GENERIC_STOOP.maxSillShare * c.layout.groundM);
+  const doorCap = c.layout.groundM - RAISED_DOOR.headroomM - RAISED_DOOR.minLeafM;
+  if (meet && (d.z1 - d.z0 < RAISED_DOOR.minLeafM || Math.min(wanted, doorCap) < STOOP_MEETS_DOOR.minSillM)) return null;
+  const capped = meet && doorCap < wanted, sill = capped ? doorCap : wanted;
   const ctx = { doorLeftM: d.x - d.hw, doorWidthM: 2 * d.hw, sillM: sill, frontWidthM: c.f.len, zoneM: c.stoopReachM };
   // The generic sill is not the measured one: steps follow it (a stated `steps` already set it).
   // Nor is its souterrain: under a landing too low for the stated door, the opening becomes a window (or closes).
   const under = s.under === 'door' && sill < STOOP.underDoor.minSillM ? (sill >= STOOP.underWindow.minSillM ? 'window' : 'closed') : s.under === 'window' && sill < STOOP.underWindow.minSillM ? 'closed' : s.under;
-  const want: StoopIntent = { ...s, riseM: undefined, steps: s.steps ?? Math.max(2, Math.round(sill / rise)), ...(under ? { under } : {}) };
+  const want: StoopIntent = { ...s, riseM: undefined, steps: (capped ? undefined : s.steps) ?? Math.max(2, Math.round(sill / (capped ? STOOP.riseM : rise))), ...(under ? { under } : {}) };
+  // The landing the flag sizes (STOOP_MEETS_DOOR) for a flight: the stated width and depth win.
+  const landingFor = (flight: StoopIntent['flight'], stated: StoopIntent['landing']): StoopIntent['landing'] => !meet ? stated : {
+    width: stated?.width ?? ctx.doorWidthM + 2 * STOOP_MEETS_DOOR.marginM,
+    depth: stated?.depth ?? ((flight ?? 'front') === 'front' ? STOOP.frontLanding.depth : STOOP_MEETS_DOOR.sideDepthM) };
   // The generic door is not the measured door, so a stated flight that does not fit there falls back: the front flight,
   // then along the wall towards the longer free side, then the other side.
   const leftRoom = d.x - d.hw, rightRoom = c.f.len - d.x - d.hw, toward = leftRoom >= rightRoom ? 'side-left' : 'side-right';
   // Each fallback (the stated flight first) drops the stated landing and width, which were measured on the real door.
   const order = [want.flight ?? 'front', 'front', toward, toward === 'side-left' ? 'side-right' : 'side-left'] as const;
-  const tries: StoopIntent[] = [want, ...[...new Set(order)].map(flight => ({ ...want, flight, widthM: undefined, landing: undefined }))];
+  const tries: StoopIntent[] = [{ ...want, landing: landingFor(want.flight, want.landing) }, ...[...new Set(order)].map(flight => ({ ...want, flight, widthM: undefined, landing: landingFor(flight, undefined) }))];
   for (const t of tries) { const p = planStoop(t, ctx); if (p.plan) return { plan: p.plan, x0: 0 }; }
   return null;
 }

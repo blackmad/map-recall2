@@ -72,12 +72,13 @@ const flatField = (h: (x: number, y: number) => number, step = 2, tile = 100, ti
 const IDENTITY: LocalToRd = { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] };
 
 /** A classic little-endian float32 TIFF with deflate + floating-point predictor, like PDOK's. */
-function makeTiff(width: number, height: number, values: Float32Array, rowsPerStrip = 2): Uint8Array {
+function makeTiff(width: number, height: number, values: Float32Array, rowsPerStrip = 2, predictor = 3): Uint8Array {
   const strips: Uint8Array[] = [];
   for (let y0 = 0; y0 < height; y0 += rowsPerStrip) {
     const rows = Math.min(rowsPerStrip, height - y0), raw = new Uint8Array(rows * width * 4);
     for (let r = 0; r < rows; r++) {
       const bytes = new Uint8Array(new Float32Array(values.subarray((y0 + r) * width, (y0 + r + 1) * width)).buffer);
+      if (predictor === 1) { raw.set(bytes, r * width * 4); continue; }
       const row = new Uint8Array(width * 4);
       for (let x = 0; x < width; x++) for (let b = 0; b < 4; b++) row[b * width + x] = bytes[x * 4 + 3 - b];
       for (let i = row.length - 1; i > 0; i--) row[i] = (row[i] - row[i - 1]) & 0xff;
@@ -88,7 +89,7 @@ function makeTiff(width: number, height: number, values: Float32Array, rowsPerSt
   const nodata = '3.4028234663852886e+38\0';
   const entries: [number, number, number[] | string][] = [
     [256, 3, [width]], [257, 3, [height]], [258, 3, [32]], [259, 3, [8]], [262, 3, [1]], [273, 4, []], [277, 3, [1]], [278, 3, [rowsPerStrip]],
-    [279, 4, strips.map(s => s.length)], [317, 3, [3]], [339, 3, [3]], [33550, 12, [0.5, 0.5, 0]], [33922, 12, [0, 0, 0, 1000, 2000, 0]], [42113, 2, nodata],
+    [279, 4, strips.map(s => s.length)], [317, 3, [predictor]], [339, 3, [3]], [33550, 12, [0.5, 0.5, 0]], [33922, 12, [0, 0, 0, 1000, 2000, 0]], [42113, 2, nodata],
   ];
   const size = (t: number) => (t === 3 ? 2 : t === 4 ? 4 : t === 12 ? 8 : 1);
   const count = (e: (typeof entries)[number]) => (typeof e[2] === 'string' ? e[2].length : e[0] === 273 ? strips.length : e[2].length);
@@ -120,6 +121,12 @@ test('GeoTIFF reader decodes deflate + floating-point predictor strips and nodat
   for (const i of [0, 1, 2, 4, 5, 10, 14]) assert.equal(r.data[i], Math.fround(values[i]));
   // The predictor alone: a row of zeros stays zeros.
   const out = new Float32Array(2); undoFloatPredictor(new Uint8Array(8), 2, out, 0); assert.deepEqual([...out], [0, 0]);
+});
+
+test('GeoTIFF reader: predictor-1 blocks of several rows read each row, with a Node Buffer from zlib (lane canal-stoops)', () => {
+  const w = 3, h = 4, values = Float32Array.from({ length: w * h }, (_, i) => i + 0.5);
+  const r = readGeoTiff(makeTiff(w, h, values, 4, 1), b => inflateSync(b));
+  assert.deepEqual([...r.data], [...values]);
 });
 
 test('GroundField keeps whole-centimetre tiles as int16 and returns the same heights', () => {

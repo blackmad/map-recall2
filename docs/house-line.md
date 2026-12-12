@@ -1882,7 +1882,23 @@ withWorkerFlags) does three things:
 - Stone stoops take `STOOP_HARDSTONE` (#9a9fa3).
 - A souterrain window under a landing goes in the landing's street face, and the landing is a solid block
   (stoopExtra.ts `landingFrontWindow`).
-- The stoop wall's `stoopWall` allowance is the stoop's alone: dice parts no longer use what is left of it.
+- The stoop meets its door, and a stoop changes nothing else (round 2, below).
+
+**Round 2 (blind read of round 1: stoops picked at 3 of 3).**
+- *The stoop meets its door* (stoopExtra.ts `STOOP_MEETS_DOOR`). Keizersgracht 640's 8-step landing stood 1.36 m up in
+  a 3.23 m ground storey; no 1.8 m leaf fitted above it, so the raised door dropped and the landing covered the
+  painted door's lower half. With the flag:
+  - landing top <= groundM - RAISED_DOOR.headroomM (0.3) - RAISED_DOOR.minLeafM (1.8), so the raised leaf always fits.
+    A capped landing is a lower flight: steps re-counted at 0.18 m (640: 8 stated, 6 drawn, landing 1.13 m);
+  - under two risers (0.36 m) of room, or a painted door shorter than the leaf: no stoop, the doorstep stays;
+  - landing width = door width + 0.1 m each side, unless the source states `landing.width` (640: 1.66 -> 1.46 m);
+  - a side flight's landing is 1.0 m deep (the flight's width), not 1.2 m, unless stated; a front landing stays 0.9 m.
+- *Only the stoop changes* (facadeExtras.ts `buildingWallExtras`). Round 1 dressed the stoop wall first, so it spent
+  the building budget before the other walls and won dice parts they had won before (Singel 296: shutters, flower
+  boxes, a doorcase). With the flag the walls dress as with no stoop stated (same order, budgets, dice), then each
+  stoop and its raised door draw after, on `STATED_STOOP_ALLOWANCE` (wall + stoopWall, 240). The per-wall parts at
+  the three poses are identical with the flag on and off (`EXTRAS_OF=` in pose-frames.ts); a test pins the triangle
+  prefix. The pre-stoop dice still stand: Keizersgracht 640's dice doorcase frames the raised door.
 
 Off, the tile records are read through `stripStoopRead` by the enricher, facadeSpecTiles.ts and shellBake.ts. The
 staged extract with reads then equals the one built without them, record for record (8,161 pands, 0 differ). The three
@@ -1892,7 +1908,9 @@ poses build identical meshes (sha1 in `pose-frames.ts` output).
 - `kit-stoep/pose-row.ts` lists the pands a depth pose looks along, with their evidence.
 - `kit-stoep/pose-frames.ts` draws Node first-person frames at a depth pose: walls + extras, atlas, lit look.
 - `kit-stoep/census.ts` is the coverage count above.
-- Sheets: `map-recall2-worktrees/_pruned-sheets/depth-20261211/canal-stoops/<pose>/{pano,before,after}.png`.
+- `kit-stoep/ahn-stoops.ts` is the AHN raised-block measurement (`--json`, `AHN_PROFILE=<pand>` prints a profile).
+- Sheets: `map-recall2-worktrees/_pruned-sheets/depth-20261211/canal-stoops/<pose>/{pano,before,after}.png`, round 2 in
+  `canal-stoops/round2/` (with `ahn-stoops.json`).
 
 **Triangles.**
 - One stoop on the streamed path:
@@ -1902,13 +1920,21 @@ poses build identical meshes (sha1 in `pose-frames.ts` output).
 - Tile 8414/5384 (the three poses) is 2,294,926 triangles with the flag off and 2,294,969 with it on. Stoops displace
   dice trim inside the 230-triangle building budget.
 
-**Reading at scale (proposed, not run).**
-1. Measure first: AHN height in a 0.3-1.5 m band in front of each door wall against the pavement. A raised block of
-   0.6-1.5 m over 1-2.5 m of wall is a stoop candidate (Node, free; bikes and cars are the noise).
-2. Then a Jev yes/no stoop plus a flight-direction choice on the two `views.ts` crops of each of the ~3,000 generic
-   belt pands. Jev read stoop 94 % right on J2, at pennies per crop. Calibrate on reads-v1 plus the five
-   `kit-stoep/validation` specs, and accept at `JEV_STOOP_P`.
-3. The local `qwen3-vl:8b` is the free fallback if it calibrates.
+**Reading at scale.**
+1. Measure first (run, round 2): `kit-stoep/ahn-stoops.ts`, AHN5 DSM/DTM 0.5 m in front of each door wall of the
+   3,450 belt pands (3,033 with a door wall found). A run of >= 1 m of wall with a 0.45-2.2 m block within 1.5 m of
+   the facade line is a raised block. Against the labels:
+   - the 17 panorama reads: precision 0.67, recall 0.57 (tp 4, fp 2, fn 3, tn 8);
+   - the 5 kit-stoep validation specs: recall 0.6 (3 of 5);
+   - the 184 register `stoep` pands: recall 0.58 (106); all 190 spec stoops 0.58 (110);
+   - 1,032 belt pands (34 %) carry a raised block, 916 of them with no stated stoop. There are no labelled negatives
+     beyond the 10 "no" reads, so belt precision is unknown. Bicycles, planters and a neighbour's side flight (Singel
+     298 beside 296) read as blocks; a flight under an overhang or a tree does not.
+   It ranks pands for a read; it states no stoop. Run 0.5 m: reads P 0.56 R 0.71, register R 0.73.
+   Found on the way: `ownGround/geotiff.ts` decoded every row of a predictor-1 block as its first row under Node
+   (`Buffer.slice` is a view), so AHN5 tiles read in Node were wrong (fixed: `rowFloats`).
+2. Then a yes/no stoop plus a flight-direction read on the two `views.ts` crops, ranked by step 1. The paid and local
+   judges are not run here (no paid reads in this lane).
 
 Steps and `under` stay unstated unless read. The generic sill is the bel-etage default.
 
@@ -1916,13 +1942,14 @@ Steps and `under` stay unstated unless read. The generic sill is the bel-etage d
 - the souterrain door beside (not under) the landing, with its own short flight down (Keizersgracht 407, Singel 290);
 - a winged or curved flight;
 - cast-iron newel posts and scrolls beyond the ornate ladder;
-- the raised door's own design: the leaf is a plain dark panel, and it drops when the ground storey has under
-  1.8 m over the landing (Keizersgracht 640);
+- the raised door's own design: the leaf is a plain dark panel; the painted door's dice doorcase stays at the pavement
+  round it (Keizersgracht 640) and its head can be covered by the wall strip that closes the painted door (409);
+- a stoop taller than the ground storey allows: with the flag the landing is capped, without it the raised door drops;
 - the measured door position: the stoop stands at the generic wall's painted door.
 
-Dice parts on a stoop house: the K-stoep stoop wall dresses first, so it can win dice parts that a later wall won
-without it (Singel 296 gains shutters and flower boxes in the after frame). The rows rule (no dice on a described
-house) removes that.
+Dice parts on a stoop house: without the flag the K-stoep stoop wall still dresses first (published register stoops
+keep their frames); with it the stoop is drawn after the dice (round 2). The rows rule (no dice on a described house)
+is the end state.
 
 ### Front roofs on the recipe route (belt-jordaan, #366, 2026-11-10)
 
