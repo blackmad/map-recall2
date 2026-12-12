@@ -63,7 +63,6 @@ npm run test:district-pipeline
 npm run test:district-publication
 npm run test:district-evaluation
 npm run test:machine-signs
-npm run test:district-gallery
 npm run test:city-expansion-demo
 npm run test:city-appearance-game
 ```

@@ -10,7 +10,6 @@ The repair pipeline now separates source selection, independent references, regi
 npm run prepare:facade-registrations -- --input=scripts/city-appearance/fidelity/active-development-manifest.json --out=scripts/city-appearance/fidelity/registration-artifact.json
 npm run extract:facade-details -- --manifest=scripts/city-appearance/fidelity/active-development-manifest.json
 npm run test:facade-repair-pipeline
-npm run report:facade-repair
 ```
 
 The extraction dry run reconciles the live ledger. The `--run` flag is for a validated payable manifest only. Analysis keys depend on image bytes/dimensions, model, prompt, schema and extraction version; changing a registration or output path reuses the same saved image analysis. Reservations are serialized, phase spending is bounded, and saved responses are recovered and settled before new requests. Unresolved charges are never retried. Development is capped at $1, held-out/unseen together at $0.50, and expansion at $1.50, within $3 additional and the $5 cumulative ceiling.

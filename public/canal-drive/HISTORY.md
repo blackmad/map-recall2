@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Retired: scripts that read the deleted city-expansion data (2026-12-12)
+
+- **Why.** David, 2026-12-12, third step after the two retirements below. `public/data/city-expansion` was deleted with the Da Costa study on 2026-10-01 (HISTORY, "Da Costa study retired; city-expansion removed"), and the preview packet with the workbench today. Scripts that only read them could no longer run.
+- **Removed (13 files).** `check-contextual-floors.ts` (the preview packet), `check-city-appearance-roofs.ts`, `check-district-evaluation-gallery.mjs`, `fidelity/build-repair-report.mjs`, three `scripts/facade-eval` scripts (wall-colour sample and measurement, OCR crops), and the four red `scripts/review` tests that read city-expansion from the checkout, with `freeze-facade-regressions.mjs` and `prepare-supplemental-geometry.ts`, which only those tests used. npm scripts dropped: `test:city-appearance-roofs` (also out of `test:city-appearance`), `test:district-gallery`, `test:facade-regression-freeze`, `report:facade-repair`; `test:facade-thousand` loses two files.
+- **Kept, on purpose.** The district pipeline (`scripts/city-appearance/run-district-pipeline.ts`) writes city-expansion itself, so its stages that read it (`build-district-evaluation-report.ts`, `publish-district-evaluation.mjs`, `publish-area-geometry-demo.ts`) still work in a full run; `build-district-evaluation-report.test.ts` passes in the gate. The pipeline has had no commits since September; retiring it is a separate decision (TODO).
+- **Gate.** 1,116 passed, 0 failed in 2.8 minutes on main `6d81f6c7c4` plus the second retirement and this change; `test:check-canal` 70/70.
+
 ## Retired: the rest of the facade repair preview's scripts (2026-12-12)
 
 - **Why.** David, 2026-12-12, after the workbench and the preview page went (entry below): retire the other `scripts/review` scripts that read the preview packet, `public/data/facade-repair-preview/cases.json`. The packet is no longer in the checkout, so none of them can run.

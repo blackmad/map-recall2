@@ -51,18 +51,14 @@ scripts/review/apply-source-assemblies.test.ts
 scripts/review/apply-source-silhouette.test.ts
 scripts/review/awning-geometry.test.ts
 scripts/review/build-district-material-report.test.ts
-scripts/review/candidate-geometry-publication.test.ts  # red on 2026-12-12: reads public/data/city-expansion/current.json, which is not in the checkout
 scripts/review/check-review-artifact-binding.test.mjs
 scripts/review/compact-normal-attributes.test.ts
 scripts/review/district-notes.test.ts  # not tried: mentions a browser, the network, a server or the emulator
 scripts/review/door-heuristics.test.ts
-scripts/review/freeze-facade-regressions.test.mjs  # red on 2026-12-12: reads public/data/city-expansion and .cache/city-appearance/review-notes, not in the checkout
 scripts/review/ground-tier-upper-context.test.ts
-scripts/review/moeders-awning-lod.test.ts  # red on 2026-12-12: reads a public/data/city-expansion/releases manifest that is not in the checkout
 scripts/review/next-stage-registration.test.ts
 scripts/review/next-stage-roofs.test.ts
 scripts/review/opening-frame-clearance.test.ts
-scripts/review/prepare-supplemental-geometry.test.ts  # red on 2026-12-12: reads public/data/city-expansion/current.json, which is not in the checkout
 scripts/review/retail-awning-sign.test.ts
 scripts/review/retail-registration.test.ts
 scripts/review/roof-coverage-corrections.test.ts
