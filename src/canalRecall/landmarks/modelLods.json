@@ -10966,5 +10966,17 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "geldersekade-75-83": {
+  "sourceHash": "05303173fed5ad7d",
+  "buildVersion": 2,
+  "bytes": 36672,
+  "triangles": 1542,
+  "lod2": {
+   "sourceHash": "05303173fed5ad7d",
+   "buildVersion": 6,
+   "bytes": 13500,
+   "triangles": 446
+  }
  }
 }
