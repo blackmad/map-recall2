@@ -30,7 +30,7 @@ import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { groundOpeningRect } from '../../src/canalRecall/houseLine/boxCells.ts';
 import { buildFeatureChunk, asPolygons, ORIGIN, meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
-import { windowlessProbe, layoutProbe, curvedFacetProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+import { windowlessProbe, layoutProbe, curvedFacetProbe, narrowFacetProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT } from '../../src/canalRecall/bayLook.ts';
 import { modelCoveredIds } from './modelCovered.ts';
 
@@ -82,6 +82,9 @@ const covered = modelCoveredIds();
 type ProbeInfo = { startM: number; bayM: number; row: { axes: number[]; width: number; widths?: number[] }; layer: number };
 let probe: Array<{ id: string; len: number; info?: ProbeInfo }> = [];
 windowlessProbe.sink = (id, len, _street, info) => probe.push({ id: short(id), len, info });
+// `NARROW_FACET_WINDOWS=1`: facets that draw one fitted window instead of plain wall, and by which branch (TSV facetFit).
+let fits: Array<{ id: string; len: number; branch: string; scale: number }> = [];
+narrowFacetProbe.sink = (id, len, _street, fit) => fits.push({ id: short(id), len, branch: fit.branch, scale: fit.scale });
 // `CURVED_FRONTS=1`: the facets a curve gave back to the grid, and the windows that land on them (printed at the end).
 const curved = { facets: 0, street: 0, windows: 0, streetWindows: 0, pands: new Set<string>() };
 curvedFacetProbe.sink = (id, len, street, windows) => { curved.facets++; curved.windows += windows; curved.pands.add(short(id)); if (street) { curved.street++; curved.streetWindows += windows; } };
@@ -94,6 +97,8 @@ type EdgeRow = {
   blank: boolean; blankUpper: boolean; cause: string; cells: string;
   /** windowlessFacet facets: the run's bay (m), the row's widest window (m), the upper cell. */
   facetBayM: number | ''; facetWinM: number | ''; facetCell: string;
+  /** `?narrowFacetWindows`: the branch that drew this facet's window (natural | squeeze) and its squeeze. */
+  facetFit: string;
 };
 
 function routeOf(p: Record<string, unknown>, b: NonNullable<ReturnType<typeof meshBuildingFor>>): string {
@@ -116,7 +121,7 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
   if (!b) return [];
   const context = ctx.neighbors([f], g => g.properties.id === f.properties.id);
   const streets = shellStreets(REPO_ROOT, [f] as never);
-  probe = [];
+  probe = []; fits = [];
   const ch = buildFeatureChunk([f] as never, 'photo', 'walls', streets, profiles, context as never) as unknown as Chunk;
   const myProbe = probe.filter(q => q.id === id);
   const range = ch.ranges.find(r => short(r.id) === id) ?? { start: 0, count: ch.vertexCount };
@@ -186,12 +191,13 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
     let cause = '';
     if (blank || blankUpper) cause = bc ?? (myProbe.some(q => Math.abs(q.len - e.len) < 0.02) ? 'narrowFacet' : e.len < 2.5 ? 'short' : blankUpper ? 'upperOnly' : 'other');
     const pi = myProbe.find(q => Math.abs(q.len - e.len) < 0.02)?.info;
+    const fit = fits.find(q => q.id === id && Math.abs(q.len - e.len) < 0.02);
     const piWin = pi ? Math.max(...pi.row.axes.map((_, i) => pi.row.widths?.[i] ?? pi.row.width)) * pi.bayM : 0;
     out.push({ id, tile, route, year, use: String(p.use ?? p.gebruiksdoel ?? p.buildingType ?? ''), heightM: +height.toFixed(1), areaM2: Math.round(areaM2), edge: k, lenM: +e.len.toFixed(2),
       facesDeg: Math.round((Math.atan2(e.nx, e.ny) * 180 / Math.PI + 360) % 360), mid: [+(ORIGIN.lng + mxm / KX).toFixed(6), +(ORIGIN.lat + mym / KY).toFixed(6)],
       drawnM2: +drawn.toFixed(1), winM2: +A.win.toFixed(1), winUpperM2: +A.winUp.toFixed(1), wallTopM: +A.top.toFixed(1), party, street: streetM < 30, streetM: +(streetM < 30 ? streetM : -1).toFixed(1), blank, blankUpper, cause,
       cells: [...A.cells].sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, a]) => `${n}=${a.toFixed(0)}`).join(' '),
-      facetBayM: pi ? +pi.bayM.toFixed(3) : '', facetWinM: pi ? +piWin.toFixed(3) : '', facetCell: pi ? cellName(pi.layer) : '' });
+      facetBayM: pi ? +pi.bayM.toFixed(3) : '', facetWinM: pi ? +piWin.toFixed(3) : '', facetCell: pi ? cellName(pi.layer) : '', facetFit: fit ? `${fit.branch}:${fit.scale.toFixed(2)}` : '' });
   });
   return out;
 }

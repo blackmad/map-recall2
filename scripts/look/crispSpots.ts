@@ -107,4 +107,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'flat-roof-114520', center: [4.86083945693385, 52.366606750163406], zoom: 20.63890727932182, bearing: 341, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'annex-168437', center: [4.8768262588868, 52.37425371185641], zoom: 20.638653270088543, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'annex-228520', center: [4.864842423731416, 52.35221482718302], zoom: 20.63936899694664, bearing: 114, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'narrow-facet-146821', center: [4.866187558973859, 52.37244865979725], zoom: 20.63871657493232, bearing: 344, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'narrow-facet-156087', center: [4.876032251983224, 52.365005947940844], zoom: 20.638958190171547, bearing: 44, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'narrow-facet-107090', center: [4.862304505412052, 52.3552637666553], zoom: 20.639269764844105, bearing: 111, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
