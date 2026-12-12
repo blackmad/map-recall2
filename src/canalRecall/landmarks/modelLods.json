@@ -10647,5 +10647,18 @@
    "triangles": 344,
    "cap": 400
   }
+ },
+ "zeeburgerdijk-59-109": {
+  "sourceHash": "1821ba0ae43f62e7",
+  "buildVersion": 2,
+  "bytes": 80984,
+  "triangles": 4829,
+  "lod2": {
+   "sourceHash": "1821ba0ae43f62e7",
+   "buildVersion": 6,
+   "bytes": 15848,
+   "triangles": 512,
+   "cap": 300
+  }
  }
 }

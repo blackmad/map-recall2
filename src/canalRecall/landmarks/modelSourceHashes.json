@@ -1,5 +1,5 @@
 {
-  "toolchain": "39d26f424b91cb4f558cc1733fddb07cf9b0435d4ee2fbfb0c71018f687c9e0d",
+  "toolchain": "4d72384e992f1e0a4029a6308433aa795a8775b958eb2fd5020660498ff9d974",
   "models": {
     "abn-amro-hoofdkantoor": "f58ba5b742ee46bf925102d2283d2a11f012b5fe72beabfbfe96d501e0f2dbd8",
     "academie-theater-dans": "5b5c91048dc7745e97ad910fcefa73c7d397d3949ffc912036642def1b8cb728",
@@ -846,6 +846,7 @@
     "zaandammerplein-blok-a-zuid": "29d8aff186d8558da80479d3792910cde05f110d1df797d587f31fdc9e13f5c7",
     "zaandammerplein-blok-c-dijk": "eca898f3c09d61f0b065a9881bad7ede8d3beb90a19fbe7a3cd50664d1b4b4bf",
     "zaandammerplein-blok-c-houtrijk": "86c66bc533be2f2957451de89fa3becd3c0cb1f557a510fa989ee325a6192694",
+    "zeeburgerdijk-59-109": "42deb13b6e80447101d1f981c62a9131e515f2755fcd03ba260ee0fc92f1ff84",
     "zevenlandenhuizen": "8b5b70fb5e86438f8c4a7874e3bec8c226458dfa40d0c7f0185d07006ef46768",
     "ziggo-dome": "3b7660c8f1bbf3d3c4eb9ca2663d3ae0bdd835c938b4194ef1ba3822d77ee185",
     "zonnehuis": "9b306af170ae97f965aef1d879afbaf3afae2b90c1113a11d3f937a2fd90e30e",
