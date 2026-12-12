@@ -88,7 +88,7 @@ class OSMLoader {
         ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.WALK_BRIDGES_EXTRACT}`, window.location.href))
           .then(response => (response.ok ? response.json() : null)))
         : null;
-      // Park footways (parkPaths.ts, feedback 8ad71fbf): off unless `?parkPaths=1`. Off fetches nothing, so the graph is
+      // Park footways (parkPaths.ts, feedback 8ad71fbf): on by default, `?parkPaths=0` off. Off fetches nothing, so the graph is
       // unchanged; missing data or a stale bundle only loses the park paths.
       const parkPathsOn = travelMode === 'car' && city.id === 'amsterdam' && SURFACE
         && typeof SURFACE.parkPathsEnabled === 'function' && SURFACE.parkPathsEnabled(window.location.search);

@@ -110,8 +110,10 @@ test('park footways join through admitRideableWays only with inPark; without it 
   assert.deepEqual(on.added.map((e) => [e.osm, e.klass]), [['w10', 'rideable'], ['w30', 'park']]);
   // The first features are the D2 ones, unchanged.
   assert.deepEqual(on.features.slice(0, off.features.length), off.features);
-  // The runtime flag: off by default, on with ?parkPaths=1.
-  assert.equal(parkPathsEnabled(''), false);
+  // The runtime flag: on by default since 12-12; `?parkPaths=0` off.
+  assert.equal(parkPathsEnabled(''), true);
+  assert.equal(parkPathsEnabled('?parkPaths=0'), false);
+  assert.equal(parkPathsEnabled('?x=1&parkPaths=off'), false);
   assert.equal(parkPathsEnabled('?parkPaths=1'), true);
   assert.equal(parkPathsEnabled('?x=2&parkPaths=on'), true);
   assert.equal(parkPathsEnabled('?parkPaths=0', true), false);

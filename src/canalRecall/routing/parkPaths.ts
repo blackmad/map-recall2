@@ -14,9 +14,9 @@
  * extract, appended after the streets and the walk links by osm-loader.js, as
  * the walk links are. The ways carry no name, so they are never a quiz street.
  *
- * Runtime half, exported through the road-surface bundle. Off unless
- * `?parkPaths=1` (the integrator flips the default); off loads nothing, so the
- * graph is byte-identical.
+ * Runtime half, exported through the road-surface bundle. On by default since
+ * the 12-12 A/B round; `?parkPaths=0` turns it off and then loads nothing, so
+ * the graph is byte-identical to before.
  */
 export type LatLon = [number, number];
 
@@ -40,8 +40,8 @@ export interface ParkPathsExtract {
 /** The extract, relative to the city's extract path. */
 export const PARK_PATHS_EXTRACT = 'park-paths-v1.json';
 export const PARK_PATHS_FLAG = 'parkPaths';
-/** The default when the page says nothing. Off until the integrator's ride at the 8ad71fbf pose. */
-export const PARK_PATHS_DEFAULT = false;
+/** The default when the page says nothing: on since the 12-12 A/B round (ride at the 8ad71fbf pose). */
+export const PARK_PATHS_DEFAULT = true;
 
 /** `?parkPaths=1|true|on` turns park paths on, `=0|false|off` off; otherwise the default. */
 export function parkPathsEnabled(search: string, fallback = PARK_PATHS_DEFAULT): boolean {
