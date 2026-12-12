@@ -4,6 +4,7 @@
  * face's front draws windows; the wall round the corner is plain massing).
  *
  *   node --import tsx scripts/look/blank-walls-chunks.ts --tile <x/y> [--tsv out]
+ *   node --import tsx scripts/look/blank-walls-chunks.ts --all [--tsv out]      every installed chunk, city-wide
  *
  * For every chunk whose anchor lies on the tile: the GLB's triangles in materials named `*_glass` are placed in the
  * world by the chunk's instance (instances.ts: model +X on compass bearing 90 + northOffsetDegrees, +Z the outward
@@ -23,48 +24,65 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 const EX = path.join(ROOT, 'public/data/extracts/amsterdam');
 const argv = process.argv.slice(2);
 const opt = (k: string) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
-const tile = opt('--tile')!;
-const [tx, ty] = tile.split('/').map(Number);
+const all = argv.includes('--all');
+const tile = all ? 'all' : opt('--tile')!;
+const [tx, ty] = all ? [NaN, NaN] : tile.split('/').map(Number);
 const tileOf = (lng: number, lat: number) => { const n = 2 ** 14, r = lat * Math.PI / 180; return [Math.floor(((lng + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)] as const; };
 const short = (id: string) => id.replace(/^NL\.IMBAG\.Pand\./, '');
 const LAT0 = 52.37, KX = 111_320 * Math.cos(LAT0 * Math.PI / 180), KY = 111_320;
 const loc = (lng: number, lat: number): [number, number] => [(lng - 4.9) * KX, (lat - LAT0) * KY];
 const inRing = (x: number, y: number, r: ReadonlyArray<readonly [number, number]>) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 
-// Footprints on the tile and its neighbours.
+// Footprints, read per z14 tile on demand (a chunk sees its anchor tile and the eight round it).
 type Foot = { id: string; h: number; rings: Array<Array<[number, number]>> };
-const feet: Foot[] = [];
-for (const x of [tx - 1, tx, tx + 1]) for (const y of [ty - 1, ty, ty + 1]) {
-  const f = path.join(EX, `building-tiles/14/${x}/${y}.geojson.gz`); if (!fs.existsSync(f)) continue;
-  for (const ft of JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString()).features) {
+const tileFeet = new Map<string, Foot[]>();
+function feetOfTile(x: number, y: number): Foot[] {
+  const k = `${x}/${y}`; let l = tileFeet.get(k); if (l) return l; l = [];
+  const f = path.join(EX, `building-tiles/14/${x}/${y}.geojson.gz`);
+  if (fs.existsSync(f)) for (const ft of JSON.parse(zlib.gunzipSync(fs.readFileSync(f)).toString()).features) {
     const g = ft.geometry, polys: number[][][][] = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-    feet.push({ id: short(String(ft.properties.id)), h: Number(ft.properties.height) || 0, rings: polys.flatMap(p => p.map(r => r.map(([lng, lat]) => loc(lng, lat)))) });
+    l.push({ id: short(String(ft.properties.id)), h: Number(ft.properties.height) || 0, rings: polys.flatMap(p => p.map(r => r.map(([lng, lat]) => loc(lng, lat)))) });
   }
+  tileFeet.set(k, l); return l;
 }
-const footById = new Map(feet.map(f => [f.id, f]));
+const feetNear = (x: number, y: number): Foot[] => { const o: Foot[] = []; const seen = new Set<string>(); for (const a of [x - 1, x, x + 1]) for (const b of [y - 1, y, y + 1]) for (const f of feetOfTile(a, b)) if (!seen.has(f.id)) { seen.add(f.id); o.push(f); } return o; };
 
-// Street centrelines.
+// Street centrelines (with names), on a 50 m grid.
 type Seg = [number, number, number, number];
-const segs: Seg[] = [];
-for (const s of JSON.parse(fs.readFileSync(path.join(EX, 'streets-routing.json'), 'utf8')) as Array<{ path: [number, number][] }>) for (let i = 0; i + 1 < s.path.length; i++) {
-  const a = loc(s.path[i][1], s.path[i][0]), b = loc(s.path[i + 1][1], s.path[i + 1][0]); segs.push([a[0], a[1], b[0], b[1]]);
+const segName = new Map<Seg, string>();
+const segGrid = new Map<string, Seg[]>();
+const G = 50;
+for (const s of JSON.parse(fs.readFileSync(path.join(EX, 'streets-routing.json'), 'utf8')) as Array<{ name?: string; highway: string; path: [number, number][] }>) for (let i = 0; i + 1 < s.path.length; i++) {
+  const a = loc(s.path[i][1], s.path[i][0]), b = loc(s.path[i + 1][1], s.path[i + 1][0]), seg: Seg = [a[0], a[1], b[0], b[1]];
+  segName.set(seg, s.name || `(${s.highway})`);
+  const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 25)), keys = new Set<string>();
+  for (let k = 0; k <= n; k++) keys.add(`${Math.floor((a[0] + (b[0] - a[0]) * k / n) / G)},${Math.floor((a[1] + (b[1] - a[1]) * k / n) / G)}`);
+  for (const k of keys) { let l = segGrid.get(k); if (!l) segGrid.set(k, l = []); l.push(seg); }
 }
-function rayHit(ox: number, oy: number, dx: number, dy: number, list: Iterable<Seg>, maxT: number): number {
-  let best = Infinity;
-  for (const [ax, ay, bx, by] of list) {
+function segsNear(x: number, y: number, r: number): Seg[] {
+  const out = new Set<Seg>();
+  for (let gx = Math.floor((x - r) / G); gx <= Math.floor((x + r) / G); gx++) for (let gy = Math.floor((y - r) / G); gy <= Math.floor((y + r) / G); gy++) for (const s of segGrid.get(`${gx},${gy}`) ?? []) out.add(s);
+  return [...out];
+}
+function rayHit(ox: number, oy: number, dx: number, dy: number, list: Iterable<Seg>, maxT: number): number { return raySeg(ox, oy, dx, dy, list, maxT).t; }
+function raySeg(ox: number, oy: number, dx: number, dy: number, list: Iterable<Seg>, maxT: number): { t: number; seg: Seg | null } {
+  let best = Infinity, bs: Seg | null = null;
+  for (const sg of list) {
+    const [ax, ay, bx, by] = sg;
     const ex = bx - ax, ey = by - ay, den = dx * ey - dy * ex; if (Math.abs(den) < 1e-12) continue;
     const t = ((ax - ox) * ey - (ay - oy) * ex) / den, s = ((ax - ox) * dy - (ay - oy) * dx) / den;
-    if (t > 0.05 && t < maxT && s >= 0 && s <= 1 && t < best) best = t;
+    if (t > 0.05 && t < maxT && s >= 0 && s <= 1 && t < best) { best = t; bs = sg; }
   }
-  return best;
+  return { t: best, seg: bs };
 }
 
 const chunks = (JSON.parse(fs.readFileSync(path.join(ROOT, 'public/canal-drive/ordinary-buildings-data/chunks.json'), 'utf8')).chunks ?? []) as Array<{ id: string; category?: string; modelUrl: string; instance?: { anchor: [number, number]; northOffsetDegrees: number; mirror?: boolean }; suppress?: string[] }>;
-const rows: string[] = ['chunk\tcategory\tpand\tedge\tlenM\tfacesDeg\tmidLng\tmidLat\tglassM2\tparty\tstreet\tstreetM\tblank'];
+const rows: string[] = ['chunk\tcategory\tpand\tedge\tlenM\tfacesDeg\tmidLng\tmidLat\tglassM2\tparty\tstreet\tstreetM\tblank\tstreetName'];
 let nChunks = 0;
 for (const c of chunks) {
   if (!c.instance) continue;
-  const [cx, cy] = tileOf(c.instance.anchor[0], c.instance.anchor[1]); if (cx !== tx || cy !== ty) continue;
+  const [cx, cy] = tileOf(c.instance.anchor[0], c.instance.anchor[1]); if (!all && (cx !== tx || cy !== ty)) continue;
+  const feet = feetNear(cx, cy), footById = new Map(feet.map(f => [f.id, f]));
   const file = path.join(ROOT, 'public/canal-drive', c.modelUrl.replace(/^\.\//, '').replace(/\?.*$/, ''));
   if (!fs.existsSync(file)) { console.error(`${c.id}: no GLB ${file}`); continue; }
   nChunks++;
@@ -106,19 +124,19 @@ for (const c of chunks) {
         let inside = 0;
         for (const s of [0.1, 0.3, 0.5, 0.7, 0.9]) { const px = x0 + (x1 - x0) * s + nx * 0.4, py = y0 + (y1 - y0) * s + ny * 0.4; if (feet.some(o => o.id !== id && o.h >= f.h - 1 && o.rings.some(rr => inRing(px, py, rr)))) inside++; }
         const mxm = (x0 + x1) / 2, mym = (y0 + y1) / 2;
-        const near = segs.filter(s => Math.min(Math.hypot(s[0] - mxm, s[1] - mym), Math.hypot(s[2] - mxm, s[3] - mym)) < 35 + Math.hypot(s[2] - s[0], s[3] - s[1]));
+        const near = segsNear(mxm, mym, 35);
         const block: Seg[] = [];
         for (const o of feet) if (o.id !== id) for (const rr of o.rings) for (let k = 0; k + 1 < rr.length; k++) if (Math.hypot(rr[k][0] - mxm, rr[k][1] - mym) < 60) block.push([rr[k][0], rr[k][1], rr[k + 1][0], rr[k + 1][1]]);
-        let streetM = Infinity;
+        let streetM = Infinity, streetName = '';
         for (const s of [0.2, 0.5, 0.8]) for (const deg of [0, 30, -30]) {
           const ox = x0 + (x1 - x0) * s + nx * 0.05, oy = y0 + (y1 - y0) * s + ny * 0.05, rr = deg * Math.PI / 180;
           const dx = nx * Math.cos(rr) - ny * Math.sin(rr), dy = nx * Math.sin(rr) + ny * Math.cos(rr);
-          const hit = rayHit(ox, oy, dx, dy, near, 30); if (!(hit < 30)) continue;
+          const r = raySeg(ox, oy, dx, dy, near, 30), hit = r.t; if (!(hit < 30)) continue;
           if (rayHit(ox, oy, dx, dy, block, hit) < hit) continue;
-          streetM = Math.min(streetM, hit);
+          if (hit < streetM) { streetM = hit; streetName = segName.get(r.seg!) ?? ''; }
         }
         const faces = Math.round((Math.atan2(nx, ny) * 180 / Math.PI + 360) % 360);
-        rows.push([c.id, c.category ?? '', id, i, len.toFixed(2), faces, (4.9 + mxm / KX).toFixed(6), (LAT0 + mym / KY).toFixed(6), gl.toFixed(1), inside >= 3, streetM < 30, streetM < 30 ? streetM.toFixed(1) : -1, gl < 0.05].join('\t'));
+        rows.push([c.id, c.category ?? '', id, i, len.toFixed(2), faces, (4.9 + mxm / KX).toFixed(6), (LAT0 + mym / KY).toFixed(6), gl.toFixed(1), inside >= 3, streetM < 30, streetM < 30 ? streetM.toFixed(1) : -1, gl < 0.05, streetName].join('\t'));
       }
     });
   }
