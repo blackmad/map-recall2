@@ -70,8 +70,9 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   - Hudsonhof (evertsen-91-135): the front's measured brick reads olive (`#473a28`), the photo is red-brown. Needs a
     new wall measurement. Storey heights leave about 1.5 m of brick above the band (photo about 1 m).
   - Rokin skewed windows (note 742e70e9): need an in-browser frame before a fix.
-  - Five returns where a shop wraps the corner but `kitRetail` misses it (kinker-2-30 157476, blasius 143521, and
-    three more): the return then draws plain.
+  - Five returns where a shop wraps the corner but `kitRetail` misses it: kinker-2-30 157476 and blasius 143521
+    draw a copied residential ground (`ppd`, `ppppd`) where the photo has the shop; kinker-206-242 236953,
+    hooft-111-133 158051 and hooft-29-63 155334 draw plain. `returns[].ground` cannot state a shop yet.
   - Dam notes b9fa4591 and 7c214fe8 are landmark walls, with the landmark owner.
 - **Round-3 defaults, harms left open:**
   - `wallSurface`: the brick reads somewhat lighter than the photographs (lightness held by the 2026-10-16
