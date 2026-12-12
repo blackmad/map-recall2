@@ -162,6 +162,11 @@ export const DEPTH_POSE_DEFS = [
  { name: 'flat-roof-109385', at: [4.858351, 52.366006] as LngLat, headingDeg: 337 },
  { name: 'flat-roof-116316', at: [4.860539, 52.368723] as LngLat, headingDeg: 190 },
  { name: 'flat-roof-114520', at: [4.860938, 52.366432] as LngLat, headingDeg: 341 },
+  // `?annexes` (lane blank-walls, 2026-12-12; with bare-box-092454-426e6067): linked annexes facing a street, a low
+  // garden annex against its house on Lijnbaansgracht (0363100012168437) and one on Valeriusplein (0363100012228520,
+  // a HouseSpec host).
+ { name: 'annex-168437', at: [4.87712, 52.374209] as LngLat, headingDeg: 284 },
+ { name: 'annex-228520', at: [4.864566, 52.35229] as LngLat, headingDeg: 114 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

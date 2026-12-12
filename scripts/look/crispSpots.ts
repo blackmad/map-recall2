@@ -105,4 +105,6 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'flat-roof-109385', center: [4.858232734525853, 52.366176127142616], zoom: 20.63892119110209, bearing: 337, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'flat-roof-116316', center: [4.860486437391859, 52.368540988434916], zoom: 20.63883245901335, bearing: 190, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'flat-roof-114520', center: [4.86083945693385, 52.366606750163406], zoom: 20.63890727932182, bearing: 341, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'annex-168437', center: [4.8768262588868, 52.37425371185641], zoom: 20.638653270088543, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'annex-228520', center: [4.864842423731416, 52.35221482718302], zoom: 20.63936899694664, bearing: 114, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
