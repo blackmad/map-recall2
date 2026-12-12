@@ -8,9 +8,9 @@
     "id": "chunk-face-wallen-oza-41-57",
     "category": "street-survey",
     "name": "face-wallen-oza-41-57",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-oza-41-57.glb?asset=92e5f04dd1f76fc6",
-    "sha256": "92e5f04dd1f76fc65ef47602d88ae1f2dccd062bcd101c77d89d9e568ff8db07",
-    "bytes": 434412,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-oza-41-57.glb?asset=b3248e8004c786eb",
+    "sha256": "b3248e8004c786eb361d675443b60f12b7c1de997d6f6a279412d577704d7c33",
+    "bytes": 434500,
     "triangles": 17936,
     "primitives": 38,
     "instance": {
@@ -748,7 +748,7 @@
        ],
        "max": [
         22.089,
-        16.412,
+        16.442,
         1.246
        ]
       },
@@ -904,17 +904,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-oza-41-57.kr.glb?asset=12373a304d89e797",
-     "sha256": "12373a304d89e79739536a68dd01e4a1e8e889fae836a6e29ad4f3be4145deff",
-     "bytes": 434788,
-     "triangles": 17950,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-oza-41-57.kr.glb?asset=4e4d6084cfda3cff",
+     "sha256": "4e4d6084cfda3cff8a98b5465344f6b89360b048006d0c9117e10a22e03b2cb9",
+     "bytes": 436564,
+     "triangles": 18014,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "92e5f04dd1f76fc6",
+     "sourceHash": "b3248e8004c786eb",
      "buildVersion": 4,
-     "bytes": 49408,
-     "triangles": 1499
+     "bytes": 49028,
+     "triangles": 1485
     }
    }
   }

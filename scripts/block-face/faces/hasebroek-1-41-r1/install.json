@@ -491,10 +491,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.kr.glb?asset=400ee9575212a5ae",
-     "sha256": "400ee9575212a5ae01bd5ab4029d605ab8a73da24570df7095a7ad5cc6e11dbf",
-     "bytes": 279224,
-     "triangles": 11618,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-1-41-r1.kr.glb?asset=8ebd695c6d18d714",
+     "sha256": "8ebd695c6d18d714e35b67821e76114c86518b6f41e7a1526476d9e5014932bc",
+     "bytes": 280368,
+     "triangles": 11676,
      "asOf": "2026-11-14"
     },
     "lod2": {

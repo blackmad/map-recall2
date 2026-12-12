@@ -836,10 +836,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-124-138.kr.glb?asset=871f55c82222c6da",
-     "sha256": "871f55c82222c6da8075bf20528f8b5154c3469b33e4c0241eccfec02a9099eb",
-     "bytes": 331148,
-     "triangles": 15110,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-124-138.kr.glb?asset=d722d42d83cd10bf",
+     "sha256": "d722d42d83cd10bf14436182200faea6ed73b9385e089aded6cc486e3c104bb8",
+     "bytes": 332172,
+     "triangles": 15168,
      "asOf": "2026-11-14"
     },
     "lod2": {

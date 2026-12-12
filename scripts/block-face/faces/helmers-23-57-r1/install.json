@@ -364,10 +364,10 @@
      "triangles": 1481
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-23-57-r1.kr.glb?asset=be2d810bec973a98",
-     "sha256": "be2d810bec973a98591b87952a2c04ff244d919eebea51dc5436afc8526bdae9",
-     "bytes": 183248,
-     "triangles": 7073,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-23-57-r1.kr.glb?asset=2d82cd7260f74184",
+     "sha256": "2d82cd7260f74184b37c76f7f91aa8030edaf34af37834094ef60df4f626e7c1",
+     "bytes": 195432,
+     "triangles": 7260,
      "asOf": "2026-11-14"
     }
    }

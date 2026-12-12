@@ -1745,10 +1745,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-2-30.kr.glb?asset=854255ac98c25f50",
-     "sha256": "854255ac98c25f50efac72f1b148976f185ac3fe43006cb0869ceadbcfa74e51",
-     "bytes": 670028,
-     "triangles": 31403,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-2-30.kr.glb?asset=ae08b6642a0f2f12",
+     "sha256": "ae08b6642a0f2f12addfd7913aa3cb1be2dda2c4acfc305e36dd6e1cbdc98a34",
+     "bytes": 671776,
+     "triangles": 31471,
      "asOf": "2026-11-14"
     },
     "lod2": {

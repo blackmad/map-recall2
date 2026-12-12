@@ -1033,10 +1033,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-17-33.kr.glb?asset=a9dca245cad70624",
-     "sha256": "a9dca245cad7062442c71d7c5e1148a03f7f99949b79282b88a8a86340da42fa",
-     "bytes": 434000,
-     "triangles": 16362,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-17-33.kr.glb?asset=ce7ed60b59380ec9",
+     "sha256": "ce7ed60b59380ec98842b92596bff5c664927902ebf3e77f66286d0f59f6b559",
+     "bytes": 438768,
+     "triangles": 16552,
      "asOf": "2026-11-14"
     },
     "lod2": {
