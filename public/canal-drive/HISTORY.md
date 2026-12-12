@@ -37,6 +37,7 @@
   - The first runs through the runner found the unit cache refusing both audits, which would have made them run in every gate. Two causes, both fixed:
     - TypeScript, loaded for the code key, asks for its own file under a case-swapped path (`/uSERS/…/NODE_MODULES/…`); `locate` now knows a package path in any letter case.
     - `prune` read file times inside `derived.ts`, and a unit that loads such code is never cached. It moved to `scripts/gate/derivedPrune.ts`, which only the runner loads; a test keeps both patterns out of the modules the audits load.
+- **Full gate on the lane merged with round 46.** 1,044 passed, 0 failed, cold, in 14.2 minutes on a quiet machine (load 6 rising to 30 under the gate itself; the same cold run took 57–76 minutes at load 60–100 on 12-11). The run also warmed the shared cache for this tree: `--plan` afterwards has 43 of 1,016 units to run, about 2 minutes.
 - **Not done: `audit:landmark-filler`.** Half its time decodes 1,384 models into 9.8 M occupied cells; the other half scans 350,902 tile features against all of them. Remembering per-model occupancy means storing those cells per code version for about 2×. It stays on the board.
 - **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
   - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.
