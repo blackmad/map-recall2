@@ -3,14 +3,14 @@
  "face": "hooft-30-78",
  "chunks": [
   {
-   "seq": 214,
+   "seq": 206,
    "entry": {
     "id": "chunk-face-hooft-30-78",
     "category": "street-survey",
     "name": "face-hooft-30-78",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-30-78.glb?asset=3069a8e9417f04af",
-    "sha256": "3069a8e9417f04af808ad48c734063573c2deda90c8e7dbc70153591f6ce9740",
-    "bytes": 739176,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-30-78.glb?asset=5f5fa17d5253bca9",
+    "sha256": "5f5fa17d5253bca977a960dc8183b59459ea489d3eeaa512e00c7ab61f62c4bd",
+    "bytes": 739224,
     "triangles": 29553,
     "primitives": 92,
     "instance": {
@@ -2595,16 +2595,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-30-78.kr.glb?asset=be534c8e4f4fac26",
-     "sha256": "be534c8e4f4fac264f399fe770cd59c2ce2549c8f639cc1006bce7152cb525db",
-     "bytes": 756972,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-30-78.kr.glb?asset=f46d731dc3174910",
+     "sha256": "f46d731dc31749104d30555e905582ac5f9aa172bfefed9355323157168fa317",
+     "bytes": 757020,
      "triangles": 30575,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "3069a8e9417f04af",
+     "sourceHash": "5f5fa17d5253bca9",
      "buildVersion": 4,
-     "bytes": 53880,
+     "bytes": 53916,
      "triangles": 1492
     }
    }

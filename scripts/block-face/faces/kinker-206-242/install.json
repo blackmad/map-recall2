@@ -3,14 +3,14 @@
  "face": "kinker-206-242",
  "chunks": [
   {
-   "seq": 198,
+   "seq": 218,
    "entry": {
     "id": "chunk-face-kinker-206-242",
     "category": "street-survey",
     "name": "face-kinker-206-242",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-206-242.glb?asset=979239ecd7ae3618",
-    "sha256": "979239ecd7ae3618386ed232d3cccef03ac91ce7bbd1de6b30373cef4b41b9a3",
-    "bytes": 615752,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-206-242.glb?asset=b7e86b2ba33d5f13",
+    "sha256": "b7e86b2ba33d5f13f568a51edb6b1b69cf196757056c4942c5c3663c3c8b2279",
+    "bytes": 615804,
     "triangles": 26432,
     "primitives": 56,
     "instance": {
@@ -1641,16 +1641,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-206-242.kr.glb?asset=7f6f1f4b3d063742",
-     "sha256": "7f6f1f4b3d063742a3e4851702ee89a76b3cc65b90d4ebf72fb86cba16150534",
-     "bytes": 626888,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-206-242.kr.glb?asset=5892563b6131e439",
+     "sha256": "5892563b6131e439d4c9d10d4b4b6d82342e98dd7e9e8959b532d54ef25833d1",
+     "bytes": 626940,
      "triangles": 26906,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "979239ecd7ae3618",
+     "sourceHash": "b7e86b2ba33d5f13",
      "buildVersion": 4,
-     "bytes": 48532,
+     "bytes": 48572,
      "triangles": 1487
     }
    }

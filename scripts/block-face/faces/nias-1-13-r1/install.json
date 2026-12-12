@@ -3,14 +3,14 @@
  "face": "nias-1-13-r1",
  "chunks": [
   {
-   "seq": 173,
+   "seq": 186,
    "entry": {
     "id": "chunk-face-nias-1-13-r1",
     "category": "street-survey",
     "name": "face-nias-1-13-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.glb?asset=3243a0a26c5f3a4d",
-    "sha256": "3243a0a26c5f3a4daa1223cacdf65488e36dfe909a0dc9a3998e7488e4e491ab",
-    "bytes": 223452,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.glb?asset=5b4c440d1f8af8f8",
+    "sha256": "5b4c440d1f8af8f8de6f579f1d04ef584d4390cb99c64c662ae1e1257b49044f",
+    "bytes": 223504,
     "triangles": 8954,
     "primitives": 27,
     "instance": {
@@ -699,16 +699,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.kr.glb?asset=01e02cd8cc4b2c12",
-     "sha256": "01e02cd8cc4b2c1290ff69fa9bddd863222d5c84c5611919a20770158a45faa8",
-     "bytes": 230276,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.kr.glb?asset=c4e08187f9f7b71a",
+     "sha256": "c4e08187f9f7b71af255f1099e8f0e2fd8a0296a9c8c6b43c134875722575fae",
+     "bytes": 230332,
      "triangles": 9158,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "3243a0a26c5f3a4d",
+     "sourceHash": "5b4c440d1f8af8f8",
      "buildVersion": 4,
-     "bytes": 34192,
+     "bytes": 34232,
      "triangles": 975
     }
    }

@@ -3,14 +3,14 @@
  "face": "kraaipan-41-45-r1",
  "chunks": [
   {
-   "seq": 185,
+   "seq": 198,
    "entry": {
     "id": "chunk-face-kraaipan-41-45-r1",
     "category": "street-survey",
     "name": "face-kraaipan-41-45-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kraaipan-41-45-r1.glb?asset=f909ec487cbbf72c",
-    "sha256": "f909ec487cbbf72ced056b34877f23328e154a22a2f80ada3680d0a51a424f05",
-    "bytes": 70292,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kraaipan-41-45-r1.glb?asset=e91e1f0d228d0a28",
+    "sha256": "e91e1f0d228d0a282673811fe6e884b61c78c73377ecceaaa75e82f3ae2ad69e",
+    "bytes": 70344,
     "triangles": 2197,
     "primitives": 11,
     "instance": {
@@ -293,9 +293,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "f909ec487cbbf72c",
+     "sourceHash": "e91e1f0d228d0a28",
      "buildVersion": 4,
-     "bytes": 35024,
+     "bytes": 35060,
      "triangles": 1496
     }
    }

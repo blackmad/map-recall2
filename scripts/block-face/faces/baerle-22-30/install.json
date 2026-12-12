@@ -3,14 +3,14 @@
  "face": "baerle-22-30",
  "chunks": [
   {
-   "seq": 219,
+   "seq": 212,
    "entry": {
     "id": "chunk-face-baerle-22-30",
     "category": "street-survey",
     "name": "face-baerle-22-30",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-22-30.glb?asset=fefc98aab8075723",
-    "sha256": "fefc98aab807572300aa91fcf4ca6316d277c0bc6db321bd5bca84a069f1ae1d",
-    "bytes": 205160,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-22-30.glb?asset=db6ba81c002d741d",
+    "sha256": "db6ba81c002d741d2ab6d8ad1c837bf6d6751d9c336f3b1297673a2eb14fedb5",
+    "bytes": 205212,
     "triangles": 7308,
     "primitives": 32,
     "instance": {
@@ -418,9 +418,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "fefc98aab8075723",
+     "sourceHash": "db6ba81c002d741d",
      "buildVersion": 4,
-     "bytes": 43024,
+     "bytes": 43064,
      "triangles": 1266
     }
    }

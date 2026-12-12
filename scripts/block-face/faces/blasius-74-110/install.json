@@ -3,14 +3,14 @@
  "face": "blasius-74-110",
  "chunks": [
   {
-   "seq": 193,
+   "seq": 213,
    "entry": {
     "id": "chunk-face-blasius-74-110",
     "category": "street-survey",
     "name": "face-blasius-74-110",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-blasius-74-110.glb?asset=a232de9be6d9d368",
-    "sha256": "a232de9be6d9d368f72b98545c8d6478cceee60baf0ad6270e53065528177c6e",
-    "bytes": 761580,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-blasius-74-110.glb?asset=ca1aeede4c594e02",
+    "sha256": "ca1aeede4c594e02b12f7d0469718cf97f2859ac26cfe62d8aa07e48418e0a02",
+    "bytes": 761632,
     "triangles": 32419,
     "primitives": 62,
     "instance": {
@@ -2247,9 +2247,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "a232de9be6d9d368",
+     "sourceHash": "ca1aeede4c594e02",
      "buildVersion": 4,
-     "bytes": 45224,
+     "bytes": 45264,
      "triangles": 1461
     }
    }

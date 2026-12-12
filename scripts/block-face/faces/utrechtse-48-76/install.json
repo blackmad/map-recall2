@@ -3,14 +3,14 @@
  "face": "utrechtse-48-76",
  "chunks": [
   {
-   "seq": 211,
+   "seq": 184,
    "entry": {
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a6a59fd86a197e86",
-    "sha256": "a6a59fd86a197e862568773f8e59ea45eae09d4285942d5f787bddac0b3028a0",
-    "bytes": 489388,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=671d5d1060a505b1",
+    "sha256": "671d5d1060a505b165295667cc29fb2cc0c3a701c2785dd7e59b1eec9bc90255",
+    "bytes": 489496,
     "triangles": 19180,
     "primitives": 55,
     "instance": {
@@ -1139,16 +1139,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b108a1e9db033c77",
-     "sha256": "b108a1e9db033c77776d725b93f14ab886a5e96c67c3e5b6ca5669e761236f10",
-     "bytes": 497728,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b2b9a60c7ccab2e7",
+     "sha256": "b2b9a60c7ccab2e7b02b3587c429894d24b50996c7d1ade63a0d7d76b09a03e6",
+     "bytes": 497836,
      "triangles": 19462,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "a6a59fd86a197e86",
+     "sourceHash": "671d5d1060a505b1",
      "buildVersion": 4,
-     "bytes": 53760,
+     "bytes": 53840,
      "triangles": 1494
     }
    }

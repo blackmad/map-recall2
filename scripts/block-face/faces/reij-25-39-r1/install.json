@@ -3,14 +3,14 @@
  "face": "reij-25-39-r1",
  "chunks": [
   {
-   "seq": 184,
+   "seq": 197,
    "entry": {
     "id": "chunk-face-reij-25-39-r1",
     "category": "street-survey",
     "name": "face-reij-25-39-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-reij-25-39-r1.glb?asset=a90d32dfea834832",
-    "sha256": "a90d32dfea834832ad816edeeb7254527f251d7053f1d160b43289c603e6b3b3",
-    "bytes": 148804,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-reij-25-39-r1.glb?asset=8613d4a70b1e7d14",
+    "sha256": "8613d4a70b1e7d143015aef3a3b6d373a684a3fc434c78d59a9811852eeaa0ca",
+    "bytes": 148856,
     "triangles": 5438,
     "primitives": 14,
     "instance": {
@@ -624,9 +624,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "a90d32dfea834832",
+     "sourceHash": "8613d4a70b1e7d14",
      "buildVersion": 4,
-     "bytes": 36964,
+     "bytes": 37004,
      "triangles": 1410
     }
    }
