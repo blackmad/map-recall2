@@ -322,15 +322,16 @@ export function wallRunsOn(): boolean {
 /** Tests and reports: force the run flag (undefined: read it again). */
 export const resetWallRunsFlag = (v?: boolean) => { runsCached = v; };
 
-// --- buff brick in the run draw (`?runBuff`, default on: today's draw) ------------------------------------------------
+// --- buff brick in the run draw (`?runBuff`, default off: no buff by chance) ------------------------------------------------
 /**
  * Buff brick by the dice. The Oud-West run-colour pilot (2026-12-12, 802 runs read from the city panoramas) found buff on
  * about 3 % of runs where the draw gives it to 10 %, and a blind judge named a buff run where the street has none as the
  * clearest miss (Van Eeghenstraat, Brederodestraat). A red run drawn brown is a mild miss; a buff run among red ones is
- * not. With `?runBuff=0` (RUN_BUFF=0, globalThis.__canalRecallRunBuff = false) an unmeasured run never draws buff: buff
- * appears only where a member was measured buff, the rule paint and render already follow.
+ * not. Default (owner approved 2026-12-12): an unmeasured run never draws buff; buff appears only where a member was
+ * measured buff, the rule paint and render already follow. `?runBuff=1` (RUN_BUFF=1, globalThis.__canalRecallRunBuff =
+ * true) brings back the dice draw; `?runBuff=0` is the default.
  */
-export const RUN_BUFF_DEFAULT = true;
+export const RUN_BUFF_DEFAULT = false;
 export function runBuffEnabled(search?: string | null, env?: string | null): boolean {
   const g = globalThis as { __canalRecallRunBuff?: boolean };
   if (search === undefined && typeof g.__canalRecallRunBuff === 'boolean') return g.__canalRecallRunBuff;

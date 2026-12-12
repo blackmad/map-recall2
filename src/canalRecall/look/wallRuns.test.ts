@@ -1,7 +1,7 @@
 // Runs (`?wallRuns=1`, lane wall-runs-20261211): one wall per party-wall row / design-unit segment.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { familyDraw, measuredPandWall, mixedHash01, resetWallRunsFlag, runEvidence, runFamilyDraw, runMeasuredWall, runMedianBrick, wallFamilyFor, RUN_PAINT_MIN_MEMBERS, RUN_PAINT_MIN_SHARE, TRUST_LONE_PAINT_IN_RUN, wallRunsEnabled, wallToneJitter, RUN_DRAW_FAMILIES, PAINTED_FAMILIES, type WallFamily, type WallFamilyTable } from './wallFamilies.ts';
+import { familyDraw, measuredPandWall, mixedHash01, resetRunBuffFlag, resetWallRunsFlag, runEvidence, runFamilyDraw, runMeasuredWall, runMedianBrick, wallFamilyFor, RUN_PAINT_MIN_MEMBERS, RUN_PAINT_MIN_SHARE, TRUST_LONE_PAINT_IN_RUN, wallRunsEnabled, wallToneJitter, RUN_DRAW_FAMILIES, PAINTED_FAMILIES, type WallFamily, type WallFamilyTable } from './wallFamilies.ts';
 import { decodeWallRunHexes, wallRows, type RowBuilding } from './wallRows.ts';
 
 const T: WallFamilyTable = {
@@ -35,7 +35,11 @@ test('flag: on by default; ?wallRuns=0, WALL_RUNS=0 or the global set false turn
   assert.equal(withWorkerFlags('w.js', ''), 'w.js');
 });
 
-test('mixed hash: 100 consecutive seeds spread over the brick families', () => {
+test('mixed hash: 100 consecutive seeds spread over the brick families (?runBuff=1: the dice draw)', () => {
+  resetRunBuffFlag(true);
+  try { mixedHashSpread(); } finally { resetRunBuffFlag(); }
+});
+function mixedHashSpread() {
   const counts = new Map<WallFamily, number>();
   for (let i = 0; i < 100; i++) { const d = runFamilyDraw(`du:ring:${15700 + i}`, 1890, 'c19', AT, T)!; counts.set(d.family, (counts.get(d.family) ?? 0) + 1); }
   // Renormalised shares 0.43 / 0.29 / 0.14 / 0.14: each family within a binomial 3-sigma band of 100 draws.
@@ -47,7 +51,7 @@ test('mixed hash: 100 consecutive seeds spread over the brick families', () => {
   // The finaliser spreads seeds that differ only in their last character over [0, 1).
   const u = Array.from({ length: 13 }, (_, i) => mixedHash01(`du:ring:${15751 + i}`, 'family:'));
   assert.ok(Math.max(...u) - Math.min(...u) > 0.5, `spread ${Math.min(...u).toFixed(2)}-${Math.max(...u).toFixed(2)}`);
-});
+}
 
 test('run draw: brick families only, same seed same wall, never painted', () => {
   for (let i = 0; i < 200; i++) {

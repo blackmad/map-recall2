@@ -239,7 +239,7 @@ export function curvedFacets(edges: readonly { x0: number; y0: number; x1: numbe
 }
 
 /**
- * `?narrowFacetWindows` (off by default; NARROW_FACET_WINDOWS=1, globalThis.__canalRecallNarrowFacetWindows; lane
+ * `?narrowFacetWindows` (on by default, owner approved 2026-12-12; `?narrowFacetWindows=0`, NARROW_FACET_WINDOWS=0 or globalThis.__canalRecallNarrowFacetWindows = false turn it off; lane
  * blank-walls-20261212 pass 4): a facet that windowlessFacet blanks, NARROW_FACET_MIN_M wide or more, draws one window
  * that fits instead of plain wall upstairs. The photographs of eleven such facets (1.2 m and up) showed a window on the
  * upper storeys of ten; windowlessFacet left 921 street-facing walls on tiles 8413/5384-5385 with ground windows and no
@@ -252,6 +252,7 @@ export function curvedFacets(edges: readonly { x0: number; y0: number; x1: numbe
  * One window, centred on the facet, on the run's storey lines. The window sits inside the facet, so it never crosses a
  * joint. Only uv changes: the facet's upper quad samples a window span of the cell instead of the plain cell.
  */
+export const NARROW_FACET_WINDOWS_DEFAULT = true;
 export const NARROW_FACET_MIN_M = 1.2;
 export const NARROW_FACET_MIN_SQUEEZE = 0.7;
 export function narrowFacetWindowsEnabled(search?: string | null, env?: string | null): boolean {
@@ -260,7 +261,7 @@ export function narrowFacetWindowsEnabled(search?: string | null, env?: string |
   let q: string | null = null;
   try { q = search ? new URLSearchParams(search).get('narrowFacetWindows') : null; } catch { /* malformed */ }
   const v = q ?? env ?? null;
-  return v === null || v === '' ? false : v !== '0';
+  return v === null || v === '' ? NARROW_FACET_WINDOWS_DEFAULT : v !== '0';
 }
 let narrowNow: boolean | undefined;
 export function narrowFacetWindowsOn(): boolean {

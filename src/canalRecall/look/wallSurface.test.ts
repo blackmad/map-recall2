@@ -3,17 +3,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MOTTLE_AMP, WALL_SURFACE_DEFAULT, cellNoise, paintSurface, surfaceField, wallSurfaceOn } from './wallSurface.ts';
 
-test('flag: default off; the query, then the global, then the env', () => {
-  assert.equal(WALL_SURFACE_DEFAULT, false);
-  assert.equal(wallSurfaceOn(''), false);
+test('flag: default on; the query, then the global, then the env turn it off', () => {
+  assert.equal(WALL_SURFACE_DEFAULT, true);
+  assert.equal(wallSurfaceOn(''), true);
   assert.equal(wallSurfaceOn('?wallSurface=1'), true);
   assert.equal(wallSurfaceOn('?wallSurface=0'), false);
   const g = globalThis as { __canalRecallWallSurface?: boolean };
-  g.__canalRecallWallSurface = true;
-  try { assert.equal(wallSurfaceOn(), true); assert.equal(wallSurfaceOn('?wallSurface=0'), false); } finally { delete g.__canalRecallWallSurface; }
-  process.env.WALL_SURFACE = '1';
-  try { assert.equal(wallSurfaceOn(), true); } finally { delete process.env.WALL_SURFACE; }
-  assert.equal(wallSurfaceOn(), false);
+  g.__canalRecallWallSurface = false;
+  try { assert.equal(wallSurfaceOn(), false); assert.equal(wallSurfaceOn('?wallSurface=1'), true); } finally { delete g.__canalRecallWallSurface; }
+  process.env.WALL_SURFACE = '0';
+  try { assert.equal(wallSurfaceOn(), false); } finally { delete process.env.WALL_SURFACE; }
+  assert.equal(wallSurfaceOn(), true);
 });
 
 test('noise tiles across the cell and stays in [-1, 1]', () => {

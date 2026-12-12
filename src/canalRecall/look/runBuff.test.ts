@@ -1,7 +1,7 @@
 // `?runBuff=0`: an unmeasured run never draws buff brick; every run that did not land on buff keeps today's wall.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resetRunBuffFlag, runBuffEnabled, runFamilyDraw, type WallFamilyTable } from './wallFamilies.ts';
+import { RUN_BUFF_DEFAULT, resetRunBuffFlag, runBuffEnabled, runFamilyDraw, type WallFamilyTable } from './wallFamilies.ts';
 import { withWorkerFlags } from '../engine/workerPool.ts';
 
 const T: WallFamilyTable = {
@@ -14,17 +14,22 @@ const T: WallFamilyTable = {
 const AT = [4.885, 52.375] as const;
 const seeds = Array.from({ length: 4000 }, (_, i) => `run:${(i * 2654435761 >>> 0).toString(36)}`);
 
-test('flag: on by default; ?runBuff=0, RUN_BUFF=0 or the global set false turn dice buff off', () => {
-  assert.equal(runBuffEnabled('', null), true);
-  assert.equal(runBuffEnabled(null, null), true);
-  assert.equal(runBuffEnabled('?runBuff=0', '1'), false);
+test('flag: off by default (no dice buff); ?runBuff=1, RUN_BUFF=1 or the global set true bring the dice draw back', () => {
+  assert.equal(RUN_BUFF_DEFAULT, false);
+  assert.equal(runBuffEnabled('', null), false);
+  assert.equal(runBuffEnabled(null, null), false);
   assert.equal(runBuffEnabled('?runBuff=1', '0'), true);
-  assert.equal(runBuffEnabled(null, '0'), false);
-  assert.match(withWorkerFlags('worker.js', '?runBuff=0'), /runBuff=0/);
+  assert.equal(runBuffEnabled('?runBuff=0', '1'), false);
+  assert.equal(runBuffEnabled(null, '1'), true);
+  const g = globalThis as { __canalRecallRunBuff?: boolean };
+  g.__canalRecallRunBuff = true;
+  try { assert.equal(runBuffEnabled(), true); assert.equal(runBuffEnabled('?runBuff=0'), false); } finally { delete g.__canalRecallRunBuff; }
+  assert.equal(runBuffEnabled(), false);
+  assert.match(withWorkerFlags('worker.js', '?runBuff=1'), /runBuff=1/);
   assert.doesNotMatch(withWorkerFlags('worker.js', ''), /runBuff/);
 });
 
-test('on (the default): the draw includes buff at about its share', () => {
+test('on (?runBuff=1): the draw includes buff at about its share', () => {
   resetRunBuffFlag(true);
   try {
     const buff = seeds.filter(s => runFamilyDraw(s, 1890, 'c19', AT, T)!.family === 'buff-brick').length;

@@ -92,6 +92,11 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   // Lane A2 (`?runDesign`, look/runDesign.ts): the page global reaches the workers too.
   const rd = (globalThis as { __canalRecallRunDesign?: unknown }).__canalRecallRunDesign;
   if (typeof rd === 'boolean' || rd === 'groups' || rd === 'houses') fwd('runDesign', rd);
+  // Owner-approved defaults 2026-12-12 (runBuff off, flatRoofs/annexes on): a page global reaches the workers too.
+  const dg = globalThis as { __canalRecallRunBuff?: unknown; __canalRecallFlatRoofs?: unknown; __canalRecallAnnexes?: unknown };
+  if (typeof dg.__canalRecallRunBuff === 'boolean') fwd('runBuff', dg.__canalRecallRunBuff);
+  if (typeof dg.__canalRecallFlatRoofs === 'boolean') fwd('flatRoofs', dg.__canalRecallFlatRoofs);
+  if (typeof dg.__canalRecallAnnexes === 'boolean') fwd('annexes', dg.__canalRecallAnnexes);
   if (typeof g.__canalRecallBrickTone === 'number' && Number.isFinite(g.__canalRecallBrickTone)) fwd('brickTone', g.__canalRecallBrickTone);
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }

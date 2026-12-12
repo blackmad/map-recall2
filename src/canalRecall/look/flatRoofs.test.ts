@@ -2,7 +2,7 @@ import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { flatRoofsEnabled, resetFlatRoofs } from './flatRoofs.ts';
+import { FLAT_ROOFS_DEFAULT, flatRoofsEnabled, resetFlatRoofs } from './flatRoofs.ts';
 import { decorateRoof } from '../roofMesh.ts';
 import { wallTopHeightM } from '../threeBuildingMesh.ts';
 import { meshBuildingFor } from '../threeBuildingFeatures.ts';
@@ -16,11 +16,17 @@ const house = (id: string, extra: Record<string, unknown> = {}) => ({ type: 'Fea
   geometry: { type: 'Polygon', coordinates: [ring] } });
 const decorate = (f: ReturnType<typeof house>, on: boolean) => { resetFlatRoofs(on); return decorateRoof(f) as { type: "Feature"; properties: Record<string, unknown>; geometry: unknown }; };
 
-test('flag: off by default; URL, env', () => {
-  assert.equal(flatRoofsEnabled(null, null), false);
-  assert.equal(flatRoofsEnabled('?flatRoofs=1', null), true);
-  assert.equal(flatRoofsEnabled('?flatRoofs=0', '1'), false);
-  assert.equal(flatRoofsEnabled(null, '1'), true);
+test('flag: on by default; off through URL, env and the page global', () => {
+  assert.equal(FLAT_ROOFS_DEFAULT, true);
+  assert.equal(flatRoofsEnabled(null, null), true);
+  assert.equal(flatRoofsEnabled('', ''), true);
+  assert.equal(flatRoofsEnabled('?flatRoofs=0', null), false);
+  assert.equal(flatRoofsEnabled('?flatRoofs=1', '0'), true);
+  assert.equal(flatRoofsEnabled(null, '0'), false);
+  const g = globalThis as { __canalRecallFlatRoofs?: boolean };
+  g.__canalRecallFlatRoofs = false;
+  try { assert.equal(flatRoofsEnabled(), false); assert.equal(flatRoofsEnabled('?flatRoofs=1'), true); } finally { delete g.__canalRecallFlatRoofs; }
+  assert.equal(flatRoofsEnabled(), true);
 });
 
 test('on: a tagged pand the dice would pitch keeps its flat lid and its wall at the tile height', () => {

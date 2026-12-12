@@ -1,8 +1,8 @@
-// `?narrowFacetWindows` (off by default; lane blank-walls-20261212 pass 4): a facet windowlessFacet blanks, 1.2 m or wider,
+// `?narrowFacetWindows` (on by default; lane blank-walls-20261212 pass 4): a facet windowlessFacet blanks, 1.2 m or wider,
 // draws one window that fits. node --import tsx --test <this file>
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { FACET_PIER_M, NARROW_FACET_MIN_SQUEEZE, narrowFacetFit, narrowFacetWindowsEnabled, narrowFacetWindowsOn, resetNarrowFacetWindows, windowlessFacet } from './bentFrontFacets.js';
+import { FACET_PIER_M, NARROW_FACET_WINDOWS_DEFAULT, NARROW_FACET_MIN_SQUEEZE, narrowFacetFit, narrowFacetWindowsEnabled, narrowFacetWindowsOn, resetNarrowFacetWindows, windowlessFacet } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
 import { buildFeatureChunk, ORIGIN } from './threeBuildingFeatures.js';
 import { narrowFacetProbe, windowlessProbe } from './threeBuildingMesh.js';
@@ -13,12 +13,14 @@ const BAY = 4.4;
 /** One window per cell, `widthM` wide at the 4.4 m bay. */
 const one = (widthM: number): OpeningRow => ({ axes: [0.5], width: widthM / BAY, sill: 0.2, head: 0.85 });
 
-test('flag: off by default; URL/env 1 turns it on; the global wins', () => {
-  assert.equal(narrowFacetWindowsEnabled(null, null), false);
-  assert.equal(narrowFacetWindowsEnabled('?narrowFacetWindows=1', null), true);
-  assert.equal(narrowFacetWindowsEnabled('?narrowFacetWindows=0', '1'), false);
-  assert.equal(narrowFacetWindowsEnabled(null, '1'), true);
+test('flag: on by default; URL, env or the global false turn it off; the global wins', () => {
+  assert.equal(NARROW_FACET_WINDOWS_DEFAULT, true);
+  assert.equal(narrowFacetWindowsEnabled(null, null), true);
+  assert.equal(narrowFacetWindowsEnabled('?narrowFacetWindows=0', null), false);
+  assert.equal(narrowFacetWindowsEnabled('?narrowFacetWindows=1', '0'), true);
+  assert.equal(narrowFacetWindowsEnabled(null, '0'), false);
   const g = globalThis as { __canalRecallNarrowFacetWindows?: boolean };
+  g.__canalRecallNarrowFacetWindows = false; try { assert.equal(narrowFacetWindowsOn(), false); } finally { delete g.__canalRecallNarrowFacetWindows; }
   g.__canalRecallNarrowFacetWindows = true; try { assert.equal(narrowFacetWindowsOn(), true); } finally { delete g.__canalRecallNarrowFacetWindows; }
 });
 
