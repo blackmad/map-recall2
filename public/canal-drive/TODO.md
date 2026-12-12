@@ -2730,12 +2730,31 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 ---
 
 ## P1 — The learning model itself
-- **Shop follow-ups (2026-12-11):** kit-dressed block-face shop windows (kitRetail.ts) need the near-room pane split (HEMA block, note 816c73b2; lane/shop-kit-dress); `shopHost` stays off after a 16-pose ride (better at 3–4 of 16); Kinkerstraat 228 narrow maroon frames + "FAT PHILL'S" come from an unknown drawer (note 029bcfd1); `?shopStale=all` swaps (218) need panorama reads; `deckBisect` default after a look at BRU0448/BRU0611; Ryckerbrug end ramp; the chain board reader reads sky in glossy boards (`skyRead` gate added, no chain auto-fixed yet); ordinary-backlog, retail-fit iconic and pools-inventory must be re-run now that they see every routing part; Ferdinand Bolstraat carries 79 k near-room triangles; WG-plein 44-48, Pesthuislaan 31-55, Bastiaansestraat 1-11, WG-plein 100 unbuilt; the pose tool needs a free (unsnapped) camera; Tenkatemarkt: markets off by default and parasols near the facades.
-- **Face recompiles pending (2026-12-11, lane/shops-ride-review 37d11f3670):** the kit pui now closes round a residential door in the shopfront's colour; 18 installed faces change on recompile + kitRetail variant (baerle-14-18, bilder-080336-090492, clercq-236681, kinker-1-29, kinker-120-138, kinker-142-178, kinker-206-242, kinker-244-332, kinker-334-374, kinker-363-371, kinker-49-63, kinker-65-87, kinker-86-110, ruysch-64-124-r1, schuyt-17-33, schuyt-18-34, schuyt-7-15, swinden-383-581-r1); only kinker-206-242 was checked in game. Also the kit-dress `.kd` variant for 85 faces (staged, `kitDressChunks` off) and schuyt-8-16's dormer compile error.
+- **Round 47 queue (from round 46, 2026-12-12):**
+  - **Depth windows and brick tone:** integrate/depth-20261211 11e8753adb, pending a blind read. It needs four
+    bundles and a recompile.
+  - **Centrum look:** 94ccbee2fe was not in round 46 because the build was already running. Re-render the blind3
+    spots on the new data and get a fresh blind judge (blind3 read after 4, before 1, ties 5), then merge it with
+    the flag off (`?centrumLook=1`) for David's ride.
+  - **Landmark far LOD1:** merge ci-frame-counts 89bfd7a332 (heavy-landmark LOD1 at 400 m, 236 GLBs, +15 MB), then
+    rebuild signature-landmarks and signature-placement.
+  - **Tests and other lanes:**
+    - Wire the 111 tests that no npm script runs into REST_CHECKS. The orphan list is in
+      `_integrator-tools/depth-round2-drafts/orphan-tests.txt`; pass it to 2848.
+    - Ping 2848 to land landmark-audit-memo 43c73ad1ed.
+  - **Red on main:** analytics/schema, designUnits/draw, gardenRooms, houseSpec/beltHaarlemmer, nodeFrame fog
+    (500 != 180), ownGround/crossingAudit (hangs), audit-frontages.
+- **Round 46 re-reads (2026-12-12):**
+  - Rerun `review:sheet --id=jan-swammerdam-complex --inventory` and
+    `review:sheet --id=reade-overtoom-283 --inventory --eye=4.74` when the machine is quiet.
+  - After the build-manual-landmarks rerun, confirm `check:manual-landmarks` and `check:landmark-lods`. The
+    monument lane changed the kit hash, and custom-models built its four GLBs on the old kit.
+- **Shop follow-ups (2026-12-11):** kit-dressed block-face shop windows (kitRetail.ts) need the near-room pane split (HEMA block, note 816c73b2; lane/shop-kit-dress); `shopHost` stays off after a 16-pose ride (better at 3–4 of 16); Kinkerstraat 228 narrow maroon frames + "FAT PHILL'S" come from an unknown drawer (note 029bcfd1); `?shopStale=all` swaps (218) need panorama reads; Ryckerbrug end ramp; the chain board reader reads sky in glossy boards (`skyRead` gate added, no chain auto-fixed yet); ordinary-backlog, retail-fit iconic and pools-inventory must be re-run now that they see every routing part; Ferdinand Bolstraat carries 79 k near-room triangles; WG-plein 44-48, Pesthuislaan 31-55, Bastiaansestraat 1-11, WG-plein 100 unbuilt; the pose tool needs a free (unsnapped) camera.
+- **Kit faces after round 46 (2026-12-12):** the 18 face recompiles with the closed kit pui are installed (HISTORY round 46); only kinker-206-242 was checked in game, so ride two more (a Schuytstraat and a De Clercqstraat face). Still open: the kit-dress `.kd` variant for 85 faces (staged, `kitDressChunks` off; `kitDress` waits on the `shopRooms2` pairing and `install-pending-faces.sh`, 2–3 h in a quiet window) and schuyt-8-16's dormer compile error.
 - **GitHub Pages deploy disabled (David, 2026-12-11):** `gh workflow disable "Deploy to GitHub Pages"`; it uploaded ~590 MB per push and timed out. Firebase/Cloudflare serve the game. Re-enable with `gh workflow enable`; delete the workflow file once the domains are confirmed live.
-- **Round 46: markets default-on during real hours (David, 2026-12-11 "sure").** Merge lane/tenkatemarkt-20261211 3a87079f02, copy scripts/data/markets/market-lines.json to the public extract, set `MARKETS_DEFAULT` in engine/marketLayer.ts to the marketDays schedule (`marketDay=now`), rebuild engine. After deploy: David rides one market on iPhone (phone draw-call budget unmeasured).
-- **CI (2026-12-11):** the Frame counts workflow has failed on every main push since 12-09 (poses never measured, ~1 h); GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
-- **Chain sign follow-ups (2026-12-11, lane/shops-onesource-20261211):** white boards show a faint grey plate behind the letters (retailFront.ts `b.word`; compare shop-small-fixes' `?signFlush=1`); logos wider than 6.5:1 (Cafecito, Het Zwarte Fietsenplan, Burger King) are stretched vertically by the aspect clamp; KPN should draw its logo, not lettering; FEBO set red on white (David 12-11); per-branch measured boards (Leidsestraat, Nieuwendijk 220 read charcoal) await his answer; the Leidsestraat FEBO is hosted on another wall (pand 0363100012169543 "nearest"), being fixed in lane/shops-onesource. Lush draws a light green logo where the photo shows a black board with white LUSH. Intertoys XL unverifiable (its panorama shows a neighbour). Simon Meijssen card still lacks the corner tile return and second awning; archetype frames/awnings on cards are invented, not read.
+- **Markets on iPhone (round 46 shipped them default-on during real hours):** David rides one market on iPhone after deploy; the phone draw-call budget with stalls is unmeasured.
+- **CI (2026-12-11, updated 2026-12-12):** the Frame counts workflow failed on every main push from 12-09; round 46 merged the ci-frame-counts fixes (no redraw when idle, terrace suspend, merged caps, terraces and bike parts). Confirm it is green on the round-46 push. Still over budget: belt-24s +26k triangles (rooms +41k from the shop-interiors cell-room tier), westerkerk +5k. The shadow pass is not counted in glCounters `byOwner` (frame-budget says it is included). GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
+- **Chain sign follow-ups (2026-12-11, lane/shops-onesource-20261211):** logos wider than 6.5:1 (Cafecito, Het Zwarte Fietsenplan, Burger King) are stretched vertically by the aspect clamp; KPN should draw its logo, not lettering; FEBO set red on white (David 12-11); per-branch measured boards (Leidsestraat, Nieuwendijk 220 read charcoal) await his answer; the Leidsestraat FEBO is hosted on another wall (pand 0363100012169543 "nearest"), being fixed in lane/shops-onesource. Lush draws a light green logo where the photo shows a black board with white LUSH. Intertoys XL unverifiable (its panorama shows a neighbour). Simon Meijssen card still lacks the corner tile return and second awning; archetype frames/awnings on cards are invented, not read.
 - **Worker flag list is a hand-kept allowlist copied into four bundles (2026-12-11):** `engine/workerPool.ts` `withWorkerFlags` names every flag the mesh workers may read; it is compiled into three-buildings, building-tiles, own-ground-game and engine, every shop lane edits the same line (merge conflict each time), and a frame run with any of those bundles stale silently shows flag-off (four lanes lost a round to it on 12-11). Replace with one registry module the flags themselves register into (or forward every query parameter), and add a check that all bundles carrying it are rebuilt together.
 - **Bridge follow-ups (F1 2026-11-13, F1b 2026-11-14, HISTORY).** F1b fixed the motorway parapets, the cap steps and the Lelylaan drape.
   - **Still open:**
@@ -3690,6 +3709,30 @@ All 5,333 origins are published (see HISTORY, 2026-09-30).
 ---
 
 ## P2 — Weight and reach
+- **Shop and street flags still off after round 46 (2026-12-12):**
+  - `modelFronts`: model-fronts.json is not published because the tenants are stale.
+  - `laneStrips`, `stopIslands`, `streetDips`, `surveySurface`: built but not yet judged in frames.
+  - `shopHost`: better at 3–4 of 16 poses.
+  - `kitDress`: waits on the `shopRooms2` pairing (Intertoys board, restaurant room) and `install-pending-faces.sh`.
+  - `crispLetters`: consider the level-1 flip in round 47.
+  Each one needs its own A/B pair before it flips.
+- **Shop follow-ups from round 46:**
+  - **Kit board letters:** lettered kit boards read small and thin beside SUN CITY. Scale the letters to the
+    board's height.
+  - **Corner chamfer:** its dark backing reads as a black slab at the Laurierboom. The chamfer should take a door
+    or glass.
+  - **lookAtlas:** `?lookAtlas=extract` is refused while `signFlush` is on, until the shipped atlas is repainted
+    with it.
+  - **Shared shop cells:** `contemporaryFamilyOn` "restrained shop kinds" lets a groundShop in a shopCafe cell draw
+    the shopCafe pui. Judge whether that is a bug. contemporaryFamily.test expects 191 off (185 off, 191 on);
+    this predates round 46.
+- **Grid GLB re-export (props-flags gridWallUvs):** 102 grid GLBs still need `reexport-large.ts --write`, then
+  covers and `check:covers`. Reade Overtoom 283 already has the fix through its rebuild.
+- **Extras on the default path (from the centrum blind read):**
+  - the hoist-beam diagonal and the "+" anchor glyphs;
+  - magenta and yellow strips under windows;
+  - stub gable "fingers";
+  - a pale gable side-wall slab above the roofline (spot 07).
 
 - **KFC on the Damrak draws no board (round 20261123c).** Pand 0363100012179219 (KFC, Damrak, two
   fronts in the 2025 panorama) shows a dark pui with no fascia or logo in the baked world at the house:frames
@@ -5058,6 +5101,8 @@ screenshots (2.3 MB), stable across repeated and parallel runs. Still open:
 ---
 
 ## P3 — Bets worth a spike, on their own branch
+- **Schiphol textures (feedback ef65d82f):** a textures lane for the Schiphol buildings, from the feedback-older
+  board.
 - **Halal Fried Chicken has no official logo (round 20261123c).** It is an own-front chain with
   a set wordmark only; no sourced logo was found. Add one when a source with a URL turns up.
 - **H&M's mark reads modest on long boards (round 20261123c).** The square mark now fills the

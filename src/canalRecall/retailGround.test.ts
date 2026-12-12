@@ -125,6 +125,35 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
 
 test('every template builds a front on its wall, within the plot line rules', () => {
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  // flagCloth (default on since 12-12) hangs the queer bar's flag on a facade pole, which overhangs the pavement as
+  // real flags do; the next test exempts it explicitly. Here the rules hold for the board drawn with it off.
+  const g = globalThis as { __canalRecallFlagCloth?: boolean };
+  g.__canalRecallFlagCloth = false;
+  try { plotLineRules(e); } finally { delete g.__canalRecallFlagCloth; }
+});
+
+// Feedback 515fd246 (flagCloth, default on): the facade flag is the one part of a front exempt from the plot line. Its
+// pole reaches 1.8 m out at 35 degrees, its holder plate is set up to 0.2 m into the masonry, and it hangs between the
+// first-floor windows, above the fascia. Everything else of the front is the flag-off front, triangle for triangle.
+test('flagCloth: the queer bar front is the flag-off front plus a facade flag, the only part over the plot line', () => {
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  const g = globalThis as { __canalRecallFlagCloth?: boolean };
+  const front = (on: boolean) => {
+    g.__canalRecallFlagCloth = on;
+    try { return retailFrontTris({ template: 'queerBar', word: 'TEST', seed: 'x' }, e, 0.3, 6.3, 0, 3.6); } finally { delete g.__canalRecallFlagCloth; }
+  };
+  const on = front(true), off = front(false), offKeys = new Set(off.map(t => JSON.stringify(t)));
+  const flag = on.filter(t => !offKeys.has(JSON.stringify(t)));
+  assert.equal(on.length - flag.length, off.length - 26, 'only the 26-triangle board is replaced');
+  assert.ok(flag.length > 60, `${flag.length} flag triangles`);
+  for (const tri of flag) for (const [x, y, z] of tri.p) {
+    assert.ok(x >= 0.3 && x <= 6.3, `along ${x}`);
+    assert.ok(-y >= -0.2 && -y <= 1.85, `out ${-y}`);
+    assert.ok(z >= 3.6 && z <= 5.8, `up ${z}: above the fascia`);
+  }
+});
+
+function plotLineRules(e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }) {
   for (const t of RETAIL_TEMPLATES) {
     const tris = retailFrontTris({ template: t, word: 'TEST', seed: 'x' }, e, 0.3, 6.3, 0, 3.6);
     const door = retailDoor({ template: t, seed: 'x' }, 0.3, 6.3);
@@ -143,7 +172,7 @@ test('every template builds a front on its wall, within the plot line rules', ()
     assert.equal(retailFrontTris({ template: t, seed: 'x' }, e, 0, 1, 0, 3.6).length, 0);
   }
   assert.ok(FRONT.maxSpanM <= 14);
-});
+}
 
 test('the template extract stamps only once installed', () => {
   const f: { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown } = { type: 'Feature', properties: { id: 'NL.IMBAG.Pand.1' }, geometry: null };

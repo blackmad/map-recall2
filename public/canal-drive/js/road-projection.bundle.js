@@ -40,6 +40,8 @@ var CanalRecallRoadProjection = (() => {
     metresPerDegreeLng: () => metresPerDegreeLng,
     motorOnlyNames: () => motorOnlyNames,
     projectToWorld: () => projectToWorld,
+    roundaboutRingKeys: () => roundaboutRingKeys,
+    roundaboutRingsEnabled: () => roundaboutRingsEnabled,
     segmentBounds: () => segmentBounds,
     simplifyPath: () => simplifyPath,
     snapToRoad: () => snapToRoad,
@@ -234,6 +236,7 @@ var CanalRecallRoadProjection = (() => {
     for (const [name, length] of motor) if (length > share * (total.get(name) ?? 0)) names.add(name);
     return names;
   }
+  var PARK_BICYCLE_DENIED = /* @__PURE__ */ new Set([...BICYCLE_DENIED, "use_sidepath"]);
 
   // src/canalRecall/routing/roadExtract.ts
   var ROAD_EXTRACT_MAGIC = "CRRX";
@@ -392,6 +395,87 @@ var CanalRecallRoadProjection = (() => {
       return decodeRoadExtract(inflated);
     }
     return decodeRoadExtract(bytes);
+  }
+
+  // src/canalRecall/routing/roundaboutRings.ts
+  var ROUNDABOUT_RINGS_FLAG = "roundabouts";
+  var MAX_RADIUS_M = 40;
+  var MAX_ROUNDNESS = 0.15;
+  var MIN_COMPACTNESS = 0.8;
+  var MIN_JOINS = 2;
+  var JOIN_TOLERANCE_M = 1.5;
+  var AREA_HIGHWAYS = /* @__PURE__ */ new Set(["pedestrian", "footway", "path", "steps", "track"]);
+  var pathsOf = (street) => street.paths ?? (street.path ? [street.path] : []);
+  function isClosedRing(path) {
+    if (path.length <= 3) return false;
+    const first = path[0], last = path[path.length - 1];
+    return first[0] === last[0] && first[1] === last[1];
+  }
+  function ringShape(path) {
+    const ring = path.slice(1);
+    const ky = 111320, kx = ky * Math.cos(path[0][0] * Math.PI / 180);
+    const lat = ring.reduce((t, q) => t + q[0], 0) / ring.length;
+    const lon = ring.reduce((t, q) => t + q[1], 0) / ring.length;
+    const radii = ring.map((q) => Math.hypot((q[0] - lat) * ky, (q[1] - lon) * kx));
+    const radius = radii.reduce((t, r) => t + r, 0) / radii.length;
+    const spread = Math.sqrt(radii.reduce((t, r) => t + (r - radius) ** 2, 0) / radii.length);
+    let area = 0, perimeter = 0;
+    for (let i = 1; i < path.length; i++) {
+      const ax = path[i - 1][1] * kx, ay = path[i - 1][0] * ky, bx = path[i][1] * kx, by = path[i][0] * ky;
+      area += (ax - bx) * (ay + by) / 2;
+      perimeter += Math.hypot(bx - ax, by - ay);
+    }
+    const compactness = perimeter > 0 ? 4 * Math.PI * Math.abs(area) / perimeter ** 2 : 0;
+    return { radius, roundness: radius > 0 ? spread / radius : Infinity, compactness, lat, lon };
+  }
+  function looksLikeRoundabout(street, path) {
+    if (street.bridge) return false;
+    if (AREA_HIGHWAYS.has(street.highway || "")) return false;
+    if (!isClosedRing(path)) return false;
+    const { radius, roundness, compactness } = ringShape(path);
+    return radius > 2 && radius <= MAX_RADIUS_M && roundness <= MAX_ROUNDNESS && compactness >= MIN_COMPACTNESS;
+  }
+  function roundaboutRingKeys(features, skip = () => false) {
+    const candidates = [];
+    features.forEach((street, f) => {
+      if (skip(f)) return;
+      pathsOf(street).forEach((path, p) => {
+        if (path && looksLikeRoundabout(street, path)) candidates.push({ key: `${f}:${p}`, feature: f, path });
+      });
+    });
+    const kept = /* @__PURE__ */ new Set();
+    if (!candidates.length) return kept;
+    const cell = (lat, lon) => `${Math.floor(lat * 1e4)},${Math.floor(lon * 1e4)}`;
+    const ends = /* @__PURE__ */ new Map();
+    features.forEach((street, f) => {
+      if (skip(f)) return;
+      pathsOf(street).forEach((path, p) => {
+        if (!path || path.length < 2 || isClosedRing(path)) return;
+        for (const q of [path[0], path[path.length - 1]]) {
+          const k = cell(q[0], q[1]);
+          if (!ends.has(k)) ends.set(k, []);
+          ends.get(k).push({ lat: q[0], lon: q[1], id: `${f}:${p}` });
+        }
+      });
+    });
+    for (const candidate of candidates) {
+      const ky = 111320, kx = ky * Math.cos(candidate.path[0][0] * Math.PI / 180);
+      const joined = /* @__PURE__ */ new Set();
+      for (const [lat, lon] of candidate.path) {
+        const la = Math.floor(lat * 1e4), lo = Math.floor(lon * 1e4);
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+          for (const end of ends.get(`${la + i},${lo + j}`) ?? []) {
+            if (Math.hypot((end.lat - lat) * ky, (end.lon - lon) * kx) <= JOIN_TOLERANCE_M) joined.add(end.id);
+          }
+        }
+      }
+      if (joined.size >= MIN_JOINS) kept.add(candidate.key);
+    }
+    return kept;
+  }
+  function roundaboutRingsEnabled(search) {
+    const value = new URLSearchParams(search || "").get(ROUNDABOUT_RINGS_FLAG);
+    return value !== "0" && value !== "false" && value !== "off";
   }
 
   // src/canalRecall/osm/roadProjection.ts
