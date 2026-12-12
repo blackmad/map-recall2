@@ -60,6 +60,6 @@ if (mode === 'pose') {
   const r = cameraRd(pick.p), heading = ((Math.atan2(mid.x - r.x, mid.y - r.y) * 180 / Math.PI) + 360) % 360;
   // Hold the wall: half its height above the eye, its length across (at the distance), clamped 50-95 deg.
   const up = Math.atan2(Math.max(3, topM) - PANO_EYE_HEIGHT_M, pick.d) * 180 / Math.PI, across = 2 * Math.atan2(lenM / 2, pick.d) * 180 / Math.PI * H / W;
-  const vfov = Math.min(95, Math.max(50, Math.max(up * 2 + 10, across + 10)));
+  const vfov = Math.min(Number(process.env.PANO_MAX_VFOV ?? 95), Math.max(50, Math.max(up * 2 + 10, across + 10)));
   await cut(pick, heading, -Math.min(25, up / 2), vfov, { wallMid: [lng, lat], facesDeg: faces, lenM, topM, cosToNormal: +pick.cos.toFixed(2) });
 }
