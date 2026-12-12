@@ -55,7 +55,7 @@
     "ring:ledger": "node --max-old-space-size=8192 --import tsx scripts/block-face/lean/ledger.ts",
     "ring:audit-auto": "node --import tsx scripts/block-face/lean/audit-auto-placed.ts",
     "test:lean-faces": "node --import tsx --test scripts/lib/modelCall.test.ts src/canalRecall/blockFace/lean/*.test.ts && node --import tsx scripts/block-face/lean/kit-digest.ts --check",
-    "test:block-face": "node --import tsx --test src/canalRecall/blockFace/*.test.ts",
+    "test:block-face": "node --import tsx --test src/canalRecall/blockFace/*.test.ts scripts/block-face/return-wall-colour.test.ts",
     "block-face:intake": "node --import tsx scripts/block-face/intake.ts",
     "block-face:compile": "node --import tsx scripts/block-face/compile.ts",
     "block-face:review": "node --import tsx scripts/block-face/review.ts",
