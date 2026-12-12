@@ -88,13 +88,13 @@ export const FEEDBACK_POSES: typeof SHOP_POSES = [
   { key: 'el-torado-5b5469d3', label: '5b5469d3 El Torado spec over the first-floor windows, Reguliersbreestraat', target: [4.894716, 52.366691], minM: 6, maxM: 20, lookDownDeg: 4 },
   { key: 'kemang-097185b4', label: '097185b4 KEMANG: minimarket template (OSM shop=convenience), not a spec', target: [4.87337, 52.374677], minM: 6, maxM: 20, lookDownDeg: 6 },
   { key: 'el-fath-2f926fff', label: '2f926fff EL FATH: minimarket template (OSM shop=convenience), really a butcher/greengrocer', target: [4.873106, 52.375622], minM: 6, maxM: 20, lookDownDeg: 6 },
-  { key: 'hema-1fcd668d', label: '1fcd668d HEMA unit beside the AH row, Haarlemmerplein 10 (chain units)', target: [4.88442, 52.384674], minM: 8, maxM: 25, lookDownDeg: 6 },
+  { key: 'hema-1fcd668d', label: '1fcd668d HEMA unit beside the AH row, Haarlemmerplein 10 (chain units)', target: [4.884634, 52.384728], minM: 6, maxM: 25, lookDownDeg: 6 },
   { key: 'balraj-68427cca', label: '68427cca Balraj spec and the OMA S FRIET frites unit, Haarlemmerdijk', target: [4.888496, 52.382024], minM: 6, maxM: 20, lookDownDeg: 6 },
   { key: 'sweets-fb253929', label: 'fb253929 SWEETS bridge-keeper house drawn as a glazed hotel shopfront, Nassauplein', target: [4.881911, 52.385101], minM: 8, maxM: 25, lookDownDeg: 4 },
   { key: 'stach-82f80a53', label: '82f80a53 STACH corner, Haarlemmerstraat (corner pier, not changed by this lane)', target: [4.889647, 52.381383], minM: 6, maxM: 20, lookDownDeg: 6 },
   { key: 'tea-stories-df2059f4', label: 'df2059f4 Tea Stories corner, Haarlemmerdijk (dark chamfer, not changed by this lane)', target: [4.886135, 52.383332], minM: 6, maxM: 20, lookDownDeg: 6 },
 ];
-const POSE_SET = ({ feedback: FEEDBACK_POSES, notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+const POSE_SET = (({ feedback: FEEDBACK_POSES, notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES).filter(p => !process.env.SHOP_FRAMES_KEYS || process.env.SHOP_FRAMES_KEYS.split(',').includes(p.key));
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
