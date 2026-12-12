@@ -300,6 +300,36 @@ export function gapTenant(near: readonly Evidence[], taken: (name: string) => bo
   return near.filter(ok).sort((a, b) => a.d - b.d || SUCCESSOR_RANK[a.source] - SUCCESSOR_RANK[b.source])[0];
 }
 
+/**
+ * Lane shop-tenant-data-20261211 (note 4c8f913e, "why no name/sign?" at Jan Pieter IJsje): a gap fill (an unnamed row a
+ * current source names, gapTenant) stood only on `?shopStale=all`, so a real shop drew a blank board. Its OSM node lost
+ * its tags in an October StreetComplete "does this shop still exist" survey (an ice-cream shop shut for the season), so
+ * the 2026-11-14 Overpass row is unnamed. The default tier takes a gap fill that two independent sources name: a
+ * Foursquare sighting since GAP_FSQ_FROM and an open Overture place (any dataset, conf >= OVERTURE_CONF), the same
+ * name, both within GAP_M of the row. Filling a blank board replaces no one's name, so this is the bar, not sureSuccessor's.
+ */
+export function sureGap(tenant: Evidence, near: readonly Evidence[]): boolean {
+  const here = (e: Evidence) => e.d <= GAP_M && sameName(e.name, tenant.name);
+  const fsq = near.some(e => here(e) && e.source === 'fsq' && !!e.date && e.date >= GAP_FSQ_FROM);
+  const ov = near.some(e => here(e) && e.source === 'overture' && e.status !== 'permanently_closed' && (e.conf ?? 0) >= OVERTURE_CONF);
+  return fsq && ov;
+}
+
+/** `?shopGapSure=0` (SHOP_GAP_SURE=0): the extract's `gapSure` gap fills leave the default tier (back to `?shopStale=all`). */
+export function shopGapSureEnabled(search?: string | null, env?: string | null): boolean {
+  const v = (search ? /[?&]shopGapSure=([01])\b/.exec(search)?.[1] : undefined) ?? (env === '0' || env === '1' ? env : undefined);
+  return v !== '0';
+}
+export function shopGapSureOn(): boolean {
+  const g = globalThis as { __canalRecallShopGapSure?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShopGapSure === 'boolean') return g.__canalRecallShopGapSure;
+  return shopGapSureEnabled(g.location?.search ?? null, g.process?.env?.SHOP_GAP_SURE ?? null);
+}
+/** The default tier's pands: `staleSure`, plus `gapSure` unless `?shopGapSure=0`. */
+export function sureTierOf(table: { staleSure?: readonly string[]; gapSure?: readonly string[] }, gapOn = shopGapSureOn()): Set<string> {
+  return new Set([...(table.staleSure ?? []), ...(gapOn ? table.gapSure ?? [] : [])]);
+}
+
 // `?shopStale=1` (default off): a row the score lists `stale` that has a successor (the business a dated source now
 // puts at its address), and an unnamed row a current source names (gapTenant), draw that business's row from the
 // extract's `stale` map; every other row is unchanged.

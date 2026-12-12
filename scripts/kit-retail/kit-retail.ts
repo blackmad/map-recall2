@@ -24,10 +24,12 @@ import type {CanalHouseIntent} from '../../src/canalRecall/buildingRecipe/intent
 import {loadTile, tileKeyAt} from '../../src/canalRecall/galleryPipeline.ts';
 import {lngLatToRd, rdToLngLat} from '../../src/canalRecall/rdCoordinates.ts';
 import {RETAIL_CHAINS} from '../../src/canalRecall/retailChains.ts';
+import {effectiveChainLook} from '../../src/canalRecall/retailChainLook.ts';
+import {measuredBoard} from '../../src/canalRecall/retailChainBoards.ts';
 import {indieTemplateForTags} from '../../src/canalRecall/retailIndependents.ts';
 import {CHAIN_TEMPLATES, templateForTags} from '../../src/canalRecall/retailTemplates.ts';
 import {applySideReads, bearingOf, parseSideFaceReads, readFor, type SideFaceRead, type SideFaceReads} from '../../src/canalRecall/kitRetail/sideFaceReads.ts';
-import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, sideShopEvidence, sideStreetFaces, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
+import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, sideShopEvidence, sideStreetFaces, fillIntentSlots, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const BASE = 'public/data/extracts/amsterdam', FACES = 'scripts/block-face/faces', HOUSES = 'scripts/building-recipes/houses';
@@ -43,7 +45,11 @@ const reads: SideFaceReads | null = readsArg !== 'none' && fs.existsSync(readsAr
 type Vetoed = {lengthM: number; why: string; bearingDeg: number; read: SideFaceRead['v']; conf: number};
 const vetoedOf = new Map<string, Vetoed[]>(), clippedCount = {n: 0};
 const chainWord = (k: string) => RETAIL_CHAINS[k]?.word;
-const chainLook = (k: string) => { const c = RETAIL_CHAINS[k]; return c ? {word: c.word, fascia: c.fascia, letters: c.letters, ...(c.awning ? {awning: c.awning} : {})} : undefined; };
+// The kit dress board (kitChainLook): the chain's measured board where read, else the game's drawn board, in letters that read.
+const chainLook = (k: string) => {
+  const c = RETAIL_CHAINS[k], e = c ? effectiveChainLook(k) : null;
+  return c ? kitChainLook({word: c.word, fascia: e?.board ?? c.fascia, letters: e?.letters ?? c.letters, ...(c.awning ? {awning: c.awning} : {})}, measuredBoard(k)) : undefined;
+};
 // A nameless chain-template row takes its pand's OSM name (nameChainFromOsm): only chain templates, matched by tags.
 const chainTemplateOf = (tags: Record<string, string>) => { const t = templateForTags(tags); return t && (CHAIN_TEMPLATES as readonly string[]).includes(t) ? t : null; };
 
@@ -132,7 +138,9 @@ function rowFor(kind: Row['kind'], source: string, intent: CanalHouseIntent, gf:
 }
 
 const manifest = readJson('public/canal-drive/ordinary-buildings-data/chunks.json') as {chunks: {id: string; name: string; suppress: string[]}[]};
-const rows: Row[] = [], faceInputs = new Map<string, KitRetailInput>();
+const rows: Row[] = [], faceInputs = new Map<string, KitRetailInput>(), faceIntents = new Map<string, CanalHouseIntent[]>();
+// Lane shop-tenant-data-20261211: blank kit boards take the read or live name (kitRetail.ts letterBlank); `--no-letter-blank` stages without.
+const letterBlank = !process.argv.includes('--no-letter-blank');
 let faceHouses = 0, faceCount = 0;
 for (const c of manifest.chunks) {
   const id = c.name.replace(/^face-/, ''), dir = path.join(FACES, id);
@@ -153,7 +161,8 @@ for (const c of manifest.chunks) {
     const row = rowFor('face', id, intent, face.houses[i].groundFloor, input);
     if (row) rows.push(row);
   }
-  faceInputs.set(id, {pands});
+  faceInputs.set(id, {pands, ...(letterBlank ? {letterBlank} : {})});
+  faceIntents.set(id, intents);
 }
 
 // Installed per-house recipe models (catalogue.json) with an intent under scripts/building-recipes/houses.
@@ -185,6 +194,23 @@ const summary = {
     ...(reads ? {reads: {vetoed: rows.reduce((s, r) => s + (r.vetoed?.length ?? 0), 0), clipped: clippedCount.n, unread: rows.flatMap(r => r.sides).filter(s => !s.read).length}} : {})},
 };
 void baked;
+// Blank boards lettered (kitRetail.ts letterBlankSlot): shopfronts with no sign after the plain fill that the letterBlank fill letters.
+{
+  let before = 0, after = 0, own = 0, faces = 0;
+  for (const [id, intents] of faceIntents) {
+    const input = faceInputs.get(id)!;
+    const base = fillIntentSlots(intents, () => null, {...input, letterBlank: false}).intents, out = fillIntentSlots(intents, () => null, {...input, letterBlank: true}).intents;
+    let hit = false;
+    base.forEach((it, i) => it.fronts.forEach((f, k) => {
+      if (!f.shopfront || f.shopfront.sign) return;
+      before++;
+      if (out[i].fronts[k].shopfront?.sign) { after++; hit = true; if (f.shopfront.name) own++; }
+    }));
+    if (hit) faces++;
+  }
+  (summary as Record<string, unknown>).blankBoards = {unlettered: before, lettered: after, byOwnReadName: own, byLiveName: after - own, faces, on: letterBlank};
+  console.log(`blank kit boards: ${before} shopfronts with no sign; ${after} lettered (${own} with the strip's own read name, ${after - own} with the live name) on ${faces} faces`);
+}
 const out = arg('out') ?? 'artifacts/kit-retail/inventory.json';
 fs.mkdirSync(path.dirname(out), {recursive: true});
 fs.writeFileSync(out, JSON.stringify({generatedFrom: {shopTemplates: table.source}, summary, rows}, null, 1) + '\n');

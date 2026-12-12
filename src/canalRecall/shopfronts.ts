@@ -92,7 +92,7 @@ export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
 import { groundFloorFor } from './groundFloor/extract.js';
 import { shopAnchorsFor, shopRunOn } from './shopRun.js';
 import { retailFsqOn } from './retailFsq.js';
-import { retiredLabel, shopStaleAllows, shopStaleOn } from './retailStaleness.js';
+import { retiredLabel, shopStaleAllows, shopStaleOn, sureTierOf } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 import { shopHostOn } from './groundFloor/synth.js';
@@ -124,6 +124,8 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   stale?: Record<string, [string, number, number, string, (0 | 1)?]>;
   /** The default-on tier of `stale` (retailStaleness.ts sureSuccessor): drawn by default; the rest only with `?shopStale=all`. */
   staleSure?: string[];
+  /** Gap fills in the default tier (retailStaleness.ts sureGap; `?shopGapSure=0` drops them). */
+  gapSure?: string[];
   /** Lane shop-tenant-data (shopTrades.ts, `?shopTrades=0` ignores both): a row the registers re-trade -> its template
    *  name (Uncommon a coffeeBar, Sleutelkluis a locksmith); a row's full sign word where the staged one was cut or the
    *  look's fixed word stood in (LUNCHROOM WILHELMINA, MIUZ), lettered on any look. */
@@ -150,7 +152,7 @@ export function setShopTemplates(data: ShopTemplateExtract | null): void {
   neutralReads = new Set(templates?.neutral ?? []); quietReads = new Set(templates?.quiet ?? []);
   fsqRows = new Set(templates?.fsq ?? []);
   spanRows = new Set(templates?.spanAdded ?? []); fillRows = new Set(templates?.fill ?? []);
-  staleSure = new Set(templates?.staleSure ?? []);
+  staleSure = sureTierOf(templates ?? {});
 }
 /**
  * Stamp `shopTemplate` ([name, lng, lat, word?, nearest?, redLight audit?]) on a pand the template extract lists, and `puiPaint` (a hex)

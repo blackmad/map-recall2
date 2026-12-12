@@ -47,6 +47,17 @@ export const MEASURED_BOARDS: Readonly<Record<string, { fascia: string; letters:
       { node: 2729937784, pano: 'recording_2025-06-16_06-42-40_00666', date: '2025-06-16', box: [760, 280, 790, 320], hex: '#2a3b49', note: 'the same board right of the word' },
     ],
   },
+  intertoys: {
+    // Lane shop-tenant-data-20261211 (note 989a4987, kit dress): the table's board is #4a5553 with black letters (the
+    // logo's outline), which the kit's lettered board drew pale grey and unreadable. Both readable fronts are a dark slate
+    // board; the letters are the wordmark's yellow (yellow on Ceintuurbaan; white edged in yellow on Bilderdijkstraat).
+    // The street front keeps its logo (the board is within CHAIN_BOARD.minDiff of the table's); the kit dress reads this.
+    fascia: '#374444', letters: '#f2c919',
+    receipts: [
+      { node: 9437347215, pano: 'recording_2025-07-31_10-53-44_00515', date: '2025-07-31', box: [380, 140, 690, 160], hex: '#314149', note: 'Bilderdijkstraat 135-139 (note 989a4987); letters white edged #f2c919-ish yellow' },
+      { node: 2817713221, pano: 'recording_2025-07-15_09-44-59_01905', date: '2025-07-15', box: [330, 112, 410, 145], hex: '#3d473f', note: 'Ceintuurbaan 300, yellow letters' },
+    ],
+  },
 };
 
 /** One branch's board as read on its own street panorama: the chain or template key it was read for (a new tenant's front
