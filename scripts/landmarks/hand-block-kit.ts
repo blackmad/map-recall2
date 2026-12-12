@@ -85,7 +85,11 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
   /** The least cosine between a wall's outward normal and `n` for the wall to belong to this front (lane
    * blocks-staalk-hoofdweg-20261209: Staal-Kropholler's Orteliusstraat bays are canted only 13-14 deg off the main front, so
    * at the default 0.97 a facet and the flat wall beside it each matched the other's front). Absent: 0.97 as before. */
-  facing?: number};
+  facing?: number;
+  /** Measured openings crossing a band line are cut through every band face they cross (`facesCrossed`, lane
+   * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
+   * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
+  bandCut?: boolean};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]};
 
 export const rows = (s: number, w: number, ys: [number, number][], o?: OpenOpts): Win[] => ys.map(y => ({s, w, y, o}));
@@ -242,18 +246,40 @@ function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): 
   if (w.yt - y > 0.02) faces.push(face(F, y, w.yt, cuts[cuts.length - 1][1]));
   return yy => faces.find(f => yy >= f.y0 - 1e-6 && yy < f.y1 - 1e-6) ?? faces[faces.length - 1];
 }
-function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts) {
+/** Band faces a measured opening from y0 to y1 runs through, from the one holding its foot up (lane model-fixes-20261212: a door
+ * rising from a plinth band into the wall above, Nieuwe Spiegelstraat 6's entrance and Westermarkt 17's portiek, used to be
+ * dropped without a word). Null when it runs past the wall's last face (above the wall top). Pure. */
+export function facesCrossed<Fc extends {y0: number; y1: number}>(faceAt: (y: number) => Fc, y0: number, y1: number): Fc[] | null {
+  const out = [faceAt(y0 + 0.01)];
+  for (let G = out[0]; y1 > G.y1 - 0.05 + 1e-6;) {
+    const next = faceAt(G.y1 + 0.01);
+    if (next === G || next.y0 > G.y1 + 1e-6) return null;
+    // an opening ending within 2 cm over a band line stops at it (a sliver of hole in the face above would be dropped by holedWall)
+    if (y1 <= G.y1 + 0.02) break;
+    out.push(G = next);
+  }
+  return out;
+}
+function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts, straddle = false): boolean {
   const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
-  if (win.y[0] < F.y0 + 0.05 - 1e-6 || (!win.gable && win.y[1] > F.y1 - 0.05 + 1e-6) || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
+  if (win.y[0] < F.y0 + 0.05 - 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return false;
+  // an opening over its foot face's top: a gable window (the gable carries the rest), a measured opening crossing a band line
+  // (cut through every face it crosses), or dropped (a grid or zoned row)
+  const span = win.gable || win.y[1] <= F.y1 - 0.05 + 1e-6 ? [F] : straddle ? facesCrossed(faceAt, win.y[0], win.y[1]) : null;
+  if (!span) return false;
   // the first opening listed wins where two would touch
-  if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
+  if (span.some(G => G.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1))) return false;
   const o: OpenOpts = {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o};
   opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], o);
+  // the faces above take the same hole (holedWall clips it to each face; no reveal where it runs on into the next face)
+  for (const G of span.slice(1)) G.holes.push({...F.holes[F.holes.length - 1]});
+  if (span.length > 1 && process.env.HAND_BLOCK_STRADDLE_LOG) console.log(`hand-block straddle: opening t ${t.toFixed(2)} w ${w.toFixed(2)} y ${win.y[0]}-${win.y[1]} across ${span.length} band faces (${span.map(G => `${G.y0.toFixed(2)}-${G.y1.toFixed(2)}`).join(" ")}, face len ${F.len.toFixed(2)}, at ${[0, 1].map(k => (F.f.origin[k] + F.f.tangent[k] * t).toFixed(2))}, n ${F.f.n.map(v => v.toFixed(3))})`);
   if (win.head) {
     const whole = win.head.whole ?? {t, w};
     pointedHead(b, F, whole.t, whole.w, win.head.spring, win.y[1], o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head, [t - w / 2, t + w / 2]);
   }
   if (win.shutters) drawShutters(b, F, t, w, win.y, win.shutters);
+  return true;
 }
 /**
  * The two arcs of a pointed arch `w` wide springing at y = `spring` with its apex at `apex`, centred on t = 0, each centred on
@@ -451,6 +477,10 @@ export function panelEdges(b: BuildingTools, F: FR, s0: number, s1: number, y0: 
 /** Coping band on a rebuilt wall: its top lifted 5 cm over the 3DBAG roof line so it never z-fights the roof. */
 const coping = (b: BuildingTools, w: WallInfo, c: Col) => { if (!w.stepped && w.yt - w.yb > 2) longBand(b, frOf(w), 0, w.len, w.yt - 0.2, w.yt + 0.05, 0.08, c); };
 
+/** A cut opening a rider could walk through: foot under 1.8 m (a stoop's top), at least 1.9 m tall (a door, a portiek, a shop pui). */
+export const isEntrance = (win: Pick<Win, 'y'>) => win.y[0] <= 1.8 && win.y[1] - win.y[0] >= 1.9;
+/** Front segments that got an entrance in this build (HAND_BLOCK_DOORLESS_LOG audit, lane model-fixes-20261212). */
+const ENTERED = new Set<Seg>();
 function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: BlockOpts) {
   for (const seg of F.segs) {
     const p0 = Math.max(0, seg.s[0] - s0), p1 = Math.min(w.len, seg.s[1] - s0);
@@ -467,7 +497,8 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       // an opening split by a wall piece's end (an across gable's front takes a vertex under its ridge): the piece holding its
       // middle hangs both leaves at the whole opening's jambs, the other pieces none
       const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
-      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head, ...split}, o.defaults ?? {});
+      const made = cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head, ...split}, o.defaults ?? {}, F.bandCut !== false);
+      if (made && isEntrance(win)) ENTERED.add(seg);
       if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);
     }
   }
@@ -613,6 +644,11 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
     const off = p.sum / p.area, L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u: P2 = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
     F.extra(b, {f: {origin: [F.a[0] + F.n[0] * off, F.a[1] + F.n[1] * off], tangent: u, n: F.n}, len: L});
   }
+  // audit: a measured segment of 3 m or more with openings but no entrance cut (a house front with no door on this street)
+  if (process.env.HAND_BLOCK_DOORLESS_LOG) for (const F of fronts) for (const seg of F.segs) {
+    if (seg.s[1] - seg.s[0] >= 3 && seg.wins.length && !ENTERED.has(seg)) console.log(`hand-block doorless: front ${F.tag} s ${seg.s[0]}-${seg.s[1]} (${seg.wins.length} openings, none an entrance)`);
+  }
+  ENTERED.clear();
 }
 
 /**
