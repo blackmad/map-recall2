@@ -237,3 +237,72 @@ export function curvedFacets(edges: readonly { x0: number; y0: number; x1: numbe
   }
   return out;
 }
+
+/**
+ * `?narrowFacetWindows` (off by default; NARROW_FACET_WINDOWS=1, globalThis.__canalRecallNarrowFacetWindows; lane
+ * blank-walls-20261212 pass 4): a facet that windowlessFacet blanks, NARROW_FACET_MIN_M wide or more, draws one window
+ * that fits instead of plain wall upstairs. The photographs of eleven such facets (1.2 m and up) showed a window on the
+ * upper storeys of ten; windowlessFacet left 921 street-facing walls on tiles 8413/5384-5385 with ground windows and no
+ * upper window. In order:
+ *  - 'natural': a window of the run's own cell, or of a narrower cell of the same family (bayLook.ts; the atlas has one
+ *    such pair, canal:6 -> canal:5), that fits with a FACET_PIER_M pier either side at its natural width;
+ *  - 'squeeze': the run's own window squeezed across to the facet less two piers, when that keeps NARROW_FACET_MIN_SQUEEZE
+ *    of its width or more (frames and mullions stay believable);
+ *  - null: plain wall, as before.
+ * One window, centred on the facet, on the run's storey lines. The window sits inside the facet, so it never crosses a
+ * joint. Only uv changes: the facet's upper quad samples a window span of the cell instead of the plain cell.
+ */
+export const NARROW_FACET_MIN_M = 1.2;
+export const NARROW_FACET_MIN_SQUEEZE = 0.7;
+export function narrowFacetWindowsEnabled(search?: string | null, env?: string | null): boolean {
+  const g = globalThis as { __canalRecallNarrowFacetWindows?: boolean };
+  if (search === undefined && typeof g.__canalRecallNarrowFacetWindows === 'boolean') return g.__canalRecallNarrowFacetWindows;
+  let q: string | null = null;
+  try { q = search ? new URLSearchParams(search).get('narrowFacetWindows') : null; } catch { /* malformed */ }
+  const v = q ?? env ?? null;
+  return v === null || v === '' ? false : v !== '0';
+}
+let narrowNow: boolean | undefined;
+export function narrowFacetWindowsOn(): boolean {
+  const g = globalThis as { __canalRecallNarrowFacetWindows?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallNarrowFacetWindows === 'boolean') return g.__canalRecallNarrowFacetWindows;
+  if (narrowNow !== undefined) return narrowNow;
+  return (narrowNow = narrowFacetWindowsEnabled(g.location?.search ?? null, g.process?.env?.NARROW_FACET_WINDOWS ?? null));
+}
+/** Tests and harnesses: set or forget the cached flag. */
+export const resetNarrowFacetWindows = (v?: boolean) => { narrowNow = v; };
+
+export type NarrowFacetFit = { branch: 'natural' | 'squeeze'; layer: number; u0: number; u1: number; scale: number; windowM: number };
+
+/**
+ * The window a facet `lenM` long draws on its upper storeys, the run's bay `bayM` and its upper cell `layer` with window
+ * row `row`; `narrower` lists cells of the same family with narrower windows (their layer and row). Null: plain wall.
+ * u0..u1 is the cell span (1 = one cell) the facet samples left to right.
+ */
+export function narrowFacetFit(lenM: number, bayM: number, layer: number, row: OpeningRow | undefined, narrower: ReadonlyArray<{ layer: number; row: OpeningRow }> = []): NarrowFacetFit | null {
+  if (!row?.axes.length || !(bayM > 0) || !(lenM >= NARROW_FACET_MIN_M)) return null;
+  // The span round window k of `r` that shows it `scale` of its natural width, clipped clear of every other window.
+  const span = (r: OpeningRow, k: number, scale: number): { u0: number; u1: number } | null => {
+    const widthOf = (i: number) => r.widths?.[i] ?? r.width, a = r.axes[k], w = widthOf(k);
+    const half = lenM / (2 * bayM * scale);
+    const others = [-1, 0, 1].flatMap(shift => r.axes.map((x, i) => ({ x: x + shift, w: widthOf(i) }))).filter(o => Math.abs(o.x - a) > 1e-9);
+    const lo = Math.max(a - half, ...others.filter(o => o.x < a).map(o => o.x + o.w / 2));
+    const hi = Math.min(a + half, ...others.filter(o => o.x > a).map(o => o.x - o.w / 2));
+    // Clipped, the window grows on the facet: keep it when a pier of two thirds of FACET_PIER_M is still left either side.
+    const drawnM = w / (hi - lo) * lenM;
+    return drawnM <= lenM - 2 * FACET_PIER_M * 2 / 3 + 1e-9 ? { u0: lo, u1: hi } : null;
+  };
+  const windows = (r: OpeningRow) => r.axes.map((_, i) => ({ i, w: r.widths?.[i] ?? r.width })).sort((p, q) => q.w - p.w || Math.abs(r.axes[p.i] - 0.5) - Math.abs(r.axes[q.i] - 0.5));
+  // Natural width: the widest window that fits with its piers, the run's own cell first, then the narrower cells.
+  for (const c of [{ layer, row }, ...narrower]) for (const { i, w } of windows(c.row)) {
+    if (w * bayM + 2 * FACET_PIER_M > lenM + 1e-9) continue;
+    const s = span(c.row, i, 1);
+    if (s) return { branch: 'natural', layer: c.layer, ...s, scale: 1, windowM: w * bayM };
+  }
+  // Squeezed: the run's own window that keeps the most of its width.
+  const [best] = windows(row).slice().sort((p, q) => p.w - q.w);
+  const scale = (lenM - 2 * FACET_PIER_M) / (best.w * bayM);
+  if (!(scale >= NARROW_FACET_MIN_SQUEEZE)) return null;
+  const s = span(row, best.i, scale);
+  return s ? { branch: 'squeeze', layer, ...s, scale, windowM: best.w * bayM * scale } : null;
+}
