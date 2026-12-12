@@ -48,8 +48,10 @@ test('flag: coherent by default; ?glassCoherent=0, the global or GLASS_COHERENT=
 test('programs: glassView off is untouched by the coherence flag; on, one program either way, the per-window one is the shipped text', () => {
   for (const v of VARIANTS) {
     // Off: the coherence flag changes nothing at all.
-    assert.deepEqual(withGlobals(undefined, false, () => describe(v)), withGlobals(undefined, undefined, () => describe(v)), `${variantKey(v)} off`);
-    assert.equal(withGlobals(undefined, undefined, () => glassCoherentOn(v)), false);
+    assert.deepEqual(withGlobals(false, false, () => describe(v)), withGlobals(false, undefined, () => describe(v)), `${variantKey(v)} off`);
+    assert.equal(withGlobals(false, undefined, () => glassCoherentOn(v)), false);
+    // The default (glass with a view on since 2026-12-12) is the coherent view.
+    assert.deepEqual(withGlobals(undefined, undefined, () => describe(v)), withGlobals(true, undefined, () => describe(v)), `${variantKey(v)} default`);
     const coh = withGlobals(true, undefined, () => describe(v)), old = withGlobals(true, false, () => describe(v));
     const applies = /\|gview/.test(coh.key);
     if (!applies) { assert.deepEqual(coh, old, `${variantKey(v)}: not a glass-view program`); continue; }
@@ -64,8 +66,8 @@ test('programs: glassView off is untouched by the coherence flag; on, one progra
   }
   // As many programs on as off: the coherence flag swaps the glass-view programs one for one.
   const keys = (view: boolean | undefined, coherent: boolean | undefined) => new Set(VARIANTS.filter(v => v.lit).map(v => withGlobals(view, coherent, () => cityProgramKey(v))));
-  assert.equal(keys(true, undefined).size, keys(undefined, undefined).size);
-  assert.equal(keys(true, false).size, keys(undefined, undefined).size);
+  assert.equal(keys(true, undefined).size, keys(false, undefined).size);
+  assert.equal(keys(true, false).size, keys(false, undefined).size);
   assert.equal(glassViewGlsl(false), GLASS_VIEW_GLSL);
   // The house: the facade uv origin in plan, no derivative inside the glass branch (asserted in glassView.test.ts).
   const chunk = withGlobals(true, undefined, () => describe({ lit: true, kind: 'chunk', windows: true }));

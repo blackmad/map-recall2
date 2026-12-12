@@ -1,3 +1,5 @@
+// Pins the draw without glass with a view (on by default since 2026-12-12): first, before the modules read the flag.
+import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { depthFadeColour, depthFadeDetail, depthFadeFlag, depthFadeFogFragment, depthFadeRange, depthFadeStrength, distanceHazeOn, installDepthFade, setDistanceHaze, DEPTH_FADE_DEFAULT, DEPTH_FADE_FOG_PARS_FRAGMENT, DEPTH_FADE_FOG_VERTEX, DEPTH_FADE_DETAIL_GLSL, DEPTH_FADE_MIN_NEAR_M } from './depthFade.ts';

@@ -187,7 +187,6 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
  */
 export const GLASS_VIEW_PARAM = 'glassView';
 
-/** Off by default in the lane; `?glassView=1`, `window.__canalRecallGlassView = true` or GLASS_VIEW=1 turns it on. */
 /**
  * `?glassCost=1` (debug, measuring only; never on in the shipped path): materials the glass view applies to read the
  * flag when they compile, and `window.__canalGlassCost.set(on)` flips `__canalRecallGlassView` and recompiles them in a
@@ -207,14 +206,21 @@ export function glassCostTrack(_material: unknown, refresh: () => void): void {
   g.__canalGlassCost ??= { set(on: boolean) { g.__canalRecallGlassView = on; for (const r of g.__canalGlassCostRefresh) r(); return g.__canalGlassCostRefresh.size; } };
 }
 
+/**
+ * On by default since 2026-12-12 (owner approved, after the coherent glass won the blind read 4 of 4, lane
+ * glass-coherent-20261212). `?glassView=0`, `window.__canalRecallGlassView = false` or GLASS_VIEW=0 turns it off;
+ * `?glassView=1` (or any other value) keeps it on.
+ */
+export const GLASS_VIEW_DEFAULT = true;
 export function glassViewEnabled(search?: string): boolean {
   try {
     const g = globalThis as any;
     if (search === undefined && typeof g.__canalRecallGlassView === 'boolean') return g.__canalRecallGlassView;
     const q = search ?? g.location?.search;
-    if (q !== undefined) return new URLSearchParams(q).get(GLASS_VIEW_PARAM) === '1';
-    return g.process?.env?.GLASS_VIEW === '1';
-  } catch { return false; }
+    if (q !== undefined) { const v = new URLSearchParams(q).get(GLASS_VIEW_PARAM); return v === null ? GLASS_VIEW_DEFAULT : v !== '0'; }
+    const e = g.process?.env?.GLASS_VIEW;
+    return e === undefined ? GLASS_VIEW_DEFAULT : e !== '0';
+  } catch { return GLASS_VIEW_DEFAULT; }
 }
 
 /**
