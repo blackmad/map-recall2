@@ -128,6 +128,6 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'return-ground-marnix-169033', center: [4.877728951255223, 52.376570522024856], zoom: 20.638581009612302, bearing: 36, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-ground-evertsen-070651', center: [4.85351823841295, 52.370429721887184], zoom: 20.638777556370584, bearing: 278, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-grid-evertsen-91-135', center: [4.8524679778885, 52.37001991212191], zoom: 20.638791045549855, bearing: 81, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
- { name: 'return-upper-hooft-254583', center: [4.880895598274455, 52.36020194986616], zoom: 20.6388, bearing: 265, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
- { name: 'return-upper-marnix-174914', center: [4.877066836402227, 52.37556711502951], zoom: 20.6388, bearing: 39, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-upper-hooft-254583', center: [4.880894513897, 52.360201891929066], zoom: 20.639110187241062, bearing: 265, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-upper-marnix-174914', center: [4.87706752166565, 52.375567631640095], zoom: 20.638613579808787, bearing: 39, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
