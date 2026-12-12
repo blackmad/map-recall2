@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Retired: the Da Costa neighbourhood study's pages, server and pipeline (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the district pipeline (entry below). The Da Costa study was retired on 2026-10-01; its neighbourhood demo (`da-costa-block.html`), review page (`neighbourhood-review.html`), server and acquisition-to-publication scripts stayed behind, and the server called the pipeline removed today.
+- **Removed (61 files).** The two pages with their scripts and styles, `scripts/da-costa-block/serve-neighbourhood.mjs` and the `--neighbourhood` branch of `scripts/facade-rebuild/serve-router-review.mjs`, the `/api/neighbourhood` routes and their state helpers in `server.ts`, the study's acquire, prepare, infer, compile, record, promote and publish scripts, and the twelve browser checks that drove the two pages. npm scripts dropped: `demo:neighbourhood`, `prepare:neighbourhood`, `publish:neighbourhood`, `inventory:neighbourhood`, `test:facade-opening-render`; `test:neighbourhood` loses its review-page check.
+- **Kept.** Every `da-costa-block` module that live code still imports, and their Node checks: `neighbourhood-core.ts` (block faces), `panorama-file-cache.ts` (street appearance; its test is a gate step), `tree-typology.js` (tree models), the facade helpers under `public/canal-drive/da-costa-block/` (`wall-intervals`, `face-containment`, `awning-evidence`, `machine-signs`, `roof-assessment`, `frontage-camera`, `neighbourhood-bounds`, `evidence`), `bay-geometry.ts`, `footprint-elevations.ts`, `roof-geometry.mjs`, `roof-components.mjs`, `visual-review.mjs`, `review-input-pins.mjs`, `area-config.mjs`. Also `public/data/da-costa-block` (Node checks read it), the Da Costakade landmark models and the da-costabuurt buurt page, which are game content.
+- **Gate.** 1,117 passed, 0 failed in 2.9 minutes on main `f326b581c1` plus the pipeline retirement and this change; `test:check-canal` 70/70; `server.ts` loads.
+
 ## Retired: the city-appearance district pipeline and its viewer pages (2026-12-12)
 
 - **Why.** David, 2026-12-12, after the three retirements below. The pipeline (`scripts/city-appearance`) turned panoramas and building data into district facade releases in `public/data/city-expansion`. That output went with the Da Costa study on 2026-10-01, the pipeline had no commits since September, and the game loads none of its code (traced from every bundle `index.html` loads).
