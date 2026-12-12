@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import { isIndieTemplate } from './retailIndependents.js';
 import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, retailGroundEnabled, signText, signWord, templateForTags } from './retailTemplates.js';
 import { FRONT, LETTER_STEM, MAX_LETTER_H, MIN_LETTER_H, calibrateFasciaHex, fitWord, glassTone, retailDoor, retailFrontTris, strokePx } from './retailFront.js';
+import { wordColours } from './signFlush.js';
 import { LOGOS, LOGO_GRID, glyphCellBox, glyphLayout, logoFor, retailLogoLayer } from './retailLogos.js';
 import { PARTY, hostOnFront, ringEdges, segDist, steppedRun } from './retailHosting.js';
 import fs from 'node:fs';
@@ -110,7 +111,9 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
     assert.equal(retailFrontTris({ template: t, seed: 'x', word: 'KOEKEMANNETJE' }, e, 0.3, 0.3 + L, 0, 3.6).filter(tri => tri.layer === 99).length, 0);
     for (const tri of named) {
       // Lane retail-r2: a board-less look letters its name on the glass, ink on the glass's ground.
-      assert.equal(tri.hex, look.glassWord?.ink ?? look.letters); assert.equal(tri.accentHex, look.glassWord?.ground ?? calibrateFasciaHex(look.fascia));
+      // signFlush (default on since 12-12) carries the ink in the accent and the ground in the tint (wordColours).
+      const want = wordColours(look.glassWord?.ink ?? look.letters, look.glassWord?.ground ?? calibrateFasciaHex(look.fascia));
+      assert.equal(tri.hex, want.hex); assert.equal(tri.accentHex, want.accentHex);
       for (const [x] of tri.p) assert.ok(x >= 0.5 - 1e-6 && x <= 0.1 + L + 1e-6, `${t} on ${L} m: a letter at ${x}`);
     }
   }
@@ -476,7 +479,8 @@ test('round 5b board: a measured paint paints the board of a front with no chain
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 6 } as const;
   const tris = retailFrontTris({ template: 'butcher', seed: 'x', paint: '#e8ecee', letters: 99 }, e, 0, 6, 0, 3.4);
   assert.ok(!tris.some(t => t.hex === TEMPLATE_LOOKS.butcher.fascia), 'no red board');
-  assert.ok(tris.filter(t => t.layer === 99).every(t => t.hex === '#2b2724'), 'dark letters on a pale board');
+  // The ink, whichever channel signFlush puts it in (wordColours swaps back).
+  assert.ok(tris.filter(t => t.layer === 99).every(t => wordColours(t.hex, t.accentHex!).hex === '#2b2724'), 'dark letters on a pale board');
   const plain = retailFrontTris({ template: 'butcher', seed: 'x' }, e, 0, 6, 0, 3.4);
   assert.ok(plain.some(t => t.hex === TEMPLATE_LOOKS.butcher.fascia));
 });
