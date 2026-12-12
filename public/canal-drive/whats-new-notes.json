@@ -9,7 +9,11 @@
             {
                 "src": "whats-new/2026-12-12-place-jump/palette.webp",
                 "alt": "The Cmd-K search box over the ride: typing rijksmus suggests the Rijksmuseum",
-                "caption": "Cmd-K, a few letters, Enter"
+                "caption": "Cmd-K, a few letters, Enter",
+                "guard": {
+                    "kind": "single",
+                    "reason": "a new search box; there is no before"
+                }
             }
         ]
     },
