@@ -4,6 +4,7 @@ import {flushFaces, type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './driekoningenstraat-1-17-footprints.json';
 
 /**
@@ -259,15 +260,16 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
       longBand(tools, F, 3.3, 19.88, 16.2, 16.65, 0.06, C.stone);
       longBand(tools, F, 3.3, 19.88, 16.65, 17.2, 0.35, C.stone);
       for (let s = 0.6; s < 19.6; s += 1.0) slab(tools, F.f, s, 16.25, 0.14, 0.32, 0.08, C.stone, 0.06);
-      slab(tools, F.f, 6.3, 0, 1.6, 1.25, 1.1, C.grey, 0);
-      slab(tools, F.f, 4.3, 0, 2.4, 0.65, 0.9, C.grey, 0);
+      // the side door's railed landing over the cellar louvre, its flight down towards the quay (b_20250120_0926_Track13_Sphere_00014)
+      stoop(tools, F.f, {t0: 5.75, t1: 7.15, top: 1.25, depth: 1.1, flights: [{t: 5.75, dir: -1, n: 4}], stone: C.grey, rail: C.slate});
       for (const s of [4.6, 8.4, 12.4, 16.2]) for (const y of [8.1, 11.1, 13.5, 16.0]) slab(tools, F.f, s, y - 0.3, 0.07, 0.6, 0.05, C.dark, 0);
       for (const s of ax210) {
         slab(tools, F.f, s, 11.55, 1.6, 0.1, 0.12, C.stone, 0);
         slab(tools, F.f, s, 13.85, 1.6, 0.1, 0.12, C.stone, 0);
       }
       // ---- 1F-G: the stoop (BAG's 0.93 m jut), the white door case, the hoist beam
-      slab(tools, F.f, 22.9, 0, 3.0, 1.5, 0.93, C.grey, 0);
+      // the landing before the door, its flight down along the front past the barred cellar window (Track13_Sphere_00013)
+      stoop(tools, F.f, {t0: 23.1, t1: 24.35, top: 1.5, depth: 0.93, flights: [{t: 23.1, dir: -1, n: 5}], stone: C.grey, rail: C.slate});
       for (const s of [23.08, 24.12]) slab(tools, F.f, s, 1.5, 0.16, 2.85, 0.1, C.frame, 0);
       slab(tools, F.f, 23.6, 4.2, 1.3, 0.25, 0.14, C.frame, 0);
       slab(tools, F.f, 22.2, 14.7, 0.22, 0.22, 1.1, C.dark, 0);
@@ -298,7 +300,8 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
       longBand(tools, F, 46.84, 51.36, 9.8, 10.15, 0.12, C.frame);
       longBand(tools, F, 46.84, 51.36, 10.15, 10.5, 0.4, C.frame);
       // ---- 15: the stoop, the white door case, the bell gable (a neck gable with a segmental crown stands in for the bell)
-      slab(tools, F.f, 52.9, 0, 3.2, 0.85, 1.0, C.grey, 0);
+      // the low railed landing, its flight down west along the front; the barred cellar light beside it shows again (Track13_Sphere_00005)
+      stoop(tools, F.f, {t0: 51.45, t1: 52.8, top: 0.85, depth: 1.0, flights: [{t: 51.45, dir: -1, n: 3}], stone: C.grey, rail: C.slate});
       for (const s of [51.45, 52.75]) slab(tools, F.f, s, 0.85, 0.14, 4.6, 0.1, C.frame, 0);
       slab(tools, F.f, 52.1, 5.3, 1.5, 0.2, 0.12, C.frame, 0);
       neckGable(tools, F.f, {x0: 51.5, x1: 55.65, axis: 53.55, neckHalf: 1.2, shoulderY: 11.5, clawTopY: 12.7,

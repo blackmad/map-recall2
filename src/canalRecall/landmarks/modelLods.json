@@ -9721,14 +9721,14 @@
   }
  },
  "groenburgwal-45-73": {
-  "sourceHash": "e30cb3f2b5d5268e",
+  "sourceHash": "faf4d6e85a091c23",
   "buildVersion": 2,
-  "bytes": 61380,
-  "triangles": 3331,
+  "bytes": 64160,
+  "triangles": 3495,
   "lod2": {
-   "sourceHash": "e30cb3f2b5d5268e",
+   "sourceHash": "faf4d6e85a091c23",
    "buildVersion": 6,
-   "bytes": 16916,
+   "bytes": 16724,
    "triangles": 599,
    "cap": 600
   }
@@ -9810,14 +9810,14 @@
   }
  },
  "geldersekade-2-16": {
-  "sourceHash": "5037fa33a19fcea1",
+  "sourceHash": "8bc457acf2581af6",
   "buildVersion": 2,
-  "bytes": 85860,
-  "triangles": 4909,
+  "bytes": 86332,
+  "triangles": 4946,
   "lod2": {
-   "sourceHash": "5037fa33a19fcea1",
+   "sourceHash": "8bc457acf2581af6",
    "buildVersion": 6,
-   "bytes": 16040,
+   "bytes": 16496,
    "triangles": 600,
    "cap": 600
   }
@@ -9836,15 +9836,15 @@
   }
  },
  "nieuwezijds-voorburgwal-159-177": {
-  "sourceHash": "acf8d66ad3b88795",
+  "sourceHash": "50784f657cbba7c8",
   "buildVersion": 2,
-  "bytes": 69432,
-  "triangles": 3926,
+  "bytes": 71660,
+  "triangles": 4091,
   "lod2": {
-   "sourceHash": "acf8d66ad3b88795",
+   "sourceHash": "50784f657cbba7c8",
    "buildVersion": 6,
-   "bytes": 33164,
-   "triangles": 1472
+   "bytes": 33096,
+   "triangles": 1471
   }
  },
  "amstel-127-135": {
@@ -10355,40 +10355,40 @@
   }
  },
  "kloveniersburgwal-39-45": {
-  "sourceHash": "7e30374f825a3a83",
+  "sourceHash": "fb9f1daeb86e2d3f",
   "buildVersion": 2,
-  "bytes": 50572,
-  "triangles": 2328,
+  "bytes": 56024,
+  "triangles": 2714,
   "lod2": {
-   "sourceHash": "7e30374f825a3a83",
+   "sourceHash": "fb9f1daeb86e2d3f",
    "buildVersion": 6,
-   "bytes": 15548,
+   "bytes": 15824,
    "triangles": 499,
    "cap": 500
   }
  },
  "kloveniersburgwal-47-55": {
-  "sourceHash": "92fdad868a8f4f6d",
+  "sourceHash": "09c2af5ba9890060",
   "buildVersion": 2,
-  "bytes": 50584,
-  "triangles": 2374,
+  "bytes": 52956,
+  "triangles": 2533,
   "lod2": {
-   "sourceHash": "92fdad868a8f4f6d",
+   "sourceHash": "09c2af5ba9890060",
    "buildVersion": 6,
-   "bytes": 15996,
+   "bytes": 16388,
    "triangles": 500,
    "cap": 500
   }
  },
  "herengracht-174-184": {
-  "sourceHash": "92295c2c6d16921f",
+  "sourceHash": "ac70623f0082f286",
   "buildVersion": 2,
-  "bytes": 73772,
-  "triangles": 4159,
+  "bytes": 74888,
+  "triangles": 4240,
   "lod2": {
-   "sourceHash": "92295c2c6d16921f",
+   "sourceHash": "ac70623f0082f286",
    "buildVersion": 6,
-   "bytes": 14492,
+   "bytes": 14500,
    "triangles": 500,
    "cap": 500
   }
@@ -10415,15 +10415,15 @@
   }
  },
  "prins-hendrikkade-171-175": {
-  "sourceHash": "936b740bc68a5daa",
+  "sourceHash": "3e67c3e1d9ab7999",
   "buildVersion": 2,
-  "bytes": 34616,
-  "triangles": 1430,
+  "bytes": 40208,
+  "triangles": 1768,
   "lod2": {
-   "sourceHash": "936b740bc68a5daa",
+   "sourceHash": "3e67c3e1d9ab7999",
    "buildVersion": 6,
-   "bytes": 14764,
-   "triangles": 480,
+   "bytes": 14664,
+   "triangles": 479,
    "cap": 480
   }
  },
@@ -10455,22 +10455,22 @@
  },
  "korte-prinsengracht-97-101": {
   "lod2": {
-   "sourceHash": "9bc3f5f0d2511ee8",
+   "sourceHash": "5dbff4376fa934a8",
    "buildVersion": 6,
-   "bytes": 13072,
-   "triangles": 387
+   "bytes": 13648,
+   "triangles": 419
   }
  },
  "brouwersgracht-122-134": {
-  "sourceHash": "6c7eaae9a77d1b73",
+  "sourceHash": "d77c80d223b602f0",
   "buildVersion": 2,
-  "bytes": 41444,
-  "triangles": 1668,
+  "bytes": 44480,
+  "triangles": 1868,
   "lod2": {
-   "sourceHash": "6c7eaae9a77d1b73",
+   "sourceHash": "d77c80d223b602f0",
    "buildVersion": 6,
-   "bytes": 13680,
-   "triangles": 398,
+   "bytes": 14244,
+   "triangles": 399,
    "cap": 400
   }
  },
@@ -10513,14 +10513,14 @@
   }
  },
  "oudezijds-achterburgwal-74-82": {
-  "sourceHash": "bab230d248d139a7",
+  "sourceHash": "865d11d7449d7919",
   "buildVersion": 2,
-  "bytes": 62996,
-  "triangles": 3101,
+  "bytes": 65296,
+  "triangles": 3227,
   "lod2": {
-   "sourceHash": "bab230d248d139a7",
+   "sourceHash": "865d11d7449d7919",
    "buildVersion": 6,
-   "bytes": 14236,
+   "bytes": 14276,
    "triangles": 400,
    "cap": 400
   }
@@ -10589,14 +10589,14 @@
   }
  },
  "oudezijds-achterburgwal-133-149": {
-  "sourceHash": "2cf45d42672636f9",
+  "sourceHash": "21cb0ddff06453eb",
   "buildVersion": 2,
-  "bytes": 82460,
-  "triangles": 4280,
+  "bytes": 85804,
+  "triangles": 4453,
   "lod2": {
-   "sourceHash": "2cf45d42672636f9",
+   "sourceHash": "21cb0ddff06453eb",
    "buildVersion": 6,
-   "bytes": 14420,
+   "bytes": 14432,
    "triangles": 400,
    "cap": 400
   }
@@ -10615,28 +10615,29 @@
   }
  },
  "driekoningenstraat-1-17": {
-  "sourceHash": "71c4948360ca57bc",
+  "sourceHash": "7dd71b50b9a71ee7",
   "buildVersion": 2,
-  "bytes": 72584,
-  "triangles": 3765,
+  "bytes": 73836,
+  "triangles": 3824,
   "lod2": {
-   "sourceHash": "71c4948360ca57bc",
+   "sourceHash": "7dd71b50b9a71ee7",
    "buildVersion": 6,
-   "bytes": 13872,
+   "bytes": 13856,
    "triangles": 295,
    "cap": 300
   }
  },
  "prins-hendrikkade-142-152": {
-  "sourceHash": "f41baaa0c5ff44e3",
-  "buildVersion": 2,
-  "bytes": 106784,
-  "triangles": 6932,
+  "sourceHash": "2f6fdaff7f1b7015",
+  "buildVersion": 3,
+  "bytes": 123152,
+  "triangles": 8078,
+  "far": true,
   "lod2": {
-   "sourceHash": "f41baaa0c5ff44e3",
+   "sourceHash": "2f6fdaff7f1b7015",
    "buildVersion": 6,
-   "bytes": 12840,
-   "triangles": 373,
+   "bytes": 12884,
+   "triangles": 383,
    "cap": 300
   }
  },

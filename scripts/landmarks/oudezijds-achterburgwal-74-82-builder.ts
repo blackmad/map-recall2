@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
 import {clawOutline, neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import {bellCrestOutline, gableWall} from './shell-gable-fit';
 import source from './oudezijds-achterburgwal-74-82-footprints.json';
 
@@ -47,7 +48,7 @@ import source from './oudezijds-achterburgwal-74-82-footprints.json';
  * each house redrawn whole from its BAG footprint (`houseShells`), a saddle from the cornice or gable shoulder, the gables
  * standing in front; #78A and #101 each over their half of the through-lot, joined by the flat link at 10.8 m.
  * Not drawn: the gable carving, festoon and cartouche relief (flat panels and solids carry the outline), the foot volutes of
- * #74 and #76 and the crest ornament of #74, the stoop steps and railings, wall anchors, house numbers, the lamp brackets,
+ * #74 and #76 and the crest ornament of #74, wall anchors, house numbers, the lamp brackets,
  * and the tenants' signs and neon lettering (temporary).
  * Kit limits: hand-block openings are rectangles (the arched souterrain openings of #82 are square-headed), neckGable claws
  * are one concave curve (no scrolls or pilasters on them), and the bell outline is the kit's concave sweep, not the convex
@@ -185,6 +186,7 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
         bands: [[2.05, C.cream], [99, C.red]],
         wins: [
           {s: 6.85, w: 0.95, y: [0.05, 1.5], o: DOOR()},
+          {s: 8.75, w: 0.95, y: [0.3, 1.5], o: SASH(2, 2, C.dark, C.dark)},
           {s: 6.94, w: 1.35, y: [2.3, 5.0], o: SASH(2, 3, C.darkFrame)},
           {s: 8.78, w: 1.3, y: [2.3, 5.0], o: SASH(2, 3, C.darkFrame)},
           {s: 10.48, w: 1.2, y: [2.2, 5.0], o: DOOR([2.1], C.dark, C.darkFrame)},
@@ -235,7 +237,9 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
     ],
     extra: (tools, F) => {
       // #82: the stoop landing, the pui cornice, the frieze with its consoles and the cornice, the pedimented dormer
-      slab(tools, F.f, 1.17, 0, 1.6, 2.0, 1.2, C.plinth, 0);
+      // the landing before the double door, its flight down south along the front past the souterrain light, iron rails
+      // (recording_2025-06-30_05-16-46_01587, June 2025)
+      stoop(tools, F.f, {t0: 0.15, t1: 1.95, top: 2.0, depth: 1.3, flights: [{t: 1.95, dir: 1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 0, 5.57, 4.9, 5.12, 0.12, C.stone);
       longBand(tools, F, 0, 5.57, 13.95, 14.75, 0.06, C.stone);
       for (const t of [0.3, 2.03, 3.77, 5.3]) slab(tools, F.f, t, 14.05, 0.22, 0.7, 0.25, C.stone, 0);
@@ -245,8 +249,8 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
       gableLight(tools, F, 2.85, 1.1, 15.5, 16.85, -0.15, 1);
       // #80: the stoop, the pui head, the string course, the festoons and the date tablet, the gable foot band, the neck
       // gable with its flat-topped head (the "later versoberde top"), its window and the hoist door
-      slab(tools, F.f, 10.45, 0, 1.6, 2.2, 0.85, C.plinth, 0);
-      slab(tools, F.f, 9.0, 0, 1.3, 1.1, 0.85, C.plinth, 0);
+      // the landing before the door, its flight down north along the front over the souterrain window, a rail (01586)
+      stoop(tools, F.f, {t0: 9.75, t1: 11.25, top: 2.2, depth: 1.1, flights: [{t: 9.75, dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 5.6, 11.29, 5.0, 5.3, 0.1, C.darkFrame);
       longBand(tools, F, 5.57, 11.29, 6.15, 6.4, 0.1, C.stone);
       for (const t of [6.85, 10.43]) slab(tools, F.f, t, 8.85, 0.95, 0.45, 0.08, C.stone, 0);
@@ -316,7 +320,8 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
       ],
     }],
     extra: (tools, F) => {
-      slab(tools, F.f, 5.75, 0, 2.4, 1.75, 1.3, C.plinth, 0);
+      // the landing, shared in the photo with #103's, its flight down north along the front, iron rails (01747)
+      stoop(tools, F.f, {t0: 4.95, t1: 7.1, top: 1.75, depth: 1.3, flights: [{t: 4.95, dir: -1, n: 5}], stone: C.plinth, rail: C.flatRoof});
       for (const t of [5.03, 6.47]) slab(tools, F.f, t, 1.75, 0.3, 3.65, 0.12, C.stone, 0);
       slab(tools, F.f, 5.75, 5.4, 2.0, 0.35, 0.25, C.stone, 0);
       const bell = {axis: 3.55, half: 3.5, neckHalf: 1.1, footY: 12.85, shoulderY: 16.0, neckTopY: 16.1};

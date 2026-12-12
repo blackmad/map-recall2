@@ -4,6 +4,7 @@ import {type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './brouwersgracht-122-134-footprints.json';
 
 /**
@@ -38,7 +39,7 @@ import source from './brouwersgracht-122-134-footprints.json';
  *    souterrain front with its two doors, sashes in dark frames, shutters on the second floor's middle window, the carved
  *    white frieze between end consoles and the raised middle cornice with its vase.
  * Also the 0.95 m gang front between 126 and 124 (no BAG pand, so nothing else draws it; the game showed a slot of lawn).
- * Roofs: one per house (`houseShells`). Not drawn: stoop railings, lamps, house numbers, the shop lettering on the fascia,
+ * Roofs: one per house (`houseShells`). Stoops: landings with their flights east and iron rails (2024-2025 panoramas). Not drawn: lamps, house numbers, the shop lettering on the fascia,
  * the carving itself (garlands, shell, frieze and vase are plain white solids at their measured size).
  */
 const C = {
@@ -153,7 +154,8 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
       },
       { // 124
         s: [23.61, 28.9],
-        bands: [[99, C.b124]],
+        // a grey hardstone plinth (1.4 m) holds the two arched souterrain lights (recording_2025-06-16_03-46-32_02102)
+        bands: [[1.38, C.hard], [99, C.b124]],
         wins: [
           {s: 24.45, w: 0.95, y: [1.45, 5.05], o: DOOR(2.6, C.dark)},
           ...cells(c124.slice(1), 1.05, [[2.25, 5.05]], DARKW(2, 3)),
@@ -198,7 +200,8 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
       longBand(tools, F, 0, 11.3, 11.6, 11.9, 0.3, C.stone);
       longBand(tools, F, 0, 11.3, 13.95, 14.3, 0.12, C.dark);
       // ---- 128: door case over the stoop, souterrain zone, white frieze and the deep cornice, hoist beam
-      slab(tools, F.f, 12.47, 0, 2.0, 1.15, 1.4, C.hard, 0);
+      // the stoop's flight descends east (+s) towards the souterrain window, iron rails (b_20241121_1354_Track01_Sphere_00482, Nov 2024)
+      stoop(tools, F.f, {t0: 11.5, t1: 13.4, top: 1.15, depth: 1.3, flights: [{t: 13.4, dir: 1, n: 4}], stone: C.hard, rail: C.slate});
       for (const s of [11.62, 13.32]) slab(tools, F.f, s, 1.15, 0.24, 4.5, 0.1, C.stone, 0);
       slab(tools, F.f, 12.47, 5.4, 2.0, 0.5, 0.18, C.stone, 0);
       longBand(tools, F, 11.3, 17.6, 12.65, 13.4, 0.1, C.stone);
@@ -226,7 +229,8 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
       slab(tools, F.f, 23.135, 0.1, 0.65, 2.0, 0.07, C.dark, -0.05);
       slab(tools, F.f, 23.135, 2.3, 0.65, 0.95, 0.07, C.dark, -0.05);
       // ---- 124: door case and stoop, gable with split claws, crown and palmette, hoist window and beam
-      slab(tools, F.f, 24.45, 0, 1.9, 1.4, 1.4, C.hard, 0);
+      // landing before the door, the flight descending east over the hardstone plinth, iron rails (recording_2025-06-16_03-46-32_02102)
+      stoop(tools, F.f, {t0: 23.7, t1: 25.2, top: 1.4, depth: 1.3, flights: [{t: 25.2, dir: 1, n: 4}], stone: C.hard, rail: C.slate});
       for (const s of [23.9, 25.0]) slab(tools, F.f, s, 1.4, 0.22, 4.0, 0.1, C.stone, 0);
       slab(tools, F.f, 24.45, 5.3, 1.6, 0.4, 0.18, C.stone, 0);
       neckGable(tools, F.f, {x0: 23.75, x1: 28.76, axis: 26.26, neckHalf: 1.1, shoulderY: 13.8, clawTopY: 15.0,
@@ -237,7 +241,8 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
       slab(tools, F.f, 26.26, 14.35, 0.7, 0.75, 0.08, C.dark, 0);
       slab(tools, F.f, 26.26, 15.45, 0.16, 0.16, 0.8, C.dark, 0);
       // ---- 122: door case and stoop, souterrain plinth ledge, shutters, consoles, carved frieze, cornice, raised middle, vase
-      slab(tools, F.f, 29.55, 0, 1.6, 1.3, 1.4, C.hard, 0);
+      // landing before the door, the flight descending east to the souterrain doors, iron rails (recording_2025-06-16_03-46-32_02101)
+      stoop(tools, F.f, {t0: 29.02, t1: 30.1, top: 1.3, depth: 1.3, flights: [{t: 30.1, dir: 1, n: 4}], stone: C.hard, rail: C.slate});
       for (const s of [29.05, 30.05]) slab(tools, F.f, s, 1.3, 0.2, 4.6, 0.1, C.stone, 0);
       slab(tools, F.f, 29.55, 5.7, 1.4, 0.4, 0.18, C.stone, 0);
       longBand(tools, F, 30.75, 34.36, 2.4, 2.6, 0.12, C.hard);
