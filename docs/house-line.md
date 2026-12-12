@@ -1927,9 +1927,14 @@ poses build identical meshes (sha1 in `pose-frames.ts` output).
   leaf is tinted with), the dark arched fanlight with three white bars over the top 66 px, two raised panels and the
   knob (quiet door: a glass light and one panel). The painted head and surround left above it close in the wall colour.
   It draws on its own room (`RAISED_DOOR_DESIGN.tris`, 96) after the stoop.
-- *Fanlight before leaf.* The fanlight keeps its painted size while the leaf under it is at least the painted leaf
-  under the painted fanlight (or 1.8 m); else it is dropped and the leaf takes the whole height. A landing capped by
-  `STOOP_MEETS_DOOR` (640) leaves 1.8 m: no fanlight there.
+- *Fanlight before leaf.* Over a short ground storey the leaf under the fanlight keeps 0.9 of the painted leaf (or
+  1.8 m), the fanlight shrinks into the rest, and under 0.6 of its painted height it is dropped and the leaf takes the
+  whole height (`fanKeep`, `leafKeep`). Keizersgracht 409 (1.85 m over its landing) keeps a shrunk fanlight.
+- *The doorcase goes up with the door.* The stoop wall's door-frame dice parts (door-surround, door-pediment, portiek,
+  ...) roll as before but frame the raised door (`liftDoorFrame` -> `doorAt`, same primitives and triangles). A part
+  with no room over the raised head is not drawn: Keizersgracht 409's door-pediment needs 0.45 m over the head, and
+  the raised head stands 0.3 m under the first floor. The raised door stands 0.07-0.1 m proud so the lifted doorcase's
+  own fanlight bars stay behind it.
 - *Side-flight landing width*: door + 0.25 m each side unless stated (`sideMarginM`; front flights keep 0.1 m).
   planStoop already rails both sides of a side flight's landing (the flight's balustrade on one side, a level rail to
   the wall on the other); at door + 0.1 m that rail stood on the door's jamb and did not read.

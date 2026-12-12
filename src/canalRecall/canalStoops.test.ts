@@ -146,17 +146,19 @@ test('round 2: with the flag a stoop changes no other part of the building (same
   resetStoops(undefined);
 });
 
-test('round 3: the raised door is the house\'s own door (accent leaf, panels, fanlight), the fanlight going first', () => {
-  const c = wall640({ accentHex: '#8a2b22' }), d = doorSpan(c)!;
-  const draw = (groundM: number) => { const s = new ExtraSink(400); assert.ok(raisedDoorDesigned({ ...c, layout: { ...c.layout, groundM } }, s, c.base + 0.9)); return s.tris; };
-  const roomy = draw(4.0);
+test('round 3: the raised door is the house\'s own door (accent leaf, panels, fanlight), the fanlight giving way first', () => {
+  const c = wall640({ accentHex: '#8a2b22' });
+  const draw = (groundM: number, landingM: number) => { const s = new ExtraSink(400); assert.ok(raisedDoorDesigned({ ...c, layout: { ...c.layout, groundM } }, s, c.base + landingM)); return s.tris; };
+  const glass = (t: { hex: string }[]) => t.some(x => x.hex === RAISED_DOOR_DESIGN.glass);
+  const roomy = draw(4.0, 0.9);
   assert.ok(roomy.some(t => t.hex === '#8a2b22'), 'the leaf takes the accent colour the painted leaf is tinted with');
-  assert.ok(roomy.some(t => t.hex === RAISED_DOOR_DESIGN.glass) && roomy.some(t => t.hex === RAISED_DOOR_DESIGN.bar), 'fanlight with bars');
+  assert.ok(glass(roomy) && roomy.some(t => t.hex === RAISED_DOOR_DESIGN.bar), 'fanlight with bars');
   assert.ok(roomy.length <= RAISED_DOOR_DESIGN.tris, `${roomy.length} triangles`);
-  // 3.0 m storey: 1.8 m over the landing, no room for a 0.53 m fanlight over a 1.8 m leaf; the leaf stays.
-  const tight = draw(0.9 + RAISED_DOOR.headroomM + RAISED_DOOR.minLeafM);
-  assert.ok(!tight.some(t => t.hex === RAISED_DOOR_DESIGN.glass) && tight.some(t => t.hex === '#8a2b22'));
-  assert.ok(d.hw > 0);
+  // 1.8 m over the landing under a 2.0 m painted door: the fanlight shrinks and stays.
+  assert.ok(glass(draw(3.0, 0.9)));
+  // 1.8 m under a 2.4 m painted door: no room for 0.6 of the fanlight over 0.9 of the leaf; the leaf stays, alone.
+  const tight = draw(3.6, 3.6 - RAISED_DOOR.headroomM - RAISED_DOOR.minLeafM);
+  assert.ok(!glass(tight) && tight.some(t => t.hex === '#8a2b22'));
 });
 
 test('workers get the flag from the URL or the page global', () => {

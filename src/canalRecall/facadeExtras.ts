@@ -16,7 +16,7 @@ import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type Roo
 import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
-import { doorStep, raisedDoor, raisedDoorDesigned, RAISED_DOOR_DESIGN, stoopDoorOn } from './stoopDoorStep.js';
+import { doorStep, raisedDoor, raisedDoorDesigned, raisedDoorSpan, RAISED_DOOR_DESIGN, stoopDoorOn } from './stoopDoorStep.js';
 import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
@@ -578,17 +578,23 @@ export function buildingWallExtras(contexts: readonly ExtraContext[], sink: Extr
   // Dressed first, the stoop wall had spent the building budget before the other walls, so they won different dice
   // parts (blind read 2026-12-12, Singel 296: shutters, flower boxes and a doorcase the photo does not have).
   const stoops = stoopsOn() ? contexts.filter(c => c.stoop) : [];
-  const dressed = stoops.length ? contexts.map(withoutStoop) : contexts;
+  const dressed = stoops.length ? contexts.map(c => withoutStoop(c, liftOf(c))) : contexts;
   if (!dressed.some(flaggedWall)) dressBuilding(dressed, sink, null);
   else dressBuilding(dressed, sink, zerosPlan(dressed, sink, false));
   for (const c of stoops) statedStoopAfter(c, sink);
 }
 /** A context as it is with no stoop stated: no `stoop`, no pavement reach, no register-forced stoop. */
-function withoutStoop(c: ExtraContext): ExtraContext {
+function withoutStoop(c: ExtraContext, lift: ExtraContext['liftDoorFrame'] | null): ExtraContext {
   if (!c.stoop) return c;
   const { stoop: _s, stoopReachM: _r, registerForce, ...rest } = c;
   const forced = registerForce?.filter(id => id !== 'stoop');
-  return forced?.length ? { ...rest, registerForce: forced } : rest;
+  return { ...rest, ...(forced?.length ? { registerForce: forced } : {}), ...(lift ? { liftDoorFrame: lift } : {}) };
+}
+/** Where the stoop wall's raised door will stand (round 3): its door-frame parts frame it. */
+function liftOf(c: ExtraContext): ExtraContext['liftDoorFrame'] | null {
+  if (!c.stoop || !stoopDoorOn()) return null;
+  const g = genericStoopPlan(c);
+  return g ? raisedDoorSpan(c, c.base + g.plan.landing.top) : null;
 }
 /** The stoop wall's allowance for its stoop alone (`?stoops=1`): what a street wall plus its stoop share had. */
 export const STATED_STOOP_ALLOWANCE = EXTRA_BUDGET.wall + EXTRA_BUDGET.stoopWall;
@@ -800,7 +806,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
     else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
     const room = sink.room();
-    comp.build(onWindow ? { ...c, windowFit: true } : c, sink, r);
+    // `?stoops=1`: a door-frame part on a stoop wall frames the raised door (the same primitives, so the same triangles).
+    const cc = comp.group === 'door-frame' && c.liftDoorFrame ? { ...c, doorAt: c.liftDoorFrame } : c;
+    comp.build(onWindow ? { ...cc, windowFit: true } : cc, sink, r);
     if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
     if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;
