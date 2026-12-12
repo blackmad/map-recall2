@@ -14,7 +14,7 @@ import { GroundStore } from './groundStore.js';
 import { buildCell } from './groundCell.js';
 import { RoadIndex, buildRoadSurfaces, kerbShadowTint, kerbShadowEnds, KERB_GUTTER, KERB_FACE_BOTTOM } from './roadSurfaces.js';
 import { LIFT } from './streets.js';
-import { clearFurniture, DUPLICATE_M, FOOTPRINT_M, CLEAR_GAP_M, type ClearanceStats } from '../streetFurniture/clearance.js';
+import { clearFurniture, furnitureClearOn, DUPLICATE_M, FOOTPRINT_M, CLEAR_GAP_M, type ClearanceStats } from '../streetFurniture/clearance.js';
 import type { FurnitureInstance } from '../streetFurniture/placement.js';
 
 const ROOT = 'public/data/extracts/amsterdam';
@@ -22,13 +22,17 @@ const read = async (path: string) => { const b = readFileSync(join(ROOT, path));
 const KX = 111320 * Math.cos(52.37 * Math.PI / 180), KY = 110540;
 const at = (lng: number, lat: number): [number, number] => [(lng - 4.9) * KX, (lat - 52.37) * KY];
 
-test('railLight, classicSpan and surveySurface are opt-in trials (off: the build as before)', () => {
-  for (const t of ['railLight', 'classicSpan', 'surveySurface'] as const) {
+test('railLight and classicSpan are on by default since 12-12 (=0 off: the build as before); surveySurface stays opt-in', () => {
+  for (const t of ['railLight', 'classicSpan'] as const) {
     assert.ok((GROUND_TRIALS as readonly string[]).includes(t));
-    assert.equal(TRIAL_DEFAULTS_ON.has(t), false);
-    assert.equal(trialOn(undefined, t), false);
-    assert.equal(trialOn({ [t]: true }, t), true);
+    assert.equal(TRIAL_DEFAULTS_ON.has(t), true);
+    assert.equal(trialOn(undefined, t), true);
+    assert.equal(trialOn({ [t]: false }, t), false);
   }
+  assert.ok((GROUND_TRIALS as readonly string[]).includes('surveySurface'));
+  assert.equal(TRIAL_DEFAULTS_ON.has('surveySurface'), false);
+  assert.equal(trialOn(undefined, 'surveySurface'), false);
+  assert.equal(trialOn({ surveySurface: true }, 'surveySurface'), true);
 });
 
 test('df3df7f5 Kinkerstraat: railLight draws the rails thinner, lighter than the groove and still darker than the asphalt', () => {
@@ -103,8 +107,8 @@ test('3802ecd9 Brederodestraat: BGT surveys the carriageway as open paving (klin
 });
 
 test('fd835ca9 Hennetjesbrug (BRU0179): classicSpan spans its water in one, no bay piers; off: the two piers as before', async () => {
-  const piers = async (trials?: { classicSpan: true }) => {
-    const store = new GroundStore(read, { roads: true, ...(trials ? { trials } : {}) });
+  const piers = async (trials: { classicSpan: boolean }) => {
+    const store = new GroundStore(read, { roads: true, trials });
     await store.init();
     const [x, y] = at(4.866720, 52.363774);
     let key: string | undefined;
@@ -118,7 +122,7 @@ test('fd835ca9 Hennetjesbrug (BRU0179): classicSpan spans its water in one, no b
     assert.ok(d, 'BRU0179 built in its cell');
     return d;
   };
-  const off = await piers(), on = await piers({ classicSpan: true });
+  const off = await piers({ classicSpan: false }), on = await piers({ classicSpan: true });
   assert.equal(off.kind, 'girder');
   assert.ok(off.piers >= 1, `off: ${off.piers} piers`);
   assert.equal(on.kind, 'girder');
@@ -128,6 +132,20 @@ test('fd835ca9 Hennetjesbrug (BRU0179): classicSpan spans its water in one, no b
 
 const inst = (model: FurnitureInstance['model'], id: string, x: number, y: number): FurnitureInstance => ({ model, id, lng: 4.9 + x / KX, lat: 52.37 + y / KY, yaw: 0, scale: 1, slotHex: null });
 const metres = (a: FurnitureInstance, b: FurnitureInstance) => Math.hypot((a.lng - b.lng) * KX, (a.lat - b.lat) * KY);
+
+test('furnitureClear is on by default since 12-12; ?furnitureClear=0 / FURNITURE_CLEAR=0 turn it off', () => {
+  const g = globalThis as { location?: { search?: string } }, prevLoc = g.location, prevEnv = process.env.FURNITURE_CLEAR;
+  try {
+    delete process.env.FURNITURE_CLEAR;
+    g.location = { search: '' }; assert.equal(furnitureClearOn(), true);
+    g.location = { search: '?furnitureClear=1' }; assert.equal(furnitureClearOn(), true);
+    g.location = { search: '?x=2&furnitureClear=0' }; assert.equal(furnitureClearOn(), false);
+    g.location = { search: '' }; process.env.FURNITURE_CLEAR = '0'; assert.equal(furnitureClearOn(), false);
+  } finally {
+    g.location = prevLoc;
+    if (prevEnv === undefined) delete process.env.FURNITURE_CLEAR; else process.env.FURNITURE_CLEAR = prevEnv;
+  }
+});
 
 test('street-furniture clearance: a hoop pushed out of a lamp, two racks unmeshed, a lamp mapped twice drawn once, the rest untouched', () => {
   const lamp = inst('lamp-pole', 'L1', 0, 0), dup = inst('lamp-pole', 'L2', 0.05, 0), far = inst('bin', 'B9', 30, 30);
