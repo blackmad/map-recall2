@@ -302,7 +302,7 @@
   },
   {
    "pandId": "0363100012131504",
-   "returns": {"wall": [{"street":"Orteliuskade","finish":"brick","colour":"#5d5046","evidence":{"source":"panorama","pano":"2025_09_25_08_37_35_00487","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #5d5046 over 15964 px","patch":[[0,6.09,1,8]]}}], "upper": [{"street":"Orteliuskade","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"2025_09_25_08_37_35_00487","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey and balconies"}}]},
+   "returns": {"wall": [{"street":"Orteliuskade","finish":"brick","colour":"#5d5046","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"2025_09_25_08_37_35_00487","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #5d5046 over 15964 px","patch":[[0,6.09,1,8]]}}], "upper": [{"street":"Orteliuskade","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"2025_09_25_08_37_35_00487","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey and balconies"}}]},
    "slug": "evertsen-131504",
    "address": "Jan Evertsenstraat 155",
    "design": {

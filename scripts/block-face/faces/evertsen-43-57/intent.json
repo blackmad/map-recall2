@@ -23,7 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012091079",
-   "returns": {"wall": [{"street":"Admiralengracht","finish":"brick","colour":"#594935","evidence":{"source":"panorama","pano":"b_20241206_0806_Track40_Sphere_00068","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #594935 over 43922 px","patch":[[0,16.35,1,8]]}}], "upper": [{"street":"Admiralengracht","read":"windows","perStorey":5,"evidence":{"source":"panorama","pano":"b_20241206_0806_Track40_Sphere_00068","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"five windows per storey"}}]},
+   "returns": {"wall": [{"street":"Admiralengracht","finish":"brick","colour":"#594935","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"b_20241206_0806_Track40_Sphere_00068","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #594935 over 43922 px","patch":[[0,16.35,1,8]]}}], "upper": [{"street":"Admiralengracht","read":"windows","perStorey":5,"evidence":{"source":"panorama","pano":"b_20241206_0806_Track40_Sphere_00068","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"five windows per storey"}}]},
    "slug": "evertsen-091079",
    "address": "Jan Evertsenstraat 43",
    "design": {

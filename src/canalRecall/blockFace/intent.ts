@@ -140,6 +140,12 @@ export interface ReturnWallStatement {
   colour: string;
   /** The light-trim white of the same reading (#rrggbb), the exposure the colour was recorded under. */
   whitePoint?: string;
+  /**
+   * Read but not drawn, and why (round 54c): the return keeps the row's wall and the edge report carries the read with
+   * this reason. An unanchored brick (no measured front in the same photograph) would take the look's fallback gain
+   * (~1.17x) and draw lighter than the photograph.
+   */
+  notDrawn?: string;
   evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string;
     /** The sunlit patch: 1 m tiles [along0, along1, up0, up1] (m) on the rectified return. */
     patch: [number, number, number, number][]};
@@ -159,6 +165,7 @@ export function returnsProblems(r: BlockFaceHouse['returns'], at: string): strin
     if (w.finish !== 'brick' && w.finish !== 'render') out.push(`${wat}.finish must be brick|render`);
     if (!/^#[0-9a-f]{6}$/i.test(w.colour ?? '')) out.push(`${wat}.colour must be #rrggbb`);
     if (w.whitePoint !== undefined && !/^#[0-9a-f]{6}$/i.test(w.whitePoint)) out.push(`${wat}.whitePoint must be #rrggbb`);
+    if (w.notDrawn !== undefined && (typeof w.notDrawn !== 'string' || !w.notDrawn.trim())) out.push(`${wat}.notDrawn: the reason the read is not drawn`);
     if (w.street !== undefined && (typeof w.street !== 'string' || !w.street.trim())) out.push(`${wat}.street must be a street name`);
     const ev = w.evidence;
     if (!ev || ev.source !== 'panorama' || !ev.pano || !/^\d{4}-\d{2}-\d{2}/.test(ev.capturedAt ?? '') || !ev.readBy || !ev.read) out.push(`${wat}.evidence needs {source: 'panorama', pano, capturedAt, readBy, read, patch}`);

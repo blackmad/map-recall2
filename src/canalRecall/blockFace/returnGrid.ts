@@ -76,7 +76,7 @@ export interface ReturnEdgeReport {
   /** The upper storeys' read (round 53, `returns.upper`): what the panorama shows and its receipt; absent with the flag off. */
   upper?: { read: ReturnUpperStatement['read'] | 'unread'; pano?: string; perStorey?: number };
   /** The return wall's stated colour (round 54, `returns.wall`): finish, the raw colour and its panorama. */
-  wall?: { finish: ReturnWallStatement['finish']; colour: string; pano: string };
+  wall?: { finish: ReturnWallStatement['finish']; colour: string; pano: string; notDrawn?: string };
 }
 export interface ReturnReport { pandId: string; edges: ReturnEdgeReport[]; windows: number; trianglesAdded: number; blankEvidence?: string }
 
@@ -751,7 +751,10 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     const gridPos: number[] = [], gridNrm: number[] = [], groundPos: number[] = [], groundNrm: number[] = [], finishPos: number[] = [], finishNrm: number[] = [];
     const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = drawUpper ? [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }] : [];
     // The return wall's own colour (round 54, `RETURN_WALL_COLOUR`): the statement for this street, else one naming none.
-    const wallSt = returnWallColourOn() ? (opts.wall?.find(w => w.street && w.street === seen.name) ?? opts.wall?.find(w => !w.street)) : undefined;
+    const wallRead = returnWallColourOn() ? (opts.wall?.find(w => w.street && w.street === seen.name) ?? opts.wall?.find(w => !w.street)) : undefined;
+    // A read held back (`notDrawn`, round 54c) is reported, never drawn: the return keeps the row's wall.
+    const wallSt = wallRead && !wallRead.notDrawn ? wallRead : undefined;
+    const wallReport = wallRead ? { wall: { finish: wallRead.finish, colour: wallRead.colour.toLowerCase(), pano: wallRead.evidence.pano, ...(wallRead.notDrawn ? { notDrawn: wallRead.notDrawn } : {}) } } : {};
     const wallPos: number[] = [], wallNrm: number[] = [];
     // A stated ground's facing runs from its plinth to its stated top (round 3); its openings are geometry, not grid.
     const geom = groundPlan?.geom, gTop = geom?.topM != null ? Math.min(y0, yg0 + geom.topM) : y0;
@@ -767,7 +770,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // Last: what the grid, the ground and the holes leave of the free span takes the stated colour.
     // A shop already on the return (kitRetail's corner shop) keeps its ground storey as it is: the colour starts above it.
     if (wallSt) rects.push({ rect: { s0: sa, s1: sb, y0: groundPlan?.report.plain === 'shop-on-return' ? y0 : -1e3, y1 }, pos: wallPos, nrm: wallNrm });
-    if (!rects.length) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: `upper-${upperRead as 'blank' | 'unseen' | 'unread'}`, ...(upperReport ? { upper: upperReport } : {}) }); continue; }
+    if (!rects.length) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: `upper-${upperRead as 'blank' | 'unseen' | 'unread'}`, ...(upperReport ? { upper: upperReport } : {}), ...wallReport }); continue; }
     const lo = Math.min(...rects.map(r => r.rect.y0));
     let colour: T.Color | null = null, wallMat: T.MeshStandardMaterial | null = null, added = 0;
     const meshes: T.Mesh[] = [];
@@ -876,7 +879,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     report.windows += windows; report.trianglesAdded += added;
     const mid = at(sa + spanM / 2), midLL = rdToLngLat({ x: mid[0] + NSGI_ALIGNMENT_M.east, y: mid[1] + NSGI_ALIGNMENT_M.north });
     const midLngLat: [number, number] | undefined = pass5 ? [+midLL[0].toFixed(7), +midLL[1].toFixed(7)] : undefined;
-    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(midLngLat ? { midLngLat } : {}), ...(extras && drawUpper ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}), ...(upperReport ? { upper: upperReport } : {}), ...(wallSt ? { wall: { finish: wallSt.finish, colour: wallSt.colour.toLowerCase(), pano: wallSt.evidence.pano } } : {}) });
+    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(midLngLat ? { midLngLat } : {}), ...(extras && drawUpper ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}), ...(upperReport ? { upper: upperReport } : {}), ...wallReport });
   }
   return report;
 }

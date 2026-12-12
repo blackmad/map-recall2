@@ -870,7 +870,7 @@
   },
   {
    "pandId": "0363100012236701",
-   "returns": {"wall": [{"street":"De Genestetstraat","finish":"brick","colour":"#5a4a3d","evidence":{"source":"panorama","pano":"TMX7316010203-002550_pano_0000_002141","capturedAt":"2022-04-29","readBy":"Claude (lane return-ground round 54)","read":"red-brown brick; eye-level wall (1-8 m) median #5a4a3d over 24991 px","patch":[[0,7.91,1,8]]}}], "upper": [{"street":"De Genestetstraat","read":"unseen","evidence":{"source":"panorama","pano":"TMX7316010203-002550_pano_0000_002141","capturedAt":"2022-04-29","readBy":"Claude (lane return-ground round 53)","read":"37.3 m away; the cut shows the street, not the return"}}]},
+   "returns": {"wall": [{"street":"De Genestetstraat","finish":"brick","colour":"#5a4a3d","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"TMX7316010203-002550_pano_0000_002141","capturedAt":"2022-04-29","readBy":"Claude (lane return-ground round 54)","read":"red-brown brick; eye-level wall (1-8 m) median #5a4a3d over 24991 px","patch":[[0,7.91,1,8]]}}], "upper": [{"street":"De Genestetstraat","read":"unseen","evidence":{"source":"panorama","pano":"TMX7316010203-002550_pano_0000_002141","capturedAt":"2022-04-29","readBy":"Claude (lane return-ground round 53)","read":"37.3 m away; the cut shows the street, not the return"}}]},
    "slug": "lennepkade-236701",
    "address": "Jacob van Lennepkade 15A",
    "design": {

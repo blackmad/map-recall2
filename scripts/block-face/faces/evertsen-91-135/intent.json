@@ -23,7 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012070651",
-   "returns": {"wall": [{"street":"Vespuccistraat","finish":"brick","colour":"#574a3c","evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #574a3c over 30080 px","patch":[[0,12.9,1,8]]}}], "upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey (behind a ginkgo)"}}]},
+   "returns": {"wall": [{"street":"Vespuccistraat","finish":"brick","colour":"#574a3c","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #574a3c over 30080 px","patch":[[0,12.9,1,8]]}}], "upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey (behind a ginkgo)"}}]},
    "slug": "evertsen-070651",
    "address": "Jan Evertsenstraat 89-91",
    "type": {

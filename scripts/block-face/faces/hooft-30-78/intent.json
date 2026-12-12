@@ -2562,7 +2562,7 @@
   },
   {
    "pandId": "0363100012166357",
-   "returns": {"wall": [{"street":"Hobbemastraat","finish":"brick","colour":"#e0cbaf","evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01234","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 54)","read":"light buff (cream) brick; eye-level wall (1-8 m) median #e0cbaf over 20423 px","patch":[[0,10.86,1,8]]}}], "upper": [{"street":"Hobbemastraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01234","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey"}}]},
+   "returns": {"wall": [{"street":"Hobbemastraat","finish":"brick","colour":"#e0cbaf","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01234","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 54)","read":"light buff (cream) brick; eye-level wall (1-8 m) median #e0cbaf over 20423 px","patch":[[0,10.86,1,8]]}}], "upper": [{"street":"Hobbemastraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01234","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey"}}]},
    "slug": "hface-166357",
    "address": "Pieter Cornelisz. Hooftstraat 30",
    "design": {
