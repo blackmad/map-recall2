@@ -26,7 +26,7 @@
  * every entry is a function of values the unit also read in that run to make the key.
  */
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, statSync, utimesSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { importsOf } from './replay.ts';
@@ -174,8 +174,10 @@ export class Derived<T> {
     const stored = this.mode === 'off' ? undefined : this.load().get(key);
     if (stored !== undefined && this.mode === 'on') {
       this.reused += 1;
-      // Touched once a run, so `prune` keeps what is in use. A failure (read-only cache) costs nothing.
-      if (!this.touched) { this.touched = true; try { const now = new Date(); utimesSync(this.file, now, now); } catch { /* keep going */ } }
+      // Touched once a run, so the gate's pruning (derivedPrune.ts) keeps what is in use. A failure (read-only
+      // cache) costs nothing. This module only sets the file's time and never reads one: a unit that loads code
+      // reading file times is not cached by the gate (results.ts), and the audits load this.
+      if (!this.touched) { this.touched = true; try { const now = Date.now() / 1000; utimesSync(this.file, now, now); } catch { /* keep going */ } }
       return JSON.parse(stored) as T;
     }
     const text = JSON.stringify(await compute());
@@ -196,22 +198,4 @@ export class Derived<T> {
 
   /** `812 remembered, 5 computed` for the audit's last line. */
   summary(): string { return this.mode === 'off' ? 'memory off' : `${this.reused} remembered, ${this.computed} computed${this.mode === 'verify' ? ' and compared' : ''}`; }
-}
-
-/** Forget the files (one per kind and code key) nobody has asked in `days` days. Returns how many went. */
-export function prune(days = 7, dir = DERIVED_DIR, now = Date.now()): number {
-  let gone = 0;
-  const walk = (at: string) => {
-    let names: string[];
-    try { names = readdirSync(at); } catch { return; }
-    for (const name of names) {
-      const path = join(at, name);
-      let stat;
-      try { stat = statSync(path); } catch { continue; }
-      if (stat.isDirectory()) walk(path);
-      else if (now - stat.mtimeMs > days * 86_400_000) { try { rmSync(path); gone += 1; } catch { /* someone else's turn */ } }
-    }
-  };
-  if (existsSync(dir)) walk(dir);
-  return gone;
 }

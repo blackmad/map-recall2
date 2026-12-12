@@ -194,7 +194,9 @@ const under = (path: string, dir: string) => path === dir || path.startsWith(dir
 export function locate(path: string, where: Place): { repo: string } | 'ignore' | 'outside' {
   // The root itself, in any letter case: tsx asks for it case-swapped to learn whether the file system folds case.
   if (path.toLowerCase() === where.root.toLowerCase()) return 'ignore';
-  if (path.split(sep).includes('node_modules') || where.packages.some(dir => under(path, dir))) return 'ignore';
+  // Packages, in any letter case too: TypeScript asks for its own file case-swapped (`/uSERS/…/NODE_MODULES/…`) for
+  // the same reason, and the two landmark audits load it to work out their code keys (scripts/gate/derived.ts).
+  if (path.toLowerCase().split(sep).includes('node_modules') || where.packages.some(dir => under(path, dir))) return 'ignore';
   if (under(path, where.root)) {
     const inside = path.slice(where.root.length + 1);
     return inside === '.git' ? 'ignore' : { repo: inside };
@@ -207,8 +209,9 @@ export function locate(path: string, where: Place): { repo: string } | 'ignore' 
 }
 
 const CODE = /\.(?:[cm]?[jt]sx?)$/;
-const FILE_TIMES = /\b(?:mtime|mtimeMs|birthtime|birthtimeMs|ctimeMs|atimeMs)\b/;
-const TODAY = /\bnew Date\(\s*\)/;
+/** Source text that marks a module as reading file times, or today's date: a unit that loads one is not cached, or only for the day. */
+export const FILE_TIMES = /\b(?:mtime|mtimeMs|birthtime|birthtimeMs|ctimeMs|atimeMs)\b/;
+export const TODAY = /\bnew Date\(\s*\)/;
 const sourceTraits = new Map<string, { times: boolean; today: boolean }>();
 function traits(file: string): { times: boolean; today: boolean } {
   let found = sourceTraits.get(file);

@@ -26,6 +26,10 @@
     - A suppressed id dropped from van-gogh-museum, stedelijk-museum's footprint moved 1.4 m, westerkerk's footprints file rewritten: each audit computed 3 models and remembered the rest. Under-models reported the uncovered building (97 % inside).
     - A pending abutter folded into oude-kerk: 1 model computed. The candidate left the abutter list (1,881 to 1,879), and under-models reported a building that now lies inside the grown footprint.
     - A building taken from baanders-roosevelt-midden that lies within baanders-roosevelt-oost's reach: each audit computed 2 models, the owner and the neighbour. The freed building became an abutter candidate (1,881 to 1,882).
+- **Through the gate.** Run by `check:canal`, each audit is remembered as a unit and skipped while nothing it read changed. With one landmark changed, `--explain` names `manualCatalogue.json`, and the abutters unit ran in 4 s at load 60, where it took 10–15 minutes before.
+  - The first runs through the runner found the unit cache refusing both audits, which would have made them run in every gate. Two causes, both fixed:
+    - TypeScript, loaded for the code key, asks for its own file under a case-swapped path (`/uSERS/…/NODE_MODULES/…`); `locate` now knows a package path in any letter case.
+    - `prune` read file times inside `derived.ts`, and a unit that loads such code is never cached. It moved to `scripts/gate/derivedPrune.ts`, which only the runner loads; a test keeps both patterns out of the modules the audits load.
 - **Not done: `audit:landmark-filler`.** Half its time decodes 1,384 models into 9.8 M occupied cells; the other half scans 350,902 tile features against all of them. Remembering per-model occupancy means storing those cells per code version for about 2×. It stays on the board.
 - **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
   - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.

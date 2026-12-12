@@ -45,7 +45,8 @@ import { delimiter, join } from 'node:path';
 import { BUILDS, NO_CACHE, PARTS, steps, type Part } from './check-canal/steps.ts';
 import { decide, unitsOf, type Unit } from './check-canal/units.ts';
 import { Results, Tree, baseOf, classify, locate, manifestOf, place, readTrace } from './gate/results.ts';
-import { DERIVED_DIR, prune } from './gate/derived.ts';
+import { DERIVED_DIR } from './gate/derived.ts';
+import { prune } from './gate/derivedPrune.ts';
 import { SlotPool, poolSize } from './gate/slotPool.ts';
 
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
-import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, utimesSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { Derived, canonical, codeKey, derivedMode, prune } from './derived.ts';
+import { Derived, canonical, codeKey, derivedMode } from './derived.ts';
+import { prune } from './derivedPrune.ts';
+import { FILE_TIMES, TODAY } from './results.ts';
 
 const scratch = () => mkdtempSync(join(tmpdir(), 'derived-'));
 const files = (root: string, tree: Record<string, string>) => { for (const [name, text] of Object.entries(tree)) { mkdirSync(dirname(join(root, name)), { recursive: true }); writeFileSync(join(root, name), text); } };
@@ -129,4 +131,16 @@ test('prune forgets the code versions nobody has asked lately, and a hit counts 
   await new Derived<number>('k', 'code-in-use', { dir, mode: 'on' }).through('a', () => { runs += 1; return 2; });
   await new Derived<number>('k', 'old-code', { dir, mode: 'on' }).through('a', () => { runs += 1; return 1; });
   assert.equal(runs, 1, 'only the pruned one is computed again');
+});
+
+// The gate does not cache a unit that loads code reading file times, and keeps one that reads today's date for the
+// day only (results.ts). The two landmark audits load these modules; with either pattern in one of them the audits
+// would run in every gate (2026-12-12: `prune` was in derived.ts, and both audits were refused).
+test('the modules the audits load for their memory read neither file times nor today\'s date', () => {
+  for (const file of ['scripts/gate/derived.ts', 'scripts/gate/replay.ts', 'scripts/lib/tileIndex.ts', 'scripts/lib/glbSoup.ts', 'scripts/lib/placedFootprints.ts',
+    'scripts/lib/landmarkAbutterCandidates.ts', 'scripts/check-osm-under-models.ts', 'scripts/check-landmark-abutters.ts']) {
+    const text = readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, FILE_TIMES, `${file} reads file times: the gate would not cache the audits`);
+    assert.doesNotMatch(text, TODAY, `${file} reads today's date: the gate would run the audits again every day`);
+  }
 });

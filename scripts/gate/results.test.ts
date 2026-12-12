@@ -40,6 +40,8 @@ test('locate: the checkout, what never matters, and what is outside', () => {
   assert.deepEqual(locate(abs('src/a.ts'), where), { repo: 'src/a.ts' });
   assert.equal(locate(abs('node_modules/three/index.js'), where), 'ignore');
   assert.equal(locate('/elsewhere/node_modules/x/index.js', where), 'ignore');
+  assert.equal(locate('/eLSEWHERE/NODE_MODULES/TYPESCRIPT/LIB/TYPESCRIPT.JS', where), 'ignore', 'TypeScript asks for its own file case-swapped');
+  assert.equal(locate('/elsewhere/not_modules/x/index.js', where), 'outside');
   assert.equal(locate('/tmp/scratch/file', where), 'ignore');
   assert.equal(locate('/usr/share/zoneinfo/UTC', where), 'ignore');
   assert.equal(locate(join(root, '..', 'package.json'), where), 'ignore', 'resolution walking up');
