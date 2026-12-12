@@ -7,7 +7,8 @@
 // front on the pavement: the front is the first BGT pavement (foot / pedestrian / square polygon) on a ray from the POI,
 // the sets stand WALL_GAP_M + half a set out from it, along the front, and only where FALLBACK_WALKWAY_M of pavement
 // stays free between them and the kerb (the walkway). A front with no room keeps no terrace (counted, not guessed).
-// `?terraceFallback=1` (TERRACE_FALLBACK=1): the layer also reads terraces-v1/fallback.json; off, nothing is fetched.
+// On by default since 12-12 (`?terraceFallback=0` / TERRACE_FALLBACK=0 off): the layer also reads
+// terraces-v1/fallback.json; off, nothing is fetched.
 import { UNIT_SIZE, type TerraceModelId } from './kit.js';
 import type { PlacedUnit } from './placement.js';
 import type { Vec2 } from './extract.js';
@@ -89,9 +90,10 @@ export function placeFallbackTerrace(at: Vec2, paved: (p: Vec2) => boolean, open
 /** The fallback file beside terraces-v1/index.json. */
 export const FALLBACK_FILE = 'fallback.json';
 
-/** `?terraceFallback=1` (TERRACE_FALLBACK=1; `globalThis.__canalRecallTerraceFallback` forces it). */
+/** On by default since the 12-12 A/B round: `?terraceFallback=0` (TERRACE_FALLBACK=0) turns it off;
+ *  `globalThis.__canalRecallTerraceFallback` forces either way. */
 export function terraceFallbackFlag(): boolean {
   const g = globalThis as { __canalRecallTerraceFallback?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallTerraceFallback === 'boolean') return g.__canalRecallTerraceFallback;
-  return /[?&]terraceFallback=1\b/.test(g.location?.search ?? '') || g.process?.env?.TERRACE_FALLBACK === '1';
+  return !(/[?&]terraceFallback=0\b/.test(g.location?.search ?? '') || g.process?.env?.TERRACE_FALLBACK === '0');
 }

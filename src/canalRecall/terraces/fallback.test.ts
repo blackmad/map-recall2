@@ -34,8 +34,18 @@ test('a narrow pavement keeps no terrace; a short front gets two sets; no paveme
   assert.deepEqual(placeFallbackTerrace([0, -2], () => false, () => false), { ok: false, reason: 'no-front' });
 });
 
-test('off by default', () => {
-  assert.equal(terraceFallbackFlag(), false);
+test('on by default since 12-12; ?terraceFallback=0 / TERRACE_FALLBACK=0 turn it off', () => {
+  const g = globalThis as { location?: { search?: string } }, prevLoc = g.location, prevEnv = process.env.TERRACE_FALLBACK;
+  try {
+    delete process.env.TERRACE_FALLBACK;
+    g.location = { search: '' }; assert.equal(terraceFallbackFlag(), true);
+    g.location = { search: '?terraceFallback=1' }; assert.equal(terraceFallbackFlag(), true);
+    g.location = { search: '?x=2&terraceFallback=0' }; assert.equal(terraceFallbackFlag(), false);
+    g.location = { search: '' }; process.env.TERRACE_FALLBACK = '0'; assert.equal(terraceFallbackFlag(), false);
+  } finally {
+    g.location = prevLoc;
+    if (prevEnv === undefined) delete process.env.TERRACE_FALLBACK; else process.env.TERRACE_FALLBACK = prevEnv;
+  }
 });
 
 test('f0863d66 pinned on the staged fallback: Lunchroom Wilhelmina (Eerste Helmersstraat 83-A) has its terrace', () => {

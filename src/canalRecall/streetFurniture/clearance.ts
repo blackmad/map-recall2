@@ -1,6 +1,6 @@
 /**
  * One clearance pass for the street furniture (lane street-leftovers-20261211; feedback 9a4d3e2c, Wilhelminastraat,
- * "benches smashing into some other piece of street furniture"). Pure; `?furnitureClear=1` (FURNITURE_CLEAR=1).
+ * "benches smashing into some other piece of street furniture"). Pure; on by default since 12-12, `?furnitureClear=0` (FURNITURE_CLEAR=0) off.
  *
  * The furniture comes from several registers (BGT paal/bak/straatmeubilair, the waste containers, the toilets) and each
  * record was placed on its own point, so a bin could stand inside an abri, a rack's hoops through a lamp or a column,
@@ -84,9 +84,10 @@ export function clearFurniture(items: readonly FurnitureInstance[], stats?: Clea
   return out;
 }
 
-/** `?furnitureClear=1` (FURNITURE_CLEAR=1 in Node; `window.__canalRecallFurnitureClear` forces it). */
+/** On by default since the 12-12 A/B round: `?furnitureClear=0` (FURNITURE_CLEAR=0 in Node) turns it off;
+ *  `window.__canalRecallFurnitureClear` forces either way. */
 export function furnitureClearOn(): boolean {
   const g = globalThis as { __canalRecallFurnitureClear?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallFurnitureClear === 'boolean') return g.__canalRecallFurnitureClear;
-  return /[?&]furnitureClear=1\b/.test(g.location?.search ?? '') || g.process?.env?.FURNITURE_CLEAR === '1';
+  return !(/[?&]furnitureClear=0\b/.test(g.location?.search ?? '') || g.process?.env?.FURNITURE_CLEAR === '0');
 }
