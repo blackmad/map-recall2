@@ -93,6 +93,14 @@
       with "right material, colour neither", medium) before the two rules above; on the final code, on at 3 of 3 (all high), material right at each,
       colour "somewhat off" at each: too orange and too light at two, too light and pink at one, against dark
       red-brown brick in the photographs. The brick tone correction does not reach post-war brick yet.
+    - **A front moved to brick takes the brick tone correction** (f63733fff0, after the hand-over, behind the
+      flag): `brickToneHex` at the brick-tone strength on the moved front's wall, by the swatch's family or
+      `wallFamilyOf` for a pool or run colour, with a floor at chroma over lightness 0.38 (the bottom of the
+      photographed band), because pool and run colours are already photographed readings at 0.31–0.35 and the
+      full correction took them to 0.19, a grey-brown. Lab L is kept (the 2026-10-16 brighter palette). Tile
+      8411/5383, 169 moved fronts: median C/L 0.50 → 0.37, 90th percentile 0.85 → 0.42. At the three judged
+      poses: #ea9060 → #d19b73 (Kwakersstraat, L 68, still light), #a85a44 → #8a675a, #ae837b → #ab8575 (the
+      pink goes). Frames and a blind read are owed once round 47's gate frees the machine.
     - Known misses: two white streets inside brick pools go to brick (40 fronts in Van Tijenbuurt, 67 in Tuindorp
       Nieuwendam-West); one white-panel block that the first rule drew smooth stays brick.
   - `?runBuff=0`: an unmeasured run never draws buff brick (see the pilot below). Blind read at the three poses

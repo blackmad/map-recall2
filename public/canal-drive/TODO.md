@@ -60,8 +60,10 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     pale cards at the Lennep block and Rozengracht; one bright band at Brederodestraat 25).
   - Post-war wall finish by measurement (`?wallSurface=1`): in the game, 25,786 flat post-war walls → about 3,900;
     21,859 fronts go to brick in a brick colour, 14 to smooth. Blind read on the final code: on at 3 of 3 (high),
-    material right, colour "somewhat off" (too orange, too light). Open before the page: the brick tone correction
-    on fronts the flag moves (lane pass running 2026-12-12).
+    material right, colour "somewhat off" (too orange, too light). The brick tone correction on fronts the flag
+    moves is in (f63733fff0, chroma-over-lightness floor 0.38); owed before the page: frames at Kwakersstraat and the
+    two `wall-r10-tobrick-*` poses and a blind read, after round 47's gate, and the city-wide census
+    (`scripts/look/wall-finish-census.ts --list`, `WALL_SURFACE=1`, against `BRICK_TONE=0`).
   - No buff brick by dice (`?runBuff=0`): an unmeasured run never draws buff; every other run keeps its wall. Picked
     at 2 of 2 decidable poses.
 - **Wall finish, left over:** no yellow or grey post-war brick swatch (16 of 59 audit crops), so the 8,046 fronts
@@ -71,6 +73,12 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
+- **Running: walls that draw no windows** (`lane/blank-walls-20261212`, brief
+  `docs/handoffs/lane-depth-blank-walls-20261212.md`). David's notes 14061b55, 426e6067, eb79eb08 and 57364199 of
+  2026-12-11 are one complaint: a blank tower on the Overtoom, plain boxes between houses, a corner building's
+  side wall, the upper wall over a shop. The lane finds each building and cause, counts the causes on the generic
+  and bare routes, and reads ten walls per cause against the panorama; the integrator then rules on what to fix.
+  Notes 3589e9d3 and 31ab9a46 (window bars and grates that sit wrong) are checked against the window lane's fit.
 - **Accepted, held for triangle headroom:** front doors as real recesses (`?wallOpenings=doors`, 0.2 m deep, picked
   3 of 3 where a door shows; +7,800 triangles a tile, about 13 % of the walls chunk). Flip when the frame-count
   ceilings have room.
