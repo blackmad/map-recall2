@@ -67,3 +67,24 @@ export function remapStoneAccents(tris: Array<{ hex: string }>, from: number, ev
   }
   return n;
 }
+
+/**
+ * Round 2 (coordinator, 2026-12-12): the painted bay cells (bayTextures.ts) carry most of the pale dressing a generic
+ * front shows — the c19 string course and sill band, the canal floor line, the lintel and sill slabs, the stone heads and
+ * keystones — in their own warm literals, so the extras remap alone moved a Rokin frame by 0.1–0.2 %. With the flag the
+ * cell painter draws them in the same family: painted stucco and white-stone parts white, unpainted stone slabs grey.
+ * The cells are shared atlas layers (bayLook.ts BAY_ENTRIES), so no building's evidence reaches them; a stated colour
+ * draws on the recipe path, not in a cell, so the exception holds there by construction. A stone front drawn through the
+ * cells cannot keep sandstone here (reported, not silently fitted).
+ */
+export const CELL_STONE: Readonly<Record<string, string>> = {
+  '#e6dbc3': STONE_ACCENT.white, // Painter.stone: c19 string course and sill band, canal floor line, raised base, treads
+  '#eee9de': STONE_ACCENT.white, // pale masonry blocks beside a window, raised-pilaster courses
+  '#e9e4d8': STONE_ACCENT.white, // c19 white stone segmental / flat head
+  '#f1ede4': STONE_ACCENT.white, // keystone
+  '#cfc8b8': STONE_ACCENT.grey, // lintel and sill slabs (windowAt `stone`)
+  '#ddd6c6': STONE_ACCENT.grey, // the thin stone sill under a c19 head
+  '#c9c1ae': STONE_ACCENT.grey, // school pale stone band at the floor line
+};
+/** A bay-cell ink colour under the flag; any other colour unchanged. */
+export const stoneCellHex = (hex: string): string => CELL_STONE[hex.toLowerCase()] ?? hex;
