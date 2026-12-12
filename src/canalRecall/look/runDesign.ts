@@ -22,9 +22,10 @@ import { mixedHash01 } from './wallFamilies.js';
 
 export const RUN_DESIGN_DEFAULT = false;
 /** 'run' (`?runDesign=1`): one design per run. 'groups' (`?runDesign=groups`): seeded design groups inside a run. */
-export type RunDesignMode = 'off' | 'run' | 'groups';
-const modeOfValue = (v: string | null | undefined): RunDesignMode | null => v === null || v === undefined || v === '' ? null : v === '0' ? 'off' : v === 'groups' ? 'groups' : 'run';
-const modeOfGlobal = (v: unknown): RunDesignMode | null => v === true ? 'run' : v === false ? 'off' : v === 'groups' ? 'groups' : null;
+/** 'houses' (`?runDesign=houses`): each run member its own design, its storey and ground scale the run's times a small per-house factor. */
+export type RunDesignMode = 'off' | 'run' | 'groups' | 'houses';
+const modeOfValue = (v: string | null | undefined): RunDesignMode | null => v === null || v === undefined || v === '' ? null : v === '0' ? 'off' : v === 'groups' || v === 'houses' ? v : 'run';
+const modeOfGlobal = (v: unknown): RunDesignMode | null => v === true ? 'run' : v === false ? 'off' : v === 'groups' || v === 'houses' ? v : null;
 /** `?runDesign=0|1|groups`, else globalThis.__canalRecallRunDesign (true, false or 'groups'), else RUN_DESIGN, else the default. */
 export function runDesignModeOf(search?: string | null, env?: string | null): RunDesignMode {
   const g = globalThis as { __canalRecallRunDesign?: unknown };
@@ -160,7 +161,9 @@ export function designGroupOf(runSeed: string, geometry: unknown): string | null
 export function runDesignOf(p: Record<string, unknown> | null | undefined, geometry: unknown): { run: string; group: string } | null {
   const run = runDesignSeedOf(p);
   if (!run) return null;
-  if (runDesignMode() !== 'groups') return { run, group: run };
+  const mode = runDesignMode();
+  if (mode === 'houses') return null;
+  if (mode !== 'groups') return { run, group: run };
   const group = designGroupOf(run, geometry);
   return group ? { run, group: `group:${group}` } : null;
 }
@@ -169,3 +172,17 @@ export function runDesignOf(p: Record<string, unknown> | null | undefined, geome
 export function groupScaleFactor(groupSeed: string): { storey: number; ground: number } {
   return { storey: 1 + (mixedHash01(groupSeed, 'gstorey:') * 2 - 1) * GROUP_STOREY_SPREAD, ground: 1 + (mixedHash01(groupSeed, 'gground:') * 2 - 1) * GROUP_GROUND_SPREAD };
 }
+
+/*
+ * Houses (`?runDesign=houses`, lane A2 pass 4, 2026-12-12). Blind reads of `run` and `groups` did not agree; both judges
+ * did name today's oversized first-floor jumps (the per-house ground dice 0.92-1.12 allow about 0.7 m between
+ * neighbours; the step C reading puts real steps at 0.1-0.3 m). In this mode every run member keeps its own design,
+ * crown and roof exactly as with the flag off; only its storey and ground scale become the run's times a per-house
+ * factor (GROUP_STOREY_SPREAD, GROUP_GROUND_SPREAD) seeded on the pand.
+ */
+/** The run seed a house takes its base scale from in `houses` mode, or null (other modes, no run, described). */
+export function runHouseSeedOf(p: Record<string, unknown> | null | undefined): string | null {
+  return runDesignMode() === 'houses' ? runDesignSeedOf(p) : null;
+}
+/** The per-house factor on the run's scales in `houses` mode. */
+export const houseScaleFactor = (pandId: string) => groupScaleFactor(`house:${pandId}`);
