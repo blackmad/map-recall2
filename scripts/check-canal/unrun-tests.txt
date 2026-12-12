@@ -203,7 +203,6 @@ src/canalRecall/rowHeads.test.ts
 src/canalRecall/rowStoop.test.ts
 src/canalRecall/scanFinder/targets.test.ts
 src/canalRecall/segmentedGrouping.test.ts
-src/canalRecall/shopCellRooms.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/shopCornerWrap.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/shopCornice.test.ts
 src/canalRecall/shopFixFlags.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes

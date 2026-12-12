@@ -97,21 +97,22 @@ export const FEEDBACK_POSES: typeof SHOP_POSES = [
 ];
 
 /**
- * Lane shop-glass-20261212: David's ride poses for the notes above, as he stood (the note's `context`: the rider at
- * mapCenter, heading from player.angle; his frames are first person). `frames.ts prep-notes` writes a job of these with
+ * Lane shop-glass-20261212: David's ride poses for the notes above, as he stood. The note's `context.mapCenter` is the
+ * camera's look-ahead point, `camera - player` game px (3 per m, y south) ahead of the rider: the rider is mapCenter less
+ * that; the heading is player.angle + 90 deg. His frames are first person. `frames.ts prep-notes` writes a job of these with
  * no panorama, for in-game before | after frames.
  */
 export const NOTE_POSES: Array<{ key: string; label: string; lngLat: [number, number]; headingDeg: number }> = [
-  { key: 'd4e8e0ab', label: 'd4e8e0ab Salsa Shop, Amstelstraat: "looks bad" (room, no glass)', lngLat: [4.899894, 52.365993], headingDeg: 160.0 },
-  { key: 'de1c32da', label: 'de1c32da / 60832119 Amstelstraat: "why no glass?" / "weird half window"', lngLat: [4.899477, 52.366021], headingDeg: 184.2 },
-  { key: 'bdf1d78b', label: 'bdf1d78b Paardenstraat: "why black?"', lngLat: [4.898047, 52.366408], headingDeg: 340.7 },
-  { key: '969841cf', label: '969841cf Reguliersbreestraat: "awful black/blank corner"', lngLat: [4.895548, 52.366277], headingDeg: 271.5 },
-  { key: 'e38c6002', label: 'e38c6002 Rokin: "blurry interior"', lngLat: [4.892474, 52.371339], headingDeg: 251.5 },
-  { key: '2a6c7f00', label: '2a6c7f00 Dam: "weird when I\'m close"', lngLat: [4.89282, 52.37361], headingDeg: 21.9 },
-  { key: '8396709d', label: '8396709d Damstraat: "poking out the edges, totally black"', lngLat: [4.895221, 52.372206], headingDeg: 72.6 },
-  { key: '028002dc', label: '028002dc Rene\'s Croissants: "internal partition"', lngLat: [4.894629, 52.372044], headingDeg: 204.9 },
-  { key: 'cdcf78a1', label: 'cdcf78a1 2e Hugo de Grootstraat: "half window"', lngLat: [4.873439, 52.374753], headingDeg: 81.5 },
-  { key: 'aab904f3', label: 'aab904f3 Barentszstraat, Houthavens: "black at this draw distance"', lngLat: [4.878469, 52.391656], headingDeg: 276.8 },
+  { key: 'd4e8e0ab', label: 'd4e8e0ab Salsa Shop, Amstelstraat: "looks bad" (room, no glass)', lngLat: [4.89979, 52.366177], headingDeg: 160.0 },
+  { key: 'de1c32da', label: 'de1c32da / 60832119 Amstelstraat: "why no glass?" / "weird half window"', lngLat: [4.899454, 52.366215], headingDeg: 184.2 },
+  { key: 'bdf1d78b', label: 'bdf1d78b Paardenstraat: "why black?"', lngLat: [4.898158, 52.366225], headingDeg: 340.7 },
+  { key: '969841cf', label: '969841cf Reguliersbreestraat: "awful black/blank corner"', lngLat: [4.895862, 52.36624], headingDeg: 271.5 },
+  { key: 'e38c6002', label: 'e38c6002 Rokin: "blurry interior"', lngLat: [4.892775, 52.371404], headingDeg: 251.5 },
+  { key: '2a6c7f00', label: '2a6c7f00 Dam: "weird when I\'m close"', lngLat: [4.892696, 52.37343], headingDeg: 21.9 },
+  { key: '8396709d', label: '8396709d Damstraat: "poking out the edges, totally black"', lngLat: [4.894915, 52.372151], headingDeg: 72.6 },
+  { key: '028002dc', label: '028002dc Rene\'s Croissants: "internal partition"', lngLat: [4.894759, 52.372222], headingDeg: 204.9 },
+  { key: 'cdcf78a1', label: 'cdcf78a1 2e Hugo de Grootstraat: "half window"', lngLat: [4.873123, 52.374721], headingDeg: 81.5 },
+  { key: 'aab904f3', label: 'aab904f3 Barentszstraat, Houthavens: "black at this draw distance"', lngLat: [4.878784, 52.391612], headingDeg: 276.8 },
 ];
 
 /** `prep-notes`: a job of NOTE_POSES (no panorama) at 1440 x 900 dpr 2, for the spec's variants. */
