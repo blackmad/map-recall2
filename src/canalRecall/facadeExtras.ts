@@ -514,7 +514,13 @@ export const windowPartDrops: { record: null | ((c: ExtraContext, id: string) =>
  */
 export const FRONT_OF_WINDOW: ReadonlySet<string> = new Set([...WINDOW_PARTS, ...WINDOW_TRIM_COMPONENTS, 'school-window-bars', 'warehouse-shutters',
   'bay-window', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony',
-  'postwar-dark-erkers', 'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing']);
+  'postwar-dark-erkers', 'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
+  // Integrator, 2026-12-12: parts that stand out from the wall along a floor line or at its foot and may pass in front of a
+  // taller window (a balcony slab at a French window, a facade garden, a bench, a gallery, an entrance slab), and the crown,
+  // which a top-storey head may run under (121 console cornices already did on four census tiles with the flags at 0).
+  // Dropping them where the corrected windows reach them cost 202 balcony slabs and 148 crowns on those tiles.
+  'balcony-slabs', 'geveltuin', 'bench', 'gallery-walkway', 'entrance-slab',
+  'console-cornice', 'kroonlijst', 'white-fascia', 'cornice-brackets', 'corbel-roofline']);
 /** How far a part may run onto a window's glass, across and up (m), before it counts as cutting it. */
 export const GLASS_CUT_TOL_M = 0.03;
 /** The glass of every window drawn on this wall (`c.openings`), ground row included, in wall coordinates. */
