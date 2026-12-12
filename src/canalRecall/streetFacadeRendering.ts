@@ -242,7 +242,8 @@ export function axisUnitOpenings(o: Openings | undefined): (Openings & { doorU: 
   }
   if (lo > hi) return null;
   const doorU = Math.min(hi, Math.max(lo, d.axis - 0.25));
-  return { upper, ground, doorWindow: null, door: { ...d, axis: (d.axis - doorU) * 2, width: d.width * 2 }, doorU };
+  // Lane C pass 3b: the c19 window design's head (facadeOpenings Openings.c19Head) holds for the axis unit too.
+  return { upper, ground, doorWindow: null, door: { ...d, axis: (d.axis - doorU) * 2, width: d.width * 2 }, doorU, ...(o.c19Head ? { c19Head: o.c19Head } : {}), ...(o.zeros ? { zeros: axisUnitOpenings(o.zeros) ?? o.zeros } : {}) };
 }
 
 export type AxisUnitPlan = { units: number; scale: LayoutScale; openings: Openings; doorU: number };

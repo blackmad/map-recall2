@@ -12,6 +12,8 @@ import { installNodeDom, assertImageLoaded, REPO_ROOT } from './nodeDom.ts';
 import { lookAtlasArraysOf, lookAtlasBytesOf } from '../../src/canalRecall/look/lookAtlas.ts';
 import { lookAtlasLayers, type LookAtlasArrays } from '../../src/canalRecall/look/paintLookAtlas.ts';
 import type { Look } from '../../src/canalRecall/bayTextures.ts';
+import { c19WindowsOn } from '../../src/canalRecall/look/c19Windows.ts';
+import { modernWindowsOn } from '../../src/canalRecall/look/modernWindows.ts';
 
 export const ATLAS_DIR = path.join(REPO_ROOT, 'artifacts/house-preview');
 const PAINTER = 'src/canalRecall/look/paintLookAtlas.ts';
@@ -35,7 +37,10 @@ export async function loadAtlas(look: Look = 'photo', size = 256): Promise<Atlas
   const hash = await painterHash();
   const { layers, total } = lookAtlasLayers(look, false);
   // The layer count joins the key: a flag that appends presets (newbuildFamily, buurtKit) paints another atlas.
-  const file = path.join(ATLAS_DIR, `atlas-${look}-${size}-${hash}-L${total}.bin`);
+  // Lane C: the repainted c19/modern cells change pixels, not the layer count or the painter's source, so the flag state
+  // joins the key when it differs from the named defaults (an env-flag run painted under one state is not read by the other).
+  const flags = `${c19WindowsOn() ? 'c' : '-'}${modernWindowsOn() ? 'm' : '-'}`;
+  const file = path.join(ATLAS_DIR, `atlas-${look}-${size}-${hash}-L${total}${flags === '--' ? '' : `-${flags}`}.bin`);
   if (fs.existsSync(file)) {
     const buf = fs.readFileSync(file);
     const atlas = lookAtlasArraysOf(new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength), size, layers, total);

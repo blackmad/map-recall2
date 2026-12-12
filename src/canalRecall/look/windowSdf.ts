@@ -278,7 +278,17 @@ const hexV3 = (hex: string) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.s
  * brick, reveal, lintel, sill, shutters) stays the painted texel. Blended out with the tier's `cellFar` (needs
  * CELL_TIER_PROBE), so the mean-colour fallback and the depth fade are unchanged.
  */
-export const WINDOW_SDF_GLSL = /* glsl */ `
+export const WINDOW_SDF_GLSL = windowSdfGlsl(false);
+
+/**
+ * The same GLSL with glass with a view (`?glassView=1`, look/glassReflect.ts GLASS_VIEW_GLSL) when `glassView`: the glass
+ * is no longer an albedo. Its colour in `c` is black and its share of the pixel (after frames, bars and the size and far
+ * fades) accumulates in `cityGlassK`, and `cityGlassOff` takes the uv offset from the pixel to its window's centre
+ * (xy, uv units; zw the pane's half-extent), `cityGlassPx` the pane's width on screen and `cityGlassMuntin` its muntin code (globals the caller declares, as look/cityLook.ts does, which hashes the centre's world position), so the material draws the frame and wall in linear light over (1 - cityGlassK) and adds the
+ * view as radiance. Off, the text is exactly WINDOW_SDF_GLSL's.
+ */
+export function windowSdfGlsl(glassView: boolean): string {
+  return /* glsl */ `
 #ifdef CITY_WINDOW_SDF
 uniform highp sampler2D windowTable;
 // 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
@@ -386,28 +396,41 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
       float third = (px1 - px0) / 3.0;
       bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
-    } else if (muntin > 4.5) {
+    } else if (muntin > 4.5 && muntin < 5.5) {
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 5.5) {
+      // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
+      // mullion stopping at the toplight bar.
+      float tb = top - 0.27 * h;
+      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
+      bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
     }
     float glass = pane * (1.0 - bars);
     // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
-    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
+${glassView ? `    // Glass with a view: the glass is black here; its share goes to cityGlassK, the offset to its window's centre to cityGlassOff.
+    vec3 gc = vec3(0.0);
+    if (glass * wk > 0.0) { cityGlassOff = vec4((vec2(0.5 * (px0 + px1), 0.5 * (py0 + py1)) - p) / cell, 0.5 * vec2(px1 - px0, py1 - py0) / cell); cityGlassPx = (px1 - px0) / fpx.x; cityGlassMuntin = muntin; }` : `    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
     vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
     float lum = (gc.r + gc.g + gc.b) / 3.0;
     if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
-    gc = min(gc * glassGain, vec3(1.0));
+    gc = min(gc * glassGain, vec3(1.0));`}
     if (band) {
       // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
       vec3 gm = mix(gc, frame.rgb, clamp(barMean, 0.0, 1.0));
       float mf = frame.a * clamp(barMean, 0.0, 1.0);
-      c = mix(c, mix(gm, frame.rgb, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);
-      c = mix(c, mix(gm, frame.rgb, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);
+      c = mix(c, mix(gm, frame.rgb, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);${glassView ? `
+      cityGlassK = mix(cityGlassK, (1.0 - clamp(barMean, 0.0, 1.0)) * (1.0 - k), outer * wk);` : ''}
+      c = mix(c, mix(gm, frame.rgb, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);${glassView ? `
+      cityGlassK = mix(cityGlassK, (1.0 - clamp(barMean, 0.0, 1.0)) * (1.0 - bars), pane * wk);` : ''}
       continue;
     }
-    c = mix(c, frame.rgb, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);
-    c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);
+    c = mix(c, frame.rgb, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);${glassView ? `
+    cityGlassK *= 1.0 - outer * wk;` : ''}
+    c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);${glassView ? `
+    cityGlassK = mix(cityGlassK, 1.0, glass * wk);` : ''}
   }
 }
 #endif`;
+}

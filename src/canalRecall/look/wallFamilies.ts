@@ -180,6 +180,17 @@ export function runFamilyDraw(seed: string, year: number | null, archetype: stri
   const u = mixedHash01(seed, 'family:') * total;
   let acc = 0, family = allowed[allowed.length - 1];
   for (const f of allowed) { acc += all[f] ?? 0; if (u < acc) { family = f; break; } }
+  // `?runBuff=0`: a run whose draw lands on buff draws again among the other brick families (its own salt), so every run
+  // that did not land on buff keeps exactly the wall it has today.
+  if (family === 'buff-brick' && !runBuffOn()) {
+    const rest = allowed.filter(f => f !== 'buff-brick');
+    const restTotal = rest.reduce((s, f) => s + (all[f] ?? 0), 0);
+    if (rest.length && restTotal > 0) {
+      const u2 = mixedHash01(seed, 'family-no-buff:') * restTotal;
+      let acc2 = 0; family = rest[rest.length - 1];
+      for (const f of rest) { acc2 += all[f] ?? 0; if (u2 < acc2) { family = f; break; } }
+    }
+  }
   const list = t.swatches[family]!;
   return { hex: list[Math.floor(mixedHash01(seed, 'swatch:') * list.length)], family, painted: PAINTED_FAMILIES.has(family), source: 'run-family' };
 }
@@ -310,6 +321,34 @@ export function wallRunsOn(): boolean {
 }
 /** Tests and reports: force the run flag (undefined: read it again). */
 export const resetWallRunsFlag = (v?: boolean) => { runsCached = v; };
+
+// --- buff brick in the run draw (`?runBuff`, default on: today's draw) ------------------------------------------------
+/**
+ * Buff brick by the dice. The Oud-West run-colour pilot (2026-12-12, 802 runs read from the city panoramas) found buff on
+ * about 3 % of runs where the draw gives it to 10 %, and a blind judge named a buff run where the street has none as the
+ * clearest miss (Van Eeghenstraat, Brederodestraat). A red run drawn brown is a mild miss; a buff run among red ones is
+ * not. With `?runBuff=0` (RUN_BUFF=0, globalThis.__canalRecallRunBuff = false) an unmeasured run never draws buff: buff
+ * appears only where a member was measured buff, the rule paint and render already follow.
+ */
+export const RUN_BUFF_DEFAULT = true;
+export function runBuffEnabled(search?: string | null, env?: string | null): boolean {
+  const g = globalThis as { __canalRecallRunBuff?: boolean };
+  if (search === undefined && typeof g.__canalRecallRunBuff === 'boolean') return g.__canalRecallRunBuff;
+  let q: string | null = null;
+  try { q = search ? new URLSearchParams(search).get('runBuff') : null; } catch { /* malformed */ }
+  const v = q ?? env ?? null;
+  return v === null || v === '' ? RUN_BUFF_DEFAULT : v !== '0';
+}
+let buffCached: boolean | undefined;
+export function runBuffOn(): boolean {
+  if (buffCached !== undefined) return buffCached;
+  const g = globalThis as { __canalRecallRunBuff?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  const q = (() => { try { return g.location?.search ? new URLSearchParams(g.location.search).get('runBuff') : null; } catch { return null; } })();
+  if (q === null && typeof g.__canalRecallRunBuff === 'boolean') return (buffCached = g.__canalRecallRunBuff);
+  return (buffCached = runBuffEnabled(g.location?.search ?? null, g.process?.env?.RUN_BUFF ?? null));
+}
+/** Tests and reports: force the buff flag (undefined: read it again). */
+export const resetRunBuffFlag = (v?: boolean) => { buffCached = v; };
 
 /**
  * The v4 wall for an unmeasured-by-spec pre-1945 pand: its own reading, else the family draw; null when off.

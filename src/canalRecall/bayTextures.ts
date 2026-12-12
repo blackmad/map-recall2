@@ -12,6 +12,7 @@ import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
+import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -43,7 +44,7 @@ export interface BayVariant {
   paleAccents?: boolean;
   openingOccupancy?: number;
   openingHeight?: number;
-  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six';
+  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window';
   facadeAssembly?: 'stacked-open-balcony' | 'stacked-iron-balcony' | 'french-balcony' | 'balcony-band';
   openingGroup?: 'canal-two' | 'canal-three' | 'canal-return';
   groundAssembly?: 'tall-side-entry' | 'tall-commercial';
@@ -61,16 +62,26 @@ export interface BayVariant {
   /** Lane C: the head drawn over the opening (`c19Head`) with a thin stone sill under it, in place of the lintel slab:
    *  a segmental brick relieving arch, a white stone segmental head, a flat brick soldier course or a flat stone lintel. */
   head?: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat';
-  /** Lane C: a keystone at the crown of a stone arch head. */
+  /** Lane C: a white stone keystone at the crown of an arch head (stone, or pass 3 a brick arch). */
   keystone?: boolean;
   /** Lane C pass 2 (`?modernWindows=1`, look/modernWindows.ts): the frame's colour in place of the tone's literal. */
   frameHex?: string;
   /** Lane C pass 2: a light sill board under the window (post-1945 fronts). Absent: no sill, as before. */
   sill?: 'board';
+  /** Lane C pass 3 (`?modernWindows=1`): a 2-window row as a wide fixed light (toplight) beside a narrow casement
+   *  (`pairLayout`), not two equal windows. Absent: as before. */
+  pair?: 'wide-narrow';
+  /** Lane C pass 3: the ground cell (kind 'ground') glazes one wide window in quarter lights (`GROUND_WIDE`). */
+  groundWide?: boolean;
 }
 
-export const variantKey = (v: BayVariant, look: Look) =>
-  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}`;
+/** The cell's wall is the smooth (painted, render) wall, not brick (wall() below). */
+export const isSmoothCell = (v: Pick<BayVariant, 'archetype' | 'wallMaterial'>): boolean => v.wallMaterial === 'smooth' || (v.archetype === 'modern' && v.wallMaterial !== 'brick');
+/** Lane E (`?wallSurface=1`, look/wallSurface.ts): a smooth cell paints a plaster or render surface. Read once, as the cells are. */
+const WALL_SURFACE = wallSurfaceOn(), WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
+export const variantKey = (v: BayVariant, look: Look) => variantKeyBase(v, look) + (WALL_SURFACE && isSmoothCell(v) ? `|ws${WALL_SURFACE_K}` : '');
+const variantKeyBase = (v: BayVariant, look: Look) =>
+  `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}${v.pair ? `|p:${v.pair}` : ''}${v.groundWide ? '|gw' : ''}`;
 
 /** Building-level choices, derived from a seed so every wall of a building agrees. */
 export function buildingStyle(seed: string, archetype: Archetype): Omit<BayVariant, 'kind'> & { shop: boolean } {
@@ -131,10 +142,17 @@ export function isDrawable(source: CanvasImageSource): boolean {
   return true;
 }
 
-function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth'): void {
+function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth', kind?: BayKind): void {
   const { ctx } = p;
   if (p.pass === 'mask') { p.fill('wall', ''); ctx.fillRect(0, 0, w, h); return; }
   const smooth = material === 'smooth' || archetype === 'modern' && material !== 'brick';
+  if (smooth && WALL_SURFACE) {
+    // Lane E (`?wallSurface=1`): faint plaster (pre-1945 painted cells) or render (modern smooth cells) mottling over the
+    // white base the tint colours; no lines or joints. Off: the flat cell below, byte-identical.
+    const part: CellPart = kind === 'plain' ? 'plain' : kind === 'upper' || kind === 'upperTall' || kind === 'attic' ? 'upper' : 'ground';
+    paintSurface(ctx, archetype === 'modern' ? 'render' : 'stucco', part, w, h, WALL_SURFACE_K);
+    return;
+  }
   if (smooth || !isDrawable(brick)) {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = smooth ? 'rgba(0,0,0,0.05)' : 'rgba(60,30,20,0.16)'; ctx.lineWidth = 2;
@@ -181,18 +199,22 @@ function c19Head(p: Painter, x: number, y: number, w: number, h: number, v: BayV
   };
   if (v.head === 'brick-arch') {
     // A darker soldier ring in the wall's own brick (the mask keeps it wall, so it takes the wall's tint), with joints.
+    // Pass 3: 0.55 / 0.30 read as no head at all in the lit frame (Brederodestraat 67, round 2); 0.68 / 0.42 is a
+    // soldier ring a clear step darker than the wall with its joints showing, still the wall's own brick.
     p.shade(() => {
-      ctx.fillStyle = 'rgba(40,24,16,0.55)'; ring(); ctx.fill();
-      ctx.strokeStyle = 'rgba(235,223,205,0.30)'; ctx.lineWidth = 1.5;
+      ctx.fillStyle = 'rgba(40,24,16,0.68)'; ring(); ctx.fill();
+      ctx.strokeStyle = 'rgba(235,223,205,0.42)'; ctx.lineWidth = 1.5;
       const n = Math.max(6, Math.round(w / 11));
       for (let k = 1; k < n; k++) { const [ax, ay] = at(k / n, 0), [bx, by] = at(k / n, 1); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
     });
+    // A white stone keystone in the brick ring: the white of a pale c19 front (the hand-read keystones, 18 of 88).
+    if (v.keystone) { const kw = w * H.keyW; p.fill('ink', '#f1ede4'); ctx.fillRect(cx - kw / 2, y - rise - t - 3, kw, t + 5); }
   } else if (v.head === 'stone-arch') {
     p.fill('ink', '#e9e4d8'); ring(); ctx.fill();
     if (v.keystone) { const kw = w * H.keyW; p.fill('ink', '#f1ede4'); ctx.fillRect(cx - kw / 2, y - rise - t - 4, kw, t + 6); }
   } else if (v.head === 'brick-flat') {
     p.shade(() => {
-      ctx.fillStyle = 'rgba(40,24,16,0.50)'; ctx.fillRect(x - H.brickFlatOver, y - H.brickFlatH, w + 2 * H.brickFlatOver, H.brickFlatH);
+      ctx.fillStyle = 'rgba(40,24,16,0.60)'; ctx.fillRect(x - H.brickFlatOver, y - H.brickFlatH, w + 2 * H.brickFlatOver, H.brickFlatH);
       ctx.fillStyle = 'rgba(235,223,205,0.20)'; for (let bx = x - H.brickFlatOver + 8; bx < x + w + H.brickFlatOver; bx += 8) ctx.fillRect(bx, y - H.brickFlatH, 1.5, H.brickFlatH);
     });
   } else if (v.head === 'stone-flat') {
@@ -269,6 +291,14 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     ctx.fillRect(x + w / 2 - mb / 2, v.mullionShare ? y : y + m, mb, v.mullionShare ? h : h - 2 * m);
   } else if (v.sash === 'transom') {
     ctx.fillRect(x + m, y + h * .29 - 2, w - 2 * m, 4);
+  } else if (v.sash === 't-window') {
+    // Lane C pass 3b: the T-window, an undivided toplight over two leaves; the mullion stops at the toplight bar (MUNTIN.tWindow).
+    const bar = 4, tb = y + h * .27;
+    ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
+    ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
+  } else if (v.sash === 'mullions') {
+    // Lane C pass 3: a wide ground window in four lights, three 3 px mullions at the quarters (MUNTIN.ribbon).
+    for (let c = 1; c < 4; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 4 - 1.5, y + m, 3, h - 2 * m);
   } else if (v.sash === 'plain') {
     // Unsubdivided modern opening; perimeter frame already drawn.
   } else if (v.family === 'punched') { ctx.fillRect(x + w / 2 - 4, y + m, 8, h - 2 * m); ctx.fillRect(x + m, y + h * 0.42, w - 2 * m, 8); }
@@ -631,6 +661,20 @@ function ribbon(p: Painter, w: number, y: number, h: number): void {
   p.fill('accent', '#ffffff'); ctx.fillRect(14, y + h + 10, w - 28, 44);
 }
 
+/**
+ * Lane C pass 3 (`?modernWindows=1`, look/modernWindows.ts): a post-war pair, the photographed wide fixed light with a
+ * toplight beside a narrow opening casement (Slotermeer, the 1981 Lennep block). The two windows' glass is the equal
+ * pair's (2 x `ww`), split PAIR_WIDE : 1 - PAIR_WIDE with a PAIR_GAP pier between them, the group centred in the bay.
+ */
+export const PAIR_WIDE = 0.62, PAIR_GAP = 0.12;
+export function pairLayout(w: number, ww: number): { x: number; w: number; sash: 'transom' | 'plain' }[] {
+  const wide = 2 * ww * PAIR_WIDE, narrow = 2 * ww - wide, gap = w * PAIR_GAP, x0 = (w - wide - gap - narrow) / 2;
+  return [{ x: x0, w: wide, sash: 'transom' }, { x: x0 + wide + gap, w: narrow, sash: 'plain' }];
+}
+/** Lane C pass 3: the wide ground window, GROUND_WIDE of the bay, centred (David's Lennep note: wide, many lights). */
+export const GROUND_WIDE = 0.8;
+export const groundWideOf = (w: number) => ({ x: w * (1 - GROUND_WIDE) / 2, w: w * GROUND_WIDE });
+
 /** Shared by the painter and 3D ornament placement. Fractions are quantized into bounded presets. */
 export function bayWindowGeometry(v: Pick<BayVariant, 'windows' | 'proportions' | 'openingOccupancy' | 'openingHeight'>, y: number, h: number, look?: Look) {
   const width = v.openingOccupancy !== undefined ? BAY_PX * v.openingOccupancy / v.windows : (v.windows === 1 ? 150 : v.windows === 2 ? 112 : 82) * (v.proportions === 'wide' ? 1.35 : v.proportions === 'balanced' ? 1.12 : 1);
@@ -643,6 +687,8 @@ function layoutWindows(p: Painter, v: BayVariant, w: number, y: number, h: numbe
   if(v.entranceAssembly==='raised-plain'){for(const axis of [.20,.47,.80])windowAt(p,w*axis-ww/2,y,ww,h,v);return;}
   if(v.entranceAssembly==='raised-pilaster'){for(const axis of [.205,.53,.80])windowAt(p,w*axis-ww/2,y,ww,h,v);return;}
   if(v.facadeAssembly==='stacked-open-balcony'){for(const axis of [.17,.5,.83]){const wide=w*(axis===.5?.28:.145);windowAt(p,w*axis-wide/2,y,wide,h,{...v,sash:axis===.5?'paired-transom':'transom'});}return;}
+  if (v.groundWide && v.kind === 'ground') { const g = groundWideOf(w); windowAt(p, g.x, y, g.w, h, { ...v, sash: 'mullions' }); return; }
+  if (v.pair === 'wide-narrow' && v.windows === 2) { for (const q of pairLayout(w, ww)) windowAt(p, q.x, y, q.w, h, { ...v, sash: q.sash }); return; }
   for (let i = 0; i < v.windows; i++) windowAt(p, ((i + 0.5) / v.windows) * w - ww / 2, y, ww, h, v);
   if (v.facadeAssembly === 'french-balcony') frenchBalconyRails(p, v, w, ww, y, h);
   if (v.facadeAssembly === 'balcony-band' && (v.kind === 'upper' || v.kind === 'upperTall')) balconyBand(p, w);
@@ -689,7 +735,7 @@ export const isBareBay = (kind: BayKind): boolean => kind === 'plain';
 
 function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImageSource): void {
   const { ctx } = p;
-  wall(p, w, h, brick, v.archetype, v.wallMaterial);
+  wall(p, w, h, brick, v.archetype, v.wallMaterial, v.kind);
   if(v.facadeAssembly==='stacked-open-balcony'&&(v.kind==='ground'||v.kind==='groundDoor')){
     p.shade(()=>{ctx.strokeStyle='rgba(0,0,0,.19)';ctx.lineWidth=2;for(let row=0,y=12;y<h;y+=38,row++){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();for(let x=(row%2)*65;x<w;x+=130){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+38);ctx.stroke();}}});
   }
@@ -744,7 +790,7 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
     }
     else layoutWindows(p, v, w, 70, 150);
-    if (v.archetype === 'school') { p.fill('ink', '#c9c1ae'); ctx.fillRect(0, h - 70, w, 8); }
+    // No pale stone course 0.7 m up the school ground storey: 1 front in 18 panoramas showed one (feedback 4bc14dee, lane F).
     if (v.archetype === 'c19') { p.fill('ink', p.stone); ctx.fillRect(0, 0, w, 12); }
   } else {
     const [y, wh] = v.kind === 'upperTall' ? [26, 250] : v.kind === 'attic' ? [96, 118] : [62, 188];

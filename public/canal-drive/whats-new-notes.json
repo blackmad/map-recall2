@@ -3,6 +3,68 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Windows and brick that look like the street",
+        "text": "Ordinary houses built between 1860 and 1914, and post-war blocks, now have the windows their streets really have: tall and wide in a thin white frame, two leaves under a top light. Before, the game drew small many-paned windows in heavy stone surrounds. Brick is a duller brown-red in place of bright orange. Brederodestraat and Eerste Helmersstraat show it best.",
+        "where": [
+            4.86645,
+            52.3618
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-windows-brick/brederode-25.webp",
+                "alt": "Brederodestraat before, after and in a street panorama: small round-headed windows in orange brick become tall white-framed windows in brown brick",
+                "caption": "Before, after, the real street",
+                "guard": {
+                    "panels": 3,
+                    "gutter": 0,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-windows-brick/helmers-23.webp",
+                "alt": "Eerste Helmersstraat before, after and in a street panorama: one bright orange house among brown ones takes the brown of its row, and small-paned windows become tall ones",
+                "caption": "Before, after, the real street",
+                "guard": {
+                    "panels": 3,
+                    "gutter": 0,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Straighter walls",
+        "text": "Window bars and door frames no longer bend where a wall meets sloping ground, thin slits of sky up some walls are closed, and the pale line that ran across every school front is gone.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-windows-brick/school-front-line.webp",
+                "alt": "A school front before and after: the pale line across the brick below its windows is gone",
+                "caption": "Before (top), after",
+                "guard": {
+                    "panels": 2,
+                    "gutter": 0,
+                    "vertical": true,
+                    "target": [
+                        0,
+                        0.5,
+                        0.75,
+                        0.3
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
         "title": "Sharp picture again when you stand still",
         "text": "Since this morning's update, standing still could make the game drop to a blurrier picture with no shadows. The new flagpoles asked for a redraw many times a second, and the quality check mistook the quiet pauses between redraws for slow frames. Both are fixed, so a still view keeps full sharpness and shadows."
     },

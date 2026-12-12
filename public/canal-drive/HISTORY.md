@@ -1,5 +1,131 @@
 # Canal Recall — what is built
 
+## Depth and row colour, round 2 (2026-12-12): corrected windows and brick tone on by default; wall-mesh faults; glass, post-war wall finish and dice buff behind flags (#408)
+
+- **Why:** with one colour per run on `main`, the Brederodestraat frame still differed from the panorama in three
+  ways a blind judge named unprompted: small many-paned windows in thick pale frames, heavy stepped surrounds, and
+  brick a saturated orange-red where the street is a dull brown. David, the same day, on Jacob van Lennepstraat:
+  "these windows look really bad and flat, citywide issue"; and on the defaults: "use your best judgmeent for tone
+  and windows".
+- **Default on: `c19Windows`, `modernWindows`, `brickTone` 1** (`?c19Windows=0&modernWindows=0&brickTone=0`, the
+  page globals or `C19_WINDOWS=0 MODERN_WINDOWS=0 BRICK_TONE=0` restore the old draw).
+  - Generic 1860–1914 fronts (`look/c19Windows.ts`): every variant states its window size from the photographs
+    (0.63–0.68 of the bay, 0.67–0.74 of the storey; the old fallback was 43 % of the bay), two leaves under a
+    transom light or a plain sash, a thin pale frame, plain brick jambs with a flat or shallow-arched head and a
+    thin sill. The cell count does not grow.
+  - Generic post-1945 fronts (`look/modernWindows.ts`): the same correction for the modern vocabulary, in its own
+    cells (the pair came out of the cells shared with described buildings).
+  - Brick tone (`look/brickTone.ts`): the brick families lose chroma and move toward brown; paint, render, stone,
+    landmarks, described houses and measured runs are untouched, mean facade lightness within 2 %.
+  - Doors follow the corrected preset whole: 4,180 of 19,005 pands on four tiles gain a fanlight over the door
+    (10 lose one, not traced). A first fix that kept the old door cell left one old-design window beside each
+    door; that was the integrator's wrong ruling and was reversed.
+  - No opening count changes anywhere; stated windows keep their preset; 112 described and 2 kit picks move to
+    their stated head; `test:fit-golden` identical (448 recipes).
+- **Dice extras under the window flags (`facadeExtras.ts`), three passes:**
+  - The first default build moved dice extras on 4,303 of about 15,000 buildings on three tiles (bay windows lost
+    on 102 and gained on 90, string courses gained on 372), because the extras' triangle budget and fit depend on
+    window size; a two-storey glazed bay appeared on a side wall in the Nassaukade pose.
+  - Rule now: **the old windows decide which parts exist; the drawn windows decide where they go.** With the flags
+    on, the extras dry-run on the zeros openings (`replay`) to settle which non-trim parts a wall has; each part
+    is then built against the drawn openings by its own placement code (`windowPartPlan` for the parts that hang
+    on a window: juliet and iron balconies, flower boxes, grilles take the drawn window's width, sill and head
+    with the zeros bar count). No building gains a non-trim part.
+  - The integrator's second wrong ruling, "every other part keeps its zeros position", left string courses at the
+    old sill line running across the taller windows: 1,164 buildings on four census tiles, and the one pose of ten
+    the judge gave to the old draw ("white horizontal bars running across its windows"). Fixed by the rule above.
+  - A glass check (`cutsGlass`, `FRONT_OF_WINDOW`, tolerance 3 cm) drops a part that newly crosses a drawn
+    window's glass, counted per kind (`windowPartDrops`, `<id>:glass`). Parts that stand out from the wall along a
+    floor line or at its foot (balcony slabs, facade gardens, benches, galleries, entrance slabs) and the crown
+    are exempt: dropping them cost 202 balcony slabs and 148 crowns on the four tiles. Still dropped where the
+    wider windows reach them: corner pilasters (408), rusticated plinths (204), door lanterns (13).
+  - Census, four tiles, (building, part kind) pairs that cross glass: 6,276 with the old windows, 8,061 on the
+    second pass, 6,188 on the final code; string courses 0 / 1,164 / 0. Extras triangles −4.5 %, −4.8 %, −0.2 %, −3.9 % against
+    zeros (the hoods the corrected heads replace). 3,068 buildings have a band that moves (median 0.067 m, max
+    0.459 m); 2,122 of the string-course moves come from a storey-height change under the flags (`storeyM` 2.504
+    → 2.601 on the traced wall), which is not traced further.
+  - Blind reads (Opus, ten poses, old draw against default, `governor=0`): default at 9 of 10 before the
+    string-course fix; after it, default at 8 (Brederodestraat 25 and 67 high; Kinkerstraat, Lennep, Helmers,
+    Rozengracht, the balcony row medium; the post-war row low), no difference at Nassaukade (trees), the old draw
+    at the canal front (medium) for its small panes alone, with no fault named in the new frame. Harm named in the
+    default: the Lennep block draws a window on each narrow corner return (known, see the board).
+- **Wall-mesh faults (no flag; `wallMeshDefects.ts`, `eavesClearance.ts`, `coplanarSurfaces.ts`,
+  `bentFrontFacets.ts`, `ownGround/placement.ts`)**, from three notes David left on 2026-12-11:
+  - 787e77e4, glazing bars bent at the foot: the runtime ground drape lowered wall feet and left the uv behind
+    (5,783 kinked pairs in 1,321 of 2,649 census pands). The uv now follows the drape; 0 kinks at the foot on 20
+    tiles. A first fix added a skirt of geometry (+17–19 % wall triangles) and was sent back.
+  - 374b9ece, a slit of sky up a wall: a near-coplanar cut across a footprint step (157 slits in 99 pands → 8 in 6;
+    four of the rest are exactly 68 mm and not traced).
+  - 4bc14dee, a pale line across school fronts: a course painted on every school ground cell (62,241 pands draw
+    that cell; 0 of 18 photographed fronts have one). Removed.
+  - Top-storey heads under the cornice: lowered storeys keep their top pieces in their own uv (no new quad).
+  - A facet too narrow for its window draws plain wall (1,013 facets in 115 pands).
+  - Wall triangles +0.49 %, +0.33 %, 0 on three tiles. Baked shells need the world recompile to pick up the plain
+    lift. Blind judge: the repaired frame in 3 of 3 views where the fault shows, no new fault.
+- **Behind flags, off, each waiting on David:**
+  - `?glassView=1` (`look/glassReflect.ts`, `look/windowSdf.ts`): ordinary glass takes the analytic environment over
+    a dark interior, with curtains and blinds. Blind judge 5 of 5, then 6 of 6 twice on top of the corrected
+    windows; paired in-page GPU cost +0.10 to +0.27 ms a frame (`?glassCost=1` flips it inside one page). Named
+    blemishes: blinds read as flat pale cards at the Lennep block and Rozengracht, one bright band at
+    Brederodestraat 25. A headed ride gate is owed before a flip.
+  - `?wallSurface=1` (`look/wallSurface.ts`, `look/postwarFinish.ts`, `look/postwar-smooth-pools.json`): the game
+    draws a flat untextured wall on 42,797 buildings, 25,786 of them post-war; a 60-crop audit found the drawn
+    concrete or render right 0 of 11, 3 of 12, 3 of 14 and 3 of 13 by evidence group. With the flag a post-war
+    front's finish is its own measurement, else brick where its run measured brick, else brick; an area draws
+    smooth only when five photographs confirm it (one of twelve measured "painted-majority" pools did).
+    - **A run moves a front toward brick only.** The first rule also let a run measured as painted turn brick
+      fronts smooth: 1,865 fronts, right about 2 times in 16 in photographs (pale grey and buff brick measures as
+      paint). Now 14, all in the confirmed pool.
+    - **A front moved to brick takes a brick colour.** 8,104 of 21,927 moved fronts took a neutral grey from the
+      measured-wall pools (Lab chroma under 6); they now draw the era's brick swatches, seeded on the run. 36
+      greys remain (30 are runs' own medians; 6 keep a stated colour by a path not traced). A pand with its own
+      stated white or grey keeps today's cells.
+    - In the game with the flag on: 21,859 post-war fronts go to brick (1,674 bare, 38 kit, 12 spec besides), 14
+      to smooth; flat post-war walls 25,786 → about 3,900; no opening moves (the moved fronts take the brick
+      twin's glazing division). Smooth cells carry a faint tileable noise mottle (a first pattern of soft
+      rectangles read as stone blocks).
+    - **The lane's census overcounted until the last night of the round:** it meshed every pand as the generic route would,
+      and 17,713 pands are drawn as models that hide that mesh (building types, chunks, recipes). Three of four
+      poses chosen from it showed 0.00 % change in the browser. `scripts/look/modelCovered.ts` now filters the
+      census to what the game draws; the figures above are in-game. The earlier verdict at the Slotermeer row
+      came from a recolouring the lane later removed and is void.
+    - Blind reads: on at Kwakersstraat (note 2a163e97, high) and at three poses chosen in the game (high, low
+      with "right material, colour neither", medium) before the two rules above; on the final code, on at 3 of 3 (all high), material right at each,
+      colour "somewhat off" at each: too orange and too light at two, too light and pink at one, against dark
+      red-brown brick in the photographs. The brick tone correction does not reach post-war brick yet.
+    - Known misses: two white streets inside brick pools go to brick (40 fronts in Van Tijenbuurt, 67 in Tuindorp
+      Nieuwendam-West); one white-panel block that the first rule drew smooth stays brick.
+  - `?runBuff=0`: an unmeasured run never draws buff brick (see the pilot below). Blind read at the three poses
+    where it shows: picked at 2 of 2 decidable (Van Eeghenstraat high, Reyer Anslostraat medium).
+  - `?contactShade`: parked. Three passes; a blind judge saw it as shade at 0 of 4 poses and once as "a patch
+    floating on the wall". `?wallOpenings=doors` (0.2 m door recesses): picked 3 of 3, held for triangle headroom
+    (+7,800 a tile).
+- **Run-colour pilot, Oud-West (parked; `lane/run-colour-pilot-20261211` @ 4ae6a26a44, not merged):** 806 of 1,117
+  runs read from the city panoramas (1.4 GB, 5,848 requests, cached on the external drive). On swatch sheets the
+  reading beat the dice 19 to 9 twice and the older evidence 17 to 5. In game frames at ten poses: reading 6,
+  today 3, same 1, with two clear misses (a red row read grey-taupe through its white bands at Reyer Anslostraat;
+  very dark brick drawn too light at Kanaalstraat). A veto design (keep the dice unless the reading contradicts it)
+  got 51–63 % of the judged cases right, so the reader was stopped. What it established: the two camera
+  generations differ by a constant cast (sphere minus TMX, b* +7); brick against paint is 98 % reliable; buff is a
+  separate cluster; after the cast, hue does not separate red from brown; the reading's lightness does not predict
+  the judge. What it gave the game: the dice draws buff on 10 % of runs where the photographs find about 3 %, and a
+  buff run where the street has none is the clearest miss (hence `runBuff`).
+- **Method, learned the hard way:**
+  - A capture pins the governor (`governor=0`). Round 46 made the render governor step down while standing still
+    (fixed on `main` in d93f1957a3); all 62 frames of one capture were shot at pixel ratio 0.75–1.5 without
+    shadows and had to be thrown away. The road strip of a pair (bottom 22 %) must diff to 0.00 %.
+  - A flag is shot at its own poses before any count about it is believed. A Node census says what the generic
+    route would build, not what the game draws.
+  - A lane's rule that the integrator wrote is judged like any other: both wrong rulings above were found by the
+    blind judge and by a lane's own census, not by the integrator.
+- **Machine:** on 2026-12-12 01:10 swap grew to 38.9 GB and the disk fell from 33 GB to under 1 GB free in twenty
+  minutes (parallel test sweeps and 8 GB-heap censuses in two fleets). The panorama cache moved to the external
+  drive (`.cache/pand-reference` is a symlink; `_integrator-tools/pano-cache-attach.sh` reattaches). Lanes now run
+  one heavy Node job at a time with heaps of 4 GB.
+- **Gate:** the window lane's sweep found 106 test files under `src/canalRecall` that no npm script reaches; two of
+  them failed under the new defaults. `test:facade-extras` now runs ten of them (window and extras path); the full
+  list went to the session that owns the gate.
+
 ## Hotfix 2026-12-12: a still rider no longer walks the governor down
 
 - **Symptom:** after round 46 (f2a62dd685) a rider held still dropped to pixel ratio 0.75 with shadows off within seconds (probe: 5–6 ladder steps per pose; round 45: 0).

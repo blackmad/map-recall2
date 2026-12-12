@@ -12,10 +12,19 @@
  * Vertex inputs are the chunk's: uv (bays x storeys), layer (flat: WebGL's provoking vertex is the last), tint and
  * accent RGB (smooth). Not reproduced: the analytic window SDF (painted windows instead), the roof tier's coarsening,
  * the thin fade's dissolve, highlight/ghost states (hidden ranges are dropped before drawing).
+ *
+ * Glass with a view (GLASS_VIEW=1 / `?glassView=1`, look/glassReflect.ts; needs `look.eye`): the browser draws the view
+ * on the analytic windows; this frame paints the cell's windows, so the painted glass texel (the GLSL's step 1
+ * heuristic: untinted, g between r and b, b at most 0.14 over r, luma 0.12-0.68) draws `glassViewInto` as its whole
+ * radiance. The pane is approximated by the cell (q from the cell's fraction, the hash from the cell centre's position,
+ * ground under 3.6 m), so the Node frame shows the look (room, sky, ramp, curtains by storey), not the browser's panes.
  */
 import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing, type SceneLight } from './light.ts';
+import { glassViewEnabled, glassViewInto, type PaneAt } from '../look/glassReflect.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
+import { contactShadeAt, decodeContact } from '../look/contactShadeGlsl.ts';
+import { contactShadeK, contactShadeOn, wallOpeningsDoors } from '../wallShadeGrid.ts';
 
 export type ChunkArrays = { uvs: Float32Array; layers: Uint8Array; tints: Uint8Array; accents: Uint8Array; accentSize?: 3 | 4 };
 export type ShadowFn = (x: number, y: number, z: number, nx: number, ny: number, nz: number) => number;
@@ -34,16 +43,26 @@ export type ChunkLook = {
   fog?: FogFn | null;
   /** Anisotropic filtering samples (16 on desktop high). */
   anisotropy?: number;
+  /** The eye (world, metres): glass with a view needs the view direction (scene.ts's env.eye). */
+  eye?: readonly number[];
 };
 
 const SKY_TINT = [0.035, 0.05, 0.07];
 const smoothstep = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const fract = (x: number) => x - Math.floor(x);
+/** The GLSL's cityGlassHash. */
+const glassHash = (x: number, y: number, z: number) => fract(Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453);
 
 export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float32Array): WorldMaterial {
   const { atlas, light } = look, aniso = look.anisotropy ?? 16, as = a.accentSize ?? 4;
   const c = new Float64Array(3), m = new Float64Array(2), irr = new Float64Array(3);
   const mean = atlas.mean, size = atlas.size;
   let lastTri = -1, texPerM = 0;
+  const view = !!look.eye && glassViewEnabled(), eye = look.eye ?? [0, 0, 0];
+  const pu = [0, 0, 0], pv = [0, 0, 0], rn = [0, 0, 0], rv = [0, 0, 0], radd = [0, 0, 0];
+  const at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0, px: 1e3, ground: 0 };
+  // Contact shade (look/contactShadeGlsl.ts): the GLSL's twin; accent.a decoded at the provoking (last) vertex.
+  const contact = (contactShadeOn() || wallOpeningsDoors()) && as === 4, csK = contact ? contactShadeK() : 1;
   return {
     shade(s: ShadeInput, out: Float64Array): boolean {
       const { i0, i1, i2, b0, b1, b2 } = s, U = a.uvs;
@@ -60,6 +79,12 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
         const du1 = U[i1 * 2] - U[i0 * 2], dv1 = U[i1 * 2 + 1] - U[i0 * 2 + 1], du2 = U[i2 * 2] - U[i0 * 2], dv2 = U[i2 * 2 + 1] - U[i0 * 2 + 1];
         const ua = Math.abs(du1 * dv2 - du2 * dv1);
         texPerM = wa > 0 ? Math.sqrt(ua / wa) * size : 0;
+        if (view) {
+          // dP/du and dP/dv over the triangle (world metres per uv unit).
+          const det = du1 * dv2 - du2 * dv1, k = Math.abs(det) > 1e-12 ? 1 / det : 0;
+          pu[0] = (e1x * dv2 - e2x * dv1) * k; pu[1] = (e1y * dv2 - e2y * dv1) * k; pu[2] = (e1z * dv2 - e2z * dv1) * k;
+          pv[0] = (e2x * du1 - e1x * du2) * k; pv[1] = (e2y * du1 - e1y * du2) * k; pv[2] = (e2z * du1 - e1z * du2) * k;
+        }
       }
       // Footprint: minor axis = metres per pixel at this distance; major stretched by the obliquity.
       const minor = s.dist / look.focal, major = minor / Math.max(0.02, s.cosView);
@@ -83,10 +108,29 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
         c[k] *= (1 + (tint - 1) * m[0]) * (1 + (acc - 1) * m[1]) * wg;
       }
       luma = c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114;
+      if (view && m[0] < 0.3 && c[1] >= c[0] - 0.02 && c[1] <= c[2] + 0.02 && c[2] >= c[0] - 0.01 && c[2] - c[0] < 0.14 && luma > 0.12 && luma < 0.68) {
+        const fu = fract(u) - 0.5, fv = fract(v) - 0.5, mu = Math.hypot(pu[0], pu[1], pu[2]);
+        const cx = s.px - fu * pu[0] - fv * pv[0], cy = s.py - fu * pu[1] - fv * pv[1], cz = s.pz - fu * pu[2] - fv * pv[2];
+        at.qx = 2 * fu; at.qy = 2 * fv; at.xm = fu * mu; at.mpp = s.dist / look.focal / Math.max(0.05, s.cosView);
+        at.px = 0.6 * mu / Math.max(at.mpp, 1e-6); at.ground = cz < 3.6 ? 1 : 0;
+        const ex = eye[0] - s.px, ey = eye[1] - s.py, ez = eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
+        rn[0] = s.nx; rn[1] = s.ny; rn[2] = s.nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
+        glassViewInto(rn, rv, glassHash(Math.floor(cx / 0.7), Math.floor(cy / 0.7), Math.floor(cz / 0.7)), radd, at);
+        for (let k = 0; k < 3; k++) out[k] = linearToSrgb(radd[k]);
+        if (look.fog) look.fog(s.dist, out);
+        out[3] = 1;
+        return true;
+      }
       const glaze = (1 - smoothstep(0.06, 0.2, luma)) * (1 - m[0]);
       const lit = look.shadow && sunFacing(light, s.nx, s.ny, s.nz) > 0 ? look.shadow(s.px, s.py, s.pz, s.nx, s.ny, s.nz) : 1;
       lambert(light, s.nx, s.ny, s.nz, lit, irr);
-      for (let k = 0; k < 3; k++) out[k] = linearToSrgb(pow22(c[k]) * irr[k] + SKY_TINT[k] * glaze);
+      let cs = 1;
+      if (contact) {
+        const P = positions, z = P[i0 * 3 + 2] * b0 + P[i1 * 3 + 2] * b1 + P[i2 * 3 + 2] * b2;
+        const top = decodeContact(A[i2 * 4 + 3], T[i2 * 4 + 3]), ao = (decodeContact(A[i0 * 4 + 3]).ao * b0 + decodeContact(A[i1 * 4 + 3]).ao * b1 + top.ao * b2);
+        cs = contactShadeAt(z, top.mode, P[i2 * 3 + 2] + top.above, top.foot === null ? null : P[i2 * 3 + 2] - top.foot, ao, csK);
+      }
+      for (let k = 0; k < 3; k++) out[k] = linearToSrgb((pow22(c[k]) * irr[k] + SKY_TINT[k] * glaze) * cs);
       if (look.fog) look.fog(s.dist, out);
       out[3] = 1;
       return true;

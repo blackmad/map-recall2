@@ -14,12 +14,16 @@
  * emissive sky tint is replaced by F env(r) and the albedo by albedo (1 - F)(1 - metalness), the same function as the
  * GLSL (glassReflectInto), with the view vector from env.eye.
  *
+ * Glass with a view (GLASS_VIEW=1 / `?glassView=1`, look/glassReflect.ts): the stock glass layer (not measured glass,
+ * not tagged reflective glass) draws `glassViewInto` as its whole radiance, no Lambert and no sky tint, as the GLSL's
+ * CITY_GLASS_VIEW does on a slot mesh (hash 0.5: slot meshes carry no window identity).
+ *
  * Not reproduced: the shader window grid on `windowGrid` walls (cityWindowGrid), highlight and dim states.
  */
 import * as THREE from 'three';
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG, slotForMaterial, slotLayerOf, slotTintBytes, type SlotVariantHints } from '../look/cityLook.ts';
 import { isWhiteWord } from '../look/materialSlotInference.ts';
-import { glassReflectInto } from '../look/glassReflect.ts';
+import { glassReflectInto, glassViewEnabled, glassViewInto } from '../look/glassReflect.ts';
 import type { WallExposure } from '../look/chunkWallExposure.ts';
 import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing } from './light.ts';
@@ -69,6 +73,7 @@ export function slotMaterial(pick: SlotPick, atlas: Atlas, env: SurfaceEnv, posi
   const { light } = env, aniso = env.anisotropy ?? 16, size = atlas.size;
   const c = new Float64Array(3), m = new Float64Array(2), irr = new Float64Array(3), uv3 = [0, 0, 0, 0, 0, 0];
   const rn = [0, 0, 0], rv = [0, 0, 0], ra = [0, 0, 0], radd = [0, 0, 0], rkeep = [0, 0, 0];
+  const view = !pick.reflect && glassViewEnabled(), STOCK_GLASS = SLOT_LAYERS.findIndex(l => l.cell === 'glass');
   let lastTri = -1, texPerM = 0, layer = 0, tint = pick.tint, tile = 1, clamp = false, gain = 1, sky = 0;
   const slotOf = (ordinal: number) => SLOT_LAYERS[Math.max(0, Math.min(SLOT_LAYERS.length - 1, ordinal))];
   /** The cell uv of vertex `i` into uv3[k * 2]. */
@@ -121,7 +126,12 @@ export function slotMaterial(pick: SlotPick, atlas: Atlas, env: SurfaceEnv, posi
       }
       const lit = !env.shadow || sunFacing(light, nx, ny, nz) <= 0 ? 1 : env.shadow(s.px, s.py, s.pz, nx, ny, nz);
       lambert(light, nx, ny, nz, lit, irr);
-      if (pick.reflect && sky) {
+      if (view && layer === STOCK_GLASS) {
+        const ex = env.eye[0] - s.px, ey = env.eye[1] - s.py, ez = env.eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
+        rn[0] = nx; rn[1] = ny; rn[2] = nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
+        glassViewInto(rn, rv, 0.5, radd);
+        for (let k = 0; k < 3; k++) out[k] = linearToSrgb(radd[k]);
+      } else if (pick.reflect && sky) {
         const ex = env.eye[0] - s.px, ey = env.eye[1] - s.py, ez = env.eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
         rn[0] = nx; rn[1] = ny; rn[2] = nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
         for (let k = 0; k < 3; k++) ra[k] = pow22(c[k]);

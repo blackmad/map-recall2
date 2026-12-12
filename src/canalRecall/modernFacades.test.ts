@@ -6,6 +6,16 @@ import { BAY_LAYER_COUNT, BAY_STYLES, bayLookFor } from './bayLook.js';
 import { MODERN_STYLE, MODERN_WALLS, modernEraFor, modernUseFor, modernVocabulary } from './modernFacades.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
 import { newbuildFamilyEnabled } from './contemporaryFamily.js';
+import { modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
+// Lane C (pass 4c): `?modernWindows` is on by default, so a generic pre-1995 pand on a dark-frame preset draws its light
+// twin unless its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). `zeros` is bayLook with the three
+// window flags at 0 (the earlier draw), for the twin assertion below.
+const g0 = globalThis as Record<string, unknown>;
+const saved = [g0.__canalRecallC19Windows, g0.__canalRecallModernWindows, g0.__canalRecallBrickTone];
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+const zerosUrl = './bayLook.js?zeros';
+const zeros = await import(zerosUrl) as typeof import('./bayLook.js');
+[g0.__canalRecallC19Windows, g0.__canalRecallModernWindows, g0.__canalRecallBrickTone] = saved;
 
 const BUURT_PROFILES_FOR_TEST = buurtProfileAt(4.8821, 52.3768);
 
@@ -77,11 +87,15 @@ test('deterministic, brick walls take brick swatches and smooth walls concrete o
     const isBrick = BAY_STYLES.modern[v.styleIndex].wallMaterial === 'brick';
     assert.equal(brick.has(v.wall), isBrick, `${id} ${v.style} ${v.wall}`);
     const look = bayLookFor(id, f.year, f.heightM, 'photo', undefined, undefined, undefined, null, f);
+    const off = zeros.bayLookFor(id, f.year, f.heightM, 'photo', undefined, undefined, undefined, null, f);
     // The contemporary family (`?newbuildFamily=1`) outranks the vocabulary for 2005+ housing (bayLook.ts bayLookFor).
     if (look.contemporary) { assert.ok(newbuildFamilyEnabled()); assert.equal(look.style, look.contemporary.styleIndex); continue; }
     assert.equal(look.wallHex, v.wall);
-    assert.equal(look.style, v.styleIndex);
-    if (v.style === 'ribbon' || v.style === 'curtain') assert.equal(look.accentHex, v.accent);
+    assert.equal(off.wallHex, v.wall);
+    // Window flags at 0: the vocabulary's preset as listed; on (the default): its frame twin.
+    assert.equal(off.style, v.styleIndex);
+    assert.equal(look.style, modernWindowsOn() ? modernFrameStyle(v.styleIndex, f.year, modernBlockSeed(id, f.year, f.heightM, undefined), id) : v.styleIndex);
+    if (v.style === 'ribbon' || v.style === 'curtain') { assert.equal(look.accentHex, v.accent); assert.equal(off.accentHex, v.accent); }
   }
 });
 

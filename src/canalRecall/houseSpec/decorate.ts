@@ -19,6 +19,8 @@ import type { StoopIntent } from '../buildingRecipe/stoop.ts';
 import { eraOfYear } from '../facade/registerRecipe.js';
 import { SOURCE_STRENGTH } from '../facade/evidence.js';
 import { brickLiftOn } from '../look/brickLift.js';
+import { c19WindowsOn, statedWindowsOf } from '../look/c19Windows.js';
+import { modernWindowsOn } from '../look/modernWindows.js';
 import { ruledSpecWall } from '../look/wallRule.js';
 import { EXPOSURE, exposedWall, smoothFinishOf, STONE_HEX, STONE_MIN_L, wallExposureMode, wallFinishOn } from './wallExposure.js';
 import { heldTakesBrick, hexToOklab, paleWarmHeld, specWallDisplay, specWallSource, specWallsOn, type WallFamily, specWallsForcedOn } from './wallColour.js';
@@ -481,6 +483,7 @@ async function readJson(response: Response): Promise<unknown> {
 /** Stamps `p.houseSpec` (the runtime view) on each pand of a z14 tile the extract has; a missing tile is no specs. */
 export function houseSpecEnricher(baseUrl: string, fetchImpl: typeof fetch = (...args) => fetch(...args), dir: string = HOUSE_SPECS_DIR) {
   const root = baseUrl.replace(/\/$/, '');
+  const windowsStamp = c19WindowsOn() || modernWindowsOn();
   return async (tile: { z: number; x: number; y: number }, signal?: AbortSignal) => {
     if (tile.z !== HOUSE_SPECS_ZOOM) return undefined;
     let specs: HouseSpecTile['buildings'] | null = null;
@@ -495,6 +498,8 @@ export function houseSpecEnricher(baseUrl: string, fetchImpl: typeof fetch = (..
       for (const f of features) {
         const record = f.properties ? specs![String(f.properties.id ?? '')] : undefined;
         if (record?.v) f.properties!.houseSpec = record.v;
+        // Lane C pass 4c: the front's stated window fields, read by bayLook.ts statedPick, only while the repainted cells are on.
+        if (record?.d && windowsStamp) { const w = statedWindowsOf(record.d); if (w) f.properties!.houseSpecWindows = w; }
       }
     };
   };

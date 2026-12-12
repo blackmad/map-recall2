@@ -1,16 +1,21 @@
 // Lane C pass 2 (2026-12-11): the corrected post-1945 window set, `?modernWindows=1`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './modernWindows.ts';
+import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn, MODERN_WINDOWS_DEFAULT } from './modernWindows.ts';
 import READINGS from './modern-frame-readings.json' with { type: 'json' };
 import { presetGeometry } from './c19Windows.ts';
-import { canvasWindows } from './windowTable.ts';
-import * as off from '../bayLook.ts';
+import { MUNTIN, canvasWindows } from './windowTable.ts';
+import { bayVariantOpenings } from '../facadeOpenings.ts';
+// Pass 4: the three flags are on by default. `off` is bayLook evaluated with all three set to 0 (the earlier draw).
+const g0 = globalThis as Record<string, unknown>;
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+const offUrl = '../bayLook.ts?off';
+const off = await import(offUrl) as typeof import('../bayLook.ts');
 
 const g = globalThis as { __canalRecallModernWindows?: boolean };
 
-test('flag defaults off and reads the URL', () => {
-  assert.equal(modernWindowsOn(''), false);
+test('flag takes its named default (pass 4) and reads the URL; zero restores the earlier draw', () => {
+  assert.equal(modernWindowsOn(''), MODERN_WINDOWS_DEFAULT);
   assert.equal(modernWindowsOn('?modernWindows=1'), true);
   assert.equal(modernWindowsOn('?modernWindows=0'), false);
 });
@@ -26,7 +31,7 @@ test('on: same layer and modern cell count; only presets 0-3 change; picks uncha
   g.__canalRecallModernWindows = true;
   const onUrl = '../bayLook.ts?modernOn';
   const on = await import(onUrl) as typeof off;
-  delete g.__canalRecallModernWindows;
+  g.__canalRecallModernWindows = false;
   assert.equal(on.BAY_LAYER_COUNT, off.BAY_LAYER_COUNT);
   const n = (m: typeof off) => m.BAY_ENTRIES.filter(e => e.archetype === 'modern').length;
   assert.equal(n(on), n(off));
@@ -95,4 +100,22 @@ test('frame readings: evidence before the draw; a pand without one keeps the has
   }
   // Without a reading: the same answer as with no id at all (the cb925aa105 rule).
   for (let i = 0; i < 200; i++) for (const style of [0, 1, 2, 3]) assert.equal(modernFrameStyle(style, 1981, `s${i}`, `0363100099${i}`), modernFrameStyle(style, 1981, `s${i}`));
+});
+
+test('pass 4c: no shared cell changes an opening count (no pair, no wide ground window); the painter keeps both layouts', () => {
+  for (const [i, v] of Object.entries(MODERN_CORRECTED)) {
+    assert.equal(v.pair, undefined, `${i} no pair`);
+    assert.equal(v.groundWide, undefined, `${i} no wide ground`);
+    for (const kind of ['upper', 'ground', 'groundDoor'] as const) {
+      const was = canvasWindows({ archetype: 'modern', kind, ...off.BAY_STYLES.modern[Number(i)] }).windows.length;
+      assert.equal(canvasWindows({ archetype: 'modern', kind, ...v }).windows.length, was, `${i} ${kind} openings as before`);
+    }
+  }
+  const v = { ...MODERN_CORRECTED[0], pair: 'wide-narrow' as const, groundWide: true };
+  const [a, b] = canvasWindows({ archetype: 'modern', kind: 'upper', ...v }).windows, glass = a.w + b.w;
+  const open = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...v });
+  assert.ok(Math.abs(a.w / glass - 0.62) < 1e-9 && a.muntin === MUNTIN.transom && b.muntin === MUNTIN.none, 'pair');
+  assert.deepEqual(open.upper.widths!.map(w => Math.round(w * 520)), [Math.round(a.w), Math.round(b.w)]);
+  const ground = canvasWindows({ archetype: 'modern', kind: 'ground', ...v }).windows;
+  assert.ok(ground.length === 1 && Math.abs(ground[0].w / 520 - 0.8) < 1e-9 && ground[0].muntin === MUNTIN.ribbon, 'wide ground');
 });

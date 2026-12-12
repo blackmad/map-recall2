@@ -24,11 +24,12 @@ import { ROOF_CELL_M } from './roofCells.js';
 import { designUnitOf } from './designUnits/drawProps.js';
 import { replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
 import { sourceVisualRoof } from './sourceVisualRoof.js';
-import { BAY_LAYER_COUNT, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
+import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { paletteFor } from './bayTextures.js';
+import { statedWindowsOfProps, C19_CORRECTED } from './look/c19Windows.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
 import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, hexToRgb, roofTone, type BuildingLook } from './look/palette.js';
@@ -45,6 +46,7 @@ import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
+import { postwarBrickColour } from './modernFacades.js';
 import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
@@ -153,6 +155,9 @@ function applyLargeTier(building: MeshBuilding, p: Record<string, unknown>, look
   building.layers = { upper: bayLayer(system.archetype, system.style, 'upper'), ground, door: bayLayer(system.archetype, system.style, 'groundDoor') };
   building.plainLayer = bayLayer(system.archetype, system.style, 'plain');
   building.openings = bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...bayPreset(system.archetype, system.style) }, bayLook);
+  // Lane C: a repainted shared cell keeps the zeros openings for the extras that are not window trim (Openings.zeros).
+  const zerosPreset = BAY_STYLES[system.archetype][system.style];
+  if (zerosPreset && zerosPreset !== bayPreset(system.archetype, system.style)) building.openings = { ...building.openings, zeros: bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...zerosPreset }, bayLook) };
   building.accentHex = paletteFor(id, system.archetype, bayLook).accent;
   building.wallHex = wall;
   // A darker plinth under the window grid (the shop paint keeps its own colour).
@@ -301,7 +306,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
     design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
     // Lane C: kit walls, hand-modelled fronts, the large tier and HouseSpec pands keep their draw under ?c19Windows / ?brickTone.
-    !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec));
+    !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec),
+    // Lane C pass 4c: what the HouseSpec front states about its windows (houseSpec/decorate.ts stamps it only with the flags on).
+    rowLook || design ? null : statedWindowsOfProps(p));
   archetype = bay.archetype; profileWall = bay.profileWall; spandrelAccent = bay.modern?.accent; postwar = bay.postwar;
   // Design units: every unpainted member draws its segment's mid-range brick from the measured pool (one per segment,
   // never the darkest tones; measuredWallPool.ts segmentPoolDraw), whatever its own profile or period wall said.
@@ -315,6 +322,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
+  // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
+  const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
+  if (c19Design?.head) building.openings = { ...building.openings, c19Head: { head: c19Design.head, ...(c19Design.keystone ? { keystone: true as const } : {}) } };
+  // Lane C: the openings this pand draws with the window flags at 0, for every wall extra that is not window trim.
+  if (bay.zerosVariant) building.openings = { ...building.openings, zeros: bayVariantOpenings({ ...bay.zerosVariant, kind: 'upper' }, look as Look) };
   plain = bay.plain; roofBase = BAY_LAYER_COUNT; layout = bay.layout; building.plainLayer = bay.plain;
   quietGround = bay.quietGround ?? bayLayer(bay.archetype, bay.style, 'ground');
   if ((FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) && p.facadeStyle !== bay.layout) building.period = p.facadeStyle as FacadeStyle;
@@ -347,6 +359,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const sourced = [specRecipe?.wallHex, p.facadeMappedColour, p.sideColourSource === 'measured-accepted' ? p.sideColour : undefined, materialPrior].find(v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v));
     if (sourced) building.wallHex = String(sourced);
     sourcedWall = sourced ? String(sourced) : undefined;
+    // Lane E (`?wallSurface=1`): the finish rule moved this front to brick, but the pand's own stated colour (drawn above)
+    // is not a brick colour (a neutral grey or a paint): today's cells, as an own measured wall keeps today's draw.
+    if (sourced && bay.layersKept && !postwarBrickColour(String(sourced))) {
+      building.layers = bay.layersKept;
+      if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
+    }
     // A wall the pale-warm guard held keeps its period colour, in a brick family (wallColour.ts heldBrickWall, H9g).
     if (specRecipe?.heldBrick && p.sideColourSource !== 'measured-accepted' && archetype) building.wallHex = heldBrickWall(building.wallHex, periodWallList('photo', archetype, PERIOD_WALLS.photo[archetype as keyof typeof PERIOD_WALLS.photo]), hashSeed(sid) >>> 7);
   }
@@ -429,6 +447,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.bare = true;
     const mappedWall = [p.sideColour, p.colour, p.color].find(v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) as string | undefined;
     building.wallHex = mappedWall ?? BARE_WALL_HEX;
+    // Lane E (`?wallSurface=1`): its own colour, so not the post-war finish rule's twin cell (bayLook.ts plainKept).
+    if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
   }
   // The mesh owns the top: walls to full height and, for a flat roof, a lid in the mapped roof
   // colour (or a neutral bitumen/gravel grey when the roof colour just repeats the wall's).
@@ -444,6 +464,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (p.gardenShed || p.utilityKiosk) {
     // A back-garden shed (gardenSheds.ts): bare walls in a weathered muted colour, a tarred flat lid, nothing else.
     building.bare = true; building.wallHex = shedWallHex(id); building.lid = { hex: SHED_LID_HEX, flatLayer: roofBase + 3 };
+    if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
     if (p.gardenRoom) {
       // A garden room (gardenRooms.ts): flat-colour slat or black walls, the measured (or EPDM) lid. The glass,

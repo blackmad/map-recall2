@@ -11,16 +11,16 @@
 
 import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
-import { ExtraSink, chanceFor, hash01, type ExtraContext, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
+import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
 import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
 import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
 import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
-import { fitProjectionFor } from './projectionWindowFit.js';
+import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
-import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
+import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
 import { noHouseFlagDiceOn } from './shopProps/flags.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
@@ -111,6 +111,12 @@ const pickOf = <T>(list: readonly T[], r: number) => list[Math.floor(r * list.le
 // --- Wall helpers -----------------------------------------------------------------
 const bayCentre = (l: WallLayout, i: number) => (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM;
 /** Window centres across the bays: the painted windows of this building's first upper storey. */
+/** One French balcony: a stone sill slab, two rails and its bars. */
+function julietAt(c: ExtraContext, s: ExtraSink, x: number, hw: number, z: number, bars: readonly number[]): void {
+  s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
+  s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
+  for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+}
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
   return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
@@ -127,8 +133,8 @@ const JULIET_SIDE_M = 0.08;
 /** Window-grille bar pitch (m): wrought bars a hand apart. */
 const GRILLE_PITCH_M = 0.14;
 /** Bar offsets across a railing or grille of half-width `hw`: evenly at about `pitch`, the ends kept 6 cm in. */
-export function railBars(hw: number, pitch = 0.33): number[] {
-  const span = Math.max(0, 2 * hw - 0.12), n = Math.max(2, Math.round(span / pitch) + 1);
+export function railBars(hw: number, pitch = 0.33, count?: number): number[] {
+  const span = Math.max(0, 2 * hw - 0.12), n = count ?? Math.max(2, Math.round(span / pitch) + 1);
   return Array.from({ length: n }, (_, i) => -span / 2 + (span * i) / (n - 1));
 }
 /** `?extrasGrid=1`: the ground storey's windows (not the door bays' or a shop's), from a described row's boxes under the
@@ -246,12 +252,14 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Flowers and green --------------------------------------------------------
   { id: 'flower-boxes', styles: ALL, p: 0.25, build: (c, s, r) => {
     const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return;
+    if (c.windowFit) { for (const [i, q] of windowPartPlan('flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.25; s.box(c.f, q.a0, q.a1, 0, 0.3, t - 0.25, t, WOOD, true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf(FLOWERS, r + i * 0.17)); } return; }
     // flowerFit (default on, `?flowerFit=0` off): no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
     if (extrasGridOn()) { upperFlowerBoxes(c, s, r); return; }
     const fit = flowerFitOn() ? windowSpans(c, 0) : null;
     for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {
     const z = c.base + 0.95;
+    if (c.windowFit) { for (const [i, q] of windowPartPlan('ground-flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.22; s.box(c.f, q.a0, q.a1, 0, 0.28, t - 0.22, t, '#3a3f45', true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } return; }
     if (flowerFitOn()) { groundFlowerBoxesFit(c, s, r, z); return; }
     for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
   { id: 'geveltuin', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s, r) => {
@@ -271,14 +279,13 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- 19th century -----------------------------------------------------------------
   { id: 'juliet-balcony', group: 'balcony', styles: ['c19', 'school'], p: 0.3, build: (c, s) => {
     if (c.layout.storeys < 2) return; const z = storeyZ(c, 1) + 0.05;
+    // Lane C: on the drawn window's width, with the bars the zeros railing had (a wider pitch, not more triangles).
+    if (c.windowFit) { for (const q of windowPartPlan('juliet-balcony', c, 0)!.parts) julietAt(c, s, q.x, (q.a1 - q.a0) / 2, z, railBars((q.a1 - q.a0) / 2, 0.33, extrasGridOn() ? railBars(q.zerosW / 2).length : 4)); return; }
     // An openwork railing (top rail, foot rail, bars) rather than a solid plate, which read as a black box.
     // `?extrasGrid=1` (feedback 31ab9a46): on the storey's own painted windows, as wide as each (julietSpans).
     const spans = extrasGridOn() ? julietSpans(c) : windowXs(c).slice(0, 4).map(x => ({ x, hw: 0.6 }));
     for (const { x, hw } of spans) {
-      const bars = hw === 0.6 ? [-0.5, -0.17, 0.17, 0.5] : railBars(hw);
-      s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
-      s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
-      for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+      julietAt(c, s, x, hw, z, hw === 0.6 ? [-0.5, -0.17, 0.17, 0.5] : railBars(hw));
     } } },
   { id: 'bay-window', group: 'oriel', styles: ['c19', 'school'], p: 0.2, build: (c, s) => {
     if (c.layout.storeys < 1 || c.f.len < 5) return;
@@ -318,6 +325,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // described house; nothing read says a house has grilles), a register can still state them; drawn over the ground
   // storey's own windows, the bars spread over each window's width and height (grilleSpans).
   { id: 'window-grilles', styles: ['school', 'c19'], get p() { return extrasGridOn() ? 0 : 0.15; }, build: (c, s) => {
+    if (c.windowFit) { for (const q of windowPartPlan('window-grilles', c, 0)!.parts) for (const x of railBars((q.a1 - q.a0) / 2 - 0.04, GRILLE_PITCH_M, extrasGridOn() ? railBars(q.zerosW / 2 - 0.04, GRILLE_PITCH_M).length : 5)) s.box(c.f, q.x + x - 0.02, q.x + x + 0.02, 0.04, 0.08, q.z0, q.z1, IRON); return; }
     if (extrasGridOn()) { for (const w of grilleSpans(c)) for (const x of railBars(w.hw - 0.04, GRILLE_PITCH_M)) s.box(c.f, w.x + x - 0.02, w.x + x + 0.02, 0.04, 0.08, w.z0, w.z1, IRON); return; }
     const d = doorX(c); for (const x of windowXs(c).slice(0, 4)) { if (d != null && Math.abs(x - d) < 0.8) continue; for (let k = -2; k <= 2; k++) s.box(c.f, x + k * 0.22 - 0.02, x + k * 0.22 + 0.02, 0.04, 0.08, c.base + 0.8, c.base + 2.4, IRON); } } },
   // --- Postwar / modern ------------------------------------------------------------------
@@ -419,25 +427,163 @@ const ATOMIC = new Set(ORNAMENT_COMPONENTS.map(c => c.id));
 const WIDE = new Set(['shutters-3d', 'balcony-slabs', 'gallery-walkway', 'glass-balconies', 'brick-bands', 'cornice-brackets', 'gutter', 'plinth', 'flower-boxes']);
 const streetDressed = new WeakSet<ExtraSink>();
 /** Tuning hook (scripts only): sees every wall's context and the components it got. */
-export const extraUsage: { record: null | ((c: ExtraContext, used: readonly string[], triangles: number) => void) } = { record: null };
+export const extraUsage: { record: null | ((c: ExtraContext, used: readonly string[], triangles: number) => void);
+  /** Census probe (scripts/look/eaves-clearance-census.ts): each wall component's triangles as built, by id and group. */
+  built?: ((id: string, group: string | undefined, tris: readonly FlatTri[]) => void) | null } = { record: null };
 
 /** Only observed defining assemblies can exceed the ordinary building allowance. */
 export const DEFINING_BUILDING_CEILING = 540;
-type DressingState = { used: string[]; groups: Set<string>; spent: number };
+/** `trim`: triangles the window trim drew (WINDOW_TRIM_COMPONENTS), the allowance a replay gives the flagged trim. */
+type DressingState = { used: string[]; groups: Set<string>; spent: number; trim?: number; rooms?: Record<string, number>; cuts?: Set<string> };
 const definingWall = (c: ExtraContext) => isStreetWall(c) && !!(c.recipe?.shopCanopy && c.canopyOwner !== false && c.groundLevel || c.recipe?.facadeAssembly && c.assemblyOwner !== false || (c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront);
+
+/**
+ * Lane C (2026-12-12): what belongs to a window, and so may follow the window flags (`?c19Windows`, `?modernWindows`):
+ * its sill, its head (lintel, hood, keystone) and its frame. Every other wall extra (an erker, a balcony, a door canopy,
+ * a flower box, a grille, a band, a plinth) exists exactly where it did with the flags at 0 (Nassaukade 506 row, 2026-12-12:
+ * a narrower window let a bay window fit); where it goes is its own placement against the windows drawn, so a part placed
+ * from the wall alone (floor lines, corners, eaves, plinth, door axis) stays put and a string course follows the sill
+ * (canal-front-row, 2026-12-12). A part that then cuts the drawn glass is dropped (cutsGlass).
+ */
+export const WINDOW_TRIM_COMPONENTS: ReadonlySet<string> = new Set(['window-sills', 'white-lintels', 'stucco-hoods', 'white-window-frames', 'eared-surrounds']);
+/**
+ * The parts that hang on a window (lane C, 2026-12-12): with the window flags on, the zeros wall decides which exist and on
+ * which windows; each then takes the width, sill and head of the window drawn (windowPartPlan), or is dropped when at that
+ * width it would run into its neighbour or off the wall. It keeps the zeros part's bars (a wider pitch) and the room the zeros
+ * run gave it, so it draws as many triangles.
+ */
+export const WINDOW_PARTS: ReadonlySet<string> = new Set(['juliet-balcony', 'flower-boxes', 'ground-flower-boxes', 'window-grilles', 'iron-balconies']);
+/** Clear wall between two window parts, and at the wall's ends (m). */
+const WINDOW_PART_GAP_M = 0.02;
+export type WindowPart = { x: number; a0: number; a1: number; z0: number; z1: number; storey: number; zerosW: number; drawnW: number };
+/** The windows a part stands on, chosen on the zeros openings, sized on the drawn ones (`c.openings`). */
+/** `fits`: no part runs into its neighbour or off the wall. `missing`: zeros windows with no drawn window on their axis
+ *  (a grille the zeros wall hung over a shopfront or a door bay): no part there. */
+export function windowPartPlan(id: string, c: ExtraContext, r: number): { parts: WindowPart[]; fits: boolean; missing: number } | null {
+  if (!WINDOW_PARTS.has(id)) return null;
+  const zc = zerosContext(c), drawn = (k: number) => windowSpans(c, k);
+  const at = (k: number, x: number) => drawn(k).reduce<Span | null>((b, w) => !b || Math.abs(w.x - x) < Math.abs(b.x - x) ? w : b, null);
+  const parts: WindowPart[] = [];
+  let missing = 0;
+  const push = (k: number, x: number, margin: number, zerosW: number, z: (w: Span) => [number, number]) => {
+    // The drawn window on the zeros one's axis: the same bay, its axis moved at most a quarter bay (the door-bay window moved 6 cm).
+    const w = at(k, x); if (!w || Math.abs(w.x - x) > c.layout.bayWidthM / 4) { missing++; return; }
+    const [z0, z1] = z(w); parts.push({ x: w.x, a0: w.x - w.hw - margin, a1: w.x + w.hw + margin, z0, z1, storey: k, zerosW, drawnW: 2 * w.hw });
+  };
+  if (id === 'juliet-balcony') {
+    if (c.layout.storeys < 2) return { parts, fits: true, missing };
+    const z = storeyZ(c, 1) + 0.05, zs = extrasGridOn() ? julietSpans(zc) : windowXs(zc).slice(0, 4).map(x => ({ x, hw: 0.6 }));
+    for (const s of zs) push(1, s.x, JULIET_SIDE_M, 2 * s.hw, () => [z, z + 0.94]);
+  } else if (id === 'flower-boxes') {
+    const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return { parts, fits: true, missing };
+    const fit = flowerFitOn() ? windowSpans(zc, 0) : null;
+    for (const x of windowXs(zc).slice(0, 4)) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; push(0, x, 0.05, 1, w => [w.z0 - 0.25, w.z0 + 0.2]); }
+  } else if (id === 'ground-flower-boxes') {
+    const z = c.base + 0.95;
+    if (flowerFitOn()) {
+      if (zc.shopfront || !zc.groundLevel) return { parts, fits: true, missing };
+      const doors = doorSpans(zc);
+      for (const w of windowSpans(zc, -1).slice(0, 3)) { if (w.z0 < z - 0.05 || doors.some(d => Math.abs(w.x - d.x) < d.hw + 0.55)) continue; push(-1, w.x, 0.05, 1, d => [d.z0 - 0.22, d.z0 + 0.22]); }
+    } else for (const x of windowXs(zc).slice(0, 3)) { if (doorX(zc) != null && Math.abs(x - (doorX(zc) as number)) < 0.8) continue; push(-1, x, 0.05, 1, d => [d.z0 - 0.22, d.z0 + 0.22]); }
+  } else if (id === 'window-grilles') {
+    if (extrasGridOn()) for (const w of grilleSpans(zc)) push(-1, w.x, 0, 2 * w.hw, d => [d.z0, d.z1]);
+    else { const d = doorX(zc); for (const x of windowXs(zc).slice(0, 4)) { if (d != null && Math.abs(x - d) < 0.8) continue; push(-1, x, 0, 0.92, g => [g.z0, g.z1]); } }
+  } else if (id === 'iron-balconies') {
+    if (c.layout.storeys < 1) return { parts, fits: true, missing };
+    const per = openingsOf(zc).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
+    for (let k = 0; k < Math.min(3, c.layout.storeys); k++) windowSpans(zc, k).forEach((w, i) => { if (all || i % per === pick) push(k, w.x, 0.12, 2 * w.hw + 0.24, d => [d.z0 - 0.42, d.z0 + 0.92]); });
+  }
+  const byRow = new Map<number, WindowPart[]>();
+  for (const q of parts) byRow.set(q.storey, [...byRow.get(q.storey) ?? [], q]);
+  let fits = true;
+  for (const row of byRow.values()) {
+    row.sort((a, b) => a.a0 - b.a0);
+    if (row[0].a0 < WINDOW_PART_GAP_M || row[row.length - 1].a1 > c.f.len - WINDOW_PART_GAP_M) fits = false;
+    for (let i = 1; i < row.length; i++) if (row[i].a0 - row[i - 1].a1 < WINDOW_PART_GAP_M) fits = false;
+  }
+  return { parts, fits, missing };
+}
+/** Window parts dropped (lane C census): `id` when the drawn windows left no room, `id:no-window` when no zeros window it hung
+ *  on is drawn. */
+export const windowPartDrops: { record: null | ((c: ExtraContext, id: string) => void) } = { record: null };
+
+/**
+ * Parts meant to stand in front of a window's glass (lane C, 2026-12-12): the glass check (cutsGlass) leaves them alone.
+ * The window-hung parts, window trim, bars and shutters that close over a window, an erker or oriel that is the window's
+ * own projection, balcony glazing, scaffolding and ivy, and a house row's own glazing and sashes.
+ */
+export const FRONT_OF_WINDOW: ReadonlySet<string> = new Set([...WINDOW_PARTS, ...WINDOW_TRIM_COMPONENTS, 'school-window-bars', 'warehouse-shutters',
+  'bay-window', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony',
+  'postwar-dark-erkers', 'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
+  // Integrator, 2026-12-12: parts that stand out from the wall along a floor line or at its foot and may pass in front of a
+  // taller window (a balcony slab at a French window, a facade garden, a bench, a gallery, an entrance slab), and the crown,
+  // which a top-storey head may run under (121 console cornices already did on four census tiles with the flags at 0).
+  // Dropping them where the corrected windows reach them cost 202 balcony slabs and 148 crowns on those tiles.
+  'balcony-slabs', 'geveltuin', 'bench', 'gallery-walkway', 'entrance-slab',
+  'console-cornice', 'kroonlijst', 'white-fascia', 'cornice-brackets', 'corbel-roofline']);
+/** How far a part may run onto a window's glass, across and up (m), before it counts as cutting it. */
+export const GLASS_CUT_TOL_M = 0.03;
+/** The glass of every window drawn on this wall (`c.openings`), ground row included, in wall coordinates. */
+export function glassRects(c: ExtraContext): Span[] {
+  const out: Span[] = [];
+  for (let k = -1; k < c.layout.storeys; k++) out.push(...windowSpans(c, k));
+  return out;
+}
+/** Whether any of `tris` runs onto a window's glass by more than GLASS_CUT_TOL_M both across and up (triangle bounds). */
+export function cutsGlass(c: ExtraContext, tris: readonly FlatTri[], rects: readonly Span[] = glassRects(c)): boolean {
+  if (!rects.length) return false;
+  const f = c.f;
+  for (const t of tris) {
+    let a0 = Infinity, a1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const p of t.p) { const a = (p[0] - f.x0) * f.ux + (p[1] - f.y0) * f.uy; a0 = Math.min(a0, a); a1 = Math.max(a1, a); z0 = Math.min(z0, p[2]); z1 = Math.max(z1, p[2]); }
+    for (const w of rects) if (Math.min(a1, w.x + w.hw) - Math.max(a0, w.x - w.hw) > GLASS_CUT_TOL_M && Math.min(z1, w.z1) - Math.max(z0, w.z0) > GLASS_CUT_TOL_M) return true;
+  }
+  return false;
+}
+/** Set while zerosPlan runs: each wall records the parts that cut its (zeros) glass, so a replay keeps only those. */
+let glassProbe = false;
+
+/** A wall drawn under the window flags: its openings carry the zeros ones (facadeOpenings Openings.zeros) or a c19 head. */
+const flaggedWall = (c: ExtraContext) => !!(c.openings?.zeros || c.openings?.c19Head);
+/** The same wall as the flags at 0 see it. */
+export function zerosContext(c: ExtraContext): ExtraContext {
+  if (!flaggedWall(c)) return c;
+  const { zeros, c19Head: _head, ...own } = c.openings!; void _head;
+  return { ...c, openings: zeros ?? own };
+}
+/** What every wall would use with the flags at 0, from a scratch sink in the same budget state; nothing is drawn or recorded. */
+type ZerosWall = { used: ReadonlySet<string>; trimTris: number; rooms: Readonly<Record<string, number>>; cuts: ReadonlySet<string> };
+function zerosPlan(contexts: readonly ExtraContext[], sink: ExtraSink, single: boolean): ZerosWall[] {
+  const scratch = new ExtraSink(sink.budget);
+  (scratch.tris as FlatTri[]).length = sink.tris.length; scratch.boxes = sink.boxes;
+  if (streetDressed.has(sink)) streetDressed.add(scratch);
+  const record = extraUsage.record, built = extraUsage.built, probe = projectionProbe.sink, drops = windowPartDrops.record;
+  extraUsage.record = null; extraUsage.built = null; projectionProbe.sink = undefined; windowPartDrops.record = null; glassProbe = true;
+  try {
+    const zc = contexts.map(zerosContext);
+    return (single ? [dressSingle(zc[0], scratch, null)] : dressBuilding(zc, scratch, null))
+      .map(st => ({ used: new Set(st.used), trimTris: st.trim ?? 0, rooms: st.rooms ?? {}, cuts: st.cuts ?? new Set<string>() }));
+  } finally { extraUsage.record = record; extraUsage.built = built; projectionProbe.sink = probe; windowPartDrops.record = drops; glassProbe = false; }
+}
+type Replay = ZerosWall | null;
 
 /** Give every supported face its defining assembly before spending on optional trim. */
 export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): void {
+  if (!contexts.some(flaggedWall)) { dressBuilding(contexts, sink, null); return; }
+  const plan = zerosPlan(contexts, sink, false);
+  dressBuilding(contexts, sink, plan);
+}
+function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, replay: Replay[] | null): DressingState[] {
   const original = sink.budget, baseline = Math.min(original, EXTRA_BUDGET.building);
   // A spec stoop's wall (K-stoep #360) dresses right after the defining walls, before the budget is spent elsewhere.
-  const ordered = contexts.map((c, i) => ({ c, i, state: { used: [], groups: new Set<string>(), spent: 0 } as DressingState }))
+  const ordered = contexts.map((c, i) => ({ c, i, replay: replay?.[i] ?? null, state: { used: [], groups: new Set<string>(), spent: 0 } as DressingState }))
     .sort((a, b) => Number(definingWall(b.c)) - Number(definingWall(a.c)) || Number(!!b.c.stoop) - Number(!!a.c.stoop) || a.i - b.i);
   const definingCount = ordered.filter(({ c }) => definingWall(c)).length;
   // Small explicit caller budgets still mean small budgets. Extra capacity is for supported
   // multi-face buildings, and is never available to their optional ornaments.
   sink.budget = original >= EXTRA_BUDGET.building && definingCount > 1
     ? Math.min(DEFINING_BUILDING_CEILING, Math.max(original, definingCount * EXTRA_BUDGET.wall)) : original;
-  for (const { c, state } of ordered) if (definingWall(c)) dressWall(c, sink, state, 'defining');
+  for (const { c, state, replay } of ordered) if (definingWall(c)) dressWall(c, sink, state, 'defining', replay);
   sink.budget = Math.max(sink.tris.length, baseline);
   // House rows (lane R): a series member's street wall carries its stated heads and cornice (EXTRA_BUDGET.rowWall);
   // without a row dressing the building budget is unchanged.
@@ -450,18 +596,23 @@ export function buildingWallExtras(contexts: readonly ExtraContext[], sink: Extr
   // A HouseSpec's stated parts (route A fields, houseSpec/routeAFields.ts) dress on every wall before any wall's dice trim
   // spends the building budget: Weteringschans 171192's stated bands never reached its 6.3 m front after two short street
   // walls had spent it (lane WG step 3). Absent `statedFirst`, nothing changes.
-  for (const { c, state } of ordered) if (c.statedFirst?.length) dressWall(c, sink, state, 'stated');
-  for (const { c, state } of ordered) dressWall(c, sink, state, 'optional');
+  for (const { c, state, replay } of ordered) if (c.statedFirst?.length) dressWall(c, sink, state, 'stated', replay);
+  for (const { c, state, replay } of ordered) dressWall(c, sink, state, 'optional', replay);
   sink.budget = original;
   for (const { c, state } of ordered) extraUsage.record?.(c, state.used, state.spent);
+  return contexts.map((_, i) => ordered.find(o => o.i === i)!.state);
 }
 
 /** Every wall extra this wall gets, in registry order, within the existing standalone budget. */
 export function wallExtras(c: ExtraContext, sink: ExtraSink): string[] {
+  const replay: Replay = flaggedWall(c) ? zerosPlan([c], sink, true)[0] : null;
+  return dressSingle(c, sink, replay).used;
+}
+function dressSingle(c: ExtraContext, sink: ExtraSink, replay: Replay): DressingState {
   const state: DressingState = { used: [], groups: new Set(), spent: 0 };
-  dressWall(c, sink, state, 'all');
+  dressWall(c, sink, state, 'all', replay);
   extraUsage.record?.(c, state.used, state.spent);
-  return state.used;
+  return state;
 }
 
 /**
@@ -486,32 +637,61 @@ export const DESIGN_MEMBER_COMPONENTS: ReadonlySet<string> = new Set(['kroonlijs
   'door-surround', 'brick-door-arch', 'door-pediment', 'window-sills', 'white-lintels', 'stucco-hoods', 'white-window-frames', 'eared-surrounds', 'floor-cornices',
   'string-courses', 'stone-plinth-band', 'rusticated-plinth', 'plinth', 'stoop', 'double-stoop']);
 
-function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'optional'): void {
+/**
+ * `replay` (the window flags on): the parts the flags at 0 drew on this wall (zerosPlan) and the wall as they see it.
+ * Every part but window trim draws iff it drew there, with the room it had there (a part the zeros budget cut short, or
+ * that sized itself to the room, comes out alike), placed on the drawn openings and dropped if it then cuts their glass
+ * where it did not with the flags at 0;
+ * window trim rolls as ever on the wall's own openings, within the triangles the zeros trim drew on the wall, so the
+ * flags neither crowd a part out nor add triangles.
+ */
+function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'optional', replay: Replay = null): void {
   const { used, groups } = state, beforeWall = sink.tris.length;
+  // Contact shade (`?contactShade=1`, wallShadeGrid.ts): the parts drawn below register on this wall's base.
+  if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
   const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
-  if(phase!=='optional'&&phase!=='stated'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))){
-    const before=sink.tris.length;
-    continuousShopCanopy(c,sink);
-    if(sink.tris.length>before){used.push('continuous-shop-canopy');groups.add('door-frame');}
+  if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
+  const kept = (id: string) => !replay || replay.used.has(id);
+  // One part drawn outside the loop: in a replay with the room it had with the flags at 0, placed on the drawn openings
+  // and dropped if it then cuts their glass (glassKept); that room recorded.
+  const part = (id: string, draw: () => void): boolean => {
+    const before = sink.tris.length, boxesBefore = sink.boxes, contactBefore = sink.contactMark(), room = sink.room();
+    if (replay) sink.budget = before + (replay.rooms[id] ?? 0);
+    draw();
+    if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
+    if (sink.tris.length > before && !glassKept(id, before)) { sink.rollback(before, boxesBefore, contactBefore); return false; }
+    if (sink.tris.length > before) (state.rooms ??= {})[id] = room;
+    return sink.tris.length > before;
+  };
+  /** Lane C: a zeros run notes the parts that cut its glass; a replay drops a part that cuts the drawn glass where its zeros
+   *  self did not (a band left at the zeros sill line, a pilaster in a pier the wider window closed), counted as `id:glass`. */
+  const glassKept = (id: string, before: number): boolean => {
+    if (FRONT_OF_WINDOW.has(id) || !(glassProbe || replay)) return true;
+    const cut = cutsGlass(c, sink.tris.slice(before));
+    if (glassProbe) { if (cut) (state.cuts ??= new Set()).add(id); return true; }
+    if (!cut || replay!.cuts.has(id)) return true;
+    windowPartDrops.record?.(c, `${id}:glass`);
+    return false;
+  };
+  if(phase!=='optional'&&phase!=='stated'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))&&kept('continuous-shop-canopy')){
+    if(part('continuous-shop-canopy',()=>continuousShopCanopy(c,sink))){used.push('continuous-shop-canopy');groups.add('door-frame');}
   }
   if(c.groundFrontageActive){
     // The wall layer owns the cut portal, panes and frames; stock door dressing would float over it.
     sink.budget=outer;if(street)streetDressed.add(sink);state.spent+=sink.tris.length-beforeWall;return;
   }
   const raisedEntry = street && !!(c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront;
-  if (raisedEntry && phase !== 'optional' && phase !== 'stated') {
-    const before = sink.tris.length;
-    if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(c,sink);
-    else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(c, sink);
-    else raisedPilasterEntrance(c, sink);
-    if (sink.tris.length > before) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
+  if (raisedEntry && phase !== 'optional' && phase !== 'stated' && kept(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`)) {
+    const entrance = `${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`;
+    if (part(entrance, () => { if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(c,sink);
+      else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(c, sink);
+      else raisedPilasterEntrance(c, sink); })) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
   }
-  if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
-    const before = sink.tris.length; paleMasonryAccents(c, sink);
-    if (sink.tris.length > before) used.push('pale-masonry-accents');
+  if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && kept('pale-masonry-accents') && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
+    if (part('pale-masonry-accents', () => paleMasonryAccents(c, sink))) used.push('pale-masonry-accents');
   }
   // Local assemblies spend their limited relief budget on their defining trim first.
   const assembly = c.recipe?.facadeAssembly === 'stacked-open-balcony';
@@ -539,7 +719,12 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     // A register-stated component (hoist beam, stoop, cornice...) on a canal or 19th-century house is drawn even where the dice table lists another period.
     const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19') ? period : null;
     const asStyle = as ?? stated;
-    if (!asStyle || (comp.street && !street) || (comp.group && groups.has(comp.group))) continue;
+    // Lane C: with the window flags on, a part that is not window trim draws iff the flags at 0 drew it here (replay); where
+    // it goes is its own placement against the drawn openings (canal-front-row: a string course left at the zeros sill ran
+    // across the taller window's glass).
+    const forced = !!replay && !WINDOW_TRIM_COMPONENTS.has(comp.id);
+    if (!asStyle || (comp.street && !street) || (!forced && comp.group && groups.has(comp.group))) continue;
+    if (forced && (!replay!.used.has(comp.id) || used.includes(comp.id))) continue;
     // Feedback 44bcbb1e: no diced flag on a house (shopProps/flags.ts noHouseFlagDiceOn); a register-stated one still draws.
     if (comp.id === 'house-flag' && !c.registerForce?.includes(comp.id) && noHouseFlagDiceOn()) continue;
     // House rows: a series member rolls once per component on its series (one design per series, every wall alike).
@@ -549,20 +734,39 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     let chance = (assembly && comp.id === 'glass-balconies' || historicAssembly && comp.id === 'historic-balcony-stack') ? 1 : typeof localChance === 'number' ? localChance : chanceFor(comp.p, asStyle);
     if (comp.id === 'door-surround' && c.recipe?.period === 'c19' && c.recipe.trimDensity !== 'ornate') chance *= .85;
     if (comp.id === 'wall-anchors' && c.recipe && c.recipe.trimDensity !== 'ornate') chance *= .15;
+    // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's white heads follow its window design, not their own dice:
+    // a white lintel over a stone-flat head, a keystone in a keystoned brick arch, no hood over any design.
+    const c19Head = c.openings?.c19Head;
+    if (c19Head && (comp.id === 'stucco-hoods' || comp.id === 'white-lintels')) chance = comp.id === 'white-lintels' && (c19Head.head === 'stone-flat' || c19Head.keystone) ? 1 : 0;
     if (c.registerForce?.includes(comp.id)) chance = 1;
-    if (roll >= chance) continue;
-    const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id);
+    if (!forced && roll >= chance) continue;
+    const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id), contactBefore = sink.contactMark();
     if (atomic) sink.begin();
-    comp.build(c, sink, hash01(`${seed}:${comp.id}:v`));
+    if (sink.contact) sink.contact.crown = comp.group === 'crown';
+    const trim = !!replay && !forced;
+    const r = hash01(`${seed}:${comp.id}:v`);
+    // A part that hangs on a window takes the drawn window's size (windowPartPlan), or is dropped when it no longer fits.
+    const onWindow = forced && WINDOW_PARTS.has(comp.id) && flaggedWall(c);
+    const plan = onWindow ? windowPartPlan(comp.id, c, r)! : null;
+    if (plan && (!plan.fits || !plan.parts.length)) { if (atomic) sink.commit(); if (sink.contact) sink.contact.crown = false; windowPartDrops.record?.(c, plan.fits ? `${comp.id}:no-window` : comp.id); continue; }
+    if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
+    else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
+    const room = sink.room();
+    comp.build(onWindow ? { ...c, windowFit: true } : c, sink, r);
+    if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
+    if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;
     // A crown that comes down over a shop's board is left out (shopCornice.ts, feedback 78e22104: the white fascia of a
     // 3.12 m souvenir kiosk hid the top half of SOUVENIRS). `?shopCornice=0` keeps it.
     if (comp.group === 'crown' && c.shopfront && sink.tris.length > before && shopCorniceRuleOn()
       && crownOverShopBoard(sink.tris.slice(before).map(t => Math.min(t.p[0][2], t.p[1][2], t.p[2][2])), c.base, c.layout.groundM)) {
-      sink.tris.length = before; sink.boxes = boxesBefore;
+      sink.rollback(before, boxesBefore, contactBefore);
       continue;
     }
-    if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); }
+    if (sink.tris.length > before && !glassKept(comp.id, before)) { sink.rollback(before, boxesBefore, contactBefore); continue; }
+    if (WINDOW_TRIM_COMPONENTS.has(comp.id)) state.trim = (state.trim ?? 0) + sink.tris.length - before;
+    else if (sink.tris.length > before) (state.rooms ??= {})[comp.id] = room;
+    if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); extraUsage.built?.(comp.id, comp.group, sink.tris.slice(before)); }
   }
   sink.budget = outer;
   if (street) streetDressed.add(sink);
