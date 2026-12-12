@@ -1,5 +1,4 @@
 import compression from 'compression';
-import {districtNotesRouter} from './scripts/review/district-notes.js';
 import { panoAnchorRouter } from './scripts/review/pano-anchor-router.js';
 import { isLoopback, sampleMachineLoad } from './scripts/perf/machineLoad.ts';
 import express from 'express';
@@ -92,7 +91,6 @@ async function startServer() {
   app.use(compression());
   app.use(express.json());
 
-  app.use('/api/district-evaluation/notes',districtNotesRouter());
   app.use('/api/pano-anchor',panoAnchorRouter());
 
   // Machine load for the hitch recorder's dumps and the ride gate (loopback callers only; names local processes).
