@@ -87,7 +87,7 @@ import { signatureQuads, signatureWall } from './shopSignature.js';
 import earcut from 'earcut';
 import { THIN_CLASS, thinCm } from './look/thinFade.js';
 import { wallToneJitter } from './look/wallFamilies.js';
-import { groupScaleFactor, runLayoutScale } from './look/runDesign.js';
+import { groupScaleFactor, houseScaleFactor, runLayoutScale } from './look/runDesign.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
 import { CONTACT_SHADE, DOOR_RECESS, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallOpeningsDoors, wallShadeGrid, type ContactUnder, type PieceRect, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
@@ -218,6 +218,9 @@ export type MeshBuilding = {
   /** `?runDesign=groups` (look/runDesign.ts designGroupOf): the seeded design group inside the run; its factor on the run's
    *  storey and ground scale and its crown extras. Unset in `?runDesign=1` (the run is the group) and for a group of one. */
   runGroup?: string;
+  /** `?runDesign=houses` (look/runDesign.ts runHouseSeedOf): the run seed this house takes its storey and ground scale from,
+   *  times its own factor; crown, roof and everything else stay its own. */
+  runHouse?: string;
   /** A buurt profile's storey-pitch scale (buurtProfiles/profiles.ts `storeyScaleOf`), applied on top of the per-building jitter; absent = 1. */
   storeyScale?: number;
   /** A plain band this tall between the top window row and the wall top (large tier). */
@@ -1172,7 +1175,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // floor lines meet its neighbours'; its bay width stays its own. A kit's stated scale wins; a recipe run keeps ownScale.
     // `?runDesign=groups`: a design group multiplies the run's scales by its own small factor (look/runDesign.ts).
     const runScale = b.runDesign && !b.layoutScale ? runLayoutScale(b.runDesign, b.storeyScale ?? 1) : null, gf = runScale && b.runGroup ? groupScaleFactor(b.runGroup) : null;
-    const scale = runScale ? { ...ownScale, ...(gf ? { storey: runScale.storey * gf.storey, ground: runScale.ground * gf.ground } : runScale) } : ownScale;
+    const houseRun = !runScale && b.runHouse && !b.layoutScale ? runLayoutScale(b.runHouse, b.storeyScale ?? 1) : null, hf = houseRun ? houseScaleFactor(b.id) : null;
+    const scale = runScale ? { ...ownScale, ...(gf ? { storey: runScale.storey * gf.storey, ground: runScale.ground * gf.ground } : runScale) }
+      : houseRun && hf ? { ...ownScale, storey: houseRun.storey * hf.storey, ground: houseRun.ground * hf.ground } : ownScale;
     const jitter = wallToneJitter(hash01(`${sid}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null);
     let walls = 0;
     const extraSink = mode === 'extras' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;

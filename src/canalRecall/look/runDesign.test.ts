@@ -20,6 +20,7 @@ test('flag: default off; query, global and env turn it on', () => {
   assert.equal(runDesignModeOf('?runDesign=1', 'groups'), 'run');
   assert.equal(runDesignModeOf(null, 'groups'), 'groups');
   assert.equal(runDesignModeOf(null, null), 'off');
+  assert.equal(runDesignModeOf('?runDesign=houses', null), 'houses');
 });
 
 test('seed: off none; on the run; a described house or a house in no run none', () => {
@@ -45,7 +46,7 @@ const row = (run: string | null, extra: Record<string, unknown> = {}) => [14, 14
   geometry: { type: 'Polygon', coordinates: [[ll(i * 6, 0), ll(i * 6 + 6, 0), ll(i * 6 + 6, 11), ll(i * 6, 11), ll(i * 6, 0)]] } }));
 const streets = new Float32Array([-20, -4, 50, -4]);
 /** Per house: its street run's grid and its street walls' crown parts; and the chunks' arrays. */
-function draw(features: ReturnType<typeof row>, on: boolean | 'groups', street = streets) {
+function draw(features: ReturnType<typeof row>, on: boolean | 'groups' | 'houses', street = streets) {
   resetRunDesignFlag(on);
   const grids = new Map<string, LayoutProbeRun>(), crowns = new Map<string, string>(), arrays: unknown[] = [];
   try {
@@ -138,4 +139,21 @@ test('groups: a group of one draws as the flag off; one cell draws one design, t
   // The run keeps one roof kind (wall tops stay aligned).
   resetRunDesignFlag('groups');
   try { assert.equal(new Set(f.filter((_, i) => keys[i]).map(x => roofPlanForFeature(x as never)?.kind ?? 'flat')).size, 1, 'one roof kind'); } finally { resetRunDesignFlag(); }
+});
+
+// Pass 4 (`?runDesign=houses`): each member its own design, crown and roof; only its storey and ground scale come from
+// the run, times a small factor of its own.
+test('houses: a house in no run is unchanged; a run member keeps crown and roof, its ground within the house factor', () => {
+  assert.deepEqual(draw(row(null), 'houses').arrays, draw(row(null), false).arrays, 'no run: byte-identical to the flag off');
+  const off = draw(row('fixture-run'), false), on = draw(row('fixture-run'), 'houses');
+  assert.notDeepEqual(on.arrays, off.arrays, 'the fixture bites');
+  assert.deepEqual([...on.crowns.entries()].sort(), [...off.crowns.entries()].sort(), 'crowns are the flag-off crowns');
+  const g = [...on.grids.values()].map(r => r.groundM), lim = (1 + GROUP_GROUND_SPREAD) / (1 - GROUP_GROUND_SPREAD) + 1e-9;
+  assert.equal(g.length, 4);
+  assert.ok(Math.max(...g) / Math.min(...g) <= lim, `ground heights within the house factor (${g})`);
+  assert.ok(new Set(g.map(x => x.toFixed(6))).size > 1, 'each house its own factor');
+  resetRunDesignFlag('houses');
+  let housesRoofs; try { housesRoofs = row('fixture-run').map(f => roofPlanForFeature(f as never)); } finally { resetRunDesignFlag(); }
+  resetRunDesignFlag(false);
+  try { assert.deepEqual(housesRoofs, row('fixture-run').map(f => roofPlanForFeature(f as never)), 'roofs are the flag-off roofs'); } finally { resetRunDesignFlag(); }
 });
