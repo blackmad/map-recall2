@@ -946,10 +946,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=7a795a8153a39ce1",
-     "sha256": "7a795a8153a39ce19f1d4aa0e43937e7941a7dc75a6ad635d67c92ba8df945a9",
-     "bytes": 422636,
-     "triangles": 17608,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=3581c6422c9fbf46",
+     "sha256": "3581c6422c9fbf464320d498bee339e5370408990a81498391b1475711d88026",
+     "bytes": 415516,
+     "triangles": 17230,
      "asOf": "2026-11-14"
     },
     "lod2": {

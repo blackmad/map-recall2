@@ -884,10 +884,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-oza-41-57.kr.glb?asset=01a95ee2d69bfa63",
-     "sha256": "01a95ee2d69bfa63d5f80fb6084600e4eb4a8e3eb4787251e070876a678e9fbe",
-     "bytes": 423724,
-     "triangles": 17697,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-oza-41-57.kr.glb?asset=a44642ad6d282dc7",
+     "sha256": "a44642ad6d282dc7e15c18f8480e3ce895aaf6eb55353a827063f767173ed688",
+     "bytes": 423512,
+     "triangles": 17689,
      "asOf": "2026-11-14"
     },
     "lod2": {

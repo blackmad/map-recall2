@@ -357,10 +357,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=a59df41b86858e24",
-     "sha256": "a59df41b86858e2446cf7375149b91e97b6e123c40f7b9cf0acda5a2d50436d4",
-     "bytes": 134408,
-     "triangles": 4893,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=438d3872597ea688",
+     "sha256": "438d3872597ea688aaf5de7a25268def8fb40d0dc344cf68cf9673ec4a33a2a5",
+     "bytes": 134232,
+     "triangles": 4887,
      "asOf": "2026-11-14"
     },
     "lod2": {

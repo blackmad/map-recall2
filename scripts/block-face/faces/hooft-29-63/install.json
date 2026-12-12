@@ -2362,10 +2362,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-29-63.kr.glb?asset=f629addec61980d6",
-     "sha256": "f629addec61980d6a598ba85322eceabe9d3f8c91e62a93a7733c7ead67a876d",
-     "bytes": 695888,
-     "triangles": 29059,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-29-63.kr.glb?asset=1694f54622843666",
+     "sha256": "1694f54622843666496bfc55c9749300a67990bd58d8a75e52c9ac3fea67c4b5",
+     "bytes": 695652,
+     "triangles": 29047,
      "asOf": "2026-11-14"
     },
     "lod2": {
