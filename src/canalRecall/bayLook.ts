@@ -450,6 +450,18 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // what it states (look/c19Windows.ts statedPick: head first, then the lights). Off, or nothing stated: as picked.
   const style = C19_FIX && archetype === 'c19' && look === 'photo' && statedWindows && !recipe && !vocab && !contemporary && !painted && measuredStyle === null
     ? statedPick(headed, statedWindows).style : headed;
+  // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
+  // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
+  // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
+  const zStyle = (C19_FIX || MODERN_FIX) ? (() => {
+    const zPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : ownStyle();
+    const zSashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, zPick, spec.sash, spec.bays) : zPick;
+    return spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, zSashed, spec.bays) : zSashed;
+  })() : style;
+  const zerosVariant = zStyle !== style || bayPreset(archetype, style) !== BAY_STYLES[archetype][style] ? (() => {
+    const z = { archetype, ...BAY_STYLES[archetype][zStyle] } as BayVariant, now = { archetype, ...bayPreset(archetype, style) } as BayVariant;
+    return JSON.stringify(z) === JSON.stringify(now) ? null : z;
+  })() : null;
   // Without the extract: a third of buildings (or the buurt's measured share), picking among the original four shopfronts.
   const shop = (recipe?.facadeAssembly || recipe?.entranceAssembly || recipe?.openingGroup) && !shopfront ? false : shopfront ? shopfront !== 'quiet'
     : (buurt?.shopfrontShare ?? buurt?.shopShare) !== undefined ? unitDraw(id, 'shop') < (buurt!.shopfrontShare ?? buurt!.shopShare!) : (h >>> 13) % 3 === 0;
@@ -490,5 +502,6 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     ...(family && run ? { wallRun: true as const } : {}),
     // Lane C pass 3b: the pick is the corrected c19 set's own draw (c19GenericStyle), so its head dresses the extras.
     ...(c19Generic && measuredStyle === null && !painted ? { c19Generic: true as const } : {}),
+    ...(zerosVariant ? { zerosVariant } : {}),
   };
 }
