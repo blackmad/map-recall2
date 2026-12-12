@@ -352,13 +352,20 @@ export function governDetail(host: DetailGovernedHost, governor: DetailGovernor,
   excusedMs?: (intervalMs: number, now: number) => number;
   /** The declared upload bytes charged to that interval; read after `excusedMs`. */
   uploadBytes?: () => number;
+  /**
+   * The host's count of animation frames it left undrawn because nothing asked for one (FrameHost.stats.idleFrames).
+   * An interval holding such a frame is the host rendering on change, not a slow frame: it is not judged. Without this,
+   * a still rider's sparse repaints (a layer rebuilding at ~8 Hz, the settle polls) read as 125-500 ms missed frames
+   * and walked the ladder down (round 46, lane governor-r46-20261212). Absent: every interval is judged, as before.
+   */
+  idleFrames?: () => number;
   now?: () => number;
   requestFrame?: (cb: (t: number) => void) => unknown;
   onStep?: (step: DetailStep) => void;
 }): DetailGovernorInstall {
   const now = options.now ?? (() => performance.now());
   const raf = options.requestFrame ?? (typeof requestAnimationFrame === 'function' ? (cb: (t: number) => void) => requestAnimationFrame(cb) : null);
-  let stopped = false, last = 0, lastCensus = 0;
+  let stopped = false, last = 0, lastCensus = 0, lastIdle = options.idleFrames?.() ?? 0;
   const apply = (step: DetailStep | null) => {
     if (!step) return;
     if (step.kind === 'notch') options.applyNotch(step.to, step);
@@ -376,6 +383,7 @@ export function governDetail(host: DetailGovernedHost, governor: DetailGovernor,
     const t = now(), interval = last ? t - last : 0;
     last = t;
     if (!options.active()) { governor.gap(); return; }
+    if (options.idleFrames) { const idle = options.idleFrames(), wasIdle = idle !== lastIdle; lastIdle = idle; if (wasIdle) return; }
     const excused = options.excusedMs && interval > 0 ? options.excusedMs(interval, t) : 0;
     const upload = options.uploadBytes && interval > 0 ? options.uploadBytes() : 0;
     apply(governor.drawnFrame(interval, excused, upload));

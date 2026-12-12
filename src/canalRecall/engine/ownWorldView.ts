@@ -647,6 +647,8 @@ export class OwnWorldView implements WorldViewOracles {
     governDetail(this.host, governor, {
       excusedMs: excuse ? (interval, now) => excuse.measure(interval, now) : undefined,
       uploadBytes: excuse ? () => excuse.uploadBytes : undefined,
+      // Render on change: an interval the host idled through is not a slow frame (`?governorIdle=0`: judged as before).
+      idleFrames: flag('governorIdle', '__canalRecallGovernorIdle', true) ? () => (this.host as any).stats?.idleFrames ?? 0 : undefined,
       // As the render governor: riding, not a paced aerial flight.
       active: () => !!W().canalRecallGame && W().canalRecallGame.state === 4 && !this.aerialFlying() && W().document?.visibilityState !== 'hidden',
       applyNotch: n => this.setDetailNotch(n, 'governor'),

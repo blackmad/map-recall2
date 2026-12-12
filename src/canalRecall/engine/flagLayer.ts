@@ -104,7 +104,13 @@ export class FlagLayer {
   }
   setGroundBase(fn: ((p: [number, number]) => number | undefined) | null): void { this.groundBase = fn; this.refreshGroundBases(); }
   refreshGroundBases(): void { if (this.debug.ready) { this.builtAt = null; this.rebuilds.request(); } }
-  setSuspended(v: boolean): void { this.suspended = !!v; if (!v) this.rebuilds.request(); }
+  /**
+   * Only waking from a suspension rebuilds, as TerraceLayer (acd6030ede): the world view calls this every frame
+   * (cityExtras.setSuspended from the game's sync). A request on each call rebuilt the masts ~8 times a second at a
+   * standing pose, each rebuild asking for a repaint; the detail governor read those 125 ms intervals as missed frames
+   * and stepped the pixel ratio and shadows down in every still capture (round 46, lane governor-r46-20261212).
+   */
+  setSuspended(v: boolean): void { const was = this.suspended; this.suspended = !!v; if (was && !v) this.rebuilds.request(); }
   remove(): void { this.unregister?.(); this.unregister = null; this.rebuilds.cancel(); this.clear(); for (const g of this.geometries.values()) g.dispose(); this.geometries.clear(); for (const m of this.materials.values()) m.dispose(); this.materials.clear(); }
   private clear(): void { for (const m of this.meshes) { this.scene.remove(m); m.dispose?.(); if (m.geometry.userData.own) m.geometry.dispose(); } this.meshes = []; this.culls = []; }
   private geometry(key: 'mast' | FlagDesign): any {
