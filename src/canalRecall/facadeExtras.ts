@@ -418,6 +418,22 @@ const RECIPE_TRIM_KEYS: Record<string, keyof NonNullable<NonNullable<ExtraContex
     'floor-cornices': 'courses', 'string-courses': 'courses', 'corner-pilasters': 'quoins', 'pale-masonry-accents': 'quoins',
   };
 const DEFINING_TRIM = new Set(['white-window-frames', 'white-lintels', 'string-courses']);
+/**
+ * The plain period defaults a described house keeps without a statement: the row-front set (houseLine/rowFront.ts
+ * ROW_FRONT_EXTRAS) less the wall anchors, which are a per-house dice part (note 742e70e9's "+" anchors).
+ */
+export const DESCRIBED_PLAIN_EXTRAS: ReadonlySet<string> = new Set(['window-sills', 'white-window-frames', 'door-surround', 'plinth', 'downpipe']);
+/** What a described house's description or type states: a register or spec forced part, its spec stoop, its window
+ *  design's white head, a part its type's trim gives a share (RECIPE_TRIM_KEYS), else a plain default. */
+export function describedStates(c: Pick<ExtraContext, 'registerForce' | 'statedFirst' | 'stoop' | 'recipe' | 'openings'>, id: string): boolean {
+  if (DESCRIBED_PLAIN_EXTRAS.has(id) || c.registerForce?.includes(id) || c.statedFirst?.includes(id)) return true;
+  if (id === 'stoop' && c.stoop) return true;
+  // The window design's own white head (Lane C, `c19Head`): a white lintel over a stone-flat head or a keystoned arch.
+  const head = c.openings?.c19Head;
+  if (id === 'white-lintels' && head && (head.head === 'stone-flat' || head.keystone)) return true;
+  const key = RECIPE_TRIM_KEYS[id], share = key ? c.recipe?.trim?.[key] : undefined;
+  return typeof share === 'number' && share > 0;
+}
 const PROFILE_COMPONENTS = [...WALL_COMPONENTS.filter(comp => comp.id === 'door-surround'), ...WALL_COMPONENTS.filter(comp => DEFINING_TRIM.has(comp.id)), ...WALL_COMPONENTS.filter(comp => comp.id !== 'door-surround' && !DEFINING_TRIM.has(comp.id))];
 // Supported entrance recipes do not imply unrelated bay-window boxes, vases or furniture.
 const RAISED_ENTRY_COMPONENTS = new Set(['window-sills', 'white-window-frames', 'white-lintels', 'stucco-hoods',
@@ -716,6 +732,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.recipe?.detailPolicy === 'architectural' && !definingComponent && !DEFINING_TRIM.has(comp.id) && !['door-surround','hoist-beam','wall-anchors'].includes(comp.id)) continue;
     if (definingComponent && c.assemblyOwner === false) continue;
     if (c.onlyExtras && !c.onlyExtras.includes(comp.id)) continue;
+    // Rows rule (docs/house-line.md §16, "unstated never means dice"): a described house draws only the parts its
+    // description or type states, and the plain period defaults (note d0092e2e: a dice corner sculpture on a 1917 spec).
+    if (c.described && !definingComponent && !describedStates(c, comp.id)) continue;
     // The post-1965 kit owns its walls' balconies: the dice slabs and glass stacks give way to the read (or none).
     if (c.postwarKit && (comp.group === 'balcony' || comp.id === 'gallery-walkway') && !POSTWAR_COMPONENT_IDS.has(comp.id)) continue;
     if (phase === 'defining' && !definingComponent || phase === 'optional' && definingComponent) continue;

@@ -24,3 +24,21 @@ test('stated parts reach every wall before the dice trim spends the building bud
   assert.ok(after.tris <= EXTRA_BUDGET.building, 'within the unchanged building budget');
   for (const [, u] of after.used) assert.equal(new Set(u).size, u.length, 'never drawn twice');
 });
+
+// Rows rule, note d0092e2e (Rokin, pand 0363100012175309, a 1917 school-style HouseSpec): the dice drew a SANDSTONE corner
+// sculpture, a brick door arch, a bay window and Juliet balconies on a described house. Described: only stated parts
+// (register, spec fields, spec stoop, the type's trim shares) and the plain defaults (DESCRIBED_PLAIN_EXTRAS) draw.
+test('a described house draws no dice part, only what is stated and the plain defaults', async () => {
+  const { DESCRIBED_PLAIN_EXTRAS, describedStates } = await import('./facadeExtras.js');
+  const school = (key: string, i: number, over: Partial<ExtraContext> = {}) => wall(key, 24.2, { id: `NL.IMBAG.Pand.03631000121753${i}`, style: 'school', period: 'school', ...over });
+  const ids = Array.from({ length: 40 }, (_, i) => i + 10);
+  const dice = ids.map(i => run([school('front', i)]).used.get('front')!);
+  const described = ids.map(i => run([school('front', i, { described: true })]).used.get('front')!);
+  assert.ok(dice.some(u => u.some(id => !DESCRIBED_PLAIN_EXTRAS.has(id))), 'the fixture rolls dice parts undescribed');
+  for (const u of described) for (const id of u) assert.ok(DESCRIBED_PLAIN_EXTRAS.has(id), `described drew dice ${id}`);
+  const forced = run([school('front', 12, { described: true, registerForce: ['corner-sculpture', 'brick-bands'] })]).used.get('front')!;
+  assert.ok(forced.includes('brick-bands'), 'a register-stated part still draws');
+  assert.ok(!describedStates({}, 'wall-anchors') && !describedStates({}, 'corner-sculpture'));
+  assert.ok(describedStates({ recipe: { trim: { cornice: 0.4 } } as never }, 'kroonlijst'), "the type's trim share states the part");
+  assert.ok(!describedStates({ recipe: { trim: { cornice: 0 } } as never }, 'kroonlijst'));
+});
