@@ -47,6 +47,8 @@ test('pool: worker URL next to any bundle, with the building A/B flags', () => {
   assert.equal(withWorkerFlags('w.js', '?world=live&shopCornice=0'), 'w.js?shopCornice=0');
   // The barber mirror's frame bars (shopProps/flags.ts, feedback 91f17bb1/586ae05c) are built in the worker too.
   assert.equal(withWorkerFlags('w.js', '?barberMirror=0'), 'w.js?barberMirror=0');
+  // Lane facade-fits-20261212: the shop pilaster stop (shopVerticals.ts) and the shutters' door clearance (wallDressFit.ts).
+  assert.equal(withWorkerFlags('w.js', '?world=live&shopPilaster=0&shutterDoorClear=0'), 'w.js?shopPilaster=0&shutterDoorClear=0');
 });
 
 test('pool: the page shares one; none without Worker', () => {

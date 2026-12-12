@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ExtraSink, EXTRA_BUDGET, wallExtras, type ExtraContext} from '../facadeExtras.ts';
 import {doorSpan, windowSpans} from '../facadeOrnaments.ts';
-import {anchorXs, dressFitEnabled} from '../wallDressFit.ts';
+import {anchorXs, DOOR_CLEAR_M, dressFitEnabled, shutterDoorClearEnabled} from '../wallDressFit.ts';
 
 const PAND = 'NL.IMBAG.Pand.0363100012181525';
 const wall = (over: Partial<ExtraContext> = {}): ExtraContext => ({
@@ -89,4 +89,47 @@ test('4b4080d5: no shutter leaf in any door, for walls with one, two or three do
     }
     assert.ok(drawn > 0, 'the sweep drew shutters');
   } finally { delete g.__canalRecallDressFit; }
+});
+
+// Feedback triage 2026-12-12b cluster F (lane facade-fits-20261212): notes a32f9c65 (Amstelstraat, "door too close to
+// shutters": a green leaf against the door's surround) and edbf13d9 (Rokin, "shutters overlapping door": a dark leaf
+// touching every door frame). free() kept a leaf off the door leaf only; the door's surround (painted frame 14 cm,
+// 'door-surround' jambs 0.2 m, 'portiek' piers 0.27 m) is wider. With shutterDoorClear on (default) a leaf keeps
+// DOOR_CLEAR_M from every door; a window whose pair cannot is left bare. Off draws as before, byte for byte.
+test('a32f9c65 / edbf13d9: shutter leaves keep the door surround\'s clearance; off draws as before', () => {
+  const gc = globalThis as {__canalRecallShutterDoorClear?: boolean};
+  const near = (c: ExtraContext) => {
+    const tris = draw(c, 'shutters-3d'), doors = c.layout.doorBays.map(b => doorSpan({...c, layout: {...c.layout, doorBays: [b]}})!);
+    return tris.filter(t => { const a = Math.min(...xs(t)), b = Math.max(...xs(t)); return doors.some(d => b > d.x - d.hw - DOOR_CLEAR_M + 1e-6 && a < d.x + d.hw + DOOR_CLEAR_M - 1e-6); }).length;
+  };
+  const key = (c: ExtraContext) => JSON.stringify(draw(c, 'shutters-3d').map(t => [t.p, t.hex]));
+  assert.equal(shutterDoorClearEnabled(null, null), true);
+  assert.equal(shutterDoorClearEnabled('?shutterDoorClear=0', null), false);
+  assert.equal(shutterDoorClearEnabled(null, '0'), false);
+  assert.ok(DOOR_CLEAR_M >= 0.27 + 0.05, 'the widest dice surround (portiek, 0.27 m) and a margin');
+  // The photo look's canal cells (bayTextures.ts, as pand 0363100012571495 on Amstelstraat draws them): the door at 0.23 of
+  // the bay, 0.19 wide; the window beside it at 0.66, 0.33 wide. On a wide bay the window's left leaf comes to the door.
+  const openings = {upper: {axes: [0.25, 0.75], width: 0.275, sill: 0.187, head: 0.807, arch: false}, ground: {axes: [0.25, 0.75], width: 0.275, sill: 0.313, head: 0.834, arch: false},
+    doorWindow: {axes: [0.66], width: 0.327, sill: 0.253, head: 0.741}, door: {axis: 0.234, width: 0.188, bottom: 0.071, top: 0.7, fanlight: false}};
+  let offNear = 0, onNear = 0, onDrawn = 0, offDrawn = 0, walls = 0;
+  try {
+    g.__canalRecallDressFit = true;
+    for (const bays of [1, 2, 3, 4, 6]) for (const bw of [2.0, 2.4, 2.8, 3.4, 4.4, 5.6, 6.2, 7.7]) for (const mirror of [false, true]) for (const photo of [false, true]) {
+      const sets = [[0], [bays - 1], ...(bays >= 3 ? [[1], [0, 2]] : [])];
+      for (const doorBays of sets) {
+        const c = wall({wallKey: `clear-${bays}-${bw}-${doorBays.join('')}-${mirror}-${photo}`, f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: bays * bw},
+          layout: {bays, bayWidthM: bw, groundM: 3.4, storeys: 2, storeyM: 3.0, doorBays, ...(mirror ? {doorMirror: true as const} : {})}, ...(photo ? {openings} : {})});
+        walls++;
+        gc.__canalRecallShutterDoorClear = false; offNear += near(c); offDrawn += draw(c, 'shutters-3d').length;
+        const off = key(c);
+        gc.__canalRecallShutterDoorClear = true; onNear += near(c); onDrawn += draw(c, 'shutters-3d').length;
+        // A wall with no leaf near a door draws exactly as before.
+        gc.__canalRecallShutterDoorClear = false;
+        if (near(c) === 0) { gc.__canalRecallShutterDoorClear = true; assert.equal(key(c), off, `${c.wallKey}: unchanged where no leaf was near a door`); }
+      }
+    }
+  } finally { delete g.__canalRecallDressFit; delete gc.__canalRecallShutterDoorClear; }
+  assert.ok(offNear > 0, `off: leaves stood within ${DOOR_CLEAR_M} m of a door (the notes' fault), ${offNear} triangles on ${walls} walls`);
+  assert.equal(onNear, 0, 'on: no leaf within the clearance');
+  assert.ok(onDrawn > 0 && onDrawn < offDrawn, `on: shutters still draw where they fit (${onDrawn} of ${offDrawn} triangles)`);
 });

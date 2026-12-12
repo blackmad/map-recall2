@@ -36,6 +36,30 @@ export function anchorXs(c: ExtraContext): number[] {
   return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x): x is number => x !== null);
 }
 
+/**
+ * Shutters clear of the door's surround (lane facade-fits-20261212, feedback triage 2026-12-12b cluster F; notes a32f9c65
+ * Amstelstraat "door too close to shutters", edbf13d9 Rokin "shutters overlapping door"). `free()` kept a leaf off the
+ * door leaf only, so a shutter beside the door bay's window stood against the door's jamb: the painted door frame
+ * (bayTextures.ts doorAt, 14 cm), the dice 'door-surround' jambs (0.2 m) or the 'portiek' piers (0.05 + 0.22 m). With
+ * `shutterDoorClear` on, a leaf keeps DOOR_CLEAR_M from each door's leaf (the widest surround, 0.27 m, plus 8 cm of
+ * wall); a window whose pair cannot keep it gets no shutters. `?shutterDoorClear=0` (SHUTTER_DOOR_CLEAR=0,
+ * `__canalRecallShutterDoorClear = false`) draws them as before, byte for byte.
+ */
+export const DOOR_SURROUND_M = 0.27, DOOR_CLEAR_MARGIN_M = 0.08;
+export const DOOR_CLEAR_M = DOOR_SURROUND_M + DOOR_CLEAR_MARGIN_M;
+export const SHUTTER_DOOR_CLEAR_DEFAULT = true;
+export function shutterDoorClearEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]shutterDoorClear=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? SHUTTER_DOOR_CLEAR_DEFAULT : v === '1';
+}
+let clearCached: boolean | undefined;
+export function shutterDoorClearOn(): boolean {
+  const g = globalThis as { __canalRecallShutterDoorClear?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShutterDoorClear === 'boolean') return g.__canalRecallShutterDoorClear;
+  return (clearCached ??= shutterDoorClearEnabled(g.location?.search ?? null, g.process?.env?.SHUTTER_DOOR_CLEAR ?? null));
+}
+
 export const SHUTTER = {
   /** Gap between the window's edge and its shutter, and the shutter's widest leaf (m). */
   gapM: 0.03, maxM: 0.6, minM: 0.25,
@@ -52,7 +76,9 @@ export function groundShutters(c: ExtraContext, s: ExtraSink, hex: string): bool
   // the window next to a second door stood in that door (feedback 4b4080d5 "why is there a shutter in the door?").
   const doors = doorSpans(c);
   const spans = windowSpans(c, -1).filter(w => !doors.some(d => Math.abs(w.x - d.x) <= 1e-6 && Math.abs(w.hw - d.hw) <= 1e-6));
-  const blockers = [...spans, ...doors];
+  // shutterDoorClear: a door blocks its leaf plus the surround's clearance (DOOR_CLEAR_M) each side.
+  const clear = shutterDoorClearOn() ? DOOR_CLEAR_M : 0;
+  const blockers = [...spans, ...doors.map(d => (clear ? { ...d, hw: d.hw + clear } : d))];
   const free = (a: number, b: number, own: { x: number }) => a >= 0 && b <= c.f.len && blockers.every(o => o === own || b <= o.x - o.hw || a >= o.x + o.hw);
   let drawn = 0;
   for (const w of spans) {
