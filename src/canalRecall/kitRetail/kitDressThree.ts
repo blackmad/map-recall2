@@ -5,17 +5,17 @@
  * the dressed glass and gives the chunk's other slot meshes a neutral `accent`, so the glass still merges with its
  * siblings (landmarkBatch.ts mergeSiblingsByMaterial groups by attribute layout): no extra draw.
  */
-import { liveShopOf, type ShopTemplateTable } from './kitRetail.ts';
+import { kitShopOf, type KitShopTable } from './kitShop.ts';
 import { planKitRooms, shopFacings, writeKitRooms, type KitShop, type PandRange, type ShopFacing } from './kitDress.ts';
-import { SHOP_ROOM_LAYERS } from '../look/shopRoomAtlas.ts';
+import { shopRoomLayers } from '../look/shopRoomAtlas.ts';
 
-let table: ShopTemplateTable | null = null;
-let tableReady: Promise<ShopTemplateTable | null> | null = null;
+let table: KitShopTable | null = null;
+let tableReady: Promise<KitShopTable | null> | null = null;
 /** The live retail table (shop-templates.json), fetched once. */
-export function kitDressTable(url: string): Promise<ShopTemplateTable | null> {
+export function kitDressTable(url: string): Promise<KitShopTable | null> {
   return (tableReady ??= fetch(url).then(r => (r.ok ? r.json() : null)).then(t => (table = t)).catch(() => null));
 }
-export function installKitDressTable(t: ShopTemplateTable | null): void { table = t; }
+export function installKitDressTable(t: KitShopTable | null): void { table = t; }
 
 /**
  * A mesh's positions in the scene root's frame, metres, as a flat xyz array: a meshopt GLB carries interleaved, quantised
@@ -65,8 +65,8 @@ export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkP
   const shopOf = (p: number): KitShop | null => {
     if (!shops.has(p)) {
       const id = chunkPands[p]?.buildingId;
-      const live = id && scan.shopPands.has(p) ? liveShopOf(table!, id) : null;
-      shops.set(p, live ? { template: live.template } : null);
+      // The street front's own resolution (kitShop.ts): successor, trade, refinement and goods, so a restaurant's room has tables.
+      shops.set(p, id && scan.shopPands.has(p) ? kitShopOf(table!, id) : null);
     }
     return shops.get(p)!;
   };
@@ -97,6 +97,6 @@ export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkP
     const g = o.isMesh ? o.geometry : null;
     if (g?.getAttribute('layer') && !g.getAttribute('accent')) g.setAttribute('accent', new THREE.BufferAttribute(new Uint8Array(g.getAttribute('position').count * 4).fill(255), 4, true));
   });
-  if (uniforms?.shopRoomRange) uniforms.shopRoomRange.value = [roomBase, roomBase + SHOP_ROOM_LAYERS];
+  if (uniforms?.shopRoomRange) uniforms.shopRoomRange.value = [roomBase, roomBase + shopRoomLayers()];
   return report;
 }
