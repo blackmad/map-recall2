@@ -15,6 +15,19 @@
 - **Left broken, as it already was.** The Da Costa neighbourhood server (`scripts/da-costa-block/serve-neighbourhood.mjs`) still calls the removed `publish-demo.ts` and serves the removed panorama audit; the study it served was retired on 2026-10-01 (TODO).
 - **Gate.** 1,117 passed, 0 failed in 3.1 minutes on main `f326b581c1` plus this change; `test:check-canal` 70/70; lint green; `server.ts` loads; no npm script names a removed file.
 
+## Round 54 (2026-12-12): return wall colour
+
+- **Return wall colour (depth session, 53fdc519de).** The "returns draw 40-50 luma too light" finding was the reader,
+  not the draw path: it sampled the sunlit upper wall, which panoramas show lighter. Measured fronts were right
+  (Evertsen 97 draws 77.1 vs photo 77.2). The reader now takes an eye-level (1-8 m) median and anchors to the pand's
+  measured front in the same photo. 4 grounded walls draw (Hudsonhof 085815 73.5 vs 70.6, evertsen 093459, hooft
+  254583, wou 164235); 16 unanchored brick reads stay in the intents with `notDrawn` and print on the edge report,
+  because a measured wall with no white point takes `FALLBACK_WALL_GAIN` 1.106 (Marnix 169033 would draw 19 too light).
+  Whether to keep, drop or anchor-only that gain is with David. `RETURN_WALL_COLOUR=0` is byte-identical.
+- **Zaanhof 1-20 front (luma 202 vs 85)** is a different cause: unmeasured, type palette `zaanhof-1919-white-gable`
+  brick authored "a step above", through the cityTint lift and full south sun. A palette-tone lane surveys every
+  unmeasured palette against panoramas.
+
 ## Round 53 (2026-12-12): face fronts repaired, kit-retail variants gated, CI look stall
 
 - **Face fronts (depth session, 483443d680).** 45 of 54 faces pass the audit with no FORCE (was 33). Causes fixed with

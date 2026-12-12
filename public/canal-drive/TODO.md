@@ -17,10 +17,10 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
-- **Returns and fronts, next gaps (depth session).** Measured colours draw 40-50 luma too light (returns, and
-  zaanhof-1-20's front at 109397: 202 vs 85): one cause in the shared path, or assignment. 9 FORCE faces (dormers
-  through the roof behind; HISTORY round 53). Blank-wall features (anchors, vents, blind panels, oculi, bands). A
-  screen-wide 1 px line at eye height at the Evertsen 97 pose (predates r53; crosses brick and piers, not glass).
+- **Returns and fronts, next gaps.** 16 held return colour reads wait on David's fallback-gain call (HISTORY round
+  54). Unmeasured type palettes draw too light (zaanhof-1-20 front 202 vs 85): palette-tone lane running. 9 FORCE
+  faces (dormers through the roof behind; HISTORY round 53). Blank-wall features (anchors, vents, blind panels,
+  oculi, bands). A screen-wide 1 px line at eye height at the Evertsen 97 pose (predates r53; not glass).
 - **Grey bases (stoops done in round 51).** 14 builders on the grey-band list are untouched: herengracht-491-505,
   prinsengracht-791-807, westermarkt-1-17, nieuwe-spiegelstraat-2-18, bloemgracht-20-36, bloemgracht-63-87,
   kloveniersburgwal-117-143, kloveniersburgwal-29-39, kromme-waal-9-38, oudezijds-voorburgwal-92-160, geldersekade-3-55,

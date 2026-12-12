@@ -3,6 +3,29 @@
   "notes": [
         {
             "date": "2026-12-12",
+            "title": "Side walls take their real colour where a photo shows it",
+            "text": "Corner side walls used to take the colour of their row, so the Hudsonhof side wall drew olive-brown where the street shows dark red-brown brick. Side walls now take the colour measured from the street panorama at eye height, wherever the same photo also shows the building's measured front or a white frame to calibrate against. Four side walls change this round; 16 more were read but are held until that calibration question is settled.",
+            "where": [
+                4.874,
+                52.3795
+            ],
+            "images": [
+                {
+                    "src": "whats-new/2026-12-12-round54/hudsonhof-wall-colour.webp",
+                    "alt": "The Hudsonhof corner side wall before, after and in a street panorama: the upper brick turns from olive-brown to the dark red-brown of the photo",
+                    "guard": {
+                        "panels": 3,
+                        "gutter": 6,
+                        "pair": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "date": "2026-12-12",
             "title": "Side-street shop fronts stand out from the wall",
             "text": "Where a corner shop turns into a side street, its front used to be three flat sheets a few centimetres off the brick, close enough to flicker against it at a distance. It is now a shop front 16 cm deep, with its windows set into frames, and it is no longer drawn on walls that are really shared with the next building. 37 of 47 corner blocks pass the model audit with it; the other 10 fail only where their whole building already did."
         },
