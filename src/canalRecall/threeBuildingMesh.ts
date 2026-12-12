@@ -88,6 +88,7 @@ import earcut from 'earcut';
 import { THIN_CLASS, thinCm } from './look/thinFade.js';
 import { wallToneJitter } from './look/wallFamilies.js';
 import { groupScaleFactor, houseScaleFactor, runLayoutScale } from './look/runDesign.js';
+import { remapStoneAccents, stoneAccentsOn } from './look/stoneAccents.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
 import { CONTACT_SHADE, DOOR_RECESS, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallOpeningsDoors, wallShadeGrid, type ContactUnder, type PieceRect, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
@@ -394,6 +395,8 @@ export const blockAccentProbe: { sink?: (id: string, runM: number, street: boole
 /** A model front's board stands this far out from the BAG wall line (m), in front of the model's own face. */
 export const MODEL_FRONT_OUT_M = 0.25;
 export const MODEL_FRONT_MAX_M = 6;
+/** Stone accents census (`?stoneAccents=1`, look/stoneAccents.ts): extras triangles each building drew and how many the remap recoloured. */
+export const stoneAccentProbe: { sink?: (id: string, tris: number, changed: number, warm: number) => void } = {};
 export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void; wrap?: (id: string, filledAsIs: boolean, chamferM: number) => void } = {};
 export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs: ReadonlyArray<{ lenM: number; street: boolean; /** The run's longest wall: its middle [lng, lat] and outward bearing (deg). */ mid: [number, number]; bearing: number; /** The run's walls in local metres (diagnostics). */ segs?: ReadonlyArray<readonly [number, number, number, number]> }>, anchors: number, /** The anchors in the same local metres. */ points?: ReadonlyArray<readonly [number, number]>) => void } = {};
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
@@ -1768,6 +1771,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // A design-unit member (`?designUnits=1`) draws no guessed roof furniture either: masts and boxes on a 1900 front
         // read as invention (coordinator, 2026-11-19); a measured set still draws above.
         else if (!b.onlyExtras && !b.designSlice && rect && rect.coverage > 0.75 && rect.len > 4 && rect.wid > 4) roofExtras({ id: sid, style: b.style, rect, z: b.heightM, wallHex: b.wallHex }, extraSink);
+      }
+      // Stone accents (`?stoneAccents=1`, look/stoneAccents.ts): the unstated cream and sandstone dressings draw in stone
+      // white and light grey; a stated stone front keeps sandstone, a stated recipe colour is never touched. Off: not visited.
+      if (stoneAccentsOn() || stoneAccentProbe.sink) {
+        const ev = { stoneFront: b.specRecipe?.finish === 'stone', stated: [b.recipe?.frameHex, b.recipe?.courseHex] };
+        const warm = stoneAccentProbe.sink ? extraSink.tris.filter(t => /^#(e4d9bf|cdbb98)$/i.test(t.hex)).length : 0;
+        const changed = stoneAccentsOn() ? remapStoneAccents(extraSink.tris, 0, ev) : 0;
+        stoneAccentProbe.sink?.(b.id, extraSink.tris.length, changed, warm);
       }
       extraTris = extraSink.tris.length;
       sign.push(...extraSink.tris);

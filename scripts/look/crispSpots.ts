@@ -118,4 +118,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'seam-ah-mendoza-12d40e24', center: [4.883864642292621, 52.37378345604649], zoom: 20.638661207935616, bearing: 189, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'dam-blank-red-b9fa4591', center: [4.89305476086185, 52.37217464667801], zoom: 20.638725002178138, bearing: 29, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'dam-nieuwe-kerk-wall-7c214fe8', center: [4.891970578509369, 52.37357473572916], zoom: 20.638679108668526, bearing: 328, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'note-1038017a-hart-bars', center: [4.902003506473714, 52.36579574365865], zoom: 20.638933829083243, bearing: 343, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'note-742e70e9-rokin-bars', center: [4.892346892850566, 52.37020509354973], zoom: 20.63878510119055, bearing: 280, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'note-d0092e2e-rokin-accents', center: [4.89236409462266, 52.37041542113495], zoom: 20.638782357626933, bearing: 329, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
