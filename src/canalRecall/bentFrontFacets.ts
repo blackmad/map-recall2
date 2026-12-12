@@ -146,3 +146,94 @@ export function windowlessFacet(startM: number, lenM: number, bayM: number, row:
   }
   return false;
 }
+
+/**
+ * `?curvedFronts=0` turns it off (default on since 2026-12-12; CURVED_FRONTS=0, globalThis.__canalRecallCurvedFronts): narrow facets of a curve keep
+ * the run's window grid (lane blank-walls-20261212). A curved front is surveyed as a chain of short facets, each turning
+ * a few degrees the same way (they stay one wall run under RUN_TURN_DEG, the bay grid running on across them).
+ * windowlessFacet blanks every facet too narrow for a window with its piers, so a curve of 1-2 m facets drew as one
+ * blank band through the window rows of the run. On a curve the window may fold across a facet joint of a few degrees,
+ * as it does on the real curved wall; an isolated jog keeps windowlessFacet exactly.
+ * On by default: windowlessFacet (2026-12-12) turned rounded corners into blank drums above the ground storey, and a blind
+ * judge picked this draw over that at 3 of 3 curved fronts, each with high confidence (HISTORY 2026-12-12).
+ */
+export function curvedFrontsEnabled(search?: string | null, env?: string | null): boolean {
+  const g = globalThis as { __canalRecallCurvedFronts?: boolean };
+  if (search === undefined && typeof g.__canalRecallCurvedFronts === 'boolean') return g.__canalRecallCurvedFronts;
+  let q: string | null = null;
+  try { q = search ? new URLSearchParams(search).get('curvedFronts') : null; } catch { /* malformed */ }
+  const v = q ?? env ?? null;
+  return v === null || v === '' ? true : v !== '0';
+}
+let curvedNow: boolean | undefined;
+export function curvedFrontsOn(): boolean {
+  const g = globalThis as { __canalRecallCurvedFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallCurvedFronts === 'boolean') return g.__canalRecallCurvedFronts;
+  if (curvedNow !== undefined) return curvedNow;
+  return (curvedNow = curvedFrontsEnabled(g.location?.search ?? null, g.process?.env?.CURVED_FRONTS ?? null));
+}
+/** Tests and harnesses: forget the cached flag. */
+export const resetCurvedFronts = (v?: boolean) => { curvedNow = v; };
+
+/** At least this many consecutive narrow facets turning the same way make a curve. */
+export const CURVE_MIN_FACETS = 3;
+/** A joint turning less than this (degrees) is a straight wall split by a vertex, not a curve. */
+export const CURVE_MIN_TURN_DEG = 0.5;
+
+/** Whether a window of `row` crosses the run position `atM` (not just touches it). */
+export function windowCrosses(atM: number, bayM: number, row: OpeningRow): boolean {
+  const u = atM / bayM, widths = row.axes.map((_, i) => row.widths?.[i] ?? row.width);
+  for (let cell = Math.floor(u) - 1; cell <= Math.floor(u) + 1; cell++)
+    for (let i = 0; i < row.axes.length; i++) if (cell + row.axes[i] - widths[i] / 2 < u - 0.02 && cell + row.axes[i] + widths[i] / 2 > u + 0.02) return true;
+  return false;
+}
+/** Windows of `row` that overlap the run span [s, s + len] (counted once per window axis). */
+export function windowsOn(startM: number, lenM: number, bayM: number, row: OpeningRow): number {
+  const u0 = startM / bayM, u1 = (startM + lenM) / bayM, widths = row.axes.map((_, i) => row.widths?.[i] ?? row.width);
+  let n = 0;
+  for (let cell = Math.floor(u0) - 1; cell <= Math.ceil(u1); cell++)
+    for (let i = 0; i < row.axes.length; i++) if (Math.min(u1, cell + row.axes[i] + widths[i] / 2) - Math.max(u0, cell + row.axes[i] - widths[i] / 2) > 0.02) n++;
+  return n;
+}
+
+/**
+ * The facets of one wall run (consecutive edges, `bayM` the run's bay width) that are part of a curve and keep the
+ * run's grid: runs of at least CURVE_MIN_FACETS consecutive facets narrower than windowlessFacet's limit whose joints turn
+ * the same way, at least CURVE_MIN_FACETS - 1 of them by CURVE_MIN_TURN_DEG or more; a joint under that is collinear and
+ * carries the run on (Oranje Nassaulaan 0363100012105701 edges 4-9, 0363100012140385 edges 3-7: a collinear vertex
+ * ended the curve and the end trim ate the rest). Whole windows only: where a curve meets a facet that still draws
+ * plain (an isolated narrow facet beside it) and a window would cross that joint, the end facet goes back to plain, and
+ * so on inward; a curve left shorter than CURVE_MIN_FACETS keeps none.
+ */
+export function curvedFacets(edges: readonly { x0: number; y0: number; x1: number; y1: number; len: number }[], bayM: number, row: OpeningRow | undefined): Set<number> {
+  const out = new Set<number>();
+  if (!row?.axes.length || !(bayM > 0) || edges.length < CURVE_MIN_FACETS) return out;
+  const widths = row.axes.map((_, i) => row.widths?.[i] ?? row.width), limit = Math.max(...widths) * bayM + 2 * FACET_PIER_M;
+  const starts: number[] = []; let acc = 0;
+  for (const e of edges) { starts.push(acc); acc += e.len; }
+  const narrow = (k: number) => edges[k].len > 0 && edges[k].len < limit;
+  const plain = (k: number) => windowlessFacet(starts[k], edges[k].len, bayM, row);
+  const turn = (k: number) => {
+    const a = edges[k], b = edges[k + 1], ax = a.x1 - a.x0, ay = a.y1 - a.y0, bx = b.x1 - b.x0, by = b.y1 - b.y0;
+    const deg = Math.atan2(ax * by - ay * bx, ax * bx + ay * by) * 180 / Math.PI;
+    return Math.abs(deg) < CURVE_MIN_TURN_DEG ? 0 : Math.sign(deg);
+  };
+  let i = 0;
+  while (i < edges.length) {
+    if (!narrow(i)) { i++; continue; }
+    // A collinear joint (under CURVE_MIN_TURN_DEG) is a vertex on a flat stretch: the run goes on across it. The curve
+    // needs CURVE_MIN_FACETS - 1 joints that turn, all the same way; a straight wall split by vertices has none.
+    let j = i, sign = 0, turning = 0;
+    while (j + 1 < edges.length && narrow(j + 1)) { const t = turn(j); if (t && sign && t !== sign) break; if (t) { sign = t; turning++; } j++; }
+    if (turning < CURVE_MIN_FACETS - 1) { i = j + 1; continue; }
+    let a = i, b = j;
+    for (let changed = true; changed && b - a + 1 >= CURVE_MIN_FACETS;) {
+      changed = false;
+      if (a > 0 && plain(a - 1) && windowCrosses(starts[a], bayM, row)) { a++; changed = true; }
+      if (b + 1 < edges.length && plain(b + 1) && windowCrosses(starts[b] + edges[b].len, bayM, row)) { b--; changed = true; }
+    }
+    if (b - a + 1 >= CURVE_MIN_FACETS) for (let k = a; k <= b; k++) out.add(k);
+    i = j + 1;
+  }
+  return out;
+}

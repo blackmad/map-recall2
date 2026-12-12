@@ -30,7 +30,7 @@ import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { groundOpeningRect } from '../../src/canalRecall/houseLine/boxCells.ts';
 import { buildFeatureChunk, asPolygons, ORIGIN, meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
-import { windowlessProbe, layoutProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+import { windowlessProbe, layoutProbe, curvedFacetProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT } from '../../src/canalRecall/bayLook.ts';
 import { modelCoveredIds } from './modelCovered.ts';
 
@@ -79,14 +79,21 @@ function segsNear(x: number, y: number, r: number): Seg[] {
 const session = new PreviewSession('photo');
 const profiles = shellProfiles(REPO_ROOT);
 const covered = modelCoveredIds();
-let probe: Array<{ id: string; len: number }> = [];
-windowlessProbe.sink = (id, len) => probe.push({ id: short(id), len });
+type ProbeInfo = { startM: number; bayM: number; row: { axes: number[]; width: number; widths?: number[] }; layer: number };
+let probe: Array<{ id: string; len: number; info?: ProbeInfo }> = [];
+windowlessProbe.sink = (id, len, _street, info) => probe.push({ id: short(id), len, info });
+// `CURVED_FRONTS=1`: the facets a curve gave back to the grid, and the windows that land on them (printed at the end).
+const curved = { facets: 0, street: 0, windows: 0, streetWindows: 0, pands: new Set<string>() };
+curvedFacetProbe.sink = (id, len, street, windows) => { curved.facets++; curved.windows += windows; curved.pands.add(short(id)); if (street) { curved.street++; curved.streetWindows += windows; } };
+process.on('exit', () => { if (curved.facets) console.error(`curvedFronts: ${curved.facets} facets (${curved.street} on street runs) in ${curved.pands.size} pands; windows on them ${curved.windows} (${curved.streetWindows} street)`); });
 
 type Foot = { id: string; h: number; rings: Array<Array<[number, number]>> };
 type EdgeRow = {
   id: string; tile: string; route: string; year: number | null; use: string; heightM: number; areaM2: number; edge: number; lenM: number; facesDeg: number;
   mid: [number, number]; drawnM2: number; winM2: number; winUpperM2: number; wallTopM: number; party: boolean; street: boolean; streetM: number;
   blank: boolean; blankUpper: boolean; cause: string; cells: string;
+  /** windowlessFacet facets: the run's bay (m), the row's widest window (m), the upper cell. */
+  facetBayM: number | ''; facetWinM: number | ''; facetCell: string;
 };
 
 function routeOf(p: Record<string, unknown>, b: NonNullable<ReturnType<typeof meshBuildingFor>>): string {
@@ -178,10 +185,13 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
     const blankUpper = !blank && drawn >= 2 && wallH >= 7 && A.winUp < 0.05;
     let cause = '';
     if (blank || blankUpper) cause = bc ?? (myProbe.some(q => Math.abs(q.len - e.len) < 0.02) ? 'narrowFacet' : e.len < 2.5 ? 'short' : blankUpper ? 'upperOnly' : 'other');
+    const pi = myProbe.find(q => Math.abs(q.len - e.len) < 0.02)?.info;
+    const piWin = pi ? Math.max(...pi.row.axes.map((_, i) => pi.row.widths?.[i] ?? pi.row.width)) * pi.bayM : 0;
     out.push({ id, tile, route, year, use: String(p.use ?? p.gebruiksdoel ?? p.buildingType ?? ''), heightM: +height.toFixed(1), areaM2: Math.round(areaM2), edge: k, lenM: +e.len.toFixed(2),
       facesDeg: Math.round((Math.atan2(e.nx, e.ny) * 180 / Math.PI + 360) % 360), mid: [+(ORIGIN.lng + mxm / KX).toFixed(6), +(ORIGIN.lat + mym / KY).toFixed(6)],
       drawnM2: +drawn.toFixed(1), winM2: +A.win.toFixed(1), winUpperM2: +A.winUp.toFixed(1), wallTopM: +A.top.toFixed(1), party, street: streetM < 30, streetM: +(streetM < 30 ? streetM : -1).toFixed(1), blank, blankUpper, cause,
-      cells: [...A.cells].sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, a]) => `${n}=${a.toFixed(0)}`).join(' ') });
+      cells: [...A.cells].sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, a]) => `${n}=${a.toFixed(0)}`).join(' '),
+      facetBayM: pi ? +pi.bayM.toFixed(3) : '', facetWinM: pi ? +piWin.toFixed(3) : '', facetCell: pi ? cellName(pi.layer) : '' });
   });
   return out;
 }

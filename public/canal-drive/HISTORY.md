@@ -99,6 +99,43 @@
     Rozengracht, the balcony row medium; the post-war row low), no difference at Nassaukade (trees), the old draw
     at the canal front (medium) for its small panes alone, with no fault named in the new frame. Harm named in the
     default: the Lennep block draws a window on each narrow corner return (known, see the board).
+- **Why run design is parked (2026-12-12).** Three passes: one design per run (blind read 4 of 7, lost both pinned
+  Brederodestraat poses as "monotonous"), design groups from the data (failed its photo test), seeded groups of a
+  photographed length. The last was ranked three ways by two blind judges; they agree on the best draw at 2 of 7
+  poses, so no version is reliably closer to the photographs. A row's design has to be read from its photograph (the
+  rows programme); a seed cannot stand in for it. Kept from it: the run-level roof seed chain behind the flag, the
+  measurement that real first-floor steps between neighbours are 0.1–0.3 m, and the finding that today's dice allow
+  0.7 m.
+- **Why a second judge on a re-shuffled set (2026-12-12).** The first three-way read looked like a win for groups
+  (best at 4 of 7, never last). A second judge on a new shuffle put groups last at three of those four. A single
+  blind read at low confidence is one draw from a noisy reader; a result that matters gets two.
+- **Two checks re-pinned for the flat-roof coping (6fb7b6c11b).** `test:building-lod` and
+  `scripts/check-fatih-side-material.ts` had failed since the coping went on by default on 2026-12-07 (d7eaad9a89,
+  bisected); neither is in the gate. The coping stands 0.15 m proud on the near mesh and both shells alike.
+  `scripts/check-rasphuispoort-host-opening.ts` and `scripts/check-signature-houseboat-suppression.ts` fail since
+  before 2026-12-08 and are with the session that owns main.
+- **Curved fronts keep their windows, on by default (`?curvedFronts=0` off; ef0b14b6fb, default flipped by the
+  integrator).** The plain-facet rule of the same morning (9957a81f87: a facet too narrow for its window draws plain
+  wall, to stop cut windows) turned every rounded corner into a blank drum above the ground storey, because a curve is
+  surveyed as a chain of 1–2 m facets. Three or more consecutive narrow facets turning the same way now count as a
+  curve and keep the run's window grid, whole windows only; a lone jog stays plain. Two tiles: 267 facets in 71 pands,
+  276 window axes, no triangles. Blind judge: the curve draw at 3 of 3 poses, each high. It went on by default
+  without David's page because it repairs a fault that shipped hours earlier; it is listed on his page as done.
+- **Block-face side walls take windows (9f8b324d15; `CHUNK_RETURNS=0`, `?chunkReturns=0`).** Two of David's
+  "no windows" notes (eb79eb08, 57364199) were corner returns of block-face chunks: the compiler drew windows on the
+  intent's front only. Ten of ten such walls read in the panoramas have windows, so windows are the default and blank
+  needs a photograph (`returns.blank`). The route is the city shader's grid on a clipped part of the shell wall, so
+  no window triangles and a working URL flag; the cost is a fixed window box (read, not drawn, on the board).
+- **Why garage doors were not built (2026-12-12).** The census said one-storey and bare walls were garages; a seeded
+  read of twelve against the panoramas found one or two. Most are parts of a house front or stand behind a garden
+  wall. The fix that follows from the photographs is a link to the host house, not a door.
+- **Why the flat-roof label, not 3DBAG's roof type (2026-12-12).** OSM `roof:shape` flat was right in 23 of 23
+  readable photographs; 3DBAG calls 40 of the 65 lowest-drawn flat blocks 'slanted', and its eaves and ridge are the
+  minimum and maximum over the whole pand, annexes included (Overtoom 0363100012062028: eaves 5.4 m, ridge 22.6 m).
+- **Why run design does not group by BAG year or Ordekaart segment (2026-12-12).** Read against panoramas, group
+  boundaries from year, storey count and plot width were a real change of design at 1 of 10 (year ±1, storey noise
+  and corner widths split inside one design), and segment edges at 5 of 10; segments are often a builder's row of
+  varied fronts.
 - **Wall-mesh faults (no flag; `wallMeshDefects.ts`, `eavesClearance.ts`, `coplanarSurfaces.ts`,
   `bentFrontFacets.ts`, `ownGround/placement.ts`)**, from three notes David left on 2026-12-11:
   - 787e77e4, glazing bars bent at the foot: the runtime ground drape lowered wall feet and left the uv behind

@@ -98,4 +98,13 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'grille-bilder-3589e9d3', center: [4.872441251630455, 52.362211423734166], zoom: 20.639051024070323, bearing: 349, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'return-bilder-133467-eb79eb08', center: [4.87226468709532, 52.367424], zoom: 20.638874882985707, bearing: 90, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'bare-box-092454-426e6067', center: [4.86083786165823, 52.35802442113495], zoom: 20.639186976050045, bearing: 31, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'curved-front-237084', center: [4.877162410021493, 52.35858023456091], zoom: 20.639165918543178, bearing: 292, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'curved-front-105700', center: [4.856106297183643, 52.35437335332199], zoom: 20.639295716395868, bearing: 209, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'curved-front-103370', center: [4.856580734843725, 52.35103116522278], zoom: 20.63940852354487, bearing: 255, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'flat-roof-overtoom-14061b55', center: [4.856712122156618, 52.358043477975144], zoom: 20.639176300445033, bearing: 216, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'flat-roof-109385', center: [4.858232734525853, 52.366176127142616], zoom: 20.63892119110209, bearing: 337, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'flat-roof-116316', center: [4.860486437391859, 52.368540988434916], zoom: 20.63883245901335, bearing: 190, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'flat-roof-114520', center: [4.86083945693385, 52.366606750163406], zoom: 20.63890727932182, bearing: 341, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'annex-168437', center: [4.8768262588868, 52.37425371185641], zoom: 20.638653270088543, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'annex-228520', center: [4.864842423731416, 52.35221482718302], zoom: 20.63936899694664, bearing: 114, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

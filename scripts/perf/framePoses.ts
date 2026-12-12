@@ -154,6 +154,24 @@ export const DEPTH_POSE_DEFS = [
   // 26 m return on pand 0363100012085815; Willemsparkweg: baerle-32-50's 28 m return on 0363100012237282.
   { name: 'return-evertsen-085815-hudsonhof', at: [4.852096, 52.370084] as LngLat, headingDeg: 125 },
   { name: 'return-baerle-237282-willemspark', at: [4.878316, 52.358064] as LngLat, headingDeg: 292 },
+  // `?curvedFronts` (lane blank-walls, 2026-12-12): street-facing curves whose narrow facets get their windows back: a
+  // rounded shop corner (Alexander Boersstraat, 0363100012237084), bays on Oranje Nassaulaan (0363100012105700) and a long
+  // bent front on Amstelveenseweg (0363100012103370), each 15-18 m back on the road, looking at the curve.
+ { name: 'curved-front-237084', at: [4.877443, 52.358511] as LngLat, headingDeg: 292 },
+ { name: 'curved-front-105700', at: [4.856253, 52.354535] as LngLat, headingDeg: 209 },
+ { name: 'curved-front-103370', at: [4.856873, 52.351079] as LngLat, headingDeg: 255 },
+  // `?flatRoofs` (lane blank-walls, 2026-12-12): mapped flat roofs the dice used to pitch. David's note 14061b55 (Overtoom
+  // 0363100012062028, an 18.2 m flat block drawn as an 11.7 m wall under a school roof), at the note's rider and heading;
+  // three of the twelve read flat pands (panoramas: really flat) from 43-46 m along their street, where the roofline shows.
+ { name: 'flat-roof-overtoom-14061b55', at: [4.85689, 52.358193] as LngLat, headingDeg: 216 },
+ { name: 'flat-roof-109385', at: [4.858351, 52.366006] as LngLat, headingDeg: 337 },
+ { name: 'flat-roof-116316', at: [4.860539, 52.368723] as LngLat, headingDeg: 190 },
+ { name: 'flat-roof-114520', at: [4.860938, 52.366432] as LngLat, headingDeg: 341 },
+  // `?annexes` (lane blank-walls, 2026-12-12; with bare-box-092454-426e6067): linked annexes facing a street, a low
+  // garden annex against its house on Lijnbaansgracht (0363100012168437) and one on Valeriusplein (0363100012228520,
+  // a HouseSpec host).
+ { name: 'annex-168437', at: [4.87712, 52.374209] as LngLat, headingDeg: 284 },
+ { name: 'annex-228520', at: [4.864566, 52.35229] as LngLat, headingDeg: 114 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

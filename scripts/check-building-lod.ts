@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { buildFeatureChunk, meshBuildingFor, ORIGIN, type Feature } from '../src/canalRecall/threeBuildingFeatures.ts';
 import { decorateRoof } from '../src/canalRecall/roofMesh.ts';
+import { ROOF_EDGE, roofEdgeOn } from '../src/canalRecall/roofs/roofEdge.ts';
 import { BuildingTileStreamer } from '../src/canalRecall/buildingTilesBrowser.ts';
 
 const kx = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
@@ -20,7 +21,9 @@ for (const look of ['photo'] as const) {
   assert.ok(shell.layers.includes(appearance.layers!.upper), `${look}: distant walls retain their window atlas`);
   assert.ok(shell.layers.includes(appearance.layers!.door), `${look}: distant ground floors retain their door atlas`);
 }
-assert.equal(Math.max(...coarse.positions.filter((_,i) => i % 3 === 2)), 18, 'coarse shell keeps the total building height, not just the eaves');
+// The flat-roof coping (ROOF_EDGE, on by default since 2026-12-07) stands `h` proud of the lid, on the near mesh and the shells alike.
+const copingM = roofEdgeOn() ? ROOF_EDGE.h : 0;
+assert.ok(Math.abs(Math.max(...coarse.positions.filter((_,i) => i % 3 === 2)) - (18 + copingM)) < 1e-3, 'coarse shell keeps the total building height (plus the coping), not just the eaves');
 let lidArea = 0;
 for (let i=0; i<coarse.indices.length; i+=3) {
   const p = Array.from(coarse.indices.slice(i,i+3), v => Array.from(coarse.positions.slice(v*3,v*3+3)));
