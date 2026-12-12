@@ -97,6 +97,7 @@ import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 import { shopHostOn } from './groundFloor/synth.js';
 import { refinedTemplate } from './shopKinds2.js';
+import { modelFrontOf, modelFrontsOn } from './modelFronts.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 let extract: ShopfrontExtract | null = null;
@@ -183,7 +184,9 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
   const units = name && !span && shopHostOn() ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
-  return { ...feature, properties: { ...feature.properties, ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...(succ && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
+  // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
+  const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;
+  return { ...feature, properties: { ...feature.properties, ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...(succ && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */

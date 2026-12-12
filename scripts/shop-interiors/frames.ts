@@ -62,7 +62,14 @@ export const GROUND_POSES: typeof SHOP_POSES = [
   { key: 'giant-c7d09365', label: 'c7d09365 Giant, Overtoom 197 (model overtoom-197 hides the front)', target: [4.870181, 52.361258] },
   { key: 'kinker-3f545a9d', label: '3f545a9d Kinkerstraat 224-242 (block face hides the fronts: blank boards)', target: [4.865778, 52.365661] },
 ];
-const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+/** `?modelFronts=1` (modelFronts.ts): template shops under bespoke models, the board at the model's ground-storey top. */
+export const MODEL_POSES: typeof SHOP_POSES = [
+  { key: 'giant-c7d09365', label: 'c7d09365 Giant, Overtoom 197 (overtoom-197)', target: [4.870181, 52.361258], minM: 4, maxM: 16 },
+  { key: 'duchess-175847', label: 'Duchess, Spuistraat 172 (spuistraat-172)', target: [4.889353, 52.372811], minM: 4, maxM: 16 },
+  { key: 'hilfiger-168349', label: 'Tommy Hilfiger, Rokin 102 (rokin-102-leesmuseum)', target: [4.891825, 52.369373], minM: 4, maxM: 16 },
+  { key: 'anderekoek-176351', label: 'Andere Koek, Raadhuisstraat arcade (raadhuisstraat-galerij)', target: [4.88639, 52.373398], minM: 4, maxM: 16 },
+];
+const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);

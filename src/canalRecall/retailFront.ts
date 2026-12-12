@@ -32,7 +32,7 @@ import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_W
 export type V3 = [number, number, number];
 /** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
  *  rider's rooms chunk hides it (the mesher gives it its own range, `<id>:pane`); 'room' marks the room (rooms chunk only). */
-export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' };
+export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string; ao?: number; tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' | 'front' };
 /** The wall: origin, unit direction along it, outward normal (x along, y out, z up). */
 export type WallFrame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 
@@ -531,6 +531,10 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 }
 
 export type RetailFrontInput = {
+  /** Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the board alone (fascia, cap, bead and name), over a bespoke model. */
+  signOnly?: boolean;
+  /** With signOnly: the board this far out from the wall line (m), in front of the model's own face. */
+  outM?: number;
   template: RetailTemplate; word?: string; seed: string;
   /** Lane shop-tenant-data (`?shopStale=1`): a successor's own word, lettered on a fixed-word look too (retailTemplates.ts boardWord). */
   ownWord?: boolean;
@@ -908,6 +912,7 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
 }
 
 function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
+  if (input.signOnly && input.outM) e = { ...e, x0: e.x0 + e.nx * input.outM, y0: e.y0 + e.ny * input.outM };
   // Lane retail-real: a chain (retailChains.ts) draws its type's template under its own board and letter colours.
   const look0 = chainLook(input);
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
@@ -986,6 +991,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
     b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
   }
+  if (input.signOnly) return b.out;
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
   // Lane r25-d: no post where a span member's front runs on into the next building's.

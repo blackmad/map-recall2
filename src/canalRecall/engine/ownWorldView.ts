@@ -886,6 +886,8 @@ export class OwnWorldView implements WorldViewOracles {
       // Shopfront templates (lane retail-ground, `?retailGround=1`): fetched only with the flag on.
       // Ground floors (lane ground-floor, `?groundFloor=1`): installed before the templates stamp them, fetched only with the flag on.
       ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); if (data.stale && api.shopStaleOn?.()) this.pushPois(); } })] : []),
+      // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the boards over bespoke models, installed before the templates stamp them.
+      ...(api?.modelFrontsOn?.() && api.setModelFronts ? [json('model-fronts.json').then(data => { if (data) { api.setModelFronts(data); this.decorateCity(); } })] : []),
       // Shop anchors (lane shop-band-ground, `?shopRun=1`, shopRun.ts): fetched only with the flag on.
       ...(api?.shopRunOn?.() && api.setShopAnchors ? [json('shop-anchors.json').then(data => { if (data) { api.setShopAnchors(data); this.decorateCity(); } })] : []),
       json('monument-gables.json').then(data => {
