@@ -126,6 +126,12 @@ export const DEPTH_POSE_DEFS = [
   { name: 'hacquart-run-colour-ene', at: [4.873135, 52.352648] as LngLat, headingDeg: 72 }, // Hacquartstraat: 5aoqo3, 10u8yf2, 3da7pu
   { name: 'van-eeghen-run-colour-ene', at: [4.876065, 52.358142] as LngLat, headingDeg: 67 }, // Van Eeghenstraat: 69roa0, 1an9ytd, 1n7bt1s
   { name: 'jvlennep-run-colour-ene', at: [4.874735, 52.366683] as LngLat, headingDeg: 66 }, // Jacob van Lennepstraat: 59i6mv, aucmc2, 1dz5fde
+  // Wall-finish flag (?wallSurface=1), Slotermeer tile 8411/5383: riders at city panorama cameras facing the clusters where
+  // the finish flips, two to brick (near-white smooth walls, 1954) and two to smooth (runs measured as painted, 1953-54).
+  { name: 'wall-tobrick-067272', at: [4.820318, 52.376982] as LngLat, headingDeg: 189 },
+  { name: 'wall-tobrick-064476', at: [4.822001, 52.376353] as LngLat, headingDeg: 192 },
+  { name: 'wall-tosmooth-063906', at: [4.816142, 52.382737] as LngLat, headingDeg: 264 },
+  { name: 'wall-tosmooth-069165', at: [4.832301, 52.381117] as LngLat, headingDeg: 284 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

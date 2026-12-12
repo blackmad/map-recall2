@@ -83,4 +83,8 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'hacquart-run-colour-ene', center: [4.873422776287633, 52.35270511233143], zoom: 20.639357311626416, bearing: 72, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'van-eeghen-run-colour-ene', center: [4.876343566412728, 52.35821421468759], zoom: 20.639177965455943, bearing: 67, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'jvlennep-run-colour-ene', center: [4.875011513782808, 52.366758172816986], zoom: 20.638899082374618, bearing: 66, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-tobrick-067272', center: [4.82027063905832, 52.376799456046484], zoom: 20.63856268223615, bearing: 189, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-tobrick-064476', center: [4.821938055090712, 52.37617221936018], zoom: 20.63858323108722, bearing: 192, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-tosmooth-063906', center: [4.815840866660869, 52.38271768111351], zoom: 20.638374650018353, bearing: 264, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-tosmooth-069165', center: [4.8320072129322, 52.381161711856414], zoom: 20.638427583976142, bearing: 284, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
