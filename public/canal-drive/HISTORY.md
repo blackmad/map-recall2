@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Retired: the reconstruction workbench, the facade repair preview and their review tools (2026-12-12)
+
+- **Why.** David, 2026-12-12: retire five review tools whose tests the gate never ran (case-24 source comparison, facade repair preview, facade history evidence, reconstruction run, review state). They were the September facade-reconstruction loop. Nothing but mechanical renames touched them after mid-October, the data they read (`public/data/facade-repair-preview`, `public/data/city-expansion`, `review-data/reconstruction`) is no longer in the checkout, and the game loads none of their code.
+- **Removed (41 files).** The two pages (`reconstruction-workbench.html`, `facade-repair-preview.html`) with their bundles and entry modules, the generated `case24-building-source-comparison.html`, the server routes `/api/reconstruction` and `/api/facade-repair/notes`, the tools behind `review:reconstruction`, `review:snapshot`, `report:reconstruction-status`, `review:case24-mesh` and `prepare:facade-temporal`, the packet-revision publishers (`refresh-reviewed-*.ts`, `publish-preview-revision.ts`), the modules only these used, 11 tests, and 13 npm scripts. Links to the pages from the loop and status dashboards are gone.
+- **Kept.** Everything still imported by something that stays. That includes the facade extraction pipeline (`scripts/city-appearance/fidelity`) and the city appearance viewer, so the six tests of `test:facade-repair-pipeline` stay, listed as unrun. About 40 other `scripts/review` scripts still read the missing preview packet; they are dead too, but were not part of this decision (TODO).
+- **Gate.** 1,065 passed, 0 failed in 10.1 minutes on main `16478c21f4` plus this change; `test:check-canal` 70/70; `server.ts` loads. The first run caught one more user: `scripts/panoramas/allow-list.json` named `prepare-temporal-evidence.ts`, and the picker check fails on a stale entry; it is removed.
+
 ## Landmark audits remember each model, and the gate counts the tests it never runs (2026-12-12)
 
 - **Why.** Replaying 400 of main's commits through the gate's cache (`npm run gate:report -- --replay=400`) put three landmark audits at 39 % of the work real commits make the gate repeat. `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` test every placed model again whenever one landmark is added, which is 110–119 of 400 commits.
