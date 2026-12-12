@@ -36,6 +36,15 @@ import {planStoop, stoopBlocks, type StoopPlan} from './stoop.ts';
  *  stand 4.5 / 9 / 13.5 cm proud, geometryAudit floatTol), past the audit's 2-8 cm near-z-fight band and its 3 cm zfight-tight. */
 /** Mansard dormers with a stone or timber front stand this far behind the frontage (two relief steps past the cornice plane). */
 const DORMER_HOST_FRONT_SETBACK_M = 0.14;
+/**
+ * Sill of a trim-bodied dormer (`dormerStyle` plain/pediment/pointed/arched/flat with no stone, timber, brick or zinc body), m over
+ * the wall top (or the mansard's foot): its cheeks, front and glass are all opening material, so it has to stand clear of
+ * the front wall under it by more than the install audit's FOOT_CLEARS_M (6 cm, geometryAudit.ts) to read as a dormer on the roof
+ * and not as windows past the wall's top. At the old 5 cm the whole dormer was judged against the front: bilder-153622-156732
+ * (pediment, 2.5 m2 "outside"), evertsen-145-155 and -152-160 (the 1939 type's flat dormer, 5.7 m2 each), wallen-oza-41-57 177915
+ * (a pediment dormer on a mansard, 2.7 m2). Dormers with a host-material body keep 5 cm.
+ */
+export const TRIM_DORMER_SILL_M = 0.08;
 /** The lowest dormer body a photo roof top (facts.photoTopM) cuts a dormer down to: under it the dormer is a slit. */
 const DORMER_PHOTO_MIN_RISE_M = 0.6;
 /** The glass of a dormer on a mansard starts this far over the line where the mansard face crosses the dormer front. */
@@ -1285,8 +1294,12 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     if (mansard) mansard.setbackM = round(mansard.heightM / Math.tan(72 * Math.PI / 180));
     if (front.dormers) {
       const k = front.dormers, w0 = clamp(mw / (k * 2.2), 0.9, 1.6), gap = (mw - k * w0) / (k + 1);
-      // `dormerAt`: authored spans (a half dormer against a party wall); else `k` dormers evenly spaced.
-      const span = (i: number) => front.dormerAt ? {left: front.dormerAt[i].from * mw, w: (front.dormerAt[i].to - front.dormerAt[i].from) * mw} : {left: gap + i * (w0 + gap), w: w0};
+      // `dormerAt`: authored spans (a half dormer against a party wall); else `k` dormers evenly spaced, or (a raised crown on
+      // part of the front that an evenly spaced dormer would stand through) spread over the roof beside the crown.
+      const even = (i: number) => ({left: gap + i * (w0 + gap), w: w0});
+      const besideCrown = !front.dormerAt && crownSpan && crownTop > eaves + 0.05 ? dormersBesideCrown(k, w0, mw, crownSpan, even) : null;
+      if (besideCrown?.dropped) warnings.push(`${front.id}: ${besideCrown.dropped} dormer(s) find no roof beside the crown (${round(crownSpan![0], 2)}..${round(crownSpan![1], 2)} m); not drawn`);
+      const span = (i: number) => front.dormerAt ? {left: front.dormerAt[i].from * mw, w: (front.dormerAt[i].to - front.dormerAt[i].from) * mw} : besideCrown ? besideCrown.spans[i] ?? {left: 0, w: 0} : even(i);
       // A dormer standing on a tower's bays (`tower`, `towers`) is drawn by the tower: the tower is the wall dormer there (its
       // light, its cap). An evenly spaced dormer centred on such a front lands half inside the tower body and leaves only its
       // side light standing on the roof beside it with no wall behind (helmers-2-10 164710, Tweede Helmersstraat 2: one flat
@@ -1294,6 +1307,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       // drawn, with a warning; no tower, or no overlap past 5 cm: byte-identical.
       const towerSpans = [...(towerSpan ? [towerSpan] : []), ...extraTowers.map(t => t.span)];
       const onTower = new Set(Array.from({length: k}, (_, i) => i).filter(i => { const {left, w} = span(i); return towerSpans.some(([a, b]) => Math.min(b, left + w) - Math.max(a, left) > 0.05); }));
+      const noRoom = new Set(Array.from({length: k}, (_, i) => i).filter(i => span(i).w <= 0));
       if (onTower.size) warnings.push(`${front.id}: dormer ${[...onTower].join(', ')} stands on a tower's bays; the tower draws it, not drawn`);
       const style = front.dormerStyle ?? 'plain';
       // Pediment: a triangular trim pediment over a projecting frame. Pointed: a tall pointed roof. On a mansard the dormer
@@ -1307,7 +1321,8 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       // The photo's roof top over this front (block-face `continuity.measuredEaves[].photoTopRow`, facts.photoTopM): a dormer
       // drawn taller than the roof the photo shows is cut down to it, the body no lower than 0.6 m (beets-42-48 pediment
       // dormers 15.17 m under a 14.45 m photo top, round 18). Absent, or a dormer already under it: byte-identical.
-      const photoTop = facts.photoTopM?.[front.id], dormerFoot = round(Math.max(eaves, survey.shellTopM) + (front.dormerSize?.sill ?? 0.05));
+      const wallSurface = dormerWallSurface(front.dormerBody, style), sill = front.dormerSize?.sill ?? (wallSurface === 'trim' ? TRIM_DORMER_SILL_M : 0.05);
+      const photoTop = facts.photoTopM?.[front.id], dormerFoot = round(Math.max(eaves, survey.shellTopM) + sill);
       const dormerHeight = (rise: number) => { const h = front.dormerSize?.rise ?? placeOnMansard.heightM; return photoTop === undefined || dormerFoot + h + rise <= photoTop ? h : round(Math.max(DORMER_PHOTO_MIN_RISE_M, photoTop - dormerFoot - rise)); };
       // A dormer front standing behind the mansard face at its foot (a stone or timber front 14 cm back, the face 72 degrees
       // from 2 cm behind the facade): the face crosses the dormer front `mansardCross` m over the dormer's foot, and glass
@@ -1326,7 +1341,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       // as drawn) and every front off a mansard: byte-identical.
       const deckRise = (rise: number, h: number) => dormerRiseUnderMansardTop(rise, {style, mansard, footM: dormerFoot, heightM: h, setbackM: dormerSetback});
       // A `dormerAt` span ending on the party wall keeps inside the front after rounding (bellamy-127-141 108097: 12.184 + 1.506 over 13.68993 m).
-      if (onTower.size < k) elevation.dormers = seen(Array.from({length: k * count}, (_, j) => { const {left, w} = span(j % k), sh = shape(w), lm = round(flipX(place(Math.floor(j / k), left, w), w)), wr = round(w); return {id: `dormer-${j}`, leftM: lm, widthM: lm + wr > width ? Math.floor((width - lm) * 1000) / 1000 : wr, bottomM: round(Math.max(eaves, survey.shellTopM) + (front.dormerSize?.sill ?? 0.05)), heightM: dormerHeight(sh.roofRiseM), depthM: 1.3, roofRiseM: deckRise(sh.roofRiseM, dormerHeight(sh.roofRiseM)), ...('frontOverhangM' in sh ? {frontOverhangM: sh.frontOverhangM} : {}), ...('roofProfile' in sh ? {roofProfile: sh.roofProfile} : {}), setbackM: front.dormerSize?.setback ?? placeOnMansard.setbackM, trimWidthM: 0.07, verticalBars: front.dormerBody === 'zinc-band' ? [1 / 3, 2 / 3] : front.dormerParty ? [] : front.dormerLights ? Array.from({length: front.dormerLights - 1}, (_, i) => round((i + 1) / front.dormerLights!)) : [.5], ...(front.dormerBody === 'zinc-band' ? {bodyColour: ZINC_BAND.cheek, capColour: ZINC_BAND.cap, frontOverhangM: ZINC_BAND.capOverhangM} : {}), ...(front.dormerParty ? {partyEdge: lm + w / 2 > mw / 2 ? 'right' as const : 'left' as const, frontOverhangM: 0.12, fasciaColour: PARTY_DORMER_FASCIA.colour, fasciaHeightM: PARTY_DORMER_FASCIA.heightM} : {}), ...((fw => fw ? {frontWall: fw} : {})(clearRoof(front.dormerWindow ? {apronM: front.dormerWindow.apron, sideM: round(Math.max(0.1, (w - front.dormerWindow.light) / 2)), ...(front.dormerWindow.tall !== undefined ? {headM: round(Math.max(0, dormerHeight(sh.roofRiseM) - front.dormerWindow.apron - front.dormerWindow.tall))} : {})} : front.dormerBody === 'timber' ? {apronM: TIMBER_DORMER.apronM, sideM: round(clamp(w * TIMBER_DORMER.sideShare, TIMBER_DORMER.sideMinM, TIMBER_DORMER.sideMaxM))} : undefined))), ...(front.dormerBody === 'stone' && front.dormerWindow && style === 'pediment' ? {aedicule: true} : {}), wallSurface: front.dormerBody === 'zinc-band' ? 'stone' as const : front.dormerBody === 'zinc' ? 'roof' as const : style === 'box' && front.dormerBody !== 'stone' || front.dormerBody === 'brick' ? 'wall' as const : front.dormerBody === 'stone' || front.dormerBody === 'timber' ? 'stone' as const : 'trim' as const, roofSurface: 'roof' as const}; }).filter((_, j) => !onTower.has(j % k)));
+      if (onTower.size + noRoom.size < k) elevation.dormers = seen(Array.from({length: k * count}, (_, j) => { const {left, w} = span(j % k), sh = shape(w), lm = round(flipX(place(Math.floor(j / k), left, w), w)), wr = round(w); return {id: `dormer-${j}`, leftM: lm, widthM: lm + wr > width ? Math.floor((width - lm) * 1000) / 1000 : wr, bottomM: dormerFoot, heightM: dormerHeight(sh.roofRiseM), depthM: 1.3, roofRiseM: deckRise(sh.roofRiseM, dormerHeight(sh.roofRiseM)), ...('frontOverhangM' in sh ? {frontOverhangM: sh.frontOverhangM} : {}), ...('roofProfile' in sh ? {roofProfile: sh.roofProfile} : {}), setbackM: front.dormerSize?.setback ?? placeOnMansard.setbackM, trimWidthM: 0.07, verticalBars: front.dormerBody === 'zinc-band' ? [1 / 3, 2 / 3] : front.dormerParty ? [] : front.dormerLights ? Array.from({length: front.dormerLights - 1}, (_, i) => round((i + 1) / front.dormerLights!)) : [.5], ...(front.dormerBody === 'zinc-band' ? {bodyColour: ZINC_BAND.cheek, capColour: ZINC_BAND.cap, frontOverhangM: ZINC_BAND.capOverhangM} : {}), ...(front.dormerParty ? {partyEdge: lm + w / 2 > mw / 2 ? 'right' as const : 'left' as const, frontOverhangM: 0.12, fasciaColour: PARTY_DORMER_FASCIA.colour, fasciaHeightM: PARTY_DORMER_FASCIA.heightM} : {}), ...((fw => fw ? {frontWall: fw} : {})(clearRoof(front.dormerWindow ? {apronM: front.dormerWindow.apron, sideM: round(Math.max(0.1, (w - front.dormerWindow.light) / 2)), ...(front.dormerWindow.tall !== undefined ? {headM: round(Math.max(0, dormerHeight(sh.roofRiseM) - front.dormerWindow.apron - front.dormerWindow.tall))} : {})} : front.dormerBody === 'timber' ? {apronM: TIMBER_DORMER.apronM, sideM: round(clamp(w * TIMBER_DORMER.sideShare, TIMBER_DORMER.sideMinM, TIMBER_DORMER.sideMaxM))} : undefined))), ...(front.dormerBody === 'stone' && front.dormerWindow && style === 'pediment' ? {aedicule: true} : {}), wallSurface, roofSurface: 'roof' as const}; }).filter((_, j) => !onTower.has(j % k) && !noRoom.has(j % k)));
     }
     // `dormerHoist`: one beam per dormer, over its frame in the pediment, from inside the dormer to `reach` in front of it.
     if (front.dormerHoist && elevation.dormers) {
@@ -1911,6 +1926,33 @@ export function shopDisplay(sf: {display?: string; head?: 'round' | 'segmental'}
   return out;
 }
 
+/**
+ * Dormers beside a raised crown on part of the front (`crownAt` / `crownBays` with a crown over the eaves): when an evenly
+ * spaced dormer would stand through the crown (more than 5 cm of overlap), the `k` dormers are spread over the roof left and
+ * right of it instead, shared by width, each span holding its dormers evenly with at least 0.15 m to the crown and the
+ * party walls; dormers that find no room are dropped (`dropped`). null when no evenly spaced dormer touches the crown, so
+ * such fronts stay byte-identical. Van Baerlestraat 22-30 (baerle-22-30 122051): two dormers on a 13.7 m front with its
+ * point crown on 0.3-0.7 stood half inside the crown wall (install audit opening-outside 2.9 m2).
+ */
+export function dormersBesideCrown(k: number, w0: number, mw: number, crown: [number, number], even: (i: number) => {left: number; w: number}): {spans: {left: number; w: number}[]; dropped: number} | null {
+  if (!Array.from({length: k}, (_, i) => even(i)).some(d => Math.min(crown[1], d.left + d.w) - Math.max(crown[0], d.left) > 0.05)) return null;
+  const free = [[0, crown[0]], [crown[1], mw]].map(([a, b]) => ({a, b, fits: Math.max(0, Math.floor((b - a - 0.15) / (w0 + 0.15)))}));
+  const total = free[0].b - free[0].a + free[1].b - free[1].a;
+  let left = Math.min(free[0].fits, Math.round(k * (free[0].b - free[0].a) / Math.max(total, 1e-9)));
+  let right = Math.min(free[1].fits, k - left);
+  left = Math.min(free[0].fits, k - right);
+  const spans: {left: number; w: number}[] = [];
+  for (const [n, f] of [[left, free[0]], [right, free[1]]] as const) {
+    const g = (f.b - f.a - n * w0) / (n + 1);
+    for (let i = 0; i < n; i++) spans.push({left: f.a + g + i * (w0 + g), w: w0});
+  }
+  return {spans, dropped: k - spans.length};
+}
+
+/** The surface a dormer's body is drawn in: host material (stone, wall, roof) or opening trim (`trim`). */
+export function dormerWallSurface(body: FrontIntent['dormerBody'], style: string): 'stone' | 'roof' | 'wall' | 'trim' {
+  return body === 'zinc-band' ? 'stone' : body === 'zinc' ? 'roof' : style === 'box' && body !== 'stone' || body === 'brick' ? 'wall' : body === 'stone' || body === 'timber' ? 'stone' : 'trim';
+}
 /** Depth of a dormer the fit draws (m) and of a mansard's flat top behind its face (historicPasses.ts addMansards). */
 export const DORMER_DEPTH_M = 1.3, MANSARD_TOP_DEPTH_M = 1.2;
 /**
