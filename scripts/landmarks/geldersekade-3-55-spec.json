@@ -1,0 +1,73 @@
+{
+ "id": "geldersekade-3-55",
+ "name": "Geldersekade 3-55",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": -70,
+  "pitchDeg": 12
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012182260 (Geldersekade 27-29) ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 18 panden",
+ "identity": {
+  "addresses": "panden 0363100012182598 Geldersekade 3; 0363100012182596 Geldersekade 5; 0363100012171923 Geldersekade 7; 0363100012171917 Geldersekade 11; 0363100012182263 Geldersekade 13; 0363100012182262 Geldersekade 15; 0363100012182437 Geldersekade 17; 0363100012182261 Geldersekade 21; 0363100012182259 Geldersekade 23-25; 0363100012182260 Geldersekade 27-29; 0363100012182441 Geldersekade 35; 0363100012182257 Geldersekade 39; 0363100012182361 Geldersekade 41; 0363100012182264 Geldersekade 43; 0363100012182448 Geldersekade 45; 0363100012182449 Geldersekade 47; 0363100012182447 Geldersekade 53; 0363100012182433 Geldersekade 55 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 1127-1144 (Geldersekade 3, 5, 7, 11, 13, 15, 17, 21, 23-25, 27-29, 35, 39, 41, 43, 45, 47, 53, 55); monument ensemble 7 (Geldersekade / Prins Hendrikkade), row 2"
+ },
+ "materialOverrides": {
+  "blue": "#403f3f",
+  "greyBrick": "#474d4f",
+  "copper": "#585b5a",
+  "pink": "#6e5446",
+  "brick": "#7a6256",
+  "bronze": "#4f5961",
+  "sandstone": "#5a4a42",
+  "stone": "#e8e5db",
+  "ochre": "#6f5434",
+  "concrete": "#2e2d2b",
+  "frame": "#ece9e0",
+  "dark": "#2a2b29",
+  "slate": "#575d5d",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Geldersekade 3-55",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "detachedStructures": [
+  {
+   "box": [
+    7.0,
+    -58.5,
+    32.0,
+    -29.0
+   ],
+   "evidence": "Geldersekade 3-7. Not a free-standing structure: a stretch of the row standing apart from the 39-47 stretch, the houses between (9, 19, 31-33, 37) not monuments of the ensemble and left to the generic city (BAG panden; Gemeente Amsterdam panorama recording_2025-06-17_08-04-10_03725, CC BY 4.0)."
+  },
+  {
+   "box": [
+    0.0,
+    -36.0,
+    24.5,
+    -6.0
+   ],
+   "evidence": "Geldersekade 11-17. Not a free-standing structure: a stretch of the row standing apart from the 39-47 stretch, the houses between (9 and 19) not monuments of the ensemble and left to the generic city (BAG panden; Gemeente Amsterdam panorama recording_2025-06-17_08-04-10_03720, CC BY 4.0)."
+  },
+  {
+   "box": [
+    -7.5,
+    -14.5,
+    18.0,
+    12.0
+   ],
+   "evidence": "Geldersekade 21-35. Not a free-standing structure: a stretch of the row standing apart from the 39-47 stretch, the houses between (19, 31-33 and 37) not monuments of the ensemble and left to the generic city (BAG panden; Gemeente Amsterdam panorama recording_2025-06-17_08-04-10_03716, CC BY 4.0)."
+  },
+  {
+   "box": [
+    -23.5,
+    43.0,
+    4.0,
+    62.5
+   ],
+   "evidence": "Geldersekade 53-55. Not a free-standing structure: a stretch of the row standing apart from the 39-47 stretch, the houses between (49-51) not monuments of the ensemble and left to the generic city (BAG panden; Gemeente Amsterdam panorama recording_2025-06-17_08-04-10_03706, CC BY 4.0)."
+  }
+ ]
+}
