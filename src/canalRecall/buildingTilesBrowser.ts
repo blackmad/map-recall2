@@ -20,6 +20,7 @@
  * a single request for the index rather than an assumption.
  */
 
+import type { WorldOverlay } from './stoopWorldOverlay.js';
 import { BoxGrid } from './engine/boxGrid.js';
 import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
 import { joinSegments, tilesPublishEnabled } from './segmentedGrouping.js';
@@ -372,6 +373,10 @@ export class BuildingTileStreamer {
    *  before they are adopted. Set before the first tile loads. */
   private tileEnricher?: TileEnricher;
   setTileEnricher(enricher: TileEnricher | undefined): void { this.tileEnricher = enricher; }
+  /** `?stoops=1` (stoopWorldOverlay.ts): a per-tile pass over world-v1 styled copies, which the enricher never sees.
+   *  Unset (the default), a world tile's features are exactly the baked ones. */
+  private worldOverlay?: WorldOverlay;
+  setWorldOverlay(overlay: WorldOverlay | undefined): void { this.worldOverlay = overlay; }
 
   /** A presentation step after `decorateBuildingFeature` (generic facades).
    *  Changing it restyles and resends the resident set once. */
@@ -723,6 +728,7 @@ export class BuildingTileStreamer {
     const enrichment = this.tileEnricher && !this.world
       ? this.tileEnricher(tile, controller.signal).catch(() => undefined)
       : undefined;
+    const overlaid = this.world && this.worldOverlay ? this.worldOverlay(tile, controller.signal).catch(() => undefined) : undefined;
     let retry = false;
     try {
       if (this.world) {
@@ -738,7 +744,9 @@ export class BuildingTileStreamer {
         const { features, styled } = assembleTile(wk, parts.values());
         if (!features.length) { if (parts.size === all.length) this.empty.add(key); return; }
         // A top-up keeps every held building's raw and baked objects, so its three.js chunks see the same features.
-        for (const [raw, out] of styled) if (!this.baked.has(raw as BuildingFeature)) this.baked.set(raw as BuildingFeature, out as BuildingFeature);
+        const overlay = overlaid ? await overlaid : undefined;
+        if (controller.signal.aborted || this.disposed) return;
+        for (const [raw, out] of styled) if (!this.baked.has(raw as BuildingFeature)) this.baked.set(raw as BuildingFeature, (overlay?.(out as never) ?? out) as BuildingFeature);
         const before = this.cache.entries().get(key);
         if (before && before.length === features.length && before.every((f, i) => f === features[i])) return;
         stampTile(features as BuildingFeature[]);

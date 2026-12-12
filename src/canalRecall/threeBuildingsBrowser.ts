@@ -1,3 +1,4 @@
+import { stoopWorldOverlay } from './stoopWorldOverlay.js';
 import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
@@ -346,7 +347,7 @@ export function lookupRetailChainLook(id: string, pand?: string | null): (Effect
 }
 
 export { setModelFronts, modelFrontsOn } from './modelFronts.js';
-export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
+export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, stoopWorldOverlay, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
 const KIT_PREFIX = 'kit:';

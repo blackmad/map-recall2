@@ -814,6 +814,9 @@ export class OwnWorldView implements WorldViewOracles {
       // Years, roof facts, then the rail infrastructure table (viaduct pands dropped, platform canopies cut): the one
       // composition the world compiler bakes into world-v1 cells too (gameTileEnricher.ts).
       city.setTileEnricher(gameTileEnricher(Facades, this.extractPath) as any);
+      // `?stoops=1` (stoopWorldOverlay.ts): world-v1 cells were compiled with the stoop reads stripped; the overlay stamps
+      // them back on the baked copies. Off (or `?houseSpecs=0`): no overlay, the world tiles as before.
+      { const api = W().CanalRecallThreeBuildings; if (api?.stoopWorldOverlay && api.houseSpecsEnabled?.(W().location?.search ?? '')) city.setWorldOverlay?.(api.stoopWorldOverlay(this.extractPath)); }
       this.decorateCity();
       void this.loadDecorationExtracts();
       if (!(await city.probe())) { this.fail('buildings', 'tiles not published'); return; }

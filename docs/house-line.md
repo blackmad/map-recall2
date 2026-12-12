@@ -1939,6 +1939,18 @@ poses build identical meshes (sha1 in `pose-frames.ts` output).
   planStoop already rails both sides of a side flight's landing (the flight's balustrade on one side, a level rail to
   the wall on the other); at door + 0.1 m that rail stood on the door's jamb and did not read.
 
+**Round 5 (browser frames: the flag drew no stoop in the game).** The page's default buildings are compiled world-v1
+cells, decorated at compile time with the stoop reads stripped (the compile runs flag off), and the page never runs the
+tile enricher on a world tile; only `?world=live` took the path the Node frames rendered. Asked in the page
+(tests/e2e/stoop-owner.spec.ts): every stoop pand at the three poses is drawn by the live generic mesher (`near:` +
+`extras:` chunks, drawn, no baked shell, kit or model). With `?stoops=1` the streamer now runs `stoopWorldOverlay.ts`
+over each world tile: it fetches the house-spec tile beside it and stamps decorate.ts `stoopReadPatch` (`specStoop` /
+`specNoStoop`, the one rule the live path uses too) on the baked copies. Off: no overlay is set, nothing is fetched.
+No world recompile is needed: the reads ship in the house-spec extract (published by the integrator). The page's
+buildings come from five bundles, not four: `build:canal-building-tiles` holds the streamer. `pose-frames.ts --source
+world` (the default) now renders the world-v1 copies with the overlay, as the page does; `--source tiles` is the live
+path and says so.
+
 **Round 4 (blind read of round 3: picked at 3 of 3; 409's stoop "a very good match").**
 - The raised fanlight is the painted one: slate glass (#3b4a51, the painted arch as lit) and three thin bars (0.022 m,
   the painted 3 px) fanning from the transom to 0.9 of the way to the arch, not a white glyph.

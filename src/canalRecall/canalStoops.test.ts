@@ -181,3 +181,42 @@ test('reads-v1: every read validates; Keizersgracht 409 is a side-right flight o
   // Keizersgracht 628-638 and Singel 298: doors at the pavement, read as no stoop.
   for (const id of ['0363100012176748', '0363100012175659', '0363100012177238']) assert.equal(file.reads.find(r => r.pandId === id)?.stoop, false, id);
 });
+
+// Round 5: the world-v1 path. Compiled cells carry no stoop reads; the overlay stamps the same patch withHouseSpec would.
+import { stoopReadsOf, stoopWorldOverlay, withStoopRead } from './stoopWorldOverlay.ts';
+import { stoopReadPatch } from './houseSpec/decorate.ts';
+import zlib from 'node:zlib';
+
+test('round 5: world overlay is unset with the flag off and stamps the read patch with it on', async () => {
+  const read = { kind: 'stone', flight: 'side-left', steps: 5 } as const;
+  const tile = { buildings: {
+    'NL.IMBAG.Pand.1': { v: { stoopRead: read } },
+    'NL.IMBAG.Pand.2': { v: { stoopRead: false } },
+    'NL.IMBAG.Pand.3': { v: { bays: 3 } },
+  } };
+  const gz = zlib.gzipSync(Buffer.from(JSON.stringify(tile)));
+  const urls: string[] = [];
+  const fetcher = (async (url: string) => { urls.push(url); return new Response(gz); }) as unknown as typeof fetch;
+  try {
+    resetStoops(false);
+    assert.equal(stoopWorldOverlay('/x', fetcher), undefined, 'off: no overlay, nothing fetched');
+    assert.equal(urls.length, 0);
+    resetStoops(true);
+    const overlay = stoopWorldOverlay('/x/', fetcher)!;
+    assert.equal(await overlay({ z: 16, x: 1, y: 2 }), undefined, 'only z14 house-spec tiles');
+    const apply = (await overlay({ z: 14, x: 8414, y: 5384 }))!;
+    assert.deepEqual(urls, ['/x/house-specs/14/8414/5384.json.gz']);
+    await overlay({ z: 14, x: 8414, y: 5384 });
+    assert.equal(urls.length, 1, 'one fetch per tile');
+    const baked = { type: 'Feature', properties: { id: 'NL.IMBAG.Pand.1', houseSpec: { bays: 3 }, specNoStoop: true }, geometry: null };
+    const got = apply(baked)!;
+    assert.deepEqual(got.properties.specStoop, stoopReadPatch({ stoopRead: read } as never).specStoop);
+    assert.equal(got.properties.specNoStoop, undefined, 'a read stoop replaces a compiled "no stoop"');
+    assert.deepEqual(got.properties.houseSpec, { bays: 3, stoopRead: read });
+    assert.equal(baked.properties.specNoStoop, true, 'the baked copy is not mutated');
+    assert.equal(apply({ properties: { id: 'NL.IMBAG.Pand.2' } })!.properties.specNoStoop, true);
+    assert.equal(apply({ properties: { id: 'NL.IMBAG.Pand.3' } }), undefined, 'no read: the baked object stands');
+    assert.equal(stoopReadsOf(tile.buildings as never).size, 2);
+    assert.equal(withStoopRead({ properties: { id: 'NL.IMBAG.Pand.9' } }, new Map()), undefined);
+  } finally { resetStoops(); }
+});

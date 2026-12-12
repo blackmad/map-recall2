@@ -285,10 +285,7 @@ export function houseSpecPatch(view: HouseSpecView, p: Props): Props {
   if (!SPEC_STOOPS_HELD && view.stoop && typeof view.stoop === 'object' && !Array.isArray(view.stoop)) patch.specStoop = view.stoop;
   // `?stoops=1` (canalStoops.ts): a panorama-read stoop draws (its fields over a stated presence), a read "no stoop"
   // draws none (no dice slabs either). Off, or no read: as before.
-  if (!SPEC_STOOPS_HELD && view.stoopRead !== undefined && stoopsOn()) {
-    if (view.stoopRead === false) patch.specNoStoop = true;
-    else if (typeof view.stoopRead === 'object' && !Array.isArray(view.stoopRead)) patch.specStoop = { ...(view.stoop ?? {}), ...view.stoopRead };
-  }
+  if (stoopsOn()) Object.assign(patch, stoopReadPatch(view));
   const recipe: SpecRecipe = {};
   if (!SPEC_BAYS_HELD && view.bays && view.bays > 0 && view.src?.bays !== 'default') recipe.bays = view.bays;
   // The measured wall, through the wall-colour rule (lifted lightness, measured hue); `?specWalls=0` keeps the period colour.
@@ -344,6 +341,16 @@ export function houseSpecPatch(view: HouseSpecView, p: Props): Props {
     patch.specRecipe = recipe;
   }
   return patch;
+}
+
+/** `?stoops=1` (canalStoops.ts): what a panorama stoop read stamps on the feature: a read stoop draws (its fields over a
+ *  stated presence) as `specStoop`, a read "no stoop" as `specNoStoop`; nothing without a read. The one rule for the live
+ *  tile path (withHouseSpec) and the world-v1 overlay (stoopWorldOverlay.ts). The caller checks the flag. */
+export function stoopReadPatch(view: Pick<HouseSpecView, 'stoop' | 'stoopRead'>): { specStoop?: unknown; specNoStoop?: true } {
+  if (SPEC_STOOPS_HELD || view.stoopRead === undefined) return {};
+  if (view.stoopRead === false) return { specNoStoop: true };
+  if (typeof view.stoopRead === 'object' && !Array.isArray(view.stoopRead)) return { specStoop: { ...(view.stoop ?? {}), ...view.stoopRead } };
+  return {};
 }
 
 /** Decorator step (after the register step, before decorateFacade). Same object back when nothing applies. */
@@ -482,7 +489,7 @@ export const HOUSE_SPECS_ZOOM = 14;
 /** Published extract directory, relative to the extract root. */
 export const HOUSE_SPECS_DIR = 'house-specs';
 
-async function readJson(response: Response): Promise<unknown> {
+export async function readJson(response: Response): Promise<unknown> {
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
