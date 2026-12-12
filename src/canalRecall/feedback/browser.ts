@@ -20,7 +20,8 @@ style.textContent = `
 .cf-button{font:13px system-ui;padding:8px 12px;border:1px solid #8b887f;border-radius:7px;background:#f7f4ec;color:#303b43;cursor:pointer;min-height:44px}
 .cf-note{margin:6px 14px 12px;align-self:flex-start}
 .cf-dialog{margin:auto;box-sizing:border-box;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid #8b887f;border-radius:12px;background:#f7f4ec;color:#303b43;font:14px/1.5 system-ui;z-index:1000}
-.cf-dialog::backdrop{background:#0008}.cf-dialog h2{margin:0 0 8px;font-size:18px;padding:0}.cf-dialog textarea{box-sizing:border-box;width:100%;min-height:100px;font:inherit;padding:8px;margin:8px 0}.cf-actions{display:flex;gap:8px;flex-wrap:wrap}.cf-preview{max-width:100%;max-height:220px;display:block;cursor:crosshair}.cf-dialog small{display:block}.cf-history{max-height:180px;overflow:auto}.cf-history p{border-top:1px solid #d4cfc3;padding-top:6px}.cf-dialog [role=status]{white-space:pre-wrap}.cf-dialog select{box-sizing:border-box;width:100%;font:inherit;padding:7px 8px;margin:4px 0 8px;border:1px solid #8b887f;border-radius:7px;background:#fff;color:#303b43}`;
+.cf-dialog::backdrop{background:#0008}.cf-dialog h2{margin:0 0 8px;font-size:18px;padding:0}.cf-dialog textarea{box-sizing:border-box;width:100%;min-height:100px;font:inherit;padding:8px;margin:8px 0}.cf-actions{display:flex;gap:8px;flex-wrap:wrap}.cf-preview{max-width:100%;max-height:220px;display:block;cursor:crosshair}.cf-dialog small{display:block}.cf-history{max-height:180px;overflow:auto}.cf-history p{border-top:1px solid #d4cfc3;padding-top:6px}.cf-dialog [role=status]{white-space:pre-wrap}.cf-dialog select{box-sizing:border-box;width:100%;font:inherit;padding:7px 8px;margin:4px 0 8px;border:1px solid #8b887f;border-radius:7px;background:#fff;color:#303b43}
+.cf-toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 14px;border-radius:8px;background:#303b43;color:#f7f4ec;font:14px/1.4 system-ui;z-index:1001}`;
 document.head.append(style);
 const dialog = document.createElement('dialog');
 dialog.className = 'cf-dialog';
@@ -43,9 +44,8 @@ let captured = '';
 let draftKey = '';
 let previousFocus: HTMLElement | null;
 let frozenGame: any;
-let saving = false;
 let buildPromise: Promise<unknown>;
-let capturePromise: Promise<void>;
+let capturePromise: Promise<string>;
 let readyCloud: typeof import('./cloud') | undefined;
 /** A WebGL canvas read outside its frame is fully transparent; JPEG makes it black. */
 function blank(c: HTMLCanvasElement) {
@@ -167,7 +167,7 @@ function open(options?: OpenOptions) {
   void cloud().then(api => { readyCloud = api; login.disabled = false; if (api.userLabel()) status.textContent = `Signed in as ${api.userLabel()}.`; }).catch(e => { login.disabled = false; status.textContent = (e as Error).message; });
   // Capture a fresh WebGL render in its render callback; no permanent drawing
   // buffer and no continuous screenshot cost during normal gameplay.
-  capturePromise = new Promise<void>(resolve => {
+  capturePromise = new Promise<string>(resolve => {
     const gameFrame = !current.map && current.canvas && (current.canvas.id === 'gameCanvas' || current.canvas === worldCanvas());
     const map = current.map || null;
     let done = false;
@@ -175,7 +175,7 @@ function open(options?: OpenOptions) {
       if (done) return; done = true;
       captured = snapshot(current); preview.src = captured; preview.hidden = !captured;
       dialog.querySelector('.cf-anchor')!.textContent = captured ? 'Tap the image to mark the spot you mean (optional).' : 'Page and view context will be included.';
-      resolve();
+      resolve(captured);
     };
     // 'render' fires after every painted frame, styled or still streaming, and
     // the drawing buffer is readable until the frame is composited.
@@ -186,14 +186,12 @@ function open(options?: OpenOptions) {
   });
 }
 function close() {
-  if (saving) return;
   dialog.close();
 }
 dialog.addEventListener('close', () => {
   if (frozenGame) { frozenGame._feedbackOpen = false; frozenGame.input.keys = {}; frozenGame.input.justPressed = {}; frozenGame = null; }
   previousFocus?.focus();
 });
-dialog.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
 // Keep shortcuts on modal buttons out of the game's window listeners.
 for (const event of ['keydown', 'keyup']) dialog.addEventListener(event, e => e.stopPropagation());
 dialog.addEventListener('keydown', event => {
@@ -215,24 +213,37 @@ dialog.querySelector('.cf-login')!.addEventListener('click', async () => {
   try { const api = readyCloud; if (!api) throw new Error('Connection is not ready. Try again.'); await api.signIn(); status.textContent = `Signed in as ${api.userLabel()}.`; }
   catch (e) { status.textContent = `Sign-in failed: ${(e as Error).message}`; }
 });
-saveButton.addEventListener('click', async () => {
-  if (saving || !text.value.trim()) { if (!saving) status.textContent = 'Write a note first.'; return; }
-  saving = true; saveButton.disabled = true; text.disabled = true; status.textContent = 'Saving to Firestore…';
-  try {
+/** A one-line notice outside the dialog, for a background save that failed. */
+function toast(message: string) {
+  const el = document.createElement('div');
+  el.setAttribute('role', 'status');
+  el.className = 'cf-toast';
+  el.textContent = message;
+  document.body.append(el);
+  setTimeout(() => el.remove(), 6000);
+}
+// Fire and forget (2026-12-12): the dialog closes on Save and the note goes up in the background. Everything the
+// note needs is taken now, so reopening the dialog for another note cannot change it; the draft stays in local
+// storage until the save lands, so a failed save is still there next time the dialog opens.
+saveButton.addEventListener('click', () => {
+  if (!text.value.trim()) { status.textContent = 'Write a note first.'; return; }
+  const sent = {
+    text: text.value, category, targetId: current.id, label: current.label, imageUrl: current.image?.currentSrc, anchor,
+    context: payload, subject,
+  };
+  const id = noteId, key = draftKey, builds = buildPromise, capture = capturePromise;
+  text.value = ''; noteId = crypto.randomUUID();
+  dialog.close();
+  void (async () => {
     const api = await cloud();
-    const build = await buildPromise;
-    await capturePromise;
-    const note = buildNote({
-      text: text.value, category, targetId: current.id, label: current.label, imageUrl: current.image?.currentSrc, anchor,
-      screenshot: captured, context: payload, subject, environment: await environment(build),
-    });
-    await api.save(noteId, note);
-    try { localStorage.removeItem(draftKey); } catch { /* optional local storage */ }
-    text.value = ''; noteId = crypto.randomUUID();
-    status.textContent = 'Saved to the feedback queue.';
-    dialog.close();
-  } catch (e) { status.textContent = `Not saved: ${(e as Error).message}\nYour draft is still here. Sign in if needed, then retry.`; }
-  finally { saving = false; saveButton.disabled = false; text.disabled = false; }
+    const note = buildNote({ ...sent, screenshot: await capture, environment: environment(await builds) });
+    await api.save(id, note);
+    try { if (localStorage.getItem(key) === sent.text) localStorage.removeItem(key); } catch { /* optional local storage */ }
+  })().catch(e => {
+    console.warn('[feedback] save failed', e);
+    try { if (!localStorage.getItem(key)) localStorage.setItem(key, sent.text); } catch { /* optional local storage */ }
+    toast(`Feedback not saved: ${(e as Error).message}. Your note is kept; open feedback to retry.`);
+  });
 });
 dialog.querySelector('.cf-history-button')!.addEventListener('click', async () => {
   try {
