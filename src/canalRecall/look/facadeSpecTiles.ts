@@ -5,6 +5,8 @@
  * tiles itself: the z14 tiles a chunk's footprints touch (a pand sits in a tile its footprint reaches), each fetched
  * once per worker and kept (the whole extract is ~0.5 MB gzip). The near chunk and the baked tier then pack one record.
  */
+import { stoopsOn } from '../canalStoops.js';
+import { stripStoopRead } from '../stoopEvidence.js';
 import { packFacadeRecordFor, FACADE_RECORD_BYTES, FACADE_RECORD_VERSION, type FacadeRecordInput, type FacadeSpecInput } from './facadeRecord.js';
 import type { FacadeRecordSet } from '../world/facadeStreams.js';
 
@@ -42,6 +44,14 @@ async function readJson(response: Response): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+/** The tile without its panorama stoop reads unless `?stoops=1` (stoopEvidence.ts stripStoopRead). */
+export function withoutStoopReads(tile: SpecTile): SpecTile {
+  if (stoopsOn()) return tile;
+  const out: SpecTile = {};
+  for (const [id, r] of Object.entries(tile)) { const t = stripStoopRead(r); if (t) out[id] = t; }
+  return out;
+}
+
 /** One worker's spec tiles: fetched once each (a missing tile is an empty one), looked up by pand id. */
 export class SpecTileTable {
   private readonly tiles = new Map<string, Promise<SpecTile>>();
@@ -50,7 +60,7 @@ export class SpecTileTable {
     let t = this.tiles.get(key);
     if (!t) {
       t = this.fetcher(`${this.base.replace(/\/$/, '')}/${SPEC_TILE_ZOOM}/${key}.json.gz`)
-        .then(async r => (r.ok ? (((await readJson(r)) as { buildings?: SpecTile })?.buildings ?? {}) : {}))
+        .then(async r => (r.ok ? withoutStoopReads(((await readJson(r)) as { buildings?: SpecTile })?.buildings ?? {}) : {}))
         .catch(() => ({}));
       this.tiles.set(key, t);
     }

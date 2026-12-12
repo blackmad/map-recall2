@@ -1852,6 +1852,78 @@ triangles.
 
 On the generic path the painted door is not raised, so the landing covers its lower part.
 
+#### Canal-belt stoops from evidence (`?stoops=1`, lane canal-stoops, 2026-12-12)
+
+A blind judge at three Keizersgracht/Singel rows (depth poses `dice-keizersgracht-172282`, `dice-singel-177238`,
+`dice-keizersgracht-175658`) said the real houses stand behind stoops and both game versions look bare. The component
+above was there; the evidence was not.
+
+**Coverage (canal belt = the Grachtengordel-West and -Zuid buurten, 3,450 pands, 264 drawn by an installed model).**
+`scripts/kit-stoep/census.ts` counts it:
+- 190 pands carry a spec stoop in the published extract (218 in today's staging): 184 register `stoep`, 5 block faces, 1 reviewed.
+- The register's raw text adds little beyond the parser's `\bstoep`: `stoephek` 4, a stone flight 1, `souterrain` 5 on
+  the RCE records' own pand ids (stoopEvidence.ts registerStoopWords). `bordes` names no belt house.
+- No house-row series in the belt draws a stoop yet.
+- About 6.5 % of belt pands have a stated stoop, so the text is silent on most of the stoops a rider sees. Silence is
+  not "no stoop" and not a licence for dice. At the third pose most houses (Keizersgracht 628-638, 644) have their door
+  at the pavement.
+
+**Panorama reads.** `scripts/kit-stoep/reads/*.json` (stoopEvidence.ts `StoopRead`) hold stoops read off the oblique
+crops of `kit-stoep/views.ts`:
+- Each read gives presence, flight, steps, under, rail, railStyle and a confidence, with the panorama ids.
+- `fromStoopRead` (adapters.ts) writes basement `stoop`/`none` and the stoop fields at source `vision-judge`.
+- build-house-specs reads the files.
+- view.ts keeps a read apart: `stoopRead`, the fields or `false`.
+- reads-v1 has 17 pands at the three poses (7 stoops, 10 none), from one reader, not blind-checked.
+
+**The flag.** `?stoops=1` (canalStoops.ts; `STOOPS=1` in Node; `__canalRecallStoops`; forwarded to the workers by
+withWorkerFlags) does three things:
+- A read stoop draws as `specStoop`. A read "no stoop" sets `specNoStoop`, which drops the slab stoop and keeps the doorstep.
+- Stone stoops take `STOOP_HARDSTONE` (#9a9fa3).
+- A souterrain window under a landing goes in the landing's street face, and the landing is a solid block
+  (stoopExtra.ts `landingFrontWindow`).
+- The stoop wall's `stoopWall` allowance is the stoop's alone: dice parts no longer use what is left of it.
+
+Off, the tile records are read through `stripStoopRead` by the enricher, facadeSpecTiles.ts and shellBake.ts. The
+staged extract with reads then equals the one built without them, record for record (8,161 pands, 0 differ). The three
+poses build identical meshes (sha1 in `pose-frames.ts` output).
+
+**Scripts.**
+- `kit-stoep/pose-row.ts` lists the pands a depth pose looks along, with their evidence.
+- `kit-stoep/pose-frames.ts` draws Node first-person frames at a depth pose: walls + extras, atlas, lit look.
+- `kit-stoep/census.ts` is the coverage count above.
+- Sheets: `map-recall2-worktrees/_pruned-sheets/depth-20261211/canal-stoops/<pose>/{pano,before,after}.png`.
+
+**Triangles.**
+- One stoop on the streamed path:
+  - front flight: plain 96, bars 120, ornate 184;
+  - side flight with a landing-face window: plain 104, bars 128, ornate 192;
+  - double flight: plain 144 to ornate 248.
+- Tile 8414/5384 (the three poses) is 2,294,926 triangles with the flag off and 2,294,969 with it on. Stoops displace
+  dice trim inside the 230-triangle building budget.
+
+**Reading at scale (proposed, not run).**
+1. Measure first: AHN height in a 0.3-1.5 m band in front of each door wall against the pavement. A raised block of
+   0.6-1.5 m over 1-2.5 m of wall is a stoop candidate (Node, free; bikes and cars are the noise).
+2. Then a Jev yes/no stoop plus a flight-direction choice on the two `views.ts` crops of each of the ~3,000 generic
+   belt pands. Jev read stoop 94 % right on J2, at pennies per crop. Calibrate on reads-v1 plus the five
+   `kit-stoep/validation` specs, and accept at `JEV_STOOP_P`.
+3. The local `qwen3-vl:8b` is the free fallback if it calibrates.
+
+Steps and `under` stay unstated unless read. The generic sill is the bel-etage default.
+
+**The kit still cannot say:**
+- the souterrain door beside (not under) the landing, with its own short flight down (Keizersgracht 407, Singel 290);
+- a winged or curved flight;
+- cast-iron newel posts and scrolls beyond the ornate ladder;
+- the raised door's own design: the leaf is a plain dark panel, and it drops when the ground storey has under
+  1.8 m over the landing (Keizersgracht 640);
+- the measured door position: the stoop stands at the generic wall's painted door.
+
+Dice parts on a stoop house: the K-stoep stoop wall dresses first, so it can win dice parts that a later wall won
+without it (Singel 296 gains shutters and flower boxes in the after frame). The rows rule (no dice on a described
+house) removes that.
+
 ### Front roofs on the recipe route (belt-jordaan, #366, 2026-11-10)
 
 `roof.source: front` and `roof.hip` used to work only in the block-face compile (`blockFace/compile.ts`

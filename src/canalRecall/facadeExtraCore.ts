@@ -62,6 +62,8 @@ export type ExtraContext = {
   bandM?: number;
   /** The house spec's stoop (decorate.ts `specStoop`, buildingRecipe/stoop.ts): the 'stoop' component draws it typed. */
   stoop?: StoopIntent;
+  /** `?stoops=1` (canalStoops.ts): a panorama read says this house has no stoop; the dice stoops draw nothing. */
+  noStoop?: true;
   /** Pavement depth in front of this wall for the stoop (wall to street centreline less half a carriageway), metres. */
   stoopReachM?: number;
   /** House rows (lane R): the series this wall's building draws; the extras' dice roll on it, so members agree. */

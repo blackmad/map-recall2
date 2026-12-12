@@ -14,6 +14,7 @@ import { BOX_TRIS, type ExtraContext, type ExtraSink, type V3, type WallFrame } 
 import { doorSpan } from './facadeOrnaments.js';
 import { emitStoop, planStoop, STOOP, type StoopIntent, type StoopPlan } from './buildingRecipe/stoop.ts';
 import type { RailSink } from './buildingRecipe/ironRailing.ts';
+import { STOOP_HARDSTONE, stoopsOn } from './canalStoops.ts';
 
 export const GENERIC_STOOP = {
   /** Landing height when the spec gives no steps: five 0.18 m risers. */
@@ -74,17 +75,54 @@ export function streamStoopTris(plan: StoopPlan): number {
  *  its landing guard is ~216 triangles, over a 180-triangle street wall; bars ~130, plain ~90. The iron stays black. */
 const RAIL_LADDER = ['ornate', 'bars', 'plain'] as const;
 
+/** A souterrain window in the landing's street face (`?stoops=1`): its white frame and dark glazing, viewer frame. */
+export type LandingWindow = { x0: number; x1: number; y0: number; y1: number; z: number };
+export const LANDING_WINDOW = {
+  /** The frame round the glazing (m), and how far each stands proud of the landing face. */
+  frameM: 0.07, frameOut: 0.02, glassOut: 0.035,
+  /** Glazing bottom as a share of the landing height; head this far under the landing top (the slab). */
+  sillShare: 0.3, headM: 0.22,
+  frame: '#ece9e0',
+} as const;
+
+/**
+ * `?stoops=1`: a souterrain window under a landing is in the landing's street face, the landing a solid block (the
+ * photos of Keizersgracht 409 and 407 and Singel 296: a white-framed grilled window in the cheek facing the street).
+ * The K-stoep plan puts it in the house wall behind two piers, which a rider sees past only head-on. Null for any other
+ * `under` (a souterrain door stays between the piers: Keizersgracht 399).
+ */
+export function landingFrontWindow(plan: StoopPlan): { plan: StoopPlan; window: LandingWindow } | null {
+  if (plan.under !== 'window') return null;
+  const L = plan.landing, eps = 1e-6;
+  const inLanding = (b: StoopPlan['boxes'][number]) => b.z0 === 0 && Math.abs(b.z1 - L.depth) < eps && b.x0 >= L.x0 - eps && b.x1 <= L.x1 + eps;
+  const boxes = plan.boxes.filter(b => b.part !== 'under' && !(b.part === 'body' && inLanding(b)));
+  boxes.unshift({ x0: L.x0, x1: L.x1, y0: 0, y1: L.top, z0: 0, z1: L.depth, part: 'body' });
+  const w = Math.min(STOOP.underWindow.widthM, L.x1 - L.x0 - 2 * STOOP.pierM), dc = (L.x0 + L.x1) / 2;
+  const y0 = L.top * LANDING_WINDOW.sillShare, y1 = L.top - LANDING_WINDOW.headM;
+  if (!(w > 0.3) || !(y1 - y0 > 0.25)) return { plan: { ...plan, boxes, under: 'closed' }, window: { x0: dc, x1: dc, y0, y1: y0, z: L.depth } };
+  return { plan: { ...plan, boxes, under: 'closed' }, window: { x0: dc - w / 2, x1: dc + w / 2, y0, y1, z: L.depth } };
+}
+const windowTris = (w: LandingWindow | null) => (w && w.x1 > w.x0 ? 2 * BOX_TRIS : 0);
+
 /** Draw the spec's stoop on this wall (atomic). True when drawn. */
 export function specStoopExtra(c: ExtraContext, s: ExtraSink): boolean {
   const got = genericStoopPlan(c);
   if (!got) { stoopExtraStats.noRoom++; return false; }
-  const stated = got.plan, room = s.room();
+  const front = stoopsOn() ? landingFrontWindow(got.plan) : null;
+  const stated = front?.plan ?? got.plan, room = s.room() - windowTris(front?.window ?? null);
   const ladder = RAIL_LADDER.slice(Math.max(0, RAIL_LADDER.indexOf(stated.railStyle as typeof RAIL_LADDER[number])));
   const plan = ladder.map(railStyle => ({ ...stated, railStyle })).find(p => streamStoopTris(p) <= room) ?? stated;
   if (plan.railStyle !== stated.railStyle) stoopExtraStats.simplified++;
-  const body = plan.material === 'brick' ? c.wallHex : plan.material === 'painted' ? GENERIC_STOOP.painted : GENERIC_STOOP.stone;
+  // `?stoops=1` (canalStoops.ts): stone is the canal belt's blue hardstone.
+  const body = plan.material === 'brick' ? c.wallHex : plan.material === 'painted' ? GENERIC_STOOP.painted : stoopsOn() ? STOOP_HARDSTONE : GENERIC_STOOP.stone;
   s.begin();
   emitStoop(plan, { body: wallSink(c, s, body), iron: wallSink(c, s, STOOP.ironHex), under: wallSink(c, s, STOOP.underHex) }, { stream: true });
+  const w = front?.window;
+  if (w && w.x1 > w.x0) {
+    const F = LANDING_WINDOW.frameM;
+    wallSink(c, s, LANDING_WINDOW.frame).box(w.x0 - F, w.x1 + F, w.y0 - F, w.y1 + F, w.z, w.z + LANDING_WINDOW.frameOut);
+    wallSink(c, s, STOOP.underHex).box(w.x0, w.x1, w.y0, w.y1, w.z, w.z + LANDING_WINDOW.glassOut);
+  }
   const kept = s.commit();
   if (kept) stoopExtraStats.drawn++; else stoopExtraStats.noBudget++;
   return kept;

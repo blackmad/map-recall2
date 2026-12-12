@@ -13,6 +13,8 @@
 import { isWallExposureFact } from './wallExposure.ts';
 import { SWATCHES } from '../buildingRecipe/intent.ts';
 import type { HouseSpecView, SpecLook } from './decorate.ts';
+import type { StoopIntent } from '../buildingRecipe/stoop.ts';
+import { STOOP_READ_SOURCE } from '../stoopEvidence.ts';
 import { fieldSources } from './resolve.ts';
 import { drawableDesign, frontBays, provenanceOf, type HouseSpec, type SpecIgnored } from './spec.ts';
 
@@ -120,9 +122,16 @@ export function specView(read: HouseSpec): HouseSpecView {
     if (front?.gable === 'cornice' && storeyPlanSource(spec, 'fronts/0/gable')) v.corniceCrown = true;
   }
   // A stoop (K-stoep #360): presence from the basement (register `stoep`, Jev, a hand read), the measured fields when stated.
+  // A panorama read (`vision-judge`, scripts/kit-stoep/reads) goes to `stoopRead` instead, drawn only under `?stoops=1`
+  // (canalStoops.ts): presence read -> stoopRead (no `stoop`); presence stated, fields read -> `stoop: {}` as before plus
+  // the read fields in stoopRead; a read "no stoop" (basement none) -> stoopRead false. Without a read, as before.
+  const basementSrc = src['fronts/0/basement'], fieldsSrc = src['fronts/0/stoop'];
+  const judged = (s: string | undefined) => s === STOOP_READ_SOURCE;
   if (front?.basement === 'stoop' || front?.basement === 'stoop-and-windows') {
-    v.stoop = (front.stoop ?? {}) as HouseSpecView['stoop']; v.src.stoop = src['fronts/0/stoop'] ?? src['fronts/0/basement'];
-  }
+    if (judged(basementSrc)) { v.stoopRead = (front.stoop ?? {}) as StoopIntent; v.src.stoop = basementSrc; }
+    else if (judged(fieldsSrc)) { v.stoop = {}; v.stoopRead = (front.stoop ?? {}) as StoopIntent; v.src.stoop = basementSrc; }
+    else { v.stoop = (front.stoop ?? {}) as HouseSpecView['stoop']; v.src.stoop = fieldsSrc ?? basementSrc; }
+  } else if (front?.basement === 'none' && judged(basementSrc)) { v.stoopRead = false; v.src.stoop = basementSrc; }
   const look = specLook(spec, src);
   if (look) { v.look = look.look; v.src.look = look.src; }
   // A shop ground storey: a stated shopfront, else the judge's pui. No shopfront on a front a photo source described in

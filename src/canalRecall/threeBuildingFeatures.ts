@@ -557,6 +557,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
   // wall nearest the street (threeBuildingMesh.ts stoopFor).
   if (p.specStoop && typeof p.specStoop === 'object' && building.extras) building.stoop = p.specStoop as StoopIntent;
+  // `?stoops=1` (canalStoops.ts): a panorama read "no stoop" (decorate.ts specNoStoop) draws no dice stoop either.
+  else if (p.specNoStoop === true && building.extras) building.noStoop = true;
   // Lane WG step 2 (houseSpec/routeAFields.ts): stated bands force the band-line components at the stated height.
   if (fieldsOf(p) && building.extras) {
     const draw = fieldsDraw(fieldsOf(p));

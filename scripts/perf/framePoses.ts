@@ -185,6 +185,11 @@ export const DEPTH_POSE_DEFS = [
   // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
   // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
  { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
+  // Rows rule (no dice on described houses): canal-belt rows of HouseSpec houses that lost dice hoist beams, white lintels
+  // and stoops, the rider at the city panorama's camera looking along the row (house:frames --prep-only picked the capture).
+  { name: 'dice-keizersgracht-172282', at: [4.884798, 52.367306] as LngLat, headingDeg: 5 },
+  { name: 'dice-singel-177238', at: [4.888101, 52.371657] as LngLat, headingDeg: 345 },
+  { name: 'dice-keizersgracht-175658', at: [4.891565, 52.363781] as LngLat, headingDeg: 235 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

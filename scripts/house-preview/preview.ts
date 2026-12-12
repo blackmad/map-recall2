@@ -359,7 +359,7 @@ function wallFrame(w: FrontWall) {
 let specTable: Map<string, FacadeSpecInput> | null = null;
 const previewSpecFor = () => { specTable ??= loadHouseSpecTable(EXTRACT, houseSpecsDir()); const t = specTable; return (id: string) => t.get(id); };
 type RecordPart = { record?: { walls: Float32Array; recs: Uint16Array; wallKinds: Uint8Array; inputs: FacadeRecordInput[] } };
-function concatChunks(parts: (RasterMesh & RecordPart & { ranges: Chunk['ranges'] })[]): RasterMesh & { ranges: { id: string; start: number; count: number }[] } {
+export function concatChunks(parts: (RasterMesh & RecordPart & { ranges: Chunk['ranges'] })[]): RasterMesh & { ranges: { id: string; start: number; count: number }[] } {
   const vn = parts.reduce((s, p) => s + p.layers.length, 0), tn = parts.reduce((s, p) => s + p.indices.length, 0);
   const out: RasterMesh & { ranges: { id: string; start: number; count: number }[] } = { positions: new Float32Array(vn * 3), uvs: new Float32Array(vn * 2), layers: new Uint8Array(vn), tints: new Uint8Array(vn * 4), accents: new Uint8Array(vn * 4), indices: new Uint32Array(tn), ranges: [] as { id: string; start: number; count: number }[] };
   // F1: record parts keep their record arrays (record indices offset past the earlier parts' records).
@@ -383,10 +383,10 @@ function concatChunks(parts: (RasterMesh & RecordPart & { ranges: Chunk['ranges'
   return out;
 }
 
-const SKY: Vec3 = [159, 184, 207];
+export const SKY: Vec3 = [159, 184, 207];
 /** Buildings of the pand's tile within this many metres of it share its chunk (see renderPand). */
 export const ROW_M = 30;
-async function png(img: { width: number; height: number; rgba: Uint8ClampedArray | Uint8Array }, file: string) {
+export async function png(img: { width: number; height: number; rgba: Uint8ClampedArray | Uint8Array }, file: string) {
   await sharp(Buffer.from(img.rgba.buffer, img.rgba.byteOffset, img.rgba.byteLength), { raw: { width: img.width, height: img.height, channels: 4 } }).flatten({ background: { r: SKY[0], g: SKY[1], b: SKY[2] } }).png().toFile(file);
 }
 const facadeImage = (img: { width: number; height: number; rgba: Uint8ClampedArray | Uint8Array }, ppm: number, topM: number): FacadeImage => {

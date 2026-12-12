@@ -17,6 +17,7 @@ import type { CanalHouse, GableType, WindowType } from '../facade/houseRecord.ts
 import { ELEMENT_COMPONENTS, registerYear, type PublishedFacts } from '../facade/registerRecipe.ts';
 import type { RegisterFinish } from '../facade/registerFacts.ts';
 import type { GableShape } from '../roofMesh.ts';
+import { STOOP_READ_MIN_CONFIDENCE, STOOP_READ_SOURCE, stoopReadIntent, type StoopRead } from '../stoopEvidence.ts';
 import { emptySpec, pandDigits, setSpecField, specStrength, toSpecLimit, uniqueLimits, type SpecLimit, type HouseSpec, type Prov, type SpecSource } from './spec.ts';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -227,6 +228,27 @@ export function fromJev(j: JevJudgement): HouseSpec {
   if (j.gable?.confident) put('fronts/0/gable', j.gable.value, j.gable.p);
   if (j.finish) put('palette/wallMaterial', j.finish.value, j.finish.p);
   if (j.stoop?.value) put('fronts/0/basement', 'stoop', j.stoop.p);
+  return spec;
+}
+
+// --- panorama stoop reads (lane canal-stoops, 2026-12-12) ---------------------------------------------------------
+/**
+ * A stoop read off a city panorama crop (scripts/kit-stoep/reads, stoopEvidence.ts StoopRead) as a spec: basement
+ * `stoop` with the read's fields, or basement `none` for a read "no stoop", at the read's confidence, source
+ * `vision-judge` (a typed read of a street-level crop; it ranks under the register, so a register `stoep` keeps the
+ * presence and the read only adds fields). houseSpec/view.ts keeps the read apart (`stoopRead`), drawn under `?stoops=1`.
+ */
+export function fromStoopRead(r: StoopRead): HouseSpec | null {
+  if (!(r.confidence >= STOOP_READ_MIN_CONFIDENCE && r.confidence <= 1)) return null;
+  const spec = emptySpec(pandDigits(r.pandId));
+  const v = r.views[0], ref = v ? `pano:${v.panoId}` : `stoop-read:${r.reader}`;
+  const put = (path: string, value: unknown) => {
+    setSpecField(spec, path, value);
+    spec.provenance[path] = { source: STOOP_READ_SOURCE, confidence: r.confidence, ref, at: dateOrNull(v?.date) };
+  };
+  put('fronts/0/basement', r.stoop ? 'stoop' : 'none');
+  const fields = r.stoop ? stoopReadIntent(r) : {};
+  if (Object.keys(fields).length) put('fronts/0/stoop', fields);
   return spec;
 }
 

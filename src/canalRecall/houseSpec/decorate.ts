@@ -16,6 +16,8 @@ import type { GableShape } from '../roofMesh.js';
 import { roofPlanForFeature } from '../roofMesh.js';
 import type { ArchitecturalRecipe } from '../streetAppearance.js';
 import type { StoopIntent } from '../buildingRecipe/stoop.ts';
+import { stoopsOn } from '../canalStoops.ts';
+import { stripStoopRead } from '../stoopEvidence.ts';
 import { eraOfYear } from '../facade/registerRecipe.js';
 import { SOURCE_STRENGTH } from '../facade/evidence.js';
 import { brickLiftOn } from '../look/brickLift.js';
@@ -61,6 +63,9 @@ export interface HouseSpecView {
   /** The street front has a stoop (basement `stoop*`): its measured fields (buildingRecipe/stoop.ts), `{}` when only
    *  its presence is known (register `stoep`, Jev). K-stoep #360. */
   stoop?: StoopIntent;
+  /** A stoop read off a city panorama (source `vision-judge`, lane canal-stoops): its fields (`{}` presence only) or false
+   *  for a read "no stoop". Drawn only under `?stoops=1` (canalStoops.ts); absent on every pand without a read. */
+  stoopRead?: StoopIntent | false;
   /** H11: the window look the front states (view.ts specLook). */
   look?: SpecLook;
   /** H11: a shop ground storey (true) or a quiet one (false). */
@@ -278,6 +283,12 @@ export function houseSpecPatch(view: HouseSpecView, p: Props): Props {
     if (p.registerFinish !== finish) patch.registerFinish = finish;
   }
   if (!SPEC_STOOPS_HELD && view.stoop && typeof view.stoop === 'object' && !Array.isArray(view.stoop)) patch.specStoop = view.stoop;
+  // `?stoops=1` (canalStoops.ts): a panorama-read stoop draws (its fields over a stated presence), a read "no stoop"
+  // draws none (no dice slabs either). Off, or no read: as before.
+  if (!SPEC_STOOPS_HELD && view.stoopRead !== undefined && stoopsOn()) {
+    if (view.stoopRead === false) patch.specNoStoop = true;
+    else if (typeof view.stoopRead === 'object' && !Array.isArray(view.stoopRead)) patch.specStoop = { ...(view.stoop ?? {}), ...view.stoopRead };
+  }
   const recipe: SpecRecipe = {};
   if (!SPEC_BAYS_HELD && view.bays && view.bays > 0 && view.src?.bays !== 'default') recipe.bays = view.bays;
   // The measured wall, through the wall-colour rule (lifted lightness, measured hue); `?specWalls=0` keeps the period colour.
@@ -483,7 +494,7 @@ async function readJson(response: Response): Promise<unknown> {
 /** Stamps `p.houseSpec` (the runtime view) on each pand of a z14 tile the extract has; a missing tile is no specs. */
 export function houseSpecEnricher(baseUrl: string, fetchImpl: typeof fetch = (...args) => fetch(...args), dir: string = HOUSE_SPECS_DIR) {
   const root = baseUrl.replace(/\/$/, '');
-  const windowsStamp = c19WindowsOn() || modernWindowsOn();
+  const windowsStamp = c19WindowsOn() || modernWindowsOn(), reads = stoopsOn();
   return async (tile: { z: number; x: number; y: number }, signal?: AbortSignal) => {
     if (tile.z !== HOUSE_SPECS_ZOOM) return undefined;
     let specs: HouseSpecTile['buildings'] | null = null;
@@ -496,7 +507,9 @@ export function houseSpecEnricher(baseUrl: string, fetchImpl: typeof fetch = (..
     if (!specs) return undefined;
     return (features: Array<{ properties?: Props }>) => {
       for (const f of features) {
-        const record = f.properties ? specs![String(f.properties.id ?? '')] : undefined;
+        const raw = f.properties ? specs![String(f.properties.id ?? '')] : undefined;
+        // A panorama stoop read (stoopEvidence.ts) is not there unless `?stoops=1`.
+        const record = raw && !reads ? stripStoopRead(raw) : raw;
         if (record?.v) f.properties!.houseSpec = record.v;
         // Lane C pass 4c: the front's stated window fields, read by bayLook.ts statedPick, only while the repainted cells are on.
         if (record?.d && windowsStamp) { const w = statedWindowsOf(record.d); if (w) f.properties!.houseSpecWindows = w; }

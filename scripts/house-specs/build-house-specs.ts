@@ -6,7 +6,8 @@ import path from 'node:path';
 import { SWATCHES } from '../../src/canalRecall/buildingRecipe/intent.ts';
 import { validateBlockFace } from '../../src/canalRecall/blockFace/intent.ts';
 import { registerFactsFromExtract } from '../../src/canalRecall/facade/registerRecipe.ts';
-import { fromBlockFace, fromRecipeIntent, fromRegisterFacts } from '../../src/canalRecall/houseSpec/adapters.ts';
+import { fromBlockFace, fromRecipeIntent, fromRegisterFacts, fromStoopRead } from '../../src/canalRecall/houseSpec/adapters.ts';
+import type { StoopRead } from '../../src/canalRecall/stoopEvidence.ts';
 import { fieldSources, resolveSpecs, strongestSource } from '../../src/canalRecall/houseSpec/resolve.ts';
 import { frontBays, specFields, validateSpec, type HouseSpec } from '../../src/canalRecall/houseSpec/spec.ts';
 import { recipeOptIn, toRecipe, withRoute } from '../../src/canalRecall/houseSpec/toRecipe.ts';
@@ -37,6 +38,7 @@ Sources, weakest first (facade/evidence.ts SOURCE_STRENGTH, author = reviewed):
   monument-facts.json                         monument-text         (fromRegisterFacts)
   scripts/block-face/faces/*/intent.json      streetlevel-measured  (fromBlockFace, one spec per house)
   scripts/building-recipes/houses/*/intent.json  the intent's sources (fromRecipeIntent, kind canal-house only)
+  scripts/kit-stoep/reads/*.json              vision-judge          (fromStoopRead: panorama stoop reads, drawn under ?stoops=1)
   scripts/house-specs/specs/<pandId>.json     hand-written specs, validated (validateSpec), usually source author
   scripts/house-specs/generated/<buurt>/<pandId>.json  house:describe output (H5): the merged spec of the writers (register, bag,
                                               pixel, Jev); a hand source on the same pand outranks every writer field by the ladder
@@ -71,10 +73,17 @@ if (args.includes('--publish')) {
 const parts = new Map<string, HouseSpec[]>();
 const installedPands = new Set<string>(); // pands drawn by a block face or an installed recipe house: they keep the recipe route
 const add = (s: HouseSpec | null) => { if (s) { const list = parts.get(s.pandId) ?? []; list.push(s); parts.set(s.pandId, list); } };
-const counts = { register: 0, faces: 0, faceHouses: 0, facesInvalid: [] as string[], recipeIntents: 0, recipeOther: 0, hand: 0, generated: 0, generatedInvalid: [] as string[], eavesNotFront: 0, fields: 0, fieldsTemplate: 0 };
+const counts = { stoopReads: 0, register: 0, faces: 0, faceHouses: 0, facesInvalid: [] as string[], recipeIntents: 0, recipeOther: 0, hand: 0, generated: 0, generatedInvalid: [] as string[], eavesNotFront: 0, fields: 0, fieldsTemplate: 0 };
 
 const facts = registerFactsFromExtract(json(path.join(EXTRACT, 'monument-facts.json')));
 for (const [id, f] of facts) { add(fromRegisterFacts(f, f.nr, id)); counts.register++; }
+
+// Panorama stoop reads (lane canal-stoops): basement stoop/none and the read's stoop fields, source vision-judge. The view
+// keeps them apart (houseSpec/view.ts stoopRead); the game draws them only under `?stoops=1` (canalStoops.ts).
+const STOOP_READS = path.join(ROOT, 'scripts/kit-stoep/reads');
+if (existsSync(STOOP_READS)) for (const f of readdirSync(STOOP_READS).filter(f => f.endsWith('.json')).sort()) {
+  for (const r of (json(path.join(STOOP_READS, f)).reads ?? []) as StoopRead[]) { const s = fromStoopRead(r); if (s) { add(validateSpec(s)); counts.stoopReads++; } }
+}
 
 // house:describe output (H5): the merged spec of one pand's writers. The register part is already added above and the merge is
 // idempotent (same source, same confidence, same date: the earlier part is kept), so the generated copy only adds what the register lacks.
@@ -302,7 +311,7 @@ writeFileSync(path.join(EXTRACT, 'staging/house-specs.templates.json'), JSON.str
 
 const fields = [...resolved.values()].reduce((n, s) => n + specFields(s).length, 0);
 console.log(`house specs: ${report.pands} pands (${fields} fields), ${report.tiled} tiled in ${report.tiles} tiles (${(bytes / 1024).toFixed(0)} kB gz), ${report.notInTiles} not in any building tile`);
-console.log(`  inputs: register ${counts.register}, block faces ${counts.faces} (${counts.faceHouses} houses, ${counts.facesInvalid.length} invalid), canal-house intents ${counts.recipeIntents} (${counts.recipeOther} other kinds skipped), hand specs ${counts.hand}, generated specs ${counts.generated}${counts.generatedInvalid.length ? ` (${counts.generatedInvalid.length} invalid: ${counts.generatedInvalid[0]})` : ''}`);
+console.log(`  inputs: register ${counts.register}, stoop reads ${counts.stoopReads}, block faces ${counts.faces} (${counts.faceHouses} houses, ${counts.facesInvalid.length} invalid), canal-house intents ${counts.recipeIntents} (${counts.recipeOther} other kinds skipped), hand specs ${counts.hand}, generated specs ${counts.generated}${counts.generatedInvalid.length ? ` (${counts.generatedInvalid.length} invalid: ${counts.generatedInvalid[0]})` : ''}`);
 console.log(`  pands with a field from: ${Object.entries(report.bySource).map(([k, n]) => `${k} ${n}`).join(', ')}; ${report.multiSource} from more than one source`);
 console.log(`  route: recipe ${report.route.recipe}, generic ${report.route.generic}`);
 console.log(`  runtime view: ${Object.entries(report.runtime).map(([k, n]) => `${k} ${n}`).join(', ')}`);

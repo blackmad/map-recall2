@@ -9,6 +9,7 @@
 // so a house keeps its extras between sessions; a per-wall and per-building box budget
 // keeps the triangle count bounded (see `EXTRA_BUDGET`).
 
+import { stoopsOn } from './canalStoops.js';
 import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
@@ -210,7 +211,9 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     // the dice stoop is the painted door's own doorstep, no longer a block across its lower third.
     if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) raisedDoor(c, s, c.base + g.plan.landing.top); } return; }
     const x = doorX(c); if (x == null || !c.groundLevel) return;
+    // A read "no stoop" (`?stoops=1`, c.noStoop) keeps the painted door's own doorstep and never the slab stoop.
     if (stoopDoorOn()) { doorStep(c, s); return; }
+    if (c.noStoop) return;
     for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE);
     // Railings belong to the stoop: as their own component they stood on the pavement with no steps
     // under them and read as stray pickets (user 2026-10-03: "bunch of weird artifacts here too").
@@ -218,6 +221,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'double-stoop', group: 'stoop', styles: ['canal'], p: 0.08, build: (c, s) => {
     const x = doorX(c); if (x == null || !c.groundLevel) return;
     if (stoopDoorOn()) { doorStep(c, s); return; }
+    if (c.noStoop) return;
     s.box(c.f, x - 0.7, x + 0.7, 0, 1.0, c.base, c.base + 0.75, STONE);
     for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE); } },
   // extrasGrid: never dice (cause 8 of the 12-11 triage: nothing read says a house has a light well; an unstated railing
@@ -782,6 +786,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (WINDOW_TRIM_COMPONENTS.has(comp.id)) state.trim = (state.trim ?? 0) + sink.tris.length - before;
     else if (sink.tris.length > before) (state.rooms ??= {})[comp.id] = room;
     if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); extraUsage.built?.(comp.id, comp.group, sink.tris.slice(before)); }
+    // `?stoops=1` (canalStoops.ts): the stoop wall's extra allowance (EXTRA_BUDGET.stoopWall) is the stoop's alone. Left
+    // over, it let dice parts in that the wall had no room for without a stoop (Singel 296 drew shutters and flower boxes).
+    if (comp.id === 'stoop' && c.stoop && !replay && stoopsOn()) sink.budget = Math.min(sink.budget, sink.tris.length + Math.max(0, remaining - EXTRA_BUDGET.stoopWall));
   }
   sink.budget = outer;
   if (street) streetDressed.add(sink);

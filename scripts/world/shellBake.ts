@@ -12,6 +12,8 @@
  * Not baked: host wall openings and the diagnostic surveyed envelopes; a building whose kit replaces it
  * (KIT_HIDE_IDS) is left out as the runtime leaves it out.
  */
+import { stoopsOn } from '../../src/canalRecall/canalStoops.ts';
+import { stripStoopRead } from '../../src/canalRecall/stoopEvidence.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -203,7 +205,8 @@ export function loadHouseSpecTable(extract: string, dir: string): Map<string, Fa
   if (!fs.existsSync(base)) return out;
   for (const x of fs.readdirSync(base)) for (const y of fs.readdirSync(path.join(base, x))) {
     const tile = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(base, x, y))).toString('utf8')) as { buildings: Record<string, { d: Record<string, unknown>; x?: Record<string, unknown>; s: Record<string, string> }> };
-    for (const [id, r] of Object.entries(tile.buildings ?? {})) out.set(id, { d: r.d, ...(r.x ? { x: r.x } : {}), s: r.s });
+    // A panorama stoop read (stoopEvidence.ts) is not there unless STOOPS=1.
+    for (const [id, raw] of Object.entries(tile.buildings ?? {})) { const r = stoopsOn() ? raw : stripStoopRead(raw); if (r) out.set(id, { d: r.d, ...(r.x ? { x: r.x } : {}), s: r.s }); }
   }
   return out;
 }

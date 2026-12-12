@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "generated": "2026-12-12",
+ "about": "Stoops read off city panoramas (data.amsterdam.nl, open data) at the three depth poses dice-keizersgracht-172282, dice-singel-177238, dice-keizersgracht-175658. One reader, not blind-checked. Flight as buildingRecipe/stoop.ts: side-right descends to the viewer's right facing the front. Pands left out: the reader could not place the stoop on the pand (Keizersgracht 413, 411, 401 scaffolded, 397; Singel 294/292, 288).",
+ "reads": [
+  {
+   "pandId": "0363100012172281",
+   "address": "Keizersgracht 409",
+   "stoop": true,
+   "flight": "side-right",
+   "steps": 6,
+   "under": "window",
+   "rail": "iron",
+   "railStyle": "plain",
+   "confidence": 0.9,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00844",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172281-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00842",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172281-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "stone front; landing cheek with a white-framed grilled souterrain window; a separate souterrain door left of the landing"
+  },
+  {
+   "pandId": "0363100012172280",
+   "address": "Keizersgracht 407",
+   "stoop": true,
+   "flight": "side-right",
+   "steps": 6,
+   "under": "window",
+   "rail": "iron",
+   "railStyle": "plain",
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00846",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172280-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00844",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172280-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "souterrain door right of the flight, down two steps (not drawn)"
+  },
+  {
+   "pandId": "0363100012172277",
+   "address": "Keizersgracht 405",
+   "stoop": true,
+   "under": "window",
+   "rail": "iron",
+   "confidence": 0.75,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00845",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172277-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "one view only: landing and railing seen, the flight is behind the near cheek"
+  },
+  {
+   "pandId": "0363100012169442",
+   "address": "Keizersgracht 403",
+   "stoop": false,
+   "confidence": 0.85,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00849",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012169442-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00847",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012169442-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "white ground-floor doors and windows at the pavement"
+  },
+  {
+   "pandId": "0363100012172341",
+   "address": "Keizersgracht 399",
+   "stoop": true,
+   "flight": "side-left",
+   "steps": 6,
+   "under": "door",
+   "rail": "iron",
+   "railStyle": "ornate",
+   "confidence": 0.75,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00852",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172341-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_00850",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012172341-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "double souterrain door with scrolled iron under the landing; scroll at the newel"
+  },
+  {
+   "pandId": "0363100012177238",
+   "address": "Singel 298",
+   "stoop": false,
+   "confidence": 0.9,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01471",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012177238-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01469",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012177238-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "two doors at the pavement, stucco ground floor"
+  },
+  {
+   "pandId": "0363100012177184",
+   "address": "Singel 296",
+   "stoop": true,
+   "flight": "side-right",
+   "steps": 4,
+   "under": "window",
+   "rail": "iron",
+   "railStyle": "bars",
+   "confidence": 0.85,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01470",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012177184-l.jpg"
+    },
+    {
+     "panoId": "b_20241211_1256_Track20_Sphere_00141",
+     "date": "2024-12-11",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012177184-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "grilled souterrain opening in the landing cheek; turned newel at the foot"
+  },
+  {
+   "pandId": "0363100012177167",
+   "address": "Singel 290",
+   "stoop": true,
+   "flight": "side-right",
+   "steps": 4,
+   "under": "closed",
+   "rail": "iron",
+   "railStyle": "bars",
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01466",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012177167-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01464",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012177167-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "plain stone landing block; souterrain door to its left (not drawn)"
+  },
+  {
+   "pandId": "0363100012171368",
+   "address": "Singel 282-284",
+   "stoop": false,
+   "confidence": 0.85,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01461",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012171368-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_04-42-37_01179",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012171368-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "shop ground floor at the pavement"
+  },
+  {
+   "pandId": "0363100012165049",
+   "address": "Keizersgracht 644",
+   "stoop": false,
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "TMX7316010203-002985_pano_0003_000143",
+     "date": "2023-02-27",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012165049-l.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "door at the pavement under the number 644"
+  },
+  {
+   "pandId": "0363100012175658",
+   "address": "Keizersgracht 640",
+   "stoop": true,
+   "flight": "side-right",
+   "steps": 8,
+   "rail": "iron",
+   "railStyle": "ornate",
+   "confidence": 0.85,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00258",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012175658-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00256",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012175658-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "long flight, scrolled iron at the foot; a door at pavement level beside the flight"
+  },
+  {
+   "pandId": "0363100012175659",
+   "address": "Keizersgracht 638",
+   "stoop": false,
+   "confidence": 0.85,
+   "views": [
+    {
+     "panoId": "TMX7316010203-002985_pano_0003_000140",
+     "date": "2023-02-27",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012175659-l.jpg"
+    },
+    {
+     "panoId": "TMX7316010203-003014_pano_0005_000106",
+     "date": "2023-03-27",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012175659-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "door at the pavement under 638"
+  },
+  {
+   "pandId": "0363100012571490",
+   "address": "Keizersgracht 636",
+   "stoop": false,
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "TMX7316010203-002985_pano_0003_000139",
+     "date": "2023-02-27",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012571490-l.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts",
+   "note": "door at the pavement under 636"
+  },
+  {
+   "pandId": "0363100012176750",
+   "address": "Keizersgracht 634",
+   "stoop": false,
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "TMX7316010203-002988_pano_0021_000079",
+     "date": "2023-03-06",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176750-l.jpg"
+    },
+    {
+     "panoId": "TMX7316010203-002951_pano_0018_000120",
+     "date": "2023-01-30",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176750-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts"
+  },
+  {
+   "pandId": "0363100012176751",
+   "address": "Keizersgracht 632",
+   "stoop": false,
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00253",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176751-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00251",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176751-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts"
+  },
+  {
+   "pandId": "0363100012176749",
+   "address": "Keizersgracht 630",
+   "stoop": false,
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "b_20250115_1329_Track12_Sphere_00036",
+     "date": "2025-01-15",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176749-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00250",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176749-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts"
+  },
+  {
+   "pandId": "0363100012176748",
+   "address": "Keizersgracht 628",
+   "stoop": false,
+   "confidence": 0.8,
+   "views": [
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00251",
+     "date": "2025-06-16",
+     "side": "l",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176748-l.jpg"
+    },
+    {
+     "panoId": "recording_2025-06-16_06-21-55_00249",
+     "date": "2025-06-16",
+     "side": "r",
+     "crop": "_pruned-sheets/depth-20261211/canal-stoops/reads/0363100012176748-r.jpg"
+    }
+   ],
+   "reader": "opus 5.5 (lane canal-stoops), oblique crops from scripts/kit-stoep/views.ts"
+  }
+ ]
+}
