@@ -22,7 +22,7 @@ const BASE: Record<string, string> = {
 };
 test('every lane flag off is byte-identical to the base on HEMA and Club 204', () => {
   for (const [name, b, s] of [['hema', hema, hemaStreets], ['club', club, clubStreets]] as const)
-    for (const mode of ['walls', 'rooms', 'cellRooms'] as const) assert.equal(chunkDigest(build(b, s, mode, LANE_OFF)), BASE[`${name}:${mode}`], `${name} ${mode}`);
+    for (const mode of ['walls', 'rooms', 'cellRooms'] as const) assert.equal(chunkDigest(build(b, s, mode, { ...LANE_OFF, chainFrontOnce: false, specFit: false, chainUnits: false, hotelPlain: false, cornerMeet: false })), BASE[`${name}:${mode}`], `${name} ${mode}`);
 });
 
 test('cell pane range ids: per tile, and the building they belong to', () => {
