@@ -15,6 +15,22 @@
 - **Left broken, as it already was.** The Da Costa neighbourhood server (`scripts/da-costa-block/serve-neighbourhood.mjs`) still calls the removed `publish-demo.ts` and serves the removed panorama audit; the study it served was retired on 2026-10-01 (TODO).
 - **Gate.** 1,117 passed, 0 failed in 3.1 minutes on main `f326b581c1` plus this change; `test:check-canal` 70/70; lint green; `server.ts` loads; no npm script names a removed file.
 
+## Round 52 (2026-12-12): return openings recessed, return grids only where photographed, FSQ units
+
+- **Recessed return openings (depth session, 296085e800).** Every return opening is cut through the wall with 10 cm
+  reveals; frames 3 cm in, glass at the back, leaves 8 cm in, doors on a 12 cm step; winding from each quad's normal.
+  Nothing lies on the wall face, so all 24 faces refused in round 51 pass the audit. Fifth export of the 54 faces:
+  refused none; the 21 FORCE faces fail identically with returns off (their fronts; lane face-fronts-audit).
+- **Return upper reads (89c8e36ad2).** All 86 painted return edges read against their panoramas: 64 windows, 9 blank,
+  13 unseen; the grid had been invented on 22. New intent field `returns.upper` with a receipt per read; the grid draws
+  only on `windows` (at `perStorey` when read); blank, unseen or unread returns keep the row's plain wall (unstated is
+  never dice). `RETURN_UPPER_READS=0` restores the old grid. Checked in game at Marnix 169033.
+- **FSQ units (lane fsq-units, ed68207838).** An FSQ add whose address is another unit than its pand's holder
+  (`otherAddressUnit`) is seated as its own unit on a street wall no other unit uses, at most 8 m wide; `fsqUnits` marks
+  it and `?retailFsq=0` drops it. 8 held adds: 1 seated (TTH at 48A beside the Frederik Hendrikstraat 81 AH), 7
+  rightly not. The 2024 panorama of 48A shows scaffolding, so the front is not photo-checked.
+- Still open: a return's own wall colour (Marnix pink vs dark red, Hudsonhof olive), blank-wall features.
+
 ## Round 51 (2026-12-12): return parts face the street, stoops on 23 monument rows, TTH moved, two retirements
 
 - **Returns face outward (depth session, 97fa81da6e).** `wallPainter`'s flip sign was inverted: every frame, pane, door
