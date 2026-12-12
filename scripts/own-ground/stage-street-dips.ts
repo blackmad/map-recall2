@@ -29,7 +29,7 @@ if (process.argv.includes('--publish')) {
 }
 
 const box = arg('cells')?.split(',').map(r => r.split('..').map(Number));
-const fresh = async () => { const s = new GroundStore(read, { parks: false, roads: false, rails: false, courtyards: false, groundExtras: false, openGround: false, moorings: false, piers: false }); await s.init(); return s; };
+const fresh = async () => { const s = new GroundStore(read, { parks: false, roads: false, rails: true, courtyards: false, groundExtras: false, openGround: false, moorings: false, piers: false }); await s.init(); return s; };
 let store = await fresh();
 const keys = [...store.osmCells].filter(k => { if (!box) return true; const [x, y] = k.split('_').map(Number); return x >= box[0][0] && x <= box[0][1] && y >= box[1][0] && y <= box[1][1]; }).sort();
 rmSync(STAGE, { recursive: true, force: true });
