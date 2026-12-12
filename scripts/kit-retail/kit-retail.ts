@@ -29,7 +29,7 @@ import {measuredBoard} from '../../src/canalRecall/retailChainBoards.ts';
 import {indieTemplateForTags} from '../../src/canalRecall/retailIndependents.ts';
 import {CHAIN_TEMPLATES, templateForTags} from '../../src/canalRecall/retailTemplates.ts';
 import {applySideReads, bearingOf, parseSideFaceReads, readFor, type SideFaceRead, type SideFaceReads} from '../../src/canalRecall/kitRetail/sideFaceReads.ts';
-import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, sideShopEvidence, sideStreetFaces, fillIntentSlots, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
+import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, fillIntentSlots, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const BASE = 'public/data/extracts/amsterdam', FACES = 'scripts/block-face/faces', HOUSES = 'scripts/building-recipes/houses';
@@ -57,10 +57,10 @@ const chainTemplateOf = (tags: Record<string, string>) => { const t = templateFo
 const FRONT = new Set(['residential', 'living_street', 'pedestrian', 'unclassified', 'tertiary', 'secondary', 'primary', 'tertiary_link', 'secondary_link', 'primary_link', 'cycleway', 'busway']);
 const B = 100, key = (x: number, y: number) => `${Math.floor(x / B)},${Math.floor(y / B)}`;
 const streetBuckets = new Map<string, Seg[]>();
-for (const w of readJson(`${BASE}/streets-routing.json`) as {highway?: string; path?: number[][]; paths?: number[][][]}[]) {
+for (const w of readJson(`${BASE}/streets-routing.json`) as {name?: string; highway?: string; path?: number[][]; paths?: number[][][]}[]) {
   if (w.highway && !FRONT.has(w.highway)) continue;
   for (const p of w.paths ?? (w.path ? [w.path] : [])) for (let i = 1; i < p.length; i++) {
-    const a = lngLatToRd(p[i - 1][1], p[i - 1][0]) as P2, b = lngLatToRd(p[i][1], p[i][0]) as P2, s = {a, b};
+    const a = lngLatToRd(p[i - 1][1], p[i - 1][0]) as P2, b = lngLatToRd(p[i][1], p[i][0]) as P2, s = {a, b, ...(w.name ? {name: w.name} : {})};
     for (const k of new Set([key(a[0], a[1]), key(b[0], b[1]), key((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)])) (streetBuckets.get(k) ?? streetBuckets.set(k, []).get(k)!).push(s);
   }
 }
@@ -112,8 +112,12 @@ async function pandInput(facts: BuildingFacts, intent: CanalHouseIntent, use: Pa
   const evidence: PandGroundUse = {...(use ?? {}), osm: [...(use?.osm ?? []), ...(live ? [{lngLat: live.at, tags: {shop: live.template}}] : [])]};
   const frontSeg = {a: front.endpointsRD[0] as P2, b: front.endpointsRD[1] as P2};
   const found = sideStreetFaces(rings, front.outwardNormalRD as P2, obstacles, streets).filter(s => !modelled(s))
-    .map(s => ({...s, why: sideShopEvidence(s, frontSeg, front.street, evidence, frontIsShop, p => lngLatToRd(p[0], p[1]) as P2)}))
-    .filter((s): s is typeof s & {why: NonNullable<typeof s.why>} => !!s.why);
+    // Lane shopfront-feedback-20261212 (kitRetail.ts SIDE_EVIDENCE): an OSM shop reaches the sides within 6 m of it, a
+    // BAG unit 9 m round the corner with the front; a side the panorama read as shop or partial keeps the old reach
+    // (the read bounds it below, applySideReads).
+    .map(s => { const r = readFor(reads, intent.pandId, bearingOf(s.n)), seen = r?.v === 'shop' || r?.v === 'partial'; return {...s, seen, why: sideShopEvidence(s, frontSeg, front.street, evidence, frontIsShop, p => lngLatToRd(p[0], p[1]) as P2, seen ? null : SIDE_EVIDENCE)}; })
+    .filter((s): s is typeof s & {why: NonNullable<typeof s.why>} => !!s.why)
+    .flatMap(({seen, ...s}) => { const c = seen ? s : sideShopExtent(s, frontSeg, s.why); return c ? [c] : []; });
   const {kept: sides, vetoed, clipped} = applySideReads(intent.pandId, found, frontSeg, reads);
   if (vetoed.length) vetoedOf.set(intent.pandId, vetoed.map(s => ({lengthM: s.lengthM, why: s.why, bearingDeg: bearingOf(s.n), read: s.read.v, conf: s.read.conf})));
   clippedCount.n += clipped.length;
