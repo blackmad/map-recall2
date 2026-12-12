@@ -63,6 +63,8 @@ export function worldV1Enabled(search: string = typeof location !== 'undefined' 
     if (params.get('terraceRows') === '1' && asked !== 'v1') return false;
     // Roof edges (roofs/roofEdge.ts): the rebuilt cells bake the dark coping; `?roofEdge=0` forces live tiles to draw old lips.
     if (params.get('roofEdge') === '0' && asked !== 'v1') return false;
+    // The centrum look (`?centrumLook=1`, centrumLook/flag.ts): the cells bake no look records, so the flag draws the live tiles.
+    if (params.get('centrumLook') === '1' && asked !== 'v1') return false;
     return !(asked === 'live' || asked === '0' || asked === 'off' || asked === 'tiles');
   } catch { return true; }
 }

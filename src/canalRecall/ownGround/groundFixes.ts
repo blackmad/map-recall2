@@ -119,8 +119,8 @@ export const GROUND_TRIALS = [
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
 
-/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038; drapeSeal and zonePlateaus, lane feedback-late round 2, zonePlateaus after rides at Ten Katestraat, the Leidsestraat tram and a Nieuw-West forecourt; railLight, classicSpan and deckBisect after the 12-12 A/B round). */
-export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus', 'railLight', 'classicSpan', 'deckBisect']);
+/** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038; drapeSeal and zonePlateaus, lane feedback-late round 2, zonePlateaus after rides at Ten Katestraat, the Leidsestraat tram and a Nieuw-West forecourt; railLight, classicSpan and deckBisect after the 12-12 A/B round; laneStrips and stopIslands after lane street-leftovers round 3's first-person A/B, integrator round 47; streetDips after round 5 lifted the footways beside the Lelylaan culvert, its fills read from street-dips-v1, `?streetDips=0` turns it off). */
+export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus', 'railLight', 'classicSpan', 'deckBisect', 'laneStrips', 'stopIslands', 'streetDips']);
 
 /** Whether a trial is on for a cell: the page's word if it gave one, else the default. */
 export function trialOn(flags: GroundTrialFlags | undefined, t: GroundTrial): boolean {

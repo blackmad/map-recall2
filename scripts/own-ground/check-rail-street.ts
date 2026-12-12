@@ -31,7 +31,7 @@ export const RAIL_STREET_SPOTS: readonly RailStreetSpot[] = [
   { id: 'arlandabrug-tram', item: '#12 road and rail looks very broken', label: 'Arlandabrug: the tram and rail crossing the road; the west approach decked over the footway under it', at: [4.8445, 52.3861], radiusM: 150, maxAfterM: 0, minBeforeM: 40, spans: 0 },
   // UNFIXED, and not class b (lane rails-classb): a tram at grade whose bed stands its normal 0.3-0.4 m over the klinker
   // and cycle strips beside it (no street under it; the streets crossing it lie within 0.1 m of the floor).
-  { id: 'kimpoweg-rails', item: '#13 weird uncovering effect on rails', label: 'Kimpoweg by the Brettenpad: tram runs at 4.8392,52.3860-52.3866 (UNFIXED: the beige ramp is class c; the tram bed stands 0.3-0.4 m over the paving beside it, class a)', at: [4.8402, 52.3854], radiusM: 150, maxAfterM: 84, minBeforeM: 84, spans: 0 },
+  { id: 'kimpoweg-rails', item: '#13 weird uncovering effect on rails', label: 'Kimpoweg by the Brettenpad: tram runs at 4.8392,52.3860-52.3866 (UNFIXED (before 82 m since the stopIslands/laneStrips defaults, round 47): the beige ramp is class c; the tram bed stands 0.3-0.4 m over the paving beside it, class a)', at: [4.8402, 52.3854], radiusM: 150, maxAfterM: 84, minBeforeM: 80, spans: 0 },
   { id: 'radarweg-underpass', item: '#16 this all looks very broken height / rails', label: 'Radarweg and the rail trench west of Sloterdijk', at: [4.836, 52.3893], radiusM: 150, maxAfterM: 0, minBeforeM: 0 },
   // Lane rails-classb: the Piet Kranenbergpad passing under the Schiphol line at the Ringweg-Zuid, 1.5 m under the floor
   // on both sides (an untagged underpass): one deck span; the bed no longer walls the path in.

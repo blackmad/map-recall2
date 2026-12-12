@@ -28,6 +28,7 @@ import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor,
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
+import { runDesignSeedOf } from './look/runDesign.js';
 import { paletteFor } from './bayTextures.js';
 import { statedWindowsOfProps, C19_CORRECTED } from './look/c19Windows.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
@@ -321,6 +322,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
+  // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's storey and ground scale and crown
+  // extras are its run's (the mesher reads it). Off, no run or described: unset, as before.
+  const runDesign = runDesignSeedOf(p);
+  if (runDesign) building.runDesign = runDesign;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
@@ -770,6 +775,10 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
       // Continue into local facade context below: coarse LOD drops relief and
       // shaped roofs, while its existing cheap window cells keep the street rhythm.
     }
+    // The centrum look (`?centrumLook=1`, centrumLook/generate.ts): far off, a look front's gable is its outline, a plain
+    // point at its rise with no attic lights, stone, dress or steps (the full crown stays on the detail tier); with the
+    // full crowns the look cost 85 % more shell triangles at Prins Hendrikkade. Absent the stamp, nothing changes.
+    if (building && flat && f.properties.centrumLook === true && building.specRecipe?.subFronts?.some(sf => sf.step?.crown)) building.specRecipe = { ...building.specRecipe, subFronts: building.specRecipe.subFronts.map(sf => sf.step?.crown ? { ...sf, step: { ...sf.step, crown: { shape: 'point' as const, riseM: sf.step.crown.riseM, attic: 0 }, gable: 'plain' as const } } : sf) };
     if (building && mode !== 'shell' && profiles.length && !f.properties.kitWall && !f.properties.frontCarrier && !f.properties.largeTier && !f.properties.gardenShed && !building.industrial) {
       const localProfiles = profilesNearBuilding(profiles, building.polygons);
       if (!localProfiles.length) return building;

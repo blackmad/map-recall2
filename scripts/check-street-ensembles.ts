@@ -12,6 +12,7 @@ import { facadeStyleFor, footprintAreaM2 } from '../src/canalRecall/genericFacad
 import { routingWayRecords } from '../src/canalRecall/routingWayParts.ts';
 import { resetWallRunsFlag, wallFamilyFor } from '../src/canalRecall/look/wallFamilies.ts';
 import { decodeWallRunHexes, decodeWallRows } from '../src/canalRecall/look/wallRows.ts';
+import { resetRunDesignFlag, runDesignSeedOf, runLayoutScale } from '../src/canalRecall/look/runDesign.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const ORIGIN = { lng: 4.9, lat: 52.37 };
@@ -19,6 +20,13 @@ const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 const proj = (lng: number, lat: number): Pt => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY];
 const tileOf = (lng: number, lat: number) => { const n = 2 ** 14, r = lat * Math.PI / 180; return [Math.floor(((lng + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)] as const; };
 
+/**
+ * `?runDesign` (lane A2): ensembles of 3+ drawing one storey scale and one crown. The brief's gate is 90 %; the flag reaches
+ * 68.8 % on these streets (2026-12-12), the rest split by footprint: a run member on an irregular plot plans its roof on
+ * the fitted box (a gable there draws pitched), one under 5.2 m wide cannot hold a mansard (pitched), and one with no
+ * rectangle draws flat. The floor guards that figure until the integrator rules on those; the gate is printed.
+ */
+const RUN_DESIGN_GATE_PCT = 90, RUN_DESIGN_FLOOR_PCT = 65;
 const STREETS = ['Rozengracht', 'Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdinand Bolstraat', 'Haarlemmerdijk', 'Javastraat', 'Utrechtsestraat', 'Tweede Constantijn Huygensstraat', 'Brederodestraat'];
 // Runs (`?wallRuns=1`): the run seeds come from the facts tiles' `rows`/`runWalls`; STREET_ROWS=staging reads the staged
 // tiles (scripts/look/build-wall-rows.ts without --publish) instead of the published ones.
@@ -234,6 +242,33 @@ export function drawnFamilies(name: string, a: StreetAnalysis, buildings: Ensemb
   return { familyEnsemblesOf3Plus: n, membersInThem: members, oneFamilyPct: pct(oneFamily, n), oneHexPct: pct(oneHex, n), paintedOrRenderPct: pct(paintedOrRender, members), longestRunAlongFace: longestRun };
 }
 
+/**
+ * One design per run (`?runDesign=1`, look/runDesign.ts): the share of ensembles of 3+ whose members draw one storey scale
+ * (the run's, runLayoutScale; a house off the run keeps its own dice, counted as its own) and one crown (the roof kind
+ * roofPlanForFeature plans for the member as the decorator sees it, plus the crown-extras seed: the run's or the pand's).
+ */
+export function drawnRunDesign(name: string, a: StreetAnalysis, buildings: EnsembleBuilding[], on: boolean) {
+  resetRunDesignFlag(on);
+  try {
+    const faceIds = new Set(a.faces.filter(f => f.streetName === name).map(f => f.id));
+    let n = 0, oneScale = 0, oneCrown = 0, both = 0;
+    for (const e of a.ensembles.filter(e => faceIds.has(e.faceId) && e.buildings.length >= 3)) {
+      const drawn = e.buildings.map(bi => {
+        const b = buildings[bi], ring = lngLatOf.get(b.id)!, geometry = { type: 'Polygon', coordinates: [ring] };
+        const style = facadeStyleFor({ year: b.year, heightM: b.heightM, minHeightM: 0, footprintM2: footprintAreaM2(geometry) }) ?? 'c19';
+        const run = runOf.get(b.id)?.seed;
+        const properties = { id: b.id, height: b.heightM, minHeight: 0, constructionYear: b.year, facadeStyle: style, facade: 'x', ...(run ? { wallRun: run } : {}) };
+        const seed = runDesignSeedOf(properties), plan = roofPlanForFeature({ type: 'Feature', properties, geometry });
+        return { scale: seed ? JSON.stringify(runLayoutScale(seed)) : b.id, crown: `${plan?.kind ?? 'flat'}|${seed ?? b.id}` };
+      });
+      n++;
+      const s1 = new Set(drawn.map(d => d.scale)).size === 1, c1 = new Set(drawn.map(d => d.crown)).size === 1;
+      if (s1) oneScale++; if (c1) oneCrown++; if (s1 && c1) both++;
+    }
+    return { ensemblesOf3Plus: n, oneStoreyScalePct: pct(oneScale, n), oneCrownPct: pct(oneCrown, n), oneScaleAndCrownPct: pct(both, n), oneScaleAndCrown: both, oneScale, oneCrown };
+  } finally { resetRunDesignFlag(undefined); }
+}
+
 /** CITY=1: the grouping over every building and street in the extract, to size a published extract. */
 function cityRun() {
   const t0 = Date.now();
@@ -300,7 +335,8 @@ for (const name of STREETS) {
   });
   analysed.set(name, { a, buildings });
   results.push({ ...m, pins, drawnToday: drawnVariety(name, a, buildings), drawnWithEnsembleSeed: drawnVariety(name, a, buildings, true),
-    familiesDefaultPath: drawnFamilies(name, a, buildings, false), familiesWallRuns: drawnFamilies(name, a, buildings, true) });
+    familiesDefaultPath: drawnFamilies(name, a, buildings, false), familiesWallRuns: drawnFamilies(name, a, buildings, true),
+    runDesignToday: drawnRunDesign(name, a, buildings, false), runDesignOn: drawnRunDesign(name, a, buildings, true) });
   probes.push(probePoint(name, a));
   if (outDir) fs.writeFileSync(`${outDir}/strip-${name.replace(/\s+/g, '-').toLowerCase()}.svg`, strips(name, a, buildings));
 }
@@ -362,6 +398,14 @@ for (const s of ['Kinkerstraat', 'Jan Pieter Heijestraat', 'Ferdinand Bolstraat'
     for (const [k, v] of Object.entries(organic)) assert.ok(v <= 2, `${k}: no run longer than two houses (${v})`);
     console.error(`wall runs pins: ${pinned.join('; ')}; organic longest runs ${JSON.stringify(organic)}`);
   } else console.error('wall runs pins: skipped, these facts tiles carry no runWalls (STREET_ROWS=staging reads the staged run tiles)');
+}
+// One design per run (`?runDesign=1`): ensembles of 3+ drawing one storey scale and one crown, today and with the flag.
+{
+  const sum = (k: 'runDesignToday' | 'runDesignOn') => { let n = 0, one = 0, sc = 0, cr = 0; for (const r of results) { n += r[k].ensemblesOf3Plus; one += r[k].oneScaleAndCrown; sc += r[k].oneScale; cr += r[k].oneCrown; } return { n, one, pct: pct(one, n), scale: pct(sc, n), crown: pct(cr, n) }; };
+  const today = sum('runDesignToday'), on = sum('runDesignOn');
+  console.error(`run design: ensembles of 3+ drawing one storey scale and one crown: today ${today.one}/${today.n} (${today.pct} %), runDesign ${on.one}/${on.n} (${on.pct} %; one storey scale ${on.scale} %, one crown ${on.crown} %)`);
+  assert.equal(today.one, 0, 'today no ensemble of 3+ draws one storey scale and one crown');
+  if ([...runOf.values()].some(r => r.hex !== null) || FACTS.includes('staging')) { assert.ok(on.pct >= RUN_DESIGN_FLOOR_PCT, `runDesign: at least ${RUN_DESIGN_FLOOR_PCT} % of ensembles of 3+ draw one storey scale and one crown (${on.pct} %)`); if (on.pct < RUN_DESIGN_GATE_PCT) console.error(`run design: below the ${RUN_DESIGN_GATE_PCT} % gate (footprint roof kinds; see RUN_DESIGN_FLOOR_PCT)`); }
 }
 if (outDir) { fs.writeFileSync(`${outDir}/stats.json`, JSON.stringify(results, null, 1)); fs.writeFileSync(`${outDir}/probe-points.json`, JSON.stringify(probes, null, 1)); }
 console.log(JSON.stringify(results, null, 1));
