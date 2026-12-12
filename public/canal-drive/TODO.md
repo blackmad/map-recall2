@@ -121,19 +121,24 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     behind a garden wall, one or two are garages, none is a shed.
   - **3589e9d3 (bars below the window): resolved.** Under today's windows the grille and the painted window agree
     (sill 1.24 m, head 3.29 m) and chance-drawn grilles are no longer drawn; frame at the note's pose
-    (`round13-notes`). **31ab9a46 (offset grates): fixed in code, frame at its spot owed.**
+    (`round13-notes`). **31ab9a46 (offset grates): fixed in code, frame at its spot owed (pose `grates-swapfiets-31ab9a46`).**
   - **Curved fronts (`?curvedFronts`, on by default since 2026-12-12; `=0` off; ef0b14b6fb, 80138c163c):** three or
     more consecutive narrow facets turning the same way are a curve and keep the run's window grid (whole windows; a
     lone jog still draws plain); a joint turning under 0.5° continues the run. Blind judge: the curve draw at 3 of 3
     poses, each high (`round14-curved`). Two tiles: facets given back 786 in 137 pands (267 in 71 before the
     collinear-joint rule), no triangles. Re-shot with the collinear-joint rule (`round16-curved2`): the Oranje Nassaulaan front (105700 and its two neighbours) is windowed on every storey.
-  - **Still blank upstairs (running, `lane/blank-walls-20261212` pass 4):** `windowlessFacet` tests only the upper
-    row, so a facet too narrow for the preset's upper window keeps its ground windows and is plain above: 603
-    street-facing walls of 7 m or more (473 m, 245 pands) on two tiles after the curve rules (921 before the
-    collinear-joint rule). 98 of them are 1.2 m or wider (159 m); in photographs 10 of 11 such facets carry windows.
-    The atlas has no narrower sibling cell for the families on these walls (one pair exists, canal:6 → canal:5), so
-    `?narrowFacetWindows` (off) squeezes the run's own cell where the squeeze is 0.7 or more (about 77 walls) and
-    leaves the rest plain. The 488 facets under 1.2 m stay plain.
+  - **Still blank upstairs: `?narrowFacetWindows` built (6865ae8388), off; frames and a blind read owed.**
+    `windowlessFacet` tests only the upper row, so a facet too narrow for the preset's upper window keeps its ground
+    windows and is plain above: 603 street-facing walls of 7 m or more (473 m, 245 pands) on two tiles after the curve
+    rules (921 before the collinear-joint rule). With the flag a facet of 1.2 m or more draws one window centred on
+    it: at natural width if it fits, in a narrower cell of the same family if the atlas has one (only canal:6 →
+    canal:5 exists, unused on these walls), else the run's own cell squeezed in u by 0.7 or more; otherwise plain.
+    Two tiles: 314 facets draw a squeezed window (squeeze 0.71–1.0), 73 street walls (123 m, 49 pands) get upper
+    windows back, 530 walls (351 m) stay blank above (about 490 facets under 1.2 m, 40 wider), 0 triangles; off and
+    described houses byte-identical. Photo read of twelve changed facets: windows upstairs clearly at 7, probably at
+    3, unclear 1, blank 1 (0363100012091097 e0). Two cases would have needed geometry and stay plain (a lowered run's
+    band; a facet cut by a neighbour's box). Poses `narrow-facet-146821`, `-156087`, `-107090`. What a clean fix
+    needs: a one-light upper cell per window family in the atlas.
   - Census of two tiles, walls with no window by street-facing metres: short jogs 3,458 m (blank is right), narrow
     facets 836 m, one-storey walls 495 m, bare annexes 378 m, block-face returns 313 m.
 - **Accepted, held for triangle headroom:** front doors as real recesses (`?wallOpenings=doors`, 0.2 m deep, picked

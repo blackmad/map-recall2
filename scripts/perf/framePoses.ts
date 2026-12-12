@@ -173,6 +173,9 @@ export const DEPTH_POSE_DEFS = [
  { name: 'narrow-facet-146821', at: [4.866271, 52.372271] as LngLat, headingDeg: 344 },
  { name: 'narrow-facet-156087', at: [4.875822, 52.364873] as LngLat, headingDeg: 44 },
  { name: 'narrow-facet-107090', at: [4.862022, 52.35533] as LngLat, headingDeg: 111 },
+  // Rider note 31ab9a46 (2026-12-11, "grates offset from windows", by the Swapfiets shop): the rider's own pose, from the
+  // note's player position and angle. Fixed in code by the run grid for extras; this pose is for the frame that closes it.
+ { name: 'grates-swapfiets-31ab9a46', at: [4.870439, 52.370257] as LngLat, headingDeg: 89 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
