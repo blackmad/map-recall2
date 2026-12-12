@@ -1,5 +1,5 @@
 {
-  "toolchain": "5095218ccd4f5600a8c0e04508e66217dacfd657e03658ed9ba58757a4a9f58d",
+  "toolchain": "d68a2f2d162177f0d1f0029c81325f0bb24faf9b29e98279f5683e4b8926ebb8",
   "models": {
     "abn-amro-hoofdkantoor": "f58ba5b742ee46bf925102d2283d2a11f012b5fe72beabfbfe96d501e0f2dbd8",
     "academie-theater-dans": "5b5c91048dc7745e97ad910fcefa73c7d397d3949ffc912036642def1b8cb728",
@@ -68,6 +68,7 @@
     "berlage-spreeuwenpark": "bc1093353f67b392dddc47dd130f4d8ef6cd2b731999fbe12453060c433a71b1",
     "beta-boulders": "baa56105bc87f31c590d7977c721235ea9175314866bd3cc9a767339045e88d8",
     "betonnen-silo-silodam": "e6dbd1d06acfc1246a689cadb053816c2768c3d5b32e73f70a90058a8124c607",
+    "binnen-bantammerstraat-3-27": "f658afa16269c2219e67c0ef07800217f3fc15953fcd2e98084699f65b34fb95",
     "binnengasthuis-kloveniersburgwal": "a9e2911fa3feabbddfbf2f52153656af36d4c7a83254141cf83704e6dd3de300",
     "bitterzoet": "12e34274e19cb372cc13cb14caaf164c537f4e4ff21e9d31ddeecfb865499fc8",
     "blankenstraat-15": "e70984d4746a86cf9f33662bd09f17a6c24f423d63f0db855434fb9aeec600c9",
@@ -248,6 +249,7 @@
     "gebouw-parnas": "cb5f44fb544fe4d8befb975dbe7e23b29ad10660aea05072be42da1f70d89fa5",
     "geldersekade-2-16": "5a497e7086f6ce3d4c54d0d3a5259bdaf5437e85d33e24ebc57dd3252ad63b81",
     "geldersekade-3-55": "d13410dd15cffacc5c5f1d3d06443a8cc8e56e464275a3966c14ed599c4d8af6",
+    "geldersekade-75-83": "4d4b445e54abdf54b3186903a77ac6e24f2d6de4ecec3f8f5ade578f3a409b08",
     "generator-mauritskade": "e0d2ae8d99861d687da62ec50c933e4e48a4eac21a31948f35623b47861dd6f7",
     "gerard-dou-synagogue": "5b1a2dde38f6269e620c25018c6207dc2f6b26d692a8d9df9f0ea5316bb399ce",
     "gerechtshof-ijdok": "3749aeb28e3b2a393b7d600727e80fa3033f5773dca01c55e080b3d3ba619636",

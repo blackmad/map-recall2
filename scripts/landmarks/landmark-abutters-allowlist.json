@@ -583,5 +583,12 @@
       "reason": "Geldersekade 19 (BAG bouwjaar 1796), an unlisted house the builder deliberately leaves to the city layer; it fills the gap between the modelled fronts of 17 (g17 ends y 34.47) and 21 (g21 starts y 39.94) and sits inside the five-run convex hull. Not in suppressOsmIds, no modelled front crosses it; the 5% overlap is party-wall slop of the neighbouring house shells. Stays drawn by the city tiles.",
       "evidence": "ortho artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012182442__ortho.jpg; pano recording_2025-06-17_08-04-10_03718 (2025, 15 m, heading 114) artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012182442__pano1.jpg; pano recording_2025-06-17_08-04-10_03715 (2025, 20 m, heading 65) artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012182442__pano2.jpg"
     }
+  },
+  "geldersekade-75-83": {
+    "NL.IMBAG.Pand.0363100012165696": {
+      "verdict": "fine",
+      "reason": "Geldersekade 81 (BAG bouwjaar 2000, verblijfsobjecten 81 A-C), the one house of the run that is not a monument; the builder deliberately leaves it to the city layer between the modelled fronts of 79 (ends at 79's BAG corner -11.84, 4.70) and 83 (starts -13.78, 10.59), so it falls inside the four-pand convex hull. Not in suppressOsmIds, no modelled front crosses it; the overlap is party-wall slop of the neighbouring house shells. Stays drawn by the city tiles.",
+      "evidence": "pano TMX7316010203-001981_pano_0000_000434 (2021, 26 m, rectified on the 79-83 front) artifacts/landmark-abutters/crops/geldersekade-75-83__NL_IMBAG_Pand_0363100012165696__pano1.jpg (artifacts/mon-gk/r5/G2.jpg): 81 is the four-storey brick house with the white top storey left of 83's neck gable; BAG WFS verblijfsobject query by pandidentificatie"
+    }
   }
 }

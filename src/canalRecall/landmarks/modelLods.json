@@ -10965,5 +10965,30 @@
    "bytes": 8140,
    "triangles": 177
   }
+ },
+ "binnen-bantammerstraat-3-27": {
+  "sourceHash": "51e51f48979a3d99",
+  "buildVersion": 2,
+  "bytes": 66884,
+  "triangles": 3222,
+  "lod2": {
+   "sourceHash": "51e51f48979a3d99",
+   "buildVersion": 6,
+   "bytes": 17136,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "geldersekade-75-83": {
+  "sourceHash": "05303173fed5ad7d",
+  "buildVersion": 2,
+  "bytes": 36672,
+  "triangles": 1542,
+  "lod2": {
+   "sourceHash": "05303173fed5ad7d",
+   "buildVersion": 6,
+   "bytes": 13500,
+   "triangles": 446
+  }
  }
 }
