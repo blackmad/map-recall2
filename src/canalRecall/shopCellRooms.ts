@@ -159,7 +159,7 @@ export const cellPaneGoodsOn = (): boolean => laneFlag('cellPaneGoods', 'CELL_PA
  * sheet on the glass line: a thin frame bead and the street's reflection as two slanted streaks; the cells of one quad
  * join into one room across piers up to ROOM_JOIN_PIER_M (no partition wall behind a pier).
  */
-export const roomGlassOn = (): boolean => laneFlag('roomGlass', 'ROOM_GLASS', true);
+export const roomGlassOn = (): boolean => laneFlag('roomGlass', 'ROOM_GLASS', false);
 /**
  * Round-48 regressions (notes 2a6c7f00 Dam "weird when I'm close", 969841cf Reguliersbreestraat corner): a room is a box
  * ROOM.depthM deep behind its glass, so on a concave curve or a thin wing it stood out through the neighbouring facets

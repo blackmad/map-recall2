@@ -123,9 +123,9 @@ test('roomDepthIn: full depth in a deep box, a wall\'s margin short of a near ba
 /** Triangles of a chunk (all its indices / 3). */
 const tris = (c: Chunk) => c.indices.length / 3;
 test('A2 (de1c32da "why no glass?"): every room carries its glass; the cells of a front share one room', () => {
-  const off = build(hema, hemaStreets, 'cellRooms', { roomGlass: false }), on = build(hema, hemaStreets, 'cellRooms');
+  const off = build(hema, hemaStreets, 'cellRooms', { roomGlass: false }), on = build(hema, hemaStreets, 'cellRooms', { roomGlass: true });
   assert.ok(tris(on) > tris(off), `cell rooms: ${tris(off)} -> ${tris(on)} tris`);
-  const tOff = build(hema, hemaStreets, 'rooms', { roomGlass: false }), tOn = build(hema, hemaStreets, 'rooms');
+  const tOff = build(hema, hemaStreets, 'rooms', { roomGlass: false }), tOn = build(hema, hemaStreets, 'rooms', { roomGlass: true });
   assert.ok(tris(tOn) > tris(tOff), `template rooms: ${tris(tOff)} -> ${tris(tOn)} tris`);
   // The walls chunk does not change for the glass.
   assert.equal(chunkDigest(build(hema, hemaStreets, 'walls', { roomGlass: false })), chunkDigest(build(hema, hemaStreets, 'walls')));
