@@ -10,6 +10,7 @@ import { ringSamples } from '../../src/canalRecall/ownGround/pandAbutments.ts';
 import { kitTrace, parapetTrace } from '../../src/canalRecall/ownGround/bridgeKit.ts';
 import { parapetCrossings, type ParapetPoint } from '../../src/canalRecall/ownGround/railingRuns.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import { GROUND_TRIALS } from '../../src/canalRecall/ownGround/groundFixes.ts';
 import { GroundSurface, type Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 import { HOLE_CARRY_CROSS_M, holeCrossStations } from '../../src/canalRecall/ownGround/bridgeGaps.ts';
 import { crossingDips } from './crossing-dip.ts';
@@ -392,7 +393,7 @@ export const TOP_LAYER_SPOTS: readonly { id: string; label: string; at: [number,
   { id: 'BRU0220', label: 'Doelensluis, the notch at the near-left abutment (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetNearDecks', max: 7, pinMin: 35 }, // measured 2026-11-19: 13 / 41; 2026-11-20: 5 / 41
   { id: 'BRU0220', label: 'Doelensluis, the slivers between wet-ground polygons (4c1344ce)', at: [4.893858, 52.367682], half: 1.5, bad: ['hole'], flag: 'wetHoles', max: 7, pinMin: 10 }, // measured 2026-11-20: 5 / 12
   // The carriageway polygon crosses the deck's lateral blend; at a 3 m drape edge it lay 12-15 cm under the deck top.
-  { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper'], max: 2, pinMin: 10 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too
+  { id: 'BRU0108', label: 'De Clercqstraat, deck grey across the road at the deck side (3b8ca68b)', at: [4.872046, 52.371377], half: 2.5, bad: ['deckTop'], flag: 'deckSideFine', alsoOff: ['edgeTaper', 'deckBisect'], max: 2, pinMin: 10 }, // measured 2026-11-19: 0 / 13; edgeTaper (2026-11-20) hides it too; deckBisect (default on 2026-12-12) hides 4 of the 13
   // Skewed asphalt deck polygon: the kit's pale top showed between it and the parapet.
   { id: 'BRU0223', label: 'Oost-Indische Huisbrug, the pale wedge beside the asphalt (935a6807)', at: [4.897653, 52.369923], half: 5, bad: ['deckTop'], flag: 'coveredTopTone', max: 2, pinMin: 9 }, // measured 2026-11-19: 0 / 12
 ];
@@ -441,7 +442,10 @@ export async function round396Regressions(readExtract: Read, check: Check): Prom
   const holes = await pandHoles(readExtract, PAND_ON_ABUTMENT.ring);
   check(holes <= PAND_ON_ABUTMENT.maxHoles, `pand ${PAND_ON_ABUTMENT.id} (${PAND_ON_ABUTMENT.label}): ${holes} footprint samples with no ground drawn (<= ${PAND_ON_ABUTMENT.maxHoles})`);
   for (const spot of TOP_LAYER_SPOTS) {
-    const n = await topLayerCount(readExtract, {}, spot), was = await topLayerCount(readExtract, { [spot.flag]: false, ...Object.fromEntries((spot.alsoOff ?? []).map(f => [f, false])) }, spot);
+    // alsoOff names a store option or a ground trial (groundFixes.ts GROUND_TRIALS); a trial goes in `trials`, where the store reads it.
+    const off = [spot.flag, ...(spot.alsoOff ?? [])], isTrial = (f: string) => (GROUND_TRIALS as readonly string[]).includes(f);
+    const beforeOpts = { ...Object.fromEntries(off.filter(f => !isTrial(f)).map(f => [f, false])), trials: Object.fromEntries(off.filter(isTrial).map(f => [f, false])) };
+    const n = await topLayerCount(readExtract, {}, spot), was = await topLayerCount(readExtract, beforeOpts as Record<string, boolean>, spot);
     check(n <= spot.max, `${spot.id} (${spot.label}): ${n} samples of ${spot.bad.join('/')} on top (<= ${spot.max})`);
     check(was >= spot.pinMin, `${spot.id}: without ${[spot.flag, ...(spot.alsoOff ?? [])].join('+')} ${was} (>= ${spot.pinMin}, the pin is live)`);
   }
