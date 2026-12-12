@@ -1,4 +1,4 @@
-// `?curvedFronts=1` (lane blank-walls-20261212): the narrow facets of a curved front keep the run's window grid; an
+// `?curvedFronts` (on by default; lane blank-walls-20261212): the narrow facets of a curved front keep the run's window grid; an
 // isolated jog keeps windowlessFacet. node --import tsx --test <this file>
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -19,12 +19,13 @@ const arc = (lead: number, n: number, c: number, deg: number, tail: number) => {
   return chain(pts);
 };
 
-test('flag: off by default; URL/env 1 turns it on; the global wins', () => {
-  assert.equal(curvedFrontsEnabled(null, null), false);
+test('flag: on by default; URL/env 0 turns it off; the global wins', () => {
+  assert.equal(curvedFrontsEnabled(null, null), true);
+  assert.equal(curvedFrontsEnabled('?curvedFronts=0', null), false);
   assert.equal(curvedFrontsEnabled('?curvedFronts=1', null), true);
-  assert.equal(curvedFrontsEnabled(null, '1'), true);
+  assert.equal(curvedFrontsEnabled(null, '0'), false);
   const g = globalThis as { __canalRecallCurvedFronts?: boolean };
-  g.__canalRecallCurvedFronts = true; try { assert.equal(curvedFrontsOn(), true); } finally { delete g.__canalRecallCurvedFronts; }
+  g.__canalRecallCurvedFronts = false; try { assert.equal(curvedFrontsOn(), false); } finally { delete g.__canalRecallCurvedFronts; }
 });
 
 test('a curve of six 1.2 m facets turning 8 deg each keeps the grid; the windows it gets back are counted', () => {

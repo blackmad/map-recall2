@@ -36,7 +36,7 @@ import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
-import { runDesignSeedOf } from './look/runDesign.js';
+import { runDesignOf } from './look/runDesign.js';
 import { flatRoofsOn } from './look/flatRoofs.js';
 import { parapetCopingHex } from './roofs/roofEdge.js';
 import { isRowCrown, ROW_STONE, rowCrownAccents, rowCrownProfile, rowCrownStone, type RowCrown } from './houseLine/crownProfile.js';
@@ -1504,7 +1504,7 @@ export function roofPlanForFeature(feature: GeoFeature): RoofPlan | null {
   // terrace member's (`?terraceRows=1`, terraceRows.ts) its row's; absent: the pand id.
   // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's roof kind and rise are its run's
   // (last in the chain: a terrace row or design unit keeps its own seed); its gables and turret stay its own (`own`).
-  const runSeed = terraceSeedOf(p) || p.designUnit ? null : runDesignSeedOf(p);
+  const runSeed = terraceSeedOf(p) || p.designUnit ? null : runDesignOf(p, feature.geometry)?.run ?? null;
   const plan = planBuildingRoof(terraceSeedOf(p) ?? runSeed ?? seedIdOf(p), String(p.facadeStyle ?? ''), height, minHeight, ring, tag && honouredRoofTag(tag) ? tag : undefined, Number.isFinite(year) ? year : null, measured, Number.isFinite(Number(p.roofRidgeDeg)) && p.roofRidgeDeg !== null && p.roofRidgeDeg !== '' ? Number(p.roofRidgeDeg) : null, runSeed ? seedIdOf(p) : undefined);
   const g = feature.geometry as { type: string; coordinates: number[][][] | number[][][][] };
   const polygon = g.type === 'Polygon' ? g.coordinates : g.coordinates[0];
@@ -1575,7 +1575,7 @@ function decoratedRoofPlan(feature: GeoFeature): Pick<RoofPlan, 'kind' | 'riseM'
   const geometry = feature.geometry;
   if (!geometry || typeof geometry !== 'object') return roofPlanForFeature(feature);
   const p = feature.properties;
-  const key = [p.id, p.facadeStyle, p.height, p.minHeight, p.roofShapeTag, p.roofShape, p.roofPlanned, p.constructionYear, p.monumentGable, p.roofRidgeDeg, p.designUnit ? seedIdOf(p) : terraceSeedOf(p) ?? runDesignSeedOf(p) ?? undefined].map(v => typeof v === 'string' ? `s${v}` : String(v)).join('|');
+  const key = [p.id, p.facadeStyle, p.height, p.minHeight, p.roofShapeTag, p.roofShape, p.roofPlanned, p.constructionYear, p.monumentGable, p.roofRidgeDeg, p.designUnit ? seedIdOf(p) : terraceSeedOf(p) ?? runDesignOf(p, geometry)?.run ?? undefined].map(v => typeof v === 'string' ? `s${v}` : String(v)).join('|');
   let byKey = decoratedPlans.get(geometry);
   if (!byKey) decoratedPlans.set(geometry, byKey = new Map());
   if (byKey.has(key)) return byKey.get(key)!;

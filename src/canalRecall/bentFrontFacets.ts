@@ -148,12 +148,14 @@ export function windowlessFacet(startM: number, lenM: number, bayM: number, row:
 }
 
 /**
- * `?curvedFronts=1` (default off; CURVED_FRONTS=1, globalThis.__canalRecallCurvedFronts): narrow facets of a curve keep
+ * `?curvedFronts=0` turns it off (default on since 2026-12-12; CURVED_FRONTS=0, globalThis.__canalRecallCurvedFronts): narrow facets of a curve keep
  * the run's window grid (lane blank-walls-20261212). A curved front is surveyed as a chain of short facets, each turning
  * a few degrees the same way (they stay one wall run under RUN_TURN_DEG, the bay grid running on across them).
  * windowlessFacet blanks every facet too narrow for a window with its piers, so a curve of 1-2 m facets drew as one
  * blank band through the window rows of the run. On a curve the window may fold across a facet joint of a few degrees,
  * as it does on the real curved wall; an isolated jog keeps windowlessFacet exactly.
+ * On by default: windowlessFacet (2026-12-12) turned rounded corners into blank drums above the ground storey, and a blind
+ * judge picked this draw over that at 3 of 3 curved fronts, each with high confidence (HISTORY 2026-12-12).
  */
 export function curvedFrontsEnabled(search?: string | null, env?: string | null): boolean {
   const g = globalThis as { __canalRecallCurvedFronts?: boolean };
@@ -161,7 +163,7 @@ export function curvedFrontsEnabled(search?: string | null, env?: string | null)
   let q: string | null = null;
   try { q = search ? new URLSearchParams(search).get('curvedFronts') : null; } catch { /* malformed */ }
   const v = q ?? env ?? null;
-  return v === null || v === '' ? false : v !== '0';
+  return v === null || v === '' ? true : v !== '0';
 }
 let curvedNow: boolean | undefined;
 export function curvedFrontsOn(): boolean {

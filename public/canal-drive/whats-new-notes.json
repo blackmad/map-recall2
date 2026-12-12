@@ -3,6 +3,31 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Windows on rounded corners",
+        "text": "This morning's wall fix left rounded street corners and bowed fronts as blank brick above the ground floor. Their windows are back, and they now run round the curve in whole windows where they used to be cut at each bend.",
+        "where": [
+            4.877443,
+            52.358511
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-curved-corners/boersstraat-corner.webp",
+                "alt": "A rounded corner on the Alexander Boersstraat before, after and in a street panorama: blank brick above the ground floor becomes three storeys of windows round the curve",
+                "caption": "Before, after, the real street",
+                "guard": {
+                    "panels": 3,
+                    "gutter": 0,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
         "title": "Unbroken cycle lanes and raised tram stops",
         "text": "Red cycle lanes now run as one continuous strip through the mouth of a side street, where they used to stop and start again or tear open in patches. Tram stops are raised platforms with a white edge along the track, and the crossing islands beside tram lines stand up on their kerbs: 352 stops and 879 islands in the centre, taken from OpenStreetMap.",
         "images": [

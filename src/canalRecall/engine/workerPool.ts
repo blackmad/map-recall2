@@ -91,7 +91,7 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   if (typeof ws === 'boolean') fwd('wallSurface', ws);
   // Lane A2 (`?runDesign`, look/runDesign.ts): the page global reaches the workers too.
   const rd = (globalThis as { __canalRecallRunDesign?: unknown }).__canalRecallRunDesign;
-  if (typeof rd === 'boolean') fwd('runDesign', rd);
+  if (typeof rd === 'boolean' || rd === 'groups') fwd('runDesign', rd);
   if (typeof g.__canalRecallBrickTone === 'number' && Number.isFinite(g.__canalRecallBrickTone)) fwd('brickTone', g.__canalRecallBrickTone);
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }
