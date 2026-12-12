@@ -1,6 +1,6 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { annexesEnabled, annexHostOf, resetAnnexes, sharedWallM } from './annexes.ts';
+import { ANNEXES_DEFAULT, annexesEnabled, annexHostOf, resetAnnexes, sharedWallM } from './annexes.ts';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.ts';
 import type { Chunk } from '../threeBuildingMesh.ts';
 
@@ -14,11 +14,17 @@ const house = feat('house', rect(0, 0, 8, 12), { height: 14, facade: 'c19-priorB
 const annex = feat('annex', rect(8, 3, 12, 9), { height: 3 });
 const loose = feat('loose', rect(20, 3, 24, 7), { height: 3 });
 
-test('flag: off by default; URL, env', () => {
-  assert.equal(annexesEnabled(null, null), false);
-  assert.equal(annexesEnabled('?annexes=1', null), true);
-  assert.equal(annexesEnabled('?annexes=0', '1'), false);
-  assert.equal(annexesEnabled(null, '1'), true);
+test('flag: on by default; off through URL, env and the page global', () => {
+  assert.equal(ANNEXES_DEFAULT, true);
+  assert.equal(annexesEnabled(null, null), true);
+  assert.equal(annexesEnabled('', ''), true);
+  assert.equal(annexesEnabled('?annexes=0', null), false);
+  assert.equal(annexesEnabled('?annexes=1', '0'), true);
+  assert.equal(annexesEnabled(null, '0'), false);
+  const g = globalThis as { __canalRecallAnnexes?: boolean };
+  g.__canalRecallAnnexes = false;
+  try { assert.equal(annexesEnabled(), false); assert.equal(annexesEnabled('?annexes=1'), true); } finally { delete g.__canalRecallAnnexes; }
+  assert.equal(annexesEnabled(), true);
 });
 
 test('sharedWallM: the touching run of an outline', () => {

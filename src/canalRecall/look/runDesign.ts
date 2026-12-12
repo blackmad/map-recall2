@@ -14,25 +14,25 @@
  * keep their own plot widths and window pitch. The run shares the scale, not the storey count: a member whose wall is
  * a storey taller still rounds to one more storey (facadeLayout.ts layoutWall), at the run's pitch.
  *
- * Default off; `?runDesign=1`, globalThis.__canalRecallRunDesign = true or RUN_DESIGN=1 turn it on; `groups` in any of
- * them draws design groups inside the run (below). Off, every draw is
- * byte-identical to before (no seed is returned, so no caller changes its input).
+ * Default `houses` (owner approved 2026-12-12). `?runDesign=0`, RUN_DESIGN=0 or globalThis.__canalRecallRunDesign = false
+ * turn it off entirely; `?runDesign=1` / `true` selects one design per run, `groups` draws design groups inside the run
+ * (below). Off, every draw is byte-identical to before (no seed is returned, so no caller changes its input).
  */
 import { mixedHash01 } from './wallFamilies.js';
 
-export const RUN_DESIGN_DEFAULT = false;
+export const RUN_DESIGN_DEFAULT: RunDesignMode = 'houses';
 /** 'run' (`?runDesign=1`): one design per run. 'groups' (`?runDesign=groups`): seeded design groups inside a run. */
 /** 'houses' (`?runDesign=houses`): each run member its own design, its storey and ground scale the run's times a small per-house factor. */
 export type RunDesignMode = 'off' | 'run' | 'groups' | 'houses';
 const modeOfValue = (v: string | null | undefined): RunDesignMode | null => v === null || v === undefined || v === '' ? null : v === '0' ? 'off' : v === 'groups' || v === 'houses' ? v : 'run';
 const modeOfGlobal = (v: unknown): RunDesignMode | null => v === true ? 'run' : v === false ? 'off' : v === 'groups' || v === 'houses' ? v : null;
-/** `?runDesign=0|1|groups`, else globalThis.__canalRecallRunDesign (true, false or 'groups'), else RUN_DESIGN, else the default. */
+/** `?runDesign=0|1|groups|houses`, else globalThis.__canalRecallRunDesign (true, false or 'groups'), else RUN_DESIGN, else the default. */
 export function runDesignModeOf(search?: string | null, env?: string | null): RunDesignMode {
   const g = globalThis as { __canalRecallRunDesign?: unknown };
   if (search === undefined && modeOfGlobal(g.__canalRecallRunDesign)) return modeOfGlobal(g.__canalRecallRunDesign)!;
   let q: string | null = null;
   try { q = search ? new URLSearchParams(search).get('runDesign') : null; } catch { /* malformed */ }
-  return modeOfValue(q) ?? modeOfValue(env) ?? (RUN_DESIGN_DEFAULT ? 'run' : 'off');
+  return modeOfValue(q) ?? modeOfValue(env) ?? RUN_DESIGN_DEFAULT;
 }
 /** Either mode on. */
 export function runDesignEnabled(search?: string | null, env?: string | null): boolean { return runDesignModeOf(search, env) !== 'off'; }

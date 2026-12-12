@@ -1,3 +1,4 @@
+import './testing/wallSurfaceOff.js';
 import './testing/newbuildFamilyOff.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -2,6 +2,7 @@
 // family / post-war kit, never a run draw, so neither its family nor its tone may move under the flag, in a run or not.
 // Pre-1945 pands in no run are byte-identical too. Regression for the postwar-row pose (Theodorus Dobbestraat 1953 blocks
 // and their 14–19 m² garages, which changed tone by up to 12 % under the flag before the fix).
+import '../testing/wallSurfaceOff.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { meshBuildingFor, type Feature } from '../threeBuildingFeatures.js';

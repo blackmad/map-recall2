@@ -172,6 +172,19 @@ export const DEPTH_POSE_DEFS = [
   // a HouseSpec host).
  { name: 'annex-168437', at: [4.87712, 52.374209] as LngLat, headingDeg: 284 },
  { name: 'annex-228520', at: [4.864566, 52.35229] as LngLat, headingDeg: 114 },
+  // `?narrowFacetWindows` (lane blank-walls, 2026-12-12 pass 4): narrow facets windowlessFacet blanked upstairs that draw
+  // one squeezed window with the flag, each seen from the street 18 m off: Geuzenkade bays (0363100012146821 and its
+  // row, school cells), Derde Helmersstraat (0363100012156087, c19:7), Emmalaan (0363100012107090, c19:5).
+ { name: 'narrow-facet-146821', at: [4.866271, 52.372271] as LngLat, headingDeg: 344 },
+ { name: 'narrow-facet-156087', at: [4.875822, 52.364873] as LngLat, headingDeg: 44 },
+ { name: 'narrow-facet-107090', at: [4.862022, 52.35533] as LngLat, headingDeg: 111 },
+  // Rider note 31ab9a46 (2026-12-11, "grates offset from windows", by the Swapfiets shop): the rider's own pose, from the
+  // note's player position and angle. Fixed in code by the run grid for extras; this pose is for the frame that closes it.
+ { name: 'grates-swapfiets-31ab9a46', at: [4.870439, 52.370257] as LngLat, headingDeg: 89 },
+  // Block-face returns with the front's own window (lane blank-walls pass 4, job C): Vespuccistraat at Evertsenstraat,
+  // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
+  // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
+ { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

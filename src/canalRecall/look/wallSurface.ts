@@ -13,14 +13,14 @@
  * Pixels are about 1 cm (bayTextures.ts BAY_PX 520 for a 4.4-5 m bay). No new layers: the same smooth cells are
  * repainted, so the procedural array stays 256 and the program count does not move.
  *
- * Flag `?wallSurface=1` (page global `__canalRecallWallSurface`, env WALL_SURFACE), default off. The brief named it
+ * Flag `?wallSurface=1` (page global `__canalRecallWallSurface`, env WALL_SURFACE), default on (owner approved 2026-12-12); `?wallSurface=0`, WALL_SURFACE=0 or the global set false turn it off. The brief named it
  * `?wallFinish`, which lane WC (#384, houseSpec/wallExposure.ts) already owns for the HouseSpec smooth finish.
  * Off: no marks, the cell key unchanged, every pixel as before.
  */
 
 type FlagGlobals = { __canalRecallWallSurface?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
-export const WALL_SURFACE_DEFAULT = false;
+export const WALL_SURFACE_DEFAULT = true;
 /** `?wallSurface=0|1`, else globalThis `__canalRecallWallSurface`, else env WALL_SURFACE, else WALL_SURFACE_DEFAULT. */
 export function wallSurfaceOn(search?: string): boolean {
   try {

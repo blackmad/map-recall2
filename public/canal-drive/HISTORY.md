@@ -59,6 +59,54 @@
   - Round 48 brought one more (`curvedFacets.test.ts`; passes; listed): 266.
   - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
 - **Closed from the 2026-12-11 entry, "Lint, the gate and the machine stop repeating work".** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
+## Depth and row colour, round 3 (2026-12-12): six owner-approved defaults, windowed returns; glass reworked (#408)
+
+- **Why.** David answered the decision page (`_pruned-sheets/depth-20261211/round11-david/index.html`) on
+  2026-12-12: yes to post-war wall finish, no dice buff, flat roofs, annexes, narrow-facet windows and
+  `runDesign=houses`; "not sure" on glass, whose frames he called a "patchwork". The six went in as defaults on
+  lane/defaults-345-20261212 (dd5fbdec52, merged 7923920635). Each keeps its off switch for comparison.
+- **`wallSurface` on** (`?wallSurface=0` off). A flat post-war front takes a brick finish where its street is brick:
+  about 21,900 fronts. Blind read: on at 3 of 3 poses, high, twice (before and after the brick tone correction).
+  Known misses: the brick reads somewhat lighter than the photographs; two white streets turn brick (40 fronts in
+  Van Tijenbuurt FB05, 67 in Tuindorp Nieuwendam-West).
+- **`runBuff` off** (`?runBuff=1` restores the dice draw). An unmeasured run never draws yellow-buff brick by chance;
+  every other run keeps its wall. Picked at 2 of 2 decidable poses; no cost.
+- **`flatRoofs` on** (`?flatRoofs=0` off; feedback note 14061b55). An OSM `roof:shape=flat` keeps a flat lid at the
+  tile height instead of a dice roof; stated roofs still win. Photo reads 23 of 23 flat; blind 3 of 4. Two tiles:
+  540 pands, about +569 storeys, roof and wall triangles on them 60,433 → 34,153. Harm: on the Overtoom one tall
+  block stands over the low houses beside it (one 3DBAG height for the pand); six storeys where the photograph has
+  five on the Van Kinsbergenstraat (storey count from height). Baked: needs the world recompile.
+- **`annexes` on** (`?annexes=0` off; feedback note 426e6067). A windowless low block against a taller house takes
+  that house's brick and a flat lid. Blind 3 of 3, each medium; 200 blocks on two tiles, +611 triangles. They stay
+  windowless. Baked: needs the world recompile.
+- **`narrowFacetWindows` on** (`?narrowFacetWindows=0` off). A wall stretch of 1.2 m or more too narrow for the
+  house's upstairs window draws one window, squeezed by up to 30 %. Blind: picked at 2 of 2 poses where the
+  photograph shows the wall. Two tiles: 73 street walls, 123 m, 49 pands; 0 triangles; 530 walls stay plain above,
+  about 490 of them under 1.2 m. Harm: at two poses the new window sits beside an existing sliver corner window
+  ("crammed pair").
+- **`runDesign=houses` default** (`?runDesign=0` off). A row sets its houses' storey and ground-floor heights; each
+  house varies slightly around them. Neighbours whose first floors differ by more than 0.4 m: 16.5–19.4 % of pairs
+  → 1.1–1.6 %. Blind: picked at 2 of 5 poses, medium, never worse. Baked: needs the world recompile. Side effect
+  under study: at Brederodestraat 32–60 cream plinth panels appear under two ground floors. A Node probe of the 15
+  pands found no doorstep or stoop extras with or without the mode (stoops are canal-style only); the per-house
+  trim budget follows the new ground height, so one pand (0363100012153196) draws a different trim set and two
+  change extras vertex counts (300 → 180, 528 → 648). Not yet fixed (board).
+- **The fuller run modes stay parked.** `runDesign=1` (one design per run) and `runDesign=groups`: a third,
+  independent blind judge picked today's draw at 5 of 7 poses (groups 2, run 0), and all three judges said those
+  modes make a row "read as one long building". The group-boundary brown strips stay unfixed with them.
+- **Block-face side returns draw the front's own window size** (cd9aed26fd → 42c31c4dad, merged c456d66924). The
+  return grid takes the front's window width over bay and height over storey; the frame stays stock. Guard
+  `RETURN_GRID_MIN_WIDTH = 0.35` keeps narrow lights on the stock box. Blind, on close square-on tiles of six
+  returns: the front's window at 4 of 5 judgeable, two judges agreeing wall by wall. One extra draw per distinct
+  grid per chunk, no new program. Shows in the game only after a re-export of the 54 faces.
+- **Glass (`glassView`) stays off.** David: "not sure", and the frames are a "patchwork": each window picks curtain,
+  blind, dark or reflection at random, upper floors mirror sky blue and lower ones brown. A lane is reworking it
+  per house (board).
+- **Needs the world recompile** (`world:compile --no-policy --shell`): `flatRoofs`, `annexes` and `runDesign=houses`
+  are baked; until then baked cells show the old roofs and heights and `?world=live` shows the new.
+- **Not done:** glass rework; brick lightness and the two white streets under `wallSurface`; the Overtoom mass and
+  storey count from height; the Brederodestraat plinth panels; the crammed pair beside sliver windows; the
+  re-export of the 54 return faces (all on the board).
 
 ## Round 48 (2026-12-12): windowed corner walls, Geldersekade and Kromme Waal monuments, depth round 3
 
@@ -149,6 +197,23 @@
   - The governor hotfix came in from `main` (486f24068f); see its own section below.
 - **Not done this round:** the frame-budget overage (belt-24s, westerkerk), the 13 round-46 test files no npm
   script runs, Geldersekade rows 2–5, Bergstraat 5 and 11, and the `wallPlanes` audit fix (all on the board).
+
+## baked-fabric pin parks the detailed tier (2026-12-12, found in round 48's gate)
+
+- **What failed.** `test:baked-fabric` compares the facade band's sharpness at Da Costakade with the baked tier on
+  and off. Round 48's gate got 0.73 where it needs over 0.9 (baked 1358, flag-off 1860); round 47 had passed.
+- **Cause: the spec, not the render.** The spec holds the camera but never said where the detailed tier (`near:` and
+  `extras:` chunks) is. That block follows the rider, and stays where the last live `sync` or a late
+  `applyPendingAim` put it before the hold. In the gate run it sat at the pose in the flag-off frame only, which
+  therefore drew dormers, chimneys and gable trims over the mid-field. Before the hold its centre was logged in five
+  frames on an idle machine: the route start in three, a point over a kilometre away in two.
+- **Evidence** (round 48 candidate 9f0837d709, committed bundles and world, idle machine): five plain runs give
+  1.018–1.052 and round 47 gives 1.016; `curvedFronts=0` and `chunkReturns=0` change nothing; forcing the block to
+  the pose in the flag-off frame gives 0.705 (flag-off 1928); the same forced case with the park gives 1.019.
+- **Fix (0d59170086).** Each jump clears the pending aim and the layer's route and parks the block 3 km behind the
+  camera, so the comparison is the baked tier against the runtime coarse tier alone. The spec logs the block's tiles
+  and centre per frame and fails by name if the detailed tier owns the pose. Fixed spec: 1.018, the same numbers twice.
+- **Left open:** other held-camera specs that call `openRoute` and then jump have the same exposure (board, Flaky tests).
 
 ## Depth and row colour, round 2 (2026-12-12): corrected windows and brick tone on by default; wall-mesh faults; glass, post-war wall finish and dice buff behind flags (#408)
 

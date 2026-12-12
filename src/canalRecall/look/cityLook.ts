@@ -45,7 +45,7 @@ import { CITY_BRICK_LIGHTNESS, CITY_ROOF, PERIOD_FROM, PHOTO_WALL_CELL_MEAN, SLO
 import { inferMaterialSlot, isMaterialSlot, isWhiteWord, INFERRED_SLOT_SOURCE } from './materialSlotInference.ts';
 import { paintBrick20Canvas, paintBrickCanvas, paintDoorCanvas, paintGlassCanvas, paintGlassTintCanvas, paintStoneCanvas, paintStuccoCanvas, paintWhiteCanvas, paintWhiteStuccoCanvas, roofCanvas } from './slotCells.ts';
 import { HIGHLIGHT_GLSL, highlightDefines } from './highlight.ts';
-import { WINDOW_GRID_GLSL } from './windowGridGlsl.ts';
+import { WINDOW_GRID_BOX_GLSL, WINDOW_GRID_GLSL, windowGridDefaults, windowGridLook, type WindowGridLook } from './windowGridGlsl.ts';
 import { chunkReturnsOn } from './chunkReturns.ts';
 import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
@@ -424,9 +424,15 @@ export type CityVariant = {
    * the text it was before.
    */
   glassView?: boolean;
+  /**
+   * A window-grid wall's own window box and frame (windowGridGlsl.ts windowGridLook, from the material's extras: a
+   * block-face return that matches its front). Per-material uniforms only: in the variant key (its own material
+   * instance), never in the program key. Absent, the grid uniforms hold today's constants.
+   */
+  grid?: WindowGridLook;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -470,12 +476,18 @@ export function variantDefines(v: CityVariant): Record<string, string> {
 }
 
 /** A lit variant's own uniforms: `cityForce` 0 plain, 1 highlight (wins), 2 dim; `cityBoxUv` 1 for box-projected slots. */
-export function cityVariantUniforms(v: CityVariant): { cityForce: { value: number }; cityBoxUv: { value: number } } {
-  return { cityForce: { value: v.highlight ? 1 : v.dim ? 2 : 0 }, cityBoxUv: { value: v.kind === 'slot' && v.uv === 'box' ? 1 : 0 } };
+export function cityVariantUniforms(v: CityVariant): { cityForce: { value: number }; cityBoxUv: { value: number } } & CityGridUniforms {
+  return { cityForce: { value: v.highlight ? 1 : v.dim ? 2 : 0 }, cityBoxUv: { value: v.kind === 'slot' && v.uv === 'box' ? 1 : 0 }, ...cityGridUniforms(v.grid) };
+}
+/** The window grid's box and frame uniforms (WINDOW_GRID_BOX_GLSL): a wall's own (`grid`), else today's constants. */
+export type CityGridUniforms = { cityGridBox: { value: number[] }; cityGridFrame: { value: number[] } };
+export function cityGridUniforms(grid?: WindowGridLook): CityGridUniforms {
+  const d = windowGridDefaults();
+  return { cityGridBox: { value: grid ? [...grid.box] : d.box }, cityGridFrame: { value: grid ? [...grid.frame] : d.frame } };
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0 })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
@@ -706,6 +718,7 @@ ${FACADE_TIER_GLSL}
 ${CELL_DEBUG_GLSL}
 ${windowSdf}
 ${WINDOW_GRID_GLSL}
+${WINDOW_GRID_BOX_GLSL}
 varying vec2 vFacUv;
 flat varying float vLayer;
 flat varying vec4 vSlot;
@@ -768,7 +781,7 @@ if (isShopRoomLayer(vLayer)) {
 #ifdef CITY_SLOT
 vec4 cityCC = texture(cells, cityP); vec2 cityMM = texture(masks, cityP).rg;
 cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl('cityMM', 'cityCC')});
-if (vGrid > 0.5) cityWindowGrid(vFacUv / vSlot.x, cityC, cityM);
+if (vGrid > 0.5) cityWindowGridBox(vFacUv / vSlot.x, cityC, cityM);
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
 #ifdef CITY_WINDOW_SDF
@@ -908,6 +921,9 @@ export type CityLookUniforms = {
   letterCells: { value: any };
   letterMasks: { value: any };
   letterMap: { value: number[] };
+  /** The window grid's box and frame (cityGridUniforms); a grid material's own override these. */
+  cityGridBox: { value: number[] };
+  cityGridFrame: { value: number[] };
 };
 
 export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> = {}): CityLookUniforms {
@@ -936,6 +952,7 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     letterCells: init.letterCells ?? { value: null },
     letterMasks: init.letterMasks ?? { value: null },
     letterMap: init.letterMap ?? { value: [-1, 0, 0, 0] },
+    ...cityGridUniforms(),
     ...windowSdfBandUniforms(),
     ...(init.windowSdfBand ? { windowSdfBand: init.windowSdfBand } : {}),
     ...(init.windowSdfShape ? { windowSdfShape: init.windowSdfShape } : {}),
@@ -963,7 +980,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
   let material: any;
   let recordUniforms: FacadeRecordUniforms | undefined;
   if (!variant.lit) {
-    material = new THREE.ShaderMaterial({ uniforms, defines, vertexShader: UNLIT_VERTEX, fragmentShader: UNLIT_FRAGMENT, side });
+    material = new THREE.ShaderMaterial({ uniforms: variant.grid ? { ...uniforms, ...cityGridUniforms(variant.grid) } : uniforms, defines, vertexShader: UNLIT_VERTEX, fragmentShader: UNLIT_FRAGMENT, side });
   } else {
     material = new THREE.MeshLambertMaterial({ side, flatShading: variant.kind === 'chunk' });
     const records = recordsOn(variant);
@@ -1045,7 +1062,9 @@ export function slotIneligible(material: any): string | null {
 }
 
 /** Slot + tint a material declares, or (when `infer`) what its name and colour say. Null = leave it. */
-export function slotForMaterial(material: any, infer: boolean, glassReflect: boolean = glassReflectEnabled()): { slot: MaterialSlot; tint: string; inferred: boolean; source?: TintSource; white?: string; windowGrid?: true; glassFinish?: GlassFinish } | null {
+/** A window-grid material's own box and frame (its extras, windowGridLook), when it carries them. */
+const gridOf = (ud: Record<string, unknown>): { grid?: WindowGridLook } => { const grid = windowGridLook(ud); return grid ? { grid } : {}; };
+export function slotForMaterial(material: any, infer: boolean, glassReflect: boolean = glassReflectEnabled()): { slot: MaterialSlot; tint: string; inferred: boolean; source?: TintSource; white?: string; windowGrid?: true; grid?: WindowGridLook; glassFinish?: GlassFinish } | null {
   const ud = material?.userData ?? {};
   // `?glassReflect=1`: a material tagged reflective glass is glass whatever slot it falls back to without the flag
   // (Room Mate Aitana's curtain wall is a pale `paint` panel today because flat glass read as dark cladding).
@@ -1061,7 +1080,7 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
     const inferred = ud.materialSlotSource === INFERRED_SLOT_SOURCE;
     const ruled = glassSlotTint(ud.materialSlot, ud.tint, ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined), inferred);
     const measured = ruled.source === 'measured';
-    return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true && (ud.chunkReturn !== true || chunkReturnsOn()) ? { windowGrid: true as const } : {}) };
+    return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true && (ud.chunkReturn !== true || chunkReturnsOn()) ? { windowGrid: true as const, ...gridOf(ud) } : {}) };
   }
   if (!infer || slotIneligible(material) || !material.color) return null;
   const tint = '#' + material.color.getHexString();
@@ -1215,7 +1234,7 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
         }
         if (found.inferred && found.slot === 'slate' && !found.source) levelFacesAsFlatRoof(THREE, root, o, geometry, found.tint, hints);
         const previous = o.material;
-        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}) });
+        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}), ...(found.grid && found.windowGrid && WINDOW_GRID_CELLS.has(SLOT_CELL[found.slot]) ? { grid: found.grid } : {}) });
         o.userData.citySlot = { slot: found.slot, tint: found.tint, ...(found.source ? { source: found.source } : {}), ...(found.glassFinish ? { glassFinish: found.glassFinish } : {}), inferred: found.inferred, from: previous.name, layer: slotLayerOf(found.slot, hints) };
         if (!previous.userData?.[CITY_LOOK_SHARED]) previous.dispose();
         changed++;

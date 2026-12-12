@@ -1,5 +1,5 @@
 /**
- * `?annexes` (lane blank-walls, 2026-12-12; default off; David's note 426e6067, "what are these weird windowless blocks
+ * `?annexes` (lane blank-walls, 2026-12-12; default on, owner approved 2026-12-12; `?annexes=0`, ANNEXES=0 or `__canalRecallAnnexes = false` turn it off; David's note 426e6067, "what are these weird windowless blocks
  * everywhere?"): a low box built against a taller house (a back extension, a side annex, a shop's lean-to) is part of
  * that house, not a garden shed or a palette-coloured stranger.
  *
@@ -10,7 +10,7 @@
  *
  * Read: URL `annexes`, page global `__canalRecallAnnexes`, env `ANNEXES`; '0' or '' is off, anything else on.
  */
-export const ANNEXES_DEFAULT = false;
+export const ANNEXES_DEFAULT = true;
 export const ANNEX_LINK = { minContactM: 3, touchM: 0.5, tallerM: 1, stepM: 0.5 } as const;
 
 export function annexesEnabled(search?: string | null, env?: string | null): boolean {

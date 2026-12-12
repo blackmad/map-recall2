@@ -23,11 +23,12 @@ test('twins paint the same openings: only the wall material differs, and with mo
   }
 });
 
-test('off is today; own walls keep their draw; banded and gallery draws are kept', () => {
+test('off (?wallSurface=0) is today; own walls keep their draw; banded and gallery draws are kept', () => {
   const brickPool = { n: 12, walls: [['#e6e2d8', 1], ['#8c4a38', 2]] as [string, number][] } as never;
   for (const [i, id] of ids.entries()) for (const year of [1955, 1972, 1988, 2003]) for (const m of [undefined, brickPool]) {
     const f = facts(id, i, year), off = modernVocabulary(f, m, null, null, false)!;
-    assert.deepEqual(modernVocabulary(f, m, null), off, 'default off');
+    assert.deepEqual(modernVocabulary(f, m, null, null, false), off, 'finishRule false is today');
+    assert.deepEqual(modernVocabulary(f, m, null), modernVocabulary(f, m, null, null, true), 'default on (owner approved 2026-12-12)');
     const own = { hex: '#e8e4dc', painted: true };
     assert.deepEqual(modernVocabulary(f, m, own, null, true), modernVocabulary(f, m, own, null, false));
     const on = modernVocabulary(f, m, null, null, true)!;
@@ -108,7 +109,7 @@ test('contemporary: off is today; on, an unmeasured draw takes the pool majority
   for (const [i, id] of ids.entries()) {
     const f = { id, year: 2012, heightM: 12, use: 'housing', at: [4.869, 52.368] as const };
     const off = contemporaryLookFor(f, false), on = contemporaryLookFor(f, true);
-    assert.deepEqual(contemporaryLookFor(f), off);
+    assert.deepEqual(contemporaryLookFor(f), on, 'default on (owner approved 2026-12-12)');
     if (!off || !on) continue;
     if (!off.painted) assert.deepEqual(on, off); else { changed++; assert.equal(on.painted, false); assert.equal(on.style, off.style === 'smoothDark' ? 'brickDark' : 'brick', 'the twin: same openings'); }
   }

@@ -317,6 +317,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const segWall = design?.at && !specLookOf(p)?.painted ? segmentPoolDraw(design.at[0], design.at[1], bay.archetype, design.seed) : null;
   if (segWall) profileWall = segWall;
   building = { id, polygons, heightM, minHeightM, style: bay.layout, wallHex: segWall ?? bay.wallHex, accentHex: bay.accentHex, layers: bay.layers, groundHex: bay.groundHex };
+  // A described house (HouseSpec, row front or series, kit wall, hand-modelled front, large tier): rules that guess at
+  // openings leave it alone (`?narrowFacetWindows`, bentFrontFacets.ts narrowFacetFit).
+  if (p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec || typeof p.rowFront === 'string' || typeof p.rowSeries === 'string') building.described = true;
   // The run's tone only where the run drew the wall (bay.wallRun); a post-war, recipe or kit wall keeps its own tone.
   if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
