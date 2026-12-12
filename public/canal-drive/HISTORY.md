@@ -14,7 +14,7 @@
     6,805 platform features, 156 KB, published from `scripts/own-ground/stage-tram-platforms.ts`); 352 stops and
     879 refuges in the centre.
   - `streetDips` (7bd20f5171): the culvert dips on the Cornelis Lelylaan, where the cycle path and footway dived
-    into a pit, run level. Fills are precomputed in `street-dips-v1` (436 fills, no runtime planning); since
+    into a pit, run level. Fills are precomputed in `street-dips-v1` (421 fills after 7b9a6a4f93 dropped 19 dry fills under rail viaducts and tagged underpasses, e.g. the Gooiseweg metro; no runtime planning); since
     47baac7276 the footways beside a fill come up with it (Lelylaan ways 1143061883, 1472332072).
   - Gates with the flips: `test:own-ground` 473/474 (1 skipped), `check:ground-spots`, `test:canal-car`,
     `test:reachability` green.
