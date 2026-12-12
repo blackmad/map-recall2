@@ -3,14 +3,14 @@
  "face": "evertsen-152-160",
  "chunks": [
   {
-   "seq": 182,
+   "seq": 203,
    "entry": {
     "id": "chunk-face-evertsen-152-160",
     "category": "street-survey",
     "name": "face-evertsen-152-160",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-152-160.glb?asset=3f171f0c22059c1f",
-    "sha256": "3f171f0c22059c1f0db983f41739b017807f4ff1d82b5c21d9f41e0d36aba452",
-    "bytes": 197512,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-152-160.glb?asset=6bd7e765725aaea6",
+    "sha256": "6bd7e765725aaea68053705dd071c0becd88442d29c11db38cd317b17840d13d",
+    "bytes": 197524,
     "triangles": 7024,
     "primitives": 31,
     "instance": {
@@ -614,9 +614,9 @@
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "3f171f0c22059c1f",
+     "sourceHash": "6bd7e765725aaea6",
      "buildVersion": 4,
-     "bytes": 37276,
+     "bytes": 37280,
      "triangles": 1094
     }
    }
