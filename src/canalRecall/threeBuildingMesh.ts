@@ -98,7 +98,7 @@ import { measuredRoofFurniture } from './roofs/roofFurniture.js';
 import { BOX_H_M, BOX_HEX, BOX_L_M, BOX_W_M, FLAT_SURFACE_BUDGET, LIP_H_M, parapetLipTris, roofBoxTris, stairCorePoint } from './roofs/flatRoofSurface.js';
 import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
-import { bentFrontFacet, facetSpan, facetU, mergeSteppedRuns, steppedFrontsOn, windowlessFacet, type FacetSpan } from './bentFrontFacets.js';
+import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan } from './bentFrontFacets.js';
 /** Door walls this much further from the street than the nearest still count as on the nearest road (stoop wall choice). */
 const STOOP_ROAD_SLACK_M = 4;
 
@@ -390,6 +390,9 @@ export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs:
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 /** Census hook (lane F): each wall facet that draws plain wall because it cannot hold a window (windowlessFacet). */
 export const windowlessProbe: { sink?: (id: string, lenM: number, street: boolean) => void } = {};
+/** Census hook (`?curvedFronts=1`): a narrow facet of a curve that keeps the run's grid instead of plain wall, with the
+ *  windows of the upper row that land on it. */
+export const curvedFacetProbe: { sink?: (id: string, lenM: number, street: boolean, windows: number) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
 
 function hash01(text: string): number {
@@ -1474,6 +1477,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       // Post-1965 kit, round 2 (postwarKit/curve.ts): the facets of a curved run carry the kit's continuous parts, short
       // ones too, and run them through the joints. Only for a kit pand with geometry; absent, nothing changes.
       const curvedK = b.postwarKit ? curvedRunEdges(run.map(r => r.e)) : null;
+      // `?curvedFronts=1` (bentFrontFacets.ts curvedFacets): the narrow facets of a curve keep the run's grid.
+      const windowRow = b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper);
+      const curveSet = curvedFrontsOn() && !compound && !regular && !terrace && layout.storeys > 0 && !units && !edgeGrid && !b.recipe && !b.designSlice && !b.plainWalls && b.plainLayer !== undefined ? curvedFacets(run.map(r => r.e), bw, windowRow) : null;
       run.forEach(({ e }, k) => {
         const curved = !!curvedK?.[k];
         walls++;
@@ -1550,7 +1556,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         else if (upperFacet && upperFacet !== 'plain' && layout.storeys > 0) quads.push({ kind: 'upper', e, u0: facetU(upperFacet, s, layout.lengthM), u1: facetU(upperFacet, s + e.len, layout.lengthM), v1: layout.storeys, layer: b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant), accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
         // A facet narrower than one window and its piers that takes in part of one draws plain wall, not a squeezed or
         // folded window (bentFrontFacets.ts windowlessFacet, pose c19-lennep-note).
-        else if (!compound&&!regular&&!terrace&&layout.storeys > 0&&!units&&!edgeGrid&&!b.recipe&&!b.designSlice&&!b.plainWalls&&b.plainLayer !== undefined&&windowlessFacet(s, e.len, bw, b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))) { windowlessProbe.sink?.(b.id, e.len, doorAllowed.has(e)); quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 }); }
+        else if (!compound&&!regular&&!terrace&&layout.storeys > 0&&!units&&!edgeGrid&&!b.recipe&&!b.designSlice&&!b.plainWalls&&b.plainLayer !== undefined&&windowlessFacet(s, e.len, bw, b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))&&!(curveSet?.has(k)&&(curvedFacetProbe.sink?.(b.id, e.len, doorAllowed.has(e), windowsOn(s, e.len, bw, windowRow!)), true))) { windowlessProbe.sink?.(b.id, e.len, doorAllowed.has(e)); quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 }); }
         else if (!compound&&!regular&&!terrace&&layout.storeys > 0) quads.push({ kind: 'upper', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: layout.storeys, layer: b.plainWalls && b.plainLayer !== undefined ? b.plainLayer : b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant), accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
         // A lowered run's band: the top pieces carry on up to the wall top in their own uv where they can (no triangle);
         // else, and for a stated parapet, the plain band quad (eavesClearance.ts extendTopQuads).

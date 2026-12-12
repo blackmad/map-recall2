@@ -30,7 +30,7 @@ import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { groundOpeningRect } from '../../src/canalRecall/houseLine/boxCells.ts';
 import { buildFeatureChunk, asPolygons, ORIGIN, meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
-import { windowlessProbe, layoutProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+import { windowlessProbe, layoutProbe, curvedFacetProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT } from '../../src/canalRecall/bayLook.ts';
 import { modelCoveredIds } from './modelCovered.ts';
 
@@ -81,6 +81,10 @@ const profiles = shellProfiles(REPO_ROOT);
 const covered = modelCoveredIds();
 let probe: Array<{ id: string; len: number }> = [];
 windowlessProbe.sink = (id, len) => probe.push({ id: short(id), len });
+// `CURVED_FRONTS=1`: the facets a curve gave back to the grid, and the windows that land on them (printed at the end).
+const curved = { facets: 0, street: 0, windows: 0, streetWindows: 0, pands: new Set<string>() };
+curvedFacetProbe.sink = (id, len, street, windows) => { curved.facets++; curved.windows += windows; curved.pands.add(short(id)); if (street) { curved.street++; curved.streetWindows += windows; } };
+process.on('exit', () => { if (curved.facets) console.error(`curvedFronts: ${curved.facets} facets (${curved.street} on street runs) in ${curved.pands.size} pands; windows on them ${curved.windows} (${curved.streetWindows} street)`); });
 
 type Foot = { id: string; h: number; rings: Array<Array<[number, number]>> };
 type EdgeRow = {
