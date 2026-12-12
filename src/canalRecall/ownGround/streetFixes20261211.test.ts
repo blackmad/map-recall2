@@ -38,8 +38,8 @@ test('3802ecd9 Brederodestraat: muted klinkers keep the mean, lose the hue casts
   assert.equal(klinkerToneFlag('?klinkerTone=0'), 'mixed');
 });
 
-test('street trials: benchClear, beltArches, kerbEnds, kerbGutter, drapeSeal, zonePlateaus, railLight, classicSpan and deckBisect default on (=0 turns each off), surveySurface opt-in; options carry only what moved', () => {
-  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'classicSpan', 'deckBisect', 'drapeSeal', 'kerbEnds', 'kerbGutter', 'railLight', 'zonePlateaus']);
+test('street trials: benchClear, beltArches, kerbEnds, kerbGutter, drapeSeal, zonePlateaus, railLight, classicSpan, deckBisect, laneStrips, stopIslands and streetDips default on (=0 turns each off), surveySurface opt-in; options carry only what moved', () => {
+  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'classicSpan', 'deckBisect', 'drapeSeal', 'kerbEnds', 'kerbGutter', 'laneStrips', 'railLight', 'stopIslands', 'streetDips', 'zonePlateaus']);
   assert.equal(trialOn(undefined, 'deckBisect'), true);
   assert.equal(trialOn({ deckBisect: false }, 'deckBisect'), false);
   assert.deepEqual(groundTrialFlags('?deckBisect=0&railLight=0&classicSpan=0'), { deckBisect: false, railLight: false, classicSpan: false });

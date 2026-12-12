@@ -770,6 +770,10 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
       // Continue into local facade context below: coarse LOD drops relief and
       // shaped roofs, while its existing cheap window cells keep the street rhythm.
     }
+    // The centrum look (`?centrumLook=1`, centrumLook/generate.ts): far off, a look front's gable is its outline, a plain
+    // point at its rise with no attic lights, stone, dress or steps (the full crown stays on the detail tier); with the
+    // full crowns the look cost 85 % more shell triangles at Prins Hendrikkade. Absent the stamp, nothing changes.
+    if (building && flat && f.properties.centrumLook === true && building.specRecipe?.subFronts?.some(sf => sf.step?.crown)) building.specRecipe = { ...building.specRecipe, subFronts: building.specRecipe.subFronts.map(sf => sf.step?.crown ? { ...sf, step: { ...sf.step, crown: { shape: 'point' as const, riseM: sf.step.crown.riseM, attic: 0 }, gable: 'plain' as const } } : sf) };
     if (building && mode !== 'shell' && profiles.length && !f.properties.kitWall && !f.properties.frontCarrier && !f.properties.largeTier && !f.properties.gardenShed && !building.industrial) {
       const localProfiles = profilesNearBuilding(profiles, building.polygons);
       if (!localProfiles.length) return building;

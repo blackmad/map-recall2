@@ -68,6 +68,11 @@ export interface LandmarkLodRecord {
    * and judges by the GLB alone, since it cannot see the sources.
    */
   lod1SourceHash?: string;
+  /**
+   * A far-form lod1 (FAR_LOD1_*): glass kept whole, the rest simplified under a metric bound, so windows and gables
+   * survive. Versioned by FAR_LOD1_BUILD_VERSION; such a model also takes the default far switch (farLodDefaultM).
+   */
+  far?: true;
 }
 
 /**
@@ -173,6 +178,10 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-169-177': 400,
   'singel-162-182': 400,
   'herengracht-141-147': 400,
+  // Wittenburgergracht 5-71 (2026-12-12): Brouwerij De Parel, the Kattenburgergracht Hulpwacht and school
+  'wittenburgergracht-5-71': 400,
+  // Zeeburgerdijk 59-109 (2026-12-12): Leliman's 1916 Eigen Haard row, 26 panden over 215 m
+  'zeeburgerdijk-59-109': 300,
   // Nieuwe Spiegelstraat 2-18 (2026-12-11): the coach house, Ed. Cuypers' stone office and the Gosschalk bank
   'nieuwe-spiegelstraat-2-18': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget
@@ -356,7 +365,8 @@ export function lod1Url(modelUrl: string): string {
 
 /** Whether the stored lod1 is still the output of this source and these parameters. */
 export function lod1IsCurrent(record: LandmarkLodRecord | undefined, sourceHash: string | undefined, lod1SourceHash?: string | null): boolean {
-  return !!record && !!sourceHash && record.sourceHash === sourceHash && record.buildVersion === (record.ordinary ? ORDINARY_LOD1_BUILD_VERSION : LOD1_BUILD_VERSION)
+  return !!record && !!sourceHash && record.sourceHash === sourceHash
+    && record.buildVersion === (record.ordinary ? ORDINARY_LOD1_BUILD_VERSION : record.far ? FAR_LOD1_BUILD_VERSION : LOD1_BUILD_VERSION)
     && (lod1SourceHash === undefined || (record.lod1SourceHash ?? null) === lod1SourceHash);
 }
 
@@ -460,4 +470,59 @@ export function landmarkFarLodM(search: string): number | null {
 export function farLodLevel(current: LandmarkLevel, wanted: LandmarkLevel, distanceM: number | null, farM: number | null, hasLod1: boolean, aerial: boolean): LandmarkLevel {
   if (farM == null || !hasLod1 || aerial || wanted === 'lod2' || distanceM == null || !Number.isFinite(distanceM)) return wanted;
   return distanceM > (current === 'lod1' ? farM * FAR_LOD_RETURN : farM) ? 'lod1' : wanted;
+}
+
+// ------------------------------------------------------------------ far-form lod1, switched by distance (2026-12-12)
+// The plain lod1 (15 % under 1 % of each primitive's extent) is the aerial stand-in: on a 100 m model the bound is 1 m,
+// the window reveals fold, the glass quads are simplified with the wall and a far facade at street level reads blotched
+// (David 2026-11-27 saw it at 300 m on the Bijenkorf, Hotel de l'Europe, the Stopera; frames of 2026-12-12 showed it at
+// 600 m). Heavy models (the full GLB at or over FAR_LOD1_MIN_SOURCE_TRIANGLES, no hand-made lod1 source: the bespoke
+// landmarks and the large monument ensembles) get a far-form lod1 instead: glass primitives whole (the window grid), the
+// rest under FAR_LOD1_MAX_ERROR_M metres, so walls, cornices, gables, spires and window openings stay; window bars, stone
+// surrounds and sub-15 cm relief fold. ~43 % of the full triangles. Such a model takes that lod1 at street level beyond
+// FAR_LOD_DEFAULT_M of the eye (farLodDefaultM), and from the air too (by eye distance; lod2 still wins), with no URL flag.
+// `?landmarkFarLod=<m>` still applies <m> to every model with a lod1, `?landmarkFarLod=0` turns both off,
+// `?landmarkFarFormM=<m>` sweeps the distance.
+// Measured 2026-12-12 (frame-counts poses, in-game frames beside `?landmarkFarLod=0`, artifacts in the lane report):
+//   20 k / 400 m (this): no window, gable or tone change at westerkerk or nassaukade.
+//   20 k / 300 m: the Pulitzer's canal gables lost their pale stone window surrounds.
+//   3 k / 400 m: lighter canal-house models lost white window bars, and unlocked wall borders streaked across a white
+//   front. Keeping frame/white/stone (2 cm bound, borders locked) costs 70-80 % of the full model and stops paying.
+//   250 m saves nothing over 300 m at westerkerk, nassaukade or belt-24s (the far models there are all switched).
+
+/** Full-GLB triangles at or over which a model's lod1 is built in the far form and switched by distance. */
+export const FAR_LOD1_MIN_SOURCE_TRIANGLES = 20000;
+/** Largest vertex move the far-form simplifier may make, metres (per primitive, converted to meshoptimizer's scale). */
+export const FAR_LOD1_MAX_ERROR_M = 0.15;
+/** Bump to rebuild every far-form lod1. */
+export const FAR_LOD1_BUILD_VERSION = 3;
+/** Street-level eye distance beyond which a far-form model draws its lod1 by default. */
+export const FAR_LOD_DEFAULT_M = 400;
+
+/** Whether `id`'s lod1 is built in the far form: over the threshold, and without a hand-made lod1 source (lod1-sources.ts). */
+export function wantsFarLod1(sourceTriangles: number, hasLod1Source: boolean): boolean {
+  return !hasLod1Source && sourceTriangles >= FAR_LOD1_MIN_SOURCE_TRIANGLES;
+}
+
+/** Primitives the far form keeps whole: glass (the window grid). */
+export function farLod1KeepsWhole(materialName: string | null | undefined): boolean {
+  return /glass/i.test(materialName ?? '');
+}
+
+/** meshoptimizer's error for a primitive of `primitiveExtentM` metres under the far form's metric bound. */
+export function farLod1Error(primitiveExtentM: number, errorM = FAR_LOD1_MAX_ERROR_M): number {
+  return primitiveExtentM > 0 ? Math.min(1, errorM / primitiveExtentM) : 0.01;
+}
+
+/**
+ * The default far switch for a model whose lod1 record is `record`: FAR_LOD_DEFAULT_M for a far-form lod1, else null.
+ * `?landmarkFarLod=0` turns it off; `?landmarkFarLod=<m>` replaces it (landmarkFarLodM, every model); `?landmarkFarFormM=<m>`
+ * moves it for the far-form models only.
+ */
+export function farLodDefaultM(record: LandmarkLodRecord | undefined, search: string): number | null {
+  if (!record?.far || /[?&]landmarkFarLod=/.test(search)) return null;
+  // `?landmarkFarFormM=<m>` sweeps the distance (floor 50; 0 is off).
+  const m = /[?&]landmarkFarFormM=(\d+)/.exec(search);
+  if (m) return Number(m[1]) > 0 ? Math.max(50, Number(m[1])) : null;
+  return FAR_LOD_DEFAULT_M;
 }

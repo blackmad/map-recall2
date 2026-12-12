@@ -909,6 +909,24 @@ function clipToSteps<Q extends { kind: string; u0: number; u1: number; v0?: numb
   }
   return out;
 }
+/** A wall quad cut at the sub-front spans (metres along the run), each piece in its front's tint (the centrum look's
+ *  houses on the grid). Only the upper wall kinds; the ground storey keeps its paint. */
+function tintBySubFront<Q extends { kind: string; u0: number; u1: number; along0: number; along1: number; tint: [number, number, number, number] }>(q: Q, spans: ReadonlyArray<{ a0: number; a1: number; rgb: [number, number, number] }>, s: number, len: number): Q[] {
+  if (q.kind !== 'upper' && q.kind !== 'upper-wall' && q.kind !== 'parapet') return [q];
+  const A0 = s + q.along0 * len, A1 = s + q.along1 * len, out: Q[] = [];
+  if (!(A1 - A0 > 1e-6)) return [q];
+  const u = (a: number) => q.u0 + (q.u1 - q.u0) * (a - A0) / (A1 - A0);
+  let a = A0;
+  for (const sp of spans) {
+    const a0 = Math.max(a, sp.a0), a1 = Math.min(A1, sp.a1);
+    if (a1 - a0 < 1e-6) continue;
+    if (a0 > a + 1e-6) out.push({ ...q, u0: u(a), u1: u(a0), along0: (a - s) / len, along1: (a0 - s) / len });
+    out.push({ ...q, u0: u(a0), u1: u(a1), along0: (a0 - s) / len, along1: (a1 - s) / len, tint: [sp.rgb[0], sp.rgb[1], sp.rgb[2], q.tint[3]] });
+    a = a1;
+  }
+  if (A1 > a + 1e-6) out.push({ ...q, u0: u(a), u1: u(A1), along0: (a - s) / len, along1: (A1 - s) / len });
+  return out;
+}
 /** [a0, a1] cut at each inner sub-front boundary, the PARTY_BREAK_M around it flagged as the break. */
 function splitAtBreaks(a0: number, a1: number, subs: ReadonlyArray<{ a0: number; a1: number }> | null): Array<[number, number, boolean]> {
   if (!subs || subs.length < 2) return [[a0, a1, false]];
@@ -1395,6 +1413,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         ? boxPlacementFor(seenLeftToRight(first) ? b.specRecipe.windowBoxes : b.specRecipe.windowBoxes.map(w => ({ ...w, a0: 1 - w.a1, a1: 1 - w.a0 })), b.layers.upper, layout.lengthM, base, groundTop, facadeTop) : null;
       // Sub-fronts (lane 1, rowFront): each front's span on the run (metres, the run's direction) with its own wall tint;
       // a party-wall break, PARTY_BREAK_M wide and darker, where two fronts meet. Placed fronts only.
+      // The centrum look (`subFrontTint`, centrumLook/generate.ts houseSubFronts): a split pand's houses each in their own
+      // wall tint on the bay grid (no placed boxes: the party walls fall on bay lines), every tier. Absent, nothing changes.
+      const tintRun = !placed && streetRun && b.specRecipe?.subFrontTint && (b.specRecipe.subFronts?.length ?? 0) > 1 ? subFrontSpans(b.specRecipe.subFronts!, seenLeftToRight(first), layout.lengthM, jitter, parseHex(b.wallHex)) : null;
       const subFronts = placed && b.specRecipe?.subFronts?.length ? subFrontSpans(b.specRecipe.subFronts, seenLeftToRight(first), layout.lengthM, jitter, parseHex(b.wallHex)) : null;
       // Lane 1 (rowFront): the ground storey cut at the record's traced doors and shop windows (houseLine/boxPlacement
       // groundSpans); a front that keeps a door has it moved to the traced one, so the extras hang on the drawn door.
@@ -1528,6 +1549,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const bandUv = lowered > 0 && b.plainLayer !== undefined && extendTopQuads(quads, q0, facadeTop, facadeTop + lowered, b.plainLayer, (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill ?? null);
         const bandZ0 = bandUv ? facadeTop + lowered : facadeTop;
         if (parapet && b.plainLayer !== undefined && top - bandZ0 > 1e-6) quads.push({ kind: 'parapet', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: (top - bandZ0) / layout.storeyM, layer: b.plainLayer, accent, z0: bandZ0, z1: top, tint, along0: 0, along1: 1 });
+        if (tintRun) quads.push(...quads.splice(q0).flatMap(q => tintBySubFront(q, tintRun, s, e.len)));
         if (steps && b.plainLayer !== undefined) {
           // Each front's wall stops at its own top; above a lower front, a wall set STEP_NOTCH_M back up to the run's
           // top (the taller neighbour's flank closes each side), and its crown stands on its own top.

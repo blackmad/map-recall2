@@ -1,5 +1,55 @@
 # Canal Recall — what is built
 
+## Round 47 (2026-12-12): street fixes on by default, three monument ensembles, far landmark LOD, Centrum look parked
+
+- **Why this round.** Round 46 left `laneStrips`, `stopIslands` and `streetDips` built but unjudged, and three
+  monument lanes from the ensembles programme were ready. The depth session's windows and brick tone (the section
+  below) went in the same build.
+- **Street fixes on by default** (lane/street-leftovers rounds 4–5; `?laneStrips=0`, `?stopIslands=0`,
+  `?streetDips=0` turn each off; the tests pin the default and the `=0` state):
+  - `laneStrips` (85ca6cfeac): a red cycle lane runs as one continuous strip through a side-street mouth, where it
+    used to stop, restart or tear open (the 696a0b23 corner, the Lelylaan path).
+  - `stopIslands` (85ca6cfeac): tram stops are raised platforms with a white edge along the track, and the
+    crossing islands beside tram lines are raised with kerbs. Source: `tram-platforms-v1.json.gz` (OSM 2026-08-28,
+    6,805 platform features, 156 KB, published from `scripts/own-ground/stage-tram-platforms.ts`); 352 stops and
+    879 refuges in the centre.
+  - `streetDips` (7bd20f5171): the culvert dips on the Cornelis Lelylaan, where the cycle path and footway dived
+    into a pit, run level. Fills are precomputed in `street-dips-v1` (421 fills after 7b9a6a4f93 dropped 19 dry fills under rail viaducts and tagged underpasses, e.g. the Gooiseweg metro; no runtime planning); since
+    47baac7276 the footways beside a fill come up with it (Lelylaan ways 1143061883, 1472332072).
+  - Gates with the flips: `test:own-ground` 473/474 (1 skipped), `check:ground-spots`, `test:canal-car`,
+    `test:reachability` green.
+- **Monument ensembles** (each from rectified panoramas, register text per house, in-game frame before merge):
+  - **Zeeburgerdijk 59–109** (46567110bf): J.H.W. Leliman's 1916 Eigen Haard row, 215 m, 26 panden. Three parts
+    on 14's west gable column are allow-listed in the geometry audit: they read "outside" from a `wallPlanes`
+    offset error, not geometry (see the board).
+  - **Wittenburgergracht 5–71** (a7ba57698e), ensemble 9 by ride exposure: Brouwerij De Parel (rijksmonument 6440;
+    street front from the 2024/2025 drives, water front from the 2017 boat survey, one hipped ring roof round the
+    court), the 1880 Kattenburgergracht Hulpwacht with its crenellated tower and corbelled turrets, and the school.
+    Walls and roofs from the measured plan, no 3DBAG shell. Audit pass, no allow-list entries.
+  - **Prins Hendrikkade 96–107** (83d5d38d3a), row 1 of ensemble 7 (Geldersekade / Prins Hendrikkade): eleven quay
+    monuments facing the Schreierstoren, with two bell gables, two stepped gables, 100's white stucco and 105's top;
+    104 is not a monument and stays generic. 37-item inventory.
+  - **Kit: ogee bell shoulder** (48c53b806f). `BellCrestSpec.shoulder` takes `'convex'` or `'ogee'` (the in- and
+    outswung tops of the register, Geldersekade 45); absent draws the flare as before, byte-identical (Singel
+    162–182 rebuilt to the same GLB). Prins Hendrikkade 105's rollagentop is now the ogee the January 2025 boat
+    panorama shows.
+- **Not seen by players:**
+  - **Heavy-landmark far LOD1** (89bfd7a332, merged 16fb58e906). The plain lod1 simplified glass with the wall, so
+    a far landmark read blotched and `?landmarkFarLod` stayed off. Models of 20k+ triangles now build a far-form
+    lod1 (glass whole, other primitives under a 0.15 m bound; 236 models, ~43 % of their full triangles) and take
+    it beyond 400 m with no flag. At westerkerk and nassaukade no window, gable or tone change against
+    `?landmarkFarLod=0`; 300 m and a 3k threshold lost visible window detail. jan-swammerdam-complex and
+    reade-overtoom-283 had plain lod1s from their lane bases and were rebuilt to far-form (26cde81fc6).
+  - **Centrum look merged flag-off** (94ccbee2fe, `?centrumLook=1`; records published d878aaff7c, fetched only with
+    the flag). Re-judged on round-46 data: blind4 after 3 / before 2 / ties 5, so it stays off and is parked. Both
+    versions miss the black-painted and cream fronts of the Centrum, which makes wall colour the bigger lever than
+    the per-buurt look.
+  - **World recompile with `--against=none`.** The depth windows change the decorator on purpose, so the compile
+    was not diffed against the previous world.
+  - The governor hotfix came in from `main` (486f24068f); see its own section below.
+- **Not done this round:** the frame-budget overage (belt-24s, westerkerk), the 13 round-46 test files no npm
+  script runs, Geldersekade rows 2–5, Bergstraat 5 and 11, and the `wallPlanes` audit fix (all on the board).
+
 ## Depth and row colour, round 2 (2026-12-12): corrected windows and brick tone on by default; wall-mesh faults; glass, post-war wall finish and dice buff behind flags (#408)
 
 - **Why:** with one colour per run on `main`, the Brederodestraat frame still differed from the panorama in three

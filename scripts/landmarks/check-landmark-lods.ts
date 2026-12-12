@@ -18,7 +18,7 @@ import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryMo
 import lods from '../../src/canalRecall/landmarks/modelLods.json';
 import { lod1SourceHash } from './lod1-sources';
 import {
-  ORDINARY_LOD1_MIN_ATLAS_PX, lod1Url,
+  ORDINARY_LOD1_MIN_ATLAS_PX, lod1Url, FAR_LOD1_MIN_SOURCE_TRIANGLES, wantsFarLod1,
   CHUNK_LOD2_BUILD_VERSION, chunkLod2IsCurrent, LOD2_MAX_TRIANGLES, lod2Url, LOD1_BUILD_VERSION, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, lod1IsCurrent, lod2IsCurrent,
   type LandmarkLodEntry, type LandmarkLodRecord,
 } from '../../src/canalRecall/landmarks/landmarkLod';
@@ -95,6 +95,7 @@ for (const [id, model] of Object.entries(manifest.models)) {
   const row = table[id] as LandmarkLodEntry | undefined;
   if (model.triangles >= LOD1_MIN_SOURCE_TRIANGLES && !row?.sourceHash) problems.push(`${id}: ${model.triangles} triangles but no lod1`);
   if (model.lod1 && row?.sourceHash && model.lod1.sourceHash !== row.sourceHash) problems.push(`${id}: manifest lod1 and modelLods.json disagree`);
+  if (row?.sourceHash && !!row.far !== wantsFarLod1(model.triangles, lod1SourceHash(id) != null)) problems.push(`${id}: lod1 is ${row.far ? 'far-form' : 'plain'} but ${model.triangles} triangles want ${row.far ? 'plain' : 'far-form'} (FAR_LOD1_MIN_SOURCE_TRIANGLES ${FAR_LOD1_MIN_SOURCE_TRIANGLES}); rebuild it`);
   if ((model.lod2?.sourceHash ?? null) !== (row?.lod2?.sourceHash ?? null)) problems.push(`${id}: manifest lod2 and modelLods.json disagree`);
 }
 for (const row of ordinaryRows.values()) {

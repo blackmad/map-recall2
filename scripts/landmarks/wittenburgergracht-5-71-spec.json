@@ -1,0 +1,15 @@
+{
+ "id": "wittenburgergracht-5-71",
+ "name": "Brouwerij De Parel and the Kattenburgergracht Hulpwacht",
+ "heightMetres": 20,
+ "partyWallBearings": [120],
+ "galleryView": {"yawDeg": 210, "pitchDeg": 12},
+ "bagYear": 1883,
+ "surveyedSource": "BAG pand 0363100012170345 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "Wittenburgergracht 5-71, Kattenburgergracht 19-41, 3 BAG panden: 0363100012170345, 0363100012180992, 0363100012180993 (BAG, monumenten register)",
+  "monuments": "rijksmonument 6440 (voormalig Brouwerij De Parel, derde kwart zeventiende eeuw); the Hulpwacht Brandweer en Politie (former double warehouse Ceres en Neptunus, rebuilt 1880) and the school beside it on the Kattenburgergracht"
+ },
+ "materialOverrides": {"brick": "#6c4f42", "bronze": "#64493d", "greyBrick": "#85776a", "copper": "#8a7366", "pink": "#9a5a44", "stone": "#e6e0cf", "gold": "#e5e0d1", "concrete": "#5d6266", "green": "#d4d6d0", "frame": "#ece9e0", "dark": "#2a2b29", "blue": "#2e3a33", "red": "#7a2a2a", "slate": "#8a4a36", "ochre": "#b0623f", "glass": "#4e5f68"},
+ "attribution": {"title": "Brouwerij De Parel and the Kattenburgergracht Hulpwacht", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Rijksdienst voor het Cultureel Erfgoed monumentenregister"}
+}

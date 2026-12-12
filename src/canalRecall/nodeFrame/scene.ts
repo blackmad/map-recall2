@@ -54,7 +54,9 @@ export type NodeView = {
   search?: string;
 };
 
-export type NodeFrameOptions = { root: string; cacheDir: string; log?: (s: string) => void; shadows?: boolean; models?: boolean; ground?: boolean; shells?: boolean; furniture?: boolean };
+export type NodeFrameOptions = { root: string; cacheDir: string; log?: (s: string) => void; shadows?: boolean; models?: boolean; ground?: boolean; shells?: boolean; furniture?: boolean;
+  /** Installed models to leave out with their suppression (a "before" frame: what the generic path draws on their ground). */
+  unhideModels?: readonly string[] };
 
 export type NodeFrameResult = {
   image: WorldImage; timings: Record<string, number>; counts: Record<string, number>;
@@ -160,10 +162,23 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     if (d > 60 && !corners.some(c => ahead(c[0], c[1], 0.2 * Math.hypot(c[0], c[1])))) continue;
     near.push({ key: `${i}_${j}`, d });
   }
+  // NODE_FRAME_WORLD_OVERLAY=<a world:compile --out dir, e.g. a --tiles subset under a flag>: its cells and shells stand in
+  // for the published ones where it has them (a flagged "after" frame without publishing a world).
+  const overlayDir = process.env.NODE_FRAME_WORLD_OVERLAY ? path.resolve(process.env.NODE_FRAME_WORLD_OVERLAY) : null;
+  const overlayIndex = overlayDir && fs.existsSync(path.join(overlayDir, 'index.json')) ? JSON.parse(fs.readFileSync(path.join(overlayDir, 'index.json'), 'utf8')) as { cells: Record<string, unknown> } : null;
+  let overlay: InstanceType<typeof WorldCellReader> | null = null;
+  if (overlayDir && overlayIndex) {
+    const ofetch = (async (url: string) => fetcher(url.replace(/^.*\/world-v1\//, `${overlayDir}/`))) as unknown as typeof fetch;
+    overlay = (READERS.get(`overlay:${overlayDir}`) as typeof overlay) ?? new WorldCellReader(path.dirname(overlayDir), ofetch, 64);
+    READERS.set(`overlay:${overlayDir}`, overlay);
+  }
+  const readerFor = (key: string) => (overlay && overlayIndex && key in overlayIndex.cells ? overlay : reader!);
   const cells = new Map<string, Awaited<ReturnType<typeof reader.cell>>>();
-  for (const c of near) { try { cells.set(c.key, await reader.cell(c.key)); } catch { /* no cell */ } }
+  for (const c of near) { try { cells.set(c.key, await readerFor(c.key).cell(c.key)); } catch { /* no cell */ } }
+  N.overlayCells = overlay && overlayIndex ? near.filter(c => c.key in overlayIndex.cells).length : 0;
   const hidden = new Set<string>();
-  for (const c of cells.values()) for (const h of c.hide) hidden.add(h.id);
+  const unhide = new Set(opts.unhideModels ?? []);
+  for (const c of cells.values()) for (const h of c.hide) if (!(h.models.length && h.models.every(m => unhide.has(m) || unhide.has(m.replace(/^.*\//, '').replace(/\.glb$/, ''))))) hidden.add(h.id);
   // Building-type instances in view: their pands go from the detail tier and the shells (suppressOsmIds).
   const { typeInstanceMatrices } = await import('./models.ts');
   const typeFile = path.join(root, 'public/canal-drive/building-types/instances.json');
@@ -179,6 +194,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   // Installed models suppress their pands at load (the landmark layer's setHidden), not only through the cells' HIDE
   // table: a model installed after the world compile (universiteitstheater at Nieuwe Doelenstraat) is in no HIDE yet.
   const models = opts.models !== false ? await gameModels(root, view.lngLat, MODEL_RADIUS_M) : { specs: [] as ModelSpec[], held: [] as string[] };
+  if (unhide.size) models.specs = (models.specs as ModelSpec[]).filter(sp => !unhide.has(sp.id));
   for (const spec of models.specs as ModelSpec[]) {
     const anchor = (spec.surveyed?.anchor ?? (spec as any).instance?.anchor ?? spec.footprint?.centre) as [number, number] | undefined;
     if (!anchor || !spec.suppressOsmIds?.length) continue;
@@ -250,10 +266,11 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     for (const c of near) {
       // Decoded shells are kept for the process (a batch of frames near each other decodes each cell once); the
       // positions are copied before the frame moves and lifts them.
-      const shellKey = `${extract}|${c.key}`;
+      const shellKey = `${overlayDir ?? extract}|${c.key}`;
       let sh = SHELLS.get(shellKey) as Awaited<ReturnType<typeof reader.shell>> | null | undefined;
       if (sh === undefined) {
-        try { sh = await reader.shell(c.key, path.join(extract, 'world-v1'), undefined, true, false); } catch { sh = null; }
+        const ov = overlay && overlayIndex && c.key in overlayIndex.cells && fs.existsSync(path.join(overlayDir!, 'shells', `${c.key}.bin`));
+        try { sh = ov ? await overlay!.shell(c.key, overlayDir!, undefined, true, false) : await reader.shell(c.key, path.join(extract, 'world-v1'), undefined, true, false); } catch { sh = null; }
         SHELLS.set(shellKey, sh);
         if (SHELLS.size > SHELL_CACHE_CELLS) SHELLS.delete(SHELLS.keys().next().value as string);
       }

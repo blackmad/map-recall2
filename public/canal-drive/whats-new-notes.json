@@ -3,6 +3,103 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Unbroken cycle lanes and raised tram stops",
+        "text": "Red cycle lanes now run as one continuous strip through the mouth of a side street, where they used to stop and start again or tear open in patches. Tram stops are raised platforms with a white edge along the track, and the crossing islands beside tram lines stand up on their kerbs: 352 stops and 879 islands in the centre, taken from OpenStreetMap.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round47/lane-strips-side-street.webp",
+                "alt": "A Helmersbuurt corner before and after: the red cycle lane that broke off at a side street now runs through it",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round47/lane-strips-lelylaan.webp",
+                "alt": "The cycle path on the Cornelis Lelylaan before and after: a pale torn patch in the red lane is gone",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "target": [
+                        0.43,
+                        0.55,
+                        0.1,
+                        0.07
+                    ]
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round47/tram-stop-platform.webp",
+                "alt": "A tram street in the Van Lennepbuurt before and after: the stop beside the track becomes a raised platform with a white edge",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Level paths at the Cornelis Lelylaan",
+        "text": "Where the Cornelis Lelylaan crosses its culverts, the cycle path and the footway beside it no longer dive into a pit: they run level, as the real ones do. The same fill is laid at 421 places.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round47/lelylaan-level-footway.webp",
+                "alt": "The Cornelis Lelylaan before and after: a dark hole in the footway beside the cycle path is filled and the path runs level",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "gutter": 0,
+                    "target": [
+                        0,
+                        0.4,
+                        0.66,
+                        0.12
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Prins Hendrikkade, Wittenburgergracht and Zeeburgerdijk monuments",
+        "text": "Three more groups of listed buildings stand as they are in street photos. On the Prins Hendrikkade, eleven quay houses face the Schreierstoren, with bell, stepped and ogee tops. On the Wittenburgergracht stand Brouwerij De Parel, the 1880 Hulpwacht with its crenellated tower, and the school beside it. On the Zeeburgerdijk, J.H.W. Leliman's 1916 Eigen Haard row runs 215 m with its twin gables and balconies.",
+        "where": [
+            4.9027,
+            52.376
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round47/prins-hendrikkade-96-107.webp",
+                "alt": "Prins Hendrikkade 96–107 in a street photo beside the new model: a stepped gable, a white stucco front and brick quay houses",
+                "caption": "Photo, model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the new model; the quay had placeholder houses before"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round47/wittenburgergracht-de-parel.webp",
+                "alt": "Brouwerij De Parel on the Wittenburgergracht in a street photo beside the new model: a long brick front with white shutters and dormers",
+                "caption": "Photo, model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the new model; the street had placeholder buildings before"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round47/zeeburgerdijk-59-109.webp",
+                "alt": "A Zeeburgerdijk house in a measured street photo beside the new model: twin gables with balconies on brackets",
+                "caption": "Photo (measuring grid), model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "measured photo beside the new model; the row had placeholder houses before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
         "title": "Windows and brick that look like the street",
         "text": "Ordinary houses built between 1860 and 1914, and post-war blocks, now have the windows their streets really have: tall and wide in a thin white frame, two leaves under a top light. Before, the game drew small many-paned windows in heavy stone surrounds. Brick is a duller brown-red in place of bright orange. Brederodestraat and Eerste Helmersstraat show it best.",
         "where": [
