@@ -1,5 +1,58 @@
 # Canal Recall — what is built
 
+## Landmark audits remember each model, and the gate counts the tests it never runs (2026-12-12)
+
+- **Why.** Replaying 400 of main's commits through the gate's cache (`npm run gate:report -- --replay=400`) put three landmark audits at 39 % of the work real commits make the gate repeat. `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` test every placed model again whenever one landmark is added, which is 110–119 of 400 commits.
+- **Per-item memory** (`scripts/gate/derived.ts`).
+  - `Derived.through(inputs, compute)` remembers a result by the values it was computed from and by the code that computes it: the text of named files, the runtime import closure of named modules (type-only imports erased), the package lock and Node's major version.
+  - One append-only file per audit and code version under `.cache/gate/derived`, shared by every worktree. The gate prunes files nobody asked in 7 days, once a day.
+  - `GATE_DERIVED=off` computes everything; `verify` computes and fails on a remembered result that differs. The gate sets them from its own cache mode (`--no-cache`, `--cache=verify`), and CI is off. The traced unit cache leaves the directory out of a unit's inputs.
+  - `scripts/lib/landmarkAuditMemory.test.ts` fails when the remembered code imports a module that is neither in the code key nor named as data whose values go into every key. It also keeps model lists out of the code key: there they would forget every verdict on every merge.
+- **What a model's key holds.** Its spec, its footprints file and GLB by content, the tile polygons of the buildings it suppresses, and the buildings whose box touches its bounds, each with its height, rings and who else claims it. Abutters grow the bounds by the 4 m search margin and add the facts snapshot.
+  - The audits hand every building of the surrounding tiles (4,000–16,000) to their tests. Hashing all of those per model was gigabytes of JSON. A building clear of the bounds cannot change a verdict (`overlapFraction` returns 0 when the boxes are apart; the longest wall probe is 1.1 m), and tests on the real functions pin that.
+  - The tile lookups are order dependent: a building split over tiles gathers its rings as windows are read. The memory keeps the visit order and keys on the values as seen.
+- **Found on the way; these are cheaper on CI too.**
+  - `check:osm-under-models` built a set of every claimed id but the model's own, afresh for each of 14,883 models: 42 % of its time. It asks the map now.
+  - `buildingsIn` rebuilt a window's building list on every call and `indexAround` re-set every id of it: 80 % of what was left once verdicts were remembered. `scripts/lib/tileIndex.ts` builds a window once, sets only the ids on a tile edge, and finds the buildings near a model in a grid. Behaviour is that of the code it replaces, quirks included; its test runs both on random call sequences over 150 small cities and fails on each of five broken versions tried.
+- **Measured.** CPU seconds at load 50–80, where wall time was 3–7 times these:
+
+  | Audit | Untouched | Memory off (CI) | Nothing remembered | All remembered |
+  |---|---|---|---|---|
+  | `check:landmark-abutters`, 831 landmarks | 138 | 132 | 139 | 4.5 |
+  | `check:osm-under-models`, 14,883 models | 102 | 33 | 36 | 7.2 |
+
+  - **On a quiet machine, on round 46's data** (load 6–9; 841 landmarks, 14,892 models; wall seconds). Round 46 landed ten landmarks while this lane was open, so the first run after taking it is the real case:
+
+    | Audit | Main's script | First run after round 46 | Nothing changed | Memory off (CI) |
+    |---|---|---|---|---|
+    | `check:landmark-abutters` | 78.5 | 4.7 (15 models computed) | 3.4 | 75.7 |
+    | `check:osm-under-models` | 43.1 | 4.7 (28 models computed) | 3.8 | 14.2 |
+
+  - **On round 47's data** (844 landmarks, 14,895 models), which landed next: `check:landmark-abutters` 76.0 s with main's script, 2.3 s here; `check:osm-under-models` 45.2 s and 3.3 s. Each computed 3 models. The memory carried over the merge, because the round touched none of the code the keys name.
+  - **On round 48's data** (846 landmarks, 14,897 models): 74.3 s and 3.6 s (3 computed); 50.2 s and 7.6 s (61 computed).
+  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report. The same held against main's scripts on the data of rounds 46, 47 and 48, including a fresh run in verify mode each time.
+  - **Probes on the real city.** Each was run from memory, then fresh in verify mode, which agreed on every model each time. With one to three landmarks changed an audit took 5–7 CPU seconds.
+    - A suppressed id dropped from van-gogh-museum, stedelijk-museum's footprint moved 1.4 m, westerkerk's footprints file rewritten: each audit computed 3 models and remembered the rest. Under-models reported the uncovered building (97 % inside).
+    - A pending abutter folded into oude-kerk: 1 model computed. The candidate left the abutter list (1,881 to 1,879), and under-models reported a building that now lies inside the grown footprint.
+    - A building taken from baanders-roosevelt-midden that lies within baanders-roosevelt-oost's reach: each audit computed 2 models, the owner and the neighbour. The freed building became an abutter candidate (1,881 to 1,882).
+- **Through the gate.** Run by `check:canal`, each audit is remembered as a unit and skipped while nothing it read changed. With one landmark changed, `--explain` names `manualCatalogue.json`, and the abutters unit ran in 4 s at load 60, where it took 10–15 minutes before.
+  - The first runs through the runner found the unit cache refusing both audits, which would have made them run in every gate. Two causes, both fixed:
+    - TypeScript, loaded for the code key, asks for its own file under a case-swapped path (`/uSERS/…/NODE_MODULES/…`); `locate` now knows a package path in any letter case.
+    - `prune` read file times inside `derived.ts`, and a unit that loads such code is never cached. It moved to `scripts/gate/derivedPrune.ts`, which only the runner loads; a test keeps both patterns out of the modules the audits load.
+- **Full gate on the lane merged with round 46.** 1,044 passed, 0 failed, cold, in 14.2 minutes on a quiet machine (load 6 rising to 30 under the gate itself; the same cold run took 57–76 minutes at load 60–100 on 12-11). The run also warmed the shared cache for this tree: `--plan` afterwards has 43 of 1,016 units to run, about 2 minutes.
+  - **And merged with round 47** (`6137e72717`): 1,061 passed, 0 failed in 9.8 minutes. 720 of 1,033 units were unchanged since the run above; 268 ran and are remembered, 40 cannot be cached.
+  - **And with round 48** (`6a2f715a57`): 1,065 passed, 0 failed in 6.6 minutes; 706 of 1,037 units unchanged, 286 ran and are remembered.
+  - `scripts/gate/results.ts` is part of every unit's result id and this lane edits it, so results stored by main's gates do not serve this tree. These runs stored them for the tree main gets if the lane lands on `6a2f715a57`.
+- **Not done: `audit:landmark-filler`.** Half its time decodes 1,384 models into 9.8 M occupied cells; the other half scans 350,902 tile features against all of them. Remembering per-model occupancy means storing those cells per code version for about 2×. It stays on the board.
+- **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
+  - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.
+  - A test file must now be run by a gate step or be named in `scripts/check-canal/unrun-tests.txt`. A line there whose test is now run, or gone, fails too, so the list only shrinks. The check runs inside `test:check-canal` in about 2 s.
+  - Round 46 landed while this lane was open and brought 13 more test files that no step runs, which is the case in point. They are listed too (272 in all), and all 13 pass.
+  - Round 47 landed next, and the check reported both directions on the merge: 9 listed tests were now run by gate steps (pruned; two of the red ones among them, `contemporaryFamily` and `contemporaryFamilyOn`), and 2 new files were run by no step (`centrumLook/centrumLook.test.ts`, `wallShadeGrid.test.ts`; both pass; listed). 265 in all: 233 pass, 20 red, 12 not tried.
+  - Round 48 brought one more (`curvedFacets.test.ts`; passes; listed): 266.
+  - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
+- **Closed from the 2026-12-11 entry, "Lint, the gate and the machine stop repeating work".** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
+
 ## Round 48 (2026-12-12): windowed corner walls, Geldersekade and Kromme Waal monuments, depth round 3
 
 - **Why this round.** David's notes eb79eb08 and 57364199 ("no windows", the side wall over the Xenos on the

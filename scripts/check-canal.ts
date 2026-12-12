@@ -22,7 +22,9 @@
  *   4. a unit that passed is not run again while everything it read is unchanged (scripts/gate/results.ts): each
  *      unit runs under a tracer that records its inputs, and its green is stored in .cache/gate/results, shared by
  *      every worktree. Lint has its own memory (scripts/gate/lint.ts); builds and browser specs always run. CI runs
- *      everything, uncached.
+ *      everything, uncached. Inside a unit, an audit over every item of a collection can remember each item's
+ *      result the same way (scripts/gate/derived.ts): `--no-cache` and CI compute every item, `--cache=verify`
+ *      compares.
  *
  * Usage: npm run check:canal [-- --part=rail,joins] [-- --jobs=8] [-- --only=road] [-- --skip=a,b] [-- --no-storybook]
  *        [-- --list]            print the units in run order, run nothing
@@ -36,13 +38,15 @@
  *        it, so two gates run as fast as the machine allows, not twice as wide; default cores − 2, 0 for none).
  */
 import { execFile, spawn } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { availableParallelism, loadavg, tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { BUILDS, NO_CACHE, PARTS, steps, type Part } from './check-canal/steps.ts';
 import { decide, unitsOf, type Unit } from './check-canal/units.ts';
 import { Results, Tree, baseOf, classify, locate, manifestOf, place, readTrace } from './gate/results.ts';
+import { DERIVED_DIR } from './gate/derived.ts';
+import { prune } from './gate/derivedPrune.ts';
 import { SlotPool, poolSize } from './gate/slotPool.ts';
 
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -144,6 +148,14 @@ if (process.argv.includes('--plan')) {
   process.exit(0);
 }
 
+// Once a day, forget per-item results nobody has asked for in three weeks.
+if (cacheMode === 'on') {
+  const marker = join(DERIVED_DIR, '.pruned');
+  let last = 0;
+  try { last = statSync(marker).mtimeMs; } catch { /* never pruned */ }
+  if (Date.now() - last > 86_400_000) { try { mkdirSync(DERIVED_DIR, { recursive: true }); writeFileSync(marker, ''); prune(); } catch { /* a cache that cannot be pruned only grows */ } }
+}
+
 const freePort = () => new Promise<number>((resolve, reject) => {
   const server = createServer();
   server.on('error', reject);
@@ -161,6 +173,9 @@ function runScript(step: { name: string; command: string; browser?: boolean; tra
   const started = performance.now();
   const env = {
     ...process.env, FORCE_COLOR: '0', PATH, ...(step.browser ? { PW_PORT: port, PORT: port } : {}),
+    // Results remembered per item inside a unit (scripts/gate/derived.ts) follow the cache: a full run computes
+    // every item again, and a verify run compares what was remembered with what it computes.
+    GATE_DERIVED: process.env.GATE_DERIVED ?? (cacheMode === 'on' ? 'on' : cacheMode === 'verify' ? 'verify' : 'off'),
     ...(step.trace ? { GATE_TRACE_OUT: step.trace, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import=${/\s/.test(TRACER) ? JSON.stringify(TRACER) : TRACER}`.trim() } : {}),
   };
   return new Promise(resolve => {

@@ -70,6 +70,12 @@ working behavior, and leave it easier for the next session to continue.
   why, before it is paid; `-- --explain=<unit>` answers for one unit. CI runs
   everything uncached. If a skip looks wrong, add the script to `NO_CACHE` in
   `scripts/check-canal/steps.ts` and say so in the hand-back.
+- An audit over every item of a collection can remember each item's verdict
+  (`scripts/gate/derived.ts`; the landmark abutter and under-model audits do).
+  `GATE_DERIVED=off` computes everything, `GATE_DERIVED=verify` computes and
+  fails on a remembered verdict that differs; the gate's `--no-cache` and
+  `--cache=verify` set them, and CI is off. A new input to such an audit goes
+  into its key or its data list (`scripts/lib/landmarkAuditMemory.test.ts`).
 - Call `npm run lint`, never `tsc --noEmit` directly: only the script remembers.
 - `npm run gate:report` lists recent gate runs, lint hits, the units that cannot
   be cached and who holds the machine's slots (`CANAL_SLOTS`, shared by every

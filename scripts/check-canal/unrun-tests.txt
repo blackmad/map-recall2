@@ -1,0 +1,285 @@
+# Test files that no step of check:canal runs (scripts/check-canal/unrunTests.ts; `npm run check:unrun-tests`).
+#
+# The gate fails on a test file that is neither run by one of its steps nor named here, and on a line here whose
+# test is now run or gone (`npm run check:unrun-tests -- --prune` drops those). So this list only shrinks.
+#
+# Baseline of 2026-12-12: 259 of 1,103 test files. Nobody decided these should stay out; they were never wired
+# in. Each was run once that day (Node 26, at 78be2d5aad): 225 pass, 22 are red (marked below with the reason; 15
+# of them are scripts/review tests of data that is no longer in the checkout), 12 were not tried. A line with no
+# comment passed. To take one off: add it to the npm script that runs its neighbours, make it pass, and delete its
+# line. `npm run check:unrun-tests -- --list` shows which npm script, if any, names each (111 are in a script the
+# gate does not run, 148 in none).
+#
+# Round 46 (f2a62dd685) brought 13 more before this check was on main: 272 in all. Those 13 pass (2026-12-12).
+# Round 47 (6137e72717) put 9 of the list into gate steps, two of the red ones among them (contemporaryFamily,
+# contemporaryFamilyOn), and brought 2 more, which pass: 265 in all, 20 red.
+# Round 48 (6a2f715a57) brought 1 more, which passes: 266 in all.
+#
+# A test that must stay out of the gate (it needs the network, the source archive, a browser) gets a comment on
+# its line saying so.
+functions/test/emulator.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
+scripts/buurt-generators/renderCache.test.ts
+scripts/buurt-generators/sheetFit.test.ts
+scripts/centrum-looks/photo-reads.test.ts
+scripts/city-appearance/benchmark-local-materials.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
+scripts/city-appearance/build-district-evaluation-report.test.ts
+scripts/city-appearance/evaluate-local-materials.test.mjs
+scripts/city-appearance/fidelity/bounded-paid-workers.test.mjs
+scripts/city-appearance/fidelity/evaluation.test.ts
+scripts/city-appearance/fidelity/extraction.test.mjs
+scripts/city-appearance/fidelity/partial-source-policy.test.ts
+scripts/city-appearance/fidelity/registration.test.ts
+scripts/city-appearance/fidelity/renderer-composition.test.ts
+scripts/city-appearance/inventory-expansion.test.mjs
+scripts/city-appearance/measure-local-wall-colours.test.ts
+scripts/city-appearance/quality-loop/source-evaluation.test.ts
+scripts/city-appearance/routing-result-bindings.test.mjs
+scripts/city-appearance/run-district-material-review.test.ts
+scripts/city-appearance/run-district-rectification.test.mjs
+scripts/city-appearance/select-expansion-tranche.test.mjs
+scripts/city-appearance/select-panorama-audit.test.mjs
+scripts/city-appearance/source-render-comparison.test.mjs
+scripts/collection/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
+scripts/content/apply-buurt-extracts.test.ts
+scripts/da-costa-block/panorama-file-cache.test.ts
+scripts/feedback/queue.test.mjs
+scripts/feedback/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
+scripts/haparandaweg/slot-tags.test.ts
+scripts/house-line/row-front/skyline.test.ts
+scripts/house-specs/describer-d1/describe-cut.test.ts
+scripts/landmarks/kit-standoffs.test.ts
+scripts/landmarks/ring-height-runs.test.ts
+scripts/landmarks/roof-prism-kit.test.ts
+scripts/landmarks/selective-position-precision.test.ts
+scripts/landmarks/worship-walls.test.ts
+scripts/look/streetDepthMetrics.test.ts
+scripts/monument-register/archive.test.ts
+scripts/ordinary-backlog/core.test.ts
+scripts/perf/machineLoad.test.ts
+scripts/review/apply-source-assemblies.test.ts
+scripts/review/apply-source-silhouette.test.ts
+scripts/review/awning-geometry.test.ts
+scripts/review/build-building-source-comparison.test.ts
+scripts/review/build-district-material-report.test.ts
+scripts/review/build-neighbourhood-candidate.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/building-gable-candidate.test.ts  # red on 2026-12-12: reads review-data/building-source-comparison/case-24.json, which is not in the checkout
+scripts/review/candidate-geometry-publication.test.ts  # red on 2026-12-12: reads public/data/city-expansion/current.json, which is not in the checkout
+scripts/review/check-review-artifact-binding.test.mjs
+scripts/review/compact-normal-attributes.test.ts
+scripts/review/district-notes.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+scripts/review/door-heuristics.test.ts
+scripts/review/facade-feature-self-review.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/freeze-facade-regressions.test.mjs  # red on 2026-12-12: reads public/data/city-expansion and .cache/city-appearance/review-notes, not in the checkout
+scripts/review/ground-tier-upper-context.test.ts
+scripts/review/moeders-awning-lod.test.ts  # red on 2026-12-12: reads a public/data/city-expansion/releases manifest that is not in the checkout
+scripts/review/next-stage-registration.test.ts
+scripts/review/next-stage-roofs.test.ts
+scripts/review/next-stage-temporal.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/opening-frame-clearance.test.ts
+scripts/review/opening-head-alignment.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/prepare-supplemental-geometry.test.ts  # red on 2026-12-12: reads public/data/city-expansion/current.json, which is not in the checkout
+scripts/review/preview-notes-retry.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+scripts/review/preview-notes.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+scripts/review/project-status.test.ts
+scripts/review/publish-preview-revision.test.ts
+scripts/review/reconstruction-workbench.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+scripts/review/retail-awning-sign.test.ts
+scripts/review/retail-registration.test.ts
+scripts/review/retail-source-corrections.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/review-snapshot.test.ts
+scripts/review/roof-coverage-corrections.test.ts
+scripts/review/roof-plane-browser.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+scripts/review/roof-plane-experiment.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/run-reconstruction-review.test.ts
+scripts/review/sample-composition-audit.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/source-component-preview.test.ts
+scripts/review/source-geometry-corrections.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/source-shape-preview.test.ts
+scripts/review/source-to-owner-candidate.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/review/staged-owner-output.test.ts
+scripts/review/study-physical-sign-export.test.ts
+scripts/review/temporal-preview-evidence.test.ts
+scripts/review/thousand-building-inventory-targets.test.ts
+scripts/review/thousand-building-materialize.test.ts
+scripts/review/wall-colour-overpaint.test.ts
+scripts/review/workbench-roofs.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
+scripts/ride-watch/rideWatch.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+scripts/roofs/compareRoofFacts.test.ts
+scripts/route-history/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
+scripts/street-appearance/marnixstraat-pilot.test.ts
+src/canalRecall/analytics/aggregate.test.ts
+src/canalRecall/analytics/client.test.ts
+src/canalRecall/analytics/report.test.ts
+src/canalRecall/analytics/rideTracker.test.ts
+src/canalRecall/analytics/schema.test.ts  # red on 2026-12-12: assertion: "allow-lists match the game value lists they mirror"
+src/canalRecall/annexDoors.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/beltLook/beltLook.test.ts
+src/canalRecall/beltLook/district.test.ts
+src/canalRecall/beltLook/roofSignals.test.ts
+src/canalRecall/beltLook/wallDraw.test.ts
+src/canalRecall/blockBuilding/wallFeatures.test.ts
+src/canalRecall/bridgeWikidata.test.ts
+src/canalRecall/buildingContextIndex.test.ts
+src/canalRecall/buildingFacts.test.ts
+src/canalRecall/buurtGenerator/dewallen.test.ts
+src/canalRecall/centrumLook/centrumLook.test.ts  # came with round 47 (6137e72717), before this check was on main; passes
+src/canalRecall/chunkBuildQueue.test.ts
+src/canalRecall/collection/poiCollection.test.ts
+src/canalRecall/compoundFrontageLayout.test.ts
+src/canalRecall/compoundNativeFrontage.test.ts
+src/canalRecall/coverage/ring.test.ts
+src/canalRecall/curvedFacets.test.ts  # came with round 48 (6a2f715a57), before this check was on main; passes
+src/canalRecall/designUnits/designUnits.test.ts
+src/canalRecall/designUnits/draw.test.ts  # red on 2026-12-12: assertion: "flag off: decorated features and mesh are byte-identical to the base"
+src/canalRecall/designUnits/segments.test.ts
+src/canalRecall/facade/evalCrop.test.ts
+src/canalRecall/facade/wallMaterialDemoScope.test.ts
+src/canalRecall/facade/wallMaterialLibrary.test.ts
+src/canalRecall/facadeTemporalEvidence.test.ts
+src/canalRecall/farFronts.test.ts
+src/canalRecall/feedback/note.test.ts  # not tried: mentions a browser, the network, a server or the emulator
+src/canalRecall/feedbackLate.test.ts
+src/canalRecall/ferry/pierEdge.test.ts
+src/canalRecall/flags/flagCloth.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/frontGround.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/game/askBudgetPreference.test.ts
+src/canalRecall/game/destinationPool.test.ts
+src/canalRecall/game/ferryPrompt.test.ts
+src/canalRecall/game/fpsPinCull.test.ts
+src/canalRecall/game/landmarkSightline.test.ts
+src/canalRecall/game/loadProgress.test.ts
+src/canalRecall/game/notableBridges.test.ts
+src/canalRecall/game/offView.test.ts
+src/canalRecall/game/poiNotability.test.ts
+src/canalRecall/game/questionBudget.test.ts
+src/canalRecall/game/routeSelection.test.ts
+src/canalRecall/game/silentPass.test.ts
+src/canalRecall/game/streetLabelCandidates.test.ts
+src/canalRecall/game/teachingPacer.test.ts
+src/canalRecall/game/tourRoute.test.ts
+src/canalRecall/gardenRooms.test.ts  # red on 2026-12-12: assertion: "byte-identical for every pand that is not a garden room"
+src/canalRecall/gardenSheds.test.ts
+src/canalRecall/glb/compressGlb.test.ts
+src/canalRecall/groundFloor/frontCracks.test.ts
+src/canalRecall/groundFloor/synth.test.ts
+src/canalRecall/groundFloor/units.test.ts
+src/canalRecall/groundFloor/unitsStamp.test.ts
+src/canalRecall/houseLine/boxPlacement.test.ts
+src/canalRecall/houseLine/crownProfile.test.ts
+src/canalRecall/houseLine/crownStone.test.ts
+src/canalRecall/houseLine/frontRecord.test.ts
+src/canalRecall/houseLine/rowFront.test.ts
+src/canalRecall/houseLine/rowGroundWall.test.ts
+src/canalRecall/houseSpec/beltHaarlemmer.test.ts  # red on 2026-12-12: assertion: "131: the register finish stucco does not turn the dark front white"
+src/canalRecall/houseSpec/streetTemplate.test.ts
+src/canalRecall/houseSpec/wallExposure.test.ts
+src/canalRecall/hypot2.test.ts
+src/canalRecall/industrial/industrial.test.ts
+src/canalRecall/kitRetail/kitBoards.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/kitRetail/kitDress.test.ts
+src/canalRecall/labels/labelFade.test.ts
+src/canalRecall/labels/labelSteep.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/landmarks/curvedFront.test.ts
+src/canalRecall/landmarks/levelDwell.test.ts
+src/canalRecall/landmarks/materialSlots.test.ts
+src/canalRecall/landmarks/ornamentInventory.test.ts
+src/canalRecall/landmarks/pickBvh.test.ts
+src/canalRecall/landmarks/snapOpenings.test.ts
+src/canalRecall/landmarks/staticMatrices.test.ts
+src/canalRecall/landmarks/windmillSails.test.ts
+src/canalRecall/modelFronts.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/nearRooms.test.ts
+src/canalRecall/newPandPrisms.test.ts
+src/canalRecall/nodeFrame/nodeFrame.test.ts  # red on 2026-12-12: assertion: "fog: street ranges as the shared frame"
+src/canalRecall/onboarding/onboarding.test.ts
+src/canalRecall/osm/roadSnapIndex.test.ts
+src/canalRecall/ownGround/bridgeKit.test.ts
+src/canalRecall/ownGround/groundMaterial.test.ts
+src/canalRecall/ownGround/placementAlloc.test.ts
+src/canalRecall/ownGround/railBridge.test.ts
+src/canalRecall/ownGround/railSpans.test.ts
+src/canalRecall/ownGround/railingRuns.test.ts
+src/canalRecall/ownGround/zebraEvidence.test.ts
+src/canalRecall/ownMap/labelCalm.test.ts
+src/canalRecall/partyWallStoreys.test.ts
+src/canalRecall/postwarKit/kit.test.ts
+src/canalRecall/postwarKit/round2.test.ts
+src/canalRecall/railInfraBuildings.test.ts
+src/canalRecall/recallExposure.test.ts
+src/canalRecall/regularCanalFrontage.test.ts
+src/canalRecall/regularCanalNative.test.ts
+src/canalRecall/rendererSpike/rendererSpike.test.ts
+src/canalRecall/repeatedTerraceFrontage.test.ts
+src/canalRecall/repeatedTerraceRoof.test.ts
+src/canalRecall/retailBoardColour.test.ts
+src/canalRecall/retailChainLook.test.ts
+src/canalRecall/retailFit/apertureFit.test.ts
+src/canalRecall/retailHostingGroundWall.test.ts
+src/canalRecall/retailLogoLetterbox.test.ts
+src/canalRecall/retailNoEmptyBoard.test.ts
+src/canalRecall/retailPandBoards.test.ts
+src/canalRecall/review/districtFrontage.test.ts
+src/canalRecall/roadSetupAsync.test.ts
+src/canalRecall/roofAttachmentAudit.test.ts
+src/canalRecall/roofOverhang.test.ts
+src/canalRecall/roofTier.test.ts
+src/canalRecall/roofs/flatRoof.test.ts
+src/canalRecall/roofs/roofEdge.test.ts
+src/canalRecall/roofs/roofSlots.test.ts
+src/canalRecall/routeHistory.test.ts
+src/canalRecall/routing/rideablePaths.test.ts
+src/canalRecall/routing/roadExtract.test.ts
+src/canalRecall/routing/roadGraphAsync.test.ts
+src/canalRecall/routing/roadGraphStorage.test.ts
+src/canalRecall/routing/roadWorldCache.test.ts
+src/canalRecall/routing/roadWorldCacheHang.test.ts
+src/canalRecall/routing/roundaboutRings.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/routingWayParts.test.ts
+src/canalRecall/rowErker.test.ts
+src/canalRecall/rowHeads.test.ts
+src/canalRecall/rowStoop.test.ts
+src/canalRecall/scanFinder/targets.test.ts
+src/canalRecall/sculptures/kitParts.test.ts
+src/canalRecall/sculptures/sculptures.test.ts
+src/canalRecall/sculptures/wallRelief.test.ts
+src/canalRecall/segmentedGrouping.test.ts
+src/canalRecall/shareRoute.test.ts
+src/canalRecall/shopCellRooms.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/shopCornerWrap.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/shopCornice.test.ts
+src/canalRecall/shopFixFlags.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/shopPropGround.test.ts
+src/canalRecall/shopProps/archetypes/archetypes.test.ts
+src/canalRecall/shopProps/archetypes/gameRoom.test.ts
+src/canalRecall/shopProps/barberMirror.test.ts
+src/canalRecall/shopProps/retailPass.test.ts
+src/canalRecall/shopSpanByName.test.ts
+src/canalRecall/shopTrades.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/signFlush.test.ts
+src/canalRecall/signFlushLogo.test.ts
+src/canalRecall/streamingPerf.test.ts
+src/canalRecall/streetAnnex.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/streetChunks/chunkDatum.test.ts
+src/canalRecall/streetChunks/streetChunks.test.ts
+src/canalRecall/surveyedBuildingEnvelope.test.ts
+src/canalRecall/surveyedEnvelopeMeshBinding.test.ts
+src/canalRecall/surveyedEnvelopeNative.test.ts
+src/canalRecall/surveyedEnvelopeTransport.test.ts
+src/canalRecall/unitTenants.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/utilityKiosk.test.ts
+src/canalRecall/viewResidency.test.ts
+src/canalRecall/wallShadeGrid.test.ts  # came with round 47 (6137e72717), before this check was on main; passes
+src/canalRecall/yardFill.test.ts
+src/mapRecall/answerText.test.ts
+src/mapRecall/hintCost.test.ts
+src/mapRecall/neighborhoodStories.test.ts
+src/mapRecall/neighborhoodTextCleanup.test.ts
+src/mapRecall/pathClusters.test.ts
+src/mapRecall/photoBlacklist.test.ts
+src/mapRecall/polygonLabel.test.ts
+src/mapRecall/progress.test.ts
+src/mapRecall/questionPlan.test.ts
+src/mapRecall/relationQuestions.test.ts
+src/mapRecall/roundPalette.test.ts
+src/siteLinks.test.ts
+src/spacedRepetition.test.ts
