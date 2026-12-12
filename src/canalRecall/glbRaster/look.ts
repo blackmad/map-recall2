@@ -22,6 +22,7 @@ import { GLASS_NAME, GLASS_SKY_TINT } from '../landmarks/landmarkShading.ts';
 import { makeTexture, srgbDecode, type RasterLight, type RasterMaterial, type RasterScene, type RasterTexture, type Vec3 } from './raster.ts';
 import type { GlbScene } from './load.ts';
 import { GRID_TILE_M, paintsWindowGrid, textureMean, windowGridTexture } from './windowGrid.ts';
+import { windowGridLook } from '../look/windowGridGlsl.ts';
 
 export type GlbLook = 'recipe' | 'flat' | 'game' | 'gallery';
 
@@ -128,7 +129,7 @@ export function buildScene(models: SceneModel[], options: BuildOptions): RasterS
       const side = doubleAll || m.doubleSided ? THREE.DoubleSide : THREE.FrontSide;
       const cell = options.look === 'recipe' && options.cells ? options.cells.cell(m.extras, !!prim.uvs, side) : null;
       let material: number;
-      if (cell && options.windowGrid && paintsWindowGrid(m.extras)) material = addMaterial(`grid|${mi}|${prim.material}`, () => ({ kind: 'cell', color: cell.tint, texture: windowGridTexture(textureMean(cell.texture), cell.tint), uvScale: 1 / GRID_TILE_M, doubleSided: side === THREE.DoubleSide }));
+      if (cell && options.windowGrid && paintsWindowGrid(m.extras)) material = addMaterial(`grid|${mi}|${prim.material}`, () => ({ kind: 'cell', color: cell.tint, texture: windowGridTexture(textureMean(cell.texture), cell.tint, windowGridLook(m.extras)), uvScale: 1 / GRID_TILE_M, doubleSided: side === THREE.DoubleSide }));
       else if (cell) material = addMaterial(`cell|${mi}|${prim.material}`, () => ({ kind: 'cell', color: cell.tint, texture: cell.texture, uvScale: cell.uvScale, doubleSided: side === THREE.DoubleSide }));
       else material = addMaterial(`glb|${mi}|${prim.material}`, () => {
         let tex: RasterTexture | null = null;

@@ -94,3 +94,25 @@ test('pilot bilder-133467-159649: the 5.8 m return over the cafe (eb79eb08) take
   const b = await withFlag(true, () => compileBlockFace(blank, facts, 'face-bilder-133467-159649', {strip}));
   assert.equal(b.returns!.find(x => x.pandId.endsWith('133467'))!.windows, 0);
 });
+
+test('pilot bilder-133467-159649: the return carries its front window (width/bay, height/storey, frame colour) as extras; RETURN_GRID_EXTRAS off = none', async () => {
+  const {face, facts, strip} = loadFace('bilder-133467-159649');
+  const ge = globalThis as {__canalRecallReturnGridExtras?: boolean};
+  const compile = async (extras: boolean) => {
+    ge.__canalRecallReturnGridExtras = extras;
+    try { return await withFlag(true, () => compileBlockFace(face, facts, 'face-bilder-133467-159649', {strip})); } finally { delete ge.__canalRecallReturnGridExtras; }
+  };
+  const on = await compile(true), e = on.returns!.find(x => x.pandId.endsWith('133467'))!.edges.find(x => x.windows)!;
+  const grid = (await materials(on.chunk.glb)).filter(m => m.extras.chunkReturn === true);
+  assert.equal(grid.length, 1);
+  assert.deepEqual({W: grid[0].extras.windowGridW, H: grid[0].extras.windowGridH, F: grid[0].extras.windowGridFrame}, {W: e.grid!.windowGridW, H: e.grid!.windowGridH, F: e.grid!.windowGridFrame});
+  // The front's tall upper windows (photo eb79eb08: about 1.1 x 1.9 m in white frames), not the stock 0.44 x 0.5 box.
+  const w = e.grid!.windowGridW * e.bayM!, h = e.grid!.windowGridH * e.storeyM!;
+  assert.ok(w > 0.9 && w < 1.4 && h > 1.6 && h < 2.2, `window ${w.toFixed(2)} x ${h.toFixed(2)} m`);
+  assert.equal(e.grid!.windowGridFrame, '#ece9e0');
+  const look = slotForMaterial({userData: grid[0].extras}, true);
+  assert.equal(look?.grid?.key, `${e.grid!.windowGridW}|${e.grid!.windowGridH}|#ece9e0`, 'the city look reads them');
+  const off = await compile(false);
+  assert.equal((await materials(off.chunk.glb)).some(m => 'windowGridW' in m.extras || 'windowGridFrame' in m.extras), false);
+  assert.equal(off.returns!.find(x => x.pandId.endsWith('133467'))!.edges.find(x => x.windows)!.grid, undefined);
+});
