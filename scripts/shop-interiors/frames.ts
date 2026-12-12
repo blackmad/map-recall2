@@ -5,6 +5,7 @@
 //   PW_PORT=4494 BUNDLES_DIR=<bundles> SHOP_FRAMES_JOB=<OUT>/job.json \
 //     bash /tmp/canal-pw.sh npx playwright test tests/e2e/shop-interiors-frames.spec.ts --project=desktop --workers=1
 //   npx tsx scripts/shop-interiors/frames.ts sheet       # photo | today | with, one row per pose
+//   npx tsx scripts/shop-interiors/frames.ts prep-notes  # NOTE_POSES (David's ride poses, no panorama) as the job
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { captureYear, listPanoramas, orderRecencyFirst, pickRecencyFirst } from '../panoramas/pick.ts';
@@ -81,7 +82,49 @@ export const CORNER_POSES: typeof SHOP_POSES = [
 export const FEEDBACK_POSES: typeof SHOP_POSES = [
   { key: 'hudsonhof-085815', label: 'Hudsonhof return, evertsen-91-135 (pand 0363100012085815): residential, no Dirk', target: [4.852278, 52.370011], minM: 8, maxM: 30, lookDownDeg: 6 },
   { key: 'club204-ccd27292', label: 'ccd27292 Club 204, Overtoom (cut painted cells)', target: [4.860215, 52.359165], minM: 6, maxM: 18, lookDownDeg: 6 },
+  // Lane shop-glass-20261212 (feedback cluster A, round-48 regressions; shopCellRooms.ts): the subject of each note. The
+  // exact ride poses are NOTE_POSES below (`frames.ts prep-notes`).
+  { key: 'salsa-d4e8e0ab', label: 'd4e8e0ab Salsa Shop, Amstelstraat (room with no glass)', target: [4.89990, 52.36588], minM: 4, maxM: 16, lookDownDeg: 6 },
+  { key: 'amstelstraat-de1c32da', label: 'de1c32da / 60832119 Amstelstraat (no glass; half window)', target: [4.89947, 52.36592], minM: 4, maxM: 16, lookDownDeg: 6 },
+  { key: 'paardenstraat-bdf1d78b', label: 'bdf1d78b Paardenstraat, Amsterdamsche Bank (black cells)', target: [4.89800, 52.36650], minM: 4, maxM: 20, lookDownDeg: 6 },
+  { key: 'regulier-969841cf', label: '969841cf Reguliersbreestraat corner (black curved ground floor)', target: [4.89535, 52.36628], minM: 6, maxM: 25, lookDownDeg: 6 },
+  { key: 'rokin-e38c6002', label: 'e38c6002 Rokin, Tours Tickets / Capisoft (blurry interior)', target: [4.89220, 52.37120], minM: 4, maxM: 18, lookDownDeg: 6 },
+  { key: 'dam-2a6c7f00', label: '2a6c7f00 Dam, curved shop room (camera inside)', target: [4.89290, 52.37370], minM: 3, maxM: 15, lookDownDeg: 6 },
+  { key: 'damstraat-8396709d', label: '8396709d Damstraat (black block of shop windows)', target: [4.89540, 52.37225], minM: 4, maxM: 20, lookDownDeg: 6 },
+  { key: 'renes-028002dc', label: "028002dc Rene's Croissants (internal partition)", target: [4.89455, 52.37195], minM: 3, maxM: 15, lookDownDeg: 6 },
+  { key: 'hugo-cdcf78a1', label: 'cdcf78a1 2e Hugo de Grootstraat (half window)', target: [4.87360, 52.37478], minM: 4, maxM: 16, lookDownDeg: 6 },
+  { key: 'houthavens-aab904f3', label: 'aab904f3 Barentszstraat, Houthavens (black windows at distance)', target: [4.87847, 52.39166], minM: 6, maxM: 30, lookDownDeg: 4 },
 ];
+
+/**
+ * Lane shop-glass-20261212: David's ride poses for the notes above, as he stood (the note's `context`: the rider at
+ * mapCenter, heading from player.angle; his frames are first person). `frames.ts prep-notes` writes a job of these with
+ * no panorama, for in-game before | after frames.
+ */
+export const NOTE_POSES: Array<{ key: string; label: string; lngLat: [number, number]; headingDeg: number }> = [
+  { key: 'd4e8e0ab', label: 'd4e8e0ab Salsa Shop, Amstelstraat: "looks bad" (room, no glass)', lngLat: [4.899894, 52.365993], headingDeg: 160.0 },
+  { key: 'de1c32da', label: 'de1c32da / 60832119 Amstelstraat: "why no glass?" / "weird half window"', lngLat: [4.899477, 52.366021], headingDeg: 184.2 },
+  { key: 'bdf1d78b', label: 'bdf1d78b Paardenstraat: "why black?"', lngLat: [4.898047, 52.366408], headingDeg: 340.7 },
+  { key: '969841cf', label: '969841cf Reguliersbreestraat: "awful black/blank corner"', lngLat: [4.895548, 52.366277], headingDeg: 271.5 },
+  { key: 'e38c6002', label: 'e38c6002 Rokin: "blurry interior"', lngLat: [4.892474, 52.371339], headingDeg: 251.5 },
+  { key: '2a6c7f00', label: '2a6c7f00 Dam: "weird when I\'m close"', lngLat: [4.89282, 52.37361], headingDeg: 21.9 },
+  { key: '8396709d', label: '8396709d Damstraat: "poking out the edges, totally black"', lngLat: [4.895221, 52.372206], headingDeg: 72.6 },
+  { key: '028002dc', label: '028002dc Rene\'s Croissants: "internal partition"', lngLat: [4.894629, 52.372044], headingDeg: 204.9 },
+  { key: 'cdcf78a1', label: 'cdcf78a1 2e Hugo de Grootstraat: "half window"', lngLat: [4.873439, 52.374753], headingDeg: 81.5 },
+  { key: 'aab904f3', label: 'aab904f3 Barentszstraat, Houthavens: "black at this draw distance"', lngLat: [4.878469, 52.391656], headingDeg: 276.8 },
+];
+
+/** `prep-notes`: a job of NOTE_POSES (no panorama) at 1440 x 900 dpr 2, for the spec's variants. */
+function prepNotes(): void {
+  mkdirSync(OUT, { recursive: true });
+  const poses = NOTE_POSES.map(n => {
+    const rd = lngLatToRd(n.lngLat[0], n.lngLat[1]);
+    const pose: FramePose = { rd: { x: rd[0], y: rd[1] }, lngLat: n.lngLat, eyeHeightM: PANO_EYE_HEIGHT_M, cameraNap: null, headingDeg: n.headingDeg, lookDownDeg: 6, vfovDeg: FPS_FOV_DEG, width: W, height: H, clipped: [] };
+    return { key: n.key, label: n.label, lngLat: n.lngLat, headingDeg: n.headingDeg, fps: fpsFor(pose), pano: 'none', panoTime: '----------', distanceM: 0 };
+  });
+  writeFileSync(`${OUT}/job.json`, JSON.stringify({ out: OUT, width: W, height: H, dpr: 2, poses, variants: VARIANTS }, null, 1));
+  console.log(`wrote ${OUT}/job.json (${poses.length} poses)`);
+}
 const POSE_SET = ({ feedback: FEEDBACK_POSES, notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
@@ -141,18 +184,20 @@ async function sheet(): Promise<void> {
   const job = JSON.parse(readFileSync(`${OUT}/job.json`, 'utf8'));
   const pw = 720, ph = 450, gap = 6, rows: Buffer[] = [];
   for (const p of job.poses) {
-    const names = Object.keys(job.variants), files = [`${OUT}/${p.key}-photo.png`, ...names.map(n => `${OUT}/${p.key}-${n}.png`)];
+    // A note pose (prep-notes) has no panorama: its row is the variants alone.
+    const photo = existsSync(`${OUT}/${p.key}-photo.png`) ? [`${OUT}/${p.key}-photo.png`] : [];
+    const names = Object.keys(job.variants), files = [...photo, ...names.map(n => `${OUT}/${p.key}-${n}.png`)];
     if (!files.every(existsSync)) { console.log(`${p.key}: missing frames`); continue; }
-    const caps = [`panorama ${p.pano} ${p.panoTime.slice(0, 10)} (CC BY 4.0) | ${p.label}`, ...names.map(n => `${n}: ?engine=own&cam=fps${job.variants[n]}`)];
+    const caps = [...(photo.length ? [`panorama ${p.pano} ${p.panoTime.slice(0, 10)} (CC BY 4.0) | ${p.label}`] : []), ...names.map((n, i) => `${!photo.length && !i ? `${p.label} | ` : ''}${n}: ?engine=own&cam=fps${job.variants[n]}`)];
     const panels = await Promise.all(files.map((f, i) => label(f, caps[i], pw, ph)));
     const row = await sharp({ create: { width: pw * files.length + gap * (files.length - 1), height: ph, channels: 3, background: '#111' } }).composite(panels.map((input, i) => ({ input, left: i * (pw + gap), top: 0 }))).jpeg({ quality: 86 }).toBuffer();
     writeFileSync(`${OUT}/row-${p.key}.jpg`, row);
     rows.push(row);
   }
-  const total = rows.length * ph + (rows.length - 1) * gap, cols = 1 + Object.keys(job.variants).length;
+  const total = rows.length * ph + (rows.length - 1) * gap, cols = (job.poses.some((p: { key: string }) => existsSync(`${OUT}/${p.key}-photo.png`)) ? 1 : 0) + Object.keys(job.variants).length;
   await sharp({ create: { width: pw * cols + gap * (cols - 1), height: total, channels: 3, background: '#111' } }).composite(rows.map((input, i) => ({ input, left: 0, top: i * (ph + gap) }))).jpeg({ quality: 84 }).toFile(`${OUT}/sheet.jpg`);
   console.log(`wrote ${OUT}/sheet.jpg (${rows.length} rows)`);
 }
 
 const cmd = process.argv[2];
-if (cmd === 'prep') await prep(); else if (cmd === 'sheet') await sheet(); else console.log('usage: frames.ts prep | sheet');
+if (cmd === 'prep') await prep(); else if (cmd === 'prep-notes') prepNotes(); else if (cmd === 'sheet') await sheet(); else console.log('usage: frames.ts prep | prep-notes | sheet');
