@@ -1572,6 +1572,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     }
     // Rigid canopy (`awning.style: rigid`): reported for the post-library pass (amsterdamSchool.ts addCanopies).
     const canopy = awning?.style === 'rigid' && layout.shopGlass ? rigidCanopy(front, layout, width, mirrored, fasciaRect, facts.canopyM?.[front.id], warnings, front.palette?.glassBlock ?? intent.palette.glassBlock) : undefined;
+    if (canopy && elevation.blocks) elevation.blocks.value = elevation.blocks.value.map(b => shopPierUnderCanopy(b, canopy.bottomM));
     if (dressings.length) elevation.dressings = seen(dressings);
     // Glazing-bar segments (t-window, small-over-one, cross-transom) are fractions of the opening: keep their ends inside the pane.
     for (const o of elevation.openings.value) if (o.diagonalBars) o.diagonalBars = o.diagonalBars.map(seg => seg.map(p => clampToPane(o, p)) as [CanalhousePoint, CanalhousePoint]);
@@ -1676,6 +1677,16 @@ function innerLisenes(front: FrontIntent, layout: Layout, width: number, bodyEav
     const centre = layout.bayEdges[k], left = clamp(centre - w / 2, 0.05, width - w - 0.05);
     return {leftM: round(flipX(left, w)), widthM: w, bottomM, topM, party: null};
   });
+}
+
+/**
+ * Under a rigid canopy the shop piers (`shop-pier-*`) stop at the canopy's underside: the pui ends there, and over the
+ * canopy stand the glass-block band and the lisenes. Run to the first floor they stood 1.5 cm from the lisenes' feet
+ * over 0.8 m at every party wall (Jan Evertsenstraat 59-87, evertsen-59-89: 2.8 m2 of coplanar overlap; evertsen-94-142)
+ * and through the canopy and the band. Other blocks, and piers already under the canopy, are unchanged.
+ */
+export function shopPierUnderCanopy<B extends {id: string; bottomM: number; heightM: number}>(b: B, canopyBottomM: number): B {
+  return b.id.startsWith('shop-pier') && b.bottomM + b.heightM > canopyBottomM + 1e-9 && canopyBottomM - b.bottomM > 1 ? {...b, heightM: round(canopyBottomM - b.bottomM)} : b;
 }
 
 /** Depth of a painted-storey facing: 1 cm proud of the 3 cm per-front facing, so the two never share a face. */
