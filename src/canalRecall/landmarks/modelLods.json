@@ -10526,15 +10526,15 @@
   }
  },
  "singel-20-34": {
-  "sourceHash": "f495cc871ae34b81",
+  "sourceHash": "2df5889edf125424",
   "buildVersion": 2,
-  "bytes": 94256,
-  "triangles": 5356,
+  "bytes": 99376,
+  "triangles": 5732,
   "lod2": {
-   "sourceHash": "f495cc871ae34b81",
+   "sourceHash": "2df5889edf125424",
    "buildVersion": 6,
-   "bytes": 13752,
-   "triangles": 297,
+   "bytes": 13376,
+   "triangles": 300,
    "cap": 290
   }
  },
@@ -10576,15 +10576,15 @@
   }
  },
  "singel-184-208": {
-  "sourceHash": "1c05962e6e8cd012",
+  "sourceHash": "cb309e6d1d21d144",
   "buildVersion": 2,
-  "bytes": 72988,
-  "triangles": 3730,
+  "bytes": 73644,
+  "triangles": 3775,
   "lod2": {
-   "sourceHash": "1c05962e6e8cd012",
+   "sourceHash": "cb309e6d1d21d144",
    "buildVersion": 6,
-   "bytes": 16316,
-   "triangles": 450,
+   "bytes": 16192,
+   "triangles": 440,
    "cap": 450
   }
  },
@@ -10865,14 +10865,14 @@
   }
  },
  "singel-162-182": {
-  "sourceHash": "2c53c1c0d76b806f",
+  "sourceHash": "ac7516c8bbcd1dad",
   "buildVersion": 2,
-  "bytes": 63064,
-  "triangles": 2736,
+  "bytes": 64240,
+  "triangles": 2815,
   "lod2": {
-   "sourceHash": "2c53c1c0d76b806f",
+   "sourceHash": "ac7516c8bbcd1dad",
    "buildVersion": 6,
-   "bytes": 15432,
+   "bytes": 15440,
    "triangles": 399,
    "cap": 400
   }
