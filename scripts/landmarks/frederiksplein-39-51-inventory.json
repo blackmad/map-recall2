@@ -1,0 +1,143 @@
+{
+ "schemaVersion": 1,
+ "id": "frederiksplein-39-51",
+ "pand": "0363100012182483",
+ "brief": "scripts/landmarks/frederiksplein-39-51-brief.md",
+ "signature": [
+  "frederiksplein-47-51-stucco-mansions",
+  "frederiksplein-39-45-brick-oriel",
+  "kosterstraat-7c-charcoal-garage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-76",
+   "bearing": 76,
+   "lengthM": 39.6,
+   "centre": [
+    4.9013425,
+    52.3605545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00121",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-256",
+   "bearing": 256,
+   "lengthM": 39.4,
+   "centre": [
+    4.9011145,
+    52.3605215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01095",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "frederiksplein-39-45-brick-oriel",
+     "kind": "other",
+     "where": "Frederiksplein 39-45 north-west brick terrace",
+     "approxSizeM": [23.1, 15.8],
+     "plan": "modelled",
+     "how": "1787-1794 brown-brick terrace with stone souterrain plinth, paired arched entry portals, white timber 1st-floor box oriel (#45), bracketed eaves cornice and dormers",
+     "seenIn": "recording_2025-07-14_06-43-08_01095"
+    },
+    {
+     "id": "frederiksplein-47-51-stucco-mansions",
+     "kind": "balcony-ironwork",
+     "where": "Frederiksplein 47-51 south-west stuccoed mansions (H.G. Scheltema)",
+     "approxSizeM": [25.7, 19.0],
+     "plan": "modelled",
+     "how": "Cream-white neoclassical stuccoed mansions with rusticated ground storeys, projecting 1st-floor wrought-iron balconies on console brackets, pedimented window hoods and bracketed attic cornices",
+     "seenIn": "recording_2025-07-14_06-43-08_01095"
+    }
+   ]
+  },
+  {
+   "tag": "w03-347",
+   "bearing": 347,
+   "lengthM": 12.2,
+   "centre": [
+    4.9012711,
+    52.3603616
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00126",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-168",
+   "bearing": 168,
+   "lengthM": 12.1,
+   "centre": [
+    4.9012716,
+    52.3603621
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01086",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "frederiksplein-51-south-awnings",
+     "kind": "canopy",
+     "where": "Frederiksplein 51 south front along Sarphatistraat",
+     "approxSizeM": [14.5, 17.8],
+     "plan": "modelled",
+     "how": "Cream-white rusticated corner facade with striped sun awnings over ground and upper windows, projecting 1st-floor balcony and attic cornice",
+     "seenIn": "recording_2025-07-14_06-43-08_01086"
+    }
+   ]
+  },
+  {
+   "tag": "w05-256",
+   "bearing": 256,
+   "lengthM": 10.7,
+   "centre": [
+    4.901203,
+    52.3603025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01090",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-344",
+   "bearing": 344,
+   "lengthM": 7.3,
+   "centre": [
+    4.901465,
+    52.3603905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00127",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kosterstraat-7c-charcoal-garage",
+     "kind": "other",
+     "where": "Maarten Jansz. Kosterstraat 7C alley front",
+     "approxSizeM": [7.3, 11.4],
+     "plan": "modelled",
+     "how": "Dark charcoal 3-storey alley facade with wide dark garage door, 2 upper rows of 4 white-framed sashes and white cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00127"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

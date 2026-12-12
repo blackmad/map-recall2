@@ -1,0 +1,380 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatistraat-1-13-amstel-344",
+ "pand": "0363100012165431",
+ "brief": "scripts/landmarks/sarphatistraat-1-13-amstel-344-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 31.7,
+   "centre": [
+    4.901738,
+    52.360442
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00128",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 27.6,
+   "centre": [
+    4.9030349,
+    52.3605335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01577",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-166",
+   "bearing": 166,
+   "lengthM": 27.6,
+   "centre": [
+    4.902366,
+    52.3603085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02909",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 24.3,
+   "centre": [
+    4.9027415,
+    52.3603685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02903",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-165",
+   "bearing": 165,
+   "lengthM": 24.2,
+   "centre": [
+    4.9014525,
+    52.360147
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02922",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-166",
+   "bearing": 166,
+   "lengthM": 24.2,
+   "centre": [
+    4.9018875,
+    52.3602175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02916",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-343",
+   "bearing": 343,
+   "lengthM": 22.9,
+   "centre": [
+    4.9026445,
+    52.3605685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00107",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-256",
+   "bearing": 256,
+   "lengthM": 15.6,
+   "centre": [
+    4.9012535,
+    52.360187
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01088",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-257",
+   "bearing": 257,
+   "lengthM": 12.7,
+   "centre": [
+    4.90231,
+    52.3604925
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00116",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-344",
+   "bearing": 344,
+   "lengthM": 12.3,
+   "centre": [
+    4.9023745,
+    52.3605635
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00476",
+   "capturedAt": "2024-12-03",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-75",
+   "bearing": 75,
+   "lengthM": 10,
+   "centre": [
+    4.9021005,
+    52.3604425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00111",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-345",
+   "bearing": 345,
+   "lengthM": 8,
+   "centre": [
+    4.9021766,
+    52.3604085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00114",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-167",
+   "bearing": 167,
+   "lengthM": 8,
+   "centre": [
+    4.902112,
+    52.360267
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02913",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-75",
+   "bearing": 75,
+   "lengthM": 6.6,
+   "centre": [
+    4.9019725,
+    52.3604555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00113",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-165",
+   "bearing": 165,
+   "lengthM": 6.5,
+   "centre": [
+    4.901674,
+    52.3601745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02919",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-347",
+   "bearing": 347,
+   "lengthM": 5.2,
+   "centre": [
+    4.9022945,
+    52.3604315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00113",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w17-345",
+   "bearing": 345,
+   "lengthM": 5.2,
+   "centre": [
+    4.902022,
+    52.360433
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00116",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-74",
+   "bearing": 74,
+   "lengthM": 4.9,
+   "centre": [
+    4.902471,
+    52.360558
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00105",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-255",
+   "bearing": 255,
+   "lengthM": 4.7,
+   "centre": [
+    4.90205,
+    52.3604595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00120",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w20-344",
+   "bearing": 344,
+   "lengthM": 4.6,
+   "centre": [
+    4.9028445,
+    52.36059
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00105",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w21-350",
+   "bearing": 350,
+   "lengthM": 4.2,
+   "centre": [
+    4.9028904,
+    52.3606335
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00103",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w22-163",
+   "bearing": 163,
+   "lengthM": 4.2,
+   "centre": [
+    4.9029345,
+    52.3604205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02901",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-255",
+   "bearing": 255,
+   "lengthM": 4.2,
+   "centre": [
+    4.902225,
+    52.360436
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00120",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w24-153",
+   "bearing": 153,
+   "lengthM": 4.1,
+   "centre": [
+    4.903009,
+    52.3604015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02899",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w25-172",
+   "bearing": 172,
+   "lengthM": 4.1,
+   "centre": [
+    4.9030655,
+    52.3604125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02900",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w26-336",
+   "bearing": 336,
+   "lengthM": 4,
+   "centre": [
+    4.9029479,
+    52.3606445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00103",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

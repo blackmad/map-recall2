@@ -1,0 +1,142 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatistraat-4-14",
+ "pand": "0363100012171532",
+ "brief": "scripts/landmarks/sarphatistraat-4-14-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-348",
+   "bearing": 348,
+   "lengthM": 22.1,
+   "centre": [
+    4.902573,
+    52.359897
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03013",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-76",
+   "bearing": 76,
+   "lengthM": 17.7,
+   "centre": [
+    4.902763,
+    52.359842
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03876",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-166",
+   "bearing": 166,
+   "lengthM": 16.9,
+   "centre": [
+    4.9026745,
+    52.3597465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03983",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 16.1,
+   "centre": [
+    4.9022,
+    52.359767
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03967",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-345",
+   "bearing": 345,
+   "lengthM": 8.1,
+   "centre": [
+    4.9023441,
+    52.3598645
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03010",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-166",
+   "bearing": 166,
+   "lengthM": 7.7,
+   "centre": [
+    4.9022837,
+    52.3597054
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03978",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-347",
+   "bearing": 347,
+   "lengthM": 7.4,
+   "centre": [
+    4.902225,
+    52.3598465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03008",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-167",
+   "bearing": 167,
+   "lengthM": 6.9,
+   "centre": [
+    4.902513,
+    52.359701
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03981",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-166",
+   "bearing": 166,
+   "lengthM": 4.1,
+   "centre": [
+    4.9023715,
+    52.3597095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03979",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

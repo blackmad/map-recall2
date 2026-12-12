@@ -984,6 +984,13 @@ import {buildFokkeSimonszstraat2642} from './fokke-simonszstraat-26-42-builder';
 import {buildFokkeSimonszstraat4470} from './fokke-simonszstraat-44-70-builder';
 import {buildLijnbaansgracht365385} from './lijnbaansgracht-365-385-builder';
 import {buildReguliersgracht134136Lijnbaansgracht386394} from './reguliersgracht-134-136-lijnbaansgracht-386-394-builder';
+import {buildAchtergracht238Amstel316} from './achtergracht-2-38-amstel-316-builder';
+import {buildAmstel320338} from './amstel-320-338-builder';
+import {buildMaartenJanszKosterstraat110} from './maarten-jansz-kosterstraat-1-10-builder';
+import {buildMaartenJanszKosterstraat1122Amstel340342} from './maarten-jansz-kosterstraat-11-22-amstel-340-342-builder';
+import {buildOosteinde1327} from './oosteinde-13-27-builder';
+import {buildSarphatikade1322} from './sarphatikade-13-22-builder';
+import {buildFrederiksplein3951} from './frederiksplein-39-51-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2240,6 +2247,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='fokke-simonszstraat-44-70')buildFokkeSimonszstraat4470(w,d,helpers);
     else if(id==='lijnbaansgracht-365-385')buildLijnbaansgracht365385(w,d,helpers);
     else if(id==='reguliersgracht-134-136-lijnbaansgracht-386-394')buildReguliersgracht134136Lijnbaansgracht386394(w,d,helpers);
+    else if(id==='achtergracht-2-38-amstel-316')buildAchtergracht238Amstel316(w,d,helpers);
+    else if(id==='amstel-320-338')buildAmstel320338(w,d,helpers);
+    else if(id==='maarten-jansz-kosterstraat-1-10')buildMaartenJanszKosterstraat110(w,d,helpers);
+    else if(id==='maarten-jansz-kosterstraat-11-22-amstel-340-342')buildMaartenJanszKosterstraat1122Amstel340342(w,d,helpers);
+    else if(id==='oosteinde-13-27')buildOosteinde1327(w,d,helpers);
+    else if(id==='sarphatikade-13-22')buildSarphatikade1322(w,d,helpers);
+    else if(id==='frederiksplein-39-51')buildFrederiksplein3951(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

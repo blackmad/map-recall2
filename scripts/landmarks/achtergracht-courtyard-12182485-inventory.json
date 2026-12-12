@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "achtergracht-courtyard-12182485",
+ "pand": "0363100012182485",
+ "brief": "scripts/landmarks/achtergracht-courtyard-12182485-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 5.1,
+   "centre": [
+    4.901962,
+    52.3608385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00115",
+   "capturedAt": "2025-07-14",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 5,
+   "centre": [
+    4.9019435,
+    52.3608745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-253",
+   "bearing": 253,
+   "lengthM": 4.2,
+   "centre": [
+    4.901917,
+    52.36085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

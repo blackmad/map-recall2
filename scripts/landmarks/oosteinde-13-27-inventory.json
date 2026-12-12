@@ -1,0 +1,157 @@
+{
+ "schemaVersion": 1,
+ "id": "oosteinde-13-27",
+ "pand": "0363100012182315",
+ "brief": "scripts/landmarks/oosteinde-13-27-brief.md",
+ "signature": [
+  "oosteinde-13-25-outshoorn-row",
+  "oosteinde-27-charcoal-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-256",
+   "bearing": 256,
+   "lengthM": 27.9,
+   "centre": [
+    4.9017193,
+    52.3590424
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03832",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "oosteinde-13-25-outshoorn-row",
+     "kind": "balcony-ironwork",
+     "where": "Oosteinde 13-25 west street front (C. Outshoorn)",
+     "approxSizeM": [49.5, 17.2],
+     "plan": "modelled",
+     "how": "Alternating brown-brick and charcoal-painted 1865-1883 townhouses with sandstone plinths, projecting 1st-floor wrought-iron balconies, sandstone window hoods, white bracketed cornices and mansard dormers",
+     "seenIn": "recording_2025-06-19_04-38-42_03832"
+    }
+   ]
+  },
+  {
+   "tag": "w02-76",
+   "bearing": 76,
+   "lengthM": 27.7,
+   "centre": [
+    4.9019204,
+    52.3590733
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03921",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-347",
+   "bearing": 347,
+   "lengthM": 14.2,
+   "centre": [
+    4.90177,
+    52.359179
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03839",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "oosteinde-15-white-portal",
+     "kind": "colonnade",
+     "where": "Oosteinde 15-17 sandstone entrance pilaster frame",
+     "approxSizeM": [2.4, 13.5],
+     "plan": "modelled",
+     "how": "Full-height cream sandstone pilaster frame and pedimented cornice on Oosteinde 15-17",
+     "seenIn": "recording_2025-06-19_04-38-42_03839"
+    }
+   ]
+  },
+  {
+   "tag": "w04-166",
+   "bearing": 166,
+   "lengthM": 14.1,
+   "centre": [
+    4.9018945,
+    52.3588615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03927",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "oosteinde-27-charcoal-corner",
+     "kind": "relief",
+     "where": "Oosteinde 27 south corner facade",
+     "approxSizeM": [18.0, 17.0],
+     "plan": "modelled",
+     "how": "Dark charcoal corner mansion with white stone plinth, corner pilasters, cream-stone framed central shop/office bay, pedimented 1st-floor window with Juliet rail and white cornice",
+     "seenIn": "recording_2025-06-19_04-38-42_03927"
+    }
+   ]
+  },
+  {
+   "tag": "w05-258",
+   "bearing": 258,
+   "lengthM": 8,
+   "centre": [
+    4.901781,
+    52.358881
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03828",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-346",
+   "bearing": 346,
+   "lengthM": 5.9,
+   "centre": [
+    4.9020119,
+    52.3589593
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-166",
+   "bearing": 166,
+   "lengthM": 5.9,
+   "centre": [
+    4.902044,
+    52.3588875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03924",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "oosteinde-27-terrace-wing",
+     "kind": "balcony-ironwork",
+     "where": "Oosteinde 27 east low annex",
+     "approxSizeM": [5.6, 4.3],
+     "plan": "modelled",
+     "how": "Single-storey charcoal-brick annex wing with roof-terrace iron guardrail",
+     "seenIn": "recording_2025-06-19_04-38-42_03924"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

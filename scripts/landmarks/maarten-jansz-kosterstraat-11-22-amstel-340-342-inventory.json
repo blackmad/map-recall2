@@ -1,0 +1,186 @@
+{
+ "schemaVersion": 1,
+ "id": "maarten-jansz-kosterstraat-11-22-amstel-340-342",
+ "pand": "0363100012182393",
+ "brief": "scripts/landmarks/maarten-jansz-kosterstraat-11-22-amstel-340-342-brief.md",
+ "signature": [
+  "de-hoop-oriel-gable",
+  "amstel-340-342-twin-gables",
+  "kosterstraat-11-17-stoop-row"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 33,
+   "centre": [
+    4.902193,
+    52.3607705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00117",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kosterstraat-11-17-stoop-row",
+     "kind": "other",
+     "where": "Maarten Jansz. Kosterstraat 11-17 south facade",
+     "approxSizeM": [35.0, 14.0],
+     "plan": "modelled",
+     "how": "18th-century canal houses (#11 cream plastered, #12-16 brown brick with sandstone gable trims, #17 charcoal) with raised iron-railed stone stoops",
+     "seenIn": "recording_2025-07-14_07-34-51_00117"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 20.5,
+   "centre": [
+    4.9022655,
+    52.3609385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 19.4,
+   "centre": [
+    4.9024505,
+    52.3608815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01566",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 12.9,
+   "centre": [
+    4.902909,
+    52.3608145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01570",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-340-342-twin-gables",
+     "kind": "sign",
+     "where": "Amstel 340-342 east riverfront facade",
+     "approxSizeM": [12.8, 19.2],
+     "plan": "modelled",
+     "how": "Twin 1935 brown-brick pointed gables with hoist beams, 3 upper storeys of dark-framed windows, twin wide garage doors and dark fascia bands",
+     "seenIn": "recording_2025-07-14_06-43-08_01570"
+    }
+   ]
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 12.3,
+   "centre": [
+    4.9023509,
+    52.3606455
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002619_pano_0009_000079",
+   "capturedAt": "2022-06-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "de-hoop-oriel-gable",
+     "kind": "gable-stone",
+     "where": "Maarten Jansz. Kosterstraat 18 center pavilion (Turngebouw De Hoop)",
+     "approxSizeM": [12.3, 13.3],
+     "plan": "modelled",
+     "how": "Red-brick 1905 gymnasium facade with sandstone quoined central pavilion, projecting bowed 1st-floor oriel, 2nd-floor balcony, scroll gable and left fascia sign",
+     "seenIn": "TMX7316010203-002619_pano_0009_000079"
+    }
+   ]
+  },
+  {
+   "tag": "w06-163",
+   "bearing": 163,
+   "lengthM": 11.1,
+   "centre": [
+    4.9028585,
+    52.360744
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01575",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-159",
+   "bearing": 159,
+   "lengthM": 7.4,
+   "centre": [
+    4.9026345,
+    52.360699
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00106",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kosterstraat-21-22-garage-wing",
+     "kind": "other",
+     "where": "Maarten Jansz. Kosterstraat 21-22 south facade",
+     "approxSizeM": [35.0, 12.3],
+     "plan": "modelled",
+     "how": "1935 brown-brick garage and apartment wing with concrete ground lintel band, wide garage openings and rhythmic upper windows",
+     "seenIn": "recording_2025-07-14_07-34-51_00106"
+    }
+   ]
+  },
+  {
+   "tag": "w08-73",
+   "bearing": 73,
+   "lengthM": 6.9,
+   "centre": [
+    4.9024215,
+    52.3606915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00105",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-252",
+   "bearing": 252,
+   "lengthM": 6.8,
+   "centre": [
+    4.9024216,
+    52.360692
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00114",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

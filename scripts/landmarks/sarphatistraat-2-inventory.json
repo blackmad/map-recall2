@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatistraat-2",
+ "pand": "0363100012182318",
+ "brief": "scripts/landmarks/sarphatistraat-2-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-77",
+   "bearing": 77,
+   "lengthM": 22.6,
+   "centre": [
+    4.9019755,
+    52.3597035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03864",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-166",
+   "bearing": 166,
+   "lengthM": 13.4,
+   "centre": [
+    4.901834,
+    52.359654
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03972",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 10.1,
+   "centre": [
+    4.901784,
+    52.35978
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03002",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 9,
+   "centre": [
+    4.9017295,
+    52.359728
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03849",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-256",
+   "bearing": 256,
+   "lengthM": 8.4,
+   "centre": [
+    4.901944,
+    52.3596325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-345",
+   "bearing": 345,
+   "lengthM": 5.6,
+   "centre": [
+    4.9018965,
+    52.3597955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03003",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-256",
+   "bearing": 256,
+   "lengthM": 5.3,
+   "centre": [
+    4.9017295,
+    52.359662
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03845",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

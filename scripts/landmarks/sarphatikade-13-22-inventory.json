@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatikade-13-22",
+ "pand": "0363100012253917",
+ "brief": "scripts/landmarks/sarphatikade-13-22-brief.md",
+ "signature": [
+  "sarphatikade-13-21-mansion-row",
+  "sarphatikade-19-21-oriels-balconies",
+  "sarphatikade-22-carriage-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 23.6,
+   "centre": [
+    4.902777,
+    52.359025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03914",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sarphatikade-19-21-oriels-balconies",
+     "kind": "other",
+     "where": "Sarphatikade 18-21 Singelgracht front",
+     "approxSizeM": [24.0, 17.5],
+     "plan": "modelled",
+     "how": "Brown-brick 1853-1857 mansions with projecting white timber 1st-floor box oriels (#19, #21), striped awning (#19), wrought-iron balconies, bracketed cornices and hoist dormers",
+     "seenIn": "recording_2025-06-19_04-38-42_03914"
+    }
+   ]
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 16.5,
+   "centre": [
+    4.9025755,
+    52.3590635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03920",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sarphatikade-13-21-mansion-row",
+     "kind": "balcony-ironwork",
+     "where": "Sarphatikade 13-18 canal-edge terrace",
+     "approxSizeM": [40.0, 18.5],
+     "plan": "modelled",
+     "how": "Rusticated bluestone souterrain plinths, sandstone entrance portals, 1st-floor projecting iron-railed balconies, sandstone window hoods and bracketed eaves cornices",
+     "seenIn": "recording_2025-06-19_04-38-42_03920"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 15.7,
+   "centre": [
+    4.902908,
+    52.359124
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03908",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-342",
+   "bearing": 342,
+   "lengthM": 11.6,
+   "centre": [
+    4.902792,
+    52.359175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03981",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 6,
+   "centre": [
+    4.902657,
+    52.359175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03980",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "sarphatikade-22-carriage-house",
+     "kind": "other",
+     "where": "Sarphatikade 22 west wing",
+     "approxSizeM": [16.7, 7.0],
+     "plan": "modelled",
+     "how": "Two-storey brick carriage annex with dark panelled coach doors and arched upper windows",
+     "seenIn": "recording_2025-06-19_04-38-42_03980"
+    }
+   ]
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 6,
+   "centre": [
+    4.902581,
+    52.359142
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03979",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "oosteinde-1-5",
+ "pand": "0363100012182316",
+ "brief": "scripts/landmarks/oosteinde-1-5-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-256",
+   "bearing": 256,
+   "lengthM": 22.5,
+   "centre": [
+    4.9014791,
+    52.359627
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03845",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-77",
+   "bearing": 77,
+   "lengthM": 22.4,
+   "centre": [
+    4.9016855,
+    52.359659
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03967",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-346",
+   "bearing": 346,
+   "lengthM": 14.7,
+   "centre": [
+    4.9015425,
+    52.359741
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02998",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

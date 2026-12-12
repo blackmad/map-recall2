@@ -598,6 +598,22 @@ const AH03_SE_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8ea2b3', why: 'blue-grey painted brick facades and panels in Weteringbuurt'},
 };
 
+const AH08_EAST_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#6c493d', why: 'Sarphatistraat, Achtergracht and Sarphatikade brown historic brickwork'},
+  red: {slot: 'brick', measured: '#854535', why: 'warm red-brown Neo-Renaissance brickwork of Amstel 330-338 and Sarphatistraat'},
+  greyBrick: {slot: 'brick', measured: '#31343a', why: 'dark charcoal painted canal and street masonry'},
+  stone: {slot: 'stucco', measured: '#e4ded0', why: 'cream sandstone gables, speklagen, cornices, portals and neoclassical stuccoed facades'},
+  concrete: {slot: 'stucco', measured: '#919599', why: 'grey bluestone souterrains, plinths and concrete lintel bands'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'warm white multipane sashes, parlour bays, cornices and dormers'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark entrance doors, garage portals, wall anchors and iron railings'},
+  bronze: {slot: 'paint', measured: '#443025', why: 'varnished walnut timber doors, hoist beams and shop fascias'},
+  ochre: {slot: 'roofTile', measured: '#98553d', why: 'terracotta pantile pitched roofs and bay aprons'},
+  slate: {slot: 'bitumen', measured: '#3e4248', why: 'dark slate mansards and flat bitumen roof decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green copper accents and historic doors'},
+  gold: {slot: 'paint', measured: '#cfa24a', why: 'gilded signage lettering and crest accents'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4476,6 +4492,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'fokke-simonszstraat-44-70': AH03_SE_TAGS,
   'lijnbaansgracht-365-385': AH03_SE_TAGS,
   'reguliersgracht-134-136-lijnbaansgracht-386-394': AH03_SE_TAGS,
+  'achtergracht-2-38-amstel-316': AH08_EAST_TAGS,
+  'amstel-320-338': AH08_EAST_TAGS,
+  'maarten-jansz-kosterstraat-1-10': AH08_EAST_TAGS,
+  'maarten-jansz-kosterstraat-11-22-amstel-340-342': AH08_EAST_TAGS,
+  'oosteinde-13-27': AH08_EAST_TAGS,
+  'sarphatikade-13-22': AH08_EAST_TAGS,
+  'frederiksplein-39-51': AH08_EAST_TAGS,
 };
 
 /**

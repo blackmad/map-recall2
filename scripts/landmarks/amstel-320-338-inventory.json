@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-320-338",
+ "pand": "0363100012183043",
+ "brief": "scripts/landmarks/amstel-320-338-brief.md",
+ "signature": [
+  "amstel-332-336-bell-gables",
+  "amstel-330-oriel-balcony",
+  "amstel-326-white-timber-bay",
+  "amstel-320-triglyph-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 27.9,
+   "centre": [
+    4.9028215,
+    52.36099
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01565",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-332-336-bell-gables",
+     "kind": "gable-stone",
+     "where": "Amstel 332-336 upper gables along riverfront",
+     "approxSizeM": [16.5, 4.8],
+     "plan": "modelled",
+     "how": "Sandstone scrolled bell/neck gables, flanking oculus rings, loft shutters, hoist beams and shared iron-railed stone stoops",
+     "seenIn": "recording_2025-07-14_06-43-08_01565"
+    },
+    {
+     "id": "amstel-330-oriel-balcony",
+     "kind": "other",
+     "where": "Amstel 330 center-right facade",
+     "approxSizeM": [5.9, 14.7],
+     "plan": "modelled",
+     "how": "Red-brown 1905 Eclectic facade with projecting 1st-floor oriel, terracotta-tile apron, 2nd-floor balcony balustrade and twin parapet piers",
+     "seenIn": "recording_2025-07-14_06-43-08_01565"
+    },
+    {
+     "id": "amstel-338-red-facade",
+     "kind": "other",
+     "where": "Amstel 338 south end of riverfront",
+     "approxSizeM": [5.5, 14.6],
+     "plan": "modelled",
+     "how": "Warm red-brick canal house with stone stoop, classical white cornice and twin attic oculi",
+     "seenIn": "recording_2025-07-14_06-43-08_01565"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 15.3,
+   "centre": [
+    4.902653,
+    52.3610905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01559",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-326-white-timber-bay",
+     "kind": "colonnade",
+     "where": "Amstel 326 ground-floor parlour bay",
+     "approxSizeM": [5.8, 3.8],
+     "plan": "modelled",
+     "how": "Full-width cream-white timber pilaster bay over souterrain with tall multipane sashes and raised stone stoop",
+     "seenIn": "recording_2025-07-14_06-43-08_01559"
+    },
+    {
+     "id": "amstel-320-triglyph-cornice",
+     "kind": "relief",
+     "where": "Amstel 320 north end eaves cornice (RM 255)",
+     "approxSizeM": [4.8, 0.7],
+     "plan": "modelled",
+     "how": "Straight white classical triglyph cornice with console brackets at eaves",
+     "seenIn": "recording_2025-07-14_06-43-08_01559"
+    }
+   ]
+  },
+  {
+   "tag": "w03-256",
+   "bearing": 256,
+   "lengthM": 9.3,
+   "centre": [
+    4.9025625,
+    52.3610305
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-254",
+   "bearing": 254,
+   "lengthM": 6.9,
+   "centre": [
+    4.9026125,
+    52.3609245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 4.4,
+   "centre": [
+    4.902675,
+    52.360864
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01562",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-164",
+   "bearing": 164,
+   "lengthM": 4.4,
+   "centre": [
+    4.902611,
+    52.3609955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01570",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 4.4,
+   "centre": [
+    4.902629,
+    52.3609595
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01560",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-164",
+   "bearing": 164,
+   "lengthM": 4.3,
+   "centre": [
+    4.9026575,
+    52.3609005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00105",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-253",
+   "bearing": 253,
+   "lengthM": 4.2,
+   "centre": [
+    4.902651,
+    52.360983
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-253",
+   "bearing": 253,
+   "lengthM": 4.2,
+   "centre": [
+    4.9026969,
+    52.360888
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001664_pano_0000_002455",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

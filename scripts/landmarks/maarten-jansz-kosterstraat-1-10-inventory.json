@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "maarten-jansz-kosterstraat-1-10",
+ "pand": "0363100012570891",
+ "brief": "scripts/landmarks/maarten-jansz-kosterstraat-1-10-brief.md",
+ "signature": [
+  "kosterstraat-3-5-modern-townhouses",
+  "kosterstraat-9-10-charcoal-pair"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 72.1,
+   "centre": [
+    4.9017651,
+    52.3611469
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00074",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 60.5,
+   "centre": [
+    4.9018876,
+    52.3608986
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-256",
+   "bearing": 256,
+   "lengthM": 41,
+   "centre": [
+    4.9013347,
+    52.3608704
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00133",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-257",
+   "bearing": 257,
+   "lengthM": 17.2,
+   "centre": [
+    4.9014395,
+    52.360617
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00128",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kosterstraat-3-5-modern-townhouses",
+     "kind": "balcony-ironwork",
+     "where": "West facade Maarten Jansz. Kosterstraat 3-5",
+     "approxSizeM": [17.0, 11.5],
+     "plan": "modelled",
+     "how": "Dark-brick contemporary townhouses (#3A-4) with slate ground base and Juliet balcony railings beside red-brick #5A corner with projecting balconies",
+     "seenIn": "recording_2025-07-14_07-34-51_00128"
+    }
+   ]
+  },
+  {
+   "tag": "w05-163",
+   "bearing": 163,
+   "lengthM": 14.6,
+   "centre": [
+    4.9015715,
+    52.3605615
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00121",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 8.5,
+   "centre": [
+    4.9016975,
+    52.3606635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00114",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 6.1,
+   "centre": [
+    4.9016364,
+    52.3606923
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00134",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-77",
+   "bearing": 77,
+   "lengthM": 4.3,
+   "centre": [
+    4.9015864,
+    52.3607033
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00116",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-165",
+   "bearing": 165,
+   "lengthM": 4.2,
+   "centre": [
+    4.901686,
+    52.360622
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00120",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "kosterstraat-9-10-charcoal-pair",
+     "kind": "other",
+     "where": "South front Maarten Jansz. Kosterstraat 9-10 (RM 3676-3677)",
+     "approxSizeM": [9.5, 7.1],
+     "plan": "modelled",
+     "how": "Twin 1837-1842 dark charcoal brick townhouses with white stone plinths, raised stone stoops, white door frames and white eaves cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00120"
+    }
+   ]
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 4.2,
+   "centre": [
+    4.901665,
+    52.360599
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00116",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

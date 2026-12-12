@@ -1,0 +1,124 @@
+{
+ "schemaVersion": 1,
+ "id": "achtergracht-2-38-amstel-316",
+ "pand": "0363100012165433",
+ "brief": "scripts/landmarks/achtergracht-2-38-amstel-316-brief.md",
+ "signature": [
+  "pakhuis-row-gables",
+  "juli-oculus-portal",
+  "west-warehouse-flank"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 72.1,
+   "centre": [
+    4.9017651,
+    52.3611469
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00074",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pakhuis-row-gables",
+     "kind": "other",
+     "where": "Achtergracht 2-26D north facade (De Maanden warehouses)",
+     "approxSizeM": [72.0, 17.2],
+     "plan": "modelled",
+     "how": "12 pointed warehouse gables with central loading shutters, flanking brick slits, white lintel/sill bands, iron wall anchors (muurankers) and hoist beams",
+     "seenIn": "recording_2025-07-14_07-34-51_00074"
+    },
+    {
+     "id": "juli-oculus-portal",
+     "kind": "window-shape",
+     "where": "Center of Achtergracht 2-26D (Pakhuis Juli ground floor)",
+     "approxSizeM": [5.5, 3.7],
+     "plan": "modelled",
+     "how": "Cream-white plastered ground entrance bay with 3 round oculus window frames above double dark doors, beside the dark recessed passage bay",
+     "seenIn": "recording_2025-07-14_07-34-51_00074"
+    },
+    {
+     "id": "achtergracht-28-38-canal-houses",
+     "kind": "other",
+     "where": "East end of north facade (Achtergracht 28-38)",
+     "approxSizeM": [27.0, 13.0],
+     "plan": "modelled",
+     "how": "Row of 18th-century brown-brick canal houses with raised stone stoops, sandstone gable trims and white eaves cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00074"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 60.5,
+   "centre": [
+    4.9018876,
+    52.3608986
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-256",
+   "bearing": 256,
+   "lengthM": 36.9,
+   "centre": [
+    4.901326,
+    52.3608879
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00134",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "west-warehouse-flank",
+     "kind": "other",
+     "where": "West return wall of Pakhuis Januari along Frederiksplein",
+     "approxSizeM": [31.9, 12.6],
+     "plan": "modelled",
+     "how": "Brown-brick flank with 4 storeys of narrow arched windows, dark iron wall anchor rows, white eaves cornice and 4 roof dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00134"
+    }
+   ]
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 32.7,
+   "centre": [
+    4.9023384,
+    52.361104
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01561",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "amstel-316-corner-gable",
+     "kind": "other",
+     "where": "East gable of Achtergracht 36-38 / Amstel 316",
+     "approxSizeM": [7.3, 13.8],
+     "plan": "modelled",
+     "how": "Brown-brick Amstel corner house with stone plinth, sash windows and sandstone gable trim",
+     "seenIn": "recording_2025-07-14_06-43-08_01561"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

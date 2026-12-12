@@ -1,0 +1,29 @@
+{
+ "id": "maarten-jansz-kosterstraat-11-22-amstel-340-342",
+ "name": "Maarten Jansz. Kosterstraat 11-22 & Amstel 340-342",
+ "heightMetres": 19.2,
+ "bagYear": 1725,
+ "galleryView": {
+  "yawDeg": 15,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#6c493d",
+  "red": "#854535",
+  "greyBrick": "#31343a",
+  "stone": "#e4ded0",
+  "concrete": "#919599",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#443025",
+  "ochre": "#98553d",
+  "slate": "#3e4248",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012182393, 0363100012182394, 0363100012182396, 0363100012171534, 0363100012183012, 0363100012182954, 0363100012182955, 0363100012183013, 0363100012183014; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/maarten-jansz-kosterstraat-11-22-amstel-340-342-brief.md & maarten-jansz-kosterstraat-11-22-amstel-340-342-inventory.json.",
+ "attribution": {
+  "title": "Maarten Jansz. Kosterstraat 11-22 & Amstel 340-342",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "id": "achter-oosteinde-9-13",
+ "pand": "0363100012171533",
+ "brief": "scripts/landmarks/achter-oosteinde-9-13-brief.md",
+ "signature": [],
+ "walls": [
+  {
+   "tag": "w01-166",
+   "bearing": 166,
+   "lengthM": 31.5,
+   "centre": [
+    4.90267,
+    52.3594975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03982",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-346",
+   "bearing": 346,
+   "lengthM": 26.9,
+   "centre": [
+    4.9026585,
+    52.359608
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241204_1003_Track12_Sphere_00191",
+   "capturedAt": "2024-12-04",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-76",
+   "bearing": 76,
+   "lengthM": 12.2,
+   "centre": [
+    4.902872,
+    52.359585
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002050_pano_0000_001025",
+   "capturedAt": "2021-03-19",
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 5.4,
+   "centre": [
+    4.902391,
+    52.3595145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03973",
+   "capturedAt": "2025-06-19",
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
