@@ -1,0 +1,16 @@
+{
+ "generatedAt": "2026-12-12T09:00:38.968Z",
+ "bar": 0.66,
+ "counts": {
+  "pands": 1603,
+  "not read": 308,
+  "brick": 732,
+  "staged black": 284,
+  "staged": 467,
+  "staged white": 123,
+  "staged grey": 12,
+  "staged cream": 48,
+  "painted, not staged": 93,
+  "held": 3
+ }
+}

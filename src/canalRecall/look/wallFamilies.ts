@@ -20,6 +20,7 @@
  */
 import TABLE from './wall-families.json' with { type: 'json' };
 import { labToRgb, rgbToLab } from './brickTone.js';
+import { paintedFrontWall } from './paintedFrontsWall.ts';
 
 export const WALL_FAMILIES = ['red-brick', 'brown-brick', 'dark-brick', 'buff-brick', 'light-paint', 'grey-render', 'dark-paint'] as const;
 export type WallFamily = (typeof WALL_FAMILIES)[number];
@@ -359,6 +360,10 @@ export const resetRunBuffFlag = (v?: boolean) => { buffCached = v; };
  */
 export function wallFamilyFor(seed: string, pandId: string | null, year: number | null, archetype: string, at: readonly [number, number] | undefined, run?: string | null, runValue?: string | null): FamilyDraw | null {
   if (!at || !wallPaletteV4On() || !(archetype === 'canal' || archetype === 'c19' || archetype === 'school')) return null;
+  // `?paintedFronts=1` (look/paintedFrontsWall.ts): a front the panoramas read as painted, over the bar, draws its paint
+  // ahead of the run and its own survey reading. Off: null.
+  const paint = paintedFrontWall(pandId);
+  if (paint) return paint;
   const own = pandId ? measuredPandWall(pandId) : null;
   if (!run || !wallRunsOn()) return own ?? familyDraw(seed, year, archetype, at);
   const measured = runValue ? runMeasuredWall(runValue) : null;
