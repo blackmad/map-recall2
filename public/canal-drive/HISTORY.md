@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Retired: the rest of the facade repair preview's scripts (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the workbench and the preview page went (entry below): retire the other `scripts/review` scripts that read the preview packet, `public/data/facade-repair-preview/cases.json`. The packet is no longer in the checkout, so none of them can run.
+- **Removed (49 code files).** Scripts that read the packet (the case-N candidate builders and stagers, the twelve `check-reviewed-*` checks and their aggregator `check-reviewed-cases.ts`, the `refresh-reviewed-*` siblings' inputs, `capture-facade-preview.mjs`, `report-case-framing.ts`, the thousand-building extraction and stager), their tests, the modules only they used (among them `src/canalRecall/facade/floorRowCorrections.ts` and `openingFrameCorrections.ts`), and `roof-plane-browser.test.ts`, which served the retired page. npm scripts dropped: `test:workbench-roofs`, `test:source-geometry-review`, `test:roof-plane-experiment`, `report:case-framing`; three others lost a dead file.
+- **Board.** Steps 0–3 and 5 of the September case-repair plan under item 10 are retired with it; steps 4 and 6–8 (crop tops, panorama boresight, the coordinator, profiling) use tools that remain and stay.
+- **Kept.** The correction and readiness JSON files and the notes beside the scripts (`src/canalRecall/facade/correctionsRegistry.ts` still loads the corrections; the first gate run caught that), anything still imported by code that stays, `district-notes.ts` (it serves the district evaluation notes), and readers of the packet outside `scripts/review` (`check-contextual-floors.ts`, `check-city-appearance-roofs.ts`, three `scripts/facade-eval` scripts, the district evaluation publishers, `cityAppearanceViewer.ts`). Four red `scripts/review` tests remain; they read `public/data/city-expansion`, which is also gone (TODO).
+- **Gate.** 1,116 passed, 0 failed in 3.7 minutes on main `8e8d901ac7` plus this change; `test:check-canal` 70/70; lint green.
+
 ## Round 49 (2026-12-12): side shops limited, cut shop cells glazed, sharp lettering on desktop, monuments, depth round 3
 
 - **Side shop evidence limited** (lane shopfront-feedback, 6e06d84aa1; note "Hudsonhof drawn as a Dirk"). `kitRetail.ts`
