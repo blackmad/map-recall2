@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## Landmark audits remember each model, and the gate counts the tests it never runs (2026-12-12)
+
+- **Why.** Replaying 400 of main's commits through the gate's cache (`npm run gate:report -- --replay=400`) put three landmark audits at 39 % of the work real commits make the gate repeat. `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` test every placed model again whenever one landmark is added, which is 110–119 of 400 commits.
+- **Per-item memory** (`scripts/gate/derived.ts`).
+  - `Derived.through(inputs, compute)` remembers a result by the values it was computed from and by the code that computes it: the text of named files, the runtime import closure of named modules (type-only imports erased), the package lock and Node's major version.
+  - One append-only file per audit and code version under `.cache/gate/derived`, shared by every worktree. The gate prunes files nobody asked in 7 days, once a day.
+  - `GATE_DERIVED=off` computes everything; `verify` computes and fails on a remembered result that differs. The gate sets them from its own cache mode (`--no-cache`, `--cache=verify`), and CI is off. The traced unit cache leaves the directory out of a unit's inputs.
+  - `scripts/lib/landmarkAuditMemory.test.ts` fails when the remembered code imports a module that is neither in the code key nor named as data whose values go into every key. It also keeps model lists out of the code key: there they would forget every verdict on every merge.
+- **What a model's key holds.** Its spec, its footprints file and GLB by content, the tile polygons of the buildings it suppresses, and the buildings whose box touches its bounds, each with its height, rings and who else claims it. Abutters grow the bounds by the 4 m search margin and add the facts snapshot.
+  - The audits hand every building of the surrounding tiles (4,000–16,000) to their tests. Hashing all of those per model was gigabytes of JSON. A building clear of the bounds cannot change a verdict (`overlapFraction` returns 0 when the boxes are apart; the longest wall probe is 1.1 m), and tests on the real functions pin that.
+  - The tile lookups are order dependent: a building split over tiles gathers its rings as windows are read. The memory keeps the visit order and keys on the values as seen.
+- **Found on the way; these are cheaper on CI too.**
+  - `check:osm-under-models` built a set of every claimed id but the model's own, afresh for each of 14,883 models: 42 % of its time. It asks the map now.
+  - `buildingsIn` rebuilt a window's building list on every call and `indexAround` re-set every id of it: 80 % of what was left once verdicts were remembered. `scripts/lib/tileIndex.ts` builds a window once, sets only the ids on a tile edge, and finds the buildings near a model in a grid. Behaviour is that of the code it replaces, quirks included; its test runs both on random call sequences over 150 small cities and fails on each of five broken versions tried.
+- **Measured.** CPU seconds at load 50–80, where wall time was 3–7 times these:
+
+  | Audit | Untouched | Memory off (CI) | Nothing remembered | All remembered |
+  |---|---|---|---|---|
+  | `check:landmark-abutters`, 831 landmarks | 138 | 132 | 139 | 4.5 |
+  | `check:osm-under-models`, 14,883 models | 102 | 33 | 36 | 7.2 |
+
+  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report.
+  - **Probes on the real city.** Each was run from memory, then fresh in verify mode, which agreed on every model each time. With one to three landmarks changed an audit took 5–7 CPU seconds.
+    - A suppressed id dropped from van-gogh-museum, stedelijk-museum's footprint moved 1.4 m, westerkerk's footprints file rewritten: each audit computed 3 models and remembered the rest. Under-models reported the uncovered building (97 % inside).
+    - A pending abutter folded into oude-kerk: 1 model computed. The candidate left the abutter list (1,881 to 1,879), and under-models reported a building that now lies inside the grown footprint.
+    - A building taken from baanders-roosevelt-midden that lies within baanders-roosevelt-oost's reach: each audit computed 2 models, the owner and the neighbour. The freed building became an abutter candidate (1,881 to 1,882).
+- **Not done: `audit:landmark-filler`.** Half its time decodes 1,384 models into 9.8 M occupied cells; the other half scans 350,902 tile features against all of them. Remembering per-model occupancy means storing those cells per code version for about 2×. It stays on the board.
+- **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
+  - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.
+  - A test file must now be run by a gate step or be named in `scripts/check-canal/unrun-tests.txt`. A line there whose test is now run, or gone, fails too, so the list only shrinks. The check runs inside `test:check-canal` in about 2 s.
+  - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
+- **Closed from the entry below.** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
+
 ## Lint, the gate and the machine stop repeating work (2026-12-11)
 
 - **Why.** David: "the check:canal and other commands have gotten really slow, and it's reducing our ability to work multiple lanes in parallel". Measured at 13:20 on a normal afternoon (14 cores, 48 GB): load average 73; 10.2 of 11.3 GB of swap in use; 30 `tsc --noEmit` at once, one per commit from the shared pre-commit hook of 17 lanes; two gates side by side. Nothing had become slower in itself. The work had grown, none of it was ever skipped, and it ran wider than the machine: a type-check that needs 106 s of CPU took 518 s.
