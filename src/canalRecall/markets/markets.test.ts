@@ -6,9 +6,9 @@ import test from 'node:test';
 import { GOODS_KINDS, MARKET_MODELS, MARKET_PART_IDS, MARKET_TRI_CAPS, STALL, STALL_TRI_CAP, VAN, goodsPart, isSlot, roofZ } from './stallKit.ts';
 import {
   FRONT_SETBACK_M, MIN_DEPTH_M, PASSAGE_EVERY, PASSAGE_M, ROOF_CLEAR_M, STALL_GAP_M,
-  localLine, marketOpenAt, placeAll, placeMarket, stallFootprint, stallSlots, type LngLat, type MarketLine, type MarketLinesFile,
+  localLine, marketOpenAt, parseMarketDay, placeAll, placeMarket, stallFootprint, stallSlots, type LngLat, type MarketLine, type MarketLinesFile,
 } from './placer.ts';
-import { marketsFlag, MARKETS_DEFAULT } from '../engine/marketLayer.ts';
+import { marketSchedule, marketsFlag, MARKETS_DEFAULT } from '../engine/marketLayer.ts';
 import { FACADE_CLEAR_M, STALL_BACK_M, footprintToFacades, stallReach } from './facades.ts';
 import { distToLine } from './clearance.ts';
 
@@ -119,11 +119,12 @@ test('marketOpenAt reads the register hours in Amsterdam time (the game itself h
   assert.equal(marketOpenAt(m, new Date('2026-11-15T11:00:00Z')), false); // Sunday
 });
 
-test('flag: off by default, ?markets=1 on, ?markets=0 always off', () => {
-  assert.equal(MARKETS_DEFAULT, false);
-  assert.equal(marketsFlag(''), false);
+test('flag: on by default since 12-12, ?markets=1 on, ?markets=0 always off', () => {
+  assert.equal(MARKETS_DEFAULT, true);
+  assert.equal(marketsFlag(''), true);
   assert.equal(marketsFlag('?markets=1'), true);
   assert.equal(marketsFlag('?markets=0'), false);
+  assert.equal(marketsFlag('?markets=0&marketDay=Sa'), false);
 });
 
 // Named regressions on the measured lines (scripts/data/markets/market-lines.json, built by scripts/markets/build-lines.ts).
@@ -131,6 +132,22 @@ const DATA = 'scripts/data/markets/market-lines.json';
 const file = JSON.parse(fs.readFileSync(DATA, 'utf8')) as MarketLinesFile;
 const placed = placeAll(file);
 const frames = (market: string) => placed.instances.filter(i => (i.part === 'stall-frame' || i.part === 'stall-table') && i.stall.startsWith(`${market}/`));
+
+test('schedule: the default reads the real Amsterdam clock (marketDay=now); ?markets=1 alone forces every market open; ?marketDay= wins', () => {
+  const sunday = () => new Date('2026-11-15T11:00:00Z'), monday = () => new Date('2026-11-16T11:00:00Z');
+  // Default: the clock, as `marketDay=now`.
+  assert.deepEqual(marketSchedule('', sunday), parseMarketDay('now', sunday));
+  assert.deepEqual(marketSchedule('', monday), { day: 'Mo', hour: 12 });
+  // Sunday noon: no register market trades, so the default draws no stalls at all.
+  assert.equal(placeAll(file, marketSchedule('', sunday)).instances.length, 0);
+  // `?markets=1` with no day: every market open, as before the flip.
+  assert.equal(marketSchedule('?markets=1', sunday), null);
+  // `?marketDay=` decides when given, with or without `?markets=1`.
+  assert.deepEqual(marketSchedule('?markets=1&marketDay=Sa', sunday), { day: 'Sa' });
+  assert.deepEqual(marketSchedule('?marketDay=Mo@8.5', sunday), { day: 'Mo', hour: 8.5 });
+  assert.equal(marketSchedule('?markets=1&marketDay=', sunday), null);
+});
+
 
 test('canopies: the Cuyp is a canvas tunnel (no parasols), Ten Kate mostly green parasols over tables', () => {
   const of = (market: string) => placed.stalls.filter(s => s.market === market && s.goods !== 'van');

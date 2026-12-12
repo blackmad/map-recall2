@@ -52,7 +52,7 @@ export class CityExtras {
   artis: any = null;
   /** Street furniture from the open registers (street-furniture-source.js, lane #170). */
   furniture: any = null;
-  /** Albert Cuypmarkt and Ten Katemarkt stalls (marketLayer.ts); only under `?markets=1` (MARKETS_DEFAULT). */
+  /** The street markets' stalls (marketLayer.ts); on by default during real opening hours, `?markets=0` off (MARKETS_DEFAULT). */
   markets: MarketLayer | null = null;
   /** Café and restaurant terraces from the horeca permits (terraceLayer.ts); only under `?terraces=1` (TERRACES=0 kills it). */
   terraces: TerraceLayer | null = null;
