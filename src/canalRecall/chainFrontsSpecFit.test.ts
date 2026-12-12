@@ -182,3 +182,13 @@ test('hotels draw their own house front (batch 2, note fb253929, SWEETS)', async
   const sweets = Object.entries(templates.buildings).filter(([, r]) => templates.templates[r[0]] === 'hotel' && /SWEETS/.test(String(r[3] ?? '')));
   assert.equal(sweets.length, 5);
 });
+
+test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag and which end is the corner', async () => {
+  const { cornerMeetEnabled, cornerEnd, CHAMFER_FRONT_MIN_M } = await import('./cornerMeet.js');
+  assert.equal(cornerMeetEnabled(null, null), true);
+  assert.equal(cornerMeetEnabled('?cornerMeet=0', '1'), false);
+  assert.equal(cornerEnd(0, 0, 1, 0, 15, 0.2, 1.5), 'start');
+  assert.equal(cornerEnd(0, 0, 1, 0, 15, 14.8, 1.5), 'end');
+  // Tea Stories' chamfer (pand 0363100012176654, 1.5 m between its 3.6 m and 4.8 m faces) carries a front piece.
+  assert.ok(1.5 >= CHAMFER_FRONT_MIN_M);
+});
