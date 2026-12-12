@@ -305,14 +305,15 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
 
   // ---- 105: the pilasters, the white arch blocks, the pointed top under its crown ---------------------------------------------
   const a105 = L105.L / 2;
-  const o105: V2[] = [[0, 12.3], [L105.L, 12.3], [a105 + 3.0, 13.05], [a105 + 1.0, 15.5], [a105 + 1.0, 15.8], [a105 - 1.0, 15.8], [a105 - 1.0, 15.5], [a105 - 3.0, 13.05]];
+  // the rollagentop: in- and outswung sides from the cornice corners into the crown (BellCrestSpec.shoulder 'ogee')
+  const g105: BellCrestSpec = {axis: a105, half: a105, neckHalf: 1.0, footY: 12.3, shoulderY: 15.4, neckTopY: 15.5, headRise: 0.3, shoulder: 'ogee'};
   const b105 = [1.55, 3.8, 6.12];
   const f105 = front('w05-102', L105, [[5.0, C.white], [99, C.h105]], [
     ...cells(b105, 1.45, [pair(5.21, 7.29), pair(8.07, 9.93)], SASH(2, 3)),
     at(3.87, 2.1, [11.2, 12.15], SASH(3, 2)),
     at(1.75, 1.75, [0.1, 4.35], DOOR(3.2)), at(4.25, 1.6, [1.05, 4.35], SHOP(2, [2.4])), at(6.05, 1.5, [1.05, 4.35], SHOP(2, [2.4])),
   ], (t, F) => {
-    gableWall(t, F.f, o105, 0.35, C.h105, 0.05);
+    bell(t, F, g105, C.h105, {rollaag: {width: 0.14, colour: C.h105}});
     slab(t, F.f, a105, 15.8, 2.7, 0.55, 0.5, C.white, -0.35);
     faceWindow(t, F, 3.8, 12.8, 0.9, 0.6, 0.05, FD);
     // the pui's pilasters and entablature, the brick pilasters (lisenen) above, the white string course and arch blocks

@@ -10912,15 +10912,15 @@
   }
  },
  "prins-hendrikkade-96-107": {
-  "sourceHash": "314e6b50452996dc",
+  "sourceHash": "8a04922747c20c82",
   "buildVersion": 2,
-  "bytes": 77200,
-  "triangles": 3922,
+  "bytes": 77524,
+  "triangles": 3940,
   "lod2": {
-   "sourceHash": "314e6b50452996dc",
+   "sourceHash": "8a04922747c20c82",
    "buildVersion": 6,
-   "bytes": 18956,
-   "triangles": 600,
+   "bytes": 18892,
+   "triangles": 598,
    "cap": 600
   }
  }
