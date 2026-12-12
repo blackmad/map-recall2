@@ -1,0 +1,107 @@
+{
+ "id": "bergstraat-5-11",
+ "name": "Bergstraat 5 and 11",
+ "heightMetres": 15,
+ "galleryView": {
+  "yawDeg": 33,
+  "pitchDeg": 12
+ },
+ "bagYear": 1780,
+ "surveyedSource": "BAG pand 0363100012176012 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012176012 Bergstraat 5; 0363100012176002 Bergstraat 11 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 396 (5), 397 (11)"
+ },
+ "materialOverrides": {
+  "greyBrick": "#45474a",
+  "blue": "#3e4244",
+  "stone": "#e8e4d9",
+  "red": "#8e2f26",
+  "concrete": "#8a867e",
+  "frame": "#eceae3",
+  "dark": "#2b2d2f",
+  "slate": "#4a4846",
+  "copper": "#7a5444",
+  "bronze": "#2a2c2d"
+ },
+ "attribution": {
+  "title": "Bergstraat 5 and 11",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); monuments register (RCE); fronts measured from Stadsarchief Amsterdam Beeldbank photographs (C.P. Schaap 1961, M. Alberts 2009; rights holder Stadsarchief Amsterdam)"
+ },
+ "photoSources": [
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/dff21606-ff9e-d8ec-8904-83de0aba98e8",
+   "identifier": "BMAB00020000130_005",
+   "date": "1961",
+   "photographer": "C.P. Schaap",
+   "rights": "Stadsarchief Amsterdam (no use conditions listed); measurement only, not committed",
+   "used": "Bergstraat 5: storeys, bays, neck gable, claws, crown, hoist beam"
+  },
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/77730e74-b672-debc-3b0f-a458bf7d33da",
+   "identifier": "BMAB00020000130_001",
+   "date": "1961",
+   "photographer": "C.P. Schaap",
+   "rights": "Stadsarchief Amsterdam (no use conditions listed); measurement only, not committed",
+   "used": "Bergstraat 11: stoop, basement, bel-etage, floors, cornice, dormer"
+  },
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/fb88128d-d7b0-a7e4-8753-d691524f30c7",
+   "identifier": "010122058781",
+   "date": "2009-09-30",
+   "photographer": "Martin Alberts",
+   "rights": "Stadsarchief Amsterdam (no use conditions listed); measurement only, not committed",
+   "used": "current state: dark grey paint on 5 and 11, 5's red doors and white pui"
+  },
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/670d3127-e424-3a76-1a1c-83bf2db65aaa",
+   "identifier": "010122058780",
+   "date": "2009-09-30",
+   "photographer": "Martin Alberts",
+   "rights": "Stadsarchief Amsterdam (no use conditions listed); measurement only, not committed",
+   "used": "current state: 5's neck ornaments and hoist beams still in place"
+  },
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/b3b29786-43c3-5bdd-c6bb-aceb33cb65ad",
+   "identifier": "010122058784",
+   "date": "2009-09-30",
+   "photographer": "Martin Alberts",
+   "rights": "Stadsarchief Amsterdam (no use conditions listed); measurement only, not committed",
+   "used": "current state: 11 dark grey with white frames and its stoop, seen from the Herengracht end"
+  },
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/6658173a-1618-aab3-d1cc-2b3b5804fe80",
+   "identifier": "012000003800",
+   "date": "1939-07",
+   "photographer": "Dienst der Publieke Werken, Afdeling Stadsontwikkeling",
+   "rights": "Auteursrechtvrij (public domain)",
+   "used": "cross-check of the row's silhouette and the stoop at 11"
+  },
+  {
+   "record": "https://archief.amsterdam/beeldbank/detail/b65a2ae0-175e-2084-4db4-d8323508c491",
+   "identifier": "000000091058",
+   "date": "1994-04-14 (drawing, catalogued 1997)",
+   "photographer": "Gemeentelijk Bureau Monumentenzorg (drawing)",
+   "rights": "Stadsarchief Amsterdam",
+   "used": "Bergstraat 11 roof: rooflights added 1994 (read, not drawn: on the roof plane, not seen from the street)"
+  }
+ ],
+ "partyWallBearings": [
+  124,
+  304
+ ],
+ "detachedStructures": [
+  {
+   "box": [
+    -1.6,
+    -29.7,
+    6.6,
+    -20.4
+   ],
+   "evidence": "Bergstraat 11 (BAG 0363100012176002, rm 397) is its own house two doors along the street from Bergstraat 5 (Bergstraat 7 and 9 stand between, not modelled); one landmark holds both monuments of the pass"
+  }
+ ],
+ "extraSuppressOsmIds": [
+  "tower:NL.IMBAG.Pand.0363100012176012"
+ ]
+}

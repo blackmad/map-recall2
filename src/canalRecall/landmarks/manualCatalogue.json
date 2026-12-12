@@ -271725,5 +271725,190 @@
     ]
    ]
   }
+ },
+ {
+  "id": "bergstraat-5-11",
+  "name": "Bergstraat 5 and 11",
+  "modelUrl": "./models/bergstraat-5-11.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176012",
+   "NL.IMBAG.Pand.0363100012176002",
+   "tower:NL.IMBAG.Pand.0363100012176012"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88918661,
+    52.37527588
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 46.8,
+   "widthMetres": 30.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.88918661,
+    52.37527588
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012176012 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "yawDeg": 33,
+   "pitchDeg": 12
+  },
+  "bagYear": 1780,
+  "materialOverrides": {
+   "greyBrick": "#45474a",
+   "blue": "#3e4244",
+   "stone": "#e8e4d9",
+   "red": "#8e2f26",
+   "concrete": "#8a867e",
+   "frame": "#eceae3",
+   "dark": "#2b2d2f",
+   "slate": "#4a4846",
+   "copper": "#7a5444",
+   "bronze": "#2a2c2d"
+  },
+  "attribution": {
+   "title": "Bergstraat 5 and 11",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); monuments register (RCE); fronts measured from Stadsarchief Amsterdam Beeldbank photographs (C.P. Schaap 1961, M. Alberts 2009; rights holder Stadsarchief Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8894344,
+       52.3754409
+      ],
+      [
+       4.8893783,
+       52.3754627
+      ],
+      [
+       4.8892851,
+       52.3753775
+      ],
+      [
+       4.8892319,
+       52.3754001
+      ],
+      [
+       4.8892146,
+       52.3754074
+      ],
+      [
+       4.8891649,
+       52.3753619
+      ],
+      [
+       4.8891223,
+       52.3753228
+      ],
+      [
+       4.8891253,
+       52.3753216
+      ],
+      [
+       4.8890947,
+       52.3752935
+      ],
+      [
+       4.8889898,
+       52.3751976
+      ],
+      [
+       4.8889973,
+       52.3751909
+      ],
+      [
+       4.8890846,
+       52.3751538
+      ],
+      [
+       4.8891584,
+       52.3751225
+      ],
+      [
+       4.8891562,
+       52.3751203
+      ],
+      [
+       4.8891627,
+       52.3751176
+      ],
+      [
+       4.8892146,
+       52.3751651
+      ],
+      [
+       4.8892998,
+       52.375243
+      ],
+      [
+       4.8892441,
+       52.3752667
+      ],
+      [
+       4.8894344,
+       52.3754409
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8892694,
+       52.3755079
+      ],
+      [
+       4.8892688,
+       52.3755085
+      ],
+      [
+       4.8892532,
+       52.3755148
+      ],
+      [
+       4.889233,
+       52.3755229
+      ],
+      [
+       4.8892419,
+       52.3755311
+      ],
+      [
+       4.8892239,
+       52.3755384
+      ],
+      [
+       4.8892155,
+       52.3755305
+      ],
+      [
+       4.8891679,
+       52.375487
+      ],
+      [
+       4.8892179,
+       52.3754658
+      ],
+      [
+       4.8892217,
+       52.3754642
+      ],
+      [
+       4.8892694,
+       52.3755079
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

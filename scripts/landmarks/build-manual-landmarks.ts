@@ -68,6 +68,7 @@ import {buildHerengracht155165} from './herengracht-155-165-builder';
 import {buildHerengracht169177} from './herengracht-169-177-builder';
 import {buildSingel162182} from './singel-162-182-builder';
 import {buildHerengracht141147} from './herengracht-141-147-builder';
+import {buildBergstraat511} from './bergstraat-5-11-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildGeldersekade355} from './geldersekade-3-55-builder';
@@ -1760,6 +1761,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='herengracht-169-177')buildHerengracht169177(w,d,helpers);
     else if(id==='singel-162-182')buildSingel162182(w,d,helpers);
     else if(id==='herengracht-141-147')buildHerengracht141147(w,d,helpers);
+    else if(id==='bergstraat-5-11')buildBergstraat511(w,d,helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);
     else if(id==='geldersekade-3-55')buildGeldersekade355(w,d,helpers);
