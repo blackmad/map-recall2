@@ -68,6 +68,8 @@ export const DIP_WET_RES_M = 0.5;
 
 const isBridge = (t: Record<string, string>) => !!t.bridge && t.bridge !== 'no';
 const isTunnel = (t: Record<string, string>) => !!t.tunnel && t.tunnel !== 'no';
+/** A way under something by its tags: covered, a negative layer or level, underground. */
+const below = (t: Record<string, string>) => (!!t.covered && t.covered !== 'no') || Number(t.layer) < 0 || Number(t.level) < 0 || t.location === 'underground';
 const cross = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean => {
   const o = (p: Vec2, q: Vec2, r: Vec2) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
   return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
@@ -94,11 +96,13 @@ export const emptyDipStats = (): DipStats => ({ ways: 0, dips: 0, metres: 0, cul
 /**
  * The fills of `ways` (only those `owns` takes; every bridge way in `ways` is an underpass test). `relief`: the measured
  * relief alone (no fills), scene z. `context`: the ways searched for footways beside a culvert fill (planFootways;
- * default `ways`, null: none).
+ * default `ways`, null: none). `over`: other structures over the ground (railway bridges and viaducts, which the street
+ * extract does not hold): a dip one crosses is an underpass (round 5: the footway 1390556472 under the metro viaduct at
+ * the Gooiseweg, crossing:rail:subway:39416,-43309, was lifted 3 m into the ballast).
  */
-export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean = () => false, context?: readonly DipWay[] | null): { fills: Fill[]; stats: DipStats } {
+export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean = () => false, context?: readonly DipWay[] | null, over: readonly (readonly Vec2[])[] = []): { fills: Fill[]; stats: DipStats } {
   const fills: Fill[] = [], stats = emptyDipStats();
-  const bridges = ways.filter(w => isBridge(w.tags));
+  const bridges: (readonly Vec2[])[] = [...ways.filter(w => isBridge(w.tags)).map(w => w.points), ...over];
   for (const chain of dipChains(ways)) {
     // The chain's stations, each way sampled from its own first point; the half-width of the way under each station.
     const S: Vec2[] = [], H: number[] = [], I: number[] = [];
@@ -130,7 +134,7 @@ export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (
       if (!culvert && (len > DIP_DRY_MAX_M || depth > DIP_DRY_DEPTH_M)) { stats.skipped.dry++; continue; }
       if (Math.abs(r[b] - r[a]) > DIP_RIM_GRADE * len + DIP_MIN_M) { stats.skipped.slope++; continue; }
       let under = false;
-      for (const br of bridges) for (let q = 0; q + 1 < br.points.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br.points[q], br.points[q + 1])) under = true;
+      for (const br of bridges) for (let q = 0; q + 1 < br.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br[q], br[q + 1])) under = true;
       if (under) { stats.skipped.underpass++; continue; }
       let hw = 0; for (let k = a; k <= b; k++) hw = Math.max(hw, H[k]);
       const pts = S.slice(a, b + 1), z = pts.map((_, k) => r[a] + (r[b] - r[a]) * k / (b - a));
@@ -139,7 +143,7 @@ export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (
     }
     if (found) stats.ways += chain.length;
   }
-  if (context !== null) planFootways(fills, context ?? ways, relief, wet, stats);
+  if (context !== null) planFootways(fills, context ?? ways, relief, wet, stats, over);
   return { fills, stats };
 }
 
@@ -194,11 +198,11 @@ export function descends(t: Record<string, string>): boolean {
  * its hollow (an underpass), rims differing by more than DIP_RIM_GRADE, a hollow longer than the fill plus twice
  * DIP_FOOT_REACH_M or deeper than the fill plus DIP_FOOT_EXTRA_DEPTH_M.
  */
-function planFootways(fills: Fill[], context: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean, stats: DipStats): void {
+function planFootways(fills: Fill[], context: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean, stats: DipStats, over: readonly (readonly Vec2[])[]): void {
   const tags = new Map(context.map(w => [w.id, w.tags]));
   const primaries = fills.filter(f => f.culvert && !f.of && f.ways.some(id => { const h = tags.get(id)?.highway; return !!h && !DIP_FOOT_HIGHWAYS.has(h); }));
   if (!primaries.length) return;
-  const filledWays = new Set(fills.flatMap(f => f.ways)), bridges = context.filter(w => isBridge(w.tags));
+  const filledWays = new Set(fills.flatMap(f => f.ways)), bridges: (readonly Vec2[])[] = [...context.filter(w => isBridge(w.tags)).map(w => w.points), ...over];
   const chains = dipChains(context.filter(w => DIP_FOOT_HIGHWAYS.has(w.tags.highway)));
   const cos = Math.cos(DIP_CHAIN_TURN_DEG * Math.PI / 180), seen = new Set<string>();
   for (const P of primaries) {
@@ -253,7 +257,7 @@ function planFootways(fills: Fill[], context: readonly DipWay[], relief: HeightF
       if (depth > P.depth + DIP_FOOT_EXTRA_DEPTH_M) { skip('deep'); continue; }
       if (Math.abs(r[b] - r[a]) > DIP_RIM_GRADE * len + DIP_MIN_M) { skip('slope'); continue; }
       let under = false;
-      for (const br of bridges) for (let q = 0; q + 1 < br.points.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br.points[q], br.points[q + 1])) under = true;
+      for (const br of bridges) for (let q = 0; q + 1 < br.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br[q], br[q + 1])) under = true;
       if (under) { skip('underpass'); continue; }
       let hw = 0; for (let k = a; k <= b; k++) hw = Math.max(hw, H[k]);
       const pts = S.slice(a, b + 1), z = pts.map((_, k) => r[a] + (r[b] - r[a]) * k / (b - a));
@@ -295,7 +299,7 @@ export const DIP_CHAIN_TURN_DEG = 35;
  * cycle path's culvert lies at the node between OSM 122528707 and 37115622).
  */
 export function dipChains(ways: readonly DipWay[]): DipWay[][] {
-  const list = ways.filter(w => DIP_HIGHWAYS.has(w.tags.highway) && !isBridge(w.tags) && !isTunnel(w.tags) && w.points.length >= 2).sort((a, b) => a.id - b.id);
+  const list = ways.filter(w => DIP_HIGHWAYS.has(w.tags.highway) && !isBridge(w.tags) && !isTunnel(w.tags) && !below(w.tags) && w.points.length >= 2).sort((a, b) => a.id - b.id);
   const ends = new Map<string, DipWay[]>();
   for (const w of list) for (const p of [w.points[0], w.points[w.points.length - 1]]) (ends.get(pkey(p)) ?? ends.set(pkey(p), []).get(pkey(p))!).push(w);
   const used = new Set<number>(), cos = Math.cos(DIP_CHAIN_TURN_DEG * Math.PI / 180), out: DipWay[][] = [];

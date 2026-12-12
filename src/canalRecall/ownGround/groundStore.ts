@@ -816,7 +816,10 @@ export class GroundStore {
     for (const o of await Promise.all(GroundStore.neighbours(n).filter(k => k !== n).map(k => this.osmCell(k)))) for (const w of dipWays(o)) if (!context.has(w.id)) context.set(w.id, w);
     const inCell = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
     const wet = waterTest(geos.flatMap(g => g?.polygons ?? []), true);
-    const { fills, stats } = planStreetDips(ways, this.surface.relief, wet, [...context.values()]);
+    // Railway bridges and viaducts over the 3×3 (the street extract holds no railways): a dip one crosses is an underpass.
+    // Rails off (no rail manifest), none are known: the stager plans with rails on.
+    const over = (await Promise.all(GroundStore.neighbours(n).map(k => this.railCell(k).catch(() => [] as RailWay[])))).flat().filter(r => r.bridge).map(r => r.points);
+    const { fills, stats } = planStreetDips(ways, this.surface.relief, wet, [...context.values()], over);
     // A footway's fill goes with its culvert fill's cell.
     const kept = new Set(fills.filter(f => !f.of && inCell(f.pts[0])).map(f => f.id));
     return { fills: fills.filter(f => (f.of ? kept.has(f.of) : kept.has(f.id))), stats };
