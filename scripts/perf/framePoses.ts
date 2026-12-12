@@ -143,6 +143,12 @@ export const DEPTH_POSE_DEFS = [
   { name: 'run-design-mixed-1vl66oa', at: [4.876087, 52.356183] as LngLat, headingDeg: 212 },
   { name: 'run-design-mixed-2zqsw7', at: [4.876174, 52.356804] as LngLat, headingDeg: 221 },
   { name: 'run-design-mixed-4prmi', at: [4.876433, 52.357593] as LngLat, headingDeg: 97 },
+  // Blank-walls lane (2026-12-12): rider notes at the riders' own poses. 3589e9d3, ground-floor grilles on Bilderdijkstraat
+  // (0363100012167421, c19:8 cells); eb79eb08, the blank side return over the cafe at bilder-133467 (block-face chunk,
+  // painted by `?chunkReturns`); 426e6067, a bare 11.9 m2 box (0363100100092454, under the 14 m2 facade floor).
+  { name: 'grille-bilder-3589e9d3', at: [4.872499, 52.36203] as LngLat, headingDeg: 349 },
+  { name: 'return-bilder-133467-eb79eb08', at: [4.871962, 52.367424] as LngLat, headingDeg: 90 },
+  { name: 'bare-box-092454-426e6067', at: [4.860682, 52.357866] as LngLat, headingDeg: 31 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

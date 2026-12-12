@@ -73,6 +73,9 @@ export interface BlockFaceHouse {
   groundFloor: GroundFloorUse;
   /** Required for `design`/`sameAs` houses; a typed house inherits its type's rhythm and gives only what differs. */
   rhythm: RhythmSpec;
+  /** A photograph shows this pand's side return blank (blockFace/returnGrid.ts): `blank` is the citation (image and what it
+   *  shows). Absent: a street-facing return takes the painted window grid on its upper storeys. */
+  returns?: {blank: string};
 }
 
 export interface BlockFaceIntent {
@@ -300,6 +303,7 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
       if (trading && !front.shopfront && !front.groundFront) problems.push(`${at}: ${g.use} ground floor needs a shopfront (or a historic groundFront)`);
       if (front.shopfront?.sign && g.name && !g.name.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(front.shopfront.sign.text.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))) problems.push(`${at}: sign "${front.shopfront.sign.text}" does not match the use name "${g.name}"`);
     }
+    if (h.returns !== undefined && (typeof h.returns?.blank !== 'string' || !h.returns.blank.trim())) problems.push(`${at}.returns.blank must be a citation string (the photograph that shows the return blank)`);
     for (const k of ['bays', 'windowsPerStorey', 'symmetry', 'groundFloor', 'signage', 'roofline', 'citation'] as const) if (!h.rhythm?.[k]) problems.push(`${at}.rhythm.${k} required (acceptance checklist: rhythm spec before modelling)`);
   }
   for (const g of [...(face?.continuity?.corniceGroups ?? []), ...(face?.continuity?.identical ?? []), ...(face?.continuity?.atticLines ?? [])]) {

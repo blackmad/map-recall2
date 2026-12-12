@@ -31,6 +31,8 @@ export interface Bucket {
   positions: number[];
   normals: number[];
   uvs: number[];
+  /** A painted block-face return (blockFace/returnGrid.ts): the material carries `windowGrid` + `chunkReturn`. */
+  chunkReturn?: true;
   /** `measured`: the tint is a measured wall colour (painted brick); exported as `tintSource` so the look keeps it. */
   tintSource?: 'measured';
   /**
