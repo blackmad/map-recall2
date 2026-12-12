@@ -36,7 +36,6 @@ export interface Bucket {
   /** The return's own grid window (returnGrid.ts, lane blank-walls pass 4): written as material extras; absent, the stock window. */
   windowGridW?: number;
   windowGridH?: number;
-  windowGridFrame?: string;
   /** `measured`: the tint is a measured wall colour (painted brick); exported as `tintSource` so the look keeps it. */
   tintSource?: 'measured';
   /**

@@ -15,20 +15,23 @@ export const WINDOW_GRID_FRAME_SRGB: readonly [number, number, number] = [0.86, 
 
 /**
  * A wall's own window box and frame (lane blank-walls pass 4, block-face returns that match their front): the grid
- * material's glTF extras `windowGridW` (window width over the bay), `windowGridH` (window height over the storey) and
- * `windowGridFrame` (#rrggbb), written at compile time from the front's own upper windows (blockFace/returnGrid.ts).
- * The box keeps the grid's centre (x 0.5, y 0.55) and frame width. Null when the extras are absent or out of range:
- * the material draws WINDOW_GRID_BOX and WINDOW_GRID_FRAME_SRGB exactly (windowGridDefaults).
+ * material's glTF extras `windowGridW` (window width over the bay) and `windowGridH` (window height over the storey),
+ * written at compile time from the front's own upper windows (blockFace/returnGrid.ts). An optional `windowGridFrame`
+ * (#rrggbb) sets the frame colour; nothing writes one (the blind read of 2026-12-12 named the carried kit colour wrong
+ * against the photos' white frames three times), so the frame is WINDOW_GRID_FRAME_SRGB. The box keeps the grid's
+ * centre (x 0.5, y 0.55) and frame width. Null when W or H is absent or out of range: the material draws
+ * WINDOW_GRID_BOX and WINDOW_GRID_FRAME_SRGB exactly (windowGridDefaults).
  */
 export type WindowGridLook = { box: readonly [number, number, number, number]; frame: readonly [number, number, number]; key: string };
 export function windowGridLook(extras: Record<string, unknown> | null | undefined): WindowGridLook | null {
   const w = extras?.windowGridW, h = extras?.windowGridH, f = extras?.windowGridFrame;
-  if (typeof w !== 'number' || typeof h !== 'number' || typeof f !== 'string' || !/^#[0-9a-f]{6}$/i.test(f)) return null;
+  if (typeof w !== 'number' || typeof h !== 'number') return null;
   if (!(w > 0.1 && w < 0.9 && h > 0.1 && h < 0.9)) return null;
   const cy = (WINDOW_GRID_BOX.y0 + WINDOW_GRID_BOX.y1) / 2;
   const box = [0.5 - w / 2, Math.max(0.02, cy - h / 2), 0.5 + w / 2, Math.min(0.98, cy + h / 2)] as const;
-  const n = parseInt(f.slice(1), 16), frame = [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255] as const;
-  return { box, frame, key: `${w}|${h}|${f.toLowerCase()}` };
+  const own = typeof f === 'string' && /^#[0-9a-f]{6}$/i.test(f), n = own ? parseInt(f.slice(1), 16) : 0;
+  const frame = own ? [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255] as const : WINDOW_GRID_FRAME_SRGB;
+  return { box, frame, key: `${w}|${h}${own ? `|${f.toLowerCase()}` : ''}` };
 }
 /** The uniform values of a grid material with no extras: today's constants, exactly. */
 export const windowGridDefaults = (): { box: [number, number, number, number]; frame: [number, number, number] } =>

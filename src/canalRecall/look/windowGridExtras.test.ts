@@ -8,7 +8,7 @@ import { WINDOW_GRID_BOX, cityGridUniforms, cityProgramKey, createCityLook, crea
 import { WINDOW_GRID_BOX_GLSL, WINDOW_GRID_FRAME_SRGB, WINDOW_GRID_GLSL, windowGridDefaults, windowGridLook } from './windowGridGlsl.ts';
 
 const RETURN = { materialSlot: 'brick', tint: '#8a5a44', canalhouseSurface: 'wall', windowGrid: true, chunkReturn: true };
-const OWN = { windowGridW: 0.233, windowGridH: 0.533, windowGridFrame: '#a5aea1' };
+const OWN = { windowGridW: 0.498, windowGridH: 0.533 };
 const gltfMaterial = (extras: Record<string, unknown>, color = 0x8a5a44) => { const m = new THREE.MeshStandardMaterial({ color }); m.userData = { ...extras }; return m; };
 
 test('no extras: the grid uniforms are WINDOW_GRID_BOX and the frame literal, bit for bit', () => {
@@ -33,18 +33,20 @@ test('no extras: the grid uniforms are WINDOW_GRID_BOX and the frame literal, bi
 test('windowGridLook: all three extras, in range, or nothing', () => {
   assert.equal(windowGridLook(undefined), null);
   assert.equal(windowGridLook(RETURN), null);
-  assert.equal(windowGridLook({ ...RETURN, windowGridW: 0.4, windowGridH: 0.5 }), null, 'no frame colour');
+  assert.equal(windowGridLook({ ...RETURN, windowGridW: 0.4 }), null, 'no height');
   assert.equal(windowGridLook({ ...RETURN, ...OWN, windowGridW: 0.95 }), null, 'wider than the bay');
-  assert.equal(windowGridLook({ ...RETURN, ...OWN, windowGridFrame: 'white' }), null);
+  assert.deepEqual(windowGridLook({ ...RETURN, ...OWN, windowGridFrame: 'white' })!.frame, [0.86, 0.85, 0.82], 'a malformed frame is the stock frame');
+  assert.deepEqual(windowGridLook({ ...RETURN, ...OWN, windowGridFrame: '#a5aea1' })!.frame.map(v => Math.round(v * 255)), [0xa5, 0xae, 0xa1], 'the uniform still takes one (nothing writes it)');
   const g = windowGridLook({ ...RETURN, ...OWN })!;
-  assert.ok(Math.abs(g.box[2] - g.box[0] - 0.233) < 1e-12 && Math.abs(g.box[3] - g.box[1] - 0.533) < 1e-12, 'the box is the front window');
+  assert.ok(Math.abs(g.box[2] - g.box[0] - 0.498) < 1e-12 && Math.abs(g.box[3] - g.box[1] - 0.533) < 1e-12, 'the box is the front window');
   assert.ok(Math.abs((g.box[0] + g.box[2]) / 2 - 0.5) < 1e-12 && Math.abs((g.box[1] + g.box[3]) / 2 - (WINDOW_GRID_BOX.y0 + WINDOW_GRID_BOX.y1) / 2) < 1e-12, 'centred as the stock box');
-  assert.deepEqual(g.frame.map(v => Math.round(v * 255)), [0xa5, 0xae, 0xa1]);
+  assert.ok(g.frame.every((v, i) => Object.is(v, [0.86, 0.85, 0.82][i])), 'no frame extra: the stock frame, exactly');
+  assert.equal(g.key, '0.498|0.533');
 });
 
 test('slotForMaterial and dress: a return with extras gets its own material instance with its own uniforms, never a program', () => {
   assert.equal(slotForMaterial(gltfMaterial(RETURN), true)?.grid, undefined);
-  assert.equal(slotForMaterial(gltfMaterial({ ...RETURN, ...OWN }), true)?.grid?.key, '0.233|0.533|#a5aea1');
+  assert.equal(slotForMaterial(gltfMaterial({ ...RETURN, ...OWN }), true)?.grid?.key, '0.498|0.533');
   // A chunk's materials: walls, glass, a stock return and two returns of their own. Dressed with and without extras.
   const chunk = (withExtras: boolean) => {
     const root = new THREE.Group();
@@ -54,7 +56,7 @@ test('slotForMaterial and dress: a return with extras gets its own material inst
       gltfMaterial({ materialSlot: 'stucco', tint: '#e4dcc4', canalhouseSurface: 'stone' }, 0xe4dcc4),
       gltfMaterial(RETURN),
       gltfMaterial(withExtras ? { ...RETURN, ...OWN } : RETURN),
-      gltfMaterial(withExtras ? { ...RETURN, windowGridW: 0.541, windowGridH: 0.555, windowGridFrame: '#acab93' } : RETURN),
+      gltfMaterial(withExtras ? { ...RETURN, windowGridW: 0.541, windowGridH: 0.555 } : RETURN),
     ];
     for (const m of mats) root.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), m));
     return root;
@@ -72,11 +74,11 @@ test('slotForMaterial and dress: a return with extras gets its own material inst
     // With extras: three return materials (stock + two own) instead of one; the walls are untouched.
     assert.equal(new Set(off.ms.slice(3)).size, 1, 'without extras the returns share one material');
     assert.equal(new Set(on.ms.slice(3)).size, 3, 'with extras each grid is its own material instance');
-    assert.ok(variantKey(on.ms[4].userData.cityVariant).endsWith('|grid:0.233|0.533|#a5aea1'));
+    assert.ok(variantKey(on.ms[4].userData.cityVariant).endsWith('|grid:0.498|0.533'));
     const u = (m: any) => lit ? (() => { const s = { uniforms: {} as any, vertexShader: THREE.ShaderLib.lambert.vertexShader, fragmentShader: THREE.ShaderLib.lambert.fragmentShader }; m.onBeforeCompile(s, null); return s.uniforms; })() : m.uniforms;
     assert.deepEqual(u(on.ms[3]).cityGridBox.value, [WINDOW_GRID_BOX.x0, WINDOW_GRID_BOX.y0, WINDOW_GRID_BOX.x1, WINDOW_GRID_BOX.y1], 'the stock return keeps the constants');
-    assert.ok(Math.abs(u(on.ms[4]).cityGridBox.value[2] - u(on.ms[4]).cityGridBox.value[0] - 0.233) < 1e-12, 'its own window');
-    assert.deepEqual(u(on.ms[5]).cityGridFrame.value.map((v: number) => Math.round(v * 255)), [0xac, 0xab, 0x93]);
+    assert.ok(Math.abs(u(on.ms[4]).cityGridBox.value[2] - u(on.ms[4]).cityGridBox.value[0] - 0.498) < 1e-12, 'its own window');
+    assert.deepEqual(u(on.ms[5]).cityGridFrame.value, [0.86, 0.85, 0.82], 'own box, stock frame');
     // The walls' material is the same variant (and so the same instance kind) with and without extras.
     assert.equal(variantKey(on.ms[0].userData.cityVariant), variantKey(off.ms[0].userData.cityVariant));
   }

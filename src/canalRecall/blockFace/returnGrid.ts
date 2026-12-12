@@ -54,7 +54,7 @@ export interface ReturnEdgeReport {
   bayM?: number;
   storeyM?: number;
   /** The front's window as the grid draws it (material extras); absent: the stock grid window. */
-  grid?: { windowGridW: number; windowGridH: number; windowGridFrame: string };
+  grid?: { windowGridW: number; windowGridH: number };
   streetM?: number;
   street?: string;
   skipped?: 'shared' | 'short' | 'no-street' | 'glazed' | 'no-wall' | 'no-storey' | 'photo-blank';
@@ -195,6 +195,22 @@ export function frontWindowLook(group: T.Object3D, fn: readonly number[], y0: nu
     heightM: median(inBand.map(([, b]) => b.y1 - b.y0)),
     frame: [...colour].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
   };
+}
+
+/**
+ * The narrowest front window (over the return's bay) a return copies. Below it the front's median opening is one
+ * narrow light, and one per bay draws a lone slit with wide wall between where the building has groups or wide
+ * windows: the 2026-12-12 blind read picked the stock window at kinker-56-84 0363100012152566 (both edges, 0.300 and
+ * 0.260: 0.63 m lights at 0.45-0.64 m piers on a 2.1-2.4 m bay, "narrow slits, much too thin"; the Xenos side has
+ * wide white-framed windows). It also stops evertsen-91-135 0363100012096363's 3.41 m edge (0.338). The front's
+ * window won at 0.498-0.612 (bilder-133467 133467, kinker 236441, evertsen 070651 and 085815).
+ */
+export const RETURN_GRID_MIN_WIDTH = 0.35;
+/** The extras a return writes for a front window of widthM x heightM over its bay and storey; null keeps the stock box. */
+export function returnGridExtras(widthM: number | null, heightM: number | null, bayM: number, storeyM: number): { windowGridW: number; windowGridH: number } | null {
+  if (!widthM || !heightM) return null;
+  const w = +(widthM / bayM).toFixed(3), h = +(heightM / storeyM).toFixed(3);
+  return w >= RETURN_GRID_MIN_WIDTH && w < 0.9 && h > 0.1 && h < 0.9 ? { windowGridW: w, windowGridH: h } : null;
 }
 
 /**
@@ -348,12 +364,10 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     gg.setAttribute('normal', new T.Float32BufferAttribute(gridNrm, 3));
     gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
     const mat = new T.MeshStandardMaterial({ color: colour, roughness: 0.9 });
-    // The front's own window in the grid (lane blank-walls pass 4): width over the bay, height over the storey, frame
-    // colour, as material extras the city look reads as uniforms (windowGridGlsl.ts windowGridLook). Only with all
-    // three read off the front; absent, the shader draws WINDOW_GRID_BOX in the stock frame colour.
-    const gridW = look?.widthM ? +(look.widthM / bayM).toFixed(3) : null, gridH = look?.heightM ? +(look.heightM / storeyM).toFixed(3) : null;
-    const extras = look && gridW !== null && gridH !== null && look.frame && gridW > 0.1 && gridW < 0.9 && gridH > 0.1 && gridH < 0.9
-      ? { windowGridW: gridW, windowGridH: gridH, windowGridFrame: look.frame } : null;
+    // The front's own window in the grid (lane blank-walls pass 4): width over the bay and height over the storey, as
+    // material extras the city look reads as uniforms (windowGridGlsl.ts windowGridLook); the frame keeps the stock
+    // colour. Absent (returnGridExtras null), the shader draws WINDOW_GRID_BOX.
+    const extras = look ? returnGridExtras(look.widthM, look.heightM, bayM, storeyM) : null;
     mat.userData = { windowGrid: true, chunkReturn: true, ...(extras ?? {}) };
     const mesh = new T.Mesh(gg, mat);
     mesh.name = 'shell/return-grid'; mesh.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true };

@@ -6,6 +6,8 @@
  * length and top, for scripts/look/blank-walls-panos.ts wall mode.
  *   node --import tsx scripts/look/return-grid-close.ts <before dir> <after dir> <face> <pand6> <out dir> [lengthM]
  *     [--dist=<m> --fov=<deg>]   a nearer camera with a wider lens, where the fitted distance stands inside the block
+ *     [--camera-from=<dir>]      find the wall (and so the camera) in that compile instead of <after dir>: the same
+ *                                cameras for a revised after, including an edge the revision leaves on the stock grid
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,13 +18,14 @@ import { renderModelsNode } from '../../src/canalRecall/glbRaster/render.ts';
 const opt = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const [beforeDir, afterDir, face, pand6, out, lenArg] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const fov = Number(opt('fov') ?? 50);
-const report = JSON.parse(fs.readFileSync(path.join(afterDir, face, 'report.json'), 'utf8'));
-const entry = JSON.parse(fs.readFileSync(path.join(afterDir, face, 'manifest-entry.json'), 'utf8'));
+const camDir = opt('camera-from') ?? afterDir;
+const report = JSON.parse(fs.readFileSync(path.join(camDir, face, 'report.json'), 'utf8'));
+const entry = JSON.parse(fs.readFileSync(path.join(camDir, face, 'manifest-entry.json'), 'utf8'));
 const r = report.returns.find((x: any) => x.pandId.endsWith(pand6));
 const edges = r.edges.filter((e: any) => e.windows && e.grid);
 const edge = lenArg ? edges.find((e: any) => Math.abs(e.lengthM - Number(lenArg)) < 0.05) : edges.sort((a: any, b: any) => b.lengthM - a.lengthM)[0];
 const afterGlb = path.join(afterDir, face, 'chunk.glb'), beforeGlb = path.join(beforeDir, face, 'chunk.glb');
-const doc = await new NodeIO().registerExtensions([KHRMeshQuantization]).read(afterGlb);
+const doc = await new NodeIO().registerExtensions([KHRMeshQuantization]).read(path.join(camDir, face, 'chunk.glb'));
 const prims = doc.getRoot().listMeshes().flatMap(m => m.listPrimitives()).filter(p => (p.getMaterial()?.getExtras() as any)?.windowGridW === edge.grid.windowGridW);
 if (prims.length !== 1) throw Error(`${face} ${pand6}: ${prims.length} primitives with W ${edge.grid.windowGridW}`);
 const pos = prims[0].getAttribute('POSITION')!, idx = prims[0].getIndices();

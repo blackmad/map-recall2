@@ -10,7 +10,7 @@ import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {validateBlockFace} from './intent.ts';
 import {fileTypeLoader} from './typeLibrary.ts';
 import {compileBlockFace} from './compile.ts';
-import {freeSpan, splitTriangle} from './returnGrid.ts';
+import {freeSpan, RETURN_GRID_MIN_WIDTH, returnGridExtras, splitTriangle} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
 import {slotForMaterial} from '../look/cityLook.ts';
 import {paintsWindowGrid} from '../glbRaster/windowGrid.ts';
@@ -95,7 +95,7 @@ test('pilot bilder-133467-159649: the 5.8 m return over the cafe (eb79eb08) take
   assert.equal(b.returns!.find(x => x.pandId.endsWith('133467'))!.windows, 0);
 });
 
-test('pilot bilder-133467-159649: the return carries its front window (width/bay, height/storey, frame colour) as extras; RETURN_GRID_EXTRAS off = none', async () => {
+test('pilot bilder-133467-159649: the return carries its front window (width/bay, height/storey) as extras, never a frame colour; RETURN_GRID_EXTRAS off = none', async () => {
   const {face, facts, strip} = loadFace('bilder-133467-159649');
   const ge = globalThis as {__canalRecallReturnGridExtras?: boolean};
   const compile = async (extras: boolean) => {
@@ -105,14 +105,29 @@ test('pilot bilder-133467-159649: the return carries its front window (width/bay
   const on = await compile(true), e = on.returns!.find(x => x.pandId.endsWith('133467'))!.edges.find(x => x.windows)!;
   const grid = (await materials(on.chunk.glb)).filter(m => m.extras.chunkReturn === true);
   assert.equal(grid.length, 1);
-  assert.deepEqual({W: grid[0].extras.windowGridW, H: grid[0].extras.windowGridH, F: grid[0].extras.windowGridFrame}, {W: e.grid!.windowGridW, H: e.grid!.windowGridH, F: e.grid!.windowGridFrame});
+  assert.deepEqual({W: grid[0].extras.windowGridW, H: grid[0].extras.windowGridH}, {W: e.grid!.windowGridW, H: e.grid!.windowGridH});
+  assert.equal('windowGridFrame' in grid[0].extras, false, 'the frame keeps the stock colour');
   // The front's tall upper windows (photo eb79eb08: about 1.1 x 1.9 m in white frames), not the stock 0.44 x 0.5 box.
   const w = e.grid!.windowGridW * e.bayM!, h = e.grid!.windowGridH * e.storeyM!;
   assert.ok(w > 0.9 && w < 1.4 && h > 1.6 && h < 2.2, `window ${w.toFixed(2)} x ${h.toFixed(2)} m`);
-  assert.equal(e.grid!.windowGridFrame, '#ece9e0');
   const look = slotForMaterial({userData: grid[0].extras}, true);
-  assert.equal(look?.grid?.key, `${e.grid!.windowGridW}|${e.grid!.windowGridH}|#ece9e0`, 'the city look reads them');
+  assert.equal(look?.grid?.key, `${e.grid!.windowGridW}|${e.grid!.windowGridH}`, 'the city look reads them');
   const off = await compile(false);
   assert.equal((await materials(off.chunk.glb)).some(m => 'windowGridW' in m.extras || 'windowGridFrame' in m.extras), false);
   assert.equal(off.returns!.find(x => x.pandId.endsWith('133467'))!.edges.find(x => x.windows)!.grid, undefined);
+});
+
+test('RETURN_GRID_MIN_WIDTH: a front window under 0.35 of the bay keeps the stock box; at or over it the return copies it', () => {
+  assert.equal(RETURN_GRID_MIN_WIDTH, 0.35);
+  // kinker-56-84 0363100012152566: 0.63 m lights on 2.09 and 2.41 m bays (0.300, 0.260); evertsen 096363's 3.41 m edge.
+  assert.equal(returnGridExtras(0.63, 1.73, 2.09, 2.98), null);
+  assert.equal(returnGridExtras(0.63, 1.73, 2.41, 2.98), null);
+  assert.equal(returnGridExtras(1.15, 1.44, 3.41, 3.09), null);
+  assert.equal(returnGridExtras(0.349 * 3, 1.5, 3, 3), null, 'just under');
+  assert.deepEqual(returnGridExtras(0.35 * 3, 1.5, 3, 3), {windowGridW: 0.35, windowGridH: 0.5}, 'at the line');
+  // bilder 133467 and kinker 236441 keep their front window.
+  assert.deepEqual(returnGridExtras(1.12, 1.91, 1.85, 3.17), {windowGridW: 0.605, windowGridH: 0.603});
+  assert.deepEqual(returnGridExtras(1.03, 1.78, 2.07, 3.01), {windowGridW: 0.498, windowGridH: 0.591});
+  assert.equal(returnGridExtras(null, 1.8, 2, 3), null);
+  assert.equal(returnGridExtras(1.9, 1.8, 2, 3), null, 'wider than the bay allows');
 });
