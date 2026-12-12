@@ -48,14 +48,15 @@ import type { RetailTemplate } from './retailTemplates.js';
 import type { GoodsKind } from './retailGoods.js';
 import { spanOnRun } from './shopSpan.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
-import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, type RetailFrontInput } from './retailFront.js';
-import { cellGlassSpans, cellGlassZ, shopCellRoomsOn } from './shopCellRooms.js';
+import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, type RetailFrontInput } from './retailFront.js';
+import { CELL_PANE_SUFFIX, cellGlassSpans, cellGlassZ, shopCellRoomsOn } from './shopCellRooms.js';
 import { cornerFitOn } from './feedbackLateFlags.js';
 import { extrasGridOn, noEmptyBoardOn } from './shopFixFlags.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
-import { hostFrontRunM, runAccentHex, hostGroundFloor, shopHostOn } from './groundFloor/synth.js';
+import { hostFrontRunM, runAccentHex, hostGroundFloor, shopHostOn, HOST_LONG_RUN_M } from './groundFloor/synth.js';
 import { nearRoomsOn, PANE_SUFFIX } from './nearRooms.js';
-import { cornerWrap, shopCornerWrapOn } from './shopCornerWrap.js';
+import { cornerWrap, shopCornerWrapOn, WRAP_POINT_M, WRAP_REACH_M } from './shopCornerWrap.js';
+import { beforeFront, CORNER_SNAP_M, frontGroundOn, spansOnRun, splitGroundQuad, type FrontSpan } from './frontGround.js';
 import { TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
@@ -360,6 +361,9 @@ export type LayoutProbeRun = { storeys: number; groundM: number; storeyM: number
 /** Lane shop-band-ground census (scripts/retail-ground/shop-run-census.ts): each shop pand's run decision, walls mode only. */
 /** Note 228f57ec census (scripts/retail-ground/block-accent-census.ts): each run that takes the pand's own colour. */
 export const blockAccentProbe: { sink?: (id: string, runM: number, street: boolean) => void } = {};
+/** Census hook (scripts/feedback/extras-census.ts, feedback cause 1): per template-front pand and mode, what of the house
+ *  still draws inside the store's run: ground/door cells (m of wall), its trim and decal triangles, its extras triangles. */
+export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void } = {};
 export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs: ReadonlyArray<{ lenM: number; street: boolean; /** The run's longest wall: its middle [lng, lat] and outward bearing (deg). */ mid: [number, number]; bearing: number; /** The run's walls in local metres (diagnostics). */ segs?: ReadonlyArray<readonly [number, number, number, number]> }>, anchors: number, /** The anchors in the same local metres. */ points?: ReadonlyArray<readonly [number, number]>) => void } = {};
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
@@ -436,7 +440,7 @@ function lidMesh(b: MeshBuilding, origin: Origin): LidMesh | null {
 }
 
 /** `lit`: lit signage (a chain's fascia and lettering), barely dimmed on a wall facing away from the sun. */
-type SignTri = { p: [number, number, number][]; hex: string; n: [number, number, number]; lit?: boolean; texture?: 'glass-block'; uv?: [number,number][]; layer?: number; accentHex?: string; ao?: number; prim?: FlatTri['prim']; /** The near-room tier (retailFront.ts FrontTri.tag). */ tag?: 'pane' | 'room' };
+type SignTri = { p: [number, number, number][]; hex: string; n: [number, number, number]; lit?: boolean; texture?: 'glass-block'; uv?: [number,number][]; layer?: number; accentHex?: string; ao?: number; prim?: FlatTri['prim']; /** The near-room tier (retailFront.ts FrontTri.tag). */ tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' };
 
 /** One flat quad (corners in order) as two triangles wound to face `n`. */
 function faceTris(q: [number, number, number][], n: [number, number, number], hex: string, out: SignTri[]) {
@@ -547,7 +551,7 @@ export function roomPieces<P extends { t0: number; t1: number; backM: number }>(
   return at >= c1 - 0.05 && out.length ? out : null;
 }
 
-function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true): { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> } {
+function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshBuilding, candidates: readonly Edge[], ring: readonly Edge[], base: number, groundM: number, origin: Origin, streetM?: (e: Edge) => number, roomTier?: 'walls' | 'rooms', wrapOk = true): { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[]; storeSpans?: FrontSpan<Edge>[] } {
   const kx = mPerDegLng(origin.lat), px = (front.at[0] - origin.lng) * kx, py = (front.at[1] - origin.lat) * M_PER_DEG_LAT;
   let best: Edge | null = null, bestD = Infinity;
   for (const e of candidates) {
@@ -611,6 +615,23 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   if (front.span && front.spanGround) groundM = front.spanGround;
   const half = Math.min((L - 0.6) / 2, RETAIL_FRONT.maxSpanM / 2);
   let s0 = Math.max(0.3, Math.min(L - 0.3 - 2 * half, along - half)), s1 = s0 + 2 * half;
+  // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off; feedback cause 1): the store owns its stretch of
+  // the ground storey: its unit's frontage (template-units.ts) when the pand holds several, else the pand's whole street
+  // run when that is a shop's (up to HOST_LONG_RUN_M; a longer run is a block's frontage, note 228f57ec).
+  let filledRun = false;
+  const s00 = s0, s10 = s1;
+  if (wrapOk && (frontGroundOn() || frontGroundProbe.sink) && !front.span && !front.redLight && !front.groundFloor) {
+    const own = front.units?.length ? front.units.find(u => u.template === front.template && (u.word ?? '') === (front.word ?? '')) ?? front.units.find(u => u.template === front.template) : undefined;
+    if (own) {
+      const on = (lng: number, lat: number) => ((lng - origin.lng) * kx - e.x0) * e.ux + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.uy;
+      const off = (lng: number, lat: number) => Math.abs(((lng - origin.lng) * kx - e.x0) * e.nx + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.ny);
+      const a = Math.max(0.3, Math.min(on(own.s[0], own.s[1]), on(own.s[2], own.s[3]))), z = Math.min(L - 0.3, Math.max(on(own.s[0], own.s[1]), on(own.s[2], own.s[3])));
+      if (z - a >= 2 && off((own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2) < 3 && z - a > s1 - s0) { s0 = a; s1 = z; }
+    } else if (!front.units?.length && L <= HOST_LONG_RUN_M && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
+  }
+  // The census (scripts/feedback/extras-census.ts) measures against the store's run with the rule off too.
+  const storeSpans = frontGroundProbe.sink ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
+  if (!frontGroundOn()) { s0 = s00; s1 = s10; filledRun = false; }
   // Lane r25-d (shopSpan.ts): a member of a business over several buildings fronts its whole run, joined to the next
   // member's fascia, the board lettered once on the whole run's middle.
   let spanRun: ReturnType<typeof spanOnRun> | undefined;
@@ -642,6 +663,15 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const [x0, y0, x1, y1] = front.redLight.span, on = (lng: number, lat: number) => Math.max(0, Math.min(L, ((lng - origin.lng) * kx - e.x0) * e.ux + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.uy));
     const a = on(x0, y0), c = on(x1, y1);
     if (Math.abs(c - a) >= 0.8) { s0 = Math.min(a, c); s1 = Math.max(a, c); }
+  }
+  // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off; David's corner bookshop 12-11): a front stopping
+  // within CORNER_SNAP_M of a street corner slides to it, so it turns the corner rather than leaving a house pier there.
+  let wrapAlong = along;
+  if (wrapOk && frontGroundOn() && shopCornerWrapOn() && !front.span && !front.redLight && !filledRun && s1 - s0 < L - 2 * WRAP_REACH_M) {
+    const d0 = s0 - 0.3, d1 = L - 0.3 - s1;
+    const tryEnd = (shift: number, at: number) => cornerWrap(run, s0 + shift, s1 + shift, at, candidates, ring) ? (s0 += shift, s1 += shift, wrapAlong = at, true) : false;
+    if (d0 > WRAP_REACH_M - 0.3 && d0 <= CORNER_SNAP_M && d0 <= d1) tryEnd(-d0, Math.min(along, WRAP_POINT_M));
+    else if (d1 > WRAP_REACH_M - 0.3 && d1 <= CORNER_SNAP_M) tryEnd(d1, Math.max(along, L - WRAP_POINT_M));
   }
   // The traced door, when the trace's front is this wall (its span within a quarter of the wall's length).
   const span = b.specRecipe?.frontSpanM, boxes = b.specRecipe?.groundBoxes;
@@ -699,14 +729,16 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   const roomed = roomCuts.length ? { cuts: roomCuts } : {};
   // Lane shop-interiors-20261211 (shopCornerWrap.ts, `?shopCornerWrap=0` off; note 816c73b2, HEMA Kinkerstraat 313): a
   // front reaching its run's end at a corner fronts the other street's run from the corner too.
-  const wrapped = (r: { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> }) => {
+  const spans = frontGroundOn() && !input.host ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
+  const wrapped = (r0: { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> }) => {
+    const r = { ...r0, ...(spans ? { spans } : {}), ...(storeSpans ? { storeSpans } : {}) };
     if (!wrapOk || !shopCornerWrapOn() || front.span || front.redLight || input.host) return r;
-    const w = cornerWrap(run, s0, s1, along, candidates, ring);
+    const w = cornerWrap(run, s0, s1, filledRun && Math.min(along, L - along) <= WRAP_POINT_M + CORNER_SNAP_M ? (along <= L / 2 ? Math.min(along, WRAP_POINT_M) : Math.max(along, L - WRAP_POINT_M)) : wrapAlong, candidates, ring, filledRun);
     if (!w) return r;
     const at: [number, number] = [origin.lng + w.at[0] / kx, origin.lat + w.at[1] / M_PER_DEG_LAT];
     const r2 = retailFrontOn({ ...front, at }, b, [w.e], ring, base, groundM, origin, streetM, roomTier, false);
     if (!r2.tris.length) return r;
-    return { tris: [...r.tris, ...r2.tris], ...(r.cut ? { cut: r.cut } : {}), cuts: [...(r.cuts ?? []), ...(r2.cut ? [r2.cut] : []), ...(r2.cuts ?? [])] };
+    return { tris: [...r.tris, ...r2.tris], ...(r.cut ? { cut: r.cut } : {}), cuts: [...(r.cuts ?? []), ...(r2.cut ? [r2.cut] : []), ...(r2.cuts ?? [])], ...(r.spans || r2.spans ? { spans: [...(r.spans ?? []), ...(r2.spans ?? [])] } : {}), ...(r.storeSpans ? { storeSpans: [...r.storeSpans, ...(r2.storeSpans ?? r2.spans ?? [])] } : {}) };
   };
   if (!opening || !part) return wrapped({ tris, ...roomed });
   const pl = part.e.len;
@@ -960,7 +992,7 @@ function sourceWallCutGroups(b:MeshBuilding,edges:readonly Edge[]){
  * `mode: 'extras'` builds only the facade extras (facadeExtras.ts) of these buildings: they are a
  * separate, near-camera chunk, too many triangles to draw across the whole resident city.
  */
-export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, mode: 'walls' | 'extras' | 'shell' | 'rooms' = 'walls', streets?: Float32Array, context: readonly MeshBuilding[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], options: ChunkOptions = {}): Chunk {
+export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, mode: 'walls' | 'extras' | 'shell' | 'rooms' | 'cellRooms' = 'walls', streets?: Float32Array, context: readonly MeshBuilding[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], options: ChunkOptions = {}): Chunk {
   const recordMode = !!options.facadeRecord && mode === 'walls';
   type Prepared = { b: MeshBuilding; edges: Edge[]; top: number };
   const prepared: Prepared[] = [];
@@ -1462,20 +1494,35 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     };
     // Lane retail-ground: the template front, before the wall is clipped, so a traced door's recess can cut it.
     // Lane shop-interiors-20261211: the rooms mode (the near-room tier) builds the front only for its rooms.
-    const retail = (mode === 'walls' || mode === 'rooms') && b.retailFront && b.lid ? (() => {
+    const retail = (mode === 'walls' || mode === 'rooms' || mode === 'cellRooms' || (mode === 'extras' && (frontGroundOn() || !!frontGroundProbe.sink))) && b.retailFront && b.lid ? (() => {
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
       const street = exposed.filter(e => doorAllowed.has(e));
       // Lane shops-ride-review (retailHosting.ts retailFrontCandidates, `?shopGroundWall=0` off): no front on a wall whose ground storey a neighbour shuts.
       const groundShut = (e: Edge) => !!shared.get(`${edgeKey(e.x1, e.y1)}>${edgeKey(e.x0, e.y0)}`)?.some(o => shutsGround(o, b.minHeightM));
-      return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM, nearRoomsOn() ? (mode === 'rooms' ? 'rooms' : 'walls') : undefined);
+      return retailFrontOn(b.retailFront!, b, retailFrontCandidates({ street, exposed, edges }, !!b.retailFront!.nearest, groundShut, e => retailPointDistM(b.retailFront!.at, e, origin)), edges.filter(e => !e.hole), b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin, wallStreetM, nearRoomsOn() ? (mode === 'rooms' || mode === 'cellRooms' ? 'rooms' : 'walls') : undefined);
     })() : null;
+    // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off): the house's ground and door cells under the
+    // template front become a dark backing, and a cell its end cuts becomes plain wall (a pier), so none shows round it.
+    if (frontGroundOn() && retail?.spans?.length && b.plainLayer !== undefined) {
+      const byEdge = new Map<Edge, Array<[number, number]>>();
+      for (const sp of retail.spans) { const l = byEdge.get(sp.e); if (l) l.push([sp.a0, sp.a1]); else byEdge.set(sp.e, [[sp.a0, sp.a1]]); }
+      for (let qi = quads.length - 1; qi >= 0; qi--) {
+        const q = quads[qi], on = (q.kind === 'ground' || q.kind === 'door') && byEdge.get(q.e);
+        if (!on) continue;
+        const pieces = splitGroundQuad(q.along0, q.along1, q.u0, q.u1, q.e.len, on);
+        if (!pieces) continue;
+        quads.splice(qi, 1, ...pieces.map(p => p.role === 'keep' ? { ...q, along0: p.along0, along1: p.along1, u0: p.u0, u1: p.u1 }
+          : p.role === 'under' ? { ...q, kind: 'ground-under', along0: p.along0, along1: p.along1, u0: p.u0, u1: p.u1, layer: b.plainLayer!, tint: [28, 26, 24, q.tint[3]] as [number, number, number, number] }
+          : { ...q, kind: 'ground-wall', along0: p.along0, along1: p.along1, u0: p.u0, u1: p.u1, layer: b.plainLayer! }));
+      }
+    }
     // Lane shop-interiors-20261211 (shopCellRooms.ts, `?shopCellRooms=0` off; note 816c73b2, HEMA Kinkerstraat 313): the
     // store's painted shop cells on its street walls beyond the template front take the store's pui colour (frame), and
     // each whole pane is cut out of the wall: plain dark glass in the walls chunk (a pane range), a room in the rooms chunk.
     const cellTris: SignTri[] = [], cellCuts: Array<{ e: Edge; cut: WallCut }> = [];
-    if (retail?.tris.length && shopCellRoomsOn() && shop3dInteriorsOn() && b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '')) {
+    if (mode !== 'extras' && retail?.tris.length && shopCellRoomsOn() && shop3dInteriorsOn() && b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '')) {
       const f = b.retailFront!, ground = b.layers.ground;
-      const input: RetailFrontInput = { template: f.template, seed: b.id, ...(f.word ? { word: f.word } : {}), ...(f.chain ? { chain: f.chain } : {}), ...(f.brand ? { brand: f.brand } : {}), ...(f.paint ? { paint: f.paint } : {}), ...(f.board ? { board: f.board } : {}), ...(f.frameHex ? { frameHex: f.frameHex } : {}), ...(nearRoomsOn() ? { roomTier: mode === 'rooms' ? 'rooms' as const : 'walls' as const } : {}) };
+      const input: RetailFrontInput = { template: f.template, seed: b.id, ...(f.word ? { word: f.word } : {}), ...(f.chain ? { chain: f.chain } : {}), ...(f.brand ? { brand: f.brand } : {}), ...(f.paint ? { paint: f.paint } : {}), ...(f.board ? { board: f.board } : {}), ...(f.frameHex ? { frameHex: f.frameHex } : {}), ...(nearRoomsOn() ? { roomTier: mode === 'rooms' || mode === 'cellRooms' ? 'rooms' as const : 'walls' as const } : {}) };
       const frameRgb = parseHex(storeCellLook(input).frame);
       let cell = 0;
       for (const q of quads) {
@@ -1487,9 +1534,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (!spans.length) continue;
         const [gz0, gz1] = cellGlassZ(q.z0, q.z1, PUI.riser, PUI.glassTop);
         const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };
-        for (const [a0, a1] of spans) {
+        for (const [k, [a0, a1]] of spans.entries()) {
           cellCuts.push({ e: q.e, cut: { a0: a0 / q.e.len, a1: a1 / q.e.len, z0: gz0, z1: gz1, other: `${b.id}:cell-glass${cell}` } });
-          cellTris.push(...shopCellFillTris(input, fr, a0, a1, q.z0, gz0, gz1, cell++));
+          cellTris.push(...shopCellFillTris(input, fr, a0, a1, q.z0, gz0, gz1, cell++, oneRoomOn() ? roomShell(spans, () => true, k) : undefined));
         }
       }
     }
@@ -1523,7 +1570,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const e = [...doorAllowed].find(w => !w.hole);
       if (e) sign.push(...annexDoorTris(b.id, annexDoorKind(e.len, depthBehind(e, edges.filter(w => !w.hole).map(w => [w.x0, w.y0] as [number, number])), b.heightM - b.minHeightM), e, b.minHeightM, b.heightM));
     }
-    if (retail) sign.push(...retail.tris, ...cellTris);
+    if (retail && mode !== 'extras') sign.push(...retail.tris, ...cellTris);
     else if (walled && b.chain && b.lid) {
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
       const street = exposed.filter(e => doorAllowed.has(e));
@@ -1534,6 +1581,16 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (extraSink) {
       const t0 = extraSink.tris.length;
       buildingWallExtras(wallExtraContexts, extraSink);
+      // Lane shop-interiors-20261211 (frontGround.ts): no ground-level extra stands before a template front.
+      if (retail?.spans?.length) {
+        const fr = retail.spans.map(sp => ({ ...sp, f: { x0: sp.e.x0, y0: sp.e.y0, ux: (sp.e.x1 - sp.e.x0) / sp.e.len, uy: (sp.e.y1 - sp.e.y0) / sp.e.len, nx: sp.e.nx, ny: sp.e.ny } }));
+        const kept = extraSink.tris.slice(t0).filter(t => !fr.some(sp => beforeFront(t.p, sp.f, sp.a0, sp.a1, sp.top)));
+        extraSink.tris.length = t0; extraSink.tris.push(...kept);
+      }
+      if (frontGroundProbe.sink && retail?.storeSpans?.length) {
+        const fr = retail.storeSpans.map(sp => ({ ...sp, f: { x0: sp.e.x0, y0: sp.e.y0, ux: (sp.e.x1 - sp.e.x0) / sp.e.len, uy: (sp.e.y1 - sp.e.y0) / sp.e.len, nx: sp.e.nx, ny: sp.e.ny } }));
+        frontGroundProbe.sink(b.id, mode, { storeM: retail.storeSpans.reduce((a, sp) => a + sp.a1 - sp.a0, 0), cellsM: 0, decals: 0, extras: extraSink.tris.slice(t0).filter(t => fr.some(sp => beforeFront(t.p, sp.f, sp.a0, sp.a1, sp.top))).length });
+      }
       if (lowSteps.length) rowStepLow(extraSink.tris, t0, lowSteps);
       // Roof extras on a flat roof only (a pitched roof has its own chimneys and dormers).
       if (!b.surveyedEnvelope && (!b.roof || b.roof.plan.kind === 'parapet')) {
@@ -1621,8 +1678,20 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       surfaceCandidates.push(candidate);
     }
+    // Lane shop-interiors-20261211 (frontGround.ts): the house's own ground-storey trim and decals (door surround, window
+    // frames and heads) do not stand before or behind the template front either.
+    if (retail?.spans?.length && roof.length) {
+      const fr = retail.spans.map(sp => ({ ...sp, f: { x0: sp.e.x0, y0: sp.e.y0, ux: (sp.e.x1 - sp.e.x0) / sp.e.len, uy: (sp.e.y1 - sp.e.y0) / sp.e.len, nx: sp.e.nx, ny: sp.e.ny } }));
+      roof = roof.filter(t => !fr.some(sp => beforeFront(t.p, sp.f, sp.a0, sp.a1, sp.top, 1.2)));
+    }
+    if (frontGroundProbe.sink && retail?.storeSpans?.length && mode === 'walls') {
+      const ss = retail.storeSpans, fr = ss.map(sp => ({ ...sp, f: { x0: sp.e.x0, y0: sp.e.y0, ux: (sp.e.x1 - sp.e.x0) / sp.e.len, uy: (sp.e.y1 - sp.e.y0) / sp.e.len, nx: sp.e.nx, ny: sp.e.ny } }));
+      let cellsM = 0;
+      for (const q of quads) if (q.kind === 'ground' || q.kind === 'door') for (const sp of ss) if (sp.e === q.e) { const lo = Math.min(q.along0, q.along1) * q.e.len, hi = Math.max(q.along0, q.along1) * q.e.len; cellsM += Math.max(0, Math.min(hi, sp.a1) - Math.max(lo, sp.a0)); }
+      frontGroundProbe.sink(b.id, mode, { storeM: ss.reduce((a, sp) => a + sp.a1 - sp.a0, 0), cellsM, decals: roof.filter(t => fr.some(sp => beforeFront(t.p, sp.f, sp.a0, sp.a1, sp.top, 1.2))).length, extras: 0 });
+    }
     if (mode === 'extras') { quads.length = 0; visibleQuads.length = 0; roof = []; }
-    if (mode === 'rooms') { quads.length = 0; visibleQuads.length = 0; roof = []; }
+    if (mode === 'rooms' || mode === 'cellRooms') { quads.length = 0; visibleQuads.length = 0; roof = []; }
     let recInput: FacadeRecordInput | undefined;
     if (recordMode) {
       // A piece a lower neighbour cut from below is the exposed strip above it (kind 4, blank brick); trim, decals and the
@@ -1639,7 +1708,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         ...(recFrontM > 0 ? { frontLengthM: recFrontM } : {}), ...(recGeneric ? { generic: recGeneric } : {}), ...recordWallMaterial(b), ...(options.specFor?.(b.id) ? { spec: options.specFor(b.id) } : {}) };
     }
     // The rooms mode keeps only the rooms (no walls, roof, lid, frontage or extras).
-    if (mode === 'rooms') { const kept = sign.filter(t => t.tag === 'room'); sign.length = 0; sign.push(...kept); extraTris = 0; }
+    // The cellRooms mode keeps only a store's cell rooms (shopCellRooms.ts, the nearer cell-room tier).
+    if (mode === 'rooms' || mode === 'cellRooms') { const keep = mode === 'rooms' ? 'room' : 'cellroom', kept = sign.filter(t => t.tag === keep); sign.length = 0; sign.push(...kept); extraTris = 0; }
     signTotal += sign.length;
     extrasTotal += extraTris;
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}) });
@@ -1817,7 +1887,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const extrasFrom = sign.length - extraTris;
     // The near-room tier: a room bay's pane leaves the building's range for its own (`<id>:pane`, after it), which the
     // page hides while the rider's rooms chunk draws the room.
-    const panes: SignTri[] = [];
+    const panes: SignTri[] = [], cellPanes: SignTri[] = [];
     const emitSign = (t: SignTri, si: number) => {
       // Signature storefront boxes: flat colour on the flat layer, shaded by facing and baked vertex AO.
       const shade = Math.max(t.lit ? 0.9 : 0.55, bakedFaceShade(t.n)) * (t.ao ?? 1);
@@ -1836,12 +1906,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         indices[ti++] = v; v++;
       }
     };
-    for (const [si, t] of sign.entries()) { if (t.tag === 'pane') panes.push(t); else emitSign(t, si); }
+    for (const [si, t] of sign.entries()) { if (t.tag === 'pane') panes.push(t); else if (t.tag === 'cellpane') cellPanes.push(t); else emitSign(t, si); }
     // A part drawn right after its owner (withSetbackCrown) extends the owner's range; anywhere else it keeps its own.
     const last = ranges[ranges.length - 1];
     if (b.rangeOwner && last?.id === b.rangeOwner && last.start + last.count === start) last.count += v - start;
     else ranges.push({ id: b.id, start, count: v - start });
     if (panes.length) { const paneStart = v; for (const t of panes) emitSign(t, 0); ranges.push({ id: `${b.id}${PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
+    if (cellPanes.length) { const paneStart = v; for (const t of cellPanes) emitSign(t, 0); ranges.push({ id: `${b.id}${CELL_PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
   }
   addKind('frontage', signTotal - extrasTotal - gardenTotal);
   addKind('garden-room', gardenTotal);

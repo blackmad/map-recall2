@@ -34,14 +34,15 @@ const ROOM_LOOKS: Record<string, RoomLook> = {
  * 12 + 2 per lamp tris (and 2 for a salon's dark wainscot).
  */
 export type RoomLook = { wall: string; floor: string; ceiling: string; lamp: string; accent?: string };
-export function roomTris(template: string, c0: number, c1: number, floor: number, ceil: number, seed: string, depthM: number = ROOM.depthM, over?: RoomLook): PropTri[] {
+export function roomTris(template: string, c0: number, c1: number, floor: number, ceil: number, seed: string, depthM: number = ROOM.depthM, over?: RoomLook, sides: readonly [boolean, boolean] = [true, true]): PropTri[] {
   const look = over ?? ROOM_LOOKS[template] ?? ROOM_LOOKS.florist, m = new Mesh(), D = depthM;
   const P = (x: number, y: number, z: number): V3 => [x, y, z];
   m.quad(P(c0, -D, floor), P(c1, -D, floor), P(c1, -D, ceil), P(c0, -D, ceil), look.wall, [0, 1, 0]);
   m.quad(P(c0, -D, floor), P(c1, -D, floor), P(c1, 0, floor), P(c0, 0, floor), look.floor, [0, 0, 1]);
   m.quad(P(c0, -D, ceil), P(c1, -D, ceil), P(c1, 0, ceil), P(c0, 0, ceil), look.ceiling, [0, 0, -1]);
-  m.quad(P(c0, -D, floor), P(c0, 0, floor), P(c0, 0, ceil), P(c0, -D, ceil), shadeOf(look.wall, 0.9), [1, 0, 0]);
-  m.quad(P(c1, -D, floor), P(c1, 0, floor), P(c1, 0, ceil), P(c1, -D, ceil), shadeOf(look.wall, 0.86), [-1, 0, 0]);
+  // `sides` (lane shop-interiors, feedback cause 9): a room joined to its neighbour bay's draws no wall between them.
+  if (sides[0]) m.quad(P(c0, -D, floor), P(c0, 0, floor), P(c0, 0, ceil), P(c0, -D, ceil), shadeOf(look.wall, 0.9), [1, 0, 0]);
+  if (sides[1]) m.quad(P(c1, -D, floor), P(c1, 0, floor), P(c1, 0, ceil), P(c1, -D, ceil), shadeOf(look.wall, 0.86), [-1, 0, 0]);
   // A salon's dark wainscot on the back wall (the mirror wall's lower half in most of the photos).
   if (look.accent) m.quad(P(c0, -D + 0.005, floor), P(c1, -D + 0.005, floor), P(c1, -D + 0.005, floor + 0.75), P(c0, -D + 0.005, floor + 0.75), look.accent, [0, 1, 0]);
   else m.quad(P(c0, -D + 0.005, floor), P(c1, -D + 0.005, floor), P(c1, -D + 0.005, floor + 0.1), P(c0, -D + 0.005, floor + 0.1), shadeOf(look.wall, 0.6), [0, 1, 0]);

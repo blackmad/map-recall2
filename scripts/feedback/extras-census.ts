@@ -10,12 +10,18 @@
 //   --blades   also builds the walls pass and counts the template blades kept, moved off a span's word, or dropped.
 //
 // Counts are walls and distinct buildings. Each tile is built alone (its own features as context).
+//
+// `--ground` (lane shop-interiors-20261211, feedback cause 1, frontGround.ts): for every template-front pand, what of the
+// house still draws inside the store's run (its unit's frontage, else its street run up to 16 m): its ground and door
+// cells (m of wall), its trim/decal triangles (walls chunk) and its ground-level extras (extras chunk). Before / after:
+//   FRONT_GROUND=0 npx tsx scripts/feedback/extras-census.ts --ground ...   and the same without FRONT_GROUND=0
 import '../world/useBrowserMath.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { EXTRACT, ROOT, gameChain, loadTile, type Feature } from '../world/pipeline.js';
 import { shellProfiles, shellStreets } from '../world/shellBake.js';
 import { buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.js';
+import { frontGroundProbe } from '../../src/canalRecall/threeBuildingMesh.js';
 import { basementWellSpan, extraUsage, type ExtraContext } from '../../src/canalRecall/facadeExtras.js';
 import { BLADE_STATS } from '../../src/canalRecall/retailFront.js';
 import { doorSpans, windowSpans } from '../../src/canalRecall/facadeOrnaments.js';
@@ -84,6 +90,15 @@ extraUsage.record = (c, used) => {
   }
 };
 
+const groundMode = process.argv.includes('--ground');
+const G = { pands: new Set<string>(), storeM: 0, cellsM: 0, cellPands: new Set<string>(), decals: 0, decalPands: new Set<string>(), extras: 0, extraPands: new Set<string>() };
+if (groundMode) frontGroundProbe.sink = (id, mode, got) => {
+  if (mode === 'walls') {
+    G.pands.add(id); G.storeM += got.storeM;
+    if (got.cellsM > 0.05) { G.cellsM += got.cellsM; G.cellPands.add(id); }
+    if (got.decals) { G.decals += got.decals; G.decalPands.add(id); }
+  } else if (got.extras) { G.extras += got.extras; G.extraPands.add(id); }
+};
 const chain = gameChain();
 let n = 0, buildings = 0;
 for (const tile of tiles) {
@@ -91,9 +106,26 @@ for (const tile of tiles) {
   const features = rows.map(r => r.styled) as Feature[];
   if (!features.length) continue;
   buildings += features.length;
+  if (groundMode) buildFeatureChunk(features, 'photo', 'walls', shellStreets(ROOT, features), shellProfiles(ROOT), features);
   buildFeatureChunk(features, 'photo', 'extras', shellStreets(ROOT, features), shellProfiles(ROOT), features);
   if (process.argv.includes('--blades')) buildFeatureChunk(features, 'photo', 'walls', shellStreets(ROOT, features), shellProfiles(ROOT), features);
   if (++n % 20 === 0) console.error(`${n}/${tiles.length} tiles`);
+}
+if (groundMode) {
+  // Template pands whose ground storey a shown model owns (models/covers.json: cityExtras hides the pand as 'signature'),
+  // so no mesher front draws at all (notes c7d09365 Giant under a bespoke GLB, 3f545a9d Kinkerstraat under a block face).
+  const covers = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/canal-drive/models/covers.json'), 'utf8')).models as Record<string, { p?: string[] }>;
+  const coverOf = new Map<string, string>();
+  for (const [m, v] of Object.entries(covers)) for (const p of v.p ?? []) coverOf.set(`NL.IMBAG.Pand.${p}`, m);
+  const covered = [...G.pands].filter(id => coverOf.has(id)), face = covered.filter(id => coverOf.get(id)!.startsWith('chunk-face'));
+  const ground = { frontGround: process.env.FRONT_GROUND ?? '', tiles: n, templatePands: G.pands.size, storeRunM: Math.round(G.storeM),
+    houseCellsInRun: { m: Math.round(G.cellsM), pands: G.cellPands.size }, houseTrimInRun: { tris: G.decals, pands: G.decalPands.size },
+    houseExtrasInRun: { tris: G.extras, pands: G.extraPands.size },
+    frontUnderModel: { pands: covered.length, blockFace: face.length, bespoke: covered.length - face.length } };
+  console.log(JSON.stringify(ground, null, 1));
+  const json = arg('json');
+  if (json) fs.writeFileSync(json, JSON.stringify(ground, null, 1));
+  process.exit(0);
 }
 const out = Object.fromEntries(Object.entries(T).map(([k, t]) => [k, { walls: t.walls, buildings: t.ids.size }]));
 console.log(JSON.stringify({ flags: { FLOWER_FIT: process.env.FLOWER_FIT ?? '', DOOR_HEAD_FIT: process.env.DOOR_HEAD_FIT ?? '', CORNER_FIT: process.env.CORNER_FIT ?? '', EXTRAS_GRID: process.env.EXTRAS_GRID ?? '', BLADE_CLEAR: process.env.BLADE_CLEAR ?? '' }, tiles: n, buildings, ...out, ...(process.argv.includes('--blades') ? { blades: BLADE_STATS } : {}) }, null, 1));

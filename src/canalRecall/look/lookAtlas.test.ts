@@ -1,5 +1,7 @@
 // node --import tsx --test src/canalRecall/look/lookAtlas.test.ts
 import { test } from 'node:test';
+// signFlush is default on since 2026-12-11; these pin the pre-flush lettering and atlas paths (signFlush*.test.ts pin the flush).
+(globalThis as { __canalRecallSignFlush?: boolean }).__canalRecallSignFlush = false;
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
 import { loadLookAtlas, lookAtlasArraysOf, lookAtlasByteLength, lookAtlasBytesOf, lookAtlasEnabled, lookAtlasFile, lookAtlasStamp } from './lookAtlas.ts';
