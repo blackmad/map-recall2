@@ -44,7 +44,7 @@ const session = new PreviewSession('photo');
 const drape = argv.includes('--drape');
 const store = drape ? new GroundStore((async (p: string) => maybeGunzip(new Uint8Array(await fs.promises.readFile(path.join(EXTRACT, p))))) as never, { parks: false, roads: false, rails: false, courtyards: false, openGround: false, piers: false, moorings: false }) : null;
 if (store) await store.init();
-async function standOnGround(f: Feature, ch: Chunk, start: number, count: number): Promise<{ base: number; draped: number; dropM: number } | null> {
+async function standOnGround(f: Feature, ch: Chunk, start: number, count: number): Promise<{ base: number; draped: number; dropM: number; underV: Record<string, number> } | null> {
   if (!store) return null;
   const ring = asPolygons(f.geometry)[0]?.[0] ?? [];
   const local = ring.map(([lng, lat]) => toLocal(lng, lat));
@@ -55,15 +55,21 @@ async function standOnGround(f: Feature, ch: Chunk, start: number, count: number
   const ground = store.surface.ground.bind(store.surface);
   const base = frontBase(local, ground).base;
   const foot = (x: number, y: number) => store.hasRelief(x, y) ? ground(x, y) : NaN;
-  const before = ch.positions.slice(start * 3, (start + count) * 3);
-  const draped = drapeRange(ch.positions, start, count, 0, base, foot);
+  const before = ch.positions.slice(start * 3, (start + count) * 3), vBefore = ch.uvs.slice(start * 2, (start + count) * 2);
+  // `--no-uv`: the drape as it was before lane F (positions only; the feet keep their v).
+  const draped = drapeRange(ch.positions, start, count, 0, base, foot, 1, [0, 0], argv.includes('--no-uv') ? null : ch.uvs);
   let dropM = 0;
-  for (let v = 0; v < count; v++) dropM = Math.max(dropM, before[v * 3 + 2] + base - ch.positions[(start + v) * 3 + 2]);
-  return { base, draped, dropM };
+  // Feet whose v the drape took below 0 (the cell repeats in v, so the painted layer shows its top row there), by layer.
+  const underV: Record<string, number> = {};
+  for (let v = 0; v < count; v++) {
+    dropM = Math.max(dropM, before[v * 3 + 2] + base - ch.positions[(start + v) * 3 + 2]);
+    if (ch.uvs[(start + v) * 2 + 1] < -1e-4 && vBefore[v * 2 + 1] >= -1e-4) { const k = String(ch.layers[start + v]); underV[k] = (underV[k] ?? 0) + 1; }
+  }
+  return { base, draped, dropM, underV };
 }
 const profiles = shellProfiles(REPO_ROOT);
 
-type PandResult = WallMeshDefects & { id: string; tile: string; triangles: number; drape?: { base: number; draped: number; dropM: number } | null };
+type PandResult = WallMeshDefects & { id: string; tile: string; triangles: number; drape?: { base: number; draped: number; dropM: number; underV: Record<string, number> } | null };
 async function meshPand(tile: string, f: Feature, ctx: BuildingContextIndex<Feature>): Promise<PandResult> {
   const context = ctx.neighbors([f], g => g.properties.id === f.properties.id);
   const streets = shellStreets(REPO_ROOT, [f] as never);
@@ -138,8 +144,9 @@ console.log(`\n${results.length} pands, ${sum(r => r.triangles)} triangles`);
 console.log(`uv kinks: ${kinkCm.length} triangle pairs (>= 1 cm on the wall) in ${results.filter(r => r.kinks.length).length} pands; median ${pct(kinkCm, .5).toFixed(1)} cm, p90 ${pct(kinkCm, .9).toFixed(1)} cm, worst ${worst(kinkCm).toFixed(1)} cm`);
 console.log(`  by quad kind: ${JSON.stringify(results.flatMap(r => r.kinks).reduce((m, k) => (m[k.why] = (m[k.why] ?? 0) + 1, m), {} as Record<string, number>))}`);
 if (drape) { const d = results.filter(r => r.drape?.draped); const drops = d.map(r => r.drape!.dropM); console.log(`drape: ${results.filter(r => r.drape).length} pands on relief, ${d.length} with draped feet (worst drop ${worst(drops).toFixed(2)} m, median ${pct(drops, .5).toFixed(2)} m); kinks in ${d.filter(r => r.kinks.length).length} of them`)
-  // How tall the skirts under the draped feet get (the drop is the skirt's height on the low side), and where the worst are.
+  // How far the draped feet drop below the base (the stretch the wall's own cell now carries down), and where the worst are.
   console.log(`  draped feet by drop: over 0.5 m ${drops.filter(x => x > 0.5).length}, over 1 m ${drops.filter(x => x > 1).length}, over 2 m ${drops.filter(x => x > 2).length} of ${drops.length}; worst: ${[...d].sort((a, b) => b.drape!.dropM - a.drape!.dropM).slice(0, 8).map(r => `${r.id} ${r.drape!.dropM.toFixed(2)} m`).join(', ')}`); }
+if (drape) { const u: Record<string, number> = {}; for (const r of results) for (const [k, n] of Object.entries(r.drape?.underV ?? {})) u[k] = (u[k] ?? 0) + n; console.log(`  draped feet taken below v 0, by layer: ${JSON.stringify(u)} in ${results.filter(r => Object.keys(r.drape?.underV ?? {}).length).length} pands`); }
 console.log(`T-junctions: ${tjMm.length} in ${results.filter(r => r.tjunctions.length).length} pands; worst off-line ${worst(tjMm).toFixed(2)} mm`);
 const egMm = results.flatMap(r => r.endGaps.map(g => g.mm));
 console.log(`end gaps (a drawn wall stopping short of its footprint vertex): ${egMm.length} in ${results.filter(r => r.endGaps.length).length} pands; median ${pct(egMm, .5).toFixed(1)} mm, worst ${worst(egMm).toFixed(1)} mm`);

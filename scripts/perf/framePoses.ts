@@ -96,11 +96,13 @@ export const DEPTH_POSE_DEFS = [
   { name: 'note-787e77e4-slant', at: [4.874116, 52.363237] as LngLat, headingDeg: 327 },
   { name: 'note-374b9ece-gap', at: [4.873585, 52.363137] as LngLat, headingDeg: 177 },
   { name: 'note-4bc14dee-line', at: [4.872039, 52.361961] as LngLat, headingDeg: 13 },
-  // Lane F after-frames for the integrator: the tallest foot skirt in the census (3.1 m drape), a typical 1 m one, and the
-  // top-storey heads under the crown on Eerste Helmersstraat 174 (Mr Gyoza, 0363100012160800).
-  { name: 'skirt-worst-233307', at: [4.861082, 52.411139] as LngLat, headingDeg: 300 },
-  { name: 'skirt-1m-148501', at: [4.82626, 52.373607] as LngLat, headingDeg: 90 },
-  { name: 'eaves-helmers-174', at: [4.865025, 52.361088] as LngLat, headingDeg: 68 },
+  // Lane F after-frames (round 2, uv follows the drape): the deepest drape in the census (0363100012233307, 3.1 m) and a
+  // typical 1 m dike house (0363100012148501), each 12-14 m out facing its most-draped wall; Eerste Helmersstraat 174
+  // (Mr Gyoza, 0363100012160800) 24 m across the street, and 26 m along it, so its top storey and crown are in frame.
+  { name: 'drape-worst-233307', at: [4.860527, 52.410933] as LngLat, headingDeg: 30 },
+  { name: 'drape-dike-148501', at: [4.826289, 52.373607] as LngLat, headingDeg: 90 },
+  { name: 'eaves-helmers-174', at: [4.864861, 52.361048] as LngLat, headingDeg: 68 },
+  { name: 'eaves-helmers-174-along', at: [4.864952, 52.361324] as LngLat, headingDeg: 143 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

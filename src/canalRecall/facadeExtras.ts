@@ -11,7 +11,7 @@
 
 import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
-import { ExtraSink, chanceFor, hash01, type ExtraContext, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
+import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
 import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
@@ -392,7 +392,9 @@ const ATOMIC = new Set(ORNAMENT_COMPONENTS.map(c => c.id));
 const WIDE = new Set(['shutters-3d', 'balcony-slabs', 'gallery-walkway', 'glass-balconies', 'brick-bands', 'cornice-brackets', 'gutter', 'plinth', 'flower-boxes']);
 const streetDressed = new WeakSet<ExtraSink>();
 /** Tuning hook (scripts only): sees every wall's context and the components it got. */
-export const extraUsage: { record: null | ((c: ExtraContext, used: readonly string[], triangles: number) => void) } = { record: null };
+export const extraUsage: { record: null | ((c: ExtraContext, used: readonly string[], triangles: number) => void);
+  /** Census probe (scripts/look/eaves-clearance-census.ts): each wall component's triangles as built, by id and group. */
+  built?: ((id: string, group: string | undefined, tris: readonly FlatTri[]) => void) | null } = { record: null };
 
 /** Only observed defining assemblies can exceed the ordinary building allowance. */
 export const DEFINING_BUILDING_CEILING = 540;
@@ -541,7 +543,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
       sink.rollback(before, boxesBefore, contactBefore);
       continue;
     }
-    if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); }
+    if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); extraUsage.built?.(comp.id, comp.group, sink.tris.slice(before)); }
   }
   sink.budget = outer;
   if (street) streetDressed.add(sink);

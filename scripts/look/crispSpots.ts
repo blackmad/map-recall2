@@ -64,7 +64,8 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'note-787e77e4-slant', center: [4.873951160415682, 52.36339200258014], zoom: 20.639011612460155, bearing: 327, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'note-374b9ece-gap', center: [4.873600839881447, 52.36295243390169], zoom: 20.63901487777892, bearing: 177, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'note-4bc14dee-line', center: [4.872107081362221, 52.36214108247795], zoom: 20.639053277043384, bearing: 13, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
-  { name: 'skirt-worst-233307', center: [4.860819605551182, 52.41123140969343], zoom: 20.63744610353869, bearing: 300, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
-  { name: 'skirt-1m-148501', center: [4.826562729468345, 52.373607], zoom: 20.638672934915608, bearing: 90, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
-  { name: 'eaves-helmers-174', center: [4.8653056063427975, 52.36115723456091], zoom: 20.639081781565803, bearing: 68, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'drape-worst-233307', center: [4.860678492798102, 52.41109305828413], zoom: 20.63745284172454, bearing: 30, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'drape-dike-148501', center: [4.826591729468345, 52.373607], zoom: 20.638672934915608, bearing: 90, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'eaves-helmers-174', center: [4.865141606088773, 52.36111723456091], zoom: 20.639083087593423, bearing: 68, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'eaves-helmers-174-along', center: [4.865134136491947, 52.361176396674715], zoom: 20.639074075964473, bearing: 143, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

@@ -2,11 +2,11 @@
 //   node --import tsx scripts/check-wall-mesh-defects.ts   (run by test:three-buildings)
 import './world/useBrowserMath.ts';
 import assert from 'node:assert/strict';
-import { footSkirts, FOOT_SKIRT_M } from '../src/canalRecall/wallFootSkirt.ts';
-import { headBandM, eavesBandM, CROWN_DROP_M, HEAD_CLEAR_M } from '../src/canalRecall/eavesClearance.ts';
+import { headBandM, eavesBandM, extendTopQuads, CROWN_DROP_M, HEAD_CLEAR_M } from '../src/canalRecall/eavesClearance.ts';
 import { sharedWallCuts } from '../src/canalRecall/coplanarSurfaces.ts';
 import { wallMeshDefects, type FootprintEdge } from '../src/canalRecall/wallMeshDefects.ts';
 import { drapeRange } from '../src/canalRecall/ownGround/placement.ts';
+import { BAY_LAYER_COUNT } from '../src/canalRecall/bayLook.ts';
 import { windowlessFacet, FACET_PIER_M } from '../src/canalRecall/bentFrontFacets.ts';
 import { PreviewSession } from './house-preview/preview.ts';
 import { shellStreets, shellProfiles } from './world/shellBake.ts';
@@ -32,25 +32,36 @@ async function pand(id: string, mode: 'walls' | 'extras' = 'walls'): Promise<{ f
 
 // --- 1. Slant (feedback 787e77e4): the own ground's drape must not bend a textured piece's uv ---------------------
 {
-  const q = { e: 'edge', along0: 0, along1: 2, kind: 'ground', layer: 9, u0: 0, u1: 1, v0: 0, v1: 1, z0: 0, z1: 3, tint: [200, 150, 100, 255] as [number, number, number, number] };
-  const r = footSkirts([q, { ...q, along0: 2, along1: 5, u0: 1, u1: 2.5 }, { ...q, z0: 3, z1: 6 }], 7);
-  const pieces = r.filter(p => p.kind !== 'foot-skirt'), skirts = r.filter(p => p.kind === 'foot-skirt');
-  assert.equal(pieces.length, 3, 'every piece stays');
-  assert.equal(skirts.length, 1, 'the two abutting feet share one skirt');
-  assert.deepEqual([skirts[0].along0, skirts[0].along1, skirts[0].z0, skirts[0].z1, skirts[0].layer, skirts[0].u0, skirts[0].v1], [0, 5, 0, FOOT_SKIRT_M, 7, 0.5, 0.5], 'one flat skirt under the feet');
-  assert.ok(Math.abs(pieces[0].z0 - FOOT_SKIRT_M) < 1e-12 && Math.abs(pieces[0].v0! - FOOT_SKIRT_M / 3) < 1e-12, 'the piece keeps its uv map from the cut up');
-  assert.equal(pieces[2].z0, 3, 'an upper piece is untouched');
-  assert.ok(skirts[0].tint[0] < 90 && skirts[0].tint[3] === 255, 'the skirt is the dark plinth');
+  // One wall quad as the mesher writes it (foot, foot, top, top), 3 m tall with v 0..1, on a slope: the left foot drops
+  // 0.6 m, the right 0.2 m (relief minus the 0.1 m sink). The feet's v follows (1/3 per metre), so both triangles keep the one affine map.
+  const pos = new Float32Array([0, 0, 0, 4, 0, 0, 4, 0, 3, 0, 0, 3]), uv = new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]);
+  const n = drapeRange(pos, 0, 4, 0, 0, (x: number) => -0.5 + 0.1 * x, 1, [0, 0], uv);
+  assert.equal(n, 2, 'both feet drape');
+  for (const v of [0, 1]) assert.ok(Math.abs(uv[v * 2 + 1] - pos[v * 3 + 2] / 3) < 1e-6, `foot ${v}: v ${uv[v * 2 + 1].toFixed(3)} follows z ${pos[v * 3 + 2].toFixed(2)}`);
+  assert.deepEqual([uv[5], uv[7]], [1, 1], 'the tops keep their v');
+  // Without uvs, as before: positions only.
+  const pos2 = new Float32Array([0, 0, 0, 4, 0, 0, 4, 0, 3, 0, 0, 3]);
+  drapeRange(pos2, 0, 4, 0, 0, (x: number) => -0.5 + 0.1 * x);
+  assert.deepEqual([...pos2], [...pos], 'the uv follow moves no position');
 }
 // The pinned pands, draped onto a slope (0.4 m fall across 10 m) the way the page stands them: no uv kink left.
 for (const id of ['0363100012157681', '0363100012237230', '0363100012237254']) {
   const { ch, start, count } = await pand(id);
   let x0 = Infinity; for (let v = start; v < start + count; v++) x0 = Math.min(x0, ch.positions[v * 3]);
-  const draped = drapeRange(ch.positions, start, count, 0, 0, (x: number) => -0.2 - 0.04 * (x - x0));
+  const draped = drapeRange(ch.positions, start, count, 0, 0, (x: number) => -0.2 - 0.04 * (x - x0), 1, [0, 0], ch.uvs);
   assert.ok(draped > 0, `${id}: feet draped`);
   const { kinks } = wallMeshDefects(ch, start, start + count);
   const low = kinks.filter(k => k.at[2] < 3);
   assert.deepEqual(low.map(k => `${k.cm.toFixed(1)} cm at z ${k.at[2].toFixed(2)}`), [], `${id}: no uv kink at the draped foot (feedback 787e77e4)`);
+}
+
+// The shader holds a facade cell's bottom row under v 0 (roofTier.ts cellFootUv): before any drape no wall or extra
+// vertex on a cell layer (below the roofs) has v under 0, and the plain repeat brick at the foot is lifted clear of it.
+for (const id of ['0363100012157681', '0363100012237254', '0363100012160800']) for (const mode of ['walls', 'extras'] as const) {
+  const { ch, start, count } = await pand(id, mode);
+  const under: string[] = [];
+  for (let v = start; v < start + count; v++) if (ch.layers[v] < BAY_LAYER_COUNT && ch.uvs[v * 2 + 1] < -1e-6) under.push(`layer ${ch.layers[v]} v ${ch.uvs[v * 2 + 1].toFixed(3)}`);
+  assert.deepEqual(under.slice(0, 4), [], `${id} ${mode}: no cell-layer vertex under v 0 before the drape`);
 }
 
 // --- 2. Gap in wall (feedback 374b9ece): a near-coplanar wall reached over a slanted jog is not cut -----------------
@@ -80,6 +91,15 @@ for (const id of ['0363100012157681', '0363100012237230', '0363100012237254']) {
   const band = headBandM(0, true, 0.84, 9.6, 3), storeyM = (9.6 - band) / 3;
   assert.ok(Math.abs(band + (1 - 0.84) * storeyM - (CROWN_DROP_M + HEAD_CLEAR_M)) < 1e-9, 'the band plus the wall over the head clears the crown');
   assert.equal(eavesBandM([{ p: [[0, -0.3, 9.6], [10, -0.3, 9.6], [10, 2, 11]] }], [{ x0: 0, y0: 0, x1: 10, y1: 0, len: 10, nx: 0, ny: -1 }], 10), 0.40000000000000036, 'an eave 0.3 m out, 0.4 m below the top');
+}
+{
+  // The band with no quad: pieces ending at the lowered top go on up in their own uv when the strip stays under the sill.
+  const plain = 5, mk = (layer: number, v1: number, a0: number, a1: number) => ({ layer, v0: 0, v1, z0: 3, z1: 12, along0: a0, along1: a1 });
+  const qs = [mk(1, 3, 0, 0.5), mk(plain, 3, 0.5, 1)];
+  assert.equal(extendTopQuads(qs, 0, 12, 12.3, plain, 0.2), true, 'a 0.3 m band over 3 m storeys (0.1 of a cell) rides on the uv');
+  assert.deepEqual(qs.map(q => [q.z1, +q.v1.toFixed(6)]), [[12.3, 3.1], [12.3, 3.1]], 'the pieces reach the top with their own v per metre');
+  assert.equal(extendTopQuads([mk(1, 3, 0, 1)], 0, 12, 12.6, plain, 0.2), false, 'a band reaching the sills keeps its quad');
+  assert.equal(extendTopQuads([mk(1, 3, 0, 0.5)], 0, 12, 12.3, plain, 0.2), false, 'a top not spanned by its pieces keeps its quad');
 }
 for (const [id, drop] of [['0363100012160800', 0.67], ['0363100012149625', 0.52]] as const) {
   // Eerste Helmersstraat 174 (Mr Gyoza) and Jan Pieter Heijestraat 190 (Abyssinia): the cornice brackets and the console

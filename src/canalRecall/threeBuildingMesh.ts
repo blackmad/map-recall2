@@ -31,8 +31,16 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
-import { footSkirts } from './wallFootSkirt.js';
-import { CROWN_STYLES, eavesBandM, headBandM } from './eavesClearance.js';
+import { CROWN_STYLES, bandCapM, eavesBandM, extendTopQuads, headBandM } from './eavesClearance.js';
+/** A plain piece's foot at most this high takes the whole-repeat v lift (the drape's foot tolerance, 2 mm). */
+const PLAIN_FOOT_Z_M = 0.002;
+/** Whole v repeats added to a plain piece at the foot: more than the deepest drape (3.1 m of 3 m repeats) takes off. */
+const PLAIN_FOOT_V_LIFT = 2;
+const liftPlainV = (q: { v0?: number; v1: number; v1Left?: number; v1Right?: number }) => {
+  q.v0 = (q.v0 ?? 0) + PLAIN_FOOT_V_LIFT; q.v1 += PLAIN_FOOT_V_LIFT;
+  if (q.v1Left !== undefined) q.v1Left += PLAIN_FOOT_V_LIFT;
+  if (q.v1Right !== undefined) q.v1Right += PLAIN_FOOT_V_LIFT;
+};
 /** The eaves band never squeezes a storey under this, metres (then the grid stays as it was). */
 const EAVES_MIN_STOREY_M = 2.5;
 import { boxPlacementFor, groundOpeningRect } from './houseLine/boxCells.js';
@@ -1259,13 +1267,17 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         }
         continue;
       }
+      // The eaves/crown band this run's storeys were lowered by (0: not lowered).
+      let lowered = 0;
       const layout = b.bare ? null : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
       // The roof's eaves and the crown extras hang in front of the wall's top: the same storeys go under them, the plain
       // band fills the rest (eavesClearance.ts). One band per building; a recipe, a stated plan and a row keep their grid.
       if (layout && layout.storeys > 0 && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
         const upperM = layout.storeyM * layout.storeys;
-        const band = headBandM(roofEavesM, CROWN_STYLES.has(b.style), b.openings?.upper?.head ?? 0.842, upperM, layout.storeys);
-        if (band && (upperM - band) / layout.storeys >= EAVES_MIN_STOREY_M) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; }
+        // The band rides on the top storey's own uv (extendTopQuads, no triangle), so it stays under that cell's sills.
+        const bandSill = (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill;
+        const band = Math.min(headBandM(roofEavesM, CROWN_STYLES.has(b.style), b.openings?.upper?.head ?? 0.842, upperM, layout.storeys), bandSill === undefined ? Infinity : bandCapM(bandSill, upperM, layout.storeys));
+        if (band && (upperM - band) / layout.storeys >= EAVES_MIN_STOREY_M) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; lowered = band; }
       }
       if (layoutProbe.sink && layout) layoutProbe.sink(b.id, { storeys: layout.storeys, groundM: layout.groundM, storeyM: layout.storeyM, bays: units ? layout.bays : layout.bays * (b.openings?.upper?.axes.length ?? 1), street: run.some(({ e }) => doorAllowed.has(e)), lengthM: layout.lengthM, base, style: b.style, axes: b.openings?.upper?.axes.length ?? 1, recipe: !!b.recipe, fit: specBays ? (b.specRecipe?.bays || b.specRecipe?.storeys ? 'spec' : 'prior') : null, exposedM: facadeTop - base });
       if(layout&&b.recipe?.facadeAssembly==='stacked-open-balcony'&&base<.5){
@@ -1449,7 +1461,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // folded window (bentFrontFacets.ts windowlessFacet, pose c19-lennep-note).
         else if (!compound&&!regular&&!terrace&&layout.storeys > 0&&!units&&!edgeGrid&&!b.recipe&&!b.designSlice&&!b.plainWalls&&b.plainLayer !== undefined&&windowlessFacet(s, e.len, bw, b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))) { windowlessProbe.sink?.(b.id, e.len, doorAllowed.has(e)); quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 }); }
         else if (!compound&&!regular&&!terrace&&layout.storeys > 0) quads.push({ kind: 'upper', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: layout.storeys, layer: b.plainWalls && b.plainLayer !== undefined ? b.plainLayer : b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant), accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
-        if (parapet && b.plainLayer !== undefined) quads.push({ kind: 'parapet', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: parapet / layout.storeyM, layer: b.plainLayer, accent, z0: facadeTop, z1: top, tint, along0: 0, along1: 1 });
+        // A lowered run's band: the top pieces carry on up to the wall top in their own uv where they can (no triangle);
+        // else, and for a stated parapet, the plain band quad (eavesClearance.ts extendTopQuads).
+        const bandUv = lowered > 0 && b.plainLayer !== undefined && extendTopQuads(quads, q0, facadeTop, facadeTop + lowered, b.plainLayer, (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill ?? null);
+        const bandZ0 = bandUv ? facadeTop + lowered : facadeTop;
+        if (parapet && b.plainLayer !== undefined && top - bandZ0 > 1e-6) quads.push({ kind: 'parapet', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: (top - bandZ0) / layout.storeyM, layer: b.plainLayer, accent, z0: bandZ0, z1: top, tint, along0: 0, along1: 1 });
         if (steps && b.plainLayer !== undefined) {
           // Each front's wall stops at its own top; above a lower front, a wall set STEP_NOTCH_M back up to the run's
           // top (the taller neighbour's flank closes each side), and its crown stands on its own top.
@@ -1651,9 +1667,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (mode === 'rooms') { const kept = sign.filter(t => t.tag === 'room'); sign.length = 0; sign.push(...kept); extraTris = 0; }
     signTotal += sign.length;
     extrasTotal += extraTris;
-    // The own ground drapes the wall feet after the build: textured pieces stay above it, a flat skirt takes the stretch
-    // (wallFootSkirt.ts, feedback 787e77e4).
-    if (mode === 'walls' && !recordMode && b.lid) { const skirted = footSkirts(visibleQuads, b.lid.flatLayer); visibleQuads.length = 0; visibleQuads.push(...skirted); }
+    // The own ground drapes the wall feet after the build and their v follows (placement.ts drapeRange); a painted cell
+    // holds its bottom row below its foot (look/cityLook.ts CITY_CELL_FLOOR), but plain brick carries on down. Its v is
+    // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
+    if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }

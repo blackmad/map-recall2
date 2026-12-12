@@ -66,3 +66,44 @@ export function eavesBandM(roof: readonly Tri[], walls: readonly WallEdge[], top
   const band = top - low;
   return band < EAVES_BAND_MIN_M ? 0 : Math.min(EAVES_BAND_MAX_M, band);
 }
+
+/** Below a window's sill the painted cell is plain wall; a band shown from a cell's foot stays this far under it (v). */
+export const BAND_SILL_MARGIN_V = 0.03;
+
+/**
+ * The largest band whose strip, shown from the foot of a storey cell over `storeys` storeys of `upperM`, stays
+ * BAND_SILL_MARGIN_V under the sill: band <= m (upperM - band) / storeys, so band <= m upperM / (storeys + m).
+ */
+export function bandCapM(sill: number, upperM: number, storeys: number): number {
+  const m = Math.max(0, sill - BAND_SILL_MARGIN_V);
+  return m * upperM / (storeys + m) - 1e-6;
+}
+
+type TopQuad = { layer: number; v0?: number; v1: number; z0: number; z1: number; z1Left?: number; z1Right?: number; along0: number; along1: number };
+
+/**
+ * The band without a quad (coordinator ruling 2026-12-12: no triangles for it where the uv can carry it). The pieces
+ * of one wall edge that end at the lowered facade top `zTop` go on up to the wall top `zNew` with their own affine v:
+ * plain wall carries on, and a storey cell shows the foot of the storey above, which is plain wall while that stays
+ * under the cell's sill (`sill`, v from the cell's foot; null: not known). All or nothing: when every top piece can
+ * go up and together they span the edge, they are extended in place and true is returned; else nothing changes and
+ * the caller draws the band as its own plain quad, as before.
+ */
+export function extendTopQuads(quads: TopQuad[], from: number, zTop: number, zNew: number, plainLayer: number, sill: number | null): boolean {
+  const tops: TopQuad[] = [];
+  let span = 0;
+  for (let i = from; i < quads.length; i++) {
+    const q = quads[i];
+    if (Math.abs(q.z1 - zTop) > 1e-6) continue;
+    if (q.z1Left !== undefined || q.z1Right !== undefined || q.z1 - q.z0 < 1e-6) return false;
+    const v0 = q.v0 ?? 0, dv = (zNew - q.z1) * (q.v1 - v0) / (q.z1 - q.z0);
+    if (q.layer !== plainLayer) {
+      // A storey cell: its top must be a whole storey, and the strip shown above it must stay under the sill.
+      if (sill === null || Math.abs(q.v1 - Math.round(q.v1)) > 1e-6 || dv > sill - BAND_SILL_MARGIN_V) return false;
+    }
+    tops.push(q); span += q.along1 - q.along0;
+  }
+  if (!tops.length || span < 1 - 1e-6) return false;
+  for (const q of tops) { const v0 = q.v0 ?? 0; q.v1 += (zNew - q.z1) * (q.v1 - v0) / (q.z1 - q.z0); q.z1 = zNew; }
+  return true;
+}

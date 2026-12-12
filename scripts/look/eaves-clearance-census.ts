@@ -19,7 +19,11 @@ import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { buildFeatureChunk, asPolygons, meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
-import { layoutProbe, windowlessProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+import * as mesher from '../../src/canalRecall/threeBuildingMesh.ts';
+import type { Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+// A namespace import so the census also runs on an older mesher (the base of a before/after pair) without windowlessProbe.
+const { layoutProbe } = mesher;
+const windowlessProbe: { sink?: (id: string, lenM: number, street: boolean) => void } = (mesher as { windowlessProbe?: never }).windowlessProbe ?? {};
 import { extraUsage } from '../../src/canalRecall/facadeExtras.ts';
 
 const REPO_ROOT = new URL('../../', import.meta.url).pathname;
@@ -33,7 +37,8 @@ const short = (id: unknown) => String(id).replace(/^.*\./, '');
 
 type Face = { x0: number; y0: number; ux: number; uy: number; len: number; nx: number; ny: number };
 type WallRow = { len: number; top: number; head: number; eaves: number | null; crown: number | null; crownIds: string[] };
-type PandRow = { windowless: number[]; id: string; tile: string; style: string; heightM: number; wallHex: string; grids: string[]; storeyLines: number[] | null; walls: WallRow[]; extrasTris: number; wallsTris: number; extrasHash: number };
+type PandRow = { /** Per extras component (crown group prefixed `crown:`): an order-free hash of its triangles. */ extrasById: Record<string, number>;
+  /** The walls chunk's wall-class looks: sorted layer:r,g,b of every wall piece. */ wallLook: string; windowless: number[]; id: string; tile: string; style: string; heightM: number; wallHex: string; grids: string[]; storeyLines: number[] | null; walls: WallRow[]; extrasTris: number; wallsTris: number; extrasHash: number };
 
 /** The lowest z of parts of `ch` in front of face e (2 cm to 1 m out, spanning its length) above zMin. */
 function lowestInFront(ch: Chunk, e: Face, zMin: number, cls: ReadonlySet<string>): number | null {
@@ -71,12 +76,21 @@ function censusPand(tile: string, f: Feature, ctx: BuildingContextIndex<Feature>
   const windowless: number[] = []; windowlessProbe.sink = (_id, len) => windowless.push(+len.toFixed(2));
   // Copied: the next build may reuse the chunk's buffers.
   const w0 = buildFeatureChunk([f], 'photo', 'walls', streets, profiles, context);
-  const w = { ...w0, positions: Float32Array.from(w0.positions), indices: Uint32Array.from(w0.indices), thin: w0.thin ? Uint8Array.from(w0.thin) : undefined } as unknown as Chunk;
+  const w = { ...w0, positions: Float32Array.from(w0.positions), indices: Uint32Array.from(w0.indices), thin: w0.thin ? Uint8Array.from(w0.thin) : undefined, layers: Uint8Array.from(w0.layers), tints: Uint8Array.from(w0.tints) } as unknown as Chunk;
   layoutProbe.sink = undefined; windowlessProbe.sink = undefined;
   const faces: Array<{ e: Face; top: number; storeys: number; storeyM: number; groundM: number; base: number; used: readonly string[] }> = [];
   extraUsage.record = (c, used) => { const cc = c as unknown as { streetSide?: boolean; f: Face; top: number; base: number; layout: { storeys: number; storeyM: number; groundM: number } }; if (cc.streetSide && cc.f.len > 2 && cc.layout.storeys > 0) faces.push({ e: cc.f, top: cc.top, base: cc.base, storeys: cc.layout.storeys, storeyM: cc.layout.storeyM, groundM: cc.layout.groundM, used }); };
+  const extrasById: Record<string, number> = {};
+  extraUsage.built = (id, group, tris) => {
+    const k = group === 'crown' ? `crown:${id}` : id;
+    let h = extrasById[k] ?? 0;
+    for (const t of tris) { let th = 2166136261; for (const p of t.p) for (const c of p) { th ^= Math.round(c * 1000); th = Math.imul(th, 16777619); } for (let i = 0; i < t.hex.length; i++) { th ^= t.hex.charCodeAt(i); th = Math.imul(th, 16777619); } h = (h + (th >>> 0)) >>> 0; }
+    extrasById[k] = h;
+  };
   const x = buildFeatureChunk([f], 'photo', 'extras', streets, profiles, context);
-  extraUsage.record = null;
+  extraUsage.record = null; extraUsage.built = null;
+  const looks = new Set<string>();
+  for (let v = 0; v < w.vertexCount; v++) if ((w.thin?.[v * 2 + 1] ?? 1) === 1) looks.add(`${w.layers[v]}:${w.tints[v * 4]},${w.tints[v * 4 + 1]},${w.tints[v * 4 + 2]}`);
   const headFrac = b.openings?.upper?.head ?? 0.842;
   const walls: WallRow[] = faces.map(({ e, top, base, storeys, storeyM, groundM, used }) => {
     const gridTop = base + groundM + storeys * storeyM, head = gridTop - storeyM * (1 - headFrac);
@@ -85,7 +99,7 @@ function censusPand(tile: string, f: Feature, ctx: BuildingContextIndex<Feature>
   const street = runs.filter(r => r.street && r.storeys > 0);
   const main = street.sort((a, b2) => b2.lengthM - a.lengthM)[0];
   const storeyLines = main ? [main.base + main.groundM, ...Array.from({ length: main.storeys }, (_, k) => main.base + main.groundM + (k + 1) * main.storeyM)] : null;
-  return { windowless, id: short(f.properties.id), tile, style: b.style, heightM: b.heightM, wallHex: b.wallHex, grids: runs.map(r => `${r.storeys}x${r.bays}@${r.storeyM.toFixed(3)}/${r.groundM.toFixed(3)}`), storeyLines, walls, extrasTris: x.indices.length / 3, wallsTris: w.indices.length / 3, extrasHash: hashChunk(x) };
+  return { extrasById, wallLook: [...looks].sort().join(' '), windowless, id: short(f.properties.id), tile, style: b.style, heightM: b.heightM, wallHex: b.wallHex, grids: runs.map(r => `${r.storeys}x${r.bays}@${r.storeyM.toFixed(3)}/${r.groundM.toFixed(3)}`), storeyLines, walls, extrasTris: x.indices.length / 3, wallsTris: w.indices.length / 3, extrasHash: hashChunk(x) };
 }
 
 /** Pairs of pands sharing a party wall (an edge of one lying on an edge of the other, over 1 m). */
