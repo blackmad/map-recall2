@@ -94,7 +94,7 @@ async function atp(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenan
       const tags: Record<string, string> = Object.fromEntries(Object.entries(p).filter(([k]) => /^(shop|amenity|brand|brand:wikidata|name|cuisine)$/.test(k)));
       tags.name ??= brand;
       const m = /^(.*?)\s+(\d+\S*)$/.exec(p['addr:street_address'] ?? '');
-      if (m) { tags['addr:street'] = m[1]; tags['addr:housenumber'] = m[2]; }
+      if (m) { tags['addr:street'] = m[1].replace(/,\s*$/, ''); tags['addr:housenumber'] = m[2]; } // Douglas writes "Nieuwendijk, 186"
       const rec: Rec = { id: `atp:${sp}:${p.ref ?? `${c[0]},${c[1]}`}`, name: brand, at: [+c[0].toFixed(6), +c[1].toFixed(6)], pand, inside, tags, meta: { spider: sp, address: p['addr:street_address'] ?? p['addr:full'] ?? '', branch: p.branch ?? '' } };
       const u = m && unitIdx ? addressUnitHost(m[1], m[2], inside ? pand : null, unitIdx, tags.shop ? WINKEL_USE : undefined) : null;
       if (u) { rec.meta.pointAt = rec.at; rec.meta.unit = u.unit; rec.meta.unitM2 = u.m2; rec.meta.pointPand = pand; rec.pand = u.pand; rec.at = [+u.at[0].toFixed(6), +u.at[1].toFixed(6)]; rec.inside = true; }

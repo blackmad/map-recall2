@@ -6212,77 +6212,6 @@
    "source": "horeca"
   },
   {
-   "id": "atp:dirk_nl:https://www.dirk.nl/winkels/amsterdam/warmoesstraat#location",
-   "lon": 4.895365,
-   "lat": 52.373392,
-   "tags": {
-    "shop": "supermarket",
-    "name": "Dirk",
-    "brand": "Dirk",
-    "brand:wikidata": "Q17502722",
-    "addr:street": "Warmoesstraat",
-    "addr:housenumber": "157"
-   },
-   "source": "atp"
-  },
-  {
-   "id": "atp:douglas_nl:00230121",
-   "lon": 4.893751,
-   "lat": 52.374727,
-   "tags": {
-    "shop": "perfumery",
-    "name": "Douglas",
-    "brand": "Douglas",
-    "brand:wikidata": "Q2052213",
-    "addr:street": "Nieuwendijk,",
-    "addr:housenumber": "186"
-   },
-   "source": "atp"
-  },
-  {
-   "id": "atp:hema:2156",
-   "lon": 4.873773,
-   "lat": 52.338248,
-   "tags": {
-    "shop": "department_store",
-    "name": "HEMA",
-    "brand": "HEMA",
-    "brand:wikidata": "Q903805",
-    "addr:street": "Spoorslag",
-    "addr:housenumber": "11"
-   },
-   "source": "atp"
-  },
-  {
-   "id": "atp:zeeman:https://www.zeeman.com/nl-nl/winkels/325-amsterdam-reiger",
-   "lon": 4.976103,
-   "lat": 52.295144,
-   "tags": {
-    "shop": "clothes",
-    "name": "Zeeman",
-    "brand": "Zeeman",
-    "brand:wikidata": "Q184399",
-    "addr:street": "Reigersbos",
-    "addr:housenumber": "158"
-   },
-   "source": "atp"
-  },
-  {
-   "id": "atp:dominos_pizza_nl:30876",
-   "lon": 4.820324,
-   "lat": 52.379719,
-   "tags": {
-    "amenity": "fast_food",
-    "cuisine": "pizza",
-    "name": "Domino's",
-    "brand": "Domino's",
-    "brand:wikidata": "Q839466",
-    "addr:street": "Slotermeerlaan",
-    "addr:housenumber": "105a"
-   },
-   "source": "atp"
-  },
-  {
    "id": "fsq:0b6d8bb2ae1207ced6d4643e",
    "lon": 4.855105,
    "lat": 52.362899,
@@ -15216,6 +15145,77 @@
    ],
    "refreshed": "2025-02-06",
    "label": "Retail > Bookstore"
+  },
+  {
+   "id": "atp:dirk_nl:https://www.dirk.nl/winkels/amsterdam/warmoesstraat#location",
+   "lon": 4.895365,
+   "lat": 52.373392,
+   "tags": {
+    "shop": "supermarket",
+    "name": "Dirk",
+    "brand": "Dirk",
+    "brand:wikidata": "Q17502722",
+    "addr:street": "Warmoesstraat",
+    "addr:housenumber": "157"
+   },
+   "source": "atp"
+  },
+  {
+   "id": "atp:douglas_nl:00230121",
+   "lon": 4.893751,
+   "lat": 52.374727,
+   "tags": {
+    "shop": "perfumery",
+    "name": "Douglas",
+    "brand": "Douglas",
+    "brand:wikidata": "Q2052213",
+    "addr:street": "Nieuwendijk",
+    "addr:housenumber": "186"
+   },
+   "source": "atp"
+  },
+  {
+   "id": "atp:hema:2156",
+   "lon": 4.873773,
+   "lat": 52.338248,
+   "tags": {
+    "shop": "department_store",
+    "name": "HEMA",
+    "brand": "HEMA",
+    "brand:wikidata": "Q903805",
+    "addr:street": "Spoorslag",
+    "addr:housenumber": "11"
+   },
+   "source": "atp"
+  },
+  {
+   "id": "atp:zeeman:https://www.zeeman.com/nl-nl/winkels/325-amsterdam-reiger",
+   "lon": 4.976103,
+   "lat": 52.295144,
+   "tags": {
+    "shop": "clothes",
+    "name": "Zeeman",
+    "brand": "Zeeman",
+    "brand:wikidata": "Q184399",
+    "addr:street": "Reigersbos",
+    "addr:housenumber": "158"
+   },
+   "source": "atp"
+  },
+  {
+   "id": "atp:dominos_pizza_nl:30876",
+   "lon": 4.820324,
+   "lat": 52.379719,
+   "tags": {
+    "amenity": "fast_food",
+    "cuisine": "pizza",
+    "name": "Domino's",
+    "brand": "Domino's",
+    "brand:wikidata": "Q839466",
+    "addr:street": "Slotermeerlaan",
+    "addr:housenumber": "105a"
+   },
+   "source": "atp"
   }
  ],
  "provenance": {
