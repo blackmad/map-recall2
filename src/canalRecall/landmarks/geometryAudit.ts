@@ -313,17 +313,37 @@ function asTriSoup(s: MaterialSoup, tris: number[]): TriSoup {
 // ---------------------------------------------------------------------------------------------------------------
 // 1. Detached openings
 
-interface WallRaster { seg: WallSegment; cell: number; u0: number; v0: number; nu: number; nv: number; occ: Uint8Array; colLo: Float64Array; colHi: Float64Array; tris: Set<number> }
+interface WallRaster { seg: WallSegment; cell: number; u0: number; v0: number; nu: number; nv: number; occ: Uint8Array; colLo: Float64Array; colHi: Float64Array;
+  /** Exact top of the wall per column (m): the highest point of its faces over the column, where `colHi` is the top of the highest
+   *  occupied cell (up to a cell over it). `footClearsWall` reads it. */
+  colTop: Float64Array; tris: Set<number> }
+
+/** Highest v of triangle `p` (wall-local cell units) over the column strip a <= u <= b, or -Infinity when it does not reach it. */
+export function maxVInStrip(p: number[][], a: number, b: number): number {
+  let poly = p;
+  for (const [k, side] of [[a, 1], [b, -1]] as const) {
+    const out: number[][] = [];
+    for (let i = 0; i < poly.length; i++) {
+      const P = poly[i], Q = poly[(i + 1) % poly.length], fp = (P[0] - k) * side, fq = (Q[0] - k) * side;
+      if (fp >= 0) out.push(P);
+      if ((fp >= 0) !== (fq >= 0)) { const t = fp / (fp - fq); out.push([P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]); }
+    }
+    poly = out;
+    if (!poly.length) return -Infinity;
+  }
+  return Math.max(...poly.map(q => q[1]));
+}
 
 function rasterWall(s: MaterialSoup, seg: WallSegment, hostTris: number[], cell = 0.1, thinStrips = true): WallRaster {
   const u0 = seg.uMin - cell, v0 = seg.vMin - cell, nu = Math.ceil((seg.uMax - seg.uMin) / cell) + 3, nv = Math.ceil((seg.vMax - seg.vMin) / cell) + 3;
-  const occ = new Uint8Array(nu * nv);
+  const occ = new Uint8Array(nu * nv), colTop = new Float64Array(nu).fill(-Infinity);
   for (const ti of seg.tris) {
     const t = hostTris[ti];
     const p = triVerts(s, t).map(v => [(v[0] * seg.t[0] + v[2] * seg.t[1] - u0) / cell, (v[1] - v0) / cell]);
     const area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[2][0] - p[0][0]) * (p[1][1] - p[0][1]);
     if (Math.abs(area) < 1e-9) continue;
     const x0 = Math.max(0, Math.floor(Math.min(p[0][0], p[1][0], p[2][0]))), x1 = Math.min(nu - 1, Math.ceil(Math.max(p[0][0], p[1][0], p[2][0])));
+    for (let x = x0; x <= x1; x++) { const top = maxVInStrip(p, x, x + 1); if (top > -Infinity) colTop[x] = Math.max(colTop[x], v0 + top * cell); }
     const y0 = Math.max(0, Math.floor(Math.min(p[0][1], p[1][1], p[2][1]))), y1 = Math.min(nv - 1, Math.ceil(Math.max(p[0][1], p[1][1], p[2][1])));
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const sx = x + 0.5, sy = y + 0.5;
@@ -343,7 +363,7 @@ function rasterWall(s: MaterialSoup, seg: WallSegment, hostTris: number[], cell 
   }
   const colLo = new Float64Array(nu).fill(Infinity), colHi = new Float64Array(nu).fill(-Infinity);
   for (let x = 0; x < nu; x++) for (let y = 0; y < nv; y++) if (occ[y * nu + x]) { colLo[x] = Math.min(colLo[x], v0 + y * cell); colHi[x] = Math.max(colHi[x], v0 + (y + 1) * cell); }
-  return {seg, cell, u0, v0, nu, nv, occ, colLo, colHi, tris: new Set(seg.tris.map(i => hostTris[i]))};
+  return {seg, cell, u0, v0, nu, nv, occ, colLo, colHi, colTop, tris: new Set(seg.tris.map(i => hostTris[i]))};
 }
 
 /** Is (u, v) inside the wall's silhouette (holes ignored), within `tol` metres? */
@@ -869,12 +889,15 @@ export interface WithinWallsReport {
 export const FOOT_CLEARS_M = 0.06;
 /**
  * Does a part spanning wall-local u `u0..u1` with its foot at `footY` stand wholly above the wall `r` at those columns?
- * The local top is the highest wall cell over the part's columns; columns with no wall do not count, and a part over no
- * wall column at all is left to the other rules (false).
+ * The local top is the highest point of the wall's faces over the part's columns (`colTop` when given, else the top of the
+ * highest occupied cell, `colHi`); columns with no wall do not count, and a part over no wall column at all is left to the
+ * other rules (false). The cell top stands up to a 10 cm cell over the wall: a dormer 8 cm over a 15.93 m attic top read
+ * against a 16.0 m cell top and stayed judged by the front below it (bilder-153622-156732, 2.5 m2 "outside").
  */
-export function footClearsWall(r: {u0: number; cell: number; nu: number; colHi: ArrayLike<number>}, u0: number, u1: number, footY: number): boolean {
+export function footClearsWall(r: {u0: number; cell: number; nu: number; colHi: ArrayLike<number>; colTop?: ArrayLike<number>}, u0: number, u1: number, footY: number): boolean {
   let top = -Infinity;
-  for (let x = Math.max(0, Math.floor((u0 - r.u0) / r.cell)); x <= Math.min(r.nu - 1, Math.floor((u1 - r.u0) / r.cell)); x++) if (Number.isFinite(r.colHi[x])) top = Math.max(top, r.colHi[x]);
+  const tops = r.colTop ?? r.colHi;
+  for (let x = Math.max(0, Math.floor((u0 - r.u0) / r.cell)); x <= Math.min(r.nu - 1, Math.floor((u1 - r.u0) / r.cell)); x++) if (Number.isFinite(r.colHi[x]) && Number.isFinite(tops[x])) top = Math.max(top, tops[x]);
   return Number.isFinite(top) && footY > top + FOOT_CLEARS_M;
 }
 
@@ -938,6 +961,15 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
   // host's silhouette where they are flush with it (`measure`).
   const segments = clusterWalls(hostSoup, {outwardOnly: false, minArea: 1.5, splitGap: 0.6}), isHostSize = (w: WallSegment) => w.vMax - w.vMin >= 1 && w.uMax - w.uMin >= 1;
   const walls = segments.filter(isHostSize), slivers = segments.filter(w => !isHostSize(w));
+  type PlaneSet = {walls: WallSegment[]; slivers: WallSegment[]};
+  // The same planes clustered by distance from each cluster's own plane (`centroidPlane`), read only for a part that fails
+  // (below): the default clustering joins faces a degree or two apart by their own plane offsets, which far from the origin puts
+  // a front in a plane a metre behind it (evertsen-91-135 Jan Evertsenstraat 97: its glass-block band read 8.8 m2 "outside").
+  let centroidPlanes: PlaneSet | undefined;
+  const centroidSet = (): PlaneSet => centroidPlanes ??= (() => {
+    const segs = clusterWalls(hostSoup, {outwardOnly: false, minArea: 1.5, splitGap: 0.6, centroidPlane: true});
+    return {walls: segs.filter(isHostSize), slivers: segs.filter(w => !isHostSize(w))};
+  })();
   const rasters = new Map<WallSegment, WallRaster>();
   const raster = (w: WallSegment) => { let r = rasters.get(w); if (!r) { r = rasterWall(s, w, host); rasters.set(w, r); } return r; };
 
@@ -964,7 +996,7 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     const glazed = isGlazed(tris);
     if (glazed && skin / 2 >= th.glazedSkinArea) continue;
     /** The host wall read on a facing `axis` (its `axisStrength`): null when no wall in reach hosts the part. */
-    const readHost = (axis: [number, number], axisStrength: number) => {
+    const readHost = (axis: [number, number], axisStrength: number, planes: PlaneSet = {walls, slivers}) => {
     // Candidate host walls: within 0.8 m either way, laterally/vertically overlapping, facing along the part's axis, and at least
     // three times the part's own face (a window's stone ring, a surround or a sill is host material too, but it is not the wall:
     // judged against its own ring every lancet fits).
@@ -975,7 +1007,7 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     // roof light). Only such a part, or one turned off the wall (below), may skip a wall it stands wholly beside; any other
     // part is judged against the wall beside it and fails as outside, as before round 17 (a window past a wall's end, wou-12-22; a ground-floor glass box beside its
     // front, apollolaan-4; round 18 audit of the round 17 rule over every landmark and kit GLB).
-    const backed = (beside: WallSegment) => [...walls, ...slivers].some(w => {
+    const backed = (beside: WallSegment) => [...planes.walls, ...planes.slivers].some(w => {
       if (w === beside || w.n[0] * beside.n[0] + w.n[1] * beside.n[1] < 0.94) return false;
       const sds = corners.map(([x, z]) => w.n[0] * x + w.n[1] * z - w.d);
       if (Math.max(...sds) < -0.8 || Math.min(...sds) > 0.8) return false;
@@ -985,7 +1017,7 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     // Turned: a part facing more than ~10 degrees off the wall beside it stands on another face (a canted bay's side light
     // beside a corner chamfer, obrecht-75-81: 18 degrees off); a pane parallel to the wall beside it is that wall's.
     const turned = (w: WallSegment) => axisStrength > 0.3 && Math.abs(w.n[0] * axis[0] + w.n[1] * axis[1]) < 0.985;
-    for (const w of [...walls, ...slivers]) {
+    for (const w of [...planes.walls, ...planes.slivers]) {
       if (axisStrength > 0.3 && Math.abs(w.n[0] * axis[0] + w.n[1] * axis[1]) < 0.94) continue;
       const sds = corners.map(([x, z]) => w.n[0] * x + w.n[1] * z - w.d), lo = Math.min(...sds), hi = Math.max(...sds);
       if (hi < -0.8 || lo > 0.8) continue;
@@ -1078,6 +1110,23 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
       const again = pane ? readHost(pane.f.axis, pane.f.strength) : undefined;
       if (pane && (!again || again.fit.outsideM2 < host.fit.outsideM2)) host = again ?? null;
     }
+    /** Guard rail on the wall's top edge: low (<= 1.8 m), its foot within 15 cm below to 10 cm above `w`'s top along its whole length. */
+    const restsOnTop = (w: WallSegment): boolean => {
+      if (bb.max[1] - bb.min[1] > 1.8) return false;
+      const r = raster(w);
+      let u0 = Infinity, u1 = -Infinity;
+      for (const t of tris) for (const v of triVerts(s, t)) { const u = v[0] * w.t[0] + v[2] * w.t[1]; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+      const x0 = Math.floor((u0 - r.u0) / r.cell), x1 = Math.floor((u1 - r.u0) / r.cell);
+      let resting = x0 >= 0 && x1 < r.nu;
+      for (let x = Math.max(0, x0); resting && x <= Math.min(r.nu - 1, x1); x++) resting = Number.isFinite(r.colHi[x]) && bb.min[1] >= r.colHi[x] - 0.15 && bb.min[1] <= r.colHi[x] + 0.1;
+      return resting;
+    };
+    // Still failing: read again against the planes clustered by distance (`centroidSet`), kept only when better and when the
+    // first reading is not a guard rail on its wall's top (exempt there), so no part that passes today changes.
+    if (host && host.fit.outsideM2 > opt.failM2 && !restsOnTop(host.best)) {
+      const again = readHost(axis, axisStrength, centroidSet());
+      if (again && again.fit.outsideM2 < host.fit.outsideM2) host = again;
+    }
     if (!host) { hostless++; continue; }
     judged++;
     const {best, fit} = host;
@@ -1118,15 +1167,7 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     // Inside the wall's outline but emerging through a roof plane drawn across it: the share above the roof.
     if (pierced.length) fit.samples.forEach((q, i) => { if (throughRoof(q)) { roofM2 += fit!.weights[i]; outsideM2 += fit!.weights[i]; } });
     // Guard rail on the wall's top edge: low (<= 1.8 m), its foot within 15 cm below to 10 cm above the top along its whole length.
-    if (outsideM2 > 0 && bb.max[1] - bb.min[1] <= 1.8) {
-      const r = raster(best);
-      let u0 = Infinity, u1 = -Infinity;
-      for (const t of tris) for (const v of triVerts(s, t)) { const u = v[0] * best.t[0] + v[2] * best.t[1]; u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
-      const x0 = Math.floor((u0 - r.u0) / r.cell), x1 = Math.floor((u1 - r.u0) / r.cell);
-      let resting = x0 >= 0 && x1 < r.nu;
-      for (let x = Math.max(0, x0); resting && x <= Math.min(r.nu - 1, x1); x++) resting = Number.isFinite(r.colHi[x]) && bb.min[1] >= r.colHi[x] - 0.15 && bb.min[1] <= r.colHi[x] + 0.1;
-      if (resting) continue;
-    }
+    if (outsideM2 > 0 && restsOnTop(best)) continue;
     const piercesRoof = pierced.length > 0;
     total += outsideM2;
     if (outsideM2 > 1e-6 || piercesRoof) {
