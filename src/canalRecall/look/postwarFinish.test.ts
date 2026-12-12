@@ -46,13 +46,16 @@ test('no measured pool, or a brick-majority pool: every twin style draws brick; 
   assert.ok(moved > 50);
 });
 
-test('a painted-majority pool draws every twin style smooth, in its painted walls', () => {
+test('a pool draws smooth only when the reviewed table says so (FA03); a painted share alone is brick', () => {
   const paintPool = { n: 12, walls: [['#e6e2d8', 3], ['#8c4a38', 1]] as [string, number][] } as never;
+  let moved = 0;
   for (const [i, id] of ids.entries()) {
-    const f = facts(id, i, 1988), off = modernVocabulary(f, paintPool, null, null, false)!, on = modernVocabulary(f, paintPool, null, null, true)!;
-    if (SMOOTH.has(off.style)) assert.deepEqual(on, off);
-    if (BRICKS.has(off.style)) { assert.equal(on.style, off.style === 'brick' ? 'smooth' : 'smoothDark'); assert.equal(on.wall, '#e6e2d8'); }
+    const f = facts(id, i, 1988), off = modernVocabulary(f, paintPool, null, null, false)!;
+    const listed = modernVocabulary(f, paintPool, null, null, true, 'FA03')!, unlisted = modernVocabulary(f, paintPool, null, null, true, 'FB05')!;
+    if (SMOOTH.has(off.style)) { assert.deepEqual(listed, off); assert.equal(unlisted.style, off.style === 'smooth' ? 'brick' : 'brickDark'); }
+    if (BRICKS.has(off.style)) { moved++; assert.equal(listed.style, off.style === 'brick' ? 'smooth' : 'smoothDark'); assert.equal(listed.wall, '#e6e2d8'); assert.deepEqual(unlisted, off); }
   }
+  assert.ok(moved > 10);
 });
 
 test('the run decides: every member of a measured run draws its finish and wall', () => {
@@ -63,7 +66,8 @@ test('the run decides: every member of a measured run draws its finish and wall'
     const f = facts(id, i, 1988), off = modernVocabulary(f, undefined, null, seed, false)!, on = modernVocabulary(f, undefined, null, seed, true)!;
     if (!SMOOTH.has(off.style) && !BRICKS.has(off.style)) continue;
     assert.equal(SMOOTH.has(on.style), painted);
-    assert.equal(on.wall, postwarRunWall(seed)!.hex);
+    // Moved: the run's wall; already on the run's finish: today's draw, colour and all.
+    if (SMOOTH.has(off.style) !== painted) assert.equal(on.wall, postwarRunWall(seed)!.hex); else assert.deepEqual(on, off);
   }
 });
 
@@ -79,10 +83,10 @@ test('contemporary: off is today; on, an unmeasured draw takes the pool majority
   assert.ok(changed > 10, `${changed}`);
 });
 
-test('a painted majority on fewer than ten measured fronts is noise: brick', () => {
-  const thin = { n: 4, walls: [['#e6e2d8', 3], ['#8c4a38', 1]] as [string, number][] } as never;
-  for (const [i, id] of ids.entries()) {
-    const f = facts(id, i, 1988), on = modernVocabulary(f, thin, null, null, true)!;
-    if (SMOOTH.has(on.style)) assert.fail(`${id} drew ${on.style} from a thin pool`);
-  }
+test('strength: ?wallSurface=2 and =4 scale the mottle; 1 and other on values are as built', async () => {
+  const { surfaceMarks, wallSurfaceStrength } = await import('./wallSurface.ts');
+  assert.equal(wallSurfaceStrength('?wallSurface=1'), 1); assert.equal(wallSurfaceStrength('?wallSurface=true'), 1);
+  assert.equal(wallSurfaceStrength('?wallSurface=4'), 4); assert.equal(wallSurfaceStrength('?wallSurface=99'), 8);
+  const a = surfaceMarks('render', 'upper', 520, 310), b = surfaceMarks('render', 'upper', 520, 310, 4);
+  assert.ok(b.length >= a.length);
 });

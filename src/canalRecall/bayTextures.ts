@@ -12,7 +12,7 @@ import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
-import { paintSurfaceMarks, surfaceMarks, wallSurfaceOn, type CellPart } from './look/wallSurface.js';
+import { paintSurfaceMarks, surfaceMarks, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -78,8 +78,8 @@ export interface BayVariant {
 /** The cell's wall is the smooth (painted, render) wall, not brick (wall() below). */
 export const isSmoothCell = (v: Pick<BayVariant, 'archetype' | 'wallMaterial'>): boolean => v.wallMaterial === 'smooth' || (v.archetype === 'modern' && v.wallMaterial !== 'brick');
 /** Lane E (`?wallSurface=1`, look/wallSurface.ts): a smooth cell paints a plaster or render surface. Read once, as the cells are. */
-const WALL_SURFACE = wallSurfaceOn();
-export const variantKey = (v: BayVariant, look: Look) => variantKeyBase(v, look) + (WALL_SURFACE && isSmoothCell(v) ? '|ws1' : '');
+const WALL_SURFACE = wallSurfaceOn(), WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
+export const variantKey = (v: BayVariant, look: Look) => variantKeyBase(v, look) + (WALL_SURFACE && isSmoothCell(v) ? `|ws${WALL_SURFACE_K}` : '');
 const variantKeyBase = (v: BayVariant, look: Look) =>
   `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}${v.pair ? `|p:${v.pair}` : ''}${v.groundWide ? '|gw' : ''}`;
 
@@ -151,7 +151,7 @@ function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archet
     // white base the tint colours; no lines or joints. Off: the flat cell below, byte-identical.
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
     const part: CellPart = kind === 'plain' ? 'plain' : kind === 'upper' || kind === 'upperTall' || kind === 'attic' ? 'upper' : 'ground';
-    paintSurfaceMarks(ctx, surfaceMarks(archetype === 'modern' ? 'render' : 'stucco', part, w, h));
+    paintSurfaceMarks(ctx, surfaceMarks(archetype === 'modern' ? 'render' : 'stucco', part, w, h, WALL_SURFACE_K));
     return;
   }
   if (smooth || !isDrawable(brick)) {

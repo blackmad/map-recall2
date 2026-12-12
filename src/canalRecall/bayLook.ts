@@ -394,7 +394,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     : year === null && buurt?.dominantEra && heightM < 28 ? buurt.dominantEra : archetypeFor(id, year, heightM);
   // The contemporary family (`?newbuildFamily=1`): measured new-build walls and window shapes, every textured look.
   const contemporary: ContemporaryLook | null = modern && !recipe && archetype === 'modern' ? contemporaryLookFor({ id, year, heightM, use: modernUseFor({ id, year, heightM, ...modern }), at: modern.at, run: run?.seed ?? null }) : null;
-  const vocab: ModernVocabulary | null = !contemporary && modern && !recipe && look === 'photo' && archetype === 'modern' ? modernVocabulary({ id, year, heightM, ...modern }, buurt?.eras.modern, modernPandWall(id), run?.seed ?? null) : null;
+  const vocab: ModernVocabulary | null = !contemporary && modern && !recipe && look === 'photo' && archetype === 'modern' ? modernVocabulary({ id, year, heightM, ...modern }, buurt?.eras.modern, modernPandWall(id), run?.seed ?? null, undefined, buurt?.code ?? null) : null;
   // The post-1965 housing kit (`?postwarKit=1`, postwarKit/kit.ts): a dated 1965+ housing block this lane read takes its
   // read (wall, preset, features); one with a brick-only panorama measurement takes that wall colour only, in today's preset
   // (its brick or smooth twin when the material changes). No evidence, or off: null, nothing changes.

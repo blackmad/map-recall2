@@ -126,7 +126,7 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
   // 3); tall and band fronts keep today's draw.
   if (finishRule && !own && drawnStyle !== 'tall' && drawnStyle !== 'band') {
     const runWall = f.run ? postwarRunWall(f.run) : null;
-    if (runWall) code = `${runWall.painted ? 'p' : 'b'}${runWall.hex.slice(1)}`;
+    if (runWall) { if (runWall.painted !== (code[0] === 'p')) code = `${runWall.painted ? 'p' : 'b'}${runWall.hex.slice(1)}`; }
     else {
       const painted = pool.filter(c => c[0] === 'p').length / pool.length > 0.5, same = pool.filter(c => (c[0] === 'p') === painted);
       if ((code[0] === 'p') !== painted && same.length) code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];

@@ -100,6 +100,8 @@ export const DEPTH_POSE_DEFS = [
   // measured render front that keeps its finish (pand 0363100012148253, 1951).
   { name: 'wall-vantijen-pool-082691', at: [4.79609, 52.37924] as LngLat, headingDeg: 187 },
   { name: 'wall-own-render-148253', at: [4.840729, 52.38331] as LngLat, headingDeg: 176 },
+  // Lane E: a front that stays smooth with the finish rule (own measured, pand 0363100012131851, 1993), 9 m away: the mottle.
+  { name: 'wall-mottle-131851', at: [4.906588, 52.402341] as LngLat, headingDeg: 312 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

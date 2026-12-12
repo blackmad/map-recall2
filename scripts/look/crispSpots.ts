@@ -65,4 +65,5 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'wall-reade-4c7e50dc', center: [4.86684250887007, 52.36033032658599], zoom: 20.639100849381858, bearing: 160, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-vantijen-pool-082691', center: [4.796053101852212, 52.37905655822883], zoom: 20.63848891161059, bearing: 187, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-own-render-148253', center: [4.840750121980909, 52.38312563082388], zoom: 20.638355926340324, bearing: 176, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-mottle-131851', center: [4.906362881673004, 52.4024646683084], zoom: 20.637733838317175, bearing: 312, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

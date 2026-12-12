@@ -20,7 +20,7 @@
 import { isPaintedHex, pickWeighted, unitDraw, type EraProfile } from './buurtProfiles/profiles.js';
 import { rgbToLab } from './look/brickTone.js';
 import type { OwnWall } from './buurtProfiles/modernPandWalls.js';
-import { MIN_POOL_FRONTS, postwarFinishOn, postwarRunWall } from './look/postwarFinish.js';
+import { postwarFinishOn, postwarRunWall, smoothPool } from './look/postwarFinish.js';
 
 /** CIE L* of a hex: a very light measured swatch (cream render, white panels) is paint whatever its tint. */
 const labOf = (hex: string) => rgbToLab([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
@@ -124,30 +124,29 @@ export type ModernVocabulary = { era: ModernEra; use: ModernUse; style: ModernSt
  * drew Haarlemmer Houttuinen's white render and Van Reigersbergenstraat's buff as dark brick). Ribbon and curtain
  * offices keep their concrete and pale spandrels. Without walls the city distribution stands.
  */
-export function modernVocabulary(f: ModernFacts, measured?: EraProfile | null, own?: OwnWall | null, run?: string | null, finishRule = postwarFinishOn()): ModernVocabulary | null {
+export function modernVocabulary(f: ModernFacts, measured?: EraProfile | null, own?: OwnWall | null, run?: string | null, finishRule = postwarFinishOn(), pool?: string | null): ModernVocabulary | null {
   const today = vocabularyToday(f, measured, own);
-  return finishRule && today && !own ? postwarFinish(f, today, measured, run ? postwarRunWall(run) : null) : today;
+  return finishRule && today && !own ? postwarFinish(f, today, measured, run ? postwarRunWall(run) : null, smoothPool(pool)) : today;
 }
 /**
  * Lane E (`?wallSurface=1`, look/postwarFinish.ts): never a dice roll between finishes. An unmeasured post-war front's
  * finish (smooth render/concrete, or brick) is, in order: its run's measurement (one measured member decides the run,
- * look/postwar-run-finish.json); else the majority finish of the buurt's measured modern walls (on at least
- * MIN_POOL_FRONTS fronts); else brick. A draw already on that finish is unchanged; one off it takes its twin preset (smooth <-> brick, smoothDark <->
+ * look/postwar-run-finish.json); else smooth where photographs found the buurt pool mostly smooth
+ * (look/postwar-smooth-pools.json); else brick. A draw already on that finish is unchanged; one off it takes its twin preset (smooth <-> brick, smoothDark <->
  * brickDark: the same openings) and a wall of that finish (the run's, else the pool's walls of that finish, else the era's
  * families). Banded offices (ribbon, curtain) and galleries keep their draw.
  */
 const TWIN: Partial<Record<ModernStyle, ModernStyle>> = { smooth: 'brick', smoothDark: 'brickDark', brick: 'smooth', brickDark: 'smoothDark' };
 const paintedWall = (hex: string) => isPaintedHex(hex) || lightnessOf(hex) >= 78;
-function postwarFinish(f: ModernFacts, today: ModernVocabulary, measured: EraProfile | null | undefined, runWall: OwnWall | null): ModernVocabulary {
+function postwarFinish(f: ModernFacts, today: ModernVocabulary, measured: EraProfile | null | undefined, runWall: OwnWall | null, poolSmooth: boolean): ModernVocabulary {
   if (!TWIN[today.style]) return today;
   const walls = measured?.walls?.length ? measured.walls : null;
-  const total = walls ? walls.reduce((s, [, w]) => s + w, 0) : 0;
-  const majority = walls && total > 0 && (measured?.n ?? total) >= MIN_POOL_FRONTS;
-  const painted = runWall ? runWall.painted : majority ? walls!.reduce((s, [h, w]) => s + (paintedWall(h) ? w : 0), 0) / total > 0.5 : false;
+  const painted = runWall ? runWall.painted : poolSmooth;
   const todayPainted = !BRICK.has(today.style), style = todayPainted === painted ? today.style : TWIN[today.style]!;
   const moved = style !== today.style ? { finishFrom: today.styleIndex } : {};
-  if (runWall) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: runWall.hex, ...moved };
+  // A draw already on the decided finish keeps its colour too (the run's colour is the run-colour lane's, not this rule's).
   if (todayPainted === painted) return today;
+  if (runWall) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: runWall.hex, ...moved };
   const same = walls?.filter(([h]) => paintedWall(h) === painted);
   if (same?.length) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: pickWeighted(same, unitDraw(f.id, 'modern-measured-wall')), ...moved };
   const family = pick(f.id, 'modern-wall', WALLS[today.era][painted ? 'smooth' : 'brick']) as keyof typeof MODERN_WALLS, swatches = MODERN_WALLS[family];

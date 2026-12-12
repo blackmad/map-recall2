@@ -46,6 +46,17 @@ export type CellPart = 'upper' | 'ground' | 'plain';
 export type SurfaceMark = { x: number; y: number; w: number; h: number; rgba: string };
 
 /** Mottling cell size (px) and amplitude (alpha of black or white at the noise's extremes), per finish. */
+/**
+ * Mottle strength (a review aid): `?wallSurface=2` or `=4` multiplies the alpha (MOTTLE_ALPHA) by that factor, capped at 8;
+ * `1` (or any other on value) is the strength as built. Read once, as the cells are.
+ */
+export function wallSurfaceStrength(search?: string): number {
+  try {
+    const q = search ?? (globalThis as FlagGlobals).location?.search;
+    const v = q ? Number(new URLSearchParams(q).get('wallSurface')) : NaN;
+    return Number.isFinite(v) && v >= 1 ? Math.min(8, v) : 1;
+  } catch { return 1; }
+}
 export const MOTTLE_PX = 10;
 export const MOTTLE_ALPHA: Record<WallSurfaceKind, number> = { stucco: 0.06, render: 0.035 };
 
@@ -63,9 +74,9 @@ export function cellNoise(x: number, y: number, w: number, h: number, salt = 0):
 const rgba = (dark: boolean, a: number) => `rgba(${dark ? '0,0,0' : '255,255,255'},${+a.toFixed(3)})`;
 
 /** The marks a smooth cell of `part` paints over its white base for finish `kind`, in paint order. */
-export function surfaceMarks(kind: WallSurfaceKind, part: CellPart, w: number, h: number): SurfaceMark[] {
+export function surfaceMarks(kind: WallSurfaceKind, part: CellPart, w: number, h: number, strength = 1): SurfaceMark[] {
   const out: SurfaceMark[] = [];
-  const amp = MOTTLE_ALPHA[kind];
+  const amp = MOTTLE_ALPHA[kind] * strength;
   for (let y = 0; y < h; y += MOTTLE_PX) for (let x = 0; x < w; x += MOTTLE_PX) {
     const n = cellNoise(x + MOTTLE_PX / 2, y + MOTTLE_PX / 2, w, h, part === 'upper' ? 0 : part === 'ground' ? 1 : 2);
     const a = Math.abs(n) * amp;
