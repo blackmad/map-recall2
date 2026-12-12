@@ -133,4 +133,6 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'fronts-evertsen-61-shoppiers', center: [4.855134347195639, 52.37063447818103], zoom: 20.63876419763895, bearing: 165, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-upper-hooft-254583', center: [4.880894513897, 52.360201891929066], zoom: 20.639110187241062, bearing: 265, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-upper-marnix-174914', center: [4.87706752166565, 52.375567631640095], zoom: 20.638613579808787, bearing: 39, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-wall-zaanhof-109397', center: [4.872082212310217, 52.39226942373417], zoom: 20.63806904293795, bearing: 349, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'return-wall-evertsen-126620', center: [4.855709663755393, 52.37074277445694], zoom: 20.638766386002136, bearing: 91, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

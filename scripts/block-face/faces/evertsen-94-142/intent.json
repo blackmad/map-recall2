@@ -23,7 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012070081",
-   "returns": {"upper": [{"street":"(cycleway)","read":"windows","perStorey":4,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00717","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"four windows per storey"}}]},
+   "returns": {"wall": [{"street":"(cycleway)","finish":"brick","colour":"#9e6d58","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00717","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 54)","read":"red brick, sunlit; eye-level wall (1-8 m) median #9e6d58 over 35632 px","patch":[[0,10.43,1,8]]}}], "upper": [{"street":"(cycleway)","read":"windows","perStorey":4,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00717","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"four windows per storey"}}]},
    "slug": "evertsen-070081",
    "address": "Jan Evertsenstraat 142",
    "design": {
@@ -1377,7 +1377,7 @@
   },
   {
    "pandId": "0363100012107849",
-   "returns": {"upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00529","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
+   "returns": {"wall": [{"street":"Vespuccistraat","finish":"brick","colour":"#5f4f44","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00529","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #5f4f44 over 36714 px","patch":[[0,13.96,1,8]]}}], "upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00529","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "evertsen-107849",
    "address": "Jan Evertsenstraat 94",
    "type": {

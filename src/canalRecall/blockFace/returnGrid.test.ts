@@ -11,7 +11,7 @@ import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {returnsProblems, validateBlockFace} from './intent.ts';
 import {fileTypeLoader} from './typeLibrary.ts';
 import {compileBlockFace} from './compile.ts';
-import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, splitTriangle, statedGroundBays} from './returnGrid.ts';
+import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, returnWallColourOn, splitTriangle, statedGroundBays} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
 import {rearEdges} from './rear.ts';
 import {geometryAudit, regressions} from '../landmarks/geometryAudit.ts';
@@ -344,4 +344,54 @@ test('returns.upper (round 53): validation; the grid paints only a return read w
   const counted = {...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {upper: [upperRead('windows', {perStorey: 3})]}} : {...h, returns: undefined}))} as typeof loaded.face;
   const c = edge(await compile(counted, true));
   assert.equal(c.bays, 3); assert.equal(c.upper?.perStorey, 3); assert.ok(c.windows > 0);
+});
+
+const wallRead = (over: Record<string, unknown> = {}) => ({street: 'Nieuwe Tuinstraat', finish: 'brick', colour: '#816950', whitePoint: '#b8a883', evidence: {source: 'panorama', pano: 'TMX-wall', capturedAt: '2024-12-17', readBy: 'test', read: 'brown brick', patch: [[0, 1, 4.4, 5.4]]}, ...over});
+
+test('returns.wall (round 54): validation; a stated colour paints the return wall measured, a render as stucco; unstated or RETURN_WALL_COLOUR=0 = as before', async () => {
+  assert.deepEqual(returnsProblems({wall: [wallRead() as any]}, 'h'), []);
+  assert.deepEqual(returnsProblems({wall: [wallRead({finish: 'render', colour: '#ffffff', whitePoint: undefined}) as any]}, 'h'), []);
+  assert.match(returnsProblems({wall: [wallRead({finish: 'stone'}) as any]}, 'h').join(), /finish/);
+  assert.match(returnsProblems({wall: [wallRead({colour: 'red'}) as any]}, 'h').join(), /colour/);
+  assert.match(returnsProblems({wall: [wallRead({whitePoint: 'white'}) as any]}, 'h').join(), /whitePoint/);
+  assert.match(returnsProblems({wall: [wallRead({evidence: {source: 'panorama', pano: 'x'}}) as any]}, 'h').join(), /evidence/);
+  assert.match(returnsProblems({wall: [wallRead({evidence: {...wallRead().evidence, patch: [[0, 1, 2]]}}) as any]}, 'h').join(), /patch/);
+  assert.match(returnsProblems({blank: 'x', wall: [wallRead() as any]}, 'h').join(), /blank return/);
+  const gw = globalThis as {__canalRecallReturnWallColour?: boolean};
+  assert.equal(returnWallColourOn(), process.env.RETURN_WALL_COLOUR !== '0');
+  const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
+  const i = loaded.face.houses.findIndex(h => h.pandId.endsWith('169033'));
+  // The shipped read (b_20241217_0841_Track14_Sphere_00045): brown brick at eye level (1-8 m), #755d44; no measured
+  // front in the photo to anchor it (round 54b), so it is read but not drawn (round 54c): the look's fallback gain for a
+  // measured wall with no white point would draw it ~1.17x over the photo.
+  assert.deepEqual(loaded.face.houses[i].returns?.wall?.map(w => [w.street, w.finish, w.colour, w.whitePoint, w.notDrawn]), [['Nieuwe Tuinstraat', 'brick', '#755d44', undefined, 'unanchored brick (fallback gain ~1.17x)']]);
+  assert.match(returnsProblems({wall: [wallRead({notDrawn: ' '}) as any]}, 'h').join(), /notDrawn/);
+  const withWall = (w: unknown) => ({...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {...h.returns, wall: w ? [w] : undefined}} : h))}) as typeof loaded.face;
+  const compile = async (face: typeof loaded.face, colour: boolean) => {
+    gw.__canalRecallReturnWallColour = colour;
+    try { return await withFlag(true, () => compileBlockFace(face, facts, 'face-marnix-c', {strip})); } finally { delete gw.__canalRecallReturnWallColour; }
+  };
+  const edge = (r: Awaited<ReturnType<typeof compile>>) => r.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.street === 'Nieuwe Tuinstraat' && x.lengthM > 5)!;
+  const on = await compile(withWall(wallRead()), true);
+  assert.deepEqual(edge(on).wall, {finish: 'brick', colour: '#816950', pano: 'TMX-wall'});
+  const shipped = await compile(loaded.face, true);
+  assert.deepEqual(edge(shipped).wall, {finish: 'brick', colour: '#755d44', pano: 'b_20241217_0841_Track14_Sphere_00045', notDrawn: 'unanchored brick (fallback gain ~1.17x)'}, 'the held read is on the edge report');
+  const mats = await materials(on.chunk.glb);
+  // The wall joins the face's wall bucket (soup.ts groups by material): find it by its stated tint.
+  const wall = mats.filter(m => m.extras.tint === '#816950');
+  assert.ok(wall.length > 0, 'the return wall at the stated colour');
+  assert.ok(wall.every(m => m.extras.tintSource === 'measured' && m.extras.tintWhitePoint === '#b8a883'), 'measured, with its white point');
+  assert.ok(wall.every(m => m.extras.materialSlot === 'brick'), 'brick keeps the brick cell');
+  // A render: the stucco slot at the stated colour.
+  const rendered = await materials((await compile(withWall(wallRead({finish: 'render', colour: '#f4f1ea', whitePoint: undefined})), true)).chunk.glb);
+  const rw = rendered.filter(m => m.extras.tint === '#f4f1ea');
+  assert.ok(rw.length > 0 && rw.every(m => m.extras.materialSlot === 'stucco'), 'a render is stucco');
+  // Off, and unstated: byte-identical to a face with no wall statement.
+  const bare = (await compile(withWall(null), true)).chunk.glb;
+  assert.equal(edge(await compile(withWall(null), true)).wall, undefined);
+  assert.ok(Buffer.from((await compile(loaded.face, false)).chunk.glb).equals(Buffer.from(bare)), 'RETURN_WALL_COLOUR=0: byte-identical');
+  // An unanchored brick held back (`notDrawn`): the row colour, byte-identical to no statement.
+  assert.ok(Buffer.from(shipped.chunk.glb).equals(Buffer.from(bare)), 'the held Marnix read leaves the row colour byte-identical');
+  assert.ok(Buffer.from((await compile(withWall(wallRead({notDrawn: 'unanchored brick (fallback gain ~1.17x)'})), true)).chunk.glb).equals(Buffer.from(bare)), 'a held read with a white point: byte-identical too');
+  assert.ok(!(await materials(bare)).some(m => m.extras.tint === '#816950'));
 });

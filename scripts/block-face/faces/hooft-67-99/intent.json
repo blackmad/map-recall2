@@ -119,7 +119,7 @@
  "houses": [
   {
    "pandId": "0363100012254583",
-   "returns": {"upper": [{"street":"Honthorststraat","read":"blank","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01366","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"white render with two round oculi, no windows"}}]},
+   "returns": {"wall": [{"street":"Honthorststraat","finish":"render","colour":"#ffffff","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01366","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 54)","read":"white render with two round oculi; sunlit, 97 % of the patch clipped white","patch":[[0,1,5.4,6.4],[2,3,5.4,6.4],[0,1,6.4,7.4],[2,3,6.4,7.4],[0,1,7.4,8.4],[2,3,7.4,8.4],[0,1,8.4,9.4],[0,1,9.4,10.4],[9,10,9.4,10.4],[0,1,10.4,11.4],[2,3,10.4,11.4],[3,4,10.4,11.4],[4,5,10.4,11.4],[0,1,13.4,14.4],[1,2,13.4,14.4]]}}], "upper": [{"street":"Honthorststraat","read":"blank","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01366","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"white render with two round oculi, no windows"}}]},
    "slug": "hface-254583",
    "address": "Pieter Cornelisz. Hooftstraat 67",
    "design": {

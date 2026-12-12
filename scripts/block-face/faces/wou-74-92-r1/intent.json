@@ -23,7 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012164235",
-   "returns": {"upper": [{"street":"Ceintuurbaan","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_07-24-00_01360","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"white render, three to four windows per storey"}}]},
+   "returns": {"wall": [{"street":"Ceintuurbaan","finish":"render","colour":"#ffffff","evidence":{"source":"panorama","pano":"recording_2025-09-29_07-24-00_01360","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 54)","read":"white render; sunlit, 97 % of the patch clipped white","patch":[[0,1,4.4,5.4],[1,2,4.4,5.4],[3,4,4.4,5.4],[4,5,4.4,5.4],[0,1,5.4,6.4],[1,2,5.4,6.4],[2,3,5.4,6.4],[3,4,5.4,6.4],[4,5,5.4,6.4],[5,6,5.4,6.4],[0,1,6.4,7.4],[3,4,6.4,7.4],[4,5,6.4,7.4],[5,6,6.4,7.4],[0,1,7.4,8.4],[1,2,7.4,8.4],[2,3,7.4,8.4],[3,4,7.4,8.4],[4,5,7.4,8.4],[5,6,7.4,8.4],[6,7,7.4,8.4],[0,1,8.4,9.4],[2,3,8.4,9.4],[3,4,8.4,9.4],[4,5,8.4,9.4],[5,6,8.4,9.4],[0,1,9.4,10.4],[4,5,9.4,10.4],[0,1,10.4,11.4],[1,2,10.4,11.4],[3,4,10.4,11.4],[4,5,10.4,11.4],[0,1,11.4,12.4],[2,3,11.4,12.4],[3,4,11.4,12.4],[4,5,11.4,12.4],[0,1,12.4,13.4],[4,5,12.4,13.4]]}}], "upper": [{"street":"Ceintuurbaan","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_07-24-00_01360","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"white render, three to four windows per storey"}}]},
    "slug": "wou-164235",
    "address": "Van Woustraat 92",
    "type": {

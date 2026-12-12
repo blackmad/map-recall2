@@ -273,7 +273,7 @@
   },
   {
    "pandId": "0363100012156732",
-   "returns": {"upper": [{"street":"Jacob van Lennepstraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-07-31_08-46-40_01653","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
+   "returns": {"wall": [{"street":"Jacob van Lennepstraat","finish":"brick","colour":"#7f6664","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"recording_2025-07-31_08-46-40_01653","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 54)","read":"red brick, sunlit; eye-level wall (1-8 m) median #7f6664 over 9574 px","patch":[[0,5.64,1,8]]}}], "upper": [{"street":"Jacob van Lennepstraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-07-31_08-46-40_01653","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "bface-156732",
    "address": "Bilderdijkstraat 203 (corner)",
    "design": {

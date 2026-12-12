@@ -115,7 +115,7 @@
   },
   {
    "pandId": "0363100012158451",
-   "returns": {"upper": [{"street":"(pedestrian)","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002410_pano_0007_000178","capturedAt":"2022-01-11","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
+   "returns": {"wall": [{"street":"(pedestrian)","finish":"brick","colour":"#4d3c33","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"TMX7316010203-002410_pano_0007_000178","capturedAt":"2022-01-11","readBy":"Claude (lane return-ground round 54)","read":"dark brown brick; eye-level wall (1-8 m) median #4d3c33 over 28587 px","patch":[[0,8.35,1,8]]}}], "upper": [{"street":"(pedestrian)","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002410_pano_0007_000178","capturedAt":"2022-01-11","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "helst-158451",
    "address": "Eerste Van der Helststraat 49",
    "type": {

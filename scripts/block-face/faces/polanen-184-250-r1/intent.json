@@ -46,7 +46,7 @@
    "rhythm": {
     "citation": "auto-place: spaarndammer-1933-stair-ladder-five scored 0.86 on eaves 1, storeys 1, stucco 1, columns 0.4; strip 2022-12-14 span 0-613"
    },
-   "returns": {
+   "returns": {"wall": [{"street":"Hembrugstraat","finish":"brick","colour":"#6c5444","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"2025_10_02_08_47_34_00962","capturedAt":"2025-10-02","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #6c5444 over 23167 px","patch":[[0,7.13,1,8]]}}], 
     "upper": [{"street":"Hembrugstraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"2025_10_02_08_47_34_00962","capturedAt":"2025-10-02","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}],
     "ground": [
      {
