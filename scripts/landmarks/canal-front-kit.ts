@@ -166,6 +166,34 @@ export function stoop(b: BuildingTools, F: Frame, o: {t0: number; t1: number; to
   }
 }
 
+/** Step boxes of a stoop flight running straight out from the wall: a landing `depth` deep at `top`, then `n` steps each `run`
+ * further out and one rise lower (each box stands from the ground to its tread, its back at the landing's front). Pure. */
+export function frontFlightSteps(top: number, depth: number, n: number, run = 0.3): {out: number; top: number; run: number}[] {
+  const rise = top / (n + 1);
+  return Array.from({length: n}, (_, i) => ({out: +(depth + run * i).toFixed(4), top: +(top - rise * (i + 1)).toFixed(4), run}));
+}
+/**
+ * Raised stoop whose flight runs straight out to the pavement (lane model-fixes-20261212, Prinsengracht 322): a landing `w`
+ * wide centred on t at `top`, `depth` deep, and `n` steps descending away from the wall; an iron rail on both sides of the
+ * landing and down the flight. The landing and steps are solid stone to the ground (the flight hides what is under it).
+ */
+export function stoopFront(b: BuildingTools, F: Frame, o: {t: number; w: number; top: number; depth: number; n: number; stone: Col; rail: Col; run?: number}) {
+  const {t, w, top, depth, n} = o, run = o.run ?? 0.3;
+  slab(b, F, t, 0, w, top, depth, o.stone, 0);
+  const steps = frontFlightSteps(top, depth, n, run);
+  for (const s of steps) slab(b, F, t, 0, w, s.top, s.run + 0.01, o.stone, s.out);
+  const reach = depth + run * n, ang = Math.atan2(top, run * (n + 1));
+  for (const side of [-1, 1]) {
+    const ts = t + side * (w / 2 - 0.05);
+    // the landing's rail, then the sloping rail down the flight with a post at every second step
+    slab(b, F, ts, top + 0.85, 0.05, 0.05, depth, o.rail, 0);
+    for (const d of [0.05, depth - 0.05]) slab(b, F, ts, top, 0.03, 0.9, 0.03, o.rail, d);
+    const len = Math.hypot(reach - depth, top);
+    put(b, F, new T.BoxGeometry(0.05, 0.05, len).rotateX(ang), ts, top / 2 + 0.88, (depth + reach) / 2, o.rail);
+    for (let i = 0; i < steps.length; i += 2) slab(b, F, ts, steps[i].top, 0.03, 0.9, 0.03, o.rail, steps[i].out + steps[i].run / 2);
+  }
+}
+
 /** Points of a festoon (swag) hanging between t0 and t1 at y with `drop` sag, n beads. Pure. */
 export function festoonPoints(t0: number, t1: number, y: number, drop: number, n: number): [number, number][] {
   return Array.from({length: n + 1}, (_, i) => { const u = i / n, x = u * 2 - 1; return [t0 + (t1 - t0) * u, y - drop * (1 - x * x)] as [number, number]; });
