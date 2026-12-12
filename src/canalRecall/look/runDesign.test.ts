@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { designGroupOf, GROUP_GROUND_SPREAD, resetRunDesignFlag, runDesignEnabled, runDesignModeOf, runDesignOf, runDesignSeedOf, runLayoutScale } from './runDesign.ts';
+import { RUN_DESIGN_DEFAULT, designGroupOf, GROUP_GROUND_SPREAD, resetRunDesignFlag, runDesignEnabled, runDesignModeOf, runDesignOf, runDesignSeedOf, runLayoutScale } from './runDesign.ts';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.ts';
 import { layoutProbe, type LayoutProbeRun } from '../threeBuildingMesh.ts';
 import { extraUsage } from '../facadeExtras.ts';
@@ -8,19 +8,24 @@ import { roofPlanForFeature } from '../roofMesh.ts';
 
 // Lane A2 (`?runDesign`, 2026-12-12): a run's undescribed members share storey scale, ground scale, roof kind and crown.
 
-test('flag: default off; query, global and env turn it on', () => {
-  assert.equal(runDesignEnabled(null, null), false);
-  assert.equal(runDesignEnabled('?runDesign=1', null), true);
+test('flag: default houses; ?runDesign=0, RUN_DESIGN=0 and the global false turn it off; 1, groups, houses select their mode', () => {
+  assert.equal(RUN_DESIGN_DEFAULT, 'houses');
+  assert.equal(runDesignModeOf(null, null), 'houses');
+  assert.equal(runDesignModeOf('', ''), 'houses');
+  assert.equal(runDesignEnabled(null, null), true);
   assert.equal(runDesignEnabled('?runDesign=0', '1'), false);
-  assert.equal(runDesignEnabled(null, '1'), true);
-  const g = globalThis as { __canalRecallRunDesign?: boolean };
-  g.__canalRecallRunDesign = true;
-  try { assert.equal(runDesignEnabled(), true); } finally { delete g.__canalRecallRunDesign; }
-  assert.equal(runDesignModeOf('?runDesign=groups', null), 'groups');
+  assert.equal(runDesignEnabled(null, '0'), false);
+  assert.equal(runDesignModeOf('?runDesign=1', null), 'run');
   assert.equal(runDesignModeOf('?runDesign=1', 'groups'), 'run');
+  assert.equal(runDesignModeOf('?runDesign=groups', null), 'groups');
   assert.equal(runDesignModeOf(null, 'groups'), 'groups');
-  assert.equal(runDesignModeOf(null, null), 'off');
-  assert.equal(runDesignModeOf('?runDesign=houses', null), 'houses');
+  assert.equal(runDesignModeOf('?runDesign=houses', '0'), 'houses');
+  const g = globalThis as { __canalRecallRunDesign?: boolean };
+  g.__canalRecallRunDesign = false;
+  try { assert.equal(runDesignEnabled(), false); assert.equal(runDesignModeOf('?runDesign=1'), 'run'); } finally { delete g.__canalRecallRunDesign; }
+  g.__canalRecallRunDesign = true;
+  try { assert.equal(runDesignModeOf(), 'run'); } finally { delete g.__canalRecallRunDesign; }
+  assert.equal(runDesignModeOf(), 'houses');
 });
 
 test('seed: off none; on the run; a described house or a house in no run none', () => {
