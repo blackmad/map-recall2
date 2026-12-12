@@ -50,6 +50,46 @@
   - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
 - **Closed from the 2026-12-11 entry, "Lint, the gate and the machine stop repeating work".** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
 
+## Round 48 (2026-12-12): windowed corner walls, Geldersekade and Kromme Waal monuments, depth round 3
+
+- **Why this round.** David's notes eb79eb08 and 57364199 ("no windows", the side wall over the Xenos on the
+  Bilderdijkstraat) asked for the block-face returns, and rows 2 and 3 of monument ensemble 7 were ready. The depth
+  session's round 3 (curved fronts on by default; the section "Depth and row colour" below) went in the same build.
+- **Windowed corner walls, on by default** (`?chunkReturns=0` off at run time, `CHUNK_RETURNS=0` byte-identical at
+  compile time). A block face's free, street-facing side wall of at least 3 m now carries the city shader's window
+  grid on its upper storeys; the ground storey stays plain. The compile change is the depth session's 9f8b324d15
+  (merged da809f5428); lane/face-returns-export re-exported the 54 faces it changes (6d5834230b, the Hudsonhof pose
+  4383133b06; merged c5fb007aa9): 86 returns, about 785 m. 33 faces passed the GLB audit; 21 failed with the
+  identical FAIL lines when compiled with `CHUNK_RETURNS=0`, so the returns add none, and were installed with
+  `--force-install`. Against the installed GLBs +10,156 triangles and +668 KB over the 54 chunks, of which the
+  returns are +1,854 triangles; the rest is kit drift since each face's last install. schuyt-8-16 and
+  nieuwendammerdijk-135-163-r1 fail to compile with or without the change and were left out. Frames (panorama |
+  off | on) for Bilderdijkstraat, Willemsparkweg and the Hudsonhof in the face-returns-export worktree,
+  `artifacts/depth/returns-sheets/`. Read, not drawn: the returns take a fixed window box and one frame colour
+  until the second export (board).
+- **Monument ensemble 7, rows 2 and 3** (rectified panoramas per front, register text per house, `houseShells`
+  roofs):
+  - **Geldersekade 3–55** (081a615e75, merged 78e1f42805): eighteen quay monuments in five stretches (9, 19,
+    31–33, 37 and 49–51 stay generic), with bell, neck and ogee gables (45 takes round 47's ogee shoulder), 17's
+    blue-grey brick, 47's white stucco, 53's two-storey white pui. Frame centred on 27–29 so the 113 m row keeps
+    16-bit positions within a centimetre. Sheets G1–G5 in the mon-geldersekade worktree.
+  - **Kromme Waal 9–38** (65a9503076, merged ef204aebc1): 27 canal houses facing the Waalseilandsgracht, 9's 1879
+    stepped gable to 21's 1901 Baanders front, the red-shuttered warehouse at 34 and the 1745 date stone on 33. The
+    figures come from the register (rm 6209); no panorama resolves them. Measured on the 2021-01-25 across-water
+    panoramas and 2025 quay panoramas. Sheets K1–K9; K8 shows 33–34.
+- **Not seen by players:**
+  - **Kit: date-stone tablets** (`src/canalRecall/landmarks/dateTablet.ts`, `canal-monument-row-kit` `dateStone`):
+    pointed, swallow-tailed or oblong stones with the figures in the 5 x 7 pixel font. **Round-topped shutter
+    leaves** (`ShutterOptions.roundTop`): leaves cut round on the free top corner. Both byte-identical when absent
+    (Herengracht 155–165 rebuilt to the same bytes).
+  - **Depth round 3 merged** (1069e51f71, merged bdf0ad2ce0): `curvedFronts` on by default (its note and section
+    are the depth session's); `flatRoofs`, `annexes`, `runDesign` and `wallSurface` stay off.
+  - **World recompiled with `--against=none`**, as in round 47: the returns and curved fronts change the world on
+    purpose.
+- **Not done this round:** the second export of the 54 faces (route (a)), the Hudsonhof return drawn as a Dirk
+  shopfront, Geldersekade rows 4 and 5, the frame-budget decision, the two failing checks outside the gate (all on
+  the board).
+
 ## Round 47 (2026-12-12): street fixes on by default, three monument ensembles, far landmark LOD, Centrum look parked
 
 - **Why this round.** Round 46 left `laneStrips`, `stopIslands` and `streetDips` built but unjudged, and three
@@ -149,6 +189,43 @@
     Rozengracht, the balcony row medium; the post-war row low), no difference at Nassaukade (trees), the old draw
     at the canal front (medium) for its small panes alone, with no fault named in the new frame. Harm named in the
     default: the Lennep block draws a window on each narrow corner return (known, see the board).
+- **Why run design is parked (2026-12-12).** Three passes: one design per run (blind read 4 of 7, lost both pinned
+  Brederodestraat poses as "monotonous"), design groups from the data (failed its photo test), seeded groups of a
+  photographed length. The last was ranked three ways by two blind judges; they agree on the best draw at 2 of 7
+  poses, so no version is reliably closer to the photographs. A row's design has to be read from its photograph (the
+  rows programme); a seed cannot stand in for it. Kept from it: the run-level roof seed chain behind the flag, the
+  measurement that real first-floor steps between neighbours are 0.1–0.3 m, and the finding that today's dice allow
+  0.7 m.
+- **Why a second judge on a re-shuffled set (2026-12-12).** The first three-way read looked like a win for groups
+  (best at 4 of 7, never last). A second judge on a new shuffle put groups last at three of those four. A single
+  blind read at low confidence is one draw from a noisy reader; a result that matters gets two.
+- **Two checks re-pinned for the flat-roof coping (6fb7b6c11b).** `test:building-lod` and
+  `scripts/check-fatih-side-material.ts` had failed since the coping went on by default on 2026-12-07 (d7eaad9a89,
+  bisected); neither is in the gate. The coping stands 0.15 m proud on the near mesh and both shells alike.
+  `scripts/check-rasphuispoort-host-opening.ts` and `scripts/check-signature-houseboat-suppression.ts` fail since
+  before 2026-12-08 and are with the session that owns main.
+- **Curved fronts keep their windows, on by default (`?curvedFronts=0` off; ef0b14b6fb, default flipped by the
+  integrator).** The plain-facet rule of the same morning (9957a81f87: a facet too narrow for its window draws plain
+  wall, to stop cut windows) turned every rounded corner into a blank drum above the ground storey, because a curve is
+  surveyed as a chain of 1–2 m facets. Three or more consecutive narrow facets turning the same way now count as a
+  curve and keep the run's window grid, whole windows only; a lone jog stays plain. Two tiles: 267 facets in 71 pands,
+  276 window axes, no triangles. Blind judge: the curve draw at 3 of 3 poses, each high. It went on by default
+  without David's page because it repairs a fault that shipped hours earlier; it is listed on his page as done.
+- **Block-face side walls take windows (9f8b324d15; `CHUNK_RETURNS=0`, `?chunkReturns=0`).** Two of David's
+  "no windows" notes (eb79eb08, 57364199) were corner returns of block-face chunks: the compiler drew windows on the
+  intent's front only. Ten of ten such walls read in the panoramas have windows, so windows are the default and blank
+  needs a photograph (`returns.blank`). The route is the city shader's grid on a clipped part of the shell wall, so
+  no window triangles and a working URL flag; the cost is a fixed window box (read, not drawn, on the board).
+- **Why garage doors were not built (2026-12-12).** The census said one-storey and bare walls were garages; a seeded
+  read of twelve against the panoramas found one or two. Most are parts of a house front or stand behind a garden
+  wall. The fix that follows from the photographs is a link to the host house, not a door.
+- **Why the flat-roof label, not 3DBAG's roof type (2026-12-12).** OSM `roof:shape` flat was right in 23 of 23
+  readable photographs; 3DBAG calls 40 of the 65 lowest-drawn flat blocks 'slanted', and its eaves and ridge are the
+  minimum and maximum over the whole pand, annexes included (Overtoom 0363100012062028: eaves 5.4 m, ridge 22.6 m).
+- **Why run design does not group by BAG year or Ordekaart segment (2026-12-12).** Read against panoramas, group
+  boundaries from year, storey count and plot width were a real change of design at 1 of 10 (year ±1, storey noise
+  and corner widths split inside one design), and segment edges at 5 of 10; segments are often a builder's row of
+  varied fronts.
 - **Wall-mesh faults (no flag; `wallMeshDefects.ts`, `eavesClearance.ts`, `coplanarSurfaces.ts`,
   `bentFrontFacets.ts`, `ownGround/placement.ts`)**, from three notes David left on 2026-12-11:
   - 787e77e4, glazing bars bent at the foot: the runtime ground drape lowered wall feet and left the uv behind
@@ -193,6 +270,17 @@
       with "right material, colour neither", medium) before the two rules above; on the final code, on at 3 of 3 (all high), material right at each,
       colour "somewhat off" at each: too orange and too light at two, too light and pink at one, against dark
       red-brown brick in the photographs. The brick tone correction does not reach post-war brick yet.
+    - **A front moved to brick takes the brick tone correction** (f63733fff0, after the hand-over, behind the
+      flag): `brickToneHex` at the brick-tone strength on the moved front's wall, by the swatch's family or
+      `wallFamilyOf` for a pool or run colour, with a floor at chroma over lightness 0.38 (the bottom of the
+      photographed band), because pool and run colours are already photographed readings at 0.31–0.35 and the
+      full correction took them to 0.19, a grey-brown. Lab L is kept (the 2026-10-16 brighter palette). Tile
+      8411/5383, 169 moved fronts: median C/L 0.50 → 0.37, 90th percentile 0.85 → 0.42. At the three judged
+      poses: #ea9060 → #d19b73 (Kwakersstraat, L 68, still light), #a85a44 → #8a675a, #ae837b → #ab8575 (the
+      pink goes). City-wide, 21,859 moved fronts: chroma over lightness median 0.38 → 0.37, 90th percentile
+      0.85 → 0.45, median hue 48° → 60°; 20,336 change colour; no front that is brick with the flag off changes.
+      Blind read on these frames: on at 3 of 3 (high) again, colour still "somewhat off" (too light; a little too
+      orange at two, too pink at one). Lightness is the remaining gap and is David's to move.
     - Known misses: two white streets inside brick pools go to brick (40 fronts in Van Tijenbuurt, 67 in Tuindorp
       Nieuwendam-West); one white-panel block that the first rule drew smooth stays brick.
   - `?runBuff=0`: an unmeasured run never draws buff brick (see the pilot below). Blind read at the three poses

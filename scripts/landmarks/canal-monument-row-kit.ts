@@ -1,5 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
-import {disc, poly, slab, type Frame} from './nearbar-kit';
+import {disc, letters, poly, slab, type Frame} from './nearbar-kit';
+import {dateTabletLayout, type DateTabletOptions} from '../../src/canalRecall/landmarks/dateTablet';
 import type {Col, FR, OpenOpts} from './modern-front-kit';
 import {drawShutters, longBand, type Front, type P2, type Shutters, type Win} from './hand-block-kit';
 import {bellCrestOutline, gableWall, rollaagBand, type BellCrestSpec, type GableOpening} from './shell-gable-fit';
@@ -114,3 +115,13 @@ export const gableEndsOn = (lines: Line[], col: Col, minY = 5) => (s: {rings: nu
   if (Math.min(...r.map(p => p[1])) < minY) return undefined;
   return lines.some(F => r.every(p => Math.abs((p[0] - F.A[0]) * F.N[0] + (p[2] - F.A[1]) * F.N[1]) < 0.3)) ? col : undefined;
 };
+
+/**
+ * A date stone (`dateTabletLayout`, lane mon-geldersekade-20261212): the tablet `out` m proud of the wall (default 4 cm),
+ * 6 cm deep, centred at `s` with its foot at `y`, the figures in `ink` 1.5 cm proud of its face.
+ */
+export function dateStone(b: BuildingTools, F: FR, s: number, y: number, o: DateTabletOptions & {colour: Col; ink: Col; out?: number}) {
+  const L = dateTabletLayout(o), out = o.out ?? 0.04;
+  poly(b, F.f, s, y, L.outline, 0.06, o.colour, out);
+  letters(b, F.f, o.text, s, y + L.glyph.y0, out + 0.06, L.glyph.px, 0.015, o.ink, L.glyph.pxY);
+}

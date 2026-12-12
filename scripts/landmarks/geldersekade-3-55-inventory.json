@@ -1,0 +1,759 @@
+{
+ "schemaVersion": 1,
+ "id": "geldersekade-3-55",
+ "pand": "0363100012182598",
+ "brief": "scripts/landmarks/geldersekade-3-55-brief.md",
+ "signature": [
+  "g7-bell",
+  "g45-ogee",
+  "g17-neck",
+  "g55-crest",
+  "g11-neck",
+  "g3-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-287",
+   "bearing": 287,
+   "lengthM": 24.8,
+   "centre": [
+    4.9022575,
+    52.3752485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03710",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "g39-balustrade",
+     "kind": "other",
+     "where": "39 (rm 1138): the white cornice and balustrade, the small dormer",
+     "approxSizeM": [
+      4.2,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "cornice, a plain parapet band for the balustrade, the kit dormer in white"
+    },
+    {
+     "id": "g39-pui",
+     "kind": "other",
+     "where": "39: the wooden shop front",
+     "approxSizeM": [
+      4.2,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "wood-coloured pui band, shop opening"
+    },
+    {
+     "id": "g41-neck",
+     "kind": "window-shape",
+     "where": "41 (rm 1139): the neck gable with segmental crown",
+     "approxSizeM": [
+      5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "neckGable, segmental crown"
+    },
+    {
+     "id": "g43-cornice",
+     "kind": "relief",
+     "where": "43 (rm 1140): the white cornice on two carved consoles",
+     "approxSizeM": [
+      5.8,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "frieze, console blocks, crown"
+    },
+    {
+     "id": "g45-ogee",
+     "kind": "window-shape",
+     "where": "45 (rm 1141): the in- and outswung top (the register's 'in- en uitgezwenkte top')",
+     "approxSizeM": [
+      5.8,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "bell() with the new ogee shoulder, white edge, scroll feet"
+    },
+    {
+     "id": "g45-pui",
+     "kind": "colonnade",
+     "where": "45: the white pui with four pilasters",
+     "approxSizeM": [
+      5.8,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "pilaster slabs, cornice"
+    },
+    {
+     "id": "g45-gevelsteen",
+     "kind": "gable-stone",
+     "where": "45: the gevelsteen named in the register",
+     "approxSizeM": [
+      0.6,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "skip": {
+      "reason": "not-visible",
+      "note": "not legible in the 2025 panoramas"
+     }
+    },
+    {
+     "id": "g45-plaque",
+     "kind": "sign",
+     "where": "45: the consulate plaque over the door",
+     "approxSizeM": [
+      1,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant plaque"
+     }
+    },
+    {
+     "id": "g47-stucco",
+     "kind": "relief",
+     "where": "47 (rm 1142): the white stucco front with window surrounds and sill bands",
+     "approxSizeM": [
+      6.1,
+      18
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "white wall, sill bands, deep cornice; the surround mouldings not drawn"
+    },
+    {
+     "id": "g47-door",
+     "kind": "other",
+     "where": "47: the eighteenth-century door surround",
+     "approxSizeM": [
+      1.4,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03710",
+     "how": "white jambs and a lintel band standing 0.1 m proud round the door; the mouldings not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w02-216",
+   "bearing": 216,
+   "lengthM": 20.3,
+   "centre": [
+    4.9024835,
+    52.375396
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03711",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-206",
+   "bearing": 206,
+   "lengthM": 18.7,
+   "centre": [
+    4.902617,
+    52.375671
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03715",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-286",
+   "bearing": 286,
+   "lengthM": 17.4,
+   "centre": [
+    4.9025765,
+    52.3758775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03725",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "g3-bell",
+     "kind": "window-shape",
+     "where": "3 (rm 1127): the bell gable with white edge, scroll feet and hoist beam",
+     "approxSizeM": [
+      5.2,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "bell() with a white rollaag band, footScroll blocks, drawHoistBeam"
+    },
+    {
+     "id": "g3-chimney",
+     "kind": "other",
+     "where": "3: the chimney stack left of the bell",
+     "approxSizeM": [
+      0.9,
+      2.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "a brick block"
+    },
+    {
+     "id": "g5-lijst",
+     "kind": "relief",
+     "where": "5 (rm 1128): the deep white lijst with its block frieze",
+     "approxSizeM": [
+      7.5,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "frieze with dark panels, deep crown; the carving not drawn"
+    },
+    {
+     "id": "g5-finials",
+     "kind": "sculpture",
+     "where": "5: the two white finials on the lijst",
+     "approxSizeM": [
+      0.35,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "slim white blocks"
+    },
+    {
+     "id": "g5-puilijst",
+     "kind": "relief",
+     "where": "5: the carved puilijst (register)",
+     "approxSizeM": [
+      7.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "white cornice band; the carving not drawn"
+    },
+    {
+     "id": "g5-sign",
+     "kind": "sign",
+     "where": "5: the restaurant fascia and signs",
+     "approxSizeM": [
+      6,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "skip": {
+      "reason": "temporary",
+      "note": "restaurant lettering"
+     }
+    },
+    {
+     "id": "g7-bell",
+     "kind": "window-shape",
+     "where": "7 (rm 1129): the bell top with its sandstone coping (the register's reason)",
+     "approxSizeM": [
+      4,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "bell() with a white rollaag band for the sandstone coping"
+    },
+    {
+     "id": "g7-dates",
+     "kind": "lettering",
+     "where": "7: the two stone date bands (1686) over the top windows",
+     "approxSizeM": [
+      0.6,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03725",
+     "how": "white stone slabs; the figures not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w05-32",
+   "bearing": 32,
+   "lengthM": 15.5,
+   "centre": [
+    4.902493,
+    52.375486
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002546_pano_0002_001229",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-26",
+   "bearing": 26,
+   "lengthM": 13.9,
+   "centre": [
+    4.9025849,
+    52.37568
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03727",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-212",
+   "bearing": 212,
+   "lengthM": 13.8,
+   "centre": [
+    4.9024824,
+    52.37549
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03713",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-289",
+   "bearing": 289,
+   "lengthM": 11.6,
+   "centre": [
+    4.9024664,
+    52.3756575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03720",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "g11-neck",
+     "kind": "window-shape",
+     "where": "11 (rm 1130): the twentieth-century neck gable with white claws and segmental crown",
+     "approxSizeM": [
+      5,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "neckGable with a segmental crown"
+    },
+    {
+     "id": "g11-oculi",
+     "kind": "window-shape",
+     "where": "11: the two oval lights beside the balcony window",
+     "approxSizeM": [
+      0.6,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "white rings"
+    },
+    {
+     "id": "g11-balcony",
+     "kind": "balcony-ironwork",
+     "where": "11: the iron balcony railing of the top window",
+     "approxSizeM": [
+      1.3,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "a dark bar at the sill"
+    },
+    {
+     "id": "g13-top",
+     "kind": "window-shape",
+     "where": "13 (rm 1131): the concave top under its deep cap",
+     "approxSizeM": [
+      3.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "bell() flare with a white edge, cap slab"
+    },
+    {
+     "id": "g13-blocks",
+     "kind": "other",
+     "where": "13: the white blocks at the window jambs and the white bands",
+     "approxSizeM": [
+      3.3,
+      5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "white bands and jamb blocks"
+    },
+    {
+     "id": "g15-top",
+     "kind": "window-shape",
+     "where": "15 (rm 1132): the concave top with hoist beam over one bay",
+     "approxSizeM": [
+      2.6,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "bell() flare, white edge, hoist beam"
+    },
+    {
+     "id": "g17-neck",
+     "kind": "window-shape",
+     "where": "17 (rm 1133): the neck gable (XVIII A) with its later triangular fronton",
+     "approxSizeM": [
+      5.5,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "how": "neckGable with a triangular crown"
+    },
+    {
+     "id": "g17-shop",
+     "kind": "sign",
+     "where": "17: the shop lettering and window stickers",
+     "approxSizeM": [
+      3,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03720",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop lettering"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w09-35",
+   "bearing": 35,
+   "lengthM": 11.3,
+   "centre": [
+    4.902424,
+    52.37541
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03721",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-288",
+   "bearing": 288,
+   "lengthM": 8.4,
+   "centre": [
+    4.9023775,
+    52.375486
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03716",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "g21-neck",
+     "kind": "window-shape",
+     "where": "21 (rm 1134): the neck gable with segmental crown",
+     "approxSizeM": [
+      4.2,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03716",
+     "how": "neckGable, segmental crown"
+    },
+    {
+     "id": "g23-neck",
+     "kind": "window-shape",
+     "where": "23-25 (rm 1135): the neck gable with its carved crown",
+     "approxSizeM": [
+      4.1,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03716",
+     "how": "neckGable with a segmental crown; the carved ornament of the crown not drawn"
+    },
+    {
+     "id": "g23-flowers",
+     "kind": "other",
+     "where": "23: the flower boxes on the balcony window",
+     "approxSizeM": [
+      1,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03716",
+     "skip": {
+      "reason": "temporary",
+      "note": "planters"
+     }
+    },
+    {
+     "id": "g27-bell",
+     "kind": "window-shape",
+     "where": "27-29 (rm 1136): the bell with hoist beam",
+     "approxSizeM": [
+      4.2,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03716",
+     "how": "bell() with a white rollaag band, hoist beam"
+    },
+    {
+     "id": "g35-top",
+     "kind": "window-shape",
+     "where": "35 (rm 1137): the concave top over two bays",
+     "approxSizeM": [
+      3.9,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03716",
+     "how": "bell() flare with a white edge"
+    },
+    {
+     "id": "g21-signs",
+     "kind": "sign",
+     "where": "21: the restaurant signs",
+     "approxSizeM": [
+      0.8,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03716",
+     "skip": {
+      "reason": "temporary",
+      "note": "restaurant signs"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w11-102",
+   "bearing": 102,
+   "lengthM": 6.4,
+   "centre": [
+    4.9026675,
+    52.375625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01910",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-202",
+   "bearing": 202,
+   "lengthM": 6.2,
+   "centre": [
+    4.9023505,
+    52.3749075
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003000_pano_0004_000043",
+   "capturedAt": "2023-03-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-287",
+   "bearing": 287,
+   "lengthM": 5.8,
+   "centre": [
+    4.9021189,
+    52.374971
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03705",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-287",
+   "bearing": 287,
+   "lengthM": 5,
+   "centre": [
+    4.9025035,
+    52.3757285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03721",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w15-108",
+   "bearing": 108,
+   "lengthM": 4.3,
+   "centre": [
+    4.9025785,
+    52.3754765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01914",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-287",
+   "bearing": 287,
+   "lengthM": 4.3,
+   "centre": [
+    4.902405,
+    52.3755405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03717",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-23",
+   "bearing": 23,
+   "lengthM": 4.1,
+   "centre": [
+    4.9023515,
+    52.37495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03709",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-289",
+   "bearing": 289,
+   "lengthM": 3.9,
+   "centre": [
+    4.9023471,
+    52.3754225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03715",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-288",
+   "bearing": 288,
+   "lengthM": 3.4,
+   "centre": [
+    4.9021455,
+    52.3750245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03706",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "g53-lijst",
+     "kind": "other",
+     "where": "53 (rm 1143): the deep white lijst and the two-storey white pui",
+     "approxSizeM": [
+      5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03706",
+     "how": "frieze and crown, white pui band to 6.2 m"
+    },
+    {
+     "id": "g55-crest",
+     "kind": "crest",
+     "where": "55 (rm 1144): the carved cornice with its raised concave crest",
+     "approxSizeM": [
+      3.5,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03706",
+     "how": "white frieze, consoles, crown, and the crest as a concave bell solid; the rococo carving not drawn"
+    },
+    {
+     "id": "g55-door",
+     "kind": "relief",
+     "where": "55: the carved door surround",
+     "approxSizeM": [
+      1.7,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03706",
+     "how": "white pilasters and a cornice slab"
+    },
+    {
+     "id": "g55-arches",
+     "kind": "window-shape",
+     "where": "55: the segmental-arched windows",
+     "approxSizeM": [
+      1.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03706",
+     "how": "segmental heads"
+    },
+    {
+     "id": "anchors",
+     "kind": "other",
+     "where": "wall anchors on every front",
+     "approxSizeM": [
+      0.2,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03706",
+     "skip": {
+      "reason": "too-small",
+      "note": "under 0.4 m"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

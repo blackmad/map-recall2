@@ -66,6 +66,9 @@ export type ExtraContext = {
   stoopReachM?: number;
   /** House rows (lane R): the series this wall's building draws; the extras' dice roll on it, so members agree. */
   seriesId?: string;
+  /** One design per run (`?runDesign=1`, look/runDesign.ts): the run seed the crown-group parts roll on (every other part
+   *  rolls on the pand). Absent: as before. */
+  crownSeed?: string;
   /** Design units (`?designUnits=1`): a segment member's street wall; it takes the row budget so a wide plot dresses every
    *  window as its narrow neighbours do (one design per segment). */
   designMember?: true;

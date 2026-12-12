@@ -36,6 +36,8 @@ import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
+import { runDesignOf } from './look/runDesign.js';
+import { flatRoofsOn } from './look/flatRoofs.js';
 import { parapetCopingHex } from './roofs/roofEdge.js';
 import { isRowCrown, ROW_STONE, rowCrownAccents, rowCrownProfile, rowCrownStone, type RowCrown } from './houseLine/crownProfile.js';
 
@@ -206,12 +208,20 @@ const riseFor = (kind: RoofKind, wid: number): number =>
  * building's facade style (canal, c19, school, postwar...), which sets the odds;
  * `tag` an OSM roof shape to honour (gabled, hipped, quadruple_saltbox...).
  */
-export function planRoof(id: string, style: string, heightM: number, minHeightM: number, rect: Rect | null, tag?: string, year?: number | null, measured?: GableShape | null): RoofPlan | null {
+/**
+ * `own` (`?runDesign=1`, look/runDesign.ts): the pand's own seed when `id` is its run's. The run draws the roof kind, rise,
+ * dormers, material, tone and trim (one roofline); each house keeps its own gable shape, warehouse spout, shutters,
+ * street-ridge crowns and plan seed (chimneys), so a long gabled run is not one gable repeated. Default `id`: unchanged.
+ */
+export function planRoof(id: string, style: string, heightM: number, minHeightM: number, rect: Rect | null, tag?: string, year?: number | null, measured?: GableShape | null, own: string = id): RoofPlan | null {
   if (!rect || minHeightM > 0.5 || heightM < 6.5 || rect.wid < 3.6 || rect.len < 4.5 || rect.coverage < 0.88 || rect.maxDev > 1.0) return null;
   // A gable the monuments register names (monumentGables.ts) outranks the style's odds and any OSM tag.
   if (measured) { tag = undefined; if (style !== 'canal' && style !== 'c19' && style !== 'school') style = 'canal'; }
   if (style === 'modern' || style === 'tower') return null;
-  const r = hash01(`${id}:roof`), narrow = rect.wid <= 8.5 && rect.len >= 1.25 * rect.wid;
+  // A run member (`own` differs: ?runDesign) is a terraced house: it draws from the terraced (narrow) table whatever its
+  // footprint's proportion, so one run seed lands every member on one kind (a deep plot and a shallow one drew from two
+  // tables with one die, mansardHip beside pitched, on 17 of 352 runs of one tile).
+  const r = hash01(`${id}:roof`), narrow = own !== id || (rect.wid <= 8.5 && rect.len >= 1.25 * rect.wid);
   const area = rect.len * rect.wid;
   const industrial = (style === 'c19' || style === 'school' || style === 'postwar') && area >= 350 && rect.wid >= 14 && heightM <= 12;
   const villa = (style === 'c19' || style === 'school') && !narrow && rect.len <= 1.5 * rect.wid && area <= 260 && heightM <= 14;
@@ -239,31 +249,31 @@ export function planRoof(id: string, style: string, heightM: number, minHeightM:
   if (kind === 'halfHipped' && narrow && rect.len >= 2 * rect.wid && !allowed) kind = 'gable';
   const riseM = riseFor(kind, rect.wid);
   if (heightM - riseM < 4.5) return null;
-  const g = hash01(`${id}:gable`);
+  const g = hash01(`${own}:gable`);
   const styleWeights: Array<[GableShape, number]> = style === 'c19'
     ? [['step', 0.26], ['neck', 0.2], ['raisedNeck', 0.1], ['cornice', 0.14], ['clock', 0.06], ['bell', 0.08], ['spout', 0.08], ['plain', 0.08]]
     : [['step', 0.15], ['neck', 0.13], ['raisedNeck', 0.13], ['bell', 0.12], ['clock', 0.12], ['spout', 0.08], ['cornice', 0.17], ['plain', 0.1]];
   let gable: GableShape = measured ?? pick(g, gableWeightsForYear(styleWeights, year));
   // A deep narrow canal building is often a warehouse: a spout gable with shutters.
-  if (!measured && style === 'canal' && rect.len >= 2.6 * rect.wid && hash01(`${id}:warehouse`) < 0.15) gable = 'spout';
+  if (!measured && style === 'canal' && rect.len >= 2.6 * rect.wid && hash01(`${own}:warehouse`) < 0.15) gable = 'spout';
   const accents = style === 'canal' || style === 'c19' || style === 'school';
   const plan: RoofPlan = {
     kind, gable, riseM,
     dormers: kind === 'mansard' || kind === 'mansardHip' || kind === 'school' || ((kind === 'pitched' || kind === 'hipped') && !narrow && hash01(`${id}:dorm`) < 0.45) || (kind === 'gable' && hash01(`${id}:dorm`) < 0.2),
     material: kind === 'mansard' || kind === 'mansardHip' || kind === 'sawtooth' ? 'slate' : kind === 'school' ? 'tile' : hash01(`${id}:mat`) < 0.62 ? 'tile' : 'slate',
     tone: hash01(`${id}:tone2`),
-    seed: id,
+    seed: own,
   };
   if (kind === 'sawtooth') plan.chimney = false;
   if (accents) { plan.accents = true; plan.trimHex = hash01(`${id}:trim`) < 0.8 ? TRIM_WHITE : TRIM_CREAM; }
-  if (kind === 'gable' && gable === 'spout') { plan.shutters = true; plan.shutterHex = pick(hash01(`${id}:shut`), [['#2f4a3a', 0.5], ['#6e2620', 0.3], ['#253129', 0.2]]); }
+  if (kind === 'gable' && gable === 'spout') { plan.shutters = true; plan.shutterHex = pick(hash01(`${own}:shut`), [['#2f4a3a', 0.5], ['#6e2620', 0.3], ['#253129', 0.2]]); }
   // A pre-1940 street house turns its ridge across its street front (streetRidge.ts, decided in the mesh with the street
   // test); split saddles after the first take these crowns, in the style's and year's odds.
   // A mapped `gabled` or `double_saltbox` shape says nothing about the ridge's direction (OSM keeps that in
   // roof:orientation, which the tiles do not carry), so it may turn too; every other tag keeps its roof as planned.
   if ((style === 'canal' || style === 'c19') && (!tag || TURNABLE_TAGS.has(tag)) && !measured && (kind === 'pitched' || kind === 'mansard' || kind === 'gable')) {
     const weights = gableWeightsForYear(styleWeights, year).filter(([shape]) => shape !== 'spout');
-    plan.streetRidge = { gables: [1, 2, 3].map(k => pick(hash01(`${id}:gable${k}`), weights)) };
+    plan.streetRidge = { gables: [1, 2, 3].map(k => pick(hash01(`${own}:gable${k}`), weights)) };
   }
   return plan;
 }
@@ -329,7 +339,8 @@ function exteriorGableEnds(rect: Rect, ring: readonly Vec2[]): [boolean, boolean
  * for the plain flat lid. Rectangles get `planRoof`; convex outlines can get a
  * perimeter roof, concave wings get inscribed pieces, and flat periods a parapet.
  */
-export function planBuildingRoof(id: string, style: string, heightM: number, minHeightM: number, ring: readonly Vec2[], tag?: string, year?: number | null, measured?: GableShape | null, ridgeDeg?: number | null): RoofPlan | null {
+/** `own`: the pand's seed when `id` is its run's (`?runDesign=1`, planRoof); its turret is its own. Default `id`. */
+export function planBuildingRoof(id: string, style: string, heightM: number, minHeightM: number, ring: readonly Vec2[], tag?: string, year?: number | null, measured?: GableShape | null, ridgeDeg?: number | null, own: string = id): RoofPlan | null {
   if (minHeightM > 0.5 || heightM < 6.5) return null;
   const pts = openRing(ring);
   if (pts.length < 4) return null;
@@ -337,7 +348,7 @@ export function planBuildingRoof(id: string, style: string, heightM: number, min
   const simple = !!rect && rect.coverage >= 0.88 && rect.maxDev <= 1.0;
   const tagged = tag && TAGGED[tag] ? tag : undefined;
   if (simple) {
-    const planned = planRoof(id, style, heightM, minHeightM, rect, tagged, year, measured);
+    const planned = planRoof(id, style, heightM, minHeightM, rect, tagged, year, measured, own);
     // 3DBAG's measured ridge outranks the box's long axis and the street guess (roofs/ridgeAxis.ts).
     const along = planned ? alongMeasuredRidge(rect!, planned, heightM, measured ? null : ridgeDeg) : null;
     const plan = along?.plan ?? planned;
@@ -348,7 +359,7 @@ export function planBuildingRoof(id: string, style: string, heightM: number, min
       const endsWarped = ['pitched', 'halfHipped', 'mansard'].includes(plan.kind);
       if (!measured && rectHangM(rect!, pts, ROOF_CLIP_OVERHANG_M, !endsWarped) > (plan.kind === 'gable' ? ROOF_HANG_CLIP_GABLE_M : ROOF_HANG_CLIP_M)) out.clipToOutline = true;
       // A cut corner on a 19th-century block: a small turret with a spire.
-      if (style === 'c19' && plan.kind !== 'gable' && plan.kind !== 'sawtooth' && rect!.len * rect!.wid >= 90 && hash01(`${id}:turret`) < 0.6) {
+      if (style === 'c19' && plan.kind !== 'gable' && plan.kind !== 'sawtooth' && rect!.len * rect!.wid >= 90 && hash01(`${own}:turret`) < 0.6) {
         const ch = findChamfer(pts, rect!);
         // The drum stands over the cut corner, bulging past the chamfer by the eave overhang at most (lane S3, #315: a
         // drum centred on the chamfer hung its radius, 1.1–1.9 m, over the street).
@@ -365,7 +376,7 @@ export function planBuildingRoof(id: string, style: string, heightM: number, min
     const frame = fitRect(pts, 40);
     const ins = frame ? inscribedRects(pts, frame) : null;
     if (ins && ins.mainShare >= 0.5 && ins.main.len * ins.main.wid >= 24) {
-      const plan = planRoof(id, style, heightM, minHeightM, ins.main, tagged, year, measured);
+      const plan = planRoof(id, style, heightM, minHeightM, ins.main, tagged, year, measured, own);
       if (plan && plan.kind !== 'sawtooth') {
         const perimeterInsetM = frame && !tagged && !measured && plan.kind !== 'gable' ? perimeterRoofInset(pts, frame.wid) : null;
         if (perimeterInsetM !== null) {
@@ -392,7 +403,7 @@ export function planBuildingRoof(id: string, style: string, heightM: number, min
         if (ins.second) {
           const w = ins.second, wingKind: RoofKind = plan.kind === 'hipped' || plan.kind === 'school' && w.wid >= 6 ? plan.kind : 'pitched';
           const riseM = Math.min(plan.riseM, riseFor(wingKind, w.wid));
-          if (heightM - riseM >= 4.5) pieces.push({ rect: w, plan: { ...plan, kind: wingKind, gable: 'plain', riseM, dormers: false, seed: `${id}:wing`, chimney: false, shutters: undefined } });
+          if (heightM - riseM >= 4.5) pieces.push({ rect: w, plan: { ...plan, kind: wingKind, gable: 'plain', riseM, dormers: false, seed: `${own}:wing`, chimney: false, shutters: undefined } });
         }
         return { ...mainBase, pieces, keepLid: true };
       }
@@ -406,7 +417,7 @@ export function planBuildingRoof(id: string, style: string, heightM: number, min
     if (frame && frame.coverage >= 0.5) {
       // planRoof takes a box (coverage 1), as the bare-deck branch above hands it; the cut restores the outline.
       const box: Rect = { ...frame, coverage: 1, maxDev: 0 };
-      const plan = planRoof(id, style, heightM, minHeightM, box, undefined, year, measured);
+      const plan = planRoof(id, style, heightM, minHeightM, box, undefined, year, measured, own);
       if (plan && plan.kind !== 'sawtooth' && plan.kind !== 'parapet') return { ...plan, pieces: [{ rect: box, plan }], clipToOutline: true };
     }
   }
@@ -1491,7 +1502,10 @@ export function roofPlanForFeature(feature: GeoFeature): RoofPlan | null {
   const measured = typeof p.monumentGable === 'string' && (GABLE_SHAPES as readonly string[]).includes(p.monumentGable) ? p.monumentGable as GableShape : null;
   // Design units (`?designUnits=1`): a segment member's dice are its segment's (designUnits/drawProps.ts); a post-war
   // terrace member's (`?terraceRows=1`, terraceRows.ts) its row's; absent: the pand id.
-  const plan = planBuildingRoof(terraceSeedOf(p) ?? seedIdOf(p), String(p.facadeStyle ?? ''), height, minHeight, ring, tag && honouredRoofTag(tag) ? tag : undefined, Number.isFinite(year) ? year : null, measured, Number.isFinite(Number(p.roofRidgeDeg)) && p.roofRidgeDeg !== null && p.roofRidgeDeg !== '' ? Number(p.roofRidgeDeg) : null);
+  // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's roof kind and rise are its run's
+  // (last in the chain: a terrace row or design unit keeps its own seed); its gables and turret stay its own (`own`).
+  const runSeed = terraceSeedOf(p) || p.designUnit ? null : runDesignOf(p, feature.geometry)?.run ?? null;
+  const plan = planBuildingRoof(terraceSeedOf(p) ?? runSeed ?? seedIdOf(p), String(p.facadeStyle ?? ''), height, minHeight, ring, tag && honouredRoofTag(tag) ? tag : undefined, Number.isFinite(year) ? year : null, measured, Number.isFinite(Number(p.roofRidgeDeg)) && p.roofRidgeDeg !== null && p.roofRidgeDeg !== '' ? Number(p.roofRidgeDeg) : null, runSeed ? seedIdOf(p) : undefined);
   const g = feature.geometry as { type: string; coordinates: number[][][] | number[][][][] };
   const polygon = g.type === 'Polygon' ? g.coordinates : g.coordinates[0];
   // A perimeter deck must not cover an open courtyard.
@@ -1561,7 +1575,7 @@ function decoratedRoofPlan(feature: GeoFeature): Pick<RoofPlan, 'kind' | 'riseM'
   const geometry = feature.geometry;
   if (!geometry || typeof geometry !== 'object') return roofPlanForFeature(feature);
   const p = feature.properties;
-  const key = [p.id, p.facadeStyle, p.height, p.minHeight, p.roofShapeTag, p.roofShape, p.roofPlanned, p.constructionYear, p.monumentGable, p.roofRidgeDeg, p.designUnit ? seedIdOf(p) : terraceSeedOf(p) ?? undefined].map(v => typeof v === 'string' ? `s${v}` : String(v)).join('|');
+  const key = [p.id, p.facadeStyle, p.height, p.minHeight, p.roofShapeTag, p.roofShape, p.roofPlanned, p.constructionYear, p.monumentGable, p.roofRidgeDeg, p.designUnit ? seedIdOf(p) : terraceSeedOf(p) ?? runDesignOf(p, geometry)?.run ?? undefined].map(v => typeof v === 'string' ? `s${v}` : String(v)).join('|');
   let byKey = decoratedPlans.get(geometry);
   if (!byKey) decoratedPlans.set(geometry, byKey = new Map());
   if (byKey.has(key)) return byKey.get(key)!;
@@ -1600,6 +1614,10 @@ export function decorateRoof<T extends GeoFeature>(feature: T): T {
   if (Number(p.roofEavesHeightM) > 0 || (tagged && !honouredRoofTag(p.roofShape) && !p.monumentGable)) return feature;
   const plan = decoratedRoofPlan(feature);
   if (!plan) return feature;
+  // `?flatRoofs` (look/flatRoofs.ts): a mapped 'flat' is a tag, so the dice may draw only what planRoof draws for a flat
+  // roof (its lid, or the flat periods' parapet); any other kind, run seed or not, gives the plain lid at the tile height.
+  // A register or HouseSpec gable (`monumentGable`) still outranks it, as it does any tag.
+  if (p.roofShape === 'flat' && !p.monumentGable && plan.kind !== 'parapet' && flatRoofsOn()) return feature;
   const props: Record<string, unknown> = { ...p, roofPlanned: true, roofShape: plan.kind, roofEavesHeightM: Number(p.height) - plan.riseM };
   if (tagged) props.roofShapeTag = p.roofShape;
   return { ...feature, properties: props as T['properties'] };

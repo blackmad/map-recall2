@@ -28,6 +28,7 @@ import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor,
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
+import { runDesignOf, runHouseSeedOf } from './look/runDesign.js';
 import { paletteFor } from './bayTextures.js';
 import { statedWindowsOfProps, C19_CORRECTED } from './look/c19Windows.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
@@ -50,6 +51,7 @@ import { postwarBrickColour } from './modernFacades.js';
 import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
+import { annexesOn, annexHostOf } from './look/annexes.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
@@ -321,6 +323,14 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
+  // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's storey and ground scale and crown
+  // extras are its run's (the mesher reads it). Off, no run or described: unset, as before.
+  // `?runDesign=groups`: also the house's seeded design group (scale factor and crown); a group of one draws nothing here.
+  const runDesign = runDesignOf(p, feature.geometry);
+  if (runDesign) { building.runDesign = runDesign.run; if (runDesign.group !== runDesign.run) building.runGroup = runDesign.group; }
+  // `?runDesign=houses`: only the storey and ground scale (the run's times the house's own factor); nothing else changes.
+  const runHouse = runHouseSeedOf(p);
+  if (runHouse) building.runHouse = runHouse;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
@@ -715,9 +725,19 @@ export function farFront(b: MeshBuilding, mode: 'walls' | 'extras' | 'coarse' | 
  * wall cells in the parent's style, and its door or garage doors as geometry on its one street wall (annexDoors.ts;
  * the atlas has no door-alone or garage cell). With its parent outside the chunk or bare: its own walls, the doors.
  */
-export type AnnexOf = { parent: string; ownHex?: string; parentMeasured?: boolean; guessHex?: string };
-export function annexDressed(b: MeshBuilding, annex: AnnexOf | undefined, all: readonly MeshBuilding[]): MeshBuilding {
+export type AnnexOf = { parent: string; ownHex?: string; parentMeasured?: boolean; guessHex?: string;
+  /** `?annexes` (look/annexes.ts): a box against its host house. It takes the host's wall colour, tone and cell variant (its
+   *  seed and wall run), period and plain cell, no door, a flat lid at its own height. */
+  linked?: boolean };
+export function annexDressed(b: MeshBuilding, annex: AnnexOf | undefined, all: readonly MeshBuilding[], hosts?: ReadonlyMap<string, MeshBuilding>): MeshBuilding {
   if (!annex) return b;
+  if (annex.linked) {
+    const host = all.find(x => x.id === annex.parent) ?? hosts?.get(annex.parent);
+    if (!host || host.bare || host.plainLayer === undefined) return b;
+    const plain = host.plainLayer;
+    return { ...b, wallHex: host.wallHex, style: host.style, ...(host.period ? { period: host.period } : {}), seed: host.seed ?? host.id, ...(host.wallRun ? { wallRun: host.wallRun } : {}),
+      bare: false, plainWalls: true, plainLayer: plain, layers: { upper: plain, ground: plain, door: plain }, extras: false, groundHex: undefined };
+  }
   const doors = { ...b, oneDoor: true, annexDoor: true, extras: false };
   const parent = all.find(x => x.id === annex.parent);
   if (!parent || parent.bare || parent.plainLayer === undefined) return doors;
@@ -738,7 +758,25 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   // building, by a street, is not a shed: it takes its parent's wall and one door (annexDressed below).
   const annexOn = streetAnnexOn(), annexOf = new Map<string, AnnexOf>();
   let annexPool: Feature[] | undefined;
-  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : f).map(f => { if (!isGardenShed(f, shedStreets, ORIGIN)) return f; const parent = annexOn ? streetAnnexParent(f, annexPool ??= [...features, ...contextFeatures], shedStreets, ORIGIN) : null; if (parent) { const hex = mappedWallHex(f.properties), pf = annexPool!.find(x => String(x.properties.id) === parent); annexOf.set(String(f.properties.id), { parent, ...(hex && wallMeasured(f.properties) ? { ownHex: hex } : {}), ...(hex && !wallMeasured(f.properties) ? { guessHex: hex } : {}), parentMeasured: !pf || wallMeasured(pf.properties) }); return f; } return { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } }; }), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
+  // `?annexes` (look/annexes.ts): a garden shed or facade-less box built against a taller generic-route pand is that
+  // pand's annex: its host's wall, tone and plain cell (annexDressed). Off, or with no such host: as before.
+  const linkOn = annexesOn(), hostBuildings = new Map<string, MeshBuilding>();
+  const linkAnnex = (f: Feature, shed: boolean): boolean => {
+    const p = f.properties;
+    // Coarse chunks drop garden sheds; a shed stays dropped there rather than turn into a far annex.
+    if (!linkOn || (shed && mode === 'coarse') || (!shed && (typeof p.facade === 'string' || p.facadeStyle))) return false;
+    if (p.kitWall || p.kitRoof || p.frontCarrier || p.largeTier || p.industrial || p.monumentGable || p.rowWallOnly || p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain) return false;
+    if (shed && gardenRoomMark(f).gardenRoom) return false;
+    const pool = annexPool ??= [...features, ...contextFeatures];
+    const host = annexHostOf(f, pool, ORIGIN), hf = host ? pool.find(x => String(x.properties.id) === host) : undefined;
+    if (!host || !hf || hf.properties.kitWall || hf.properties.largeTier || hf.properties.frontCarrier) return false;
+    const hb = hostBuildings.get(host) ?? meshBuildingFor(hf, look);
+    if (!hb || hb.bare || hb.industrial || hb.plainLayer === undefined) return false;
+    hostBuildings.set(host, hb);
+    annexOf.set(String(p.id), { parent: host, linked: true });
+    return true;
+  };
+  const marked = withTerraceSeeds(features.filter(f => !isAllotmentHouse(f)).map(f => kiosks?.has(String(f.properties.id)) ? { ...f, properties: { ...f.properties, utilityKiosk: true } } : f).map(f => { if (!isGardenShed(f, shedStreets, ORIGIN)) { linkAnnex(f, false); return f; } const parent = annexOn ? streetAnnexParent(f, annexPool ??= [...features, ...contextFeatures], shedStreets, ORIGIN) : null; if (parent) { const hex = mappedWallHex(f.properties), pf = annexPool!.find(x => String(x.properties.id) === parent); annexOf.set(String(f.properties.id), { parent, ...(hex && wallMeasured(f.properties) ? { ownHex: hex } : {}), ...(hex && !wallMeasured(f.properties) ? { guessHex: hex } : {}), parentMeasured: !pf || wallMeasured(pf.properties) }); return f; } if (linkAnnex(f, true)) return f; return { ...f, properties: { ...f.properties, gardenShed: true, height: shedHeightM(f.properties), ...gardenRoomMark(f) } }; }), (lng, lat) => !!buurtProfileAt(lng, lat), contextFeatures, replanTerraceRoof);
   // Garden rooms need their neighbours (party walls, the main house): only built when the chunk has one.
   const roomContext = mode === 'walls' && marked.some(f => f.properties.gardenRoom) ? gardenRoomContext([...marked, ...contextFeatures]) : null;
   const chunk = buildChunk(marked.filter(f => !(mode === 'coarse' && f.properties.gardenShed)).map(f => {
@@ -783,7 +821,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
       building.streetAppearance = { profiles: localProfiles, look, sourceHeightM: Number(f.properties.height) || building.heightM, year: p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear), mappedWallHex, shopfront: shopfrontOf(p), periodWallHex: periodWallOf(p) };
     }
     return building;
-  }).filter((b): b is MeshBuilding => !!b).map((b, _i, all) => annexOf.size ? annexDressed(b, annexOf.get(b.id), all) : b).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : {});
+  }).filter((b): b is MeshBuilding => !!b).map((b, _i, all) => annexOf.size ? annexDressed(b, annexOf.get(b.id), all, hostBuildings) : b).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || mode === 'rooms' || mode === 'cellRooms' || chunk.record) return chunk;
   const flatLayer = (BAY_LAYER_COUNT) + 3;

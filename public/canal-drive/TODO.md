@@ -53,17 +53,30 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   (`c19Windows`, `modernWindows`) and brick tone at full strength (`brickTone` 1), on by default; zeros restore the
   old draw. The four wall-mesh faults from David's notes 787e77e4, 374b9ece and 4bc14dee (no flag). Needs all four
   bundles (`build:canal-3d` carries the worker flags) and the world recompile.
-- **Ready, waiting on David (one page, `_pruned-sheets/depth-20261211/round11-david/index.html`):**
+- **Ready, waiting on David (one page, `_pruned-sheets/depth-20261211/round11-david/index.html`, built by
+  `map-recall2-worktrees/_integrator-tools/depth-round2-drafts/david-page.mjs`; pinged 2026-12-12 06:40; five decisions since 09:40):**
   - Glass with curtains, blinds and reflections (`?glassView=1`): blind read 5 of 5, then 6 of 6 twice on top of
     the new windows; paired GPU cost +0.10 to +0.27 ms a frame at the two heaviest poses (`?glassCost=1` flips it
     inside one page for measuring). Before default-on: the headed ride gate, and the blemishes (blinds read as flat
     pale cards at the Lennep block and Rozengracht; one bright band at Brederodestraat 25).
   - Post-war wall finish by measurement (`?wallSurface=1`): in the game, 25,786 flat post-war walls → about 3,900;
     21,859 fronts go to brick in a brick colour, 14 to smooth. Blind read on the final code: on at 3 of 3 (high),
-    material right, colour "somewhat off" (too orange, too light). Open before the page: the brick tone correction
-    on fronts the flag moves (lane pass running 2026-12-12).
+    material right, colour "somewhat off" (too orange, too light). With the brick tone correction on moved fronts
+    (f63733fff0): on at 3 of 3 (high) again, colour still "somewhat off" (too light; lightness is held by the
+    2026-10-16 brighter-palette ruling). On the page since 2026-12-12 06:40.
   - No buff brick by dice (`?runBuff=0`): an unmeasured run never draws buff; every other run keeps its wall. Picked
     at 2 of 2 decidable poses.
+  - Flat roofs where the map says flat (`?flatRoofs=1`; 7b306a008e): a raw OSM `roof:shape` flat keeps the flat lid
+    (or a dice parapet) at the tile height and no dice roof; stated roofs still win (measured eaves, planned row and
+    design-unit roofs, monument gables, street recipes, models). Photo reads 23 of 23 flat. Two tiles: 540 pands
+    change, about +569 storeys (249 gain one to two), roof and wall triangles on them 60,433 → 34,153; 494 sit in a
+    wall run of three or more. Blind read at four poses (`round15-flatroofs`): flat at 3 (two medium, one low), no
+    visible difference at 1. Harm named: on the Overtoom the regained block stands over the low houses beside it
+    (one 3DBAG height for the whole pand); six storeys where the photograph has five on the Van Kinsbergenstraat
+    (storey count from height, not this rule). Roofs are baked: needs the world recompile. Decision 4 on the page
+    since 2026-12-12 09:15.
+  - Annexes in the brick of their house (`?annexes=1`; ae766dc050): blind read 3 of 3, each medium; 200 pands on
+    two tiles, +611 triangles; details under note 426e6067 below. Decision 5 on the page.
 - **Wall finish, left over:** no yellow or grey post-war brick swatch (16 of 59 audit crops), so the 8,046 fronts
   that leave a grey pool wall take buff, red or dark; concrete cannot carry panel joints (5 of 97 crops); two white
   streets inside brick pools go to brick (40 fronts in Van Tijenbuurt FB05, 67 in Tuindorp Nieuwendam-West: a
@@ -71,6 +84,66 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
+- **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
+  `docs/handoffs/lane-depth-blank-walls-20261212.md`). What David's notes of 2026-12-11 turned out to be, and where
+  each stands (the notes carry the same text in the feedback queue):
+  - **eb79eb08 and 57364199, block-face side walls: shipped in round 48** (9f8b324d15; the 54 faces re-exported in
+    lane/face-returns-export 6d5834230b / 4383133b06; HISTORY round 48). The face compiler drew windows on the intent's front only. A flank edge with 3 m or more free, seen
+    from a street within 30 m and carrying no glass, now takes the city shader's window grid on its upper storeys
+    (`blockFace/returnGrid.ts`; storey lines and bay pitch follow the front; whole windows only; the ground storey
+    stays plain). Blank by photograph: `BlockFaceHouse.returns: { blank: "<citation>" }`. Off: `CHUNK_RETURNS=0` at
+    compile time (byte-identical), `?chunkReturns=0` at run time. Of 221 installed faces, 54 change: 86 returns, 833
+    windows, 785 m, +1,854 triangles, +37 KB gzip. Read, not drawn: the window box is fixed at 0.44 of the bay by
+    0.5 of the storey with one frame colour (Xenos side: ten even bays where the wall has 15–17 openings a storey);
+    a shop that wraps the corner. Two faces fail to compile with or without it (schuyt-8-16,
+    nieuwendammerdijk-135-163-r1). City-wide list by blank metres: `_pruned-sheets/depth-20261211/blank-walls/pass2/`.
+  - **Next for the returns (agreed with that session, route (a)):** the front's own window width over bay, height
+    over storey and frame colour as material extras read as uniforms outside the program key; absent extras keep
+    today's constants; +18 draws over the 54 chunks, worst +2 (evertsen-91-135, to be shown in a frame-counts run).
+    Ships with a second export of the same faces in a later round. Large recipes' other walls can use it too.
+  - **Second export of the 54 return faces, once route (a) lands:** rerun
+    `scripts/kit-retail/install-returns-faces.sh` so the returns take their front's window proportions and frame
+    colour (today a fixed box and one frame colour; the Xenos side draws ten even bays where the wall has 15–17
+    openings a storey). Frames to compare: `artifacts/depth/returns-sheets/` in the face-returns-export worktree.
+  - **Hudsonhof return drawn as a shop (bug, shop extent):** on evertsen-91-135 a 26 m ground floor of the return is
+    drawn as a Dirk glass shopfront; the panorama shows residential doors and windows. The shop's extent runs past
+    its own unit onto the return; fix it in the shop extent, not in the return grid. Frame:
+    `return-evertsen-085815-hudsonhof.jpg` (pose in `scripts/perf/framePoses.ts`).
+  - **14061b55 (Overtoom): flat roofs drawn too low. Built behind `?flatRoofs` (off), waiting on David** (see the
+    page list above). The building in front of the tower (0363100012062028, 18.2 m) carries OSM `roof:shape` flat;
+    `decorateRoof` treated 'flat' as untagged, the dice gave a school roof with a 6.5 m rise, and the wall stopped at
+    11.7 m. 3DBAG's own roof type would mislead (it calls 40 of the 65 lowest 'slanted'; its eaves and ridge include
+    annexes). 'flat' is never written as a default: it comes from the matched OSM way or the smallest containing
+    coloured OSM outline.
+  - **426e6067 (bare boxes): `?annexes` built (ae766dc050), off, waiting on David.** Of 1,128 facade-less boxes on two
+    tiles 1,058 are garden sheds; a shed or box sharing 3 m or more of wall with a grounded pand at least 1 m taller
+    takes that host's wall colour, tone and plain cell under a flat lid (200 pands change, +611 triangles). A seeded
+    read could not judge it: 12 of 12 sampled annexes stand behind the front row and are not seen from a street.
+    Frames at the note's own spot and two more (`round16-annexes`): the box takes its house's brick; a blind judge
+    picked the flag at 3 of 3 poses, each medium ("disappears into the wall" against "clashes with the red brick";
+    at the one pose where the photograph shows the place the real annex is brown brick like its neighbour). Decision
+    5 on David's page since 2026-12-12 09:40. Not built: the host's ground cell on the annex's street wall (the mesher has no per-wall layer
+    choice); model hosts (a worker cannot tell a face or bespoke host from a generic one; 3 of 142 here; the fix
+    would be a one-byte coverage code per pand in the facts tiles). Garage doors are not built: of twelve
+    street-facing bare boxes read in the panoramas, five are parts of a house or shop front, three or four stand
+    behind a garden wall, one or two are garages, none is a shed.
+  - **3589e9d3 (bars below the window): resolved.** Under today's windows the grille and the painted window agree
+    (sill 1.24 m, head 3.29 m) and chance-drawn grilles are no longer drawn; frame at the note's pose
+    (`round13-notes`). **31ab9a46 (offset grates): fixed in code, frame at its spot owed.**
+  - **Curved fronts (`?curvedFronts`, on by default since 2026-12-12; `=0` off; ef0b14b6fb, 80138c163c):** three or
+    more consecutive narrow facets turning the same way are a curve and keep the run's window grid (whole windows; a
+    lone jog still draws plain); a joint turning under 0.5° continues the run. Blind judge: the curve draw at 3 of 3
+    poses, each high (`round14-curved`). Two tiles: facets given back 786 in 137 pands (267 in 71 before the
+    collinear-joint rule), no triangles. Re-shot with the collinear-joint rule (`round16-curved2`): the Oranje Nassaulaan front (105700 and its two neighbours) is windowed on every storey.
+  - **Still blank upstairs (running, `lane/blank-walls-20261212` pass 4):** `windowlessFacet` tests only the upper
+    row, so a facet too narrow for the preset's upper window keeps its ground windows and is plain above: 603
+    street-facing walls of 7 m or more (473 m, 245 pands) on two tiles after the curve rules (921 before the
+    collinear-joint rule). 98 of them are 1.2 m or wider (159 m); in photographs 10 of 11 such facets carry windows.
+    The atlas has no narrower sibling cell for the families on these walls (one pair exists, canal:6 → canal:5), so
+    `?narrowFacetWindows` (off) squeezes the run's own cell where the squeeze is 0.7 or more (about 77 walls) and
+    leaves the rest plain. The 488 facets under 1.2 m stay plain.
+  - Census of two tiles, walls with no window by street-facing metres: short jogs 3,458 m (blank is right), narrow
+    facets 836 m, one-storey walls 495 m, bare annexes 378 m, block-face returns 313 m.
 - **Accepted, held for triangle headroom:** front doors as real recesses (`?wallOpenings=doors`, 0.2 m deep, picked
   3 of 3 where a door shows; +7,800 triangles a tile, about 13 % of the walls chunk). Flip when the frame-count
   ceilings have room.
@@ -88,8 +161,32 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
   ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
   frame colour in `look/windowSdf.ts`.
-- **Next:** run design (`?runDesign`: crown and storey scale drawn once per run; the window design is already per
-  run); the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
+- **Run design (`?runDesign`, off; merged from `lane/run-design-20261212` e4d4b7b85d): not passed, second pass
+  running.** Storey scale, ground-floor scale, roof kind and crown parts are drawn once per run. On three tiles the
+  first-floor step between neighbours went from a median 0.20 m to 0.00 and runs with one crown from about 1 % to
+  about 55 %; upper floor lines still step a median 0.07–0.17 m where 3DBAG heights differ; 68.8 % of street
+  ensembles draw one crown (the 90 % gate is not met: roof kind still varies with plot shape); roof triangles on run
+  pands +6.8 %, −3.8 %, +10.7 %. Blind read at seven poses (`round12-rundesign`): run design at 4 (Brederodestraat
+  32–60 and one mixed run medium, two low), no difference at 1, **today's draw at the two pinned Brederodestraat
+  poses** ("monotonous, one unbroken cornice and gutter" where the real houses step slightly at most party walls).
+  The run is the right unit for colour and too coarse for design (run 22tm8n has 55 members). **Design groups cannot
+  be read from the data (f5ee4107dc, scripts only):** groups from an Ordekaart segment, else party-wall neighbours of
+  one BAG year, storey count and plot width, were read against panoramas: groups one design at 7 of 10, boundaries a
+  real change of design at 1 of 10 (5 of 10 for segment edges alone); an Ordekaart segment is often a builder's row
+  of varied fronts (Brederodestraat 19–29 is one segment and several designs). `?runDesign=groups` (c43924af56: a seeded
+  partition of the run into groups of a photographed length, median 2 houses; roof on the run, storey scale and crown
+  on the group) was shot three ways at seven poses and ranked blind by two judges on separate shuffles
+  (`round15-rundesign`). **Parked: the judges name the same best draw at 2 of 7 poses** (groups at Brederodestraat
+  25; today's draw on the Javastraat, where the photograph has a real half-storey step). Best counts: groups 4 and 3,
+  today 2 and 2½, run 1 and 1½. What both judges did say: the whole-run draw "reads as one long building" (out), and
+  today's draw has oversized ground-floor jumps ("stretched ground floor", about 170 px) at Brederodestraat 25, 67 and
+  mixed-2zqsw7. Last pass running: `?runDesign=houses`, every house its own design as today, with its ground and
+  storey scale held within ±6 % and ±3 % of the run's value (photo reading: real first-floor steps are 0.1–0.3 m;
+  today's dice allow about 0.7 m). Nothing is stamped into tiles. The 'school' roof on
+  22 long runs is the 1910–1935 style's own table (30 % a tiled hip with a dormer band) rolled once for the run.
+  Needs a world recompile with the flag to show roofs in the baked world; `?world=live` shows it. Brief
+  `docs/handoffs/lane-depth-run-design-20261212.md`.
+- **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
 - **Known misses after round 2:**
   - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
@@ -97,8 +194,13 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     fronts in the canal belt is the candidate; no rule made on one pose.
   - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
     the wider windows reach them, instead of the window stopping at the pier.
-  - The window flags change the storey height on some walls (`storeyM` 2.504 → 2.601 on the traced one; floor
-    cornices move on 991 buildings of 15,989, median 13 mm, string courses on 2,122). Not traced.
+  - The window flags change the storey height on most walls by a little: the eaves band
+    (`threeBuildingMesh.ts` 1340–1342, from the wall-mesh lane) is sized from the drawn window's head and sill, and
+    the storeys share what is left. Tile 8413/5385: 2,739 of 3,656 pands, median 2.0 cm, 90th percentile 6.1 cm, max
+    24.7 cm, 378 over 5 cm. Traced by the run-design lane; an unstated side effect, not a leak, and left as it is.
+  - Found by the run-design lane, for the rows work: house-row series members take their layout scale from the
+    pand's dice (`sid = b.seed ?? b.id`; `rowSeries` never sets the seed), and one member of the Kinkerstraat 1903
+    HouseSpec run draws dice cornice brackets. Both are dice on a described house.
   - The 1981 block on Jacob van Lennepstraat (OSM r3674868) is grey brick with white panel bays and draws dark red
     brick with a window on each 1.7–2 m return, more visible now the windows are larger (read, not drawn: a
     candidate large recipe).
@@ -543,9 +645,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Peters 10203 follow-ups: the Hestiastraat side is partly the generic grid.
   - Leliman Koekoeksplein 14247: w06/w08 window positions not re-measured (2025 panoramas show scaffolding).
   - Next gap-fix round: round 31, after two new-complex rounds (29, 30).
-  - **Monument ensembles programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure. Baseline: 12,420 monument pands (6,701 rijks, 5,719 gemeentelijk), 15.9 % in a bespoke model; ~940 uncovered clusters of 3+ adjacent monument pands, top 50 = 36 % of their exposure (ranking: _integrator-tools/monuments/rank.ts). Lanes finish about 6–12 pands each: brief ensembles of that size, not 40-pand clusters. Bar: fronts from rectified panoramas per front, register text per house, `houseShells` roofs, in-game frame reviewed before merge. Round 1: Kloveniersburgwal 39–55 (10 pands) and Herengracht 174–184 / Keizersgracht 181–183 / Raadhuisstraat 38–50 (11 pands) and Prins Hendrikkade 162–175 (12 pands) and Brouwersgracht 158–160 / Korte Prinsengracht 97–101 (6 pands) Brouwersgracht 122–134 (7 pands), the old Centrum lane's five ensembles (redrawn; the canal-ring boundary is lifted) and Prins Hendrikkade 159–161 / 176 / Rapenburg 41/51 (6 pands) Singel 184–208 and Oudezijds Achterburgwal 133–149 merged; OZA 151–155 + the Oude Hoogstraat south side merged; Driekoningenstraat 1–17 with Singel 210–214 merged. Next by exposure: Binnenkant / Prins Hendrikkade (85 pands, split per front), Rapenburg, Brouwersgracht / Korte Prinsengracht, Geldersekade 7–11, Driekoningenstraat, Walenpleintje.
+  - **Monument ensembles programme (user 2026-12-09):** work down the uncovered monument ensembles inside the A10 (not Noord) by ride exposure. Baseline: 12,420 monument pands (6,701 rijks, 5,719 gemeentelijk), 15.9 % in a bespoke model; ~940 uncovered clusters of 3+ adjacent monument pands, top 50 = 36 % of their exposure (ranking: _integrator-tools/monuments/rank.ts). Lanes finish about 6–12 pands each: brief ensembles of that size, not 40-pand clusters. Bar: fronts from rectified panoramas per front, register text per house, `houseShells` roofs, in-game frame reviewed before merge. Round 1: Kloveniersburgwal 39–55 (10 pands) and Herengracht 174–184 / Keizersgracht 181–183 / Raadhuisstraat 38–50 (11 pands) and Prins Hendrikkade 162–175 (12 pands) and Brouwersgracht 158–160 / Korte Prinsengracht 97–101 (6 pands) Brouwersgracht 122–134 (7 pands), the old Centrum lane's five ensembles (redrawn; the canal-ring boundary is lifted) and Prins Hendrikkade 159–161 / 176 / Rapenburg 41/51 (6 pands) Singel 184–208 and Oudezijds Achterburgwal 133–149 merged; OZA 151–155 + the Oude Hoogstraat south side merged; Driekoningenstraat 1–17 with Singel 210–214 merged. Next by exposure: Binnenkant / Prins Hendrikkade (85 pands, split per front), Rapenburg, Brouwersgracht / Korte Prinsengracht, Driekoningenstraat, Walenpleintje.
   - **Monument round 47 follow-ups (2026-12-12):** Zeeburgerdijk 59–109, Wittenburgergracht 5–71 and Prins Hendrikkade 96–107 merged (HISTORY round 47).
-    - **Geldersekade / Prins Hendrikkade ensemble 7, rows 2–5:** in progress on lane/mon-geldersekade (row 1, the quay front, merged).
+    - **Geldersekade / Prins Hendrikkade ensemble 7, rows 4 and 5:** Binnen Bantammerstraat 3–27, and the Waalsteeg with Geldersekade 75–83. Rows 1–3 (Prins Hendrikkade 96–107, Geldersekade 3–55, Kromme Waal 9–38) merged (HISTORY rounds 47 and 48).
     - **Bergstraat 5 and 11, waiting on David:** no panorama stands within 30 m, so the fronts need an archive photo. The Beeldbank archive search needs the Memorix apiKey from the Beeldbank viewer page; asked of David.
     - **`wallPlanes` audit fix:** `clusterWalls` compares each triangle's own plane offset, so at 16-bit positions a narrow pier's normal error times its distance from the origin puts its plane 0.2–0.9 m off (traced on Zeeburgerdijk panden 14 and 5; three parts allow-listed). The fix (distance to the group plane) fails 137 models and the baseline under the old rule is unknown: run the full landmark audit before and after, then drop the Zeeburgerdijk allow-list entries. Evidence: `artifacts/mon-zbd/audit-after` in the mon-zeeburgerdijk worktree.
   - **Monument round 2 follow-ups (2026-12-11):** westermarkt-1-17 kit gaps: erkers drawn flat (slightly curved), WM1 pui tiles and fascia lettering, capital flutes/studs on 11-15, WM17 frieze inscription, neck-gable window drawn as frame + pane, no neck-on-a-corner part, dormers held in the facade plane by the openings gate. Next fronts: Keizersgracht 202–206 (between KG200 and keizersgracht-208-216), Keizersgracht 218 (1853 pastorie) and 220 (Molkenboer church). Binnenkant: PH 130–141, 120–129, 153–156 + Kalkmarkt, Binnenkant 17–35 and 36–51, Schippersstraat, Buiten Bantammerstraat.
@@ -2783,11 +2885,17 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 ---
 
 ## P1 — The learning model itself
-- **Round 48 queue (after round 47, 2026-12-12):**
+- **Round 49 queue (after round 48, 2026-12-12):**
   - **Frame budget, decide re-pin or trim:** belt-24s and westerkerk were already 5–6 % over their 11-28 pins at
     round 45, and round 46 added about 70–100 k triangles (rooms coplanar separation ~18 k, facade cells +28–42 k,
-    the new Herengracht models +33 k at westerkerk). Either re-pin the ceilings on a CI-measured round-47 frame
-    (never a local-only SHA) or trim; the shadow pass is still not counted in glCounters `byOwner`.
+    the new Herengracht models +33 k at westerkerk). Round 47 measured belt-24s at 1.967 M triangles (ceiling 1.862 M)
+    and westerkerk at 2.400 M (ceiling 2.285 M). Programs at aerial-marineterrein went 32 → 33 against a ceiling of
+    32, not traced. Either re-pin the ceilings on a CI-measured frame (never a local-only SHA) or trim; the shadow
+    pass is still not counted in glCounters `byOwner`.
+  - **Two checks red and outside the gate:** `scripts/check-rasphuispoort-host-opening.ts` and
+    `scripts/check-signature-houseboat-suppression.ts` fail since at least 2026-12-08 (the latter reads
+    `houseboatRepresentation`, which `sea-palace-footprints.json` no longer has). Fix or retire each, then wire it
+    into the gate.
   - **Tests no npm script runs:**
     - The 13 round-46 test files: annexDoors, flags/flagCloth, frontGround, kitRetail/kitBoards, labels/labelSteep,
       modelFronts, routing/roundaboutRings, shopCellRooms, shopCornerWrap, shopFixFlags, shopTrades, streetAnnex,
@@ -2807,7 +2915,7 @@ Snap skips remain: 482 `noSnap`, 70 `noRoute`, 1,276 `missesDeck`.
 - **Kit faces after round 46 (2026-12-12):** the 18 face recompiles with the closed kit pui are installed (HISTORY round 46); only kinker-206-242 was checked in game, so ride two more (a Schuytstraat and a De Clercqstraat face). Still open: the kit-dress `.kd` variant for 85 faces (staged, `kitDressChunks` off; `kitDress` waits on the `shopRooms2` pairing and `install-pending-faces.sh`, 2–3 h in a quiet window) and schuyt-8-16's dormer compile error.
 - **GitHub Pages deploy disabled (David, 2026-12-11):** `gh workflow disable "Deploy to GitHub Pages"`; it uploaded ~590 MB per push and timed out. Firebase/Cloudflare serve the game. Re-enable with `gh workflow enable`; delete the workflow file once the domains are confirmed live.
 - **Markets on iPhone (round 46 shipped them default-on during real hours):** David rides one market on iPhone after deploy; the phone draw-call budget with stalls is unmeasured.
-- **CI (2026-12-11, updated 2026-12-12):** the Frame counts workflow failed on every main push from 12-09; round 46 merged the ci-frame-counts fixes (no redraw when idle, terrace suspend, merged caps, terraces and bike parts) and round 47 the far-form landmark LOD1 beyond 400 m. Still over budget: belt-24s and westerkerk (the re-pin or trim decision is in the round 48 queue under P1). The shadow pass is not counted in glCounters `byOwner` (frame-budget says it is included). GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
+- **CI (2026-12-11, updated 2026-12-12):** the Frame counts workflow failed on every main push from 12-09; round 46 merged the ci-frame-counts fixes (no redraw when idle, terrace suspend, merged caps, terraces and bike parts) and round 47 the far-form landmark LOD1 beyond 400 m. Still over budget: belt-24s and westerkerk (the re-pin or trim decision is in the round 49 queue under P1). The shadow pass is not counted in glCounters `byOwner` (frame-budget says it is included). GitHub Pages deploy timed out on round 43 (Firebase deploy is fine).
 - **Chain sign follow-ups (2026-12-11, lane/shops-onesource-20261211):** logos wider than 6.5:1 (Cafecito, Het Zwarte Fietsenplan, Burger King) are stretched vertically by the aspect clamp; KPN should draw its logo, not lettering; FEBO set red on white (David 12-11); per-branch measured boards (Leidsestraat, Nieuwendijk 220 read charcoal) await his answer; the Leidsestraat FEBO is hosted on another wall (pand 0363100012169543 "nearest"), being fixed in lane/shops-onesource. Lush draws a light green logo where the photo shows a black board with white LUSH. Intertoys XL unverifiable (its panorama shows a neighbour). Simon Meijssen card still lacks the corner tile return and second awning; archetype frames/awnings on cards are invented, not read.
 - **Worker flag list is a hand-kept allowlist copied into four bundles (2026-12-11):** `engine/workerPool.ts` `withWorkerFlags` names every flag the mesh workers may read; it is compiled into three-buildings, building-tiles, own-ground-game and engine, every shop lane edits the same line (merge conflict each time), and a frame run with any of those bundles stale silently shows flag-off (four lanes lost a round to it on 12-11). Replace with one registry module the flags themselves register into (or forward every query parameter), and add a check that all bundles carrying it are rebuilt together.
 - **Bridge follow-ups (F1 2026-11-13, F1b 2026-11-14, HISTORY).** F1b fixed the motorway parapets, the cap steps and the Lelylaan drape.
