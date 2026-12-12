@@ -3,6 +3,28 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Jump to any place with Cmd-K",
+        "text": "Press Cmd-K (Ctrl-K on Windows) and type part of a name to jump to a landmark, a shop or café, or a neighbourhood. Suggestions appear as you type and match without accents, so \"cafe smal\" finds Café ’t Smalle. Pick one with the arrow keys and Enter, and a Free Ride starts there. Streets and canals are not in the list, so the search never gives away a quiz answer.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-place-jump/palette.webp",
+                "alt": "The Cmd-K search box over the ride: typing rijksmus suggests the Rijksmuseum",
+                "caption": "Cmd-K, a few letters, Enter"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Free Ride starts where you are",
+        "text": "When your browser already shares your location and you are in Amsterdam, Free Ride now starts at your own position. Free Ride never asks for location itself. Without it, Free Ride starts at the next of six places in turn: Central Station, the Westerkerk, the Rijksmuseum, the Rembrandt House, the Maritime Museum and the Munt, so two rides in a row no longer open on the same square."
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Feedback saves without waiting",
+        "text": "Save feedback now closes the window straight away and sends the note in the background. If sending fails, a short notice says so, and your note is still there the next time you open feedback."
+    },
+    {
+        "date": "2026-12-12",
         "title": "Windows on corner side walls",
         "text": "Where a block of houses ends at a street corner, its side wall used to stand as blank brick above the shops. A side wall of 3 m or more that faces the street now has windows on its upper storeys, and the ground floor stays plain. 86 walls in 54 blocks changed, about 785 m, among them the Xenos corner on the Bilderdijkstraat, the Hudsonhof and the Willemsparkweg.",
         "where": [

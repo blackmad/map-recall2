@@ -3871,6 +3871,7 @@ All 5,333 origins are published (see HISTORY, 2026-09-30).
 ---
 
 ## P2 — Weight and reach
+- **Cmd-K jump, follow-ups (2026-12-12):** the palette has no on-screen button yet, so phones cannot reach it (`window.CanalPlaceJump.open()` is ready for one). Its strings are English only and not yet in `src/i18n`. It does not search single buildings by address; `click-poi-info` addresses only appear as detail lines.
 - **Shop and street flags still off after round 47 (2026-12-12):**
   - `modelFronts`: model-fronts.json is not published because the tenants are stale.
   - `surveySurface`: built but not yet judged in frames.
