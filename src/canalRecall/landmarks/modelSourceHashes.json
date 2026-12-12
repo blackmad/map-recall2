@@ -1,5 +1,5 @@
 {
-  "toolchain": "ec303913a3405593a1986fb9589e365f746918cbdedd180541a96bad038f9c9a",
+  "toolchain": "2de9b61b4b4a9361e954ef09133f7cca3d62fb3bd32c043312540e872a2670c0",
   "models": {
     "abn-amro-hoofdkantoor": "f58ba5b742ee46bf925102d2283d2a11f012b5fe72beabfbfe96d501e0f2dbd8",
     "academie-theater-dans": "5b5c91048dc7745e97ad910fcefa73c7d397d3949ffc912036642def1b8cb728",
@@ -419,6 +419,7 @@
     "krasnapolsky": "47b1f9243f417f81db8169dd275a2d1ea6957ae23dcf5fd3d52cf23bf939d061",
     "krijtberg": "6e890853efa0662ff1f49ea0a6fed967adcee8d05e2aa9dc3b2112002e0ff09a",
     "kriterion": "ab4788867cd44b091386ebd1c5400b6ab7e863eca2a9911ca0492c60638cad2e",
+    "kromme-waal-9-38": "ed8f913949ec6b150186b39fb17fb6dce8721ae7c937f2fe00195b465f2bc4ba",
     "kuipers-lutmastraat": "d6772b4ac6eed050626389bbd0aa859f31e49b62afcbbfe429e2585fc4593931",
     "kuipers-talmastraat": "1c558090b9c369aea41c69eae0cfbe6865456d80514896fa6b973e095470c4b4",
     "kuipers-vaartstraat": "21852701707fb55918ece97df38102ac1c4c1703b1bd7fd1f6ca6d58ae552cdd",
