@@ -4,6 +4,8 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {frontFlightSteps, stoop, stoopFront} from './canal-front-kit';
+import type {Frame} from './nearbar-kit';
 import source from './prins-hendrikkade-142-152-footprints.json';
 
 /**
@@ -113,6 +115,12 @@ function onStreet(ring: number[][], a: P2, n: P2, tol = 0.4): number[][] {
     .filter((p, i, r) => { const q = r[(i + r.length - 1) % r.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3; });
   const on = (p: number[]) => Math.abs(off(p)) < 1e-6;
   return snapped.filter((p, i) => !(on(p) && on(snapped[(i + snapped.length - 1) % snapped.length]) && on(snapped[(i + 1) % snapped.length])));
+}
+
+/** A stone landing with its steps straight out to the pavement and no railing (as #147 and #142 have). */
+function plainSteps(b: BuildingTools, F: Frame, t: number, w: number, top: number, depth: number, n: number, col: Col) {
+  slab(b, F, t, 0, w, top, depth, col, 0);
+  for (const st of frontFlightSteps(top, depth, n)) slab(b, F, t, 0, w, st.top, st.run + 0.01, col, st.out);
 }
 
 export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingTools) {
@@ -314,7 +322,8 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
       // #149: the cream stone bands, the plaque, the stoop, the segmental crest with its coping
       for (const [y0, y1] of [[4.4, 4.6], [5.4, 5.6], [8.5, 8.7], [12.15, 12.4]]) longBand(t, F, 21.99, 26.76, y0, y1, 0.06, C.stone);
       slab(t, F.f, 24.34, 4.65, 0.75, 0.55, 0.06, C.stone, 0);
-      slab(t, F.f, 22.88, 0, 1.4, 0.75, 0.9, C.plinth, 0);
+      // two steps straight out before the arched door, a rail each side (recording_2025-06-17_08-04-10_04081, June 2025)
+      stoopFront(t, F.f, {t: 22.88, w: 1.4, top: 0.75, depth: 0.5, n: 2, stone: C.plinth, rail: C.roof});
       poly(t, F.f, 24.375, 13.3, segment(2.385, 0.5), 0.35, C.red, -0.35);
       poly(t, F.f, 24.375, 13.3, segment(2.385, 0.5).map(([x, y]) => [x, y + 0.1] as [number, number]), 0.1, C.stone, 0);
       // #148: the raised white cornice with its arched middle, the lunette, the crowning ornament; the stoop
@@ -323,7 +332,8 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
       poly(t, F.f, 29.08, 15.0, segment(0.9, 0.8), 0.3, C.stone, 0);
       gableLight(t, F, 29.08, 1.0, 13.9, 14.7, 0.12, 0);
       slab(t, F.f, 29.08, 15.8, 0.3, 0.35, 0.3, C.stone, 0);
-      slab(t, F.f, 30.6, 0, 1.3, 0.65, 0.9, C.plinth, 0);
+      // the low railed stoop straight out between the basement light wells (04081)
+      stoopFront(t, F.f, {t: 30.6, w: 1.25, top: 0.65, depth: 0.6, n: 2, stone: C.plinth, rail: C.roof});
       // #147: the head moulding of the ground window, the cornice, the attic coping and its two humps with oculi; the stoop
       longBand(t, F, 31.47, 35.6, 1.1, 1.75, 0.1, C.plinth);
       longBand(t, F, 31.6, 35.4, 4.75, 4.95, 0.1, C.stone);
@@ -333,7 +343,8 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
         poly(t, F.f, s, 13.9, segment(0.95, 0.8), 0.3, C.stucco, -0.3);
         poly(t, F.f, s, 14.25, octagon(0.2), 0.05, C.dark, 0);
       }
-      slab(t, F.f, 36.66, 0, 1.6, 1.15, 1.1, C.plinth, 0);
+      // the stone landing with its steps straight out, no railing (04079)
+      plainSteps(t, F.f, 36.66, 1.5, 1.15, 0.4, 3, C.plinth);
       // #146: the lintels of the middle column, the octagonal windows, the bell gable (neck gable stand-in, brick-coped
       // segmental top), its light and the hoist beam; the stoop
       for (const y of [8.95, 11.65]) slab(t, F.f, 40.75, y, 1.55, 0.35, 0.06, C.stone, 0);
@@ -345,29 +356,34 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
         corniceHalf: 1.12, apexY: 18.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.black, trim: C.black});
       gableLight(t, F, 40.75, 0.85, 14.95, 16.1, 0, 1);
       slab(t, F.f, 40.75, 17.2, 0.18, 0.18, 0.7, C.dark, 0);
-      slab(t, F.f, 38.78, 0, 1.6, 0.95, 1.0, C.plinth, 0);
+      // the railed landing, its flight down east along the front over the basement light well (04079)
+      stoop(t, F.f, {t0: 38.1, t1: 39.45, top: 0.95, depth: 1.0, flights: [{t: 39.45, dir: 1, n: 3}], stone: C.plinth, rail: C.roof});
       // #145: the empire door case, the string course, the white entablature
       for (const s of [48.43, 49.83]) slab(t, F.f, s, 1.2, 0.18, 4.85, 0.12, C.stone, 0);
       slab(t, F.f, 49.13, 6.0, 1.6, 0.25, 0.2, C.stone, 0);
       longBand(t, F, 43.99, 50.27, 6.3, 6.45, 0.08, C.stone);
       longBand(t, F, 43.99, 50.27, 14.95, 15.95, 0.12, C.stone);
       longBand(t, F, 43.99, 50.27, 15.95, 16.6, 0.4, C.stone);
-      slab(t, F.f, 49.13, 0, 1.6, 1.2, 1.0, C.plinth, 0);
+      // the railed landing, its flight down west along the front (04076)
+      stoop(t, F.f, {t0: 48.45, t1: 49.85, top: 1.2, depth: 1.1, flights: [{t: 48.45, dir: -1, n: 4}], stone: C.plinth, rail: C.roof});
       // #144: the white door case, the stoop, the carved neck gable with white wing pieces, the neck light, the vases
       for (const s of [54.3, 56.15]) slab(t, F.f, s, 1.2, 0.3, 5.4, 0.15, C.stone, 0);
       slab(t, F.f, 55.23, 6.55, 2.2, 0.2, 0.25, C.stone, 0);
-      slab(t, F.f, 55.0, 0, 2.0, 1.2, 1.1, C.plinth, 0);
+      // the hotel's landing, its red-carpeted flight down west along the front, rails (04076)
+      stoop(t, F.f, {t0: 54.55, t1: 55.75, top: 1.2, depth: 1.1, flights: [{t: 54.55, dir: -1, n: 4}], stone: C.plinth, rail: C.roof});
       neckGable(t, F.f, {x0: 50.3, x1: 56.49, axis: 53.28, neckHalf: 1.55, shoulderY: 14.95, clawTopY: 16.9, corniceY: 19.05, corniceH: 0.15,
         corniceHalf: 1.75, apexY: 19.95, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, trim: C.stone, neck: C.black});
       gableLight(t, F, 53.28, 1.27, 15.05, 16.3, 0, 1);
       for (const s of [50.75, 55.8]) slab(t, F.f, s, 15.5, 0.3, 0.9, 0.3, C.stone, 0);
       // #143: the stoop, the four carved consoles, the attic sill and the straight cornice
-      slab(t, F.f, 58.3, 0, 2.6, 1.45, 1.2, C.plinth, 0);
+      // the landing before the empire door, its flight down west along the front, rails (04073, under scaffolding)
+      stoop(t, F.f, {t0: 57.1, t1: 58.45, top: 1.45, depth: 1.2, flights: [{t: 57.1, dir: -1, n: 4}], stone: C.plinth, rail: C.roof});
       for (const s of [56.75, 58.6, 60.53, 62.45]) slab(t, F.f, s, 15.75, 0.45, 1.75, 0.3, C.stone, 0);
       longBand(t, F, 56.52, 62.7, 15.45, 15.6, 0.1, C.stone);
       longBand(t, F, 56.52, 62.7, 17.5, 18.1, 0.5, C.stone);
       // #142: the stoop, the balcony on consoles with its railing, the lettered band, the frieze with consoles, the cornice
-      slab(t, F.f, 67.6, 0, 2.7, 1.1, 1.2, C.plinth, 0);
+      // the wide stone steps straight out, no railing (04073)
+      plainSteps(t, F.f, 67.6, 2.6, 1.1, 0.7, 3, C.plinth);
       longBand(t, F, 62.7, 66.75, 1.15, 1.85, 0.1, C.plinth);
       longBand(t, F, 68.45, 75.2, 1.15, 1.85, 0.1, C.plinth);
       slab(t, F.f, 68.95, 6.3, 12.4, 0.4, 0.9, C.stone, 0);

@@ -9810,14 +9810,14 @@
   }
  },
  "geldersekade-2-16": {
-  "sourceHash": "5037fa33a19fcea1",
+  "sourceHash": "8bc457acf2581af6",
   "buildVersion": 2,
-  "bytes": 85860,
-  "triangles": 4909,
+  "bytes": 86332,
+  "triangles": 4946,
   "lod2": {
-   "sourceHash": "5037fa33a19fcea1",
+   "sourceHash": "8bc457acf2581af6",
    "buildVersion": 6,
-   "bytes": 16040,
+   "bytes": 16496,
    "triangles": 600,
    "cap": 600
   }
@@ -9836,15 +9836,15 @@
   }
  },
  "nieuwezijds-voorburgwal-159-177": {
-  "sourceHash": "acf8d66ad3b88795",
+  "sourceHash": "50784f657cbba7c8",
   "buildVersion": 2,
-  "bytes": 69432,
-  "triangles": 3926,
+  "bytes": 71660,
+  "triangles": 4091,
   "lod2": {
-   "sourceHash": "acf8d66ad3b88795",
+   "sourceHash": "50784f657cbba7c8",
    "buildVersion": 6,
-   "bytes": 33164,
-   "triangles": 1472
+   "bytes": 33096,
+   "triangles": 1471
   }
  },
  "amstel-127-135": {
@@ -10415,15 +10415,15 @@
   }
  },
  "prins-hendrikkade-171-175": {
-  "sourceHash": "936b740bc68a5daa",
+  "sourceHash": "3e67c3e1d9ab7999",
   "buildVersion": 2,
-  "bytes": 34616,
-  "triangles": 1430,
+  "bytes": 40208,
+  "triangles": 1768,
   "lod2": {
-   "sourceHash": "936b740bc68a5daa",
+   "sourceHash": "3e67c3e1d9ab7999",
    "buildVersion": 6,
-   "bytes": 14764,
-   "triangles": 480,
+   "bytes": 14664,
+   "triangles": 479,
    "cap": 480
   }
  },
@@ -10628,15 +10628,16 @@
   }
  },
  "prins-hendrikkade-142-152": {
-  "sourceHash": "f41baaa0c5ff44e3",
-  "buildVersion": 2,
-  "bytes": 106784,
-  "triangles": 6932,
+  "sourceHash": "2f6fdaff7f1b7015",
+  "buildVersion": 3,
+  "bytes": 123152,
+  "triangles": 8078,
+  "far": true,
   "lod2": {
-   "sourceHash": "f41baaa0c5ff44e3",
+   "sourceHash": "2f6fdaff7f1b7015",
    "buildVersion": 6,
-   "bytes": 12840,
-   "triangles": 373,
+   "bytes": 12884,
+   "triangles": 383,
    "cap": 300
   }
  },
