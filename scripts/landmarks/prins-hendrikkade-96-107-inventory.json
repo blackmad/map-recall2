@@ -1,0 +1,663 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-96-107",
+ "pand": "0363100012182599",
+ "brief": "scripts/landmarks/prins-hendrikkade-96-107-brief.md",
+ "signature": [
+  "p99-bell",
+  "p98-steps",
+  "p101-steps",
+  "p96-bell",
+  "p100-stucco",
+  "p105-top"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 30,
+   "centre": [
+    4.9030015,
+    52.37576
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03855",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p99-side",
+     "kind": "other",
+     "where": "99's east side: four bays, the white cornice, a three-light dormer and the tall chimney in the slate roof",
+     "approxSizeM": [
+      10.4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "cornice(), flatDormer, chimney block"
+    },
+    {
+     "id": "p99-awnings",
+     "kind": "canopy",
+     "where": "99: the red souvenir-shop awnings and fascia lettering",
+     "approxSizeM": [
+      8,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop awnings and lettering"
+     }
+    },
+    {
+     "id": "p100-stucco",
+     "kind": "other",
+     "where": "100 (rm 4151): the white plastered five-bay front under its cornice",
+     "approxSizeM": [
+      10.2,
+      13.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "white wall, five bays, frieze and crown"
+    },
+    {
+     "id": "p100-consoles",
+     "kind": "relief",
+     "where": "100: six consoles under the cornice",
+     "approxSizeM": [
+      0.25,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "plain blocks"
+    },
+    {
+     "id": "p100-roof",
+     "kind": "other",
+     "where": "100: the orange pantile roof and its white dormer",
+     "approxSizeM": [
+      10,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "houseShells roof in pantile colour, kit dormer"
+    },
+    {
+     "id": "p100-rustication",
+     "kind": "relief",
+     "where": "100: the incised rustication lines and the small ornaments over the windows",
+     "approxSizeM": [
+      10,
+      0.05
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "skip": {
+      "reason": "too-small",
+      "note": "incised lines a few cm deep"
+     }
+    },
+    {
+     "id": "p101-steps",
+     "kind": "window-shape",
+     "where": "101 (rm 4153): the stepped gable with white copings",
+     "approxSizeM": [
+      3.3,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "steppedOutline gableWall solid, white copings"
+    },
+    {
+     "id": "p101-blocks",
+     "kind": "other",
+     "where": "101: the white block arches over the storey windows, the block quoins and white bands ('versierd met kleine blokjes')",
+     "approxSizeM": [
+      4.3,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "alternate white blocks on segmental arcs, quoin blocks up both edges, stripesBetween bands"
+    },
+    {
+     "id": "p101-gevelsteen",
+     "kind": "gable-stone",
+     "where": "101: the gevelsteen over the pui",
+     "approxSizeM": [
+      0.6,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "a stone slab; its carving not drawn"
+    },
+    {
+     "id": "p102-cornice",
+     "kind": "relief",
+     "where": "102 (rm 4154): the deep carved cornice on four consoles",
+     "approxSizeM": [
+      5,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "frieze, four console blocks, deep crown; the carving not drawn"
+    },
+    {
+     "id": "p103-cornice",
+     "kind": "relief",
+     "where": "103 (gm 200275): the c.1800 cornice on klossen over C. de Geus' 1938 front",
+     "approxSizeM": [
+      4.4,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03855",
+     "how": "frieze, four blocks, crown"
+    }
+   ]
+  },
+  {
+   "tag": "w02-25",
+   "bearing": 25,
+   "lengthM": 29.4,
+   "centre": [
+    4.90285,
+    52.375947
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03845",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p96-side",
+     "kind": "window-shape",
+     "where": "96's quay side: three storeys, the deep white cornice, two pedimented dormers in the black-glazed pantile roof",
+     "approxSizeM": [
+      11.4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01896",
+     "how": "cornice(), kit dormers, houseShells saddle along the quay"
+    },
+    {
+     "id": "p96-umbrellas",
+     "kind": "canopy",
+     "where": "96: the terrace umbrellas on the quay",
+     "approxSizeM": [
+      3,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-30_05-16-46_01896",
+     "skip": {
+      "reason": "temporary",
+      "note": "terrace furniture"
+     }
+    },
+    {
+     "id": "p97-lijst",
+     "kind": "other",
+     "where": "97 (rm 4149): the tall plain cream lijst over four storeys",
+     "approxSizeM": [
+      6.1,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "frieze band and crown"
+    },
+    {
+     "id": "p98-steps",
+     "kind": "window-shape",
+     "where": "98 (gm 200274, 1890): the stepped gable with stone copings, the window across its foot",
+     "approxSizeM": [
+      3.4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "steppedOutline gableWall solid, stone copings per tread"
+    },
+    {
+     "id": "p98-niche",
+     "kind": "relief",
+     "where": "98: the blind half-round niche over the gable window",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "stone half-ring"
+    },
+    {
+     "id": "p98-speklagen",
+     "kind": "other",
+     "where": "98: stone bands and blocks at the window heads and sills",
+     "approxSizeM": [
+      6,
+      0.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "stripesBetween at the heads and sills; the alternating blocks as continuous bands"
+    },
+    {
+     "id": "p98-anchors",
+     "kind": "other",
+     "where": "98: the curled wall anchors (register: 'gekrulde muurankers')",
+     "approxSizeM": [
+      0.2,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "skip": {
+      "reason": "too-small",
+      "note": "under 0.4 m, dark on dark brick"
+     }
+    },
+    {
+     "id": "p98-awning",
+     "kind": "canopy",
+     "where": "98: the green bakery awning",
+     "approxSizeM": [
+      4.5,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop awning"
+     }
+    },
+    {
+     "id": "p99-bell",
+     "kind": "window-shape",
+     "where": "99 (rm 4150): the bell gable with its white outline over the quay front",
+     "approxSizeM": [
+      4.9,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "bell() with a white rollaag band, squareFrontTops to its foot"
+    },
+    {
+     "id": "p99-oeils",
+     "kind": "window-shape",
+     "where": "99: the two seventeenth-century oeils-de-boeuf beside the gable window (the register's reason)",
+     "approxSizeM": [
+      0.6,
+      0.75
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "white rings with dark lights"
+    },
+    {
+     "id": "p99-hoist",
+     "kind": "other",
+     "where": "99: the hoist beam in the bell",
+     "approxSizeM": [
+      0.3,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "drawHoistBeam"
+    },
+    {
+     "id": "p99-vases",
+     "kind": "sculpture",
+     "where": "99: the small white vases on the bell's shoulders",
+     "approxSizeM": [
+      0.4,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03845",
+     "how": "footScroll blocks"
+    }
+   ]
+  },
+  {
+   "tag": "w03-216",
+   "bearing": 216,
+   "lengthM": 22.1,
+   "centre": [
+    4.902734,
+    52.375414
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01921",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-36",
+   "bearing": 36,
+   "lengthM": 17.2,
+   "centre": [
+    4.902763,
+    52.375401
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01911",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-102",
+   "bearing": 102,
+   "lengthM": 15.1,
+   "centre": [
+    4.9028885,
+    52.3754225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03863",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p105-top",
+     "kind": "window-shape",
+     "where": "105 (rm 4155): the pointed rollagentop under its white crown block",
+     "approxSizeM": [
+      6,
+      3.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "polygon gable solid and a white crown slab; the rollagen coping not drawn separately"
+    },
+    {
+     "id": "p105-lisenen",
+     "kind": "colonnade",
+     "where": "105: the brick pilasters between the bays and the large white arch blocks",
+     "approxSizeM": [
+      0.45,
+      5.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "brick pilaster slabs 6 cm proud, white key and impost blocks"
+    },
+    {
+     "id": "p105-pui",
+     "kind": "colonnade",
+     "where": "105: the white XIX A pui with four pilasters and an entablature",
+     "approxSizeM": [
+      7.5,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "pilaster slabs, cornice"
+    },
+    {
+     "id": "p106-cornice",
+     "kind": "relief",
+     "where": "106 (rm 4156): the white cornice on four consoles over the near-black front",
+     "approxSizeM": [
+      7.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "frieze, four console blocks, crown"
+    },
+    {
+     "id": "p107-entablature",
+     "kind": "relief",
+     "where": "107 (rm 4157): the white entablature with its block frieze",
+     "approxSizeM": [
+      7.5,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "architrave, frieze with a row of small blocks, crown"
+    },
+    {
+     "id": "p107-dormer",
+     "kind": "other",
+     "where": "107: the white attic dormer with its curved cheeks",
+     "approxSizeM": [
+      2.2,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "kit dormer with a pitched cap; the curved cheeks not drawn"
+    },
+    {
+     "id": "p107-ground",
+     "kind": "window-shape",
+     "where": "107: the banded ground storey, three segmental-arched openings",
+     "approxSizeM": [
+      7.5,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "how": "white bands between the openings, segmental heads"
+    },
+    {
+     "id": "p107-kiosk",
+     "kind": "other",
+     "where": "the advertising column before 107",
+     "approxSizeM": [
+      1.5,
+      3.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "skip": {
+      "reason": "temporary",
+      "note": "street furniture, not the building"
+     }
+    },
+    {
+     "id": "p105-tree",
+     "kind": "other",
+     "where": "the street tree before 105 hides its upper storeys in summer",
+     "approxSizeM": [
+      6,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03863",
+     "skip": {
+      "reason": "not-visible",
+      "note": "upper storeys read from the January 2025 boat run instead"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-27",
+   "bearing": 27,
+   "lengthM": 14.7,
+   "centre": [
+    4.9028515,
+    52.3756475
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01906",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-207",
+   "bearing": 207,
+   "lengthM": 11.7,
+   "centre": [
+    4.9028805,
+    52.3756515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01915",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-102",
+   "bearing": 102,
+   "lengthM": 7.4,
+   "centre": [
+    4.9028554,
+    52.3753235
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03863",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-289",
+   "bearing": 289,
+   "lengthM": 4.7,
+   "centre": [
+    4.902621,
+    52.375977
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03727",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p96-bell",
+     "kind": "window-shape",
+     "where": "96 / Geldersekade 1: the bell gable over the Geldersekade front, white rollaag edge, the gable window across its foot",
+     "approxSizeM": [
+      3.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03727",
+     "how": "bell() with a white rollaag band; squareFrontTops levels the front at the bell's foot"
+    },
+    {
+     "id": "p96-scrolls",
+     "kind": "sculpture",
+     "where": "96: the white scroll blocks on the shoulders either side of the bell",
+     "approxSizeM": [
+      0.6,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03727",
+     "how": "footScroll blocks with a disc"
+    },
+    {
+     "id": "p96-hoist",
+     "kind": "other",
+     "where": "96: the hoist beam with its white hood crossing the bell's neck",
+     "approxSizeM": [
+      0.3,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_03727",
+     "how": "drawHoistBeam with a hood"
+    },
+    {
+     "id": "p96-bay",
+     "kind": "window-shape",
+     "where": "96: the left bay on BAG's turned corner, its window column and the white oculus over it",
+     "approxSizeM": [
+      1.7,
+      13.4
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-17_08-04-10_03727",
+     "how": "drawn on BAG's 1.7 m north-west edge (the photo reads the front flat); oculus as a white ring"
+    },
+    {
+     "id": "p96-sign",
+     "kind": "sign",
+     "where": "96: the 'la Gauche' lettering over the pui",
+     "approxSizeM": [
+      4,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_03727",
+     "skip": {
+      "reason": "temporary",
+      "note": "restaurant lettering, changes with the tenant"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w10-102",
+   "bearing": 102,
+   "lengthM": 4.3,
+   "centre": [
+    4.9029465,
+    52.375597
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03858",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-26",
+   "bearing": 26,
+   "lengthM": 3.4,
+   "centre": [
+    4.9028475,
+    52.3757325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01904",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-206",
+   "bearing": 206,
+   "lengthM": 3.3,
+   "centre": [
+    4.902853,
+    52.3757504
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002993_pano_0001_000131",
+   "capturedAt": "2023-03-13",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

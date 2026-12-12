@@ -1,0 +1,35 @@
+{
+ "id": "prins-hendrikkade-96-107",
+ "name": "Prins Hendrikkade 96-107",
+ "heightMetres": 19,
+ "galleryView": {"yawDeg": 60, "pitchDeg": 12},
+ "bagYear": 1770,
+ "surveyedSource": "BAG pand 0363100012182599 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 11 panden",
+ "identity": {
+  "addresses": "panden 0363100012182599 Prins Hendrikkade 96 / Geldersekade 1; 0363100012182597 Prins Hendrikkade 97; 0363100012571658 Prins Hendrikkade 98; 0363100012182600 Prins Hendrikkade 99; 0363100012171922 Prins Hendrikkade 100; 0363100012171918 Prins Hendrikkade 101; 0363100012182440 Prins Hendrikkade 102; 0363100012182439 Prins Hendrikkade 103; 0363100012182444 Prins Hendrikkade 105; 0363100012571672 Prins Hendrikkade 106; 0363100012182443 Prins Hendrikkade 107 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 1126 (96), 4149 (97), 4150 (99), 4151 (100), 4153 (101), 4154 (102), 4155 (105), 4156 (106), 4157 (107); gemeentelijke monumenten 200274 (98), 200275 (103); monument ensemble 7 (Geldersekade / Prins Hendrikkade), row 1"
+ },
+ "materialOverrides": {
+  "copper": "#6b4f43",
+  "greyBrick": "#6e5348",
+  "bronze": "#76614f",
+  "brick": "#7d5f52",
+  "pink": "#7a5345",
+  "ochre": "#5e463d",
+  "sandstone": "#4a3d38",
+  "gold": "#6a4a3e",
+  "blue": "#3f4244",
+  "green": "#5f4237",
+  "stone": "#e8e5db",
+  "frame": "#ece9e0",
+  "dark": "#2a2b29",
+  "slate": "#575d5d",
+  "red": "#b0664a",
+  "concrete": "#3c3a37",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Prins Hendrikkade 96-107",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ }
+}
