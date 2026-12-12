@@ -115,7 +115,14 @@ export interface StripOptions {
   owned?: (x: number, y: number) => boolean;
   /** Only stations inside this test emit (the cell's own square); all of them are read. */
   emits?: (p: Vec2) => boolean;
+  /**
+   * Plan only the stations within STRIP_WINDOW_M of this rectangle [x0, y0, x1, y1] (the cell's square): a mouth is at
+   * most STRIP_MOUTH_MAX_M long and the smoothing a few stations, so a strip inside the rectangle comes out the same.
+   */
+  window?: readonly [number, number, number, number];
 }
+/** The margin a planning window keeps round its rectangle, metres (> STRIP_MOUTH_MAX_M + the smoothing). */
+export const STRIP_WINDOW_M = 40;
 
 /**
  * Lay the strips of every chain of `ways` into `m` (the cell's `cycle` layer). `height`: the surface the markings lie on.
@@ -133,12 +140,24 @@ export function laneStrips(m: MeshArrays, ways: readonly LocalWay[], index: Road
 export interface Strip { pts: Vec2[]; wid: number[]; lift: number[]; /** The OSM cycleways it runs along. */ ways: number[] }
 
 /** The strips of every chain of `ways` (stats without `strips` and `metres`, which count what a cell emits). */
-export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts: Pick<StripOptions, 'owned'> = {}): { strips: Strip[]; stats: StripStats } {
+export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts: Pick<StripOptions, 'owned' | 'window'> = {}): { strips: Strip[]; stats: StripStats } {
   const stats = emptyStripStats(), raisedLift = SIDEWALK_TOP - LIFT.carriageway, out: Strip[] = [];
   const cosMax = Math.cos(THROUGH_MAX_TURN_DEG * Math.PI / 180);
   const crossings = new Set(ways.filter(w => STRIP_CROSSING.has(w.tags.crossing ?? '') || ((w.tags.cycleway === 'crossing' || w.tags.footway === 'crossing') && w.tags.crossing !== 'unmarked' && w.tags.crossing !== 'no')).map(w => w.id));
+  const win = opts.window, inWin = (q: Vec2) => !win || (q[0] >= win[0] - STRIP_WINDOW_M && q[0] <= win[2] + STRIP_WINDOW_M && q[1] >= win[1] - STRIP_WINDOW_M && q[1] <= win[3] + STRIP_WINDOW_M);
+  // The chains' stations, cut to the window's runs (the stations keep their places along the chain).
+  const runs: Station[][] = [];
   for (const chain of cycleChains(ways)) {
-    const S = chainStations(chain), n = S.length;
+    const all = chainStations(chain);
+    if (!win) { runs.push(all); continue; }
+    for (let i = 0; i < all.length;) {
+      if (!inWin(all[i].p)) { i++; continue; }
+      let j = i; while (j + 1 < all.length && inWin(all[j + 1].p)) j++;
+      runs.push(all.slice(i, j + 1)); i = j + 1;
+    }
+  }
+  for (const S of runs) {
+    const n = S.length;
     if (n < 2) continue;
     stats.chains++;
     const cls = S.map(s => index.classAt(s.p[0], s.p[1]));

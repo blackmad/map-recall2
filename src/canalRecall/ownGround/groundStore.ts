@@ -100,6 +100,7 @@ import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
+import { TRAM_PLATFORMS_FILE, type Platform, type TramPlatformsExtract } from './stopIslands.js';
 import { placePiers, pierTopAt, type PiersExtract, type PlacedPier } from './piers.js';
 
 /** The game's local frame (galleryPipeline.toLocal), duplicated so the worker bundle stays small. */
@@ -308,6 +309,8 @@ export class GroundStore {
   private readonly courtyards = new Map<string, Promise<CourtyardsCell | null>>();
   private readonly openGround = new Map<string, Promise<OpenGroundCell | null>>();
   private readonly extras = new Map<string, Promise<GroundExtrasCell | null>>();
+  /** stopIslands (`?stopIslands=1`): the OSM platforms of tram-platforms-v1 in local metres, with their bboxes; empty when off or unpublished. */
+  private platforms: { p: Platform; box: [number, number, number, number] }[] = [];
   /** Polder water levels (null: the extract has none, every polygon sits at WATER_Z). */
   waterLevels: WaterLevels | null = null;
   /** Resident cells' water, for `waterZAt`. */
@@ -409,6 +412,7 @@ export class GroundStore {
       evidence: ask<unknown>(this.options.roads === true, `${EXTRACTS.marks}/${PHOTO_EVIDENCE_FILE}`),
       courtyards: ask<CourtyardsManifest>(this.options.courtyards !== false, `${EXTRACTS.courtyards}/cells.json`),
       extras: ask<GroundExtrasManifest>(this.options.groundExtras !== false && !this.options.prepareOnly, `${GROUND_EXTRAS_EXTRACT}/cells.json`),
+      platforms: ask<TramPlatformsExtract>(trialOn(this.options.trials, 'stopIslands') && !this.options.prepareOnly, TRAM_PLATFORMS_FILE),
       clipped: ask<OpenGroundManifest>(!(this.options.openGround === false || this.options.prepareOnly || this.options.openGroundClip === false), `${OPEN_GROUND_CLIPPED_EXTRACT}/cells.json`),
     };
     const [relief, elevation, bridges, manifest, levels] = await Promise.all([
@@ -448,6 +452,11 @@ export class GroundStore {
     this.openGroundCells = new Set(openGround?.version === 1 ? openGround.cells : []);
     const extras = await early.extras();
     this.extrasCells = new Set(extras?.version === 1 ? extras.cells : []);
+    const platforms = await early.platforms();
+    if (platforms?.version === 1) this.platforms = platforms.features.map(f => {
+      const pts = f.g.map(q => toLocal(q[0], q[1])) as Vec2[];
+      return { p: { k: f.k, tram: f.tram, pts }, box: [Math.min(...pts.map(q => q[0])), Math.min(...pts.map(q => q[1])), Math.max(...pts.map(q => q[0])), Math.max(...pts.map(q => q[1]))] as [number, number, number, number] };
+    });
     this.waterLevels = levels?.version === 1 ? levels : null;
     this.relief = relief;
     this.elevation = elevation;
@@ -1458,6 +1467,8 @@ export class GroundStore {
       // ground-extras-v1 only where the cell has some: a cell without (or `?groundExtras=0`) builds byte-identical to before.
       ...(extras ? { extras } : {}),
       ...(this.options.motorSigns !== false ? { motorSigns: true } : {}),
+      // stopIslands: the OSM platforms near the cell (only with the trial on and the extract published).
+      ...(this.platforms.length ? { platforms: this.platforms.filter(q => near(q.box)).map(q => q.p) } : {}),
       ...(this.options.laneAlign === false ? { laneAlign: false } : {}),
       ...(rails.length ? { rails, railsAround: railsAround.flat(), ...(railPlatforms.length ? { railPlatforms } : {}), ...(this.options.railLevels === false ? { railLevels: false } : {}), ...(this.options.railBridges === false ? { railBridges: false } : {}), ...(this.options.railLegacy ? { railLegacy: true } : {}), ...(this.options.railOnStreet === false ? { railOnStreet: false } : {}), ...(this.options.railUnderStreets === false ? { railUnderStreets: false } : {}), ...(this.options.railIslands === false ? { railIslands: false } : {}), ...(this.options.railAbutments === false ? { railAbutments: false } : {}), ...(this.options.railSpans === false ? { railSpans: false } : {}), ...(this.options.railRamps === false ? { railRamps: false } : {}), ...(this.options.railSpanHeadroom !== undefined ? { railSpanHeadroom: this.options.railSpanHeadroom } : {}), ...(this.crossings ? { crossings: true } : {}) } : {}),
       project: p => toLocal(p[0], p[1]),

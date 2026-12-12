@@ -42,7 +42,7 @@ import { COURTYARD_SURFACES, type CourtyardsCell } from './courtyards.js';
 import { OPEN_GROUND_COVERS, OPEN_GROUND_DRAPE, OPEN_GROUND_LAYER, OPEN_GROUND_LIFT, type OpenGroundCell } from './groundSurface.js';
 import { cycleThrough, meshCover, type ThroughStats } from './cycleThrough.js';
 import { laneStrips, type StripStats } from './laneStrips.js';
-import { findStopIslands, stopIslandMeshes, type StopIslandStats } from './stopIslands.js';
+import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats } from './stopIslands.js';
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
@@ -246,6 +246,8 @@ export interface CellInput {
   laneAlign?: boolean;
   /** G1 / G3 signs where a road closed to bikes begins (groundExtras.ts motorEntrySigns); absent: `?motorSigns=0`. */
   motorSigns?: boolean;
+  /** stopIslands (`?stopIslands=1`): OSM platforms near the cell (tram-platforms-v1); an island one lies on is a stop. */
+  platforms?: Platform[];
   project: (lngLat: [number, number]) => Vec2;
 }
 
@@ -470,7 +472,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
       const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
-      const isl = stopIslandMeshes(roadIndex, findStopIslands(roadIndex, trams), trams, onLand);
+      const isl = stopIslandMeshes(roadIndex, findStopIslands(roadIndex, trams), trams, onLand, input.platforms ?? []);
       add('paving', isl.paving, 'bgtFoot'); add('kerb', isl.kerb, 'bgtFoot'); add('paint', isl.paint, 'bgtFoot');
       stopIslandStats = isl.stats;
     }
@@ -769,7 +771,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const carryRed = input.bridgeGaps !== false && input.bridgeCarry !== false, dedupe = input.redDedupe !== false;
     if (trialOn(input.trials, 'laneStrips')) {
       // laneStrips: one strip per cycleway chain across the mouths; the bridge ways keep cycleThrough's carried bands.
-      strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
+      strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
       if (carryRed) through = cycleThrough(red, ways, w => own.has(w.id) && isBridgeWay(w), roadIndex, onMark, { bridges: true, deckHeight: surface.height, ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
     } else through = cycleThrough(red, ways, w => own.has(w.id), roadIndex, onMark, { ...(carryRed ? { bridges: true, deckHeight: surface.height } : {}), ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
     add('cycle', red, 'cycleThrough');
