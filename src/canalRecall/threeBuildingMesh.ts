@@ -390,7 +390,7 @@ export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs:
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 /** Census hook (lane F): each wall facet that draws plain wall because it cannot hold a window (windowlessFacet). */
 export const windowlessProbe: { sink?: (id: string, lenM: number, street: boolean) => void } = {};
-/** Census hook (`?curvedFronts=1`): a narrow facet of a curve that keeps the run's grid instead of plain wall, with the
+/** Census hook (`?curvedFronts`, on by default): a narrow facet of a curve that keeps the run's grid instead of plain wall, with the
  *  windows of the upper row that land on it. */
 export const curvedFacetProbe: { sink?: (id: string, lenM: number, street: boolean, windows: number) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
@@ -1477,7 +1477,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       // Post-1965 kit, round 2 (postwarKit/curve.ts): the facets of a curved run carry the kit's continuous parts, short
       // ones too, and run them through the joints. Only for a kit pand with geometry; absent, nothing changes.
       const curvedK = b.postwarKit ? curvedRunEdges(run.map(r => r.e)) : null;
-      // `?curvedFronts=1` (bentFrontFacets.ts curvedFacets): the narrow facets of a curve keep the run's grid.
+      // `?curvedFronts` (on by default; bentFrontFacets.ts curvedFacets): the narrow facets of a curve keep the run's grid.
       const windowRow = b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper);
       const curveSet = curvedFrontsOn() && !compound && !regular && !terrace && layout.storeys > 0 && !units && !edgeGrid && !b.recipe && !b.designSlice && !b.plainWalls && b.plainLayer !== undefined ? curvedFacets(run.map(r => r.e), bw, windowRow) : null;
       run.forEach(({ e }, k) => {
