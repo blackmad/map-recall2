@@ -161,7 +161,7 @@ test('supported balcony assembly selects grouped tall glazing and residential gr
 
 test('paired transom glazing draws a vertical divider as well as the upper transom', () => {
   const rects:number[][]=[];
-  const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}})}, {get(target,key){if(key in target)return target[key as keyof typeof target];return (...a:number[])=>{if(key==='fillRect')rects.push(a)}},set:()=>true});
+  const ctx=new Proxy({createLinearGradient:()=>({addColorStop(){}}),createImageData:(w:number,h:number)=>({data:new Uint8ClampedArray(w*h*4)})}, {get(target,key){if(key in target)return target[key as keyof typeof target];return (...a:number[])=>{if(key==='fillRect')rects.push(a)}},set:()=>true});
   const previous=globalThis.document;
   globalThis.document={createElement:()=>({getContext:()=>ctx})} as unknown as Document;
   try {
