@@ -112,4 +112,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'narrow-facet-107090', center: [4.862304505412052, 52.3552637666553], zoom: 20.639269764844105, bearing: 111, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'grates-swapfiets-31ab9a46', center: [4.8707416604047165, 52.370260225543056], zoom: 20.638782357626933, bearing: 89, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
  { name: 'return-grid-evertsen-91-135', center: [4.853344751938132, 52.37031368939119], zoom: 20.63877670716613, bearing: 231, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'note-1038017a-hart-bars', center: [4.902003506473714, 52.36579574365865], zoom: 20.638933829083243, bearing: 343, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'note-742e70e9-rokin-bars', center: [4.892346892850566, 52.37020509354973], zoom: 20.63878510119055, bearing: 280, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'note-d0092e2e-rokin-accents', center: [4.89236409462266, 52.37041542113495], zoom: 20.638782357626933, bearing: 329, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];

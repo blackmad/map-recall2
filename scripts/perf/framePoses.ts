@@ -185,6 +185,13 @@ export const DEPTH_POSE_DEFS = [
   // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
   // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
  { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
+  // Lane windows-accents (2026-12-12): David's notes of the morning at the riders' own poses (context.player through the
+  // note's map centre). 1038017a: H'ART (Amstelhof, 0363100012165553, bespoke GLB) on the right, glazing bars off their
+  // panes; 742e70e9: Rokin west side across the road, a generic front with skewed bars and black wall anchors;
+  // d0092e2e: the Rokin corner block (0363100012175309, described) with cream bands and a sandstone corner block.
+ { name: 'note-1038017a-hart-bars', at: [4.902092, 52.365619] as LngLat, headingDeg: 343 },
+ { name: 'note-742e70e9-rokin-bars', at: [4.892645, 52.370173] as LngLat, headingDeg: 280 },
+ { name: 'note-d0092e2e-rokin-accents', at: [4.89252, 52.370257] as LngLat, headingDeg: 329 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
