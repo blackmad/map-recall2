@@ -14,7 +14,7 @@ import { prepareWays, resolvePriorSidewalks, type LocalWay } from './streets.js'
 import { laneStrips, planLaneStrips } from './laneStrips.js';
 import { emptyMesh } from './drape.js';
 import { findStopIslands, isStop, TRAM_PLATFORMS_FILE } from './stopIslands.js';
-import { DIP_BLEND_M, fillAt, planStreetDips, type DipWay } from './streetDips.js';
+import { DIP_BLEND_M, fillAt, loadFill, planStreetDips, storeFill, STREET_DIPS_EXTRACT, type DipCellFile, type DipWay } from './streetDips.js';
 import type { Vec2 } from './surface.js';
 
 const ROOT = 'public/data/extracts/amsterdam';
@@ -179,4 +179,28 @@ test('laneStrips round 3: a cell plans only a window round its square, and draws
   assert.deepEqual([...b.positions], [...a.positions]);
   assert.deepEqual([...b.indices], [...a.indices]);
   assert.ok(sb.chains < sa.chains, `the window plans fewer chain runs (${sb.chains} < ${sa.chains})`);
+});
+
+test('streetDips round 4: street-dips-v1 holds the planned fills (1 cm), and a store reads them without planning', async () => {
+  const at = toLocal(4.848452, 52.358243);
+  const planner = new GroundStore(read, { parks: false, roads: false, rails: false });
+  await planner.init();
+  const key = planner.cellAt(at[0], at[1]), { fills } = await planner.planDipsCell(key);
+  assert.ok(fills.some(f => f.culvert && f.ways.includes(122528707)), 'the Lelylaan culvert is planned');
+  // Stored and loaded: the same fill to 1 cm, the water mask exactly.
+  for (const f of fills) {
+    const g = loadFill(storeFill(f));
+    assert.equal(g.id, f.id); assert.equal(g.pts.length, f.pts.length); assert.equal(g.culvert, f.culvert);
+    assert.ok(g.pts.every((p, i) => Math.hypot(p[0] - f.pts[i][0], p[1] - f.pts[i][1]) < 0.01));
+    assert.ok(g.z.every((z, i) => Math.abs(z - f.z[i]) < 0.001));
+    assert.deepEqual(g.wet ? [...g.wet] : null, f.wet ? [...f.wet] : null);
+  }
+  // The published extract: the cell's file holds the same fills, and a store with the trial places them.
+  const published = existsSync(join(ROOT, STREET_DIPS_EXTRACT, 'cells.json'));
+  if (!published) return;
+  const file = JSON.parse(gunzipSync(readFileSync(join(ROOT, STREET_DIPS_EXTRACT, 'cells', `${key}.json.gz`))).toString()) as DipCellFile;
+  assert.deepEqual(file.fills.map(f => f.id).sort(), fills.map(f => f.id).sort(), 'the published cell matches the planner (re-stage: npx tsx scripts/own-ground/stage-street-dips.ts --publish)');
+  const store = new GroundStore(read, { parks: false, roads: false, rails: false, trials: { streetDips: true } });
+  await store.init(); await store.prepareCell(key);
+  assert.ok(store.surface.fills.some(f => f.culvert && f.ways.includes(122528707)));
 });
