@@ -13,6 +13,7 @@
 # Round 46 (f2a62dd685) brought 13 more before this check was on main: 272 in all. Those 13 pass (2026-12-12).
 # Round 47 (6137e72717) put 9 of the list into gate steps, two of the red ones among them (contemporaryFamily,
 # contemporaryFamilyOn), and brought 2 more, which pass: 265 in all, 20 red.
+# Round 48 (6a2f715a57) brought 1 more, which passes: 266 in all.
 #
 # A test that must stay out of the gate (it needs the network, the source archive, a browser) gets a comment on
 # its line saying so.
@@ -127,6 +128,7 @@ src/canalRecall/collection/poiCollection.test.ts
 src/canalRecall/compoundFrontageLayout.test.ts
 src/canalRecall/compoundNativeFrontage.test.ts
 src/canalRecall/coverage/ring.test.ts
+src/canalRecall/curvedFacets.test.ts  # came with round 48 (6a2f715a57), before this check was on main; passes
 src/canalRecall/designUnits/designUnits.test.ts
 src/canalRecall/designUnits/draw.test.ts  # red on 2026-12-12: assertion: "flag off: decorated features and mesh are byte-identical to the base"
 src/canalRecall/designUnits/segments.test.ts
