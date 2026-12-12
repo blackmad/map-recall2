@@ -371,10 +371,10 @@
      "triangles": 1496
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-32-52-r1.kr.glb?asset=df193242ecceda62",
-     "sha256": "df193242ecceda623e9d8c19e9df1187e8b93408ed85991d929c455383b81903",
-     "bytes": 192876,
-     "triangles": 7860,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-32-52-r1.kr.glb?asset=ef14ec651d089c6c",
+     "sha256": "ef14ec651d089c6c4a875137e49a2093292ed95c2bcebb9b34721f12f69da586",
+     "bytes": 201728,
+     "triangles": 8064,
      "asOf": "2026-11-14"
     }
    }

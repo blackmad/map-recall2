@@ -15,6 +15,26 @@
 - **Left broken, as it already was.** The Da Costa neighbourhood server (`scripts/da-costa-block/serve-neighbourhood.mjs`) still calls the removed `publish-demo.ts` and serves the removed panorama audit; the study it served was retired on 2026-10-01 (TODO).
 - **Gate.** 1,117 passed, 0 failed in 3.1 minutes on main `f326b581c1` plus this change; `test:check-canal` 70/70; lint green; `server.ts` loads; no npm script names a removed file.
 
+## Round 53 (2026-12-12): face fronts repaired, kit-retail variants gated, CI look stall
+
+- **Face fronts (depth session, 483443d680).** 45 of 54 faces pass the audit with no FORCE (was 33). Causes fixed with
+  tests: opening hosts re-read on centroid planes (fronts about 1 deg off joined the wrong wall cluster), glass-block
+  joints 8.5 cm proud, trim-dormer sills 8 cm, dormers spread either side of a part-front crown, saddle roofs clear a
+  parallel rake, painted storeys stop at the cornice shadow band, shop piers stop under a rigid canopy (Jan
+  Evertsenstraat). 13 fit-golden recipes re-recorded. FORCE now 9: dormers through the roof behind (nassau,
+  utrechtse, evertsen-152) and single cases.
+- **Kit-retail gate (lane kitretail-gate, ee3cf8992e).** `.kr`/`.kd` variants were installed with no audit; their
+  corner shops were sheets 2, 3.5 and 4.5 cm off the brick (39 of 47 failed). Now a 16 cm pui box with panes in 7 cm
+  reveals; `clearOfNeighbours` drops sides that run along a face neighbour's wall; `install-variant.ts` refuses a
+  variant whose staged compile fails (`FORCE_KR`, 10 whose plain face fails identically). 47 installed.
+- **CI look stall (lane ci-look-stall, 25ad201484).** building-look.spec.ts:12 stalled in CI rest on 3 of 4 main runs.
+  A trace put 23 of 30 s in `getImageData` in `paintLookArrays`: the ~380 `bayTextures` canvases were GPU-backed, so
+  each readback waited behind the WebGL frames. `willReadFrequently` makes them CPU canvases; under E-cores plus
+  ground-spots the spec went from a 4.5 min timeout to 5/5 passes. ci.yml uploads `test-results/` and
+  `playwright-report/` when a check:canal job fails.
+- **Return wall colour held**: measured right, but every return draws 40-50 luma lighter than its photo (Hudsonhof 124
+  vs 71, Marnix 127 vs 92); zaanhof-1-20's front at 109397 too (202 vs 85). The depth lane traces the shared path.
+
 ## Round 52 (2026-12-12): return openings recessed, return grids only where photographed, FSQ units
 
 - **Recessed return openings (depth session, 296085e800).** Every return opening is cut through the wall with 10 cm

@@ -400,10 +400,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-139-143.kr.glb?asset=a9989275d0ed9c6d",
-     "sha256": "a9989275d0ed9c6dba11b24d25b911167b5523cf5927fa0c8873d8770f98dc88",
-     "bytes": 165440,
-     "triangles": 6196,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-139-143.kr.glb?asset=1c00ba7aed8584f8",
+     "sha256": "1c00ba7aed8584f8bbaef951e2c6a279fdf61555366c24ca342306733b9b54d8",
+     "bytes": 165232,
+     "triangles": 6254,
      "asOf": "2026-11-14"
     },
     "lod2": {

@@ -8,9 +8,9 @@
     "id": "chunk-face-nassau-162289",
     "category": "street-survey",
     "name": "face-nassau-162289",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.glb?asset=855c25785d63c3b3",
-    "sha256": "855c25785d63c3b36340577a6bd122ff17765e566e8ee1975763086ba37e9808",
-    "bytes": 1038132,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.glb?asset=32bd04e7c5754135",
+    "sha256": "32bd04e7c57541355f39f2de12aa8f6f51e37416470470b645a852e0dc1990c5",
+    "bytes": 1038144,
     "triangles": 46979,
     "primitives": 34,
     "instance": {
@@ -1110,7 +1110,7 @@
        ],
        "max": [
         -23.442,
-        18.368,
+        18.398,
         0.546
        ]
       },
@@ -1338,7 +1338,7 @@
        ],
        "max": [
         -5.31,
-        20.46,
+        20.49,
         -0.49
        ]
       },
@@ -1490,7 +1490,7 @@
        ],
        "max": [
         7.407,
-        20.39,
+        20.42,
         -0.408
        ]
       },
@@ -1566,7 +1566,7 @@
        ],
        "max": [
         13.728,
-        20.39,
+        20.42,
         -0.269
        ]
       },
@@ -1718,7 +1718,7 @@
        ],
        "max": [
         26.344,
-        20.39,
+        20.42,
         0.695
        ]
       },
@@ -1855,7 +1855,7 @@
        ],
        "max": [
         34.848,
-        18.877,
+        18.907,
         0.83
        ]
       },
@@ -1931,7 +1931,7 @@
        ],
        "max": [
         39.617,
-        18.877,
+        18.907,
         1.383
        ]
       },
@@ -2007,7 +2007,7 @@
        ],
        "max": [
         44.3,
-        18.99,
+        19.02,
         1.926
        ]
       },
@@ -2083,7 +2083,7 @@
        ],
        "max": [
         50.12,
-        19,
+        19.03,
         2.601
        ]
       },
@@ -2214,17 +2214,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=7665d436338cab92",
-     "sha256": "7665d436338cab92ed9570c9d8ba497bae25694fd09b425e6bce1a16f48b0b30",
-     "bytes": 1045540,
-     "triangles": 46844,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=4a9601287c72cbc2",
+     "sha256": "4a9601287c72cbc2b8744a9dedae15190ae9b6a209bfd8b73284a07c865f2de9",
+     "bytes": 1038032,
+     "triangles": 46878,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "855c25785d63c3b3",
+     "sourceHash": "32bd04e7c5754135",
      "buildVersion": 4,
-     "bytes": 38752,
-     "triangles": 1500
+     "bytes": 38816,
+     "triangles": 1499
     }
    }
   }

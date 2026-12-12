@@ -8,9 +8,9 @@
     "id": "chunk-face-evertsen-43-57",
     "category": "street-survey",
     "name": "face-evertsen-43-57",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.glb?asset=7f7bdc075ed55626",
-    "sha256": "7f7bdc075ed5562641ed1c4f30b03ae16e0858d44c13d7d0df70fad20286694f",
-    "bytes": 236896,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.glb?asset=fcc34403c56dea5e",
+    "sha256": "fcc34403c56dea5eb9590fc2820094914d83552e1db6a0d59e122d95d30035f6",
+    "bytes": 236900,
     "triangles": 8799,
     "primitives": 31,
     "instance": {
@@ -930,16 +930,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.kr.glb?asset=4ccb6d30f82f1a02",
-     "sha256": "4ccb6d30f82f1a02353860f3484608957cb7892c0ca2ea31fd1b1e2b6839ea89",
-     "bytes": 255552,
-     "triangles": 9477,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.kr.glb?asset=919b51cddde97f15",
+     "sha256": "919b51cddde97f15910ebbbba41eaf5e840176ec7b53b6c1872b0fd111215fb9",
+     "bytes": 256956,
+     "triangles": 9575,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "7f7bdc075ed55626",
+     "sourceHash": "fcc34403c56dea5e",
      "buildVersion": 4,
-     "bytes": 30500,
+     "bytes": 30492,
      "triangles": 1026
     }
    }

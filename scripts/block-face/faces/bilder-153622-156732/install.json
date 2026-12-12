@@ -8,8 +8,8 @@
     "id": "chunk-face-bilder-153622-156732",
     "category": "street-survey",
     "name": "face-bilder-153622-156732",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.glb?asset=7e553b9b71e258be",
-    "sha256": "7e553b9b71e258be80e33bbe8fffe4b77a30a2a98f67cebbfba7751141701bb7",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.glb?asset=f1bee14c4f7a6bc4",
+    "sha256": "f1bee14c4f7a6bc4afc628577719d867ef6a21430550e11a8cb905c50a59645f",
     "bytes": 145396,
     "triangles": 4972,
     "primitives": 23,
@@ -447,14 +447,14 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.kr.glb?asset=74af335b087982ec",
-     "sha256": "74af335b087982ecf60a3ccbe86f60acaac000a67e1b1ddf48bf6c9ffc05102b",
-     "bytes": 151704,
-     "triangles": 5124,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-153622-156732.kr.glb?asset=aa2800b8132a8a78",
+     "sha256": "aa2800b8132a8a783cbcfd770b8d389093cc227fad0b3200a6686a07d230231c",
+     "bytes": 151768,
+     "triangles": 5148,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "7e553b9b71e258be",
+     "sourceHash": "f1bee14c4f7a6bc4",
      "buildVersion": 4,
      "bytes": 43508,
      "triangles": 1487

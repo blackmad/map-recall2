@@ -699,10 +699,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.kr.glb?asset=4edefe5752119e9f",
-     "sha256": "4edefe5752119e9ff2801b9137ed953053a11e6ca75fbb1afabab0130ad1a1fc",
-     "bytes": 230368,
-     "triangles": 9158,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.kr.glb?asset=ec15784952a6985a",
+     "sha256": "ec15784952a6985ac7cdc7cda6c854c305bce4f5a40f36d8d60d742dac014fe4",
+     "bytes": 231400,
+     "triangles": 9212,
      "asOf": "2026-11-14"
     },
     "lod2": {
