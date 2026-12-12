@@ -218,6 +218,14 @@ export const DEPTH_POSE_DEFS = [
   { name: 'dice-keizersgracht-172282', at: [4.884798, 52.367306] as LngLat, headingDeg: 5 },
   { name: 'dice-singel-177238', at: [4.888101, 52.371657] as LngLat, headingDeg: 345 },
   { name: 'dice-keizersgracht-175658', at: [4.891565, 52.363781] as LngLat, headingDeg: 235 },
+  // Lane face-fronts-audit (2026-12-12): fronts whose install audit failed in the generator, each rider square-on in front
+  // of the change. Jan Evertsenstraat 97 (evertsen-91-135 0363100012094286, 9 m out): the measured glass-block bands over
+  // the canopies, joints now 4.5 cm over the blocks; Van Baerlestraat 22-30 (baerle-22-30 0363100012122051, 16 m out): two
+  // dormers moved off the point crown to the roof either side of it; Jan Evertsenstraat 153 (evertsen-145-155
+  // 0363100012105558, 12 m out): the 1939 type's trim dormer 3 cm higher, clear of the wall top.
+  { name: 'fronts-evertsen-97-glassblocks', at: [4.853234, 52.370492] as LngLat, headingDeg: 165 },
+  { name: 'fronts-baerle-122051-dormers', at: [4.877985, 52.358957] as LngLat, headingDeg: 247 },
+  { name: 'fronts-evertsen-153-dormer', at: [4.848733, 52.369742] as LngLat, headingDeg: 165 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
