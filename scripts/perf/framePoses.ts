@@ -181,6 +181,10 @@ export const DEPTH_POSE_DEFS = [
   // Rider note 31ab9a46 (2026-12-11, "grates offset from windows", by the Swapfiets shop): the rider's own pose, from the
   // note's player position and angle. Fixed in code by the run grid for extras; this pose is for the frame that closes it.
  { name: 'grates-swapfiets-31ab9a46', at: [4.870439, 52.370257] as LngLat, headingDeg: 89 },
+  // Block-face returns with the front's own window (lane blank-walls pass 4, job C): Vespuccistraat at Evertsenstraat,
+  // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
+  // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
+ { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

@@ -53,6 +53,8 @@ export interface ReturnEdgeReport {
   /** Bay pitch drawn (m) and the storey pitch (m). */
   bayM?: number;
   storeyM?: number;
+  /** The front's window as the grid draws it (material extras); absent: the stock grid window. */
+  grid?: { windowGridW: number; windowGridH: number };
   streetM?: number;
   street?: string;
   skipped?: 'shared' | 'short' | 'no-street' | 'glazed' | 'no-wall' | 'no-storey' | 'photo-blank';
@@ -156,6 +158,71 @@ export function frontWindowWidth(group: T.Object3D, fn: readonly number[], y0: n
   return widths.length ? widths[Math.floor(widths.length / 2)] : null;
 }
 
+/**
+ * The front's upper windows as the return's grid draws them (lane blank-walls pass 4). A window is one opening of the
+ * front (`opening/<id>/frame|pane|bar|grille` meshes; shop and door openings skipped) facing `fn` with its middle
+ * between y0 and y1: its outer box, frame included, is what the grid's box is. Returns the median opening width and
+ * height (m) and the front's frame colour (#rrggbb as the material holds it): the colour covering the most area among
+ * those openings' frame meshes. Null fields when the front shows no such opening.
+ */
+export function frontWindowLook(group: T.Object3D, fn: readonly number[], y0: number, y1: number): { widthM: number | null; heightM: number | null; frame: string | null } {
+  const t = [fn[1], -fn[0]], boxes = new Map<string, { a0: number; a1: number; y0: number; y1: number }>(), frameArea = new Map<string, number>();
+  group.updateMatrixWorld(true);
+  const v = [new T.Vector3(), new T.Vector3(), new T.Vector3()], e1 = new T.Vector3(), e2 = new T.Vector3();
+  group.traverse(o => {
+    if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
+    const m = /(?:^|\/)opening\/([^/]+)\/(frame|pane|bar|grille)(?:-\w+)?$/.exec(o.name);
+    if (!m || /shop|door/.test(m[1])) return;
+    const id = o.name.slice(0, o.name.lastIndexOf('/')), mat = o.material as T.MeshStandardMaterial, isFrame = m[2] === 'frame' && !!mat.color;
+    const g = o.geometry as T.BufferGeometry, pos = g.getAttribute('position'), idx = g.index, count = idx ? idx.count : pos.count;
+    for (let k = 0; k + 2 < count; k += 3) {
+      for (let j = 0; j < 3; j++) v[j].fromBufferAttribute(pos, idx ? idx.getX(k + j) : k + j).applyMatrix4(o.matrixWorld);
+      e1.subVectors(v[1], v[0]); e2.subVectors(v[2], v[0]); const c = e1.clone().cross(e2), area = c.length() / 2, nn = c.normalize();
+      if (nn.x * fn[0] + nn.z * fn[1] < 0.9) continue;
+      const along = v.map(q => q.x * t[0] + q.z * t[1]), ys = v.map(q => q.y);
+      const bx = boxes.get(id) ?? { a0: Infinity, a1: -Infinity, y0: Infinity, y1: -Infinity };
+      bx.a0 = Math.min(bx.a0, ...along); bx.a1 = Math.max(bx.a1, ...along); bx.y0 = Math.min(bx.y0, ...ys); bx.y1 = Math.max(bx.y1, ...ys);
+      boxes.set(id, bx);
+      if (isFrame) { const hex = `#${mat.color.getHexString()}`, key = `${id}|${hex}`; frameArea.set(key, (frameArea.get(key) ?? 0) + area); }
+    }
+  });
+  const inBand = [...boxes].filter(([, b]) => { const cy = (b.y0 + b.y1) / 2; return cy >= y0 && cy <= y1 && b.a1 - b.a0 >= 0.4 && b.a1 - b.a0 <= 3 && b.y1 - b.y0 >= 0.5; });
+  const ids = new Set(inBand.map(([id]) => id)), colour = new Map<string, number>();
+  for (const [key, area] of frameArea) { const [id, hex] = key.split('|'); if (ids.has(id)) colour.set(hex, (colour.get(hex) ?? 0) + area); }
+  const median = (xs: number[]) => { xs.sort((a, b) => a - b); return xs.length ? xs[Math.floor(xs.length / 2)] : null; };
+  return {
+    widthM: median(inBand.map(([, b]) => b.a1 - b.a0)),
+    heightM: median(inBand.map(([, b]) => b.y1 - b.y0)),
+    frame: [...colour].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
+  };
+}
+
+/**
+ * The narrowest front window (over the return's bay) a return copies. Below it the front's median opening is one
+ * narrow light, and one per bay draws a lone slit with wide wall between where the building has groups or wide
+ * windows: the 2026-12-12 blind read picked the stock window at kinker-56-84 0363100012152566 (both edges, 0.300 and
+ * 0.260: 0.63 m lights at 0.45-0.64 m piers on a 2.1-2.4 m bay, "narrow slits, much too thin"; the Xenos side has
+ * wide white-framed windows). It also stops evertsen-91-135 0363100012096363's 3.41 m edge (0.338). The front's
+ * window won at 0.498-0.612 (bilder-133467 133467, kinker 236441, evertsen 070651 and 085815).
+ */
+export const RETURN_GRID_MIN_WIDTH = 0.35;
+/** The extras a return writes for a front window of widthM x heightM over its bay and storey; null keeps the stock box. */
+export function returnGridExtras(widthM: number | null, heightM: number | null, bayM: number, storeyM: number): { windowGridW: number; windowGridH: number } | null {
+  if (!widthM || !heightM) return null;
+  const w = +(widthM / bayM).toFixed(3), h = +(heightM / storeyM).toFixed(3);
+  return w >= RETURN_GRID_MIN_WIDTH && w < 0.9 && h > 0.1 && h < 0.9 ? { windowGridW: w, windowGridH: h } : null;
+}
+
+/**
+ * `RETURN_GRID_EXTRAS=0` (node; globalThis.__canalRecallReturnGridExtras = false): returns are painted without the
+ * front's window extras, exactly as before lane blank-walls pass 4 (the comparison compile).
+ */
+export function returnGridExtrasOn(): boolean {
+  const g = globalThis as { __canalRecallReturnGridExtras?: boolean; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallReturnGridExtras === 'boolean') return g.__canalRecallReturnGridExtras;
+  return g.process?.env?.RETURN_GRID_EXTRAS !== '0';
+}
+
 type V3 = [number, number, number];
 /** Clip a convex polygon (3D points) to f(v) >= 0 (f linear along edges). */
 function clipPoly(poly: V3[], f: (v: V3) => number): V3[] {
@@ -245,7 +312,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     if (glazed) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'glazed' }); continue; }
     // Bay pitch from the front's window width (the shader's window is WINDOW_GRID_BOX x0..x1 of its bay).
     const f = facts.fronts[0].outwardNormalRD, fl = Math.hypot(f[0], f[1]), fL = [f[0] / fl, -f[1] / fl];
-    const win = frontWindowWidth(group, fL, y0, y0 + (uppers[0] ?? 3));
+    const win = frontWindowWidth(group, fL, y0, y0 + (uppers[0] ?? 3)), look = returnGridExtrasOn() ? frontWindowLook(group, fL, y0, y0 + (uppers[0] ?? 3)) : null;
     const want = win ? Math.min(RETURN_BAY_RANGE[1], Math.max(RETURN_BAY_RANGE[0], win / (WINDOW_GRID_BOX.x1 - WINDOW_GRID_BOX.x0))) : WINDOW_GRID_BAY_M;
     let bays = Math.max(1, Math.round(spanM / want));
     if (spanM / bays > RETURN_BAY_RANGE[1]) bays++;
@@ -297,13 +364,17 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     gg.setAttribute('normal', new T.Float32BufferAttribute(gridNrm, 3));
     gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
     const mat = new T.MeshStandardMaterial({ color: colour, roughness: 0.9 });
-    mat.userData = { windowGrid: true, chunkReturn: true };
+    // The front's own window in the grid (lane blank-walls pass 4): width over the bay and height over the storey, as
+    // material extras the city look reads as uniforms (windowGridGlsl.ts windowGridLook); the frame keeps the stock
+    // colour. Absent (returnGridExtras null), the shader draws WINDOW_GRID_BOX.
+    const extras = look ? returnGridExtras(look.widthM, look.heightM, bayM, storeyM) : null;
+    mat.userData = { windowGrid: true, chunkReturn: true, ...(extras ?? {}) };
     const mesh = new T.Mesh(gg, mat);
     mesh.name = 'shell/return-grid'; mesh.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true };
     const inv = (group.matrixWorld.clone()).invert(); mesh.applyMatrix4(inv); group.add(mesh);
     const windows = bays * k;
     report.windows += windows; report.trianglesAdded += added;
-    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street });
+    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(extras ? { grid: extras } : {}) });
   }
   return report;
 }

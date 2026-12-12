@@ -34,9 +34,12 @@ export function groupToBuckets(group: T.Object3D, toFrame: T.Matrix4, slotFor: (
     // A painted block-face return (blockFace/returnGrid.ts, `CHUNK_RETURNS`): its own material, `windowGrid` + `chunkReturn`,
     // and its own metre UVs along the wall (the grid's whole bays). Absent everywhere else, so keys and bytes are unchanged.
     const grid = material.userData?.windowGrid === true && material.userData?.chunkReturn === true;
-    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}`;
+    // Its own window (returnGrid.ts returnGridExtras): width/bay and height/storey, each grid its own material.
+    const ud = material.userData ?? {}, own = grid && typeof ud.windowGridW === 'number' && typeof ud.windowGridH === 'number'
+      ? {windowGridW: ud.windowGridW as number, windowGridH: ud.windowGridH as number} : null;
+    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}${own ? `_g${own.windowGridW}_${own.windowGridH}` : ''}`;
     let bucket = buckets.get(key);
-    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {})}; buckets.set(key, bucket); }
+    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {}), ...(own ?? {})}; buckets.set(key, bucket); }
     const geometry: T.BufferGeometry = (object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone())
       .applyMatrix4(new T.Matrix4().multiplyMatrices(toFrame, object.matrixWorld));
     if (!geometry.getAttribute('normal')) geometry.computeVertexNormals();

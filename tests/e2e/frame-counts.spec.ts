@@ -2,7 +2,7 @@ import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { settleForShot, settleWorld, useEngine, type ShotWorld } from './helpers';
-import { FRAME_POSES, type FramePose } from '../../scripts/perf/framePoses';
+import { DEPTH_POSES, FRAME_POSES, type FramePose } from '../../scripts/perf/framePoses';
 import { evaluateFrameBudget, formatFrameGate, type FrameBudget, type PoseResult, type Profile } from '../../scripts/perf/frameBudgetGate';
 
 // Frame counts at the pinned poses (perf end-game lane 1, 2026-11-28; plan docs/handoffs/perf-endgame-plan-20261128.md
@@ -16,13 +16,14 @@ import { evaluateFrameBudget, formatFrameGate, type FrameBudget, type PoseResult
 // the world settled (settleForShot: tiers, landmark GLBs, facades within 800 m, building count steady), the ground
 // re-planned at the pose and the camera jumped again (world-v1-ab.spec.ts fixedShot), the wall clock fixed, then
 // FRAME_COUNT_FRAMES (5) frames forced and counted. A pose that does not settle is "not measured" and fails.
-// FRAME_POSES=westerkerk,belt-36s picks poses; FRAME_COUNTS_REPORT_ONLY=1 writes results without failing (pinning).
+// FRAME_POSES=westerkerk,belt-36s picks poses (DEPTH_POSES names too, ungated); FRAME_COUNTS_REPORT_ONLY=1 writes results without failing (pinning).
 const OUT = 'artifacts/frame-counts';
 const DIAG = 'artifacts/frame-counts-diag';
 const BUDGET: FrameBudget = JSON.parse(readFileSync('tests/perf/frame-budget.json', 'utf8'));
 const FRAMES = BUDGET.frames;
 const PICK = (process.env.FRAME_POSES ?? '').split(',').filter(Boolean);
-const POSES = PICK.length ? FRAME_POSES.filter(p => PICK.includes(p.name)) : FRAME_POSES;
+// A picked name may also be a street-depth pose (DEPTH_POSES): counted and written, never gated (no frame-budget.json row).
+const POSES = PICK.length ? [...FRAME_POSES, ...DEPTH_POSES].filter(p => PICK.includes(p.name)) : FRAME_POSES;
 const REPORT_ONLY = !!process.env.FRAME_COUNTS_REPORT_ONLY;
 // Wall-clock allowance multiplier for slow GL (CI's software GL takes ~10 s a frame at the desktop pose's 3024 x 1964
 // drawing buffer, so a 150 s settle saw three polls and gave up on a settled world, run 33999be021).
