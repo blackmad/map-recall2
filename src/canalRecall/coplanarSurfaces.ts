@@ -19,6 +19,22 @@ export function sharedWallCuts(groups: readonly {b:WallOwner;edges:readonly Wall
   const faces=groups.flatMap(({b,edges})=>edges.map(e=>({b,e})));
   const grid=new SegmentGrid(faces.flatMap(({e})=>[e.x0,e.y0,e.x1,e.y1]));
   const out=new Map<WallFace,WallCut[]>();
+  // Faces by endpoint (1 mm), for the stepped-front test below.
+  const pointKey=(x:number,y:number)=>`${Math.round(x*1000)},${Math.round(y*1000)}`;
+  const byPoint=new Map<string,WallFace[]>();
+  for(const {e} of faces)for(const k of [pointKey(e.x0,e.y0),pointKey(e.x1,e.y1)]){const l=byPoint.get(k);if(l)l.push(e);else byPoint.set(k,[e]);}
+  /**
+   * A near-coplanar f overlapping e only because a short face j steps from e's end out to f's end (a slanted jog in one
+   * front, or a party-wall return between two): the stretch of e behind f is not inside f's volume but open to the
+   * street between e, j and f, so cutting it opened a slit into the building (feedback 374b9ece "gap in wall",
+   * 0363100012237230: 41.6 mm, full height). Keep e there.
+   */
+  const steppedOverlap=(e:WallFace,f:WallFace,t0:number,t1:number):boolean=>{
+    const ends:Array<[number,number,number,number]>=[];
+    if(t0>0&&t0<1)ends.push([f.x0,f.y0,t1>=1?e.x1:e.x0,t1>=1?e.y1:e.y0]);
+    if(t1>0&&t1<1)ends.push([f.x1,f.y1,t0>=1?e.x1:e.x0,t0>=1?e.y1:e.y0]);
+    return ends.some(([qx,qy,px,py])=>{const kq=pointKey(qx,qy),kp=pointKey(px,py);return (byPoint.get(kq)??[]).some(j=>j!==e&&j!==f&&[pointKey(j.x0,j.y0),pointKey(j.x1,j.y1)].includes(kp));});
+  };
   for(const [ownIndex,{b,e}] of faces.entries()){
     const ux=(e.x1-e.x0)/e.len,uy=(e.y1-e.y0)/e.len;
     for(const index of grid.near(Math.min(e.x0,e.x1)-EPS,Math.min(e.y0,e.y1)-EPS,Math.max(e.x0,e.x1)+EPS,Math.max(e.y0,e.y1)+EPS)){
@@ -45,6 +61,7 @@ export function sharedWallCuts(groups: readonly {b:WallOwner;edges:readonly Wall
         if(behind)continue; // e is the front facade: it stays, f is cut when f is visited
         // Crossing at a sliver angle: same tie-break as the exact case.
         if(!front && (b.heightM>o.heightM || b.heightM===o.heightM&&(b.id<o.id || b.id===o.id&&ownIndex<index)))continue;
+        if(steppedOverlap(e,f,t0,t1))continue;
       }
       const cuts=out.get(e)??[];cuts.push({a0,a1,z0,z1,other:o.id});out.set(e,cuts);
     }

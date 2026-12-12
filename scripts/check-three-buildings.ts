@@ -1115,3 +1115,6 @@ for (const c of [0.64, 1.4]) {
   assert.ok(!meshBuildingFor(f({ kitWall: 'grid', kitWallHex: '#7a4535' }) as any, 'photo')?.extras, 'a kit wall takes none');
 }
 console.log('three buildings: ok');
+
+// Lane F, depth round 2026-12-11: the wall-mesh faults (drape kink, jog slit, school course, heads under the crown).
+await import('./check-wall-mesh-defects.ts');

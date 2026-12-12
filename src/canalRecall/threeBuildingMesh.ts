@@ -31,6 +31,10 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
+import { footSkirts } from './wallFootSkirt.js';
+import { CROWN_STYLES, eavesBandM, headBandM } from './eavesClearance.js';
+/** The eaves band never squeezes a storey under this, metres (then the grid stays as it was). */
+const EAVES_MIN_STOREY_M = 2.5;
 import { boxPlacementFor, groundOpeningRect } from './houseLine/boxCells.js';
 import { cellOnBox, groundSpans } from './houseLine/boxPlacement.js';
 import { runTakesSteps, runTakesTrace } from './houseLine/rowFront.js';
@@ -1137,6 +1141,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const shopKeep = b.shopRun ? shopRunsFor(runList.map(run => ({ segs: run.map(({ e }) => [e.x0, e.y0, e.x1, e.y1] as const), street: run.some(({ e }) => doorAllowed.has(e)) })),
       b.shopRun.anchors.map(([lng, lat]) => [(lng - origin.lng) * kxLocal, (lat - origin.lat) * M_PER_DEG_LAT] as const)) : null;
     if (shopKeep && shopRunProbe.sink && mode === 'walls') shopRunProbe.sink(b.id, shopKeep, runList.map(run => { const e = run.reduce((l, r) => r.e.len > l.len ? r.e : l, run[0].e); return { lenM: run.reduce((sum, { e }) => sum + e.len, 0), street: run.some(({ e }) => doorAllowed.has(e)), mid: [origin.lng + (e.x0 + e.x1) / 2 / kxLocal, origin.lat + (e.y0 + e.y1) / 2 / M_PER_DEG_LAT] as [number, number], bearing: (Math.atan2(e.nx, e.ny) * 180 / Math.PI + 360) % 360, segs: run.map(({ e }) => [e.x0, e.y0, e.x1, e.y1] as const) }; }), b.shopRun!.anchors.length, b.shopRun!.anchors.map(([lng, lat]) => [(lng - origin.lng) * kxLocal, (lat - origin.lat) * M_PER_DEG_LAT] as const));
+    // The planned roof, once (drawn below): its eaves in front of a street run set that run's band (eavesClearance.ts).
+    const plannedRoof = !b.surveyedEnvelope && b.roof ? roofTrianglesForOutline(b.polygons[0]?.[0] ?? [], origin, b.roof.plan, b.heightM, b.roof.dims, kxLocal, !b.roof.lowPoly && (b.roof.plan.kind === 'gable' || b.roof.plan.streetRidge || b.roof.plan.rowDormers) ? crownFacing(bi) : undefined) : null;
+    // How far the roof's eaves hang below the wall top in front of any of its walls (eavesClearance.ts).
+    const roofEavesM = plannedRoof?.length ? eavesBandM(plannedRoof, runList.flatMap(r => r.map(({ e }) => e)), b.heightM) : 0;
     for (const run of runList) {
       const first = run[0].e;
       const sourceSegments=run.flatMap(({e})=>sourceEdgeFor(fallbackBuilding,e)?.segments??[]);
@@ -1213,7 +1221,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       const paintTint = b === fallbackBuilding ? groundPaint : b.groundHex && b.layers ? parseHex(b.groundHex) : null;
       // A parapet band (large tier) only where the wall is tall enough to keep a storey under it.
-      const parapet = (b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0) + eavesBand, facadeTop = top - parapet;
+      let parapet = (b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0) + eavesBand, facadeTop = top - parapet;
       if (recordMode) {
         // F1: one quad per wall plane, base to top, u in metres along the run (bays carry on round a kink), v from the base.
         const runLen = run.reduce((sum, r) => sum + r.e.len, 0), street = run.some(({ e }) => doorAllowed.has(e));
@@ -1250,6 +1258,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         continue;
       }
       const layout = b.bare ? null : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
+      // The roof's eaves and the crown extras hang in front of the wall's top: the same storeys go under them, the plain
+      // band fills the rest (eavesClearance.ts). One band per building; a recipe, a stated plan and a row keep their grid.
+      if (layout && layout.storeys > 0 && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
+        const upperM = layout.storeyM * layout.storeys;
+        const band = headBandM(roofEavesM, CROWN_STYLES.has(b.style), b.openings?.upper?.head ?? 0.842, upperM, layout.storeys);
+        if (band && (upperM - band) / layout.storeys >= EAVES_MIN_STOREY_M) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; }
+      }
       if (layoutProbe.sink && layout) layoutProbe.sink(b.id, { storeys: layout.storeys, groundM: layout.groundM, storeyM: layout.storeyM, bays: units ? layout.bays : layout.bays * (b.openings?.upper?.axes.length ?? 1), street: run.some(({ e }) => doorAllowed.has(e)), lengthM: layout.lengthM, base, style: b.style, axes: b.openings?.upper?.axes.length ?? 1, recipe: !!b.recipe, fit: specBays ? (b.specRecipe?.bays || b.specRecipe?.storeys ? 'spec' : 'prior') : null, exposedM: facadeTop - base });
       if(layout&&b.recipe?.facadeAssembly==='stacked-open-balcony'&&base<.5){
         const center=(layout.bays-1)/2;
@@ -1493,7 +1508,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if(b.surveyedEnvelope){
       roof.push(...b.surveyedEnvelope.roofTriangles.map(t=>{const r={...t,uv:t.p.map(p=>[p[0]/5,p[1]/5])as RoofTri['uv'],part:'trim' as const,hex:'#4a525d'};surveyedRoofTris.add(r);return r;}),...b.surveyedEnvelope.closureTriangles.map(t=>({...t,uv:t.p.map(p=>[p[0]/5,p[2]/3])as RoofTri['uv'],part:'plate' as const,facadeLayer:b.plainLayer})));
     }else if (b.roof) {
-      roof = roofTrianglesForOutline(b.polygons[0]?.[0] ?? [], origin, b.roof.plan, b.heightM, b.roof.dims, kxLocal, !b.roof.lowPoly && (b.roof.plan.kind === 'gable' || b.roof.plan.streetRidge || b.roof.plan.rowDormers) ? crownFacing(bi) : undefined);
+      roof = plannedRoof!;
       if (crownFronts.length&&!b.roof.plan.repeatedTerrace&&!b.roof.lowPoly) roof = streetCrown(roof,crownFronts,b.heightM,['gable','pitched','halfHipped'].includes(b.roof.plan.kind)&&!b.roof.plan.shutters);
       if (stepCrownTris.length) roof = [...roof, ...stepCrownTris];
     }
@@ -1631,6 +1646,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (mode === 'rooms') { const kept = sign.filter(t => t.tag === 'room'); sign.length = 0; sign.push(...kept); extraTris = 0; }
     signTotal += sign.length;
     extrasTotal += extraTris;
+    // The own ground drapes the wall feet after the build: textured pieces stay above it, a flat skirt takes the stretch
+    // (wallFootSkirt.ts, feedback 787e77e4).
+    if (mode === 'walls' && !recordMode && b.lid) { const skirted = footSkirts(visibleQuads, b.lid.flatLayer); visibleQuads.length = 0; visibleQuads.push(...skirted); }
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
