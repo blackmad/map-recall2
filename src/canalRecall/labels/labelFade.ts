@@ -10,6 +10,7 @@
 //
 // Spoilers never fade: a name the quiz withholds is dropped at once (`drop`).
 
+import { tooSteep } from './labelSteep';
 /** Fade in / fade out, ms. */
 export const LABEL_FADE_MS = 300;
 /** A shown label that loses its place stays this long before it fades. */
@@ -157,6 +158,14 @@ interface CameraLike { worldToScreen(x: number, y: number): ScreenPoint; rotatio
 export class StreetLabelPlacement {
   readonly fade = new LabelFade<object>();
   private readonly angles = new WeakMap<object, number>();
+  /**
+   * Pitched views: names steeper than this on screen are not drawn (labelSteep.ts; null: any angle, the flat map
+   * views and `?labelSteep=0`). Set by the presentation each frame.
+   */
+  maxTiltDeg: number | null = null;
+
+  /** True when a name at this upright screen angle stands too steep to draw under `maxTiltDeg`. */
+  steep(angle: number): boolean { return tooSteep(angle, this.maxTiltDeg); }
 
   /** Upright screen angle of `label`'s street, and px per world px along it. */
   place(camera: CameraLike, label: StreetLabelLike): { angle: number; scale: number } {

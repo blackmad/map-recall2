@@ -28,6 +28,7 @@ import { isBicycleRestricted } from '../routing/bikeAccess.ts';
 
 export { isMotorOnlyHighway, motorOnlyNames } from '../routing/bikeAccess.ts';
 export { decodeRoadExtract, loadRoadExtract } from '../routing/roadExtract.ts';
+export { roundaboutRingKeys, roundaboutRingsEnabled } from '../routing/roundaboutRings.ts';
 
 /** A point in world (pixel) space. */
 export interface WorldPoint { x: number; y: number }

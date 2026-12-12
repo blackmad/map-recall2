@@ -64,7 +64,30 @@ export type HouseShell = {
    * rise to a point at `ridge` (lane rereview-ens-b-20261209, Geldersekade's spout and warehouse gables)
    */
   across?: boolean;
+  /**
+   * with `across`: the ridge over the middle of the front itself rather than of the main body (lane
+   * mon-herengracht-pass2-20261212: Singel 178's body widens 2.5 m to one side behind a 5.6 m front, which put the ridge 1.3 m
+   * off the bell's axis and the gable window under the slope). The slopes run from the front's ends; body beyond them takes the
+   * eaves. Absent: the body's middle, byte-identical.
+   */
+  acrossOnFront?: boolean;
+  /**
+   * lower bays (lane mon-prinsengracht-318-332-20261211: Koolhaas' Prinsengracht 328 keeps its right bay a storey under the
+   * left one, a dormer on its roof): the front from `a` to `b` (two points on the front line, local x/z) tops out at `top`;
+   * over that stretch the main body is cut down for `depth` m back from the front, its roof rising `rise` m (default 0: a flat
+   * deck) towards the cut, where a step wall climbs to the house's own roof. The front and side walls take a vertex at each
+   * step. Absent: the house as before, byte-identical.
+   */
+  steps?: StepBay[];
+  /**
+   * a jog in BAG's outline before the front (lane mon-gable-cut-20261211: Prinsengracht 801's outline takes in its stoop 1.3 m
+   * before the front, and the stoop's edge then set the house's front): outline corners standing more than `keep` m (default
+   * 0.3) before the line through `a` with outward normal `n` are left off, so the shell runs along that line and the builder
+   * draws the stoop. Absent: the outline as before, byte-identical.
+   */
+  jog?: {a: Pt; n: Pt; keep?: number};
 };
+export type StepBay = {a: Pt; b: Pt; top: number; depth: number; rise?: number};
 type Pt = [number, number];
 /** The part of a ring with lo <= f(p) <= hi (f linear), Sutherland-Hodgman against each bound; [] when nothing is left. */
 export function clipSlab(ring: Pt[], f: (p: Pt) => number, lo: number, hi: number): Pt[][][] {
@@ -102,11 +125,15 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
   const outS: S[] = [], outP: number[] = [];
   surfaces.forEach((s, i) => { if (!houses[pandOf[i]]) { outS.push(s); outP.push(pandOf[i]); } });
   type Plan = {pand: number; foot: Pt[]; main: Pt[][][]; rearP: Pt[][][]; regions: Pt[][][][]; height: (p: Pt) => number; rearH: number;
-    at: (p: Pt) => number; onCut: (a: Pt, b: Pt) => boolean};
+    at: (p: Pt) => number; onCut: (a: Pt, b: Pt) => boolean;
+    /** lower bays (`steps`): each its roof region, roof height and test; `wallTop` the walls' top across the steps */
+    bays: {region: Pt[][][]; h: (p: Pt) => number}[]; wallTop: (p: Pt) => number; inBay: (p: Pt) => boolean};
   const plans: Plan[] = Object.entries(houses).map(([key, h]) => {
     const st = h.street ?? street, v: Pt = [-st.n[0], -st.n[1]], u: Pt = [v[1], -v[0]];
     const dOf = (p: Pt) => (p[0] - st.a[0]) * v[0] + (p[1] - st.a[1]) * v[1];
-    const pand = Number(key), foot = openR(rings[pand].map(p => [r3(p[0]), r3(p[1])] as Pt));
+    const pand = Number(key), jog = h.jog;
+    const kept = jog ? rings[pand].filter(p => (p[0] - jog.a[0]) * jog.n[0] + (p[1] - jog.a[1]) * jog.n[1] < (jog.keep ?? 0.3)) : rings[pand];
+    const foot = openR(kept.map(p => [r3(p[0]), r3(p[1])] as Pt));
     // the house's front: its nearest outline edge over 1.5 m running along the street, within 2 m of its nearest corner; else
     // (a front broken into short pieces) the frontmost run of parallel edges with 1.5 m within 20 cm, at its longest edge's
     // line. A stoop or bay jutting out before it is left off: the builder draws those on the front
@@ -140,22 +167,42 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
     if (h.across && main.length) {
       // the gable-fronted saddle: slopes across the front from the side walls' eaves to a ridge over its middle
       const uOf = (p: Pt) => (p[0] - st.a[0]) * u[0] + (p[1] - st.a[1]) * u[1], us = main[0][0].map(uOf);
-      const u0 = Math.min(...us), u1 = Math.max(...us), half = (u1 - u0) / 2, uc = (u0 + u1) / 2;
+      const fu = h.acrossOnFront ? main[0][0].filter(p => dOf(p) - d0 < 0.5).map(uOf) : us;
+      const u0 = Math.min(...fu), u1 = Math.max(...fu), half = (u1 - u0) / 2, uc = (u0 + u1) / 2;
       const runA = Math.min(h.run ?? half, half), kA = (h.ridge - h.eaves) / runA;
       height = (p: Pt) => Math.min(h.ridge, h.eaves + kA * Math.max(0, half - Math.abs(uOf(p) - uc)));
-      regions = [[u0 - 1, u0 + runA], ...(runA < half - 1e-3 ? [[u0 + runA, u1 - runA]] : []), [u1 - runA, u1 + 1]]
+      const lo0 = h.acrossOnFront ? Math.min(...us) - 1 : u0 - 1, hi1 = h.acrossOnFront ? Math.max(...us) + 1 : u1 + 1;
+      regions = [[lo0, u0 + runA], ...(runA < half - 1e-3 ? [[u0 + runA, u1 - runA]] : []), [u1 - runA, hi1]]
         .map(([lo, hi]) => clipSlab(main[0][0], uOf, lo, hi));
     }
     // the wing's roof: given, or 3DBAG's highest roof corner of this pand behind the main body, at most the back eaves
     const wingYs = surfaces.flatMap((s, i) => (pandOf[i] === pand && s.type === 'RoofSurface' ? s.rings[0] : []))
       .filter(p => dOf([p[0], p[2]]) > d1 + 0.3).map(p => p[1]);
     const rearH = Math.min(be, h.rear ?? (wingYs.length ? Math.max(3, ...wingYs) : 3));
-    const at = (p: Pt) => (dOf(p) <= d1 + 1e-3 ? height(p) : rearP.length ? rearH : 0);
+    // lower bays: each cut out of the roof regions and given its own roof; the walls take the bay's top over it
+    const bays: Plan['bays'] = [], tests: ((p: Pt) => number | null)[] = [];
+    const uOfB = (p: Pt) => (p[0] - st.a[0]) * u[0] + (p[1] - st.a[1]) * u[1];
+    for (const sb of h.steps ?? []) {
+      if (!main.length) break;
+      const ua = Math.min(uOfB(sb.a), uOfB(sb.b)), ub = Math.max(uOfB(sb.a), uOfB(sb.b)), dn = Math.min(d1, d0 + sb.depth);
+      const rise = sb.rise ?? 0, bh = (p: Pt) => sb.top + rise * Math.max(0, Math.min(1, (dOf(p) - d0) / (dn - d0)));
+      const strip = (r: Pt[]) => clipSlab(r, uOfB, ua, ub);
+      const region = strip(main[0][0]).flatMap(q => clipSlab(q[0], dOf, d0 - 1, dn));
+      if (!region.length) continue;
+      regions = regions.flatMap(rg => rg.length ? [
+        clipSlab(rg[0][0], uOfB, -1e9, ua), clipSlab(rg[0][0], uOfB, ub, 1e9),
+        strip(rg[0][0]).flatMap(q => clipSlab(q[0], dOf, dn, 1e9))] : [rg]).filter(rg => rg.length);
+      bays.push({region, h: bh});
+      tests.push(p => { const uu = uOfB(p), d = dOf(p); return uu >= ua - 1e-6 && uu <= ub + 1e-6 && d <= dn + 1e-6 ? bh(p) : null; });
+    }
+    const wallTop = (p: Pt) => { for (const t of tests) { const y = t(p); if (y !== null) return y; } return height(p); };
+    const inBay = (p: Pt) => tests.some(t => t(p) !== null);
+    const at = (p: Pt) => (dOf(p) <= d1 + 1e-3 ? (tests.length ? wallTop(p) : height(p)) : rearP.length ? rearH : 0);
     const onCut = (a: Pt, b: Pt) => Math.abs(dOf(a) - d1) < 0.01 && Math.abs(dOf(b) - d1) < 0.01;
-    return {pand, foot, main, rearP, regions, height, rearH, at, onCut};
+    return {pand, foot, main, rearP, regions, height, rearH, at, onCut, bays, wallTop, inBay};
   });
   // every roof corner of every house: walls are split there, so a wall meets its own and its neighbour's roof at a vertex
-  const roofPts: Pt[] = plans.flatMap(P => [...P.regions, P.rearP].flatMap(mp => mp.flatMap(poly => poly.flat())));
+  const roofPts: Pt[] = plans.flatMap(P => [...P.regions, P.rearP, ...P.bays.map(B => B.region)].flatMap(mp => mp.flatMap(poly => poly.flat())));
   /** an edge's points: its ends and every roof corner on it, in order */
   const pts0 = (a: Pt, b: Pt): Pt[] => {
     const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, L = Math.sqrt(L2);
@@ -183,6 +230,7 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
       }
     };
     P.regions.forEach(rg => tri(rg, P.height));
+    P.bays.forEach(B => tri(B.region, B.h));
     if (P.rearP.length) tri(P.rearP, () => P.rearH);
     // walls: every outline edge, split at the roof corners on it, from the ground (the wing roof on the main body's back; a
     // listed neighbour's roof on a party wall) to this house's roof; a wall with nothing above its foot is left out
@@ -222,17 +270,52 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
         const foot = (p: Pt) => (cut ? cutFoot : hidden ? top(p) : 0);
         const pts = pts0(a, b);
         if (pts.every(p => top(p) - foot(p) < 0.05)) return;
-        const ring = [...pts.map(p => [p[0], r3(foot(p)), p[1]]), ...pts.slice().reverse().map(p => [p[0], r3(top(p)), p[1]])]
+        // across a lower bay's edge the top steps: the point carries both heights (seen from either side along the edge)
+        const tops = P.bays.length && !skipCut ? stepTops(pts, P.wallTop, P.height) : pts.map(p => [p, top(p)] as [Pt, number]);
+        const ring = [...pts.map(p => [p[0], r3(foot(p)), p[1]]), ...tops.slice().reverse().map(([p, y]) => [p[0], r3(y), p[1]])]
           .filter((q, i, all) => { const w = all[(i + 1) % all.length]; return Math.abs(q[0] - w[0]) + Math.abs(q[1] - w[1]) + Math.abs(q[2] - w[2]) > 1e-6; });
         if (ring.length < 3) return;
         add({type: 'WallSurface', rings: [ring]});
         if (N) party.push([a, b]);
       }));
     };
-    walls(P.main, P.height, false, P.rearP.length ? P.rearH : 0);
+    walls(P.main, P.bays.length ? P.wallTop : P.height, false, P.rearP.length ? P.rearH : 0);
     walls(P.rearP, () => P.rearH, true, 0);
+    // the step walls: a bay's edges inside the house climb from the bay's roof to the house's own, facing the bay
+    for (const B of P.bays) for (const poly of B.region) for (const r of poly) r.forEach((a, k) => {
+      const b = r[(k + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (L < 0.05) return;
+      const mid: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], nrm: Pt = [-(b[1] - a[1]) / L * 0.03, (b[0] - a[0]) / L * 0.03];
+      const inner = (q: Pt) => insideRing(P.foot, q) && !P.inBay(q);
+      if (!(inner([mid[0] + nrm[0], mid[1] + nrm[1]]) || inner([mid[0] - nrm[0], mid[1] - nrm[1]]))) return;
+      if (!insideRing(P.foot, [mid[0] + nrm[0], mid[1] + nrm[1]]) || !insideRing(P.foot, [mid[0] - nrm[0], mid[1] - nrm[1]])) return;
+      const pts = pts0(b, a);
+      if (pts.every(p => P.height(p) - B.h(p) < 0.05)) return;
+      const ring = [...pts.map(p => [p[0], r3(B.h(p)), p[1]]), ...pts.slice().reverse().map(p => [p[0], r3(Math.max(B.h(p), P.height(p))), p[1]])]
+        .filter((q, i, all) => { const w = all[(i + 1) % all.length]; return Math.abs(q[0] - w[0]) + Math.abs(q[1] - w[1]) + Math.abs(q[2] - w[2]) > 1e-6; });
+      if (ring.length >= 3) add({type: 'WallSurface', rings: [ring]});
+    });
   }
   return {surfaces: outS, pands: outP, party};
+}
+
+/** A wall's top points along `pts` under `top`, a point where the top steps (a lower bay's edge) carrying both heights, the
+ * one seen coming along the edge first. */
+function stepTops(pts: Pt[], top: (p: Pt) => number, outer: (p: Pt) => number): [Pt, number][] {
+  const out: [Pt, number][] = [];
+  pts.forEach((p, i) => {
+    const side = (q: Pt | undefined) => {
+      if (!q) return null;
+      const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, e = Math.min(0.01, L / 2);
+      return top([p[0] + (q[0] - p[0]) / L * e, p[1] + (q[1] - p[1]) / L * e]);
+    };
+    // on the step the bay's own top (exact at the point) and the house's roof (`outer`, exact) on the side that leaves the bay
+    const yb = side(pts[i - 1]), ya = side(pts[i + 1]), y0 = top(p), off = (y: number | null) => y !== null && Math.abs(y - y0) > 0.05;
+    if (off(yb) && !off(ya) && ya !== null) out.push([p, outer(p)], [p, y0]);
+    else if (off(ya) && !off(yb) && yb !== null) out.push([p, y0], [p, outer(p)]);
+    else out.push([p, off(yb) || off(ya) ? outer(p) : y0]);
+  });
+  return out;
 }
 
 /** A wall on one of `houseShells`' party edges (its centre within 3 cm of the edge): the builder keeps it plain. */

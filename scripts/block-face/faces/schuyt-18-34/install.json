@@ -8,10 +8,10 @@
     "id": "chunk-face-schuyt-18-34",
     "category": "street-survey",
     "name": "face-schuyt-18-34",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.glb?asset=f382ae309b3017ed",
-    "sha256": "f382ae309b3017eda819c23e2fa209582a9425c6693b6a2c4ecc8079ef2c373c",
-    "bytes": 394128,
-    "triangles": 16249,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.glb?asset=f903444156fc57fd",
+    "sha256": "f903444156fc57fdc2ee1f05ef75408afd90ed67ddc7b61e744ec2d0a10e78ee",
+    "bytes": 395272,
+    "triangles": 16309,
     "primitives": 38,
     "instance": {
      "anchor": [
@@ -634,7 +634,7 @@
         0.646
        ]
       },
-      "triangles": 2006,
+      "triangles": 2066,
       "ranges": [
        {
         "primitive": 4,
@@ -669,7 +669,7 @@
        {
         "primitive": 31,
         "firstTriangle": 332,
-        "triangleCount": 400
+        "triangleCount": 460
        },
        {
         "primitive": 32,
@@ -866,18 +866,18 @@
       ]
      }
     ],
-    "lod2": {
-     "sourceHash": "f382ae309b3017ed",
-     "buildVersion": 4,
-     "bytes": 44028,
-     "triangles": 1500
-    },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=8e941d44adc5d6d3",
-     "sha256": "8e941d44adc5d6d35b353fd8f83fcd753ff55a0f2fcbaec5c3a743fe5474fdf8",
-     "bytes": 401260,
-     "triangles": 16551,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=b9a77c02ce776d13",
+     "sha256": "b9a77c02ce776d13f60b57685ff92e7bc6fdfae91aea5341c0ed5eeb406d0eba",
+     "bytes": 402408,
+     "triangles": 16611,
      "asOf": "2026-11-14"
+    },
+    "lod2": {
+     "sourceHash": "f903444156fc57fd",
+     "buildVersion": 4,
+     "bytes": 43772,
+     "triangles": 1490
     }
    }
   }

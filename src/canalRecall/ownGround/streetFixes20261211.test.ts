@@ -38,9 +38,11 @@ test('3802ecd9 Brederodestraat: muted klinkers keep the mean, lose the hue casts
   assert.equal(klinkerToneFlag('?klinkerTone=0'), 'mixed');
 });
 
-test('street trials: benchClear, beltArches, kerbEnds, kerbGutter, drapeSeal and zonePlateaus default on (=0 turns each off), deckBisect opt-in; options carry only what moved', () => {
-  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'drapeSeal', 'kerbEnds', 'kerbGutter', 'zonePlateaus']);
-  assert.equal(trialOn(undefined, 'deckBisect'), false);
+test('street trials: benchClear, beltArches, kerbEnds, kerbGutter, drapeSeal, zonePlateaus, railLight, classicSpan and deckBisect default on (=0 turns each off), surveySurface opt-in; options carry only what moved', () => {
+  assert.deepEqual([...TRIAL_DEFAULTS_ON].sort(), ['beltArches', 'benchClear', 'classicSpan', 'deckBisect', 'drapeSeal', 'kerbEnds', 'kerbGutter', 'railLight', 'zonePlateaus']);
+  assert.equal(trialOn(undefined, 'deckBisect'), true);
+  assert.equal(trialOn({ deckBisect: false }, 'deckBisect'), false);
+  assert.deepEqual(groundTrialFlags('?deckBisect=0&railLight=0&classicSpan=0'), { deckBisect: false, railLight: false, classicSpan: false });
   assert.deepEqual(groundTrialFlags(''), {});
   assert.deepEqual(groundTrialOptions(groundTrialFlags('')), {});
   for (const t of GROUND_TRIALS) {
@@ -173,8 +175,8 @@ test('0052abb2 deckBisect: across the inside of a bend, 18 m off the road line, 
   // step no more than the deck's own grade allows (0.25 m × 1/40 plus the lattice's lean).
   assert.ok(before > 0.05, `before ${before}`);
   assert.ok(after < 0.02, `after ${after}`);
-  // Off by default and the deck unmarked: the old stations, exactly.
-  assert.equal(trialOn(undefined, 'deckBisect'), false);
+  // On by default since 12-12; off (`?deckBisect=0`) the deck is unmarked: the old stations, exactly.
+  assert.equal(trialOn(undefined, 'deckBisect'), true);
   assert.equal(bentSurface(false).deck.bisect, undefined);
   // On the road line itself the two agree (the bisector stations are the nearest-segment ones there).
   const a = bentSurface(false), b = bentSurface(true);
@@ -188,8 +190,8 @@ test('0052abb2 deckBisect: across the inside of a bend, 18 m off the road line, 
 test('0052abb2 pinned on the published extract: the Ryckerbrug (BRU0167) riding surface has cliffs without deckBisect and none with it', async () => {
   const ROOT = 'public/data/extracts/amsterdam';
   const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-  const cliffs = async (trials?: { deckBisect: true }) => {
-    const store = new GroundStore(read, { roads: true, ...(trials ? { trials } : {}) });
+  const cliffs = async (trials: { deckBisect: boolean }) => {
+    const store = new GroundStore(read, { roads: true, trials });
     await store.init();
     await store.prepareCell('-2_0');
     const deck = store.surface.decks.find(d => d.profile.id === 'BRU0167');
@@ -199,7 +201,7 @@ test('0052abb2 pinned on the published extract: the Ryckerbrug (BRU0167) riding 
     const index = new RoadIndex(await Promise.all(keys.map(k => store.roadCell(k))));
     return deckCliffs(deck, surveyDrape(store.surface, index, [x0, y0, x1, y1]), (x, y) => store.waterZ(x, y));
   };
-  const before = await cliffs(), after = await cliffs({ deckBisect: true });
+  const before = await cliffs({ deckBisect: false }), after = await cliffs({ deckBisect: true });
   // 25 pairs, worst 0.58 m at 4.87433,52.371944 (the footway along the Lijnbaansgracht, 19 m off the Rozengracht's line).
   assert.ok(before.pairs >= CLIFF_PAIRS_MIN && before.worst > 0.4, `before ${before.pairs} pairs, worst ${before.worst}`);
   assert.equal(after.pairs, 0, `after ${after.pairs} pairs, worst ${after.worst}`);

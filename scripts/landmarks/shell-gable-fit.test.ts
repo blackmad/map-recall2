@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {bellCrestOutline, frameCoords, isSymmetric, pointedGableOutline, reshapeShell} from './shell-gable-fit';
+import {bellCrestOutline, frameCoords, isSymmetric, pointedGableOutline, reshapeShell, rollaagCourse} from './shell-gable-fit';
 import {signedArea} from './neck-gable';
 import type {Frame} from './nearbar-kit';
 import type {Surface} from './worship-shell';
@@ -48,4 +48,40 @@ test('reshapeShell snaps a height band inside a region (first matching band wins
   const s: Surface[] = [{type: 'RoofSurface', rings: [[[0, 13.6, 0], [1, 22.7, 0], [2, 18, 0], [9, 13.6, 0]]]}];
   const out = reshapeShell(s, {snap: [{inside: x => x < 5, lo: 12.9, hi: 15.3, to: 14}, {inside: x => x < 5, lo: 13, hi: 23, to: 99}, {inside: () => true, lo: 21, hi: 23, to: 22.3}]});
   assert.deepEqual(out[0].rings[0].map(p => p[1]), [14, 99, 99, 13.6]);
+});
+
+test('bellCrestOutline headRise: a flatter head over the same neck; absent, the half-round exactly as before', () => {
+  const g = {axis: 3, half: 2, neckHalf: 1.2, footY: 10, shoulderY: 12, neckTopY: 12.2};
+  const round = bellCrestOutline(g);
+  assert.deepEqual(bellCrestOutline({...g, headRise: undefined}), round);
+  assert.deepEqual(bellCrestOutline({...g, headRise: 1.2}), round);
+  const flat = bellCrestOutline({...g, headRise: 0.5});
+  assert.equal(+Math.max(...round.map(p => p[1])).toFixed(6), 13.4);
+  assert.equal(+Math.max(...flat.map(p => p[1])).toFixed(6), 12.7);
+  assert.equal(flat.length, round.length);
+  assert.ok(isSymmetric(flat, 3));
+});
+
+// ---- rollagen (lane mon-herengracht-pass2-20261212) ----------------------------------------------------------------------
+test('rollaagCourse: a band over the top of the outline, inside it, not along the foot', () => {
+  const g = {axis: 0, half: 3, neckHalf: 1, footY: 10, shoulderY: 11.5, neckTopY: 13};
+  const ring = bellCrestOutline(g), {band, joints} = rollaagCourse(ring, 0.2);
+  assert.equal(band.length, 2 * ring.length);
+  assert.equal(joints.length, 0);
+  // the outer edge is the outline from the right foot round to the left foot
+  assert.deepEqual(band[0], ring[1]);
+  assert.deepEqual(band[ring.length - 1], ring[0]);
+  // every inner point lies inside the outline's box and no lower than the foot
+  for (const p of band.slice(ring.length)) { assert.ok(Math.abs(p[0]) < 3 && p[1] >= 10 - 1e-9 && p[1] < 14); }
+  // the crown's inner point sits a band width under the crown
+  const crown = Math.max(...ring.map(p => p[1])), innerTop = Math.max(...band.slice(ring.length).map(p => p[1]));
+  assert.ok(Math.abs(crown - innerTop - 0.2) < 0.02);
+});
+test('rollaagCourse: radial joints at the pitch, each across the band', () => {
+  const tri = pointedGableOutline({axis: 0, half: 2, footY: 0, apexY: 2});
+  const {joints} = rollaagCourse(tri, 0.25, {pitch: 0.5, joint: 0.02});
+  const total = 2 * Math.hypot(2, 2);
+  assert.equal(joints.length, Math.floor((total - 0.25) / 0.5) + 1);
+  for (const q of joints) { assert.equal(q.length, 4); const L = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]); assert.ok(L <= 0.5 + 1e-9 && (q[0][1] < 0.4 || L > 0.24)); assert.ok(q.every(p => p[1] >= -0.02)); }
+  assert.throws(() => rollaagCourse(tri, 0));
 });

@@ -1,0 +1,54 @@
+{
+ "id": "jan-swammerdam-complex",
+ "name": "Hotel Mosaic and Mentrum (former Jan Swammerdam Instituut)",
+ "category": "ordinary",
+ "heightMetres": 25,
+ "galleryView": {
+  "yawDeg": 247,
+  "pitchDeg": 12
+ },
+ "bagYear": 2011,
+ "surveyedSource": "BAG pand 0363100012095320 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts; the pand's outline wraps both the hotel and the Mentrum centre (BAG pand 0363100012239844 is drawn inside it)",
+ "identity": {
+  "addresses": "BAG pand 0363100012095320 (2011, 50 verblijfsobjecten), Eerste Constantijn Huygensstraat / Jan Pieter Heijestraat; Hotel Mosaic (OSM relation 2075291) and Mentrum, Eerste Constantijn Huygensstraat 38 (BAG pand 0363100012239844)",
+  "monuments": "none"
+ },
+ "extraSuppressOsmIds": [
+  "NL.IMBAG.Pand.0363100012239844",
+  "r2075291",
+  "w233090127"
+ ],
+ "detachedStructures": [
+  {
+   "box": [
+    -16.8,
+    23.5,
+    -8.5,
+    36.9
+   ],
+   "evidence": "A 2.5 m 3DBAG LoD2.2 part of pand 0363100012095320 (CC BY 4.0) in the court between the hotel wing and the Mentrum blocks, 3.4 m from them; inside the BAG outline, seen from no panorama (w02-247 shows the court's glass bridges over it through trees, TMX7316060226-000477_pano_0001_000074, CC BY 4.0)."
+  }
+ ],
+ "materialOverrides": {
+  "brick": "#8f776c",
+  "greyBrick": "#6e6462",
+  "ochre": "#8b7d80",
+  "stone": "#d2d0cb",
+  "concrete": "#a9b0b2",
+  "canopyGlass": "#9fb7bb",
+  "frame": "#eeeeea",
+  "dark": "#4e5354",
+  "bronze": "#9a5f2e",
+  "red": "#3a302a",
+  "green": "#c4df62",
+  "blue": "#6f93d2",
+  "pink": "#9a86c8",
+  "gold": "#e39350",
+  "copper": "#b9e3a0",
+  "slate": "#55585a"
+ },
+ "attribution": {
+  "title": "Hotel Mosaic and Mentrum (former Jan Swammerdam Instituut)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

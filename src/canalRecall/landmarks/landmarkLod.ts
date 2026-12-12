@@ -164,6 +164,15 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-458-460': 400,
   // Keizersgracht 529, 535 and 537 (2026-12-11): a cornice house and a pair of neck gables
   'keizersgracht-529-537': 400,
+  // Prinsengracht 318-332 and Looiersgracht 2-10 (2026-12-11): eight houses on two fronts at the Looiersgracht corner
+  'prinsengracht-318-332': 400,
+  // Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (2026-12-11): twelve houses on two fronts at the corner
+  'prinsengracht-791-807': 400,
+  'herengracht-155-165': 400,
+  // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
+  'herengracht-169-177': 400,
+  'singel-162-182': 400,
+  'herengracht-141-147': 400,
   // Nieuwe Spiegelstraat 2-18 (2026-12-11): the coach house, Ed. Cuypers' stone office and the Gosschalk bank
   'nieuwe-spiegelstraat-2-18': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget
@@ -204,6 +213,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'lab111': 350,
   // Wilhelmina Gasthuis hoofdgebouw wings (same lane): 20k triangles of speklagen and sashes, cap with the fleet
   'wg-helmersplantsoen-1-11': 350,
+  // lane custom-models-20261211 (David's 12-11 notes): Snackbar Constantijn (7k triangles), the 1982 Overtoom housing (10k),
+  // Hotel Mosaic with Mentrum (42k: two fronts of windows and the atrium mural) and Reade (29k), capped with the fleet
+  'snackbar-constantijn': 300,
+  'overtoom-1982-hollandsche-manege': 350,
+  'jan-swammerdam-complex': 400,
+  'reade-overtoom-283': 400,
   'wg-bastiaansestraat-2-10': 350,
   'wg-pesthuislaan-2-88': 350,
 };
@@ -242,9 +257,10 @@ export const LOD2_MIN_ALPHA = 0.5;
  * Flat blocks the lod2 silhouette guard misreads as towers: parapets and roof decks read as "lost surface" at the
  * capped bound, and the guard re-bakes them uncapped (molenwerf-2-10: 8,922 triangles, 111 KB, after its roof decks of
  * 2026-12-06; capped it is ~1,500). They keep the capped bake. staal-pythagoras-zuid (2026-12-08): 2,989 triangles,
- * 54 KB uncapped, a low tiled housing row the guard read as a tower.
+ * 54 KB uncapped, a low tiled housing row the guard read as a tower. herengracht-155-165 (2026-12-11): 1,828 triangles,
+ * 40 KB uncapped (4.4 % "lost", the bell and neck tops of a canal row), over the fleet's 14 KB average.
  */
-export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid']);
+export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long

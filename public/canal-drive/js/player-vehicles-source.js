@@ -1,6 +1,7 @@
 // three.js is shared across the 3D bundles — see three-runtime-source.js.
 import { multiplyMat4, projectLocalBox } from '../../../src/canalRecall/game/vehicleScreenBox.ts';
 import { bikeLeanFromTurn } from '../../../src/canalRecall/drive/steerModel.ts';
+import { mergeRigidParts, vehicleMergeOn } from '../../../src/canalRecall/engine/rigidMerge.ts';
 
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 
@@ -309,7 +310,17 @@ class Vehicle3D {
       this._scene.remove(this._modelRoot);
     }
     // The x-ray as a twin of each mesh in the same scene, so one render draws both (legacy layer and shared frame).
-    this._twins = this._occlusionMaterial ? addXrayTwins(imported, this._occlusionMaterial) : [];
+    // Articulated vehicles (the bike) merge to a mesh per (rigid part, material) and one x-ray twin per part
+    // (src/canalRecall/engine/rigidMerge.ts, `?vehicleMerge=0` keeps the GLB's meshes): bound first, so the parts are
+    // found by name and a hidden part (the child seat) stays out of the merge.
+    const rigidParts = this.options.rigidParts && vehicleMergeOn() ? this.options.rigidParts : null;
+    if (rigidParts) {
+      this._bind(imported);
+      const merged = mergeRigidParts(THREE, imported, rigidParts);
+      this._twins = this._occlusionMaterial ? addSilhouetteTwins(merged, this._occlusionMaterial) : [];
+    } else {
+      this._twins = this._occlusionMaterial ? addXrayTwins(imported, this._occlusionMaterial) : [];
+    }
     this._xrayTwins = this._twins.length > 0;
     const model = new THREE.Group();
     model.add(imported);
@@ -317,7 +328,7 @@ class Vehicle3D {
     model.updateMatrixWorld(true);
     const local = new THREE.Box3().setFromObject(imported);
     this._localBox = { min: [local.min.x, local.min.y, local.min.z], max: [local.max.x, local.max.y, local.max.z] };
-    this._bind(imported);
+    if (!rigidParts) this._bind(imported);
     model.scale.setScalar(gameScale);
     this._scene.add(model);
     this._modelRoot = model;
@@ -393,6 +404,20 @@ function addXrayTwins(root, material) {
   return twins;
 }
 
+/** addXrayTwins for a merged model: one twin per rigid part, its silhouette (every material's triangles) in the part's frame. */
+function addSilhouetteTwins(parts, material) {
+  xrayBlending(material, true);
+  return parts.map(({ node, silhouette }) => {
+    const twin = new THREE.Mesh(silhouette, material);
+    twin.name = `${node.name || 'part'}/xray`;
+    twin.renderOrder = -1e6;
+    twin.castShadow = twin.receiveShadow = false;
+    twin.raycast = () => {};
+    node.add(twin);
+    return twin;
+  });
+}
+
 /** Twin (opaque list, straight-alpha CustomBlending) or override (transparent, NormalBlending) blending of the x-ray. */
 function xrayBlending(material, twin) {
   material.transparent = !twin;
@@ -419,6 +444,7 @@ export class PlayerBike3D extends Vehicle3D {
       normaliseTo: 2.15,
       widthScale: 1.35,
       occlusionColor: 0xffd21f,
+      rigidParts: ['Lenker', 'RadVorn', 'RadHinten'],
     });
     this.steerAngle = 0;
     this.wheelSpin = 0;

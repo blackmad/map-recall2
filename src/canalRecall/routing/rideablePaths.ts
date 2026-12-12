@@ -19,7 +19,7 @@
  * a vertex, the junction is spliced into that way, so the graph joins there
  * instead of relying on the 3.3 m endpoint stitch.
  */
-import { isBikeRoutingHighway, isRideablePathAdmission } from './bikeAccess.ts';
+import { isBikeRoutingHighway, isParkPathCandidate, isRideablePathAdmission } from './bikeAccess.ts';
 import {
   bikeLoadedFeatures, deadEndNodes, featureLines, isAdmittedServiceWay, isCarried, routingIndex, SegmentIndex, STITCH_METERS, toXY,
   type LatLon, type OsmWay, type RoutingFeatureLike,
@@ -35,11 +35,18 @@ import {
  */
 export const ROUTING_GRAPH_REVISION = 2;
 
-export type AdmissionClass = 'rideable' | 'service';
+export type AdmissionClass = 'rideable' | 'service' | 'park';
 
-export function admissionClass(tags: OsmWay['tags']): AdmissionClass | null {
+/**
+ * `inPark` (lane street-leftovers-20261211): when given, a footway or path that
+ * `isParkPathCandidate` allows and that runs mostly (at least half its
+ * vertices) inside a `leisure=park` polygon is admitted as `park`. Without it
+ * the classes are exactly the D2 ones.
+ */
+export function admissionClass(tags: OsmWay['tags'], line?: readonly LatLon[], inPark?: (point: LatLon) => boolean): AdmissionClass | null {
   if (isRideablePathAdmission(tags)) return 'rideable';
   if (isAdmittedServiceWay(tags) && isBikeRoutingHighway(tags)) return 'service';
+  if (inPark && line && isParkPathCandidate(tags) && 2 * line.filter(inPark).length >= line.length) return 'park';
   return null;
 }
 
@@ -107,10 +114,11 @@ export interface AdmissionResult {
 export function admitRideableWays(
   routing: readonly RoutingFeatureOut[],
   osm: readonly OsmWay[],
-  options: { cityId?: string; inside?: (point: LatLon) => boolean } = {},
+  options: { cityId?: string; inside?: (point: LatLon) => boolean; inPark?: (point: LatLon) => boolean } = {},
 ): AdmissionResult {
   const cityId = options.cityId ?? 'amsterdam';
-  const zero = (): Record<AdmissionClass, number> => ({ rideable: 0, service: 0 });
+  // The park class is counted only when asked for, so the D2 report keeps its shape.
+  const zero = (): Record<AdmissionClass, number> => (options.inPark ? { rideable: 0, service: 0, park: 0 } : { rideable: 0, service: 0 }) as Record<AdmissionClass, number>;
   const candidates = zero(), alreadyCarried = zero(), unconnected = zero();
 
   const shared = new Map<string, number>();
@@ -120,7 +128,7 @@ export function admitRideableWays(
   const carried = routingIndex(routing);
   const pending: Array<OsmWay & { klass: AdmissionClass }> = [];
   for (const way of osm) {
-    const klass = admissionClass(way.tags);
+    const klass = admissionClass(way.tags, way.line, options.inPark);
     if (!klass || way.line.length < 2) continue;
     if (options.inside && !way.line.some(options.inside)) continue;
     candidates[klass]++;

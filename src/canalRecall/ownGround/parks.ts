@@ -426,7 +426,7 @@ function box(m: MeshArrays, x: number, y: number, ang: number, l: number, w: num
 }
 
 /** A wall-like strip along a polyline: `w` wide, from the ground to `h`, in straight boxes per segment. */
-function strip(m: MeshArrays, line: readonly Vec2[], height: HeightFn, w: number, h: number, colour: RGB, top?: RGB): number {
+export function strip(m: MeshArrays, line: readonly Vec2[], height: HeightFn, w: number, h: number, colour: RGB, top?: RGB): number {
   let len = 0;
   for (let i = 1; i < line.length; i++) {
     const a = line[i - 1], b = line[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -445,7 +445,7 @@ function strip(m: MeshArrays, line: readonly Vec2[], height: HeightFn, w: number
 }
 
 /** Post-and-rail fence along a polyline: posts every 2.5 m, a top and a middle rail per segment. */
-function fence(m: MeshArrays, line: readonly Vec2[], height: HeightFn): number {
+export function fence(m: MeshArrays, line: readonly Vec2[], height: HeightFn): number {
   let len = 0, run = 0;
   for (let i = 1; i < line.length; i++) {
     const a = line[i - 1], b = line[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);

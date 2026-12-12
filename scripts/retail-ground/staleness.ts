@@ -18,7 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { scoreStaleness, markDuplicates, gapTenant, successorWord, sureSuccessor, type Evidence, type StaleRow, type StaleScore } from '../../src/canalRecall/retailStaleness.ts';
+import { scoreStaleness, markDuplicates, gapTenant, successorWord, sureGap, sureSuccessor, type Evidence, type StaleRow, type StaleScore } from '../../src/canalRecall/retailStaleness.ts';
 import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { fsqTags } from '../../src/canalRecall/retailFsq.ts';
 import { CHAIN_TEMPLATES, signWord, templateForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
@@ -161,6 +161,8 @@ markDuplicates(scored, dist);
 const stale: Record<string, StaleRowOut> = {};
 /** The default-on tier (sureSuccessor); gap fills (below) stay on `?shopStale=all`. */
 const staleSure: string[] = [];
+/** Gap fills two independent sources name (sureGap): default-on unless `?shopGapSure=0`. */
+const gapSure: string[] = [];
 type Out = { name: string; t: string; source: string; at: [number, number]; addr?: string; verdict: string; score: number; signals: StaleScore['signals']; successor?: { name: string; source: string; id: string; addr?: string | null; date?: string | null; t?: string } };
 const out: Record<string, Out> = {};
 for (const s of scored) {
@@ -211,6 +213,7 @@ for (const [pand, r] of unnamedRows) {
   const e = gapTenant(near.filter(fits), taken, TODAY), t = e?.tags ? templateForTags(e.tags) : null;
   if (!e || !t) continue;
   named.set(pand, e);
+  if (sureGap(e, near)) gapSure.push(pand);
   stale[pand] = [t, r[1], r[2], successorWord(e.name), ...(r[4] === 1 ? [1 as const] : [])] as StaleRowOut;
   out[pand] = { name: '', t: ext.templates[r[0]], source: 'unnamed row', at, verdict: 'named', score: 0, signals: [], successor: { name: e.name, source: e.source, id: e.id, addr: e.addr, date: e.date, t } };
 }
@@ -232,10 +235,10 @@ const bySignal: Record<string, number> = {};
 for (const s of scored) if (s.score.verdict !== 'ok') for (const g of s.score.signals) if (g.w > 0) bySignal[g.kind] = (bySignal[g.kind] ?? 0) + 1;
 const counts = { rows: Object.keys(ext.buildings).length, unnamed, scored: scored.length, osmMatched: scored.filter(s => s.node).length, unmatched, withMeta: scored.filter(s => s.row.edited).length,
   stale: scored.filter(s => s.score.verdict === 'stale').length, check: scored.filter(s => s.score.verdict === 'check').length, ok: scored.filter(s => s.score.verdict === 'ok').length,
-  staleWithSuccessor: Object.keys(stale).length - named.size, staleSure: staleSure.length, unnamedNamed: named.size, unseated: unseated.length, bySignal };
+  staleWithSuccessor: Object.keys(stale).length - named.size, staleSure: staleSure.length, unnamedNamed: named.size, gapSure: gapSure.length, unseated: unseated.length, bySignal };
 fs.writeFileSync(OUT, JSON.stringify({ rule: 'src/canalRecall/retailStaleness.ts scoreStaleness (stale >= STALE_AT, check >= CHECK_AT) + markDuplicates; scripts/retail-ground/staleness.ts', today: TODAY,
   sources: { osm: 'OpenStreetMap (ODbL) via .cache/retail-ground/overpass*.json; last edit via Overpass out meta', fsq: fsqFiles.join(', ') + ' (FSQ OS Places, Apache-2.0)', overture: `Overture Maps ${OVERTURE_FILE} (CDLA-Permissive-2.0)`, horeca: `${HORECA_FILE} (Gemeente Amsterdam, CC BY 4.0)`, reads: 'data/retail-ground/sign-reads.json (data.amsterdam.nl panoramas, CC BY 4.0)' },
-  counts, stale, staleSure, rows: out, unseated: unseated.map(u => ({ ...u, at: u.at.map(v => +v.toFixed(6)) })) }, null, 1));
+  counts, stale, staleSure, gapSure, rows: out, unseated: unseated.map(u => ({ ...u, at: u.at.map(v => +v.toFixed(6)) })) }, null, 1));
 console.log(JSON.stringify(counts));
 console.log(`-> ${OUT}`);
 
@@ -249,6 +252,7 @@ if (process.argv.includes('--stage')) {
   const staged = read<Record<string, unknown>>(STAGING);
   if (Object.keys(stale).length) staged.stale = stale; else delete staged.stale;
   if (staleSure.length) staged.staleSure = staleSure; else delete staged.staleSure;
+  if (gapSure.length) staged.gapSure = gapSure; else delete staged.gapSure;
   fs.writeFileSync(STAGING, JSON.stringify(staged));
   console.log(`staged ${Object.keys(stale).length} successor rows (${staleSure.length} default-on) -> ${STAGING} (stale, staleSure)`);
 }

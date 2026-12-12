@@ -1,0 +1,286 @@
+{
+ "schemaVersion": 1,
+ "id": "jan-swammerdam-complex",
+ "pand": "0363100012095320",
+ "brief": "scripts/landmarks/jan-swammerdam-complex-brief.md",
+ "signature": [
+  "atrium-mural",
+  "glass-atrium",
+  "hotel-loggias",
+  "sun-screen-rhythm"
+ ],
+ "walls": [
+  {
+   "tag": "w01-67",
+   "bearing": 67,
+   "lengthM": 76.6,
+   "centre": [
+    4.8737721,
+    52.3645891
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00898",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "atrium-mural",
+     "kind": "other",
+     "where": "the glazed atrium between the two Mentrum blocks, 2.1 m back, 6-15.5 m",
+     "approxSizeM": [
+      14,
+      9.5
+     ],
+     "plan": "simplified",
+     "how": "lime ground with a wavy top and 13 blue, purple, orange and lime ellipses painted 7-10 cm in front of the tinted atrium face; the real figures are free curved shapes with outlines",
+     "seenIn": "recording_2025-07-31_08-46-40_00898"
+    },
+    {
+     "id": "atrium-glazing",
+     "kind": "window-shape",
+     "where": "the atrium face 5.7-21.1 m",
+     "approxSizeM": [
+      14,
+      15.4
+     ],
+     "plan": "simplified",
+     "how": "tinted wall face with a ten-bay steel mullion grid and three floor edges",
+     "seenIn": "recording_2025-07-31_08-46-40_00898"
+    },
+    {
+     "id": "sun-screen-rhythm",
+     "kind": "window-shape",
+     "where": "both brick blocks, five storeys",
+     "approxSizeM": [
+      1.6,
+      2.05
+     ],
+     "plan": "modelled",
+     "how": "white-framed windows, grey screen over the upper three-fifths, wide and narrow lights alternating, the pattern swapping every storey (measured per storey)",
+     "seenIn": "recording_2025-07-31_08-46-40_00898"
+    },
+    {
+     "id": "podium",
+     "kind": "colonnade",
+     "where": "white concrete podium 0-6 m with timber-framed glazing and columns",
+     "approxSizeM": [
+      47,
+      6
+     ],
+     "plan": "modelled",
+     "how": "concrete band 0-6 m, fascia 5.25-6, timber-framed shop runs with a transom at 3.3 m, concrete columns",
+     "seenIn": "recording_2025-07-31_08-46-40_00898"
+    },
+    {
+     "id": "podium-poster",
+     "kind": "sign",
+     "where": "poster on the blank podium wall",
+     "approxSizeM": [
+      4,
+      2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "recruitment poster, changes"
+     },
+     "seenIn": "recording_2025-07-31_08-46-40_00898"
+    },
+    {
+     "id": "mast",
+     "kind": "other",
+     "where": "white lattice mast inside the atrium",
+     "approxSizeM": [
+      1.5,
+      25
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "stands inside the atrium behind the glass"
+     },
+     "seenIn": "recording_2025-07-31_08-46-40_00898"
+    }
+   ]
+  },
+  {
+   "tag": "w02-247",
+   "bearing": 247,
+   "lengthM": 62.6,
+   "centre": [
+    4.8728905,
+    52.3648918
+   ],
+   "evidence": "inferred",
+   "capturedAt": "2019-11-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-67",
+   "bearing": 67,
+   "lengthM": 47.5,
+   "centre": [
+    4.8734144,
+    52.3651022
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_01096",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-atrium",
+     "kind": "window-shape",
+     "where": "full-height glass atrium between the hotel wings, 0.6 m back",
+     "approxSizeM": [
+      14.6,
+      20
+     ],
+     "plan": "simplified",
+     "how": "tinted face with a steel mullion grid and four floor lines, glazed entrance and steel canopy at the foot",
+     "seenIn": "recording_2025-07-31_08-46-40_01096"
+    },
+    {
+     "id": "glass-shards",
+     "kind": "sculpture",
+     "where": "sculpture of glass shards hanging inside the atrium",
+     "approxSizeM": [
+      12,
+      13
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "inside the glass; the kit has no transparent glazing to see it through"
+     },
+     "seenIn": "recording_2025-07-31_08-46-40_01096"
+    },
+    {
+     "id": "hotel-loggias",
+     "kind": "window-shape",
+     "where": "top storey of both wings, 14.6-20.2 m",
+     "approxSizeM": [
+      1.85,
+      5.6
+     ],
+     "plan": "modelled",
+     "how": "0.42 m deep double-height openings (3DBAG puts the loggia floor 0.48 m back) with a glass balustrade bar",
+     "seenIn": "recording_2025-07-31_08-46-40_01096"
+    },
+    {
+     "id": "hotel-signs",
+     "kind": "lettering",
+     "where": "ten boards over the ground openings, 3.55-4.75 m",
+     "approxSizeM": [
+      1.55,
+      1.2
+     ],
+     "plan": "modelled",
+     "how": "beige boards with MOSAIC, HOTEL, DOWNTOWN in pixel letters; two green shop boards plain",
+     "seenIn": "recording_2025-07-31_08-46-40_01096"
+    },
+    {
+     "id": "granite-base",
+     "kind": "other",
+     "where": "purple-grey granite ground storey",
+     "approxSizeM": [
+      47,
+      5.2
+     ],
+     "plan": "modelled",
+     "how": "granite band 0-5.2 m with a head course",
+     "seenIn": "recording_2025-07-31_08-46-40_01096"
+    }
+   ]
+  },
+  {
+   "tag": "w04-247",
+   "bearing": 247,
+   "lengthM": 46.3,
+   "centre": [
+    4.873352,
+    52.3643314
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02182",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04-247-terraces",
+     "kind": "balcony-ironwork",
+     "where": "planted terraces and a curved canopy on the court side",
+     "approxSizeM": [
+      10,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_08-46-40_02182",
+     "how": "court side walls drawn as brick with the storey window grid; the planted terraces and the curved canopy are not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w05-247",
+   "bearing": 247,
+   "lengthM": 13.1,
+   "centre": [
+    4.8730929,
+    52.3645747
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02181",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "w05-247-terraces",
+     "kind": "balcony-ironwork",
+     "where": "planted terraces and a curved canopy on the court side",
+     "approxSizeM": [
+      10,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_08-46-40_02181",
+     "how": "court side walls drawn as brick with the storey window grid; the planted terraces and the curved canopy are not drawn"
+    }
+   ]
+  },
+  {
+   "tag": "w06-157",
+   "bearing": 157,
+   "lengthM": 4.4,
+   "centre": [
+    4.8731885,
+    52.364515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02187",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06-157-terraces",
+     "kind": "balcony-ironwork",
+     "where": "planted terraces and a curved canopy on the court side",
+     "approxSizeM": [
+      10,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_08-46-40_02187",
+     "how": "court side walls drawn as brick with the storey window grid; the planted terraces and the curved canopy are not drawn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

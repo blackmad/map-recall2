@@ -54,9 +54,15 @@ export const MIN_DEPTH_M = FRONT_SETBACK_M + STALL.depth;
 
 /** Canvas roof on a frame (plain or striped), or a parasol over a table stall (Ten Kate). */
 /** `open` / `open-striped` (lane market-stalls-20261120): canvas with open sides and a short valance all round. */
-export type RoofKind = 'plain' | 'striped' | 'parasol' | 'open' | 'open-striped';
+/** `flat` (lane tenkatemarkt-20261211): a level white canvas with a header board and black tarps (Ten Kate 2025-07-31). */
+export type RoofKind = 'plain' | 'striped' | 'parasol' | 'open' | 'open-striped' | 'flat';
 export type RoofSwatch = { hex: string; kind: RoofKind; weight: number };
-const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain', striped: 'roof-striped', parasol: 'roof-parasol', open: 'roof-open', 'open-striped': 'roof-open-striped' };
+const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain', striped: 'roof-striped', parasol: 'roof-parasol', open: 'roof-open', 'open-striped': 'roof-open-striped', flat: 'roof-flat' };
+/**
+ * Per-market extras (lane tenkatemarkt-20261211): the share of stalls with the trader's crates and bin beside the counter,
+ * the share with a feather flag at the aisle end, and the flags' tones. Absent: none (every other market unchanged).
+ */
+export type MarketExtras = { crates: number; flags: number; flagTones: readonly string[] };
 export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden';
 /**
  * Canvas tones and goods mix per market. Cuyp (2020-01-06, 2021-04-23, 2022-03-21 captures): mostly white and off-white
@@ -64,7 +70,7 @@ export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noord
  * green-striped awning. Ten Kate (2024-12-11, 2025-07-31): mostly lime- and dark-green market parasols over
  * produce tables, some white parasols and white canvas frames, the odd green- or red-striped awning.
  */
-export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Record<GoodsKind, number>>; vans: readonly string[] }>> = {
+export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Record<GoodsKind, number>>; vans: readonly string[]; extras?: MarketExtras }>> = {
   cuyp: {
     roofs: [
       { hex: '#efede6', kind: 'plain', weight: 58 }, { hex: '#dcd7c9', kind: 'plain', weight: 16 }, { hex: '#c4c7c6', kind: 'plain', weight: 10 },
@@ -74,13 +80,19 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
     goods: { produce: 28, fabric: 24, general: 26, fish: 5, cheese: 10, flowers: 7, rack: 0, bolts: 0 },
     vans: ['#e8e8e4', '#e8e8e4', '#7a5636', '#b8322a'],
   },
+  // Lane tenkatemarkt-20261211 (2024-12-11 Kinkerstraat end, 2025-07-31 Bellamystraat end): the white frames have a level
+  // canvas with a header board and black tarps down the back and ends (`flat`, not the Cuyp's sloped plain canvas with
+  // its sheets); one frame carries a green-and-white striped canvas. Most traders stack bright green crates and a green
+  // bin by the counter; the fish stall flies a black feather flag.
   tenkate: {
     roofs: [
-      { hex: '#93b83e', kind: 'parasol', weight: 34 }, { hex: '#2f6b3a', kind: 'parasol', weight: 20 }, { hex: '#ebe8df', kind: 'parasol', weight: 14 },
-      { hex: '#ebe8df', kind: 'plain', weight: 20 }, { hex: '#3f8a45', kind: 'striped', weight: 8 }, { hex: '#c0392f', kind: 'striped', weight: 4 },
+      { hex: '#93b83e', kind: 'parasol', weight: 32 }, { hex: '#2f6b3a', kind: 'parasol', weight: 18 }, { hex: '#ebe8df', kind: 'parasol', weight: 10 },
+      { hex: '#ebe8df', kind: 'flat', weight: 18 }, { hex: '#e4e6e3', kind: 'flat', weight: 6 }, { hex: '#3f8a45', kind: 'striped', weight: 8 },
+      { hex: '#ebe8df', kind: 'plain', weight: 4 }, { hex: '#c0392f', kind: 'striped', weight: 4 },
     ],
     goods: { produce: 45, fish: 10, flowers: 12, fabric: 13, general: 15, cheese: 5, rack: 0, bolts: 0 },
     vans: ['#e8e8e4', '#e2c22e'],
+    extras: { crates: 0.55, flags: 0.12, flagTones: ['#1f2326', '#1f2326', '#2b4f8a', '#b8322a'] },
   },
   // Lane market-stalls-20261120. Dapper (2022-06-13, 2024-09-17, 2025-09-26 captures): white and off-white canvas as on
   // the Cuyp, the odd red-and-white or red awning; clothes rails and produce lead, then household goods.
@@ -230,6 +242,10 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
           // The table skirt under racks and fabric piles (2022-06-13: red; 2019-05-13: dark blue, black, red).
           : pick.goods === 'rack' || pick.goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
         instances.push({ part: goodsPart(pick.goods), lng: f.lng, lat: f.lat, yaw: f.yaw, colour: goodsTone, stall: id });
+        if (P.extras) {
+          if (hash01(`${id}:crates`) < P.extras.crates) instances.push({ part: 'stall-crates', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: null, stall: id });
+          if (hash01(`${id}:flag`) < P.extras.flags) instances.push({ part: 'flag-feather', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: P.extras.flagTones[Math.floor(hash01(`${id}:flagTone`) * P.extras.flagTones.length)], stall: id });
+        }
         stalls.push({ id, market: m.id, side: side.side, s, goods: pick.goods, roof: pick.roof.kind, colour: pick.roof.hex });
       }
     });

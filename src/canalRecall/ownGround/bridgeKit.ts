@@ -263,6 +263,8 @@ export interface KitInput {
    * piers under the leaf: it turns as one piece.
    */
   swing?: { pivot: number; leafLen: number; fenders: boolean };
+  /** One span over the water, no bay piers (classicSpan: a classic deck the belt rule draws as a girder, bridgeBelt.ts CLASSIC_ONE_SPAN_M). */
+  oneSpan?: boolean;
   /** Edge chords may cut this far inside the edge (default LATERAL_TOL_M; an unmeasured footprint's ragged ring takes more). */
   lateralTol?: number;
   /** Triangle budget override (tests). */
@@ -551,7 +553,7 @@ function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays;
         const R = (half * half + rise * rise) / (2 * rise);
         arches.push({ s0, s1, spring, crown, R, mid, shape: 'segmental' });
       }
-    } else if (!input.swing && !TRUSS_SHAPE[input.id]?.oneSpan && span > (kind === 'footbridge' ? 20 : PIER_SPAN_M)) { // a light footbridge spans a canal-belt canal in one
+    } else if (!input.swing && !input.oneSpan && !TRUSS_SHAPE[input.id]?.oneSpan && span > (kind === 'footbridge' ? 20 : PIER_SPAN_M)) { // a light footbridge spans a canal-belt canal in one
       const nb = Math.max(2, Math.min(7, Math.round(span / BAY_M)));
       for (let j = 1; j < nb; j++) piers.push(w0 + span * j / nb);
     }

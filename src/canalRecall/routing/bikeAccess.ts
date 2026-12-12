@@ -142,3 +142,41 @@ export function motorOnlyNames(features: readonly NamedRoutingFeature[], share =
   for (const [name, length] of motor) if (length > share * (total.get(name) ?? 0)) names.add(name);
   return names;
 }
+
+/**
+ * Park footways (lane street-leftovers-20261211, feedback 8ad71fbf "I should
+ * be able to bike into the park"). Vondelpark's side paths are untagged
+ * `highway=footway`, so the allowlist above keeps them out and the rider
+ * stops at the park edge. Inside a `leisure=park` polygon there are no
+ * kerb-parallel sidewalk clones to fear, so a footway or path there is
+ * admitted unless cycling is forbidden on it:
+ *  - by tag: `bicycle=no|dismount|private|customers|use_sidepath`,
+ *    `access=no|private|customers|permit|forestry|foot|…` without a bicycle
+ *    permission, or `foot=designated` with no bicycle tag (Dutch mappers tag
+ *    a G7 voetpad sign that way);
+ *  - by sign: `traffic_sign` carrying NL:G7 (voetpad), NL:G9 (ruiterpad),
+ *    NL:C1 (closed to all vehicles) or NL:C15 (closed to bikes), in any of
+ *    the spellings the extract has (`NL:G07`, `NL:G7-ZB,OB`, `NL:G07zb`).
+ * Sidewalks and crossings (`footway=sidewalk|crossing|traffic_island`), areas,
+ * indoor and off-ground ways stay out. Whether a way is inside a park is the
+ * caller's measurement (rideablePaths.ts, the `park` option).
+ */
+const PARK_PATH_HIGHWAYS: ReadonlySet<string> = new Set(['footway', 'path']);
+const PARK_ACCESS_DENIED = new Set(['no', 'private', 'customers', 'permit', 'forestry', 'foot', 'agricultural', 'delivery', 'emergency']);
+const PARK_BICYCLE_DENIED = new Set([...BICYCLE_DENIED, 'use_sidepath']);
+const PARK_FOOTWAY_EXCLUDED = new Set(['sidewalk', 'crossing', 'traffic_island']);
+/** Dutch signs that forbid a bike: G7 voetpad, G9 ruiterpad, C1 gesloten voor alle voertuigen, C15 gesloten voor fietsen. */
+export const NO_CYCLING_SIGN = /\bNL:(?:G0?7|G0?9|C0?1|C15)(?![0-9])/i;
+
+export function isParkPathCandidate(tags: Readonly<Record<string, string | undefined>>): boolean {
+  if (!PARK_PATH_HIGHWAYS.has(tags.highway || '')) return false;
+  const bicycle = tags.bicycle || '';
+  if (PARK_BICYCLE_DENIED.has(bicycle)) return false;
+  if (PARK_ACCESS_DENIED.has(tags.access || '') && !BICYCLE_ALLOWED.has(bicycle)) return false;
+  if (tags.foot === 'designated' && !bicycle) return false;
+  if (tags.traffic_sign && NO_CYCLING_SIGN.test(tags.traffic_sign)) return false;
+  if (PARK_FOOTWAY_EXCLUDED.has(tags.footway || '')) return false;
+  if (tags.area === 'yes' || tags.indoor === 'yes') return false;
+  if (tags.level && tags.level !== '0') return false;
+  return true;
+}

@@ -52,6 +52,21 @@ export const BUDGET_AT_250M = 12;
 /** Gap kept between two labels and between a label and the HUD, CSS px. */
 export const LABEL_GAP_PX = 6;
 
+/**
+ * Shops, cafés, restaurants and bike shops name themselves on their own storefront signs now (retail fit, shop
+ * templates), so their floating chips are dropped (note f1a5483f, Eerste Constantijn Huygensstraat: "I see the on-screen
+ * label for rue d'Alger - let's drop those now that we have storefront signs"). Hotels, culture, civic, landmarks and the
+ * destination keep theirs. `?shopLabels=1` (or `window.__canalRecallShopLabels = true`) brings the chips back.
+ */
+export const STOREFRONT_CATEGORIES: ReadonlySet<string> = new Set(['shop', 'food', 'bike']);
+export function shopLabelsOn(): boolean {
+  const g = globalThis as { location?: { search?: string }; __canalRecallShopLabels?: unknown };
+  if (typeof g.__canalRecallShopLabels === 'boolean') return g.__canalRecallShopLabels;
+  return /[?&]shopLabels=(1|true|on)\b/.test(g.location?.search ?? '');
+}
+/** A label candidate the storefront sign replaces: an OSM POI of a storefront category, or a branded chain shop. */
+export const signedByStorefront = (source: 'own' | 'brand', category?: string): boolean => source === 'brand' || STOREFRONT_CATEGORIES.has(category ?? '');
+
 export function categoryClass(category: PoiCategory | string | undefined): LabelClass {
   switch (category) {
     case 'culture': case 'worship': case 'art': return 'culture';

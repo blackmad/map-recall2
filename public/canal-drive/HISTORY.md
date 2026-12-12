@@ -34,8 +34,111 @@
 - **The gate counts the tests it never runs** (`scripts/check-canal/unrunTests.ts`; asked for by the round-45/46 integrator, whose lanes kept finding tests already red on their base).
   - 259 of the checkout's 1,103 test files were run by no step of `check:canal`: 148 named by no npm script, 111 in a script the gate does not run.
   - A test file must now be run by a gate step or be named in `scripts/check-canal/unrun-tests.txt`. A line there whose test is now run, or gone, fails too, so the list only shrinks. The check runs inside `test:check-canal` in about 2 s.
+  - Round 46 landed while this lane was open and brought 13 more test files that no step runs, which is the case in point. They are listed too (272 in all), and all 13 pass.
   - Each of the 259 was run once (Node 26, at 78be2d5aad): 225 pass, 22 are red, 12 were not tried (browser, network or emulator). Fifteen of the red ones are `scripts/review` tests of data no longer in the checkout; seven are assertions under `src/canalRecall`. The list marks each.
 - **Closed from the entry below.** CI under Node 24 is green with the new runner (PR #409, main `af0f92eacc`). A full gate with the browser specs and Storybook in verify mode passed: 1,026 units, 0 failed, and all 519 that the cache would have skipped passed.
+## Round 46 (2026-12-12): the shop owns its ground storey, street fixes on by default, flags, four buildings, three monument passes
+
+- **Why this round.** David's shop feedback, clustered by cause (feedback-systemic rule, 12-11): the biggest
+  cause was that a house and its shop both drew the ground storey, so door frames, steps, flower boxes and house
+  windows stood inside shop windows. Most of the other changes were flags built on 12-11 and turned on after
+  the 12-12 A/B round (`_pruned-sheets/flag-flips-20261211/pairs/`). Each one has its `?name=0` / `ENV=0` off
+  switch.
+- **Ground storey owned by the store** (lane/shop-interiors, a9a1c46d12). Where a store has a front, its house
+  cells under the store draw no house parts. Measured over 11,048 shop pands: house cells under stores went
+  from 76 km to 0.3 km, and street extras from 5,757 pands to 30. Fysio Beter (Overtoom) is the pinned
+  example. The cell-room tier cuts each whole pane of a template pand's side-wall shop cells out of the wall,
+  so the store's 3D room shows through (HEMA Kinkerstraat 313). It costs triangles: belt-24s is +26k over its
+  ceiling, +41k of that from rooms (TODO, CI).
+- **Corner wrap owns its chamfer** (round 2, 8d4a13d46c). A corner shop's two runs and the short chamfer edges
+  between them draw as one store. 1,854 pands wrap, 1,091 of them new; 820 have a chamfer. Koffie Salon
+  (note 838bed6c) had a house window in its 2 m chamfer and is now one run. Open: the chamfer's dark backing
+  reads as a black slab at the Laurierboom, so it should take a door or glass.
+- **Shop fixes on by default** (22118bfebb):
+  - `signFlush`: the sign is one colour, with no word plate behind the letters.
+  - `noEmptyBoard`: a front with no name gets no blank board.
+  - `propGround`: bikes and other props stand on the pavement, not inside the window.
+  - `extrasGrid` (1441390f51): window bars and first-floor railings follow the run's own window grid; there are
+    no dice grilles, and no dice light-well railing across a door (on 1,499 walls).
+  - With `signFlush` on, `?lookAtlas=extract` is refused until the shipped atlas is repainted.
+  - `check:facade-extras` now lists the parts that moved off the dice as forced-only (5bf457e04b).
+- **Feedback-older round 3** (1e9e2622d4):
+  - Shop, food and bike POI labels are dropped where a storefront sign names the shop, because the label
+    floated in front of the sign.
+  - The grey dice garage-door panel is gone (`garageFit`, chance 0).
+  - Mooring walls were drawn in open water: the white L and brown beam in the Amstel by the Hogesluis.
+  - Cycle bands run fietspad centre to centre, fixing 526 sideways jogs at side-street mouths.
+  - `motorRails` keeps tram rails off the A10 carriageway.
+  - Rounds 1–2 (0d021c06b1), all on by default:
+    - roundabouts are rideable through;
+    - motorway signs;
+    - roads closed to bikes get a G1/G3 sign;
+    - `ground-extras-v1` (published 703e902360, 210 cells): OSM pitches as turf (514) or clay (338), soccer
+      markings on 175, site fences round 288 construction sites, and BGT walls and fences on plazas.
+- **Street leftovers** (a80231d9d6; defaults 00fc8c6f99, 1e00074838, e34aa8a419):
+  - `railLight`: tram rails are lighter.
+  - `classicSpan`: the Hennetjesbrug and similar bridges draw a slim span.
+  - `deckBisect`: fewer torn patches on bridge approaches (the Odebrug). It moved one tram-deck slope failure to
+    the sibling join (50323469a5); the total stays 718.
+  - `furnitureClear`: benches and furniture keep clear of paths and doors.
+  - `parkPaths` (park-paths-v1, 3,690 ways, 128.5 km): the Vondelpark pin 8ad71fbf went from blocked to rideable.
+  - `terraceFallback`: 137 cafés tagged outdoor_seating with no permit terrace within 25 m get 397 units, with a
+    1.8 m walkway kept clear.
+  - Round 2 (e5d1b6a915) adds `laneStrips`, `stopIslands` and `streetDips`, all off. The BRU0108 pin now reads
+    the trial flags.
+- **Markets** (a14df84a44, David 12-11 "sure"). Stalls stand only while the register says the market trades
+  (`marketSchedule()` reads the Amsterdam clock). The Ten Katemarkt has its own stall kit, and stalls keep
+  2.5 m from the facades (the narrowest walkway was measured on panorama and orthophoto): the narrowest went
+  from 1.31 m to 2.46 m (7a53af20b7). Not yet measured: the phone draw calls.
+- **Flags and props** (lane/props-flags, cc27387f54; flagpoles published in 1b085ce689):
+  - The queer-bar rainbow flag is a cloth flag on a mast.
+  - 510 OSM flagpoles stand; 9 fly NL, EU or Amsterdam flags (tagged), and the rest are bare.
+  - Dice house flags are gone: a flag the data does not state is dice.
+  - `frontCoplanar` moves the later of two coplanar faces 4 mm out, which ends the flicker of the launderette
+    washers and other shop rooms. The groundFloor golden now pins the template path with the flag off
+    (563c70714b).
+  - The grid wall UV fix needs a re-export of 102 grid GLBs (TODO). Reade's rebuild covered 283.
+- **Shop tenant data** (3edc58cdd2, 4638e45c74):
+  - Kit shopfronts with a blank board take the strip's read name: 141 of 281 boards, on 62 faces (Monopoly
+    and Cartagena on Kinkerstraat 224–242).
+  - `gapSure`: a gap fill that two sources name (fresh FSQ and open Overture, the same name within 6 m) joins
+    the default tier. 13 of 140 qualify, among them Jan Pieter IJsje, whose OSM node an off-season survey had
+    stripped.
+  - The lettering is small next to SUN CITY (TODO). The 18 faces carrying the closed kit pui were recompiled in
+    1b085ce689.
+- **New buildings** (fe66273cd9), built from municipal panoramas:
+  - Snackbar Constantijn;
+  - Overtoom 161, the 47 m front of the 1982–83 housing beside the Hollandsche Manege;
+  - the Jan Swammerdam complex (Hotel Mosaic and Mentrum on one BAG outline);
+  - Reade Overtoom 283, which replaces the large recipe (now in held.json) with one storey grid over the whole
+    mass.
+- **Monuments**:
+  - herengracht-155-165 with Oude Leliestraat 4–14, adding kit shutters (d39d22d306);
+  - herengracht-169-177, singel-162-182 and herengracht-141-147, adding kit rollaag, a hoist beam and the row
+    kit (661c4acd79). Bergstraat 5 and 11 are not modelled: no panorama stands within 30 m;
+  - Prinsengracht 318–332 and 791–807 with Nieuwe Spiegelstraat 60–68, adding gable cuts, steps and jogs
+    (9548580060).
+- **Ride review** (1744e33a70): street annexes on post-war rows take a measured parent colour over the citywide
+  guess (6 of 1,549 change), labels are re-placed (fewer duplicates), and the Kinkerstraat pui changed.
+- **Not visible:**
+  - **Frame-count CI** (c898711c2b, af5eada76c). Two continuous-repaint sources kept the world from going idle:
+    FrameHost dirtied on every tick, and TerraceLayer rebuilt every frame. Caps, terraces and the player's bike
+    are now merged meshes, and every desktop pose is back under its draw ceiling locally.
+  - **Gate pins** (563c70714b, 5d14293a3d, d4fda06155). Goldens that pin a template path turn the new
+    default-on flags off explicitly, rather than taking new images.
+  - **Shop extract.** It was rebuilt from source after the merges, because the merge script can union two
+    lanes' staged extracts.
+- **Kept off, and why:**
+  - `modelFronts`: the tenants are stale, so model-fronts.json is not published.
+  - `laneStrips`, `stopIslands`, `streetDips`, `surveySurface`: built but not judged.
+  - `shopHost`: better at only 3–4 of 16 poses.
+  - `kitDress`: waits on the `shopRooms2` pairing and the pending-faces install.
+  - `crispLetters`: a level-1 flip is a round-47 candidate.
+- **Round 47 queue:**
+  - The depth lane's windows and brick tone (integrate/depth-20261211 11e8753adb), pending a blind read.
+  - The centrum look (94ccbee2fe). blind3 read after 4, before 1, ties 5, on data that has since changed, so it
+    needs a re-judge before it merges, flag off.
+  - The heavy-landmark far LOD1 at 400 m (ci-frame-counts 89bfd7a332).
 
 ## Lint, the gate and the machine stop repeating work (2026-12-11)
 

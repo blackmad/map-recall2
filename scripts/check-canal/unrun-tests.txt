@@ -10,6 +10,8 @@
 # line. `npm run check:unrun-tests -- --list` shows which npm script, if any, names each (111 are in a script the
 # gate does not run, 148 in none).
 #
+# Round 46 (f2a62dd685) brought 13 more before this check was on main: 272 in all. Those 13 pass (2026-12-12).
+#
 # A test that must stay out of the gate (it needs the network, the source archive, a browser) gets a comment on
 # its line saying so.
 functions/test/emulator.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
@@ -107,6 +109,7 @@ src/canalRecall/analytics/client.test.ts
 src/canalRecall/analytics/report.test.ts
 src/canalRecall/analytics/rideTracker.test.ts
 src/canalRecall/analytics/schema.test.ts  # red on 2026-12-12: assertion: "allow-lists match the game value lists they mirror"
+src/canalRecall/annexDoors.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/bayLookFieldIndependence.test.ts
 src/canalRecall/beltLook/beltLook.test.ts
 src/canalRecall/beltLook/district.test.ts
@@ -139,6 +142,8 @@ src/canalRecall/farFronts.test.ts
 src/canalRecall/feedback/note.test.ts  # not tried: mentions a browser, the network, a server or the emulator
 src/canalRecall/feedbackLate.test.ts
 src/canalRecall/ferry/pierEdge.test.ts
+src/canalRecall/flags/flagCloth.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/frontGround.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/game/askBudgetPreference.test.ts
 src/canalRecall/game/destinationPool.test.ts
 src/canalRecall/game/ferryPrompt.test.ts
@@ -172,8 +177,10 @@ src/canalRecall/houseSpec/streetTemplate.test.ts
 src/canalRecall/houseSpec/wallExposure.test.ts
 src/canalRecall/hypot2.test.ts
 src/canalRecall/industrial/industrial.test.ts
+src/canalRecall/kitRetail/kitBoards.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/kitRetail/kitDress.test.ts
 src/canalRecall/labels/labelFade.test.ts
+src/canalRecall/labels/labelSteep.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/landmarks/curvedFront.test.ts
 src/canalRecall/landmarks/levelDwell.test.ts
 src/canalRecall/landmarks/materialSlots.test.ts
@@ -182,6 +189,7 @@ src/canalRecall/landmarks/pickBvh.test.ts
 src/canalRecall/landmarks/snapOpenings.test.ts
 src/canalRecall/landmarks/staticMatrices.test.ts
 src/canalRecall/landmarks/windmillSails.test.ts
+src/canalRecall/modelFronts.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/modernFacades.test.ts
 src/canalRecall/nearRooms.test.ts
 src/canalRecall/newPandPrisms.test.ts
@@ -229,6 +237,7 @@ src/canalRecall/routing/roadGraphAsync.test.ts
 src/canalRecall/routing/roadGraphStorage.test.ts
 src/canalRecall/routing/roadWorldCache.test.ts
 src/canalRecall/routing/roadWorldCacheHang.test.ts
+src/canalRecall/routing/roundaboutRings.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/routingWayParts.test.ts
 src/canalRecall/rowErker.test.ts
 src/canalRecall/rowHeads.test.ts
@@ -239,22 +248,28 @@ src/canalRecall/sculptures/sculptures.test.ts
 src/canalRecall/sculptures/wallRelief.test.ts
 src/canalRecall/segmentedGrouping.test.ts
 src/canalRecall/shareRoute.test.ts
+src/canalRecall/shopCellRooms.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
+src/canalRecall/shopCornerWrap.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/shopCornice.test.ts
+src/canalRecall/shopFixFlags.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/shopPropGround.test.ts
 src/canalRecall/shopProps/archetypes/archetypes.test.ts
 src/canalRecall/shopProps/archetypes/gameRoom.test.ts
 src/canalRecall/shopProps/barberMirror.test.ts
 src/canalRecall/shopProps/retailPass.test.ts
 src/canalRecall/shopSpanByName.test.ts
+src/canalRecall/shopTrades.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/signFlush.test.ts
 src/canalRecall/signFlushLogo.test.ts
 src/canalRecall/streamingPerf.test.ts
+src/canalRecall/streetAnnex.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/streetChunks/chunkDatum.test.ts
 src/canalRecall/streetChunks/streetChunks.test.ts
 src/canalRecall/surveyedBuildingEnvelope.test.ts
 src/canalRecall/surveyedEnvelopeMeshBinding.test.ts
 src/canalRecall/surveyedEnvelopeNative.test.ts
 src/canalRecall/surveyedEnvelopeTransport.test.ts
+src/canalRecall/unitTenants.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/utilityKiosk.test.ts
 src/canalRecall/viewResidency.test.ts
 src/canalRecall/yardFill.test.ts

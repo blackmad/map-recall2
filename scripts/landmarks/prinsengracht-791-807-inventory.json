@@ -1,0 +1,329 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-791-807",
+ "pand": "0363100012177265",
+ "brief": "scripts/landmarks/prinsengracht-791-807-brief.md",
+ "signature": [
+  "p791-bell",
+  "p795-dormer",
+  "p797-oriel",
+  "p801-cornice",
+  "p805-shop",
+  "ns68-bell",
+  "ns64-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-228",
+   "bearing": 228,
+   "lengthM": 28.6,
+   "centre": [
+    4.887838,
+    52.3630935
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000516",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "p791-bell",
+     "kind": "other",
+     "where": "Prinsengracht 791: the bell top with its window and hatch, the door case (register 4403)",
+     "approxSizeM": [
+      5.1,
+      5.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "bell outline solid on its true foot, its window one opening across the foot through wall and bell, framed lights, door pilasters and hood; the rollagen not drawn"
+    },
+    {
+     "id": "p793-cornice",
+     "kind": "other",
+     "where": "Prinsengracht 793: the white cornice on consoles and the dormer (register 4404)",
+     "approxSizeM": [
+      3.7,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "cornice bands, console blocks, a white dormer"
+    },
+    {
+     "id": "p795-dormer",
+     "kind": "other",
+     "where": "Prinsengracht 795: the carved straight cornice with consoles and the carved dormer (register 4405)",
+     "approxSizeM": [
+      5.4,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "frieze, console blocks and cornice; the dormer with a plain crest block; carving not drawn"
+    },
+    {
+     "id": "p797-oriel",
+     "kind": "other",
+     "where": "Prinsengracht 797: the white oriel on the third floor under its own roof, the lower house front and dormer",
+     "approxSizeM": [
+      3.6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "oriel box, posts, cap and lights; the front a storey lower via houseShells steps; a dormer on its roof"
+    },
+    {
+     "id": "p799-front",
+     "kind": "other",
+     "where": "Prinsengracht 799: the pui cornice, the white cornice and the dormer (register 4406)",
+     "approxSizeM": [
+      6.2,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "bands and a white dormer"
+    },
+    {
+     "id": "p801-cornice",
+     "kind": "other",
+     "where": "Prinsengracht 801: the frieze with consoles, the cornice, the dormer, the door case and stoop (register 4407)",
+     "approxSizeM": [
+      6.5,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "frieze and console blocks, cornice, dormer; door pilasters and hood; the stoop block"
+    },
+    {
+     "id": "p803-pui",
+     "kind": "other",
+     "where": "Prinsengracht 803: the high wooden pui and the small bell top (register 4408)",
+     "approxSizeM": [
+      3.8,
+      7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "white pui posts and transom bands, shop glazing; bell outline solid with its light and cap"
+    },
+    {
+     "id": "p805-shop",
+     "kind": "other",
+     "where": "Prinsengracht 805-807: the corner shop with clerestory and fascia, the frieze cornice and mansard (register 4409)",
+     "approxSizeM": [
+      7.7,
+      16
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "how": "shop openings, clerestory lights, dark fascia, white bands, paired upper windows, a mansard all round"
+    },
+    {
+     "id": "p-carving",
+     "kind": "relief",
+     "where": "carving on cornices, consoles and dormer crests; shop lettering and signs",
+     "approxSizeM": [
+      1,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001974_pano_0000_001079",
+     "skip": {
+      "reason": "too-small",
+      "note": "carving and lettering, not legible across the canal"
+     }
+    }
+   ],
+   "note": "the Prinsengracht fronts of 791, 793, 795-797, 799, 801, 803 and 805-807, each house on its own BAG front line, laid out from the boat crop across the canal"
+  },
+  {
+   "tag": "w02-137",
+   "bearing": 137,
+   "lengthM": 13.5,
+   "centre": [
+    4.888057,
+    52.3630195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00250",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p805-side",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat side of 805-807: shop, clerestory, fascia (\"koffie thee & koloniale waren\"), six upper bays",
+     "approxSizeM": [
+      13.6,
+      16
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_00248",
+     "how": "shop openings and clerestory, dark fascia, paired upper windows, the frieze cornice"
+    },
+    {
+     "id": "ns68-bell",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 68: the tall bell top with the sandstone crown (register 5534)",
+     "approxSizeM": [
+      4.3,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002542_pano_0001_000595",
+     "how": "bell outline solid, a sandstone cap block, the hatch"
+    },
+    {
+     "id": "ns66-bell",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 66: the bell top with its window, the brown wooden shop front (register 5533)",
+     "approxSizeM": [
+      4.3,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002542_pano_0001_000595",
+     "how": "bell outline solid with an arched cap, wooden pui posts and fascia"
+    },
+    {
+     "id": "ns64-neck",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 64: the neck gable with claws, window and fronton; the segmental-headed windows (register 5532)",
+     "approxSizeM": [
+      4.2,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002542_pano_0001_000595",
+     "how": "neck-gable kit with a triangular fronton, framed light, segmental heads"
+    },
+    {
+     "id": "ns62-point",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 62: the pointed gable with its light (register 5531)",
+     "approxSizeM": [
+      4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0001_000595",
+     "how": "the across saddle draws the triangle; the light in the wall"
+    },
+    {
+     "id": "ns60-bell",
+     "kind": "other",
+     "where": "Nieuwe Spiegelstraat 60: the bell top with its window (register 5530)",
+     "approxSizeM": [
+      3.8,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002542_pano_0001_000595",
+     "how": "bell outline solid and framed light"
+    },
+    {
+     "id": "ns-signs",
+     "kind": "sign",
+     "where": "shop signs, awnings and the hanging clock on 62",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002542_pano_0001_000595",
+     "skip": {
+      "reason": "too-small",
+      "note": "signage and awnings, not part of the monuments"
+     }
+    }
+   ],
+   "note": "the Nieuwe Spiegelstraat side of 805-807 and the row 68-60 beyond the house between (not a monument, left to the tiles)"
+  },
+  {
+   "tag": "w03-30",
+   "bearing": 30,
+   "lengthM": 8.9,
+   "centre": [
+    4.888161,
+    52.3631795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00239",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "a side or rear wall in the closed block behind the Prinsengracht and the Nieuwe Spiegelstraat, open only over yards"
+  },
+  {
+   "tag": "w04-48",
+   "bearing": 48,
+   "lengthM": 7.5,
+   "centre": [
+    4.8879247,
+    52.3632078
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track18_Sphere_00056",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [],
+   "note": "a side or rear wall in the closed block behind the Prinsengracht and the Nieuwe Spiegelstraat, open only over yards"
+  },
+  {
+   "tag": "w05-48",
+   "bearing": 48,
+   "lengthM": 5.3,
+   "centre": [
+    4.888037,
+    52.3631935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00241",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "a side or rear wall in the closed block behind the Prinsengracht and the Nieuwe Spiegelstraat, open only over yards"
+  },
+  {
+   "tag": "w06-317",
+   "bearing": 317,
+   "lengthM": 4.6,
+   "centre": [
+    4.8879865,
+    52.363197
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02633",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "a side or rear wall in the closed block behind the Prinsengracht and the Nieuwe Spiegelstraat, open only over yards"
+  },
+  {
+   "tag": "w07-138",
+   "bearing": 138,
+   "lengthM": 4.5,
+   "centre": [
+    4.8879117,
+    52.3632463
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track09_Sphere_00202",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [],
+   "note": "a side or rear wall in the closed block behind the Prinsengracht and the Nieuwe Spiegelstraat, open only over yards"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

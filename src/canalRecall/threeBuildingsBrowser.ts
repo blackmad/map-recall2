@@ -93,6 +93,8 @@ import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
+import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn } from './shopCellRooms.js';
+import { MODEL_FRONT_SUFFIX, modelFrontBase } from './modelFronts.js';
 import { shop3dInteriorsOn } from './shopProps/flags.js';
 import { DETAIL_LEAD_M, DETAIL_LEAD_M_TOUCH, DETAIL_MAX_TILES, DETAIL_MAX_TILES_TOUCH, detailBlock, ringDistanceToTile, type DetailBlock } from './detailRing.js';
 import { ringDetailKeys } from './engine/frameBudget.js';
@@ -131,16 +133,18 @@ const DETAIL_ZOOM = 16;
 const EXTRAS_PREFIX = 'extras:';
 const COARSE_PREFIX = 'coarse:';
 /** The near-room tier: `groups` plus a `rooms:<z18>` list of the shops of its `near:` lists whose z18 tile is in `tiles`. */
-function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>): Map<string, Feature[]> {
+function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set()): Map<string, Feature[]> {
   const rooms = new Map<string, Feature[]>();
+  const add = (k: string, f: Feature) => { const l = rooms.get(k); if (l) l.push(f); else rooms.set(k, [f]); };
   for (const [key, list] of groups) {
     if (!key.startsWith('near:')) continue;
     for (const f of list) {
       if (!f.properties.shopTemplate) continue;
       const rk = roomTileOfFeature(f);
-      if (!rk || !tiles.has(rk)) continue;
-      const k = ROOMS_PREFIX + rk, l = rooms.get(k);
-      if (l) l.push(f); else rooms.set(k, [f]);
+      if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
+      // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile.
+      const ck = cellTiles.size ? cellRoomTileOfFeature(f) : null;
+      if (ck && cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f);
     }
   }
   if (!rooms.size) return groups;
@@ -148,7 +152,11 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
   for (const [k, l] of rooms) out.set(k, l);
   return out;
 }
-const chunkMode = (key: string): 'walls' | 'extras' | 'coarse' | 'rooms' => key.startsWith(EXTRAS_PREFIX) ? 'extras' : key.startsWith(ROOMS_PREFIX) ? 'rooms' : key.startsWith(COARSE_PREFIX) ? 'coarse' : 'walls';
+/** A near-room tier chunk: a shop's template rooms (`rooms:`) or a store's cell rooms (`cellrooms:`). */
+/** A pane range's building id (`<id>:pane`, `<id>:cellpane`), or null for any other range. */
+const paneBase = (id: string): string | null => id.endsWith(PANE_SUFFIX) ? id.slice(0, -PANE_SUFFIX.length) : id.endsWith(CELL_PANE_SUFFIX) ? id.slice(0, -CELL_PANE_SUFFIX.length) : null;
+const isRoomKey = (key: string): boolean => key.startsWith(ROOMS_PREFIX) || key.startsWith(CELL_ROOMS_PREFIX);
+const chunkMode = (key: string): 'walls' | 'extras' | 'coarse' | 'rooms' | 'cellRooms' => key.startsWith(EXTRAS_PREFIX) ? 'extras' : key.startsWith(ROOMS_PREFIX) ? 'rooms' : key.startsWith(CELL_ROOMS_PREFIX) ? 'cellRooms' : key.startsWith(COARSE_PREFIX) ? 'coarse' : 'walls';
 /**
  * Far chunks' facade level (CANAL-RECALL-7), chosen like the own ground's `detail` (gameGround.ts
  * `detailFlag`): a touch device (iPad, phone: `pointer: coarse`) builds the city away from the rider's
@@ -324,6 +332,7 @@ export function lookupRetailChainLook(id: string, pand?: string | null): (Effect
   return { ...look, fascia: look.board, logoRect };
 }
 
+export { setModelFronts, modelFrontsOn } from './modelFronts.js';
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
@@ -1291,7 +1300,7 @@ export class ThreeBuildings {
     }
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
-    if (this.roomTiles.size) groups = withRoomGroups(groups, this.roomTiles);
+    if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -1593,7 +1602,7 @@ export class ThreeBuildings {
       if (!this.hostWallOpenings.some(c => c.hostIdentity === config.hostIdentity)) return false;
       let resident = false;
       for (const [key, source] of this.sourceGroups) {
-        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || key.startsWith(ROOMS_PREFIX) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
+        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
         resident = true;
         const entry = this.chunks.get(key);
         if (!entry?.mesh || entry.mesh.userData.hostOpeningRevision !== this.openingRevision(key, source)
@@ -1605,7 +1614,7 @@ export class ThreeBuildings {
   }
 
   private openingsFor(key: string, source: readonly Feature[], configs = this.hostWallOpenings): readonly ChunkHostOpeningConfig[] {
-    if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || key.startsWith(ROOMS_PREFIX)) return [];
+    if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key)) return [];
     const ids = new Set(source.map(f => String(f.properties.id)));
     // Reveals belong to this chunk's atlas: the layer comes from the kit layers, never from the declarative config.
     const revealLayer = this.kitLayers().flat;
@@ -1908,7 +1917,10 @@ export class ThreeBuildings {
     const next = ringDetailKeys(all, ring, k => ringDistanceToTile([lng, lat], k, zoom));
     // The near-room tier (nearRooms.ts): the z18 tiles whose shops build their rooms, with hysteresis on leave.
     const rooms = shop3dInteriorsOn() && nearRoomsOn() ? nearRoomTiles([lng, lat], this.roomTiles) : new Set<string>();
-    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k));
+    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() ? nearCellRoomTiles([lng, lat], this.cellRoomTiles) : new Set<string>();
+    const cellsChanged = cells.size !== this.cellRoomTiles.size || [...cells].some(k => !this.cellRoomTiles.has(k));
+    if (cellsChanged) this.cellRoomTiles = cells;
+    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged;
     if (roomsChanged) this.roomTiles = rooms;
     if (!roomsChanged && next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
@@ -1918,6 +1930,8 @@ export class ThreeBuildings {
   private rider: [number, number] | null = null;
   /** The near-room tier: z18 tiles whose shops build a `rooms:` chunk (nearRooms.ts nearRoomTiles). */
   private roomTiles = new Set<string>();
+  /** The cell-room tier: z20 tiles whose stores build a `cellrooms:` chunk (shopCellRooms.ts nearCellRoomTiles). */
+  private cellRoomTiles = new Set<string>();
   /** Frame budget notch 2: detail tiles beyond this many metres of the rider go back to coarse shells (null: the block). */
   private detailRingM: number | null = null;
   /** The notch's detail ring (engine/frameBudget.ts NotchSettings.detailRingM); a change regroups at once. */
@@ -1971,6 +1985,7 @@ export class ThreeBuildings {
     else if (key.startsWith('near:')) { zoom = this.detailZoom; tile = key.slice(5); }
     else if (key.startsWith(EXTRAS_PREFIX)) { zoom = this.detailZoom; tile = key.slice(EXTRAS_PREFIX.length); extra = 60; }
     else if (key.startsWith(ROOMS_PREFIX)) { zoom = ROOM_TILE_ZOOM; tile = key.slice(ROOMS_PREFIX.length); extra = 40; }
+    else if (key.startsWith(CELL_ROOMS_PREFIX)) { zoom = CELL_ROOM_TILE_ZOOM; tile = key.slice(CELL_ROOMS_PREFIX.length); extra = 40; }
     else if (key.startsWith(BOAT_PREFIX)) { tile = key.slice(BOAT_PREFIX.length); extra = 30; }
     else return 0;
     if (!box) {
@@ -2124,7 +2139,7 @@ export class ThreeBuildings {
    * at full through the usual `near:` path, so one key never holds two levels at once. Desktop (`full`)
    * keeps `coarse` and is byte-identical.
    */
-  private modeFor(key: string): 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' {
+  private modeFor(key: string): 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms' {
     const mode = chunkMode(key);
     return mode === 'coarse' && this.detail === 'touch' ? 'shell' : mode;
   }
@@ -2369,7 +2384,7 @@ export class ThreeBuildings {
       if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(job.key, job.source)) { this.staged.shift(); continue; }
       if (this.groundBase && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
         const features = new Map<string, Feature>();
-        for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); } }
+        for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); } }
         job.lift = { applied: new Map(), pending: new Set(job.chunk.ranges.map(r => r.id)), features };
         job.ranges = new Map(job.chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
         (job.lift as GroundLift & { todo?: string[] }).todo = [...job.lift.pending];
@@ -2407,7 +2422,7 @@ export class ThreeBuildings {
     }
     this.dropChunk(key, false, crossFade);
     if (key.startsWith('near:')) this.detailInstalls++;
-    if (!chunk.vertexCount) { this.dropOutgoing(key); this.chunks.set(key, { source, mesh: null, info: infoOf(chunk), ranges: new Map() }); if (key.startsWith('near:')) { this.nearTilesDirty = true; this.refreshDetailOwnership(); } if (key.startsWith(ROOMS_PREFIX)) this.refreshRoomPanes(); return; }
+    if (!chunk.vertexCount) { this.dropOutgoing(key); this.chunks.set(key, { source, mesh: null, info: infoOf(chunk), ranges: new Map() }); if (key.startsWith('near:')) { this.nearTilesDirty = true; this.refreshDetailOwnership(); } if (isRoomKey(key)) this.refreshRoomPanes(); return; }
     const THREE = this.THREE;
     const geometry = new THREE.BufferGeometry();
     // The GPU holds the copy that draws; the CPU array is freed once uploaded
@@ -2420,7 +2435,7 @@ export class ThreeBuildings {
     let lift: GroundLift | undefined = staged;
     if (!lift && this.groundBase && !key.startsWith(BOAT_PREFIX)) {
       const features = new Map<string, Feature>();
-      for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); } }
+      for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); } }
       lift = { applied: new Map(), pending: new Set(chunk.ranges.map(r => r.id)), features };
       const ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
       this.applyGroundLift(chunk.positions, ranges, lift);
@@ -2501,7 +2516,7 @@ export class ThreeBuildings {
     this.chunks.set(key, entry);
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
-    if (key.startsWith(ROOMS_PREFIX)) this.refreshRoomPanes();
+    if (isRoomKey(key)) this.refreshRoomPanes();
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);
     if (this.firstShellTime === null && key.startsWith(COARSE_PREFIX)) this.firstShellTime = performance.now();
@@ -2519,11 +2534,16 @@ export class ThreeBuildings {
     if (!entry.mesh) return;
     const attribute = entry.mesh.geometry.getAttribute('hidden');
     let touched = false;
-    for (const id0 of ids) for (const id of id0.endsWith(PANE_SUFFIX) ? [id0] : [id0, id0 + PANE_SUFFIX]) {
+    for (const id0 of ids) for (const id of paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX]) {
       const range = entry.ranges.get(id);
       if (!range) continue;
+      // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while
+      // the model shows, which is while it hides the pand ('signature'); never in a coarse chunk under the detailed tier.
+      const boardOf = modelFrontBase(id);
+      if (boardOf !== null) { attribute.array.fill(this.hiddenBy.get('signature')?.has(boardOf) && !(entry.mesh.userData.coarse && this.installedDetailIds.has(boardOf)) ? HIDDEN.drawn : HIDDEN.hide, range.start, range.start + range.count); touched = true; continue; }
       // The near-room tier: a room bay's pane (`<id>:pane`) hides with its building and while its rooms chunk draws.
-      if (id.endsWith(PANE_SUFFIX)) { const base = id.slice(0, -PANE_SUFFIX.length); attribute.array.fill(this.hidden.has(id) || this.hidden.has(base) ? HIDDEN.hide : this.ghosted.has(base) ? HIDDEN.ghost : this.highlighted.has(base) ? HIDDEN.highlight : this.dimmed.has(base) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count); touched = true; continue; }
+      const base = paneBase(id);
+      if (base !== null) { attribute.array.fill(this.hidden.has(id) || this.hidden.has(base) ? HIDDEN.hide : this.ghosted.has(base) ? HIDDEN.ghost : this.highlighted.has(base) ? HIDDEN.highlight : this.dimmed.has(base) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count); touched = true; continue; }
       attribute.array.fill(this.hidden.has(id) || entry.mesh.userData.coarse && this.installedDetailIds.has(id) || entry.mesh.userData.bakedCoarse && this.boatIds.has(id) ? HIDDEN.hide : this.ghosted.has(id) ? HIDDEN.ghost : this.highlighted.has(id) ? HIDDEN.highlight : this.dimmed.has(id) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count);
       touched = true;
     }
@@ -2644,7 +2664,7 @@ export class ThreeBuildings {
    * whole as kits come and go) cross-fades too with `?kitFade` (default on since P3 #328) (engine/popFade.ts, lane P2 #325): its rebuilds were the
    * aerial pan's largest unfaded swap, 29 a minute beyond 1.2 km.
    */
-  private fades(key: string): boolean { return CHUNK_FADE && (!isKitKey(key) || KIT_FADE) && !key.startsWith(ROOMS_PREFIX) && !this.basemapHeld; }
+  private fades(key: string): boolean { return CHUNK_FADE && (!isKitKey(key) || KIT_FADE) && !isRoomKey(key) && !this.basemapHeld; }
 
   /** SWAP_FADE: dissolve a leaving chunk's mesh out (removed when it has gone); false when its material cannot. */
   private fadeOut(mesh: any, ids?: ReadonlySet<string>): boolean {
@@ -2746,13 +2766,14 @@ export class ThreeBuildings {
     this.chunks.delete(key);
     this.refreshSurveyedRoofOwnership();
     if (key.startsWith('near:')) this.refreshDetailOwnership();
-    if (key.startsWith(ROOMS_PREFIX)) this.refreshRoomPanes();
+    if (isRoomKey(key)) this.refreshRoomPanes();
   }
 
   /** The near-room tier: hide the pane of every shop an installed `rooms:` chunk draws the room of. */
   private refreshRoomPanes(): void {
     const ids: string[] = [];
     for (const [key, entry] of this.chunks) if (key.startsWith(ROOMS_PREFIX) && entry.mesh) ids.push(...paneIdsOf(entry.ranges.keys()));
+    for (const [key, entry] of this.chunks) if (key.startsWith(CELL_ROOMS_PREFIX) && entry.mesh) ids.push(...cellPaneIdsOf(entry.ranges.keys()));
     this.setHidden('rooms-near', ids);
   }
 

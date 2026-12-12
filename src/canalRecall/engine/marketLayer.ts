@@ -6,27 +6,39 @@
 // every market within MARKET_RADIUS_M of the rider, one shared vertex-colour material whose magenta faces take the
 // instance colour, per-instance frustum culling (rendererShared/instanceCull.ts).
 //
-// Flag: `?markets=1` draws them (default off until reviewed: MARKETS_DEFAULT); `?markets=0` is the kill switch and wins
-// over the default. Off, nothing is constructed or fetched, so the ride is byte-identical.
+// Flag: on by default since the 12-12 A/B round (MARKETS_DEFAULT), during the real opening hours only; `?markets=0` is
+// the kill switch and wins over the default. Off, nothing is constructed or fetched, so the ride is byte-identical.
 //
-// Day and time: the game has no clock or weekday (the light rig is a fixed afternoon), so by default every market stands
-// open when the flag is on. `?marketDay=Sa` (or `Mo@8.5`, `now`) applies the register's hours (placer.ts marketState):
-// a market not trading then draws nothing, one about to open draws bare frames (stallKit.ts bareModel).
+// Day and time (marketSchedule): the default reads the Amsterdam clock, as `?marketDay=now` does, so a market stands
+// only while the register says it trades (bare frames in the setup hour before). `?marketDay=Sa` (or `Mo@8.5`, `now`)
+// applies that day's hours (placer.ts marketState): a market not trading then draws nothing, one about to open draws
+// bare frames (stallKit.ts bareModel). `?markets=1` with no `marketDay` forces every market open, as before.
 //
 // Lane market-stalls-20261120 added the Dappermarkt, the Westerstraat and Noordermarkt Monday markets and the
 // Lindenmarkt to the same lines file; nothing here changed but the schedule.
 import { InstanceCull } from '../rendererShared/instanceCull';
-import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile } from '../markets/placer';
+import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { MARKET_MODELS, MARKET_PART_IDS, type MarketPartId } from '../markets/stallKit';
 
 const W = () => globalThis as any;
-/** Flip to true to show the markets by default; `?markets=0` still turns them off. */
-export const MARKETS_DEFAULT = false;
+/** Markets show by default (12-12 A/B round), on the real clock (marketSchedule); `?markets=0` still turns them off. */
+export const MARKETS_DEFAULT = true;
 export function marketsFlag(search: string = W().location?.search ?? ''): boolean {
   const v = new URLSearchParams(search).get('markets');
   if (v === '0') return false;
   if (v === '1') return true;
   return MARKETS_DEFAULT;
+}
+/**
+ * The schedule the layer places with: `?marketDay=<x>` as given (placer.ts parseMarketDay; empty or junk: every market
+ * open); else `?markets=1` forces every market open, as before the default flip; else the default reads the Amsterdam
+ * clock (`marketDay=now`), so stalls stand only during real opening hours.
+ */
+export function marketSchedule(search: string = W().location?.search ?? '', now?: () => Date): MarketSchedule {
+  const q = new URLSearchParams(search), day = q.get('marketDay');
+  if (day !== null) return parseMarketDay(day, now);
+  if (q.get('markets') === '1') return null;
+  return parseMarketDay('now', now);
 }
 const ORIGIN: [number, number] = [4.9, 52.37];
 /** Markets draw from this zoom, within this distance of the rider (from the market's nearest stall). */
@@ -78,7 +90,7 @@ export class MarketLayer {
       if (!r.ok) return;
       const file = await r.json() as MarketLinesFile;
       if (file.version !== 1 || !Array.isArray(file.markets)) throw Error('Invalid market lines');
-      this.instances = placeAll(file, parseMarketDay(new URLSearchParams(W().location?.search ?? '').get('marketDay'))).instances;
+      this.instances = placeAll(file, marketSchedule()).instances;
       this.markets = file.markets.map(m => {
         const pts = m.sides.flatMap(s => s.kerb), lng = pts.reduce((a, p) => a + p[0], 0) / pts.length, lat = pts.reduce((a, p) => a + p[1], 0) / pts.length;
         const r = Math.max(...pts.map(p => Math.hypot((p[0] - lng) * 111320 * Math.cos(lat * Math.PI / 180), (p[1] - lat) * 110540)));

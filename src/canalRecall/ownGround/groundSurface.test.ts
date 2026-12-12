@@ -62,8 +62,8 @@ test('groundSurface: each cover draws in a known ground layer that the water mas
     assert.ok(PARK_RANK[layer] !== undefined, `${layer} has a draw rank between the areas and the streets`);
     assert.ok(flat[layer], `${layer} has an overview tone`);
   }
-  // 'bare' is appended: the layer ids before it stay.
-  assert.equal(GROUND_LAYERS[GROUND_LAYERS.length - 1], 'bare');
+  // 'bare' is appended, then ground extras' 'turf' and 'clay' (groundExtras.ts): the layer ids before each stay.
+  assert.deepEqual(GROUND_LAYERS.slice(-3), ['bare', 'turf', 'clay']);
   assert.ok(PARK_LIFT.lawn <= 0.018 && PARK_LIFT.sand >= 0.022);
   // The meadow is the courtyard green: the orthophoto's sunlit open grass measured luma 125 (measure-open-ground-tones.ts).
   const G = groundPalette(GROUND_LOOK_DEFAULT).tones;

@@ -79,6 +79,15 @@ export class SurveyProbe {
       }
     }
   }
+  /** The survey classes of the road polygons under a point (lane street-leftovers-20261211: the fallback terraces' pavement test). */
+  classesAt(p: Vec2): RoadClass[] {
+    const out: RoadClass[] = [];
+    for (const s of this.buckets.get(`${Math.floor(p[0] / this.B)}_${Math.floor(p[1] / this.B)}`) ?? []) {
+      if (p[0] < s.box[0] || p[0] > s.box[2] || p[1] < s.box[1] || p[1] > s.box[3]) continue;
+      if (pointInRing(p, s.rings[0]) && !s.rings.slice(1).some(h => pointInRing(p, h))) out.push(s.c);
+    }
+    return out;
+  }
   readonly probe: SurfaceProbe = (p: Vec2): SurfaceKind => {
     let kind: SurfaceKind | null = null;
     for (const s of this.buckets.get(`${Math.floor(p[0] / this.B)}_${Math.floor(p[1] / this.B)}`) ?? []) {

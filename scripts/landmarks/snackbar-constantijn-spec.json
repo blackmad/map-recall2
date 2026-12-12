@@ -1,0 +1,35 @@
+{
+ "id": "snackbar-constantijn",
+ "name": "Snackbar Constantijn",
+ "category": "ordinary",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 66,
+  "pitchDeg": 12
+ },
+ "bagYear": 1896,
+ "surveyedSource": "BAG pand 0363100012236212 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts",
+ "identity": {
+  "addresses": "pand 0363100012236212, Eerste Constantijn Huygensstraat (OSM node 1811018170 amenity=fast_food name=Constantijn)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#9b7462",
+  "frame": "#efece4",
+  "dark": "#2c2e2e",
+  "ochre": "#dcc48c",
+  "red": "#c8443c",
+  "gold": "#e2b93b",
+  "blue": "#3d65b4",
+  "pink": "#f2ead8",
+  "bronze": "#a9783f",
+  "concrete": "#8e9396",
+  "slate": "#55585a",
+  "stone": "#ece9e2",
+  "green": "#2a2c2b"
+ },
+ "attribution": {
+  "title": "Snackbar Constantijn",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

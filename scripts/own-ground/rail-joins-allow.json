@@ -2666,8 +2666,8 @@
    "reason": "baseline 4.95496,52.33014: ballast 2.81 m over the road"
   },
   {
-   "id": "join:tram:-53940,-25972:-54020,-25974",
-   "reason": "baseline 4.82064,52.34650: slope 0.142 > 0.120"
+   "id": "join:tram:-53840,-25967:-53760,-25959",
+   "reason": "baseline 4.82079,52.34651: slope 0.136 > 0.120 (round 46: deckBisect moved this deck's south-track failure here from join:tram:-53940,-25972:-54020,-25974 at 4.82064,52.34650, slope 0.142, 15 m west; the deck's worst slope fell)"
   },
   {
    "id": "join:subway:-16107,-33824:-16187,-33829",

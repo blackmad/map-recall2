@@ -44,11 +44,11 @@ async function perf(page: Page): Promise<Record<string, unknown>> {
     await new Promise<void>(done => { let last = performance.now(); const t0 = last; const f = (now: number) => { times.push(now - last); last = now; if (now - t0 < 3000) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });
     times.sort((a, b) => a - b);
     const r = gl?.report?.(), tb = w.canalRecallGame?.vectorMap?._threeBuildings, st = tb?.stats?.();
-    let roomChunks = 0, roomTris = 0;
-    if (tb?.chunks) for (const [key, e] of tb.chunks) if (String(key).startsWith('rooms:') && e?.mesh) { roomChunks++; roomTris += (e.mesh.geometry.index?.count ?? 0) / 3; }
+    let roomChunks = 0, roomTris = 0, cellRoomTris = 0;
+    if (tb?.chunks) for (const [key, e] of tb.chunks) if (/^(cell)?rooms:/.test(String(key)) && e?.mesh) { roomChunks++; const n = (e.mesh.geometry.index?.count ?? 0) / 3; roomTris += n; if (String(key).startsWith('cellrooms:')) cellRoomTris += n; }
     return { frames: times.length, p50: +times[Math.floor(times.length / 2)].toFixed(1), p95: +times[Math.floor(times.length * 0.95)].toFixed(1),
       calls: r?.frames?.draws?.p50 ?? null, triangles: r?.frames?.triangles?.p50 ?? null, gpuMB: r?.resident?.totalMB ?? null, bufferMB: r?.resident?.bufferMB ?? null,
-      byOwner: r?.byOwner?.slice(0, 6) ?? null, roomChunks, roomTris, chunkVerts: tb?.chunks ? Object.fromEntries([...tb.chunks].map(([k, e]: [string, { info?: { vertexCount?: number } }]) => [k, e?.info?.vertexCount ?? 0])) : null,
+      byOwner: r?.byOwner?.slice(0, 6) ?? null, roomChunks, roomTris, cellRoomTris, chunkVerts: tb?.chunks ? Object.fromEntries([...tb.chunks].map(([k, e]: [string, { info?: { vertexCount?: number } }]) => [k, e?.info?.vertexCount ?? 0])) : null,
       buildingVertices: st?.vertices ?? null, buildingChunks: st?.chunks ?? null, buildingGeometryMB: st?.geometryMB != null ? +st.geometryMB.toFixed(1) : null };
   });
 }

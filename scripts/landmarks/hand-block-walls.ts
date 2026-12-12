@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import {findPands, neighbourhood, normId, rdToLngLat} from '../pand-reference/core.ts';
+import {cachedJson, findPands, neighbourhood, normId, rdToLngLat} from '../pand-reference/core.ts';
 import {exposedWalls, type Wall} from '../pand-reference/select.ts';
 import {setbackWallsForPand} from '../pand-reference/setback-walls.ts';
 import {unionFootprint, withoutMembers} from '../pand-reference/union-footprint.ts';
@@ -36,6 +36,14 @@ if (union) {
   fp = u.fp; members = u.members;
   // --all-pieces (lane blocks-kramer-gibraltar-20261209): every piece of the union, as landmark-brief.ts --all-pieces tags them
   if (process.argv.includes('--all-pieces')) pieces = u.all;
+}
+if (!fp) {
+  // Not in the building tiles (lane custom-models-20261211: the Jan Swammerdam Instituut is drawn there from OSM r2075291): the BAG
+  // outline from PDOK WFS (CC0), as landmark-brief.ts takes it, so the tags match the brief's crops. Pands in the tiles: unchanged.
+  const bag = pand.replace(/^NL\.IMBAG\.Pand\./, '');
+  const wfs = await cachedJson(`https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&request=GetFeature&typeName=bag:pand&outputFormat=application/json&srsName=urn:ogc:def:crs:EPSG::28992&count=1&filter=${encodeURIComponent(`<Filter><PropertyIsEqualTo><PropertyName>identificatie</PropertyName><Literal>${bag}</Literal></PropertyIsEqualTo></Filter>`)}`).catch(() => null);
+  const g = wfs?.features?.[0]?.geometry;
+  if (g) fp = {id: pand, ring: (g.type === 'Polygon' ? g.coordinates[0] : g.coordinates[0][0]).map((p: number[]) => ({x: p[0], y: p[1]})), height: 20};
 }
 if (!fp) throw new Error(`pand ${pand} not in the building tiles`);
 const centre = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};

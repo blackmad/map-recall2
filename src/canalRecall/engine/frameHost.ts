@@ -315,7 +315,12 @@ export class FrameHost {
         try { this.hooks.tick?.(this.clock.dt); sim?.tick?.(this.clock.dt); } catch (error) { console.warn('frame host: tick failed', error); }
         this.stats.ticks++;
       }
-      if (steps) this.dirty = true;
+      // A tick alone is not a change to draw when the simulation also has a frame body and the host renders on change:
+      // what the steps moved reaches the screen through that frame (the camera's jumpTo, the vehicle's pose key), which
+      // asks for its own repaint. Dirtying on every step drew every animation frame from the day the game handed the
+      // host its fixed step (StepClock, 3988d2b260): a parked rider redrew forever, render-on-change.spec could not hold
+      // and CI's frame-counts poses never settled at DPR 2 on software GL (runs 48112202607 onwards).
+      if (steps && (this.hooks.tick || !sim?.frame || this.renderOnChange === false)) this.dirty = true;
     }
     const f1 = phases ? performance.now() : 0;
     if (phases) phases.add('simulation steps', f1 - f0);

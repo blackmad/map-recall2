@@ -38,6 +38,9 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   // Lane shop-interiors-20261211 (shopKinds2.ts, `?shopKinds2=1`): refinements a row takes only through the extract's
   // `refine` map with the flag on; appended last so every index above is unchanged.
   'lighting', 'appliance', 'queerBar',
+  // Lane shop-tenant-data-20261211 (shopTrades.ts, `?shopTrades=0` off): trades a row takes only through the extract's
+  // `trade` map; appended last so every index above is unchanged.
+  'locksmith', 'estateAgent', 'travelAgency', 'garage', 'copyShop', 'erotic', 'office', 'practice',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -172,7 +175,7 @@ export function indieR4ForTags(tags: Record<string, string>): IndieTemplate | nu
 }
 
 /** The looks (retailTemplates.ts TemplateLook fields; typed there to keep the import one way). */
-type IndieLook = { window?: 'plate'; letterM?: number; fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon' | 'frosted'; lit: boolean; goods?: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
+type IndieLook = { window?: 'plate'; letterM?: number; fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon' | 'frosted' | 'placards'; lit: boolean; goods?: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
 export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   eatery: { fascia: '#2b2724', letters: '#efe6d2', word: 'name', content: 'counter', lit: false, goods: 'cafe', face: 'serif' },
   takeaway: { fascia: '#232323', letters: '#ffffff', word: 'name', content: 'counter', lit: true, goods: 'fastfood', face: 'condensed' },
@@ -236,6 +239,23 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   // with no room cut (Coolblue, Bilderdijkstraat) is never emptier than before; a cut room still draws instead.
   appliance: { fascia: '#f4f5f6', letters: '#1d5fb4', word: 'name', content: 'shelves', lit: true, goods: 'phones', face: 'condensed' },
   queerBar: { fascia: '#1e1824', letters: '#ffd2ec', word: 'name', content: 'counter', lit: true, goods: 'brownBar', face: 'serif' },
+  // Lane shop-tenant-data-20261211 (shopTrades.ts): the trades David's notes and the family census name.
+  //   locksmith     Sleutelkluis and Sleutelkoning: a yellow board, black condensed letters, a lit counter (10bafcd5).
+  //   estateAgent   a makelaar: a white board, navy serif letters, house placards in the window.
+  //   travelAgency  a travel or ticket agent: a blue board, white letters, placards.
+  //   garage        a car repair or dealer: a dark grey board, white letters, an unlit workshop.
+  //   copyShop      a copy or photo shop: a white board, red condensed letters, placards.
+  //   erotic        a black board, pink letters, frosted (blacked-out) glass.
+  locksmith: { fascia: '#f2c419', letters: '#1a1a1a', word: 'name', content: 'counter', lit: true, goods: 'goodsMixed', face: 'condensed' },
+  estateAgent: { fascia: '#f4f3ef', letters: '#1f2f52', word: 'name', content: 'placards', lit: true, face: 'serif' },
+  travelAgency: { fascia: '#1f5fa8', letters: '#ffffff', word: 'name', content: 'placards', lit: true, face: 'condensed' },
+  garage: { fascia: '#3a3d40', letters: '#ffffff', word: 'name', content: 'shelves', lit: false, face: 'condensed' },
+  copyShop: { fascia: '#f4f4f2', letters: '#c8202a', word: 'name', content: 'placards', lit: true, face: 'condensed' },
+  erotic: { fascia: '#141214', letters: '#ff6fae', word: 'name', content: 'frosted', lit: false, face: 'script' },
+  //   office        a street-level office: a pale grey board, dark small letters, frosted lower glass, no goods.
+  //   practice      a physio or therapy practice: a white board, teal letters, frosted lower glass.
+  office: { fascia: '#e6e6e2', letters: '#2a2c30', word: 'name', content: 'frosted', lit: true, face: 'condensed', letterM: 0.32 },
+  practice: { fascia: '#f4f6f5', letters: '#1f6e6a', word: 'name', content: 'frosted', lit: true, face: 'condensed' },
 };
 
 /**

@@ -24,17 +24,22 @@ test('flag off: the published template, whatever the refine map says', () => {
 
 test('queerFlags: a queerBar front gets one rainbow flag over the pavement, only with the flag on', async () => {
   const { outsideProps, shopPropsFor, QUEER_BAR_PROPS } = await import('./shopProps/layout.js');
-  const g = globalThis as { __canalRecallQueerFlags?: boolean };
+  const g = globalThis as { __canalRecallQueerFlags?: boolean; __canalRecallFlagCloth?: boolean };
   g.__canalRecallQueerFlags = false;
   assert.equal(shopPropsFor('queerBar'), undefined);
   g.__canalRecallQueerFlags = true;
   assert.equal(shopPropsFor('queerBar'), QUEER_BAR_PROPS);
   delete g.__canalRecallQueerFlags;
-  const tris = outsideProps(QUEER_BAR_PROPS, [[0, 5]], 'pamela');
-  assert.equal(tris.length, 26);
-  const ps = tris.flatMap(t => t.p);
-  assert.ok(Math.min(...ps.map(p => p[2])) > 2.7 && Math.max(...ps.map(p => p[1])) < 1.4, 'flag above the door, within 1.4 m of the wall');
-  assert.equal(new Set(tris.map(t => t.hex)).size, 7);
+  // flagCloth (default on since 12-12, shopProps/flags.ts) draws the flag as a pole and a hanging cloth; that path is
+  // pinned in flags/flagCloth.test.ts (515fd246). This pins the board the flag draws with it off.
+  g.__canalRecallFlagCloth = false;
+  try {
+    const tris = outsideProps(QUEER_BAR_PROPS, [[0, 5]], 'pamela');
+    assert.equal(tris.length, 26);
+    const ps = tris.flatMap(t => t.p);
+    assert.ok(Math.min(...ps.map(p => p[2])) > 2.7 && Math.max(...ps.map(p => p[1])) < 1.4, 'flag above the door, within 1.4 m of the wall');
+    assert.equal(new Set(tris.map(t => t.hex)).size, 7);
+  } finally { delete g.__canalRecallFlagCloth; }
 });
 
 test('Pamela: the brownBar front (held, but drawn once its real look was accepted) becomes the queerBar front with the flag', async () => {

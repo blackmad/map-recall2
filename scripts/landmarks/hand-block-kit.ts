@@ -1,8 +1,12 @@
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {roofHeightAt, type Frame} from './nearbar-kit';
+import {put, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
+import {cutGable, type GableOpening} from './shell-gable-fit';
+import {shutterLeaves, type ShutterOptions} from '../../src/canalRecall/landmarks/shutterLeaves';
+import {hoistBeamParts, type HoistBeamOptions} from '../../src/canalRecall/landmarks/hoistBeam';
+import * as T from 'three';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -19,7 +23,44 @@ export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
   head?: PointedHead;
   /** The opening runs on across a wall piece's end (a recess or portiek on a party line, lane gap-fronts3-20261208): no 8 cm
    * margin at the piece ends, each piece cuts its part to the end. A pointed `head` implies it. Absent: as before. */
-  across?: boolean};
+  across?: boolean;
+  /** The opening runs on up through the wall's top into a gable solid standing on it (a bell or neck gable's window across its
+   * foot, lane mon-gable-cut-20261211): the wall's part is cut open at the top up to the wall's top, the frame is drawn to y[1],
+   * and the gable carries the rest of the cut (`gableWall` openings, the same s, w and y). Absent: an opening past the
+   * wall's top is dropped as before. */
+  gable?: boolean;
+  /** Shutter leaves hinged on the opening's jambs (lane mon-herengracht-155-165-20261211: Herengracht 157's loading doors,
+   * their pale pairs folded back flat on the brick): `shutterLeaves` lays them out, `c` their colour. An opening split by a wall
+   * piece's end hangs both leaves once, from the piece holding its middle. Absent: no leaves, as before. */
+  shutters?: Shutters};
+/** Shutter leaves at an opening: the layout options (`shutterLeaves`), their colour and, on a gable solid standing proud of
+ * the wall, how far the hinge line stands out (`out`, default 0: the wall face). */
+export type Shutters = ShutterOptions & {c: Col; out?: number};
+/** Draws the shutter leaves at an opening `w` wide centred at `t` on frame `F`, spanning `y` (see `shutterLeaves`). */
+export function drawShutters(b: BuildingTools, F: FR, t: number, w: number, y: [number, number], sh: Shutters) {
+  const out = sh.out ?? 0;
+  for (const leaf of shutterLeaves(t, w, y, sh)) {
+    const g = new T.BoxGeometry(leaf.x[1] - leaf.x[0], leaf.y1 - leaf.y0, leaf.z[1] - leaf.z[0])
+      .translate((leaf.x[0] + leaf.x[1]) / 2, (leaf.y1 - leaf.y0) / 2, (leaf.z[0] + leaf.z[1]) / 2).rotateY(leaf.rotY);
+    // put() turns local +z onto the frame's normal: a pre-turned leaf is turned once more by the frame's own angle
+    put(b, F.f, g, leaf.hinge, leaf.y0, out, sh.c);
+    for (const r of leaf.rails) slab(b, F.f, r.t, r.y, r.w, r.h, r.d, sh.c, out + r.o);
+  }
+}
+/** A hoist beam (hijsbalk, lane mon-herengracht-pass2-20261212): the beam's colour `c`, its hood's `hoodC` (default `c`) and
+ * hook's `hookC` (default `c`), and how far its root stands off the wall face (`out`, default 0) on a gable solid standing
+ * proud; the layout is `hoistBeamParts`. */
+export type HoistBeam = HoistBeamOptions & {c: Col; hoodC?: Col; hookC?: Col; out?: number};
+/** Draws a hoist beam with its underside at `y`, centred at `t` on frame `F` (see `hoistBeamParts`). */
+export function drawHoistBeam(b: BuildingTools, F: FR, t: number, y: number, hb: HoistBeam) {
+  const out = hb.out ?? 0;
+  for (const p of hoistBeamParts(t, y, hb)) {
+    const g = new T.BoxGeometry(p.w, p.h, p.d);
+    if (p.tilt) g.rotateZ(p.tilt);
+    g.translate(0, 0, p.d / 2);
+    put(b, F.f, g, p.t, p.y + p.h / 2, out + p.o, p.part === 'hood' ? hb.hoodC ?? hb.c : p.part === 'hook' ? hb.hookC ?? hb.c : hb.c);
+  }
+}
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a
  * side (default 6); `ring`, a proud ring `th` wide standing `out` off the wall in colour `c`. */
 export type PointedHead = {spring: number; seg?: number; ring?: {th: number; out: number; c: Col;
@@ -200,7 +241,7 @@ function bandFaces(w: WallInfo, t0: number, t1: number, cuts: [number, Col][]): 
 }
 function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts) {
   const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
-  if (win.y[0] < F.y0 + 0.05 - 1e-6 || win.y[1] > F.y1 - 0.05 + 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
+  if (win.y[0] < F.y0 + 0.05 - 1e-6 || (!win.gable && win.y[1] > F.y1 - 0.05 + 1e-6) || t - w / 2 < edge || t + w / 2 > F.len - edge) return;
   // the first opening listed wins where two would touch
   if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
   const o: OpenOpts = {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o};
@@ -209,6 +250,7 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
     const whole = win.head.whole ?? {t, w};
     pointedHead(b, F, whole.t, whole.w, win.head.spring, win.y[1], o.depth ?? 0.2, F.c, o.reveal ?? F.c, win.head, [t - w / 2, t + w / 2]);
   }
+  if (win.shutters) drawShutters(b, F, t, w, win.y, win.shutters);
 }
 /**
  * The two arcs of a pointed arch `w` wide springing at y = `spring` with its apex at `apex`, centred on t = 0, each centred on
@@ -419,7 +461,11 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       if (c - a < Math.min(runOn ? 0.05 : 0.45, win.w * 0.6)) continue;
       const share = (c - a) / win.w, cols = win.o?.cols ? Math.max(1, Math.round(win.o.cols * share)) : undefined;
       const head = win.head && c - a < win.w - 1e-6 ? {head: {...win.head, whole: {t: win.s - s0 - p0, w: win.w}}} : {};
-      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head}, o.defaults ?? {});
+      // an opening split by a wall piece's end (an across gable's front takes a vertex under its ridge): the piece holding its
+      // middle hangs both leaves at the whole opening's jambs, the other pieces none
+      const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
+      cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(cols ? {cols} : {})}, ...head, ...split}, o.defaults ?? {});
+      if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);
     }
   }
   const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]);
@@ -481,11 +527,44 @@ function clipAbove(ring: number[][], y: number): number[][] {
   return out;
 }
 
+/**
+ * A stepped wall's shell part above its rebuilt rectangle (`ring`, foot at `w.yt`), notched where `gable` openings of its
+ * front run on up through the rectangle's top (lane mon-gable-cut-20261211): the shell gable-end triangle behind a bell or
+ * neck gable is cut with the gable solid and the wall below, one opening. The notch points lie on the ring's foot edge and
+ * its plane; the ring is unchanged when no gable opening reaches it.
+ */
+export function notchShellRing(ring: number[][], w: WallInfo, own: {F: Front; s0: number} | null | undefined): number[][] {
+  const wins = (own?.F.segs ?? []).flatMap(g => g.wins).filter(x => x.gable && x.y[1] > w.yt + 0.01 && x.y[0] < w.yt);
+  if (!wins.length || !own) return ring;
+  const T0 = w.f.origin, tg = w.f.tangent;
+  const tOf = (p: number[]) => (p[0] - T0[0]) * tg[0] + (p[2] - T0[1]) * tg[1];
+  const flat = ring.map((p): P2 => [tOf(p), p[1]]), back = new Map(flat.map((q, k) => [q, ring[k]]));
+  const ops: GableOpening[] = wins.map(x => ({s: x.s - own.s0, w: x.w, y: x.y}));
+  const cut = cutGable(flat, ops).outline;
+  if (cut.length === flat.length) return ring;
+  const foot = Math.min(...flat.map(q => q[1]));
+  // a new point: on the foot edge whose t span holds it, at its own height
+  const edges = flat.map((a, k) => [a, flat[(k + 1) % flat.length]]).filter(([a, c]) => Math.abs(a[1] - foot) < 1e-6 && Math.abs(c[1] - foot) < 1e-6);
+  return cut.map(q => {
+    const known = back.get(q);
+    if (known) return known;
+    const [a, c] = edges.find(([a, c]) => Math.min(a[0], c[0]) - 1e-6 <= q[0] && q[0] <= Math.max(a[0], c[0]) + 1e-6) ?? edges[0];
+    const A = back.get(a)!, C = back.get(c)!, k = (q[0] - a[0]) / (c[0] - a[0] || 1);
+    return [A[0] + (C[0] - A[0]) * k, q[1], A[2] + (C[2] - A[2]) * k];
+  });
+}
+
 export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   const {fronts} = o;
   const raw = o.src.surfaces.map((s, i) => (s.type === 'WallSurface' ? wallInfo(o.src, s, i) : null));
-  // stepped walls: the shell keeps only the ring above the lowest top; the rectangle below is rebuilt
-  const surfaces = o.src.surfaces.map((s, i) => { const w = raw[i]; return w?.stepTop !== undefined ? {...s, rings: [clipAbove(s.rings[0], w.stepTop)]} : s; });
+  // stepped walls: the shell keeps only the ring above the lowest top; the rectangle below is rebuilt (and, under a gable
+  // opening running on through its top, notched: notchShellRing)
+  const surfaces = o.src.surfaces.map((s, i) => {
+    const w = raw[i];
+    if (w?.stepTop === undefined) return s;
+    const up = clipAbove(s.rings[0], w.stepTop), stepped = {...w, yt: w.stepTop};
+    return {...s, rings: [notchShellRing(up, stepped, frontOf(fronts, stepped))]};
+  });
   const src: Src = {...o.src, surfaces};
   const infos = raw.map(w => (w?.stepTop !== undefined ? {...w, yt: w.stepTop, rect: true, stepped: true} : w));
   const rebuilt = new Set(infos.filter((w): w is WallInfo => !!w && w.rect && w.len > 0.3).map(w => w.i));

@@ -12,6 +12,7 @@ import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
 import {RIDE_BASE_LIFT_M,rideModel} from '../../../src/canalRecall/streetFurniture/models.ts';
 import {alignContainerRows,instancesOf} from '../../../src/canalRecall/streetFurniture/placement.ts';
+import {clearFurniture,furnitureClearOn} from '../../../src/canalRecall/streetFurniture/clearance.ts';
 const {THREE} = window.CanalRecallThree;
 
 export const MIN_ZOOM = 16;
@@ -142,7 +143,9 @@ export class StreetFurniture {
       if(data.version!==1||data.key!==key||!Array.isArray(data.items))throw Error('Invalid street-furniture tile');
       if(!controller.signal.aborted&&generation===this.generation){
         // Instances depend only on the record: expand once per tile, keep them with it.
-        const instances=[];for(const r of alignContainerRows(data.items))for(const i of instancesOf(r))instances.push(i);
+        let instances=[];for(const r of alignContainerRows(data.items))for(const i of instancesOf(r))instances.push(i);
+        // ?furnitureClear=1 (lane street-leftovers-20261211): movable furniture pushed clear, one object mapped twice drawn once (streetFurniture/clearance.ts).
+        if(furnitureClearOn())instances=clearFurniture(instances);
         this.tiles.set(key,instances);this.residency.invalidate();this.rebuilds.request();
       }
     } catch(error){if(error.name!=='AbortError')console.warn(`Street-furniture tile ${key} unavailable`,error);}

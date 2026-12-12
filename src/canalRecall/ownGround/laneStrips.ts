@@ -1,0 +1,243 @@
+// The red cycle lane as one strip per cycleway (lane street-leftovers-20261211 round 2, cause 4: David 2026-12-11 "why
+// still breaks in bike lane?" 696a0b23, "bike lane sweeping into the road" cb5129dd / 31e521ff).
+//
+// Before, the lane was drawn as pieces: the BGT fietspad polygons draped one by one, and across every junction mouth the
+// survey calls rijbaan a separate band (cycleThrough.ts) clipped to the carriageway. Where a band met its fietspad it
+// met it with a seam: a strip of klinker where it stopped short of the polygon, a jog where the OSM way lay off the
+// polygon's centre (laneAlign re-laid 470 of those), a step in width, and 221 bands with no fietspad read at one end.
+//
+// Here each OSM cycleway chain (ways joined end to end where they run on within THROUGH_MAX_TURN_DEG) is walked every
+// STRIP_STEP_M. At each station the BGT fietspad's extent across the way gives the lane's centre and width; a run of
+// stations off the fietspad (carriageway, parking, a raised berm or island) of at most STRIP_MOUTH_MAX_M with at most
+// THROUGH_MAX_M of carriageway, between fietspad on both sides and straight across, is a junction mouth: the lane runs
+// on across it, centre and width carried straight from one side to the other. Anything else ends the strip: a crossing
+// (a way tagged a signalled, marked or zebra crossing, STRIP_CROSSING), a wider road, a pavement, a mouth the survey's
+// own red crossing already owns (surveyMarkings, redDedupe), the chain's end. The strip's centre is
+// smoothed along the run and its width is a running median, so it holds one line and one width through the mouths.
+// It lies ROAD_MARK_LIFT.lane over the surface (over the fietspad polygon at ROAD_LIFT.cycle, so the polygon's ragged
+// edge at a mouth is covered), at the sidewalk top over raised mouth pieces, each station's level taken at its centre
+// and ramped over one station, never a kerb across the lane. Pure; the cell build calls it in cycleThrough's place.
+//
+// `?laneStrips=1` (groundFixes.ts GROUND_TRIALS); off, cycleThrough's bands are drawn as before.
+import { stations, pointAt, vertex, type MeshArrays } from './drape.js';
+import type { HeightFn, Vec2 } from './surface.js';
+import { SIDEWALK_TOP, type RoadIndex } from './roadSurfaces.js';
+import { LIFT, ROAD_MARK_LIFT, isBridgeWay, type LocalWay } from './streets.js';
+import { BGT_WIDTH_MAX_M, BGT_WIDTH_MIN_M, THROUGH_MAX_M, THROUGH_MAX_TURN_DEG, THROUGH_RAISED_M, THROUGH_SOLID_M, fietspadSpanAt } from './cycleThrough.js';
+
+export const STRIP_STEP_M = 1;
+/** The longest run off the fietspad a strip bridges: cycleThrough's carriage run plus its raised mouth pieces either side. */
+export const STRIP_MOUTH_MAX_M = THROUGH_MAX_M + 2 * THROUGH_RAISED_M;
+/** A strip shorter than this is not drawn (a fietspad sliver at a junction). */
+export const STRIP_MIN_M = 4;
+/** Centre smoothing: a moving average over this many stations either side. */
+export const STRIP_SMOOTH = 2;
+/** Width: a running median over this many stations either side. */
+export const STRIP_WIDTH_HALF = 4;
+/** A mouth is the survey crossing's when this share of its stations lie on the survey's red. */
+export const STRIP_OWNED_SHARE = 0.25;
+/** Crossing tags that end a strip (the road crossing's own marking takes over). */
+export const STRIP_CROSSING = new Set(['traffic_signals', 'marked', 'zebra', 'uncontrolled']);
+/** Classes a mouth may cross. */
+const MOUTH = new Set(['carriage', 'parking', 'berm', 'island']);
+const RAISED = new Set(['berm', 'island']);
+
+export interface StripStats { chains: number; strips: number; metres: number; mouths: number; mouthMetres: number; /** Mouths not bridged: too long, bent, a pavement or other class in them, or the survey crossing's red. */ ends: { long: number; bent: number; other: number; owned: number; crossing: number } }
+export const emptyStripStats = (): StripStats => ({ chains: 0, strips: 0, metres: 0, mouths: 0, mouthMetres: 0, ends: { long: 0, bent: 0, other: 0, owned: 0, crossing: 0 } });
+
+const key = (p: Vec2) => `${Math.round(p[0] * 10)}:${Math.round(p[1] * 10)}`;
+const norm = (v: Vec2): Vec2 => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+/** A cycleway at ground level: not a bridge, tunnel, building passage, covered run (an underpass, Cornelis Lelylaan by
+ * BRU0386: drawn on the road over it) or a negative layer. */
+const isStripWay = (w: LocalWay) => w.tags.highway === 'cycleway' && w.points.length >= 2 && !isBridgeWay(w) && w.tags.tunnel !== 'yes'
+  && w.tags.tunnel !== 'building_passage' && w.tags.covered !== 'yes' && !(Number(w.tags.layer) < 0);
+
+/** One station of a chain: its point, unit direction, the way it lies on. */
+interface Station { p: Vec2; d: Vec2; way: number }
+
+/**
+ * Chains of cycleways joined end to end: at a node the straightest continuation within THROUGH_MAX_TURN_DEG, each way
+ * in one chain. Ways in id order, so every cell that sees the same ways builds the same chains.
+ */
+export function cycleChains(ways: readonly LocalWay[]): LocalWay[][] {
+  const cyc = ways.filter(isStripWay).sort((a, b) => a.id - b.id);
+  const ends = new Map<string, LocalWay[]>();
+  for (const w of cyc) for (const p of [w.points[0], w.points[w.points.length - 1]]) (ends.get(key(p)) ?? ends.set(key(p), []).get(key(p))!).push(w);
+  const used = new Set<number>(), cos = Math.cos(THROUGH_MAX_TURN_DEG * Math.PI / 180), out: LocalWay[][] = [];
+  // The next way past `p` leaving in direction `out` (points oriented away from p), or null.
+  const next = (p: Vec2, dir: Vec2): LocalWay | null => {
+    let best: LocalWay | null = null, bestC = cos;
+    for (const o of ends.get(key(p)) ?? []) {
+      if (used.has(o.id)) continue;
+      const pts = key(o.points[0]) === key(p) ? o.points : [...o.points].reverse();
+      const d = norm([pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]]), c = d[0] * dir[0] + d[1] * dir[1];
+      if (c >= bestC) { bestC = c; best = o; }
+    }
+    return best;
+  };
+  const oriented = (w: LocalWay, from: Vec2): LocalWay => (key(w.points[0]) === key(from) ? w : { ...w, points: [...w.points].reverse() });
+  for (const w of cyc) {
+    if (used.has(w.id)) continue;
+    used.add(w.id);
+    const chain: LocalWay[] = [w];
+    for (;;) { // forward
+      const last = chain[chain.length - 1], n = last.points.length, p = last.points[n - 1];
+      const o = next(p, norm([p[0] - last.points[n - 2][0], p[1] - last.points[n - 2][1]]));
+      if (!o) break; used.add(o.id); chain.push(oriented(o, p));
+    }
+    for (;;) { // backward
+      const first = chain[0], p = first.points[0];
+      const o = next(p, norm([p[0] - first.points[1][0], p[1] - first.points[1][1]]));
+      if (!o) break; used.add(o.id);
+      const r = oriented(o, p); chain.unshift({ ...r, points: [...r.points].reverse() });
+    }
+    out.push(chain);
+  }
+  return out;
+}
+
+/** Stations every STRIP_STEP_M along each way of a chain, each way from its own first point (the same in every cell). */
+function chainStations(chain: readonly LocalWay[]): Station[] {
+  const out: Station[] = [];
+  for (const w of chain) {
+    const st = stations(w.points), total = st[st.length - 1];
+    const n = Math.max(1, Math.round(total / STRIP_STEP_M));
+    for (let i = out.length && chain[0] !== w ? 1 : 0; i <= n; i++) {
+      const s = (i / n) * total, p = pointAt(w.points, st, s), q = pointAt(w.points, st, Math.min(total, s + 0.5)), r = pointAt(w.points, st, Math.max(0, s - 0.5));
+      out.push({ p, d: norm([q[0] - r[0], q[1] - r[1]]), way: w.id });
+    }
+  }
+  return out;
+}
+
+export interface StripOptions {
+  /** Points the survey's cycle crossing red covers (surveyMarkings): a mouth on it is the crossing's, not the strip's. */
+  owned?: (x: number, y: number) => boolean;
+  /** Only stations inside this test emit (the cell's own square); all of them are read. */
+  emits?: (p: Vec2) => boolean;
+}
+
+/**
+ * Lay the strips of every chain of `ways` into `m` (the cell's `cycle` layer). `height`: the surface the markings lie on.
+ */
+export function laneStrips(m: MeshArrays, ways: readonly LocalWay[], index: RoadIndex, height: HeightFn, opts: StripOptions = {}): StripStats {
+  const { strips, stats } = planLaneStrips(ways, index, opts);
+  for (const st of strips) {
+    const drawn = emit(m, st.pts, st.wid, st.lift, height, opts.emits);
+    if (drawn > 0) { stats.strips++; stats.metres += drawn; }
+  }
+  return stats;
+}
+
+/** One strip: its smoothed centre stations, the width and the lift over the surface at each. */
+export interface Strip { pts: Vec2[]; wid: number[]; lift: number[]; /** The OSM cycleways it runs along. */ ways: number[] }
+
+/** The strips of every chain of `ways` (stats without `strips` and `metres`, which count what a cell emits). */
+export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts: Pick<StripOptions, 'owned'> = {}): { strips: Strip[]; stats: StripStats } {
+  const stats = emptyStripStats(), raisedLift = SIDEWALK_TOP - LIFT.carriageway, out: Strip[] = [];
+  const cosMax = Math.cos(THROUGH_MAX_TURN_DEG * Math.PI / 180);
+  const crossings = new Set(ways.filter(w => STRIP_CROSSING.has(w.tags.crossing ?? '') || ((w.tags.cycleway === 'crossing' || w.tags.footway === 'crossing') && w.tags.crossing !== 'unmarked' && w.tags.crossing !== 'no')).map(w => w.id));
+  for (const chain of cycleChains(ways)) {
+    const S = chainStations(chain), n = S.length;
+    if (n < 2) continue;
+    stats.chains++;
+    const cls = S.map(s => index.classAt(s.p[0], s.p[1]));
+    const span = S.map(s => fietspadSpanAt(index, s.p, s.d));
+    // F: on the fietspad (its extent read across the way).
+    const onF = span.map(v => v !== null);
+    // A fietspad run shorter than THROUGH_SOLID_M between two runs off it is a sliver inside a junction, not a bracket.
+    for (let i = 0; i < n;) {
+      if (!onF[i]) { i++; continue; }
+      let j = i; while (j + 1 < n && onF[j + 1]) j++;
+      if (i > 0 && j < n - 1 && j - i + 1 < THROUGH_SOLID_M) for (let k = i; k <= j; k++) onF[k] = false;
+      i = j + 1;
+    }
+    // Runs off the fietspad: a mouth when bridged, else the strip ends there.
+    const inStrip = onF.slice();
+    for (let i = 0; i < n;) {
+      if (onF[i]) { i++; continue; }
+      let j = i; while (j + 1 < n && !onF[j + 1]) j++;
+      const a = i, b = j; i = j + 1;
+      if (a === 0 || b === n - 1) continue; // the chain's end: no fietspad beyond
+      const len = (b - a + 1) * STRIP_STEP_M;
+      if (len > STRIP_MOUTH_MAX_M) { stats.ends.long++; continue; }
+      let other = false, owned = 0, carriage = 0, crossing = false;
+      for (let k = a; k <= b; k++) {
+        if (cls[k] !== null && !MOUTH.has(cls[k]!)) other = true;
+        if (cls[k] === 'carriage' || cls[k] === 'parking') carriage++;
+        if (opts.owned?.(S[k].p[0], S[k].p[1])) owned++;
+        if (crossings.has(S[k].way)) crossing = true;
+      }
+      if (other) { stats.ends.other++; continue; }
+      // A crossing of a road (the way tagged a signalled or marked crossing) or a carriageway run longer than a
+      // side street's mouth ends the strip: the lane meets the crossing's own marking there.
+      if (crossing) { stats.ends.crossing++; continue; }
+      if (carriage * STRIP_STEP_M > THROUGH_MAX_M) { stats.ends.long++; continue; }
+      const da = S[a - 1].d, db = S[b + 1].d;
+      if (da[0] * db[0] + da[1] * db[1] < cosMax) { stats.ends.bent++; continue; }
+      if (owned >= STRIP_OWNED_SHARE * (b - a + 1)) { stats.ends.owned++; continue; }
+      for (let k = a; k <= b; k++) inStrip[k] = true;
+      stats.mouths++; stats.mouthMetres += len;
+    }
+    // Centre and width per station: the fietspad's on it, carried straight across a mouth.
+    const C: Vec2[] = new Array(n), W = new Float64Array(n);
+    for (let i = 0; i < n; i++) if (onF[i]) {
+      const [lo, hi] = span[i]!, c = (lo + hi) / 2, nx = -S[i].d[1], ny = S[i].d[0];
+      C[i] = [S[i].p[0] + nx * c, S[i].p[1] + ny * c]; W[i] = hi - lo;
+    }
+    for (let i = 0; i < n;) {
+      if (!inStrip[i] || onF[i]) { i++; continue; }
+      let j = i; while (j + 1 < n && inStrip[j + 1] && !onF[j + 1]) j++;
+      const a = i - 1, b = j + 1; i = j + 1;
+      for (let k = a + 1; k < b; k++) { const t = (k - a) / (b - a); C[k] = [C[a][0] + (C[b][0] - C[a][0]) * t, C[a][1] + (C[b][1] - C[a][1]) * t]; W[k] = W[a] + (W[b] - W[a]) * t; }
+    }
+    // Strips: maximal runs in the strip, smoothed, drawn.
+    for (let i = 0; i < n;) {
+      if (!inStrip[i]) { i++; continue; }
+      let j = i; while (j + 1 < n && inStrip[j + 1]) j++;
+      const a = i, b = j; i = j + 1;
+      if ((b - a) * STRIP_STEP_M < STRIP_MIN_M) continue;
+      const pts: Vec2[] = [], wid: number[] = [], lift: number[] = [];
+      for (let k = a; k <= b; k++) {
+        let sx = 0, sy = 0, c = 0;
+        for (let q = Math.max(a, k - STRIP_SMOOTH); q <= Math.min(b, k + STRIP_SMOOTH); q++) { sx += C[q][0]; sy += C[q][1]; c++; }
+        // The ends stay put (a strip ends on the fietspad's own centre).
+        pts.push(k === a || k === b ? C[k] : [sx / c, sy / c]);
+        const ws: number[] = [];
+        for (let q = Math.max(a, k - STRIP_WIDTH_HALF); q <= Math.min(b, k + STRIP_WIDTH_HALF); q++) ws.push(W[q]);
+        ws.sort((x, y) => x - y);
+        wid.push(Math.max(BGT_WIDTH_MIN_M, Math.min(BGT_WIDTH_MAX_M, ws[ws.length >> 1])));
+        const at = index.classAt(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+        lift.push(ROAD_MARK_LIFT.lane + (at !== null && RAISED.has(at) ? raisedLift : 0));
+      }
+      out.push({ pts, wid, lift, ways: [...new Set(S.slice(a, b + 1).map(q => q.way))] });
+    }
+  }
+  return { strips: out, stats };
+}
+
+/** Quads between consecutive stations (a segment emits when `emits` takes its midpoint); returns the metres drawn. */
+function emit(m: MeshArrays, pts: readonly Vec2[], wid: readonly number[], lift: readonly number[], height: HeightFn, emits?: (p: Vec2) => boolean): number {
+  const n = pts.length;
+  // Mitred normals per station.
+  const nrm: Vec2[] = pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], d = norm([b[0] - a[0], b[1] - a[1]]);
+    return [-d[1], d[0]];
+  });
+  const row = (i: number): [number, number] => {
+    const p = pts[i], h = wid[i] / 2, [nx, ny] = nrm[i];
+    const lx = p[0] + nx * h, ly = p[1] + ny * h, rx = p[0] - nx * h, ry = p[1] - ny * h;
+    return [vertex(m, lx, ly, height(lx, ly) + lift[i]), vertex(m, rx, ry, height(rx, ry) + lift[i])];
+  };
+  let metres = 0, prev: [number, number] | null = null, prevI = -1;
+  for (let i = 0; i + 1 < n; i++) {
+    const mid: Vec2 = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
+    if (emits && !emits(mid)) { prev = null; continue; }
+    const a = prev && prevI === i ? prev : row(i), b = row(i + 1);
+    // a = start (left, right), b = end; CCW seen from above, as drape.ts ribbon.
+    m.indices.push(a[1], b[1], b[0], a[1], b[0], a[0]);
+    metres += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    prev = b; prevI = i + 1;
+  }
+  return metres;
+}
