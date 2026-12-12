@@ -99,6 +99,21 @@
     Rozengracht, the balcony row medium; the post-war row low), no difference at Nassaukade (trees), the old draw
     at the canal front (medium) for its small panes alone, with no fault named in the new frame. Harm named in the
     default: the Lennep block draws a window on each narrow corner return (known, see the board).
+- **Why run design is parked (2026-12-12).** Three passes: one design per run (blind read 4 of 7, lost both pinned
+  Brederodestraat poses as "monotonous"), design groups from the data (failed its photo test), seeded groups of a
+  photographed length. The last was ranked three ways by two blind judges; they agree on the best draw at 2 of 7
+  poses, so no version is reliably closer to the photographs. A row's design has to be read from its photograph (the
+  rows programme); a seed cannot stand in for it. Kept from it: the run-level roof seed chain behind the flag, the
+  measurement that real first-floor steps between neighbours are 0.1–0.3 m, and the finding that today's dice allow
+  0.7 m.
+- **Why a second judge on a re-shuffled set (2026-12-12).** The first three-way read looked like a win for groups
+  (best at 4 of 7, never last). A second judge on a new shuffle put groups last at three of those four. A single
+  blind read at low confidence is one draw from a noisy reader; a result that matters gets two.
+- **Two checks re-pinned for the flat-roof coping (6fb7b6c11b).** `test:building-lod` and
+  `scripts/check-fatih-side-material.ts` had failed since the coping went on by default on 2026-12-07 (d7eaad9a89,
+  bisected); neither is in the gate. The coping stands 0.15 m proud on the near mesh and both shells alike.
+  `scripts/check-rasphuispoort-host-opening.ts` and `scripts/check-signature-houseboat-suppression.ts` fail since
+  before 2026-12-08 and are with the session that owns main.
 - **Curved fronts keep their windows, on by default (`?curvedFronts=0` off; ef0b14b6fb, default flipped by the
   integrator).** The plain-facet rule of the same morning (9957a81f87: a facet too narrow for its window draws plain
   wall, to stop cut windows) turned every rounded corner into a blank drum above the ground storey, because a curve is
