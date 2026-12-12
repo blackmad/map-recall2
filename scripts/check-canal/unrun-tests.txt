@@ -11,6 +11,8 @@
 # gate does not run, 148 in none).
 #
 # Round 46 (f2a62dd685) brought 13 more before this check was on main: 272 in all. Those 13 pass (2026-12-12).
+# Round 47 (6137e72717) put 9 of the list into gate steps, two of the red ones among them (contemporaryFamily,
+# contemporaryFamilyOn), and brought 2 more, which pass: 265 in all, 20 red.
 #
 # A test that must stay out of the gate (it needs the network, the source archive, a browser) gets a comment on
 # its line saying so.
@@ -110,7 +112,6 @@ src/canalRecall/analytics/report.test.ts
 src/canalRecall/analytics/rideTracker.test.ts
 src/canalRecall/analytics/schema.test.ts  # red on 2026-12-12: assertion: "allow-lists match the game value lists they mirror"
 src/canalRecall/annexDoors.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
-src/canalRecall/bayLookFieldIndependence.test.ts
 src/canalRecall/beltLook/beltLook.test.ts
 src/canalRecall/beltLook/district.test.ts
 src/canalRecall/beltLook/roofSignals.test.ts
@@ -120,12 +121,11 @@ src/canalRecall/bridgeWikidata.test.ts
 src/canalRecall/buildingContextIndex.test.ts
 src/canalRecall/buildingFacts.test.ts
 src/canalRecall/buurtGenerator/dewallen.test.ts
+src/canalRecall/centrumLook/centrumLook.test.ts  # came with round 47 (6137e72717), before this check was on main; passes
 src/canalRecall/chunkBuildQueue.test.ts
 src/canalRecall/collection/poiCollection.test.ts
 src/canalRecall/compoundFrontageLayout.test.ts
 src/canalRecall/compoundNativeFrontage.test.ts
-src/canalRecall/contemporaryFamily.test.ts  # red on 2026-12-12: assertion: "off by default: no contemporary look, no new layer, bayLookFor unchanged"
-src/canalRecall/contemporaryFamilyOn.test.ts  # red on 2026-12-12: assertion: "on: restrained shop kinds sharing a cell paint the same pixels"
 src/canalRecall/coverage/ring.test.ts
 src/canalRecall/designUnits/designUnits.test.ts
 src/canalRecall/designUnits/draw.test.ts  # red on 2026-12-12: assertion: "flag off: decorated features and mesh are byte-identical to the base"
@@ -133,10 +133,6 @@ src/canalRecall/designUnits/segments.test.ts
 src/canalRecall/facade/evalCrop.test.ts
 src/canalRecall/facade/wallMaterialDemoScope.test.ts
 src/canalRecall/facade/wallMaterialLibrary.test.ts
-src/canalRecall/facadeEntranceAssemblies.test.ts
-src/canalRecall/facadeExtraCore.test.ts
-src/canalRecall/facadeExtrasGrid.test.ts
-src/canalRecall/facadeStatedFirst.test.ts
 src/canalRecall/facadeTemporalEvidence.test.ts
 src/canalRecall/farFronts.test.ts
 src/canalRecall/feedback/note.test.ts  # not tried: mentions a browser, the network, a server or the emulator
@@ -190,7 +186,6 @@ src/canalRecall/landmarks/snapOpenings.test.ts
 src/canalRecall/landmarks/staticMatrices.test.ts
 src/canalRecall/landmarks/windmillSails.test.ts
 src/canalRecall/modelFronts.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
-src/canalRecall/modernFacades.test.ts
 src/canalRecall/nearRooms.test.ts
 src/canalRecall/newPandPrisms.test.ts
 src/canalRecall/nodeFrame/nodeFrame.test.ts  # red on 2026-12-12: assertion: "fog: street ranges as the shared frame"
@@ -207,7 +202,6 @@ src/canalRecall/ownMap/labelCalm.test.ts
 src/canalRecall/partyWallStoreys.test.ts
 src/canalRecall/postwarKit/kit.test.ts
 src/canalRecall/postwarKit/round2.test.ts
-src/canalRecall/projectionWindowFit.test.ts
 src/canalRecall/railInfraBuildings.test.ts
 src/canalRecall/recallExposure.test.ts
 src/canalRecall/regularCanalFrontage.test.ts
@@ -272,6 +266,7 @@ src/canalRecall/surveyedEnvelopeTransport.test.ts
 src/canalRecall/unitTenants.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/utilityKiosk.test.ts
 src/canalRecall/viewResidency.test.ts
+src/canalRecall/wallShadeGrid.test.ts  # came with round 47 (6137e72717), before this check was on main; passes
 src/canalRecall/yardFill.test.ts
 src/mapRecall/answerText.test.ts
 src/mapRecall/hintCost.test.ts
