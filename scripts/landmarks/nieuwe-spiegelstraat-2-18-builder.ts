@@ -178,7 +178,9 @@ export function buildNieuweSpiegelstraat218(_w: number, _d: number, b: BuildingT
     bands: [[2.0, C.hard], [99, C.ns6]],
     wins: [
       ...cells([2.1, 6.15], 2.9, [[0.25, 1.75]], STONE3()),
-      {s: 10.3, w: 1.3, y: [0.05, 2.85], o: DOOR()},
+      // the entrance: a red-brown double door with a latticed upper half, deep in its hardstone surround, two steps up
+      // (recording_2025-06-16_06-42-40_00408, June 2025); it rises through the plinth band's top (hand-block `facesCrossed`)
+      {s: 10.3, w: 1.2, y: [0.3, 3.0], o: {depth: 0.45, edge: 0.07, bar: 0.07, frame: C.tile, cols: 2, bars: [1.35], back: C.tile}},
       ...cells([2.1, 6.15], 2.9, [[2.45, 5.8]], STONE3(1, [2.75])),
       {s: 10.3, w: 1.4, y: [3.1, 4.3], o: {...STONE3(), cols: 2}},
       ...cells([2.1, 6.15, 10.6], 3.0, [[7.7, 11.2]], STONE3(1, [2.3])),
@@ -189,9 +191,15 @@ export function buildNieuweSpiegelstraat218(_w: number, _d: number, b: BuildingT
     // grilles on the souterrain and bel-etage (dark red iron)
     for (const s of [2.1, 6.15]) for (const [y0, y1] of [[0.3, 1.7], [2.5, 5.2]]) for (let x = -1.3; x <= 1.31; x += 0.26) slab(t, F.f, s + x, y0, 0.035, y1 - y0, 0.04, C.red, 0.02);
     // the entrance: hardstone surround, the stoop, the inscribed panel and the ledge on consoles over the transom
-    for (const s of [9.5, 11.1]) slab(t, F.f, s, 0, 0.3, 3.0, 0.14, C.hard, 0);
-    slab(t, F.f, 10.3, 2.95, 1.9, 0.2, 0.16, C.hard, 0);
-    slab(t, F.f, 10.3, 0, 2.0, 0.35, 1.0, C.hard, 0);
+    for (const s of [9.5, 11.1]) slab(t, F.f, s, 0, 0.4, 3.25, 0.18, C.hard, 0);
+    slab(t, F.f, 10.3, 3.0, 2.0, 0.35, 0.22, C.hard, 0);
+    slab(t, F.f, 10.3, 3.35, 2.2, 0.12, 0.3, C.hard, 0);
+    // rounded shoulders in the head's inner corners, the leaves' lattice over the mid rail, two hardstone steps
+    for (const k of [-1, 1]) poly(t, F.f, 10.3 + k * 0.6, 3.0, Array.from({length: 5}, (_, i) => { const a = Math.PI / 2 * i / 4; return [-k * (0.22 - 0.22 * Math.cos(a)), -0.22 + 0.22 * Math.sin(a)] as [number, number]; }).concat([[0, 0]]), 0.45, C.hard, -0.45);
+    for (let x = -0.45; x <= 0.46; x += 0.15) slab(t, F.f, 10.3 + x, 1.75, 0.03, 1.15, 0.03, C.dark, -0.4);
+    for (const y of [2.1, 2.5]) slab(t, F.f, 10.3, y, 1.06, 0.03, 0.03, C.dark, -0.4);
+    slab(t, F.f, 10.3, 0, 1.9, 0.3, 0.45, C.hard, 0);
+    slab(t, F.f, 10.3, 0, 2.1, 0.15, 0.8, C.hard, 0);
     slab(t, F.f, 10.6, 4.45, 2.9, 1.3, 0.06, C.ns6, 0);
     slab(t, F.f, 10.6, 5.75, 3.3, 0.25, 0.5, C.ns6, 0);
     for (const s of [9.15, 12.05]) slab(t, F.f, s, 4.7, 0.5, 1.05, 0.4, C.ns6, 0);

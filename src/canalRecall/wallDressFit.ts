@@ -15,6 +15,7 @@
  */
 import type { ExtraContext, ExtraSink } from './facadeExtraCore.js';
 import { doorSpans, windowSpans } from './facadeOrnaments.js';
+import { DOOR_CLEAR_M, shutterDoorClearOn } from './shutterDoorClear.js';
 
 export const DRESS_FIT_DEFAULT = true;
 
@@ -36,6 +37,9 @@ export function anchorXs(c: ExtraContext): number[] {
   return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x): x is number => x !== null);
 }
 
+// Shutters clear of the door's surround: the flag and clearance live in the leaf shutterDoorClear.ts (bayTextures.ts paints
+// the same rule and cannot import this module).
+export { DOOR_CLEAR_M, DOOR_CLEAR_MARGIN_M, DOOR_SURROUND_M, SHUTTER_DOOR_CLEAR_DEFAULT, shutterDoorClearEnabled, shutterDoorClearOn } from './shutterDoorClear.js';
 export const SHUTTER = {
   /** Gap between the window's edge and its shutter, and the shutter's widest leaf (m). */
   gapM: 0.03, maxM: 0.6, minM: 0.25,
@@ -52,7 +56,9 @@ export function groundShutters(c: ExtraContext, s: ExtraSink, hex: string): bool
   // the window next to a second door stood in that door (feedback 4b4080d5 "why is there a shutter in the door?").
   const doors = doorSpans(c);
   const spans = windowSpans(c, -1).filter(w => !doors.some(d => Math.abs(w.x - d.x) <= 1e-6 && Math.abs(w.hw - d.hw) <= 1e-6));
-  const blockers = [...spans, ...doors];
+  // shutterDoorClear: a door blocks its leaf plus the surround's clearance (DOOR_CLEAR_M) each side.
+  const clear = shutterDoorClearOn() ? DOOR_CLEAR_M : 0;
+  const blockers = [...spans, ...doors.map(d => (clear ? { ...d, hw: d.hw + clear } : d))];
   const free = (a: number, b: number, own: { x: number }) => a >= 0 && b <= c.f.len && blockers.every(o => o === own || b <= o.x - o.hw || a >= o.x + o.hw);
   let drawn = 0;
   for (const w of spans) {

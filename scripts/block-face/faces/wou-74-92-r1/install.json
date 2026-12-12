@@ -8,10 +8,10 @@
     "id": "chunk-face-wou-74-92-r1",
     "category": "street-survey",
     "name": "face-wou-74-92-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.glb?asset=1f196ae1a8d54fee",
-    "sha256": "1f196ae1a8d54fee14143cd2f5661d1f8940e99edb81da1988638391128e52d9",
-    "bytes": 127596,
-    "triangles": 4633,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.glb?asset=631bf55e8eba8dca",
+    "sha256": "631bf55e8eba8dca7cdbd4796d5045cd987fb3122c35d0af99bfad67f9bbeed3",
+    "bytes": 127932,
+    "triangles": 4637,
     "primitives": 17,
     "instance": {
      "anchor": [
@@ -190,7 +190,7 @@
         0.704
        ]
       },
-      "triangles": 2416,
+      "triangles": 2420,
       "ranges": [
        {
         "primitive": 2,
@@ -225,12 +225,12 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 1060
+        "triangleCount": 1062
        },
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 14
        },
        {
         "primitive": 10,
@@ -315,12 +315,12 @@
        },
        {
         "primitive": 8,
-        "firstTriangle": 1060,
+        "firstTriangle": 1062,
         "triangleCount": 1036
        },
        {
         "primitive": 9,
-        "firstTriangle": 12,
+        "firstTriangle": 14,
         "triangleCount": 12
        },
        {
@@ -357,16 +357,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=1854157f213b4e91",
-     "sha256": "1854157f213b4e911af949560bb3b8fe43aae2c2d1de6224e78914e3103bd0b8",
-     "bytes": 134284,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=73805c51276d8184",
+     "sha256": "73805c51276d8184aa00c0ae565e030b00b148543442d6af8b0e27209cacc69f",
+     "bytes": 134320,
      "triangles": 4887,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "1f196ae1a8d54fee",
+     "sourceHash": "631bf55e8eba8dca",
      "buildVersion": 4,
-     "bytes": 41020,
+     "bytes": 41028,
      "triangles": 1476
     }
    }

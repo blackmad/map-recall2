@@ -12,7 +12,8 @@
 import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
-import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
+import { crownOverShopBoard, shopBoardCapTop, shopCorniceRuleOn } from './shopCornice.js';
+import { shopVerticalFloor } from './shopVerticals.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
 import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
@@ -667,6 +668,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
   const kept = (id: string) => !replay || replay.used.has(id);
+  // shopPilaster (shopVerticals.ts, notes 62d018c1, a775e12d): on a shopfront wall a pilaster, fin or quoin stops at the
+  // shop board's cap, as the crown does (shopCornice.ts). null: drawn as before.
+  const shopFloor = (id: string) => shopVerticalFloor(id, c.shopfront && c.groundLevel, shopBoardCapTop(c.base, c.layout.groundM));
   // One part drawn outside the loop: in a replay with the room it had with the flags at 0, placed on the drawn openings
   // and dropped if it then cuts their glass (glassKept); that room recorded.
   const part = (id: string, draw: () => void): boolean => {
@@ -703,7 +707,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
       else raisedPilasterEntrance(c, sink); })) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
   }
   if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && kept('pale-masonry-accents') && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
-    if (part('pale-masonry-accents', () => paleMasonryAccents(c, sink))) used.push('pale-masonry-accents');
+    if (part('pale-masonry-accents', () => { sink.floorZ = shopFloor('pale-masonry-accents'); paleMasonryAccents(c, sink); sink.floorZ = null; })) used.push('pale-masonry-accents');
   }
   // Local assemblies spend their limited relief budget on their defining trim first.
   const assembly = c.recipe?.facadeAssembly === 'stacked-open-balcony';
@@ -767,7 +771,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
     else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
     const room = sink.room();
+    sink.floorZ = shopFloor(comp.id);
     comp.build(onWindow ? { ...c, windowFit: true } : c, sink, r);
+    sink.floorZ = null;
     if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
     if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;

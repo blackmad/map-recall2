@@ -241,7 +241,8 @@ function makeFront(L: Line, lays: Layout[], i: number, rings: number[][][]): Mad
   }
   segs[0].s[0] = 0; segs[segs.length - 1].s[1] = L.len;
   for (let k = 1; k < segs.length; k++) segs[k - 1].s[1] = segs[k].s[0];
-  const F: Front = {tag: `l${i}`, a: L.a, b: L.b, n: L.n, ownEdge: true, segs, extra: (b, FF) => {
+  // bandCut false: generated top-storey windows reaching into the frieze stay dropped (the frieze reads unbroken; lane model-fixes-20261212)
+  const F: Front = {tag: `l${i}`, a: L.a, b: L.b, n: L.n, ownEdge: true, bandCut: false, segs, extra: (b, FF) => {
     // per piece: the corbel course under the frieze and the deep eaves, a white soffit box with an ochre fascia; the line's
     // first and last pieces carried past the corners
     pcs.forEach((pc, j) => {

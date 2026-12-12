@@ -197,6 +197,27 @@ export const DEPTH_POSE_DEFS = [
  { name: 'return-ground-marnix-169033', at: [4.877551, 52.376421] as LngLat, headingDeg: 36 },
  { name: 'return-ground-lennepkade-236701', at: [4.876121, 52.366067] as LngLat, headingDeg: 82 },
  { name: 'return-ground-zaanhof-094000', at: [4.872147, 52.392067] as LngLat, headingDeg: 173 },
+  // Lane party-seams (2026-12-12): David's notes at the riders' own poses (context.player through the note's map centre,
+  // heading player.angle + 90). 65294b6d, the "striped gap" between Damstraat's croissant shop (0363100012167922) and its
+  // north-west neighbour (167910); 12d40e24, the see-through slit between AH (0363100012164997) and Mendoza (169178): both a
+  // 6.8 cm BAG edge at the seam that hid itself as a party wall (partySeams.ts). b9fa4591, the windowless red block
+  // seen up Rokin (Industrieele Groote Club, 0363100012165129, a landmark); 7c214fe8, the tan wall on the Dam (Nieuwe Kerk).
+ { name: 'seam-damstraat-65294b6d', at: [4.894761, 52.372222] as LngLat, headingDeg: 215 },
+ { name: 'seam-ah-mendoza-12d40e24', at: [4.883912, 52.373966] as LngLat, headingDeg: 189 },
+ { name: 'dam-blank-red-b9fa4591', at: [4.892908, 52.372013] as LngLat, headingDeg: 29 },
+ { name: 'dam-nieuwe-kerk-wall-7c214fe8', at: [4.892131, 52.373418] as LngLat, headingDeg: 328 },
+  // Lane windows-accents (2026-12-12): David's notes of the morning at the riders' own poses (context.player through the
+  // note's map centre). 1038017a: H'ART (Amstelhof, 0363100012165553, bespoke GLB) on the right, glazing bars off their
+  // panes; 742e70e9: Rokin west side across the road, a generic front with skewed bars and black wall anchors;
+  // d0092e2e: the Rokin corner block (0363100012175309, described) with cream bands and a sandstone corner block.
+ { name: 'note-1038017a-hart-bars', at: [4.902092, 52.365619] as LngLat, headingDeg: 343 },
+ { name: 'note-742e70e9-rokin-bars', at: [4.892645, 52.370173] as LngLat, headingDeg: 280 },
+ { name: 'note-d0092e2e-rokin-accents', at: [4.89252, 52.370257] as LngLat, headingDeg: 329 },
+  // Rows rule (no dice on described houses): canal-belt rows of HouseSpec houses that lost dice hoist beams, white lintels
+  // and stoops, the rider at the city panorama's camera looking along the row (house:frames --prep-only picked the capture).
+  { name: 'dice-keizersgracht-172282', at: [4.884798, 52.367306] as LngLat, headingDeg: 5 },
+  { name: 'dice-singel-177238', at: [4.888101, 52.371657] as LngLat, headingDeg: 345 },
+  { name: 'dice-keizersgracht-175658', at: [4.891565, 52.363781] as LngLat, headingDeg: 235 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

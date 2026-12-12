@@ -25,7 +25,8 @@ const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[
 if (!out) { console.error('usage: street-depth-pano.ts <out dir> [--max-dist 25] [--size medium|full] [--width 2880 --height 1800]'); process.exit(2); }
 const maxDist = Number(arg('max-dist', '25')), size = (arg('size', 'full') as PanoSize), width = Number(arg('width', '2880')), height = Number(arg('height', '1800'));
 
-const only = (process.env.DEPTH_POSES || '').split(',').filter(Boolean);
+// DEPTH_POSES=name,name (env) cuts only those poses.
+const only = (process.env.DEPTH_POSES ?? '').split(',').filter(Boolean);
 for (const pose of DEPTH_POSES.filter(p => !only.length || only.includes(p.name))) {
   const here = lngLatToRd([pose.rider[0], pose.rider[1]]);
   const panos = (await listPanosNear(pose.rider, maxDist)).map(p => { const r = cameraRd(p); return { p, d: Math.hypot(r.x - here.x, r.y - here.y), year: captureYear(p) }; })

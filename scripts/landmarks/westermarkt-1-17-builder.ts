@@ -278,7 +278,9 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         s: [38.8, 40.87],
         bands: [[1.33, C.granite], [4.9, C.stone], [5.05, C.dark], [11.67, C.b17], [99, C.stone]],
         wins: [
-          {s: 39.63, w: 1.5, y: [0.05, 4.58], o: {...DOOR(undefined, C.frame), depth: 1.2}, head: segHead(4.58, 0.6)},
+          // the deep portiek: red double doors under a transom at its back (recording_2025-06-16_04-42-37_01007); it rises from
+          // the granite souterrain band into the stucco (dropped until hand-block `facesCrossed`, lane model-fixes-20261212)
+          {s: 39.63, w: 1.5, y: [0.05, 4.58], o: {...DOOR(3.0, C.frame, C.rframe), cols: 2, depth: 1.2}, head: segHead(4.58, 0.6)},
           ...cells([c17[2]], 1.05, [[5.33, 7.75], [8.83, 11.0]], WHITE(2, 2), SEG(0.12)),
         ],
       },
@@ -366,6 +368,10 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
       }
       // ---- Westermarkt 17: edge lisenes, sills and hoods, the frieze's cornice broken by the fronton dormer
       for (const s of [35.22, 40.7]) slab(tools, F.f, s, 5.05, 0.3, 6.62, 0.08, C.stone, 0);
+      // the iron gate across the portiek's mouth, two steps up into it
+      for (let x = -0.66; x <= 0.67; x += 0.12) slab(tools, F.f, 39.63 + x, 0.05, 0.025, 2.15, 0.025, C.dark, -0.12);
+      for (const y of [0.15, 1.1, 2.15]) slab(tools, F.f, 39.63, y, 1.42, 0.05, 0.04, C.dark, -0.13);
+      slab(tools, F.f, 39.63, 0, 1.5, 0.16, 0.95, C.granite, -1.15);
       for (const s of c17) for (const y of [5.33, 8.83]) {
         slab(tools, F.f, s, y - 0.12, 1.25, 0.12, 0.12, C.stone, 0);
         slab(tools, F.f, s, y + (y > 8 ? 2.17 : 2.42) + 0.05, 1.2, 0.22, 0.08, C.stone, 0);
