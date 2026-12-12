@@ -59,6 +59,17 @@ test('a torn line is skipped, and what follows it is still remembered', async ()
   assert.equal(runs, 0);
 });
 
+test('inputs given as a function are gathered only when the memory is on', async () => {
+  const dir = scratch();
+  let gathered = 0;
+  const inputs = () => { gathered += 1; return ['a', 1]; };
+  assert.equal(await new Derived<number>('k', 'c', { dir, mode: 'off' }).through(inputs, () => 5), 5);
+  assert.equal(gathered, 0);
+  assert.equal(await new Derived<number>('k', 'c', { dir, mode: 'on' }).through(inputs, () => 5), 5);
+  assert.equal(await new Derived<number>('k', 'c', { dir, mode: 'on' }).through(['a', 1], () => 9), 5, 'the same key as the plain value');
+  assert.equal(gathered, 1);
+});
+
 test('off computes every time and remembers nothing; verify computes and refuses a result that differs', async () => {
   const dir = scratch();
   let runs = 0;

@@ -80,7 +80,7 @@ async function main() {
     const inside = buildingsIn(bounds);
     const elsewhere = (id: string) => { const owner = claimed.get(id); return owner !== undefined && owner !== p.id; };
     // Only a building whose box touches the bounds can lie under the footprint (lib/placedFootprints.ts, touching).
-    const found = await verdicts.through([p.identity, own, touching(inside, bounds).map(b => [b.id, b.height ?? null, b.rings, elsewhere(b.id)])], async () => {
+    const found = await verdicts.through(() => [p.identity, own, touching(inside, bounds).map(b => [b.id, b.height ?? null, b.rings, elsewhere(b.id)])], async () => {
       const fp = p.real !== undefined ? p.real : p.spec ? (await footprintOf(p.spec)).fp : null;
       const footprint = unionFootprint([...(fp ? [fp] : []), ...ownPart]);
       // Asked, not built: a set of every claimed id but this model's own, made afresh for each of 14,883 models,

@@ -181,7 +181,7 @@ export async function abutterHits(only: readonly string[], claimed: ReadonlyMap<
     const bounds = unionFootprint([...(m.bounds ? [boundsOnly(m.bounds)] : []), ...ownPart]).bounds;
     const grown = grow(bounds, SEARCH_MARGIN_M);
     const nearby = buildingsIn(grown);
-    const inputs = [m.identity, m.own, touching(nearby, grown).map(tile => [tile.id, tile.height ?? null, tile.roofShape ?? null, tile.rings, claimed.get(tile.id) ?? null]), factsKey, PAND_PREFIX];
+    const inputs = () => [m.identity, m.own, touching(nearby, grown).map(tile => [tile.id, tile.height ?? null, tile.roofShape ?? null, tile.rings, claimed.get(tile.id) ?? null]), factsKey, PAND_PREFIX];
     hits.push(...await verdicts.through(inputs, async () => {
       const fp = m.real !== undefined ? m.real : (await footprintOf(m.spec)).fp;
       const footprint = unionFootprint([...(fp ? [fp] : []), ...ownPart]);

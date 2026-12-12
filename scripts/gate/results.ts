@@ -375,17 +375,6 @@ export class Results {
   note(command: string, name: string, reason: string, now = Date.now()) {
     this.write(command, { ...this.record(command), name, command, no: { reason, at: new Date(now).toISOString() } });
   }
-
-  /** Every unit on record with why it is not cached (the report). */
-  uncached(): Array<{ name: string; reason: string; at: string }> {
-    let files: string[] = [];
-    try { files = readdirSync(this.dir).filter(name => name.endsWith('.json')); } catch { return []; }
-    const out: Array<{ name: string; reason: string; at: string }> = [];
-    for (const name of files) {
-      try { const stored = JSON.parse(readFileSync(join(this.dir, name), 'utf8')) as Stored; if (stored.no) out.push({ name: stored.name, ...stored.no }); } catch { /* being written */ }
-    }
-    return out;
-  }
 }
 
 interface Stored { name: string; command: string; greens: Manifest[]; no?: { reason: string; at: string } }

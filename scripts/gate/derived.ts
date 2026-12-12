@@ -165,9 +165,12 @@ export class Derived<T> {
     return this.known;
   }
 
-  /** The remembered result for these inputs, else `compute()`'s, remembered. `label` names the item in an error. */
-  async through(inputs: unknown, compute: () => T | Promise<T>, label = ''): Promise<T> {
-    const key = this.mode === 'off' ? '' : sha(`${this.kind}\0${canonical(inputs)}`);
+  /**
+   * The remembered result for these inputs, else `compute()`'s, remembered. `label` names the item in an error.
+   * Inputs that cost something to gather can be given as a function: it is not called when the memory is off.
+   */
+  async through(inputs: unknown | (() => unknown), compute: () => T | Promise<T>, label = ''): Promise<T> {
+    const key = this.mode === 'off' ? '' : sha(`${this.kind}\0${canonical(typeof inputs === 'function' ? (inputs as () => unknown)() : inputs)}`);
     const stored = this.mode === 'off' ? undefined : this.load().get(key);
     if (stored !== undefined && this.mode === 'on') {
       this.reused += 1;
