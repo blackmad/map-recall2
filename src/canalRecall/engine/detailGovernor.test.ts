@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Cadence, DetailGovernor, SETTLE_MS, snapPeriod, type DetailStep } from './detailGovernor';
+import { Cadence, DetailGovernor, SETTLE_MS, governDetail, snapPeriod, type DetailStep } from './detailGovernor';
 import { TIER_BUDGETS } from './frameBudget';
 import { RenderGovernor } from '../renderGovernor';
 
@@ -185,4 +185,30 @@ test('high-tier softMaxNotch caps mild feedback at notch 1 when renderLoadMs is 
   renderLoad = 14.0;
   ride(g, 30, () => ((k++ % 5 === 0) ? 34 : 6), { ladder });
   assert.ok(g.notch >= 2, `expected notch >= 2 under high render load, got ${g.notch}`);
+});
+
+test('governDetail: a still rider\'s sparse repaints (render on change) are not slow frames when the host names its idle frames', () => {
+  // Round 46 (lane governor-r46-20261212): a layer repainting at ~8 Hz over an idle 60 Hz host stepped the ladder down.
+  const run = (withIdle: boolean) => {
+    let t = 0, idle = 0;
+    const listeners: Array<() => void> = [], rafs: Array<(t: number) => void> = [];
+    const host = { on: (_e: 'render', l: () => void) => { listeners.push(l); }, getPixelRatio: () => 2, setPixelRatio: () => {} };
+    const ladder = new RenderGovernor({ initialPixelRatio: 2, shadows: true, maxPixelRatio: 2 });
+    const governor = new DetailGovernor({ capFps: () => 60, ladder });
+    const steps: DetailStep[] = [];
+    governDetail(host, governor, {
+      active: () => true, applyNotch: () => {}, applyLadder: () => {}, onStep: s => steps.push(s),
+      now: () => t, requestFrame: cb => { rafs.push(cb); },
+      idleFrames: withIdle ? () => idle : undefined,
+    });
+    for (let frame = 1; frame <= 60 * 40; frame++) {
+      t = frame * 1000 / 60;
+      const cbs = rafs.splice(0); for (const cb of cbs) cb(t);
+      // Every 8th animation frame draws (a ~7.5 Hz repaint); the others are idle.
+      if (frame % 8 === 0) for (const l of listeners) l(); else idle++;
+    }
+    return steps;
+  };
+  assert.ok(run(false).some(s => s.kind === 'ladder'), 'judged as before: the sparse frames read as missed and step the ladder');
+  assert.deepEqual(run(true), [], 'idle intervals are not judged: no step');
 });
