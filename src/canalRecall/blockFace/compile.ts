@@ -751,7 +751,7 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
       streets: streetSegmentsRD(), storeyHeightsM: report.storeyHeightsM, eavesM: report.eavesM, blank: face.houses[i].returns?.blank,
       // Pass 5 (lane return-ground; RETURN_GROUND=0 off): the fronts for the ground storey, the face's frame colour.
       fronts: intents[i].fronts.map(fr => ({id: fr.id, shop: !!fr.shopfront || (!!fr.groundFront && fr.groundFront.kind !== 'wall')})),
-      frame: returnFrameHex(intents[i].palette.frame, intents[i].palette.whitePoint), ground: face.houses[i].returns?.ground}));
+      frame: returnFrameHex(intents[i].palette.frame, intents[i].palette.whitePoint), ground: face.houses[i].returns?.ground, upper: face.houses[i].returns?.upper}));
   };
   const withReturns = (d: typeof decorate) => !paintReturns ? d : (built: CompiledBuilding, input: {id: string}) => { d?.(built, input as any); returnsFor(built, intents.findIndex(x => x.id === input.id)); };
   const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate: withReturns(decorate)});

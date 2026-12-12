@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012091079",
+   "returns": {"upper": [{"street":"Admiralengracht","read":"windows","perStorey":5,"evidence":{"source":"panorama","pano":"b_20241206_0806_Track40_Sphere_00068","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"five windows per storey"}}]},
    "slug": "evertsen-091079",
    "address": "Jan Evertsenstraat 43",
    "design": {
@@ -540,6 +541,7 @@
   },
   {
    "pandId": "0363100012126620",
+   "returns": {"upper": [{"street":"Marco Polostraat","read":"windows","evidence":{"source":"panorama","pano":"b_20241206_0806_Track35_Sphere_00315","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"about four windows per storey"}}]},
    "slug": "evertsen-126620",
    "address": "Jan Evertsenstraat 57",
    "design": {

@@ -117,6 +117,7 @@
  "houses": [
   {
    "pandId": "0363100012158272",
+   "returns": {"upper": [{"street":"Hobbemastraat","read":"blank","evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01229","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"the tall side wall has blind recessed panels only; the windows at its left are the lower neighbour"}}]},
    "slug": "hface-158272",
    "address": "Pieter Cornelisz. Hooftstraat 29",
    "design": {
@@ -232,6 +233,7 @@
   },
   {
    "pandId": "0363100012155334",
+   "returns": {"upper": [{"street":"Hobbemastraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01227","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"about three windows per storey"}}]},
    "slug": "hface-155334",
    "address": "Pieter Cornelisz. Hooftstraat 31",
    "design": {
@@ -1916,6 +1918,7 @@
   },
   {
    "pandId": "0363100012160242",
+   "returns": {"upper": [{"street":"Honthorststraat","read":"windows","perStorey":4,"evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01367","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"four windows per storey"}}]},
    "slug": "hface-160242",
    "address": "Pieter Cornelisz. Hooftstraat 63",
    "design": {

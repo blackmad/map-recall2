@@ -184,6 +184,7 @@
     ]
    },
    "returns": {
+    "upper": [{"street":"Van Eeghenstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_10-47-04_00246","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"a row of white sash windows on the upper storey and dormers"}}],
     "ground": [
      {
       "street": "Van Eeghenstraat",

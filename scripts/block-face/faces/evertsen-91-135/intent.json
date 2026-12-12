@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012070651",
+   "returns": {"upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey (behind a ginkgo)"}}]},
    "slug": "evertsen-070651",
    "address": "Jan Evertsenstraat 89-91",
    "type": {
@@ -1329,6 +1330,7 @@
     ]
    },
    "returns": {
+    "upper": [{"street":"Hudsonhof","read":"windows","perStorey":8,"evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0007_000010","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 53)","read":"eight windows per storey"}}],
     "ground": [
      {
       "street": "Hudsonhof",
@@ -1520,6 +1522,7 @@
   },
   {
    "pandId": "0363100012096363",
+   "returns": {"upper": [{"street":"(cycleway)","read":"unseen","evidence":{"source":"panorama","pano":"b_20241206_0806_Track35_Sphere_00252","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"a market stall and 28.7 m distance; the return is not in view"}}]},
    "slug": "evertsen-096363",
    "address": "Jan Evertsenstraat 133-135",
    "design": {

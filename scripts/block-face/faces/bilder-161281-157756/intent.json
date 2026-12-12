@@ -22,6 +22,7 @@
  "houses": [
   {
    "pandId": "0363100012161281",
+   "returns": {"upper": [{"street":"Potgieterstraat","read":"unseen","evidence":{"source":"panorama","pano":"recording_2025-07-31_10-53-44_00527","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"22.7 m and 34 deg oblique; the narrow return is not distinguishable"}}]},
    "slug": "bface-161281",
    "address": "Bilderdijkstraat 113",
    "design": {
