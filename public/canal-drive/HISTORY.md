@@ -21,7 +21,14 @@
   | `check:landmark-abutters`, 831 landmarks | 138 | 132 | 139 | 4.5 |
   | `check:osm-under-models`, 14,883 models | 102 | 33 | 36 | 7.2 |
 
-  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report.
+  - **On a quiet machine, on round 46's data** (load 6–9; 841 landmarks, 14,892 models; wall seconds). Round 46 landed ten landmarks while this lane was open, so the first run after taking it is the real case:
+
+    | Audit | Main's script | First run after round 46 | Nothing changed | Memory off (CI) |
+    |---|---|---|---|---|
+    | `check:landmark-abutters` | 78.5 | 4.7 (15 models computed) | 3.4 | 75.7 |
+    | `check:osm-under-models` | 43.1 | 4.7 (28 models computed) | 3.8 | 14.2 |
+
+  - Output is byte-identical to the untouched scripts in every mode: `--verbose` stdout, and the under-models JSON report. The same held against main's scripts on round 46's data, including a fresh run in verify mode.
   - **Probes on the real city.** Each was run from memory, then fresh in verify mode, which agreed on every model each time. With one to three landmarks changed an audit took 5–7 CPU seconds.
     - A suppressed id dropped from van-gogh-museum, stedelijk-museum's footprint moved 1.4 m, westerkerk's footprints file rewritten: each audit computed 3 models and remembered the rest. Under-models reported the uncovered building (97 % inside).
     - A pending abutter folded into oude-kerk: 1 model computed. The candidate left the abutter list (1,881 to 1,879), and under-models reported a building that now lies inside the grown footprint.
