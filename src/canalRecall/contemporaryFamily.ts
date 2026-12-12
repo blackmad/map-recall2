@@ -85,7 +85,9 @@ export function contemporaryAreaAt(lng: number, lat: number): string | null {
 
 export type ContemporaryStyle = 'brick' | 'brickDark' | 'smooth' | 'smoothDark' | 'tall' | 'band';
 /** `wallSource`: 'own' (the pand's own measured front), 'area' (a draw from its area's fronts) or 'pooled'. */
-export type ContemporaryLook = { area: string | null; style: ContemporaryStyle; styleIndex: number; wall: string; painted: boolean; setback: boolean; wallSource: 'own' | 'area' | 'pooled' };
+export type ContemporaryLook = { area: string | null; style: ContemporaryStyle; styleIndex: number; wall: string; painted: boolean; setback: boolean; wallSource: 'own' | 'area' | 'pooled';
+  /** Lane E (`?wallSurface=1`): today's preset index when the finish rule moved the style to its twin; absent otherwise. */
+  finishFrom?: number };
 
 /** Bay style index per contemporary style (BAY_STYLES.modern: 0 brick pale frames, 1 brick dark frames, 3 smooth dark). */
 const STYLE_INDEX: Record<ContemporaryStyle, number> = { brick: 0, brickDark: 1, smooth: 2, smoothDark: 3, tall: TALL_PRESET_INDEX, band: BAND_PRESET_INDEX };
@@ -133,7 +135,7 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
   }
   const painted = code[0] === 'p', wall = `#${code.slice(1)}`;
   const setback = f.heightM >= SETBACK_MIN_HEIGHT_M && SETBACK.has(shortId(f.id));
-  return { area, style, styleIndex: STYLE_INDEX[style], wall, painted, setback, wallSource: own ? 'own' : areaWalls ? 'area' : 'pooled' };
+  return { area, style, styleIndex: STYLE_INDEX[style], wall, painted, setback, wallSource: own ? 'own' : areaWalls ? 'area' : 'pooled', ...(style !== drawnStyle ? { finishFrom: STYLE_INDEX[drawnStyle] } : {}) };
 }
 
 /** Set-back top storey: how far the top storey stands in from the walls, its height and its cladding. */

@@ -110,7 +110,9 @@ const WALLS: Record<ModernEra, { brick: Weighted<WallFamily>; smooth: Weighted<W
 /** Spandrel panels under ribbon and curtain bands: pale concrete or enamel, never the period's red or teal accents. */
 export const SPANDREL_ACCENTS: readonly string[] = ['#e4e1da', '#d2d0ca', '#c4c6c4'];
 
-export type ModernVocabulary = { era: ModernEra; use: ModernUse; style: ModernStyle; styleIndex: number; family: WallFamily; wall: string; accent?: string };
+export type ModernVocabulary = { era: ModernEra; use: ModernUse; style: ModernStyle; styleIndex: number; family: WallFamily; wall: string; accent?: string;
+  /** Lane E (`?wallSurface=1`): today's preset index when the finish rule moved the style to its twin; absent otherwise. */
+  finishFrom?: number };
 
 /**
  * The modern vocabulary for a dated post-1945 building, or null (no year, or before 1945: callers keep their old
@@ -143,12 +145,13 @@ function postwarFinish(f: ModernFacts, today: ModernVocabulary, measured: EraPro
   const majority = walls && total > 0 && (measured?.n ?? total) >= MIN_POOL_FRONTS;
   const painted = runWall ? runWall.painted : majority ? walls!.reduce((s, [h, w]) => s + (paintedWall(h) ? w : 0), 0) / total > 0.5 : false;
   const todayPainted = !BRICK.has(today.style), style = todayPainted === painted ? today.style : TWIN[today.style]!;
-  if (runWall) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: runWall.hex };
+  const moved = style !== today.style ? { finishFrom: today.styleIndex } : {};
+  if (runWall) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: runWall.hex, ...moved };
   if (todayPainted === painted) return today;
   const same = walls?.filter(([h]) => paintedWall(h) === painted);
-  if (same?.length) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: pickWeighted(same, unitDraw(f.id, 'modern-measured-wall')) };
+  if (same?.length) return { ...today, style, styleIndex: MODERN_STYLE[style], family: painted ? 'measured-paint' : 'measured-brick', wall: pickWeighted(same, unitDraw(f.id, 'modern-measured-wall')), ...moved };
   const family = pick(f.id, 'modern-wall', WALLS[today.era][painted ? 'smooth' : 'brick']) as keyof typeof MODERN_WALLS, swatches = MODERN_WALLS[family];
-  return { ...today, style, styleIndex: MODERN_STYLE[style], family, wall: swatches[Math.floor(unitDraw(f.id, 'modern-swatch') * swatches.length)] };
+  return { ...today, style, styleIndex: MODERN_STYLE[style], family, wall: swatches[Math.floor(unitDraw(f.id, 'modern-swatch') * swatches.length)], ...moved };
 }
 function vocabularyToday(f: ModernFacts, measured?: EraProfile | null, own?: OwnWall | null): ModernVocabulary | null {
   if (f.year === null || !Number.isFinite(f.year)) return null;

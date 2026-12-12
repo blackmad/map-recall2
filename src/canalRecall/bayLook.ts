@@ -484,6 +484,9 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
       : { upper: bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
+    // Lane E (`?wallSurface=1`): the finish rule moved a post-war style to its twin. A bare wall (a shed, no facade) paints
+    // its own mapped colour, not the vocabulary's, so the mesher keeps today's plain cell for it (plainKept).
+    ...(!painted && (contemporary?.finishFrom ?? vocab?.finishFrom) !== undefined && style === (contemporary ?? vocab)!.styleIndex ? { plainKept: bayLayer(archetype, (contemporary?.finishFrom ?? vocab?.finishFrom)!, 'plain') } : {}),
     ...(painted ? { painted: true as const, quietGround: painted.ground } : {}),
     // `?wallRuns=1`: the run governed this wall (a pre-1945 family draw given a run). Post-war vocabularies, recipes and
     // kits never take a run's wall, so they keep their own tone too (byte-identical to the flag off).
