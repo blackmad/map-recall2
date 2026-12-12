@@ -10560,5 +10560,57 @@
    "triangles": 386,
    "cap": 400
   }
+ },
+ "snackbar-constantijn": {
+  "sourceHash": "d134785e75a359ed",
+  "buildVersion": 2,
+  "bytes": 49540,
+  "triangles": 1935,
+  "lod2": {
+   "sourceHash": "d134785e75a359ed",
+   "buildVersion": 6,
+   "bytes": 9084,
+   "triangles": 265,
+   "cap": 300
+  }
+ },
+ "overtoom-1982-hollandsche-manege": {
+  "sourceHash": "11d47bdf5041cd0b",
+  "buildVersion": 2,
+  "bytes": 63416,
+  "triangles": 3617,
+  "lod2": {
+   "sourceHash": "11d47bdf5041cd0b",
+   "buildVersion": 6,
+   "bytes": 9472,
+   "triangles": 348,
+   "cap": 350
+  }
+ },
+ "jan-swammerdam-complex": {
+  "sourceHash": "e3911f20464985cf",
+  "buildVersion": 2,
+  "bytes": 175556,
+  "triangles": 11586,
+  "lod2": {
+   "sourceHash": "e3911f20464985cf",
+   "buildVersion": 6,
+   "bytes": 16236,
+   "triangles": 543,
+   "cap": 400
+  }
+ },
+ "reade-overtoom-283": {
+  "sourceHash": "38740da6c6687f19",
+  "buildVersion": 2,
+  "bytes": 133092,
+  "triangles": 8800,
+  "lod2": {
+   "sourceHash": "38740da6c6687f19",
+   "buildVersion": 6,
+   "bytes": 12944,
+   "triangles": 436,
+   "cap": 400
+  }
  }
 }

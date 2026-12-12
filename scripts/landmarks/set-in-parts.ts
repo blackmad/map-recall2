@@ -17,6 +17,8 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['madame-tussauds', {}], ['de-dolphijn', {}], ['hemp-gallery', {}],
   ['sofitel-the-grand-1926', {}], ['trippenhuis', {}], ['hash-marihuana-hemp-museum', {}], ['ons-lieve-heer-op-solder', {}],
   ['cromhouthuizen', {}], ['roode-leeuw-damrak', {}], ['hotel-arena', {}],
+  // lane custom-models-20261211: the canted bays' facet windows (canted-bay-kit timberWindow) are proud of their facets
+  ['overtoom-1982-hollandsche-manege', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within

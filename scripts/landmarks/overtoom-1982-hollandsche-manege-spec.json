@@ -1,0 +1,30 @@
+{
+ "id": "overtoom-1982-hollandsche-manege",
+ "name": "Overtoom 161 housing (1982)",
+ "category": "ordinary",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": 340,
+  "pitchDeg": 14
+ },
+ "bagYear": 1982,
+ "surveyedSource": "BAG panden 0363100012118761, 0363100012123146, 0363100012061351 (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts; anchor = the first pand's ring vertex average",
+ "identity": {
+  "addresses": "pand 0363100012118761 Overtoom 161 (BAG nummeraanduiding 0363200000228723) and its two neighbours of the same 1982-83 scheme, between the Overtoom and the Hollandsche Manege",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#a08f80",
+  "concrete": "#c4c1b8",
+  "stone": "#e4e2dc",
+  "frame": "#eeeee8",
+  "red": "#8e2e2c",
+  "bronze": "#5a2a26",
+  "dark": "#2e3133",
+  "slate": "#55585a"
+ },
+ "attribution": {
+  "title": "Overtoom 161 housing (1982)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
