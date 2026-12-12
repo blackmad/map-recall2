@@ -1,0 +1,36 @@
+{
+ "id": "reade-overtoom-283",
+ "name": "Reade, Overtoom 283",
+ "category": "ordinary",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 340,
+  "pitchDeg": 12
+ },
+ "bagYear": 1992,
+ "groundAltitudeMetres": -2.3,
+ "surveyedSource": "BAG pand 0363100012084999 ring vertex average (PDOK BAG WFS, CC0), bag-shell-prepare.ts; sunk 2.3 m: 3DBAG's maaiveld for the pand (-2.46 m NAP, the sunken court) lies under the Overtoom pavement, measured on the panoramas' parapets",
+ "identity": {
+  "addresses": "Overtoom 283: Reade, rehabilitation and rheumatology centre (BAG pand 0363100012084999, 1992; OSM way 152508198 building=hospital)",
+  "monuments": "none"
+ },
+ "extraSuppressOsmIds": [
+  "w152508198"
+ ],
+ "materialOverrides": {
+  "stone": "#ebe5ca",
+  "pink": "#9a7c7c",
+  "ochre": "#8a6f6c",
+  "frame": "#f2f1ec",
+  "canopyGlass": "#9fb4bd",
+  "blue": "#26407a",
+  "greyBrick": "#3f4a5a",
+  "red": "#2d6ac0",
+  "concrete": "#ecece8",
+  "slate": "#898b8f"
+ },
+ "attribution": {
+  "title": "Reade, Overtoom 283",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

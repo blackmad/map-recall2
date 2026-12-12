@@ -204,6 +204,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'lab111': 350,
   // Wilhelmina Gasthuis hoofdgebouw wings (same lane): 20k triangles of speklagen and sashes, cap with the fleet
   'wg-helmersplantsoen-1-11': 350,
+  // lane custom-models-20261211 (David's 12-11 notes): Snackbar Constantijn (7k triangles), the 1982 Overtoom housing (10k),
+  // Hotel Mosaic with Mentrum (42k: two fronts of windows and the atrium mural) and Reade (29k), capped with the fleet
+  'snackbar-constantijn': 300,
+  'overtoom-1982-hollandsche-manege': 350,
+  'jan-swammerdam-complex': 400,
+  'reade-overtoom-283': 400,
   'wg-bastiaansestraat-2-10': 350,
   'wg-pesthuislaan-2-88': 350,
 };

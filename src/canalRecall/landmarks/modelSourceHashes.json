@@ -1,5 +1,5 @@
 {
-  "toolchain": "d072d258a981db1b07461d7cfb61fb35f4cb67a8104c82602ec72b2ca8d193a0",
+  "toolchain": "fa7e6c4443aed6d229826020895af3a117bb573aac1d7421116a7aff6dd700ba",
   "models": {
     "abn-amro-hoofdkantoor": "63296458ffcbea6915da8f883c5675da0a0f7c002dbe7696180a331099611daf",
     "academie-theater-dans": "36861a83221bfd61badbd1a3dafeb13f5b6785fc300bf4ffb5fa5aca6b8ad482",
@@ -354,6 +354,7 @@
     "industrieele-groote-club": "2feaf928e873cd3d29729205a076e486731e53b70f33c21e1b55f3f5b86b9a05",
     "ing-house": "06f4d83fb0be6646a23eded5af8cc1c8a75ac571ff5432d541328b6d234ba737",
     "jacob-bontiusplaats-9": "bbbb2f6be8c2be63043a3099582f5743c985d8d0554b6dde12ccc19e7e9aa408",
+    "jan-swammerdam-complex": "54febb02f9a3818079b73277e9c12c9dff0bfdf1bcaff6a6ff08306a860db43b",
     "jeruzalemkerk": "ae900da31026cbf6fcddcda4af22613116946e4bcb86d849e7d3a97c9700339a",
     "jewish-museum": "4067d9a7da2c0df24d010a2e776e1a1f8a214f0e136c83252724a11a3110bac0",
     "jodenbreestraat-11": "dc7b8faaec81e9436e0c6faeb9029193c1482cf7a8c93199faa3d5fb2487860e",
@@ -561,6 +562,7 @@
     "oudezijds-achterburgwal-74-82": "a478ddeb15b6c6ec8ec44c27895c4e57b6cdddac8963d0efd448651e43b25632",
     "oudezijds-voorburgwal-92-160": "1f6764abca8e88b83b566321cfe5355c2ac9d14eb9c58e380b7ba818426e6e8f",
     "overtoom-197": "910d497e37b7b8a56e494d3421bd159bfdfe824dd30d983ae78db0d6c6052cc2",
+    "overtoom-1982-hollandsche-manege": "142fed386ff5ccf9207b3e0d89492adbb9f2f7bc98d0c5e980b3a6096fc1d81e",
     "pakhuis-afrika": "cd40990a27ed72736aafcdc6aba144b6dc981feef2e0dfdd201682450f5ecba7",
     "pakhuis-australie": "73e0433654989c5e57e7922973e04e6cffb99940e199ebb82b51125055f29e59",
     "pakhuis-de-zwijger": "9849410c94d9121610b0e939f612d1d799efcab611ae84ef76cbd4312b0b86da",
@@ -612,6 +614,7 @@
     "rapenburgerstraat-220": "fb8efb9bf60e2a1eb5646cc21b79cc91a095dc7549de2a22a3ebab7ef0cfd0ff",
     "rapenburgerstraat-4": "be15b513f1197f4cf8113d6ae310d3573fac72d6a48acd77ec55fd1163e826bf",
     "rasphuispoort": "df760fa26f5c3cf30f385008ada2635285d77030e97bda855ba1f8094bf881ff",
+    "reade-overtoom-283": "fed2be6d52671c7507bd56754879984aa25090673fae52ba53d24e02f4821ebc",
     "rechtbank-amsterdam": "4f9be6d2353c4b3c9a669cffca3dd565634f3b823d8bf527aa8cd9ae8a6d903a",
     "red-light-secrets": "3d912097e3da73b3a4473b0da2025a88228392048c596d317c5693066e963b09",
     "reinwardt-academie": "47677fcb4ece359c0746cefbf2e258648f739b5bac4055af544731750eb83711",
@@ -671,6 +674,7 @@
     "sloterdijk-station": "11998ab718effae499e13ef583981c61c3a59b6b3aeb619e733c22a0d35b0a8e",
     "sloterparkbad": "6eecddff4e6b0a85e3287c925e8818082a21b6f86ed264e224b9e33c5983c14d",
     "sluyswacht": "da54b080318ddc93b90b827afc96f556f1aef144501e64f870938420be5a259a",
+    "snackbar-constantijn": "f370ab1b6324998506fbfe6ad580ca9c17aa97e6395dfd90bfa78c54f9021f99",
     "social-history": "cb00153c7da95671def660e5864b69c41045d5bf07749591ec5c1ab40c966425",
     "sofitel-the-grand-1926": "fccd3027a7bd18ee8c41ac4fe98806269016172f3d464ffbcb745b1ee02ef97c",
     "spaarbank-singel-548": "3e77b8a5cb29ef09914130ed2283c5408f807f02daf3d72665c752264c0b70a5",

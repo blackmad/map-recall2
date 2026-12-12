@@ -1,0 +1,164 @@
+{
+ "schemaVersion": 1,
+ "id": "snackbar-constantijn",
+ "pand": "0363100012236212",
+ "brief": "scripts/landmarks/snackbar-constantijn-brief.md",
+ "signature": [
+  "sign-arch",
+  "ice-cream-cone",
+  "crest-volutes",
+  "wrought-balconies",
+  "shop-cartouches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-248",
+   "bearing": 248,
+   "lengthM": 6.5,
+   "centre": [
+    4.874593,
+    52.363171
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "the crop is a 34 m oblique across the block and shows the neighbours, not this rear; plain brick with the storeys windows"
+  },
+  {
+   "tag": "w02-66",
+   "bearing": 66,
+   "lengthM": 6.2,
+   "centre": [
+    4.8747355,
+    52.3632085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00155",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "sign-arch",
+     "kind": "sign",
+     "where": "over the serving opening, between the cartouches",
+     "approxSizeM": [
+      2.9,
+      0.75
+     ],
+     "plan": "modelled",
+     "how": "segmental-arched white board (sign()), CONSTANTIJN in red pixel letters, a rim of yellow and blue boxes along the arc",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "ice-cream-cone",
+     "kind": "sculpture",
+     "where": "right shop pilaster, beside the black side door, 2.7-4.0 m",
+     "approxSizeM": [
+      0.5,
+      1.25
+     ],
+     "plan": "simplified",
+     "how": "iceCream(): an ochre cone, tip down, under a cream sphere scoop, on a dark bracket 0.42 m off the wall",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "shop-cartouches",
+     "kind": "relief",
+     "where": "crowning the two white shop pilasters, 3.25-4.3 m",
+     "approxSizeM": [
+      0.95,
+      1.05
+     ],
+     "plan": "simplified",
+     "how": "cartouche(): white block, raised panel, cornice, crown and three finials",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "wrought-balconies",
+     "kind": "balcony-ironwork",
+     "where": "centre bay, the three French windows",
+     "approxSizeM": [
+      2.35,
+      0.95
+     ],
+     "plan": "simplified",
+     "how": "balcony(): white slab on two white consoles, dark posts every 16 cm, top and foot rails, a scroll band; drawn straight, the belly not modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "crest-volutes",
+     "kind": "crest",
+     "where": "top centre, the crest over the main cornice",
+     "approxSizeM": [
+      3.4,
+      2.4
+     ],
+     "plan": "simplified",
+     "how": "brick crest to 17 m (shell squared to 15 m beside it), white quoin pilasters, stepped cornice, attic block, two white torus volutes",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "main-cornice",
+     "kind": "other",
+     "where": "full width at 14-15 m",
+     "approxSizeM": [
+      5.8,
+      1
+     ],
+     "plan": "modelled",
+     "how": "dentil course, moulded lid 0.32 m proud, four consoles",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "arched-windows",
+     "kind": "window-shape",
+     "where": "side windows of all three storeys",
+     "approxSizeM": [
+      1.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "segmental heads with a white hood ring and white keystones; yellow stones in the jambs",
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "painted-panel",
+     "kind": "other",
+     "where": "left shop panel, a painted burger and cone",
+     "approxSizeM": [
+      0.7,
+      1.6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a painted picture on a 0.7 m panel; the panel is drawn as a glazed light"
+     },
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    },
+    {
+     "id": "parasol-tables",
+     "kind": "other",
+     "where": "pavement in front",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "street furniture of the terrace"
+     },
+     "seenIn": "recording_2025-07-31_08-46-40_00155"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -46,7 +46,9 @@ const entry: Record<string, unknown> = {
   spatialSuppression: false,
   footprint: {centre: src.anchor, headingDegrees: heading, lengthMetres: Math.round((Math.max(...zs) - Math.min(...zs)) * 10) / 10, widthMetres: Math.round((Math.max(...xs) - Math.min(...xs)) * 10) / 10},
   surveyed: {anchor: src.anchor, northOffsetDegrees: 0, source: spec.surveyedSource},
-  groundAltitudeMetres: 0, facingOffsetDegrees: 0,
+  // spec `groundAltitudeMetres`: a shell whose 3DBAG maaiveld lies below the street (a sunken court or basement read as
+  // the pand's ground, Reade on the Overtoom 2026-12-12) is sunk by that much so its street wall stands on the pavement
+  groundAltitudeMetres: typeof spec.groundAltitudeMetres === 'number' ? spec.groundAltitudeMetres : 0, facingOffsetDegrees: 0,
   heightMetres: spec.heightMetres, galleryView: spec.galleryView,
   ...(spec.bagYear ? {bagYear: spec.bagYear} : {}),
   materialOverrides: spec.materialOverrides, attribution: spec.attribution,
