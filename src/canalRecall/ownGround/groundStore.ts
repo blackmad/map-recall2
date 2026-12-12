@@ -95,6 +95,7 @@ export const CUT_REACH_M = 600;
 const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks', 'parse:roads', 'parse:marks', 'parse:rail', 'parse:courtyards', 'parse:openGround', 'parse:water', 'relief:insert', 'relief:synth', 'cuts:ways', 'decks:place']);
 import { deckReach, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
+import { DIP_MAX_M, DIP_STEP_M, emptyDipStats, planStreetDips } from './streetDips.js';
 import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
@@ -672,6 +673,7 @@ export class GroundStore {
     if (this.options.wayDecks !== false) await this.placeWayDecks(key);
     await yieldToFrame('prepare-waydecks');
     if (this.options.tunnels !== false) await Promise.all(GroundStore.neighbours(key).map(n => this.planCutsFor(n)));
+    if (trialOn(this.options.trials, 'streetDips')) await Promise.all(GroundStore.neighbours(key).map(n => this.planDipsFor(n)));
     pageFrameBudget()?.close('prepare-end');
   }
 
@@ -748,6 +750,36 @@ export class GroundStore {
         });
       })();
       this.cutPlans.set(n, p);
+    }
+    return p;
+  }
+
+  /** streetDips (GROUND_TRIALS): the dip fills planned per cell, once each, and their counts. */
+  private readonly dipPlans = new Map<string, Promise<void>>();
+  readonly dipStats = emptyDipStats();
+  /** The OSM ways a placed fill lies on (dipStats.ways counts them). */
+  readonly dipWays = new Set<number>();
+  /**
+   * Plan the street dip fills (streetDips.ts) of the ways in cell `n` whose dip starts in the cell, on the bare relief,
+   * and place them on the surface: a pure function of the cell's OSM and the relief, so every store agrees.
+   */
+  planDipsFor(n: string): Promise<void> {
+    let p = this.dipPlans.get(n);
+    if (!p) {
+      p = (async () => {
+        const osm = await this.osmCell(n);
+        if (!osm?.ways.length) return;
+        const [x0, y0, x1, y1] = this.cellRect(n), pad = DIP_MAX_M + 10;
+        const [, geos] = await Promise.all([this.ensureRelief([x0 - pad, y0 - pad, x1 + pad, y1 + pad]), Promise.all(GroundStore.neighbours(n).map(k => this.waterCell(k)))]);
+        const ways = prepareWays(osm.ways, q => toLocal(q[0], q[1])).map(w => ({ id: w.id, points: w.points, half: w.section.halfWidth, tags: w.tags }));
+        const inCell = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
+        const wet = waterTest(geos.flatMap(g => g?.polygons ?? []), true);
+        const { fills, stats } = planStreetDips(ways, this.surface.relief, wet);
+        for (const f of fills) if (inCell(f.pts[0])) { this.surface.addFill(f); this.dipStats.dips++; this.dipStats.metres += (f.pts.length - 1) * DIP_STEP_M; if (f.culvert) this.dipStats.culverts++; for (const id of f.ways) this.dipWays.add(id); }
+        this.dipStats.ways = this.dipWays.size;
+        for (const k of Object.keys(stats.skipped) as (keyof typeof stats.skipped)[]) this.dipStats.skipped[k] += stats.skipped[k];
+      })();
+      this.dipPlans.set(n, p);
     }
     return p;
   }

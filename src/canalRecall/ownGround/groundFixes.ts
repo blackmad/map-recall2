@@ -109,6 +109,12 @@ export const GROUND_TRIALS = [
   'classicSpan',
   /** Lane street-leftovers-20261211: an untagged carriageway band off the survey takes the survey's material around its own way, not the class's klinker prior (surveySurface.ts, feedback 3802ecd9 Brederodestraat). */
   'surveySurface',
+  /** Lane street-leftovers-20261211 round 2: the red cycle lane as one strip per cycleway chain, its centre and width the fietspad's, carried across junction mouths and ending at crossings, in cycleThrough's place (laneStrips.ts, feedback 696a0b23 / cb5129dd / 31e521ff / 1c053e46). */
+  'laneStrips',
+  /** Lane street-leftovers-20261211 round 2: tram-stop platforms (pavement islands against a tram track) drawn 0.26 m over the road with kerb faces and a white track-side line (stopIslands.ts, feedback cb5129dd / 31e521ff Kinkerstraat). */
+  'stopIslands',
+  /** Lane street-leftovers-20261211 round 2: a short dip in the relief under a street (a culvert AHN filtered like a deck) filled with the line between its rims (streetDips.ts, feedback 6aefafbb Cornelis Lelylaan by BRU0386). Read by the store (its surface), not the cell. */
+  'streetDips',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
