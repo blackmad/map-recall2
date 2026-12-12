@@ -27,6 +27,10 @@ export type Openings = {
   /** Lane C pass 3b (`?c19Windows=1`, look/c19Windows.ts): the generic c19 window design's head (its run's draw). The
    *  white head dressings follow it instead of their own dice (facadeExtras.ts, facadeOrnaments.ts white-lintels). */
   c19Head?: { head: 'brick-arch' | 'stone-arch' | 'brick-flat' | 'stone-flat'; keystone?: true };
+  /** Lane C (the window flags on): the openings the same pand draws with `?c19Windows=0&modernWindows=0`. Every wall
+   *  extra that is not window trim is decided and drawn from these (facadeExtras.ts buildingWallExtras), so the window
+   *  design adds and removes no erker, balcony, door canopy or other part. Absent: the openings are the zeros ones. */
+  zeros?: Openings;
 };
 
 // --- Bay looks (bayTextures.ts) --------------------------------------------------------

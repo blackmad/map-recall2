@@ -24,7 +24,7 @@ import { ROOF_CELL_M } from './roofCells.js';
 import { designUnitOf } from './designUnits/drawProps.js';
 import { replanTerraceRoof, roofPlanForFeature, roofTrianglesForOutline, roofTrianglesForOutlineUncut, type RoofDims, type RoofPlan } from './roofMesh.js';
 import { sourceVisualRoof } from './sourceVisualRoof.js';
-import { BAY_LAYER_COUNT, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
+import { BAY_LAYER_COUNT, BAY_STYLES, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayPreset } from './bayLook.js';
 import { ROW_FRONT_EXTRAS, rowFrontShopHex, type RowHeadsDraw, type RowGlazingDraw, type RowGroundWallDraw, type RowBasementDraw } from './houseLine/rowFront.js';
 import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { wallRunsOn } from './look/wallFamilies.js';
@@ -154,6 +154,9 @@ function applyLargeTier(building: MeshBuilding, p: Record<string, unknown>, look
   building.layers = { upper: bayLayer(system.archetype, system.style, 'upper'), ground, door: bayLayer(system.archetype, system.style, 'groundDoor') };
   building.plainLayer = bayLayer(system.archetype, system.style, 'plain');
   building.openings = bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...bayPreset(system.archetype, system.style) }, bayLook);
+  // Lane C: a repainted shared cell keeps the zeros openings for the extras that are not window trim (Openings.zeros).
+  const zerosPreset = BAY_STYLES[system.archetype][system.style];
+  if (zerosPreset && zerosPreset !== bayPreset(system.archetype, system.style)) building.openings = { ...building.openings, zeros: bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...zerosPreset }, bayLook) };
   building.accentHex = paletteFor(id, system.archetype, bayLook).accent;
   building.wallHex = wall;
   // A darker plinth under the window grid (the shop paint keeps its own colour).
@@ -321,6 +324,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
   if (c19Design?.head) building.openings = { ...building.openings, c19Head: { head: c19Design.head, ...(c19Design.keystone ? { keystone: true as const } : {}) } };
+  // Lane C: the openings this pand draws with the window flags at 0, for every wall extra that is not window trim.
+  if (bay.zerosVariant) {
+    const zeros = bayVariantOpenings({ ...bay.zerosVariant, kind: 'upper' }, look as Look);
+    // A pand that keeps its zeros door cell (bayLook zerosDoor) keeps that cell's door and door-bay window for its trim too.
+    building.openings = { ...building.openings, ...(bay.zerosDoor ? { door: zeros.door, doorWindow: zeros.doorWindow } : {}), zeros };
+  }
   plain = bay.plain; roofBase = BAY_LAYER_COUNT; layout = bay.layout; building.plainLayer = bay.plain;
   quietGround = bay.quietGround ?? bayLayer(bay.archetype, bay.style, 'ground');
   if ((FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) && p.facadeStyle !== bay.layout) building.period = p.facadeStyle as FacadeStyle;

@@ -11,13 +11,13 @@
 
 import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
-import { ExtraSink, chanceFor, hash01, type ExtraContext, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
+import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
 import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
 import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
 import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
-import { fitProjectionFor } from './projectionWindowFit.js';
+import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
@@ -396,21 +396,56 @@ export const extraUsage: { record: null | ((c: ExtraContext, used: readonly stri
 
 /** Only observed defining assemblies can exceed the ordinary building allowance. */
 export const DEFINING_BUILDING_CEILING = 540;
-type DressingState = { used: string[]; groups: Set<string>; spent: number };
+/** `trim`: triangles the window trim drew (WINDOW_TRIM_COMPONENTS), the allowance a replay gives the flagged trim. */
+type DressingState = { used: string[]; groups: Set<string>; spent: number; trim?: number; rooms?: Record<string, number> };
 const definingWall = (c: ExtraContext) => isStreetWall(c) && !!(c.recipe?.shopCanopy && c.canopyOwner !== false && c.groundLevel || c.recipe?.facadeAssembly && c.assemblyOwner !== false || (c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront);
+
+/**
+ * Lane C (2026-12-12): what belongs to a window, and so may follow the window flags (`?c19Windows`, `?modernWindows`):
+ * its sill, its head (lintel, hood, keystone) and its frame. Every other wall extra (an erker, a balcony, a door canopy,
+ * a flower box, a grille, a band, a plinth) is decided and drawn exactly as with the flags at 0: the window design
+ * changes window trim and nothing else (Nassaukade 506 row, 2026-12-12: a narrower window let a bay window fit).
+ */
+export const WINDOW_TRIM_COMPONENTS: ReadonlySet<string> = new Set(['window-sills', 'white-lintels', 'stucco-hoods', 'white-window-frames', 'eared-surrounds']);
+/** A wall drawn under the window flags: its openings carry the zeros ones (facadeOpenings Openings.zeros) or a c19 head. */
+const flaggedWall = (c: ExtraContext) => !!(c.openings?.zeros || c.openings?.c19Head);
+/** The same wall as the flags at 0 see it. */
+export function zerosContext(c: ExtraContext): ExtraContext {
+  if (!flaggedWall(c)) return c;
+  const { zeros, c19Head: _head, ...own } = c.openings!; void _head;
+  return { ...c, openings: zeros ?? own };
+}
+/** What every wall would use with the flags at 0, from a scratch sink in the same budget state; nothing is drawn or recorded. */
+function zerosPlan(contexts: readonly ExtraContext[], sink: ExtraSink, single: boolean): Array<{ used: ReadonlySet<string>; trimTris: number; rooms: Readonly<Record<string, number>> }> {
+  const scratch = new ExtraSink(sink.budget);
+  (scratch.tris as FlatTri[]).length = sink.tris.length; scratch.boxes = sink.boxes;
+  if (streetDressed.has(sink)) streetDressed.add(scratch);
+  const record = extraUsage.record, probe = projectionProbe.sink;
+  extraUsage.record = null; projectionProbe.sink = undefined;
+  try {
+    const zc = contexts.map(zerosContext);
+    return (single ? [dressSingle(zc[0], scratch, null)] : dressBuilding(zc, scratch, null)).map(st => ({ used: new Set(st.used), trimTris: st.trim ?? 0, rooms: st.rooms ?? {} }));
+  } finally { extraUsage.record = record; projectionProbe.sink = probe; }
+}
+type Replay = { used: ReadonlySet<string>; trimTris: number; rooms: Readonly<Record<string, number>>; zc: ExtraContext } | null;
 
 /** Give every supported face its defining assembly before spending on optional trim. */
 export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): void {
+  if (!contexts.some(flaggedWall)) { dressBuilding(contexts, sink, null); return; }
+  const plan = zerosPlan(contexts, sink, false);
+  dressBuilding(contexts, sink, contexts.map((c, i) => ({ ...plan[i], zc: zerosContext(c) })));
+}
+function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, replay: Replay[] | null): DressingState[] {
   const original = sink.budget, baseline = Math.min(original, EXTRA_BUDGET.building);
   // A spec stoop's wall (K-stoep #360) dresses right after the defining walls, before the budget is spent elsewhere.
-  const ordered = contexts.map((c, i) => ({ c, i, state: { used: [], groups: new Set<string>(), spent: 0 } as DressingState }))
+  const ordered = contexts.map((c, i) => ({ c, i, replay: replay?.[i] ?? null, state: { used: [], groups: new Set<string>(), spent: 0 } as DressingState }))
     .sort((a, b) => Number(definingWall(b.c)) - Number(definingWall(a.c)) || Number(!!b.c.stoop) - Number(!!a.c.stoop) || a.i - b.i);
   const definingCount = ordered.filter(({ c }) => definingWall(c)).length;
   // Small explicit caller budgets still mean small budgets. Extra capacity is for supported
   // multi-face buildings, and is never available to their optional ornaments.
   sink.budget = original >= EXTRA_BUDGET.building && definingCount > 1
     ? Math.min(DEFINING_BUILDING_CEILING, Math.max(original, definingCount * EXTRA_BUDGET.wall)) : original;
-  for (const { c, state } of ordered) if (definingWall(c)) dressWall(c, sink, state, 'defining');
+  for (const { c, state, replay } of ordered) if (definingWall(c)) dressWall(c, sink, state, 'defining', replay);
   sink.budget = Math.max(sink.tris.length, baseline);
   // House rows (lane R): a series member's street wall carries its stated heads and cornice (EXTRA_BUDGET.rowWall);
   // without a row dressing the building budget is unchanged.
@@ -423,18 +458,23 @@ export function buildingWallExtras(contexts: readonly ExtraContext[], sink: Extr
   // A HouseSpec's stated parts (route A fields, houseSpec/routeAFields.ts) dress on every wall before any wall's dice trim
   // spends the building budget: Weteringschans 171192's stated bands never reached its 6.3 m front after two short street
   // walls had spent it (lane WG step 3). Absent `statedFirst`, nothing changes.
-  for (const { c, state } of ordered) if (c.statedFirst?.length) dressWall(c, sink, state, 'stated');
-  for (const { c, state } of ordered) dressWall(c, sink, state, 'optional');
+  for (const { c, state, replay } of ordered) if (c.statedFirst?.length) dressWall(c, sink, state, 'stated', replay);
+  for (const { c, state, replay } of ordered) dressWall(c, sink, state, 'optional', replay);
   sink.budget = original;
   for (const { c, state } of ordered) extraUsage.record?.(c, state.used, state.spent);
+  return contexts.map((_, i) => ordered.find(o => o.i === i)!.state);
 }
 
 /** Every wall extra this wall gets, in registry order, within the existing standalone budget. */
 export function wallExtras(c: ExtraContext, sink: ExtraSink): string[] {
+  const replay: Replay = flaggedWall(c) ? { ...zerosPlan([c], sink, true)[0], zc: zerosContext(c) } : null;
+  return dressSingle(c, sink, replay).used;
+}
+function dressSingle(c: ExtraContext, sink: ExtraSink, replay: Replay): DressingState {
   const state: DressingState = { used: [], groups: new Set(), spent: 0 };
-  dressWall(c, sink, state, 'all');
+  dressWall(c, sink, state, 'all', replay);
   extraUsage.record?.(c, state.used, state.spent);
-  return state.used;
+  return state;
 }
 
 /**
@@ -459,7 +499,14 @@ export const DESIGN_MEMBER_COMPONENTS: ReadonlySet<string> = new Set(['kroonlijs
   'door-surround', 'brick-door-arch', 'door-pediment', 'window-sills', 'white-lintels', 'stucco-hoods', 'white-window-frames', 'eared-surrounds', 'floor-cornices',
   'string-courses', 'stone-plinth-band', 'rusticated-plinth', 'plinth', 'stoop', 'double-stoop']);
 
-function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'optional'): void {
+/**
+ * `replay` (the window flags on): the parts the flags at 0 drew on this wall (zerosPlan) and the wall as they see it.
+ * Every part but window trim draws iff it drew there, from that wall, with the room it had there (a part the zeros
+ * budget cut short, or that sized itself to the room, comes out alike);
+ * window trim rolls as ever on the wall's own openings, within the triangles the zeros trim drew on the wall, so the
+ * flags neither crowd a part out nor add triangles.
+ */
+function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'optional', replay: Replay = null): void {
   const { used, groups } = state, beforeWall = sink.tris.length;
   // Contact shade (`?contactShade=1`, wallShadeGrid.ts): the parts drawn below register on this wall's base.
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
@@ -467,26 +514,33 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
   const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
-  if(phase!=='optional'&&phase!=='stated'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))){
-    const before=sink.tris.length;
-    continuousShopCanopy(c,sink);
-    if(sink.tris.length>before){used.push('continuous-shop-canopy');groups.add('door-frame');}
+  if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
+  const zc = replay?.zc ?? c, kept = (id: string) => !replay || replay.used.has(id);
+  // One part drawn outside the loop: in a replay with the room it had with the flags at 0; that room recorded.
+  const part = (id: string, draw: () => void): boolean => {
+    const before = sink.tris.length, room = sink.room();
+    if (replay) sink.budget = before + (replay.rooms[id] ?? 0);
+    draw();
+    if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
+    if (sink.tris.length > before) (state.rooms ??= {})[id] = room;
+    return sink.tris.length > before;
+  };
+  if(phase!=='optional'&&phase!=='stated'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))&&kept('continuous-shop-canopy')){
+    if(part('continuous-shop-canopy',()=>continuousShopCanopy(zc,sink))){used.push('continuous-shop-canopy');groups.add('door-frame');}
   }
   if(c.groundFrontageActive){
     // The wall layer owns the cut portal, panes and frames; stock door dressing would float over it.
     sink.budget=outer;if(street)streetDressed.add(sink);state.spent+=sink.tris.length-beforeWall;return;
   }
   const raisedEntry = street && !!(c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront;
-  if (raisedEntry && phase !== 'optional' && phase !== 'stated') {
-    const before = sink.tris.length;
-    if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(c,sink);
-    else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(c, sink);
-    else raisedPilasterEntrance(c, sink);
-    if (sink.tris.length > before) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
+  if (raisedEntry && phase !== 'optional' && phase !== 'stated' && kept(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`)) {
+    const entrance = `${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`;
+    if (part(entrance, () => { if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(zc,sink);
+      else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(zc, sink);
+      else raisedPilasterEntrance(zc, sink); })) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
   }
-  if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
-    const before = sink.tris.length; paleMasonryAccents(c, sink);
-    if (sink.tris.length > before) used.push('pale-masonry-accents');
+  if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && kept('pale-masonry-accents') && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
+    if (part('pale-masonry-accents', () => paleMasonryAccents(zc, sink))) used.push('pale-masonry-accents');
   }
   // Local assemblies spend their limited relief budget on their defining trim first.
   const assembly = c.recipe?.facadeAssembly === 'stacked-open-balcony';
@@ -514,7 +568,10 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     // A register-stated component (hoist beam, stoop, cornice...) on a canal or 19th-century house is drawn even where the dice table lists another period.
     const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19') ? period : null;
     const asStyle = as ?? stated;
-    if (!asStyle || (comp.street && !street) || (comp.group && groups.has(comp.group))) continue;
+    // Lane C: with the window flags on, a part that is not window trim draws iff the flags at 0 drew it here (replay).
+    const forced = !!replay && !WINDOW_TRIM_COMPONENTS.has(comp.id);
+    if (!asStyle || (comp.street && !street) || (!forced && comp.group && groups.has(comp.group))) continue;
+    if (forced && (!replay!.used.has(comp.id) || used.includes(comp.id))) continue;
     // House rows: a series member rolls once per component on its series (one design per series, every wall alike).
     const seed = c.seriesId ?? c.id;
     const roll = comp.wide || WIDE.has(comp.id) || c.seriesId ? hash01(`${seed}:${comp.id}`) : hash01(`${seed}:${c.wallKey}:${comp.id}`);
@@ -527,11 +584,16 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     const c19Head = c.openings?.c19Head;
     if (c19Head && (comp.id === 'stucco-hoods' || comp.id === 'white-lintels')) chance = comp.id === 'white-lintels' && (c19Head.head === 'stone-flat' || c19Head.keystone) ? 1 : 0;
     if (c.registerForce?.includes(comp.id)) chance = 1;
-    if (roll >= chance) continue;
+    if (!forced && roll >= chance) continue;
     const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id), contactBefore = sink.contactMark();
     if (atomic) sink.begin();
     if (sink.contact) sink.contact.crown = comp.group === 'crown';
-    comp.build(c, sink, hash01(`${seed}:${comp.id}:v`));
+    const trim = !!replay && !forced;
+    if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
+    else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
+    const room = sink.room();
+    comp.build(forced ? zc : c, sink, hash01(`${seed}:${comp.id}:v`));
+    if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
     if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;
     // A crown that comes down over a shop's board is left out (shopCornice.ts, feedback 78e22104: the white fascia of a
@@ -541,6 +603,8 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
       sink.rollback(before, boxesBefore, contactBefore);
       continue;
     }
+    if (WINDOW_TRIM_COMPONENTS.has(comp.id)) state.trim = (state.trim ?? 0) + sink.tris.length - before;
+    else if (sink.tris.length > before) (state.rooms ??= {})[comp.id] = room;
     if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); }
   }
   sink.budget = outer;

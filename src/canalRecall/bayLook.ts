@@ -4,7 +4,7 @@
 // are a small fixed set so they fit one texture array and one draw per tile:
 // Bounded opening/trim presets plus one set of shopfronts per period.
 
-import { SHOP_KINDS, archetypeFor, paletteFor, type Archetype, type BayKind, type BayVariant, type Look, type ShopKind } from './bayTextures.js';
+import { SHOP_KINDS, archetypeFor, bayDoorGeometry, paletteFor, type Archetype, type BayKind, type BayVariant, type Look, type ShopKind } from './bayTextures.js';
 import { GROUND_PAINTS, PERIOD_WALLS } from './look/palette.js';
 import { brickLiftOn, brickLiftV2ProfileWall, periodWallList } from './look/brickLift.js';
 import { measuredPoolDraw, measuredPoolDrawWide } from './look/measuredWallPool.js';
@@ -450,6 +450,21 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // what it states (look/c19Windows.ts statedPick: head first, then the lights). Off, or nothing stated: as picked.
   const style = C19_FIX && archetype === 'c19' && look === 'photo' && statedWindows && !recipe && !vocab && !contemporary && !painted && measuredStyle === null
     ? statedPick(headed, statedWindows).style : headed;
+  // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
+  // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
+  // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
+  const zStyle = (C19_FIX || MODERN_FIX) ? (() => {
+    const zPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : ownStyle();
+    const zSashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, zPick, spec.sash, spec.bays) : zPick;
+    return spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, zSashed, spec.bays) : zSashed;
+  })() : style;
+  const zerosVariant = zStyle !== style || bayPreset(archetype, style) !== BAY_STYLES[archetype][style] ? (() => {
+    const z = { archetype, ...BAY_STYLES[archetype][zStyle] } as BayVariant, now = { archetype, ...bayPreset(archetype, style) } as BayVariant;
+    return JSON.stringify(z) === JSON.stringify(now) ? null : z;
+  })() : null;
+  // The door is not part of the window design: a pand the c19 re-pick moved off a restrained preset (quiet door, no
+  // fanlight) onto a corrected one (the full door with its fanlight) keeps the door cell it drew with the flags at 0.
+  const zerosDoor = zerosVariant && JSON.stringify(bayDoorGeometry(zerosVariant)) !== JSON.stringify(bayDoorGeometry({ archetype, ...bayPreset(archetype, style) } as BayVariant));
   // Without the extract: a third of buildings (or the buurt's measured share), picking among the original four shopfronts.
   const shop = (recipe?.facadeAssembly || recipe?.entranceAssembly || recipe?.openingGroup) && !shopfront ? false : shopfront ? shopfront !== 'quiet'
     : (buurt?.shopfrontShare ?? buurt?.shopShare) !== undefined ? unitDraw(id, 'shop') < (buurt!.shopfrontShare ?? buurt!.shopShare!) : (h >>> 13) % 3 === 0;
@@ -482,7 +497,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     groundHex: recipe?.groundWallHex ? recipe.groundWallHex : shop ? paints[(h >>> 21) % paints.length] : undefined,
     layers: painted
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
-      : { upper: bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },
+      : { upper: bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, zerosDoor ? zStyle : style, 'groundDoor') },
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
     ...(painted ? { painted: true as const, quietGround: painted.ground } : {}),
     // `?wallRuns=1`: the run governed this wall (a pre-1945 family draw given a run). Post-war vocabularies, recipes and
@@ -490,5 +505,6 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     ...(family && run ? { wallRun: true as const } : {}),
     // Lane C pass 3b: the pick is the corrected c19 set's own draw (c19GenericStyle), so its head dresses the extras.
     ...(c19Generic && measuredStyle === null && !painted ? { c19Generic: true as const } : {}),
+    ...(zerosVariant ? { zerosVariant } : {}), ...(zerosDoor ? { zerosDoor: true as const } : {}),
   };
 }
