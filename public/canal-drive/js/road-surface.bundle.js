@@ -30,6 +30,8 @@ var CanalRecallRoadSurface = (() => {
     GUARD_CROSS_ANGLE: () => GUARD_CROSS_ANGLE,
     NAME_MERGE_SIZE: () => NAME_MERGE_SIZE,
     NAME_WIDTH_SLACK: () => NAME_WIDTH_SLACK,
+    PARK_PATHS_DEFAULT: () => PARK_PATHS_DEFAULT,
+    PARK_PATHS_EXTRACT: () => PARK_PATHS_EXTRACT,
     ROAD_GRID_CELL: () => ROAD_GRID_CELL,
     RoadQueryScratch: () => RoadQueryScratch,
     WALK_BIKE_NOTICE: () => WALK_BIKE_NOTICE,
@@ -51,6 +53,8 @@ var CanalRecallRoadSurface = (() => {
     headingDifference: () => headingDifference,
     initialWalkState: () => initialWalkState,
     nearbyContacts: () => nearbyContacts,
+    parkPathWays: () => parkPathWays,
+    parkPathsEnabled: () => parkPathsEnabled,
     pickGuardContact: () => pickGuardContact,
     pickNearestRoadContactForName: () => pickNearestRoadContactForName,
     pickRoadContact: () => pickRoadContact,
@@ -326,6 +330,33 @@ var CanalRecallRoadSurface = (() => {
       else return false;
     }
     return walk;
+  }
+
+  // src/canalRecall/routing/parkPaths.ts
+  var PARK_PATHS_EXTRACT = "park-paths-v1.json";
+  var PARK_PATHS_FLAG = "parkPaths";
+  var PARK_PATHS_DEFAULT = true;
+  function parkPathsEnabled(search, fallback = PARK_PATHS_DEFAULT) {
+    const match = new RegExp(`[?&]${PARK_PATHS_FLAG}=([^&#]*)`).exec(search || "");
+    if (!match) return fallback;
+    const v = match[1].toLowerCase();
+    if (["1", "true", "on"].includes(v)) return true;
+    if (["0", "false", "off"].includes(v)) return false;
+    return fallback;
+  }
+  var PARK_PATH_HIGHWAY = "footway";
+  function parkPathWays(extract) {
+    const ways = [];
+    for (const way of extract?.ways ?? []) {
+      if (!way.path || way.path.length < 2) continue;
+      ways.push({
+        id: `${way.id}:0`,
+        nodes: way.path.map(([lat, lon]) => ({ lat, lon })),
+        tags: { name: "", highway: PARK_PATH_HIGHWAY, parkPath: "yes" },
+        highway: PARK_PATH_HIGHWAY
+      });
+    }
+    return ways;
   }
 
   // src/canalRecall/routing/roadSurface.ts

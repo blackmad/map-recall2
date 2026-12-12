@@ -3057,6 +3057,22 @@
     return b >= reach ? b : b * REACH_BUCKET_STEP;
   }
 
+  // src/canalRecall/labels/labelSteep.ts
+  var STEEP_LINE_MAX_DEG = 55;
+  function steepLineCapFromQuery(search) {
+    const raw = new URLSearchParams(search || "").get("labelSteep");
+    if (raw === null || raw.trim() === "") return STEEP_LINE_MAX_DEG;
+    if (raw === "0" || raw === "off" || raw === "false") return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 20 && n <= 89 ? n : STEEP_LINE_MAX_DEG;
+  }
+  function screenTiltDeg(angle) {
+    return Math.abs(Math.atan(Math.tan(angle))) * 180 / Math.PI;
+  }
+  function tooSteep(angle, capDeg) {
+    return capDeg !== null && Number.isFinite(angle) && screenTiltDeg(angle) > capDeg;
+  }
+
   // src/canalRecall/labels/labelFade.ts
   var LABEL_FADE_MS = 300;
   var LABEL_HOLD_MS = 250;
@@ -3158,6 +3174,15 @@
   var StreetLabelPlacement = class {
     fade = new LabelFade();
     angles = /* @__PURE__ */ new WeakMap();
+    /**
+     * Pitched views: names steeper than this on screen are not drawn (labelSteep.ts; null: any angle, the flat map
+     * views and `?labelSteep=0`). Set by the presentation each frame.
+     */
+    maxTiltDeg = null;
+    /** True when a name at this upright screen angle stands too steep to draw under `maxTiltDeg`. */
+    steep(angle) {
+      return tooSteep(angle, this.maxTiltDeg);
+    }
     /** Upright screen angle of `label`'s street, and px per world px along it. */
     place(camera, label) {
       const prev = this.angles.get(label);
@@ -8565,6 +8590,7 @@
     if (bicycle === "private" || bicycle === "customers") return "Private \u2014 no public cycling";
     return "No cycling in real life";
   }
+  var PARK_BICYCLE_DENIED = /* @__PURE__ */ new Set([...BICYCLE_DENIED, "use_sidepath"]);
 
   // src/canalRecall/osm/roadProjection.ts
   var PIXELS_PER_METER2 = 3;
@@ -10781,6 +10807,14 @@
   }
 
   // src/canalRecall/game/presentationRuntime.ts
+  var steepCapCache = null;
+  var steepCap = () => (steepCapCache ??= { cap: (() => {
+    try {
+      return steepLineCapFromQuery(globalThis.location?.search ?? "");
+    } catch {
+      return steepLineCapFromQuery("");
+    }
+  })() }).cap;
   var INK2 = "#1f1c17";
   var MUTED2 = "#5f584d";
   var BODY2 = "#2e2a23";
@@ -11593,6 +11627,7 @@
       const tilted = occlusionWanted(pitched, this.vectorMap?.map?.getPitch?.());
       const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
       const placement = this._streetLabelPlacement ||= new StreetLabelPlacement();
+      placement.maxTiltDeg = pitched ? steepCap() : null;
       const fpsCaps = this.vectorMap.fpsActive?.() ? fpsHudLabelCaps() : null;
       const near = (x, y) => !fpsCaps || Math.hypot(x - player.x, y - player.y) / PIXELS_PER_METER <= fpsCaps.lineDepthM;
       if (free) this.track.drawLabels(ctx, this.camera, (text, x, y) => !(withheld.length && spoils(text)) && near(x, y), "", player, this._freeRideLabelCandidates(), shownText, hiddenBy, placement);

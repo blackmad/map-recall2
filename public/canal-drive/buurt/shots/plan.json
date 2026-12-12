@@ -757,6 +757,17 @@
    "name": "Helmersbuurt",
    "shots": [
     {
+     "label": "Hotel Mosaic and Mentrum (former Jan Swammerdam Instituut)",
+     "lat": 52.36485265,
+     "lng": 4.87329617,
+     "view": "chase",
+     "at": [
+      4.872968,
+      52.365815,
+      168
+     ]
+    },
+    {
      "label": "LAB111 / Pathological Anatomical Laboratory",
      "lat": 52.36364506,
      "lng": 4.86736409,
@@ -768,25 +779,14 @@
      ]
     },
     {
-     "label": "Wilhelmina Gasthuis main building, east wing",
-     "lat": 52.36275624,
-     "lng": 4.87077076,
+     "label": "Snackbar Constantijn",
+     "lat": 52.36317742,
+     "lng": 4.87466564,
      "view": "chase",
      "at": [
-      4.869814,
-      52.362807,
-      95
-     ]
-    },
-    {
-     "label": "Wilhelminatoren",
-     "lat": 52.36420704,
-     "lng": 4.87205212,
-     "view": "chase",
-     "at": [
-      4.872243,
-      52.364475,
-      204
+      4.875025,
+      52.362894,
+      322
      ]
     },
     {
