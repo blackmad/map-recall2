@@ -69,7 +69,13 @@ export const MODEL_POSES: typeof SHOP_POSES = [
   { key: 'hilfiger-168349', label: 'Tommy Hilfiger, Rokin 102 (rokin-102-leesmuseum)', target: [4.891825, 52.369373], minM: 4, maxM: 16 },
   { key: 'anderekoek-176351', label: 'Andere Koek, Raadhuisstraat arcade (raadhuisstraat-galerij)', target: [4.88639, 52.373398], minM: 4, maxM: 16 },
 ];
-const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+/** Note 838bed6c: a front filling its short corner run wraps the corner (filledAsIs; extras-census --ground cornerWraps). */
+export const CORNER_POSES: typeof SHOP_POSES = [
+  { key: 'koffie-838bed6c', label: '838bed6c Koffie Salon, Eerste Helmersstraat (pand 0363100012162951)', target: [4.874649, 52.363255], minM: 5, maxM: 18 },
+  { key: 'corner-12170058', label: 'Jordaan corner shop (pand 0363100012170058)', target: [4.881209, 52.368647], minM: 5, maxM: 18 },
+  { key: 'corner-12169961', label: 'Jordaan corner shop (pand 0363100012169961)', target: [4.880974, 52.372281], minM: 5, maxM: 18 },
+];
+const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);

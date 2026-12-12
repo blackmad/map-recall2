@@ -362,7 +362,8 @@ export const blockAccentProbe: { sink?: (id: string, runM: number, street: boole
  *  still draws inside the store's run: ground/door cells (m of wall), its trim and decal triangles, its extras triangles. */
 /** A model front's board stands this far out from the BAG wall line (m), in front of the model's own face. */
 export const MODEL_FRONT_OUT_M = 0.25;
-export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void } = {};
+export const MODEL_FRONT_MAX_M = 6;
+export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void; wrap?: (id: string, filledAsIs: boolean, chamferM: number) => void } = {};
 export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs: ReadonlyArray<{ lenM: number; street: boolean; /** The run's longest wall: its middle [lng, lat] and outward bearing (deg). */ mid: [number, number]; bearing: number; /** The run's walls in local metres (diagnostics). */ segs?: ReadonlyArray<readonly [number, number, number, number]> }>, anchors: number, /** The anchors in the same local metres. */ points?: ReadonlyArray<readonly [number, number]>) => void } = {};
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
@@ -612,14 +613,15 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   }
   // Lane r25-h (spanDoors.ts, `?spanEven=0` off): a span member's fascia and pui top from the span's one ground storey.
   if (front.span && front.spanGround) groundM = front.spanGround;
-  const half = Math.min((L - 0.6) / 2, RETAIL_FRONT.maxSpanM / 2);
+  // A model front's board (modelFronts.ts) stays at MODEL_FRONT_MAX_M round the shop's point: the model's run is no store's.
+  const half = Math.min((L - 0.6) / 2, (front.signOnly ? MODEL_FRONT_MAX_M : RETAIL_FRONT.maxSpanM) / 2);
   let s0 = Math.max(0.3, Math.min(L - 0.3 - 2 * half, along - half)), s1 = s0 + 2 * half;
   // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off; feedback cause 1): the store owns its stretch of
   // the ground storey: its unit's frontage (template-units.ts) when the pand holds several, else the pand's whole street
   // run when that is a shop's (up to HOST_LONG_RUN_M; a longer run is a block's frontage, note 228f57ec).
-  let filledRun = false;
+  let filledRun = false, filledAsIs = false;
   const s00 = s0, s10 = s1;
-  if (wrapOk && (frontGroundOn() || frontGroundProbe.sink) && !front.span && !front.redLight && !front.groundFloor) {
+  if (wrapOk && !front.signOnly && (frontGroundOn() || frontGroundProbe.sink) && !front.span && !front.redLight && !front.groundFloor) {
     const own = front.units?.length ? front.units.find(u => u.template === front.template && (u.word ?? '') === (front.word ?? '')) ?? front.units.find(u => u.template === front.template) : undefined;
     if (own) {
       const on = (lng: number, lat: number) => ((lng - origin.lng) * kx - e.x0) * e.ux + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.uy;
@@ -629,7 +631,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     } else if (!front.units?.length && L <= HOST_LONG_RUN_M && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
     // Note 838bed6c (Koffie Salon, Eerste Helmersstraat, pand 0363100012162951): a 5.3 m run the default front already
     // fills is the store's whole run too, so it wraps its corner.
-    else if (!front.units?.length && L <= HOST_LONG_RUN_M && s1 - s0 >= L - 0.6 - 1e-6) filledRun = true;
+    else if (!front.units?.length && L <= HOST_LONG_RUN_M && s1 - s0 >= L - 0.6 - 1e-6) filledRun = filledAsIs = true;
   }
   // The census (scripts/feedback/extras-census.ts) measures against the store's run with the rule off too.
   const storeSpans = frontGroundProbe.sink ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
@@ -669,7 +671,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off; David's corner bookshop 12-11): a front stopping
   // within CORNER_SNAP_M of a street corner slides to it, so it turns the corner rather than leaving a house pier there.
   let wrapAlong = along;
-  if (wrapOk && frontGroundOn() && shopCornerWrapOn() && !front.span && !front.redLight && !filledRun && s1 - s0 < L - 2 * WRAP_REACH_M) {
+  if (wrapOk && !front.signOnly && frontGroundOn() && shopCornerWrapOn() && !front.span && !front.redLight && !filledRun && s1 - s0 < L - 2 * WRAP_REACH_M) {
     const d0 = s0 - 0.3, d1 = L - 0.3 - s1;
     const tryEnd = (shift: number, at: number) => cornerWrap(run, s0 + shift, s1 + shift, at, candidates, ring) ? (s0 += shift, s1 += shift, wrapAlong = at, true) : false;
     if (d0 > WRAP_REACH_M - 0.3 && d0 <= CORNER_SNAP_M && d0 <= d1) tryEnd(-d0, Math.min(along, WRAP_POINT_M));
@@ -742,7 +744,10 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     const at: [number, number] = [origin.lng + w.at[0] / kx, origin.lat + w.at[1] / M_PER_DEG_LAT];
     const r2 = retailFrontOn({ ...front, at }, b, [w.e], ring, base, groundM, origin, streetM, roomTier, false);
     if (!r2.tris.length) return r;
-    return { tris: [...r.tris, ...r2.tris], ...(r.cut ? { cut: r.cut } : {}), cuts: [...(r.cuts ?? []), ...(r2.cut ? [r2.cut] : []), ...(r2.cuts ?? [])], ...(r.spans || r2.spans ? { spans: [...(r.spans ?? []), ...(r2.spans ?? [])] } : {}), ...(r.storeSpans ? { storeSpans: [...r.storeSpans, ...(r2.storeSpans ?? r2.spans ?? [])] } : {}) };
+    if (roomTier !== 'rooms' && !front.signOnly) frontGroundProbe.wrap?.(b.id, filledAsIs, w.chamfer.reduce((a, c) => a + c.len, 0));
+    // Note 838bed6c (frontGround): the chamfer between the two runs is the store's too, its house cells dark backing.
+    const chamfer = frontGroundOn() && w.chamfer.length ? w.chamfer.map(c => ({ e: c, a0: 0, a1: c.len, top: base + groundM })) : [];
+    return { tris: [...r.tris, ...r2.tris], ...(r.cut ? { cut: r.cut } : {}), cuts: [...(r.cuts ?? []), ...(r2.cut ? [r2.cut] : []), ...(r2.cuts ?? [])], ...(r.spans || r2.spans || chamfer.length ? { spans: [...(r.spans ?? []), ...(r2.spans ?? []), ...chamfer] } : {}), ...(r.storeSpans ? { storeSpans: [...r.storeSpans, ...(r2.storeSpans ?? r2.spans ?? []), ...chamfer] } : {}) };
   };
   if (!opening || !part) return wrapped({ tris, ...roomed });
   const pl = part.e.len;
