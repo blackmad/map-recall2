@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, trialOn } from './groundFixes.js';
+import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, groundTrialFlags, trialOn } from './groundFixes.js';
 import { GroundStore, toLocal } from './groundStore.js';
 import { buildCell, type PackedMesh } from './groundCell.js';
 import { RoadIndex } from './roadSurfaces.js';
@@ -20,12 +20,18 @@ import type { Vec2 } from './surface.js';
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
-test('laneStrips, stopIslands and streetDips are opt-in trials (off: the build as before)', () => {
-  for (const t of ['laneStrips', 'stopIslands', 'streetDips'] as const) {
+test('laneStrips and stopIslands are on by default (=0 turns each off, integrator round 47); streetDips stays opt-in', () => {
+  for (const t of ['laneStrips', 'stopIslands'] as const) {
     assert.ok((GROUND_TRIALS as readonly string[]).includes(t));
-    assert.equal(TRIAL_DEFAULTS_ON.has(t), false);
-    assert.equal(trialOn(undefined, t), false);
+    assert.equal(TRIAL_DEFAULTS_ON.has(t), true);
+    assert.equal(trialOn(undefined, t), true);
+    assert.equal(trialOn({}, t), true);
+    assert.deepEqual(groundTrialFlags(`?${t}=0`), { [t]: false });
+    assert.equal(trialOn(groundTrialFlags(`?${t}=0`), t), false);
   }
+  assert.equal(TRIAL_DEFAULTS_ON.has('streetDips'), false);
+  assert.equal(trialOn(undefined, 'streetDips'), false);
+  assert.equal(trialOn(groundTrialFlags('?streetDips=1'), 'streetDips'), true);
 });
 
 /** A cell's input, its ways and road index as buildCell prepares them. */
@@ -64,7 +70,9 @@ test('696a0b23 Eerste Constantijn Huygensstraat: one red strip runs on across th
   const near = strips.map(s => s.pts.filter(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 14)).sort((a, b) => b.length - a.length)[0];
   assert.ok(near && near.length >= 20, `a strip through the mouth (${near?.length ?? 0} stations near)`);
   for (let i = 1; i < near.length; i++) assert.ok(Math.hypot(near[i][0] - near[i - 1][0], near[i][1] - near[i - 1][1]) < 1.6, 'continuous');
-  const on = buildCell({ ...input, trials: { laneStrips: true } }).layers.cycle, off = buildCell(input).layers.cycle;
+  // On by default: the default build is the strips' build; `?laneStrips=0` is the build before.
+  const on = buildCell(input).layers.cycle, off = buildCell({ ...input, trials: { laneStrips: false } }).layers.cycle;
+  assert.deepEqual([...(buildCell({ ...input, trials: { laneStrips: true } }).layers.cycle?.positions ?? [])], [...(on?.positions ?? [])], 'the default is laneStrips on');
   // Every 10 cm along the centre and 0.5 m either side of it.
   const probes: Vec2[] = [];
   for (let i = 1; i < near.length; i++) {
@@ -78,7 +86,7 @@ test('696a0b23 Eerste Constantijn Huygensstraat: one red strip runs on across th
 
 test('1c053e46 Jacob van Lennepstraat by the Odebrug: no sliver of red along the kerb, strips or not', async () => {
   const { input, p } = await cellAt(4.87199, 52.36605);
-  for (const trials of [{}, { laneStrips: true }]) {
+  for (const trials of [{ laneStrips: false }, { laneStrips: true }]) {
     const cyc = buildCell({ ...input, trials }).layers.cycle;
     let hits = 0;
     for (let dx = -8; dx <= 8; dx += 1) for (let dy = -8; dy <= 8; dy += 1) if (covered(cyc, p[0] + dx, p[1] + dy)) hits++;
@@ -91,7 +99,7 @@ test('cb5129dd / 31e521ff Kinkerstraat at Ten Katestraat: the crossing refuges b
   const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
   const isl = findStopIslands(index, trams).filter(k => index.ringsOf(k)[0].some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 30));
   assert.ok(isl.length >= 2, `two refuges at the crossing (${isl.length})`);
-  const on = buildCell({ ...input, trials: { stopIslands: true } }), off = buildCell(input);
+  const on = buildCell(input), off = buildCell({ ...input, trials: { stopIslands: false } });
   assert.ok((on.stats.roads?.stopIslands?.islands ?? 0) >= 2);
   assert.equal(off.stats.roads?.stopIslands, undefined);
 });
