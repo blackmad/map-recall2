@@ -10654,15 +10654,15 @@
   }
  },
  "herengracht-464-474": {
-  "sourceHash": "8f44bd8a81b66a22",
+  "sourceHash": "01d00a6281ddd8ac",
   "buildVersion": 2,
-  "bytes": 56308,
-  "triangles": 2992,
+  "bytes": 54444,
+  "triangles": 2897,
   "lod2": {
-   "sourceHash": "8f44bd8a81b66a22",
+   "sourceHash": "01d00a6281ddd8ac",
    "buildVersion": 6,
-   "bytes": 13344,
-   "triangles": 395,
+   "bytes": 13372,
+   "triangles": 397,
    "cap": 400
   }
  },
@@ -10733,15 +10733,15 @@
   }
  },
  "herengracht-458-460": {
-  "sourceHash": "92c9632350ea639f",
+  "sourceHash": "934be4e05c0efcab",
   "buildVersion": 2,
-  "bytes": 28172,
-  "triangles": 1020,
+  "bytes": 34256,
+  "triangles": 1406,
   "lod2": {
-   "sourceHash": "92c9632350ea639f",
+   "sourceHash": "934be4e05c0efcab",
    "buildVersion": 6,
-   "bytes": 11964,
-   "triangles": 332,
+   "bytes": 12072,
+   "triangles": 347,
    "cap": 400
   }
  },
@@ -10852,14 +10852,14 @@
   }
  },
  "herengracht-169-177": {
-  "sourceHash": "6d93c15c48b65ac9",
+  "sourceHash": "1384c81aa0a78e27",
   "buildVersion": 2,
-  "bytes": 49804,
-  "triangles": 2170,
+  "bytes": 53060,
+  "triangles": 2359,
   "lod2": {
-   "sourceHash": "6d93c15c48b65ac9",
+   "sourceHash": "1384c81aa0a78e27",
    "buildVersion": 6,
-   "bytes": 13952,
+   "bytes": 13860,
    "triangles": 400,
    "cap": 400
   }
@@ -10878,11 +10878,15 @@
   }
  },
  "herengracht-141-147": {
+  "sourceHash": "8a394f13bf0ecf78",
+  "buildVersion": 2,
+  "bytes": 27512,
+  "triangles": 1058,
   "lod2": {
-   "sourceHash": "4db2cf062fb9950e",
+   "sourceHash": "8a394f13bf0ecf78",
    "buildVersion": 6,
-   "bytes": 11836,
-   "triangles": 344,
+   "bytes": 12428,
+   "triangles": 379,
    "cap": 400
   }
  },
