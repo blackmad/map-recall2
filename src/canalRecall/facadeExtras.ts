@@ -434,21 +434,23 @@ export const extraUsage: { record: null | ((c: ExtraContext, used: readonly stri
 /** Only observed defining assemblies can exceed the ordinary building allowance. */
 export const DEFINING_BUILDING_CEILING = 540;
 /** `trim`: triangles the window trim drew (WINDOW_TRIM_COMPONENTS), the allowance a replay gives the flagged trim. */
-type DressingState = { used: string[]; groups: Set<string>; spent: number; trim?: number; rooms?: Record<string, number> };
+type DressingState = { used: string[]; groups: Set<string>; spent: number; trim?: number; rooms?: Record<string, number>; cuts?: Set<string> };
 const definingWall = (c: ExtraContext) => isStreetWall(c) && !!(c.recipe?.shopCanopy && c.canopyOwner !== false && c.groundLevel || c.recipe?.facadeAssembly && c.assemblyOwner !== false || (c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront);
 
 /**
  * Lane C (2026-12-12): what belongs to a window, and so may follow the window flags (`?c19Windows`, `?modernWindows`):
  * its sill, its head (lintel, hood, keystone) and its frame. Every other wall extra (an erker, a balcony, a door canopy,
- * a flower box, a grille, a band, a plinth) is decided and drawn exactly as with the flags at 0: the window design
- * changes window trim and nothing else (Nassaukade 506 row, 2026-12-12: a narrower window let a bay window fit).
+ * a flower box, a grille, a band, a plinth) exists exactly where it did with the flags at 0 (Nassaukade 506 row, 2026-12-12:
+ * a narrower window let a bay window fit); where it goes is its own placement against the windows drawn, so a part placed
+ * from the wall alone (floor lines, corners, eaves, plinth, door axis) stays put and a string course follows the sill
+ * (canal-front-row, 2026-12-12). A part that then cuts the drawn glass is dropped (cutsGlass).
  */
 export const WINDOW_TRIM_COMPONENTS: ReadonlySet<string> = new Set(['window-sills', 'white-lintels', 'stucco-hoods', 'white-window-frames', 'eared-surrounds']);
 /**
  * The parts that hang on a window (lane C, 2026-12-12): with the window flags on, the zeros wall decides which exist and on
  * which windows; each then takes the width, sill and head of the window drawn (windowPartPlan), or is dropped when at that
  * width it would run into its neighbour or off the wall. It keeps the zeros part's bars (a wider pitch) and the room the zeros
- * run gave it, so it draws as many triangles. Every other part keeps its zeros position exactly.
+ * run gave it, so it draws as many triangles.
  */
 export const WINDOW_PARTS: ReadonlySet<string> = new Set(['juliet-balcony', 'flower-boxes', 'ground-flower-boxes', 'window-grilles', 'iron-balconies']);
 /** Clear wall between two window parts, and at the wall's ends (m). */
@@ -505,6 +507,36 @@ export function windowPartPlan(id: string, c: ExtraContext, r: number): { parts:
  *  on is drawn. */
 export const windowPartDrops: { record: null | ((c: ExtraContext, id: string) => void) } = { record: null };
 
+/**
+ * Parts meant to stand in front of a window's glass (lane C, 2026-12-12): the glass check (cutsGlass) leaves them alone.
+ * The window-hung parts, window trim, bars and shutters that close over a window, an erker or oriel that is the window's
+ * own projection, balcony glazing, scaffolding and ivy, and a house row's own glazing and sashes.
+ */
+export const FRONT_OF_WINDOW: ReadonlySet<string> = new Set([...WINDOW_PARTS, ...WINDOW_TRIM_COMPONENTS, 'school-window-bars', 'warehouse-shutters',
+  'bay-window', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony',
+  'postwar-dark-erkers', 'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing']);
+/** How far a part may run onto a window's glass, across and up (m), before it counts as cutting it. */
+export const GLASS_CUT_TOL_M = 0.03;
+/** The glass of every window drawn on this wall (`c.openings`), ground row included, in wall coordinates. */
+export function glassRects(c: ExtraContext): Span[] {
+  const out: Span[] = [];
+  for (let k = -1; k < c.layout.storeys; k++) out.push(...windowSpans(c, k));
+  return out;
+}
+/** Whether any of `tris` runs onto a window's glass by more than GLASS_CUT_TOL_M both across and up (triangle bounds). */
+export function cutsGlass(c: ExtraContext, tris: readonly FlatTri[], rects: readonly Span[] = glassRects(c)): boolean {
+  if (!rects.length) return false;
+  const f = c.f;
+  for (const t of tris) {
+    let a0 = Infinity, a1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const p of t.p) { const a = (p[0] - f.x0) * f.ux + (p[1] - f.y0) * f.uy; a0 = Math.min(a0, a); a1 = Math.max(a1, a); z0 = Math.min(z0, p[2]); z1 = Math.max(z1, p[2]); }
+    for (const w of rects) if (Math.min(a1, w.x + w.hw) - Math.max(a0, w.x - w.hw) > GLASS_CUT_TOL_M && Math.min(z1, w.z1) - Math.max(z0, w.z0) > GLASS_CUT_TOL_M) return true;
+  }
+  return false;
+}
+/** Set while zerosPlan runs: each wall records the parts that cut its (zeros) glass, so a replay keeps only those. */
+let glassProbe = false;
+
 /** A wall drawn under the window flags: its openings carry the zeros ones (facadeOpenings Openings.zeros) or a c19 head. */
 const flaggedWall = (c: ExtraContext) => !!(c.openings?.zeros || c.openings?.c19Head);
 /** The same wall as the flags at 0 see it. */
@@ -514,24 +546,26 @@ export function zerosContext(c: ExtraContext): ExtraContext {
   return { ...c, openings: zeros ?? own };
 }
 /** What every wall would use with the flags at 0, from a scratch sink in the same budget state; nothing is drawn or recorded. */
-function zerosPlan(contexts: readonly ExtraContext[], sink: ExtraSink, single: boolean): Array<{ used: ReadonlySet<string>; trimTris: number; rooms: Readonly<Record<string, number>> }> {
+type ZerosWall = { used: ReadonlySet<string>; trimTris: number; rooms: Readonly<Record<string, number>>; cuts: ReadonlySet<string> };
+function zerosPlan(contexts: readonly ExtraContext[], sink: ExtraSink, single: boolean): ZerosWall[] {
   const scratch = new ExtraSink(sink.budget);
   (scratch.tris as FlatTri[]).length = sink.tris.length; scratch.boxes = sink.boxes;
   if (streetDressed.has(sink)) streetDressed.add(scratch);
-  const record = extraUsage.record, probe = projectionProbe.sink;
-  extraUsage.record = null; projectionProbe.sink = undefined;
+  const record = extraUsage.record, built = extraUsage.built, probe = projectionProbe.sink, drops = windowPartDrops.record;
+  extraUsage.record = null; extraUsage.built = null; projectionProbe.sink = undefined; windowPartDrops.record = null; glassProbe = true;
   try {
     const zc = contexts.map(zerosContext);
-    return (single ? [dressSingle(zc[0], scratch, null)] : dressBuilding(zc, scratch, null)).map(st => ({ used: new Set(st.used), trimTris: st.trim ?? 0, rooms: st.rooms ?? {} }));
-  } finally { extraUsage.record = record; projectionProbe.sink = probe; }
+    return (single ? [dressSingle(zc[0], scratch, null)] : dressBuilding(zc, scratch, null))
+      .map(st => ({ used: new Set(st.used), trimTris: st.trim ?? 0, rooms: st.rooms ?? {}, cuts: st.cuts ?? new Set<string>() }));
+  } finally { extraUsage.record = record; extraUsage.built = built; projectionProbe.sink = probe; windowPartDrops.record = drops; glassProbe = false; }
 }
-type Replay = { used: ReadonlySet<string>; trimTris: number; rooms: Readonly<Record<string, number>>; zc: ExtraContext } | null;
+type Replay = ZerosWall | null;
 
 /** Give every supported face its defining assembly before spending on optional trim. */
 export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): void {
   if (!contexts.some(flaggedWall)) { dressBuilding(contexts, sink, null); return; }
   const plan = zerosPlan(contexts, sink, false);
-  dressBuilding(contexts, sink, contexts.map((c, i) => ({ ...plan[i], zc: zerosContext(c) })));
+  dressBuilding(contexts, sink, plan);
 }
 function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, replay: Replay[] | null): DressingState[] {
   const original = sink.budget, baseline = Math.min(original, EXTRA_BUDGET.building);
@@ -565,7 +599,7 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
 
 /** Every wall extra this wall gets, in registry order, within the existing standalone budget. */
 export function wallExtras(c: ExtraContext, sink: ExtraSink): string[] {
-  const replay: Replay = flaggedWall(c) ? { ...zerosPlan([c], sink, true)[0], zc: zerosContext(c) } : null;
+  const replay: Replay = flaggedWall(c) ? zerosPlan([c], sink, true)[0] : null;
   return dressSingle(c, sink, replay).used;
 }
 function dressSingle(c: ExtraContext, sink: ExtraSink, replay: Replay): DressingState {
@@ -599,8 +633,9 @@ export const DESIGN_MEMBER_COMPONENTS: ReadonlySet<string> = new Set(['kroonlijs
 
 /**
  * `replay` (the window flags on): the parts the flags at 0 drew on this wall (zerosPlan) and the wall as they see it.
- * Every part but window trim draws iff it drew there, from that wall, with the room it had there (a part the zeros
- * budget cut short, or that sized itself to the room, comes out alike);
+ * Every part but window trim draws iff it drew there, with the room it had there (a part the zeros budget cut short, or
+ * that sized itself to the room, comes out alike), placed on the drawn openings and dropped if it then cuts their glass
+ * where it did not with the flags at 0;
  * window trim rolls as ever on the wall's own openings, within the triangles the zeros trim drew on the wall, so the
  * flags neither crowd a part out nor add triangles.
  */
@@ -613,18 +648,30 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
-  const zc = replay?.zc ?? c, kept = (id: string) => !replay || replay.used.has(id);
-  // One part drawn outside the loop: in a replay with the room it had with the flags at 0; that room recorded.
+  const kept = (id: string) => !replay || replay.used.has(id);
+  // One part drawn outside the loop: in a replay with the room it had with the flags at 0, placed on the drawn openings
+  // and dropped if it then cuts their glass (glassKept); that room recorded.
   const part = (id: string, draw: () => void): boolean => {
-    const before = sink.tris.length, room = sink.room();
+    const before = sink.tris.length, boxesBefore = sink.boxes, contactBefore = sink.contactMark(), room = sink.room();
     if (replay) sink.budget = before + (replay.rooms[id] ?? 0);
     draw();
     if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
+    if (sink.tris.length > before && !glassKept(id, before)) { sink.rollback(before, boxesBefore, contactBefore); return false; }
     if (sink.tris.length > before) (state.rooms ??= {})[id] = room;
     return sink.tris.length > before;
   };
+  /** Lane C: a zeros run notes the parts that cut its glass; a replay drops a part that cuts the drawn glass where its zeros
+   *  self did not (a band left at the zeros sill line, a pilaster in a pier the wider window closed), counted as `id:glass`. */
+  const glassKept = (id: string, before: number): boolean => {
+    if (FRONT_OF_WINDOW.has(id) || !(glassProbe || replay)) return true;
+    const cut = cutsGlass(c, sink.tris.slice(before));
+    if (glassProbe) { if (cut) (state.cuts ??= new Set()).add(id); return true; }
+    if (!cut || replay!.cuts.has(id)) return true;
+    windowPartDrops.record?.(c, `${id}:glass`);
+    return false;
+  };
   if(phase!=='optional'&&phase!=='stated'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))&&kept('continuous-shop-canopy')){
-    if(part('continuous-shop-canopy',()=>continuousShopCanopy(zc,sink))){used.push('continuous-shop-canopy');groups.add('door-frame');}
+    if(part('continuous-shop-canopy',()=>continuousShopCanopy(c,sink))){used.push('continuous-shop-canopy');groups.add('door-frame');}
   }
   if(c.groundFrontageActive){
     // The wall layer owns the cut portal, panes and frames; stock door dressing would float over it.
@@ -633,12 +680,12 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const raisedEntry = street && !!(c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront;
   if (raisedEntry && phase !== 'optional' && phase !== 'stated' && kept(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`)) {
     const entrance = `${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`;
-    if (part(entrance, () => { if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(zc,sink);
-      else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(zc, sink);
-      else raisedPilasterEntrance(zc, sink); })) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
+    if (part(entrance, () => { if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(c,sink);
+      else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(c, sink);
+      else raisedPilasterEntrance(c, sink); })) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
   }
   if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && kept('pale-masonry-accents') && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
-    if (part('pale-masonry-accents', () => paleMasonryAccents(zc, sink))) used.push('pale-masonry-accents');
+    if (part('pale-masonry-accents', () => paleMasonryAccents(c, sink))) used.push('pale-masonry-accents');
   }
   // Local assemblies spend their limited relief budget on their defining trim first.
   const assembly = c.recipe?.facadeAssembly === 'stacked-open-balcony';
@@ -666,7 +713,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     // A register-stated component (hoist beam, stoop, cornice...) on a canal or 19th-century house is drawn even where the dice table lists another period.
     const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19') ? period : null;
     const asStyle = as ?? stated;
-    // Lane C: with the window flags on, a part that is not window trim draws iff the flags at 0 drew it here (replay).
+    // Lane C: with the window flags on, a part that is not window trim draws iff the flags at 0 drew it here (replay); where
+    // it goes is its own placement against the drawn openings (canal-front-row: a string course left at the zeros sill ran
+    // across the taller window's glass).
     const forced = !!replay && !WINDOW_TRIM_COMPONENTS.has(comp.id);
     if (!asStyle || (comp.street && !street) || (!forced && comp.group && groups.has(comp.group))) continue;
     if (forced && (!replay!.used.has(comp.id) || used.includes(comp.id))) continue;
@@ -697,7 +746,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
     else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
     const room = sink.room();
-    comp.build(onWindow ? { ...c, windowFit: true } : forced ? zc : c, sink, r);
+    comp.build(onWindow ? { ...c, windowFit: true } : c, sink, r);
     if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
     if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;
@@ -708,6 +757,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
       sink.rollback(before, boxesBefore, contactBefore);
       continue;
     }
+    if (sink.tris.length > before && !glassKept(comp.id, before)) { sink.rollback(before, boxesBefore, contactBefore); continue; }
     if (WINDOW_TRIM_COMPONENTS.has(comp.id)) state.trim = (state.trim ?? 0) + sink.tris.length - before;
     else if (sink.tris.length > before) (state.rooms ??= {})[comp.id] = room;
     if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); extraUsage.built?.(comp.id, comp.group, sink.tris.slice(before)); }
