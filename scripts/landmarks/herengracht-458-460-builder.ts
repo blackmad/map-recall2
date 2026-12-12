@@ -3,6 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
+import {stoop} from './canal-front-kit';
 import source from './herengracht-458-460-footprints.json';
 
 /**
@@ -97,6 +98,7 @@ export function buildHerengracht458460(_w: number, _d: number, b: BuildingTools)
       wins: [
         ...cells(out0, 1.2, [[0.3, 1.5]], {...white(2, 1), back: C.dark}),
         ...cells(out0, 1.35, [[2.2, 5.2]], white(2, 3)),
+        {s: 7.35, w: 1.0, y: [0.05, 1.8], o: DOOR()},
         {s: 7.35, w: 1.6, y: [2.1, 4.8], o: {...DOOR(undefined, C.door), back: C.door}},
         {s: 7.35, w: 1.6, y: [5.05, 5.75], o: SASH(C.frame, 2, 1)},
         ...cells(out0, 1.35, [[7.5, 10.2]], white(2, 3)),
@@ -114,8 +116,9 @@ export function buildHerengracht458460(_w: number, _d: number, b: BuildingTools)
       for (const s of [6.25, 8.45]) slab(t, F.f, s, 7.05, 0.5, 4.4, 0.1, C.stone, 0);
       poly(t, F.f, 7.35, 10.35, arcBand(2.7, 0.55, 0.3), 0.1, C.stone, 0);
       slab(t, F.f, 7.35, 11.45, 3.0, 0.3, 0.22, C.stone, 0);
-      // stoop
-      slab(t, F.f, 7.35, 0, 3.4, 2.05, 1.6, C.hard, 0);
+      // the double stoop: the landing before the door on its hardstone cheeks, the cellar door under it, a flight down each side
+      // along the front, the scrolled iron railing (b_20241203_0939_Track01_Sphere_00904, December 2024)
+      stoop(t, F.f, {t0: 5.65, t1: 9.05, top: 2.05, depth: 1.6, flights: [{t: 5.65, dir: -1, n: 7}, {t: 9.05, dir: 1, n: 7}], stone: C.hard, rail: C.slate});
       // entablature: frieze and cornice; the attic's panels; chimneys
       longBand(t, F, 0, K0.L, 14.2, 14.85, 0.08, C.stone);
       longBand(t, F, 0, K0.L, 14.85, 15.4, 0.5, C.stone);
@@ -139,6 +142,7 @@ export function buildHerengracht458460(_w: number, _d: number, b: BuildingTools)
         ...cells([1.85, 3.95], 1.25, [[12.4, 14.1]], white(2, 2)),
       ]},
       {s: [5.0, 9.81], bands: sandAll, wins: [
+        {s: 7.4, w: 1.0, y: [0.05, 2.0], o: DOOR()},
         {s: 7.4, w: 1.5, y: [2.45, 6.0], o: DOOR(2.85)},
         {s: 7.4, w: 1.6, y: [8.1, 11.7], o: white(2, 3)},
         {s: 7.4, w: 1.3, y: [12.4, 14.1], o: white(2, 2)},
@@ -160,8 +164,9 @@ export function buildHerengracht458460(_w: number, _d: number, b: BuildingTools)
       poly(t, F.f, 7.4, 6.4, arcBand(2.4, 0.45, 0.25), 0.3, C.sand, 0);
       for (const s of [6.4, 8.4]) slab(t, F.f, s, 8.0, 0.35, 3.8, 0.1, C.sand, 0);
       slab(t, F.f, 7.4, 11.8, 2.4, 0.25, 0.2, C.sand, 0);
-      // stoop
-      slab(t, F.f, 7.4, 0, 3.4, 2.4, 1.7, C.hard, 0);
+      // the double stoop with the cellar door under its landing, a flight down each side, iron rails on stone posts
+      // (b_20241203_0939_Track01_Sphere_00901, December 2024)
+      stoop(t, F.f, {t0: 5.7, t1: 9.1, top: 2.4, depth: 1.7, flights: [{t: 5.7, dir: -1, n: 8}, {t: 9.1, dir: 1, n: 8}], stone: C.hard, rail: C.slate});
       // cornice
       longBand(t, F, 0, L1, 14.45, 14.9, 0.1, C.sand);
       longBand(t, F, 0, L1, 14.9, 15.35, 0.5, C.sand);

@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, flushFront, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './keizersgracht-557-565-footprints.json';
 
 /**
@@ -114,8 +115,11 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
     segs: [
       { // #557: two bays; door with a traceried fanlight and a tall window over the stoop; three storeys of sashes
         s: [0, 3.75],
-        bands: [[99, C.brick]],
+        // the hardstone plinth with a souterrain window, the cellar door under the stoop (recording_2025-06-16_06-42-40_00387)
+        bands: [[0.95, C.plinth], [99, C.brick]],
         wins: [
+          {s: 0.85, w: 0.6, y: [0.05, 0.9], o: DOOR()},
+          {s: 2.6, w: 1.2, y: [0.15, 0.85], o: SASH(3, 1)},
           {s: 0.85, w: 0.8, y: [1.0, 3.5], o: DOOR()},
           {s: 0.85, w: 0.8, y: [3.65, 5.9], o: SASH(2, 2)},
           {s: 2.6, w: 1.35, y: [2.3, 5.9], o: SASH(3, 6)},
@@ -135,8 +139,10 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
       },
       { // #561: three bays (the middle narrower) on five storeys; tall transomed ground windows, the door up the stoop
         s: [8.42, S_563],
-        bands: [[99, C.umber]],
+        // the hardstone plinth under both houses, the two cellar doors under the shared landing (06-42-40_00385)
+        bands: [[1.6, C.plinth], [99, C.umber]],
         wins: [
+          {s: 12.4, w: 0.75, y: [0.05, 1.45], o: DOOR()},
           {s: 9.45, w: 1.0, y: [0.4, 1.4], o: SASH(2, 1)},
           {s: 9.45, w: 1.1, y: [2.4, 7.2], o: {...SASH(2, 5), bars: [2.8]}},
           {s: 11.1, w: 0.8, y: [2.4, 7.2], o: {...SASH(2, 5), bars: [2.8]}},
@@ -147,8 +153,10 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
       },
       { // #563: a pui of three bays under the console frieze; narrow, wide, narrow on two storeys; the gable-foot window
         s: [S_563, 18.67],
-        bands: [[99, C.umber]],
+        bands: [[1.6, C.plinth], [99, C.umber]],
         wins: [
+          {s: 14.12, w: 0.75, y: [0.05, 1.45], o: DOOR()},
+          {s: 17.24, w: 1.1, y: [0.3, 1.4], o: SASH(3, 2)},
           {s: 14.12, w: 0.9, y: [1.7, 7.0], o: DOOR([2.95, 3.65])},
           ...cells([15.71, 17.24], 1.15, [[2.4, 7.0]], {...SASH(2, 4), bars: [3.1]}),
           ...cells([14.12, 17.24], 0.75, [[8.3, 10.3], [11.5, 13.0]], SASH(2, 3)),
@@ -169,7 +177,7 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
         bands: [[99, C.red]],
         wins: [
           {s: 23.55, w: 1.1, y: [1.6, 5.8], o: DOOR([3.0])},
-          {s: 23.55, w: 0.7, y: [0.1, 1.3], o: DOOR()},
+          {s: 23.55, w: 1.0, y: [0.1, 1.3], o: DOOR()},
           ...cells([26.35, 29.15, 31.85], 1.35, [[0.35, 1.55]], SASH(4, 2)),
           ...cells([26.35, 29.15, 31.85], 1.4, [[2.4, 5.6]], SASH(3, 4)),
           ...cells([23.55, 26.35, 29.15, 31.85], 1.4, [[7.0, 10.0]], SASH(3, 4)),
@@ -178,8 +186,8 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
       },
     ],
     extra: (tools, F) => {
-      // #557: the stoop platform and the deep white cornice
-      slab(tools, F.f, 1.7, 0, 3.3, 1.0, 1.2, C.plinth, 0);
+      // #557: the low stoop with its flight down east, rails (00387); the deep white cornice
+      stoop(tools, F.f, {t0: 0.1, t1: 1.6, top: 1.0, depth: 1.1, flights: [{t: 1.6, dir: 1, n: 3}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 0, 3.75, 13.3, 14.5, 0.4, C.stone);
       // #559: the white door surround, the neck gable with white claws, its light and segmental crown
       for (const t of [6.98, 8.2]) slab(tools, F.f, t, 0.3, 0.16, 4.3, 0.12, C.stone, 0);
@@ -187,8 +195,8 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
       neckGable(tools, F.f, {x0: 3.85, x1: 8.32, axis: 5.98, neckHalf: 1.27, shoulderY: 12.9, clawTopY: 14.2, corniceY: 14.9, corniceH: 0.2,
         corniceHalf: 1.45, apexY: 16.0, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
       gableLight(tools, F, 5.98, 0.85, 13.2, 14.2);
-      // #561 and #563: the shared double stoop
-      slab(tools, F.f, 13.25, 0, 2.9, 1.6, 1.5, C.plinth, 0);
+      // #561 and #563: the shared landing before both doors, a flight down each way along the front, rails (00385)
+      stoop(tools, F.f, {t0: 11.85, t1: 14.75, top: 1.6, depth: 1.4, flights: [{t: 11.85, dir: -1, n: 5}, {t: 14.75, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof});
       // #561: neck gable with white claws, its light
       neckGable(tools, F.f, {x0: 8.5, x1: 13.4, axis: 11.05, neckHalf: 0.95, shoulderY: 16.3, clawTopY: 17.5, corniceY: 18.45, corniceH: 0.2,
         corniceHalf: 1.1, apexY: 19.2, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.umber, trim: C.stone});
@@ -206,7 +214,7 @@ export function buildKeizersgracht557565(_w: number, _d: number, b: BuildingTool
       for (const [y0, y1] of [[4.2, 6.0], [7.25, 9.4], [10.25, 12.1]]) for (const t of [19.55, 21.45]) slab(tools, F.f, t, y0, 0.62, y1 - y0, 0.05, C.shutter, 0);
       // #565-567: one white cornice, the stoop, the door's white surround, the facade lantern, the dormers
       longBand(tools, F, 18.67, 33.53, 13.5, 14.45, 0.4, C.stone);
-      slab(tools, F.f, 23.4, 0, 2.3, 1.5, 1.5, C.plinth, 0);
+      stoop(tools, F.f, {t0: 22.5, t1: 24.6, top: 1.5, depth: 1.4, flights: [{t: 24.6, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof}); // #567: flight down east over the cellar doors (00383)
       for (const t of [22.9, 24.2]) slab(tools, F.f, t, 1.5, 0.16, 4.5, 0.12, C.stone, 0);
       slab(tools, F.f, 27.75, 3.7, 0.35, 0.7, 0.35, C.dark, 0);
       for (const s of [20.5, 26.35, 29.2]) dormer(tools, F, s, 1.15, 14.6, 16.0, -0.8);
