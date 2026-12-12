@@ -130,5 +130,5 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
  { name: 'return-grid-evertsen-91-135', center: [4.8524679778885, 52.37001991212191], zoom: 20.638791045549855, bearing: 81, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'fronts-evertsen-97-glassblocks', center: [4.853312346626268, 52.37031347818103], zoom: 20.63877468213691, bearing: 165, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'fronts-baerle-122051-dormers', center: [4.877706428449572, 52.358884785312405], zoom: 20.639151357561843, bearing: 247, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
-  { name: 'fronts-evertsen-153-dormer', center: [4.8488113452960055, 52.369563478181036], zoom: 20.638799178153995, bearing: 165, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'fronts-evertsen-61-shoppiers', center: [4.855134347195639, 52.37063447818103], zoom: 20.63876419763895, bearing: 165, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
