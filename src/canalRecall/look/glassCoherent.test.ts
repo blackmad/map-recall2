@@ -122,6 +122,21 @@ test('two windows of one house share a state and covering on every storey, but f
   assert.ok(coh / 40 > 0.7 && coh > 1.5 * old, `panes near their front's median: coherent ${coh / 40} vs per-window ${old / 40}`);
 });
 
+test('a large glazed unit (wider than coverMaxM) never draws a covered state; c19 sashes lean to net curtains', () => {
+  const covered = hashes.filter(h => glassViewState(h, 0, GLASS_VIEW_COHERENT) === 'covered');
+  const n = [0, 1, 0], v = [0, Math.cos(0.3), -Math.sin(0.3)], big = [0, 0, 0], ref = [0, 0, 0];
+  const luma = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  for (const h of covered.slice(0, 20)) {
+    // The bay draws the house's reflecting glass: the same as a reflecting pane of its own hash bar the cover.
+    glassViewCoherentInto(n, v, h, h, big, { ...pane(0), wm: GLASS_VIEW_COHERENT.coverMaxM + 0.5 });
+    glassViewCoherentInto(n, v, h, h, ref, { ...pane(0), wm: 1.0 });
+    assert.ok(Math.abs(luma(big) - luma(ref)) > 1e-4, 'the cover is dropped');
+  }
+  assert.ok(GLASS_VIEW_COHERENT_GLSL.includes(`paneM <= ${GLASS_VIEW_COHERENT.coverMaxM.toFixed(1)}`));
+  const k = { roller: 0, net: 0, curtain: 0 }; for (const h of hashes) k[glassViewKind(h, 2, GLASS_VIEW_COHERENT)]++;
+  assert.ok(k.net / hashes.length > 0.6, JSON.stringify(k));
+});
+
 test('shares: covered ~0.34, reflect ~0.53, dark ~0.13 of panes (Brederodestraat count), by house and departure', () => {
   const c = { covered: 0, dark: 0, reflect: 0 }, H = 300, W = 300;
   let n = 0;
@@ -130,7 +145,8 @@ test('shares: covered ~0.34, reflect ~0.53, dark ~0.13 of panes (Brederodestraat
     c[glassViewState(glassViewPick(house, w), j % 4 === 0 ? 1 : 0, GLASS_VIEW_COHERENT)]++; n++;
   }
   const s = { covered: c.covered / n, dark: c.dark / n, reflect: c.reflect / n };
-  assert.ok(Math.abs(s.covered - 0.34) < 0.03 && Math.abs(s.dark - 0.13) < 0.03 && Math.abs(s.reflect - 0.53) < 0.03, JSON.stringify(s));
+  // Without panes over coverMaxM; on four real detail cells (~8 % of windows wider) the drawn shares are 0.340 / 0.129 / 0.531.
+  assert.ok(Math.abs(s.covered - 0.36) < 0.03 && Math.abs(s.dark - 0.13) < 0.03 && Math.abs(s.reflect - 0.51) < 0.03, JSON.stringify(s));
 });
 
 test('the skyline: on a narrow street the row opposite fills the glass; the sky only softly, in panes seen steeply', () => {

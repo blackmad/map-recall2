@@ -296,6 +296,8 @@ export const GLASS_VIEW = {
   rowTone: GLASS_ENV_COLOURS.facades as string,
   /** Coherent glass only (GLASS_VIEW_COHERENT): the share of windows that take their own state, not their house's. */
   depart: 0,
+  /** Coherent glass only: a pane wider than this (m) never takes a covered state (a large glazed unit reflects). */
+  coverMaxM: Infinity,
 } as const;
 type Widen<T> = { readonly [K in keyof T]: T[K] extends number ? number : T[K] extends readonly number[] ? readonly number[] : T[K] extends string ? string : T[K] };
 export type GlassViewParams = Widen<typeof GLASS_VIEW>;
@@ -317,17 +319,21 @@ export type GlassViewParams = Widen<typeof GLASS_VIEW>;
  *   skyline  lifted (lift 0.75 +- 0.04) and blended over skyBlend 0.35: on a narrow street the row opposite fills the glass,
  *            the sky shows only softly in the highest panes seen steeply;
  *   row      a neutral, slightly cool facade tone (rowTone), its bays at a lower contrast (rowAmp), not the warm env tone
- *            that read brown over the dark room.
+ *            that read brown over the dark room; pass 2 (blind read, Brederodestraat 25 "flat dark slabs" beside a photo
+ *            of pale panes): the row lighter (#85868a, was #68696b) and the floor on R 0.64 (was 0.58);
+ *   sashes   a c19 sash (muntins) leans to net curtains (kindsMuntin: roller 15 %, net 70 %, drawn 15 %);
+ *   big      a pane wider than coverMaxM (1.8 m: a shop window, a post-war glazed bay) never takes a covered state; it
+ *            reflects (Rozengracht's bay "too pale and flat, almost like wall panels").
  *
- * Shares: by construction covered 0.32, dark 0.12, reflect 0.56 of houses (the departures draw the same distribution);
+ * Shares: by construction covered 0.345, dark 0.12, reflect 0.535 of houses (the departures draw the same distribution; panes over coverMaxM reflect);
  * drawn over the windows of four real detail cells (Eerste Helmersstraat, Brederodestraat, Rozengracht, Jacob van
- * Lennepstraat; 584k windows in ~41k fronts) 0.344 / 0.130 / 0.526; measured at Brederodestraat 0.34 / 0.13 /
+ * Lennepstraat; 584k windows in ~41k fronts) 0.340 / 0.129 / 0.531; measured at Brederodestraat 0.34 / 0.13 /
  * 0.53 over 47 panes.
  */
 export const GLASS_VIEW_COHERENT: GlassViewParams = {
   ...GLASS_VIEW,
-  coveredGround: 0.32,
-  coveredUpper: 0.32,
+  coveredGround: 0.345,
+  coveredUpper: 0.345,
   dark: 0.12,
   tilt: 0.008,
   spread: 0.06,
@@ -335,8 +341,11 @@ export const GLASS_VIEW_COHERENT: GlassViewParams = {
   liftJitter: 0.04,
   skyBlend: 0.35,
   rowAmp: 0.3,
-  rowTone: '#68696b',
+  rowTone: '#85868a',
+  reflMin: 0.64,
+  kindsMuntin: [0.15, 0.85],
   depart: 0.2,
+  coverMaxM: 1.8,
 };
 /** Plan grid (m) the front's uv origin is quantised to for its house hash. */
 export const GLASS_HOUSE_GRID_M = 2.0;
@@ -365,7 +374,7 @@ const SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
  * mpp metres per pixel across the pane, px the pane's width in pixels, ground 1 on the ground storey, muntin the
  * window's muntin code (0 plain). A slot mesh's pane carries none of it (PANE_NONE).
  */
-export type PaneAt = { qx: number; qy: number; xm: number; mpp: number; px: number; ground: number; muntin?: number };
+export type PaneAt = { qx: number; qy: number; xm: number; mpp: number; px: number; ground: number; muntin?: number; /** The pane's width in metres (coherent glass: coverMaxM). */ wm?: number };
 export const PANE_NONE: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0, px: 1e3, ground: 0, muntin: 0 };
 
 export type GlassViewState = 'covered' | 'dark' | 'reflect';
@@ -462,7 +471,9 @@ export function glassViewInto(n0: readonly number[], v: readonly number[], hash:
   const nv = Math.max(0, Math.min(1, n[0] * v[0] + n[1] * v[1] + n[2] * v[2]));
   const env = [0, 0, 0];
   glassViewEnvInto(2 * nv * n[0] - v[0], 2 * nv * n[1] - v[1], 2 * nv * n[2] - v[2] - glassViewLift(h, P), h, at.qy, env, P);
-  const state = glassViewState(h, at.ground, P), F = glassViewR(nv, P);
+  const s0 = glassViewState(h, at.ground, P), F = glassViewR(nv, P);
+  // Coherent glass: a large glazed unit reflects rather than draw one pale blind across it.
+  const state = s0 === 'covered' && (at.wm ?? 0) > P.coverMaxM ? 'reflect' : s0;
   const R = state === 'dark' ? F : Math.min(1, Math.max(F, glassViewReflMin(h, P)));
   const I = [0, 0, 0], g = [0, 0, 0];
   glassViewInteriorInto(hash, I, P);
@@ -483,7 +494,7 @@ export function glassViewGlsl(coherent: boolean): string {
   const P = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
   return /* glsl */ `
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
-vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, ' : ''}vec4 qa, float px, float ground, float muntin) {${coherent ? `
+vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float paneM, ' : ''}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
   float cityW = hash;
   hash = fract(cityW * 41.7) < ${f(P.depart)} ? cityW : house;` : ''}
@@ -498,7 +509,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, ' : ''
   float s = fract(hash * 3.71), cs = mix(${f(P.coveredUpper)}, ${f(P.coveredGround)}, ground);
   float R = s >= cs && s < cs + ${f(P.dark)} ? F : min(1.0, max(F, ${f(P.reflMin)} + ${f(P.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
   vec3 o = mix(${v3(GLASS_VIEW_INTERIOR_LINEAR)} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0)), env, R);
-  if (s < cs) {
+  if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
     vec2 kinds = muntin > 0.5 ? vec2(${f(P.kindsMuntin[0])}, ${f(P.kindsMuntin[1])}) : vec2(${f(P.kindsPlain[0])}, ${f(P.kindsPlain[1])});

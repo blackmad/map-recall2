@@ -112,7 +112,7 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
         const fu = fract(u) - 0.5, fv = fract(v) - 0.5, mu = Math.hypot(pu[0], pu[1], pu[2]);
         const cx = s.px - fu * pu[0] - fv * pv[0], cy = s.py - fu * pu[1] - fv * pv[1], cz = s.pz - fu * pu[2] - fv * pv[2];
         at.qx = 2 * fu; at.qy = 2 * fv; at.xm = fu * mu; at.mpp = s.dist / look.focal / Math.max(0.05, s.cosView);
-        at.px = 0.6 * mu / Math.max(at.mpp, 1e-6); at.ground = cz < 3.6 ? 1 : 0;
+        at.px = 0.6 * mu / Math.max(at.mpp, 1e-6); at.ground = cz < 3.6 ? 1 : 0; at.wm = 0.6 * mu;
         const ex = eye[0] - s.px, ey = eye[1] - s.py, ez = eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
         rn[0] = s.nx; rn[1] = s.ny; rn[2] = s.nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
         const id = glassHash(Math.floor(cx / 0.7), Math.floor(cy / 0.7), Math.floor(cz / 0.7));

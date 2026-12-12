@@ -537,7 +537,7 @@ vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
 if (cityGlassK > 0.0) {
-  float cityGlassId = 0.5, cityGround = 0.0;${coherent ? ' float cityGlassHouse = 0.5;' : ''}
+  float cityGlassId = 0.5, cityGround = 0.0;${coherent ? ' float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;' : ''}
   vec4 cityQa = vec4(0.0);
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
@@ -549,11 +549,12 @@ if (cityGlassK > 0.0) {
     // The front's house: the world point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid.
     vec3 cityO = (vec4(cityGP - cityPU * vFacUv.x - cityPV * vFacUv.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
     cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)}), 7.0));` : ''}
-    float cityMu = length(cityPU);
+    float cityMu = length(cityPU);${coherent ? `
+    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
     cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, cityMu * length(vec2(cityUX.x, cityUY.x)));
   }
 #endif
-  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, ${coherent ? 'cityGlassHouse, ' : ''}cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
+  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, ${coherent ? 'cityGlassHouse, cityGlassPaneM, ' : ''}cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
 }`;
 const GLASS_VIEW_EMISSIVE = glassViewEmissive(false), GLASS_VIEW_COHERENT_EMISSIVE = glassViewEmissive(true);
 const dbg = (i: number) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map(c => (c / 255).toFixed(1)).join(', ')}, 1.0)`;
