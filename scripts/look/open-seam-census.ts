@@ -30,10 +30,10 @@ export function seamFootprints(f: Feature): SeamFootprint[] {
   const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0;
   return asPolygons(f.geometry).map(poly => ({ id: String(p.id), minM, topM, rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
 }
-/** Landmark-covered pand ids (covers.json `p`): their model draws them. */
+/** Landmark-covered pand and OSM part ids (covers.json `p`, `o`): their model draws them. */
 export function coveredPands(): Set<string> {
   const covers = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'public/canal-drive/models/covers.json'), 'utf8'));
-  return new Set(Object.values(covers.models as Record<string, { p?: string[] }>).flatMap(m => m.p ?? []));
+  return new Set(Object.values(covers.models as Record<string, { p?: string[]; o?: string[] }>).flatMap(m => [...(m.p ?? []), ...((m as { o?: string[] }).o ?? []).map(short)]));
 }
 /** One tile as one walls chunk: its open seams. */
 export async function tileSeams(session: PreviewSession, tile: string, covered = coveredPands()): Promise<{ seams: OpenSeam[]; pands: number; ms: number }> {

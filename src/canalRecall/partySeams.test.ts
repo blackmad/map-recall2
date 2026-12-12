@@ -49,3 +49,11 @@ test('a sub-decimetre edge between two buildings running back along each other s
   const seams = openSeams(ch, [a, b].map(footprint));
   assert.deepEqual(seams.map(s => `${s.id} edge ${s.edge}`), []);
 });
+
+test('the two sides of a sub-decimetre spike in one ring do not hide each other', () => {
+  // 0363100012168962's shape: a 6.8 cm spike 11 cm out of the front, its two sides in each other's reverse keys
+  // (decimetres 3,0 > 3,1 and 3,1 > 3,0) but 32 degrees off running back along each other.
+  const spiky = house('spiky', [[-5, -10], [6, -10], [6, 0], [0.328, 0], [0.328, 0.111], [0.26, 0], [-5, 0]], 12);
+  const ch = buildChunk([spiky], origin, 'walls', streets);
+  assert.deepEqual(openSeams(ch, [footprint(spiky)]).map(s => `edge ${s.edge} ${(s.lenM * 100).toFixed(1)} cm`), []);
+});
