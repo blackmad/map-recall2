@@ -96,8 +96,14 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
   ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
   frame colour in `look/windowSdf.ts`.
-- **Next:** run design (`?runDesign`: crown and storey scale drawn once per run; the window design is already per
-  run); the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
+- **Running: run design** (`?runDesign`, `lane/run-design-20261212`, brief
+  `docs/handoffs/lane-depth-run-design-20261212.md`): storey scale, ground-floor scale and crown drawn once per run
+  (the window design is already per run), so floor lines and cornices line up along a terrace. Measured today on
+  three tiles, runs of three or more generic houses: the first-floor line steps a median 0.2 m (90th percentile
+  0.5 m) between neighbours, 86 % of steps over 5 cm; 2–4 runs in 200–370 draw one crown (median 4–5 crowns a run).
+  The cause is mostly the roof dice (the roof kind sets the rise, the rise sets the wall top). Real rows read
+  continuous in five panoramas, with 0.1–0.2 m steps only where one design meets the next.
+- **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
 - **Known misses after round 2:**
   - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
@@ -105,8 +111,13 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
     fronts in the canal belt is the candidate; no rule made on one pose.
   - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
     the wider windows reach them, instead of the window stopping at the pier.
-  - The window flags change the storey height on some walls (`storeyM` 2.504 → 2.601 on the traced one; floor
-    cornices move on 991 buildings of 15,989, median 13 mm, string courses on 2,122). Not traced.
+  - The window flags change the storey height on most walls by a little: the eaves band
+    (`threeBuildingMesh.ts` 1340–1342, from the wall-mesh lane) is sized from the drawn window's head and sill, and
+    the storeys share what is left. Tile 8413/5385: 2,739 of 3,656 pands, median 2.0 cm, 90th percentile 6.1 cm, max
+    24.7 cm, 378 over 5 cm. Traced by the run-design lane; an unstated side effect, not a leak, and left as it is.
+  - Found by the run-design lane, for the rows work: house-row series members take their layout scale from the
+    pand's dice (`sid = b.seed ?? b.id`; `rowSeries` never sets the seed), and one member of the Kinkerstraat 1903
+    HouseSpec run draws dice cornice brackets. Both are dice on a described house.
   - The 1981 block on Jacob van Lennepstraat (OSM r3674868) is grey brick with white panel bays and draws dark red
     brick with a window on each 1.7–2 m return, more visible now the windows are larger (read, not drawn: a
     candidate large recipe).
