@@ -37,6 +37,7 @@ import { axisGapDeg } from './roofs/ridgeAxis.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
 import { runDesignSeedOf } from './look/runDesign.js';
+import { flatRoofsOn } from './look/flatRoofs.js';
 import { parapetCopingHex } from './roofs/roofEdge.js';
 import { isRowCrown, ROW_STONE, rowCrownAccents, rowCrownProfile, rowCrownStone, type RowCrown } from './houseLine/crownProfile.js';
 
@@ -1613,6 +1614,10 @@ export function decorateRoof<T extends GeoFeature>(feature: T): T {
   if (Number(p.roofEavesHeightM) > 0 || (tagged && !honouredRoofTag(p.roofShape) && !p.monumentGable)) return feature;
   const plan = decoratedRoofPlan(feature);
   if (!plan) return feature;
+  // `?flatRoofs` (look/flatRoofs.ts): a mapped 'flat' is a tag, so the dice may draw only what planRoof draws for a flat
+  // roof (its lid, or the flat periods' parapet); any other kind, run seed or not, gives the plain lid at the tile height.
+  // A register or HouseSpec gable (`monumentGable`) still outranks it, as it does any tag.
+  if (p.roofShape === 'flat' && !p.monumentGable && plan.kind !== 'parapet' && flatRoofsOn()) return feature;
   const props: Record<string, unknown> = { ...p, roofPlanned: true, roofShape: plan.kind, roofEavesHeightM: Number(p.height) - plan.riseM };
   if (tagged) props.roofShapeTag = p.roofShape;
   return { ...feature, properties: props as T['properties'] };
