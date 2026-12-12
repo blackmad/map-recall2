@@ -142,3 +142,43 @@ test('a single shop point outside an uncut span gets the rest of the wall', () =
   assert.equal(specBeside('Some Shop', stamp, undefined, [3, 4.900085, 52.37, 'SOME SHOP']), null);
   assert.equal(specBeside('Some Shop', stamp, undefined, [3, 4.900025, 52.37, 'OTHER']), null);
 });
+
+test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarlemmerplein 10 is stamped and drawn on its own', async () => {
+  const { chainUnitsEnabled, chainUnitsBeside } = await import('./chainFrontOnce.js');
+  const { CHAIN_TEMPLATES } = await import('./retailTemplates.js');
+  assert.equal(chainUnitsEnabled(null, null), true);
+  assert.equal(chainUnitsEnabled('?chainUnits=0', null), false);
+  const units = [{ template: 'ah', word: undefined }, { template: 'boutique', word: 'BLUEPRINT' }, { template: 'hema', word: undefined }];
+  const r = chainUnitsBeside(units, { template: 'ah' }, CHAIN_TEMPLATES);
+  assert.equal(r.own, units[0]); assert.deepEqual(r.beside, [units[2]]);
+  setShopfronts(shopfronts); setShopTemplates(templates);
+  const feat = (id: string) => ({ type: 'Feature' as const, properties: { id } as Record<string, unknown>, geometry: null });
+  try {
+    g.__canalRecallChainUnits = true;
+    const on = decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties;
+    assert.deepEqual((on.shopUnits as unknown[][]).map(u => u[0]), ['ah', 'bike', 'hema']);
+    g.__canalRecallChainUnits = false;
+    assert.equal(decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties.shopUnits, undefined);
+    // Census: pands whose units hold a chain besides their own row.
+    let n = 0;
+    for (const [id, us] of Object.entries(templates.units ?? {})) {
+      const row = templates.buildings[id];
+      if (row && us.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates.templates[u[0]]) && !(u[0] === row[0] && (u[5] ?? '') === (row[3] ?? '')))) n++;
+    }
+    assert.equal(n, 30, `chain-unit pands ${n}`);
+  } finally { setShopfronts(null); setShopTemplates(null); delete g.__canalRecallChainUnits; }
+});
+
+test('hotels draw their own house front (batch 2, note fb253929, SWEETS)', async () => {
+  const { hotelPlainEnabled, hotelPlainSkips } = await import('./hotelFront.js');
+  assert.equal(hotelPlainEnabled(null, null), true);
+  assert.equal(hotelPlainEnabled('?hotelPlain=0', null), false);
+  try {
+    g.__canalRecallHotelPlain = true;
+    assert.ok(hotelPlainSkips('hotel')); assert.ok(!hotelPlainSkips('eatery'));
+    g.__canalRecallHotelPlain = false;
+    assert.ok(!hotelPlainSkips('hotel'));
+  } finally { delete g.__canalRecallHotelPlain; }
+  const sweets = Object.entries(templates.buildings).filter(([, r]) => templates.templates[r[0]] === 'hotel' && /SWEETS/.test(String(r[3] ?? '')));
+  assert.equal(sweets.length, 5);
+});
