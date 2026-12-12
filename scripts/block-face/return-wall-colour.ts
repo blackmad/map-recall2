@@ -14,6 +14,15 @@
  * fronts' body median without the shadowed tiles); the tiles (metres along the wall, metres over the ground) are its receipt. The front is read the same way,
  * so a return can be compared with its own front under one exposure (`vsFront`).
  *
+ * Round 54b: the statement's colour is the `street` reading, not the patch. In game the sunlit patch drew 40-50 luma
+ * over the photo at the riders' poses (Hudsonhof 124 against 71, Marnix 127 against 92, the same panoramas). The
+ * patch sits high on the wall (4.4 m to the eaves), and a panorama sees the upper wall lighter than the storeys at eye
+ * height: Hudsonhof 81 at 1-4.4 m, 113 at 12-20 m. Lit-tile selection adds to that. `street` is the median of every
+ * wall-class pixel from RETURN_WALL_STREET_BAND_M[0] to [1], the storeys a rider sees, with no tile or shadow
+ * selection (the fronts' strip median, at eye level). When the same panorama shows the pand's measured front as brick,
+ * `anchorToFront` carries the return into that front's exposure, so return and front draw alike
+ * (`front.street` against the stated front).
+ *
  *   node --import tsx scripts/block-face/return-wall-colour.ts <cut dir> [<cut dir> ...]
  *
  * `render` is the same patch read as a light render (isRenderPixel), for a return the reader sees rendered.
@@ -40,12 +49,41 @@ export const RETURN_WALL_PPM = 25, RETURN_WALL_BODY_FROM_M = 4.4, RETURN_WALL_TI
 export const RETURN_WALL_TILE_SHARE = 0.7, RETURN_WALL_TILE_MIN_PX = 200;
 /** A tile darker than this share of the median tile luma is in shadow (a neighbour, a tree, a balcony) and left out. */
 export const RETURN_WALL_SHADOW = 0.85;
+/** The street reading's band (m over the ground): the storeys at a rider's eye level. */
+export const RETURN_WALL_STREET_BAND_M: readonly [number, number] = [1, 8];
+/** A street reading needs this many wall pixels. */
+export const RETURN_WALL_STREET_MIN_PX = 1000;
 /** A wall point seen more obliquely than this (deg off the wall's normal) is not read. */
 export const RETURN_WALL_MAX_OBLIQUE_DEG = 70;
 
 type Rd = { x: number; y: number };
 const luma = (c: readonly number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+const lin = (v: number) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+const srgb = (c: number) => Math.max(0, Math.min(255, Math.round(255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055))));
+const hexRgb = (h: string): Rgb => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as Rgb;
+const linLuma = (c: Rgb) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+
+/**
+ * A return reading carried into its front's exposure: the return's colour scaled in linear light by the stated front's
+ * luminance over the same front's reading in the same photograph. Hue and saturation are the return's own.
+ */
+export function anchorToFront(returnHex: string, frontInPhotoHex: string, frontStatedHex: string): string {
+  const k = linLuma(hexRgb(frontStatedHex)) / linLuma(hexRgb(frontInPhotoHex));
+  return toHex(hexRgb(returnHex).map(v => srgb(lin(v) * k)) as Rgb);
+}
+
+/** The median of the wall-class pixels between RETURN_WALL_STREET_BAND_M (no tiles, no shadow cut); null when too few. */
+export function streetReading(r: { rgb: Uint8Array; width: number; height: number }, band: readonly [number, number] = RETURN_WALL_STREET_BAND_M): { colour: string; luma: number; pixels: number } | null {
+  const px: Rgb[] = [];
+  for (let y = Math.max(0, Math.round(r.height - band[1] * RETURN_WALL_PPM)); y < Math.min(r.height, Math.round(r.height - band[0] * RETURN_WALL_PPM)); y++) for (let x = 0; x < r.width; x++) {
+    const o = (y * r.width + x) * 3, p: Rgb = [r.rgb[o], r.rgb[o + 1], r.rgb[o + 2]];
+    if (classifyPixel(p) === 'wall') px.push(p);
+  }
+  if (px.length < RETURN_WALL_STREET_MIN_PX) return null;
+  const c = [0, 1, 2].map(k => median(px.map(p => p[k]))) as Rgb;
+  return { colour: toHex(c), luma: +luma(c).toFixed(1), pixels: px.length };
+}
 
 export interface WallPatchReading {
   /** The whole body's strip palette (the fronts' method). */
@@ -130,7 +168,8 @@ async function writeWall(file: string, r: { rgb: Uint8Array; width: number; heig
   await sharp(out, { raw: { width: r.width, height: r.height, channels: 3 } }).png().toFile(file);
 }
 
-for (const dir of process.argv.slice(2)) {
+const main = process.argv[1]?.endsWith('return-wall-colour.ts');
+for (const dir of main ? process.argv.slice(2) : []) {
   const note = JSON.parse(fs.readFileSync(path.join(dir, 'pano.json'), 'utf8'));
   const facts = JSON.parse(fs.readFileSync(path.join('scripts/block-face/faces', note.face, 'pands', note.pandId, 'facts.json'), 'utf8'));
   // The taller of the front's eaves and the 70 % roof height: a front's eaves can be a low shop annex.
@@ -146,15 +185,15 @@ for (const dir of process.argv.slice(2)) {
   await writeWall(path.join(dir, 'render.png'), ret, rr.tiles);
   // The pand's (first) street front, in the same panorama.
   const fr = facts.fronts?.[0], ends = fr?.endpointsRD as [number, number][] | undefined;
-  let front: (WallPatchReading & { street?: string }) | null = null;
+  let front: (WallPatchReading & { street?: string; streetReading?: ReturnType<typeof streetReading> }) | null = null;
   if (ends) {
     const fa = { x: ends[0][0], y: ends[0][1] }, fb = { x: ends[1][0], y: ends[1][1] }, fw = rectify(img, note.panoLngLat, fa, fb, fr.eavesM ?? eavesM);
     const fread = readWall(fw, Math.hypot(fb.x - fa.x, fb.y - fa.y), fr.eavesM ?? eavesM);
     await writeWall(path.join(dir, 'front.png'), fw, fread.tiles);
-    front = { body: fread.body, patch: fread.patch, usable: fread.usable, street: fr.street };
+    front = { body: fread.body, patch: fread.patch, usable: fread.usable, street: fr.street, streetReading: streetReading(fw) };
   }
   const reading = { pano: note.panoId, capturedAt: String(note.timestamp).slice(0, 10), street: note.street, facesDeg: note.facesDeg, spanM: note.spanM, eavesM: +eavesM.toFixed(2),
-    body: rw.body, patch: rw.patch, usable: rw.usable, render: rr.patch, front };
+    body: rw.body, patch: rw.patch, usable: rw.usable, render: rr.patch, streetReading: streetReading(ret), front };
   fs.writeFileSync(path.join(dir, 'wall.json'), JSON.stringify(reading, null, 1));
   console.log(path.basename(dir), JSON.stringify({ patch: rw.patch?.colour ?? null, tiles: rw.tiles.length, frame: rw.body.frame, stucco: rw.body.stucco, usable: rw.usable, front: front?.patch?.colour ?? null, frontFrame: front?.body.frame ?? null, frontUsable: front?.usable ?? null }));
 }

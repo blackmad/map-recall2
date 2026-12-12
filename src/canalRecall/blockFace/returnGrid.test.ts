@@ -361,9 +361,9 @@ test('returns.wall (round 54): validation; a stated colour paints the return wal
   assert.equal(returnWallColourOn(), process.env.RETURN_WALL_COLOUR !== '0');
   const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
   const i = loaded.face.houses.findIndex(h => h.pandId.endsWith('169033'));
-  // The shipped read (b_20241217_0841_Track14_Sphere_00045): brown brick, measured #816950; the strip's frame reading
-  // #b8a883 is no white (chroma 0.21), so no white point and the look's fallback gain.
-  assert.deepEqual(loaded.face.houses[i].returns?.wall?.map(w => [w.street, w.finish, w.colour, w.whitePoint]), [['Nieuwe Tuinstraat', 'brick', '#816950', undefined]]);
+  // The shipped read (b_20241217_0841_Track14_Sphere_00045): brown brick at eye level (1-8 m), #755d44; no measured
+  // front in the photo to anchor it, so no white point and the look's fallback gain (round 54b).
+  assert.deepEqual(loaded.face.houses[i].returns?.wall?.map(w => [w.street, w.finish, w.colour, w.whitePoint]), [['Nieuwe Tuinstraat', 'brick', '#755d44', undefined]]);
   const withWall = (w: unknown) => ({...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {...h.returns, wall: w ? [w] : undefined}} : h))}) as typeof loaded.face;
   const compile = async (face: typeof loaded.face, colour: boolean) => {
     gw.__canalRecallReturnWallColour = colour;
