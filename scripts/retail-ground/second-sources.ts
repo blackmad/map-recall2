@@ -13,13 +13,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { hostOnFront, insideRing } from '../../src/canalRecall/retailHosting.ts';
-import { compareSources, nameTokens, sameName, MATCH_M, type OsmRec, type SourceRec } from '../../src/canalRecall/retailSources.ts';
+import { compareSources, nameTokens, sameName, MATCH_M, ATP_SPIDERS, ATP_BBOX, WINKEL_USE, addressUnitHost, osmDuplicate, type OsmRec, type SourceRec } from '../../src/canalRecall/retailSources.ts';
 import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { nodes, local, near, facing, open, bagUses, bagKey, type Node } from './city.ts';
 import { vbosNear } from './bag-vbo.ts';
 import { addressPand, matchAddress, parseHouseNumber } from '../../src/canalRecall/retailAddress.ts';
 import { addressVerdict, indexUnits, unitsOf, type BagUnitsExtract } from '../../src/canalRecall/bagUnits.ts';
-import { fsqTags, fsqFresh, FSQ_FRESH_FROM } from '../../src/canalRecall/retailFsq.ts';
+import { fsqTags, fsqFresh, fsqHealthGate, isFsqHealth, FSQ_FRESH_FROM } from '../../src/canalRecall/retailFsq.ts';
 import { templateForTags } from '../../src/canalRecall/retailTemplates.ts';
 import { segDist } from '../../src/canalRecall/retailHosting.ts';
 
@@ -71,14 +71,19 @@ async function horeca(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; prove
 }
 
 // All the Places (github.com/alltheplaces/alltheplaces, CC0 output): the Dutch chain spiders' latest run, cached under
-// .cache/retail-ground/atp/<run>/<spider>.geojson (only these spiders' files, never the 2.7 GB bundle). A chain is
-// matched by brand: an OSM node whose brand (else name) names the same chain.
-export const ATP_SPIDERS = ['albert_heijn_nl', 'jumbo_nl', 'dirk_nl', 'plus_nl', 'spar_nl', 'vomar_nl', 'ekoplaza_nl', 'etos_nl', 'gall_and_gall_nl', 'primera_nl', 'bruna_nl', 'blokker_nl', 'xenos_nl', 'douglas_nl', 'praxis_nl', 'action', 'hema', 'zeeman', 'hunkemoller', 'rituals', 'new_york_pizza_nl_de', 'dominos_pizza_nl', 'kfc_nl'];
-const BBOX = [4.75, 52.28, 5.05, 52.43];
+// .cache/retail-ground/atp/<run>/<spider>.geojson by fetch-atp.ts (only these spiders' files, never the 3 GB bundle;
+// _runs.json names the run each file came from when a spider's latest output was empty). A chain is matched by brand:
+// an OSM node whose brand (else name) names the same chain.
+// Lane shop-sources-20261212: a record with an address is hosted on that address's BAG shop unit (addressUnitHost), at
+// the unit's point; the ATP point is kept in meta.pointAt for the duplicate test. A record whose address names no shop
+// unit, or that has none (Albert Heijn's spider gives none), stays on its point and is never applied.
+const BBOX = ATP_BBOX;
 async function atp(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenance: string; nameOf: (n: Node) => string }> {
-  const ROOT = '.cache/retail-ground/atp', run = fs.readdirSync(ROOT).sort().pop()!;
-  const src: Rec[] = [], brands = new Set<string>(), empty: string[] = [];
+  const ROOT = '.cache/retail-ground/atp', run = arg('run') ?? fs.readdirSync(ROOT).filter(d => /^\d{4}-/.test(d)).sort().pop()!;
+  const runsOf = fs.existsSync(path.join(ROOT, run, '_runs.json')) ? (JSON.parse(fs.readFileSync(path.join(ROOT, run, '_runs.json'), 'utf8')) as { spiders: Record<string, { run: string | null }> }).spiders : {};
+  const src: Rec[] = [], brands = new Set<string>(), empty: string[] = [], fallback: string[] = [];
   for (const sp of ATP_SPIDERS) {
+    const from = runsOf[sp]?.run; if (from && from !== run) fallback.push(`${sp} from ${from}`);
     const f = path.join(ROOT, run, `${sp}.geojson`);
     if (!fs.existsSync(f) || !fs.statSync(f).size) { empty.push(sp); continue; }
     for (const ft of (JSON.parse(fs.readFileSync(f, 'utf8')) as { features: Array<{ geometry?: { type: string; coordinates: [number, number] }; properties: Record<string, string> }> }).features) {
@@ -90,13 +95,17 @@ async function atp(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenan
       tags.name ??= brand;
       const m = /^(.*?)\s+(\d+\S*)$/.exec(p['addr:street_address'] ?? '');
       if (m) { tags['addr:street'] = m[1]; tags['addr:housenumber'] = m[2]; }
-      src.push({ id: `atp:${sp}:${p.ref ?? `${c[0]},${c[1]}`}`, name: brand, at: [+c[0].toFixed(6), +c[1].toFixed(6)], pand, inside, tags, meta: { spider: sp, address: p['addr:street_address'] ?? p['addr:full'] ?? '', branch: p.branch ?? '' } });
+      const rec: Rec = { id: `atp:${sp}:${p.ref ?? `${c[0]},${c[1]}`}`, name: brand, at: [+c[0].toFixed(6), +c[1].toFixed(6)], pand, inside, tags, meta: { spider: sp, address: p['addr:street_address'] ?? p['addr:full'] ?? '', branch: p.branch ?? '' } };
+      const u = m && unitIdx ? addressUnitHost(m[1], m[2], inside ? pand : null, unitIdx, tags.shop ? WINKEL_USE : undefined) : null;
+      if (u) { rec.meta.pointAt = rec.at; rec.meta.unit = u.unit; rec.meta.unitM2 = u.m2; rec.meta.pointPand = pand; rec.pand = u.pand; rec.at = [+u.at[0].toFixed(6), +u.at[1].toFixed(6)]; rec.inside = true; }
+      src.push(rec);
     }
   }
   if (empty.length) console.log(`atp: no data in this run for ${empty.join(', ')}`);
+  if (fallback.length) console.log(`atp: empty in run ${run}, read from an earlier run: ${fallback.join(', ')}`);
   const names = [...brands];
   const nameOf = (n: Node) => n.tags?.brand ?? n.tags?.name ?? '';
-  return { src, kind: n => names.some(b => sameName(b, nameOf(n))), nameOf, provenance: `All the Places run ${run} (alltheplaces-data.openaddresses.io, output CC0-1.0), spiders: ${ATP_SPIDERS.filter(s => !empty.includes(s)).join(', ')}; empty this run: ${empty.join(', ') || 'none'}` };
+  return { src, kind: n => names.some(b => sameName(b, nameOf(n))), nameOf, provenance: `All the Places run ${run} (alltheplaces-data.openaddresses.io, output CC0-1.0), spiders: ${ATP_SPIDERS.filter(s => !empty.includes(s)).join(', ')}; empty this run: ${empty.join(', ') || 'none'}${fallback.length ? `; empty in this run, read from an earlier one: ${fallback.join(', ')}` : ''}` };
 }
 
 // Overture Maps places (scripts/retail-ground/overture-places.py, the Amsterdam bbox of one release, CDLA-Permissive-2.0):
@@ -198,13 +207,26 @@ async function fsqPand(r: Rec, held?: ReadonlySet<string>): Promise<{ pand: stri
 const loaders: Record<string, () => Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenance: string; nameOf?: (n: Node) => string }>> = { horeca, atp, overture, fsq };
 if (!loaders[SOURCE]) throw new Error(`unknown --source=${SOURCE}`);
 const { src, kind, provenance, nameOf } = await loaders[SOURCE]();
-const osmNodes = (await nodes()).filter(n => Number(n.tags?.level ?? 0) <= 0 && kind(n));
-const osm: (OsmRec & { node: Node })[] = osmNodes.map(n => ({ id: String(n.id), name: nameOf ? nameOf(n) : n.tags?.name ?? '', at: [n.lon, n.lat] as [number, number], pand: osmHost(n), node: n }));
+const kindNodes = (await nodes()).filter(n => kind(n)), osmNodes = kindNodes.filter(n => Number(n.tags?.level ?? 0) <= 0);
+const osm: (OsmRec & { node: Node; street?: string; housenumber?: string })[] = osmNodes.map(n => ({ id: String(n.id), name: nameOf ? nameOf(n) : n.tags?.name ?? '', at: [n.lon, n.lat] as [number, number], pand: osmHost(n), node: n, street: n.tags?.['addr:street'], housenumber: n.tags?.['addr:housenumber'] }));
 // A coarse grid so each source record looks only at nearby OSM records.
 const G = 0.002, cell = (a: [number, number]) => `${Math.floor(a[0] / G)},${Math.floor(a[1] / G)}`, idx = new Map<string, typeof osm>();
 for (const o of osm) { const k = cell(o.at); (idx.get(k) ?? idx.set(k, []).get(k)!).push(o); }
 const nearOsm = (a: [number, number]) => { const out: typeof osm = []; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) out.push(...(idx.get(`${Math.floor(a[0] / G) + dx},${Math.floor(a[1] / G) + dy}`) ?? [])); return out; };
 const { verdicts, unmatched } = compareSources(src, osm, dist, nearOsm);
+// Lane shop-sources-20261212: an ATP add that repeats an OSM node (same brand and address anywhere, or within MATCH_M
+// of the ATP point as well as of the unit, or on the same pand) is that node: a confirm or a move, never a new store.
+let atpDuplicates = 0;
+// An OSM node on an upper floor counts too (Action Ookmeerweg 404 is level 1): never re-added on the ground floor.
+const upper = kindNodes.filter(n => Number(n.tags?.level ?? 0) > 0).map(n => ({ id: String(n.id), name: nameOf ? nameOf(n) : n.tags?.name ?? '', at: [n.lon, n.lat] as [number, number], pand: null, street: n.tags?.['addr:street'], housenumber: n.tags?.['addr:housenumber'], upper: true }));
+if (SOURCE === 'atp') for (const v of verdicts) {
+  if (v.kind !== 'add') continue;
+  const r = v.source as Rec, o = osmDuplicate({ name: r.name, at: r.at, pointAt: r.meta.pointAt as [number, number] | undefined, pand: r.pand, street: r.tags['addr:street'], housenumber: r.tags['addr:housenumber'] }, [...osm, ...upper], dist);
+  if (!o) continue;
+  if ('upper' in o) { atpDuplicates++; v.kind = 'confirm'; v.osm = null; r.meta.upperFloor = o.id; continue; }
+  atpDuplicates++; v.osm = o; v.kind = o.pand === r.pand ? 'confirm' : 'move';
+  const i = unmatched.indexOf(o); if (i >= 0) unmatched.splice(i, 1);
+}
 // FSQ: re-host each add (no same-name OSM business within MATCH_M) on its address's pand, fetching BAG units only near
 // the pands an add could fill (BAG shop space, no OSM node of any kind hosted there).
 if (SOURCE === 'fsq') {
@@ -224,7 +246,8 @@ if (SOURCE === 'fsq') {
 const count = verdicts.reduce((m, v) => (m[v.kind] = (m[v.kind] ?? 0) + 1, m), {} as Record<string, number>);
 // ATP points are often geocoded (no address on Albert Heijn's): a chain store needs a chain-sized unit there.
 const MIN_M2: Record<string, number> = { atp: 100 };
-const usable = (r: Rec) => r.inside && !!r.pand && shopSpace(r.pand) > (MIN_M2[SOURCE] ?? 0);
+// An ATP record settled on its address's shop unit (meta.unit) needs no size test: the unit is the store.
+const usable = (r: Rec) => r.inside && !!r.pand && (!!r.meta.unit || shopSpace(r.pand) > (MIN_M2[SOURCE] ?? 0));
 // Round 7b (integrator): a name match alone moved the wrong business about 1 in 7 (Tensai Ramen / Ramen Bar). A move
 // needs the source's own address to be a BAG unit inside the target pand, or (permits) the same name exactly; an ATP
 // add needs the address too. Everything else keeps the OSM host and is listed.
@@ -250,7 +273,11 @@ function addrConflict(v: { source: Rec; osm: OsmRec }): boolean {
 }
 const gate: Record<string, { move: (v: { source: Rec; osm: OsmRec }) => Promise<string | null>; add: (r: Rec) => Promise<string | null> }> = {
   horeca: { move: async v => addrConflict(v) ? null : exactName(v.source.name, v.osm.name) ? 'exact name' : await addressIn(v.source) ? 'BAG address' : null, add: async () => 'permit at a BAG horeca address' },
-  atp: { move: async v => !addrConflict(v) && await addressIn(v.source) ? 'BAG address' : null, add: async r => await addressIn(r) ? 'BAG address' : null },
+  // Lane shop-sources-20261212: the record's own address names a BAG shop unit in use (addressUnitHost above), which
+  // is where it was hosted; addressIn's ±30 m VBO box and same-pand test refused geocoded points (49 of 50 moves held).
+  // An add also needs a pand no OSM business is on (the census's broad cache and host test, as FSQ's gate): OSM stays
+  // the base, so Etos Scheldestraat 74 does not take the row of Venetie IJs (68) on the same pand.
+  atp: { move: async v => !addrConflict(v) && v.source.meta.unit ? 'BAG unit' : null, add: async r => !r.meta.unit ? null : osmBusinessOn(r) ? (r.meta.heldBy = 'an OSM business on the pand', null) : 'BAG unit' },
   overture: { move: async () => null, add: async () => null },
   fsq: { move: async () => null, add: async r => fsqGate(r) },
 };
@@ -262,18 +289,28 @@ const fsqBest = new Map<string, Rec>();
 async function fsqGate(r: Rec): Promise<string | null> {
   const pand = r.pand!;
   if (otherAdds.has(pand)) return null;
+  if (!fsqHealthGate(r.meta.label as string, r.tags['addr:housenumber'])) return null;
   if (broadElements().some(e => Math.abs(e.x - local(r.at[0], r.at[1])[0]) < 120 && onPand(pand, e.x, e.y))) return null;
-  const prev = fsqBest.get(pand), key = (q: Rec) => `${q.meta.refreshed ?? ''}|${q.tags['addr:street'] ? 1 : 0}`;
+  // A health practice ranks below any other FSQ place on the pand, however recently refreshed.
+  const prev = fsqBest.get(pand), key = (q: Rec) => `${isFsqHealth(q.meta.label as string) ? 0 : 1}|${q.meta.refreshed ?? ''}|${q.tags['addr:street'] ? 1 : 0}`;
   if (prev && key(prev) >= key(r)) return null;
   if (prev) why.delete(prev.id);
   fsqBest.set(pand, r);
   return r.tags['addr:street'] ? 'BAG address' : 'inside, no address';
 }
+function osmBusinessOn(r: Rec): boolean { const [x] = local(r.at[0], r.at[1]); return broadElements().some(e => Math.abs(e.x - x) < 120 && onPand(r.pand!, e.x, e.y)); }
 const why = new Map<string, string>();
 for (const v of verdicts) {
   const r = v.source as Rec; if (!usable(r)) continue;
   if (v.kind === 'move') { const g = await gate[SOURCE].move({ source: r, osm: v.osm! }); if (g) why.set(r.id, g); }
   else if (v.kind === 'add' && !osm.some(o => o.pand === r.pand)) { const g = await gate[SOURCE].add(r); if (g) why.set(r.id, g); }
+}
+// ATP: two chains' adds that name one pand (Etos and Zeeman both at Europaplein 24, the RAI) are not trusted: both held.
+const sharedPand: string[] = [];
+if (SOURCE === 'atp') {
+  const byPand = new Map<string, string[]>();
+  for (const v of verdicts) if (v.kind === 'add' && why.has(v.source.id)) (byPand.get(v.source.pand!) ?? byPand.set(v.source.pand!, []).get(v.source.pand!)!).push(v.source.id);
+  for (const ids of byPand.values()) if (ids.length > 1) for (const id of ids) { why.delete(id); sharedPand.push(id); }
 }
 const moves = verdicts.filter(v => v.kind === 'move'), adds = verdicts.filter(v => v.kind === 'add');
 // An add on a pand some OSM node of this kind already holds is the same place under another name (a rename, a
@@ -282,9 +319,11 @@ const osmPands = new Set(osm.map(o => o.pand).filter(Boolean));
 const realAdds = adds.filter(v => !osmPands.has(v.source.pand));
 const report = {
   source: SOURCE, provenance, date: new Date().toISOString().slice(0, 10), matchM: MATCH_M,
-  counts: { records: src.length, osm: osm.length, ...count, addsOnOsmPand: adds.length - realAdds.length, addsNew: realAdds.length, osmNotListed: unmatched.length, movesApplicable: moves.filter(v => why.has(v.source.id)).length, movesHeld: moves.filter(v => usable(v.source as Rec) && !why.has(v.source.id)).length, addsApplicable: realAdds.filter(v => why.has(v.source.id)).length },
-  moves: moves.map(v => ({ applied: why.get(v.source.id) ?? null, osm: v.osm!.id, osmName: v.osm!.name, name: v.source.name, from: v.osm!.pand, to: v.source.pand, inside: (v.source as Rec).inside, shopM2: v.source.pand ? shopSpace(v.source.pand) : 0, d: +dist(v.osm!.at, v.source.at).toFixed(1), meta: (v.source as Rec).meta })),
-  adds: realAdds.map(v => ({ applied: why.get(v.source.id) ?? null, id: v.source.id, name: v.source.name, pand: v.source.pand, inside: (v.source as Rec).inside, shopM2: v.source.pand ? shopSpace(v.source.pand) : 0, tags: (v.source as Rec).tags, at: v.source.at })),
+  counts: { records: src.length, osm: osm.length, ...count, ...(SOURCE === 'atp' ? { addressedToUnit: src.filter(r => r.meta.unit).length, duplicatesOfOsm: atpDuplicates, addsHeldSharedPand: sharedPand.length } : {}), addsOnOsmPand: adds.length - realAdds.length, addsNew: realAdds.length, osmNotListed: unmatched.length, movesApplicable: moves.filter(v => why.has(v.source.id)).length, movesHeld: moves.filter(v => usable(v.source as Rec) && !why.has(v.source.id)).length, addsApplicable: realAdds.filter(v => why.has(v.source.id)).length },
+  moves: moves.map(v => ({ applied: why.get(v.source.id) ?? null, held: why.has(v.source.id) ? undefined : !usable(v.source as Rec) ? 'not inside a shop pand' : !(v.source as Rec).meta.unit && SOURCE === 'atp' ? ((v.source as Rec).tags['addr:street'] ? 'address names no BAG shop unit' : 'no address') : addrConflict({ source: v.source as Rec, osm: v.osm! }) ? 'OSM address names another place' : 'gate', osm: v.osm!.id, osmName: v.osm!.name, name: v.source.name, from: v.osm!.pand, to: v.source.pand, inside: (v.source as Rec).inside, shopM2: v.source.pand ? shopSpace(v.source.pand) : 0, d: +dist(v.osm!.at, v.source.at).toFixed(1), meta: (v.source as Rec).meta })),
+  adds: realAdds.map(v => ({ applied: why.get(v.source.id) ?? null, ...((v.source as Rec).meta.heldBy ? { held: (v.source as Rec).meta.heldBy } : {}), id: v.source.id, name: v.source.name, pand: v.source.pand, inside: (v.source as Rec).inside, shopM2: v.source.pand ? shopSpace(v.source.pand) : 0, tags: (v.source as Rec).tags, at: v.source.at, ...((v.source as Rec).meta.unit ? { unit: (v.source as Rec).meta.unit, pointAt: (v.source as Rec).meta.pointAt, pointPand: (v.source as Rec).meta.pointPand } : {}) })),
+  /** ATP: every record settled on its address's BAG unit, with its verdict (the HEMA Haarlemmerplein 10 trace). */
+  ...(SOURCE === 'atp' ? { addressed: verdicts.filter(v => (v.source as Rec).meta.unit).map(v => ({ id: v.source.id, name: v.source.name, unit: (v.source as Rec).meta.unit, pand: v.source.pand, pointPand: (v.source as Rec).meta.pointPand, kind: v.kind, osm: v.osm?.id ?? null, osmPand: v.osm?.pand ?? null, applied: why.get(v.source.id) ?? null })) } : {}),
   /** Listed only, never removed: a source's spider can miss a store. */
   osmNotListed: unmatched.map(o => ({ id: o.id, name: o.name, pand: o.pand, amenity: (o as typeof osm[number]).node.tags?.amenity })),
 };

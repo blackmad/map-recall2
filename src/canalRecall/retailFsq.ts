@@ -111,6 +111,13 @@ export const FSQ_TAGS: Readonly<Record<string, Record<string, string> | null>> =
   'Business and Professional Services > Health and Beauty Service > Dry Cleaner': { shop: 'dry_cleaning' },
   'Business and Professional Services > Laundromat': { shop: 'laundry' },
   'Business and Professional Services > Financial Service > Currency Exchange': { amenity: 'bureau_de_change' },
+  // Lane shop-sources-20261212 (feedback 3a9bf439, TTH Oldenbarneveldt): no "Health and Medicine" rule existed, so all
+  // 694 fresh FSQ health places were dropped. A practice is tagged as a mapper would (templateForTags: a dentist or
+  // doctor takes dentalClinic, a physio famHealth / the trades' practice plate); hospitals and medical centres are big
+  // buildings, not a front, and stay unlisted. FSQ files pharmacies under Retail > Pharmacy (above).
+  'Health and Medicine > Dentist': { amenity: 'dentist', healthcare: 'dentist' },
+  'Health and Medicine > Physician': { amenity: 'doctors', healthcare: 'doctor' },
+  'Health and Medicine > Physical Therapy Clinic': { healthcare: 'physiotherapist' },
 };
 
 /** The rule for one FSQ category path: the longest listed prefix (by whole segments), or undefined when none is listed. */
@@ -131,6 +138,8 @@ export function fsqTags(name: string | null | undefined, labels: readonly string
     if (r === null) return null;
     // A Dutch coffeeshop filed as a coffee house: the name says which (templateForTags reads amenity=bar + the name).
     if (r.cuisine === 'coffee_shop' && /coffee ?shop/i.test(name ?? '') && !/coffee ?shop ?(&|and|en) ?/i.test(name ?? '')) return { amenity: 'bar', name: name ?? '' };
+    // A dierenkliniek FSQ files as a doctor's office is a vet (Dierenkliniek De Wingerd, Wingerdweg 1).
+    if (r.healthcare === 'doctor' && /dieren|veterin|\bvet\b/i.test(name ?? '')) return { amenity: 'veterinary', ...(name ? { name } : {}) };
     // A drogist FSQ files as a pharmacy is not an apotheek (blind A/B 2026-11-29: Natuurdrogist Van Gelder lost as one).
     if (r.amenity === 'pharmacy' && /drogist|drugstore|drogisterij/i.test(name ?? '')) return { shop: 'chemist', ...(name ? { name } : {}) };
     return { ...r, ...(name ? { name } : {}) };
@@ -145,4 +154,27 @@ export function fsqTags(name: string | null | undefined, labels: readonly string
 export const FSQ_FRESH_FROM = '2024-01-01';
 export function fsqFresh(dateRefreshed: string | null | undefined, dateClosed?: string | null): boolean {
   return !dateClosed && !!dateRefreshed && dateRefreshed >= FSQ_FRESH_FROM;
+}
+
+/** A Foursquare health practice (Health and Medicine > ...): it ranks below every other FSQ place on a pand and needs
+ *  its own ground-floor address (fsqHealthGate). */
+export const isFsqHealth = (label: string | null | undefined): boolean => /^Health and Medicine( >|$)/.test(label ?? '');
+/**
+ * An address with an upper-floor toevoeging: "94-1", "12 II", "3 hoog", "8-bov". A number range ("82-84") is not a
+ * floor, nor a letter or the ground-floor H ("44-H", "105a").
+ */
+export function upperFloorAddress(housenumber: string | null | undefined): boolean {
+  const m = /^\s*(\d+)\s*[a-zA-Z]?\s*[-\s/]+\s*(\S.*)$/.exec(housenumber ?? ''); if (!m) return false;
+  const rest = m[2].trim(), d = /^(\d+)\b/.exec(rest);
+  if (d) { const nr = Number(m[1]), e = Number(d[1]); return !(e > nr && e - nr <= 12); }
+  return /^([1-9]\s*(e|ste|de)?\s*)?(hg|hoog)|^(i{1,3}|bov|boven)$/i.test(rest);
+}
+/**
+ * Lane shop-sources-20261212: a health practice draws a front only at its own street-level address (a dentist on the
+ * first floor is not the shop below it): it needs an address, and not an upper-floor one. The first health pass let
+ * a dentist and a GP displace Shalom Shoarma, The Wax Bar and Nature Skins (FSQ places on the same pand) and put a
+ * Geldersekade 94-1 practice on the ground floor.
+ */
+export function fsqHealthGate(label: string | null | undefined, housenumber: string | null | undefined): boolean {
+  return !isFsqHealth(label) || (!!housenumber && !upperFloorAddress(housenumber));
 }

@@ -1,6 +1,17 @@
 {
  "note": "second-sources.ts --apply: OSM node hosts moved by a second source, and businesses OSM lacks",
  "hosts": {
+  "34045955": {
+   "pand": "0363100012149727",
+   "at": [
+    4.871192,
+    52.368217
+   ],
+   "source": "atp",
+   "name": "Dirk",
+   "was": "0363100012156286",
+   "why": "BAG unit"
+  },
   "251165506": {
    "pand": "0363100012182303",
    "at": [
@@ -120,17 +131,6 @@
    "source": "horeca",
    "name": "Oslo Beers",
    "was": "0363100012104557",
-   "why": "BAG address"
-  },
-  "850718020": {
-   "pand": "0363100012241555",
-   "at": [
-    4.8765,
-    52.33152
-   ],
-   "source": "atp",
-   "name": "HEMA",
-   "was": null,
    "why": "BAG address"
   },
   "1310911734": {
@@ -6213,8 +6213,8 @@
   },
   {
    "id": "atp:dirk_nl:https://www.dirk.nl/winkels/amsterdam/warmoesstraat#location",
-   "lon": 4.8954,
-   "lat": 52.373363,
+   "lon": 4.895365,
+   "lat": 52.373392,
    "tags": {
     "shop": "supermarket",
     "name": "Dirk",
@@ -6226,73 +6226,59 @@
    "source": "atp"
   },
   {
-   "id": "atp:spar_nl:https://www.spar.nl/winkels/spar-city-rijksmuseum-1315/",
-   "lon": 4.888087,
-   "lat": 52.360654,
+   "id": "atp:douglas_nl:00230121",
+   "lon": 4.893751,
+   "lat": 52.374727,
    "tags": {
-    "shop": "supermarket",
-    "name": "SPAR City Rijksmuseum",
-    "brand": "Spar",
-    "brand:wikidata": "Q610492",
-    "addr:street": "Weteringschans",
-    "addr:housenumber": "111"
+    "shop": "perfumery",
+    "name": "Douglas",
+    "brand": "Douglas",
+    "brand:wikidata": "Q2052213",
+    "addr:street": "Nieuwendijk,",
+    "addr:housenumber": "186"
    },
    "source": "atp"
   },
   {
-   "id": "atp:spar_nl:https://www.spar.nl/winkels/spar-city-sloterdijk-687/",
-   "lon": 4.837522,
-   "lat": 52.388479,
+   "id": "atp:hema:2156",
+   "lon": 4.873773,
+   "lat": 52.338248,
    "tags": {
-    "shop": "supermarket",
-    "name": "SPAR city Sloterdijk",
-    "brand": "Spar",
-    "brand:wikidata": "Q610492",
-    "addr:street": "Orlyplein",
-    "addr:housenumber": "147"
+    "shop": "department_store",
+    "name": "HEMA",
+    "brand": "HEMA",
+    "brand:wikidata": "Q903805",
+    "addr:street": "Spoorslag",
+    "addr:housenumber": "11"
    },
    "source": "atp"
   },
   {
-   "id": "atp:vomar_nl:1212",
-   "lon": 4.7853,
-   "lat": 52.35563,
+   "id": "atp:zeeman:https://www.zeeman.com/nl-nl/winkels/325-amsterdam-reiger",
+   "lon": 4.976103,
+   "lat": 52.295144,
    "tags": {
-    "shop": "supermarket",
-    "name": "Vomar",
-    "brand": "Vomar",
-    "brand:wikidata": "Q3202837",
-    "addr:street": "Dijkgraafplein",
-    "addr:housenumber": "409"
+    "shop": "clothes",
+    "name": "Zeeman",
+    "brand": "Zeeman",
+    "brand:wikidata": "Q184399",
+    "addr:street": "Reigersbos",
+    "addr:housenumber": "158"
    },
    "source": "atp"
   },
   {
-   "id": "atp:xenos_nl:https://www.xenos.nl/winkels/amsterdam-kalverstraat-228",
-   "lon": 4.89259,
-   "lat": 52.3673,
-   "tags": {
-    "shop": "houseware",
-    "name": "Xenos",
-    "brand": "Xenos",
-    "brand:wikidata": "Q16547960",
-    "addr:street": "Kalverstraat",
-    "addr:housenumber": "228"
-   },
-   "source": "atp"
-  },
-  {
-   "id": "atp:dominos_pizza_nl:30792",
-   "lon": 4.90574,
-   "lat": 52.34589,
+   "id": "atp:dominos_pizza_nl:30876",
+   "lon": 4.820324,
+   "lat": 52.379719,
    "tags": {
     "amenity": "fast_food",
     "cuisine": "pizza",
     "name": "Domino's",
     "brand": "Domino's",
     "brand:wikidata": "Q839466",
-    "addr:street": "Rijnstraat",
-    "addr:housenumber": "61a"
+    "addr:street": "Slotermeerlaan",
+    "addr:housenumber": "105a"
    },
    "source": "atp"
   },
@@ -6522,6 +6508,25 @@
    ],
    "refreshed": "2026-07-13",
    "label": "Retail > Bookstore"
+  },
+  {
+   "id": "fsq:4a2706dbf964a520398c1fe3",
+   "lon": 4.881229,
+   "lat": 52.359867,
+   "tags": {
+    "tourism": "hotel",
+    "name": "Bilderberg Hotel Jan Luyken",
+    "addr:street": "Jan Luijkenstraat",
+    "addr:housenumber": "58"
+   },
+   "source": "fsq",
+   "pand": "0363100012235982",
+   "at": [
+    4.881229,
+    52.359867
+   ],
+   "refreshed": "2026-10-14",
+   "label": "Travel and Transportation > Lodging > Hotel"
   },
   {
    "id": "fsq:4a27077cf964a520ef8d1fe3",
@@ -6776,7 +6781,7 @@
    "lon": 4.901672,
    "lat": 52.346921,
    "tags": {
-    "shop": "confectionery",
+    "shop": "chocolate",
     "name": "Blommestein",
     "addr:street": "Churchilllaan",
     "addr:housenumber": "26"
@@ -6789,6 +6794,26 @@
    ],
    "refreshed": "2026-05-18",
    "label": "Retail > Food and Beverage Retail > Chocolate Store"
+  },
+  {
+   "id": "fsq:4ae94d41f964a520b8b421e3",
+   "lon": 4.900585,
+   "lat": 52.345123,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Tandartspraktijk Rivierenbuurt",
+    "addr:street": "Merwedeplein",
+    "addr:housenumber": "51hs"
+   },
+   "source": "fsq",
+   "pand": "0363100012128541",
+   "at": [
+    4.9004871,
+    52.345189
+   ],
+   "refreshed": "2025-12-18",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:4af008f1f964a5207dda21e3",
@@ -7072,6 +7097,26 @@
    "label": "Business and Professional Services > Laundromat"
   },
   {
+   "id": "fsq:4b960603f964a52072ba34e3",
+   "lon": 4.899628,
+   "lat": 52.346393,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Verloskundigen Amsterdam Zuid",
+    "addr:street": "Churchilllaan",
+    "addr:housenumber": "41"
+   },
+   "source": "fsq",
+   "pand": "0363100012079080",
+   "at": [
+    4.899628,
+    52.346393
+   ],
+   "refreshed": "2024-10-24",
+   "label": "Health and Medicine > Physician > Doctor's Office"
+  },
+  {
    "id": "fsq:4b983759f964a520d53435e3",
    "lon": 4.885022,
    "lat": 52.362948,
@@ -7207,7 +7252,7 @@
    "lon": 4.935071,
    "lat": 52.363612,
    "tags": {
-    "shop": "shoes",
+    "shop": "hardware",
     "name": "Meester Schoenmaker Sleutels & Slotenservice",
     "addr:street": "Javastraat",
     "addr:housenumber": "55"
@@ -7387,6 +7432,25 @@
    ],
    "refreshed": "2025-06-28",
    "label": "Retail > Fashion Retail > Shoe Store"
+  },
+  {
+   "id": "fsq:4bee79b0d355a5932fea0a60",
+   "lon": 4.909234,
+   "lat": 52.344401,
+   "tags": {
+    "shop": "hardware",
+    "name": "Praxis",
+    "addr:street": "Trompenburgstraat",
+    "addr:housenumber": "14a"
+   },
+   "source": "fsq",
+   "pand": "0363100012572048",
+   "at": [
+    4.909234,
+    52.344401
+   ],
+   "refreshed": "2026-11-07",
+   "label": "Retail > Hardware Store"
   },
   {
    "id": "fsq:4bf4208d94af2d7fc7373a72",
@@ -7617,6 +7681,25 @@
    "label": "Retail > Smoke Shop"
   },
   {
+   "id": "fsq:4c44217cda2176b0a6b9627a",
+   "lon": 4.871649,
+   "lat": 52.367221,
+   "tags": {
+    "shop": "music",
+    "name": "Ins & Outs",
+    "addr:street": "Kinkerstraat",
+    "addr:housenumber": "96"
+   },
+   "source": "fsq",
+   "pand": "0363100012156028",
+   "at": [
+    4.8715705,
+    52.3671944
+   ],
+   "refreshed": "2025-09-15",
+   "label": "Retail > Record Store"
+  },
+  {
    "id": "fsq:4c488290889fc9b60f312834",
    "lon": 4.889215,
    "lat": 52.369417,
@@ -7726,6 +7809,25 @@
    ],
    "refreshed": "2024-07-05",
    "label": "Retail > Fashion Retail > Women's Store"
+  },
+  {
+   "id": "fsq:4c854a05ee6fef3b5e1b3b5c",
+   "lon": 4.894778,
+   "lat": 52.346382,
+   "tags": {
+    "shop": "hardware",
+    "name": "J.F. Seijffert",
+    "addr:street": "Maasstraat",
+    "addr:housenumber": "32"
+   },
+   "source": "fsq",
+   "pand": "0363100012149237",
+   "at": [
+    4.894778,
+    52.346382
+   ],
+   "refreshed": "2024-04-22",
+   "label": "Retail > Hardware Store"
   },
   {
    "id": "fsq:4c8bae9b106d76b01716f80b",
@@ -7912,6 +8014,25 @@
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
   },
   {
+   "id": "fsq:4cb47236eb65b1f7021c8acd",
+   "lon": 4.913122,
+   "lat": 52.389012,
+   "tags": {
+    "amenity": "veterinary",
+    "name": "Dierenkliniek De Wingerd",
+    "addr:street": "Wingerdweg",
+    "addr:housenumber": "1"
+   },
+   "source": "fsq",
+   "pand": "0363100012145233",
+   "at": [
+    4.913122,
+    52.389012
+   ],
+   "refreshed": "2025-11-14",
+   "label": "Health and Medicine > Physician > Doctor's Office"
+  },
+  {
    "id": "fsq:4cb5f18956fca1cdc6b45218",
    "lon": 4.863564,
    "lat": 52.368116,
@@ -7927,6 +8048,25 @@
    ],
    "refreshed": "2026-02-19",
    "label": "Dining and Drinking > Restaurant > Burger Joint"
+  },
+  {
+   "id": "fsq:4cbdaff3985db71362764d19",
+   "lon": 4.905671,
+   "lat": 52.343716,
+   "tags": {
+    "healthcare": "physiotherapist",
+    "name": "samenwerkende fysiotherapeuten rivierenbuurt | SFR",
+    "addr:street": "trompenburgstraat",
+    "addr:housenumber": "131-133"
+   },
+   "source": "fsq",
+   "pand": "0363100012144920",
+   "at": [
+    4.9057565,
+    52.3437456
+   ],
+   "refreshed": "2025-12-08",
+   "label": "Health and Medicine > Physical Therapy Clinic"
   },
   {
    "id": "fsq:4cc01a08985aa35dd4a64a12",
@@ -8052,6 +8192,26 @@
    ],
    "refreshed": "2026-08-13",
    "label": "Retail > Pharmacy"
+  },
+  {
+   "id": "fsq:4cff426f6edfa093cbf40515",
+   "lon": 4.923391,
+   "lat": 52.379566,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Tandartspraktijk Sumatrakade",
+    "addr:street": "Sumatrakade",
+    "addr:housenumber": "1483 B"
+   },
+   "source": "fsq",
+   "pand": "0363100012066079",
+   "at": [
+    4.923391,
+    52.379566
+   ],
+   "refreshed": "2025-01-13",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:4cffb9d275d3236accc3e6f7",
@@ -8467,6 +8627,26 @@
    "label": "Retail > Fashion Retail > Lingerie Store"
   },
   {
+   "id": "fsq:4db2a46c93a073feb21f8c17",
+   "lon": 4.869323,
+   "lat": 52.370552,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Medikliniek",
+    "addr:street": "De Clercqstraat",
+    "addr:housenumber": "67"
+   },
+   "source": "fsq",
+   "pand": "0363100012236003",
+   "at": [
+    4.869323,
+    52.370552
+   ],
+   "refreshed": "2025-08-01",
+   "label": "Health and Medicine > Physician > Doctor's Office"
+  },
+  {
    "id": "fsq:4db2da175da3a76f441b0f53",
    "lon": 4.863343,
    "lat": 52.384976,
@@ -8503,6 +8683,45 @@
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
   },
   {
+   "id": "fsq:4dc14277d4c07bbdf7704df7",
+   "lon": 4.88077,
+   "lat": 52.373563,
+   "tags": {
+    "shop": "music",
+    "name": "InDeep'n'Dance",
+    "addr:street": "Rozengracht",
+    "addr:housenumber": "60"
+   },
+   "source": "fsq",
+   "pand": "0363100012170088",
+   "at": [
+    4.8806599,
+    52.373552
+   ],
+   "refreshed": "2026-11-14",
+   "label": "Retail > Record Store"
+  },
+  {
+   "id": "fsq:4dd2302545dd9197faef9d64",
+   "lon": 4.870275,
+   "lat": 52.371281,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "TTH Oldenbarneveldt",
+    "addr:street": "Bilderdijkstraat",
+    "addr:housenumber": "44"
+   },
+   "source": "fsq",
+   "pand": "0363100012065764",
+   "at": [
+    4.870275,
+    52.371281
+   ],
+   "refreshed": "2025-07-08",
+   "label": "Health and Medicine > Dentist"
+  },
+  {
    "id": "fsq:4dd230f11f6ef5f6cccebc05",
    "lon": 4.912573,
    "lat": 52.370199,
@@ -8537,6 +8756,26 @@
    ],
    "refreshed": "2026-01-31",
    "label": "Dining and Drinking > Bakery"
+  },
+  {
+   "id": "fsq:4dee280f2271e7b4462ea557",
+   "lon": 4.860572,
+   "lat": 52.343415,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Tandartspraktijk Stevens",
+    "addr:street": "Argonautenstraat",
+    "addr:housenumber": "27"
+   },
+   "source": "fsq",
+   "pand": "0363100012061439",
+   "at": [
+    4.860572,
+    52.343415
+   ],
+   "refreshed": "2026-11-10",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:4dee2d3aae6052cbed171bed",
@@ -8646,6 +8885,26 @@
    ],
    "refreshed": "2025-04-20",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+  },
+  {
+   "id": "fsq:4e4218ad1f6ec93e92516193",
+   "lon": 4.895796,
+   "lat": 52.362117,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Huisartsen Praktijk Reguliersgracht",
+    "addr:street": "Reguliersgracht",
+    "addr:housenumber": "78c"
+   },
+   "source": "fsq",
+   "pand": "0363100012179766",
+   "at": [
+    4.895796,
+    52.362117
+   ],
+   "refreshed": "2026-04-20",
+   "label": "Health and Medicine > Physician > Doctor's Office"
   },
   {
    "id": "fsq:4e466da5fa76a07fde58c559",
@@ -9003,6 +9262,26 @@
    "label": "Retail > Pharmacy"
   },
   {
+   "id": "fsq:4f4f6987e4b09d63cc5e5683",
+   "lon": 4.854215,
+   "lat": 52.367839,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Ouder en kind centrum",
+    "addr:street": "Magalhaensplein",
+    "addr:housenumber": "2, 1057 De Baarsjes"
+   },
+   "source": "fsq",
+   "pand": "0363100012094732",
+   "at": [
+    4.854215,
+    52.367839
+   ],
+   "refreshed": "2026-10-23",
+   "label": "Health and Medicine > Physician > Doctor's Office"
+  },
+  {
    "id": "fsq:4f5157e2e4b0639bb813c912",
    "lon": 4.899001,
    "lat": 52.366302,
@@ -9020,6 +9299,25 @@
    ],
    "refreshed": "2026-04-08",
    "label": "Arts and Entertainment > Strip Club"
+  },
+  {
+   "id": "fsq:4f5b69f4e4b0c4b688b7c8ac",
+   "lon": 4.893355,
+   "lat": 52.356136,
+   "tags": {
+    "shop": "toys",
+    "name": "Heelgoed Speelgoed",
+    "addr:street": "Gerard Doustraat",
+    "addr:housenumber": "111"
+   },
+   "source": "fsq",
+   "pand": "0363100012154401",
+   "at": [
+    4.893355,
+    52.356136
+   ],
+   "refreshed": "2024-04-03",
+   "label": "Retail > Toy Store"
   },
   {
    "id": "fsq:4f709961e4b0e20e1787d071",
@@ -9081,7 +9379,7 @@
    "lon": 4.892245,
    "lat": 52.355935,
    "tags": {
-    "shop": "laundry",
+    "shop": "tailor",
     "name": "Kerasus Kledingreparatie & Stomerij-service",
     "addr:street": "Gerard Doustraat",
     "addr:housenumber": "91"
@@ -9094,6 +9392,46 @@
    ],
    "refreshed": "2026-06-13",
    "label": "Business and Professional Services > Tailor"
+  },
+  {
+   "id": "fsq:4facb9c0e4b027422ccb098d",
+   "lon": 4.865173,
+   "lat": 52.348593,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Kindertand Olympiaplein",
+    "addr:street": "Olympiaplein",
+    "addr:housenumber": "54"
+   },
+   "source": "fsq",
+   "pand": "0363100012079805",
+   "at": [
+    4.865173,
+    52.348593
+   ],
+   "refreshed": "2026-11-05",
+   "label": "Health and Medicine > Dentist"
+  },
+  {
+   "id": "fsq:4fbf3fede4b0cd44128ea93b",
+   "lon": 4.861557,
+   "lat": 52.34645,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Tandartsenpraktijk de Parel",
+    "addr:street": "Herculesstraat",
+    "addr:housenumber": "15"
+   },
+   "source": "fsq",
+   "pand": "0363100012069533",
+   "at": [
+    4.861557,
+    52.34645
+   ],
+   "refreshed": "2026-05-27",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:4fbfb5d2e4b0b559e900146d",
@@ -9191,6 +9529,25 @@
    "label": "Retail > Fashion Retail > Men's Store"
   },
   {
+   "id": "fsq:501d6138c84cf2d1ce6031c8",
+   "lon": 4.898048,
+   "lat": 52.374718,
+   "tags": {
+    "shop": "music",
+    "name": "Red Light Records",
+    "addr:street": "Oudekerksplein",
+    "addr:housenumber": "26"
+   },
+   "source": "fsq",
+   "pand": "0363100012172036",
+   "at": [
+    4.8979884,
+    52.3748382
+   ],
+   "refreshed": "2026-11-13",
+   "label": "Retail > Record Store"
+  },
+  {
    "id": "fsq:502f80f9e4b0adcbeca8d7ef",
    "lon": 4.85552,
    "lat": 52.354023,
@@ -9263,6 +9620,26 @@
    ],
    "refreshed": "2026-10-21",
    "label": "Retail > Fashion Retail > Shoe Store"
+  },
+  {
+   "id": "fsq:508bef2b8acae8b2f79fa945",
+   "lon": 4.887119,
+   "lat": 52.365932,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Dameto Clinic",
+    "addr:street": "Keizersgracht",
+    "addr:housenumber": "467"
+   },
+   "source": "fsq",
+   "pand": "0363100012171596",
+   "at": [
+    4.887119,
+    52.365932
+   ],
+   "refreshed": "2025-02-21",
+   "label": "Health and Medicine > Physician > Doctor's Office"
   },
   {
    "id": "fsq:50af8ea3e4b0f10421e07ef8",
@@ -9340,6 +9717,26 @@
    ],
    "refreshed": "2026-10-27",
    "label": "Dining and Drinking > Restaurant"
+  },
+  {
+   "id": "fsq:5166e026e4b0043367acd3d0",
+   "lon": 4.897758,
+   "lat": 52.346488,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Echopraktijk Zuid",
+    "addr:street": "Churchill-laan",
+    "addr:housenumber": "75 A"
+   },
+   "source": "fsq",
+   "pand": "0363100012093610",
+   "at": [
+    4.897758,
+    52.346488
+   ],
+   "refreshed": "2025-12-16",
+   "label": "Health and Medicine > Physician > Doctor's Office"
   },
   {
    "id": "fsq:5167c61be4b03c0c69b55491",
@@ -9715,6 +10112,23 @@
    "label": "Retail > Smoke Shop"
   },
   {
+   "id": "fsq:5298baeb498e88e3a455596f",
+   "lon": 4.90234,
+   "lat": 52.353261,
+   "tags": {
+    "shop": "deli",
+    "name": "De Notenshop Daamen"
+   },
+   "source": "fsq",
+   "pand": "0363100012155420",
+   "at": [
+    4.90234,
+    52.353261
+   ],
+   "refreshed": "2026-11-14",
+   "label": "Retail > Food and Beverage Retail > Gourmet Store"
+  },
+  {
    "id": "fsq:52a33c0911d24b3aaef94a12",
    "lon": 4.888232,
    "lat": 52.381925,
@@ -9865,6 +10279,26 @@
    "label": "Business and Professional Services > Health and Beauty Service > Tattoo Parlor"
   },
   {
+   "id": "fsq:537ca986498ef0000bc66e97",
+   "lon": 4.853423,
+   "lat": 52.365582,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Huisartsenpraktijk Kolenberg",
+    "addr:street": "Hoofdweg",
+    "addr:housenumber": "176"
+   },
+   "source": "fsq",
+   "pand": "0363100012100167",
+   "at": [
+    4.853428,
+    52.3655322
+   ],
+   "refreshed": "2024-07-11",
+   "label": "Health and Medicine > Physician > Doctor's Office"
+  },
+  {
    "id": "fsq:53947379498e2f39905f609d",
    "lon": 4.883848,
    "lat": 52.365037,
@@ -9901,6 +10335,26 @@
    ],
    "refreshed": "2026-07-14",
    "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+  },
+  {
+   "id": "fsq:53d120b3498ebc0f08917993",
+   "lon": 4.862479,
+   "lat": 52.351025,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Tandarts Eva",
+    "addr:street": "Cornelis Krusemanstraat",
+    "addr:housenumber": "23H"
+   },
+   "source": "fsq",
+   "pand": "0363100012116176",
+   "at": [
+    4.862479,
+    52.351025
+   ],
+   "refreshed": "2025-12-01",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:53d3ea4e498e67ffa97aa1dc",
@@ -10413,6 +10867,25 @@
    "label": "Dining and Drinking > Restaurant > Deli"
   },
   {
+   "id": "fsq:56b09141498ebb06699c09a6",
+   "lon": 4.880245,
+   "lat": 52.372941,
+   "tags": {
+    "healthcare": "physiotherapist",
+    "name": "Fysio Amsterdam Centrum",
+    "addr:street": "Eerste Rozendwarsstraat",
+    "addr:housenumber": "10"
+   },
+   "source": "fsq",
+   "pand": "0363100012572099",
+   "at": [
+    4.880245,
+    52.372941
+   ],
+   "refreshed": "2025-02-21",
+   "label": "Health and Medicine > Physical Therapy Clinic"
+  },
+  {
    "id": "fsq:56d46421cd109e7f94fe9fec",
    "lon": 4.891115,
    "lat": 52.356081,
@@ -10508,6 +10981,25 @@
    "label": "Dining and Drinking > Restaurant > Pizzeria"
   },
   {
+   "id": "fsq:5759519d498ebf083fb89eb7",
+   "lon": 4.895811,
+   "lat": 52.376179,
+   "tags": {
+    "shop": "bakery",
+    "name": "Simit Sarayı",
+    "addr:street": "​Nieuwendijk",
+    "addr:housenumber": "123-125​"
+   },
+   "source": "fsq",
+   "pand": "0363100012165087",
+   "at": [
+    4.8959033,
+    52.3761418
+   ],
+   "refreshed": "2025-09-05",
+   "label": "Dining and Drinking > Bagel Shop"
+  },
+  {
    "id": "fsq:576504f2498edaf26990105c",
    "lon": 4.892674,
    "lat": 52.355543,
@@ -10582,6 +11074,26 @@
    ],
    "refreshed": "2026-09-09",
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+  },
+  {
+   "id": "fsq:57fcb34f498e3822f3b3a1c6",
+   "lon": 4.930067,
+   "lat": 52.360882,
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Ouder en Kindcentrum",
+    "addr:street": "Pontanusstraat",
+    "addr:housenumber": "278"
+   },
+   "source": "fsq",
+   "pand": "0363100012107743",
+   "at": [
+    4.9299861,
+    52.3607026
+   ],
+   "refreshed": "2026-06-18",
+   "label": "Health and Medicine > Physician > Doctor's Office"
   },
   {
    "id": "fsq:580a314438fab626fbd7eb03",
@@ -11001,7 +11513,7 @@
    "lon": 4.91355,
    "lat": 52.38937,
    "tags": {
-    "shop": "dry_cleaning",
+    "shop": "tailor",
     "name": "Karin’s Kledingreparatie",
     "addr:street": "Duizendschoonstraat",
     "addr:housenumber": "13 HS"
@@ -11071,6 +11583,25 @@
    ],
    "refreshed": "2026-05-20",
    "label": "Retail > Gift Store"
+  },
+  {
+   "id": "fsq:5a4bbaa5f870fd694c9f1643",
+   "lon": 4.895153,
+   "lat": 52.353182,
+   "tags": {
+    "healthcare": "physiotherapist",
+    "name": "Mokum fysiotherapie en training",
+    "addr:street": "Sarphatipark",
+    "addr:housenumber": "48H"
+   },
+   "source": "fsq",
+   "pand": "0363100012160734",
+   "at": [
+    4.895153,
+    52.353182
+   ],
+   "refreshed": "2026-05-26",
+   "label": "Health and Medicine > Physical Therapy Clinic"
   },
   {
    "id": "fsq:5a9aa0093ba767578ae8caa4",
@@ -11164,6 +11695,26 @@
    ],
    "refreshed": "2025-07-30",
    "label": "Retail > Flower Store"
+  },
+  {
+   "id": "fsq:5ab9f240e179102f681dd721",
+   "lon": 4.877887,
+   "lat": 52.357426,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Euler Rocha - Dentista",
+    "addr:street": "Alexander Boers",
+    "addr:housenumber": "21"
+   },
+   "source": "fsq",
+   "pand": "0363100012155894",
+   "at": [
+    4.877887,
+    52.357426
+   ],
+   "refreshed": "2026-04-30",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:5abfd0349ef8ef11769e931c",
@@ -11311,6 +11862,26 @@
    ],
    "refreshed": "2026-08-03",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
+  },
+  {
+   "id": "fsq:5bf8161c79f6c7002c80e229",
+   "lon": 4.927595,
+   "lat": 52.359747,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Modern Dental Care",
+    "addr:street": "Domselaerstraat",
+    "addr:housenumber": "82-86"
+   },
+   "source": "fsq",
+   "pand": "0363100012233614",
+   "at": [
+    4.927595,
+    52.359747
+   ],
+   "refreshed": "2026-11-13",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:5c00fc5a6adbf5002cb55e3b",
@@ -11568,6 +12139,26 @@
    ],
    "refreshed": "2024-05-07",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
+   "id": "fsq:5d7116715a2aac000800fb17",
+   "lon": 4.935539,
+   "lat": 52.350878,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Welldent Mokum",
+    "addr:street": "Middenweg",
+    "addr:housenumber": "165"
+   },
+   "source": "fsq",
+   "pand": "0363100012158982",
+   "at": [
+    4.935539,
+    52.350878
+   ],
+   "refreshed": "2026-10-02",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:5d84b1b5a128420008b455a8",
@@ -12762,6 +13353,25 @@
    "label": "Retail > Smoke Shop"
   },
   {
+   "id": "fsq:63b5aa0093cd000908b4714d",
+   "lon": 4.890291,
+   "lat": 52.367564,
+   "tags": {
+    "shop": "deli",
+    "name": "De Pindakaaswinkel",
+    "addr:street": "Heiligeweg",
+    "addr:housenumber": "38"
+   },
+   "source": "fsq",
+   "pand": "0363100012167504",
+   "at": [
+    4.890291,
+    52.367564
+   ],
+   "refreshed": "2025-12-23",
+   "label": "Retail > Food and Beverage Retail > Gourmet Store"
+  },
+  {
    "id": "fsq:63e515445de9bd419f06eca3",
    "lon": 4.898956,
    "lat": 52.350951,
@@ -12892,6 +13502,26 @@
    ],
    "refreshed": "2026-11-07",
    "label": "Retail > Marijuana Dispensary"
+  },
+  {
+   "id": "fsq:64549b3f4e67d0287fff2d54",
+   "lon": 4.95077,
+   "lat": 52.368893,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "CruQuius Family",
+    "addr:street": "Bottelarijstraat",
+    "addr:housenumber": "243"
+   },
+   "source": "fsq",
+   "pand": "0363100012247033",
+   "at": [
+    4.95077,
+    52.368893
+   ],
+   "refreshed": "2026-01-20",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:647b867259b0ec57c125ff7d",
@@ -13689,6 +14319,25 @@
    "label": "Retail > Fashion Retail > Watch Store"
   },
   {
+   "id": "fsq:68823f58669cba3de2fb04e5",
+   "lon": 4.954898,
+   "lat": 52.346519,
+   "tags": {
+    "healthcare": "physiotherapist",
+    "name": "Valpoort Sportfysiotherapie",
+    "addr:street": "Voorlandpad",
+    "addr:housenumber": "13"
+   },
+   "source": "fsq",
+   "pand": "0363100012239476",
+   "at": [
+    4.9552163,
+    52.3468566
+   ],
+   "refreshed": "2025-07-24",
+   "label": "Health and Medicine > Physical Therapy Clinic"
+  },
+  {
    "id": "fsq:688cda5dc13c4c10060f5e0d",
    "lon": 4.890375,
    "lat": 52.367605,
@@ -13851,7 +14500,7 @@
    "lon": 4.897732,
    "lat": 52.347083,
    "tags": {
-    "shop": "dry_cleaning",
+    "shop": "tailor",
     "name": "De Oranje Scharen",
     "addr:street": "Schipbeekstraat",
     "addr:housenumber": "42"
@@ -14007,6 +14656,26 @@
    ],
    "refreshed": "2026-08-24",
    "label": "Retail > Gift Store"
+  },
+  {
+   "id": "fsq:69b7d17df46f2a03fd9b218b",
+   "lon": 4.874742,
+   "lat": 52.35669,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Jacob Obrecht Tandarts",
+    "addr:street": "Jacob Obrechtstraat",
+    "addr:housenumber": "16 C, 1071 KL Amsterdam"
+   },
+   "source": "fsq",
+   "pand": "0363100012236714",
+   "at": [
+    4.874742,
+    52.35669
+   ],
+   "refreshed": "2026-03-16",
+   "label": "Health and Medicine > Dentist"
   },
   {
    "id": "fsq:69d3904c4d059409382e3f51",
@@ -14551,7 +15220,7 @@
  ],
  "provenance": {
   "horeca": "Gemeente Amsterdam, horeca exploitatievergunningen (api.data.amsterdam.nl/v1/horeca/exploitatievergunning), CC BY 4.0, fetched 2026-11-15",
-  "atp": "All the Places run 2026-10-31-13-32-34 (alltheplaces-data.openaddresses.io, output CC0-1.0), spiders: albert_heijn_nl, dirk_nl, plus_nl, spar_nl, vomar_nl, ekoplaza_nl, gall_and_gall_nl, primera_nl, bruna_nl, blokker_nl, xenos_nl, praxis_nl, action, hema, zeeman, hunkemoller, rituals, new_york_pizza_nl_de, dominos_pizza_nl, kfc_nl; empty this run: jumbo_nl, etos_nl, douglas_nl",
+  "atp": "All the Places run 2026-12-05-13-32-33 (alltheplaces-data.openaddresses.io, output CC0-1.0), spiders: albert_heijn_nl, jumbo_nl, dirk_nl, plus_nl, spar_nl, vomar_nl, ekoplaza_nl, etos_nl, gall_and_gall_nl, primera_nl, bruna_nl, blokker_nl, xenos_nl, douglas_nl, praxis_nl, action, hema, zeeman, hunkemoller, rituals, new_york_pizza_nl_de, dominos_pizza_nl, kfc_nl; empty this run: none; empty in this run, read from an earlier one: jumbo_nl from 2026-11-21-13-32-33, vomar_nl from 2026-11-28-13-32-35, etos_nl from 2026-11-21-13-32-33, douglas_nl from 2026-11-21-13-32-33",
   "fsq": "Foursquare OS Places dt=2026-11-17 (Hugging Face foursquare/fsq-os-places, Apache-2.0), fetched 2026-11-29; open, refreshed since 2024-01-01, inner-city box"
  }
 }
