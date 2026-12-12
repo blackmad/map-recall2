@@ -325,11 +325,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
   if (c19Design?.head) building.openings = { ...building.openings, c19Head: { head: c19Design.head, ...(c19Design.keystone ? { keystone: true as const } : {}) } };
   // Lane C: the openings this pand draws with the window flags at 0, for every wall extra that is not window trim.
-  if (bay.zerosVariant) {
-    const zeros = bayVariantOpenings({ ...bay.zerosVariant, kind: 'upper' }, look as Look);
-    // A pand that keeps its zeros door cell (bayLook zerosDoor) keeps that cell's door and door-bay window for its trim too.
-    building.openings = { ...building.openings, ...(bay.zerosDoor ? { door: zeros.door, doorWindow: zeros.doorWindow } : {}), zeros };
-  }
+  if (bay.zerosVariant) building.openings = { ...building.openings, zeros: bayVariantOpenings({ ...bay.zerosVariant, kind: 'upper' }, look as Look) };
   plain = bay.plain; roofBase = BAY_LAYER_COUNT; layout = bay.layout; building.plainLayer = bay.plain;
   quietGround = bay.quietGround ?? bayLayer(bay.archetype, bay.style, 'ground');
   if ((FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) && p.facadeStyle !== bay.layout) building.period = p.facadeStyle as FacadeStyle;

@@ -47,6 +47,9 @@ export type ExtraContext = {
   streetSide?: boolean;
   /** Where this building's painted windows and door sit in a bay (facadeOpenings.ts). Absent: guessed from id and style. */
   openings?: Openings;
+  /** Lane C (the window flags on, facadeExtras.ts dressWall): a part that hangs on a window (WINDOW_PARTS) is drawn on
+   *  the windows the zeros openings chose, at the width, sill and head of the window actually drawn (windowPartPlan). */
+  windowFit?: true;
   /** The ground floor is a shopfront: no ground-floor window dressing. */
   shopfront?: boolean;
   /** Wall-extra component ids the monuments register states for this pand: their dice are set to certain (registerRecipe.ts). */

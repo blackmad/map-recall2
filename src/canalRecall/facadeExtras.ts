@@ -20,7 +20,7 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
-import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans } from './facadeOrnaments.js';
+import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn } from './feedbackLateFlags.js';
 
@@ -110,6 +110,12 @@ const pickOf = <T>(list: readonly T[], r: number) => list[Math.floor(r * list.le
 // --- Wall helpers -----------------------------------------------------------------
 const bayCentre = (l: WallLayout, i: number) => (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM;
 /** Window centres across the bays: the painted windows of this building's first upper storey. */
+/** One French balcony: a stone sill slab, two rails and its bars. */
+function julietAt(c: ExtraContext, s: ExtraSink, x: number, hw: number, z: number, bars: readonly number[]): void {
+  s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
+  s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
+  for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+}
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
   return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
@@ -126,8 +132,8 @@ const JULIET_SIDE_M = 0.08;
 /** Window-grille bar pitch (m): wrought bars a hand apart. */
 const GRILLE_PITCH_M = 0.14;
 /** Bar offsets across a railing or grille of half-width `hw`: evenly at about `pitch`, the ends kept 6 cm in. */
-export function railBars(hw: number, pitch = 0.33): number[] {
-  const span = Math.max(0, 2 * hw - 0.12), n = Math.max(2, Math.round(span / pitch) + 1);
+export function railBars(hw: number, pitch = 0.33, count?: number): number[] {
+  const span = Math.max(0, 2 * hw - 0.12), n = count ?? Math.max(2, Math.round(span / pitch) + 1);
   return Array.from({ length: n }, (_, i) => -span / 2 + (span * i) / (n - 1));
 }
 /** `?extrasGrid=1`: the ground storey's windows (not the door bays' or a shop's), from a described row's boxes under the
@@ -220,11 +226,13 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Flowers and green --------------------------------------------------------
   { id: 'flower-boxes', styles: ALL, p: 0.25, build: (c, s, r) => {
     const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return;
+    if (c.windowFit) { for (const [i, q] of windowPartPlan('flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.25; s.box(c.f, q.a0, q.a1, 0, 0.3, t - 0.25, t, WOOD, true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf(FLOWERS, r + i * 0.17)); } return; }
     // flowerFit (default on, `?flowerFit=0` off): no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
     const fit = flowerFitOn() ? windowSpans(c, 0) : null;
     for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {
     const z = c.base + 0.95;
+    if (c.windowFit) { for (const [i, q] of windowPartPlan('ground-flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.22; s.box(c.f, q.a0, q.a1, 0, 0.28, t - 0.22, t, '#3a3f45', true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } return; }
     if (flowerFitOn()) { groundFlowerBoxesFit(c, s, r, z); return; }
     for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
   { id: 'geveltuin', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s, r) => {
@@ -244,14 +252,13 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- 19th century -----------------------------------------------------------------
   { id: 'juliet-balcony', group: 'balcony', styles: ['c19', 'school'], p: 0.3, build: (c, s) => {
     if (c.layout.storeys < 2) return; const z = storeyZ(c, 1) + 0.05;
+    // Lane C: on the drawn window's width, with the bars the zeros railing had (a wider pitch, not more triangles).
+    if (c.windowFit) { for (const q of windowPartPlan('juliet-balcony', c, 0)!.parts) julietAt(c, s, q.x, (q.a1 - q.a0) / 2, z, railBars((q.a1 - q.a0) / 2, 0.33, extrasGridOn() ? railBars(q.zerosW / 2).length : 4)); return; }
     // An openwork railing (top rail, foot rail, bars) rather than a solid plate, which read as a black box.
     // `?extrasGrid=1` (feedback 31ab9a46): on the storey's own painted windows, as wide as each (julietSpans).
     const spans = extrasGridOn() ? julietSpans(c) : windowXs(c).slice(0, 4).map(x => ({ x, hw: 0.6 }));
     for (const { x, hw } of spans) {
-      const bars = hw === 0.6 ? [-0.5, -0.17, 0.17, 0.5] : railBars(hw);
-      s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
-      s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
-      for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+      julietAt(c, s, x, hw, z, hw === 0.6 ? [-0.5, -0.17, 0.17, 0.5] : railBars(hw));
     } } },
   { id: 'bay-window', group: 'oriel', styles: ['c19', 'school'], p: 0.2, build: (c, s) => {
     if (c.layout.storeys < 1 || c.f.len < 5) return;
@@ -291,6 +298,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // described house; nothing read says a house has grilles), a register can still state them; drawn over the ground
   // storey's own windows, the bars spread over each window's width and height (grilleSpans).
   { id: 'window-grilles', styles: ['school', 'c19'], get p() { return extrasGridOn() ? 0 : 0.15; }, build: (c, s) => {
+    if (c.windowFit) { for (const q of windowPartPlan('window-grilles', c, 0)!.parts) for (const x of railBars((q.a1 - q.a0) / 2 - 0.04, GRILLE_PITCH_M, extrasGridOn() ? railBars(q.zerosW / 2 - 0.04, GRILLE_PITCH_M).length : 5)) s.box(c.f, q.x + x - 0.02, q.x + x + 0.02, 0.04, 0.08, q.z0, q.z1, IRON); return; }
     if (extrasGridOn()) { for (const w of grilleSpans(c)) for (const x of railBars(w.hw - 0.04, GRILLE_PITCH_M)) s.box(c.f, w.x + x - 0.02, w.x + x + 0.02, 0.04, 0.08, w.z0, w.z1, IRON); return; }
     const d = doorX(c); for (const x of windowXs(c).slice(0, 4)) { if (d != null && Math.abs(x - d) < 0.8) continue; for (let k = -2; k <= 2; k++) s.box(c.f, x + k * 0.22 - 0.02, x + k * 0.22 + 0.02, 0.04, 0.08, c.base + 0.8, c.base + 2.4, IRON); } } },
   // --- Postwar / modern ------------------------------------------------------------------
@@ -407,6 +415,67 @@ const definingWall = (c: ExtraContext) => isStreetWall(c) && !!(c.recipe?.shopCa
  * changes window trim and nothing else (Nassaukade 506 row, 2026-12-12: a narrower window let a bay window fit).
  */
 export const WINDOW_TRIM_COMPONENTS: ReadonlySet<string> = new Set(['window-sills', 'white-lintels', 'stucco-hoods', 'white-window-frames', 'eared-surrounds']);
+/**
+ * The parts that hang on a window (lane C, 2026-12-12): with the window flags on, the zeros wall decides which exist and on
+ * which windows; each then takes the width, sill and head of the window drawn (windowPartPlan), or is dropped when at that
+ * width it would run into its neighbour or off the wall. It keeps the zeros part's bars (a wider pitch) and the room the zeros
+ * run gave it, so it draws as many triangles. Every other part keeps its zeros position exactly.
+ */
+export const WINDOW_PARTS: ReadonlySet<string> = new Set(['juliet-balcony', 'flower-boxes', 'ground-flower-boxes', 'window-grilles', 'iron-balconies']);
+/** Clear wall between two window parts, and at the wall's ends (m). */
+const WINDOW_PART_GAP_M = 0.02;
+export type WindowPart = { x: number; a0: number; a1: number; z0: number; z1: number; storey: number; zerosW: number; drawnW: number };
+/** The windows a part stands on, chosen on the zeros openings, sized on the drawn ones (`c.openings`). */
+/** `fits`: no part runs into its neighbour or off the wall. `missing`: zeros windows with no drawn window on their axis
+ *  (a grille the zeros wall hung over a shopfront or a door bay): no part there. */
+export function windowPartPlan(id: string, c: ExtraContext, r: number): { parts: WindowPart[]; fits: boolean; missing: number } | null {
+  if (!WINDOW_PARTS.has(id)) return null;
+  const zc = zerosContext(c), drawn = (k: number) => windowSpans(c, k);
+  const at = (k: number, x: number) => drawn(k).reduce<Span | null>((b, w) => !b || Math.abs(w.x - x) < Math.abs(b.x - x) ? w : b, null);
+  const parts: WindowPart[] = [];
+  let missing = 0;
+  const push = (k: number, x: number, margin: number, zerosW: number, z: (w: Span) => [number, number]) => {
+    // The drawn window on the zeros one's axis: the same bay, its axis moved at most a quarter bay (the door-bay window moved 6 cm).
+    const w = at(k, x); if (!w || Math.abs(w.x - x) > c.layout.bayWidthM / 4) { missing++; return; }
+    const [z0, z1] = z(w); parts.push({ x: w.x, a0: w.x - w.hw - margin, a1: w.x + w.hw + margin, z0, z1, storey: k, zerosW, drawnW: 2 * w.hw });
+  };
+  if (id === 'juliet-balcony') {
+    if (c.layout.storeys < 2) return { parts, fits: true, missing };
+    const z = storeyZ(c, 1) + 0.05, zs = extrasGridOn() ? julietSpans(zc) : windowXs(zc).slice(0, 4).map(x => ({ x, hw: 0.6 }));
+    for (const s of zs) push(1, s.x, JULIET_SIDE_M, 2 * s.hw, () => [z, z + 0.94]);
+  } else if (id === 'flower-boxes') {
+    const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return { parts, fits: true, missing };
+    const fit = flowerFitOn() ? windowSpans(zc, 0) : null;
+    for (const x of windowXs(zc).slice(0, 4)) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; push(0, x, 0.05, 1, w => [w.z0 - 0.25, w.z0 + 0.2]); }
+  } else if (id === 'ground-flower-boxes') {
+    const z = c.base + 0.95;
+    if (flowerFitOn()) {
+      if (zc.shopfront || !zc.groundLevel) return { parts, fits: true, missing };
+      const doors = doorSpans(zc);
+      for (const w of windowSpans(zc, -1).slice(0, 3)) { if (w.z0 < z - 0.05 || doors.some(d => Math.abs(w.x - d.x) < d.hw + 0.55)) continue; push(-1, w.x, 0.05, 1, d => [d.z0 - 0.22, d.z0 + 0.22]); }
+    } else for (const x of windowXs(zc).slice(0, 3)) { if (doorX(zc) != null && Math.abs(x - (doorX(zc) as number)) < 0.8) continue; push(-1, x, 0.05, 1, d => [d.z0 - 0.22, d.z0 + 0.22]); }
+  } else if (id === 'window-grilles') {
+    if (extrasGridOn()) for (const w of grilleSpans(zc)) push(-1, w.x, 0, 2 * w.hw, d => [d.z0, d.z1]);
+    else { const d = doorX(zc); for (const x of windowXs(zc).slice(0, 4)) { if (d != null && Math.abs(x - d) < 0.8) continue; push(-1, x, 0, 0.92, g => [g.z0, g.z1]); } }
+  } else if (id === 'iron-balconies') {
+    if (c.layout.storeys < 1) return { parts, fits: true, missing };
+    const per = openingsOf(zc).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
+    for (let k = 0; k < Math.min(3, c.layout.storeys); k++) windowSpans(zc, k).forEach((w, i) => { if (all || i % per === pick) push(k, w.x, 0.12, 2 * w.hw + 0.24, d => [d.z0 - 0.42, d.z0 + 0.92]); });
+  }
+  const byRow = new Map<number, WindowPart[]>();
+  for (const q of parts) byRow.set(q.storey, [...byRow.get(q.storey) ?? [], q]);
+  let fits = true;
+  for (const row of byRow.values()) {
+    row.sort((a, b) => a.a0 - b.a0);
+    if (row[0].a0 < WINDOW_PART_GAP_M || row[row.length - 1].a1 > c.f.len - WINDOW_PART_GAP_M) fits = false;
+    for (let i = 1; i < row.length; i++) if (row[i].a0 - row[i - 1].a1 < WINDOW_PART_GAP_M) fits = false;
+  }
+  return { parts, fits, missing };
+}
+/** Window parts dropped (lane C census): `id` when the drawn windows left no room, `id:no-window` when no zeros window it hung
+ *  on is drawn. */
+export const windowPartDrops: { record: null | ((c: ExtraContext, id: string) => void) } = { record: null };
+
 /** A wall drawn under the window flags: its openings carry the zeros ones (facadeOpenings Openings.zeros) or a c19 head. */
 const flaggedWall = (c: ExtraContext) => !!(c.openings?.zeros || c.openings?.c19Head);
 /** The same wall as the flags at 0 see it. */
@@ -589,10 +658,15 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (atomic) sink.begin();
     if (sink.contact) sink.contact.crown = comp.group === 'crown';
     const trim = !!replay && !forced;
+    const r = hash01(`${seed}:${comp.id}:v`);
+    // A part that hangs on a window takes the drawn window's size (windowPartPlan), or is dropped when it no longer fits.
+    const onWindow = forced && WINDOW_PARTS.has(comp.id) && flaggedWall(c);
+    const plan = onWindow ? windowPartPlan(comp.id, c, r)! : null;
+    if (plan && (!plan.fits || !plan.parts.length)) { if (atomic) sink.commit(); if (sink.contact) sink.contact.crown = false; windowPartDrops.record?.(c, plan.fits ? `${comp.id}:no-window` : comp.id); continue; }
     if (trim) sink.budget = sink.tris.length + Math.max(0, replay!.trimTris - (state.trim ?? 0));
     else if (forced) sink.budget = sink.tris.length + (replay!.rooms[comp.id] ?? 0);
     const room = sink.room();
-    comp.build(forced ? zc : c, sink, hash01(`${seed}:${comp.id}:v`));
+    comp.build(onWindow ? { ...c, windowFit: true } : forced ? zc : c, sink, r);
     if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
     if (sink.contact) sink.contact.crown = false;
     if (atomic && !sink.commit()) continue;
