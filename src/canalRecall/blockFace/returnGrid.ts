@@ -524,86 +524,108 @@ export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: n
 }
 
 type WallFrame = { la: number[]; d: number[]; nL: number[]; tops: { off: number }[]; pandId: string };
-/** Quads on the return wall's plane (s along the wall, y up, z out from it) and the meshes that carry them. */
+/** Faces on and through the return wall (s along the wall, y up, z out from its face) and the meshes that carry them. */
 function wallPainter(group: T.Group, inv: T.Matrix4, w: WallFrame) {
   const off = w.tops.reduce((s, x) => s + x.off, 0) / w.tops.length;
   const P = (s: number, y: number, z: number) => [w.la[0] + w.d[0] * s + w.nL[0] * (off + z), y, w.la[1] + w.d[1] * s + w.nL[1] * (off + z)];
-  // Counter-clockwise seen from outside (normal along nL): (s0,y0) (s1,y0) (s1,y1) faces d x up = (-d.z, 0, d.x) in
-  // [x, y, z]; flip when that points into the wall. Round 50: the sign was inverted, so every return door, window and
-  // band faced in and the game (single-sided) culled them; the Node raster draws both sides and hid it.
-  const flip = -w.d[1] * w.nL[0] + w.d[0] * w.nL[1] < 0;
-  const quad = (out: number[], s0: number, s1: number, y0: number, y1: number, z: number) => {
-    const q = [P(s0, y0, z), P(s1, y0, z), P(s1, y1, z), P(s0, y1, z)], tri = flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3];
+  const OUT = [w.nL[0], 0, w.nL[1]], ALONG = [w.d[0], 0, w.d[1]];
+  /**
+   * Two triangles over the loop q0..q3, wound so their normal points along `want`: what the game's back-face culling sees.
+   * Round 50: a hand-derived flip sign was inverted and every return opening faced into the wall (culled in game, drawn by
+   * the double-sided Node raster); the winding is now read off the geometry.
+   */
+  const face = (out: number[], q: number[][], want: number[]) => {
+    const u = q[1].map((x, k) => x - q[0][k]), v = q[2].map((x, k) => x - q[0][k]);
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const tri = n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
     for (const k of tri) out.push(...q[k]);
   };
-  /** A horizontal strip at height y from the wall out to z, facing down (a band's soffit). */
-  const soffit = (out: number[], s0: number, s1: number, y: number, z: number) => {
-    // (s0,y,0) (s1,y,0) (s1,y,z) has normal z (d x nL): down when the wall quads are unflipped.
-    const q = [P(s0, y, 0), P(s1, y, 0), P(s1, y, z), P(s0, y, z)], tri = flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3];
-    for (const k of tri) out.push(...q[k]);
-  };
-  const add = (pos: number[], colour: string, surface: string, name: string) => {
+  /** A rectangle parallel to the wall at depth z (negative: inside the wall's face), facing out. */
+  const quad = (out: number[], s0: number, s1: number, y0: number, y1: number, z: number) => face(out, [P(s0, y0, z), P(s1, y0, z), P(s1, y1, z), P(s0, y1, z)], OUT);
+  /** A horizontal strip at height y from depth z0 to z1, facing up (dir +1) or down (-1). */
+  const flat = (out: number[], s0: number, s1: number, y: number, z0: number, z1: number, dir: 1 | -1) => face(out, [P(s0, y, z0), P(s1, y, z0), P(s1, y, z1), P(s0, y, z1)], [0, dir, 0]);
+  /** A vertical strip across the wall at s from depth z0 to z1, facing along the wall towards larger s (dir +1) or smaller (-1). */
+  const jamb = (out: number[], s: number, y0: number, y1: number, z0: number, z1: number, dir: 1 | -1) => face(out, [P(s, y0, z0), P(s, y1, z0), P(s, y1, z1), P(s, y0, z1)], ALONG.map(x => x * dir));
+  const addWith = (pos: number[], material: T.Material, userData: Record<string, unknown>, name: string) => {
     if (!pos.length) return 0;
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: colour, roughness: 0.8 }));
-    m.name = name; m.userData = { component: 'shell', surface, pandId: w.pandId, chunkReturn: true };
+    const m = new T.Mesh(g, material);
+    m.name = name; m.userData = { component: 'shell', pandId: w.pandId, chunkReturn: true, ...userData };
     m.applyMatrix4(inv); group.add(m);
     return pos.length / 9;
   };
-  return { quad, soffit, add };
+  const add = (pos: number[], colour: string, surface: string, name: string) => addWith(pos, new T.MeshStandardMaterial({ color: colour, roughness: 0.8 }), { surface }, name);
+  return { quad, flat, jamb, add, addWith };
 }
 
+/** A ground opening on the return: a rectangle cut through the wall (s along it, y up), its glazing bars at `bars` (s). */
+export interface ReturnOpening { kind: 'window' | 'transom' | 'door'; s0: number; s1: number; y0: number; y1: number; bars: number[] }
 /**
- * A stated ground's openings as geometry (round 3): per window bay a frame, its glass and, for a wide window, two
- * side-light mullions; a transom row of small panes over every window and door bay; a band along the facing's top (trim, the frames' slot: a painted moulding).
- * Heights are the statement's, measured off the panorama from the ground storey's floor; triangles added.
+ * Return openings stand in holes (round 52), as the kit's fronts do: the hole's reveals run `revealM` into the wall, a frame
+ * ring and its bars stand `frameInM` in, the glass (or the door leaf, `leafInM`) fills the hole at the back. The GLB audit
+ * (landmarks/geometryAudit.ts) fails parallel faces under 3 cm apart over each other (zfight, zfight-tight) and any opening
+ * part off the building: here nothing lies on the wall's face, frame and glass are 7 cm apart (door 5 cm), and every part
+ * touches its reveals. A door stands on a `thresholdM` step of wall: a hole notched into the wall's foot leaves the leaf outside
+ * the wall's silhouette (opening-outside), an enclosed one does not.
  */
-function addStatedGround(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, w: WallFrame & { sa: number; sb: number; bayM: number; yg0: number; topY: number; frame: string }): number {
-  const g = plan.geom!, c = STATED_GROUND, wp = wallPainter(group, inv, w);
-  const trTop = w.topY - (g.band?.heightM ?? 0), trBot = trTop - g.transomM;
-  const frame: number[] = [], glass: number[] = [], band: number[] = [];
-  plan.bays?.forEach((kind, j) => {
+export const RETURN_RECESS = { revealM: 0.1, frameInM: 0.03, leafInM: 0.08, frameM: 0.07, barM: 0.06, minSideM: 0.15, thresholdM: 0.12 } as const;
+
+/** The plan's ground openings on one return (stated: windows, transom lights, doors; copied: its doors). */
+export function returnOpenings(plan: ReturnGroundPlan, w: { sa: number; bayM: number; yg0: number; groundM: number; topY: number }): ReturnOpening[] {
+  const g = plan.geom, c = STATED_GROUND, R = RETURN_RECESS, out: ReturnOpening[] = [];
+  if (!plan.bays) return out;
+  const trTop = g ? w.topY - (g.band?.heightM ?? 0) : w.topY, trBot = g ? trTop - g.transomM : trTop;
+  const headY = g ? trBot - 0.06 : w.yg0 + w.groundM - 0.25;
+  const dy0 = w.yg0 + R.thresholdM, dw = Math.min(plan.door?.widthM ?? 1.0, w.bayM - 2 * R.minSideM), dh = Math.min(plan.door?.heightM ?? 2.3, headY - dy0);
+  plan.bays.forEach((kind, j) => {
     const mid = w.sa + (j + 0.5) * w.bayM;
+    if (kind === 'door' && dw >= 0.6 && dh >= 1.8) out.push({ kind: 'door', s0: mid - dw / 2, s1: mid + dw / 2, y0: dy0, y1: dy0 + dh, bars: [] });
+    if (!g) return;
     if (kind === 'window') {
-      const ww = Math.min(plan.window?.widthM ?? 1.2, 0.85 * w.bayM), y0 = w.yg0 + g.sillM, y1 = Math.min(y0 + (plan.window?.heightM ?? 1.5), trBot - 0.05);
-      if (y1 - y0 < 0.4) return;
-      wp.quad(frame, mid - ww / 2, mid + ww / 2, y0, y1, RETURN_DOOR.frameProudM);
-      wp.quad(glass, mid - ww / 2 + RETURN_DOOR.frameM, mid + ww / 2 - RETURN_DOOR.frameM, y0 + RETURN_DOOR.frameM, y1 - RETURN_DOOR.frameM, RETURN_DOOR.leafProudM);
+      const ww = Math.min(plan.window?.widthM ?? 1.2, 0.85 * w.bayM), y0 = w.yg0 + g.sillM, y1 = Math.min(y0 + (plan.window?.heightM ?? 1.5), trBot - 0.06);
       // Mullions only where stated: equal lights, or a narrow side light either side of a wide pane.
-      const xs = g.sideLightsM && ww > 2 * g.sideLightsM + 0.4 ? [mid - ww / 2 + g.sideLightsM, mid + ww / 2 - g.sideLightsM] : Array.from({ length: g.lights - 1 }, (_, k) => mid - ww / 2 + ww * (k + 1) / g.lights);
-      for (const x of xs) wp.quad(frame, x - c.mullionM / 2, x + c.mullionM / 2, y0, y1, RETURN_DOOR.leafProudM + 0.005);
+      const bars = g.sideLightsM && ww > 2 * g.sideLightsM + 0.4 ? [mid - ww / 2 + g.sideLightsM, mid + ww / 2 - g.sideLightsM] : Array.from({ length: g.lights - 1 }, (_, k) => mid - ww / 2 + ww * (k + 1) / g.lights);
+      if (y1 - y0 >= 0.4) out.push({ kind: 'window', s0: mid - ww / 2, s1: mid + ww / 2, y0, y1, bars });
     }
-    if (g.transomM && kind !== 'panel') {
-      const tw = w.bayM - 0.3, n = Math.max(2, Math.round(tw / c.paneM)), pw = (tw - 0.06 * (n + 1)) / n;
-      wp.quad(frame, mid - tw / 2, mid + tw / 2, trBot, trTop, RETURN_DOOR.frameProudM);
-      for (let k = 0; k < n; k++) { const x0 = mid - tw / 2 + 0.06 + k * (pw + 0.06); wp.quad(glass, x0, x0 + pw, trBot + 0.05, trTop - 0.05, RETURN_DOOR.leafProudM); }
+    if (g.transomM >= 0.2 && kind !== 'panel') {
+      const tw = w.bayM - 0.3, n = Math.max(2, Math.round(tw / c.paneM));
+      out.push({ kind: 'transom', s0: mid - tw / 2, s1: mid + tw / 2, y0: trBot, y1: trTop - 0.04, bars: Array.from({ length: n - 1 }, (_, k) => mid - tw / 2 + tw * (k + 1) / n) });
     }
   });
-  let tris = wp.add(frame, w.frame, 'trim', 'shell/return-window-frame') + wp.add(glass, c.glass, 'glass', 'shell/return-window-glass');
-  if (g.band) {
-    wp.quad(band, w.sa, w.sb, w.topY - g.band.heightM, w.topY, c.bandProudM);
-    wp.soffit(band, w.sa, w.sb, w.topY - g.band.heightM, c.bandProudM);
-    tris += wp.add(band, g.band.colour, 'trim', 'shell/return-band');
+  return out.filter(o => o.s1 - o.s0 > 2 * R.frameM + 0.1);
+}
+
+/** Draw the openings in their holes (reveals, frame ring, bars, glass or leaf) and a stated band; triangles added. */
+function addReturnOpenings(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, ops: ReturnOpening[], w: WallFrame & { sa: number; sb: number; topY: number; frame: string; reveal: T.Material; revealData: Record<string, unknown> }): number {
+  const R = RETURN_RECESS, wp = wallPainter(group, inv, w);
+  const reveal: number[] = [], frame: number[] = [], glass: number[] = [], doorFrame: number[] = [], leaf: number[] = [];
+  for (const o of ops) {
+    const door = o.kind === 'door', f = R.frameM, zf = -R.frameInM, ring = door ? doorFrame : frame;
+    // Reveals face into the hole: the jambs across, the head down, the sill (a door's threshold) up.
+    wp.jamb(reveal, o.s0, o.y0, o.y1, 0, -R.revealM, 1);
+    wp.jamb(reveal, o.s1, o.y0, o.y1, 0, -R.revealM, -1);
+    wp.flat(reveal, o.s0, o.s1, o.y1, 0, -R.revealM, -1);
+    wp.flat(reveal, o.s0, o.s1, o.y0, 0, -R.revealM, 1);
+    wp.quad(door ? leaf : glass, o.s0, o.s1, o.y0, o.y1, door ? -R.leafInM : -R.revealM);
+    // The frame ring: full-height sides, head and sill between them (no two frame faces over each other).
+    wp.quad(ring, o.s0, o.s0 + f, o.y0, o.y1, zf);
+    wp.quad(ring, o.s1 - f, o.s1, o.y0, o.y1, zf);
+    wp.quad(ring, o.s0 + f, o.s1 - f, o.y1 - f, o.y1, zf);
+    if (!door) wp.quad(ring, o.s0 + f, o.s1 - f, o.y0, o.y0 + f, zf);
+    for (const x of o.bars) wp.quad(ring, x - R.barM / 2, x + R.barM / 2, o.y0 + (door ? 0 : f), o.y1 - f, zf);
+  }
+  let tris = wp.addWith(reveal, w.reveal, { surface: 'wall', ...w.revealData }, 'shell/return-reveal')
+    + wp.add(frame, w.frame, 'trim', 'shell/return-window-frame') + wp.add(glass, STATED_GROUND.glass, 'glass', 'shell/return-window-glass')
+    + wp.add(doorFrame, plan.door?.frame ?? '#ece9e0', 'trim', 'shell/return-door-frame') + wp.add(leaf, plan.door?.leaf ?? '#1e1e1e', 'door', 'shell/return-door-leaf');
+  const band = plan.geom?.band;
+  if (band) {
+    const b: number[] = [], y0 = w.topY - band.heightM, z = STATED_GROUND.bandProudM;
+    wp.quad(b, w.sa, w.sb, y0, w.topY, z);
+    wp.flat(b, w.sa, w.sb, y0, 0, z, -1);
+    wp.flat(b, w.sa, w.sb, w.topY, 0, z, 1);
+    tris += wp.add(b, band.colour, 'trim', 'shell/return-band');
   }
   return tris;
-}
-
-/** The door's leaf stands this far proud of the return wall, its frame a little less (m). */
-export const RETURN_DOOR = { frameProudM: 0.02, leafProudM: 0.035, frameM: 0.07, minSideM: 0.15 } as const;
-/** Draw the plan's doors on the return (a frame and a leaf quad per door bay, centred, on the wall plane); triangles added. */
-function addReturnDoors(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, w: WallFrame & { sa: number; bayM: number; yg0: number; groundM: number; headY?: number }): number {
-  if (!plan.bays?.includes('door')) return 0;
-  const c = RETURN_DOOR, wp = wallPainter(group, inv, w), quad = wp.quad;
-  const dw = Math.min(plan.door?.widthM ?? 1.0, w.bayM - 2 * c.minSideM), dh = Math.min(plan.door?.heightM ?? 2.3, (w.headY ?? w.yg0 + w.groundM - 0.25) - w.yg0 - 0.02);
-  if (dw < 0.6 || dh < 1.8) return 0;
-  const frame: number[] = [], leaf: number[] = [];
-  plan.bays.forEach((kind, j) => {
-    if (kind !== 'door') return;
-    const mid = w.sa + (j + 0.5) * w.bayM, y0 = w.yg0 + 0.02;
-    quad(frame, mid - dw / 2, mid + dw / 2, y0, y0 + dh, c.frameProudM);
-    quad(leaf, mid - dw / 2 + c.frameM, mid + dw / 2 - c.frameM, y0, y0 + dh - c.frameM, c.leafProudM);
-  });
-  return wp.add(frame, plan.door?.frame ?? '#ece9e0', 'trim', 'shell/return-door-frame') + wp.add(leaf, plan.door?.leaf ?? '#1e1e1e', 'door', 'shell/return-door-leaf');
 }
 
 const compass = (n: readonly number[]) => Math.round(((Math.atan2(n[0], n[1]) * 180 / Math.PI) + 360) % 360);
@@ -688,6 +710,9 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
       groundPlan.bays.forEach((kind, j) => { if (kind === 'window') rects.push({ rect: { s0: sa + j * gBayM, s1: sa + (j + 1) * gBayM, y0: yg0, y1: y0 }, pos: groundPos, nrm: groundNrm }); });
       if (groundPlan.finish) rects.push({ rect: { s0: sa, s1: sb, y0: yg0, y1: y0 }, pos: finishPos, nrm: finishNrm });
     }
+    // The openings' holes come first: whatever wall, grid or facing lies there is cut away (round 52, RETURN_RECESS).
+    const openings = groundPlan?.bays ? returnOpenings(groundPlan, { sa, bayM: gBayM, yg0, groundM: h[groundN - 1], topY: gTop }) : [];
+    rects.unshift(...openings.map(o => ({ rect: { s0: o.s0, s1: o.s1, y0: o.y0, y1: o.y1 }, pos: [] as number[], nrm: [] as number[] })));
     const lo = Math.min(...rects.map(r => r.rect.y0));
     let colour: T.Color | null = null, wallMat: T.MeshStandardMaterial | null = null, added = 0;
     const meshes: T.Mesh[] = [];
@@ -777,9 +802,9 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
           fm.applyMatrix4(inv); group.add(fm);
         }
         const wall = { la, d, nL, tops, pandId: facts.pandId };
-        const headY = geom ? gTop - (geom.band?.heightM ?? 0) - geom.transomM : undefined;
-        report.trianglesAdded += addReturnDoors(group, inv, groundPlan, { ...wall, sa, bayM: gBayM, yg0, groundM: h[groundN - 1], ...(headY !== undefined ? { headY } : {}) });
-        if (geom) report.trianglesAdded += addStatedGround(group, inv, groundPlan, { ...wall, sa, sb, bayM: gBayM, yg0, topY: gTop, frame: groundPlan.frame ?? frame ?? '#ece9e0' });
+        // The reveals are the facing the holes cut: the render where there is one, else the wall's own material.
+        const reveal: T.Material = gm ?? wallMat ?? new T.MeshStandardMaterial({ color: colour ?? '#8a5a44', roughness: 0.9 });
+        if (openings.length || geom?.band) report.trianglesAdded += addReturnOpenings(group, inv, groundPlan, openings, { ...wall, sa, sb, topY: gTop, frame: groundPlan.frame ?? frame ?? '#ece9e0', reveal, revealData: gm && geom ? { returnSlot: 'stucco' } : {} });
         ground = { ...ground, ...(gExtras && groundPos.length ? { grid: gExtras } : {}) };
       }
     }

@@ -2,6 +2,7 @@
 // node --import tsx --test <this file>
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {NodeIO} from '@gltf-transform/core';
@@ -13,6 +14,8 @@ import {compileBlockFace} from './compile.ts';
 import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, splitTriangle, statedGroundBays} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
 import {rearEdges} from './rear.ts';
+import {geometryAudit, regressions} from '../landmarks/geometryAudit.ts';
+import {loadMaterialSoup} from '../../../scripts/landmarks/material-soup.ts';
 import {slotForMaterial} from '../look/cityLook.ts';
 import {paintsWindowGrid} from '../glbRaster/windowGrid.ts';
 import {WINDOW_GRID_BAY_M, WINDOW_GRID_STOREY_M} from '../look/windowGridGlsl.ts';
@@ -252,25 +255,35 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
     assert.ok(mats.some(m => m.extras.canalhouseSurface === 'trim' && m.extras.tint === '#ece9e0'), 'the band');
     // Round 50: the parts were in the GLB but wound into the wall, so the game (single-sided) culled them. Read the
     // exported triangles: everything on the return's render faces out of it, as the render does; the band soffit down.
+    // Round 52: the openings stand in holes (RETURN_RECESS): frame ring 3 cm in, glass at the back of the 10 cm reveal,
+    // the reveals in the render; nothing on the render's face (the GLB audit's z-fight gate).
     const tris = await worldTriangles(on.chunk.glb);
-    const render = tris.filter(t => t.tint === '#e4e0d4');
-    assert.ok(render.length > 0, 'the render facing');
-    const N = unit(render.reduce((s, t) => s.map((x, k) => x + t.n[k] * t.area), [0, 0, 0]));
+    const stucco = tris.filter(t => t.tint === '#e4e0d4');
+    const N = unit(stucco.reduce((s, t) => s.map((x, k) => x + t.n[k] * t.area), [0, 0, 0]));
+    const dot = (a: number[]) => a[0] * N[0] + a[1] * N[1] + a[2] * N[2];
+    const render = stucco.filter(t => dot(t.n) > 0.9), reveals = stucco.filter(t => Math.abs(dot(t.n)) < 0.1);
+    assert.ok(render.length > 0 && reveals.length > 0, 'the render facing and its reveals');
     const P0 = render[0].c, dist = (v: number[]) => v.reduce((s, x, k) => s + (x - P0[k]) * N[k], 0);
     const along = unit([N[2], 0, -N[0]]), sOf = (v: number[]) => v[0] * along[0] + v[2] * along[2];
     const rs = render.flatMap(t => t.v.map(sOf)), ry = render.flatMap(t => t.v.map(v => v[1]));
     const [s0, s1, y0, y1] = [Math.min(...rs), Math.max(...rs), Math.min(...ry) - 0.6, Math.max(...ry) + 0.1];
     const onReturn = (tint: string) => tris.filter(t => t.tint === tint && Math.abs(dist(t.c)) < 0.12 && sOf(t.c) > s0 && sOf(t.c) < s1 && t.c[1] > y0 && t.c[1] < y1);
-    const dot = (a: number[]) => a[0] * N[0] + a[1] * N[1] + a[2] * N[2];
-    for (const [tint, what] of [['#26392f', 'window and transom frames'], ['#2a3a42', 'glass'], ['#22322b', 'door leaf']] as const) {
+    for (const [tint, what, depth] of [['#26392f', 'window and transom frames', -0.03], ['#2a3a42', 'glass', -0.1], ['#22322b', 'door leaf', -0.08]] as const) {
       const ts = onReturn(tint);
       assert.ok(ts.length > 0, `${what} on the return`);
       assert.deepEqual(ts.filter(t => dot(t.n) < 0.9).length, 0, `${what}: ${ts.length} triangles, all facing out of the wall`);
+      assert.ok(ts.every(t => Math.abs(dist(t.c) - depth) < 0.005), `${what} stand ${depth} m from the render's face`);
     }
     const band = onReturn('#ece9e0');
     assert.ok(band.some(t => dot(t.n) > 0.9), 'the band face');
     assert.ok(band.some(t => t.n[1] < -0.9), 'the band soffit faces down');
-    assert.equal(band.filter(t => dot(t.n) < -0.5 || t.n[1] > 0.5).length, 0, 'no band triangle faces into the wall or up');
+    assert.equal(band.filter(t => dot(t.n) < -0.5).length, 0, 'no band triangle faces into the wall');
+    // The shared GLB audit (what compile.ts gates the install on): this face is a new export, so no coplanar overlap past
+    // 0.5 m2 and no opening part detached, buried, overhanging or outside its wall.
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'return-ground-')), 'chunk.glb');
+    fs.writeFileSync(file, on.chunk.glb);
+    const audit = geometryAudit(await loadMaterialSoup(file), {});
+    assert.deepEqual(regressions(audit.counts, undefined), [], JSON.stringify(audit.counts));
   } finally { delete gr.__canalRecallReturnGround; }
 });
 
