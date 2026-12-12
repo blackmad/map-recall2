@@ -178,6 +178,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'herengracht-169-177': 400,
   'singel-162-182': 400,
   'herengracht-141-147': 400,
+  // Zeeburgerdijk 59-109 (2026-12-12): Leliman's 1916 Eigen Haard row, 26 panden over 215 m
+  'zeeburgerdijk-59-109': 300,
   // Nieuwe Spiegelstraat 2-18 (2026-12-11): the coach house, Ed. Cuypers' stone office and the Gosschalk bank
   'nieuwe-spiegelstraat-2-18': 400,
   // Singel 184-208 (2026-12-09): seven canal houses and the Driekoningenstraat corner; the fleet lod2 average sits at its budget

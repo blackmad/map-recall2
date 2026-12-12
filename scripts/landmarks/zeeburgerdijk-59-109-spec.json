@@ -1,0 +1,14 @@
+{
+ "id": "zeeburgerdijk-59-109",
+ "name": "Zeeburgerdijk 59-109",
+ "heightMetres": 17,
+ "galleryView": {"yawDeg": 180, "pitchDeg": 12},
+ "bagYear": 1916,
+ "surveyedSource": "BAG pand 0363100012065807 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 26 panden",
+ "identity": {
+  "addresses": "Zeeburgerdijk 59-109, 26 BAG panden: 0363100012065807, 0363100012068787, 0363100012078465, 0363100012079497, 0363100012081431, 0363100012082517, 0363100012083822, 0363100012083959, 0363100012085781, 0363100012085899, 0363100012089774, 0363100012101257, 0363100012103643, 0363100012107709, 0363100012115009, 0363100012116590, 0363100012117596, 0363100012124833, 0363100012128496, 0363100012131587, 0363100012142474, 0363100012147259, 0363100012150096, 0363100012150787, 0363100012236305, 0363100012237392 (BAG, monumenten register)",
+  "monuments": "gemeentelijk monument 200668 (Zeeburgerdijk 59-109, J.H.W. Leliman 1916 for Eigen Haard)"
+ },
+ "materialOverrides": {"brick": "#836c60", "bronze": "#8a7568", "greyBrick": "#7b675e", "copper": "#90806c", "pink": "#866e66", "ochre": "#977c68", "red": "#7d2a24", "frame": "#ece3c4", "white": "#e6dcbc", "stone": "#d8cfb5", "slate": "#a5533a", "dark": "#2c2a28", "concrete": "#4a4140", "green": "#8b3d30", "gold": "#e6dcbc", "glass": "#4e5f68"},
+ "attribution": {"title": "Zeeburgerdijk 59-109", "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); Amsterdam monuments register"}
+}
