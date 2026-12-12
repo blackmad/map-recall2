@@ -1606,7 +1606,13 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       const c = elevation.cornice.value, want = round(clamp(c.depthM * CORNICE_SHADOW_BAND.share, CORNICE_SHADOW_BAND.minM, CORNICE_SHADOW_BAND.maxM));
       const tops = [...elevation.openings.value.map(o => o.bottomM + o.heightM), ...(elevation.dressings?.value ?? []).map(d => 'heightM' in d && 'bottomM' in d ? d.bottomM + d.heightM : -Infinity), ...(elevation.ornaments?.value ?? []).map(o => Math.max(...o.profile.map(p => p[1]))), ...elevation.bands.value.filter(b => b.heightM < 1.5).map(b => b.bottomM + b.heightM)];
       const bottom = Math.max(c.bottomM - want, ...tops.filter(t => t > c.bottomM - want - 1e-9 && t < c.bottomM + 1e-9).map(t => t + 0.01)), h = round(c.bottomM - bottom);
-      if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
+      if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) {
+        // A painted storey (4 cm) running up under the band lay 1 cm behind it: a coplanar overlap across the front at
+        // the install audit (P.C. Hooftstraat 17, hooft-13-27 160173: 0.8 m2; Van Baerlestraat 50, baerle-32-50 162838:
+        // 0.9 m2). It stops at the band's foot, the band in front of it covering what it drew there.
+        for (const b of elevation.bands.value) if (b.id.startsWith(PAINTED_STOREY_ID) && b.bottomM < bottom - 0.1 && b.bottomM + b.heightM > bottom + 1e-9) b.heightM = round(bottom - b.bottomM);
+        elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
+      }
     }
     reports.push({id: front.id, widthM: round(width), eavesM: round(eaves), crownTopM: round(groupCrowns ? Math.max(...groupCrowns.map(g => g.top)) : crownTop), storeyHeightsM: layout.storeyHeights, mirrored, edge: [edgeIndex, endIndex], frontageDeviationM: round(deviation), frontageOutsetM: round(maxOut, 4), polygonIndex, ...(fasciaRect ? {fascia: fasciaRect} : {}), ...(signBand ? {signBand} : {}),
       ...(mansard ? {mansard} : {}), ...(towerSpan ? {towers: Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap,
@@ -1675,7 +1681,8 @@ function innerLisenes(front: FrontIntent, layout: Layout, width: number, bodyEav
 /** Depth of a painted-storey facing: 1 cm proud of the 3 cm per-front facing, so the two never share a face. */
 export const PAINTED_STOREY_DEPTH_M = 0.04;
 /** Band id of a painted storey (oudWest.ts `paintStoreys` finds its meshes by it). */
-export const paintedStoreyId = (s: number) => `painted-storey-s${s}`;
+const PAINTED_STOREY_ID = 'painted-storey-s';
+export const paintedStoreyId = (s: number) => `${PAINTED_STOREY_ID}${s}`;
 
 /**
  * Painted storeys (`paintedStoreys`): each listed storey whole, floor to next floor (the top storey to 2 cm under the
