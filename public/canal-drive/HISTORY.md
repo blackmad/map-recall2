@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## The gate runs 45 test files it never ran (2026-12-12)
+
+- **Why.** The unrun-test check (entry below) listed 266 test files that no step of `check:canal` ran. Most pass and were simply never wired in, and an unrun test rots: one of these went red between its baseline run and this change.
+- **What went in.** 21 npm scripts, added to `REST_CHECKS` in `scripts/check-canal/steps.ts`: 45 test files and two check commands (`check-poi-notability.ts`, `check-tours.ts`). Together they are 44 s of work when all of them run, 28 s of it `game/destinationPool.test.ts`; the cache skips them while what they read is unchanged. The list drops to 221.
+- **What running them through the gate caught.** 25 scripts looked ready, because every test file in them had passed when run alone at the baseline. Four came back out, each with its reason on its line in `scripts/check-canal/unrun-tests.txt`:
+  - `test:street-rendering-core` (11 files): `surveyedEnvelopeTransport.test.ts` passed at `78be2d5aad` and is red now. It evaluates `pyramidal-roofs-source.js` with the imports stripped and three names stubbed; since `0856b4a276` the source also imports `capsMergeOn`.
+  - `test:city-startup` (9 files, all passing): the script also runs `scripts/check-building-look-transition.ts`, which fails with "THREE.DataTexture is not a constructor" (`look/windowTable.ts`, against the check's stub of three.js).
+  - `test:facade-extraction`: its runner loads a live provider key from `.cache/facade-rebuild/openrouter-private.env`, and two cases start it with no stub fetch. No request is made today (the test passes with every fetch refused and none attempted), but a gate step should not hold a live key.
+  - `test:expansion-inventory` (3 files): two tests leave a folder in the shared `.cache` on every run (44 were there), and one pins a hash of a cache folder that is not in the checkout.
+- **Also out, as before.** Five scripts that hold a `scripts/review` test (11 files) wait on whether those tools are retired; 16 scripts hold a red or untried test; 155 files are named by no npm script.
+- **Gate.** 1,112 passed, 0 failed in 2.6 minutes on main `16478c21f4` plus this change; `test:check-canal` 70/70. The new steps ran green once in an earlier run of the same gate and were skipped as unchanged in this one.
+
 ## Landmark audits remember each model, and the gate counts the tests it never runs (2026-12-12)
 
 - **Why.** Replaying 400 of main's commits through the gate's cache (`npm run gate:report -- --replay=400`) put three landmark audits at 39 % of the work real commits make the gate repeat. `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` test every placed model again whenever one landmark is added, which is 110–119 of 400 commits.

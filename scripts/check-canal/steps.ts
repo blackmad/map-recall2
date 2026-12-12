@@ -199,6 +199,14 @@ export const REST_CHECKS = [
   'test:frame-budget', 'test:walk-bridges',
   // Added with the runner (2026-11-29): the gate's own coverage proof against the last chain.
   'test:check-canal',
+  // Added 2026-12-12: npm scripts whose test files no gate step ran (scripts/check-canal/unrunTests.ts). Each ran
+  // green through this runner before it was added. What keeps the others out is on their lines in
+  // scripts/check-canal/unrun-tests.txt.
+  'test:building-context', 'test:design-units', 'test:district-evaluation', 'test:district-materials:worker',
+  'test:facade-eval-crop', 'test:facade-partial-sources', 'test:local-wall-colours', 'test:machine-load',
+  'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
+  'test:poi-notability', 'test:rectification-resume', 'test:roofs', 'test:route-history', 'test:sculptures',
+  'test:site-links', 'test:source-evaluation', 'test:tours', 'test:wall-material-library',
 ];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
