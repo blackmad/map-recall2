@@ -1,4 +1,5 @@
 import { brickLiftV2ProfileWall } from '../look/brickLift.ts';
+import { C19_KEYSTONE_OF_ARCH } from '../look/c19Windows.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BuurtProfileIndex, pruneEras, storeyScaleOf, STOREY_SCALE_ENABLED, STOREY_SCALE_MAX, STOREY_SCALE_MIN, pickWeighted, profileTraits, unitDraw, validateProfileSet, type BuurtProfile, type BuurtProfileSet } from './profiles.ts';
@@ -44,13 +45,18 @@ test('bayLookFor: no profile is byte-identical to the city default', () => {
 
 test('bayLookFor: a profile picks its measured walls and matching presets, photo look only', () => {
   const walls = new Set<string>(), seen = new Set<string>();
+  let keystones = 0;
   for (let i = 0; i < 300; i++) {
     const b = bayLookFor(`pand${i}`, 1890, 14, 'photo', 'quiet', undefined, undefined, profile);
-    walls.add(b.wallHex); seen.add(JSON.stringify([b.variant.paleAccents, b.variant.lintel, b.variant.shape]));
-    assert.ok(b.variant.paleAccents, 'pale accent share 1');
-    assert.ok(b.variant.lintel === 'arch' || b.variant.shape === 'segmental', 'arch share 1');
+    walls.add(b.wallHex); seen.add(JSON.stringify([b.variant.paleAccents, b.variant.lintel, b.variant.shape, b.variant.head, b.variant.keystone]));
+    // Lane C (c19Windows on by default since pass 4c): an arched pale profile draws the brick relieving arch (look/c19Windows.ts
+    // C19_CORRECTED 5/7); "pale" is the white keystone at its measured share of arched heads (C19_KEYSTONE_OF_ARCH), not
+    // pale blocks on every pick.
+    assert.equal(b.variant.head, 'brick-arch', 'arch share 1');
+    if (b.variant.keystone) keystones++;
     assert.equal(b.variant.openingGroup, undefined);
   }
+  assert.ok(Math.abs(keystones / 300 - C19_KEYSTONE_OF_ARCH) < 0.08, `keystone share ${keystones / 300}`);
   // brickLift is off by default since 2026-11-12 (v1 draws the raw pair); under v2 a profile's dark brick takes the linear-light gain, its pale render does not.
   assert.deepEqual([...walls].sort(), ['#5a3a30', '#e8e2d4'].sort());
   assert.equal(brickLiftV2ProfileWall('#e8e2d4'), '#e8e2d4');

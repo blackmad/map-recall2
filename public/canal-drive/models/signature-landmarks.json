@@ -303356,9 +303356,10 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "e3911f20464985cf",
-        "buildVersion": 2,
-        "bytes": 175556,
-        "triangles": 11586
+        "buildVersion": 3,
+        "bytes": 199700,
+        "triangles": 13421,
+        "far": true
       },
       "lod2": {
         "sourceHash": "e3911f20464985cf",
@@ -304319,9 +304320,10 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "38740da6c6687f19",
-        "buildVersion": 2,
-        "bytes": 133092,
-        "triangles": 8800
+        "buildVersion": 3,
+        "bytes": 148008,
+        "triangles": 9826,
+        "far": true
       },
       "lod2": {
         "sourceHash": "38740da6c6687f19",

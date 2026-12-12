@@ -168,7 +168,7 @@ test('streetDips round 5: a footway beside a culvert fill comes up with it to it
   for (const t of [{ incline: 'down' }, { tunnel: 'yes' }, { layer: '-1' }, { footway: 'underpass' }] as Record<string, string>[]) {
     assert.ok(descends({ highway: 'footway', ...t }));
     const r = planStreetDips([road, walk(t)], relief, wet);
-    assert.ok(!r.fills.some(f => f.ways.includes(2)), JSON.stringify(t)); assert.equal(r.stats.footSkipped.descends, t.tunnel ? 0 : 1, JSON.stringify(t)); // a tunnel is no chain at all
+    assert.ok(!r.fills.some(f => f.ways.includes(2)), JSON.stringify(t)); assert.equal(r.stats.footSkipped.descends, t.tunnel || t.layer ? 0 : 1, JSON.stringify(t)); // a tunnel or a way below ground is no chain at all
   }
   assert.ok(!descends({ highway: 'footway' }) && descends({ highway: 'steps' }));
   assert.ok(!planStreetDips([road, walk()], relief).fills.length, 'dry: no culvert fill, no footway fill');
@@ -234,9 +234,23 @@ test('laneStrips round 3: a cell plans only a window round its square, and draws
   assert.ok(sb.chains < sa.chains, `the window plans fewer chain runs (${sb.chains} < ${sa.chains})`);
 });
 
+test('streetDips round 5: no fill under a railway viaduct (crossing:rail:subway:39416,-43309, the footway 1390556472 under the metro at the Gooiseweg; the rail extract holds the viaduct, the street extract does not)', async () => {
+  const at = toLocal(4.95799, 52.33082);
+  const store = new GroundStore(read, { parks: false, roads: false, rails: true }); // streetDips on by default
+  await store.init();
+  const key = store.cellAt(at[0], at[1]);
+  const { fills, stats } = await store.planDipsCell(key);
+  assert.ok(!fills.some(f => f.ways.includes(1390556472)), 'the footway under the viaduct is an underpass');
+  assert.ok(stats.skipped.underpass >= 1);
+  // The published extract and a store reading it agree: the ground under the viaduct is the relief.
+  await store.prepareCell(key);
+  assert.ok(!store.surface.fills.some(f => f.ways.includes(1390556472)));
+  assert.ok(Math.abs(store.surface.ground(at[0], at[1]) - store.surface.relief(at[0], at[1])) < 0.05, `ground ${store.surface.ground(at[0], at[1]).toFixed(2)} relief ${store.surface.relief(at[0], at[1]).toFixed(2)}`);
+});
+
 test('streetDips round 4: street-dips-v1 holds the planned fills (1 cm), and a store reads them without planning', async () => {
   const at = toLocal(4.848452, 52.358243);
-  const planner = new GroundStore(read, { parks: false, roads: false, rails: false });
+  const planner = new GroundStore(read, { parks: false, roads: false, rails: true }); // rails: the stager's railway bridges
   await planner.init();
   const key = planner.cellAt(at[0], at[1]), { fills } = await planner.planDipsCell(key);
   assert.ok(fills.some(f => f.culvert && f.ways.includes(122528707)), 'the Lelylaan culvert is planned');

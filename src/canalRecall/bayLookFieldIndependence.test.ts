@@ -3,7 +3,12 @@
 // unstated trait fell to "any" and the pick moved to another preset.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bayLookFor, styleTraits, BAY_STYLES } from './bayLook.ts';
+// The ladder is the HouseSpec trait pick, not the window design: the window flags (lane C, on by default since
+// 2026-12-11) re-pick a generic c19 pand among the corrected presets, so the base here would not be the ladder's. Pinned
+// to 0 so this keeps testing the ladder (look/c19Windows.test.ts covers the flags' own picks).
+const g = globalThis as Record<string, unknown>;
+g.__canalRecallC19Windows = false; g.__canalRecallModernWindows = false; g.__canalRecallBrickTone = 0;
+const { bayLookFor, styleTraits, BAY_STYLES } = await import('./bayLook.ts');
 
 const look = (id: string, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean }) => bayLookFor(id, 1885, 16, 'photo', 'quiet', undefined, undefined, null, undefined, spec);
 

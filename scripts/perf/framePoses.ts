@@ -88,7 +88,54 @@ export const DEPTH_POSE_DEFS = [
   // Lane C (c19 windows): David's note's map centre looking across the square (the glass lane's `lennep-flat-windows`
   // is the shared one), and Eerste Helmersstraat 23-57 (1889) as a second 1870-1914 street.
   { name: 'c19-lennep-note', at: [4.868284, 52.364957] as LngLat, headingDeg: 225 },
-  { name: 'c19-helmers-23-sw', at: [4.87636, 52.36363] as LngLat, headingDeg: 225 },
+  { name: 'c19-helmers-23-sw', at: [4.876281, 52.36379] as LngLat, headingDeg: 225 },
+  // Contact-shade lane: projecting balcony slabs and door canopies seen along the wall (shade under parts).
+  { name: 'balcony-slabs-nnw', at: [4.85080, 52.37715] as LngLat, headingDeg: 342 },
+  // Lane F (wall mesh defects): David's three notes of 2026-12-11, the rider's pose as the note recorded it (context.player
+  // through the note's map centre, scripts/feedback/note-pose-shots.mjs).
+  { name: 'note-787e77e4-slant', at: [4.874116, 52.363237] as LngLat, headingDeg: 327 },
+  { name: 'note-374b9ece-gap', at: [4.873585, 52.363137] as LngLat, headingDeg: 177 },
+  { name: 'note-4bc14dee-line', at: [4.872039, 52.361961] as LngLat, headingDeg: 13 },
+  // Lane F after-frames (round 2, uv follows the drape): the deepest drape in the census (0363100012233307, 3.1 m) and a
+  // typical 1 m dike house (0363100012148501), each 12-14 m out facing its most-draped wall; Eerste Helmersstraat 174
+  // (Mr Gyoza, 0363100012160800) 24 m across the street, and 26 m along it, so its top storey and crown are in frame.
+  { name: 'drape-worst-233307', at: [4.860527, 52.410933] as LngLat, headingDeg: 30 },
+  { name: 'drape-dike-148501', at: [4.826289, 52.373607] as LngLat, headingDeg: 90 },
+  { name: 'eaves-helmers-174', at: [4.864861, 52.361048] as LngLat, headingDeg: 68 },
+  { name: 'eaves-helmers-174-along', at: [4.864952, 52.361324] as LngLat, headingDeg: 143 },
+  // Wall-surface lane (blank walls): rider notes 2a163e97 (Kwakersstraat, OSM w449011930, 2018, drawn as pale render; the
+  // panorama shows red-brown brick over grey stone piers) and 4c7e50dc (Overtoom 283, Reade, the large-recipe GLB with
+  // scattered windows). The riders stand at the city panorama's camera, facing the front.
+  { name: 'wall-kwakers-2a163e97', at: [4.869074, 52.368441] as LngLat, headingDeg: 167 },
+  { name: 'wall-reade-4c7e50dc', at: [4.866739, 52.360504] as LngLat, headingDeg: 160 },
+  // Lane E: the largest painted-majority post-war pool (Van Tijenbuurt FB05, 1957 brick row, pand 0363100012082691), and a
+  // measured render front that keeps its finish (pand 0363100012148253, 1951).
+  { name: 'wall-vantijen-pool-082691', at: [4.79609, 52.37924] as LngLat, headingDeg: 187 },
+  { name: 'wall-own-render-148253', at: [4.840729, 52.38331] as LngLat, headingDeg: 176 },
+  // Lane E: a front that stays smooth with the finish rule (own measured, pand 0363100012131851, 1993), 9 m away: the mottle.
+  { name: 'wall-mottle-131851', at: [4.906588, 52.402341] as LngLat, headingDeg: 312 },
+  // Lane E: painted canal-belt fronts on the c19/canal smooth cell (stucco mottle; the finish rule does not touch them).
+  { name: 'wall-stucco-156636', at: [4.889424, 52.355709] as LngLat, headingDeg: 193 },
+  { name: 'wall-stucco-179904', at: [4.891995, 52.360806] as LngLat, headingDeg: 257 },
+  // Run-colour pilot (2026-12-12): first-person poses at leaf-off sphere panoramas, rows read from the city panoramas.
+  { name: 'bellamy-run-colour-wsw', at: [4.865576, 52.366974] as LngLat, headingDeg: 247 },
+  { name: 'jph-run-colour-nnw', at: [4.864647, 52.361573] as LngLat, headingDeg: 339 },
+  { name: 'reyer-anslo-run-colour-nnw', at: [4.860524, 52.358081] as LngLat, headingDeg: 338 }, // Reyer Anslostraat: 1qvs93s, 12p6zbh, 1pwgrih
+  { name: 'nicolaas-maes-run-colour-wsw', at: [4.877694, 52.354031] as LngLat, headingDeg: 250 }, // Nicolaas Maesstraat: wbf07, huhf5j, 995kex
+  { name: 'kanaal-run-colour-ene', at: [4.858198, 52.360911] as LngLat, headingDeg: 68 }, // Kanaalstraat: 1uae2x7, 1uuc6qe, 13c97tj
+  { name: 'hacquart-run-colour-ene', at: [4.873135, 52.352648] as LngLat, headingDeg: 72 }, // Hacquartstraat: 5aoqo3, 10u8yf2, 3da7pu
+  { name: 'van-eeghen-run-colour-ene', at: [4.876065, 52.358142] as LngLat, headingDeg: 67 }, // Van Eeghenstraat: 69roa0, 1an9ytd, 1n7bt1s
+  { name: 'jvlennep-run-colour-ene', at: [4.874735, 52.366683] as LngLat, headingDeg: 66 }, // Jacob van Lennepstraat: 59i6mv, aucmc2, 1dz5fde
+  // Wall-finish flag (?wallSurface=1), Slotermeer tile 8411/5383: riders at city panorama cameras facing the clusters where
+  // the finish flips, two to brick (near-white smooth walls, 1954) and two to smooth (runs measured as painted, 1953-54).
+  { name: 'wall-tobrick-067272', at: [4.820318, 52.376982] as LngLat, headingDeg: 189 },
+  { name: 'wall-tobrick-064476', at: [4.822001, 52.376353] as LngLat, headingDeg: 192 },
+  { name: 'wall-tosmooth-063906', at: [4.816142, 52.382737] as LngLat, headingDeg: 264 },
+  { name: 'wall-tosmooth-069165', at: [4.832301, 52.381117] as LngLat, headingDeg: 284 },
+  // Lane E round 10: fronts the flag visibly changes on the generic route (not under a model): two to brick, one to smooth.
+  { name: 'wall-r10-tobrick-2094946', at: [4.817754, 52.349035] as LngLat, headingDeg: 8 },
+  { name: 'wall-r10-tobrick-2123867', at: [4.851563, 52.379463] as LngLat, headingDeg: 284 },
+  { name: 'wall-r10-tosmooth-2130323', at: [4.86181, 52.327182] as LngLat, headingDeg: 269 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

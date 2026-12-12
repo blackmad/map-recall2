@@ -75,11 +75,21 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   let flags: string[] = [];
   try {
     const q = new URLSearchParams(search);
-    flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'shopStale', 'shedEaves', 'utilityKiosk', 'extrasGrid', 'signFlush', 'noEmptyBoard', 'propGround', 'shopGroundWall', 'shopHost', 'shopRooms2', 'shop3dInteriors', 'shopKinds2', 'queerFlags', 'nearRooms', 'wallRuns', 'c19Windows', 'brickTone', 'modernWindows', 'flowerFit', 'doorHeadFit', 'cornerFit', 'streetAnnex', 'shopCornerWrap', 'shopCellRooms', 'bladeClear', 'shopTrades', 'garageFit', 'frontGround', 'oneRoom', 'roomCoplanar', 'flagCloth', 'houseFlagDice', 'frontCoplanar', 'shopGapSure', 'modelFronts'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
+    flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'shopStale', 'shedEaves', 'utilityKiosk', 'extrasGrid', 'signFlush', 'noEmptyBoard', 'propGround', 'shopGroundWall', 'shopHost', 'shopRooms2', 'shop3dInteriors', 'shopKinds2', 'queerFlags', 'nearRooms', 'wallRuns', 'c19Windows', 'brickTone', 'modernWindows', 'flowerFit', 'doorHeadFit', 'cornerFit', 'streetAnnex', 'shopCornerWrap', 'shopCellRooms', 'bladeClear', 'shopTrades', 'garageFit', 'frontGround', 'oneRoom', 'roomCoplanar', 'flagCloth', 'houseFlagDice', 'frontCoplanar', 'shopGapSure', 'modelFronts', 'contactShade', 'contactShadeK', 'contactShadeUnder', 'wallOpenings', 'wallSurface', 'runBuff'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
   } catch { /* no location */ }
   // Runs are on by default (look/wallFamilies.ts): a page that turns them off with the global tells its workers too.
   const runs = (globalThis as { __canalRecallWallRuns?: unknown }).__canalRecallWallRuns;
   if (typeof runs === 'boolean' && !flags.some(f => f.startsWith('wallRuns='))) flags.push(`wallRuns=${runs ? 1 : 0}`);
+  // Lane C pass 4: the c19 windows, modern windows and brick tone are on by default too; a page global that sets them
+  // reaches the workers the same way.
+  const g = globalThis as { __canalRecallC19Windows?: unknown; __canalRecallModernWindows?: unknown; __canalRecallBrickTone?: unknown };
+  const fwd = (name: string, v: unknown) => { if (!flags.some(f => f.startsWith(`${name}=`))) flags.push(`${name}=${typeof v === 'boolean' ? (v ? 1 : 0) : v}`); };
+  if (typeof g.__canalRecallC19Windows === 'boolean') fwd('c19Windows', g.__canalRecallC19Windows);
+  if (typeof g.__canalRecallModernWindows === 'boolean') fwd('modernWindows', g.__canalRecallModernWindows);
+  // Lane E (`?wallSurface`, look/wallSurface.ts): the page global reaches the workers too.
+  const ws = (globalThis as { __canalRecallWallSurface?: unknown }).__canalRecallWallSurface;
+  if (typeof ws === 'boolean') fwd('wallSurface', ws);
+  if (typeof g.__canalRecallBrickTone === 'number' && Number.isFinite(g.__canalRecallBrickTone)) fwd('brickTone', g.__canalRecallBrickTone);
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }
 
