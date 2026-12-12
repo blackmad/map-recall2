@@ -886,6 +886,11 @@
       "version": "16141501847beb45",
       "dateSource": "asset-update"
     },
+    "bergstraat-5-11": {
+      "updatedAt": "2026-12-12T07:47:38.535Z",
+      "version": "9f5f24a0c8ebfbd9",
+      "dateSource": "asset-update"
+    },
     "berlage-nachtegaalstraat": {
       "updatedAt": "2026-12-08T03:38:52.163Z",
       "version": "6b4c157c845cd194",
@@ -12514,6 +12519,16 @@
     "kromme-waal-9-38": {
       "updatedAt": "2026-12-12T05:45:34.900Z",
       "version": "33bb068842ebf6a6",
+      "dateSource": "asset-update"
+    },
+    "binnen-bantammerstraat-3-27": {
+      "updatedAt": "2026-12-12T07:42:45.599Z",
+      "version": "51e51f48979a3d99",
+      "dateSource": "asset-update"
+    },
+    "geldersekade-75-83": {
+      "updatedAt": "2026-12-12T08:04:23.884Z",
+      "version": "05303173fed5ad7d",
       "dateSource": "asset-update"
     }
   }

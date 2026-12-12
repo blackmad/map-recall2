@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "e9963bcb93db35a8c881444ddb8a9c390713b414c15beebb984181890da4a1cb"
+      "sha256": "410b21d3a7524c73c0be82f6f994c2ada76669f792d21d03fea071c78f0a3abc"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
@@ -70,11 +70,11 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "11c30d4ad1d25c60f405cbf7c5b0d449c1779c788427211fc6d3c6a8dcdd165d"
+      "sha256": "05ca9ccd673909c645c0a93a741772571f82114306caa13fce4886deb2115088"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "45b1b7c7132f157ee5b53aad177ccb276525fc9af9361c8ce886633fcdd5def2"
+      "sha256": "d7061a68be53c3298882feeba05dee5603efa97187591fb7fe08e1fe5f45bb7a"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",

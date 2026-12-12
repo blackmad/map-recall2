@@ -75,7 +75,14 @@ export const CORNER_POSES: typeof SHOP_POSES = [
   { key: 'corner-12170058', label: 'Jordaan corner shop (pand 0363100012170058)', target: [4.881209, 52.368647], minM: 5, maxM: 18 },
   { key: 'corner-12169961', label: 'Jordaan corner shop (pand 0363100012169961)', target: [4.880974, 52.372281], minM: 5, maxM: 18 },
 ];
-const POSE_SET = ({ notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+/** Lane shopfront-feedback-20261212, named regressions: the Hudsonhof return of evertsen-91-135 (pand 0363100012085815)
+ *  that the block face's kit retail drew as Dirk glass (kitRetail.ts SIDE_EVIDENCE), and note ccd27292 "why flat?",
+ *  Club 204 on Overtoom (pand 0363100012153778), whose cut painted cells stayed flat shelves (shopCellRooms.ts cellCutPanes). */
+export const FEEDBACK_POSES: typeof SHOP_POSES = [
+  { key: 'hudsonhof-085815', label: 'Hudsonhof return, evertsen-91-135 (pand 0363100012085815): residential, no Dirk', target: [4.852278, 52.370011], minM: 8, maxM: 30, lookDownDeg: 6 },
+  { key: 'club204-ccd27292', label: 'ccd27292 Club 204, Overtoom (cut painted cells)', target: [4.860215, 52.359165], minM: 6, maxM: 18, lookDownDeg: 6 },
+];
+const POSE_SET = ({ feedback: FEEDBACK_POSES, notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);

@@ -397,7 +397,7 @@ export const MODEL_FRONT_OUT_M = 0.25;
 export const MODEL_FRONT_MAX_M = 6;
 /** Stone accents census (`?stoneAccents=1`, look/stoneAccents.ts): extras triangles each building drew and how many the remap recoloured. */
 export const stoneAccentProbe: { sink?: (id: string, tris: number, changed: number, warm: number) => void } = {};
-export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void; wrap?: (id: string, filledAsIs: boolean, chamferM: number) => void } = {};
+export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void; wrap?: (id: string, filledAsIs: boolean, chamferM: number) => void; /** shopCellRooms.ts cellCutPanes census: per ground quad, whole panes, panes drawn, metres of glass the cut panes add. */ cells?: (id: string, whole: number, drawn: number, addedM: number) => void } = {};
 export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs: ReadonlyArray<{ lenM: number; street: boolean; /** The run's longest wall: its middle [lng, lat] and outward bearing (deg). */ mid: [number, number]; bearing: number; /** The run's walls in local metres (diagnostics). */ segs?: ReadonlyArray<readonly [number, number, number, number]> }>, anchors: number, /** The anchors in the same local metres. */ points?: ReadonlyArray<readonly [number, number]>) => void } = {};
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 /** Census hook (lane F): each wall facet that draws plain wall because it cannot hold a window (windowlessFacet). */
@@ -1680,6 +1680,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         q.tint = [frameRgb[0], frameRgb[1], frameRgb[2], q.tint[3]];
         const taken = [...(retail.cut?.e === q.e ? [retail.cut.cut] : []), ...(retail.cuts?.filter(c => c.e === q.e).map(c => c.cut) ?? [])];
         const spans = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05));
+        if (frontGroundProbe.cells && mode === 'walls') { const whole = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare, false).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05)); frontGroundProbe.cells(b.id, whole.length, spans.length, spans.reduce((m, [a0, a1]) => m + a1 - a0, 0) - whole.reduce((m, [a0, a1]) => m + a1 - a0, 0)); }
         if (!spans.length) continue;
         const [gz0, gz1] = cellGlassZ(q.z0, q.z1, PUI.riser, PUI.glassTop);
         const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };

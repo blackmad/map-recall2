@@ -32,15 +32,3 @@ export function districtNotesRouter(root=process.cwd(),storage=path.join(root,'.
   }catch(e){error(res,e);}
  });return router;
 }
-
-export function facadePreviewNotesRouter(root=process.cwd(),storage=path.join(root,'.cache/city-appearance/repair-preview-notes')){
- return districtNotesRouter(root,storage,async(id:string)=>{
-  if(!/^[a-f0-9]{64}$/.test(id))throw Object.assign(Error('Invalid preview identity'),{status:400});
-  const bytes=await fs.readFile(path.join(root,'public/data/facade-repair-preview/cases.json'));
-  const sha256=hash(bytes);if(id!==sha256)throw Object.assign(Error('The preview changed. Your notes are preserved; reload to review the new version.'),{status:409});
-  const preview=JSON.parse(bytes.toString());
-  const priorFiles=await fs.readdir(storage).catch(()=>[]);
-  const previousReviews=(await Promise.all(priorFiles.filter(name=>/^[a-f0-9]{64}\.json$/.test(name)&&name!==`${id}.json`).map(async name=>{const prior=JSON.parse(await fs.readFile(path.join(storage,name),'utf8'));return {candidateSha256:prior.packetSha256,notes:prior.notes};}))).filter(p=>Object.keys(p.notes??{}).length);
-  return {sha256,previousReviews,value:{cases:preview.cases.map((c:any)=>({caseId:c.caseId,comparison:{source:{buildingId:c.owner.id,previewSha256:sha256,sourceImages:c.source}},images:c.source,renderUrl:`/canal-drive/facade-repair-preview.html?case=${c.caseId}`,screenshotUrl:null,screenshotSha256:null}))}};
- });
-}

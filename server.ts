@@ -1,6 +1,5 @@
 import compression from 'compression';
-import {districtNotesRouter,facadePreviewNotesRouter} from './scripts/review/district-notes.js';
-import { reconstructionWorkbenchRouter } from './scripts/review/reconstruction-workbench-router.js';
+import {districtNotesRouter} from './scripts/review/district-notes.js';
 import { panoAnchorRouter } from './scripts/review/pano-anchor-router.js';
 import { isLoopback, sampleMachineLoad } from './scripts/perf/machineLoad.ts';
 import express from 'express';
@@ -94,8 +93,6 @@ async function startServer() {
   app.use(express.json());
 
   app.use('/api/district-evaluation/notes',districtNotesRouter());
-  app.use('/api/facade-repair/notes',facadePreviewNotesRouter());
-  app.use('/api/reconstruction',reconstructionWorkbenchRouter());
   app.use('/api/pano-anchor',panoAnchorRouter());
 
   // Machine load for the hitch recorder's dumps and the ride gate (loopback callers only; names local processes).

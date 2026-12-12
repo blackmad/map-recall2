@@ -3,6 +3,141 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "No shop windows on walls without a shop",
+        "text": "A shop's window display could spread along every side wall of its block, even sides tens of metres from the shop: the Hudsonhof drew a Dirk on a 24 m courtyard wall. A side wall now takes a shop window only when the shop is at that corner, and then for its first 9 m. 18 side walls on 12 buildings changed, about 200 m of false glass gone.",
+        "where": [
+            4.8565,
+            52.3705
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round49/hudsonhof-side-shop.webp",
+                "alt": "The Hudsonhof courtyard wall in a street panorama, before with a run of dark shop glass beside it, after as plain brick with windows",
+                "caption": "The real street, before, after",
+                "guard": {
+                    "panels": 3,
+                    "pair": [
+                        1,
+                        2
+                    ],
+                    "reason": "panorama | before | after",
+                    "target": [
+                        0,
+                        0.3,
+                        0.36,
+                        0.26
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Shop rooms behind every window of a long shop",
+        "text": "Where a shop's own front ends part-way along a painted shop cell, the cut piece of that cell showed flat painted shelves instead of a room. Those pieces now get their glass and a room behind it, about 2,400 windows on 1,500 shops, such as beside Club 204 on the Overtoom.",
+        "where": [
+            4.86018,
+            52.35924
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round49/overtoom-cut-cells.webp",
+                "alt": "Club 204 on the Overtoom: before, the window to its left shows a flat painted shelf; after, it shows a lit room",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "vertical": true,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "target": [
+                        0.28,
+                        0.25,
+                        0.18,
+                        0.5
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Bergstraat 5 and 11",
+        "text": "Bergstraat 5's dark grey neck gable, with pierced flowers in its claws, a round window round its hoist beam and a white ground floor with red doors, now stands in the lane between Singel and Herengracht, beside small Bergstraat 11 with its stoop and dormer. No street panorama reaches them, so both were measured from Stadsarchief photographs of 1961 and 2009.",
+        "where": [
+            4.8872,
+            52.3762
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round49/bergstraat-5.webp",
+                "alt": "The front of Bergstraat 5: a dark grey neck gable with white claws and a round window, red double doors below",
+                "caption": "Bergstraat 5",
+                "guard": {
+                    "kind": "single",
+                    "reason": "new model, front elevation"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Binnen Bantammerstraat and Geldersekade 75-83",
+        "text": "The thirteen monuments of the Binnen Bantammerstraat are modelled: bell, neck and stepped gables, the 1900 cast-iron shop front at 11 and Bombach's banded 1892 gable at 27. On the Geldersekade, 75-83 joins them: Rood's 1902 house with its big roof house, the Meijers' 1890 house with its balcony and round-arched attic top, the white-corniced 79 and the neck gable of 83.",
+        "where": [
+            4.901,
+            52.374
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round49/binnen-bantammerstraat.webp",
+                "alt": "The thirteen houses of the Binnen Bantammerstraat in a row: bell, neck and stepped gables over shop fronts",
+                "caption": "Binnen Bantammerstraat 3-27",
+                "guard": {
+                    "kind": "single",
+                    "reason": "new models, row view"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round49/geldersekade-75-83.webp",
+                "alt": "Geldersekade 75 to 83: a brick house with a large roof house, a painted house with a balcony, a white-corniced front and a neck gable",
+                "caption": "Geldersekade 75-83",
+                "guard": {
+                    "kind": "single",
+                    "reason": "new models, row view"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Jump to any place with Cmd-K",
+        "text": "Press Cmd-K (Ctrl-K on Windows) and type part of a name to jump to a landmark, a shop or café, or a neighbourhood. Suggestions appear as you type and match without accents, so \"cafe smal\" finds Café ’t Smalle. Pick one with the arrow keys and Enter, and a Free Ride starts there. Streets and canals are not in the list, so the search never gives away a quiz answer.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-place-jump/palette.webp",
+                "alt": "The Cmd-K search box over the ride: typing rijksmus suggests the Rijksmuseum",
+                "caption": "Cmd-K, a few letters, Enter",
+                "guard": {
+                    "kind": "single",
+                    "reason": "a new search box; there is no before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Free Ride starts where you are",
+        "text": "When your browser already shares your location and you are in Amsterdam, Free Ride now starts at your own position. Free Ride never asks for location itself. Without it, Free Ride starts at the next of six places in turn: Central Station, the Westerkerk, the Rijksmuseum, the Rembrandt House, the Maritime Museum and the Munt, so two rides in a row no longer open on the same square."
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Feedback saves without waiting",
+        "text": "Save feedback now closes the window straight away and sends the note in the background. If sending fails, a short notice says so, and your note is still there the next time you open feedback."
+    },
+    {
+        "date": "2026-12-12",
         "title": "Streets that hang together",
         "text": "Ordinary streets now read more like the rows they are. Houses in a row share their storey and ground-floor heights, with a little variation per house: next-door first floors now differ by more than 0.4 m at about 1 pair in 70, where it was about 1 in 6. Buildings that OpenStreetMap marks as flat-roofed keep a flat roof and their full height, 540 buildings on the two map tiles measured, instead of a pitched roof drawn by chance. Low windowless annexes against a taller house take that house's brick and a flat top, where each used to take a colour of its own. Post-war fronts on brick streets are brick, not plain render: about 21,900 of them. A narrow stretch of wall too tight for a full window now gets one slightly narrower window on its upper floors, where it used to be blank. And a row whose brick was never measured no longer turns yellow by chance.",
         "where": [
@@ -18,6 +153,36 @@
                     "panels": 2,
                     "gutter": 8,
                     "reason": "five rows, each before | after; the left column is before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Sharper shop signs",
+        "text": "Painted lettering on shop boards used to go soft once you came close, such as FREEWHEEL and SWAPFIETS on the Bilderdijkstraat. On a computer the boards now keep their letters sharp up close. Phones keep the old lettering for now.",
+        "where": [
+            4.87065,
+            52.37026
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-crisp-letters/sharper-shop-boards-bilderdijkstraat.webp",
+                "alt": "The FREEWHEEL and SWAPFIETS boards on the Bilderdijkstraat before and after: blurred letters on top, sharp letters below",
+                "caption": "Before, after",
+                "guard": {
+                    "panels": 2,
+                    "vertical": true,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "target": [
+                        0.09,
+                        0.2,
+                        0.3,
+                        0.3
+                    ]
                 }
             }
         ]
@@ -330,8 +495,8 @@
         ],
         "images": [
             {
-                "src": "whats-new/2026-12-12-round46/signs-and-bikes-bilderdijkstraat.webp",
-                "alt": "Bilderdijkstraat bike shops before and after: bikes that stood inside the Swapfiets window now stand on the pavement",
+                "src": "whats-new/2026-12-12-crisp-letters/signs-and-bikes-bilderdijkstraat-now.webp",
+                "alt": "Bilderdijkstraat bike shops before and after: bikes that stood inside the Swapfiets window now stand on the pavement, and no shop name floats over them",
                 "caption": "Before, after",
                 "guard": {
                     "panels": 2

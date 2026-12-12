@@ -1,0 +1,129 @@
+// Jump-to-place search (Cmd/Ctrl-K, 2026-12-12): the decision half. Builds one
+// list of named places from what the game already holds (landmarks, the
+// click-POI businesses, the neighbourhood boundaries) and ranks them against a
+// typed query. No DOM; the palette is placeJump.ts.
+//
+// Only places are searchable, never streets or canals: the palette must not
+// become a way to look up the name a quiz ride is asking for.
+
+export type PlaceKind = 'area' | 'landmark' | 'business';
+
+export interface SearchPlace {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  kind: PlaceKind;
+  /** Second line in the list: "a furniture shop · Haarlemmerstraat 12", "neighbourhood". */
+  detail: string;
+}
+
+interface Indexed extends SearchPlace { norm: string; words: string[] }
+export interface PlaceIndex { places: Indexed[] }
+
+/** Lower case, accents off, punctuation to spaces: "H’ART Museum" ~ "hart museum", "Café 't Smalle" ~ "cafe t smalle". */
+export function normalizeName(text: string): string {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+const KIND_ORDER: Record<PlaceKind, number> = { area: 0, landmark: 1, business: 2 };
+
+/** One entry per kind and name; the first source wins (pass landmarks before businesses). */
+export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
+  const seen = new Set<string>();
+  const out: Indexed[] = [];
+  for (const place of places) {
+    if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
+    const norm = normalizeName(place.name);
+    if (!norm) continue;
+    const key = `${place.kind}:${norm}`;
+    // A business that shares a landmark's name (the museum's shop row) is the landmark.
+    if (seen.has(key) || (place.kind === 'business' && seen.has(`landmark:${norm}`))) continue;
+    seen.add(key);
+    out.push({ ...place, norm, words: norm.split(' ') });
+  }
+  return { places: out };
+}
+
+/** How well one query token matches a place: 0 best, Infinity no match. */
+function tokenScore(token: string, place: Indexed): number {
+  if (place.norm === token) return 0;
+  if (place.norm.startsWith(token)) return 1;
+  if (place.words.some(word => word.startsWith(token))) return 2;
+  // Dutch compounds: "gracht" finds "Herengracht…", "kerk" finds "Westerkerk".
+  if (token.length >= 3 && place.norm.includes(token)) return 3;
+  return Infinity;
+}
+
+/** The best `limit` places for a query; every token must match. Empty query → nothing. */
+export function searchPlaces(index: PlaceIndex, query: string, limit = 8): SearchPlace[] {
+  const norm = normalizeName(query);
+  if (!norm) return [];
+  const tokens = norm.split(' ');
+  const scored: { place: Indexed; score: number }[] = [];
+  for (const place of index.places) {
+    let score = 0;
+    for (const token of tokens) {
+      const s = tokenScore(token, place);
+      if (s === Infinity) { score = Infinity; break; }
+      score += s;
+    }
+    if (place.norm === norm) score = -1;
+    if (score !== Infinity) scored.push({ place, score });
+  }
+  scored.sort((a, b) => a.score - b.score
+    || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind]
+    || a.place.name.length - b.place.name.length
+    || a.place.name.localeCompare(b.place.name));
+  return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, ...rest } }) => rest);
+}
+
+/** Centre of a polygon given as rings of [lat, lng] (outer ring first): area-weighted, mean of points if degenerate. */
+export function ringCentroid(ring: ReadonlyArray<readonly [number, number] | readonly number[]>): { lat: number; lng: number } | null {
+  if (!ring.length) return null;
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [y0, x0] = ring[j], [y1, x1] = ring[i];
+    const f = x0 * y1 - x1 * y0;
+    a += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f;
+  }
+  if (Math.abs(a) < 1e-12) {
+    const lat = ring.reduce((s, p) => s + p[0], 0) / ring.length;
+    const lng = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+    return { lat, lng };
+  }
+  return { lat: cy / (3 * a), lng: cx / (3 * a) };
+}
+
+/** Kinds of boundary worth jumping to; the municipality and anything larger are not places. */
+const AREA_KINDS = new Set(['neighbourhood', 'neighborhood', 'quarter', 'suburb', 'district', 'borough', 'island']);
+
+export interface BoundaryRecord { id: number | string; name?: string; kind?: string; geometry?: number[][][][] }
+export interface RoutePoiLike { id: string | number; name?: string; lat: number; lng: number }
+/** click-poi-info.json row: [osmId, name, lng, lat, category, description, address, website, …]. */
+export type ClickPoiRowLike = readonly [string, string, number, number, string, string, string, ...unknown[]];
+
+export function placesFromSources(input: {
+  landmarks?: readonly RoutePoiLike[];
+  businesses?: readonly ClickPoiRowLike[];
+  boundaries?: readonly BoundaryRecord[];
+}): SearchPlace[] {
+  const out: SearchPlace[] = [];
+  for (const b of input.boundaries ?? []) {
+    if (!b.name || !AREA_KINDS.has(String(b.kind)) || !b.geometry?.length) continue;
+    // The largest polygon's outer ring.
+    const outer = [...b.geometry].sort((p, q) => (q[0]?.length ?? 0) - (p[0]?.length ?? 0))[0]?.[0];
+    const c = outer ? ringCentroid(outer as unknown as number[][]) : null;
+    if (c) out.push({ id: `area:${b.id}`, name: b.name, lat: c.lat, lng: c.lng, kind: 'area', detail: String(b.kind) });
+  }
+  for (const poi of input.landmarks ?? []) {
+    if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: 'landmark', detail: 'landmark' });
+  }
+  for (const row of input.businesses ?? []) {
+    const [osmId, name, lng, lat, , description, address] = row;
+    if (!name) continue;
+    out.push({ id: `poi:${osmId}`, name, lat, lng, kind: 'business', detail: [description, address].filter(Boolean).join(' · ') });
+  }
+  return out;
+}

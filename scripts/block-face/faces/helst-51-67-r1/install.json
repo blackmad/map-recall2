@@ -3,14 +3,14 @@
  "face": "helst-51-67-r1",
  "chunks": [
   {
-   "seq": 182,
+   "seq": 195,
    "entry": {
     "id": "chunk-face-helst-51-67-r1",
     "category": "street-survey",
     "name": "face-helst-51-67-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-51-67-r1.glb?asset=b7a38136f4bb26e0",
-    "sha256": "b7a38136f4bb26e062505ce5ac49db92c42a6368e536043a103ad6806f4f889d",
-    "bytes": 124148,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-51-67-r1.glb?asset=ae92ade4439f5f26",
+    "sha256": "ae92ade4439f5f2636eabf0141d30e77e5e08f279b41a656cf5880f2ef81e2e7",
+    "bytes": 124200,
     "triangles": 4646,
     "primitives": 17,
     "instance": {
@@ -293,16 +293,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-51-67-r1.kr.glb?asset=a99d41b2a6fa4e72",
-     "sha256": "a99d41b2a6fa4e725fea8100ef11db28ae2f59698543b9762c974ce11563a2d3",
-     "bytes": 126712,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-51-67-r1.kr.glb?asset=9fa5901b44dc1394",
+     "sha256": "9fa5901b44dc1394acd741689924ab001d71937a75b3b5183ecae43dbe568f68",
+     "bytes": 126764,
      "triangles": 4688,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "b7a38136f4bb26e0",
+     "sourceHash": "ae92ade4439f5f26",
      "buildVersion": 4,
-     "bytes": 40252,
+     "bytes": 40292,
      "triangles": 1483
     }
    }

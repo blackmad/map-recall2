@@ -10953,5 +10953,42 @@
    "triangles": 597,
    "cap": 600
   }
+ },
+ "bergstraat-5-11": {
+  "sourceHash": "9f5f24a0c8ebfbd9",
+  "buildVersion": 2,
+  "bytes": 26608,
+  "triangles": 772,
+  "lod2": {
+   "sourceHash": "9f5f24a0c8ebfbd9",
+   "buildVersion": 6,
+   "bytes": 8140,
+   "triangles": 177
+  }
+ },
+ "binnen-bantammerstraat-3-27": {
+  "sourceHash": "51e51f48979a3d99",
+  "buildVersion": 2,
+  "bytes": 66884,
+  "triangles": 3222,
+  "lod2": {
+   "sourceHash": "51e51f48979a3d99",
+   "buildVersion": 6,
+   "bytes": 17136,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "geldersekade-75-83": {
+  "sourceHash": "05303173fed5ad7d",
+  "buildVersion": 2,
+  "bytes": 36672,
+  "triangles": 1542,
+  "lod2": {
+   "sourceHash": "05303173fed5ad7d",
+   "buildVersion": 6,
+   "bytes": 13500,
+   "triangles": 446
+  }
  }
 }

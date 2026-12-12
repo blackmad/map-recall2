@@ -194,7 +194,9 @@ const under = (path: string, dir: string) => path === dir || path.startsWith(dir
 export function locate(path: string, where: Place): { repo: string } | 'ignore' | 'outside' {
   // The root itself, in any letter case: tsx asks for it case-swapped to learn whether the file system folds case.
   if (path.toLowerCase() === where.root.toLowerCase()) return 'ignore';
-  if (path.split(sep).includes('node_modules') || where.packages.some(dir => under(path, dir))) return 'ignore';
+  // Packages, in any letter case too: TypeScript asks for its own file case-swapped (`/uSERS/…/NODE_MODULES/…`) for
+  // the same reason, and the two landmark audits load it to work out their code keys (scripts/gate/derived.ts).
+  if (path.toLowerCase().split(sep).includes('node_modules') || where.packages.some(dir => under(path, dir))) return 'ignore';
   if (under(path, where.root)) {
     const inside = path.slice(where.root.length + 1);
     return inside === '.git' ? 'ignore' : { repo: inside };
@@ -207,8 +209,9 @@ export function locate(path: string, where: Place): { repo: string } | 'ignore' 
 }
 
 const CODE = /\.(?:[cm]?[jt]sx?)$/;
-const FILE_TIMES = /\b(?:mtime|mtimeMs|birthtime|birthtimeMs|ctimeMs|atimeMs)\b/;
-const TODAY = /\bnew Date\(\s*\)/;
+/** Source text that marks a module as reading file times, or today's date: a unit that loads one is not cached, or only for the day. */
+export const FILE_TIMES = /\b(?:mtime|mtimeMs|birthtime|birthtimeMs|ctimeMs|atimeMs)\b/;
+export const TODAY = /\bnew Date\(\s*\)/;
 const sourceTraits = new Map<string, { times: boolean; today: boolean }>();
 function traits(file: string): { times: boolean; today: boolean } {
   let found = sourceTraits.get(file);
@@ -232,6 +235,7 @@ function spawnReason(spawn: Spawn): string | undefined {
 }
 
 const HARMLESS_FLAG = /^native addon: .*[\\/]fsevents\.node$/;
+const DERIVED = join('.cache', 'gate', 'derived');
 
 export function classify(trace: Trace, where: Place): Reading {
   const reading: Reading = { inputs: [], lists: [], globs: [], outputs: [], today: false };
@@ -245,6 +249,9 @@ export function classify(trace: Trace, where: Place): Reading {
     const spot = locate(path, where);
     if (spot === 'ignore') continue;
     if (spot === 'outside') return no(`reads outside the checkout: ${path}`);
+    // Results remembered per item (derived.ts): each is a function of values the unit read in this same run to
+    // make its key, so it is neither an input nor a reason to refuse. The rest of .cache is someone else's data.
+    if (under(spot.repo, DERIVED)) continue;
     if (under(spot.repo, '.cache')) return no(`reads the shared cache: ${spot.repo}`);
     if (under(spot.repo, '.git')) return no(`reads git's own files: ${spot.repo}`);
     // Its own product: first written by the unit, read afterwards. Read first and then rewritten is something else:
@@ -371,17 +378,6 @@ export class Results {
   note(command: string, name: string, reason: string, now = Date.now()) {
     this.write(command, { ...this.record(command), name, command, no: { reason, at: new Date(now).toISOString() } });
   }
-
-  /** Every unit on record with why it is not cached (the report). */
-  uncached(): Array<{ name: string; reason: string; at: string }> {
-    let files: string[] = [];
-    try { files = readdirSync(this.dir).filter(name => name.endsWith('.json')); } catch { return []; }
-    const out: Array<{ name: string; reason: string; at: string }> = [];
-    for (const name of files) {
-      try { const stored = JSON.parse(readFileSync(join(this.dir, name), 'utf8')) as Stored; if (stored.no) out.push({ name: stored.name, ...stored.no }); } catch { /* being written */ }
-    }
-    return out;
-  }
 }
 
 interface Stored { name: string; command: string; greens: Manifest[]; no?: { reason: string; at: string } }
@@ -389,7 +385,7 @@ interface Stored { name: string; command: string; greens: Manifest[]; no?: { rea
 // ─── what else a verdict depends on ──────────────────────────────────────────────────────────────────────────────
 
 /** Set by the runner or the shell for every run, differently each time, and read by no cached unit's logic. */
-const ENV_NOISE = /^(?:PATH|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
+const ENV_NOISE = /^(?:PATH|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|GATE_DERIVED|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
 
 /** Every environment variable the repository's own code names (`process.env.X`). */
 export function envNames(root = process.cwd()): string[] {

@@ -107,7 +107,7 @@ a.btn.alt{background:#22303a;border-color:#37474f}
 <div class="stamp">generated ${esc(generatedAt)} · regenerate with <code>npm run build:loop-status</code></div>
 <div style="margin:12px 0"><a class="btn" href="./reconstruction-status.html">Calibration + crop dashboard</a>
 <a class="btn alt" href="./pano-anchor.html?task=expanded">Anchor tool</a>
-<a class="btn alt" href="./reconstruction-workbench.html">Workbench</a></div>
+</div>
 
 <div class="cards">
   <div class="card"><div class="n">${passCount}</div><div class="l">passes completed</div></div>

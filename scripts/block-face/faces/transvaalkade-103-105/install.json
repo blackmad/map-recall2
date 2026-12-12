@@ -3,14 +3,14 @@
  "face": "transvaalkade-103-105",
  "chunks": [
   {
-   "seq": 186,
+   "seq": 199,
    "entry": {
     "id": "chunk-face-transvaalkade-103-105",
     "category": "street-survey",
     "name": "face-transvaalkade-103-105",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-transvaalkade-103-105.glb?asset=39c0d285e222e742",
-    "sha256": "39c0d285e222e7420c5afac8405e70e165bc26131a9a532db8eb6e34125676f7",
-    "bytes": 69476,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-transvaalkade-103-105.glb?asset=e9ca6d4ef0b44168",
+    "sha256": "e9ca6d4ef0b44168d4032c183624cdaa805402e30075a9bf7c1c05985c5b7353",
+    "bytes": 69528,
     "triangles": 2130,
     "primitives": 11,
     "instance": {
@@ -281,9 +281,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "39c0d285e222e742",
+     "sourceHash": "e9ca6d4ef0b44168",
      "buildVersion": 4,
-     "bytes": 34736,
+     "bytes": 34776,
      "triangles": 1495
     }
    }

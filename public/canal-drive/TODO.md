@@ -553,15 +553,13 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 ## Gate speed follow-ups (P1, 2026-12-11) — HISTORY "Lint, the gate and the machine stop repeating work"
 
-- **Not verified: CI under Node 24.** The runner, `lint.ts` (Node's type stripping, no tsx) and the unit tests ran only under Node 26; fetching a Node 24 binary to try them was refused by the session's permissions. The first CI run with this change is the check. If `lint` fails there on the `.ts` entry point, point the script at `tsx scripts/gate/lint.ts`.
-- **Not verified: a full gate with the browser specs and Storybook.** Both audit runs left out `test:look-e2e`, `test:baked-fabric` and `build-storybook`. They run through `npm run` as before, the specs still one at a time through the browser queue.
 - **Cold-run long poles.** They decide a cold gate (69 min at load 80–106) and CI's `core` job (21 min). Profile on a quiet machine first; the afternoon's load was 60–110. Times from the cold run:
   - `crossingAudit.test.ts`, 1,878 s: `auditCity()` builds every cell twice;
   - `check:ground-spots`, 1,839 s;
   - `check:bridge-gaps` shards, 1,385–1,566 s: each shard initialises three `GroundStore`s for two or three regressions;
   - `check:rail-joins`, 1,294 s on 4 slots.
-- **Where the gate is still coarse** (`npm run gate:report -- --replay=400`; a commit repeats 4.1 % of the gate's work on average). In order of the work real commits repeat:
-  - **Three landmark audits, 39 %.** `check:landmark-abutters`, `check:osm-under-models` and `audit:landmark-filler` check every landmark again when one is added (110–119 of 400 commits; 1,489 s together at load 100). Timed at load 20, the abutters audit is 156 s: 49 s deriving model footprints (GLB decode) and 107 s finding and scoring candidates. A decode cache alone is therefore 1.4× at best. The real fix is to remember each landmark's verdict, keyed by its footprint, the building tiles under it, the suppressed ids there and its facts; the suppressed-id list is city-wide today, so this is a change for whoever owns those audits. Not started.
+- **Where the gate is still coarse** (`npm run gate:report -- --replay=400`; a commit repeated 4.1 % of the gate's work on average before the two landmark audits were given a memory). In order of the work real commits repeat:
+  - **`audit:landmark-filler`, 11 %.** The other two landmark audits remember each model now (HISTORY, 2026-12-12); this one still checks everything when one landmark is added. Measured at load 90 (101 CPU-s, 627 s wall): half decodes 1,384 models into 9.8 M occupied cells, half scans 350,902 tile features against all of them. Remembering per-model occupancy (`scripts/gate/derived.ts`) would store those cells per code version (an estimate: some 200 MB as JSON, at about 20 bytes a cell) for about 2×; a compact cell encoding would have to come first. The scan half needs the features bucketed by tile, so that only tiles a changed model touches are scanned again.
   - **`ownGround.test.ts`, 8 %** (1,054 s). It builds houses as well as ground, so it runs again for building-recipe and shop edits (`gate:report -- --why=ownGround.test.ts,src/canalRecall/buildingRecipe/fit.ts` prints the chain). Splitting the ground-only tests into their own file would let the cache keep them.
   - **Ground long poles, 20 %, on 6 of 400 commits** (`engine/loadSlice.ts`, `look/palette.ts`): rare; leave.
   - **World cell tests** (`cellFormat.test.ts` 192 s, `worldStreamer.test.ts` 144 s) run in full for every recompiled cell, 66–68 of 400 commits.
@@ -574,7 +572,16 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **Steps that always run:** `build-storybook` (73 s), `check:signature-bundle` (50 s), `test:canal-answer-path`, the two browser specs.
 - **Hooks.** The installed hooks call `npm run lint`, so a worktree gets the memory once it contains this change; lanes cut before the merge keep the old full check until they take main.
 - **Other heavy commands take no machine slot:** world compiles, manual landmark rebuilds, capture campaigns.
-- **`Results.uncached()` in `scripts/gate/results.ts`** lists records stored under other ids as well and is no longer used. Remove it with the next real change to that file: any change to it forgets every stored result, so it was left in place.
+- **Unrun tests: 221 to 0** (`scripts/check-canal/unrun-tests.txt`; `npm run check:unrun-tests -- --list`). The gate fails on a new test file that no step runs, and the list only shrinks. A first batch of 21 npm scripts (45 files) went into the gate on 2026-12-12 (HISTORY). What is left: 188 pass, 21 are red, 12 were not tried.
+  - **Scripts one fix away from the gate.** Add the script to `REST_CHECKS` in `scripts/check-canal/steps.ts` once it is green, then `npm run check:unrun-tests -- --prune`.
+    - `test:street-rendering-core` (11 files): `surveyedEnvelopeTransport.test.ts` needs a stub for `capsMergeOn`, which `pyramidal-roofs-source.js` imports since `0856b4a276`.
+    - `test:city-startup` (9 files): `scripts/check-building-look-transition.ts` fails with "THREE.DataTexture is not a constructor"; its stub of three.js lacks what `look/windowTable.ts` now builds.
+    - `test:expansion-inventory` (3 files): make the two tests remove their folders in `.cache`, and decide whether a gate step may pin a hash of `.cache/city-appearance/areas/da-costa-tranche-400m-v1/runs`.
+    - `test:facade-extraction`: give the two cases that start the runner without `--fetch-module` a stub, and keep `openrouter-private.env` out of a test run.
+  - **Dead `scripts/review` scripts.** The reconstruction workbench and the facade repair preview were retired on 2026-12-12 (HISTORY). About 40 other scripts there still read `public/data/facade-repair-preview/cases.json`, which is gone (the case-N candidate builders, `check-reviewed-*`, `capture-facade-preview.mjs`, `report-case-framing.ts`…), and most of the 15 red `scripts/review` tests are theirs. **For David:** retire those as well?
+  - **143 passing files are named by no npm script.** They need a script each, or a place in a neighbour's, before they can be steps.
+  - **21 are red**, each marked in the list with its reason. Six are for their owners: the assertions in `analytics/schema`, `designUnits/draw`, `gardenRooms`, `houseSpec/beltHaarlemmer`, `nodeFrame/nodeFrame`, and `surveyedEnvelopeTransport` above. Fifteen are `scripts/review` tests that read data no longer in the checkout (`public/data/facade-repair-preview/cases.json`, `public/data/city-expansion/…`, `review-data/…`); delete them with the tools they test, or restore the fixtures. Five more npm scripts hold a passing `scripts/review` test (11 files) and wait on the same answer. **For David:** the tools are still in `scripts/review`; are they retired?
+  - **12 were not tried** (they mention a browser, the network, a server or the emulator). Each needs a decision: gate, or stay listed with the reason.
 - **For David:** Spotlight indexes every worktree (`mds_stores` at 17 % CPU). Adding `~/Code/map-recall2-worktrees` to Spotlight's privacy list in System Settings stops that.
 
 ## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; further set-in batches only alongside other work on a model)
@@ -3861,12 +3868,12 @@ All 5,333 origins are published (see HISTORY, 2026-09-30).
 ---
 
 ## P2 — Weight and reach
-- **Shop and street flags still off after round 47 (2026-12-12):**
+- **Cmd-K jump, follow-ups (2026-12-12):** the palette has no on-screen button yet, so phones cannot reach it (`window.CanalPlaceJump.open()` is ready for one). Its strings are English only and not yet in `src/i18n`. It does not search single buildings by address; `click-poi-info` addresses only appear as detail lines.
+- **Shop and street flags still off after round 49 (2026-12-12; crispLetters level 1 went on in round 49):**
   - `modelFronts`: model-fronts.json is not published because the tenants are stale.
   - `surveySurface`: built but not yet judged in frames.
   - `shopHost`: better at 3–4 of 16 poses.
   - `kitDress`: waits on the `shopRooms2` pairing (Intertoys board, restaurant room) and `install-pending-faces.sh`.
-  - `crispLetters`: consider the level-1 flip in round 47.
   Each one needs its own A/B pair before it flips.
 - **Shop follow-ups from round 46:**
   - **Kit board letters:** lettered kit boards read small and thin beside SUN CITY. Scale the letters to the

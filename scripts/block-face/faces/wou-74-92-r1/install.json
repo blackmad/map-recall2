@@ -3,14 +3,14 @@
  "face": "wou-74-92-r1",
  "chunks": [
   {
-   "seq": 180,
+   "seq": 193,
    "entry": {
     "id": "chunk-face-wou-74-92-r1",
     "category": "street-survey",
     "name": "face-wou-74-92-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.glb?asset=5918a80f4018a36e",
-    "sha256": "5918a80f4018a36ec743a88b2bef36a26c10b437f9031191cdf3545adcc06d15",
-    "bytes": 127544,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.glb?asset=1f196ae1a8d54fee",
+    "sha256": "1f196ae1a8d54fee14143cd2f5661d1f8940e99edb81da1988638391128e52d9",
+    "bytes": 127596,
     "triangles": 4633,
     "primitives": 17,
     "instance": {
@@ -357,16 +357,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=a59df41b86858e24",
-     "sha256": "a59df41b86858e2446cf7375149b91e97b6e123c40f7b9cf0acda5a2d50436d4",
-     "bytes": 134408,
-     "triangles": 4893,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wou-74-92-r1.kr.glb?asset=1854157f213b4e91",
+     "sha256": "1854157f213b4e911af949560bb3b8fe43aae2c2d1de6224e78914e3103bd0b8",
+     "bytes": 134284,
+     "triangles": 4887,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "5918a80f4018a36e",
+     "sourceHash": "1f196ae1a8d54fee",
      "buildVersion": 4,
-     "bytes": 40980,
+     "bytes": 41020,
      "triangles": 1476
     }
    }

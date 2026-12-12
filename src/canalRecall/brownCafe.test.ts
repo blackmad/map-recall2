@@ -7,7 +7,7 @@ function paint(v: BayVariant, look: 'photo' = 'photo') {
   const calls: string[] = [], fills: Array<{ style: string; rect: number[] }> = [];
   let style = '';
   const grad = () => ({ addColorStop: (...a: unknown[]) => calls.push(`stop${JSON.stringify(a)}`) });
-  const ctx = new Proxy({ createLinearGradient: grad, createRadialGradient: grad }, {
+  const ctx = new Proxy({ createLinearGradient: grad, createRadialGradient: grad, createImageData: (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) }, {
     get(target, key) {
       if (key in target) return target[key as keyof typeof target];
       return (...a: number[]) => { calls.push(`${String(key)}${JSON.stringify(a)}`); if (key === 'fillRect') fills.push({ style, rect: a }); };
