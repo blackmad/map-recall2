@@ -1,5 +1,5 @@
 {
-  "toolchain": "2de9b61b4b4a9361e954ef09133f7cca3d62fb3bd32c043312540e872a2670c0",
+  "toolchain": "8e468f2ed59141c8a5b4cef15300a8545ab2aacfe4ddddc63e3de53acefcb588",
   "models": {
     "abn-amro-hoofdkantoor": "f58ba5b742ee46bf925102d2283d2a11f012b5fe72beabfbfe96d501e0f2dbd8",
     "academie-theater-dans": "5b5c91048dc7745e97ad910fcefa73c7d397d3949ffc912036642def1b8cb728",
@@ -67,6 +67,7 @@
     "berlage-spreeuwenpark": "bc1093353f67b392dddc47dd130f4d8ef6cd2b731999fbe12453060c433a71b1",
     "beta-boulders": "baa56105bc87f31c590d7977c721235ea9175314866bd3cc9a767339045e88d8",
     "betonnen-silo-silodam": "e6dbd1d06acfc1246a689cadb053816c2768c3d5b32e73f70a90058a8124c607",
+    "binnen-bantammerstraat-3-27": "f658afa16269c2219e67c0ef07800217f3fc15953fcd2e98084699f65b34fb95",
     "binnengasthuis-kloveniersburgwal": "e83c7506da242da6ebedec2225a60fe43046d68184de7815127d3b270c036b5d",
     "bitterzoet": "12e34274e19cb372cc13cb14caaf164c537f4e4ff21e9d31ddeecfb865499fc8",
     "blankenstraat-15": "e70984d4746a86cf9f33662bd09f17a6c24f423d63f0db855434fb9aeec600c9",

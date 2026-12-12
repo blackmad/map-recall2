@@ -10953,5 +10953,18 @@
    "triangles": 597,
    "cap": 600
   }
+ },
+ "binnen-bantammerstraat-3-27": {
+  "sourceHash": "51e51f48979a3d99",
+  "buildVersion": 2,
+  "bytes": 66884,
+  "triangles": 3222,
+  "lod2": {
+   "sourceHash": "51e51f48979a3d99",
+   "buildVersion": 6,
+   "bytes": 17136,
+   "triangles": 599,
+   "cap": 600
+  }
  }
 }
