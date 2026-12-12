@@ -127,6 +127,7 @@
      {
       "street": "Zaanhof",
       "finish": "brick",
+      "lights": 2,
       "openings": "w w",
       "evidence": {
        "source": "panorama",

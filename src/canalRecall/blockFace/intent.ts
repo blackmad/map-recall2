@@ -85,8 +85,13 @@ export interface BlockFaceHouse {
  * `openings` lists the ground bays from the corner with the front outward, space-separated: `w` window, `d` door, `p`
  * blank wall; the ground storey is divided into that many equal bays. `finish`: `render` (painted or rendered, `colour`
  * required) or `brick` (the wall as the return already draws it). `frame` is the ground's own frame colour where it
- * differs from the face's; `windowM` the ground windows' outer [width, height] in metres where the panorama shows them
- * (absent: the front's ground window). The evidence is the read itself: which panorama, when, who read it and what it shows.
+ * differs from the face's. Measured off the panorama against the door (metres above the street): `windowM` the windows'
+ * outer [width, height] (absent: the front's ground window), `sillM` their sill (absent 0.9), `doorM` the door's
+ * [width, height] and `door` its leaf colour (absent: the front's), `lights` the window's equal lights (vertical
+ * mullions; absent: one) or `sideLightsM` the width of a narrow light either side of a wide pane, `transomM` a row of small transom panes over every
+ * window and door bay, `topM` the top of the ground storey's facing (absent: the model's storey top), `plinth` a low
+ * brick plinth the render stops on, `band` a moulded band along the top of the ground storey. The evidence is the read
+ * itself: which panorama, when, who read it and what it shows.
  */
 export interface ReturnGroundStatement {
   street?: string;
@@ -95,6 +100,15 @@ export interface ReturnGroundStatement {
   openings: string;
   frame?: string;
   windowM?: [number, number];
+  sillM?: number;
+  lights?: number;
+  sideLightsM?: number;
+  doorM?: [number, number];
+  door?: string;
+  transomM?: number;
+  topM?: number;
+  plinth?: {heightM: number};
+  band?: {heightM: number; colour: string};
   evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string};
 }
 
@@ -114,6 +128,16 @@ export function returnsProblems(r: BlockFaceHouse['returns'], at: string): strin
     if (g.colour !== undefined && !/^#[0-9a-f]{6}$/i.test(g.colour)) out.push(`${gat}.colour must be #rrggbb`);
     if (g.frame !== undefined && !/^#[0-9a-f]{6}$/i.test(g.frame)) out.push(`${gat}.frame must be #rrggbb`);
     if (g.windowM !== undefined && !(Array.isArray(g.windowM) && g.windowM.length === 2 && g.windowM.every(v => typeof v === 'number' && v > 0.3 && v < 4))) out.push(`${gat}.windowM must be [width, height] in metres (0.3-4)`);
+    const m = (v: unknown, lo: number, hi: number) => typeof v === 'number' && v >= lo && v <= hi;
+    if (g.doorM !== undefined && !(Array.isArray(g.doorM) && g.doorM.length === 2 && m(g.doorM[0], 0.6, 3) && m(g.doorM[1], 1.8, 4))) out.push(`${gat}.doorM must be [width 0.6-3, height 1.8-4] m`);
+    if (g.lights !== undefined && !(Number.isInteger(g.lights) && g.lights >= 1 && g.lights <= 6)) out.push(`${gat}.lights must be an integer 1-6`);
+    if (g.sideLightsM !== undefined && !m(g.sideLightsM, 0.15, 0.8)) out.push(`${gat}.sideLightsM must be 0.15-0.8 m`);
+    if (g.sillM !== undefined && !m(g.sillM, 0, 2.5)) out.push(`${gat}.sillM must be 0-2.5 m`);
+    if (g.transomM !== undefined && !m(g.transomM, 0.1, 1)) out.push(`${gat}.transomM must be 0.1-1 m`);
+    if (g.topM !== undefined && !m(g.topM, 2, 8)) out.push(`${gat}.topM must be 2-8 m`);
+    if (g.plinth !== undefined && !m(g.plinth?.heightM, 0.05, 1.5)) out.push(`${gat}.plinth.heightM must be 0.05-1.5 m`);
+    if (g.band !== undefined && !(m(g.band?.heightM, 0.05, 1) && /^#[0-9a-f]{6}$/i.test(g.band?.colour ?? ''))) out.push(`${gat}.band must be {heightM 0.05-1, colour #rrggbb}`);
+    if (g.door !== undefined && !/^#[0-9a-f]{6}$/i.test(g.door)) out.push(`${gat}.door must be #rrggbb`);
     if (typeof g.openings !== 'string' || !RETURN_GROUND_TOKENS.test(g.openings)) out.push(`${gat}.openings must be space-separated w|d|p from the corner`);
     const e = g.evidence;
     if (!e || e.source !== 'panorama' || !e.pano?.trim() || !/^\d{4}-\d{2}-\d{2}/.test(e.capturedAt ?? '') || !e.readBy?.trim() || !e.read?.trim()) out.push(`${gat}.evidence must be {source:'panorama', pano, capturedAt (ISO date), readBy, read}`);

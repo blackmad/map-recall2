@@ -97,13 +97,19 @@
      {
       "street": "Nieuwe Tuinstraat",
       "finish": "brick",
+      "windowM": [
+       1.6,
+       1.9
+      ],
+      "sillM": 0.8,
+      "lights": 2,
       "openings": "p w p",
       "evidence": {
        "source": "panorama",
        "pano": "b_20241217_0841_Track14_Sphere_00045",
        "capturedAt": "2024-12-17",
        "readBy": "Claude (lane return-ground round 2)",
-       "read": "Side on Nieuwe Tuinstraat: brick ground storey with one two-light window in the middle, blank brick either side (a meter cabinet stands against the far bay); no door."
+       "read": "Side on Nieuwe Tuinstraat: brick ground storey with one two-light window in the middle, blank brick either side (a meter cabinet stands against the far bay); no door. Measured at 7.6 m: the window about 1.6 x 1.9 m outside its frame, two lights, sill 0.8 m."
       }
      }
     ]
@@ -416,6 +422,7 @@
      {
       "street": "Marnixplein",
       "finish": "brick",
+      "lights": 2,
       "openings": "w p",
       "evidence": {
        "source": "panorama",

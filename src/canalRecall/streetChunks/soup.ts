@@ -15,6 +15,8 @@ export function recipeSlotFor(intent: CanalHouseIntent) {
   const wallSlot = intent.palette.wallMaterial === 'stucco' ? 'stucco' : 'brick';
   return (mesh: T.Mesh): string => {
     const surface = mesh.userData.surface as string;
+    // A block-face return's stated render (blockFace/returnGrid.ts) names its own slot.
+    if (typeof mesh.userData.returnSlot === 'string') return mesh.userData.returnSlot;
     if (surface === 'roof') return (mesh.material as T.MeshStandardMaterial).color.getHSL({h: 0, s: 0, l: 0}).l > 0.36 ? 'bitumen' : roofSlot;
     return ({wall: wallSlot, accent: 'accent', stone: 'stone', trim: 'frame', joinery: 'frame', paint: 'paint', door: 'door', shop: 'door', awning: 'door', sign: 'door', glass: 'glass'} as Record<string, string>)[surface] ?? 'brick';
   };

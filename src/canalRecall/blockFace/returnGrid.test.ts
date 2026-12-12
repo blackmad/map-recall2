@@ -208,7 +208,7 @@ test('returnDoorCap (round 2): one door per return unless the pand\'s ground has
   assert.deepEqual(returnGroundBays(6, 2, 2, 3), ['window', 'window', 'door', 'window', 'window', 'door'], 'a cap above the share changes nothing');
 });
 
-const stated = (over: Record<string, unknown> = {}) => ({finish: 'render', colour: '#e4e0d4', openings: 'w d w', evidence: {source: 'panorama', pano: 'TMX-test', capturedAt: '2022-06-28', readBy: 'test', read: 'white render, a window, a door, a window'}, ...over});
+const stated = (over: Record<string, unknown> = {}) => ({finish: 'render', colour: '#e4e0d4', openings: 'w d w', sillM: 0.85, transomM: 0.3, topM: 3.2, plinth: {heightM: 0.5}, band: {heightM: 0.35, colour: '#ece9e0'}, lights: 2, evidence: {source: 'panorama', pano: 'TMX-test', capturedAt: '2022-06-28', readBy: 'test', read: 'white render, a window, a door, a window'}, ...over});
 
 test('returns.ground (round 2): validation; statedGroundBays reads w d p from the corner', () => {
   assert.deepEqual(statedGroundBays('w w d p'), ['window', 'window', 'door', 'panel']);
@@ -220,6 +220,10 @@ test('returns.ground (round 2): validation; statedGroundBays reads w d p from th
   assert.match(returnsProblems({ground: [stated({evidence: {source: 'panorama', pano: 'x'}}) as any]}, 'h').join(), /evidence/);
   assert.match(returnsProblems({blank: 'x', ground: [stated() as any]}, 'h').join(), /blank return/);
   assert.deepEqual(returnsProblems({ground: [stated({finish: 'brick', colour: undefined}) as any]}, 'h'), []);
+  assert.match(returnsProblems({ground: [stated({lights: 1.5}) as any]}, 'h').join(), /lights/);
+  assert.match(returnsProblems({ground: [stated({band: {heightM: 0.3}}) as any]}, 'h').join(), /band/);
+  assert.match(returnsProblems({ground: [stated({doorM: [1, 1]}) as any]}, 'h').join(), /doorM/);
+  assert.match(returnsProblems({ground: [stated({topM: 12}) as any]}, 'h').join(), /topM/);
 });
 
 test('marnix-c 169033 with a stated ground: the statement wins over the front\'s copy (its openings, its render)', async () => {
@@ -240,7 +244,11 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
     assert.deepEqual(e.ground?.stated, {pano: 'TMX-test', readBy: 'test'});
     assert.ok(Array.isArray(e.midLngLat) && Math.abs(e.midLngLat![0] - 4.877) < 0.01);
     const mats = await materials(on.chunk.glb);
-    assert.ok(mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#26392f'), 'the stated ground frame on the ground grid');
+    // Round 3: a stated ground is geometry (frames, glass, transom, band), its render one stucco facing across the bays.
+    assert.ok(mats.some(m => m.extras.canalhouseSurface === 'trim' && m.extras.tint === '#26392f'), 'the stated ground frame on its window frames');
+    assert.ok(mats.some(m => m.extras.materialSlot === 'stucco' && m.extras.tint === '#e4e0d4'), 'the render is stucco, not a brick cell');
+    assert.ok(!mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#26392f'), 'no ground grid under a stated ground');
     assert.ok(mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#dbdbdb'), 'the upper grid keeps the face frame');
+    assert.ok(mats.some(m => m.extras.canalhouseSurface === 'trim' && m.extras.tint === '#ece9e0'), 'the band');
   } finally { delete gr.__canalRecallReturnGround; }
 });

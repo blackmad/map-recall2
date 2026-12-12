@@ -412,7 +412,13 @@ export interface ReturnGroundPlan {
   bayM?: number;
   /** The ground windows' frame colour where stated. */
   frame?: string;
+  /** A stated ground's measured placement (returnStatedGround draws it as geometry, not the shader grid). */
+  geom?: StatedGroundGeom;
 }
+/** A stated ground's heights (m above the ground storey's floor): sill, facing top (null: the storey top), transom row, plinth, band. */
+export interface StatedGroundGeom { sillM: number; topM: number | null; transomM: number; plinthM: number; band: { heightM: number; colour: string } | null; lights: number; sideLightsM: number }
+/** Stated-ground defaults: sill when unstated, the transom panes' pitch (m), the kit glass. */
+export const STATED_GROUND = { sillM: 0.9, paneM: 0.45, glass: '#2a3a42', bandProudM: 0.06, mullionM: 0.07 } as const;
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
 /**
@@ -475,8 +481,9 @@ export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: n
   // corner, in equal bays over the span; its finish; the front's window and door sizes where the front has them.
   if (w.stated) {
     const st = w.stated, along = statedGroundBays(st.openings), all = ranked.flatMap(r => r.openings);
-    const win = st.windowM ? { widthM: st.windowM[0], heightM: st.windowM[1] } : medianBox(all.filter(o => o.kind === 'window')), door = medianBox(all.filter(o => o.kind === 'door'));
-    const leaf = all.find(o => o.kind === 'door' && o.leaf)?.leaf ?? '#1e1e1e', dFrame = st.frame ?? all.find(o => o.kind === 'door' && o.frameHex)?.frameHex ?? null;
+    const win = st.windowM ? { widthM: st.windowM[0], heightM: st.windowM[1] } : medianBox(all.filter(o => o.kind === 'window'));
+    const door = st.doorM ? { widthM: st.doorM[0], heightM: st.doorM[1] } : medianBox(all.filter(o => o.kind === 'door'));
+    const leaf = st.door ?? all.find(o => o.kind === 'door' && o.leaf)?.leaf ?? '#1e1e1e', dFrame = st.frame ?? all.find(o => o.kind === 'door' && o.frameHex)?.frameHex ?? null;
     let finish: ReturnGroundPlan['finish'];
     // A render is drawn like a painted ground storey (oudWest.ts paintStoreys): the wall's facing in the stated colour, as authored.
     if (st.finish === 'render' && st.colour) { const mat = new T.MeshStandardMaterial({ color: st.colour, roughness: 0.9 }); mat.userData = { tintSource: 'measured' }; finish = { material: mat, hex: st.colour.toLowerCase() }; }
@@ -484,6 +491,7 @@ export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: n
       report: { source: 'stated', bays: along.map(k => k[0]).join(''), ...(finish ? { finish: finish.hex } : {}), stated: { pano: st.evidence.pano, readBy: st.evidence.readBy } },
       bays: cornerAtStart ? along : [...along].reverse(), bayM: (w.sb - w.sa) / along.length, window: win,
       ...(door ? { door: { ...door, leaf, frame: dFrame } } : {}), ...(finish ? { finish } : {}), ...(st.frame ? { frame: st.frame } : {}),
+      geom: { sillM: st.sillM ?? STATED_GROUND.sillM, topM: st.topM ?? null, transomM: st.transomM ?? 0, plinthM: st.plinth?.heightM ?? 0, band: st.band ?? null, lights: st.lights ?? 1, sideLightsM: st.sideLightsM ?? 0 },
     };
   }
   if (!ranked.length) return { report: { plain: 'no-front' } };
@@ -515,14 +523,10 @@ export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: n
   };
 }
 
-/** The door's leaf stands this far proud of the return wall, its frame a little less (m). */
-export const RETURN_DOOR = { frameProudM: 0.02, leafProudM: 0.035, frameM: 0.07, minSideM: 0.15 } as const;
-/** Draw the plan's doors on the return (a frame and a leaf quad per door bay, centred, on the wall plane); triangles added. */
-function addReturnDoors(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, w: { sa: number; bayM: number; yg0: number; groundM: number; la: number[]; d: number[]; nL: number[]; tops: { off: number }[]; pandId: string }): number {
-  if (!plan.bays?.includes('door')) return 0;
-  const c = RETURN_DOOR, off = w.tops.reduce((s, x) => s + x.off, 0) / w.tops.length;
-  const dw = Math.min(plan.door?.widthM ?? 1.0, w.bayM - 2 * c.minSideM), dh = Math.min(plan.door?.heightM ?? 2.3, w.groundM - 0.25);
-  if (dw < 0.6 || dh < 1.8) return 0;
+type WallFrame = { la: number[]; d: number[]; nL: number[]; tops: { off: number }[]; pandId: string };
+/** Quads on the return wall's plane (s along the wall, y up, z out from it) and the meshes that carry them. */
+function wallPainter(group: T.Group, inv: T.Matrix4, w: WallFrame) {
+  const off = w.tops.reduce((s, x) => s + x.off, 0) / w.tops.length;
   const P = (s: number, y: number, z: number) => [w.la[0] + w.d[0] * s + w.nL[0] * (off + z), y, w.la[1] + w.d[1] * s + w.nL[1] * (off + z)];
   // Counter-clockwise seen from outside (normal along nL): s runs along d, so (s0,y0) (s1,y0) (s1,y1) faces d x up.
   const flip = w.d[0] * -w.nL[1] + w.d[1] * w.nL[0] < 0;
@@ -530,6 +534,65 @@ function addReturnDoors(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, 
     const q = [P(s0, y0, z), P(s1, y0, z), P(s1, y1, z), P(s0, y1, z)], tri = flip ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3];
     for (const k of tri) out.push(...q[k]);
   };
+  /** A horizontal strip at height y from the wall out to z, facing down (a band's soffit). */
+  const soffit = (out: number[], s0: number, s1: number, y: number, z: number) => {
+    const q = [P(s0, y, 0), P(s1, y, 0), P(s1, y, z), P(s0, y, z)], tri = flip ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
+    for (const k of tri) out.push(...q[k]);
+  };
+  const add = (pos: number[], colour: string, surface: string, name: string) => {
+    if (!pos.length) return 0;
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: colour, roughness: 0.8 }));
+    m.name = name; m.userData = { component: 'shell', surface, pandId: w.pandId, chunkReturn: true };
+    m.applyMatrix4(inv); group.add(m);
+    return pos.length / 9;
+  };
+  return { quad, soffit, add };
+}
+
+/**
+ * A stated ground's openings as geometry (round 3): per window bay a frame, its glass and, for a wide window, two
+ * side-light mullions; a transom row of small panes over every window and door bay; a band along the facing's top (trim, the frames' slot: a painted moulding).
+ * Heights are the statement's, measured off the panorama from the ground storey's floor; triangles added.
+ */
+function addStatedGround(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, w: WallFrame & { sa: number; sb: number; bayM: number; yg0: number; topY: number; frame: string }): number {
+  const g = plan.geom!, c = STATED_GROUND, wp = wallPainter(group, inv, w);
+  const trTop = w.topY - (g.band?.heightM ?? 0), trBot = trTop - g.transomM;
+  const frame: number[] = [], glass: number[] = [], band: number[] = [];
+  plan.bays?.forEach((kind, j) => {
+    const mid = w.sa + (j + 0.5) * w.bayM;
+    if (kind === 'window') {
+      const ww = Math.min(plan.window?.widthM ?? 1.2, 0.85 * w.bayM), y0 = w.yg0 + g.sillM, y1 = Math.min(y0 + (plan.window?.heightM ?? 1.5), trBot - 0.05);
+      if (y1 - y0 < 0.4) return;
+      wp.quad(frame, mid - ww / 2, mid + ww / 2, y0, y1, RETURN_DOOR.frameProudM);
+      wp.quad(glass, mid - ww / 2 + RETURN_DOOR.frameM, mid + ww / 2 - RETURN_DOOR.frameM, y0 + RETURN_DOOR.frameM, y1 - RETURN_DOOR.frameM, RETURN_DOOR.leafProudM);
+      // Mullions only where stated: equal lights, or a narrow side light either side of a wide pane.
+      const xs = g.sideLightsM && ww > 2 * g.sideLightsM + 0.4 ? [mid - ww / 2 + g.sideLightsM, mid + ww / 2 - g.sideLightsM] : Array.from({ length: g.lights - 1 }, (_, k) => mid - ww / 2 + ww * (k + 1) / g.lights);
+      for (const x of xs) wp.quad(frame, x - c.mullionM / 2, x + c.mullionM / 2, y0, y1, RETURN_DOOR.leafProudM + 0.005);
+    }
+    if (g.transomM && kind !== 'panel') {
+      const tw = w.bayM - 0.3, n = Math.max(2, Math.round(tw / c.paneM)), pw = (tw - 0.06 * (n + 1)) / n;
+      wp.quad(frame, mid - tw / 2, mid + tw / 2, trBot, trTop, RETURN_DOOR.frameProudM);
+      for (let k = 0; k < n; k++) { const x0 = mid - tw / 2 + 0.06 + k * (pw + 0.06); wp.quad(glass, x0, x0 + pw, trBot + 0.05, trTop - 0.05, RETURN_DOOR.leafProudM); }
+    }
+  });
+  let tris = wp.add(frame, w.frame, 'trim', 'shell/return-window-frame') + wp.add(glass, c.glass, 'glass', 'shell/return-window-glass');
+  if (g.band) {
+    wp.quad(band, w.sa, w.sb, w.topY - g.band.heightM, w.topY, c.bandProudM);
+    wp.soffit(band, w.sa, w.sb, w.topY - g.band.heightM, c.bandProudM);
+    tris += wp.add(band, g.band.colour, 'trim', 'shell/return-band');
+  }
+  return tris;
+}
+
+/** The door's leaf stands this far proud of the return wall, its frame a little less (m). */
+export const RETURN_DOOR = { frameProudM: 0.02, leafProudM: 0.035, frameM: 0.07, minSideM: 0.15 } as const;
+/** Draw the plan's doors on the return (a frame and a leaf quad per door bay, centred, on the wall plane); triangles added. */
+function addReturnDoors(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, w: WallFrame & { sa: number; bayM: number; yg0: number; groundM: number; headY?: number }): number {
+  if (!plan.bays?.includes('door')) return 0;
+  const c = RETURN_DOOR, wp = wallPainter(group, inv, w), quad = wp.quad;
+  const dw = Math.min(plan.door?.widthM ?? 1.0, w.bayM - 2 * c.minSideM), dh = Math.min(plan.door?.heightM ?? 2.3, (w.headY ?? w.yg0 + w.groundM - 0.25) - w.yg0 - 0.02);
+  if (dw < 0.6 || dh < 1.8) return 0;
   const frame: number[] = [], leaf: number[] = [];
   plan.bays.forEach((kind, j) => {
     if (kind !== 'door') return;
@@ -537,15 +600,7 @@ function addReturnDoors(group: T.Group, inv: T.Matrix4, plan: ReturnGroundPlan, 
     quad(frame, mid - dw / 2, mid + dw / 2, y0, y0 + dh, c.frameProudM);
     quad(leaf, mid - dw / 2 + c.frameM, mid + dw / 2 - c.frameM, y0, y0 + dh - c.frameM, c.leafProudM);
   });
-  const add = (pos: number[], colour: string, surface: string, part: string) => {
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: colour, roughness: 0.8 }));
-    m.name = `shell/return-door-${part}`; m.userData = { component: 'shell', surface, pandId: w.pandId, chunkReturn: true };
-    m.applyMatrix4(inv); group.add(m);
-  };
-  add(frame, plan.door?.frame ?? '#ece9e0', 'trim', 'frame');
-  add(leaf, plan.door?.leaf ?? '#1e1e1e', 'door', 'leaf');
-  return (frame.length + leaf.length) / 9;
+  return wp.add(frame, plan.door?.frame ?? '#ece9e0', 'trim', 'shell/return-door-frame') + wp.add(leaf, plan.door?.leaf ?? '#1e1e1e', 'door', 'shell/return-door-leaf');
 }
 
 const compass = (n: readonly number[]) => Math.round(((Math.atan2(n[0], n[1]) * 180 / Math.PI) + 360) % 360);
@@ -622,7 +677,11 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // Clip the shell wall triangles of this plane: the upper rectangle to the grid, the ground bays to theirs.
     const gridPos: number[] = [], gridNrm: number[] = [], groundPos: number[] = [], groundNrm: number[] = [], finishPos: number[] = [], finishNrm: number[] = [];
     const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }];
-    if (groundPlan?.bays) {
+    // A stated ground's facing runs from its plinth to its stated top (round 3); its openings are geometry, not grid.
+    const geom = groundPlan?.geom, gTop = geom?.topM != null ? Math.min(y0, yg0 + geom.topM) : y0;
+    if (groundPlan?.bays && geom) {
+      if (groundPlan.finish) rects.push({ rect: { s0: sa, s1: sb, y0: yg0 + geom.plinthM, y1: gTop }, pos: finishPos, nrm: finishNrm });
+    } else if (groundPlan?.bays) {
       groundPlan.bays.forEach((kind, j) => { if (kind === 'window') rects.push({ rect: { s0: sa + j * gBayM, s1: sa + (j + 1) * gBayM, y0: yg0, y1: y0 }, pos: groundPos, nrm: groundNrm }); });
       if (groundPlan.finish) rects.push({ rect: { s0: sa, s1: sb, y0: yg0, y1: y0 }, pos: finishPos, nrm: finishNrm });
     }
@@ -710,12 +769,15 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
           const fg = new T.BufferGeometry();
           fg.setAttribute('position', new T.Float32BufferAttribute(finishPos, 3));
           fg.setAttribute('normal', new T.Float32BufferAttribute(finishNrm, 3));
-          const fm = new T.Mesh(fg, gm); fm.name = 'shell/return-finish'; fm.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true };
+          // A stated render is stucco (soup.ts recipeSlotFor reads `returnSlot`), one facing across every bay.
+          const fm = new T.Mesh(fg, gm); fm.name = 'shell/return-finish'; fm.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true, ...(geom ? { returnSlot: 'stucco' } : {}) };
           fm.applyMatrix4(inv); group.add(fm);
         }
-        const doorTris = addReturnDoors(group, inv, groundPlan, { sa, bayM: gBayM, yg0, groundM: h[groundN - 1], la, d, nL, tops, pandId: facts.pandId });
-        report.trianglesAdded += doorTris;
-        ground = { ...ground, ...(gExtras ? { grid: gExtras } : {}) };
+        const wall = { la, d, nL, tops, pandId: facts.pandId };
+        const headY = geom ? gTop - (geom.band?.heightM ?? 0) - geom.transomM : undefined;
+        report.trianglesAdded += addReturnDoors(group, inv, groundPlan, { ...wall, sa, bayM: gBayM, yg0, groundM: h[groundN - 1], ...(headY !== undefined ? { headY } : {}) });
+        if (geom) report.trianglesAdded += addStatedGround(group, inv, groundPlan, { ...wall, sa, sb, bayM: gBayM, yg0, topY: gTop, frame: groundPlan.frame ?? frame ?? '#ece9e0' });
+        ground = { ...ground, ...(gExtras && groundPos.length ? { grid: gExtras } : {}) };
       }
     }
     report.windows += windows; report.trianglesAdded += added;
