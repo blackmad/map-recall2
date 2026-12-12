@@ -330,8 +330,8 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350145,
-  "pipelineMs": 7195,
-  "roofMs": 7,
+  "pipelineMs": 7634,
+  "roofMs": 8,
   "hiddenIds": 5801,
   "hiddenPlaced": 5642,
   "against": {
@@ -355,15 +355,15 @@
   },
   "bytes": {
     "writtenRaw": 23919299,
-    "writtenGz": 11439928,
+    "writtenGz": 11439932,
     "maxCellGz": 194370,
-    "allCellsGz": 11439928,
+    "allCellsGz": 11439932,
     "stringsGz": 22489,
-    "cityTotalGz": 11462417,
+    "cityTotalGz": 11462421,
     "perStream": {
       "STRS": {
         "raw": 1122997,
-        "gz": 527413
+        "gz": 527416
       },
       "FOOT": {
         "raw": 10916086,
@@ -402,8 +402,8 @@
     "reachKm": 5,
     "coarseTriangles": 12341555,
     "farPrisms": 271523,
-    "bakeMs": 1685,
-    "farMs": 4621,
+    "bakeMs": 1686,
+    "farMs": 5855,
     "shelGzMedian": 45795,
     "shelGzMax": 2379881,
     "shelGzTotal": 89154805,
@@ -411,5 +411,5 @@
     "farGzMax": 69856,
     "farGzTotal": 4562928
   },
-  "ms": 245822
+  "ms": 291084
 }
