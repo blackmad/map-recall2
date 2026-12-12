@@ -10939,5 +10939,19 @@
    "triangles": 599,
    "cap": 600
   }
+ },
+ "kromme-waal-9-38": {
+  "sourceHash": "33bb068842ebf6a6",
+  "buildVersion": 3,
+  "bytes": 138436,
+  "triangles": 8406,
+  "far": true,
+  "lod2": {
+   "sourceHash": "33bb068842ebf6a6",
+   "buildVersion": 6,
+   "bytes": 19396,
+   "triangles": 597,
+   "cap": 600
+  }
  }
 }

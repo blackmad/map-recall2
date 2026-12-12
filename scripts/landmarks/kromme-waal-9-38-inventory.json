@@ -1,0 +1,523 @@
+{
+ "schemaVersion": 1,
+ "id": "kromme-waal-9-38",
+ "pand": "0363100012182252",
+ "brief": "scripts/landmarks/kromme-waal-9-38-brief.md",
+ "signature": [
+  "k34-shutters",
+  "k20-spout",
+  "k9-step",
+  "k17-neck",
+  "k33-date",
+  "k31-bell",
+  "k15-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-104",
+   "bearing": 104,
+   "lengthM": 25.7,
+   "centre": [
+    4.9025454,
+    52.3745235
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000513",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "k9-step",
+     "kind": "crest",
+     "where": "9 (rm 6199, 1879): the neo-renaissance stepped gable with its pinnacle",
+     "approxSizeM": [
+      4.8,
+      4.8
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00057",
+     "how": "steppedGable tiers (3 treads a side) in the red-brown brick, white copings, a pinnacle; the scrolls and finials not drawn"
+    },
+    {
+     "id": "k9-arches",
+     "kind": "window-shape",
+     "where": "9: relieving arches with yellow tympana over the windows, the white bands",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00057",
+     "how": "yellow round-headed tympanum slabs over each window, white speklagen between the openings"
+    },
+    {
+     "id": "k9-pui",
+     "kind": "other",
+     "where": "9: the wooden shop front",
+     "approxSizeM": [
+      4.8,
+      3.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00057",
+     "how": "wood-coloured pui band and cornice, one shop opening; the lettering (a shop's) not drawn"
+    },
+    {
+     "id": "k11-cornice",
+     "kind": "crest",
+     "where": "11 (rm 6200): the stuccoed cornice with its raised arched middle light",
+     "approxSizeM": [
+      4.7,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track11_Sphere_00057",
+     "how": "white frieze and crown, a raised white arched block with a dark arched light; the stucco panels plain"
+    },
+    {
+     "id": "k13-dormer",
+     "kind": "other",
+     "where": "13 (rm 6201, 1723): the white dormer with scroll sides over the lijst",
+     "approxSizeM": [
+      2.4,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000511",
+     "how": "kit dormer in white with two scroll blocks at its foot"
+    },
+    {
+     "id": "k12-consoles",
+     "kind": "other",
+     "where": "12, 14 (rm 6211, 6212): the white cornices on consoles",
+     "approxSizeM": [
+      6,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000511",
+     "how": "frieze and crown with plain console blocks under the crown"
+    },
+    {
+     "id": "k15-bell",
+     "kind": "crest",
+     "where": "15 (rm 6202, XVIIIb, 'gebeeldhouwd'): the carved bell with white rim and claws",
+     "approxSizeM": [
+      5.5,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000511",
+     "how": "bell crest with a white rollaag rim, scroll blocks at its feet, the gable light, hoist beam; the carving not drawn"
+    },
+    {
+     "id": "k16-bell",
+     "kind": "crest",
+     "where": "16 (rm 6213): the bell over the right of the wide front",
+     "approxSizeM": [
+      4.9,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000512",
+     "how": "bell crest on the three right-hand bays, white rim, scroll blocks, the gable light"
+    },
+    {
+     "id": "k17-neck",
+     "kind": "crest",
+     "where": "17 (rm 6203): the neck gable with segmental crown",
+     "approxSizeM": [
+      4,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "how": "neckGable with white claws and segmental crown, the neck light"
+    },
+    {
+     "id": "k17-oculi",
+     "kind": "window-shape",
+     "where": "17: the two oeils-de-boeuf beside the neck",
+     "approxSizeM": [
+      0.7,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "how": "white ring and dark disc"
+    },
+    {
+     "id": "k17-stone",
+     "kind": "gable-stone",
+     "where": "17: the gevelsteen under the neck",
+     "approxSizeM": [
+      0.75,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "how": "a plain white stone (its image not legible)"
+    },
+    {
+     "id": "k18-neck",
+     "kind": "crest",
+     "where": "18, 19 (rm 6214, 6204): neck gables with segmental crowns and white claws",
+     "approxSizeM": [
+      4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "how": "neckGable per house, the neck lights, 19's hoist beam"
+    },
+    {
+     "id": "k20-spout",
+     "kind": "crest",
+     "where": "20 (rm 6215, 1682): the spout gable with white coping",
+     "approxSizeM": [
+      6.4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000516",
+     "how": "the shell's pointed front, a white coping course, the apex block, the hoist beam"
+    },
+    {
+     "id": "k20-doors",
+     "kind": "other",
+     "where": "20: the loading-door column with its blue-grey shutter pairs and balconies",
+     "approxSizeM": [
+      2.2,
+      7
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_05-16-46_01930",
+     "how": "three door openings with shutter pairs (shutterLeaves, two rails each); the balcony rails as dark panels"
+    },
+    {
+     "id": "k20-date",
+     "kind": "lettering",
+     "where": "20: the MDCLXXXII date band over the door column",
+     "approxSizeM": [
+      1.2,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01930",
+     "how": "dateStone (new): a white band with the figures in the 5 x 7 font"
+    },
+    {
+     "id": "k20-cartouches",
+     "kind": "relief",
+     "where": "20: six white inscribed cartouches beside the windows",
+     "approxSizeM": [
+      1.1,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_05-16-46_01930",
+     "how": "plain white panels; their texts not drawn"
+    },
+    {
+     "id": "k20-door",
+     "kind": "relief",
+     "where": "20 (deuromlijsting): the white door surround",
+     "approxSizeM": [
+      1.9,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-30_05-16-46_01930",
+     "how": "white pilasters and a cornice slab"
+    },
+    {
+     "id": "k21-blocks",
+     "kind": "other",
+     "where": "21 (Baanders 1901): white stone blocks and bands, the mansard and its dormer, the forward bay",
+     "approxSizeM": [
+      6.6,
+      14.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000516",
+     "how": "speklagen between the openings, white bel-etage band and cornice, mansard shell, kit dormer, the forward bay as its own front"
+    },
+    {
+     "id": "k22-cornice",
+     "kind": "other",
+     "where": "22 (rm 6216): the black front under its deep white cornice",
+     "approxSizeM": [
+      6.4,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000516",
+     "how": "frieze with its dark vent, crown, roof dormer"
+    },
+    {
+     "id": "k24-cornice",
+     "kind": "other",
+     "where": "24: the white cornice with its fanlight under the red pantile roof",
+     "approxSizeM": [
+      4.4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000517",
+     "how": "frieze, crown, a pale half-round fan; pantiles in their own roof colour"
+    },
+    {
+     "id": "k25-oculi",
+     "kind": "window-shape",
+     "where": "25: the arched middle light between two oculi under the cornice on consoles",
+     "approxSizeM": [
+      4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000518",
+     "how": "round-headed middle light, white rings round dark discs, console blocks"
+    },
+    {
+     "id": "k27-neck",
+     "kind": "crest",
+     "where": "27 (rm 6206): the neck gable with white claws and segmental crown",
+     "approxSizeM": [
+      5.4,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000518",
+     "how": "neckGable, the neck light, hoist beam"
+    },
+    {
+     "id": "puis",
+     "kind": "other",
+     "where": "white puis and door surrounds along the row",
+     "approxSizeM": [
+      5,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "how": "white pui bands and cornices, shop and door openings at the measured places"
+    },
+    {
+     "id": "anchors",
+     "kind": "other",
+     "where": "wall anchors on every front",
+     "approxSizeM": [
+      0.2,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "skip": {
+      "reason": "too-small",
+      "note": "under 0.4 m"
+     }
+    },
+    {
+     "id": "signs",
+     "kind": "sign",
+     "where": "shop signs, awnings and the houseboats in front",
+     "approxSizeM": [
+      3,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001981_pano_0000_000513",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenants' signs and moored boats"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-27",
+   "bearing": 27,
+   "lengthM": 22.6,
+   "centre": [
+    4.902442,
+    52.374683
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01928",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-205",
+   "bearing": 205,
+   "lengthM": 21.6,
+   "centre": [
+    4.902358,
+    52.3744515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-70",
+   "bearing": 70,
+   "lengthM": 81,
+   "centre": [
+    4.9026,
+    52.3739
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001981_pano_0000_000522",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "k28-spout",
+     "kind": "crest",
+     "where": "28 (rm 6219): the spout gable with its white cap",
+     "approxSizeM": [
+      7.7,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000518",
+     "how": "pointed front, white coping, the capped apex block"
+    },
+    {
+     "id": "k29-dentils",
+     "kind": "other",
+     "where": "29, 30 (rm 6207, 6208): white cornices with dentil friezes",
+     "approxSizeM": [
+      7.8,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000518",
+     "how": "frieze, crown and a row of dentil blocks"
+    },
+    {
+     "id": "k31-bell",
+     "kind": "crest",
+     "where": "31: the black bell with large white claws over the white pui",
+     "approxSizeM": [
+      6.4,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000520",
+     "how": "bell crest with white rim, large scroll blocks, white cap; pui pilasters"
+    },
+    {
+     "id": "k32-mansard",
+     "kind": "other",
+     "where": "32: the lijst under its mansard, white keystones, round-headed ground-floor windows",
+     "approxSizeM": [
+      6.6,
+      3.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000520",
+     "how": "cornice, mansard shell, one kit dormer (two seen), keystone blocks, round heads"
+    },
+    {
+     "id": "k33-spout",
+     "kind": "crest",
+     "where": "33 (rm 6209, 1745): the spout gable with white feet and cap",
+     "approxSizeM": [
+      7,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000522",
+     "how": "pointed front, white coping, scroll blocks at the eaves, the cap block, hoist beam"
+    },
+    {
+     "id": "k33-date",
+     "kind": "gable-stone",
+     "where": "33: the banner-shaped date stone between the top windows",
+     "approxSizeM": [
+      1.4,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_01947",
+     "how": "dateStone (new): a pointed white banner with 1745 from the register (rm 6209, 'gevel 1745'); the figures in the panoramas are not legible"
+    },
+    {
+     "id": "k34-doors",
+     "kind": "window-shape",
+     "where": "34 (rm 6221, pakhuis): five round-headed loading doors in the middle column",
+     "approxSizeM": [
+      1.6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000522",
+     "how": "round heads, white sills"
+    },
+    {
+     "id": "k34-shutters",
+     "kind": "other",
+     "where": "34: the red shutter leaves at every loading door, their tops rounded on the outer corner",
+     "approxSizeM": [
+      0.8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000522",
+     "how": "shutterLeaves roundTop (new), flat open, red; the gable light's single leaf"
+    },
+    {
+     "id": "k34-hood",
+     "kind": "canopy",
+     "where": "34: the white hoist hood at the apex",
+     "approxSizeM": [
+      2.1,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000522",
+     "how": "white box on a base slab with a trapezoid pediment, dark opening"
+    },
+    {
+     "id": "k38-bell",
+     "kind": "crest",
+     "where": "38 (rm 6222): the small bell over the café",
+     "approxSizeM": [
+      5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12_Sphere_00016",
+     "how": "bell crest with white rim, scroll blocks, the gable light"
+    },
+    {
+     "id": "k38-awning",
+     "kind": "canopy",
+     "where": "38: the café's striped awning",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1349_Track12_Sphere_00016",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant's awning"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
