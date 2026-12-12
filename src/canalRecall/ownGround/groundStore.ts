@@ -95,7 +95,7 @@ export const CUT_REACH_M = 600;
 const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks', 'parse:roads', 'parse:marks', 'parse:rail', 'parse:courtyards', 'parse:openGround', 'parse:water', 'relief:insert', 'relief:synth', 'cuts:ways', 'decks:place']);
 import { deckReach, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
-import { DIP_MAX_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
+import { DIP_FOOT_REACH_M, DIP_MAX_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
 import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
@@ -791,7 +791,7 @@ export class GroundStore {
           fills = planned.fills;
           for (const k of Object.keys(planned.stats.skipped) as (keyof typeof planned.stats.skipped)[]) this.dipStats.skipped[k] += planned.stats.skipped[k];
         }
-        for (const f of fills) { this.surface.addFill(f); this.dipStats.dips++; this.dipStats.metres += (f.pts.length - 1) * DIP_STEP_M; if (f.culvert) this.dipStats.culverts++; for (const id of f.ways) this.dipWays.add(id); }
+        for (const f of fills) { this.surface.addFill(f); if (f.of) { if (!f.id.endsWith(':verge')) this.dipStats.footways++; continue; } this.dipStats.dips++; this.dipStats.metres += (f.pts.length - 1) * DIP_STEP_M; if (f.culvert) this.dipStats.culverts++; for (const id of f.ways) this.dipWays.add(id); }
         this.dipStats.ways = this.dipWays.size;
       })();
       this.dipPlans.set(n, p);
@@ -806,13 +806,20 @@ export class GroundStore {
   async planDipsCell(n: string): Promise<{ fills: Fill[]; stats: DipStats }> {
     const osm = await this.osmCell(n);
     if (!osm?.ways.length) return { fills: [], stats: emptyDipStats() };
-    const [x0, y0, x1, y1] = this.cellRect(n), pad = DIP_MAX_M + 10;
+    // The relief over the cell and a fill's reach past it, plus the footways' stations beside it (planFootways).
+    const [x0, y0, x1, y1] = this.cellRect(n), pad = 2 * DIP_MAX_M + 2 * DIP_FOOT_REACH_M + 10;
     const [, geos] = await Promise.all([this.ensureRelief([x0 - pad, y0 - pad, x1 + pad, y1 + pad]), Promise.all(GroundStore.neighbours(n).map(k => this.waterCell(k)))]);
-    const ways = prepareWays(osm.ways, q => toLocal(q[0], q[1])).map(w => ({ id: w.id, points: w.points, half: w.section.halfWidth, tags: w.tags }));
+    const dipWays = (o: OsmGroundExtract | null) => prepareWays(o?.ways ?? [], q => toLocal(q[0], q[1])).map(w => ({ id: w.id, points: w.points, half: w.section.halfWidth, tags: w.tags }));
+    const ways = dipWays(osm);
+    // The footways beside a culvert fill are searched over the 3×3 (one beside a fill at the cell's edge may lie only in the next cell's OSM).
+    const context = new Map(ways.map(w => [w.id, w]));
+    for (const o of await Promise.all(GroundStore.neighbours(n).filter(k => k !== n).map(k => this.osmCell(k)))) for (const w of dipWays(o)) if (!context.has(w.id)) context.set(w.id, w);
     const inCell = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
     const wet = waterTest(geos.flatMap(g => g?.polygons ?? []), true);
-    const { fills, stats } = planStreetDips(ways, this.surface.relief, wet);
-    return { fills: fills.filter(f => inCell(f.pts[0])), stats };
+    const { fills, stats } = planStreetDips(ways, this.surface.relief, wet, [...context.values()]);
+    // A footway's fill goes with its culvert fill's cell.
+    const kept = new Set(fills.filter(f => !f.of && inCell(f.pts[0])).map(f => f.id));
+    return { fills: fills.filter(f => (f.of ? kept.has(f.of) : kept.has(f.id))), stats };
   }
 
   /** Deterministic cut plans: every plan's cuts by kind and way, with the plan's cell key. */

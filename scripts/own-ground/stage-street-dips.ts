@@ -41,13 +41,14 @@ for (const k of keys) {
   if (done && done % 30 === 0) store = await fresh();
   const { fills, stats: s } = await store.planDipsCell(k);
   for (const key of Object.keys(s.skipped) as (keyof typeof s.skipped)[]) stats.skipped[key] += s.skipped[key];
+  for (const key of Object.keys(s.footSkipped) as (keyof typeof s.footSkipped)[]) stats.footSkipped[key] += s.footSkipped[key];
   done++;
   if (!fills.length) continue;
   const file: DipCellFile = { version: 1, fills: fills.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)).map(storeFill) };
   const gz = gzipSync(JSON.stringify(file));
   writeFileSync(join(STAGE, 'cells', `${k}.json.gz`), gz);
   bytes += gz.length; cells.push(k);
-  for (const f of fills) { stats.dips++; stats.metres += f.pts.length - 1; if (f.culvert) stats.culverts++; for (const id of f.ways) ways.add(id); }
+  for (const f of fills) { if (f.of) { if (!f.id.endsWith(':verge')) stats.footways++; continue; } stats.dips++; stats.metres += f.pts.length - 1; if (f.culvert) stats.culverts++; for (const id of f.ways) ways.add(id); }
   if (done % 50 === 0) console.log(`${done}/${keys.length} cells, ${stats.dips} fills`);
 }
 stats.ways = ways.size;
