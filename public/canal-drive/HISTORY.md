@@ -50,6 +50,23 @@
 - **Not done this round:** the frame-budget overage (belt-24s, westerkerk), the 13 round-46 test files no npm
   script runs, Geldersekade rows 2–5, Bergstraat 5 and 11, and the `wallPlanes` audit fix (all on the board).
 
+## baked-fabric pin parks the detailed tier (2026-12-12, found in round 48's gate)
+
+- **What failed.** `test:baked-fabric` compares the facade band's sharpness at Da Costakade with the baked tier on
+  and off. Round 48's gate got 0.73 where it needs over 0.9 (baked 1358, flag-off 1860); round 47 had passed.
+- **Cause: the spec, not the render.** The spec holds the camera but never said where the detailed tier (`near:` and
+  `extras:` chunks) is. That block follows the rider, and stays where the last live `sync` or a late
+  `applyPendingAim` put it before the hold. In the gate run it sat at the pose in the flag-off frame only, which
+  therefore drew dormers, chimneys and gable trims over the mid-field. Before the hold its centre was the route start
+  in most frames and a point over a kilometre away in two others, on an idle machine.
+- **Evidence** (round 48 candidate 9f0837d709, committed bundles and world, idle machine): five plain runs give
+  1.018–1.052 and round 47 gives 1.016; `curvedFronts=0` and `chunkReturns=0` change nothing; forcing the block to
+  the pose in the flag-off frame gives 0.705 (flag-off 1928); the same forced case with the park gives 1.019.
+- **Fix (0d59170086).** Each jump clears the pending aim and the layer's route and parks the block 3 km behind the
+  camera, so the comparison is the baked tier against the runtime coarse tier alone. The spec logs the block's tiles
+  and centre per frame and fails by name if the detailed tier owns the pose. Fixed spec: 1.018, the same numbers twice.
+- **Left open:** other held-camera specs that call `openRoute` and then jump have the same exposure (board, Flaky tests).
+
 ## Depth and row colour, round 2 (2026-12-12): corrected windows and brick tone on by default; wall-mesh faults; glass, post-war wall finish and dice buff behind flags (#408)
 
 - **Why:** with one colour per run on `main`, the Brederodestraat frame still differed from the panorama in three

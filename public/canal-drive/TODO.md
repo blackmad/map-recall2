@@ -757,6 +757,17 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 ## Flaky tests (P2)
 
+- **Held-camera specs do not pin the detailed tier** (found 2026-12-12 on `baked-fabric`, HISTORY "baked-fabric pin
+  parks the detailed tier").
+  - A spec that calls `openRoute`, stubs `vectorMap.sync` and jumps the camera leaves the `near:`/`extras:` block
+    wherever the last live sync or a late pending aim put it. Under load that can be inside the frame in one of two
+    compared frames; it cost round 48 a gate failure with nothing wrong in the render.
+  - `baked-fabric` now parks the block (0d59170086). Not audited: the other specs that compare two held frames
+    (the P2 item "Held-camera specs on `settleWorld`" lists 45 that hold the camera). A shared helper in
+    `tests/e2e/helpers.ts` (hold, clear the pending aim, park or centre the block) would close it for all of them.
+  - Also unexplained: why the last synced subject before the hold was over a kilometre from the route start in two
+    of about fourteen idle frames ([4.9155, 52.3715], [4.8834, 52.3744]).
+
 - **`facadeTiles.test.ts`**, "facade tiles planned in the worker … equal the main-thread cut (real Jordaan chunks)".
   - It failed once on CI for a4cbed7d14 (Node 24): tile 0 radius 463.66 against 503.99 on 8413/5384/3195/2.
   - It passed on the rerun and on the next push, and passes locally on Node 26.
