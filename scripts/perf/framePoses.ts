@@ -155,6 +155,13 @@ export const DEPTH_POSE_DEFS = [
  { name: 'curved-front-237084', at: [4.877443, 52.358511] as LngLat, headingDeg: 292 },
  { name: 'curved-front-105700', at: [4.856253, 52.354535] as LngLat, headingDeg: 209 },
  { name: 'curved-front-103370', at: [4.856873, 52.351079] as LngLat, headingDeg: 255 },
+  // `?flatRoofs` (lane blank-walls, 2026-12-12): mapped flat roofs the dice used to pitch. David's note 14061b55 (Overtoom
+  // 0363100012062028, an 18.2 m flat block drawn as an 11.7 m wall under a school roof), at the note's rider and heading;
+  // three of the twelve read flat pands (panoramas: really flat) from 43-46 m along their street, where the roofline shows.
+ { name: 'flat-roof-overtoom-14061b55', at: [4.85689, 52.358193] as LngLat, headingDeg: 216 },
+ { name: 'flat-roof-109385', at: [4.858351, 52.366006] as LngLat, headingDeg: 337 },
+ { name: 'flat-roof-116316', at: [4.860539, 52.368723] as LngLat, headingDeg: 190 },
+ { name: 'flat-roof-114520', at: [4.860938, 52.366432] as LngLat, headingDeg: 341 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
