@@ -7,11 +7,12 @@ import { headBandM, eavesBandM, CROWN_DROP_M, HEAD_CLEAR_M } from '../src/canalR
 import { sharedWallCuts } from '../src/canalRecall/coplanarSurfaces.ts';
 import { wallMeshDefects, type FootprintEdge } from '../src/canalRecall/wallMeshDefects.ts';
 import { drapeRange } from '../src/canalRecall/ownGround/placement.ts';
+import { windowlessFacet, FACET_PIER_M } from '../src/canalRecall/bentFrontFacets.ts';
 import { PreviewSession } from './house-preview/preview.ts';
 import { shellStreets, shellProfiles } from './world/shellBake.ts';
 import { buildFeatureChunk, asPolygons, meshBuildingFor, ORIGIN } from '../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../src/canalRecall/buildingContextIndex.ts';
-import { layoutProbe, type Chunk } from '../src/canalRecall/threeBuildingMesh.ts';
+import { layoutProbe, windowlessProbe, type Chunk } from '../src/canalRecall/threeBuildingMesh.ts';
 
 const REPO_ROOT = new URL('../', import.meta.url).pathname;
 type Feature = Parameters<typeof meshBuildingFor>[0];
@@ -113,5 +114,13 @@ for (const [id, drop] of [['0363100012160800', 0.67], ['0363100012149625', 0.52]
       assert.ok(row(GROUND_PX - 66) - row(GROUND_PX - 80) < 20, `school ${e.kind} ${e.style}: no pale row at 0.7 m (4bc14dee)`);
     }
   } finally { g.document = had; }
+}
+// --- 5. A window on a facet too narrow to hold it (pose c19-lennep-note, a 0.7 m chamfer) ------------------------------
+{
+  const row = { axes: [0.5], width: 0.45, sill: 0.2, head: 0.84 }, bay = 2.4, need = 0.45 * bay + 2 * FACET_PIER_M;
+  assert.equal(windowlessFacet(0.9, 0.7, bay, row), true, 'a 0.7 m facet across the window draws plain wall');
+  assert.equal(windowlessFacet(0, 0.5, bay, row), false, 'a facet that takes in only pier keeps its cell');
+  assert.equal(windowlessFacet(0.6, need + 0.01, bay, row), false, 'a facet wide enough for the window and its piers keeps it');
+  assert.equal(windowlessFacet(0.9, 0.7, bay, { ...row, axes: [] }), false, 'no windows in the row, nothing to drop');
 }
 console.log('wall mesh defect checks: passed');

@@ -19,7 +19,7 @@ import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { buildFeatureChunk, asPolygons, meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
-import { layoutProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
+import { layoutProbe, windowlessProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
 import { extraUsage } from '../../src/canalRecall/facadeExtras.ts';
 
 const REPO_ROOT = new URL('../../', import.meta.url).pathname;
@@ -33,7 +33,7 @@ const short = (id: unknown) => String(id).replace(/^.*\./, '');
 
 type Face = { x0: number; y0: number; ux: number; uy: number; len: number; nx: number; ny: number };
 type WallRow = { len: number; top: number; head: number; eaves: number | null; crown: number | null; crownIds: string[] };
-type PandRow = { id: string; tile: string; style: string; heightM: number; wallHex: string; grids: string[]; storeyLines: number[] | null; walls: WallRow[]; extrasTris: number; wallsTris: number; extrasHash: number };
+type PandRow = { windowless: number[]; id: string; tile: string; style: string; heightM: number; wallHex: string; grids: string[]; storeyLines: number[] | null; walls: WallRow[]; extrasTris: number; wallsTris: number; extrasHash: number };
 
 /** The lowest z of parts of `ch` in front of face e (2 cm to 1 m out, spanning its length) above zMin. */
 function lowestInFront(ch: Chunk, e: Face, zMin: number, cls: ReadonlySet<string>): number | null {
@@ -68,10 +68,11 @@ function censusPand(tile: string, f: Feature, ctx: BuildingContextIndex<Feature>
   const streets = shellStreets(REPO_ROOT, [f]), profiles = shellProfiles(REPO_ROOT);
   const runs: Array<{ storeys: number; groundM: number; storeyM: number; bays: number; street: boolean; lengthM: number; base: number }> = [];
   layoutProbe.sink = (_id, r) => runs.push(r as never);
+  const windowless: number[] = []; windowlessProbe.sink = (_id, len) => windowless.push(+len.toFixed(2));
   // Copied: the next build may reuse the chunk's buffers.
   const w0 = buildFeatureChunk([f], 'photo', 'walls', streets, profiles, context);
   const w = { ...w0, positions: Float32Array.from(w0.positions), indices: Uint32Array.from(w0.indices), thin: w0.thin ? Uint8Array.from(w0.thin) : undefined } as unknown as Chunk;
-  layoutProbe.sink = undefined;
+  layoutProbe.sink = undefined; windowlessProbe.sink = undefined;
   const faces: Array<{ e: Face; top: number; storeys: number; storeyM: number; groundM: number; base: number; used: readonly string[] }> = [];
   extraUsage.record = (c, used) => { const cc = c as unknown as { streetSide?: boolean; f: Face; top: number; base: number; layout: { storeys: number; storeyM: number; groundM: number } }; if (cc.streetSide && cc.f.len > 2 && cc.layout.storeys > 0) faces.push({ e: cc.f, top: cc.top, base: cc.base, storeys: cc.layout.storeys, storeyM: cc.layout.storeyM, groundM: cc.layout.groundM, used }); };
   const x = buildFeatureChunk([f], 'photo', 'extras', streets, profiles, context);
@@ -84,7 +85,7 @@ function censusPand(tile: string, f: Feature, ctx: BuildingContextIndex<Feature>
   const street = runs.filter(r => r.street && r.storeys > 0);
   const main = street.sort((a, b2) => b2.lengthM - a.lengthM)[0];
   const storeyLines = main ? [main.base + main.groundM, ...Array.from({ length: main.storeys }, (_, k) => main.base + main.groundM + (k + 1) * main.storeyM)] : null;
-  return { id: short(f.properties.id), tile, style: b.style, heightM: b.heightM, wallHex: b.wallHex, grids: runs.map(r => `${r.storeys}x${r.bays}@${r.storeyM.toFixed(3)}/${r.groundM.toFixed(3)}`), storeyLines, walls, extrasTris: x.indices.length / 3, wallsTris: w.indices.length / 3, extrasHash: hashChunk(x) };
+  return { windowless, id: short(f.properties.id), tile, style: b.style, heightM: b.heightM, wallHex: b.wallHex, grids: runs.map(r => `${r.storeys}x${r.bays}@${r.storeyM.toFixed(3)}/${r.groundM.toFixed(3)}`), storeyLines, walls, extrasTris: x.indices.length / 3, wallsTris: w.indices.length / 3, extrasHash: hashChunk(x) };
 }
 
 /** Pairs of pands sharing a party wall (an edge of one lying on an edge of the other, over 1 m). */
@@ -151,6 +152,7 @@ async function main(): Promise<void> {
     const xs = clr(k), cs = xs.map(x => x.c);
     console.log(`${k}: ${xs.length} street walls with a ${k} band in front; head clearance p10 ${(q(cs, 0.1) * 100).toFixed(0)} cm, median ${(q(cs, 0.5) * 100).toFixed(0)} cm; under 0: ${cs.filter(c => c < 0).length} walls in ${new Set(xs.filter(x => x.c < 0).map(x => x.id)).size} pands; under 10 cm: ${cs.filter(c => c < 0.1).length}`);
   }
+  { const w = results.filter(r => r.windowless.length); console.log(`facets too narrow for a window that drew plain wall: ${w.reduce((n, r) => n + r.windowless.length, 0)} in ${w.length} pands (median ${q(w.flatMap(r => r.windowless), 0.5).toFixed(2)} m)`); }
   console.log(`party-wall pairs of one height and style: ${pairsChecked}; storey lines more than 5 cm apart: ${pairsOff}`);
   if (ids) for (const r of results) console.log(r.id, r.grids.join(' '), JSON.stringify(r.walls.map(w => ({ len: +w.len.toFixed(1), head: +w.head.toFixed(2), eaves: w.eaves && +w.eaves.toFixed(2), crown: w.crown && +w.crown.toFixed(2), ids: w.crownIds }))));
   const out = opt('--json');
