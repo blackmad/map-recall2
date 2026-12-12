@@ -571,5 +571,17 @@
       "reason": "Separate white-painted canal house (no. 97) in the unmodelled gap between the west and east monument sub-groups of nieuwe-herengracht-93-143; sits inside the convex hull and stays drawn by the city tiles.",
       "evidence": "ortho artifacts/landmark-abutters/crops/nieuwe-herengracht-93-143__NL_IMBAG_Pand_0363100012182642__ortho.jpg; pano recording_2025-06-19_04-38-42_02037 (2025, 16 m, heading 305) artifacts/landmark-abutters/crops/nieuwe-herengracht-93-143__NL_IMBAG_Pand_0363100012182642__pano1.jpg"
     }
+  },
+  "geldersekade-3-55": {
+    "NL.IMBAG.Pand.0363100012171924": {
+      "verdict": "fine",
+      "reason": "Geldersekade 9 (BAG bouwjaar 1943), one of the unlisted houses the builder deliberately leaves to the city layer; it fills the gap between the modelled fronts of 7 (g7 ends y 12.88) and 11 (g11 starts y 18.64) and sits inside the five-run convex hull. Not in suppressOsmIds, no modelled front crosses it; the 5% overlap is party-wall slop of the neighbouring house shells. Stays drawn by the city tiles.",
+      "evidence": "ortho artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012171924__ortho.jpg; pano recording_2025-06-17_08-04-10_03722 (2025, 18 m, heading 100) artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012171924__pano1.jpg; pano recording_2025-06-17_08-04-10_03725 (2025, 22 m, heading 143) artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012171924__pano2.jpg"
+    },
+    "NL.IMBAG.Pand.0363100012182442": {
+      "verdict": "fine",
+      "reason": "Geldersekade 19 (BAG bouwjaar 1796), an unlisted house the builder deliberately leaves to the city layer; it fills the gap between the modelled fronts of 17 (g17 ends y 34.47) and 21 (g21 starts y 39.94) and sits inside the five-run convex hull. Not in suppressOsmIds, no modelled front crosses it; the 5% overlap is party-wall slop of the neighbouring house shells. Stays drawn by the city tiles.",
+      "evidence": "ortho artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012182442__ortho.jpg; pano recording_2025-06-17_08-04-10_03718 (2025, 15 m, heading 114) artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012182442__pano1.jpg; pano recording_2025-06-17_08-04-10_03715 (2025, 20 m, heading 65) artifacts/landmark-abutters/crops/geldersekade-3-55__NL_IMBAG_Pand_0363100012182442__pano2.jpg"
+    }
   }
 }

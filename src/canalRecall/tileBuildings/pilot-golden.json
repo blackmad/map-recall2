@@ -2,8 +2,8 @@
  "16/33655/21538": {
   "0363100012133467": {
    "kind": "canal-house",
-   "triangles": 1904,
-   "triangleHash": "f5cc9938edc08f8c",
+   "triangles": 1933,
+   "triangleHash": "37082da67f19ab69",
    "unit": null
   },
   "0363100012137280": {
@@ -38,14 +38,14 @@
   },
   "0363100012156732": {
    "kind": "canal-house",
-   "triangles": 822,
-   "triangleHash": "b12ad64258a242b9",
+   "triangles": 850,
+   "triangleHash": "78e1ef288c5db35f",
    "unit": null
   },
   "0363100012159426": {
    "kind": "canal-house",
-   "triangles": 1595,
-   "triangleHash": "770c76fa4fa63a6d",
+   "triangles": 1619,
+   "triangleHash": "7923d6b079935942",
    "unit": null
   },
   "0363100012159649": {

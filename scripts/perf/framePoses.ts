@@ -149,6 +149,11 @@ export const DEPTH_POSE_DEFS = [
   { name: 'grille-bilder-3589e9d3', at: [4.872499, 52.36203] as LngLat, headingDeg: 349 },
   { name: 'return-bilder-133467-eb79eb08', at: [4.871962, 52.367424] as LngLat, headingDeg: 90 },
   { name: 'bare-box-092454-426e6067', at: [4.860682, 52.357866] as LngLat, headingDeg: 31 },
+  // Returns re-export (lane face-returns-export, 2026-12-12): the two installed faces with the most painted return, each
+  // rider 12 m along and 10-12 m out from the return's BAG edge, facing its middle. Hudsonhof: evertsen-91-135's
+  // 26 m return on pand 0363100012085815; Willemsparkweg: baerle-32-50's 28 m return on 0363100012237282.
+  { name: 'return-evertsen-085815-hudsonhof', at: [4.852096, 52.370084] as LngLat, headingDeg: 125 },
+  { name: 'return-baerle-237282-willemspark', at: [4.878316, 52.358064] as LngLat, headingDeg: 292 },
   // `?curvedFronts` (lane blank-walls, 2026-12-12): street-facing curves whose narrow facets get their windows back: a
   // rounded shop corner (Alexander Boersstraat, 0363100012237084), bays on Oranje Nassaulaan (0363100012105700) and a long
   // bent front on Amstelveenseweg (0363100012103370), each 15-18 m back on the road, looking at the curve.

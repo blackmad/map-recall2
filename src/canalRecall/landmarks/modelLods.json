@@ -10925,5 +10925,33 @@
    "triangles": 598,
    "cap": 600
   }
+ },
+ "geldersekade-3-55": {
+  "sourceHash": "610f86fed4815740",
+  "buildVersion": 3,
+  "bytes": 97132,
+  "triangles": 5512,
+  "far": true,
+  "lod2": {
+   "sourceHash": "610f86fed4815740",
+   "buildVersion": 6,
+   "bytes": 18540,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "kromme-waal-9-38": {
+  "sourceHash": "33bb068842ebf6a6",
+  "buildVersion": 3,
+  "bytes": 138436,
+  "triangles": 8406,
+  "far": true,
+  "lod2": {
+   "sourceHash": "33bb068842ebf6a6",
+   "buildVersion": 6,
+   "bytes": 19396,
+   "triangles": 597,
+   "cap": 600
+  }
  }
 }
