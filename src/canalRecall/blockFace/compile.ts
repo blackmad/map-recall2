@@ -26,7 +26,9 @@ import type {ChunkResult} from '../streetChunks/types.ts';
 import {houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts';
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
-import {flankOptions} from './flankNeighbours.ts';
+import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
+import {addReturnGrid, streetSegmentsRD, type ReturnReport} from './returnGrid.ts';
+import {chunkReturnsOn} from '../look/chunkReturns.ts';
 import {planInstancing, type FitSize, type InstancingPlan} from './instancing.ts';
 import {applyPhotoCrowns, facePhotoPatches, type PhotoCrownPatch, type PhotoGable} from './gableFromStrip.ts';
 import type {RecipeRoofReport} from './recipeRoof.ts';
@@ -70,6 +72,8 @@ export interface FaceGroundPlan { sharedNapM: number; shiftsM: number[]; eavesBe
 /** The strip's vertical scale (strip.json): pixel rows to metres above the strip's ground line. */
 export interface StripScale { heightPx: number; pixelsPerMetre: number; groundNAP: number }
 export interface BlockFaceResult {
+  /** Painted side returns (returnGrid.ts), per pand; absent with `CHUNK_RETURNS=0`. */
+  returns?: ReturnReport[];
   /** Roofs generated from the recipe or the front (`roofSourceFor`), per pand; pands that kept 3DBAG are absent. */
   recipeRoofs?: RecipeRoofReport[];
   /** Row coherence: every member the row line or ridge clamped. */
@@ -738,7 +742,16 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const maxTriangles = BUDGET_TRIANGLES * intents[i].fronts.length - groupTriangles(built.group);
     rears.set(input.id, addInferredRear(built.group, f, built.anchorRD, report.storeyHeightsM, report.eavesM, built.recipe.palette.value.glass, built.recipe.palette.value.trim, ground.facts.filter((_, j) => j !== i), {maxTriangles, ...flankOptions(f, ground.facts)}));
   };
-  const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate});
+  // Street-facing side returns take the painted window grid (returnGrid.ts; `CHUNK_RETURNS=0` compiles exactly as before).
+  const returns = new Map<string, ReturnReport>(), paintReturns = chunkReturnsOn() && !kitFlanksOn();
+  const faceIds = new Set(face.houses.map(h => h.pandId));
+  const returnsFor = (built: CompiledBuilding, i: number) => {
+    const f = built.facts, report = built.fit.fronts[0];
+    returns.set(intents[i].id, addReturnGrid(built.group, f, built.anchorRD, {neighbours: ground.facts.filter((_, j) => j !== i), outside: outsideRings(f, faceIds, 45),
+      streets: streetSegmentsRD(), storeyHeightsM: report.storeyHeightsM, eavesM: report.eavesM, blank: face.houses[i].returns?.blank}));
+  };
+  const withReturns = (d: typeof decorate) => !paintReturns ? d : (built: CompiledBuilding, input: {id: string}) => { d?.(built, input as any); returnsFor(built, intents.findIndex(x => x.id === input.id)); };
+  const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate: withReturns(decorate)});
   let chunk = await compile();
   const frontSnaps: FrontSnap[] = [];
   for (let pass = 0; pass < 2; pass++) {
@@ -892,6 +905,6 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     interference.push(item);
   }
   const instancing = planInstancing(intents, sizes, perPand.map(p => p.triangles));
-  return {...(photoCrowns ? {photoCrowns} : {}), ...(recipeRoofs ? {recipeRoofs} : {}), ...(options.kitRetail ? {kitRetail: {decisions: Object.fromEntries(kitDecisions ?? []), corners: [...corners.values()].flat()}} : {}), ...(ground.rowClamps ? {rowClamps: ground.rowClamps} : {}), instancing, slitsClosed: slits.closed, frontSnaps, rears: intents.map(x => rears.get(x.id)).filter((r): r is RearReport => !!r), chunk, ground, gates, interference, perPand, passed: gates.every(x => x.pass) && interference.every(x => x.pass)};
+  return {...(paintReturns ? {returns: [...returns.values()]} : {}), ...(photoCrowns ? {photoCrowns} : {}), ...(recipeRoofs ? {recipeRoofs} : {}), ...(options.kitRetail ? {kitRetail: {decisions: Object.fromEntries(kitDecisions ?? []), corners: [...corners.values()].flat()}} : {}), ...(ground.rowClamps ? {rowClamps: ground.rowClamps} : {}), instancing, slitsClosed: slits.closed, frontSnaps, rears: intents.map(x => rears.get(x.id)).filter((r): r is RearReport => !!r), chunk, ground, gates, interference, perPand, passed: gates.every(x => x.pass) && interference.every(x => x.pass)};
 }
 export {chunkFrame};
