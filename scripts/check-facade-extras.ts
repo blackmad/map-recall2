@@ -13,6 +13,7 @@ import { resetStructurePriorFlag } from '../src/canalRecall/houseSpec/structureP
 import { resetWallPaletteFlag } from '../src/canalRecall/look/wallFamilies.ts';
 import { BAY_ENTRIES, bayVariant, paintedLayers } from '../src/canalRecall/bayLook.ts';
 import { bayVariantOpenings } from '../src/canalRecall/facadeOpenings.ts';
+import { noHouseFlagDiceOn } from '../src/canalRecall/shopProps/flags.ts';
 
 const STYLES: FacadeStyle[] = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'];
 const wall = (style: ExtraContext['style'], id = 'h1', over: Partial<ExtraContext> = {}): ExtraContext => ({
@@ -239,7 +240,10 @@ for (let i = 0; i < 3000; i++) {
 }
 assert.ok(maxStreet <= EXTRA_BUDGET.wall, `street wall budget holds (${maxStreet})`);
 assert.ok(maxSide <= EXTRA_BUDGET.sideWall, `side wall budget holds (${maxSide})`);
-const unseen = WALL_COMPONENTS.filter(c => !EXPLICIT_COMPONENTS[c.id] && !FORCED_ONLY.has(c.id)).map(c => c.id).filter(id => !seen.has(id));
+// Feedback 44bcbb1e: the diced house flag (no source) is off by default (shopProps/flags.ts noHouseFlagDiceOn).
+const NO_FLAG_DICE = noHouseFlagDiceOn();
+if (NO_FLAG_DICE) assert.ok(!seen.has('house-flag'), 'house-flag is never diced (44bcbb1e)');
+const unseen = WALL_COMPONENTS.filter(c => !EXPLICIT_COMPONENTS[c.id] && !FORCED_ONLY.has(c.id) && !(NO_FLAG_DICE && c.id === 'house-flag')).map(c => c.id).filter(id => !seen.has(id));
 assert.deepEqual(unseen, [], `every generic wall component appears in a 3000-wall sample`);
 for (const id of FORCED_ONLY) assert.ok(!seen.has(id), `${id} never appears in the generic 3000-wall sample (register-forced only)`);
 for (const id of Object.keys(EXPLICIT_COMPONENTS)) {
