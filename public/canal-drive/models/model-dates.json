@@ -12420,6 +12420,46 @@
       "updatedAt": "2026-12-11T22:21:22.253Z",
       "version": "81cbd61089663f20",
       "dateSource": "asset-update"
+    },
+    "herengracht-141-147": {
+      "updatedAt": "2026-12-12T00:15:46.731Z",
+      "version": "4db2cf062fb9950e",
+      "dateSource": "asset-update"
+    },
+    "herengracht-141-147.lod2": {
+      "updatedAt": "2026-12-12T00:16:09.339Z",
+      "version": "7407c8a08082a65d",
+      "dateSource": "asset-update"
+    },
+    "herengracht-169-177": {
+      "updatedAt": "2026-12-12T00:12:52.751Z",
+      "version": "6d93c15c48b65ac9",
+      "dateSource": "asset-update"
+    },
+    "herengracht-169-177.lod1": {
+      "updatedAt": "2026-12-12T00:14:26.685Z",
+      "version": "a85147c77ab8b460",
+      "dateSource": "asset-update"
+    },
+    "herengracht-169-177.lod2": {
+      "updatedAt": "2026-12-12T00:14:27.582Z",
+      "version": "fb9595f85a4e8833",
+      "dateSource": "asset-update"
+    },
+    "singel-162-182": {
+      "updatedAt": "2026-12-12T00:12:53.760Z",
+      "version": "2c53c1c0d76b806f",
+      "dateSource": "asset-update"
+    },
+    "singel-162-182.lod1": {
+      "updatedAt": "2026-12-12T00:14:26.780Z",
+      "version": "aeace138058f79f6",
+      "dateSource": "asset-update"
+    },
+    "singel-162-182.lod2": {
+      "updatedAt": "2026-12-12T00:14:28.275Z",
+      "version": "74da59aab174bcf9",
+      "dateSource": "asset-update"
     }
   }
 }

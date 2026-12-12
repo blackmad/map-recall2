@@ -10560,5 +10560,40 @@
    "triangles": 386,
    "cap": 400
   }
+ },
+ "herengracht-169-177": {
+  "sourceHash": "6d93c15c48b65ac9",
+  "buildVersion": 2,
+  "bytes": 49804,
+  "triangles": 2170,
+  "lod2": {
+   "sourceHash": "6d93c15c48b65ac9",
+   "buildVersion": 6,
+   "bytes": 13952,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "singel-162-182": {
+  "sourceHash": "2c53c1c0d76b806f",
+  "buildVersion": 2,
+  "bytes": 63064,
+  "triangles": 2736,
+  "lod2": {
+   "sourceHash": "2c53c1c0d76b806f",
+   "buildVersion": 6,
+   "bytes": 15432,
+   "triangles": 399,
+   "cap": 400
+  }
+ },
+ "herengracht-141-147": {
+  "lod2": {
+   "sourceHash": "4db2cf062fb9950e",
+   "buildVersion": 6,
+   "bytes": 11836,
+   "triangles": 344,
+   "cap": 400
+  }
  }
 }
