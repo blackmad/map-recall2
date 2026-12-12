@@ -5,6 +5,7 @@
 //    the upper facade (shopVerticals.ts SHOP_VERTICALS: pilasters, fins, quoins) that comes down past the shop board's cap.
 //  F (notes a32f9c65 Amstelstraat, edbf13d9 Rokin): walls whose ground shutters (wallDressFit.ts groundShutters) differ
 //    with the door clearance on and off, and the shutter pairs that drops.
+//  efe909ed (Haarlemmerdijk SCHATKAMER): walls with corner pilasters on a facet that ends mid-run (a pilaster at the joint).
 //
 //   npx tsx scripts/feedback/facade-fits-census.ts [--tiles=8414/5384,...] [--json=out.json] [--hashes=h.json] [--pands=0363...]
 //   SHOP_PILASTER=0 SHUTTER_DOOR_CLEAR=0 npx tsx scripts/feedback/facade-fits-census.ts --hashes=off.json   (fixes off)
@@ -46,7 +47,7 @@ if (pands && !arg('tiles')) {
 
 type Tally = { walls: number; ids: Set<string> };
 const tally = (): Tally => ({ walls: 0, ids: new Set<string>() });
-const T = { shopWalls: tally(), verticalOnShop: tally(), verticalThroughBoard: tally(), shutters: tally(), shutterChanged: tally() };
+const T = { shopWalls: tally(), verticalOnShop: tally(), verticalThroughBoard: tally(), shutters: tally(), shutterChanged: tally(), pilasters: tally(), pilasterMidRun: tally() };
 const byId: Record<string, number> = {};
 let pairsBefore = 0, pairsAfter = 0;
 const hit = (t: Tally, c: ExtraContext) => { t.walls++; t.ids.add(short(c.id)); };
@@ -74,6 +75,8 @@ extraUsage.record = (c, used) => {
     const through = v.filter(u => u !== 'vertical-fins');
     if (through.length) { hit(T.verticalThroughBoard, c); for (const u of through) byId[u] = (byId[u] ?? 0) + 1; }
   }
+  // efe909ed (shopVerticals.ts pilasterRunXs): corner pilasters on a facet that ends mid-run stood one at the joint.
+  if (used.includes('corner-pilasters')) { hit(T.pilasters, c); if (c.runStart === false || c.runEnd === false) hit(T.pilasterMidRun, c); }
   if (used.includes('shutters-3d')) {
     hit(T.shutters, c);
     const off = shutterPlan(c, false), on = shutterPlan(c, true);
@@ -84,7 +87,7 @@ extraUsage.record = (c, used) => {
   }
   if (pands?.includes(short(c.id)) && (c.streetSide ?? c.layout.doorBays.length > 0)) {
     console.log(JSON.stringify({ id: short(c.id), wall: c.wallKey, len: +c.f.len.toFixed(2), style: c.style, period: c.period, shopfront: !!c.shopfront, ground: c.groundLevel,
-      base: +c.base.toFixed(2), groundM: +c.layout.groundM.toFixed(2), cap: +(cap - c.base).toFixed(2), doors: doorSpans(c).map(d => [+(d.x - d.hw).toFixed(2), +(d.x + d.hw).toFixed(2)]), used, ...(process.env.DUMP ? { layout: c.layout, openings: c.openings, top: c.top, wallHex: c.wallHex, recipe: !!c.recipe } : {}) }));
+      base: +c.base.toFixed(2), groundM: +c.layout.groundM.toFixed(2), cap: +(cap - c.base).toFixed(2), doors: doorSpans(c).map(d => [+(d.x - d.hw).toFixed(2), +(d.x + d.hw).toFixed(2)]), used, ...(process.env.DUMP ? { layout: c.layout, openings: c.openings, top: c.top, wallHex: c.wallHex, recipe: !!c.recipe, runStart: c.runStart, runEnd: c.runEnd } : {}) }));
   }
 };
 
@@ -111,7 +114,7 @@ for (const tile of tiles) {
   } else buildFeatureChunk(features, 'photo', 'extras', streets, profiles, features);
   if (++n % 20 === 0) console.error(`${n}/${tiles.length} tiles`);
 }
-const out = { flags: { SHOP_PILASTER: process.env.SHOP_PILASTER ?? '', SHUTTER_DOOR_CLEAR: process.env.SHUTTER_DOOR_CLEAR ?? '' }, tiles: n, buildings,
+const out = { flags: { SHOP_PILASTER: process.env.SHOP_PILASTER ?? '', PILASTER_RUN_ENDS: process.env.PILASTER_RUN_ENDS ?? '', SHUTTER_DOOR_CLEAR: process.env.SHUTTER_DOOR_CLEAR ?? '' }, tiles: n, buildings,
   ...Object.fromEntries(Object.entries(T).map(([k, t]) => [k, { walls: t.walls, buildings: t.ids.size }])),
   verticalThroughBoardById: byId, shutterPairs: { clearanceOff: Math.round(pairsBefore), clearanceOn: Math.round(pairsAfter) } };
 console.log(JSON.stringify(out, null, 1));

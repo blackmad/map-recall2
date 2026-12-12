@@ -37,3 +37,28 @@ export function shopPilasterOn(): boolean {
 export function shopVerticalFloor(id: string, shopfront: boolean | undefined, capTop: number, on = shopPilasterOn()): number | null {
   return on && shopfront && SHOP_VERTICALS.has(id) ? capTop : null;
 }
+
+// Pilasters at the run's ends (note efe909ed, Haarlemmerdijk, SCHATKAMER, pand 0363100012167819: "what is this thing
+// cutting through?"). 'corner-pilasters' stood a pilaster at both ends of every wall facet; a front traced as two facets
+// (3.77 m + 3.90 m) got one at the joint, a brick pier up the middle of the facade through its floor cornices and hoods.
+// As the wall anchors (wallDressFit.ts anchorXs), a pilaster now stands only where the continuous wall run ends
+// (ExtraContext runStart / runEnd, absent = an end). `?pilasterRunEnds=0` (PILASTER_RUN_ENDS=0,
+// `__canalRecallPilasterRunEnds = false`) draws them as before.
+export const PILASTER_RUN_ENDS_DEFAULT = true;
+export function pilasterRunEndsEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]pilasterRunEnds=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? PILASTER_RUN_ENDS_DEFAULT : v === '1';
+}
+let runEndsCached: boolean | undefined;
+export function pilasterRunEndsOn(): boolean {
+  const g = globalThis as { __canalRecallPilasterRunEnds?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallPilasterRunEnds === 'boolean') return g.__canalRecallPilasterRunEnds;
+  return (runEndsCached ??= pilasterRunEndsEnabled(g.location?.search ?? null, g.process?.env?.PILASTER_RUN_ENDS ?? null));
+}
+/** The pilaster axes `xs` (sorted along a facet of `len` m) kept on a facet: with the rule on, the first and last (the
+ *  facet's ends) only where the run ends there (`runStart` / `runEnd` false = a joint mid-run); inner piers stay. */
+export function pilasterRunXs(xs: readonly number[], runStart: boolean | undefined, runEnd: boolean | undefined, on = pilasterRunEndsOn()): number[] {
+  if (!on || xs.length === 0) return [...xs];
+  return xs.filter((_, i) => !(i === 0 && runStart === false) && !(i === xs.length - 1 && runEnd === false));
+}

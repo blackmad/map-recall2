@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ExtraSink, EXTRA_BUDGET, wallExtras, type ExtraContext } from '../facadeExtras.ts';
 import { shopBoardCapTop } from '../shopCornice.ts';
-import { SHOP_VERTICALS, shopPilasterEnabled, shopVerticalFloor } from '../shopVerticals.ts';
+import { SHOP_VERTICALS, pilasterRunEndsEnabled, pilasterRunXs, shopPilasterEnabled, shopVerticalFloor } from '../shopVerticals.ts';
 
 const g = globalThis as { __canalRecallShopPilaster?: boolean };
 const SCHOOL_OPENINGS = {
@@ -80,4 +80,39 @@ test('quoins (pale-masonry-accents) on a shopfront wall stop at the cap', () => 
 
 test('SHOP_VERTICALS names the upper facade\'s vertical parts only', () => {
   assert.deepEqual([...SHOP_VERTICALS].sort(), ['brick-fins', 'corner-pilasters', 'pale-masonry-accents', 'vertical-fins']);
+});
+
+// Batch 2, note 1e1c8389 (Van Linschotenstraat, WASSERETTE, pand 0363100012164682: "need to fix these going into the
+// signs"): school style, 'brick-fins' on its 5.9 m shopfront wall.
+test('1e1c8389 WASSERETTE (0363100012164682): brick fins stop at the shop board\'s cap', () => {
+  const c = MADAME_BLUE({ id: 'NL.IMBAG.Pand.0363100012164682', wallKey: '-8618,21131', f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 5.9 }, top: 13.97,
+    layout: { bays: 1, bayWidthM: 5.904, gridStartM: 0, groundM: 3.14, storeys: 4, storeyM: 2.669, doorBays: [] }, wallHex: '#775e4c' });
+  const cap = shopBoardCapTop(0, 3.14), off = draw(c, 'brick-fins', false), on = draw(c, 'brick-fins', undefined);
+  assert.ok(off.length > 0 && lowZ(off) < cap - 0.1, 'off: the fins come down into the board');
+  assert.ok(on.length > 0 && Math.abs(lowZ(on) - cap) < 1e-6, 'on: they start at the cap');
+});
+
+// Batch 2, note efe909ed (Haarlemmerdijk, SCHATKAMER, pand 0363100012167819: "what is this thing cutting through?"): the
+// front is traced as two facets (3.77 m + 3.90 m); 'corner-pilasters' stood one at the first facet's far end, mid-run,
+// a wall-coloured pier up the middle of the facade through its floor cornices and hoods.
+test('efe909ed SCHATKAMER (0363100012167819): no pilaster at a facet joint mid-run; run ends keep theirs', () => {
+  const gp = globalThis as { __canalRecallPilasterRunEnds?: boolean };
+  const c: ExtraContext = { id: 'NL.IMBAG.Pand.0363100012167819', style: 'canal', wallKey: '-7767,13231', f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 3.77 }, base: 0, top: 9.07,
+    layout: { bays: 1, bayWidthM: 2.556, gridStartM: 0, groundM: 3.297, storeys: 2, storeyM: 2.778, doorBays: [] }, wallHex: '#826153', accentHex: '#ffffff',
+    groundLevel: true, streetSide: true, shopfront: true, runStart: true, runEnd: false } as ExtraContext;
+  const xsOf = (on: boolean, cc: ExtraContext) => {
+    gp.__canalRecallPilasterRunEnds = on;
+    try { const t = draw(cc, 'corner-pilasters', true); return [...new Set(t.map(q => Math.round((Math.min(...q.p.map(p => p[0])) + Math.max(...q.p.map(p => p[0]))) / 2 * 10) / 10))]; }
+    finally { delete gp.__canalRecallPilasterRunEnds; }
+  };
+  const near = (xs: number[], x: number) => xs.some(v => Math.abs(v - x) < 0.35);
+  assert.ok(near(xsOf(false, c), 3.77), 'off: a pilaster at the joint (3.77 m)');
+  assert.ok(!near(xsOf(true, c), 3.77), 'on: none at the joint');
+  assert.ok(near(xsOf(true, c), 0), 'on: the run\'s start keeps its pilaster');
+  const whole = { ...c, runEnd: true };
+  assert.equal(JSON.stringify(draw(whole, 'corner-pilasters', true)), (() => { gp.__canalRecallPilasterRunEnds = false; try { return JSON.stringify(draw(whole, 'corner-pilasters', true)); } finally { delete gp.__canalRecallPilasterRunEnds; } })(), 'a whole run is byte-identical either way');
+  assert.deepEqual(pilasterRunXs([0.2, 4, 8.8], false, false, true), [4]);
+  assert.deepEqual(pilasterRunXs([0, 3.77], true, false, false), [0, 3.77]);
+  assert.equal(pilasterRunEndsEnabled('?pilasterRunEnds=0'), false);
+  assert.equal(pilasterRunEndsEnabled(null, null), true);
 });
