@@ -42,7 +42,7 @@ export const STRIP_CROSSING = new Set(['traffic_signals', 'marked', 'zebra', 'un
 const MOUTH = new Set(['carriage', 'parking', 'berm', 'island']);
 const RAISED = new Set(['berm', 'island']);
 
-export interface StripStats { chains: number; strips: number; metres: number; mouths: number; mouthMetres: number; /** Mouths not bridged: too long, bent, a pavement or other class in them, or the survey crossing's red. */ ends: { long: number; bent: number; other: number; owned: number; crossing: number } }
+export interface StripStats { chains: number; strips: number; metres: number; mouths: number; mouthMetres: number; /** Mouths not bridged: too long, bent, a pavement or other class in them, or the survey crossing's red. */ ends: { long: number; bent: number; other: number; owned: number; crossing: number; /** Mouths under a way deck's blend (offLimits). */ deck?: number } }
 export const emptyStripStats = (): StripStats => ({ chains: 0, strips: 0, metres: 0, mouths: 0, mouthMetres: 0, ends: { long: 0, bent: 0, other: 0, owned: 0, crossing: 0 } });
 
 const key = (p: Vec2) => `${Math.round(p[0] * 10)}:${Math.round(p[1] * 10)}`;
@@ -120,6 +120,11 @@ export interface StripOptions {
    * most STRIP_MOUTH_MAX_M long and the smoothing a few stations, so a strip inside the rectangle comes out the same.
    */
   window?: readonly [number, number, number, number];
+  /**
+   * Points a mouth may not cross (groundCell: a way deck's lateral blend, where the street surface climbs toward the deck
+   * over it; a strip carried across a berm there stood 1-1.8 m over the relief under the Ringweg-West, 07ec0473).
+   */
+  offLimits?: (x: number, y: number) => boolean;
 }
 /** The margin a planning window keeps round its rectangle, metres (> STRIP_MOUTH_MAX_M + the smoothing). */
 export const STRIP_WINDOW_M = 40;
@@ -130,7 +135,7 @@ export const STRIP_WINDOW_M = 40;
 export function laneStrips(m: MeshArrays, ways: readonly LocalWay[], index: RoadIndex, height: HeightFn, opts: StripOptions = {}): StripStats {
   const { strips, stats } = planLaneStrips(ways, index, opts);
   for (const st of strips) {
-    const drawn = emit(m, st.pts, st.wid, st.lift, height, opts.emits);
+    const drawn = emit(m, st.pts, st.wid, st.lift, height, opts.emits, opts.offLimits);
     if (drawn > 0) { stats.strips++; stats.metres += drawn; }
   }
   return stats;
@@ -140,7 +145,7 @@ export function laneStrips(m: MeshArrays, ways: readonly LocalWay[], index: Road
 export interface Strip { pts: Vec2[]; wid: number[]; lift: number[]; /** The OSM cycleways it runs along. */ ways: number[] }
 
 /** The strips of every chain of `ways` (stats without `strips` and `metres`, which count what a cell emits). */
-export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts: Pick<StripOptions, 'owned' | 'window'> = {}): { strips: Strip[]; stats: StripStats } {
+export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts: Pick<StripOptions, 'owned' | 'window' | 'offLimits'> = {}): { strips: Strip[]; stats: StripStats } {
   const stats = emptyStripStats(), raisedLift = SIDEWALK_TOP - LIFT.carriageway, out: Strip[] = [];
   const cosMax = Math.cos(THROUGH_MAX_TURN_DEG * Math.PI / 180);
   const crossings = new Set(ways.filter(w => STRIP_CROSSING.has(w.tags.crossing ?? '') || ((w.tags.cycleway === 'crossing' || w.tags.footway === 'crossing') && w.tags.crossing !== 'unmarked' && w.tags.crossing !== 'no')).map(w => w.id));
@@ -188,6 +193,7 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
         if (crossings.has(S[k].way)) crossing = true;
       }
       if (other) { stats.ends.other++; continue; }
+      if (opts.offLimits) { let blocked = false; for (let k = a; k <= b && !blocked; k++) blocked = opts.offLimits(S[k].p[0], S[k].p[1]); if (blocked) { stats.ends.deck = (stats.ends.deck ?? 0) + 1; continue; } }
       // A crossing of a road (the way tagged a signalled or marked crossing) or a carriageway run longer than a
       // side street's mouth ends the strip: the lane meets the crossing's own marking there.
       if (crossing) { stats.ends.crossing++; continue; }
@@ -236,7 +242,7 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
 }
 
 /** Quads between consecutive stations (a segment emits when `emits` takes its midpoint); returns the metres drawn. */
-function emit(m: MeshArrays, pts: readonly Vec2[], wid: readonly number[], lift: readonly number[], height: HeightFn, emits?: (p: Vec2) => boolean): number {
+function emit(m: MeshArrays, pts: readonly Vec2[], wid: readonly number[], lift: readonly number[], height: HeightFn, emits?: (p: Vec2) => boolean, offLimits?: (x: number, y: number) => boolean): number {
   const n = pts.length;
   // Mitred normals per station.
   const nrm: Vec2[] = pts.map((p, i) => {
@@ -252,6 +258,8 @@ function emit(m: MeshArrays, pts: readonly Vec2[], wid: readonly number[], lift:
   for (let i = 0; i + 1 < n; i++) {
     const mid: Vec2 = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
     if (emits && !emits(mid)) { prev = null; continue; }
+    // A corner in a way deck's blend: the survey's own fietspad is drawn there (the strip's corner would climb with the blend).
+    if (offLimits && [i, i + 1].some(k => { const p = pts[k], h = wid[k] / 2, [nx, ny] = nrm[k]; return offLimits(p[0] + nx * h, p[1] + ny * h) || offLimits(p[0] - nx * h, p[1] - ny * h); })) { prev = null; continue; }
     const a = prev && prevI === i ? prev : row(i), b = row(i + 1);
     // a = start (left, right), b = end; CCW seen from above, as drape.ts ribbon.
     m.indices.push(a[1], b[1], b[0], a[1], b[0], a[0]);
