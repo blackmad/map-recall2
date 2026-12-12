@@ -1,0 +1,38 @@
+{
+ "id": "kromme-waal-9-38",
+ "name": "Kromme Waal 9-38",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": -100,
+  "pitchDeg": 12
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012182252 (Kromme Waal 21) ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 27 panden",
+ "identity": {
+  "addresses": "panden 0363100012182446 Kromme Waal 9; 0363100012182445 Kromme Waal 10; 0363100012182255 Kromme Waal 11; 0363100012182254 Kromme Waal 12; 0363100012182253 Kromme Waal 13; 0363100012182256 Kromme Waal 14; 0363100012182436 Kromme Waal 15; 0363100012182435 Kromme Waal 16; 0363100012182434 Kromme Waal 17; 0363100012171920 Kromme Waal 18; 0363100012171916 Kromme Waal 19; 0363100012181770 Kromme Waal 20; 0363100012182252 Kromme Waal 21; 0363100012181771 Kromme Waal 22; 0363100012181772 Kromme Waal 23; 0363100012183093 Kromme Waal 24; 0363100012183092 Kromme Waal 25; 0363100012183091 Kromme Waal 26; 0363100012183094 Kromme Waal 27; 0363100012183095 Kromme Waal 28; 0363100012183097 Kromme Waal 29; 0363100012183102 Kromme Waal 30; 0363100012182250 Kromme Waal 31; 0363100012182251 Kromme Waal 32; 0363100012183105 Kromme Waal 33; 0363100012171759 Kromme Waal 34; 0363100012571670 Kromme Waal 38 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 6199-6222 and municipal monument 200200 (Kromme Waal 9-34, 38); monument ensemble 7 (Geldersekade / Prins Hendrikkade), row 3"
+ },
+ "materialOverrides": {
+  "concrete": "#3b3838",
+  "brick": "#6a5246",
+  "bronze": "#574540",
+  "pink": "#7a6456",
+  "copper": "#7e5c46",
+  "greyBrick": "#7a564c",
+  "blue": "#4a3c3a",
+  "white": "#9a5a3e",
+  "stone": "#e8e5db",
+  "ochre": "#6b4a2e",
+  "gold": "#b59a5a",
+  "red": "#7d3a40",
+  "green": "#41505e",
+  "frame": "#ece9e0",
+  "dark": "#2a2b29",
+  "slate": "#575d5d",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Kromme Waal 9-38",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ }
+}

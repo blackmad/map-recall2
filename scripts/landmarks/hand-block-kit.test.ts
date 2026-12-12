@@ -1258,3 +1258,59 @@ test('houseShells acrossOnFront: the gable-fronted ridge over the front, not ove
   // absent: byte-identical
   assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {...o, acrossOnFront: undefined}}), body);
 });
+
+// ---- round-topped shutter leaves and date tablets (lane mon-geldersekade-20261212, Kromme Waal 33-34) ----------------
+import {dateTabletLayout} from '../../src/canalRecall/landmarks/dateTablet';
+
+test('shutterLeaves roundTop: the free top corner is a quarter round, the hinge side square; absent, no outline', () => {
+  const [l, r] = shutterLeaves(4, 1.6, [5, 7.4], {width: 0.8, roundTop: 0.5});
+  for (const leaf of [l, r]) {
+    const o = leaf.outline!;
+    assert.ok(o.length > 4);
+    const xs = o.map(p => p[0]), ys = o.map(p => p[1]);
+    assert.equal(Math.min(...xs), leaf.x[0]); assert.equal(Math.max(...xs), leaf.x[1]);
+    assert.equal(Math.min(...ys), 5); assert.equal(Math.max(...ys), 7.4);
+    // the hinge (x = 0) runs to the full height; the free edge stops a radius under it
+    assert.ok(o.some(p => p[0] === 0 && p[1] === 7.4));
+    const free = l === leaf ? 0.8 : -0.8;
+    assert.equal(Math.max(...o.filter(p => p[0] === free).map(p => p[1])), 6.9);
+    // every arc point lies on the round's circle
+    const cx = l === leaf ? 0.3 : -0.3;
+    for (const p of o.filter(q => q[1] > 6.9 && q[0] !== 0)) assert.ok(Math.abs(Math.hypot(p[0] - cx, p[1] - 6.9) - 0.5) < 1e-5);
+  }
+  assert.equal(shutterLeaves(4, 1.6, [5, 7.4], {width: 0.8}).some(x => x.outline), false);
+  assert.deepEqual(shutterLeaves(4, 1.6, [5, 7.4], {width: 0.8, roundTop: 0}), shutterLeaves(4, 1.6, [5, 7.4], {width: 0.8}));
+  // capped at the leaf: a radius wider than the leaf rounds the whole top into a quarter circle
+  const [c] = shutterLeaves(0, 1, [0, 3], {leaves: 1, roundTop: 2});
+  assert.ok(c.outline!.every(p => p[1] <= 3 && p[0] >= 0 && p[0] <= 1));
+});
+
+test('drawShutters: a round-topped leaf is drawn as its extruded outline, lying on the wall face beside the jamb', () => {
+  const f = {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, r = recorder();
+  drawShutters(r.b, {f, len: 10}, 5, 2, [1, 3], {c: 'red', leaves: 2, width: 0.9, roundTop: 0.4});
+  assert.equal(r.log.length, 2);
+  for (const l of r.log) {
+    const v = l.split(':')[2].split(',').map(Number), xs: number[] = [], ys: number[] = [], zs: number[] = [];
+    for (let i = 0; i < v.length; i += 3) { xs.push(v[i]); ys.push(v[i + 1]); zs.push(v[i + 2]); }
+    assert.ok(Math.min(...zs) >= -1e-4 && Math.max(...zs) <= 0.06 + 1e-4, 'flat on the face');
+    assert.ok(Math.max(...xs) <= 4 + 1e-4 || Math.min(...xs) >= 6 - 1e-4, 'beside the opening');
+    assert.deepEqual([Math.min(...ys), Math.max(...ys)].map(q => +q.toFixed(4)), [1, 3]);
+  }
+});
+
+test('dateTabletLayout: a pointed banner, the figures centred inside it; swallow and square ends', () => {
+  const L = dateTabletLayout({text: '1745', width: 1.4, height: 0.45});
+  assert.equal(L.outline.length, 6);
+  assert.deepEqual(L.outline.map(p => p[0]).sort((a, b) => a - b)[0], -0.7);
+  assert.ok(L.outline.some(p => p[0] === 0.7 && p[1] === 0.225), 'the point at mid-height');
+  const {px, pxY, y0, width} = L.glyph;
+  assert.ok(px > 0 && px <= pxY + 1e-9);
+  assert.ok(Math.abs(width - 23 * px) < 1e-5);
+  assert.ok(width <= 1.4 - 2 * 0.15 + 1e-6, 'between the points');
+  assert.ok(y0 > 0 && y0 + 7 * pxY <= 0.45 + 1e-6);
+  const sw = dateTabletLayout({text: 'MDCLXXXII', width: 2.2, height: 0.3, ends: 'swallow'});
+  assert.ok(sw.outline.some(p => p[0] === -1 && p[1] === 0.15), 'the notch');
+  assert.deepEqual(dateTabletLayout({text: '1878', width: 1, height: 0.4, ends: 'square'}).outline, [[-0.5, 0], [0.5, 0], [0.5, 0.4], [-0.5, 0.4]]);
+  assert.throws(() => dateTabletLayout({text: '17.45', width: 1, height: 0.4}));
+  assert.throws(() => dateTabletLayout({text: '1745', width: 0.2, height: 0.4}));
+});

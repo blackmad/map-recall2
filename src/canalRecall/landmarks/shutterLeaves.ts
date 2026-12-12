@@ -29,6 +29,13 @@ export interface ShutterOptions {
   thick?: number;
   /** Horizontal rails across each leaf's face (default 0), 5 cm proud of it; drawn only on a closed or flat-open leaf. */
   rails?: number;
+  /**
+   * Radius (m) of a rounded top corner on each leaf's free edge (lane mon-geldersekade-20261212, Kromme Waal 34): the
+   * warehouse's leaves at its round-headed loading doors are cut round at the top on the side away from the hinge, so,
+   * folded open, each leaf's top falls in a quarter round towards its outer edge. Capped at the leaf's width and height.
+   * Absent or 0: square leaves (no `outline`), exactly as before.
+   */
+  roundTop?: number;
 }
 
 export interface ShutterLeaf {
@@ -46,6 +53,9 @@ export interface ShutterLeaf {
   corners: [number, number][];
   /** rails on the leaf's face (flat-open or closed leaves only): centre t, width, bottom y, height, back o and depth */
   rails: {t: number; w: number; y: number; h: number; o: number; d: number}[];
+  /** with `roundTop`: the leaf's face outline counter-clockwise in its box coordinates (x as `x`, y absolute), the top
+   * corner on the free edge rounded; the leaf is this outline extruded over `z`. Absent: the box. */
+  outline?: [number, number][];
 }
 
 /** The leaves of the shutters at an opening `w` wide centred at `t`, spanning `y`. */
@@ -75,8 +85,23 @@ export function shutterLeaves(t: number, w: number, y: [number, number], o: Shut
       const k = o.rails!, h = Math.min(0.08, (y1 - y0) / (3 * k + 1));
       for (let i = 1; i <= k; i++) rails.push({t: r6((Math.min(...ts) + Math.max(...ts)) / 2), w: r6(lw - 0.04), y: r6(y0 + (y1 - y0) * i / (k + 1) - h / 2), h: r6(h), o: oMax, d: 0.05});
     }
+    const rr = Math.min(o.roundTop ?? 0, lw, y1 - y0);
+    if (rr > 0) {
+      // the free edge: x = lw for a left leaf, x = -lw for a right one; the quarter round sits inside that top corner
+      const arc: [number, number][] = [];
+      for (let i = 0; i <= ROUND_STEPS; i++) {
+        const a = (Math.PI / 2) * i / ROUND_STEPS;
+        arc.push(side < 0 ? [r6(lw - rr + rr * Math.cos(a)), r6(y1 - rr + rr * Math.sin(a))] : [r6(-lw + rr - rr * Math.sin(a)), r6(y1 - rr + rr * Math.cos(a))]);
+      }
+      const outline: [number, number][] = side < 0
+        ? [[0, y0], [lw, y0], ...arc, [0, y1]]
+        : [[-lw, y0], [0, y0], [0, y1], ...arc];
+      // a right leaf's arc runs from the top (x = -lw + rr) down to the free edge; drop a repeated point where rr = lw
+      return {side, hinge: r6(hinge), x, z, y0, y1, rotY, corners, rails, outline: outline.filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1])};
+    }
     return {side, hinge: r6(hinge), x, z, y0, y1, rotY, corners, rails};
   });
 }
 
+const ROUND_STEPS = 6;
 const r6 = (v: number) => Math.round(v * 1e6) / 1e6 + 0;

@@ -3566,6 +3566,11 @@
       "version": "df1406fd25e06f3d",
       "dateSource": "asset-update"
     },
+    "geldersekade-3-55": {
+      "updatedAt": "2026-12-12T05:01:27.000Z",
+      "version": "610f86fed4815740",
+      "dateSource": "asset-update"
+    },
     "generator-mauritskade": {
       "updatedAt": "2026-11-22T15:03:17.793Z",
       "version": "0830a3bd758c1723",
@@ -12504,6 +12509,11 @@
     "prins-hendrikkade-96-107": {
       "updatedAt": "2026-12-12T04:38:29.000Z",
       "version": "8a04922747c20c82",
+      "dateSource": "asset-update"
+    },
+    "kromme-waal-9-38": {
+      "updatedAt": "2026-12-12T05:45:34.900Z",
+      "version": "33bb068842ebf6a6",
       "dateSource": "asset-update"
     }
   }

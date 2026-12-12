@@ -40,8 +40,11 @@ export type Shutters = ShutterOptions & {c: Col; out?: number};
 export function drawShutters(b: BuildingTools, F: FR, t: number, w: number, y: [number, number], sh: Shutters) {
   const out = sh.out ?? 0;
   for (const leaf of shutterLeaves(t, w, y, sh)) {
-    const g = new T.BoxGeometry(leaf.x[1] - leaf.x[0], leaf.y1 - leaf.y0, leaf.z[1] - leaf.z[0])
-      .translate((leaf.x[0] + leaf.x[1]) / 2, (leaf.y1 - leaf.y0) / 2, (leaf.z[0] + leaf.z[1]) / 2).rotateY(leaf.rotY);
+    // a leaf with a rounded top corner (`roundTop`) is its outline extruded through the leaf's thickness; else the box
+    const g = (leaf.outline
+      ? new T.ExtrudeGeometry(new T.Shape(leaf.outline.map(p => new T.Vector2(p[0], p[1] - leaf.y0))), {depth: leaf.z[1] - leaf.z[0], bevelEnabled: false}).translate(0, 0, leaf.z[0])
+      : new T.BoxGeometry(leaf.x[1] - leaf.x[0], leaf.y1 - leaf.y0, leaf.z[1] - leaf.z[0])
+        .translate((leaf.x[0] + leaf.x[1]) / 2, (leaf.y1 - leaf.y0) / 2, (leaf.z[0] + leaf.z[1]) / 2)).rotateY(leaf.rotY);
     // put() turns local +z onto the frame's normal: a pre-turned leaf is turned once more by the frame's own angle
     put(b, F.f, g, leaf.hinge, leaf.y0, out, sh.c);
     for (const r of leaf.rails) slab(b, F.f, r.t, r.y, r.w, r.h, r.d, sh.c, out + r.o);

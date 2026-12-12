@@ -3,6 +3,66 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Windows on corner side walls",
+        "text": "Where a block of houses ends at a street corner, its side wall used to stand as blank brick above the shops. A side wall of 3 m or more that faces the street now has windows on its upper storeys, and the ground floor stays plain. 86 walls in 54 blocks changed, about 785 m, among them the Xenos corner on the Bilderdijkstraat, the Hudsonhof and the Willemsparkweg.",
+        "where": [
+            4.872281,
+            52.367422
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round48/bilderdijkstraat-return-windows.webp",
+                "alt": "The corner above the Xenos on the Bilderdijkstraat before, after and in a street panorama: the blank brick side wall above the shops gains rows of windows",
+                "caption": "Before, after, the real street",
+                "guard": {
+                    "panels": 3,
+                    "gutter": 0,
+                    "pair": [
+                        0,
+                        1
+                    ],
+                    "reason": "before | after | panorama",
+                    "target": [
+                        0,
+                        0,
+                        0.57,
+                        0.32
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "Geldersekade and Kromme Waal monuments",
+        "text": "Two more rows of listed buildings stand as they are in street photos. On the Geldersekade, eighteen quay houses between 3 and 55 carry bell, neck and ogee gables. On the Kromme Waal, 27 canal houses face the Waalseilandsgracht, among them the warehouse at 34 with red shutters on its round-topped loading doors, and 33 with the date stone of 1745 that the monument register records.",
+        "where": [
+            4.90241757,
+            52.37543997
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-round48/geldersekade-3-55.webp",
+                "alt": "Geldersekade quay houses in a street photo beside the new model: brick fronts under bell and neck gables with white trim",
+                "caption": "Photo, model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the new model; the quay had placeholder houses before"
+                }
+            },
+            {
+                "src": "whats-new/2026-12-12-round48/kromme-waal-33-34.webp",
+                "alt": "Kromme Waal 33 and 34 across the water beside the new model: a dark warehouse with red shutters at round-topped doors and a house with a 1745 date stone",
+                "caption": "Photo, model",
+                "guard": {
+                    "kind": "single",
+                    "reason": "photo beside the new model; the quay had placeholder houses before"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
         "title": "Windows on rounded corners",
         "text": "This morning's wall fix left rounded street corners and bowed fronts as blank brick above the ground floor. Their windows are back, and they now run round the curve in whole windows where they used to be cut at each bend.",
         "where": [
