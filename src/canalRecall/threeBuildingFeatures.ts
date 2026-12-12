@@ -402,6 +402,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // Lane ground-floor (`?groundFloor=1`): the building's own ground floor, the shop in its openings.
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
     if (gf && !redRow?.s) building.retailFront.groundFloor = gf;
+    // Lane shop-interiors (`?modelFronts=1`, shopfronts.ts stamps it only then): a bespoke model covers the pand.
+    if (typeof p.modelFront === 'number') building.retailFront.modelFront = p.modelFront;
     delete building.signature;
     // David's note e285e8bf (retailNotes.ts): the pand's other shop cells take the front's board colour, not the hashed sign colour.
     if (retailNotesOn() && building.accentHex && !spandrelAccent) {

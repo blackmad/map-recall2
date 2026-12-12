@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { buildChunk } from './threeBuildingMesh.js';
 import { WRAP_MAX_M } from './shopCornerWrap.js';
 
-const g = globalThis as { __canalRecallShopCornerWrap?: boolean; __canalRecallShop3dInteriors?: boolean };
+const g = globalThis as { __canalRecallShopCornerWrap?: boolean; __canalRecallShop3dInteriors?: boolean; __canalRecallFrontGround?: boolean };
 const origin = { lng: 4.863, lat: 52.3646 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
 const local = (lng: number, lat: number): [number, number] => [(lng - origin.lng) * kx, (lat - origin.lat) * 110540];
 // The pand's footprint as the building tile has it: the Kinkerstraat face (33 m) meets the Jan Pieter Heijestraat face
@@ -54,16 +54,24 @@ test('the wrap leaves the walls chunk with a pane range and off is unchanged', (
   } finally { delete g.__canalRecallShopCornerWrap; delete g.__canalRecallShop3dInteriors; }
 });
 
-test('a narrow corner shop whose front fills its run does not wrap', () => {
+const narrow = () => {
   const pt = (x: number, y: number): [number, number] => [origin.lng + x / kx, origin.lat + y / 110540];
   const ring = [pt(0, 0), pt(0, 10), pt(7, 10), pt(7, 0), pt(0, 0)];
-  const shop = { ...hema, id: 'corner-house', polygons: [[ring]], retailFront: { template: 'hema', at: pt(0.5, -0.2) } } as typeof hema;
-  const s = Float32Array.from([-20, -3, 30, -3, -3, -20, -3, 30]);
-  g.__canalRecallShop3dInteriors = true;
-  try {
-    g.__canalRecallShopCornerWrap = false; const off = buildChunk([shop], origin, 'rooms', s);
-    g.__canalRecallShopCornerWrap = true; const on = buildChunk([shop], origin, 'rooms', s);
-    assert.ok(off.vertexCount > 0);
-    assert.equal(on.vertexCount, off.vertexCount);
-  } finally { delete g.__canalRecallShopCornerWrap; delete g.__canalRecallShop3dInteriors; }
+  return { shop: { ...hema, id: 'corner-house', polygons: [[ring]], retailFront: { template: 'hema', at: pt(0.5, -0.2) } } as typeof hema, s: Float32Array.from([-20, -3, 30, -3, -3, -20, -3, 30]) };
+};
+const narrowRooms = (wrap: boolean, frontGround: boolean) => {
+  const { shop, s } = narrow();
+  g.__canalRecallShop3dInteriors = true; g.__canalRecallShopCornerWrap = wrap; g.__canalRecallFrontGround = frontGround;
+  try { return buildChunk([shop], origin, 'rooms', s); } finally { delete g.__canalRecallShopCornerWrap; delete g.__canalRecallShop3dInteriors; delete g.__canalRecallFrontGround; }
+};
+
+test('without frontGround a narrow corner shop whose front fills its run does not wrap', () => {
+  const off = narrowRooms(false, false), on = narrowRooms(true, false);
+  assert.ok(off.vertexCount > 0);
+  assert.equal(on.vertexCount, off.vertexCount);
+});
+
+test('note 838bed6c (Koffie Salon, pand 0363100012162951): with frontGround a shop filling its short run owns it and wraps the corner', () => {
+  const off = narrowRooms(false, true), on = narrowRooms(true, true);
+  assert.ok(on.vertexCount > off.vertexCount * 1.3, `${off.vertexCount} -> ${on.vertexCount} room vertices`);
 });

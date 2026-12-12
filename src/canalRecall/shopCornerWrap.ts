@@ -36,7 +36,7 @@ export const WRAP_SKIP_M = 8;
  * edge, the point (wall metres, the edges' frame) in the middle of the wrapped span, and the span's length (from the
  * corner, at most WRAP_MAX_M). Null when the front reaches neither end or no street turns there.
  */
-export function cornerWrap<E extends RunEdge & { hole?: boolean }>(run: SteppedRun<E>, s0: number, s1: number, along: number, candidates: readonly E[], ring: readonly E[], filled = false): { e: E; at: [number, number]; lenM: number } | null {
+export function cornerWrap<E extends RunEdge & { hole?: boolean }>(run: SteppedRun<E>, s0: number, s1: number, along: number, candidates: readonly E[], ring: readonly E[], filled = false): { e: E; at: [number, number]; lenM: number; /** The short chamfer edges walked past between the runs (note 838bed6c: the house window in a 2 m chamfer). */ chamfer: E[] } | null {
   // A front that fills its run is the pand's own shop front (a narrow corner house): only a front that is a piece of a
   // longer frontage (the store at the corner of a block) wraps. `filled` (frontGround.ts, the store owns its run): it
   // wraps too, at the end its point is nearer.
@@ -48,19 +48,21 @@ export function cornerWrap<E extends RunEdge & { hole?: boolean }>(run: SteppedR
   const walks: Array<{ e: E; dir: 1 | -1 }> = [];
   if (s1 >= run.len - WRAP_REACH_M && along >= run.len - WRAP_POINT_M) walks.push({ e: run.parts.reduce((a, p) => p.t1 > a.t1 ? p : a).e, dir: 1 });
   if (s0 <= WRAP_REACH_M && along <= WRAP_POINT_M) walks.push({ e: run.parts.reduce((a, p) => p.t0 < a.t0 ? p : a).e, dir: -1 });
-  let best: { e: E; r: SteppedRun<E>; corner: [number, number] } | null = null;
+  let best: { e: E; r: SteppedRun<E>; corner: [number, number]; chamfer: E[] } | null = null;
   for (const w of walks) {
     let at = w.e, skipped = 0;
+    const walked: E[] = [];
     for (let guard = 0; guard < ring.length; guard++) {
       const next = w.dir > 0 ? from.get(key(at.x1, at.y1)) : to.get(key(at.x0, at.y0));
       if (!next || own.has(next)) break;
       if (next.len > WRAP_CHAMFER_M) {
         if (next.hole || !cand.has(next) || next.nx * run.nx + next.ny * run.ny > cos) break;
         const r = steppedRun(next, ring);
-        if (r.len >= WRAP_MIN_M && (!best || r.len > best.r.len)) best = { e: next, r, corner: w.dir > 0 ? [next.x0, next.y0] : [next.x1, next.y1] };
+        if (r.len >= WRAP_MIN_M && (!best || r.len > best.r.len)) best = { e: next, r, corner: w.dir > 0 ? [next.x0, next.y0] : [next.x1, next.y1], chamfer: walked.slice() };
         break;
       }
       if ((skipped += next.len) > WRAP_SKIP_M) break;
+      walked.push(next);
       at = next;
     }
   }
@@ -70,5 +72,5 @@ export function cornerWrap<E extends RunEdge & { hole?: boolean }>(run: SteppedR
   const t = fromStart ? lenM / 2 + 0.3 : r.len - 0.3 - lenM / 2;
   // On the part under the point, so the mesher's nearest-wall pick lands on this run.
   const part = r.parts.find(p => p.t0 <= t + 1e-6 && p.t1 >= t - 1e-6) ?? r.parts[0];
-  return { e: part.e, at: [r.x0 + r.ux * t - r.nx * part.backM, r.y0 + r.uy * t - r.ny * part.backM], lenM };
+  return { e: part.e, at: [r.x0 + r.ux * t - r.nx * part.backM, r.y0 + r.uy * t - r.ny * part.backM], lenM, chamfer: best.chamfer };
 }

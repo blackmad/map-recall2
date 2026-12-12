@@ -94,6 +94,7 @@ import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhea
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn } from './shopCellRooms.js';
+import { MODEL_FRONT_SUFFIX, modelFrontBase } from './modelFronts.js';
 import { shop3dInteriorsOn } from './shopProps/flags.js';
 import { DETAIL_LEAD_M, DETAIL_LEAD_M_TOUCH, DETAIL_MAX_TILES, DETAIL_MAX_TILES_TOUCH, detailBlock, ringDistanceToTile, type DetailBlock } from './detailRing.js';
 import { ringDetailKeys } from './engine/frameBudget.js';
@@ -331,6 +332,7 @@ export function lookupRetailChainLook(id: string, pand?: string | null): (Effect
   return { ...look, fascia: look.board, logoRect };
 }
 
+export { setModelFronts, modelFrontsOn } from './modelFronts.js';
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };
 
 const KIT_KEY = '__kit';
@@ -2382,7 +2384,7 @@ export class ThreeBuildings {
       if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(job.key, job.source)) { this.staged.shift(); continue; }
       if (this.groundBase && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
         const features = new Map<string, Feature>();
-        for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); } }
+        for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); } }
         job.lift = { applied: new Map(), pending: new Set(job.chunk.ranges.map(r => r.id)), features };
         job.ranges = new Map(job.chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
         (job.lift as GroundLift & { todo?: string[] }).todo = [...job.lift.pending];
@@ -2433,7 +2435,7 @@ export class ThreeBuildings {
     let lift: GroundLift | undefined = staged;
     if (!lift && this.groundBase && !key.startsWith(BOAT_PREFIX)) {
       const features = new Map<string, Feature>();
-      for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); } }
+      for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); } }
       lift = { applied: new Map(), pending: new Set(chunk.ranges.map(r => r.id)), features };
       const ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
       this.applyGroundLift(chunk.positions, ranges, lift);
@@ -2532,9 +2534,13 @@ export class ThreeBuildings {
     if (!entry.mesh) return;
     const attribute = entry.mesh.geometry.getAttribute('hidden');
     let touched = false;
-    for (const id0 of ids) for (const id of paneBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX]) {
+    for (const id0 of ids) for (const id of paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX]) {
       const range = entry.ranges.get(id);
       if (!range) continue;
+      // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while
+      // the model shows, which is while it hides the pand ('signature'); never in a coarse chunk under the detailed tier.
+      const boardOf = modelFrontBase(id);
+      if (boardOf !== null) { attribute.array.fill(this.hiddenBy.get('signature')?.has(boardOf) && !(entry.mesh.userData.coarse && this.installedDetailIds.has(boardOf)) ? HIDDEN.drawn : HIDDEN.hide, range.start, range.start + range.count); touched = true; continue; }
       // The near-room tier: a room bay's pane (`<id>:pane`) hides with its building and while its rooms chunk draws.
       const base = paneBase(id);
       if (base !== null) { attribute.array.fill(this.hidden.has(id) || this.hidden.has(base) ? HIDDEN.hide : this.ghosted.has(base) ? HIDDEN.ghost : this.highlighted.has(base) ? HIDDEN.highlight : this.dimmed.has(base) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count); touched = true; continue; }

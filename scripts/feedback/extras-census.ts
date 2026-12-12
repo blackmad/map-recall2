@@ -92,6 +92,8 @@ extraUsage.record = (c, used) => {
 
 const groundMode = process.argv.includes('--ground');
 const G = { pands: new Set<string>(), storeM: 0, cellsM: 0, cellPands: new Set<string>(), decals: 0, decalPands: new Set<string>(), extras: 0, extraPands: new Set<string>() };
+const W = { all: new Set<string>(), filled: new Set<string>(), chamfer: new Set<string>() };
+if (groundMode) frontGroundProbe.wrap = (id, filled, chamferM) => { W.all.add(id); if (filled) W.filled.add(id); if (chamferM > 0) W.chamfer.add(id); };
 if (groundMode) frontGroundProbe.sink = (id, mode, got) => {
   if (mode === 'walls') {
     G.pands.add(id); G.storeM += got.storeM;
@@ -121,7 +123,9 @@ if (groundMode) {
   const ground = { frontGround: process.env.FRONT_GROUND ?? '', tiles: n, templatePands: G.pands.size, storeRunM: Math.round(G.storeM),
     houseCellsInRun: { m: Math.round(G.cellsM), pands: G.cellPands.size }, houseTrimInRun: { tris: G.decals, pands: G.decalPands.size },
     houseExtrasInRun: { tris: G.extras, pands: G.extraPands.size },
-    frontUnderModel: { pands: covered.length, blockFace: face.length, bespoke: covered.length - face.length } };
+    frontUnderModel: { pands: covered.length, blockFace: face.length, bespoke: covered.length - face.length },
+    // Corner wraps (pands): `filledRun` are the short runs the default front already fills, which wrap only since note 838bed6c.
+    cornerWraps: { pands: W.all.size, filledRun: W.filled.size, withChamfer: W.chamfer.size, filledIds: [...W.filled] } };
   console.log(JSON.stringify(ground, null, 1));
   const json = arg('json');
   if (json) fs.writeFileSync(json, JSON.stringify(ground, null, 1));
