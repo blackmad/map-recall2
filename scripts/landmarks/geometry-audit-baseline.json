@@ -52,7 +52,8 @@
   "ibis-city-west": "first export 2026-11-07 (#236): Quarter Plaza brick slab, stepped ribbons off-size by design",
   "winkelcentrum-plein-40-45": "first export 2026-11-07 (#236): mall fronts with mixed shop and housing bays",
   "andreas-ensemble": "first export 2026-11-07 (#236): north front east module, hotel bays off-size",
-  "belastingdienst-amsterdam": "first export 2026-11-07 (#238): slab window bands 7 off-size against the spec rows, photo-true"
+  "belastingdienst-amsterdam": "first export 2026-11-07 (#238): slab window bands 7 off-size against the spec rows, photo-true",
+  "zeeburgerdijk-59-109": "Zeeburgerdijk lane 2026-12-12: 3 opening parts on 14’s west gable column (x 95 m) read outside from a wallPlanes offset error, not geometry: clusterWalls compares each triangle’s own plane offset, so at 16-bit positions a narrow pier’s normal error times its distance from the origin (0.6 deg row tilt, 50-95 m out) puts its plane 0.2-0.9 m off and splits the front; traced on panden 14 and 5. Measuring against the cluster’s own plane passes the model; that fix waits for its own before/after audit (board job)."
  },
  "models": {
   "academie-theater-dans": {
@@ -6211,6 +6212,28 @@
    "window-misaligned": 0,
    "window-rhythm-fail": 1,
    "window-mismatch-spec": 4,
+   "window-missing-spec": 0
+  },
+  "zeeburgerdijk-59-109": {
+   "normals-inward-permille": 0,
+   "normals-bad-permille": 0,
+   "material-slot-untagged-permille": 0,
+   "opening-floating": 0,
+   "opening-floating-fail": 0,
+   "opening-overhang": 0,
+   "opening-overhang-fail": 0,
+   "opening-buried": 0,
+   "opening-outside-parts": 3,
+   "opening-outside-m2": 8.92,
+   "zfight-m2": 0,
+   "zfight-near-m2": 55.2,
+   "zfight-tight-m2": 0,
+   "zfight-same-m2": 0.4,
+   "window-mismatch": 143,
+   "window-missing": 4,
+   "window-misaligned": 0,
+   "window-rhythm-fail": 0,
+   "window-mismatch-spec": 0,
    "window-missing-spec": 0
   },
   "zevenlandenhuizen": {

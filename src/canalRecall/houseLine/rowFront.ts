@@ -19,6 +19,7 @@ import { ROW_CROWN_SHAPES, ROW_GABLE_SHAPES, rowCrownRoofRise, type RowCrown, ty
 import { buurtKitEnabled } from '../buurtGenerator/kitFlag.js';
 import { buurtKitOf, frontNormalOf, kitFrontM, KIT_FLAT_RISE_M, KIT_MULLION_SHARE, kitWantsCoping, straightenFeature, type BuurtKitFront } from '../buurtGenerator/kit/frontKit.js';
 import { buurtRoofKitFor, kitDrawsFront } from '../buurtGenerator/kit/roofKit.js';
+import { centrumLookOn, CENTRUM_LOOK_BROWSER_PATH } from '../centrumLook/flag.js';
 
 export type RowCrownFamily = 'cornice' | 'neck' | 'bell' | 'point' | 'step' | 'spout' | 'raised-cornice-dormer';
 export interface RowFrontRecord {
@@ -306,7 +307,12 @@ export function rowFrontsFromFile(json: { records?: unknown[] }, interim: readon
 const records = new Map<string, RowFrontRecord>();
 const key = (id: string) => String(id).replace(/^NL\.IMBAG\.Pand\./, '').slice(-16);
 /** Install the block's records (Node: scripts/world/pipeline.ts from ROW_FRONT_RECORDS; tests directly). */
-export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); for (const r of list) records.set(key(r.pandId), r); }
+export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); added.clear(); for (const r of list) records.set(key(r.pandId), r); }
+/** Add records under the ones installed: a pand that already has a record keeps it (the centrum look, centrumLook/flag.ts). */
+export function addRowFrontRecords(list: readonly RowFrontRecord[]): number { let n = 0; for (const r of list) if (!records.has(key(r.pandId))) { records.set(key(r.pandId), r); added.add(key(r.pandId)); n++; } return n; }
+/** Pands whose record came in through addRowFrontRecords (the centrum look): their features carry `centrumLook: true`
+ *  (the coarse mesher draws their gables as outlines, threeBuildingFeatures). Empty unless the look is on. */
+const added = new Set<string>();
 export function rowFrontFor(id: unknown): RowFrontRecord | null { return typeof id === 'string' || typeof id === 'number' ? records.get(key(String(id))) ?? null : null; }
 
 /** The browser's records, under the site root (scripts/house-line/row-front/publish-browser.ts writes them). */
@@ -320,9 +326,14 @@ export const ROW_FRONT_BROWSER_PATH = 'data/front-records/row-front.json';
 let loading: Promise<boolean> | null = null;
 export function loadRowFrontRecords(base = '', fetchFn: typeof fetch | undefined = (globalThis as { fetch?: typeof fetch }).fetch): Promise<boolean> {
   if (!rowFrontOn() || !fetchFn) return Promise.resolve(false);
-  return loading ??= fetchFn(`${base}${ROW_FRONT_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).then(json => {
+  return loading ??= fetchFn(`${base}${ROW_FRONT_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).then(async json => {
     if (!json) return false;
     setRowFrontRecords(rowFrontsFromFile(json));
+    // The centrum look (`?centrumLook=1`, src/canalRecall/centrumLook): its records under the published ones.
+    if (centrumLookOn()) {
+      const look = await fetchFn(`${base}${CENTRUM_LOOK_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).catch(() => null);
+      if (look) addRowFrontRecords(rowFrontsFromFile(look));
+    }
     return records.size > 0;
   }).catch(() => false);
 }
@@ -620,7 +631,8 @@ export function withRowFront<T extends Feature>(feature: T): T {
   const family: RowCrownFamily = rec.fallback && !rec.crownFromSkyline ? 'cornice' : rec.crown.family;
   const gable = FAMILY_GABLE[family];
   const { monumentGable, roofShapeTag: _tag, ...rest } = p;
-  const held = typeof monumentGable === 'string' ? { historicGable: monumentGable } : {};
+  // A centrum-look record (addRowFrontRecords) stamps `centrumLook` on every branch below (threeBuildingFeatures' coarse outline).
+  const held = { ...(typeof monumentGable === 'string' ? { historicGable: monumentGable } : {}), ...(added.has(key(rec.pandId)) ? { centrumLook: true } : {}) };
   const sr = p.specRecipe && typeof p.specRecipe === 'object' ? p.specRecipe as Record<string, unknown> : null;
   // House rows (lane R): a series member draws its series' design. A cornice front (the round-1 rows) stands to the
   // series cornice line with the series roof storey behind it; a gabled member takes the record's crown as before.
@@ -660,6 +672,8 @@ export function withRowFront<T extends Feature>(feature: T): T {
     // A stated gable (house rows round 3: RowDesign.gable) is the same step on the gabled front's span.
     const raised = sr2 ? rowRaisedFronts(rec, top) ?? rowGableFront(rec, top) : null;
     if (sr2 && raised) sr2.subFronts = raised;
+    // The centrum look's split houses (addRowFrontRecords): their tints on the bay grid (threeBuildingMesh tintBySubFront).
+    if (sr2 && added.has(key(rec.pandId)) && Array.isArray(sr2.subFronts) && sr2.subFronts.length > 1) sr2.subFrontTint = true;
     // The raised fronts and the stated heads belong to the row's own street run: a corner member (126-138, 23 m down
     // the side street) keeps them off its other run by the member's width (runTakesTrace).
     if (sr2 && raised && rec.spanM && !sr2.frontSpanM) sr2.frontSpanM = rec.spanM;

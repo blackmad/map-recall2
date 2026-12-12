@@ -85,3 +85,27 @@ test('rollaagCourse: radial joints at the pitch, each across the band', () => {
   for (const q of joints) { assert.equal(q.length, 4); const L = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]); assert.ok(L <= 0.5 + 1e-9 && (q[0][1] < 0.4 || L > 0.24)); assert.ok(q.every(p => p[1] >= -0.02)); }
   assert.throws(() => rollaagCourse(tri, 0));
 });
+
+test('bellCrestOutline shoulder: convex and ogee keep the foot, neck and head; absent, the flare exactly as before', () => {
+  const g = {axis: 3, half: 2, neckHalf: 0.8, footY: 10, shoulderY: 12, neckTopY: 12.3};
+  const flare = bellCrestOutline(g);
+  assert.deepEqual(bellCrestOutline({...g, shoulder: undefined}), flare);
+  // the flare's mid-shoulder point at 45 deg: x0 + dx sin, y0 + dy (1 - cos)
+  const right = (o: [number, number][]) => o.filter(q => q[0] > 3 && q[1] < 12 - 1e-9 && q[1] > 10 + 1e-9);
+  for (const shoulder of ['convex', 'ogee'] as const) {
+    const o = bellCrestOutline({...g, shoulder});
+    assert.equal(o.length, flare.length);
+    assert.ok(isSymmetric(o, 3));
+    assert.ok(signedArea(o) > 0);
+    assert.deepEqual([o[0], o[1]], [flare[0], flare[1]]);
+    assert.equal(Math.max(...o.map(q => q[1])), Math.max(...flare.map(q => q[1])));
+  }
+  // between foot (5, 10) and neck (3.8, 12): the convex shoulder lies outside the chord, the flare inside it
+  const chordX = (y: number) => 5 - 1.2 * (y - 10) / 2;
+  assert.ok(right(bellCrestOutline({...g, shoulder: 'convex'})).every(q => q[0] > chordX(q[1]) - 1e-9));
+  assert.ok(right(flare).every(q => q[0] < chordX(q[1]) + 1e-9));
+  // the ogee: outside the chord in its lower half, inside it in its upper half
+  const og = right(bellCrestOutline({...g, shoulder: 'ogee'}));
+  assert.ok(og.filter(q => q[1] < 10.9).every(q => q[0] >= chordX(q[1]) - 1e-9));
+  assert.ok(og.filter(q => q[1] > 11.1).every(q => q[0] <= chordX(q[1]) + 1e-9));
+});

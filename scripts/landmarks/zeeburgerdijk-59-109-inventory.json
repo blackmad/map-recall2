@@ -1,0 +1,472 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-59-109",
+ "pand": "0363100012065807",
+ "brief": "scripts/landmarks/zeeburgerdijk-59-109-brief.md",
+ "signature": [
+  "d-twin-gables",
+  "a-gable",
+  "b-balconies",
+  "e-wall-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 109.7,
+   "centre": [
+    4.935723,
+    52.3662965
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000117",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-179",
+   "bearing": 179,
+   "lengthM": 59.6,
+   "centre": [
+    4.9357254,
+    52.3662265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00776",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b-balconies",
+     "kind": "balcony-ironwork",
+     "where": "cream wooden balcony boxes on dark brackets before the double windows of the upper floors (T and M series)",
+     "approxSizeM": [
+      2.3,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_08-26-12_00776",
+     "how": "cream slab, panel and cheeks, two dark bracket blocks; the boarding's slats not drawn"
+    },
+    {
+     "id": "b-entrances",
+     "kind": "window-shape",
+     "where": "entrances paired by two, three or four under a cream lintel band (register: 'De ingangen zijn steeds gekoppeld per twee, drie of vier')",
+     "approxSizeM": [
+      3.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00776",
+     "how": "red doors with transom lights in cream frames, the cream lintel band"
+    },
+    {
+     "id": "b-solar",
+     "kind": "other",
+     "where": "solar panels on the pantile roofs",
+     "approxSizeM": [
+      3.5,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_08-26-12_00776",
+     "skip": {
+      "reason": "temporary",
+      "note": "added in the 2023-24 renovation, flat on the roof plane"
+     }
+    },
+    {
+     "id": "b-tableau",
+     "kind": "relief",
+     "where": "the coloured tile tableau with 'Eigen Haard 1916' between 97 and 99 (register)",
+     "approxSizeM": [
+      1,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_08-26-12_00776",
+     "skip": {
+      "reason": "not-visible",
+      "note": "behind the trees in every 2024-25 capture of the east row; under 1 m, below rider read range across the street"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-359",
+   "bearing": 359,
+   "lengthM": 33.9,
+   "centre": [
+    4.9376408,
+    52.3663035
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000104",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-359",
+   "bearing": 359,
+   "lengthM": 33.8,
+   "centre": [
+    4.93696,
+    52.3662965
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000108",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-179",
+   "bearing": 179,
+   "lengthM": 32.5,
+   "centre": [
+    4.9369615,
+    52.3662295
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_08-46-58_00224",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-wall-dormers",
+     "kind": "other",
+     "where": "the low series (12, 7, 8 and 18, 13, 15): wall dormers with boarded pointed tops and cream barge boards",
+     "approxSizeM": [
+      3.2,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_08-46-58_00224",
+     "how": "brick cheeks with a light, red boarded pointed top, cream barge band, pantile roof behind"
+    },
+    {
+     "id": "e-end-dormers",
+     "kind": "other",
+     "where": "flat-roofed dormers at each end of the low series",
+     "approxSizeM": [
+      3,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-09-26_08-46-58_00224",
+     "how": "cream dormer body with a light; its four-light window as one"
+    }
+   ]
+  },
+  {
+   "tag": "w06-179",
+   "bearing": 179,
+   "lengthM": 32.5,
+   "centre": [
+    4.9376425,
+    52.3662365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00805",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-179",
+   "bearing": 179,
+   "lengthM": 25.1,
+   "centre": [
+    4.9363475,
+    52.366225
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00787",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-gable",
+     "kind": "other",
+     "where": "25 (middle): the pointed gable over the middle entrance group (behind the tree in 2025)",
+     "approxSizeM": [
+      4.8,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_08-26-12_00787",
+     "how": "drawn as 24's, the series layout; the crop shows only its foot"
+    }
+   ]
+  },
+  {
+   "tag": "w08-179",
+   "bearing": 179,
+   "lengthM": 25.1,
+   "centre": [
+    4.935104,
+    52.366212
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00770",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-gable",
+     "kind": "other",
+     "where": "24 (west): the pointed gable over the middle entrance group, two lights",
+     "approxSizeM": [
+      4.8,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00770",
+     "how": "pointed gable from the eaves with a brick coping and two lights cut in it"
+    },
+    {
+     "id": "a-dormers",
+     "kind": "other",
+     "where": "dormers over the balconied bays of the tall series",
+     "approxSizeM": [
+      1.9,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_08-26-12_00770",
+     "how": "cream dormer body with its light and a low pointed cap"
+    }
+   ]
+  },
+  {
+   "tag": "w09-359",
+   "bearing": 359,
+   "lengthM": 12.7,
+   "centre": [
+    4.9379825,
+    52.366322
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000101",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-179",
+   "bearing": 179,
+   "lengthM": 12.7,
+   "centre": [
+    4.9379845,
+    52.366246
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_00055",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "h-twin-gables",
+     "kind": "other",
+     "where": "the same in the Djambistraat axis (14, 6)",
+     "approxSizeM": [
+      7.5,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_00055",
+     "how": "the same G2 layout"
+    }
+   ]
+  },
+  {
+   "tag": "w11-179",
+   "bearing": 179,
+   "lengthM": 12.6,
+   "centre": [
+    4.9373015,
+    52.366239
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_00014",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-twin-gables",
+     "kind": "other",
+     "where": "the same in the Padangstraat axis (20, 3)",
+     "approxSizeM": [
+      7.5,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_00014",
+     "how": "the same G2 layout as the Lombokstraat axis"
+    }
+   ]
+  },
+  {
+   "tag": "w12-0",
+   "bearing": 0,
+   "lengthM": 12.5,
+   "centre": [
+    4.9373,
+    52.3663145
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000106",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-359",
+   "bearing": 359,
+   "lengthM": 12.5,
+   "centre": [
+    4.9366195,
+    52.366308
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000111",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-179",
+   "bearing": 179,
+   "lengthM": 12.3,
+   "centre": [
+    4.9366225,
+    52.366232
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00791",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "d-twin-gables",
+     "kind": "other",
+     "where": "the recessed axis of the Lombokstraat (0, 16): two brick pointed gables either side of a chimney stack built out of the front, the register's signature",
+     "approxSizeM": [
+      7.5,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00791",
+     "how": "two pointed gables with brick copings and their lights, the stack 0.5 m proud rising to 13.4 m, balconies under the gables, entrance bays at each end"
+    }
+   ]
+  },
+  {
+   "tag": "w15-89",
+   "bearing": 89,
+   "lengthM": 8.5,
+   "centre": [
+    4.938077,
+    52.366285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01067",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w16-269",
+   "bearing": 269,
+   "lengthM": 8,
+   "centre": [
+    4.937209,
+    52.366278
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01087",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w17-89",
+   "bearing": 89,
+   "lengthM": 8,
+   "centre": [
+    4.936712,
+    52.366273
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01086",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-269",
+   "bearing": 269,
+   "lengthM": 8,
+   "centre": [
+    4.936529,
+    52.366271
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01096",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w19-89",
+   "bearing": 89,
+   "lengthM": 7.8,
+   "centre": [
+    4.9365289,
+    52.36627
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01089",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-270",
+   "bearing": 270,
+   "lengthM": 6.4,
+   "centre": [
+    4.9367125,
+    52.3662655
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01094",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w21-89",
+   "bearing": 89,
+   "lengthM": 6.3,
+   "centre": [
+    4.937209,
+    52.3662705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01079",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

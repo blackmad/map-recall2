@@ -12,7 +12,8 @@ const ids = Array.from({ length: 300 }, (_, i) => `NL.IMBAG.Pand.03631000122${St
 test('off by default: no contemporary look, no new layer, bayLookFor unchanged', () => {
   assert.equal(newbuildFamilyEnabled(), false);
   assert.equal(BAY_STYLES.modern.length, 9);
-  assert.equal(BAY_LAYER_COUNT, 191);
+  // 185 with the family off; its six cells make 191 with it on (contemporaryFamilyOn.test.ts). The window flags add none.
+  assert.equal(BAY_LAYER_COUNT, 185);
   for (const id of ids) {
     assert.equal(contemporaryLookFor({ id, year: 2018, heightM: 20, use: 'housing', at: HOUTHAVEN }), null);
     for (const look of ['photo'] as const)

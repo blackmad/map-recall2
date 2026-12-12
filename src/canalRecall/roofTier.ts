@@ -68,6 +68,8 @@ export const facadeTierUniform = (pixelRatio = 1, tierScale = 1): [number, numbe
 export const ROOF_LAYERS_OFF: [number, number] = [-1, -1];
 export const roofTierUniform = (): [number, number, number] => [ROOF_TIER_MID_M, ROOF_TIER_FAR_M, ROOF_TIER_MID_SCALE];
 
+/** The v a facade cell layer is held at below its foot: 4 px into a 256 px cell, clear of the wrap at the mips. */
+export const CELL_FOOT_V = 1 / 64;
 const glsl = (v: number) => (Number.isInteger(v) ? v.toFixed(1) : String(v));
 
 /**
@@ -85,6 +87,14 @@ vec3 roofTierColour(vec3 fine, vec2 uv, float layer, float dist) {
   vec3 coarse = texture(cells, vec3(uv * roofTier.z, layer)).rgb;
   vec3 flatMean = textureLod(cells, vec3(uv, layer), ${CELL_MEAN_LOD_GLSL}).rgb;
   return mix(mix(fine, coarse, mid), flatMean, far);
+}
+// Below a wall's foot (lane F, feedback 787e77e4): the own ground drapes a foot down and its v follows (placement.ts
+// drapeRange), so a facade cell is read under v 0, where the repeating array would show the cell's top. A cell layer
+// (below the roofs) holds its bottom row there instead. No undraped wall, roof or extra has v under 0 on a cell layer
+// (scripts/check-wall-mesh-defects.ts), so nothing else moves; the plain repeat brick is lifted clear at mesh time.
+vec2 cellFootUv(vec2 uv, float layer) {
+  if (roofLayers.x >= 0.0 && layer < roofLayers.x - 0.5) uv.y = max(uv.y, ${glsl(CELL_FOOT_V)});
+  return uv;
 }`;
 
 /**

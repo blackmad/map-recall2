@@ -126,3 +126,23 @@ export function steppedFrontsOn(): boolean {
 }
 /** Tests and harnesses: forget the cached flag. */
 export const resetSteppedFronts = () => { steppedNow = undefined; };
+
+/**
+ * A wall too narrow to hold one window of `row` (the widest window, `bayM` the run's bay width, plus a FACET_PIER_M
+ * pier either side) whose stretch of the run's repeating cell, from `startM` along the run, takes in part of a window:
+ * drawn, that window is squeezed onto the facet or folded round its corners (lane F, pose c19-lennep-note: a 0.7 m
+ * chamfer). Such a facet draws plain wall; a facet that only takes in pier keeps its cell.
+ */
+export function windowlessFacet(startM: number, lenM: number, bayM: number, row: OpeningRow | undefined): boolean {
+  if (!row?.axes.length || !(bayM > 0) || !(lenM > 0)) return false;
+  const widths = row.axes.map((_, i) => row.widths?.[i] ?? row.width);
+  if (lenM >= Math.max(...widths) * bayM + 2 * FACET_PIER_M) return false;
+  const u0 = startM / bayM, u1 = (startM + lenM) / bayM;
+  for (let cell = Math.floor(u0) - 1; cell <= Math.ceil(u1); cell++) {
+    for (let i = 0; i < row.axes.length; i++) {
+      const w0 = cell + row.axes[i] - widths[i] / 2, w1 = cell + row.axes[i] + widths[i] / 2;
+      if (Math.min(u1, w1) - Math.max(u0, w0) > 0.02) return true;
+    }
+  }
+  return false;
+}

@@ -44,7 +44,7 @@ import { onViewChange, worldCameraOf } from '../../../src/canalRecall/engine/wor
 import { canSkipWalk, outsideSlack } from '../../../src/canalRecall/engine/viewSlack.ts';
 import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../../src/canalRecall/look/highlight.ts';
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
-import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
+import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
@@ -1626,6 +1626,25 @@ export class SignatureLandmarks {
     this.map?.triggerRepaint?.();
   }
 
+  /**
+   * The far switch for one model: the URL's or the budget notch's (every model with a lod1), else the default for a
+   * far-form lod1 (landmarkLod.ts farLodDefaultM: heavy models, windows and gables kept), else null.
+   */
+  _farLodFor(spec) {
+    const m = this._farLodM();
+    if (m != null || !this.sharedFrame) return m;
+    return farLodDefaultM(lodApi().MODEL_LODS?.[spec.id], window.location?.search ?? '');
+  }
+
+  /**
+   * Whether the far rule stands aside because the view is aerial: for the URL's / notch's switch (every lod1, the plain
+   * ones too) yes, as before; a far-form lod1 keeps its windows and gables, so its default switch holds from the air too
+   * (by eye distance; a wanted lod2 still wins, farLodLevel).
+   */
+  _farAerialOff(spec, aerial = this._aerialNow()) {
+    return aerial && this._farLodM() != null;
+  }
+
   /** Metres from the eye to a model's mid-height (the shared frame's world has the eye at its origin); the view centre before a frame. */
   _eyeDistanceM(spec, anchor) {
     if (!anchor) return null;
@@ -1639,8 +1658,8 @@ export class SignatureLandmarks {
   _startLevel(spec) {
     const lod2 = this._hasLod2(spec);
     if (!this._hasLod(spec) && !lod2) return 'full';
-    const farM = this._farLodM(), farAnchor = spec.surveyed?.anchor || spec.footprint?.centre;
-    if (farM != null && this._hasLod(spec) && farLodLevel('full', 'full', this._eyeDistanceM(spec, farAnchor), farM, true, this._aerialNow()) === 'lod1') return 'lod1';
+    const farM = this._farLodFor(spec), farAnchor = spec.surveyed?.anchor || spec.footprint?.centre;
+    if (farM != null && this._hasLod(spec) && farLodLevel('full', 'full', this._eyeDistanceM(spec, farAnchor), farM, true, this._farAerialOff(spec)) === 'lod1') return 'lod1';
     const anchor = spec.surveyed?.anchor || spec.footprint?.centre;
     const radius = Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2;
     if (!anchor || !radius) return 'full';
@@ -1666,8 +1685,9 @@ export class SignatureLandmarks {
   _updateLevelsPass() {
     const view = this._viewBounds(), levelView = this._lod2On() ? this._levelView() : null;
     const now = performance.now(), dwell = window.__canalRecallLevelDwell === false ? 0 : (this._levelDwellUrl ??= levelDwellMs(window.location.search, undefined));
-    // `?landmarkFarLod=<m>` (off by default; landmarkLod.ts farLodLevel): street-level models beyond <m> on their lod1.
-    const farM = this._farLodM(), aerial = farM != null && this._aerialNow();
+    // `?landmarkFarLod=<m>` (landmarkLod.ts farLodLevel): street-level models beyond <m> on their lod1; without it the
+    // far-form models (farLodDefaultM) beyond FAR_LOD_DEFAULT_M.
+    let aerial;
     for (const entry of this._entries) {
       if (entry.levelLoading || entry.lodFailed) continue;
       const lod2 = this._hasLod2(entry.spec);
@@ -1676,7 +1696,8 @@ export class SignatureLandmarks {
       let wanted = lod2 || this._ordinaryLod(entry.spec)
         ? chooseLandmarkLevel(entry.level, this._levelInputs(entry.spec, entry.radiusMetres, entry.placement.anchor, levelView, this._isLit(entry)))
         : lodApi().chooseLevel(entry.level, this._radiusPixels(entry.radiusMetres, entry.placement.anchor));
-      if (farM != null && !this._isLit(entry)) wanted = farLodLevel(entry.level, wanted, this._eyeDistanceM(entry.spec, entry.placement.anchor), farM, this._hasLod(entry.spec), aerial);
+      const farM = this._farLodFor(entry.spec);
+      if (farM != null && !this._isLit(entry)) wanted = farLodLevel(entry.level, wanted, this._eyeDistanceM(entry.spec, entry.placement.anchor), farM, this._hasLod(entry.spec), this._farAerialOff(entry.spec, aerial ??= this._aerialNow()));
       if (wanted === entry.level) continue;
       // Desktop-perf 2026-11-27 (landmarks/levelDwell.ts, `?levelDwell=0` off): a downgrade waits until the level has
       // been on screen LEVEL_DWELL_MS, so a weaving ride does not flip models (a load, a compile and a weld each time).

@@ -14,7 +14,7 @@ import path from 'node:path';
 import { DEPTH_POSES } from '../perf/framePoses.ts';
 
 const out = process.argv[2], specs = process.argv.slice(3).map(s => { const i = s.indexOf('='); return { label: s.slice(0, i), dir: s.slice(i + 1) }; });
-if (!out || specs.length < 1 || specs.length > 3 || specs.some(s => !s.label || !s.dir)) { console.error('usage: street-depth-page.ts <out dir> <label>=<capture dir> [two more]'); process.exit(2); }
+if (!out || specs.length < 1 || specs.length > 5 || specs.some(s => !s.label || !s.dir)) { console.error('usage: street-depth-page.ts <out dir> <label>=<capture dir> [up to four more]   (DEPTH_PAGE_TITLE, DEPTH_PAGE_INTRO: optional heading and a line under it)'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const rel = (file: string) => path.relative(out, file).split(path.sep).join('/');
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -22,7 +22,8 @@ const read = (file: string) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync
 const num = (v: unknown, d = 1) => (typeof v === 'number' ? v.toFixed(d) : '-');
 const pct = (v: unknown) => (typeof v === 'number' ? `${(v * 100).toFixed(2)} %` : '-');
 
-const sections = DEPTH_POSES.map(pose => {
+// A pose none of the captures shot is left off the page.
+const sections = DEPTH_POSES.filter(pose => specs.some(s => fs.existsSync(path.join(s.dir, pose.name, 'frame.png')))).map(pose => {
   const panoFrom = specs.find(s => fs.existsSync(path.join(s.dir, pose.name, 'pano.png')));
   const cols = [
     ...(panoFrom ? [{ label: 'panorama', img: path.join(panoFrom.dir, pose.name, 'pano.png'), caption: (() => { const j = read(path.join(panoFrom.dir, pose.name, 'pano.json')); return j ? `${j.timestamp?.slice(0, 10)}, ${j.distM} m from the pose, ${j.vfovDeg} deg lens (open data, data.amsterdam.nl)` : ''; })() }] : []),
@@ -49,14 +50,14 @@ fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><html lang="en"><
 <style>
 body{font:14px/1.4 system-ui,sans-serif;margin:0;background:#16181b;color:#e8e8e8}
 header,section{padding:12px 18px}h1{font-size:18px;margin:0}h2{font-size:16px;margin:8px 0}small{color:#9aa}
-.row{display:flex;gap:10px;flex-wrap:wrap}figure{margin:0;flex:1 1 ${specs.length >= 3 ? '24%' : '32%'};min-width:260px}
+.row{display:flex;gap:10px;flex-wrap:wrap}figure{margin:0;flex:1 1 ${specs.length >= 5 ? '32%' : specs.length >= 3 ? '24%' : '32%'};min-width:260px}
 figure img{width:100%;height:auto;display:block;cursor:zoom-in;background:#000}figcaption{font-size:12px;color:#bbb;padding:3px 0}
 table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #333;padding:3px 10px;text-align:right}td:first-child{text-align:left}
 .note{color:#888;font-size:12px;max-width:900px}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;overflow:auto;z-index:9;cursor:zoom-out}#lb.on{display:block}
 #lb img{display:block;margin:0 auto;max-width:none}#lb.fit img{max-width:100vw;max-height:100vh;width:auto;height:auto}
 </style>
-<header><h1>Street depth: pinned first-person poses</h1><div class="note">Click an image to open it large; click again or press Escape to close; ${specs.map(s => esc(s.label)).join(', ')}.</div></header>
+<header><h1>${esc(process.env.DEPTH_PAGE_TITLE || 'Street depth: pinned first-person poses')}</h1>${process.env.DEPTH_PAGE_INTRO ? `<p>${esc(process.env.DEPTH_PAGE_INTRO)}</p>` : ''}<div class="note">Click an image to open it large; click again or press Escape to close; ${specs.map(s => esc(s.label)).join(', ')}.</div></header>
 ${sections}
 <div id="lb" class="fit"><img alt=""></div>
 <script>

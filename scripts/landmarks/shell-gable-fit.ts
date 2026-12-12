@@ -113,6 +113,14 @@ export interface BellCrestSpec {
    * half-round head 1.2 m high stood 0.6 m over it). Absent: `neckHalf`, the half-round as before.
    */
   headRise?: number;
+  /**
+   * The shoulder curve from the foot to the neck (lane mon-geldersekade-20261212). Absent: the concave flare, leaving the foot
+   * level and meeting the neck upright (the bell gables of Prins Hendrikkade 96 and 99), byte-identical to before.
+   * `convex`: rises upright from the foot and meets the neck level, bulging out (a rounded top, Prins Hendrikkade 105's
+   * rollagentop). `ogee`: upright at the foot and at the neck with the inward swing between, the in- and outswung top of
+   * Geldersekade 45 ("gevel onder in- en uitgezwenkte top").
+   */
+  shoulder?: 'convex' | 'ogee';
 }
 /** Curved (bell) crest: concave shoulders from the foot into a neck, a half-round head; counter-clockwise in (t, y). */
 export function bellCrestOutline(g: BellCrestSpec, steps = 6): V2[] {
@@ -120,8 +128,10 @@ export function bellCrestOutline(g: BellCrestSpec, steps = 6): V2[] {
     const pts: V2[] = [];
     const x0 = g.axis + s * g.half, x1 = g.axis + s * g.neckHalf, dx = x1 - x0, dy = g.shoulderY - g.footY;
     for (let i = 0; i <= steps; i++) {
-      const a = (i / steps) * Math.PI / 2;
-      pts.push([x0 + dx * Math.sin(a), g.footY + dy * (1 - Math.cos(a))]);
+      const a = (i / steps) * Math.PI / 2, t = i / steps;
+      if (g.shoulder === 'convex') pts.push([x0 + dx * (1 - Math.cos(a)), g.footY + dy * Math.sin(a)]);
+      else if (g.shoulder === 'ogee') pts.push([x0 + dx * t * t * (3 - 2 * t), g.footY + dy * t]);
+      else pts.push([x0 + dx * Math.sin(a), g.footY + dy * (1 - Math.cos(a))]);
     }
     return pts;
   };

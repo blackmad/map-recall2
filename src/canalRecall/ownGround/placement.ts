@@ -119,8 +119,15 @@ export function drapeFoot(x: number, y: number, base: number, height: HeightFn):
  * metres; 0.1: an Int16 decimetre grid) with x, y in the own ground's local metres once multiplied by `unit` and shifted by
  * `offset`. Pure over `positions`; a later call with prev = this call's next re-lifts from where this one left off
  * (feet keep being feet: a drape only ever lowers a vertex below the moved one). Returns the vertices draped below the base.
+ *
+ * With `uvs` (the range's uv pairs, same vertex indexing) a draped foot's v follows it down (lane F, feedback 787e77e4
+ * "slant", 0363100012157681): the mesher writes a wall quad as foot, foot, top, top (threeBuildingMesh.ts), so the
+ * vertex standing over a foot is one to three places after it, at the same x, y; v per metre is read off that pair and
+ * the foot's v moves by the drop times it. Each triangle keeps one affine map (before, the two triangles of a quad whose
+ * feet dropped unequally took two, and the painted cell bent on the diagonal), and no vertex is added. A foot with no
+ * such partner keeps its v.
  */
-export function drapeRange(positions: Float32Array | Int16Array, start: number, count: number, prev: number, next: number, height: HeightFn | null, unit = 1, offset: readonly [number, number] = [0, 0]): number {
+export function drapeRange(positions: Float32Array | Int16Array, start: number, count: number, prev: number, next: number, height: HeightFn | null, unit = 1, offset: readonly [number, number] = [0, 0], uvs: Float32Array | Int16Array | null = null): number {
   const grid = unit !== 1;
   const shift = grid ? Math.round(next / unit) - Math.round(prev / unit) : next - prev;
   const footZ = grid ? Math.round(prev / unit) : prev, tol = grid ? 0.5 : DRAPE_FOOT_TOL_M;
@@ -133,11 +140,27 @@ export function drapeRange(positions: Float32Array | Int16Array, start: number, 
       // Drape only ever lowers a foot (a vertex already below its base stays there, moved with it, if that is lower).
       const foot = drapeFoot(positions[v * 3] * unit + offset[0], positions[v * 3 + 1] * unit + offset[1], next, height);
       const f = grid ? Math.round(foot / unit) : foot;
-      if (foot < next && f < moved) { positions[k] = f; draped++; continue; }
+      if (foot < next && f < moved) {
+        if (uvs) footV(positions, uvs, v, start + count, f - moved);
+        positions[k] = f; draped++; continue;
+      }
     }
     positions[k] = moved;
   }
   return draped;
+}
+
+/** Move foot `v`'s uv v by `dz` (model units, below its rigid move) times the v per unit of the vertex over it. */
+function footV(positions: Float32Array | Int16Array, uvs: Float32Array | Int16Array, v: number, end: number, dz: number): void {
+  const x = positions[v * 3], y = positions[v * 3 + 1], z = positions[v * 3 + 2];
+  for (let j = v + 1; j <= v + 3 && j < end; j++) {
+    if (positions[j * 3] !== x || positions[j * 3 + 1] !== y) continue;
+    const rise = positions[j * 3 + 2] - z;
+    if (!(rise > 0)) continue;
+    const dv = (uvs[j * 2 + 1] - uvs[v * 2 + 1]) / rise * dz;
+    uvs[v * 2 + 1] = uvs instanceof Int16Array ? Math.max(-32768, Math.min(32767, Math.round(uvs[v * 2 + 1] + dv))) : uvs[v * 2 + 1] + dv;
+    return;
+  }
 }
 
 /** A point model (tree, lamp, the bike): the relief under it. */

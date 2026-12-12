@@ -21,7 +21,7 @@ import { buurtKitEnabled } from './buurtGenerator/kitFlag.js';
 import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
-import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, brickToneHex, brickToneStrength, c19WindowsOn } from './look/c19Windows.js';
+import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, C19_KEYSTONE_OF_ARCH, brickToneHex, brickToneStrength, c19WindowsOn, statedPick, type StatedWindows } from './look/c19Windows.js';
 import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
 /**
@@ -323,7 +323,10 @@ export function c19GenericStyle(id: string, traits: ProfileTraits | null): numbe
       + (traits.tall === null ? 0 : t.tall === traits.tall ? 8 : 0) + (traits.arch === null ? 0 : t.arch === traits.arch ? 6 : 0);
   };
   const best = Math.max(...C19_DEFAULT_POOL.map(score)), ties = C19_DEFAULT_POOL.filter(i => score(i) === best);
-  return ties[(h >>> 4) % ties.length];
+  const pick = ties[(h >>> 4) % ties.length];
+  // Pass 4: a buurt's pale-and-arched opinion chooses the arch; the keystone is drawn at its own read share of arched
+  // windows (C19_KEYSTONE_OF_ARCH), else the plain brick arch, so a pale buurt is not keystoned on every run.
+  return pick === 7 && unitDraw(id, 'keystone') >= C19_KEYSTONE_OF_ARCH ? 5 : pick;
 }
 
 /** The presets that best match a profiled building's drawn traits (white accents, dark frames, arched heads, tall sashes). */
@@ -385,13 +388,13 @@ export function postwarStyleIndex(s: PostwarStyle): number {
   return s === 'tall' && BAY_STYLES.modern.length <= 9 ? 1 : index;
 }
 
-export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null, run?: { seed: string; hex?: string | null } | null, described = false) {
+export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null, run?: { seed: string; hex?: string | null } | null, described = false, statedWindows?: StatedWindows | null) {
   const buurt = !recipe && look === 'photo' && profile ? profile : null;
   const archetype: Archetype = recipe?.facadeAssembly === 'stacked-iron-balcony' ? 'c19' : recipe ? (recipe.family === 'masonry' ? (recipe.period === 'c19' || recipe.period === 'school' ? recipe.period : 'canal') : 'modern')
     : year === null && buurt?.dominantEra && heightM < 28 ? buurt.dominantEra : archetypeFor(id, year, heightM);
   // The contemporary family (`?newbuildFamily=1`): measured new-build walls and window shapes, every textured look.
-  const contemporary: ContemporaryLook | null = modern && !recipe && archetype === 'modern' ? contemporaryLookFor({ id, year, heightM, use: modernUseFor({ id, year, heightM, ...modern }), at: modern.at }) : null;
-  const vocab: ModernVocabulary | null = !contemporary && modern && !recipe && look === 'photo' && archetype === 'modern' ? modernVocabulary({ id, year, heightM, ...modern }, buurt?.eras.modern, modernPandWall(id)) : null;
+  const contemporary: ContemporaryLook | null = modern && !recipe && archetype === 'modern' ? contemporaryLookFor({ id, year, heightM, use: modernUseFor({ id, year, heightM, ...modern }), at: modern.at, run: run?.seed ?? null }) : null;
+  const vocab: ModernVocabulary | null = !contemporary && modern && !recipe && look === 'photo' && archetype === 'modern' ? modernVocabulary({ id, year, heightM, ...modern }, buurt?.eras.modern, modernPandWall(id), run?.seed ?? null, undefined, buurt?.code ?? null) : null;
   // The post-1965 housing kit (`?postwarKit=1`, postwarKit/kit.ts): a dated 1965+ housing block this lane read takes its
   // read (wall, preset, features); one with a brick-only panorama measurement takes that wall colour only, in today's preset
   // (its brick or smooth twin when the material changes). No evidence, or off: null, nothing changes.
@@ -430,15 +433,35 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const measuredStyle = spec?.windowH !== undefined && !recipe && !vocab && !contemporary ? rowFrontStyle(archetype, spec.windowH, !!spec.dark, spec.bays) : null;
   // Lane C (`?c19Windows=1`): a generic c19 pand draws among the corrected presets (c19GenericStyle). Off: as before.
   const c19Generic = C19_FIX && archetype === 'c19' && look === 'photo' && !recipe && !spec && !described;
-  const ownPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19GenericStyle(id, traits) : ownStyle();
+  // Pass 3: one window design per run. A pand stamped with a wall run (its party-wall row or Ordekaart segment) draws its
+  // traits and its preset on the run's seed, so every house of the run shows one head, sash and size. No run: the pand.
+  const c19Pick = () => run?.seed ? c19GenericStyle(run.seed, era ? profileTraits(run.seed, era) : null) : c19GenericStyle(id, traits);
+  const ownPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : c19Generic ? c19Pick() : ownStyle();
   // Lane C pass 2 (`?modernWindows=1`): a generic pre-1995 pand on a dark-frame modern preset takes its light twin unless
-  // its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). Off, or any described pand: as drawn.
+  // its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). Off, or any described pand: as drawn. The block
+  // is the footprint's (modernBlockSeed), never a wall run's: post-1945 pands draw the same with ?wallRuns on and off.
   const picked = MODERN_FIX && archetype === 'modern' && look === 'photo' && !recipe && !spec && !described && pandId !== null && measuredStyle === null && !painted
-    ? modernFrameStyle(ownPick, year, run?.seed ?? modernBlockSeed(id, year, heightM, at ?? modern?.at), id) : ownPick;
+    ? modernFrameStyle(ownPick, year, modernBlockSeed(id, year, heightM, at ?? modern?.at), id) : ownPick;
   // House rows (lane R): a stated glazing (the row record's window kind, houseLine/rowSeries.ts) picks the nearest preset
   // that paints it (Weteringschans: the 1880s T-window, large panes under a transom light, not six-over-six).
   const sashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, picked, spec.sash, spec.bays) : picked;
-  const style = spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, sashed, spec.bays) : sashed;
+  const headed = spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, sashed, spec.bays) : sashed;
+  // Lane C pass 4c (`?c19Windows`): the repainted c19 cells are shared, so a described front keeps the preset that still says
+  // what it states (look/c19Windows.ts statedPick: head first, then the lights). Off, or nothing stated: as picked.
+  const style = C19_FIX && archetype === 'c19' && look === 'photo' && statedWindows && !recipe && !vocab && !contemporary && !painted && measuredStyle === null
+    ? statedPick(headed, statedWindows).style : headed;
+  // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
+  // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
+  // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
+  const zStyle = (C19_FIX || MODERN_FIX) ? (() => {
+    const zPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : ownStyle();
+    const zSashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, zPick, spec.sash, spec.bays) : zPick;
+    return spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, zSashed, spec.bays) : zSashed;
+  })() : style;
+  const zerosVariant = zStyle !== style || bayPreset(archetype, style) !== BAY_STYLES[archetype][style] ? (() => {
+    const z = { archetype, ...BAY_STYLES[archetype][zStyle] } as BayVariant, now = { archetype, ...bayPreset(archetype, style) } as BayVariant;
+    return JSON.stringify(z) === JSON.stringify(now) ? null : z;
+  })() : null;
   // Without the extract: a third of buildings (or the buurt's measured share), picking among the original four shopfronts.
   const shop = (recipe?.facadeAssembly || recipe?.entranceAssembly || recipe?.openingGroup) && !shopfront ? false : shopfront ? shopfront !== 'quiet'
     : (buurt?.shopfrontShare ?? buurt?.shopShare) !== undefined ? unitDraw(id, 'shop') < (buurt!.shopfrontShare ?? buurt!.shopShare!) : (h >>> 13) % 3 === 0;
@@ -473,9 +496,20 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
       : { upper: bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
+    // Lane E (`?wallSurface=1`): the finish rule moved a post-war style to its twin. A bare wall (a shed, no facade) paints
+    // its own mapped colour, not the vocabulary's, so the mesher keeps today's plain cell for it (plainKept).
+    ...(!painted && (contemporary?.finishFrom ?? vocab?.finishFrom) !== undefined && style === (contemporary ?? vocab)!.styleIndex ? (() => {
+      // Today's cells (the style before the move): a pand whose own stated colour is not a brick colour keeps them in the
+      // mesher (threeBuildingFeatures.ts layersKept), as an own measured wall keeps today's draw.
+      const was = (contemporary?.finishFrom ?? vocab?.finishFrom)!;
+      return { plainKept: bayLayer(archetype, was, 'plain'), layersKept: { upper: bayLayer(archetype, was, 'upper'), ground: bayLayer(archetype, was, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, was, 'groundDoor') } };
+    })() : {}),
     ...(painted ? { painted: true as const, quietGround: painted.ground } : {}),
     // `?wallRuns=1`: the run governed this wall (a pre-1945 family draw given a run). Post-war vocabularies, recipes and
     // kits never take a run's wall, so they keep their own tone too (byte-identical to the flag off).
     ...(family && run ? { wallRun: true as const } : {}),
+    // Lane C pass 3b: the pick is the corrected c19 set's own draw (c19GenericStyle), so its head dresses the extras.
+    ...(c19Generic && measuredStyle === null && !painted ? { c19Generic: true as const } : {}),
+    ...(zerosVariant ? { zerosVariant } : {}),
   };
 }

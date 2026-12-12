@@ -135,7 +135,7 @@ varying float vFacDist;
 if (HL_GHOST(vHighlight)) discard;
 if (cityFade < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= cityFade) discard;`)
       .replace('#include <map_fragment>', `
-vec3 fp = vec3(vFacUv, vLayer);
+vec3 fp = vec3(cellFootUv(vFacUv, vLayer), vLayer);
 vec3 fc; vec2 fm;
 cellTierSample(fp, vFacDist, fc, fm);
 #ifdef CITY_WINDOW_SDF
