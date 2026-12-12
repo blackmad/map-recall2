@@ -116,8 +116,9 @@ type PixelCtx = {
  */
 export function paintSurface(ctx: PixelCtx, kind: WallSurfaceKind, part: CellPart, w: number, h: number, strength = 1): void {
   const f = surfaceField(kind, part, w, h, strength);
-  if (ctx.createImageData && ctx.putImageData) {
-    const img = ctx.createImageData(w, h), d = img.data;
+  const img = ctx.createImageData && ctx.putImageData ? ctx.createImageData(w, h) : undefined;
+  if (img?.data && ctx.putImageData) {
+    const d = img.data;
     for (let i = 0; i < f.length; i++) { const v = Math.round(255 * (1 - f[i])); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; }
     ctx.putImageData(img as never, 0, 0);
     return;
