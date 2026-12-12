@@ -1,5 +1,7 @@
 // Analytic windows and the tier probe (lane R2-A #228): flags, defines, program keys, and that the flag-off programs
 // are exactly what they were (no define, no key suffix, no uniform the shader reads).
+// Pins the draw without glass with a view (on by default since 2026-12-12): first, before the modules read the flag.
+import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';

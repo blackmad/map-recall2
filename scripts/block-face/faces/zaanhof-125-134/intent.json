@@ -121,6 +121,23 @@
    },
    "rhythm": {
     "citation": "auto-place: zaanhof-1919-white-gable scored 1 on eaves 1, storeys 1, stucco 1; strip 2021-03-19 span 952-1194"
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Zaanhof",
+      "finish": "brick",
+      "lights": 2,
+      "openings": "w w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "2025_10_02_08_47_34_00488",
+       "capturedAt": "2025-10-02",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Gable side on Zaanhof (the mirror of 094000 across the hof gate): brick ground storey with two windows, ochre frames, no door."
+      }
+     }
+    ]
    }
   }
  ],

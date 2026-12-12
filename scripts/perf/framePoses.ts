@@ -181,10 +181,43 @@ export const DEPTH_POSE_DEFS = [
   // Rider note 31ab9a46 (2026-12-11, "grates offset from windows", by the Swapfiets shop): the rider's own pose, from the
   // note's player position and angle. Fixed in code by the run grid for extras; this pose is for the frame that closes it.
  { name: 'grates-swapfiets-31ab9a46', at: [4.870439, 52.370257] as LngLat, headingDeg: 89 },
-  // Block-face returns with the front's own window (lane blank-walls pass 4, job C): Vespuccistraat at Evertsenstraat,
-  // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
-  // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
- { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
+  // Block-face returns with the front's own window (lane blank-walls pass 4, job C; re-pinned by lane return-ground round
+  // 2): the pass-4 rider stood about 5 m inside pand 0363100012070651. Now on Hudsonhof, at panorama
+  // TMX7316010203-002638_pano_0007_000010's spot, 8 m out from the middle of evertsen-91-135's 26 m Hudsonhof return
+  // (0363100012085815), facing it square-on (east-north-east); the frame-counts run at this pose shows the return-grid
+  // material instances' draws and the program count. The 070651 Vespuccistraat return is return-ground-evertsen-070651.
+ { name: 'return-grid-evertsen-91-135', at: [4.852169, 52.369991] as LngLat, headingDeg: 81 },
+  // Return ground storeys (lane return-ground, 2026-12-12): residential returns that take their front's ground floor,
+  // each rider about 9 m out and 2.4 m along from the return's middle, facing it: marnix-c 0363100012169033 (Nieuwe
+  // Tuinstraat, window + door), lennepkade-1-17 0363100012236701 (De Genestetstraat, the cream rendered ground storey),
+  // zaanhof-1-20 0363100012094000 (Zaanhof, window + door).
+  // The 12.9 m Vespuccistraat return of 0363100012070651 (the pass-4 return-grid-evertsen-91-135 pose stood inside that
+  // pand): from Vespuccistraat, 9 m out, facing it (west).
+ { name: 'return-ground-evertsen-070651', at: [4.853818, 52.370404] as LngLat, headingDeg: 278 },
+ { name: 'return-ground-marnix-169033', at: [4.877551, 52.376421] as LngLat, headingDeg: 36 },
+ { name: 'return-ground-lennepkade-236701', at: [4.876121, 52.366067] as LngLat, headingDeg: 82 },
+ { name: 'return-ground-zaanhof-094000', at: [4.872147, 52.392067] as LngLat, headingDeg: 173 },
+  // Lane party-seams (2026-12-12): David's notes at the riders' own poses (context.player through the note's map centre,
+  // heading player.angle + 90). 65294b6d, the "striped gap" between Damstraat's croissant shop (0363100012167922) and its
+  // north-west neighbour (167910); 12d40e24, the see-through slit between AH (0363100012164997) and Mendoza (169178): both a
+  // 6.8 cm BAG edge at the seam that hid itself as a party wall (partySeams.ts). b9fa4591, the windowless red block
+  // seen up Rokin (Industrieele Groote Club, 0363100012165129, a landmark); 7c214fe8, the tan wall on the Dam (Nieuwe Kerk).
+ { name: 'seam-damstraat-65294b6d', at: [4.894761, 52.372222] as LngLat, headingDeg: 215 },
+ { name: 'seam-ah-mendoza-12d40e24', at: [4.883912, 52.373966] as LngLat, headingDeg: 189 },
+ { name: 'dam-blank-red-b9fa4591', at: [4.892908, 52.372013] as LngLat, headingDeg: 29 },
+ { name: 'dam-nieuwe-kerk-wall-7c214fe8', at: [4.892131, 52.373418] as LngLat, headingDeg: 328 },
+  // Lane windows-accents (2026-12-12): David's notes of the morning at the riders' own poses (context.player through the
+  // note's map centre). 1038017a: H'ART (Amstelhof, 0363100012165553, bespoke GLB) on the right, glazing bars off their
+  // panes; 742e70e9: Rokin west side across the road, a generic front with skewed bars and black wall anchors;
+  // d0092e2e: the Rokin corner block (0363100012175309, described) with cream bands and a sandstone corner block.
+ { name: 'note-1038017a-hart-bars', at: [4.902092, 52.365619] as LngLat, headingDeg: 343 },
+ { name: 'note-742e70e9-rokin-bars', at: [4.892645, 52.370173] as LngLat, headingDeg: 280 },
+ { name: 'note-d0092e2e-rokin-accents', at: [4.89252, 52.370257] as LngLat, headingDeg: 329 },
+  // Rows rule (no dice on described houses): canal-belt rows of HouseSpec houses that lost dice hoist beams, white lintels
+  // and stoops, the rider at the city panorama's camera looking along the row (house:frames --prep-only picked the capture).
+  { name: 'dice-keizersgracht-172282', at: [4.884798, 52.367306] as LngLat, headingDeg: 5 },
+  { name: 'dice-singel-177238', at: [4.888101, 52.371657] as LngLat, headingDeg: 345 },
+  { name: 'dice-keizersgracht-175658', at: [4.891565, 52.363781] as LngLat, headingDeg: 235 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

@@ -1,6 +1,8 @@
 // Far windows (lane far-windows-20261114, user note 8f03bc60): the analytic windows outlast the depth fade's detail
 // blend and leave only with the screen-footprint tier. Flags, defines, program keys, the GLSL, and the weight at the
 // user's pose (z17.86, pitch 75, 1326 x 761 CSS at DPR 2, chase over the Westerdok towards the IJ).
+// Pins the draw without glass with a view (on by default since 2026-12-12): first, before the modules read the flag.
+import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';

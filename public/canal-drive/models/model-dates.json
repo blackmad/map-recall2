@@ -292,13 +292,13 @@
       "dateSource": "asset-update"
     },
     "amsterdam-museum": {
-      "updatedAt": "2026-12-02T04:01:25.977Z",
-      "version": "7fc58e2e3332dc72",
+      "updatedAt": "2026-12-12T08:59:02.979Z",
+      "version": "324ceb731928b545",
       "dateSource": "asset-update"
     },
     "amsterdam-museum.lod1": {
-      "updatedAt": "2026-12-02T04:01:25.978Z",
-      "version": "a2e5b988a5c3def2",
+      "updatedAt": "2026-12-12T02:54:11.162Z",
+      "version": "b2d5821b298e5801",
       "dateSource": "asset-update"
     },
     "amsterdam-museum.lod2": {
@@ -4297,13 +4297,13 @@
       "dateSource": "asset-update"
     },
     "hart-museum": {
-      "updatedAt": "2026-10-20T10:12:23.749Z",
-      "version": "e5b49b2b94517146",
+      "updatedAt": "2026-12-12T08:59:02.700Z",
+      "version": "211c6205946e9a53",
       "dateSource": "asset-update"
     },
     "hart-museum.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.370Z",
-      "version": "1b5ad7dcdf596ec5",
+      "updatedAt": "2026-12-12T02:54:11.217Z",
+      "version": "6107c2c2a61895da",
       "dateSource": "asset-update"
     },
     "hart-museum.lod2": {

@@ -3,8 +3,8 @@
  * frames. First person (engine/fpsCamera.ts lens: eye 1.8 m, 65 deg, 5 deg look-down), 1440 x 900 at DPR 2, own engine,
  * world settled, at the street-depth poses (scripts/perf/framePoses.ts DEPTH_POSE_DEFS, here as literals until the poses
  * lane's street-depth spec lands) and five frames 8 m apart along Brederodestraat from brederode-25-wsw. Three page loads:
- *   off    the shipped glass (no flag)
- *   on     `?glassView=1`
+ *   off    `?glassView=0`, the glass before the view (on by default since 2026-12-12)
+ *   on     `?glassView=1` (the default)
  *   debug  `?glassDebug=1`: each glass path painted a flat colour (look/glassReflect.ts GLASS_DEBUG_CLASSES)
  * Writes <GV_OUT>/<pose>/<config>.png and result.json (per pose: pixel share per glass path, glass luma mean and
  * standard deviation off and on over the debug mask, renderer.info.programs.length per config, shader errors).
@@ -32,7 +32,7 @@ const along = (p: Pose, m: number): [number, number] => {
   return [p.at[0] + Math.sin(b) * m / (111_320 * Math.cos(p.at[1] * Math.PI / 180)), p.at[1] + Math.cos(b) * m / 111_320];
 };
 const WALK: Pose[] = [0, 3, 6, 12, 24].map(m => ({ name: `walk-${String(m).padStart(2, '0')}m`, at: along(DEPTH[0], m), headingDeg: DEPTH[0].headingDeg }));
-const CONFIGS = { off: '', on: '&glassView=1', debug: '&glassDebug=1' } as const;
+const CONFIGS = { off: '&glassView=0', on: '&glassView=1', debug: '&glassDebug=1' } as const;
 type Config = keyof typeof CONFIGS;
 
 async function setPlayer(page: Page, p: Pose): Promise<void> {

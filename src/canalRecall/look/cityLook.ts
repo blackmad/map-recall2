@@ -59,7 +59,7 @@ import { accentGlsl, packMask } from './maskPacking.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
-import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_GLSL, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
+import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
 
@@ -426,6 +426,12 @@ export type CityVariant = {
    */
   glassView?: boolean;
   /**
+   * Coherent glass (look/glassReflect.ts GLASS_VIEW_COHERENT, the default under glassView): windows take their state and
+   * covering from their front's house hash. Absent, the page flag decides (glassCoherentEnabled); `false` (or
+   * `?glassCoherent=0`) is the per-window view, key suffix `|gcoh0`. Only read where the glass view's text runs.
+   */
+  glassCoherent?: boolean;
+  /**
    * A window-grid wall's own window box and frame (windowGridGlsl.ts windowGridLook, from the material's extras: a
    * block-face return that matches its front). Per-material uniforms only: in the variant key (its own material
    * instance), never in the program key. Absent, the grid uniforms hold today's constants.
@@ -445,7 +451,9 @@ export const glassViewOn = (v: CityVariant): boolean => (v.glassView ?? glassVie
 export const glassDebugOn = (v: CityVariant): boolean => glassDebugEnabled() && v.lit && !recordsOn(v) && (reflectOn(v) || glassViewApplies(v));
 /** The view's text runs in the debug paint too (the paint needs its glass share). */
 const glassViewText = (v: CityVariant): boolean => glassViewOn(v) || (glassDebugOn(v) && !reflectOn(v));
-const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
+/** Coherent glass where the view's text runs (the default); off, the per-window view's text with a `|gcoh0` key. */
+export const glassCoherentOn = (v: CityVariant): boolean => glassViewText(v) && (v.glassCoherent ?? glassCoherentEnabled());
+const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
 
 /** Shader defines for a variant (also what the program cache key is built from). */
 export function variantDefines(v: CityVariant): Record<string, string> {
@@ -524,13 +532,13 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  * one interior, hash 0.5, the pane's centre (look/glassReflect.ts PANE_NONE). The derivatives are taken before the
  * glass branch, in uniform control flow (inside a non-uniform branch they are undefined by spec).
  */
-const GLASS_VIEW_EMISSIVE = /* glsl */ `
+const glassViewEmissive = (coherent: boolean): string => /* glsl */ `
 #ifndef CITY_SLOT
 vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
 if (cityGlassK > 0.0) {
-  float cityGlassId = 0.5, cityGround = 0.0;
+  float cityGlassId = 0.5, cityGround = 0.0;${coherent ? ' float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;' : ''}
   vec4 cityQa = vec4(0.0);
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
@@ -538,13 +546,18 @@ if (cityGlassK > 0.0) {
     vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;
     vec3 cityW0 = (vec4(cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
     cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
-    cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;
-    float cityMu = length(cityPU);
+    cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;${coherent ? `
+    // The front's house: the world point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid.
+    vec3 cityO = (vec4(cityGP - cityPU * vFacUv.x - cityPV * vFacUv.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)}), 7.0));` : ''}
+    float cityMu = length(cityPU);${coherent ? `
+    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
     cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, cityMu * length(vec2(cityUX.x, cityUY.x)));
   }
 #endif
-  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
+  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, ${coherent ? 'cityGlassHouse, cityGlassPaneM, ' : ''}cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
 }`;
+const GLASS_VIEW_EMISSIVE = glassViewEmissive(false), GLASS_VIEW_COHERENT_EMISSIVE = glassViewEmissive(true);
 const dbg = (i: number) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map(c => (c / 255).toFixed(1)).join(', ')}, 1.0)`;
 /**
  * Step 1's paint (CITY_GLASS_DEBUG, `?glassDebug=1`, temporary): each glass path a flat colour (GLASS_DEBUG_CLASSES).
@@ -739,14 +752,15 @@ const FRAGMENT_DECLS = fragmentDecls(WINDOW_SDF_GLSL);
  * Glass with a view (CITY_GLASS_VIEW): the glass share of the pixel (cityGlassK: the analytic windows' coverage on a
  * chunk, 1 on a stock glass slot) and its window's hash, ahead of the window code that writes them.
  */
-const GLASS_VIEW_FRAGMENT_DECLS = /* glsl */ `
+const glassViewFragmentDecls = (view: string) => /* glsl */ `
 uniform highp float slotBase;
 float cityGlassK = 0.0;
 vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
-${GLASS_VIEW_GLSL}
+${view}
 ${fragmentDecls(windowSdfGlsl(true))}`;
+const GLASS_VIEW_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_GLSL), GLASS_VIEW_COHERENT_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_COHERENT_GLSL);
 
 const FRAGMENT_FADE = /* glsl */ `
 if (HL_GHOST(vHighlight)) discard;
@@ -994,8 +1008,8 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
     const vDecls = records ? RECORD_VERTEX_DECLS : VERTEX_DECLS, vBody = records ? RECORD_VERTEX_BODY : VERTEX_BODY;
     const fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
     material.onBeforeCompile = (shader: any) => {
-      const v = now(), reflect = reflectOn(v), view = glassViewText(v), debug = glassDebugOn(v);
-      const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? GLASS_VIEW_FRAGMENT_DECLS : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
+      const v = now(), reflect = reflectOn(v), view = glassViewText(v), debug = glassDebugOn(v), coherent = glassCoherentOn(v);
+      const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? (coherent ? GLASS_VIEW_COHERENT_FRAGMENT_DECLS : GLASS_VIEW_FRAGMENT_DECLS) : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
       for (const key of Object.keys(uniforms) as (keyof CityLookUniforms)[]) shader.uniforms[key] = uniforms[key];
       Object.assign(shader.uniforms, own);
       shader.vertexShader = shader.vertexShader
@@ -1027,7 +1041,7 @@ ${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} 
 // Storefronts 2.0 parallax room emissive lamps + bay glazing constant sky tint.
 else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
 else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r)${view ? ' * (1.0 - cityGlassK)' : ''};
-#endif${view ? GLASS_VIEW_EMISSIVE : ''}`);
+#endif${view ? (coherent ? GLASS_VIEW_COHERENT_EMISSIVE : GLASS_VIEW_EMISSIVE) : ''}`);
       if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);
     };
     const programKey = cityProgramKey(variant);

@@ -14,6 +14,7 @@ import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
 import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
+import { stoneAccentsOn, stoneCellHex } from './look/stoneAccents.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -80,6 +81,8 @@ export interface BayVariant {
 export const isSmoothCell = (v: Pick<BayVariant, 'archetype' | 'wallMaterial'>): boolean => v.wallMaterial === 'smooth' || (v.archetype === 'modern' && v.wallMaterial !== 'brick');
 /** Lane E (`?wallSurface=1`, look/wallSurface.ts): a smooth cell paints a plaster or render surface. Read once, as the cells are. */
 const WALL_SURFACE = wallSurfaceOn(), WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
+/** `?stoneAccents=1` (look/stoneAccents.ts CELL_STONE): the cells' warm stone and stucco inks in the measured neutral family. Read once. */
+const STONE_CELLS = stoneAccentsOn();
 export const variantKey = (v: BayVariant, look: Look) => variantKeyBase(v, look) + (WALL_SURFACE && isSmoothCell(v) ? `|ws${WALL_SURFACE_K}` : '');
 const variantKeyBase = (v: BayVariant, look: Look) =>
   `${look}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ''}${v.door ? `|${v.door}` : ''}${v.frameCm !== undefined ? `|f${v.frameCm}` : ''}${v.head ? `|h:${v.head}${v.keystone ? '+k' : ''}` : ''}${v.frameHex ? `|fx${v.frameHex}` : ''}${v.sill ? `|s:${v.sill}` : ''}${v.pair ? `|p:${v.pair}` : ''}${v.groundWide ? '|gw' : ''}`;
@@ -120,7 +123,7 @@ class Painter {
   /** Fill with a role-aware colour: `wall`/`accent` become mask channels; `ink` is untinted. */
   fill(role: 'wall' | 'accent' | 'ink', colour: string | CanvasGradient): void {
     this.ctx.fillStyle = this.pass === 'mask' ? (role === 'wall' ? '#ff0000' : role === 'accent' ? '#00ff00' : '#000000')
-      : role === 'accent' ? '#ffffff' : colour;
+      : role === 'accent' ? '#ffffff' : STONE_CELLS && role === 'ink' && typeof colour === 'string' ? stoneCellHex(colour) : colour;
   }
   stroke(colour: string, width: number): void {
     this.ctx.strokeStyle = this.pass === 'mask' ? '#000000' : colour; this.ctx.lineWidth = width;

@@ -6044,12 +6044,12 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -51.5706672668457,
+          -51.384544372558594,
           -5.364418242947977e-9,
-          -40.902713775634766
+          -40.71970748901367
         ],
         "max": [
-          51.537532806396484,
+          51.34449005126953,
           15.550000190734863,
           45.45000076293945
         ]
@@ -6065,25 +6065,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 103.10820007324219,
+        "widthMetres": 102.72903442382812,
         "heightMetres": 15.550000196099282,
-        "depthMetres": 86.35271453857422,
-        "depthCoverage": 1.0663538591979367
+        "depthMetres": 86.16970825195312,
+        "depthCoverage": 1.0640939480759914
       },
       "triangles": 34468,
-      "bytes": 432628,
+      "bytes": 427532,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e5b49b2b94517146",
+        "sourceHash": "211c6205946e9a53",
         "buildVersion": 3,
-        "bytes": 184284,
-        "triangles": 12582,
+        "bytes": 182164,
+        "triangles": 12586,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e5b49b2b94517146",
+        "sourceHash": "211c6205946e9a53",
         "buildVersion": 6,
-        "bytes": 13484,
+        "bytes": 12668,
         "triangles": 680
       }
     },
@@ -6154,20 +6154,20 @@
         "depthCoverage": 0.9999592311122855
       },
       "triangles": 29329,
-      "bytes": 434060,
+      "bytes": 432572,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7fc58e2e3332dc72",
+        "sourceHash": "324ceb731928b545",
         "buildVersion": 3,
-        "bytes": 113060,
+        "bytes": 112676,
         "triangles": 6811,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7fc58e2e3332dc72",
+        "sourceHash": "324ceb731928b545",
         "buildVersion": 6,
-        "bytes": 16120,
-        "triangles": 1050
+        "bytes": 16572,
+        "triangles": 1072
       }
     },
     "national-holocaust-museum": {

@@ -1096,29 +1096,29 @@
   }
  },
  "hart-museum": {
-  "sourceHash": "e5b49b2b94517146",
+  "sourceHash": "211c6205946e9a53",
   "buildVersion": 3,
-  "bytes": 184284,
-  "triangles": 12582,
+  "bytes": 182164,
+  "triangles": 12586,
   "far": true,
   "lod2": {
-   "sourceHash": "e5b49b2b94517146",
+   "sourceHash": "211c6205946e9a53",
    "buildVersion": 6,
-   "bytes": 13484,
+   "bytes": 12668,
    "triangles": 680
   }
  },
  "amsterdam-museum": {
-  "sourceHash": "7fc58e2e3332dc72",
+  "sourceHash": "324ceb731928b545",
   "buildVersion": 3,
-  "bytes": 113060,
+  "bytes": 112676,
   "triangles": 6811,
   "far": true,
   "lod2": {
-   "sourceHash": "7fc58e2e3332dc72",
+   "sourceHash": "324ceb731928b545",
    "buildVersion": 6,
-   "bytes": 16120,
-   "triangles": 1050
+   "bytes": 16572,
+   "triangles": 1072
   }
  },
  "national-holocaust-museum": {

@@ -11,6 +11,7 @@ import type { LookAtlasArrays } from './paintLookAtlas.js';
 import { flushStamp } from '../signFlush.js';
 import { paneFillOn } from '../shopCellRooms.js';
 import { signFlushOn } from '../shopFixFlags.js';
+import { stoneAccentsOn } from './stoneAccents.js';
 
 export const LOOK_ATLAS_DIR = 'look-atlas-v1';
 /** Bumped when the file layout changes (not when the pixels do: the manifest's sha256 and source hash track those). */
@@ -75,7 +76,7 @@ export async function loadLookAtlas(extractBase: string, look: Look, size: numbe
   const file = lookAtlasFile(look, size, slots), started = performance.now();
   const done = (atlas: LookAtlasArrays | null, reason: LookAtlasLoad['reason']): LookAtlasLoad => ({ atlas, reason, ms: performance.now() - started, file });
   // The shipped extract is painted without `?signFlush=1`: the flag paints its own (signFlush.ts).
-  if (!lookAtlasEnabled() || signFlushOn()) return done(null, 'disabled');
+  if (!lookAtlasEnabled() || signFlushOn() || stoneAccentsOn()) return done(null, 'disabled');
   try {
     const response = await fetcher(`${extractBase.replace(/\/$/, '')}/${LOOK_ATLAS_DIR}/${file}`);
     if (!response.ok) return done(null, 'missing');
@@ -106,9 +107,11 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     if (asked === 'paint' || asked === 'extract') return null;
     if (asked !== 'cache' && /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(url.hostname)) return null;
     // `?signFlush=1` paints the lettering pages differently: its own stored atlas (signFlush.ts).
-    // `?paneFill=0` (shopCellRooms.ts) paints the goods' glass as before: its own stored atlas.
+    // `?paneFill=0` (shopCellRooms.ts) paints the goods' glass as before, and `?stoneAccents=1` paints the cells' stone
+    // inks differently (bayTextures.ts STONE_CELLS): each keeps its own stored atlas.
     const stamp = flushStamp(url.searchParams.get('v'));
-    return stamp && !paneFillOn() ? `${stamp}~paneFill0` : stamp;
+    if (!stamp) return stamp;
+    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}`;
   } catch { return null; }
 }
 

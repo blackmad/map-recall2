@@ -707,6 +707,27 @@ for (const c of [0.64, 1.4]) {
     near(top(id), 14.5, 0.1, 'ridges');
     assert.equal(decorate({ type: 'Feature', properties: { id, height: 13.93 }, geometry: null }).properties.roofEavesHeightM, 10, 'eaves at 10 m');
   }
+  {
+    // H'ART's GLB windows (rider note 1038017a, pose note-1038017a-hart-bars): the glazing bars lie on the glass, the glass
+    // sits inside its stone surround, the surround is bedded in the brick (scripts/landmarks/historic-museum-builders.ts).
+    const { windowPanelParts, BAR_DEPTH_M } = await import('./landmarks/historic-museum-builders.ts');
+    for (const kind of ['boxed', 'flat'] as const) {
+      const parts = windowPanelParts(kind, 1.3, 2.05), glass = parts.find(p => p.mat === 'glass')!, frame = parts.find(p => p.mat === 'stone')!;
+      const front = (p: typeof glass) => p.out + p.d / 2, back = (p: typeof glass) => p.out - p.d / 2;
+      const bars = parts.filter(p => p.mat === 'white');
+      assert.equal(bars.length, 3, `${kind}: a mullion and two transoms`);
+      for (const b of bars) {
+        assert.ok(Math.abs(back(b) - front(glass)) < 1e-9, `${kind}: a bar rests on the glass (back ${back(b)} vs glass ${front(glass)})`);
+        assert.ok(b.d <= BAR_DEPTH_M + 1e-9 && b.d <= 0.05, `${kind}: bars ${b.d} m deep`);
+        assert.ok(b.y >= glass.y - 1e-9 && b.y + b.h <= glass.y + glass.h + 1e-9, `${kind}: a bar stays within the pane's height`);
+        assert.ok(b.w <= glass.w + 1e-9, `${kind}: a bar no wider than the pane`);
+      }
+      if (kind === 'boxed') {
+        assert.ok(front(glass) - front(frame) <= 0.025, 'the glass stands at most 2.5 cm proud of its surround (it stood 15 cm)');
+        assert.ok(back(frame) <= 0, 'the surround is bedded in the wall, not floating off it');
+      }
+    }
+  }
 }
 
 {
