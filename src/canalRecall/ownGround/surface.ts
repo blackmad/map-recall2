@@ -18,6 +18,7 @@
 
 import { ChangeLog } from './changeLog.js';
 import { applyLocalToRdInto, type GroundField, type LocalToRd } from './heightField.js';
+import { fillAt, type Fill } from './streetDips.js';
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import { cutRelief, insideCut, locateCut, type Cut } from './tunnels.js';
 
@@ -201,7 +202,9 @@ export class GroundSurface {
    * the wall-top level over the cut's strip, the land behind its walls and over its portals lifted to their tops).
    */
   ground = (x: number, y: number): number => {
-    const r = this.relief(x, y);
+    const r0 = this.relief(x, y);
+    // streetDips: the fills of short dips under streets (streetDips.ts), the higher of the relief and the fill.
+    const r = this.fillBuckets.size ? this.filled(x, y, r0) : r0;
     if (!this.cutBuckets.size) return r;
     const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return r;
@@ -240,6 +243,32 @@ export class GroundSurface {
         const k = bucketKey(bx, by);
         (this.cutBuckets.get(k) ?? this.cutBuckets.set(k, []).get(k)!).push(cut);
       }
+  }
+
+  /** streetDips.ts fills (GROUND_TRIALS `streetDips`), by BUCKET_M square; empty unless the trial is on. */
+  readonly fills: Fill[] = [];
+  private readonly fillBuckets = new Map<number, Fill[]>();
+  private readonly fillIds = new Set<string>();
+  /** Place a street dip's fill (once per id) and index it for `ground`; logged as a cut is (the bases re-read the ground). */
+  addFill(f: Fill): void {
+    if (this.fillIds.has(f.id)) return;
+    this.fillIds.add(f.id);
+    this.cutVersion++;
+    this.cutLog.note(f.bbox[0], f.bbox[1], f.bbox[2], f.bbox[3]);
+    this.fills.push(f);
+    const [x0, y0, x1, y1] = f.bbox;
+    for (let bx = Math.floor(x0 / BUCKET_M); bx <= Math.floor(x1 / BUCKET_M); bx++)
+      for (let by = Math.floor(y0 / BUCKET_M); by <= Math.floor(y1 / BUCKET_M); by++) {
+        const k = bucketKey(bx, by);
+        (this.fillBuckets.get(k) ?? this.fillBuckets.set(k, []).get(k)!).push(f);
+      }
+  }
+  private filled(x: number, y: number, r: number): number {
+    const list = this.fillBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
+    if (!list) return r;
+    let z = r;
+    for (const f of list) { const v = fillAt(f, x, y, r); if (v === v && v > z) z = v; }
+    return z;
   }
 
   /** Take a placed cut off the surface again (groundStore's deterministic cut plans: a lower-keyed plan's cut replaces it). */
