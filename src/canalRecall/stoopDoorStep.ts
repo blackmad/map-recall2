@@ -102,29 +102,31 @@ export function raisedDoor(c: ExtraContext, s: ExtraSink, landingZ: number): boo
  */
 export const RAISED_DOOR_DESIGN = {
   /** The painted door in px (bayTextures doorAt): leaf, fanlight band, panels, surround; the quiet door's light. */
-  w: 118, h: 226, fan: 66, fanCentre: 52, fanR: 38, spokeTop: 20, panels: [[86, 142], [152, 208]] as const, panelInset: 16,
+  w: 118, h: 226, fan: 66, fanCentre: 52, fanR: 38, panels: [[86, 142], [152, 208]] as const, panelInset: 16,
   surround: 14, surroundTop: 40, quietSurround: 5, quietLight: [9, 45] as const, quietPanel: [66, 16] as const,
   /** The fanlight shrinks to `fanKeep` of its painted height before it goes; the leaf under it keeps `leafKeep` of the
    *  painted leaf (or RAISED_DOOR.minLeafM). */
   fanKeep: 0.6, leafKeep: 0.9, panelShade: 0.7,
-  surroundHex: '#d9d4c7', quietSurroundHex: '#c9c7be', glass: '#1d2a33', bar: '#f1ede2', knob: '#ffd166',
+  surroundHex: '#d9d4c7', quietSurroundHex: '#c9c7be', glass: '#3b4a51', bar: '#e9e3d4', barM: 0.022, knob: '#ffd166',
   /** Triangles it can take (a fanlit door ~70), granted on top of the stoop's allowance. */
   tris: 96,
 } as const;
 
-/** The raised door's span over a landing (absolute z): the painted door's height, kept under the first floor; null when
- *  no `RAISED_DOOR.minLeafM` leaf fits. */
-export function raisedDoorSpan(c: ExtraContext, landingZ: number): { z0: number; z1: number } | null {
-  const d = doorSpan(c);
+/** The raised door's span over a landing (absolute z): the painted door's height, kept under the first floor, and no
+ *  wider than the painted door's proportions allow at that height (`hw`; round 4: Keizersgracht 640's 1.26 m painted
+ *  door over a 1.8 m leaf read garage-scale); null when no `RAISED_DOOR.minLeafM` leaf fits. */
+export function raisedDoorSpan(c: ExtraContext, landingZ: number): { z0: number; z1: number; hw: number } | null {
+  const d = doorSpan({ ...c, doorAt: undefined });
   if (!d) return null;
   const top = Math.min(landingZ + d.z1 - d.z0, c.base + c.layout.groundM - RAISED_DOOR.headroomM);
-  return top - landingZ < RAISED_DOOR.minLeafM ? null : { z0: landingZ, z1: top };
+  const H = top - landingZ, K = RAISED_DOOR_DESIGN;
+  return H < RAISED_DOOR.minLeafM ? null : { z0: landingZ, z1: top, hw: Math.min(d.hw, (H * K.w / K.h) / 2) };
 }
 
 export function raisedDoorDesigned(c: ExtraContext, s: ExtraSink, landingZ: number): boolean {
-  const d = doorSpan({ ...c, doorAt: undefined }), span = raisedDoorSpan({ ...c, doorAt: undefined }, landingZ);
+  const d = doorSpan({ ...c, doorAt: undefined }), span = raisedDoorSpan(c, landingZ);
   if (!d || !span) return false;
-  const K = RAISED_DOOR_DESIGN, doorH = d.z1 - d.z0, W = 2 * d.hw, l = d.x - d.hw, r = d.x + d.hw;
+  const K = RAISED_DOOR_DESIGN, doorH = d.z1 - d.z0, W = 2 * span.hw, l = d.x - span.hw, r = d.x + span.hw;
   const top = span.z1, H = top - landingZ;
   const fanlit = openingsOf(c).door.fanlight;
   // The fanlight at its painted size; it goes first when the leaf under it would be shorter than the painted leaf under
@@ -139,8 +141,10 @@ export function raisedDoorDesigned(c: ExtraContext, s: ExtraSink, landingZ: numb
   // The painted door's own surround and head as painted at the pavement, closed in the wall colour above the raised one.
   const sur = (fanlit ? K.surround : K.quietSurround) * sx, surTop = (fanlit ? K.surroundTop : K.quietSurround) * psz;
   s.begin();
-  const rTop = top + surTop;
-  if (d.z1 + surTop > rTop + 0.01) s.strip(c.f, l - sur, r + sur, 0.03, rTop, d.z1 + surTop + 0.02, c.wallHex);
+  // The raised surround at the raised door's own scale; the painted door and its surround closed in the wall colour from
+  // the landing up behind it (the raised door can be narrower and lower).
+  const rTop = top + (fanlit ? K.surroundTop : K.quietSurround) * sx, psur = (fanlit ? K.surround : K.quietSurround) * (2 * d.hw / K.w);
+  s.strip(c.f, d.x - d.hw - psur, d.x + d.hw + psur, 0.03, landingZ, Math.max(rTop, d.z1 + surTop) + 0.02, c.wallHex);
   s.strip(c.f, l - sur, r + sur, 0.07, landingZ, rTop, fanlit ? K.surroundHex : K.quietSurroundHex);
   s.strip(c.f, l, r, 0.08, landingZ, top, leaf);
   if (fan) {
@@ -152,7 +156,7 @@ export function raisedDoorDesigned(c: ExtraContext, s: ExtraSink, landingZ: numb
     }
     s.strip(c.f, cx - R, cx + R, 0.09, zb, cz, K.glass);
     for (let i = 1; i < 4; i++) {
-      const tx = cx - R + (2 * R * i) / 4, tz = top - K.spokeTop * fz, dx = tx - cx, dz = tz - zb, L = Math.hypot(dx, dz) || 1, w = 0.015;
+      const ang = Math.PI * i / 4, tx = cx + 0.9 * R * Math.cos(ang), tz = zb + 0.9 * (cz + Rz * Math.sin(ang) - zb), dx = tx - cx, dz = tz - zb, L = Math.hypot(dx, dz) || 1, w = K.barM / 2;
       s.wallQuad(c.f, [[cx - dz / L * w, zb + dx / L * w], [tx - dz / L * w, tz + dx / L * w], [tx + dz / L * w, tz - dx / L * w], [cx + dz / L * w, zb - dx / L * w]], 0.095, K.bar);
     }
   }

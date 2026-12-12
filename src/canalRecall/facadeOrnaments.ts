@@ -74,7 +74,7 @@ export function doorSpan(c: ExtraContext): Span | null {
 export function doorSpans(c: ExtraContext): Span[] {
   if (!c.layout.doorBays.length || !c.groundLevel) return [];
   const d = openingsOf(c).door, bw = c.layout.bayWidthM, g = c.layout.groundM, g0 = c.layout.gridStartM ?? 0;
-  return c.layout.doorBays.map(b => ({ x: g0 + (b + d.axis) * bw, hw: (d.width * bw) / 2, z0: c.doorAt?.z0 ?? c.base + d.bottom * g, z1: c.doorAt?.z1 ?? c.base + d.top * g }));
+  return c.layout.doorBays.map(b => ({ x: g0 + (b + d.axis) * bw, hw: c.doorAt?.hw ?? (d.width * bw) / 2, z0: c.doorAt?.z0 ?? c.base + d.bottom * g, z1: c.doorAt?.z1 ?? c.base + d.top * g }));
 }
 /** Piers: the wall between window columns (and near each end), where consoles and fins stand. */
 export function pierXs(c: ExtraContext): number[] {

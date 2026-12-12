@@ -15,7 +15,7 @@ import { doorSpan } from './facadeOrnaments.js';
 import { emitStoop, planStoop, STOOP, type StoopIntent, type StoopPlan } from './buildingRecipe/stoop.ts';
 import type { RailSink } from './buildingRecipe/ironRailing.ts';
 import { STOOP_HARDSTONE, stoopsOn } from './canalStoops.ts';
-import { RAISED_DOOR } from './stoopDoorStep.js';
+import { RAISED_DOOR, raisedDoorSpan } from './stoopDoorStep.js';
 
 export const GENERIC_STOOP = {
   /** Landing height when the spec gives no steps: five 0.18 m risers. */
@@ -41,6 +41,8 @@ export const GENERIC_STOOP = {
  *    landing the door plus `sideMarginM` each side (round 3: room for a railing on both sides of the door). planStoop
  *    already rails both sides: the flight's balustrade on the flight side, a level rail from the wall on the other;
  *    at door + 0.1 m that rail stood against the door's jamb and did not read.
+ *  - The landing is sized on the raised door: as tall as fits, no wider than the painted door's proportions at that
+ *    height (stoopDoorStep.ts raisedDoorSpan); a side flight's front rail stops at the door jamb (railToJamb).
  *  - A side flight's landing is as deep as the flight is wide (`sideDepthM`), not STOOP.sideLanding's 1.2 m, unless
  *    stated. A front landing keeps STOOP.frontLanding's 0.9 m.
  * Without the flag nothing here applies (byte-identical).
@@ -56,7 +58,9 @@ export function genericStoopPlan(c: ExtraContext): { plan: StoopPlan; x0: number
   const doorCap = c.layout.groundM - RAISED_DOOR.headroomM - RAISED_DOOR.minLeafM;
   if (meet && (d.z1 - d.z0 < RAISED_DOOR.minLeafM || Math.min(wanted, doorCap) < STOOP_MEETS_DOOR.minSillM)) return null;
   const capped = meet && doorCap < wanted, sill = capped ? doorCap : wanted;
-  const ctx = { doorLeftM: d.x - d.hw, doorWidthM: 2 * d.hw, sillM: sill, frontWidthM: c.f.len, zoneM: c.stoopReachM };
+  // The flag's landing is sized on the raised door, which keeps the painted door's proportions (stoopDoorStep.ts).
+  const hw = meet ? raisedDoorSpan(c, c.base + sill)?.hw ?? d.hw : d.hw;
+  const ctx = { doorLeftM: d.x - hw, doorWidthM: 2 * hw, sillM: sill, frontWidthM: c.f.len, zoneM: c.stoopReachM };
   // The generic sill is not the measured one: steps follow it (a stated `steps` already set it).
   // Nor is its souterrain: under a landing too low for the stated door, the opening becomes a window (or closes).
   const under = s.under === 'door' && sill < STOOP.underDoor.minSillM ? (sill >= STOOP.underWindow.minSillM ? 'window' : 'closed') : s.under === 'window' && sill < STOOP.underWindow.minSillM ? 'closed' : s.under;
@@ -71,8 +75,20 @@ export function genericStoopPlan(c: ExtraContext): { plan: StoopPlan; x0: number
   // Each fallback (the stated flight first) drops the stated landing and width, which were measured on the real door.
   const order = [want.flight ?? 'front', 'front', toward, toward === 'side-left' ? 'side-right' : 'side-left'] as const;
   const tries: StoopIntent[] = [{ ...want, landing: landingFor(want.flight, want.landing) }, ...[...new Set(order)].map(flight => ({ ...want, flight, widthM: undefined, landing: landingFor(flight, undefined) }))];
-  for (const t of tries) { const p = planStoop(t, ctx); if (p.plan) return { plan: p.plan, x0: 0 }; }
+  for (const t of tries) { const p = planStoop(t, ctx); if (p.plan) return { plan: meet ? railToJamb(p.plan, ctx.doorLeftM, ctx.doorLeftM + ctx.doorWidthM) : p.plan, x0: 0 }; }
   return null;
+}
+
+/** `?stoops=1` (round 4): a side flight's landing rail along its front stops at the door's jamb on the open side, so
+ *  no bar crosses the leaf in an oblique view (Keizersgracht 640); the flight's balustrade closes the other side. */
+function railToJamb(plan: StoopPlan, jambL: number, jambR: number): StoopPlan {
+  if (plan.flight !== 'side-left' && plan.flight !== 'side-right') return plan;
+  const rails = plan.rails.flatMap(r => {
+    if (r.kind !== 'level' || r.run.along !== 'x') return [r];
+    const a = plan.flight === 'side-right' ? r.run.a : Math.max(r.run.a, jambR), c = plan.flight === 'side-right' ? Math.min(r.run.c, jambL) : r.run.c;
+    return c - a > 0.15 ? [{ ...r, run: { ...r.run, a, c } }] : [];
+  });
+  return { ...plan, rails };
 }
 
 /** An ExtraSink as a stoop RailSink: facade frame (x along, y up, z out) to the wall frame (a along, o out, z up). */

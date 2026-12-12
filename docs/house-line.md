@@ -1939,6 +1939,15 @@ poses build identical meshes (sha1 in `pose-frames.ts` output).
   planStoop already rails both sides of a side flight's landing (the flight's balustrade on one side, a level rail to
   the wall on the other); at door + 0.1 m that rail stood on the door's jamb and did not read.
 
+**Round 4 (blind read of round 3: picked at 3 of 3; 409's stoop "a very good match").**
+- The raised fanlight is the painted one: slate glass (#3b4a51, the painted arch as lit) and three thin bars (0.022 m,
+  the painted 3 px) fanning from the transom to 0.9 of the way to the arch, not a white glyph.
+- The raised door keeps the painted door's proportions (118 x 226 px): no wider than 0.52 of its height
+  (`raisedDoorSpan.hw`; 640's 1.26 m painted door becomes a 0.94 m leaf over the 1.8 m it has). The landing and the
+  lifted doorcase are sized on it, and the painted door is closed in the wall colour behind it.
+- A side flight's landing rail along the front stops at the door jamb on the open side (stoopExtra.ts `railToJamb`),
+  so no bar crosses the leaf obliquely.
+
 **Reading at scale.**
 1. Measure first (run, round 2): `kit-stoep/ahn-stoops.ts`, AHN5 DSM/DTM 0.5 m in front of each door wall of the
    3,450 belt pands (3,033 with a door wall found). A run of >= 1 m of wall with a 0.45-2.2 m block within 1.5 m of
