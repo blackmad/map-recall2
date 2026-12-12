@@ -220,3 +220,28 @@ test('round 5: world overlay is unset with the flag off and stamps the read patc
     assert.equal(withStoopRead({ properties: { id: 'NL.IMBAG.Pand.9' } }, new Map()), undefined);
   } finally { resetStoops(); }
 });
+
+// Round 6: no rail floats, none crosses the leaf.
+import { postedRails, STOOP_RAIL_MIN_M } from './stoopExtra.ts';
+test('round 6: side flights keep the stair rail with a post at its top; front runs clear the leaf; every free end has a post', () => {
+  const ctx = { doorLeftM: 2, doorWidthM: 1, sillM: 0.9, frontWidthM: 8 };
+  for (const flight of ['side-left', 'side-right', 'front'] as const) for (const depth of [undefined, 1.0, 1.8]) {
+    const got = planStoop({ present: true, flight, ...(depth ? { landing: { width: 1.5, depth } } : {}) } as never, ctx as never).plan;
+    if (!got) continue;
+    const plan = postedRails(got, 2, 3), posts = plan.rails.filter(r => r.kind === 'post') as { at: [number, number, number] }[];
+    const near = (x: number, z: number) => posts.some(p => Math.hypot(p.at[0] - x, p.at[2] - z) < 0.06);
+    for (const r of plan.rails) {
+      if (r.kind === 'flight') assert.ok(near(r.foot1[0], r.foot1[2]), `${flight}: a post at the stair rail's top`);
+      if (r.kind !== 'level') continue;
+      const { along, a, c, at } = r.run;
+      assert.ok(c - a > STOOP_RAIL_MIN_M);
+      if (flight !== 'front') assert.equal(along, 'z', `${flight}: no level rail across the landing front`);
+      if (along === 'x') assert.ok(c <= 2 + 1e-9 || a >= 3 - 1e-9, `${flight}: the front run clears the leaf`);
+      for (const u of [a, c]) { const [x, z] = along === 'x' ? [u, at] : [at, u]; if (z > 0.05) assert.ok(near(x, z), `${flight}: a post at the level run's free end`); }
+    }
+    if (flight !== 'front') assert.ok(plan.rails.some(r => r.kind === 'flight'), 'the stair rail stays');
+  }
+  // A plain-railed plan with no rail stays as it was.
+  const none = planStoop({ present: true, flight: 'front', rail: 'none' } as never, ctx as never).plan!;
+  assert.equal(postedRails(none, 2, 3), none);
+});

@@ -97,7 +97,8 @@ export function stoopProblems(s: unknown, front: {basement: string; doorBay: num
 export type StoopPart = 'body' | 'iron' | 'under';
 export interface StoopBox {x0: number; x1: number; y0: number; y1: number; z0: number; z1: number; part: StoopPart; skip?: string[]}
 /** One raking guard (foot line low end first) or one level guard. */
-export type StoopRail = {kind: 'flight'; foot0: V3; foot1: V3; newel: boolean} | {kind: 'level'; run: LevelRun; y: number};
+/** `post` (`?stoops=1`, stoopExtra.ts postedRails): a square iron post from the landing to the handrail at a rail's free end. */
+export type StoopRail = {kind: 'flight'; foot0: V3; foot1: V3; newel: boolean} | {kind: 'level'; run: LevelRun; y: number} | {kind: 'post'; at: V3};
 export interface StoopPlan {
   flight: StoopFlight; steps: number; riseM: number; treadM: number; widthM: number;
   landing: {x0: number; x1: number; depth: number; top: number};
@@ -203,6 +204,11 @@ export function emitStoop(plan: StoopPlan, sinks: Record<StoopPart, RailSink>, o
   for (const b of plan.boxes) { sinks[b.part].box(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1, b.skip ?? ['back', 'bottom']); count[b.part]++; }
   if (plan.rail === 'none') return count;
   for (const r of plan.rails) {
+    if (r.kind === 'post') {
+      // An iron post only: a stone cheek is its own end.
+      if (plan.rail !== 'stone') { const n = STAIR_RAIL.newelM / 2; sinks.iron.box(r.at[0] - n, r.at[0] + n, r.at[1], r.at[1] + STAIR_RAIL.heightM + 0.02, r.at[2] - n, r.at[2] + n, ['bottom']); count.iron++; }
+      continue;
+    }
     if (plan.rail === 'stone') {
       const C = STOOP.cheek, s = sinks.body;
       if (r.kind === 'level') {

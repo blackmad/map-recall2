@@ -107,7 +107,7 @@ export const RAISED_DOOR_DESIGN = {
   /** The fanlight shrinks to `fanKeep` of its painted height before it goes; the leaf under it keeps `leafKeep` of the
    *  painted leaf (or RAISED_DOOR.minLeafM). */
   fanKeep: 0.6, leafKeep: 0.9, panelShade: 0.7,
-  surroundHex: '#d9d4c7', quietSurroundHex: '#c9c7be', glass: '#3b4a51', bar: '#e9e3d4', barM: 0.022, knob: '#ffd166',
+  surroundHex: '#d9d4c7', quietSurroundHex: '#c9c7be', glass: '#4a5a62', bar: '#1c2328', barM: 0.022, knob: '#ffd166',
   /** Triangles it can take (a fanlit door ~70), granted on top of the stoop's allowance. */
   tris: 96,
 } as const;

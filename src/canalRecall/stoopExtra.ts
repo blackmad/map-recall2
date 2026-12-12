@@ -42,7 +42,7 @@ export const GENERIC_STOOP = {
  *    already rails both sides: the flight's balustrade on the flight side, a level rail from the wall on the other;
  *    at door + 0.1 m that rail stood against the door's jamb and did not read.
  *  - The landing is sized on the raised door: as tall as fits, no wider than the painted door's proportions at that
- *    height (stoopDoorStep.ts raisedDoorSpan); a side flight's front rail stops at the door jamb (railToJamb).
+ *    height (stoopDoorStep.ts raisedDoorSpan); no rail floats and none crosses the leaf (postedRails).
  *  - A side flight's landing is as deep as the flight is wide (`sideDepthM`), not STOOP.sideLanding's 1.2 m, unless
  *    stated. A front landing keeps STOOP.frontLanding's 0.9 m.
  * Without the flag nothing here applies (byte-identical).
@@ -75,20 +75,48 @@ export function genericStoopPlan(c: ExtraContext): { plan: StoopPlan; x0: number
   // Each fallback (the stated flight first) drops the stated landing and width, which were measured on the real door.
   const order = [want.flight ?? 'front', 'front', toward, toward === 'side-left' ? 'side-right' : 'side-left'] as const;
   const tries: StoopIntent[] = [{ ...want, landing: landingFor(want.flight, want.landing) }, ...[...new Set(order)].map(flight => ({ ...want, flight, widthM: undefined, landing: landingFor(flight, undefined) }))];
-  for (const t of tries) { const p = planStoop(t, ctx); if (p.plan) return { plan: meet ? railToJamb(p.plan, ctx.doorLeftM, ctx.doorLeftM + ctx.doorWidthM) : p.plan, x0: 0 }; }
+  for (const t of tries) { const p = planStoop(t, ctx); if (p.plan) return { plan: meet ? postedRails(p.plan, ctx.doorLeftM, ctx.doorLeftM + ctx.doorWidthM) : p.plan, x0: 0 }; }
   return null;
 }
 
-/** `?stoops=1` (round 4): a side flight's landing rail along its front stops at the door's jamb on the open side, so
- *  no bar crosses the leaf in an oblique view (Keizersgracht 640); the flight's balustrade closes the other side. */
-function railToJamb(plan: StoopPlan, jambL: number, jambR: number): StoopPlan {
-  if (plan.flight !== 'side-left' && plan.flight !== 'side-right') return plan;
-  const rails = plan.rails.flatMap(r => {
-    if (r.kind !== 'level' || r.run.along !== 'x') return [r];
-    const a = plan.flight === 'side-right' ? r.run.a : Math.max(r.run.a, jambR), c = plan.flight === 'side-right' ? Math.min(r.run.c, jambL) : r.run.c;
-    return c - a > 0.15 ? [{ ...r, run: { ...r.run, a, c } }] : [];
-  });
-  return { ...plan, rails };
+/**
+ * `?stoops=1` (round 6): no rail floats. The in-game blind read found the landing's level rails drawn as bare bars (the
+ * streamed path draws a short level run as its handrail alone, no posts): one sticking out of the wall beside the door,
+ * one crossing in front of the leaf at handle height, and the stair rail's top ending in the door face (Keizersgracht
+ * 409). So:
+ *  - a side flight keeps its stair rail (newel at the foot) and, where the landing runs further out than the flight, a
+ *    level rail on from the stair rail's top to the landing's outer corner; nothing across the front or back to the wall;
+ *  - a front flight keeps its landing rails, a run along the front clipped clear of the leaf (jamb to jamb);
+ *  - every rail gets a post at each free end (the stair rail's top, both ends of a level run except one at the wall).
+ * A level run shorter than `STOOP_RAIL_MIN_M` is not drawn.
+ */
+export const STOOP_RAIL_MIN_M = 0.15;
+export function postedRails(plan: StoopPlan, jambL: number, jambR: number): StoopPlan {
+  if (plan.rail === 'none') return plan;
+  const side = plan.flight === 'side-left' || plan.flight === 'side-right', L = plan.landing, i = STOOP.railInsetM;
+  const rails: StoopPlan['rails'] = [];
+  for (const r of plan.rails) {
+    if (r.kind === 'flight') { rails.push(r); continue; }
+    if (r.kind !== 'level' || side) continue;
+    if (r.run.along === 'z') { rails.push(r); continue; }
+    // Along the front: the parts clear of the leaf.
+    for (const [a, c] of [[r.run.a, Math.min(r.run.c, jambL)], [Math.max(r.run.a, jambR), r.run.c]]) if (c - a > STOOP_RAIL_MIN_M) rails.push({ ...r, run: { ...r.run, a, c } });
+  }
+  if (side) for (const r of plan.rails) {
+    if (r.kind !== 'flight') continue;
+    const [x, , z] = r.foot1, out = L.depth - i;
+    if (out - z > STOOP_RAIL_MIN_M) rails.push({ kind: 'level', run: { along: 'z', a: z, c: out, at: x }, y: L.top });
+  }
+  const posts: V3[] = [];
+  const post = (p: V3) => { if (p[2] > 0.05 && !posts.some(q => Math.hypot(q[0] - p[0], q[2] - p[2]) < 0.06)) posts.push(p); };
+  for (const r of rails) {
+    if (r.kind === 'flight') post(r.foot1);
+    else if (r.kind === 'level') {
+      const { along, a, c, at } = r.run;
+      for (const u of [a, c]) post(along === 'x' ? [u, r.y, at] : [at, r.y, u]);
+    }
+  }
+  return { ...plan, rails: [...rails, ...posts.map(at => ({ kind: 'post' as const, at }))] };
 }
 
 /** An ExtraSink as a stoop RailSink: facade frame (x along, y up, z out) to the wall frame (a along, o out, z up). */
