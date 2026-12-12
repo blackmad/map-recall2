@@ -21,7 +21,7 @@
  */
 import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing, type SceneLight } from './light.ts';
-import { glassViewEnabled, glassViewInto, type PaneAt } from '../look/glassReflect.ts';
+import { GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassViewCoherentInto, glassViewEnabled, glassViewInto, type PaneAt } from '../look/glassReflect.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
 import { contactShadeAt, decodeContact } from '../look/contactShadeGlsl.ts';
 import { contactShadeK, contactShadeOn, wallOpeningsDoors } from '../wallShadeGrid.ts';
@@ -58,7 +58,7 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
   const c = new Float64Array(3), m = new Float64Array(2), irr = new Float64Array(3);
   const mean = atlas.mean, size = atlas.size;
   let lastTri = -1, texPerM = 0;
-  const view = !!look.eye && glassViewEnabled(), eye = look.eye ?? [0, 0, 0];
+  const view = !!look.eye && glassViewEnabled(), coherent = view && glassCoherentEnabled(), eye = look.eye ?? [0, 0, 0];
   const pu = [0, 0, 0], pv = [0, 0, 0], rn = [0, 0, 0], rv = [0, 0, 0], radd = [0, 0, 0];
   const at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0, px: 1e3, ground: 0 };
   // Contact shade (look/contactShadeGlsl.ts): the GLSL's twin; accent.a decoded at the provoking (last) vertex.
@@ -115,7 +115,10 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
         at.px = 0.6 * mu / Math.max(at.mpp, 1e-6); at.ground = cz < 3.6 ? 1 : 0;
         const ex = eye[0] - s.px, ey = eye[1] - s.py, ez = eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
         rn[0] = s.nx; rn[1] = s.ny; rn[2] = s.nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
-        glassViewInto(rn, rv, glassHash(Math.floor(cx / 0.7), Math.floor(cy / 0.7), Math.floor(cz / 0.7)), radd, at);
+        const id = glassHash(Math.floor(cx / 0.7), Math.floor(cy / 0.7), Math.floor(cz / 0.7));
+        // Coherent glass: the front's house, the world point of uv (0, 0) in plan on the GLSL's grid (cityLook.ts).
+        if (coherent) glassViewCoherentInto(rn, rv, id, glassHash(Math.floor((s.px - u * pu[0] - v * pv[0]) / GLASS_HOUSE_GRID_M), Math.floor((s.py - u * pu[1] - v * pv[1]) / GLASS_HOUSE_GRID_M), 7), radd, at);
+        else glassViewInto(rn, rv, id, radd, at);
         for (let k = 0; k < 3; k++) out[k] = linearToSrgb(radd[k]);
         if (look.fog) look.fog(s.dist, out);
         out[3] = 1;
