@@ -16,6 +16,7 @@ import { PreviewSession } from '../house-preview/preview.ts';
 import { EXTRACT } from '../world/pipeline.ts';
 import { asPolygons } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { partyWallPairs } from '../../src/canalRecall/look/wallRows.ts';
+import { designGroupOf, frontAxisDeg, GROUP_BEARING_STEP_DEG } from '../../src/canalRecall/look/runDesign.ts';
 
 const args = process.argv.slice(2), opt = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const short = (id: unknown) => String(id).replace(/^.*\./, '');
@@ -76,3 +77,32 @@ if (want && out[want]) {
 }
 const json = opt('--json');
 if (json) fs.writeFileSync(json, JSON.stringify(out));
+
+// --proxy (pass 3, `?runDesign=groups`): how often a member's own street-axis estimate (frontAxisDeg) agrees with the
+// direction to its party-wall neighbour (the street), per plot rule; and the groups the proxy draws on these runs.
+if (args.includes('--proxy')) {
+  const KXm = 111_320 * Math.cos((52.37 * Math.PI) / 180), KYm = 110_540;
+  const rules: Array<[string, number]> = [['shorter side', 1], ['deep 1.25 else longer', 1.25], ['deep 1.5 else longer', 1.5], ['longer side', Infinity]];
+  const ok = rules.map(() => 0), snapSame = rules.map(() => 0); let n = 0, nPairs = 0;
+  const sizes = new Map<string, number>(); let members = 0, singles = 0;
+  for (const [run, fs0] of runs) {
+    const gen = fs0.filter(f => !byId.get(short(f.properties.id))?.described);
+    const rings = gen.map(f => (asPolygons(f.geometry)[0]?.[0] ?? []) as [number, number][]);
+    const cen = rings.map(r => [r.reduce((a, p) => a + p[0], 0) / r.length * KXm, r.reduce((a, p) => a + p[1], 0) / r.length * KYm]);
+    for (const [i, j] of partyWallPairs(gen.map((f, k) => ({ id: String(k), ring: rings[k], year: null })))) {
+      const dir = ((Math.atan2(cen[j][1] - cen[i][1], cen[j][0] - cen[i][0]) * 180) / Math.PI + 360) % 180; nPairs++;
+      rules.forEach(([, deep], k) => {
+        const a = frontAxisDeg(rings[i], deep), b = frontAxisDeg(rings[j], deep);
+        for (const x of [a, b]) { if (x === null) continue; const d = Math.abs(((x - dir + 270) % 180) - 90); if (d <= 15) ok[k]++; }
+        if (a !== null && b !== null && Math.round(a / GROUP_BEARING_STEP_DEG) % 12 === Math.round(b / GROUP_BEARING_STEP_DEG) % 12) snapSame[k]++;
+      });
+      n += 2;
+    }
+    for (const f of gen) { members++; const g = designGroupOf(`run:${run}`, f.geometry); if (!g) singles++; else sizes.set(g, (sizes.get(g) ?? 0) + 1); }
+  }
+  rules.forEach(([name], k) => console.log(`axis rule ${name}: within 15 deg of the neighbour direction ${(100 * ok[k] / n).toFixed(1)} %; party-wall pairs snapping alike ${(100 * snapSame[k] / nPairs).toFixed(1)} %`));
+  const byGroup = { 1: singles, 2: 0, '3-5': 0, '6+': 0 } as Record<string, number>, gl: number[] = [...Array(singles).fill(1)];
+  for (const v of sizes.values()) { gl.push(v); if (v === 1) byGroup['1'] += 1; else if (v === 2) byGroup['2'] += 2; else if (v <= 5) byGroup['3-5'] += v; else byGroup['6+'] += v; }
+  gl.sort((a, b) => a - b);
+  console.log(`proxy groups: ${members} members; members by group size ${Object.entries(byGroup).map(([k, v]) => `${k}: ${(100 * v / members).toFixed(1)} %`).join(', ')}; groups ${gl.length}, median ${gl[gl.length >> 1]}, quartiles ${gl[gl.length >> 2]}-${gl[(3 * gl.length) >> 2]}, singles ${(100 * gl.filter(x => x === 1).length / gl.length).toFixed(1)} % of groups, longest ${gl[gl.length - 1]}`);
+}

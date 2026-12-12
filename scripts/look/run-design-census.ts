@@ -14,6 +14,7 @@
  */
 import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { PreviewSession } from '../house-preview/preview.ts';
 import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import type { Feature } from '../world/pipeline.ts';
@@ -35,13 +36,15 @@ export type CensusPand = {
   id: string; run: string; style: string; heightM: number; described: string | null;
   /** Triangles: walls chunk (of which roof class), extras chunk. */ tris: { walls: number; roof: number; extras: number };
   grid: (LayoutProbeRun & { firstFloorZ: number }) | null; at: [number, number]; eaves: 'measured' | 'planned' | 'none'; crown: string; crownExtras: string[]; variant: number; doorBay: number | null;
+  /** `?runDesign=groups`: the design group drawn (null: run mode, own dice or a group of one); a hash of the whole draw. */ group: string | null; hash: string;
 };
 
 function censusPand(f: Feature, ctx: BuildingContextIndex<Feature>): CensusPand | null {
   const b = meshBuildingFor(f, 'photo');
   if (!b) return null;
   const p = f.properties as Record<string, unknown>;
-  const context = ctx.neighbors([f], g => g.properties.id === f.properties.id);
+  // CENSUS_NO_CONTEXT=1: draw each pand alone (no neighbours), to separate its own draw from its neighbours' walls.
+  const context = process.env.CENSUS_NO_CONTEXT === "1" ? undefined : ctx.neighbors([f], g => g.properties.id === f.properties.id);
   const streets = shellStreets(REPO_ROOT, [f]), profiles = shellProfiles(REPO_ROOT);
   const runs: LayoutProbeRun[] = [];
   layoutProbe.sink = (_id, r) => runs.push(r);
@@ -70,7 +73,9 @@ function censusPand(f: Feature, ctx: BuildingContextIndex<Feature>): CensusPand 
   const eaves = p.roofPlanned ? 'planned' as const : typeof p.roofEavesHeightM === 'number' ? 'measured' as const : 'none' as const;
   return { tris: { walls: wallsTris, roof: roofTris, extras: x.indices.length / 3 }, id: short(f.properties.id), at, eaves, run: String(p.wallRun ?? ''), style: b.style, heightM: b.heightM, described,
     grid: main ? { ...main, firstFloorZ: main.base + main.groundM } : null, crown: `${roof}${strip}${ex.length ? `+${ex.join('+')}` : ''}`, crownExtras: ex,
-    variant: lookVariant(b.seed ?? b.id), doorBay };
+    variant: lookVariant(b.seed ?? b.id), doorBay, group: (b as { runGroup?: string }).runGroup ?? null,
+    // Identity of the pand's whole draw (walls, roof, extras), for byte-identical proofs between flag modes and commits.
+    hash: createHash('sha256').update(new Uint8Array(new Float32Array(w.positions).buffer)).update(new Uint8Array(new Uint32Array(w.indices).buffer)).update(new Uint8Array(new Float32Array(w.tints ?? []).buffer)).update(new Uint8Array(new Float32Array(x.positions).buffer)).update(new Uint8Array(new Uint32Array(x.indices).buffer)).digest('hex').slice(0, 16) };
 }
 
 /** Pairs of pands sharing a party wall (an edge of one on an edge of the other, over 1 m). */

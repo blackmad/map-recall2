@@ -32,7 +32,7 @@ const shuffle = <T>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; 
 type Member = { id: string; group: string; described: string | null; widthM: number | null; rule: string };
 /** --segments: sample only segment groups and boundaries between two Ordekaart segments (the segments-only fallback). */
 const SEGMENTS_ONLY = args.includes('--segments');
-type Target = { kind: 'group' | 'boundary'; tile: string; run: string; ids: string[]; groups: string[] };
+type Target = { kind: 'group' | 'boundary' | 'row'; tile: string; run: string; ids: string[]; groups: string[] };
 const session = new PreviewSession('photo');
 const ringOf = new Map<string, [number, number][]>();
 const groupTargets: Target[] = [], boundaryTargets: Target[] = [];
@@ -61,6 +61,7 @@ const sharedPoint = (a: string, b: string): [number, number] => {
 };
 const bearing = (from: { x: number; y: number }, to: { x: number; y: number }) => (Math.atan2(to.x - from.x, to.y - from.y) * 180 / Math.PI + 360) % 360;
 
+const ROW_COLOURS = [[40, 255, 60], [255, 40, 255], [255, 230, 0], [0, 230, 255], [255, 140, 0], [255, 255, 255]];
 async function cut(t: Target, name: string): Promise<{ file: string; panoId: string; distM: number } | null> {
   const aimLL = t.kind === 'boundary' ? sharedPoint(t.ids[0], t.ids[1]) : centroid(t.ids[Math.floor(t.ids.length / 2)]);
   const aim = lngLatToRd(aimLL);
@@ -72,7 +73,7 @@ async function cut(t: Target, name: string): Promise<{ file: string; panoId: str
   const pll: [number, number] = [pick.p.geometry.coordinates[0], pick.p.geometry.coordinates[1]];
   const hd = bearing(pick.r, aim);
   let hfov = Number(process.env.HFOV ?? 80);
-  if (t.kind === 'group') { const ends = [t.ids[0], t.ids[t.ids.length - 1]].map(id => bearing(pick.r, lngLatToRd(centroid(id)))); const span = Math.max(...ends.map(e => Math.abs(((e - hd + 540) % 360) - 180))); hfov = Math.min(110, Math.max(hfov, 2 * span + 25)); }
+  if (t.kind !== 'boundary') { const ends = [t.ids[0], t.ids[t.ids.length - 1]].map(id => bearing(pick.r, lngLatToRd(centroid(id)))); const span = Math.max(...ends.map(e => Math.abs(((e - hd + 540) % 360) - 180))); hfov = Math.min(110, Math.max(hfov, 2 * span + 25)); }
   // The pose clamps the pitch to look 5 deg down at least (pose.ts LENS), so look up by cutting a tall frame and keeping its top.
   const W = 1200, H = 1700, KEEP = 1050, vfov = 2 * Math.atan(Math.tan(hfov * Math.PI / 360) * H / W) * 180 / Math.PI;
   const fp: FramePose = { rd: lngLatToRd(pll), lngLat: pll, eyeHeightM: PANO_EYE_HEIGHT_M, cameraNap: null, headingDeg: hd, lookDownDeg: 5, vfovDeg: vfov, width: W, height: H, clipped: [] };
@@ -82,7 +83,8 @@ async function cut(t: Target, name: string): Promise<{ file: string; panoId: str
   const frame = frameFor(fp), dot = (x: number, y: number, rgb: number[]) => { for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const px = Math.round(x) + dx, py = Math.round(y) + dy; if (px < 0 || py < 0 || px >= W || py >= H) continue; const k = (py * W + px) * 3; c.data[k] = rgb[0]; c.data[k + 1] = rgb[1]; c.data[k + 2] = rgb[2]; } };
   const line = (a: { x: number; y: number; depth: number }, b: { x: number; y: number; depth: number }, rgb: number[]) => { if (a.depth <= 0 || b.depth <= 0) return; const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y)); if (n > 4000) return; for (let i = 0; i <= n; i++) dot(a.x + (b.x - a.x) * i / Math.max(n, 1), a.y + (b.y - a.y) * i / Math.max(n, 1), rgb); };
   t.ids.forEach((id, n) => {
-    const rgb = t.kind === 'group' ? [40, 255, 60] : n === 0 ? [255, 230, 0] : [0, 230, 255], ring = ringOf.get(id)!.map(p => lngLatToRd(p));
+    // A row (named targets, step C): consecutive pands in street order, one colour each from a fixed cycle.
+    const rgb = t.kind === 'row' ? ROW_COLOURS[n % ROW_COLOURS.length] : t.kind === 'group' ? [40, 255, 60] : n === 0 ? [255, 230, 0] : [0, 230, 255], ring = ringOf.get(id)!.map(p => lngLatToRd(p));
     for (let i = 0; i + 1 < ring.length; i++) line(projectRd(frame, fp, ring[i], 0.3), projectRd(frame, fp, ring[i + 1], 0.3), rgb);
     for (const p of ring) line(projectRd(frame, fp, p, 0.3), projectRd(frame, fp, p, 3.5), rgb);
   });

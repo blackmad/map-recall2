@@ -14,32 +14,39 @@
  * keep their own plot widths and window pitch. The run shares the scale, not the storey count: a member whose wall is
  * a storey taller still rounds to one more storey (facadeLayout.ts layoutWall), at the run's pitch.
  *
- * Default off; `?runDesign=1`, globalThis.__canalRecallRunDesign = true or RUN_DESIGN=1 turn it on. Off, every draw is
+ * Default off; `?runDesign=1`, globalThis.__canalRecallRunDesign = true or RUN_DESIGN=1 turn it on; `groups` in any of
+ * them draws design groups inside the run (below). Off, every draw is
  * byte-identical to before (no seed is returned, so no caller changes its input).
  */
 import { mixedHash01 } from './wallFamilies.js';
 
 export const RUN_DESIGN_DEFAULT = false;
-/** `?runDesign=0|1`, else globalThis.__canalRecallRunDesign, else RUN_DESIGN=0|1, else RUN_DESIGN_DEFAULT. */
-export function runDesignEnabled(search?: string | null, env?: string | null): boolean {
-  const g = globalThis as { __canalRecallRunDesign?: boolean };
-  if (search === undefined && typeof g.__canalRecallRunDesign === 'boolean') return g.__canalRecallRunDesign;
+/** 'run' (`?runDesign=1`): one design per run. 'groups' (`?runDesign=groups`): seeded design groups inside a run. */
+export type RunDesignMode = 'off' | 'run' | 'groups';
+const modeOfValue = (v: string | null | undefined): RunDesignMode | null => v === null || v === undefined || v === '' ? null : v === '0' ? 'off' : v === 'groups' ? 'groups' : 'run';
+const modeOfGlobal = (v: unknown): RunDesignMode | null => v === true ? 'run' : v === false ? 'off' : v === 'groups' ? 'groups' : null;
+/** `?runDesign=0|1|groups`, else globalThis.__canalRecallRunDesign (true, false or 'groups'), else RUN_DESIGN, else the default. */
+export function runDesignModeOf(search?: string | null, env?: string | null): RunDesignMode {
+  const g = globalThis as { __canalRecallRunDesign?: unknown };
+  if (search === undefined && modeOfGlobal(g.__canalRecallRunDesign)) return modeOfGlobal(g.__canalRecallRunDesign)!;
   let q: string | null = null;
   try { q = search ? new URLSearchParams(search).get('runDesign') : null; } catch { /* malformed */ }
-  const v = q ?? env ?? null;
-  return v === null || v === '' ? RUN_DESIGN_DEFAULT : v !== '0';
+  return modeOfValue(q) ?? modeOfValue(env) ?? (RUN_DESIGN_DEFAULT ? 'run' : 'off');
 }
-let cached: boolean | undefined;
-export function runDesignOn(): boolean {
+/** Either mode on. */
+export function runDesignEnabled(search?: string | null, env?: string | null): boolean { return runDesignModeOf(search, env) !== 'off'; }
+let cached: RunDesignMode | undefined;
+export function runDesignMode(): RunDesignMode {
   if (cached !== undefined) return cached;
-  const g = globalThis as { __canalRecallRunDesign?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  const g = globalThis as { __canalRecallRunDesign?: unknown; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   // The page query outranks the global (as every other look flag); the global outranks RUN_DESIGN and the default.
   const q = (() => { try { return g.location?.search ? new URLSearchParams(g.location.search).get('runDesign') : null; } catch { return null; } })();
-  if (q === null && typeof g.__canalRecallRunDesign === 'boolean') return (cached = g.__canalRecallRunDesign);
-  return (cached = runDesignEnabled(g.location?.search ?? null, g.process?.env?.RUN_DESIGN ?? null));
+  if (q === null && modeOfGlobal(g.__canalRecallRunDesign)) return (cached = modeOfGlobal(g.__canalRecallRunDesign)!);
+  return (cached = runDesignModeOf(g.location?.search ?? null, g.process?.env?.RUN_DESIGN ?? null));
 }
-/** Tests and reports: force the flag (undefined: read it again). */
-export const resetRunDesignFlag = (v?: boolean) => { cached = v; };
+export function runDesignOn(): boolean { return runDesignMode() !== 'off'; }
+/** Tests and reports: force the flag (true: 'run'; undefined: read it again). */
+export const resetRunDesignFlag = (v?: boolean | RunDesignMode) => { cached = v === undefined ? undefined : v === true ? 'run' : v === false ? 'off' : v; };
 
 /** Feature properties that make a house described (its own record or kit decides its design): no run draw. */
 const DESCRIBED_PROPS = ['specRecipe', 'houseSpec', 'rowSeries', 'rowFront', 'rowLook', 'designUnit', 'terraceSeed', 'kitWall', 'frontCarrier', 'largeTier'] as const;
@@ -59,4 +66,106 @@ export function runDesignSeedOf(p: Record<string, unknown> | null | undefined): 
 /** The storey and ground scales a run member draws (the ranges of the per-house dice: 0.93-1.09, 0.92-1.12). */
 export function runLayoutScale(runSeed: string, storeyScale = 1): { storey: number; ground: number } {
   return { storey: storeyScale * (0.93 + mixedHash01(runSeed, 'storey:') * 0.16), ground: 0.92 + mixedHash01(runSeed, 'ground:') * 0.2 };
+}
+
+/*
+ * Design groups (`?runDesign=groups`, lane A2 pass 3, 2026-12-12).
+ *
+ * Step A (scripts/look/run-design-groups.ts, run-design-group-read.ts) showed that a run's real design groups cannot
+ * be read from BAG years, plot widths or the Ordekaart: boundaries from those fields were a real change of design 1 in
+ * 10. So a group here is NOT a fact about the street: it is a seeded partition of the run into stretches of plausible
+ * length, so the row neither repeats one design for 40 houses (`?runDesign=1`) nor changes at every party wall (off).
+ *
+ * The partition needs only the pand itself (tile-independent, no neighbour walk): the pand's street axis is estimated
+ * from its own footprint (frontAxisDeg) and snapped to GROUP_BEARING_STEP_DEG; its centroid is projected on that axis in
+ * city metres; the axis is cut into blocks of GROUP_BLOCK_M (seeded phase per run and axis), and each block into groups
+ * whose lengths, in houses of GROUP_HOUSE_M, are drawn per run and block from GROUP_HOUSES (the step C reading of
+ * photographed stretches). A pand whose centroid falls in a one-house group is a group of one: it keeps its own dice,
+ * byte-identical to the flag off. Neighbours whose axes snap differently (a curve, a corner pand, a footprint whose
+ * depth and width are close) fall into different groups; that is accepted.
+ *
+ * Levels: the run keeps the roof seed (wall tops stay aligned) and the base storey and ground scale; the group draws a
+ * small factor on both (GROUP_GROUND_SPREAD, GROUP_STOREY_SPREAD) and its own crown extras; everything else per house.
+ */
+/**
+ * Group lengths drawn, in houses, and their shares. Calibrated so the groups the proxy produces on run pands match the
+ * step C reading (about 100 photographed houses on Brederodestraat, Wilhelminastraat, Javastraat, the Kinkerstraat
+ * quarter: 25 % of houses in a group of one, 25 % in pairs, 50 % in groups of 3-5, longest 5): the reading's own table
+ * (by groups 48/24/18/8/2 %) laid out on the axis made 38 % singles, because a drawn cell does not fall on party walls.
+ * Measured on 8413/5385 (scripts/look/run-design-groups.ts --proxy): 27 % / 28 % / 37 % / 8 % in 6+.
+ */
+export const GROUP_HOUSES: ReadonlyArray<readonly [number, number]> = [[1, 0.25], [2, 0.35], [3, 0.28], [4, 0.12]];
+/** Metres per house when a drawn length is laid on the street axis (run members' median front is 8 m, the lower quartile 6 m). */
+export const GROUP_HOUSE_M = 7;
+/** The partition restarts every block (a seeded phase per run), so finding a pand's group walks at most one block. */
+export const GROUP_BLOCK_M = 120;
+/** 30, not 15: party-wall neighbours snap alike 89.7 % against 83.7 %; a 15 deg error shortens a cell by 3 % only. */
+export const GROUP_BEARING_STEP_DEG = 30;
+/** Group factor on the run's ground scale: +-6 % puts the median first-floor step between groups near 0.13 m. */
+export const GROUP_GROUND_SPREAD = 0.06;
+/** Group factor on the run's storey scale (+-3 %). */
+export const GROUP_STOREY_SPREAD = 0.03;
+const KX = 111_320 * Math.cos((52.37 * Math.PI) / 180), KY = 110_540;
+
+/**
+ * The street axis of a terrace house from its own footprint, degrees in [0, 180): the dominant edge direction (length
+ * weighted, modulo 90) and, of its two axes, the one along the plot's shorter extent when the longer is at least `deep`
+ * times it, else along the longer. Default deep = 1 (always the shorter side): on 8413/5385 the shorter side is within
+ * 15 deg of the direction to a party-wall neighbour for 64 % of members, the longer side for 8 %. Null when degenerate.
+ */
+export function frontAxisDeg(ring: readonly (readonly number[])[], deep = GROUP_DEEP): number | null {
+  let c = 0, s = 0;
+  for (let i = 0; i + 1 < ring.length; i++) {
+    const dx = (ring[i + 1][0] - ring[i][0]) * KX, dy = (ring[i + 1][1] - ring[i][1]) * KY, len = Math.hypot(dx, dy);
+    if (len < 0.2) continue;
+    const a = Math.atan2(dy, dx); c += len * Math.cos(4 * a); s += len * Math.sin(4 * a);
+  }
+  if (Math.hypot(c, s) < 1e-6) return null;
+  const t = Math.atan2(s, c) / 4, ux = Math.cos(t), uy = Math.sin(t);
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  for (const [x0, y0] of ring) { const x = x0 * KX, y = y0 * KY, u = x * ux + y * uy, v = -x * uy + y * ux; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+  const eu = u1 - u0, ev = v1 - v0, alongU = Math.max(eu, ev) >= deep * Math.min(eu, ev) ? eu < ev : eu >= ev;
+  const deg = ((alongU ? t : t + Math.PI / 2) * 180) / Math.PI;
+  return ((deg % 180) + 180) % 180;
+}
+/** Depth over width from which a plot counts as deep (its street side is the shorter one); 1: always. */
+export const GROUP_DEEP = 1;
+
+const ringOf = (geometry: unknown): readonly (readonly number[])[] | null => {
+  const g = geometry as { type?: string; coordinates?: unknown } | null;
+  if (!g || !Array.isArray(g.coordinates)) return null;
+  const ring = g.type === 'Polygon' ? (g.coordinates as number[][][])[0] : g.type === 'MultiPolygon' ? (g.coordinates as number[][][][])[0]?.[0] : null;
+  return Array.isArray(ring) && ring.length >= 4 ? ring : null;
+};
+const drawHouses = (u: number) => { let acc = 0; for (const [n, w] of GROUP_HOUSES) if ((acc += w) > u) return n; return GROUP_HOUSES[GROUP_HOUSES.length - 1][0]; };
+
+/** The design group of a pand of run `runSeed` (geometry in lng/lat), or null when its group is one house. */
+export function designGroupOf(runSeed: string, geometry: unknown): string | null {
+  const ring = ringOf(geometry), axis = ring ? frontAxisDeg(ring) : null;
+  if (!ring || axis === null) return null;
+  const snapped = (Math.round(axis / GROUP_BEARING_STEP_DEG) * GROUP_BEARING_STEP_DEG) % 180, r = (snapped * Math.PI) / 180;
+  let cx = 0, cy = 0; const n = ring.length - 1;
+  for (let i = 0; i < n; i++) { cx += ring[i][0]; cy += ring[i][1]; }
+  const along = (cx / n) * KX * Math.cos(r) + (cy / n) * KY * Math.sin(r);
+  const key = `${runSeed}|${snapped}`, at = along + mixedHash01(key, 'phase:') * GROUP_BLOCK_M, block = Math.floor(at / GROUP_BLOCK_M);
+  let pos = at - block * GROUP_BLOCK_M;
+  for (let i = 0; ; i++) {
+    const houses = drawHouses(mixedHash01(`${key}|${block}|${i}`, 'len:')), len = houses * GROUP_HOUSE_M;
+    if (pos < len || i > 200) return houses === 1 ? null : `${key}|${block}|${i}`;
+    pos -= len;
+  }
+}
+
+/** The run seed (roof, base scale) and group seed (scale factor, crown) a house draws with, or null (own dice). */
+export function runDesignOf(p: Record<string, unknown> | null | undefined, geometry: unknown): { run: string; group: string } | null {
+  const run = runDesignSeedOf(p);
+  if (!run) return null;
+  if (runDesignMode() !== 'groups') return { run, group: run };
+  const group = designGroupOf(run, geometry);
+  return group ? { run, group: `group:${group}` } : null;
+}
+
+/** A group's factors on the run's storey and ground scale. */
+export function groupScaleFactor(groupSeed: string): { storey: number; ground: number } {
+  return { storey: 1 + (mixedHash01(groupSeed, 'gstorey:') * 2 - 1) * GROUP_STOREY_SPREAD, ground: 1 + (mixedHash01(groupSeed, 'gground:') * 2 - 1) * GROUP_GROUND_SPREAD };
 }
