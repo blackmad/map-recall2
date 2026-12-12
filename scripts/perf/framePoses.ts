@@ -185,6 +185,16 @@ export const DEPTH_POSE_DEFS = [
   // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
   // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
  { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
+  // Return ground storeys (lane return-ground, 2026-12-12): residential returns that take their front's ground floor,
+  // each rider about 9 m out and 2.4 m along from the return's middle, facing it: marnix-c 0363100012169033 (Nieuwe
+  // Tuinstraat, window + door), lennepkade-1-17 0363100012236701 (De Genestetstraat, the cream rendered ground storey),
+  // zaanhof-1-20 0363100012094000 (Zaanhof, window + door).
+  // return-grid-evertsen-91-135's rider stands about 5 m inside pand 0363100012070651 (behind its Jan Evertsenstraat
+  // front); this one stands in Vespuccistraat, 9 m out from the same 12.9 m return, facing it (west).
+ { name: 'return-ground-evertsen-070651', at: [4.853818, 52.370404] as LngLat, headingDeg: 278 },
+ { name: 'return-ground-marnix-169033', at: [4.877551, 52.376421] as LngLat, headingDeg: 36 },
+ { name: 'return-ground-lennepkade-236701', at: [4.876121, 52.366067] as LngLat, headingDeg: 82 },
+ { name: 'return-ground-zaanhof-094000', at: [4.872147, 52.392067] as LngLat, headingDeg: 173 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

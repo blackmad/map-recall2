@@ -4,7 +4,7 @@
  * first-person lens (eye height aside: the panorama's camera is 2.44 m up, the game's eye 1.8 m; 65 deg vertical, 5 deg
  * look-down) at the pose's heading, at the size of the game frame, as `<out>/<pose>/pano.png` and `pano.json`.
  *
- *   node --import tsx scripts/look/street-depth-pano.ts <out dir> [--max-dist 25] [--size medium|full] [--width 2880 --height 1800]
+ *   [DEPTH_POSES=a,b] node --import tsx scripts/look/street-depth-pano.ts <out dir> [--max-dist 25] [--size medium|full] [--width 2880 --height 1800]
  *
  * The cut is taken from the panorama's own position, which is up to --max-dist metres from the rider's pose, so the
  * two frames agree in direction and lens, not in parallax. Recency first (scripts/panoramas/pick.ts), then the nearest.
@@ -25,7 +25,8 @@ const out = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[
 if (!out) { console.error('usage: street-depth-pano.ts <out dir> [--max-dist 25] [--size medium|full] [--width 2880 --height 1800]'); process.exit(2); }
 const maxDist = Number(arg('max-dist', '25')), size = (arg('size', 'full') as PanoSize), width = Number(arg('width', '2880')), height = Number(arg('height', '1800'));
 
-for (const pose of DEPTH_POSES) {
+const only = (process.env.DEPTH_POSES || '').split(',').filter(Boolean);
+for (const pose of DEPTH_POSES.filter(p => !only.length || only.includes(p.name))) {
   const here = lngLatToRd([pose.rider[0], pose.rider[1]]);
   const panos = (await listPanosNear(pose.rider, maxDist)).map(p => { const r = cameraRd(p); return { p, d: Math.hypot(r.x - here.x, r.y - here.y), year: captureYear(p) }; })
     .filter(c => c.d <= maxDist).sort((a, b) => a.d - b.d);

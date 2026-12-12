@@ -27,7 +27,7 @@ import {houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts'
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
 import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
-import {addReturnGrid, streetSegmentsRD, type ReturnReport} from './returnGrid.ts';
+import {addReturnGrid, returnFrameHex, streetSegmentsRD, type ReturnReport} from './returnGrid.ts';
 import {chunkReturnsOn} from '../look/chunkReturns.ts';
 import {planInstancing, type FitSize, type InstancingPlan} from './instancing.ts';
 import {applyPhotoCrowns, facePhotoPatches, type PhotoCrownPatch, type PhotoGable} from './gableFromStrip.ts';
@@ -748,7 +748,10 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
   const returnsFor = (built: CompiledBuilding, i: number) => {
     const f = built.facts, report = built.fit.fronts[0];
     returns.set(intents[i].id, addReturnGrid(built.group, f, built.anchorRD, {neighbours: ground.facts.filter((_, j) => j !== i), outside: outsideRings(f, faceIds, 45),
-      streets: streetSegmentsRD(), storeyHeightsM: report.storeyHeightsM, eavesM: report.eavesM, blank: face.houses[i].returns?.blank}));
+      streets: streetSegmentsRD(), storeyHeightsM: report.storeyHeightsM, eavesM: report.eavesM, blank: face.houses[i].returns?.blank,
+      // Pass 5 (lane return-ground; RETURN_GROUND=0 off): the fronts for the ground storey, the face's frame colour.
+      fronts: intents[i].fronts.map(fr => ({id: fr.id, shop: !!fr.shopfront || (!!fr.groundFront && fr.groundFront.kind !== 'wall')})),
+      frame: returnFrameHex(intents[i].palette.frame, intents[i].palette.whitePoint)}));
   };
   const withReturns = (d: typeof decorate) => !paintReturns ? d : (built: CompiledBuilding, input: {id: string}) => { d?.(built, input as any); returnsFor(built, intents.findIndex(x => x.id === input.id)); };
   const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate: withReturns(decorate)});

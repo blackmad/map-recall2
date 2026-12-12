@@ -10,8 +10,9 @@ import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {validateBlockFace} from './intent.ts';
 import {fileTypeLoader} from './typeLibrary.ts';
 import {compileBlockFace} from './compile.ts';
-import {freeSpan, RETURN_GRID_MIN_WIDTH, returnGridExtras, splitTriangle} from './returnGrid.ts';
+import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnGroundBays, splitTriangle} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
+import {rearEdges} from './rear.ts';
 import {slotForMaterial} from '../look/cityLook.ts';
 import {paintsWindowGrid} from '../glbRaster/windowGrid.ts';
 import {WINDOW_GRID_BAY_M, WINDOW_GRID_STOREY_M} from '../look/windowGridGlsl.ts';
@@ -95,7 +96,7 @@ test('pilot bilder-133467-159649: the 5.8 m return over the cafe (eb79eb08) take
   assert.equal(b.returns!.find(x => x.pandId.endsWith('133467'))!.windows, 0);
 });
 
-test('pilot bilder-133467-159649: the return carries its front window (width/bay, height/storey) as extras, never a frame colour; RETURN_GRID_EXTRAS off = none', async () => {
+test('pilot bilder-133467-159649: the return carries its front window (width/bay, height/storey) and the face\'s frame as extras; RETURN_GRID_EXTRAS off = no window extras', async () => {
   const {face, facts, strip} = loadFace('bilder-133467-159649');
   const ge = globalThis as {__canalRecallReturnGridExtras?: boolean};
   const compile = async (extras: boolean) => {
@@ -106,14 +107,15 @@ test('pilot bilder-133467-159649: the return carries its front window (width/bay
   const grid = (await materials(on.chunk.glb)).filter(m => m.extras.chunkReturn === true);
   assert.equal(grid.length, 1);
   assert.deepEqual({W: grid[0].extras.windowGridW, H: grid[0].extras.windowGridH}, {W: e.grid!.windowGridW, H: e.grid!.windowGridH});
-  assert.equal('windowGridFrame' in grid[0].extras, false, 'the frame keeps the stock colour');
+  // Lane return-ground: the face's 'white' frame, drawn white (returnFrameHex); pass 4 kept the stock frame.
+  assert.equal(grid[0].extras.windowGridFrame, '#dbdbdb');
   // The front's tall upper windows (photo eb79eb08: about 1.1 x 1.9 m in white frames), not the stock 0.44 x 0.5 box.
   const w = e.grid!.windowGridW * e.bayM!, h = e.grid!.windowGridH * e.storeyM!;
   assert.ok(w > 0.9 && w < 1.4 && h > 1.6 && h < 2.2, `window ${w.toFixed(2)} x ${h.toFixed(2)} m`);
   const look = slotForMaterial({userData: grid[0].extras}, true);
-  assert.equal(look?.grid?.key, `${e.grid!.windowGridW}|${e.grid!.windowGridH}`, 'the city look reads them');
+  assert.equal(look?.grid?.key, `${e.grid!.windowGridW}|${e.grid!.windowGridH}|#dbdbdb`, 'the city look reads them');
   const off = await compile(false);
-  assert.equal((await materials(off.chunk.glb)).some(m => 'windowGridW' in m.extras || 'windowGridFrame' in m.extras), false);
+  assert.equal((await materials(off.chunk.glb)).some(m => 'windowGridW' in m.extras), false);
   assert.equal(off.returns!.find(x => x.pandId.endsWith('133467'))!.edges.find(x => x.windows)!.grid, undefined);
 });
 
@@ -130,4 +132,61 @@ test('RETURN_GRID_MIN_WIDTH: a front window under 0.35 of the bay keeps the stoc
   assert.deepEqual(returnGridExtras(1.03, 1.78, 2.07, 3.01), {windowGridW: 0.498, windowGridH: 0.591});
   assert.equal(returnGridExtras(null, 1.8, 2, 3), null);
   assert.equal(returnGridExtras(1.9, 1.8, 2, 3), null, 'wider than the bay allows');
+});
+
+test('returnFrameHex (lane return-ground): a measured white frame is drawn white; a coloured frame as stated; none: null', () => {
+  // evertsen-91-135: palette.frame is the strip's white, the same value as its whitePoint (pass 4 carried it raw: khaki).
+  assert.equal(returnFrameHex('#acab93', '#acab93'), '#dbdbdb');
+  assert.equal(returnFrameHex('#acab93', '#adac95'), '#dbdbdb', 'a white is its own white, whatever the wall white point');
+  assert.equal(returnFrameHex('white', '#bbbfb1'), '#dbdbdb', 'never past white (baerle-14-18)');
+  assert.equal(returnFrameHex('#26392f', '#acab93'), '#334b4a', 'a measured coloured frame, balanced against the white point');
+  assert.equal(returnFrameHex('dark-green', '#acab93'), '#26392f', 'a named swatch as named');
+  // kinker-1985-infill's #a5aea1 has no white point: a pale grey frame is its own white.
+  assert.equal(returnFrameHex('#a5aea1'), '#dbdbdb');
+  assert.equal(returnFrameHex('white'), '#dbdbdb', 'the kit white swatch');
+  // Stated colours stay: cream paint, Zaanhof's ochre, dark joinery.
+  assert.equal(returnFrameHex('cream-painted'), '#d9ccaa');
+  assert.equal(returnFrameHex('#d8aa3c'), '#d8aa3c');
+  assert.equal(returnFrameHex('#26392f'), '#26392f');
+  assert.equal(returnFrameHex(undefined), null);
+  assert.equal(returnFrameHex('not-a-colour'), null);
+  assert.equal(RETURN_FRAME_WHITE, 219);
+  assert.ok(MEASURED_WHITE.maxChroma < (0xd9 - 0xaa) / 255, 'cream paint is not a measured white');
+});
+
+test('returnGroundBays: the front\'s door share from the far end, windows where the front has them, else panels', () => {
+  assert.deepEqual(returnGroundBays(4, 1, 3), ['window', 'window', 'window', 'door']);
+  assert.deepEqual(returnGroundBays(6, 2, 2), ['window', 'window', 'door', 'window', 'window', 'door']);
+  assert.deepEqual(returnGroundBays(2, 1, 0), ['panel', 'door'], 'a door-only ground: one door, the rest plain');
+  assert.deepEqual(returnGroundBays(3, 4, 0), ['panel', 'panel', 'door'], 'at most a third of the bays, rounded up');
+  assert.deepEqual(returnGroundBays(1, 1, 2), ['window'], 'one bay: no door');
+  assert.deepEqual(returnGroundBays(3, 0, 0), ['panel', 'panel', 'panel']);
+  assert.deepEqual(returnGroundBays(3, 0, 2), ['window', 'window', 'window']);
+});
+
+test('marnix-c 169033 (lane return-ground): the residential front\'s ground on the return, a door from the far end, white frames; a corner shop keeps it plain; RETURN_GROUND=0 = pass 4', async () => {
+  const {face, facts, strip} = loadFace('marnix-c');
+  const gr = globalThis as {__canalRecallReturnGround?: boolean};
+  const compile = async (on: boolean, kitRetail?: any) => {
+    gr.__canalRecallReturnGround = on;
+    try { return await withFlag(true, () => compileBlockFace(face, facts, 'face-marnix-c', {strip, ...(kitRetail ? {kitRetail, inferRears: false} : {})})); } finally { delete gr.__canalRecallReturnGround; }
+  };
+  const on = await compile(true), e = on.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.windows)!;
+  // The front: two-light windows and a door in bay 1 (Nieuwe Tuinstraat side, 2 bays): the corner bay a window, the far one the door.
+  assert.equal(e.ground?.front, 'front0');
+  assert.equal(e.ground?.bays, 'wd');
+  assert.equal(e.frame, '#dbdbdb', 'the kit white frame, drawn white');
+  const mats = await materials(on.chunk.glb), ground = mats.filter(m => m.extras.chunkReturn === true);
+  assert.ok(ground.some(m => m.extras.windowGridFrame === '#dbdbdb'), 'the frame colour rides the grid material');
+  assert.ok(ground.length >= 2, 'upper grid + ground grid');
+  const off = await compile(false), eo = off.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.windows)!;
+  assert.equal(eo.ground, undefined); assert.equal(eo.frame, undefined);
+  assert.equal((await materials(off.chunk.glb)).some(m => 'windowGridFrame' in m.extras), false);
+  assert.ok((on.chunk.report.triangles as any).chunk > (off.chunk.report.triangles as any).chunk, 'the door adds a few triangles');
+  // kitRetail's corner shop on this wall (a shop wraps the corner): the ground storey stays as it is.
+  const f = facts.get(on.returns!.find(x => x.pandId.endsWith('169033'))!.pandId)!;
+  const edge = rearEdges(f, {flanks: {outside: []}}).filter(x => x.flank).sort((p, q) => Math.abs(Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) - e.lengthM) - Math.abs(Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) - e.lengthM))[0];
+  const side = {a: edge.a as [number, number], b: edge.b as [number, number], n: edge.n as [number, number], lengthM: e.lengthM, streetM: 7, why: 'osm-shop-on-side'};
+  const shop = await compile(true, {pands: new Map([[f.pandId, {live: null, sides: [side]}]])});
+  assert.equal(shop.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.windows)!.ground?.plain, 'shop-on-return');
 });
