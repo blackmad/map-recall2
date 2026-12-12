@@ -96,8 +96,11 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Modern fronts, read from the photos and not in the cells yet:** floor and spandrel bands, balcony fronts on
   ordinary cells, the wide-plus-narrow window pair (one window size per preset today), and muntin bars that take the
   frame colour in `look/windowSdf.ts`.
-- **Next:** run design (`?runDesign`: crown and storey scale drawn once per run; the window design is already per
-  run); the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
+- **Running: run design** (`?runDesign`, `lane/run-design-20261212`, brief
+  `docs/handoffs/lane-depth-run-design-20261212.md`): storey scale, ground-floor scale and crown drawn once per run
+  (the window design is already per run), so floor lines and cornices line up along a terrace. The lane also traces
+  why the window flags change the storey height on some walls.
+- **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
 - **Known misses after round 2:**
   - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
