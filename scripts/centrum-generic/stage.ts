@@ -133,8 +133,11 @@ for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators
     // A held gable the register does not state is the held look's own draw (its period default): a cornice at the
     // gable's foot, the roof storey from there to the ridge (blind A/B round 1: invented gable shapes lost).
     if (rec.crown.family !== 'cornice' && !register.get(id)?.gable && /^period-default/.test(String(rec.sources?.eaves ?? '')) && rec.eavesM !== null) {
-      out = { ...rec, crown: { family: 'cornice' }, topM: rec.eavesM, subFronts: undefined, series: rec.series ? { ...rec.series, cornice: rec.series.cornice === 'none' || !rec.series.cornice ? 'simple' : rec.series.cornice, roofStorey: { kind: 'none' } } : rec.series,
-        sources: { ...rec.sources, crown: `${LOOK_REF}: the held look's ${rec.crown.family} gable is a period default and the register states none: a cornice at its foot ${rec.eavesM} m` } };
+      // The saddle the gable fronted stays: a pitched roof storey from the foot to the old apex (a deep pand left flat
+      // at its foot read as a long dark wall over the row: Prins Hendrikkade 170691, 2026-12-12 aerial).
+      const saddle = roofStoreyFor(rec.eavesM, rec.topM, roofSlot.get(id)).storey;
+      out = { ...rec, crown: { family: 'cornice' }, topM: rec.eavesM, subFronts: undefined, series: rec.series ? { ...rec.series, cornice: rec.series.cornice === 'none' || !rec.series.cornice ? 'simple' : rec.series.cornice, roofStorey: saddle } : rec.series,
+        sources: { ...rec.sources, crown: `${LOOK_REF}: the held look's ${rec.crown.family} gable is a period default and the register states none: a cornice at its foot ${rec.eavesM} m`, roof: `${LOOK_REF}: the gable's saddle, ${rec.eavesM} m to its apex ${rec.topM} m` } };
       gableToCornice++;
     }
     if (out.series && (out.series.roofStorey?.kind ?? 'none') === 'none' && out.eavesM !== null) {

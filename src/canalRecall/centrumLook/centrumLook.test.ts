@@ -98,6 +98,17 @@ test('a wide undated old pand splits into houses on whole bays; a stated one doe
   const stated = generateCentrumLook([{ ...wide, register: { gable: 'cornice' }, front: { street: 'S', lengthM: 14 } }], PRIORS).records;
   assert.equal(stated[0].subFronts, undefined);
   assert.equal(generateCentrumLook([{ ...wide, year: SPLIT.maxYear + 10 }], PRIORS).records.length, 0);
+  // Drawn: a look record's houses tint the bay grid (subFrontTint, threeBuildingMesh tintBySubFront); a published one does not.
+  const env = process.env.ROW_FRONT;
+  try {
+    process.env.ROW_FRONT = '1'; resetRowFront();
+    const feat = { type: 'Feature', properties: <Record<string, unknown>>{ id: `NL.IMBAG.Pand.${r.pandId}`, height: 12.47, minHeight: 0, constructionYear: 1600, specRecipe: { storeys: 4 } }, geometry: { type: 'Polygon', coordinates: [[[4.91, 52.3715], [4.9104, 52.3715], [4.9104, 52.3716], [4.91, 52.3716], [4.91, 52.3715]]] } };
+    setRowFrontRecords([]); addRowFrontRecords([r]);
+    const sr = withRowFront(feat).properties.specRecipe as { subFrontTint?: boolean; subFronts?: unknown[] };
+    assert.equal(sr.subFrontTint, true); assert.equal(sr.subFronts?.length, 4);
+    setRowFrontRecords([r]);
+    assert.equal((withRowFront(feat).properties.specRecipe as { subFrontTint?: boolean }).subFrontTint, undefined);
+  } finally { if (env === undefined) delete process.env.ROW_FRONT; else process.env.ROW_FRONT = env; resetRowFront(); }
 });
 
 test('no gable without a stated kind: unstated narrow old fronts draw cornices', () => {

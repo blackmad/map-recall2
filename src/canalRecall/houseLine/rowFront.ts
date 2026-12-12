@@ -672,6 +672,8 @@ export function withRowFront<T extends Feature>(feature: T): T {
     // A stated gable (house rows round 3: RowDesign.gable) is the same step on the gabled front's span.
     const raised = sr2 ? rowRaisedFronts(rec, top) ?? rowGableFront(rec, top) : null;
     if (sr2 && raised) sr2.subFronts = raised;
+    // The centrum look's split houses (addRowFrontRecords): their tints on the bay grid (threeBuildingMesh tintBySubFront).
+    if (sr2 && added.has(key(rec.pandId)) && Array.isArray(sr2.subFronts) && sr2.subFronts.length > 1) sr2.subFrontTint = true;
     // The raised fronts and the stated heads belong to the row's own street run: a corner member (126-138, 23 m down
     // the side street) keeps them off its other run by the member's width (runTakesTrace).
     if (sr2 && raised && rec.spanM && !sr2.frontSpanM) sr2.frontSpanM = rec.spanM;
