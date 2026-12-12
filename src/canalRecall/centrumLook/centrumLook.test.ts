@@ -189,11 +189,15 @@ test('round 3 evidence: a read gable draws, a read cornice holds, a 3DBAG gable 
   assert.ok(applyEvidence(base('cornice'), { register: { hoist: true }, ridgeM: null }).rec!.series!.extras!.includes('hoist-beam'));
   // A read cornice under a held gable: a cornice at its foot, the saddle behind it.
   const c = applyEvidence(base('neck'), { read: { crown: 'cornice', cc: 0.8 }, ridgeM: 12.3 }).rec!;
+  assert.equal(applyEvidence(base('neck'), { read: { crown: 'cornice', cc: 0.65 }, ridgeM: 12.3 }).rec!.crown.family, 'neck', 'a weak cornice read keeps the gable');
+  // Leliegracht 172430: read cornice 0.65, 3DBAG eaves 7.7 under a 15.4 m ridge, a 5 m front: left to the default.
+  assert.equal(applyEvidence(base('cornice'), { read: { crown: 'cornice', cc: 0.65 }, ridgeM: 15.4, eaves3dM: 7.7, frontM: 5 }).rec, null);
+  assert.notEqual(applyEvidence(base('cornice'), { read: { crown: 'cornice', cc: 0.85 }, ridgeM: 15.4, eaves3dM: 7.7, frontM: 5 }).rec, null, 'a confident cornice read stands');
   assert.equal(c.crown.family, 'cornice'); assert.equal(c.topM, 9.1); assert.equal(c.series!.roofStorey!.kind, 'pitched');
   // No read: a held gable stays; a cornice under a ridge into the street is the default's gable end.
   assert.equal(applyEvidence(base('neck'), { ridgeM: 12.3 }).rec!.crown.family, 'neck');
   assert.equal(applyEvidence(base('cornice'), { ridgeM: 13.4, ridgeDeg: 100, frontDeg: 5, frontM: 5.4 }).rec, null);
-  assert.notEqual(applyEvidence(base('cornice'), { ridgeM: 13.4, ridgeDeg: 10, frontDeg: 5, frontM: 5.4 }).rec, null, 'a ridge along the street: eaves to the street');
+  assert.notEqual(applyEvidence(base('cornice'), { ridgeM: 13.4, eaves3dM: 12, ridgeDeg: 10, frontDeg: 5, frontM: 5.4 }).rec, null, 'a low crown, ridge along the street: eaves to the street');
   assert.notEqual(applyEvidence(base('cornice', true), { ridgeM: 13.4, ridgeDeg: 100, frontDeg: 5, frontM: 5.4 }).rec, null, 'a split pand keeps its houses');
   // A low-confidence read changes nothing but the extras; a dark paint read paints.
   assert.equal(applyEvidence(base('cornice'), { read: { crown: 'neck', cc: 0.4 }, ridgeM: 13.4 }).rec!.crown.family, 'cornice');

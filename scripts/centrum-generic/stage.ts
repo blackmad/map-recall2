@@ -197,7 +197,7 @@ const tally: Record<string, number> = {};
 const records: RowFrontRecord[] = [];
 for (const r of drafted) {
   const p = pandById.get(r.pandId);
-  const { rec, why } = applyEvidence(r, { read: reads.get(r.pandId), register: register.get(r.pandId), ridgeM: p?.ridgeM ?? null, ridgeDeg: ridgeDeg.get(r.pandId) ?? null, frontDeg: frontDeg.get(r.pandId) ?? null, frontM: frontWidth.get(r.pandId), roofSlot: roofSlot.get(r.pandId) ?? null });
+  const { rec, why } = applyEvidence(r, { read: reads.get(r.pandId), register: register.get(r.pandId), ridgeM: p?.ridgeM ?? null, eaves3dM: p?.eavesM ?? null, ridgeDeg: ridgeDeg.get(r.pandId) ?? null, frontDeg: frontDeg.get(r.pandId) ?? null, frontM: frontWidth.get(r.pandId), roofSlot: roofSlot.get(r.pandId) ?? null });
   for (const w of why) { const k = w.startsWith('wall') ? 'wall from read' : w; tally[k] = (tally[k] ?? 0) + 1; }
   if (rec) records.push(rec); else skipped.push({ pandId: r.pandId, reason: why[0] });
 }

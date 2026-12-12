@@ -8,8 +8,9 @@
  * panorama cut, a crown and a colour per pand with confidences) are the evidence. Per record, first that applies:
  *  - crown: a confident read gable (READ_GABLES, cc >= READ_CROWN_MIN) draws that gable on a one-house front; a
  *    confident read cornice (flat, mansard, pitched eaves) draws a cornice, the saddle behind it; no read: a stated or
- *    held gable stays, and a cornice front whose 3DBAG ridge runs into the street (a gable end the default path draws
- *    from the same measurement) is left to the default path (null);
+ *    held gable stays, and a narrow cornice front under a tall 3DBAG crown (or whose ridge runs into the street) is left
+ *    to the default path (null), which draws its gable from the same measurement; a read cornice overrules a gable only
+ *    at READ_CORNICE_MIN;
  *  - wall: a confident colour read (PHOTO_COLOUR_MIN, the belt look's own bar) in its family's tone, paint included;
  *  - extras: no wall anchors, and a hoist beam only where the register states a hoist.
  * Pure: no fs.
@@ -26,6 +27,9 @@ export interface PhotoRead {
 export const READ_GABLES: Readonly<Record<string, RowCrownFamily>> = { neck: 'neck', bell: 'bell', point: 'point', step: 'step', spout: 'spout' };
 export const READ_CORNICES = new Set(['cornice', 'flat', 'mansard', 'pitched-eaves']);
 export const READ_CROWN_MIN = 0.5;
+/** A read cornice overrules a gable or a tall 3DBAG crown only at this confidence (Leliegracht 172430: read cornice
+ *  0.65 under a 7.7 m crown on a 5 m front drew a slate pyramid where the photo shows a bell gable; blind3 spot 01). */
+export const READ_CORNICE_MIN = 0.8;
 /** A read gable is one house's: a front wider than this (a split pand) keeps its houses. */
 export const READ_GABLE_MAX_M = 10;
 /** A ridge within this many degrees of the front's normal runs into the street: a gable end faces it. */
@@ -37,6 +41,8 @@ export interface Evidence {
   register?: { gable?: string; hoist?: boolean };
   /** 3DBAG's ridge (m, the pand's datum) and the ridge direction (deg ccw from east), the front's direction likewise. */
   ridgeM: number | null; ridgeDeg?: number | null; frontDeg?: number | null; frontM?: number;
+  /** 3DBAG's eaves (m, the pand's datum): the crown is ridgeM - eaves3dM. */
+  eaves3dM?: number | null;
   roofSlot?: string | null;
 }
 /** Does the ridge run into the street (within RIDGE_TO_STREET_DEG of the front's normal)? */
@@ -81,7 +87,7 @@ export function applyEvidence(rec: RowFrontRecord, ev: Evidence): { rec: RowFron
     }
     return { rec: out, why };
   }
-  if (rc && READ_CORNICES.has(rc) && cc >= READ_CROWN_MIN) {
+  if (rc && READ_CORNICES.has(rc) && cc >= READ_CORNICE_MIN) {
     if (gabled && out.eavesM !== null) {
       const saddle = roofStoreyFor(out.eavesM, out.topM, ev.roofSlot).storey;
       out = { ...out, crown: { family: 'cornice' }, topM: out.eavesM, subFronts: undefined,
@@ -91,8 +97,13 @@ export function applyEvidence(rec: RowFrontRecord, ev: Evidence): { rec: RowFron
     }
     return { rec: out, why };
   }
-  // No usable read: a cornice where 3DBAG's ridge runs into the street is the default path's gable end; leave it.
-  if (!gabled && !out.subFronts?.length && !ev.register?.gable && (ev.frontM ?? 99) < LIMITS.narrowM && ridgeToStreet(ev.ridgeDeg, ev.frontDeg)
-    && ev.ridgeM !== null && out.eavesM !== null && ev.ridgeM - out.eavesM >= LIMITS.gableMinRiseM) return { rec: null, why: ['left to the default (3DBAG gable end, no read)'] };
+  // No confident read: a narrow cornice front under a tall 3DBAG crown (measured from 3DBAG's own eaves) is a house
+  // whose gable kind nobody read; the default path draws its gable from the same crown, so leave it (a cornice and a
+  // hipped roof storey there drew a slate pyramid: Leliegracht 172430, blind3 spot 01). Likewise where 3DBAG's ridge runs
+  // into the street over the record's own line.
+  const crown3d = ev.ridgeM !== null ? ev.ridgeM - (ev.eaves3dM ?? out.eavesM ?? ev.ridgeM) : 0;
+  if (!gabled && !out.subFronts?.length && !ev.register?.gable && (ev.frontM ?? 99) < LIMITS.narrowM && out.eavesM !== null
+    && (crown3d >= LIMITS.gableMinRiseM || (ridgeToStreet(ev.ridgeDeg, ev.frontDeg) && ev.ridgeM !== null && ev.ridgeM - out.eavesM >= LIMITS.gableMinRiseM)))
+    return { rec: null, why: ['left to the default (3DBAG gable crown, no confident read)'] };
   return { rec: out, why };
 }
