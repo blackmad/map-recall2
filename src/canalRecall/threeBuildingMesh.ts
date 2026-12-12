@@ -61,7 +61,7 @@ import type { GoodsKind } from './retailGoods.js';
 import { spanOnRun } from './shopSpan.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, type RetailFrontInput } from './retailFront.js';
-import { CELL_PANE_SUFFIX, cellGlassSpans, cellGlassZ, shopCellRoomsOn } from './shopCellRooms.js';
+import { CELL_PANE_SUFFIX, cellGlassSpans, cellGlassZ, shopCellRoomsOn, cellRoomCellsOn, cellPaneGoodsOn, roomGlassOn, roomClipOn, cellPaneTileId, cellRoomTileOfLocal, roomDepthIn, ROOM_JOIN_PIER_M, ROOM_MIN_DEPTH_M, CURVE_GLASS_MIN_M, CURVE_FACET_MAX_M, CURVE_TURN_MAX_DEG } from './shopCellRooms.js';
 import { cornerFitOn } from './feedbackLateFlags.js';
 import { extrasGridOn, noEmptyBoardOn } from './shopFixFlags.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
@@ -73,7 +73,7 @@ import { beforeFront, CORNER_SNAP_M, frontGroundOn, spansOnRun, splitGroundQuad,
 import { TEMPLATE_LOOKS } from './retailTemplates.js';
 import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shop3dInteriorsOn, shopInteriorsOn } from './shopProps/flags.js';
-import { roomTemplate } from './shopProps/interiors.js';
+import { ROOM, roomTemplate } from './shopProps/interiors.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
 import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
@@ -296,7 +296,7 @@ export type Chunk = {
  * kept as kind 7, gable plates and dormer faces as the crown field (kind 6). `specFor` hands the packer a pand's resolved
  * spec (the extract's d/x/s). Absent, buildChunk is byte-identical to before F1.
  */
-export type ChunkOptions = { facadeRecord?: boolean; specFor?: (id: string) => FacadeSpecInput | undefined };
+export type ChunkOptions = { facadeRecord?: boolean; specFor?: (id: string) => FacadeSpecInput | undefined; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk builds only the cells whose glass centre is in this z20 tile. */ cellTile?: string };
 /**
  * F1 S6d: the record's wall finish when the spec states none (the spec's palette.wallMaterial still wins in the packer):
  * the register's finish (registerRecipe.ts: plaster/stone/painted read 'light', brick 'brick') at Src 1, else unset (brick).
@@ -478,7 +478,7 @@ function lidMesh(b: MeshBuilding, origin: Origin): LidMesh | null {
 }
 
 /** `lit`: lit signage (a chain's fascia and lettering), barely dimmed on a wall facing away from the sun. */
-type SignTri = { p: [number, number, number][]; hex: string; n: [number, number, number]; lit?: boolean; texture?: 'glass-block'; uv?: [number,number][]; layer?: number; accentHex?: string; ao?: number; prim?: FlatTri['prim']; /** The near-room tier (retailFront.ts FrontTri.tag). */ tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' | 'front' };
+type SignTri = { p: [number, number, number][]; hex: string; n: [number, number, number]; lit?: boolean; texture?: 'glass-block'; uv?: [number,number][]; layer?: number; accentHex?: string; ao?: number; prim?: FlatTri['prim']; /** The near-room tier (retailFront.ts FrontTri.tag). */ tag?: 'pane' | 'room' | 'cellpane' | 'cellroom' | 'front'; /** `?cellRoomCells` (shopCellRooms.ts): a cell pane's z20 tile. */ paneTile?: string };
 
 /** One flat quad (corners in order) as two triangles wound to face `n`. */
 function faceTris(q: [number, number, number][], n: [number, number, number], hex: string, out: SignTri[]) {
@@ -757,7 +757,8 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
       else pieces!.forEach(([q, a, z], k) => roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0, z1, other: `${b.id}:retail-room${bay}${k ? `-${k}` : ''}` } }));
     });
   }
-  const placed = rooms.length ? { ...placed0, rooms, ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}) } : placed0;
+  // Lane shop-glass-20261212 (`?roomClip`, shopCellRooms.ts roomDepthIn; note 2a6c7f00): each room no deeper than the footprint.
+  const placed = rooms.length ? { ...placed0, rooms, ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, ROOM.depthM) } : {}) } : placed0;
   // `?noEmptyBoard=1` (note 4c8f913e): an unnamed front's blank band is drawn in the pand's wall colour, so it needs it.
   const tris = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex } : placed, e, s0, s1, base, groundM);
   // Round 3: every template door stands in a recess (retailDoor), traced or not, so the wall is cut over each.
@@ -1660,22 +1661,49 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const cellTris: SignTri[] = [], cellCuts: Array<{ e: Edge; cut: WallCut }> = [];
     if (mode !== 'extras' && retail?.tris.length && shopCellRoomsOn() && shop3dInteriorsOn() && b.layers && b.layers.ground < BAY_LAYER_COUNT && (SHOP_KINDS as readonly string[]).includes(BAY_ENTRIES[b.layers.ground]?.kind ?? '')) {
       const f = b.retailFront!, ground = b.layers.ground;
-      const input: RetailFrontInput = { template: f.template, seed: b.id, ...(f.word ? { word: f.word } : {}), ...(f.chain ? { chain: f.chain } : {}), ...(f.brand ? { brand: f.brand } : {}), ...(f.paint ? { paint: f.paint } : {}), ...(f.board ? { board: f.board } : {}), ...(f.frameHex ? { frameHex: f.frameHex } : {}), ...(nearRoomsOn() ? { roomTier: mode === 'rooms' || mode === 'cellRooms' ? 'rooms' as const : 'walls' as const } : {}) };
+      const input0: RetailFrontInput = { template: f.template, seed: b.id, ...(f.word ? { word: f.word } : {}), ...(f.chain ? { chain: f.chain } : {}), ...(f.brand ? { brand: f.brand } : {}), ...(f.paint ? { paint: f.paint } : {}), ...(f.board ? { board: f.board } : {}), ...(f.frameHex ? { frameHex: f.frameHex } : {}), ...(nearRoomsOn() ? { roomTier: mode === 'rooms' || mode === 'cellRooms' ? 'rooms' as const : 'walls' as const } : {}) };
+      // Lane shop-glass-20261212 (`?cellPaneGoods`): the far pane paints the store's own goods, so the cells carry its goods layers.
+      const input: RetailFrontInput = cellPaneGoodsOn() ? { ...input0, ...(f.goods !== undefined ? { goods: f.goods } : {}), ...(f.goods2 !== undefined ? { goods2: f.goods2 } : {}), ...(f.variety !== undefined ? { variety: f.variety } : {}), ...(f.shopRoom !== undefined ? { shopRoom: f.shopRoom } : {}) } : input0;
       const frameRgb = parseHex(storeCellLook(input).frame);
+      // Lane shop-glass-20261212 (shopCellRooms.ts): rooms per cell tile (`?cellRoomCells`), joined across piers
+      // (`?roomGlass`), clipped to the footprint with curve facets glazed (`?roomClip`).
+      const tiled = cellRoomCellsOn(), joinGap = roomGlassOn() ? ROOM_JOIN_PIER_M : undefined, clip = roomClipOn(), onlyTile = mode === 'cellRooms' && tiled ? options.cellTile : undefined;
+      const ringAll = edges.filter(e => !e.hole);
+      const depthClip = clip;
+      // `?roomClip` (note 969841cf, the Reguliersbreestraat corner): a curve's facets are under the door walls' 2.4 m, so
+      // a curved shop corner got no cells at all. A street-facing facet that turns less than CURVE_TURN_MAX_DEG off both
+      // ring neighbours (a curve, not a jog) is glazed like a door wall.
+      const curveFacet = (e: Edge): boolean => {
+        if (!clip || e.len >= CURVE_FACET_MAX_M || e.hole || !streetGrid || streetDistance(e, streetGrid, wallGrid, bi) === Infinity) return false;
+        const i = ringAll.indexOf(e), n = ringAll.length, prev = ringAll[(i - 1 + n) % n], next = ringAll[(i + 1) % n];
+        const turn = (a: Edge, c: Edge) => Math.acos(Math.max(-1, Math.min(1, ((a.x1 - a.x0) * (c.x1 - c.x0) + (a.y1 - a.y0) * (c.y1 - c.y0)) / (a.len * c.len)))) * 180 / Math.PI;
+        return i >= 0 && turn(prev, e) < CURVE_TURN_MAX_DEG && turn(e, next) < CURVE_TURN_MAX_DEG && !hiddenByNeighbour(prev, b) && !hiddenByNeighbour(next, b);
+      };
       let cell = 0;
       for (const q of quads) {
-        if (q.kind !== 'ground' || q.layer !== ground || q.e.hole || !doorAllowed.has(q.e) || hiddenByNeighbour(q.e, b)) continue;
+        if (q.kind !== 'ground' || q.layer !== ground || q.e.hole || !(doorAllowed.has(q.e) || curveFacet(q.e)) || hiddenByNeighbour(q.e, b)) continue;
         // The band stays the run's (runAccentHex: the store's board on a shop-sized run, the plain dark pui on a block's).
         q.tint = [frameRgb[0], frameRgb[1], frameRgb[2], q.tint[3]];
         const taken = [...(retail.cut?.e === q.e ? [retail.cut.cut] : []), ...(retail.cuts?.filter(c => c.e === q.e).map(c => c.cut) ?? [])];
-        const spans = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05));
+        const minM = clip && q.e.len < CURVE_FACET_MAX_M ? CURVE_GLASS_MIN_M : undefined;
+        const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };
+        const spans0 = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare, undefined, minM).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05));
+        // `?roomClip`: a cell whose room the footprint leaves under ROOM_MIN_DEPTH_M deep keeps its painted cell.
+        const spans = depthClip ? spans0.filter(([a0, a1]) => roomDepthIn(fr, a0, a1, ringAll, ROOM.depthM, q.e) >= ROOM_MIN_DEPTH_M) : spans0;
         if (frontGroundProbe.cells && mode === 'walls') { const whole = cellGlassSpans(q.u0, q.u1, q.along0, q.along1, q.e.len, PUI.glassShare, false).filter(([a0, a1]) => !taken.some(c => c.a1 * q.e.len > a0 - 0.05 && c.a0 * q.e.len < a1 + 0.05)); frontGroundProbe.cells(b.id, whole.length, spans.length, spans.reduce((m, [a0, a1]) => m + a1 - a0, 0) - whole.reduce((m, [a0, a1]) => m + a1 - a0, 0)); }
         if (!spans.length) continue;
         const [gz0, gz1] = cellGlassZ(q.z0, q.z1, PUI.riser, PUI.glassTop);
-        const fr = { x0: q.e.x0, y0: q.e.y0, ux: (q.e.x1 - q.e.x0) / q.e.len, uy: (q.e.y1 - q.e.y0) / q.e.len, nx: q.e.nx, ny: q.e.ny };
         for (const [k, [a0, a1]] of spans.entries()) {
           cellCuts.push({ e: q.e, cut: { a0: a0 / q.e.len, a1: a1 / q.e.len, z0: gz0, z1: gz1, other: `${b.id}:cell-glass${cell}` } });
-          cellTris.push(...shopCellFillTris(input, fr, a0, a1, q.z0, gz0, gz1, cell++, oneRoomOn() ? roomShell(spans, () => true, k) : undefined));
+          const tile = tiled ? cellRoomTileOfLocal(fr.x0 + fr.ux * (a0 + a1) / 2, fr.y0 + fr.uy * (a0 + a1) / 2, origin) : undefined;
+          if (onlyTile !== undefined && tile !== onlyTile) { cell++; continue; }
+          const shell = oneRoomOn() ? roomShell(spans, () => true, k, joinGap) : undefined;
+          // A curve's facet glass reaching its quad's end joins the next facet's room: no side wall at the joint.
+          if (shell && minM !== undefined) { if (a0 < q.along0 * q.e.len + 0.05) shell.sides[0] = false; if (a1 > q.along1 * q.e.len - 0.05) shell.sides[1] = false; }
+          const depth = depthClip ? roomDepthIn(fr, shell?.r0 ?? a0, shell?.r1 ?? a1, ringAll, ROOM.depthM, q.e) : undefined;
+          const tris = shopCellFillTris(input, fr, a0, a1, q.z0, gz0, gz1, cell++, shell, depth);
+          if (tile !== undefined) for (const t of tris as SignTri[]) t.paneTile = tile;
+          cellTris.push(...tris);
         }
       }
     }
@@ -2196,7 +2224,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     if (b.rangeOwner && last?.id === b.rangeOwner && last.start + last.count === start) last.count += v - start;
     else ranges.push({ id: b.id, start, count: v - start });
     if (panes.length) { const paneStart = v; for (const t of panes) emitSign(t, 0); ranges.push({ id: `${b.id}${PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
-    if (cellPanes.length) { const paneStart = v; for (const t of cellPanes) emitSign(t, 0); ranges.push({ id: `${b.id}${CELL_PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
+    if (cellPanes.length && cellPanes[0].paneTile !== undefined) {
+      // `?cellRoomCells` (shopCellRooms.ts): one range per z20 tile, hidden as that tile's cellrooms chunk draws.
+      const byTile = new Map<string, SignTri[]>();
+      for (const t of cellPanes) { const l = byTile.get(t.paneTile!); if (l) l.push(t); else byTile.set(t.paneTile!, [t]); }
+      for (const [tile, list] of byTile) { const paneStart = v; for (const t of list) emitSign(t, 0); ranges.push({ id: cellPaneTileId(b.id, tile), start: paneStart, count: v - paneStart }); }
+    } else if (cellPanes.length) { const paneStart = v; for (const t of cellPanes) emitSign(t, 0); ranges.push({ id: `${b.id}${CELL_PANE_SUFFIX}`, start: paneStart, count: v - paneStart }); }
     if (boards.length) { const boardStart = v; for (const t of boards) emitSign(t, 0); ranges.push({ id: `${b.id}${MODEL_FRONT_SUFFIX}`, start: boardStart, count: v - boardStart }); }
   }
   addKind('frontage', signTotal - extrasTotal - gardenTotal);

@@ -9,6 +9,7 @@
 import type { Look } from '../bayTextures.js';
 import type { LookAtlasArrays } from './paintLookAtlas.js';
 import { flushStamp } from '../signFlush.js';
+import { paneFillOn } from '../shopCellRooms.js';
 import { signFlushOn } from '../shopFixFlags.js';
 
 export const LOOK_ATLAS_DIR = 'look-atlas-v1';
@@ -105,7 +106,9 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     if (asked === 'paint' || asked === 'extract') return null;
     if (asked !== 'cache' && /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(url.hostname)) return null;
     // `?signFlush=1` paints the lettering pages differently: its own stored atlas (signFlush.ts).
-    return flushStamp(url.searchParams.get('v'));
+    // `?paneFill=0` (shopCellRooms.ts) paints the goods' glass as before: its own stored atlas.
+    const stamp = flushStamp(url.searchParams.get('v'));
+    return stamp && !paneFillOn() ? `${stamp}~paneFill0` : stamp;
   } catch { return null; }
 }
 

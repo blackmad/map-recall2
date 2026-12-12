@@ -61,6 +61,7 @@ import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DEC
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_GLSL, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
+import { paneFillDefines } from '../shopCellRooms.ts';
 
 // ---------------------------------------------------------------------------
 // Flag
@@ -975,7 +976,8 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
   // glassCostSet flips it in a held page (look/glassReflect.ts glassCostEnabled). Off, `now()` is the variant as given.
   const costLive = !!variant.lit && variant.glassView === undefined && glassViewApplies(variant) && glassCostEnabled();
   const now = (): CityVariant => (costLive ? { ...variant, glassView: glassViewEnabled() } : variant);
-  const defines = variantDefines(variant);
+  // Lane shop-glass-20261212 (`?paneFill`, shopCellRooms.ts): the shop panes' parallax rooms shallow enough to fill the glass.
+  const defines = { ...variantDefines(variant), ...paneFillDefines() };
   const side = variant.side ?? THREE.FrontSide;
   let material: any;
   let recordUniforms: FacadeRecordUniforms | undefined;
