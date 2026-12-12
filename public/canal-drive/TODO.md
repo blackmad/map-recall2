@@ -766,7 +766,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     (the P2 item "Held-camera specs on `settleWorld`" lists 45 that hold the camera). A shared helper in
     `tests/e2e/helpers.ts` (hold, clear the pending aim, park or centre the block) would close it for all of them.
   - Also unexplained: why the last synced subject before the hold was over a kilometre from the route start in two
-    of about fourteen idle frames ([4.9155, 52.3715], [4.8834, 52.3744]).
+    of the five idle frames where it was logged ([4.9155, 52.3715], [4.8834, 52.3744]; the other three were the route
+    start, [4.886507, 52.360116]).
 
 - **`facadeTiles.test.ts`**, "facade tiles planned in the worker … equal the main-thread cut (real Jordaan chunks)".
   - It failed once on CI for a4cbed7d14 (Node 24): tile 0 radius 463.66 against 503.99 on 8413/5384/3195/2.

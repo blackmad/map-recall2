@@ -57,8 +57,8 @@
 - **Cause: the spec, not the render.** The spec holds the camera but never said where the detailed tier (`near:` and
   `extras:` chunks) is. That block follows the rider, and stays where the last live `sync` or a late
   `applyPendingAim` put it before the hold. In the gate run it sat at the pose in the flag-off frame only, which
-  therefore drew dormers, chimneys and gable trims over the mid-field. Before the hold its centre was the route start
-  in most frames and a point over a kilometre away in two others, on an idle machine.
+  therefore drew dormers, chimneys and gable trims over the mid-field. Before the hold its centre was logged in five
+  frames on an idle machine: the route start in three, a point over a kilometre away in two.
 - **Evidence** (round 48 candidate 9f0837d709, committed bundles and world, idle machine): five plain runs give
   1.018–1.052 and round 47 gives 1.016; `curvedFronts=0` and `chunkReturns=0` change nothing; forcing the block to
   the pose in the flag-off frame gives 0.705 (flag-off 1928); the same forced case with the park gives 1.019.
