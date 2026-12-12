@@ -185,6 +185,15 @@ export const DEPTH_POSE_DEFS = [
   // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
   // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
  { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
+  // Lane party-seams (2026-12-12): David's notes at the riders' own poses (context.player through the note's map centre,
+  // heading player.angle + 90). 65294b6d, the "striped gap" between Damstraat's croissant shop (0363100012167922) and its
+  // north-west neighbour (167910); 12d40e24, the see-through slit between AH (0363100012164997) and Mendoza (169178): both a
+  // 6.8 cm BAG edge at the seam that hid itself as a party wall (partySeams.ts). b9fa4591, the windowless red block
+  // seen up Rokin (Industrieele Groote Club, 0363100012165129, a landmark); 7c214fe8, the tan wall on the Dam (Nieuwe Kerk).
+ { name: 'seam-damstraat-65294b6d', at: [4.894761, 52.372222] as LngLat, headingDeg: 215 },
+ { name: 'seam-ah-mendoza-12d40e24', at: [4.883912, 52.373966] as LngLat, headingDeg: 189 },
+ { name: 'dam-blank-red-b9fa4591', at: [4.892908, 52.372013] as LngLat, headingDeg: 29 },
+ { name: 'dam-nieuwe-kerk-wall-7c214fe8', at: [4.892131, 52.373418] as LngLat, headingDeg: 328 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */
