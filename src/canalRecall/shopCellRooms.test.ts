@@ -11,8 +11,14 @@ test('cell glass: the whole panes inside a ground quad, in metres along the edge
   const spans = cellGlassSpans(0, 3, 0, 1, 9, 0.9);
   assert.equal(spans.length, 3);
   assert.ok(Math.abs(spans[0][0] - 0.15) < 1e-9 && Math.abs(spans[0][1] - 2.85) < 1e-9);
-  // A quad cut part-way through a cell keeps only the panes wholly inside it.
-  assert.equal(cellGlassSpans(0.5, 2.5, 0, 1, 6, 0.9).length, 1);
+  // A quad cut part-way through a cell keeps only the panes wholly inside it (the rule off) ...
+  assert.equal(cellGlassSpans(0.5, 2.5, 0, 1, 6, 0.9, false).length, 1);
+  // ... and with cellCutPanes (note ccd27292, Club 204 Overtoom) each cut cell's glass inside the quad too: the first
+  // and last panes run to the quad's ends (3 m cells, the quad from half-way through cell 0 to half-way through cell 2).
+  const cut = cellGlassSpans(0.5, 2.5, 0, 1, 6, 0.9, true);
+  assert.deepEqual(cut.map(([a, b]) => [+a.toFixed(2), +b.toFixed(2)]), [[0, 1.35], [1.65, 4.35], [4.65, 6]]);
+  // A cut piece under CELL_GLASS_MIN_M of glass stays painted.
+  assert.equal(cellGlassSpans(0.9, 2, 0, 1, 3.3, 0.9, true).length, 1);
   // A pane under CELL_GLASS_MIN_M stays painted.
   assert.equal(cellGlassSpans(0, 1, 0, 1, CELL_GLASS_MIN_M * 0.9, 0.9).length, 0);
   const [z0, z1] = cellGlassZ(0, 4, 0.15, 0.24);
@@ -89,4 +95,29 @@ test('shopCellRooms off is byte-identical; a pand with no template front is unto
     assert.deepEqual(Array.from(p1.positions), Array.from(p0.positions));
     assert.deepEqual(Array.from(p1.tints), Array.from(p0.tints));
   } finally { delete g.__canalRecallShopCellRooms; delete g.__canalRecallShop3dInteriors; delete g.__canalRecallShopCornerWrap; }
+});
+
+// Lane shopfront-feedback-20261212 (note ccd27292 "why flat?", Overtoom): Club 204 (pand 0363100012153778), the bike
+// template front 9 m round its point on a 19.8 m run, so the house's painted shop cells stand on either side. The cell
+// its front's end cuts (4.2-7.5 m along the run) and the one past its far end kept painted shelves (no whole pane), a
+// flat poster between the corner's cell room and the store. With `cellCutPanes` both are glass with rooms.
+const CLUB_RING: Array<[number, number]> = [[4.86009, 52.359222], [4.860143, 52.359141], [4.860168, 52.359134], [4.860283, 52.359164], [4.860282, 52.359166], [4.860436, 52.359205], [4.86028, 52.359428], [4.860232, 52.359416], [4.860268, 52.359363], [4.860187, 52.359343], [4.860211, 52.359307], [4.860193, 52.359302], [4.860224, 52.359254], [4.86009, 52.359222]];
+const club = { id: 'NL.IMBAG.Pand.0363100012153778', polygons: [[CLUB_RING]], heightM: 11.3, minHeightM: 0, style: 'c19', wallHex: '#63493e', accentHex: '#22313a', groundHex: '#2f4a3a', plainLayer: 75,
+  layers: { upper: 88, ground: 74, door: 90 }, lid: { hex: '#6e7074', flatLayer: 194 }, shopfront: true, retailFront: { template: 'bike', at: [4.860313, 52.359202], word: 'CLUB 204', bike: { cls: 'premium' } } } as unknown as Parameters<typeof buildChunk>[0][number];
+// Overtoom 9 m south of the front, the side street 8 m west of the corner face.
+const [o0, o1] = [local(4.8597, 52.358965), local(4.8612, 52.359355)], [w0, w1] = [local(4.85996, 52.35940), local(4.86004, 52.35900)];
+const clubStreets = Float32Array.from([...o0, ...o1, ...w0, ...w1]);
+const buildClub = (mode: 'walls' | 'cellRooms', cut: boolean) => {
+  const g2 = g as typeof g & { __canalRecallCellCutPanes?: boolean };
+  g2.__canalRecallShopCellRooms = true; g2.__canalRecallShop3dInteriors = true; g2.__canalRecallCellCutPanes = cut;
+  try { return buildChunk([club], origin, mode, clubStreets); } finally { delete g2.__canalRecallShopCellRooms; delete g2.__canalRecallShop3dInteriors; delete g2.__canalRecallCellCutPanes; }
+};
+
+test('Club 204, Overtoom (note ccd27292): the painted cells the front cuts are glass with rooms, not flat shelves', () => {
+  const panes = (c: ReturnType<typeof buildClub>) => c.ranges.find(r => r.id === club.id + CELL_PANE_SUFFIX)?.count ?? 0;
+  const off = buildClub('walls', false), on = buildClub('walls', true);
+  assert.ok(panes(off) > 0, 'the whole cells already draw panes');
+  assert.ok(panes(on) > panes(off), `cut cells add panes: ${panes(off)} -> ${panes(on)}`);
+  const roomsOff = buildClub('cellRooms', false), roomsOn = buildClub('cellRooms', true);
+  assert.ok(roomsOn.vertexCount > roomsOff.vertexCount, `cut cells add rooms: ${roomsOff.vertexCount} -> ${roomsOn.vertexCount}`);
 });
