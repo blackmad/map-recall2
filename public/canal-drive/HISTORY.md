@@ -150,7 +150,10 @@
       full correction took them to 0.19, a grey-brown. Lab L is kept (the 2026-10-16 brighter palette). Tile
       8411/5383, 169 moved fronts: median C/L 0.50 → 0.37, 90th percentile 0.85 → 0.42. At the three judged
       poses: #ea9060 → #d19b73 (Kwakersstraat, L 68, still light), #a85a44 → #8a675a, #ae837b → #ab8575 (the
-      pink goes). Frames and a blind read are owed once round 47's gate frees the machine.
+      pink goes). City-wide, 21,859 moved fronts: chroma over lightness median 0.38 → 0.37, 90th percentile
+      0.85 → 0.45, median hue 48° → 60°; 20,336 change colour; no front that is brick with the flag off changes.
+      Blind read on these frames: on at 3 of 3 (high) again, colour still "somewhat off" (too light; a little too
+      orange at two, too pink at one). Lightness is the remaining gap and is David's to move.
     - Known misses: two white streets inside brick pools go to brick (40 fronts in Van Tijenbuurt, 67 in Tuindorp
       Nieuwendam-West); one white-panel block that the first rule drew smooth stays brick.
   - `?runBuff=0`: an unmeasured run never draws buff brick (see the pilot below). Blind read at the three poses
