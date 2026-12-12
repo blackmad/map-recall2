@@ -54,6 +54,11 @@ export interface Fill {
   ways: number[];
   /** Water beside the deepest station, not the rims: a culvert. */
   culvert: boolean;
+  /** A footway's fill (or the verge's, id ending ':verge') lifted with culvert fill `of` (planFootways). */
+  of?: string;
+  /** A verge's cross-fall per station: the level rises by `tilt` at `tiltW` metres left of the stations' direction (and falls as much right), linearly, and holds past it. */
+  tilt?: number[];
+  tiltW?: number[];
   /** Water beside the street under the fill (past the street's own half-width) on a DIP_WET_RES_M grid over `bbox` (1: wet), row-major from (bbox[0], bbox[1]): the fill never lifts the ground over water beside the street (a culvert's open light wells stay open). */
   wet?: Uint8Array;
   wetW?: number;
@@ -83,14 +88,15 @@ function sample(points: readonly Vec2[], step: number): Vec2[] {
   return out;
 }
 
-export interface DipStats { ways: number; dips: number; metres: number; /** Fills over a culvert (water beside the deepest station). */ culverts: number; skipped: { long: number; deep: number; slope: number; underpass: number; dry: number } }
-export const emptyDipStats = (): DipStats => ({ ways: 0, dips: 0, metres: 0, culverts: 0, skipped: { long: 0, deep: 0, slope: 0, underpass: 0, dry: 0 } });
+export interface DipStats { ways: number; dips: number; metres: number; /** Fills over a culvert (water beside the deepest station). */ culverts: number; /** Footways lifted beside a culvert fill (planFootways), and those beside one not lifted, by reason. */ footways: number; footSkipped: { filled: number; across: number; level: number; long: number; deep: number; slope: number; underpass: number; descends: number }; skipped: { long: number; deep: number; slope: number; underpass: number; dry: number } }
+export const emptyDipStats = (): DipStats => ({ ways: 0, dips: 0, metres: 0, culverts: 0, footways: 0, footSkipped: { filled: 0, across: 0, level: 0, long: 0, deep: 0, slope: 0, underpass: 0, descends: 0 }, skipped: { long: 0, deep: 0, slope: 0, underpass: 0, dry: 0 } });
 
 /**
  * The fills of `ways` (only those `owns` takes; every bridge way in `ways` is an underpass test). `relief`: the measured
- * relief alone (no fills), scene z.
+ * relief alone (no fills), scene z. `context`: the ways searched for footways beside a culvert fill (planFootways;
+ * default `ways`, null: none).
  */
-export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean = () => false): { fills: Fill[]; stats: DipStats } {
+export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean = () => false, context?: readonly DipWay[] | null): { fills: Fill[]; stats: DipStats } {
   const fills: Fill[] = [], stats = emptyDipStats();
   const bridges = ways.filter(w => isBridge(w.tags));
   for (const chain of dipChains(ways)) {
@@ -127,23 +133,156 @@ export function planStreetDips(ways: readonly DipWay[], relief: HeightFn, wet: (
       for (const br of bridges) for (let q = 0; q + 1 < br.points.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br.points[q], br.points[q + 1])) under = true;
       if (under) { stats.skipped.underpass++; continue; }
       let hw = 0; for (let k = a; k <= b; k++) hw = Math.max(hw, H[k]);
-      const pts = S.slice(a, b + 1), z = pts.map((_, k) => r[a] + (r[b] - r[a]) * k / (b - a)), half = hw + DIP_PAD_M, pad = half + DIP_BLEND_M;
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const p of pts) { x0 = Math.min(x0, p[0] - pad); y0 = Math.min(y0, p[1] - pad); x1 = Math.max(x1, p[0] + pad); y1 = Math.max(y1, p[1] + pad); }
-      const W = Math.ceil((x1 - x0) / DIP_WET_RES_M), Hh = Math.ceil((y1 - y0) / DIP_WET_RES_M), mask = new Uint8Array(W * Hh);
-      let anyWet = false;
-      // Water beside the street (past its own half-width): under the street itself the fill holds (the street is drawn there).
-      const lateral = (x: number, y: number) => { let d = Infinity; for (let k = 0; k + 1 < pts.length; k++) { const A = pts[k], B = pts[k + 1], ex = B[0] - A[0], ey = B[1] - A[1], L = ex * ex + ey * ey || 1, t = Math.max(0, Math.min(1, ((x - A[0]) * ex + (y - A[1]) * ey) / L)); d = Math.min(d, Math.hypot(x - A[0] - t * ex, y - A[1] - t * ey)); } return d; };
-      for (let gy = 0; gy < Hh; gy++) for (let gx = 0; gx < W; gx++) {
-        const x = x0 + (gx + 0.5) * DIP_WET_RES_M, y = y0 + (gy + 0.5) * DIP_WET_RES_M;
-        if (wet(x, y) && lateral(x, y) > hw) { mask[gy * W + gx] = 1; anyWet = true; }
-      }
-      fills.push({ ...(anyWet ? { wet: mask, wetW: W } : {}), id: `${w.id}:${Math.round(S[a][0] * 10)}:${Math.round(S[a][1] * 10)}`, pts, z, half, bbox: [x0, y0, x1, y1], depth, ways: [...new Set(I.slice(a, b + 1))], culvert });
+      const pts = S.slice(a, b + 1), z = pts.map((_, k) => r[a] + (r[b] - r[a]) * k / (b - a));
+      fills.push(shapeFill(`${w.id}:${Math.round(S[a][0] * 10)}:${Math.round(S[a][1] * 10)}`, pts, z, hw, depth, [...new Set(I.slice(a, b + 1))], culvert, wet));
       stats.dips++; stats.metres += len; found = true; if (culvert) stats.culverts++;
     }
     if (found) stats.ways += chain.length;
   }
+  if (context !== null) planFootways(fills, context ?? ways, relief, wet, stats);
   return { fills, stats };
+}
+
+/** A fill over stations `pts` at levels `z`, full to `hw` + DIP_PAD_M, never over water beside the street (past `hw`). */
+function shapeFill(id: string, pts: Vec2[], z: number[], hw: number, depth: number, ways: number[], culvert: boolean, wet: (x: number, y: number) => boolean, of?: string): Fill {
+  const half = hw + DIP_PAD_M, pad = half + DIP_BLEND_M;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const p of pts) { x0 = Math.min(x0, p[0] - pad); y0 = Math.min(y0, p[1] - pad); x1 = Math.max(x1, p[0] + pad); y1 = Math.max(y1, p[1] + pad); }
+  const W = Math.ceil((x1 - x0) / DIP_WET_RES_M), Hh = Math.ceil((y1 - y0) / DIP_WET_RES_M), mask = new Uint8Array(W * Hh);
+  let anyWet = false;
+  // Water beside the street (past its own half-width): under the street itself the fill holds (the street is drawn there).
+  for (let gy = 0; gy < Hh; gy++) for (let gx = 0; gx < W; gx++) {
+    const x = x0 + (gx + 0.5) * DIP_WET_RES_M, y = y0 + (gy + 0.5) * DIP_WET_RES_M;
+    if (wet(x, y) && project(pts, x, y).d > hw) { mask[gy * W + gx] = 1; anyWet = true; }
+  }
+  return { ...(anyWet ? { wet: mask, wetW: W } : {}), id, pts, z, half, bbox: [x0, y0, x1, y1], depth, ways, culvert, ...(of ? { of } : {}) };
+}
+
+/** Nearest point of polyline `pts` to (x, y): distance, station (segment index + t), side (+1 left of the direction). */
+function project(pts: readonly Vec2[], x: number, y: number): { d: number; s: number; side: number } {
+  let best = { d: Infinity, s: 0, side: 0 };
+  for (let k = 0; k + 1 < pts.length; k++) {
+    const A = pts[k], B = pts[k + 1], ex = B[0] - A[0], ey = B[1] - A[1], L = ex * ex + ey * ey || 1, t = Math.max(0, Math.min(1, ((x - A[0]) * ex + (y - A[1]) * ey) / L));
+    const qx = x - A[0] - t * ex, qy = y - A[1] - t * ey, d = Math.hypot(qx, qy);
+    if (d < best.d) best = { d, s: k + t, side: ex * qy - ey * qx >= 0 ? 1 : -1 };
+  }
+  return best;
+}
+
+/** Foot classes lifted with a culvert fill beside them. */
+export const DIP_FOOT_HIGHWAYS = new Set(['footway', 'path', 'pedestrian']);
+/** A footway is beside a culvert fill within this distance of its centreline, running within DIP_CHAIN_TURN_DEG of it. */
+export const DIP_FOOT_REACH_M = 15;
+/** A footway's own dip may be this much deeper than the culvert fill's beside it (AHN's hollow deepens off the street). */
+export const DIP_FOOT_EXTRA_DEPTH_M = 2;
+/** The verge between a lifted footway and the fill is lifted too when its full-fill edges are at most this far apart. */
+export const DIP_FOOT_GAP_MAX_M = 8;
+/** Tags of a way that truly descends (a stair or ramp down, an underpass): never lifted. */
+export function descends(t: Record<string, string>): boolean {
+  const yes = (v?: string) => !!v && v !== 'no';
+  return t.highway === 'steps' || yes(t.tunnel) || yes(t.covered) || yes(t.incline) || yes(t.ramp) || t.footway === 'underpass' || t.location === 'underground' || Number(t.layer) < 0 || Number(t.level) < 0;
+}
+
+/**
+ * Round 5 (coordinator: "an adjacent footway in the same culvert dip should come up with it"): a culvert fill that lifts a
+ * cycle path or carriageway leaves the footway beside it in AHN's hollow, a step down off the lifted street (Lelylaan
+ * footway 1143061883, 10 m south of the cycle path: 1.5 m down to −2.5 m and up again). Each foot chain
+ * (DIP_FOOT_HIGHWAYS, chained as dipChains does) beside a culvert fill over its deepest station gets its own fill: the
+ * chord between the rims of its own measured profile's hollow (trapping-rain-water, as the streets), so it comes up to
+ * the level it holds either side of the culvert, not the street's. The verge between the two full fills is lifted to their
+ * mean (DIP_FOOT_GAP_MAX_M). Not lifted: a chain already filled, a way that descends (descends()), a bridge crossing over
+ * its hollow (an underpass), rims differing by more than DIP_RIM_GRADE, a hollow longer than the fill plus twice
+ * DIP_FOOT_REACH_M or deeper than the fill plus DIP_FOOT_EXTRA_DEPTH_M.
+ */
+function planFootways(fills: Fill[], context: readonly DipWay[], relief: HeightFn, wet: (x: number, y: number) => boolean, stats: DipStats): void {
+  const tags = new Map(context.map(w => [w.id, w.tags]));
+  const primaries = fills.filter(f => f.culvert && !f.of && f.ways.some(id => { const h = tags.get(id)?.highway; return !!h && !DIP_FOOT_HIGHWAYS.has(h); }));
+  if (!primaries.length) return;
+  const filledWays = new Set(fills.flatMap(f => f.ways)), bridges = context.filter(w => isBridge(w.tags));
+  const chains = dipChains(context.filter(w => DIP_FOOT_HIGHWAYS.has(w.tags.highway)));
+  const cos = Math.cos(DIP_CHAIN_TURN_DEG * Math.PI / 180), seen = new Set<string>();
+  for (const P of primaries) {
+    const pr = P.pts.map(p => relief(p[0], p[1]));
+    let low = 0; for (let k = 1; k < P.pts.length; k++) if (P.z[k] - pr[k] > P.z[low] - pr[low]) low = k;
+    const [px0, py0, px1, py1] = P.bbox, R = DIP_FOOT_REACH_M;
+    for (const chain of chains) {
+      if (!chain.some(w => w.points.some((p, i) => i > 0 && Math.max(p[0], w.points[i - 1][0]) > px0 - R && Math.min(p[0], w.points[i - 1][0]) < px1 + R && Math.max(p[1], w.points[i - 1][1]) > py0 - R && Math.min(p[1], w.points[i - 1][1]) < py1 + R))) continue;
+      if (chain.some(w => filledWays.has(w.id))) { if (chain.some(w => !P.ways.includes(w.id))) stats.footSkipped.filled++; continue; }
+      const S0: Vec2[] = [], H0: number[] = [], I0: number[] = [];
+      for (const w of chain) { const pts = sample(w.points, DIP_STEP_M); for (let i = S0.length ? 1 : 0; i < pts.length; i++) { S0.push(pts[i]); H0.push(w.half); I0.push(w.id); } }
+      if (S0.length < 3) continue;
+      // Only the chain's stations near the fill (the relief is ensured there; a hollow longer than this is 'long').
+      const M = Math.ceil(((P.pts.length - 1) * DIP_STEP_M + 2 * R) / DIP_STEP_M) + 2;
+      let c0 = -1; for (let k = 0; k < S0.length && c0 < 0; k++) if (project(P.pts, S0[k][0], S0[k][1]).d <= R) c0 = k;
+      if (c0 < 0) continue;
+      const lo = Math.max(0, c0 - M), hi = Math.min(S0.length, c0 + 2 * M + 1);
+      const S = S0.slice(lo, hi), H = H0.slice(lo, hi), I = I0.slice(lo, hi), n = S.length;
+      if (n < 3) continue;
+      // The chain station beside the fill's deepest station: within reach, over the fill (not past its ends), parallel.
+      let k0 = -1, kd = Infinity;
+      for (let k = 1; k < n - 1; k++) {
+        const q = project(P.pts, S[k][0], S[k][1]);
+        if (q.d > R || q.d <= P.half || q.s <= 0 || q.s >= P.pts.length - 1) continue;
+        const j = Math.min(P.pts.length - 2, Math.floor(q.s)), ex = P.pts[j + 1][0] - P.pts[j][0], ey = P.pts[j + 1][1] - P.pts[j][1];
+        const fx = S[k + 1][0] - S[k - 1][0], fy = S[k + 1][1] - S[k - 1][1];
+        if (Math.abs(ex * fx + ey * fy) < cos * Math.hypot(ex, ey) * Math.hypot(fx, fy)) continue;
+        if (Math.abs(q.s - low) < kd) { kd = Math.abs(q.s - low); k0 = k; }
+      }
+      // Not beside its deepest station: a footway crossing the street, meeting it or running off before the culvert.
+      if (k0 < 0 || kd > 3 / DIP_STEP_M) { stats.footSkipped.across++; continue; }
+      const r = S.map(p => relief(p[0], p[1]));
+      const pre = new Float64Array(n), suf = new Float64Array(n);
+      for (let i = 0; i < n; i++) pre[i] = Math.max(i ? pre[i - 1] : -Infinity, r[i]);
+      for (let i = n - 1; i >= 0; i--) suf[i] = Math.max(i < n - 1 ? suf[i + 1] : -Infinity, r[i]);
+      const sunk = (i: number) => Math.min(pre[i], suf[i]) - r[i] > 0.02;
+      if (!sunk(k0)) { stats.footSkipped.level++; continue; }
+      let a = k0, b = k0;
+      while (a > 0 && sunk(a)) a--;
+      while (b < n - 1 && sunk(b)) b++;
+      if (sunk(a) || sunk(b)) { stats.footSkipped.long++; continue; }
+      const id = `${I[a]}:${Math.round(S[a][0] * 10)}:${Math.round(S[a][1] * 10)}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      let depth = 0;
+      for (let k = a + 1; k < b; k++) depth = Math.max(depth, r[a] + (r[b] - r[a]) * (k - a) / (b - a) - r[k]);
+      if (depth < DIP_MIN_M) { stats.footSkipped.level++; continue; }
+      const len = (b - a) * DIP_STEP_M, ways = [...new Set(I.slice(a, b + 1))];
+      const skip = (why: keyof DipStats['footSkipped']) => { stats.footSkipped[why]++; };
+      if (ways.some(id => descends(tags.get(id) ?? {}))) { skip('descends'); continue; }
+      if (len > (P.pts.length - 1) * DIP_STEP_M + 2 * R) { skip('long'); continue; }
+      if (depth > P.depth + DIP_FOOT_EXTRA_DEPTH_M) { skip('deep'); continue; }
+      if (Math.abs(r[b] - r[a]) > DIP_RIM_GRADE * len + DIP_MIN_M) { skip('slope'); continue; }
+      let under = false;
+      for (const br of bridges) for (let q = 0; q + 1 < br.points.length && !under; q++) for (let k = a; k < b && !under; k++) if (cross(S[k], S[k + 1], br.points[q], br.points[q + 1])) under = true;
+      if (under) { skip('underpass'); continue; }
+      let hw = 0; for (let k = a; k <= b; k++) hw = Math.max(hw, H[k]);
+      const pts = S.slice(a, b + 1), z = pts.map((_, k) => r[a] + (r[b] - r[a]) * k / (b - a));
+      fills.push(shapeFill(id, pts, z, hw, depth, ways, true, wet, P.id));
+      stats.footways++;
+      // The verge between the two full fills, at their mean level, where they are near and both run.
+      const mid: Vec2[] = [], mz: number[] = [], tilt: number[] = [], tiltW: number[] = [], foot: Vec2[] = [];
+      let gap = 0;
+      for (let k = 0; k < pts.length; k++) {
+        const q = project(P.pts, pts[k][0], pts[k][1]);
+        if (q.s <= 0 || q.s >= P.pts.length - 1) continue;
+        const j = Math.min(P.pts.length - 2, Math.floor(q.s)), t = q.s - j, A = P.pts[j], B = P.pts[j + 1];
+        const fx = A[0] + (B[0] - A[0]) * t, fy = A[1] + (B[1] - A[1]) * t, pz = P.z[j] + (P.z[j + 1] - P.z[j]) * t;
+        const g = q.d - P.half - (hw + DIP_PAD_M);
+        if (g <= 0 || g > DIP_FOOT_GAP_MAX_M) continue;
+        gap = Math.max(gap, g);
+        const near = P.half / q.d, far = 1 - (hw + DIP_PAD_M) / q.d, m = (near + far) / 2;
+        mid.push([fx + (pts[k][0] - fx) * m, fy + (pts[k][1] - fy) * m]); mz.push((z[k] + pz) / 2);
+        tilt.push((z[k] - pz) / 2); tiltW.push(g / 2); foot.push(pts[k]);
+      }
+      // Rising from the fill's full edge to the footway's: signed by the footway's side of the verge's own direction.
+      for (let k = 0; k < mid.length; k++) {
+        const A = mid[Math.max(0, k - 1)], B = mid[Math.min(mid.length - 1, k + 1)];
+        tilt[k] *= (B[0] - A[0]) * (foot[k][1] - mid[k][1]) - (B[1] - A[1]) * (foot[k][0] - mid[k][0]) >= 0 ? 1 : -1;
+      }
+      // Full across the gap (the edges meet the two fills' full widths), falling from one level to the other.
+      if (mid.length >= 2) fills.push({ ...shapeFill(`${id}:verge`, mid, mz, gap / 2 - DIP_PAD_M, 0, [], true, wet, P.id), tilt, tiltW });
+    }
+  }
 }
 
 const pkey = (p: Vec2) => `${Math.round(p[0] * 10)}:${Math.round(p[1] * 10)}`;
@@ -196,6 +335,10 @@ export function fillAt(f: Fill, x: number, y: number, r: number): number {
     const d = Math.hypot(x - a[0] - tc * dx, y - a[1] - tc * dy);
     if (d < best) {
       best = d; z = f.z[i] + (f.z[i + 1] - f.z[i]) * tc;
+      if (f.tilt && f.tiltW) {
+        const tw = f.tiltW[i] + (f.tiltW[i + 1] - f.tiltW[i]) * tc, u = Math.min(1, d / (tw || 1)) * (dx * (y - a[1]) - dy * (x - a[0]) >= 0 ? 1 : -1);
+        z += (f.tilt[i] + (f.tilt[i + 1] - f.tilt[i]) * tc) * u;
+      }
       // Past the fill's first or last station the level falls back to the relief (the rims are on it already).
       const over = (i === 0 && t < 0 ? -t : i === n - 2 && t > 1 ? t - 1 : 0) * Math.sqrt(L);
       endW = 1 - smooth01(over / DIP_BLEND_M);
@@ -213,7 +356,7 @@ export function fillAt(f: Fill, x: number, y: number, r: number): number {
 export const STREET_DIPS_EXTRACT = 'street-dips-v1';
 export interface DipCellsManifest { version: 1; source: string; cells: string[] }
 /** A fill as stored: coordinates at 1 cm, levels at 1 mm, the water mask run-length coded (zeros first). */
-export interface StoredFill { id: string; pts: number[]; z: number[]; half: number; bbox: [number, number, number, number]; depth: number; ways: number[]; culvert: boolean; wet?: { w: number; runs: number[] } }
+export interface StoredFill { id: string; pts: number[]; z: number[]; half: number; bbox: [number, number, number, number]; depth: number; ways: number[]; culvert: boolean; of?: string; tilt?: number[]; tiltW?: number[]; wet?: { w: number; runs: number[] } }
 export interface DipCellFile { version: 1; fills: StoredFill[] }
 
 const r2 = (v: number) => Math.round(v * 100) / 100, r3 = (v: number) => Math.round(v * 1000) / 1000;
@@ -226,7 +369,7 @@ export function storeFill(f: Fill): StoredFill {
     runs.push(n);
     wet = { w: f.wetW, runs };
   }
-  return { id: f.id, pts: f.pts.flatMap(p => [r2(p[0]), r2(p[1])]), z: f.z.map(r3), half: r3(f.half), bbox: f.bbox.map(r2) as StoredFill['bbox'], depth: r3(f.depth), ways: f.ways, culvert: f.culvert, ...(wet ? { wet } : {}) };
+  return { id: f.id, pts: f.pts.flatMap(p => [r2(p[0]), r2(p[1])]), z: f.z.map(r3), half: r3(f.half), bbox: f.bbox.map(r2) as StoredFill['bbox'], depth: r3(f.depth), ways: f.ways, culvert: f.culvert, ...(f.of ? { of: f.of } : {}), ...(f.tilt && f.tiltW ? { tilt: f.tilt.map(r3), tiltW: f.tiltW.map(r3) } : {}), ...(wet ? { wet } : {}) };
 }
 export function loadFill(s: StoredFill): Fill {
   const pts: Vec2[] = [];
@@ -237,5 +380,5 @@ export function loadFill(s: StoredFill): Fill {
     let at = 0;
     s.wet.runs.forEach((n, k) => { if (k % 2) wet!.fill(1, at, at + n); at += n; });
   }
-  return { id: s.id, pts, z: s.z, half: s.half, bbox: s.bbox, depth: s.depth, ways: s.ways, culvert: s.culvert, ...(wet ? { wet, wetW: s.wet!.w } : {}) };
+  return { id: s.id, pts, z: s.z, half: s.half, bbox: s.bbox, depth: s.depth, ways: s.ways, culvert: s.culvert, ...(s.of ? { of: s.of } : {}), ...(s.tilt && s.tiltW ? { tilt: s.tilt, tiltW: s.tiltW } : {}), ...(wet ? { wet, wetW: s.wet!.w } : {}) };
 }

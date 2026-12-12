@@ -14,14 +14,14 @@ import { prepareWays, resolvePriorSidewalks, type LocalWay } from './streets.js'
 import { laneStrips, planLaneStrips } from './laneStrips.js';
 import { emptyMesh } from './drape.js';
 import { findStopIslands, isStop, TRAM_PLATFORMS_FILE } from './stopIslands.js';
-import { DIP_BLEND_M, fillAt, loadFill, planStreetDips, storeFill, STREET_DIPS_EXTRACT, type DipCellFile, type DipWay } from './streetDips.js';
+import { DIP_BLEND_M, descends, fillAt, loadFill, planStreetDips, storeFill, STREET_DIPS_EXTRACT, type DipCellFile, type DipWay } from './streetDips.js';
 import type { Vec2 } from './surface.js';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
-test('laneStrips and stopIslands are on by default (=0 turns each off, integrator round 47); streetDips stays opt-in', () => {
-  for (const t of ['laneStrips', 'stopIslands'] as const) {
+test('laneStrips, stopIslands and streetDips are on by default (=0 turns each off; laneStrips and stopIslands integrator round 47, streetDips round 5)', () => {
+  for (const t of ['laneStrips', 'stopIslands', 'streetDips'] as const) {
     assert.ok((GROUND_TRIALS as readonly string[]).includes(t));
     assert.equal(TRIAL_DEFAULTS_ON.has(t), true);
     assert.equal(trialOn(undefined, t), true);
@@ -29,9 +29,6 @@ test('laneStrips and stopIslands are on by default (=0 turns each off, integrato
     assert.deepEqual(groundTrialFlags(`?${t}=0`), { [t]: false });
     assert.equal(trialOn(groundTrialFlags(`?${t}=0`), t), false);
   }
-  assert.equal(TRIAL_DEFAULTS_ON.has('streetDips'), false);
-  assert.equal(trialOn(undefined, 'streetDips'), false);
-  assert.equal(trialOn(groundTrialFlags('?streetDips=1'), 'streetDips'), true);
 });
 
 /** A cell's input, its ways and road index as buildCell prepares them. */
@@ -148,20 +145,68 @@ test('streetDips: a short dry hollow is filled, a long dry one is not, a culvert
   assert.ok(Number.isNaN(fillAt(f, 72, f.half + DIP_BLEND_M + 0.5, r)));
 });
 
-test('6aefafbb Cornelis Lelylaan by BRU0386: the culvert under the street and the cycle paths is filled, the sunken footways are not (streetDips)', async () => {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, trials: { streetDips: true } });
+test('streetDips round 5: a footway beside a culvert fill comes up with it to its own rims, unless it descends', () => {
+  const way = (id: number, pts: Vec2[], tags: Record<string, string>, half = 4): DipWay => ({ id, points: pts, half, tags });
+  const road = way(1, [[0, 0], [200, 0]], { highway: 'cycleway' }, 1.5);
+  // The hollow runs across the road and the footway 8 m beside it (AHN's culvert hollow), deeper off the road (past
+  // DIP_DEPTH_MAX_M under the footway, so it is no street dip of its own); the footway's rims 0.4 m higher.
+  const hollow = (x: number) => (x > 50 && x < 94 ? -2.5 * Math.sin(Math.PI * (x - 50) / 44) : 0);
+  const relief = (x: number, y: number) => hollow(x) * (y < -4 ? 1.7 : 1) + (y < -4 ? 0.4 : 0);
+  const wet = (x: number, y: number) => Math.abs(x - 72) < 4 && y > 8 && y < 20;
+  const walk = (tags: Record<string, string> = {}) => way(2, [[0, -8], [200, -8]], { highway: 'footway', ...tags }, 1);
+  const on = planStreetDips([road, walk()], relief, wet);
+  const foot = on.fills.filter(f => f.ways.includes(2));
+  assert.equal(foot.length, 1); assert.equal(foot[0].of, on.fills.find(f => f.ways.includes(1))!.id); assert.equal(on.stats.footways, 1);
+  assert.ok(foot[0].z.every(z => Math.abs(z - 0.4) < 0.05), 'at its own rims (0.4), not the path\'s (0)');
+  // The verge between: from the path's level to the footway's, no step.
+  const verge = on.fills.find(f => f.id === `${foot[0].id}:verge`)!;
+  assert.ok(verge);
+  const g = (y: number) => { let z = relief(72, y); for (const f of on.fills) { const v = fillAt(f, 72, y, relief(72, y)); if (v === v && v > z) z = v; } return z; };
+  for (let y = 0; y > -9; y -= 0.5) assert.ok(Math.abs(g(y - 0.5) - g(y)) < 0.2, `y ${y}: ${g(y).toFixed(2)} -> ${g(y - 0.5).toFixed(2)}`);
+  assert.ok(Math.abs(g(-8) - 0.4) < 0.05 && Math.abs(g(0) - 0) < 0.05);
+  // A footway that descends (a ramp, an underpass, a tunnel), or with no culvert fill beside it, stays down.
+  for (const t of [{ incline: 'down' }, { tunnel: 'yes' }, { layer: '-1' }, { footway: 'underpass' }] as Record<string, string>[]) {
+    assert.ok(descends({ highway: 'footway', ...t }));
+    const r = planStreetDips([road, walk(t)], relief, wet);
+    assert.ok(!r.fills.some(f => f.ways.includes(2)), JSON.stringify(t)); assert.equal(r.stats.footSkipped.descends, t.tunnel ? 0 : 1, JSON.stringify(t)); // a tunnel is no chain at all
+  }
+  assert.ok(!descends({ highway: 'footway' }) && descends({ highway: 'steps' }));
+  assert.ok(!planStreetDips([road, walk()], relief).fills.length, 'dry: no culvert fill, no footway fill');
+  // Off the fill's reach the footway is not beside it.
+  assert.ok(!planStreetDips([road, way(2, [[0, -30], [200, -30]], { highway: 'footway' }, 1)], relief, wet).fills.some(f => f.ways.includes(2)));
+});
+
+test('6aefafbb Cornelis Lelylaan by BRU0386: the culvert under the street and the cycle paths is filled, and the footways beside come up with them (streetDips)', async () => {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true }); // streetDips on by default (round 5)
   await store.init();
   const p = toLocal(4.848452, 52.358243), key = store.cellAt(p[0], p[1]);
   await store.cellInput(key, 0);
   const fills = store.surface.fills.filter(f => Math.hypot(f.pts[0][0] - p[0], f.pts[0][1] - p[1]) < 150);
   assert.ok(fills.some(f => f.culvert && f.ways.includes(122528707)), 'the south cycle path over the culvert');
   assert.ok(fills.some(f => f.culvert && f.ways.includes(7382952)), 'the carriageway over the culvert');
-  for (const id of [1472332072, 1143061883]) assert.ok(!fills.some(f => f.ways.includes(id)), `sunken footway ${id} left as it is`);
+  // Round 5: the footways beside the cycle paths (on the embankment; the steps 1143374067 and 1472330322 go down from
+  // them) sat 2–4 m down in AHN's hollow, a step off the lifted path. Each is lifted with its cycle path's fill, to the
+  // chord of its own measured rims (1.5–2 m), never planned as a street dip of its own (4.1 m deep).
+  for (const [id, path] of [[1472332072, 31464521], [1143061883, 122528709]] as const) {
+    const own = fills.filter(f => f.ways.includes(id));
+    assert.equal(own.length, 1, `footway ${id} lifted once`);
+    const of = fills.find(f => f.id === own[0].of);
+    assert.ok(of?.culvert && of.ways.includes(path), `footway ${id} lifted with cycle path ${path}'s culvert fill`);
+    assert.ok(own[0].z.every(z => z > 1 && z < 2.2), `footway ${id} at its rims' level`);
+    assert.ok(fills.some(f => f.id === `${own[0].id}:verge`), `the verge between footway ${id} and the path`);
+  }
+  // The footway at the culvert: on its rims' line (1.5 m), not 2.5 m down; the verge falls from it to the path.
+  const walk = toLocal(4.848109, 52.357877 - 10.5 / 111200), path = toLocal(4.848109, 52.357877);
+  assert.ok(store.surface.ground(walk[0], walk[1]) > 1.2, `footway at ${store.surface.ground(walk[0], walk[1]).toFixed(2)}`);
+  for (let t = 0; t <= 10; t++) {
+    const q0 = store.surface.ground(path[0], path[1] - t), q1 = store.surface.ground(path[0], path[1] - t - 1);
+    assert.ok(Math.abs(q1 - q0) < 0.4, `no step across the verge (${t} m: ${q0.toFixed(2)} -> ${q1.toFixed(2)})`);
+  }
   // At the cycle path's culvert bottom the ground stands on the rims' line, metres over the relief.
   const bottom = toLocal(4.848020, 52.357876);
   assert.ok(store.surface.ground(bottom[0], bottom[1]) - store.surface.relief(bottom[0], bottom[1]) > 1.5);
-  // Off: the relief.
-  const plain = new GroundStore(read, { parks: true, roads: true, rails: true });
+  // `?streetDips=0`: the relief.
+  const plain = new GroundStore(read, { parks: true, roads: true, rails: true, trials: { streetDips: false } });
   await plain.init(); await plain.cellInput(key, 0);
   assert.equal(plain.surface.fills.length, 0);
   assert.ok(Math.abs(plain.surface.ground(bottom[0], bottom[1]) - plain.surface.relief(bottom[0], bottom[1])) < 1e-9);
