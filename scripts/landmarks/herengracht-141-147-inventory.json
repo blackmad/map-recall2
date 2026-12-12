@@ -1,0 +1,204 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-141-147",
+ "pand": "0363100012176005",
+ "brief": "scripts/landmarks/herengracht-141-147-brief.md",
+ "signature": [
+  "h141-gable",
+  "h141-bands",
+  "h147-hoist"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 20.4,
+   "centre": [
+    4.8888235,
+    52.375337
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000417",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "h141-gable",
+     "kind": "other",
+     "where": "Herengracht 141 (1906): the pointed gable over the left bays with its lights",
+     "approxSizeM": [
+      6.5,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000417",
+     "how": "the 3DBAG gable wall with four lights cut into it; the gable's stone coping and finial not drawn"
+    },
+    {
+     "id": "h141-bands",
+     "kind": "relief",
+     "where": "Herengracht 141: the white stone bands across the red brick",
+     "approxSizeM": [
+      16.3,
+      0.15
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000417",
+     "how": "twelve white bands drawn in the piers between the openings (stripesBetween)"
+    },
+    {
+     "id": "h141-entrance",
+     "kind": "other",
+     "where": "Herengracht 141: the stone entrance under its balcony",
+     "approxSizeM": [
+      4.9,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000417",
+     "how": "stone piers and slab, a rail with posts; the carving and ironwork pattern not drawn"
+    },
+    {
+     "id": "h141-dormers",
+     "kind": "other",
+     "where": "Herengracht 141: the cornice and the two dormers on the mansard",
+     "approxSizeM": [
+      1.8,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000417",
+     "how": "white dormer bodies with slate caps and their lights, the white cornice"
+    },
+    {
+     "id": "h141-lettering",
+     "kind": "lettering",
+     "where": "Herengracht 141: the gilt letters GEBOUW DE KOOPHANDEL over the entrance",
+     "approxSizeM": [
+      4.3,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000417",
+     "skip": {
+      "reason": "too-small",
+      "note": "0.3 m letters, unreadable at the rider's distance across the canal"
+     }
+    },
+    {
+     "id": "h147-hoist",
+     "kind": "other",
+     "where": "Herengracht 147 (rm 1559): the hoist beam with its hood in the middle of the frieze",
+     "approxSizeM": [
+      0.5,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000418",
+     "how": "drawHoistBeam: the beam 0.7 m out of the frieze, its pitched hood"
+    },
+    {
+     "id": "h147-cornice",
+     "kind": "other",
+     "where": "Herengracht 147: the white frieze and cornice (XIXa)",
+     "approxSizeM": [
+      6,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000418",
+     "how": "white frieze and projecting crown"
+    },
+    {
+     "id": "h147-door",
+     "kind": "window-shape",
+     "where": "Herengracht 147: the Empire door with its arched head and fanlight",
+     "approxSizeM": [
+      1.6,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000418",
+     "how": "segmental-headed door, the light over it, white pilasters and lintel"
+    }
+   ]
+  },
+  {
+   "tag": "w02-206",
+   "bearing": 206,
+   "lengthM": 11.4,
+   "centre": [
+    4.889007,
+    52.375073
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-125",
+   "bearing": 125,
+   "lengthM": 7.1,
+   "centre": [
+    4.8889856,
+    52.3752416
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-305",
+   "bearing": 305,
+   "lengthM": 5.5,
+   "centre": [
+    4.889064,
+    52.3751355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00779",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-211",
+   "bearing": 211,
+   "lengthM": 4.6,
+   "centre": [
+    4.888902,
+    52.3751055
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00399",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-36",
+   "bearing": 36,
+   "lengthM": 4.2,
+   "centre": [
+    4.888994,
+    52.375155
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003025_pano_0005_000055",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

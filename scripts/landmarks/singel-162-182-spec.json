@@ -1,0 +1,36 @@
+{
+ "id": "singel-162-182",
+ "name": "Singel 162-182",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 125,
+  "pitchDeg": 12
+ },
+ "bagYear": 1742,
+ "surveyedSource": "BAG pand 0363100012176095 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 10 panden",
+ "identity": {
+  "addresses": "panden 0363100012176095 Singel 162; 0363100012176011 Singel 164; 0363100012176091 Singel 166; 0363100012176010 Singel 168; 0363100012176007 Singel 170-172; 0363100012176008 Singel 174; 0363100012167684 Singel 176; 0363100012167678 Singel 178; 0363100012175925 Singel 180; 0363100012175926 Singel 182 (BAG, monumenten register)",
+  "monuments": "rijksmonumenten 5309 (162), 5310 (164), 5311 (166), 5312 (168), 5313 and 5316 (170-172), 5314 (174), 5315 (176), 5317 (178), 5318 (182)"
+ },
+ "materialOverrides": {
+  "brick": "#644d41",
+  "bronze": "#675144",
+  "red": "#603b33",
+  "greyBrick": "#624e42",
+  "gold": "#60493c",
+  "pink": "#71594a",
+  "ochre": "#4f4640",
+  "copper": "#644e42",
+  "green": "#ba8b6f",
+  "blue": "#2c3f6b",
+  "stone": "#e8e6df",
+  "concrete": "#7e7b75",
+  "frame": "#eceae3",
+  "dark": "#2b2d2f",
+  "slate": "#4a4846"
+ },
+ "attribution": {
+  "title": "Singel 162-182",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE)"
+ }
+}

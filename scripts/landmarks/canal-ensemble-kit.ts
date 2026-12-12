@@ -65,6 +65,13 @@ export type HouseShell = {
    */
   across?: boolean;
   /**
+   * with `across`: the ridge over the middle of the front itself rather than of the main body (lane
+   * mon-herengracht-pass2-20261212: Singel 178's body widens 2.5 m to one side behind a 5.6 m front, which put the ridge 1.3 m
+   * off the bell's axis and the gable window under the slope). The slopes run from the front's ends; body beyond them takes the
+   * eaves. Absent: the body's middle, byte-identical.
+   */
+  acrossOnFront?: boolean;
+  /**
    * lower bays (lane mon-prinsengracht-318-332-20261211: Koolhaas' Prinsengracht 328 keeps its right bay a storey under the
    * left one, a dormer on its roof): the front from `a` to `b` (two points on the front line, local x/z) tops out at `top`;
    * over that stretch the main body is cut down for `depth` m back from the front, its roof rising `rise` m (default 0: a flat
@@ -160,10 +167,12 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
     if (h.across && main.length) {
       // the gable-fronted saddle: slopes across the front from the side walls' eaves to a ridge over its middle
       const uOf = (p: Pt) => (p[0] - st.a[0]) * u[0] + (p[1] - st.a[1]) * u[1], us = main[0][0].map(uOf);
-      const u0 = Math.min(...us), u1 = Math.max(...us), half = (u1 - u0) / 2, uc = (u0 + u1) / 2;
+      const fu = h.acrossOnFront ? main[0][0].filter(p => dOf(p) - d0 < 0.5).map(uOf) : us;
+      const u0 = Math.min(...fu), u1 = Math.max(...fu), half = (u1 - u0) / 2, uc = (u0 + u1) / 2;
       const runA = Math.min(h.run ?? half, half), kA = (h.ridge - h.eaves) / runA;
       height = (p: Pt) => Math.min(h.ridge, h.eaves + kA * Math.max(0, half - Math.abs(uOf(p) - uc)));
-      regions = [[u0 - 1, u0 + runA], ...(runA < half - 1e-3 ? [[u0 + runA, u1 - runA]] : []), [u1 - runA, u1 + 1]]
+      const lo0 = h.acrossOnFront ? Math.min(...us) - 1 : u0 - 1, hi1 = h.acrossOnFront ? Math.max(...us) + 1 : u1 + 1;
+      regions = [[lo0, u0 + runA], ...(runA < half - 1e-3 ? [[u0 + runA, u1 - runA]] : []), [u1 - runA, hi1]]
         .map(([lo, hi]) => clipSlab(main[0][0], uOf, lo, hi));
     }
     // the wing's roof: given, or 3DBAG's highest roof corner of this pand behind the main body, at most the back eaves

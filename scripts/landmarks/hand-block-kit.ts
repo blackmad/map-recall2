@@ -5,6 +5,7 @@ import {addPolys, band, face, flushFaces, opening, resetFaces, sub, type Col, ty
 import {runGrid, type PlaneRunOptions} from '../../src/canalRecall/landmarks/planeRuns';
 import {cutGable, type GableOpening} from './shell-gable-fit';
 import {shutterLeaves, type ShutterOptions} from '../../src/canalRecall/landmarks/shutterLeaves';
+import {hoistBeamParts, type HoistBeamOptions} from '../../src/canalRecall/landmarks/hoistBeam';
 import * as T from 'three';
 
 /**
@@ -44,6 +45,20 @@ export function drawShutters(b: BuildingTools, F: FR, t: number, w: number, y: [
     // put() turns local +z onto the frame's normal: a pre-turned leaf is turned once more by the frame's own angle
     put(b, F.f, g, leaf.hinge, leaf.y0, out, sh.c);
     for (const r of leaf.rails) slab(b, F.f, r.t, r.y, r.w, r.h, r.d, sh.c, out + r.o);
+  }
+}
+/** A hoist beam (hijsbalk, lane mon-herengracht-pass2-20261212): the beam's colour `c`, its hood's `hoodC` (default `c`) and
+ * hook's `hookC` (default `c`), and how far its root stands off the wall face (`out`, default 0) on a gable solid standing
+ * proud; the layout is `hoistBeamParts`. */
+export type HoistBeam = HoistBeamOptions & {c: Col; hoodC?: Col; hookC?: Col; out?: number};
+/** Draws a hoist beam with its underside at `y`, centred at `t` on frame `F` (see `hoistBeamParts`). */
+export function drawHoistBeam(b: BuildingTools, F: FR, t: number, y: number, hb: HoistBeam) {
+  const out = hb.out ?? 0;
+  for (const p of hoistBeamParts(t, y, hb)) {
+    const g = new T.BoxGeometry(p.w, p.h, p.d);
+    if (p.tilt) g.rotateZ(p.tilt);
+    g.translate(0, 0, p.d / 2);
+    put(b, F.f, g, p.t, p.y + p.h / 2, out + p.o, p.part === 'hood' ? hb.hoodC ?? hb.c : p.part === 'hook' ? hb.hookC ?? hb.c : hb.c);
   }
 }
 /** A pointed (two-centred) arch head over an opening: springs at `spring`, apex at the opening's top; `seg` arc segments a

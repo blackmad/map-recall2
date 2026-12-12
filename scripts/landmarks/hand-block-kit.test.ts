@@ -1204,3 +1204,57 @@ test('bad input throws', () => {
   assert.throws(() => shutterLeaves(0, 1, [1, 1]));
   assert.throws(() => shutterLeaves(0, 1, [0, 1], {open: 200}));
 });
+
+// ---- hoist beam (src/canalRecall/landmarks/hoistBeam.ts; lane mon-herengracht-pass2-20261212) ----------------------------
+import {hoistBeamParts} from '../../src/canalRecall/landmarks/hoistBeam';
+import {drawHoistBeam} from './hand-block-kit';
+
+test('hoistBeamParts: a bare beam by default, sunk into the wall and reaching out', () => {
+  const [beam, ...rest] = hoistBeamParts(2, 14);
+  assert.equal(rest.length, 0);
+  assert.deepEqual(beam, {part: 'beam', t: 2, w: 0.16, y: 14, h: 0.2, o: -0.1, d: 1, tilt: 0});
+});
+test('hoistBeamParts: a hood of two mirrored boards over the beam, a hook at its end', () => {
+  const p = hoistBeamParts(0, 10, {reach: 1, hood: {pitch: 40, half: 0.3}, hook: {drop: 0.4}});
+  const hood = p.filter(q => q.part === 'hood'), hook = p.find(q => q.part === 'hook')!;
+  assert.equal(hood.length, 2);
+  assert.equal(hood[0].t, -hood[1].t);
+  assert.equal(hood[0].tilt, -hood[1].tilt);
+  assert.ok(hood.every(q => q.y > 10.2 && q.d > 1));
+  assert.ok(hook.y + hook.h === 10 && hook.o > 0.8 && hook.o < 1);
+  assert.throws(() => hoistBeamParts(0, 10, {reach: 0}));
+  assert.throws(() => hoistBeamParts(0, 10, {hood: {half: 0.05}}));
+});
+test('drawHoistBeam: the beam stands square off the wall face to its reach', () => {
+  const f = {origin: [0, 0] as P2, tangent: [1, 0] as P2, n: [0, 1] as P2}, r = recorder();
+  drawHoistBeam(r.b, {f, len: 10}, 5, 12, {c: 'dark', reach: 0.8});
+  const xs: number[] = [], ys: number[] = [], zs: number[] = [];
+  for (const l of r.log) { const v = l.split(':')[2].split(',').map(Number); for (let i = 0; i < v.length; i += 3) { xs.push(v[i]); ys.push(v[i + 1]); zs.push(v[i + 2]); } }
+  assert.deepEqual([Math.min(...xs), Math.max(...xs)].map(v => +v.toFixed(4)), [4.92, 5.08]);
+  assert.deepEqual([Math.min(...ys), Math.max(...ys)].map(v => +v.toFixed(4)), [12, 12.2]);
+  assert.deepEqual([Math.min(...zs), Math.max(...zs)].map(v => +v.toFixed(4)), [-0.1, 0.8]);
+});
+
+test('houseShells acrossOnFront: the gable-fronted ridge over the front, not over a body that widens behind it', async () => {
+  const {houseShells} = await import('./canal-ensemble-kit');
+  // a 6 m front (x 0..6) whose body widens to x = -3 from z = 4 back
+  const c = [[0, 0], [6, 0], [6, 20], [-3, 20], [-3, 4], [0, 4]];
+  const walls = c.map((p, k) => { const q = c[(k + 1) % c.length]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], 12, q[1]], [p[0], 12, p[1]]]]}; });
+  const surfaces = [...walls, {type: 'RoofSurface', rings: [c.map(p => [p[0], 12, p[1]])]}];
+  const pandOf = surfaces.map(() => 0);
+  const street = {a: [0, 0] as [number, number], n: [0, -1] as [number, number]};
+  const o = {depth: 12, eaves: 12, ridge: 15, rear: 6, across: true};
+  const body = houseShells(surfaces, pandOf, [c], street, {0: o});
+  const onFront = houseShells(surfaces, pandOf, [c], street, {0: {...o, acrossOnFront: true}});
+  const ridgeX = (r: typeof body) => [...new Set(r.surfaces.filter(s => s.type === 'RoofSurface').flatMap(s => s.rings[0]).filter(p => p[1] === 15).map(p => Math.round(p[0] * 1e6) / 1e6))];
+  assert.deepEqual(ridgeX(body), [1.5]);
+  assert.deepEqual(ridgeX(onFront), [3]);
+  // the front wall peaks over its own middle; the roof still covers the whole body (no part of the plan left open)
+  const front = onFront.surfaces.filter(s => s.type === 'WallSurface' && s.rings[0].every(p => p[2] === 0));
+  assert.ok(front.some(s => s.rings[0].some(p => p[0] === 3 && p[1] === 15)));
+  const roofArea = (r: typeof body) => r.surfaces.filter(s => s.type === 'RoofSurface').reduce((a, s) => {
+    const g = s.rings[0]; let A = 0; for (let i = 0; i < g.length; i++) { const p = g[i], q = g[(i + 1) % g.length]; A += p[0] * q[2] - q[0] * p[2]; } return a + Math.abs(A) / 2; }, 0);
+  assert.ok(Math.abs(roofArea(onFront) - roofArea(body)) < 1e-6);
+  // absent: byte-identical
+  assert.deepEqual(houseShells(surfaces, pandOf, [c], street, {0: {...o, acrossOnFront: undefined}}), body);
+});
