@@ -2,7 +2,7 @@
 // pool table, then brick; twins keep their openings; off is today's draw exactly.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modernVocabulary } from '../modernFacades.ts';
+import { BRICK_MIN_CHROMA, chromaOf, modernVocabulary } from '../modernFacades.ts';
 import { contemporaryLookFor } from '../contemporaryFamily.ts';
 import { BAY_STYLES, bayPreset } from '../bayLook.ts';
 import { POSTWAR_RUN_COUNT, postwarRunBrick, postwarRunWall } from './postwarFinish.ts';
@@ -72,8 +72,9 @@ test('a run moves a front toward brick, never to smooth', () => {
     const brick = modernVocabulary(f, undefined, null, brickSeed, true)!;
     if (SMOOTH.has(off.style)) { toBrick++; assert.ok(BRICKS.has(brick.style)); assert.equal(brick.wall, postwarRunWall(brickSeed)!.hex); } else assert.deepEqual(brick, off);
     // A run measured painted counts as no run: a brick front stays brick (today's draw), whatever the pool.
-    const paint = modernVocabulary(f, undefined, null, paintSeed, true)!;
-    assert.deepEqual(paint, modernVocabulary(f, undefined, null, null, true));
+    // (Its seed still names the row, so a swatch drawn for a grey colour may differ from the no-run draw: finish and style agree.)
+    const paint = modernVocabulary(f, undefined, null, paintSeed, true)!, none = modernVocabulary(f, undefined, null, null, true)!;
+    assert.equal(paint.style, none.style);
     if (BRICKS.has(off.style)) { keptBrick++; assert.deepEqual(paint, off); }
     // The reviewed pool table still draws smooth, with or without a painted run; own walls keep their draw.
     const fa = modernVocabulary(f, paintPool, null, paintSeed, true, 'FA03')!;
@@ -94,7 +95,7 @@ test('contemporary: a painted run is no run; a brick run moves a painted draw to
     const none = contemporaryLookFor(f, true), paint = contemporaryLookFor({ ...f, run: paintSeed }, true), brick = contemporaryLookFor({ ...f, run: brickSeed }, true);
     const off = contemporaryLookFor({ ...f, run: brickSeed }, false);
     if (!none || !off) continue;
-    assert.deepEqual(paint, none);
+    assert.equal(paint!.painted, none.painted); assert.equal(paint!.style, none.style);
     if (off.style === 'tall' || off.style === 'band') continue;
     assert.equal(brick!.painted, false);
     if (off.painted) { moved++; assert.equal(brick!.wall, postwarRunWall(brickSeed)!.hex); } else assert.deepEqual(brick, off);
@@ -112,6 +113,41 @@ test('contemporary: off is today; on, an unmeasured draw takes the pool majority
     if (!off.painted) assert.deepEqual(on, off); else { changed++; assert.equal(on.painted, false); assert.equal(on.style, off.style === 'smoothDark' ? 'brickDark' : 'brick', 'the twin: same openings'); }
   }
   assert.ok(changed > 10, `${changed}`);
+});
+
+test('moved to brick, a front takes a brick colour: a grey pool wall or swatch gives way to a post-war brick swatch, seeded on the run', () => {
+  const greyPool = { n: 12, walls: [['#e6e2d8', 1], ['#7a797a', 3]] as [string, number][] } as never;
+  const [brickSeed, brickCode] = Object.entries(TABLE as Record<string, string>).find(([, c]) => c[0] === 'b')!;
+  const paintSeed = Object.entries(TABLE as Record<string, string>).find(([, c]) => c[0] === 'p')![0];
+  let moved = 0, swatched = 0, unchanged = 0;
+  const rowWalls = new Map<string, Set<string>>();
+  for (const [i, id] of ids.entries()) for (const year of [1955, 1972, 1988]) for (const m of [undefined, greyPool]) {
+    const f = facts(id, i, year), off = modernVocabulary(f, m, null, null, false)!, on = modernVocabulary(f, m, null, null, true)!;
+    if (BRICKS.has(off.style)) { unchanged++; assert.deepEqual(on, off, 'brick today keeps its colour, grey or not'); continue; }
+    if (!SMOOTH.has(off.style)) continue;
+    moved++;
+    assert.ok(chromaOf(on.wall) >= BRICK_MIN_CHROMA, `${on.wall} is a brick colour`);
+    if (m) { assert.notEqual(on.wall, '#7a797a'); swatched++; }
+    // A painted run is no run, but its seed still names the row: the row draws one swatch.
+    const inRow = modernVocabulary(f, m, null, paintSeed, true)!;
+    if (m) { const k = `${year}`; rowWalls.set(k, (rowWalls.get(k) ?? new Set()).add(inRow.wall)); }
+    // A run's own brick median stays as measured.
+    assert.equal(modernVocabulary(f, m, null, brickSeed, true)!.wall, `#${brickCode.slice(1)}`);
+  }
+  assert.ok(moved > 50 && swatched > 20 && unchanged > 20, `${moved} ${swatched} ${unchanged}`);
+  for (const [k, walls] of rowWalls) assert.ok(walls.size <= 2, `${k}: one row, one colour per era family draw (${[...walls]})`);
+});
+
+test('contemporary: moved to brick, never a neutral grey from the pool', () => {
+  let moved = 0;
+  for (const [i, id] of ids.entries()) for (const at of [[4.869, 52.368], [4.79, 52.37], [4.95, 52.36]] as const) {
+    const f = { id, year: 2012, heightM: 12, use: 'housing', at };
+    const off = contemporaryLookFor(f, false), on = contemporaryLookFor(f, true);
+    if (!off || !on || !off.painted || on.painted) continue;
+    moved++; assert.ok(chromaOf(on.wall) >= BRICK_MIN_CHROMA, on.wall);
+    void i;
+  }
+  assert.ok(moved > 10, `${moved}`);
 });
 
 test('strength: ?wallSurface=0.5 and =2 scale the mottle; 1 and other on values are as built', async () => {

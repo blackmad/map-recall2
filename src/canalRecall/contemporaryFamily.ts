@@ -25,6 +25,7 @@ import WALLS from './contemporary-walls.json' with { type: 'json' };
 import { unitDraw } from './buurtProfiles/profiles.js';
 import { modernPandWall } from './buurtProfiles/modernPandWalls.js';
 import { postwarFinishOn, postwarRunBrick } from './look/postwarFinish.js';
+import { BRICK_MIN_CHROMA, chromaOf, postwarBrickSwatch } from './modernFacades.js';
 
 export function newbuildFamilyEnabled(): boolean {
   const g = globalThis as { __canalRecallNewbuildFamily?: boolean; location?: { search?: string } };
@@ -130,7 +131,12 @@ export function contemporaryLookFor(f: { id: string; year: number | null; height
     if (runWall) { if (code[0] === 'p') code = `b${runWall.hex.slice(1)}`; }
     else {
       const painted = pool.filter(c => c[0] === 'p').length / pool.length > 0.5, same = pool.filter(c => (c[0] === 'p') === painted);
-      if ((code[0] === 'p') !== painted && same.length) code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];
+      if ((code[0] === 'p') !== painted && same.length) {
+        code = same[Math.floor(unitDraw(f.id, 'contemporary-wall') * same.length)];
+        // Moved to brick: a neutral grey pool wall is not a brick colour; a post-war brick swatch instead (modernFacades.ts
+        // postwarBrickSwatch, contemporary era, seeded on the run, else the pand).
+        if (!painted && chromaOf(`#${code.slice(1)}`) < BRICK_MIN_CHROMA) code = `b${postwarBrickSwatch(f.run ?? f.id, 'contemporary').wall.slice(1)}`;
+      }
     }
     if ((code[0] === 'p') !== (drawn[0] === 'p')) style = ({ brick: 'smooth', brickDark: 'smoothDark', smooth: 'brick', smoothDark: 'brickDark' } as const)[drawnStyle];
   }
