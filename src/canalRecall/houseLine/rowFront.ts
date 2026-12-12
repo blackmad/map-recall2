@@ -307,9 +307,12 @@ export function rowFrontsFromFile(json: { records?: unknown[] }, interim: readon
 const records = new Map<string, RowFrontRecord>();
 const key = (id: string) => String(id).replace(/^NL\.IMBAG\.Pand\./, '').slice(-16);
 /** Install the block's records (Node: scripts/world/pipeline.ts from ROW_FRONT_RECORDS; tests directly). */
-export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); for (const r of list) records.set(key(r.pandId), r); }
+export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); added.clear(); for (const r of list) records.set(key(r.pandId), r); }
 /** Add records under the ones installed: a pand that already has a record keeps it (the centrum look, centrumLook/flag.ts). */
-export function addRowFrontRecords(list: readonly RowFrontRecord[]): number { let n = 0; for (const r of list) if (!records.has(key(r.pandId))) { records.set(key(r.pandId), r); n++; } return n; }
+export function addRowFrontRecords(list: readonly RowFrontRecord[]): number { let n = 0; for (const r of list) if (!records.has(key(r.pandId))) { records.set(key(r.pandId), r); added.add(key(r.pandId)); n++; } return n; }
+/** Pands whose record came in through addRowFrontRecords (the centrum look): their features carry `centrumLook: true`
+ *  (the coarse mesher draws their gables as outlines, threeBuildingFeatures). Empty unless the look is on. */
+const added = new Set<string>();
 export function rowFrontFor(id: unknown): RowFrontRecord | null { return typeof id === 'string' || typeof id === 'number' ? records.get(key(String(id))) ?? null : null; }
 
 /** The browser's records, under the site root (scripts/house-line/row-front/publish-browser.ts writes them). */
@@ -628,7 +631,8 @@ export function withRowFront<T extends Feature>(feature: T): T {
   const family: RowCrownFamily = rec.fallback && !rec.crownFromSkyline ? 'cornice' : rec.crown.family;
   const gable = FAMILY_GABLE[family];
   const { monumentGable, roofShapeTag: _tag, ...rest } = p;
-  const held = typeof monumentGable === 'string' ? { historicGable: monumentGable } : {};
+  // A centrum-look record (addRowFrontRecords) stamps `centrumLook` on every branch below (threeBuildingFeatures' coarse outline).
+  const held = { ...(typeof monumentGable === 'string' ? { historicGable: monumentGable } : {}), ...(added.has(key(rec.pandId)) ? { centrumLook: true } : {}) };
   const sr = p.specRecipe && typeof p.specRecipe === 'object' ? p.specRecipe as Record<string, unknown> : null;
   // House rows (lane R): a series member draws its series' design. A cornice front (the round-1 rows) stands to the
   // series cornice line with the series roof storey behind it; a gabled member takes the record's crown as before.

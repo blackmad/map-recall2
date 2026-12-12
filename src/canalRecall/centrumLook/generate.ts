@@ -56,28 +56,54 @@ export function roofStoreyFor(eavesM: number | null, ridgeM: number | null, roof
   const riseM = +Math.min(ROOF_RISE_M[1], Math.max(ROOF_RISE_M[0], rise)).toFixed(2), material = roofSlot === 'slate' ? 'slate' as const : 'tile' as const;
   return { storey: { kind: 'pitched', riseM, material, dormers: [] }, why: `3DBAG ridge ${ridgeM} m over eaves ${eavesM} m: a pitched roof storey of ${riseM} m (${roofSlot === 'slate' ? 'slate, the roof-facts slot' : 'tile, the period default'})` };
 }
-/** The houses of a split pand (fractions `fr`): each its own wall (a pick from the prior) and crown (the gable share per
- *  house, as a narrow front, under a 3DBAG crown), all on the pand's cornice line `topM`. */
-export function houseSubFronts(fr: readonly number[], f: { pandId: string; widthM: number; topM: number; ridgeM: number | null; year: number | null; able: boolean }, prior: Prior, fallback: JudgedFamily): NonNullable<RowFrontRecord['subFronts']> {
-  const rise = f.ridgeM !== null ? f.ridgeM - f.topM : 0;
+/** A hex lightened or darkened by `f` (0.93 = 7 % darker), per channel. */
+export function shadeHex(hex: string, f: number): string {
+  const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f))));
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+/** The houses of a split pand (fractions `fr`). BAG merges a row of houses into one pand; the houses in it differ, as
+ *  their neighbours on the street do (Prins Hendrikkade 176, David's 2026-12-11 shot: a 27 m slab where the street has
+ *  four fronts). None is stated, so each takes a period default by its own seed:
+ *  - its wall: a tone of the pand's wall (a HOUSE_TONES step, not its neighbour's), or one in five (never the first)
+ *    a painted front from HOUSE_PAINTS;
+ *  - its cornice line: the pand's line `topM`, or stepped down by HOUSE_DROPS_M (the first house and the tallest stay at
+ *    `topM`, so the pand's height is 3DBAG's); a lower front steps down to its line (rowRaisedFronts). Under a pitched
+ *    roof storey (`roofed`) every house keeps `topM`: the roof stands on the series line.
+ *  No gable: none is stated for a house inside a pand. Party-wall breaks part the houses. */
+export const HOUSE_PAINTS = ['#e8e2d4', '#d6cfbf', '#33383a', '#5d625e'] as const;
+export const HOUSE_DROPS_M = [0, 0, 0.8, 1.5, 2.2] as const;
+export const HOUSE_TONES = [0.78, 0.9, 1.12, 1.26] as const;
+export function houseSubFronts(fr: readonly number[], f: { pandId: string; topM: number; wallHex: string; roofed?: boolean }): NonNullable<RowFrontRecord['subFronts']> {
+  const n = fr.length - 1;
+  let prevTone = -1;
   return fr.slice(1).map((a1, i) => {
-    const a0 = fr[i], sw = (a1 - a0) * f.widthM, seed = `${f.pandId}:house:${i}`;
-    const fam = pick(prior.walls, `${seed}:wall`) ?? fallback;
-    const gab = f.able && sw < LIMITS.narrowM && (f.year ?? 1700) < LIMITS.gableBeforeYear && unit(`${seed}:gabled`) < prior.gableShare ? pick(prior.gables, `${seed}:gable`) : undefined;
-    const r = gab ? Math.min(Math.max(rise, LIMITS.gableMinRiseM), FAMILY_RISE[gab] ?? 3.2, LIMITS.gableMaxRiseM) : 0;
-    const subTop = gab ? +Math.min(f.ridgeM ?? f.topM, f.topM + r).toFixed(2) : +f.topM.toFixed(2);
-    return { a0: +a0.toFixed(4), a1: +a1.toFixed(4), wallHex: variedTone(fam, seed), eavesM: +f.topM.toFixed(2), topM: subTop,
-      ...(gab && subTop - f.topM > 0.5 ? { crown: { family: gab, riseM: +(subTop - f.topM).toFixed(2), ...(gab === 'neck' || gab === 'bell' ? { atticWindows: 1 } : {}), dress: 'belt' as const } } : {}) };
+    const u = (k: string) => unit(`${f.pandId}:house:${i}:${k}`);
+    const painted = i > 0 && u('painted') < 0.2;
+    // A brick house's tone is a step of HOUSE_TONES, never its left neighbour's (two alike would read as one front).
+    let tone = Math.floor(u('tone') * HOUSE_TONES.length);
+    if (tone === prevTone) tone = (tone + 1) % HOUSE_TONES.length;
+    prevTone = i === 0 || painted ? -1 : tone;
+    const wallHex = i === 0 ? f.wallHex : painted ? HOUSE_PAINTS[Math.floor(u('paint') * HOUSE_PAINTS.length)] : shadeHex(f.wallHex, HOUSE_TONES[tone]);
+    const drop = i === 0 || n < 2 || f.roofed ? 0 : HOUSE_DROPS_M[Math.floor(u('drop') * HOUSE_DROPS_M.length)];
+    const line = +Math.max(f.topM - drop, f.topM * 0.75).toFixed(2);
+    return { a0: +fr[i].toFixed(4), a1: +a1.toFixed(4), wallHex, eavesM: line, topM: line };
   });
 }
-/** Sub-front fractions for a wide pand: n houses of near-equal width, each varied by up to +-12 % by the pand's id. */
-export function splitFractions(pandId: string, widthM: number, houseM: number): number[] {
+/** A wide pand's houses on whole bays: n houses of about `houseM`, B bays of about BAY_M shared out (2 or more each, the
+ *  extra bays to houses by the pand's id), fractions at bay lines so the pand's even window grid never crosses a party
+ *  wall. Returns the fractions and the bay count. */
+export const BAY_M = 2.4;
+export function splitHouses(pandId: string, widthM: number, houseM: number): { fr: number[]; bays: number; houseBays: number[] } {
   const n = Math.max(2, Math.min(SPLIT.maxN, Math.round(widthM / houseM)));
-  const w = Array.from({ length: n }, (_, i) => 1 + 0.24 * (unit(`${pandId}:split:${i}`) - 0.5)), sum = w.reduce((a, b) => a + b, 0);
-  const out = [0];
-  for (let i = 0; i < n; i++) out.push(+(out[i] + w[i] / sum).toFixed(4));
-  out[n] = 1;
-  return out;
+  const B = Math.max(2 * n, Math.round(widthM / BAY_M));
+  const houseBays = Array.from({ length: n }, () => Math.floor(B / n));
+  const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => unit(`${pandId}:bay:${a}`) - unit(`${pandId}:bay:${b}`));
+  const extra = B - houseBays.reduce((x, y) => x + y, 0);
+  for (let k = 0; k < extra; k++) houseBays[order[k % n]]++;
+  let acc = 0;
+  const fr = [0, ...houseBays.map(b => +((acc += b) / B).toFixed(4))];
+  fr[n] = 1;
+  return { fr, bays: B, houseBays };
 }
 export type Period = 'p1600' | 'p1700' | 'p1800' | 'p1860' | 'all';
 export const periodOfYear = (y: number | null): Period => (y === null || y >= 1860 ? (y === null ? 'p1700' : 'p1860') : y < 1700 ? 'p1600' : y < 1800 ? 'p1700' : 'p1800');
@@ -184,6 +210,9 @@ export interface CentrumTarget {
   wallSample?: string;
   /** The ground storey is a shop (the shopfronts decorator stamped one). */
   shop?: boolean;
+  /** The wall the default path draws for this pand today (look/wallFamilies.ts wallFamilyFor: the run's measured wall,
+   *  the pand's own reading, else the run's brick draw), read, not decided, by the look (stage.ts). */
+  defaultWall?: { hex: string; family: string; painted: boolean; source: string };
 }
 /** Register gable words (roofMesh GableShape / spec gable) -> row crown family. */
 export const REGISTER_FAMILY: Readonly<Record<string, RowCrownFamily>> = {
@@ -216,19 +245,25 @@ export function generateCentrumLook(targets: readonly CentrumTarget[], priors: P
     // The series' one design.
     const glazingKind = pick(prior.glazing, `${sid}:glazing`) ?? 'tall-upper';
     const whiteFrames = unit(`${sid}:frames`) < prior.whiteFrames;
-    const seriesGable = pick(prior.gables, `${sid}:gable`) ?? 'neck';
     const corniceKind = (pick(prior.cornice, `${sid}:cornice`) ?? 'simple') as RowSeriesDraw['cornice'];
     const dressPick = pick(prior.corniceDress as Dist<string>, `${sid}:dress`);
     const corniceDress = dressPick && dressPick !== 'none' ? JSON.parse(dressPick) as RowSeriesDraw['corniceDress'] : undefined;
     const sample = members.map(m => m.wallSample).find(s => !!s && /^#[0-9a-f]{6}$/i.test(s));
     const registerPaint = members.some(m => /stucco|plaster|paint/i.test(m.register?.wallMaterial ?? ''));
     let wallFamily: JudgedFamily, wallWhy: string;
-    if (sample) { wallFamily = brickFromSample(lchOf(sample)); wallWhy = `the series' measured wall sample ${sample} (look/wall-families.json)`; }
+    // The wall first from the street itself: the members' default-path walls (their runs' measured walls or run draws),
+    // so a look front never turns a red-brown run yellow (blind A/B round 1, Nieuwe Prinsengracht). The family below
+    // then only names the finish; each member draws its own default hex.
+    const walled = members.filter(m => m.defaultWall);
+    const seriesWallHex = walled.length ? walled[0].defaultWall!.hex : null;
+    const paintedRun = walled.length > 0 && walled.filter(m => m.defaultWall!.painted).length * 2 > walled.length;
+    if (walled.length * 2 >= members.length && walled.length) { wallFamily = paintedRun ? 'painted-white' : 'brown-brick'; wallWhy = `the street's own wall: the default path's run wall per member (look/wallFamilies.ts wallFamilyFor, ${walled[0].defaultWall!.source})`; }
+    else if (sample) { wallFamily = brickFromSample(lchOf(sample)); wallWhy = `the series' measured wall sample ${sample} (look/wall-families.json)`; }
     else if (registerPaint) {
       const paints = prior.walls.filter(([f]) => PAINT.has(f));
       wallFamily = pick(paints.length ? paints : [['painted-white', 1]] as Dist<JudgedFamily>, `${sid}:wall`)!; wallWhy = def(`the register's painted/stucco finish, the paint family`);
     } else { wallFamily = pick(prior.walls, `${sid}:wall`) ?? 'brown-brick'; wallWhy = def('the wall family'); }
-    const material: 'brick' | 'painted-brick' | 'stucco' = PAINT.has(wallFamily) ? (/stucco|render/.test(wallFamily) ? 'stucco' : 'painted-brick') : 'brick';
+    const material: 'brick' | 'painted-brick' | 'stucco' = walled.length * 2 >= members.length && walled.length ? (paintedRun ? 'painted-brick' : 'brick') : PAINT.has(wallFamily) ? (/stucco|render/.test(wallFamily) ? 'stucco' : 'painted-brick') : 'brick';
     // The series' house width: its narrow members' median front, else the period default.
     const narrowW = members.map(m => m.front.lengthM).filter(w => w >= 3 && w < LIMITS.narrowM);
     const houseM = narrowW.length >= 2 ? median(narrowW) : SPLIT.houseM;
@@ -246,21 +281,20 @@ export function generateCentrumLook(targets: readonly CentrumTarget[], priors: P
       let family: RowCrownFamily = 'cornice', crownWhy: string;
       if (reg && reg !== 'cornice' && able) { family = reg; crownWhy = `the register's ${t.register!.gable} gable, 3DBAG crown ${rise.toFixed(1)} m`; }
       else if (reg) { crownWhy = reg === 'cornice' ? `the register's cornice` : `the register's ${t.register!.gable} gable held: no 3DBAG crown (${rise.toFixed(1)} m)`; }
-      else if (able && narrow && (t.year ?? 1700) < LIMITS.gableBeforeYear && unit(`${sid}:gabled`) < prior.gableShare) {
-        family = seriesGable; crownWhy = def(`gabled (share ${(prior.gableShare * 100).toFixed(0)} % of narrow fronts under a 3DBAG crown, n=${prior.gableN}) and the gable family`);
-      } else crownWhy = able ? def(`a cornice (the gable share ${(prior.gableShare * 100).toFixed(0)} % not drawn for this series)`) : `no 3DBAG crown over the eaves (${rise.toFixed(1)} m): a cornice front`;
+      else crownWhy = `no gable stated (a gable is drawn only where the register states its kind): a cornice front`;
       const gabled = family !== 'cornice';
       // Heights in the pand's own datum: a gable's foot under its apex at the ridge; a cornice at the front top.
       const riseM = gabled ? +Math.min(Math.max(rise, LIMITS.gableMinRiseM), FAMILY_RISE[family] ?? 3.2, LIMITS.gableMaxRiseM).toFixed(2) : 0;
       const topM = gabled ? +Math.min(t.ridgeM ?? top, top + riseM).toFixed(2) : +top.toFixed(2);
       const eavesM = gabled ? +(topM - riseM).toFixed(2) : topM;
       const storeys = Math.max(2, Math.min(7, Math.round(eavesM / prior.pitchM)));
-      // A wide old pand: houses of the series' width, each its own wall (a pick from the prior) and crown (the gable share
-      // per house, as a narrow front), parted by party-wall breaks; the pand keeps its cornice line and its 3DBAG roof.
-      const fr = splits && !gabled ? splitFractions(t.pandId, w, houseM) : null;
-      const subFronts = fr ? houseSubFronts(fr, { pandId: t.pandId, widthM: w, topM: top, ridgeM: t.ridgeM, year: t.year, able }, prior, wallFamily) : undefined;
-      const bays = subFronts ? subFronts.reduce((s, f) => s + beltBays((f.a1 - f.a0) * w), 0) : beltBays(w);
+      // A wide old pand: houses of the series' width on whole bays (houseSubFronts: each its own wall and line, no gable),
+      // parted by party-wall breaks; the pand keeps its 3DBAG roof.
+      const sp = splits && !gabled ? splitHouses(t.pandId, w, houseM) : null;
+      const memberWall = t.defaultWall?.hex ?? seriesWallHex ?? variedTone(wallFamily, t.pandId);
       const roof = roofStoreyFor(eavesM, t.ridgeM, t.roofSlot);
+      const subFronts = sp ? houseSubFronts(sp.fr, { pandId: t.pandId, topM: top, wallHex: memberWall, roofed: roof.storey.kind === 'pitched' }) : undefined;
+      const bays = sp ? sp.bays : beltBays(w);
       // A gabled front's roof rises from the gable's foot to its apex (the saddle behind the gable).
       if (gabled && roof.storey.kind === 'pitched') roof.storey.riseM = +(topM - eavesM).toFixed(2);
       const doorSide = (['left', 'right', 'left', 'right', 'centre'] as const)[Math.floor(unit(`${t.pandId}:door`) * (bays >= 3 ? 5 : 4))];
@@ -282,11 +316,11 @@ export function generateCentrumLook(targets: readonly CentrumTarget[], priors: P
           record: `${LOOK_ID} ${t.buurt} ${t.front.street} series ${sid}`,
           eaves: gabled ? `3DBAG ridge ${t.ridgeM} m, the gable's foot ${riseM} m under it` : `3DBAG front top ${top.toFixed(2)} m (beltLook frontTopM)`,
           crown: crownWhy, storeys: def(`storeys at the measured pitch ${prior.pitchM.toFixed(2)} m`), bays: `the plot width ${w.toFixed(2)} m (beltLook beltBays)`,
-          design: def('glazing, white frames, cornice and dress'), wall: `judged ${wallFamily} (${wallWhy})`, roof: roof.why,
+          design: def('glazing, white frames, cornice and dress'), wall: t.defaultWall ? `the default path's wall ${t.defaultWall.hex} (${t.defaultWall.family}, ${t.defaultWall.source}; look/wallFamilies.ts wallFamilyFor)` : `judged ${wallFamily} (${wallWhy})`, roof: roof.why,
           ...(subFronts ? { subFronts: def(`${subFronts.length} houses of the series' house width ${houseM.toFixed(1)} m on a ${w.toFixed(1)} m pand with no register statement (BAG merges houses); each house's wall family and crown`) } : {}),
         },
         ...(subFronts ? { subFronts } : {}),
-        series, wall: { hex: variedTone(wallFamily, t.pandId), source: 'judged', finish: material }, spanM: +w.toFixed(2),
+        series, wall: { hex: memberWall, source: 'judged', finish: material }, spanM: +w.toFixed(2),
       } as RowFrontRecord);
     }
   }

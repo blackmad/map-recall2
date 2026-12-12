@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPriors, generateCentrumLook, pick, priorFor, roofStoreyFor, splitFractions, SPLIT, type CentrumTarget, type PriorSample } from './generate.ts';
+import { buildPriors, generateCentrumLook, houseSubFronts, pick, priorFor, roofStoreyFor, splitHouses, BAY_M, SPLIT, type CentrumTarget, type PriorSample } from './generate.ts';
 import { isGableless, slabRuns, type CensusPand } from './census.ts';
 import { centrumLookOn } from './flag.ts';
 import { worldV1Enabled } from '../world/worldCells.ts';
+import { addRowFrontRecords, resetRowFront, setRowFrontRecords, withRowFront, type RowFrontRecord } from '../houseLine/rowFront.ts';
 
 const sample = (o: Partial<PriorSample>): PriorSample => ({ look: 'nieuwmarkt-lastage', year: 1720, crown: 'cornice', gableable: true, narrow: true, cornice: 'simple', glazing: 'tall-upper', whiteFrames: true, wallFamily: 'brown-brick', pitchM: 3.6, ...o });
 const PRIORS = buildPriors([
@@ -55,6 +56,7 @@ test('one design per series, own height and width per member, party wall per pan
   const { records } = generateCentrumLook(ts, PRIORS);
   assert.equal(records.length, 4);
   assert.equal(new Set(records.map(r => r.series!.glazing!.kind)).size, 1);
+  assert.equal(new Set(records.map(r => r.wall!.hex)).size >= 1, true);
   assert.equal(new Set(records.map(r => r.series!.look!.whiteFrames)).size, 1);
   assert.equal(new Set(records.map(r => r.series!.id)).size, 1);
   assert.deepEqual(records.map(r => r.topM), [11, 12, 13, 14]);
@@ -74,24 +76,33 @@ test('roof storey: pitched at the 3DBAG rise under a crown, none without one (no
   assert.equal(gable.series!.roofStorey!.riseM, +(gable.topM! - gable.eavesM!).toFixed(2));
 });
 
-test('a wide undated old pand splits into houses with party walls; a stated one does not', () => {
-  const f = splitFractions('p', 27.1, 6.4);
-  assert.equal(f.length, 5);
-  assert.equal(f[0], 0); assert.equal(f[4], 1);
-  for (let i = 1; i < f.length; i++) { const d = f[i] - f[i - 1]; assert.ok(d > 0.19 && d < 0.31, `share ${d}`); }
-  assert.deepEqual(splitFractions('p', 27.1, 6.4), f);
-  const wide = target({ pandId: '0363100012181611', year: 1600, eavesM: 8.7, ridgeM: 13.9, heightM: 12.47, front: { street: 'Prins Hendrikkade', lengthM: 27.1 }, series: 'w' });
+test('a wide undated old pand splits into houses on whole bays; a stated one does not', () => {
+  const sp = splitHouses('p', 27.1, 6.4);
+  assert.equal(sp.houseBays.length, 4);
+  assert.equal(sp.bays, Math.round(27.1 / BAY_M));
+  assert.equal(sp.houseBays.reduce((a, b) => a + b, 0), sp.bays);
+  assert.ok(sp.houseBays.every(b => b >= 2));
+  // Every party wall on a bay line: the even window grid never crosses one.
+  for (const a of sp.fr) assert.ok(Math.abs(a * sp.bays - Math.round(a * sp.bays)) < 1e-3, `break ${a}`);
+  assert.deepEqual(splitHouses('p', 27.1, 6.4), sp);
+  const wide = target({ pandId: '0363100012181611', year: 1600, eavesM: 8.7, ridgeM: 13.9, heightM: 12.47, front: { street: 'Prins Hendrikkade', lengthM: 27.1 }, series: 'w',
+    defaultWall: { hex: '#7a4a3a', family: 'red-brick', painted: false, source: 'run-draw' } });
   const [r] = generateCentrumLook([wide], PRIORS).records;
   assert.equal(r.subFronts!.length, 4);
-  assert.ok(r.subFronts!.every(s => /^#[0-9a-f]{6}$/.test(s.wallHex!)));
-  assert.ok(r.bays! >= 8);
-  assert.match(r.sources.subFronts, /^period-default: /);
-  // The register states this pand (one cornice front): too wide for one front, it is left to the generic path.
+  assert.equal(r.bays, splitHouses(wide.pandId, 27.1, 6.4).bays);
+  assert.equal(r.subFronts![0].wallHex, '#7a4a3a');
+  assert.ok(r.subFronts!.every(f => !f.crown));
+  assert.equal(r.wall!.hex, '#7a4a3a');
+  assert.match(r.sources.wall, /default path/);
   assert.equal(generateCentrumLook([{ ...wide, register: { gable: 'cornice' } }], PRIORS).records.length, 0);
   const stated = generateCentrumLook([{ ...wide, register: { gable: 'cornice' }, front: { street: 'S', lengthM: 14 } }], PRIORS).records;
   assert.equal(stated[0].subFronts, undefined);
-  const late = generateCentrumLook([{ ...wide, year: SPLIT.maxYear + 10 }], PRIORS);
-  assert.equal(late.records.length, 0);
+  assert.equal(generateCentrumLook([{ ...wide, year: SPLIT.maxYear + 10 }], PRIORS).records.length, 0);
+});
+
+test('no gable without a stated kind: unstated narrow old fronts draw cornices', () => {
+  const ts = Array.from({ length: 12 }, (_, i) => target({ pandId: `p${i}`, series: `s${i}` }));
+  assert.ok(generateCentrumLook(ts, PRIORS).records.every(r => r.crown.family === 'cornice'));
 });
 
 test('after 1850, outside the width or height limits: left to the generic path', () => {
@@ -124,4 +135,30 @@ test('flag: off by default; on, the world draws live tiles', () => {
   assert.equal(worldV1Enabled('?centrumLook=1'), false);
   assert.equal(worldV1Enabled('?centrumLook=1&world=v1'), true);
   assert.equal(worldV1Enabled('?centrumLook=0'), true);
+});
+
+test('look records carry the centrumLook stamp (the coarse gable outline); published records do not', () => {
+  const env = process.env.ROW_FRONT;
+  try {
+    process.env.ROW_FRONT = '1'; resetRowFront();
+    const rec = (pandId: string): RowFrontRecord => ({ pandId, eavesM: 11, topM: 11, crown: { family: 'cornice' }, confidence: 0.8, sources: {} });
+    const feat = (id: string) => ({ type: 'Feature', properties: <Record<string, unknown>>{ id: `NL.IMBAG.Pand.${id}`, height: 11, minHeight: 0, constructionYear: 1700 }, geometry: { type: 'Polygon', coordinates: [[[4.9, 52.37], [4.90006, 52.37], [4.90006, 52.3701], [4.9, 52.3701], [4.9, 52.37]]] } });
+    setRowFrontRecords([rec('0363100012000001')]);
+    assert.equal(addRowFrontRecords([rec('0363100012000001'), rec('0363100012000002')]), 1, 'a published record is never replaced');
+    assert.equal(withRowFront(feat('0363100012000001')).properties.centrumLook, undefined);
+    assert.equal(withRowFront(feat('0363100012000002')).properties.centrumLook, true);
+    setRowFrontRecords([rec('0363100012000001')]);
+    assert.equal(withRowFront(feat('0363100012000002')).properties.centrumLook, undefined, 'reset clears the look set');
+  } finally { if (env === undefined) delete process.env.ROW_FRONT; else process.env.ROW_FRONT = env; resetRowFront(); }
+});
+
+test('the houses of a split pand differ: own tone or paint, own line unless a roof storey stands on the series line', () => {
+  const fr = splitHouses('0363100012181611', 27.1, 6.4).fr;
+  const open = houseSubFronts(fr, { pandId: '0363100012181611', topM: 12.09, wallHex: '#7a4a3a' });
+  assert.equal(open[0].wallHex, '#7a4a3a'); assert.equal(open[0].topM, 12.09);
+  assert.ok(new Set(open.map(f => f.wallHex)).size >= 3, 'houses take their own tones');
+  assert.ok(open.every(f => f.topM! <= 12.09 && f.topM! >= 12.09 * 0.75 && f.eavesM === f.topM));
+  const roofed = houseSubFronts(fr, { pandId: '0363100012181611', topM: 12.09, wallHex: '#7a4a3a', roofed: true });
+  assert.ok(roofed.every(f => f.topM === 12.09), 'a roof storey keeps every house on the series line');
+  assert.deepEqual(houseSubFronts(fr, { pandId: '0363100012181611', topM: 12.09, wallHex: '#7a4a3a' }), open, 'deterministic');
 });

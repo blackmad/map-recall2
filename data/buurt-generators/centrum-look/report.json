@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T22:39:57.073Z",
+ "generatedAt": "2026-12-12T00:45:29.253Z",
  "pands": 16168,
  "described": 21963,
  "held": 2343,
@@ -16,61 +16,61 @@
   "AF": {
    "held": 332,
    "generated": 0,
-   "gabled": 94,
+   "gabled": 69,
    "skipped": 921
   },
   "AJ": {
    "held": 0,
    "generated": 209,
-   "gabled": 24,
+   "gabled": 13,
    "skipped": 935
   },
   "AC": {
    "held": 584,
    "generated": 111,
-   "gabled": 242,
+   "gabled": 197,
    "skipped": 840
   },
   "AA": {
    "held": 0,
    "generated": 202,
-   "gabled": 77,
+   "gabled": 60,
    "skipped": 1026
   },
   "AE": {
    "held": 0,
    "generated": 445,
-   "gabled": 121,
+   "gabled": 85,
    "skipped": 614
   },
   "AH": {
    "held": 359,
    "generated": 0,
-   "gabled": 122,
+   "gabled": 69,
    "skipped": 1264
   },
   "AG": {
    "held": 748,
    "generated": 0,
-   "gabled": 247,
+   "gabled": 196,
    "skipped": 927
   },
   "AD": {
    "held": 0,
    "generated": 555,
-   "gabled": 160,
+   "gabled": 120,
    "skipped": 700
   },
   "AB": {
    "held": 320,
    "generated": 0,
-   "gabled": 141,
+   "gabled": 92,
    "skipped": 3172
   },
   "AK": {
    "held": 0,
    "generated": 31,
-   "gabled": 15,
+   "gabled": 14,
    "skipped": 906
   },
   "??": {

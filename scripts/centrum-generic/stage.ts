@@ -22,8 +22,9 @@ import { namedStreets } from '../buurt-generators/generate.ts';
 import { WorldCellReader } from '../../src/canalRecall/world/worldCells.ts';
 import { cellOf } from '../../src/canalRecall/world/cellGrid.ts';
 import { centrumPands, type CentrumWijk } from '../../src/canalRecall/centrumLook/census.ts';
-import { buildPriors, generateCentrumLook, houseSubFronts, priorFor, periodOfYear, splitFractions, roofStoreyFor, SPLIT, HELD_LOOKS, LIMITS, LOOK_REF, type CentrumTarget, type HeldLook, type PriorSample } from '../../src/canalRecall/centrumLook/generate.ts';
+import { buildPriors, generateCentrumLook, houseSubFronts, splitHouses, roofStoreyFor, SPLIT, HELD_LOOKS, LIMITS, LOOK_REF, type CentrumTarget, type HeldLook, type PriorSample } from '../../src/canalRecall/centrumLook/generate.ts';
 import { CENTRUM_LOOK_STAGED_PATH } from '../../src/canalRecall/centrumLook/flag.ts';
+import { wallFamilyFor } from '../../src/canalRecall/look/wallFamilies.ts';
 import type { RowFrontRecord } from '../../src/canalRecall/houseLine/rowFront.ts';
 import type { JudgedFamily } from '../../src/canalRecall/houseSpec/judgedColour.ts';
 
@@ -73,12 +74,14 @@ const fetcher = (async (url: string) => { try { return new Response(fs.readFileS
 const reader = new WorldCellReader(EX, fetcher, 400);
 // The cell pass is the slow part (minutes under load): --cells <file> reuses an earlier run's (each run writes
 // .cache/centrum-generic/cells.json).
-const shop = new Set<string>(), roofSlot = new Map<string, string>();
+const shop = new Set<string>(), roofSlot = new Map<string, string>(), wallIn = new Map<string, [string | null, string | null, string]>();
 const cellsCache = opt('cells');
 if (cellsCache) {
-  const c = readJson(cellsCache) as { shop: string[]; roofSlot: Record<string, string> };
+  const c = readJson(cellsCache) as { v?: number; shop: string[]; roofSlot: Record<string, string>; wall?: Record<string, [string | null, string | null, string]> };
+  if (c.v !== 2) throw Error(`${cellsCache}: an old cells cache (no walls): run without --cells`);
   for (const id of c.shop) shop.add(id);
   for (const [k, v] of Object.entries(c.roofSlot)) roofSlot.set(k, v);
+  for (const [k, v] of Object.entries(c.wall ?? {})) wallIn.set(k, v);
 } else for (const k of new Set(pands.map(p => cellOf(p.ring[0][0], p.ring[0][1]).join('_')))) {
   let cell; try { cell = await reader.cell(k); } catch { continue; }
   for (const b of cell.buildings) {
@@ -86,8 +89,21 @@ if (cellsCache) {
     if (!pandById.has(id)) continue;
     if (s.shopKind && !s.shopQuiet) shop.add(id);
     if (typeof s.roofSlot === 'string') roofSlot.set(id, s.roofSlot);
+    // What the default path's wall reads (threeBuildingFeatures wallRunOf, bayLook wallFamilyFor): run seed, run hex, style.
+    if (typeof s.facadeStyle === 'string') wallIn.set(id, [typeof s.wallRun === 'string' ? s.wallRun : null, typeof s.wallRunHex === 'string' ? s.wallRunHex : null, s.facadeStyle]);
   }
 }
+
+// ---- the wall the default path draws for each pand (look/wallFamilies.ts wallFamilyFor, read only)
+const defaultWall = new Map<string, NonNullable<CentrumTarget['defaultWall']>>();
+for (const p of pands) {
+  const id = norm(p.id), w = wallIn.get(id);
+  if (!w) continue;
+  const n = p.ring.length, at: [number, number] = [p.ring.reduce((s, c) => s + c[0], 0) / n, p.ring.reduce((s, c) => s + c[1], 0) / n];
+  const d = wallFamilyFor(p.id, id, p.year, w[2], at, w[0], w[1]);
+  if (d) defaultWall.set(id, { hex: d.hex, family: d.family, painted: d.painted, source: String(d.source) });
+}
+console.error(`default-path walls: ${defaultWall.size}`);
 
 // ---- street rows (fronts and series)
 const rows = districtRows(pands, namedStreets(), { singles: true });
@@ -96,6 +112,7 @@ for (const r of rows.rows) for (const m of r.members) frontWidth.set(norm(m.pand
 
 // ---- held looks and the priors measured on them
 const held = new Map<string, { look: HeldLook; rec: RowFrontRecord }>();
+let gableToCornice = 0;
 const samples: PriorSample[] = [];
 for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators/${look}/row-front.json`).records as RowFrontRecord[]) {
   const id = norm(rec.pandId), p = pandById.get(id);
@@ -113,11 +130,22 @@ for (const look of HELD_LOOKS) for (const rec of readJson(`data/buurt-generators
     // A held record with no roof storey drew a flat lid at its top; under a 3DBAG crown it takes the pitched roof storey
     // (generate.ts roofStoreyFor; a gabled front's roof from the gable's foot to its apex).
     let out = rec;
-    if (rec.series && (rec.series.roofStorey?.kind ?? 'none') === 'none' && rec.eavesM !== null) {
-      const gabled = rec.crown.family !== 'cornice' && rec.topM !== null && rec.topM - rec.eavesM > 0.5;
-      const roof = roofStoreyFor(rec.eavesM, gabled ? rec.topM : p.ridgeM, roofSlot.get(id));
-      if (roof.storey.kind === 'pitched') out = { ...rec, series: { ...rec.series, roofStorey: roof.storey }, sources: { ...rec.sources, roof: `${LOOK_REF}: ${gabled ? `the gable's apex ${rec.topM} m over its foot ${rec.eavesM} m: the saddle behind it` : roof.why}` } };
+    // A held gable the register does not state is the held look's own draw (its period default): a cornice at the
+    // gable's foot, the roof storey from there to the ridge (blind A/B round 1: invented gable shapes lost).
+    if (rec.crown.family !== 'cornice' && !register.get(id)?.gable && /^period-default/.test(String(rec.sources?.eaves ?? '')) && rec.eavesM !== null) {
+      out = { ...rec, crown: { family: 'cornice' }, topM: rec.eavesM, subFronts: undefined, series: rec.series ? { ...rec.series, cornice: rec.series.cornice === 'none' || !rec.series.cornice ? 'simple' : rec.series.cornice, roofStorey: { kind: 'none' } } : rec.series,
+        sources: { ...rec.sources, crown: `${LOOK_REF}: the held look's ${rec.crown.family} gable is a period default and the register states none: a cornice at its foot ${rec.eavesM} m` } };
+      gableToCornice++;
     }
+    if (out.series && (out.series.roofStorey?.kind ?? 'none') === 'none' && out.eavesM !== null) {
+      const gabled = out.crown.family !== 'cornice' && out.topM !== null && out.topM - out.eavesM! > 0.5;
+      const roof = roofStoreyFor(out.eavesM!, gabled ? out.topM : p.ridgeM, roofSlot.get(id));
+      if (roof.storey.kind === 'pitched') out = { ...out, series: { ...out.series, roofStorey: roof.storey }, sources: { ...out.sources, roof: `${LOOK_REF}: ${gabled ? `the gable's apex ${out.topM} m over its foot ${out.eavesM} m: the saddle behind it` : roof.why}` } };
+    }
+    // A held wall that is a draw (not a photo read) takes the street's own wall instead (blind A/B round 1). Only the
+    // head of the source counts: a draw's tail cites the district's measured brick it was drawn from.
+    const dw = defaultWall.get(id), ws = String(out.sources?.wall ?? '');
+    if (dw && !/photo|measured|reviewed|survey/.test(ws.slice(0, 48))) out = { ...out, wall: { hex: dw.hex, source: 'judged', finish: dw.painted ? 'painted-brick' : 'brick' }, sources: { ...out.sources, wall: `the default path's wall ${dw.hex} (${dw.family}, ${dw.source}; look/wallFamilies.ts wallFamilyFor) over the held draw (${ws.slice(0, 60)})` } };
     held.set(id, { look, rec: out });
   }
 }
@@ -125,18 +153,18 @@ const priors = buildPriors(samples);
 // A held record that is all period default (no photo read: its eaves are a period default, no traced windows or
 // sub-fronts) on a wide old pand drew one front with one window grid over several houses (Prins Hendrikkade 176, 27 m,
 // David's slab): split it as the look splits its own (generate.ts SPLIT, houseSubFronts), keeping its line and design.
+console.error(`held period-default gables drawn as cornices: ${gableToCornice}`);
 let heldSplit = 0;
 for (const [id, h] of held) {
   const p = pandById.get(id)!, rec = h.rec, w = frontWidth.get(id);
   if (!w || rec.subFronts?.length || rec.windows?.length || rec.topM === null || rec.crown.family !== 'cornice') continue;
   if (!/^period-default/.test(String(rec.sources?.eaves ?? '')) || register.get(id)?.gable) continue;
   if (!(w >= SPLIT.minM && w <= SPLIT.maxM && (p.year === null || p.year <= SPLIT.maxYear))) continue;
-  const pr = priorFor(priors, buurtOf.get(p.id)!.slice(0, 2) as CentrumWijk, periodOfYear(p.year));
-  if (!pr) continue;
-  const fr = splitFractions(id, w, SPLIT.houseM);
-  const able = p.eavesM !== null && p.ridgeM !== null && p.ridgeM - p.eavesM >= LIMITS.gableMinRiseM && p.roofCode !== 1 && p.roofCode !== 2;
-  const subFronts = houseSubFronts(fr, { pandId: id, widthM: w, topM: rec.topM, ridgeM: p.ridgeM, year: p.year, able }, pr.prior, 'brown-brick');
-  held.set(id, { look: h.look, rec: { ...rec, subFronts, spanM: +w.toFixed(2), sources: { ...rec.sources, subFronts: `period-default: ${LOOK_REF}: ${subFronts.length} houses on a ${w.toFixed(1)} m pand of all period defaults (BAG merges houses), walls and crowns from the ${pr.ref} prior` } } });
+  const sp = splitHouses(id, w, SPLIT.houseM);
+  const subFronts = houseSubFronts(sp.fr, { pandId: id, topM: rec.topM, wallHex: rec.wall?.hex ?? '#7a4a3a', roofed: rec.series?.roofStorey?.kind === 'pitched' });
+  const look = rec.series?.look ? { ...rec.series.look, bays: sp.bays } : undefined;
+  held.set(id, { look: h.look, rec: { ...rec, subFronts, bays: sp.bays, spanM: +w.toFixed(2), ...(rec.series ? { series: { ...rec.series, ...(look ? { look } : {}), ...(rec.series.door ? { door: { ...rec.series.door, bays: sp.bays, index: Math.min(rec.series.door.index, sp.bays - 1) } } : {}) } } : {}),
+    sources: { ...rec.sources, subFronts: `period-default: ${LOOK_REF}: ${subFronts.length} houses (${sp.houseBays.join('+')} bays) on a ${w.toFixed(1)} m pand of all period defaults (BAG merges houses), each its own wall (a tone of the pand's, or one in five painted) and cornice line (HOUSE_DROPS_M)` } } });
   heldSplit++;
 }
 console.error(`held records split into houses: ${heldSplit}`);
@@ -151,7 +179,7 @@ for (const r of rows.rows) for (const s of r.series) for (const m of s.members) 
   targets.push({
     pandId: id, wijk, buurt: buurtOf.get(p.id)!, year: p.year, eavesM: p.eavesM, ridgeM: p.ridgeM, heightM: p.heightM ?? null, roofCode: p.roofCode ?? null,
     front: { street: m.front.street, lengthM: m.front.lengthM }, row: r.id, series: s.id,
-    ...(register.has(id) ? { register: register.get(id) } : {}), ...(walls.has(id) ? { wallSample: walls.get(id) } : {}), shop: shop.has(id), roofSlot: roofSlot.get(id) ?? null,
+    ...(register.has(id) ? { register: register.get(id) } : {}), ...(walls.has(id) ? { wallSample: walls.get(id) } : {}), shop: shop.has(id), roofSlot: roofSlot.get(id) ?? null, ...(defaultWall.has(id) ? { defaultWall: defaultWall.get(id) } : {}),
   });
 }
 for (const u of rows.unplaced) if (!described.has(norm(u.id)) && !held.has(norm(u.id))) skipped.push({ pandId: norm(u.id), reason: u.reason });
@@ -160,7 +188,7 @@ skipped.push(...gen.skipped);
 const records = [...[...held.values()].map(h => ({ ...h.rec, pandId: norm(h.rec.pandId) })), ...gen.records].sort((a, b) => (a.pandId < b.pandId ? -1 : 1));
 
 fs.mkdirSync(OUT, { recursive: true });
-if (!cellsCache) fs.mkdirSync('.cache/centrum-generic', { recursive: true }), fs.writeFileSync('.cache/centrum-generic/cells.json', JSON.stringify({ shop: [...shop].sort(), roofSlot: Object.fromEntries([...roofSlot].sort()) }));
+if (!cellsCache) fs.mkdirSync('.cache/centrum-generic', { recursive: true }), fs.writeFileSync('.cache/centrum-generic/cells.json', JSON.stringify({ v: 2, shop: [...shop].sort(), roofSlot: Object.fromEntries([...roofSlot].sort()), wall: Object.fromEntries([...wallIn].sort()) }));
 fs.writeFileSync(path.join(OUT, 'row-front.json'), JSON.stringify({ version: 1, district: 'centrum-look', generatedAt: new Date().toISOString().slice(0, 10), records }));
 const byWijk: Record<string, { held: number; generated: number; gabled: number; skipped: number }> = {};
 for (const r of records) { const w = (buurtOf.get(`NL.IMBAG.Pand.${r.pandId}`) ?? buurtOf.get(r.pandId) ?? '??').slice(0, 2); const o = byWijk[w] ??= { held: 0, generated: 0, gabled: 0, skipped: 0 }; held.has(r.pandId) ? o.held++ : o.generated++; if (r.crown.family !== 'cornice') o.gabled++; }
