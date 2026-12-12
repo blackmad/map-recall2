@@ -1,5 +1,33 @@
 # Canal Recall — what is built
 
+## Round 50 (2026-12-12): shop glass and fronts, doors through plinth lines, health practices, depth round 4
+
+- **Depth round 4** (entry below): glass with a view on by default, party seams 321 → 15 on the Dam tiles, H'ART and
+  Amsterdam Museum rebuilt, return ground storeys (third export of the 54 return faces, refused none). The in-game frame
+  at `return-grid-evertsen-91-135` shows the Hudsonhof return's ground storey as a white band with no window or door,
+  where the panorama has a large window, two small ones and a green door: the openings drop between the soup and the
+  installed GLB. Kept (a blank white band is closer than brown brick), but no note or picture claims it; the depth
+  session traces it for round 51 on a browser frame, not Node renders.
+- **Model doors (lane model-fixes, dfbe2662a6).** `hand-block-kit.ts` `cut()` dropped every measured opening that
+  crossed a wall-band line, leaving only the stone surround (David: "door looks wrong", "no door on this last house").
+  Now cut through each face crossed (`facesCrossed`); `Front.bandCut: false` opts out (brede-school-kinkerbuurt,
+  driekoningenstraat-1-17 on gate failures, Leliman Tugela on judgement). 17 GLBs: Prinsengracht 318-332 (its own 1.5 m
+  `concrete` bands and 1.5 m stoop boxes became white souterrains and `stoopFront` flights), Nieuwe Spiegelstraat 6,
+  Westermarkt 1 and 17, and 14 restored by the kit fix alone. Survey: 31 builders with a grey first band over 0.8 m,
+  23 with solid stoop blocks (lane stoops-bases running, photo by photo), 100 doorless numbered-address segments
+  (`HAND_BLOCK_DOORLESS_LOG=1`).
+- **Shop glass (e929a6a0e4)**: rooms kept inside the building, no grey panels or black panes; `roomGlass` held off
+  (its streaks read as opaque white bars at the Amstelstraat). **Chain fronts and specs (fbc66a1dab)**: one front per
+  supermarket, spec fronts held to their own unit and ground storey, chain units on shared pands, corner runs. **Facade
+  fits (4c38a95a27)**: pilasters stop at the board, run ends, shutters clear of doors.
+- **Shop sources (43e3c0beea)**: ATP chains need a BAG shop unit, ATP refreshed 12-05, 25 FSQ health practices
+  (TTH drawn at Bilderdijkstraat 44-H; David asked about Van Oldenbarneveldtstraat 48-A, open). Templates published,
+  trades and refine restaged, spec fit regenerated.
+- **Painted fronts (1aba100f75)** merged behind its flag; the city-wide read continues. **Retirements**: dead review
+  scripts (2a739698ca) and the city-expansion readers (306b58f795).
+- **Gate**: first run 1,120/4 (frontages needed a re-bake after the template publish, buurt pages stale,
+  `partySeams.test.ts` unwired); fixed in 028f158c18.
+
 ## Retired: scripts that read the deleted city-expansion data (2026-12-12)
 
 - **Why.** David, 2026-12-12, third step after the two retirements below. `public/data/city-expansion` was deleted with the Da Costa study on 2026-10-01 (HISTORY, "Da Costa study retired; city-expansion removed"), and the preview packet with the workbench today. Scripts that only read them could no longer run.

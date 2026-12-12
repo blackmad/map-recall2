@@ -15,6 +15,24 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Model and shop follow-ups after round 50 (P1, 2026-12-12)
+
+- **Hudsonhof return openings (depth session).** In game at `return-grid-evertsen-91-135` the stated ground storey is a
+  blank white band; the panorama has a large window, two small ones and a green door. Openings drop between the soup
+  and the installed GLB or loader. Accept on a browser frame at that pose only; the What's New picture waits for it.
+- **Grey bases and stoop blocks (lane stoops-bases running).** 31 builders with a grey first band over 0.8 m, 23 with
+  solid stoop boxes (lists in HISTORY round 50); photo by photo, `stoopFront` / `stoop()`.
+- **Doorless fronts.** `HAND_BLOCK_DOORLESS_LOG=1` finds 100 numbered-address segments without an entrance (heaviest:
+  kloveniersburgwal-29-39, singel-20-34, reade-overtoom-283, prins-hendrikkade-162-170, herengracht-464-474,
+  bloemgracht-63-87). Read them; make the log a warning in `audit:glb` once the count is down.
+- **Band-cut opt-outs** to photo-check: driekoningenstraat-1-17 rustica, brede-school-kinkerbuurt glass halls,
+  Leliman Tugela frieze windows.
+- **TTH dental practice**: drawn at Bilderdijkstraat 44-H; David asked about Van Oldenbarneveldtstraat 48-A. Needs his
+  word on the live address.
+- **HEMA spec front** at pand 1fcd668d: the June panorama shows dark windows, not a HEMA; check the store's date before
+  any picture of it.
+- **Source-data**: merge `lane/shop-sources-20261212` into map-recall2-source-data main.
+
 ## Depth and row colour for ordinary buildings (P1, David approved 2026-12-11) — issue #408
 
 Plan `docs/handoffs/depth-and-row-colour-plan-20261211.md`; briefs `docs/handoffs/lane-depth-*-20261211.md`;
