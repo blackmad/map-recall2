@@ -15,6 +15,7 @@
  */
 import type { ExtraContext, ExtraSink } from './facadeExtraCore.js';
 import { doorSpans, windowSpans } from './facadeOrnaments.js';
+import { DOOR_CLEAR_M, shutterDoorClearOn } from './shutterDoorClear.js';
 
 export const DRESS_FIT_DEFAULT = true;
 
@@ -36,30 +37,9 @@ export function anchorXs(c: ExtraContext): number[] {
   return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x): x is number => x !== null);
 }
 
-/**
- * Shutters clear of the door's surround (lane facade-fits-20261212, feedback triage 2026-12-12b cluster F; notes a32f9c65
- * Amstelstraat "door too close to shutters", edbf13d9 Rokin "shutters overlapping door"). `free()` kept a leaf off the
- * door leaf only, so a shutter beside the door bay's window stood against the door's jamb: the painted door frame
- * (bayTextures.ts doorAt, 14 cm), the dice 'door-surround' jambs (0.2 m) or the 'portiek' piers (0.05 + 0.22 m). With
- * `shutterDoorClear` on, a leaf keeps DOOR_CLEAR_M from each door's leaf (the widest surround, 0.27 m, plus 8 cm of
- * wall); a window whose pair cannot keep it gets no shutters. `?shutterDoorClear=0` (SHUTTER_DOOR_CLEAR=0,
- * `__canalRecallShutterDoorClear = false`) draws them as before, byte for byte.
- */
-export const DOOR_SURROUND_M = 0.27, DOOR_CLEAR_MARGIN_M = 0.08;
-export const DOOR_CLEAR_M = DOOR_SURROUND_M + DOOR_CLEAR_MARGIN_M;
-export const SHUTTER_DOOR_CLEAR_DEFAULT = true;
-export function shutterDoorClearEnabled(search?: string | null, env?: string | null): boolean {
-  const q = search ? /[?&]shutterDoorClear=([01])\b/.exec(search)?.[1] : undefined;
-  const v = q ?? (env === '0' || env === '1' ? env : undefined);
-  return v === undefined ? SHUTTER_DOOR_CLEAR_DEFAULT : v === '1';
-}
-let clearCached: boolean | undefined;
-export function shutterDoorClearOn(): boolean {
-  const g = globalThis as { __canalRecallShutterDoorClear?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
-  if (typeof g.__canalRecallShutterDoorClear === 'boolean') return g.__canalRecallShutterDoorClear;
-  return (clearCached ??= shutterDoorClearEnabled(g.location?.search ?? null, g.process?.env?.SHUTTER_DOOR_CLEAR ?? null));
-}
-
+// Shutters clear of the door's surround: the flag and clearance live in the leaf shutterDoorClear.ts (bayTextures.ts paints
+// the same rule and cannot import this module).
+export { DOOR_CLEAR_M, DOOR_CLEAR_MARGIN_M, DOOR_SURROUND_M, SHUTTER_DOOR_CLEAR_DEFAULT, shutterDoorClearEnabled, shutterDoorClearOn } from './shutterDoorClear.js';
 export const SHUTTER = {
   /** Gap between the window's edge and its shutter, and the shutter's widest leaf (m). */
   gapM: 0.03, maxM: 0.6, minM: 0.25,

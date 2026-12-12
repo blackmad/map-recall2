@@ -24,6 +24,7 @@ import { doorSpans } from '../../src/canalRecall/facadeOrnaments.js';
 import { shopBoardCapTop } from '../../src/canalRecall/shopCornice.js';
 import { SHOP_VERTICALS } from '../../src/canalRecall/shopVerticals.js';
 import { groundShutters } from '../../src/canalRecall/wallDressFit.js';
+import { modelCoveredIds } from '../look/modelCovered.js';
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const short = (id: unknown) => String(id).replace(/^.*\./, '');
@@ -64,7 +65,10 @@ function shutterPlan(c: ExtraContext, on: boolean): string {
   } finally { if (prev === undefined) delete g.__canalRecallShutterDoorClear; else g.__canalRecallShutterDoorClear = prev; }
 }
 
+// Pands a model draws (scripts/look/modelCovered.ts): the game never shows their generic extras; not counted.
+const covered = modelCoveredIds();
 extraUsage.record = (c, used) => {
+  if (covered.has(short(c.id))) return;
   const cap = shopBoardCapTop(c.base, c.layout.groundM);
   if (c.shopfront && c.groundLevel) {
     hit(T.shopWalls, c);

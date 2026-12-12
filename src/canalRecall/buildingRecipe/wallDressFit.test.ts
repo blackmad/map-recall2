@@ -133,3 +133,19 @@ test('a32f9c65 / edbf13d9: shutter leaves keep the door surround\'s clearance; o
   assert.equal(onNear, 0, 'on: no leaf within the clearance');
   assert.ok(onDrawn > 0 && onDrawn < offDrawn, `on: shutters still draw where they fit (${onDrawn} of ${offDrawn} triangles)`);
 });
+
+// Note edbf13d9 (Rokin, pand 0363100012165110 in the frame: dark shutters touching every door frame) is the painted cell,
+// not the dice 3D part: a canal door cell paints the window beside the door after the door, its left leaf (0.4 of the
+// window's width, from 0.46 to 0.06 of it to the left) over the door's 14 px surround.
+test('edbf13d9: the painted door-cell window\'s leaves come against the door; the rule leaves them out', async () => {
+  const { bayDoorGeometry, bayDoorWindowGeometry, BAY_PX } = await import('../bayTextures.ts');
+  const { paintedShuttersClear, DOOR_CLEAR_PX } = await import('../shutterDoorClear.ts');
+  for (const v of [{ archetype: 'canal', kind: 'groundDoor', windows: 2, shape: 'rect', shutters: true, paintedFrames: false }, { archetype: 'canal', kind: 'groundDoor', windows: 2, shape: 'rect', shutters: true, paintedFrames: false, trimDensity: 'restrained', head: 'stone-flat' }] as const) {
+    const d = bayDoorGeometry(v as never), g = bayDoorWindowGeometry(v as never, 'photo');
+    const x = BAY_PX * g.axis - g.width / 2, leftLeafStart = x - g.width * 0.46;
+    assert.ok(leftLeafStart < d.x + d.width + 14 + 1e-6, `the left leaf (${leftLeafStart.toFixed(0)} px) starts on the door's painted surround (${(d.x + d.width + 14).toFixed(0)} px)`);
+    assert.equal(paintedShuttersClear(x, g.width, [d.x, d.x + d.width]), false, 'so the pair is left out');
+  }
+  assert.equal(paintedShuttersClear(300, 100, [0, 100]), true, 'a window well clear of the door keeps its leaves');
+  assert.equal(DOOR_CLEAR_PX, 35);
+});
