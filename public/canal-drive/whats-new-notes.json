@@ -3,6 +3,22 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Sharper shop signs",
+        "text": "Painted lettering on shop boards used to go soft once you came close, such as FREEWHEEL and SWAPFIETS on the Bilderdijkstraat. On a computer the boards now keep their letters sharp up close. Phones keep the old lettering for now.",
+        "where": [
+            4.87065,
+            52.37026
+        ],
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-crisp-letters/sharper-shop-boards-bilderdijkstraat.webp",
+                "alt": "The FREEWHEEL and SWAPFIETS boards on the Bilderdijkstraat before and after: blurred letters on top, sharp letters below",
+                "caption": "Before, after"
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
         "title": "Windows on corner side walls",
         "text": "Where a block of houses ends at a street corner, its side wall used to stand as blank brick above the shops. A side wall of 3 m or more that faces the street now has windows on its upper storeys, and the ground floor stays plain. 86 walls in 54 blocks changed, about 785 m, among them the Xenos corner on the Bilderdijkstraat, the Hudsonhof and the Willemsparkweg.",
         "where": [

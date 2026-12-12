@@ -5,7 +5,7 @@
 // a small array of their own; the facade shader samples it for a lettering layer (roofTier.ts FACADE_TIER_GLSL,
 // CRISP_LETTERS) and the atlas for everything else. `?crispLetters=2` adds the chain logo pages
 // (CHAIN_LOGO_PAGES, 13 since the 2026-12-11 repack).
-// The desktop default is CRISP_LETTERS_DESKTOP_DEFAULT (0: the aerial pose's program/GPU ceilings, lane crisp-letters-20261212).
+// The desktop default is CRISP_LETTERS_DESKTOP_DEFAULT (1 since 2026-12-12, David raised the aerial ceilings).
 // Off (`?crispLetters=0`, touch) no define, no texture and no uniform value change: every program and buffer is as before.
 import { retailLogoLayer } from '../retailLogos.js';
 import { CHAIN_LOGO_BASE, TYPE_BASE } from '../retailPages.js';
@@ -25,7 +25,7 @@ type G = { location?: { search?: string }; matchMedia?: (q: string) => { matches
  * and resident GPU 473 -> 484 MB (ceiling 480), so it stays 0 until that is resolved or the ceiling is raised (David's
  * call). One constant flips it: touch pointers stay 0, `?crispLetters=0` turns it off, Node and workers stay 0.
  */
-export const CRISP_LETTERS_DESKTOP_DEFAULT: 0 | 1 | 2 = 0;
+export const CRISP_LETTERS_DESKTOP_DEFAULT: 0 | 1 | 2 = 1;
 
 /** 0 off, 1 the logo atlases and type faces (5 pages), 2 also the chain logo pages. Touch pointers: always 0. */
 export function crispLettersLevel(): 0 | 1 | 2 {

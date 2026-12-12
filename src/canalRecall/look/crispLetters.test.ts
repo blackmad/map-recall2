@@ -44,7 +44,7 @@ test('crispLetters off: no define, and the shader text only adds an #ifdef block
 });
 
 // Lane crisp-letters-20261212 (David 2026-12-12, "why still blurry text for swapfiets? (maybe others?)"): a desktop page
-// takes CRISP_LETTERS_DESKTOP_DEFAULT (0 for now: aerial-marineterrein program/GPU ceilings); `?crispLetters=0` turns it
+// takes CRISP_LETTERS_DESKTOP_DEFAULT (1 since David raised the aerial ceilings 2026-12-12); `?crispLetters=0` turns it
 // off; touch pointers stay 0; Node and workers (no matchMedia) stay 0.
 test('crispLetters default: desktop pages take the default, =0 is off, touch and non-pages stay 0', () => {
   const page = <T>(search: string, coarse: boolean, f: () => T): T => {
@@ -56,7 +56,7 @@ test('crispLetters default: desktop pages take the default, =0 is off, touch and
       G.matchMedia = prev.matchMedia;
     }
   };
-  assert.equal(CRISP_LETTERS_DESKTOP_DEFAULT, 0, 'off until the aerial-marineterrein ceilings allow it');
+  assert.equal(CRISP_LETTERS_DESKTOP_DEFAULT, 1, 'level 1 on desktop (David 2026-12-12)');
   assert.equal(page('?engine=own', false, crispLettersLevel), CRISP_LETTERS_DESKTOP_DEFAULT, 'desktop default');
   assert.equal(page('?engine=own&crispLetters=0', false, crispLettersLevel), 0, '=0 is the off switch');
   assert.equal(page('?crispLetters=2', false, crispLettersLevel), 2);
