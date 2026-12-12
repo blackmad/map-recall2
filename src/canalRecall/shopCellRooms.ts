@@ -17,18 +17,36 @@ export function shopCellRoomsOn(): boolean {
 export const CELL_GLASS_MIN_M = 0.8;
 
 /**
- * The whole glass panes of the painted shop cells on a ground quad: the quad spans cell coordinates [u0, u1] (one unit a
- * cell) over [along0, along1] of an edge `lenM` long; each cell's glass is its middle `glassShare`. Returns the panes
- * wholly inside the quad, as [a0, a1] in metres along the edge, at least CELL_GLASS_MIN_M wide.
+ * Lane shopfront-feedback-20261212 (note ccd27292 "why flat?", Club 204, Overtoom, pand 0363100012153778): a painted
+ * cell the quad cuts part-way (frontGround.ts keeps a cut cell's piece wider than PIER_MAX_M beside a template front,
+ * and a stepped run splits cells at its steps) had no whole pane, so it stayed painted shelves, a flat poster between
+ * the corner's cell room and the store's front. With the rule on, its glass is cut where the quad holds it.
+ * `?cellCutPanes=0` (CELL_CUT_PANES=0, the global set false) turns it off.
  */
-export function cellGlassSpans(u0: number, u1: number, along0: number, along1: number, lenM: number, glassShare: number): Array<[number, number]> {
+export function cellCutPanesOn(): boolean {
+  const g = globalThis as { __canalRecallCellCutPanes?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallCellCutPanes === 'boolean') return g.__canalRecallCellCutPanes;
+  return !/[?&]cellCutPanes=0\b/.test(g.location?.search ?? '') && g.process?.env?.CELL_CUT_PANES !== '0';
+}
+
+/**
+ * The glass panes of the painted shop cells on a ground quad: the quad spans cell coordinates [u0, u1] (one unit a
+ * cell) over [along0, along1] of an edge `lenM` long; each cell's glass is its middle `glassShare`. Returns the panes
+ * inside the quad, as [a0, a1] in metres along the edge, at least CELL_GLASS_MIN_M wide; a cell the quad cuts gives
+ * the part of its glass inside the quad (`cut`, cellCutPanesOn), else nothing.
+ */
+export function cellGlassSpans(u0: number, u1: number, along0: number, along1: number, lenM: number, glassShare: number, cut = cellCutPanesOn()): Array<[number, number]> {
   const lo = Math.min(u0, u1), hi = Math.max(u0, u1);
   if (!(hi - lo > 1e-6)) return [];
   const toA = (u: number) => (along0 + (along1 - along0) * (u - u0) / (u1 - u0)) * lenM;
   const out: Array<[number, number]> = [], side = (1 - glassShare) / 2;
   for (let k = Math.floor(lo + 1e-6); k < hi - 1e-6; k++) {
-    const g0 = k + side, g1 = k + 1 - side;
-    if (g0 < lo - 1e-6 || g1 > hi + 1e-6) continue;
+    let g0 = k + side, g1 = k + 1 - side;
+    if (g0 < lo - 1e-6 || g1 > hi + 1e-6) {
+      if (!cut) continue;
+      g0 = Math.max(g0, lo); g1 = Math.min(g1, hi);
+      if (!(g1 > g0)) continue;
+    }
     const a = toA(g0), z = toA(g1), a0 = Math.min(a, z), a1 = Math.max(a, z);
     if (a1 - a0 >= CELL_GLASS_MIN_M) out.push([a0, a1]);
   }
