@@ -95,7 +95,7 @@ export interface WallPatchReading {
 }
 
 /** The wall a..b (RD) up to `heightM`, rectified out of the equirect seen from `cam` (lng, lat): RGB with void grey where unread. */
-function rectify(img: Rgb8, cam: [number, number], a: Rd, b: Rd, heightM: number) {
+export function rectify(img: Rgb8, cam: [number, number], a: Rd, b: Rd, heightM: number) {
   const len = Math.hypot(b.x - a.x, b.y - a.y), width = Math.max(1, Math.round(len * RETURN_WALL_PPM)), height = Math.max(1, Math.round(heightM * RETURN_WALL_PPM));
   const conv = gridConvergenceDeg(cam), rgb = new Uint8Array(width * height * 3).fill(128);
   const pa = rdToLocal(a, cam), pb = rdToLocal(b, cam), ux = (pb[0] - pa[0]) / len, uy = (pb[1] - pa[1]) / len;

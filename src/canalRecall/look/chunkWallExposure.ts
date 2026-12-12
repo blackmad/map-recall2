@@ -35,9 +35,27 @@ export const CHUNK_WALL_GAIN_RANGE: readonly [number, number] = [0.4, 2.5];
 /** Slots that are the photo-matched wall itself: brick and its accent courses, and rendered (stucco) walls. */
 export const PHOTO_MATCHED_SLOTS: readonly string[] = ['brick', 'accent', 'stucco'];
 
-/** Linear gain on a chunk's walls: to a sunlit white, and from the authored colour to its strip's. */
+/**
+ * The strip-over-drawn ratios the gain trusts: the block-face batch installer's gate (blockFace/batchInstall.ts
+ * BATCH_GATES.stripOverDrawn). Outside it the strip wall is not a reference for the brick and the ratio is not applied
+ * (the chunk keeps its strip white's gain alone). Lane row-palette-tone-20261212: over 396 unmeasured fronts read off
+ * the city panoramas at eye level (scripts/look/unmeasured-wall-survey.ts), the drawn wall over the panorama wall
+ * rose with the applied ratio (median 0.64 under gain 0.9, 1.43 at the 2.5 clamp): the ratio moved walls away from
+ * their photos. 79 of 221 chunks carried one outside the gate (29 above: the Zaanhof strips, sunlit past their trim
+ * white, read 3.35 and drew the dark brown-red brick peach). Without it 41 of the 54 faces read moved closer to their
+ * panoramas, 13 further; the median front went 0.88 -> 0.94 of its panorama, the spread (sd of log) 0.312 -> 0.278.
+ */
+export const CHUNK_STRIP_RATIO_TRUSTED: readonly [number, number] = [0.8, 1.25];
+
+/** The strip-over-drawn ratio applied to a chunk's walls: its record inside CHUNK_STRIP_RATIO_TRUSTED, else 1. */
+export function appliedStripRatio(exposure: WallExposure | null | undefined): number {
+  const r = exposure?.stripOverDrawn;
+  return r == null || r < CHUNK_STRIP_RATIO_TRUSTED[0] || r > CHUNK_STRIP_RATIO_TRUSTED[1] ? 1 : r;
+}
+
+/** Linear gain on a chunk's walls: to a sunlit white, and from the authored colour to its strip's (a trusted ratio only). */
 export function chunkWallGain(exposure: WallExposure | null | undefined): number {
-  const g = (exposure?.white ? measuredWallGain(exposure.white) : FALLBACK_WALL_GAIN) * (exposure?.stripOverDrawn ?? 1);
+  const g = (exposure?.white ? measuredWallGain(exposure.white) : FALLBACK_WALL_GAIN) * appliedStripRatio(exposure);
   return Math.max(CHUNK_WALL_GAIN_RANGE[0], Math.min(CHUNK_WALL_GAIN_RANGE[1], g));
 }
 
