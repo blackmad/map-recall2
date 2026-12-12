@@ -653,7 +653,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // nothing here runs, the cell is byte-identical to before.
   let extras: GroundExtrasStats | undefined;
   if (input.extras) {
-    const built = buildGroundExtras(input.extras, onStreet, lod, drapeBound);
+    const built = buildGroundExtras(input.extras, onStreet, touch ? 1 : lod, drapeBound); // a touch cell draws the fills only, as its doc says
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
     extras = built.stats;
   }
