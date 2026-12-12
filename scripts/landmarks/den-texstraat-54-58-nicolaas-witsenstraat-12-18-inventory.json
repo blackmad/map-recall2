@@ -1,0 +1,138 @@
+{
+ "schemaVersion": 1,
+ "id": "den-texstraat-54-58-nicolaas-witsenstraat-12-18",
+ "pand": "0363100012171189",
+ "brief": "scripts/landmarks/den-texstraat-54-58-nicolaas-witsenstraat-12-18-brief.md",
+ "signature": [
+  "den-texstraat-54-58-north-row",
+  "nicolaas-witsenstraat-16-charcoal-gable",
+  "nicolaas-witsenstraat-18-diaper-wall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 31.2,
+   "centre": [4.895934, 52.3587105],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00862",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-54-58-north-row",
+     "kind": "other",
+     "where": "Den Texstraat 54-58 & Nicolaas Witsenstraat 12 north front",
+     "approxSizeM": [31.2, 14.3],
+     "plan": "modelled",
+     "how": "Brown and red-brown brick Eclectic townhouses with sandstone speklagen, portals and bracketed cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00862"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 16.9,
+   "centre": [4.8961445, 52.3585875],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00854",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenstraat-16-charcoal-gable",
+     "kind": "other",
+     "where": "Nicolaas Witsenstraat 12-18 east front",
+     "approxSizeM": [19.7, 16.3],
+     "plan": "modelled",
+     "how": "Central charcoal-painted #16 flanked by brown-brick #14 and #18, tied by bold horizontal sandstone bands and a stepped gable crown",
+     "seenIn": "recording_2025-07-14_07-34-51_00854"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 14.1,
+   "centre": [4.89603, 52.358518],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00844",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 8.4,
+   "centre": [4.8959307, 52.3586405],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00850",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenstraat-18-diaper-wall",
+     "kind": "relief",
+     "where": "Nicolaas Witsenstraat 18 south end wall",
+     "approxSizeM": [9.7, 14.4],
+     "plan": "modelled",
+     "how": "Brick garden-end flank with dark side door and diamond brick/stone decorative panel",
+     "seenIn": "recording_2025-07-14_07-34-51_00850"
+    }
+   ]
+  },
+  {
+   "tag": "w05-275",
+   "bearing": 275,
+   "lengthM": 7.7,
+   "centre": [4.895932, 52.3585585],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00866",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 6.1,
+   "centre": [4.895732, 52.3586025],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-186",
+   "bearing": 186,
+   "lengthM": 5.8,
+   "centre": [4.8958225, 52.3586175],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-276",
+   "bearing": 276,
+   "lengthM": 5.2,
+   "centre": [4.8959885, 52.3586135],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00867",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

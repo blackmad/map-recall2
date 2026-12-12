@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "den-texstraat-29-43",
+ "pand": "0363100012168126",
+ "brief": "scripts/landmarks/den-texstraat-29-43-brief.md",
+ "signature": [
+  "den-texstraat-29-43-row",
+  "den-texstraat-29-43-erkers-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 15.7,
+   "centre": [4.895269, 52.359002],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 15,
+   "centre": [4.8947445, 52.3589135],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00879",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-29-43-row",
+     "kind": "other",
+     "where": "Den Texstraat 29-43 south front",
+     "approxSizeM": [50.0, 14.4],
+     "plan": "modelled",
+     "how": "Charcoal-painted #29-31, red-brick #33-35 and brown-brick #37-43 townhouses with rusticated souterrains, speklagen and cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00879"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 14,
+   "centre": [4.895264, 52.358884],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00872",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-39-43-brown",
+     "kind": "other",
+     "where": "Den Texstraat 39-43 east half",
+     "approxSizeM": [18.0, 14.3],
+     "plan": "modelled",
+     "how": "Three-storey brick facades with sandstone speklagen, portals and bracketed eaves cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00872"
+    }
+   ]
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 11,
+   "centre": [4.8949615, 52.3589015],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00876",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-29-43-erkers-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Den Texstraat 29, 31, 35, 39, 41 1st-floor bays",
+     "approxSizeM": [2.2, 2.8],
+     "plan": "modelled",
+     "how": "Projecting cream erkers and cantilevered stone balconies with wrought-iron railings",
+     "seenIn": "recording_2025-07-14_07-34-51_00876"
+    }
+   ]
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 9.6,
+   "centre": [4.8947265, 52.359051],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track10_Sphere_00081",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 6.6,
+   "centre": [4.894841, 52.3590175],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-6",
+   "bearing": 6,
+   "lengthM": 4.6,
+   "centre": [4.8951255, 52.359046],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track10_Sphere_00087",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 4,
+   "centre": [4.8951025, 52.3588935],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00873",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-275",
+   "bearing": 275,
+   "lengthM": 4,
+   "centre": [4.8950895, 52.35903],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002050_pano_0000_001742",
+   "capturedAt": "2021-03-19",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "id": "nicolaas-witsenkade-7-14",
+ "pand": "0363100012179375",
+ "brief": "scripts/landmarks/nicolaas-witsenkade-7-14-brief.md",
+ "signature": [
+  "nicolaas-witsenkade-7-14-souterrains",
+  "nicolaas-witsenkade-7-14-erkers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 25.9,
+   "centre": [4.8941585, 52.3584015],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00819",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenkade-7-14-souterrains",
+     "kind": "other",
+     "where": "Nicolaas Witsenkade 7-14 waterfront front",
+     "approxSizeM": [52.0, 18.0],
+     "plan": "modelled",
+     "how": "High grey stone rusticated souterrains, raised stone stoops into recessed arched portals and sandstone speklagen",
+     "seenIn": "recording_2025-07-14_07-34-51_00819"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 15.9,
+   "centre": [4.894359, 52.358462],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00825",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenkade-7-14-erkers",
+     "kind": "balcony-ironwork",
+     "where": "Nicolaas Witsenkade 8-14 1st-floor erkers and balconies",
+     "approxSizeM": [2.3, 3.0],
+     "plan": "modelled",
+     "how": "Projecting cream box erkers topped with wrought-iron balconies and bracketed eaves cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00825"
+    }
+   ]
+  },
+  {
+   "tag": "w03-276",
+   "bearing": 276,
+   "lengthM": 13.6,
+   "centre": [4.8939785, 52.358473],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00812",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 9.2,
+   "centre": [4.894113, 52.358541],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-3",
+   "bearing": 3,
+   "lengthM": 9.1,
+   "centre": [4.8943035, 52.3585345],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

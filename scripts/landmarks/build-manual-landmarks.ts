@@ -984,6 +984,17 @@ import {buildFokkeSimonszstraat2642} from './fokke-simonszstraat-26-42-builder';
 import {buildFokkeSimonszstraat4470} from './fokke-simonszstraat-44-70-builder';
 import {buildLijnbaansgracht365385} from './lijnbaansgracht-365-385-builder';
 import {buildReguliersgracht134136Lijnbaansgracht386394} from './reguliersgracht-134-136-lijnbaansgracht-386-394-builder';
+import {buildWeteringschans8498} from './weteringschans-84-98-builder';
+import {buildWeteringschans100118NicolaasWitsenstraat210} from './weteringschans-100-118-nicolaas-witsenstraat-2-10-builder';
+import {buildDenTexstraat2943} from './den-texstraat-29-43-builder';
+import {buildDenTexstraat4557} from './den-texstraat-45-57-builder';
+import {buildNicolaasWitsenkade714} from './nicolaas-witsenkade-7-14-builder';
+import {buildNicolaasWitsenkade1522} from './nicolaas-witsenkade-15-22-builder';
+import {buildNicolaasWitsenkade2328NicolaasWitsenstraat20} from './nicolaas-witsenkade-23-28-nicolaas-witsenstraat-20-builder';
+import {buildDenTexstraat2638} from './den-texstraat-26-38-builder';
+import {buildDenTexstraat4052} from './den-texstraat-40-52-builder';
+import {buildDenTexstraat5458NicolaasWitsenstraat1218} from './den-texstraat-54-58-nicolaas-witsenstraat-12-18-builder';
+import {buildDenTexstraat1719} from './den-texstraat-17-19-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -2240,6 +2251,17 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='fokke-simonszstraat-44-70')buildFokkeSimonszstraat4470(w,d,helpers);
     else if(id==='lijnbaansgracht-365-385')buildLijnbaansgracht365385(w,d,helpers);
     else if(id==='reguliersgracht-134-136-lijnbaansgracht-386-394')buildReguliersgracht134136Lijnbaansgracht386394(w,d,helpers);
+    else if(id==='weteringschans-84-98')buildWeteringschans8498(w,d,helpers);
+    else if(id==='weteringschans-100-118-nicolaas-witsenstraat-2-10')buildWeteringschans100118NicolaasWitsenstraat210(w,d,helpers);
+    else if(id==='den-texstraat-29-43')buildDenTexstraat2943(w,d,helpers);
+    else if(id==='den-texstraat-45-57')buildDenTexstraat4557(w,d,helpers);
+    else if(id==='nicolaas-witsenkade-7-14')buildNicolaasWitsenkade714(w,d,helpers);
+    else if(id==='nicolaas-witsenkade-15-22')buildNicolaasWitsenkade1522(w,d,helpers);
+    else if(id==='nicolaas-witsenkade-23-28-nicolaas-witsenstraat-20')buildNicolaasWitsenkade2328NicolaasWitsenstraat20(w,d,helpers);
+    else if(id==='den-texstraat-26-38')buildDenTexstraat2638(w,d,helpers);
+    else if(id==='den-texstraat-40-52')buildDenTexstraat4052(w,d,helpers);
+    else if(id==='den-texstraat-54-58-nicolaas-witsenstraat-12-18')buildDenTexstraat5458NicolaasWitsenstraat1218(w,d,helpers);
+    else if(id==='den-texstraat-17-19')buildDenTexstraat1719(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

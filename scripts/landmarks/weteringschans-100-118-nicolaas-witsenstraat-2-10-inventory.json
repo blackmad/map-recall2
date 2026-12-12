@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-100-118-nicolaas-witsenstraat-2-10",
+ "pand": "0363100012179800",
+ "brief": "scripts/landmarks/weteringschans-100-118-nicolaas-witsenstraat-2-10-brief.md",
+ "signature": [
+  "weteringschans-100-116-row",
+  "weteringschans-118-uliveto-awnings",
+  "nicolaas-witsenstraat-2-10-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 28.5,
+   "centre": [4.8954515, 52.3592725],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00613",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-100-116-row",
+     "kind": "other",
+     "where": "Weteringschans 100-116 north front",
+     "approxSizeM": [69.5, 20.5],
+     "plan": "modelled",
+     "how": "Eclectic 4-to-5-storey dark brown and charcoal brick townhouses with sandstone speklagen, stoops, iron balconies and dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00613"
+    }
+   ]
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 19.5,
+   "centre": [4.895524, 52.359138],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-276",
+   "bearing": 276,
+   "lengthM": 16.4,
+   "centre": [4.895154, 52.3592615],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01407",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-100-116-erkers",
+     "kind": "other",
+     "where": "Weteringschans 102-110 projecting erkers",
+     "approxSizeM": [2.3, 2.8],
+     "plan": "modelled",
+     "how": "Cream sandstone/wood 1st-floor bay windows and projecting balcony railings",
+     "seenIn": "recording_2025-07-14_07-34-51_01407"
+    }
+   ]
+  },
+  {
+   "tag": "w04-96",
+   "bearing": 96,
+   "lengthM": 13,
+   "centre": [4.896241, 52.3591885],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00981",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-118-uliveto-awnings",
+     "kind": "canopy",
+     "where": "Weteringschans 118 / Nicolaas Witsenstraat 2 ground floor",
+     "approxSizeM": [12.5, 3.2],
+     "plan": "modelled",
+     "how": "Cream stuccoed shopfront surround and patinated green canvas restaurant awnings",
+     "seenIn": "recording_2025-07-14_07-34-51_00981"
+    }
+   ]
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 8.6,
+   "centre": [4.8961935, 52.3590585],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00980",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenstraat-2-10-corner",
+     "kind": "other",
+     "where": "Nicolaas Witsenstraat 2-8 east front",
+     "approxSizeM": [26.0, 18.2],
+     "plan": "modelled",
+     "how": "Red-brown brick residential and corner commercial fronts with raised stoop, speklagen and bracketed cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00980"
+    }
+   ]
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 7.1,
+   "centre": [4.896124, 52.358821],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00976",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-59a-corner",
+     "kind": "other",
+     "where": "Den Texstraat 59A / Nicolaas Witsenstraat 10 south corner",
+     "approxSizeM": [10.1, 16.2],
+     "plan": "modelled",
+     "how": "Dark brown brick corner townhouse with recessed porch, iron balcony and eaves cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00976"
+    }
+   ]
+  },
+  {
+   "tag": "w07-276",
+   "bearing": 276,
+   "lengthM": 6.6,
+   "centre": [4.895986, 52.358845],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01413",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 4.2,
+   "centre": [4.895154, 52.3592],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

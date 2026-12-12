@@ -1,0 +1,29 @@
+{
+ "id": "weteringschans-100-118-nicolaas-witsenstraat-2-10",
+ "name": "Weteringschans 100-118 & Nicolaas Witsenstraat 2-10",
+ "heightMetres": 22.4,
+ "bagYear": 1879,
+ "galleryView": {
+  "yawDeg": 32,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#68473c",
+  "red": "#7d4436",
+  "greyBrick": "#313439",
+  "stone": "#e3ddd0",
+  "concrete": "#95999c",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#453126",
+  "ochre": "#98553e",
+  "slate": "#3f4247",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179800, 0363100012179799, 0363100012179100, 0363100012179102, 0363100012179797, 0363100012179104, 0363100012179716, 0363100012171227, 0363100012171228, 0363100012171193, 0363100012171197; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/weteringschans-100-118-nicolaas-witsenstraat-2-10-brief.md & weteringschans-100-118-nicolaas-witsenstraat-2-10-inventory.json.",
+ "attribution": {
+  "title": "Weteringschans 100-118 & Nicolaas Witsenstraat 2-10",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

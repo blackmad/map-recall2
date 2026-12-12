@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "den-texstraat-45-57",
+ "pand": "0363100012179792",
+ "brief": "scripts/landmarks/den-texstraat-45-57-brief.md",
+ "signature": [
+  "den-texstraat-45-57-row",
+  "den-texstraat-45-57-erkers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 30.8,
+   "centre": [4.895609, 52.3589825],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 13.1,
+   "centre": [4.895881, 52.3588485],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00863",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-45-57-row",
+     "kind": "other",
+     "where": "Den Texstraat 45-57 south front",
+     "approxSizeM": [41.8, 14.5],
+     "plan": "modelled",
+     "how": "Dark brown and red-brown brick Eclectic townhouses with sandstone speklagen, keystone lintels, recessed portals and eaves cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00863"
+    }
+   ]
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 10.5,
+   "centre": [4.8956815, 52.358859],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00865",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-187",
+   "bearing": 187,
+   "lengthM": 8.4,
+   "centre": [4.895518, 52.358869],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00868",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-45-57-erkers",
+     "kind": "other",
+     "where": "Den Texstraat 45 & 49 1st-floor erkers",
+     "approxSizeM": [2.2, 2.8],
+     "plan": "modelled",
+     "how": "Cream 1st-floor projecting erkers and cantilevered balconies with iron railings",
+     "seenIn": "recording_2025-07-14_07-34-51_00868"
+    }
+   ]
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 5.5,
+   "centre": [4.8959475, 52.3589165],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00980",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 5.5,
+   "centre": [4.8958708, 52.358946],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-176",
+   "bearing": 176,
+   "lengthM": 4.1,
+   "centre": [4.895427, 52.3588715],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00868",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

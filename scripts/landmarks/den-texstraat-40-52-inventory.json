@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "id": "den-texstraat-40-52",
+ "pand": "0363100012168040",
+ "brief": "scripts/landmarks/den-texstraat-40-52-brief.md",
+ "signature": [
+  "den-texstraat-40-52-row",
+  "den-texstraat-46-balcony-50-erker"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 14.6,
+   "centre": [4.8954915, 52.358617],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-5",
+   "bearing": 5,
+   "lengthM": 14.6,
+   "centre": [4.8954516, 52.3587385],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00869",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-40-52-row",
+     "kind": "other",
+     "where": "Den Texstraat 40-52 north front",
+     "approxSizeM": [42.6, 14.5],
+     "plan": "modelled",
+     "how": "Brown and red-brown brick Eclectic townhouses with white keystone lintels, red doors at #52 and bracketed cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00869"
+    }
+   ]
+  },
+  {
+   "tag": "w03-276",
+   "bearing": 276,
+   "lengthM": 14.4,
+   "centre": [4.8953355, 52.3586795],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00876",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-46-balcony-50-erker",
+     "kind": "balcony-ironwork",
+     "where": "Den Texstraat 40, 46 & 50 1st-floor bays",
+     "approxSizeM": [2.2, 2.8],
+     "plan": "modelled",
+     "how": "Cantilevered stone balcony with iron railing at #46 and cream 1st-floor projecting erkers at #40 and #50",
+     "seenIn": "recording_2025-07-14_07-34-51_00876"
+    }
+   ]
+  },
+  {
+   "tag": "w04-96",
+   "bearing": 96,
+   "lengthM": 13.3,
+   "centre": [4.895607, 52.3586705],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00863",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

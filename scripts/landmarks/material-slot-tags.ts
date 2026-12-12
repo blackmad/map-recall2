@@ -598,6 +598,22 @@ const AH03_SE_TAGS: Readonly<Record<string, SlotTag>> = {
   blue: {slot: 'paint', measured: '#8ea2b3', why: 'blue-grey painted brick facades and panels in Weteringbuurt'},
 };
 
+const AH07_EAST_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#68473c', why: 'warm brown Den Texbuurt and Singelgracht historic brickwork'},
+  red: {slot: 'brick', measured: '#7d4436', why: 'warm red-brown Eclectic and Neo-Renaissance brickwork'},
+  greyBrick: {slot: 'brick', measured: '#313439', why: 'dark charcoal painted street and canal townhouses'},
+  stone: {slot: 'stucco', measured: '#e3ddd0', why: 'sandstone speklagen, portals, erkers, cornices and cream facades'},
+  concrete: {slot: 'stucco', measured: '#95999c', why: 'grey stone souterrains, stoops, plinths and lintels'},
+  frame: {slot: 'frame', measured: '#efeae0', why: 'cream-white multipane sashes, shopfront frames and eaves cornices'},
+  dark: {slot: 'frame', measured: '#1f2226', why: 'dark panel doors, carriage portals and wrought-iron railings'},
+  bronze: {slot: 'paint', measured: '#453126', why: 'varnished walnut timber doors and shopfronts'},
+  ochre: {slot: 'roofTile', measured: '#98553e', why: 'clay pantile pitched roofs'},
+  slate: {slot: 'bitumen', measured: '#3f4247', why: 'slate mansards, dormers and flat roof decks'},
+  copper: {slot: 'paint', measured: '#4e7d6c', why: 'patinated green restaurant awnings and historic painted trim'},
+  gold: {slot: 'paint', measured: '#cfa24a', why: 'warm ochre accents'},
+  glass: {slot: 'glass', why: 'multipane sashes and glazed shopfronts'},
+};
+
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
@@ -4476,6 +4492,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'fokke-simonszstraat-44-70': AH03_SE_TAGS,
   'lijnbaansgracht-365-385': AH03_SE_TAGS,
   'reguliersgracht-134-136-lijnbaansgracht-386-394': AH03_SE_TAGS,
+  'weteringschans-84-98': AH07_EAST_TAGS,
+  'weteringschans-100-118-nicolaas-witsenstraat-2-10': AH07_EAST_TAGS,
+  'den-texstraat-29-43': AH07_EAST_TAGS,
+  'den-texstraat-45-57': AH07_EAST_TAGS,
+  'nicolaas-witsenkade-7-14': AH07_EAST_TAGS,
+  'nicolaas-witsenkade-15-22': AH07_EAST_TAGS,
+  'nicolaas-witsenkade-23-28-nicolaas-witsenstraat-20': AH07_EAST_TAGS,
+  'den-texstraat-26-38': AH07_EAST_TAGS,
+  'den-texstraat-40-52': AH07_EAST_TAGS,
+  'den-texstraat-54-58-nicolaas-witsenstraat-12-18': AH07_EAST_TAGS,
+  'den-texstraat-17-19': AH07_EAST_TAGS,
 };
 
 /**

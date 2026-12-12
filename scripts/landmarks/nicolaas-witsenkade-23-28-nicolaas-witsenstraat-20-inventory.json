@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "id": "nicolaas-witsenkade-23-28-nicolaas-witsenstraat-20",
+ "pand": "0363100012253929",
+ "brief": "scripts/landmarks/nicolaas-witsenkade-23-28-nicolaas-witsenstraat-20-brief.md",
+ "signature": [
+  "nicolaas-witsenstraat-20-porthole-bands",
+  "nicolaas-witsenkade-23-28-waterfront",
+  "nicolaas-witsenstraat-20-stacked-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-96",
+   "bearing": 96,
+   "lengthM": 17,
+   "centre": [4.8961115, 52.358364],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00849",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenstraat-20-porthole-bands",
+     "kind": "window-shape",
+     "where": "Nicolaas Witsenstraat 20 east wall",
+     "approxSizeM": [15.6, 18.5],
+     "plan": "modelled",
+     "how": "Red-brown brick flank with five bold white horizontal stucco bands, stacked circular porthole lights and life-ring ground trim",
+     "seenIn": "recording_2025-07-14_07-34-51_00849"
+    }
+   ]
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 12.3,
+   "centre": [4.8959041, 52.358355],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00839",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 9.8,
+   "centre": [4.8960285, 52.358292],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00844",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenkade-23-28-waterfront",
+     "kind": "other",
+     "where": "Nicolaas Witsenkade 23-28 waterfront row",
+     "approxSizeM": [40.5, 17.7],
+     "plan": "modelled",
+     "how": "Singelgracht townhouses with high grey stone souterrains, raised stoops, charcoal #26 and projecting cream erkers",
+     "seenIn": "recording_2025-07-14_07-34-51_00844"
+    },
+    {
+     "id": "nicolaas-witsenstraat-20-stacked-balconies",
+     "kind": "balcony-ironwork",
+     "where": "Nicolaas Witsenstraat 20 south corner",
+     "approxSizeM": [3.9, 6.5],
+     "plan": "modelled",
+     "how": "Two-tier cream balustraded balcony on scrolled brackets",
+     "seenIn": "recording_2025-07-14_07-34-51_00844"
+    }
+   ]
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 6.6,
+   "centre": [4.896029, 52.358417],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00854",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 4.5,
+   "centre": [4.895946, 52.358408],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00855",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

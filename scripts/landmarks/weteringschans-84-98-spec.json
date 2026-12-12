@@ -1,0 +1,29 @@
+{
+ "id": "weteringschans-84-98",
+ "name": "Weteringschans 84-98",
+ "heightMetres": 22.5,
+ "bagYear": 1873,
+ "galleryView": {
+  "yawDeg": 5,
+  "pitchDeg": 14
+ },
+ "materialOverrides": {
+  "brick": "#68473c",
+  "red": "#7d4436",
+  "greyBrick": "#313439",
+  "stone": "#e3ddd0",
+  "concrete": "#95999c",
+  "frame": "#efeae0",
+  "dark": "#1f2226",
+  "bronze": "#453126",
+  "ochre": "#98553e",
+  "slate": "#3f4247",
+  "copper": "#4e7d6c",
+  "gold": "#cfa24a"
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG panden 0363100012179448, 0363100012179504, 0363100012179450, 0363100012179449, 0363100012168128, 0363100012179798, 0363100012179721, 0363100012179720, 0363100012179796; Gemeente Amsterdam panoramas (CC BY 4.0) in scripts/landmarks/weteringschans-84-98-brief.md & weteringschans-84-98-inventory.json.",
+ "attribution": {
+  "title": "Weteringschans 84-98",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

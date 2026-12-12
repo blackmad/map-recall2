@@ -1,0 +1,160 @@
+{
+ "schemaVersion": 1,
+ "id": "nicolaas-witsenkade-15-22",
+ "pand": "0363100012168124",
+ "brief": "scripts/landmarks/nicolaas-witsenkade-15-22-brief.md",
+ "signature": [
+  "nicolaas-witsenkade-15-22-row",
+  "nicolaas-witsenkade-16-gable-erker"
+ ],
+ "walls": [
+  {
+   "tag": "w01-185",
+   "bearing": 185,
+   "lengthM": 20,
+   "centre": [4.8952585, 52.358337],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00834",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenkade-15-22-row",
+     "kind": "other",
+     "where": "Nicolaas Witsenkade 15-22 waterfront front",
+     "approxSizeM": [52.8, 17.2],
+     "plan": "modelled",
+     "how": "Variegated charcoal, cream/buff and brown/red brick townhouses with grey stone souterrains, raised stoops and sandstone speklagen",
+     "seenIn": "recording_2025-07-14_07-34-51_00834"
+    }
+   ]
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 15.7,
+   "centre": [4.895028, 52.358421],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00827",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 9.4,
+   "centre": [4.8953595, 52.358476],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-276",
+   "bearing": 276,
+   "lengthM": 7.6,
+   "centre": [4.8951173, 52.3583789],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00828",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-96",
+   "bearing": 96,
+   "lengthM": 7.5,
+   "centre": [4.8951173, 52.3583794],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00836",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-10",
+   "bearing": 10,
+   "lengthM": 6.6,
+   "centre": [4.8951485, 52.358487],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 6.5,
+   "centre": [4.8950644, 52.3583485],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00831",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nicolaas-witsenkade-16-gable-erker",
+     "kind": "other",
+     "where": "Nicolaas Witsenkade 16 front",
+     "approxSizeM": [6.5, 17.5],
+     "plan": "modelled",
+     "how": "Cream/buff masonry facade with projecting 1st-floor erker, iron balcony and stepped gable crown",
+     "seenIn": "recording_2025-07-14_07-34-51_00831"
+    }
+   ]
+  },
+  {
+   "tag": "w08-96",
+   "bearing": 96,
+   "lengthM": 5.7,
+   "centre": [4.8952262, 52.3584593],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00838",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-276",
+   "bearing": 276,
+   "lengthM": 4.6,
+   "centre": [4.8952256, 52.3584543],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00828",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-6",
+   "bearing": 6,
+   "lengthM": 4.2,
+   "centre": [4.89507, 52.358489],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w11-5",
+   "bearing": 5,
+   "lengthM": 4.1,
+   "centre": [4.895259, 52.3584735],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

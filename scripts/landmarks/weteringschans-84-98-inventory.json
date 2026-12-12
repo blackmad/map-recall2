@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-84-98",
+ "pand": "0363100012179448",
+ "brief": "scripts/landmarks/weteringschans-84-98-brief.md",
+ "signature": [
+  "weteringschans-84-98-north-row",
+  "weteringschans-84-98-erkers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-276",
+   "bearing": 276,
+   "lengthM": 17.8,
+   "centre": [4.894269, 52.3592715],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01387",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-84-98-west-flank",
+     "kind": "other",
+     "where": "Weteringschans 84A west gap wall",
+     "approxSizeM": [17.8, 15.5],
+     "plan": "modelled",
+     "how": "Plain brick flank wall bordering the braced lightwell gap beside #82",
+     "seenIn": "recording_2025-07-14_07-34-51_01387"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 15.9,
+   "centre": [4.894552, 52.359265],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01402",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-84-98-erkers",
+     "kind": "other",
+     "where": "Weteringschans 84-98 1st-floor erkers and rusticated souterrains",
+     "approxSizeM": [2.4, 2.8],
+     "plan": "modelled",
+     "how": "Projecting cream stone/timber 1st-floor erkers, wrought-iron balconies, rusticated stone plinths and arched portals",
+     "seenIn": "recording_2025-07-14_07-34-51_01402"
+    }
+   ]
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 13.1,
+   "centre": [4.8944675, 52.359341],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00634",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-84-98-north-row",
+     "kind": "other",
+     "where": "Weteringschans 84-98 Singelgracht front",
+     "approxSizeM": [63.4, 20.5],
+     "plan": "modelled",
+     "how": "Variegated dark brown, red-brown and charcoal-painted brick Eclectic row with sandstone speklagen, raised stoops and cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00634"
+    }
+   ]
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 7.1,
+   "centre": [4.8944895, 52.359197],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-5",
+   "bearing": 5,
+   "lengthM": 6.2,
+   "centre": [4.8943265, 52.359349],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00636",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "weteringschans-84a-oriel",
+     "kind": "other",
+     "where": "Weteringschans 84A-B north front",
+     "approxSizeM": [6.2, 15.5],
+     "plan": "modelled",
+     "how": "Three-storey brown-brick front with cream 1st-floor box oriel, raised stoop and bracketed cornice",
+     "seenIn": "recording_2025-07-14_07-34-51_00636"
+    }
+   ]
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 6,
+   "centre": [4.8943973, 52.3592215],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

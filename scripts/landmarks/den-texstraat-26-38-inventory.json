@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "den-texstraat-26-38",
+ "pand": "0363100012179507",
+ "brief": "scripts/landmarks/den-texstraat-26-38-brief.md",
+ "signature": [
+  "den-texstraat-26-38-row",
+  "den-texstraat-26-38-erkers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 40.2,
+   "centre": [4.8946385, 52.358785],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00880",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-26-38-row",
+     "kind": "other",
+     "where": "Den Texstraat 26-38 north front",
+     "approxSizeM": [50.5, 15.0],
+     "plan": "modelled",
+     "how": "Dark brown and warm red-brown brick Eclectic townhouses with rusticated plinths, sandstone speklagen and bracketed eaves cornices",
+     "seenIn": "recording_2025-07-14_07-34-51_00880"
+    }
+   ]
+  },
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 22.4,
+   "centre": [4.8944904, 52.3586745],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 8,
+   "centre": [4.8950245, 52.3587625],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00875",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-26-38-erkers",
+     "kind": "balcony-ironwork",
+     "where": "Den Texstraat 28, 30A, 34, 36, 38 1st-floor bays",
+     "approxSizeM": [2.2, 2.8],
+     "plan": "modelled",
+     "how": "Projecting cream erkers and cantilevered stone balconies with wrought-iron railings",
+     "seenIn": "recording_2025-07-14_07-34-51_00875"
+    }
+   ]
+  },
+  {
+   "tag": "w04-186",
+   "bearing": 186,
+   "lengthM": 7.8,
+   "centre": [4.894787, 52.3586575],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-186",
+   "bearing": 186,
+   "lengthM": 7.7,
+   "centre": [4.8949765, 52.3586465],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-187",
+   "bearing": 187,
+   "lengthM": 5.2,
+   "centre": [4.89469, 52.3586515],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 5.2,
+   "centre": [4.89488, 52.358641],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

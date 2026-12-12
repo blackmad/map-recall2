@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "den-texstraat-17-19",
+ "pand": "0363100012179382",
+ "brief": "scripts/landmarks/den-texstraat-17-19-brief.md",
+ "signature": [
+  "den-texstraat-17-19-pair",
+  "den-texstraat-19-balcony"
+ ],
+ "walls": [
+  {
+   "tag": "w01-186",
+   "bearing": 186,
+   "lengthM": 12.2,
+   "centre": [4.894188, 52.358946],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00886",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "den-texstraat-17-19-pair",
+     "kind": "other",
+     "where": "Den Texstraat 17-19 south front",
+     "approxSizeM": [12.2, 14.4],
+     "plan": "modelled",
+     "how": "Paired brown and red-brown brick townhouses with grey stone plinth, paired recessed portals, sandstone speklagen and mansard dormers",
+     "seenIn": "recording_2025-07-14_07-34-51_00886"
+    },
+    {
+     "id": "den-texstraat-19-balcony",
+     "kind": "balcony-ironwork",
+     "where": "Den Texstraat 19 1st-floor balcony",
+     "approxSizeM": [2.4, 1.2],
+     "plan": "modelled",
+     "how": "Stone balcony deck with wrought-iron railing across the paired 1st-floor windows of #19",
+     "seenIn": "recording_2025-07-14_07-34-51_00886"
+    }
+   ]
+  },
+  {
+   "tag": "w02-9",
+   "bearing": 9,
+   "lengthM": 8.5,
+   "centre": [4.894236, 52.3590875],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track10_Sphere_00075",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
