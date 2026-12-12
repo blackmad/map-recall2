@@ -76,7 +76,7 @@ export interface BlockFaceHouse {
   /** A photograph shows this pand's side return blank (blockFace/returnGrid.ts): `blank` is the citation (image and what it
    *  shows). Absent: a street-facing return takes the painted window grid on its upper storeys. `ground`: the return's
    *  ground storey as a panorama shows it (ReturnGroundStatement); a stated ground wins over the one copied from the front. */
-  returns?: {blank?: string; ground?: ReturnGroundStatement[]; upper?: ReturnUpperStatement[]};
+  returns?: {blank?: string; ground?: ReturnGroundStatement[]; upper?: ReturnUpperStatement[]; wall?: ReturnWallStatement[]};
 }
 
 /**
@@ -126,6 +126,25 @@ export interface ReturnUpperStatement {
   evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string};
 }
 
+/**
+ * The return wall's own colour as a panorama shows it (lane return-ground round 54): read with the face fronts' strip
+ * method on the return rectified out of the panorama (scripts/block-face/return-wall-colour.ts), the colour of its
+ * sunlit patch. Drawn as a measured wall (`tintSource: measured`, the look's sunlit gain from `whitePoint`, the light
+ * trim of the same reading; absent: the look's fallback gain), brick over the brick cell, render as stucco. A return
+ * with no statement keeps its front's wall. One statement per street; `street` absent covers every return of the house.
+ */
+export interface ReturnWallStatement {
+  street?: string;
+  finish: 'brick' | 'render';
+  /** The patch's median colour, raw from the panorama (#rrggbb). */
+  colour: string;
+  /** The light-trim white of the same reading (#rrggbb), the exposure the colour was recorded under. */
+  whitePoint?: string;
+  evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string;
+    /** The sunlit patch: 1 m tiles [along0, along1, up0, up1] (m) on the rectified return. */
+    patch: [number, number, number, number][]};
+}
+
 export const RETURN_GROUND_TOKENS = /^[wdp](?: [wdp])*$/;
 
 /** Problems with one house's `returns` (an empty list: valid). */
@@ -133,8 +152,18 @@ export function returnsProblems(r: BlockFaceHouse['returns'], at: string): strin
   const out: string[] = [];
   if (r === undefined) return out;
   if (r.blank !== undefined && (typeof r.blank !== 'string' || !r.blank.trim())) out.push(`${at}.returns.blank must be a citation string (the photograph that shows the return blank)`);
-  if (r.blank === undefined && r.ground === undefined && r.upper === undefined) out.push(`${at}.returns needs blank, ground or upper`);
-  if (r.blank !== undefined && (r.ground !== undefined || r.upper !== undefined)) out.push(`${at}.returns: a blank return has no ground or upper statement`);
+  if (r.blank === undefined && r.ground === undefined && r.upper === undefined && r.wall === undefined) out.push(`${at}.returns needs blank, ground, upper or wall`);
+  if (r.blank !== undefined && (r.ground !== undefined || r.upper !== undefined || r.wall !== undefined)) out.push(`${at}.returns: a blank return has no ground, upper or wall statement`);
+  for (const [k, w] of (r.wall ?? []).entries()) {
+    const wat = `${at}.returns.wall[${k}]`;
+    if (w.finish !== 'brick' && w.finish !== 'render') out.push(`${wat}.finish must be brick|render`);
+    if (!/^#[0-9a-f]{6}$/i.test(w.colour ?? '')) out.push(`${wat}.colour must be #rrggbb`);
+    if (w.whitePoint !== undefined && !/^#[0-9a-f]{6}$/i.test(w.whitePoint)) out.push(`${wat}.whitePoint must be #rrggbb`);
+    if (w.street !== undefined && (typeof w.street !== 'string' || !w.street.trim())) out.push(`${wat}.street must be a street name`);
+    const ev = w.evidence;
+    if (!ev || ev.source !== 'panorama' || !ev.pano || !/^\d{4}-\d{2}-\d{2}/.test(ev.capturedAt ?? '') || !ev.readBy || !ev.read) out.push(`${wat}.evidence needs {source: 'panorama', pano, capturedAt, readBy, read, patch}`);
+    else if (!Array.isArray(ev.patch) || !ev.patch.length || !ev.patch.every(t => Array.isArray(t) && t.length === 4 && t.every(v => typeof v === 'number'))) out.push(`${wat}.evidence.patch: the sunlit patch's tiles [along0, along1, up0, up1] (m)`);
+  }
   for (const [k, u] of (r.upper ?? []).entries()) {
     const uat = `${at}.returns.upper[${k}]`;
     if (!['windows', 'blank', 'unseen'].includes(u.read)) out.push(`${uat}.read must be windows|blank|unseen`);

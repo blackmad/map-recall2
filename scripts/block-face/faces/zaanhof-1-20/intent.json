@@ -41,7 +41,7 @@
    "rhythm": {
     "citation": "auto-place: zaanhof-1919-white-gable scored 0.86 on eaves 1, storeys 1, stucco 1, columns 0.4; strip 2021-03-19 span 0-245"
    },
-   "returns": {
+   "returns": {"wall": [{"street":"Zaanhof","finish":"brick","colour":"#5c4b38","whitePoint":"#989d99","evidence":{"source":"panorama","pano":"2025_10_02_08_47_34_00488","capturedAt":"2025-10-02","readBy":"Claude (lane return-ground round 54)","read":"brown-red brick, a tree in front of part of it; patch median #5c4b38 over 19 sunlit 1 m tiles","patch":[[1,2,4.4,5.4],[2,3,4.4,5.4],[3,4,4.4,5.4],[4,5,4.4,5.4],[7,8,4.4,5.4],[1,2,5.4,6.4],[2,3,5.4,6.4],[3,4,5.4,6.4],[4,5,5.4,6.4],[5,6,5.4,6.4],[3,4,6.4,7.4],[5,6,6.4,7.4],[6,7,6.4,7.4],[7,8,6.4,7.4],[3,4,7.4,8.4],[4,5,7.4,8.4],[5,6,7.4,8.4],[6,7,7.4,8.4],[7,8,7.4,8.4]]}}], 
     "upper": [{"street":"Zaanhof","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"2025_10_02_08_47_34_00488","capturedAt":"2025-10-02","readBy":"Claude (lane return-ground round 53)","read":"two windows on the upper storey"}}],
     "ground": [
      {

@@ -19,7 +19,7 @@
  "houses": [
   {
    "pandId": "0363100012174914",
-   "returns": {"upper": [{"street":"Nieuwe Egelantiersstraat","read":"blank","evidence":{"source":"panorama","pano":"b_20241217_0841_Track13_Sphere_00007","capturedAt":"2024-12-17","readBy":"Claude (lane return-ground round 53)","read":"tall brick gable with wall anchors only; no windows"}}]},
+   "returns": {"wall": [{"street":"Nieuwe Egelantiersstraat","finish":"brick","colour":"#63513d","evidence":{"source":"panorama","pano":"b_20241217_0841_Track13_Sphere_00007","capturedAt":"2024-12-17","readBy":"Claude (lane return-ground round 54)","read":"dark red-brown brick; patch median #63513d over 27 sunlit 1 m tiles","patch":[[0,1,4.4,5.4],[1,2,4.4,5.4],[2,3,4.4,5.4],[0,1,5.4,6.4],[1,2,5.4,6.4],[2,3,5.4,6.4],[0,1,6.4,7.4],[1,2,6.4,7.4],[2,3,6.4,7.4],[0,1,7.4,8.4],[1,2,7.4,8.4],[2,3,7.4,8.4],[0,1,8.4,9.4],[1,2,8.4,9.4],[2,3,8.4,9.4],[0,1,9.4,10.4],[1,2,9.4,10.4],[2,3,9.4,10.4],[0,1,10.4,11.4],[1,2,10.4,11.4],[2,3,10.4,11.4],[0,1,11.4,12.4],[1,2,11.4,12.4],[2,3,11.4,12.4],[0,1,12.4,13.4],[1,2,12.4,13.4],[2,3,12.4,13.4]]}}], "upper": [{"street":"Nieuwe Egelantiersstraat","read":"blank","evidence":{"source":"panorama","pano":"b_20241217_0841_Track13_Sphere_00007","capturedAt":"2024-12-17","readBy":"Claude (lane return-ground round 53)","read":"tall brick gable with wall anchors only; no windows"}}]},
    "slug": "mface-174914",
    "address": "Marnixstraat 138",
    "design": {

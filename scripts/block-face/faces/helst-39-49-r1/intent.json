@@ -115,7 +115,7 @@
   },
   {
    "pandId": "0363100012158451",
-   "returns": {"upper": [{"street":"(pedestrian)","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002410_pano_0007_000178","capturedAt":"2022-01-11","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
+   "returns": {"wall": [{"street":"(pedestrian)","finish":"brick","colour":"#8e6a4d","whitePoint":"#aca495","evidence":{"source":"panorama","pano":"TMX7316010203-002410_pano_0007_000178","capturedAt":"2022-01-11","readBy":"Claude (lane return-ground round 54)","read":"dark brown brick; patch median #8e6a4d over 45 sunlit 1 m tiles","patch":[[0,1,4.4,5.4],[1,2,4.4,5.4],[2,3,4.4,5.4],[3,4,4.4,5.4],[4,5,4.4,5.4],[0,1,6.4,7.4],[5,6,6.4,7.4],[5,6,7.4,8.4],[0,1,9.4,10.4],[2,3,9.4,10.4],[3,4,9.4,10.4],[4,5,9.4,10.4],[6,7,9.4,10.4],[7,8,9.4,10.4],[0,1,10.4,11.4],[1,2,10.4,11.4],[2,3,10.4,11.4],[3,4,10.4,11.4],[4,5,10.4,11.4],[5,6,10.4,11.4],[6,7,10.4,11.4],[7,8,10.4,11.4],[0,1,11.4,12.4],[1,2,11.4,12.4],[2,3,11.4,12.4],[3,4,11.4,12.4],[4,5,11.4,12.4],[5,6,11.4,12.4],[6,7,11.4,12.4],[7,8,11.4,12.4],[0,1,12.4,13.4],[1,2,12.4,13.4],[2,3,12.4,13.4],[3,4,12.4,13.4],[4,5,12.4,13.4],[6,7,12.4,13.4],[7,8,12.4,13.4],[0,1,13.4,14.4],[1,2,13.4,14.4],[2,3,13.4,14.4],[3,4,13.4,14.4],[4,5,13.4,14.4],[5,6,13.4,14.4],[6,7,13.4,14.4],[7,8,13.4,14.4]]}}], "upper": [{"street":"(pedestrian)","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002410_pano_0007_000178","capturedAt":"2022-01-11","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "helst-158451",
    "address": "Eerste Van der Helststraat 49",
    "type": {
