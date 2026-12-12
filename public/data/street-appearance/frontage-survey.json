@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "6e28a48b80f92190890f360fda6ce21c98d6787c0ae3ac69624d54394dc3ad71"
+      "sha256": "e9963bcb93db35a8c881444ddb8a9c390713b414c15beebb984181890da4a1cb"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
@@ -70,11 +70,11 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "bd7f725ff9d8805217c2459c64a9e8c6e00348607ed737c7d9509c245590b948"
+      "sha256": "11c30d4ad1d25c60f405cbf7c5b0d449c1779c788427211fc6d3c6a8dcdd165d"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "88d1e9b49261479715b8237822c93431011c369ec891c20291d6707dcafb6960"
+      "sha256": "45b1b7c7132f157ee5b53aad177ccb276525fc9af9361c8ce886633fcdd5def2"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",
@@ -94,7 +94,7 @@
     },
     {
       "file": "src/canalRecall/bayLook.ts",
-      "sha256": "cdd7e298778798f56b72b2742dcda59986785f5861c5c755b19c781117cb4142"
+      "sha256": "67254dbf19356b975a8ced68564df83e9b7130a25adbec440acd0251966990b9"
     },
     {
       "file": "src/canalRecall/bayTextures.ts",
@@ -106,7 +106,7 @@
     },
     {
       "file": "src/canalRecall/facadeExtras.ts",
-      "sha256": "a867718c791f8fd971d6c1a2e2ba505956280194f93ffa18427b6d4ff39e582f"
+      "sha256": "9dbc34eb68caacd04be02921bb9fcefaaa23daef230a16f473b56fd0cf852ba0"
     },
     {
       "file": "src/canalRecall/facadeOpenings.ts",
@@ -114,7 +114,7 @@
     },
     {
       "file": "src/canalRecall/facadeExtraCore.ts",
-      "sha256": "1e5602aa4c1c3bba5ba2b5f88752c3cabf6ff454c0db764c6f396ed247dfe899"
+      "sha256": "9aa6f12bcec8ab520fb99f109769480cd43f289523e488be766c076a00893b50"
     },
     {
       "file": "src/canalRecall/shopCanopies.ts",
@@ -134,7 +134,7 @@
     },
     {
       "file": "src/canalRecall/roofMesh.ts",
-      "sha256": "ebb002179482dcd0e916b144e90a8ac917332d6718d1bbe9d9178c64dc8f4238"
+      "sha256": "a2ace3a93f3b0c5b6fb3dc07ff3f1cb57b43d2167885e30b092bdc9e90b5e146"
     }
   ],
   "streetFrontPathsSha256": "8bc67d18dfd30b51e795bb7973589ca8c63d43565c9913d41723e03ec8bd7078",
